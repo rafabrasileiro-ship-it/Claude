@@ -104,7 +104,7 @@ fun VideoBadge(durationMs: Long, modifier: Modifier = Modifier, showDuration: Bo
 // ==========================================
 
 /** Detecta o pinçar com dois dedos sem consumir o gesto, para a rolagem continuar funcionando. */
-private fun Modifier.pinchToChangeColumns(
+internal fun Modifier.pinchToChangeColumns(
     columns: State<Int>,
     onChange: State<(Int) -> Unit>
 ): Modifier = pointerInput(Unit) {

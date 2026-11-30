@@ -31,7 +31,10 @@ import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Timeline
 import androidx.compose.material.icons.filled.Tornado
 import androidx.compose.material.icons.filled.GridView
+import androidx.compose.material.icons.filled.Layers
+import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.PhotoLibrary
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.PhotoSizeSelectLarge
 import androidx.compose.material.icons.filled.PhotoSizeSelectSmall
 import androidx.compose.material.icons.filled.ViewAgenda
@@ -41,6 +44,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -106,6 +110,18 @@ fun GalleryApp() {
         prefs.edit().putStringSet("favorites", favorites.map { it.toString() }.toSet()).apply()
     }
 
+    // Estilo visual: TouchWiz (Jelly Bean) por padrão; dá para voltar ao visual moderno pelo menu.
+    var style by remember {
+        mutableStateOf(
+            runCatching { GalleryStyle.valueOf(prefs.getString("style", GalleryStyle.TOUCHWIZ.name) ?: "") }
+                .getOrDefault(GalleryStyle.TOUCHWIZ)
+        )
+    }
+    val changeStyle: (GalleryStyle) -> Unit = { newStyle ->
+        style = newStyle
+        prefs.edit().putString("style", newStyle.name).apply()
+    }
+
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
     ) { hasPermission = checkMediaPermission(context) }
@@ -131,7 +147,9 @@ fun GalleryApp() {
         mediaList = mediaList,
         favorites = favorites,
         onToggleFavorite = toggleFavorite,
-        onRequestPermission = { permissionLauncher.launch(mediaPermissions()) }
+        onRequestPermission = { permissionLauncher.launch(mediaPermissions()) },
+        style = style,
+        onStyleChange = changeStyle
     )
 }
 
@@ -152,8 +170,14 @@ fun GalleryScreen(
     initialAlbumLevel: Int = 1, // 0 = pequena, 1 = média, 2 = grande
     initialAlbumName: String? = null,
     initialViewerId: Long? = null,
-    initialSidebarExpanded: Boolean = false
+    initialSidebarExpanded: Boolean = false,
+    style: GalleryStyle = GalleryStyle.MODERN,
+    onStyleChange: (GalleryStyle) -> Unit = {},
+    initialAlbumPanel: Boolean = false,
+    initialSlideshow: Boolean = false
 ) {
+    val context = LocalContext.current
+    val tw = style == GalleryStyle.TOUCHWIZ
     var selectedTab by rememberSaveable { mutableStateOf(initialTab) }
     var viewMode by rememberSaveable { mutableStateOf(initialMode) }
     var gridColumns by rememberSaveable { mutableIntStateOf(initialColumns) }
@@ -162,6 +186,9 @@ fun GalleryScreen(
     var selectedAlbumName by rememberSaveable { mutableStateOf(initialAlbumName) }
     var viewerId by rememberSaveable { mutableStateOf(initialViewerId) }
     var sidebarExpanded by rememberSaveable { mutableStateOf(initialSidebarExpanded) }
+    var albumPanelOpen by rememberSaveable { mutableStateOf(initialAlbumPanel) }
+    var tilt3d by rememberSaveable { mutableStateOf(true) }
+    var slideshow by rememberSaveable { mutableStateOf(initialSlideshow) }
 
     val albums = remember(mediaList) {
         mediaList.groupBy { it.bucketName }
@@ -174,6 +201,7 @@ fun GalleryScreen(
     val inAlbum = selectedAlbum != null
     val activeItems = selectedAlbum?.items ?: mediaList
     val viewerIndex = viewerId?.let { id -> activeItems.indexOfFirst { it.id == id } } ?: -1
+    val showAlbums = selectedTab == MainTab.ALBUMS && !inAlbum
 
     // Escolher uma pasta (pela barra lateral da grade ou pelo seletor das espirais).
     // "Todas as fotos" volta para a aba de fotos, mesmo se o álbum foi aberto pela aba de álbuns.
@@ -189,7 +217,66 @@ fun GalleryScreen(
         Scaffold(
             containerColor = Color.Black,
             topBar = {
-                TopAppBar(
+                if (tw) {
+                    val section = if (showAlbums) TwSection.ALBUMS else when (viewMode) {
+                        ViewMode.GRID -> TwSection.PHOTOS
+                        ViewMode.LIST -> TwSection.LIST
+                        ViewMode.FEED -> TwSection.FEED
+                        ViewMode.TIMELINE -> TwSection.TIMELINE
+                        ViewMode.SPIRAL_TOP -> TwSection.SPIRAL_TOP
+                        ViewMode.SPIRAL_TORNADO -> TwSection.SPIRAL_TORNADO
+                    }
+                    TwActionBar(
+                        title = if (selectedAlbum != null) "${selectedAlbum.name} (${selectedAlbum.count})" else section.label,
+                        showBack = inAlbum,
+                        onBack = { selectedAlbumName = null },
+                        current = if (inAlbum) null else section,
+                        onSection = { picked ->
+                            when (picked) {
+                                TwSection.ALBUMS -> { selectedTab = MainTab.ALBUMS; selectedAlbumName = null }
+                                TwSection.PHOTOS -> { selectedTab = MainTab.PHOTOS; viewMode = ViewMode.GRID }
+                                TwSection.LIST -> { selectedTab = MainTab.PHOTOS; viewMode = ViewMode.LIST }
+                                TwSection.FEED -> { selectedTab = MainTab.PHOTOS; viewMode = ViewMode.FEED }
+                                TwSection.TIMELINE -> { selectedTab = MainTab.PHOTOS; viewMode = ViewMode.TIMELINE }
+                                TwSection.SPIRAL_TOP -> { selectedTab = MainTab.PHOTOS; viewMode = ViewMode.SPIRAL_TOP }
+                                TwSection.SPIRAL_TORNADO -> { selectedTab = MainTab.PHOTOS; viewMode = ViewMode.SPIRAL_TORNADO }
+                            }
+                        },
+                        onSwitchStyle = { onStyleChange(GalleryStyle.MODERN) }
+                    ) {
+                        if (hasPermission) {
+                            IconButton(onClick = { openCamera(context) }) {
+                                Icon(Icons.Default.PhotoCamera, contentDescription = "Abrir câmera", tint = Color.White)
+                            }
+                            if (showAlbums) {
+                                // Liga/desliga o efeito 3D dos álbuns (muro em perspectiva e inclinação ao rolar).
+                                IconButton(onClick = { tilt3d = !tilt3d }) {
+                                    Icon(
+                                        imageVector = if (tilt3d) Icons.Default.GridView else Icons.Default.Layers,
+                                        contentDescription = if (tilt3d) "Desativar efeito 3D" else "Ativar efeito 3D",
+                                        tint = Color.White
+                                    )
+                                }
+                            } else if (activeItems.isNotEmpty()) {
+                                IconButton(onClick = {
+                                    viewerId = activeItems.first().id
+                                    slideshow = true
+                                }) {
+                                    Icon(Icons.Default.PlayArrow, contentDescription = "Apresentação de slides", tint = Color.White)
+                                }
+                                if (viewMode == ViewMode.GRID) {
+                                    IconButton(onClick = { albumPanelOpen = !albumPanelOpen }) {
+                                        Icon(
+                                            imageVector = Icons.Default.Folder,
+                                            contentDescription = if (albumPanelOpen) "Ocultar pastas" else "Mostrar pastas",
+                                            tint = Color.White
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } else TopAppBar(
                     title = {
                         Text(
                             text = when {
@@ -211,7 +298,11 @@ fun GalleryScreen(
                     },
                     actions = {
                         if (hasPermission && (selectedTab == MainTab.PHOTOS || inAlbum)) {
-                            ViewModeSelector(currentMode = viewMode, onModeSelected = { viewMode = it })
+                            ViewModeSelector(
+                                currentMode = viewMode,
+                                onModeSelected = { viewMode = it },
+                                onSwitchStyle = { onStyleChange(GalleryStyle.TOUCHWIZ) }
+                            )
                             Spacer(Modifier.width(8.dp))
                         }
                     },
@@ -224,7 +315,7 @@ fun GalleryScreen(
                 )
             },
             bottomBar = {
-                if (!inAlbum) {
+                if (!inAlbum && !tw) {
                     NavigationBar(containerColor = Color(0xFF121212)) {
                         NavigationBarItem(
                             selected = selectedTab == MainTab.PHOTOS,
@@ -258,10 +349,10 @@ fun GalleryScreen(
                         CircularProgressIndicator()
                     }
                     else -> {
-                        val showAlbums = selectedTab == MainTab.ALBUMS && !inAlbum
+                        // No TouchWiz, álbuns e grade não têm sub-barra (a grade usa pinça para as colunas).
                         if (showAlbums) {
-                            AlbumsSubBar(level = albumLevel, onLevelChange = { albumLevel = it })
-                        } else {
+                            if (!tw) AlbumsSubBar(level = albumLevel, onLevelChange = { albumLevel = it })
+                        } else if (!(tw && viewMode == ViewMode.GRID)) {
                             PhotosSubBar(
                                 count = activeItems.size,
                                 viewMode = viewMode,
@@ -277,6 +368,11 @@ fun GalleryScreen(
                         }
                         Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
                             when {
+                                showAlbums && tw -> TwAlbumsScreen(
+                                    albums = albums,
+                                    tilt3d = tilt3d,
+                                    onAlbumClick = { selectedAlbumName = it.name }
+                                )
                                 showAlbums -> AlbumsScreen(
                                     albums = albums,
                                     level = albumLevel,
@@ -288,7 +384,17 @@ fun GalleryScreen(
                                     modifier = Modifier.align(Alignment.Center)
                                 )
                                 else -> when (viewMode) {
-                                    ViewMode.GRID -> GridWithFolderSidebar(
+                                    ViewMode.GRID -> if (tw) TwPhotoGrid(
+                                        items = activeItems,
+                                        allItems = mediaList,
+                                        albums = albums,
+                                        selectedAlbumName = selectedAlbum?.name,
+                                        columns = gridColumns,
+                                        onColumnsChange = { gridColumns = it },
+                                        onItemClick = { viewerId = it.id },
+                                        panelOpen = albumPanelOpen,
+                                        onAlbumSelected = selectAlbum
+                                    ) else GridWithFolderSidebar(
                                         items = activeItems,
                                         allItems = mediaList,
                                         albums = albums,
@@ -333,7 +439,11 @@ fun GalleryScreen(
                 startIndex = viewerIndex,
                 favorites = favorites,
                 onToggleFavorite = onToggleFavorite,
-                onClose = { viewerId = null }
+                onClose = {
+                    viewerId = null
+                    slideshow = false
+                },
+                autoPlay = slideshow
             )
         }
     }
@@ -353,7 +463,11 @@ fun iconFor(mode: ViewMode): ImageVector = when (mode) {
 }
 
 @Composable
-fun ViewModeSelector(currentMode: ViewMode, onModeSelected: (ViewMode) -> Unit) {
+fun ViewModeSelector(
+    currentMode: ViewMode,
+    onModeSelected: (ViewMode) -> Unit,
+    onSwitchStyle: (() -> Unit)? = null
+) {
     var expanded by remember { mutableStateOf(false) }
 
     Box {
@@ -389,6 +503,16 @@ fun ViewModeSelector(currentMode: ViewMode, onModeSelected: (ViewMode) -> Unit) 
                     onClick = {
                         onModeSelected(mode)
                         expanded = false
+                    }
+                )
+            }
+            if (onSwitchStyle != null) {
+                HorizontalDivider(color = Color(0xFF3A3D42))
+                DropdownMenuItem(
+                    text = { Text("Visual TouchWiz (Jelly Bean)", fontSize = 15.sp, color = Color(0xFFB4B8BF)) },
+                    onClick = {
+                        expanded = false
+                        onSwitchStyle()
                     }
                 )
             }

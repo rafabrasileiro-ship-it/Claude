@@ -44,3 +44,12 @@ fun playMedia(context: Context, media: MediaItem) {
     }
     launchSafely(context, view, "Nenhum app para reproduzir o vídeo")
 }
+
+/** Abre o app de câmera (o ícone de câmera da barra de ações do TouchWiz). */
+fun openCamera(context: Context) {
+    launchSafely(
+        context,
+        Intent(android.provider.MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+        "Nenhum app de câmera encontrado"
+    )
+}

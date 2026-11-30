@@ -24,12 +24,15 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.PlayCircleFilled
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -47,6 +50,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import kotlinx.coroutines.delay
 
 // ==========================================
 // VISUALIZADOR EM TELA CHEIA
@@ -61,12 +65,21 @@ fun PhotoViewer(
     startIndex: Int,
     favorites: Set<Long>,
     onToggleFavorite: (Long) -> Unit,
-    onClose: () -> Unit
+    onClose: () -> Unit,
+    autoPlay: Boolean = false
 ) {
     val context = LocalContext.current
     val pagerState = rememberPagerState(initialPage = startIndex.coerceIn(0, items.lastIndex)) { items.size }
     var showInfo by rememberSaveable { mutableStateOf(false) }
-    var chromeVisible by rememberSaveable { mutableStateOf(true) }
+    // Apresentação de slides: avança sozinha a cada poucos segundos; tocar na tela pausa e mostra as barras.
+    var playing by remember { mutableStateOf(autoPlay) }
+    var chromeVisible by rememberSaveable { mutableStateOf(!autoPlay) }
+    LaunchedEffect(playing, pagerState.currentPage) {
+        if (playing && items.size > 1) {
+            delay(2800)
+            pagerState.animateScrollToPage((pagerState.currentPage + 1) % items.size)
+        }
+    }
     val current = items[pagerState.currentPage.coerceIn(0, items.lastIndex)]
     val isFavorite = current.id in favorites
 
@@ -87,7 +100,14 @@ fun PhotoViewer(
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null
-                    ) { chromeVisible = !chromeVisible }
+                    ) {
+                        if (playing) {
+                            playing = false
+                            chromeVisible = true
+                        } else {
+                            chromeVisible = !chromeVisible
+                        }
+                    }
             ) {
                 AsyncImage(
                     model = media.uri,
@@ -137,6 +157,13 @@ fun PhotoViewer(
                         text = "${pagerState.currentPage + 1} de ${items.size} · ${Fmt.time(current.dateMillis)}",
                         fontSize = 12.sp,
                         color = Muted
+                    )
+                }
+                IconButton(onClick = { playing = !playing }) {
+                    Icon(
+                        imageVector = if (playing) Icons.Default.Pause else Icons.Default.PlayArrow,
+                        contentDescription = if (playing) "Pausar apresentação" else "Iniciar apresentação",
+                        tint = if (playing) Accent else Color.White
                     )
                 }
                 IconButton(onClick = { showInfo = !showInfo }) {

@@ -11,6 +11,10 @@ import android.net.Uri
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.activity.ComponentActivity
@@ -160,15 +164,20 @@ class ScreensTest {
         level: Int = 1,
         album: String? = null,
         viewer: Long? = null,
-        sidebar: Boolean = false
+        sidebar: Boolean = false,
+        style: GalleryStyle = GalleryStyle.MODERN,
+        albumPanel: Boolean = false
     ) = show {
+        var currentStyle by remember { mutableStateOf(style) }
         GalleryScreen(
             hasPermission = true, loaded = true, mediaList = media,
             favorites = setOf(2L), onToggleFavorite = {}, onRequestPermission = {},
             initialTab = tab, initialMode = mode, initialColumns = columns,
             initialListSize = list, initialAlbumLevel = level,
             initialAlbumName = album, initialViewerId = viewer,
-            initialSidebarExpanded = sidebar
+            initialSidebarExpanded = sidebar,
+            style = currentStyle, onStyleChange = { currentStyle = it },
+            initialAlbumPanel = albumPanel
         )
     }
 
@@ -262,6 +271,131 @@ class ScreensTest {
         rule.onAllNodesWithContentDescription("IMG_2026_0001.jpg")[0].performClick()
         settle()
         rule.onNodeWithContentDescription("Detalhes da foto").assertExists()
+    }
+
+    // ---------- Estilo TouchWiz (Galeria do Galaxy S3, Android 4.1.2) ----------
+
+    private val tw = GalleryStyle.TOUCHWIZ
+
+    @Test
+    fun twAlbunsTemRotulosNomeContagemESemNavegacaoDeBaixo() {
+        screen(tab = MainTab.ALBUMS, style = tw)
+        rule.onNodeWithText("Álbuns").assertExists()                       // título da barra azul
+        rule.onNodeWithText("Câmera(21)").assertExists()                   // rótulo "Nome(n)"
+        rule.onNodeWithText("Capturas de tela(7)").assertExists()
+        rule.onNodeWithContentDescription("Abrir câmera").assertExists()          // ícone de câmera da barra
+        rule.onNodeWithContentDescription("Desativar efeito 3D").assertExists()
+        assertTrue(rule.onAllNodesWithText("Fotos").fetchSemanticsNodes().isEmpty())  // sem barra de baixo
+        shot("30_tw_albuns")
+    }
+
+    @Test
+    fun twAbrirAlbumMostraTituloComContagemEPainelDePastas() {
+        screen(tab = MainTab.ALBUMS, style = tw)
+        rule.onNodeWithText("Câmera(21)").performClick()
+        settle()
+        rule.onNodeWithText("Câmera (21)").assertExists()                  // título "Nome (n)"
+        rule.onNodeWithContentDescription("Voltar").assertExists()
+        rule.onNodeWithContentDescription("Apresentação de slides").assertExists()
+        // Painel lateral de pastas: abre, mostra o álbum atual e troca de álbum na hora.
+        rule.onNodeWithContentDescription("Mostrar pastas").performClick()
+        settle()
+        rule.onNodeWithContentDescription("Álbum Câmera, 21 itens, selecionado").assertExists()
+        shot("31_tw_album_com_painel")
+        rule.onNodeWithContentDescription("Álbum WhatsApp Images, 7 itens").performClick()
+        settle()
+        rule.onNodeWithText("WhatsApp Images (7)").assertExists()
+        rule.onNodeWithContentDescription("Álbum WhatsApp Images, 7 itens, selecionado").assertExists()
+        rule.onNodeWithContentDescription("Ocultar pastas").performClick()
+        settle()
+        rule.onNodeWithContentDescription("Mostrar pastas").assertExists()
+    }
+
+    @Test
+    fun twMenuSuspensoDoTituloTrocaDeVisualizacao() {
+        screen(style = tw)
+        rule.onNodeWithText("Fotos").performClick()                         // título é o "spinner"
+        settle()
+        rule.onNodeWithText("Linha do tempo").assertExists()
+        rule.onNodeWithText("Espiral tornado").assertExists()
+        rule.onNodeWithText("Linha do tempo").performClick()
+        settle()
+        rule.onNodeWithText("Mais recente").assertExists()
+        // De volta para álbuns pelo mesmo menu.
+        rule.onNodeWithText("Linha do tempo").performClick()
+        settle()
+        rule.onNodeWithText("Álbuns").performClick()
+        settle()
+        rule.onNodeWithText("Câmera(21)").assertExists()
+    }
+
+    @Test
+    fun twEspiraisTambemTemSeletorDeAlbum() {
+        screen(mode = ViewMode.SPIRAL_TORNADO, style = tw)
+        rule.onNodeWithContentDescription("Álbum da espiral: Todas as fotos").assertExists()
+        rule.onNodeWithContentDescription("Álbum da espiral: Todas as fotos").performClick()
+        settle()
+        rule.onNodeWithText("21 itens").performClick()
+        settle()
+        rule.onNodeWithText("Câmera (21)").assertExists()                  // título da barra TouchWiz
+        rule.onNodeWithText("1 de 21 · Câmera", substring = true).assertExists()
+    }
+
+    @Test
+    fun twGradeTemCameraSlidesEPainelDePastas() {
+        screen(style = tw)
+        rule.onNodeWithContentDescription("Abrir câmera").assertExists()
+        rule.onNodeWithContentDescription("Apresentação de slides").assertExists()
+        rule.onNodeWithContentDescription("Mostrar pastas").assertExists()
+        shot("32_tw_grade")
+    }
+
+    @Test
+    fun twTrocaEntreOVisualTouchWizEOModerno() {
+        screen(style = tw)
+        rule.onNodeWithText("Fotos").performClick()
+        settle()
+        rule.onNodeWithText("Visual moderno").performClick()
+        settle()
+        rule.onNodeWithText("Galeria").assertExists()                       // título do visual moderno
+        rule.onNodeWithText("Grade").performClick()                         // chip de modo
+        settle()
+        rule.onNodeWithText("Visual TouchWiz (Jelly Bean)").performClick()
+        settle()
+        rule.onNodeWithContentDescription("Abrir câmera").assertExists()          // voltou ao TouchWiz
+    }
+
+    @Test
+    fun twApresentacaoDeSlidesAvancaSozinhaESePausaAoTocar() {
+        screen(style = tw)
+        rule.mainClock.autoAdvance = false
+        rule.onNodeWithContentDescription("Apresentação de slides").performClick()
+        rule.mainClock.advanceTimeBy(5000)          // 2,8 s de espera + animação da troca de página
+        rule.mainClock.autoAdvance = true
+        rule.onRoot().performTouchInput { click(center) }   // pausa e mostra as barras
+        settle()
+        rule.onNodeWithContentDescription("Iniciar apresentação").assertExists()
+        rule.onNodeWithText("2 de 48", substring = true).assertExists()   // avançou da foto 1 para a 2
+    }
+
+    @Test
+    fun twEntradaEmMuroTransformaAsCapasEDepoisAsEndireita() {
+        // Com as animações ligadas, as capas entram inclinadas/menores e terminam planas.
+        android.provider.Settings.Global.putFloat(
+            ApplicationProvider.getApplicationContext<Context>().contentResolver,
+            android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f
+        )
+        rule.mainClock.autoAdvance = false
+        screen(tab = MainTab.ALBUMS, style = tw)
+        val inicio = rule.onNodeWithText("Câmera(21)").fetchSemanticsNode().boundsInRoot
+        rule.mainClock.autoAdvance = true
+        settle()
+        val fim = rule.onNodeWithText("Câmera(21)").fetchSemanticsNode().boundsInRoot
+        println("MURO inicio=$inicio fim=$fim")
+        assertTrue("o muro deveria mudar a posição/tamanho durante a entrada", inicio != fim)
+        rule.onNodeWithText("Câmera(21)").performClick()    // continua clicável depois da animação
+        settle()
+        rule.onNodeWithText("Câmera (21)").assertExists()
     }
 
     @Test
