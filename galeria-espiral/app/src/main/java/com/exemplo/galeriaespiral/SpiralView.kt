@@ -1,8 +1,14 @@
 package com.exemplo.galeriaespiral
 
+import android.provider.Settings
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animate
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -24,6 +30,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
@@ -57,6 +64,7 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.cos
@@ -171,6 +179,22 @@ fun SpiralGallery(
     val context = LocalContext.current
     val density = LocalDensity.current.density
     val lastIndex = items.size - 1
+
+    // Fase do "flutuar": as fotos oscilam de leve, como pairando no espaço. Fica parado se o
+    // usuário desativou as animações do Android. Só é lido na camada de desenho (sem recompor).
+    val animationsOn = remember {
+        Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0f
+    }
+    val floatPhase: State<Float> = if (animationsOn) {
+        rememberInfiniteTransition(label = "flutuar").animateFloat(
+            initialValue = 0f,
+            targetValue = (2 * PI).toFloat(),
+            animationSpec = infiniteRepeatable(tween(durationMillis = 7000, easing = LinearEasing)),
+            label = "faseDoFlutuar"
+        )
+    } else {
+        remember { mutableFloatStateOf(0f) }
+    }
 
     // Trocar de álbum (outra lista) volta ao começo; recarregar a mesma lista mantém a posição.
     val listKey = remember(items) { items.size to items.first().id }
@@ -314,8 +338,10 @@ fun SpiralGallery(
                             .size(TILE_DP.dp)
                             .zIndex(g.z)
                             .graphicsLayer {
-                                translationX = cx + g.x * unit - halfTilePx
-                                translationY = cy + g.y * unit - halfTilePx
+                                val phase = floatPhase.value + i * 0.9f
+                                val amplitude = g.scale * k * density            // as de trás flutuam menos
+                                translationX = cx + g.x * unit - halfTilePx + cos(phase * 0.7f) * 1.8f * amplitude
+                                translationY = cy + g.y * unit - halfTilePx + sin(phase) * 3.5f * amplitude
                                 scaleX = g.scale * k * g.squeeze
                                 scaleY = g.scale * k
                                 alpha = g.alpha

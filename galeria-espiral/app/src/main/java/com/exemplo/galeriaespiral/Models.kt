@@ -35,13 +35,15 @@ data class AlbumItem(
 
 data class DayGroup(
     val label: String,
-    val items: List<MediaItem>
+    val items: List<MediaItem>,
+    val dayKey: Long = 0L
 )
 
 enum class ViewMode(val label: String, val description: String) {
-    GRID("Grade", "2 a 5 colunas · pinça para ajustar"),
+    GRID("Grade", "2 a 5 colunas · barra de pastas à esquerda"),
     LIST("Lista", "Pequena, média ou grande"),
     FEED("Feed", "1 coluna · proporção original"),
+    TIMELINE("Linha do tempo", "Fluxo cronológico · recentes em destaque"),
     SPIRAL_TOP("Espiral por cima", "Fotos giram para dentro da tela · por álbum"),
     SPIRAL_TORNADO("Espiral tornado", "Fotos sobem girando como um tornado · por álbum");
 
@@ -119,13 +121,13 @@ fun groupByDay(items: List<MediaItem>): List<DayGroup> {
     for (media in items) {
         val key = Fmt.dayIndex(media.dateMillis)
         if (key != currentKey) {
-            if (bucket.isNotEmpty()) result.add(DayGroup(currentLabel, bucket))
+            if (bucket.isNotEmpty()) result.add(DayGroup(currentLabel, bucket, currentKey))
             bucket = ArrayList()
             currentKey = key
             currentLabel = Fmt.dayLabel(media.dateMillis)
         }
         bucket.add(media)
     }
-    if (bucket.isNotEmpty()) result.add(DayGroup(currentLabel, bucket))
+    if (bucket.isNotEmpty()) result.add(DayGroup(currentLabel, bucket, currentKey))
     return result
 }

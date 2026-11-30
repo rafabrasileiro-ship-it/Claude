@@ -23,6 +23,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.printToString
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
 import androidx.test.core.app.ApplicationProvider
@@ -88,6 +89,10 @@ class ScreensTest {
     @Before
     fun setUp() {
         val context = ApplicationProvider.getApplicationContext<Context>()
+        // Como um usuário que desativou as animações: o "flutuar" das espirais (infinito) fica parado.
+        android.provider.Settings.Global.putFloat(
+            context.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 0f
+        )
         Coil.setImageLoader(
             ImageLoader.Builder(context).components { add(FakePhotoInterceptor(context)) }.build()
         )
@@ -154,14 +159,16 @@ class ScreensTest {
         list: ListSize = ListSize.MEDIUM,
         level: Int = 1,
         album: String? = null,
-        viewer: Long? = null
+        viewer: Long? = null,
+        sidebar: Boolean = false
     ) = show {
         GalleryScreen(
             hasPermission = true, loaded = true, mediaList = media,
             favorites = setOf(2L), onToggleFavorite = {}, onRequestPermission = {},
             initialTab = tab, initialMode = mode, initialColumns = columns,
             initialListSize = list, initialAlbumLevel = level,
-            initialAlbumName = album, initialViewerId = viewer
+            initialAlbumName = album, initialViewerId = viewer,
+            initialSidebarExpanded = sidebar
         )
     }
 
@@ -177,6 +184,85 @@ class ScreensTest {
     @Test fun albumsG() { screen(tab = MainTab.ALBUMS, level = 2); shot("11_albuns_G") }
     @Test fun albumAberto() { screen(tab = MainTab.ALBUMS, album = "Câmera"); shot("12_album_aberto") }
     @Test fun visualizador() { screen(viewer = 2L); shot("13_visualizador") }
+
+    // ---------- Grade com barra lateral de pastas ----------
+
+    @Test
+    fun gradeTemBarraLateralRecolhida() {
+        screen()
+        rule.onNodeWithContentDescription("Expandir pastas").assertExists()
+        rule.onNodeWithContentDescription("Pasta Todas as fotos", substring = true).assertExists()
+        rule.onNodeWithContentDescription("Pasta Câmera", substring = true).assertExists()
+        shot("22_grade_barra_recolhida")
+    }
+
+    @Test
+    fun barraExpandidaMostraNomesEFechaAoTocarFora() {
+        screen(sidebar = true)
+        rule.onNodeWithText("Todas as fotos").assertExists()   // nomes só aparecem expandida
+        rule.onNodeWithText("WhatsApp Images").assertExists()
+        shot("23_grade_barra_expandida")
+        // Toca na película do lado direito (o centro dela fica por baixo do painel aberto).
+        rule.onNodeWithContentDescription("Fechar barra de pastas")
+            .performTouchInput { click(Offset(width - 24f, height / 2f)) }
+        settle()
+        rule.onNodeWithContentDescription("Expandir pastas").assertExists()
+        assertTrue(
+            "ainda há texto da pasta:\n" + rule.onRoot().printToString(),
+            rule.onAllNodesWithText("WhatsApp Images").fetchSemanticsNodes().isEmpty()
+        )
+    }
+
+    @Test
+    fun trocarDePastaPelaBarraTrocaAGradeERecolhe() {
+        screen(sidebar = true)
+        rule.onNodeWithContentDescription("Pasta Câmera", substring = true).performClick()
+        settle()
+        rule.onNodeWithText("21 itens").assertExists()                       // contagem da grade
+        rule.onNodeWithContentDescription("Pasta Câmera, 21 itens, selecionada").assertExists()
+        rule.onNodeWithContentDescription("Expandir pastas").assertExists()  // recolheu sozinha
+        // Volta para todas as fotos sem sair da grade.
+        rule.onNodeWithContentDescription("Expandir pastas").performClick()
+        settle()
+        rule.onNodeWithContentDescription("Pasta Todas as fotos", substring = true).performClick()
+        settle()
+        rule.onNodeWithText("48 itens").assertExists()
+        shot("24_grade_depois_de_trocar_de_pasta")
+    }
+
+    // ---------- Linha do tempo / fluxo ----------
+
+    @Test
+    fun linhaDoTempoMostraMaisRecenteEmDestaque() {
+        screen(mode = ViewMode.TIMELINE)
+        rule.onNodeWithText("Mais recente").assertExists()
+        // "Hoje" aparece na pílula flutuante e no cabeçalho do primeiro dia.
+        assertTrue(rule.onAllNodesWithText("Hoje").fetchSemanticsNodes().size >= 2)
+        shot("25_linha_do_tempo")
+    }
+
+    @Test
+    fun linhaDoTempoRolaEVoltaAosMaisRecentes() {
+        screen(mode = ViewMode.TIMELINE)
+        assertTrue(rule.onAllNodesWithText("Mais recentes").fetchSemanticsNodes().isEmpty())
+        repeat(2) {
+            rule.onRoot().performTouchInput { swipeUp(startY = height * 0.85f, endY = height * 0.2f, durationMillis = 300) }
+            settle()
+        }
+        rule.onNodeWithText("Mais recentes").assertExists()
+        shot("26_linha_do_tempo_rolada")
+        rule.onNodeWithText("Mais recentes").performClick()
+        settle()
+        assertTrue(rule.onAllNodesWithText("Mais recentes").fetchSemanticsNodes().isEmpty())
+    }
+
+    @Test
+    fun linhaDoTempoTocarNaFotoAbreOVisualizador() {
+        screen(mode = ViewMode.TIMELINE)
+        rule.onAllNodesWithContentDescription("IMG_2026_0001.jpg")[0].performClick()
+        settle()
+        rule.onNodeWithContentDescription("Detalhes da foto").assertExists()
+    }
 
     @Test
     fun semPermissao() {

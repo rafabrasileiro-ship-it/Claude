@@ -28,6 +28,7 @@ import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Cyclone
 import androidx.compose.material.icons.filled.Folder
+import androidx.compose.material.icons.filled.Timeline
 import androidx.compose.material.icons.filled.Tornado
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.PhotoLibrary
@@ -150,7 +151,8 @@ fun GalleryScreen(
     initialListSize: ListSize = ListSize.MEDIUM,
     initialAlbumLevel: Int = 1, // 0 = pequena, 1 = média, 2 = grande
     initialAlbumName: String? = null,
-    initialViewerId: Long? = null
+    initialViewerId: Long? = null,
+    initialSidebarExpanded: Boolean = false
 ) {
     var selectedTab by rememberSaveable { mutableStateOf(initialTab) }
     var viewMode by rememberSaveable { mutableStateOf(initialMode) }
@@ -159,6 +161,7 @@ fun GalleryScreen(
     var albumLevel by rememberSaveable { mutableIntStateOf(initialAlbumLevel) }
     var selectedAlbumName by rememberSaveable { mutableStateOf(initialAlbumName) }
     var viewerId by rememberSaveable { mutableStateOf(initialViewerId) }
+    var sidebarExpanded by rememberSaveable { mutableStateOf(initialSidebarExpanded) }
 
     val albums = remember(mediaList) {
         mediaList.groupBy { it.bucketName }
@@ -172,7 +175,15 @@ fun GalleryScreen(
     val activeItems = selectedAlbum?.items ?: mediaList
     val viewerIndex = viewerId?.let { id -> activeItems.indexOfFirst { it.id == id } } ?: -1
 
-    BackHandler(enabled = inAlbum && viewerIndex < 0) { selectedAlbumName = null }
+    // Escolher uma pasta (pela barra lateral da grade ou pelo seletor das espirais).
+    // "Todas as fotos" volta para a aba de fotos, mesmo se o álbum foi aberto pela aba de álbuns.
+    val selectAlbum: (String?) -> Unit = { name ->
+        selectedAlbumName = name
+        if (name == null) selectedTab = MainTab.PHOTOS
+    }
+
+    BackHandler(enabled = sidebarExpanded && viewerIndex < 0) { sidebarExpanded = false }
+    BackHandler(enabled = inAlbum && viewerIndex < 0 && !sidebarExpanded) { selectedAlbumName = null }
 
     Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(
@@ -261,11 +272,7 @@ fun GalleryScreen(
                                 albums = albums,
                                 totalCount = mediaList.size,
                                 selectedAlbumName = selectedAlbum?.name,
-                                onAlbumSelected = { name ->
-                                    selectedAlbumName = name
-                                    // "Todas as fotos" volta para a aba de fotos, mesmo se o álbum foi aberto pela aba de álbuns.
-                                    if (name == null) selectedTab = MainTab.PHOTOS
-                                }
+                                onAlbumSelected = selectAlbum
                             )
                         }
                         Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
@@ -281,11 +288,17 @@ fun GalleryScreen(
                                     modifier = Modifier.align(Alignment.Center)
                                 )
                                 else -> when (viewMode) {
-                                    ViewMode.GRID -> PinchablePhotoGrid(
+                                    ViewMode.GRID -> GridWithFolderSidebar(
                                         items = activeItems,
+                                        allItems = mediaList,
+                                        albums = albums,
+                                        selectedAlbumName = selectedAlbum?.name,
                                         columns = gridColumns,
                                         onColumnsChange = { gridColumns = it },
-                                        onItemClick = { viewerId = it.id }
+                                        onItemClick = { viewerId = it.id },
+                                        expanded = sidebarExpanded,
+                                        onExpandedChange = { sidebarExpanded = it },
+                                        onAlbumSelected = selectAlbum
                                     )
                                     ViewMode.LIST -> MediaListView(
                                         items = activeItems,
@@ -293,6 +306,10 @@ fun GalleryScreen(
                                         onItemClick = { viewerId = it.id }
                                     )
                                     ViewMode.FEED -> AspectRatioFeedList(
+                                        items = activeItems,
+                                        onItemClick = { viewerId = it.id }
+                                    )
+                                    ViewMode.TIMELINE -> TimelineFlowView(
                                         items = activeItems,
                                         onItemClick = { viewerId = it.id }
                                     )
@@ -330,6 +347,7 @@ fun iconFor(mode: ViewMode): ImageVector = when (mode) {
     ViewMode.GRID -> Icons.Default.GridView
     ViewMode.LIST -> Icons.AutoMirrored.Filled.ViewList
     ViewMode.FEED -> Icons.Default.ViewAgenda
+    ViewMode.TIMELINE -> Icons.Default.Timeline
     ViewMode.SPIRAL_TOP -> Icons.Default.Cyclone
     ViewMode.SPIRAL_TORNADO -> Icons.Default.Tornado
 }
@@ -439,6 +457,7 @@ fun PhotosSubBar(
                 }
             }
             ViewMode.FEED -> Text("Proporção original", fontSize = 13.sp, color = Muted)
+            ViewMode.TIMELINE -> Text("Mais recentes primeiro", fontSize = 13.sp, color = Muted)
             // Os dois modos de espiral podem ser vistos por álbum.
             ViewMode.SPIRAL_TOP, ViewMode.SPIRAL_TORNADO -> AlbumSelector(
                 albums = albums,
