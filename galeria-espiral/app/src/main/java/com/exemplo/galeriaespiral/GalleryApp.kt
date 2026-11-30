@@ -7,6 +7,7 @@ import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,6 +20,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ViewList
@@ -26,6 +28,7 @@ import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Cyclone
 import androidx.compose.material.icons.filled.Folder
+import androidx.compose.material.icons.filled.Tornado
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.PhotoSizeSelectLarge
@@ -43,6 +46,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -65,7 +69,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
@@ -250,7 +257,15 @@ fun GalleryScreen(
                                 columns = gridColumns,
                                 onColumnsChange = { gridColumns = it },
                                 listSize = listSize,
-                                onListSizeChange = { listSize = it }
+                                onListSizeChange = { listSize = it },
+                                albums = albums,
+                                totalCount = mediaList.size,
+                                selectedAlbumName = selectedAlbum?.name,
+                                onAlbumSelected = { name ->
+                                    selectedAlbumName = name
+                                    // "Todas as fotos" volta para a aba de fotos, mesmo se o álbum foi aberto pela aba de álbuns.
+                                    if (name == null) selectedTab = MainTab.PHOTOS
+                                }
                             )
                         }
                         Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
@@ -281,7 +296,8 @@ fun GalleryScreen(
                                         items = activeItems,
                                         onItemClick = { viewerId = it.id }
                                     )
-                                    ViewMode.SPIRAL -> GalaxyS3SpiralView(
+                                    ViewMode.SPIRAL_TOP, ViewMode.SPIRAL_TORNADO -> SpiralGallery(
+                                        style = if (viewMode == ViewMode.SPIRAL_TOP) SpiralStyle.TOP else SpiralStyle.TORNADO,
                                         items = activeItems,
                                         onItemClick = { viewerId = it.id }
                                     )
@@ -314,7 +330,8 @@ fun iconFor(mode: ViewMode): ImageVector = when (mode) {
     ViewMode.GRID -> Icons.Default.GridView
     ViewMode.LIST -> Icons.AutoMirrored.Filled.ViewList
     ViewMode.FEED -> Icons.Default.ViewAgenda
-    ViewMode.SPIRAL -> Icons.Default.Cyclone
+    ViewMode.SPIRAL_TOP -> Icons.Default.Cyclone
+    ViewMode.SPIRAL_TORNADO -> Icons.Default.Tornado
 }
 
 @Composable
@@ -372,7 +389,11 @@ fun PhotosSubBar(
     columns: Int,
     onColumnsChange: (Int) -> Unit,
     listSize: ListSize,
-    onListSizeChange: (ListSize) -> Unit
+    onListSizeChange: (ListSize) -> Unit,
+    albums: List<AlbumItem>,
+    totalCount: Int,
+    selectedAlbumName: String?,
+    onAlbumSelected: (String?) -> Unit
 ) {
     Row(
         modifier = Modifier
@@ -418,7 +439,86 @@ fun PhotosSubBar(
                 }
             }
             ViewMode.FEED -> Text("Proporção original", fontSize = 13.sp, color = Muted)
-            ViewMode.SPIRAL -> Text("Arraste para girar", fontSize = 13.sp, color = Muted)
+            // Os dois modos de espiral podem ser vistos por álbum.
+            ViewMode.SPIRAL_TOP, ViewMode.SPIRAL_TORNADO -> AlbumSelector(
+                albums = albums,
+                totalCount = totalCount,
+                selectedName = selectedAlbumName,
+                onSelected = onAlbumSelected
+            )
+        }
+    }
+}
+
+/** Escolhe de qual álbum vêm as fotos da espiral ("Todas as fotos" ou um álbum). */
+@Composable
+fun AlbumSelector(
+    albums: List<AlbumItem>,
+    totalCount: Int,
+    selectedName: String?,
+    onSelected: (String?) -> Unit
+) {
+    var expanded by remember { mutableStateOf(false) }
+
+    Box {
+        OutlinedButton(
+            onClick = { expanded = true },
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(start = 12.dp, end = 8.dp),
+            modifier = Modifier.semantics { contentDescription = "Álbum da espiral: ${selectedName ?: "Todas as fotos"}" }
+        ) {
+            Icon(Icons.Default.Folder, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(
+                text = selectedName ?: "Todas as fotos",
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Medium,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.widthIn(max = 170.dp)
+            )
+            Icon(Icons.Default.ArrowDropDown, contentDescription = null, modifier = Modifier.size(20.dp))
+        }
+
+        DropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false },
+            modifier = Modifier.width(272.dp).background(Color(0xFF1F2024))
+        ) {
+            DropdownMenuItem(
+                text = {
+                    Column {
+                        Text("Todas as fotos", fontSize = 16.sp, fontWeight = FontWeight.Medium)
+                        Text(if (totalCount == 1) "1 item" else "$totalCount itens", fontSize = 12.sp, color = Color(0xFFB4B8BF))
+                    }
+                },
+                leadingIcon = { Icon(Icons.Default.PhotoLibrary, contentDescription = null) },
+                trailingIcon = {
+                    if (selectedName == null) Icon(Icons.Default.Check, contentDescription = "Selecionado", tint = Accent)
+                },
+                onClick = {
+                    onSelected(null)
+                    expanded = false
+                }
+            )
+            albums.forEach { album ->
+                DropdownMenuItem(
+                    text = {
+                        Column {
+                            Text(album.name, fontSize = 16.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(if (album.count == 1) "1 item" else "${album.count} itens", fontSize = 12.sp, color = Color(0xFFB4B8BF))
+                        }
+                    },
+                    leadingIcon = { Icon(Icons.Default.Folder, contentDescription = null) },
+                    trailingIcon = {
+                        if (album.name == selectedName) Icon(Icons.Default.Check, contentDescription = "Selecionado", tint = Accent)
+                    },
+                    onClick = {
+                        onSelected(album.name)
+                        expanded = false
+                    }
+                )
+            }
         }
     }
 }

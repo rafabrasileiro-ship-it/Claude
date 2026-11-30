@@ -42,7 +42,10 @@ enum class ViewMode(val label: String, val description: String) {
     GRID("Grade", "2 a 5 colunas · pinça para ajustar"),
     LIST("Lista", "Pequena, média ou grande"),
     FEED("Feed", "1 coluna · proporção original"),
-    SPIRAL("Espiral", "Gire as fotos pela espiral 3D")
+    SPIRAL_TOP("Espiral por cima", "Fotos giram para dentro da tela · por álbum"),
+    SPIRAL_TORNADO("Espiral tornado", "Fotos sobem girando como um tornado · por álbum");
+
+    val isSpiral: Boolean get() = this == SPIRAL_TOP || this == SPIRAL_TORNADO
 }
 
 enum class ListSize(val short: String, val description: String) {

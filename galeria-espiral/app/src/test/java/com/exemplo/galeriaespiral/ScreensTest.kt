@@ -171,41 +171,12 @@ class ScreensTest {
     @Test fun listaM() { screen(mode = ViewMode.LIST, list = ListSize.MEDIUM); shot("04_lista_M") }
     @Test fun listaG() { screen(mode = ViewMode.LIST, list = ListSize.LARGE); shot("05_lista_G") }
     @Test fun feed() { screen(mode = ViewMode.FEED); shot("06_feed") }
-    @Test fun espiral() { screen(mode = ViewMode.SPIRAL); shot("07_espiral") }
+    @Test fun espiral() { screen(mode = ViewMode.SPIRAL_TOP); shot("07_espiral_por_cima") }
     @Test fun albumsP() { screen(tab = MainTab.ALBUMS, level = 0); shot("09_albuns_P") }
     @Test fun albumsM() { screen(tab = MainTab.ALBUMS, level = 1); shot("10_albuns_M") }
     @Test fun albumsG() { screen(tab = MainTab.ALBUMS, level = 2); shot("11_albuns_G") }
     @Test fun albumAberto() { screen(tab = MainTab.ALBUMS, album = "Câmera"); shot("12_album_aberto") }
     @Test fun visualizador() { screen(viewer = 2L); shot("13_visualizador") }
-
-    @Test
-    fun geometriaDaEspiral() {
-        screen(mode = ViewMode.SPIRAL)
-        for (i in 1..13) {
-            val nodes = rule.onAllNodesWithContentDescription("IMG_2026_%04d.jpg".format(i)).fetchSemanticsNodes()
-            nodes.forEach { println("TILE $i bounds=${it.boundsInRoot}") }
-        }
-    }
-
-    @Test
-    fun espiralTocarNaFotoEmFocoAbreOVisualizador() {
-        screen(mode = ViewMode.SPIRAL)
-        // Centro da foto em foco (medido em geometriaDaEspiral).
-        rule.onRoot().performTouchInput { click(Offset(390f, 1023f)) }
-        settle()
-        rule.onNodeWithContentDescription("Detalhes da foto").assertExists()
-    }
-
-    @Test
-    fun espiralTocarEmOutraFotoTrazParaFrente() {
-        screen(mode = ViewMode.SPIRAL)
-        rule.onNodeWithText("1 de 48", substring = true).assertExists()
-        // Centro da 3ª foto (à direita, mais ao fundo).
-        rule.onRoot().performTouchInput { click(Offset(611f, 690f)) }
-        settle()
-        rule.onNodeWithText("3 de 48", substring = true).assertExists()
-        shot("17_espiral_foto_3_em_foco")
-    }
 
     @Test
     fun semPermissao() {
@@ -221,11 +192,11 @@ class ScreensTest {
 
     @Test
     fun espiralArrastando() {
-        screen(mode = ViewMode.SPIRAL)
+        screen(mode = ViewMode.SPIRAL_TOP)
         rule.onNodeWithText("1 de 48 · Câmera", substring = true).assertExists()
         rule.onRoot().performTouchInput { swipeUp(startY = height * 0.72f, endY = height * 0.32f, durationMillis = 400) }
         settle()
-        shot("08_espiral_depois_de_arrastar")
+        shot("08_espiral_por_cima_depois_de_arrastar")
         // A posição mudou (o cartão não está mais na primeira foto).
         assertTrue(rule.onAllNodesWithText("1 de 48", substring = true).fetchSemanticsNodes().isEmpty())
     }
@@ -233,13 +204,93 @@ class ScreensTest {
     @Test
     fun menuTrocaDeModo() {
         screen()
-        // Abre o menu pelo botão do modo atual e escolhe Espiral.
+        // Abre o menu pelo botão do modo atual: aparecem os dois modos de espiral.
         rule.onNodeWithText("Grade").performClick()
         settle()
-        rule.onNodeWithText("Gire as fotos pela espiral 3D").assertExists()
-        rule.onNodeWithText("Espiral").performClick()
+        rule.onNodeWithText("Espiral por cima").assertExists()
+        rule.onNodeWithText("Espiral tornado").assertExists()
+        rule.onNodeWithText("Espiral por cima").performClick()
         settle()
         rule.onNodeWithText("Arraste para girar · toque para abrir").assertExists()
+        // Troca para o tornado pelo mesmo menu.
+        rule.onNodeWithText("Espiral por cima").performClick()
+        settle()
+        rule.onNodeWithText("Espiral tornado").performClick()
+        settle()
+        rule.onNodeWithText("Arraste para cima ou para baixo · toque para abrir").assertExists()
+    }
+
+    @Test fun espiralTornado() { screen(mode = ViewMode.SPIRAL_TORNADO); shot("18_espiral_tornado") }
+
+    @Test
+    fun tornadoArrastarParaCimaSobeAsFotos() {
+        screen(mode = ViewMode.SPIRAL_TORNADO)
+        rule.onNodeWithText("1 de 48", substring = true).assertExists()
+        rule.onRoot().performTouchInput { swipeUp(startY = height * 0.72f, endY = height * 0.40f, durationMillis = 400) }
+        settle()
+        shot("19_espiral_tornado_depois_de_arrastar")
+        assertTrue(rule.onAllNodesWithText("1 de 48", substring = true).fetchSemanticsNodes().isEmpty())
+    }
+
+    @Test
+    fun tornadoTocarNaFotoEmFocoAbreOVisualizador() {
+        screen(mode = ViewMode.SPIRAL_TORNADO)
+        val center = rule.onAllNodesWithContentDescription("IMG_2026_0001.jpg")[0].fetchSemanticsNode().boundsInRoot.center
+        rule.onRoot().performTouchInput { click(center) }
+        settle()
+        rule.onNodeWithContentDescription("Detalhes da foto").assertExists()
+    }
+
+    @Test
+    fun tornadoTocarEmOutraFotoTrazParaFrente() {
+        screen(mode = ViewMode.SPIRAL_TORNADO)
+        // A 2ª foto aparece logo abaixo/à direita da foto em foco. Fotos sobrepostas: vence a que está mais à frente.
+        val b = rule.onAllNodesWithContentDescription("IMG_2026_0002.jpg")[0].fetchSemanticsNode().boundsInRoot
+        val visiblePart = Offset(b.right - 20f, b.bottom - 20f)   // canto que não fica atrás da foto em foco
+        rule.onRoot().performTouchInput { click(visiblePart) }
+        settle()
+        rule.onNodeWithText("2 de 48", substring = true).assertExists()
+    }
+
+    @Test
+    fun espiralPorCimaFiltraPorAlbum() {
+        screen(mode = ViewMode.SPIRAL_TOP)
+        rule.onNodeWithContentDescription("Álbum da espiral: Todas as fotos").performClick()
+        settle()
+        rule.onNodeWithText("21 itens").performClick()   // item "Câmera" do menu
+        settle()
+        rule.onNodeWithText("1 de 21 · Câmera", substring = true).assertExists()
+        rule.onNodeWithContentDescription("Álbum da espiral: Câmera").assertExists()
+        shot("20_espiral_por_cima_album_camera")
+    }
+
+    @Test
+    fun tornadoFiltraPorAlbumEVoltaParaTodas() {
+        screen(mode = ViewMode.SPIRAL_TORNADO)
+        rule.onNodeWithContentDescription("Álbum da espiral: Todas as fotos").performClick()
+        settle()
+        rule.onNodeWithText("21 itens").performClick()
+        settle()
+        rule.onNodeWithText("1 de 21 · Câmera", substring = true).assertExists()
+        // Volta para todas as fotos pelo mesmo seletor.
+        rule.onNodeWithContentDescription("Álbum da espiral: Câmera").performClick()
+        settle()
+        rule.onNodeWithText("Todas as fotos").performClick()
+        settle()
+        rule.onNodeWithText("1 de 48", substring = true).assertExists()
+        shot("21_espiral_tornado_todas_as_fotos")
+    }
+
+    @Test
+    fun albumAbertoPelaAbaDeAlbunsTambemFiltraAEspiral() {
+        // Álbum aberto pela aba Álbuns: ao escolher "Todas as fotos" na espiral, volta para a aba Fotos.
+        screen(tab = MainTab.ALBUMS, mode = ViewMode.SPIRAL_TORNADO, album = "Câmera")
+        rule.onNodeWithText("1 de 21 · Câmera", substring = true).assertExists()
+        rule.onNodeWithContentDescription("Álbum da espiral: Câmera").performClick()
+        settle()
+        rule.onNodeWithText("Todas as fotos").performClick()
+        settle()
+        rule.onNodeWithText("1 de 48", substring = true).assertExists()
     }
 
     @Test

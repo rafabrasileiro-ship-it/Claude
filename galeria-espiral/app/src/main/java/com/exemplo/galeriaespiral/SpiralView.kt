@@ -35,7 +35,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -59,36 +58,53 @@ import coil.request.ImageRequest
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlin.math.abs
+import kotlin.math.ceil
 import kotlin.math.cos
 import kotlin.math.exp
+import kotlin.math.floor
 import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
 // ==========================================
-// MODO D: ESPIRAL 3D (TRIBUTO AO GALAXY S3)
+// MODOS DE ESPIRAL
 //
-// A foto em foco fica embaixo, grande. As seguintes giram para dentro da tela
-// numa espiral logarítmica, menores e mais apagadas. A geometria é medida em
-// "dp de projeto" (tela de 390 x 644) e escalada para o tamanho real.
+// TOP     "Espiral por cima": a foto em foco fica embaixo, grande. As seguintes giram para
+//         dentro da tela numa espiral logarítmica, menores e mais apagadas.
+// TORNADO "Espiral tornado": hélice vertical. As fotos sobem de baixo para cima girando em
+//         volta de um eixo, num funil que alarga no alto; as de trás ficam menores e escuras.
+//
+// A geometria é medida em "dp de projeto" (palco de 390 x 644) e escalada para o tamanho real.
+// Cada foto tem um deslocamento t = índice - posição (t = 0 é a foto em foco).
 // ==========================================
+
+enum class SpiralStyle { TOP, TORNADO }
 
 private const val TILE_DP = 165f
 private const val DESIGN_W = 390f
 private const val DESIGN_H = 644f
-private const val DRAG_DP_PER_ITEM = 70f
 
 private data class TileGeo(
-    val x: Float,          // deslocamento do centro, em dp de projeto
+    val x: Float,              // deslocamento do centro em relação à âncora, em dp de projeto
     val y: Float,
     val scale: Float,
-    val tilt: Float,       // graus
+    val squeeze: Float = 1f,   // achatamento horizontal (foto de lado no tornado)
+    val tilt: Float = 0f,      // graus
     val alpha: Float,
     val brightness: Float,
     val z: Float
 )
 
-private fun spiralGeo(d: Float): TileGeo {
+private class SpiralSpec(
+    val anchorY: Float,        // posição vertical da âncora, como fração da altura do palco
+    val tMin: Float,           // faixa de t desenhada
+    val tMax: Float,
+    val dragDpPerItem: Float,  // quanto o dedo precisa andar para avançar uma foto
+    val hint: String,
+    val geo: (Float) -> TileGeo
+)
+
+private fun topGeo(d: Float): TileGeo {
     if (d >= 0f) {
         val th = d * 0.8f
         val radius = 141f * exp(-0.095f * d)
@@ -105,25 +121,61 @@ private fun spiralGeo(d: Float): TileGeo {
     }
     // Foto que já passou: desce e some, vindo na direção de quem olha.
     val u = -d
-    return TileGeo(0f, 162f + u * 190f, 1.2f + u * 0.6f, 0f, (1f - u / 1.2f).coerceIn(0f, 1f), 1f, 130f)
+    return TileGeo(
+        x = 0f, y = 162f + u * 190f, scale = 1.2f + u * 0.6f,
+        alpha = (1f - u / 1.2f).coerceIn(0f, 1f), brightness = 1f, z = 130f
+    )
 }
 
+private fun tornadoGeo(t: Float): TileGeo {
+    val th = t * 0.62f                              // ~10 fotos por volta
+    val radius = 112f - 9f * t                      // funil: estreito embaixo (t > 0), largo no alto
+    val c = cos(th)
+    val depth = (c + 1f) / 2f                       // 1 = na frente, 0 = atrás
+    val base = if (t >= 0f) 1f - 0.045f * t else 1f + 0.03f * -t
+    val fadeTop = ((t + 5f) / 1.5f).coerceIn(0f, 1f)        // some ao sair pelo topo
+    val fadeBottom = ((6.8f - t) / 1.5f).coerceIn(0f, 1f)   // surge pela ponta de baixo
+    return TileGeo(
+        x = sin(th) * radius,
+        y = t * 46f - c * radius * 0.10f,           // as de trás ficam um pouco mais altas (visão levemente de cima)
+        scale = 0.9f * base * (0.55f + 0.45f * depth),
+        squeeze = 0.32f + 0.68f * abs(c),
+        alpha = (0.4f + 0.6f * depth) * fadeTop * fadeBottom,
+        brightness = 0.4f + 0.6f * depth,
+        z = depth * 100f
+    )
+}
+
+private val TopSpec = SpiralSpec(
+    anchorY = 0.36f, tMin = -1.4f, tMax = 11.5f, dragDpPerItem = 70f,
+    hint = "Arraste para girar · toque para abrir", geo = ::topGeo
+)
+
+private val TornadoSpec = SpiralSpec(
+    anchorY = 0.43f, tMin = -5f, tMax = 6.8f, dragDpPerItem = 50f,
+    hint = "Arraste para cima ou para baixo · toque para abrir", geo = ::tornadoGeo
+)
+
 @Composable
-fun GalaxyS3SpiralView(
+fun SpiralGallery(
+    style: SpiralStyle,
     items: List<MediaItem>,
     onItemClick: (MediaItem) -> Unit,
     modifier: Modifier = Modifier
 ) {
     if (items.isEmpty()) return
 
+    val spec = if (style == SpiralStyle.TOP) TopSpec else TornadoSpec
     val haptic = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     val density = LocalDensity.current.density
     val lastIndex = items.size - 1
 
-    var position by remember { mutableFloatStateOf(0f) }
-    var lastHaptic by remember { mutableIntStateOf(0) }
+    // Trocar de álbum (outra lista) volta ao começo; recarregar a mesma lista mantém a posição.
+    val listKey = remember(items) { items.size to items.first().id }
+    var position by remember(listKey) { mutableFloatStateOf(0f) }
+    var lastHaptic by remember(listKey) { mutableIntStateOf(0) }
     var animJob by remember { mutableStateOf<Job?>(null) }
     val velocity = remember { VelocityTracker() }
 
@@ -147,6 +199,13 @@ fun GalaxyS3SpiralView(
         }
     }
 
+    /** Índices que podem aparecer na posição atual. */
+    fun visibleIndices(): IntRange {
+        val lo = floor(position + spec.tMin).toInt().coerceAtLeast(0)
+        val hi = ceil(position + spec.tMax).toInt().coerceAtMost(lastIndex)
+        return lo..hi
+    }
+
     BoxWithConstraints(
         modifier = modifier
             .fillMaxSize()
@@ -163,19 +222,21 @@ fun GalaxyS3SpiralView(
         val k = min(widthPx / (DESIGN_W * density), heightPx / (DESIGN_H * density)).coerceIn(0.6f, 1.5f)
         val unit = density * k            // pixels por dp de projeto
         val cx = widthPx / 2f
-        val cy = heightPx * 0.36f
+        val cy = heightPx * spec.anchorY
         val halfTilePx = TILE_DP * density / 2f
 
         // Fio-guia: o caminho que as fotos percorrem.
         Canvas(modifier = Modifier.fillMaxSize()) {
             val path = Path()
-            var d = 0f
-            while (d <= 11.5f) {
-                val g = spiralGeo(d)
+            var t = if (style == SpiralStyle.TOP) 0f else spec.tMin + 0.5f
+            val end = if (style == SpiralStyle.TOP) spec.tMax else spec.tMax - 0.8f
+            var first = true
+            while (t <= end) {
+                val g = spec.geo(t)
                 val px = cx + g.x * unit
                 val py = cy + g.y * unit
-                if (d == 0f) path.moveTo(px, py) else path.lineTo(px, py)
-                d += 0.25f
+                if (first) { path.moveTo(px, py); first = false } else path.lineTo(px, py)
+                t += 0.2f
             }
             drawPath(
                 path = path,
@@ -191,27 +252,31 @@ fun GalaxyS3SpiralView(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .pointerInput(items.size, unit, cx, cy) {
+                .pointerInput(style, items.size, unit, cx, cy) {
                     detectTapGestures { tap ->
                         // Toca na foto mais à frente sob o dedo: em foco abre, senão traz para a frente.
-                        val first = (position.toInt() - 2).coerceAtLeast(0)
-                        val last = (position.toInt() + 12).coerceAtMost(lastIndex)
-                        for (i in first..last) {
-                            val d = i - position
-                            if (d < -1.4f || d > 11.5f) continue
-                            val g = spiralGeo(d)
+                        var best = -1
+                        var bestZ = -Float.MAX_VALUE
+                        for (i in visibleIndices()) {
+                            val t = i - position
+                            if (t < spec.tMin || t > spec.tMax) continue
+                            val g = spec.geo(t)
                             if (g.alpha < 0.3f) continue
-                            val half = halfTilePx * g.scale * k
+                            val halfH = halfTilePx * g.scale * k
+                            val halfW = halfH * g.squeeze
                             val tx = cx + g.x * unit
                             val ty = cy + g.y * unit
-                            if (abs(tap.x - tx) <= half && abs(tap.y - ty) <= half) {
-                                if (abs(d) < 0.5f) onItemClick(items[i]) else animateTo(i.toFloat())
-                                break
+                            if (abs(tap.x - tx) <= halfW && abs(tap.y - ty) <= halfH && g.z > bestZ) {
+                                best = i
+                                bestZ = g.z
                             }
+                        }
+                        if (best >= 0) {
+                            if (abs(best - position) < 0.5f) onItemClick(items[best]) else animateTo(best.toFloat())
                         }
                     }
                 }
-                .pointerInput(items.size, unit) {
+                .pointerInput(style, items.size, unit) {
                     detectDragGestures(
                         onDragStart = {
                             animJob?.cancel()
@@ -221,11 +286,11 @@ fun GalaxyS3SpiralView(
                             change.consume()
                             velocity.addPosition(change.uptimeMillis, change.position)
                             // Arrastar para cima (ou para a esquerda) avança na espiral.
-                            setPosition(position - (drag.y + drag.x * 0.6f) / (DRAG_DP_PER_ITEM * unit))
+                            setPosition(position - (drag.y + drag.x * 0.6f) / (spec.dragDpPerItem * unit))
                         },
                         onDragEnd = {
                             val v = velocity.calculateVelocity()
-                            val itemsPerSecond = (v.y + v.x * 0.6f) / (DRAG_DP_PER_ITEM * unit)
+                            val itemsPerSecond = (v.y + v.x * 0.6f) / (spec.dragDpPerItem * unit)
                             val target = position - (itemsPerSecond * 0.25f).coerceIn(-6f, 6f)
                             animateTo(target.roundToInt().toFloat())
                         },
@@ -233,16 +298,13 @@ fun GalaxyS3SpiralView(
                     )
                 }
         ) {
-            val first = (position.toInt() - 2).coerceAtLeast(0)
-            val last = (position.toInt() + 12).coerceAtMost(lastIndex)
-            // Desenha das mais distantes para as mais próximas.
-            for (i in last downTo first) {
-                val d = i - position
-                if (d < -1.4f || d > 11.5f) continue
-                val g = spiralGeo(d)
+            for (i in visibleIndices()) {
+                val t = i - position
+                if (t < spec.tMin || t > spec.tMax) continue
+                val g = spec.geo(t)
                 val media = items[i]
                 key(media.id) {
-                    val focused = abs(d) < 0.5f
+                    val focused = abs(t) < 0.5f
                     val shape = RoundedCornerShape(14.dp)
                     val request = remember(media.uri) {
                         ImageRequest.Builder(context).data(media.uri).size(400).build()
@@ -254,7 +316,7 @@ fun GalaxyS3SpiralView(
                             .graphicsLayer {
                                 translationX = cx + g.x * unit - halfTilePx
                                 translationY = cy + g.y * unit - halfTilePx
-                                scaleX = g.scale * k
+                                scaleX = g.scale * k * g.squeeze
                                 scaleY = g.scale * k
                                 alpha = g.alpha
                                 rotationZ = g.tilt
@@ -286,7 +348,7 @@ fun GalaxyS3SpiralView(
         }
 
         Text(
-            text = "Arraste para girar · toque para abrir",
+            text = spec.hint,
             fontSize = 13.sp,
             color = Muted,
             modifier = Modifier.align(Alignment.TopCenter).padding(top = 12.dp)
