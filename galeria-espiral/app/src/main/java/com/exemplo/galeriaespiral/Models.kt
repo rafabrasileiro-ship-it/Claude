@@ -1,0 +1,128 @@
+package com.exemplo.galeriaespiral
+
+import android.net.Uri
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
+
+// ==========================================
+// MODELOS DE DADOS E ENUMS
+// ==========================================
+
+data class MediaItem(
+    val id: Long,
+    val uri: Uri,
+    val name: String,
+    val dateMillis: Long,
+    val bucketName: String,
+    val sizeBytes: Long,
+    val width: Int,
+    val height: Int,
+    val isVideo: Boolean,
+    val durationMs: Long
+) {
+    val aspectRatio: Float
+        get() = if (width > 0 && height > 0) width.toFloat() / height.toFloat() else 1.333f
+}
+
+data class AlbumItem(
+    val name: String,
+    val coverUri: Uri,
+    val count: Int,
+    val items: List<MediaItem>
+)
+
+data class DayGroup(
+    val label: String,
+    val items: List<MediaItem>
+)
+
+enum class ViewMode(val label: String, val description: String) {
+    GRID("Grade", "2 a 5 colunas · pinça para ajustar"),
+    LIST("Lista", "Pequena, média ou grande"),
+    FEED("Feed", "1 coluna · proporção original"),
+    SPIRAL("Espiral", "Gire as fotos pela espiral 3D")
+}
+
+enum class ListSize(val short: String, val description: String) {
+    SMALL("P", "Lista pequena"),
+    MEDIUM("M", "Lista média"),
+    LARGE("G", "Lista grande")
+}
+
+enum class MainTab { PHOTOS, ALBUMS }
+
+val AlbumPreviewNames = listOf("Pequena", "Média", "Grande")
+
+// ==========================================
+// FORMATAÇÃO (pt-BR) — usada só na thread principal
+// ==========================================
+
+object Fmt {
+    private val locale: Locale = Locale.forLanguageTag("pt-BR")
+    private val dayShortFmt = SimpleDateFormat("EEE, d 'de' MMM", locale)
+    private val dayFullFmt = SimpleDateFormat("EEE, d 'de' MMM 'de' yyyy", locale)
+    private val timeFmt = SimpleDateFormat("HH:mm", locale)
+
+    fun dayIndex(millis: Long): Long {
+        val offset = TimeZone.getDefault().getOffset(millis)
+        return Math.floorDiv(millis + offset, 86_400_000L)
+    }
+
+    fun dayLabel(millis: Long): String {
+        val diff = dayIndex(System.currentTimeMillis()) - dayIndex(millis)
+        return when (diff) {
+            0L -> "Hoje"
+            1L -> "Ontem"
+            else -> dayShortFmt.format(Date(millis))
+        }
+    }
+
+    /** "Hoje", "Ontem" ou "25 nov." — para listas compactas. */
+    fun dayCompact(millis: Long): String {
+        val diff = dayIndex(System.currentTimeMillis()) - dayIndex(millis)
+        return when (diff) {
+            0L -> "Hoje"
+            1L -> "Ontem"
+            else -> SimpleDateFormat("d MMM", locale).format(Date(millis))
+        }
+    }
+
+    fun dayFull(millis: Long): String = dayFullFmt.format(Date(millis))
+
+    fun time(millis: Long): String = timeFmt.format(Date(millis))
+
+    fun size(bytes: Long): String {
+        val mb = bytes / (1024.0 * 1024.0)
+        return if (mb >= 1.0) String.format(locale, "%.1f MB", mb)
+        else String.format(locale, "%d KB", bytes / 1024)
+    }
+
+    fun resolution(item: MediaItem): String =
+        if (item.width > 0 && item.height > 0) "${item.width}×${item.height}" else "—"
+
+    fun duration(ms: Long): String {
+        val total = ms / 1000
+        return String.format(locale, "%d:%02d", total / 60, total % 60)
+    }
+}
+
+fun groupByDay(items: List<MediaItem>): List<DayGroup> {
+    val result = ArrayList<DayGroup>()
+    var currentKey = Long.MIN_VALUE
+    var currentLabel = ""
+    var bucket = ArrayList<MediaItem>()
+    for (media in items) {
+        val key = Fmt.dayIndex(media.dateMillis)
+        if (key != currentKey) {
+            if (bucket.isNotEmpty()) result.add(DayGroup(currentLabel, bucket))
+            bucket = ArrayList()
+            currentKey = key
+            currentLabel = Fmt.dayLabel(media.dateMillis)
+        }
+        bucket.add(media)
+    }
+    if (bucket.isNotEmpty()) result.add(DayGroup(currentLabel, bucket))
+    return result
+}

@@ -1,0 +1,476 @@
+package com.exemplo.galeriaespiral
+
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ViewList
+import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Cyclone
+import androidx.compose.material.icons.filled.Folder
+import androidx.compose.material.icons.filled.GridView
+import androidx.compose.material.icons.filled.PhotoLibrary
+import androidx.compose.material.icons.filled.PhotoSizeSelectLarge
+import androidx.compose.material.icons.filled.PhotoSizeSelectSmall
+import androidx.compose.material.icons.filled.ViewAgenda
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import kotlin.math.roundToInt
+
+// ==========================================
+// TELA PRINCIPAL
+// ==========================================
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun GalleryApp() {
+    val context = LocalContext.current
+
+    var hasPermission by remember { mutableStateOf(checkMediaPermission(context)) }
+    var mediaList by remember { mutableStateOf<List<MediaItem>>(emptyList()) }
+    var loaded by remember { mutableStateOf(false) }
+    var reloadTick by remember { mutableIntStateOf(0) }
+
+    val prefs = remember { context.getSharedPreferences("galeria", Context.MODE_PRIVATE) }
+    var favorites by remember {
+        mutableStateOf(
+            (prefs.getStringSet("favorites", emptySet()) ?: emptySet())
+                .mapNotNull { it.toLongOrNull() }.toSet()
+        )
+    }
+    val toggleFavorite: (Long) -> Unit = { id ->
+        favorites = if (id in favorites) favorites - id else favorites + id
+        prefs.edit().putStringSet("favorites", favorites.map { it.toString() }.toSet()).apply()
+    }
+
+    val permissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { hasPermission = checkMediaPermission(context) }
+
+    LaunchedEffect(Unit) {
+        if (!hasPermission) permissionLauncher.launch(mediaPermissions())
+    }
+    // Recarrega ao voltar para o app (fotos novas, edições, mudança de permissão).
+    LifecycleEventEffect(Lifecycle.Event.ON_START) {
+        hasPermission = checkMediaPermission(context)
+        reloadTick++
+    }
+    LaunchedEffect(hasPermission, reloadTick) {
+        if (hasPermission) {
+            mediaList = loadDeviceMedia(context)
+            loaded = true
+        }
+    }
+
+    GalleryScreen(
+        hasPermission = hasPermission,
+        loaded = loaded,
+        mediaList = mediaList,
+        favorites = favorites,
+        onToggleFavorite = toggleFavorite,
+        onRequestPermission = { permissionLauncher.launch(mediaPermissions()) }
+    )
+}
+
+/** Toda a interface, sem acesso ao sistema: recebe os dados prontos (facilita testar a tela). */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun GalleryScreen(
+    hasPermission: Boolean,
+    loaded: Boolean,
+    mediaList: List<MediaItem>,
+    favorites: Set<Long>,
+    onToggleFavorite: (Long) -> Unit,
+    onRequestPermission: () -> Unit,
+    initialTab: MainTab = MainTab.PHOTOS,
+    initialMode: ViewMode = ViewMode.GRID,
+    initialColumns: Int = 3,
+    initialListSize: ListSize = ListSize.MEDIUM,
+    initialAlbumLevel: Int = 1, // 0 = pequena, 1 = média, 2 = grande
+    initialAlbumName: String? = null,
+    initialViewerId: Long? = null
+) {
+    var selectedTab by rememberSaveable { mutableStateOf(initialTab) }
+    var viewMode by rememberSaveable { mutableStateOf(initialMode) }
+    var gridColumns by rememberSaveable { mutableIntStateOf(initialColumns) }
+    var listSize by rememberSaveable { mutableStateOf(initialListSize) }
+    var albumLevel by rememberSaveable { mutableIntStateOf(initialAlbumLevel) }
+    var selectedAlbumName by rememberSaveable { mutableStateOf(initialAlbumName) }
+    var viewerId by rememberSaveable { mutableStateOf(initialViewerId) }
+
+    val albums = remember(mediaList) {
+        mediaList.groupBy { it.bucketName }
+            .map { (name, items) ->
+                AlbumItem(name = name, coverUri = items.first().uri, count = items.size, items = items)
+            }
+            .sortedWith(compareByDescending<AlbumItem> { it.count }.thenBy { it.name })
+    }
+    val selectedAlbum = albums.firstOrNull { it.name == selectedAlbumName }
+    val inAlbum = selectedAlbum != null
+    val activeItems = selectedAlbum?.items ?: mediaList
+    val viewerIndex = viewerId?.let { id -> activeItems.indexOfFirst { it.id == id } } ?: -1
+
+    BackHandler(enabled = inAlbum && viewerIndex < 0) { selectedAlbumName = null }
+
+    Box(modifier = Modifier.fillMaxSize()) {
+        Scaffold(
+            containerColor = Color.Black,
+            topBar = {
+                TopAppBar(
+                    title = {
+                        Text(
+                            text = when {
+                                selectedAlbum != null -> selectedAlbum.name
+                                selectedTab == MainTab.PHOTOS -> "Galeria"
+                                else -> "Álbuns"
+                            },
+                            fontSize = 22.sp,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1
+                        )
+                    },
+                    navigationIcon = {
+                        if (inAlbum) {
+                            IconButton(onClick = { selectedAlbumName = null }) {
+                                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Voltar para álbuns")
+                            }
+                        }
+                    },
+                    actions = {
+                        if (hasPermission && (selectedTab == MainTab.PHOTOS || inAlbum)) {
+                            ViewModeSelector(currentMode = viewMode, onModeSelected = { viewMode = it })
+                            Spacer(Modifier.width(8.dp))
+                        }
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = BarColor,
+                        titleContentColor = Color.White,
+                        navigationIconContentColor = Color.White,
+                        actionIconContentColor = Color.White
+                    )
+                )
+            },
+            bottomBar = {
+                if (!inAlbum) {
+                    NavigationBar(containerColor = Color(0xFF121212)) {
+                        NavigationBarItem(
+                            selected = selectedTab == MainTab.PHOTOS,
+                            onClick = { selectedTab = MainTab.PHOTOS },
+                            icon = { Icon(Icons.Default.PhotoLibrary, contentDescription = null) },
+                            label = { Text("Fotos", fontSize = 12.sp) },
+                            colors = NavigationBarItemDefaults.colors(
+                                indicatorColor = MaterialTheme.colorScheme.secondaryContainer
+                            )
+                        )
+                        NavigationBarItem(
+                            selected = selectedTab == MainTab.ALBUMS,
+                            onClick = { selectedTab = MainTab.ALBUMS },
+                            icon = { Icon(Icons.Default.Folder, contentDescription = null) },
+                            label = { Text("Álbuns", fontSize = 12.sp) },
+                            colors = NavigationBarItemDefaults.colors(
+                                indicatorColor = MaterialTheme.colorScheme.secondaryContainer
+                            )
+                        )
+                    }
+                }
+            }
+        ) { padding ->
+            Column(modifier = Modifier.fillMaxSize().padding(padding)) {
+                when {
+                    !hasPermission -> PermissionPrompt(
+                        onRequest = onRequestPermission,
+                        modifier = Modifier.weight(1f).fillMaxWidth()
+                    )
+                    !loaded -> Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                        CircularProgressIndicator()
+                    }
+                    else -> {
+                        val showAlbums = selectedTab == MainTab.ALBUMS && !inAlbum
+                        if (showAlbums) {
+                            AlbumsSubBar(level = albumLevel, onLevelChange = { albumLevel = it })
+                        } else {
+                            PhotosSubBar(
+                                count = activeItems.size,
+                                viewMode = viewMode,
+                                columns = gridColumns,
+                                onColumnsChange = { gridColumns = it },
+                                listSize = listSize,
+                                onListSizeChange = { listSize = it }
+                            )
+                        }
+                        Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                            when {
+                                showAlbums -> AlbumsScreen(
+                                    albums = albums,
+                                    level = albumLevel,
+                                    onAlbumClick = { selectedAlbumName = it.name }
+                                )
+                                activeItems.isEmpty() -> Text(
+                                    text = "Nenhuma foto ou vídeo encontrado",
+                                    color = Muted,
+                                    modifier = Modifier.align(Alignment.Center)
+                                )
+                                else -> when (viewMode) {
+                                    ViewMode.GRID -> PinchablePhotoGrid(
+                                        items = activeItems,
+                                        columns = gridColumns,
+                                        onColumnsChange = { gridColumns = it },
+                                        onItemClick = { viewerId = it.id }
+                                    )
+                                    ViewMode.LIST -> MediaListView(
+                                        items = activeItems,
+                                        size = listSize,
+                                        onItemClick = { viewerId = it.id }
+                                    )
+                                    ViewMode.FEED -> AspectRatioFeedList(
+                                        items = activeItems,
+                                        onItemClick = { viewerId = it.id }
+                                    )
+                                    ViewMode.SPIRAL -> GalaxyS3SpiralView(
+                                        items = activeItems,
+                                        onItemClick = { viewerId = it.id }
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Visualizador em tela cheia, por cima de tudo (inclusive das barras).
+        if (viewerIndex >= 0) {
+            PhotoViewer(
+                items = activeItems,
+                startIndex = viewerIndex,
+                favorites = favorites,
+                onToggleFavorite = onToggleFavorite,
+                onClose = { viewerId = null }
+            )
+        }
+    }
+}
+
+// ==========================================
+// SELETOR DE MODO DE VISUALIZAÇÃO
+// ==========================================
+
+fun iconFor(mode: ViewMode): ImageVector = when (mode) {
+    ViewMode.GRID -> Icons.Default.GridView
+    ViewMode.LIST -> Icons.AutoMirrored.Filled.ViewList
+    ViewMode.FEED -> Icons.Default.ViewAgenda
+    ViewMode.SPIRAL -> Icons.Default.Cyclone
+}
+
+@Composable
+fun ViewModeSelector(currentMode: ViewMode, onModeSelected: (ViewMode) -> Unit) {
+    var expanded by remember { mutableStateOf(false) }
+
+    Box {
+        FilledTonalButton(
+            onClick = { expanded = true },
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(start = 12.dp, end = 8.dp)
+        ) {
+            Icon(iconFor(currentMode), contentDescription = null, modifier = Modifier.size(20.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(currentMode.label, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+            Icon(Icons.Default.ArrowDropDown, contentDescription = null, modifier = Modifier.size(20.dp))
+        }
+
+        DropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false },
+            modifier = Modifier.width(284.dp).background(Color(0xFF1F2024))
+        ) {
+            ViewMode.entries.forEach { mode ->
+                DropdownMenuItem(
+                    text = {
+                        Column {
+                            Text(mode.label, fontSize = 16.sp, fontWeight = FontWeight.Medium)
+                            Text(mode.description, fontSize = 12.sp, color = Color(0xFFB4B8BF))
+                        }
+                    },
+                    leadingIcon = { Icon(iconFor(mode), contentDescription = null) },
+                    trailingIcon = {
+                        if (mode == currentMode) {
+                            Icon(Icons.Default.Check, contentDescription = "Selecionado", tint = Accent)
+                        }
+                    },
+                    onClick = {
+                        onModeSelected(mode)
+                        expanded = false
+                    }
+                )
+            }
+        }
+    }
+}
+
+// ==========================================
+// SUB-BARRAS (contagem + controles de tamanho)
+// ==========================================
+
+@Composable
+fun PhotosSubBar(
+    count: Int,
+    viewMode: ViewMode,
+    columns: Int,
+    onColumnsChange: (Int) -> Unit,
+    listSize: ListSize,
+    onListSizeChange: (ListSize) -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(BarColor)
+            .height(52.dp)
+            .padding(horizontal = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Text(
+            text = if (count == 1) "1 item" else "$count itens",
+            fontSize = 14.sp,
+            color = Muted
+        )
+        when (viewMode) {
+            ViewMode.GRID -> {
+                val options = listOf(2, 3, 4, 5)
+                SingleChoiceSegmentedButtonRow {
+                    options.forEachIndexed { index, col ->
+                        SegmentedButton(
+                            selected = columns == col,
+                            onClick = { onColumnsChange(col) },
+                            shape = SegmentedButtonDefaults.itemShape(index, options.size),
+                            icon = {},
+                            label = { Text("$col×", fontSize = 14.sp) }
+                        )
+                    }
+                }
+            }
+            ViewMode.LIST -> {
+                val options = ListSize.entries
+                SingleChoiceSegmentedButtonRow {
+                    options.forEachIndexed { index, size ->
+                        SegmentedButton(
+                            selected = listSize == size,
+                            onClick = { onListSizeChange(size) },
+                            shape = SegmentedButtonDefaults.itemShape(index, options.size),
+                            icon = {},
+                            label = { Text(size.short, fontSize = 14.sp) }
+                        )
+                    }
+                }
+            }
+            ViewMode.FEED -> Text("Proporção original", fontSize = 13.sp, color = Muted)
+            ViewMode.SPIRAL -> Text("Arraste para girar", fontSize = 13.sp, color = Muted)
+        }
+    }
+}
+
+@Composable
+fun AlbumsSubBar(level: Int, onLevelChange: (Int) -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(BarColor)
+            .height(52.dp)
+            .padding(horizontal = 16.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(Icons.Default.PhotoSizeSelectSmall, contentDescription = null, tint = Muted)
+        Slider(
+            value = level.toFloat(),
+            onValueChange = { onLevelChange(it.roundToInt().coerceIn(0, 2)) },
+            valueRange = 0f..2f,
+            steps = 1,
+            modifier = Modifier.weight(1f).padding(horizontal = 12.dp)
+        )
+        Icon(Icons.Default.PhotoSizeSelectLarge, contentDescription = null, tint = Color.White)
+        Text(
+            text = AlbumPreviewNames[level.coerceIn(0, 2)],
+            fontSize = 13.sp,
+            fontWeight = FontWeight.Medium,
+            color = Color(0xFFD6E3FF),
+            modifier = Modifier.width(64.dp).padding(start = 8.dp)
+        )
+    }
+}
+
+// ==========================================
+// PERMISSÃO NEGADA
+// ==========================================
+
+@Composable
+fun PermissionPrompt(onRequest: () -> Unit, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    Column(
+        modifier = modifier.padding(24.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text("Permissão necessária para exibir suas fotos e vídeos", fontSize = 16.sp)
+        Spacer(Modifier.height(16.dp))
+        Button(onClick = onRequest) { Text("Conceder acesso") }
+        TextButton(onClick = {
+            context.startActivity(
+                Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null))
+            )
+        }) { Text("Abrir configurações do app") }
+    }
+}

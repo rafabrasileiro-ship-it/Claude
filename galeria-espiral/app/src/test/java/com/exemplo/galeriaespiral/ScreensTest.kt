@@ -1,0 +1,264 @@
+package com.exemplo.galeriaespiral
+
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.LinearGradient
+import android.graphics.Paint
+import android.graphics.Shader
+import android.graphics.drawable.BitmapDrawable
+import android.net.Uri
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
+import androidx.test.core.app.ApplicationProvider
+import coil.Coil
+import coil.ImageLoader
+import coil.decode.DataSource
+import coil.intercept.Interceptor
+import coil.request.ImageResult
+import coil.request.SuccessResult
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowLooper
+import java.util.concurrent.TimeUnit
+import java.io.File
+
+/** Troca o carregamento real de imagens por "fotos" geradas (céu, sol e colinas) para os testes. */
+private class FakePhotoInterceptor(private val context: Context) : Interceptor {
+    override suspend fun intercept(chain: Interceptor.Chain): ImageResult {
+        val id = (chain.request.data as? Uri)?.lastPathSegment?.toLongOrNull() ?: 0L
+        val palettes = listOf(
+            intArrayOf(0xFF2B3A6B.toInt(), 0xFFF4A35C.toInt(), 0xFF1F1630.toInt()),
+            intArrayOf(0xFF78B6EA.toInt(), 0xFFE3F3FF.toInt(), 0xFF2F6B3B.toInt()),
+            intArrayOf(0xFF1B1038.toInt(), 0xFFF08A6B.toInt(), 0xFF120A24.toInt()),
+            intArrayOf(0xFFF0A363.toInt(), 0xFFFDE7BD.toInt(), 0xFF8E4F2A.toInt()),
+            intArrayOf(0xFF0F2E3F.toInt(), 0xFFF3C98B.toInt(), 0xFF0A1B26.toInt()),
+            intArrayOf(0xFFAAB9C9.toInt(), 0xFFEAEEF2.toInt(), 0xFF4A5A6B.toInt())
+        )
+        val p = palettes[(id % palettes.size).toInt()]
+        val bmp = Bitmap.createBitmap(96, 96, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bmp)
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+        paint.shader = LinearGradient(0f, 0f, 0f, 96f, p[0], p[1], Shader.TileMode.CLAMP)
+        canvas.drawRect(0f, 0f, 96f, 96f, paint)
+        paint.shader = null
+        paint.color = 0xFFFFF4C9.toInt()
+        canvas.drawCircle(20f + (id * 13 % 56), 30f, 7f, paint)
+        paint.color = p[2]
+        canvas.drawOval(-30f + (id * 7 % 40), 66f, 70f, 120f, paint)
+        canvas.drawOval(40f, 72f + (id % 5), 140f, 124f, paint)
+        return SuccessResult(
+            drawable = BitmapDrawable(context.resources, bmp),
+            request = chain.request,
+            dataSource = DataSource.MEMORY
+        )
+    }
+}
+
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], qualifiers = "w390dp-h844dp-xhdpi")
+class ScreensTest {
+    @get:Rule
+    val rule = createAndroidComposeRule<ComponentActivity>()
+
+    private val outDir = File("build/screens").apply { mkdirs() }
+
+    @Before
+    fun setUp() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        Coil.setImageLoader(
+            ImageLoader.Builder(context).components { add(FakePhotoInterceptor(context)) }.build()
+        )
+    }
+
+    private fun fakeMedia(n: Int = 48): List<MediaItem> {
+        val now = System.currentTimeMillis()
+        val ratios = listOf(1.333f, 0.75f, 1.778f, 1f, 1.5f, 0.667f)
+        val buckets = listOf("Câmera", "Câmera", "WhatsApp Images", "Capturas de tela", "Câmera", "Download", "Família")
+        return List(n) { i ->
+            val ratio = ratios[i % ratios.size]
+            val isVideo = i % 11 == 3
+            MediaItem(
+                id = (i + 1).toLong(),
+                uri = Uri.parse("content://media/external/images/media/${i + 1}"),
+                name = "IMG_2026_%04d.jpg".format(i + 1),
+                dateMillis = now - i * 7L * 3_600_000L,
+                bucketName = buckets[i % buckets.size],
+                sizeBytes = 1_200_000L + i * 97_000L,
+                width = 4000,
+                height = (4000 / ratio).toInt(),
+                isVideo = isVideo,
+                durationMs = if (isVideo) 12_000L + i * 1000L else 0L
+            )
+        }
+    }
+
+    private fun show(content: @Composable () -> Unit) {
+        rule.setContent {
+            GaleriaTheme { Surface(Modifier.fillMaxSize(), color = Color.Black) { content() } }
+        }
+        settle()
+    }
+
+    private fun settle() {
+        repeat(6) {
+            Thread.sleep(40)
+            rule.waitForIdle()
+        }
+        // O relógio do Robolectric fica parado: avança para o crossfade do Coil terminar.
+        ShadowLooper.idleMainLooper(700, TimeUnit.MILLISECONDS)
+        rule.waitForIdle()
+    }
+
+    private fun shot(name: String) {
+        settle()
+        // Desenho de aquecimento: o crossfade do Coil só começa no primeiro desenho.
+        val view = rule.activity.window.decorView
+        val w = if (view.width > 0) view.width else 780
+        val h = if (view.height > 0) view.height else 1688
+        view.draw(Canvas(Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)))
+        ShadowLooper.idleMainLooper(800, TimeUnit.MILLISECONDS)
+        rule.waitForIdle()
+        val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        view.draw(Canvas(bitmap))
+        File(outDir, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    private fun screen(
+        media: List<MediaItem> = fakeMedia(),
+        tab: MainTab = MainTab.PHOTOS,
+        mode: ViewMode = ViewMode.GRID,
+        columns: Int = 3,
+        list: ListSize = ListSize.MEDIUM,
+        level: Int = 1,
+        album: String? = null,
+        viewer: Long? = null
+    ) = show {
+        GalleryScreen(
+            hasPermission = true, loaded = true, mediaList = media,
+            favorites = setOf(2L), onToggleFavorite = {}, onRequestPermission = {},
+            initialTab = tab, initialMode = mode, initialColumns = columns,
+            initialListSize = list, initialAlbumLevel = level,
+            initialAlbumName = album, initialViewerId = viewer
+        )
+    }
+
+    @Test fun grade3() { screen(); shot("01_grade_3") }
+    @Test fun grade5() { screen(columns = 5); shot("02_grade_5") }
+    @Test fun listaP() { screen(mode = ViewMode.LIST, list = ListSize.SMALL); shot("03_lista_P") }
+    @Test fun listaM() { screen(mode = ViewMode.LIST, list = ListSize.MEDIUM); shot("04_lista_M") }
+    @Test fun listaG() { screen(mode = ViewMode.LIST, list = ListSize.LARGE); shot("05_lista_G") }
+    @Test fun feed() { screen(mode = ViewMode.FEED); shot("06_feed") }
+    @Test fun espiral() { screen(mode = ViewMode.SPIRAL); shot("07_espiral") }
+    @Test fun albumsP() { screen(tab = MainTab.ALBUMS, level = 0); shot("09_albuns_P") }
+    @Test fun albumsM() { screen(tab = MainTab.ALBUMS, level = 1); shot("10_albuns_M") }
+    @Test fun albumsG() { screen(tab = MainTab.ALBUMS, level = 2); shot("11_albuns_G") }
+    @Test fun albumAberto() { screen(tab = MainTab.ALBUMS, album = "Câmera"); shot("12_album_aberto") }
+    @Test fun visualizador() { screen(viewer = 2L); shot("13_visualizador") }
+
+    @Test
+    fun geometriaDaEspiral() {
+        screen(mode = ViewMode.SPIRAL)
+        for (i in 1..13) {
+            val nodes = rule.onAllNodesWithContentDescription("IMG_2026_%04d.jpg".format(i)).fetchSemanticsNodes()
+            nodes.forEach { println("TILE $i bounds=${it.boundsInRoot}") }
+        }
+    }
+
+    @Test
+    fun espiralTocarNaFotoEmFocoAbreOVisualizador() {
+        screen(mode = ViewMode.SPIRAL)
+        // Centro da foto em foco (medido em geometriaDaEspiral).
+        rule.onRoot().performTouchInput { click(Offset(390f, 1023f)) }
+        settle()
+        rule.onNodeWithContentDescription("Detalhes da foto").assertExists()
+    }
+
+    @Test
+    fun espiralTocarEmOutraFotoTrazParaFrente() {
+        screen(mode = ViewMode.SPIRAL)
+        rule.onNodeWithText("1 de 48", substring = true).assertExists()
+        // Centro da 3ª foto (à direita, mais ao fundo).
+        rule.onRoot().performTouchInput { click(Offset(611f, 690f)) }
+        settle()
+        rule.onNodeWithText("3 de 48", substring = true).assertExists()
+        shot("17_espiral_foto_3_em_foco")
+    }
+
+    @Test
+    fun semPermissao() {
+        show {
+            GalleryScreen(
+                hasPermission = false, loaded = false, mediaList = emptyList(),
+                favorites = emptySet(), onToggleFavorite = {}, onRequestPermission = {}
+            )
+        }
+        rule.onNodeWithText("Conceder acesso").assertExists()
+        shot("14_sem_permissao")
+    }
+
+    @Test
+    fun espiralArrastando() {
+        screen(mode = ViewMode.SPIRAL)
+        rule.onNodeWithText("1 de 48 · Câmera", substring = true).assertExists()
+        rule.onRoot().performTouchInput { swipeUp(startY = height * 0.72f, endY = height * 0.32f, durationMillis = 400) }
+        settle()
+        shot("08_espiral_depois_de_arrastar")
+        // A posição mudou (o cartão não está mais na primeira foto).
+        assertTrue(rule.onAllNodesWithText("1 de 48", substring = true).fetchSemanticsNodes().isEmpty())
+    }
+
+    @Test
+    fun menuTrocaDeModo() {
+        screen()
+        // Abre o menu pelo botão do modo atual e escolhe Espiral.
+        rule.onNodeWithText("Grade").performClick()
+        settle()
+        rule.onNodeWithText("Gire as fotos pela espiral 3D").assertExists()
+        rule.onNodeWithText("Espiral").performClick()
+        settle()
+        rule.onNodeWithText("Arraste para girar · toque para abrir").assertExists()
+    }
+
+    @Test
+    fun tocarNaFotoAbreVisualizadorEInfo() {
+        screen()
+        rule.onAllNodesWithContentDescription("IMG_2026_0001.jpg")[0].performClick()
+        settle()
+        rule.onNodeWithContentDescription("Detalhes da foto").assertExists()
+        rule.onNodeWithContentDescription("Detalhes da foto").performClick()
+        settle()
+        rule.onNodeWithText("Resolução").assertExists()
+        shot("15_visualizador_detalhes")
+    }
+
+    @Test
+    fun selecionaTamanhoDaLista() {
+        screen(mode = ViewMode.LIST)
+        rule.onNodeWithText("G").performClick()
+        settle()
+        shot("16_lista_trocada_para_G")
+    }
+}
