@@ -37,6 +37,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -197,6 +198,7 @@ fun SpiralGallery(
     }
 
     // Trocar de álbum (outra lista) volta ao começo; recarregar a mesma lista mantém a posição.
+    val currentItems by rememberUpdatedState(items)   // os gestos sempre abrem a foto da lista atual
     val listKey = remember(items) { items.size to items.first().id }
     var position by remember(listKey) { mutableFloatStateOf(0f) }
     var lastHaptic by remember(listKey) { mutableIntStateOf(0) }
@@ -301,7 +303,7 @@ fun SpiralGallery(
                             return best
                         }
                         val hit = frontmostAt(0f).takeIf { it >= 0 } ?: frontmostAt(slop)
-                        if (hit >= 0) onItemClick(items[hit])
+                        if (hit >= 0) onItemClick(currentItems[hit])
                     }
                 }
                 .pointerInput(style, items.size, unit) {

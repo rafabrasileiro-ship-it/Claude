@@ -105,7 +105,8 @@ enum class TwSection(val label: String) {
     FEED("Feed"),
     TIMELINE("Linha do tempo"),
     SPIRAL_TOP("Espiral por cima"),
-    SPIRAL_TORNADO("Espiral tornado")
+    SPIRAL_TORNADO("Espiral tornado"),
+    BOARD("Tabuleiro")
 }
 
 private val TwBlueTop = Color(0xFF3076B3)

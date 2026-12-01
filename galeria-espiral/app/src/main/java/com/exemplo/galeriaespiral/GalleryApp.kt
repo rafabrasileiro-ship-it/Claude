@@ -38,6 +38,7 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.PhotoSizeSelectLarge
 import androidx.compose.material.icons.filled.PhotoSizeSelectSmall
 import androidx.compose.material.icons.filled.ViewAgenda
+import androidx.compose.material.icons.filled.ViewComfy
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
@@ -164,7 +165,7 @@ fun GalleryScreen(
     onToggleFavorite: (Long) -> Unit,
     onRequestPermission: () -> Unit,
     initialTab: MainTab = MainTab.PHOTOS,
-    initialMode: ViewMode = ViewMode.GRID,
+    initialMode: ViewMode = DefaultViewMode,   // o app abre no espiral tornado
     initialColumns: Int = 3,
     initialListSize: ListSize = ListSize.MEDIUM,
     initialAlbumLevel: Int = 1, // 0 = pequena, 1 = média, 2 = grande
@@ -225,6 +226,7 @@ fun GalleryScreen(
                         ViewMode.TIMELINE -> TwSection.TIMELINE
                         ViewMode.SPIRAL_TOP -> TwSection.SPIRAL_TOP
                         ViewMode.SPIRAL_TORNADO -> TwSection.SPIRAL_TORNADO
+                        ViewMode.BOARD -> TwSection.BOARD
                     }
                     TwActionBar(
                         title = if (selectedAlbum != null) "${selectedAlbum.name} (${selectedAlbum.count})" else section.label,
@@ -240,6 +242,7 @@ fun GalleryScreen(
                                 TwSection.TIMELINE -> { selectedTab = MainTab.PHOTOS; viewMode = ViewMode.TIMELINE }
                                 TwSection.SPIRAL_TOP -> { selectedTab = MainTab.PHOTOS; viewMode = ViewMode.SPIRAL_TOP }
                                 TwSection.SPIRAL_TORNADO -> { selectedTab = MainTab.PHOTOS; viewMode = ViewMode.SPIRAL_TORNADO }
+                                TwSection.BOARD -> { selectedTab = MainTab.PHOTOS; viewMode = ViewMode.BOARD }
                             }
                         },
                         onSwitchStyle = { onStyleChange(GalleryStyle.MODERN) }
@@ -432,6 +435,10 @@ fun GalleryScreen(
                                             onItemClick = { viewerId = it.id }
                                         )
                                     }
+                                    ViewMode.BOARD -> BoardGallery(
+                                        items = activeItems,
+                                        onItemClick = { viewerId = it.id }
+                                    )
                                 }
                             }
                         }
@@ -468,6 +475,7 @@ fun iconFor(mode: ViewMode): ImageVector = when (mode) {
     ViewMode.TIMELINE -> Icons.Default.Timeline
     ViewMode.SPIRAL_TOP -> Icons.Default.Cyclone
     ViewMode.SPIRAL_TORNADO -> Icons.Default.Tornado
+    ViewMode.BOARD -> Icons.Default.ViewComfy
 }
 
 @Composable
@@ -590,24 +598,32 @@ fun PhotosSubBar(
             }
             ViewMode.FEED -> Text("Proporção original", fontSize = 13.sp, color = Muted)
             ViewMode.TIMELINE -> Text("Mais recentes primeiro", fontSize = 13.sp, color = Muted)
-            // Os dois modos de espiral podem ser vistos por álbum.
+            // Os dois modos de espiral e o tabuleiro podem ser vistos por álbum.
             ViewMode.SPIRAL_TOP, ViewMode.SPIRAL_TORNADO -> AlbumSelector(
                 albums = albums,
                 totalCount = totalCount,
                 selectedName = selectedAlbumName,
                 onSelected = onAlbumSelected
             )
+            ViewMode.BOARD -> AlbumSelector(
+                albums = albums,
+                totalCount = totalCount,
+                selectedName = selectedAlbumName,
+                onSelected = onAlbumSelected,
+                target = "do tabuleiro"
+            )
         }
     }
 }
 
-/** Escolhe de qual álbum vêm as fotos da espiral ("Todas as fotos" ou um álbum). */
+/** Escolhe de qual álbum vêm as fotos da espiral ou do tabuleiro ("Todas as fotos" ou um álbum). */
 @Composable
 fun AlbumSelector(
     albums: List<AlbumItem>,
     totalCount: Int,
     selectedName: String?,
-    onSelected: (String?) -> Unit
+    onSelected: (String?) -> Unit,
+    target: String = "da espiral"
 ) {
     var expanded by remember { mutableStateOf(false) }
 
@@ -616,7 +632,7 @@ fun AlbumSelector(
             onClick = { expanded = true },
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
             contentPadding = androidx.compose.foundation.layout.PaddingValues(start = 12.dp, end = 8.dp),
-            modifier = Modifier.semantics { contentDescription = "Álbum da espiral: ${selectedName ?: "Todas as fotos"}" }
+            modifier = Modifier.semantics { contentDescription = "Álbum $target: ${selectedName ?: "Todas as fotos"}" }
         ) {
             Icon(Icons.Default.Folder, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))

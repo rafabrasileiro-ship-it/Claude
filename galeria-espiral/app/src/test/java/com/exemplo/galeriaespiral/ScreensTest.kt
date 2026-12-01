@@ -25,10 +25,12 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.printToString
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeUp
 import androidx.test.core.app.ApplicationProvider
 import coil.Coil
@@ -390,6 +392,179 @@ class ScreensTest {
         settle()
         rule.onNodeWithText("1 de 21 · Câmera", substring = true).assertExists()
         shot("43_tw_espiral_album_camera")
+    }
+
+    // ---------- Modo inicial: espiral tornado ----------
+
+    @Test
+    fun appAbreNoEspiralTornadoNoVisualTouchWiz() {
+        // Sem pedir um modo: é assim que o app abre.
+        show {
+            GalleryScreen(
+                hasPermission = true, loaded = true, mediaList = fakeMedia(),
+                favorites = emptySet(), onToggleFavorite = {}, onRequestPermission = {},
+                style = tw
+            )
+        }
+        rule.onNodeWithContentDescription("Espiral de fotos, em foco: IMG_2026_0001.jpg").assertExists()
+        rule.onNodeWithText("Espiral tornado").assertExists()               // título da barra azul
+        rule.onNodeWithText("1 de 48 · Câmera", substring = true).assertExists()
+        shot("45_tw_abre_no_espiral_tornado")
+    }
+
+    @Test
+    fun appAbreNoEspiralTornadoNoVisualModerno() {
+        show {
+            GalleryScreen(
+                hasPermission = true, loaded = true, mediaList = fakeMedia(),
+                favorites = emptySet(), onToggleFavorite = {}, onRequestPermission = {},
+                style = GalleryStyle.MODERN
+            )
+        }
+        rule.onNodeWithText("Espiral tornado").assertExists()               // chip do modo atual
+        rule.onNodeWithText("Arraste para cima ou para baixo · toque para abrir").assertExists()
+    }
+
+    // ---------- Tabuleiro (cartas em pé) ----------
+
+    /** Cartas do tabuleiro projetadas como o app faz, e o canto da área do tabuleiro na tela. */
+    private fun boardStage(position: Float = 0f, count: Int = 48): Pair<List<HelixTile>, Offset> {
+        val bounds = rule.onNodeWithContentDescription("Tabuleiro de fotos", substring = true)
+            .fetchSemanticsNode().boundsInRoot
+        val density = 2f   // xhdpi
+        val k = minOf(bounds.width / (DESIGN_W * density), bounds.height / (DESIGN_H * density)).coerceIn(0.6f, 1.5f)
+        val tiles = boardTiles(BoardDefault, position, count, bounds.width, bounds.height, density * k)
+        return tiles to Offset(bounds.left, bounds.top)
+    }
+
+    /** Fileiras acima da de baixo nesta tela (a tela do teste é mais alta que o palco de projeto). */
+    private fun boardSlotsOnScreen(): Int {
+        val bounds = rule.onNodeWithContentDescription("Tabuleiro de fotos", substring = true)
+            .fetchSemanticsNode().boundsInRoot
+        val k = minOf(bounds.width / (DESIGN_W * 2f), bounds.height / (DESIGN_H * 2f)).coerceIn(0.6f, 1.5f)
+        return BoardDefault.slotsFor(bounds.height, 2f * k)
+    }
+
+    /** Descrição do tabuleiro parado no começo, com [count] fotos. */
+    private fun boardLabelAtTop(count: Int = 48) =
+        "Tabuleiro de fotos, mostrando de 1 a ${minOf(count, (boardSlotsOnScreen() + 1) * 3)} de $count"
+
+    private fun tocarNaCartaDoTabuleiro(index: Int) {
+        val (tiles, origin) = boardStage()
+        val tile = tiles.first { it.index == index }
+        rule.onRoot().performTouchInput { click(Offset(origin.x + tile.centerX, origin.y + tile.centerY)) }
+        settle()
+        rule.onNodeWithContentDescription("Detalhes da foto").assertExists()   // visualizador em tela cheia
+        rule.onNodeWithText("${index + 1} de 48", substring = true).assertExists()
+    }
+
+    @Test
+    fun twTabuleiroMostraSeteFileirasDeTresEmPerspectiva() {
+        screen(mode = ViewMode.BOARD, style = tw)
+        rule.onNodeWithText("Tabuleiro").assertExists()                     // título da barra azul
+        rule.onNodeWithContentDescription(boardLabelAtTop()).assertExists()
+        val (tiles, _) = boardStage()
+        val slots = boardSlotsOnScreen()
+        assertTrue("pelo menos sete fileiras de 3 à vista", slots >= 6)
+        assertTrue("fileiras de 3", tiles.count { it.offset in 0f..slots.toFloat() } == (slots + 1) * 3)
+        shot("46_tw_tabuleiro")
+    }
+
+    @Test
+    fun tabuleiroTambemExisteNoVisualModerno() {
+        screen(mode = ViewMode.BOARD)
+        rule.onNodeWithContentDescription(boardLabelAtTop()).assertExists()
+        rule.onNodeWithContentDescription("Álbum do tabuleiro: Todas as fotos").assertExists()
+        shot("47_tabuleiro_moderno")
+    }
+
+    @Test
+    fun tabuleiroTocarNaCartaDeBaixoAbreAFoto() {
+        screen(mode = ViewMode.BOARD, style = tw)
+        tocarNaCartaDoTabuleiro(19)                 // fileira de baixo, no meio
+        shot("48_tw_tabuleiro_foto_aberta")
+    }
+
+    @Test
+    fun tabuleiroTocarNumaCartaDoFundoAbreEssaFoto() {
+        screen(mode = ViewMode.BOARD, style = tw)
+        tocarNaCartaDoTabuleiro(1)                  // fileira de cima, a mais longe
+    }
+
+    @Test
+    fun tabuleiroTocarNoVaoPertoDaCartaTambemAbre() {
+        screen(mode = ViewMode.BOARD, style = tw)
+        val (tiles, origin) = boardStage()
+        val card = tiles.first { it.index == 19 }
+        val p = Offset(card.centerX, card.y(0, 0) - 6f)          // 6 px acima da carta: no vão entre fileiras
+        assertTrue("fora das cartas", tiles.hit(p.x, p.y) == null)
+        rule.onRoot().performTouchInput { click(Offset(origin.x + p.x, origin.y + p.y)) }
+        settle()
+        rule.onNodeWithContentDescription("Detalhes da foto").assertExists()
+    }
+
+    @Test
+    fun tabuleiroArrastarParaCimaRolaAsFileiras() {
+        screen(mode = ViewMode.BOARD, style = tw)
+        rule.onNodeWithContentDescription(boardLabelAtTop()).assertExists()
+        val before = boardLabelAtTop()
+        rule.onRoot().performTouchInput { swipeUp(startY = height * 0.80f, endY = height * 0.35f, durationMillis = 400) }
+        settle()
+        shot("49_tw_tabuleiro_depois_de_rolar")
+        assertTrue("rolou", rule.onAllNodesWithContentDescription(before).fetchSemanticsNodes().isEmpty())
+        // Depois de rolar, tocar numa carta abre a foto que está sob o dedo (não mais a de antes).
+        val bounds = rule.onNodeWithContentDescription("Tabuleiro de fotos", substring = true).fetchSemanticsNode().boundsInRoot
+        val density = 2f
+        val k = minOf(bounds.width / (DESIGN_W * density), bounds.height / (DESIGN_H * density)).coerceIn(0.6f, 1.5f)
+        val label = rule.onNodeWithContentDescription("Tabuleiro de fotos", substring = true)
+            .fetchSemanticsNode().config[SemanticsProperties.ContentDescription].first()
+        val top = Regex("mostrando de (\\d+) a").find(label)!!.groupValues[1].toInt()   // 1ª foto à vista
+        val tiles = boardTiles(BoardDefault, ((top - 1) / 3).toFloat(), 48, bounds.width, bounds.height, density * k)
+        val front = tiles.first { it.offset == boardSlotsOnScreen().toFloat() && it.index % 3 == 1 }
+        rule.onRoot().performTouchInput { click(Offset(bounds.left + front.centerX, bounds.top + front.centerY)) }
+        settle()
+        rule.onNodeWithText("${front.index + 1} de 48", substring = true).assertExists()
+    }
+
+    @Test
+    fun tabuleiroArrastarParaBaixoNoInicioNaoPassaDoComeco() {
+        screen(mode = ViewMode.BOARD, style = tw)
+        rule.onRoot().performTouchInput { swipeDown(startY = height * 0.35f, endY = height * 0.80f, durationMillis = 400) }
+        settle()
+        rule.onNodeWithContentDescription(boardLabelAtTop()).assertExists()
+    }
+
+    @Test
+    fun tabuleiroFiltraPorAlbumEFicaEncostadoEmbaixoComPoucasFotos() {
+        screen(mode = ViewMode.BOARD, style = tw)
+        rule.onNodeWithContentDescription("Álbum do tabuleiro: Todas as fotos").performClick()
+        settle()
+        rule.onNodeWithText("6 itens").performClick()                       // "Família": 6 fotos = 2 fileiras
+        settle()
+        rule.onNodeWithText("Família (6)").assertExists()                    // título da barra TouchWiz
+        rule.onNodeWithContentDescription("Tabuleiro de fotos, mostrando de 1 a 6 de 6").assertExists()
+        shot("50_tw_tabuleiro_album_com_poucas_fotos")
+    }
+
+    @Test
+    fun twMenuDoTituloTemTabuleiro() {
+        screen(style = tw)
+        rule.onNodeWithText("Fotos").performClick()
+        settle()
+        rule.onNodeWithText("Tabuleiro").performClick()
+        settle()
+        rule.onNodeWithContentDescription("Tabuleiro de fotos", substring = true).assertExists()
+    }
+
+    @Test
+    fun menuDoVisualModernoTemTabuleiro() {
+        screen()
+        rule.onNodeWithText("Grade").performClick()
+        settle()
+        rule.onNodeWithText("Tabuleiro").performClick()
+        settle()
+        rule.onNodeWithContentDescription("Tabuleiro de fotos", substring = true).assertExists()
+        rule.onNodeWithText("Deslize para rolar · toque para abrir").assertExists()
     }
 
     @Test

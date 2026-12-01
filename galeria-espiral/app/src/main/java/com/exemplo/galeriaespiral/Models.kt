@@ -45,10 +45,14 @@ enum class ViewMode(val label: String, val description: String) {
     FEED("Feed", "1 coluna · proporção original"),
     TIMELINE("Linha do tempo", "Fluxo cronológico · recentes em destaque"),
     SPIRAL_TOP("Espiral por cima", "Fotos giram para dentro da tela · por álbum"),
-    SPIRAL_TORNADO("Espiral tornado", "Fotos sobem girando como um tornado · por álbum");
+    SPIRAL_TORNADO("Espiral tornado", "Fotos sobem girando como um tornado · por álbum"),
+    BOARD("Tabuleiro", "Cartas em pé, em fileiras de 3 que somem ao fundo · por álbum");
 
     val isSpiral: Boolean get() = this == SPIRAL_TOP || this == SPIRAL_TORNADO
 }
+
+/** Modo em que o app abre. */
+val DefaultViewMode = ViewMode.SPIRAL_TORNADO
 
 enum class ListSize(val short: String, val description: String) {
     SMALL("P", "Lista pequena"),

@@ -1,11 +1,7 @@
 package com.exemplo.galeriaespiral
 
-import android.content.Context
-import android.graphics.Bitmap
-import android.graphics.BitmapShader
 import android.graphics.Paint
 import android.graphics.Path
-import android.graphics.Shader
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animate
@@ -32,6 +28,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -52,17 +49,11 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.graphics.drawable.toBitmap
-import coil.imageLoader
-import coil.request.ImageRequest
-import coil.request.SuccessResult
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
-import kotlinx.coroutines.withContext
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.min
@@ -78,10 +69,7 @@ import kotlin.math.sin
 // através do vidro.
 // ==========================================
 
-private const val TEXTURE_PX = 320     // lado máximo da miniatura carregada
 private const val TEXTURE_CACHE = 90   // miniaturas mantidas na memória
-
-private class HelixTexture(val shader: BitmapShader, val texs: FloatArray)
 
 private val FocusFrame = 0xFF33B5E5.toInt()   // azul "holo" do Jelly Bean
 
@@ -104,6 +92,7 @@ fun HelixSpiralGallery(
     val context = LocalContext.current
     val density = LocalDensity.current.density
     val lastIndex = items.size - 1
+    val currentItems by rememberUpdatedState(items)
 
     // "Flutuar": o conjunto balança de leve. Fica parado se o usuário desativou as animações.
     val motion = rememberMotionEnabled()
@@ -145,7 +134,7 @@ fun HelixSpiralGallery(
     }
 
     // Miniaturas já carregadas (por id). Ler daqui na hora de desenhar refaz o desenho quando chega uma nova.
-    val textures = remember(style) { mutableStateMapOf<Long, HelixTexture>() }
+    val textures = remember(style) { mutableStateMapOf<Long, PhotoTexture>() }
     val indexById = remember(items) { items.withIndex().associate { it.value.id to it.index } }
 
     BoxWithConstraints(
@@ -180,7 +169,7 @@ fun HelixSpiralGallery(
                     if (textures.containsKey(media.id)) continue
                     launch {
                         gate.withPermit {
-                            val texture = loadHelixTexture(context, media, spec.tileAspect) ?: return@withPermit
+                            val texture = loadPhotoTexture(context, media, spec.tileAspect, HELIX_COLUMNS) ?: return@withPermit
                             textures[media.id] = texture
                             while (textures.size > TEXTURE_CACHE) {
                                 val farthest = textures.keys.maxByOrNull { id ->
@@ -210,11 +199,12 @@ fun HelixSpiralGallery(
                     detectTapGestures { tap ->
                         // Abre a foto tocada (a mais à frente sob o dedo), no mesmo quadro que está desenhado.
                         val phase = floatPhase.value
+                        val list = currentItems
                         val hit = helixTiles(
-                            spec, position, items.size, widthPx, heightPx, unit,
+                            spec, position, list.size, widthPx, heightPx, unit,
                             spin = helixSpin(phase), bobPx = helixBob(phase, unit)
                         ).hit(tap.x, tap.y, slop = 12.dp.toPx())
-                        if (hit != null) onItemClick(items[hit.index])
+                        if (hit != null) onItemClick(list[hit.index])
                     }
                 }
                 .pointerInput(style, items.size, unit) {
@@ -305,41 +295,5 @@ fun HelixSpiralGallery(
             onStep = { animateTo(position.roundToInt() + it.toFloat()) },
             modifier = Modifier.align(Alignment.BottomCenter)
         )
-    }
-}
-
-/**
- * Carrega a miniatura e a prepara para a faixa de triângulos: um shader da imagem e as
- * coordenadas de textura de cada vértice, já com o recorte central na proporção da foto.
- */
-private suspend fun loadHelixTexture(context: Context, media: MediaItem, aspect: Float): HelixTexture? {
-    val request = ImageRequest.Builder(context)
-        .data(media.uri)
-        .size(TEXTURE_PX)
-        .allowHardware(false)      // o shader precisa de um bitmap em memória
-        .build()
-    val result = context.imageLoader.execute(request) as? SuccessResult ?: return null
-    return withContext(Dispatchers.Default) {
-        val bitmap = result.drawable.toBitmap(config = Bitmap.Config.ARGB_8888)
-        val bw = bitmap.width.toFloat()
-        val bh = bitmap.height.toFloat()
-        if (bw < 1f || bh < 1f) return@withContext null
-        // Recorte central com a proporção que a foto tem sobre o cilindro.
-        val cropW: Float
-        val cropH: Float
-        if (bw / bh > aspect) { cropH = bh; cropW = bh * aspect } else { cropW = bw; cropH = bw / aspect }
-        val left = (bw - cropW) / 2f
-        val top = (bh - cropH) / 2f
-        val slices = HELIX_COLUMNS
-        val texs = FloatArray(4 * (slices + 1))
-        for (c in 0..slices) {
-            val u = left + cropW * c / slices
-            for (row in 0..1) {
-                val v = (2 * c + row) * 2
-                texs[v] = u
-                texs[v + 1] = top + cropH * row
-            }
-        }
-        HelixTexture(BitmapShader(bitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP), texs)
     }
 }

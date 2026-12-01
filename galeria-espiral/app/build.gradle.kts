@@ -13,8 +13,8 @@ android {
         // BUCKET_DISPLAY_NAME (nome do álbum) só existe no MediaStore a partir do Android 10.
         minSdk = 29
         targetSdk = 35
-        versionCode = 6
-        versionName = "1.5"
+        versionCode = 7
+        versionName = "1.6"
     }
 
     buildTypes {
