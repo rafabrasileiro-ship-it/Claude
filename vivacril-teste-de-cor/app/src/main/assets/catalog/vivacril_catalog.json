@@ -1,0 +1,1268 @@
+{
+ "_meta": {
+  "fonte": "Cores: catálogo de cores publicado em tintasvivacril.com (valores sRGB medidos nas amostras do PDF). Térmica e Emborrachada não têm cores no site: usam as do handoff. LRV calculado a partir do hex (luminância relativa Y×100), exceto onde informado.",
+  "versao": 1
+ },
+ "products": [
+  {
+   "id": "latex-fosco",
+   "name": "Látex Acrílico Fosco",
+   "category": "Tintas Funcionais",
+   "finishType": "MATTE",
+   "shaderFinish": 0,
+   "texture": null,
+   "patternStrength": 0,
+   "patternScale": 1,
+   "url": "https://tintasvivacril.com/latex-acrilico-fosco/",
+   "colors": [
+    {
+     "name": "Branco Neve",
+     "hex": "#FFFFFF",
+     "lrv": 100
+    },
+    {
+     "name": "Branco Gelo",
+     "hex": "#E6EAE1",
+     "lrv": 81
+    },
+    {
+     "name": "Dia de Chuva",
+     "hex": "#D9D9D9",
+     "lrv": 69
+    },
+    {
+     "name": "Crômio",
+     "hex": "#D1D0CA",
+     "lrv": 63
+    },
+    {
+     "name": "Cinza Geada",
+     "hex": "#B8BBB9",
+     "lrv": 49
+    },
+    {
+     "name": "Titânio",
+     "hex": "#606869",
+     "lrv": 13
+    },
+    {
+     "name": "Café",
+     "hex": "#725E54",
+     "lrv": 12
+    },
+    {
+     "name": "Cogumelo Japonês",
+     "hex": "#826A5C",
+     "lrv": 16
+    },
+    {
+     "name": "Bronze Lenda",
+     "hex": "#C2B3A3",
+     "lrv": 46
+    },
+    {
+     "name": "Camurça",
+     "hex": "#CCB997",
+     "lrv": 50
+    },
+    {
+     "name": "Palha",
+     "hex": "#DFD4BC",
+     "lrv": 66
+    },
+    {
+     "name": "Marfim",
+     "hex": "#E9D9B4",
+     "lrv": 70
+    },
+    {
+     "name": "Algodão Egípcio",
+     "hex": "#EAE3D5",
+     "lrv": 77
+    },
+    {
+     "name": "Areia",
+     "hex": "#EEE0C7",
+     "lrv": 76
+    },
+    {
+     "name": "Pérola",
+     "hex": "#EFE0CA",
+     "lrv": 76
+    },
+    {
+     "name": "Erva Doce",
+     "hex": "#EBEADA",
+     "lrv": 82
+    },
+    {
+     "name": "Alecrim",
+     "hex": "#CDD8CD",
+     "lrv": 66
+    },
+    {
+     "name": "Verde Kiwi",
+     "hex": "#BDD176",
+     "lrv": 58
+    },
+    {
+     "name": "Verde Musgo",
+     "hex": "#798768",
+     "lrv": 22
+    },
+    {
+     "name": "Azul Profundo",
+     "hex": "#496B88",
+     "lrv": 14
+    },
+    {
+     "name": "Azul Médio",
+     "hex": "#B0CDDF",
+     "lrv": 58
+    },
+    {
+     "name": "Concreto",
+     "hex": "#9C8F79",
+     "lrv": 28
+    },
+    {
+     "name": "Vermelho Rustico",
+     "hex": "#C83738",
+     "lrv": 15
+    },
+    {
+     "name": "Flocos de Milho",
+     "hex": "#FFD030",
+     "lrv": 67
+    }
+   ]
+  },
+  {
+   "id": "emborrachada",
+   "name": "Tinta Emborrachada",
+   "category": "Tintas Funcionais",
+   "finishType": "MATTE_FLEX",
+   "shaderFinish": 0,
+   "texture": null,
+   "patternStrength": 0,
+   "patternScale": 1,
+   "url": "https://tintasvivacril.com/tinta-emborrachada/",
+   "colors": [
+    {
+     "name": "Branco",
+     "hex": "#F7F7F5",
+     "lrv": 88
+    },
+    {
+     "name": "Cinza Claro",
+     "hex": "#CFD2D4",
+     "lrv": 64
+    },
+    {
+     "name": "Areia",
+     "hex": "#D8CBB8",
+     "lrv": 60
+    }
+   ]
+  },
+  {
+   "id": "termica",
+   "name": "Tinta Térmica Refletiva",
+   "category": "Tintas Funcionais",
+   "finishType": "HIGH_ALBEDO_MATTE",
+   "shaderFinish": 0,
+   "texture": null,
+   "patternStrength": 0,
+   "patternScale": 1,
+   "url": "https://tintasvivacril.com/tinta-termica-refletiva/",
+   "colors": [
+    {
+     "name": "Branco Refletivo",
+     "hex": "#FAFAFA",
+     "lrv": 92
+    }
+   ]
+  },
+  {
+   "id": "cimento-queimado",
+   "name": "Cimento Queimado",
+   "category": "Efeitos Especiais",
+   "finishType": "VELVET_MOTTLED",
+   "shaderFinish": 1,
+   "texture": "cimento_queimado_tile.png",
+   "patternStrength": 0.3,
+   "patternScale": 3,
+   "url": "https://tintasvivacril.com/cimento-queimado/",
+   "colors": [
+    {
+     "name": "Cinza Asfalto",
+     "hex": "#7D766E",
+     "lrv": 18
+    },
+    {
+     "name": "Cor Cimento",
+     "hex": "#919284",
+     "lrv": 28
+    },
+    {
+     "name": "Prata",
+     "hex": "#968E81",
+     "lrv": 27
+    },
+    {
+     "name": "Concreto",
+     "hex": "#7F7460",
+     "lrv": 18
+    },
+    {
+     "name": "Camurça",
+     "hex": "#92806E",
+     "lrv": 23
+    },
+    {
+     "name": "Pedra Rosada",
+     "hex": "#A38E79",
+     "lrv": 29
+    },
+    {
+     "name": "Titanio",
+     "hex": "#AEABA9",
+     "lrv": 41
+    },
+    {
+     "name": "Elefante",
+     "hex": "#ABA7A2",
+     "lrv": 39
+    }
+   ]
+  },
+  {
+   "id": "arenatto-dubai",
+   "name": "Arenatto Dubai – Pedras Naturais",
+   "category": "Efeitos Especiais",
+   "finishType": "MINERAL_STONE",
+   "shaderFinish": 2,
+   "texture": "arenatto_stone_tile.png",
+   "patternStrength": 0.3,
+   "patternScale": 14,
+   "url": "https://tintasvivacril.com/arenato-dubai-e-pedras-naturais/",
+   "colors": [
+    {
+     "name": "Rosé",
+     "hex": "#8C604C",
+     "lrv": 14
+    },
+    {
+     "name": "Preto Absoluto",
+     "hex": "#4E4D51",
+     "lrv": 8
+    },
+    {
+     "name": "Turmalina Negra",
+     "hex": "#706F6C",
+     "lrv": 16
+    },
+    {
+     "name": "Cinza Andorinha",
+     "hex": "#8B8984",
+     "lrv": 25
+    },
+    {
+     "name": "São Francisco",
+     "hex": "#6F6D69",
+     "lrv": 15
+    },
+    {
+     "name": "Berilo",
+     "hex": "#7F776F",
+     "lrv": 19
+    },
+    {
+     "name": "Café Imperial",
+     "hex": "#6D6561",
+     "lrv": 13
+    },
+    {
+     "name": "Topázio Imperial",
+     "hex": "#94806B",
+     "lrv": 23
+    },
+    {
+     "name": "Amarelo Imperial",
+     "hex": "#94826D",
+     "lrv": 23
+    },
+    {
+     "name": "Verde Arabesco",
+     "hex": "#9D958A",
+     "lrv": 30
+    },
+    {
+     "name": "Branco Polar",
+     "hex": "#A19A91",
+     "lrv": 33
+    },
+    {
+     "name": "Travertino",
+     "hex": "#AB957B",
+     "lrv": 32
+    },
+    {
+     "name": "Pedra da Lua",
+     "hex": "#938C83",
+     "lrv": 27
+    },
+    {
+     "name": "Pedra Granada",
+     "hex": "#64605B",
+     "lrv": 12
+    },
+    {
+     "name": "Olho de Tigre",
+     "hex": "#726F6B",
+     "lrv": 16
+    },
+    {
+     "name": "Ouro",
+     "hex": "#A79379",
+     "lrv": 30
+    },
+    {
+     "name": "Pedra Madeira Branca",
+     "hex": "#8F8C87",
+     "lrv": 26
+    },
+    {
+     "name": "Itauna",
+     "hex": "#B0A599",
+     "lrv": 38
+    },
+    {
+     "name": "Icaraí",
+     "hex": "#9C8C7B",
+     "lrv": 27
+    },
+    {
+     "name": "Santa Cecilia",
+     "hex": "#9D968D",
+     "lrv": 31
+    },
+    {
+     "name": "Pedra do Sol",
+     "hex": "#888076",
+     "lrv": 22
+    },
+    {
+     "name": "Citrino",
+     "hex": "#A4937D",
+     "lrv": 30
+    },
+    {
+     "name": "Diamante negro",
+     "hex": "#595554",
+     "lrv": 9
+    }
+   ]
+  },
+  {
+   "id": "arenatto-fosco-cristal",
+   "name": "Arenatto Fosco e Cristal",
+   "category": "Efeitos Especiais",
+   "finishType": "MINERAL_CRYSTAL",
+   "shaderFinish": 2,
+   "texture": "arenatto_stone_tile.png",
+   "patternStrength": 0.18,
+   "patternScale": 14,
+   "url": "https://tintasvivacril.com/textura-arenato-premium/",
+   "colors": [
+    {
+     "name": "Branco Neve",
+     "hex": "#FFFFFF",
+     "lrv": 100
+    },
+    {
+     "name": "Branco Gelo",
+     "hex": "#E6EAE1",
+     "lrv": 81
+    },
+    {
+     "name": "Erva Doce",
+     "hex": "#EBEADA",
+     "lrv": 82
+    },
+    {
+     "name": "Dia de Chuva",
+     "hex": "#D9D9D9",
+     "lrv": 69
+    },
+    {
+     "name": "Crômio",
+     "hex": "#D1D0CA",
+     "lrv": 63
+    },
+    {
+     "name": "Cinza Geada",
+     "hex": "#B8BBB9",
+     "lrv": 49
+    },
+    {
+     "name": "Papel Picado",
+     "hex": "#D8D3CA",
+     "lrv": 65
+    },
+    {
+     "name": "Ovelha",
+     "hex": "#C5BFB3",
+     "lrv": 52
+    },
+    {
+     "name": "Granizo",
+     "hex": "#B6B2AD",
+     "lrv": 45
+    },
+    {
+     "name": "Prata",
+     "hex": "#C0C0BA",
+     "lrv": 52
+    },
+    {
+     "name": "Elefante",
+     "hex": "#A2A29D",
+     "lrv": 36
+    },
+    {
+     "name": "Tubarão Cinza",
+     "hex": "#9E9A93",
+     "lrv": 32
+    },
+    {
+     "name": "Ânfora de Prata",
+     "hex": "#918F8C",
+     "lrv": 28
+    },
+    {
+     "name": "Nanquim",
+     "hex": "#898B88",
+     "lrv": 26
+    },
+    {
+     "name": "Cocar",
+     "hex": "#6C655B",
+     "lrv": 13
+    },
+    {
+     "name": "Fuligem",
+     "hex": "#656058",
+     "lrv": 12
+    },
+    {
+     "name": "Cinza Asfalto",
+     "hex": "#70706A",
+     "lrv": 16
+    },
+    {
+     "name": "Patativa",
+     "hex": "#50514F",
+     "lrv": 8
+    },
+    {
+     "name": "Grafite Lapiseira",
+     "hex": "#42464C",
+     "lrv": 6
+    },
+    {
+     "name": "Café",
+     "hex": "#725E54",
+     "lrv": 12
+    },
+    {
+     "name": "Cogumelo Japonês",
+     "hex": "#826A5C",
+     "lrv": 16
+    },
+    {
+     "name": "Sertão",
+     "hex": "#8E7B68",
+     "lrv": 21
+    },
+    {
+     "name": "Madagascar",
+     "hex": "#AB9782",
+     "lrv": 32
+    },
+    {
+     "name": "Cartão Postal",
+     "hex": "#BCAA95",
+     "lrv": 42
+    },
+    {
+     "name": "Casca de Árvore",
+     "hex": "#A09389",
+     "lrv": 30
+    },
+    {
+     "name": "Concreto",
+     "hex": "#9C8F79",
+     "lrv": 28
+    },
+    {
+     "name": "Galho Seco",
+     "hex": "#B9AF9C",
+     "lrv": 43
+    },
+    {
+     "name": "Bronze Lenda",
+     "hex": "#C8BBAA",
+     "lrv": 51
+    },
+    {
+     "name": "Camurça",
+     "hex": "#CCB997",
+     "lrv": 50
+    },
+    {
+     "name": "Palha",
+     "hex": "#DFD4BC",
+     "lrv": 66
+    },
+    {
+     "name": "Algodão Egípcio",
+     "hex": "#EAE3D5",
+     "lrv": 77
+    },
+    {
+     "name": "Marfim",
+     "hex": "#E9D9B4",
+     "lrv": 70
+    },
+    {
+     "name": "Areia",
+     "hex": "#EEE0C7",
+     "lrv": 76
+    },
+    {
+     "name": "Pérola",
+     "hex": "#EFE0CA",
+     "lrv": 76
+    },
+    {
+     "name": "Alecrim",
+     "hex": "#CDD8CD",
+     "lrv": 66
+    },
+    {
+     "name": "Verde Kiwi",
+     "hex": "#BDD176",
+     "lrv": 58
+    },
+    {
+     "name": "Verde Musgo",
+     "hex": "#798768",
+     "lrv": 22
+    },
+    {
+     "name": "Titânio",
+     "hex": "#606869",
+     "lrv": 13
+    },
+    {
+     "name": "Azul Profundo",
+     "hex": "#496B88",
+     "lrv": 14
+    },
+    {
+     "name": "Azul Médio",
+     "hex": "#B0CDDF",
+     "lrv": 58
+    },
+    {
+     "name": "Vermelho Rustico",
+     "hex": "#C83738",
+     "lrv": 15
+    },
+    {
+     "name": "Flocos de Milho",
+     "hex": "#FFD030",
+     "lrv": 67
+    }
+   ]
+  },
+  {
+   "id": "arenatto-perolizado",
+   "name": "Arenatto Perolizado",
+   "category": "Efeitos Especiais",
+   "finishType": "PEARLESCENT",
+   "shaderFinish": 3,
+   "texture": "arenatto_stone_tile.png",
+   "patternStrength": 0.14,
+   "patternScale": 14,
+   "url": "https://tintasvivacril.com/textura-arenato-perolizado/",
+   "colors": [
+    {
+     "name": "Goiaba",
+     "hex": "#A85F52",
+     "lrv": 17
+    },
+    {
+     "name": "Bossa Nova",
+     "hex": "#B66C5B",
+     "lrv": 21
+    },
+    {
+     "name": "Azaléia",
+     "hex": "#A87870",
+     "lrv": 23
+    },
+    {
+     "name": "Uva",
+     "hex": "#897C8E",
+     "lrv": 22
+    },
+    {
+     "name": "Ameixa",
+     "hex": "#877872",
+     "lrv": 20
+    },
+    {
+     "name": "Cobre",
+     "hex": "#85513D",
+     "lrv": 11
+    },
+    {
+     "name": "Ouro",
+     "hex": "#9B7845",
+     "lrv": 21
+    },
+    {
+     "name": "Bronze",
+     "hex": "#95755B",
+     "lrv": 20
+    },
+    {
+     "name": "Estrela do Mar",
+     "hex": "#A79882",
+     "lrv": 32
+    },
+    {
+     "name": "Cinza Urbano",
+     "hex": "#B2AAA5",
+     "lrv": 41
+    },
+    {
+     "name": "Prata",
+     "hex": "#95938E",
+     "lrv": 29
+    },
+    {
+     "name": "Salmon",
+     "hex": "#9E9083",
+     "lrv": 29
+    },
+    {
+     "name": "Canela",
+     "hex": "#94857B",
+     "lrv": 25
+    },
+    {
+     "name": "Capuccino",
+     "hex": "#8E857A",
+     "lrv": 24
+    },
+    {
+     "name": "Chumbo",
+     "hex": "#7A7A78",
+     "lrv": 19
+    },
+    {
+     "name": "Branco Pérola",
+     "hex": "#B9B1AB",
+     "lrv": 45
+    },
+    {
+     "name": "Linho",
+     "hex": "#AAA49B",
+     "lrv": 37
+    },
+    {
+     "name": "Cinza Cyber",
+     "hex": "#999591",
+     "lrv": 30
+    },
+    {
+     "name": "Grafite",
+     "hex": "#5D5D5D",
+     "lrv": 11
+    },
+    {
+     "name": "Matrix",
+     "hex": "#8F9292",
+     "lrv": 28
+    },
+    {
+     "name": "Saturno",
+     "hex": "#8A898C",
+     "lrv": 25
+    },
+    {
+     "name": "Madagascar",
+     "hex": "#9C8876",
+     "lrv": 26
+    },
+    {
+     "name": "Safira",
+     "hex": "#6E7174",
+     "lrv": 16
+    },
+    {
+     "name": "Wasabi",
+     "hex": "#889487",
+     "lrv": 28
+    },
+    {
+     "name": "Ibiza",
+     "hex": "#767B79",
+     "lrv": 19
+    },
+    {
+     "name": "Azul Petróleo",
+     "hex": "#6C6F6F",
+     "lrv": 16
+    },
+    {
+     "name": "Verde Fortuna",
+     "hex": "#5A8339",
+     "lrv": 19
+    },
+    {
+     "name": "Marrom Avelã",
+     "hex": "#604E34",
+     "lrv": 8
+    },
+    {
+     "name": "Marrom Bronze",
+     "hex": "#746153",
+     "lrv": 13
+    },
+    {
+     "name": "Azul Naval",
+     "hex": "#5D5D5E",
+     "lrv": 11
+    },
+    {
+     "name": "Berinjela",
+     "hex": "#7C6E80",
+     "lrv": 17
+    }
+   ]
+  },
+  {
+   "id": "grafiato",
+   "name": "Grafiato Hidrorepelente",
+   "category": "Texturas",
+   "finishType": "TEXTURE_GROOVED",
+   "shaderFinish": 4,
+   "texture": "grafiato_normal_tile.png",
+   "patternStrength": 0.3,
+   "patternScale": 6,
+   "url": "https://tintasvivacril.com/grafiato-hidrorepelente-1/",
+   "colors": [
+    {
+     "name": "Branco Neve",
+     "hex": "#FFFFFF",
+     "lrv": 100
+    },
+    {
+     "name": "Branco Gelo",
+     "hex": "#E6EAE1",
+     "lrv": 81
+    },
+    {
+     "name": "Erva Doce",
+     "hex": "#EBEADA",
+     "lrv": 82
+    },
+    {
+     "name": "Dia de Chuva",
+     "hex": "#D9D9D9",
+     "lrv": 69
+    },
+    {
+     "name": "Crômio",
+     "hex": "#D1D0CA",
+     "lrv": 63
+    },
+    {
+     "name": "Cinza Geada",
+     "hex": "#B8BBB9",
+     "lrv": 49
+    },
+    {
+     "name": "Papel Picado",
+     "hex": "#D8D3CA",
+     "lrv": 65
+    },
+    {
+     "name": "Ovelha",
+     "hex": "#C5BFB3",
+     "lrv": 52
+    },
+    {
+     "name": "Granizo",
+     "hex": "#B6B2AD",
+     "lrv": 45
+    },
+    {
+     "name": "Prata",
+     "hex": "#C0C0BA",
+     "lrv": 52
+    },
+    {
+     "name": "Elefante",
+     "hex": "#A2A29D",
+     "lrv": 36
+    },
+    {
+     "name": "Tubarão Cinza",
+     "hex": "#9E9A93",
+     "lrv": 32
+    },
+    {
+     "name": "Ânfora de Prata",
+     "hex": "#918F8C",
+     "lrv": 28
+    },
+    {
+     "name": "Nanquim",
+     "hex": "#898B88",
+     "lrv": 26
+    },
+    {
+     "name": "Cocar",
+     "hex": "#6C655B",
+     "lrv": 13
+    },
+    {
+     "name": "Fuligem",
+     "hex": "#656058",
+     "lrv": 12
+    },
+    {
+     "name": "Cinza Asfalto",
+     "hex": "#70706A",
+     "lrv": 16
+    },
+    {
+     "name": "Patativa",
+     "hex": "#50514F",
+     "lrv": 8
+    },
+    {
+     "name": "Grafite Lapiseira",
+     "hex": "#42464C",
+     "lrv": 6
+    },
+    {
+     "name": "Café",
+     "hex": "#725E54",
+     "lrv": 12
+    },
+    {
+     "name": "Cogumelo Japonês",
+     "hex": "#826A5C",
+     "lrv": 16
+    },
+    {
+     "name": "Sertão",
+     "hex": "#8E7B68",
+     "lrv": 21
+    },
+    {
+     "name": "Madagascar",
+     "hex": "#AB9782",
+     "lrv": 32
+    },
+    {
+     "name": "Cartão Postal",
+     "hex": "#BCAA95",
+     "lrv": 42
+    },
+    {
+     "name": "Casca de Árvore",
+     "hex": "#A09389",
+     "lrv": 30
+    },
+    {
+     "name": "Concreto",
+     "hex": "#9C8F79",
+     "lrv": 28
+    },
+    {
+     "name": "Galho Seco",
+     "hex": "#B9AF9C",
+     "lrv": 43
+    },
+    {
+     "name": "Bronze Lenda",
+     "hex": "#C8BBAA",
+     "lrv": 51
+    },
+    {
+     "name": "Camurça",
+     "hex": "#CCB997",
+     "lrv": 50
+    },
+    {
+     "name": "Palha",
+     "hex": "#DFD4BC",
+     "lrv": 66
+    },
+    {
+     "name": "Algodão Egípcio",
+     "hex": "#EAE3D5",
+     "lrv": 77
+    },
+    {
+     "name": "Marfim",
+     "hex": "#E9D9B4",
+     "lrv": 70
+    },
+    {
+     "name": "Areia",
+     "hex": "#EEE0C7",
+     "lrv": 76
+    },
+    {
+     "name": "Pérola",
+     "hex": "#EFE0CA",
+     "lrv": 76
+    },
+    {
+     "name": "Alecrim",
+     "hex": "#CDD8CD",
+     "lrv": 66
+    },
+    {
+     "name": "Verde Kiwi",
+     "hex": "#BDD176",
+     "lrv": 58
+    },
+    {
+     "name": "Verde Musgo",
+     "hex": "#798768",
+     "lrv": 22
+    },
+    {
+     "name": "Titânio",
+     "hex": "#606869",
+     "lrv": 13
+    },
+    {
+     "name": "Azul Profundo",
+     "hex": "#496B88",
+     "lrv": 14
+    },
+    {
+     "name": "Azul Médio",
+     "hex": "#B0CDDF",
+     "lrv": 58
+    },
+    {
+     "name": "Vermelho Rustico",
+     "hex": "#C83738",
+     "lrv": 15
+    },
+    {
+     "name": "Flocos de Milho",
+     "hex": "#FFD030",
+     "lrv": 67
+    }
+   ]
+  },
+  {
+   "id": "textura-acrilica",
+   "name": "Textura Acrílica Hidrorepelente",
+   "category": "Texturas",
+   "finishType": "TEXTURE_RUSTIC",
+   "shaderFinish": 5,
+   "texture": "textura_rustica_tile.png",
+   "patternStrength": 0.28,
+   "patternScale": 8,
+   "url": "https://tintasvivacril.com/textura-acrilica-hidrorepelente-1/",
+   "colors": [
+    {
+     "name": "Branco Neve",
+     "hex": "#FFFFFF",
+     "lrv": 100
+    },
+    {
+     "name": "Branco Gelo",
+     "hex": "#E6EAE1",
+     "lrv": 81
+    },
+    {
+     "name": "Erva Doce",
+     "hex": "#EBEADA",
+     "lrv": 82
+    },
+    {
+     "name": "Dia de Chuva",
+     "hex": "#D9D9D9",
+     "lrv": 69
+    },
+    {
+     "name": "Crômio",
+     "hex": "#D1D0CA",
+     "lrv": 63
+    },
+    {
+     "name": "Cinza Geada",
+     "hex": "#B8BBB9",
+     "lrv": 49
+    },
+    {
+     "name": "Papel Picado",
+     "hex": "#D8D3CA",
+     "lrv": 65
+    },
+    {
+     "name": "Ovelha",
+     "hex": "#C5BFB3",
+     "lrv": 52
+    },
+    {
+     "name": "Granizo",
+     "hex": "#B6B2AD",
+     "lrv": 45
+    },
+    {
+     "name": "Prata",
+     "hex": "#C0C0BA",
+     "lrv": 52
+    },
+    {
+     "name": "Elefante",
+     "hex": "#A2A29D",
+     "lrv": 36
+    },
+    {
+     "name": "Tubarão Cinza",
+     "hex": "#9E9A93",
+     "lrv": 32
+    },
+    {
+     "name": "Ânfora de Prata",
+     "hex": "#918F8C",
+     "lrv": 28
+    },
+    {
+     "name": "Nanquim",
+     "hex": "#898B88",
+     "lrv": 26
+    },
+    {
+     "name": "Cocar",
+     "hex": "#6C655B",
+     "lrv": 13
+    },
+    {
+     "name": "Fuligem",
+     "hex": "#656058",
+     "lrv": 12
+    },
+    {
+     "name": "Cinza Asfalto",
+     "hex": "#70706A",
+     "lrv": 16
+    },
+    {
+     "name": "Patativa",
+     "hex": "#50514F",
+     "lrv": 8
+    },
+    {
+     "name": "Grafite Lapiseira",
+     "hex": "#42464C",
+     "lrv": 6
+    },
+    {
+     "name": "Café",
+     "hex": "#725E54",
+     "lrv": 12
+    },
+    {
+     "name": "Cogumelo Japonês",
+     "hex": "#826A5C",
+     "lrv": 16
+    },
+    {
+     "name": "Sertão",
+     "hex": "#8E7B68",
+     "lrv": 21
+    },
+    {
+     "name": "Madagascar",
+     "hex": "#AB9782",
+     "lrv": 32
+    },
+    {
+     "name": "Cartão Postal",
+     "hex": "#BCAA95",
+     "lrv": 42
+    },
+    {
+     "name": "Casca de Árvore",
+     "hex": "#A09389",
+     "lrv": 30
+    },
+    {
+     "name": "Concreto",
+     "hex": "#9C8F79",
+     "lrv": 28
+    },
+    {
+     "name": "Galho Seco",
+     "hex": "#B9AF9C",
+     "lrv": 43
+    },
+    {
+     "name": "Bronze Lenda",
+     "hex": "#C8BBAA",
+     "lrv": 51
+    },
+    {
+     "name": "Camurça",
+     "hex": "#CCB997",
+     "lrv": 50
+    },
+    {
+     "name": "Palha",
+     "hex": "#DFD4BC",
+     "lrv": 66
+    },
+    {
+     "name": "Algodão Egípcio",
+     "hex": "#EAE3D5",
+     "lrv": 77
+    },
+    {
+     "name": "Marfim",
+     "hex": "#E9D9B4",
+     "lrv": 70
+    },
+    {
+     "name": "Areia",
+     "hex": "#EEE0C7",
+     "lrv": 76
+    },
+    {
+     "name": "Pérola",
+     "hex": "#EFE0CA",
+     "lrv": 76
+    },
+    {
+     "name": "Alecrim",
+     "hex": "#CDD8CD",
+     "lrv": 66
+    },
+    {
+     "name": "Verde Kiwi",
+     "hex": "#BDD176",
+     "lrv": 58
+    },
+    {
+     "name": "Verde Musgo",
+     "hex": "#798768",
+     "lrv": 22
+    },
+    {
+     "name": "Titânio",
+     "hex": "#606869",
+     "lrv": 13
+    },
+    {
+     "name": "Azul Profundo",
+     "hex": "#496B88",
+     "lrv": 14
+    },
+    {
+     "name": "Azul Médio",
+     "hex": "#B0CDDF",
+     "lrv": 58
+    },
+    {
+     "name": "Vermelho Rustico",
+     "hex": "#C83738",
+     "lrv": 15
+    },
+    {
+     "name": "Flocos de Milho",
+     "hex": "#FFD030",
+     "lrv": 67
+    }
+   ]
+  },
+  {
+   "id": "piso",
+   "name": "Tinta para Pisos e Cimentados",
+   "category": "Tintas Funcionais",
+   "finishType": "SATIN_TOUGH",
+   "shaderFinish": 0,
+   "texture": null,
+   "patternStrength": 0,
+   "patternScale": 1,
+   "url": "https://tintasvivacril.com/tinta-para-pisos-e-cimentados/",
+   "colors": [
+    {
+     "name": "Amarelo Demarcação",
+     "hex": "#F9D428",
+     "lrv": 67
+    },
+    {
+     "name": "Vermelho Segurança",
+     "hex": "#C83738",
+     "lrv": 15
+    },
+    {
+     "name": "Cinza",
+     "hex": "#606869",
+     "lrv": 13
+    },
+    {
+     "name": "Marrom",
+     "hex": "#4B2F28",
+     "lrv": 4
+    },
+    {
+     "name": "Vermelho",
+     "hex": "#A82223",
+     "lrv": 10
+    },
+    {
+     "name": "Preto",
+     "hex": "#3B3C3C",
+     "lrv": 4
+    },
+    {
+     "name": "Cinza Chumbo",
+     "hex": "#51504E",
+     "lrv": 8
+    },
+    {
+     "name": "Concreto",
+     "hex": "#9C8F79",
+     "lrv": 28
+    },
+    {
+     "name": "Verde",
+     "hex": "#587A68",
+     "lrv": 17
+    },
+    {
+     "name": "Azul",
+     "hex": "#056B8F",
+     "lrv": 13
+    }
+   ]
+  }
+ ]
+}

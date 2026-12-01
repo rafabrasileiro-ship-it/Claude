@@ -1,0 +1,5 @@
+wall_segmenter_ade20k_int8.tflite
+DeepLabV3+ MobileNetEdgeTPUv2-XS, ADE20K (32 classes), int8, "fused argmax".
+Modelo original: TensorFlow EdgeTPU vision (Google), licença Apache 2.0 (MODEL_LICENSE_Apache-2.0.txt).
+Cópia quantizada/compilada distribuída por NXP em https://huggingface.co/nxp/deeplabv3-ade20k-imx (scripts sob licença MIT).
+Entrada: 1x512x512x3 int8 (RGB - 128). Saída: 1x512x512 float32 com o índice da classe. Classe 1 = parede (wall), classe 4 = piso.
