@@ -4,7 +4,6 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -43,13 +42,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil.compose.AsyncImage
 import kotlinx.coroutines.delay
 
 // ==========================================
@@ -94,26 +91,20 @@ fun PhotoViewer(
             key = { items[it].id }
         ) { page ->
             val media = items[page]
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null
-                    ) {
+            Box(modifier = Modifier.fillMaxSize()) {
+                // Zoom por pinça e toque duplo; arrastar com a foto inteira continua trocando de foto.
+                ZoomablePhoto(
+                    media = media,
+                    zoomEnabled = !media.isVideo,
+                    onTap = {
                         if (playing) {
                             playing = false
                             chromeVisible = true
                         } else {
                             chromeVisible = !chromeVisible
                         }
-                    }
-            ) {
-                AsyncImage(
-                    model = media.uri,
-                    contentDescription = media.name,
-                    contentScale = ContentScale.Fit,
-                    modifier = Modifier.fillMaxSize()
+                    },
+                    onZoomedChange = { zoomed -> if (zoomed) playing = false }   // ampliar pausa a apresentação
                 )
                 if (media.isVideo) {
                     IconButton(

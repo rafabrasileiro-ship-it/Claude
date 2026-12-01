@@ -4,7 +4,9 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.LinearGradient
+import android.graphics.Color as AColor
 import android.graphics.Paint
+import android.graphics.Rect
 import android.graphics.Shader
 import android.graphics.drawable.BitmapDrawable
 import android.net.Uri
@@ -30,7 +32,10 @@ import androidx.compose.ui.test.click
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.printToString
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.doubleClick
+import androidx.compose.ui.test.pinch
 import androidx.compose.ui.test.swipeDown
+import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeUp
 import androidx.test.core.app.ApplicationProvider
 import coil.Coil
@@ -195,6 +200,213 @@ class ScreensTest {
     @Test fun albumsG() { screen(tab = MainTab.ALBUMS, level = 2); shot("11_albuns_G") }
     @Test fun albumAberto() { screen(tab = MainTab.ALBUMS, album = "Câmera"); shot("12_album_aberto") }
     @Test fun visualizador() { screen(viewer = 2L); shot("13_visualizador") }
+
+    // ---------- Zoom no visualizador (vale para qualquer modo de exibição) ----------
+
+    private fun zoomLabel() = rule.onAllNodesWithText("Zoom", substring = true).fetchSemanticsNodes()
+
+    @Test
+    fun visualizadorToqueDuploAmpliaEDeNovoVolta() {
+        screen(viewer = 2L)
+        assertTrue("foto inteira: sem indicador de zoom", zoomLabel().isEmpty())
+        rule.onRoot().performTouchInput { doubleClick(center) }
+        settle()
+        rule.onNodeWithText("Zoom 3,0×").assertExists()
+        shot("51_visualizador_com_zoom")
+        rule.onRoot().performTouchInput { doubleClick(center) }
+        settle()
+        assertTrue("voltou a caber na tela", zoomLabel().isEmpty())
+    }
+
+    @Test
+    fun visualizadorPincaAmpliaAteOMaximoEVolta() {
+        screen(viewer = 2L)
+        // Abrir os dedos (de 20 px para 740 px) amplia muito; repetir bate no teto: 4 px de tela por pixel da foto.
+        repeat(2) {
+            rule.onRoot().performTouchInput {
+                pinch(
+                    start0 = Offset(center.x - 10f, center.y), end0 = Offset(center.x - 370f, center.y),
+                    start1 = Offset(center.x + 10f, center.y), end1 = Offset(center.x + 370f, center.y)
+                )
+            }
+            settle()
+        }
+        rule.onNodeWithText("Zoom máximo", substring = true).assertExists()
+        shot("52_visualizador_zoom_maximo")
+        // Fechar os dedos reduz até a foto inteira.
+        repeat(2) {
+            rule.onRoot().performTouchInput {
+                pinch(
+                    start0 = Offset(center.x - 370f, center.y), end0 = Offset(center.x - 10f, center.y),
+                    start1 = Offset(center.x + 370f, center.y), end1 = Offset(center.x + 10f, center.y)
+                )
+            }
+            settle()
+        }
+        assertTrue("reduziu até a foto inteira", zoomLabel().isEmpty())
+    }
+
+    @Test
+    fun visualizadorComAFotoInteiraAindaTrocaDeFotoArrastando() {
+        screen(viewer = 2L)
+        rule.onNodeWithText("2 de 48", substring = true).assertExists()
+        rule.onRoot().performTouchInput { swipeLeft(durationMillis = 300) }
+        settle()
+        rule.onNodeWithText("3 de 48", substring = true).assertExists()
+    }
+
+    @Test
+    fun visualizadorAmpliadoArrastaAFotoEMantemAMesmaFoto() {
+        screen(viewer = 2L)
+        rule.onRoot().performTouchInput { doubleClick(center) }
+        settle()
+        rule.onNodeWithText("Zoom 3,0×").assertExists()
+        // Um dedo, com a foto ampliada, anda pela foto em vez de trocar de foto.
+        rule.onRoot().performTouchInput {
+            swipeLeft(startX = center.x + 200f, endX = center.x - 100f, durationMillis = 300)
+        }
+        settle()
+        rule.onNodeWithText("2 de 48", substring = true).assertExists()
+        rule.onNodeWithText("Zoom 3,0×").assertExists()
+    }
+
+    @Test
+    fun visualizadorAmpliadoNaBordaPassaParaAProximaFoto() {
+        screen(viewer = 2L)
+        rule.onRoot().performTouchInput { doubleClick(center) }
+        settle()
+        // Arrastar bastante para a esquerda: primeiro a foto encosta na borda direita, depois o pager troca de foto.
+        repeat(4) {
+            rule.onRoot().performTouchInput {
+                swipeLeft(startX = center.x + 300f, endX = center.x - 300f, durationMillis = 300)
+            }
+            settle()
+        }
+        assertTrue("saiu da foto 2", rule.onAllNodesWithText("2 de 48", substring = true).fetchSemanticsNodes().isEmpty())
+        assertTrue("a foto seguinte abre inteira", zoomLabel().isEmpty())
+    }
+
+    @Test
+    fun zoomFuncionaAoAbrirAFotoPeloTabuleiro() {
+        screen(mode = ViewMode.BOARD, style = tw)
+        tocarNaCartaDoTabuleiro(19)
+        rule.onRoot().performTouchInput { doubleClick(center) }
+        settle()
+        rule.onNodeWithText("Zoom 3,0×").assertExists()
+    }
+
+    @Test
+    fun zoomFuncionaAoAbrirAFotoPelaEspiral() {
+        screen(mode = ViewMode.SPIRAL_TORNADO, style = tw)
+        tocarNaFotoDaEspiral(SpiralStyle.TORNADO, 1)
+        rule.onRoot().performTouchInput { doubleClick(center) }
+        settle()
+        rule.onNodeWithText("Zoom 3,0×").assertExists()
+    }
+
+    /** Decodificador falso: um "arquivo" grande, preto, com um quadrado branco no meio (de 45% a 55% de cada lado). */
+    private class BigPhotoRegions(private val side: Int = 2000) : RegionSource {
+        private val bmp = Bitmap.createBitmap(side, side, Bitmap.Config.ARGB_8888).also {
+            val c = Canvas(it)
+            c.drawColor(AColor.BLACK)
+            val p = Paint().apply { color = AColor.WHITE }
+            c.drawRect(side * 0.45f, side * 0.45f, side * 0.55f, side * 0.55f, p)
+        }
+        var recycled = false
+        override val width get() = side
+        override val height get() = side
+        override val isRecycled get() = recycled
+        override fun decodeRegion(rect: Rect, sample: Int): Bitmap {
+            val part = Bitmap.createBitmap(bmp, rect.left, rect.top, rect.width(), rect.height())
+            return if (sample == 1) part else Bitmap.createScaledBitmap(part, rect.width() / sample, rect.height() / sample, false)
+        }
+        override fun recycle() { recycled = true }
+    }
+
+    private fun renderBitmap(): Bitmap {
+        settle()
+        val view = rule.activity.window.decorView
+        val w = if (view.width > 0) view.width else 780
+        val h = if (view.height > 0) view.height else 1688
+        view.draw(Canvas(Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)))     // desenho de aquecimento
+        ShadowLooper.idleMainLooper(300, TimeUnit.MILLISECONDS)
+        rule.waitForIdle()
+        return Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).also { view.draw(Canvas(it)) }
+    }
+
+    @Test
+    fun visualizadorAmpliadoDesenhaODetalheDoOriginalExatamenteNoLugar() {
+        val regions = BigPhotoRegions()
+        val original = TileSourceFactory.open
+        TileSourceFactory.open = { _, _ -> TileSource(regions, rotation = 0) }
+        try {
+            screen(viewer = 2L)
+            rule.onRoot().performTouchInput { doubleClick(center) }          // zoom 3x no centro da foto
+            settle()
+            var bitmap = renderBitmap()
+            var tries = 0
+            // O detalhe chega depois de a foto parar (espera curta + decodificação em outra thread).
+            while (AColor.red(bitmap.getPixel(390, 844)) < 200 && tries++ < 30) {
+                rule.mainClock.advanceTimeBy(200)
+                Thread.sleep(50)
+                bitmap = renderBitmap()
+            }
+            // Zoom 3x sobre uma foto de 780 px: o quadrado (10% da foto) vira 234 px, centrado em (390, 844).
+            fun px(x: Int, y: Int) = bitmap.getPixel(x, y)
+            assertTrue("centro: branco do detalhe", AColor.red(px(390, 844)) > 240 && AColor.blue(px(390, 844)) > 240)
+            assertTrue("dentro do quadrado, perto da borda (+-110)", AColor.red(px(390 + 110, 844 - 110)) > 240)
+            assertTrue("fora do quadrado (+-125): preto do detalhe, não o céu da miniatura",
+                AColor.red(px(390 + 125, 844)) < 40 && AColor.green(px(390 + 125, 844)) < 40)
+            assertTrue("fora do quadrado em y", AColor.red(px(390, 844 + 125)) < 40 && AColor.blue(px(390, 844 + 125)) < 40)
+            assertTrue("e ainda mais longe, o resto do detalhe", AColor.red(px(60, 400)) < 40)
+            shot("53_visualizador_detalhe_do_original")
+            // Voltar à foto inteira descarta o detalhe: de novo a miniatura.
+            rule.onRoot().performTouchInput { doubleClick(center) }
+            settle()
+            rule.mainClock.advanceTimeBy(500)
+            val whole = renderBitmap()
+            assertTrue("foto inteira: não é mais o preto do detalhe", AColor.red(whole.getPixel(390 + 300, 844)) > 40 || AColor.blue(whole.getPixel(390 + 300, 844)) > 40)
+        } finally {
+            TileSourceFactory.open = original
+        }
+    }
+
+    @Test
+    fun detalheDoOriginalAcompanhaOZoomEmTornoDoPontoTocado() {
+        val original = TileSourceFactory.open
+        TileSourceFactory.open = { _, _ -> TileSource(BigPhotoRegions(), rotation = 0) }
+        try {
+            screen(viewer = 2L)
+            // Toque duplo em (500, 1000): o ponto da foto sob o dedo não sai do lugar, então o centro da foto
+            // (e o quadrado branco) vai para (390 - 2 x 110, 844 - 2 x 156) = (170, 532).
+            rule.onRoot().performTouchInput { doubleClick(Offset(500f, 1000f)) }
+            settle()
+            var bitmap = renderBitmap()
+            var tries = 0
+            while (AColor.red(bitmap.getPixel(170, 532)) < 200 && tries++ < 30) {
+                rule.mainClock.advanceTimeBy(200)
+                Thread.sleep(50)
+                bitmap = renderBitmap()
+            }
+            fun px(x: Int, y: Int) = bitmap.getPixel(x, y)
+            assertTrue("centro da foto deslocado: branco", AColor.red(px(170, 532)) > 240 && AColor.blue(px(170, 532)) > 240)
+            assertTrue("borda de dentro (+-110)", AColor.red(px(170 - 110, 532 + 110)) > 240)
+            assertTrue("fora do quadrado: preto do detalhe", AColor.red(px(170 + 125, 532)) < 40 && AColor.red(px(170, 532 - 125)) < 40)
+            assertTrue("onde o quadrado NÃO está mais (centro da tela): preto", AColor.red(px(390, 844)) < 40)
+        } finally {
+            TileSourceFactory.open = original
+        }
+    }
+
+    @Test
+    fun visualizadorTocarUmaVezAindaEscondeAsBarras() {
+        screen(viewer = 2L)
+        rule.onNodeWithContentDescription("Detalhes da foto").assertExists()
+        rule.onRoot().performTouchInput { click(center) }
+        rule.mainClock.advanceTimeBy(500)          // o toque espera um instante para não ser o começo de um toque duplo
+        settle()
+        assertTrue(rule.onAllNodesWithContentDescription("Detalhes da foto").fetchSemanticsNodes().isEmpty())
+    }
 
     // ---------- Grade com barra lateral de pastas ----------
 
@@ -663,6 +875,7 @@ class ScreensTest {
         rule.mainClock.advanceTimeBy(5000)          // 2,8 s de espera + animação da troca de página
         rule.mainClock.autoAdvance = true
         rule.onRoot().performTouchInput { click(center) }   // pausa e mostra as barras
+        rule.mainClock.advanceTimeBy(500)                   // o toque espera um instante (toque duplo é zoom)
         settle()
         rule.onNodeWithContentDescription("Iniciar apresentação").assertExists()
         rule.onNodeWithText("2 de 48", substring = true).assertExists()   // avançou da foto 1 para a 2
