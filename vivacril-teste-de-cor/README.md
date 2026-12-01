@@ -65,11 +65,11 @@ npx cap sync ios && (cd ios/App && pod install)
 VITE_SELFTEST=1 npm run build
 ```
 Testes que usam o navegador (Playwright global): `npm run build && npm run preview &` e então
-`NODE_PATH=$(npm root -g) node web/e2e/e2e.cjs` (31 verificações com câmera falsa) e `web/e2e/native-sim.cjs`
+`NODE_PATH=$(npm root -g) node web/e2e/e2e.cjs` (32 verificações com câmera falsa) e `web/e2e/native-sim.cjs`
 (15 verificações do caminho nativo, simulando a ponte do Capacitor no Android e no iOS).
 
 ## Como foi verificado (e o que NÃO foi)
-**Verificado:** 35 testes unitários; 31 verificações ponta a ponta no Chromium (câmera falsa com foto de quarto: iniciar,
+**Verificado:** 35 testes unitários; 32 verificações ponta a ponta no Chromium (câmera falsa com foto de quarto: iniciar,
 máscara em tempo real, modos, toque na parede, calibração, luz natural com GPS/sensores simulados, captura dupla sem
 deriva, pincel, salvar com EXIF conferido no PIL, WhatsApp, foto da galeria, perda de contexto WebGL, PWA); 15 verificações
 do caminho nativo com a ponte do Capacitor simulada; o modelo no navegador dá **resultado idêntico ao do Python**
@@ -81,7 +81,7 @@ movimento existem, WASM SIMD, **WebGL 2 ("Apple GPU")**, o **Worker funciona** n
 
 **Não verificado (precisa de aparelho real):** câmera, GPS e sensores reais, FPS e consumo de bateria, salvar na galeria
 e abrir o WhatsApp no Android/iPhone, o prompt de permissão de movimento do iOS, o comportamento do WebView em versões
-antigas do sistema. O Simulador do iOS não tem câmera nem sensores, e a inferência lá levou ~500 ms (CPU de servidor Mac na
+antigas do sistema. O Simulador do iOS não tem câmera nem sensores, e a inferência lá levou 500–650 ms (VM de Mac na
 nuvem; num iPhone real tende a ser menor).
 
 ## Desempenho esperado e limites
