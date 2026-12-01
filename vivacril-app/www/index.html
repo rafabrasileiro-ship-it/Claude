@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Vivacril – Tintas e Texturas</title>
+  <style>
+    :root {
+      --bg-base: #FAFAFA;
+      --bg-card: #FFFFFF;
+      --text-primary: #111827;
+      --text-secondary: #4B5563;
+      --brand-primary: #1B365D;
+      --brand-accent: #E85D04;
+      --border: #E5E7EB;
+      --success: #15803D;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body { background: var(--bg-base); color: var(--text-primary); display: flex; justify-content: center; min-height: 100vh; }
+
+    .app-shell {
+      width: 100%; max-width: 480px; background: var(--bg-base);
+      min-height: 100vh; display: flex; flex-direction: column; position: relative;
+    }
+
+    header {
+      background: var(--bg-card); padding: 16px 20px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 20;
+    }
+    .logo { font-size: 20px; font-weight: 800; color: var(--brand-primary); letter-spacing: -0.5px; }
+    .logo span { color: var(--brand-accent); }
+    .role-badge {
+      font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 20px;
+      background: #EEF2FF; color: var(--brand-primary); border: none; cursor: pointer;
+    }
+    .role-badge.admin { background: #FEF3C7; color: #92400E; }
+
+    main { flex: 1; padding: 18px 18px 96px; overflow-y: auto; }
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    h1 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+    h2 { font-size: 18px; font-weight: 700; margin: 18px 0 10px; }
+    p.sub { font-size: 15px; color: var(--text-secondary); margin-bottom: 16px; line-height: 1.4; }
+
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; margin-bottom: 14px;
+    }
+
+    .search-input, input, select, textarea {
+      width: 100%; padding: 14px; font-size: 16px; border: 1px solid var(--border);
+      border-radius: 10px; background: #FFF; color: var(--text-primary); margin-bottom: 12px;
+    }
+    label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; color: var(--text-primary); }
+
+    .btn {
+      width: 100%; min-height: 50px; border: none; border-radius: 12px; font-size: 16px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--brand-primary); color: #FFF; }
+    .btn-accent { background: var(--brand-accent); color: #FFF; }
+    .btn-outline { background: #FFF; color: var(--brand-primary); border: 2px solid var(--brand-primary); }
+    .btn-whatsapp { background: #15803D; color: #FFF; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .chip {
+      padding: 8px 14px; border-radius: 20px; font-size: 14px; font-weight: 600;
+      background: #FFF; border: 1px solid var(--border); color: var(--text-primary); cursor: pointer;
+    }
+    .chip.active { background: var(--brand-primary); color: #FFF; border-color: var(--brand-primary); }
+
+    .badge {
+      display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 8px;
+      border-radius: 6px; background: #F3F4F6; color: var(--text-secondary); margin: 4px 4px 0 0;
+    }
+    .badge.highlight { background: #FFEDD5; color: #9A3412; }
+
+    .swatch-row { display: flex; gap: 8px; margin: 10px 0; flex-wrap: wrap; }
+    .swatch {
+      width: 34px; height: 34px; border-radius: 50%; border: 2px solid #FFF;
+      box-shadow: 0 0 0 1px #D1D5DB; cursor: pointer;
+    }
+
+    .faq-item { border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .faq-q { font-weight: 700; font-size: 15px; cursor: pointer; display: flex; justify-content: space-between; }
+    .faq-a { font-size: 14px; color: var(--text-secondary); margin-top: 8px; display: none; line-height: 1.5; }
+    .faq-item.open .faq-a { display: block; }
+
+    .result-box {
+      background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 12px;
+      padding: 16px; margin-top: 14px;
+    }
+    .result-num { font-size: 26px; font-weight: 800; color: var(--brand-primary); font-variant-numeric: tabular-nums; }
+
+    nav.bottom-nav {
+      position: fixed; bottom: 0; width: 100%; max-width: 480px; background: var(--bg-card);
+      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 8px 4px 12px; z-index: 30;
+    }
+    .nav-btn {
+      background: none; border: none; display: flex; flex-direction: column; align-items: center;
+      gap: 4px; font-size: 11px; font-weight: 600; color: var(--text-secondary); cursor: pointer; padding: 4px;
+    }
+    .nav-btn.active { color: var(--brand-primary); }
+    .nav-icon { font-size: 20px; }
+
+    .step-indicator { font-size: 13px; font-weight: 700; color: var(--brand-accent); margin-bottom: 8px; }
+    .wizard-step { display: none; }
+    .wizard-step.active { display: block; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <div class="logo">VIVA<span>CRIL</span></div>
+      <button id="roleToggle" class="role-badge" onclick="toggleAdminMode()">Modo Cliente</button>
+    </header>
+
+    <main>
+      <section id="screen-home" class="screen active">
+        <h1>Decore seu mundo com cores.</h1>
+        <p class="sub">Soluções construtivas de alta performance para grandes obras, aplicação mecanizada e reformas.</p>
+        <form onsubmit="quickSearch(document.getElementById('homeSearch').value); return false;">
+          <input type="search" id="homeSearch" class="search-input" enterkeyhint="search" placeholder="Buscar tinta, efeito ou necessidade..." />
+        </form>
+        <h2>O que você precisa hoje?</h2>
+        <div class="chips">
+          <button class="chip" onclick="filterCatalog('Efeitos Especiais')">Efeito Pedra / Arenatto</button>
+          <button class="chip" onclick="filterCatalog('Tintas Funcionais')">Reduzir Calor / Emborrachada</button>
+          <button class="chip" onclick="filterCatalog('Texturas')">Grafiato / Fachadas</button>
+          <button class="chip" onclick="filterCatalog('Preparação')">Primer / Resina</button>
+        </div>
+        <div class="card">
+          <span class="badge highlight">DESTAQUE VIVACRIL</span>
+          <h2 style="margin-top:8px;">Linha Arenatto & Cimento Queimado</h2>
+          <p class="sub" style="margin-bottom:12px;">Acabamentos minerais diferenciados: Arenatto Dubai (Pedras Naturais), Fosco, Cristal e Perolizado.</p>
+          <button class="btn btn-primary" onclick="filterCatalog('Todos')">Explorar Catálogo Completo</button>
+        </div>
+        <div class="card">
+          <h2 style="margin-top:0;">Calculadora de Rendimento</h2>
+          <p class="sub" style="margin-bottom:12px;">Calcule a metragem exata e descubra automaticamente se precisa de Fundo Primer Acrílico.</p>
+          <button class="btn btn-outline" onclick="switchTab('calc')">Abrir Calculadora de Obra</button>
+        </div>
+      </section>
+
+      <section id="screen-catalog" class="screen">
+        <h1>Catálogo Vivacril</h1>
+        <input type="search" id="catalogSearch" class="search-input" placeholder="Filtrar por nome ou categoria..." oninput="renderCatalog()" />
+        <div class="chips" id="categoryChips"></div>
+        <div id="catalogList"></div>
+      </section>
+
+      <section id="screen-calc" class="screen">
+        <h1>Calculadora de Obra</h1>
+        <p class="sub">Informe as dimensões para estimar litros e embalagens.</p>
+        <div class="card">
+          <label>Produto Vivacril</label>
+          <select id="calcProduct"></select>
+          <div class="btn-row" style="margin-top:0;">
+            <div><label>Largura total (m)</label><input type="number" id="calcWidth" value="8" min="1" step="0.5" /></div>
+            <div><label>Altura (m)</label><input type="number" id="calcHeight" value="2.8" min="1" step="0.1" /></div>
+          </div>
+          <div class="btn-row" style="margin-top:0;">
+            <div><label>Descontar vãos (m²)</label><input type="number" id="calcOpenings" value="2" min="0" step="0.5" /></div>
+            <div><label>Demãos</label><input type="number" id="calcCoats" value="2" min="1" max="4" /></div>
+          </div>
+          <button class="btn btn-primary" onclick="calculatePaint()">Calcular Quantidade</button>
+          <div id="calcResult"></div>
+        </div>
+      </section>
+
+      <section id="screen-faq" class="screen">
+        <h1>Tira-Dúvidas Técnico</h1>
+        <p class="sub">Diagnóstico rápido de patologias e suporte direto com especialistas Vivacril.</p>
+        <div class="card">
+          <span class="badge highlight">DIAGNÓSTICO GUIADO</span>
+          <h2 style="margin-top:8px;">Qual é o desafio da sua superfície?</h2>
+          <select id="diagSelect" onchange="runDiagnosis()">
+            <option value="">Selecione um cenário...</option>
+            <option value="fissura">Parede externa com fissuras ou umidade</option>
+            <option value="calor">Laje ou fachada com calor excessivo</option>
+            <option value="pedra">Quero efeito de pedras naturais ou acabamento sofisticado</option>
+            <option value="protecao">Proteger tijolo aparente, telha ou pedra sem perder o aspecto</option>
+            <option value="piso">Pintura resistente para piso ou área cimentada</option>
+          </select>
+          <div id="diagResult"></div>
+        </div>
+        <div class="card">
+          <h2 style="margin-top:0;">Perguntas Frequentes</h2>
+          <div id="faqList"></div>
+        </div>
+        <div class="card">
+          <h2 style="margin-top:0;">Ainda precisa de ajuda técnica?</h2>
+          <p class="sub">Fale direto com a equipe comercial e técnica da Vivacril.</p>
+          <a class="btn btn-whatsapp" style="margin-bottom:10px;" href="https://wa.me/5516993018137?text=Ol%C3%A1%20Vivacril!%20Preciso%20de%20ajuda%20t%C3%A9cnica%20pelo%20aplicativo." target="_blank">WhatsApp (16) 99301-8137</a>
+          <a class="btn btn-outline" href="mailto:vendas@amx.ind.br?subject=D%C3%BAvida%20T%C3%A9cnica%20-%20App%20Vivacril">E-mail: vendas@amx.ind.br</a>
+        </div>
+      </section>
+
+      <section id="screen-projects" class="screen">
+        <div id="clientProjectsView">
+          <h1>Meus Orçamentos</h1>
+          <p class="sub">Itens salvos do catálogo e da calculadora prontos para envio.</p>
+          <div id="quoteList"></div>
+          <button class="btn btn-whatsapp" onclick="sendQuoteWhatsApp()">Enviar Orçamento no WhatsApp</button>
+        </div>
+
+        <div id="adminWizardView" style="display:none;">
+          <h1>Cadastrar Nova Tinta</h1>
+          <p class="sub">Painel do Gestor — adicione produtos ao catálogo Vivacril.</p>
+          <div class="card">
+            <div class="step-indicator" id="stepLabel">Etapa 1 de 4 — Identificação</div>
+            <div class="wizard-step active" id="w-step-1">
+              <label>Nome Comercial *</label>
+              <input type="text" id="pName" placeholder="Ex: Arenatto Quartzo Premium" />
+              <label>Categoria *</label>
+              <select id="pCat">
+                <option>Efeitos Especiais</option>
+                <option>Texturas</option>
+                <option>Tintas Funcionais</option>
+                <option>Preparação</option>
+              </select>
+              <label>Acabamento</label>
+              <input type="text" id="pFinish" placeholder="Ex: Fosco, Perolizado, Rústico" />
+            </div>
+            <div class="wizard-step" id="w-step-2">
+              <label>Superfícies Indicadas</label>
+              <input type="text" id="pSurfaces" value="Interna, Externa" />
+              <label>Propriedades (separadas por vírgula)</label>
+              <input type="text" id="pProps" placeholder="Ex: Hidrorepelente, Alta Resistência" />
+              <label>Aceita Aplicação Mecanizada?</label>
+              <select id="pMech"><option value="true">Sim</option><option value="false">Não</option></select>
+            </div>
+            <div class="wizard-step" id="w-step-3">
+              <label>Rendimento Médio (m² por litro/demão) *</label>
+              <input type="number" id="pYield" value="10" step="0.5" />
+              <label>Demãos Recomendadas</label>
+              <input type="number" id="pCoats" value="2" />
+              <label>Produto Complementar (Cross-sell)</label>
+              <input type="text" id="pComp" value="Fundo Primer Acrílico" />
+            </div>
+            <div class="wizard-step" id="w-step-4">
+              <label>Nome da Cor Principal</label>
+              <input type="text" id="pColorName" value="Cinza Urbano" />
+              <label>Cor (Hexadecimal)</label>
+              <input type="color" id="pColorHex" value="#9CA3AF" style="height:50px; padding:4px;" />
+              <label>Embalagens disponíveis</label>
+              <input type="text" id="pPacks" value="3,6L e 18L" />
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-outline" onclick="changeStep(-1)">Anterior</button>
+              <button class="btn btn-primary" id="nextStepBtn" onclick="changeStep(1)">Próximo</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" onclick="switchTab('home', this)"><span class="nav-icon">🏠</span>Início</button>
+      <button class="nav-btn" onclick="switchTab('catalog', this)"><span class="nav-icon">🎨</span>Catálogo</button>
+      <button class="nav-btn" onclick="switchTab('calc', this)"><span class="nav-icon">🧮</span>Calcular</button>
+      <button class="nav-btn" onclick="switchTab('faq', this)"><span class="nav-icon">❓</span>Dúvidas</button>
+      <button class="nav-btn" onclick="switchTab('projects', this)"><span class="nav-icon">📋</span>Projetos</button>
+    </nav>
+  </div>
+
+  <script>
+    const defaultProducts = [
+      { id: 1, name: "Cimento Queimado", cat: "Efeitos Especiais", finish: "Aveludado", surfaces: "Interna, Externa", props: ["Efeito Moderno"], mech: false, yield: 8, coats: 2, comp: "Fundo Primer Acrílico", packs: "3,6L", colors: [{name:"Cinza Urbano", hex:"#8C9298"}, {name:"Grafite", hex:"#4B5563"}, {name:"Fendi", hex:"#B8AFA6"}] },
+      { id: 2, name: "Arenatto Dubai – Pedras Naturais", cat: "Efeitos Especiais", finish: "Pedras Naturais", surfaces: "Interna, Fachada", props: ["Alta Durabilidade", "Hidrorepelente"], mech: true, yield: 4, coats: 1, comp: "Fundo Primer Acrílico", packs: "Balde 25kg", colors: [{name:"Areia Dubai", hex:"#D6C7B2"}, {name:"Ônix", hex:"#374151"}, {name:"Quartzo Branco", hex:"#E5E7EB"}] },
+      { id: 3, name: "Arenatto Fosco e Cristal", cat: "Efeitos Especiais", finish: "Fosco / Cristal", surfaces: "Interna, Externa", props: ["Acabamento Mineral"], mech: true, yield: 5, coats: 1, comp: "Fundo Primer Acrílico", packs: "Balde 25kg", colors: [{name:"Cristal Gelo", hex:"#E2E8F0"}, {name:"Bege Mineral", hex:"#D2C4B0"}] },
+      { id: 4, name: "Arenatto Perolizado", cat: "Efeitos Especiais", finish: "Perolizado", surfaces: "Interna, Externa", props: ["Brilho Sutil"], mech: false, yield: 5, coats: 1, comp: "Fundo Primer Acrílico", packs: "Balde 25kg", colors: [{name:"Pérola Champagne", hex:"#E6DCCB"}, {name:"Prata", hex:"#CBD5E1"}] },
+      { id: 5, name: "Grafiato Hidrorepelente", cat: "Texturas", finish: "Ranhurado", surfaces: "Externa, Fachada", props: ["Hidrorepelente"], mech: true, yield: 3.5, coats: 1, comp: "Fundo Primer Acrílico", packs: "25kg", colors: [{name:"Branco", hex:"#F9FAFB"}, {name:"Palha", hex:"#EFE6D5"}] },
+      { id: 6, name: "Textura Acrílica Hidrorepelente", cat: "Texturas", finish: "Rústico", surfaces: "Externa, Fachada", props: ["Hidrorepelente"], mech: true, yield: 4, coats: 1, comp: "Fundo Primer Acrílico", packs: "25kg", colors: [{name:"Branco Neve", hex:"#F8FAFC"}, {name:"Concreto", hex:"#9CA3AF"}] },
+      { id: 7, name: "Tinta Térmica Refletiva", cat: "Tintas Funcionais", finish: "Fosco", surfaces: "Lajes, Fachadas, Telhados", props: ["Redução Térmica", "Refletiva"], mech: true, yield: 9, coats: 3, comp: "Fundo Primer Acrílico", packs: "3,6L e 18L", colors: [{name:"Branco Refletivo", hex:"#FFFFFF"}] },
+      { id: 8, name: "Tinta Emborrachada", cat: "Tintas Funcionais", finish: "Fosco Flexível", surfaces: "Externa, Fachadas", props: ["Impermeável", "Cobre Fissuras"], mech: true, yield: 10, coats: 3, comp: "Fundo Primer Acrílico", packs: "3,6L e 18L", colors: [{name:"Branco", hex:"#FFFFFF"}, {name:"Cinza Claro", hex:"#D1D5DB"}] },
+      { id: 9, name: "Látex Acrílico Fosco", cat: "Tintas Funcionais", finish: "Fosco", surfaces: "Interna, Externa", props: ["Alta Cobertura"], mech: true, yield: 12, coats: 2, comp: "Fundo Primer Acrílico", packs: "3,6L e 18L", colors: [{name:"Branco", hex:"#FFFFFF"}, {name:"Algodão Egípcio", hex:"#F3EFE6"}] },
+      { id: 10, name: "Tinta para Pisos e Cimentados", cat: "Tintas Funcionais", finish: "Fosco Resistente", surfaces: "Pisos, Quadras, Garagens", props: ["Alta Resistência à Abrasão"], mech: false, yield: 11, coats: 2, comp: "Fundo Primer Acrílico", packs: "3,6L e 18L", colors: [{name:"Cinza Escuro", hex:"#4B5563"}, {name:"Vermelho Segurança", hex:"#B91C1C"}] },
+      { id: 11, name: "Fundo Primer Acrílico", cat: "Preparação", finish: "Selador", surfaces: "Alvenaria, Reboco", props: ["Promotor de Aderência"], mech: true, yield: 12, coats: 1, comp: "", packs: "3,6L e 18L", colors: [{name:"Branco", hex:"#F3F4F6"}] },
+      { id: 12, name: "Resina Acrílica Hidrofugante", cat: "Preparação", finish: "Incolor", surfaces: "Pedras, Tijolos, Telhas", props: ["Hidrofugante", "Proteção UV"], mech: false, yield: 10, coats: 2, comp: "", packs: "3,6L e 18L", colors: [{name:"Incolor", hex:"#E0F2FE"}] }
+    ];
+
+    const faqs = [
+      { q: "Quando devo usar o Fundo Primer Acrílico?", a: "Sempre antes de aplicar texturas, grafiatos, cimento queimado ou a linha Arenatto. Ele uniformiza a absorção da parede e garante aderência." },
+      { q: "Qual a diferença entre Arenatto Dubai, Cristal e Perolizado?", a: "O Arenatto Dubai utiliza pedras naturais com efeito rústico sofisticado; o Cristal tem brilho mineral discreto; o Perolizado entrega reflexo suave acetinado." },
+      { q: "Os produtos Vivacril aceitam aplicação mecanizada?", a: "Sim. Grande parte da linha (como Grafiato, Textura Acrílica, Tinta Emborrachada, Térmica e Arenatto) é formulada para alta produtividade em obras com aplicação mecanizada." },
+      { q: "Como reduzir a temperatura interna usando tinta?", a: "Aplique a Tinta Térmica Refletiva Vivacril em 3 demãos sobre lajes, telhados ou fachadas com alta incidência solar." }
+    ];
+
+    // Leitura segura do localStorage: dado corrompido ou storage indisponível não derruba o app.
+    function loadStored(key, fallback) {
+      try {
+        const v = JSON.parse(localStorage.getItem(key));
+        return Array.isArray(v) ? v : fallback;
+      } catch (e) { return fallback; }
+    }
+    function saveStored(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* storage cheio/indisponível */ }
+    }
+    // Escapa texto digitado pelo gestor antes de inserir em innerHTML.
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    let products = loadStored('vivacril_products', defaultProducts);
+    let quotes = loadStored('vivacril_quotes', []);
+    let isAdmin = false;
+    let currentCategory = 'Todos';
+    let currentStep = 1;
+
+    function switchTab(tab, btnEl) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-' + tab).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      else {
+        const idx = ['home','catalog','calc','faq','projects'].indexOf(tab);
+        document.querySelectorAll('.nav-btn')[idx].classList.add('active');
+      }
+      window.scrollTo(0, 0);
+      if (tab === 'catalog') renderCatalog();
+      if (tab === 'calc') populateCalcSelect();
+      if (tab === 'projects') renderQuotes();
+    }
+
+    function toggleAdminMode() {
+      isAdmin = !isAdmin;
+      const btn = document.getElementById('roleToggle');
+      btn.textContent = isAdmin ? 'Modo Gestor (Admin)' : 'Modo Cliente';
+      btn.classList.toggle('admin', isAdmin);
+      document.getElementById('clientProjectsView').style.display = isAdmin ? 'none' : 'block';
+      document.getElementById('adminWizardView').style.display = isAdmin ? 'block' : 'none';
+      if (isAdmin) switchTab('projects');
+    }
+
+    function filterCatalog(cat) {
+      currentCategory = cat;
+      document.getElementById('catalogSearch').value = '';
+      switchTab('catalog');
+    }
+
+    // Busca da tela Início: roda ao confirmar (Enter/Buscar do teclado), não a cada letra,
+    // para não tirar o usuário da tela no meio da digitação.
+    function quickSearch(term) {
+      term = term.trim();
+      if (!term) return;
+      currentCategory = 'Todos';
+      document.getElementById('catalogSearch').value = term;
+      document.getElementById('homeSearch').blur();
+      switchTab('catalog');
+    }
+
+    function renderCatalog() {
+      const search = document.getElementById('catalogSearch').value.trim().toLowerCase();
+      const cats = ['Todos', 'Efeitos Especiais', 'Texturas', 'Tintas Funcionais', 'Preparação'];
+      document.getElementById('categoryChips').innerHTML = cats.map(c =>
+        `<button class="chip ${currentCategory === c ? 'active' : ''}" onclick="currentCategory='${c}'; renderCatalog()">${c}</button>`
+      ).join('');
+      const filtered = products.filter(p =>
+        (currentCategory === 'Todos' || p.cat === currentCategory) &&
+        (!search || [p.name, p.cat, p.finish, (p.props || []).join(' ')].join(' ').toLowerCase().includes(search))
+      );
+      if (!filtered.length) {
+        document.getElementById('catalogList').innerHTML =
+          '<div class="card"><p class="sub" style="margin:0;">Nenhum produto encontrado. Tente outro termo ou categoria.</p></div>';
+        return;
+      }
+      document.getElementById('catalogList').innerHTML = filtered.map(p => `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:start;">
+            <div>
+              <span class="badge">${esc(p.cat)}</span>
+              ${p.mech ? '<span class="badge highlight">Aplicação Mecanizada</span>' : ''}
+            </div>
+            <span style="font-size:13px; color:var(--text-secondary); font-weight:600;">${esc(p.packs)}</span>
+          </div>
+          <h2 style="margin:8px 0 4px;">${esc(p.name)}</h2>
+          <p class="sub" style="margin-bottom:8px;">Acabamento: ${esc(p.finish)} • Superfícies: ${esc(p.surfaces)}</p>
+          <div class="swatch-row">
+            ${p.colors.map(c => `<div class="swatch" title="${esc(c.name)}" style="background:${esc(c.hex)}"></div>`).join('')}
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-outline" onclick="openInCalc(${p.id})">Calcular</button>
+            <button class="btn btn-primary" onclick="addToQuote(${p.id})">+ Orçamento</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function populateCalcSelect() {
+      const sel = document.getElementById('calcProduct');
+      const previous = sel.value;
+      sel.innerHTML = products.map(p =>
+        `<option value="${p.id}">${esc(p.name)} (${p.yield} m²/L)</option>`
+      ).join('');
+      if (previous) sel.value = previous;
+    }
+
+    function openInCalc(id) { switchTab('calc'); document.getElementById('calcProduct').value = id; }
+
+    function calculatePaint() {
+      const id = Number(document.getElementById('calcProduct').value);
+      const prod = products.find(p => p.id === id);
+      if (!prod) return;
+      const w = Number(document.getElementById('calcWidth').value) || 0;
+      const h = Number(document.getElementById('calcHeight').value) || 0;
+      const op = Number(document.getElementById('calcOpenings').value) || 0;
+      const coats = Number(document.getElementById('calcCoats').value) || 2;
+      const area = Math.max(0, (w * h) - op);
+      const liters = ((area * coats) / prod.yield).toFixed(1);
+      document.getElementById('calcResult').innerHTML = `
+        <div class="result-box">
+          <div style="font-size:14px; color:var(--text-secondary);">Área útil: <strong>${area.toFixed(1)} m²</strong> (${coats} demãos)</div>
+          <div class="result-num">${liters} litros / kg</div>
+          <p style="font-size:14px; margin-top:6px;">Produto: <strong>${esc(prod.name)}</strong> (${esc(prod.packs)})</p>
+          ${prod.comp ? `<p style="font-size:13px; color:#9A3412; margin-top:8px;">💡 Recomendação técnica: utilize <strong>${esc(prod.comp)}</strong> antes da aplicação.</p>` : ''}
+          <button class="btn btn-accent" style="margin-top:12px;" onclick="addToQuote(${prod.id}, '${liters} L/kg para ${area.toFixed(1)} m²')">Salvar no Orçamento</button>
+        </div>
+      `;
+    }
+
+    function runDiagnosis() {
+      const val = document.getElementById('diagSelect').value;
+      const map = {
+        fissura: "Recomendação: <strong>Fundo Primer Acrílico + Tinta Emborrachada Vivacril</strong> (3 demãos) para vedação flexível contra umidade.",
+        calor: "Recomendação: <strong>Tinta Térmica Refletiva Vivacril</strong> para redução de carga térmica em lajes e fachadas.",
+        pedra: "Recomendação: <strong>Arenatto Dubai – Pedras Naturais</strong> ou <strong>Cimento Queimado</strong> sobre Fundo Primer Acrílico.",
+        protecao: "Recomendação: <strong>Resina Acrílica Hidrofugante</strong> (incolor, protege contra água e fungos).",
+        piso: "Recomendação: <strong>Tinta para Pisos e Cimentados Vivacril</strong> de alta resistência à abrasão."
+      };
+      document.getElementById('diagResult').innerHTML = val ? `<div class="result-box">${map[val]}</div>` : '';
+    }
+
+    function addToQuote(id, note = 'Sob consulta') {
+      const prod = products.find(p => p.id === id);
+      if (!prod) return;
+      quotes.push({ name: prod.name, packs: prod.packs, note });
+      saveStored('vivacril_quotes', quotes);
+      alert(`${prod.name} adicionado ao seu orçamento!`);
+    }
+
+    function removeQuote(i) {
+      quotes.splice(i, 1);
+      saveStored('vivacril_quotes', quotes);
+      renderQuotes();
+    }
+
+    function renderQuotes() {
+      const el = document.getElementById('quoteList');
+      if (!quotes.length) {
+        el.innerHTML = '<div class="card"><p class="sub" style="margin:0;">Nenhum produto salvo ainda. Adicione itens pelo Catálogo ou Calculadora.</p></div>';
+        return;
+      }
+      el.innerHTML = quotes.map((q, i) => `
+        <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+          <div><strong>${esc(q.name)}</strong><div style="font-size:13px; color:var(--text-secondary);">${esc(q.note)} • ${esc(q.packs)}</div></div>
+          <button style="background:none; border:none; color:#DC2626; font-weight:700; cursor:pointer; min-height:48px; padding:0 8px;" onclick="removeQuote(${i})">Remover</button>
+        </div>
+      `).join('');
+    }
+
+    function sendQuoteWhatsApp() {
+      if (!quotes.length) return alert('Adicione pelo menos um produto antes de enviar.');
+      const text = "Olá Vivacril! Gostaria de um orçamento pelo app:\n" + quotes.map(q => `- ${q.name} (${q.note})`).join('\n');
+      window.open(`https://wa.me/5516993018137?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    function changeStep(dir) {
+      if (currentStep === 4 && dir === 1) {
+        const name = document.getElementById('pName').value.trim();
+        if (!name) return alert('Informe o nome comercial da tinta na Etapa 1.');
+        const newProd = {
+          id: Date.now(),
+          name,
+          cat: document.getElementById('pCat').value,
+          finish: document.getElementById('pFinish').value || 'Padrão',
+          surfaces: document.getElementById('pSurfaces').value || 'Interna/Externa',
+          props: document.getElementById('pProps').value.split(',').map(s => s.trim()).filter(Boolean),
+          mech: document.getElementById('pMech').value === 'true',
+          yield: Number(document.getElementById('pYield').value) || 10,
+          coats: Number(document.getElementById('pCoats').value) || 2,
+          comp: document.getElementById('pComp').value,
+          packs: document.getElementById('pPacks').value || '3,6L',
+          colors: [{ name: document.getElementById('pColorName').value || 'Padrão', hex: document.getElementById('pColorHex').value }]
+        };
+        products.unshift(newProd);
+        saveStored('vivacril_products', products);
+        alert('Tinta cadastrada com sucesso no catálogo Vivacril!');
+        currentStep = 1;
+        updateWizardUI();
+        filterCatalog('Todos');
+        return;
+      }
+      currentStep = Math.min(4, Math.max(1, currentStep + dir));
+      updateWizardUI();
+    }
+
+    function updateWizardUI() {
+      const labels = ['Identificação', 'Especificações Técnicas', 'Rendimento e Cross-sell', 'Cores e Embalagens'];
+      document.getElementById('stepLabel').textContent = `Etapa ${currentStep} de 4 — ${labels[currentStep - 1]}`;
+      document.querySelectorAll('.wizard-step').forEach((el, i) => el.classList.toggle('active', i + 1 === currentStep));
+      document.getElementById('nextStepBtn').textContent = currentStep === 4 ? 'Salvar Tinta' : 'Próximo';
+    }
+
+    document.getElementById('faqList').innerHTML = faqs.map(f => `
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q"><span>${f.q}</span><span>+</span></div>
+        <div class="faq-a">${f.a}</div>
+      </div>
+    `).join('');
+    populateCalcSelect();
+  </script>
+</body>
+</html>

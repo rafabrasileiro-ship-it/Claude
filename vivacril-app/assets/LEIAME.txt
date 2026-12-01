@@ -1,0 +1,7 @@
+Arte-fonte do ícone e da splash do app Vivacril (marca provisória "V" azul/laranja).
+Para trocar pelo logotipo oficial: substitua icon-only.png, icon-foreground.png (1024x1024)
+e splash.png (2732x2732) e rode:
+  npx @capacitor/assets@3 generate --android --iconBackgroundColor '#1B365D' --splashBackgroundColor '#FAFAFA' --assetPath assets
+ATENÇÃO: o gerador não reescreve android/app/src/main/res/mipmap-anydpi-v26/ic_launcher*.xml
+(que usam fundo sólido @color/ic_launcher_background = #1B365D). Se mudar a cor de fundo,
+edite android/app/src/main/res/values/ic_launcher_background.xml.

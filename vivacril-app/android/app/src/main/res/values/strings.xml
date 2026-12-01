@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Vivacril Tintas</string>
+    <string name="title_activity_main">Vivacril Tintas</string>
+    <string name="package_name">com.vivacril.app</string>
+    <string name="custom_url_scheme">com.vivacril.app</string>
+</resources>
