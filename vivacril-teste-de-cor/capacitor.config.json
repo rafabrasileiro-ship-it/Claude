@@ -1,0 +1,24 @@
+{
+  "appId": "com.vivacril.testedecor",
+  "appName": "Vivacril Teste de Cor",
+  "webDir": "dist-web",
+  "backgroundColor": "#18181B",
+  "server": {
+    "androidScheme": "https"
+  },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#18181B",
+    "allowsLinkPreview": false
+  },
+  "android": {
+    "backgroundColor": "#18181B",
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#18181B"
+    }
+  }
+}

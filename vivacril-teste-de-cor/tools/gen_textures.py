@@ -8,7 +8,7 @@ def filt(sx,sy,seed):
     k=np.exp(-((fx*sx)**2+(fy*sy)**2)/2)   # gaussiano: sx,sy = largura (px) do grão
     a=np.real(np.fft.ifft2(np.fft.fft2(w)*k)); a-=a.mean(); a/=a.std(); return a
 def save(a,name,std=0.2):
-    a=np.clip(0.5+a*std,0,1); Image.fromarray((a*255).astype(np.uint8)).save('app/src/main/assets/textures/'+name,optimize=True)
+    a=np.clip(0.5+a*std,0,1); Image.fromarray((a*255).astype(np.uint8)).save('shared/assets/textures/'+name,optimize=True)
 # cimento queimado: nuvens grandes + grão fino
 c=filt(40,40,1)*0.8+filt(12,12,2)*0.45+filt(2.5,2.5,3)*0.25; c/=c.std(); save(c,'cimento_queimado_tile.png',0.18)
 # pedra/areia: grão mineral fino + pontos

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Vivacril Teste de Cor</string>
+    <string name="title_activity_main">Vivacril Teste de Cor</string>
+    <string name="package_name">com.vivacril.testedecor</string>
+    <string name="custom_url_scheme">com.vivacril.testedecor</string>
+</resources>

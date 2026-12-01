@@ -1,0 +1,364 @@
+// Teste ponta a ponta no Chromium (Playwright) com câmera falsa alimentada por uma foto de quarto.
+// Uso: NODE_PATH=$(npm root -g) node web/e2e/e2e.cjs   (precisa do build em dist-web servido em URL, padrão vite preview :4173)
+const { chromium } = require('playwright');
+const fs = require('fs');
+const path = require('path');
+const { execSync } = require('child_process');
+
+const ROOT = path.resolve(__dirname, '../..');
+const URL = process.env.URL || 'http://127.0.0.1:4173/?e2e';
+const OUT = process.env.OUT || '/tmp/vivacril-e2e';
+fs.mkdirSync(OUT, { recursive: true });
+execSync(`ffmpeg -y -loglevel error -loop 1 -framerate 15 -t 2 -i ${ROOT}/shared/selftest/room.jpg -vf scale=640:480 -pix_fmt yuv420p ${OUT}/room.y4m`);
+
+let pass = 0, fail = 0;
+const failures = [];
+async function step(name, fn) {
+  try { const d = await fn(); pass++; console.log('  ✔', name, d !== undefined ? JSON.stringify(d) : ''); }
+  catch (e) { fail++; failures.push(name); console.log('  ✘', name, '\n      ', String(e.message).split('\n')[0].slice(0, 300)); }
+}
+const eq = (a, b, msg) => { if (a !== b) throw new Error(`${msg || ''} esperado ${b}, veio ${a}`); };
+const ok = (c, msg) => { if (!c) throw new Error(msg || 'falhou'); };
+const near = (a, b, eps, msg) => { if (Math.abs(a - b) > eps) throw new Error(`${msg || ''} esperado ${b}±${eps}, veio ${a}`); };
+
+(async () => {
+  const br = await chromium.launch({
+    args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', `--use-file-for-fake-video-capture=${OUT}/room.y4m`,
+      '--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
+  });
+  const ctx = await br.newContext({
+    viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true,
+    permissions: ['camera', 'geolocation', 'accelerometer', 'gyroscope', 'magnetometer'], geolocation: { latitude: -23.55, longitude: -46.63, accuracy: 25 },
+    locale: 'pt-BR', timezoneId: 'America/Sao_Paulo', acceptDownloads: true,
+  });
+  const pg = await ctx.newPage();
+  const errors = [];
+  pg.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
+  pg.on('console', (m) => { if (m.type() === 'error' && !/favicon|GPU stall/.test(m.text())) errors.push('console.error: ' + m.text()); });
+  const waRequests = [];
+  await ctx.route(/(wa\.me|whatsapp\.com)/, (r) => { waRequests.push(r.request().url()); r.abort(); });
+  await pg.clock.setFixedTime(new Date('2025-03-20T15:00:00Z'));    // meio-dia em São Paulo, equinócio
+  await pg.goto(URL);
+
+  const V = (expr) => pg.evaluate(`(() => { const v = window.__vivacril; return (${expr}); })()`);
+
+  console.log('\n[1] Inicialização');
+  await step('tela inicial visível e botão habilitado', async () => {
+    await pg.waitForSelector('#start:not([hidden])');
+    ok(!(await pg.$eval('#btnStart', (b) => b.disabled)), 'botão desabilitado');
+  });
+  await step('modelo carrega em segundo plano (Worker)', async () => {
+    await pg.waitForFunction(() => document.getElementById('loadMsg').hidden, null, { timeout: 90000 });
+    return { mode: await V('v.segmenter.mode') };
+  });
+
+  console.log('\n[2] Câmera ao vivo');
+  await step('Começar -> câmera abre e entra em modo ao vivo', async () => {
+    await pg.click('#btnStart');
+    await pg.waitForFunction(() => window.__vivacril && window.__vivacril.mode === 'live', null, { timeout: 30000 });
+    ok(await pg.$eval('#start', (e) => e.hidden), 'tela inicial ainda visível');
+  });
+  await step('máscara da parede chega (modelo em tempo real)', async () => {
+    await pg.waitForFunction(() => window.__vivacril.masks.smoothed !== null, null, { timeout: 30000 });
+    const n = await V('Array.from(v.masks.smoothed).filter((x) => x > 0.5).length');
+    ok(n > 30000 && n < 90000, 'área de parede inesperada: ' + n);
+    return { wallPx: n };
+  });
+  await step('selecionar linha/cor altera o parâmetro da GPU', async () => {
+    await pg.click('#chips button:has-text("Arenatto Perolizado")');
+    const p = await V('({ f: v.renderer.params.finishType, name: v.selector.color.name })');
+    eq(p.f, 3, 'finishType do Perolizado');
+    await pg.click('#swatches button:nth-child(1)');
+    return p;
+  });
+  await step('pintura visível: parede muda e o resto não', async () => {
+    await pg.waitForTimeout(600);
+    const r = await V(`(() => {
+      const p = v.renderer.capturePainted(), o = v.renderer._renderToImageData(2), m = v.masks.smoothed;
+      let a = 0, an = 0, b = 0, bn = 0;
+      for (let y = 0; y < o.height; y += 3) for (let x = 0; x < o.width; x += 3) {
+        const mv = m[Math.floor(y / o.height * 512) * 512 + Math.floor(x / o.width * 512)], i = (y * o.width + x) * 4;
+        const d = (Math.abs(p.data[i] - o.data[i]) + Math.abs(p.data[i + 1] - o.data[i + 1]) + Math.abs(p.data[i + 2] - o.data[i + 2])) / 3;
+        if (mv > 0.95) { a += d; an++; } else if (mv < 0.02) { b += d; bn++; }
+      }
+      return { wall: a / an, other: b / bn };
+    })()`);
+    ok(r.wall > 20, 'parede não mudou: ' + r.wall);
+    ok(r.other < 3, 'vazou: ' + r.other);
+    return { wallDelta: +r.wall.toFixed(1), outsideDelta: +r.other.toFixed(2) };
+  });
+  await pg.screenshot({ path: `${OUT}/1-live-cortina.png` });
+
+  console.log('\n[3] Modos de comparação');
+  await step('Cortina -> Tela cheia -> Lado a lado -> Cortina', async () => {
+    const seq = [];
+    for (let i = 0; i < 3; i++) { await pg.click('#btnMode'); seq.push(await pg.$eval('#btnMode', (b) => b.textContent)); }
+    eq(seq.join('|'), 'Tela cheia|Lado a lado|Cortina');
+  });
+  await step('segurar na tela cheia mostra o original (e solta volta)', async () => {
+    await pg.click('#btnMode');                                         // Tela cheia
+    await pg.mouse.move(150, 300); await pg.mouse.down();
+    await pg.waitForTimeout(550);
+    const during = await V('v.renderer.compareMode');
+    await pg.mouse.up();
+    await pg.waitForTimeout(100);
+    const after = await V('v.renderer.compareMode');
+    await pg.click('#btnMode'); await pg.click('#btnMode');             // volta à Cortina
+    eq(during, 2, 'durante o toque longo'); eq(after, 0, 'depois de soltar');
+  });
+  await step('arrastar a alça move a cortina', async () => {
+    const before = await V('v.renderer.splitX');
+    const box = await pg.$eval('#gestures', (e) => { const r = e.getBoundingClientRect(); return { w: r.width, h: r.height }; });
+    const cy = (await pg.$eval('#curtain', (e) => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; }));
+    await pg.mouse.move(box.w * 0.5, cy); await pg.mouse.down(); await pg.mouse.move(box.w * 0.7, cy, { steps: 6 }); await pg.mouse.up();
+    const after = await V('v.renderer.splitX');
+    ok(after > before + 0.15, `splitX ${before} -> ${after}`);
+    await pg.mouse.move(box.w * 0.7, cy); await pg.mouse.down(); await pg.mouse.move(box.w * 0.5, cy, { steps: 6 }); await pg.mouse.up();
+  });
+
+  // ponto da tela (px CSS) sobre a parede, longe da alça da cortina
+  const wallPoint = async (side) => V(`(() => {
+    const m = v.masks.smoothed, crop = v.renderer.viewCrop(), r = document.getElementById('gestures').getBoundingClientRect();
+    const th = parseFloat(getComputedStyle(document.getElementById('app')).getPropertyValue('--top-h')), bh = parseFloat(getComputedStyle(document.getElementById('app')).getPropertyValue('--bottom-h'));
+    let best = null;
+    for (let y = 0; y < 512; y += 8) for (let x = 0; x < 512; x += 8) {
+      if (m[y * 512 + x] < 0.99) continue;
+      const nx = (x / 512 - crop[2]) / crop[0], ny = (y / 512 - crop[3]) / crop[1];
+      if (nx < 0.08 || nx > 0.92 || ny < 0.05 || ny > 0.95) continue;
+      const px = r.left + nx * r.width, py = r.top + ny * r.height;
+      if (py < th + 10 || py > r.height - bh - 10) continue;
+      if (Math.abs(nx - 0.5) < 0.12) continue;
+      if (${JSON.stringify(side)} === 'left' && nx > 0.5) continue;
+      if (${JSON.stringify(side)} === 'right' && nx < 0.5) continue;
+      best = { x: px, y: py, nx, ny, fx: x / 512, fy: y / 512 };
+    }
+    return best;
+  })()`);
+
+  console.log('\n[4] Selecionar uma parede');
+  await step('toque numa parede seleciona só ela; "Todas as paredes" desfaz', async () => {
+    const p = await wallPoint('right');
+    ok(p, 'nenhum ponto de parede encontrado');
+    await pg.mouse.click(p.x, p.y);
+    await pg.waitForFunction(() => window.__vivacril.masks.hasSelection, null, { timeout: 5000 });
+    ok(!(await pg.$eval('#btnAllWalls', (b) => b.hidden)), 'botão "Todas as paredes" deveria aparecer');
+    await pg.click('#btnAllWalls');
+    eq(await V('v.masks.hasSelection'), false);
+  });
+  await step('toque longe de qualquer parede avisa "Nenhuma parede detectada"', async () => {
+    const p = await V(`(() => {
+      const m = v.masks.smoothed, crop = v.renderer.viewCrop(), r = document.getElementById('gestures').getBoundingClientRect();
+      const bh = parseFloat(getComputedStyle(document.getElementById('app')).getPropertyValue('--bottom-h')), th = parseFloat(getComputedStyle(document.getElementById('app')).getPropertyValue('--top-h'));
+      for (let y = 8; y < 504; y += 8) for (let x = 8; x < 504; x += 8) {
+        let any = false;
+        for (let dy = -48; dy <= 48 && !any; dy += 8) for (let dx = -48; dx <= 48; dx += 8) { const X = x + dx, Y = y + dy; if (X >= 0 && X < 512 && Y >= 0 && Y < 512 && m[Y * 512 + X] > 0.15) { any = true; break; } }
+        if (any) continue;
+        const nx = (x / 512 - crop[2]) / crop[0], ny = (y / 512 - crop[3]) / crop[1];
+        if (nx < 0.05 || nx > 0.95 || Math.abs(nx - 0.5) < 0.12) continue;
+        const py = r.top + ny * r.height; if (py < th + 10 || py > r.height - bh - 10) continue;
+        return { x: r.left + nx * r.width, y: py };
+      }
+      return null;
+    })()`);
+    ok(p, 'não achei ponto sem parede por perto');
+    await pg.mouse.click(p.x, p.y);
+    await pg.waitForFunction(() => /Nenhuma parede/.test(document.getElementById('banner').textContent), null, { timeout: 3000 });
+  });
+
+  console.log('\n[5] Calibração e luz natural');
+  await step('calibração com a "folha branca" (toque numa área)', async () => {
+    await pg.click('#btnCalib');
+    await pg.click('.modal .pill.primary');
+    const p = await wallPoint('left');
+    await pg.mouse.click(p.x, p.y);
+    await pg.waitForFunction(() => window.__vivacril.calibration !== null, null, { timeout: 5000 });
+    return { texto: await pg.$eval('#btnCalib', (b) => b.textContent), exposicao: +(await V('v.calibration.exposure')).toFixed(2) };
+  });
+  await step('remover calibração', async () => {
+    await pg.click('#btnCalib'); await pg.click('.modal .pill:has-text("Remover")');
+    eq(await V('v.calibration'), null);
+  });
+  await step('luz natural: sol, declinação e pose da câmera', async () => {
+    await pg.evaluate(() => window.dispatchEvent(new DeviceOrientationEvent('deviceorientationabsolute', { alpha: 0, beta: 90, gamma: 0, absolute: true })));
+    await pg.click('#btnSun');
+    await pg.waitForSelector('.modal');
+    await pg.waitForFunction(() => window.__vivacril.nl.locationProvider.location !== null, null, { timeout: 10000 });
+    await pg.waitForTimeout(700);
+    const s = await V('(() => { const sn = v.nl.snapshot(); return { az: sn.sun.azimuthDeg, el: sn.sun.elevationDeg, decl: sn.declination, heading: sn.pose.headingTrueDeg, wall: sn.pose.wallFacingDeg, inc: sn.daylight.incidenceDeg }; })()');
+    near(s.az, 8.555, 0.5, 'azimute'); near(s.el, 66.122, 0.5, 'elevação');       // referência pysolar
+    near(s.decl, -21.8069, 0.02, 'declinação');                                    // referência pygeomag (2025-03-20)
+    near(s.heading, (360 + s.decl) % 360, 0.01, 'rumo verdadeiro = magnético + declinação');
+    near(s.wall, (s.heading + 180) % 360, 0.01, 'parede voltada para o oposto da câmera');
+    const text = await pg.$eval('.modal .body', (e) => e.textContent);
+    ok(/Sol: azimute 8\.\d/.test(text) && /elevação 66\.\d/.test(text), 'diálogo sem os dados do sol: ' + text.slice(0, 200));
+    return { az: +s.az.toFixed(2), el: +s.el.toFixed(2), decl: +s.decl.toFixed(2), incidencia: s.inc === null ? null : +s.inc.toFixed(1) };
+  });
+  await step('aplicar luz natural liga o efeito e mostra a linha ☀', async () => {
+    await pg.click('.modal input[type=checkbox]');
+    ok(await V('v.renderer.daylight !== null'), 'daylight não aplicado');
+    const line = await pg.$eval('#sunInfo', (e) => e.textContent);
+    ok(/Sol 9° N · elev 66°/.test(line), 'linha do sol inesperada: ' + line);
+    return { linha: line };
+  });
+  await step('simular horário (03:00): sol abaixo do horizonte, sem luz natural', async () => {
+    await pg.$eval('.modal input[type=range]', (e) => { e.value = '180'; e.dispatchEvent(new Event('input', { bubbles: true })); });
+    await pg.waitForTimeout(700);
+    const text = await pg.$eval('.modal .body', (e) => e.textContent);
+    ok(/abaixo do horizonte/.test(text) && /SIMULADO/.test(text), 'texto: ' + text.slice(0, 300));
+    eq(await V('v.renderer.daylight.cctKelvin'), null);
+    await pg.click('.modal .pill:has-text("Voltar para agora")');
+    await pg.click('.modal .pill.primary');                              // Fechar
+  });
+  await step('desligar luz natural', async () => {
+    await pg.click('#btnSun'); await pg.waitForSelector('.modal');
+    await pg.click('.modal input[type=checkbox]');
+    eq(await V('v.renderer.daylight'), null);
+    await pg.click('.modal .pill.primary');
+  });
+  await pg.screenshot({ path: `${OUT}/2-live-depois-dialogos.png` });
+
+  console.log('\n[6] Foto e revisão');
+  let reviewBefore;
+  await step('obturador congela o quadro e abre a revisão', async () => {
+    await pg.click('#shutter');
+    await pg.waitForFunction(() => window.__vivacril.mode === 'review', null, { timeout: 5000 });
+    ok(await V('v.renderer.frozen'), 'renderer não congelou');
+    ok(!(await pg.$eval('#reviewBar', (e) => e.hidden)) && (await pg.$eval('#liveBar', (e) => e.hidden)), 'barras erradas');
+    reviewBefore = await V('(() => { const p = v.renderer.capturePainted(); let s = 0; for (let i = 0; i < p.data.length; i += 4 * 97) s += p.data[i] + p.data[i + 1] + p.data[i + 2]; return s; })()');
+  });
+  await pg.screenshot({ path: `${OUT}/3-revisao.png` });
+  await step('zero drift: original e pintada são do mesmo quadro (borda de fora da parede idêntica)', async () => {
+    const r = await V(`(() => {
+      v.renderer.refine = false;                       // o refino bilateral estende a tinta alguns pixels na borda (por design)
+      const c = v.renderer.captureDual(); const o = c.original, p = c.painted, m = v.masks.smoothed;
+      const far = (mx, my) => { for (let dy = -8; dy <= 8; dy += 4) for (let dx = -8; dx <= 8; dx += 4) { const X = Math.min(511, Math.max(0, mx + dx)), Y = Math.min(511, Math.max(0, my + dy)); if (m[Y * 512 + X] > 0.02) return false; } return true; };
+      let maxD = 0, n = 0;
+      for (let y = 0; y < o.height; y += 2) for (let x = 0; x < o.width; x += 2) {
+        if (!far(Math.floor(x / o.width * 512), Math.floor(y / o.height * 512))) continue;
+        const i = (y * o.width + x) * 4;
+        maxD = Math.max(maxD, Math.abs(p.data[i] - o.data[i]), Math.abs(p.data[i + 1] - o.data[i + 1]), Math.abs(p.data[i + 2] - o.data[i + 2])); n++;
+      }
+      v.renderer.refine = true;
+      return { maxD, n, w: o.width, h: o.height, same: o.width === p.width && o.height === p.height };
+    })()`);
+    ok(r.same && r.n > 1000, 'tamanhos/pixels'); ok(r.maxD <= 2, 'deriva entre original e pintada: ' + r.maxD);
+    return r;
+  });
+  await step('trocar de cor na foto parada muda a imagem pintada', async () => {
+    await pg.click('#swatches button:nth-child(8)');
+    const after = await V('(() => { const p = v.renderer.capturePainted(); let s = 0; for (let i = 0; i < p.data.length; i += 4 * 97) s += p.data[i] + p.data[i + 1] + p.data[i + 2]; return s; })()');
+    ok(Math.abs(after - reviewBefore) > 1000, `soma ${reviewBefore} -> ${after}`);
+  });
+  await step('pincel apaga a tinta e restaura', async () => {
+    await pg.click('#btnBrush');
+    ok(!(await pg.$eval('#brushRow', (e) => e.hidden)), 'linha do pincel deveria aparecer');
+    const p = await wallPoint('right');
+    await pg.click('#btnBrushSize');                                     // Pincel M -> Pincel G
+    await pg.mouse.move(p.x, p.y); await pg.mouse.down(); await pg.mouse.move(p.x + 10, p.y + 6, { steps: 4 }); await pg.mouse.up();
+    const erased = await V('Array.from(v.masks.edits).filter((e) => e === -1).length');
+    ok(erased > 1500, 'poucos pixels apagados: ' + erased);
+    await pg.click('#btnRestore');
+    await pg.mouse.move(p.x, p.y); await pg.mouse.down(); await pg.mouse.move(p.x + 10, p.y + 6, { steps: 4 }); await pg.mouse.up();
+    const restored = await V('Array.from(v.masks.edits).filter((e) => e === 1).length');
+    ok(restored > 1500, 'poucos pixels restaurados: ' + restored);
+    await pg.click('#btnBrush');
+    return { apagados: erased, restaurados: restored };
+  });
+
+  console.log('\n[7] Exportar');
+  const dl = async (selector) => {
+    const [d] = await Promise.all([pg.waitForEvent('download', { timeout: 15000 }), pg.click(selector)]);
+    const f = `${OUT}/${d.suggestedFilename()}`;
+    await d.saveAs(f);
+    return f;
+  };
+  let savedColor, savedMontage;
+  await step('"Salvar nova cor" gera JPEG com EXIF', async () => {
+    savedColor = await dl('#btnSaveColor');
+    const b = fs.readFileSync(savedColor);
+    eq(b[0], 0xff); eq(b[1], 0xd8);
+    ok(/PINTADA/.test(savedColor), 'nome do arquivo');
+    return { arquivo: path.basename(savedColor), bytes: b.length };
+  });
+  await step('"Salvar Antes/Depois" gera a montagem lado a lado', async () => {
+    savedMontage = await dl('#btnSaveMontage');
+    ok(/ANTES_DEPOIS/.test(savedMontage), 'nome do arquivo');
+  });
+  await step('EXIF e dimensões conferidos com PIL (parser independente)', async () => {
+    const out = execSync(`python3 -I - <<'PY'
+from PIL import Image
+import json
+r = {}
+a = Image.open(${JSON.stringify(savedColor)}); ex = a.getexif()
+r['desc'] = ex.get(0x010E); r['soft'] = ex.get(0x0131); r['uc'] = bytes(ex.get_ifd(0x8769).get(0x9286, b''))[8:].decode('utf-16le', 'ignore')
+r['size'] = a.size
+m = Image.open(${JSON.stringify(savedMontage)}); r['montage'] = m.size
+print(json.dumps(r))
+PY`).toString();
+    const r = JSON.parse(out);
+    ok(/Vivacril - /.test(r.desc) && /LRV/.test(r.desc), 'ImageDescription: ' + r.desc);
+    eq(r.soft, 'Vivacril Teste de Cor');
+    ok(r.uc.length > 10, 'UserComment vazio');
+    eq(r.montage[0], r.size[0] * 2, 'largura da montagem = 2x');
+    ok(r.montage[1] > r.size[1], 'montagem com faixa');
+    return r;
+  });
+  await step('"Orçamento no WhatsApp" abre wa.me/5516993018137 com o texto e salva a imagem', async () => {
+    const before = waRequests.length;
+    const [d] = await Promise.all([pg.waitForEvent('download', { timeout: 15000 }), pg.click('#btnWhatsApp')]);
+    await pg.waitForFunction((n) => true, before);
+    for (let i = 0; i < 40 && waRequests.length === before; i++) await pg.waitForTimeout(100);
+    ok(waRequests.length > before, 'nenhuma abertura do WhatsApp');
+    const u = new globalThis.URL(waRequests[before]);
+    const phone = u.searchParams.get('phone') || u.pathname.replace('/', '');   // wa.me/<número>?text= ou api.whatsapp.com/send?phone=
+    eq(phone, '5516993018137', 'número do WhatsApp');
+    const text = u.searchParams.get('text');
+    ok(/^Olá Vivacril! Testei a cor .+ da linha Arenatto Perolizado na minha parede pelo app Vivacril Teste de Cor e gostaria de um orçamento\.$/.test(text), 'texto: ' + text);
+    ok(/ANTES_DEPOIS/.test(d.suggestedFilename()), 'imagem salva: ' + d.suggestedFilename());
+    ok(/salva|anexe/i.test(await pg.$eval('#banner', (b) => b.textContent)), 'faltou orientar a anexar a imagem');
+    return { numero: phone, texto: text.slice(0, 60) + '…' };
+  });
+
+  console.log('\n[8] Sair da revisão e foto da galeria');
+  await step('Voltar retorna ao modo ao vivo e limpa o pincel', async () => {
+    await pg.click('#btnBack');
+    await pg.waitForFunction(() => window.__vivacril.mode === 'live', null, { timeout: 5000 });
+    eq(await V('Array.from(v.masks.edits).some((e) => e !== 0)'), false, 'edições do pincel');
+    eq(await V('v.renderer.frozen'), false);
+  });
+  await step('"Abrir foto": a foto vira revisão, com parede pintada', async () => {
+    await pg.setInputFiles('#photoInput', `${ROOT}/shared/selftest/room.jpg`);
+    await pg.waitForFunction(() => window.__vivacril.mode === 'review', null, { timeout: 30000 });
+    const n = await V('Array.from(v.masks.smoothed).filter((x) => x > 0.5).length');
+    ok(n > 30000 && n < 90000, 'área de parede: ' + n);
+    return { wallPx: n };
+  });
+  await pg.screenshot({ path: `${OUT}/4-foto-galeria.png` });
+  await step('voltar da foto retorna à câmera', async () => {
+    await pg.click('#btnBack');
+    await pg.waitForFunction(() => window.__vivacril.mode === 'live', null, { timeout: 5000 });
+  });
+
+  console.log('\n[9] Robustez');
+  await step('perda e restauração do contexto WebGL: o app continua desenhando', async () => {
+    await pg.evaluate(() => { const gl = document.getElementById('gl').getContext('webgl2'); window.__ext = gl.getExtension('WEBGL_lose_context'); window.__ext.loseContext(); });
+    await pg.waitForTimeout(300);
+    await pg.evaluate(() => window.__ext.restoreContext());
+    await pg.waitForTimeout(1200);
+    const r = await V(`(() => { const p = v.renderer.capturePainted(); return p ? p.width : 0; })()`);
+    ok(r > 0, 'sem quadro depois de restaurar');
+  });
+  await step('PWA: manifesto e service worker', async () => {
+    const m = await pg.evaluate(async () => (await fetch('./manifest.webmanifest')).json());
+    eq(m.display, 'standalone'); ok(m.icons.length >= 3);
+    const sw = await pg.evaluate(async () => { const reg = await navigator.serviceWorker.getRegistration(); return !!reg; });
+    ok(sw, 'service worker não registrado');
+  });
+  await step('nenhum erro de JavaScript durante todo o fluxo', async () => {
+    if (errors.length) throw new Error(errors.slice(0, 3).join(' | '));
+  });
+
+  await br.close();
+  console.log(`\nRESULTADO: ${pass} passaram, ${fail} falharam${fail ? ' → ' + failures.join('; ') : ''}`);
+  process.exit(fail ? 1 : 0);
+})().catch((e) => { console.log('ERRO FATAL', e.stack); process.exit(2); });

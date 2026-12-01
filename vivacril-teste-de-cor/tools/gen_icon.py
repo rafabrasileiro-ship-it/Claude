@@ -4,7 +4,10 @@ Uso: python3 tools/gen_icon.py   (a partir de vivacril-teste-de-cor/)"""
 from PIL import Image, ImageDraw, ImageFilter
 import os
 
-RES = 'app/src/main/res'
+RES = 'nativo-android/app/src/main/res'          # app nativo
+CAP_RES = 'android/app/src/main/res'               # Capacitor Android (se existir)
+IOS_ICONSET = 'ios/App/App/Assets.xcassets/AppIcon.appiconset'
+WEB_ICONS = 'web/public/icons'
 S = 4                      # supersampling
 N = 108 * 4 * S            # camada adaptativa a 432 px x supersampling
 LEFT = ('#E3E0D8', '#CFCBC1')                       # parede neutra (gradiente leve)
@@ -77,6 +80,33 @@ for n in ('ic_launcher', 'ic_launcher_round'):
 </adaptive-icon>
 ''')
 if os.path.exists(f'{RES}/values/ic_launcher_background.xml'): os.remove(f'{RES}/values/ic_launcher_background.xml')
+
+# ---- Capacitor Android: mesmas camadas adaptativas ----
+if os.path.isdir('android/app/src/main/res'):
+    import shutil
+    for dname in DENS:
+        for n in ('ic_launcher_background.png', 'ic_launcher_foreground.png', 'ic_launcher.png', 'ic_launcher_round.png'):
+            src = f'{RES}/mipmap-{dname}/{n}'
+            os.makedirs(f'{CAP_RES}/mipmap-{dname}', exist_ok=True)
+            shutil.copyfile(src, f'{CAP_RES}/mipmap-{dname}/{n}')
+    os.makedirs(f'{CAP_RES}/mipmap-anydpi-v26', exist_ok=True)
+    for n in ('ic_launcher.xml', 'ic_launcher_round.xml'):
+        shutil.copyfile(f'{RES}/mipmap-anydpi-v26/{n}', f'{CAP_RES}/mipmap-anydpi-v26/{n}')
+
+# ---- quadrado cheio (sem cantos arredondados, sem transparência): iOS, PWA maskable, apple-touch ----
+square = Image.alpha_composite(bg.convert('RGBA'), fg).convert('RGB')
+vis = square.crop((int(N * 0.0833), int(N * 0.0833), int(N * 0.9167), int(N * 0.9167)))      # zona de 72dp
+def sq(px, src=vis): return src.resize((px, px), Image.LANCZOS)
+os.makedirs(WEB_ICONS, exist_ok=True)
+sq(180).save(f'{WEB_ICONS}/apple-touch-icon.png')
+sq(512, square).save(f'{WEB_ICONS}/icon-maskable-512.png')             # maskable: conteúdo no centro, fundo até a borda
+full = Image.alpha_composite(bg.convert('RGBA'), fg).crop((int(N * 0.0833), int(N * 0.0833), int(N * 0.9167), int(N * 0.9167)))
+for px in (192, 512):
+    big = full.resize((px * 2, px * 2), Image.LANCZOS)
+    m = Image.new('L', big.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, big.size[0] - 1, big.size[1] - 1], radius=int(big.size[0] * 0.22), fill=255)
+    o = Image.new('RGBA', big.size, (0, 0, 0, 0)); o.paste(big, (0, 0), m); down(o, px).save(f'{WEB_ICONS}/icon-{px}.png')
+if os.path.isdir(IOS_ICONSET):
+    sq(1024).save(f'{IOS_ICONSET}/AppIcon-512@2x.png')                 # iOS: 1024x1024, opaco, sem cantos (o sistema arredonda)
 
 # versão 512 (loja / divulgação)
 full = Image.alpha_composite(bg.convert('RGBA'), fg).crop((int(N * 0.0833), int(N * 0.0833), int(N * 0.9167), int(N * 0.9167)))

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#18181B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Teste de Cor" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <title>Vivacril Teste de Cor</title>
+</head>
+<body>
+  <div id="app">
+    <canvas id="gl"></canvas>
+    <div id="gestures"></div>
+    <div id="curtain" hidden>
+      <div class="line"></div>
+      <div class="knob" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26"><path d="M10 6 3.5 12 10 18Z M14 6 20.5 12 14 18Z" fill="#18181B"/></svg>
+      </div>
+    </div>
+
+    <div id="top">
+      <div id="topBars">
+      <div id="liveBar" class="bar">
+        <button id="btnCalib" class="pill" type="button">Calibrar luz</button>
+        <button id="btnSun" class="pill" type="button">Luz natural</button>
+        <button id="btnMode" class="pill" type="button">Cortina</button>
+        <button id="btnAllWalls" class="pill" type="button" hidden>Todas as paredes</button>
+      </div>
+      <div id="sunInfo" class="info" hidden></div>
+      <div id="reviewBar" class="bar" hidden>
+        <button id="btnBack" class="pill" type="button">‹ Voltar</button>
+        <span class="spacer"></span>
+        <button id="btnBrush" class="pill" type="button">Pincel</button>
+      </div>
+      </div>
+      <div id="banner" role="status" hidden></div>
+    </div>
+
+    <div id="bottom">
+      <div id="selector">
+        <div id="colorLabel"></div>
+        <div id="swatches" class="row scroll"></div>
+        <div id="chips" class="row scroll"></div>
+      </div>
+      <div id="liveActions" class="actions">
+        <button id="btnPhoto" class="pill small" type="button">Abrir foto</button>
+        <button id="shutter" type="button" aria-label="Tirar foto"></button>
+        <span class="filler"></span>
+      </div>
+      <div id="reviewActions" class="actions col" hidden>
+        <div id="brushRow" class="row center" hidden>
+          <button id="btnErase" class="pill" type="button">Apagar</button>
+          <button id="btnRestore" class="pill" type="button">Restaurar</button>
+          <button id="btnBrushSize" class="pill" type="button">Pincel M</button>
+        </div>
+        <div class="row center">
+          <button id="btnSaveColor" class="pill" type="button">Salvar nova cor</button>
+          <button id="btnSaveMontage" class="pill" type="button">Salvar Antes/Depois</button>
+        </div>
+        <div class="row center">
+          <button id="btnWhatsApp" class="pill wa grow" type="button">Orçamento no WhatsApp</button>
+          <button id="btnEmail" class="pill" type="button">E-mail</button>
+          <button id="btnShare" class="pill" type="button">Enviar…</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="start" class="screen">
+      <img class="logo" src="./icons/icon-192.png" width="96" height="96" alt="" />
+      <h1>Vivacril Teste de Cor</h1>
+      <p>Aponte a câmera para a parede e veja, ao vivo, como a tinta ou a textura Vivacril vai ficar. As imagens são processadas no próprio aparelho.</p>
+      <button id="btnStart" class="pill primary big" type="button">Começar</button>
+      <button id="btnOpenPhoto" class="pill secondary" type="button">Usar uma foto da galeria</button>
+      <p id="startMsg" class="msg" hidden></p>
+      <p id="loadMsg" class="small">Carregando o modelo de parede…</p>
+    </div>
+
+    <div id="modalRoot"></div>
+  </div>
+
+  <video id="cam" playsinline muted autoplay></video>
+  <input id="photoInput" type="file" accept="image/*" hidden />
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,8 +1,136 @@
 name: Vivacril Teste de Cor (iOS)
+
+# Compila o app iOS (Capacitor) num Mac na nuvem, RODA no Simulador do iOS com o autoteste embutido
+# (WebGL2 + Worker + modelo de parede + pintura, dentro do WebKit/WKWebView reais) e gera um IPA SEM assinatura
+# (para instalar com AltStore/Sideloadly ou assinar no Xcode). Repositório público: minutos de macOS gratuitos.
 on:
+  push:
+    paths:
+      - 'vivacril-teste-de-cor/web/**'
+      - 'vivacril-teste-de-cor/shared/**'
+      - 'vivacril-teste-de-cor/ios/**'
+      - 'vivacril-teste-de-cor/tools/**'
+      - 'vivacril-teste-de-cor/package.json'
+      - 'vivacril-teste-de-cor/package-lock.json'
+      - 'vivacril-teste-de-cor/capacitor.config.json'
+      - 'vivacril-teste-de-cor/vite.config.js'
+      - '.github/workflows/vivacril-teste-de-cor-ios.yml'
   workflow_dispatch:
+
+concurrency:
+  group: vivacril-ios-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  placeholder:
-    runs-on: ubuntu-latest
+  simulador:
+    name: Compilar e testar no Simulador do iOS
+    runs-on: macos-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: vivacril-teste-de-cor
     steps:
-      - run: echo "placeholder"
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: vivacril-teste-de-cor/package-lock.json
+      - run: npm ci
+      - name: Testes unitários (JS)
+        run: npm test
+      - name: Build web (com autoteste embutido)
+        run: npm run build
+        env:
+          VITE_SELFTEST: '1'
+      - name: Sincronizar o projeto iOS
+        run: npx cap sync ios
+      - name: Instalar Pods
+        working-directory: vivacril-teste-de-cor/ios/App
+        run: pod install
+      - name: Versões das ferramentas
+        run: |
+          xcodebuild -version
+          xcrun simctl list runtimes | head -20
+      - name: Compilar para o Simulador
+        run: |
+          set -o pipefail
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build-sim CODE_SIGNING_ALLOWED=NO build 2>&1 | tee xcodebuild-sim.log | tail -n 40
+      - name: Rodar no Simulador e conferir o autoteste
+        run: tools/ios-selftest.sh build-sim/Build/Products/Debug-iphonesimulator/App.app selftest-out
+      - name: Resumo
+        if: always()
+        run: |
+          {
+            echo "### Autoteste no Simulador do iOS"
+            if [ -f selftest-out/selftest.json ]; then
+              echo '```'
+              python3 - <<'PY'
+          import json
+          d = json.load(open('selftest-out/selftest.json'))
+          print('RESULTADO:', 'OK' if d['ok'] else 'FALHOU')
+          for s in d['steps']:
+              print(('OK   ' if s['ok'] else 'FALHA'), s['name'], s.get('ms', ''), json.dumps(s.get('detail', s.get('error')), ensure_ascii=False))
+          PY
+              echo '```'
+            else
+              echo "O app não reportou o autoteste."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-simulador-autoteste
+          path: |
+            vivacril-teste-de-cor/selftest-out
+            vivacril-teste-de-cor/xcodebuild-sim.log
+
+  ipa:
+    name: IPA sem assinatura (dispositivo)
+    runs-on: macos-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: vivacril-teste-de-cor
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: vivacril-teste-de-cor/package-lock.json
+      - run: npm ci
+      - name: Build web (produção)
+        run: npm run build
+      - name: Sincronizar o projeto iOS
+        run: npx cap sync ios
+      - name: Instalar Pods
+        working-directory: vivacril-teste-de-cor/ios/App
+        run: pod install
+      - name: Compilar para iPhone (Release, sem assinatura)
+        run: |
+          set -o pipefail
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build-device \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build 2>&1 | tee xcodebuild-device.log | tail -n 40
+      - name: Empacotar o IPA
+        run: |
+          APP=build-device/Build/Products/Release-iphoneos/App.app
+          test -d "$APP"
+          rm -rf ipa-out && mkdir -p ipa-out/Payload
+          cp -R "$APP" ipa-out/Payload/
+          (cd ipa-out && zip -qry vivacril-teste-de-cor-2.0-sem-assinatura.ipa Payload && rm -rf Payload)
+          unzip -l ipa-out/vivacril-teste-de-cor-2.0-sem-assinatura.ipa | tail -3
+          unzip -p ipa-out/vivacril-teste-de-cor-2.0-sem-assinatura.ipa 'Payload/App.app/Info.plist' > /tmp/Info.plist
+          plutil -p /tmp/Info.plist | grep -E "CFBundleIdentifier|CFBundleShortVersionString|CFBundleVersion|MinimumOSVersion|NSCameraUsageDescription"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vivacril-teste-de-cor-ipa-sem-assinatura
+          path: vivacril-teste-de-cor/ipa-out/*.ipa
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: xcodebuild-device-log
+          path: vivacril-teste-de-cor/xcodebuild-device.log
