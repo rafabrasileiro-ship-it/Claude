@@ -27,7 +27,7 @@ Construído a partir do *Handoff Teste de cor*. Pacote `com.vivacril.testedecor`
 export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 ANDROID_HOME=/root/android-sdk
 ./gradlew testDebugUnitTest assembleDebug     # APK em app/build/outputs/apk/debug/
 ```
-Regenerar catálogo / texturas: `node tools/gen_catalog.js` (lê `../vivacril-app/www/produtos.js`) e `python3 tools/gen_textures.py`.
+Regenerar ícone: `python3 tools/gen_icon.py`. Regenerar catálogo / texturas: `node tools/gen_catalog.js` (lê `../vivacril-app/www/produtos.js`) e `python3 tools/gen_textures.py`.
 
 ## Desvios deliberados em relação ao handoff (e por quê)
 | Handoff | Aqui | Motivo |
