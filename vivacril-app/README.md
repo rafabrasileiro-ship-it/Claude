@@ -20,7 +20,7 @@ cd android && ./gradlew assembleDebug
 Depois de editar `www/index.html`, rode `npx cap sync android` antes de recompilar.
 
 ## Ícone e splash
-Marca provisória (um "V" azul/laranja). Veja `assets/LEIAME.txt` para trocar pelo logotipo oficial.
+Usa a marca das três faixas e o logotipo oficial. Para trocar a arte, veja `assets/LEIAME.txt` (`assets/regenerar-icones.sh`).
 
 ## Publicação / versão de produção
 O APK acima é de *debug*. Para distribuir (ou publicar na Play Store) gere um build `release`
