@@ -419,11 +419,19 @@ fun GalleryScreen(
                                         items = activeItems,
                                         onItemClick = { viewerId = it.id }
                                     )
-                                    ViewMode.SPIRAL_TOP, ViewMode.SPIRAL_TORNADO -> SpiralGallery(
-                                        style = if (viewMode == ViewMode.SPIRAL_TOP) SpiralStyle.TOP else SpiralStyle.TORNADO,
-                                        items = activeItems,
-                                        onItemClick = { viewerId = it.id }
-                                    )
+                                    ViewMode.SPIRAL_TOP, ViewMode.SPIRAL_TORNADO -> {
+                                        val spiralStyle = if (viewMode == ViewMode.SPIRAL_TOP) SpiralStyle.TOP else SpiralStyle.TORNADO
+                                        // TouchWiz: fotos curvas enroladas como rótulo de garrafa; o visual moderno usa cartões.
+                                        if (tw) HelixSpiralGallery(
+                                            style = spiralStyle,
+                                            items = activeItems,
+                                            onItemClick = { viewerId = it.id }
+                                        ) else SpiralGallery(
+                                            style = spiralStyle,
+                                            items = activeItems,
+                                            onItemClick = { viewerId = it.id }
+                                        )
+                                    }
                                 }
                             }
                         }

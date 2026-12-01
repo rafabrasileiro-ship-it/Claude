@@ -89,8 +89,8 @@ import kotlin.math.sin
 enum class SpiralStyle { TOP, TORNADO }
 
 private const val TILE_DP = 165f
-private const val DESIGN_W = 390f
-private const val DESIGN_H = 644f
+internal const val DESIGN_W = 390f
+internal const val DESIGN_H = 644f
 
 private data class TileGeo(
     val x: Float,              // deslocamento do centro em relação à âncora, em dp de projeto
@@ -380,44 +380,57 @@ fun SpiralGallery(
             modifier = Modifier.align(Alignment.TopCenter).padding(top = 12.dp)
         )
 
-        // Cartão inferior: data da foto em foco + posição + navegação passo a passo.
-        val focusIndex = position.roundToInt().coerceIn(0, lastIndex)
-        val focusItem = items[focusIndex]
-        Row(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .padding(16.dp)
-                .clip(RoundedCornerShape(24.dp))
-                .background(Color(0xE6161616))
-                .border(1.dp, Color(0xFF2A2C31), RoundedCornerShape(24.dp))
-                .padding(4.dp),
-            verticalAlignment = Alignment.CenterVertically
+        SpiralInfoCard(
+            items = items,
+            focusIndex = position.roundToInt().coerceIn(0, lastIndex),
+            onStep = { animateTo(position.roundToInt() + it.toFloat()) },
+            modifier = Modifier.align(Alignment.BottomCenter)
+        )
+    }
+}
+
+/** Cartão inferior das espirais: data da foto em foco + posição + navegação passo a passo. */
+@Composable
+internal fun SpiralInfoCard(
+    items: List<MediaItem>,
+    focusIndex: Int,
+    onStep: (Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val focusItem = items[focusIndex]
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(16.dp)
+            .clip(RoundedCornerShape(24.dp))
+            .background(Color(0xE6161616))
+            .border(1.dp, Color(0xFF2A2C31), RoundedCornerShape(24.dp))
+            .padding(4.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        IconButton(onClick = { onStep(-1) }) {
+            Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = "Foto anterior", tint = Color.White)
+        }
+        Column(
+            modifier = Modifier.weight(1f),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            IconButton(onClick = { animateTo(position.roundToInt() - 1f) }) {
-                Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = "Foto anterior", tint = Color.White)
-            }
-            Column(
-                modifier = Modifier.weight(1f),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Text(
-                    text = Fmt.dayFull(focusItem.dateMillis),
-                    fontSize = 17.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.White,
-                    maxLines = 1
-                )
-                Text(
-                    text = "${focusIndex + 1} de ${items.size} · ${focusItem.bucketName}",
-                    fontSize = 13.sp,
-                    color = Accent,
-                    maxLines = 1
-                )
-            }
-            IconButton(onClick = { animateTo(position.roundToInt() + 1f) }) {
-                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = "Próxima foto", tint = Color.White)
-            }
+            Text(
+                text = Fmt.dayFull(focusItem.dateMillis),
+                fontSize = 17.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color.White,
+                maxLines = 1
+            )
+            Text(
+                text = "${focusIndex + 1} de ${items.size} · ${focusItem.bucketName}",
+                fontSize = 13.sp,
+                color = Accent,
+                maxLines = 1
+            )
+        }
+        IconButton(onClick = { onStep(1) }) {
+            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = "Próxima foto", tint = Color.White)
         }
     }
 }

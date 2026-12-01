@@ -277,6 +277,75 @@ class ScreensTest {
 
     private val tw = GalleryStyle.TOUCHWIZ
 
+    /** Fotos da espiral curva projetadas como o app faz, e o canto da área da espiral na tela. */
+    private fun helixStage(style: SpiralStyle, position: Float = 0f): Pair<List<HelixTile>, Offset> {
+        val bounds = rule.onNodeWithContentDescription("Espiral de fotos", substring = true)
+            .fetchSemanticsNode().boundsInRoot
+        val density = 2f   // xhdpi
+        val k = minOf(bounds.width / (DESIGN_W * density), bounds.height / (DESIGN_H * density)).coerceIn(0.6f, 1.5f)
+        val tiles = helixTiles(helixSpecFor(style), position, 48, bounds.width, bounds.height, density * k)
+        return tiles to Offset(bounds.left, bounds.top)
+    }
+
+    @Test
+    fun twEspiralTornadoTemFotosCurvasComMoldura() {
+        screen(mode = ViewMode.SPIRAL_TORNADO, style = tw)
+        rule.onNodeWithContentDescription("Espiral de fotos, em foco: IMG_2026_0001.jpg").assertExists()
+        rule.onNodeWithText("1 de 48 · Câmera", substring = true).assertExists()
+        val (tiles, _) = helixStage(SpiralStyle.TORNADO)
+        assertTrue("várias fotos visíveis", tiles.size > 20)
+        shot("40_tw_espiral_tornado_curva")
+    }
+
+    @Test
+    fun twEspiralPorCimaTambemEnrolaAsFotos() {
+        screen(mode = ViewMode.SPIRAL_TOP, style = tw)
+        rule.onNodeWithContentDescription("Espiral de fotos, em foco: IMG_2026_0001.jpg").assertExists()
+        shot("41_tw_espiral_por_cima_curva")
+    }
+
+    @Test
+    fun twEspiralArrastarGiraEMudaAFotoEmFoco() {
+        screen(mode = ViewMode.SPIRAL_TORNADO, style = tw)
+        rule.onNodeWithText("1 de 48", substring = true).assertExists()
+        rule.onRoot().performTouchInput { swipeUp(startY = height * 0.72f, endY = height * 0.40f, durationMillis = 400) }
+        settle()
+        shot("42_tw_espiral_tornado_depois_de_arrastar")
+        assertTrue(rule.onAllNodesWithText("1 de 48", substring = true).fetchSemanticsNodes().isEmpty())
+    }
+
+    @Test
+    fun twEspiralTocarNaFotoEmFocoAbreOVisualizador() {
+        screen(mode = ViewMode.SPIRAL_TORNADO, style = tw)
+        val (tiles, origin) = helixStage(SpiralStyle.TORNADO)
+        val focus = tiles.first { it.index == 0 }
+        rule.onRoot().performTouchInput { click(Offset(origin.x + focus.centerX, origin.y + focus.centerY)) }
+        settle()
+        rule.onNodeWithContentDescription("Detalhes da foto").assertExists()
+    }
+
+    @Test
+    fun twEspiralTocarEmOutraFotoTrazParaAFrente() {
+        screen(mode = ViewMode.SPIRAL_TORNADO, style = tw)
+        val (tiles, origin) = helixStage(SpiralStyle.TORNADO)
+        // A foto 1 está logo ao lado e um pouco abaixo da em foco, ainda de frente para quem olha.
+        val next = tiles.first { it.index == 1 }
+        rule.onRoot().performTouchInput { click(Offset(origin.x + next.centerX, origin.y + next.centerY)) }
+        settle()
+        rule.onNodeWithText("2 de 48", substring = true).assertExists()
+    }
+
+    @Test
+    fun twEspiralFiltraPorAlbum() {
+        screen(mode = ViewMode.SPIRAL_TOP, style = tw)
+        rule.onNodeWithContentDescription("Álbum da espiral: Todas as fotos").performClick()
+        settle()
+        rule.onNodeWithText("21 itens").performClick()
+        settle()
+        rule.onNodeWithText("1 de 21 · Câmera", substring = true).assertExists()
+        shot("43_tw_espiral_album_camera")
+    }
+
     @Test
     fun twAlbunsTemRotulosNomeContagemESemNavegacaoDeBaixo() {
         screen(tab = MainTab.ALBUMS, style = tw)
