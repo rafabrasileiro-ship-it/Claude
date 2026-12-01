@@ -85,6 +85,10 @@ private class HelixTexture(val shader: BitmapShader, val texs: FloatArray)
 
 private val FocusFrame = 0xFF33B5E5.toInt()   // azul "holo" do Jelly Bean
 
+// "Flutuar": giro e sobe e desce suaves do conjunto, em função da fase da animação.
+private fun helixSpin(phase: Float) = sin(phase * 0.7f) * 0.03f
+private fun helixBob(phase: Float, unit: Float) = sin(phase) * 3.5f * unit
+
 @Composable
 fun HelixSpiralGallery(
     style: SpiralStyle,
@@ -204,11 +208,13 @@ fun HelixSpiralGallery(
                 }
                 .pointerInput(style, items.size, unit, widthPx, heightPx) {
                     detectTapGestures { tap ->
-                        // Toca na foto mais à frente sob o dedo: em foco abre, senão traz para a frente.
-                        val hit = helixTiles(spec, position, items.size, widthPx, heightPx, unit).hit(tap.x, tap.y)
-                        if (hit != null) {
-                            if (abs(hit.index - position) < 0.5f) onItemClick(items[hit.index]) else animateTo(hit.index.toFloat())
-                        }
+                        // Abre a foto tocada (a mais à frente sob o dedo), no mesmo quadro que está desenhado.
+                        val phase = floatPhase.value
+                        val hit = helixTiles(
+                            spec, position, items.size, widthPx, heightPx, unit,
+                            spin = helixSpin(phase), bobPx = helixBob(phase, unit)
+                        ).hit(tap.x, tap.y, slop = 12.dp.toPx())
+                        if (hit != null) onItemClick(items[hit.index])
                     }
                 }
                 .pointerInput(style, items.size, unit) {
@@ -240,8 +246,8 @@ fun HelixSpiralGallery(
                 val tiles = helixTiles(
                     spec = spec, position = position, itemCount = items.size,
                     widthPx = size.width, heightPx = size.height, unit = unit,
-                    spin = sin(phase * 0.7f) * 0.03f,
-                    bobPx = sin(phase) * 3.5f * unit
+                    spin = helixSpin(phase),
+                    bobPx = helixBob(phase, unit)
                 )
                 drawIntoCanvas { canvas ->
                     val nc = canvas.nativeCanvas

@@ -324,15 +324,61 @@ class ScreensTest {
         rule.onNodeWithContentDescription("Detalhes da foto").assertExists()
     }
 
+    /** Um ponto dentro da foto [tile] que não está coberto por nenhuma outra (null se ela está toda tapada). */
+    private fun visiblePoint(tiles: List<HelixTile>, tile: HelixTile): Offset? {
+        for (fy in listOf(0.5f, 0.3f, 0.7f, 0.15f, 0.85f)) for (c in 1 until tile.columns - 1) {
+            val x = tile.x(c, 0) + (tile.x(c, 1) - tile.x(c, 0)) * fy
+            val y = tile.y(c, 0) + (tile.y(c, 1) - tile.y(c, 0)) * fy
+            if (tiles.hit(x, y)?.index == tile.index) return Offset(x, y)
+        }
+        return null
+    }
+
+    private fun tocarNaFotoDaEspiral(style: SpiralStyle, index: Int) {
+        val (tiles, origin) = helixStage(style)
+        val tile = tiles.first { it.index == index }
+        val p = visiblePoint(tiles, tile)
+        assertTrue("a foto $index tem uma parte à vista", p != null)
+        rule.onRoot().performTouchInput { click(Offset(origin.x + p!!.x, origin.y + p.y)) }
+        settle()
+        rule.onNodeWithContentDescription("Detalhes da foto").assertExists()   // visualizador em tela cheia
+        rule.onNodeWithText("${index + 1} de 48", substring = true).assertExists()
+    }
+
     @Test
-    fun twEspiralTocarEmOutraFotoTrazParaAFrente() {
+    fun twEspiralTocarEmOutraFotoAbreEssaFoto() {
+        screen(mode = ViewMode.SPIRAL_TORNADO, style = tw)
+        tocarNaFotoDaEspiral(SpiralStyle.TORNADO, 1)     // ao lado da em foco, de frente
+        shot("44_tw_espiral_foto_aberta")
+    }
+
+    @Test
+    fun twEspiralTocarNumaFotoDeCostasAbreEssaFoto() {
+        screen(mode = ViewMode.SPIRAL_TORNADO, style = tw)
+        val (tiles, _) = helixStage(SpiralStyle.TORNADO)
+        // Face de trás (espelhada) com alguma parte à vista: a que fica bem atrás da foto em foco está toda tapada por ela.
+        val back = tiles.first { it.facing < -0.5f && it.index in 1..10 && visiblePoint(tiles, it) != null }
+        tocarNaFotoDaEspiral(SpiralStyle.TORNADO, back.index)
+    }
+
+    @Test
+    fun twEspiralPorCimaTocarEmQualquerFotoAbre() {
+        screen(mode = ViewMode.SPIRAL_TOP, style = tw)
+        tocarNaFotoDaEspiral(SpiralStyle.TOP, 3)
+    }
+
+    @Test
+    fun twEspiralTocarPertoDaFotoNoVaoTambemAbre() {
         screen(mode = ViewMode.SPIRAL_TORNADO, style = tw)
         val (tiles, origin) = helixStage(SpiralStyle.TORNADO)
-        // A foto 1 está logo ao lado e um pouco abaixo da em foco, ainda de frente para quem olha.
-        val next = tiles.first { it.index == 1 }
-        rule.onRoot().performTouchInput { click(Offset(origin.x + next.centerX, origin.y + next.centerY)) }
+        val focus = tiles.first { it.index == 0 }
+        val mid = focus.columns / 2
+        // 6 px acima da borda de cima da foto em foco: fora dela, mas a menos de um dedo de distância.
+        val p = Offset(focus.x(mid, 0), focus.y(mid, 0) - 6f)
+        assertTrue("fora da foto", tiles.hit(p.x, p.y)?.index != 0)
+        rule.onRoot().performTouchInput { click(Offset(origin.x + p.x, origin.y + p.y)) }
         settle()
-        rule.onNodeWithText("2 de 48", substring = true).assertExists()
+        rule.onNodeWithContentDescription("Detalhes da foto").assertExists()
     }
 
     @Test
@@ -531,13 +577,15 @@ class ScreensTest {
     }
 
     @Test
-    fun tornadoTocarEmOutraFotoTrazParaFrente() {
+    fun tornadoTocarEmOutraFotoAbreEssaFoto() {
         screen(mode = ViewMode.SPIRAL_TORNADO)
         // A 2ª foto aparece logo abaixo/à direita da foto em foco. Fotos sobrepostas: vence a que está mais à frente.
         val b = rule.onAllNodesWithContentDescription("IMG_2026_0002.jpg")[0].fetchSemanticsNode().boundsInRoot
         val visiblePart = Offset(b.right - 20f, b.bottom - 20f)   // canto que não fica atrás da foto em foco
         rule.onRoot().performTouchInput { click(visiblePart) }
         settle()
+        // Abre direto a foto tocada (não só a traz para a frente): o visualizador mostra "2 de 48".
+        rule.onNodeWithContentDescription("Detalhes da foto").assertExists()
         rule.onNodeWithText("2 de 48", substring = true).assertExists()
     }
 

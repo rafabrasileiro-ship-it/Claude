@@ -278,26 +278,30 @@ fun SpiralGallery(
                 .fillMaxSize()
                 .pointerInput(style, items.size, unit, cx, cy) {
                     detectTapGestures { tap ->
-                        // Toca na foto mais à frente sob o dedo: em foco abre, senão traz para a frente.
-                        var best = -1
-                        var bestZ = -Float.MAX_VALUE
-                        for (i in visibleIndices()) {
-                            val t = i - position
-                            if (t < spec.tMin || t > spec.tMax) continue
-                            val g = spec.geo(t)
-                            if (g.alpha < 0.3f) continue
-                            val halfH = halfTilePx * g.scale * k
-                            val halfW = halfH * g.squeeze
-                            val tx = cx + g.x * unit
-                            val ty = cy + g.y * unit
-                            if (abs(tap.x - tx) <= halfW && abs(tap.y - ty) <= halfH && g.z > bestZ) {
-                                best = i
-                                bestZ = g.z
+                        // Abre a foto tocada. Vale a mais à frente sob o dedo; se o dedo caiu num vão,
+                        // vale a mais à frente num raio de ~12 dp (as fotos de trás são pequenas).
+                        val slop = 12.dp.toPx()
+                        fun frontmostAt(extra: Float): Int {
+                            var best = -1
+                            var bestZ = -Float.MAX_VALUE
+                            for (i in visibleIndices()) {
+                                val t = i - position
+                                if (t < spec.tMin || t > spec.tMax) continue
+                                val g = spec.geo(t)
+                                if (g.alpha < 0.3f) continue
+                                val halfH = halfTilePx * g.scale * k
+                                val halfW = halfH * g.squeeze
+                                val tx = cx + g.x * unit
+                                val ty = cy + g.y * unit
+                                if (abs(tap.x - tx) <= halfW + extra && abs(tap.y - ty) <= halfH + extra && g.z > bestZ) {
+                                    best = i
+                                    bestZ = g.z
+                                }
                             }
+                            return best
                         }
-                        if (best >= 0) {
-                            if (abs(best - position) < 0.5f) onItemClick(items[best]) else animateTo(best.toFloat())
-                        }
+                        val hit = frontmostAt(0f).takeIf { it >= 0 } ?: frontmostAt(slop)
+                        if (hit >= 0) onItemClick(items[hit])
                     }
                 }
                 .pointerInput(style, items.size, unit) {

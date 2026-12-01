@@ -201,8 +201,19 @@ internal fun helixTiles(
     return out
 }
 
-/** Foto mais à frente sob o ponto (ou null), para toques. */
-internal fun List<HelixTile>.hit(px: Float, py: Float): HelixTile? {
+/**
+ * Foto mais à frente sob o ponto (ou null), para toques. Com [slop] > 0, se o dedo caiu num vão
+ * entre fotos vale a mais à frente dentro desse raio (em px): dedos são largos e as fotos de
+ * lado ou de trás são estreitas.
+ */
+internal fun List<HelixTile>.hit(px: Float, py: Float, slop: Float = 0f): HelixTile? {
     for (k in lastIndex downTo 0) if (this[k].contains(px, py)) return this[k]
+    if (slop <= 0f) return null
+    val d = slop
+    val dd = slop * 0.7071f
+    val probes = floatArrayOf(d, 0f, -d, 0f, 0f, d, 0f, -d, dd, dd, -dd, dd, dd, -dd, -dd, -dd)
+    for (k in lastIndex downTo 0) {
+        for (j in probes.indices step 2) if (this[k].contains(px + probes[j], py + probes[j + 1])) return this[k]
+    }
     return null
 }
