@@ -258,6 +258,7 @@ function finishCalibration(fx, fy) {
 async function onSunButton() {
   // iOS exige pedir a permissão de movimento DENTRO do gesto do usuário (primeira chamada, sem await antes).
   const permission = nl.orientation.requestPermission();
+  nl.enableLocation();                                   // só agora a localização é pedida (e continua ligada)
   nl.start();
   const st = await permission;
   if (st === 'denied') say('Permissão de movimento/orientação negada: sem ela não há rumo da câmera. Libere nas configurações.', 8000);

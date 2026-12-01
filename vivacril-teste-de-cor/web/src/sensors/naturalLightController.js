@@ -11,11 +11,16 @@ export class NaturalLightController {
   constructor() {
     this.orientation = new OrientationSensor();
     this.locationProvider = new LocationProvider();
+    this.locationEnabled = false;     // a localização só é pedida quando o usuário abre a "Luz natural"
     this.apply = false;               // aplica a luz natural estimada na cor simulada
     this.simMinuteOfDay = null;       // minuto do dia (hora local) simulado; null = agora
   }
 
-  start() { this.orientation.start(); this.locationProvider.start(); }
+  /** Sensores de movimento sempre (estabilizam a máscara); a localização só depois de o usuário pedir a luz natural. */
+  start() { this.orientation.start(); if (this.locationEnabled) this.locationProvider.start(); }
+
+  /** Chamar dentro de um gesto do usuário: dispara o pedido de permissão de localização. */
+  enableLocation() { this.locationEnabled = true; this.locationProvider.start(); }
   stop() { this.orientation.stop(); this.locationProvider.stop(); }
 
   snapshot(nowMs = Date.now()) {

@@ -58,6 +58,10 @@ const near = (a, b, eps, msg) => { if (Math.abs(a - b) > eps) throw new Error(`$
     await pg.waitForFunction(() => window.__vivacril && window.__vivacril.mode === 'live', null, { timeout: 30000 });
     ok(await pg.$eval('#start', (e) => e.hidden), 'tela inicial ainda visível');
   });
+  await step('privacidade: a localização NÃO é pedida só por abrir a câmera', async () => {
+    eq(await V('v.nl.locationProvider.status'), 'idle', 'status da localização');
+    eq(await V('v.nl.locationProvider.location'), null);
+  });
   await step('máscara da parede chega (modelo em tempo real)', async () => {
     await pg.waitForFunction(() => window.__vivacril.masks.smoothed !== null, null, { timeout: 30000 });
     const n = await V('Array.from(v.masks.smoothed).filter((x) => x > 0.5).length');
