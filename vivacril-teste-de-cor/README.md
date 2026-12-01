@@ -12,7 +12,7 @@ sol (data + hora + localização + giroscópio) e orçamento direto pelo WhatsAp
 | Versão | Pasta | Como obter | Estado |
 |---|---|---|---|
 | **Android (APK)** | `android/` (Capacitor) | `dist/vivacril-teste-de-cor-v2.0.apk` | compilado e inspecionado aqui |
-| **iPhone (IPA)** | `ios/` (Capacitor + Xcode) | artefato da CI "Vivacril Teste de Cor (iOS)" no GitHub Actions | compilado (Xcode 26) e **executado no Simulador do iOS 26.5**: autoteste OK (`dist/ios-simulador-autoteste.jpg`) |
+| **iPhone (IPA)** | `ios/` (Capacitor + Xcode) | `dist/vivacril-teste-de-cor-2.0-sem-assinatura.ipa` (compilado pela CI "Vivacril Teste de Cor (iOS)") | compilado (Xcode 26) e **executado no Simulador do iOS 26.5**: autoteste OK (`dist/ios-simulador-autoteste.jpg`) |
 | **PWA (iPhone/Android, sem loja)** | `web/` | hospedar `dist-web/` em HTTPS e "Adicionar à Tela de Início" | testado no Chromium |
 | Android nativo (Kotlin) | `nativo-android/` | `dist/vivacril-teste-de-cor-v1.2.apk` | versão anterior, mantida (mais rápida; ver abaixo) |
 
@@ -20,8 +20,10 @@ sol (data + hora + localização + giroscópio) e orçamento direto pelo WhatsAp
 1. **PWA (mais simples, sem Mac nem conta Apple):** publique a pasta `dist-web/` (gerada por `npm run build`) em qualquer
    hospedagem HTTPS; no iPhone abra no **Safari** → Compartilhar → **Adicionar à Tela de Início**. A câmera, a localização
    e os sensores pedem permissão na primeira vez. Salvar na galeria abre a folha de compartilhar ("Salvar Imagem").
-2. **IPA sem assinatura (sideload):** baixe o artefato `vivacril-teste-de-cor-ipa-sem-assinatura` da CI e instale com
-   AltStore ou Sideloadly (assinam com o seu Apple ID; conta gratuita vale 7 dias).
+2. **IPA sem assinatura (sideload):** use `dist/vivacril-teste-de-cor-2.0-sem-assinatura.ipa` (ou o artefato da CI) e instale com
+   AltStore ou Sideloadly (assinam com o seu Apple ID; conta gratuita vale 7 dias). No iOS 16+ ative antes o **Modo de
+   Desenvolvedor** (Ajustes → Privacidade e Segurança) e, depois de instalar, confie no seu perfil em Ajustes → Geral →
+   Gerenciamento de VPN e Dispositivo.
 3. **Xcode (com um Mac):** `npm ci && npm run build && npx cap sync ios && cd ios/App && pod install`, abra
    `ios/App/App.xcworkspace`, escolha o seu *Team* em Signing & Capabilities e rode no iPhone. Para a App Store/TestFlight
    é preciso o Apple Developer Program (US$ 99/ano).
