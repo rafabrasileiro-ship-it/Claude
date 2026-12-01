@@ -1,0 +1,48 @@
+name: Vivacril Teste de Cor (web / PWA)
+
+# Roda os testes unitários e gera o PWA pronto para hospedar (artefato "vivacril-teste-de-cor-pwa").
+# Hospedagem: qualquer servidor estático com HTTPS (GitHub Pages, Netlify, Cloudflare Pages...).
+on:
+  push:
+    paths:
+      - 'vivacril-teste-de-cor/web/**'
+      - 'vivacril-teste-de-cor/shared/**'
+      - 'vivacril-teste-de-cor/tools/**'
+      - 'vivacril-teste-de-cor/package.json'
+      - 'vivacril-teste-de-cor/package-lock.json'
+      - 'vivacril-teste-de-cor/vite.config.js'
+      - '.github/workflows/vivacril-teste-de-cor-web.yml'
+  workflow_dispatch:
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: vivacril-teste-de-cor
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: vivacril-teste-de-cor/package-lock.json
+      - run: npm ci
+      - name: Testes unitários (cor, máscara, sol, declinação, EXIF, geometria...)
+        run: npm test
+      - name: Build do PWA
+        run: npm run build
+      - name: Conferir o conteúdo do build
+        run: |
+          test -f dist-web/index.html
+          test -f dist-web/sw.js
+          test -f dist-web/manifest.webmanifest
+          test -f dist-web/models/wall_segmenter_ade20k_int8.tflite
+          test -f dist-web/litert/litert_wasm_internal.wasm
+          test -f dist-web/litert/litert_wasm_compat_internal.wasm
+          du -sh dist-web
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vivacril-teste-de-cor-pwa
+          path: vivacril-teste-de-cor/dist-web

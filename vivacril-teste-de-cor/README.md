@@ -12,7 +12,7 @@ sol (data + hora + localização + giroscópio) e orçamento direto pelo WhatsAp
 | Versão | Pasta | Como obter | Estado |
 |---|---|---|---|
 | **Android (APK)** | `android/` (Capacitor) | `dist/vivacril-teste-de-cor-v2.0.apk` | compilado e inspecionado aqui |
-| **iPhone (IPA)** | `ios/` (Capacitor + Xcode) | artefato da CI "Vivacril Teste de Cor (iOS)" no GitHub Actions | compilado e **executado no Simulador do iOS** pela CI |
+| **iPhone (IPA)** | `ios/` (Capacitor + Xcode) | artefato da CI "Vivacril Teste de Cor (iOS)" no GitHub Actions | compilado (Xcode 26) e **executado no Simulador do iOS 26.5**: autoteste OK (`dist/ios-simulador-autoteste.jpg`) |
 | **PWA (iPhone/Android, sem loja)** | `web/` | hospedar `dist-web/` em HTTPS e "Adicionar à Tela de Início" | testado no Chromium |
 | Android nativo (Kotlin) | `nativo-android/` | `dist/vivacril-teste-de-cor-v1.2.apk` | versão anterior, mantida (mais rápida; ver abaixo) |
 
@@ -74,11 +74,15 @@ máscara em tempo real, modos, toque na parede, calibração, luz natural com GP
 deriva, pincel, salvar com EXIF conferido no PIL, WhatsApp, foto da galeria, perda de contexto WebGL, PWA); 15 verificações
 do caminho nativo com a ponte do Capacitor simulada; o modelo no navegador dá **resultado idêntico ao do Python**
 (57.264 pixels de parede, 0 diferenças); APK inspecionado (permissões, assinatura, conteúdo idêntico ao build testado);
-iOS compilado e **executado no Simulador** pela CI (veja o resumo da execução no GitHub Actions).
+iOS: o app foi compilado com Xcode 26 e **executado no Simulador do iOS 26.5 (WebKit/WKWebView reais)** pela CI, com o
+autoteste embutido confirmando: `capacitor://localhost` é contexto seguro, `getUserMedia`/geolocalização/permissão de
+movimento existem, WASM SIMD, **WebGL 2 ("Apple GPU")**, o **Worker funciona** no esquema `capacitor://`, o modelo dá o
+**mesmo resultado do Python (57.264 px de parede)** e a pintura funciona (veja `dist/ios-simulador-autoteste.jpg`).
 
 **Não verificado (precisa de aparelho real):** câmera, GPS e sensores reais, FPS e consumo de bateria, salvar na galeria
 e abrir o WhatsApp no Android/iPhone, o prompt de permissão de movimento do iOS, o comportamento do WebView em versões
-antigas do sistema. O Simulador do iOS não tem câmera nem sensores.
+antigas do sistema. O Simulador do iOS não tem câmera nem sensores, e a inferência lá levou ~500 ms (CPU de servidor Mac na
+nuvem; num iPhone real tende a ser menor).
 
 ## Desempenho esperado e limites
 - O modelo roda em **WASM de 1 thread** (WebView/WKWebView não têm threads sem isolamento cross-origin): ~130–210 ms por
