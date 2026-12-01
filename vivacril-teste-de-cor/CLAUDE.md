@@ -13,6 +13,9 @@ WallGLRenderer: wall_paint_frag.glsl = linear/Oklab + LRV + sombra/textura da pa
 DualFrameCapturer: UM evento GL renderiza Original e Pintada em FBOs, da mesma textura e máscara (zero drift)
 ReviewScreen: foto congelada; troca de cor, cortina, pincel, salvar (MediaStore+EXIF), WhatsApp/e-mail
 ```
+Luz natural: `astro/` (SolarPosition NOAA, NaturalLight, CameraPose: puros e testados contra pysolar) + `sensors/`
+(OrientationSensor = rotation vector + giroscópio, LocationProvider sem Play Services, NaturalLightController).
+O shader recebe `Daylight` (tint + exposureScale) via `renderer.daylight`; calibração por folha branca tem prioridade.
 Pacotes: `camera/` `segmentation/` `renderer/` `color/` `data/` `storage/` `ui/`. Lógica pura (testável na JVM):
 `ColorScience`, `WhiteCardCalibrator`, `MaskPipeline`, `WallRegionSelector`, `FrameGeometry`, `FrameExchange`, `CatalogRepository`.
 

@@ -11,6 +11,13 @@ Construído a partir do *Handoff Teste de cor*. Pacote `com.vivacril.testedecor`
   salvas em `Pictures/Vivacril Teste de Cor` com EXIF (linha/cor). Abre a revisão na hora.
 - **Revisão**: troca de cor/linha na foto parada, cortina Antes/Depois, **pincel Apagar/Restaurar**, salvar nova cor,
   salvar montagem Antes/Depois, **orçamento no WhatsApp (16) 99301-8137** (já na conversa, com imagem e texto) ou e-mail.
+- **Luz natural** (botão no topo): usa **data/hora**, **localização** e **giroscópio/bússola** para calcular a posição do
+  sol (azimute e elevação, algoritmo NOAA, erro < 0,5° contra a biblioteca pysolar), para onde a câmera aponta (norte
+  verdadeiro, com declinação magnética), para onde a parede à frente está voltada e o **ângulo com que o sol incide**
+  nela. A linha ☀ no topo mostra isso ao vivo. Ligando "Aplicar luz natural", a cor simulada ganha a temperatura de cor
+  típica daquela elevação do sol (~2000 K no horizonte, ~6500 K alto) e um ajuste de intensidade conforme o sol bate ou
+  não na parede. O controle deslizante **simula outro horário do dia** (veja a parede de manhã vs. fim de tarde).
+  O giroscópio também aumenta o peso do quadro atual na máscara quando o celular gira rápido.
 - **Calibrar luz** com folha A4 branca (ajusta cor da luz e intensidade) e aviso de brilho baixo / Luz Noturna.
 - **Catálogo**: 10 linhas do handoff, 142 cores distintas reais do catálogo do site, LRV por cor, acabamentos (liso, cimento,
   pedra, perolizado, grafiato, rústica) com texturas.
@@ -37,6 +44,17 @@ Regenerar catálogo / texturas: `node tools/gen_catalog.js` (lê `../vivacril-ap
 `assets/models/wall_segmenter_ade20k_int8.tflite` — DeepLabV3+ MobileNetEdgeTPUv2-XS (Google, Apache 2.0), cópia
 quantizada distribuída pela NXP (`nxp/deeplabv3-ade20k-imx`). 512×512 int8 → mapa de classes; **classe 1 = parede**
 (conferido rodando o modelo numa foto de quarto). Detalhes em `NOTICE.txt` na mesma pasta.
+
+## Luz natural: o que é exato e o que é estimativa
+- **Exato (calculado)**: posição do sol para a data, hora e local do aparelho.
+- **Medido com erro**: para onde a câmera aponta. A bússola de celular costuma errar 5–15° e piora perto de metal/ímãs;
+  o app avisa quando o sensor reporta baixa precisão. Localização aproximada basta (100 km ≈ 1° no sol).
+- **Estimado (heurística)**: quanto dessa luz chega à parede e com que cor. Assume parede vertical à frente da câmera
+  (câmera quase na horizontal) e **não conhece janelas, cortinas, nuvens nem sombras de prédios**. Por isso o efeito é
+  moderado (cor da luz aplicada pela metade, porque a câmera já faz balanço de branco) e é opcional. A calibração com
+  folha branca, se feita, tem prioridade sobre a luz natural estimada.
+- Privacidade: localização e sensores são usados só no aparelho; nada é enviado.
+- Permissões novas: localização aproximada/precisa (opcional; sem ela o resto do app funciona).
 
 ## Limites conhecidos (leia antes de prometer fidelidade)
 - **Não foi testado em aparelho nem emulador** (o ambiente de build não tem KVM). Validado: compilação, 25 testes

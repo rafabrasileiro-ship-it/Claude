@@ -33,6 +33,9 @@ import com.vivacril.testedecor.renderer.WallGLRenderer
 import com.vivacril.testedecor.segmentation.LightingEstimator
 import com.vivacril.testedecor.segmentation.MaskPipeline
 import com.vivacril.testedecor.segmentation.WallSegmenter
+import com.vivacril.testedecor.sensors.NaturalLightController
+import com.vivacril.testedecor.ui.NaturalLightDialog
+import android.widget.HorizontalScrollView
 import com.vivacril.testedecor.storage.GallerySaver
 import com.vivacril.testedecor.ui.CalibrationDialog
 import com.vivacril.testedecor.ui.ComparisonOverlay
@@ -42,6 +45,7 @@ import com.vivacril.testedecor.ui.Theme
 import com.vivacril.testedecor.ui.dp
 import com.vivacril.testedecor.ui.pill
 import com.vivacril.testedecor.ui.rounded
+import com.vivacril.testedecor.ui.setPillStyle
 import com.vivacril.testedecor.ui.show
 
 class MainActivity : AppCompatActivity() {
@@ -56,6 +60,10 @@ class MainActivity : AppCompatActivity() {
     private lateinit var review: ReviewScreen
     private lateinit var banner: TextView
     private lateinit var liveBar: LinearLayout
+    private lateinit var liveWrap: View
+    private lateinit var sunInfo: TextView
+    private lateinit var sunBtn: TextView
+    private lateinit var naturalLight: NaturalLightController
     private lateinit var shutter: View
     private lateinit var modeBtn: TextView
     private lateinit var calibBtn: TextView
@@ -69,6 +77,11 @@ class MainActivity : AppCompatActivity() {
     private var liveMode = CompareMode.CURTAIN
     private val ui = Handler(Looper.getMainLooper())
     private val hideBanner = Runnable { banner.show(false) }
+
+    private val locationPermission = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+        naturalLight.locationProvider.start()
+        openNaturalLight()
+    }
 
     private val cameraPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
         if (ok) startApp() else showPermissionNeeded()
@@ -104,6 +117,7 @@ class MainActivity : AppCompatActivity() {
     // ---------- montagem ----------
     private fun startApp(): Unit {
         renderer = WallGLRenderer(this, exchange)
+        naturalLight = NaturalLightController(this)
         capturer = DualFrameCapturer(renderer)
         glView = GLSurfaceView(this).apply {
             setEGLContextClientVersion(3)
@@ -120,12 +134,17 @@ class MainActivity : AppCompatActivity() {
             setOnClickListener { show(false) }
         }
         modeBtn = pill(this, "Cortina") { cycleMode() }
+        sunBtn = pill(this, "Luz natural") { onSunButton() }
         calibBtn = pill(this, "Calibrar luz") { CalibrationDialog.show(this, calibration != null, ::startCalibration, ::clearCalibration) }
         allWallsBtn = pill(this, "Todas as paredes") { masks.clearSelection(); pushMask(); allWallsBtn.show(false); say("Todas as paredes detectadas.") }.apply { show(false) }
         liveBar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
             setBackgroundColor(Theme.HUD_BG); setPadding(dp(8), dp(4), dp(8), dp(4))
-            for (b in listOf(calibBtn, modeBtn, allWallsBtn)) addView(b, LinearLayout.LayoutParams(-2, -2).apply { setMargins(dp(4), 0, dp(4), 0) })
+            for (b in listOf(calibBtn, sunBtn, modeBtn, allWallsBtn)) addView(b, LinearLayout.LayoutParams(-2, -2).apply { setMargins(dp(4), 0, dp(4), 0) })
+        }
+        liveWrap = HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(liveBar) }
+        sunInfo = TextView(this).apply {
+            setTextColor(Theme.TEXT); textSize = 12f; setPadding(dp(12), dp(6), dp(12), dp(6)); setBackgroundColor(Theme.HUD_BG); show(false)
         }
         shutter = View(this).apply {
             background = rounded(0xFFFFFFFF.toInt(), 40, context, 0xFF18181B.toInt(), dp(4))
@@ -146,7 +165,7 @@ class MainActivity : AppCompatActivity() {
         }
         val top = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            addView(liveBar); addView(review.topBar)
+            addView(liveWrap); addView(sunInfo); addView(review.topBar)
             addView(banner, LinearLayout.LayoutParams(-1, -2).apply { setMargins(dp(12), dp(8), dp(12), 0) })
         }
         val root = FrameLayout(this).apply {
@@ -174,9 +193,11 @@ class MainActivity : AppCompatActivity() {
 
         try { segmenter = WallSegmenter(this) } catch (t: Throwable) { say("Falha ao carregar o modelo de parede: ${t.message}") }
         segmenter?.let {
-            analyzer = LiveAnalyzer(exchange, renderer, it, masks, light)
+            analyzer = LiveAnalyzer(exchange, renderer, it, masks, light) { naturalLight.orientation.motionRadPerSec }
             camera = CameraController(this, analyzer!!).also { c -> c.start { e -> say("Erro na câmera: ${e.message}") } }
         }
+        naturalLight.start()
+        tickNaturalLight()
         showScreenAdvice()
     }
 
@@ -242,8 +263,8 @@ class MainActivity : AppCompatActivity() {
             runOnUiThread {
                 shutter.isEnabled = true
                 if (orig == null || painted == null) { analyzer?.paused = false; say("Aguarde a câmera iniciar e tente de novo."); return@runOnUiThread }
-                inReview = true
-                liveBar.show(false); shutter.parent.let { (it as View).show(false) }
+                inReview = true; sunInfo.show(false)
+                liveWrap.show(false); shutter.parent.let { (it as View).show(false) }
                 review.enter(orig, painted)
             }
         }
@@ -253,13 +274,38 @@ class MainActivity : AppCompatActivity() {
         inReview = false
         renderer.frozen = false
         analyzer?.paused = false
-        liveBar.show(true); (shutter.parent as View).show(true)
+        liveWrap.show(true); (shutter.parent as View).show(true)
         applyMode()
         allWallsBtn.show(masks.hasSelection)
     }
 
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() { if (inReview) review.close() else @Suppress("DEPRECATION") super.onBackPressed() }
+
+    // ---------- luz natural (data/hora + localização + giroscópio) ----------
+    private fun onSunButton() {
+        if (!naturalLight.locationProvider.permitted) {
+            say("A localização é usada só no aparelho, para calcular a posição do sol. Nada é enviado.")
+            locationPermission.launch(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION))
+        } else openNaturalLight()
+    }
+
+    private fun openNaturalLight() = NaturalLightDialog.show(this, naturalLight) { updateNaturalLight() }
+
+    private fun updateNaturalLight() {
+        val snap = naturalLight.snapshot()
+        renderer.daylight = if (naturalLight.apply) snap.daylight else null
+        sunInfo.text = naturalLight.hudLine(snap)
+        sunInfo.show(naturalLight.apply && !inReview)
+        setPillStyle(sunBtn, if (naturalLight.apply) Theme.CHIP_ON else Theme.CHIP_OFF, if (naturalLight.apply) Theme.INK else Theme.TEXT)
+        renderer.invalidate()
+    }
+
+    private fun tickNaturalLight() {
+        if (!::naturalLight.isInitialized) return
+        if (naturalLight.apply && !inReview) updateNaturalLight()
+        ui.postDelayed({ tickNaturalLight() }, 500)
+    }
 
     // ---------- avisos ----------
     private fun say(msg: String) {
@@ -276,8 +322,8 @@ class MainActivity : AppCompatActivity() {
         if (tips.isNotEmpty()) say("Para ver a cor fiel: " + tips.joinToString(" e ") + ".")
     }
 
-    override fun onResume() { super.onResume(); if (::glView.isInitialized) glView.onResume() }
-    override fun onPause() { if (::glView.isInitialized) glView.onPause(); super.onPause() }
+    override fun onResume() { super.onResume(); if (::glView.isInitialized) { glView.onResume(); naturalLight.start() } }
+    override fun onPause() { if (::glView.isInitialized) { glView.onPause(); naturalLight.stop() }; super.onPause() }
     override fun onDestroy() {
         camera?.stop(); analyzer?.shutdown(); segmenter?.close()
         super.onDestroy()

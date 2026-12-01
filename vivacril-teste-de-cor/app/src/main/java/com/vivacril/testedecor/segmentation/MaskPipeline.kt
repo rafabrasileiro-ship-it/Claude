@@ -14,8 +14,8 @@ class MaskPipeline(val size: Int = 512, private val blurRadius: Int = 2) {
 
     val hasSelection get() = seed != null
 
-    /** @param wallClass 1 onde o modelo disse "parede", 0 no resto (size*size). Retorna a máscara final 0..1. */
-    fun update(wallClass: ByteArray): FloatArray {
+    /** @param gyroRadPerSec velocidade angular do aparelho (giroscópio). @param wallClass 1 onde o modelo disse "parede", 0 no resto (size*size). Retorna a máscara final 0..1. */
+    fun update(wallClass: ByteArray, gyroRadPerSec: Float = 0f): FloatArray {
         val cur = blur(wallClass)
         val prev = smoothed
         if (prev == null) {
@@ -24,7 +24,7 @@ class MaskPipeline(val size: Int = 512, private val blurRadius: Int = 2) {
             // EMA 70% atual / 30% anterior; se a cena mudou muito (câmera em movimento), confia mais no atual.
             var diff = 0f
             for (i in cur.indices step 7) diff += abs(cur[i] - prev[i])
-            val moving = diff / (cur.size / 7f) > 0.10f
+            val moving = diff / (cur.size / 7f) > 0.10f || gyroRadPerSec > 0.4f   // giroscópio: celular girando
             val a = if (moving) 0.9f else 0.7f
             for (i in cur.indices) prev[i] = a * cur[i] + (1f - a) * prev[i]
         }

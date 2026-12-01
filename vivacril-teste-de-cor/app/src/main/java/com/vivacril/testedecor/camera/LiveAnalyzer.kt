@@ -23,6 +23,7 @@ class LiveAnalyzer(
     private val segmenter: WallSegmenter,
     private val masks: MaskPipeline,
     private val light: LightingEstimator,
+    private val gyro: () -> Float = { 0f },
 ) : ImageAnalysis.Analyzer {
     @Volatile var paused = false
     private val segExec = Executors.newSingleThreadExecutor()
@@ -53,7 +54,7 @@ class LiveAnalyzer(
                 segExec.execute {
                     try {
                         val cls = segmenter.segment(snapshot)
-                        val mask = masks.update(cls)
+                        val mask = masks.update(cls, gyro())
                         light.update(snapshot, mask)
                         renderer.wallMean = light.wallMeanLuma
                         renderer.setMask(masks.toBytes(mask))

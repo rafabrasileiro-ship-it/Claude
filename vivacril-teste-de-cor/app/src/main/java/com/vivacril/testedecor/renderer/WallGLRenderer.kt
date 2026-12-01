@@ -25,6 +25,8 @@ class WallGLRenderer(private val context: Context, private val exchange: FrameEx
     @Volatile var splitX = 0.5f
     @Volatile var wallMean = 0.30f
     @Volatile var refineEdges = true
+    /** Luz natural estimada (sol + orientação); a calibração por folha branca, se houver, tem prioridade. */
+    @Volatile var daylight: com.vivacril.testedecor.astro.Daylight? = null
     /** Congelado: não envia frames novos para a GPU (foto parada na tela de revisão). */
     @Volatile var frozen = false
     @Volatile var viewCrop = floatArrayOf(1f, 1f, 0f, 0f); private set
@@ -148,11 +150,12 @@ class WallGLRenderer(private val context: Context, private val exchange: FrameEx
         GLES30.glUniform1f(loc("uTargetLRV"), p.lrv)
         GLES30.glUniform1f(loc("uWallMeanLuma"), wallMean)
         val cal = p.calibration
-        val tint = cal?.ambientTint ?: floatArrayOf(1f, 1f, 1f)
+        val dl = daylight
+        val tint = cal?.ambientTint ?: dl?.tint ?: floatArrayOf(1f, 1f, 1f)
         val corr = cal?.whiteCorrection ?: floatArrayOf(1f, 1f, 1f)
         GLES30.glUniform3f(loc("uAmbientLightTint"), tint[0], tint[1], tint[2])
         GLES30.glUniform3f(loc("uWhiteCardCorrection"), corr[0], corr[1], corr[2])
-        GLES30.glUniform1f(loc("uAmbientExposure"), cal?.exposure ?: ColorScience.autoExposure(wallMean))
+        GLES30.glUniform1f(loc("uAmbientExposure"), cal?.exposure ?: (ColorScience.autoExposure(wallMean) * (dl?.exposureScale ?: 1f)).coerceIn(0.6f, 1.3f))
         GLES30.glUniform1i(loc("uFinishType"), p.finishType)
         GLES30.glUniform1f(loc("uPatternStrength"), p.patternStrength)
         GLES30.glUniform1f(loc("uPatternScale"), p.patternScale)
