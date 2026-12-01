@@ -140,7 +140,15 @@
     .p-mosaic { display: flex; gap: 10px; height: 150px; padding: 14px; background: #EEF2F5; }
     .p-mosaic span { flex: 1; border-radius: 12px; box-shadow: 0 1px 5px rgba(0, 0, 0, 0.16); }
     .p-media .badge { position: absolute; left: 12px; top: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+    .p-ph { display: flex; align-items: center; justify-content: center; height: 150px; background: var(--teal-tint); }
+    .p-ph img { height: 92px; width: auto; opacity: 0.95; }
     .p-body { padding: 14px 18px 18px; text-align: center; }
+    .p-rate { font-size: 14px; font-weight: 600; color: var(--teal-dark); margin: 8px 0 0; line-height: 1.4; }
+    .p-link { display: inline-block; margin-top: 6px; padding: 6px 4px; font-size: 14px; font-weight: 600; color: var(--teal-dark); text-decoration: underline; }
+    .color-cap { min-height: 20px; font-size: 13px; color: var(--text-secondary); text-align: center; margin-bottom: 2px; }
+    .swatch-more { height: 34px; min-width: 34px; padding: 0 10px; border-radius: 17px; border: 1.5px solid var(--teal); background: #FFF; color: var(--teal-dark); font-size: 13px; font-weight: 600; cursor: pointer; }
+    .swatch.sel { box-shadow: 0 0 0 2px var(--teal); }
+    .rb-note { font-size: 13px; color: var(--text-secondary); margin-top: 8px; line-height: 1.5; }
     .p-name { font-size: 19px; font-weight: 700; color: var(--teal); text-transform: uppercase; line-height: 1.25; margin: 8px 0 6px; }
     .p-meta { font-size: 14px; color: var(--text-secondary); line-height: 1.5; margin: 0; }
     .p-pack { font-size: 13px; font-weight: 600; color: var(--teal-dark); }
@@ -286,7 +294,12 @@
           <p class="sub">Informe as dimensões para estimar litros e embalagens.</p>
           <div class="card">
             <label>Produto Vivacril</label>
-            <select id="calcProduct"></select>
+            <select id="calcProduct" onchange="onCalcProductChange()"></select>
+            <div id="calcOptionWrap" style="display:none;">
+              <label>Versão / embalagem</label>
+              <select id="calcOption" onchange="updateCalcFields()"></select>
+            </div>
+            <p class="sub" id="calcRate" style="font-size:14px; margin:-4px 0 14px;"></p>
             <div class="btn-row" style="margin-top:0;">
               <div><label>Largura total (m)</label><input type="number" id="calcWidth" value="8" min="1" step="0.5" /></div>
               <div><label>Altura (m)</label><input type="number" id="calcHeight" value="2.8" min="1" step="0.1" /></div>
@@ -298,6 +311,7 @@
             <button class="btn btn-primary" onclick="calculatePaint()">Calcular Quantidade</button>
             <div id="calcResult"></div>
           </div>
+          <p class="sub" style="font-size:13px;">Rendimentos e consumos conforme os publicados em tintasvivacril.com (consulta em 01/12/2026). São médias: o consumo real varia com a cor, o nivelamento e a absorção da superfície.</p>
         </div>
       </section>
 
@@ -403,27 +417,17 @@
     </nav>
   </div>
 
+  <script src="produtos.js"></script>
   <script>
-    const defaultProducts = [
-      { id: 1, name: "Cimento Queimado", cat: "Efeitos Especiais", finish: "Aveludado", surfaces: "Interna, Externa", props: ["Efeito Moderno"], mech: false, yield: 8, coats: 2, comp: "Fundo Primer Acrílico", packs: "3,6L", img: "img/produtos/cimento-queimado.jpg", colors: [{name:"Cinza Urbano", hex:"#8C9298"}, {name:"Grafite", hex:"#4B5563"}, {name:"Fendi", hex:"#B8AFA6"}] },
-      { id: 2, name: "Arenatto Dubai – Pedras Naturais", cat: "Efeitos Especiais", finish: "Pedras Naturais", surfaces: "Interna, Fachada", props: ["Alta Durabilidade", "Hidrorepelente"], mech: true, yield: 4, coats: 1, comp: "Fundo Primer Acrílico", packs: "Balde 25kg", img: "img/produtos/arenato-dubai.jpg", colors: [{name:"Areia Dubai", hex:"#D6C7B2"}, {name:"Ônix", hex:"#374151"}, {name:"Quartzo Branco", hex:"#E5E7EB"}] },
-      { id: 3, name: "Arenatto Fosco e Cristal", cat: "Efeitos Especiais", finish: "Fosco / Cristal", surfaces: "Interna, Externa", props: ["Acabamento Mineral"], mech: true, yield: 5, coats: 1, comp: "Fundo Primer Acrílico", packs: "Balde 25kg", img: "img/produtos/arenato-premium.jpg", colors: [{name:"Cristal Gelo", hex:"#E2E8F0"}, {name:"Bege Mineral", hex:"#D2C4B0"}] },
-      { id: 4, name: "Arenatto Perolizado", cat: "Efeitos Especiais", finish: "Perolizado", surfaces: "Interna, Externa", props: ["Brilho Sutil"], mech: false, yield: 5, coats: 1, comp: "Fundo Primer Acrílico", packs: "Balde 25kg", img: "img/produtos/arenato-perolizado.jpg", colors: [{name:"Pérola Champagne", hex:"#E6DCCB"}, {name:"Prata", hex:"#CBD5E1"}] },
-      { id: 5, name: "Grafiato Hidrorepelente", cat: "Texturas", finish: "Ranhurado", surfaces: "Externa, Fachada", props: ["Hidrorepelente"], mech: true, yield: 3.5, coats: 1, comp: "Fundo Primer Acrílico", packs: "25kg", colors: [{name:"Branco", hex:"#F9FAFB"}, {name:"Palha", hex:"#EFE6D5"}] },
-      { id: 6, name: "Textura Acrílica Hidrorepelente", cat: "Texturas", finish: "Rústico", surfaces: "Externa, Fachada", props: ["Hidrorepelente"], mech: true, yield: 4, coats: 1, comp: "Fundo Primer Acrílico", packs: "25kg", colors: [{name:"Branco Neve", hex:"#F8FAFC"}, {name:"Concreto", hex:"#9CA3AF"}] },
-      { id: 7, name: "Tinta Térmica Refletiva", cat: "Tintas Funcionais", finish: "Fosco", surfaces: "Lajes, Fachadas, Telhados", props: ["Redução Térmica", "Refletiva"], mech: true, yield: 9, coats: 3, comp: "Fundo Primer Acrílico", packs: "3,6L e 18L", colors: [{name:"Branco Refletivo", hex:"#FFFFFF"}] },
-      { id: 8, name: "Tinta Emborrachada", cat: "Tintas Funcionais", finish: "Fosco Flexível", surfaces: "Externa, Fachadas", props: ["Impermeável", "Cobre Fissuras"], mech: true, yield: 10, coats: 3, comp: "Fundo Primer Acrílico", packs: "3,6L e 18L", colors: [{name:"Branco", hex:"#FFFFFF"}, {name:"Cinza Claro", hex:"#D1D5DB"}] },
-      { id: 9, name: "Látex Acrílico Fosco", cat: "Tintas Funcionais", finish: "Fosco", surfaces: "Interna, Externa", props: ["Alta Cobertura"], mech: true, yield: 12, coats: 2, comp: "Fundo Primer Acrílico", packs: "3,6L e 18L", img: "img/produtos/latex-acrilico.jpg", colors: [{name:"Branco", hex:"#FFFFFF"}, {name:"Algodão Egípcio", hex:"#F3EFE6"}] },
-      { id: 10, name: "Tinta para Pisos e Cimentados", cat: "Tintas Funcionais", finish: "Fosco Resistente", surfaces: "Pisos, Quadras, Garagens", props: ["Alta Resistência à Abrasão"], mech: false, yield: 11, coats: 2, comp: "Fundo Primer Acrílico", packs: "3,6L e 18L", img: "img/produtos/tinta-piso.jpg", colors: [{name:"Cinza Escuro", hex:"#4B5563"}, {name:"Vermelho Segurança", hex:"#B91C1C"}] },
-      { id: 11, name: "Fundo Primer Acrílico", cat: "Preparação", finish: "Selador", surfaces: "Alvenaria, Reboco", props: ["Promotor de Aderência"], mech: true, yield: 12, coats: 1, comp: "", packs: "3,6L e 18L", colors: [{name:"Branco", hex:"#F3F4F6"}] },
-      { id: 12, name: "Resina Acrílica Hidrofugante", cat: "Preparação", finish: "Incolor", surfaces: "Pedras, Tijolos, Telhas", props: ["Hidrofugante", "Proteção UV"], mech: false, yield: 10, coats: 2, comp: "", packs: "3,6L e 18L", colors: [{name:"Incolor", hex:"#E0F2FE"}] }
-    ];
+    // Dados dos produtos em produtos.js (alinhados ao site tintasvivacril.com).
+    defaultProducts.forEach(p => { p.colors = p.colors.map(c => ({ name: c.name || c.n, hex: c.hex || c.h })); });
 
     const faqs = [
-      { q: "Quando devo usar o Fundo Primer Acrílico?", a: "Sempre antes de aplicar texturas, grafiatos, cimento queimado ou a linha Arenatto. Ele uniformiza a absorção da parede e garante aderência." },
-      { q: "Qual a diferença entre Arenatto Dubai, Cristal e Perolizado?", a: "O Arenatto Dubai utiliza pedras naturais com efeito rústico sofisticado; o Cristal tem brilho mineral discreto; o Perolizado entrega reflexo suave acetinado." },
+      { q: "Quando devo usar o Fundo Primer Acrílico?", a: "O Primer Acrílico Pigmentado uniformiza a absorção da superfície e serve de fundo para texturas e revestimentos acrílicos. No Grafiato e no Arenatto Fosco, Cristal e Perolizado o site pede o fundo na mesma cor do produto; no Arenatto Dubai, o Fundo Micro Revestimento Vivacril na cor indicada. Em obra nova, aplique após 28 dias da execução do reboco ou concreto." },
+      { q: "Qual a diferença entre Arenatto Dubai, Cristal e Perolizado?", a: "O Arenatto Dubai é feito de mármores e granitos naturais e não desbota. O Cristal é um revestimento áspero que ganha o 'brilho cristal' ao ser lavado de 3 a 5 dias após a aplicação. O Perolizado combina pigmentos metálicos e perolizados com o acabamento rústico." },
       { q: "Os produtos Vivacril aceitam aplicação mecanizada?", a: "Sim. Grande parte da linha (como Grafiato, Textura Acrílica, Tinta Emborrachada, Térmica e Arenatto) é formulada para alta produtividade em obras com aplicação mecanizada." },
-      { q: "Como reduzir a temperatura interna usando tinta?", a: "Aplique a Tinta Térmica Refletiva Vivacril em 3 demãos sobre lajes, telhados ou fachadas com alta incidência solar." }
+      { q: "Como reduzir a temperatura interna usando tinta?", a: "A Tinta Térmica Refletiva Vivacril é indicada para lajes, telhados e fachadas com alta incidência solar. Para o número de demãos e o rendimento, fale com a equipe técnica." },
+      { q: "De onde vêm os números da calculadora?", a: "Dos rendimentos e consumos publicados no site da Vivacril (tintasvivacril.com). São médias: o consumo real varia com a cor, o nivelamento e a absorção da superfície, então arredonde para cima. Onde o site ainda não publica o rendimento, o app não estima: fale com a equipe." }
     ];
 
     // Leitura segura do localStorage: dado corrompido ou storage indisponível não derruba o app.
@@ -442,14 +446,33 @@
     }
     // Cor vinda do gestor: só aceita #RGB/#RRGGBB, senão cinza neutro.
     function safeHex(h) { return /^#[0-9a-f]{3,8}$/i.test(h || '') ? h : '#CCCCCC'; }
+    // Número no padrão brasileiro, com no máximo 1 casa decimal (20,4 / 5 / 0,5).
+    function fmt(n) { return Number(n).toLocaleString('pt-BR', { maximumFractionDigits: 1 }); }
+    // Arredonda para cima tolerando erro de ponto flutuante; Math.max evita o "-0" quando o valor é 0.
+    const ceilN = x => Math.max(0, Math.ceil(x - 1e-9));
 
-    let products = loadStored('vivacril_products', defaultProducts);
-    // Catálogos salvos por versões anteriores não têm foto: completa a partir do padrão.
-    products.forEach(p => { if (!p.img) { const d = defaultProducts.find(x => x.id === p.id); if (d && d.img) p.img = d.img; } });
+    // Produtos cadastrados pelo Gestor: guardados à parte do catálogo oficial, para que atualizações
+    // dos números do site cheguem a todos. Migra versões 1.0/1.1, que guardavam o catálogo inteiro.
+    const DEFAULT_IDS = new Set(defaultProducts.map(p => p.id));
+    function ensureCalc(p) {   // produtos antigos/do Gestor só têm "yield" (m² por litro/demão)
+      if (!p.calc && p.yield) p.calc = { defaultCoats: p.coats || 2, options: [ { label: '', kind: 'perUnitCoat', min: p.yield, max: p.yield, pack: [ { one: 'litro/kg', many: 'litros/kg' } ] } ] };
+      p.colors = Array.isArray(p.colors) ? p.colors : [];
+      return p;
+    }
+    let custom = loadStored('vivacril_custom_products', null);
+    if (custom === null) {
+      custom = loadStored('vivacril_products', []).filter(p => p && !DEFAULT_IDS.has(p.id));
+      saveStored('vivacril_custom_products', custom);
+      try { localStorage.removeItem('vivacril_products'); } catch (e) { /* ignora */ }
+    }
+    custom.forEach(ensureCalc);
+    let products = [...custom, ...defaultProducts];
     let quotes = loadStored('vivacril_quotes', []);
     let isAdmin = false;
     let currentCategory = 'Todos';
     let currentStep = 1;
+    let lastCalc = null;
+    const expandedColors = new Set();
 
     function switchTab(tab, btnEl) {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -494,6 +517,34 @@
       switchTab('catalog');
     }
 
+    // ---------- Catálogo ----------
+    const MAX_SWATCHES = 8;
+    function rateText(p) { return p.rate || (p.yield ? fmt(p.yield) + ' m² por litro/demão' : 'consulte a Vivacril'); }
+    function rateShort(p) { return p.rateShort || (p.yield ? fmt(p.yield) + ' m²/L' : 'sob consulta'); }
+
+    function mediaHTML(p) {
+      if (p.img) return `<img class="p-photo" src="${esc(p.img)}" alt="${esc(p.name)}" />`;
+      if (p.colors.length) return `<div class="p-mosaic">${p.colors.slice(0, 5).map(c => `<span style="background:${safeHex(c.hex)}"></span>`).join('')}</div>`;
+      return '<div class="p-ph"><img src="img/marca.png" alt="" /></div>';
+    }
+    function swatchesHTML(p) {
+      const all = p.colors;
+      if (!all.length) return '<p class="p-meta" style="margin-top:10px;">Cores: consulte a Vivacril</p>';
+      const open = expandedColors.has(p.id);
+      const show = open ? all : all.slice(0, MAX_SWATCHES);
+      const toggle = all.length > MAX_SWATCHES
+        ? `<button type="button" class="swatch-more" onclick="toggleColors(${p.id})">${open ? 'menos' : '+' + (all.length - MAX_SWATCHES)}</button>` : '';
+      return `<div class="swatch-row">${show.map(c => `<button type="button" class="swatch" aria-label="${esc(c.name)}" data-name="${esc(c.name)}" style="background:${safeHex(c.hex)}" onclick="showColorName(this)"></button>`).join('')}${toggle}</div>
+              <div class="color-cap">${all.length} ${all.length === 1 ? 'cor' : 'cores'} · toque numa cor para ver o nome</div>`;
+    }
+    function showColorName(el) {
+      const body = el.closest('.p-body');
+      body.querySelectorAll('.swatch').forEach(s => s.classList.remove('sel'));
+      el.classList.add('sel');
+      body.querySelector('.color-cap').textContent = el.dataset.name;
+    }
+    function toggleColors(id) { expandedColors.has(id) ? expandedColors.delete(id) : expandedColors.add(id); renderCatalog(); }
+
     function renderCatalog() {
       const search = document.getElementById('catalogSearch').value.trim().toLowerCase();
       const cats = ['Todos', 'Efeitos Especiais', 'Texturas', 'Tintas Funcionais', 'Preparação'];
@@ -512,19 +563,17 @@
       document.getElementById('catalogList').innerHTML = filtered.map(p => `
         <div class="card product">
           <div class="p-media">
-            ${p.img
-              ? `<img class="p-photo" src="${esc(p.img)}" alt="${esc(p.name)}" />`
-              : `<div class="p-mosaic">${p.colors.map(c => `<span style="background:${safeHex(c.hex)}"></span>`).join('')}</div>`}
+            ${mediaHTML(p)}
             ${p.mech ? '<span class="badge highlight">Aplicação Mecanizada</span>' : ''}
           </div>
           <div class="p-body">
             <span class="badge">${esc(p.cat)}</span>
             <h2 class="p-name">${esc(p.name)}</h2>
             <p class="p-meta">Acabamento: ${esc(p.finish)} • Superfícies: ${esc(p.surfaces)}</p>
-            <p class="p-pack">${esc(p.packs)}</p>
-            <div class="swatch-row">
-              ${p.colors.map(c => `<div class="swatch" title="${esc(c.name)}" style="background:${safeHex(c.hex)}"></div>`).join('')}
-            </div>
+            <p class="p-rate">Rendimento: ${esc(rateText(p))}</p>
+            <p class="p-pack">Embalagem: ${esc(p.packs)}</p>
+            ${swatchesHTML(p)}
+            ${p.url ? `<a class="p-link" href="${esc(p.url)}" target="_blank">Ver página no site ›</a>` : ''}
             <div class="btn-row">
               <button class="btn btn-outline" onclick="openInCalc(${p.id})">Calcular</button>
               <button class="btn btn-primary" onclick="addToQuote(${p.id})">+ Orçamento</button>
@@ -534,44 +583,129 @@
       `).join('');
     }
 
+    // ---------- Calculadora ----------
+    const calcProduct = () => products.find(p => p.id === Number(document.getElementById('calcProduct').value));
+    const calcOption = p => (p && p.calc) ? (p.calc.options[Number(document.getElementById('calcOption').value) || 0] || p.calc.options[0]) : null;
+
     function populateCalcSelect() {
       const sel = document.getElementById('calcProduct');
       const previous = sel.value;
-      sel.innerHTML = products.map(p =>
-        `<option value="${p.id}">${esc(p.name)} (${p.yield} m²/L)</option>`
-      ).join('');
+      sel.innerHTML = products.map(p => `<option value="${p.id}">${esc(p.name)} (${esc(rateShort(p))})</option>`).join('');
       if (previous) sel.value = previous;
+      onCalcProductChange();
     }
 
-    function openInCalc(id) { switchTab('calc'); document.getElementById('calcProduct').value = id; }
+    function onCalcProductChange() {
+      const p = calcProduct();
+      const wrap = document.getElementById('calcOptionWrap');
+      const sel = document.getElementById('calcOption');
+      const multi = !!(p && p.calc && p.calc.options.length > 1);
+      sel.innerHTML = multi ? p.calc.options.map((o, i) => `<option value="${i}">${esc(o.label)}</option>`).join('') : '';
+      wrap.style.display = multi ? 'block' : 'none';
+      if (p && p.calc) document.getElementById('calcCoats').value = p.calc.defaultCoats || 2;
+      updateCalcFields();
+    }
+
+    function optionRate(opt) {
+      const range = opt.min === opt.max ? fmt(opt.max) : fmt(opt.min) + ' a ' + fmt(opt.max);
+      if (opt.kind === 'kgPerM2') return range + ' kg por m²';
+      if (opt.kind === 'perPack') return 'até ' + fmt(opt.max) + ' m² por ' + opt.pack[0].one;
+      return range + ' m² por ' + opt.pack[0].one + '/demão';
+    }
+
+    function updateCalcFields() {
+      const p = calcProduct();
+      const opt = calcOption(p);
+      const perArea = !!opt && (opt.kind === 'kgPerM2' || opt.kind === 'perPack');
+      document.getElementById('calcCoats').disabled = perArea;
+      document.getElementById('calcRate').innerHTML = !p ? '' : !opt
+        ? 'Rendimento não publicado no site da Vivacril. Fale com a equipe técnica.'
+        : 'Rendimento publicado: <strong>' + esc(optionRate(opt)) + '</strong>' + (perArea ? ' — por m² acabado, as demãos não se aplicam.' : '');
+      document.getElementById('calcResult').innerHTML = '';
+      lastCalc = null;
+    }
+
+    function openInCalc(id) {
+      switchTab('calc');
+      document.getElementById('calcProduct').value = id;
+      onCalcProductChange();
+    }
+
+    // Retorna { headline, detail, saveNote } para a opção de cálculo escolhida.
+    function estimate(opt, area, coats) {
+      const plural = (n, pk) => (n === 1 ? pk.one : pk.many);
+      if (opt.kind === 'kgPerM2') {
+        const kgLo = area * opt.min, kgHi = area * opt.max;
+        const kgText = kgLo === kgHi ? fmt(kgLo) : fmt(kgLo) + ' a ' + fmt(kgHi);
+        const packs = opt.pack.map(pk => {
+          const a = ceilN(kgLo / pk.kg), b = ceilN(kgHi / pk.kg);
+          return (a === b ? a : a + ' a ' + b) + ' ' + plural(b, pk);
+        }).join(' ou ');
+        return { headline: kgText + ' kg', detail: 'Embalagens: ' + packs, saveNote: kgText + ' kg (' + packs + ') para ' + fmt(area) + ' m²' };
+      }
+      if (opt.kind === 'perPack') {
+        const pk = opt.pack[0];
+        const n = ceilN(area / opt.max);
+        return { headline: 'No mínimo ' + n + ' ' + plural(n, pk), detail: 'O site informa rendimento "até ' + fmt(opt.max) + ' m² por ' + pk.one + '": o consumo real pode ser maior conforme a superfície.', saveNote: 'mín. ' + n + ' ' + plural(n, pk) + ' para ' + fmt(area) + ' m²' };
+      }
+      // perPackCoat / perUnitCoat: embalagens = área × demãos ÷ rendimento (faixa mín–máx do site)
+      const pk = opt.pack[0];
+      const lo = area * coats / opt.max, hi = area * coats / opt.min;
+      const a = ceilN(lo), b = ceilN(hi);
+      const head = (a === b ? a : a + ' a ' + b) + ' ' + plural(b, pk);
+      const exact = lo === hi ? fmt(lo) : fmt(lo) + ' a ' + fmt(hi);
+      const kg = pk.kg ? ' · ≈ ' + (a === b ? fmt(a * pk.kg) : fmt(a * pk.kg) + ' a ' + fmt(b * pk.kg)) + ' kg' : '';
+      return { headline: head, detail: 'Estimativa exata: ' + exact + ' ' + pk.many + kg, saveNote: head + ' para ' + fmt(area) + ' m² (' + coats + ' demãos)' };
+    }
 
     function calculatePaint() {
-      const id = Number(document.getElementById('calcProduct').value);
-      const prod = products.find(p => p.id === id);
-      if (!prod) return;
+      const p = calcProduct();
+      if (!p) return;
       const w = Number(document.getElementById('calcWidth').value) || 0;
       const h = Number(document.getElementById('calcHeight').value) || 0;
       const op = Number(document.getElementById('calcOpenings').value) || 0;
-      const coats = Number(document.getElementById('calcCoats').value) || 2;
+      const opt = calcOption(p);
+      const coats = Number(document.getElementById('calcCoats').value) || (p.calc && p.calc.defaultCoats) || 2;
       const area = Math.max(0, (w * h) - op);
-      const liters = ((area * coats) / prod.yield).toFixed(1);
-      document.getElementById('calcResult').innerHTML = `
+      const box = document.getElementById('calcResult');
+      if (!opt) {   // sem rendimento publicado: não inventa número
+        lastCalc = { id: p.id, note: 'Quantidade sob consulta (' + fmt(area) + ' m²)' };
+        const msg = encodeURIComponent('Olá Vivacril! Qual o rendimento e a quantidade de ' + p.name + ' para ' + fmt(area) + ' m²?');
+        box.innerHTML = `
+          <div class="result-box">
+            <div style="font-size:14px; color:var(--text-secondary);">Área útil: <strong>${fmt(area)} m²</strong></div>
+            <div class="result-num" style="font-size:20px;">Rendimento sob consulta</div>
+            <p style="font-size:14px; margin-top:8px;">O site da Vivacril ainda não publica o rendimento de <strong>${esc(p.name)}</strong>, então o app não estima a quantidade. Peça o valor exato à equipe técnica.</p>
+            <a class="btn btn-whatsapp" style="margin-top:12px;" href="https://wa.me/5516993018137?text=${msg}" target="_blank"><svg class="ic" style="stroke:none"><use href="#i-wa"/></svg> Perguntar no WhatsApp</a>
+            <button class="btn btn-outline" style="margin-top:10px;" onclick="saveCalcToQuote()">Salvar no Orçamento</button>
+          </div>`;
+        return;
+      }
+      const r = estimate(opt, area, coats);
+      lastCalc = { id: p.id, note: r.saveNote };
+      const perArea = opt.kind === 'kgPerM2' || opt.kind === 'perPack';
+      const notes = [p.note, opt.note].filter(Boolean).map(n => `<p class="rb-note">${esc(n)}</p>`).join('');
+      box.innerHTML = `
         <div class="result-box">
-          <div style="font-size:14px; color:var(--text-secondary);">Área útil: <strong>${area.toFixed(1)} m²</strong> (${coats} demãos)</div>
-          <div class="result-num">${liters} litros / kg</div>
-          <p style="font-size:14px; margin-top:6px;">Produto: <strong>${esc(prod.name)}</strong> (${esc(prod.packs)})</p>
-          ${prod.comp ? `<p style="font-size:14px; color:var(--pink-dark); margin-top:8px;">💡 Recomendação técnica: utilize <strong>${esc(prod.comp)}</strong> antes da aplicação.</p>` : ''}
-          <button class="btn btn-accent" style="margin-top:14px;" onclick="addToQuote(${prod.id}, '${liters} L/kg para ${area.toFixed(1)} m²')">Salvar no Orçamento</button>
+          <div style="font-size:14px; color:var(--text-secondary);">Área útil: <strong>${fmt(area)} m²</strong>${perArea ? '' : ' (' + coats + ' demãos)'}</div>
+          <div class="result-num">${esc(r.headline)}</div>
+          <p style="font-size:14px; margin-top:4px;">${esc(r.detail)}</p>
+          <p style="font-size:14px; margin-top:6px;">Produto: <strong>${esc(p.name)}</strong>${opt.label ? ' (' + esc(opt.label) + ')' : ''}</p>
+          ${p.comp ? `<p style="font-size:14px; color:var(--pink-dark); margin-top:8px;">💡 Recomendação técnica: utilize <strong>${esc(p.comp)}</strong> antes da aplicação.</p>` : ''}
+          ${notes}
+          <button class="btn btn-accent" style="margin-top:14px;" onclick="saveCalcToQuote()">Salvar no Orçamento</button>
         </div>
       `;
     }
 
+    function saveCalcToQuote() { if (lastCalc) addToQuote(lastCalc.id, lastCalc.note); }
+
     function runDiagnosis() {
       const val = document.getElementById('diagSelect').value;
       const map = {
-        fissura: "Recomendação: <strong>Fundo Primer Acrílico + Tinta Emborrachada Vivacril</strong> (3 demãos) para vedação flexível contra umidade.",
+        fissura: "Recomendação: <strong>Fundo Primer Acrílico + Tinta Emborrachada Vivacril</strong> para vedação flexível contra umidade. Fale com a equipe técnica para definir o número de demãos.",
         calor: "Recomendação: <strong>Tinta Térmica Refletiva Vivacril</strong> para redução de carga térmica em lajes e fachadas.",
-        pedra: "Recomendação: <strong>Arenatto Dubai – Pedras Naturais</strong> ou <strong>Cimento Queimado</strong> sobre Fundo Primer Acrílico.",
+        pedra: "Recomendação: <strong>Arenatto Dubai – Pedras Naturais</strong> ou <strong>Cimento Queimado</strong>, com o fundo indicado para cada produto.",
         protecao: "Recomendação: <strong>Resina Acrílica Hidrofugante</strong> (incolor, protege contra água e fungos).",
         piso: "Recomendação: <strong>Tinta para Pisos e Cimentados Vivacril</strong> de alta resistência à abrasão."
       };
@@ -616,7 +750,7 @@
       if (currentStep === 4 && dir === 1) {
         const name = document.getElementById('pName').value.trim();
         if (!name) return alert('Informe o nome comercial da tinta na Etapa 1.');
-        const newProd = {
+        const newProd = ensureCalc({
           id: Date.now(),
           name,
           cat: document.getElementById('pCat').value,
@@ -629,9 +763,10 @@
           comp: document.getElementById('pComp').value,
           packs: document.getElementById('pPacks').value || '3,6L',
           colors: [{ name: document.getElementById('pColorName').value || 'Padrão', hex: document.getElementById('pColorHex').value }]
-        };
-        products.unshift(newProd);
-        saveStored('vivacril_products', products);
+        });
+        custom.unshift(newProd);
+        products = [...custom, ...defaultProducts];
+        saveStored('vivacril_custom_products', custom);
         alert('Tinta cadastrada com sucesso no catálogo Vivacril!');
         currentStep = 1;
         updateWizardUI();
