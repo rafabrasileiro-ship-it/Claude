@@ -59,6 +59,7 @@ jobs:
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build-sim CODE_SIGNING_ALLOWED=NO build 2>&1 | tee xcodebuild-sim.log | tail -n 40
       - name: Rodar no Simulador e conferir o autoteste
+        timeout-minutes: 25
         run: tools/ios-selftest.sh build-sim/Build/Products/Debug-iphonesimulator/App.app selftest-out
       - name: Resumo
         if: always()

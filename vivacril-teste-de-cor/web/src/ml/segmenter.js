@@ -1,5 +1,6 @@
 // Cliente do segmentador: roda o modelo num Worker (a UI não trava). Se o aparelho não conseguir
 // criar o Worker ou carregá-lo, cai para a thread principal (mais lento, mas funciona).
+import { supportsFeature } from '@litertjs/core';
 import { SegmenterEngine } from './engine.js';
 
 export class Segmenter {
@@ -17,6 +18,12 @@ export class Segmenter {
   }
 
   whenReady() { return this._readyPromise ?? this.init(); }
+
+  /** Arquivos .js/.wasm da variante que ESTE aparelho usa (o LiteRT.js escolhe por relaxed-SIMD). */
+  async wasmFiles() {
+    const name = (await supportsFeature('relaxedSimd')) ? 'litert_wasm_internal' : 'litert_wasm_compat_internal';
+    return [name + '.js', name + '.wasm'];
+  }
 
   init() {
     if (this._readyPromise) return this._readyPromise;

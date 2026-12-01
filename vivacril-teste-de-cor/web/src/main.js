@@ -81,6 +81,7 @@ async function boot() {
 
   // o modelo carrega em segundo plano; a tela inicial já aparece
   segmenter.init().then(() => {
+    warmOfflineCache(base);
     show($('loadMsg'), false);
     if (mode !== 'start') say('Modelo de parede pronto.', 2500);
   }).catch((e) => {
@@ -117,6 +118,17 @@ function setupPlatform() {
     else if (mode === 'review') review.close();
     else CapApp.exitApp();
   });
+}
+
+/** PWA: depois de carregar o modelo, garante que ele e o WASM entrem no cache para abrir offline na próxima vez. */
+async function warmOfflineCache(base) {
+  if (isNative() || !('serviceWorker' in navigator) || !('caches' in window)) return;
+  try {
+    await navigator.serviceWorker.ready;
+    if (!navigator.serviceWorker.controller) return;      // o service worker ainda não controla esta página
+    const urls = [base + 'models/wall_segmenter_ade20k_int8.tflite', ...(await segmenter.wasmFiles()).map((f) => base + 'litert/' + f)];
+    await Promise.all(urls.map((u) => fetch(u).then((r) => r.arrayBuffer())));   // passa pelo service worker, que guarda no cache
+  } catch (_) { /* sem cache offline: segue online */ }
 }
 
 function registerServiceWorker() {

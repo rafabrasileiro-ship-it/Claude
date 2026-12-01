@@ -1,3 +1,7 @@
+> **Nota (layout novo):** esta é a versão Android **nativa** (Kotlin). O app multiplataforma (Android + iPhone + PWA) está na
+> raiz do projeto (`../README.md`). O modelo, o catálogo, as texturas e os shaders agora ficam em `../shared/` e são lidos
+> daqui via `sourceSets` do Gradle. Compile com `cd nativo-android && ./gradlew assembleDebug`.
+
 # Vivacril Teste de Cor
 
 App Android nativo para **testar a cor de tintas e texturas da Vivacril na própria parede**, com a câmera ao vivo.
