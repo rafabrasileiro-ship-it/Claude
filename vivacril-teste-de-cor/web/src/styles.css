@@ -84,7 +84,16 @@ html, body {
 
 /* ---------- painel inferior ---------- */
 #bottom { position: absolute; left: 0; right: 0; bottom: 0; padding-bottom: var(--sab); background: var(--hud); }
-#colorLabel { padding: 6px 16px 0; font-size: 14px; min-height: 24px; }
+/* nome da cor (esquerda) + estrela, conta-gotas e "Todas as cores" (direita, 48 px cada) */
+#colorBar { display: flex; align-items: center; gap: 4px; padding: 4px 8px 0 16px; min-height: 52px; }
+#colorLabel { flex: 1 1 auto; min-width: 0; line-height: 1.25; }
+#colorLabel .nm { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#colorLabel .mt { font-size: 12px; opacity: 0.8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pill.round { width: 48px; padding: 0; border-radius: 50%; }
+.pill.round svg { width: 24px; height: 24px; }
+#btnFav svg path { fill: none; }
+#btnFav.on svg path { fill: currentColor; }                 /* estrela cheia = é favorita */
+#swatches .empty { flex: 0 1 auto; padding: 0 4px; font-size: 13px; line-height: 1.3; opacity: 0.85; }
 .row { display: flex; align-items: center; gap: 8px; padding: 0 12px; }
 .row.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
 .row.scroll::-webkit-scrollbar { display: none; }
@@ -135,3 +144,41 @@ html, body {
 .modal .btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 8px; }
 .modal .pill { background: rgba(17, 24, 39, 0.08); color: var(--ink); }
 .modal .pill.primary { background: var(--brand); color: #fff; }
+.modal .pill.on { background: var(--ink); color: #fff; }
+
+/* ---------- "Todas as cores" e "Cor mais parecida" ---------- */
+.modal.sheet { display: flex; flex-direction: column; height: min(86%, 680px); padding: 16px 16px 12px; }
+.sheet h2 { margin-bottom: 2px; }
+.sheet-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.sheet-now { margin: 0 0 8px; font-size: 13px; color: #52525b; }
+.sheet-search {
+  flex: 0 0 auto; width: 100%; min-height: 48px; padding: 0 14px; border: 0; border-radius: 12px; font: 500 16px/1 inherit; font-family: inherit;
+  background: rgba(17, 24, 39, 0.08); color: var(--ink); -webkit-appearance: none; appearance: none; user-select: text; -webkit-user-select: text;
+}
+.sheet-chips { flex: 0 0 auto; padding: 8px 0 4px; gap: 6px; }
+.sheet-chips .pill { padding: 0 14px; font-size: 13px; }
+.sheet-count { flex: 0 0 auto; padding: 2px 2px 0; font-size: 12px; color: #52525b; }
+.sheet-grid { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.sheet-group { margin: 12px 0 6px; font-size: 13px; font-weight: 700; color: #3f3f46; }
+.sheet-empty { margin: 24px 4px; font-size: 14px; line-height: 1.4; color: #52525b; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 8px; }
+.tile {
+  position: relative; display: flex; flex-direction: column; gap: 4px; min-height: 48px; padding: 6px; border: 0; border-radius: 12px;
+  background: transparent; text-align: left; font: inherit; color: var(--ink); cursor: pointer;
+}
+.tile-sw { display: block; height: 52px; border-radius: 10px; box-shadow: inset 0 0 0 1px rgba(17, 24, 39, 0.22); }
+.tile.on { background: rgba(17, 24, 39, 0.1); box-shadow: inset 0 0 0 3px var(--ink); }
+.tile-nm { font-size: 12.5px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.tile-mt { font-size: 11px; line-height: 1.25; opacity: 0.7; }
+.tile.fav::after { content: "★"; position: absolute; top: 9px; right: 12px; font-size: 15px; line-height: 1; color: #fff; text-shadow: 0 0 3px rgba(0, 0, 0, 0.7); }
+.match-sample { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; font-size: 14px; }
+.tile-sw.big { flex: 0 0 auto; width: 56px; height: 56px; border-radius: 50%; }
+.match {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; margin: 0 0 6px; padding: 8px; border: 0; border-radius: 14px;
+  background: rgba(17, 24, 39, 0.06); text-align: left; font: inherit; color: var(--ink); cursor: pointer;
+}
+.match .tile-sw { flex: 0 0 auto; width: 48px; height: 48px; border-radius: 50%; }
+.match-tx { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 13px; }
+.match-tx b { font-size: 15px; }
+.match-tx .dim { opacity: 0.65; font-size: 12px; }
+#gestures.pick { cursor: crosshair; }

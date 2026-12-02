@@ -10,19 +10,21 @@ export function closeModal() {
 export const isModalOpen = () => current !== null;
 
 /**
- * @param opts {title, body?:string|Node, content?:Node, actions:[{label, primary?, onClick?, keepOpen?}], onClose?}
+ * @param opts {title, body?:string|Node, content?:Node, actions:[{label, primary?, onClick?, keepOpen?}], onClose?, className?}
+ *   className: classe extra do painel (ex.: 'sheet' para a grade de cores, que rola por dentro)
  * @returns {{el:HTMLElement, setBody(text:string):void, close():void}}
  */
-export function showModal({ title, body, content, actions = [], onClose }) {
+export function showModal({ title, body, content, actions = [], onClose, className = '' }) {
   closeModal();
   const bodyEl = h('div', { class: 'body' }, typeof body === 'string' ? body : body ?? '');
+  bodyEl.hidden = !body;
   const btns = h('div', { class: 'btns' }, actions.map((a) => h('button', {
     class: 'pill' + (a.primary ? ' primary' : ''), type: 'button',
     onclick: () => { if (!a.keepOpen) closeModal(); a.onClick?.(); },
   }, a.label)));
   const el = h('div', { class: 'modal-back', onclick: (e) => { if (e.target === el) closeModal(); } },
-    h('div', { class: 'modal', role: 'dialog', 'aria-modal': 'true' }, h('h2', {}, title), bodyEl, content ?? '', btns));
+    h('div', { class: className ? `modal ${className}` : 'modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': title }, h('h2', {}, title), bodyEl, content ?? '', btns));
   $('modalRoot').append(el);
   current = { el, onClose };
-  return { el, setBody: (t) => { bodyEl.textContent = t; }, close: closeModal };
+  return { el, setBody: (t) => { bodyEl.textContent = t; bodyEl.hidden = !t; }, close: closeModal };
 }

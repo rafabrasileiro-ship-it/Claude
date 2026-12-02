@@ -135,6 +135,8 @@ print(json.dumps({'d': e.get(0x010E), 's': e.get(0x0131)}))"`).toString());
       ok(send, 'plugin send não chamado');
       eq(send.options.target, 'whatsapp'); eq(send.options.phone, '5516993018137');
       ok(/Testei a cor .+ da linha Cimento Queimado/.test(send.options.text), send.options.text);
+      ok(/• Superfície: parede/.test(send.options.text) && /• Área aproximada: ____ m²/.test(send.options.text), send.options.text);
+      ok(send.options.text.includes('• Produto: https://tintasvivacril.com/cimento-queimado/'), send.options.text);
       eq(Buffer.from(send.options.data, 'base64')[0], 0xff);
       eq(waRequests.length, before, 'no Android não deve abrir wa.me (usa o intent com a imagem)');
     } else {
@@ -142,6 +144,8 @@ print(json.dumps({'d': e.get(0x010E), 's': e.get(0x0131)}))"`).toString());
       ok(waRequests.length > before, 'wa.me não aberto');
       const u = new globalThis.URL(waRequests[before]);
       eq(u.pathname.replace('/', '') || u.searchParams.get('phone'), '5516993018137');
+      const txt = u.searchParams.get('text') || '';
+      ok(/Testei a cor .+ da linha Cimento Queimado/.test(txt) && /• Área aproximada: ____ m²/.test(txt) && txt.includes('• Produto: https://tintasvivacril.com/cimento-queimado/'), txt);
       ok((await calls('Media', 'savePhoto')).length >= 3, 'a imagem do orçamento deveria ter sido salva');
       ok(/anexe|clipe/i.test(await pg.$eval('#banner', (b) => b.textContent)), 'orientação de anexar');
     }
@@ -167,6 +171,7 @@ print(json.dumps({'d': e.get(0x010E), 's': e.get(0x0131)}))"`).toString());
     ok(all.length > n0, 'Share.share não chamado');
     const sh = all[all.length - 1];
     ok(sh.options.files.length === 1 && /Olá Vivacril/.test(sh.options.text), JSON.stringify(sh.options).slice(0, 200));
+    ok(/• Superfície: parede/.test(sh.options.text) && sh.options.text.includes('cimento-queimado'), sh.options.text);
     ok((await calls('Filesystem', 'writeFile')).length >= 1, 'Filesystem.writeFile');
   });
   await step('botão Voltar do sistema: sai da revisão (e fecha o diálogo antes, se houver)', async () => {

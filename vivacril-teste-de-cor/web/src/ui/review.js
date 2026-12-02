@@ -11,8 +11,8 @@ const RADII = [0.012, 0.026, 0.05];
 const SIZE_NAMES = ['Pincel P', 'Pincel M', 'Pincel G'];
 
 export class ReviewScreen {
-  constructor({ renderer, getMasks, gestures, getPaint, onClose }) {
-    this.renderer = renderer; this.getMasks = getMasks; this.gestures = gestures; this.getPaint = getPaint; this.onClose = onClose;
+  constructor({ renderer, getMasks, gestures, getPaint, getSurfaces, onClose }) {
+    this.renderer = renderer; this.getMasks = getMasks; this.gestures = gestures; this.getPaint = getPaint; this.getSurfaces = getSurfaces; this.onClose = onClose;
     this.original = null;
     this.stamp = '';
     this.brushOn = false; this.restore = false; this.sizeIdx = 1;
@@ -136,7 +136,10 @@ export class ReviewScreen {
   async _sendQuote(kind) {
     const blob = await this._montageBlob();
     const p = this.getPaint();
-    const text = quoteMessage(p ? p.color.name : '', p ? p.product.name : '');
+    const text = quoteMessage({
+      color: p ? p.color.name : '', line: p ? p.product.name : '',
+      surfaces: this.getSurfaces ? this.getSurfaces() : undefined, url: p ? p.product.url : undefined,
+    });
     const name = `Vivacril_${this.stamp}_ANTES_DEPOIS.jpg`;
     const subject = 'Orçamento – Vivacril Teste de Cor';
     if (kind === 'whatsapp') {

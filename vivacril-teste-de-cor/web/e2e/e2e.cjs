@@ -10,6 +10,7 @@ const URL = process.env.URL || 'http://127.0.0.1:4173/?e2e';
 const OUT = process.env.OUT || '/tmp/vivacril-e2e';
 fs.mkdirSync(OUT, { recursive: true });
 execSync(`ffmpeg -y -loglevel error -loop 1 -framerate 15 -t 2 -i ${ROOT}/shared/selftest/room.jpg -vf scale=640:480 -pix_fmt yuv420p ${OUT}/room.y4m`);
+execSync(`python3 -I -c "from PIL import Image; Image.new('RGB', (640, 480), (185, 175, 156)).save('${OUT}/solido-galho-seco.png')"`);   // #B9AF9C = "Galho Seco"
 
 let pass = 0, fail = 0;
 const failures = [];
@@ -57,6 +58,7 @@ const near = (a, b, eps, msg) => { if (Math.abs(a - b) > eps) throw new Error(`$
     await pg.click('#btnStart');
     await pg.waitForFunction(() => window.__vivacril && window.__vivacril.mode === 'live', null, { timeout: 30000 });
     ok(await pg.$eval('#start', (e) => e.hidden), 'tela inicial ainda visível');
+    await V('(v.tips.firstDelayMs = 1e12)');                            // as dicas automáticas só entram no passo [3c]: não cobrem os avisos dos outros testes
   });
   await step('abre em tela dividida: divisória no meio, barras à mostra, sem tela cheia', async () => {
     eq(await V('v.liveMode'), 1, 'modo ao vivo (1 = dividida)');
@@ -309,6 +311,241 @@ const near = (a, b, eps, msg) => { if (Math.abs(a - b) > eps) throw new Error(`$
     near(await V('v.renderer.splitX'), 0.5, 0.02);
   });
 
+  console.log('\n[3c] Escolher a cor: favoritas, recentes, todas as cores, conta-gotas e dicas');
+  const bannerText = () => pg.$eval('#banner', (b) => (b.hidden ? '' : b.textContent));
+  const chipOn = () => pg.$eval('#chips .pill.on', (e) => e.textContent);
+  await V('(v.selector.dwellMs = 1e8)');                                     // "recentes" só vale quando o passo próprio pedir
+  await step('nome da cor e botões (estrela, conta-gotas, todas as cores) com 48 px e dentro da tela', async () => {
+    eq(await pg.$eval('#colorName', (e) => e.textContent), await V('v.selector.color.name'));
+    const meta = await pg.$eval('#colorMeta', (e) => e.textContent);
+    ok(/^LRV \d+% · Arenatto Perolizado$/.test(meta), 'meta: ' + meta);
+    for (const id of ['#btnFav', '#btnPick', '#btnAll']) {
+      const r = await rectOf(id);
+      ok(r.r - r.l >= 47.5 && r.b - r.t >= 47.5, `${id} menor que 48 px: ${r.r - r.l}x${r.b - r.t}`);
+      ok(r.l >= 0 && r.r <= VW, `${id} fora da tela`);
+    }
+    eq(await pg.$$eval('#chips [data-view="favorites"]', (l) => l.length), 0, 'ainda não há favoritas');   // (a cor escolhida lá atrás já pode estar em "Recentes")
+  });
+  await pg.screenshot({ path: `${OUT}/3c-seletor.png` });
+  await step('★ guarda a cor: o chip "Favoritas" aparece e o estado fica salvo no aparelho', async () => {
+    eq(await pg.$eval('#btnFav', (b) => b.getAttribute('aria-pressed')), 'false');
+    await pg.click('#btnFav');
+    eq(await pg.$eval('#btnFav', (b) => b.getAttribute('aria-pressed')), 'true');
+    ok(/favoritas/i.test(await bannerText()), 'faltou o aviso: ' + await bannerText());
+    eq(await V('v.prefs.favorites.length'), 1);
+    ok(await pg.$('#chips [data-view="favorites"]'), 'o chip Favoritas não apareceu');
+    const saved = await pg.evaluate(() => localStorage.getItem('vtdc-prefs-v1'));
+    ok(saved && saved.includes('"p":"arenatto-perolizado"'), 'não gravou no aparelho: ' + saved);
+  });
+  await step('trocar de linha mantém a mesma cor quando a nova linha a tem (Café: Látex -> Grafiato)', async () => {
+    await pg.click('#chips button:has-text("Látex")');
+    await pg.click('#swatches button[title="Café"]');
+    eq(await V('v.selector.color.name'), 'Café');
+    await pg.click('#chips button:has-text("Grafiato")');
+    eq(await V('v.selector.color.name'), 'Café', 'a cor deveria continuar');
+    eq(await V('v.selector.product.id'), 'grafiato');
+    eq(await V('v.renderer.params.finishType'), 4, 'o acabamento tem de ser o do Grafiato');
+    eq(await pg.$eval('#swatches .swatch.on', (e) => e.title), 'Café');
+    await pg.click('#chips button:has-text("Perolizado")');
+    eq(await V('v.selector.color.name'), 'Goiaba', 'sem Café nesta linha: vai para a primeira cor');
+  });
+  await step('"Favoritas" mistura linhas: tocar numa cor leva para a linha dela, sem sair da lista', async () => {
+    await pg.click('#chips button:has-text("Grafiato")');
+    await pg.click('#swatches button[title="Café"]');
+    await pg.click('#btnFav');                                               // Café (Grafiato)
+    eq(await V('v.prefs.favorites.length'), 2);
+    await pg.click('#chips [data-view="favorites"]');
+    eq(await chipOn(), '★ Favoritas');
+    eq((await pg.$$eval('#swatches .swatch', (l) => l.map((e) => e.title))).join('|'), 'Café|Goiaba', 'a mais nova primeiro');
+    eq(await V('v.selector.color.name'), 'Café', 'só mostrar a lista não muda a cor');
+    await pg.click('#swatches .swatch:nth-child(2)');                        // Goiaba (Perolizado)
+    eq(await V('v.selector.product.id'), 'arenatto-perolizado');
+    eq(await V('v.renderer.params.finishType'), 3);
+    ok(/Arenatto Perolizado$/.test(await pg.$eval('#colorMeta', (e) => e.textContent)), 'a linha deveria aparecer no nome');
+    eq(await chipOn(), '★ Favoritas', 'a lista continua aberta');
+  });
+  await step('tirar a estrela na lista "Favoritas" remove a cor da lista, sem mudar a cor atual', async () => {
+    await pg.click('#btnFav');
+    eq(await V('v.prefs.favorites.length'), 1);
+    eq(await pg.$$eval('#swatches .swatch', (l) => l.length), 1);
+    eq(await V('v.selector.color.name'), 'Goiaba');
+    eq(await pg.$eval('#btnFav', (b) => b.getAttribute('aria-pressed')), 'false');
+    await pg.click('#btnFav');                                               // guarda de novo (os próximos passos contam com 2)
+    eq(await V('v.prefs.favorites.length'), 2);
+    await pg.click('#chips button:has-text("Perolizado")');
+    eq(await chipOn(), 'Arenatto Perolizado', 'tocar numa linha volta para a vista de linha');
+    eq(await V('v.selector.color.name'), 'Goiaba', 'Goiaba existe no Perolizado: continua');
+  });
+  await step('"Recentes": só entra a cor que ficou escolhida (passar o dedo pelas cores não enche a lista)', async () => {
+    await V('(v.selector.dwellMs = 500)');
+    const antes = await V('v.prefs.recents.length');
+    await pg.click('#swatches .swatch:nth-child(3)'); await pg.click('#swatches .swatch:nth-child(4)'); await pg.click('#swatches .swatch:nth-child(5)');
+    const quinta = await V('v.selector.color.name');
+    await pg.waitForTimeout(900);
+    eq(await V('v.prefs.recents.length'), antes + 1, 'das três cores tocadas em sequência, só a última deveria valer');
+    eq(await V('v.prefs.recents[0].c'), quinta);
+    ok(await pg.$('#chips [data-view="recents"]'), 'o chip Recentes não apareceu');
+    await pg.click('#swatches .swatch:nth-child(6)');
+    await V('v.selector.flushRecent()');                                     // o obturador faz isto: a cor da foto nunca fica de fora
+    eq(await V('v.prefs.recents.length'), antes + 2);
+    eq(await V('v.prefs.recents[0].c'), await V('v.selector.color.name'));
+    await pg.click('#chips [data-view="recents"]');
+    eq(await chipOn(), 'Recentes');
+    eq((await pg.$$eval('#swatches .swatch', (l) => l.map((e) => e.title)))[0], await V('v.prefs.recents[0].c'));
+    await pg.click('#chips button:has-text("Perolizado")');
+    await V('(v.selector.dwellMs = 1e8)');
+  });
+  await step('"Todas as cores": cada cor uma vez, agrupadas por tom, com a cor atual e as favoritas marcadas', async () => {
+    await pg.click('#btnAll');
+    await pg.waitForSelector('.modal.sheet');
+    const n = await pg.$$eval('.sheet-grid .tile', (l) => l.length);
+    eq(n, await V('v.palette.length'), 'uma tile por cor única');
+    ok(n > 100 && n < 226, 'tiles: ' + n);
+    const grupos = await pg.$$eval('.sheet-group', (l) => l.map((e) => e.textContent));
+    eq(grupos.length, 8); eq(grupos[0], 'Brancos');
+    eq(await pg.$eval('.sheet-grid .tile.on .tile-nm', (e) => e.textContent), await V('v.selector.color.name'));
+    ok(/^Todas \(\d+\)$/.test(await pg.$eval('.sheet-chips .pill.on', (e) => e.textContent)));
+    ok((await pg.$$eval('.sheet-grid .tile.fav .tile-nm', (l) => l.map((e) => e.textContent))).includes('Café'), 'Café é favorita');
+    eq(await pg.$eval('.sheet-now', (e) => e.textContent), `Agora: ${await V('v.selector.color.name')} · Arenatto Perolizado`);
+    return { cores: n, grupos: grupos.length };
+  });
+  await pg.screenshot({ path: `${OUT}/3c-todas-as-cores.png` });
+  await step('busca: sem acento nem maiúsculas, mostra quantas achou e avisa quando não há nenhuma', async () => {
+    await pg.fill('.sheet-search', 'CAFE');
+    const nomes = await pg.$$eval('.sheet-grid .tile-nm', (l) => l.map((e) => e.textContent));
+    ok(nomes.includes('Café') && nomes.includes('Café Imperial'), nomes.join());
+    ok(!nomes.includes('Branco Neve'), 'não era para achar Branco Neve');
+    ok(/ de \d+ cores$/.test(await pg.$eval('.sheet-count', (e) => e.textContent)));
+    await pg.fill('.sheet-search', 'xyzxyz');
+    ok(await pg.$('.sheet-empty'), 'faltou o aviso de nenhuma cor');
+    eq(await pg.$$eval('.sheet-grid .tile', (l) => l.length), 0);
+    await pg.fill('.sheet-search', '');
+    eq(await pg.$$eval('.sheet-grid .tile', (l) => l.length), await V('v.palette.length'));
+  });
+  await step('filtro por tom: "Verdes" mostra só os verdes; digitar volta a procurar em todos os tons', async () => {
+    await pg.click('.sheet-chips .pill[data-tone="verdes"]');
+    eq(await pg.$$eval('.sheet-grid .tile', (l) => l.length), await V("v.palette.filter((e) => e.tone === 'verdes').length"));
+    eq(await pg.$$eval('.sheet-group', (l) => l.length), 1);
+    await pg.fill('.sheet-search', 'azul');
+    ok(/^Todas/.test(await pg.$eval('.sheet-chips .pill.on', (e) => e.textContent)), 'digitar deveria voltar para "Todas"');
+    ok((await pg.$$eval('.sheet-grid .tile-nm', (l) => l.map((e) => e.textContent))).includes('Azul Profundo'));
+    await pg.fill('.sheet-search', '');
+  });
+  await step('tocar numa cor aplica (na linha atual, ou na primeira que a tenha) e fecha a folha', async () => {
+    await pg.click('.sheet-grid .tile[title^="Verde Kiwi"]');
+    await pg.waitForFunction(() => !document.querySelector('.modal'));
+    eq(await V('v.selector.color.name'), 'Verde Kiwi');
+    eq(await V('v.selector.product.id'), 'latex-fosco', 'o Perolizado não tem Verde Kiwi: vai para a primeira linha que tem');
+    eq(await V('v.renderer.params.finishType'), 0);
+    eq(await pg.$eval('#colorName', (e) => e.textContent), 'Verde Kiwi');
+    ok(/Látex/.test(await chipOn()), 'a linha da cor vira a vista');
+    eq(await pg.$eval('#swatches .swatch.on', (e) => e.title), 'Verde Kiwi');
+  });
+  await step('"Ver produto no site" abre a página da linha atual e a folha continua aberta', async () => {
+    await pg.evaluate(() => { window.__abertas = []; window.__openOriginal = window.open; window.open = (u) => { window.__abertas.push(String(u)); return null; }; });
+    await pg.click('#btnAll');
+    await pg.click('.modal .btns .pill:has-text("Ver produto no site")');
+    const abertas = await pg.evaluate(() => window.__abertas);
+    eq(abertas.length, 1);
+    eq(abertas[0], 'https://tintasvivacril.com/latex-acrilico-fosco/');
+    ok(await pg.$('.modal.sheet'), 'a folha deveria continuar aberta');
+    await pg.click('.modal .btns .pill:has-text("Fechar")');
+    ok(!(await pg.$('.modal')), 'Fechar deveria fechar');
+    await pg.evaluate(() => { window.open = window.__openOriginal; });        // os testes de WhatsApp precisam do window.open de verdade
+  });
+  await step('conta-gotas: arma, o próximo toque lê a cor e mostra as 3 cores mais parecidas (sem selecionar parede)', async () => {
+    eq(await V('v.pickMode'), false);
+    await pg.click('#btnPick');
+    eq(await V('v.pickMode'), true);
+    ok(await pg.$eval('#btnPick', (b) => b.classList.contains('on') && b.getAttribute('aria-pressed') === 'true'), 'botão deveria ficar marcado');
+    ok(/Conta-gotas/.test(await bannerText()), 'faltou a orientação: ' + await bannerText());
+    const p = await wallPoint('left');
+    ok(p, 'sem ponto de parede');
+    const tinha = await V('v.live.pipe.hasSelection');
+    await pg.mouse.click(p.x, p.y);
+    await pg.waitForSelector('.modal .match');
+    eq(await pg.$$eval('.modal .match', (l) => l.length), 3);
+    eq(await V('v.pickMode'), false, 'o conta-gotas é de uso único');
+    eq(await V('v.live.pipe.hasSelection'), tinha, 'o toque do conta-gotas não deveria selecionar a parede');
+    const ordem = await pg.$$eval('.modal .match', (l) => l.map((e) => e.querySelector('b').textContent));
+    eq(new Set(ordem).size, 3);
+    ok(/Muito parecida|Parecida|Só aproximada/.test(await pg.$eval('.modal .match-tx', (e) => e.textContent)));
+    ok(/aproximação/.test(await pg.$eval('.modal .body', (e) => e.textContent)), 'faltou o aviso de que é aproximado');
+    await pg.screenshot({ path: `${OUT}/3c-conta-gotas.png` });
+    await pg.click('.modal .match:nth-child(2)');                            // o 1º resultado (o 1º filho da lista é a amostra lida)
+    await pg.waitForFunction(() => !document.querySelector('.modal'));
+    eq(await V('v.selector.color.name'), ordem[0], 'tocar numa das cores aplica ela');
+    return { cores: ordem };
+  });
+  await step('conta-gotas: tocar nele de novo cancela, e abrir outro modo de toque desarma', async () => {
+    await pg.click('#btnPick'); eq(await V('v.pickMode'), true);
+    await pg.click('#btnPick'); eq(await V('v.pickMode'), false);
+    await pg.click('#btnPick'); await pg.click('#btnExclude');
+    eq(await V('v.pickMode'), false, 'Excluir objeto desarma o conta-gotas'); eq(await V('v.excludeMode'), true);
+    await pg.click('#btnPick');
+    eq(await V('v.excludeMode'), false, 'o conta-gotas desarma Excluir objeto'); eq(await V('v.pickMode'), true);
+    await pg.click('#btnPick');                                               // cancela
+    eq(await V('v.pickMode'), false);
+  });
+  await step('conta-gotas numa foto: a cor lida de uma imagem sólida (#B9AF9C) é exatamente a "Galho Seco"', async () => {
+    await pg.setInputFiles('#photoInput', `${OUT}/solido-galho-seco.png`);
+    await pg.waitForFunction(() => window.__vivacril.mode === 'review', null, { timeout: 30000 });
+    await pg.click('#btnPick');
+    await pg.mouse.click(90, 420);                                           // longe da alça da divisória (no meio)
+    await pg.waitForSelector('.modal .match', { timeout: 8000 });
+    const primeira = await pg.$eval('.modal .match', (e) => ({ nome: e.querySelector('b').textContent, texto: e.textContent }));
+    eq(primeira.nome, 'Galho Seco'); ok(/Muito parecida/.test(primeira.texto), primeira.texto);
+    await pg.click('.modal .match');
+    await pg.waitForFunction(() => !document.querySelector('.modal'));
+    eq(await V('v.selector.color.name'), 'Galho Seco');
+    eq(await V('v.selector.product.id'), 'arenatto-fosco-cristal', 'a linha atual (Látex) não tem Galho Seco: vai para a primeira que tem');
+    await pg.click('#btnBack');
+    await pg.waitForFunction(() => window.__vivacril.mode === 'live', null, { timeout: 5000 });
+  });
+  await step('dicas na hora certa: uma por vez, só com o problema medido, e nunca por cima de um diálogo', async () => {
+    await V('(v.tips.firstDelayMs = 0, v.tips.cooldownMs = 0, v.tips.sustainScale = 0.001)');
+    const esperaSemAviso = () => pg.waitForFunction(() => document.getElementById('banner').hidden, null, { timeout: 12000 });
+    await esperaSemAviso();
+    await V('(v.tipSignals = { shake: 0.9 })');
+    await pg.waitForFunction(() => /Segure o celular firme/.test(document.getElementById('banner').textContent), null, { timeout: 5000 });
+    await V('(v.tipSignals = null)');
+    await esperaSemAviso();
+    await V('(v.tipSignals = { coverage: 0 })');
+    await pg.waitForFunction(() => /Não achei uma parede no quadro\. Aponte para uma parede/.test(document.getElementById('banner').textContent), null, { timeout: 5000 });
+    await V('(v.tipSignals = null)');
+    await esperaSemAviso();
+    await pg.click('#btnAll');                                                // diálogo aberto: a dica espera
+    await V('(v.tipSignals = { lumaOk: true, wallLuma: 0.05, frame: { luma: 0.04, clipped: 0 } })');
+    await pg.waitForTimeout(1600);
+    eq(await bannerText(), '', 'não pode aparecer dica por cima do diálogo');
+    await pg.click('.modal .btns .pill:has-text("Fechar")');
+    await pg.waitForFunction(() => /Pouca luz/.test(document.getElementById('banner').textContent), null, { timeout: 5000 });
+    await V('(v.tipSignals = null, v.tips.firstDelayMs = 1e12)');             // volta ao normal
+    await esperaSemAviso();
+  });
+  await step('largura de 360 px: nome da cor e os 3 botões cabem, e os botões de modo e Tela cheia continuam à vista', async () => {
+    await pg.setViewportSize({ width: 360, height: 640 });
+    await pg.waitForTimeout(400);
+    for (const id of ['#btnFav', '#btnPick', '#btnAll', '#btnFull', '#shutter']) {
+      const r = await rectOf(id);
+      ok(r.l >= 0 && r.r <= 360, `${id} fora da tela: ${Math.round(r.l)}..${Math.round(r.r)}`);
+    }
+    const modo = await pg.$eval('#btnMode', (b) => { const r = b.getBoundingClientRect(); const bar = b.parentElement.getBoundingClientRect(); return { r: r.right, bar: bar.right, l: r.left }; });
+    ok(modo.l >= 0 && modo.r <= 360, `botão de modo fora da tela: ${Math.round(modo.l)}..${Math.round(modo.r)}`);
+    const alturas = await pg.evaluate(() => ({ topo: document.getElementById('topBars').getBoundingClientRect().bottom, base: document.getElementById('bottom').getBoundingClientRect().top, h: innerHeight }));
+    ok(alturas.base - alturas.topo >= 640 * 0.3, `sobra pouca imagem: ${Math.round(alturas.base - alturas.topo)} px de ${alturas.h}`);
+    await pg.screenshot({ path: `${OUT}/3c-360px.png` });
+    await pg.setViewportSize({ width: VW, height: VH });
+    await pg.waitForTimeout(400);
+    return { imagem: Math.round(alturas.base - alturas.topo) };
+  });
+  await step('volta ao estado dos próximos testes (Arenatto Perolizado, primeira cor)', async () => {
+    await pg.click('#chips button:has-text("Perolizado")');
+    await pg.click('#swatches button:nth-child(1)');
+    eq(await V('v.selector.product.id'), 'arenatto-perolizado');
+    eq(await V('v.selector.color.name'), 'Goiaba');
+  });
+
   console.log('\n[4] Selecionar uma parede');
   await step('toque numa parede seleciona só ela; "Todas as paredes" desfaz', async () => {
     const p = await wallPoint('right');
@@ -513,6 +750,7 @@ const near = (a, b, eps, msg) => { if (Math.abs(a - b) > eps) throw new Error(`$
   await step('pincel apaga a tinta e restaura', async () => {
     await pg.click('#btnBrush');
     ok(!(await pg.$eval('#brushRow', (e) => e.hidden)), 'linha do pincel deveria aparecer');
+    await pg.waitForFunction(() => Math.abs(parseFloat(document.getElementById('app').style.getPropertyValue('--bottom-h')) - document.getElementById('bottom').offsetHeight) < 1, null, { timeout: 3000 });   // a barra cresceu: o ponto não pode cair sob ela
     const p = await wallPoint('right');
     await pg.click('#btnBrushSize');                                     // Pincel M -> Pincel G
     await pg.mouse.move(p.x, p.y); await pg.mouse.down(); await pg.mouse.move(p.x + 10, p.y + 6, { steps: 4 }); await pg.mouse.up();
@@ -574,10 +812,14 @@ PY`).toString();
     const phone = u.searchParams.get('phone') || u.pathname.replace('/', '');   // wa.me/<número>?text= ou api.whatsapp.com/send?phone=
     eq(phone, '5516993018137', 'número do WhatsApp');
     const text = u.searchParams.get('text');
-    ok(/^Olá Vivacril! Testei a cor .+ da linha Arenatto Perolizado na minha parede pelo app Vivacril Teste de Cor e gostaria de um orçamento\.$/.test(text), 'texto: ' + text);
+    const linhas = text.split('\n');
+    ok(/^Olá Vivacril! Testei a cor .+ da linha Arenatto Perolizado pelo app Vivacril Teste de Cor e gostaria de um orçamento\.$/.test(linhas[0]), 'abertura: ' + linhas[0]);
+    ok(linhas.includes('• Superfície: parede'), 'faltou a superfície: ' + text);
+    ok(linhas.includes('• Área aproximada: ____ m²'), 'faltou a área em branco: ' + text);
+    ok(linhas.includes('• Produto: https://tintasvivacril.com/textura-arenato-perolizado/'), 'faltou o link da linha: ' + text);
     ok(/ANTES_DEPOIS/.test(d.suggestedFilename()), 'imagem salva: ' + d.suggestedFilename());
     ok(/salva|anexe/i.test(await pg.$eval('#banner', (b) => b.textContent)), 'faltou orientar a anexar a imagem');
-    return { numero: phone, texto: text.slice(0, 60) + '…' };
+    return { numero: phone, linhas: linhas.length };
   });
 
   console.log('\n[8] Sair da revisão e foto da galeria');

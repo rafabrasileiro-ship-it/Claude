@@ -1,6 +1,6 @@
 {
   "name": "vivacril-teste-de-cor",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "private": true,
   "description": "Vivacril Teste de Cor: núcleo web único (WebGL2 + modelo de parede em WASM) empacotado para Android, iOS e PWA.",
   "type": "module",

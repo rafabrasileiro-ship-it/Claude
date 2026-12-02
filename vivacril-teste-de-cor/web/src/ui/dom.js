@@ -17,6 +17,8 @@ export function h(tag, attrs = {}, ...children) {
 }
 
 let bannerTimer = null;
+/** Há uma mensagem na barra de aviso agora? (as dicas automáticas esperam o aviso atual sumir) */
+export const bannerVisible = () => !$('banner').hasAttribute('hidden');
 /** Mensagem temporária no topo da tela. */
 export function say(msg, ms = 6000) {
   const b = $('banner');

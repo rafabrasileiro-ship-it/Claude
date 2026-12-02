@@ -5,6 +5,14 @@ piso, ou o teto — você escolhe) é pintada, com sombras e textura preservadas
 mesmo quadro, luz natural pelo sol (data + hora + localização + giroscópio) e orçamento direto pelo WhatsApp
 (16) 99301-8137 ou por e-mail.
 
+**Novidades da v2.3 (escolher a cor ficou mais rápido):** as cores que você usou ficam em **Recentes**; a **★** guarda as
+**Favoritas** (no aparelho, de qualquer linha); **Todas as cores** mostra as 118 cores do catálogo por tom, com busca por nome
+ou linha; o **conta-gotas** responde "qual cor Vivacril se parece com esta?" para qualquer ponto da imagem (3 opções, um toque
+aplica); o app dá **dicas na hora certa** (pouca luz, câmera tremendo, nenhuma parede à vista); e o **orçamento** sai com a
+superfície, uma linha "Área aproximada: ____ m²" e o link do produto no site (há também "Ver produto no site"). Trocar de linha
+agora **mantém a cor**, se a nova linha a tiver. Detalhes em
+"[Escolher a cor](#escolher-a-cor-recentes-favoritas-todas-as-cores-e-conta-gotas)".
+
 **Novidades da v2.2:** o app continua **abrindo em tela dividida** (à esquerda a parede original, à direita pintada) e agora
 tem o botão **Tela cheia** (as barras somem e a imagem ocupa a tela toda) e uma **divisória que dá para empurrar** para a
 direita ou para a esquerda, até as bordas. O botão de modo (que ficou fora da tela no v2.1) voltou para um lugar visível.
@@ -22,19 +30,19 @@ parede mesmo com a mão tremendo** (rastreio de movimento + compensação do atr
 
 | Versão | Pasta | Como obter | Estado |
 |---|---|---|---|
-| **Android (APK)** | `android/` (Capacitor) | `dist/vivacril-teste-de-cor-v2.2.apk` | compilado e inspecionado aqui |
-| **iPhone (IPA)** | `ios/` (Capacitor + Xcode) | `dist/vivacril-teste-de-cor-2.2-sem-assinatura.ipa` (compilado pela CI "Vivacril Teste de Cor (iOS)") | compilado (Xcode 26.6) e **executado no Simulador do iOS**: autoteste OK (`dist/ios-simulador-autoteste-2.2.jpg`) |
+| **Android (APK)** | `android/` (Capacitor) | `dist/vivacril-teste-de-cor-v2.3.apk` | compilado e inspecionado aqui |
+| **iPhone (IPA)** | `ios/` (Capacitor + Xcode) | `dist/vivacril-teste-de-cor-2.3-sem-assinatura.ipa` (compilado pela CI "Vivacril Teste de Cor (iOS)") | a CI compila e roda o autoteste no Simulador do iOS a cada envio; o IPA e a captura da v2.3 entram em `dist/` quando ela termina |
 | **PWA (iPhone/Android, sem loja)** | `web/` | hospedar `dist-web/` em HTTPS e "Adicionar à Tela de Início" | testado no Chromium |
 | Android nativo (Kotlin) | `nativo-android/` | `dist/vivacril-teste-de-cor-v1.2.apk` | versão anterior, **não alterada** (ver abaixo) |
 
-As versões anteriores (2.0 e 2.1: `dist/vivacril-teste-de-cor-v2.0.apk`, `...-v2.1.apk` e os `...-2.0-sem-assinatura.ipa` e
-`...-2.1-sem-assinatura.ipa`) continuam na pasta `dist/`.
+As versões anteriores (2.0, 2.1 e 2.2: `dist/vivacril-teste-de-cor-v2.0.apk`, `...-v2.1.apk`, `...-v2.2.apk` e os
+`...-2.0-sem-assinatura.ipa`, `...-2.1-sem-assinatura.ipa` e `...-2.2-sem-assinatura.ipa`) continuam na pasta `dist/`.
 
 ### Como instalar no iPhone (escolha uma)
 1. **PWA (mais simples, sem Mac nem conta Apple):** publique a pasta `dist-web/` (gerada por `npm run build`) em qualquer
    hospedagem HTTPS; no iPhone abra no **Safari** → Compartilhar → **Adicionar à Tela de Início**. A câmera, a localização
    e os sensores pedem permissão na primeira vez. Salvar na galeria abre a folha de compartilhar ("Salvar Imagem").
-2. **IPA sem assinatura (sideload):** use `dist/vivacril-teste-de-cor-2.2-sem-assinatura.ipa` (ou o artefato da CI) e instale com
+2. **IPA sem assinatura (sideload):** use `dist/vivacril-teste-de-cor-2.3-sem-assinatura.ipa` (ou o artefato da CI) e instale com
    AltStore ou Sideloadly (assinam com o seu Apple ID; conta gratuita vale 7 dias). No iOS 16+ ative antes o **Modo de
    Desenvolvedor** (Ajustes → Privacidade e Segurança) e, depois de instalar, confie no seu perfil em Ajustes → Geral →
    Gerenciamento de VPN e Dispositivo.
@@ -58,6 +66,37 @@ As versões anteriores (2.0 e 2.1: `dist/vivacril-teste-de-cor-v2.0.apk`, `...-v
   segure o dedo na imagem para ver o original. (O modo que se chamava "Tela cheia" na v2.0/v2.1 virou "Só pintada"; "Tela
   cheia" agora é o botão acima e vale em qualquer modo.)
 - Depois de tirar uma foto e voltar da revisão, a divisória volta para onde estava na câmera; a revisão sempre abre dividida no meio.
+
+## Escolher a cor: recentes, favoritas, todas as cores e conta-gotas
+- **Barra da cor:** o nome da cor (com LRV e linha) e três botões de 48 px: **★** (guardar/tirar das favoritas), **conta-gotas** e
+  **Todas as cores** (grade). Abaixo, a faixa de bolinhas e a faixa de linhas, que ganha **Recentes** e **★ Favoritas** quando
+  há o que mostrar. A interface continua neutra (cor de marca só nos botões primários).
+- **Trocar de linha mantém a cor:** se a linha nova tem a cor que você via (ex.: Café no Látex Fosco → Grafiato), ela continua
+  escolhida; se não tem, vai para a primeira cor da linha. (Na v2.2 a troca sempre voltava à primeira cor.)
+- **Recentes:** a cor entra na lista depois de ficar **2,5 s** escolhida (passar o dedo pela faixa não enche a lista) ou ao tirar
+  a foto; guarda as últimas 12, de qualquer linha. **Favoritas:** até 60. As duas listas misturam linhas e ficam **no aparelho**
+  (`localStorage`); se o armazenamento estiver bloqueado, valem até fechar o app. Nada é enviado a lugar nenhum.
+- **Todas as cores:** as 118 cores únicas do catálogo (as 226 entradas repetem a mesma cor em até 4 linhas), em 8 grupos —
+  brancos, cinzas, pretos e grafites, beges e marrons, vermelhos e terracotas, amarelos e dourados, verdes, azuis e violetas —
+  da mais clara para a mais escura, com **busca sem acento** por nome, linha ou grupo. Tocar numa cor aplica: vai para a linha
+  em que você está se ela tiver a cor, senão para a primeira linha que tiver. **Ver produto no site** abre a página da linha
+  atual. Os grupos saem da cor medida (Oklab: claridade, croma e matiz), com limiares ajustados nas 118 cores — as que ficam
+  na divisa entre dois grupos (um rosado entre "beges" e "vermelhos", por exemplo) podem não cair onde você esperaria.
+- **Conta-gotas:** toque no botão e depois num ponto da imagem (ao vivo ou na foto). O app faz a média de uma janelinha em
+  luz linear (~4% do menor lado da imagem), desconta a calibração da luz se ela foi feita e mostra as **3 cores Vivacril mais
+  próximas** (distância em Oklab, sem repetir o mesmo tom de outra linha) como **"Muito parecida"**, **"Parecida"** ou **"Só
+  aproximada"** — nunca "igual": a câmera vê a cor sob a luz do cômodo, e o próprio app avisa que é uma aproximação
+  (sem calibração, sugere "Calibrar luz"; com ela, "confira com a amostra física"). Um toque numa das três aplica a cor. Com o
+  conta-gotas ligado, o toque na imagem só lê a cor (não escolhe a parede nem exclui objeto); tocar de novo no botão, em
+  "Excluir objeto" ou no Voltar do Android cancela.
+- **Dicas na hora certa:** no máximo uma por vez, só depois de **8 s** de câmera e com **15 s** entre uma e outra, sem cobrir
+  outro aviso nem aparecer por cima de um diálogo. Cada uma espera o problema **durar** alguns segundos: *pouca luz* (parede e
+  quadro escuros: "acenda a luz do cômodo"), *luz demais* (imagem estourada), *câmera tremendo* ("segure firme um instante") e
+  *nenhuma parede à vista* ("aponte para uma parede", citando só as superfícies marcadas em "Pintar"). Duas dicas de descoberta
+  (a grade e o conta-gotas) aparecem **uma única vez na vida do app**, depois de várias escolhas de cor sem usá-los.
+- **Orçamento:** a mensagem (WhatsApp, e-mail e "Enviar…") traz a cor e a linha, a(s) **superfície(s)** marcada(s), uma linha
+  **"Área aproximada: ____ m²"** para a pessoa preencher e o **link do produto** no site. A mensagem não leva código de cor nem
+  LRV. O app não calcula a área: só deixa o campo para o vendedor.
 
 ## Como funciona (1 quadro = tela + máscara + captura, numa passada de GPU)
 ```
@@ -102,8 +141,9 @@ As exclusões acompanham a cena enquanto a câmera se mexe.
 
 ### Resultados medidos
 
-(Medidos na v2.1. A v2.2 só mexeu na interface — tela cheia, divisória, botões —; a segmentação, o rastreio e a fusão no
-tempo são os mesmos arquivos da v2.1, então estes números continuam valendo.)
+(Medidos na v2.1. A v2.2 e a v2.3 só mexeram na interface — tela cheia, divisória, botões, seleção de cor, dicas —; a
+segmentação, o rastreio e a fusão no tempo são os mesmos arquivos da v2.1, então estes números continuam valendo. O
+`shake.cjs` da v2.3 reproduz o comportamento: na cena do autoteste, IoU 0,648 / 0,589 com o rastreio real contra 0,401 / 0,232 sem ele.)
 
 **Estático — 561 fotos internas do ADE20K (anotação humana), com o mesmo modelo e o mesmo código do app:**
 
@@ -151,7 +191,10 @@ os tempos serão outros (não medidos).
 web/            núcleo (index.html, src/, public/ PWA, tests/, e2e/)
   src/core/     cor, calibração, geometria, mask.js (fusão no tempo), surfaces.js (parede/piso/teto + objetos),
                 motion.js + transform.js (rastreio), live.js (junta tudo), regions.js (Excluir objeto),
-                divider.js (divisória Antes | Depois: alça, pega sem pulo, ímãs nas bordas e no meio)
+                divider.js (divisória Antes | Depois: alça, pega sem pulo, ímãs nas bordas e no meio),
+                palette.js (118 cores únicas, grupos de tom em Oklab, busca), dropper.js (conta-gotas: leitura + cor mais
+                próxima), prefs.js (recentes e favoritas), tips.js (dicas na hora certa)
+  src/ui/       HUD, revisão, gestos, seletor de cor (selector.js) e folhas "Todas as cores"/"Cor mais parecida" (colorSheet.js)
 shared/         assets comuns: modelos .tflite, catálogo, texturas, shaders (res/raw), arquivos do autoteste
 android/        projeto Android do Capacitor (+ plugin Java GalleryPlugin)
 ios/            projeto Xcode do Capacitor (Podfile, Info.plist em português)
@@ -163,7 +206,7 @@ dist/           APKs/IPA/ícone entregues
 ## Compilar
 ```bash
 npm ci
-npm test                      # 86 testes unitários (cor, máscara/fusão, rastreio, superfícies, regiões, sol, EXIF...)
+npm test                      # 136 testes unitários (cor, máscara/fusão, rastreio, superfícies, regiões, sol, EXIF, paleta, conta-gotas, favoritas, dicas...)
 npm run build                 # -> dist-web/ (PWA + fonte do Capacitor)
 # Android
 export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 ANDROID_HOME=/root/android-sdk
@@ -174,15 +217,17 @@ npx cap sync ios && (cd ios/App && pod install)
 VITE_SELFTEST=1 npm run build
 ```
 Testes que usam o navegador (Playwright global): `npm run build && npm run preview &` e então
-`NODE_PATH=$(npm root -g) node web/e2e/e2e.cjs` (53 verificações com câmera falsa, incluindo Parede/Teto/Piso, Excluir
-objeto, Tela cheia e a divisória), `web/e2e/native-sim.cjs` (17 verificações do caminho nativo, simulando a ponte do Capacitor no Android e no iOS) e
+`NODE_PATH=$(npm root -g) node web/e2e/e2e.cjs` (70 verificações com câmera falsa, incluindo Parede/Teto/Piso, Excluir
+objeto, Tela cheia, a divisória, favoritas/recentes, "Todas as cores", conta-gotas e dicas), `web/e2e/native-sim.cjs` (17 verificações do caminho nativo, simulando a ponte do Capacitor no Android e no iOS) e
 `web/e2e/shake.cjs` (mão tremendo: 13 verificações; com `SCENES=cenas.json` mede várias fotos com anotação humana).
 
 ## Como foi verificado (e o que NÃO foi)
-**Verificado:** 86 testes unitários; 53 verificações ponta a ponta no Chromium (câmera falsa com foto de quarto: iniciar,
+**Verificado:** 136 testes unitários; 70 verificações ponta a ponta no Chromium (câmera falsa com foto de quarto: iniciar,
 máscara em tempo real, modos, toque na parede, **escolha de superfícies, Excluir objeto (toque e arrasto)**, calibração,
-luz natural com GPS/sensores simulados, captura dupla sem deriva, pincel, salvar com EXIF conferido no PIL, WhatsApp, foto
-da galeria, perda de contexto WebGL, PWA); 13 verificações de mão trêmula (câmera sintética, GPU, modelo e rastreador
+luz natural com GPS/sensores simulados, captura dupla sem deriva, pincel, salvar com EXIF conferido no PIL, WhatsApp com o
+texto novo, foto da galeria, perda de contexto WebGL, PWA, **estrela e `localStorage`, Recentes/Favoritas, "Todas as cores"
+(118 cores em 8 grupos, busca e filtro), conta-gotas ao vivo e numa foto de cor lisa, dicas com sinais forçados, botões
+visíveis e ≥ 48 px em tela de 360 px**); 13 verificações de mão trêmula (câmera sintética, GPU, modelo e rastreador
 reais; a leitura em cinza da GPU confere com a redução em CPU); 17 verificações do caminho nativo com a ponte do Capacitor
 simulada; o modelo no navegador dá **probabilidades idênticas às do Python** (1024 células, 0 diferenças); APK
 inspecionado (permissões, assinatura, conteúdo idêntico ao build testado); iOS: o app foi compilado com o Xcode 26.6 e
@@ -196,7 +241,11 @@ v2.1 e 0,6 s no Chromium local) com o mesmo resultado (Δ da parede 35,6, fora d
 e a causa da demora não foi investigada (a VM da CI demorou 4,8 s só para iniciar o processo de GPU). O IPA em `dist/` tem
 o mesmo conteúdo web do build testado (conferido arquivo a arquivo, mais os dois stubs vazios do Capacitor).
 
-**Não verificado (precisa de aparelho real):** câmera, GPS e sensores reais; **tremor real de mão** (os testes usam uma
+**Não verificado (precisa de aparelho real):** a **precisão do conta-gotas com câmera e luz reais** (os testes usam fotos e cores
+exatas; o resultado é sempre "mais parecida", nunca "igual"); os **limiares das dicas** (pouca luz, luz demais, tremor, sem
+parede) — foram medidos só com imagens e sinais sintéticos e podem pedir ajuste em aparelhos reais; **"Ver produto no site" abrindo
+o navegador no Android/iPhone** (o teste confere o endereço passado a `window.open`; o Capacitor encaminha endereços externos para
+o navegador, o que não foi visto em aparelho); câmera, GPS e sensores reais; **tremor real de mão** (os testes usam uma
 câmera sintética que treme sobre fotos paradas: não há desfoque de movimento, obturador rolante nem autoexposição);
 FPS e consumo de bateria; salvar na galeria e abrir o WhatsApp no Android/iPhone; o prompt de permissão de movimento do
 iOS; **a tela cheia escondendo a barra de status no Android/iPhone reais** (a chamada `StatusBar.hide/show` é conferida na
@@ -224,7 +273,8 @@ do ADE20K, não de paredes reais pintadas por clientes.
   celular de repente) fazem o app recomeçar do zero: a tinta some por ~0,1–0,2 s até a nova segmentação.
 - É uma **simulação**; a cor na tela depende do brilho/calibração do display (o app avisa sobre brilho e True Tone/Luz Noturna).
 - WhatsApp: no **Android** abre direto a conversa do número com a imagem anexada; no **iPhone** o WhatsApp não aceita
-  imagem + contato por link: o app salva o Antes/Depois na galeria e abre a conversa com o texto (anexe pelo clipe 📎).
+  imagem + contato por link: o app salva o Antes/Depois na galeria e abre a conversa com o texto (anexe pelo clipe 📎). O texto
+  (também no e-mail e em "Enviar…") traz superfície, "Área aproximada: ____ m²" e o link do produto.
 - Luz natural: a posição do sol é calculada; a luz que chega à parede dentro de casa depende de janelas e nuvens (não
   medidas). Bússola de celular erra 5–15°. Veja a seção no README do app nativo para os detalhes do modelo físico.
 - Sem assinatura de release: APK de debug e IPA sem assinatura. Publicar exige keystore (Android) e Apple Developer (iOS).

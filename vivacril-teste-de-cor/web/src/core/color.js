@@ -42,3 +42,36 @@ export function autoExposure(wallMeanLuma) {
   const e = 0.6 + (wallMeanLuma - 0.1) * (0.7 / 0.6);
   return Math.min(1.3, Math.max(0.6, e));
 }
+
+// ---------- Oklab / OKLCH (mesmas matrizes do shader: o app compara cores do jeito que o shader as pinta) ----------
+
+/** RGB LINEAR (0..1) -> [L, a, b] em Oklab. */
+export function linearToOklab(r, g, b) {
+  const l = Math.cbrt(Math.max(0, 0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b));
+  const m = Math.cbrt(Math.max(0, 0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b));
+  const s = Math.cbrt(Math.max(0, 0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b));
+  return [
+    0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+    1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+    0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s,
+  ];
+}
+
+/** "#RRGGBB" -> [L, a, b] em Oklab. */
+export function hexToOklab(hex) {
+  const [r, g, b] = hexToRgb(hex).map(srgbToLinear);
+  return linearToOklab(r, g, b);
+}
+
+/** [L, a, b] -> {L, C, h}: claridade, croma e matiz em graus (0..360). */
+export function oklabToLch([L, a, b]) {
+  const C = Math.hypot(a, b);
+  let h = (Math.atan2(b, a) * 180) / Math.PI;
+  if (h < 0) h += 360;
+  return { L, C, h };
+}
+
+/** Distância entre duas cores em Oklab: ~0,02 é a menor diferença que o olho nota; acima de ~0,1 já são cores distintas. */
+export function oklabDistance(p, q) {
+  return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+}

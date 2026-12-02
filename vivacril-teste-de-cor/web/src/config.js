@@ -5,8 +5,28 @@ export const WHATSAPP_NUMBER = '5516993018137';            // (16) 99301-8137
 export const EMAIL = 'vendas@amx.ind.br';
 export const SITE = 'https://tintasvivacril.com/';
 
-export const quoteMessage = (color, line) =>
-  `Olá Vivacril! Testei a cor ${color} da linha ${line} na minha parede pelo app Vivacril Teste de Cor e gostaria de um orçamento.`;
+const SURFACE_TEXT = { wall: 'parede', ceiling: 'teto', floor: 'piso' };
+
+/** "parede", "parede e piso", "parede, teto e piso": só o que estava marcado em "Pintar"; '' se nada. */
+export function surfacePhrase(surfaces) {
+  const list = ['wall', 'ceiling', 'floor'].filter((k) => surfaces && surfaces[k]).map((k) => SURFACE_TEXT[k]);
+  return list.length <= 1 ? list.join('') : `${list.slice(0, -1).join(', ')} e ${list[list.length - 1]}`;
+}
+
+/**
+ * Texto do pedido de orçamento (WhatsApp, e-mail e folha de compartilhar). A primeira frase é a mesma de antes; embaixo vão os
+ * dados que o vendedor sempre pergunta: superfície, área (em branco, para a pessoa preencher) e o link da linha no site.
+ * @param o {color, line, surfaces?: {wall,ceiling,floor}, url?}
+ */
+export const quoteMessage = ({ color = '', line = '', surfaces, url } = {}) => {
+  const where = surfacePhrase(surfaces);
+  const details = [
+    where && `• Superfície: ${where}`,
+    '• Área aproximada: ____ m²',
+    url && `• Produto: ${url}`,
+  ].filter(Boolean);
+  return `Olá Vivacril! Testei a cor ${color} da linha ${line} pelo app Vivacril Teste de Cor e gostaria de um orçamento.\n\n${details.join('\n')}`;
+};
 
 export const whatsappUrl = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
