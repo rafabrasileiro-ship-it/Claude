@@ -76,7 +76,7 @@ As versões anteriores (2.0, 2.1 e 2.2: `dist/vivacril-teste-de-cor-v2.0.apk`, `
 - **Recentes:** a cor entra na lista depois de ficar **2,5 s** escolhida (passar o dedo pela faixa não enche a lista) ou ao tirar
   a foto; guarda as últimas 12, de qualquer linha. **Favoritas:** até 60. As duas listas misturam linhas e ficam **no aparelho**
   (`localStorage`); se o armazenamento estiver bloqueado, valem até fechar o app. Nada é enviado a lugar nenhum.
-- **Todas as cores:** as 118 cores únicas do catálogo (as 226 entradas repetem a mesma cor em até 4 linhas), em 8 grupos —
+- **Todas as cores:** as 118 cores únicas do catálogo (as 226 entradas repetem a mesma cor em até 5 linhas), em 8 grupos —
   brancos, cinzas, pretos e grafites, beges e marrons, vermelhos e terracotas, amarelos e dourados, verdes, azuis e violetas —
   da mais clara para a mais escura, com **busca sem acento** por nome, linha ou grupo. Tocar numa cor aplica: vai para a linha
   em que você está se ela tiver a cor, senão para a primeira linha que tiver. **Ver produto no site** abre a página da linha
@@ -89,8 +89,8 @@ As versões anteriores (2.0, 2.1 e 2.2: `dist/vivacril-teste-de-cor-v2.0.apk`, `
   (sem calibração, sugere "Calibrar luz"; com ela, "confira com a amostra física"). Um toque numa das três aplica a cor. Com o
   conta-gotas ligado, o toque na imagem só lê a cor (não escolhe a parede nem exclui objeto); tocar de novo no botão, em
   "Excluir objeto" ou no Voltar do Android cancela.
-- **Dicas na hora certa:** no máximo uma por vez, só depois de **8 s** de câmera e com **15 s** entre uma e outra, sem cobrir
-  outro aviso nem aparecer por cima de um diálogo. Cada uma espera o problema **durar** alguns segundos: *pouca luz* (parede e
+- **Dicas na hora certa:** no máximo uma por vez, com **15 s** no mínimo entre uma e outra (contando o aviso de abertura da câmera),
+  sem cobrir outro aviso nem aparecer por cima de um diálogo. Cada uma espera o problema **durar** alguns segundos: *pouca luz* (parede e
   quadro escuros: "acenda a luz do cômodo"), *luz demais* (imagem estourada), *câmera tremendo* ("segure firme um instante") e
   *nenhuma parede à vista* ("aponte para uma parede", citando só as superfícies marcadas em "Pintar"). Duas dicas de descoberta
   (a grade e o conta-gotas) aparecem **uma única vez na vida do app**, depois de várias escolhas de cor sem usá-los.
