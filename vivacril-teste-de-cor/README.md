@@ -97,6 +97,12 @@ erro é do próprio modelo (confunde parede com porta ou cama em ambientes cheio
 probabilidades melhorou isso (testei classificadores treinados e cores/bordas da imagem: ganho ≤ 2 pontos), por isso o
 botão **Excluir objeto** e o pincel da revisão existem.
 
+Por tipo de objeto (só Parede marcada; % dos pixels do objeto que receberam tinta, v2.0 → v2.1): espelho 25,0 → 12,7 ·
+quadro 15,7 → 6,0 · armário 14,2 → 7,4 · janela 12,5 → 4,6 · cortina 11,7 → 5,4 · porta 35,4 → 19,9 · estante 32,3 → 14,7 ·
+mesa 6,6 → 1,8 · cadeira 6,5 → 1,5 · cama 3,2 → 1,2 · sofá 3,0 → 0,9 · pessoa 3,8 → 0,5. Cai pela metade ou mais, mas
+**não zera**: portas (muitas vezes da cor da parede), estantes e espelhos ainda recebem tinta em parte — para isso existe o
+**Excluir objeto**.
+
 **Mão trêmula — o app inteiro rodando no Chromium (GPU por software, modelo real) com uma câmera sintética que treme
 (6–11 Hz + deriva), 30 quadros/s e 6 quadros (200 ms) de atraso na segmentação. IoU contra a anotação humana, média de 6 cenas do ADE20K:**
 
