@@ -31,7 +31,7 @@ parede mesmo com a mão tremendo** (rastreio de movimento + compensação do atr
 | Versão | Pasta | Como obter | Estado |
 |---|---|---|---|
 | **Android (APK)** | `android/` (Capacitor) | `dist/vivacril-teste-de-cor-v2.3.apk` | compilado e inspecionado aqui |
-| **iPhone (IPA)** | `ios/` (Capacitor + Xcode) | `dist/vivacril-teste-de-cor-2.3-sem-assinatura.ipa` (compilado pela CI "Vivacril Teste de Cor (iOS)") | a CI compila e roda o autoteste no Simulador do iOS a cada envio; o IPA e a captura da v2.3 entram em `dist/` quando ela termina |
+| **iPhone (IPA)** | `ios/` (Capacitor + Xcode) | `dist/vivacril-teste-de-cor-2.3-sem-assinatura.ipa` (compilado pela CI "Vivacril Teste de Cor (iOS)") | compilado (Xcode 26.6) e **executado no Simulador do iOS**: autoteste OK (`dist/ios-simulador-autoteste-2.3.jpg`) |
 | **PWA (iPhone/Android, sem loja)** | `web/` | hospedar `dist-web/` em HTTPS e "Adicionar à Tela de Início" | testado no Chromium |
 | Android nativo (Kotlin) | `nativo-android/` | `dist/vivacril-teste-de-cor-v1.2.apk` | versão anterior, **não alterada** (ver abaixo) |
 
@@ -231,15 +231,17 @@ visíveis e ≥ 48 px em tela de 360 px**); 13 verificações de mão trêmula (
 reais; a leitura em cinza da GPU confere com a redução em CPU); 17 verificações do caminho nativo com a ponte do Capacitor
 simulada; o modelo no navegador dá **probabilidades idênticas às do Python** (1024 células, 0 diferenças); APK
 inspecionado (permissões, assinatura, conteúdo idêntico ao build testado); iOS: o app foi compilado com o Xcode 26.6 e
-**executado no Simulador do iOS (iPhone 17, WebKit/WKWebView reais)** pela CI, com o autoteste embutido confirmando:
+**executado no Simulador do iOS (iPhone simulado de 402×874 pt, iOS 26.5, WebKit/WKWebView reais)** pela CI, com o autoteste embutido confirmando:
 `capacitor://localhost` é contexto seguro, `getUserMedia`/geolocalização/permissão de movimento existem, WASM SIMD,
 **WebGL 2 ("Apple GPU")**, o **Worker funciona** no esquema `capacitor://`, o modelo dá **probabilidades idênticas às do
-Python** (1024 células, 0 diferenças) e a pintura funciona (veja `dist/ios-simulador-autoteste-2.2.jpg`: o app da v2.2
-aberto em tela dividida, com "Dividida" na barra de cima e "Tela cheia" ao lado do obturador; o Simulador só abre o app e roda
-o autoteste, ninguém toca na tela). Na CI da v2.2 a etapa "pintura" do autoteste levou 36 s no Simulador (1,3 s na CI da
-v2.1 e 0,6 s no Chromium local) com o mesmo resultado (Δ da parede 35,6, fora dela 0,52); o código dessa etapa não mudou
-e a causa da demora não foi investigada (a VM da CI demorou 4,8 s só para iniciar o processo de GPU). O IPA em `dist/` tem
-o mesmo conteúdo web do build testado (conferido arquivo a arquivo, mais os dois stubs vazios do Capacitor).
+Python** (1024 células, 0 diferenças) e a pintura funciona (veja `dist/ios-simulador-autoteste-2.3.jpg`: o app da v2.3
+aberto em tela dividida, com a barra de cor — nome, ★, conta-gotas e grade — e "Tela cheia" ao lado do obturador; o Simulador
+só abre o app e roda o autoteste, ninguém toca na tela, então os botões novos foram vistos, não tocados, no iOS). Na CI da
+v2.3 a etapa "pintura" do autoteste levou 1,3 s no Simulador (36 s na CI da v2.2, 1,3 s na da v2.1 e 0,6 s no Chromium local)
+com o mesmo resultado (Δ da parede 35,6, fora dela 0,52); a demora da v2.2 não se repetiu e a causa dela não foi investigada
+(a VM da CI tinha demorado 4,8 s só para iniciar o processo de GPU). A CI também rodou `npm test` (nos jobs do iOS e do
+PWA) e passou. O IPA em `dist/` tem o mesmo conteúdo web do build testado (conferido arquivo a arquivo, mais os dois stubs
+vazios do Capacitor).
 
 **Não verificado (precisa de aparelho real):** a **precisão do conta-gotas com câmera e luz reais** (os testes usam fotos e cores
 exatas; o resultado é sempre "mais parecida", nunca "igual"); os **limiares das dicas** (pouca luz, luz demais, tremor, sem
@@ -256,7 +258,7 @@ do ADE20K, não de paredes reais pintadas por clientes.
 ## Desempenho esperado e limites
 - O modelo roda em **WASM de 1 thread** (WebView/WKWebView não têm threads sem isolamento cross-origin): ~70 ms por
   segmentação em CPU de servidor com a variante "normal"; a variante `compat`, usada pelo Safari/iOS por não ter
-  relaxed-SIMD, é mais lenta: **350–400 ms (mediana; v2.1: 350 ms, v2.2: 399 ms; mínimo 278–329 ms) no Simulador do iOS** da
+  relaxed-SIMD, é mais lenta: **340–400 ms (mediana; v2.1: 350 ms, v2.2: 399 ms, v2.3: 339 ms; mínimo 278–329 ms) no Simulador do iOS** da
   CI, contra 500–650 ms da v2.0 na mesma CI (VM de Mac na nuvem, com variação de uma execução para outra; num iPhone real
   tende a ser menor, mas não foi medido). A imagem e a **máscara são refeitas a cada quadro da câmera**; só a *segmentação* nova chega
   umas 8 vezes por segundo, e o rastreio mantém a máscara colada na parede entre elas. Em aparelhos lentos o app reduz
