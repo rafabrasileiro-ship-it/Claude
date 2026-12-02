@@ -5,6 +5,11 @@ piso, ou o teto — você escolhe) é pintada, com sombras e textura preservadas
 mesmo quadro, luz natural pelo sol (data + hora + localização + giroscópio) e orçamento direto pelo WhatsApp
 (16) 99301-8137 ou por e-mail.
 
+**Novidades da v2.2:** o app continua **abrindo em tela dividida** (à esquerda a parede original, à direita pintada) e agora
+tem o botão **Tela cheia** (as barras somem e a imagem ocupa a tela toda) e uma **divisória que dá para empurrar** para a
+direita ou para a esquerda, até as bordas. O botão de modo (que ficou fora da tela no v2.1) voltou para um lugar visível.
+Detalhes em "[Tela dividida, tela cheia e divisória](#tela-dividida-tela-cheia-e-divisória)".
+
 **Novidades da v2.1:** segmentação mais rápida; **móveis, espelhos, quadros, portas, janelas, cortinas e pessoas não
 recebem tinta**; escolha de **Parede / Teto / Piso**; botão **Excluir objeto** (toque ou arraste); e a tinta **acompanha a
 parede mesmo com a mão tremendo** (rastreio de movimento + compensação do atraso do modelo). Números na seção
@@ -35,6 +40,23 @@ As versões 2.0 (`dist/vivacril-teste-de-cor-v2.0.apk` e `...-2.0-sem-assinatura
 3. **Xcode (com um Mac):** `npm ci && npm run build && npx cap sync ios && cd ios/App && pod install`, abra
    `ios/App/App.xcworkspace`, escolha o seu *Team* em Signing & Capabilities e rode no iPhone. Para a App Store/TestFlight
    é preciso o Apple Developer Program (US$ 99/ano).
+
+## Tela dividida, tela cheia e divisória
+- **Abre dividido, como antes:** a câmera aparece cortada ao meio — à esquerda a parede **original**, à direita **pintada** —
+  com uma linha branca e uma alça (◀ ▶) no centro. O app sempre abre assim (a posição da divisória não é guardada entre aberturas).
+- **Empurre a divisória:** arraste a alça (ou a linha: a faixa de toque tem 80 px de largura, para dedos trêmulos) para a direita
+  ou a esquerda. Ela **não pula** para debaixo do dedo, vai **até as bordas** (perto da borda ela gruda: tudo pintado ou tudo
+  original; a alça fica sempre inteira na tela e a seta que não tem mais para onde ir apaga) e **gruda no meio** (50/50) para
+  voltar ao padrão sem pontaria. No computador, as setas ← → também empurram (Shift = passo grande).
+- **Tela cheia:** o botão **Tela cheia** (canto de baixo à direita, do lado do obturador; na revisão da foto fica na barra de
+  cima) esconde as barras e a imagem ocupa a tela toda — a divisória continua de ponta a ponta e o obturador também. **Sair** (no
+  mesmo canto), a tecla Esc ou o botão Voltar do Android saem. No app (Android/iPhone) a barra de status do sistema também é
+  escondida; no PWA o navegador entra em tela cheia (o Safari do iPhone não oferece isso para páginas: lá só as barras do app
+  somem). Na paisagem, onde as barras cobrem quase tudo, é a diferença entre ver ~27% e 100% da altura da imagem (390 px de altura: 60 de barra em cima, 224 embaixo).
+- **Dividida / Só pintada / Lado a lado:** o botão ao lado de "Excluir objeto" troca o modo. Em "Só pintada" não há divisória:
+  segure o dedo na imagem para ver o original. (O modo que se chamava "Tela cheia" na v2.0/v2.1 virou "Só pintada"; "Tela
+  cheia" agora é o botão acima e vale em qualquer modo.)
+- Depois de tirar uma foto e voltar da revisão, a divisória volta para onde estava na câmera; a revisão sempre abre dividida no meio.
 
 ## Como funciona (1 quadro = tela + máscara + captura, numa passada de GPU)
 ```
@@ -136,7 +158,7 @@ dist/           APKs/IPA/ícone entregues
 ## Compilar
 ```bash
 npm ci
-npm test                      # 74 testes unitários (cor, máscara/fusão, rastreio, superfícies, regiões, sol, EXIF...)
+npm test                      # 86 testes unitários (cor, máscara/fusão, rastreio, superfícies, regiões, sol, EXIF...)
 npm run build                 # -> dist-web/ (PWA + fonte do Capacitor)
 # Android
 export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 ANDROID_HOME=/root/android-sdk
@@ -147,16 +169,16 @@ npx cap sync ios && (cd ios/App && pod install)
 VITE_SELFTEST=1 npm run build
 ```
 Testes que usam o navegador (Playwright global): `npm run build && npm run preview &` e então
-`NODE_PATH=$(npm root -g) node web/e2e/e2e.cjs` (39 verificações com câmera falsa, incluindo Parede/Teto/Piso e Excluir
-objeto), `web/e2e/native-sim.cjs` (15 verificações do caminho nativo, simulando a ponte do Capacitor no Android e no iOS) e
+`NODE_PATH=$(npm root -g) node web/e2e/e2e.cjs` (53 verificações com câmera falsa, incluindo Parede/Teto/Piso, Excluir
+objeto, Tela cheia e a divisória), `web/e2e/native-sim.cjs` (17 verificações do caminho nativo, simulando a ponte do Capacitor no Android e no iOS) e
 `web/e2e/shake.cjs` (mão tremendo: 13 verificações; com `SCENES=cenas.json` mede várias fotos com anotação humana).
 
 ## Como foi verificado (e o que NÃO foi)
-**Verificado:** 74 testes unitários; 39 verificações ponta a ponta no Chromium (câmera falsa com foto de quarto: iniciar,
+**Verificado:** 86 testes unitários; 53 verificações ponta a ponta no Chromium (câmera falsa com foto de quarto: iniciar,
 máscara em tempo real, modos, toque na parede, **escolha de superfícies, Excluir objeto (toque e arrasto)**, calibração,
 luz natural com GPS/sensores simulados, captura dupla sem deriva, pincel, salvar com EXIF conferido no PIL, WhatsApp, foto
 da galeria, perda de contexto WebGL, PWA); 13 verificações de mão trêmula (câmera sintética, GPU, modelo e rastreador
-reais; a leitura em cinza da GPU confere com a redução em CPU); 15 verificações do caminho nativo com a ponte do Capacitor
+reais; a leitura em cinza da GPU confere com a redução em CPU); 17 verificações do caminho nativo com a ponte do Capacitor
 simulada; o modelo no navegador dá **probabilidades idênticas às do Python** (1024 células, 0 diferenças); APK
 inspecionado (permissões, assinatura, conteúdo idêntico ao build testado); iOS: o app foi compilado com o Xcode 26.6 e
 **executado no Simulador do iOS (iPhone 17, WebKit/WKWebView reais)** pela CI, com o autoteste embutido confirmando:
@@ -168,8 +190,10 @@ byte a byte o mesmo conteúdo web do build testado.
 **Não verificado (precisa de aparelho real):** câmera, GPS e sensores reais; **tremor real de mão** (os testes usam uma
 câmera sintética que treme sobre fotos paradas: não há desfoque de movimento, obturador rolante nem autoexposição);
 FPS e consumo de bateria; salvar na galeria e abrir o WhatsApp no Android/iPhone; o prompt de permissão de movimento do
-iOS; o comportamento do WebView em versões antigas do sistema. O Simulador do iOS não tem câmera nem sensores. Os números de precisão vêm de fotos do ADE20K, não de
-paredes reais pintadas por clientes.
+iOS; **a tela cheia escondendo a barra de status no Android/iPhone reais** (a chamada `StatusBar.hide/show` é conferida na
+ponte simulada, não na tela) e **o arrasto da divisória com o dedo** (os testes usam o ponteiro do mouse); o comportamento
+do WebView em versões antigas do sistema. O Simulador do iOS não tem câmera nem sensores. Os números de precisão vêm de fotos
+do ADE20K, não de paredes reais pintadas por clientes.
 
 ## Desempenho esperado e limites
 - O modelo roda em **WASM de 1 thread** (WebView/WKWebView não têm threads sem isolamento cross-origin): ~70 ms por

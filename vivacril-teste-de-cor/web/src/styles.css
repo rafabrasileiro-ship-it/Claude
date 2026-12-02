@@ -29,14 +29,25 @@ html, body {
 
 [hidden] { display: none !important; }
 
-/* ---------- cortina Antes/Depois ---------- */
-/* a cortina fica só sobre a imagem da câmera (entre as barras): --top-h/--bottom-h vêm do JS */
+/* ---------- divisória Antes | Depois (cortina) ---------- */
+/* a divisória fica só sobre a imagem da câmera (entre as barras): --top-h/--bottom-h vêm do JS; em tela cheia ocupa a tela toda */
 #curtain { position: absolute; top: var(--top-h, 0px); bottom: var(--bottom-h, 0px); left: 50%; width: 0; pointer-events: none; }
-#curtain .line { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: #fff; }
+#curtain .line { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.28), 0 0 6px rgba(0, 0, 0, 0.45); }
+/* a alça (48 px) acompanha a linha, mas fica inteira dentro da tela quando a linha está numa borda: --knob-dx vem do JS */
 #curtain .knob {
-  position: absolute; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%;
+  position: absolute; top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%;
   background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45); display: grid; place-items: center;
+  transform: translateX(var(--knob-dx, 0px));
 }
+#curtain.at-left .knob .l, #curtain.at-right .knob .r { opacity: 0.22; }   /* a seta que não tem mais para onde ir fica apagada */
+
+/* ---------- tela cheia: só a imagem (e o obturador); o botão Sair fica no canto de baixo ---------- */
+#app.fs #topBars, #app.fs #selector, #app.fs #reviewActions { display: none; }
+#app.fs #top::before { background: transparent; }
+#app.fs #bottom { background: transparent; pointer-events: none; }   /* o vazio da faixa de baixo deixa o toque passar para a imagem */
+#app.fs #shutter { pointer-events: auto; }
+#app.fs #btnPhoto, #app.fs #btnFull { visibility: hidden; }          /* mantêm o lugar: o obturador continua no centro */
+#app.fs #curtain { top: var(--sat); bottom: var(--sab); }
 
 /* ---------- barras ---------- */
 #top { position: absolute; left: 0; right: 0; top: 0; pointer-events: none; }   /* só as barras recebem toque; o aviso e o vazio deixam passar */
@@ -63,6 +74,13 @@ html, body {
 .pill.small { min-height: 44px; padding: 0 12px; font-size: 13px; }
 .pill.big { min-height: 56px; padding: 0 36px; font-size: 18px; border-radius: 28px; }
 .pill:disabled { opacity: 0.5; }
+.pill.ico { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.pill.ico svg { flex: 0 0 auto; }
+/* "Sair da tela cheia": no mesmo canto onde fica o botão "Tela cheia" da câmera, para tocar de novo no mesmo lugar */
+.fsexit {
+  position: absolute; right: 12px; bottom: calc(var(--sab) + 22px); z-index: 5;
+  min-width: 104px; min-height: 48px; padding: 0 16px; background: var(--hud); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
 
 /* ---------- painel inferior ---------- */
 #bottom { position: absolute; left: 0; right: 0; bottom: 0; padding-bottom: var(--sab); background: var(--hud); }
@@ -82,8 +100,7 @@ html, body {
 
 .actions { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; min-height: 88px; }
 .actions.col { flex-direction: column; align-items: stretch; justify-content: center; padding: 4px 0 6px; min-height: 0; }
-.actions .filler { width: 96px; }
-#liveActions .pill { width: 96px; padding: 0 6px; }
+#liveActions .pill { width: 104px; padding: 0 6px; }     /* os dois lados do obturador têm a mesma largura: ele fica no centro */
 #shutter {
   width: 72px; height: 72px; border-radius: 50%; background: #fff; border: 4px solid #18181b; cursor: pointer;
   box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55);

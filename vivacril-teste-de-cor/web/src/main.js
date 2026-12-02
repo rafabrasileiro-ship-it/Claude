@@ -5,6 +5,7 @@ import { App as CapApp } from '@capacitor/app';
 import { StatusBar, Style } from '@capacitor/status-bar';
 import { WallRenderer } from './gl/renderer.js';
 import { CompareMode, viewToFrame } from './core/geometry.js';
+import { nudgeSplit, KEY_STEP, KEY_STEP_BIG } from './core/divider.js';
 import { LightingEstimator } from './core/mask.js';
 import { LiveSegmentation, MASK_SIZE } from './core/live.js';
 import { trackerSize } from './core/motion.js';
@@ -26,11 +27,16 @@ import { showNaturalLightDialog, showCalibrationDialog, showSurfacesDialog, CALI
 import { isNative, platform } from './storage/saver.js';
 
 const MODEL_FILE = 'models/wall_segmenter_ade20k_logits_int8.tflite';
-const MODE_NAMES = { [CompareMode.CURTAIN]: 'Cortina', [CompareMode.PAINTED]: 'Tela cheia', [CompareMode.SIDE_BY_SIDE]: 'Lado a lado' };
+const MODE_NAMES = { [CompareMode.CURTAIN]: 'Dividida', [CompareMode.PAINTED]: 'Só pintada', [CompareMode.SIDE_BY_SIDE]: 'Lado a lado' };
 const MODE_HELP = {
-  [CompareMode.CURTAIN]: 'Cortina: arraste a alça. À esquerda a parede original, à direita pintada.',
-  [CompareMode.PAINTED]: 'Tela cheia: segure o dedo na imagem para ver o original.',
+  [CompareMode.CURTAIN]: 'Dividida: arraste a divisória para os lados. À esquerda a parede original, à direita pintada.',
+  [CompareMode.PAINTED]: 'Só pintada: segure o dedo na imagem para ver o original.',
   [CompareMode.SIDE_BY_SIDE]: 'Lado a lado: original à esquerda, pintada à direita.',
+};
+const FULLSCREEN_HELP = {
+  [CompareMode.CURTAIN]: 'Tela cheia: arraste a divisória para os lados. Toque em Sair para voltar.',
+  [CompareMode.PAINTED]: 'Tela cheia: segure o dedo na imagem para ver o original. Toque em Sair para voltar.',
+  [CompareMode.SIDE_BY_SIDE]: 'Tela cheia. Toque em Sair para voltar.',
 };
 
 // ---------------- estado ----------------
@@ -47,7 +53,10 @@ const nl = new NaturalLightController();
 let calibration = null;
 let calibrating = false;
 let mode = 'start';                       // start | live | review
-let liveMode = CompareMode.CURTAIN;
+let liveMode = CompareMode.CURTAIN;       // o app sempre abre em tela dividida (divisória no meio)
+let liveSplit = 0.5;                      // posição da divisória na câmera: volta a ela depois da revisão
+let fullscreen = false;                   // tela cheia: barras escondidas, só a imagem
+let browserFullscreen = false;            // a tela cheia do navegador (Fullscreen API) foi pedida por nós
 let segFailures = 0;
 let contextLost = false;
 let quality = 1;                          // fator de resolução do canvas (cai se o aparelho for lento)
@@ -110,7 +119,7 @@ async function boot() {
   if (new URLSearchParams(location.search).has('e2e') || import.meta.env.VITE_SELFTEST === '1') {
     window.__vivacril = {
       renderer, live, segmenter, selector, nl, get masks() { return live.pipe; }, get mode() { return mode; }, get calibration() { return calibration; },
-      get surfaces() { return surfaces; }, get excludeMode() { return excludeMode; },
+      get surfaces() { return surfaces; }, get excludeMode() { return excludeMode; }, get fullscreen() { return fullscreen; }, get liveMode() { return liveMode; },
       /** Troca a câmera por uma fonte sintética (canvas) com a mesma interface: testes com "mão tremendo". */
       useSyntheticCamera(source) { camera = source; started = true; },
       startLive() { renderer.frozen = false; mode = 'live'; show($('start'), false); applyMode(); },
@@ -132,6 +141,7 @@ function setupPlatform() {
   } catch (_) { /* plugin ausente */ }
   CapApp.addListener('backButton', () => {
     if (isModalOpen()) closeModal();
+    else if (fullscreen) setFullscreen(false);
     else if (mode === 'review') review.close();
     else CapApp.exitApp();
   });
@@ -175,6 +185,13 @@ function bindUi() {
   input.onchange = () => { const f = input.files && input.files[0]; input.value = ''; if (f) openPhotoFile(f); };
   $('shutter').onclick = takePhoto;
   $('btnMode').onclick = cycleMode;
+  $('btnFull').onclick = () => setFullscreen(true);
+  $('btnFullReview').onclick = () => setFullscreen(true);
+  $('btnExitFull').onclick = () => setFullscreen(false);
+  window.addEventListener('keydown', onKeyDown);
+  document.addEventListener('fullscreenchange', () => {      // o usuário saiu da tela cheia do navegador (Esc, gesto do sistema)
+    if (!document.fullscreenElement && browserFullscreen) { browserFullscreen = false; setFullscreen(false); }
+  });
   $('btnAllWalls').onclick = () => { live.pipe.clearSelection(); pushMask(); show($('btnAllWalls'), false); say('Todas as paredes detectadas.'); };
   $('btnSurf').onclick = () => showSurfacesDialog(surfaces, onSurfaces);
   $('btnExclude').onclick = () => setExcludeMode(!excludeMode);
@@ -212,8 +229,8 @@ async function startCamera() {
   tipOnce('Para ver a cor fiel: aumente o brilho da tela para 75% ou mais e desative Luz Noturna / True Tone.');
 }
 
-function tipOnce(msg) {
-  try { if (sessionStorage.getItem('vtdc-tip')) return; sessionStorage.setItem('vtdc-tip', '1'); } catch (_) { /* ok */ }
+function tipOnce(msg, key = 'vtdc-tip') {
+  try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (_) { /* ok */ }
   say(msg, 7000);
 }
 
@@ -248,6 +265,55 @@ function cycleMode() {
   liveMode = liveMode === CompareMode.CURTAIN ? CompareMode.PAINTED : liveMode === CompareMode.PAINTED ? CompareMode.SIDE_BY_SIDE : CompareMode.CURTAIN;
   applyMode();
   say(MODE_HELP[liveMode]);
+}
+
+/** Teclado (computador): Esc sai da tela cheia; ← → empurram a divisória (Shift = passo grande). */
+function onKeyDown(e) {
+  if (isModalOpen() || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'Escape' && fullscreen) { setFullscreen(false); return; }
+  if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && gestures.curtainVisible && (mode === 'live' || mode === 'review')) {
+    e.preventDefault();
+    const s = nudgeSplit(gestures.splitX, e.key === 'ArrowRight' ? 1 : -1, e.shiftKey ? KEY_STEP_BIG : KEY_STEP);
+    gestures.splitX = s; renderer.splitX = s; renderer.invalidate();
+  }
+}
+
+// ---------------- tela cheia ----------------
+/**
+ * Tela cheia: esconde as barras e deixa só a imagem (mais o obturador e o botão Sair). A divisória continua: dá para empurrá-la
+ * até as bordas (tudo pintado / tudo original). No app (Android/iOS) esconde também a barra de status do sistema; no navegador
+ * pede a tela cheia do próprio navegador. Só vale na câmera ao vivo e na revisão.
+ */
+function setFullscreen(on) {
+  on = !!on && (mode === 'live' || mode === 'review');
+  if (on === fullscreen) return;
+  fullscreen = on;
+  $('app').classList.toggle('fs', on);
+  show($('btnExitFull'), on);
+  if (on && mode === 'review') review.leaveBrush();          // sem as barras não há como mudar o pincel: sai do pincel
+  systemFullscreen(on);
+  renderer.invalidate();
+  if (on) tipOnce(FULLSCREEN_HELP[mode === 'review' ? CompareMode.CURTAIN : liveMode], 'vtdc-tip-fs');
+}
+
+function systemFullscreen(on) {
+  if (isNative()) {
+    try { (on ? StatusBar.hide() : StatusBar.show()).catch(() => {}); } catch (_) { /* plugin ausente */ }
+    return;
+  }
+  const el = document.documentElement;
+  try {
+    if (on) {
+      if (el.requestFullscreen && !document.fullscreenElement) {
+        browserFullscreen = true;
+        const p = el.requestFullscreen({ navigationUI: 'hide' });
+        if (p && p.catch) p.catch(() => { browserFullscreen = false; });      // recusado: segue só com a tela cheia do app
+      }
+    } else {
+      browserFullscreen = false;
+      if (document.fullscreenElement && document.exitFullscreen) { const p = document.exitFullscreen(); if (p && p.catch) p.catch(() => {}); }
+    }
+  } catch (_) { /* sem API de tela cheia (iPhone no Safari): fica só a tela cheia do app */ }
 }
 
 // ---------------- toque / calibração ----------------
@@ -445,6 +511,8 @@ function takePhoto() {
   const cap = renderer.captureDual();                // congela o quadro e gera original + pintada do MESMO quadro
   if (!cap) { say('Aguarde a câmera iniciar e tente de novo.'); return; }
   if (camera) camera.pause();
+  liveSplit = gestures.splitX;                       // a revisão começa no meio; ao voltar, a divisória volta para onde estava
+  setFullscreen(false);                              // a revisão precisa das barras (salvar, enviar, trocar a cor)
   mode = 'review';
   show($('btnClearExcl'), false);
   review.enter(cap.original, cap.painted, { autoSave: true });
@@ -470,10 +538,12 @@ async function openPhotoFile(file) {
     renderer.render(true);
     const cap = renderer.captureDual();
     show($('start'), false);
+    liveSplit = gestures.splitX;
+    setFullscreen(false);
     mode = 'review';
     show($('btnClearExcl'), false);
     review.enter(cap.original, cap.painted, { autoSave: false });
-    say('Foto pronta: troque a cor, use a cortina ou o pincel.', 5000);
+    say('Foto pronta: troque a cor, arraste a divisória ou use o pincel.', 5000);
   } catch (e) {
     say('Não foi possível abrir a foto: ' + ((e && e.message) || e), 8000);
     if (camera && camera.stream && mode === 'live') camera.resume();
@@ -483,6 +553,8 @@ async function openPhotoFile(file) {
 function exitReview() {
   renderer.frozen = false;
   live.pipe.clearEdits();
+  setFullscreen(false);
+  gestures.splitX = liveSplit; renderer.splitX = liveSplit;   // a divisória volta para onde estava na câmera
   if (camera && camera.stream) {
     mode = 'live';
     live.resume();                                   // o rastreador recomeça; a próxima segmentação substitui o estado
@@ -545,9 +617,10 @@ function bindLifecycle() {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { nl.stop(); perf.last = 0; return; }
     if (started) { nl.start(); keepAwake(); }
+    if (fullscreen && isNative()) systemFullscreen(true);   // o sistema pode ter devolvido a barra de status enquanto o app estava em segundo plano
     if (mode === 'live' && camera) {
       live.resume();                                       // a imagem pode ter mudado enquanto o app estava em segundo plano
-      if (!camera.stream) { camera.start().catch(() => { mode = 'start'; show($('start'), true); showStartMessage('A câmera foi interrompida. Toque em Começar.'); $('btnStart').disabled = false; }); }
+      if (!camera.stream) { camera.start().catch(() => { setFullscreen(false); mode = 'start'; show($('start'), true); showStartMessage('A câmera foi interrompida. Toque em Começar.'); $('btnStart').disabled = false; }); }
       else camera.resume();
     }
   });

@@ -58,12 +58,19 @@ export class ReviewScreen {
 
   // ---- pincel ----
   _toggleBrush() {
-    this.brushOn = !this.brushOn;
-    this.gestures.brushActive = this.brushOn;
-    show($('brushRow'), this.brushOn);
-    setOn($('btnBrush'), this.brushOn);
+    this._setBrush(!this.brushOn);
     if (this.brushOn) { this._setRestore(false); say('Pincel: arraste sobre a foto para apagar a tinta (ex.: interruptor) ou restaurá-la.'); }
   }
+
+  _setBrush(on) {
+    this.brushOn = on;
+    this.gestures.brushActive = on;
+    show($('brushRow'), on);
+    setOn($('btnBrush'), on);
+  }
+
+  /** Sai do pincel (a tela cheia esconde os botões do pincel; o arrasto volta a mexer na divisória). */
+  leaveBrush() { if (this.brushOn) this._setBrush(false); }
 
   _setRestore(r) {
     this.restore = r;

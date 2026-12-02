@@ -122,9 +122,9 @@ jobs:
           test -d "$APP"
           rm -rf ipa-out && mkdir -p ipa-out/Payload
           cp -R "$APP" ipa-out/Payload/
-          (cd ipa-out && zip -qry vivacril-teste-de-cor-2.1-sem-assinatura.ipa Payload && rm -rf Payload)
-          unzip -l ipa-out/vivacril-teste-de-cor-2.1-sem-assinatura.ipa | tail -3
-          unzip -p ipa-out/vivacril-teste-de-cor-2.1-sem-assinatura.ipa 'Payload/App.app/Info.plist' > /tmp/Info.plist
+          (cd ipa-out && zip -qry vivacril-teste-de-cor-2.2-sem-assinatura.ipa Payload && rm -rf Payload)
+          unzip -l ipa-out/vivacril-teste-de-cor-2.2-sem-assinatura.ipa | tail -3
+          unzip -p ipa-out/vivacril-teste-de-cor-2.2-sem-assinatura.ipa 'Payload/App.app/Info.plist' > /tmp/Info.plist
           plutil -p /tmp/Info.plist | grep -E "CFBundleIdentifier|CFBundleShortVersionString|CFBundleVersion|MinimumOSVersion|NSCameraUsageDescription"
       - uses: actions/upload-artifact@v4
         with:

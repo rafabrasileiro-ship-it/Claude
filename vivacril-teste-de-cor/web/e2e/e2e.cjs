@@ -58,6 +58,17 @@ const near = (a, b, eps, msg) => { if (Math.abs(a - b) > eps) throw new Error(`$
     await pg.waitForFunction(() => window.__vivacril && window.__vivacril.mode === 'live', null, { timeout: 30000 });
     ok(await pg.$eval('#start', (e) => e.hidden), 'tela inicial ainda visível');
   });
+  await step('abre em tela dividida: divisória no meio, barras à mostra, sem tela cheia', async () => {
+    eq(await V('v.liveMode'), 1, 'modo ao vivo (1 = dividida)');
+    eq(await V('v.renderer.compareMode'), 1);
+    eq(await V('v.renderer.splitX'), 0.5);
+    ok(!(await pg.$eval('#curtain', (e) => e.hidden)), 'divisória escondida');
+    const k = await pg.$eval('#curtain .knob', (e) => { const r = e.getBoundingClientRect(); return (r.left + r.right) / 2; });
+    near(k, 195, 1.5, 'alça no meio da tela');
+    eq(await V('v.fullscreen'), false);
+    ok(await pg.$eval('#topBars', (e) => getComputedStyle(e).display !== 'none') && await pg.$eval('#bottom', (e) => getComputedStyle(e).display !== 'none'), 'barras');
+    ok(await pg.$eval('#btnExitFull', (e) => e.hidden), 'botão Sair não deveria aparecer fora da tela cheia');
+  });
   await step('privacidade: a localização NÃO é pedida só por abrir a câmera', async () => {
     eq(await V('v.nl.locationProvider.status'), 'idle', 'status da localização');
     eq(await V('v.nl.locationProvider.location'), null);
@@ -94,20 +105,21 @@ const near = (a, b, eps, msg) => { if (Math.abs(a - b) > eps) throw new Error(`$
   await pg.screenshot({ path: `${OUT}/1-live-cortina.png` });
 
   console.log('\n[3] Modos de comparação');
-  await step('Cortina -> Tela cheia -> Lado a lado -> Cortina', async () => {
+  await step('Dividida -> Só pintada -> Lado a lado -> Dividida', async () => {
+    eq(await pg.$eval('#btnMode', (b) => b.textContent), 'Dividida', 'o app abre em tela dividida');
     const seq = [];
     for (let i = 0; i < 3; i++) { await pg.click('#btnMode'); seq.push(await pg.$eval('#btnMode', (b) => b.textContent)); }
-    eq(seq.join('|'), 'Tela cheia|Lado a lado|Cortina');
+    eq(seq.join('|'), 'Só pintada|Lado a lado|Dividida');
   });
-  await step('segurar na tela cheia mostra o original (e solta volta)', async () => {
-    await pg.click('#btnMode');                                         // Tela cheia
+  await step('segurar em "Só pintada" mostra o original (e solta volta)', async () => {
+    await pg.click('#btnMode');                                         // Só pintada
     await pg.mouse.move(150, 300); await pg.mouse.down();
     await pg.waitForTimeout(550);
     const during = await V('v.renderer.compareMode');
     await pg.mouse.up();
     await pg.waitForTimeout(100);
     const after = await V('v.renderer.compareMode');
-    await pg.click('#btnMode'); await pg.click('#btnMode');             // volta à Cortina
+    await pg.click('#btnMode'); await pg.click('#btnMode');             // volta à Dividida
     eq(during, 2, 'durante o toque longo'); eq(after, 0, 'depois de soltar');
   });
   await step('arrastar a alça move a cortina', async () => {
@@ -138,6 +150,164 @@ const near = (a, b, eps, msg) => { if (Math.abs(a - b) > eps) throw new Error(`$
     }
     return best;
   })()`);
+
+  console.log('\n[3b] Tela dividida, Tela cheia e divisória');
+  const VW = 390, VH = 844;                                               // viewport do teste
+  const rectOf = (sel) => pg.$eval(sel, (e) => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, hidden: e.hidden }; });
+  const knob = async () => { const r = await rectOf('#curtain .knob'); return { x: (r.l + r.r) / 2, y: (r.t + r.b) / 2, l: r.l, r: r.r }; };
+  const drag = async (fromX, fromY, toX, toY = fromY) => {
+    await pg.mouse.move(fromX, fromY); await pg.mouse.down();
+    await pg.mouse.move((fromX + toX) / 2, (fromY + toY) / 2, { steps: 6 }); await pg.mouse.move(toX, toY, { steps: 6 }); await pg.mouse.up();
+    await pg.waitForTimeout(120);
+  };
+  /** cor média (r,g,b) de um retângulo da tela, lida de uma captura de tela (PNG decodificado na própria página) */
+  const regionMean = async (x, y, w, h) => {
+    const png = (await pg.screenshot()).toString('base64');
+    return pg.evaluate(async ([b64, x, y, w, h]) => {
+      const bmp = await createImageBitmap(await (await fetch('data:image/png;base64,' + b64)).blob());
+      const k = bmp.width / innerWidth;
+      const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+      const g = c.getContext('2d'); g.drawImage(bmp, x * k, y * k, w * k, h * k, 0, 0, c.width, c.height);
+      const d = g.getImageData(0, 0, c.width, c.height).data; let r = 0, gg = 0, b = 0; const n = d.length / 4;
+      for (let i = 0; i < d.length; i += 4) { r += d[i]; gg += d[i + 1]; b += d[i + 2]; }
+      return [r / n, gg / n, b / n];
+    }, [png, x, y, w, h]);
+  };
+  const luma = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+
+  await step('os botões principais cabem na tela do celular (o de modo e o de tela cheia não ficam escondidos)', async () => {
+    for (const id of ['btnSurf', 'btnExclude', 'btnMode', 'btnFull', 'shutter', 'btnPhoto']) {
+      const r = await rectOf('#' + id);
+      ok(!r.hidden && r.l >= 0 && r.r <= VW && r.t >= 0 && r.b <= VH, `${id} fora da tela: ${JSON.stringify(r)}`);
+    }
+  });
+  let topStrip;
+  await step('Tela cheia: as barras somem e a imagem ocupa a tela toda, ainda dividida', async () => {
+    topStrip = await regionMean(0, 0, VW, 5);                                // barra de cima (HUD escuro sobre a imagem)
+    await pg.click('#btnFull'); await pg.waitForTimeout(300);
+    eq(await V('v.fullscreen'), true);
+    eq(await pg.$eval('#topBars', (e) => getComputedStyle(e).display), 'none', 'barra de cima');
+    eq(await pg.$eval('#selector', (e) => getComputedStyle(e).display), 'none', 'seletor de cor');
+    const c = await rectOf('#curtain'); near(c.t, 0, 1, 'divisória começa no topo'); near(c.b, VH, 1, 'divisória vai até embaixo');
+    ok(!(await rectOf('#btnExitFull')).hidden && !(await rectOf('#shutter')).hidden, 'Sair e obturador');
+    eq(await V('v.renderer.compareMode'), 1, 'continua dividida'); eq(await V('v.renderer.splitX'), 0.5);
+    const now = await regionMean(0, 0, VW, 5);
+    ok(luma(now) > luma(topStrip) + 30, `a faixa do topo ainda parece barra: ${luma(topStrip).toFixed(0)} -> ${luma(now).toFixed(0)}`);
+    return { topoAntes: +luma(topStrip).toFixed(0), topoDepois: +luma(now).toFixed(0) };
+  });
+  await pg.screenshot({ path: `${OUT}/1b-tela-cheia.png` });
+  await step('toque no vazio da faixa de baixo passa para a imagem (a faixa transparente não bloqueia)', async () => {
+    const pe = await pg.$eval('#bottom', (e) => getComputedStyle(e).pointerEvents);
+    eq(pe, 'none'); eq(await pg.$eval('#shutter', (e) => getComputedStyle(e).pointerEvents), 'auto');
+  });
+  await step('empurrar a divisória até a borda ESQUERDA = tudo pintado; alça fica inteira na tela', async () => {
+    const k = await knob();
+    await drag(k.x, k.y, 8);
+    eq(await V('v.renderer.splitX'), 0);
+    const k2 = await knob(); near(k2.x, 40, 1.5, 'alça perto da borda'); ok(k2.l >= 0, 'alça cortada');
+    ok(await pg.$eval('#curtain', (e) => e.classList.contains('at-left')), 'seta esquerda deveria apagar');
+  });
+  const pl = await wallPoint('left'), pr = await wallPoint('right');
+  ok(pl && pr, 'pontos de parede');
+  const underKnob = (p) => p.y > 398 - 8 && p.y < 446 + 8 && (p.x < 64 + 8 || p.x > 326 - 8);   // onde a alça para quando a divisória está numa borda
+  ok(!underKnob(pl) && !underKnob(pr), `ponto de parede debaixo da alça: ${JSON.stringify([pl, pr])}`);
+  const sample = async (p) => regionMean(p.x - 3, p.y - 3, 6, 6);
+  let paintedL, paintedR;
+  await step('com a divisória na esquerda os dois lados da tela aparecem pintados', async () => {
+    paintedL = await sample(pl); paintedR = await sample(pr);
+  });
+  await pg.screenshot({ path: `${OUT}/1c-divisoria-esquerda.png` });
+  await step('empurrar até a borda DIREITA = tudo original (cor da parede muda dos dois lados)', async () => {
+    const k = await knob();
+    await drag(k.x, k.y, VW - 6);
+    eq(await V('v.renderer.splitX'), 1);
+    const k2 = await knob(); near(k2.x, VW - 40, 1.5, 'alça perto da borda'); ok(k2.r <= VW, 'alça cortada');
+    ok(await pg.$eval('#curtain', (e) => e.classList.contains('at-right')), 'seta direita deveria apagar');
+    const origL = await sample(pl), origR = await sample(pr);
+    ok(dist(paintedL, origL) > 12, `lado esquerdo não mudou: ${paintedL.map(Math.round)} vs ${origL.map(Math.round)}`);
+    ok(dist(paintedR, origR) > 12, `lado direito não mudou: ${paintedR.map(Math.round)} vs ${origR.map(Math.round)}`);
+    return { pintada: paintedL.map(Math.round), original: origL.map(Math.round) };
+  });
+  await pg.screenshot({ path: `${OUT}/1d-divisoria-direita.png` });
+  await step('da borda a alça volta para o meio com o dedo (ímã: perto de 50% vira 50% exato)', async () => {
+    const k = await knob();
+    await drag(k.x, k.y, VW / 2 + 7);                                        // 7 px fora do centro
+    eq(await V('v.renderer.splitX'), 0.5);
+    const k2 = await knob(); near(k2.x, VW / 2, 1.5, 'alça no meio');
+  });
+  await step('arrastar não "pula": pegar ao lado da linha e mover 80 px anda 80 px', async () => {
+    const s0 = await V('v.renderer.splitX');
+    await drag(s0 * VW + 25, 300, s0 * VW + 25 + 80);
+    const s1 = await V('v.renderer.splitX');
+    near((s1 - s0) * VW, 80, 1.5, 'deslocamento');
+    await drag(s1 * VW + 25, 300, s1 * VW + 25 - 80);
+    near(await V('v.renderer.splitX'), s0, 0.01);
+  });
+  await step('Sair volta às barras sem mexer na divisória', async () => {
+    const s0 = await V('v.renderer.splitX');
+    await pg.click('#btnExitFull'); await pg.waitForTimeout(300);
+    eq(await V('v.fullscreen'), false);
+    ok(await pg.$eval('#topBars', (e) => getComputedStyle(e).display !== 'none'), 'barra de cima');
+    ok((await rectOf('#btnExitFull')).hidden, 'Sair deveria sumir');
+    eq(await V('v.renderer.splitX'), s0);
+    const now = await regionMean(0, 0, VW, 5);
+    ok(Math.abs(luma(now) - luma(topStrip)) < 15, 'a barra de cima não voltou');
+    const c = await rectOf('#curtain');                                      // a divisória volta a ficar só entre as barras
+    near(c.t, await pg.$eval('#topBars', (e) => e.getBoundingClientRect().bottom), 2, 'topo da divisória');
+    near(c.b, await pg.$eval('#bottom', (e) => e.getBoundingClientRect().top), 2, 'base da divisória');
+  });
+  await step('a tecla Esc também sai da tela cheia', async () => {
+    await pg.click('#btnFull'); eq(await V('v.fullscreen'), true);
+    await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
+    eq(await V('v.fullscreen'), false);
+  });
+  await step('setas ← → do teclado empurram a divisória (Shift = passo grande)', async () => {
+    const s0 = await V('v.renderer.splitX');
+    await pg.keyboard.press('ArrowRight'); near(await V('v.renderer.splitX'), s0 + 0.05, 0.001);
+    await pg.keyboard.press('Shift+ArrowLeft'); near(await V('v.renderer.splitX'), s0 - 0.15, 0.001);
+    for (let i = 0; i < 3; i++) await pg.keyboard.press('ArrowRight');
+    near(await V('v.renderer.splitX'), s0, 0.001);
+    const k = await knob(); near(k.x, (await V('v.renderer.splitX')) * VW, 1.5, 'a alça acompanha o teclado');
+  });
+  await step('"Só pintada" em tela cheia: sem divisória; segurar o dedo mostra o original', async () => {
+    await pg.click('#btnMode');                                              // Só pintada
+    await pg.click('#btnFull'); await pg.waitForTimeout(200);
+    ok(await pg.$eval('#curtain', (e) => e.hidden), 'divisória deveria sumir em "Só pintada"');
+    await pg.mouse.move(150, 300); await pg.mouse.down(); await pg.waitForTimeout(550);
+    const during = await V('v.renderer.compareMode'); await pg.mouse.up(); await pg.waitForTimeout(100);
+    eq(during, 2); eq(await V('v.renderer.compareMode'), 0);
+    await pg.click('#btnExitFull'); await pg.click('#btnMode'); await pg.click('#btnMode');
+    eq(await pg.$eval('#btnMode', (b) => b.textContent), 'Dividida');
+  });
+  await step('foto em tela cheia: a revisão volta às barras e, ao voltar, a divisória está onde estava', async () => {
+    const k = await knob();
+    await drag(k.x, k.y, VW * 0.3);                                           // divisória em 30% na câmera
+    near(await V('v.renderer.splitX'), 0.3, 0.01);
+    await pg.click('#btnFull'); await pg.click('#shutter');
+    await pg.waitForFunction(() => window.__vivacril.mode === 'review', null, { timeout: 5000 });
+    eq(await V('v.fullscreen'), false, 'a revisão não herda a tela cheia');
+    ok(!(await rectOf('#reviewBar')).hidden, 'barra da revisão');
+    eq(await V('v.renderer.splitX'), 0.5, 'a revisão abre dividida no meio');
+    const fr = await rectOf('#btnFullReview'); ok(!fr.hidden && fr.r <= VW && fr.l >= 0, 'botão Tela cheia da revisão fora da tela');
+    await pg.click('#btnBrush');                                              // liga o pincel...
+    await pg.click('#btnFullReview'); await pg.waitForTimeout(250);          // ...e a tela cheia o desliga (não há botões do pincel)
+    eq(await V('v.fullscreen'), true);
+    eq(await pg.$eval('#reviewBar', (e) => e.offsetWidth), 0, 'a barra da revisão deveria estar escondida (fica dentro da barra de cima)');
+    ok(await pg.$eval('#brushRow', (e) => e.hidden), 'linha do pincel deveria sumir');
+    const c = await rectOf('#curtain'); near(c.t, 0, 1); near(c.b, VH, 1);
+    const k2 = await knob(); await drag(k2.x, k2.y, VW - 6);
+    eq(await V('v.renderer.splitX'), 1, 'divisória da revisão até a borda');      // arrastar mexe na divisória (o pincel saiu)
+    eq(await V('Array.from(v.masks.edits).some((e) => e !== 0)'), false, 'nada foi pintado com o pincel');
+    await pg.click('#btnExitFull');
+    ok(!(await rectOf('#reviewBar')).hidden, 'barra da revisão não voltou');
+    await pg.click('#btnBack');
+    await pg.waitForFunction(() => window.__vivacril.mode === 'live', null, { timeout: 5000 });
+    near(await V('v.renderer.splitX'), 0.3, 0.01, 'divisória da câmera restaurada');
+    eq(await V('v.fullscreen'), false);
+    const k3 = await knob(); await drag(k3.x, k3.y, VW / 2);                 // deixa a divisória no meio para os próximos testes
+    near(await V('v.renderer.splitX'), 0.5, 0.02);
+  });
 
   console.log('\n[4] Selecionar uma parede');
   await step('toque numa parede seleciona só ela; "Todas as paredes" desfaz', async () => {

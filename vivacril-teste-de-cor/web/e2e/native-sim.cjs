@@ -32,7 +32,7 @@ const bridgeScript = (platform) => `
         { name: 'Media', methods: prom(['savePhoto', 'getAlbums', 'createAlbum']) },
         { name: 'Filesystem', methods: prom(['writeFile']) },
         { name: 'Share', methods: prom(['share', 'canShare']) },
-        { name: 'StatusBar', methods: prom(['setStyle', 'setBackgroundColor']) },
+        { name: 'StatusBar', methods: prom(['setStyle', 'setBackgroundColor', 'hide', 'show']) },
         { name: 'App', methods: [{ name: 'addListener', rtype: 'callback' }, ...prom(['exitApp'])] },
       ],
       nativePromise: (plugin, method, options) => {
@@ -80,6 +80,18 @@ async function run(platform) {
   await pg.waitForFunction(() => window.__vivacril && window.__vivacril.mode === 'live', null, { timeout: 30000 });
   await pg.waitForFunction(() => window.__vivacril.masks.smoothed !== null, null, { timeout: 30000 });
   await pg.click('#chips button:has-text("Cimento Queimado")');
+
+  const waitCalls = async (plugin, method, n) => { for (let i = 0; i < 40 && (await calls(plugin, method)).length < n; i++) await pg.waitForTimeout(50); return (await calls(plugin, method)).length; };
+  await step('Tela cheia: esconde a barra de status do sistema; Sair e o botão Voltar do sistema a restauram', async () => {
+    await pg.click('#btnFull');
+    eq(await V('v.fullscreen'), true); eq(await waitCalls('StatusBar', 'hide', 1), 1, 'StatusBar.hide ao entrar');
+    await pg.evaluate(() => window.__native.callbacks['App.backButton']({}));        // Voltar do sistema: sai da tela cheia, não do app
+    eq(await V('v.fullscreen'), false); eq(await waitCalls('StatusBar', 'show', 1), 1, 'StatusBar.show ao sair');
+    eq((await calls('App', 'exitApp')).length, 0, 'não deveria sair do app');
+    await pg.click('#btnFull'); await pg.click('#btnExitFull');
+    eq(await waitCalls('StatusBar', 'hide', 2), 2); eq(await waitCalls('StatusBar', 'show', 2), 2);
+    eq(await V('v.fullscreen'), false);
+  });
 
   const photoSaves = platform === 'android' ? () => calls('VivacrilGallery', 'save') : () => calls('Media', 'savePhoto');
   let first;
@@ -164,6 +176,9 @@ print(json.dumps({'d': e.get(0x010E), 's': e.get(0x0131)}))"`).toString());
     await pg.evaluate(() => window.__native.callbacks['App.backButton']({}));        // Android: voltar fecha o diálogo
     await pg.waitForSelector('.modal', { state: 'detached', timeout: 3000 });
     await pg.click('#shutter'); await pg.waitForFunction(() => window.__vivacril.mode === 'review');
+    await pg.click('#btnFullReview'); eq(await V('v.fullscreen'), true);
+    await pg.evaluate(() => window.__native.callbacks['App.backButton']({}));        // voltar em tela cheia (revisão) = só sair da tela cheia
+    eq(await V('v.fullscreen'), false); eq(await V('v.mode'), 'review');
     await pg.evaluate(() => window.__native.callbacks['App.backButton']({}));        // voltar na revisão = fechar a revisão
     await pg.waitForFunction(() => window.__vivacril.mode === 'live', null, { timeout: 3000 });
     const exits = await calls('App', 'exitApp');
