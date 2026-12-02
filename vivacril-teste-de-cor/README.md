@@ -18,7 +18,7 @@ parede mesmo com a mão tremendo** (rastreio de movimento + compensação do atr
 | Versão | Pasta | Como obter | Estado |
 |---|---|---|---|
 | **Android (APK)** | `android/` (Capacitor) | `dist/vivacril-teste-de-cor-v2.1.apk` | compilado e inspecionado aqui |
-| **iPhone (IPA)** | `ios/` (Capacitor + Xcode) | `dist/vivacril-teste-de-cor-2.1-sem-assinatura.ipa` (compilado pela CI "Vivacril Teste de Cor (iOS)") | veja "Como foi verificado" |
+| **iPhone (IPA)** | `ios/` (Capacitor + Xcode) | `dist/vivacril-teste-de-cor-2.1-sem-assinatura.ipa` (compilado pela CI "Vivacril Teste de Cor (iOS)") | compilado (Xcode 26.6) e **executado no Simulador do iOS**: autoteste OK (`dist/ios-simulador-autoteste-2.1.jpg`) |
 | **PWA (iPhone/Android, sem loja)** | `web/` | hospedar `dist-web/` em HTTPS e "Adicionar à Tela de Início" | testado no Chromium |
 | Android nativo (Kotlin) | `nativo-android/` | `dist/vivacril-teste-de-cor-v1.2.apk` | versão anterior, **não alterada** (ver abaixo) |
 
@@ -158,19 +158,24 @@ luz natural com GPS/sensores simulados, captura dupla sem deriva, pincel, salvar
 da galeria, perda de contexto WebGL, PWA); 13 verificações de mão trêmula (câmera sintética, GPU, modelo e rastreador
 reais; a leitura em cinza da GPU confere com a redução em CPU); 15 verificações do caminho nativo com a ponte do Capacitor
 simulada; o modelo no navegador dá **probabilidades idênticas às do Python** (1024 células, 0 diferenças); APK
-inspecionado (permissões, assinatura, conteúdo idêntico ao build testado); o app iOS é compilado e executado no
-Simulador do iOS (WebKit/WKWebView reais) pela CI, com o autoteste embutido.
+inspecionado (permissões, assinatura, conteúdo idêntico ao build testado); iOS: o app foi compilado com o Xcode 26.6 e
+**executado no Simulador do iOS (iPhone 17, WebKit/WKWebView reais)** pela CI, com o autoteste embutido confirmando:
+`capacitor://localhost` é contexto seguro, `getUserMedia`/geolocalização/permissão de movimento existem, WASM SIMD,
+**WebGL 2 ("Apple GPU")**, o **Worker funciona** no esquema `capacitor://`, o modelo dá **probabilidades idênticas às do
+Python** (1024 células, 0 diferenças) e a pintura funciona (veja `dist/ios-simulador-autoteste-2.1.jpg`). O IPA em `dist/` é
+byte a byte o mesmo conteúdo web do build testado.
 
 **Não verificado (precisa de aparelho real):** câmera, GPS e sensores reais; **tremor real de mão** (os testes usam uma
 câmera sintética que treme sobre fotos paradas: não há desfoque de movimento, obturador rolante nem autoexposição);
 FPS e consumo de bateria; salvar na galeria e abrir o WhatsApp no Android/iPhone; o prompt de permissão de movimento do
-iOS; o comportamento do WebView em versões antigas do sistema. Os números de precisão vêm de fotos do ADE20K, não de
+iOS; o comportamento do WebView em versões antigas do sistema. O Simulador do iOS não tem câmera nem sensores. Os números de precisão vêm de fotos do ADE20K, não de
 paredes reais pintadas por clientes.
 
 ## Desempenho esperado e limites
 - O modelo roda em **WASM de 1 thread** (WebView/WKWebView não têm threads sem isolamento cross-origin): ~70 ms por
-  segmentação em CPU de servidor com a variante "normal" (a variante `compat`, usada pelo Safari/iOS por não ter
-  relaxed-SIMD, é mais lenta). A imagem e a **máscara são refeitas a cada quadro da câmera**; só a *segmentação* nova chega
+  segmentação em CPU de servidor com a variante "normal"; a variante `compat`, usada pelo Safari/iOS por não ter
+  relaxed-SIMD, é mais lenta: **350 ms (mediana; mínimo 278 ms) no Simulador do iOS** da CI, contra 500–650 ms da v2.0 na
+  mesma CI (VM de Mac na nuvem; num iPhone real tende a ser menor, mas não foi medido). A imagem e a **máscara são refeitas a cada quadro da câmera**; só a *segmentação* nova chega
   umas 8 vezes por segundo, e o rastreio mantém a máscara colada na parede entre elas. Em aparelhos lentos o app reduz
   sozinho o custo (sem refino de borda e depois menos pixels de rastreio e de tela).
 - Requisitos mínimos: Android 10+ com WebView atual (Chrome 91+ para WASM SIMD); iOS 16.4+ (WASM SIMD, Wake Lock).
