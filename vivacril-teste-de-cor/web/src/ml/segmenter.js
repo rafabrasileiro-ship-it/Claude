@@ -68,7 +68,7 @@ export class Segmenter {
     const p = this._pending.get(d.id);
     if (!p) return;
     this._pending.delete(d.id);
-    if (d.type === 'result') { this.lastMs = d.ms; p.resolve(d.wall); }
+    if (d.type === 'result') { this.lastMs = d.ms; p.resolve(d.probs); }
     else p.reject(new Error(d.message));
   }
 
@@ -76,7 +76,10 @@ export class Segmenter {
     if (this._worker) { this._worker.terminate(); this._worker = null; }
   }
 
-  /** @param rgba Uint8ClampedArray 512*512*4 — a posse do buffer passa para o Worker. */
+  /**
+   * @param rgba Uint8ClampedArray 512*512*4 — a posse do buffer passa para o Worker.
+   * @returns {Promise<Float32Array>} probabilidades por classe (32*32*32)
+   */
   async segment(rgba) {
     if (!this.ready) await this.whenReady();
     if (this.mode === 'worker') {
@@ -87,8 +90,8 @@ export class Segmenter {
       });
     }
     const t0 = performance.now();
-    const wall = await this._engine.run(rgba);
+    const probs = Float32Array.from(await this._engine.run(rgba));
     this.lastMs = performance.now() - t0;
-    return wall;
+    return probs;
   }
 }

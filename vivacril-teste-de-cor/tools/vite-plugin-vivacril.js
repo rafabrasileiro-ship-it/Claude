@@ -76,7 +76,8 @@ export default function vivacril() {
       apply: 'build',
       configResolved(cfg) { outDir = path.resolve(cfg.root, cfg.build.outDir); },
       closeBundle() {
-        fs.cpSync(SHARED, outDir, { recursive: true });
+        // o modelo "completo" (grafo com argmax) é só do app nativo Kotlin: o app web usa o modelo de logits (menor e mais rápido)
+        fs.cpSync(SHARED, outDir, { recursive: true, filter: (src) => path.basename(src) !== 'wall_segmenter_ade20k_int8.tflite' });
         fs.mkdirSync(path.join(outDir, 'litert'), { recursive: true });
         for (const f of WASM_FILES) fs.copyFileSync(path.join(WASM_DIR, f), path.join(outDir, 'litert', f));
         if (selftest) fs.cpSync(SELFTEST, path.join(outDir, 'selftest'), { recursive: true });

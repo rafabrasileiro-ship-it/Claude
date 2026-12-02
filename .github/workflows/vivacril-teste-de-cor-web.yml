@@ -38,7 +38,7 @@ jobs:
           test -f dist-web/index.html
           test -f dist-web/sw.js
           test -f dist-web/manifest.webmanifest
-          test -f dist-web/models/wall_segmenter_ade20k_int8.tflite
+          test -f dist-web/models/wall_segmenter_ade20k_logits_int8.tflite
           test -f dist-web/litert/litert_wasm_internal.wasm
           test -f dist-web/litert/litert_wasm_compat_internal.wasm
           du -sh dist-web

@@ -3,3 +3,13 @@ DeepLabV3+ MobileNetEdgeTPUv2-XS, ADE20K (32 classes), int8, "fused argmax".
 Modelo original: TensorFlow EdgeTPU vision (Google), licença Apache 2.0 (MODEL_LICENSE_Apache-2.0.txt).
 Cópia quantizada/compilada distribuída por NXP em https://huggingface.co/nxp/deeplabv3-ade20k-imx (scripts sob licença MIT).
 Entrada: 1x512x512x3 int8 (RGB - 128). Saída: 1x512x512 float32 com o índice da classe. Classe 1 = parede (wall), classe 4 = piso.
+
+wall_segmenter_ade20k_logits_int8.tflite
+Mesmo modelo e mesmos pesos do arquivo acima (DeepLabV3+ MobileNetEdgeTPUv2-XS, ADE20K 32 classes, int8, Apache 2.0), com o grafo
+cortado no tensor de logits da cabeça de segmentação: foram removidos só os operadores posteriores (redimensionamento 256x256,
+emulação do argmax, 512x512 por vizinho mais próximo e dequantização), que não alteram a decisão. Os logits ficam bit a bit
+idênticos aos do tensor interno do modelo original. Medido: no navegador (LiteRT.js/WASM, Chromium sem GPU) a mediana cai de ~105 ms
+para ~70 ms por inferência (~1,5x); no TFLite/XNNPACK nativo de 1 thread, de 51,6 ms para 26,5 ms (~2x).
+Entrada: 1x512x512x3 int8 (RGB - 128). Saída: 1x32x32x32 int8 (grade 32x32, 32 classes), quantização escala 0,22034465 e
+ponto zero 62: logit = (q - 62) * 0,22034465. softmax por célula dá a probabilidade de cada classe.
+Usado só pelo app web/Capacitor (Android e iOS); o app nativo Kotlin continua com o arquivo acima.

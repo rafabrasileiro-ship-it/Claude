@@ -1,6 +1,7 @@
-// Diálogos: luz natural e calibração.
+// Diálogos: luz natural, calibração e superfícies a pintar.
 import { h } from './dom.js';
 import { showModal } from './modal.js';
+import { SURFACE_LABEL } from '../core/surfaces.js';
 
 const currentMinute = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
 
@@ -42,6 +43,30 @@ export function showCalibrationDialog({ calibrated, onStart, onClear }) {
       ...(calibrated ? [{ label: 'Remover calibração', onClick: onClear }] : []),
       { label: calibrated ? 'Calibrar de novo' : 'Calibrar com folha branca', primary: true, onClick: onStart },
     ],
+  });
+}
+
+/** "O que pintar": parede, teto e/ou piso (pelo menos um). Aplica na hora. */
+export function showSurfacesDialog(current, onChange) {
+  const s = { ...current };
+  const msg = h('div', { style: 'font-size:13px;color:#b42318;min-height:18px' });
+  const row = (key) => {
+    const cb = h('input', { type: 'checkbox' });
+    cb.checked = !!s[key];
+    cb.onchange = () => {
+      s[key] = cb.checked;
+      if (!s.wall && !s.floor && !s.ceiling) { s[key] = true; cb.checked = true; msg.textContent = 'Deixe pelo menos uma superfície marcada.'; return; }
+      msg.textContent = '';
+      onChange({ ...s });
+    };
+    return h('label', { class: 'toggle' }, cb, SURFACE_LABEL[key]);
+  };
+  showModal({
+    title: 'O que pintar',
+    body: 'Só as superfícies marcadas recebem a cor. Móveis, espelhos, quadros, portas, janelas, cortinas e pessoas ficam sempre sem tinta. '
+      + 'Se algum objeto ainda ficar pintado, use "Excluir objeto".',
+    content: h('div', {}, row('wall'), row('ceiling'), row('floor'), msg),
+    actions: [{ label: 'Fechar', primary: true }],
   });
 }
 

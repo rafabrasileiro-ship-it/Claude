@@ -64,9 +64,9 @@ const near = (a, b, eps, msg) => { if (Math.abs(a - b) > eps) throw new Error(`$
   });
   await step('máscara da parede chega (modelo em tempo real)', async () => {
     await pg.waitForFunction(() => window.__vivacril.masks.smoothed !== null, null, { timeout: 30000 });
-    const n = await V('Array.from(v.masks.smoothed).filter((x) => x > 0.5).length');
-    ok(n > 30000 && n < 90000, 'área de parede inesperada: ' + n);
-    return { wallPx: n };
+    const f = await V('Array.from(v.masks.smoothed).filter((x) => x > 0.5).length / v.masks.smoothed.length');
+    ok(f > 0.10 && f < 0.35, 'área de parede inesperada: ' + f);
+    return { wallFraction: +f.toFixed(3), maskSize: await V('v.masks.size') };
   });
   await step('selecionar linha/cor altera o parâmetro da GPU', async () => {
     await pg.click('#chips button:has-text("Arenatto Perolizado")');
@@ -78,10 +78,10 @@ const near = (a, b, eps, msg) => { if (Math.abs(a - b) > eps) throw new Error(`$
   await step('pintura visível: parede muda e o resto não', async () => {
     await pg.waitForTimeout(600);
     const r = await V(`(() => {
-      const p = v.renderer.capturePainted(), o = v.renderer._renderToImageData(2), m = v.masks.smoothed;
+      const p = v.renderer.capturePainted(), o = v.renderer._renderToImageData(2), m = v.masks.smoothed, S = v.masks.size;
       let a = 0, an = 0, b = 0, bn = 0;
       for (let y = 0; y < o.height; y += 3) for (let x = 0; x < o.width; x += 3) {
-        const mv = m[Math.floor(y / o.height * 512) * 512 + Math.floor(x / o.width * 512)], i = (y * o.width + x) * 4;
+        const mv = m[Math.floor(y / o.height * S) * S + Math.floor(x / o.width * S)], i = (y * o.width + x) * 4;
         const d = (Math.abs(p.data[i] - o.data[i]) + Math.abs(p.data[i + 1] - o.data[i + 1]) + Math.abs(p.data[i + 2] - o.data[i + 2])) / 3;
         if (mv > 0.95) { a += d; an++; } else if (mv < 0.02) { b += d; bn++; }
       }
@@ -122,19 +122,19 @@ const near = (a, b, eps, msg) => { if (Math.abs(a - b) > eps) throw new Error(`$
 
   // ponto da tela (px CSS) sobre a parede, longe da alça da cortina
   const wallPoint = async (side) => V(`(() => {
-    const m = v.masks.smoothed, crop = v.renderer.viewCrop(), r = document.getElementById('gestures').getBoundingClientRect();
+    const m = v.masks.smoothed, S = v.masks.size, st = Math.max(1, Math.round(S / 64)), crop = v.renderer.viewCrop(), r = document.getElementById('gestures').getBoundingClientRect();
     const th = parseFloat(getComputedStyle(document.getElementById('app')).getPropertyValue('--top-h')), bh = parseFloat(getComputedStyle(document.getElementById('app')).getPropertyValue('--bottom-h'));
     let best = null;
-    for (let y = 0; y < 512; y += 8) for (let x = 0; x < 512; x += 8) {
-      if (m[y * 512 + x] < 0.99) continue;
-      const nx = (x / 512 - crop[2]) / crop[0], ny = (y / 512 - crop[3]) / crop[1];
+    for (let y = 0; y < S; y += st) for (let x = 0; x < S; x += st) {
+      if (m[y * S + x] < 0.99) continue;
+      const nx = (x / S - crop[2]) / crop[0], ny = (y / S - crop[3]) / crop[1];
       if (nx < 0.08 || nx > 0.92 || ny < 0.05 || ny > 0.95) continue;
       const px = r.left + nx * r.width, py = r.top + ny * r.height;
       if (py < th + 10 || py > r.height - bh - 10) continue;
       if (Math.abs(nx - 0.5) < 0.12) continue;
       if (${JSON.stringify(side)} === 'left' && nx > 0.5) continue;
       if (${JSON.stringify(side)} === 'right' && nx < 0.5) continue;
-      best = { x: px, y: py, nx, ny, fx: x / 512, fy: y / 512 };
+      best = { x: px, y: py, nx, ny, fx: x / S, fy: y / S };
     }
     return best;
   })()`);
@@ -151,13 +151,13 @@ const near = (a, b, eps, msg) => { if (Math.abs(a - b) > eps) throw new Error(`$
   });
   await step('toque longe de qualquer parede avisa "Nenhuma parede detectada"', async () => {
     const p = await V(`(() => {
-      const m = v.masks.smoothed, crop = v.renderer.viewCrop(), r = document.getElementById('gestures').getBoundingClientRect();
+      const m = v.masks.smoothed, S = v.masks.size, st = Math.max(1, Math.round(S / 64)), R = Math.round(S * 0.094), crop = v.renderer.viewCrop(), r = document.getElementById('gestures').getBoundingClientRect();
       const bh = parseFloat(getComputedStyle(document.getElementById('app')).getPropertyValue('--bottom-h')), th = parseFloat(getComputedStyle(document.getElementById('app')).getPropertyValue('--top-h'));
-      for (let y = 8; y < 504; y += 8) for (let x = 8; x < 504; x += 8) {
+      for (let y = st; y < S - st; y += st) for (let x = st; x < S - st; x += st) {
         let any = false;
-        for (let dy = -48; dy <= 48 && !any; dy += 8) for (let dx = -48; dx <= 48; dx += 8) { const X = x + dx, Y = y + dy; if (X >= 0 && X < 512 && Y >= 0 && Y < 512 && m[Y * 512 + X] > 0.15) { any = true; break; } }
+        for (let dy = -R; dy <= R && !any; dy += st) for (let dx = -R; dx <= R; dx += st) { const X = x + dx, Y = y + dy; if (X >= 0 && X < S && Y >= 0 && Y < S && m[Y * S + X] > 0.15) { any = true; break; } }
         if (any) continue;
-        const nx = (x / 512 - crop[2]) / crop[0], ny = (y / 512 - crop[3]) / crop[1];
+        const nx = (x / S - crop[2]) / crop[0], ny = (y / S - crop[3]) / crop[1];
         if (nx < 0.05 || nx > 0.95 || Math.abs(nx - 0.5) < 0.12) continue;
         const py = r.top + ny * r.height; if (py < th + 10 || py > r.height - bh - 10) continue;
         return { x: r.left + nx * r.width, y: py };
@@ -166,7 +166,94 @@ const near = (a, b, eps, msg) => { if (Math.abs(a - b) > eps) throw new Error(`$
     })()`);
     ok(p, 'não achei ponto sem parede por perto');
     await pg.mouse.click(p.x, p.y);
-    await pg.waitForFunction(() => /Nenhuma parede/.test(document.getElementById('banner').textContent), null, { timeout: 3000 });
+    await pg.waitForFunction(() => /Nenhuma (parede|superfície)/.test(document.getElementById('banner').textContent), null, { timeout: 3000 });
+  });
+
+  console.log('\n[4b] Superfícies (parede/teto/piso) e exclusão de objetos');
+  const maskFraction = () => V('(() => { const m = v.live.render(), S = v.live.size; let n = 0; for (let i = 0; i < S * S; i++) if (m[i] > 127) n++; return n / (S * S); })()');
+  const maskAt = (fx, fy) => V(`(() => { const m = v.live.render(), S = v.live.size; return m[Math.min(S - 1, Math.floor(${fy} * S)) * S + Math.min(S - 1, Math.floor(${fx} * S))]; })()`);
+  const surfBox = (name) => pg.locator('.modal label', { hasText: name }).locator('input');
+  const btnText = (id) => pg.$eval(id, (b) => b.textContent);
+  let wp = null;                                         // ponto de parede (tela e quadro) usado nos passos seguintes
+  await step('"Pintar: Parede" abre o diálogo; marcar Piso soma o chão à pintura', async () => {
+    wp = await wallPoint('right');
+    ok(wp, 'nenhum ponto de parede encontrado');
+    eq(await btnText('#btnSurf'), 'Pintar: Parede');
+    const before = await maskFraction();
+    await pg.click('#btnSurf');
+    await surfBox('Piso').check();
+    await pg.waitForFunction(() => window.__vivacril.surfaces.floor === true);
+    eq(await btnText('#btnSurf'), 'Pintar: Parede + Piso');
+    await pg.waitForTimeout(200);                        // refeito na hora com as últimas probabilidades, sem esperar o modelo
+    const after = await maskFraction();
+    ok(after > before + 0.05, `área ${before.toFixed(3)} -> ${after.toFixed(3)}`);
+    ok(await maskAt(wp.fx, wp.fy) > 200, 'a parede deveria continuar pintada');
+    return { antes: +before.toFixed(3), depois: +after.toFixed(3) };
+  });
+  await step('Teto entra; só Piso: a parede deixa de ser pintada; nunca dá para desmarcar tudo', async () => {
+    await surfBox('Teto').check();
+    eq(await btnText('#btnSurf'), 'Pintar: Parede + Teto + Piso');
+    await surfBox('Parede').uncheck();
+    await surfBox('Teto').uncheck();
+    eq(await V('JSON.stringify(v.surfaces)'), JSON.stringify({ wall: false, floor: true, ceiling: false }));
+    await pg.waitForTimeout(200);
+    ok(await maskAt(wp.fx, wp.fy) < 20, 'só o piso marcado: a parede não deveria ser pintada');
+    await surfBox('Piso').click();                        // tentativa de desmarcar a última superfície: o app recusa
+    ok(await V('v.surfaces.floor'), 'o Piso deveria continuar marcado');
+    ok(/pelo menos uma/.test(await pg.$eval('.modal', (m) => m.textContent)), 'sem o aviso');
+  });
+  await step('voltar a só Parede restaura a pintura', async () => {
+    await surfBox('Parede').check();
+    await surfBox('Piso').uncheck();
+    eq(await V('JSON.stringify(v.surfaces)'), JSON.stringify({ wall: true, floor: false, ceiling: false }));
+    eq(await btnText('#btnSurf'), 'Pintar: Parede');
+    await pg.click('.modal .pill.primary');
+    await pg.waitForTimeout(200);
+    ok(await maskAt(wp.fx, wp.fy) > 200, 'a parede deveria voltar a ser pintada');
+  });
+  await step('"Excluir objeto": o toque exclui o que foi tocado e aparece "Limpar exclusões"', async () => {
+    await pg.click('#btnExclude');
+    eq(await btnText('#btnExclude'), 'Excluir objeto ✓');
+    ok(await V('v.excludeMode'), 'modo exclusão desligado');
+    ok(await maskAt(wp.fx, wp.fy) > 200, 'o ponto deveria estar pintado antes');
+    await pg.mouse.click(wp.x, wp.y);
+    await pg.waitForFunction(() => window.__vivacril.masks.hasExclusions, null, { timeout: 5000 });
+    ok(!(await pg.$eval('#btnClearExcl', (b) => b.hidden)), '"Limpar exclusões" deveria aparecer');
+    eq(await maskAt(wp.fx, wp.fy), 0, 'o ponto excluído continua pintado');
+    ok(/exclu/i.test(await pg.$eval('#banner', (b) => b.textContent)), 'sem aviso de exclusão');
+    eq(await V('v.masks.selectionActive || v.masks.hasSelection'), false, 'exclusão não pode selecionar parede');
+  });
+  await step('a exclusão acompanha a cena e "Limpar exclusões" devolve a tinta', async () => {
+    await pg.waitForTimeout(400);                         // várias integrações do modelo depois: a exclusão continua valendo
+    eq(await maskAt(wp.fx, wp.fy), 0, 'a exclusão sumiu depois de novas segmentações');
+    await pg.click('#btnClearExcl');
+    eq(await V('v.masks.hasExclusions'), false);
+    ok(await pg.$eval('#btnClearExcl', (b) => b.hidden), 'botão deveria sumir');
+    await pg.waitForTimeout(150);
+    ok(await maskAt(wp.fx, wp.fy) > 200, 'a tinta deveria voltar');
+  });
+  await step('arrastar o dedo exclui o que foi coberto (pincel de exclusão)', async () => {
+    const dir = wp.x > 195 ? -1 : 1;                      // para dentro da tela
+    await pg.mouse.move(wp.x, wp.y); await pg.mouse.down();
+    await pg.mouse.move(wp.x + dir * 110, wp.y + 8, { steps: 14 });
+    await pg.mouse.up();
+    await pg.waitForFunction(() => window.__vivacril.masks.hasExclusions, null, { timeout: 5000 });
+    const n = await V('Array.from(v.masks.excl).filter(Boolean).length');
+    const disc = Math.round(Math.PI * (0.035 * 128) ** 2);          // um toque simples do pincel
+    ok(n > 2 * disc, `o traço deveria cobrir bem mais que um disco (${n} px da máscara; um disco = ${disc})`);
+    eq(await maskAt(wp.fx, wp.fy), 0, 'o início do traço continua pintado');
+    await pg.click('#btnClearExcl');
+    return { pxExcluidos: n, umDisco: disc };
+  });
+  await step('sair do modo exclusão: o toque volta a selecionar uma parede', async () => {
+    await pg.click('#btnExclude');
+    eq(await btnText('#btnExclude'), 'Excluir objeto');
+    eq(await V('v.excludeMode'), false);
+    await pg.mouse.click(wp.x, wp.y);
+    await pg.waitForFunction(() => window.__vivacril.masks.hasSelection, null, { timeout: 5000 });
+    eq(await V('v.masks.hasExclusions'), false, 'tocar fora do modo exclusão não pode excluir');
+    await pg.click('#btnAllWalls');
+    eq(await V('v.masks.hasSelection'), false);
   });
 
   console.log('\n[5] Calibração e luz natural');
@@ -234,11 +321,11 @@ const near = (a, b, eps, msg) => { if (Math.abs(a - b) > eps) throw new Error(`$
   await step('zero drift: original e pintada são do mesmo quadro (borda de fora da parede idêntica)', async () => {
     const r = await V(`(() => {
       v.renderer.refine = false;                       // o refino bilateral estende a tinta alguns pixels na borda (por design)
-      const c = v.renderer.captureDual(); const o = c.original, p = c.painted, m = v.masks.smoothed;
-      const far = (mx, my) => { for (let dy = -8; dy <= 8; dy += 4) for (let dx = -8; dx <= 8; dx += 4) { const X = Math.min(511, Math.max(0, mx + dx)), Y = Math.min(511, Math.max(0, my + dy)); if (m[Y * 512 + X] > 0.02) return false; } return true; };
+      const c = v.renderer.captureDual(); const o = c.original, p = c.painted, m = v.masks.smoothed, S = v.masks.size;
+      const far = (mx, my) => { for (let dy = -2; dy <= 2; dy += 1) for (let dx = -2; dx <= 2; dx += 1) { const X = Math.min(S - 1, Math.max(0, mx + dx)), Y = Math.min(S - 1, Math.max(0, my + dy)); if (m[Y * S + X] > 0.02) return false; } return true; };
       let maxD = 0, n = 0;
       for (let y = 0; y < o.height; y += 2) for (let x = 0; x < o.width; x += 2) {
-        if (!far(Math.floor(x / o.width * 512), Math.floor(y / o.height * 512))) continue;
+        if (!far(Math.floor(x / o.width * S), Math.floor(y / o.height * S))) continue;
         const i = (y * o.width + x) * 4;
         maxD = Math.max(maxD, Math.abs(p.data[i] - o.data[i]), Math.abs(p.data[i + 1] - o.data[i + 1]), Math.abs(p.data[i + 2] - o.data[i + 2])); n++;
       }
@@ -260,11 +347,11 @@ const near = (a, b, eps, msg) => { if (Math.abs(a - b) > eps) throw new Error(`$
     await pg.click('#btnBrushSize');                                     // Pincel M -> Pincel G
     await pg.mouse.move(p.x, p.y); await pg.mouse.down(); await pg.mouse.move(p.x + 10, p.y + 6, { steps: 4 }); await pg.mouse.up();
     const erased = await V('Array.from(v.masks.edits).filter((e) => e === -1).length');
-    ok(erased > 1500, 'poucos pixels apagados: ' + erased);
+    ok(erased > 80, 'poucos pixels apagados: ' + erased);
     await pg.click('#btnRestore');
     await pg.mouse.move(p.x, p.y); await pg.mouse.down(); await pg.mouse.move(p.x + 10, p.y + 6, { steps: 4 }); await pg.mouse.up();
     const restored = await V('Array.from(v.masks.edits).filter((e) => e === 1).length');
-    ok(restored > 1500, 'poucos pixels restaurados: ' + restored);
+    ok(restored > 80, 'poucos pixels restaurados: ' + restored);
     await pg.click('#btnBrush');
     return { apagados: erased, restaurados: restored };
   });
@@ -333,9 +420,9 @@ PY`).toString();
   await step('"Abrir foto": a foto vira revisão, com parede pintada', async () => {
     await pg.setInputFiles('#photoInput', `${ROOT}/shared/selftest/room.jpg`);
     await pg.waitForFunction(() => window.__vivacril.mode === 'review', null, { timeout: 30000 });
-    const n = await V('Array.from(v.masks.smoothed).filter((x) => x > 0.5).length');
-    ok(n > 30000 && n < 90000, 'área de parede: ' + n);
-    return { wallPx: n };
+    const f = await V('Array.from(v.masks.smoothed).filter((x) => x > 0.5).length / v.masks.smoothed.length');
+    ok(f > 0.10 && f < 0.35, 'área de parede: ' + f);
+    return { wallFraction: +f.toFixed(3) };
   });
   await pg.screenshot({ path: `${OUT}/4-foto-galeria.png` });
   await step('voltar da foto retorna à câmera', async () => {

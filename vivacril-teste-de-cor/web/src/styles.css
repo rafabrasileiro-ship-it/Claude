@@ -39,7 +39,8 @@ html, body {
 }
 
 /* ---------- barras ---------- */
-#top { position: absolute; left: 0; right: 0; top: 0; }
+#top { position: absolute; left: 0; right: 0; top: 0; pointer-events: none; }   /* só as barras recebem toque; o aviso e o vazio deixam passar */
+#top .bar, #top .info { pointer-events: auto; }
 #top::before { content: ""; display: block; height: var(--sat); background: var(--hud); }
 .bar { display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: var(--hud); overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
 .bar::-webkit-scrollbar { display: none; }
@@ -47,7 +48,7 @@ html, body {
 .info { padding: 6px 12px; font-size: 12px; background: var(--hud); white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
 #banner {
   margin: 8px 12px 0; padding: 10px 14px; border-radius: 12px; font-size: 14px; line-height: 1.35;
-  background: var(--hud); white-space: pre-line;
+  background: var(--hud); white-space: pre-line; pointer-events: none;   /* só informa: toques passam para a imagem */
 }
 
 .pill {

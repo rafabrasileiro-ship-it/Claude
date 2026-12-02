@@ -5,6 +5,29 @@ import FRAG from '../../../shared/res/raw/wall_paint_frag.glsl?raw';
 import { cropFor, CompareMode } from '../core/geometry.js';
 import { autoExposure } from '../core/color.js';
 
+// Passada pequena que reduz o quadro da câmera para tons de cinza (entrada do rastreador de movimento): 4x4 amostras bilineares
+// por pixel de saída, luma BT.601 do sRGB. Fica no canal R; a leitura (readPixels) já sai de cima para baixo.
+const GRAY_VERT = `#version 300 es
+layout(location = 0) in vec2 aPos;
+out vec2 vUv;
+void main() { vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }`;
+const GRAY_FRAG = `#version 300 es
+precision mediump float;
+uniform sampler2D uTex;
+uniform vec2 uStep;
+in vec2 vUv;
+out vec4 o;
+void main() {
+  float s = 0.0;
+  for (int j = 0; j < 4; j++) {
+    for (int i = 0; i < 4; i++) {
+      vec3 c = texture(uTex, vUv + (vec2(float(i), float(j)) - 1.5) * uStep).rgb;
+      s += dot(c, vec3(0.299, 0.587, 0.114));
+    }
+  }
+  o = vec4(s * 0.0625, 0.0, 0.0, 1.0);
+}`;
+
 const UNIFORMS = [
   'uCameraTex', 'uWallMaskTex', 'uFinishPatternTex', 'uRotation', 'uCropScale', 'uCropOffset', 'uFrameAspect',
   'uMaskTexel', 'uRefine', 'uTargetColorSRGB', 'uTargetLRV', 'uWallMeanLuma', 'uAmbientLightTint',
@@ -38,6 +61,7 @@ export class WallRenderer {
     this._pendingPattern = undefined;     // undefined = nada pendente; null = sem textura
     this._lastMask = null;
     this._lastPattern = null;
+    this._gray = null;                    // recursos da leitura em tons de cinza (criados no primeiro uso)
     this._init();
   }
 
@@ -63,6 +87,7 @@ export class WallRenderer {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, 1, 1, 0, gl.RED, gl.UNSIGNED_BYTE, new Uint8Array([0]));
     this._setPatternNow(null);
     this._camW = 0; this._camH = 0;
+    this._gray = null;
   }
 
   _program(vs, fs) {
@@ -171,6 +196,54 @@ export class WallRenderer {
       this._pendingPattern = undefined;
       this._setPatternNow(p);
     }
+  }
+
+  // ---------------- leitura para o rastreador ----------------
+
+  /**
+   * Reduz o quadro atual da câmera (textura já enviada) para w x h tons de cinza, de cima para baixo.
+   * @param out Uint8Array opcional (w*h) reaproveitado entre chamadas
+   * @returns {Uint8Array|null} null se ainda não há quadro
+   */
+  readGray(w, h, out) {
+    if (!this.hasFrame) return null;
+    const gl = this.gl;
+    let g = this._gray;
+    if (!g || g.w !== w || g.h !== h) {
+      if (g) { gl.deleteFramebuffer(g.fbo); gl.deleteTexture(g.tex); }
+      const tex = gl.createTexture();
+      gl.activeTexture(gl.TEXTURE3);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+      const fbo = gl.createFramebuffer();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+      if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) {
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.deleteFramebuffer(fbo); gl.deleteTexture(tex);
+        throw new Error('Framebuffer do rastreador incompleto.');
+      }
+      if (!this._grayProg) {
+        this._grayProg = this._program(GRAY_VERT, GRAY_FRAG);
+        this._grayLoc = { tex: gl.getUniformLocation(this._grayProg, 'uTex'), step: gl.getUniformLocation(this._grayProg, 'uStep') };
+      }
+      g = this._gray = { w, h, tex, fbo, buf: new Uint8Array(w * h * 4) };
+    }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, g.fbo);
+    gl.viewport(0, 0, w, h);
+    gl.useProgram(this._grayProg);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.camTex);
+    gl.uniform1i(this._grayLoc.tex, 0);
+    gl.uniform2f(this._grayLoc.step, 1 / (4 * w), 1 / (4 * h));
+    gl.bindVertexArray(this.vao);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, g.buf);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    const buf = g.buf, n = w * h, dst = out && out.length === n ? out : new Uint8Array(n);
+    for (let i = 0, j = 0; i < n; i++, j += 4) dst[i] = buf[j];
+    return dst;
   }
 
   // ---------------- desenho ----------------
@@ -290,6 +363,7 @@ export class WallRenderer {
 
   /** Recria recursos da GPU após webglcontextrestored (reenvia máscara, textura e o quadro congelado). */
   restore(frozenFrame) {
+    this._grayProg = null;
     this._init();
     this._pendingMask = this._lastMask;
     this._pendingPattern = this._lastPattern === undefined ? null : this._lastPattern;

@@ -1,23 +1,45 @@
 # Vivacril Teste de Cor — resumo para sessões do Claude
 
-App de teste de cor de tintas (câmera ao vivo pintando só a parede). **Núcleo web único** (`web/`) empacotado com
-Capacitor 6 para Android (`android/`) e iOS (`ios/`) e como PWA; app Android nativo Kotlin mantido em `nativo-android/`.
-Contato: WhatsApp (16) 99301-8137, vendas@amx.ind.br. Um APK só roda em Android: o iPhone usa IPA (Mac/Xcode + Apple).
+App de teste de cor de tintas (câmera ao vivo pintando só a parede/piso/teto). **Núcleo web único** (`web/`) empacotado com
+Capacitor 6 para Android (`android/`) e iOS (`ios/`) e como PWA; app Android nativo Kotlin mantido (v1.2, **não alterar**) em
+`nativo-android/`. Contato: WhatsApp (16) 99301-8137, vendas@amx.ind.br. Um APK só roda em Android: o iPhone usa IPA (Mac/Xcode + Apple).
 
 ## Arquitetura (web/)
-- `src/main.js` orquestra; `gl/renderer.js` (WebGL2, **mesmo GLSL** de `shared/res/raw`), `ml/` (LiteRT.js em **Worker clássico**:
-  o loader usa `importScripts`; `self.Module.locateFile` é obrigatório; cai para a thread principal se o Worker falhar),
-  `core/` (cor, calibração, geometria, `MaskPipeline` — puros e testados), `astro/` (sol NOAA, declinação WMM2025, luz natural),
-  `sensors/` (DeviceOrientation/Motion, Geolocation), `storage/` (EXIF, salvar/enviar por plataforma), `ui/` (HUD neutro, revisão).
-- Quadros do navegador chegam "em pé": `uRotation` do shader fica 0. A máscara é do modelo ADE20K 32 classes, **classe 1 = parede**.
+- `src/main.js` orquestra; `gl/renderer.js` (WebGL2, **mesmo GLSL** de `shared/res/raw`; `readGray` entrega o quadro em cinza ao
+  rastreador), `ml/` (LiteRT.js em **Worker clássico**: o loader usa `importScripts`; `self.Module.locateFile` é obrigatório; cai
+  para a thread principal se o Worker falhar; o aquecimento do modelo roda no `init`), `astro/` (sol NOAA, declinação WMM2025,
+  luz natural), `sensors/` (DeviceOrientation/Motion, Geolocation), `storage/` (EXIF, salvar/enviar por plataforma), `ui/` (HUD neutro, revisão).
+- `core/` (puro, testado em Node): cor, calibração, geometria e o pipeline da máscara ao vivo:
+  - `surfaces.js` — `Observer`: probabilidades 32x32x32 → observação 0..1 (soma das superfícies marcadas, interpolada
+    bilinearmente, × "não é objeto"); `OBS_DEFAULTS` (lo .50/hi .80, h0 .15/h1 .40) foi calibrado em 561 fotos internas do ADE20K;
+    mudar esses números muda precisão/cobertura (ver README). Classes: 1 parede, 4 piso, 6 teto; protegidas: espelho 28, quadro 23,
+    janela 9, porta 15, cortina 19, armário 11, estante 25, sofá 24, mesa 16, cadeira 20, poltrona 31, pessoa 13, planta 18, cama 8, tapete 29.
+  - `motion.js` — `MotionTracker`: similaridade (tx, ty, rotação, escala) + ganho/viés de exposição por Gauss–Newton em pirâmide de
+    3 níveis, Huber; detecta "perdido" (resíduo relativo, área válida, resíduo de borda) e "sem textura". `transform.js`: matrizes
+    3x3 normalizadas e `MotionLog` (pose acumulada por quadro; `M(k←t)=C_k⁻¹C_t`).
+  - `mask.js` — `MaskPipeline`: estado Float32 no referencial do quadro `frameId`; `integrate(obs, Mso, …)` leva o estado ao quadro da
+    observação e funde de forma **assimétrica** (sobe 0,5 / desce 0,85: prefere falta de tinta a tinta em objeto); exclusões/seleção/edições
+    acompanham a cena (vizinho mais próximo); `render(M)` refaz a máscara 128x128 **a cada quadro da câmera**.
+  - `live.js` — `LiveSegmentation`: `onFrame(cinza)` (rastreia) → `begin()` → `onProbs(frameId, probs)` (funde levando do quadro antigo ao
+    atual: compensa o atraso do modelo) → `render()`. `regions.js`: "Excluir objeto" (região de cor parecida, disco se vazar).
+- Quadros do navegador chegam "em pé": `uRotation` do shader fica 0. O modelo é o ADE20K 32 classes **cortado nos logits**
+  (`shared/assets/models/wall_segmenter_ade20k_logits_int8.tflite`, saída 1x32x32x32 int8, escala 0,2203446, ponto zero 62; o
+  SignatureDef aponta para o tensor de logits — sem isso o LiteRT.js falha com "Output name (null)"). O `.tflite` original com argmax
+  só é usado pelo app nativo Kotlin e **não entra** em `dist-web` (filtro em `tools/vite-plugin-vivacril.js`).
 - `storage/saver.js`: Android → plugin próprio `VivacrilGallery` (Java, MediaStore + intents; registrado em `MainActivity`);
   iOS → `@capacitor-community/media` + Share (WhatsApp abre wa.me com o texto; a imagem é salva para anexar); web → Web Share/download.
-- Autoteste (`VITE_SELFTEST=1`): `src/selftest.js` confere ambiente, WebGL2, Worker+modelo (57.264 px de parede, igual ao Python)
-  e a pintura; escreve `[SELFTEST] {json}` no console. A CI do iOS roda isso no Simulador (`tools/ios-selftest.sh`).
+- Autoteste (`VITE_SELFTEST=1`): `src/selftest.js` confere ambiente, WebGL2, Worker+modelo (probabilidades idênticas às do Python em
+  `shared/selftest/logits_ref_int8.bin`; mede a mediana da inferência) e a pintura; escreve `[SELFTEST] {json}` no console. A CI do iOS
+  roda isso no Simulador (`tools/ios-selftest.sh`).
 
 ## Regras
 - UI cromaticamente neutra (HUD #18181B 78%, texto branco); cor de marca só em botões primários; alvos de toque >= 48px.
 - Catálogo/modelo/texturas/shaders só em `shared/` (Gradle nativo e Vite leem de lá). Regenerar: `tools/gen_*`.
 - Capacitor 6.2.4 (Gradle 8.2.1 + JDK 17; iOS: CocoaPods, deployment target 16.4 por causa do WASM SIMD).
-- Toda mudança em `web/`: `npm test` + `npm run build` + `node web/e2e/e2e.cjs` (precisa `vite preview`) + `native-sim.cjs`.
-- Não há aparelho/emulador aqui: câmera/sensores/FPS reais só em dispositivo. iOS só compila na CI (macOS).
+- Toda mudança em `web/`: `npm test` (74) + `npm run build` + (com `vite preview` em :4173) `node web/e2e/e2e.cjs` (39) +
+  `native-sim.cjs` (15) + `shake.cjs` (13; câmera sintética tremendo, compara sem rastreio / rastreio real / rastreio perfeito). Com
+  `SCENES=cenas.json` (lista `{name,img,gt}`, `gt` = PNG branco-é-parede) o `shake.cjs` mede o custo da tremedeira contra anotação humana.
+- Números de qualidade/velocidade citados no README foram medidos aqui (ADE20K + câmera sintética em Chromium sem GPU); não repita
+  como "validado em celular". Não há aparelho/emulador aqui: câmera/sensores/FPS reais só em dispositivo. iOS só compila na CI (macOS).
+- Versão atual 2.1 (`package.json`, Android `versionCode 21`/`versionName "2.1"`, iOS `MARKETING_VERSION 2.1`/`CURRENT_PROJECT_VERSION 21`);
+  artefatos em `dist/` (`vivacril-teste-de-cor-v2.1.apk`, `...-2.1-sem-assinatura.ipa` vindo da CI — o nome do IPA está no workflow iOS).

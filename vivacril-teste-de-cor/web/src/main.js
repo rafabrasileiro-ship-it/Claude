@@ -5,7 +5,11 @@ import { App as CapApp } from '@capacitor/app';
 import { StatusBar, Style } from '@capacitor/status-bar';
 import { WallRenderer } from './gl/renderer.js';
 import { CompareMode, viewToFrame } from './core/geometry.js';
-import { MaskPipeline, LightingEstimator } from './core/mask.js';
+import { LightingEstimator } from './core/mask.js';
+import { LiveSegmentation, MASK_SIZE } from './core/live.js';
+import { trackerSize } from './core/motion.js';
+import { SURFACE_LABEL, CLASS_NAME_PT, HAZARD_CLASSES } from './core/surfaces.js';
+import { downsampleRGBA, objectAt, discRegion } from './core/regions.js';
 import { SRGB_TO_LINEAR } from './core/color.js';
 import { validateWhiteCard, calibrateWhiteCard } from './core/calibration.js';
 import { CameraSource, CameraError, ThumbMaker, sampleLinear } from './camera/camera.js';
@@ -18,9 +22,10 @@ import { PaintSelector } from './ui/selector.js';
 import { GestureLayer } from './ui/gestures.js';
 import { ReviewScreen } from './ui/review.js';
 import { closeModal, isModalOpen } from './ui/modal.js';
-import { showNaturalLightDialog, showCalibrationDialog, CALIBRATION_HINT } from './ui/dialogs.js';
+import { showNaturalLightDialog, showCalibrationDialog, showSurfacesDialog, CALIBRATION_HINT } from './ui/dialogs.js';
 import { isNative, platform } from './storage/saver.js';
 
+const MODEL_FILE = 'models/wall_segmenter_ade20k_logits_int8.tflite';
 const MODE_NAMES = { [CompareMode.CURTAIN]: 'Cortina', [CompareMode.PAINTED]: 'Tela cheia', [CompareMode.SIDE_BY_SIDE]: 'Lado a lado' };
 const MODE_HELP = {
   [CompareMode.CURTAIN]: 'Cortina: arraste a alça. À esquerda a parede original, à direita pintada.',
@@ -30,14 +35,19 @@ const MODE_HELP = {
 
 // ---------------- estado ----------------
 let renderer, camera, segmenter, thumb, selector, gestures, review;
-let masks = new MaskPipeline();
+const live = new LiveSegmentation({ size: MASK_SIZE });     // rastreador + observação por superfície + máscara com fusão no tempo
 let light = new LightingEstimator();
+let surfaces = { wall: true, floor: false, ceiling: false };   // o que o usuário quer pintar
+let excludeMode = false;                  // toque/arrasto exclui objetos da pintura
+let trackLongest = 128;                   // lado maior da imagem do rastreador (cai se o aparelho for lento)
+let grayBuf = null;
+let lastDispatch = 0;
+let lastStroke = null;
 const nl = new NaturalLightController();
 let calibration = null;
 let calibrating = false;
 let mode = 'start';                       // start | live | review
 let liveMode = CompareMode.CURTAIN;
-let segBusy = false;
 let segFailures = 0;
 let contextLost = false;
 let quality = 1;                          // fator de resolução do canvas (cai se o aparelho for lento)
@@ -56,7 +66,7 @@ async function boot() {
   }
   thumb = new ThumbMaker(512);
   const base = new URL('./', document.baseURI).href;
-  segmenter = new Segmenter({ wasmBase: base + 'litert/', modelUrl: base + 'models/wall_segmenter_ade20k_int8.tflite' });
+  segmenter = new Segmenter({ wasmBase: base + 'litert/', modelUrl: base + MODEL_FILE });
 
   let catalog;
   try { catalog = await loadCatalog(); }
@@ -68,9 +78,10 @@ async function boot() {
     onTap: handleTap,
     onHold: (active) => { renderer.compareMode = active ? CompareMode.ORIGINAL : liveMode; renderer.invalidate(); },
     onBrush: (nx, ny) => review.onBrush(nx, ny),
+    onStroke: excludeStroke,
   });
   review = new ReviewScreen({
-    renderer, getMasks: () => masks, gestures, getPaint: () => selector.current(), onClose: exitReview,
+    renderer, getMasks: () => live.pipe, gestures, getPaint: () => selector.current(), onClose: exitReview,
   });
   selector.setCatalog(catalog);
   applyMode();
@@ -94,15 +105,21 @@ async function boot() {
   }
   registerServiceWorker();
   requestAnimationFrame(frame);
-  setInterval(segTick, 60);
   setInterval(naturalLightTick, 500);
 
   if (new URLSearchParams(location.search).has('e2e') || import.meta.env.VITE_SELFTEST === '1') {
-    window.__vivacril = { renderer, get masks() { return masks; }, segmenter, selector, nl, get mode() { return mode; }, get calibration() { return calibration; } };
+    window.__vivacril = {
+      renderer, live, segmenter, selector, nl, get masks() { return live.pipe; }, get mode() { return mode; }, get calibration() { return calibration; },
+      get surfaces() { return surfaces; }, get excludeMode() { return excludeMode; },
+      /** Troca a câmera por uma fonte sintética (canvas) com a mesma interface: testes com "mão tremendo". */
+      useSyntheticCamera(source) { camera = source; started = true; },
+      startLive() { renderer.frozen = false; mode = 'live'; show($('start'), false); applyMode(); },
+      get light() { return light; },
+    };
   }
   if (import.meta.env.VITE_SELFTEST === '1') {
     const { runSelfTest } = await import('./selftest.js');
-    runSelfTest({ renderer, segmenter, masks, light, thumb, selector, setMasks: (m) => { masks = m; } });
+    runSelfTest({ renderer, segmenter, live, thumb });
   }
 }
 
@@ -126,7 +143,7 @@ async function warmOfflineCache(base) {
   try {
     await navigator.serviceWorker.ready;
     if (!navigator.serviceWorker.controller) return;      // o service worker ainda não controla esta página
-    const urls = [base + 'models/wall_segmenter_ade20k_int8.tflite', ...(await segmenter.wasmFiles()).map((f) => base + 'litert/' + f)];
+    const urls = [base + MODEL_FILE, ...(await segmenter.wasmFiles()).map((f) => base + 'litert/' + f)];
     await Promise.all(urls.map((u) => fetch(u).then((r) => r.arrayBuffer())));   // passa pelo service worker, que guarda no cache
   } catch (_) { /* sem cache offline: segue online */ }
 }
@@ -158,7 +175,11 @@ function bindUi() {
   input.onchange = () => { const f = input.files && input.files[0]; input.value = ''; if (f) openPhotoFile(f); };
   $('shutter').onclick = takePhoto;
   $('btnMode').onclick = cycleMode;
-  $('btnAllWalls').onclick = () => { masks.clearSelection(); pushMask(); show($('btnAllWalls'), false); say('Todas as paredes detectadas.'); };
+  $('btnAllWalls').onclick = () => { live.pipe.clearSelection(); pushMask(); show($('btnAllWalls'), false); say('Todas as paredes detectadas.'); };
+  $('btnSurf').onclick = () => showSurfacesDialog(surfaces, onSurfaces);
+  $('btnExclude').onclick = () => setExcludeMode(!excludeMode);
+  $('btnClearExcl').onclick = () => { live.pipe.clearExclusions(); pushMask(); updateExcludeUi(); say('Exclusões removidas: a tinta volta a cobrir tudo o que o app reconhece como parede.'); };
+  refreshSurfLabel();
   $('btnCalib').onclick = () => showCalibrationDialog({
     calibrated: !!calibration,
     onStart: () => { calibrating = true; say(CALIBRATION_HINT, 10000); },
@@ -181,6 +202,8 @@ async function startCamera() {
   }
   started = true;
   renderer.frozen = false;
+  live.reset();
+  live.setEnabled(surfaces);
   mode = 'live';
   show($('start'), false);
   applyMode();
@@ -231,14 +254,78 @@ function cycleMode() {
 function handleTap(nx, ny) {
   const [fx, fy] = viewToFrame(nx, ny, renderer.viewCrop(), renderer.compareMode);
   if (calibrating) { finishCalibration(fx, fy); return; }
-  if (masks.selectAt(fx, fy)) {
+  if (excludeMode && mode === 'live') { excludeAt(fx, fy); return; }
+  if (live.select(fx, fy)) {
     pushMask();
     show($('btnAllWalls'), mode === 'live');
     say('Parede selecionada. Só ela será pintada.');
-  } else say('Nenhuma parede detectada nesse ponto.');
+  } else say('Nenhuma superfície detectada nesse ponto.');
 }
 
-function pushMask() { renderer.setMask(masks.toBytes(masks.finalMask()), masks.size); }
+/** Envia a máscara atual para a GPU: ao vivo (vista do quadro atual, com a margem de segurança) ou parada (revisão/foto). */
+function pushMask() {
+  if (mode === 'live') renderer.setMask(live.render(), live.size);
+  else renderer.setMask(live.pipe.toBytes(live.pipe.finalMask()), live.size);
+}
+
+// ---------------- superfícies e exclusão de objetos ----------------
+function surfaceText(s) {
+  const names = ['wall', 'ceiling', 'floor'].filter((k) => s[k]).map((k) => SURFACE_LABEL[k]);
+  return names.join(' + ');
+}
+
+function refreshSurfLabel() { $('btnSurf').textContent = 'Pintar: ' + surfaceText(surfaces); }
+
+function onSurfaces(next) {
+  surfaces = next;
+  live.setEnabled(surfaces);
+  refreshSurfLabel();
+  show($('btnAllWalls'), false);
+  pushMask();
+}
+
+function setExcludeMode(on) {
+  excludeMode = on;
+  gestures.strokeActive = on;
+  lastStroke = null;
+  $('btnExclude').classList.toggle('on', on);
+  $('btnExclude').textContent = on ? 'Excluir objeto ✓' : 'Excluir objeto';
+  if (on) say('Toque no objeto que não deve receber tinta (móvel, espelho, quadro…) ou arraste o dedo sobre ele. Toque em "Excluir objeto" de novo para sair.', 9000);
+}
+
+function updateExcludeUi() { show($('btnClearExcl'), mode === 'live' && live.pipe.hasExclusions); }
+
+/** Toque: exclui o objeto sob o dedo (região de cor parecida; disco se não der para separar). */
+function excludeAt(fx, fy) {
+  if (!camera || !camera.ready || !live.pipe.hasState) { say('Aguarde a primeira detecção da parede.'); return; }
+  const n = live.size;
+  const rgba = downsampleRGBA(thumb.capture(camera.video), thumb.size, n);
+  const cls = live.classAt(fx, fy);
+  const o = objectAt(rgba, n, fx, fy);
+  live.exclude(o.region);
+  pushMask(); updateExcludeUi();
+  const what = HAZARD_CLASSES.includes(cls) ? CLASS_NAME_PT[cls] : 'objeto';
+  say(o.kind === 'cor'
+    ? `${what[0].toUpperCase()}${what.slice(1)} excluído: não recebe tinta.`
+    : 'Excluí uma área ao redor do toque. Arraste o dedo sobre o objeto para cobrir o resto.', 5000);
+}
+
+/** Arrastar: pincel de exclusão (discos entre os pontos do gesto). */
+function excludeStroke(nx, ny, first) {
+  if (mode !== 'live' || !live.pipe.hasState) return;
+  const [fx, fy] = viewToFrame(nx, ny, renderer.viewCrop(), renderer.compareMode);
+  const n = live.size, r = 0.035 * n;
+  const region = new Uint8Array(n * n);
+  const prev = first ? null : lastStroke;
+  const steps = prev ? Math.max(1, Math.ceil(Math.hypot((fx - prev[0]) * n, (fy - prev[1]) * n) / (r * 0.8))) : 1;
+  for (let i = 1; i <= steps; i++) {
+    const t = i / steps, x = prev ? prev[0] + (fx - prev[0]) * t : fx, y = prev ? prev[1] + (fy - prev[1]) * t : fy;
+    discRegion(n, x * n, y * n, r, region);
+  }
+  lastStroke = [fx, fy];
+  live.exclude(region);
+  pushMask(); updateExcludeUi();
+}
 
 function finishCalibration(fx, fy) {
   calibrating = false;
@@ -286,11 +373,32 @@ function frame(ts) {
   if (contextLost) return;
   if (mode === 'live' && camera && camera.ready && camera.consumeNewFrame()) {
     renderer.uploadFrame(camera.video, camera.width, camera.height);
+    liveStep(ts);
   }
   renderer.render();
 }
 
-/** Se o aparelho for lento (rAF abaixo de ~25 fps), reduz o custo: sem refino de borda e depois menos pixels. */
+/**
+ * A cada quadro novo da câmera: mede o movimento (rastreador), leva a máscara ao quadro que está na tela e, se o modelo está
+ * livre, manda o quadro atual para segmentar (inferências encadeadas: começa uma nova assim que a anterior termina).
+ */
+function liveStep(ts) {
+  try {
+    const [gw, gh] = trackerSize(camera.width, camera.height, trackLongest);
+    grayBuf = renderer.readGray(gw, gh, grayBuf);
+    if (grayBuf) live.onFrame(grayBuf, gw, gh);
+  } catch (e) {
+    console.warn('[rastreador]', e && e.message);
+  }
+  live.extMotion = Math.min(1, (nl.orientation.motionRadPerSec || 0) / 1.2);
+  if (!live.busy && ts - lastDispatch >= MIN_INFERENCE_GAP_MS) { lastDispatch = ts; dispatchInference(); }
+  renderer.setMask(live.render(), live.size);
+  updateExcludeUi();
+}
+
+const MIN_INFERENCE_GAP_MS = 45;         // teto de ~20 inferências/s (aparelhos rápidos não gastam bateria à toa)
+
+/** Se o aparelho for lento (rAF abaixo de ~25 fps), reduz o custo: sem refino de borda, rastreio menor e depois menos pixels. */
 function perfTick(ts) {
   if (perf.last) {
     perf.acc.push(ts - perf.last);
@@ -300,7 +408,7 @@ function perfTick(ts) {
       if (avg > 40 && perf.level < 3 && ts > perf.coolUntil) {
         perf.level++;
         if (perf.level === 1) renderer.refine = false;
-        else { quality *= 0.75; resizeCanvas(); }
+        else { quality *= 0.75; trackLongest = perf.level === 2 ? 96 : 64; resizeCanvas(); }
         perf.coolUntil = ts + 4000;
         console.warn('[desempenho] reduzindo qualidade, nível', perf.level, 'média', avg.toFixed(1), 'ms');
       }
@@ -309,34 +417,36 @@ function perfTick(ts) {
   perf.last = ts;
 }
 
-async function segTick() {
-  if (mode !== 'live' || segBusy || !segmenter || !segmenter.ready || !camera || !camera.ready || contextLost) return;
-  segBusy = true;
+async function dispatchInference() {
+  if (mode !== 'live' || !segmenter || !segmenter.ready || !camera || !camera.ready || contextLost) return;
+  const fid = live.begin();
   try {
     const rgba = thumb.capture(camera.video);
     const keep = rgba.slice();                       // o buffer original segue para o Worker
-    const wall = await segmenter.segment(rgba);
-    if (mode !== 'live') return;                     // saiu do modo ao vivo durante a inferência
-    const mask = masks.update(wall, nl.orientation.motionRadPerSec);
-    light.update(keep, mask);
+    const probs = await segmenter.segment(rgba);
+    if (mode !== 'live') { live.abort(); return; }   // saiu do modo ao vivo durante a inferência
+    const obs = live.onProbs(fid, probs);
+    light.update(keep, obs, live.size);
     renderer.wallMean = light.wallMeanLuma;
-    renderer.setMask(masks.toBytes(mask), masks.size);
+    renderer.setMask(live.render(), live.size);
     segFailures = 0;
   } catch (e) {
+    live.abort();
     console.warn('[segmentação]', e && e.message);
     if (++segFailures === 5) say('A segmentação da parede está falhando. Reinicie o app.', 10000);
-  } finally {
-    segBusy = false;
   }
 }
 
 // ---------------- foto e revisão ----------------
 function takePhoto() {
   if (mode !== 'live' || !renderer.hasFrame) { say('Aguarde a câmera iniciar e tente de novo.'); return; }
+  live.freezeToCurrent();                            // a máscara passa a valer para o quadro congelado (pincel e captura)
+  renderer.setMask(live.pipe.toBytes(live.pipe.finalMask()), live.size);
   const cap = renderer.captureDual();                // congela o quadro e gera original + pintada do MESMO quadro
   if (!cap) { say('Aguarde a câmera iniciar e tente de novo.'); return; }
   if (camera) camera.pause();
   mode = 'review';
+  show($('btnClearExcl'), false);
   review.enter(cap.original, cap.painted, { autoSave: true });
 }
 
@@ -347,21 +457,21 @@ async function openPhotoFile(file) {
     await segmenter.whenReady();
     const { canvas, width, height } = await loadPhoto(file);
     if (camera && camera.stream) camera.pause();
-    masks = new MaskPipeline();
     light = new LightingEstimator();
     renderer.frozen = false;
     renderer.uploadFrame(canvas, width, height);
     const rgba = thumb.capture(canvas);
     const keep = rgba.slice();
-    const wall = await segmenter.segment(rgba);
-    const mask = masks.update(wall);
-    light.update(keep, mask);
+    const probs = await segmenter.segment(rgba);
+    const obs = live.loadStill(probs);                 // foto parada: uma segmentação só, sem rastreio
+    light.update(keep, obs, live.size);
     renderer.wallMean = light.wallMeanLuma;
-    renderer.setMask(masks.toBytes(mask), masks.size);
+    renderer.setMask(live.pipe.toBytes(live.pipe.finalMask()), live.size);
     renderer.render(true);
     const cap = renderer.captureDual();
     show($('start'), false);
     mode = 'review';
+    show($('btnClearExcl'), false);
     review.enter(cap.original, cap.painted, { autoSave: false });
     say('Foto pronta: troque a cor, use a cortina ou o pincel.', 5000);
   } catch (e) {
@@ -372,12 +482,14 @@ async function openPhotoFile(file) {
 
 function exitReview() {
   renderer.frozen = false;
-  masks.clearEdits();
+  live.pipe.clearEdits();
   if (camera && camera.stream) {
     mode = 'live';
+    live.resume();                                   // o rastreador recomeça; a próxima segmentação substitui o estado
     camera.resume();
     applyMode();
-    show($('btnAllWalls'), masks.hasSelection);
+    show($('btnAllWalls'), live.pipe.hasSelection);
+    updateExcludeUi();
   } else {
     mode = 'start';
     renderer.hasFrame = false;
@@ -434,6 +546,7 @@ function bindLifecycle() {
     if (document.hidden) { nl.stop(); perf.last = 0; return; }
     if (started) { nl.start(); keepAwake(); }
     if (mode === 'live' && camera) {
+      live.resume();                                       // a imagem pode ter mudado enquanto o app estava em segundo plano
       if (!camera.stream) { camera.start().catch(() => { mode = 'start'; show($('start'), true); showStartMessage('A câmera foi interrompida. Toque em Começar.'); $('btnStart').disabled = false; }); }
       else camera.resume();
     }

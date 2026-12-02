@@ -6,12 +6,13 @@ const SLOP_PX = 10;
 const KNOB_REACH_PX = 40;
 
 export class GestureLayer {
-  /** @param handlers {onSplit(x), onTap(nx,ny), onHold(active), onBrush(nx,ny)} */
+  /** @param handlers {onSplit(x), onTap(nx,ny), onHold(active), onBrush(nx,ny), onStroke(nx,ny,first)} */
   constructor(el, curtainEl, handlers) {
     this.el = el; this.curtainEl = curtainEl; this.handlers = handlers;
     this.curtainVisible = true;
     this.holdToCompare = false;
     this.brushActive = false;
+    this.strokeActive = false;          // arrastar desenha um traço (exclusão de objeto); toque curto continua sendo "toque"
     this._split = 0.5;
     this._down = null;
     this._timer = null;
@@ -41,7 +42,7 @@ export class GestureLayer {
     const { nx, ny, r } = this._norm(e);
     this.el.setPointerCapture?.(e.pointerId);
     const dragging = this.curtainVisible && !this.brushActive && Math.abs(e.clientX - (r.left + this._split * r.width)) < KNOB_REACH_PX;
-    this._down = { x: e.clientX, y: e.clientY, moved: false, holding: false, dragging };
+    this._down = { x: e.clientX, y: e.clientY, sx: nx, sy: ny, moved: false, holding: false, dragging, stroking: false };
     if (this.brushActive) this.handlers.onBrush?.(nx, ny);
     else if (this.holdToCompare && !dragging) {
       this._timer = setTimeout(() => {
@@ -55,6 +56,13 @@ export class GestureLayer {
     if (!d) return;
     const { nx, ny } = this._norm(e);
     if (Math.abs(e.clientX - d.x) > SLOP_PX || Math.abs(e.clientY - d.y) > SLOP_PX) { d.moved = true; clearTimeout(this._timer); }
+    if (this.strokeActive && !d.dragging && !this.brushActive) {
+      if (d.moved) {
+        if (!d.stroking) { d.stroking = true; this.handlers.onStroke?.(d.sx, d.sy, true); }
+        this.handlers.onStroke?.(nx, ny, false);
+      }
+      return;
+    }
     if (this.brushActive) this.handlers.onBrush?.(nx, ny);
     else if (d.dragging) { this.splitX = nx; this.handlers.onSplit?.(this._split); }
   }

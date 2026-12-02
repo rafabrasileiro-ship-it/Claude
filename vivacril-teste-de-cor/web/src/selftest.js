@@ -1,13 +1,14 @@
 // Autoteste embutido (só entra em builds com VITE_SELFTEST=1). Roda no próprio ambiente alvo (Chromium, WKWebView do
 // simulador iOS, Android WebView) e responde: WebGL2 ok? Worker + modelo ok e idênticos ao Python? A pintura funciona?
 import { CompareMode } from './core/geometry.js';
-import { MaskPipeline, LightingEstimator } from './core/mask.js';
+import { LightingEstimator } from './core/mask.js';
+import { GRID, NUM_CLASSES, CLASS, softmaxLogits } from './core/surfaces.js';
+import { LOGIT_SCALE, LOGIT_ZERO } from './ml/engine.js';
 import { loadPhoto } from './camera/photo.js';
 import { $, show } from './ui/dom.js';
 
-const EXPECTED_WALL_PX = 57264;   // contagem de pixels "parede" da saída de referência do Python (ai-edge-litert)
-
-export async function runSelfTest({ renderer, segmenter, thumb, setMasks }) {
+// Referência: logits int8 do mesmo modelo rodado em Python (ai-edge-litert) sobre a mesma entrada (selftest/logits_ref_int8.bin).
+export async function runSelfTest({ renderer, segmenter, thumb, live }) {
   const out = { ok: false, platform: navigator.userAgent, steps: [] };
   const base = new URL('./', document.baseURI).href;
   const step = async (name, fn) => {
@@ -51,11 +52,28 @@ export async function runSelfTest({ renderer, segmenter, thumb, setMasks }) {
       for (let i = 0; i < 512 * 512; i++) {
         rgba[i * 4] = bin[i * 3] + 128; rgba[i * 4 + 1] = bin[i * 3 + 1] + 128; rgba[i * 4 + 2] = bin[i * 3 + 2] + 128; rgba[i * 4 + 3] = 255;
       }
-      const wall = await segmenter.segment(rgba);
-      let n = 0;
-      for (let i = 0; i < wall.length; i++) n += wall[i];
-      if (n !== EXPECTED_WALL_PX) throw new Error(`pixels de parede = ${n}, esperado ${EXPECTED_WALL_PX}`);
-      return { wallPx: n, inferenceMs: Math.round(segmenter.lastMs), mode: segmenter.mode };
+      const ref = new Int8Array(await (await fetch(base + 'selftest/logits_ref_int8.bin')).arrayBuffer());
+      const refProbs = softmaxLogits(ref, LOGIT_SCALE, LOGIT_ZERO);
+      const probs = await segmenter.segment(rgba.slice());
+      let maxDiff = 0, mismatch = 0, wallCells = 0;
+      for (let c = 0; c < GRID * GRID; c++) {
+        const o = c * NUM_CLASSES;
+        let a = 0, b = 0;
+        for (let k = 0; k < NUM_CLASSES; k++) {
+          const d = Math.abs(probs[o + k] - refProbs[o + k]);
+          if (d > maxDiff) maxDiff = d;
+          if (probs[o + k] > probs[o + a]) a = k;
+          if (refProbs[o + k] > refProbs[o + b]) b = k;
+        }
+        if (a !== b) mismatch++;
+        if (a === CLASS.WALL) wallCells++;
+      }
+      if (mismatch > 2 || maxDiff > 0.02) throw new Error(`diferente do Python: ${mismatch} células com classe diferente, diferença máxima de probabilidade ${maxDiff.toFixed(4)}`);
+      // velocidade (o buffer vai para o Worker a cada chamada: copia a entrada)
+      const times = [];
+      for (let i = 0; i < 6; i++) { await segmenter.segment(rgba.slice()); times.push(segmenter.lastMs); }
+      times.sort((x, y) => x - y);
+      return { cells: GRID * GRID, classMismatch: mismatch, maxProbDiff: +maxDiff.toFixed(5), wallCells, inferenceMsMedian: Math.round(times[3]), inferenceMsMin: Math.round(times[0]), mode: segmenter.mode };
     });
 
     await step('pintura', async () => {
@@ -63,16 +81,15 @@ export async function runSelfTest({ renderer, segmenter, thumb, setMasks }) {
       const { canvas, width, height } = await loadPhoto(blob);
       renderer.frozen = false;
       renderer.uploadFrame(canvas, width, height);
-      const masks = new MaskPipeline();
       const light = new LightingEstimator();
-      setMasks(masks);
       const rgba = thumb.capture(canvas);
       const keep = rgba.slice();
-      const wall = await segmenter.segment(rgba);
-      const mask = masks.update(wall);
-      light.update(keep, mask);
+      const probs = await segmenter.segment(rgba);
+      const obs = live.loadStill(probs);
+      light.update(keep, obs, live.size);
       renderer.wallMean = light.wallMeanLuma;
-      renderer.setMask(masks.toBytes(mask), 512);
+      const mask = live.pipe.finalMask(), M = live.size;
+      renderer.setMask(live.pipe.toBytes(mask), M);
       renderer.params = { rgb: [0.659, 0.373, 0.322], lrv: 0.2, finishType: 0, patternStrength: 0, patternScale: 1, calibration: null };
       renderer.render(true);
       const cap = renderer.captureDual();
@@ -82,7 +99,7 @@ export async function runSelfTest({ renderer, segmenter, thumb, setMasks }) {
       const { original: o, painted: p } = cap;
       for (let y = 0; y < o.height; y += 2) {
         for (let x = 0; x < o.width; x += 2) {
-          const m = mask[Math.floor(y / o.height * 512) * 512 + Math.floor(x / o.width * 512)];
+          const m = mask[Math.floor(y / o.height * M) * M + Math.floor(x / o.width * M)];
           const i = (y * o.width + x) * 4;
           const d = (Math.abs(p.data[i] - o.data[i]) + Math.abs(p.data[i + 1] - o.data[i + 1]) + Math.abs(p.data[i + 2] - o.data[i + 2])) / 3;
           if (m > 0.95) { inSum += d; inN++; } else if (m < 0.02) { outSum += d; outN++; }

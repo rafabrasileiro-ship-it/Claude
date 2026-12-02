@@ -1,14 +1,19 @@
 // Motor de segmentação: LiteRT.js (WASM + XNNPACK) rodando o DeepLabV3+ MobileNetEdgeTPUv2-XS (ADE20K, int8).
-// Entrada 1x512x512x3 int8 (RGB - 128). Saída 1x512x512 float32 com o índice da classe; classe 1 = parede.
+// O modelo usado aqui é o mesmo do app nativo com o grafo cortado nos logits (sem o redimensionamento 256x256 / argmax /
+// 512x512 inúteis): saída 1x32x32x32 int8 = grade 32x32 x 32 classes. O softmax dá a probabilidade de cada classe por célula,
+// que alimenta a regra "só parede/piso/teto, sem móveis nem espelhos" (core/surfaces.js).
 import { loadLiteRt, loadAndCompile, Tensor } from '@litertjs/core';
+import { GRID, NUM_CLASSES, softmaxLogits } from '../core/surfaces.js';
 
 export const SIZE = 512;
-export const WALL_CLASS = 1;
+export const LOGIT_SCALE = 0.2203446477651596;      // quantização da saída do modelo (tensor de logits)
+export const LOGIT_ZERO = 62;
 
 export class SegmenterEngine {
   constructor() {
     this.model = null;
     this.input = new Int8Array(SIZE * SIZE * 3);
+    this.probs = new Float32Array(GRID * GRID * NUM_CLASSES);
   }
 
   /**
@@ -27,11 +32,14 @@ export class SegmenterEngine {
     };
     await loadLiteRt(base);
     this.model = await loadAndCompile(modelUrl, { accelerator: 'wasm' });
+    // aquecimento: a primeira inferência paga alocação/empacotamento de pesos do XNNPACK; faz isso já, antes da câmera abrir
+    this.input.fill(0);
+    await this._infer();
   }
 
   /**
    * @param rgba Uint8ClampedArray|Uint8Array 512*512*4 (RGBA, "em pé")
-   * @returns {Promise<Uint8Array>} 1 onde o modelo disse "parede", 0 no resto (512*512)
+   * @returns {Promise<Float32Array>} probabilidades por classe, 32*32*32 (célula-major, linha a linha). O buffer é reutilizado.
    */
   async run(rgba) {
     const inp = this.input;
@@ -40,17 +48,21 @@ export class SegmenterEngine {
       inp[j + 1] = rgba[i + 1] - 128;
       inp[j + 2] = rgba[i + 2] - 128;
     }
-    const t = new Tensor(inp, [1, SIZE, SIZE, 3], 'int8');
+    return this._infer();
+  }
+
+  async _infer() {
+    const t = new Tensor(this.input, [1, SIZE, SIZE, 3], 'int8');
     let out, w;
     try {
       out = await this.model.run(t);
       const o = Array.isArray(out) ? out[0] : Object.values(out)[0];
       w = await o.moveTo('wasm');
-      const f = w.toTypedArray();
-      const wall = new Uint8Array(SIZE * SIZE);
-      for (let i = 0; i < wall.length; i++) wall[i] = Math.round(f[i]) === WALL_CLASS ? 1 : 0;
+      const arr = w.toTypedArray();
+      if (arr.length !== GRID * GRID * NUM_CLASSES) throw new Error(`saída inesperada do modelo (${arr.length} valores)`);
+      softmaxLogits(arr, arr instanceof Int8Array ? LOGIT_SCALE : 1, LOGIT_ZERO, this.probs);
       try { o.delete(); } catch (_) { /* já liberado */ }
-      return wall;
+      return this.probs;
     } finally {
       try { t.delete(); } catch (_) { /* ok */ }
       try { if (w) w.delete(); } catch (_) { /* ok */ }

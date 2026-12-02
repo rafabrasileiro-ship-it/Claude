@@ -1,26 +1,34 @@
 # Vivacril Teste de Cor
 
-Aponte a câmera para uma parede e veja, **ao vivo**, como uma tinta ou textura da Vivacril vai ficar: só a parede é
-pintada (sombras e textura preservadas), com comparação Antes/Depois, captura dupla do mesmo quadro, luz natural pelo
-sol (data + hora + localização + giroscópio) e orçamento direto pelo WhatsApp (16) 99301-8137 ou por e-mail.
+Aponte a câmera para uma parede e veja, **ao vivo**, como uma tinta ou textura da Vivacril vai ficar: só a parede (ou o
+piso, ou o teto — você escolhe) é pintada, com sombras e textura preservadas, comparação Antes/Depois, captura dupla do
+mesmo quadro, luz natural pelo sol (data + hora + localização + giroscópio) e orçamento direto pelo WhatsApp
+(16) 99301-8137 ou por e-mail.
+
+**Novidades da v2.1:** segmentação mais rápida; **móveis, espelhos, quadros, portas, janelas, cortinas e pessoas não
+recebem tinta**; escolha de **Parede / Teto / Piso**; botão **Excluir objeto** (toque ou arraste); e a tinta **acompanha a
+parede mesmo com a mão tremendo** (rastreio de movimento + compensação do atraso do modelo). Números na seção
+"[Só parede, piso ou teto e mão trêmula](#só-parede-piso-ou-teto-e-mão-trêmula)".
 
 ## Plataformas
 
 > **Um APK só instala em Android.** O iPhone usa outro formato (IPA), que só se compila num Mac (Xcode) e exige
-> assinatura da Apple. Por isso o app agora tem **um núcleo web único** (`web/`) empacotado de três formas:
+> assinatura da Apple. Por isso o app tem **um núcleo web único** (`web/`) empacotado de três formas:
 
 | Versão | Pasta | Como obter | Estado |
 |---|---|---|---|
-| **Android (APK)** | `android/` (Capacitor) | `dist/vivacril-teste-de-cor-v2.0.apk` | compilado e inspecionado aqui |
-| **iPhone (IPA)** | `ios/` (Capacitor + Xcode) | `dist/vivacril-teste-de-cor-2.0-sem-assinatura.ipa` (compilado pela CI "Vivacril Teste de Cor (iOS)") | compilado (Xcode 26) e **executado no Simulador do iOS 26.5**: autoteste OK (`dist/ios-simulador-autoteste.jpg`) |
+| **Android (APK)** | `android/` (Capacitor) | `dist/vivacril-teste-de-cor-v2.1.apk` | compilado e inspecionado aqui |
+| **iPhone (IPA)** | `ios/` (Capacitor + Xcode) | `dist/vivacril-teste-de-cor-2.1-sem-assinatura.ipa` (compilado pela CI "Vivacril Teste de Cor (iOS)") | veja "Como foi verificado" |
 | **PWA (iPhone/Android, sem loja)** | `web/` | hospedar `dist-web/` em HTTPS e "Adicionar à Tela de Início" | testado no Chromium |
-| Android nativo (Kotlin) | `nativo-android/` | `dist/vivacril-teste-de-cor-v1.2.apk` | versão anterior, mantida (mais rápida; ver abaixo) |
+| Android nativo (Kotlin) | `nativo-android/` | `dist/vivacril-teste-de-cor-v1.2.apk` | versão anterior, **não alterada** (ver abaixo) |
+
+As versões 2.0 (`dist/vivacril-teste-de-cor-v2.0.apk` e `...-2.0-sem-assinatura.ipa`) continuam na pasta `dist/`.
 
 ### Como instalar no iPhone (escolha uma)
 1. **PWA (mais simples, sem Mac nem conta Apple):** publique a pasta `dist-web/` (gerada por `npm run build`) em qualquer
    hospedagem HTTPS; no iPhone abra no **Safari** → Compartilhar → **Adicionar à Tela de Início**. A câmera, a localização
    e os sensores pedem permissão na primeira vez. Salvar na galeria abre a folha de compartilhar ("Salvar Imagem").
-2. **IPA sem assinatura (sideload):** use `dist/vivacril-teste-de-cor-2.0-sem-assinatura.ipa` (ou o artefato da CI) e instale com
+2. **IPA sem assinatura (sideload):** use `dist/vivacril-teste-de-cor-2.1-sem-assinatura.ipa` (ou o artefato da CI) e instale com
    AltStore ou Sideloadly (assinam com o seu Apple ID; conta gratuita vale 7 dias). No iOS 16+ ative antes o **Modo de
    Desenvolvedor** (Ajustes → Privacidade e Segurança) e, depois de instalar, confie no seu perfil em Ajustes → Geral →
    Gerenciamento de VPN e Dispositivo.
@@ -28,35 +36,101 @@ sol (data + hora + localização + giroscópio) e orçamento direto pelo WhatsAp
    `ios/App/App.xcworkspace`, escolha o seu *Team* em Signing & Capabilities e rode no iPhone. Para a App Store/TestFlight
    é preciso o Apple Developer Program (US$ 99/ano).
 
-## Como funciona (uma passada de GPU, 1 quadro = tela + máscara + captura)
+## Como funciona (1 quadro = tela + máscara + captura, numa passada de GPU)
 ```
-getUserMedia (câmera traseira) ──► <video> ──► WallRenderer (WebGL2, shader Oklab + LRV + sombra/textura + acabamento)
-        │                                          ▲ máscara 512x512 (R8)     ▲ textura de relevo
-        └─ a cada ~60 ms: miniatura 512x512 ► Worker clássico ► LiteRT.js (WASM + XNNPACK)
-              DeepLabV3+ MobileNetEdgeTPUv2 ADE20K int8 ► classe 1 = parede ► MaskPipeline (suaviza, EMA 70/30, seleção, pincel)
+getUserMedia (câmera traseira) ──► <video> ──► WallRenderer (WebGL2: Oklab + LRV + sombra/textura + acabamento)
+        │         │                                  ▲ máscara 128x128 (R8), refeita a CADA quadro da câmera
+        │         └─ cinza 128x96 (GPU) ─► MotionTracker (~1 ms) ─► MotionLog (pose acumulada de cada quadro)
+        └─ sem parar: miniatura 512x512 ► Worker clássico ► LiteRT.js (WASM + XNNPACK) ► logits 32x32x32
+              ► Observer (soma só as superfícies marcadas e VETA os objetos) ► MaskPipeline (leva ao quadro certo, funde no tempo)
 captureDual(): um único passo na GPU renderiza ORIGINAL e PINTADA do MESMO quadro/máscara (zero drift)
 ```
-- **O mesmo GLSL, modelo, catálogo e texturas do app nativo** vivem em `shared/` (o Kotlin e o web leem os mesmos arquivos).
+- **O mesmo GLSL, catálogo e texturas do app nativo** vivem em `shared/` (o Kotlin e o web leem os mesmos arquivos). O web
+  usa o **mesmo modelo** (DeepLabV3+ MobileNetEdgeTPUv2-XS, ADE20K, 32 classes) com o grafo cortado nos logits
+  (`wall_segmenter_ade20k_logits_int8.tflite`); o app nativo Kotlin segue com o arquivo original.
 - **Luz natural:** posição do sol (NOAA) + declinação magnética (World Magnetic Model 2025) + rumo da câmera pelos sensores
   (`deviceorientationabsolute` no Android, `webkitCompassHeading` no iOS) + giroscópio (`devicemotion`).
 - **Plataforma:** `src/storage/saver.js` escolhe o caminho certo — Android: plugin próprio `VivacrilGallery` (MediaStore +
   WhatsApp direto na conversa); iOS: `@capacitor-community/media` (Fotos) + Share; web: Web Share ou download.
 
+## Só parede, piso ou teto e mão trêmula
+
+**Como o app decide o que pintar** (`web/src/core/surfaces.js`): o modelo dá, para cada célula 32x32, a probabilidade das 32
+classes. O app soma a probabilidade das superfícies marcadas em "Pintar: …" (parede, piso, teto), exige confiança (≥ 50–80%)
+e **multiplica por "não é objeto"**: se qualquer classe protegida (espelho, quadro, janela, porta, cortina, armário,
+estante, sofá, mesa, cadeira, poltrona, pessoa, planta, cama, tapete) passa de 15–40% naquela célula, a tinta some ali. A
+grade 32x32 é suavizada por interpolação bilinear. Se algum objeto ainda ficar pintado, **Excluir objeto**: toque nele (o
+app acompanha a região de cor parecida; se ela vazar, usa um disco) ou arraste o dedo por cima; "Limpar exclusões" desfaz.
+As exclusões acompanham a cena enquanto a câmera se mexe.
+
+**Como ela segue a parede com a mão tremendo** (`motion.js`, `transform.js`, `mask.js`, `live.js`):
+1. A cada quadro da câmera, um rastreador global (similaridade — translação, rotação e escala — por Gauss–Newton em 3 níveis
+   de pirâmide, ganho/viés de exposição, ponderação robusta contra objetos que se mexem) mede o quanto a imagem andou
+   (~1 ms por quadro; erro < 0,6 px acumulado em 2 s de tremor simulado nos testes).
+2. A segmentação demora (~0,1 s). Quando o resultado chega, ele é levado do quadro em que foi calculado ao quadro de hoje
+   pela pose acumulada — **a máscara é refeita a cada quadro**, então ela anda junto com a imagem em vez de ficar parada
+   na tela até a próxima segmentação.
+3. As segmentações são fundidas no tempo de forma **assimétrica**: uma célula some rápido (um único "não é parede" tira a
+   tinta) e só aparece depois de ser confirmada por mais de uma segmentação. Prefere deixar um pedaço de parede sem tinta a
+   pintar um objeto. Áreas que acabaram de entrar no quadro ficam sem tinta até serem vistas.
+4. Se o rastreio se perde (mudança brusca de cena, câmera tapada) ou a imagem não tem textura para rastrear (parede branca
+   lisa, com a mão mexendo), o app tira 1–2 px (da máscara de 128x128) da borda da tinta por segurança; se se perdeu, volta a
+   usar só a última segmentação.
+
+### Resultados medidos
+
+**Estático — 561 fotos internas do ADE20K (anotação humana), com o mesmo modelo e o mesmo código do app:**
+
+| | v2.0 (classe mais provável) | v2.1 |
+|---|---|---|
+| **Parede** — precisão (do que foi pintado, quanto era parede) | 75,3% | **83,1%** |
+| Parede — cobertura (da parede real, quanto foi pintado) | 89,7% | 79,1% |
+| Parede — vazamento (% dos pixels de *outras* coisas pintados) | 13,6% | **7,4%** |
+| Parede — móveis, espelhos, quadros etc. pintados | 11,2% | **5,1%** |
+| **Parede + Piso + Teto** — precisão | 80,9% | **86,9%** |
+| Parede + Piso + Teto — vazamento / objetos pintados | 23,1% / 16,0% | **13,5% / 7,9%** |
+| Só Piso — precisão / vazamento | 79,5% / 3,2% | **88,6% / 1,4%** |
+| Só Teto — precisão / vazamento | 86,6% / 1,1% | **88,8% / 0,9%** |
+
+O preço é a cobertura: o app passa a deixar sem tinta alguns pedaços de parede para não pintar móveis. O restante do
+erro é do próprio modelo (confunde parede com porta ou cama em ambientes cheios): nenhuma regra simples sobre as
+probabilidades melhorou isso (testei classificadores treinados e cores/bordas da imagem: ganho ≤ 2 pontos), por isso o
+botão **Excluir objeto** e o pincel da revisão existem.
+
+**Mão trêmula — o app inteiro rodando no Chromium (GPU por software, modelo real) com uma câmera sintética que treme
+(6–11 Hz + deriva), 30 quadros/s e 6 quadros (200 ms) de atraso na segmentação. IoU contra a anotação humana, média de 6 cenas do ADE20K:**
+
+| Tremor | Câmera parada | Sem rastreio (máscara fixa na tela, como na v2.0) | **v2.1** | Rastreio perfeito (teto) |
+|---|---|---|---|---|
+| normal (até ±33 px, ±0,65°) | 0,704 | 0,577 | **0,691** | 0,698 |
+| forte (2x: até ±65 px, ±1,3°) | 0,704 | 0,452 | **0,671** | 0,675 |
+
+Vazamento (% dos pixels que não são parede e receberam tinta): parado 8,0%; sem rastreio 11,8% (normal) e 17,2% (forte);
+**v2.1: 6,7% e 7,4%**. Ou seja, com o rastreio a tremedeira custa ~0,01–0,03 de IoU (sem ele, 0,13–0,25) e o rastreio real
+fica a ≤ 0,01 do rastreio perfeito (o que sobra é variação do próprio modelo ao ver o quadro deslocado).
+
+**Velocidade (Chromium sem GPU deste ambiente, WASM de 1 thread):** modelo isolado **105 → 70 ms** (mediana); app completo
+113 → 88 ms por segmentação, **6,6 → 8,1 segmentações por segundo**; no TFLite nativo (Python/XNNPACK, 1 thread) 51,6 → 26,5 ms.
+Do toque em "Começar" até a primeira máscara: ~0,42 s nas duas versões (domina a abertura da câmera). Em celulares reais
+os tempos serão outros (não medidos).
+
 ## Estrutura
 ```
 web/            núcleo (index.html, src/, public/ PWA, tests/, e2e/)
-shared/         assets comuns: modelo .tflite, catálogo, texturas, shaders (res/raw), arquivos do autoteste
+  src/core/     cor, calibração, geometria, mask.js (fusão no tempo), surfaces.js (parede/piso/teto + objetos),
+                motion.js + transform.js (rastreio), live.js (junta tudo), regions.js (Excluir objeto)
+shared/         assets comuns: modelos .tflite, catálogo, texturas, shaders (res/raw), arquivos do autoteste
 android/        projeto Android do Capacitor (+ plugin Java GalleryPlugin)
 ios/            projeto Xcode do Capacitor (Podfile, Info.plist em português)
-nativo-android/ app Android nativo em Kotlin (v1.2) — mantido
+nativo-android/ app Android nativo em Kotlin (v1.2) — mantido, não alterado
 tools/          gerar catálogo/texturas/ícones/WMM, plugin do Vite, script do autoteste iOS
-dist/           APKs/ícone entregues
+dist/           APKs/IPA/ícone entregues
 ```
 
 ## Compilar
 ```bash
 npm ci
-npm test                      # 35 testes unitários (cor, máscara, sol, declinação, EXIF, geometria...)
+npm test                      # 74 testes unitários (cor, máscara/fusão, rastreio, superfícies, regiões, sol, EXIF...)
 npm run build                 # -> dist-web/ (PWA + fonte do Capacitor)
 # Android
 export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 ANDROID_HOME=/root/android-sdk
@@ -67,33 +141,42 @@ npx cap sync ios && (cd ios/App && pod install)
 VITE_SELFTEST=1 npm run build
 ```
 Testes que usam o navegador (Playwright global): `npm run build && npm run preview &` e então
-`NODE_PATH=$(npm root -g) node web/e2e/e2e.cjs` (32 verificações com câmera falsa) e `web/e2e/native-sim.cjs`
-(15 verificações do caminho nativo, simulando a ponte do Capacitor no Android e no iOS).
+`NODE_PATH=$(npm root -g) node web/e2e/e2e.cjs` (39 verificações com câmera falsa, incluindo Parede/Teto/Piso e Excluir
+objeto), `web/e2e/native-sim.cjs` (15 verificações do caminho nativo, simulando a ponte do Capacitor no Android e no iOS) e
+`web/e2e/shake.cjs` (mão tremendo: 13 verificações; com `SCENES=cenas.json` mede várias fotos com anotação humana).
 
 ## Como foi verificado (e o que NÃO foi)
-**Verificado:** 35 testes unitários; 32 verificações ponta a ponta no Chromium (câmera falsa com foto de quarto: iniciar,
-máscara em tempo real, modos, toque na parede, calibração, luz natural com GPS/sensores simulados, captura dupla sem
-deriva, pincel, salvar com EXIF conferido no PIL, WhatsApp, foto da galeria, perda de contexto WebGL, PWA); 15 verificações
-do caminho nativo com a ponte do Capacitor simulada; o modelo no navegador dá **resultado idêntico ao do Python**
-(57.264 pixels de parede, 0 diferenças); APK inspecionado (permissões, assinatura, conteúdo idêntico ao build testado);
-iOS: o app foi compilado com Xcode 26 e **executado no Simulador do iOS 26.5 (WebKit/WKWebView reais)** pela CI, com o
-autoteste embutido confirmando: `capacitor://localhost` é contexto seguro, `getUserMedia`/geolocalização/permissão de
-movimento existem, WASM SIMD, **WebGL 2 ("Apple GPU")**, o **Worker funciona** no esquema `capacitor://`, o modelo dá o
-**mesmo resultado do Python (57.264 px de parede)** e a pintura funciona (veja `dist/ios-simulador-autoteste.jpg`).
+**Verificado:** 74 testes unitários; 39 verificações ponta a ponta no Chromium (câmera falsa com foto de quarto: iniciar,
+máscara em tempo real, modos, toque na parede, **escolha de superfícies, Excluir objeto (toque e arrasto)**, calibração,
+luz natural com GPS/sensores simulados, captura dupla sem deriva, pincel, salvar com EXIF conferido no PIL, WhatsApp, foto
+da galeria, perda de contexto WebGL, PWA); 13 verificações de mão trêmula (câmera sintética, GPU, modelo e rastreador
+reais; a leitura em cinza da GPU confere com a redução em CPU); 15 verificações do caminho nativo com a ponte do Capacitor
+simulada; o modelo no navegador dá **probabilidades idênticas às do Python** (1024 células, 0 diferenças); APK
+inspecionado (permissões, assinatura, conteúdo idêntico ao build testado); o app iOS é compilado e executado no
+Simulador do iOS (WebKit/WKWebView reais) pela CI, com o autoteste embutido.
 
-**Não verificado (precisa de aparelho real):** câmera, GPS e sensores reais, FPS e consumo de bateria, salvar na galeria
-e abrir o WhatsApp no Android/iPhone, o prompt de permissão de movimento do iOS, o comportamento do WebView em versões
-antigas do sistema. O Simulador do iOS não tem câmera nem sensores, e a inferência lá levou 500–650 ms (VM de Mac na
-nuvem; num iPhone real tende a ser menor).
+**Não verificado (precisa de aparelho real):** câmera, GPS e sensores reais; **tremor real de mão** (os testes usam uma
+câmera sintética que treme sobre fotos paradas: não há desfoque de movimento, obturador rolante nem autoexposição);
+FPS e consumo de bateria; salvar na galeria e abrir o WhatsApp no Android/iPhone; o prompt de permissão de movimento do
+iOS; o comportamento do WebView em versões antigas do sistema. Os números de precisão vêm de fotos do ADE20K, não de
+paredes reais pintadas por clientes.
 
 ## Desempenho esperado e limites
-- O modelo roda em **WASM de 1 thread** (WebView/WKWebView não têm threads sem isolamento cross-origin): ~130–210 ms por
-  máscara em CPU de servidor com a variante "normal" e ~400 ms com a variante `compat` (a que o Safari/iOS usa por não ter
-  relaxed-SIMD). A imagem é desenhada a cada quadro da câmera; só a **máscara** atualiza ~3–7x por segundo (suavizada
-  por EMA + refino de borda guiado pela imagem + giroscópio). O app nativo Kotlin atualiza a máscara ~15 vezes por segundo.
-  Em aparelhos lentos o app reduz sozinho o custo (sem refino de borda e depois menos pixels).
+- O modelo roda em **WASM de 1 thread** (WebView/WKWebView não têm threads sem isolamento cross-origin): ~70 ms por
+  segmentação em CPU de servidor com a variante "normal" (a variante `compat`, usada pelo Safari/iOS por não ter
+  relaxed-SIMD, é mais lenta). A imagem e a **máscara são refeitas a cada quadro da câmera**; só a *segmentação* nova chega
+  umas 8 vezes por segundo, e o rastreio mantém a máscara colada na parede entre elas. Em aparelhos lentos o app reduz
+  sozinho o custo (sem refino de borda e depois menos pixels de rastreio e de tela).
 - Requisitos mínimos: Android 10+ com WebView atual (Chrome 91+ para WASM SIMD); iOS 16.4+ (WASM SIMD, Wake Lock).
-- O modelo é pequeno: pode vazar tinta em objetos claros junto à parede. Há toque-na-parede e pincel para corrigir.
+- **O modelo tem limites:** em ambientes cheios (quarto com beliche, cozinha com armários) confunde parede com porta, cama
+  ou armário. O app é conservador de propósito: no quarto de teste do repositório (beliches, janela e porta) ele pinta ~15%
+  do quadro, enquanto a classe "parede" ocuparia ~23% pelo critério de maior probabilidade; o resto o modelo chama de
+  "porta", "cama" ou "janela". Use o pincel da revisão para restaurar o que faltou e
+  **Excluir objeto** para tirar o que sobrou. **Fachadas e muros externos não são suportados** (o modelo de 32 classes não
+  tem a classe "prédio").
+- **Sem textura para rastrear** (parede branca lisa preenchendo a tela) o app não consegue medir o movimento da imagem: ele
+  só tira 1 px da borda da tinta quando o giroscópio indica que a mão está mexendo. Mudanças bruscas de cena (virar o
+  celular de repente) fazem o app recomeçar do zero: a tinta some por ~0,1–0,2 s até a nova segmentação.
 - É uma **simulação**; a cor na tela depende do brilho/calibração do display (o app avisa sobre brilho e True Tone/Luz Noturna).
 - WhatsApp: no **Android** abre direto a conversa do número com a imagem anexada; no **iPhone** o WhatsApp não aceita
   imagem + contato por link: o app salva o Antes/Depois na galeria e abre a conversa com o texto (anexe pelo clipe 📎).
