@@ -22,18 +22,19 @@ parede mesmo com a mão tremendo** (rastreio de movimento + compensação do atr
 
 | Versão | Pasta | Como obter | Estado |
 |---|---|---|---|
-| **Android (APK)** | `android/` (Capacitor) | `dist/vivacril-teste-de-cor-v2.1.apk` | compilado e inspecionado aqui |
-| **iPhone (IPA)** | `ios/` (Capacitor + Xcode) | `dist/vivacril-teste-de-cor-2.1-sem-assinatura.ipa` (compilado pela CI "Vivacril Teste de Cor (iOS)") | compilado (Xcode 26.6) e **executado no Simulador do iOS**: autoteste OK (`dist/ios-simulador-autoteste-2.1.jpg`) |
+| **Android (APK)** | `android/` (Capacitor) | `dist/vivacril-teste-de-cor-v2.2.apk` | compilado e inspecionado aqui |
+| **iPhone (IPA)** | `ios/` (Capacitor + Xcode) | `dist/vivacril-teste-de-cor-2.2-sem-assinatura.ipa` (compilado pela CI "Vivacril Teste de Cor (iOS)") | compilado (Xcode 26.6) e **executado no Simulador do iOS**: autoteste OK (`dist/ios-simulador-autoteste-2.2.jpg`) |
 | **PWA (iPhone/Android, sem loja)** | `web/` | hospedar `dist-web/` em HTTPS e "Adicionar à Tela de Início" | testado no Chromium |
 | Android nativo (Kotlin) | `nativo-android/` | `dist/vivacril-teste-de-cor-v1.2.apk` | versão anterior, **não alterada** (ver abaixo) |
 
-As versões 2.0 (`dist/vivacril-teste-de-cor-v2.0.apk` e `...-2.0-sem-assinatura.ipa`) continuam na pasta `dist/`.
+As versões anteriores (2.0 e 2.1: `dist/vivacril-teste-de-cor-v2.0.apk`, `...-v2.1.apk` e os `...-2.0-sem-assinatura.ipa` e
+`...-2.1-sem-assinatura.ipa`) continuam na pasta `dist/`.
 
 ### Como instalar no iPhone (escolha uma)
 1. **PWA (mais simples, sem Mac nem conta Apple):** publique a pasta `dist-web/` (gerada por `npm run build`) em qualquer
    hospedagem HTTPS; no iPhone abra no **Safari** → Compartilhar → **Adicionar à Tela de Início**. A câmera, a localização
    e os sensores pedem permissão na primeira vez. Salvar na galeria abre a folha de compartilhar ("Salvar Imagem").
-2. **IPA sem assinatura (sideload):** use `dist/vivacril-teste-de-cor-2.1-sem-assinatura.ipa` (ou o artefato da CI) e instale com
+2. **IPA sem assinatura (sideload):** use `dist/vivacril-teste-de-cor-2.2-sem-assinatura.ipa` (ou o artefato da CI) e instale com
    AltStore ou Sideloadly (assinam com o seu Apple ID; conta gratuita vale 7 dias). No iOS 16+ ative antes o **Modo de
    Desenvolvedor** (Ajustes → Privacidade e Segurança) e, depois de instalar, confie no seu perfil em Ajustes → Geral →
    Gerenciamento de VPN e Dispositivo.
@@ -101,6 +102,9 @@ As exclusões acompanham a cena enquanto a câmera se mexe.
 
 ### Resultados medidos
 
+(Medidos na v2.1. A v2.2 só mexeu na interface — tela cheia, divisória, botões —; a segmentação, o rastreio e a fusão no
+tempo são os mesmos arquivos da v2.1, então estes números continuam valendo.)
+
 **Estático — 561 fotos internas do ADE20K (anotação humana), com o mesmo modelo e o mesmo código do app:**
 
 | | v2.0 (classe mais provável) | v2.1 |
@@ -146,7 +150,8 @@ os tempos serão outros (não medidos).
 ```
 web/            núcleo (index.html, src/, public/ PWA, tests/, e2e/)
   src/core/     cor, calibração, geometria, mask.js (fusão no tempo), surfaces.js (parede/piso/teto + objetos),
-                motion.js + transform.js (rastreio), live.js (junta tudo), regions.js (Excluir objeto)
+                motion.js + transform.js (rastreio), live.js (junta tudo), regions.js (Excluir objeto),
+                divider.js (divisória Antes | Depois: alça, pega sem pulo, ímãs nas bordas e no meio)
 shared/         assets comuns: modelos .tflite, catálogo, texturas, shaders (res/raw), arquivos do autoteste
 android/        projeto Android do Capacitor (+ plugin Java GalleryPlugin)
 ios/            projeto Xcode do Capacitor (Podfile, Info.plist em português)
@@ -184,8 +189,12 @@ inspecionado (permissões, assinatura, conteúdo idêntico ao build testado); iO
 **executado no Simulador do iOS (iPhone 17, WebKit/WKWebView reais)** pela CI, com o autoteste embutido confirmando:
 `capacitor://localhost` é contexto seguro, `getUserMedia`/geolocalização/permissão de movimento existem, WASM SIMD,
 **WebGL 2 ("Apple GPU")**, o **Worker funciona** no esquema `capacitor://`, o modelo dá **probabilidades idênticas às do
-Python** (1024 células, 0 diferenças) e a pintura funciona (veja `dist/ios-simulador-autoteste-2.1.jpg`). O IPA em `dist/` é
-byte a byte o mesmo conteúdo web do build testado.
+Python** (1024 células, 0 diferenças) e a pintura funciona (veja `dist/ios-simulador-autoteste-2.2.jpg`: o app da v2.2
+aberto em tela dividida, com "Dividida" na barra de cima e "Tela cheia" ao lado do obturador; o Simulador só abre o app e roda
+o autoteste, ninguém toca na tela). Na CI da v2.2 a etapa "pintura" do autoteste levou 36 s no Simulador (1,3 s na CI da
+v2.1 e 0,6 s no Chromium local) com o mesmo resultado (Δ da parede 35,6, fora dela 0,52); o código dessa etapa não mudou
+e a causa da demora não foi investigada (a VM da CI demorou 4,8 s só para iniciar o processo de GPU). O IPA em `dist/` tem
+o mesmo conteúdo web do build testado (conferido arquivo a arquivo, mais os dois stubs vazios do Capacitor).
 
 **Não verificado (precisa de aparelho real):** câmera, GPS e sensores reais; **tremor real de mão** (os testes usam uma
 câmera sintética que treme sobre fotos paradas: não há desfoque de movimento, obturador rolante nem autoexposição);
@@ -198,8 +207,9 @@ do ADE20K, não de paredes reais pintadas por clientes.
 ## Desempenho esperado e limites
 - O modelo roda em **WASM de 1 thread** (WebView/WKWebView não têm threads sem isolamento cross-origin): ~70 ms por
   segmentação em CPU de servidor com a variante "normal"; a variante `compat`, usada pelo Safari/iOS por não ter
-  relaxed-SIMD, é mais lenta: **350 ms (mediana; mínimo 278 ms) no Simulador do iOS** da CI, contra 500–650 ms da v2.0 na
-  mesma CI (VM de Mac na nuvem; num iPhone real tende a ser menor, mas não foi medido). A imagem e a **máscara são refeitas a cada quadro da câmera**; só a *segmentação* nova chega
+  relaxed-SIMD, é mais lenta: **350–400 ms (mediana; v2.1: 350 ms, v2.2: 399 ms; mínimo 278–329 ms) no Simulador do iOS** da
+  CI, contra 500–650 ms da v2.0 na mesma CI (VM de Mac na nuvem, com variação de uma execução para outra; num iPhone real
+  tende a ser menor, mas não foi medido). A imagem e a **máscara são refeitas a cada quadro da câmera**; só a *segmentação* nova chega
   umas 8 vezes por segundo, e o rastreio mantém a máscara colada na parede entre elas. Em aparelhos lentos o app reduz
   sozinho o custo (sem refino de borda e depois menos pixels de rastreio e de tela).
 - Requisitos mínimos: Android 10+ com WebView atual (Chrome 91+ para WASM SIMD); iOS 16.4+ (WASM SIMD, Wake Lock).
