@@ -480,7 +480,7 @@ public class UiTest {
         if (what.equals("all") || what.equals("monkey")) {
             int runs = Integer.getInteger("runs", 6), nf = Integer.getInteger("nf", 400);
             for (int i = 0; i < runs; i++) {
-                final int[] s = sizes[i % sizes.length]; final boolean vv = i % 2 == 0; final long seed = 1000 + i;
+                final int[] s = sizes[i % sizes.length]; final boolean vv = i % 2 == 0; final long seed = Long.getLong("seed", 1000L) + i;
                 run("monkey #" + i + " " + s[0] + "x" + s[1] + (vv ? " vert" : " horiz") + " seed " + seed, () -> monkey(s[0], s[1], vv, seed, nf));
             }
         }
