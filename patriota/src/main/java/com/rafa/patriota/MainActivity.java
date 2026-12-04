@@ -12,10 +12,21 @@ import android.view.WindowManager;
 public class MainActivity extends Activity {
 
     private GameView gameView;
+    private static boolean handlerSet;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // um erro numa thread de rede (Bluetooth/Wi-Fi) encerra só a conexão, não o jogo inteiro
+        if (!handlerSet) {
+            handlerSet = true;
+            final Thread.UncaughtExceptionHandler prev = Thread.getDefaultUncaughtExceptionHandler();
+            Thread.setDefaultUncaughtExceptionHandler((th, ex) -> {
+                String n = th.getName();
+                if (n != null && (n.startsWith("bt-") || n.startsWith("wifi-"))) android.util.Log.e("Patriota", "erro na thread " + n, ex);
+                else if (prev != null) prev.uncaughtException(th, ex);
+            });
+        }
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         // a tela inteira é usada, inclusive atrás do recorte da câmera
         if (Build.VERSION.SDK_INT >= 28) {

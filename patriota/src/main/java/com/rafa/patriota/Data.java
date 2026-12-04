@@ -149,6 +149,8 @@ final class Data {
         boolean jet, horse;
         Stage(String id, String title, String briefing) { this.id = id; this.title = title; this.briefing = briefing; }
         Stage seg(Seg s) { segs.add(s); return this; }
+        /** tema do cenário nas telas de briefing/lista; a fase do jet-ski não tem segmentos (o fundo é o lago). */
+        int theme0() { return segs.isEmpty() ? TH_PAULISTA : segs.get(0).theme; }
         Stage jet() { jet = true; return this; }
         Stage horse() { horse = true; return this; }
     }

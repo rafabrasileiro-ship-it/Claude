@@ -151,23 +151,32 @@ final class GameView extends View {
     }
 
     // ---------------------------------------------------------------- ciclo de vida
-    void pause() {
+    void pause() { try { pause0(); } catch (Throwable t) { crash(t); } }
+
+    private void pause0() {
         running = false;
         sfx.pauseAll();
         if (screen == SC_PLAY) screen = SC_PAUSE;
         resetTouch();
     }
 
-    void resume() {
+    void resume() { try { resume0(); } catch (Throwable t) { crash(t); } }
+
+    private void resume0() {
         running = true;
         last = System.nanoTime();
         sfx.resumeAll();
         postInvalidateOnAnimation();
     }
 
-    void release() { net.close(); sfx.release(); }
+    void release() {
+        try { net.close(); } catch (Throwable ignored) { }
+        try { sfx.release(); } catch (Throwable ignored) { }
+    }
 
-    boolean onBack() {
+    boolean onBack() { try { return onBack0(); } catch (Throwable t) { crash(t); return true; } }
+
+    private boolean onBack0() {
         switch (screen) {
             case SC_PLAY: screen = SC_PAUSE; resetTouch(); return true;
             case SC_PAUSE: screen = SC_PLAY; last = System.nanoTime(); return true;
@@ -259,8 +268,66 @@ final class GameView extends View {
         }
     }
 
+    // ---------------------------------------------------------------- proteção contra erros
+    // Um erro inesperado numa tela não pode derrubar o aplicativo: o jogo registra, volta ao menu principal e segue.
+    private String crashMsg = "";
+    private float crashT;
+    private int crashRun;          // quadros seguidos com erro
+    private boolean crashed;       // erros repetidos: mostra uma tela simples de aviso até o toque
+
+    private void crash(Throwable t) {
+        try {
+            android.util.Log.e("Patriota", "erro recuperado", t);
+            String where = "";
+            for (StackTraceElement e : t.getStackTrace()) {
+                String cn = e.getClassName();
+                if (cn.startsWith("com.rafa.patriota")) { where = " em " + cn.substring(cn.lastIndexOf('.') + 1) + "." + e.getMethodName() + ":" + e.getLineNumber(); break; }
+            }
+            crashMsg = t.getClass().getSimpleName() + where;
+            crashT = 10f;
+            crashRun++;
+            if (crashRun >= 3) crashed = true;
+            try { net.close(); } catch (Throwable ignored) { }
+            coop = false; game.mirror = false; game.local = 0; game.np = 1; relay.rec = false; partnerHero = -1; coopSub = 0;
+            jetMode = false; jet.mirror = false;
+            Draw.noShadow = false; Draw.atkArm = 0; R3.neutral();
+            screen = SC_MENU; screenT = 0; last = System.nanoTime();
+            try { resetTouch(); sfx.music(2); } catch (Throwable ignored) { }
+            postInvalidateOnAnimation();
+        } catch (Throwable ignored) { }
+    }
+
+    /** aviso de erro recuperado (rodapé do menu). */
+    private void drawCrashNote(Canvas c, float dt) {
+        if (crashT <= 0) return;
+        crashT -= dt;
+        float y1 = ey1;
+        Draw.rect(c, 0xCC000000, ex0, y1 - 44, ex1, y1);
+        Draw.text(c, "O jogo se recuperou de um erro e voltou ao menu.", 400, y1 - 27, 13, 0xFFFFD400, Paint.Align.CENTER);
+        Draw.text(c, crashMsg, 400, y1 - 11, 11, 0xFFDDDDDD, Paint.Align.CENTER);
+    }
+
     // ---------------------------------------------------------------- desenho
     @Override protected void onDraw(Canvas c) {
+        int saved = c.getSaveCount();
+        try {
+            if (crashed) {
+                c.drawColor(0xFF000000);
+                Draw.text(c, "O jogo encontrou um erro", vw / 2f, vh / 2f - vh * 0.03f, Math.max(14, Math.min(vw, vh) * 0.05f), 0xFFFFD400, Paint.Align.CENTER);
+                Draw.text(c, crashMsg, vw / 2f, vh / 2f + vh * 0.01f, Math.max(10, Math.min(vw, vh) * 0.032f), 0xFFDDDDDD, Paint.Align.CENTER);
+                Draw.text(c, "Toque na tela para tentar de novo", vw / 2f, vh / 2f + vh * 0.06f, Math.max(12, Math.min(vw, vh) * 0.04f), 0xFFFFFFFF, Paint.Align.CENTER);
+                postInvalidateOnAnimation();
+                return;
+            }
+            drawFrame(c);
+            crashRun = 0;
+        } catch (Throwable t) {
+            try { c.restoreToCount(saved); } catch (Throwable ignored) { }
+            crash(t);
+        }
+    }
+
+    private void drawFrame(Canvas c) {
         long now = System.nanoTime();
         float dt = Math.min(0.05f, (now - last) / 1e9f);
         last = now;
@@ -304,6 +371,7 @@ final class GameView extends View {
             case SC_BRIEF: drawBrief(c, dt); break;
             default: break;
         }
+        drawCrashNote(c, dt);
         c.restore();
         postInvalidateOnAnimation();
     }
@@ -386,7 +454,9 @@ final class GameView extends View {
         return true;
     }
 
-    void onBtPermission(boolean ok) {
+    void onBtPermission(boolean ok) { try { onBtPermission0(ok); } catch (Throwable t) { crash(t); } }
+
+    private void onBtPermission0(boolean ok) {
         int a = pendingBt; pendingBt = 0;
         if (!ok) { coopMsg("Sem a permissão de Bluetooth não dá para jogar em dupla."); return; }
         if (a == 1) startHost(); else if (a == 2) openDevices();
@@ -620,7 +690,7 @@ final class GameView extends View {
     private void drawBriefP(Canvas c, float dt) {
         float T = ey0, H = ey1 - ey0;
         Data.Stage st = Data.STAGES.get(stageSel);
-        bgDesign(c, st.jet, st.segs.get(0).theme, screenT * (st.jet ? 40 : 20), screenT);
+        bgDesign(c, st.jet, st.theme0(), screenT * (st.jet ? 40 : 20), screenT);
         fill(c, 0xAA000000);
         Draw.text(c, "MISSÃO " + st.id, 400, T + 80, 44, 0xFFFFD400, Paint.Align.CENTER);
         Draw.wrapText(c, st.title, 60, T + 120, 680, 24, 0xFFFFFFFF);
@@ -641,8 +711,10 @@ final class GameView extends View {
         Draw.rect(c, 0xCC101810, 300, py0, 780, py0 + ph + 60);
         wrap(c, full.substring(0, cnt), 316, py0 + 34, 450, 20, 0xFFFFFFFF, Paint.Align.LEFT);
         float y = py0 + ph + 110;
-        Draw.wrapText(c, "Controles: analógico à esquerda (para cima avança) • A soco (segure 1s = onda de choque) • B pulo (B+A voadora)", 40, y, 720, 16, 0xFFDDDDDD);
-        Draw.wrapText(c, "C agarrar/pegar arma (perto do inimigo: A soca, direção+A arremessa) • D especial (gasta 50 de Patriotismo)", 40, y + 70, 720, 16, 0xFFDDDDDD);
+        Draw.wrapText(c, st.jet ? "Controles: analógico à esquerda (para cima avança) • A bate de frente nas baleias • B pula as ondas"
+                : "Controles: analógico à esquerda (para cima avança) • A soco (segure 1s = onda de choque) • B pulo (B+A voadora)", 40, y, 720, 16, 0xFFDDDDDD);
+        Draw.wrapText(c, st.jet ? "C turbo • D chama os patriotas de jet-ski (gasta 50 de Patriotismo)"
+                : "C agarrar/pegar arma (perto do inimigo: A soca, direção+A arremessa) • D especial (gasta 50 de Patriotismo)", 40, y + 70, 720, 16, 0xFFDDDDDD);
         Draw.text(c, coop ? "Dupla: " + Data.HERO_NAME[hero] + " + " + (partnerHero >= 0 ? Data.HERO_NAME[partnerHero] : "(amigo escolhendo...)") : "Personagem: " + Data.HERO_NAME[hero], 400, y + 160, 20, 0xFFFFD400, Paint.Align.CENTER);
         float by = ey1 - 110;
         addBtn(c, B_BACK, 40, by, 380, by + 80, "VOLTAR", true, 0xFF7B1FA2);
@@ -856,7 +928,7 @@ final class GameView extends View {
     private void drawBrief(Canvas c, float dt) {
         if (port) { drawBriefP(c, dt); return; }
         Data.Stage st = Data.STAGES.get(stageSel);
-        bgDesign(c, st.jet, st.segs.get(0).theme, screenT * (st.jet ? 40 : 20), screenT);
+        bgDesign(c, st.jet, st.theme0(), screenT * (st.jet ? 40 : 20), screenT);
         fill(c, 0xAA000000);
         Draw.text(c, "MISSÃO " + st.id, 400, 44, 30, 0xFFFFD400, Paint.Align.CENTER);
         Draw.text(c, st.title, 400, 72, 18, 0xFFFFFFFF, Paint.Align.CENTER);
@@ -877,8 +949,10 @@ final class GameView extends View {
         Draw.rect(c, 0xCC101810, 210, 95, 770, 255);
         wrap(c, full.substring(0, cnt), 226, 125, 530, 19, 0xFFFFFFFF, Paint.Align.LEFT);
         // dicas de controle
-        Draw.text(c, "Controles: analógico à esquerda • A soco (segure 1s = onda de choque) • B pulo (B+A voadora)", 400, 322, 13, 0xFFDDDDDD, Paint.Align.CENTER);
-        Draw.text(c, "C agarrar/pegar arma (perto do inimigo: A soca, direção+A arremessa) • D especial (gasta 50 de Patriotismo)", 400, 342, 13, 0xFFDDDDDD, Paint.Align.CENTER);
+        Draw.text(c, st.jet ? "Controles: analógico à esquerda • A bate de frente nas baleias • B pula as ondas • C turbo"
+                : "Controles: analógico à esquerda • A soco (segure 1s = onda de choque) • B pulo (B+A voadora)", 400, 322, 13, 0xFFDDDDDD, Paint.Align.CENTER);
+        Draw.text(c, st.jet ? "D chama os patriotas de jet-ski (gasta 50 de Patriotismo)"
+                : "C agarrar/pegar arma (perto do inimigo: A soca, direção+A arremessa) • D especial (gasta 50 de Patriotismo)", 400, 342, 13, 0xFFDDDDDD, Paint.Align.CENTER);
         Draw.text(c, coop ? "Dupla: " + Data.HERO_NAME[hero] + " + " + (partnerHero >= 0 ? Data.HERO_NAME[partnerHero] : "(amigo escolhendo...)") : "Personagem: " + Data.HERO_NAME[hero], 400, 372, 15, 0xFFFFD400, Paint.Align.CENTER);
         addBtn(c, B_BACK, 30, 392, 210, 440, "VOLTAR", true, 0xFF7B1FA2);
         addBtn(c, B_NEXT, 560, 392, 770, 440, cnt < full.length() ? "AVANÇAR ▶▶" : "AVANÇAR ▶", !coop || partnerHero >= 0, 0xFF1B8F3A);
@@ -1112,7 +1186,12 @@ final class GameView extends View {
         c.save(); c.translate(lm, 0);
         Draw.rect(c, 0xFF223322, 8, 8, 66, 66);
         c.save(); c.clipRect(8, 8, 66, 66);
-        R3.icon(c, heroLooks[j.hero], 30, 278, 1.5f, 0, Draw.P_IDLE);
+        Draw.Look hl = heroLooks[j.hero];
+        float hs0 = hl.scale; hl.scale = 1.5f;
+        Draw.noShadow = true;
+        R3.icon(c, hl, 30, 278, 1.5f, 0, Draw.P_IDLE);
+        Draw.noShadow = false;
+        hl.scale = hs0;
         c.restore();
         Draw.P.setStyle(Paint.Style.STROKE); Draw.P.setStrokeWidth(3); Draw.P.setColor(0xFFFFD400);
         c.drawRect(8, 8, 66, 66, Draw.P); Draw.P.setStyle(Paint.Style.FILL);
@@ -1139,7 +1218,7 @@ final class GameView extends View {
         Draw.rect(c, 0xFF1B8F3A, 292, 12, 292 + 316 * j.progress(), 22);
         Draw.circle(c, 0xFFFFD400, 292 + 316 * j.progress(), 17, 7);
         Draw.text(c, "TRAVESSIA DO LAGO", 450, 40, 12, 0xFFFFFFFF, Paint.Align.CENTER);
-        Draw.text(c, "CAIS", 622, 22, 11, 0xFFFFD400, Paint.Align.LEFT);
+        Draw.text(c, "CAIS", 610, 40, 11, 0xFFFFD400, Paint.Align.RIGHT);
         if (j.specialT > 0) Draw.text(c, "PATRIOTAS DE JET-SKI!", 400, 70, 20, 0xFFFFE082, Paint.Align.CENTER);
         if (j.time < 6f) Draw.text(c, "A bater de frente • B pula • C turbo • D chama os patriotas", 400, port ? 100 : 436, 13, 0xFFFFFFFF, Paint.Align.CENTER);
         c.restore();
@@ -1372,6 +1451,14 @@ final class GameView extends View {
 
     // ---------------------------------------------------------------- toque
     @Override public boolean onTouchEvent(MotionEvent e) {
+        try {
+            if (crashed) { if (e.getActionMasked() == MotionEvent.ACTION_UP) { crashed = false; crashRun = 0; last = System.nanoTime(); } return true; }
+            touch0(e);
+        } catch (Throwable t) { crash(t); }
+        return true;
+    }
+
+    private void touch0(MotionEvent e) {
         int a = e.getActionMasked();
         int idx = e.getActionIndex();
         switch (a) {
@@ -1391,7 +1478,6 @@ final class GameView extends View {
                 break;
             default: break;
         }
-        return true;
     }
 
     private float vx(float x) { return (x - ox) / sc; }

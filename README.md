@@ -55,3 +55,4 @@ Compilar local: `./gradlew :patriota:assembleRelease` → `patriota/build/output
 - Herói Flávio Bonossauro, filho de Jair, um pouco mais musculoso (mais vida e dano; especial Motociata).
 
 - Tela cheia em qualquer aparelho (a área visível acompanha a proporção da tela, ex.: 20:9) e modo vertical (celular em pé, herói avança de baixo para cima), escolhidos no menu principal.
+- Proteção contra erros: se algo inesperado acontecer numa tela, o jogo registra o erro, volta ao menu principal (mostrando o motivo no rodapé) e continua, em vez de fechar o aplicativo.
