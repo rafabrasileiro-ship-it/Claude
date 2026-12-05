@@ -1,0 +1,27 @@
+POEIRA VERMELHA 2.0
+===================
+
+COMO GERAR O APK (em um computador)
+1. Instale o Android Studio.
+2. Extraia este zip.
+3. Android Studio > Open > escolha a pasta poeira-vermelha e espere sincronizar.
+4. Menu Build > Build App Bundle(s) / APK(s) > Build APK(s).
+   (ou, pelo terminal: gradle assembleDebug)
+5. O arquivo fica em app/build/outputs/apk/debug/app-debug.apk
+6. Passe para o celular, toque nele e permita instalar de fontes desconhecidas.
+
+O jogo agora funciona SEM internet: o motor 3D (three.js r128) e a fonte
+(Rye, licença OFL) vão dentro do APK. O progresso é salvo automaticamente.
+
+TESTAR NO COMPUTADOR
+Abra um servidor na pasta app/src/main/assets (ex.: python3 -m http.server)
+e acesse http://localhost:8000. Opções: ?fps mostra quadros por segundo.
+
+CONTROLES
+Celular: analógico à esquerda; arraste a tela para olhar; MIRAR, ATIRAR,
+RECARREGAR, trocar arma, CORRER, cavalo, SANGUE FRIO, AÇÃO e menu (II).
+PC: WASD mover, mouse olhar, botão direito mirar, esquerdo atirar,
+Shift correr, R recarregar, Q trocar arma (ou 1/2/3), V Sangue Frio,
+E cavalo (montar/descer/chamar), F ação, H curar, G beber, P/Esc pausa.
+
+Veja ENGENHARIA_REVERSA.md para os detalhes técnicos.
