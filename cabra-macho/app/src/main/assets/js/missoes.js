@@ -207,6 +207,8 @@ function volanteHunt() { // quem impõe medo é caçado pela volante
 function updateLaw(dt) {
   const P = PL.a;
   if (!LAW.wanted) {
+    LAW.huntT = 0;
+    if (LAW.bounty > 0 && !townAt(P.pos)) LAW.bounty = Math.max(0, LAW.bounty - 1.5 * dt); // a volante vai esquecendo o seu nome
     if (LAW.bounty > 0 && P.alive && !PL.room && townAt(P.pos)) { LAW.recogT += dt; if (LAW.recogT > 10) { LAW.recogT = 0; LAW.wanted = true; LAW.waves = 0; LAW.at.x = P.pos.x; LAW.at.z = P.pos.z; LAW.spawnT = 2; LAW.lostT = 0; HUD.big('Você foi reconhecido!'); } }
     else LAW.recogT = Math.max(0, LAW.recogT - dt);
     // Temor alto atrai patrulhas da volante
@@ -217,9 +219,9 @@ function updateLaw(dt) {
   LAW.spawnT -= dt; let n = 0, seen = false;
   for (const a of ACT) if (a.role === 'law' && a.alive) { n++; if (a.sees) seen = true; }
   if (LAW.spawnT <= 0 && n < 4 && LAW.waves < 3 && flat(P.pos, LAW.at) < 150) { spawnLaw(n < 2 ? 3 : 2); LAW.waves++; LAW.spawnT = 24; }
-  LAW.lostT = seen ? 0 : LAW.lostT + dt;
-  if (LAW.lostT > 25) {
-    LAW.wanted = false; G.loot = 0; HUD.toast('Você despistou a volante.', 3); calmBanker();
+  LAW.lostT = seen ? 0 : LAW.lostT + dt; LAW.huntT = (LAW.huntT || 0) + dt;
+  if (LAW.lostT > 12 || LAW.huntT > 75) { // some da vista por 12 s, ou a caçada dura 75 s: a volante desiste
+    LAW.bounty = Math.floor(LAW.bounty * .5); LAW.wanted = false; G.loot = 0; HUD.toast('A volante desistiu de você.', 3); calmBanker();
     for (const a of ACT) if (a.role === 'law' && a.alive) { a.st = 'leave'; a.hostile = false; a.cover = null; }
   }
 }
