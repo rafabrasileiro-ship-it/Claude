@@ -1,0 +1,43 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Versão sobe sozinha a cada build do GitHub Actions; local usa 1.
+def buildNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+def ciKeystore = System.getenv('METAL_KEYSTORE')
+
+android {
+    namespace 'com.rafa.metalracing'
+    compileSdk 34
+
+    signingConfigs {
+        if (ciKeystore) {
+            release {
+                storeFile file(ciKeystore)
+                storePassword System.getenv('METAL_STORE_PASS')
+                keyAlias 'metal'
+                keyPassword System.getenv('METAL_STORE_PASS')
+            }
+        }
+    }
+
+    defaultConfig {
+        applicationId 'com.rafa.metalracing'
+        minSdk 24
+        targetSdk 34
+        versionCode buildNumber
+        versionName "1.0.${buildNumber}"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ciKeystore ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

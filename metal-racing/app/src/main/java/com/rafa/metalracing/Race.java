@@ -1,0 +1,494 @@
+package com.rafa.metalracing;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
+/** Simulação completa da corrida (host / solo). No modo cliente só simula o carro local. */
+final class Race {
+    static final int P_BULLET = 0, P_PLASMA = 1, P_RAIL = 2, P_MISSILE = 3, P_MORTAR = 4;
+    static final int H_MINE = 0, H_OIL = 1, H_NAPALM = 2;
+    static final int SFX_SHOT = 0, SFX_MISSILE = 1, SFX_BOOM = 2, SFX_PICK = 3, SFX_HIT = 4, SFX_NITRO = 5, SFX_BEEP = 6, SFX_GO = 7, SFX_RAIL = 8, SFX_EMP = 9;
+
+    static final class Proj {
+        int type, owner, target = -1, bounces; float x, y, z, vx, vy, vz, ttl; boolean alive = true; int hitMask;
+    }
+    static final class Hazard {
+        int type, owner; float x, y, r, ttl, arm;
+    }
+
+    interface Listener {
+        void say(int prio, String text);
+        void popup(float x, float y, String text, int color);
+        void explosion(float x, float y, float r);
+        void sfx(int id);
+    }
+
+    /** Eventos que precisam ir pela rede para jogadores remotos. */
+    interface NetListener extends Listener {
+        void impulse(Car c, float dvx, float dvy, float dvz);
+        void slick(Car c);
+        void pickup(Car c, int type);
+        void respawned(Car c);
+    }
+
+    final Track track;
+    final Catalog.Planet pl;
+    final int planet, div;
+    final List<Car> cars = new ArrayList<>();
+    final List<Proj> projs = new ArrayList<>();
+    final List<Hazard> hazards = new ArrayList<>();
+    final float[] pickT;
+    final boolean[] pickOn;
+    final Random rnd;
+    final boolean client;
+    final int laps;
+    Listener ui;
+    NetListener net;
+    float countdown = 3.6f, time;
+    int phase; // 0 contagem, 1 corrida, 2 encerrando, 3 fim
+    float endT;
+    final List<Car> finishOrder = new ArrayList<>();
+    int leaderId = -1; float leaderSayT;
+    final int[] lapLeader = new int[12];
+    int localId = 0;
+    float sayCool;
+    float hudShake;
+
+    Race(int planet, int div, int raceIdx, boolean client, long seed, int laps) {
+        this.planet = planet; this.div = div; this.client = client; this.laps = laps;
+        pl = Catalog.PLANETS[planet];
+        track = new Track(planet, raceIdx);
+        pickT = new float[track.pkIdx.length]; pickOn = new boolean[track.pkIdx.length];
+        java.util.Arrays.fill(pickOn, true);
+        rnd = new Random(seed);
+        java.util.Arrays.fill(lapLeader, -1);
+    }
+
+    Car addCar(Car c, int gridPos) {
+        cars.add(c);
+        int row = gridPos / 2, col = gridPos % 2;
+        int idx = track.wrap(-4 - row * 3);
+        float off = col == 0 ? -4f : 4f;
+        float h = track.headingAt(idx);
+        c.refill(pl);
+        c.place(track.px[idx] + track.nx[idx] * off, track.py[idx] + track.ny[idx] * off, h);
+        c.idx = idx;
+        track.project(c.x, c.y, -1, c.pr);
+        c.lastF = c.pr.idxF; c.progress = -(float) (4 + row * 3) ; c.lastSafe = idx;
+        c.invuln = 0;
+        return c;
+    }
+
+    Car byId(int id) { for (Car c : cars) if (c.id == id) return c; return null; }
+
+    void say(int prio, String t) { if (ui != null) ui.say(prio, t); if (net != null) net.say(prio, t); }
+    void popup(float x, float y, String t, int col) { if (ui != null) ui.popup(x, y, t, col); if (net != null) net.popup(x, y, t, col); }
+    void sfx(int id) { if (ui != null) ui.sfx(id); }
+    void boom(float x, float y, float r) {
+        if (ui != null) { ui.explosion(x, y, r); ui.sfx(SFX_BOOM); }
+        if (net != null) net.explosion(x, y, r);
+    }
+
+    // ---------------------------------------------------------------- disparo
+    /** Consome recursos/cooldown localmente. Retorna true se o disparo deve acontecer. */
+    boolean tryFire(Car c, int slot) {
+        if (!c.alive || phase == 0 || c.fell) return false;
+        int w = c.lo.weapon[slot];
+        if (w < 0 || c.cd[slot] > 0) return false;
+        Catalog.Weapon wd = Catalog.WEAPONS[slot][w];
+        if (slot == Catalog.PRIMARY) {
+            if (c.overheated) return false;
+            float heatPer = (w == Catalog.W_VULCAN ? 0.045f : w == Catalog.W_PLASMA ? 0.10f : 0.25f) * pl.heat / (0.7f + 0.3f * c.recharge);
+            c.heat += heatPer;
+            if (c.heat >= 1f) { c.overheated = true; c.heat = 1f; }
+        } else if (slot == Catalog.ORDNANCE || slot == Catalog.REAR) {
+            if (c.ammo[slot] <= 0) return false;
+            c.ammo[slot]--;
+        } else return false;
+        c.cd[slot] = wd.cooldown;
+        return true;
+    }
+
+    /** Cria o efeito do disparo (host / solo). */
+    void spawnFire(Car c, int slot, float x, float y, float yaw, float vx, float vy) {
+        int w = c.lo.weapon[slot];
+        if (w < 0) return;
+        float fx = (float) Math.cos(yaw), fy = (float) Math.sin(yaw);
+        float sp = (float) Math.hypot(vx, vy);
+        if (slot == Catalog.PRIMARY) {
+            Proj p = new Proj();
+            p.owner = c.id; p.z = c.z + 0.9f;
+            float side = (rnd.nextBoolean() ? 0.7f : -0.7f);
+            p.x = x + fx * 2.2f - fy * side; p.y = y + fy * 2.2f + fx * side;
+            if (w == Catalog.W_VULCAN) { p.type = P_BULLET; p.vx = fx * 125f + vx * 0.4f; p.vy = fy * 125f + vy * 0.4f; p.ttl = 0.8f; sfx(SFX_SHOT); }
+            else if (w == Catalog.W_PLASMA) { p.type = P_PLASMA; p.vx = fx * 95f + vx * 0.4f; p.vy = fy * 95f + vy * 0.4f; p.ttl = 1.1f; sfx(SFX_SHOT); }
+            else { p.type = P_RAIL; p.vx = fx * 260f; p.vy = fy * 260f; p.ttl = 0.55f; p.x = x + fx * 2f; p.y = y + fy * 2f; sfx(SFX_RAIL); }
+            projs.add(p);
+        } else if (slot == Catalog.ORDNANCE) {
+            if (w == Catalog.W_MISSILE) {
+                Proj p = new Proj(); p.type = P_MISSILE; p.owner = c.id; p.x = x + fx * 2.4f; p.y = y + fy * 2.4f; p.z = c.z + 0.8f;
+                p.vx = fx * (sp + 35f); p.vy = fy * (sp + 35f); p.ttl = 3.5f;
+                float best = 1e9f;
+                for (Car o : cars) {
+                    if (o == c || !o.alive) continue;
+                    float dx = o.x - x, dy = o.y - y, dist = (float) Math.hypot(dx, dy);
+                    if (dist > 150f || dist < 3f) continue;
+                    float ang = Math.abs(Car.wrapAngle((float) Math.atan2(dy, dx) - yaw));
+                    if (ang < Math.toRadians(35) && dist < best) { best = dist; p.target = o.id; }
+                }
+                projs.add(p); sfx(SFX_MISSILE);
+            } else if (w == Catalog.W_MORTAR) {
+                for (int k = 0; k < 2; k++) {
+                    Proj p = new Proj(); p.type = P_MORTAR; p.owner = c.id; p.x = x + fx * 2f; p.y = y + fy * 2f; p.z = c.z + 1f;
+                    float spread = (k == 0 ? -0.08f : 0.08f);
+                    float a = yaw + spread;
+                    p.vx = (float) Math.cos(a) * (sp + 38f); p.vy = (float) Math.sin(a) * (sp + 38f); p.vz = 12f + k * 2f; p.ttl = 4f;
+                    projs.add(p);
+                }
+                sfx(SFX_MISSILE);
+            } else {
+                for (Car o : cars) {
+                    if (o == c || !o.alive) continue;
+                    float dx = o.x - x, dy = o.y - y, dist = (float) Math.hypot(dx, dy);
+                    float ang = Math.abs(Car.wrapAngle((float) Math.atan2(dy, dx) - yaw));
+                    if (dist < 34f && ang < Math.toRadians(40)) { o.empT = 2.5f; o.nitroT = 0; popupAt(o, "EMP!", 0xFF40C4FF); }
+                }
+                projs.add(emp(c.x, c.y));
+                sfx(SFX_EMP);
+            }
+        } else if (slot == Catalog.REAR) {
+            if (w == Catalog.W_FLAK) {
+                c.shieldT = 3f;
+                for (Proj p : projs) if ((p.type == P_MISSILE || p.type == P_MORTAR) && p.owner != c.id && Math.hypot(p.x - x, p.y - y) < 16f) p.alive = false;
+                for (Car o : cars) {
+                    if (o == c || !o.alive) continue;
+                    float dx = o.x - x, dy = o.y - y;
+                    if (Math.hypot(dx, dy) < 10f && dx * fx + dy * fy < 0) { dmg(o, 20f, Car.EXPL, c.id, 0); }
+                }
+                boomSmall(x, y);
+            } else {
+                Hazard h = new Hazard(); h.owner = c.id; h.x = x - fx * 3.4f; h.y = y - fy * 3.4f;
+                if (w == Catalog.W_MINE) { h.type = H_MINE; h.r = 2.8f; h.ttl = 40f; h.arm = 0.4f; }
+                else if (w == Catalog.W_OIL) { h.type = H_OIL; h.r = 5.5f; h.ttl = 4f; }
+                else { h.type = H_NAPALM; h.r = 5.0f; h.ttl = 4f; }
+                hazards.add(h);
+            }
+        }
+    }
+
+    private Proj emp(float x, float y) { Proj p = new Proj(); p.type = -1; p.x = x; p.y = y; p.ttl = 0.01f; p.alive = false; return p; }
+    private void boomSmall(float x, float y) { if (ui != null) ui.explosion(x, y, 8f); if (net != null) net.explosion(x, y, 8f); }
+    private void popupAt(Car c, String t, int col) { popup(c.x, c.y, t, col); }
+
+    // ---------------------------------------------------------------- dano
+    void dmg(Car c, float amt, int kind, int owner, float ignoreKin) {
+        if (c == null || !c.alive) return;
+        float d = c.damage(amt, kind, ignoreKin);
+        if (d > 0 && owner >= 0 && owner != c.id) { c.lastHitBy = owner; c.lastHitT = time; }
+        if (d > 0 && c.local) hudShake = Math.min(1f, hudShake + d / 40f);
+        if (c.hp <= 0 && !client) destroy(c);
+    }
+
+    void destroy(Car c) {
+        if (!c.alive) return;
+        c.alive = false; c.hp = 0; c.respawnT = 2.5f; c.deaths++;
+        c.vx = c.vy = 0;
+        boom(c.x, c.y, 11f);
+        Car k = (c.lastHitBy >= 0 && time - c.lastHitT < 6f) ? byId(c.lastHitBy) : null;
+        if (c.fell) {
+            say(5, c.name + " is in another time zone!");
+        } else if (k != null && k != c) {
+            say(6, k.name + (k.kills % 2 == 0 ? " scores a first-place knockout!" : " blows " + c.name + " away!"));
+        } else say(4, c.name + " gets blown away!");
+        if (k != null && k != c) {
+            k.kills++; k.attackBonus++; k.cashRace += 1000;
+            popup(k.x, k.y, "Attack Bonus! $1,000", 0xFFFFD54F);
+        }
+        c.lastHitBy = -1;
+    }
+
+    void respawn(Car c) {
+        int i = c.fell ? track.wrap(c.lastSafe - 12) : c.lastSafe;
+        track.project(track.px[i], track.py[i], i, c.pr);
+        c.place(track.px[i], track.py[i], track.headingAt(i));
+        c.vx = (float) Math.cos(c.yaw) * 14f; c.vy = (float) Math.sin(c.yaw) * 14f;
+        c.hp = c.maxHp; c.alive = true; c.invuln = 2.2f;
+        c.fell = false; c.idx = i;
+        float d = c.pr.idxF - c.lastF;
+        if (d > track.n / 2f) d -= track.n; else if (d < -track.n / 2f) d += track.n;
+        c.progress += d; c.lastF = c.pr.idxF;
+        c.heat = 0; c.overheated = false;
+    }
+
+    void explode(float x, float y, float r, float dmgAmt, int owner, boolean selfHit, float launch) {
+        boom(x, y, r);
+        for (Car c : cars) {
+            if (!c.alive) continue;
+            if (c.id == owner && !selfHit) continue;
+            float d = (float) Math.hypot(c.x - x, c.y - y);
+            if (d > r + 1.2f) continue;
+            float f = 1f - Math.min(1f, d / (r + 1.2f)) * 0.55f;
+            dmg(c, dmgAmt * f, Car.EXPL, owner, 0);
+            float nx = d > 0.1f ? (c.x - x) / d : 0f, ny = d > 0.1f ? (c.y - y) / d : 1f;
+            if (!c.remote) { c.vx += nx * 9f * f; c.vy += ny * 9f * f; if (launch > 0) { c.vz = launch * f; c.grounded = false; c.z += 0.2f; } }
+            else if (net != null) net.impulse(c, nx * 9f * f, ny * 9f * f, launch * f);
+        }
+    }
+
+    // ---------------------------------------------------------------- passo
+    void step(float dt) {
+        if (phase == 0) {
+            float prev = countdown;
+            countdown -= dt;
+            if ((int) Math.ceil(prev) != (int) Math.ceil(countdown) && countdown > 0) sfx(SFX_BEEP);
+            if (countdown <= 0) { phase = 1; sfx(SFX_GO); say(9, "Let the carnage begin!"); }
+        } else time += dt;
+        boolean go = phase != 0;
+
+        for (Car c : cars) {
+            if (c.remote) {
+                if (client) continue;
+                if (!c.alive) { c.respawnT -= dt; if (c.respawnT <= 0) { respawn(c); if (net != null) net.respawned(c); } }
+                else remoteTrack(c);
+                continue;
+            }
+            if (!c.alive) {
+                if (!client) { c.respawnT -= dt; if (c.respawnT <= 0) respawn(c); }
+                continue;
+            }
+            if (!c.human && !client) AI.drive(c, this, dt);
+            if (c.finished && c.human) { c.throttle = 0.6f; c.brake = 0; }
+            c.update(dt, track, pl, go);
+            if (c.fell && !client) destroy(c);
+            if (c.hp <= 0 && c.alive && !client) destroy(c);
+        }
+        if (client) { updatePickupsClient(dt); return; }
+
+        collide(dt);
+        stepProj(dt);
+        stepHazards(dt);
+        stepPickups(dt);
+        stepProgress(dt);
+    }
+
+    private void updatePickupsClient(float dt) {}
+
+    /** Host: acompanha progresso de carros controlados por outros aparelhos. */
+    void remoteTrack(Car c) {
+        track.project(c.x, c.y, c.idx, c.pr);
+        c.idx = c.pr.idx;
+        float d = c.pr.idxF - c.lastF;
+        if (d > track.n / 2f) d -= track.n; else if (d < -track.n / 2f) d += track.n;
+        c.progress += d; c.lastF = c.pr.idxF;
+        int z = track.zoneAt(c.idx);
+        if (c.z > -0.5f && z != Track.GAP && z != Track.RAMP && Math.abs(c.pr.d) < track.halfW) c.lastSafe = c.idx;
+    }
+
+    /** Cliente: reposiciona o carro local após respawn ordenado pelo host. */
+    void applyRespawn(Car c, float x, float y, float yaw, float vx, float vy) {
+        c.place(x, y, yaw); c.vx = vx; c.vy = vy;
+        c.hp = c.maxHp; c.alive = true; c.fell = false; c.invuln = 2.2f; c.heat = 0; c.overheated = false;
+        track.project(x, y, -1, c.pr); c.idx = c.pr.idx; c.lastF = c.pr.idxF; c.lastSafe = c.idx;
+    }
+
+    private void collide(float dt) {
+        int n = cars.size();
+        for (int i = 0; i < n; i++) for (int j = i + 1; j < n; j++) {
+            Car a = cars.get(i), b = cars.get(j);
+            if (!a.alive || !b.alive) continue;
+            float dx = b.x - a.x, dy = b.y - a.y, d = (float) Math.hypot(dx, dy);
+            if (d >= 3.6f || d < 0.01f || Math.abs(a.z - b.z) > 2f) continue;
+            float nx = dx / d, ny = dy / d;
+            float rel = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny;
+            float inv = 1f / a.mass + 1f / b.mass;
+            float push = (3.6f - d) * 0.5f;
+            if (!a.remote) { a.x -= nx * push; a.y -= ny * push; }
+            if (!b.remote) { b.x += nx * push; b.y += ny * push; }
+            if (rel > 0) {
+                float jn = (1f + 0.35f) * rel / inv;
+                float ax = -nx * jn / a.mass, ay = -ny * jn / a.mass, bx = nx * jn / b.mass, by = ny * jn / b.mass;
+                if (!a.remote) { a.vx += ax; a.vy += ay; } else if (net != null) net.impulse(a, ax, ay, 0);
+                if (!b.remote) { b.vx += bx; b.vy += by; } else if (net != null) net.impulse(b, bx, by, 0);
+                if (rel > 7f) {
+                    dmg(a, rel * 0.30f * b.mass / (a.mass + b.mass) * 2f, Car.KIN, b.id, 0);
+                    dmg(b, rel * 0.30f * a.mass / (a.mass + b.mass) * 2f, Car.KIN, a.id, 0);
+                    sfx(SFX_HIT);
+                }
+            }
+        }
+    }
+
+    private boolean segHit(float x0, float y0, float x1, float y1, Car c, float r) {
+        float dx = x1 - x0, dy = y1 - y0, l2 = dx * dx + dy * dy;
+        float t = l2 < 1e-6f ? 0f : ((c.x - x0) * dx + (c.y - y0) * dy) / l2;
+        t = Math.max(0f, Math.min(1f, t));
+        float qx = x0 + dx * t - c.x, qy = y0 + dy * t - c.y;
+        return qx * qx + qy * qy < r * r;
+    }
+
+    private void stepProj(float dt) {
+        float g = 26f * pl.gravity;
+        for (int i = projs.size() - 1; i >= 0; i--) {
+            Proj p = projs.get(i);
+            if (!p.alive) { projs.remove(i); continue; }
+            float ox = p.x, oy = p.y;
+            p.ttl -= dt;
+            if (p.type == P_MISSILE) {
+                Car t = p.target >= 0 ? byId(p.target) : null;
+                if (t != null && t.alive) {
+                    float want = (float) Math.atan2(t.y - p.y, t.x - p.x);
+                    float cur = (float) Math.atan2(p.vy, p.vx);
+                    float diff = Car.wrapAngle(want - cur);
+                    float step = Math.max(-3.2f * dt, Math.min(3.2f * dt, diff));
+                    float sp = Math.min(90f, (float) Math.hypot(p.vx, p.vy) + 30f * dt);
+                    cur += step;
+                    p.vx = (float) Math.cos(cur) * sp; p.vy = (float) Math.sin(cur) * sp;
+                    // escudo de flak desvia
+                    if (t.shieldT > 0 && Math.hypot(t.x - p.x, t.y - p.y) < 14f) { p.alive = false; boomSmall(p.x, p.y); continue; }
+                }
+            }
+            if (p.type == P_MORTAR) {
+                p.vz -= g * dt; p.z += p.vz * dt;
+                if (p.z <= 0.2f && p.vz < 0) {
+                    p.bounces++; p.z = 0.2f; p.vz = Math.max(5f, -p.vz * 0.55f); p.vx *= 0.72f; p.vy *= 0.72f;
+                    if (p.bounces >= 3) { explode(p.x, p.y, 8f, 34f, p.owner, false, 5f); p.alive = false; continue; }
+                }
+            }
+            p.x += p.vx * dt; p.y += p.vy * dt;
+            if (p.ttl <= 0) {
+                if (p.type == P_MISSILE || p.type == P_MORTAR) explode(p.x, p.y, p.type == P_MISSILE ? 7f : 8f, p.type == P_MISSILE ? 40f : 34f, p.owner, false, 0);
+                p.alive = false; continue;
+            }
+            for (Car c : cars) {
+                if (c.id == p.owner || !c.alive) continue;
+                if (p.type == P_MORTAR) {
+                    if (p.z < 3.5f && Math.hypot(c.x - p.x, c.y - p.y) < 4.5f) { explode(p.x, p.y, 8f, 34f, p.owner, false, 5f); p.alive = false; break; }
+                    continue;
+                }
+                if (Math.abs(c.z + 0.8f - p.z) > 4f) continue;
+                if (!segHit(ox, oy, p.x, p.y, c, 1.9f)) continue;
+                if ((p.hitMask & (1 << c.id)) != 0) continue;
+                switch (p.type) {
+                    case P_BULLET: dmg(c, 3.5f, Car.KIN, p.owner, 0); p.alive = false; sfx(SFX_HIT); break;
+                    case P_PLASMA: dmg(c, 9f, Car.ENERGY, p.owner, 0.25f); c.burnT = Math.max(c.burnT, 0.6f); p.alive = false; sfx(SFX_HIT); break;
+                    case P_RAIL:
+                        dmg(c, 52f, Car.KIN, p.owner, 0); p.hitMask |= 1 << c.id;
+                        float l = (float) Math.hypot(p.vx, p.vy);
+                        if (!c.remote) { c.vx += p.vx / l * 14f; c.vy += p.vy / l * 14f; } else if (net != null) net.impulse(c, p.vx / l * 14f, p.vy / l * 14f, 0);
+                        sfx(SFX_HIT); break;
+                    case P_MISSILE:
+                        if (c.shieldT > 0) { p.alive = false; boomSmall(p.x, p.y); }
+                        else { explode(p.x, p.y, 7f, 40f, p.owner, false, 0); p.alive = false; }
+                        break;
+                    default: break;
+                }
+                if (!p.alive) break;
+            }
+        }
+    }
+
+    private void stepHazards(float dt) {
+        for (int i = hazards.size() - 1; i >= 0; i--) {
+            Hazard h = hazards.get(i);
+            h.ttl -= dt; if (h.arm > 0) h.arm -= dt;
+            if (h.ttl <= 0) { hazards.remove(i); continue; }
+            for (Car c : cars) {
+                if (!c.alive || c.z > 2.5f) continue;
+                float d = (float) Math.hypot(c.x - h.x, c.y - h.y);
+                if (h.type == H_MINE) {
+                    if (h.arm <= 0 && d < h.r + 0.8f && (c.id != h.owner || h.ttl < 38.5f)) {
+                        explode(h.x, h.y, 7f, 55f, h.owner, true, 13f);
+                        hazards.remove(i); break;
+                    }
+                } else if (d < h.r) {
+                    if (h.type == H_OIL && !c.ch.hover) {
+                        if (c.slickT <= 0 && !c.remote) { c.slickSpin = (rnd.nextBoolean() ? 1 : -1) * 3.2f; c.spinT = 0.9f; }
+                        c.slickT = 0.35f;
+                        if (c.remote && net != null) net.slick(c);
+                    } else if (h.type == H_NAPALM) {
+                        c.burnT = Math.max(c.burnT, 0.5f);
+                        if (c.hp - 14f * dt <= 0 || true) { c.lastHitBy = h.owner; c.lastHitT = time; }
+                    }
+                }
+            }
+        }
+    }
+
+    private void stepPickups(float dt) {
+        for (int i = 0; i < pickOn.length; i++) {
+            if (!pickOn[i]) { pickT[i] -= dt; if (pickT[i] <= 0) pickOn[i] = true; continue; }
+            int idx = track.pkIdx[i];
+            float px = track.px[idx] + track.nx[idx] * track.pkOff[i], py = track.py[idx] + track.ny[idx] * track.pkOff[i];
+            for (Car c : cars) {
+                if (!c.alive || c.z > 2f || Math.hypot(c.x - px, c.y - py) > 3.4f) continue;
+                pickOn[i] = false; pickT[i] = 12f;
+                int t = track.pkType[i];
+                sfx(SFX_PICK);
+                if (t == 0) { c.cashRace += 1000; popup(c.x, c.y, "+$1,000", 0xFF69F0AE); }
+                else if (t == 1) { c.hp = Math.min(c.maxHp, c.hp + c.maxHp * 0.5f); popup(c.x, c.y, "+50% HP", 0xFFFF5252); }
+                else {
+                    for (int s = 1; s <= 2; s++) if (c.lo.weapon[s] >= 0) c.ammo[s] += Math.max(1, Catalog.WEAPONS[s][c.lo.weapon[s]].ammo / 2);
+                    c.util = Math.min(c.utilMax, c.util + 1f); c.heat = 0; c.overheated = false;
+                    popup(c.x, c.y, "AMMO!", 0xFF40C4FF);
+                }
+                if (c.remote && net != null) net.pickup(c, t);
+                break;
+            }
+        }
+    }
+
+    private void stepProgress(float dt) {
+        int n = track.n;
+        for (Car c : cars) {
+            int lapNow = Math.max(0, (int) Math.floor(c.progress / n));
+            if (lapNow > c.lap && !c.finished) {
+                c.lap = lapNow;
+                if (c.lap < laps) {
+                    if (lapLeader[c.lap] < 0) {
+                        lapLeader[c.lap] = c.id; c.cashRace += 500; popup(c.x, c.y, "Lap Bonus! $500", 0xFF69F0AE);
+                    }
+                    if (c.local) say(3, c.lap == laps - 1 ? "Final lap!" : "Lap " + (c.lap + 1) + "!");
+                }
+            }
+            if (!c.finished && c.progress >= laps * n) {
+                c.finished = true; c.finishTime = time; finishOrder.add(c);
+                say(7, c.name + " takes the checkered flag!");
+            }
+        }
+        // ranking
+        List<Car> order = new ArrayList<>(cars);
+        order.sort((a, b) -> {
+            if (a.finished != b.finished) return a.finished ? -1 : 1;
+            if (a.finished) return Float.compare(a.finishTime, b.finishTime);
+            return Float.compare(b.progress, a.progress);
+        });
+        for (int i = 0; i < order.size(); i++) order.get(i).place = i + 1;
+        if (phase == 1 && !order.isEmpty()) {
+            Car lead = order.get(0);
+            sayCool -= dt;
+            if (leaderId != lead.id) {
+                if (leaderId >= 0 && sayCool <= 0 && time > 5f) { say(2, lead.name + " surges into the lead!"); sayCool = 8f; }
+                leaderId = lead.id;
+            }
+        }
+        // fim
+        boolean humansDone = true, allDone = true, anyHuman = false;
+        for (Car c : cars) { if (c.human) { anyHuman = true; if (!c.finished) humansDone = false; } if (!c.finished) allDone = false; }
+        if (!anyHuman) humansDone = false;
+        if (phase == 1 && (humansDone || allDone)) { phase = 2; endT = 3.5f; }
+        if (phase == 2) { endT -= dt; if (endT <= 0 || allDone) phase = 3; }
+        if (phase == 1 && !finishOrder.isEmpty() && time - finishOrder.get(0).finishTime > 70f) phase = 3;
+    }
+
+    /** Posição final (1..n) já com os não-terminados ordenados por progresso. */
+    List<Car> standings() {
+        List<Car> o = new ArrayList<>(cars);
+        o.sort((a, b) -> {
+            if (a.finished != b.finished) return a.finished ? -1 : 1;
+            if (a.finished) return Float.compare(a.finishTime, b.finishTime);
+            return Float.compare(b.progress, a.progress);
+        });
+        return o;
+    }
+}

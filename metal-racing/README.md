@@ -1,0 +1,65 @@
+# Metal Racing 🤘🏎️
+
+Jogo de corrida e combate **isométrico 2.5D** para Android, inspirado em *Rock n' Roll Racing*:
+6 planetas, 7 sistemas de customização do carro, armas de verdade, trilha de heavy metal
+sintetizada em código e multiplayer de **1 a 4 aparelhos** (Wi-Fi local ou online por código de sala).
+
+> Implementado em **Java nativo Android** (Canvas, sem engine e sem bibliotecas externas) para
+> compilar direto com o Gradle — o APK final tem menos de 100 KB. Todo o áudio é gerado por código.
+
+## Como instalar
+1. Aba **Actions** do GitHub → última execução de **Metal Racing APK** → baixe o artefato `metal-racing-apk`
+   (ou pegue `metal-racing/dist/metal-racing-vN.apk` no repositório).
+2. Abra o APK no celular e permita instalar de fontes desconhecidas.
+
+Compilar localmente (Android SDK instalado): `cd metal-racing && ./gradlew assembleRelease`
+→ `app/build/outputs/apk/release/app-release.apk`.
+
+## Como jogar
+**Controles** (Configurações / Pausa → trocar): botões ◀ ▶ (padrão), joystick flutuante ou inclinação do aparelho.
+Acelerador automático (pode desligar → pedal GÁS). Lado direito: **FOGO** (arma frontal, com barra de calor),
+**PESADA** (míssil/morteiro/EMP), **TRASEIRA** (mina/óleo/napalm/flak), **NITRO / JATO**, e o pedal **FREIO**
+(toque no freio antes da curva dá mais giro — *trail braking*).
+
+**Campanha**: 6 planetas × (Divisão B: 4 corridas, Divisão A: 5 corridas), 4 voltas, 4 carros.
+1º/2º/3º/4º = 400/300/200/100 pontos + prêmio em dinheiro; *Attack Bonus* ($1.000 por abate),
+*Lap Bonus*, notas de $1.000 e chaves-inglesas (+50% HP) pela pista. Bata a meta de pontos da divisão
+(240 × nº de corridas) para avançar; ao concluir a Divisão A você vai ao próximo planeta e libera novos chassis.
+
+**Garagem**: chassi, motor, suspensão, pneus, freios, aerodinâmica, blindagem + 4 compartimentos de arma,
+gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
+
+| Planeta | Física | Perigos |
+|---|---|---|
+| Chem VI | 1,0 g | óleo, ácido, rampa |
+| Drakonis | 1,0 g, armas esquentam 15% mais | lava, rampas |
+| Nho | gelo (atrito 0,45) — pneus Spike | placas de gelo |
+| Bogmire | lama | lama, ácido, rampa |
+| New Mojave | **0,72 g** (saltos longos) | rampas/abismos, trecho sem guard-rail |
+| Inferno Prime | faixas magnéticas (+20% vel.) | abismos, sem guard-rail |
+
+## Multiplayer
+* **Wi-Fi / hotspot (sem internet)**: um aparelho toca **Criar sala (LAN)** (beacon UDP broadcast na porta 47777);
+  os outros (até 3) veem a sala em **Multiplayer** e tocam em Entrar. Corrida em UDP porta 47778.
+* **Online por código**: rode o relay (`node metal-racing/relay/relay.js`, UDP 47779) em qualquer servidor com IP público,
+  informe o endereço em *Configurações → Servidor relay*; o host toca **Criar sala online** e passa o código de 5 letras.
+* Vagas vazias são preenchidas por robôs. Modelo **host-autoritativo**: cada aparelho simula o próprio carro a 60 Hz
+  (sem atraso de comando) e envia o estado a 20 Hz; o host cuida de bots, tiros, dano, pickups e voltas;
+  carros remotos são interpolados (Hermite, buffer de 100 ms); eventos importantes usam UDP confiável (ACK + reenvio).
+
+## Arquitetura (`app/src/main/java/com/rafa/metalracing`)
+| Arquivo | Papel |
+|---|---|
+| `Track` | pista = spline Catmull-Rom reamostrada + zonas de piso/altura Z (rampas, abismos, gelo, lama, óleo, ácido, lava, boost, magnético, bordas abertas) |
+| `Car` | física arcade 2.5D (motor, aero ∝ v², suspensão no pouso, pneus por superfície, freios com trail-braking, paredes em ângulo) |
+| `Race`, `AI` | simulação da corrida, armas/projéteis/hazards, pickups, voltas, bots com freada em curva e mira |
+| `Catalog`, `Loadout`, `Save` | chassis/peças/armas/planetas, equipamento, progresso em JSON |
+| `Net`, `NetSession`, `relay/relay.js` | UDP LAN + relay, lobby, snapshots 20 Hz, eventos confiáveis |
+| `MetalSynth`, `AudioEngine`, `Announcer` | 6 faixas de metal sintetizadas (44,1 kHz), mixer único, locutor com fila de prioridade (TTS + legenda) |
+| `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
+
+### Sobre a trilha sonora
+As 6 faixas (Paranoid, Born to Be Wild, Highway Star, Bad to the Bone, Peter Gunn, Radar Love) são
+**composições originais** feitas "no clima" de cada uma (andamento, tonalidade e groove: 164/146/172/112/132/156 BPM),
+sintetizadas em tempo real — sem gravações nem transcrições das músicas protegidas, por isso os títulos
+exibidos no jogo são nomes próprios (ex.: "Chug Paranoia").

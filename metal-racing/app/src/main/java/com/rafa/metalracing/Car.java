@@ -1,0 +1,292 @@
+package com.rafa.metalracing;
+
+/** Carro: estado + física arcade 2.5D (equivale ao IsometricCarController). */
+final class Car {
+    static final int KIN = 0, EXPL = 1, ENERGY = 2, FIRE = 3, ENV = 4;
+
+    final int id;
+    String name;
+    boolean human, local;
+    Loadout lo;
+    Catalog.Chassis ch;
+    int color;
+
+    // derivados do loadout
+    float maxHp, mass, baseSpeed, maxSpd, accel, turn, latGrip, downforce, drag, damp, antiRoll,
+            brakeDecel, turnIn, kinRes, explRes, recharge, nitroMult, aiSkill = 1f;
+    float[] tireSurf = new float[4];
+    float tireLong;
+    float aiSpeedScale = 1f;
+
+    // estado
+    float x, y, z, vz, yaw, vx, vy;
+    float steer, throttle, brake;
+    boolean wantNitro, wantJet;
+    float hp; boolean alive = true; float respawnT;
+    float shieldT, empT, slickT, slickSpin, burnT, nitroT, boostT, heat, spinT;
+    boolean overheated;
+    float util, utilMax;
+    final float[] cd = new float[4];
+    final int[] ammo = new int[4];
+    float climb; boolean grounded = true;
+    boolean fell;
+    boolean remote;
+    float aiStuck, aiThink;
+    float selfDmg; // dano próprio acumulado (cliente → host)
+    float rx, ry, rz, ryaw; // posição de render (interpolada)
+    float invuln;
+
+    // pista
+    final Track.Proj pr = new Track.Proj();
+    int idx = 0; float lastF; float progress; int lap; boolean finished; float finishTime; int place;
+    int lastSafe;
+    float lateralSlip;
+    int surface;
+
+    // estatística
+    int kills, cashRace, attackBonus, deaths, lastHitBy = -1;
+    float lastHitT;
+
+    // rede (carro remoto)
+    final float[][] buf = new float[8][8]; // t,x,y,z,yaw,vx,vy
+    int bufN;
+
+    Car(int id, String name, Loadout lo, int color) {
+        this.id = id; this.name = name; this.color = color;
+        setLoadout(lo);
+    }
+
+    void setLoadout(Loadout l) {
+        lo = l; ch = l.ch();
+        Catalog.Part en = l.p(Catalog.ENGINE), su = l.p(Catalog.SUSP), ti = l.p(Catalog.TIRES), br = l.p(Catalog.BRAKES),
+                ae = l.p(Catalog.AERO), ar = l.p(Catalog.ARMOR);
+        mass = ch.mass; maxHp = ch.hp + ar.v[0];
+        baseSpeed = ch.baseSpeed + en.v[1] - ae.v[1] * 3f;
+        accel = en.v[0] / mass * ti.v[1] * 1.0f;
+        nitroMult = en.v[2];
+        turn = ch.turn;
+        damp = su.v[0]; antiRoll = su.v[1];
+        latGrip = ti.v[0]; tireLong = ti.v[1];
+        for (int i = 0; i < 4; i++) tireSurf[i] = ti.v[2 + i];
+        brakeDecel = br.v[0]; turnIn = br.v[1];
+        downforce = ae.v[0]; drag = ae.v[1];
+        kinRes = ar.v[1]; explRes = ar.v[2]; recharge = ar.v[3];
+        maxSpd = baseSpeed;
+    }
+
+    void refill(Catalog.Planet pl) {
+        hp = maxHp; alive = true; heat = 0; overheated = false;
+        float am = ch.tier == 1 ? 1f : ch.tier == 2 ? 1.5f : 2f;
+        for (int c = 1; c <= 2; c++) {
+            int w = lo.weapon[c];
+            ammo[c] = w < 0 ? 0 : Math.round(Catalog.WEAPONS[c][w].ammo * am);
+        }
+        int u = lo.weapon[3];
+        utilMax = u < 0 ? 0 : Catalog.WEAPONS[3][u].ammo;
+        util = utilMax;
+    }
+
+    float speed() { return (float) Math.hypot(vx, vy); }
+
+    /** Aplica dano com resistências. Retorna dano efetivo. */
+    float damage(float amt, int kind, float ignoreKinPct) {
+        if (!alive || invuln > 0) return 0;
+        float res = kind == KIN ? kinRes * (1f - ignoreKinPct) : kind == EXPL ? explRes : kind == ENERGY ? kinRes * 0.5f : 0f;
+        float d = amt * (1f - res);
+        hp -= d;
+        if (local) selfDmg += d;
+        return d;
+    }
+
+    void place(float px, float py, float heading) {
+        x = px; y = py; z = 0; vz = 0; yaw = heading; vx = vy = 0; steer = 0; climb = 0; grounded = true; fell = false;
+        slickT = empT = nitroT = boostT = spinT = burnT = 0;
+    }
+
+    /** Um passo de física. */
+    void update(float dt, Track tr, Catalog.Planet pl, boolean canDrive) {
+        final boolean hover = ch.hover;
+        float g = 26f * pl.gravity;
+        tr.project(x, y, idx, pr);
+        idx = pr.idx;
+        int zone = tr.zoneAt(idx);
+        float gz = tr.groundZ(pr);
+        surface = zone;
+        if (z <= gz + 0.05f) {
+            if (!grounded) land(gz);
+            grounded = true;
+        } else if (grounded) {
+            grounded = false;
+            vz = Math.max(0f, climb);
+        }
+
+        // timers
+        if (invuln > 0) invuln -= dt;
+        if (shieldT > 0) shieldT -= dt;
+        if (empT > 0) empT -= dt;
+        if (slickT > 0) slickT -= dt;
+        if (burnT > 0) { burnT -= dt; damage(14f * dt, FIRE, 0); }
+        if (nitroT > 0) nitroT -= dt;
+        if (boostT > 0) boostT -= dt;
+        for (int i = 0; i < 4; i++) if (cd[i] > 0) cd[i] -= dt;
+        heat = Math.max(0f, heat - 0.38f * recharge * dt);
+        if (overheated && heat < 0.35f) overheated = false;
+        if (util < utilMax) util = Math.min(utilMax, util + 0.035f * dt);
+
+        float fx = (float) Math.cos(yaw), fy = (float) Math.sin(yaw);
+        float vf = vx * fx + vy * fy;
+
+        // superfície
+        float gripMul = 1f, spdMul = 1f, longMul = 1f, pen = 1f - ch.surfRes;
+        boolean slick = slickT > 0;
+        switch (zone) {
+            case Track.ICE: gripMul = hover ? 0.8f : 0.45f * tireSurf[1]; longMul = hover ? 1f : Math.max(0.4f, tireSurf[1]); break;
+            case Track.MUD: gripMul = tireSurf[2]; spdMul = 1f - 0.28f * pen; longMul = 0.85f + 0.15f * tireSurf[2]; break;
+            case Track.OIL: if (!hover) slick = true; break;
+            case Track.ACID: if (!hover && grounded) { damage(9f * dt, ENV, 0); spdMul = 1f - 0.12f * pen; } break;
+            case Track.LAVA: if (!hover && grounded) { damage(15f * pl.heat * dt, ENV, 0); } break;
+            case Track.BOOST: if (grounded) boostT = Math.max(boostT, 1.1f); break;
+            case Track.MAG: spdMul = 1.2f; break;
+            default: break;
+        }
+        if (hover && slick) slick = false;
+        if (pl.gravity < 1f) { /* deserto: areia leve */ }
+
+        float top = maxSpd;
+        if (boostT > 0) top *= 1.28f;
+        if (nitroT > 0) top *= 1f + nitroMult;
+        if (empT > 0) top *= 0.5f;
+        top *= spdMul * aiSpeedScale;
+
+        if (!canDrive) { throttle = 0; brake = 1f; steer = 0; }
+        boolean spinning = spinT > 0;
+        if (spinning) { spinT -= dt; yaw += slickSpin * dt; }
+
+        if (grounded) {
+            float acc = accel * longMul * (nitroT > 0 ? 2.2f : 1f) * (boostT > 0 ? 1.8f : 1f) * (empT > 0 ? 0.6f : 1f);
+            if (throttle > 0 && !spinning) {
+                float r = Math.max(0f, vf / top);
+                float a = acc * throttle * (1f - r * r * r);
+                if (vf < top) vf += a * dt;
+            }
+            if (brake > 0) {
+                if (vf > 0.5f) vf = Math.max(0f, vf - brakeDecel * brake * dt * (slick ? 0.3f : Math.max(0.35f, gripMul)));
+                else if (!spinning) vf = Math.max(-14f, vf - acc * 0.7f * dt);
+            }
+            if (throttle <= 0 && brake <= 0) vf *= (1f - 0.45f * dt);
+            vf *= (1f - (0.04f + 0.06f * drag) * dt);
+            // velocidade lateral separada
+            float latX = vx - fx * (vx * fx + vy * fy), latY = vy - fy * (vx * fx + vy * fy);
+            // direção
+            float speedRatio = Math.min(1.5f, Math.abs(vf) / Math.max(1f, top));
+            float dForce = downforce * speedRatio * speedRatio;
+            float total = latGrip * gripMul + dForce + antiRoll * 0.25f * (hover ? 1f : 0.6f);
+            if (slick) total = 0.05f;
+            float tr0 = turn * steer * Math.min(1f, Math.abs(vf) / 9f) * (vf >= 0 ? 1f : -1f) / (1f + 0.45f * speedRatio);
+            if (brake > 0 && vf > top * 0.4f) tr0 *= 1f + turnIn;
+            if (!spinning) yaw += tr0 * dt;
+            fx = (float) Math.cos(yaw); fy = (float) Math.sin(yaw);
+            // recompõe velocidade: componente frontal + lateral que decai
+            float k = Math.max(0.05f, Math.min(0.95f, total * dt * 8f));
+            float oldLatX = latX, oldLatY = latY;
+            // lateral relativa à nova direção: tudo que não é "frente nova"
+            float nvx = fx * vf + oldLatX, nvy = fy * vf + oldLatY;
+            float dotF = nvx * fx + nvy * fy;
+            float lx = nvx - fx * dotF, ly = nvy - fy * dotF;
+            lateralSlip = (float) Math.hypot(lx, ly);
+            vx = fx * dotF + lx * (1f - k);
+            vy = fy * dotF + ly * (1f - k);
+            if (lateralSlip > 6f && speed() > 14f) util = Math.min(utilMax, util + 0.16f * dt);
+            // limite
+            float sp = speed();
+            if (sp > top * 1.04f) { float s = Math.max(top * 1.04f, sp - 40f * dt) / sp; vx *= s; vy *= s; }
+        } else {
+            vx *= (1f - 0.05f * dt); vy *= (1f - 0.05f * dt);
+            lateralSlip = 0;
+        }
+
+        if (wantJet) { wantJet = false; useJets(); }
+        if (wantNitro) { wantNitro = false; useNitro(); }
+
+        // integra
+        x += vx * dt; y += vy * dt;
+        if (!grounded) {
+            vz -= g * dt;
+            z += vz * dt;
+            if (z <= gz && vz < 0) { land(gz); grounded = true; }
+        } else {
+            float prevZ = z;
+            tr.project(x, y, idx, pr);
+            float ngz = tr.groundZ(pr);
+            if (ngz < z - 0.05f && ngz < -50f) { grounded = false; vz = Math.max(0f, climb); }
+            else { z = ngz; climb = dt > 0 ? (ngz - prevZ) / dt : 0f; if (climb < 0) climb = 0; }
+        }
+        if (grounded && z > -0.5f) climbDecay(dt);
+        if (z < -7f && alive) { fell = true; hp = 0; }
+
+        // paredes
+        tr.project(x, y, idx, pr);
+        idx = pr.idx;
+        float lim = tr.halfW - 1.3f;
+        boolean wallsHere = !tr.open[tr.wrap(idx)] && z > -1f;
+        if (wallsHere && Math.abs(pr.d) > lim) {
+            float sgn = pr.d > 0 ? 1f : -1f;
+            float onx = tr.nx[idx] * sgn, ony = tr.ny[idx] * sgn;
+            float over = Math.abs(pr.d) - lim;
+            x -= onx * over; y -= ony * over;
+            float vOut = vx * onx + vy * ony;
+            if (vOut > 0) {
+                float sp = Math.max(1f, speed());
+                float sin = vOut / sp;
+                if (sin > 0.866f) { // > 60°
+                    if (sp > 8f) damage(vOut * 0.7f, KIN, 0);
+                    vx -= 1.2f * vOut * onx; vy -= 1.2f * vOut * ony;
+                    vx *= 0.5f; vy *= 0.5f;
+                } else {
+                    vx -= vOut * onx; vy -= vOut * ony;
+                    float s = 1f - 0.18f * sin;
+                    vx *= s; vy *= s;
+                    if (sin > 0.4f) damage(vOut * 0.12f, KIN, 0);
+                }
+            }
+        }
+        if (grounded && zone != Track.GAP && zone != Track.RAMP && z > -0.5f) lastSafe = idx;
+
+        // progresso
+        float d = pr.idxF - lastF;
+        if (d > tr.n / 2f) d -= tr.n; else if (d < -tr.n / 2f) d += tr.n;
+        progress += d; lastF = pr.idxF;
+        yaw = wrapAngle(yaw);
+    }
+
+    private void climbDecay(float dt) { if (z <= 0.01f) climb *= Math.max(0f, 1f - 8f * dt); }
+
+    static float wrapAngle(float a) {
+        while (a > Math.PI) a -= 2 * Math.PI;
+        while (a < -Math.PI) a += 2 * Math.PI;
+        return a;
+    }
+
+    private void land(float gz) {
+        float impact = Math.abs(vz);
+        if (vz < -2f) {
+            float ret = 0.65f + (0.98f - 0.65f) * damp;
+            float sev = Math.min(1f, impact / 14f);
+            float keep = 1f - (1f - ret) * sev;
+            vx *= keep; vy *= keep;
+            if (impact > 16f) damage((impact - 16f) * (1.2f - damp) * 2.5f, ENV, 0);
+        }
+        vz = 0; z = Math.max(gz, z < gz ? gz : z);
+        if (gz > -50f) z = gz;
+    }
+
+    boolean useNitro() {
+        if (lo.weapon[3] != Catalog.W_NITRO || util < 1f || nitroT > 0 || empT > 0 || !alive) return false;
+        util -= 1f; nitroT = 2.2f; return true;
+    }
+
+    boolean useJets() {
+        if (lo.weapon[3] != Catalog.W_JETS || util < 1f || cd[3] > 0 || !alive) return false;
+        util -= 1f; cd[3] = 0.8f; vz = 13f; grounded = false; return true;
+    }
+}
