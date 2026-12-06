@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Cabra Macho</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+@font-face{font-family:Rye;src:url(fonts/Rye-Regular.ttf) format('truetype');font-display:swap}
+/*
+VOICE: faroeste cinematográfico ao entardecer, poeira, couro e latão.
+IDEA: a tela é um cartaz de "procurado" vivo: papel envelhecido, tinta de sangue, letras de madeira.
+PICTURE: o próprio mundo 3D ocupa tudo; o HUD é discreto e some quando não precisa.
+COLOUR: tinta #1b0f0a, papel #f3dfb8, sangue #a3271c, latão #e0a21c.
+TYPE: Rye (letreiro de faroeste) nos títulos, Georgia no resto. LAYOUT: HUD nos cantos, polegares embaixo.
+*/
+:root{--ink:#1b0f0a;--paper:#f3dfb8;--blood:#a3271c;--brass:#e0a21c;--dust:#c98a52;color-scheme:dark;
+ --sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--ink);color:var(--paper);font-family:Georgia,'Times New Roman',serif;
+ touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+#game{position:fixed;inset:0;overflow:hidden}
+#game canvas.gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.western{font-family:Rye,Georgia,serif;font-weight:normal;letter-spacing:.04em}
+/* camadas de pós-processamento baratas (CSS) */
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 55%,rgba(20,8,4,.55) 100%)}
+#grain{position:absolute;inset:-50%;pointer-events:none;opacity:.055;background-size:128px 128px;animation:grain .9s steps(6) infinite}
+body.q0 #grain{display:none}
+/* Sangue Frio: vinheta âmbar e bordas escuras */
+#vig{transition:background .4s}
+body.sf #vig{background:radial-gradient(ellipse at 50% 48%,rgba(165,42,42,.28) 0%,rgba(165,42,42,.28) 38%,rgba(70,8,8,.62) 74%,rgba(30,2,2,.88) 100%)}
+body.sf canvas.gl{filter:saturate(.55) contrast(1.12) sepia(.25)}
+body.track canvas.gl{filter:sepia(.55) saturate(.65) contrast(1.15) brightness(.95)}
+body.track #vig{background:radial-gradient(ellipse at 50% 48%,rgba(255,210,120,.05) 30%,rgba(60,35,10,.55) 100%)}
+#marks{position:absolute;inset:0;pointer-events:none;z-index:2}
+#marks i{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border:2px solid #ff3a2a;border-radius:50%;box-shadow:0 0 8px #ff3a2a,inset 0 0 6px #ff3a2a;color:#ff3a2a;font:bold 12px/22px Georgia;text-align:center;font-style:normal}
+#marks i::before,#marks i::after{content:'';position:absolute;left:50%;top:50%;width:18px;height:2px;margin:-1px 0 0 -9px;background:#ff3a2a;transform:rotate(45deg)}
+#marks i::after{transform:rotate(-45deg)}
+#marks i.v{border-color:#ffd45e;box-shadow:0 0 12px #ffd45e}
+#hazeO{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 100%,rgba(255,215,140,.35),rgba(255,190,100,.08) 60%,transparent 80%);mix-blend-mode:screen;animation:haze 3.2s ease-in-out infinite}
+@keyframes haze{50%{transform:translateY(-1.2%) scaleY(1.03)}}
+.bar.sm{margin-bottom:3px}.bar.sm i{height:5px}
+#wtB{background:linear-gradient(#7fc4e8,#3a86b0)}#rpB{background:linear-gradient(#a8e08a,#4a8a3a)}#tmB{background:linear-gradient(#e08a5a,#8a2a1a)}
+#stats .bar span{font-size:10px;opacity:.85;width:46px;flex:none}
+#bCamp{right:calc(296px + var(--sr));bottom:calc(116px + var(--sb));width:50px;height:50px}
+#bTrack{right:calc(350px + var(--sr));bottom:calc(116px + var(--sb));width:50px;height:50px}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(-2%,6%)}}
+#hurt{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 50%,transparent 35%,rgba(150,10,5,.75) 100%)}
+#lb1,#lb2{position:absolute;left:0;right:0;height:0;background:#000;transition:height .5s ease;pointer-events:none;z-index:3}
+#lb1{top:0}#lb2{bottom:0}
+body.cine #lb1,body.cine #lb2{height:11vh}
+/* HUD */
+#hud{position:absolute;inset:0;pointer-events:none;transition:opacity .4s}
+body.nohud #hud{opacity:0}
+#stats{position:absolute;left:calc(12px + var(--sl));top:calc(10px + var(--st));width:178px;font-size:13px;text-shadow:0 1px 2px #000}
+.bar{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.bar svg{width:14px;height:14px;flex:none}
+.bar i{display:block;flex:1;height:7px;background:rgba(0,0,0,.45);border:1px solid rgba(243,223,184,.35);border-radius:4px;overflow:hidden}
+.bar b{display:block;height:100%;width:100%;border-radius:3px;transition:width .15s}
+#hpB{background:linear-gradient(#e2533f,#a3271c)}#stB{background:linear-gradient(#f6e6c0,#c9b183)}#sfB{background:linear-gradient(#ffd45e,#c98a1c)}
+#money{margin-top:2px;font-weight:bold;letter-spacing:.02em}
+#stB.ex{background:linear-gradient(#d0714f,#8a3a20)}
+#sfB.on{box-shadow:0 0 8px #ffd45e}
+#money span{opacity:.75;font-weight:normal}
+#wanted{display:inline-block;margin-top:4px;padding:1px 6px;background:var(--blood);border-radius:3px;font-size:12px;letter-spacing:.08em}
+#wanted.cold{background:rgba(27,15,10,.6);border:1px solid rgba(163,39,28,.9);letter-spacing:.02em}
+.w{color:#ff8a6a}
+#mission{position:absolute;left:calc(12px + var(--sl));top:calc(150px + var(--st));max-width:280px;font-size:13px;line-height:1.4;text-shadow:0 1px 3px #000}
+#mission .t{color:#ffd27a;font-weight:bold}
+#compass{position:absolute;left:50%;top:calc(6px + var(--st));transform:translateX(-50%);width:300px;height:40px}
+#mini{position:absolute;right:calc(10px + var(--sr));top:calc(8px + var(--st));width:112px;height:112px;border-radius:50%;
+ box-shadow:0 0 0 2px rgba(243,223,184,.55),0 2px 10px rgba(0,0,0,.6)}
+#pauseB{position:absolute;right:calc(14px + var(--sr));top:calc(126px + var(--st));width:38px;height:38px;padding:0;font-size:18px;pointer-events:auto}
+#toast{position:absolute;left:50%;top:calc(50px + var(--st));transform:translateX(-50%);font-size:15px;text-align:center;text-shadow:0 1px 3px #000;
+ padding:4px 12px;border-radius:4px;background:rgba(27,15,10,.55);opacity:0;transition:opacity .3s;white-space:nowrap;max-width:70vw;overflow:hidden;text-overflow:ellipsis}
+body.cine #toast{top:calc(11vh + 10px)}
+#prompt{position:absolute;left:50%;bottom:calc(84px + var(--sb));transform:translateX(-50%);font-size:14px;text-shadow:0 1px 3px #000;white-space:nowrap;opacity:.95}
+#cross,#hitm{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;opacity:0;transition:opacity .12s;color:var(--paper);filter:drop-shadow(0 0 1.5px #000);overflow:visible}
+#cross.on{opacity:1}#cross.foe{color:#ff4a3a}
+#hitm{width:30px;height:30px;margin:-15px 0 0 -15px;color:#fff;transition:none}#hitm.kill{color:#ff3a2a}
+#dot{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:var(--paper);opacity:.7;box-shadow:0 0 2px #000}
+#dmg{position:absolute;left:50%;top:50%;width:0;height:0}
+#hud.dead .cb,#hud.dead #bCtx,#hud.dead #cross,#hud.dead #dot,#hud.dead #joy,#hud.dead #joyHint,#hud.dead #mission{display:none}
+#dmg i{position:absolute;left:-60px;top:-60px;width:120px;height:120px;border-radius:50%;border:5px solid transparent;border-top-color:rgba(220,30,20,.85);opacity:0;transition:opacity .6s}
+/* controles de toque */
+#joy{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px solid rgba(243,223,184,.55);background:rgba(0,0,0,.18);opacity:0;transition:opacity .2s}
+#joy.on{opacity:1}
+#joyK{position:absolute;left:36px;top:36px;width:48px;height:48px;border-radius:50%;background:rgba(243,223,184,.85);box-shadow:0 2px 6px rgba(0,0,0,.5)}
+#joyHint{position:absolute;left:calc(34px + var(--sl));bottom:calc(30px + var(--sb));width:110px;height:110px;border-radius:50%;border:2px dashed rgba(243,223,184,.28)}
+button{font:bold 13px Georgia,serif;color:var(--paper);background:rgba(27,15,10,.72);border:2px solid rgba(243,223,184,.75);border-radius:40px;padding:10px 16px;touch-action:none;cursor:pointer}
+button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.cb{position:absolute;pointer-events:auto;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:0;border-radius:50%;line-height:1.05;font-size:11px}
+.cb svg{width:26px;height:26px;fill:currentColor}
+.cb.down{transform:scale(.92);filter:brightness(1.35)}
+#bFire{right:calc(16px + var(--sr));bottom:calc(18px + var(--sb));width:86px;height:86px;background:rgba(163,39,28,.88);font-size:13px}
+#bAim{right:calc(114px + var(--sr));bottom:calc(24px + var(--sb));width:68px;height:68px}
+#bAim.on{background:rgba(224,162,28,.85);color:var(--ink)}
+#bReload{right:calc(16px + var(--sr));bottom:calc(116px + var(--sb));width:50px;height:50px}
+#bWeap{right:calc(74px + var(--sr));bottom:calc(116px + var(--sb));width:100px;height:50px;border-radius:26px;flex-direction:row;gap:6px}
+#bWeap svg{width:40px;height:22px}
+#ammo{font-size:13px;white-space:nowrap}
+#bWeap.rl #ammo{animation:blink .5s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+#bReload.off{opacity:.45}
+#healN{font-size:11px;margin-top:-2px}
+#bSf{right:calc(182px + var(--sr));bottom:calc(116px + var(--sb));width:50px;height:50px}
+#bSf.on{background:rgba(224,162,28,.9);color:var(--ink)}
+#bSf.off{opacity:.4}
+#bHorse{right:calc(194px + var(--sr));bottom:calc(26px + var(--sb));width:62px;height:62px}
+#bHeal{right:calc(240px + var(--sr));bottom:calc(116px + var(--sb));width:50px;height:50px}
+#bCtx{position:absolute;left:50%;bottom:calc(22px + var(--sb));transform:translateX(-50%);pointer-events:auto;background:rgba(138,106,28,.92);font-size:14px;padding:11px 20px;white-space:nowrap}
+body.desk .cb,body.desk #joyHint{display:none}
+body.desk #prompt{bottom:calc(30px + var(--sb))}
+/* telas */
+.screen{position:absolute;inset:0;display:flex;align-items:center;z-index:4;padding:calc(16px + var(--st)) calc(20px + var(--sr)) calc(16px + var(--sb)) calc(20px + var(--sl))}
+#menu{background:linear-gradient(90deg,rgba(27,15,10,.92) 0%,rgba(27,15,10,.7) 42%,rgba(27,15,10,0) 75%);justify-content:space-between;gap:20px}
+#menu.pause{background:linear-gradient(90deg,rgba(27,15,10,.94) 0%,rgba(27,15,10,.82) 50%,rgba(27,15,10,.6) 100%)}
+#bigmap{flex:none;border-radius:6px;box-shadow:0 0 0 2px rgba(243,223,184,.55),0 10px 34px rgba(0,0,0,.6)}
+#menu .row button.warn{background:#7a1d12;border-color:#f0b9a0}
+#menuIn{max-width:430px;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:10px}
+#menu h1{margin:0;font-size:clamp(34px,7vw,56px);line-height:1;color:#e8553f;text-shadow:0 3px 0 #3a0d07,0 6px 18px rgba(0,0,0,.6)}
+#menu .sub{margin:0;font-size:15px;line-height:1.45;max-width:38ch;opacity:.92}
+#menu .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+#menu .row button{font-size:15px;padding:11px 18px}
+#menu .main{background:var(--blood);border-color:#f0b9a0}
+#help{font-size:13px;line-height:1.5;background:rgba(0,0,0,.35);border-left:3px solid var(--brass);padding:8px 12px;max-width:46ch}
+#help b{color:#ffd27a}
+#big{position:absolute;left:0;right:0;top:27%;text-align:center;pointer-events:none;z-index:4;opacity:0;transition:opacity .35s;
+ font-size:clamp(30px,6.4vw,58px);color:#ffe2a8;text-shadow:0 3px 0 #3a0d07,0 0 26px rgba(0,0,0,.85)}
+#big.on{opacity:1;animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(1.4);opacity:0}to{transform:scale(1);opacity:1}}
+#card{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;pointer-events:none;z-index:4;opacity:0;transition:opacity .6s}
+#card.on{opacity:1}
+#card h2{margin:0;font-size:clamp(28px,5.5vw,48px);color:#ffe2a8;text-shadow:0 3px 0 #3a0d07,0 0 24px rgba(0,0,0,.8)}
+#card p{margin:8px auto 0;max-width:46ch;font-size:15px;line-height:1.45;text-shadow:0 1px 4px #000}
+#card small{display:block;font-size:12px;letter-spacing:.3em;opacity:.8;margin-bottom:6px}
+#shop{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(10,5,3,.45);pointer-events:auto}
+#shopIn{width:min(440px,92vw);max-height:92vh;overflow:auto;background:#f1dcb2;color:#2a160e;border-radius:6px;padding:14px 16px;
+ box-shadow:0 10px 40px rgba(0,0,0,.6),inset 0 0 0 3px #b88a52,inset 0 0 40px rgba(120,70,20,.25)}
+#shop h3{margin:0 0 2px;font-size:24px;color:#7a1d12}
+#shop .who{margin:0 0 10px;font-size:13px;font-style:italic;opacity:.8}
+#shopList{display:flex;flex-direction:column;gap:6px}
+.it{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:rgba(255,255,255,.35);color:#2a160e;border:1px solid #b88a52;border-radius:5px;padding:8px 10px;font-weight:normal}
+.it b{display:block;font-size:14px}.it span{font-size:12px;opacity:.8}
+.it em{margin-left:auto;font-style:normal;font-weight:bold;font-size:15px;color:#7a1d12;white-space:nowrap}
+.it:disabled{opacity:.45}
+#shopFoot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-weight:bold}
+#shopFoot button{background:#2a160e;color:#f1dcb2;border-color:#2a160e}
+#rot{position:fixed;inset:0;z-index:9;background:var(--ink);display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px}
+@media (orientation:portrait) and (pointer:coarse){#rot{display:flex}}
+#loading{position:absolute;inset:0;z-index:8;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+#loading h1{margin:0;font-size:clamp(30px,6vw,48px);color:#e8553f}
+#loadBar{width:min(320px,70vw);height:8px;border:1px solid rgba(243,223,184,.5);border-radius:4px;overflow:hidden}
+#loadBar b{display:block;height:100%;width:0;background:var(--brass);transition:width .2s}
+#loadTxt{font-size:13px;opacity:.8}
+#fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .8s;z-index:6}
+#fps{position:absolute;left:calc(12px + var(--sl));bottom:4px;font:11px monospace;opacity:.5;pointer-events:none}
+@media (max-height:380px){#mission{top:calc(88px + var(--st));font-size:12px}#stats{font-size:12px}}
+@media (max-height:300px),(max-width:620px){#bigmap{display:none}}
+@media (prefers-reduced-motion:reduce){#grain{animation:none}}
+</style>
+</head>
+<body>
+<div id="game">
+ <div id="vig"></div><div id="hazeO"></div><div id="grain"></div><div id="hurt"></div>
+ <div id="lb1"></div><div id="lb2"></div>
+ <div id="hud">
+  <div id="stats">
+   <div class="bar"><svg viewBox="0 0 16 16"><path fill="#e2533f" d="M8 14.5 1.8 8.3A3.7 3.7 0 0 1 8 3.4a3.7 3.7 0 0 1 6.2 4.9z"/></svg><i><b id="hpB"></b></i></div>
+   <div class="bar"><svg viewBox="0 0 16 16"><path fill="#f3dfb8" d="M5 1h4l-1 5h4l-6 9 1-6H3z"/></svg><i><b id="stB"></b></i></div>
+   <div class="bar"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="#ffd45e" stroke-width="2"/><circle cx="8" cy="8" r="2" fill="#ffd45e"/></svg><i><b id="sfB"></b></i></div>
+   <div class="bar sm"><svg viewBox="0 0 16 16"><path fill="#7fc4e8" d="M8 1.5C6 5 3.5 7 3.5 10a4.5 4.5 0 0 0 9 0C12.5 7 10 5 8 1.5z"/></svg><i><b id="wtB"></b></i></div>
+   <div class="bar sm"><span>Respeito</span><i><b id="rpB"></b></i></div>
+   <div class="bar sm"><span>Temor</span><i><b id="tmB"></b></i></div>
+   <div id="money"></div><div id="wanted" hidden>PROCURADO</div>
+  </div>
+  <div id="mission"></div>
+  <canvas id="compass" width="300" height="30"></canvas>
+  <canvas id="mini" width="112" height="112"></canvas>
+  <button id="pauseB" aria-label="Pausar">&#9776;</button>
+  <div id="toast"></div>
+  <div id="prompt"></div>
+  <div id="dot"></div><svg id="cross" viewBox="0 0 28 28"><path d="M14 1v8M14 19v8M1 14h8M19 14h8" stroke="currentColor" stroke-width="2.2" fill="none"/></svg><svg id="hitm" viewBox="0 0 30 30"><path d="M3 3l8 8M27 3l-8 8M3 27l8-8M27 27l-8-8" stroke="currentColor" stroke-width="2.6" fill="none"/></svg>
+  <div id="dmg"></div><div id="marks"></div>
+  <div id="joyHint"></div>
+  <div id="joy"><div id="joyK"></div></div>
+  <button class="cb" id="bFire">ATIRAR</button>
+  <button class="cb" id="bAim">MIRAR</button>
+  <button class="cb" id="bReload" aria-label="Recarregar"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 7.7 10h-2.1A6 6 0 1 1 12 6c1.7 0 3.1.7 4.2 1.8L13 11h7V4l-2.4 2.4A8 8 0 0 0 12 4z"/></svg></button>
+  <button class="cb" id="bWeap" aria-label="Trocar arma"><svg id="wIcon" viewBox="0 0 64 32"></svg><span id="ammo"></span></button>
+  <button class="cb" id="bSf" aria-label="Sangue Frio"><svg viewBox="0 0 24 24"><path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-2.2a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6z"/></svg></button>
+  <button class="cb" id="bHorse">MONTAR</button>
+  <button class="cb" id="bHeal" hidden aria-label="Curativo"><svg viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg><span id="healN"></span></button>
+  <button class="cb" id="bCamp" aria-label="Pouso">POUSO</button>
+  <button class="cb" id="bTrack" aria-label="Rastro">RASTRO</button>
+  <button id="bCtx" hidden></button>
+  <div id="fps"></div>
+ </div>
+ <div id="card"><small id="cardK"></small><h2 class="western" id="cardT"></h2><p id="cardP"></p></div>
+ <div id="big" class="western"></div>
+ <div id="shop" hidden><div id="shopIn"><h3 class="western" id="shopT"></h3><p class="who" id="shopW"></p><div id="shopList"></div>
+  <div id="shopFoot"><span id="shopM"></span><button id="shopX">Sair</button></div></div></div>
+ <div id="fade"></div>
+ <div class="screen" id="menu"><div id="menuIn">
+  <h1 class="western">Cabra Macho</h1>
+  <p class="sub" id="menuSub">CABRA MACHO · O RASTRO DO CANGAÇO. Sertão do Ceará, 1922–1938. Altivo Feitosa viu o bando de Lampião levar sua família. Siga o rastro por quatro regiões, junte pistas, enfrente cinco chefes e decida: Respeito ou Temor.</p>
+  <div class="row" id="menuBtns"></div>
+  <div id="help" hidden>
+   <b>Celular:</b> lado esquerdo anda (até a borda corre), arraste o direito para olhar. MIRAR trava no alvo; o olho vermelho é o <b>Sangue nos Olhos</b>; RASTRO mostra pegadas e pistas; POUSO acampa fora das vilas.<br>
+   <b>PC:</b> WASD anda · Shift corre · mouse olha e atira (esq.) / mira (dir.) · <b>Q</b> Sangue nos Olhos (marque alvos com o tiro e solte Q) · <b>E</b> interagir / investigar / montar · <b>F</b> pressionar (Temor) · <b>C</b> Pouso na Caatinga · <b>V</b> rastro · <b>1–5</b> armas (Winchester, .38, Mauser, cartucheira, peixeira) · R recarrega · H carne de sol · J rapadura · G cantil · K raiz de umbuzeiro · Esc pausa.<br>
+   <b>Dicas:</b> a peixeira mata calada pelas costas. Ajudar gente ganha <b>Respeito</b> (desconto e pistas de graça); impor medo dá <b>Temor</b> (cabras hesitam, mas as volantes caçam você). O final depende dos dois.
+  </div>
+ </div><canvas id="bigmap" hidden></canvas></div>
+ <div id="loading"><h1 class="western">Cabra Macho</h1><div id="loadBar"><b></b></div><div id="loadTxt">Aprumando o chapéu de couro...</div></div>
+</div>
+<div id="rot"><h2 class="western">Deite o celular</h2><p>O jogo é na horizontal. Ative a rotação automática.</p><button id="anyway">Jogar em pé mesmo assim</button></div>
+<script src="js/three.min.js"></script>
+<script>if(!window.THREE)document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>')</script>
+<script src="js/util.js"></script>
+<script src="js/mundo.js"></script>
+<script src="js/cidades.js"></script>
+<script src="js/sertao.js"></script>
+<script src="js/personagens.js"></script>
+<script src="js/efeitos.js"></script>
+<script src="js/armas.js"></script>
+<script src="js/atores.js"></script>
+<script src="js/entrada.js"></script>
+<script src="js/jogador.js"></script>
+<script src="js/missoes.js"></script>
+<script src="js/campanha.js"></script>
+<script src="js/campanha2.js"></script>
+<script src="js/bodega.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/jogo.js"></script>
+</body>
+</html>

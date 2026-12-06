@@ -1,0 +1,30 @@
+CABRA MACHO — NO RASTRO DO CANGAÇO  (v1.0)
+==========================================
+Sertão do Ceará, 1922–1938. Altivo Feitosa persegue o bando que levou sua família.
+Ramificação do engine de "Poeira Vermelha" (Three.js r128 em WebView), 100% offline.
+
+GERAR O APK
+1. Android Studio > Open > pasta cabra-macho (ou: gradle assembleDebug).
+2. Saída: app/build/outputs/apk/debug/app-debug.apk. Instale no celular.
+
+TESTAR NO PC
+Servir app/src/main/assets (python3 -m http.server) e abrir http://localhost:8000
+Opções de URL: ?fps (quadros/s), ?god (invulnerável, para testes).
+
+CONTROLES
+PC: WASD anda · Shift corre · mouse olha / esquerdo atira / direito mira
+    Q Sangue nos Olhos (marque alvos atirando, solte Q) · E interagir/investigar/montar
+    F pressionar (Temor) · C Pouso na Caatinga · V rastro · 1–5 armas · R recarrega
+    H carne de sol · J rapadura · G cantil · K raiz de umbuzeiro · Esc pausa
+Celular: analógico à esquerda, arraste à direita para olhar; botões MIRAR, ATIRAR,
+    olho vermelho (SN), RASTRO, POUSO, cavalo, armas, curar.
+
+CAMPANHA (5 atos, cada um: 3 pistas -> localizar o bando -> luta)
+I   Cinzas no Inhamuns  — Cococi/Quixadá; tempestade de poeira
+II  O Noturno da RVC    — assalto ao trem e duelo de peixeira
+III Fogo na Fazenda Pereiro — furtividade, incêndio, Pé-Duro
+IV  A Procissão do Juazeiro — romeiros, perseguição, Exército, Maria Bonita
+V   Grota Seca          — saídas bloqueadas, duelo final, escolha do desfecho
+Respeito (desconto de 25% nas bodegas, pistas grátis) x Temor (cabras hesitam,
+volantes te caçam) definem o final. Bodegas têm Truco, Porrinha e Tiro ao alvo.
+Detalhes técnicos: CABRA_MACHO.md
