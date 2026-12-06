@@ -52,6 +52,8 @@ function initInput() {
   btn('bHorse', () => IN.q.add('horse'));
   btn('bHeal', () => IN.q.add('heal'));
   btn('bCtx', () => IN.q.add('ctx'));
+  btn('bCamp', () => IN.q.add('camp'));
+  btn('bTrack', () => IN.q.add('track'));
   btn('pauseB', () => IN.q.add('pause'));
   // ---- mouse ----
   game.addEventListener('mousedown', e => {
