@@ -364,9 +364,9 @@ scene.fog = new THREE.Fog(0xe8965a, 60, 600);
 
 // tabela de cores por elevação do sol (sRGB): e, zênite, horizonte, abaixo, luz do sol, int. sol, hemi céu, hemi chão, int. hemi
 const SKYK = [
-  [-1.0, 0x04060e, 0x0c1122, 0x06070b, 0x8ea6ff, .32, 0x34447a, 0x0e0c10, .62],
-  [-.12, 0x0a1026, 0x1d2446, 0x0d0d15, 0x8ea6ff, .26, 0x3a4878, 0x16121a, .62],
-  [-.035, 0x1b2654, 0x6a3a52, 0x1c1420, 0xff6a30, 0, 0x6a5a80, 0x2a1a18, .62],
+  [-1.0, 0x0a1230, 0x2a3a6e, 0x10142a, 0xb4c8ff, 1.35, 0x6a82c8, 0x2a2e48, 1.25],
+  [-.12, 0x142040, 0x34457c, 0x14182c, 0xb4c8ff, 1.25, 0x6a82c8, 0x2a2e48, 1.2],
+  [-.035, 0x22306a, 0x7a4a62, 0x24202e, 0xff8a50, .55, 0x7a6a98, 0x3a2a2a, .95],
   [.035, 0x2b3a73, 0xe8743e, 0x5a2c1e, 0xff8a40, 1.0, 0xd09a8a, 0x5a3020, .7],
   [.13, 0x3a5288, 0xf2a866, 0x7a4428, 0xffaa60, 1.7, 0xf2c8a0, 0x6b3a22, .78],
   [.32, 0x4a7c9b, 0xeccf9e, 0x8a5a38, 0xffd8a8, 2.0, 0xcfdcf0, 0x7a4a2a, .82],
@@ -393,7 +393,7 @@ function updateEnv(tod, focus) {
   // neblina = horizonte um pouco mais poeirento
   ENV.fogCol.copy(hor).lerp(_ca.set(0xc9a27a), .18 * (1 - night));
   scene.fog.color.copy(ENV.fogCol); skyU.hor.value.copy(ENV.fogCol);
-  scene.fog.near = lerp(70, 35, night) - sstep(.25, .03, e) * 15; scene.fog.far = lerp(640, 380, night) - sstep(.3, .05, e) * 90 * (1 - night);
+  scene.fog.near = lerp(70, 60, night) - sstep(.25, .03, e) * 15; scene.fog.far = lerp(640, 560, night) - sstep(.3, .05, e) * 90 * (1 - night);
   if (ENV.storm > 0.001) { scene.fog.near = lerp(scene.fog.near, 4, ENV.storm); scene.fog.far = lerp(scene.fog.far, 46, ENV.storm); scene.fog.color.lerp(_ca.set(0xb88a5a), ENV.storm * .85); skyU.hor.value.copy(scene.fog.color); }
   // luz direcional: sol de dia, lua de noite (mínimo de 11° para sombras estáveis)
   const useSun = e > -.035;

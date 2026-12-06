@@ -1,4 +1,4 @@
-CABRA MACHO — NO RASTRO DO CANGAÇO  (v1.0)
+CABRA MACHO — NO RASTRO DO CANGAÇO  (v1.1)
 ==========================================
 Sertão do Ceará, 1922–1938. Altivo Feitosa persegue o bando que levou sua família.
 Ramificação do engine de "Poeira Vermelha" (Three.js r128 em WebView), 100% offline.
