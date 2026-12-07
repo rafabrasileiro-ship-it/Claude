@@ -2,8 +2,9 @@ plugins {
     id 'com.android.application'
 }
 
-// Versão sobe sozinha a cada build do GitHub Actions; local usa 1.
-def buildNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+// Versão única em version.properties (sobe a cada atualização); vira versionCode, versionName e nome do APK.
+def vp = new Properties(); file('../version.properties').withInputStream { vp.load(it) }
+def buildNumber = vp.getProperty('version').toInteger()
 def ciKeystore = System.getenv('METAL_KEYSTORE')
 
 android {

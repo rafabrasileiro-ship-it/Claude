@@ -45,12 +45,12 @@ jobs:
           path: metal-racing/app/build/outputs/apk/release/*.apk
       - name: Salvar APK no repositório
         run: |
-          git rm -q --ignore-unmatch dist/*.apk
           mkdir -p dist
-          cp app/build/outputs/apk/release/*.apk dist/metal-racing-v${{ github.run_number }}.apk
+          V=$(grep '^version=' version.properties | cut -d= -f2)
+          cp app/build/outputs/apk/release/*.apk dist/metal-racing-v$V.apk
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f dist/
-          git commit -m "Metal Racing: atualiza APK v${{ github.run_number }} [skip ci]" || exit 0
+          git commit -m "Metal Racing: atualiza APK v$V [skip ci]" || exit 0
           git pull --rebase -q || true
           git push
