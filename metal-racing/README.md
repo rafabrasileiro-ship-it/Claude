@@ -26,6 +26,12 @@ Acelerador automático (pode desligar → pedal GÁS). Lado direito: **FOGO** (a
 *Lap Bonus*, notas de $1.000 e chaves-inglesas (+50% HP) pela pista. Bata a meta de pontos da divisão
 (240 × nº de corridas) para avançar; ao concluir a Divisão A você vai ao próximo planeta e libera novos chassis.
 
+**Veículos**: 24 chassis, incluindo carrocerias de rua com modelo 3D próprio — 3 hatchbacks (Pocket Rocket, Street GTI,
+Turbo Hornet), 4 sedãs (Road Sentinel, Highway Patrol, Grand Duke, Black Baron), 3 SUVs (Trailblazer, Rhino, Sahara Hunter)
+e 3 picapes (Rustbucket, Hauler 4x4, Thunder Titan). Cada um tem teto/para-brisa inclinados, rodas, faróis/lanternas e
+extras (santantônio, rack, placas de blindagem, suspensão elevada, estepe, sirene, aerofólio). A loja ordena por planeta e preço,
+e os bots usam uma mistura de carrocerias adequada a cada planeta.
+
 **Garagem**: chassi, motor, suspensão, pneus, freios, aerodinâmica, blindagem + 4 compartimentos de arma,
 gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 

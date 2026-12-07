@@ -10,6 +10,15 @@ final class Catalog {
         final int hp, tier, price, unlock, color;
         final float mass, baseSpeed, turn, surfRes;
         final boolean hover;
+        /** Carroceria: 0 clássica (caixas), 1 hatch, 2 sedã, 3 picape, 4 SUV. */
+        int shape;
+        /** Opcionais visuais (FX_*). */
+        int fx;
+        Chassis(String name, String kind, int hp, float mass, float baseSpeed, float turn, float surfRes,
+                int tier, int price, int unlock, int color, boolean hover, int shape, int fx) {
+            this(name, kind, hp, mass, baseSpeed, turn, surfRes, tier, price, unlock, color, hover);
+            this.shape = shape; this.fx = fx;
+        }
         Chassis(String name, String kind, int hp, float mass, float baseSpeed, float turn, float surfRes,
                 int tier, int price, int unlock, int color, boolean hover) {
             this.name = name; this.kind = kind; this.hp = hp; this.mass = mass; this.baseSpeed = baseSpeed;
@@ -17,6 +26,10 @@ final class Catalog {
             this.unlock = unlock; this.color = color; this.hover = hover;
         }
     }
+
+    static final int SH_CLASSIC = 0, SH_HATCH = 1, SH_SEDAN = 2, SH_PICKUP = 3, SH_SUV = 4;
+    static final int FX_BULLBAR = 1, FX_RACK = 2, FX_PLATES = 4, FX_LIFT = 8, FX_SPARE = 16, FX_LIGHTBAR = 32,
+            FX_SPOILER = 64, FX_STRIPES = 128, FX_SNORKEL = 256, FX_TOOLBOX = 512, FX_SIREN = 1024, FX_BIGTIRE = 2048;
 
     static final Chassis[] CHASSIS = {
         new Chassis("Scrapper", "Leve", 100, 1000, 38, 2.5f, 0.10f, 1, 0, 0, 0xFFB0B7C3, false),
@@ -30,6 +43,47 @@ final class Catalog {
         new Chassis("Dune Wraith", "Aero Racer", 125, 1050, 46, 2.5f, 0.25f, 2, 30000, 4, 0xFFFFD54F, false),
         new Chassis("Sandcrawler", "Gunship", 200, 2400, 39, 1.9f, 0.45f, 3, 34000, 4, 0xFFBF8F4E, false),
         new Chassis("Havoc X-1", "Hover", 170, 1300, 48, 2.7f, 0.90f, 3, 60000, 5, 0xFFB388FF, true),
+        // ---- Hatchbacks (11-13): leves e ágeis
+        new Chassis("Pocket Rocket", "Hatch", 105, 950, 40, 2.8f, 0.10f, 1, 4500, 0, 0xFFFF5252, false, Catalog.SH_HATCH, 0),
+        new Chassis("Street GTI", "Hot Hatch", 115, 1050, 42, 2.7f, 0.12f, 2, 11000, 1, 0xFF2979FF, false, Catalog.SH_HATCH, FX_SPOILER | FX_STRIPES),
+        new Chassis("Turbo Hornet", "Hatch Rally AWD", 125, 1150, 43, 2.7f, 0.30f, 2, 24000, 2, 0xFFFFEB3B, false, Catalog.SH_HATCH, FX_SPOILER | FX_LIGHTBAR | FX_STRIPES),
+        // ---- Sedãs (14-17)
+        new Chassis("Road Sentinel", "Sedã", 125, 1350, 39, 2.3f, 0.15f, 1, 7000, 0, 0xFF90A4AE, false, Catalog.SH_SEDAN, 0),
+        new Chassis("Highway Patrol", "Sedã Interceptor", 135, 1450, 42, 2.4f, 0.15f, 2, 13000, 1, 0xFF263238, false, Catalog.SH_SEDAN, FX_SIREN | FX_BULLBAR),
+        new Chassis("Grand Duke", "Sedã V8", 150, 1600, 44, 2.3f, 0.15f, 3, 36000, 3, 0xFF8E24AA, false, Catalog.SH_SEDAN, FX_SPOILER | FX_STRIPES),
+        new Chassis("Black Baron", "Sedã Blindado", 175, 1900, 38, 2.0f, 0.20f, 3, 27000, 2, 0xFF37474F, false, Catalog.SH_SEDAN, FX_PLATES | FX_BULLBAR),
+        // ---- SUVs (18-20)
+        new Chassis("Trailblazer", "SUV", 150, 1700, 39, 2.2f, 0.40f, 2, 15000, 1, 0xFF43A047, false, Catalog.SH_SUV, FX_RACK),
+        new Chassis("Rhino", "SUV Blindado", 190, 2200, 37, 1.9f, 0.40f, 3, 30000, 2, 0xFF5D4037, false, Catalog.SH_SUV, FX_PLATES | FX_BULLBAR | FX_RACK),
+        new Chassis("Sahara Hunter", "SUV Off-road", 165, 1800, 40, 2.3f, 0.55f, 3, 33000, 4, 0xFFFFA726, false, Catalog.SH_SUV, FX_LIFT | FX_BIGTIRE | FX_RACK | FX_SPARE | FX_SNORKEL | FX_LIGHTBAR),
+        // ---- Picapes (21-23)
+        new Chassis("Rustbucket", "Picape", 130, 1500, 38, 2.2f, 0.35f, 1, 6500, 0, 0xFFA1887F, false, Catalog.SH_PICKUP, FX_TOOLBOX),
+        new Chassis("Hauler 4x4", "Picape 4x4", 160, 1900, 39, 2.1f, 0.45f, 2, 18000, 2, 0xFFEF6C00, false, Catalog.SH_PICKUP, FX_LIFT | FX_BULLBAR | FX_LIGHTBAR),
+        new Chassis("Thunder Titan", "Picape Monster", 185, 2300, 38, 2.0f, 0.55f, 3, 31000, 3, 0xFFD50000, false, Catalog.SH_PICKUP, FX_LIFT | FX_BIGTIRE | FX_BULLBAR | FX_LIGHTBAR | FX_STRIPES),
+    };
+
+    /** Ordem de exibição na loja: por planeta de desbloqueio e depois por preço. */
+    static final int[] ORDER = buildOrder();
+    private static int[] buildOrder() {
+        Integer[] o = new Integer[CHASSIS.length];
+        for (int i = 0; i < o.length; i++) o[i] = i;
+        java.util.Arrays.sort(o, (a, b) -> {
+            int c = Integer.compare(CHASSIS[a].unlock, CHASSIS[b].unlock);
+            return c != 0 ? c : Integer.compare(CHASSIS[a].price, CHASSIS[b].price);
+        });
+        int[] r = new int[o.length];
+        for (int i = 0; i < r.length; i++) r[i] = o[i];
+        return r;
+    }
+
+    /** Chassis que os bots podem usar em cada planeta (todos já desbloqueados nele). */
+    static final int[][] BOT_POOL = {
+        {0, 1, 2, 11, 14, 21},
+        {1, 2, 3, 12, 15, 18, 4},
+        {2, 3, 5, 13, 17, 19, 22, 12},
+        {5, 7, 16, 23, 19, 22, 3, 6},
+        {8, 9, 20, 16, 23, 7, 13, 6},
+        {8, 9, 10, 20, 23, 16, 17, 19},
     };
 
     // ---------- Peças (categorias 0..5) ----------

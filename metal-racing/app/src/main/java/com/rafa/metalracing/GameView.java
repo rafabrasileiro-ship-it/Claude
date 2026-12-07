@@ -511,6 +511,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     void drawGarageRow(Canvas c, float x, float y, float w, float h, int i) {
         String name, info; int price; boolean owned, equipped, locked = false;
         if (tab == 0) {
+            i = Catalog.ORDER[i];
             Catalog.Chassis ch = Catalog.CHASSIS[i];
             name = ch.name + " — " + ch.kind; price = ch.price; owned = save.ownChassis[i]; equipped = save.lo.chassis == i; locked = ch.unlock > save.maxPlanet;
             info = "HP " + ch.hp + "  Vel " + (int) ch.baseSpeed + "  Massa " + (int) ch.mass + "  Slots " + ch.tier + (locked ? "  🔒 Planeta " + (ch.unlock + 1) : "");

@@ -38,8 +38,8 @@ final class Loadout {
     static Loadout forBot(int planet, int div, int seed) {
         Loadout l = new Loadout();
         int lvl = Math.min(3, (planet + div + (seed % 2)) / 2);
-        int[] pool = {0, 1, 2, 3, 4, 5, 7, 8};
-        l.chassis = Math.min(pool[Math.min(pool.length - 1, planet + seed % 2 + div)], 9);
+        int[] pool = Catalog.BOT_POOL[Math.max(0, Math.min(5, planet))];
+        l.chassis = pool[Math.abs(seed * 3 + div * 2 + planet) % pool.length];
         if (Catalog.CHASSIS[l.chassis].unlock > planet) l.chassis = 0;
         for (int i = 0; i < 6; i++) l.part[i] = i == 2 ? (planet == 2 ? 2 : planet == 3 ? 3 : 0) : lvl;
         l.weapon[0] = Math.min(2, planet / 2 + (seed % 2));
