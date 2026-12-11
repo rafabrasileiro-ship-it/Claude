@@ -138,7 +138,7 @@ final class NetSession implements Race.NetListener {
 
     // ================================================================ lobby
     private void sendJoin() {
-        ByteBuffer b = ByteBuffer.allocate(64);
+        ByteBuffer b = ByteBuffer.allocate(128);
         b.put((byte) T_JOIN); putStr(b, myName); b.put(myLo.pack());
         tr.send(hostPeer, Arrays.copyOf(b.array(), b.position()));
     }
@@ -169,7 +169,7 @@ final class NetSession implements Race.NetListener {
                 if (peer == null && !tr.relay) peer = tr.peerFor(p.from, true);
                 if (peer == null) { tr.sendRaw(p.from, new byte[]{T_FULL}); return; }
                 if (race != null) { tr.send(peer, new byte[]{T_FULL}); return; }
-                peer.name = getStr(b); byte[] lb = new byte[11]; b.get(lb); peer.lo = Loadout.unpack(lb, 0);
+                peer.name = getStr(b); byte[] lb = new byte[Loadout.PACK]; b.get(lb); peer.lo = Loadout.unpack(lb, 0);
                 int s = peer.id; used[s] = true; names[s] = peer.name; los[s] = peer.lo; ready[s] = false;
                 tr.send(peer, new byte[]{T_WELCOME, (byte) s});
                 return;
@@ -202,7 +202,7 @@ final class NetSession implements Race.NetListener {
         for (int i = 0; i < 4; i++) {
             int u = b.get();
             used[i] = u > 0; ready[i] = u == 2;
-            if (u > 0) { names[i] = getStr(b); byte[] lb = new byte[11]; b.get(lb); los[i] = Loadout.unpack(lb, 0); }
+            if (u > 0) { names[i] = getStr(b); byte[] lb = new byte[Loadout.PACK]; b.get(lb); los[i] = Loadout.unpack(lb, 0); }
         }
         used[mySlot] = true;
     }
@@ -292,7 +292,7 @@ final class NetSession implements Race.NetListener {
 
     private void onStart(ByteBuffer b) {
         stPlanet = b.get(); stDiv = b.get(); stRace = b.get(); stLaps = b.get(); stSeed = b.getLong();
-        for (int i = 0; i < 4; i++) { stKind[i] = b.get(); stName[i] = getStr(b); byte[] lb = new byte[11]; b.get(lb); stLo[i] = Loadout.unpack(lb, 0); }
+        for (int i = 0; i < 4; i++) { stKind[i] = b.get(); stName[i] = getStr(b); byte[] lb = new byte[Loadout.PACK]; b.get(lb); stLo[i] = Loadout.unpack(lb, 0); }
         startReady = true;
     }
 

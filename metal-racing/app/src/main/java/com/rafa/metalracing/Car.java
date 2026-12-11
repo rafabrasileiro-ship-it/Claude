@@ -79,10 +79,10 @@ final class Car {
         float am = ch.tier == 1 ? 1f : ch.tier == 2 ? 1.5f : 2f;
         for (int c = 1; c <= 2; c++) {
             int w = lo.weapon[c];
-            ammo[c] = w < 0 ? 0 : Math.round(Catalog.WEAPONS[c][w].ammo * am);
+            ammo[c] = w < 0 ? 0 : Math.round(Catalog.WEAPONS[c][w].ammo * am) + Catalog.wAmmoBonus(c, lo.wlvl[c]);
         }
         int u = lo.weapon[3];
-        utilMax = u < 0 ? 0 : Catalog.WEAPONS[3][u].ammo;
+        utilMax = u < 0 ? 0 : Catalog.WEAPONS[3][u].ammo + Catalog.wAmmoBonus(3, lo.wlvl[3]);
         util = utilMax;
     }
 
@@ -131,7 +131,7 @@ final class Car {
         for (int i = 0; i < 4; i++) if (cd[i] > 0) cd[i] -= dt;
         heat = Math.max(0f, heat - 0.38f * recharge * dt);
         if (overheated && heat < 0.35f) overheated = false;
-        if (util < utilMax) util = Math.min(utilMax, util + 0.035f * dt);
+        if (util < utilMax) util = Math.min(utilMax, util + 0.035f * dt / Catalog.wCdMul(lo.wlvl[3]));
 
         float fx = (float) Math.cos(yaw), fy = (float) Math.sin(yaw);
         float vf = vx * fx + vy * fy;

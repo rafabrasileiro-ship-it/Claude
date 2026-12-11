@@ -22,7 +22,7 @@ import java.util.Random;
 
 /** Loop do jogo, máquina de estados, telas (menu/garagem/lobby/…), HUD e controles multitoque. */
 final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runnable, Race.Listener {
-    enum St { MENU, CAMPAIGN, GARAGE, LOBBY, SETTINGS, RACE, PODIUM }
+    enum St { MENU, CAMPAIGN, PICK_CAR, PICK_WEAPON, WORKSHOP, LOBBY, SETTINGS, RACE, PODIUM }
     // controles
     static final int C_L = 0, C_R = 1, C_GAS = 2, C_BRK = 3, C_FIRE = 4, C_ORD = 5, C_REAR = 6, C_UTIL = 7, C_PAUSE = 8, C_COUNT = 9;
 
@@ -92,6 +92,9 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             case RACE: paused = !paused; return true;
             case MENU: return false;
             case LOBBY: if (lobbyMode == 0) { go(St.MENU); } else { closeNet(); lobbyMode = 0; } return true;
+            case PICK_CAR: go(pickMode == 0 ? St.MENU : St.WORKSHOP); return true;
+            case PICK_WEAPON: if (pickMode == 0) go(St.PICK_CAR); else go(St.WORKSHOP); return true;
+            case WORKSHOP: go(preRace ? St.CAMPAIGN : St.MENU); return true;
             default: go(st == St.PODIUM && mode == 0 ? St.CAMPAIGN : St.MENU); return true;
         }
     }
@@ -366,7 +369,9 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             switch (st) {
                 case MENU: drawMenu(c); break;
                 case CAMPAIGN: drawCampaign(c); break;
-                case GARAGE: drawGarage(c); break;
+                case PICK_CAR: drawPickCar(c); break;
+                case PICK_WEAPON: drawPickWeapon(c); break;
+                case WORKSHOP: drawWorkshop(c); break;
                 case LOBBY: drawLobby(c); break;
                 case SETTINGS: drawSettings(c); break;
                 case PODIUM: drawPodium(c); break;
@@ -431,9 +436,9 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         text(c, "Combate • Corrida • Heavy Metal", 40 * dp, H * 0.24f + 26 * dp, 14, 0xFFFFAB91, Paint.Align.LEFT);
         text(c, money(save.cash), 40 * dp, H * 0.24f + 54 * dp, 20, 0xFF69F0AE, Paint.Align.LEFT);
         float bw = Math.min(300 * dp, W * 0.42f), bh = 50 * dp, x = 36 * dp, y = H * 0.40f, g = 10 * dp;
-        if (button(c, "CAMPANHA", x, y, bw, bh, 0xFFD84315)) go(St.CAMPAIGN);
+        if (button(c, save.started ? "CAMPANHA" : "NOVA CAMPANHA", x, y, bw, bh, 0xFFD84315)) { if (save.started) go(St.CAMPAIGN); else startNewGame(); }
         if (button(c, "MULTIPLAYER (1-4)", x, y + (bh + g), bw, bh, 0xFF1565C0)) { lobbyMode = 0; closeNet(); go(St.LOBBY); }
-        if (button(c, "GARAGEM", x, y + (bh + g) * 2, bw, bh, 0xFF6A1B9A)) go(St.GARAGE);
+        if (button(c, "OFICINA", x, y + (bh + g) * 2, bw, bh, 0xFF6A1B9A)) { if (save.started) openWorkshop(false); else startNewGame(); }
         if (button(c, "CONFIGURAÇÕES", x, y + (bh + g) * 3, bw, bh, 0xFF455A64)) go(St.SETTINGS);
         text(c, "♪ " + Catalog.SONGS[save.song], W - 20 * dp, H - 16 * dp, 12, 0xFFBDBDBD, Paint.Align.RIGHT);
     }
@@ -447,10 +452,10 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         text(c, Catalog.DIV_NAME[save.div] + " — corrida " + (save.race + 1) + "/" + Catalog.racesIn(save.div), x, 118 * dp, 20, 0xFFFFFFFF, Paint.Align.LEFT);
         text(c, "Pontos: " + save.points + " / " + Catalog.pointsNeeded(save.div) + " para avançar", x, 144 * dp, 16, 0xFFFFD54F, Paint.Align.LEFT);
         text(c, "Prêmio 1º lugar: " + money(Save.prize(1, save.planet)) + "   •   Seu dinheiro: " + money(save.cash), x, 168 * dp, 14, 0xFF69F0AE, Paint.Align.LEFT);
-        text(c, "Chassi: " + save.lo.ch().name + "   •   Largada: " + Math.max(1, Math.min(4, 5 - save.lastPlace)) + "º", x, 190 * dp, 14, 0xFFB0BEC5, Paint.Align.LEFT);
+        text(c, "Carro: " + save.lo.ch().name + "   •   Armas: " + save.weaponCount() + "/3   •   Largada: " + Math.max(1, Math.min(4, 5 - save.lastPlace)) + "º", x, 190 * dp, 14, 0xFFB0BEC5, Paint.Align.LEFT);
         float bw = Math.min(280 * dp, W * 0.4f), bh = 48 * dp, y = H * 0.50f, g = 10 * dp;
-        if (button(c, "CORRER!", x, y, bw, bh, 0xFFD84315)) startRace(0);
-        if (button(c, "GARAGEM", x, y + bh + g, bw, bh, 0xFF6A1B9A)) go(St.GARAGE);
+        if (button(c, "PRÓXIMA CORRIDA ▶", x, y, bw, bh, 0xFFD84315)) openWorkshop(true);
+        if (button(c, "OFICINA", x, y + bh + g, bw, bh, 0xFF6A1B9A)) openWorkshop(false);
         if (button(c, "PISTA DE TESTE", x, y + (bh + g) * 2, bw, bh, 0xFF00897B)) startRace(1);
         if (button(c, "VOLTAR", x, y + (bh + g) * 3, bw, bh, 0xFF455A64)) go(St.MENU);
         // seletor de planeta
@@ -461,110 +466,324 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         }
     }
 
-    // ---------------------------------------------------------------- GARAGEM
-    static final String[] TABS = {"Chassi", "Motor", "Suspensão", "Pneus", "Freios", "Aero", "Blindagem", "Frontal", "Pesada", "Traseira", "Utilitário"};
+    // ---------------------------------------------------------------- ESCOLHA DE CARRO / ARMA E OFICINA
+    int pickMode;       // 0 = escolha inicial (grátis), 1 = concessionária / comprar arma
+    int pickIdx, pickCar, wpSlot = -1;
+    boolean preRace;    // oficina aberta antes de uma corrida da campanha
 
-    void drawGarage(Canvas c) {
-        float lw = W * 0.38f;
-        text(c, "GARAGEM", 20 * dp, 36 * dp, 24, 0xFFFFFFFF, Paint.Align.LEFT);
-        text(c, money(save.cash), lw - 10 * dp, 36 * dp, 20, 0xFF69F0AE, Paint.Align.RIGHT);
-        // plataforma giratória
-        rd.camX = 0; rd.camY = 0; rd.S = H / 30f; rd.shakeX = rd.shakeY = 0;
-        c.save(); c.translate(lw * 0.5f, H * 0.34f);
-        p.setStyle(Paint.Style.FILL); p.setColor(0x55000000); c.drawOval(new RectF(-120 * dp, -22 * dp, 120 * dp, 38 * dp), p);
-        p.setColor(0x33FF8A65); c.drawOval(new RectF(-100 * dp, -14 * dp, 100 * dp, 28 * dp), p);
-        rd.drawCarModel(c, 0, 0, 0, turn, save.lo, NetSession.SLOT_COLORS[0], now, false);
+    static String classDesc(Catalog.Chassis ch) {
+        switch (ch.shape) {
+            case Catalog.SH_HATCH: return "Hatch leve e ágil: acelera rápido e faz curvas fechadas, mas aguenta pouco dano.";
+            case Catalog.SH_SEDAN: return "Sedã equilibrado: boa velocidade, estável nas curvas, blindagem média.";
+            case Catalog.SH_PICKUP: return "Picape robusta: pesada, resiste a pancadas e a terreno ruim.";
+            case Catalog.SH_SUV: return "SUV alto e resistente: mais blindagem e tração fora do asfalto, menos ágil.";
+            case Catalog.SH_BUGGY: return "Buggy de gaiola: leve, ótimo na terra e nos saltos, porém frágil.";
+            case Catalog.SH_MUSCLE: return "Muscle car: V8 enorme e muita velocidade nas retas.";
+            case Catalog.SH_WEDGE: return "Aero em cunha: muito rápido e colado ao chão, sofre no terreno ruim.";
+            case Catalog.SH_TRUCK: return "Caminhão blindado: lento, mas é um tanque de guerra.";
+            case Catalog.SH_HALFTRACK: return "Half-track: esteiras para neve e lama e blindagem pesada.";
+            default: return "Hover: flutua sobre óleo, lama e ácido. O mais rápido da galáxia.";
+        }
+    }
+
+    static String slotName(int cat) {
+        return cat == 0 ? "Arma frontal (capô)" : cat == 1 ? "Arma pesada (teto)" : cat == 2 ? "Arma traseira (engate)" : "Utilitário (laterais)";
+    }
+
+    void startNewGame() { pickMode = 0; pickIdx = 0; go(St.PICK_CAR); }
+
+    void openWorkshop(boolean before) { preRace = before; go(St.WORKSHOP); }
+
+    /** Plataforma giratória com o carro. */
+    void turntable(Canvas c, float cx, float cy, float scale, Loadout l) {
+        rd.camX = 0; rd.camY = 0; rd.S = scale; rd.shakeX = rd.shakeY = 0;
+        float r = scale * 4.0f;
+        p.setStyle(Paint.Style.FILL); p.setColor(0x66000000); c.drawOval(new RectF(cx - r, cy - r * 0.5f + scale * 0.3f, cx + r, cy + r * 0.5f + scale * 0.6f), p);
+        p.setColor(0x33FF8A65); c.drawOval(new RectF(cx - r * 0.86f, cy - r * 0.43f + scale * 0.3f, cx + r * 0.86f, cy + r * 0.43f + scale * 0.4f), p);
+        c.save(); c.translate(cx - W / 2f, cy - H * 0.60f + scale * 0.6f);
+        rd.drawCarModel(c, 0, 0, 0, turn, l, NetSession.SLOT_COLORS[0], now, false);
         c.restore(); rd.S = H / 34f;
-        text(c, save.lo.ch().name + " (" + save.lo.ch().kind + ")", lw * 0.5f, H * 0.47f, 15, 0xFFFFFFFF, Paint.Align.CENTER);
-        drawRadar(c, lw * 0.5f, H * 0.69f, Math.min(lw * 0.30f, H * 0.13f));
-        float bx = 14 * dp, bw = lw * 0.5f - 18 * dp;
-        if (button(c, "TESTAR", bx, H - 52 * dp, bw, 40 * dp, 0xFF00897B)) { save.save(); startRace(1); }
-        if (button(c, "VOLTAR", bx + bw + 8 * dp, H - 52 * dp, bw, 40 * dp, 0xFF455A64)) { save.save(); go(St.MENU); }
+    }
 
-        // abas
-        float tx = lw + 6 * dp, ty = 8 * dp, th = 34 * dp;
-        float cw = (W - tx - 8 * dp) / 6f;
-        for (int i = 0; i < TABS.length; i++) {
-            float x = tx + (i % 6) * cw, y = ty + (i / 6) * (th + 4 * dp);
-            if (button(c, TABS[i], x + 2 * dp, y, cw - 4 * dp, th, i == tab ? 0xFFD84315 : 0xFF37474F)) { tab = i; scroll = 0; }
+    void panel(Canvas c, float x, float y, float w, float h) {
+        p.setStyle(Paint.Style.FILL); p.setColor(0xCC15151C); c.drawRoundRect(new RectF(x, y, x + w, y + h), 14 * dp, 14 * dp, p);
+        p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2 * dp); p.setColor(0xFF3A3A48); c.drawRoundRect(new RectF(x, y, x + w, y + h), 14 * dp, 14 * dp, p);
+    }
+
+    void bar(Canvas c, String label, float v, float x, float y, float w, int col) {
+        text(c, label, x, y + 12 * dp, 12, 0xFFCFD8DC, Paint.Align.LEFT);
+        float bx = x + 96 * dp, bw = w - 96 * dp, bh = 10 * dp;
+        p.setStyle(Paint.Style.FILL); p.setColor(0xFF2A2A34); c.drawRoundRect(new RectF(bx, y + 3 * dp, bx + bw, y + 3 * dp + bh), 5 * dp, 5 * dp, p);
+        p.setColor(col); c.drawRoundRect(new RectF(bx, y + 3 * dp, bx + bw * Math.max(0.05f, Math.min(1f, v)), y + 3 * dp + bh), 5 * dp, 5 * dp, p);
+    }
+
+    /** Quebra o texto em linhas que cabem em w. */
+    void para(Canvas c, String s, float x, float y, float w, float size, int color) {
+        tp.setTextSize(size * dp);
+        String[] words = s.split(" "); StringBuilder line = new StringBuilder();
+        for (String wd : words) {
+            String t = line.length() == 0 ? wd : line + " " + wd;
+            if (tp.measureText(t) > w && line.length() > 0) { text(c, line.toString(), x, y, size, color, Paint.Align.LEFT); y += size * 1.35f * dp; line = new StringBuilder(wd); }
+            else line = new StringBuilder(t);
         }
-        // lista
-        float top = ty + (th + 4 * dp) * 2 + 6 * dp, rowH = 66 * dp;
-        c.save(); c.clipRect(tx, top, W, H);
-        int count = tabCount();
-        maxScroll = Math.max(0, count * rowH - (H - top) + 10 * dp);
-        for (int i = 0; i < count; i++) {
-            float y = top + i * rowH - scroll;
-            if (y > H || y + rowH < top) continue;
-            drawGarageRow(c, tx, y, W - tx - 8 * dp, rowH - 6 * dp, i);
+        if (line.length() > 0) text(c, line.toString(), x, y, size, color, Paint.Align.LEFT);
+    }
+
+    int[] carList() { return pickMode == 0 ? Catalog.STARTER_CARS : Catalog.ORDER; }
+
+    void drawPickCar(Canvas c) {
+        int[] list = carList();
+        pickIdx = Math.max(0, Math.min(list.length - 1, pickIdx));
+        int ci = list[pickIdx]; Catalog.Chassis ch = Catalog.CHASSIS[ci];
+        boolean starter = pickMode == 0;
+        text(c, starter ? "ESCOLHA SEU CARRO" : "CONCESSIONÁRIA", 24 * dp, 40 * dp, 26, 0xFFFFFFFF, Paint.Align.LEFT);
+        text(c, starter ? "Passo 1 de 2 — o carro inicial é grátis" : "Seu dinheiro: " + money(save.cash), 24 * dp, 62 * dp, 14, starter ? 0xFFFFAB91 : 0xFF69F0AE, Paint.Align.LEFT);
+        float lw = W * 0.55f;
+        // prévia: carro sem armas extras
+        Loadout l = new Loadout(); l.chassis = ci;
+        if (starter) { l.weapon[0] = -1; l.weapon[3] = -1; }
+        else { for (int i = 0; i < 4; i++) { l.weapon[i] = save.lo.weapon[i]; l.wlvl[i] = save.lo.wlvl[i]; } System.arraycopy(save.partLvl[ci], 0, l.part, 0, 6); }
+        turntable(c, lw * 0.5f, H * 0.50f, H / 13f, l);
+        float ab = 56 * dp;
+        if (button(c, "◀", 16 * dp, H * 0.46f, ab, ab, 0xFF37474F)) pickIdx = (pickIdx + list.length - 1) % list.length;
+        if (button(c, "▶", lw - ab - 8 * dp, H * 0.46f, ab, ab, 0xFF37474F)) pickIdx = (pickIdx + 1) % list.length;
+        text(c, (pickIdx + 1) + " / " + list.length, lw * 0.5f, H * 0.86f, 14, 0xFFB0BEC5, Paint.Align.CENTER);
+        // painel de dados
+        float px = lw + 8 * dp, pw = W - px - 16 * dp, py = 20 * dp, ph = H - py - 84 * dp;
+        panel(c, px, py, pw, ph);
+        float x = px + 16 * dp, y = py + 34 * dp, iw = pw - 32 * dp;
+        boolean locked = !starter && ch.unlock > save.maxPlanet;
+        text(c, ch.name, x, y, 22, locked ? 0xFF9E9E9E : 0xFFFFFFFF, Paint.Align.LEFT); y += 22 * dp;
+        text(c, ch.kind.toUpperCase(), x, y, 13, 0xFFFF8A65, Paint.Align.LEFT); y += 20 * dp;
+        para(c, classDesc(ch), x, y, iw, 12.5f, 0xFFE0E0E0); y += 40 * dp;
+        Car t = new Car(9, "t", l, 0);
+        bar(c, "Velocidade", (ch.baseSpeed - 34f) / 15f, x, y, iw, 0xFFFF7043); y += 20 * dp;
+        bar(c, "Aceleração", t.accel / 22f, x, y, iw, 0xFFFFCA28); y += 20 * dp;
+        bar(c, "Controle", (ch.turn - 1.7f) / 1.15f, x, y, iw, 0xFF66BB6A); y += 20 * dp;
+        bar(c, "Blindagem", (ch.hp - 80f) / 130f, x, y, iw, 0xFF42A5F5); y += 20 * dp;
+        bar(c, "Terreno", ch.surfRes / 0.9f, x, y, iw, 0xFFAB47BC); y += 20 * dp;
+        text(c, "HP " + ch.hp + "  •  " + (int) ch.mass + " kg  •  munição x" + (ch.tier == 1 ? "1" : ch.tier == 2 ? "1,5" : "2"), x, y + 14 * dp, 12, 0xFFB0BEC5, Paint.Align.LEFT);
+        // ações
+        float bh = 50 * dp, bw = Math.min(260 * dp, pw * 0.62f), by = H - bh - 18 * dp;
+        if (button(c, "VOLTAR", px, by, pw - bw - 10 * dp, bh, 0xFF455A64)) go(starter ? St.MENU : St.WORKSHOP);
+        float bx = px + pw - bw;
+        if (starter) {
+            if (button(c, "ESCOLHER ▶", bx, by, bw, bh, 0xFFD84315)) { pickCar = ci; pickIdx = 0; go(St.PICK_WEAPON); }
+            return;
         }
+        boolean owned = save.ownChassis[ci], using = save.lo.chassis == ci;
+        if (using) button(c, "EM USO", bx, by, bw, bh, 0xFF2E7D32);
+        else if (owned) { if (button(c, "USAR ESTE", bx, by, bw, bh, 0xFF1565C0)) { save.lo.chassis = ci; save.sync(); save.save(); toast(ch.name + " pronto na oficina"); } }
+        else if (locked) button(c, "🔒 PLANETA " + (ch.unlock + 1), bx, by, bw, bh, 0xFF424242);
+        else if (button(c, "COMPRAR " + money(ch.price), bx, by, bw, bh, save.cash >= ch.price ? 0xFFEF6C00 : 0xFF6D4C41)) {
+            if (save.cash < ch.price) toast("Dinheiro insuficiente");
+            else confirm("Comprar " + ch.name + " por " + money(ch.price) + "?", () -> {
+                if (save.cash < ch.price || save.ownChassis[ci]) return;
+                save.cash -= ch.price; save.ownChassis[ci] = true; save.lo.chassis = ci; save.sync(); save.save(); toast(ch.name + " comprado!");
+            });
+        }
+    }
+
+    /** Opções da tela de arma: {categoria, arma}. */
+    int[][] weaponList() {
+        if (pickMode == 0) return Catalog.STARTER_WEAPONS;
+        int cat = wpSlot;
+        int[][] r = new int[Catalog.WEAPONS[cat].length][];
+        for (int i = 0; i < r.length; i++) r[i] = new int[]{cat, i};
+        return r;
+    }
+
+    void drawPickWeapon(Canvas c) {
+        int[][] list = weaponList();
+        pickIdx = Math.max(0, Math.min(list.length - 1, pickIdx));
+        int cat = list[pickIdx][0], wi = list[pickIdx][1];
+        Catalog.Weapon wd = Catalog.WEAPONS[cat][wi];
+        boolean starter = pickMode == 0;
+        boolean empty = !starter && save.lo.weapon[cat] < 0;
+        text(c, starter ? "ESCOLHA SUA ARMA" : (empty ? "ACRESCENTAR ARMA" : "TROCAR ARMA") + " — " + Catalog.WEAPON_CAT[cat].toUpperCase(), 24 * dp, 40 * dp, 26, 0xFFFFFFFF, Paint.Align.LEFT);
+        text(c, starter ? "Passo 2 de 2 — a primeira arma é grátis; outras são compradas na oficina" : "Seu dinheiro: " + money(save.cash), 24 * dp, 62 * dp, 14, starter ? 0xFFFFAB91 : 0xFF69F0AE, Paint.Align.LEFT);
+        // fichas de seleção
+        float cx = 24 * dp, cy = 74 * dp, chh = 34 * dp, cwid = Math.min(170 * dp, (W - 48 * dp) / list.length - 6 * dp);
+        for (int i = 0; i < list.length; i++) {
+            String nm = Catalog.WEAPONS[list[i][0]][list[i][1]].name;
+            if (button(c, nm, cx + i * (cwid + 6 * dp), cy, cwid, chh, i == pickIdx ? 0xFFD84315 : 0xFF37474F)) pickIdx = i;
+        }
+        float lw = W * 0.52f;
+        Loadout l = new Loadout();
+        if (starter) { l.chassis = pickCar; l.weapon[0] = -1; l.weapon[3] = -1; l.weapon[cat] = wi; }
+        else { l = save.lo.copy(); l.weapon[cat] = wi; l.wlvl[cat] = save.wLvl[cat][wi]; }
+        turntable(c, lw * 0.5f, H * 0.60f, H / 14f, l);
+        float ab = 56 * dp;
+        if (button(c, "◀", 16 * dp, H * 0.52f, ab, ab, 0xFF37474F)) pickIdx = (pickIdx + list.length - 1) % list.length;
+        if (button(c, "▶", lw - ab - 8 * dp, H * 0.52f, ab, ab, 0xFF37474F)) pickIdx = (pickIdx + 1) % list.length;
+        float px = lw + 8 * dp, pw = W - px - 16 * dp, py = cy + chh + 12 * dp, ph = H - py - 84 * dp;
+        panel(c, px, py, pw, ph);
+        float x = px + 16 * dp, y = py + 32 * dp, iw = pw - 32 * dp;
+        text(c, wd.name, x, y, 21, 0xFFFFFFFF, Paint.Align.LEFT); y += 20 * dp;
+        text(c, slotName(cat).toUpperCase(), x, y, 12.5f, 0xFFFF8A65, Paint.Align.LEFT); y += 20 * dp;
+        para(c, Catalog.WEAPON_DESC[cat][wi], x, y, iw, 12.5f, 0xFFE0E0E0); y += 42 * dp;
+        int lvl = starter ? 0 : save.wLvl[cat][wi];
+        if (wd.dmg > 0) text(c, "Dano: " + Math.round(wd.dmg * Catalog.wDmgMul(lvl)) + (cat == 0 ? " por tiro" : ""), x, y, 13, 0xFFFFCC80, Paint.Align.LEFT);
+        else text(c, "Dano: — (efeito especial)", x, y, 13, 0xFFFFCC80, Paint.Align.LEFT);
+        y += 18 * dp;
+        text(c, String.format(Locale.US, "Recarga: %.2f s", wd.cooldown * Catalog.wCdMul(lvl)), x, y, 13, 0xFFB3E5FC, Paint.Align.LEFT); y += 18 * dp;
+        text(c, wd.ammo > 0 ? "Munição: " + (wd.ammo + Catalog.wAmmoBonus(cat, lvl)) + " por corrida" : "Munição: infinita (superaquece)", x, y, 13, 0xFFC5E1A5, Paint.Align.LEFT); y += 18 * dp;
+        if (!starter) text(c, "Nível " + (lvl + 1) + "/" + (Catalog.WEAPON_MAX_LVL + 1) + " — melhore na oficina", x, y, 12, 0xFFB0BEC5, Paint.Align.LEFT);
+        float bh = 50 * dp, bw = Math.min(280 * dp, pw * 0.64f), by = H - bh - 18 * dp, bx = px + pw - bw;
+        if (button(c, "VOLTAR", px, by, pw - bw - 10 * dp, bh, 0xFF455A64)) { if (starter) { pickIdx = 0; go(St.PICK_CAR); } else go(St.WORKSHOP); }
+        if (starter) {
+            if (button(c, "COMEÇAR CAMPANHA ▶", bx, by, bw, bh, 0xFFD84315)) {
+                save.choose(pickCar, cat, wi);
+                toast("Carro e arma prontos. Boa sorte, " + save.name + "!");
+                openWorkshop(true);
+            }
+            return;
+        }
+        boolean owned = save.ownWeapon[cat][wi], equipped = save.lo.weapon[cat] == wi;
+        int price = Catalog.weaponBuyPrice(cat, wi);
+        if (equipped) button(c, "EQUIPADA", bx, by, bw, bh, 0xFF2E7D32);
+        else if (owned) { if (button(c, "EQUIPAR (já é sua)", bx, by, bw, bh, 0xFF1565C0)) { save.lo.weapon[cat] = wi; save.sync(); save.save(); go(St.WORKSHOP); } }
+        else if (button(c, (empty ? "ACRESCENTAR " : "COMPRAR ") + money(price), bx, by, bw, bh, save.cash >= price ? 0xFFEF6C00 : 0xFF6D4C41)) {
+            if (save.cash < price) toast("Dinheiro insuficiente");
+            else { save.cash -= price; save.ownWeapon[cat][wi] = true; save.lo.weapon[cat] = wi; save.sync(); save.save(); toast(wd.name + " instalada!"); go(St.WORKSHOP); }
+        }
+    }
+
+    static final int[] UPG_CATS = {Catalog.ENGINE, Catalog.SUSP, Catalog.BRAKES, Catalog.AERO, Catalog.ARMOR};
+
+    void drawWorkshop(Canvas c) {
+        save.sync();
+        float lw = W * 0.36f;
+        text(c, "OFICINA", 20 * dp, 38 * dp, 26, 0xFFFFFFFF, Paint.Align.LEFT);
+        text(c, money(save.cash), lw - 8 * dp, 38 * dp, 20, 0xFF69F0AE, Paint.Align.RIGHT);
+        if (preRace) text(c, "Próxima: " + Catalog.PLANETS[save.planet].name + " — corrida " + (save.race + 1) + "/" + Catalog.racesIn(save.div), 20 * dp, 60 * dp, 13, 0xFFFFD54F, Paint.Align.LEFT);
+        turntable(c, lw * 0.5f, H * 0.33f, H / 17f, save.lo);
+        Catalog.Chassis ch = save.lo.ch();
+        text(c, ch.name + " (" + ch.kind + ")", lw * 0.5f, H * 0.55f, 15, 0xFFFFFFFF, Paint.Align.CENTER);
+        drawRadar(c, lw * 0.5f, H * 0.70f, Math.min(lw * 0.24f, H * 0.10f));
+        float bx = 14 * dp, bw = lw - 24 * dp, half = (bw - 8 * dp) / 2;
+        if (button(c, "TROCAR / COMPRAR CARRO", bx, H - 104 * dp, bw, 40 * dp, 0xFF6A1B9A)) { pickMode = 1; pickIdx = indexOf(Catalog.ORDER, save.lo.chassis); go(St.PICK_CAR); }
+        if (preRace) {
+            if (button(c, "VOLTAR", bx, H - 56 * dp, half * 0.7f, 44 * dp, 0xFF455A64)) { save.save(); go(St.CAMPAIGN); }
+            if (button(c, "LARGAR! ▶", bx + half * 0.7f + 8 * dp, H - 56 * dp, bw - half * 0.7f - 8 * dp, 44 * dp, 0xFFD84315)) { save.save(); startRace(0); }
+        } else {
+            if (button(c, "TESTAR", bx, H - 56 * dp, half, 44 * dp, 0xFF00897B)) { save.save(); startRace(1); }
+            if (button(c, "VOLTAR", bx + half + 8 * dp, H - 56 * dp, half, 44 * dp, 0xFF455A64)) { save.save(); go(St.MENU); }
+        }
+        // lista de upgrades
+        float tx = lw + 8 * dp, top = 10 * dp, rw = W - tx - 10 * dp, rowH = 64 * dp, g = 6 * dp;
+        float total = 30 * dp + UPG_CATS.length * (rowH + g) + (rowH + 20 * dp + g) + 30 * dp + 4 * (rowH + g) + 20 * dp;
+        maxScroll = Math.max(0, total - (H - top));
+        c.save(); c.clipRect(tx, top, W, H); c.translate(0, -scroll);
+        float y = top;
+        text(c, "ARMAS (" + save.weaponCount() + "/3) — acrescentar arma é pago", tx + 4 * dp, y + 20 * dp, 15, 0xFFFF8A65, Paint.Align.LEFT); y += 30 * dp;
+        for (int cat = 0; cat < 4; cat++) { weaponRow(c, tx, y, rw, rowH, cat); y += rowH + g; }
+        text(c, "UPGRADES DO CARRO — " + ch.name, tx + 4 * dp, y + 20 * dp, 15, 0xFFFF8A65, Paint.Align.LEFT); y += 30 * dp;
+        for (int cat : UPG_CATS) { partRow(c, tx, y, rw, rowH, cat); y += rowH + g; }
+        tireRow(c, tx, y, rw, rowH + 20 * dp); y += rowH + 20 * dp + g;
         c.restore();
     }
 
-    int tabCount() {
-        if (tab == 0) return Catalog.CHASSIS.length;
-        if (tab <= 6) return Catalog.PARTS[tab - 1].length;
-        int cat = tab - 7;
-        return Catalog.WEAPONS[cat].length + (cat == 1 || cat == 2 ? 1 : 0);
+    static int indexOf(int[] a, int v) { for (int i = 0; i < a.length; i++) if (a[i] == v) return i; return 0; }
+
+    void rowBg(Canvas c, float x, float y, float w, float h, boolean hi) {
+        p.setStyle(Paint.Style.FILL); p.setColor(hi ? 0xFF22301F : 0xFF1E1E26); c.drawRoundRect(new RectF(x, y, x + w, y + h), 10 * dp, 10 * dp, p);
+        p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2 * dp); p.setColor(0xFF3A3A48); c.drawRoundRect(new RectF(x, y, x + w, y + h), 10 * dp, 10 * dp, p);
     }
 
-    void drawGarageRow(Canvas c, float x, float y, float w, float h, int i) {
-        String name, info; int price; boolean owned, equipped, locked = false;
-        if (tab == 0) {
-            i = Catalog.ORDER[i];
-            Catalog.Chassis ch = Catalog.CHASSIS[i];
-            name = ch.name + " — " + ch.kind; price = ch.price; owned = save.ownChassis[i]; equipped = save.lo.chassis == i; locked = ch.unlock > save.maxPlanet;
-            info = "HP " + ch.hp + "  Vel " + (int) ch.baseSpeed + "  Massa " + (int) ch.mass + "  Slots " + ch.tier + (locked ? "  🔒 Planeta " + (ch.unlock + 1) : "");
-        } else if (tab <= 6) {
-            int cat = tab - 1; Catalog.Part pt = Catalog.PARTS[cat][i];
-            name = pt.name; price = pt.price; owned = save.ownPart[cat][i]; equipped = save.lo.part[cat] == i;
-            info = partInfo(cat, pt);
-        } else {
-            int cat = tab - 7; boolean optional = cat == 1 || cat == 2;
-            if (optional && i == 0) { name = "— Vazio —"; price = 0; owned = true; equipped = save.lo.weapon[cat] == -1; info = "Sem arma neste compartimento"; }
-            else {
-                int wi = optional ? i - 1 : i; Catalog.Weapon wd = Catalog.WEAPONS[cat][wi];
-                name = wd.name; price = wd.price; owned = save.ownWeapon[cat][wi]; equipped = save.lo.weapon[cat] == wi;
-                info = wd.ammo > 0 ? "Munição " + wd.ammo + (cat == 3 ? " cargas" : "") + "  Recarga " + wd.cooldown + "s" : "Munição infinita • superaquece  Recarga " + wd.cooldown + "s";
+    /** Pontos de nível (●●○○). */
+    void pips(Canvas c, float x, float y, int lvl, int max) {
+        p.setStyle(Paint.Style.FILL);
+        for (int i = 0; i < max; i++) { p.setColor(i <= lvl ? 0xFFFFC107 : 0xFF424242); c.drawRoundRect(new RectF(x + i * 16 * dp, y, x + i * 16 * dp + 12 * dp, y + 6 * dp), 3 * dp, 3 * dp, p); }
+    }
+
+    void partRow(Canvas c, float x, float y, float w, float h, int cat) {
+        int lvl = save.partLvl[save.lo.chassis][cat];
+        Catalog.Part[] ps = Catalog.PARTS[cat];
+        rowBg(c, x, y, w, h, false);
+        text(c, Catalog.PART_CAT[cat] + ": " + ps[lvl].name, x + 12 * dp, y + 22 * dp, 15, 0xFFFFFFFF, Paint.Align.LEFT);
+        pips(c, x + 12 * dp, y + 30 * dp, lvl, ps.length);
+        boolean max = lvl >= ps.length - 1;
+        text(c, max ? "Nível máximo" : "Próximo: " + ps[lvl + 1].name + " — " + partInfo(cat, ps[lvl + 1]), x + 12 * dp, y + 54 * dp, 11, 0xFFB0BEC5, Paint.Align.LEFT);
+        float bw = 130 * dp, bh = 40 * dp;
+        if (max) { buttonAt(c, "MÁXIMO", x + w - bw - 8 * dp, y + (h - bh) / 2, bw, bh, 0xFF2E7D32); return; }
+        int price = ps[lvl + 1].price;
+        if (buttonAt(c, "MELHORAR " + money(price), x + w - bw - 8 * dp, y + (h - bh) / 2, bw, bh, save.cash >= price ? 0xFFEF6C00 : 0xFF6D4C41)) {
+            if (save.cash < price) toast("Dinheiro insuficiente");
+            else { save.cash -= price; save.partLvl[save.lo.chassis][cat] = lvl + 1; save.sync(); save.save(); toast(Catalog.PART_CAT[cat] + " melhorado!"); }
+        }
+    }
+
+    static final String[] TIRE_SHORT = {"Slick", "Off-Road", "Spike", "Lama", "Mag"};
+
+    void tireRow(Canvas c, float x, float y, float w, float h) {
+        int ci = save.lo.chassis, cur = save.partLvl[ci][Catalog.TIRES];
+        Catalog.Part[] ps = Catalog.PARTS[Catalog.TIRES];
+        rowBg(c, x, y, w, h, false);
+        text(c, "Pneus: " + ps[cur].name, x + 12 * dp, y + 22 * dp, 15, 0xFFFFFFFF, Paint.Align.LEFT);
+        text(c, partInfo(Catalog.TIRES, ps[cur]), x + 12 * dp, y + 40 * dp, 11, 0xFFB0BEC5, Paint.Align.LEFT);
+        float cw = Math.min(120 * dp, (w - 24 * dp) / ps.length - 6 * dp), cy = y + h - 36 * dp;
+        for (int i = 0; i < ps.length; i++) {
+            boolean own = (save.tireOwn[ci] & (1 << i)) != 0;
+            String lab = TIRE_SHORT[i] + (i == cur ? " ✓" : own ? "" : " " + money(ps[i].price));
+            if (buttonAt(c, lab, x + 12 * dp + i * (cw + 6 * dp), cy, cw, 30 * dp, i == cur ? 0xFF2E7D32 : own ? 0xFF1565C0 : 0xFF5D4037) && i != cur) {
+                if (!own) { if (save.cash < ps[i].price) { toast("Dinheiro insuficiente"); continue; } save.cash -= ps[i].price; save.tireOwn[ci] |= 1 << i; }
+                save.partLvl[ci][Catalog.TIRES] = i; save.sync(); save.save();
             }
         }
-        p.setStyle(Paint.Style.FILL); p.setColor(equipped ? 0xFF2E5E2E : 0xFF1E1E26); c.drawRoundRect(new RectF(x, y, x + w, y + h), 10 * dp, 10 * dp, p);
-        p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2 * dp); p.setColor(equipped ? 0xFF69F0AE : 0xFF3A3A48); c.drawRoundRect(new RectF(x, y, x + w, y + h), 10 * dp, 10 * dp, p);
-        text(c, name, x + 12 * dp, y + 24 * dp, 16, locked ? 0xFF757575 : 0xFFFFFFFF, Paint.Align.LEFT);
-        text(c, info, x + 12 * dp, y + 46 * dp, 11.5f, 0xFFB0BEC5, Paint.Align.LEFT);
-        float bw = 110 * dp, bh = 40 * dp;
-        String lab; int col;
-        if (equipped) { lab = "EQUIPADO"; col = 0xFF2E7D32; }
-        else if (owned) { lab = "EQUIPAR"; col = 0xFF1565C0; }
-        else if (locked) { lab = "BLOQUEADO"; col = 0xFF424242; }
-        else { lab = money(price); col = save.cash >= price ? 0xFFEF6C00 : 0xFF6D4C41; }
-        if (button(c, lab, x + w - bw - 8 * dp, y + (h - bh) / 2, bw, bh, col) && !equipped && !locked) garageAct(i, owned, price);
+    }
+
+    void weaponRow(Canvas c, float x, float y, float w, float h, int cat) {
+        int wi = save.lo.weapon[cat];
+        rowBg(c, x, y, w, h, wi >= 0);
+        float bw = 130 * dp, bh = 40 * dp, sw = 86 * dp;
+        if (wi < 0) {
+            text(c, Catalog.WEAPON_CAT[cat] + ": vazio", x + 12 * dp, y + 24 * dp, 15, 0xFF9E9E9E, Paint.Align.LEFT);
+            text(c, cat == 0 ? "Canhão no capô: Vulcan, Plasma ou Railgun" : cat == 1 ? "No teto: mísseis, morteiro ou EMP" : cat == 2 ? "No engate: minas, óleo, napalm ou flak" : "Nitro ou propulsores de salto", x + 12 * dp, y + 46 * dp, 11.5f, 0xFFB0BEC5, Paint.Align.LEFT);
+            if (buttonAt(c, "+ ACRESCENTAR", x + w - bw - 8 * dp, y + (h - bh) / 2, bw, bh, 0xFFEF6C00)) { pickMode = 1; wpSlot = cat; pickIdx = 0; go(St.PICK_WEAPON); }
+            return;
+        }
+        Catalog.Weapon wd = Catalog.WEAPONS[cat][wi];
+        int lvl = save.wLvl[cat][wi];
+        text(c, Catalog.WEAPON_CAT[cat] + ": " + wd.name, x + 12 * dp, y + 22 * dp, 15, 0xFFFFFFFF, Paint.Align.LEFT);
+        pips(c, x + 12 * dp, y + 30 * dp, lvl, Catalog.WEAPON_MAX_LVL + 1);
+        boolean max = lvl >= Catalog.WEAPON_MAX_LVL;
+        String eff;
+        if (cat == Catalog.UTILITY || wd.dmg <= 0) {
+            eff = "Nível " + (lvl + 1) + ": recarga -" + Math.round((1 - Catalog.wCdMul(lvl)) * 100) + "%" + (Catalog.wAmmoBonus(cat, lvl) > 0 ? ", +" + Catalog.wAmmoBonus(cat, lvl) + (cat == Catalog.UTILITY ? " carga" : " munição") : "");
+            if (lvl < Catalog.WEAPON_MAX_LVL) eff += "  →  próximo: recarga -" + Math.round((1 - Catalog.wCdMul(lvl + 1)) * 100) + "%" + (Catalog.wAmmoBonus(cat, lvl + 1) > Catalog.wAmmoBonus(cat, lvl) ? ", +1 " + (cat == Catalog.UTILITY ? "carga" : "munição") : "");
+        } else eff = "Nível " + (lvl + 1) + ": dano +" + Math.round((Catalog.wDmgMul(lvl) - 1) * 100) + "%, recarga -" + Math.round((1 - Catalog.wCdMul(lvl)) * 100) + "%"
+                + (Catalog.wAmmoBonus(cat, lvl) > 0 ? ", +" + Catalog.wAmmoBonus(cat, lvl) + " munição" : "");
+        if (!max && cat != Catalog.UTILITY && wd.dmg > 0) eff += "  →  próximo: dano +" + Math.round((Catalog.wDmgMul(lvl + 1) - 1) * 100) + "%";
+        text(c, eff, x + 12 * dp, y + 54 * dp, 11, 0xFFB0BEC5, Paint.Align.LEFT);
+        float ux = x + w - bw - 8 * dp;
+        if (buttonAt(c, "TROCAR", ux - sw - 6 * dp, y + (h - bh) / 2, sw, bh, 0xFF37474F)) { pickMode = 1; wpSlot = cat; pickIdx = wi; go(St.PICK_WEAPON); }
+        if (max) { buttonAt(c, "MÁXIMO", ux, y + (h - bh) / 2, bw, bh, 0xFF2E7D32); return; }
+        int price = Catalog.weaponUpgradePrice(cat, wi, lvl + 1);
+        if (buttonAt(c, "MELHORAR " + money(price), ux, y + (h - bh) / 2, bw, bh, save.cash >= price ? 0xFFEF6C00 : 0xFF6D4C41)) {
+            if (save.cash < price) toast("Dinheiro insuficiente");
+            else { save.cash -= price; save.wLvl[cat][wi] = lvl + 1; save.sync(); save.save(); toast(wd.name + " nível " + (lvl + 2) + "!"); }
+        }
+    }
+
+    /** Botão dentro de uma lista rolada (o canvas já está transladado por -scroll). */
+    boolean buttonAt(Canvas c, String label, float x, float y, float w, float h, int color) {
+        float ty = tapY; boolean inList = tapX >= 0;
+        if (inList) tapY = ty + scroll;           // converte o toque para o espaço da lista
+        boolean hit = button(c, label, x, y, w, h, color);
+        if (!hit && inList && tapX >= 0) tapY = ty;
+        return hit;
     }
 
     String partInfo(int cat, Catalog.Part pt) {
         switch (cat) {
             case Catalog.ENGINE: return "Torque " + (int) pt.v[0] + "  +" + (int) pt.v[1] + " vel  Nitro +" + (int) (pt.v[2] * 100) + "%";
             case Catalog.SUSP: return "Amortecimento " + (int) (pt.v[0] * 100) + "%  Anti-rolagem " + (int) (pt.v[1] * 100) + "%";
-            case Catalog.TIRES: return "Lat " + pt.v[0] + "  Long " + pt.v[1] + "  Gelo " + (int) (pt.v[3] * 100) + "%  Lama " + (int) (pt.v[4] * 100) + "%";
+            case Catalog.TIRES: return "Aderência " + pt.v[0] + "  Asfalto " + (int) (pt.v[2] * 100) + "%  Gelo " + (int) (pt.v[3] * 100) + "%  Lama " + (int) (pt.v[4] * 100) + "%";
             case Catalog.BRAKES: return "Frenagem " + (int) pt.v[0] + "  Entrada em curva +" + (int) (pt.v[1] * 100) + "%";
             case Catalog.AERO: return "Downforce " + (int) (pt.v[0] * 100) + "%  Arrasto " + (int) (pt.v[1] * 100) + "%";
-            default: return "+" + (int) pt.v[0] + " HP  Cinético -" + (int) (pt.v[1] * 100) + "%  Explosivo -" + (int) (pt.v[2] * 100) + "%  Recarga x" + pt.v[3];
+            default: return "+" + (int) pt.v[0] + " HP  Cinético -" + (int) (pt.v[1] * 100) + "%  Explosivo -" + (int) (pt.v[2] * 100) + "%";
         }
-    }
-
-    void garageAct(int i, boolean owned, int price) {
-        if (!owned) {
-            if (save.cash < price) { toast("Dinheiro insuficiente"); return; }
-            save.cash -= price;
-        }
-        if (tab == 0) { save.ownChassis[i] = true; save.lo.chassis = i; }
-        else if (tab <= 6) { save.ownPart[tab - 1][i] = true; save.lo.part[tab - 1] = i; }
-        else {
-            int cat = tab - 7; boolean optional = cat == 1 || cat == 2;
-            if (optional && i == 0) save.lo.weapon[cat] = -1;
-            else { int wi = optional ? i - 1 : i; save.ownWeapon[cat][wi] = true; save.lo.weapon[cat] = wi; }
-        }
-        save.save();
     }
 
     void drawRadar(Canvas c, float cx, float cy, float r) {
@@ -572,7 +791,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         float spd = (t.baseSpeed - 32f) / 28f, acc = t.accel / 26f, hnd = (t.latGrip * 0.5f + t.downforce * 0.5f + t.ch.turn * 0.2f - 0.2f) / 1.6f;
         float brk = (t.brakeDecel - 20f) / 36f, arm = (t.maxHp - 90f) / 240f;
         float fp = 0; Loadout l = save.lo;
-        fp += l.weapon[0] == 0 ? 0.25f : l.weapon[0] == 1 ? 0.45f : 0.6f;
+        fp += l.weapon[0] < 0 ? 0f : l.weapon[0] == 0 ? 0.25f : l.weapon[0] == 1 ? 0.45f : 0.6f;
         if (l.weapon[1] >= 0) fp += 0.25f; if (l.weapon[2] >= 0) fp += 0.2f; if (l.weapon[3] >= 0) fp += 0.1f;
         float[] v = {spd, acc, hnd, brk, arm, fp};
         String[] lab = {"Vel", "Acel", "Grip", "Freio", "Armadura", "Fogo"};
@@ -617,7 +836,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         y += g;
         if (button(c, "Servidor relay online: " + (save.relayHost.isEmpty() ? "(não definido)" : save.relayHost), x, y, w, rh, 0xFF37474F)) prompt("Endereço do relay (ex.: meuservidor.com)", save.relayHost, s -> { save.relayHost = s.trim(); save.save(); });
         y += rh + g;
-        if (button(c, "Apagar progresso", x, y, w, rh, 0xFF8E0000)) confirm("Apagar todo o progresso?", () -> { act.runOnUiThread(() -> { save.cash = 5000; save.planet = save.div = save.race = save.points = save.maxPlanet = 0; java.util.Arrays.fill(save.ownChassis, false); save.ownChassis[0] = true; for (boolean[] r : save.ownPart) { java.util.Arrays.fill(r, false); r[0] = true; } for (boolean[] r : save.ownWeapon) java.util.Arrays.fill(r, false); save.ownWeapon[0][0] = true; save.ownWeapon[3][0] = true; Loadout n = new Loadout(); save.lo.chassis = 0; System.arraycopy(n.part, 0, save.lo.part, 0, 6); System.arraycopy(n.weapon, 0, save.lo.weapon, 0, 4); save.save(); }); });
+        if (button(c, "Apagar progresso", x, y, w, rh, 0xFF8E0000)) confirm("Apagar todo o progresso?", () -> { save.resetProgress(); save.sync(); save.save(); go(St.MENU); });
         c.restore();
         if (button(c, "VOLTAR", x, H - 52 * dp, 200 * dp, 42 * dp, 0xFF455A64)) { save.save(); go(St.MENU); }
     }
@@ -731,7 +950,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             if (mode == 0) text(c, "+" + gainPts + " pontos", W / 2f, y + 48 * dp, 17, 0xFFFFD54F, Paint.Align.CENTER);
             if (!podiumMsg.isEmpty()) text(c, podiumMsg, W / 2f, y + 76 * dp, 15, 0xFFFFFFFF, Paint.Align.CENTER);
         }
-        if (button(c, "CONTINUAR", W / 2f - 130 * dp, H - 62 * dp, 260 * dp, 48 * dp, 0xFFD84315)) { race = null; me = null; go(mode == 0 ? St.CAMPAIGN : mode == 1 ? St.GARAGE : St.MENU); }
+        if (button(c, mode == 0 ? "OFICINA ▶ PRÓXIMA CORRIDA" : "CONTINUAR", W / 2f - 150 * dp, H - 62 * dp, 300 * dp, 48 * dp, 0xFFD84315)) { race = null; me = null; if (mode == 0) openWorkshop(true); else if (mode == 1) openWorkshop(false); else go(St.MENU); }
     }
 
     // ---------------------------------------------------------------- CORRIDA + HUD
@@ -809,7 +1028,8 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         p.setColor(ctl[C_FIRE] ? 0xCCFF5722 : 0x88FF3D00); c.drawCircle(f.centerX(), f.centerY(), f.width() / 2, p);
         p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(5 * dp); p.setColor(me.overheated ? 0xFFFF1744 : 0xAAFFC107);
         c.drawArc(new RectF(f.left + 4 * dp, f.top + 4 * dp, f.right - 4 * dp, f.bottom - 4 * dp), -90, 360 * me.heat, false, p); p.setStyle(Paint.Style.FILL);
-        text(c, "FOGO", f.centerX(), f.centerY() + 6 * dp, 17, 0xFFFFFFFF, Paint.Align.CENTER);
+        if (me.lo.weapon[0] >= 0) text(c, "FOGO", f.centerX(), f.centerY() + 6 * dp, 17, 0xFFFFFFFF, Paint.Align.CENTER);
+        else text(c, "SEM ARMA", f.centerX(), f.centerY() + 5 * dp, 11, 0x99FFFFFF, Paint.Align.CENTER);
         drawWeaponBtn(c, C_ORD, 1, "PESADA");
         drawWeaponBtn(c, C_REAR, 2, "TRASEIRA");
         // nitro / jets

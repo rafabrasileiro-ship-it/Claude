@@ -32,6 +32,12 @@ e 3 picapes (Rustbucket, Hauler 4x4, Thunder Titan). Cada um tem teto/para-brisa
 extras (santantônio, rack, placas de blindagem, suspensão elevada, estepe, sirene, aerofólio). A loja ordena por planeta e preço,
 e os bots usam uma mistura de carrocerias adequada a cada planeta.
 
+**Início e oficina**: a campanha começa com a escolha de um carro (hatch, sedã, picape ou SUV) e de uma arma
+(Vulcan, Plasma, Railgun, mísseis, morteiro ou minas), ambos grátis. Antes de cada corrida abre a **oficina**:
+upgrades do carro escolhido (motor, suspensão, freios, aero, blindagem e pneus — os upgrades ficam com cada carro)
+e da arma (5 níveis: mais dano, recarga menor e mais munição). Acrescentar uma segunda ou terceira arma é pago;
+trocar de carro na concessionária também.
+
 **Modelos 3D**: todos os 24 chassis têm carroceria própria (buggy com gaiola e piloto, muscle com blower, aero em cunha,
 caminhão 6x6 com baú, half-track com esteiras, hover com propulsores), com portas, caixas de roda, aros, retrovisores,
 faróis, grade, placas e escapamentos. As armas aparecem montadas no carro: Vulcan (gatling dupla no capô), Plasma

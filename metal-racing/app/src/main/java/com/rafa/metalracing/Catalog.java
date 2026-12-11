@@ -146,6 +146,39 @@ final class Catalog {
         { new Weapon("Nitro Afterburner", 0, 3, 0.4f, 0), new Weapon("Jump Jets", 3500, 4, 0.8f, 0) },
     };
 
+    static final String[][] WEAPON_DESC = {
+        { "Metralhadora giratória dupla: cadência altíssima, dano baixo por tiro.",
+          "Disparos de plasma que queimam o alvo e ignoram parte da blindagem.",
+          "Feixe magnético perfurante: lento para recarregar, dano devastador." },
+        { "Mísseis teleguiados que buscam o carro à frente.",
+          "Dois projéteis em arco que explodem em área.",
+          "Pulso eletromagnético: corta o nitro e reduz a velocidade de quem está na frente." },
+        { "Minas deixadas para trás que explodem por proximidade.",
+          "Mancha escorregadia que faz os perseguidores rodarem.",
+          "Poça de fogo que queima quem passa por cima.",
+          "Escudo temporário que derruba mísseis e fere quem está atrás." },
+        { "Explosão de velocidade sob demanda.",
+          "Propulsores que fazem o carro saltar sobre obstáculos e minas." },
+    };
+
+    // ---------- Níveis de arma (1..5) ----------
+    static final int WEAPON_MAX_LVL = 4; // níveis 0..4 (exibidos como 1..5)
+    static float wDmgMul(int lvl) { return 1f + 0.15f * lvl; }
+    static float wCdMul(int lvl) { return 1f - 0.07f * lvl; }
+    static int wAmmoBonus(int cat, int lvl) { return cat == ORDNANCE || cat == REAR ? lvl : cat == UTILITY ? lvl / 2 : 0; }
+    /** Preço para comprar/acrescentar uma arma. */
+    static int weaponBuyPrice(int cat, int w) { return Math.max(cat == UTILITY ? 2000 : 2500, WEAPONS[cat][w].price); }
+    /** Preço do upgrade para o nível toLvl (1..4). */
+    static int weaponUpgradePrice(int cat, int w, int toLvl) {
+        int base = Math.max(1500, WEAPONS[cat][w].price / 2);
+        return (base * toLvl * 3 / 2) / 100 * 100;
+    }
+
+    // ---------- Escolhas iniciais ----------
+    static final int[] STARTER_CARS = {11, 14, 21, 18}; // hatch, sedã, picape, SUV
+    static final int[][] STARTER_WEAPONS = { {PRIMARY, W_VULCAN}, {PRIMARY, W_PLASMA}, {PRIMARY, W_RAIL},
+        {ORDNANCE, W_MISSILE}, {ORDNANCE, W_MORTAR}, {REAR, W_MINE} };
+
     // ---------- Planetas ----------
     static final class Planet {
         final String name, theme; final float gravity, heat; final int ground, road, accent, sky; final float prize;

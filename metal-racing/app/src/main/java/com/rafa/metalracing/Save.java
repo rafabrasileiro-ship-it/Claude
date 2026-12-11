@@ -6,14 +6,21 @@ import android.content.SharedPreferences;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/** Persistência em JSON (SharedPreferences): campanha, dinheiro, peças e equipamento. */
+/**
+ * Persistência em JSON (SharedPreferences): campanha, dinheiro, carros, upgrades e armas.
+ * Os upgrades de peças pertencem a cada carro (partLvl[chassi]); os níveis de arma valem para a arma (wLvl[cat][arma]).
+ */
 final class Save {
     private final SharedPreferences sp;
-    int cash = 5000;
+    int cash = START_CASH;
+    static final int START_CASH = 5000;
+    boolean started;                       // já escolheu carro e arma iniciais
     int planet, div, race, points, maxPlanet;
     final boolean[] ownChassis = new boolean[Catalog.CHASSIS.length];
-    final boolean[][] ownPart = new boolean[6][5];
+    final int[][] partLvl = new int[Catalog.CHASSIS.length][6];   // peça equipada (= nível) por carro
+    final int[] tireOwn = new int[Catalog.CHASSIS.length];        // bits: tipos de pneu comprados por carro
     final boolean[][] ownWeapon = new boolean[4][4];
+    final int[][] wLvl = new int[4][4];
     final Loadout lo = new Loadout();
     String name = "Piloto";
     int control = 0; // 0 botões, 1 joystick, 2 inclinação
@@ -25,12 +32,47 @@ final class Save {
 
     Save(Context c) {
         sp = c.getSharedPreferences("metalracing", Context.MODE_PRIVATE);
-        ownChassis[0] = true;
-        for (int i = 0; i < 6; i++) ownPart[i][0] = true;
-        ownPart[Catalog.TIRES][0] = true;
-        ownWeapon[0][0] = true; ownWeapon[3][0] = true;
+        resetProgress();
         load();
+        sync();
     }
+
+    /** Volta ao começo: sem carro/arma escolhidos. */
+    void resetProgress() {
+        cash = START_CASH; started = false;
+        planet = div = race = points = maxPlanet = 0; lastPlace = 3;
+        java.util.Arrays.fill(ownChassis, false);
+        for (int[] r : partLvl) java.util.Arrays.fill(r, 0);
+        java.util.Arrays.fill(tireOwn, 1);
+        for (boolean[] r : ownWeapon) java.util.Arrays.fill(r, false);
+        for (int[] r : wLvl) java.util.Arrays.fill(r, 0);
+        ownWeapon[Catalog.UTILITY][Catalog.W_NITRO] = true;          // nitro vem de série
+        lo.chassis = Catalog.STARTER_CARS[0]; ownChassis[lo.chassis] = true;
+        lo.weapon[0] = Catalog.W_VULCAN; lo.weapon[1] = -1; lo.weapon[2] = -1; lo.weapon[3] = Catalog.W_NITRO;
+        ownWeapon[0][0] = true;
+    }
+
+    /** Escolha inicial: um carro e uma arma, grátis. */
+    void choose(int chassis, int cat, int w) {
+        resetProgress();
+        java.util.Arrays.fill(ownChassis, false);
+        for (boolean[] r : ownWeapon) java.util.Arrays.fill(r, false);
+        ownWeapon[Catalog.UTILITY][Catalog.W_NITRO] = true;
+        ownChassis[chassis] = true; lo.chassis = chassis;
+        lo.weapon[0] = lo.weapon[1] = lo.weapon[2] = -1; lo.weapon[3] = Catalog.W_NITRO;
+        lo.weapon[cat] = w; ownWeapon[cat][w] = true;
+        started = true;
+        sync(); save();
+    }
+
+    /** Copia upgrades do carro e níveis das armas equipadas para o loadout. */
+    void sync() {
+        lo.chassis = Math.max(0, Math.min(Catalog.CHASSIS.length - 1, lo.chassis));
+        for (int i = 0; i < 6; i++) lo.part[i] = Math.max(0, Math.min(Catalog.PARTS[i].length - 1, partLvl[lo.chassis][i]));
+        for (int i = 0; i < 4; i++) lo.wlvl[i] = lo.weapon[i] < 0 ? 0 : wLvl[i][lo.weapon[i]];
+    }
+
+    int weaponCount() { int n = 0; for (int i = 0; i < 3; i++) if (lo.weapon[i] >= 0) n++; return n; }
 
     void load() {
         try {
@@ -43,27 +85,37 @@ final class Save {
             song = o.optInt("song"); musicVol = (float) o.optDouble("musicVol", 0.5); sfxVol = (float) o.optDouble("sfxVol", 0.8);
             relayHost = o.optString("relay", ""); lastPlace = o.optInt("lastPlace", 3);
             JSONArray a = o.optJSONArray("ownCh"); if (a != null) for (int i = 0; i < a.length() && i < ownChassis.length; i++) ownChassis[i] = a.getBoolean(i);
-            a = o.optJSONArray("ownPart"); if (a != null) for (int i = 0; i < a.length() && i < 6; i++) { JSONArray b = a.getJSONArray(i); for (int j = 0; j < b.length() && j < 5; j++) ownPart[i][j] = b.getBoolean(j); }
             a = o.optJSONArray("ownW"); if (a != null) for (int i = 0; i < a.length() && i < 4; i++) { JSONArray b = a.getJSONArray(i); for (int j = 0; j < b.length() && j < 4; j++) ownWeapon[i][j] = b.getBoolean(j); }
+            a = o.optJSONArray("wLvl"); if (a != null) for (int i = 0; i < a.length() && i < 4; i++) { JSONArray b = a.getJSONArray(i); for (int j = 0; j < b.length() && j < 4; j++) wLvl[i][j] = b.getInt(j); }
+            a = o.optJSONArray("partLvl"); if (a != null) for (int i = 0; i < a.length() && i < partLvl.length; i++) { JSONArray b = a.getJSONArray(i); for (int j = 0; j < b.length() && j < 6; j++) partLvl[i][j] = b.getInt(j); }
+            a = o.optJSONArray("tires"); if (a != null) for (int i = 0; i < a.length() && i < tireOwn.length; i++) tireOwn[i] = a.getInt(i) | 1;
             JSONObject l = o.optJSONObject("lo");
             if (l != null) {
                 lo.chassis = l.optInt("ch");
-                JSONArray p = l.getJSONArray("p"); for (int i = 0; i < 6; i++) lo.part[i] = p.getInt(i);
                 JSONArray w = l.getJSONArray("w"); for (int i = 0; i < 4; i++) lo.weapon[i] = w.getInt(i);
+                if (!o.has("partLvl")) { // save antigo: peças equipadas viram os upgrades do carro atual
+                    int ci = Math.max(0, Math.min(partLvl.length - 1, lo.chassis));
+                    JSONArray p = l.getJSONArray("p"); for (int i = 0; i < 6; i++) partLvl[ci][i] = p.getInt(i);
+                    tireOwn[ci] |= 1 << Math.max(0, Math.min(4, partLvl[ci][Catalog.TIRES]));
+                }
             }
+            started = o.optBoolean("started", o.has("lo") && (race > 0 || planet > 0 || maxPlanet > 0 || cash != START_CASH));
         } catch (Exception ignored) {}
     }
 
     void save() {
         try {
+            sync();
             JSONObject o = new JSONObject();
             o.put("cash", cash).put("planet", planet).put("div", div).put("race", race).put("points", points)
                     .put("maxPlanet", maxPlanet).put("name", name).put("control", control).put("autoGas", autoGas)
                     .put("voice", voice).put("song", song).put("musicVol", musicVol).put("sfxVol", sfxVol)
-                    .put("relay", relayHost).put("lastPlace", lastPlace);
+                    .put("relay", relayHost).put("lastPlace", lastPlace).put("started", started);
             JSONArray a = new JSONArray(); for (boolean b : ownChassis) a.put(b); o.put("ownCh", a);
-            a = new JSONArray(); for (boolean[] r : ownPart) { JSONArray b = new JSONArray(); for (boolean x : r) b.put(x); a.put(b); } o.put("ownPart", a);
             a = new JSONArray(); for (boolean[] r : ownWeapon) { JSONArray b = new JSONArray(); for (boolean x : r) b.put(x); a.put(b); } o.put("ownW", a);
+            a = new JSONArray(); for (int[] r : wLvl) { JSONArray b = new JSONArray(); for (int x : r) b.put(x); a.put(b); } o.put("wLvl", a);
+            a = new JSONArray(); for (int[] r : partLvl) { JSONArray b = new JSONArray(); for (int x : r) b.put(x); a.put(b); } o.put("partLvl", a);
+            a = new JSONArray(); for (int x : tireOwn) a.put(x); o.put("tires", a);
             JSONObject l = new JSONObject(); l.put("ch", lo.chassis);
             JSONArray p = new JSONArray(); for (int x : lo.part) p.put(x); l.put("p", p);
             JSONArray w = new JSONArray(); for (int x : lo.weapon) w.put(x); l.put("w", w);

@@ -11,10 +11,10 @@ final class Race {
     static final int SFX_SHOT = 0, SFX_MISSILE = 1, SFX_BOOM = 2, SFX_PICK = 3, SFX_HIT = 4, SFX_NITRO = 5, SFX_BEEP = 6, SFX_GO = 7, SFX_RAIL = 8, SFX_EMP = 9;
 
     static final class Proj {
-        int type, owner, target = -1, bounces; float x, y, z, vx, vy, vz, ttl; boolean alive = true; int hitMask;
+        int type, owner, target = -1, bounces; float x, y, z, vx, vy, vz, ttl, mul = 1f; boolean alive = true; int hitMask;
     }
     static final class Hazard {
-        int type, owner; float x, y, r, ttl, arm; boolean ownerLeft;
+        int type, owner; float x, y, r, ttl, arm, mul = 1f; boolean ownerLeft;
     }
 
     interface Listener {
@@ -99,14 +99,14 @@ final class Race {
         Catalog.Weapon wd = Catalog.WEAPONS[slot][w];
         if (slot == Catalog.PRIMARY) {
             if (c.overheated) return false;
-            float heatPer = (w == Catalog.W_VULCAN ? 0.045f : w == Catalog.W_PLASMA ? 0.10f : 0.25f) * pl.heat / (0.7f + 0.3f * c.recharge);
+            float heatPer = (w == Catalog.W_VULCAN ? 0.045f : w == Catalog.W_PLASMA ? 0.10f : 0.25f) * pl.heat / (0.7f + 0.3f * c.recharge) * Catalog.wCdMul(c.lo.wlvl[slot]);
             c.heat += heatPer;
             if (c.heat >= 1f) { c.overheated = true; c.heat = 1f; }
         } else if (slot == Catalog.ORDNANCE || slot == Catalog.REAR) {
             if (c.ammo[slot] <= 0) return false;
             c.ammo[slot]--;
         } else return false;
-        c.cd[slot] = wd.cooldown;
+        c.cd[slot] = wd.cooldown * Catalog.wCdMul(c.lo.wlvl[slot]);
         return true;
     }
 
@@ -116,6 +116,8 @@ final class Race {
         if (w < 0) return;
         float fx = (float) Math.cos(yaw), fy = (float) Math.sin(yaw);
         float sp = (float) Math.hypot(vx, vy);
+        final float mul = Catalog.wDmgMul(c.lo.wlvl[slot]);
+        int nProj = projs.size(), nHaz = hazards.size();
         if (slot == Catalog.PRIMARY) {
             Proj p = new Proj();
             p.owner = c.id; p.z = c.z + 0.9f;
@@ -164,7 +166,7 @@ final class Race {
                 for (Car o : cars) {
                     if (o == c || !o.alive) continue;
                     float dx = o.x - x, dy = o.y - y;
-                    if (Math.hypot(dx, dy) < 10f && dx * fx + dy * fy < 0) { dmg(o, 20f, Car.EXPL, c.id, 0); }
+                    if (Math.hypot(dx, dy) < 10f && dx * fx + dy * fy < 0) { dmg(o, 20f * mul, Car.EXPL, c.id, 0); }
                 }
                 boomSmall(x, y);
             } else {
@@ -175,6 +177,8 @@ final class Race {
                 hazards.add(h);
             }
         }
+        for (int i = nProj; i < projs.size(); i++) projs.get(i).mul = mul;
+        for (int i = nHaz; i < hazards.size(); i++) hazards.get(i).mul = mul;
     }
 
     private Proj emp(float x, float y) { Proj p = new Proj(); p.type = -1; p.x = x; p.y = y; p.ttl = 0.01f; p.alive = false; return p; }
@@ -352,34 +356,34 @@ final class Race {
                 p.vz -= g * dt; p.z += p.vz * dt;
                 if (p.z <= 0.2f && p.vz < 0) {
                     p.bounces++; p.z = 0.2f; p.vz = Math.max(5f, -p.vz * 0.55f); p.vx *= 0.72f; p.vy *= 0.72f;
-                    if (p.bounces >= 3) { explode(p.x, p.y, 8f, 34f, p.owner, false, 5f); p.alive = false; continue; }
+                    if (p.bounces >= 3) { explode(p.x, p.y, 8f, 34f * p.mul, p.owner, false, 5f); p.alive = false; continue; }
                 }
             }
             p.x += p.vx * dt; p.y += p.vy * dt;
             if (p.ttl <= 0) {
-                if (p.type == P_MISSILE || p.type == P_MORTAR) explode(p.x, p.y, p.type == P_MISSILE ? 7f : 8f, p.type == P_MISSILE ? 40f : 34f, p.owner, false, 0);
+                if (p.type == P_MISSILE || p.type == P_MORTAR) explode(p.x, p.y, p.type == P_MISSILE ? 7f : 8f, (p.type == P_MISSILE ? 40f : 34f) * p.mul, p.owner, false, 0);
                 p.alive = false; continue;
             }
             for (Car c : cars) {
                 if (c.id == p.owner || !c.alive) continue;
                 if (p.type == P_MORTAR) {
-                    if (p.z < 3.5f && Math.hypot(c.x - p.x, c.y - p.y) < 4.5f) { explode(p.x, p.y, 8f, 34f, p.owner, false, 5f); p.alive = false; break; }
+                    if (p.z < 3.5f && Math.hypot(c.x - p.x, c.y - p.y) < 4.5f) { explode(p.x, p.y, 8f, 34f * p.mul, p.owner, false, 5f); p.alive = false; break; }
                     continue;
                 }
                 if (Math.abs(c.z + 0.8f - p.z) > 4f) continue;
                 if (!segHit(ox, oy, p.x, p.y, c, 1.9f)) continue;
                 if ((p.hitMask & (1 << c.id)) != 0) continue;
                 switch (p.type) {
-                    case P_BULLET: dmg(c, 3.5f, Car.KIN, p.owner, 0); p.alive = false; sfx(SFX_HIT); break;
-                    case P_PLASMA: dmg(c, 9f, Car.ENERGY, p.owner, 0.25f); c.burnT = Math.max(c.burnT, 0.6f); p.alive = false; sfx(SFX_HIT); break;
+                    case P_BULLET: dmg(c, 3.5f * p.mul, Car.KIN, p.owner, 0); p.alive = false; sfx(SFX_HIT); break;
+                    case P_PLASMA: dmg(c, 9f * p.mul, Car.ENERGY, p.owner, 0.25f); c.burnT = Math.max(c.burnT, 0.6f); p.alive = false; sfx(SFX_HIT); break;
                     case P_RAIL:
-                        dmg(c, 52f, Car.KIN, p.owner, 0); p.hitMask |= 1 << c.id;
+                        dmg(c, 52f * p.mul, Car.KIN, p.owner, 0); p.hitMask |= 1 << c.id;
                         float l = (float) Math.hypot(p.vx, p.vy);
                         if (!c.remote) { c.vx += p.vx / l * 14f; c.vy += p.vy / l * 14f; } else if (net != null) net.impulse(c, p.vx / l * 14f, p.vy / l * 14f, 0);
                         sfx(SFX_HIT); break;
                     case P_MISSILE:
                         if (c.shieldT > 0) { p.alive = false; boomSmall(p.x, p.y); }
-                        else { explode(p.x, p.y, 7f, 40f, p.owner, false, 0); p.alive = false; }
+                        else { explode(p.x, p.y, 7f, 40f * p.mul, p.owner, false, 0); p.alive = false; }
                         break;
                     default: break;
                 }
@@ -398,7 +402,7 @@ final class Race {
                 float d = (float) Math.hypot(c.x - h.x, c.y - h.y);
                 if (h.type == H_MINE) {
                     if (h.arm <= 0 && d < h.r + 0.8f && (c.id != h.owner || h.ttl < 38.5f)) {
-                        explode(h.x, h.y, 7f, 55f, h.owner, true, 13f);
+                        explode(h.x, h.y, 7f, 55f * h.mul, h.owner, true, 13f);
                         hazards.remove(i); break;
                     }
                 } else if (h.type == H_OIL && c.id == h.owner && !h.ownerLeft) {

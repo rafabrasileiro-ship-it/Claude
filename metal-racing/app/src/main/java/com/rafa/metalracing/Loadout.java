@@ -5,24 +5,28 @@ final class Loadout {
     int chassis;
     final int[] part = new int[6];
     final int[] weapon = {0, -1, -1, 0}; // -1 = vazio
+    final int[] wlvl = new int[4];        // nível de cada arma equipada (0..4)
+    static final int PACK = 15;
 
     Loadout copy() {
         Loadout l = new Loadout();
         l.chassis = chassis;
         System.arraycopy(part, 0, l.part, 0, 6);
         System.arraycopy(weapon, 0, l.weapon, 0, 4);
+        System.arraycopy(wlvl, 0, l.wlvl, 0, 4);
         return l;
     }
 
     Catalog.Chassis ch() { return Catalog.CHASSIS[chassis]; }
     Catalog.Part p(int cat) { return Catalog.PARTS[cat][part[cat]]; }
 
-    /** Pacote de 11 bytes para rede. */
+    /** Pacote de PACK bytes para rede. */
     byte[] pack() {
-        byte[] b = new byte[11];
+        byte[] b = new byte[PACK];
         b[0] = (byte) chassis;
         for (int i = 0; i < 6; i++) b[1 + i] = (byte) part[i];
         for (int i = 0; i < 4; i++) b[7 + i] = (byte) weapon[i];
+        for (int i = 0; i < 4; i++) b[11 + i] = (byte) wlvl[i];
         return b;
     }
 
@@ -31,6 +35,7 @@ final class Loadout {
         l.chassis = Math.max(0, Math.min(Catalog.CHASSIS.length - 1, b[off]));
         for (int i = 0; i < 6; i++) l.part[i] = Math.max(0, Math.min(Catalog.PARTS[i].length - 1, b[off + 1 + i]));
         for (int i = 0; i < 4; i++) l.weapon[i] = Math.max(-1, Math.min(Catalog.WEAPONS[i].length - 1, b[off + 7 + i]));
+        for (int i = 0; i < 4; i++) l.wlvl[i] = Math.max(0, Math.min(Catalog.WEAPON_MAX_LVL, b[off + 11 + i]));
         return l;
     }
 
@@ -46,6 +51,7 @@ final class Loadout {
         l.weapon[1] = planet >= 1 ? seed % 3 : -1;
         l.weapon[2] = planet >= 0 ? (seed + planet) % 4 : -1;
         l.weapon[3] = 0;
+        for (int i = 0; i < 4; i++) l.wlvl[i] = Math.min(Catalog.WEAPON_MAX_LVL, (planet + div + (seed + i) % 2) / 2);
         return l;
     }
 }

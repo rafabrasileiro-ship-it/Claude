@@ -519,6 +519,7 @@ final class CarArt {
     /** Arma frontal: Vulcan (gatling dupla), Plasma (canhão com bobinas brilhantes) ou Railgun (trilhos longos). */
     private void frontWeapon(float ox, float z0) {
         int w = lo.weapon[0];
+        if (w < 0) return;
         if (w == Catalog.W_PLASMA) {
             box(z0, ox - 0.35f, 0, 0.9f, 0.78f, 0.42f, 0xFF4527A0);
             strip(ox - 0.75f, ox + 0.05f, 0, 0.08f, z0 + 0.43f, z0 + 0.43f, 0xFF7C4DFF);
