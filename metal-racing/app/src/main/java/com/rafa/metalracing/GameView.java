@@ -777,7 +777,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
 
     String partInfo(int cat, Catalog.Part pt) {
         switch (cat) {
-            case Catalog.ENGINE: return "Torque " + (int) pt.v[0] + "  +" + (int) pt.v[1] + " vel  Nitro +" + (int) (pt.v[2] * 100) + "%";
+            case Catalog.ENGINE: return (int) pt.v[3] + " cv  Torque " + (int) pt.v[0] + "  Vel máx. +" + (int) pt.v[1] + "  Nitro +" + (int) (pt.v[2] * 100) + "%";
             case Catalog.SUSP: return "Amortecimento " + (int) (pt.v[0] * 100) + "%  Anti-rolagem " + (int) (pt.v[1] * 100) + "%";
             case Catalog.TIRES: return "Aderência " + pt.v[0] + "  Asfalto " + (int) (pt.v[2] * 100) + "%  Gelo " + (int) (pt.v[3] * 100) + "%  Lama " + (int) (pt.v[4] * 100) + "%";
             case Catalog.BRAKES: return "Frenagem " + (int) pt.v[0] + "  Entrada em curva +" + (int) (pt.v[1] * 100) + "%";

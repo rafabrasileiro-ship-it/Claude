@@ -96,15 +96,16 @@ final class Catalog {
         Part(String name, int price, float... v) { this.name = name; this.price = price; this.v = v; }
     }
 
-    // Motor: torque, bônus de velocidade, multiplicador de nitro
+    // Motor: torque, bônus de velocidade, multiplicador de nitro, potência (cv, exibição)
     // Suspensão: amortecimento, anti-rolagem
     // Pneus: lateral, longitudinal, [asfalto, gelo, lama, óleo]
     // Freios: desaceleração, auxílio de entrada em curva
     // Aero: downforce, arrasto
     // Blindagem: HP extra, resist. cinética, resist. explosiva, recarga do núcleo
     static final Part[][] PARTS = {
-        { new Part("V6 Original", 0, 15000, 0, 0.30f), new Part("V8 Ajustado", 3000, 19000, 3, 0.35f),
-          new Part("V8 Turbo", 8000, 24000, 6, 0.40f), new Part("Twin-Turbo ECU", 18000, 30000, 9, 0.46f) },
+        { new Part("V6 Original", 0, 15000, 0, 0.30f, 280), new Part("V8 Aspirado", 3000, 18500, 2, 0.33f, 380),
+          new Part("V8 Turbo", 7000, 21500, 4, 0.36f, 470), new Part("V10", 12000, 24500, 6, 0.39f, 580),
+          new Part("V12", 20000, 27500, 8, 0.42f, 720), new Part("V16", 34000, 31000, 10, 0.46f, 900) },
         { new Part("Molas Originais", 0, 0.25f, 0.2f), new Part("Esportiva", 2500, 0.50f, 0.5f),
           new Part("Coilover", 7000, 0.72f, 0.8f), new Part("Rally Pro", 15000, 0.92f, 1.0f) },
         { new Part("Slick", 0, 1.25f, 1.10f, 1.0f, 0.30f, 0.55f, 0.30f),

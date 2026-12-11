@@ -47,6 +47,7 @@ final class Loadout {
         l.chassis = pool[Math.abs(seed * 3 + div * 2 + planet) % pool.length];
         if (Catalog.CHASSIS[l.chassis].unlock > planet) l.chassis = 0;
         for (int i = 0; i < 6; i++) l.part[i] = i == 2 ? (planet == 2 ? 2 : planet == 3 ? 3 : 0) : lvl;
+        l.part[Catalog.ENGINE] = Math.min(Catalog.PARTS[Catalog.ENGINE].length - 1, (planet * 2 + div + seed % 2) / 2);
         l.weapon[0] = Math.min(2, planet / 2 + (seed % 2));
         l.weapon[1] = planet >= 1 ? seed % 3 : -1;
         l.weapon[2] = planet >= 0 ? (seed + planet) % 4 : -1;
