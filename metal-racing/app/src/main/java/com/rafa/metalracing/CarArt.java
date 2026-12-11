@@ -1,0 +1,664 @@
+package com.rafa.metalracing;
+
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+
+import java.util.IdentityHashMap;
+
+/**
+ * Modelos isométricos dos veículos e das armas montadas neles.
+ * Tudo é feito de prismas (caixas com topo inclinado) desenhados do mais distante para o mais próximo da câmera.
+ * Eixos locais: +x = frente do carro, +y = lado esquerdo; câmera olha de (+x,+y) do mundo.
+ */
+final class CarArt {
+    private final Renderer r;
+    CarArt(Renderer r) { this.r = r; }
+
+    // ================================================================ especificação das carrocerias
+    static final class Spec {
+        float L, W, hb, hoodStart, hoodF, gw = 0.80f, bwF = 0.92f;
+        float[][] gh;               // perfil da cabine {x (fração), altura acima da cintura}; null = aberto
+        float[] axles = {-0.31f, 0.31f};
+        float wheelR = 0.9f, wheelW = 0.55f, ride = 0.40f;
+        boolean open, hover, armored, bed, gunLow, tracks, intakes;
+        float bedEnd, cargoEnd = -9f, cargoH, trackA, trackB;
+    }
+
+    private static final float[][] GH_HATCH = {{-0.50f, 0.20f}, {-0.43f, 0.60f}, {-0.03f, 0.60f}, {0.14f, 0f}};
+    private static final float[][] GH_SEDAN = {{-0.29f, 0f}, {-0.17f, 0.58f}, {0.03f, 0.58f}, {0.20f, 0f}};
+    private static final float[][] GH_PICKUP = {{-0.07f, 0.62f}, {0.14f, 0.62f}, {0.28f, 0f}};
+    private static final float[][] GH_SUV = {{-0.50f, 0.52f}, {-0.45f, 0.72f}, {0.02f, 0.72f}, {0.21f, 0f}};
+    private static final float[][] GH_MUSCLE = {{-0.42f, 0.08f}, {-0.20f, 0.50f}, {-0.04f, 0.50f}, {0.07f, 0f}};
+    private static final float[][] GH_WEDGE = {{-0.34f, 0f}, {-0.20f, 0.42f}, {-0.04f, 0.42f}, {0.12f, 0f}};
+    private static final float[][] GH_TRUCK = {{0.12f, 0.85f}, {0.36f, 0.85f}, {0.44f, 0.20f}};
+    private static final float[][] GH_HTRACK = {{-0.14f, 0.55f}, {0.08f, 0.55f}, {0.18f, 0.28f}};
+
+    private static final IdentityHashMap<Catalog.Chassis, Spec> CACHE = new IdentityHashMap<>();
+
+    static synchronized Spec spec(Catalog.Chassis ch) {
+        Spec sp = CACHE.get(ch);
+        if (sp != null) return sp;
+        sp = new Spec();
+        switch (ch.shape) {
+            case Catalog.SH_HATCH:  set(sp, 3.9f, 2.05f, 0.62f, 0.14f, 0.82f, GH_HATCH); break;
+            case Catalog.SH_SEDAN:  set(sp, 4.9f, 2.10f, 0.66f, 0.20f, 0.86f, GH_SEDAN); break;
+            case Catalog.SH_PICKUP: set(sp, 5.3f, 2.25f, 0.80f, 0.28f, 0.88f, GH_PICKUP); sp.bed = true; sp.bedEnd = -0.08f; sp.axles = new float[]{-0.32f, 0.31f}; break;
+            case Catalog.SH_SUV:    set(sp, 4.7f, 2.20f, 0.80f, 0.21f, 0.90f, GH_SUV); break;
+            case Catalog.SH_MUSCLE: set(sp, 4.8f, 2.20f, 0.60f, 0.05f, 0.84f, GH_MUSCLE); break;
+            case Catalog.SH_WEDGE:  set(sp, 4.6f, 2.20f, 0.50f, -0.06f, 0.42f, GH_WEDGE); sp.gw = 0.58f; sp.axles = new float[]{-0.30f, 0.30f}; sp.ride = 0.32f; sp.intakes = true; break;
+            case Catalog.SH_BUGGY:  set(sp, 3.9f, 2.15f, 0.42f, 0.18f, 0.72f, null); sp.open = true; sp.bwF = 0.62f; sp.wheelR = 1.0f; sp.wheelW = 0.6f; sp.ride = 0.45f; break;
+            case Catalog.SH_TRUCK:  set(sp, 6.2f, 2.45f, 0.85f, 0.44f, 0.95f, GH_TRUCK); sp.cargoEnd = 0.08f; sp.cargoH = 1.15f; sp.gunLow = true;
+                                    sp.axles = new float[]{-0.38f, -0.17f, 0.31f}; sp.wheelR = 1.1f; sp.wheelW = 0.6f; sp.ride = 0.55f; break;
+            case Catalog.SH_HALFTRACK: set(sp, 5.4f, 2.45f, 0.85f, 0.18f, 0.55f, GH_HTRACK); sp.armored = true; sp.tracks = true; sp.trackA = -0.47f; sp.trackB = 0.04f;
+                                    sp.axles = new float[]{0.33f}; sp.wheelR = 1.0f; sp.wheelW = 0.6f; sp.ride = 0.5f; break;
+            case Catalog.SH_HOVER:  set(sp, 4.6f, 2.30f, 0.50f, -0.02f, 0.45f, GH_WEDGE); sp.gw = 0.55f; sp.hover = true; sp.axles = new float[0]; sp.ride = 0.75f; break;
+            default:                set(sp, 4.4f, 2.20f, 0.70f, 0.15f, 0.85f, GH_SEDAN); break;
+        }
+        float sc = 0.92f + (ch.mass - 1000f) / 1400f * 0.2f;
+        if (ch.shape != Catalog.SH_TRUCK && ch.shape != Catalog.SH_HALFTRACK) { sp.L *= sc; sp.W *= 0.94f + 0.06f * sc; }
+        if ((ch.fx & Catalog.FX_BIGTIRE) != 0) { sp.wheelR = 1.45f; sp.wheelW = 0.78f; sp.ride = 0.85f; }
+        else if ((ch.fx & Catalog.FX_LIFT) != 0) { sp.wheelR = Math.max(sp.wheelR, 1.15f); sp.ride = Math.max(sp.ride, 0.62f); }
+        CACHE.put(ch, sp);
+        return sp;
+    }
+
+    private static void set(Spec sp, float L, float W, float hb, float hs, float hf, float[][] gh) {
+        sp.L = L; sp.W = W; sp.hb = hb; sp.hoodStart = hs; sp.hoodF = hf; sp.gh = gh;
+    }
+
+    // ================================================================ primitivas
+    private final float[] pwx = new float[4], pwy = new float[4], th = new float[4];
+    private static final float[] PLX = {1, 1, -1, -1}, PLY = {1, -1, -1, 1};
+    private float x, y, c, s, yaw;   // pose do carro sendo desenhado
+    private Canvas cv;
+
+    private float wx(float ox, float oy) { return x + c * ox - s * oy; }
+    private float wy(float ox, float oy) { return y + s * ox + c * oy; }
+
+    /** Prisma: base em z0, altura hF na frente (+x local) e hB atrás. */
+    private void prism(float z0, float ox, float oy, float len, float wid, float hF, float hB, int side, int top, float lm) {
+        float cx = wx(ox, oy), cy = wy(ox, oy);
+        th[0] = hF; th[1] = hF; th[2] = hB; th[3] = hB;
+        for (int i = 0; i < 4; i++) {
+            float lx = PLX[i] * len / 2, ly = PLY[i] * wid / 2;
+            pwx[i] = cx + lx * c - ly * s; pwy[i] = cy + lx * s + ly * c;
+        }
+        for (int i = 0; i < 4; i++) {
+            int j = (i + 1) % 4;
+            float ex = pwy[j] - pwy[i], ey = -(pwx[j] - pwx[i]);
+            float mx = (pwx[i] + pwx[j]) / 2 - cx, my = (pwy[i] + pwy[j]) / 2 - cy;
+            if (ex * mx + ey * my < 0) { ex = -ex; ey = -ey; }
+            float l = (float) Math.hypot(ex, ey); if (l < 1e-6f) continue; ex /= l; ey /= l;
+            if (ex + ey <= 0) continue;
+            float lit = 0.55f + 0.45f * Math.max(0f, -ex * 0.5f + ey * 0.2f + 0.6f);
+            r.poly(cv, Renderer.shade(side, lit * 0.85f * lm), r.sx(pwx[i], pwy[i]), r.sy(pwx[i], pwy[i], z0), r.sx(pwx[j], pwy[j]), r.sy(pwx[j], pwy[j], z0),
+                    r.sx(pwx[j], pwy[j]), r.sy(pwx[j], pwy[j], z0 + th[j]), r.sx(pwx[i], pwy[i]), r.sy(pwx[i], pwy[i], z0 + th[i]));
+        }
+        float slope = (hB - hF) / Math.max(0.01f, len);
+        float tl = Math.max(0.7f, Math.min(1.35f, 1.12f + slope * (-c * 0.5f + s * 0.2f) * 0.5f));
+        r.poly(cv, Renderer.shade(top, tl * lm), r.sx(pwx[0], pwy[0]), r.sy(pwx[0], pwy[0], z0 + hF), r.sx(pwx[1], pwy[1]), r.sy(pwx[1], pwy[1], z0 + hF),
+                r.sx(pwx[2], pwy[2]), r.sy(pwx[2], pwy[2], z0 + hB), r.sx(pwx[3], pwy[3]), r.sy(pwx[3], pwy[3], z0 + hB));
+    }
+
+    private void box(float z0, float ox, float oy, float len, float wid, float h, int color) { prism(z0, ox, oy, len, wid, h, h, color, color, 1f); }
+    private void glow(float z0, float ox, float oy, float len, float wid, float h, int color, float lm) { prism(z0, ox, oy, len, wid, h, h, color, color, lm); }
+
+    /** Faixa plana colada numa superfície (altura zA em xa, zB em xb). */
+    private void strip(float xa, float xb, float oy, float hw, float zA, float zB, int color) {
+        quad(color, xa, oy + hw, zA, xb, oy + hw, zB, xb, oy - hw, zB, xa, oy - hw, zA);
+    }
+
+    /** Retângulo vertical no plano lateral y = oy (detalhes pintados na lateral voltada para a câmera). */
+    private void vquad(float xa, float xb, float oy, float za, float zb, int color) {
+        quad(color, xa, oy, za, xb, oy, za, xb, oy, zb, xa, oy, zb);
+    }
+
+    /** Retângulo vertical no plano frontal/traseiro x = ox. */
+    private void fquad(float ox, float ya, float yb, float za, float zb, int color) {
+        quad(color, ox, ya, za, ox, yb, za, ox, yb, zb, ox, ya, zb);
+    }
+
+    /** Octógono vertical no plano y = oy (rodas). */
+    private void vcircle(float ox, float oy, float oz, float rad, int color) {
+        float[] pts = new float[16];
+        for (int k = 0; k < 8; k++) {
+            double a = k * Math.PI / 4 + Math.PI / 8;
+            float lx = ox + (float) Math.cos(a) * rad, lz = oz + (float) Math.sin(a) * rad;
+            pts[k * 2] = r.sx(wx(lx, oy), wy(lx, oy)); pts[k * 2 + 1] = r.sy(wx(lx, oy), wy(lx, oy), lz);
+        }
+        r.poly(cv, color, pts);
+    }
+
+    private void quad(int color, float ax, float ay, float az, float bx, float by, float bz, float cx2, float cy2, float cz, float dx, float dy, float dz) {
+        r.poly(cv, color, r.sx(wx(ax, ay), wy(ax, ay)), r.sy(wx(ax, ay), wy(ax, ay), az), r.sx(wx(bx, by), wy(bx, by)), r.sy(wx(bx, by), wy(bx, by), bz),
+                r.sx(wx(cx2, cy2), wy(cx2, cy2)), r.sy(wx(cx2, cy2), wy(cx2, cy2), cz), r.sx(wx(dx, dy), wy(dx, dy)), r.sy(wx(dx, dy), wy(dx, dy), dz));
+    }
+
+    private static int mix(int a, int b, float t) {
+        t = Math.max(0f, Math.min(1f, t));
+        int ar = (a >> 16) & 255, ag = (a >> 8) & 255, ab = a & 255, br = (b >> 16) & 255, bg = (b >> 8) & 255, bb = b & 255;
+        return 0xFF000000 | ((int) (ar + (br - ar) * t) << 16) | ((int) (ag + (bg - ag) * t) << 8) | (int) (ab + (bb - ab) * t);
+    }
+
+    // ================================================================ carro
+    private static final int GLASS = 0xFF1E2F40, GLASS_TOP = 0xFF7FB2E5, GLASS_REAR = 0xFF5C8DB5;
+    private static final int GUN = 0xFF37474F, GUN_DARK = 0xFF263238, STEEL = 0xFF90A4AE, CHROME = 0xFFCFD8DC, TIRE = 0xFF1A1A1A;
+
+    // estado do carro corrente
+    private Spec sp; private Loadout lo; private Catalog.Chassis ch;
+    private int body, slot, fx; private double now;
+    private float base, bw, L, W, hb, roofTop, rx0, rx1, deckTop, ns;
+    private boolean frontNear;
+
+    void draw(Canvas cv, float x, float y, float z, float yaw, Loadout lo, int slotColor, double now, boolean blink) {
+        this.cv = cv; this.x = x; this.y = y; this.yaw = yaw;
+        c = (float) Math.cos(yaw); s = (float) Math.sin(yaw);
+        ch = lo.ch(); sp = spec(ch); this.lo = lo; this.now = now;
+        body = blink ? 0xFFFFFFFF : ch.color; slot = slotColor; fx = ch.fx;
+        L = sp.L; W = sp.W; hb = sp.hb; bw = W * sp.bwF;
+        base = z + sp.ride + (sp.hover ? (float) Math.sin(now * 5) * 0.08f : 0f);
+        frontNear = c + s > 0;
+        ns = (c - s) >= 0 ? 1f : -1f;
+        // teto e área útil do teto
+        if (sp.open) { roofTop = base + hb + 0.95f; rx0 = -0.22f * L; rx1 = 0.08f * L; }
+        else {
+            float mx = 0; for (float[] g : sp.gh) mx = Math.max(mx, g[1]);
+            roofTop = base + hb + mx; rx0 = rx1 = 0;
+            for (int i = 0; i < sp.gh.length - 1; i++)
+                if (sp.gh[i][1] > 0 && Math.abs(sp.gh[i][1] - sp.gh[i + 1][1]) < 0.001f) { rx0 = sp.gh[i][0] * L; rx1 = sp.gh[i + 1][0] * L; break; }
+        }
+        deckTop = base + hb + (sp.cargoEnd > -1f ? sp.cargoH : 0f) + (sp.gh != null && sp.gh[0][0] <= -0.45f ? sp.gh[0][1] : 0f);
+
+        if (sp.hover) {
+            r.p.setStyle(Paint.Style.FILL); r.p.setColor(0x5540C4FF);
+            float cx = r.sx(x, y), cy = r.sy(x, y, z + 0.05f);
+            cv.drawOval(new RectF(cx - 2.4f * r.S, cy - 1.0f * r.S, cx + 2.4f * r.S, cy + 1.0f * r.S), r.p);
+        }
+
+        sideGroup(-ns, false);                       // 1. lado oposto à câmera
+        if (frontNear) rearEnd(false); else frontEnd(false);   // 2. ponta distante
+        belt();                                      // 3. cintura (inclui itens do capô quando a frente está longe)
+        sideDetails();                               //    detalhes pintados na lateral visível
+        if (frontNear) deckItems();                  // 4. traseira alta (aerofólio, motor exposto)
+        cabin();                                     // 5. cabine / cockpit
+        if (frontNear) { roofItems(); hoodItems(); } // 6. teto e capô
+        else { roofItems(); deckItems(); }
+        if (frontNear) frontEnd(true); else rearEnd(true);     // 7. ponta próxima
+        sideGroup(ns, true);                         // 8. lado da câmera
+    }
+
+    // ---------------------------------------------------------------- cintura
+    private float hoodZ(float ox) {
+        float a = sp.hoodStart * L, b = 0.5f * L;
+        if (ox <= a) return base + hb;
+        float t = Math.min(1f, (ox - a) / Math.max(0.01f, b - a));
+        return base + hb + (hb * sp.hoodF - hb) * t;
+    }
+
+    private void belt() {
+        // segmentos de trás para a frente: [xa, xb, tipo]  tipo 0 plano, 1 capô, 2 caçamba, 3 baú
+        float[][] segs;
+        float hs = sp.hoodStart;
+        if (sp.bed) segs = new float[][]{{-0.5f, sp.bedEnd, 2}, {sp.bedEnd, hs, 0}, {hs, 0.5f, 1}};
+        else if (sp.cargoEnd > -1f) segs = new float[][]{{-0.5f, sp.cargoEnd, 3}, {sp.cargoEnd, hs, 0}, {hs, 0.5f, 1}};
+        else if (hs > -0.5f) segs = new float[][]{{-0.5f, hs, 0}, {hs, 0.5f, 1}};
+        else segs = new float[][]{{-0.5f, 0.5f, 1}};
+        int n = segs.length;
+        int bodyTop = Renderer.shade(body, 1.04f);
+        for (int k = 0; k < n; k++) {
+            float[] g = segs[frontNear ? k : n - 1 - k];
+            float xa = g[0] * L, xb = g[1] * L; int type = (int) g[2];
+            if (xb - xa < 0.01f) continue;
+            switch (type) {
+                case 1: {
+                    prism(base, (xa + xb) / 2, 0, xb - xa, bw * 0.97f, hb * sp.hoodF, hb, body, bodyTop, 1f);
+                    float z0 = base + hb + 0.01f, z1 = base + hb * sp.hoodF + 0.01f;
+                    strip(xa, xb - 0.06f, 0, W * 0.15f, z0, z1, slot);
+                    if ((fx & Catalog.FX_STRIPES) != 0) for (int sd = -1; sd <= 1; sd += 2) strip(xa, xb - 0.06f, sd * W * 0.30f, W * 0.04f, z0, z1, 0xFFF5F5F5);
+                    // grade de ventilação do capô
+                    if (!sp.open) for (int v = 0; v < 3; v++) strip(xa + 0.15f + v * 0.16f, xa + 0.22f + v * 0.16f, 0, W * 0.3f, z0 + 0.005f, z0 + 0.005f, Renderer.shade(body, 0.55f));
+                    if (!frontNear) hoodItems();
+                    break;
+                }
+                case 2: bed(xa, xb); break;
+                case 3: {
+                    int box = Renderer.shade(body, 0.78f);
+                    prism(base, (xa + xb) / 2, 0, xb - xa, bw, hb + sp.cargoH, hb + sp.cargoH, box, Renderer.shade(box, 1.05f), 1f);
+                    // nervuras no teto do baú
+                    for (int v = 0; v < 4; v++) { float px = xa + (v + 0.5f) * (xb - xa) / 4f; strip(px - 0.05f, px + 0.05f, 0, bw * 0.48f, base + hb + sp.cargoH + 0.01f, base + hb + sp.cargoH + 0.01f, Renderer.shade(box, 0.7f)); }
+                    strip(xa + 0.2f, xb - 0.2f, 0, W * 0.15f, base + hb + sp.cargoH + 0.02f, base + hb + sp.cargoH + 0.02f, slot);
+                    break;
+                }
+                default: {
+                    prism(base, (xa + xb) / 2, 0, xb - xa, bw, hb, hb, body, bodyTop, 1f);
+                    float zt = base + hb + 0.01f;
+                    strip(xa + 0.04f, xb, 0, W * 0.15f, zt, zt, slot);
+                    if ((fx & Catalog.FX_STRIPES) != 0) for (int sd = -1; sd <= 1; sd += 2) strip(xa + 0.04f, xb, sd * W * 0.30f, W * 0.04f, zt, zt, 0xFFF5F5F5);
+                }
+            }
+        }
+    }
+
+    /** Caçamba da picape. */
+    private void bed(float xa, float xb) {
+        float floor = hb * 0.55f, mid = (xa + xb) / 2f, len = xb - xa, wt = 0.16f;
+        int inner = Renderer.shade(body, 0.55f);
+        box(base, mid, 0, len, bw, floor, inner);
+        for (int v = 0; v < 4; v++) strip(xa + 0.2f, xb - 0.1f, -bw * 0.3f + v * bw * 0.2f, 0.03f, base + floor + 0.01f, base + floor + 0.01f, Renderer.shade(inner, 0.7f));
+        if (frontNear) box(base, xa + wt / 2, 0, wt, bw, hb, body);
+        box(base, mid, -ns * (bw / 2f - wt / 2f), len, wt, hb, body);
+        if ((fx & Catalog.FX_TOOLBOX) != 0) {
+            box(base + floor, xb - 0.35f, 0, 0.5f, bw * 0.86f, 0.38f, 0xFF757575);
+            strip(xb - 0.55f, xb - 0.15f, 0, bw * 0.4f, base + floor + 0.39f, base + floor + 0.39f, 0xFF9E9E9E);
+        }
+        box(base, mid, ns * (bw / 2f - wt / 2f), len, wt, hb, body);
+        if (!frontNear) box(base, xa + wt / 2, 0, wt, bw, hb, body);
+        box(base, xb - 0.04f, 0, 0.08f, bw, hb, Renderer.shade(body, 0.85f));
+    }
+
+    /** Linhas de porta, soleira e caixas de roda pintadas na lateral voltada para a câmera. */
+    private void sideDetails() {
+        if (sp.hover) { vquad(-0.45f * L, 0.42f * L, ns * (bw / 2f + 0.005f), base + hb * 0.35f, base + hb * 0.5f, slot); return; }
+        float oy = ns * (bw / 2f + 0.005f);
+        int dark = 0xFF111111;
+        // soleira
+        vquad(-0.46f * L, 0.46f * L, oy, base, base + 0.10f, Renderer.shade(body, 0.45f));
+        // caixas de roda
+        for (float a : sp.axles) {
+            float ax = a * L, rw = sp.wheelR * 0.62f, top = base - sp.ride + sp.wheelR + 0.10f;
+            if (top > base) vquad(ax - rw, ax + rw, oy, base, Math.min(top, base + hb * 0.9f), dark);
+        }
+        if (sp.open || sp.armored) {
+            if (sp.armored) for (int v = 0; v < 5; v++) { float px = (-0.4f + v * 0.2f) * L; vquad(px - 0.03f, px + 0.03f, oy, base + hb * 0.55f, base + hb * 0.62f, 0xFF9E9E9E); }
+            return;
+        }
+        // portas
+        float doorA = sp.bed ? sp.bedEnd * L + 0.1f : (sp.cargoEnd > -1f ? sp.cargoEnd * L + 0.1f : -0.15f * L);
+        float doorB = sp.gh[sp.gh.length - 1][0] * L - 0.1f;
+        int seam = Renderer.shade(body, 0.5f);
+        vquad(doorA - 0.025f, doorA + 0.025f, oy, base + 0.12f, base + hb - 0.03f, seam);
+        vquad(doorB - 0.025f, doorB + 0.025f, oy, base + 0.12f, base + hb - 0.03f, seam);
+        if (sp.L > 4.3f && !sp.bed && sp.cargoEnd < -1f) { float m = (doorA + doorB) / 2f; vquad(m - 0.025f, m + 0.025f, oy, base + 0.12f, base + hb - 0.03f, seam); }
+        // maçaneta
+        vquad(doorB - 0.45f, doorB - 0.25f, oy, base + hb * 0.7f, base + hb * 0.78f, CHROME);
+    }
+
+    // ---------------------------------------------------------------- cabine
+    private void cabin() {
+        if (sp.open) { cockpit(); return; }
+        float[][] gh = sp.gh; int n = gh.length - 1;
+        float gwid = W * sp.gw;
+        int pillar = Renderer.shade(body, 0.72f), roofCol = Renderer.shade(body, 1.05f);
+        // retrovisor do lado distante
+        mirror(-ns);
+        for (int k = 0; k < n; k++) {
+            int i = frontNear ? k : n - 1 - k;
+            float[] pa = gh[i], pb = gh[i + 1];
+            if (pa[1] <= 0f && pb[1] <= 0f) continue;
+            float xa = pa[0] * L, xb = pb[0] * L, hB = pa[1], hF = pb[1];
+            boolean roof = Math.abs(hB - hF) < 0.001f, wind = hF < hB;
+            int side = sp.armored ? Renderer.shade(body, 0.62f) : roof ? GLASS : pillar;
+            int top = roof ? roofCol : sp.armored ? 0xFF263238 : wind ? GLASS_TOP : GLASS_REAR;
+            prism(base + hb, (xa + xb) / 2, 0, xb - xa, gwid, hF, hB, side, top, 1f);
+            float zt = base + hb;
+            if (roof) {
+                strip(xa + 0.05f, xb - 0.05f, 0, W * 0.15f, zt + hF + 0.01f, zt + hF + 0.01f, slot);
+                if ((fx & Catalog.FX_STRIPES) != 0) for (int sd = -1; sd <= 1; sd += 2)
+                    strip(xa + 0.05f, xb - 0.05f, sd * W * 0.30f, W * 0.04f, zt + hF + 0.01f, zt + hF + 0.01f, 0xFFF5F5F5);
+                float oy = ns * (gwid / 2f + 0.005f);
+                if (sp.armored) vquad(xa + 0.15f, xb - 0.15f, oy, zt + hF * 0.45f, zt + hF * 0.62f, 0xFF4FC3F7); // fenda de visão
+                else {
+                    // colunas e moldura das janelas
+                    float m = (xa + xb) / 2f;
+                    vquad(m - 0.07f, m + 0.07f, oy, zt, zt + hF, pillar);
+                    vquad(xa, xb, oy, zt + hF - 0.07f, zt + hF, pillar);
+                    vquad(xa, xb, oy, zt, zt + 0.06f, pillar);
+                    if (Math.abs(hB - hF) < 0.001f && xa > -0.49f * L) vquad(xa, xa + 0.08f, oy, zt, zt + hF, pillar);
+                }
+            } else if (wind && !sp.armored) {
+                // limpador de para-brisa
+                float t = 0.35f; float px = xa + (xb - xa) * t, pz = zt + hB + (hF - hB) * t;
+                strip(px - 0.03f, px + 0.03f, -gwid * 0.15f, gwid * 0.2f, pz + 0.01f, pz + 0.01f, 0xFF212121);
+            }
+        }
+        mirror(ns);
+    }
+
+    private void mirror(float side) {
+        if (sp.hover || sp.armored || sp.gh == null) return;
+        float mxp = sp.gh[sp.gh.length - 1][0] * L - 0.25f;
+        float oy = side * (W * sp.gw / 2f + 0.14f);
+        box(base + hb + 0.12f, mxp, oy, 0.16f, 0.24f, 0.18f, body);
+        if (side == ns) fquad(mxp - 0.081f, oy - 0.1f, oy + 0.1f, base + hb + 0.15f, base + hb + 0.27f, GLASS_TOP);
+    }
+
+    /** Cockpit aberto do buggy: banco, piloto e gaiola. */
+    private void cockpit() {
+        float zt = base + hb;
+        box(zt - 0.15f, -0.08f * L, 0, 0.55f, 0.75f, 0.55f, 0xFF212121);          // banco
+        box(zt, 0.0f, 0, 0.45f, 0.62f, 0.45f, Renderer.shade(slot, 0.7f));         // tronco
+        box(zt + 0.45f, 0.02f, 0, 0.42f, 0.42f, 0.40f, slot);                       // capacete
+        if (frontNear) fquad(0.23f, -0.17f, 0.17f, zt + 0.55f, zt + 0.72f, 0xFF102030); // viseira
+        box(zt + 0.2f, 0.32f, 0, 0.14f, 0.32f, 0.22f, 0xFF424242);                   // volante
+        float h = 0.95f, cx0 = rx0, cx1 = rx1, oy = W * 0.32f;
+        int bar = 0xFF424242;
+        // gaiola: colunas (mais distantes primeiro)
+        float[] xs = frontNear ? new float[]{cx0, cx1} : new float[]{cx1, cx0};
+        for (float px : xs) for (int sd = -1; sd <= 1; sd += 2) if (sd == -ns) box(zt, px, sd * oy, 0.1f, 0.1f, h, bar);
+        for (float px : xs) for (int sd = -1; sd <= 1; sd += 2) if (sd == ns) box(zt, px, sd * oy, 0.1f, 0.1f, h, bar);
+        for (int sd = -1; sd <= 1; sd += 2) box(zt + h, (cx0 + cx1) / 2f, sd * oy, cx1 - cx0 + 0.1f, 0.1f, 0.09f, bar);
+        box(zt + h, cx0, 0, 0.1f, oy * 2f, 0.09f, bar);
+        box(zt + h, cx1, 0, 0.1f, oy * 2f, 0.09f, bar);
+        // diagonal traseira
+        prism(zt, cx0 - 0.25f, 0, 0.5f, 0.08f, h, 0.05f, bar, bar, 1f);
+    }
+
+    // ---------------------------------------------------------------- traseira alta
+    private void deckItems() {
+        boolean wing = (fx & Catalog.FX_SPOILER) != 0 || lo.part[Catalog.AERO] >= 2;
+        if (sp.open) {
+            // motor exposto
+            float ex = -0.36f * L, zt = base + hb;
+            box(zt, ex, 0, 0.9f, bw * 0.7f, 0.45f, 0xFF616161);
+            box(zt + 0.45f, ex, 0, 0.7f, bw * 0.5f, 0.12f, 0xFF9E9E9E);
+            for (int sd = -1; sd <= 1; sd += 2) box(zt + 0.2f, ex - 0.3f, sd * 0.3f, 0.12f, 0.12f, 0.75f, CHROME);
+            if ((fx & Catalog.FX_SNORKEL) != 0) box(zt, ex + 0.3f, ns * bw * 0.25f, 0.12f, 0.12f, 1.35f, 0xFF212121);
+        }
+        if (sp.hover) {
+            // derivas
+            for (int sd = -1; sd <= 1; sd += 2) prism(base + hb, -0.42f * L, sd * W * 0.32f, 0.9f, 0.08f, 0.15f, 0.85f, Renderer.shade(body, 0.8f), slot, 1f);
+        }
+        if (wing) {
+            float ox = -L * 0.5f + 0.22f, legs = sp.hover ? 0.85f : 0.42f;
+            for (int sd = -1; sd <= 1; sd += 2) box(deckTop, ox, sd * W * 0.34f, 0.10f, 0.10f, legs, GUN_DARK);
+            prism(deckTop + legs, ox, 0, 0.65f, W * 1.02f, 0.06f, 0.14f, Renderer.shade(slot, 0.9f), Renderer.shade(slot, 0.95f), 1f);
+            for (int sd = -1; sd <= 1; sd += 2) box(deckTop + legs - 0.1f, ox, sd * W * 0.51f, 0.7f, 0.04f, 0.3f, GUN_DARK);
+        }
+    }
+
+    // ---------------------------------------------------------------- teto
+    private void roofItems() {
+        float mid = (rx0 + rx1) / 2f, len = Math.max(0.6f, Math.abs(rx1 - rx0));
+        float rt = roofTop;
+        if ((fx & Catalog.FX_RACK) != 0) {
+            for (int sd = -1; sd <= 1; sd += 2) box(rt, mid, sd * W * 0.27f, len * 0.92f, 0.08f, 0.14f, GUN_DARK);
+            for (int k = -1; k <= 1; k++) box(rt + 0.1f, mid + k * len * 0.3f, 0, 0.09f, W * 0.62f, 0.06f, GUN_DARK);
+            rt += 0.16f;
+        }
+        if ((fx & Catalog.FX_SPARE) != 0) {
+            box(rt, mid - len * 0.22f, 0, 0.95f, 0.95f, 0.26f, TIRE);
+            strip(mid - len * 0.22f - 0.25f, mid - len * 0.22f + 0.25f, 0, 0.25f, rt + 0.27f, rt + 0.27f, 0xFF9E9E9E);
+        }
+        if ((fx & Catalog.FX_LIGHTBAR) != 0) {
+            box(rt, mid + len * 0.38f, 0, 0.18f, W * 0.7f, 0.05f, GUN_DARK);
+            for (int k = -2; k <= 2; k++) glow(rt + 0.05f, mid + len * 0.38f, k * W * 0.13f, 0.18f, W * 0.1f, 0.15f, 0xFFFFF59D, 1.35f);
+        }
+        if ((fx & Catalog.FX_SIREN) != 0) {
+            boolean a = (int) (now * 7) % 2 == 0;
+            box(rt, mid, 0, 0.32f, W * 0.62f, 0.05f, GUN_DARK);
+            glow(rt + 0.05f, mid, -W * 0.16f, 0.3f, W * 0.28f, 0.16f, a ? 0xFFFF1744 : 0xFF5C1020, a ? 1.4f : 1f);
+            glow(rt + 0.05f, mid, W * 0.16f, 0.3f, W * 0.28f, 0.16f, a ? 0xFF1A2A5C : 0xFF2979FF, a ? 1f : 1.4f);
+            rt += 0.05f;
+        }
+        if ((fx & Catalog.FX_SNORKEL) != 0 && !sp.open)
+            box(base + hb - 0.2f, rx1 + 0.12f, W * 0.44f, 0.13f, 0.13f, rt - base - hb + 0.55f, 0xFF212121);
+        heavyWeapon(mid, rt);
+    }
+
+    // ---------------------------------------------------------------- pontas
+    private void frontEnd(boolean visible) {
+        float fz = base + hb * sp.hoodF, nose = 0.5f * L;
+        if ((fx & Catalog.FX_BULLBAR) != 0) {
+            float bx = nose + 0.22f;
+            box(base - 0.05f, bx, 0, 0.14f, W * 0.82f, 0.14f, 0xFF37474F);
+            box(base + hb * 0.55f, bx, 0, 0.14f, W * 0.82f, 0.14f, 0xFF37474F);
+            for (int sd = -1; sd <= 1; sd += 2) box(base - 0.05f, bx, sd * W * 0.2f, 0.18f, 0.14f, hb * 0.95f + 0.1f, GUN_DARK);
+        }
+        if (sp.gunLow && !visible) frontWeapon(nose + 0.15f, base + hb * 0.25f);
+        if (visible) {
+            if (!sp.hover) {
+                fquad(nose + 0.005f, -W * 0.22f, W * 0.22f, base + hb * 0.15f, base + Math.min(hb * 0.62f, hb * sp.hoodF - 0.05f), 0xFF151515); // grade
+                for (int v = 1; v < 4; v++) { float zz = base + hb * (0.15f + v * 0.11f); fquad(nose + 0.01f, -W * 0.21f, W * 0.21f, zz, zz + 0.025f, 0xFF616161); }
+                fquad(nose + 0.01f, -0.25f, 0.25f, base + 0.04f, base + 0.14f, 0xFFECEFF1); // placa
+            }
+            for (int sd = -1; sd <= 1; sd += 2) {
+                float hz = base + hb * sp.hoodF * 0.52f;
+                glow(hz, nose - 0.04f, sd * W * 0.34f, 0.1f, W * 0.20f, Math.min(0.22f, hb * sp.hoodF * 0.4f), 0xFFFFF59D, 1.35f);
+            }
+            if (sp.gunLow) frontWeapon(nose + 0.15f, base + hb * 0.25f);
+        }
+    }
+
+    private void rearEnd(boolean visible) {
+        float tail = -0.5f * L;
+        if (!visible) rearWeapon(tail);
+        if (visible) {
+            for (int sd = -1; sd <= 1; sd += 2)
+                glow(base + hb * 0.45f, tail + 0.04f, sd * W * 0.35f, 0.1f, W * 0.20f, 0.20f, sp.hover ? 0xFFE040FB : 0xFFE53935, 1.25f);
+            if (!sp.hover) {
+                fquad(tail - 0.005f, -0.25f, 0.25f, base + 0.08f, base + 0.24f, 0xFFECEFF1);
+                for (int sd = -1; sd <= 1; sd += 2) box(base - 0.05f, tail - 0.08f, sd * W * 0.28f, 0.22f, 0.13f, 0.13f, CHROME); // escapamentos
+            } else for (int sd = -1; sd <= 1; sd += 2) glow(base + 0.1f, tail - 0.05f, sd * W * 0.22f, 0.12f, 0.45f, 0.3f, 0xFF40C4FF, 1.35f);
+            rearWeapon(tail);
+        }
+    }
+
+    // ---------------------------------------------------------------- laterais
+    private void sideGroup(float side, boolean near) {
+        if ((fx & Catalog.FX_PLATES) != 0) {
+            float py = side * (bw / 2f + 0.07f);
+            box(base + 0.08f, -0.02f * L, py, L * 0.58f, 0.14f, hb * 0.85f, 0xFF455A64);
+            if (near) for (int v = 0; v < 4; v++) { float px = (-0.25f + v * 0.15f) * L; vquad(px - 0.04f, px + 0.04f, side * (bw / 2f + 0.145f), base + hb * 0.15f, base + hb * 0.25f, 0xFFB0BEC5); }
+            box(base + hb * 0.6f, -0.02f * L, side * (bw / 2f + 0.15f), L * 0.5f, 0.05f, 0.09f, 0xFFFFB300);
+        }
+        if (sp.intakes) {
+            box(base, -0.22f * L, side * (bw / 2f + 0.08f), L * 0.36f, 0.2f, hb * 0.85f, Renderer.shade(body, 0.75f));
+            if (near) fquad(-0.04f * L + 0.005f, side * (bw / 2f - 0.01f), side * (bw / 2f + 0.17f), base + 0.1f, base + hb * 0.75f, 0xFF111111);
+        }
+        utility(side, near);
+        if (sp.hover) {
+            for (int e = -1; e <= 1; e += 2) glow(base - 0.35f, e * 0.32f * L, side * (bw / 2f - 0.3f), 0.8f, 0.45f, 0.35f, 0xFF40C4FF, 1.3f);
+            return;
+        }
+        wheels(side, near);
+    }
+
+    private void wheels(float side, boolean near) {
+        float wr = sp.wheelR, ww = sp.wheelW, gz = base - sp.ride;
+        float oy = side * (W / 2f - ww / 2f + 0.04f), face = side * (W / 2f + 0.045f);
+        if (sp.tracks) {
+            float xa = sp.trackA * L, xb = sp.trackB * L, mid = (xa + xb) / 2f, tl = xb - xa;
+            float toy = side * (W / 2f - 0.34f);
+            prism(gz, mid, toy, tl, 0.68f, wr * 0.95f, wr * 0.95f, 0xFF212121, 0xFF37474F, 1f);
+            if (near) {
+                float fo = side * (W / 2f - 0.34f + 0.345f);
+                for (int k = 0; k < 4; k++) {
+                    float px = xa + (k + 0.5f) * tl / 4f;
+                    vquad(px - 0.28f, px + 0.28f, fo, gz + 0.12f, gz + 0.68f, 0xFF616161);
+                    vquad(px - 0.08f, px + 0.08f, fo, gz + 0.32f, gz + 0.48f, 0xFF263238);
+                }
+                for (int k = 0; k < 10; k++) { float px = xa + (k + 0.5f) * tl / 10f; vquad(px - 0.04f, px + 0.04f, fo, gz + wr * 0.85f, gz + wr * 0.95f, 0xFF455A64); }
+            }
+        }
+        for (float a : sp.axles) {
+            float ox = a * L;
+            prism(gz, ox, oy, wr * 1.02f, ww, wr, wr, TIRE, 0xFF2C2C2C, 1f);
+            if (near) {
+                float rr = wr * 0.33f, mz = gz + wr / 2f;
+                vcircle(ox, face, mz, wr * 0.47f, 0xFF262626);                          // flanco do pneu
+                vcircle(ox, face, mz, rr, 0xFFB0BEC5);                                   // aro
+                for (int k = 0; k < 5; k++) {                                           // raios
+                    double ang = k * Math.PI * 2 / 5 + 0.3;
+                    float dx = (float) Math.cos(ang) * rr * 0.75f, dz = (float) Math.sin(ang) * rr * 0.75f;
+                    vquad(ox + dx - 0.04f, ox + dx + 0.04f, face, mz + dz - 0.04f, mz + dz + 0.04f, 0xFF78909C);
+                }
+                vcircle(ox, face, mz, rr * 0.35f, 0xFF455A64);                           // cubo
+            }
+        }
+    }
+
+    // ================================================================ armas
+    private float pulse(float speed) { return 0.5f + 0.5f * (float) Math.sin(now * speed); }
+
+    private void hoodItems() {
+        float nose = 0.5f * L;
+        if (ch.shape == Catalog.SH_MUSCLE) {
+            // compressor (blower) sobre o capô
+            float bx = sp.hoodStart * L + 0.55f, z0 = hoodZ(bx);
+            box(z0, bx, 0, 0.6f, 0.62f, 0.32f, CHROME);
+            for (int v = 0; v < 3; v++) strip(bx - 0.25f, bx + 0.25f, -0.2f + v * 0.2f, 0.03f, z0 + 0.33f, z0 + 0.33f, 0xFF78909C);
+            box(z0 + 0.32f, bx + 0.05f, 0, 0.42f, 0.5f, 0.2f, GUN_DARK);
+        }
+        if (!sp.gunLow) {
+            float ox = nose - 0.6f;
+            frontWeapon(ox, hoodZ(ox) + 0.01f);
+        }
+    }
+
+    /** Arma frontal: Vulcan (gatling dupla), Plasma (canhão com bobinas brilhantes) ou Railgun (trilhos longos). */
+    private void frontWeapon(float ox, float z0) {
+        int w = lo.weapon[0];
+        if (w == Catalog.W_PLASMA) {
+            box(z0, ox - 0.35f, 0, 0.9f, 0.78f, 0.42f, 0xFF4527A0);
+            strip(ox - 0.75f, ox + 0.05f, 0, 0.08f, z0 + 0.43f, z0 + 0.43f, 0xFF7C4DFF);
+            int g = mix(0xFF00B8D4, 0xFFB2FFFF, pulse(9f));
+            if (frontNear) {
+                box(z0 + 0.1f, ox + 0.45f, 0, 1.2f, 0.34f, 0.32f, GUN_DARK);
+                for (int k = 0; k < 3; k++) glow(z0 + 0.04f, ox + 0.15f + k * 0.32f, 0, 0.13f, 0.54f, 0.46f, g, 1.3f);
+                glow(z0 + 0.06f, ox + 1.1f, 0, 0.3f, 0.44f, 0.42f, 0xFFE0F7FA, 1.4f);
+            } else {
+                glow(z0 + 0.06f, ox + 1.1f, 0, 0.3f, 0.44f, 0.42f, 0xFFE0F7FA, 1.4f);
+                box(z0 + 0.1f, ox + 0.45f, 0, 1.2f, 0.34f, 0.32f, GUN_DARK);
+                for (int k = 2; k >= 0; k--) glow(z0 + 0.04f, ox + 0.15f + k * 0.32f, 0, 0.13f, 0.54f, 0.46f, g, 1.3f);
+            }
+        } else if (w == Catalog.W_RAIL) {
+            box(z0, ox - 0.55f, 0, 0.85f, 0.95f, 0.5f, GUN_DARK);
+            for (int k = 0; k < 3; k++) strip(ox - 0.9f + k * 0.28f, ox - 0.78f + k * 0.28f, 0, 0.4f, z0 + 0.51f, z0 + 0.51f, mix(0xFF0091EA, 0xFF80D8FF, pulse(6f + k)));
+            box(z0 + 0.06f, ox + 0.85f, -ns * 0.25f, 2.6f, 0.13f, 0.44f, 0xFF78909C);
+            strip(ox - 0.35f, ox + 2.1f, 0, 0.1f, z0 + 0.28f, z0 + 0.28f, mix(0xFF40C4FF, 0xFFFFFFFF, pulse(12f)));
+            box(z0 + 0.06f, ox + 0.85f, ns * 0.25f, 2.6f, 0.13f, 0.44f, 0xFF78909C);
+            for (int sd = -1; sd <= 1; sd += 2) glow(z0 + 0.06f, ox + 2.1f, sd * 0.25f, 0.08f, 0.15f, 0.46f, 0xFF80D8FF, 1.3f);
+        } else {
+            // Vulcan gêmeo
+            int spin = (int) (now * 30) % 3;
+            float[] sides = {-ns, ns};
+            for (float sd : sides) {
+                float oy = sd * W * 0.26f;
+                box(z0, ox - 0.3f, oy, 0.7f, 0.44f, 0.4f, GUN);
+                box(z0 + 0.05f, ox - 0.35f, oy - sd * 0.3f, 0.4f, 0.2f, 0.28f, 0xFFFFB300);
+                box(z0 + 0.07f, ox + 0.5f, oy, 0.95f, 0.32f, 0.3f, GUN_DARK);
+                for (int k = 0; k < 3; k++) strip(ox + 0.05f, ox + 0.95f, oy + (k - 1) * 0.1f, 0.025f, z0 + 0.375f, z0 + 0.375f, k == spin ? 0xFFCFD8DC : 0xFF78909C);
+                box(z0 + 0.05f, ox + 1.02f, oy, 0.12f, 0.38f, 0.36f, STEEL);
+            }
+        }
+    }
+
+    /** Arma pesada no teto: casulo de mísseis, morteiro ou bobina EMP. */
+    private void heavyWeapon(float mid, float z0) {
+        int w = lo.weapon[1];
+        if (w < 0) return;
+        if (w == Catalog.W_MISSILE) {
+            box(z0, mid, 0, 0.3f, 0.3f, 0.14f, GUN_DARK);
+            float pz = z0 + 0.14f, front = mid + 0.62f;
+            if (!frontNear) warheads(front, pz);
+            box(pz, mid, 0, 1.25f, 1.15f, 0.56f, 0xFF556B2F);
+            for (int sd = -1; sd <= 1; sd += 2) strip(mid - 0.55f, mid + 0.55f, sd * 0.45f, 0.06f, pz + 0.57f, pz + 0.57f, 0xFFFFD600);
+            strip(mid - 0.3f, mid + 0.3f, 0, 0.12f, pz + 0.57f, pz + 0.57f, 0xFF33402A);
+            if (frontNear) warheads(front, pz);
+        } else if (w == Catalog.W_MORTAR) {
+            box(z0, mid, 0, 1.0f, 1.0f, 0.22f, GUN);
+            for (int sd = -1; sd <= 1; sd += 2) box(z0 + 0.22f, mid - 0.25f, sd * 0.38f, 0.22f, 0.16f, 0.3f, 0xFFFFB300);
+            // tubo inclinado para a frente: segmentos subindo
+            int tube = 0xFF4E5B31;
+            float[] ks = frontNear ? new float[]{0, 1, 2, 3} : new float[]{3, 2, 1, 0};
+            for (float k : ks) box(z0 + 0.22f + k * 0.2f, mid - 0.05f + k * 0.16f, 0, 0.42f, 0.46f, 0.42f, k == 3 ? 0xFF5D6B3A : tube);
+            strip(mid + 0.33f, mid + 0.61f, 0, 0.16f, z0 + 1.245f, z0 + 1.245f, 0xFF0A0A0A);
+            box(z0 + 0.22f, mid, 0, 0.7f, 0.62f, 0.1f, GUN_DARK);
+        } else {
+            // EMP: mastro com bobinas e esfera pulsante
+            box(z0, mid, 0, 0.18f, 0.18f, 0.7f, GUN_DARK);
+            float p = pulse(10f);
+            int ca = mix(0xFF1565C0, 0xFF40C4FF, p), cb = mix(0xFF40C4FF, 0xFF1565C0, p);
+            glow(z0 + 0.18f, mid, 0, 0.95f, 0.95f, 0.09f, ca, 1.2f);
+            glow(z0 + 0.38f, mid, 0, 0.72f, 0.72f, 0.09f, cb, 1.2f);
+            glow(z0 + 0.56f, mid, 0, 0.5f, 0.5f, 0.09f, ca, 1.2f);
+            glow(z0 + 0.7f, mid, 0, 0.36f, 0.36f, 0.34f, mix(0xFFB3E5FC, 0xFFFFFFFF, p), 1.4f);
+        }
+    }
+
+    private void warheads(float front, float pz) {
+        for (int row = 1; row >= 0; row--)
+            for (int col = -1; col <= 1; col++) {
+                float oy = col * 0.34f, zz = pz + 0.08f + row * 0.25f;
+                box(zz, front + 0.06f, oy, 0.16f, 0.22f, 0.18f, 0xFFD32F2F);
+                box(zz + 0.04f, front + 0.16f, oy, 0.06f, 0.12f, 0.1f, 0xFFECEFF1);
+            }
+    }
+
+    /** Arma traseira presa no engate: dispensador de minas, tambor de óleo, tanques de napalm ou bateria flak. */
+    private void rearWeapon(float tail) {
+        int w = lo.weapon[2];
+        if (w < 0) return;
+        float ox = tail - 0.5f, z0 = base - 0.05f;
+        box(z0 + 0.05f, tail - 0.18f, 0, 0.4f, 0.22f, 0.12f, GUN_DARK); // engate
+        switch (w) {
+            case Catalog.W_MINE: {
+                box(z0, ox, 0, 0.7f, 1.3f, 0.55f, 0xFFFFC107);
+                for (int k = 0; k < 4; k++) strip(ox - 0.33f, ox + 0.33f, -0.45f + k * 0.3f, 0.07f, z0 + 0.56f, z0 + 0.56f, 0xFF212121);
+                glow(z0 + 0.56f, ox + 0.15f, 0, 0.14f, 0.14f, 0.1f, (int) (now * 4) % 2 == 0 ? 0xFFFF1744 : 0xFF5C1020, 1.4f);
+                if (!frontNear) fquad(ox - 0.355f, -0.35f, 0.35f, z0 + 0.08f, z0 + 0.2f, 0xFF111111);
+                break;
+            }
+            case Catalog.W_OIL: {
+                box(z0, ox, 0, 0.8f, 0.85f, 0.88f, 0xFF1B1B1B);
+                box(z0 + 0.38f, ox, 0, 0.82f, 0.87f, 0.14f, 0xFFFF6F00);
+                for (float zz : new float[]{z0 + 0.12f, z0 + 0.74f}) box(zz, ox, 0, 0.83f, 0.88f, 0.05f, 0xFF616161);
+                strip(ox - 0.2f, ox + 0.2f, 0.1f, 0.12f, z0 + 0.885f, z0 + 0.885f, 0xFF424242);
+                box(z0 + 0.12f, ox - 0.55f, 0, 0.35f, 0.14f, 0.14f, 0xFF424242);
+                box(z0 + 0.06f, ox - 0.72f, 0, 0.08f, 0.5f, 0.12f, 0xFF212121);
+                break;
+            }
+            case Catalog.W_NAPALM: {
+                float[] sides = {-ns, ns};
+                for (float sd : sides) {
+                    box(z0, ox, sd * 0.32f, 0.6f, 0.5f, 0.85f, 0xFFD84315);
+                    box(z0 + 0.85f, ox, sd * 0.32f, 0.3f, 0.3f, 0.1f, 0xFF3E2723);
+                    strip(ox - 0.28f, ox + 0.28f, sd * 0.32f, 0.2f, z0 + 0.5f, z0 + 0.5f, 0xFFFFD600);
+                }
+                box(z0 + 0.2f, ox - 0.45f, 0, 0.36f, 0.26f, 0.26f, GUN_DARK);
+                glow(z0 + 0.24f, ox - 0.66f, 0, 0.08f, 0.2f, 0.18f, mix(0xFFFF6D00, 0xFFFFE57F, pulse(14f)), 1.4f);
+                break;
+            }
+            default: {
+                box(z0, ox, 0, 0.85f, 1.15f, 0.3f, 0xFF455A64);
+                for (int a = 1; a >= -1; a -= 2) for (int b = -1; b <= 1; b += 2) {
+                    float px = ox + a * 0.2f * (frontNear ? -1 : 1), py = b * 0.27f * ns;
+                    box(z0 + 0.3f, px, py, 0.17f, 0.17f, 0.55f, GUN_DARK);
+                    box(z0 + 0.85f, px, py, 0.17f, 0.17f, 0.06f, 0xFFFF9100);
+                }
+            }
+        }
+    }
+
+    /** Utilitário: garrafas de nitro (azuis) ou propulsores de salto nas laterais. */
+    private void utility(float side, boolean near) {
+        int w = lo.weapon[3];
+        float off = (fx & Catalog.FX_PLATES) != 0 ? 0.32f : 0.17f;
+        float oy = side * (bw / 2f + off);
+        if (w == Catalog.W_NITRO) {
+            float len = Math.min(L * 0.28f, 1.3f);
+            box(base + 0.02f, 0, oy, len, 0.3f, 0.3f, 0xFF1565C0);
+            for (int e = -1; e <= 1; e += 2) box(base + 0.04f, e * (len / 2f + 0.05f), oy, 0.1f, 0.26f, 0.26f, CHROME);
+            strip(-len * 0.25f, len * 0.25f, oy, 0.06f, base + 0.325f, base + 0.325f, 0xFFFFFFFF);
+            if (near) vquad(-len * 0.3f, len * 0.3f, oy + side * 0.151f, base + 0.12f, base + 0.2f, 0xFF00E5FF);
+        } else if (w == Catalog.W_JETS) {
+            for (int e = -1; e <= 1; e += 2) {
+                float px = e * 0.12f * L;
+                box(base - 0.1f, px, oy, 0.5f, 0.36f, 0.45f, GUN);
+                glow(base - 0.22f, px, oy, 0.38f, 0.26f, 0.12f, mix(0xFFFF6D00, 0xFFFFAB40, pulse(11f)), 1.35f);
+                box(base + 0.35f, px, oy, 0.56f, 0.4f, 0.06f, 0xFFFFB300);
+            }
+        }
+    }
+}

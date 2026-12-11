@@ -158,7 +158,7 @@ final class Car {
         if (empT > 0) top *= 0.5f;
         top *= spdMul * aiSpeedScale;
 
-        if (!canDrive) { throttle = 0; brake = 1f; steer = 0; }
+        if (!canDrive) { throttle = 0; brake = 0; steer = 0; vx = 0; vy = 0; vf = 0; } // largada: parado no grid
         boolean spinning = spinT > 0;
         if (spinning) { spinT -= dt; yaw += slickSpin * dt; }
 

@@ -10,7 +10,7 @@ final class Catalog {
         final int hp, tier, price, unlock, color;
         final float mass, baseSpeed, turn, surfRes;
         final boolean hover;
-        /** Carroceria: 0 clássica (caixas), 1 hatch, 2 sedã, 3 picape, 4 SUV. */
+        /** Carroceria (SH_*). */
         int shape;
         /** Opcionais visuais (FX_*). */
         int fx;
@@ -27,22 +27,23 @@ final class Catalog {
         }
     }
 
-    static final int SH_CLASSIC = 0, SH_HATCH = 1, SH_SEDAN = 2, SH_PICKUP = 3, SH_SUV = 4;
+    static final int SH_CLASSIC = 0, SH_HATCH = 1, SH_SEDAN = 2, SH_PICKUP = 3, SH_SUV = 4,
+            SH_BUGGY = 5, SH_MUSCLE = 6, SH_WEDGE = 7, SH_TRUCK = 8, SH_HALFTRACK = 9, SH_HOVER = 10;
     static final int FX_BULLBAR = 1, FX_RACK = 2, FX_PLATES = 4, FX_LIFT = 8, FX_SPARE = 16, FX_LIGHTBAR = 32,
             FX_SPOILER = 64, FX_STRIPES = 128, FX_SNORKEL = 256, FX_TOOLBOX = 512, FX_SIREN = 1024, FX_BIGTIRE = 2048;
 
     static final Chassis[] CHASSIS = {
-        new Chassis("Scrapper", "Leve", 100, 1000, 38, 2.5f, 0.10f, 1, 0, 0, 0xFFB0B7C3, false),
-        new Chassis("Dirt Devil", "Buggy", 115, 1100, 40, 2.6f, 0.30f, 1, 6000, 0, 0xFFE8A33D, false),
-        new Chassis("Marauder", "Muscle", 140, 1500, 41, 2.2f, 0.15f, 2, 9000, 0, 0xFFD64545, false),
-        new Chassis("Vulcan Interceptor", "Aero", 120, 1100, 44, 2.4f, 0.15f, 2, 14000, 1, 0xFFFF7A2F, false),
-        new Chassis("Brutus 6x6", "Pesado", 190, 2300, 38, 1.9f, 0.40f, 3, 20000, 1, 0xFF6C7A4E, false),
-        new Chassis("Frostbite", "Rally AWD", 130, 1250, 41, 2.5f, 0.35f, 2, 22000, 2, 0xFF4FC3F7, false),
-        new Chassis("Avalanche", "Half-Track", 185, 2100, 37, 2.0f, 0.45f, 3, 28000, 2, 0xFFCFD8DC, false),
-        new Chassis("Swamp Rat", "Monster Buggy", 150, 1700, 39, 2.3f, 0.60f, 2, 26000, 3, 0xFF8BC34A, false),
-        new Chassis("Dune Wraith", "Aero Racer", 125, 1050, 46, 2.5f, 0.25f, 2, 30000, 4, 0xFFFFD54F, false),
-        new Chassis("Sandcrawler", "Gunship", 200, 2400, 39, 1.9f, 0.45f, 3, 34000, 4, 0xFFBF8F4E, false),
-        new Chassis("Havoc X-1", "Hover", 170, 1300, 48, 2.7f, 0.90f, 3, 60000, 5, 0xFFB388FF, true),
+        new Chassis("Scrapper", "Leve", 100, 1000, 38, 2.5f, 0.10f, 1, 0, 0, 0xFFB0B7C3, false, Catalog.SH_BUGGY, FX_PLATES),
+        new Chassis("Dirt Devil", "Buggy", 115, 1100, 40, 2.6f, 0.30f, 1, 6000, 0, 0xFFE8A33D, false, Catalog.SH_BUGGY, FX_LIFT | FX_LIGHTBAR),
+        new Chassis("Marauder", "Muscle", 140, 1500, 41, 2.2f, 0.15f, 2, 9000, 0, 0xFFD64545, false, Catalog.SH_MUSCLE, FX_STRIPES),
+        new Chassis("Vulcan Interceptor", "Aero", 120, 1100, 44, 2.4f, 0.15f, 2, 14000, 1, 0xFFFF7A2F, false, Catalog.SH_WEDGE, FX_SPOILER),
+        new Chassis("Brutus 6x6", "Pesado", 190, 2300, 38, 1.9f, 0.40f, 3, 20000, 1, 0xFF6C7A4E, false, Catalog.SH_TRUCK, FX_PLATES | FX_BULLBAR),
+        new Chassis("Frostbite", "Rally AWD", 130, 1250, 41, 2.5f, 0.35f, 2, 22000, 2, 0xFF4FC3F7, false, Catalog.SH_HATCH, FX_SPOILER | FX_LIGHTBAR | FX_RACK | FX_LIFT),
+        new Chassis("Avalanche", "Half-Track", 185, 2100, 37, 2.0f, 0.45f, 3, 28000, 2, 0xFFCFD8DC, false, Catalog.SH_HALFTRACK, FX_PLATES),
+        new Chassis("Swamp Rat", "Monster Buggy", 150, 1700, 39, 2.3f, 0.60f, 2, 26000, 3, 0xFF8BC34A, false, Catalog.SH_BUGGY, FX_BIGTIRE | FX_LIGHTBAR | FX_SNORKEL),
+        new Chassis("Dune Wraith", "Aero Racer", 125, 1050, 46, 2.5f, 0.25f, 2, 30000, 4, 0xFFFFD54F, false, Catalog.SH_WEDGE, FX_SPOILER | FX_STRIPES),
+        new Chassis("Sandcrawler", "Gunship", 200, 2400, 39, 1.9f, 0.45f, 3, 34000, 4, 0xFFBF8F4E, false, Catalog.SH_TRUCK, FX_RACK | FX_LIGHTBAR | FX_BULLBAR),
+        new Chassis("Havoc X-1", "Hover", 170, 1300, 48, 2.7f, 0.90f, 3, 60000, 5, 0xFFB388FF, true, Catalog.SH_HOVER, FX_STRIPES),
         // ---- Hatchbacks (11-13): leves e ágeis
         new Chassis("Pocket Rocket", "Hatch", 105, 950, 40, 2.8f, 0.10f, 1, 4500, 0, 0xFFFF5252, false, Catalog.SH_HATCH, 0),
         new Chassis("Street GTI", "Hot Hatch", 115, 1050, 42, 2.7f, 0.12f, 2, 11000, 1, 0xFF2979FF, false, Catalog.SH_HATCH, FX_SPOILER | FX_STRIPES),

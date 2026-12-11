@@ -32,6 +32,12 @@ e 3 picapes (Rustbucket, Hauler 4x4, Thunder Titan). Cada um tem teto/para-brisa
 extras (santantônio, rack, placas de blindagem, suspensão elevada, estepe, sirene, aerofólio). A loja ordena por planeta e preço,
 e os bots usam uma mistura de carrocerias adequada a cada planeta.
 
+**Modelos 3D**: todos os 24 chassis têm carroceria própria (buggy com gaiola e piloto, muscle com blower, aero em cunha,
+caminhão 6x6 com baú, half-track com esteiras, hover com propulsores), com portas, caixas de roda, aros, retrovisores,
+faróis, grade, placas e escapamentos. As armas aparecem montadas no carro: Vulcan (gatling dupla no capô), Plasma
+(canhão com bobinas brilhantes), Railgun (trilhos longos), mísseis/morteiro/EMP no teto, minas/óleo/napalm/flak no
+engate traseiro e garrafas de nitro ou propulsores de salto nas laterais.
+
 **Garagem**: chassi, motor, suspensão, pneus, freios, aerodinâmica, blindagem + 4 compartimentos de arma,
 gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 

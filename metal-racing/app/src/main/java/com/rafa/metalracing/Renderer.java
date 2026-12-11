@@ -16,6 +16,7 @@ final class Renderer {
     float W, H, S, dp;
     float camX, camY, shake, shakeX, shakeY;
     final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final CarArt art = new CarArt(this);
     final Paint tp = new Paint(Paint.ANTI_ALIAS_FLAG);
     final Path path = new Path();
     float originX, originY;
@@ -113,12 +114,12 @@ final class Renderer {
         }
     }
 
-    private static int shade(int c, float f) {
+    static int shade(int c, float f) {
         int r = Math.min(255, (int) (((c >> 16) & 255) * f)), g = Math.min(255, (int) (((c >> 8) & 255) * f)), b = Math.min(255, (int) ((c & 255) * f));
         return 0xFF000000 | (r << 16) | (g << 8) | b;
     }
 
-    private void poly(Canvas cv, int color, float... xy) {
+    void poly(Canvas cv, int color, float... xy) {
         path.rewind(); path.moveTo(xy[0], xy[1]);
         for (int i = 2; i < xy.length; i += 2) path.lineTo(xy[i], xy[i + 1]);
         path.close(); p.setStyle(Paint.Style.FILL); p.setColor(color); cv.drawPath(path, p);
@@ -350,8 +351,8 @@ final class Renderer {
         // sombra
         float sx0 = sx(x, y), sy0 = sy(x, y, 0);
         p.setStyle(Paint.Style.FILL); p.setColor(0x55000000);
-        float sh = 1f / (1f + Math.max(0, z) * 0.12f);
-        cv.drawOval(new RectF(sx0 - 3.4f * S * sh, sy0 - 1.2f * S * sh, sx0 + 3.4f * S * sh, sy0 + 1.2f * S * sh), p);
+        float sh = 1f / (1f + Math.max(0, z) * 0.12f) * CarArt.spec(c.ch).L / 4.4f;
+        cv.drawOval(new RectF(sx0 - 3.4f * S * sh, sy0 - 1.3f * S * sh, sx0 + 3.4f * S * sh, sy0 + 1.3f * S * sh), p);
         if (z < -1) return;
         drawCarModel(cv, x, y, Math.max(z, 0f), yaw, c.lo, c.color, now, c.invuln > 0 && ((int) (now * 12) % 2 == 0));
         // efeitos de estado
@@ -372,271 +373,7 @@ final class Renderer {
 
     /** Modelo do carro em coordenadas de mundo (também usado na garagem). */
     void drawCarModel(Canvas cv, float x, float y, float z, float yaw, Loadout lo, int slotColor, double now, boolean blink) {
-        Catalog.Chassis ch = lo.ch();
-        float k = 0.85f + (ch.mass - 1000f) / 1400f * 0.5f;
-        float len = 4.4f * k, wid = 2.3f * (ch.kind.equals("Pesado") || ch.kind.equals("Half-Track") || ch.kind.equals("Gunship") ? 1.15f : 1f) * (0.9f + 0.1f * k), hgt = 0.9f * k;
-        int body = blink ? 0xFFFFFFFF : ch.color;
-        if (ch.shape != Catalog.SH_CLASSIC) { drawRoadCar(cv, x, y, z, yaw, lo, ch, slotColor, now, body); return; }
-        float c = (float) Math.cos(yaw), s = (float) Math.sin(yaw);
-        float h0 = ch.hover ? 0.7f : 0.45f;
-        if (ch.hover) { p.setStyle(Paint.Style.FILL); p.setColor(0x6640C4FF); float cx = sx(x, y), cy = sy(x, y, z + 0.1f); cv.drawOval(new RectF(cx - 2.2f * S, cy - 0.9f * S, cx + 2.2f * S, cy + 0.9f * S), p); }
-        else {
-            boolean tracks = ch.kind.equals("Half-Track");
-            float wl = tracks ? len * 0.9f : 0.9f * k, ww = tracks ? 0.7f : 0.5f, wh = tracks ? 0.8f : 0.9f * (ch.kind.equals("Monster Buggy") ? 1.5f : 1f);
-            for (int side = -1; side <= 1; side += 2) {
-                float yo = side * (wid / 2f);
-                if (tracks) box(cv, x + (-s) * yo, y + c * yo, z, yaw, wl, ww, wh, 0xFF263238, 1f);
-                else for (int e = -1; e <= 1; e += 2) {
-                    float xo = e * len * 0.32f;
-                    box(cv, x + c * xo - s * yo, y + s * xo + c * yo, z, yaw, wl, ww, wh, 0xFF1C1C1C, 1f);
-                }
-            }
-        }
-        box(cv, x, y, z + h0, yaw, len, wid * 0.92f, hgt, body, 1f);
-        // cabine
-        box(cv, x - c * len * 0.08f, y - s * len * 0.08f, z + h0 + hgt, yaw, len * 0.42f, wid * 0.7f, hgt * 0.75f, shade(body, 0.8f), 1f);
-        box(cv, x - c * len * 0.08f, y - s * len * 0.08f, z + h0 + hgt + hgt * 0.45f, yaw, len * 0.2f, wid * 0.62f, hgt * 0.28f, 0xFF90CAF9, 1f);
-        // faixa da cor do jogador
-        box(cv, x + c * len * 0.34f, y + s * len * 0.34f, z + h0 + hgt, yaw, len * 0.22f, wid * 0.9f, 0.14f, slotColor, 1f);
-        // arma frontal
-        int w0 = lo.weapon[0];
-        float bl = w0 == 2 ? 2.6f : w0 == 1 ? 1.8f : 1.4f;
-        for (int sd = -1; sd <= 1; sd += 2)
-            box(cv, x + c * (len * 0.30f + bl * 0.3f) + (-s) * sd * wid * 0.22f, y + s * (len * 0.30f + bl * 0.3f) + c * sd * wid * 0.22f, z + h0 + hgt, yaw, bl, 0.28f, 0.28f, 0xFF455A64, 1f);
-        // aerofólio
-        if (lo.part[Catalog.AERO] >= 2) {
-            box(cv, x - c * len * 0.5f, y - s * len * 0.5f, z + h0 + hgt * 0.9f, yaw, 0.7f, wid * 1.0f, 0.12f, shade(slotColor, 0.9f), 1f);
-        }
-    }
-
-
-    // ---------------------------------------------------------------- carrocerias de rua (hatch, sedã, picape, SUV)
-    private final float[] pwx = new float[4], pwy = new float[4];
-    private static final float[] PLX = {1, 1, -1, -1}, PLY = {1, -1, -1, 1};
-
-    /** Prisma orientado: base em z0, altura hF na frente (+x local) e hB atrás — permite tetos e para-brisas inclinados. */
-    private void prism(Canvas cv, float x, float y, float z0, float yaw, float ox, float oy, float len, float wid,
-                       float hF, float hB, int side, int top, float lm) {
-        float c = (float) Math.cos(yaw), s = (float) Math.sin(yaw);
-        float cx = x + c * ox - s * oy, cy = y + s * ox + c * oy;
-        float[] th = {hF, hF, hB, hB};
-        for (int i = 0; i < 4; i++) {
-            float lx = PLX[i] * len / 2, ly = PLY[i] * wid / 2;
-            pwx[i] = cx + lx * c - ly * s; pwy[i] = cy + lx * s + ly * c;
-        }
-        for (int i = 0; i < 4; i++) {
-            int j = (i + 1) % 4;
-            float ex = pwy[j] - pwy[i], ey = -(pwx[j] - pwx[i]);
-            float mx = (pwx[i] + pwx[j]) / 2 - cx, my = (pwy[i] + pwy[j]) / 2 - cy;
-            if (ex * mx + ey * my < 0) { ex = -ex; ey = -ey; }
-            float l = (float) Math.hypot(ex, ey); if (l < 1e-6f) continue; ex /= l; ey /= l;
-            if (ex + ey <= 0) continue;
-            float lit = 0.55f + 0.45f * Math.max(0f, -ex * 0.5f + ey * 0.2f + 0.6f);
-            poly(cv, shade(side, lit * 0.85f * lm), sx(pwx[i], pwy[i]), sy(pwx[i], pwy[i], z0), sx(pwx[j], pwy[j]), sy(pwx[j], pwy[j], z0),
-                    sx(pwx[j], pwy[j]), sy(pwx[j], pwy[j], z0 + th[j]), sx(pwx[i], pwy[i]), sy(pwx[i], pwy[i], z0 + th[i]));
-        }
-        float slope = (hB - hF) / Math.max(0.01f, len);
-        float tl = Math.max(0.7f, Math.min(1.35f, 1.12f + slope * (-c * 0.5f + s * 0.2f) * 0.5f));
-        poly(cv, shade(top, tl * lm), sx(pwx[0], pwy[0]), sy(pwx[0], pwy[0], z0 + hF), sx(pwx[1], pwy[1]), sy(pwx[1], pwy[1], z0 + hF),
-                sx(pwx[2], pwy[2]), sy(pwx[2], pwy[2], z0 + hB), sx(pwx[3], pwy[3]), sy(pwx[3], pwy[3], z0 + hB));
-    }
-
-    private void pbox(Canvas cv, float x, float y, float z0, float yaw, float ox, float oy, float len, float wid, float h, int color, float lm) {
-        prism(cv, x, y, z0, yaw, ox, oy, len, wid, h, h, color, color, lm);
-    }
-
-    /** Faixa colada na superfície (altura zA em xa, zB em xb). */
-    private void strip(Canvas cv, float x, float y, float yaw, float xa, float xb, float oy, float hw, float zA, float zB, int color) {
-        float c = (float) Math.cos(yaw), s = (float) Math.sin(yaw);
-        float[] lx = {xa, xb, xb, xa}, ly = {oy + hw, oy + hw, oy - hw, oy - hw}, lz = {zA, zB, zB, zA};
-        poly(cv, color, sx(x + lx[0] * c - ly[0] * s, y + lx[0] * s + ly[0] * c), sy(x + lx[0] * c - ly[0] * s, y + lx[0] * s + ly[0] * c, lz[0]),
-                sx(x + lx[1] * c - ly[1] * s, y + lx[1] * s + ly[1] * c), sy(x + lx[1] * c - ly[1] * s, y + lx[1] * s + ly[1] * c, lz[1]),
-                sx(x + lx[2] * c - ly[2] * s, y + lx[2] * s + ly[2] * c), sy(x + lx[2] * c - ly[2] * s, y + lx[2] * s + ly[2] * c, lz[2]),
-                sx(x + lx[3] * c - ly[3] * s, y + lx[3] * s + ly[3] * c), sy(x + lx[3] * c - ly[3] * s, y + lx[3] * s + ly[3] * c, lz[3]));
-    }
-
-    // perfis do teto: {posição x (fração do comprimento), altura acima da cintura}
-    private static final float[][] GH_HATCH = {{-0.50f, 0.20f}, {-0.43f, 0.60f}, {-0.03f, 0.60f}, {0.14f, 0f}};
-    private static final float[][] GH_SEDAN = {{-0.29f, 0f}, {-0.17f, 0.58f}, {0.03f, 0.58f}, {0.20f, 0f}};
-    private static final float[][] GH_PICKUP = {{-0.07f, 0.62f}, {0.14f, 0.62f}, {0.28f, 0f}};
-    private static final float[][] GH_SUV = {{-0.50f, 0.52f}, {-0.45f, 0.72f}, {0.02f, 0.72f}, {0.21f, 0f}};
-    private static final int GLASS = 0xFF1E2F40;
-
-    private void drawRoadCar(Canvas cv, float x, float y, float z, float yaw, Loadout lo, Catalog.Chassis ch, int slotColor, double now, int body) {
-        final float c = (float) Math.cos(yaw), s = (float) Math.sin(yaw);
-        final boolean frontNear = c + s > 0;
-        final int fx = ch.fx;
-        final boolean lift = (fx & Catalog.FX_LIFT) != 0, big = (fx & Catalog.FX_BIGTIRE) != 0;
-        final float sc = 0.92f + (ch.mass - 1000f) / 1400f * 0.2f;
-        float L, W, hb, hoodStart, hoodF; float[][] gh;
-        switch (ch.shape) {
-            case Catalog.SH_HATCH:  L = 3.9f; W = 2.05f; hb = 0.62f; hoodStart = 0.14f; hoodF = 0.82f; gh = GH_HATCH; break;
-            case Catalog.SH_SEDAN:  L = 4.9f; W = 2.10f; hb = 0.66f; hoodStart = 0.20f; hoodF = 0.86f; gh = GH_SEDAN; break;
-            case Catalog.SH_PICKUP: L = 5.3f; W = 2.25f; hb = 0.80f; hoodStart = 0.28f; hoodF = 0.88f; gh = GH_PICKUP; break;
-            default:                L = 4.7f; W = 2.20f; hb = 0.80f; hoodStart = 0.21f; hoodF = 0.90f; gh = GH_SUV; break;
-        }
-        L *= sc; W *= 0.94f + 0.06f * sc;
-        final float wh = big ? 1.45f : lift ? 1.15f : 0.9f, ww = big ? 0.75f : 0.55f;
-        final float base = z + (big ? 0.85f : lift ? 0.62f : 0.40f);
-        final float bw = W * 0.92f;
-        final int dark = 0xFF1C1C1C;
-        final int glassTop = 0xFF7FB2E5, rearGlassTop = 0xFF5C8DB5;
-        final int roofCol = shade(body, 1.05f), sideGlass = GLASS, pillar = shade(body, 0.72f);
-        final float nearSide = (c - s) >= 0 ? 1f : -1f;
-        final boolean pickup = ch.shape == Catalog.SH_PICKUP;
-        final float bedEnd = -0.08f; // início da cabine da picape
-        float rt = 0; for (float[] g : gh) rt = Math.max(rt, g[1]);
-        final float roofTop = base + hb + rt;
-        final float hoodZ0 = base + hb, hoodZ1 = base + hb * hoodF;
-
-        // sombra projetada pelo próprio chassi
-        // 1) rodas do lado oposto à câmera
-        wheels(cv, x, y, z, yaw, L, W, wh, ww, -nearSide, false);
-        if ((fx & Catalog.FX_PLATES) != 0) plate(cv, x, y, base, yaw, L, bw, hb, -nearSide, body);
-        // 2) acessórios da ponta distante
-        if (!frontNear) frontParts(cv, x, y, base, yaw, L, W, hb, hoodF, fx, now, false);
-        // 3) cintura: do fundo para perto da câmera
-        int nseg = pickup ? 3 : 2;
-        for (int k = 0; k < nseg; k++) {
-            int i = frontNear ? k : nseg - 1 - k;
-            if (pickup && i == 0) bed(cv, x, y, base, yaw, L, W, hb, bedEnd, body, fx, frontNear, nearSide);
-            else {
-                boolean hood = i == nseg - 1;
-                float xa = (pickup ? (i == 1 ? bedEnd : hoodStart) : (i == 0 ? -0.5f : hoodStart)) * L;
-                float xb = (hood ? 0.5f : (pickup ? hoodStart : hoodStart)) * L;
-                if (pickup && i == 1) xb = hoodStart * L;
-                if (!pickup && i == 0) xb = hoodStart * L;
-                if (hood) {
-                    prism(cv, x, y, base, yaw, (xa + xb) / 2, 0, xb - xa, bw * 0.97f, hb * hoodF, hb, body, shade(body, 1.04f), 1f);
-                    strip(cv, x, y, yaw, xa, xb - 0.05f, 0, W * 0.15f, hoodZ0 + 0.01f, hoodZ1 + 0.01f, slotColor);
-                    if ((fx & Catalog.FX_STRIPES) != 0) for (int sd = -1; sd <= 1; sd += 2)
-                        strip(cv, x, y, yaw, xa, xb - 0.05f, sd * W * 0.30f, W * 0.04f, hoodZ0 + 0.01f, hoodZ1 + 0.01f, 0xFFF5F5F5);
-                    barrels(cv, x, y, hoodZ0 * 0.5f + hoodZ1 * 0.5f, yaw, L, W, lo.weapon[0]);
-                } else {
-                    prism(cv, x, y, base, yaw, (xa + xb) / 2, 0, xb - xa, bw, hb, hb, body, shade(body, 1.04f), 1f);
-                    if (!pickup || i == 1) {
-                        float xs = Math.max(xa, -0.5f * L);
-                        strip(cv, x, y, yaw, xs, xb, 0, W * 0.15f, base + hb + 0.01f, base + hb + 0.01f, slotColor);
-                        if ((fx & Catalog.FX_STRIPES) != 0) for (int sd = -1; sd <= 1; sd += 2)
-                            strip(cv, x, y, yaw, xs, xb, sd * W * 0.30f, W * 0.04f, base + hb + 0.01f, base + hb + 0.01f, 0xFFF5F5F5);
-                    }
-                }
-            }
-        }
-        // 4) acessórios traseiros que ficam atrás da cabine (aerofólio, estepe)
-        if (frontNear) rearParts(cv, x, y, base, yaw, L, W, hb, wh, fx, lo, slotColor, ch);
-        // 5) cabine
-        for (int k = 0; k < gh.length - 1; k++) {
-            int i = frontNear ? k : gh.length - 2 - k;
-            float[] pa = gh[i], pb = gh[i + 1];
-            if (pa[1] <= 0f && pb[1] <= 0f) continue;
-            float xa = pa[0] * L, xb = pb[0] * L;
-            float hB = pa[1], hF = pb[1];
-            boolean roof = Math.abs(hB - hF) < 0.001f;
-            boolean wind = hF < hB;
-            int side = roof ? sideGlass : pillar;
-            int top = roof ? roofCol : wind ? glassTop : rearGlassTop;
-            prism(cv, x, y, base + hb, yaw, (xa + xb) / 2, 0, xb - xa, W * 0.80f, hF, hB, side, top, 1f);
-            if (roof) {
-                strip(cv, x, y, yaw, xa + 0.05f, xb - 0.05f, 0, W * 0.15f, roofTop + 0.01f, roofTop + 0.01f, slotColor);
-                if ((fx & Catalog.FX_STRIPES) != 0) for (int sd = -1; sd <= 1; sd += 2)
-                    strip(cv, x, y, yaw, xa + 0.05f, xb - 0.05f, sd * W * 0.30f, W * 0.04f, roofTop + 0.01f, roofTop + 0.01f, 0xFFF5F5F5);
-            }
-        }
-        // 6) acessórios do teto
-        roofParts(cv, x, y, yaw, L, W, roofTop, gh, fx, now);
-        if (!frontNear) rearParts(cv, x, y, base, yaw, L, W, hb, wh, fx, lo, slotColor, ch);
-        // 7) rodas do lado da câmera e acessórios da ponta próxima
-        if (frontNear) frontParts(cv, x, y, base, yaw, L, W, hb, hoodF, fx, now, true);
-        wheels(cv, x, y, z, yaw, L, W, wh, ww, nearSide, true);
-        if ((fx & Catalog.FX_PLATES) != 0) plate(cv, x, y, base, yaw, L, bw, hb, nearSide, body);
-    }
-
-    private void wheels(Canvas cv, float x, float y, float z, float yaw, float L, float W, float wh, float ww, float side, boolean near) {
-        for (int e = -1; e <= 1; e += 2) {
-            float ox = e * 0.31f * L, oy = side * (W / 2f - ww / 2f + 0.04f);
-            pbox(cv, x, y, z, yaw, ox, oy, wh * 1.05f, ww, wh, 0xFF1C1C1C, 1f);
-            if (near) pbox(cv, x, y, z + wh * 0.25f, yaw, ox, side * (W / 2f + 0.05f), wh * 0.5f, 0.05f, wh * 0.5f, 0xFFB0BEC5, 1f);
-        }
-    }
-
-    private void plate(Canvas cv, float x, float y, float base, float yaw, float L, float bw, float hb, float side, int body) {
-        pbox(cv, x, y, base + 0.08f, yaw, -0.02f * L, side * (bw / 2f + 0.07f), L * 0.60f, 0.14f, hb * 0.85f, 0xFF455A64, 1f);
-        pbox(cv, x, y, base + hb * 0.55f, yaw, -0.02f * L, side * (bw / 2f + 0.12f), L * 0.52f, 0.06f, 0.10f, 0xFFFFB300, 1f);
-    }
-
-    /** Caçamba da picape. */
-    private void bed(Canvas cv, float x, float y, float base, float yaw, float L, float W, float hb, float bedEnd, int body, int fx, boolean frontNear, float nearSide) {
-        float xa = -0.5f * L, xb = bedEnd * L, bw = W * 0.92f, floor = hb * 0.55f, mid = (xa + xb) / 2f, len = xb - xa;
-        int inner = shade(body, 0.55f);
-        pbox(cv, x, y, base, yaw, mid, 0, len, bw, floor, inner, 1f);
-        float wt = 0.16f;
-        // tampa traseira: antes das laterais se a traseira está longe da câmera
-        if (frontNear) pbox(cv, x, y, base, yaw, xa + wt / 2, 0, wt, bw, hb, body, 1f);
-        pbox(cv, x, y, base, yaw, mid, -nearSide * (bw / 2f - wt / 2f), len, wt, hb, body, 1f);
-        if ((fx & Catalog.FX_TOOLBOX) != 0) pbox(cv, x, y, base + floor, yaw, mid + 0.2f, 0, len * 0.45f, bw * 0.5f, 0.35f, 0xFF616161, 1f);
-        else { pbox(cv, x, y, base + floor, yaw, mid + 0.3f, -0.3f, 0.5f, 0.5f, 0.5f, 0xFF6D4C41, 1f); pbox(cv, x, y, base + floor, yaw, mid - 0.4f, 0.35f, 0.55f, 0.45f, 0.4f, 0xFF4E342E, 1f); }
-        pbox(cv, x, y, base, yaw, mid, nearSide * (bw / 2f - wt / 2f), len, wt, hb, body, 1f);
-        if (!frontNear) pbox(cv, x, y, base, yaw, xa + wt / 2, 0, wt, bw, hb, body, 1f);
-        // parede traseira da cabine
-        pbox(cv, x, y, base, yaw, xb - 0.04f, 0, 0.08f, bw, hb, shade(body, 0.85f), 1f);
-    }
-
-    private void barrels(Canvas cv, float x, float y, float zTop, float yaw, float L, float W, int w0) {
-        float bl = w0 == 2 ? 2.6f : w0 == 1 ? 1.8f : 1.4f;
-        for (int sd = -1; sd <= 1; sd += 2)
-            pbox(cv, x, y, zTop + 0.02f, yaw, L * 0.30f + bl * 0.3f, sd * W * 0.22f, bl, 0.28f, 0.28f, 0xFF455A64, 1f);
-    }
-
-    /** Faróis, grade e santantônio — ponta dianteira. near: desenhado depois do corpo (lado da câmera). */
-    private void frontParts(Canvas cv, float x, float y, float base, float yaw, float L, float W, float hb, float hoodF, int fx, double now, boolean near) {
-        float fz = base + hb * hoodF;
-        if ((fx & Catalog.FX_BULLBAR) != 0) {
-            pbox(cv, x, y, base + 0.05f, yaw, L * 0.5f + 0.2f, 0, 0.22f, W * 0.78f, hb * 0.85f, 0xFF37474F, 1f);
-            pbox(cv, x, y, base + 0.05f, yaw, L * 0.5f + 0.2f, 0, 0.26f, W * 0.22f, hb * 0.85f + 0.18f, 0xFF263238, 1f);
-        }
-        if (near) {
-            pbox(cv, x, y, base + hb * 0.15f, yaw, L * 0.5f - 0.03f, 0, 0.08f, W * 0.40f, hb * 0.5f, 0xFF212121, 1f);
-            for (int sd = -1; sd <= 1; sd += 2)
-                pbox(cv, x, y, base + hb * hoodF * 0.45f, yaw, L * 0.5f - 0.03f, sd * W * 0.33f, 0.09f, W * 0.20f, 0.22f, 0xFFFFF59D, 1.35f);
-        }
-    }
-
-    private void rearParts(Canvas cv, float x, float y, float base, float yaw, float L, float W, float hb, float wh, int fx, Loadout lo, int slotColor, Catalog.Chassis ch) {
-        boolean wing = (fx & Catalog.FX_SPOILER) != 0 || lo.part[Catalog.AERO] >= 2;
-        if (wing) {
-            float ox = -L * 0.5f + 0.18f, top = base + hb + 0.40f;
-            for (int sd = -1; sd <= 1; sd += 2) pbox(cv, x, y, base + hb, yaw, ox, sd * W * 0.34f, 0.10f, 0.10f, 0.40f, 0xFF263238, 1f);
-            pbox(cv, x, y, top, yaw, ox, 0, 0.62f, W * 0.98f, 0.10f, shade(slotColor, 0.9f), 1f);
-        }
-        if ((fx & Catalog.FX_SPARE) != 0)
-            pbox(cv, x, y, base + 0.18f, yaw, -L * 0.5f - 0.22f, 0, 0.42f, 0.95f, wh * 0.85f, 0xFF212121, 1f);
-        // lanternas (só aparecem se a traseira está voltada para a câmera)
-        float c = (float) Math.cos(yaw), s = (float) Math.sin(yaw);
-        if (c + s < 0) for (int sd = -1; sd <= 1; sd += 2)
-            pbox(cv, x, y, base + hb * 0.45f, yaw, -L * 0.5f + 0.03f, sd * W * 0.34f, 0.09f, W * 0.22f, 0.20f, 0xFFE53935, 1.25f);
-    }
-
-    private void roofParts(Canvas cv, float x, float y, float yaw, float L, float W, float roofTop, float[][] gh, int fx, double now) {
-        float rx0 = 0, rx1 = 0;
-        for (int i = 0; i < gh.length - 1; i++) if (gh[i][1] > 0 && Math.abs(gh[i][1] - gh[i + 1][1]) < 0.001f) { rx0 = gh[i][0] * L; rx1 = gh[i + 1][0] * L; break; }
-        float mid = (rx0 + rx1) / 2f, len = Math.abs(rx1 - rx0);
-        if ((fx & Catalog.FX_RACK) != 0) {
-            for (int sd = -1; sd <= 1; sd += 2) pbox(cv, x, y, roofTop, yaw, mid, sd * W * 0.26f, len * 0.9f, 0.08f, 0.14f, 0xFF263238, 1f);
-            pbox(cv, x, y, roofTop + 0.10f, yaw, mid - len * 0.2f, 0, 0.1f, W * 0.62f, 0.07f, 0xFF263238, 1f);
-            pbox(cv, x, y, roofTop + 0.10f, yaw, mid + len * 0.2f, 0, 0.1f, W * 0.62f, 0.07f, 0xFF263238, 1f);
-        }
-        if ((fx & Catalog.FX_LIGHTBAR) != 0) {
-            pbox(cv, x, y, roofTop + 0.04f, yaw, mid + len * 0.30f, 0, 0.22f, W * 0.66f, 0.15f, 0xFFFFF59D, 1.3f);
-        }
-        if ((fx & Catalog.FX_SIREN) != 0) {
-            boolean a = (int) (now * 7) % 2 == 0;
-            pbox(cv, x, y, roofTop + 0.02f, yaw, mid, -W * 0.18f, 0.3f, W * 0.28f, 0.16f, a ? 0xFFFF1744 : 0xFF5C1020, a ? 1.4f : 1f);
-            pbox(cv, x, y, roofTop + 0.02f, yaw, mid, W * 0.18f, 0.3f, W * 0.28f, 0.16f, a ? 0xFF1A2A5C : 0xFF2979FF, a ? 1f : 1.4f);
-        }
-        if ((fx & Catalog.FX_SNORKEL) != 0) {
-            pbox(cv, x, y, roofTop - 0.9f, yaw, rx1 + 0.12f, W * 0.43f, 0.12f, 0.12f, 1.25f, 0xFF212121, 1f);
-        }
+        art.draw(cv, x, y, z, yaw, lo, slotColor, now, blink);
     }
 
     // ---------------------------------------------------------------- HUD parcial: minimapa
