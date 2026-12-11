@@ -34,6 +34,20 @@ final class Car {
     float aiStuck, aiThink;
     float selfDmg; // dano próprio acumulado (cliente → host)
     float rx, ry, rz, ryaw; // posição de render (interpolada)
+    float px, py, pz, pyaw = Float.NaN; // pose no início do último passo de física
+    float ix, iy, iz, iyaw;             // pose desenhada neste quadro
+
+    /** Guarda a pose antes de um passo de física. */
+    void savePrev() { px = x; py = y; pz = z; pyaw = yaw; }
+
+    /** Pose de desenho: remota usa a interpolação de rede; local mistura o passo anterior com o atual. */
+    void pose(float a) {
+        if (remote) { ix = rx; iy = ry; iz = rz; iyaw = ryaw; return; }
+        float dx = x - px, dy = y - py;
+        if (Float.isNaN(pyaw) || dx * dx + dy * dy > 100f) { ix = x; iy = y; iz = z; iyaw = yaw; return; } // teleporte (respawn)
+        ix = px + dx * a; iy = py + dy * a; iz = pz + (z - pz) * a;
+        iyaw = pyaw + wrapAngle(yaw - pyaw) * a;
+    }
     float invuln;
 
     // pista
@@ -99,7 +113,7 @@ final class Car {
     }
 
     void place(float px, float py, float heading) {
-        x = px; y = py; z = 0; vz = 0; yaw = heading; vx = vy = 0; steer = 0; climb = 0; grounded = true; fell = false;
+        x = px; y = py; z = 0; vz = 0; yaw = heading; vx = vy = 0; pyaw = Float.NaN; steer = 0; climb = 0; grounded = true; fell = false;
         slickT = empT = nitroT = boostT = spinT = burnT = 0;
     }
 

@@ -33,7 +33,10 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     final Renderer rd = new Renderer();
     final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG), tp = new Paint(Paint.ANTI_ALIAS_FLAG);
     final Path path = new Path();
-    final float dp;
+    final float density; float dp;
+    /** Pixels do buffer por pixel da tela (o buffer pode ser menor que a tela, ver surfaceChanged). */
+    float ts = 1f;
+    final android.graphics.Matrix touchM = new android.graphics.Matrix();
     Thread thread; volatile boolean running; SurfaceHolder holder;
     int W, H;
     St st = St.MENU;
@@ -64,7 +67,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     GameView(Activity a) {
         super(a);
         act = a; save = new Save(a); ann = new Announcer(a);
-        dp = a.getResources().getDisplayMetrics().density;
+        density = dp = a.getResources().getDisplayMetrics().density;
         getHolder().addCallback(this);
         tp.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
         for (int i = 0; i < C_COUNT; i++) ctlR[i] = new RectF();
@@ -74,8 +77,25 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     }
 
     // ================================================================ ciclo de vida
-    @Override public void surfaceCreated(SurfaceHolder h) { holder = h; }
+    @Override public void surfaceCreated(SurfaceHolder h) {
+        holder = h;
+        // Limita a resolução do buffer: o compositor amplia de graça. Telas 1440p desenham em 1080p
+        // e o Canvas por software (Android 7) desenha em 720p.
+        int vw = getWidth(), vh = getHeight();
+        int cap = Build.VERSION.SDK_INT >= 26 ? 1080 : 720;
+        int sh = Math.min(vw, vh);
+        if (vw > 0 && sh > cap) {
+            float k = cap / (float) sh;
+            h.setFixedSize(Math.round(vw * k), Math.round(vh * k));
+        }
+        if (Build.VERSION.SDK_INT >= 30) {
+            try { h.getSurface().setFrameRate(60f, android.view.Surface.FRAME_RATE_COMPATIBILITY_FIXED_SOURCE); } catch (Exception ignored) {}
+        }
+    }
     @Override public void surfaceChanged(SurfaceHolder h, int f, int w, int hh) {
+        ts = getWidth() > 0 ? w / (float) getWidth() : 1f;
+        dp = density * ts;
+        touchM.setScale(ts, ts);
         W = w; H = hh; rd.resize(w, hh, dp); layoutControls();
         if (thread == null) { running = true; thread = new Thread(this, "game"); thread.start(); }
     }
@@ -110,14 +130,25 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     void closeNet() { if (net != null) { net.close(); net = null; } }
 
     // ================================================================ laço
+    static final float FRAME = 1f / 60f;
+    static final long FRAME_NS = 16_666_667L;
+    private long frameNo; private boolean limit = true;
+
+    /**
+     * Laço a 60 quadros por segundo. O ritmo vem do vsync: unlockCanvasAndPost bloqueia até haver
+     * buffer livre. Se a tela for mais rápida que 60 Hz e não aceitar 60 Hz, um limitador
+     * espera até completar 1/60 s. A física roda em passos fixos de 1/60 s e o desenho interpola.
+     */
     @Override public void run() {
-        long last = System.nanoTime();
-        float acc = 0;
+        try { android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_DISPLAY); } catch (Exception ignored) {}
+        long last = System.nanoTime(), deadline = last;
         while (running) {
             long t = System.nanoTime();
-            float dt = Math.min(0.05f, (t - last) / 1e9f); last = t;
+            if (holder == null || !holder.getSurface().isValid()) { try { Thread.sleep(20); } catch (Exception ignored) {} last = System.nanoTime(); continue; }
+            float dt = (t - last) / 1e9f; last = t;
+            if (Math.abs(dt - FRAME) < 0.002f) dt = FRAME; // tremor do vsync: conta como um quadro exato
+            dt = Math.max(0f, Math.min(0.1f, dt));
             now = t / 1e9;
-            if (holder == null || !holder.getSurface().isValid()) { try { Thread.sleep(20); } catch (Exception ignored) {} continue; }
             update(dt);
             Canvas c = null;
             try {
@@ -125,8 +156,15 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
                 if (c != null) draw(c, dt);
             } catch (Exception ignored) {
             } finally { if (c != null) try { holder.getSurface().unlockCanvasAndPost(c); } catch (Exception ignored) {} }
-            long spent = (System.nanoTime() - t) / 1_000_000L;
-            if (spent < 14) try { Thread.sleep(14 - spent); } catch (Exception ignored) {}
+            // Tela de 60 Hz: o vsync já dita o ritmo. Tela mais rápida (90/120 Hz sem modo de 60 Hz):
+            // prazo absoluto, para a média ficar em 60 quadros/s.
+            if (++frameNo % 60 == 1) { android.view.Display d = getDisplay(); limit = d == null || d.getRefreshRate() > 65f; }
+            if (!limit) { deadline = System.nanoTime(); continue; }
+            deadline += FRAME_NS;
+            long t2 = System.nanoTime();
+            if (t2 - deadline > FRAME_NS) deadline = t2; // atrasou mais de um quadro: recomeça a contagem
+            long wait = deadline - 1_000_000L - t2;
+            if (wait > 500_000L) try { Thread.sleep(wait / 1_000_000L, (int) (wait % 1_000_000L)); } catch (Exception ignored) {}
         }
     }
 
@@ -140,11 +178,12 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         if (st != St.RACE || race == null) return;
         if (paused) { java.util.Arrays.fill(ctl, false); joyOn = false; }
         if (paused && mode != 2) return;
-        float step = 1f / 60f; float dtl = Math.min(dt, 0.05f);
+        float step = FRAME; float dtl = Math.min(dt, 0.05f);
         acc += dtl;
-        while (acc >= step) { applyInput(); race.step(step); acc -= step; if (race.phase == 3) break; }
+        while (acc >= step - 1e-5f) { applyInput(); race.step(step); acc = Math.max(0f, acc - step); if (race.phase == 3) break; }
+        rd.alpha = Math.min(1f, acc / step);
         if (net != null) net.tickRace(dtl);
-        for (Car c : race.cars) if (c.remote) NetSession.interpolate(c, now);
+        for (int i = 0; i < race.cars.size(); i++) { Car c = race.cars.get(i); if (c.remote) NetSession.interpolate(c, now); }
         trails(dtl);
         if (race.phase == 3 && !finishing) finishRace();
         if (mode == 2 && net != null && net.closed && race.phase < 3) { toast(net.status); quitRace(); }
@@ -152,7 +191,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     float acc; boolean finishing;
 
     void trails(float dt) {
-        for (Car c : race.cars) {
+        for (int i_c = 0; i_c < race.cars.size(); i_c++) { Car c = race.cars.get(i_c);
             if (!c.alive || c.remote) continue;
             float sp = c.speed();
             if (c.grounded && sp > 8 && Math.random() < 0.5) {
@@ -196,7 +235,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
 
     // ---------------------------------------------------------------- iniciar/terminar corrida
     void startRace(int m) {
-        mode = m; finishing = false; paused = false; acc = 0; steerSmooth = 0; finishShow = 0; rd.fx.clear(); rd.pops.clear();
+        mode = m; finishing = false; paused = false; acc = 0; steerSmooth = 0; finishShow = 0; rd.clearFx();
         if (m == 2) return;
         int pl = save.planet, dv = save.div, rc = save.race;
         int laps = m == 1 ? 2 : 4;
@@ -220,7 +259,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     }
 
     void startNetRace(Race r) {
-        mode = 2; finishing = false; paused = false; acc = 0; steerSmooth = 0; rd.fx.clear(); rd.pops.clear();
+        mode = 2; finishing = false; paused = false; acc = 0; steerSmooth = 0; rd.clearFx();
         race = r; me = r.byId(net.mySlot);
         me.refill(r.pl);
         r.ui = this;
@@ -300,7 +339,14 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     @Override public void sfx(int id) { audio.play(id); }
 
     // ================================================================ toque
-    @Override public boolean onTouchEvent(MotionEvent e) {
+    @Override public boolean onTouchEvent(MotionEvent ev) {
+        if (ts == 1f) return handleTouch(ev);
+        MotionEvent e = MotionEvent.obtain(ev); // toque em pixels da tela -> pixels do buffer
+        e.transform(touchM);
+        try { return handleTouch(e); } finally { e.recycle(); }
+    }
+
+    boolean handleTouch(MotionEvent e) {
         int a = e.getActionMasked();
         if (st == St.RACE && !paused) { raceTouch(e); return true; }
         if (st == St.RACE && paused) { /* menu de pausa usa toques simples */ }
@@ -382,14 +428,36 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             tp.setTextAlign(Paint.Align.CENTER); tp.setTextSize(16 * dp);
             float w = tp.measureText(toast) + 36 * dp;
             p.setColor(0xDD000000); p.setStyle(Paint.Style.FILL);
-            c.drawRoundRect(new RectF(W / 2f - w / 2, H * 0.82f, W / 2f + w / 2, H * 0.82f + 40 * dp), 12 * dp, 12 * dp, p);
+            c.drawRoundRect(rr(W / 2f - w / 2, H * 0.82f, W / 2f + w / 2, H * 0.82f + 40 * dp), 12 * dp, 12 * dp, p);
             tp.setColor(0xFFFFFFFF); c.drawText(toast, W / 2f, H * 0.82f + 27 * dp, tp);
         }
         if (tapX == tx && tapY == ty) tapX = -1; // tap não consumido some após um frame
     }
 
+    // ---------------------------------------------------------------- cache de desenho (nada é alocado por quadro)
+    private final RectF tmpR = new RectF();
+    /** RectF reaproveitado: só para uso imediato numa chamada de desenho. */
+    RectF rr(float l, float t, float r, float b) { tmpR.set(l, t, r, b); return tmpR; }
+    private LinearGradient bgGrad, titleGrad; private int gradH = -1;
+    private final java.util.HashMap<Long, LinearGradient> btnGrad = new java.util.HashMap<>();
+    private void grads() {
+        if (gradH == H) return;
+        gradH = H; btnGrad.clear();
+        bgGrad = new LinearGradient(0, 0, 0, H, 0xFF14060A, 0xFF2B0F10, Shader.TileMode.CLAMP);
+        titleGrad = new LinearGradient(0, H * 0.1f, 0, H * 0.3f, 0xFFFFFFFF, 0xFFFF3D00, Shader.TileMode.CLAMP);
+    }
+    /** Degradê vertical de botão em coordenadas locais (0..h), guardado por cor e altura. */
+    private LinearGradient btnGradient(int color, float h) {
+        grads();
+        long key = ((long) color << 32) | (Math.round(h) & 0xFFFFFFFFL);
+        LinearGradient g = btnGrad.get(key);
+        if (g == null) { g = new LinearGradient(0, 0, 0, h, shadeI(color, 1.25f), shadeI(color, 0.7f), Shader.TileMode.CLAMP); btnGrad.put(key, g); }
+        return g;
+    }
+
     void drawBackdrop(Canvas c) {
-        p.setShader(new LinearGradient(0, 0, 0, H, 0xFF14060A, 0xFF2B0F10, Shader.TileMode.CLAMP));
+        grads();
+        p.setShader(bgGrad);
         p.setStyle(Paint.Style.FILL); c.drawRect(0, 0, W, H, p); p.setShader(null);
         // faixas metálicas em movimento
         p.setColor(0x14FF3D00);
@@ -413,9 +481,9 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     boolean button(Canvas c, String label, float x, float y, float w, float h, int color) {
         boolean hit = tapIn(x, y, w, h);
         p.setStyle(Paint.Style.FILL);
-        p.setShader(new LinearGradient(x, y, x, y + h, shadeI(color, 1.25f), shadeI(color, 0.7f), Shader.TileMode.CLAMP));
-        c.drawRoundRect(new RectF(x, y, x + w, y + h), 10 * dp, 10 * dp, p); p.setShader(null);
-        p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2 * dp); p.setColor(0x66FFFFFF); c.drawRoundRect(new RectF(x, y, x + w, y + h), 10 * dp, 10 * dp, p);
+        p.setShader(btnGradient(color, h));
+        c.save(); c.translate(x, y); c.drawRoundRect(rr(0, 0, w, h), 10 * dp, 10 * dp, p); c.restore(); p.setShader(null);
+        p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2 * dp); p.setColor(0x66FFFFFF); c.drawRoundRect(rr(x, y, x + w, y + h), 10 * dp, 10 * dp, p);
         float size = 17; tp.setTextSize(size * dp);
         while (tp.measureText(label) > w - 12 * dp && size > 9) { size -= 1; tp.setTextSize(size * dp); }
         text(c, label, x + w / 2, y + h / 2 + size * 0.36f * dp, size, 0xFFFFFFFF, Paint.Align.CENTER);
@@ -430,8 +498,8 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     // ---------------------------------------------------------------- MENU
     void drawMenu(Canvas c) {
         tp.setTextSize(52 * dp); tp.setTextAlign(Paint.Align.LEFT);
-        p.setShader(new LinearGradient(0, H * 0.1f, 0, H * 0.3f, 0xFFFFFFFF, 0xFFFF3D00, Shader.TileMode.CLAMP));
-        tp.setShader(new LinearGradient(0, H * 0.1f, 0, H * 0.3f, 0xFFFFFFFF, 0xFFFF3D00, Shader.TileMode.CLAMP));
+        grads();
+        tp.setShader(titleGrad);
         tp.setColor(0xFFFFFFFF); c.drawText("METAL RACING", 36 * dp, H * 0.24f, tp); tp.setShader(null); p.setShader(null);
         text(c, "Combate • Corrida • Heavy Metal", 40 * dp, H * 0.24f + 26 * dp, 14, 0xFFFFAB91, Paint.Align.LEFT);
         text(c, money(save.cash), 40 * dp, H * 0.24f + 54 * dp, 20, 0xFF69F0AE, Paint.Align.LEFT);
@@ -498,23 +566,23 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     void turntable(Canvas c, float cx, float cy, float scale, Loadout l) {
         rd.camX = 0; rd.camY = 0; rd.S = scale; rd.shakeX = rd.shakeY = 0;
         float r = scale * 4.0f;
-        p.setStyle(Paint.Style.FILL); p.setColor(0x66000000); c.drawOval(new RectF(cx - r, cy - r * 0.5f + scale * 0.3f, cx + r, cy + r * 0.5f + scale * 0.6f), p);
-        p.setColor(0x33FF8A65); c.drawOval(new RectF(cx - r * 0.86f, cy - r * 0.43f + scale * 0.3f, cx + r * 0.86f, cy + r * 0.43f + scale * 0.4f), p);
+        p.setStyle(Paint.Style.FILL); p.setColor(0x66000000); c.drawOval(rr(cx - r, cy - r * 0.5f + scale * 0.3f, cx + r, cy + r * 0.5f + scale * 0.6f), p);
+        p.setColor(0x33FF8A65); c.drawOval(rr(cx - r * 0.86f, cy - r * 0.43f + scale * 0.3f, cx + r * 0.86f, cy + r * 0.43f + scale * 0.4f), p);
         c.save(); c.translate(cx - W / 2f, cy - H * 0.60f + scale * 0.6f);
         rd.drawCarModel(c, 0, 0, 0, turn, l, NetSession.SLOT_COLORS[0], now, false);
         c.restore(); rd.S = H / 34f;
     }
 
     void panel(Canvas c, float x, float y, float w, float h) {
-        p.setStyle(Paint.Style.FILL); p.setColor(0xCC15151C); c.drawRoundRect(new RectF(x, y, x + w, y + h), 14 * dp, 14 * dp, p);
-        p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2 * dp); p.setColor(0xFF3A3A48); c.drawRoundRect(new RectF(x, y, x + w, y + h), 14 * dp, 14 * dp, p);
+        p.setStyle(Paint.Style.FILL); p.setColor(0xCC15151C); c.drawRoundRect(rr(x, y, x + w, y + h), 14 * dp, 14 * dp, p);
+        p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2 * dp); p.setColor(0xFF3A3A48); c.drawRoundRect(rr(x, y, x + w, y + h), 14 * dp, 14 * dp, p);
     }
 
     void bar(Canvas c, String label, float v, float x, float y, float w, int col) {
         text(c, label, x, y + 12 * dp, 12, 0xFFCFD8DC, Paint.Align.LEFT);
         float bx = x + 96 * dp, bw = w - 96 * dp, bh = 10 * dp;
-        p.setStyle(Paint.Style.FILL); p.setColor(0xFF2A2A34); c.drawRoundRect(new RectF(bx, y + 3 * dp, bx + bw, y + 3 * dp + bh), 5 * dp, 5 * dp, p);
-        p.setColor(col); c.drawRoundRect(new RectF(bx, y + 3 * dp, bx + bw * Math.max(0.05f, Math.min(1f, v)), y + 3 * dp + bh), 5 * dp, 5 * dp, p);
+        p.setStyle(Paint.Style.FILL); p.setColor(0xFF2A2A34); c.drawRoundRect(rr(bx, y + 3 * dp, bx + bw, y + 3 * dp + bh), 5 * dp, 5 * dp, p);
+        p.setColor(col); c.drawRoundRect(rr(bx, y + 3 * dp, bx + bw * Math.max(0.05f, Math.min(1f, v)), y + 3 * dp + bh), 5 * dp, 5 * dp, p);
     }
 
     /** Quebra o texto em linhas que cabem em w. */
@@ -687,14 +755,14 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     static int indexOf(int[] a, int v) { for (int i = 0; i < a.length; i++) if (a[i] == v) return i; return 0; }
 
     void rowBg(Canvas c, float x, float y, float w, float h, boolean hi) {
-        p.setStyle(Paint.Style.FILL); p.setColor(hi ? 0xFF22301F : 0xFF1E1E26); c.drawRoundRect(new RectF(x, y, x + w, y + h), 10 * dp, 10 * dp, p);
-        p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2 * dp); p.setColor(0xFF3A3A48); c.drawRoundRect(new RectF(x, y, x + w, y + h), 10 * dp, 10 * dp, p);
+        p.setStyle(Paint.Style.FILL); p.setColor(hi ? 0xFF22301F : 0xFF1E1E26); c.drawRoundRect(rr(x, y, x + w, y + h), 10 * dp, 10 * dp, p);
+        p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2 * dp); p.setColor(0xFF3A3A48); c.drawRoundRect(rr(x, y, x + w, y + h), 10 * dp, 10 * dp, p);
     }
 
     /** Pontos de nível (●●○○). */
     void pips(Canvas c, float x, float y, int lvl, int max) {
         p.setStyle(Paint.Style.FILL);
-        for (int i = 0; i < max; i++) { p.setColor(i <= lvl ? 0xFFFFC107 : 0xFF424242); c.drawRoundRect(new RectF(x + i * 16 * dp, y, x + i * 16 * dp + 12 * dp, y + 6 * dp), 3 * dp, 3 * dp, p); }
+        for (int i = 0; i < max; i++) { p.setColor(i <= lvl ? 0xFFFFC107 : 0xFF424242); c.drawRoundRect(rr(x + i * 16 * dp, y, x + i * 16 * dp + 12 * dp, y + 6 * dp), 3 * dp, 3 * dp, p); }
     }
 
     void partRow(Canvas c, float x, float y, float w, float h, int cat) {
@@ -903,7 +971,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             float sy = 112 * dp;
             for (int i = 0; i < 4; i++) {
                 float yy = sy + i * 54 * dp;
-                p.setStyle(Paint.Style.FILL); p.setColor(0xFF1E1E26); c.drawRoundRect(new RectF(x, yy, W * 0.62f, yy + 48 * dp), 10 * dp, 10 * dp, p);
+                p.setStyle(Paint.Style.FILL); p.setColor(0xFF1E1E26); c.drawRoundRect(rr(x, yy, W * 0.62f, yy + 48 * dp), 10 * dp, 10 * dp, p);
                 p.setColor(NetSession.SLOT_COLORS[i]); c.drawRect(x, yy + 8 * dp, x + 6 * dp, yy + 40 * dp, p);
                 if (net.used[i]) {
                     text(c, net.names[i] + (i == 0 ? " (host)" : ""), x + 18 * dp, yy + 21 * dp, 16, 0xFFFFFFFF, Paint.Align.LEFT);
@@ -938,7 +1006,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         String[] ord = {"1º", "2º", "3º", "4º"};
         if (results != null) for (int i = 0; i < results.size(); i++) {
             Car r = results.get(i);
-            p.setStyle(Paint.Style.FILL); p.setColor(r == me ? 0xFF3E2723 : 0xFF1E1E26); c.drawRoundRect(new RectF(x, y, x + bw, y + 44 * dp), 10 * dp, 10 * dp, p);
+            p.setStyle(Paint.Style.FILL); p.setColor(r == me ? 0xFF3E2723 : 0xFF1E1E26); c.drawRoundRect(rr(x, y, x + bw, y + 44 * dp), 10 * dp, 10 * dp, p);
             text(c, ord[i], x + 14 * dp, y + 30 * dp, 22, i == 0 ? 0xFFFFD54F : 0xFFFFFFFF, Paint.Align.LEFT);
             p.setColor(r.color); c.drawRect(x + 56 * dp, y + 8 * dp, x + 62 * dp, y + 36 * dp, p);
             text(c, r.name + (r == me ? "  (você)" : ""), x + 74 * dp, y + 28 * dp, 17, 0xFFFFFFFF, Paint.Align.LEFT);
@@ -965,7 +1033,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     void drawHud(Canvas c) {
         // topo-esquerda
         float x = 12 * dp, y = 10 * dp;
-        p.setStyle(Paint.Style.FILL); p.setColor(0x99000000); c.drawRoundRect(new RectF(x, y, x + 150 * dp, y + 82 * dp), 10 * dp, 10 * dp, p);
+        p.setStyle(Paint.Style.FILL); p.setColor(0x99000000); c.drawRoundRect(rr(x, y, x + 150 * dp, y + 82 * dp), 10 * dp, 10 * dp, p);
         text(c, ordinal(Math.max(1, me.place)) + " / " + race.cars.size(), x + 10 * dp, y + 32 * dp, 28, me.place == 1 ? 0xFFFFD54F : 0xFFFFFFFF, Paint.Align.LEFT);
         text(c, "VOLTA " + Math.min(race.laps, me.lap + 1) + "/" + race.laps, x + 10 * dp, y + 54 * dp, 15, 0xFFFFFFFF, Paint.Align.LEFT);
         text(c, money(me.cashRace), x + 10 * dp, y + 74 * dp, 15, 0xFF69F0AE, Paint.Align.LEFT);
@@ -975,12 +1043,12 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         if (ann.lineT > 0) {
             tp.setTextSize(14 * dp); tp.setTextAlign(Paint.Align.CENTER);
             float w = tp.measureText(ann.line) + 28 * dp;
-            p.setColor(0xAA000000); c.drawRoundRect(new RectF(W / 2f - w / 2, 8 * dp + ms * 0.62f + 6 * dp, W / 2f + w / 2, 8 * dp + ms * 0.62f + 34 * dp), 10 * dp, 10 * dp, p);
+            p.setColor(0xAA000000); c.drawRoundRect(rr(W / 2f - w / 2, 8 * dp + ms * 0.62f + 6 * dp, W / 2f + w / 2, 8 * dp + ms * 0.62f + 34 * dp), 10 * dp, 10 * dp, p);
             text(c, ann.line, W / 2f, 8 * dp + ms * 0.62f + 26 * dp, 14, 0xFFFFCC80, Paint.Align.CENTER);
         }
         // topo-direita: integridade e calor
         float rx = W - 250 * dp, ry = 12 * dp;
-        p.setColor(0x99000000); c.drawRoundRect(new RectF(rx, ry, rx + 190 * dp, ry + 60 * dp), 10 * dp, 10 * dp, p);
+        p.setColor(0x99000000); c.drawRoundRect(rr(rx, ry, rx + 190 * dp, ry + 60 * dp), 10 * dp, 10 * dp, p);
         int segs = 10; float fill = Math.max(0, me.hp) / me.maxHp;
         for (int i = 0; i < segs; i++) {
             boolean on = (i + 1) / (float) segs <= fill + 0.05f;
@@ -1027,7 +1095,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         RectF f = ctlR[C_FIRE];
         p.setColor(ctl[C_FIRE] ? 0xCCFF5722 : 0x88FF3D00); c.drawCircle(f.centerX(), f.centerY(), f.width() / 2, p);
         p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(5 * dp); p.setColor(me.overheated ? 0xFFFF1744 : 0xAAFFC107);
-        c.drawArc(new RectF(f.left + 4 * dp, f.top + 4 * dp, f.right - 4 * dp, f.bottom - 4 * dp), -90, 360 * me.heat, false, p); p.setStyle(Paint.Style.FILL);
+        c.drawArc(rr(f.left + 4 * dp, f.top + 4 * dp, f.right - 4 * dp, f.bottom - 4 * dp), -90, 360 * me.heat, false, p); p.setStyle(Paint.Style.FILL);
         if (me.lo.weapon[0] >= 0) text(c, "FOGO", f.centerX(), f.centerY() + 6 * dp, 17, 0xFFFFFFFF, Paint.Align.CENTER);
         else text(c, "SEM ARMA", f.centerX(), f.centerY() + 5 * dp, 11, 0x99FFFFFF, Paint.Align.CENTER);
         drawWeaponBtn(c, C_ORD, 1, "PESADA");
@@ -1037,7 +1105,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         p.setColor(ctl[C_UTIL] ? 0xCC00B0FF : 0x8800B0FF); c.drawCircle(u.centerX(), u.centerY(), u.width() / 2, p);
         p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(5 * dp); p.setColor(0xFFB3E5FC);
         float frac = me.utilMax > 0 ? me.util / me.utilMax : 0;
-        c.drawArc(new RectF(u.left + 4 * dp, u.top + 4 * dp, u.right - 4 * dp, u.bottom - 4 * dp), -90, 360 * Math.min(1f, frac), false, p); p.setStyle(Paint.Style.FILL);
+        c.drawArc(rr(u.left + 4 * dp, u.top + 4 * dp, u.right - 4 * dp, u.bottom - 4 * dp), -90, 360 * Math.min(1f, frac), false, p); p.setStyle(Paint.Style.FILL);
         text(c, me.lo.weapon[3] == Catalog.W_JETS ? "JATO" : "NITRO", u.centerX(), u.centerY() + 4 * dp, 12, 0xFFFFFFFF, Paint.Align.CENTER);
         text(c, String.valueOf((int) me.util), u.centerX(), u.centerY() + 18 * dp, 11, 0xFFE1F5FE, Paint.Align.CENTER);
     }

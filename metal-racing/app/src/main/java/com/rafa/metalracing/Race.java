@@ -132,7 +132,7 @@ final class Race {
                 Proj p = new Proj(); p.type = P_MISSILE; p.owner = c.id; p.x = x + fx * 2.4f; p.y = y + fy * 2.4f; p.z = c.z + 0.8f;
                 p.vx = fx * (sp + 35f); p.vy = fy * (sp + 35f); p.ttl = 3.5f;
                 float best = 1e9f;
-                for (Car o : cars) {
+                for (int i_o = 0; i_o < cars.size(); i_o++) { Car o = cars.get(i_o);
                     if (o == c || !o.alive) continue;
                     float dx = o.x - x, dy = o.y - y, dist = (float) Math.hypot(dx, dy);
                     if (dist > 150f || dist < 3f) continue;
@@ -150,7 +150,7 @@ final class Race {
                 }
                 sfx(SFX_MISSILE);
             } else {
-                for (Car o : cars) {
+                for (int i_o = 0; i_o < cars.size(); i_o++) { Car o = cars.get(i_o);
                     if (o == c || !o.alive) continue;
                     float dx = o.x - x, dy = o.y - y, dist = (float) Math.hypot(dx, dy);
                     float ang = Math.abs(Car.wrapAngle((float) Math.atan2(dy, dx) - yaw));
@@ -163,7 +163,7 @@ final class Race {
             if (w == Catalog.W_FLAK) {
                 c.shieldT = 3f;
                 for (Proj p : projs) if ((p.type == P_MISSILE || p.type == P_MORTAR) && p.owner != c.id && Math.hypot(p.x - x, p.y - y) < 16f) p.alive = false;
-                for (Car o : cars) {
+                for (int i_o = 0; i_o < cars.size(); i_o++) { Car o = cars.get(i_o);
                     if (o == c || !o.alive) continue;
                     float dx = o.x - x, dy = o.y - y;
                     if (Math.hypot(dx, dy) < 10f && dx * fx + dy * fy < 0) { dmg(o, 20f * mul, Car.EXPL, c.id, 0); }
@@ -227,7 +227,7 @@ final class Race {
 
     void explode(float x, float y, float r, float dmgAmt, int owner, boolean selfHit, float launch) {
         boom(x, y, r);
-        for (Car c : cars) {
+        for (int i_c = 0; i_c < cars.size(); i_c++) { Car c = cars.get(i_c);
             if (!c.alive) continue;
             if (c.id == owner && !selfHit) continue;
             float d = (float) Math.hypot(c.x - x, c.y - y);
@@ -250,7 +250,8 @@ final class Race {
         } else time += dt;
         boolean go = phase != 0;
 
-        for (Car c : cars) {
+        for (int i = 0; i < cars.size(); i++) cars.get(i).savePrev();
+        for (int i_c = 0; i_c < cars.size(); i_c++) { Car c = cars.get(i_c);
             if (c.remote) {
                 if (client) continue;
                 if (!c.alive) { c.respawnT -= dt; if (c.respawnT <= 0) { respawn(c); if (net != null) net.respawned(c); } }
@@ -364,7 +365,7 @@ final class Race {
                 if (p.type == P_MISSILE || p.type == P_MORTAR) explode(p.x, p.y, p.type == P_MISSILE ? 7f : 8f, (p.type == P_MISSILE ? 40f : 34f) * p.mul, p.owner, false, 0);
                 p.alive = false; continue;
             }
-            for (Car c : cars) {
+            for (int i_c = 0; i_c < cars.size(); i_c++) { Car c = cars.get(i_c);
                 if (c.id == p.owner || !c.alive) continue;
                 if (p.type == P_MORTAR) {
                     if (p.z < 3.5f && Math.hypot(c.x - p.x, c.y - p.y) < 4.5f) { explode(p.x, p.y, 8f, 34f * p.mul, p.owner, false, 5f); p.alive = false; break; }
@@ -397,7 +398,7 @@ final class Race {
             Hazard h = hazards.get(i);
             h.ttl -= dt; if (h.arm > 0) h.arm -= dt;
             if (h.ttl <= 0) { hazards.remove(i); continue; }
-            for (Car c : cars) {
+            for (int i_c = 0; i_c < cars.size(); i_c++) { Car c = cars.get(i_c);
                 if (!c.alive || c.z > 2.5f) continue;
                 float d = (float) Math.hypot(c.x - h.x, c.y - h.y);
                 if (h.type == H_MINE) {
@@ -427,7 +428,7 @@ final class Race {
             if (!pickOn[i]) { pickT[i] -= dt; if (pickT[i] <= 0) pickOn[i] = true; continue; }
             int idx = track.pkIdx[i];
             float px = track.px[idx] + track.nx[idx] * track.pkOff[i], py = track.py[idx] + track.ny[idx] * track.pkOff[i];
-            for (Car c : cars) {
+            for (int i_c = 0; i_c < cars.size(); i_c++) { Car c = cars.get(i_c);
                 if (!c.alive || c.z > 2f || Math.hypot(c.x - px, c.y - py) > 3.4f) continue;
                 pickOn[i] = false; pickT[i] = 12f;
                 int t = track.pkType[i];
@@ -447,7 +448,7 @@ final class Race {
 
     private void stepProgress(float dt) {
         int n = track.n;
-        for (Car c : cars) {
+        for (int i_c = 0; i_c < cars.size(); i_c++) { Car c = cars.get(i_c);
             int lapNow = Math.max(0, (int) Math.floor(c.progress / n));
             if (lapNow > c.lap && !c.finished) {
                 c.lap = lapNow;
@@ -481,7 +482,7 @@ final class Race {
         }
         // fim
         boolean humansDone = true, allDone = true, anyHuman = false;
-        for (Car c : cars) { if (c.human) { anyHuman = true; if (!c.finished) humansDone = false; } if (!c.finished) allDone = false; }
+        for (int i_c = 0; i_c < cars.size(); i_c++) { Car c = cars.get(i_c); if (c.human) { anyHuman = true; if (!c.finished) humansDone = false; } if (!c.finished) allDone = false; }
         if (!anyHuman) humansDone = false;
         if (phase == 1 && (humansDone || allDone)) { phase = 2; endT = 3.5f; }
         if (phase == 2) { endT -= dt; if (endT <= 0 || allDone) phase = 3; }

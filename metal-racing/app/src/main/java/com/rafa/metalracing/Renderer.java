@@ -27,6 +27,11 @@ final class Renderer {
     final List<Pop> pops = new ArrayList<>();
     private final Random rnd = new Random();
 
+    private Object[] oObj = new Object[0];
+    private float[] oDep = new float[0];
+    /** Fração do passo de física já decorrida (0..1), para interpolar a pose dos carros. */
+    float alpha = 1f;
+
     // decoração cacheada
     private Race decoFor;
     private float[][] props; // x,y,w,h,type,color
@@ -43,9 +48,9 @@ final class Renderer {
 
     // ---------------------------------------------------------------- efeitos
     void explosion(float x, float y, float r) {
-        Fx f = new Fx(); f.x = x; f.y = y; f.ring = true; f.max = f.life = 0.45f; f.ringR = r; f.color = 0xFFFFC107; fx.add(f);
+        Fx f = newFx(); f.x = x; f.y = y; f.ring = true; f.max = f.life = 0.45f; f.ringR = r; f.color = 0xFFFFC107; fx.add(f);
         for (int i = 0; i < 18; i++) {
-            Fx q = new Fx(); q.x = x; q.y = y; q.z = 0.5f;
+            Fx q = newFx(); q.x = x; q.y = y; q.z = 0.5f;
             float a = rnd.nextFloat() * 6.28f, s = 4 + rnd.nextFloat() * r * 1.6f;
             q.vx = (float) Math.cos(a) * s; q.vy = (float) Math.sin(a) * s; q.vz = 3 + rnd.nextFloat() * 9;
             q.max = q.life = 0.5f + rnd.nextFloat() * 0.5f; q.size = 0.5f + rnd.nextFloat() * 1.0f;
@@ -54,17 +59,28 @@ final class Renderer {
         shake = Math.min(1f, shake + r / 14f);
     }
 
+    /** Partículas reaproveitadas: evita criar objetos a cada faísca. */
+    private final List<Fx> fxPool = new ArrayList<>();
+    private Fx newFx() {
+        if (fxPool.isEmpty()) return new Fx();
+        Fx f = fxPool.remove(fxPool.size() - 1);
+        f.z = f.vx = f.vy = f.vz = f.size = f.ringR = 0; f.ring = false;
+        return f;
+    }
+
+    void clearFx() { fxPool.addAll(fx); fx.clear(); pops.clear(); }
+
     void popup(float x, float y, String t, int c) { Pop q = new Pop(); q.x = x; q.y = y; q.text = t; q.color = c; q.life = 1.4f; pops.add(q); if (pops.size() > 12) pops.remove(0); }
 
     void spark(float x, float y, float z, int color, float vx, float vy, float life, float size) {
         if (fx.size() > 260) return;
-        Fx q = new Fx(); q.x = x; q.y = y; q.z = z; q.vx = vx; q.vy = vy; q.vz = 1.5f + rnd.nextFloat() * 2; q.max = q.life = life; q.size = size; q.color = color; fx.add(q);
+        Fx q = newFx(); q.x = x; q.y = y; q.z = z; q.vx = vx; q.vy = vy; q.vz = 1.5f + rnd.nextFloat() * 2; q.max = q.life = life; q.size = size; q.color = color; fx.add(q);
     }
 
     private void updateFx(float dt) {
         for (int i = fx.size() - 1; i >= 0; i--) {
             Fx f = fx.get(i);
-            f.life -= dt; if (f.life <= 0) { fx.remove(i); continue; }
+            f.life -= dt; if (f.life <= 0) { int last = fx.size() - 1; fx.set(i, fx.get(last)); fx.remove(last); fxPool.add(f); continue; }
             f.x += f.vx * dt; f.y += f.vy * dt; f.z += f.vz * dt; f.vz -= 14f * dt;
             if (f.z < 0) { f.z = 0; f.vz *= -0.3f; }
         }
@@ -119,6 +135,21 @@ final class Renderer {
         return 0xFF000000 | (r << 16) | (g << 8) | b;
     }
 
+    /** Triângulo e quadrilátero sem alocar (o varargs criaria um float[] a cada chamada). */
+    void poly(Canvas cv, int color, float x0, float y0, float x1, float y1, float x2, float y2) {
+        path.rewind(); path.moveTo(x0, y0); path.lineTo(x1, y1); path.lineTo(x2, y2);
+        path.close(); p.setStyle(Paint.Style.FILL); p.setColor(color); cv.drawPath(path, p);
+    }
+
+    void poly(Canvas cv, int color, float x0, float y0, float x1, float y1, float x2, float y2, float x3, float y3) {
+        path.rewind(); path.moveTo(x0, y0); path.lineTo(x1, y1); path.lineTo(x2, y2); path.lineTo(x3, y3);
+        path.close(); p.setStyle(Paint.Style.FILL); p.setColor(color); cv.drawPath(path, p);
+    }
+
+    /** Elipse sem alocar RectF. */
+    final RectF rf = new RectF();
+    void oval(Canvas cv, float l, float t, float r, float b) { rf.set(l, t, r, b); cv.drawOval(rf, p); }
+
     void poly(Canvas cv, int color, float... xy) {
         path.rewind(); path.moveTo(xy[0], xy[1]);
         for (int i = 2; i < xy.length; i += 2) path.lineTo(xy[i], xy[i + 1]);
@@ -129,9 +160,9 @@ final class Renderer {
     void drawRace(Canvas cv, Race r, Car focus, float dt, double now) {
         prepare(r);
         updateFx(dt);
+        for (int i = 0; i < r.cars.size(); i++) r.cars.get(i).pose(alpha);
         Track t = r.track; Catalog.Planet pl = r.pl;
-        float fx0 = focus.rx, fy0 = focus.ry;
-        if (!focus.remote) { fx0 = focus.x; fy0 = focus.y; }
+        float fx0 = focus.ix, fy0 = focus.iy;
         float tx = fx0 + focus.vx * 0.45f, ty = fy0 + focus.vy * 0.45f;
         float k = Math.min(1f, dt * 4.5f);
         camX += (tx - camX) * k; camY += (ty - camY) * k;
@@ -146,11 +177,10 @@ final class Renderer {
             float x = pools[i], y = pools[i + 1], rr = pools[i + 2];
             float cx = sx(x, y), cy = sy(x, y, 0);
             if (cx < -rr * S * 2 || cx > W + rr * S * 2 || cy < -rr * S || cy > H + rr * S) continue;
-            p.setColor(poolCol); cv.drawOval(new RectF(cx - rr * S * 1.73f / 1.0f * 0.5f, cy - rr * S * 0.5f, cx + rr * S * 0.87f, cy + rr * S * 0.5f), p);
+            p.setColor(poolCol); oval(cv, cx - rr * S * 1.73f / 1.0f * 0.5f, cy - rr * S * 0.5f, cx + rr * S * 0.87f, cy + rr * S * 0.5f);
         }
         // pista
         int n = t.n;
-        float[] ex = new float[4];
         for (int i = 0; i < n; i++) {
             int j = (i + 1) % n;
             float cx = sx(t.px[i], t.py[i]), cy = sy(t.px[i], t.py[i], 0);
@@ -227,46 +257,56 @@ final class Renderer {
             float x = t.px[idx] + t.nx[idx] * t.pkOff[i], y = t.py[idx] + t.ny[idx] * t.pkOff[i];
             float cx = sx(x, y), cy = sy(x, y, 0.8f + (float) Math.sin(now * 3 + i) * 0.3f);
             int pt = t.pkType[i];
-            p.setStyle(Paint.Style.FILL); p.setColor(0x44000000); cv.drawOval(new RectF(cx - 1.6f * S, sy(x, y, 0) - 0.5f * S, cx + 1.6f * S, sy(x, y, 0) + 0.5f * S), p);
+            p.setStyle(Paint.Style.FILL); p.setColor(0x44000000); oval(cv, cx - 1.6f * S, sy(x, y, 0) - 0.5f * S, cx + 1.6f * S, sy(x, y, 0) + 0.5f * S);
             p.setColor(pt == 0 ? 0xFF66BB6A : pt == 1 ? 0xFFEF5350 : 0xFF29B6F6);
             cv.drawCircle(cx, cy - S, 1.3f * S, p);
             tp.setColor(0xFFFFFFFF); tp.setTextAlign(Paint.Align.CENTER); tp.setTextSize(1.7f * S);
             cv.drawText(pt == 0 ? "$" : pt == 1 ? "+" : "A", cx, cy - S + 0.6f * S, tp);
         }
-        for (Race.Hazard h : r.hazards) {
+        for (int i_h = 0; i_h < r.hazards.size(); i_h++) { Race.Hazard h = r.hazards.get(i_h);
             float cx = sx(h.x, h.y), cy = sy(h.x, h.y, 0);
+            if (cx < -20 * S || cx > W + 20 * S || cy < -12 * S || cy > H + 12 * S) continue;
             if (h.type == Race.H_MINE) {
-                p.setStyle(Paint.Style.FILL); p.setColor(0xFF263238); cv.drawOval(new RectF(cx - 1.4f * S, cy - 0.7f * S, cx + 1.4f * S, cy + 0.7f * S), p);
+                p.setStyle(Paint.Style.FILL); p.setColor(0xFF263238); oval(cv, cx - 1.4f * S, cy - 0.7f * S, cx + 1.4f * S, cy + 0.7f * S);
                 p.setColor(h.arm > 0 ? ((int) (now * 8) % 2 == 0 ? 0xFFFF1744 : 0xFF550000) : 0xFF880000);
                 cv.drawCircle(cx, cy - 0.4f * S, 0.35f * S, p);
             } else {
                 p.setStyle(Paint.Style.FILL);
                 p.setColor(h.type == Race.H_OIL ? 0xCC0B0A10 : 0xAAFF6D00);
                 float rr = h.r * S;
-                cv.drawOval(new RectF(cx - rr * 0.87f, cy - rr * 0.5f, cx + rr * 0.87f, cy + rr * 0.5f), p);
-                if (h.type == Race.H_NAPALM) { p.setColor(0xCCFFEB3B); cv.drawOval(new RectF(cx - rr * 0.5f, cy - rr * 0.3f - (float) Math.sin(now * 12) * 3, cx + rr * 0.5f, cy + rr * 0.2f), p); }
+                oval(cv, cx - rr * 0.87f, cy - rr * 0.5f, cx + rr * 0.87f, cy + rr * 0.5f);
+                if (h.type == Race.H_NAPALM) { p.setColor(0xCCFFEB3B); oval(cv, cx - rr * 0.5f, cy - rr * 0.3f - (float) Math.sin(now * 12) * 3, cx + rr * 0.5f, cy + rr * 0.2f); }
             }
         }
         // objetos ordenados por profundidade: props + carros
-        List<Object> objs = new ArrayList<>();
-        List<Float> depth = new ArrayList<>();
+        int no = 0;
+        if (oObj.length < props.length + r.cars.size()) { oObj = new Object[props.length + r.cars.size() + 8]; oDep = new float[oObj.length]; }
         for (float[] pr : props) {
             float cx = sx(pr[0], pr[1]), cy = sy(pr[0], pr[1], 0);
             if (cx < -80 || cx > W + 80 || cy < -200 || cy > H + 120) continue;
-            objs.add(pr); depth.add(pr[0] + pr[1]);
+            oObj[no] = pr; oDep[no++] = pr[0] + pr[1];
         }
-        for (Car c : r.cars) { if (!c.alive) continue; objs.add(c); depth.add((c.remote ? c.rx + c.ry : c.x + c.y)); }
-        Integer[] ord = new Integer[objs.size()];
-        for (int i = 0; i < ord.length; i++) ord[i] = i;
-        java.util.Arrays.sort(ord, (a, b) -> Float.compare(depth.get(a), depth.get(b)));
-        for (int oi : ord) {
-            Object o = objs.get(oi);
+        for (int ci = 0; ci < r.cars.size(); ci++) {
+            Car c = r.cars.get(ci);
+            if (!c.alive) continue;
+            float cx = sx(c.ix, c.iy), cy = sy(c.ix, c.iy, 0);   // fora da tela: não desenha
+            if (cx < -12 * S || cx > W + 12 * S || cy < -14 * S || cy > H + 8 * S) continue;
+            oObj[no] = c; oDep[no++] = c.ix + c.iy;
+        }
+        for (int i = 1; i < no; i++) { // inserção: lista pequena e quase ordenada de um quadro para o outro
+            Object o = oObj[i]; float d = oDep[i]; int j = i - 1;
+            while (j >= 0 && oDep[j] > d) { oObj[j + 1] = oObj[j]; oDep[j + 1] = oDep[j]; j--; }
+            oObj[j + 1] = o; oDep[j + 1] = d;
+        }
+        for (int i = 0; i < no; i++) {
+            Object o = oObj[i]; oObj[i] = null;
             if (o instanceof float[]) drawProp(cv, (float[]) o, r.planet);
             else drawRaceCar(cv, r, (Car) o, now);
         }
         // projéteis
-        for (Race.Proj q : r.projs) {
+        for (int i_q = 0; i_q < r.projs.size(); i_q++) { Race.Proj q = r.projs.get(i_q);
             float cx = sx(q.x, q.y), cy = sy(q.x, q.y, q.z);
+            if (cx < -26 * S || cx > W + 26 * S || cy < -26 * S || cy > H + 26 * S) continue;
             float ang = (float) Math.atan2(q.vy, q.vx);
             switch (q.type) {
                 case Race.P_BULLET: p.setColor(0xFFFFF176); p.setStrokeWidth(0.35f * S); p.setStyle(Paint.Style.STROKE);
@@ -283,21 +323,23 @@ final class Renderer {
         }
         // partículas
         p.setStyle(Paint.Style.FILL);
-        for (Fx f : fx) {
+        for (int i_f = 0; i_f < fx.size(); i_f++) { Fx f = fx.get(i_f);
             float a = Math.max(0f, f.life / f.max);
             if (f.ring) {
                 float rr = f.ringR * (1f - a) * S * 1.3f + 4;
                 p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(3 * dp); p.setColor((((int) (a * 255)) << 24) | 0x00FFC107);
-                cv.drawOval(new RectF(sx(f.x, f.y) - rr, sy(f.x, f.y, 0) - rr * 0.57f, sx(f.x, f.y) + rr, sy(f.x, f.y, 0) + rr * 0.57f), p);
+                oval(cv, sx(f.x, f.y) - rr, sy(f.x, f.y, 0) - rr * 0.57f, sx(f.x, f.y) + rr, sy(f.x, f.y, 0) + rr * 0.57f);
                 p.setStyle(Paint.Style.FILL);
                 continue;
             }
+            float px = sx(f.x, f.y), py = sy(f.x, f.y, f.z);
+            if (px < -40 || px > W + 40 || py < -40 || py > H + 40) continue;
             p.setColor((((int) (a * 230)) << 24) | (f.color & 0xFFFFFF));
-            cv.drawCircle(sx(f.x, f.y), sy(f.x, f.y, f.z), f.size * S * (0.4f + a * 0.6f), p);
+            cv.drawCircle(px, py, f.size * S * (0.4f + a * 0.6f), p);
         }
         // popups
         tp.setTextAlign(Paint.Align.CENTER); tp.setTextSize(15 * dp);
-        for (Pop q : pops) {
+        for (int i_q = 0; i_q < pops.size(); i_q++) { Pop q = pops.get(i_q);
             float a = Math.min(1f, q.life / 0.5f);
             float yy = sy(q.x, q.y, 3f + (1.4f - q.life) * 4f);
             tp.setColor(0xFF000000 | 0); tp.setAlpha((int) (a * 160)); cv.drawText(q.text, sx(q.x, q.y) + 2, yy + 2, tp);
@@ -323,12 +365,14 @@ final class Renderer {
     }
 
     // ---------------------------------------------------------------- caixas e carros
+    private final float[] bwx = new float[4], bwy = new float[4];
+    private static final float[] BLX = {1, 1, -1, -1}, BLY = {1, -1, -1, 1};
+
     /** Caixa orientada. Desenha só as faces voltadas para a câmera (normal·(1,1) > 0). */
     void box(Canvas cv, float cx, float cy, float z0, float yaw, float len, float wid, float h, int color, float lightMul) {
         float c = (float) Math.cos(yaw), s = (float) Math.sin(yaw);
-        float[] lx = {len / 2, len / 2, -len / 2, -len / 2}, ly = {wid / 2, -wid / 2, -wid / 2, wid / 2};
-        float[] wx = new float[4], wy = new float[4];
-        for (int i = 0; i < 4; i++) { wx[i] = cx + lx[i] * c - ly[i] * s; wy[i] = cy + lx[i] * s + ly[i] * c; }
+        float[] wx = bwx, wy = bwy;
+        for (int i = 0; i < 4; i++) { float lx = BLX[i] * len / 2, ly = BLY[i] * wid / 2; wx[i] = cx + lx * c - ly * s; wy[i] = cy + lx * s + ly * c; }
         for (int i = 0; i < 4; i++) {
             int j = (i + 1) % 4;
             float ex = wy[j] - wy[i], ey = -(wx[j] - wx[i]); // normal externa (sentido anti-horário)
@@ -347,17 +391,17 @@ final class Renderer {
     }
 
     private void drawRaceCar(Canvas cv, Race r, Car c, double now) {
-        float x = c.remote ? c.rx : c.x, y = c.remote ? c.ry : c.y, z = c.remote ? c.rz : c.z, yaw = c.remote ? c.ryaw : c.yaw;
+        float x = c.ix, y = c.iy, z = c.iz, yaw = c.iyaw;
         // sombra
         float sx0 = sx(x, y), sy0 = sy(x, y, 0);
         p.setStyle(Paint.Style.FILL); p.setColor(0x55000000);
         float sh = 1f / (1f + Math.max(0, z) * 0.12f) * CarArt.spec(c.ch).L / 4.4f;
-        cv.drawOval(new RectF(sx0 - 3.4f * S * sh, sy0 - 1.3f * S * sh, sx0 + 3.4f * S * sh, sy0 + 1.3f * S * sh), p);
+        oval(cv, sx0 - 3.4f * S * sh, sy0 - 1.3f * S * sh, sx0 + 3.4f * S * sh, sy0 + 1.3f * S * sh);
         if (z < -1) return;
         drawCarModel(cv, x, y, Math.max(z, 0f), yaw, c.lo, c.color, now, c.invuln > 0 && ((int) (now * 12) % 2 == 0));
         // efeitos de estado
         float cx = sx(x, y), cy = sy(x, y, z + 1f);
-        if (c.shieldT > 0) { p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2.5f * dp); p.setColor(0xAA40C4FF); cv.drawOval(new RectF(cx - 4 * S, cy - 2.4f * S, cx + 4 * S, cy + 2.4f * S), p); }
+        if (c.shieldT > 0) { p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2.5f * dp); p.setColor(0xAA40C4FF); oval(cv, cx - 4 * S, cy - 2.4f * S, cx + 4 * S, cy + 2.4f * S); }
         if (c.empT > 0) { p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2f * dp); p.setColor((int) (now * 20) % 2 == 0 ? 0xFF80D8FF : 0xFFFFFFFF); cv.drawCircle(cx + (float) Math.sin(now * 30) * 6, cy - S, 1.5f * S, p); }
         if (c.burnT > 0 && rnd.nextInt(2) == 0) spark(x, y, z + 1f, 0xFFFF7A1A, (rnd.nextFloat() - 0.5f) * 3, (rnd.nextFloat() - 0.5f) * 3, 0.5f, 0.7f);
         if (c.nitroT > 0 || c.boostT > 0) {
@@ -380,7 +424,7 @@ final class Renderer {
     void drawMinimap(Canvas cv, Race r, float left, float top, float size) {
         prepare(r);
         p.setStyle(Paint.Style.FILL); p.setColor(0x88000000);
-        cv.drawRoundRect(new RectF(left, top, left + size, top + size * 0.62f), 8 * dp, 8 * dp, p);
+        rf.set(left, top, left + size, top + size * 0.62f); cv.drawRoundRect(rf, 8 * dp, 8 * dp, p);
         float pad = 8 * dp, w = size - pad * 2;
         p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2.5f * dp); p.setColor(0xFFB0BEC5);
         path.rewind();
@@ -390,7 +434,7 @@ final class Renderer {
         }
         path.close(); cv.drawPath(path, p);
         p.setStyle(Paint.Style.FILL);
-        for (Car c : r.cars) {
+        for (int i_c = 0; i_c < r.cars.size(); i_c++) { Car c = r.cars.get(i_c);
             if (!c.alive) continue;
             float x = c.remote ? c.rx : c.x, y = c.remote ? c.ry : c.y;
             float u = (x - y - miniMinX) * miniScale, v = ((x + y) * 0.57f - miniMinY) * miniScale;

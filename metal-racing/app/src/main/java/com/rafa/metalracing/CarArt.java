@@ -18,6 +18,7 @@ final class CarArt {
     // ================================================================ especificação das carrocerias
     static final class Spec {
         float L, W, hb, hoodStart, hoodF, gw = 0.80f, bwF = 0.92f;
+        float[][] segs;             // faixas do corpo (calculadas uma vez)
         float[][] gh;               // perfil da cabine {x (fração), altura acima da cintura}; null = aberto
         float[] axles = {-0.31f, 0.31f};
         float wheelR = 0.9f, wheelW = 0.55f, ride = 0.40f;
@@ -68,7 +69,7 @@ final class CarArt {
     }
 
     // ================================================================ primitivas
-    private final float[] pwx = new float[4], pwy = new float[4], th = new float[4];
+    private final float[] pwx = new float[4], pwy = new float[4], th = new float[4], pts16 = new float[16], sides2 = new float[2];
     private static final float[] PLX = {1, 1, -1, -1}, PLY = {1, -1, -1, 1};
     private float x, y, c, s, yaw;   // pose do carro sendo desenhado
     private Canvas cv;
@@ -121,7 +122,7 @@ final class CarArt {
 
     /** Octógono vertical no plano y = oy (rodas). */
     private void vcircle(float ox, float oy, float oz, float rad, int color) {
-        float[] pts = new float[16];
+        float[] pts = pts16;
         for (int k = 0; k < 8; k++) {
             double a = k * Math.PI / 4 + Math.PI / 8;
             float lx = ox + (float) Math.cos(a) * rad, lz = oz + (float) Math.sin(a) * rad;
@@ -160,6 +161,7 @@ final class CarArt {
         base = z + sp.ride + (sp.hover ? (float) Math.sin(now * 5) * 0.08f : 0f);
         frontNear = c + s > 0;
         ns = (c - s) >= 0 ? 1f : -1f;
+        sides2[0] = -ns; sides2[1] = ns;
         // teto e área útil do teto
         if (sp.open) { roofTop = base + hb + 0.95f; rx0 = -0.22f * L; rx1 = 0.08f * L; }
         else {
@@ -173,7 +175,7 @@ final class CarArt {
         if (sp.hover) {
             r.p.setStyle(Paint.Style.FILL); r.p.setColor(0x5540C4FF);
             float cx = r.sx(x, y), cy = r.sy(x, y, z + 0.05f);
-            cv.drawOval(new RectF(cx - 2.4f * r.S, cy - 1.0f * r.S, cx + 2.4f * r.S, cy + 1.0f * r.S), r.p);
+            r.oval(cv, cx - 2.4f * r.S, cy - 1.0f * r.S, cx + 2.4f * r.S, cy + 1.0f * r.S);
         }
 
         sideGroup(-ns, false);                       // 1. lado oposto à câmera
@@ -198,12 +200,15 @@ final class CarArt {
 
     private void belt() {
         // segmentos de trás para a frente: [xa, xb, tipo]  tipo 0 plano, 1 capô, 2 caçamba, 3 baú
-        float[][] segs;
-        float hs = sp.hoodStart;
-        if (sp.bed) segs = new float[][]{{-0.5f, sp.bedEnd, 2}, {sp.bedEnd, hs, 0}, {hs, 0.5f, 1}};
-        else if (sp.cargoEnd > -1f) segs = new float[][]{{-0.5f, sp.cargoEnd, 3}, {sp.cargoEnd, hs, 0}, {hs, 0.5f, 1}};
-        else if (hs > -0.5f) segs = new float[][]{{-0.5f, hs, 0}, {hs, 0.5f, 1}};
-        else segs = new float[][]{{-0.5f, 0.5f, 1}};
+        float[][] segs = sp.segs;
+        if (segs == null) { // depende só do formato: calcula uma vez
+            float hs = sp.hoodStart;
+            if (sp.bed) segs = new float[][]{{-0.5f, sp.bedEnd, 2}, {sp.bedEnd, hs, 0}, {hs, 0.5f, 1}};
+            else if (sp.cargoEnd > -1f) segs = new float[][]{{-0.5f, sp.cargoEnd, 3}, {sp.cargoEnd, hs, 0}, {hs, 0.5f, 1}};
+            else if (hs > -0.5f) segs = new float[][]{{-0.5f, hs, 0}, {hs, 0.5f, 1}};
+            else segs = new float[][]{{-0.5f, 0.5f, 1}};
+            sp.segs = segs;
+        }
         int n = segs.length;
         int bodyTop = Renderer.shade(body, 1.04f);
         for (int k = 0; k < n; k++) {
@@ -344,9 +349,9 @@ final class CarArt {
         float h = 0.95f, cx0 = rx0, cx1 = rx1, oy = W * 0.32f;
         int bar = 0xFF424242;
         // gaiola: colunas (mais distantes primeiro)
-        float[] xs = frontNear ? new float[]{cx0, cx1} : new float[]{cx1, cx0};
-        for (float px : xs) for (int sd = -1; sd <= 1; sd += 2) if (sd == -ns) box(zt, px, sd * oy, 0.1f, 0.1f, h, bar);
-        for (float px : xs) for (int sd = -1; sd <= 1; sd += 2) if (sd == ns) box(zt, px, sd * oy, 0.1f, 0.1f, h, bar);
+        float xa = frontNear ? cx0 : cx1, xb = frontNear ? cx1 : cx0;
+        box(zt, xa, -ns * oy, 0.1f, 0.1f, h, bar); box(zt, xb, -ns * oy, 0.1f, 0.1f, h, bar);
+        box(zt, xa, ns * oy, 0.1f, 0.1f, h, bar); box(zt, xb, ns * oy, 0.1f, 0.1f, h, bar);
         for (int sd = -1; sd <= 1; sd += 2) box(zt + h, (cx0 + cx1) / 2f, sd * oy, cx1 - cx0 + 0.1f, 0.1f, 0.09f, bar);
         box(zt + h, cx0, 0, 0.1f, oy * 2f, 0.09f, bar);
         box(zt + h, cx1, 0, 0.1f, oy * 2f, 0.09f, bar);
@@ -543,7 +548,7 @@ final class CarArt {
         } else {
             // Vulcan gêmeo
             int spin = (int) (now * 30) % 3;
-            float[] sides = {-ns, ns};
+            float[] sides = sides2;
             for (float sd : sides) {
                 float oy = sd * W * 0.26f;
                 box(z0, ox - 0.3f, oy, 0.7f, 0.44f, 0.4f, GUN);
@@ -572,8 +577,7 @@ final class CarArt {
             for (int sd = -1; sd <= 1; sd += 2) box(z0 + 0.22f, mid - 0.25f, sd * 0.38f, 0.22f, 0.16f, 0.3f, 0xFFFFB300);
             // tubo inclinado para a frente: segmentos subindo
             int tube = 0xFF4E5B31;
-            float[] ks = frontNear ? new float[]{0, 1, 2, 3} : new float[]{3, 2, 1, 0};
-            for (float k : ks) box(z0 + 0.22f + k * 0.2f, mid - 0.05f + k * 0.16f, 0, 0.42f, 0.46f, 0.42f, k == 3 ? 0xFF5D6B3A : tube);
+            for (int kk = 0; kk < 4; kk++) { float k = frontNear ? kk : 3 - kk; box(z0 + 0.22f + k * 0.2f, mid - 0.05f + k * 0.16f, 0, 0.42f, 0.46f, 0.42f, k == 3 ? 0xFF5D6B3A : tube); }
             strip(mid + 0.33f, mid + 0.61f, 0, 0.16f, z0 + 1.245f, z0 + 1.245f, 0xFF0A0A0A);
             box(z0 + 0.22f, mid, 0, 0.7f, 0.62f, 0.1f, GUN_DARK);
         } else {
@@ -614,14 +618,14 @@ final class CarArt {
             case Catalog.W_OIL: {
                 box(z0, ox, 0, 0.8f, 0.85f, 0.88f, 0xFF1B1B1B);
                 box(z0 + 0.38f, ox, 0, 0.82f, 0.87f, 0.14f, 0xFFFF6F00);
-                for (float zz : new float[]{z0 + 0.12f, z0 + 0.74f}) box(zz, ox, 0, 0.83f, 0.88f, 0.05f, 0xFF616161);
+                box(z0 + 0.12f, ox, 0, 0.83f, 0.88f, 0.05f, 0xFF616161); box(z0 + 0.74f, ox, 0, 0.83f, 0.88f, 0.05f, 0xFF616161);
                 strip(ox - 0.2f, ox + 0.2f, 0.1f, 0.12f, z0 + 0.885f, z0 + 0.885f, 0xFF424242);
                 box(z0 + 0.12f, ox - 0.55f, 0, 0.35f, 0.14f, 0.14f, 0xFF424242);
                 box(z0 + 0.06f, ox - 0.72f, 0, 0.08f, 0.5f, 0.12f, 0xFF212121);
                 break;
             }
             case Catalog.W_NAPALM: {
-                float[] sides = {-ns, ns};
+                float[] sides = sides2;
                 for (float sd : sides) {
                     box(z0, ox, sd * 0.32f, 0.6f, 0.5f, 0.85f, 0xFFD84315);
                     box(z0 + 0.85f, ox, sd * 0.32f, 0.3f, 0.3f, 0.1f, 0xFF3E2723);

@@ -20,7 +20,7 @@ final class AI {
         float lane = c.id % 2 == 0 ? -4.5f : 4.5f;
         if (c.id >= 2) lane *= 0.4f;
         // desvia de carros à frente
-        for (Car o : r.cars) {
+        for (int i_o = 0; i_o < r.cars.size(); i_o++) { Car o = r.cars.get(i_o);
             if (o == c || !o.alive) continue;
             float dx = o.x - c.x, dy = o.y - c.y, dist = (float) Math.hypot(dx, dy);
             if (dist < 16f && (dx * (float) Math.cos(c.yaw) + dy * (float) Math.sin(c.yaw)) > 0) {
@@ -66,7 +66,7 @@ final class AI {
         c.aiThink = 0.12f;
         float fx = (float) Math.cos(c.yaw), fy = (float) Math.sin(c.yaw);
         Car front = null, back = null; float fd = 1e9f, bd = 1e9f;
-        for (Car o : r.cars) {
+        for (int i_o = 0; i_o < r.cars.size(); i_o++) { Car o = r.cars.get(i_o);
             if (o == c || !o.alive) continue;
             float dx = o.x - c.x, dy = o.y - c.y, dist = (float) Math.hypot(dx, dy);
             float dot = (dx * fx + dy * fy) / Math.max(0.1f, dist);
