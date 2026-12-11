@@ -14,7 +14,7 @@ final class Race {
         int type, owner, target = -1, bounces; float x, y, z, vx, vy, vz, ttl; boolean alive = true; int hitMask;
     }
     static final class Hazard {
-        int type, owner; float x, y, r, ttl, arm;
+        int type, owner; float x, y, r, ttl, arm; boolean ownerLeft;
     }
 
     interface Listener {
@@ -170,7 +170,7 @@ final class Race {
             } else {
                 Hazard h = new Hazard(); h.owner = c.id; h.x = x - fx * 3.4f; h.y = y - fy * 3.4f;
                 if (w == Catalog.W_MINE) { h.type = H_MINE; h.r = 2.8f; h.ttl = 40f; h.arm = 0.4f; }
-                else if (w == Catalog.W_OIL) { h.type = H_OIL; h.r = 5.5f; h.ttl = 4f; }
+                else if (w == Catalog.W_OIL) { h.type = H_OIL; h.r = 5.5f; h.ttl = 4f; h.x = x - fx * 8f; h.y = y - fy * 8f; }
                 else { h.type = H_NAPALM; h.r = 5.0f; h.ttl = 4f; }
                 hazards.add(h);
             }
@@ -401,6 +401,9 @@ final class Race {
                         explode(h.x, h.y, 7f, 55f, h.owner, true, 13f);
                         hazards.remove(i); break;
                     }
+                } else if (h.type == H_OIL && c.id == h.owner && !h.ownerLeft) {
+                    // quem solta o óleo só fica vulnerável depois de sair da poça (e voltar a entrar nela)
+                    if (d >= h.r + 1f) h.ownerLeft = true;
                 } else if (d < h.r) {
                     if (h.type == H_OIL && !c.ch.hover) {
                         if (c.slickT <= 0 && !c.remote) { c.slickSpin = (rnd.nextBoolean() ? 1 : -1) * 3.2f; c.spinT = 0.9f; }
