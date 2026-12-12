@@ -138,12 +138,12 @@ final class Catalog {
     static final int W_NITRO = 0, W_JETS = 1;
 
     static final Weapon[][] WEAPONS = {
-        { new Weapon("Vulcan Gêmeo", 0, 0, 0.12f, 3.5f), new Weapon("Repetidor de Plasma", 3500, 0, 0.24f, 9),
-          new Weapon("Railgun", 9000, 0, 1.70f, 52) },
-        { new Weapon("Mísseis Hellfire", 2500, 6, 0.9f, 40), new Weapon("Morteiro Cluster", 3000, 6, 1.1f, 34),
-          new Weapon("Onda EMP", 5000, 3, 2.0f, 0) },
-        { new Weapon("Minas de Proximidade", 1500, 6, 0.6f, 55), new Weapon("Mancha de Óleo", 2000, 5, 0.8f, 0),
-          new Weapon("Napalm", 4000, 5, 0.8f, 14), new Weapon("Flak / Pulso de Escudo", 4500, 4, 1.0f, 20) },
+        { new Weapon("Vulcan Gêmeo", 0, 20, 0.12f, 3.5f), new Weapon("Repetidor de Plasma", 3500, 20, 0.24f, 9),
+          new Weapon("Railgun", 9000, 20, 1.70f, 52) },
+        { new Weapon("Mísseis Hellfire", 2500, 2, 0.9f, 40), new Weapon("Morteiro Cluster", 3000, 2, 1.1f, 34),
+          new Weapon("Onda EMP", 5000, 2, 2.0f, 0) },
+        { new Weapon("Minas de Proximidade", 1500, 2, 0.6f, 55), new Weapon("Mancha de Óleo", 2000, 2, 0.8f, 0),
+          new Weapon("Napalm", 4000, 2, 0.8f, 14), new Weapon("Flak / Pulso de Escudo", 4500, 2, 1.0f, 20) },
         { new Weapon("Nitro Afterburner", 0, 3, 0.4f, 0), new Weapon("Jump Jets", 3500, 4, 0.8f, 0) },
     };
 
@@ -166,7 +166,7 @@ final class Catalog {
     static final int WEAPON_MAX_LVL = 4; // níveis 0..4 (exibidos como 1..5)
     static float wDmgMul(int lvl) { return 1f + 0.15f * lvl; }
     static float wCdMul(int lvl) { return 1f - 0.07f * lvl; }
-    static int wAmmoBonus(int cat, int lvl) { return cat == ORDNANCE || cat == REAR ? lvl : cat == UTILITY ? lvl / 2 : 0; }
+    static int wAmmoBonus(int cat, int lvl) { return cat == PRIMARY ? 10 * lvl : cat == ORDNANCE || cat == REAR ? lvl : cat == UTILITY ? lvl / 2 : 0; }
     /** Preço para comprar/acrescentar uma arma. */
     static int weaponBuyPrice(int cat, int w) { return Math.max(cat == UTILITY ? 2000 : 2500, WEAPONS[cat][w].price); }
     /** Preço do upgrade para o nível toLvl (1..4). */

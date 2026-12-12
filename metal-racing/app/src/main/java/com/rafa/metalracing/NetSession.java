@@ -267,7 +267,7 @@ final class NetSession implements Race.NetListener {
 
     static void applyPickup(Car c, int t) {
         if (t == 2) {
-            for (int s = 1; s <= 2; s++) if (c.lo.weapon[s] >= 0) c.ammo[s] += Math.max(1, Catalog.WEAPONS[s][c.lo.weapon[s]].ammo / 2);
+            for (int s = 0; s <= 2; s++) if (c.lo.weapon[s] >= 0) c.ammo[s] += Math.max(1, c.lapAmmo(s) / 2);
             c.util = Math.min(c.utilMax, c.util + 1f); c.heat = 0; c.overheated = false;
         }
     }

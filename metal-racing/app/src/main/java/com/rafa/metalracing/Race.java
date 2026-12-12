@@ -98,7 +98,8 @@ final class Race {
         if (w < 0 || c.cd[slot] > 0) return false;
         Catalog.Weapon wd = Catalog.WEAPONS[slot][w];
         if (slot == Catalog.PRIMARY) {
-            if (c.overheated) return false;
+            if (c.overheated || c.ammo[0] <= 0) return false;
+            c.ammo[0]--;
             float heatPer = (w == Catalog.W_VULCAN ? 0.045f : w == Catalog.W_PLASMA ? 0.10f : 0.25f) * pl.heat / (0.7f + 0.3f * c.recharge) * Catalog.wCdMul(c.lo.wlvl[slot]);
             c.heat += heatPer;
             if (c.heat >= 1f) { c.overheated = true; c.heat = 1f; }
@@ -172,7 +173,7 @@ final class Race {
             } else {
                 Hazard h = new Hazard(); h.owner = c.id; h.x = x - fx * 3.4f; h.y = y - fy * 3.4f;
                 if (w == Catalog.W_MINE) { h.type = H_MINE; h.r = 2.8f; h.ttl = 40f; h.arm = 0.4f; }
-                else if (w == Catalog.W_OIL) { h.type = H_OIL; h.r = 5.5f; h.ttl = 4f; h.x = x - fx * 8f; h.y = y - fy * 8f; }
+                else if (w == Catalog.W_OIL) { h.type = H_OIL; h.r = 2.75f; h.ttl = 4f; h.x = x - fx * 8f; h.y = y - fy * 8f; }
                 else { h.type = H_NAPALM; h.r = 5.0f; h.ttl = 4f; }
                 hazards.add(h);
             }
@@ -436,7 +437,7 @@ final class Race {
                 if (t == 0) { c.cashRace += 1000; popup(c.x, c.y, "+$1,000", 0xFF69F0AE); }
                 else if (t == 1) { c.hp = Math.min(c.maxHp, c.hp + c.maxHp * 0.5f); popup(c.x, c.y, "+50% HP", 0xFFFF5252); }
                 else {
-                    for (int s = 1; s <= 2; s++) if (c.lo.weapon[s] >= 0) c.ammo[s] += Math.max(1, Catalog.WEAPONS[s][c.lo.weapon[s]].ammo / 2);
+                    for (int s = 0; s <= 2; s++) if (c.lo.weapon[s] >= 0) c.ammo[s] += Math.max(1, c.lapAmmo(s) / 2);
                     c.util = Math.min(c.utilMax, c.util + 1f); c.heat = 0; c.overheated = false;
                     popup(c.x, c.y, "AMMO!", 0xFF40C4FF);
                 }
@@ -452,6 +453,7 @@ final class Race {
             int lapNow = Math.max(0, (int) Math.floor(c.progress / n));
             if (lapNow > c.lap && !c.finished) {
                 c.lap = lapNow;
+                if (!c.remote) for (int s = 0; s <= 2; s++) c.ammo[s] += c.lapAmmo(s);
                 if (c.lap < laps) {
                     if (lapLeader[c.lap] < 0) {
                         lapLeader[c.lap] = c.id; c.cashRace += 500; popup(c.x, c.y, "Lap Bonus! $500", 0xFF69F0AE);

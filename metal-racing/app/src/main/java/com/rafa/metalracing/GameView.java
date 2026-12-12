@@ -695,7 +695,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         else text(c, "Dano: — (efeito especial)", x, y, 13, 0xFFFFCC80, Paint.Align.LEFT);
         y += 18 * dp;
         text(c, String.format(Locale.US, "Recarga: %.2f s", wd.cooldown * Catalog.wCdMul(lvl)), x, y, 13, 0xFFB3E5FC, Paint.Align.LEFT); y += 18 * dp;
-        text(c, wd.ammo > 0 ? "Munição: " + (wd.ammo + Catalog.wAmmoBonus(cat, lvl)) + " por corrida" : "Munição: infinita (superaquece)", x, y, 13, 0xFFC5E1A5, Paint.Align.LEFT); y += 18 * dp;
+        text(c, cat == 3 ? "Carga: " + (wd.ammo + Catalog.wAmmoBonus(cat, lvl)) + " por corrida" : "Munição: " + (wd.ammo + Catalog.wAmmoBonus(cat, lvl)) + " por volta", x, y, 13, 0xFFC5E1A5, Paint.Align.LEFT); y += 18 * dp;
         if (!starter) text(c, "Nível " + (lvl + 1) + "/" + (Catalog.WEAPON_MAX_LVL + 1) + " — melhore na oficina", x, y, 12, 0xFFB0BEC5, Paint.Align.LEFT);
         float bh = 50 * dp, bw = Math.min(280 * dp, pw * 0.64f), by = H - bh - 18 * dp, bx = px + pw - bw;
         if (button(c, "VOLTAR", px, by, pw - bw - 10 * dp, bh, 0xFF455A64)) { if (starter) { pickIdx = 0; go(St.PICK_CAR); } else go(St.WORKSHOP); }
@@ -819,7 +819,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         String eff;
         if (cat == Catalog.UTILITY || wd.dmg <= 0) {
             eff = "Nível " + (lvl + 1) + ": recarga -" + Math.round((1 - Catalog.wCdMul(lvl)) * 100) + "%" + (Catalog.wAmmoBonus(cat, lvl) > 0 ? ", +" + Catalog.wAmmoBonus(cat, lvl) + (cat == Catalog.UTILITY ? " carga" : " munição") : "");
-            if (lvl < Catalog.WEAPON_MAX_LVL) eff += "  →  próximo: recarga -" + Math.round((1 - Catalog.wCdMul(lvl + 1)) * 100) + "%" + (Catalog.wAmmoBonus(cat, lvl + 1) > Catalog.wAmmoBonus(cat, lvl) ? ", +1 " + (cat == Catalog.UTILITY ? "carga" : "munição") : "");
+            if (lvl < Catalog.WEAPON_MAX_LVL) eff += "  →  próximo: recarga -" + Math.round((1 - Catalog.wCdMul(lvl + 1)) * 100) + "%" + (Catalog.wAmmoBonus(cat, lvl + 1) > Catalog.wAmmoBonus(cat, lvl) ? ", +" + (Catalog.wAmmoBonus(cat, lvl + 1) - Catalog.wAmmoBonus(cat, lvl)) + (cat == Catalog.UTILITY ? " carga" : " munição") : "");
         } else eff = "Nível " + (lvl + 1) + ": dano +" + Math.round((Catalog.wDmgMul(lvl) - 1) * 100) + "%, recarga -" + Math.round((1 - Catalog.wCdMul(lvl)) * 100) + "%"
                 + (Catalog.wAmmoBonus(cat, lvl) > 0 ? ", +" + Catalog.wAmmoBonus(cat, lvl) + " munição" : "");
         if (!max && cat != Catalog.UTILITY && wd.dmg > 0) eff += "  →  próximo: dano +" + Math.round((Catalog.wDmgMul(lvl + 1) - 1) * 100) + "%";
@@ -1096,6 +1096,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         p.setColor(ctl[C_FIRE] ? 0xCCFF5722 : 0x88FF3D00); c.drawCircle(f.centerX(), f.centerY(), f.width() / 2, p);
         p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(5 * dp); p.setColor(me.overheated ? 0xFFFF1744 : 0xAAFFC107);
         c.drawArc(rr(f.left + 4 * dp, f.top + 4 * dp, f.right - 4 * dp, f.bottom - 4 * dp), -90, 360 * me.heat, false, p); p.setStyle(Paint.Style.FILL);
+        if (me.lo.weapon[0] >= 0) text(c, "x" + me.ammo[0], f.centerX(), f.bottom - 10 * dp, 12, 0xFFFFFFFF, Paint.Align.CENTER);
         if (me.lo.weapon[0] >= 0) text(c, "FOGO", f.centerX(), f.centerY() + 6 * dp, 17, 0xFFFFFFFF, Paint.Align.CENTER);
         else text(c, "SEM ARMA", f.centerX(), f.centerY() + 5 * dp, 11, 0x99FFFFFF, Paint.Align.CENTER);
         drawWeaponBtn(c, C_ORD, 1, "PESADA");

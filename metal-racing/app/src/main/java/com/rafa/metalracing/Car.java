@@ -88,13 +88,15 @@ final class Car {
         maxSpd = baseSpeed;
     }
 
+    /** Munição concedida a cada volta (inclusive a primeira). */
+    int lapAmmo(int slot) {
+        int w = lo.weapon[slot];
+        return w < 0 ? 0 : Catalog.WEAPONS[slot][w].ammo + Catalog.wAmmoBonus(slot, lo.wlvl[slot]);
+    }
+
     void refill(Catalog.Planet pl) {
         hp = maxHp; alive = true; heat = 0; overheated = false;
-        float am = ch.tier == 1 ? 1f : ch.tier == 2 ? 1.5f : 2f;
-        for (int c = 1; c <= 2; c++) {
-            int w = lo.weapon[c];
-            ammo[c] = w < 0 ? 0 : Math.round(Catalog.WEAPONS[c][w].ammo * am) + Catalog.wAmmoBonus(c, lo.wlvl[c]);
-        }
+        for (int c = 0; c <= 2; c++) ammo[c] = lapAmmo(c);
         int u = lo.weapon[3];
         utilMax = u < 0 ? 0 : Catalog.WEAPONS[3][u].ammo + Catalog.wAmmoBonus(3, lo.wlvl[3]);
         util = utilMax;
