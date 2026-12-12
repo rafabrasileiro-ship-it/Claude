@@ -26,7 +26,12 @@ Teste de estresse (8 pistas com rampas e pontes, corrida completa em cada): `god
 Capturas de tela (precisam de GL, por exemplo `xvfb-run`): `godot --rendering-driver opengl3 --path . -- --shot <pasta>`.
 
 ## Gerar o APK (Android)
-Não foi possível gerar o APK neste ambiente (faltam o Android SDK e os export templates). No seu computador:
+O projeto já traz `export_presets.cfg` (preset "Android", arm64, assinado com chave de debug) e `icon.svg`. Com o SDK e os templates instalados:
+```
+godot --headless --path . --import
+godot --headless --path . --export-debug "Android" build/modular-racer-debug.apk
+```
+Passos de instalação do ambiente:
 1. Instale o Godot 4.3, o JDK 17 e o Android SDK (`cmdline-tools`, `platform-tools`, `build-tools;34.0.0`, `platforms;android-34`).
 2. No Godot: **Editor → Gerenciar templates de exportação** e instale os de 4.3.
 3. **Editor → Configurações do editor → Exportar → Android**: caminho do SDK e do keystore de debug.
