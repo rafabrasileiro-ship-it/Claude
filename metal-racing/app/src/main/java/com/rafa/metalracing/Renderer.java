@@ -30,7 +30,7 @@ final class Renderer {
     private Object[] oObj = new Object[0];
     private float[] oDep = new float[0];
     /** Fração do passo de física já decorrida (0..1), para interpolar a pose dos carros. */
-    float alpha = 1f;
+    float alpha = 1f; float fxAcc; boolean emit = true; // partículas continuam a 60 por segundo, mesmo com o desenho a 120
 
     // decoração cacheada
     private Race decoFor;
@@ -159,6 +159,7 @@ final class Renderer {
     // ---------------------------------------------------------------- corrida
     void drawRace(Canvas cv, Race r, Car focus, float dt, double now) {
         prepare(r);
+        fxAcc += dt; emit = fxAcc >= 1f / 60f - 0.0005f; if (emit) fxAcc = Math.max(0f, fxAcc - 1f / 60f);
         updateFx(dt);
         for (int i = 0; i < r.cars.size(); i++) r.cars.get(i).pose(alpha);
         Track t = r.track; Catalog.Planet pl = r.pl;
@@ -316,7 +317,7 @@ final class Renderer {
                     cv.drawLine(cx, cy, sx(q.x - (float) Math.cos(ang) * 22f, q.y - (float) Math.sin(ang) * 22f), sy(q.x - (float) Math.cos(ang) * 22f, q.y - (float) Math.sin(ang) * 22f, q.z), p); break;
                 case Race.P_MISSILE: p.setStyle(Paint.Style.FILL); p.setColor(0xFFFF9800); cv.drawCircle(sx(q.x - (float) Math.cos(ang) * 1.5f, q.y - (float) Math.sin(ang) * 1.5f), sy(q.x, q.y, q.z), 0.8f * S, p);
                     p.setColor(0xFFECEFF1); cv.drawCircle(cx, cy, 0.7f * S, p);
-                    if (rnd.nextInt(2) == 0) spark(q.x, q.y, q.z, 0xFFFFAB40, 0, 0, 0.35f, 0.7f); break;
+                    if (emit && rnd.nextInt(2) == 0) spark(q.x, q.y, q.z, 0xFFFFAB40, 0, 0, 0.35f, 0.7f); break;
                 case Race.P_MORTAR: p.setStyle(Paint.Style.FILL); p.setColor(0x55000000); cv.drawCircle(cx, sy(q.x, q.y, 0), 0.8f * S, p); p.setColor(0xFF8D6E63); cv.drawCircle(cx, cy, 0.8f * S, p); break;
                 default: break;
             }
@@ -403,14 +404,14 @@ final class Renderer {
         float cx = sx(x, y), cy = sy(x, y, z + 1f);
         if (c.shieldT > 0) { p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2.5f * dp); p.setColor(0xAA40C4FF); oval(cv, cx - 4 * S, cy - 2.4f * S, cx + 4 * S, cy + 2.4f * S); }
         if (c.empT > 0) { p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2f * dp); p.setColor((int) (now * 20) % 2 == 0 ? 0xFF80D8FF : 0xFFFFFFFF); cv.drawCircle(cx + (float) Math.sin(now * 30) * 6, cy - S, 1.5f * S, p); }
-        if (c.burnT > 0 && rnd.nextInt(2) == 0) spark(x, y, z + 1f, 0xFFFF7A1A, (rnd.nextFloat() - 0.5f) * 3, (rnd.nextFloat() - 0.5f) * 3, 0.5f, 0.7f);
+        if (emit && c.burnT > 0 && rnd.nextInt(2) == 0) spark(x, y, z + 1f, 0xFFFF7A1A, (rnd.nextFloat() - 0.5f) * 3, (rnd.nextFloat() - 0.5f) * 3, 0.5f, 0.7f);
         if (c.nitroT > 0 || c.boostT > 0) {
             float bx = x - (float) Math.cos(yaw) * 3f, by = y - (float) Math.sin(yaw) * 3f;
-            spark(bx, by, z + 0.6f, 0xFF40C4FF, -c.vx * 0.1f, -c.vy * 0.1f, 0.3f, 0.9f);
-            spark(bx, by, z + 0.6f, 0xFFFFFFFF, -c.vx * 0.1f, -c.vy * 0.1f, 0.2f, 0.5f);
+            if (emit) spark(bx, by, z + 0.6f, 0xFF40C4FF, -c.vx * 0.1f, -c.vy * 0.1f, 0.3f, 0.9f);
+            if (emit) spark(bx, by, z + 0.6f, 0xFFFFFFFF, -c.vx * 0.1f, -c.vy * 0.1f, 0.2f, 0.5f);
         }
-        if (c.grounded && c.speed() > 12f && c.lateralSlip > 5f) spark(x, y, 0.1f, 0xFFB0B0B0, 0, 0, 0.5f, 0.9f);
-        if (c.hp < c.maxHp * 0.3f && rnd.nextInt(3) == 0) spark(x, y, z + 1.2f, 0xFF424242, (rnd.nextFloat() - 0.5f) * 2, (rnd.nextFloat() - 0.5f) * 2, 0.8f, 1.1f);
+        if (emit && c.grounded && c.speed() > 12f && c.lateralSlip > 5f) spark(x, y, 0.1f, 0xFFB0B0B0, 0, 0, 0.5f, 0.9f);
+        if (emit && c.hp < c.maxHp * 0.3f && rnd.nextInt(3) == 0) spark(x, y, z + 1.2f, 0xFF424242, (rnd.nextFloat() - 0.5f) * 2, (rnd.nextFloat() - 0.5f) * 2, 0.8f, 1.1f);
         // nome
         if (!c.local) { tp.setTextSize(9 * dp); tp.setTextAlign(Paint.Align.CENTER); tp.setColor(c.color); cv.drawText(c.name, cx, sy(x, y, z + 4.2f), tp); }
     }

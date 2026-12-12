@@ -20,18 +20,20 @@ public class MainActivity extends Activity implements SensorEventListener {
         setContentView(view);
         sm = (SensorManager) getSystemService(SENSOR_SERVICE);
         hideBars();
-        prefer60Hz();
+        preferHighHz();
     }
 
-    /** Em telas de 90/120 Hz, pede o modo de 60 Hz na mesma resolução: o jogo roda a 60 fps estáveis. */
-    private void prefer60Hz() {
+    /** Pede o modo de maior taxa (até 120 Hz) na mesma resolução da tela. */
+    private void preferHighHz() {
         if (android.os.Build.VERSION.SDK_INT < 23) return;
         try {
             android.view.Display d = getWindowManager().getDefaultDisplay();
             android.view.Display.Mode cur = d.getMode(), best = null;
             for (android.view.Display.Mode m : d.getSupportedModes()) {
                 if (m.getPhysicalWidth() != cur.getPhysicalWidth() || m.getPhysicalHeight() != cur.getPhysicalHeight()) continue;
-                if (Math.abs(m.getRefreshRate() - 60f) < 1.5f) { best = m; break; }
+                float r = m.getRefreshRate();
+                if (r > 121f) continue;
+                if (best == null || r > best.getRefreshRate() + 0.5f) best = m;
             }
             if (best != null && best.getModeId() != cur.getModeId()) {
                 WindowManager.LayoutParams lp = getWindow().getAttributes();

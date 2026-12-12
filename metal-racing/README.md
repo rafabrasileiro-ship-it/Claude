@@ -65,10 +65,12 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
   (sem atraso de comando) e envia o estado a 20 Hz; o host cuida de bots, tiros, dano, pickups e voltas;
   carros remotos são interpolados (Hermite, buffer de 100 ms); eventos importantes usam UDP confiável (ACK + reenvio).
 
-## Desempenho (60 fps)
+## Desempenho (até 120 fps)
 
-- O ritmo vem do vsync. Em telas de 90/120 Hz o jogo pede o modo de 60 Hz; se a tela não tiver esse modo, um limitador com prazo absoluto mantém a média em 60 quadros/s.
-- A física roda em passos fixos de 1/60 s. O tremor do vsync (±2 ms) conta como um quadro exato, e a pose dos carros é interpolada entre passos.
+- O ritmo vem do vsync. O jogo pede o modo de maior taxa da tela (até 120 Hz) na mesma resolução e informa 120 fps ao sistema (Android 11+). Telas acima de 120 Hz são limitadas a 120 por um limitador de prazo absoluto.
+- Se a média de tempo por quadro ficar 30% acima do período alvo (aparelho que não sustenta 120), o jogo cai sozinho para 60 fps.
+- A física continua em passos fixos de 1/60 s (o comportamento dos carros não muda). A pose dos carros é interpolada entre passos, então cada quadro de 8,3 ms mostra movimento novo. O tremor do vsync conta como quadro exato.
+- Partículas e rastros são emitidos a 60 por segundo, independentemente da taxa de quadros.
 - Nada é alocado por quadro no desenho da corrida: polígonos sem varargs, RectF, partículas e ordenação por profundidade reaproveitados.
 - Carros, poças, projéteis e partículas fora da tela não são desenhados.
 - O buffer de desenho tem no máximo 1080 px de altura (720 px no Android 7, que desenha por software). O compositor amplia a imagem para a tela.

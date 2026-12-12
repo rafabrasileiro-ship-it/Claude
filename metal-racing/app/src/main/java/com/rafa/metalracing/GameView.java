@@ -11,7 +11,9 @@ import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.os.Build;
+import android.view.Display;
 import android.view.MotionEvent;
+import android.view.Surface;
 import android.view.SurfaceHolder;
 import android.view.SurfaceView;
 import android.widget.EditText;
@@ -89,8 +91,9 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             h.setFixedSize(Math.round(vw * k), Math.round(vh * k));
         }
         if (Build.VERSION.SDK_INT >= 30) {
-            try { h.getSurface().setFrameRate(60f, android.view.Surface.FRAME_RATE_COMPATIBILITY_FIXED_SOURCE); } catch (Exception ignored) {}
+            applyRate(h.getSurface(), 0);
         }
+        degraded = false;
     }
     @Override public void surfaceChanged(SurfaceHolder h, int f, int w, int hh) {
         ts = getWidth() > 0 ? w / (float) getWidth() : 1f;
@@ -130,23 +133,47 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     void closeNet() { if (net != null) { net.close(); net = null; } }
 
     // ================================================================ laço
-    static final float FRAME = 1f / 60f;
-    static final long FRAME_NS = 16_666_667L;
-    private long frameNo; private boolean limit = true;
+    static final float FRAME = 1f / 60f;      // passo fixo da física (a física não muda com a taxa de quadros)
+    static final int MAX_HZ = 120;
+    private long frameNo; private boolean limit;
+    private float hz = 60f, rateSum; private int rateN; private boolean degraded; private int rateApplied;
+
+    /** Informa ao sistema a taxa desejada (Android 11+). */
+    private void applyRate(Surface s, int want) {
+        if (Build.VERSION.SDK_INT < 30 || s == null || !s.isValid()) return;
+        int w = want > 0 ? want : Math.round(hz);
+        if (w == rateApplied) return;
+        try { s.setFrameRate(w, Surface.FRAME_RATE_COMPATIBILITY_FIXED_SOURCE); rateApplied = w; } catch (Exception ignored) {}
+    }
+
+    /** Taxa alvo: a da tela, no máximo 120. Se o aparelho não sustenta, cai para 60. */
+    private void pickRate() {
+        Display d = getDisplay();
+        float r = d == null ? 60f : d.getRefreshRate();
+        hz = r < 30f ? 60f : Math.min(r, MAX_HZ);
+        if (degraded && hz > 65f) hz = 60f;
+        limit = r > hz + 5f;
+        applyRate(holder != null ? holder.getSurface() : null, 0);
+    }
 
     /**
-     * Laço a 60 quadros por segundo. O ritmo vem do vsync: unlockCanvasAndPost bloqueia até haver
-     * buffer livre. Se a tela for mais rápida que 60 Hz e não aceitar 60 Hz, um limitador
-     * espera até completar 1/60 s. A física roda em passos fixos de 1/60 s e o desenho interpola.
+     * Laço a 120 quadros por segundo (ou à taxa da tela, até 120 Hz). O ritmo vem do vsync:
+     * unlockCanvasAndPost bloqueia até haver buffer livre. Se a tela for mais rápida que o alvo,
+     * um limitador de prazo absoluto segura a média. A física roda em passos fixos de 1/60 s e o
+     * desenho interpola entre eles, então cada quadro de 8,3 ms mostra um movimento novo.
+     * Se a média de tempo por quadro ficar 30% acima do período alvo, o jogo cai para 60 fps.
      */
     @Override public void run() {
         try { android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_DISPLAY); } catch (Exception ignored) {}
         long last = System.nanoTime(), deadline = last;
+        pickRate();
         while (running) {
             long t = System.nanoTime();
             if (holder == null || !holder.getSurface().isValid()) { try { Thread.sleep(20); } catch (Exception ignored) {} last = System.nanoTime(); continue; }
             float dt = (t - last) / 1e9f; last = t;
-            if (Math.abs(dt - FRAME) < 0.002f) dt = FRAME; // tremor do vsync: conta como um quadro exato
+            float per = 1f / hz;
+            if (Math.abs(dt - per) < Math.min(0.002f, per * 0.25f)) dt = per; // tremor do vsync: conta como um quadro exato
+            if (dt < 0.05f) { rateSum += dt; rateN++; }
             dt = Math.max(0f, Math.min(0.1f, dt));
             now = t / 1e9;
             update(dt);
@@ -156,13 +183,16 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
                 if (c != null) draw(c, dt);
             } catch (Exception ignored) {
             } finally { if (c != null) try { holder.getSurface().unlockCanvasAndPost(c); } catch (Exception ignored) {} }
-            // Tela de 60 Hz: o vsync já dita o ritmo. Tela mais rápida (90/120 Hz sem modo de 60 Hz):
-            // prazo absoluto, para a média ficar em 60 quadros/s.
-            if (++frameNo % 60 == 1) { android.view.Display d = getDisplay(); limit = d == null || d.getRefreshRate() > 65f; }
+            if (++frameNo % 120 == 0) {
+                if (hz > 65f && !degraded && rateN > 60 && rateSum / rateN > 1.3f / hz) degraded = true;
+                rateSum = 0; rateN = 0;
+                pickRate();
+            }
             if (!limit) { deadline = System.nanoTime(); continue; }
-            deadline += FRAME_NS;
+            long periodNs = (long) (1e9f / hz);
+            deadline += periodNs;
             long t2 = System.nanoTime();
-            if (t2 - deadline > FRAME_NS) deadline = t2; // atrasou mais de um quadro: recomeça a contagem
+            if (t2 - deadline > periodNs) deadline = t2; // atrasou mais de um quadro: recomeça a contagem
             long wait = deadline - 1_000_000L - t2;
             if (wait > 500_000L) try { Thread.sleep(wait / 1_000_000L, (int) (wait % 1_000_000L)); } catch (Exception ignored) {}
         }
@@ -194,7 +224,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         for (int i_c = 0; i_c < race.cars.size(); i_c++) { Car c = race.cars.get(i_c);
             if (!c.alive || c.remote) continue;
             float sp = c.speed();
-            if (c.grounded && sp > 8 && Math.random() < 0.5) {
+            if (c.grounded && sp > 8 && Math.random() < 30f * dt) {
                 float bx = c.x - (float) Math.cos(c.yaw) * 2.3f, by = c.y - (float) Math.sin(c.yaw) * 2.3f;
                 rd.spark(bx, by, 0.3f, 0xFF9E9E9E, -c.vx * 0.05f, -c.vy * 0.05f, 0.35f, 0.5f);
             }
