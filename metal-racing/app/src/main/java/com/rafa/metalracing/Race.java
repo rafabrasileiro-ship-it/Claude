@@ -453,7 +453,7 @@ final class Race {
             int lapNow = Math.max(0, (int) Math.floor(c.progress / n));
             if (lapNow > c.lap && !c.finished) {
                 c.lap = lapNow;
-                if (!c.remote) for (int s = 0; s <= 2; s++) c.ammo[s] += c.lapAmmo(s);
+                if (!c.remote) for (int s = 0; s <= 2; s++) c.ammo[s] = c.lapAmmo(s); // nova volta: recarrega a cota, sem acumular a sobra
                 if (c.lap < laps) {
                     if (lapLeader[c.lap] < 0) {
                         lapLeader[c.lap] = c.id; c.cashRace += 500; popup(c.x, c.y, "Lap Bonus! $500", 0xFF69F0AE);
