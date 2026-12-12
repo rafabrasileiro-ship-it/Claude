@@ -1,0 +1,1018 @@
+{
+ "W1m0": {
+  "track_pieces": 56,
+  "decor": 312,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "medpack": 2,
+   "ammo": 1,
+   "money": 1
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W1m1": {
+  "track_pieces": 52,
+  "decor": 234,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "money": 2,
+   "medpack": 2,
+   "ammo": 1,
+   "mineSpike": 2
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W1m2": {
+  "track_pieces": 32,
+  "decor": 442,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "money": 1
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W1m3": {
+  "track_pieces": 27,
+  "decor": 136,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "mineSpike": 2,
+   "money": 2,
+   "ammo": 2,
+   "medpack": 1,
+   "shield": 1
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W1m4": {
+  "track_pieces": 50,
+  "decor": 170,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "speedArrow": 5,
+   "lusha": 1,
+   "money": 4,
+   "medpack": 3,
+   "ammo": 2,
+   "mineSpike": 3,
+   "shield": 1
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W1m5": {
+  "track_pieces": 49,
+  "decor": 216,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "ammo": 2,
+   "money": 3,
+   "medpack": 2,
+   "lusha": 1,
+   "shield": 1
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W1m6": {
+  "track_pieces": 48,
+  "decor": 232,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "mineSpike": 4,
+   "money": 3,
+   "medpack": 2,
+   "ammo": 2,
+   "lusha": 1,
+   "shield": 1
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W1m7": {
+  "track_pieces": 53,
+  "decor": 205,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "medpack": 3,
+   "money": 2,
+   "ammo": 2,
+   "lusha": 1,
+   "speedArrow": 1,
+   "shield": 1
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W1m8": {
+  "track_pieces": 32,
+  "decor": 209,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "money": 4,
+   "mineSpike": 6,
+   "ammo": 3,
+   "medpack": 3,
+   "shield": 1
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W1m9": {
+  "track_pieces": 35,
+  "decor": 240,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "money": 2,
+   "medpack": 2,
+   "ammo": 1,
+   "mineSpike": 2
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W1m10": {
+  "track_pieces": 32,
+  "decor": 446,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "money": 1
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W1m11": {
+  "track_pieces": 25,
+  "decor": 138,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "mineSpike": 2,
+   "money": 2,
+   "ammo": 2,
+   "medpack": 1,
+   "shield": 1
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W2m0": {
+  "track_pieces": 54,
+  "decor": 140,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "money": 1,
+   "medpack": 2
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W2m1": {
+  "track_pieces": 48,
+  "decor": 100,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "money": 4,
+   "medpack": 3,
+   "ammo": 1,
+   "mineSpike": 2,
+   "shield": 1
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W2m2": {
+  "track_pieces": 28,
+  "decor": 122,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "lusha": 1,
+   "medpack": 3,
+   "money": 2,
+   "ammo": 1,
+   "mineSpike": 2
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W2m3": {
+  "track_pieces": 40,
+  "decor": 95,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "money": 3,
+   "ammo": 2,
+   "medpack": 2,
+   "mineSpike": 3,
+   "shield": 1
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W2m4": {
+  "track_pieces": 43,
+  "decor": 135,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "lusha": 2,
+   "speedArrow": 1,
+   "ammo": 3,
+   "money": 3,
+   "medpack": 3,
+   "mineSpike": 6
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W2m5": {
+  "track_pieces": 58,
+  "decor": 119,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "speedArrow": 1,
+   "medpack": 3,
+   "money": 2,
+   "ammo": 3,
+   "mineSpike": 2,
+   "shield": 1
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W2m6": {
+  "track_pieces": 46,
+  "decor": 115,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "speedArrow": 2,
+   "lusha": 3,
+   "money": 4,
+   "medpack": 3,
+   "ammo": 2,
+   "shield": 2
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W2m7": {
+  "track_pieces": 62,
+  "decor": 135,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "ammo": 2,
+   "money": 5,
+   "medpack": 2,
+   "mineSpike": 3,
+   "shield": 2
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W2m8": {
+  "track_pieces": 69,
+  "decor": 133,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "speedArrow": 1,
+   "lusha": 1,
+   "money": 6,
+   "ammo": 3,
+   "medpack": 4,
+   "mineSpike": 2,
+   "shield": 2
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W2m9": {
+  "track_pieces": 48,
+  "decor": 100,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "money": 4,
+   "medpack": 3,
+   "ammo": 1,
+   "mineSpike": 2,
+   "shield": 1
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W3m1": {
+  "track_pieces": 64,
+  "decor": 86,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "money": 3,
+   "ammo": 2,
+   "medpack": 2,
+   "lusha": 1,
+   "shield": 1
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W3m2": {
+  "track_pieces": 58,
+  "decor": 92,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "speedArrow": 1,
+   "lusha": 3,
+   "money": 3,
+   "medpack": 3,
+   "mineSpike": 2,
+   "ammo": 2,
+   "shield": 2
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W3m3": {
+  "track_pieces": 58,
+  "decor": 86,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "money": 5,
+   "ammo": 3,
+   "medpack": 3,
+   "mineSpike": 3,
+   "speedArrow": 1,
+   "shield": 2
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W3m4": {
+  "track_pieces": 60,
+  "decor": 151,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "money": 5,
+   "mineSpike": 2,
+   "medpack": 3,
+   "ammo": 3,
+   "shield": 1
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W3m5": {
+  "track_pieces": 43,
+  "decor": 141,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "medpack": 3,
+   "ammo": 3,
+   "money": 3,
+   "mineSpike": 2,
+   "shield": 2
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W3m6": {
+  "track_pieces": 85,
+  "decor": 138,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "medpack": 3,
+   "money": 3,
+   "ammo": 2,
+   "lusha": 1,
+   "shield": 2
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W3m7": {
+  "track_pieces": 90,
+  "decor": 146,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "medpack": 4,
+   "money": 3,
+   "ammo": 4,
+   "mineSpike": 3
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W3m8": {
+  "track_pieces": 64,
+  "decor": 141,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "speedArrow": 4,
+   "money": 4,
+   "mineSpike": 3,
+   "medpack": 5,
+   "ammo": 2,
+   "shield": 2
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W3m9": {
+  "track_pieces": 64,
+  "decor": 86,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "money": 3,
+   "ammo": 2,
+   "medpack": 2,
+   "lusha": 1,
+   "shield": 1
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W3m10": {
+  "track_pieces": 58,
+  "decor": 91,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "lusha": 3,
+   "money": 3,
+   "medpack": 3,
+   "mineSpike": 2,
+   "ammo": 2,
+   "shield": 2
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W3m11": {
+  "track_pieces": 56,
+  "decor": 84,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "money": 5,
+   "ammo": 3,
+   "medpack": 3,
+   "mineSpike": 3,
+   "speedArrow": 1,
+   "shield": 2
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W3m12": {
+  "track_pieces": 67,
+  "decor": 150,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "money": 5,
+   "mineSpike": 2,
+   "medpack": 3,
+   "ammo": 3,
+   "shield": 1
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W4m1": {
+  "track_pieces": 24,
+  "decor": 145,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "speedArrow": 1,
+   "money": 3,
+   "medpack": 2,
+   "mineSpike": 4,
+   "ammo": 2,
+   "shield": 2
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W4m2": {
+  "track_pieces": 62,
+  "decor": 241,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "speedArrow": 1,
+   "ammo": 2,
+   "medpack": 3,
+   "money": 3,
+   "mineSpike": 2,
+   "shield": 2,
+   "hellLusha": 1
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W4m3": {
+  "track_pieces": 59,
+  "decor": 274,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "speedArrow": 1,
+   "mineSpike": 3,
+   "medpack": 2,
+   "ammo": 2,
+   "money": 3,
+   "shield": 2,
+   "hellLusha": 1
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W4m4": {
+  "track_pieces": 39,
+  "decor": 152,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "speedArrow": 1,
+   "money": 5,
+   "ammo": 2,
+   "mineSpike": 2,
+   "medpack": 4,
+   "shield": 2
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W4m5": {
+  "track_pieces": 54,
+  "decor": 239,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "speedArrow": 1,
+   "mineSpike": 4,
+   "money": 5,
+   "medpack": 4,
+   "ammo": 4,
+   "shield": 2
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W4m6": {
+  "track_pieces": 54,
+  "decor": 172,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "speedArrow": 1,
+   "medpack": 3,
+   "money": 3,
+   "ammo": 2,
+   "mineSpike": 3,
+   "shield": 2,
+   "hellLusha": 1
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W4m7": {
+  "track_pieces": 75,
+  "decor": 223,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "medpack": 4,
+   "money": 5,
+   "ammo": 3,
+   "mineSpike": 7,
+   "shield": 2
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W4m8": {
+  "track_pieces": 78,
+  "decor": 207,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "money": 4,
+   "medpack": 3,
+   "ammo": 3,
+   "mineSpike": 5,
+   "shield": 2
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W4m9": {
+  "track_pieces": 24,
+  "decor": 146,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "speedArrow": 1,
+   "money": 3,
+   "medpack": 2,
+   "mineSpike": 4,
+   "ammo": 2,
+   "shield": 2
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W4m10": {
+  "track_pieces": 62,
+  "decor": 238,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "speedArrow": 1,
+   "ammo": 2,
+   "medpack": 3,
+   "money": 3,
+   "mineSpike": 2,
+   "shield": 2,
+   "hellLusha": 1
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W4m11": {
+  "track_pieces": 59,
+  "decor": 274,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "lusha": 1,
+   "mineSpike": 3,
+   "medpack": 2,
+   "ammo": 2,
+   "money": 3,
+   "shield": 2
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W4m12": {
+  "track_pieces": 38,
+  "decor": 150,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "speedArrow": 1,
+   "money": 5,
+   "ammo": 2,
+   "mineSpike": 2,
+   "medpack": 4,
+   "shield": 2
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W5m0": {
+  "track_pieces": 17,
+  "decor": 0,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "medpack": 1,
+   "ammo": 1,
+   "money": 1,
+   "speedArrow": 1,
+   "lusha": 1,
+   "maslo": 5,
+   "shield": 4
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W5m1": {
+  "track_pieces": 60,
+  "decor": 130,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "speedArrow": 1,
+   "mineSpike": 6,
+   "snowLusha": 3,
+   "money": 6,
+   "shield": 2,
+   "medpack": 4,
+   "ammo": 3
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W5m2": {
+  "track_pieces": 76,
+  "decor": 156,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "shield": 2,
+   "money": 5,
+   "medpack": 3,
+   "ammo": 3,
+   "mineSpike": 2
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W5m3": {
+  "track_pieces": 96,
+  "decor": 146,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "mineSpike": 6,
+   "money": 3,
+   "medpack": 3,
+   "speedArrow": 1,
+   "shield": 2,
+   "ammo": 3
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W5m4": {
+  "track_pieces": 71,
+  "decor": 214,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "medpack": 2,
+   "money": 4,
+   "ammo": 2,
+   "shield": 2,
+   "mineSpike": 5,
+   "snowLusha": 2
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W5m5": {
+  "track_pieces": 94,
+  "decor": 240,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "medpack": 4,
+   "shield": 3,
+   "mineSpike": 8,
+   "ammo": 3,
+   "money": 5,
+   "snowLusha": 3,
+   "speedArrow": 1
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W5m6": {
+  "track_pieces": 51,
+  "decor": 191,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "shield": 2,
+   "ammo": 2,
+   "medpack": 3,
+   "money": 3,
+   "mineSpike": 4,
+   "snowLusha": 3
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W5m7": {
+  "track_pieces": 67,
+  "decor": 151,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "speedArrow": 2,
+   "snowLusha": 4,
+   "money": 4,
+   "medpack": 4,
+   "ammo": 2,
+   "shield": 2
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W5m8": {
+  "track_pieces": 73,
+  "decor": 189,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "mineSpike": 7,
+   "money": 4,
+   "ammo": 4,
+   "medpack": 2,
+   "shield": 2,
+   "speedArrow": 1,
+   "snowLusha": 2
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W5m9": {
+  "track_pieces": 60,
+  "decor": 130,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "speedArrow": 1,
+   "mineSpike": 6,
+   "snowLusha": 3,
+   "money": 6,
+   "shield": 2,
+   "medpack": 4,
+   "ammo": 3
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W5m10": {
+  "track_pieces": 77,
+  "decor": 155,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "shield": 2,
+   "money": 5,
+   "medpack": 3,
+   "ammo": 3,
+   "mineSpike": 2
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W5m11": {
+  "track_pieces": 96,
+  "decor": 146,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "mineSpike": 6,
+   "money": 3,
+   "medpack": 3,
+   "shield": 2,
+   "ammo": 3
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W6m1": {
+  "track_pieces": 40,
+  "decor": 120,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "lusha": 2,
+   "money": 4,
+   "medpack": 4,
+   "ammo": 3
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W6m2": {
+  "track_pieces": 17,
+  "decor": 66,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "speedArrow": 2,
+   "lusha": 2,
+   "money": 4,
+   "medpack": 3,
+   "mineSpike": 2,
+   "ammo": 3
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W6m3": {
+  "track_pieces": 25,
+  "decor": 45,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "medpack": 3,
+   "ammo": 2,
+   "money": 3
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W6m4": {
+  "track_pieces": 44,
+  "decor": 104,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "medpack": 2,
+   "money": 3,
+   "mineSpike": 9,
+   "ammo": 2,
+   "lusha": 2
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W6m5": {
+  "track_pieces": 39,
+  "decor": 15,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "money": 3,
+   "medpack": 4,
+   "ammo": 2,
+   "mineSpike": 4
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W6m6": {
+  "track_pieces": 69,
+  "decor": 90,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "money": 3,
+   "medpack": 3,
+   "mineSpike": 6,
+   "ammo": 2,
+   "lusha": 2,
+   "speedArrow": 2
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W6m7": {
+  "track_pieces": 68,
+  "decor": 130,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "lusha": 2,
+   "speedArrow": 3,
+   "ammo": 3,
+   "medpack": 3,
+   "money": 3
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ },
+ "W6m8": {
+  "track_pieces": 89,
+  "decor": 362,
+  "waypoints": 0,
+  "approx_len": 0,
+  "bonus": {
+   "medpack": 5,
+   "mineSpike": 3,
+   "money": 9,
+   "ammo": 6,
+   "speedArrow": 4,
+   "lusha": 3
+  },
+  "weapons": 0,
+  "cars_spawn": 0
+ }
+}
