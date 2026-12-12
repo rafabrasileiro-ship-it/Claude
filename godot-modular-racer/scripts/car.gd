@@ -1,6 +1,6 @@
 class_name Car
 extends CharacterBody3D
-## Carro arcade: aceleracao automatica, aderencia lateral configuravel, arma e mina.
+## Carro arcade com fisica vertical (rampas, saltos, quedas), arma, minas e upgrades.
 
 signal wrecked(car: Car)
 
@@ -10,13 +10,23 @@ const PRESETS := {
 	"pesado": {"label": "Pesado", "hp": 160.0, "max_speed": 34.0, "accel": 17.0, "turn": 1.8, "grip": 6.0, "size": Vector3(2.4, 0.9, 4.4)},
 	"hover": {"label": "Hover derrapante", "hp": 85.0, "max_speed": 44.0, "accel": 24.0, "turn": 2.4, "grip": 2.2, "size": Vector3(2.2, 0.5, 4.2)},
 }
+## Upgrades: niveis 1 a 3, multiplicadores por nivel (indice = nivel - 1).
+const UPGRADES := {
+	"engine": {"label": "Motor", "costs": [8000, 14000], "accel": [1.0, 1.15, 1.35], "max_speed": [1.0, 1.05, 1.10]},
+	"exhaust": {"label": "Escapamento", "costs": [4000, 7000], "accel": [1.0, 1.08, 1.16], "max_speed": [1.0, 1.02, 1.04]},
+	"wheels": {"label": "Rodas", "costs": [6000, 9000], "turn": [1.0, 1.08, 1.16], "grip": [1.0, 1.15, 1.3]},
+	"armor": {"label": "Armadura", "costs": [7000, 12000], "hp": [1.0, 1.35, 1.75]},
+}
+const GRAVITY := 32.0
 
 var preset := "equilibrado"
 var stats: Dictionary
+var levels: Dictionary = {}
 var body_color := Color.RED
 var display_name := "Carro"
 var is_player := false
 var skill := 1.0
+var track: TrackBuilder
 
 var hp := 100.0
 var max_hp := 100.0
@@ -38,14 +48,32 @@ var respawn_xf := Transform3D.IDENTITY
 var lane_offset := 0.0
 var stuck_t := 0.0
 var wrecks := 0
+var fell := 0
+var jumps := 0
+var y := 0.0
+var vy := 0.0
+var grounded := true
+var air_t := 0.0
 var _gun_cd := 0.0
 var _mine_cd := 0.0
 var _body: Node3D
 var _shape: CollisionShape3D
 
-func setup(p: String, color: Color, nm: String) -> void:
+## Estatisticas finais de um carro: base do perfil x multiplicadores dos upgrades.
+static func build_stats(p: String, lv: Dictionary) -> Dictionary:
+	var st: Dictionary = PRESETS[p].duplicate()
+	for cat in UPGRADES:
+		var level: int = clampi(int(lv.get(cat, 1)), 1, 3)
+		for key in UPGRADES[cat]:
+			if key == "label" or key == "costs":
+				continue
+			st[key] = float(st[key]) * float(UPGRADES[cat][key][level - 1])
+	return st
+
+func setup(p: String, color: Color, nm: String, lv: Dictionary = {}) -> void:
 	preset = p
-	stats = PRESETS[p]
+	levels = lv
+	stats = build_stats(p, lv)
 	body_color = color
 	display_name = nm
 	max_hp = stats["hp"]
@@ -95,13 +123,25 @@ func _ready() -> void:
 			w.rotation.z = PI * 0.5
 			w.position = Vector3(sx * sz.x * 0.52, 0.45, sz.z * sz2 * 1.4)
 			_body.add_child(w)
-	position.y = 0.0
+	y = position.y
 
 func forward() -> Vector3:
 	return Vector3(-sin(yaw), 0, -cos(yaw))
 
 func is_alive() -> bool:
 	return disabled_t <= 0.0
+
+## Atualiza o waypoint atual e corrige a contagem de voltas se o carro cruzar a linha.
+func set_wp(new_idx: int) -> void:
+	if track == null:
+		wp_idx = new_idx
+		return
+	var n := track.waypoints.size()
+	if wp_idx > int(n * 0.75) and new_idx < int(n * 0.25):
+		crossings += 1
+	elif wp_idx < int(n * 0.25) and new_idx > int(n * 0.75):
+		crossings -= 1
+	wp_idx = new_idx
 
 func take_damage(amount: float) -> void:
 	if not is_alive() or finished:
@@ -119,12 +159,29 @@ func take_damage(amount: float) -> void:
 func respawn() -> void:
 	global_transform = respawn_xf
 	yaw = rotation.y
+	y = respawn_xf.origin.y
+	vy = 0.0
 	velocity = Vector3.ZERO
 	hp = max_hp * 0.6
 	disabled_t = 0.0
 	stuck_t = 0.0
 	_body.visible = true
 	collision_layer = 1
+
+## Caiu no vao: perde vida e volta para antes da rampa, parado.
+func _fall_respawn() -> void:
+	fell += 1
+	var idx := track.respawn_index(wp_idx)
+	set_wp(idx)
+	var pos := track.waypoints[idx]
+	var t := track.tangents[idx]
+	yaw = atan2(-t.x, -t.z)
+	global_transform = Transform3D(Basis(Vector3.UP, yaw), pos)
+	y = pos.y
+	vy = 0.0
+	velocity = Vector3.ZERO
+	grounded = true
+	hp = maxf(hp - 15.0, 1.0)
 
 func _physics_process(delta: float) -> void:
 	_gun_cd = maxf(_gun_cd - delta, 0.0)
@@ -137,45 +194,76 @@ func _physics_process(delta: float) -> void:
 	var fwd := forward()
 	var spd := velocity.dot(fwd)
 	var thr := throttle
-	var top: float = stats["max_speed"] * skill
+	var top: float = float(stats["max_speed"]) * skill
 	if finished:
 		thr = 0.0
 		steer = 0.0
+	var steer_k := 1.0
+	if not grounded:
+		thr = 0.0
+		steer_k = 0.2
 	if thr > 0.0:
 		spd += float(stats["accel"]) * thr * delta
 	elif thr < 0.0:
 		spd += float(stats["accel"]) * 1.6 * thr * delta
-	spd -= spd * 0.25 * delta
-	spd = clampf(spd, -10.0, top)
-	var turn: float = steer * float(stats["turn"]) * clampf(absf(spd) / 8.0, 0.0, 1.0) * signf(spd)
+	if grounded:
+		spd -= spd * 0.25 * delta
+	if grounded:
+		spd = clampf(spd, -10.0, top)
+	var turn: float = steer * steer_k * float(stats["turn"]) * clampf(absf(spd) / 8.0, 0.0, 1.0) * signf(spd)
 	yaw -= turn * delta
 	rotation.y = yaw
 	fwd = forward()
 	var lateral := velocity - fwd * velocity.dot(fwd)
-	lateral *= exp(-float(stats["grip"]) * delta)
+	if grounded:
+		lateral *= exp(-float(stats["grip"]) * delta)
 	velocity = fwd * spd + lateral
 	velocity.y = 0.0
 	var before := spd
 	move_and_slide()
-	position.y = 0.0
 	var after := velocity.dot(fwd)
-	if before - after > 5.0:
+	if grounded and before - after > 5.0:
 		take_damage((before - after) * 0.6)
+	_vertical(delta)
 	if want_fire and ammo > 0 and _gun_cd <= 0.0 and not finished:
 		_fire()
 	if want_mine and mines > 0 and _mine_cd <= 0.0 and not finished:
 		_drop_mine()
-	# progresso de travamento
-	if absf(spd) < 1.5 and not finished:
+	if absf(velocity.length()) < 1.5 and not finished and grounded:
 		stuck_t += delta
 	else:
 		stuck_t = 0.0
+
+## Gravidade, seguir o chao (inclusive rampas) e voar quando o chao some.
+func _vertical(delta: float) -> void:
+	var gy := 0.0
+	if track != null:
+		gy = track.ground_at(global_position, wp_idx)
+	var y_prev := y
+	vy -= GRAVITY * delta
+	y += vy * delta
+	if not is_nan(gy) and y <= gy:
+		var impact := -vy
+		if not grounded and impact > 16.0:
+			take_damage((impact - 16.0) * 2.0)
+		vy = (gy - y_prev) / delta
+		y = gy
+		grounded = true
+		if air_t > 0.25:
+			jumps += 1
+		air_t = 0.0
+	else:
+		grounded = false
+		air_t += delta
+	position.y = y
+	if y < -4.0 and track != null:
+		_fall_respawn()
 
 func _fire() -> void:
 	var p := Projectile.new()
 	get_parent().add_child(p)
 	var f := forward()
-	p.setup(self, global_position + f * 2.4 + Vector3.UP * 0.9, f * (velocity.dot(f) + 70.0), 6.0)
+	p.setup(self, global_position + f * 2.4, f * (velocity.dot(f) + 70.0), 6.0)
 	ammo -= 1
 	_gun_cd = 0.14
 
@@ -186,17 +274,23 @@ func _drop_mine() -> void:
 	mines -= 1
 	_mine_cd = 0.6
 
-## IA simples: segue waypoints, desvia de erros de angulo e atira em quem esta a frente.
-func ai_drive(track: TrackBuilder, others: Array) -> void:
-	var n := track.waypoints.size()
+## IA simples: segue waypoints, alivia em curvas, atira em quem esta a frente.
+## Antes de uma rampa mantem o acelerador no fundo para conseguir cruzar o vao.
+func ai_drive(trk: TrackBuilder, others: Array) -> void:
+	var n := trk.waypoints.size()
 	var look := 4 + int(absf(velocity.length()) / 9.0)
 	var ti := (wp_idx + look) % n
-	var target := track.waypoints[ti] + track.normal_at(ti) * lane_offset
+	var target := trk.waypoints[ti] + trk.normal_at(ti) * lane_offset
 	var dir := target - global_position
 	var desired := atan2(-dir.x, -dir.z)
 	var diff := wrapf(desired - yaw, -PI, PI)
 	steer = clampf(-diff * 2.2, -1.0, 1.0)
 	throttle = clampf(1.0 - absf(diff) * 0.8, 0.45, 1.0)
+	var k := trk.piece_of[wp_idx]
+	var m := trk.starts.size()
+	if trk.piece_kinds[k] == "ramp" or trk.piece_kinds[(k + 1) % m] == "ramp":
+		throttle = 1.0
+		steer = clampf(-diff * 2.2, -0.5, 0.5)
 	want_fire = false
 	want_mine = false
 	var f := forward()

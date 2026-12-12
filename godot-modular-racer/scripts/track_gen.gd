@@ -54,25 +54,75 @@ static func make_pieces(cyc: Array[Vector2i]) -> Array:
 		out.append({"cell": c, "din": din, "dout": dout, "kind": "straight" if din == dout else "curve"})
 	return out
 
-static func centerline(pieces: Array, straight_steps := 5, arc_steps := 10) -> PackedVector3Array:
+## Sorteia pecas especiais entre as retas: "ramp" (rampa com vao) e "bridge" (ponte em arco).
+## Rampa exige retas comuns antes e depois (espaco de corrida e de pouso).
+static func assign_specials(pieces: Array, rng: RandomNumberGenerator, max_ramps := 2, max_bridges := 3) -> void:
+	var m := pieces.size()
+	var order := range(m)
+	for i in range(m - 1, 0, -1):
+		var j := rng.randi_range(0, i)
+		var tmp = order[i]
+		order[i] = order[j]
+		order[j] = tmp
+	var ramps := 0
+	for i in order:
+		if ramps >= max_ramps:
+			break
+		if pieces[i]["kind"] != "straight":
+			continue
+		if pieces[(i - 1 + m) % m]["kind"] == "straight" and pieces[(i + 1) % m]["kind"] == "straight" and rng.randf() < 0.7:
+			pieces[i]["kind"] = "ramp"
+			ramps += 1
+	var bridges := 0
+	for i in order:
+		if bridges >= max_bridges:
+			break
+		if pieces[i]["kind"] != "straight":
+			continue
+		if pieces[(i - 1 + m) % m]["kind"] == "ramp" or pieces[(i + 1) % m]["kind"] == "ramp":
+			continue
+		if rng.randf() < 0.4:
+			pieces[i]["kind"] = "bridge"
+			bridges += 1
+
+## Gera waypoints (com altura Y), o tipo de cada segmento e o indice inicial de cada peca.
+## Tipos de segmento: 0 pista, 1 rampa, 2 ponte, 3 vao (sem chao).
+## Retas: 8 waypoints a cada 5 m. Curvas: 6 waypoints sobre um arco de 90 graus.
+static func layout(pieces: Array) -> Dictionary:
 	var pts := PackedVector3Array()
+	var kinds := PackedByteArray()
+	var starts: Array = []
 	var h := CS * 0.5
+	var ramp_y := [0.0, 0.0, 0.0, 0.8, 1.6, 1.6, 0.0, 0.0]
+	var ramp_k := [0, 0, 1, 1, 3, 3, 0, 0]
 	for pc in pieces:
+		starts.append(pts.size())
 		var din := Vector2(pc["din"])
 		var dout := Vector2(pc["dout"])
 		var center := Vector2(pc["cell"]) * CS
-		if pc["kind"] == "straight":
-			var e := center - din * h
-			for s in straight_steps:
-				var q := e + din * (CS * float(s) / straight_steps)
-				pts.append(Vector3(q.x, 0, q.y))
-		else:
+		var kind: String = pc["kind"]
+		if kind == "curve":
 			var k := center - din * h + dout * h
-			for s in arc_steps:
-				var t := float(s) / arc_steps * PI * 0.5
+			for s in 6:
+				var t := float(s) / 6.0 * PI * 0.5
 				var q := k + (-dout * cos(t) + din * sin(t)) * h
 				pts.append(Vector3(q.x, 0, q.y))
-	return pts
+				kinds.append(0)
+		else:
+			var e := center - din * h
+			for s in 8:
+				var q := e + din * (5.0 * s)
+				var y := 0.0
+				var sk := 0
+				if kind == "ramp":
+					y = ramp_y[s]
+					sk = ramp_k[s]
+				elif kind == "bridge":
+					y = 2.0 * sin(PI * 5.0 * s / CS)
+					sk = 2
+				pts.append(Vector3(q.x, y, q.y))
+				kinds.append(sk)
+	return {"pts": pts, "kinds": kinds, "starts": starts}
 
 static func validate(cyc: Array[Vector2i]) -> bool:
 	var seen := {}

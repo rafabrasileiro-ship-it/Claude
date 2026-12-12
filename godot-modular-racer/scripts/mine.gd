@@ -6,7 +6,12 @@ var age := 0.0
 
 func setup(c: Car, pos: Vector3) -> void:
 	owner_car = c
-	global_position = Vector3(pos.x, 0.12, pos.z)
+	var gy := 0.0
+	if c.track != null:
+		gy = c.track.ground_at(pos, c.wp_idx)
+		if is_nan(gy):
+			gy = c.y
+	global_position = Vector3(pos.x, gy + 0.12, pos.z)
 	var mi := MeshInstance3D.new()
 	var cyl := CylinderMesh.new()
 	cyl.top_radius = 0.7

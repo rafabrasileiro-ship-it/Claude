@@ -1,11 +1,14 @@
 extends Node3D
-## Corrida modular: menu, contagem, corrida de 3 voltas contra 3 rivais, resultados.
+## Corrida modular: menu, oficina, contagem, corrida de 3 voltas, resultados.
 
 const LAPS := 3
 const AI_COUNT := 3
 const GRID_W := 8
 const GRID_H := 6
-const PRIZES := [30000, 18000, 10000, 5000]
+const PRIZES := [6000, 4000, 2500, 1500]
+const PICKUP_MONEY := 500
+const FINISH_GRACE := 3.0
+const CAR_PRICES := {"buggy": 0, "equilibrado": 0, "pesado": 12000, "hover": 15000}
 const COLORS := [Color(0.9, 0.2, 0.15), Color(0.2, 0.5, 0.95), Color(0.95, 0.75, 0.15), Color(0.6, 0.3, 0.85)]
 
 var rng := RandomNumberGenerator.new()
@@ -22,20 +25,27 @@ var race_time := 0.0
 var seed_value := 1
 var selected := "equilibrado"
 var player_ai := false
+var finish_grace := FINISH_GRACE
 var selftest := false
-var money := 0
 var cam_target := Vector3.ZERO
 var menu_center := Vector3.ZERO
 var menu_size := 120.0
 
+# economia persistente
+var save_path := "user://save.json"
+var money := 0
+var owned: Array = ["buggy", "equilibrado"]
+var levels: Dictionary = {}
+
 var ui: CanvasLayer
+var screens := {}
 var lbl_info: Label
 var lbl_center: Label
 var bar_hp: ProgressBar
-var menu_box: VBoxContainer
-var results_box: VBoxContainer
 var lbl_results: Label
 var lbl_money: Label
+var lbl_msg: Label
+var ws_box: VBoxContainer
 var btn_cars := {}
 var touch: TouchControls
 
@@ -43,10 +53,19 @@ func _ready() -> void:
 	_setup_input()
 	_setup_world()
 	_setup_ui()
+	var args := OS.get_cmdline_user_args()
+	selftest = "--selftest" in args
+	if selftest:
+		save_path = "user://selftest_save.json"
+		if FileAccess.file_exists(save_path):
+			DirAccess.remove_absolute(save_path)
 	_load_save()
-	selftest = "--selftest" in OS.get_cmdline_user_args()
-	if "--shot" in OS.get_cmdline_user_args():
+	if "--shot" in args:
 		call_deferred("_run_shots")
+		return
+	if "--stress" in args:
+		selftest = true
+		call_deferred("_run_stress")
 		return
 	if selftest:
 		call_deferred("_run_selftest")
@@ -97,13 +116,18 @@ func _setup_world() -> void:
 	race_root = Node3D.new()
 	add_child(race_root)
 
+func _gen_pieces(sd: int) -> Array:
+	rng.seed = sd
+	var cyc := TrackGen.make_cycle(rng, GRID_W, GRID_H, 10 + rng.randi() % 8)
+	var pieces := TrackGen.make_pieces(cyc)
+	TrackGen.assign_specials(pieces, rng)
+	return pieces
+
 func _new_track() -> void:
 	if track:
 		track.queue_free()
 	_clear_race()
-	rng.seed = seed_value
-	var cyc := TrackGen.make_cycle(rng, GRID_W, GRID_H, 10 + rng.randi() % 8)
-	var pieces := TrackGen.make_pieces(cyc)
+	var pieces := _gen_pieces(seed_value)
 	track = TrackBuilder.new()
 	add_child(track)
 	track.build(pieces, rng)
@@ -125,6 +149,44 @@ func _clear_race() -> void:
 	player = null
 
 # ---------------------------------------------------------------- UI
+func _make_screen(name: String) -> VBoxContainer:
+	var root := Control.new()
+	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var cc := CenterContainer.new()
+	cc.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(cc)
+	var vb := VBoxContainer.new()
+	vb.custom_minimum_size = Vector2(420, 0)
+	vb.add_theme_constant_override("separation", 8)
+	cc.add_child(vb)
+	ui.add_child(root)
+	root.visible = false
+	screens[name] = root
+	return vb
+
+func _show_screen(name: String) -> void:
+	for k in screens:
+		screens[k].visible = (k == name)
+
+func _button(parent: Control, text: String, h: float, cb: Callable) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.custom_minimum_size = Vector2(0, h)
+	b.pressed.connect(cb)
+	parent.add_child(b)
+	return b
+
+func _label(parent: Control, text: String, size: int, center := true) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_size_override("font_size", size)
+	if center:
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	parent.add_child(l)
+	return l
+
 func _setup_ui() -> void:
 	ui = CanvasLayer.new()
 	add_child(ui)
@@ -146,76 +208,163 @@ func _setup_ui() -> void:
 	lbl_center.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lbl_center.add_theme_font_size_override("font_size", 64)
 	ui.add_child(lbl_center)
-	menu_box = VBoxContainer.new()
-	menu_box.set_anchors_preset(Control.PRESET_CENTER)
-	menu_box.position = Vector2(-170, -170)
-	menu_box.custom_minimum_size = Vector2(340, 0)
-	menu_box.add_theme_constant_override("separation", 10)
-	ui.add_child(menu_box)
-	var title := Label.new()
-	title.text = "MODULAR RACER"
-	title.add_theme_font_size_override("font_size", 36)
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	menu_box.add_child(title)
-	lbl_money = Label.new()
-	lbl_money.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	menu_box.add_child(lbl_money)
+	# menu
+	var mb := _make_screen("menu")
+	_label(mb, "MODULAR RACER", 36)
+	lbl_money = _label(mb, "", 20)
 	for k in Car.PRESETS:
-		var b := Button.new()
-		b.text = Car.PRESETS[k]["label"]
-		b.toggle_mode = true
-		b.custom_minimum_size = Vector2(0, 46)
-		b.pressed.connect(_on_pick_car.bind(k))
-		menu_box.add_child(b)
-		btn_cars[k] = b
-	var bnew := Button.new()
-	bnew.text = "Sortear outra pista"
-	bnew.custom_minimum_size = Vector2(0, 46)
-	bnew.pressed.connect(_on_new_track)
-	menu_box.add_child(bnew)
-	var bgo := Button.new()
-	bgo.text = "CORRER"
-	bgo.custom_minimum_size = Vector2(0, 56)
-	bgo.pressed.connect(_start_race)
-	menu_box.add_child(bgo)
-	results_box = VBoxContainer.new()
-	results_box.set_anchors_preset(Control.PRESET_CENTER)
-	results_box.position = Vector2(-220, -160)
-	results_box.custom_minimum_size = Vector2(440, 0)
-	ui.add_child(results_box)
-	lbl_results = Label.new()
-	lbl_results.add_theme_font_size_override("font_size", 24)
-	results_box.add_child(lbl_results)
-	var bmenu := Button.new()
-	bmenu.text = "Voltar ao menu"
-	bmenu.custom_minimum_size = Vector2(0, 56)
-	bmenu.pressed.connect(_show_menu)
-	results_box.add_child(bmenu)
-	results_box.visible = false
-	menu_box.visible = false
+		btn_cars[k] = _button(mb, "", 42, _on_pick_car.bind(k))
+	lbl_msg = _label(mb, "", 16)
+	_button(mb, "OFICINA", 42, _show_workshop)
+	_button(mb, "Sortear outra pista", 42, _on_new_track)
+	_button(mb, "CORRER", 54, _start_race)
+	# oficina
+	ws_box = _make_screen("workshop")
+	# resultados
+	var rb := _make_screen("results")
+	lbl_results = _label(rb, "", 24, false)
+	_button(rb, "Voltar ao menu", 54, _show_menu)
+
+func _car_button_text(k: String) -> String:
+	var t: String = Car.PRESETS[k]["label"]
+	if not owned.has(k):
+		t += "   [comprar $%d]" % CAR_PRICES[k]
+	return t
 
 func _show_menu() -> void:
 	state = "menu"
 	_clear_race()
-	menu_box.visible = true
-	results_box.visible = false
+	_show_screen("menu")
 	lbl_info.text = ""
 	lbl_center.text = ""
 	bar_hp.visible = false
 	touch.visible = false
+	_refresh_menu()
+
+func _refresh_menu() -> void:
 	lbl_money.text = "Dinheiro: $%d   Pista #%d" % [money, seed_value]
 	for k in btn_cars:
+		btn_cars[k].text = _car_button_text(k)
+		btn_cars[k].toggle_mode = true
 		btn_cars[k].button_pressed = (k == selected)
 
 func _on_pick_car(k: String) -> void:
+	if not owned.has(k):
+		if buy_car(k):
+			lbl_msg.text = "Comprou: %s" % Car.PRESETS[k]["label"]
+		else:
+			lbl_msg.text = "Dinheiro insuficiente ($%d)" % CAR_PRICES[k]
+			_refresh_menu()
+			return
+	else:
+		lbl_msg.text = ""
 	selected = k
-	for kk in btn_cars:
-		btn_cars[kk].button_pressed = (kk == selected)
+	_refresh_menu()
 
 func _on_new_track() -> void:
 	seed_value = randi() % 100000
 	_new_track()
 	_show_menu()
+
+# ---------------------------------------------------------------- oficina
+func levels_of(p: String) -> Dictionary:
+	var l: Dictionary = levels.get(p, {})
+	var out := {}
+	for cat in Car.UPGRADES:
+		out[cat] = int(l.get(cat, 1))
+	return out
+
+func upgrade_cost(p: String, cat: String) -> int:
+	var cur: int = levels_of(p)[cat]
+	if cur >= 3:
+		return -1
+	return Car.UPGRADES[cat]["costs"][cur - 1]
+
+func buy_upgrade(p: String, cat: String) -> bool:
+	var cost := upgrade_cost(p, cat)
+	if cost < 0 or money < cost or not owned.has(p):
+		return false
+	var lv := levels_of(p)
+	lv[cat] = int(lv[cat]) + 1
+	levels[p] = lv
+	money -= cost
+	_save()
+	return true
+
+func buy_car(p: String) -> bool:
+	if owned.has(p):
+		return true
+	var price: int = CAR_PRICES[p]
+	if money < price:
+		return false
+	money -= price
+	owned.append(p)
+	_save()
+	return true
+
+func _show_workshop() -> void:
+	_show_screen("workshop")
+	_refresh_workshop()
+
+func _refresh_workshop() -> void:
+	for c in ws_box.get_children():
+		ws_box.remove_child(c)
+		c.queue_free()
+	_label(ws_box, "OFICINA", 34)
+	_label(ws_box, "Dinheiro: $%d" % money, 20)
+	var nav := HBoxContainer.new()
+	ws_box.add_child(nav)
+	var prev := Button.new()
+	prev.text = "◀"
+	prev.custom_minimum_size = Vector2(60, 42)
+	prev.pressed.connect(_ws_step.bind(-1))
+	nav.add_child(prev)
+	var nm := Label.new()
+	nm.text = Car.PRESETS[selected]["label"]
+	nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	nm.add_theme_font_size_override("font_size", 24)
+	nav.add_child(nm)
+	var nxt := Button.new()
+	nxt.text = "▶"
+	nxt.custom_minimum_size = Vector2(60, 42)
+	nxt.pressed.connect(_ws_step.bind(1))
+	nav.add_child(nxt)
+	if not owned.has(selected):
+		_label(ws_box, "Carro bloqueado. Compre no menu ($%d)." % CAR_PRICES[selected], 18)
+	else:
+		var lv := levels_of(selected)
+		for cat in Car.UPGRADES:
+			var row := HBoxContainer.new()
+			ws_box.add_child(row)
+			var l := Label.new()
+			l.text = "%s   nível %d/3" % [Car.UPGRADES[cat]["label"], lv[cat]]
+			l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			l.add_theme_font_size_override("font_size", 20)
+			row.add_child(l)
+			var cost := upgrade_cost(selected, cat)
+			var b := Button.new()
+			b.custom_minimum_size = Vector2(170, 42)
+			if cost < 0:
+				b.text = "MÁXIMO"
+				b.disabled = true
+			else:
+				b.text = "Melhorar $%d" % cost
+				b.disabled = money < cost
+				b.pressed.connect(_ws_buy.bind(cat))
+			row.add_child(b)
+		var st := Car.build_stats(selected, lv)
+		_label(ws_box, "PV %d   Vel. %d   Acel. %.1f   Curva %.2f   Aderência %.1f" % [st["hp"], st["max_speed"], st["accel"], st["turn"], st["grip"]], 16)
+	_button(ws_box, "Voltar", 48, _show_menu)
+
+func _ws_step(d: int) -> void:
+	var keys := Car.PRESETS.keys()
+	selected = keys[(keys.find(selected) + d + keys.size()) % keys.size()]
+	_refresh_workshop()
+
+func _ws_buy(cat: String) -> void:
+	buy_upgrade(selected, cat)
+	_refresh_workshop()
 
 # ---------------------------------------------------------------- corrida
 func _tangent_yaw(i: int) -> float:
@@ -223,9 +372,10 @@ func _tangent_yaw(i: int) -> float:
 	return atan2(-t.x, -t.z)
 
 func _start_race() -> void:
+	if not owned.has(selected):
+		selected = "equilibrado"
 	_clear_race()
-	menu_box.visible = false
-	results_box.visible = false
+	_show_screen("")
 	bar_hp.visible = true
 	touch.visible = not selftest
 	var n := track.waypoints.size()
@@ -235,9 +385,11 @@ func _start_race() -> void:
 	for k in AI_COUNT + 1:
 		var c := Car.new()
 		var is_p := (k == 0)
-		c.setup(selected if is_p else presets[rng.randi() % presets.size()], COLORS[k], "Você" if is_p else "Rival %d" % k)
+		var lv := levels_of(selected) if is_p else {"engine": 1 + rng.randi() % 2, "wheels": 1 + rng.randi() % 2, "exhaust": 1, "armor": 1 + rng.randi() % 2}
+		c.setup(selected if is_p else presets[rng.randi() % presets.size()], COLORS[k], "Você" if is_p else "Rival %d" % k, lv)
 		c.is_player = is_p
-		c.skill = 1.0 if is_p else rng.randf_range(0.88, 0.98)
+		c.track = track
+		c.skill = 1.0 if is_p else rng.randf_range(0.9, 1.0)
 		c.lane_offset = rng.randf_range(-3.5, 3.5)
 		var slot: int = slots[k]
 		var row := slot / 2
@@ -263,6 +415,8 @@ func _place_pickups() -> void:
 	var types := ["ammo", "medpack", "money"]
 	var cols := {"ammo": Color(0.3, 0.8, 1.0), "medpack": Color(0.3, 1.0, 0.4), "money": Color(1.0, 0.85, 0.2)}
 	for i in range(14, n - 6, 20):
+		if track.seg_kind[i] != TrackBuilder.K_ROAD:
+			continue
 		var t: String = types[rng.randi() % 3]
 		var pos := track.waypoints[i] + track.normal_at(i) * rng.randf_range(-4.5, 4.5)
 		var mi := MeshInstance3D.new()
@@ -297,7 +451,7 @@ func _physics_process(delta: float) -> void:
 			_camera_follow(delta)
 		"racing":
 			race_time += delta
-			if t_state == 0.0 and race_time > 0.8:
+			if race_time > 0.8:
 				lbl_center.text = ""
 			_update_race(delta)
 			_camera_follow(delta)
@@ -308,8 +462,7 @@ func _camera_follow(delta: float) -> void:
 	if player:
 		cam_target = cam_target.lerp(player.global_position, 6.0 * delta)
 		cam.size = lerpf(cam.size, 62.0, 3.0 * delta)
-	var back := cam.basis * Vector3(0, 0, 150.0)
-	cam.global_position = cam_target + back
+	cam.global_position = cam_target + cam.basis * Vector3(0, 0, 150.0)
 
 func _update_race(delta: float) -> void:
 	var n := track.waypoints.size()
@@ -323,7 +476,9 @@ func _update_race(delta: float) -> void:
 			c.ai_drive(track, cars)
 		if c.is_alive():
 			_update_progress(c, n)
-			c.respawn_xf = Transform3D(Basis(Vector3.UP, _tangent_yaw((c.wp_idx - 1 + n) % n)), track.waypoints[(c.wp_idx - 1 + n) % n])
+			if c.grounded:
+				var ri := track.respawn_index(c.wp_idx)
+				c.respawn_xf = Transform3D(Basis(Vector3.UP, _tangent_yaw(ri)), track.waypoints[ri])
 		if not c.finished and c.crossings >= LAPS + 1:
 			c.finished = true
 			c.finish_time = race_time
@@ -333,7 +488,7 @@ func _update_race(delta: float) -> void:
 	_update_hud()
 	if player.finished and state == "racing":
 		t_state += delta
-		if t_state > 3.0 or finish_order.size() == cars.size():
+		if t_state > finish_grace or finish_order.size() == cars.size():
 			_show_results()
 
 func _update_progress(c: Car, n: int) -> void:
@@ -341,15 +496,14 @@ func _update_progress(c: Car, n: int) -> void:
 	var bd := 1e18
 	for d in range(-4, 16):
 		var j := (c.wp_idx + d + n) % n
-		var dd := c.global_position.distance_squared_to(track.waypoints[j])
+		var w := track.waypoints[j]
+		var dx := c.global_position.x - w.x
+		var dz := c.global_position.z - w.z
+		var dd := dx * dx + dz * dz
 		if dd < bd:
 			bd = dd
 			best = j
-	if c.wp_idx > int(n * 0.75) and best < int(n * 0.25):
-		c.crossings += 1
-	elif c.wp_idx < int(n * 0.25) and best > int(n * 0.75):
-		c.crossings -= 1
-	c.wp_idx = best
+	c.set_wp(best)
 
 func _score(c: Car) -> float:
 	if c.finished:
@@ -379,7 +533,7 @@ func _update_pickups(delta: float) -> void:
 					"medpack":
 						c.hp = minf(c.hp + 30.0, c.max_hp)
 					"money":
-						c.money += 2000
+						c.money += PICKUP_MONEY
 				node.visible = false
 				p["t"] = 0.0
 				break
@@ -403,81 +557,336 @@ func _show_results() -> void:
 	for i in rank.size():
 		var c: Car = rank[i]
 		s += "%d. %s   %s\n" % [i + 1, c.display_name, ("%.1fs" % c.finish_time) if c.finished else "não terminou"]
-	s += "\nPrêmio: $%d + $%d coletados" % [prize, player.money]
+	s += "\nPrêmio: $%d + $%d coletados\nDinheiro total: $%d" % [prize, player.money, money]
 	lbl_results.text = s
-	results_box.visible = true
+	_show_screen("results")
 	touch.visible = false
 	lbl_center.text = ""
 
 # ---------------------------------------------------------------- save
 func _load_save() -> void:
-	if FileAccess.file_exists("user://save.json"):
-		var f := FileAccess.open("user://save.json", FileAccess.READ)
+	if FileAccess.file_exists(save_path):
+		var f := FileAccess.open(save_path, FileAccess.READ)
 		var d = JSON.parse_string(f.get_as_text())
 		if d is Dictionary:
 			money = int(d.get("money", 0))
+			owned = d.get("owned", ["buggy", "equilibrado"])
+			levels = d.get("levels", {})
 
 func _save() -> void:
-	var f := FileAccess.open("user://save.json", FileAccess.WRITE)
+	var f := FileAccess.open(save_path, FileAccess.WRITE)
 	if f:
-		f.store_string(JSON.stringify({"money": money}))
+		f.store_string(JSON.stringify({"money": money, "owned": owned, "levels": levels}))
+
+# ---------------------------------------------------------------- capturas
+func _save_shot(name: String) -> void:
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(name)
+
+func _wait(frames: int) -> void:
+	for i in frames:
+		await get_tree().physics_frame
+
+func _find_seed(want_ramp: bool, want_bridge: bool) -> int:
+	for s in range(1, 600):
+		var kinds := []
+		for pc in _gen_pieces(s):
+			kinds.append(pc["kind"])
+		if (not want_ramp or kinds.has("ramp")) and (not want_bridge or kinds.has("bridge")):
+			return s
+	return -1
+
+## Gera capturas de tela. Uso: -- --shot <pasta>
+func _run_shots() -> void:
+	var args := OS.get_cmdline_user_args()
+	var dir: String = args[args.find("--shot") + 1]
+	money = 20000
+	seed_value = _find_seed(true, true)
+	_new_track()
+	_show_menu()
+	await _wait(20)
+	await _save_shot(dir + "/menu.png")
+	_show_workshop()
+	await _wait(5)
+	await _save_shot(dir + "/oficina.png")
+	_show_menu()
+	# vistas aproximadas da rampa e da ponte
+	state = "free"
+	_show_screen("")
+	for kind in ["ramp", "bridge"]:
+		var k: int = track.piece_kinds.find(kind)
+		var wp: Vector3 = track.waypoints[track.starts[k] + 4]
+		cam.size = 55.0
+		cam.global_position = wp + cam.basis * Vector3(0, 0, 150.0)
+		await _wait(3)
+		await _save_shot(dir + "/%s.png" % kind)
+	player_ai = true
+	_start_race()
+	await _wait(60 * 25)
+	await _save_shot(dir + "/corrida.png")
+	get_tree().quit(0)
 
 # ---------------------------------------------------------------- autoteste
+var _fails := 0
+
+func _check(ok: bool, msg: String) -> void:
+	print(("  ok   " if ok else "  FALHA ") + msg)
+	if not ok:
+		_fails += 1
+
 func _run_selftest() -> void:
-	var fails := 0
+	print("== 1. Geração de pistas")
+	var ramps_total := 0
+	var bridges_total := 0
+	var bad := 0
 	for s in 150:
-		rng.seed = s
-		var cyc := TrackGen.make_cycle(rng, GRID_W, GRID_H, 14)
+		var pieces := _gen_pieces(s)
+		var cyc: Array[Vector2i] = []
+		for pc in pieces:
+			cyc.append(pc["cell"])
 		if not TrackGen.validate(cyc):
-			fails += 1
-			print("CICLO INVALIDO seed ", s)
-	print("GEN: 150 pistas verificadas, falhas=", fails)
-	seed_value = 7
+			bad += 1
+		var m := pieces.size()
+		for i in m:
+			var kd: String = pieces[i]["kind"]
+			if kd == "ramp":
+				ramps_total += 1
+				if pieces[(i - 1 + m) % m]["kind"] != "straight" or pieces[(i + 1) % m]["kind"] != "straight":
+					bad += 1
+			elif kd == "bridge":
+				bridges_total += 1
+		var lay := TrackGen.layout(pieces)
+		var pts: PackedVector3Array = lay["pts"]
+		for i in pts.size():
+			if pts[i].distance_to(pts[(i + 1) % pts.size()]) > 11.0:
+				bad += 1
+	_check(bad == 0, "150 pistas válidas (rampas só entre retas, waypoints contínuos); rampas=%d pontes=%d" % [ramps_total, bridges_total])
+	_check(ramps_total > 50 and bridges_total > 100, "peças especiais aparecem com frequência")
+
+	print("== 2. Altura do chão, vão e ponte")
+	seed_value = _find_seed(true, true)
 	_new_track()
 	var n := track.waypoints.size()
-	var gap := track.waypoints[n - 1].distance_to(track.waypoints[0])
-	print("PISTA seed 7: waypoints=", n, " comprimento=", int(track.length), "m  fechamento=", snappedf(gap, 0.1), "m")
-	if gap > TrackBuilder.SPACING * 1.5:
-		fails += 1
-		print("PISTA NAO FECHA")
+	var gap_ok := true
+	var ground_ok := true
+	var max_y := 0.0
+	for i in n:
+		var w := track.waypoints[i]
+		var mid := (w + track.waypoints[(i + 1) % n]) * 0.5
+		var g := track.ground_at(mid + Vector3(0, 5, 0), i)
+		if track.seg_kind[i] == TrackBuilder.K_GAP:
+			gap_ok = gap_ok and is_nan(g)
+		else:
+			ground_ok = ground_ok and not is_nan(g)
+			max_y = maxf(max_y, g)
+	_check(gap_ok, "o vão não tem chão (NaN)")
+	_check(ground_ok, "o resto da pista tem chão contínuo; altura máxima %.2f m" % max_y)
+	var far := track.ground_at(track.waypoints[0] + track.normal_at(0) * 40.0, 0)
+	_check(is_nan(far), "fora da pista não há chão")
+
+	print("== 3. Salto na rampa")
+	var fast := await _test_jump(1.0)
+	_check(fast["fell"] == 0 and fast["jumps"] >= 1 and fast["passed"], "carro em velocidade plena cruza o vão (saltos=%d, quedas=%d, vel. no lip=%.1f m/s)" % [fast["jumps"], fast["fell"], fast["speed"]])
+	var slow := await _test_jump(0.45)
+	_check(slow["fell"] >= 1, "carro lento cai no vão e reaparece antes da rampa (quedas=%d, vel. no lip=%.1f m/s)" % [slow["fell"], slow["speed"]])
+
+	print("== 4. Ponte em arco")
+	var br := await _test_bridge()
+	_check(br["max_y"] > 1.5 and br["fell"] == 0 and br["passed"], "carro sobe e desce a ponte sem cair (altura máx=%.2f m)" % br["max_y"])
+
+	print("== 5. Oficina e economia")
+	_test_upgrades()
+	var spd_base := await _test_accel("equilibrado", {})
+	var spd_max := await _test_accel("equilibrado", {"engine": 3, "exhaust": 3, "wheels": 3, "armor": 3})
+	_check(spd_max > spd_base * 1.1, "carro melhorado acelera mais (%.1f -> %.1f m/s em 1,6 s)" % [spd_base, spd_max])
+
+	print("== 6. Controles de toque")
+	_test_touch()
+
+	print("== 7. Corrida completa com rampas e pontes")
 	player_ai = true
+	finish_grace = 200.0
 	selected = "equilibrado"
+	money = 0
 	_start_race()
 	var frames := 0
 	while state != "results" and frames < 60 * 600:
 		await get_tree().physics_frame
 		frames += 1
-	print("CORRIDA: tempo simulado=", snappedf(race_time, 0.1), "s estado=", state)
+	print("  tempo simulado=", snappedf(race_time, 0.1), "s estado=", state)
+	var all_done := true
 	for c in cars:
-		print("  ", c.display_name, " (", c.preset, ") terminou=", c.finished, " tempo=", snappedf(c.finish_time, 0.1), " voltas_cruzadas=", c.crossings, " destruido=", c.wrecks, "x pv=", int(c.hp))
-	if not player.finished or finish_order.size() < 3:
-		fails += 1
-		print("CORRIDA NAO TERMINOU COMO ESPERADO")
-	print("SELFTEST ", "PASS" if fails == 0 else "FAIL")
-	get_tree().quit(0 if fails == 0 else 1)
+		print("  ", c.display_name, " (", c.preset, ") terminou=", c.finished, " tempo=", snappedf(c.finish_time, 0.1), " destruído=", c.wrecks, "x quedas=", c.fell, " saltos=", c.jumps)
+		all_done = all_done and c.finished
+	_check(all_done, "os 4 carros completam as 3 voltas com rampas e pontes")
+	_check(money > 0, "prêmio foi creditado (dinheiro=$%d)" % money)
 
-func _save_shot(name: String) -> void:
-	await RenderingServer.frame_post_draw
-	get_viewport().get_texture().get_image().save_png(name)
+	print("RESULTADO FINAL: ", "PASS" if _fails == 0 else "FAIL (%d)" % _fails)
+	get_tree().quit(0 if _fails == 0 else 1)
 
-## Gera capturas de tela (menu e corrida) para conferir o visual. Uso: -- --shot <pasta>
-func _run_shots() -> void:
-	var args := OS.get_cmdline_user_args()
-	var dir: String = args[args.find("--shot") + 1]
-	touch.visible = true
-	seed_value = 7
-	_new_track()
-	_show_menu()
-	for i in 20:
+func _spawn_test_car(idx: int, skill: float, preset := "equilibrado", lv := {}) -> Car:
+	_clear_race()
+	var c := Car.new()
+	c.setup(preset, Color.WHITE, "T", lv)
+	c.track = track
+	c.skill = skill
+	race_root.add_child(c)
+	c.global_position = track.waypoints[idx]
+	c.yaw = _tangent_yaw(idx)
+	c.rotation.y = c.yaw
+	c.y = track.waypoints[idx].y
+	c.wp_idx = idx
+	return c
+
+func _test_jump(skill: float) -> Dictionary:
+	var m := track.starts.size()
+	var n := track.waypoints.size()
+	var k: int = track.piece_kinds.find("ramp")
+	var idx: int = track.starts[(k - 1 + m) % m]
+	var c := _spawn_test_car(idx, skill)
+	var lip: int = track.starts[k] + 4
+	var speed_at_lip := 0.0
+	var passed := false
+	var frames := 0
+	while frames < 60 * 20:
 		await get_tree().physics_frame
-	await _save_shot(dir + "/menu.png")
+		frames += 1
+		_update_progress(c, n)
+		c.ai_drive(track, [])
+		if c.wp_idx == lip and speed_at_lip == 0.0:
+			speed_at_lip = c.velocity.length()
+		if c.fell > 0 and skill < 0.9:
+			break
+		if track.piece_of[c.wp_idx] == (k + 1) % m and c.grounded and c.fell == 0:
+			passed = true
+			break
+	var r := {"fell": c.fell, "jumps": c.jumps, "passed": passed, "speed": speed_at_lip}
+	_clear_race()
+	return r
+
+func _test_bridge() -> Dictionary:
+	var m := track.starts.size()
+	var n := track.waypoints.size()
+	var k: int = track.piece_kinds.find("bridge")
+	var idx: int = track.starts[(k - 1 + m) % m]
+	var c := _spawn_test_car(idx, 1.0)
+	var max_y := 0.0
+	var passed := false
+	var frames := 0
+	while frames < 60 * 15:
+		await get_tree().physics_frame
+		frames += 1
+		_update_progress(c, n)
+		c.ai_drive(track, [])
+		max_y = maxf(max_y, c.y)
+		if track.piece_of[c.wp_idx] == (k + 1) % m:
+			passed = true
+			break
+	var r := {"fell": c.fell, "max_y": max_y, "passed": passed}
+	_clear_race()
+	return r
+
+func _test_accel(preset: String, lv: Dictionary) -> float:
+	var m := track.starts.size()
+	var k := -1
+	for i in m:
+		if track.piece_kinds[i] == "straight" and track.piece_kinds[(i + 1) % m] != "curve":
+			k = i
+			break
+	var idx: int = track.starts[k]
+	var c := _spawn_test_car(idx, 1.0, preset, lv)
+	c.throttle = 1.0
+	for i in 96:
+		await get_tree().physics_frame
+		c.throttle = 1.0
+		c.steer = 0.0
+	var v := c.velocity.length()
+	_clear_race()
+	return v
+
+func _test_upgrades() -> void:
+	var base := Car.build_stats("equilibrado", {})
+	var mx := Car.build_stats("equilibrado", {"engine": 3, "exhaust": 3, "wheels": 3, "armor": 3})
+	_check(mx["accel"] > base["accel"] * 1.4 and mx["hp"] > base["hp"] * 1.7 and mx["turn"] > base["turn"] and mx["grip"] > base["grip"], "multiplicadores de nível 3 aumentam aceleração, vida, curva e aderência")
+	money = 0
+	levels = {}
+	owned = ["buggy", "equilibrado"]
+	_check(not buy_upgrade("equilibrado", "engine"), "sem dinheiro não compra upgrade")
+	money = 30000
+	_check(buy_upgrade("equilibrado", "engine") and money == 22000 and levels_of("equilibrado")["engine"] == 2, "compra motor nível 2 por $8000")
+	_check(buy_upgrade("equilibrado", "engine") and money == 8000 and levels_of("equilibrado")["engine"] == 3, "compra motor nível 3 por $14000")
+	_check(not buy_upgrade("equilibrado", "engine") and money == 8000, "nível máximo não permite nova compra")
+	_check(not buy_car("hover") and money == 8000, "carro de $15000 não é comprado com $8000")
+	money = 20000
+	_check(buy_car("hover") and money == 5000 and owned.has("hover"), "compra o hover por $15000")
+	_check(not buy_upgrade("pesado", "armor"), "não melhora carro que não possui")
+	_save()
+	var snapshot := {"money": money, "owned": owned.duplicate(), "levels": levels.duplicate(true)}
+	money = 0
+	owned = []
+	levels = {}
+	_load_save()
+	_check(money == snapshot["money"] and owned == snapshot["owned"] and levels_of("equilibrado")["engine"] == 3, "salvar e recarregar preserva dinheiro, carros e níveis")
+
+func _test_touch() -> void:
+	touch._layout()
+	var fire_r: Rect2 = touch.rects["fire"]
+	var right_r: Rect2 = touch.rects["steer_right"]
+	var left_r: Rect2 = touch.rects["steer_left"]
+	var ev := InputEventScreenTouch.new()
+	ev.index = 0
+	ev.pressed = true
+	ev.position = fire_r.get_center()
+	touch._input(ev)
+	var ev2 := InputEventScreenTouch.new()
+	ev2.index = 1
+	ev2.pressed = true
+	ev2.position = right_r.get_center()
+	touch._input(ev2)
+	_check(Input.is_action_pressed("fire") and Input.is_action_pressed("steer_right"), "dois dedos ao mesmo tempo: fogo + direita")
+	var drag := InputEventScreenDrag.new()
+	drag.index = 1
+	drag.position = left_r.get_center()
+	touch._input(drag)
+	_check(Input.is_action_pressed("steer_left") and not Input.is_action_pressed("steer_right") and Input.is_action_pressed("fire"), "arrastar o dedo da direita para a esquerda troca a direção e mantém o fogo")
+	ev.pressed = false
+	touch._input(ev)
+	ev2.pressed = false
+	touch._input(ev2)
+	_check(not Input.is_action_pressed("fire") and not Input.is_action_pressed("steer_left"), "soltar os dedos solta os botões")
+
+## Corridas completas em varias pistas com rampas e pontes. Uso: -- --stress
+func _run_stress() -> void:
 	player_ai = true
-	_start_race()
-	for i in 60 * 14:
-		await get_tree().physics_frame
-	touch.visible = true
-	await _save_shot(dir + "/corrida.png")
-	for i in 60 * 40:
-		await get_tree().physics_frame
-	await _save_shot(dir + "/corrida2.png")
-	get_tree().quit(0)
+	finish_grace = 300.0
+	var seeds := []
+	for sd in range(1, 600):
+		var kinds := []
+		for pc in _gen_pieces(sd):
+			kinds.append(pc["kind"])
+		if kinds.has("ramp") and kinds.has("bridge") and seeds.size() < 8:
+			seeds.append(sd)
+	for sd in seeds:
+		seed_value = sd
+		_new_track()
+		selected = Car.PRESETS.keys()[sd % 4]
+		owned = Car.PRESETS.keys()
+		_start_race()
+		var frames := 0
+		while state != "results" and frames < 60 * 400:
+			await get_tree().physics_frame
+			frames += 1
+		var ok := true
+		var line := ""
+		var falls := 0
+		var wr := 0
+		for c in cars:
+			ok = ok and c.finished
+			falls += c.fell
+			wr += c.wrecks
+			line += " %s=%.0fs" % [c.preset, c.finish_time]
+		var ramps: int = track.piece_kinds.count("ramp")
+		var bridges: int = track.piece_kinds.count("bridge")
+		_check(ok, "seed %d (rampas=%d pontes=%d, %d waypoints): quedas=%d destruições=%d |%s" % [sd, ramps, bridges, track.waypoints.size(), falls, wr, line])
+	print("STRESS: ", "PASS" if _fails == 0 else "FAIL (%d)" % _fails)
+	get_tree().quit(0 if _fails == 0 else 1)
