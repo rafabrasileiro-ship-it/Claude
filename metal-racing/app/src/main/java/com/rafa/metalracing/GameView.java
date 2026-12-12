@@ -31,6 +31,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     final Activity act;
     final Save save;
     final AudioEngine audio = new AudioEngine();
+    final MusicPlayer music;
     final Announcer ann;
     final Renderer rd = new Renderer();
     final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG), tp = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -75,7 +76,8 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         for (int i = 0; i < C_COUNT; i++) ctlR[i] = new RectF();
         setFocusable(true);
         ann.voiceOn = save.voice;
-        audio.musicVol = save.musicVol; audio.sfxVol = save.sfxVol;
+        audio.sfxVol = save.sfxVol;
+        music = new MusicPlayer(a); music.setVolume(save.musicVol);
     }
 
     // ================================================================ ciclo de vida
@@ -106,9 +108,9 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
 
     void stopThread() { running = false; try { if (thread != null) thread.join(500); } catch (Exception ignored) {} thread = null; }
 
-    void onResume() { audio.start(); audio.setSong(save.song); audio.pause(false); }
-    void onPause() { audio.pause(true); if (st == St.RACE && !paused && mode != 2) paused = true; save.save(); }
-    void onDestroy() { stopThread(); audio.release(); ann.shutdown(); closeNet(); if (disc != null) disc.close(); save.save(); }
+    void onResume() { audio.start(); audio.pause(false); music.setList(musicList()); music.pause(false); }
+    void onPause() { audio.pause(true); music.pause(true); if (st == St.RACE && !paused && mode != 2) paused = true; save.save(); }
+    void onDestroy() { stopThread(); audio.release(); music.release(); ann.shutdown(); closeNet(); if (disc != null) disc.close(); save.save(); }
 
     boolean onBack() {
         switch (st) {
@@ -124,6 +126,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
 
     void go(St s) {
         st = s; scroll = 0; tapX = -1;
+        music.setList(musicList());
         if (s == St.LOBBY && lobbyMode == 0 && disc == null) disc = new Net.Discovery();
         if (s != St.LOBBY && disc != null) { disc.close(); disc = null; }
     }
@@ -303,13 +306,13 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         rd.camX = me.x; rd.camY = me.y;
         tiltBase = tilt; tiltCal = true;
         st = St.RACE; scroll = 0;
-        audio.setSong(songFor(race.planet));
+        music.setList(MusicPlayer.RACE);
         rd.resize(W, H, dp); layoutControls();
         ann.say(1, "Welcome to " + race.pl.name + "!");
         for (int i = 0; i < C_COUNT; i++) { ctl[i] = false; prevCtl[i] = false; }
     }
 
-    int songFor(int planet) { return save.song; }
+    int musicList() { return st == St.RACE || st == St.PODIUM ? MusicPlayer.RACE : MusicPlayer.MENU; }
 
     void quitRace() {
         if (net != null) { closeNet(); }
@@ -538,7 +541,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         if (button(c, "MULTIPLAYER (1-4)", x, y + (bh + g), bw, bh, 0xFF1565C0)) { lobbyMode = 0; closeNet(); go(St.LOBBY); }
         if (button(c, "OFICINA", x, y + (bh + g) * 2, bw, bh, 0xFF6A1B9A)) { if (save.started) openWorkshop(false); else startNewGame(); }
         if (button(c, "CONFIGURAÇÕES", x, y + (bh + g) * 3, bw, bh, 0xFF455A64)) go(St.SETTINGS);
-        text(c, "♪ " + Catalog.SONGS[save.song], W - 20 * dp, H - 16 * dp, 12, 0xFFBDBDBD, Paint.Align.RIGHT);
+        text(c, "♪ " + music.title(), W - 20 * dp, H - 16 * dp, 12, 0xFFBDBDBD, Paint.Align.RIGHT);
     }
 
     // ---------------------------------------------------------------- CAMPANHA
@@ -923,14 +926,10 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         if (button(c, "Acelerar sozinho: " + (save.autoGas ? "SIM" : "NÃO"), x, y, half, rh, 0xFF37474F)) { save.autoGas = !save.autoGas; save.save(); }
         if (button(c, "Narrador (voz): " + (save.voice ? "LIGADO" : "DESLIGADO"), x + half + g, y, half, rh, 0xFF37474F)) { save.voice = !save.voice; ann.voiceOn = save.voice; save.save(); }
         y += rh + g;
-        if (button(c, "Música: " + (int) (save.musicVol * 100) + "%  (toque p/ +)", x, y, half, rh, 0xFF37474F)) { save.musicVol = save.musicVol >= 0.95f ? 0f : save.musicVol + 0.15f; audio.musicVol = save.musicVol; save.save(); }
+        if (button(c, "Música: " + (int) (save.musicVol * 100) + "%  (toque p/ +)", x, y, half, rh, 0xFF37474F)) { save.musicVol = save.musicVol >= 0.95f ? 0f : save.musicVol + 0.15f; music.setVolume(save.musicVol); save.save(); }
         if (button(c, "Efeitos: " + (int) (save.sfxVol * 100) + "%  (toque p/ +)", x + half + g, y, half, rh, 0xFF37474F)) { save.sfxVol = save.sfxVol >= 0.95f ? 0f : save.sfxVol + 0.2f; audio.sfxVol = save.sfxVol; save.save(); }
         y += rh + g;
-        text(c, "Trilha sonora (sintetizada):", x, y + 20 * dp, 14, 0xFFB0BEC5, Paint.Align.LEFT); y += 28 * dp;
-        for (int i = 0; i < Catalog.SONGS.length; i++) {
-            if (button(c, (i == save.song ? "▶ " : "") + Catalog.SONGS[i], x + (i % 2) * (half + g), y, half, 42 * dp, i == save.song ? 0xFFD84315 : 0xFF37474F)) { save.song = i; audio.setSong(i); save.save(); }
-            if (i % 2 == 1) y += 42 * dp + g;
-        }
+        text(c, "Trilha: rock nas corridas, Maximum Carnage e Biker Mice from Mars nos menus.", x, y + 20 * dp, 13, 0xFFB0BEC5, Paint.Align.LEFT); y += 28 * dp;
         y += g;
         if (button(c, "Servidor relay online: " + (save.relayHost.isEmpty() ? "(não definido)" : save.relayHost), x, y, w, rh, 0xFF37474F)) prompt("Endereço do relay (ex.: meuservidor.com)", save.relayHost, s -> { save.relayHost = s.trim(); save.save(); });
         y += rh + g;
@@ -1163,7 +1162,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         text(c, "PAUSADO", W / 2f, H * 0.2f, 36, 0xFFFFFFFF, Paint.Align.CENTER);
         float bw = 300 * dp, x = W / 2f - bw / 2, y = H * 0.28f, bh = 46 * dp, g = 10 * dp;
         if (button(c, "CONTINUAR", x, y, bw, bh, 0xFFD84315)) paused = false;
-        if (button(c, "♪ " + Catalog.SONGS[save.song], x, y + bh + g, bw, bh, 0xFF37474F)) { save.song = (save.song + 1) % Catalog.SONGS.length; audio.setSong(save.song); save.save(); }
+        if (button(c, "♪ " + music.title() + "  ▶▶", x, y + bh + g, bw, bh, 0xFF37474F)) music.next();
         if (button(c, "Controle: " + CTRL[save.control], x, y + (bh + g) * 2, bw, bh, 0xFF37474F)) { save.control = (save.control + 1) % 3; tiltBase = tilt; save.save(); }
         if (button(c, "Narrador: " + (save.voice ? "LIGADO" : "DESLIGADO"), x, y + (bh + g) * 3, bw, bh, 0xFF37474F)) { save.voice = !save.voice; ann.voiceOn = save.voice; save.save(); }
         if (button(c, "ABANDONAR CORRIDA", x, y + (bh + g) * 4, bw, bh, 0xFF8E0000)) { paused = false; quitRace(); }

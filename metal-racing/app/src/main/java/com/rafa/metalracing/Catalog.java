@@ -205,13 +205,4 @@ final class Catalog {
     static final int[] PTS = {400, 300, 200, 100};
     static final int[] PRIZE = {4000, 3000, 2000, 1000};
 
-    // ---------- Músicas (usadas pelo seletor) ----------
-    static final String[] SONGS = {
-        "Chug Paranoia · 164 BPM · Mi menor",
-        "Estrada Selvagem · 146 BPM · Mi maior",
-        "Estrela da Rodovia · 172 BPM · Sol menor",
-        "Osso Duro · 112 BPM · Sol blues",
-        "Detetive Noir · 132 BPM · Fá menor",
-        "Amor de Radar · 156 BPM · Fá# menor",
-    };
 }

@@ -6,17 +6,13 @@ import android.media.AudioTrack;
 
 import java.util.Random;
 
-/** Mixer único (música procedural + efeitos) sobre um AudioTrack em streaming. */
+/** Mixer de efeitos sonoros (a música fica no MusicPlayer) sobre um AudioTrack em streaming. */
 final class AudioEngine {
-    private static final int RATE = MetalSynth.RATE;
+    private static final int RATE = 44100;
     private AudioTrack track;
     private Thread thread;
     private volatile boolean running, paused;
-    private volatile short[] music;
-    private int musicPos;
-    volatile float musicVol = 0.5f, sfxVol = 0.8f;
-    volatile boolean musicOn = true;
-    int song = -1;
+    volatile float sfxVol = 0.8f;
     private final short[][] sfx = new short[10][];
     private final int[] vId = new int[10], vPos = new int[10];
     private final Object lock = new Object();
@@ -72,13 +68,10 @@ final class AudioEngine {
     private void loop() {
         short[] buf = new short[1024];
         while (running) {
-            short[] m = music;
-            boolean mOn = musicOn && !paused && m != null;
-            float mv = musicVol, sv = sfxVol;
+            float sv = sfxVol;
             synchronized (lock) {
                 for (int i = 0; i < buf.length; i++) {
                     float v = 0;
-                    if (mOn) { v += m[musicPos] * mv; if (++musicPos >= m.length) musicPos = 0; }
                     for (int k = 0; k < vId.length; k++) {
                         if (vId[k] < 0) continue;
                         short[] s = sfx[vId[k]];
@@ -99,17 +92,6 @@ final class AudioEngine {
             for (int k = 0; k < vId.length; k++) if (vId[k] < 0) { vId[k] = id; vPos[k] = 0; return; }
             vId[0] = id; vPos[0] = 0;
         }
-    }
-
-    /** Renderiza a faixa em segundo plano e troca quando pronta. */
-    void setSong(int idx) {
-        if (idx == song) return;
-        song = idx;
-        final int want = idx;
-        new Thread(() -> {
-            short[] pcm = MetalSynth.render(want);
-            if (song == want) { synchronized (lock) { music = pcm; musicPos = 0; } }
-        }, "synth").start();
     }
 
     void pause(boolean p) { paused = p; }

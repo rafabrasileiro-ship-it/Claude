@@ -83,11 +83,13 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Race`, `AI` | simulação da corrida, armas/projéteis/hazards, pickups, voltas, bots com freada em curva e mira |
 | `Catalog`, `Loadout`, `Save` | chassis/peças/armas/planetas, equipamento, progresso em JSON |
 | `Net`, `NetSession`, `relay/relay.js` | UDP LAN + relay, lobby, snapshots 20 Hz, eventos confiáveis |
-| `MetalSynth`, `AudioEngine`, `Announcer` | 6 faixas de metal sintetizadas (44,1 kHz), mixer único, locutor com fila de prioridade (TTS + legenda) |
+| `MusicPlayer`, `AudioEngine`, `Announcer` | trilha em `res/raw` (MediaPlayer), mixer de efeitos, locutor com fila de prioridade (TTS + legenda) |
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 
-### Sobre a trilha sonora
-As 6 faixas (Paranoid, Born to Be Wild, Highway Star, Bad to the Bone, Peter Gunn, Radar Love) são
-**composições originais** feitas "no clima" de cada uma (andamento, tonalidade e groove: 164/146/172/112/132/156 BPM),
-sintetizadas em tempo real — sem gravações nem transcrições das músicas protegidas, por isso os títulos
-exibidos no jogo são nomes próprios (ex.: "Chug Paranoia").
+### Trilha sonora
+Faixas fornecidas pelo autor do projeto, convertidas para OGG Vorbis 64 kbps com volume normalizado (`app/src/main/res/raw`).
+- **Corridas:** Bad to the Bone, Highway Star, Paranoid, Peter Gunn, Born to Be Wild.
+- **Menus:** Maximum Carnage (Intro, Streets, Supervillains, Stage) e Biker Mice from Mars (City, Island, Vs. Race).
+
+Cada lista toca em ordem aleatória, sem repetir antes de esgotar todas; ao terminar uma faixa começa a próxima.
+O botão ♪ do menu de pausa pula a faixa. Os direitos das músicas são de seus titulares.

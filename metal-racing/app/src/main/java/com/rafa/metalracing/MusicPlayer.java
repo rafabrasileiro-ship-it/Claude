@@ -1,0 +1,94 @@
+package com.rafa.metalracing;
+
+import android.content.Context;
+import android.content.res.AssetFileDescriptor;
+import android.media.AudioAttributes;
+import android.media.MediaPlayer;
+
+import java.util.Random;
+
+/** Trilha sonora real (res/raw): uma lista para os menus e outra para as corridas, em ordem aleatória. */
+final class MusicPlayer {
+    static final int MENU = 0, RACE = 1;
+    private static final int[][] RES = {
+        {R.raw.menu_carnage_intro, R.raw.menu_carnage_streets, R.raw.menu_carnage_supervillains, R.raw.menu_carnage_stage,
+         R.raw.menu_bikers_city, R.raw.menu_bikers_island, R.raw.menu_bikers_vs_race},
+        {R.raw.race_bad_to_the_bone, R.raw.race_highway_star, R.raw.race_paranoid, R.raw.race_peter_gunn, R.raw.race_born_to_be_wild}};
+    private static final String[][] NAMES = {
+        {"Maximum Carnage – Intro", "Maximum Carnage – Streets", "Maximum Carnage – Supervillains", "Maximum Carnage – Stage",
+         "Biker Mice from Mars – City", "Biker Mice from Mars – Island", "Biker Mice from Mars – Vs. Race"},
+        {"Bad to the Bone", "Highway Star", "Paranoid", "Peter Gunn", "Born to Be Wild"}};
+
+    private final Context ctx;
+    private final Random rnd = new Random();
+    private final int[][] order = new int[2][];
+    private final int[] pos = new int[2];
+    private MediaPlayer mp;
+    private int list = -1, cur = -1;
+    private float vol = 0.5f;
+    private boolean paused;
+
+    MusicPlayer(Context c) {
+        ctx = c.getApplicationContext();
+        for (int l = 0; l < 2; l++) { order[l] = shuffled(RES[l].length, -1); pos[l] = 0; }
+    }
+
+    private int[] shuffled(int n, int notFirst) {
+        int[] a = new int[n];
+        for (int i = 0; i < n; i++) a[i] = i;
+        for (int i = n - 1; i > 0; i--) { int j = rnd.nextInt(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; }
+        if (n > 1 && a[0] == notFirst) { int t = a[0]; a[0] = a[n - 1]; a[n - 1] = t; }
+        return a;
+    }
+
+    /** Muda a lista (menu/corrida); se já estiver nela, a faixa atual continua tocando. */
+    synchronized void setList(int l) {
+        if (l == list && mp != null) return;
+        list = l;
+        startCurrent();
+    }
+
+    synchronized void next() { if (list >= 0) advance(); }
+
+    private void advance() {
+        if (++pos[list] >= order[list].length) { int last = order[list][order[list].length - 1]; order[list] = shuffled(order[list].length, last); pos[list] = 0; }
+        startCurrent();
+    }
+
+    private void startCurrent() {
+        releasePlayer();
+        if (list < 0) return;
+        cur = order[list][pos[list]];
+        try {
+            final MediaPlayer m = new MediaPlayer();
+            m.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build());
+            AssetFileDescriptor a = ctx.getResources().openRawResourceFd(RES[list][cur]);
+            try { m.setDataSource(a.getFileDescriptor(), a.getStartOffset(), a.getLength()); } finally { a.close(); }
+            m.setVolume(vol, vol);
+            m.setOnPreparedListener(p -> { synchronized (MusicPlayer.this) { if (p == mp && !paused) p.start(); } });
+            m.setOnCompletionListener(p -> { synchronized (MusicPlayer.this) { if (p == mp) advance(); } });
+            m.setOnErrorListener((p, w, e) -> { synchronized (MusicPlayer.this) { if (p == mp) { releasePlayer(); } } return true; });
+            mp = m;
+            m.prepareAsync();
+        } catch (Exception e) { releasePlayer(); }
+    }
+
+    private void releasePlayer() {
+        if (mp != null) { try { mp.release(); } catch (Exception ignored) {} mp = null; }
+    }
+
+    synchronized void setVolume(float v) {
+        vol = Math.max(0f, Math.min(1f, v));
+        if (mp != null) try { mp.setVolume(vol, vol); } catch (Exception ignored) {}
+    }
+
+    synchronized void pause(boolean p) {
+        paused = p;
+        if (mp == null) return;
+        try { if (p) { if (mp.isPlaying()) mp.pause(); } else if (!mp.isPlaying()) mp.start(); } catch (Exception ignored) {}
+    }
+
+    synchronized String title() { return list < 0 || cur < 0 ? "" : NAMES[list][cur]; }
+
+    synchronized void release() { releasePlayer(); list = -1; }
+}
