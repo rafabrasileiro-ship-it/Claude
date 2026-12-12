@@ -37,6 +37,15 @@ var money := 0
 var owned: Array = ["buggy", "equilibrado"]
 var levels: Dictionary = {}
 
+# música: rodízio de faixas, uma por corrida
+var playlist: Array = []
+var music_idx := 0
+var music_on := true
+var music_player: AudioStreamPlayer
+var current_title := ""
+var lbl_music: Label
+var btn_music: Button
+
 var ui: CanvasLayer
 var screens := {}
 var lbl_info: Label
@@ -60,6 +69,7 @@ func _ready() -> void:
 		if FileAccess.file_exists(save_path):
 			DirAccess.remove_absolute(save_path)
 	_load_save()
+	_load_playlist()
 	if "--shot" in args:
 		call_deferred("_run_shots")
 		return
@@ -208,6 +218,16 @@ func _setup_ui() -> void:
 	lbl_center.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lbl_center.add_theme_font_size_override("font_size", 64)
 	ui.add_child(lbl_center)
+	lbl_music = Label.new()
+	lbl_music.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	lbl_music.position = Vector2(-250, 8)
+	lbl_music.size = Vector2(500, 30)
+	lbl_music.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl_music.add_theme_font_size_override("font_size", 18)
+	ui.add_child(lbl_music)
+	music_player = AudioStreamPlayer.new()
+	music_player.volume_db = -4.0
+	add_child(music_player)
 	# menu
 	var mb := _make_screen("menu")
 	_label(mb, "MODULAR RACER", 36)
@@ -217,6 +237,7 @@ func _setup_ui() -> void:
 	lbl_msg = _label(mb, "", 16)
 	_button(mb, "OFICINA", 42, _show_workshop)
 	_button(mb, "Sortear outra pista", 42, _on_new_track)
+	btn_music = _button(mb, "", 42, _on_toggle_music)
 	_button(mb, "CORRER", 54, _start_race)
 	# oficina
 	ws_box = _make_screen("workshop")
@@ -233,6 +254,7 @@ func _car_button_text(k: String) -> String:
 
 func _show_menu() -> void:
 	state = "menu"
+	_stop_music()
 	_clear_race()
 	_show_screen("menu")
 	lbl_info.text = ""
@@ -242,6 +264,8 @@ func _show_menu() -> void:
 	_refresh_menu()
 
 func _refresh_menu() -> void:
+	btn_music.text = "Música: ligada" if music_on else "Música: desligada"
+	btn_music.disabled = playlist.is_empty()
 	lbl_money.text = "Dinheiro: $%d   Pista #%d" % [money, seed_value]
 	for k in btn_cars:
 		btn_cars[k].text = _car_button_text(k)
@@ -406,6 +430,7 @@ func _start_race() -> void:
 		if is_p:
 			player = c
 	_place_pickups()
+	_play_music_for_race()
 	race_time = 0.0
 	t_state = 0.0
 	state = "countdown"
@@ -572,11 +597,58 @@ func _load_save() -> void:
 			money = int(d.get("money", 0))
 			owned = d.get("owned", ["buggy", "equilibrado"])
 			levels = d.get("levels", {})
+			music_idx = int(d.get("music_idx", 0))
+			music_on = bool(d.get("music_on", true))
 
 func _save() -> void:
 	var f := FileAccess.open(save_path, FileAccess.WRITE)
 	if f:
-		f.store_string(JSON.stringify({"money": money, "owned": owned, "levels": levels}))
+		f.store_string(JSON.stringify({"money": money, "owned": owned, "levels": levels, "music_idx": music_idx, "music_on": music_on}))
+
+# ---------------------------------------------------------------- música
+## Lê res://audio/playlist.txt (linhas "caminho|titulo"). Sem o arquivo, o jogo fica sem música.
+func _load_playlist() -> void:
+	playlist.clear()
+	if not FileAccess.file_exists("res://audio/playlist.txt"):
+		return
+	var f := FileAccess.open("res://audio/playlist.txt", FileAccess.READ)
+	for line in f.get_as_text().split("\n"):
+		var parts := line.strip_edges().split("|")
+		if parts.size() == 2 and ResourceLoader.exists(parts[0]):
+			playlist.append({"path": parts[0], "title": parts[1]})
+
+## Próxima faixa do rodízio (avança e dá a volta ao fim da lista).
+func _next_track() -> Dictionary:
+	if playlist.is_empty():
+		return {}
+	var t: Dictionary = playlist[music_idx % playlist.size()]
+	music_idx = (music_idx + 1) % playlist.size()
+	return t
+
+func _play_music_for_race() -> void:
+	current_title = ""
+	lbl_music.text = ""
+	_stop_music()
+	if not music_on or playlist.is_empty():
+		return
+	var t := _next_track()
+	var stream = load(t["path"])
+	if stream is AudioStreamMP3:
+		stream.loop = true
+	music_player.stream = stream
+	music_player.play()
+	current_title = t["title"]
+	lbl_music.text = "♪ " + current_title
+	_save()
+
+func _stop_music() -> void:
+	music_player.stop()
+	lbl_music.text = ""
+
+func _on_toggle_music() -> void:
+	music_on = not music_on
+	_save()
+	_refresh_menu()
 
 # ---------------------------------------------------------------- capturas
 func _save_shot(name: String) -> void:
@@ -702,6 +774,9 @@ func _run_selftest() -> void:
 
 	print("== 6. Controles de toque")
 	_test_touch()
+
+	print("== 6b. Música em rodízio")
+	_test_music()
 
 	print("== 7. Corrida completa com rampas e pontes")
 	player_ai = true
@@ -890,3 +965,46 @@ func _run_stress() -> void:
 		_check(ok, "seed %d (rampas=%d pontes=%d, %d waypoints): quedas=%d destruições=%d |%s" % [sd, ramps, bridges, track.waypoints.size(), falls, wr, line])
 	print("STRESS: ", "PASS" if _fails == 0 else "FAIL (%d)" % _fails)
 	get_tree().quit(0 if _fails == 0 else 1)
+
+func _test_music() -> void:
+	if playlist.is_empty():
+		print("  (sem arquivos em res://audio: teste de música ignorado)")
+		return
+	var n := playlist.size()
+	var titles := []
+	for p in playlist:
+		titles.append(p["title"])
+	music_idx = 0
+	var seq := []
+	for i in n + 3:
+		seq.append(_next_track()["title"])
+	_check(seq.slice(0, n) == titles and seq[n] == titles[0] and seq[n + 2] == titles[2], "rodízio percorre as %d faixas em ordem e recomeça do início" % n)
+	var streams_ok := true
+	var shortest := 1e9
+	for p in playlist:
+		var st = load(p["path"])
+		streams_ok = streams_ok and st is AudioStreamMP3
+		if st is AudioStreamMP3:
+			shortest = minf(shortest, st.get_length())
+	_check(streams_ok and shortest > 60.0, "as %d faixas carregam como MP3 (a mais curta tem %.0f s)" % [n, shortest])
+	music_idx = 5
+	_save()
+	music_idx = 0
+	_load_save()
+	_check(music_idx == 5, "a posição do rodízio é salva e recarregada")
+	music_idx = 0
+	music_on = true
+	var played := []
+	for r in 3:
+		_start_race()
+		played.append(current_title)
+		_check(music_player.playing and music_player.stream.loop, "corrida %d toca '%s' em loop" % [r + 1, current_title])
+	_check(played == titles.slice(0, 3), "3 corridas seguidas tocam as 3 primeiras faixas diferentes")
+	music_on = false
+	var before := music_idx
+	_start_race()
+	_check(not music_player.playing and music_idx == before, "com a música desligada não toca e não avança o rodízio")
+	music_on = true
+	_stop_music()
+	_check(not music_player.playing, "voltar ao menu para a música")
+	music_idx = 0
