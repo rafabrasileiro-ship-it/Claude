@@ -1,0 +1,56 @@
+; Metal Racing — configuração da engine (Godot 4.3, renderer Mobile, física fixa em 60 Hz)
+config_version=5
+
+[application]
+
+config/name="Metal Racing"
+config/description="Combate veicular isométrico 2.5D — Marco 1"
+run/main_scene="res://scenes/Main.tscn"
+config/features=PackedStringArray("4.3", "Mobile")
+boot_splash/bg_color=Color(0.04, 0.04, 0.06, 1)
+config/icon="res://assets/ui/icon.svg"
+
+[autoload]
+
+Constants="*res://src/core/Constants.gd"
+EventBus="*res://src/core/EventBus.gd"
+SaveManager="*res://src/core/SaveManager.gd"
+InputRouter="*res://src/core/InputRouter.gd"
+GameManager="*res://src/core/GameManager.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=576
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=6
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[layer_names]
+
+3d_physics/layer_1="world"
+3d_physics/layer_2="vehicle"
+3d_physics/layer_3="projectile"
+3d_physics/layer_4="trigger"
+
+[physics]
+
+common/physics_ticks_per_second=60
+common/max_physics_steps_per_frame=4
+common/physics_jitter_fix=0.0
+3d/default_gravity=9.81
+3d/default_linear_damp=0.0
+3d/default_angular_damp=0.0
+3d/physics_engine="GodotPhysics3D"
+
+[rendering]
+
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
+textures/vram_compression/import_etc2_astc=true
+anti_aliasing/quality/msaa_3d=1
+scaling_3d/scale=1.0
