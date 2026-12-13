@@ -61,12 +61,20 @@ final class Track {
 
     Track(int planet, int race) { this(planet, race, false); }
 
+    /** Mistura determinística (igual nos dois pares do multiplayer): ambos, só looping, só curva inclinada ou nenhum. */
+    static int featuresFor(int planet, int race) {
+        switch ((planet * 2 + race * 3 + (planet >= 3 ? 1 : 0)) % 5) { case 0: return 3; case 1: return 1; case 2: return 2; case 3: return 3; default: return 0; }
+    }
+
+    int bankStart = -1;
+
     Track(int planet, int race, boolean withLoop) { this(planet, race, withLoop ? 1 : 0); }
 
     /** kind: 0 = pista normal; 1 = pista de teste (looping, curva inclinada, morro); 2 = Globo da Morte. */
     Track(int planet, int race, int kind) {
         this.planet = planet; this.race = race; this.kind = kind; this.globe = kind == 2;
-        boolean withLoop = kind == 1;
+        int feat = kind == 1 ? 3 : kind == 0 ? featuresFor(planet, race) : 0;   // 1 = looping, 2 = curva inclinada
+        boolean withLoop = (feat & 1) != 0;
         this.halfW = 12f;
         float[][] pts = null;
         int jogL = -1, jogDir = 1;
@@ -87,7 +95,7 @@ final class Track {
         }
         if (pts == null) {   // pista comum (ou, no pior caso, a pista de teste sem looping)
             for (int attempt = 0; attempt < 240; attempt++) {
-                int hp = attempt < 120 ? 1 + (race >= 2 ? 1 : 0) : attempt < 200 ? 1 : 0;   // sem 180° só como último recurso
+                int hp = attempt < 120 ? 1 + (race >= 2 ? 1 : 0) : attempt < 200 ? 1 : (feat & 2) != 0 ? 1 : 0;   // sem 180° só como último recurso
                 float[][] c = controlLoop(new Random(planet * 7919L + race * 104729L + attempt * 31L), race, hp);
                 pts = c == null ? null : resample(c);
                 if (validate(pts, 40)) break;
@@ -140,13 +148,16 @@ final class Track {
         reserved = new boolean[n]; bank = new float[n];
         if (li >= 0) for (int k = li - 12; k <= le + 14; k++) reserved[wrap(k)] = true;
         int bs = 0;
-        if (kind == 1 && hpStart.length > 0) {
-            int a = hpStart[0] - 9, b = hpEnd[0] + 9;
+        if ((feat & 2) != 0) for (int h = 0; h < hpStart.length && bs == 0; h++) {
+            int a = hpStart[h] - 9, b = hpEnd[h] + 9;
+            boolean free = true;
+            for (int k = a; k <= b; k++) if (reserved[wrap(k)]) { free = false; break; }
+            if (!free) continue;
             for (int k = a; k <= b; k++) {
                 bank[wrap(k)] = Math.min(1f, Math.min((k - a) / 9f, (b - k) / 9f));
                 reserved[wrap(k)] = true;
             }
-            bs = hpDir[0];
+            bs = hpDir[h]; bankStart = a;
         }
         bankSgn = bs;
         bankK = bankKappa();

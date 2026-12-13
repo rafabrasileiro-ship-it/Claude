@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### Looping e curva inclinada nas pistas
+As pistas de corrida agora também têm **looping** e/ou **curva inclinada** (mistura fixa por planeta/corrida, igual nos dois lados do multiplayer): algumas têm ambos, outras só um deles, outras nenhum. Os avisos escritos aparecem sempre na parte mais baixa da tela; o alerta de contramão não aparece no Globo da Morte.
+
 ### Pista de teste com looping
 A **Pista de teste** tem um looping (círculo vertical de 8 m de raio e **24 m de largura, igual à da pista**) no fim da reta de largada,
 com piso de tela de metal para ver o carro por dentro. O carro é levado pela fita em qualquer ponto da largura em que cruze o pé do looping

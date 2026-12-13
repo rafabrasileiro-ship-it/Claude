@@ -478,16 +478,16 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     void layoutControls() {
         float hd = H / dp;
         ck = Math.max(0.7f, Math.min(1f, (hd - 86f) / 248f));
-        float d = dp * ck, m = 4 * dp, b = 96 * d;
+        float d = dp * ck, m = 1 * dp, b = 70 * d;
         ctlR[C_L].set(m, H - m - b, m + b, H - m);
-        ctlR[C_R].set(m + b + 12 * d, H - m - b, m + b * 2 + 12 * d, H - m);
-        float fx = W - m - 54 * d, fy = H - m - 76 * d, fr = 54 * d, sr = 40 * d;
+        ctlR[C_R].set(m + b + 8 * d, H - m - b, m + b * 2 + 8 * d, H - m);
+        float fx = W - m - 40 * d, fy = H - m - 56 * d, fr = 40 * d, sr = 29 * d;
         ctlR[C_FIRE].set(fx - fr, fy - fr, fx + fr, fy + fr);
-        setCircle(C_ORD, fx - 96 * d, fy - 74 * d, sr);
-        setCircle(C_REAR, fx - 112 * d, fy + 12 * d, sr);
-        setCircle(C_UTIL, fx + 6 * d, fy - 112 * d, sr);
-        setCircle(C_BRK, fx - 214 * d, fy + 30 * d, 46 * d);
-        setCircle(C_GAS, fx - 214 * d, fy - 62 * d, 46 * d);
+        setCircle(C_ORD, fx - 70 * d, fy - 54 * d, sr);
+        setCircle(C_REAR, fx - 82 * d, fy + 10 * d, sr);
+        setCircle(C_UTIL, fx + 2 * d, fy - 82 * d, sr);
+        setCircle(C_BRK, fx - 156 * d, fy + 22 * d, 34 * d);
+        setCircle(C_GAS, fx - 156 * d, fy - 46 * d, 34 * d);
         ctlR[C_PAUSE].set(W - 44 * dp, 2 * dp, W - 2 * dp, 44 * dp);
         updateGestureExclusion();
     }
@@ -499,7 +499,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         final boolean racing = st == St.RACE;
         final int vw = getWidth(), vh = getHeight();
         final int h = Math.min(vh, Math.round(200 * density));
-        final int wl = Math.round((ox + 240 * dp) / ts), wr = Math.round((ox + W - 340 * dp) / ts);
+        final int wl = Math.round((ox + 170 * dp) / ts), wr = Math.round((ox + W - 250 * dp) / ts);
         post(() -> {
             try {
                 java.util.ArrayList<android.graphics.Rect> r = new java.util.ArrayList<>();
@@ -539,8 +539,8 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             tp.setTextAlign(Paint.Align.CENTER); tp.setTextSize(16 * dp);
             float w = Math.min(W - 16 * dp, tp.measureText(toast) + 36 * dp);
             p.setColor(0xDD000000); p.setStyle(Paint.Style.FILL);
-            c.drawRoundRect(rr(W / 2f - w / 2, H * 0.82f, W / 2f + w / 2, H * 0.82f + 40 * dp), 12 * dp, 12 * dp, p);
-            textFit(c, toast, W / 2f, H * 0.82f + 27 * dp, 16, 0xFFFFFFFF, Paint.Align.CENTER, w - 20 * dp);
+            c.drawRoundRect(rr(W / 2f - w / 2, H - 46 * dp, W / 2f + w / 2, H - 6 * dp), 12 * dp, 12 * dp, p);
+            textFit(c, toast, W / 2f, H - 18 * dp, 16, 0xFFFFFFFF, Paint.Align.CENTER, w - 20 * dp);
         }
         c.restore();
         if (tapX == tx && tapY == ty) tapX = -1; // tap não consumido some após um frame
@@ -1302,21 +1302,20 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             int n = (int) Math.ceil(race.countdown);
             text(c, n > 0 ? String.valueOf(n) : "GO!", W / 2f, H * 0.45f, 90, 0xFFFFD54F, Paint.Align.CENTER);
         } else if (race.time < 1.2f) text(c, "VAI!", W / 2f, H * 0.45f, 80, 0xFF69F0AE, Paint.Align.CENTER);
-        if (!me.alive) textFit(c, me.fell ? "FORA DA PISTA!" : me.loopCrash ? (race.track.globe ? "BATEU NA GAIOLA!" : "SEM VELOCIDADE PARA O LOOPING!") : "DESTRUÍDO!", W / 2f, H * 0.5f, me.loopCrash ? 30 : 40, 0xFFFF5252, Paint.Align.CENTER, W - 16 * dp);
-        if (me.finished) textFit(c, "BANDEIRADA! " + ordinal(me.place), W / 2f, H * 0.42f, 44, 0xFFFFD54F, Paint.Align.CENTER, W - 16 * dp);
-        if (me.alive && me.speed() > 6 && race.phase == 1) {
+        if (!me.alive) hint(c, me.fell ? "FORA DA PISTA!" : me.loopCrash ? (race.track.globe ? "BATEU NA GAIOLA!" : "SEM VELOCIDADE PARA O LOOPING!") : "DESTRUÍDO!", 0xFFFF5252);
+        if (me.finished) hint(c, "BANDEIRADA! " + ordinal(me.place), 0xFFFFD54F);
+        if (me.alive && me.speed() > 6 && race.phase == 1 && !race.track.globe) {
             int i = me.idx; float dot = (me.vx * race.track.tx[i] + me.vy * race.track.ty[i]) / me.speed();
-            if (dot < -0.4f) textFit(c, "CONTRAMÃO!", W / 2f, H * 0.5f, 34, 0xFFFF5252, Paint.Align.CENTER, W - 16 * dp);
+            if (dot < -0.4f) hint(c, "CONTRAMÃO!", 0xFFFF5252);
         }
         Track tr = race.track;
         float gg = 26f * race.pl.gravity;
-        if (tr.kind == 0) return;     // avisos só na Pista de teste
         if (tr.globe && me.alive && race.phase == 1) {
             float vf = (float) Math.sqrt(5f * gg * Car.GLOBE_R) * 3.6f;
             hint(c, "GLOBO DA MORTE · volta completa na vertical a partir de " + (int) Math.ceil(vf) + " km/h", kmh >= vf ? 0xFF69F0AE : 0xFFFFD54F);
         }
         if (tr.bankSgn != 0 && me.alive && race.phase == 1) {
-            int d = tr.hpStart[0] - 9 - me.idx;
+            int d = tr.bankStart - me.idx;
             if (d > -2 && d < 45) {
                 float vi = tr.bankIdealSpeed(gg) * 3.6f;
                 hint(c, "CURVA INCLINADA · sem esterçar a " + (int) vi + " km/h  (mais rápido: sobe · mais lento: desce)", Math.abs(kmh - vi) < vi * 0.12f ? 0xFF69F0AE : 0xFFFFD54F);
@@ -1338,22 +1337,22 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     void drawControls(Canvas c) {
         p.setStyle(Paint.Style.FILL);
         if (save.control == 0) {
-            drawBtn(c, C_L, "◀", 0x55FFFFFF, 40 * ck);
-            drawBtn(c, C_R, "▶", 0x55FFFFFF, 40 * ck);
+            drawBtn(c, C_L, "◀", 0x55FFFFFF, 32 * ck);
+            drawBtn(c, C_R, "▶", 0x55FFFFFF, 32 * ck);
         } else if (save.control == 1) {
             float jx = joyOn ? joyOx : W * 0.14f, jy = joyOn ? joyOy : H - 66 * dp;
             p.setColor(0x33FFFFFF); c.drawCircle(jx, jy, 56 * dp, p);
             p.setColor(0x88FFFFFF); c.drawCircle(jx + (joyOn ? Math.max(-48 * dp, Math.min(48 * dp, joyDx)) : 0), jy, 28 * dp, p);
         } else text(c, "INCLINE O APARELHO", 110 * dp, H - 14 * dp, 13, 0x99FFFFFF, Paint.Align.LEFT);
-        if (!save.autoGas) drawBtn(c, C_GAS, "GÁS", 0x6600C853, 17 * ck);
-        drawBtn(c, C_BRK, "FREIO", 0x66FF1744, 15 * ck);
+        if (!save.autoGas) drawBtn(c, C_GAS, "GÁS", 0x6600C853, 14 * ck);
+        drawBtn(c, C_BRK, "FREIO", 0x66FF1744, 12 * ck);
         // disparo principal + anel de calor
         RectF f = ctlR[C_FIRE];
         p.setColor(ctl[C_FIRE] ? 0xCCFF5722 : 0x88FF3D00); c.drawCircle(f.centerX(), f.centerY(), f.width() / 2, p);
         p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(5 * dp); p.setColor(me.overheated ? 0xFFFF1744 : 0xAAFFC107);
         c.drawArc(rr(f.left + 4 * dp, f.top + 4 * dp, f.right - 4 * dp, f.bottom - 4 * dp), -90, 360 * me.heat, false, p); p.setStyle(Paint.Style.FILL);
         if (me.lo.weapon[0] >= 0) text(c, "x" + me.ammo[0], f.centerX(), f.bottom - 10 * dp * ck, 12 * ck, 0xFFFFFFFF, Paint.Align.CENTER);
-        if (me.lo.weapon[0] >= 0) text(c, "FOGO", f.centerX(), f.centerY() + 6 * dp * ck, 17 * ck, 0xFFFFFFFF, Paint.Align.CENTER);
+        if (me.lo.weapon[0] >= 0) text(c, "FOGO", f.centerX(), f.centerY() + 5 * dp * ck, 14 * ck, 0xFFFFFFFF, Paint.Align.CENTER);
         else text(c, "SEM ARMA", f.centerX(), f.centerY() + 5 * dp * ck, 11 * ck, 0x99FFFFFF, Paint.Align.CENTER);
         drawWeaponBtn(c, C_ORD, 1, "PESADA");
         drawWeaponBtn(c, C_REAR, 2, "TRASEIRA");
@@ -1380,8 +1379,8 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         p.setStyle(Paint.Style.FILL); p.setColor(!ok ? 0x44555555 : ctl[k] ? 0xCCFFC107 : 0x88FF9800);
         c.drawCircle(r.centerX(), r.centerY(), r.width() / 2, p);
         String nm = w < 0 ? "—" : slot == 1 ? new String[]{"MÍSSIL", "MORTEIRO", "EMP"}[w] : new String[]{"MINA", "ÓLEO", "NAPALM", "FLAK"}[w];
-        textFit(c, nm, r.centerX(), r.centerY() - 2 * dp * ck, 11 * ck, 0xFFFFFFFF, Paint.Align.CENTER, r.width() - 6 * dp);
-        if (w >= 0) text(c, "x" + me.ammo[slot], r.centerX(), r.centerY() + 14 * dp * ck, 14 * ck, 0xFFFFFFFF, Paint.Align.CENTER);
+        textFit(c, nm, r.centerX(), r.centerY() - 2 * dp * ck, 9 * ck, 0xFFFFFFFF, Paint.Align.CENTER, r.width() - 6 * dp);
+        if (w >= 0) text(c, "x" + me.ammo[slot], r.centerX(), r.centerY() + 11 * dp * ck, 11 * ck, 0xFFFFFFFF, Paint.Align.CENTER);
     }
 
     void drawPause(Canvas c) {
