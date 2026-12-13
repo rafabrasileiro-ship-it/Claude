@@ -596,7 +596,7 @@ final class Renderer {
         aT[0] = cy_ * fT - sy_ * fN; aT[1] = sy_ * fT + cy_ * fN; aT[2] = fZ;
         aU[0] = -cy_ * sp_; aU[1] = -sy_ * sp_; aU[2] = cp;
         aN[0] = aU[1] * aT[2] - aU[2] * aT[1]; aN[1] = aU[2] * aT[0] - aU[0] * aT[2]; aN[2] = aU[0] * aT[1] - aU[1] * aT[0];   // esquerda = cima × frente
-        carBoxes(cv, x, y, z, c, now);
+        tiltedBody(cv, x, y, z, yaw, c, now);
     }
 
     /** Carro deitado no plano da curva inclinada: o teto acompanha a normal da pista e as quatro rodas ficam sobre ela. */
@@ -609,6 +609,21 @@ final class Renderer {
         float tx_ = f0x - dot * aU[0], ty_ = f0y - dot * aU[1], tz_ = f0z - dot * aU[2], tl = (float) Math.sqrt(tx_ * tx_ + ty_ * ty_ + tz_ * tz_);
         aT[0] = tx_ / tl; aT[1] = ty_ / tl; aT[2] = tz_ / tl;
         aN[0] = aU[1] * aT[2] - aU[2] * aT[1]; aN[1] = aU[2] * aT[0] - aU[0] * aT[2]; aN[2] = aU[0] * aT[1] - aU[1] * aT[0];
+        tiltedBody(cv, x, y, z, yaw, c, now);
+    }
+
+    /**
+     * Corpo do carro no referencial inclinado já em aT/aN/aU. Com o teto voltado para a câmera usa o modelo completo (CarArt);
+     * de cabeça para baixo (topo do looping) usa o modelo de caixas, que ordena as faces por profundidade.
+     */
+    private void tiltedBody(Canvas cv, float x, float y, float z, float yaw, Car c, double now) {
+        final float kz = 2f * AY / 0.95f;
+        if (aU[0] + aU[1] + aU[2] * kz > -9f) {
+            try {
+                art.drawTilted(cv, x, y, z, yaw, c.lo, c.color, now, c.invuln > 0 && ((int) (now * 12) % 2 == 0), aT, aN, aU);
+                return;
+            } catch (RuntimeException e) { fault("carro inclinado", e); }
+        }
         carBoxes(cv, x, y, z, c, now);
     }
 
@@ -622,6 +637,13 @@ final class Renderer {
         part(x, y, z, -0.06f * L, 0, ride + hb + hb * 0.42f, 0.225f * L, bw * 0.41f, hb * 0.14f, 0xFF263238);          // vidros
         part(x, y, z, 0.28f * L, 0, ride + hb + 0.04f, 0.2f * L, bw * 0.13f, 0.04f, c.color);                          // faixa da cor do piloto
         if (c.lo.weapon[0] >= 0) part(x, y, z, 0.05f * L, 0, ride + hb + hb * 0.85f, 0.12f * L, 0.18f, 0.12f, 0xFF212121);
+        // para-choques, faróis e lanternas
+        part(x, y, z, L / 2, 0, ride + hb * 0.28f, 0.1f, bw / 2, hb * 0.2f, 0xFF546E7A);
+        part(x, y, z, -L / 2, 0, ride + hb * 0.28f, 0.1f, bw / 2, hb * 0.2f, 0xFF455A64);
+        for (int sd = -1; sd <= 1; sd += 2) {
+            part(x, y, z, L / 2, sd * bw * 0.32f, ride + hb * 0.68f, 0.06f, 0.22f, 0.13f, 0xFFFFF59D);
+            part(x, y, z, -L / 2, sd * bw * 0.32f, ride + hb * 0.68f, 0.06f, 0.22f, 0.12f, 0xFFE53935);
+        }
         float wr = Math.min(sp.wheelR, 0.8f) * 0.55f, ww = sp.wheelW * 0.5f;
         if (sp.hover) {
             // sem rodas (eixos = 0): duas saias de ar luminosas, uma de cada lado, sob a carroceria
@@ -635,7 +657,8 @@ final class Renderer {
             }
             // os chassis têm 0 (hover), 1 (meia-lagarta), 2 ou 3 (caminhão) eixos: nunca assumir 2
             for (int ax = 0; ax < sp.axles.length; ax++) for (int sd = -1; sd <= 1; sd += 2)
-                part(x, y, z, sp.axles[ax] * L, sd * (bw / 2 + ww * 0.3f), wr, wr, ww / 2, wr, 0xFF111111);
+                { part(x, y, z, sp.axles[ax] * L, sd * (bw / 2 + ww * 0.3f), wr, wr, ww / 2, wr, 0xFF111111);
+                  part(x, y, z, sp.axles[ax] * L, sd * (bw / 2 + ww * 0.3f + ww * 0.5f), wr, wr * 0.5f, 0.03f, wr * 0.5f, 0xFF90A4AE); }
         }
         // ordena (inserção) e desenha
         for (int i = 1; i < tfn; i++) {

@@ -116,6 +116,10 @@ derrubam mais o quadro inteiro.
 **v20:** os avisos (looping, curva inclinada, morro, globo) aparecem só na Pista de teste e agora como legenda de filme, embaixo e centralizados
 entre os botões. Nas curvas inclinadas o carro se deita no plano da pista (rodas sobre o piso) e a sombra fica na pista, não no nível zero.
 
+**v21:** na curva inclinada, quem entrava na contramão era girado para o lado errado e batia no muro (a rotação automática da curva
+supunha o sentido da pista); agora ela vale nos dois sentidos. No looping e na curva inclinada o carro usa o modelo completo
+(armas, cabine, faróis, rodas), inclinado junto com a pista, com faces de costas para a câmera ocultas.
+
 ### Telas e resoluções (todos os botões visíveis)
 O jogo lê a tela do aparelho a cada mudança (rotação, dobrar/abrir, janela dividida) e monta a interface numa **área útil**:
 - resolução em pixels, densidade (dp), tamanho da janela, barras do sistema, recorte da câmera (*notch*) e uma margem de 18 dp para os cantos

@@ -212,8 +212,11 @@ final class Car {
             if (!spinning) yaw += tr0 * dt;
             float bk = tr.bankSgn != 0 && z > -0.5f ? tr.bank[idx] : 0f;
             float assist = 0f;
-            if (bk > 0.01f) { assist = tr.curv[idx] / Math.max(0.3f, 1f - tr.curv[idx] * pr.d) * vf * dt * bk; yaw += assist;
-                if (Math.abs(steer) < 0.05f && !spinning) yaw -= wrapAngle(yaw - tr.headingAt(idx)) * Math.min(1f, 3f * dt * bk); }   // a curva inclinada gira o carro sozinha (raio da faixa em que está)
+            if (bk > 0.01f) {
+                // contramão: o carro virado contra o sentido da pista vê a curva ao contrário (sinal da curvatura e direção-alvo invertidos)
+                float rel = wrapAngle(yaw - tr.headingAt(idx)), dirf = Math.cos(rel) >= 0f ? 1f : -1f;
+                assist = dirf * tr.curv[idx] / Math.max(0.3f, 1f - tr.curv[idx] * pr.d) * vf * dt * bk; yaw += assist;
+                if (Math.abs(steer) < 0.05f && !spinning) { float err = dirf > 0f ? rel : wrapAngle(rel - (float) Math.PI); yaw -= err * Math.min(1f, 3f * dt * bk); } }   // a curva inclinada gira o carro sozinha (raio da faixa em que está)
             fx = (float) Math.cos(yaw); fy = (float) Math.sin(yaw);
             // recompõe velocidade: componente frontal + lateral que decai
             float k = Math.max(0.05f, Math.min(0.95f, total * dt * 8f));

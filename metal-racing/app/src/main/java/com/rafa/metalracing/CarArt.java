@@ -77,8 +77,78 @@ final class CarArt {
     private float wx(float ox, float oy) { return x + c * ox - s * oy; }
     private float wy(float ox, float oy) { return y + s * ox + c * oy; }
 
+    // ---- modo inclinado (looping e curva inclinada): o carro é desenhado num referencial (frente, esquerda, teto) qualquer
+    private boolean tilt;
+    private final float[] tT = new float[3], tN = new float[3], tU = new float[3];
+    private float tz;
+    private final float[] ow = new float[3], v3 = new float[24], vsx = new float[8], vsy = new float[8];
+    private static final float KZ = 2f * Renderer.AY / 0.95f;
+
+    /** Ponto local (frente, esquerda, altura absoluta) -> mundo (ow) e tela (vsx/vsy não usados aqui). */
+    private void tw(float lx, float ly, float lz) {
+        float lh = lz - tz;
+        ow[0] = x + tT[0] * lx + tN[0] * ly + tU[0] * lh;
+        ow[1] = y + tT[1] * lx + tN[1] * ly + tU[1] * lh;
+        ow[2] = tz + tT[2] * lx + tN[2] * ly + tU[2] * lh;
+    }
+    private float tsx(float lx, float ly, float lz) { tw(lx, ly, lz); return r.sx(ow[0], ow[1]); }
+    private float tsy(float lx, float ly, float lz) { tw(lx, ly, lz); return r.sy(ow[0], ow[1], ow[2]); }
+
+    /** Uma face (4 vértices em v3 por índice) com cor sombreada pela normal; descartada se estiver de costas para a câmera. */
+    private void tface(int a, int b, int c2, int d, float cxm, float cym, float czm, int color, float lm, float bright) {
+        float ex1 = v3[b * 3] - v3[a * 3], ey1 = v3[b * 3 + 1] - v3[a * 3 + 1], ez1 = v3[b * 3 + 2] - v3[a * 3 + 2];
+        float ex2 = v3[d * 3] - v3[a * 3], ey2 = v3[d * 3 + 1] - v3[a * 3 + 1], ez2 = v3[d * 3 + 2] - v3[a * 3 + 2];
+        float nx = ey1 * ez2 - ez1 * ey2, ny = ez1 * ex2 - ex1 * ez2, nz = ex1 * ey2 - ey1 * ex2;
+        float fx = (v3[a * 3] + v3[c2 * 3]) / 2f - cxm, fy = (v3[a * 3 + 1] + v3[c2 * 3 + 1]) / 2f - cym, fz = (v3[a * 3 + 2] + v3[c2 * 3 + 2]) / 2f - czm;
+        if (nx * fx + ny * fy + nz * fz < 0f) { nx = -nx; ny = -ny; nz = -nz; }
+        float l = (float) Math.sqrt(nx * nx + ny * ny + nz * nz); if (l < 1e-8f) return;
+        nx /= l; ny /= l; nz /= l;
+        if (nx + ny + nz * KZ <= 0.001f) return;
+        float lit = (0.62f + 0.38f * Math.max(0f, nx * -0.35f + ny * 0.2f + nz * 0.9f)) * bright * lm;
+        r.poly(cv, Renderer.shade(color, lit), vsx[a], vsy[a], vsx[b], vsy[b], vsx[c2], vsy[c2], vsx[d], vsy[d]);
+    }
+
+    /** Decalque (quad/roda) no referencial inclinado: some se a face aponta para longe da câmera (normal voltada para fora do carro). */
+    private boolean tBack(float[] px, float[] py, float[] pz, int n) {
+        tw(0, 0, base + hb / 2f);
+        float cx = ow[0], cy = ow[1], cz = ow[2];
+        float mx = 0, my = 0, mz = 0;
+        for (int i = 0; i < n; i++) { mx += px[i]; my += py[i]; mz += pz[i]; }
+        mx /= n; my /= n; mz /= n;
+        float ax = px[1] - px[0], ay = py[1] - py[0], az = pz[1] - pz[0];
+        float bx = px[n - 1] - px[0], by = py[n - 1] - py[0], bz = pz[n - 1] - pz[0];
+        float nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx;
+        if (nx * (mx - cx) + ny * (my - cy) + nz * (mz - cz) < 0f) { nx = -nx; ny = -ny; nz = -nz; }
+        return nx + ny + nz * KZ <= 0f;
+    }
+    private final float[] qx = new float[8], qy = new float[8], qz = new float[8];
+
+    private void prismT(float z0, float ox, float oy, float len, float wid, float hF, float hB, int side, int top, float lm) {
+        th[0] = hF; th[1] = hF; th[2] = hB; th[3] = hB;
+        float cxm = 0, cym = 0, czm = 0;
+        for (int i = 0; i < 4; i++) {
+            float lx = ox + PLX[i] * len / 2, ly = oy + PLY[i] * wid / 2;
+            for (int k = 0; k < 2; k++) {
+                float lz = k == 0 ? z0 : z0 + th[i];
+                tw(lx, ly, lz);
+                int v = i + 4 * k;
+                v3[v * 3] = ow[0]; v3[v * 3 + 1] = ow[1]; v3[v * 3 + 2] = ow[2];
+                vsx[v] = r.sx(ow[0], ow[1]); vsy[v] = r.sy(ow[0], ow[1], ow[2]);
+                cxm += ow[0]; cym += ow[1]; czm += ow[2];
+            }
+        }
+        cxm /= 8f; cym /= 8f; czm /= 8f;
+        tface(0, 1, 5, 4, cxm, cym, czm, side, lm, 0.85f);
+        tface(1, 2, 6, 5, cxm, cym, czm, side, lm, 0.85f);
+        tface(2, 3, 7, 6, cxm, cym, czm, side, lm, 0.85f);
+        tface(3, 0, 4, 7, cxm, cym, czm, side, lm, 0.85f);
+        tface(0, 1, 2, 3, cxm, cym, czm, side, lm, 0.55f);       // fundo (aparece quando o carro está de cabeça para baixo)
+        tface(4, 5, 6, 7, cxm, cym, czm, top, lm, 1.12f);
+    }
+
     /** Prisma: base em z0, altura hF na frente (+x local) e hB atrás. */
     private void prism(float z0, float ox, float oy, float len, float wid, float hF, float hB, int side, int top, float lm) {
+        if (tilt) { prismT(z0, ox, oy, len, wid, hF, hB, side, top, lm); return; }
         float cx = wx(ox, oy), cy = wy(ox, oy);
         th[0] = hF; th[1] = hF; th[2] = hB; th[3] = hB;
         for (int i = 0; i < 4; i++) {
@@ -126,12 +196,22 @@ final class CarArt {
         for (int k = 0; k < 8; k++) {
             double a = k * Math.PI / 4 + Math.PI / 8;
             float lx = ox + (float) Math.cos(a) * rad, lz = oz + (float) Math.sin(a) * rad;
+            if (tilt) { tw(lx, oy, lz); qx[k] = ow[0]; qy[k] = ow[1]; qz[k] = ow[2]; pts[k * 2] = r.sx(ow[0], ow[1]); pts[k * 2 + 1] = r.sy(ow[0], ow[1], ow[2]); continue; }
             pts[k * 2] = r.sx(wx(lx, oy), wy(lx, oy)); pts[k * 2 + 1] = r.sy(wx(lx, oy), wy(lx, oy), lz);
         }
+        if (tilt && tBack(qx, qy, qz, 8)) return;
         r.poly(cv, color, pts);
     }
 
     private void quad(int color, float ax, float ay, float az, float bx, float by, float bz, float cx2, float cy2, float cz, float dx, float dy, float dz) {
+        if (tilt) {
+            float[] lxs = {ax, bx, cx2, dx}, lys = {ay, by, cy2, dy}, lzs = {az, bz, cz, dz};
+            for (int i = 0; i < 4; i++) { tw(lxs[i], lys[i], lzs[i]); qx[i] = ow[0]; qy[i] = ow[1]; qz[i] = ow[2]; }
+            if (tBack(qx, qy, qz, 4)) return;
+            r.poly(cv, color, r.sx(qx[0], qy[0]), r.sy(qx[0], qy[0], qz[0]), r.sx(qx[1], qy[1]), r.sy(qx[1], qy[1], qz[1]),
+                    r.sx(qx[2], qy[2]), r.sy(qx[2], qy[2], qz[2]), r.sx(qx[3], qy[3]), r.sy(qx[3], qy[3], qz[3]));
+            return;
+        }
         r.poly(cv, color, r.sx(wx(ax, ay), wy(ax, ay)), r.sy(wx(ax, ay), wy(ax, ay), az), r.sx(wx(bx, by), wy(bx, by)), r.sy(wx(bx, by), wy(bx, by), bz),
                 r.sx(wx(cx2, cy2), wy(cx2, cy2)), r.sy(wx(cx2, cy2), wy(cx2, cy2), cz), r.sx(wx(dx, dy), wy(dx, dy)), r.sy(wx(dx, dy), wy(dx, dy), dz));
     }
@@ -153,14 +233,26 @@ final class CarArt {
     private boolean frontNear;
 
     void draw(Canvas cv, float x, float y, float z, float yaw, Loadout lo, int slotColor, double now, boolean blink) {
+        tilt = false;
+        drawImpl(cv, x, y, z, yaw, lo, slotColor, now, blink);
+    }
+
+    /** Desenha o carro detalhado num referencial inclinado: frente fT, esquerda fN e teto fU (vetores unitários no mundo). */
+    void drawTilted(Canvas cv, float x, float y, float z, float yaw, Loadout lo, int slotColor, double now, boolean blink, float[] fT, float[] fN, float[] fU) {
+        System.arraycopy(fT, 0, tT, 0, 3); System.arraycopy(fN, 0, tN, 0, 3); System.arraycopy(fU, 0, tU, 0, 3);
+        tilt = true; tz = z;
+        try { drawImpl(cv, x, y, z, yaw, lo, slotColor, now, blink); } finally { tilt = false; }
+    }
+
+    private void drawImpl(Canvas cv, float x, float y, float z, float yaw, Loadout lo, int slotColor, double now, boolean blink) {
         this.cv = cv; this.x = x; this.y = y; this.yaw = yaw;
         c = (float) Math.cos(yaw); s = (float) Math.sin(yaw);
         ch = lo.ch(); sp = spec(ch); this.lo = lo; this.now = now;
         body = blink ? 0xFFFFFFFF : ch.color; slot = slotColor; fx = ch.fx;
         L = sp.L; W = sp.W; hb = sp.hb; bw = W * sp.bwF;
         base = z + sp.ride + (sp.hover ? (float) Math.sin(now * 5) * 0.08f : 0f);
-        frontNear = c + s > 0;
-        ns = (c - s) >= 0 ? 1f : -1f;
+        frontNear = tilt ? tT[0] + tT[1] + tT[2] * KZ > 0 : c + s > 0;
+        ns = (tilt ? tN[0] + tN[1] + tN[2] * KZ >= 0 : (c - s) >= 0) ? 1f : -1f;
         sides2[0] = -ns; sides2[1] = ns;
         // teto e área útil do teto
         if (sp.open) { roofTop = base + hb + 0.95f; rx0 = -0.22f * L; rx1 = 0.08f * L; }
