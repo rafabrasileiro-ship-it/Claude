@@ -35,7 +35,7 @@ func _physics_process(delta: float) -> void:
 		if c == owner_car and age < 1.5:
 			continue
 		if c.global_position.distance_to(global_position) < 2.6:
-			c.take_damage(22.0)
+			c.take_damage(22.0, owner_car)
 			c.velocity *= 0.5
 			queue_free()
 			return

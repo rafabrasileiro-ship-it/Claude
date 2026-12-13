@@ -3,6 +3,7 @@ extends CharacterBody3D
 ## Carro arcade com fisica vertical (rampas, saltos, quedas), arma, minas e upgrades.
 
 signal wrecked(car: Car)
+signal bonus(car: Car, text: String)
 
 const PRESETS := {
 	"buggy": {"label": "Buggy leve", "hp": 70.0, "max_speed": 46.0, "accel": 26.0, "turn": 2.7, "grip": 5.0, "size": Vector3(1.8, 0.6, 3.4)},
@@ -16,7 +17,11 @@ const UPGRADES := {
 	"exhaust": {"label": "Escapamento", "costs": [4000, 7000], "accel": [1.0, 1.08, 1.16], "max_speed": [1.0, 1.02, 1.04]},
 	"wheels": {"label": "Rodas", "costs": [6000, 9000], "turn": [1.0, 1.08, 1.16], "grip": [1.0, 1.15, 1.3]},
 	"armor": {"label": "Armadura", "costs": [7000, 12000], "hp": [1.0, 1.35, 1.75]},
+	"weapons": {"label": "Armas", "costs": [5000, 9000], "dmg": [1.0, 1.2, 1.4]},
 }
+const NITRO_TIME := 2.2
+const NITRO_MUL := 1.35
+const RESPAWN_INVULN := 2.2
 const GRAVITY := 32.0
 
 var preset := "equilibrado"
@@ -32,6 +37,16 @@ var hp := 100.0
 var max_hp := 100.0
 var ammo := 28
 var mines := 3
+var missiles := 2
+var nitro := 2
+var nitro_t := 0.0
+var invuln := 0.0
+var kills := 0
+var last_hit_by: Car = null
+var last_hit_t := -99.0
+var want_missile := false
+var want_nitro := false
+var _missile_cd := 0.0
 var money := 0
 var yaw := 0.0
 var steer := 0.0
@@ -62,12 +77,13 @@ var _shape: CollisionShape3D
 ## Estatisticas finais de um carro: base do perfil x multiplicadores dos upgrades.
 static func build_stats(p: String, lv: Dictionary) -> Dictionary:
 	var st: Dictionary = PRESETS[p].duplicate()
+	st["dmg"] = 1.0
 	for cat in UPGRADES:
 		var level: int = clampi(int(lv.get(cat, 1)), 1, 3)
 		for key in UPGRADES[cat]:
 			if key == "label" or key == "costs":
 				continue
-			st[key] = float(st[key]) * float(UPGRADES[cat][key][level - 1])
+			st[key] = float(st.get(key, 1.0)) * float(UPGRADES[cat][key][level - 1])
 	return st
 
 func setup(p: String, color: Color, nm: String, lv: Dictionary = {}) -> void:
@@ -143,13 +159,22 @@ func set_wp(new_idx: int) -> void:
 		crossings -= 1
 	wp_idx = new_idx
 
-func take_damage(amount: float) -> void:
-	if not is_alive() or finished:
+func take_damage(amount: float, by: Car = null) -> void:
+	if not is_alive() or finished or invuln > 0.0:
 		return
+	if by != null and by != self:
+		last_hit_by = by
+		last_hit_t = Time.get_ticks_msec() / 1000.0
 	hp -= amount
 	if hp <= 0.0:
 		hp = 0.0
 		wrecks += 1
+		var killer := last_hit_by
+		last_hit_by = null
+		if killer != null and Time.get_ticks_msec() / 1000.0 - last_hit_t < 6.0 and killer.is_alive():
+			killer.kills += 1
+			killer.money += 1000
+			killer.bonus.emit(killer, "Bônus de ataque! +$1000")
 		disabled_t = 2.5
 		_body.visible = false
 		collision_layer = 0
@@ -167,6 +192,7 @@ func respawn() -> void:
 	stuck_t = 0.0
 	_body.visible = true
 	collision_layer = 1
+	invuln = RESPAWN_INVULN
 
 ## Caiu no vao: perde vida e volta para antes da rampa, parado.
 func _fall_respawn() -> void:
@@ -186,6 +212,11 @@ func _fall_respawn() -> void:
 func _physics_process(delta: float) -> void:
 	_gun_cd = maxf(_gun_cd - delta, 0.0)
 	_mine_cd = maxf(_mine_cd - delta, 0.0)
+	_missile_cd = maxf(_missile_cd - delta, 0.0)
+	invuln = maxf(invuln - delta, 0.0)
+	nitro_t = maxf(nitro_t - delta, 0.0)
+	if _body != null:
+		_body.visible = is_alive() and (invuln <= 0.0 or int(invuln * 10.0) % 2 == 0)
 	if not is_alive():
 		disabled_t -= delta
 		if disabled_t <= 0.0:
@@ -195,6 +226,15 @@ func _physics_process(delta: float) -> void:
 	var spd := velocity.dot(fwd)
 	var thr := throttle
 	var top: float = float(stats["max_speed"]) * skill
+	var acc: float = float(stats["accel"])
+	if want_nitro and nitro > 0 and nitro_t <= 0.0 and not finished:
+		nitro -= 1
+		nitro_t = NITRO_TIME
+	if nitro_t > 0.0:
+		top *= NITRO_MUL
+		acc *= 2.0
+		if not finished and grounded:
+			thr = 1.0
 	if finished:
 		thr = 0.0
 		steer = 0.0
@@ -203,9 +243,9 @@ func _physics_process(delta: float) -> void:
 		thr = 0.0
 		steer_k = 0.2
 	if thr > 0.0:
-		spd += float(stats["accel"]) * thr * delta
+		spd += acc * thr * delta
 	elif thr < 0.0:
-		spd += float(stats["accel"]) * 1.6 * thr * delta
+		spd += acc * 1.6 * thr * delta
 	if grounded:
 		spd -= spd * 0.25 * delta
 	if grounded:
@@ -227,6 +267,8 @@ func _physics_process(delta: float) -> void:
 	_vertical(delta)
 	if want_fire and ammo > 0 and _gun_cd <= 0.0 and not finished:
 		_fire()
+	if want_missile and missiles > 0 and _missile_cd <= 0.0 and not finished:
+		_fire_missile()
 	if want_mine and mines > 0 and _mine_cd <= 0.0 and not finished:
 		_drop_mine()
 	if absf(velocity.length()) < 1.5 and not finished and grounded:
@@ -263,9 +305,17 @@ func _fire() -> void:
 	var p := Projectile.new()
 	get_parent().add_child(p)
 	var f := forward()
-	p.setup(self, global_position + f * 2.4, f * (velocity.dot(f) + 70.0), 6.0)
+	p.setup(self, global_position + f * 2.4, f * (velocity.dot(f) + 70.0), 6.0 * float(stats["dmg"]))
 	ammo -= 1
 	_gun_cd = 0.14
+
+func _fire_missile() -> void:
+	var p := Projectile.new()
+	get_parent().add_child(p)
+	var f := forward()
+	p.setup(self, global_position + f * 2.4, f * (maxf(velocity.dot(f), 0.0) + 45.0), 30.0 * float(stats["dmg"]), true)
+	missiles -= 1
+	_missile_cd = 0.9
 
 func _drop_mine() -> void:
 	var m := Mine.new()
@@ -293,7 +343,11 @@ func ai_drive(trk: TrackBuilder, others: Array) -> void:
 		steer = clampf(-diff * 2.2, -0.5, 0.5)
 	want_fire = false
 	want_mine = false
+	want_missile = false
+	want_nitro = false
 	var f := forward()
+	if nitro > 0 and nitro_t <= 0.0 and absf(diff) < 0.08 and grounded and trk.seg_kind[wp_idx] == TrackBuilder.K_ROAD and randf() < 0.01:
+		want_nitro = true
 	for o in others:
 		if o == self or not o.is_alive():
 			continue
@@ -303,6 +357,8 @@ func ai_drive(trk: TrackBuilder, others: Array) -> void:
 			var c := f.dot(d / dist)
 			if c > 0.96 and ammo > 0:
 				want_fire = true
+			if c > 0.93 and dist > 12.0 and missiles > 0 and randf() < 0.03:
+				want_missile = true
 			elif c < -0.9 and dist < 14.0 and mines > 0 and randf() < 0.02:
 				want_mine = true
 	if stuck_t > 2.5:
@@ -312,4 +368,4 @@ func ai_drive(trk: TrackBuilder, others: Array) -> void:
 			stuck_t = 0.0
 
 func status_text() -> String:
-	return "%s  PV %d  Munição %d  Minas %d" % [display_name, int(hp), ammo, mines]
+	return "%s  PV %d  Munição %d  Minas %d  Mísseis %d  Nitro %d" % [display_name, int(hp), ammo, mines, missiles, nitro]

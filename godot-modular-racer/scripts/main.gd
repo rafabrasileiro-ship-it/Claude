@@ -9,6 +9,14 @@ const PRIZES := [6000, 4000, 2500, 1500]
 const PICKUP_MONEY := 500
 const FINISH_GRACE := 3.0
 const CAR_PRICES := {"buggy": 0, "equilibrado": 0, "pesado": 12000, "hover": 15000}
+## Planetas: premio multiplicado, dificuldade e cores (inspirado no Metal Racing).
+const PLANETS := [
+	{"name": "Chem VI", "prize": 1.0, "skill": [0.88, 0.97], "sky": Color(0.55, 0.75, 0.95), "ground": Color(0.18, 0.36, 0.2)},
+	{"name": "Drakonis", "prize": 1.35, "skill": [0.92, 1.0], "sky": Color(0.95, 0.6, 0.35), "ground": Color(0.55, 0.3, 0.15)},
+	{"name": "Nho", "prize": 1.7, "skill": [0.96, 1.03], "sky": Color(0.75, 0.88, 1.0), "ground": Color(0.85, 0.9, 0.95)},
+	{"name": "Bogmire", "prize": 2.05, "skill": [1.0, 1.07], "sky": Color(0.5, 0.65, 0.35), "ground": Color(0.25, 0.4, 0.15)},
+]
+const LAP_BONUS := 500
 const COLORS := [Color(0.9, 0.2, 0.15), Color(0.2, 0.5, 0.95), Color(0.95, 0.75, 0.15), Color(0.6, 0.3, 0.85)]
 
 var rng := RandomNumberGenerator.new()
@@ -34,6 +42,11 @@ var menu_size := 120.0
 # economia persistente
 var save_path := "user://save.json"
 var money := 0
+var planet := 0
+var best_planet := 0
+var lap_seen := {}
+var lap_leader := {}
+var btn_planet: Button
 var owned: Array = ["buggy", "equilibrado"]
 var levels: Dictionary = {}
 
@@ -92,6 +105,8 @@ func _setup_input() -> void:
 		"fire": [KEY_SPACE],
 		"mine": [KEY_SHIFT, KEY_CTRL],
 		"brake": [KEY_DOWN, KEY_S],
+		"missile": [KEY_E],
+		"nitro": [KEY_Q],
 	}
 	for action in map:
 		if not InputMap.has_action(action):
@@ -110,6 +125,7 @@ func _setup_world() -> void:
 	env.ambient_light_color = Color(0.7, 0.72, 0.8)
 	env.ambient_light_energy = 0.7
 	var we := WorldEnvironment.new()
+	we.name = "WorldEnvironment"
 	we.environment = env
 	add_child(we)
 	var sun := DirectionalLight3D.new()
@@ -146,6 +162,7 @@ func _new_track() -> void:
 	for p in track.waypoints:
 		mn = Vector3(minf(mn.x, p.x), 0, minf(mn.z, p.z))
 		mx = Vector3(maxf(mx.x, p.x), 0, maxf(mx.z, p.z))
+	_apply_planet()
 	menu_center = (mn + mx) * 0.5
 	menu_size = maxf(mx.x - mn.x, mx.z - mn.z) * 1.1 + 40.0
 	cam_target = menu_center
@@ -234,6 +251,7 @@ func _setup_ui() -> void:
 	lbl_money = _label(mb, "", 20)
 	for k in Car.PRESETS:
 		btn_cars[k] = _button(mb, "", 42, _on_pick_car.bind(k))
+	btn_planet = _button(mb, "", 42, _on_planet)
 	lbl_msg = _label(mb, "", 16)
 	_button(mb, "OFICINA", 42, _show_workshop)
 	_button(mb, "Sortear outra pista", 42, _on_new_track)
@@ -266,11 +284,26 @@ func _show_menu() -> void:
 func _refresh_menu() -> void:
 	btn_music.text = "Música: ligada" if music_on else "Música: desligada"
 	btn_music.disabled = playlist.is_empty()
+	btn_planet.text = "Planeta: %s  (prêmio x%.2f)" % [PLANETS[planet]["name"], PLANETS[planet]["prize"]]
+	btn_planet.disabled = best_planet == 0
 	lbl_money.text = "Dinheiro: $%d   Pista #%d" % [money, seed_value]
 	for k in btn_cars:
 		btn_cars[k].text = _car_button_text(k)
 		btn_cars[k].toggle_mode = true
 		btn_cars[k].button_pressed = (k == selected)
+
+func _on_planet() -> void:
+	planet = (planet + 1) % (best_planet + 1)
+	_apply_planet()
+	_refresh_menu()
+
+func _apply_planet() -> void:
+	planet = clampi(planet, 0, mini(best_planet, PLANETS.size() - 1))
+	var env: Environment = $WorldEnvironment.environment if has_node("WorldEnvironment") else null
+	if env:
+		env.background_color = PLANETS[planet]["sky"]
+	if track:
+		track.set_ground_color(PLANETS[planet]["ground"])
 
 func _on_pick_car(k: String) -> void:
 	if not owned.has(k):
@@ -413,7 +446,8 @@ func _start_race() -> void:
 		c.setup(selected if is_p else presets[rng.randi() % presets.size()], COLORS[k], "Você" if is_p else "Rival %d" % k, lv)
 		c.is_player = is_p
 		c.track = track
-		c.skill = 1.0 if is_p else rng.randf_range(0.9, 1.0)
+		c.skill = 1.0 if is_p else rng.randf_range(PLANETS[planet]["skill"][0], PLANETS[planet]["skill"][1])
+		c.bonus.connect(_on_bonus)
 		c.lane_offset = rng.randf_range(-3.5, 3.5)
 		var slot: int = slots[k]
 		var row := slot / 2
@@ -429,6 +463,8 @@ func _start_race() -> void:
 		cars.append(c)
 		if is_p:
 			player = c
+	lap_seen.clear()
+	lap_leader.clear()
 	_place_pickups()
 	_play_music_for_race()
 	race_time = 0.0
@@ -497,6 +533,8 @@ func _update_race(delta: float) -> void:
 			c.throttle = -1.0 if Input.is_action_pressed("brake") else 1.0
 			c.want_fire = Input.is_action_pressed("fire")
 			c.want_mine = Input.is_action_pressed("mine")
+			c.want_missile = Input.is_action_pressed("missile")
+			c.want_nitro = Input.is_action_pressed("nitro")
 		else:
 			c.ai_drive(track, cars)
 		if c.is_alive():
@@ -504,6 +542,13 @@ func _update_race(delta: float) -> void:
 			if c.grounded:
 				var ri := track.respawn_index(c.wp_idx)
 				c.respawn_xf = Transform3D(Basis(Vector3.UP, _tangent_yaw(ri)), track.waypoints[ri])
+		var lp := c.crossings
+		if lp > int(lap_seen.get(c, 1)) and lp <= LAPS:
+			lap_seen[c] = lp
+			if not lap_leader.has(lp):
+				lap_leader[lp] = c
+				c.money += LAP_BONUS
+				_on_bonus(c, "Bônus de volta! +$%d" % LAP_BONUS)
 		if not c.finished and c.crossings >= LAPS + 1:
 			c.finished = true
 			c.finish_time = race_time
@@ -515,6 +560,12 @@ func _update_race(delta: float) -> void:
 		t_state += delta
 		if t_state > finish_grace or finish_order.size() == cars.size():
 			_show_results()
+
+func _on_bonus(c: Car, text: String) -> void:
+	if c.is_player and state == "racing":
+		lbl_center.text = text
+		lbl_center.add_theme_font_size_override("font_size", 32)
+		get_tree().create_timer(1.6).timeout.connect(func(): if state == "racing" and lbl_center.text == text: lbl_center.text = "")
 
 func _update_progress(c: Car, n: int) -> void:
 	var best := c.wp_idx
@@ -555,6 +606,8 @@ func _update_pickups(delta: float) -> void:
 					"ammo":
 						c.ammo = mini(c.ammo + 14, 40)
 						c.mines = mini(c.mines + 1, 5)
+						c.missiles = mini(c.missiles + 1, 4)
+						c.nitro = mini(c.nitro + 1, 3)
 					"medpack":
 						c.hp = minf(c.hp + 30.0, c.max_hp)
 					"money":
@@ -567,7 +620,7 @@ func _update_hud() -> void:
 	var rank := _ranking()
 	var pos := rank.find(player) + 1
 	var lap := clampi(player.crossings, 1, LAPS)
-	lbl_info.text = "Volta %d/%d   Posição %d/%d   %.1fs\nMunição %d   Minas %d   Dinheiro $%d" % [lap, LAPS, pos, cars.size(), race_time, player.ammo, player.mines, player.money]
+	lbl_info.text = "Volta %d/%d   Posição %d/%d   %.1fs\nMunição %d  Minas %d  Mísseis %d  Nitro %d  Dinheiro $%d" % [lap, LAPS, pos, cars.size(), race_time, player.ammo, player.mines, player.missiles, player.nitro, player.money]
 	bar_hp.max_value = player.max_hp
 	bar_hp.value = player.hp
 
@@ -575,14 +628,18 @@ func _show_results() -> void:
 	state = "results"
 	var rank := _ranking()
 	var pl := rank.find(player)
-	var prize: int = PRIZES[mini(pl, PRIZES.size() - 1)]
+	var prize: int = int(PRIZES[mini(pl, PRIZES.size() - 1)] * float(PLANETS[planet]["prize"]))
 	money += prize + player.money
+	var unlocked := ""
+	if pl == 0 and planet == best_planet and best_planet < PLANETS.size() - 1:
+		best_planet += 1
+		unlocked = "\nNovo planeta liberado: %s!" % PLANETS[best_planet]["name"]
 	_save()
 	var s := "RESULTADO\n\n"
 	for i in rank.size():
 		var c: Car = rank[i]
 		s += "%d. %s   %s\n" % [i + 1, c.display_name, ("%.1fs" % c.finish_time) if c.finished else "não terminou"]
-	s += "\nPrêmio: $%d + $%d coletados\nDinheiro total: $%d" % [prize, player.money, money]
+	s += "\nPrêmio: $%d + $%d coletados\nEliminações: %d\nDinheiro total: $%d%s" % [prize, player.money, player.kills, money, unlocked]
 	lbl_results.text = s
 	_show_screen("results")
 	touch.visible = false
@@ -599,11 +656,13 @@ func _load_save() -> void:
 			levels = d.get("levels", {})
 			music_idx = int(d.get("music_idx", 0))
 			music_on = bool(d.get("music_on", true))
+			best_planet = clampi(int(d.get("best_planet", 0)), 0, PLANETS.size() - 1)
+			planet = clampi(int(d.get("planet", 0)), 0, best_planet)
 
 func _save() -> void:
 	var f := FileAccess.open(save_path, FileAccess.WRITE)
 	if f:
-		f.store_string(JSON.stringify({"money": money, "owned": owned, "levels": levels, "music_idx": music_idx, "music_on": music_on}))
+		f.store_string(JSON.stringify({"money": money, "owned": owned, "levels": levels, "music_idx": music_idx, "music_on": music_on, "best_planet": best_planet, "planet": planet}))
 
 # ---------------------------------------------------------------- música
 ## Lê res://audio/playlist.txt (linhas "caminho|titulo"). Sem o arquivo, o jogo fica sem música.
@@ -796,6 +855,7 @@ func _run_selftest() -> void:
 	_check(all_done, "os 4 carros completam as 3 voltas com rampas e pontes")
 	_check(money > 0, "prêmio foi creditado (dinheiro=$%d)" % money)
 
+	await _test_v12()
 	print("RESULTADO FINAL: ", "PASS" if _fails == 0 else "FAIL (%d)" % _fails)
 	get_tree().quit(0 if _fails == 0 else 1)
 
@@ -803,6 +863,7 @@ func _spawn_test_car(idx: int, skill: float, preset := "equilibrado", lv := {}) 
 	_clear_race()
 	var c := Car.new()
 	c.setup(preset, Color.WHITE, "T", lv)
+	c.nitro = 0
 	c.track = track
 	c.skill = skill
 	race_root.add_child(c)
@@ -1008,3 +1069,106 @@ func _test_music() -> void:
 	_stop_music()
 	_check(not music_player.playing, "voltar ao menu para a música")
 	music_idx = 0
+
+
+## Novidades v1.2: nitro, missil teleguiado, bonus de ataque, invulnerabilidade, planetas.
+func _test_v12() -> void:
+	print("== 8. Nitro, missil, bonus de ataque, planetas")
+	_new_track()
+	var n := track.waypoints.size()
+	var base := Car.build_stats("equilibrado", {})
+	var w3 := Car.build_stats("equilibrado", {"weapons": 3})
+	_check(is_equal_approx(float(w3["dmg"]), 1.4) and is_equal_approx(float(base["dmg"]), 1.0), "upgrade de armas aumenta o dano em 40%")
+	# nitro
+	var i0 := 4
+	var c := _spawn_test_car(i0, 1.0)
+	var plain := 0.0
+	for f in 90:
+		_update_progress(c, n)
+		c.ai_drive(track, [])
+		c.want_nitro = false
+		await get_tree().physics_frame
+		plain = maxf(plain, c.velocity.length())
+	var c2 := _spawn_test_car(i0, 1.0)
+	c2.nitro = 2
+	var fast := 0.0
+	for f in 90:
+		_update_progress(c2, n)
+		c2.ai_drive(track, [])
+		c2.want_nitro = (f == 5)
+		await get_tree().physics_frame
+		fast = maxf(fast, c2.velocity.length())
+	_check(fast > plain * 1.15 and c2.nitro == 1, "nitro acelera mais que sem nitro (%.1f vs %.1f m/s) e gasta 1 carga" % [fast, plain])
+	# missil teleguiado
+	_clear_race()
+	var shooter := Car.new()
+	shooter.setup("equilibrado", Color.RED, "A", {})
+	shooter.track = track
+	var victim := Car.new()
+	victim.setup("pesado", Color.BLUE, "B", {})
+	victim.track = track
+	race_root.add_child(shooter)
+	race_root.add_child(victim)
+	var idx := 6
+	shooter.global_position = track.waypoints[idx]
+	shooter.yaw = _tangent_yaw(idx)
+	shooter.rotation.y = shooter.yaw
+	shooter.y = track.waypoints[idx].y
+	shooter.wp_idx = idx
+	victim.global_position = track.waypoints[idx + 6] + track.normal_at(idx + 6) * 2.5
+	victim.yaw = _tangent_yaw(idx + 6)
+	victim.rotation.y = victim.yaw
+	victim.y = track.waypoints[idx + 6].y
+	victim.wp_idx = idx + 6
+	victim.throttle = 0.0
+	var hp0 := victim.hp
+	shooter.want_missile = true
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	shooter.want_missile = false
+	for f in 120:
+		await get_tree().physics_frame
+	_check(shooter.missiles == 1 and victim.hp < hp0 - 15.0, "missil teleguiado acerta e causa dano em area (hp %.0f -> %.0f)" % [hp0, victim.hp])
+	# bonus de ataque
+	var got := []
+	shooter.bonus.connect(func(_c, t): got.append(t))
+	var m0 := shooter.money
+	victim.invuln = 0.0
+	victim.take_damage(5.0, shooter)
+	victim.take_damage(9999.0)
+	_check(shooter.kills == 1 and shooter.money == m0 + 1000 and got.size() == 1, "eliminar carro ferido por você rende $1000 de bônus de ataque")
+	# invulnerabilidade apos respawn
+	victim.disabled_t = 0.01
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	var hp_r := victim.hp
+	victim.take_damage(50.0, shooter)
+	_check(victim.invuln > 0.0 and victim.hp == hp_r, "carro renascido fica invulnerável por ~2s")
+	# planetas
+	best_planet = 0
+	planet = 0
+	money = 0
+	_clear_race()
+	player_ai = true
+	finish_grace = 200.0
+	_start_race()
+	for k in cars:
+		k.finished = true
+		k.crossings = 4
+	finish_order.clear()
+	cars[0].finish_time = 10.0
+	for k in range(1, cars.size()):
+		cars[k].finish_time = 10.0 + k
+	player.finish_time = 9.0
+	_show_results()
+	_check(best_planet == 1 and money >= 6000, "vencer no planeta 1 libera o planeta 2 (best_planet=%d)" % best_planet)
+	planet = 1
+	money = 0
+	_show_results()
+	_check(money >= int(6000 * 1.35) and best_planet == 2, "planeta 2 paga prêmio x1.35 (dinheiro=%d)" % money)
+	_save()
+	best_planet = 0
+	planet = 0
+	_load_save()
+	_check(best_planet == 2 and planet == 1, "planeta liberado é salvo e recarregado")
+	player_ai = false

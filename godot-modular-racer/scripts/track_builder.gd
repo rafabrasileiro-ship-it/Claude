@@ -17,6 +17,7 @@ var piece_of := PackedInt32Array()
 var piece_kinds: Array = []
 var starts: Array = []
 var length := 0.0
+var ground_mat: StandardMaterial3D
 
 func build(pieces: Array, rng: RandomNumberGenerator) -> void:
 	for c in get_children():
@@ -251,8 +252,13 @@ func _build_piers() -> void:
 func _build_ground() -> void:
 	var plane := PlaneMesh.new()
 	plane.size = Vector2(3000, 3000)
-	var mi := _add_mesh(plane, _mat(Color(0.18, 0.36, 0.2)))
+	ground_mat = _mat(Color(0.18, 0.36, 0.2))
+	var mi := _add_mesh(plane, ground_mat)
 	mi.position = Vector3(0, -0.05, 0)
+
+func set_ground_color(c: Color) -> void:
+	if ground_mat:
+		ground_mat.albedo_color = c
 
 func _build_trees(rng: RandomNumberGenerator) -> void:
 	var mn := Vector2(1e9, 1e9)
