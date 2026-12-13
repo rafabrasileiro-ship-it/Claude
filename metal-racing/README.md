@@ -68,7 +68,8 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 ## Desempenho (até 120 fps)
 
 - O ritmo vem do vsync. O jogo pede o modo de maior taxa da tela (até 120 Hz) na mesma resolução e informa 120 fps ao sistema (Android 11+). Telas acima de 120 Hz são limitadas a 120 por um limitador de prazo absoluto.
-- Se a média de tempo por quadro ficar 30% acima do período alvo (aparelho que não sustenta 120), o jogo cai sozinho para 60 fps.
+- O jogo também pede `preferredRefreshRate`, `CHANGE_FRAME_RATE_ALWAYS` (Android 12+), modo de desempenho sustentado e `appCategory=game`.
+- Se a média de tempo por quadro ficar 30% acima do período alvo em duas janelas seguidas (aparelho que não sustenta 120), o jogo cai para 60 fps e tenta voltar a 120 após 20 s (até 3 vezes).
 - A física continua em passos fixos de 1/60 s (o comportamento dos carros não muda). A pose dos carros é interpolada entre passos, então cada quadro de 8,3 ms mostra movimento novo. O tremor do vsync conta como quadro exato.
 - Partículas e rastros são emitidos a 60 por segundo, independentemente da taxa de quadros.
 - Nada é alocado por quadro no desenho da corrida: polígonos sem varargs, RectF, partículas e ordenação por profundidade reaproveitados.

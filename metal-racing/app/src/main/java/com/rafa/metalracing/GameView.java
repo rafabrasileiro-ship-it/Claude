@@ -95,7 +95,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         if (Build.VERSION.SDK_INT >= 30) {
             applyRate(h.getSurface(), 0);
         }
-        degraded = false;
+        degraded = false; retries = 0; badWin = 0;
     }
     @Override public void surfaceChanged(SurfaceHolder h, int f, int w, int hh) {
         ts = getWidth() > 0 ? w / (float) getWidth() : 1f;
@@ -139,14 +139,18 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     static final float FRAME = 1f / 60f;      // passo fixo da física (a física não muda com a taxa de quadros)
     static final int MAX_HZ = 120;
     private long frameNo; private boolean limit;
-    private float hz = 60f, rateSum; private int rateN; private boolean degraded; private int rateApplied;
+    private float hz = 60f, rateSum; private int rateN; private boolean degraded; private int rateApplied, badWin, retries; private long degradedAt;
 
     /** Informa ao sistema a taxa desejada (Android 11+). */
     private void applyRate(Surface s, int want) {
         if (Build.VERSION.SDK_INT < 30 || s == null || !s.isValid()) return;
         int w = want > 0 ? want : Math.round(hz);
         if (w == rateApplied) return;
-        try { s.setFrameRate(w, Surface.FRAME_RATE_COMPATIBILITY_FIXED_SOURCE); rateApplied = w; } catch (Exception ignored) {}
+        try {
+            if (Build.VERSION.SDK_INT >= 31) s.setFrameRate(w, Surface.FRAME_RATE_COMPATIBILITY_FIXED_SOURCE, Surface.CHANGE_FRAME_RATE_ALWAYS);
+            else s.setFrameRate(w, Surface.FRAME_RATE_COMPATIBILITY_FIXED_SOURCE);
+            rateApplied = w;
+        } catch (Exception ignored) {}
     }
 
     /** Taxa alvo: a da tela, no máximo 120. Se o aparelho não sustenta, cai para 60. */
@@ -187,7 +191,11 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             } catch (Exception ignored) {
             } finally { if (c != null) try { holder.getSurface().unlockCanvasAndPost(c); } catch (Exception ignored) {} }
             if (++frameNo % 120 == 0) {
-                if (hz > 65f && !degraded && rateN > 60 && rateSum / rateN > 1.3f / hz) degraded = true;
+                // só cai para 60 após duas janelas seguidas ruins (ignora engasgos isolados) e tenta voltar a 120 depois de 20 s
+                if (hz > 65f && !degraded && rateN > 60) {
+                    badWin = rateSum / rateN > 1.3f / hz ? badWin + 1 : 0;
+                    if (badWin >= 2) { degraded = true; degradedAt = System.nanoTime(); badWin = 0; }
+                } else if (degraded && retries < 3 && System.nanoTime() - degradedAt > 20_000_000_000L) { degraded = false; retries++; badWin = 0; }
                 rateSum = 0; rateN = 0;
                 pickRate();
             }

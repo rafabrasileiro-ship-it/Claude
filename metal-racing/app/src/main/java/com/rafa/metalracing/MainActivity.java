@@ -21,6 +21,7 @@ public class MainActivity extends Activity implements SensorEventListener {
         sm = (SensorManager) getSystemService(SENSOR_SERVICE);
         hideBars();
         preferHighHz();
+        if (android.os.Build.VERSION.SDK_INT >= 24) try { getWindow().setSustainedPerformanceMode(true); } catch (Exception ignored) {}
     }
 
     /** Pede o modo de maior taxa (até 120 Hz) na mesma resolução da tela. */
@@ -38,6 +39,7 @@ public class MainActivity extends Activity implements SensorEventListener {
             if (best != null && best.getModeId() != cur.getModeId()) {
                 WindowManager.LayoutParams lp = getWindow().getAttributes();
                 lp.preferredDisplayModeId = best.getModeId();
+                lp.preferredRefreshRate = best.getRefreshRate();
                 getWindow().setAttributes(lp);
             }
         } catch (Exception ignored) {}
