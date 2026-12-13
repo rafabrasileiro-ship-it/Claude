@@ -74,6 +74,17 @@ public class MainActivity extends Activity implements SensorEventListener {
 
     @SuppressWarnings("deprecation")
     private void hideBars() {
+        // Android 11+: API nova das barras do sistema (a barra volta só com um deslize da borda)
+        if (android.os.Build.VERSION.SDK_INT >= 30) {
+            try {
+                android.view.WindowInsetsController ic = getWindow().getInsetsController();
+                if (ic != null) {
+                    ic.setSystemBarsBehavior(android.view.WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                    ic.hide(android.view.WindowInsets.Type.systemBars());
+                }
+            } catch (Exception ignored) {}
+        }
+        // Android 7 a 10 (inclui o Galaxy S9): bandeiras clássicas de tela cheia imersiva
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN
                 | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
                 | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);

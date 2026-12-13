@@ -86,6 +86,7 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Net`, `NetSession`, `relay/relay.js` | UDP LAN + relay, lobby, snapshots 20 Hz, eventos confiáveis |
 | `MusicPlayer`, `AudioEngine`, `Announcer` | trilha em `res/raw` (MediaPlayer), mixer de efeitos, locutor com fila de prioridade (TTS + legenda) |
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
+| `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
 ### Pista de teste com looping
 A **Pista de teste** tem um looping (círculo vertical de 8 m de raio e **24 m de largura, igual à da pista**) no fim da reta de largada,
@@ -106,6 +107,24 @@ mostra a velocidade mínima. A câmera se afasta e enquadra o looping inteiro en
   e leva dano ao cair; abaixo disso ele acompanha o chão. A câmera acompanha a altura do carro em morros e saltos.
 - **Globo da Morte** (botão ao lado de "Pista de teste"): esfera de tela de metal de 12 m de raio; o carro roda por dentro, com o teto voltado ao centro.
   A volta vertical completa exige ≈ 5·g·R (≈ 142 km/h no planeta 1). Perdendo velocidade no alto ele se solta, cai e explode ao bater na gaiola.
+
+**Carro invisível no looping e no globo (corrigido na v19):** o desenho simplificado do carro nessas duas partes supunha 2 eixos de rodas;
+os chassis com 0 eixos (hover) e 1 eixo (meia-esteira) causavam um erro silencioso que apagava o carro e o resto do cenário.
+Agora o desenho aceita qualquer quantidade de eixos (hover com saias, meia-esteira com esteiras) e erros de desenho de um objeto não
+derrubam mais o quadro inteiro.
+
+### Telas e resoluções (todos os botões visíveis)
+O jogo lê a tela do aparelho a cada mudança (rotação, dobrar/abrir, janela dividida) e monta a interface numa **área útil**:
+- resolução em pixels, densidade (dp), tamanho da janela, barras do sistema, recorte da câmera (*notch*) e uma margem de 18 dp para os cantos
+  arredondados e bordas curvas (Galaxy S9);
+- a interface foi projetada para **600 × 320 dp** no mínimo; se a área útil for menor (telas pequenas, zoom do sistema), tudo é reduzido na
+  mesma proporção, e se for maior (tablets, 21:9) é só centralizada. O mundo da corrida continua preenchendo a tela inteira;
+- os botões e o HUD são desenhados e tocados nessa área útil; textos longos diminuem ou são quebrados em linhas para nunca passar do botão;
+- na corrida, os dois cantos de baixo são excluídos do gesto de voltar do Android (API 29+), para o toque nos botões não ser engolido;
+- em **Configurações** há o botão **Tamanho da interface** (Automático / Menor / Maior) e uma linha "Tela:" com o que foi lido do aparelho.
+
+Conferido em simulação (Galaxy S9 FHD+ e WQHD+, S9 com zoom grande, Pixel 5, HD 16:9, pequeno 533×320, dobrável fechado, tablet, 21:9, 4:3
+e com recorte): nenhum botão fora da tela, nenhum texto sobre botão e cada toque no centro de um botão aciona aquele botão.
 
 ### Trilha sonora
 Faixas fornecidas pelo autor do projeto, convertidas para OGG Vorbis 64 kbps com volume normalizado (`app/src/main/res/raw`).

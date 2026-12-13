@@ -44,6 +44,15 @@ final class Renderer {
 
     void resize(float w, float h, float dp) { W = w; H = h; this.dp = dp; S = baseS = h / 34f; zoom = 1f; }
 
+    /** Falhas de desenho são registradas uma vez por tipo (o laço de desenho roda a 120 quadros por segundo). */
+    private String lastFault;
+    void fault(String where, Throwable e) {
+        String key = where + ":" + e;
+        if (key.equals(lastFault)) return;
+        lastFault = key;
+        try { android.util.Log.e("MetalRacing", "falha ao desenhar " + where, e); } catch (Throwable ignored) {}
+    }
+
     float sx(float x, float y) { return W / 2f + ((x - camX) - (y - camY)) * AX * S + shakeX; }
     float sy(float x, float y, float z) { return H * 0.60f + ((x - camX) + (y - camY)) * AY * S - (z - camZ) * S * 0.95f + shakeY; }
 
@@ -339,8 +348,10 @@ final class Renderer {
         }
         for (int i = 0; i < no; i++) {
             Object o = oObj[i]; oObj[i] = null;
-            if (o instanceof float[]) drawProp(cv, (float[]) o, r.planet);
-            else drawRaceCar(cv, r, (Car) o, now);
+            try {
+                if (o instanceof float[]) drawProp(cv, (float[]) o, r.planet);
+                else drawRaceCar(cv, r, (Car) o, now);
+            } catch (RuntimeException e) { fault("objeto", e); }   // um objeto com defeito não pode apagar o resto do quadro (nem o HUD)
         }
         if (t.globe) drawGlobeFront(cv, t);
         // projéteis
@@ -599,8 +610,20 @@ final class Renderer {
         part(x, y, z, 0.28f * L, 0, ride + hb + 0.04f, 0.2f * L, bw * 0.13f, 0.04f, c.color);                          // faixa da cor do piloto
         if (c.lo.weapon[0] >= 0) part(x, y, z, 0.05f * L, 0, ride + hb + hb * 0.85f, 0.12f * L, 0.18f, 0.12f, 0xFF212121);
         float wr = Math.min(sp.wheelR, 0.8f) * 0.55f, ww = sp.wheelW * 0.5f;
-        for (int ax = 0; ax < 2; ax++) for (int sd = -1; sd <= 1; sd += 2)
-            part(x, y, z, sp.axles[ax] * L, sd * (bw / 2 + ww * 0.3f), wr, wr, ww / 2, wr, 0xFF111111);
+        if (sp.hover) {
+            // sem rodas (eixos = 0): duas saias de ar luminosas, uma de cada lado, sob a carroceria
+            for (int sd = -1; sd <= 1; sd += 2)
+                part(x, y, z, 0, sd * (bw / 2 - 0.05f), ride * 0.5f, L * 0.4f, 0.26f, Math.max(0.2f, ride * 0.45f), 0xFF00B8D4);
+        } else {
+            if (sp.tracks) {   // meia-lagarta: esteiras laterais
+                float xa = sp.trackA * L, xb = sp.trackB * L, th = Math.min(sp.wheelR, 1f) * 0.9f;
+                for (int sd = -1; sd <= 1; sd += 2)
+                    part(x, y, z, (xa + xb) / 2f, sd * (sp.W / 2f - 0.34f), th / 2f, (xb - xa) / 2f, 0.34f, th / 2f, 0xFF263238);
+            }
+            // os chassis têm 0 (hover), 1 (meia-lagarta), 2 ou 3 (caminhão) eixos: nunca assumir 2
+            for (int ax = 0; ax < sp.axles.length; ax++) for (int sd = -1; sd <= 1; sd += 2)
+                part(x, y, z, sp.axles[ax] * L, sd * (bw / 2 + ww * 0.3f), wr, wr, ww / 2, wr, 0xFF111111);
+        }
         // ordena (inserção) e desenha
         for (int i = 1; i < tfn; i++) {
             float d = tfd[i]; int col = tfc[i];

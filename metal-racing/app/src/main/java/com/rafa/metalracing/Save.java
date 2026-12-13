@@ -24,6 +24,7 @@ final class Save {
     final Loadout lo = new Loadout();
     String name = "Piloto";
     int control = 0; // 0 botões, 1 joystick, 2 inclinação
+    int uiSize = 0;  // tamanho da interface: 0 automático, 1 menor, 2 maior (ScreenInfo.USER_SCALE)
     boolean autoGas = true, voice = true;
     int song = 0;
     float musicVol = 0.5f, sfxVol = 0.8f;
@@ -81,7 +82,7 @@ final class Save {
             JSONObject o = new JSONObject(s);
             cash = o.optInt("cash", cash); planet = o.optInt("planet"); div = o.optInt("div"); race = o.optInt("race");
             points = o.optInt("points"); maxPlanet = o.optInt("maxPlanet"); name = o.optString("name", name);
-            control = o.optInt("control"); autoGas = o.optBoolean("autoGas", true); voice = o.optBoolean("voice", true);
+            control = o.optInt("control"); uiSize = Math.max(0, Math.min(2, o.optInt("uiSize"))); autoGas = o.optBoolean("autoGas", true); voice = o.optBoolean("voice", true);
             song = o.optInt("song"); musicVol = (float) o.optDouble("musicVol", 0.5); sfxVol = (float) o.optDouble("sfxVol", 0.8);
             relayHost = o.optString("relay", ""); lastPlace = o.optInt("lastPlace", 3);
             JSONArray a = o.optJSONArray("ownCh"); if (a != null) for (int i = 0; i < a.length() && i < ownChassis.length; i++) ownChassis[i] = a.getBoolean(i);
@@ -108,7 +109,7 @@ final class Save {
             sync();
             JSONObject o = new JSONObject();
             o.put("cash", cash).put("planet", planet).put("div", div).put("race", race).put("points", points)
-                    .put("maxPlanet", maxPlanet).put("name", name).put("control", control).put("autoGas", autoGas)
+                    .put("maxPlanet", maxPlanet).put("name", name).put("control", control).put("uiSize", uiSize).put("autoGas", autoGas)
                     .put("voice", voice).put("song", song).put("musicVol", musicVol).put("sfxVol", sfxVol)
                     .put("relay", relayHost).put("lastPlace", lastPlace).put("started", started);
             JSONArray a = new JSONArray(); for (boolean b : ownChassis) a.put(b); o.put("ownCh", a);

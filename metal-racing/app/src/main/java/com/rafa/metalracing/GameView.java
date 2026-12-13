@@ -36,12 +36,19 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     final Renderer rd = new Renderer();
     final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG), tp = new Paint(Paint.ANTI_ALIAS_FLAG);
     final Path path = new Path();
-    final float density; float dp;
+    float density, dp;
     /** Pixels do buffer por pixel da tela (o buffer pode ser menor que a tela, ver surfaceChanged). */
     float ts = 1f;
     final android.graphics.Matrix touchM = new android.graphics.Matrix();
     Thread thread; volatile boolean running; SurfaceHolder holder;
-    int W, H;
+    /**
+     * Área útil da interface: W×H px do buffer, com origem em (ox, oy). Menus e HUD são desenhados e tocados nesse
+     * espaço (veja ScreenInfo); o mundo da corrida e o fundo usam o buffer inteiro (bufW×bufH).
+     */
+    int W, H, bufW, bufH;
+    float ox, oy;
+    final ScreenInfo scr = new ScreenInfo();
+    int insL, insT, insR, insB;   // recortes de câmera e barras do sistema (px reais da tela)
     St st = St.MENU;
     double now;
 
@@ -98,11 +105,45 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         degraded = false; retries = 0; badWin = 0;
     }
     @Override public void surfaceChanged(SurfaceHolder h, int f, int w, int hh) {
-        ts = getWidth() > 0 ? w / (float) getWidth() : 1f;
-        dp = density * ts;
-        touchM.setScale(ts, ts);
-        W = w; H = hh; rd.resize(w, hh, dp); layoutControls();
+        bufW = w; bufH = hh;
+        if (Build.VERSION.SDK_INT >= 23) { try { readInsets(getRootWindowInsets()); } catch (Exception ignored) {} }
+        applyScreen(getWidth(), getHeight());
         if (thread == null) { running = true; thread = new Thread(this, "game"); thread.start(); }
+    }
+
+    /** Recortes (notch) e barras do sistema visíveis: a interface fica fora deles. */
+    @Override public android.view.WindowInsets onApplyWindowInsets(android.view.WindowInsets in) {
+        if (readInsets(in) && bufW > 0) applyScreen(getWidth(), getHeight());
+        return super.onApplyWindowInsets(in);
+    }
+
+    @SuppressWarnings("deprecation")
+    private boolean readInsets(android.view.WindowInsets in) {
+        if (in == null) return false;
+        int l = in.getSystemWindowInsetLeft(), t = in.getSystemWindowInsetTop(), r = in.getSystemWindowInsetRight(), b = in.getSystemWindowInsetBottom();
+        if (Build.VERSION.SDK_INT >= 28) {
+            android.view.DisplayCutout dc = in.getDisplayCutout();
+            if (dc != null) { l = Math.max(l, dc.getSafeInsetLeft()); t = Math.max(t, dc.getSafeInsetTop()); r = Math.max(r, dc.getSafeInsetRight()); b = Math.max(b, dc.getSafeInsetBottom()); }
+        }
+        boolean ch = l != insL || t != insT || r != insR || b != insB;
+        insL = l; insT = t; insR = r; insB = b;
+        return ch;
+    }
+
+    /** Lê a densidade do aparelho e recalcula a área útil, a escala (dp) e os controles. */
+    void applyScreen(int viewW, int viewH) {
+        try { density = act.getResources().getDisplayMetrics().density; } catch (Exception ignored) {}
+        ScreenInfo s = scr;
+        s.viewW = viewW > 0 ? viewW : bufW; s.viewH = viewH > 0 ? viewH : bufH;
+        s.bufW = bufW; s.bufH = bufH; s.density = density;
+        s.cutL = insL; s.cutT = insT; s.cutR = insR; s.cutB = insB;
+        s.pref = ScreenInfo.USER_SCALE[Math.max(0, Math.min(2, save.uiSize))];
+        s.compute();
+        ts = s.ts; dp = s.dp; ox = s.ox; oy = s.oy; W = Math.round(s.uw); H = Math.round(s.uh);
+        touchM.setScale(ts, ts);
+        rd.resize(bufW, bufH, dp);
+        layoutControls();
+        android.util.Log.i("MetalRacing", "tela: " + s.describe());
     }
     @Override public void surfaceDestroyed(SurfaceHolder h) { stopThread(); }
 
@@ -126,6 +167,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
 
     void go(St s) {
         st = s; scroll = 0; tapX = -1;
+        updateGestureExclusion();
         music.setList(musicList());
         if (s == St.LOBBY && lobbyMode == 0 && disc == null) disc = new Net.Discovery();
         if (s != St.LOBBY && disc != null) { disc.close(); disc = null; }
@@ -315,7 +357,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         tiltBase = tilt; tiltCal = true;
         st = St.RACE; scroll = 0;
         music.setList(MusicPlayer.RACE);
-        rd.resize(W, H, dp); layoutControls();
+        rd.resize(bufW, bufH, dp); layoutControls();
         ann.say(1, "Welcome to " + race.pl.name + "!");
         for (int i = 0; i < C_COUNT; i++) { ctl[i] = false; prevCtl[i] = false; }
     }
@@ -391,7 +433,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         int a = e.getActionMasked();
         if (st == St.RACE && !paused) { raceTouch(e); return true; }
         if (st == St.RACE && paused) { /* menu de pausa usa toques simples */ }
-        float x = e.getX(), y = e.getY();
+        float x = e.getX() - ox, y = e.getY() - oy;   // toque no espaço da interface (área útil)
         if (a == MotionEvent.ACTION_DOWN) { downX = x; downY = y; lastY = y; dragging = false; }
         else if (a == MotionEvent.ACTION_MOVE) {
             if (Math.abs(y - downY) > 12 * dp) dragging = true;
@@ -408,7 +450,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         boolean tapPause = false;
         for (int i = 0; i < e.getPointerCount(); i++) {
             if (up == 0 || i == skip) continue;
-            float x = e.getX(i), y = e.getY(i);
+            float x = e.getX(i) - ox, y = e.getY(i) - oy;
             boolean hit = false;
             for (int k = 0; k < C_COUNT; k++) {
                 if (k == C_GAS && save.autoGas) continue;
@@ -431,47 +473,76 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         return false;
     }
 
+    float ck = 1f;   // escala do conjunto de botões da corrida (diminui em telas baixas para não passar do topo)
+
     void layoutControls() {
-        float b = 96 * dp;
-        float m = 14 * dp;
+        float hd = H / dp;
+        ck = Math.max(0.7f, Math.min(1f, (hd - 86f) / 248f));
+        float d = dp * ck, m = 4 * dp, b = 96 * d;
         ctlR[C_L].set(m, H - m - b, m + b, H - m);
-        ctlR[C_R].set(m + b + 14 * dp, H - m - b, m + b * 2 + 14 * dp, H - m);
-        float fx = W - 104 * dp, fy = H - 96 * dp, fr = 54 * dp, sr = 40 * dp;
+        ctlR[C_R].set(m + b + 12 * d, H - m - b, m + b * 2 + 12 * d, H - m);
+        float fx = W - m - 54 * d, fy = H - m - 76 * d, fr = 54 * d, sr = 40 * d;
         ctlR[C_FIRE].set(fx - fr, fy - fr, fx + fr, fy + fr);
-        setCircle(C_ORD, fx - 96 * dp, fy - 74 * dp, sr);
-        setCircle(C_REAR, fx - 112 * dp, fy + 12 * dp, sr);
-        setCircle(C_UTIL, fx + 6 * dp, fy - 112 * dp, sr);
-        setCircle(C_BRK, fx - 214 * dp, fy + 30 * dp, 46 * dp);
-        setCircle(C_GAS, fx - 214 * dp, fy - 62 * dp, 46 * dp);
-        ctlR[C_PAUSE].set(W - 52 * dp, 8 * dp, W - 8 * dp, 52 * dp);
+        setCircle(C_ORD, fx - 96 * d, fy - 74 * d, sr);
+        setCircle(C_REAR, fx - 112 * d, fy + 12 * d, sr);
+        setCircle(C_UTIL, fx + 6 * d, fy - 112 * d, sr);
+        setCircle(C_BRK, fx - 214 * d, fy + 30 * d, 46 * d);
+        setCircle(C_GAS, fx - 214 * d, fy - 62 * d, 46 * d);
+        ctlR[C_PAUSE].set(W - 44 * dp, 2 * dp, W - 2 * dp, 44 * dp);
+        updateGestureExclusion();
     }
     void setCircle(int k, float cx, float cy, float r) { ctlR[k].set(cx - r, cy - r, cx + r, cy + r); }
+
+    /** Android 10+: na corrida, os cantos de baixo (onde ficam os botões) não disparam o gesto de voltar. */
+    void updateGestureExclusion() {
+        if (Build.VERSION.SDK_INT < 29 || getWidth() <= 0) return;
+        final boolean racing = st == St.RACE;
+        final int vw = getWidth(), vh = getHeight();
+        final int h = Math.min(vh, Math.round(200 * density));
+        final int wl = Math.round((ox + 240 * dp) / ts), wr = Math.round((ox + W - 340 * dp) / ts);
+        post(() -> {
+            try {
+                java.util.ArrayList<android.graphics.Rect> r = new java.util.ArrayList<>();
+                if (racing) { r.add(new android.graphics.Rect(0, vh - h, wl, vh)); r.add(new android.graphics.Rect(Math.max(0, wr), vh - h, vw, vh)); }
+                setSystemGestureExclusionRects(r);
+            } catch (Exception ignored) {}
+        });
+    }
+
 
     // ================================================================ desenho
     void draw(Canvas c, float dt) {
         float tx = tapX, ty = tapY; // snapshot
-        if (st == St.RACE && race != null) { drawRaceScreen(c, dt); }
-        else {
+        if (st == St.RACE && race != null) {
+            // o mundo usa o buffer inteiro; se algo falhar nele, o HUD (botões) continua sendo desenhado
+            try { rd.drawRace(c, race, me, paused ? 0f : dt, now); } catch (RuntimeException e) { rd.fault("corrida", e); }
+            c.save(); c.translate(ox, oy);
+            try { if (paused) drawPause(c); else drawHud(c); } catch (RuntimeException e) { rd.fault("HUD", e); }
+        } else {
             drawBackdrop(c);
-            switch (st) {
-                case MENU: drawMenu(c); break;
-                case CAMPAIGN: drawCampaign(c); break;
-                case PICK_CAR: drawPickCar(c); break;
-                case PICK_WEAPON: drawPickWeapon(c); break;
-                case WORKSHOP: drawWorkshop(c); break;
-                case LOBBY: drawLobby(c); break;
-                case SETTINGS: drawSettings(c); break;
-                case PODIUM: drawPodium(c); break;
-                default: break;
-            }
+            c.save(); c.translate(ox, oy);
+            try {
+                switch (st) {
+                    case MENU: drawMenu(c); break;
+                    case CAMPAIGN: drawCampaign(c); break;
+                    case PICK_CAR: drawPickCar(c); break;
+                    case PICK_WEAPON: drawPickWeapon(c); break;
+                    case WORKSHOP: drawWorkshop(c); break;
+                    case LOBBY: drawLobby(c); break;
+                    case SETTINGS: drawSettings(c); break;
+                    case PODIUM: drawPodium(c); break;
+                    default: break;
+                }
+            } catch (RuntimeException e) { rd.fault("tela " + st, e); }
         }
         if (toastT > 0 && toast != null) {
             tp.setTextAlign(Paint.Align.CENTER); tp.setTextSize(16 * dp);
-            float w = tp.measureText(toast) + 36 * dp;
+            float w = Math.min(W - 16 * dp, tp.measureText(toast) + 36 * dp);
             p.setColor(0xDD000000); p.setStyle(Paint.Style.FILL);
             c.drawRoundRect(rr(W / 2f - w / 2, H * 0.82f, W / 2f + w / 2, H * 0.82f + 40 * dp), 12 * dp, 12 * dp, p);
-            tp.setColor(0xFFFFFFFF); c.drawText(toast, W / 2f, H * 0.82f + 27 * dp, tp);
+            textFit(c, toast, W / 2f, H * 0.82f + 27 * dp, 16, 0xFFFFFFFF, Paint.Align.CENTER, w - 20 * dp);
         }
+        c.restore();
         if (tapX == tx && tapY == ty) tapX = -1; // tap não consumido some após um frame
     }
 
@@ -479,13 +550,18 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     private final RectF tmpR = new RectF();
     /** RectF reaproveitado: só para uso imediato numa chamada de desenho. */
     RectF rr(float l, float t, float r, float b) { tmpR.set(l, t, r, b); return tmpR; }
-    private LinearGradient bgGrad, titleGrad; private int gradH = -1;
+    private LinearGradient bgGrad, titleGrad; private int gradH = -1; private float titleKey = -1;
     private final java.util.HashMap<Long, LinearGradient> btnGrad = new java.util.HashMap<>();
     private void grads() {
-        if (gradH == H) return;
-        gradH = H; btnGrad.clear();
-        bgGrad = new LinearGradient(0, 0, 0, H, 0xFF14060A, 0xFF2B0F10, Shader.TileMode.CLAMP);
-        titleGrad = new LinearGradient(0, H * 0.1f, 0, H * 0.3f, 0xFFFFFFFF, 0xFFFF3D00, Shader.TileMode.CLAMP);
+        if (gradH == bufH) return;
+        gradH = bufH; btnGrad.clear();
+        bgGrad = new LinearGradient(0, 0, 0, bufH, 0xFF14060A, 0xFF2B0F10, Shader.TileMode.CLAMP);
+    }
+    /** Degradê do título (branco no alto, laranja na base), na linha de base e no tamanho dados. */
+    private LinearGradient titleGradient(float base, float size) {
+        float key = base * 1000f + size;
+        if (titleGrad == null || key != titleKey) { titleGrad = new LinearGradient(0, base - size * 0.8f, 0, base, 0xFFFFFFFF, 0xFFFF3D00, Shader.TileMode.CLAMP); titleKey = key; }
+        return titleGrad;
     }
     /** Degradê vertical de botão em coordenadas locais (0..h), guardado por cor e altura. */
     private LinearGradient btnGradient(int color, float h) {
@@ -499,35 +575,61 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     void drawBackdrop(Canvas c) {
         grads();
         p.setShader(bgGrad);
-        p.setStyle(Paint.Style.FILL); c.drawRect(0, 0, W, H, p); p.setShader(null);
+        p.setStyle(Paint.Style.FILL); c.drawRect(0, 0, bufW, bufH, p); p.setShader(null);
         // faixas metálicas em movimento
         p.setColor(0x14FF3D00);
         for (int i = 0; i < 9; i++) {
-            float off = (float) ((now * 40 + i * 140 * dp) % (W + 400 * dp)) - 200 * dp;
-            path.rewind(); path.moveTo(off, H); path.lineTo(off + 90 * dp, H); path.lineTo(off + 300 * dp, 0); path.lineTo(off + 210 * dp, 0); path.close(); c.drawPath(path, p);
-        }
-        // carro girando decorativo
-        if (st == St.MENU || st == St.CAMPAIGN) {
-            rd.camX = 0; rd.camY = 0; rd.camZ = 0; rd.S = H / 26f; rd.shakeX = rd.shakeY = 0;
-            c.save(); c.translate(W * 0.74f, H * 0.14f);
-            rd.drawCarModel(c, 0, 0, 0, turn, save.lo, NetSession.SLOT_COLORS[0], now, false);
-            c.restore(); rd.S = H / 34f;
+            float off = (float) ((now * 40 + i * 140 * dp) % (bufW + 400 * dp)) - 200 * dp;
+            path.rewind(); path.moveTo(off, bufH); path.lineTo(off + 90 * dp, bufH); path.lineTo(off + 300 * dp, 0); path.lineTo(off + 210 * dp, 0); path.close(); c.drawPath(path, p);
         }
     }
 
+    /** Modelo do carro (isométrico) com o ponto do chão em (cx, cy) do canvas; s = pixels por metro. */
+    void carAt(Canvas c, float cx, float cy, float s, float yaw, Loadout l) {
+        rd.camX = 0; rd.camY = 0; rd.camZ = 0; rd.S = s; rd.shakeX = rd.shakeY = 0;
+        c.save(); c.translate(cx - rd.W / 2f, cy - rd.H * 0.60f);
+        rd.drawCarModel(c, 0, 0, 0, yaw, l, NetSession.SLOT_COLORS[0], now, false);
+        c.restore(); rd.S = rd.baseS;
+    }
+
+    /** Gancho de teste (nulo no jogo): informa cada texto e botão desenhado, para conferir se tudo cabe na tela. */
+    interface Probe { void text(String s, float x, float y, float sizePx, float widthPx, Paint.Align al, boolean label, boolean list); void button(String label, float x, float y, float w, float h, boolean list, boolean hit); }
+    Probe probe;
+    private boolean inButton, inList;
+    private float pk = 1f, pox, poy;   // transformação (escala + deslocamento) do painel em desenho, só para o gancho de teste
+    void probeXform(float k, float x, float y) { pk = k; pox = x; poy = y; }
+
     void text(Canvas c, String s, float x, float y, float size, int color, Paint.Align al) {
-        tp.setTextSize(size * dp); tp.setTextAlign(al); tp.setColor(0xAA000000); c.drawText(s, x + 1.5f * dp, y + 1.5f * dp, tp); tp.setColor(color); c.drawText(s, x, y, tp);
+        tp.setTextSize(size * dp); tp.setTextAlign(al);
+        if (probe != null) probe.text(s, x * pk + pox, y * pk + poy, size * dp * pk, tp.measureText(s) * pk, al, inButton, inList);
+        tp.setColor(0xAA000000); c.drawText(s, x + 1.5f * dp, y + 1.5f * dp, tp); tp.setColor(color); c.drawText(s, x, y, tp);
+    }
+
+    /** Texto que encolhe (até 60%) para caber em maxW px; o que ainda não couber é cortado com reticências. */
+    void textFit(Canvas c, String s, float x, float y, float size, int color, Paint.Align al, float maxW) {
+        tp.setTextSize(size * dp);
+        float w = tp.measureText(s), k = w > maxW ? Math.max(0.6f, maxW / w) : 1f;
+        if (w * k > maxW + 0.5f) {
+            tp.setTextSize(size * k * dp);
+            int n = s.length();
+            while (n > 1 && tp.measureText(s.substring(0, n) + "…") > maxW) n--;
+            s = s.substring(0, n) + "…";
+        }
+        text(c, s, x, y, size * k, color, al);
     }
 
     boolean button(Canvas c, String label, float x, float y, float w, float h, int color) {
         boolean hit = tapIn(x, y, w, h);
+        if (probe != null) probe.button(label, x, y, w, h, inList, hit);
         p.setStyle(Paint.Style.FILL);
         p.setShader(btnGradient(color, h));
         c.save(); c.translate(x, y); c.drawRoundRect(rr(0, 0, w, h), 10 * dp, 10 * dp, p); c.restore(); p.setShader(null);
         p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2 * dp); p.setColor(0x66FFFFFF); c.drawRoundRect(rr(x, y, x + w, y + h), 10 * dp, 10 * dp, p);
-        float size = 17; tp.setTextSize(size * dp);
-        while (tp.measureText(label) > w - 12 * dp && size > 9) { size -= 1; tp.setTextSize(size * dp); }
-        text(c, label, x + w / 2, y + h / 2 + size * 0.36f * dp, size, 0xFFFFFFFF, Paint.Align.CENTER);
+        float size = Math.min(17f, h / dp * 0.4f); tp.setTextSize(size * dp);
+        while (tp.measureText(label) > w - 12 * dp && size > 8) { size -= 0.5f; tp.setTextSize(size * dp); }
+        inButton = true;
+        textFit(c, label, x + w / 2, y + h / 2 + size * 0.36f * dp, size, 0xFFFFFFFF, Paint.Align.CENTER, w - 8 * dp);
+        inButton = false;
         if (hit) audio.play(Race.SFX_PICK);
         return hit;
     }
@@ -538,42 +640,48 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
 
     // ---------------------------------------------------------------- MENU
     void drawMenu(Canvas c) {
-        tp.setTextSize(52 * dp); tp.setTextAlign(Paint.Align.LEFT);
-        grads();
-        tp.setShader(titleGrad);
-        tp.setColor(0xFFFFFFFF); c.drawText("METAL RACING", 36 * dp, H * 0.24f, tp); tp.setShader(null); p.setShader(null);
-        text(c, "Combate • Corrida • Heavy Metal", 40 * dp, H * 0.24f + 26 * dp, 14, 0xFFFFAB91, Paint.Align.LEFT);
-        text(c, money(save.cash), 40 * dp, H * 0.24f + 54 * dp, 20, 0xFF69F0AE, Paint.Align.LEFT);
-        float bw = Math.min(300 * dp, W * 0.42f), bh = 50 * dp, x = 36 * dp, y = H * 0.40f, g = 10 * dp;
-        if (button(c, save.started ? "CAMPANHA" : "NOVA CAMPANHA", x, y, bw, bh, 0xFFD84315)) { if (save.started) go(St.CAMPAIGN); else startNewGame(); }
-        if (button(c, "MULTIPLAYER (1-4)", x, y + (bh + g), bw, bh, 0xFF1565C0)) { lobbyMode = 0; closeNet(); go(St.LOBBY); }
-        if (button(c, "OFICINA", x, y + (bh + g) * 2, bw, bh, 0xFF6A1B9A)) { if (save.started) openWorkshop(false); else startNewGame(); }
-        if (button(c, "CONFIGURAÇÕES", x, y + (bh + g) * 3, bw, bh, 0xFF455A64)) go(St.SETTINGS);
-        text(c, "♪ " + music.title(), W - 20 * dp, H - 16 * dp, 12, 0xFFBDBDBD, Paint.Align.RIGHT);
+        float hd = H / dp, ty = Math.max(54f, Math.min(88f, hd * 0.2f));
+        carAt(c, W * 0.74f, H * 0.56f, Math.min(H / 9f, W / 14f), turn, save.lo);
+        tp.setTextSize(50 * dp); tp.setTextAlign(Paint.Align.LEFT);
+        tp.setShader(titleGradient(ty * dp, 50 * dp));
+        tp.setColor(0xFFFFFFFF); c.drawText("METAL RACING", 6 * dp, ty * dp, tp); tp.setShader(null); p.setShader(null);
+        text(c, "Combate • Corrida • Heavy Metal", 8 * dp, (ty + 22) * dp, 14, 0xFFFFAB91, Paint.Align.LEFT);
+        text(c, money(save.cash), 8 * dp, (ty + 46) * dp, 20, 0xFF69F0AE, Paint.Align.LEFT);
+        // 4 botões na vertical: a altura se ajusta ao espaço que sobra (celulares de 360 dp de altura)
+        float g = 8 * dp, y0 = (ty + 60) * dp, bw = Math.min(300 * dp, W * 0.46f), x = 6 * dp;
+        float bh = Math.max(34 * dp, Math.min(50 * dp, (H - y0 - 3 * g) / 4f));
+        if (button(c, save.started ? "CAMPANHA" : "NOVA CAMPANHA", x, y0, bw, bh, 0xFFD84315)) { if (save.started) go(St.CAMPAIGN); else startNewGame(); }
+        if (button(c, "MULTIPLAYER (1-4)", x, y0 + (bh + g), bw, bh, 0xFF1565C0)) { lobbyMode = 0; closeNet(); go(St.LOBBY); }
+        if (button(c, "OFICINA", x, y0 + (bh + g) * 2, bw, bh, 0xFF6A1B9A)) { if (save.started) openWorkshop(false); else startNewGame(); }
+        if (button(c, "CONFIGURAÇÕES", x, y0 + (bh + g) * 3, bw, bh, 0xFF455A64)) go(St.SETTINGS);
+        text(c, "♪ " + music.title(), W - 4 * dp, H - 4 * dp, 12, 0xFFBDBDBD, Paint.Align.RIGHT);
     }
 
     // ---------------------------------------------------------------- CAMPANHA
     void drawCampaign(Canvas c) {
         Catalog.Planet pl = Catalog.PLANETS[save.planet];
-        float x = 36 * dp;
-        text(c, "PLANETA " + (save.planet + 1) + ": " + pl.name.toUpperCase(), x, 56 * dp, 30, pl.accent | 0xFF000000, Paint.Align.LEFT);
-        text(c, pl.theme + (pl.gravity < 1 ? "  •  gravidade " + pl.gravity + "g" : ""), x, 82 * dp, 15, 0xFFE0E0E0, Paint.Align.LEFT);
-        text(c, Catalog.DIV_NAME[save.div] + " — corrida " + (save.race + 1) + "/" + Catalog.racesIn(save.div), x, 118 * dp, 20, 0xFFFFFFFF, Paint.Align.LEFT);
-        text(c, "Pontos: " + save.points + " / " + Catalog.pointsNeeded(save.div) + " para avançar", x, 144 * dp, 16, 0xFFFFD54F, Paint.Align.LEFT);
-        text(c, "Prêmio 1º lugar: " + money(Save.prize(1, save.planet)) + "   •   Seu dinheiro: " + money(save.cash), x, 168 * dp, 14, 0xFF69F0AE, Paint.Align.LEFT);
-        text(c, "Carro: " + save.lo.ch().name + "   •   Armas: " + save.weaponCount() + "/3   •   Largada: " + Math.max(1, Math.min(4, 5 - save.lastPlace)) + "º", x, 190 * dp, 14, 0xFFB0BEC5, Paint.Align.LEFT);
-        float bw = Math.min(280 * dp, W * 0.4f), bh = 48 * dp, y = H * 0.50f, g = 10 * dp;
-        if (button(c, "PRÓXIMA CORRIDA ▶", x, y, bw, bh, 0xFFD84315)) openWorkshop(true);
-        if (button(c, "OFICINA", x, y + bh + g, bw, bh, 0xFF6A1B9A)) openWorkshop(false);
-        if (button(c, "PISTA DE TESTE", x, y + (bh + g) * 2, bw, bh, 0xFF00897B)) startRace(1);
-        if (button(c, "GLOBO DA MORTE", x + bw + 24 * dp, y + (bh + g) * 2, 280 * dp, bh, 0xFFB71C1C)) startRace(3);
-        if (button(c, "VOLTAR", x, y + (bh + g) * 3, bw, bh, 0xFF455A64)) go(St.MENU);
-        // seletor de planeta
-        float sx0 = x + bw + 24 * dp;
+        carAt(c, W * 0.82f, H * 0.34f, Math.min(H / 12f, W / 20f), turn, save.lo);
+        float x = 6 * dp;
+        text(c, "PLANETA " + (save.planet + 1) + ": " + pl.name.toUpperCase(), x, 30 * dp, 28, pl.accent | 0xFF000000, Paint.Align.LEFT);
+        text(c, pl.theme + (pl.gravity < 1 ? "  •  gravidade " + pl.gravity + "g" : ""), x, 52 * dp, 14, 0xFFE0E0E0, Paint.Align.LEFT);
+        text(c, Catalog.DIV_NAME[save.div] + " — corrida " + (save.race + 1) + "/" + Catalog.racesIn(save.div), x, 80 * dp, 19, 0xFFFFFFFF, Paint.Align.LEFT);
+        text(c, "Pontos: " + save.points + " / " + Catalog.pointsNeeded(save.div) + " para avançar", x, 102 * dp, 15, 0xFFFFD54F, Paint.Align.LEFT);
+        text(c, "Prêmio 1º lugar: " + money(Save.prize(1, save.planet)) + "   •   Seu dinheiro: " + money(save.cash), x, 122 * dp, 13, 0xFF69F0AE, Paint.Align.LEFT);
+        text(c, "Carro: " + save.lo.ch().name + "   •   Armas: " + save.weaponCount() + "/3   •   Largada: " + Math.max(1, Math.min(4, 5 - save.lastPlace)) + "º", x, 140 * dp, 13, 0xFFB0BEC5, Paint.Align.LEFT);
+        // 3 linhas × 2 colunas de botões, encostadas embaixo (cabem em 320 dp de altura)
+        float g = 8 * dp, bh = Math.max(38 * dp, Math.min(46 * dp, H * 0.13f)), bw = Math.min(270 * dp, W * 0.42f);
+        float y0 = Math.min(H - (3 * bh + 2 * g), Math.max(156 * dp, H * 0.5f));
+        if (button(c, "PRÓXIMA CORRIDA ▶", x, y0, bw, bh, 0xFFD84315)) openWorkshop(true);
+        if (button(c, "OFICINA", x, y0 + bh + g, bw, bh, 0xFF6A1B9A)) openWorkshop(false);
+        if (button(c, "VOLTAR", x, y0 + (bh + g) * 2, bw, bh, 0xFF455A64)) go(St.MENU);
+        float x2 = x + bw + 16 * dp, w2 = Math.min(270 * dp, W - x2 - 4 * dp);
         if (save.maxPlanet > 0) {
-            if (button(c, "◀ Planeta", sx0, y, 130 * dp, 44 * dp, 0xFF37474F) && save.planet > 0) { save.planet--; save.div = 0; save.race = 0; save.points = 0; save.save(); }
-            if (button(c, "Planeta ▶", sx0 + 140 * dp, y, 130 * dp, 44 * dp, 0xFF37474F) && save.planet < save.maxPlanet) { save.planet++; save.div = 0; save.race = 0; save.points = 0; save.save(); }
+            float hw = (w2 - 8 * dp) / 2;
+            if (button(c, "◀ Planeta", x2, y0, hw, bh, 0xFF37474F) && save.planet > 0) { save.planet--; save.div = 0; save.race = 0; save.points = 0; save.save(); }
+            if (button(c, "Planeta ▶", x2 + hw + 8 * dp, y0, hw, bh, 0xFF37474F) && save.planet < save.maxPlanet) { save.planet++; save.div = 0; save.race = 0; save.points = 0; save.save(); }
         }
+        if (button(c, "PISTA DE TESTE", x2, y0 + bh + g, w2, bh, 0xFF00897B)) startRace(1);
+        if (button(c, "GLOBO DA MORTE", x2, y0 + (bh + g) * 2, w2, bh, 0xFFB71C1C)) startRace(3);
     }
 
     // ---------------------------------------------------------------- ESCOLHA DE CARRO / ARMA E OFICINA
@@ -606,13 +714,10 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
 
     /** Plataforma giratória com o carro. */
     void turntable(Canvas c, float cx, float cy, float scale, Loadout l) {
-        rd.camX = 0; rd.camY = 0; rd.camZ = 0; rd.S = scale; rd.shakeX = rd.shakeY = 0;
         float r = scale * 4.0f;
         p.setStyle(Paint.Style.FILL); p.setColor(0x66000000); c.drawOval(rr(cx - r, cy - r * 0.5f + scale * 0.3f, cx + r, cy + r * 0.5f + scale * 0.6f), p);
         p.setColor(0x33FF8A65); c.drawOval(rr(cx - r * 0.86f, cy - r * 0.43f + scale * 0.3f, cx + r * 0.86f, cy + r * 0.43f + scale * 0.4f), p);
-        c.save(); c.translate(cx - W / 2f, cy - H * 0.60f + scale * 0.6f);
-        rd.drawCarModel(c, 0, 0, 0, turn, l, NetSession.SLOT_COLORS[0], now, false);
-        c.restore(); rd.S = H / 34f;
+        carAt(c, cx, cy + scale * 0.6f, scale, turn, l);
     }
 
     void panel(Canvas c, float x, float y, float w, float h) {
@@ -627,55 +732,91 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         p.setColor(col); c.drawRoundRect(rr(bx, y + 3 * dp, bx + bw * Math.max(0.05f, Math.min(1f, v)), y + 3 * dp + bh), 5 * dp, 5 * dp, p);
     }
 
-    /** Quebra o texto em linhas que cabem em w. */
-    void para(Canvas c, String s, float x, float y, float w, float size, int color) {
-        tp.setTextSize(size * dp);
-        String[] words = s.split(" "); StringBuilder line = new StringBuilder();
-        for (String wd : words) {
-            String t = line.length() == 0 ? wd : line + " " + wd;
-            if (tp.measureText(t) > w && line.length() > 0) { text(c, line.toString(), x, y, size, color, Paint.Align.LEFT); y += size * 1.35f * dp; line = new StringBuilder(wd); }
-            else line = new StringBuilder(t);
+    /** Quebra o texto em linhas de até w px (tamanho em dp); passando de maxLines, a última linha termina em "…". Resultado em wrapBuf. */
+    private final java.util.ArrayList<String> wrapBuf = new java.util.ArrayList<>();
+
+    /** Corta o texto com reticências para caber em w px (o tamanho do texto já deve estar em tp). */
+    String cut(String s, float w) {
+        if (tp.measureText(s) <= w) return s;
+        int n = s.length();
+        while (n > 1 && tp.measureText(s.substring(0, n) + "…") > w) n--;
+        return s.substring(0, n) + "…";
+    }
+
+    int wrap(String s, float w, float size, int maxLines) {
+        wrapBuf.clear(); tp.setTextSize(size * dp);
+        String[] words = s.split(" ");
+        StringBuilder line = new StringBuilder();
+        for (int i = 0; i < words.length; i++) {
+            int len = line.length();
+            if (len > 0) line.append(' ');
+            line.append(words[i]);
+            if (len > 0 && tp.measureText(line.toString()) > w) {
+                line.setLength(len);                                   // a palavra não coube: fica para a próxima linha
+                if (wrapBuf.size() == maxLines - 1) {                  // última linha permitida: junta o resto e corta
+                    for (int k = i; k < words.length; k++) line.append(' ').append(words[k]);
+                    wrapBuf.add(cut(line.toString(), w));
+                    return wrapBuf.size();
+                }
+                wrapBuf.add(line.toString()); line.setLength(0); line.append(words[i]);
+            }
         }
-        if (line.length() > 0) text(c, line.toString(), x, y, size, color, Paint.Align.LEFT);
+        if (line.length() > 0) wrapBuf.add(cut(line.toString(), w));
+        return wrapBuf.size();
+    }
+
+    /** Parágrafo com quebra de linha; devolve o y da próxima linha. */
+    float para(Canvas c, String s, float x, float y, float w, float size, int color, int maxLines) {
+        int n = wrap(s, w, size, maxLines);
+        for (int i = 0; i < n; i++) { text(c, wrapBuf.get(i), x, y, size, color, Paint.Align.LEFT); y += size * 1.32f * dp; }
+        return y;
     }
 
     int[] carList() { return pickMode == 0 ? Catalog.STARTER_CARS : Catalog.ORDER; }
+
+    /** Painel de informações: o conteúdo (desenhado a partir de (0,0), em dp) encolhe se não couber na altura disponível. */
+    private float panelScale(float contentDp, float availPx) { return Math.min(1f, availPx / (contentDp * dp)); }
 
     void drawPickCar(Canvas c) {
         int[] list = carList();
         pickIdx = Math.max(0, Math.min(list.length - 1, pickIdx));
         int ci = list[pickIdx]; Catalog.Chassis ch = Catalog.CHASSIS[ci];
         boolean starter = pickMode == 0;
-        text(c, starter ? "ESCOLHA SEU CARRO" : "CONCESSIONÁRIA", 24 * dp, 40 * dp, 26, 0xFFFFFFFF, Paint.Align.LEFT);
-        text(c, starter ? "Passo 1 de 2 — o carro inicial é grátis" : "Seu dinheiro: " + money(save.cash), 24 * dp, 62 * dp, 14, starter ? 0xFFFFAB91 : 0xFF69F0AE, Paint.Align.LEFT);
-        float lw = W * 0.55f;
+        float lw = W * 0.5f, bh = 42 * dp, g = 8 * dp;
+        text(c, starter ? "ESCOLHA SEU CARRO" : "CONCESSIONÁRIA", 4 * dp, 28 * dp, 24, 0xFFFFFFFF, Paint.Align.LEFT);
+        textFit(c, starter ? "Passo 1 de 2 — o carro inicial é grátis" : "Seu dinheiro: " + money(save.cash), 4 * dp, 48 * dp, 13, starter ? 0xFFFFAB91 : 0xFF69F0AE, Paint.Align.LEFT, lw - 8 * dp);
         // prévia: carro sem armas extras
         Loadout l = new Loadout(); l.chassis = ci;
         if (starter) { l.weapon[0] = -1; l.weapon[3] = -1; }
         else { for (int i = 0; i < 4; i++) { l.weapon[i] = save.lo.weapon[i]; l.wlvl[i] = save.lo.wlvl[i]; } System.arraycopy(save.partLvl[ci], 0, l.part, 0, 6); }
-        turntable(c, lw * 0.5f, H * 0.50f, H / 13f, l);
-        float ab = 56 * dp;
-        if (button(c, "◀", 16 * dp, H * 0.46f, ab, ab, 0xFF37474F)) pickIdx = (pickIdx + list.length - 1) % list.length;
-        if (button(c, "▶", lw - ab - 8 * dp, H * 0.46f, ab, ab, 0xFF37474F)) pickIdx = (pickIdx + 1) % list.length;
-        text(c, (pickIdx + 1) + " / " + list.length, lw * 0.5f, H * 0.86f, 14, 0xFFB0BEC5, Paint.Align.CENTER);
+        float cy = H * 0.52f, ab = 46 * dp;
+        turntable(c, lw * 0.5f, cy, Math.min(H / 13f, lw / 8.5f), l);
+        if (button(c, "◀", 0, cy - ab / 2, ab, ab, 0xFF37474F)) pickIdx = (pickIdx + list.length - 1) % list.length;
+        if (button(c, "▶", lw - ab, cy - ab / 2, ab, ab, 0xFF37474F)) pickIdx = (pickIdx + 1) % list.length;
+        text(c, (pickIdx + 1) + " / " + list.length, lw * 0.5f, H - 12 * dp, 14, 0xFFB0BEC5, Paint.Align.CENTER);
         // painel de dados
-        float px = lw + 8 * dp, pw = W - px - 16 * dp, py = 20 * dp, ph = H - py - 84 * dp;
-        panel(c, px, py, pw, ph);
-        float x = px + 16 * dp, y = py + 34 * dp, iw = pw - 32 * dp;
+        float px = lw + 4 * dp, pw = W - px, ph = H - bh - g, pad = 12 * dp, iw = pw - 2 * pad;
+        panel(c, px, 0, pw, ph);
         boolean locked = !starter && ch.unlock > save.maxPlanet;
-        text(c, ch.name, x, y, 22, locked ? 0xFF9E9E9E : 0xFFFFFFFF, Paint.Align.LEFT); y += 22 * dp;
-        text(c, ch.kind.toUpperCase(), x, y, 13, 0xFFFF8A65, Paint.Align.LEFT); y += 20 * dp;
-        para(c, classDesc(ch), x, y, iw, 12.5f, 0xFFE0E0E0); y += 40 * dp;
+        int dl = wrap(classDesc(ch), iw, 12, 4);
+        float k = panelScale(158 + dl * 15.84f, ph - 2 * pad);
+        c.save(); c.translate(px + pad, pad); c.scale(k, k); probeXform(k, px + pad, pad);
+        float y = 22 * dp;
+        text(c, ch.name, 0, y, 22, locked ? 0xFF9E9E9E : 0xFFFFFFFF, Paint.Align.LEFT); y += 20 * dp;
+        text(c, ch.kind.toUpperCase(), 0, y, 12.5f, 0xFFFF8A65, Paint.Align.LEFT); y += 16 * dp;
+        y = para(c, classDesc(ch), 0, y, iw / k, 12, 0xFFE0E0E0, 4) - 6 * dp;
         Car t = new Car(9, "t", l, 0);
-        bar(c, "Velocidade", (ch.baseSpeed - 34f) / 15f, x, y, iw, 0xFFFF7043); y += 20 * dp;
-        bar(c, "Aceleração", t.accel / 22f, x, y, iw, 0xFFFFCA28); y += 20 * dp;
-        bar(c, "Controle", (ch.turn - 1.7f) / 1.15f, x, y, iw, 0xFF66BB6A); y += 20 * dp;
-        bar(c, "Blindagem", (ch.hp - 80f) / 130f, x, y, iw, 0xFF42A5F5); y += 20 * dp;
-        bar(c, "Terreno", ch.surfRes / 0.9f, x, y, iw, 0xFFAB47BC); y += 20 * dp;
-        text(c, "HP " + ch.hp + "  •  " + (int) ch.mass + " kg  •  munição x" + (ch.tier == 1 ? "1" : ch.tier == 2 ? "1,5" : "2"), x, y + 14 * dp, 12, 0xFFB0BEC5, Paint.Align.LEFT);
+        float iwk = iw / k;
+        bar(c, "Velocidade", (ch.baseSpeed - 34f) / 15f, 0, y, iwk, 0xFFFF7043); y += 18 * dp;
+        bar(c, "Aceleração", t.accel / 22f, 0, y, iwk, 0xFFFFCA28); y += 18 * dp;
+        bar(c, "Controle", (ch.turn - 1.7f) / 1.15f, 0, y, iwk, 0xFF66BB6A); y += 18 * dp;
+        bar(c, "Blindagem", (ch.hp - 80f) / 130f, 0, y, iwk, 0xFF42A5F5); y += 18 * dp;
+        bar(c, "Terreno", ch.surfRes / 0.9f, 0, y, iwk, 0xFFAB47BC); y += 18 * dp;
+        text(c, "HP " + ch.hp + "  •  " + (int) ch.mass + " kg  •  munição x" + (ch.tier == 1 ? "1" : ch.tier == 2 ? "1,5" : "2"), 0, y + 12 * dp, 12, 0xFFB0BEC5, Paint.Align.LEFT);
+        c.restore(); probeXform(1f, 0, 0);
         // ações
-        float bh = 50 * dp, bw = Math.min(260 * dp, pw * 0.62f), by = H - bh - 18 * dp;
-        if (button(c, "VOLTAR", px, by, pw - bw - 10 * dp, bh, 0xFF455A64)) go(starter ? St.MENU : St.WORKSHOP);
+        float by = H - bh, bw = Math.min(250 * dp, pw * 0.62f);
+        if (button(c, "VOLTAR", px, by, pw - bw - 8 * dp, bh, 0xFF455A64)) go(starter ? St.MENU : St.WORKSHOP);
         float bx = px + pw - bw;
         if (starter) {
             if (button(c, "ESCOLHER ▶", bx, by, bw, bh, 0xFFD84315)) { pickCar = ci; pickIdx = 0; go(St.PICK_WEAPON); }
@@ -710,37 +851,42 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         Catalog.Weapon wd = Catalog.WEAPONS[cat][wi];
         boolean starter = pickMode == 0;
         boolean empty = !starter && save.lo.weapon[cat] < 0;
-        text(c, starter ? "ESCOLHA SUA ARMA" : (empty ? "ACRESCENTAR ARMA" : "TROCAR ARMA") + " — " + Catalog.WEAPON_CAT[cat].toUpperCase(), 24 * dp, 40 * dp, 26, 0xFFFFFFFF, Paint.Align.LEFT);
-        text(c, starter ? "Passo 2 de 2 — a primeira arma é grátis; outras são compradas na oficina" : "Seu dinheiro: " + money(save.cash), 24 * dp, 62 * dp, 14, starter ? 0xFFFFAB91 : 0xFF69F0AE, Paint.Align.LEFT);
+        float bh = 42 * dp, g = 8 * dp;
+        textFit(c, starter ? "ESCOLHA SUA ARMA" : (empty ? "ACRESCENTAR ARMA" : "TROCAR ARMA") + " — " + Catalog.WEAPON_CAT[cat].toUpperCase(), 4 * dp, 28 * dp, 24, 0xFFFFFFFF, Paint.Align.LEFT, W - 8 * dp);
+        textFit(c, starter ? "Passo 2 de 2 — a primeira arma é grátis; outras são compradas na oficina" : "Seu dinheiro: " + money(save.cash), 4 * dp, 46 * dp, 13, starter ? 0xFFFFAB91 : 0xFF69F0AE, Paint.Align.LEFT, W - 8 * dp);
         // fichas de seleção
-        float cx = 24 * dp, cy = 74 * dp, chh = 34 * dp, cwid = Math.min(170 * dp, (W - 48 * dp) / list.length - 6 * dp);
+        float cx = 2 * dp, cy = 54 * dp, chh = 30 * dp, cwid = Math.min(170 * dp, (W - 4 * dp) / list.length - 6 * dp);
         for (int i = 0; i < list.length; i++) {
             String nm = Catalog.WEAPONS[list[i][0]][list[i][1]].name;
             if (button(c, nm, cx + i * (cwid + 6 * dp), cy, cwid, chh, i == pickIdx ? 0xFFD84315 : 0xFF37474F)) pickIdx = i;
         }
-        float lw = W * 0.52f;
+        float lw = W * 0.5f, topY = cy + chh + 6 * dp, botY = H - bh - g;
         Loadout l = new Loadout();
         if (starter) { l.chassis = pickCar; l.weapon[0] = -1; l.weapon[3] = -1; l.weapon[cat] = wi; }
         else { l = save.lo.copy(); l.weapon[cat] = wi; l.wlvl[cat] = save.wLvl[cat][wi]; }
-        turntable(c, lw * 0.5f, H * 0.60f, H / 14f, l);
-        float ab = 56 * dp;
-        if (button(c, "◀", 16 * dp, H * 0.52f, ab, ab, 0xFF37474F)) pickIdx = (pickIdx + list.length - 1) % list.length;
-        if (button(c, "▶", lw - ab - 8 * dp, H * 0.52f, ab, ab, 0xFF37474F)) pickIdx = (pickIdx + 1) % list.length;
-        float px = lw + 8 * dp, pw = W - px - 16 * dp, py = cy + chh + 12 * dp, ph = H - py - 84 * dp;
-        panel(c, px, py, pw, ph);
-        float x = px + 16 * dp, y = py + 32 * dp, iw = pw - 32 * dp;
-        text(c, wd.name, x, y, 21, 0xFFFFFFFF, Paint.Align.LEFT); y += 20 * dp;
-        text(c, slotName(cat).toUpperCase(), x, y, 12.5f, 0xFFFF8A65, Paint.Align.LEFT); y += 20 * dp;
-        para(c, Catalog.WEAPON_DESC[cat][wi], x, y, iw, 12.5f, 0xFFE0E0E0); y += 42 * dp;
+        float mid = topY + (botY - topY) * 0.55f, ab = 46 * dp;
+        turntable(c, lw * 0.5f, mid, Math.min(H / 14f, lw / 8.5f), l);
+        if (button(c, "◀", 0, mid - ab / 2, ab, ab, 0xFF37474F)) pickIdx = (pickIdx + list.length - 1) % list.length;
+        if (button(c, "▶", lw - ab, mid - ab / 2, ab, ab, 0xFF37474F)) pickIdx = (pickIdx + 1) % list.length;
+        float px = lw + 4 * dp, pw = W - px, ph = botY - topY, pad = 12 * dp, iw = pw - 2 * pad;
+        panel(c, px, topY, pw, ph);
         int lvl = starter ? 0 : save.wLvl[cat][wi];
-        if (wd.dmg > 0) text(c, "Dano: " + Math.round(wd.dmg * Catalog.wDmgMul(lvl)) + (cat == 0 ? " por tiro" : ""), x, y, 13, 0xFFFFCC80, Paint.Align.LEFT);
-        else text(c, "Dano: — (efeito especial)", x, y, 13, 0xFFFFCC80, Paint.Align.LEFT);
-        y += 18 * dp;
-        text(c, String.format(Locale.US, "Recarga: %.2f s", wd.cooldown * Catalog.wCdMul(lvl)), x, y, 13, 0xFFB3E5FC, Paint.Align.LEFT); y += 18 * dp;
-        text(c, cat == 3 ? "Carga: " + (wd.ammo + Catalog.wAmmoBonus(cat, lvl)) + " por corrida" : "Munição: " + (wd.ammo + Catalog.wAmmoBonus(cat, lvl)) + " por volta", x, y, 13, 0xFFC5E1A5, Paint.Align.LEFT); y += 18 * dp;
-        if (!starter) text(c, "Nível " + (lvl + 1) + "/" + (Catalog.WEAPON_MAX_LVL + 1) + " — melhore na oficina", x, y, 12, 0xFFB0BEC5, Paint.Align.LEFT);
-        float bh = 50 * dp, bw = Math.min(280 * dp, pw * 0.64f), by = H - bh - 18 * dp, bx = px + pw - bw;
-        if (button(c, "VOLTAR", px, by, pw - bw - 10 * dp, bh, 0xFF455A64)) { if (starter) { pickIdx = 0; go(St.PICK_CAR); } else go(St.WORKSHOP); }
+        int dl = wrap(Catalog.WEAPON_DESC[cat][wi], iw, 12, 4);
+        float k = panelScale(54 + dl * 15.84f + 3 * 17 + (starter ? 0 : 16) + 6, ph - 2 * pad);
+        c.save(); c.translate(px + pad, topY + pad); c.scale(k, k); probeXform(k, px + pad, topY + pad);
+        float y = 18 * dp;
+        text(c, wd.name, 0, y, 20, 0xFFFFFFFF, Paint.Align.LEFT); y += 18 * dp;
+        text(c, slotName(cat).toUpperCase(), 0, y, 12, 0xFFFF8A65, Paint.Align.LEFT); y += 18 * dp;
+        y = para(c, Catalog.WEAPON_DESC[cat][wi], 0, y, iw / k, 12, 0xFFE0E0E0, 4) + 2 * dp;
+        if (wd.dmg > 0) text(c, "Dano: " + Math.round(wd.dmg * Catalog.wDmgMul(lvl)) + (cat == 0 ? " por tiro" : ""), 0, y, 13, 0xFFFFCC80, Paint.Align.LEFT);
+        else text(c, "Dano: — (efeito especial)", 0, y, 13, 0xFFFFCC80, Paint.Align.LEFT);
+        y += 17 * dp;
+        text(c, String.format(Locale.US, "Recarga: %.2f s", wd.cooldown * Catalog.wCdMul(lvl)), 0, y, 13, 0xFFB3E5FC, Paint.Align.LEFT); y += 17 * dp;
+        text(c, cat == 3 ? "Carga: " + (wd.ammo + Catalog.wAmmoBonus(cat, lvl)) + " por corrida" : "Munição: " + (wd.ammo + Catalog.wAmmoBonus(cat, lvl)) + " por volta", 0, y, 13, 0xFFC5E1A5, Paint.Align.LEFT); y += 17 * dp;
+        if (!starter) text(c, "Nível " + (lvl + 1) + "/" + (Catalog.WEAPON_MAX_LVL + 1) + " — melhore na oficina", 0, y, 12, 0xFFB0BEC5, Paint.Align.LEFT);
+        c.restore(); probeXform(1f, 0, 0);
+        float by = H - bh, bw = Math.min(260 * dp, pw * 0.64f), bx = px + pw - bw;
+        if (button(c, "VOLTAR", px, by, pw - bw - 8 * dp, bh, 0xFF455A64)) { if (starter) { pickIdx = 0; go(St.PICK_CAR); } else go(St.WORKSHOP); }
         if (starter) {
             if (button(c, "COMEÇAR CAMPANHA ▶", bx, by, bw, bh, 0xFFD84315)) {
                 save.choose(pickCar, cat, wi);
@@ -761,37 +907,50 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
 
     static final int[] UPG_CATS = {Catalog.ENGINE, Catalog.SUSP, Catalog.BRAKES, Catalog.AERO, Catalog.ARMOR};
 
+    // alturas (dp) dos itens da lista da oficina
+    static final float WS_HEAD = 26, WS_WEAPON = 78, WS_PART = 70, WS_TIRE = 96, WS_GAP = 6;
+
     void drawWorkshop(Canvas c) {
         save.sync();
-        float lw = W * 0.36f;
-        text(c, "OFICINA", 20 * dp, 38 * dp, 26, 0xFFFFFFFF, Paint.Align.LEFT);
-        text(c, money(save.cash), lw - 8 * dp, 38 * dp, 20, 0xFF69F0AE, Paint.Align.RIGHT);
-        if (preRace) text(c, "Próxima: " + Catalog.PLANETS[save.planet].name + " — corrida " + (save.race + 1) + "/" + Catalog.racesIn(save.div), 20 * dp, 60 * dp, 13, 0xFFFFD54F, Paint.Align.LEFT);
-        turntable(c, lw * 0.5f, H * 0.33f, H / 17f, save.lo);
+        float lw = Math.max(210 * dp, W * 0.34f);
+        text(c, "OFICINA", 4 * dp, 30 * dp, 24, 0xFFFFFFFF, Paint.Align.LEFT);
+        text(c, money(save.cash), lw - 6 * dp, 30 * dp, 19, 0xFF69F0AE, Paint.Align.RIGHT);
+        if (preRace) textFit(c, "Próxima: " + Catalog.PLANETS[save.planet].name + " — corrida " + (save.race + 1) + "/" + Catalog.racesIn(save.div), 4 * dp, 48 * dp, 12, 0xFFFFD54F, Paint.Align.LEFT, lw - 8 * dp);
         Catalog.Chassis ch = save.lo.ch();
-        text(c, ch.name + " (" + ch.kind + ")", lw * 0.5f, H * 0.55f, 15, 0xFFFFFFFF, Paint.Align.CENTER);
-        drawRadar(c, lw * 0.5f, H * 0.70f, Math.min(lw * 0.24f, H * 0.10f));
-        float bx = 14 * dp, bw = lw - 24 * dp, half = (bw - 8 * dp) / 2;
-        if (button(c, "TROCAR / COMPRAR CARRO", bx, H - 104 * dp, bw, 40 * dp, 0xFF6A1B9A)) { pickMode = 1; pickIdx = indexOf(Catalog.ORDER, save.lo.chassis); go(St.PICK_CAR); }
+        // botões embaixo da coluna esquerda; o carro e o radar ocupam o que sobra
+        float bh1 = 36 * dp, bh2 = 40 * dp, gg = 6 * dp, bx = 2 * dp, bw = lw - 8 * dp, half = (bw - 6 * dp) / 2;
+        float yB = H - bh2, yA = yB - gg - bh1, top = 56 * dp, room = yA - 6 * dp - top;
+        boolean radar = room >= 250 * dp;       // o radar só aparece em telas altas
+        float cy = radar ? top + room * 0.26f : top + room * 0.40f, nameY = radar ? top + room * 0.50f : yA - 12 * dp;
+        turntable(c, lw * 0.5f, cy, Math.min(H / 17f, lw / 9f), save.lo);
+        textFit(c, ch.name + " (" + ch.kind + ")", lw * 0.5f, nameY, 15, 0xFFFFFFFF, Paint.Align.CENTER, lw - 8 * dp);
+        if (radar) drawRadar(c, lw * 0.5f, top + room * 0.76f, Math.min(lw * 0.22f, room * 0.15f));
+        if (button(c, "TROCAR / COMPRAR CARRO", bx, yA, bw, bh1, 0xFF6A1B9A)) { pickMode = 1; pickIdx = indexOf(Catalog.ORDER, save.lo.chassis); go(St.PICK_CAR); }
         if (preRace) {
-            if (button(c, "VOLTAR", bx, H - 56 * dp, half * 0.7f, 44 * dp, 0xFF455A64)) { save.save(); go(St.CAMPAIGN); }
-            if (button(c, "LARGAR! ▶", bx + half * 0.7f + 8 * dp, H - 56 * dp, bw - half * 0.7f - 8 * dp, 44 * dp, 0xFFD84315)) { save.save(); startRace(0); }
+            float vw = bw * 0.38f;
+            if (button(c, "VOLTAR", bx, yB, vw, bh2, 0xFF455A64)) { save.save(); go(St.CAMPAIGN); }
+            if (button(c, "LARGAR! ▶", bx + vw + 6 * dp, yB, bw - vw - 6 * dp, bh2, 0xFFD84315)) { save.save(); startRace(0); }
         } else {
-            if (button(c, "TESTAR", bx, H - 56 * dp, half, 44 * dp, 0xFF00897B)) { save.save(); startRace(1); }
-            if (button(c, "VOLTAR", bx + half + 8 * dp, H - 56 * dp, half, 44 * dp, 0xFF455A64)) { save.save(); go(St.MENU); }
+            if (button(c, "TESTAR", bx, yB, half, bh2, 0xFF00897B)) { save.save(); startRace(1); }
+            if (button(c, "VOLTAR", bx + half + 6 * dp, yB, half, bh2, 0xFF455A64)) { save.save(); go(St.MENU); }
         }
-        // lista de upgrades
-        float tx = lw + 8 * dp, top = 10 * dp, rw = W - tx - 10 * dp, rowH = 64 * dp, g = 6 * dp;
-        float total = 30 * dp + UPG_CATS.length * (rowH + g) + (rowH + 20 * dp + g) + 30 * dp + 4 * (rowH + g) + 20 * dp;
-        maxScroll = Math.max(0, total - (H - top));
-        c.save(); c.clipRect(tx, top, W, H); c.translate(0, -scroll);
-        float y = top;
-        text(c, "ARMAS (" + save.weaponCount() + "/3) — acrescentar arma é pago", tx + 4 * dp, y + 20 * dp, 15, 0xFFFF8A65, Paint.Align.LEFT); y += 30 * dp;
-        for (int cat = 0; cat < 4; cat++) { weaponRow(c, tx, y, rw, rowH, cat); y += rowH + g; }
-        text(c, "UPGRADES DO CARRO — " + ch.name, tx + 4 * dp, y + 20 * dp, 15, 0xFFFF8A65, Paint.Align.LEFT); y += 30 * dp;
-        for (int cat : UPG_CATS) { partRow(c, tx, y, rw, rowH, cat); y += rowH + g; }
-        tireRow(c, tx, y, rw, rowH + 20 * dp); y += rowH + 20 * dp + g;
-        c.restore();
+        // lista de armas e upgrades (rola com o dedo)
+        float tx = lw + 6 * dp, rw = W - tx - 8 * dp;
+        float total = (2 * WS_HEAD + 4 * WS_WEAPON + 5 * WS_PART + WS_TIRE + 10 * WS_GAP + 4) * dp;
+        maxScroll = Math.max(0, total - H);
+        scroll = Math.max(0, Math.min(maxScroll, scroll));
+        c.save(); c.clipRect(tx - 2 * dp, 0, W, H); c.translate(0, -scroll); inList = true;
+        float y = 2 * dp;
+        text(c, "ARMAS (" + save.weaponCount() + "/3) — acrescentar arma é pago", tx + 4 * dp, y + 19 * dp, 14, 0xFFFF8A65, Paint.Align.LEFT); y += WS_HEAD * dp;
+        for (int cat = 0; cat < 4; cat++) { weaponRow(c, tx, y, rw, WS_WEAPON * dp, cat); y += (WS_WEAPON + WS_GAP) * dp; }
+        text(c, "UPGRADES DO CARRO — " + ch.name, tx + 4 * dp, y + 19 * dp, 14, 0xFFFF8A65, Paint.Align.LEFT); y += WS_HEAD * dp;
+        for (int cat : UPG_CATS) { partRow(c, tx, y, rw, WS_PART * dp, cat); y += (WS_PART + WS_GAP) * dp; }
+        tireRow(c, tx, y, rw, WS_TIRE * dp);
+        inList = false; c.restore();
+        if (maxScroll > 0) {   // barra de rolagem: avisa que a lista continua
+            float th = Math.max(28 * dp, H * H / (H + maxScroll)), tyy = (H - th) * scroll / maxScroll;
+            p.setStyle(Paint.Style.FILL); p.setColor(0x66FFFFFF); c.drawRoundRect(rr(W - 5 * dp, tyy, W - 2 * dp, tyy + th), 2 * dp, 2 * dp, p);
+        }
     }
 
     static int indexOf(int[] a, int v) { for (int i = 0; i < a.length; i++) if (a[i] == v) return i; return 0; }
@@ -807,18 +966,20 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         for (int i = 0; i < max; i++) { p.setColor(i <= lvl ? 0xFFFFC107 : 0xFF424242); c.drawRoundRect(rr(x + i * 16 * dp, y, x + i * 16 * dp + 12 * dp, y + 6 * dp), 3 * dp, 3 * dp, p); }
     }
 
+    static final float ROW_BTN_W = 112, ROW_BTN_H = 30;
+
     void partRow(Canvas c, float x, float y, float w, float h, int cat) {
         int lvl = save.partLvl[save.lo.chassis][cat];
         Catalog.Part[] ps = Catalog.PARTS[cat];
         rowBg(c, x, y, w, h, false);
-        text(c, Catalog.PART_CAT[cat] + ": " + ps[lvl].name, x + 12 * dp, y + 22 * dp, 15, 0xFFFFFFFF, Paint.Align.LEFT);
+        float bw = ROW_BTN_W * dp, bh = ROW_BTN_H * dp, bx = x + w - bw - 8 * dp, tw = bx - (x + 12 * dp) - 8 * dp;
+        textFit(c, Catalog.PART_CAT[cat] + ": " + ps[lvl].name, x + 12 * dp, y + 22 * dp, 15, 0xFFFFFFFF, Paint.Align.LEFT, tw);
         pips(c, x + 12 * dp, y + 30 * dp, lvl, ps.length);
         boolean max = lvl >= ps.length - 1;
-        text(c, max ? "Nível máximo" : "Próximo: " + ps[lvl + 1].name + " — " + partInfo(cat, ps[lvl + 1]), x + 12 * dp, y + 54 * dp, 11, 0xFFB0BEC5, Paint.Align.LEFT);
-        float bw = 130 * dp, bh = 40 * dp;
-        if (max) { buttonAt(c, "MÁXIMO", x + w - bw - 8 * dp, y + (h - bh) / 2, bw, bh, 0xFF2E7D32); return; }
+        para(c, max ? "Nível máximo" : "Próximo: " + ps[lvl + 1].name + " — " + partInfo(cat, ps[lvl + 1]), x + 12 * dp, y + 50 * dp, tw, 11, 0xFFB0BEC5, 2);
+        if (max) { buttonAt(c, "MÁXIMO", bx, y + (h - bh) / 2, bw, bh, 0xFF2E7D32); return; }
         int price = ps[lvl + 1].price;
-        if (buttonAt(c, "MELHORAR " + money(price), x + w - bw - 8 * dp, y + (h - bh) / 2, bw, bh, save.cash >= price ? 0xFFEF6C00 : 0xFF6D4C41)) {
+        if (buttonAt(c, "MELHORAR " + money(price), bx, y + (h - bh) / 2, bw, bh, save.cash >= price ? 0xFFEF6C00 : 0xFF6D4C41)) {
             if (save.cash < price) toast("Dinheiro insuficiente");
             else { save.cash -= price; save.partLvl[save.lo.chassis][cat] = lvl + 1; save.sync(); save.save(); toast(Catalog.PART_CAT[cat] + " melhorado!"); }
         }
@@ -831,7 +992,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         Catalog.Part[] ps = Catalog.PARTS[Catalog.TIRES];
         rowBg(c, x, y, w, h, false);
         text(c, "Pneus: " + ps[cur].name, x + 12 * dp, y + 22 * dp, 15, 0xFFFFFFFF, Paint.Align.LEFT);
-        text(c, partInfo(Catalog.TIRES, ps[cur]), x + 12 * dp, y + 40 * dp, 11, 0xFFB0BEC5, Paint.Align.LEFT);
+        para(c, partInfo(Catalog.TIRES, ps[cur]), x + 12 * dp, y + 40 * dp, w - 24 * dp, 11, 0xFFB0BEC5, 2);
         float cw = Math.min(120 * dp, (w - 24 * dp) / ps.length - 6 * dp), cy = y + h - 36 * dp;
         for (int i = 0; i < ps.length; i++) {
             boolean own = (save.tireOwn[ci] & (1 << i)) != 0;
@@ -846,16 +1007,16 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     void weaponRow(Canvas c, float x, float y, float w, float h, int cat) {
         int wi = save.lo.weapon[cat];
         rowBg(c, x, y, w, h, wi >= 0);
-        float bw = 130 * dp, bh = 40 * dp, sw = 86 * dp;
+        float bw = ROW_BTN_W * dp, bh = ROW_BTN_H * dp, bx = x + w - bw - 8 * dp, tw = bx - (x + 12 * dp) - 8 * dp;
         if (wi < 0) {
-            text(c, Catalog.WEAPON_CAT[cat] + ": vazio", x + 12 * dp, y + 24 * dp, 15, 0xFF9E9E9E, Paint.Align.LEFT);
-            text(c, cat == 0 ? "Canhão no capô: Vulcan, Plasma ou Railgun" : cat == 1 ? "No teto: mísseis, morteiro ou EMP" : cat == 2 ? "No engate: minas, óleo, napalm ou flak" : "Nitro ou propulsores de salto", x + 12 * dp, y + 46 * dp, 11.5f, 0xFFB0BEC5, Paint.Align.LEFT);
-            if (buttonAt(c, "+ ACRESCENTAR", x + w - bw - 8 * dp, y + (h - bh) / 2, bw, bh, 0xFFEF6C00)) { pickMode = 1; wpSlot = cat; pickIdx = 0; go(St.PICK_WEAPON); }
+            textFit(c, Catalog.WEAPON_CAT[cat] + ": vazio", x + 12 * dp, y + 26 * dp, 15, 0xFF9E9E9E, Paint.Align.LEFT, tw);
+            para(c, cat == 0 ? "Canhão no capô: Vulcan, Plasma ou Railgun" : cat == 1 ? "No teto: mísseis, morteiro ou EMP" : cat == 2 ? "No engate: minas, óleo, napalm ou flak" : "Nitro ou propulsores de salto", x + 12 * dp, y + 46 * dp, tw, 11.5f, 0xFFB0BEC5, 2);
+            if (buttonAt(c, "+ ACRESCENTAR", bx, y + (h - bh) / 2, bw, bh, 0xFFEF6C00)) { pickMode = 1; wpSlot = cat; pickIdx = 0; go(St.PICK_WEAPON); }
             return;
         }
         Catalog.Weapon wd = Catalog.WEAPONS[cat][wi];
         int lvl = save.wLvl[cat][wi];
-        text(c, Catalog.WEAPON_CAT[cat] + ": " + wd.name, x + 12 * dp, y + 22 * dp, 15, 0xFFFFFFFF, Paint.Align.LEFT);
+        textFit(c, Catalog.WEAPON_CAT[cat] + ": " + wd.name, x + 12 * dp, y + 22 * dp, 15, 0xFFFFFFFF, Paint.Align.LEFT, tw);
         pips(c, x + 12 * dp, y + 30 * dp, lvl, Catalog.WEAPON_MAX_LVL + 1);
         boolean max = lvl >= Catalog.WEAPON_MAX_LVL;
         String eff;
@@ -865,12 +1026,12 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         } else eff = "Nível " + (lvl + 1) + ": dano +" + Math.round((Catalog.wDmgMul(lvl) - 1) * 100) + "%, recarga -" + Math.round((1 - Catalog.wCdMul(lvl)) * 100) + "%"
                 + (Catalog.wAmmoBonus(cat, lvl) > 0 ? ", +" + Catalog.wAmmoBonus(cat, lvl) + " munição" : "");
         if (!max && cat != Catalog.UTILITY && wd.dmg > 0) eff += "  →  próximo: dano +" + Math.round((Catalog.wDmgMul(lvl + 1) - 1) * 100) + "%";
-        text(c, eff, x + 12 * dp, y + 54 * dp, 11, 0xFFB0BEC5, Paint.Align.LEFT);
-        float ux = x + w - bw - 8 * dp;
-        if (buttonAt(c, "TROCAR", ux - sw - 6 * dp, y + (h - bh) / 2, sw, bh, 0xFF37474F)) { pickMode = 1; wpSlot = cat; pickIdx = wi; go(St.PICK_WEAPON); }
-        if (max) { buttonAt(c, "MÁXIMO", ux, y + (h - bh) / 2, bw, bh, 0xFF2E7D32); return; }
+        para(c, eff, x + 12 * dp, y + 52 * dp, tw, 11, 0xFFB0BEC5, 2);
+        float by1 = y + 8 * dp, by2 = y + h - 8 * dp - bh;       // dois botões empilhados à direita
+        if (buttonAt(c, "TROCAR", bx, by1, bw, bh, 0xFF37474F)) { pickMode = 1; wpSlot = cat; pickIdx = wi; go(St.PICK_WEAPON); }
+        if (max) { buttonAt(c, "MÁXIMO", bx, by2, bw, bh, 0xFF2E7D32); return; }
         int price = Catalog.weaponUpgradePrice(cat, wi, lvl + 1);
-        if (buttonAt(c, "MELHORAR " + money(price), ux, y + (h - bh) / 2, bw, bh, save.cash >= price ? 0xFFEF6C00 : 0xFF6D4C41)) {
+        if (buttonAt(c, "MELHORAR " + money(price), bx, by2, bw, bh, save.cash >= price ? 0xFFEF6C00 : 0xFF6D4C41)) {
             if (save.cash < price) toast("Dinheiro insuficiente");
             else { save.cash -= price; save.wLvl[cat][wi] = lvl + 1; save.sync(); save.save(); toast(wd.name + " nível " + (lvl + 2) + "!"); }
         }
@@ -925,10 +1086,10 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     static final String[] CTRL = {"Botões (clássico)", "Joystick flutuante", "Inclinação (acelerômetro)"};
 
     void drawSettings(Canvas c) {
-        text(c, "CONFIGURAÇÕES", 24 * dp, 40 * dp, 26, 0xFFFFFFFF, Paint.Align.LEFT);
-        float x = 24 * dp, w = W - 48 * dp, rh = 48 * dp, y = 64 * dp, g = 8 * dp, half = (w - g) / 2;
-        maxScroll = Math.max(0, 9 * (rh + g) - (H - y - 70 * dp));
-        c.save(); c.clipRect(0, y - 4 * dp, W, H - 60 * dp); c.translate(0, -scroll);
+        text(c, "CONFIGURAÇÕES", 4 * dp, 30 * dp, 26, 0xFFFFFFFF, Paint.Align.LEFT);
+        // grade de 2 colunas × 5 linhas: tudo cabe sem rolar, mesmo com 320 dp de altura
+        float x = 4 * dp, w = W - 8 * dp, g = 8 * dp, half = (w - g) / 2, y = 44 * dp;
+        float rh = Math.max(34 * dp, Math.min(44 * dp, (H - y - 44 * dp - 4 * g) / 5f));
         if (button(c, "Nome: " + save.name, x, y, half, rh, 0xFF37474F)) prompt("Seu nome", save.name, s -> { if (!s.isEmpty()) { save.name = s.substring(0, Math.min(14, s.length())); save.save(); } });
         if (button(c, "Controle: " + CTRL[save.control], x + half + g, y, half, rh, 0xFF37474F)) { save.control = (save.control + 1) % 3; save.save(); }
         y += rh + g;
@@ -938,13 +1099,14 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         if (button(c, "Música: " + (int) (save.musicVol * 100) + "%  (toque p/ +)", x, y, half, rh, 0xFF37474F)) { save.musicVol = save.musicVol >= 0.95f ? 0f : save.musicVol + 0.15f; music.setVolume(save.musicVol); save.save(); }
         if (button(c, "Efeitos: " + (int) (save.sfxVol * 100) + "%  (toque p/ +)", x + half + g, y, half, rh, 0xFF37474F)) { save.sfxVol = save.sfxVol >= 0.95f ? 0f : save.sfxVol + 0.2f; audio.sfxVol = save.sfxVol; save.save(); }
         y += rh + g;
-        text(c, "Trilha: rock nas corridas, Maximum Carnage e Biker Mice from Mars nos menus.", x, y + 20 * dp, 13, 0xFFB0BEC5, Paint.Align.LEFT); y += 28 * dp;
-        y += g;
-        if (button(c, "Servidor relay online: " + (save.relayHost.isEmpty() ? "(não definido)" : save.relayHost), x, y, w, rh, 0xFF37474F)) prompt("Endereço do relay (ex.: meuservidor.com)", save.relayHost, s -> { save.relayHost = s.trim(); save.save(); });
+        if (button(c, "Tamanho da interface: " + ScreenInfo.USER_NAME[save.uiSize], x, y, half, rh, 0xFF37474F)) { save.uiSize = (save.uiSize + 1) % 3; save.save(); applyScreen(getWidth(), getHeight()); }
+        if (button(c, "Servidor relay: " + (save.relayHost.isEmpty() ? "(não definido)" : save.relayHost), x + half + g, y, half, rh, 0xFF37474F)) prompt("Endereço do relay (ex.: meuservidor.com)", save.relayHost, s -> { save.relayHost = s.trim(); save.save(); });
         y += rh + g;
-        if (button(c, "Apagar progresso", x, y, w, rh, 0xFF8E0000)) confirm("Apagar todo o progresso?", () -> { save.resetProgress(); save.sync(); save.save(); go(St.MENU); });
-        c.restore();
-        if (button(c, "VOLTAR", x, H - 52 * dp, 200 * dp, 42 * dp, 0xFF455A64)) { save.save(); go(St.MENU); }
+        if (button(c, "VOLTAR", x, y, half, rh, 0xFF455A64)) { save.save(); go(St.MENU); }
+        if (button(c, "Apagar progresso", x + half + g, y, half, rh, 0xFF8E0000)) confirm("Apagar todo o progresso?", () -> { save.resetProgress(); save.sync(); save.save(); go(St.MENU); });
+        y += rh + g;
+        textFit(c, "Trilha: rock nas corridas, Maximum Carnage e Biker Mice from Mars nos menus.", x, y + 8 * dp, 12, 0xFFB0BEC5, Paint.Align.LEFT, w);
+        textFit(c, "Tela: " + scr.describe(), x, y + 23 * dp, 10.5f, 0xFF78909C, Paint.Align.LEFT, w);
     }
 
     interface Str { void run(String s); }
@@ -970,15 +1132,15 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     static String randomCode() { String a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; Random r = new Random(); StringBuilder sb = new StringBuilder(); for (int i = 0; i < 5; i++) sb.append(a.charAt(r.nextInt(a.length()))); return sb.toString(); }
 
     void drawLobby(Canvas c) {
-        text(c, "MULTIPLAYER — 1 a 4 aparelhos", 24 * dp, 40 * dp, 24, 0xFFFFFFFF, Paint.Align.LEFT);
-        float x = 24 * dp, bw = Math.min(300 * dp, W * 0.42f), bh = 48 * dp, g = 10 * dp, y = 70 * dp;
+        text(c, "MULTIPLAYER — 1 a 4 aparelhos", 4 * dp, 28 * dp, 22, 0xFFFFFFFF, Paint.Align.LEFT);
+        float x = 4 * dp, bw = Math.min(300 * dp, W * 0.44f), bh = 40 * dp, g = 8 * dp, y = 40 * dp;
         if (net == null) {
-            text(c, "Wi-Fi local / hotspot (sem internet)", x, y + 6 * dp, 14, 0xFFB0BEC5, Paint.Align.LEFT); y += 16 * dp;
+            text(c, "Wi-Fi local / hotspot (sem internet)", x, y + 12 * dp, 13, 0xFFB0BEC5, Paint.Align.LEFT); y += 18 * dp;
             if (button(c, "CRIAR SALA (LAN)", x, y, bw, bh, 0xFF1565C0)) {
                 net = NetSession.createHost(save.name, save.lo.copy(), save.planet, save.div, save.race, null, null); lobbyMode = 1; audioMulticast();
             }
             y += bh + g;
-            text(c, "Online (código de sala via relay)", x, y + 14 * dp, 14, 0xFFB0BEC5, Paint.Align.LEFT); y += 24 * dp;
+            text(c, "Online (código de sala via relay)", x, y + 12 * dp, 13, 0xFFB0BEC5, Paint.Align.LEFT); y += 18 * dp;
             if (button(c, "CRIAR SALA ONLINE", x, y, bw, bh, 0xFF6A1B9A)) {
                 if (save.relayHost.isEmpty()) { toast("Defina o servidor relay em Configurações"); }
                 else { onlineCode = randomCode(); net = NetSession.createHost(save.name, save.lo.copy(), save.planet, save.div, save.race, save.relayHost, onlineCode); lobbyMode = 1; }
@@ -989,43 +1151,45 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
                 else prompt("Código da sala (5 letras)", "", s -> { String code = s.trim().toUpperCase(); if (code.length() == 5) { net = NetSession.createClient(save.name, save.lo.copy(), null, save.relayHost, code); lobbyMode = 1; } });
             }
             y += bh + g;
-            if (button(c, "VOLTAR", x, y, bw, 42 * dp, 0xFF455A64)) go(St.MENU);
-            // salas LAN encontradas
-            float lx = x + bw + 30 * dp; float ly = 90 * dp;
-            text(c, "Salas encontradas na rede:", lx, ly, 16, 0xFFFFFFFF, Paint.Align.LEFT);
+            if (button(c, "VOLTAR", x, y, bw, bh, 0xFF455A64)) go(St.MENU);
+            // salas LAN encontradas (as que não cabem na altura ficam de fora; a lista se atualiza sozinha)
+            float lx = x + bw + 24 * dp, ly = 58 * dp, lwid = W - lx - 4 * dp, rowH = 46 * dp;
+            textFit(c, "Salas encontradas na rede:", lx, ly, 15, 0xFFFFFFFF, Paint.Align.LEFT, lwid);
             List<Net.Beacon> l = disc != null ? disc.list() : new java.util.ArrayList<>();
-            if (l.isEmpty()) text(c, "procurando…", lx, ly + 30 * dp, 14, 0xFF90A4AE, Paint.Align.LEFT);
-            ly += 14 * dp;
-            for (Net.Beacon b : l) {
-                if (button(c, "ENTRAR: " + b.name + "  (" + Catalog.PLANETS[Math.max(0, Math.min(5, b.planet))].name + ", " + b.players + "/4)", lx, ly, W - lx - 24 * dp, 46 * dp, 0xFF2E7D32)) {
+            if (l.isEmpty()) text(c, "procurando…", lx, ly + 26 * dp, 14, 0xFF90A4AE, Paint.Align.LEFT);
+            ly += 10 * dp;
+            int rows = Math.max(1, (int) ((H - ly) / rowH));
+            for (int i = 0; i < l.size() && i < rows; i++) {
+                Net.Beacon b = l.get(i);
+                if (button(c, "ENTRAR: " + b.name + "  (" + Catalog.PLANETS[Math.max(0, Math.min(5, b.planet))].name + ", " + b.players + "/4)", lx, ly, lwid, 40 * dp, 0xFF2E7D32)) {
                     net = NetSession.createClient(save.name, save.lo.copy(), b.host, null, null); lobbyMode = 1; audioMulticast();
                 }
-                ly += 54 * dp;
+                ly += rowH;
             }
         } else {
             boolean host = net.host;
-            text(c, host ? "Você é o HOST" + (net.tr != null && net.tr.relay ? " — código: " + onlineCode : "") : "Conectado à sala", x, 76 * dp, 17, 0xFFFFD54F, Paint.Align.LEFT);
-            text(c, net.status, x, 98 * dp, 13, 0xFF90A4AE, Paint.Align.LEFT);
-            float sy = 112 * dp;
+            textFit(c, host ? "Você é o HOST" + (net.tr != null && net.tr.relay ? " — código: " + onlineCode : "") : "Conectado à sala", x, 56 * dp, 17, 0xFFFFD54F, Paint.Align.LEFT, W * 0.6f);
+            textFit(c, net.status, x, 74 * dp, 13, 0xFF90A4AE, Paint.Align.LEFT, W * 0.6f);
+            float sy = 84 * dp, rowH = 44 * dp, gap = 6 * dp, sw = W * 0.6f;
             for (int i = 0; i < 4; i++) {
-                float yy = sy + i * 54 * dp;
-                p.setStyle(Paint.Style.FILL); p.setColor(0xFF1E1E26); c.drawRoundRect(rr(x, yy, W * 0.62f, yy + 48 * dp), 10 * dp, 10 * dp, p);
-                p.setColor(NetSession.SLOT_COLORS[i]); c.drawRect(x, yy + 8 * dp, x + 6 * dp, yy + 40 * dp, p);
+                float yy = sy + i * (rowH + gap);
+                p.setStyle(Paint.Style.FILL); p.setColor(0xFF1E1E26); c.drawRoundRect(rr(x, yy, x + sw, yy + rowH), 10 * dp, 10 * dp, p);
+                p.setColor(NetSession.SLOT_COLORS[i]); c.drawRect(x, yy + 8 * dp, x + 6 * dp, yy + rowH - 8 * dp, p);
                 if (net.used[i]) {
-                    text(c, net.names[i] + (i == 0 ? " (host)" : ""), x + 18 * dp, yy + 21 * dp, 16, 0xFFFFFFFF, Paint.Align.LEFT);
-                    text(c, net.los[i] != null ? net.los[i].ch().name : "", x + 18 * dp, yy + 40 * dp, 12, 0xFFB0BEC5, Paint.Align.LEFT);
-                    text(c, net.ready[i] ? "PRONTO" : "…", W * 0.62f - 14 * dp, yy + 30 * dp, 13, net.ready[i] ? 0xFF69F0AE : 0xFF90A4AE, Paint.Align.RIGHT);
-                } else text(c, "IA (robô)", x + 18 * dp, yy + 30 * dp, 15, 0xFF607D8B, Paint.Align.LEFT);
+                    textFit(c, net.names[i] + (i == 0 ? " (host)" : ""), x + 18 * dp, yy + 20 * dp, 16, 0xFFFFFFFF, Paint.Align.LEFT, sw - 110 * dp);
+                    textFit(c, net.los[i] != null ? net.los[i].ch().name : "", x + 18 * dp, yy + 37 * dp, 12, 0xFFB0BEC5, Paint.Align.LEFT, sw - 110 * dp);
+                    text(c, net.ready[i] ? "PRONTO" : "…", x + sw - 12 * dp, yy + 28 * dp, 13, net.ready[i] ? 0xFF69F0AE : 0xFF90A4AE, Paint.Align.RIGHT);
+                } else text(c, "IA (robô)", x + 18 * dp, yy + 28 * dp, 15, 0xFF607D8B, Paint.Align.LEFT);
             }
-            float bx = W * 0.66f, bw2 = W - bx - 24 * dp;
+            float bx = x + sw + 14 * dp, bw2 = W - bx - 4 * dp;
             if (host) {
-                text(c, "Planeta: " + Catalog.PLANETS[net.planet].name + " • " + Catalog.DIV_NAME[net.div], bx, 100 * dp, 14, 0xFFFFFFFF, Paint.Align.LEFT);
-                if (button(c, "INICIAR CORRIDA", bx, 120 * dp, bw2, 52 * dp, 0xFFD84315)) { Race r = net.hostStart(4); net.race = r; startNetRace(r); }
+                textFit(c, "Planeta: " + Catalog.PLANETS[net.planet].name + " • " + Catalog.DIV_NAME[net.div], bx, 96 * dp, 13, 0xFFFFFFFF, Paint.Align.LEFT, bw2);
+                if (button(c, "INICIAR CORRIDA", bx, 108 * dp, bw2, 48 * dp, 0xFFD84315)) { Race r = net.hostStart(4); net.race = r; startNetRace(r); }
             } else {
-                if (button(c, net.ready[net.mySlot] ? "CANCELAR PRONTO" : "ESTOU PRONTO", bx, 120 * dp, bw2, 52 * dp, 0xFF2E7D32)) net.setReady(!net.ready[net.mySlot]);
-                text(c, "Aguardando o host iniciar…", bx, 196 * dp, 13, 0xFF90A4AE, Paint.Align.LEFT);
+                if (button(c, net.ready[net.mySlot] ? "CANCELAR PRONTO" : "ESTOU PRONTO", bx, 108 * dp, bw2, 48 * dp, 0xFF2E7D32)) net.setReady(!net.ready[net.mySlot]);
+                textFit(c, "Aguardando o host iniciar…", bx, 176 * dp, 13, 0xFF90A4AE, Paint.Align.LEFT, bw2);
             }
-            if (button(c, "SAIR DA SALA", bx, H - 70 * dp, bw2, 46 * dp, 0xFF455A64)) { closeNet(); lobbyMode = 0; }
+            if (button(c, "SAIR DA SALA", bx, H - 42 * dp, bw2, 42 * dp, 0xFF455A64)) { closeNet(); lobbyMode = 0; }
         }
     }
 
@@ -1039,63 +1203,84 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
 
     // ---------------------------------------------------------------- PÓDIO
     void drawPodium(Canvas c) {
-        text(c, mode == 1 ? "TESTE CONCLUÍDO" : "RESULTADO", W / 2f, 52 * dp, 32, 0xFFFFD54F, Paint.Align.CENTER);
-        float bw = Math.min(420 * dp, W * 0.6f), x = W / 2f - bw / 2, y = 76 * dp;
+        text(c, mode == 1 ? "TESTE CONCLUÍDO" : "RESULTADO", W / 2f, 34 * dp, 30, 0xFFFFD54F, Paint.Align.CENTER);
+        // esquerda: classificação; direita: prêmio e botão
+        float lx = 4 * dp, lw = W * 0.5f - 10 * dp, y = 50 * dp, rh = Math.min(42 * dp, (H - y - 4 * dp) / 4.4f), gap = 6 * dp;
         String[] ord = {"1º", "2º", "3º", "4º"};
-        if (results != null) for (int i = 0; i < results.size(); i++) {
+        if (results != null) for (int i = 0; i < results.size() && i < 4; i++) {
             Car r = results.get(i);
-            p.setStyle(Paint.Style.FILL); p.setColor(r == me ? 0xFF3E2723 : 0xFF1E1E26); c.drawRoundRect(rr(x, y, x + bw, y + 44 * dp), 10 * dp, 10 * dp, p);
-            text(c, ord[i], x + 14 * dp, y + 30 * dp, 22, i == 0 ? 0xFFFFD54F : 0xFFFFFFFF, Paint.Align.LEFT);
-            p.setColor(r.color); c.drawRect(x + 56 * dp, y + 8 * dp, x + 62 * dp, y + 36 * dp, p);
-            text(c, r.name + (r == me ? "  (você)" : ""), x + 74 * dp, y + 28 * dp, 17, 0xFFFFFFFF, Paint.Align.LEFT);
-            text(c, r.kills + " ☠", x + bw - 14 * dp, y + 28 * dp, 15, 0xFFFF8A80, Paint.Align.RIGHT);
-            y += 50 * dp;
+            p.setStyle(Paint.Style.FILL); p.setColor(r == me ? 0xFF3E2723 : 0xFF1E1E26); c.drawRoundRect(rr(lx, y, lx + lw, y + rh), 10 * dp, 10 * dp, p);
+            text(c, ord[i], lx + 12 * dp, y + rh * 0.68f, 20, i == 0 ? 0xFFFFD54F : 0xFFFFFFFF, Paint.Align.LEFT);
+            p.setColor(r.color); c.drawRect(lx + 50 * dp, y + 8 * dp, lx + 56 * dp, y + rh - 8 * dp, p);
+            textFit(c, r.name + (r == me ? "  (você)" : ""), lx + 66 * dp, y + rh * 0.66f, 17, 0xFFFFFFFF, Paint.Align.LEFT, lw - 66 * dp - 56 * dp);
+            text(c, r.kills + " ☠", lx + lw - 12 * dp, y + rh * 0.66f, 15, 0xFFFF8A80, Paint.Align.RIGHT);
+            y += rh + gap;
         }
+        float rx = W * 0.5f + 10 * dp, rw = W - rx - 4 * dp, ry = 70 * dp;
         if (mode != 1) {
-            text(c, "Prêmio: " + money(gainPrize) + "   Bônus: " + money(gainCash - gainPrize) + "   Total: " + money(gainCash), W / 2f, y + 22 * dp, 17, 0xFF69F0AE, Paint.Align.CENTER);
-            if (mode == 0) text(c, "+" + gainPts + " pontos", W / 2f, y + 48 * dp, 17, 0xFFFFD54F, Paint.Align.CENTER);
-            if (!podiumMsg.isEmpty()) text(c, podiumMsg, W / 2f, y + 76 * dp, 15, 0xFFFFFFFF, Paint.Align.CENTER);
+            textFit(c, "Prêmio: " + money(gainPrize), rx, ry, 17, 0xFF69F0AE, Paint.Align.LEFT, rw); ry += 24 * dp;
+            textFit(c, "Bônus: " + money(gainCash - gainPrize), rx, ry, 17, 0xFF69F0AE, Paint.Align.LEFT, rw); ry += 24 * dp;
+            textFit(c, "Total: " + money(gainCash), rx, ry, 20, 0xFFB9F6CA, Paint.Align.LEFT, rw); ry += 28 * dp;
+            if (mode == 0) { text(c, "+" + gainPts + " pontos", rx, ry, 18, 0xFFFFD54F, Paint.Align.LEFT); ry += 24 * dp; }
+            if (!podiumMsg.isEmpty()) para(c, podiumMsg, rx, ry, rw, 14, 0xFFFFFFFF, 4);
         }
-        if (button(c, mode == 0 ? "OFICINA ▶ PRÓXIMA CORRIDA" : "CONTINUAR", W / 2f - 150 * dp, H - 62 * dp, 300 * dp, 48 * dp, 0xFFD84315)) { race = null; me = null; if (mode == 0) openWorkshop(true); else if (mode == 1) openWorkshop(false); else go(St.MENU); }
+        if (button(c, mode == 0 ? "OFICINA ▶ PRÓXIMA CORRIDA" : "CONTINUAR", rx, H - 46 * dp, rw, 46 * dp, 0xFFD84315)) { race = null; me = null; if (mode == 0) openWorkshop(true); else if (mode == 1) openWorkshop(false); else go(St.MENU); }
     }
 
     // ---------------------------------------------------------------- CORRIDA + HUD
-    void drawRaceScreen(Canvas c, float dt) {
-        rd.drawRace(c, race, me, paused ? 0f : dt, now);
-        drawHud(c);
-        if (paused) drawPause(c);
-    }
-
     static String ordinal(int n) { return n + "º"; }
 
+    float hintY;   // próxima linha livre para avisos (abaixo do minimapa e da fala do locutor)
+
+    /** Aviso da pista no alto da tela: texto quebrado, centralizado, sobre uma faixa escura que não invade os botões da direita. */
+    void hint(Canvas c, String s, int color) {
+        float hw = Math.min(W * 0.5f, 380 * dp);
+        hw = Math.max(Math.min(hw, 2 * (ctlR[C_ORD].left - 6 * dp - W / 2f)), 190 * dp);
+        boolean narrow = hw < 270 * dp;
+        float size = narrow ? 12.5f : 14.5f;
+        int n = wrap(s, hw - 20 * dp, size, narrow ? 4 : 3);
+        float mx = 0; for (int i = 0; i < n; i++) mx = Math.max(mx, tp.measureText(wrapBuf.get(i)));
+        float bw = Math.min(hw, mx + 22 * dp), lh = size * 1.32f * dp, bh = n * lh + 10 * dp;
+        p.setStyle(Paint.Style.FILL); p.setColor(0x99000000);
+        c.drawRoundRect(rr(W / 2f - bw / 2, hintY, W / 2f + bw / 2, hintY + bh), 10 * dp, 10 * dp, p);
+        float ty = hintY + 5 * dp + size * dp * 0.95f;
+        for (int i = 0; i < n; i++) { text(c, wrapBuf.get(i), W / 2f, ty, size, color, Paint.Align.CENTER); ty += lh; }
+        hintY += bh + 4 * dp;
+    }
+
     void drawHud(Canvas c) {
-        // topo-esquerda
-        float x = 12 * dp, y = 10 * dp;
-        p.setStyle(Paint.Style.FILL); p.setColor(0x99000000); c.drawRoundRect(rr(x, y, x + 150 * dp, y + 82 * dp), 10 * dp, 10 * dp, p);
-        text(c, ordinal(Math.max(1, me.place)) + " / " + race.cars.size(), x + 10 * dp, y + 32 * dp, 28, me.place == 1 ? 0xFFFFD54F : 0xFFFFFFFF, Paint.Align.LEFT);
-        text(c, "VOLTA " + Math.min(race.laps, me.lap + 1) + "/" + race.laps, x + 10 * dp, y + 54 * dp, 15, 0xFFFFFFFF, Paint.Align.LEFT);
-        text(c, money(me.cashRace), x + 10 * dp, y + 74 * dp, 15, 0xFF69F0AE, Paint.Align.LEFT);
-        // minimapa + legenda do locutor
-        float ms = Math.min(150 * dp, W * 0.2f);
-        if (!race.track.globe) rd.drawMinimap(c, race, W / 2f - ms / 2, 8 * dp, ms);
+        float m2 = 2 * dp;
+        // topo-esquerda: posição, volta e dinheiro
+        p.setStyle(Paint.Style.FILL); p.setColor(0x99000000); c.drawRoundRect(rr(m2, m2, m2 + 150 * dp, m2 + 80 * dp), 10 * dp, 10 * dp, p);
+        text(c, ordinal(Math.max(1, me.place)) + " / " + race.cars.size(), m2 + 10 * dp, m2 + 31 * dp, 28, me.place == 1 ? 0xFFFFD54F : 0xFFFFFFFF, Paint.Align.LEFT);
+        text(c, race.laps > 999 ? "VOLTA " + (me.lap + 1) : "VOLTA " + Math.min(race.laps, me.lap + 1) + "/" + race.laps, m2 + 10 * dp, m2 + 53 * dp, 15, 0xFFFFFFFF, Paint.Align.LEFT);
+        text(c, money(me.cashRace), m2 + 10 * dp, m2 + 73 * dp, 15, 0xFF69F0AE, Paint.Align.LEFT);
+        // minimapa + legenda do locutor (entre o placar e o painel da direita)
+        float ms = Math.min(150 * dp, W * 0.18f), ly = m2;
+        if (!race.track.globe) { rd.drawMinimap(c, race, W / 2f - ms / 2, m2, ms); ly = m2 + ms * 0.62f; }
+        ly = Math.max(ly + 6 * dp, 84 * dp);     // abaixo do painel da direita (que vai até 80 dp)
         if (ann.lineT > 0) {
-            tp.setTextSize(14 * dp); tp.setTextAlign(Paint.Align.CENTER);
-            float w = tp.measureText(ann.line) + 28 * dp;
-            p.setColor(0xAA000000); c.drawRoundRect(rr(W / 2f - w / 2, 8 * dp + ms * 0.62f + 6 * dp, W / 2f + w / 2, 8 * dp + ms * 0.62f + 34 * dp), 10 * dp, 10 * dp, p);
-            text(c, ann.line, W / 2f, 8 * dp + ms * 0.62f + 26 * dp, 14, 0xFFFFCC80, Paint.Align.CENTER);
+            tp.setTextSize(14 * dp);
+            float w = Math.min(Math.max(140 * dp, W - 2 * 164 * dp), tp.measureText(ann.line) + 28 * dp);
+            p.setColor(0xAA000000); c.drawRoundRect(rr(W / 2f - w / 2, ly, W / 2f + w / 2, ly + 28 * dp), 10 * dp, 10 * dp, p);
+            textFit(c, ann.line, W / 2f, ly + 20 * dp, 14, 0xFFFFCC80, Paint.Align.CENTER, w - 16 * dp);
+            ly += 34 * dp;
         }
-        // topo-direita: integridade e calor
-        float rx = W - 250 * dp, ry = 12 * dp;
-        p.setColor(0x99000000); c.drawRoundRect(rr(rx, ry, rx + 190 * dp, ry + 60 * dp), 10 * dp, 10 * dp, p);
+        hintY = ly;
+        // topo-direita: integridade, calor e velocidade (ao lado do botão de pausa)
+        float rx = W - 46 * dp - 8 * dp - 190 * dp, ry = m2;
+        p.setColor(0x99000000); c.drawRoundRect(rr(rx, ry, rx + 190 * dp, ry + 78 * dp), 10 * dp, 10 * dp, p);
         int segs = 10; float fill = Math.max(0, me.hp) / me.maxHp;
         for (int i = 0; i < segs; i++) {
             boolean on = (i + 1) / (float) segs <= fill + 0.05f;
             p.setColor(on ? (fill > 0.5f ? 0xFF66BB6A : fill > 0.25f ? 0xFFFFCA28 : 0xFFEF5350) : 0x44FFFFFF);
-            c.drawRect(rx + 10 * dp + i * 17 * dp, ry + 10 * dp, rx + 10 * dp + i * 17 * dp + 14 * dp, ry + 26 * dp, p);
+            c.drawRect(rx + 10 * dp + i * 17 * dp, ry + 8 * dp, rx + 10 * dp + i * 17 * dp + 14 * dp, ry + 24 * dp, p);
         }
-        p.setColor(0x44FFFFFF); c.drawRect(rx + 10 * dp, ry + 36 * dp, rx + 180 * dp, ry + 48 * dp, p);
-        p.setColor(me.overheated ? 0xFFFF1744 : 0xFFFF9800); c.drawRect(rx + 10 * dp, ry + 36 * dp, rx + 10 * dp + 170 * dp * me.heat, ry + 48 * dp, p);
-        text(c, me.overheated ? "SUPERAQUECIDO" : "CALOR", rx + 14 * dp, ry + 47 * dp, 9.5f, 0xFFFFFFFF, Paint.Align.LEFT);
+        p.setColor(0x44FFFFFF); c.drawRect(rx + 10 * dp, ry + 32 * dp, rx + 180 * dp, ry + 44 * dp, p);
+        p.setColor(me.overheated ? 0xFFFF1744 : 0xFFFF9800); c.drawRect(rx + 10 * dp, ry + 32 * dp, rx + 10 * dp + 170 * dp * me.heat, ry + 44 * dp, p);
+        text(c, me.overheated ? "SUPERAQUECIDO" : "CALOR", rx + 14 * dp, ry + 43 * dp, 9.5f, 0xFFFFFFFF, Paint.Align.LEFT);
+        float kmh = me.speed() * 3.6f;
+        text(c, (int) kmh + " km/h", rx + 180 * dp, ry + 71 * dp, 16, 0xFFFFFFFF, Paint.Align.RIGHT);
         // pausa
         p.setColor(0x99000000); c.drawRoundRect(ctlR[C_PAUSE], 10 * dp, 10 * dp, p);
         text(c, "II", ctlR[C_PAUSE].centerX(), ctlR[C_PAUSE].centerY() + 7 * dp, 20, 0xFFFFFFFF, Paint.Align.CENTER);
@@ -1107,36 +1292,34 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             int n = (int) Math.ceil(race.countdown);
             text(c, n > 0 ? String.valueOf(n) : "GO!", W / 2f, H * 0.45f, 90, 0xFFFFD54F, Paint.Align.CENTER);
         } else if (race.time < 1.2f) text(c, "VAI!", W / 2f, H * 0.45f, 80, 0xFF69F0AE, Paint.Align.CENTER);
-        if (!me.alive) text(c, me.fell ? "FORA DA PISTA!" : me.loopCrash ? (race.track.globe ? "BATEU NA GAIOLA!" : "SEM VELOCIDADE PARA O LOOPING!") : "DESTRUÍDO!", W / 2f, H * 0.42f, me.loopCrash ? 30 : 40, 0xFFFF5252, Paint.Align.CENTER);
-        if (me.finished) text(c, "BANDEIRADA! " + ordinal(me.place), W / 2f, H * 0.38f, 44, 0xFFFFD54F, Paint.Align.CENTER);
+        if (!me.alive) textFit(c, me.fell ? "FORA DA PISTA!" : me.loopCrash ? (race.track.globe ? "BATEU NA GAIOLA!" : "SEM VELOCIDADE PARA O LOOPING!") : "DESTRUÍDO!", W / 2f, H * 0.5f, me.loopCrash ? 30 : 40, 0xFFFF5252, Paint.Align.CENTER, W - 16 * dp);
+        if (me.finished) textFit(c, "BANDEIRADA! " + ordinal(me.place), W / 2f, H * 0.42f, 44, 0xFFFFD54F, Paint.Align.CENTER, W - 16 * dp);
         if (me.alive && me.speed() > 6 && race.phase == 1) {
             int i = me.idx; float dot = (me.vx * race.track.tx[i] + me.vy * race.track.ty[i]) / me.speed();
-            if (dot < -0.4f) text(c, "CONTRAMÃO!", W / 2f, H * 0.3f, 34, 0xFFFF5252, Paint.Align.CENTER);
+            if (dot < -0.4f) textFit(c, "CONTRAMÃO!", W / 2f, H * 0.5f, 34, 0xFFFF5252, Paint.Align.CENTER, W - 16 * dp);
         }
-        float kmh = me.speed() * 3.6f;
-        text(c, (int) kmh + " km/h", W - 20 * dp, 90 * dp, 16, 0xFFFFFFFF, Paint.Align.RIGHT);
         Track tr = race.track;
         float gg = 26f * race.pl.gravity;
         if (tr.globe && me.alive && race.phase == 1) {
             float vf = (float) Math.sqrt(5f * gg * Car.GLOBE_R) * 3.6f;
-            text(c, "GLOBO DA MORTE · volta completa na vertical a partir de " + (int) Math.ceil(vf) + " km/h", W / 2f, H * 0.2f, 19, kmh >= vf ? 0xFF69F0AE : 0xFFFFD54F, Paint.Align.CENTER);
+            hint(c, "GLOBO DA MORTE · volta completa na vertical a partir de " + (int) Math.ceil(vf) + " km/h", kmh >= vf ? 0xFF69F0AE : 0xFFFFD54F);
         }
         if (tr.bankSgn != 0 && me.alive && race.phase == 1) {
             int d = tr.hpStart[0] - 9 - me.idx;
             if (d > -2 && d < 45) {
                 float vi = tr.bankIdealSpeed(gg) * 3.6f;
-                text(c, "CURVA INCLINADA · sem esterçar a " + (int) vi + " km/h  (mais rápido: sobe · mais lento: desce)", W / 2f, H * 0.27f, 18, Math.abs(kmh - vi) < vi * 0.12f ? 0xFF69F0AE : 0xFFFFD54F, Paint.Align.CENTER);
+                hint(c, "CURVA INCLINADA · sem esterçar a " + (int) vi + " km/h  (mais rápido: sobe · mais lento: desce)", Math.abs(kmh - vi) < vi * 0.12f ? 0xFF69F0AE : 0xFFFFD54F);
             }
         }
         if (tr.hillStart >= 0 && me.alive && race.phase == 1) {
             int d = tr.hillStart - me.idx;
-            if (d > -2 && d < 45) text(c, "MORRO À FRENTE · subida longa e alta, descida íngreme (em alta velocidade o carro decola no topo)", W / 2f, H * 0.27f, 18, 0xFFFFD54F, Paint.Align.CENTER);
+            if (d > -2 && d < 45) hint(c, "MORRO À FRENTE · subida longa e alta, descida íngreme (em alta velocidade o carro decola no topo)", 0xFFFFD54F);
         }
         if (tr.loopIdx >= 0 && me.alive && !me.inLoop && race.phase == 1) {
             int d = tr.loopIdx - me.idx;
             if (d > -2 && d < 55) {
                 boolean ok = kmh >= race.loopVmin() * 3.6f;
-                text(c, "LOOPING À FRENTE · mínimo " + (int) Math.ceil(race.loopVmin() * 3.6f) + " km/h · a saída é na reta ao lado", W / 2f, H * 0.2f, 20, ok ? 0xFF69F0AE : 0xFFFFD54F, Paint.Align.CENTER);
+                hint(c, "LOOPING À FRENTE · mínimo " + (int) Math.ceil(race.loopVmin() * 3.6f) + " km/h · a saída é na reta ao lado", ok ? 0xFF69F0AE : 0xFFFFD54F);
             }
         }
     }
@@ -1144,23 +1327,23 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     void drawControls(Canvas c) {
         p.setStyle(Paint.Style.FILL);
         if (save.control == 0) {
-            drawBtn(c, C_L, "◀", 0x55FFFFFF, 40);
-            drawBtn(c, C_R, "▶", 0x55FFFFFF, 40);
+            drawBtn(c, C_L, "◀", 0x55FFFFFF, 40 * ck);
+            drawBtn(c, C_R, "▶", 0x55FFFFFF, 40 * ck);
         } else if (save.control == 1) {
-            float ox = joyOn ? joyOx : W * 0.15f, oy = joyOn ? joyOy : H - 100 * dp;
-            p.setColor(0x33FFFFFF); c.drawCircle(ox, oy, 56 * dp, p);
-            p.setColor(0x88FFFFFF); c.drawCircle(ox + (joyOn ? Math.max(-48 * dp, Math.min(48 * dp, joyDx)) : 0), oy, 28 * dp, p);
-        } else text(c, "INCLINE O APARELHO", 120 * dp, H - 30 * dp, 13, 0x99FFFFFF, Paint.Align.LEFT);
-        if (!save.autoGas) drawBtn(c, C_GAS, "GÁS", 0x6600C853, 17);
-        drawBtn(c, C_BRK, "FREIO", 0x66FF1744, 15);
+            float jx = joyOn ? joyOx : W * 0.14f, jy = joyOn ? joyOy : H - 66 * dp;
+            p.setColor(0x33FFFFFF); c.drawCircle(jx, jy, 56 * dp, p);
+            p.setColor(0x88FFFFFF); c.drawCircle(jx + (joyOn ? Math.max(-48 * dp, Math.min(48 * dp, joyDx)) : 0), jy, 28 * dp, p);
+        } else text(c, "INCLINE O APARELHO", 110 * dp, H - 14 * dp, 13, 0x99FFFFFF, Paint.Align.LEFT);
+        if (!save.autoGas) drawBtn(c, C_GAS, "GÁS", 0x6600C853, 17 * ck);
+        drawBtn(c, C_BRK, "FREIO", 0x66FF1744, 15 * ck);
         // disparo principal + anel de calor
         RectF f = ctlR[C_FIRE];
         p.setColor(ctl[C_FIRE] ? 0xCCFF5722 : 0x88FF3D00); c.drawCircle(f.centerX(), f.centerY(), f.width() / 2, p);
         p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(5 * dp); p.setColor(me.overheated ? 0xFFFF1744 : 0xAAFFC107);
         c.drawArc(rr(f.left + 4 * dp, f.top + 4 * dp, f.right - 4 * dp, f.bottom - 4 * dp), -90, 360 * me.heat, false, p); p.setStyle(Paint.Style.FILL);
-        if (me.lo.weapon[0] >= 0) text(c, "x" + me.ammo[0], f.centerX(), f.bottom - 10 * dp, 12, 0xFFFFFFFF, Paint.Align.CENTER);
-        if (me.lo.weapon[0] >= 0) text(c, "FOGO", f.centerX(), f.centerY() + 6 * dp, 17, 0xFFFFFFFF, Paint.Align.CENTER);
-        else text(c, "SEM ARMA", f.centerX(), f.centerY() + 5 * dp, 11, 0x99FFFFFF, Paint.Align.CENTER);
+        if (me.lo.weapon[0] >= 0) text(c, "x" + me.ammo[0], f.centerX(), f.bottom - 10 * dp * ck, 12 * ck, 0xFFFFFFFF, Paint.Align.CENTER);
+        if (me.lo.weapon[0] >= 0) text(c, "FOGO", f.centerX(), f.centerY() + 6 * dp * ck, 17 * ck, 0xFFFFFFFF, Paint.Align.CENTER);
+        else text(c, "SEM ARMA", f.centerX(), f.centerY() + 5 * dp * ck, 11 * ck, 0x99FFFFFF, Paint.Align.CENTER);
         drawWeaponBtn(c, C_ORD, 1, "PESADA");
         drawWeaponBtn(c, C_REAR, 2, "TRASEIRA");
         // nitro / jets
@@ -1169,8 +1352,8 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(5 * dp); p.setColor(0xFFB3E5FC);
         float frac = me.utilMax > 0 ? me.util / me.utilMax : 0;
         c.drawArc(rr(u.left + 4 * dp, u.top + 4 * dp, u.right - 4 * dp, u.bottom - 4 * dp), -90, 360 * Math.min(1f, frac), false, p); p.setStyle(Paint.Style.FILL);
-        text(c, me.lo.weapon[3] == Catalog.W_JETS ? "JATO" : "NITRO", u.centerX(), u.centerY() + 4 * dp, 12, 0xFFFFFFFF, Paint.Align.CENTER);
-        text(c, String.valueOf((int) me.util), u.centerX(), u.centerY() + 18 * dp, 11, 0xFFE1F5FE, Paint.Align.CENTER);
+        text(c, me.lo.weapon[3] == Catalog.W_JETS ? "JATO" : "NITRO", u.centerX(), u.centerY() + 4 * dp * ck, 12 * ck, 0xFFFFFFFF, Paint.Align.CENTER);
+        text(c, String.valueOf((int) me.util), u.centerX(), u.centerY() + 18 * dp * ck, 11 * ck, 0xFFE1F5FE, Paint.Align.CENTER);
     }
 
     void drawBtn(Canvas c, int k, String s, int col, float size) {
@@ -1186,18 +1369,19 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         p.setStyle(Paint.Style.FILL); p.setColor(!ok ? 0x44555555 : ctl[k] ? 0xCCFFC107 : 0x88FF9800);
         c.drawCircle(r.centerX(), r.centerY(), r.width() / 2, p);
         String nm = w < 0 ? "—" : slot == 1 ? new String[]{"MÍSSIL", "MORTEIRO", "EMP"}[w] : new String[]{"MINA", "ÓLEO", "NAPALM", "FLAK"}[w];
-        text(c, nm, r.centerX(), r.centerY() - 2 * dp, 11, 0xFFFFFFFF, Paint.Align.CENTER);
-        if (w >= 0) text(c, "x" + me.ammo[slot], r.centerX(), r.centerY() + 14 * dp, 14, 0xFFFFFFFF, Paint.Align.CENTER);
+        textFit(c, nm, r.centerX(), r.centerY() - 2 * dp * ck, 11 * ck, 0xFFFFFFFF, Paint.Align.CENTER, r.width() - 6 * dp);
+        if (w >= 0) text(c, "x" + me.ammo[slot], r.centerX(), r.centerY() + 14 * dp * ck, 14 * ck, 0xFFFFFFFF, Paint.Align.CENTER);
     }
 
     void drawPause(Canvas c) {
-        p.setStyle(Paint.Style.FILL); p.setColor(0xAA000000); c.drawRect(0, 0, W, H, p);
-        text(c, "PAUSADO", W / 2f, H * 0.2f, 36, 0xFFFFFFFF, Paint.Align.CENTER);
-        float bw = 300 * dp, x = W / 2f - bw / 2, y = H * 0.28f, bh = 46 * dp, g = 10 * dp;
-        if (button(c, "CONTINUAR", x, y, bw, bh, 0xFFD84315)) paused = false;
-        if (button(c, "♪ " + music.title() + "  ▶▶", x, y + bh + g, bw, bh, 0xFF37474F)) music.next();
-        if (button(c, "Controle: " + CTRL[save.control], x, y + (bh + g) * 2, bw, bh, 0xFF37474F)) { save.control = (save.control + 1) % 3; tiltBase = tilt; save.save(); }
-        if (button(c, "Narrador: " + (save.voice ? "LIGADO" : "DESLIGADO"), x, y + (bh + g) * 3, bw, bh, 0xFF37474F)) { save.voice = !save.voice; ann.voiceOn = save.voice; save.save(); }
-        if (button(c, "ABANDONAR CORRIDA", x, y + (bh + g) * 4, bw, bh, 0xFF8E0000)) { paused = false; quitRace(); }
+        p.setStyle(Paint.Style.FILL); p.setColor(0xAA000000); c.drawRect(-ox, -oy, bufW - ox, bufH - oy, p);   // escurece o buffer inteiro
+        text(c, "PAUSADO", W / 2f, 38 * dp, 32, 0xFFFFFFFF, Paint.Align.CENTER);
+        // 5 botões que se ajustam à altura disponível
+        float g = 8 * dp, y0 = 52 * dp, bh = Math.max(34 * dp, Math.min(46 * dp, (H - y0 - 4 * g) / 5f)), bw = Math.min(300 * dp, W * 0.6f), x = W / 2f - bw / 2;
+        if (button(c, "CONTINUAR", x, y0, bw, bh, 0xFFD84315)) paused = false;
+        if (button(c, "♪ " + music.title() + "  ▶▶", x, y0 + bh + g, bw, bh, 0xFF37474F)) music.next();
+        if (button(c, "Controle: " + CTRL[save.control], x, y0 + (bh + g) * 2, bw, bh, 0xFF37474F)) { save.control = (save.control + 1) % 3; tiltBase = tilt; save.save(); }
+        if (button(c, "Narrador: " + (save.voice ? "LIGADO" : "DESLIGADO"), x, y0 + (bh + g) * 3, bw, bh, 0xFF37474F)) { save.voice = !save.voice; ann.voiceOn = save.voice; save.save(); }
+        if (button(c, "ABANDONAR CORRIDA", x, y0 + (bh + g) * 4, bw, bh, 0xFF8E0000)) { paused = false; quitRace(); }
     }
 }
