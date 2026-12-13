@@ -37,7 +37,7 @@ final class Car {
     float px, py, pz, pyaw = Float.NaN; // pose no início do último passo de física
     float ix, iy, iz, iyaw, ipitch;     // pose desenhada neste quadro
     float pitch, ppitch;                // inclinação no looping (0 = rodas no chão, π = de cabeça para baixo)
-    boolean inLoop, loopFail, loopDone, loopCrash; float loopTh, loopV;
+    boolean inLoop, loopFail, loopDone, loopCrash; float loopTh, loopV, loopLat;   // loopLat: posição lateral do carro na fita (igual à da entrada)
 
     /** Guarda a pose antes de um passo de física. */
     void savePrev() { px = x; py = y; pz = z; pyaw = yaw; ppitch = pitch; }
@@ -123,11 +123,26 @@ final class Car {
         pitch = ppitch = ipitch = 0f; inLoop = loopFail = false;
     }
 
+    private void tickTimers(float dt) {
+        if (invuln > 0) invuln -= dt;
+        if (shieldT > 0) shieldT -= dt;
+        if (empT > 0) empT -= dt;
+        if (slickT > 0) slickT -= dt;
+        if (burnT > 0) { burnT -= dt; damage(14f * dt, FIRE, 0); }
+        if (nitroT > 0) nitroT -= dt;
+        if (boostT > 0) boostT -= dt;
+        for (int i = 0; i < 4; i++) if (cd[i] > 0) cd[i] -= dt;
+        heat = Math.max(0f, heat - 0.38f * recharge * dt);
+        if (overheated && heat < 0.35f) overheated = false;
+        if (util < utilMax) util = Math.min(utilMax, util + 0.035f * dt / Catalog.wCdMul(lo.wlvl[3]));
+    }
+
     /** Um passo de física. */
     void update(float dt, Track tr, Catalog.Planet pl, boolean canDrive) {
         final boolean hover = ch.hover;
         float g = 26f * pl.gravity;
         if (tr.globe) { stepGlobe(dt, tr, g, canDrive); return; }
+        if (inLoop) { tickTimers(dt); stepLoop(dt, tr, g); return; }   // na fita o carro só segue a trajetória
         tr.project(x, y, idx, pr);
         idx = pr.idx;
         int zone = tr.zoneAt(idx);
@@ -141,18 +156,7 @@ final class Car {
             vz = Math.max(0f, climb);
         }
 
-        // timers
-        if (invuln > 0) invuln -= dt;
-        if (shieldT > 0) shieldT -= dt;
-        if (empT > 0) empT -= dt;
-        if (slickT > 0) slickT -= dt;
-        if (burnT > 0) { burnT -= dt; damage(14f * dt, FIRE, 0); }
-        if (nitroT > 0) nitroT -= dt;
-        if (boostT > 0) boostT -= dt;
-        for (int i = 0; i < 4; i++) if (cd[i] > 0) cd[i] -= dt;
-        heat = Math.max(0f, heat - 0.38f * recharge * dt);
-        if (overheated && heat < 0.35f) overheated = false;
-        if (util < utilMax) util = Math.min(utilMax, util + 0.035f * dt / Catalog.wCdMul(lo.wlvl[3]));
+        tickTimers(dt);
 
         float fx = (float) Math.cos(yaw), fy = (float) Math.sin(yaw);
         float vf = vx * fx + vy * fy;
@@ -240,10 +244,10 @@ final class Car {
         if (wantJet) { wantJet = false; useJets(); }
         if (wantNitro) { wantNitro = false; useNitro(); }
 
-        // looping
-        if (tr.loopIdx >= 0) {
-            if (inLoop) { stepLoop(dt, tr, g); return; }
-            if (grounded && alive && !loopFail && canDrive) tryEnterLoop(tr);
+        // looping: qualquer carro que cruze o pé da fita é levado por ela
+        if (tr.loopIdx >= 0 && grounded && alive && !loopFail && canDrive) {
+            tryEnterLoop(tr, dt);
+            if (inLoop) return;
         }
 
         // integra
@@ -251,13 +255,14 @@ final class Car {
         if (!grounded) {
             vz -= g * dt;
             z += vz * dt;
+            if (loopFail) pitch += 5f * dt;   // caiu da fita: tomba até o chão
             if (z <= gz && vz < 0) { land(gz); grounded = true; }
         } else {
             float prevZ = z;
             tr.project(x, y, idx, pr);
             float ngz = tr.groundZ(pr);
             if (ngz < z - 0.05f && ngz < -50f) { grounded = false; vz = Math.max(0f, climb); }
-            else if (ngz < z - 0.45f && z > -0.5f) { grounded = false; vz = Math.max(0f, climb); }   // crista do morro: decola
+            else if (ngz < z - 0.3f && z > -0.5f) { grounded = false; vz = Math.max(0f, climb); }   // crista do morro: decola
             else { z = ngz; climb = dt > 0 ? (ngz - prevZ) / dt : 0f; if (climb < 0) climb = 0; }
         }
         if (grounded && z > -0.5f) climbDecay(dt);
@@ -267,7 +272,7 @@ final class Car {
         tr.project(x, y, idx, pr);
         idx = pr.idx;
         float lim = tr.halfW - 1.3f;
-        boolean wallsHere = !tr.open[tr.wrap(idx)] && z > -1f;
+        boolean wallsHere = !tr.open[tr.wrap(idx)] && z > -1f && !loopFail;
         if (wallsHere && Math.abs(pr.d) > lim) {
             float sgn = pr.d > 0 ? 1f : -1f;
             float onx = tr.nx[idx] * sgn, ony = tr.ny[idx] * sgn;
@@ -374,62 +379,70 @@ final class Car {
     }
 
     // ---------------------------------------------------------------- looping
-    /** Posição no looping: círculo vertical de raio R no plano (reta da pista, altura), com a lateral indo da faixa de entrada à de saída. */
+    /**
+     * Posição na fita: círculo vertical de raio R no plano da reta, com o centro da fita deslocando-se para o lado
+     * (hélice de uma largura de pista por volta). O carro mantém a posição lateral com que entrou (loopLat).
+     */
     private void loopPos(Track tr, float th) {
         int i = tr.loopIdx;
-        float R = Track.LOOP_R, lat = Track.LOOP_LAT0 + (Track.LOOP_LAT1 - Track.LOOP_LAT0) * th / (2f * (float) Math.PI);
+        float R = Track.LOOP_R, lat = loopLat + tr.loopDir * Track.loopLat(th);
         float s = R * (float) Math.sin(th);
         x = tr.px[i] + tr.tx[i] * s + tr.nx[i] * lat;
         y = tr.py[i] + tr.ty[i] * s + tr.ny[i] * lat;
         z = R * (1f - (float) Math.cos(th));
-        yaw = (float) Math.atan2(ty0(tr), tx0(tr));
+        yaw = (float) Math.atan2(tr.ty[i], tr.tx[i]);
         pitch = th;
     }
-    private float tx0(Track tr) { return tr.tx[tr.loopIdx]; }
-    private float ty0(Track tr) { return tr.ty[tr.loopIdx]; }
 
-    /** Entra no looping ao cruzar o ponto de entrada dentro da fita (faixa da direita). */
-    private void tryEnterLoop(Track tr) {
+    /** Entra na fita ao cruzar o pé do looping, em qualquer ponto da largura da pista. */
+    private void tryEnterLoop(Track tr, float dt) {
         int i = tr.loopIdx;
-        float rel = (x - tr.px[i]) * tr.tx[i] + (y - tr.py[i]) * tr.ty[i];
-        float lat = (x - tr.px[i]) * tr.nx[i] + (y - tr.py[i]) * tr.ny[i];
+        float dx = x - tr.px[i], dy = y - tr.py[i];
+        float rel = dx * tr.tx[i] + dy * tr.ty[i], lat = dx * tr.nx[i] + dy * tr.ny[i];
         float fwd = vx * tr.tx[i] + vy * tr.ty[i];
-        if (rel < -1.5f || rel > 1.5f + Math.max(0f, fwd) * (1f / 60f) || fwd < 4f) return;
-        if (Math.abs(lat - Track.LOOP_LAT0) > Track.LOOP_HALFW - 0.6f) return;
+        if (fwd < 3f || Math.abs(lat) > tr.halfW) return;
+        if (rel > 1.5f || rel < -fwd * dt - 0.5f) return;   // cruza o pé do looping neste passo
+        loopLat = Math.max(-10f, Math.min(10f, lat));
         inLoop = true; loopTh = 0f; loopV = speed();
         loopPos(tr, 0f);
-        vx = vy = 0f; vz = 0f; grounded = false;
+        vz = 0f; grounded = false;
     }
 
     private void stepLoop(float dt, Track tr, float g) {
-        float R = Track.LOOP_R, v0 = loopV;
-        float th = loopTh, v2 = v0 * v0 - 2f * g * R * (1f - (float) Math.cos(th));
-        // perde o contato quando a força normal v²/R + g·cosθ chega a zero; ou para por falta de energia
-        if (v2 <= 4f || v2 / R + g * (float) Math.cos(th) < 0f) { detachLoop(tr, Math.max(0f, v2)); return; }
+        final float R = Track.LOOP_R;
+        wantNitro = wantJet = false;
+        float th = loopTh, cs = (float) Math.cos(th);
+        float ld = Track.loopLatD(th), kap = R / (R * R + ld * ld);   // curvatura da hélice
+        float v2 = loopV * loopV - 2f * g * R * (1f - cs);
+        // perde o contato quando a força normal v²·κ + g·cosθ chega a zero; ou para por falta de energia
+        if (v2 <= 4f || v2 * kap + g * cs < 0f) { detachLoop(tr, Math.max(0f, v2)); return; }
         float v = (float) Math.sqrt(v2);
-        th += v / R * dt;
-        float full = 2f * (float) Math.PI;
-        if (th >= full) {   // completou: segue pela faixa de saída com a velocidade que sobrou
-            loopTh = 0f; inLoop = false; loopDone = true;
-            loopPos(tr, 0f);
-            x += tr.nx[tr.loopIdx] * (Track.LOOP_LAT1 - Track.LOOP_LAT0);
-            y += tr.ny[tr.loopIdx] * (Track.LOOP_LAT1 - Track.LOOP_LAT0);
+        th += v / (float) Math.sqrt(R * R + ld * ld) * dt;
+        int i = tr.loopIdx;
+        if (th >= 2f * (float) Math.PI) {   // completou: sai na reta paralela, uma largura de pista ao lado, com a velocidade que sobrou
+            float lat = loopLat + tr.loopDir * Track.LOOP_SHIFT;
+            x = tr.px[i] + tr.nx[i] * lat; y = tr.py[i] + tr.ny[i] * lat;
+            yaw = (float) Math.atan2(tr.ty[i], tr.tx[i]);
+            inLoop = false; loopDone = true; loopTh = 0f;
             z = 0f; pitch = 0f; grounded = true; vz = 0f; climb = 0f;
-            vx = tr.tx[tr.loopIdx] * v; vy = tr.ty[tr.loopIdx] * v;
+            vx = tr.tx[i] * v; vy = tr.ty[i] * v;
             return;
         }
         loopTh = th;
         loopPos(tr, th);
-        vx = tr.tx[tr.loopIdx] * v; vy = tr.ty[tr.loopIdx] * v;   // só para o velocímetro
+        vx = tr.tx[i] * v; vy = tr.ty[i] * v;   // só para o velocímetro
     }
 
+    /** Sem contato: o carro sai tangente à fita, com a velocidade que tinha, e cai. */
     private void detachLoop(Track tr, float v2) {
         int i = tr.loopIdx;
+        final float R = Track.LOOP_R;
         float th = loopTh, v = (float) Math.sqrt(v2);
-        float lat = (Track.LOOP_LAT1 - Track.LOOP_LAT0) / (2f * (float) Math.PI * Track.LOOP_R);
-        vx = (tr.tx[i] * (float) Math.cos(th) + tr.nx[i] * lat) * v;
-        vy = (tr.ty[i] * (float) Math.cos(th) + tr.ny[i] * lat) * v;
-        vz = v * (float) Math.sin(th);
+        float ld = Track.loopLatD(th) * tr.loopDir, h = (float) Math.sqrt(R * R + ld * ld);
+        float f = R * (float) Math.cos(th) / h, l = ld / h, u = R * (float) Math.sin(th) / h;   // ao longo da reta, de lado, para cima
+        vx = (tr.tx[i] * f + tr.nx[i] * l) * v;
+        vy = (tr.ty[i] * f + tr.ny[i] * l) * v;
+        vz = v * u;
         inLoop = false; grounded = false; loopFail = true; pitch = th;
         lastSafe = tr.loopExit;
     }

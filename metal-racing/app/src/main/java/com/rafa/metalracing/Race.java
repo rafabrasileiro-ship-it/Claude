@@ -85,8 +85,8 @@ final class Race {
         return c;
     }
 
-    /** Velocidade mínima de entrada para completar o looping (5·g·R: contato garantido no topo). */
-    float loopVmin() { return (float) Math.sqrt(5f * 26f * pl.gravity * Track.LOOP_R); }
+    /** Velocidade mínima de entrada para completar o looping (contato garantido no topo da hélice). */
+    float loopVmin() { return Track.loopVmin(26f * pl.gravity); }
 
     Car byId(int id) { for (Car c : cars) if (c.id == id) return c; return null; }
 

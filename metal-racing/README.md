@@ -88,17 +88,22 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 
 ### Pista de teste com looping
-A **Pista de teste** tem um looping (círculo vertical de 9 m de raio) no fim da reta de largada, com piso de tela de metal
-para ver o carro por dentro. Entre pela faixa da direita (marcada em amarelo). É preciso entrar a pelo menos 5·g·R de energia
-(≈ 123 km/h no planeta 1; muda com a gravidade). Sem velocidade, o carro perde o contato, cai, explode ao tocar o chão e
-reaparece logo depois do looping. O aviso "LOOPING À FRENTE" mostra a velocidade mínima.
+A **Pista de teste** tem um looping (círculo vertical de 8 m de raio e **24 m de largura, igual à da pista**) no fim da reta de largada,
+com piso de tela de metal para ver o carro por dentro. O carro é levado pela fita em qualquer ponto da largura em que cruze o pé do looping
+(faixas amarelas) e mantém a mesma posição lateral dentro dela. A fita é uma hélice: ao completar a volta ela termina uma largura de pista
+ao lado da entrada, e o carro segue por uma **reta de saída paralela à de entrada** (faixas verdes), como se a reta continuasse sem o looping;
+o resto do circuito é deslocado junto e se fecha suavemente.
+
+É preciso entrar com energia para manter o contato no topo: v² ≥ g·(5R + ℓ'²/R) (≈ 122 km/h no planeta 1; muda com a gravidade).
+Sem velocidade, o carro perde o contato, cai tombando, explode ao tocar o chão e reaparece na reta de saída. O aviso "LOOPING À FRENTE"
+mostra a velocidade mínima. A câmera se afasta e enquadra o looping inteiro enquanto o carro está nele.
 
 ### Mais itens na Pista de teste e o Globo da Morte
 - **Curva inclinada de 180°:** a primeira curva de 180° da pista de teste é inclinada (lado de fora 10 m mais alto). Na velocidade ideal
   (≈ 100 km/h, aparece no aviso) o carro percorre a curva sozinho, sem esterçar, mantendo a posição lateral em que entrou;
   mais rápido ele sobe para a borda externa, mais devagar desce para a interna. Esterçar muda de faixa normalmente.
-- **Morro:** subida longa e levemente íngreme (≈ 8°) até 12 m de altura e descida muito íngreme (≈ 53°). Em velocidade o carro decola no topo
-  e leva dano ao cair.
+- **Morro:** subida longa e levemente íngreme (≈ 8°) até 12 m de altura e descida íngreme (≈ 27°). Acima de ≈ 140 km/h o carro decola no topo
+  e leva dano ao cair; abaixo disso ele acompanha o chão. A câmera acompanha a altura do carro em morros e saltos.
 - **Globo da Morte** (botão ao lado de "Pista de teste"): esfera de tela de metal de 12 m de raio; o carro roda por dentro, com o teto voltado ao centro.
   A volta vertical completa exige ≈ 5·g·R (≈ 142 km/h no planeta 1). Perdendo velocidade no alto ele se solta, cai e explode ao bater na gaiola.
 

@@ -32,6 +32,7 @@ final class AI {
         lane = Math.max(-8f, Math.min(8f, lane));
         int look = 3 + (int) (sp * 0.16f);
         int ti = (c.idx + look) % n;
+        if (t.loopIdx >= 0 && c.idx <= t.loopIdx && c.idx > t.loopIdx - 40 && c.idx + look > t.loopIdx) ti = t.loopIdx;   // mira no pé do looping (a reta de saída fica uma largura ao lado)
         float tx = t.px[ti] + t.nx[ti] * lane, ty = t.py[ti] + t.ny[ti] * lane;
         float want = (float) Math.atan2(ty - c.y, tx - c.x);
         float err = Car.wrapAngle(want - c.yaw);

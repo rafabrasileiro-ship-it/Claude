@@ -311,7 +311,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     void beginRaceCommon() {
         me.local = true; me.human = true; me.refill(race.pl);
         // posição inicial da câmera
-        rd.camX = me.x; rd.camY = me.y;
+        rd.camX = me.x; rd.camY = me.y; rd.camZ = 0;
         tiltBase = tilt; tiltCal = true;
         st = St.RACE; scroll = 0;
         music.setList(MusicPlayer.RACE);
@@ -508,7 +508,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         }
         // carro girando decorativo
         if (st == St.MENU || st == St.CAMPAIGN) {
-            rd.camX = 0; rd.camY = 0; rd.S = H / 26f; rd.shakeX = rd.shakeY = 0;
+            rd.camX = 0; rd.camY = 0; rd.camZ = 0; rd.S = H / 26f; rd.shakeX = rd.shakeY = 0;
             c.save(); c.translate(W * 0.74f, H * 0.14f);
             rd.drawCarModel(c, 0, 0, 0, turn, save.lo, NetSession.SLOT_COLORS[0], now, false);
             c.restore(); rd.S = H / 34f;
@@ -606,7 +606,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
 
     /** Plataforma giratória com o carro. */
     void turntable(Canvas c, float cx, float cy, float scale, Loadout l) {
-        rd.camX = 0; rd.camY = 0; rd.S = scale; rd.shakeX = rd.shakeY = 0;
+        rd.camX = 0; rd.camY = 0; rd.camZ = 0; rd.S = scale; rd.shakeX = rd.shakeY = 0;
         float r = scale * 4.0f;
         p.setStyle(Paint.Style.FILL); p.setColor(0x66000000); c.drawOval(rr(cx - r, cy - r * 0.5f + scale * 0.3f, cx + r, cy + r * 0.5f + scale * 0.6f), p);
         p.setColor(0x33FF8A65); c.drawOval(rr(cx - r * 0.86f, cy - r * 0.43f + scale * 0.3f, cx + r * 0.86f, cy + r * 0.43f + scale * 0.4f), p);
@@ -1130,13 +1130,13 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         }
         if (tr.hillStart >= 0 && me.alive && race.phase == 1) {
             int d = tr.hillStart - me.idx;
-            if (d > -2 && d < 45) text(c, "MORRO À FRENTE · subida longa e alta, descida muito íngreme (em velocidade o carro decola no topo)", W / 2f, H * 0.27f, 18, 0xFFFFD54F, Paint.Align.CENTER);
+            if (d > -2 && d < 45) text(c, "MORRO À FRENTE · subida longa e alta, descida íngreme (em alta velocidade o carro decola no topo)", W / 2f, H * 0.27f, 18, 0xFFFFD54F, Paint.Align.CENTER);
         }
         if (tr.loopIdx >= 0 && me.alive && !me.inLoop && race.phase == 1) {
             int d = tr.loopIdx - me.idx;
             if (d > -2 && d < 55) {
                 boolean ok = kmh >= race.loopVmin() * 3.6f;
-                text(c, "LOOPING À FRENTE · mínimo " + (int) Math.ceil(race.loopVmin() * 3.6f) + " km/h (faixa da direita)", W / 2f, H * 0.2f, 20, ok ? 0xFF69F0AE : 0xFFFFD54F, Paint.Align.CENTER);
+                text(c, "LOOPING À FRENTE · mínimo " + (int) Math.ceil(race.loopVmin() * 3.6f) + " km/h · a saída é na reta ao lado", W / 2f, H * 0.2f, 20, ok ? 0xFF69F0AE : 0xFFFFD54F, Paint.Align.CENTER);
             }
         }
     }

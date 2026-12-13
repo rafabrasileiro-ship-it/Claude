@@ -17,9 +17,32 @@ final class Track {
     final float[] px, py, tx, ty, nx, ny, curv;
     /** Curvas de 180°: amostra de entrada, de saída e sentido (+1 esquerda, -1 direita). */
     final int[] hpStart, hpEnd, hpDir;
-    /** Looping (pista de teste): ponto de entrada (amostra), raio, lateral de entrada/saída e largura da fita; saída = onde o carro reaparece se cair. */
-    static final float LOOP_R = 9f, LOOP_LAT0 = -4.5f, LOOP_LAT1 = 4.5f, LOOP_HALFW = 3.5f;
-    final int loopIdx, loopExit;      // -1 = sem looping
+    /**
+     * Looping (pista de teste): círculo vertical de raio LOOP_R com a largura da pista. A fita é uma hélice: ao completar a volta ela
+     * termina LOOP_SHIFT (= uma largura de pista) ao lado da entrada, e a reta de saída segue paralela à de entrada, como se a reta
+     * continuasse sem o looping. loopIdx = amostra do pé do looping (fim da reta de entrada); loopExit = onde o carro reaparece se cair;
+     * loopDir = lado da saída (+1 esquerda, -1 direita).
+     */
+    static final float LOOP_R = 8f, LOOP_SHIFT = 24f;
+    final int loopIdx, loopExit, loopDir;      // loopIdx -1 = sem looping
+
+    /** Deslocamento lateral (sem o sinal de loopDir) do centro da fita no ângulo th do círculo: 0 na entrada, LOOP_SHIFT na saída, suave nas pontas. */
+    static float loopLat(float th) {
+        float u = Math.max(0f, Math.min(1f, th / (2f * (float) Math.PI)));
+        return LOOP_SHIFT * u * u * (3f - 2f * u);
+    }
+
+    /** Derivada de loopLat em relação a th. */
+    static float loopLatD(float th) {
+        float u = Math.max(0f, Math.min(1f, th / (2f * (float) Math.PI)));
+        return LOOP_SHIFT * 6f * u * (1f - u) / (2f * (float) Math.PI);
+    }
+
+    /** Velocidade mínima de entrada (m/s) para o contato não se perder no topo: v² = g·(5R + ℓ'²/R), com ℓ' máximo no topo da hélice. */
+    static float loopVmin(float g) {
+        float lmax = loopLatD((float) Math.PI);
+        return (float) Math.sqrt(g * (5f * LOOP_R + lmax * lmax / LOOP_R));
+    }
     final int kind; final boolean globe;
     /** Curva inclinada de 180° (pista de teste): inclinação 0..1 por amostra e lado (+1 curva à esquerda); lado de fora mais alto. */
     static final float BANK_H = 10f;
@@ -46,13 +69,31 @@ final class Track {
         boolean withLoop = kind == 1;
         this.halfW = 12f;
         float[][] pts = null;
-        for (int attempt = 0; attempt < (withLoop ? 4000 : 240); attempt++) {
-            int hp = withLoop ? (attempt < 3500 ? 1 : 0) : attempt < 120 ? 1 + (race >= 2 ? 1 : 0) : attempt < 200 ? 1 : 0;   // sem 180° só como último recurso
-            float[][] c = controlLoop(new Random(planet * 7919L + race * 104729L + attempt * 31L), race, hp);
-            pts = c == null ? null : resample(c);
-            if (validate(pts, withLoop ? 60 : 40)) break;
+        int jogL = -1, jogDir = 1;
+        if (withLoop) {   // pista de teste: reta longa de largada, com o looping no fim dela e a reta de saída deslocada uma largura de pista
+            int[] info = new int[1];
+            for (int attempt = 0; attempt < 4000 && pts == null; attempt++) {
+                float[][] c = controlLoop(new Random(planet * 7919L + race * 104729L + attempt * 31L), race, attempt < 3600 ? 1 : 0);
+                float[][] q = c == null ? null : resample(c);
+                int tier = attempt < 800 ? 0 : attempt < 1600 ? 1 : 2;   // se a pista não comporta, aceita reta de saída e de aceleração mais curtas
+                if (!validate(q, 82 - 5 * tier)) continue;
+                q = startOnStraight(q);
+                for (int k = 0; k < 2 && pts == null; k++) {
+                    int dir = ((planet + race) % 2 == 0) == (k == 0) ? 1 : -1;   // alterna o lado da saída entre as pistas
+                    float[][] j = loopJog(q, dir, info, 20 - 3 * tier, 34 - 2 * tier);
+                    if (j != null) { pts = j; jogDir = dir; jogL = info[0]; }
+                }
+            }
         }
-        pts = startOnStraight(pts);
+        if (pts == null) {   // pista comum (ou, no pior caso, a pista de teste sem looping)
+            for (int attempt = 0; attempt < 240; attempt++) {
+                int hp = attempt < 120 ? 1 + (race >= 2 ? 1 : 0) : attempt < 200 ? 1 : 0;   // sem 180° só como último recurso
+                float[][] c = controlLoop(new Random(planet * 7919L + race * 104729L + attempt * 31L), race, hp);
+                pts = c == null ? null : resample(c);
+                if (validate(pts, 40)) break;
+            }
+            pts = startOnStraight(pts);
+        }
         n = pts[0].length;
         px = pts[0]; py = pts[1];
         tx = new float[n]; ty = new float[n]; nx = new float[n]; ny = new float[n]; curv = new float[n];
@@ -61,6 +102,9 @@ final class Track {
             float dx = px[b] - px[a], dy = py[b] - py[a];
             float l = (float) Math.hypot(dx, dy);
             tx[i] = dx / l; ty[i] = dy / l; nx[i] = -ty[i]; ny[i] = tx[i];
+        }
+        if (jogL >= 0) {   // o desvio lateral do looping (de L para L+1) não é curva: as duas amostras seguem a direção da reta
+            for (int q = jogL; q <= jogL + 1; q++) { tx[q] = tx[jogL - 1]; ty[q] = ty[jogL - 1]; nx[q] = nx[jogL - 1]; ny[q] = ny[jogL - 1]; }
         }
         float[] raw = new float[n];
         for (int i = 0; i < n; i++) {
@@ -91,16 +135,10 @@ final class Track {
         hpStart = new int[hp.size()]; hpEnd = new int[hp.size()]; hpDir = new int[hp.size()];
         for (int i = 0; i < hp.size(); i++) { hpStart[i] = hp.get(i)[0]; hpEnd[i] = hp.get(i)[1]; hpDir[i] = hp.get(i)[2]; }
         zone = new byte[n]; open = new boolean[n]; rampZ = new float[n];
-        int li = -1, le = -1;
-        if (withLoop) {   // no fim da reta de largada: bastante pista para ganhar velocidade
-            int e = 0;
-            while (e < n - 40 && Math.abs(curv[e + 1]) < 0.0035f) e++;
-            li = Math.max(26, e - 8);
-            le = li + (int) Math.ceil((LOOP_R + 9f) / SPACING);
-        }
-        loopIdx = li; loopExit = le;
+        int li = jogL, le = jogL >= 0 ? jogL + 8 : -1;
+        loopIdx = li; loopExit = le; loopDir = jogDir;
         reserved = new boolean[n]; bank = new float[n];
-        if (li >= 0) for (int k = li - 12; k <= le + 12; k++) reserved[wrap(k)] = true;
+        if (li >= 0) for (int k = li - 12; k <= le + 14; k++) reserved[wrap(k)] = true;
         int bs = 0;
         if (kind == 1 && hpStart.length > 0) {
             int a = hpStart[0] - 9, b = hpEnd[0] + 9;
@@ -281,9 +319,20 @@ final class Track {
 
     private boolean validate(float[][] p, int minStraight) {
         if (p == null) return false;
+        if (minRadius(p) < MIN_CORNER_R - 3f) return false;
+        if (!separated(p, 62f)) return false;
+        return longestStraight(p)[1] >= minStraight;   // reta de largada com ≥ 120 m (≥ 250 m na pista com looping)
+    }
+
+    /** Menor raio de curvatura (círculo por três amostras espaçadas de 3). */
+    private static float minRadius(float[][] p) { return minRadius(p, -1, 0); }
+
+    /** Idem, ignorando as amostras a até skipR de skipC (o desvio lateral do looping não é curva). */
+    private static float minRadius(float[][] p, int skipC, int skipR) {
         int n = p[0].length;
         float minR = 1e9f;
         for (int i = 0; i < n; i++) {
+            if (skipC >= 0) { int dd = Math.abs(i - skipC); if (Math.min(dd, n - dd) <= skipR) continue; }
             int a = (i + n - 3) % n, b = (i + 3) % n;
             float ax = p[0][i] - p[0][a], ay = p[1][i] - p[1][a], bx = p[0][b] - p[0][i], by = p[1][b] - p[1][i];
             float cr = Math.abs(ax * by - ay * bx), la = (float) Math.hypot(ax, ay), lb = (float) Math.hypot(bx, by);
@@ -291,13 +340,60 @@ final class Track {
             float lc = (float) Math.hypot(cx, cy);
             if (cr > 1e-3f) minR = Math.min(minR, la * lb * lc / (2 * cr));
         }
-        if (minR < MIN_CORNER_R - 3f) return false;
+        return minR;
+    }
+
+    /** Trechos distantes do circuito (≥ 45 amostras de separação) ficam a pelo menos dist metros um do outro. */
+    private static boolean separated(float[][] p, float dist) {
+        int n = p[0].length;
         for (int i = 0; i < n; i += 2)
             for (int j = i + 45; j < n; j += 2) {
                 if (i + n - j < 45) continue;
-                if (Math.hypot(p[0][i] - p[0][j], p[1][i] - p[1][j]) < 62f) return false;
+                if (Math.hypot(p[0][i] - p[0][j], p[1][i] - p[1][j]) < dist) return false;
             }
-        return longestStraight(p)[1] >= minStraight;   // reta de largada com ≥ 120 m (≥ 180 m na pista com looping)
+        return true;
+    }
+
+    /** Curvatura (1/m) do vértice i da poligonal. */
+    private static float rawCurv(float[][] p, int i) {
+        int n = p[0].length, a = (i + n - 1) % n, b = (i + 1) % n;
+        float ax = p[0][i] - p[0][a], ay = p[1][i] - p[1][a], bx = p[0][b] - p[0][i], by = p[1][b] - p[1][i];
+        return Math.abs(ax * by - ay * bx) / (SPACING * SPACING);
+    }
+
+    /**
+     * Pista de teste: o looping fica no fim da reta de largada (amostra L) e sua fita termina uma largura de pista ao lado da entrada
+     * (lado dir). A reta de saída é então a continuação paralela da de entrada, como se a reta seguisse sem o looping: da amostra L
+     * em diante a poligonal é deslocada por D (de modo que a amostra L+1 fica exatamente ao lado de L) e o deslocamento volta
+     * linearmente a zero até o início do circuito, para que ele continue fechado. Devolve a nova poligonal ou null se não couber.
+     */
+    private float[][] loopJog(float[][] p, int dir, int[] outL, int exitLen, int minL) {
+        int n = p[0].length;
+        int e = 1;
+        while (e + 1 < n - 40 && rawCurv(p, e + 1) < 0.0035f) e++;   // última amostra da reta de largada
+        int L = e - exitLen;                                         // reta de saída de exitLen amostras (3 m cada)
+        if (L < minL) return null;                                   // e pista de aceleração até o looping
+        float tx0 = p[0][L + 1] - p[0][L - 1], ty0 = p[1][L + 1] - p[1][L - 1], tl = (float) Math.hypot(tx0, ty0);
+        tx0 /= tl; ty0 /= tl;
+        float dx = -ty0 * dir * LOOP_SHIFT - tx0 * SPACING, dy = tx0 * dir * LOOP_SHIFT - ty0 * SPACING;
+        float[][] q = new float[2][n];
+        for (int i = 0; i < n; i++) {
+            float f = i <= L ? 0f : i <= e ? 1f : (float) (n - i) / (n - e);
+            q[0][i] = p[0][i] + dx * f; q[1][i] = p[1][i] + dy * f;
+        }
+        if (minRadius(q, L, 5) < MIN_CORNER_R - 5f) return null;   // o fechamento só pode apertar as curvas em poucos por cento
+        if (!separated(q, 52f)) return null;
+        // folga em torno da hélice (do pé da entrada ao pé da saída): a fita ocupa ±12 m de cada lado
+        float ax = p[0][L], ay = p[1][L], bx = ax - ty0 * dir * LOOP_SHIFT, by = ay + tx0 * dir * LOOP_SHIFT;
+        for (int i = 0; i < n; i++) {
+            int dd = Math.abs(i - L); dd = Math.min(dd, n - dd);
+            if (dd <= 16) continue;
+            float vx = bx - ax, vy = by - ay, t = ((q[0][i] - ax) * vx + (q[1][i] - ay) * vy) / (vx * vx + vy * vy);
+            t = Math.max(0f, Math.min(1f, t));
+            if (Math.hypot(q[0][i] - (ax + vx * t), q[1][i] - (ay + vy * t)) < 34f) return null;
+        }
+        outL[0] = L;
+        return q;
     }
 
     /** Gira o laço para que a linha de largada fique na reta mais longa, com o grid atrás dela. */
@@ -403,27 +499,33 @@ final class Track {
 
     static final float HILL_H = 12f;
 
-    /** Morro: subida longa e levemente íngreme (≈ 8°) até 12 m de altura, seguida de descida muito íngreme (≈ 53°). */
+    static final int HILL_DESC = 8;   // amostras da descida (24 m para 12 m de altura: ≈ 27°)
+
+    /** Morro: subida longa e levemente íngreme (≈ 8°) até 12 m de altura, seguida de descida íngreme (≈ 27°). */
     private void putHill(Random r) {
-        for (int climb = 30; climb >= 18; climb -= 4) {
-            int len = climb + 4;
-            for (int t = 0; t < 700; t++) {
-                int s = 30 + r.nextInt(n - 70);
-                boolean ok = true; float mc = 0;
-                for (int k = -6; k < len + 6 && ok; k++) {
-                    int i = wrap(s + k);
-                    if (reserved[i] || zone[i] != ASPH || open[i]) ok = false;
-                    mc = Math.max(mc, Math.abs(curv[i]));
+        final int[][] climbs = {{30, 26, 22, 18}, {30, 26, 22, 18}, {16, 14, 12}};   // 3ª tentativa: morro mais curto (e mais inclinado) só se não couber outro
+        for (int pass = 0; pass < 3; pass++) {
+            float maxCurv = pass == 0 ? 0.007f : 0.011f;
+            for (int climb : climbs[pass]) {
+                int len = climb + 1 + HILL_DESC;
+                for (int t = 0; t < 700; t++) {
+                    int s = 30 + r.nextInt(n - 70);
+                    boolean ok = true; float mc = 0;
+                    for (int k = -6; k < len + 6 && ok; k++) {
+                        int i = wrap(s + k);
+                        if (reserved[i] || zone[i] != ASPH || open[i]) ok = false;
+                        mc = Math.max(mc, Math.abs(curv[i]));
+                    }
+                    if (!ok || mc > maxCurv) continue;
+                    for (int k = 0; k < len; k++) {
+                        int i = wrap(s + k);
+                        zone[i] = HILL;
+                        rampZ[i] = k < climb ? HILL_H * (k + 1) / climb : k == climb ? HILL_H : HILL_H * (climb + HILL_DESC - k) / HILL_DESC;
+                    }
+                    for (int k = -8; k < len + 8; k++) reserved[wrap(s + k)] = true;
+                    hillStart = s; hillLen = len;
+                    return;
                 }
-                if (!ok || mc > 0.007f) continue;
-                for (int k = 0; k < len; k++) {
-                    int i = wrap(s + k);
-                    zone[i] = HILL;
-                    rampZ[i] = k < climb ? HILL_H * (k + 1) / climb : k == climb ? HILL_H : HILL_H * (climb + 3 - k) / 3f;
-                }
-                for (int k = -8; k < len + 8; k++) reserved[wrap(s + k)] = true;
-                hillStart = s; hillLen = len;
-                return;
             }
         }
     }
