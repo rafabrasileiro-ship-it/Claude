@@ -279,12 +279,12 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         mode = m; finishing = false; paused = false; acc = 0; steerSmooth = 0; finishShow = 0; rd.clearFx();
         if (m == 2) return;
         int pl = save.planet, dv = save.div, rc = save.race;
-        int laps = m == 1 ? 2 : 4;
-        race = new Race(pl, dv, rc + (m == 1 ? 1 : 0), false, System.nanoTime(), laps, m == 1);   // pista de teste tem looping
+        int laps = m == 3 ? 100000 : m == 1 ? 2 : 4;
+        race = new Race(pl, dv, rc + (m == 1 ? 1 : 0), false, System.nanoTime(), laps, m == 1 ? 1 : m == 3 ? 2 : 0);   // 1 = pista de teste (looping, curva inclinada, morro); 3 = Globo da Morte
         me = new Car(0, save.name, save.lo.copy(), NetSession.SLOT_COLORS[0]);
         me.human = true; me.local = true;
         int grid = Math.max(0, Math.min(3, 4 - save.lastPlace));
-        if (m == 1) grid = 0;
+        if (m == 1 || m == 3) grid = 0;
         race.addCar(me, grid);
         if (m == 0) {
             int slot = 1;
@@ -566,6 +566,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         if (button(c, "PRÓXIMA CORRIDA ▶", x, y, bw, bh, 0xFFD84315)) openWorkshop(true);
         if (button(c, "OFICINA", x, y + bh + g, bw, bh, 0xFF6A1B9A)) openWorkshop(false);
         if (button(c, "PISTA DE TESTE", x, y + (bh + g) * 2, bw, bh, 0xFF00897B)) startRace(1);
+        if (button(c, "GLOBO DA MORTE", x + bw + 24 * dp, y + (bh + g) * 2, 280 * dp, bh, 0xFFB71C1C)) startRace(3);
         if (button(c, "VOLTAR", x, y + (bh + g) * 3, bw, bh, 0xFF455A64)) go(St.MENU);
         // seletor de planeta
         float sx0 = x + bw + 24 * dp;
@@ -1076,7 +1077,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         text(c, money(me.cashRace), x + 10 * dp, y + 74 * dp, 15, 0xFF69F0AE, Paint.Align.LEFT);
         // minimapa + legenda do locutor
         float ms = Math.min(150 * dp, W * 0.2f);
-        rd.drawMinimap(c, race, W / 2f - ms / 2, 8 * dp, ms);
+        if (!race.track.globe) rd.drawMinimap(c, race, W / 2f - ms / 2, 8 * dp, ms);
         if (ann.lineT > 0) {
             tp.setTextSize(14 * dp); tp.setTextAlign(Paint.Align.CENTER);
             float w = tp.measureText(ann.line) + 28 * dp;
@@ -1106,7 +1107,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             int n = (int) Math.ceil(race.countdown);
             text(c, n > 0 ? String.valueOf(n) : "GO!", W / 2f, H * 0.45f, 90, 0xFFFFD54F, Paint.Align.CENTER);
         } else if (race.time < 1.2f) text(c, "VAI!", W / 2f, H * 0.45f, 80, 0xFF69F0AE, Paint.Align.CENTER);
-        if (!me.alive) text(c, me.fell ? "FORA DA PISTA!" : me.loopCrash ? "SEM VELOCIDADE PARA O LOOPING!" : "DESTRUÍDO!", W / 2f, H * 0.42f, me.loopCrash ? 30 : 40, 0xFFFF5252, Paint.Align.CENTER);
+        if (!me.alive) text(c, me.fell ? "FORA DA PISTA!" : me.loopCrash ? (race.track.globe ? "BATEU NA GAIOLA!" : "SEM VELOCIDADE PARA O LOOPING!") : "DESTRUÍDO!", W / 2f, H * 0.42f, me.loopCrash ? 30 : 40, 0xFFFF5252, Paint.Align.CENTER);
         if (me.finished) text(c, "BANDEIRADA! " + ordinal(me.place), W / 2f, H * 0.38f, 44, 0xFFFFD54F, Paint.Align.CENTER);
         if (me.alive && me.speed() > 6 && race.phase == 1) {
             int i = me.idx; float dot = (me.vx * race.track.tx[i] + me.vy * race.track.ty[i]) / me.speed();
@@ -1115,6 +1116,22 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         float kmh = me.speed() * 3.6f;
         text(c, (int) kmh + " km/h", W - 20 * dp, 90 * dp, 16, 0xFFFFFFFF, Paint.Align.RIGHT);
         Track tr = race.track;
+        float gg = 26f * race.pl.gravity;
+        if (tr.globe && me.alive && race.phase == 1) {
+            float vf = (float) Math.sqrt(5f * gg * Car.GLOBE_R) * 3.6f;
+            text(c, "GLOBO DA MORTE · volta completa na vertical a partir de " + (int) Math.ceil(vf) + " km/h", W / 2f, H * 0.2f, 19, kmh >= vf ? 0xFF69F0AE : 0xFFFFD54F, Paint.Align.CENTER);
+        }
+        if (tr.bankSgn != 0 && me.alive && race.phase == 1) {
+            int d = tr.hpStart[0] - 9 - me.idx;
+            if (d > -2 && d < 45) {
+                float vi = tr.bankIdealSpeed(gg) * 3.6f;
+                text(c, "CURVA INCLINADA · sem esterçar a " + (int) vi + " km/h  (mais rápido: sobe · mais lento: desce)", W / 2f, H * 0.27f, 18, Math.abs(kmh - vi) < vi * 0.12f ? 0xFF69F0AE : 0xFFFFD54F, Paint.Align.CENTER);
+            }
+        }
+        if (tr.hillStart >= 0 && me.alive && race.phase == 1) {
+            int d = tr.hillStart - me.idx;
+            if (d > -2 && d < 45) text(c, "MORRO À FRENTE · subida longa e alta, descida muito íngreme (em velocidade o carro decola no topo)", W / 2f, H * 0.27f, 18, 0xFFFFD54F, Paint.Align.CENTER);
+        }
         if (tr.loopIdx >= 0 && me.alive && !me.inLoop && race.phase == 1) {
             int d = tr.loopIdx - me.idx;
             if (d > -2 && d < 55) {

@@ -184,19 +184,20 @@ final class Renderer {
         camX += (tx - camX) * k; camY += (ty - camY) * k;
         if (Math.abs(camX - tx) > 120 || Math.abs(camY - ty) > 120) { camX = tx; camY = ty; }
         shakeX = (rnd.nextFloat() - 0.5f) * shake * 14f * dp; shakeY = (rnd.nextFloat() - 0.5f) * shake * 14f * dp;
+        if (t.globe) { camX = t.px[0]; camY = t.py[0]; shakeY += 8f * S; }   // câmera fixa no centro do globo
 
         cv.drawColor(pl.ground);
         // pools
         p.setStyle(Paint.Style.FILL);
         int poolCol = r.planet == 1 ? 0xFFFF5A00 : r.planet == 3 ? 0xFF7CB342 : r.planet == 2 ? 0xFFEAF6FF : r.planet == 0 ? 0xFF1A1410 : r.planet == 4 ? 0xFF9E4B2A : 0xFF3B1E6E;
-        for (int i = 0; i < pools.length; i += 3) {
+        for (int i = 0; i < (t.globe ? 0 : pools.length); i += 3) {
             float x = pools[i], y = pools[i + 1], rr = pools[i + 2];
             float cx = sx(x, y), cy = sy(x, y, 0);
             if (cx < -rr * S * 2 || cx > W + rr * S * 2 || cy < -rr * S || cy > H + rr * S) continue;
             p.setColor(poolCol); oval(cv, cx - rr * S * 1.73f / 1.0f * 0.5f, cy - rr * S * 0.5f, cx + rr * S * 0.87f, cy + rr * S * 0.5f);
         }
         // pista
-        int n = t.n;
+        int n = t.globe ? 0 : t.n;
         for (int i = 0; i < n; i++) {
             int j = (i + 1) % n;
             float cx = sx(t.px[i], t.py[i]), cy = sy(t.px[i], t.py[i], 0);
@@ -209,14 +210,18 @@ final class Renderer {
                 poly(cv, 0xFF05030A, sx(lx0, ly0), sy(lx0, ly0, -2), sx(lx1, ly1), sy(lx1, ly1, -2), sx(rx1, ry1), sy(rx1, ry1, -2), sx(rx0, ry0), sy(rx0, ry0, -2));
                 continue;
             }
-            float z0 = t.rampZ[i], z1 = t.zone[j] == Track.RAMP ? t.rampZ[j] : (z == Track.RAMP ? t.rampZ[i] : 0f);
-            if (z == Track.RAMP) z0 = i > 0 && t.zone[(i + n - 1) % n] == Track.RAMP ? t.rampZ[(i + n - 1) % n] : 0f;
-            if (z == Track.RAMP) z1 = t.rampZ[i];
+            boolean rise = z == Track.RAMP || z == Track.HILL;
+            int pa = (i + n - 1) % n;
+            float z0 = t.rampZ[i], z1 = t.zone[j] == Track.RAMP || t.zone[j] == Track.HILL ? t.rampZ[j] : (rise ? t.rampZ[i] : 0f);
+            if (rise) { z0 = i > 0 && (t.zone[pa] == Track.RAMP || t.zone[pa] == Track.HILL) ? t.rampZ[pa] : 0f; z1 = t.rampZ[i]; }
             float hw = t.halfW;
             float lx0 = t.px[i] + t.nx[i] * hw, ly0 = t.py[i] + t.ny[i] * hw, rx0 = t.px[i] - t.nx[i] * hw, ry0 = t.py[i] - t.ny[i] * hw;
             float lx1 = t.px[j] + t.nx[j] * hw, ly1 = t.py[j] + t.ny[j] * hw, rx1 = t.px[j] - t.nx[j] * hw, ry1 = t.py[j] - t.ny[j] * hw;
+            float zl0 = z0 + t.bankZ(i, hw), zr0 = z0 + t.bankZ(i, -hw), zl1 = z1 + t.bankZ(j, hw), zr1 = z1 + t.bankZ(j, -hw);
+            boolean banked = t.bank[i] > 0f || t.bank[j] > 0f;
             int base = pl.road;
             switch (z) {
+                case Track.HILL: base = shade(pl.road, (i % 4 < 2) ? 1.38f : 1.2f); break;
                 case Track.ICE: base = 0xFFBDE6FF; break;
                 case Track.MUD: base = 0xFF5A4630; break;
                 case Track.OIL: base = 0xFF14121C; break;
@@ -228,17 +233,17 @@ final class Renderer {
                 default: if ((i / 6) % 2 == 0) base = shade(base, 1.06f); break;
             }
             if (t.open[i] && z == Track.ASPH) base = shade(base, 0.9f);
-            if (z == Track.RAMP) { // laterais da rampa
-                poly(cv, shade(base, 0.55f), sx(lx0, ly0), sy(lx0, ly0, z0), sx(lx1, ly1), sy(lx1, ly1, z1), sx(lx1, ly1), sy(lx1, ly1, 0), sx(lx0, ly0), sy(lx0, ly0, 0));
-                poly(cv, shade(base, 0.7f), sx(rx0, ry0), sy(rx0, ry0, z0), sx(rx1, ry1), sy(rx1, ry1, z1), sx(rx1, ry1), sy(rx1, ry1, 0), sx(rx0, ry0), sy(rx0, ry0, 0));
+            if (rise || banked) { // laterais da rampa / do lado alto da curva inclinada
+                poly(cv, shade(base, 0.55f), sx(lx0, ly0), sy(lx0, ly0, zl0), sx(lx1, ly1), sy(lx1, ly1, zl1), sx(lx1, ly1), sy(lx1, ly1, 0), sx(lx0, ly0), sy(lx0, ly0, 0));
+                poly(cv, shade(base, 0.7f), sx(rx0, ry0), sy(rx0, ry0, zr0), sx(rx1, ry1), sy(rx1, ry1, zr1), sx(rx1, ry1), sy(rx1, ry1, 0), sx(rx0, ry0), sy(rx0, ry0, 0));
             }
-            poly(cv, base, sx(lx0, ly0), sy(lx0, ly0, z0), sx(lx1, ly1), sy(lx1, ly1, z1), sx(rx1, ry1), sy(rx1, ry1, z1), sx(rx0, ry0), sy(rx0, ry0, z0));
+            poly(cv, base, sx(lx0, ly0), sy(lx0, ly0, zl0), sx(lx1, ly1), sy(lx1, ly1, zl1), sx(rx1, ry1), sy(rx1, ry1, zr1), sx(rx0, ry0), sy(rx0, ry0, zr0));
             if (z == Track.BOOST || z == Track.MAG) { // chevrons
                 float mx = (t.px[i] + t.px[j]) / 2, my = (t.py[i] + t.py[j]) / 2;
                 int ch = z == Track.BOOST ? 0xFF8A5A00 : 0xFFD1B3FF;
                 if (i % 2 == 0) poly(cv, ch, sx(mx - t.tx[i] * 1.4f + t.nx[i] * 4, my - t.ty[i] * 1.4f + t.ny[i] * 4), sy(mx, my, 0), sx(mx + t.tx[i] * 1.4f, my + t.ty[i] * 1.4f), sy(mx, my, 0), sx(mx - t.tx[i] * 1.4f - t.nx[i] * 4, my - t.ty[i] * 1.4f - t.ny[i] * 4), sy(mx, my, 0));
             }
-            if (i % 6 < 3 && z != Track.RAMP) { // faixa central tracejada
+            if (i % 6 < 3 && !rise && !banked) { // faixa central tracejada
                 float mx = t.px[i], my = t.py[i], mx2 = t.px[j], my2 = t.py[j];
                 poly(cv, 0x55FFFFFF, sx(mx + t.nx[i] * 0.25f, my + t.ny[i] * 0.25f), sy(mx, my, 0), sx(mx2 + t.nx[j] * 0.25f, my2 + t.ny[j] * 0.25f), sy(mx2, my2, 0), sx(mx2 - t.nx[j] * 0.25f, my2 - t.ny[j] * 0.25f), sy(mx2, my2, 0), sx(mx - t.nx[i] * 0.25f, my - t.ny[i] * 0.25f), sy(mx, my, 0));
             }
@@ -261,14 +266,15 @@ final class Renderer {
             for (int side = -1; side <= 1; side += 2) {
                 float hw = t.halfW * side;
                 float x0 = t.px[i] + t.nx[i] * hw, y0 = t.py[i] + t.ny[i] * hw, x1 = t.px[j] + t.nx[j] * hw, y1 = t.py[j] + t.ny[j] * hw;
-                float zz0 = t.zone[i] == Track.RAMP ? t.rampZ[i] : 0, zz1 = t.zone[j] == Track.RAMP ? t.rampZ[j] : zz0;
+                boolean ri = t.zone[i] == Track.RAMP || t.zone[i] == Track.HILL, rj = t.zone[j] == Track.RAMP || t.zone[j] == Track.HILL;
+                float zz0 = (ri ? t.rampZ[i] : 0) + t.bankZ(i, hw), zz1 = (rj ? t.rampZ[j] : ri ? t.rampZ[i] : 0) + t.bankZ(j, hw);
                 int col = (i / 4) % 2 == 0 ? 0xFFB71C1C : 0xFFECEFF1;
                 poly(cv, shade(col, side > 0 ? 0.85f : 1.0f), sx(x0, y0), sy(x0, y0, zz0 + 1.3f), sx(x1, y1), sy(x1, y1, zz1 + 1.3f), sx(x1, y1), sy(x1, y1, zz1), sx(x0, y0), sy(x0, y0, zz0));
             }
         }
         // pickups e hazards
         for (int i = 0; i < r.pickOn.length; i++) {
-            if (!r.pickOn[i]) continue;
+            if (!r.pickOn[i] || t.globe) continue;
             int idx = t.pkIdx[i];
             float x = t.px[idx] + t.nx[idx] * t.pkOff[i], y = t.py[idx] + t.ny[idx] * t.pkOff[i];
             float cx = sx(x, y), cy = sy(x, y, 0.8f + (float) Math.sin(now * 3 + i) * 0.3f);
@@ -298,7 +304,9 @@ final class Renderer {
         // objetos ordenados por profundidade: props + carros
         int no = 0;
         if (oObj.length < props.length + r.cars.size()) { oObj = new Object[props.length + r.cars.size() + 8]; oDep = new float[oObj.length]; }
+        if (t.globe) drawGlobeBack(cv, t);
         for (float[] pr : props) {
+            if (t.globe) break;
             float cx = sx(pr[0], pr[1]), cy = sy(pr[0], pr[1], 0);
             if (cx < -80 || cx > W + 80 || cy < -200 || cy > H + 120) continue;
             oObj[no] = pr; oDep[no++] = pr[0] + pr[1];
@@ -320,6 +328,7 @@ final class Renderer {
             if (o instanceof float[]) drawProp(cv, (float[]) o, r.planet);
             else drawRaceCar(cv, r, (Car) o, now);
         }
+        if (t.globe) drawGlobeFront(cv, t);
         // projéteis
         for (int i_q = 0; i_q < r.projs.size(); i_q++) { Race.Proj q = r.projs.get(i_q);
             float cx = sx(q.x, q.y), cy = sy(q.x, q.y, q.z);
@@ -517,12 +526,16 @@ final class Renderer {
 
     /** Carro simplificado, girado no plano do looping (pitch = θ), com faces ordenadas por profundidade. */
     private void drawTiltedCar(Canvas cv, float x, float y, float z, float yaw, float pitch, Car c, double now) {
-        CarArt.Spec sp = CarArt.spec(c.ch);
         float cy_ = (float) Math.cos(yaw), sy_ = (float) Math.sin(yaw), cp = (float) Math.cos(pitch), sp_ = (float) Math.sin(pitch);
         // eixos do carro em mundo: frente, esquerda, cima
         aT[0] = cy_ * cp; aT[1] = sy_ * cp; aT[2] = sp_;
         aN[0] = -sy_; aN[1] = cy_; aN[2] = 0f;
         aU[0] = -cy_ * sp_; aU[1] = -sy_ * sp_; aU[2] = cp;
+        carBoxes(cv, x, y, z, c, now);
+    }
+
+    private void carBoxes(Canvas cv, float x, float y, float z, Car c, double now) {
+        CarArt.Spec sp = CarArt.spec(c.ch);
         tfn = 0;
         float L = sp.L, bw = sp.W * sp.bwF, hb = sp.hb, ride = sp.ride + 0.2f;
         int body = c.invuln > 0 && ((int) (now * 12) % 2 == 0) ? 0xFFFFFFFF : c.ch.color;
@@ -548,6 +561,76 @@ final class Renderer {
         }
         for (int i = 0; i < tfn; i++)
             poly(cv, tfc[i], tfx[i * 8], tfx[i * 8 + 1], tfx[i * 8 + 2], tfx[i * 8 + 3], tfx[i * 8 + 4], tfx[i * 8 + 5], tfx[i * 8 + 6], tfx[i * 8 + 7]);
+    }
+
+    // ---------------------------------------------------------------- Globo da Morte
+    private static float[] GSEG;   // segmentos da gaiola (esfera unitária): ax,ay,az,bx,by,bz
+    private float[] gfar = new float[0], gnear = new float[0];
+
+    private static void buildGlobe() {
+        java.util.ArrayList<float[]> l = new java.util.ArrayList<>();
+        int MER = 8, SEGM = 32;
+        for (int m = 0; m < MER; m++) {
+            double ph = Math.PI * m / MER;
+            for (int k = 0; k < SEGM; k++) {
+                double a0 = 2 * Math.PI * k / SEGM, a1 = 2 * Math.PI * (k + 1) / SEGM;
+                l.add(new float[]{(float) (Math.cos(a0) * Math.cos(ph)), (float) (Math.cos(a0) * Math.sin(ph)), (float) Math.sin(a0),
+                        (float) (Math.cos(a1) * Math.cos(ph)), (float) (Math.cos(a1) * Math.sin(ph)), (float) Math.sin(a1)});
+            }
+        }
+        for (int la = -2; la <= 2; la++) {
+            double lat = Math.toRadians(la * 30), r = Math.cos(lat), zz = Math.sin(lat);
+            for (int k = 0; k < 36; k++) {
+                double a0 = 2 * Math.PI * k / 36, a1 = 2 * Math.PI * (k + 1) / 36;
+                l.add(new float[]{(float) (r * Math.cos(a0)), (float) (r * Math.sin(a0)), (float) zz, (float) (r * Math.cos(a1)), (float) (r * Math.sin(a1)), (float) zz});
+            }
+        }
+        GSEG = new float[l.size() * 6];
+        for (int i = 0; i < l.size(); i++) System.arraycopy(l.get(i), 0, GSEG, i * 6, 6);
+    }
+
+    private void globeLines(Canvas cv, Track t, boolean near) {
+        if (GSEG == null) buildGlobe();
+        final float R = Car.GLOBE_R, KZ = 2f * AY / 0.95f, cx = t.px[0], cy = t.py[0];
+        int ns = GSEG.length / 6;
+        if (gfar.length < ns * 4) { gfar = new float[ns * 4]; gnear = new float[ns * 4]; }
+        float[] out = near ? gnear : gfar;
+        int cnt = 0;
+        for (int i = 0; i < ns; i++) {
+            int o = i * 6;
+            float ax = GSEG[o], ay = GSEG[o + 1], az = GSEG[o + 2], bx = GSEG[o + 3], by = GSEG[o + 4], bz = GSEG[o + 5];
+            boolean isNear = (ax + bx) + (ay + by) + (az + bz) * KZ > 0f;
+            if (isNear != near) continue;
+            out[cnt++] = sx(cx + ax * R, cy + ay * R); out[cnt++] = sy(cx + ax * R, cy + ay * R, R + az * R);
+            out[cnt++] = sx(cx + bx * R, cy + by * R); out[cnt++] = sy(cx + bx * R, cy + by * R, R + bz * R);
+        }
+        p.setStyle(Paint.Style.STROKE); p.setStrokeWidth((near ? 0.12f : 0.1f) * S); p.setColor(near ? 0x88ECEFF1 : 0x88607D8B);
+        cv.drawLines(out, 0, cnt, p);
+        p.setStyle(Paint.Style.FILL);
+    }
+
+    private void drawGlobeBack(Canvas cv, Track t) {
+        float cx = t.px[0], cy = t.py[0], R = Car.GLOBE_R;
+        p.setStyle(Paint.Style.FILL); p.setColor(0x55000000);
+        float sx0 = sx(cx, cy), sy0 = sy(cx, cy, 0);
+        oval(cv, sx0 - R * 1.3f * S, sy0 - R * 0.62f * S, sx0 + R * 1.3f * S, sy0 + R * 0.62f * S);
+        p.setColor(0xFF37474F); oval(cv, sx0 - 3.2f * S, sy0 - 1.6f * S, sx0 + 3.2f * S, sy0 + 1.6f * S);   // base
+        globeLines(cv, t, false);
+    }
+
+    private void drawGlobeFront(Canvas cv, Track t) { globeLines(cv, t, true); }
+
+    private void drawGlobeCar(Canvas cv, Car c, double now) {
+        final float R = Car.GLOBE_R;
+        float ux = -c.gpx / R, uy = -c.gpy / R, uz = -c.gpz / R;           // teto voltado ao centro
+        float tx = c.ghx, ty = c.ghy, tz = c.ghz, d = tx * ux + ty * uy + tz * uz;
+        tx -= d * ux; ty -= d * uy; tz -= d * uz;
+        float tl = (float) Math.sqrt(tx * tx + ty * ty + tz * tz);
+        if (tl < 1e-4f) { tx = 1; ty = 0; tz = 0; tl = 1; }
+        tx /= tl; ty /= tl; tz /= tl;
+        aT[0] = tx; aT[1] = ty; aT[2] = tz; aU[0] = ux; aU[1] = uy; aU[2] = uz;
+        aN[0] = uy * tz - uz * ty; aN[1] = uz * tx - ux * tz; aN[2] = ux * ty - uy * tx;
+        carBoxes(cv, c.ix, c.iy, c.iz, c, now);
     }
 
     private void drawProp(Canvas cv, float[] pr, int planet) {
@@ -594,6 +677,7 @@ final class Renderer {
     }
 
     private void drawRaceCar(Canvas cv, Race r, Car c, double now) {
+        if (r.track.globe) { drawGlobeCar(cv, c, now); return; }
         float x = c.ix, y = c.iy, z = c.iz, yaw = c.iyaw;
         // sombra
         float sx0 = sx(x, y), sy0 = sy(x, y, 0);

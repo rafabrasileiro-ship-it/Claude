@@ -57,10 +57,12 @@ final class Race {
 
     Race(int planet, int div, int raceIdx, boolean client, long seed, int laps) { this(planet, div, raceIdx, client, seed, laps, false); }
 
-    Race(int planet, int div, int raceIdx, boolean client, long seed, int laps, boolean withLoop) {
+    Race(int planet, int div, int raceIdx, boolean client, long seed, int laps, boolean withLoop) { this(planet, div, raceIdx, client, seed, laps, withLoop ? 1 : 0); }
+
+    Race(int planet, int div, int raceIdx, boolean client, long seed, int laps, int kind) {
         this.planet = planet; this.div = div; this.client = client; this.laps = laps;
         pl = Catalog.PLANETS[planet];
-        track = new Track(planet, raceIdx, withLoop);
+        track = new Track(planet, raceIdx, kind);
         pickT = new float[track.pkIdx.length]; pickOn = new boolean[track.pkIdx.length];
         java.util.Arrays.fill(pickOn, true);
         rnd = new Random(seed);
@@ -76,6 +78,7 @@ final class Race {
         c.refill(pl);
         c.place(track.px[idx] + track.nx[idx] * off, track.py[idx] + track.ny[idx] * off, h);
         c.idx = idx;
+        if (track.globe) { c.globeReset(); c.update(0f, track, pl, false); return c; }
         track.project(c.x, c.y, -1, c.pr);
         c.lastF = c.pr.idxF; c.progress = -(float) (4 + row * 3) ; c.lastSafe = idx;
         c.invuln = 0;
@@ -219,6 +222,7 @@ final class Race {
     }
 
     void respawn(Car c) {
+        if (track.globe) { c.globeReset(); c.hp = c.maxHp; c.alive = true; c.invuln = 2.2f; c.fell = false; c.heat = 0; c.overheated = false; c.globeCrash = false; c.update(0f, track, pl, false); return; }
         int i = c.fell ? track.wrap(c.lastSafe - 12) : c.lastSafe;
         c.inLoop = false; c.loopFail = false; c.loopCrash = false;
         track.project(track.px[i], track.py[i], i, c.pr);
@@ -272,6 +276,7 @@ final class Race {
             if (!c.human && !client) AI.drive(c, this, dt);
             if (c.finished && c.human) { c.throttle = 0.6f; c.brake = 0; }
             c.update(dt, track, pl, go);
+            if (c.globeCrash) { c.globeCrash = false; c.hp = 0; c.loopCrash = true; say(5, c.name + " hits the cage!"); }
             if (c.loopDone) { c.loopDone = false; say(3, c.name + " nails the loop!"); popup(c.x, c.y, "LOOPING!", 0xFF80DEEA); }
             if (c.loopFail && c.grounded && !c.inLoop) {   // caiu do looping: explode ao tocar o chão e reaparece depois dele
                 c.loopFail = false; c.loopCrash = true; c.hp = 0; c.fell = false; c.lastSafe = track.loopExit;

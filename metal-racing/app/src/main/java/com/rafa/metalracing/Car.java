@@ -127,6 +127,7 @@ final class Car {
     void update(float dt, Track tr, Catalog.Planet pl, boolean canDrive) {
         final boolean hover = ch.hover;
         float g = 26f * pl.gravity;
+        if (tr.globe) { stepGlobe(dt, tr, g, canDrive); return; }
         tr.project(x, y, idx, pr);
         idx = pr.idx;
         int zone = tr.zoneAt(idx);
@@ -205,10 +206,15 @@ final class Car {
             float tr0 = turn * steer * Math.min(1f, Math.abs(vf) / 9f) * (vf >= 0 ? 1f : -1f) / (1f + 0.45f * speedRatio);
             if (brake > 0 && vf > top * 0.4f) tr0 *= 1f + turnIn;
             if (!spinning) yaw += tr0 * dt;
+            float bk = tr.bankSgn != 0 && z > -0.5f ? tr.bank[idx] : 0f;
+            float assist = 0f;
+            if (bk > 0.01f) { assist = tr.curv[idx] / Math.max(0.3f, 1f - tr.curv[idx] * pr.d) * vf * dt * bk; yaw += assist;
+                if (Math.abs(steer) < 0.05f && !spinning) yaw -= wrapAngle(yaw - tr.headingAt(idx)) * Math.min(1f, 3f * dt * bk); }   // a curva inclinada gira o carro sozinha (raio da faixa em que está)
             fx = (float) Math.cos(yaw); fy = (float) Math.sin(yaw);
             // recompõe velocidade: componente frontal + lateral que decai
             float k = Math.max(0.05f, Math.min(0.95f, total * dt * 8f));
             float oldLatX = latX, oldLatY = latY;
+            if (assist != 0f) { float ca = (float) Math.cos(assist), sa = (float) Math.sin(assist); oldLatX = latX * ca - latY * sa; oldLatY = latX * sa + latY * ca; }   // a inclinação gira também a trajetória
             // lateral relativa à nova direção: tudo que não é "frente nova"
             float nvx = fx * vf + oldLatX, nvy = fy * vf + oldLatY;
             float dotF = nvx * fx + nvy * fy;
@@ -216,6 +222,12 @@ final class Car {
             lateralSlip = (float) Math.hypot(lx, ly);
             vx = fx * dotF + lx * (1f - k);
             vy = fy * dotF + ly * (1f - k);
+            if (bk > 0.01f) {   // sem a velocidade ideal o carro escorrega: rápido demais sobe para a borda, devagar demais desce
+                float kap = tr.curv[idx], need = vf * vf * tr.bankK, have = g * (Track.BANK_H / (2f * tr.halfW));
+                float er = need / have - 1f; er -= Math.max(-0.15f, Math.min(0.15f, er));   // faixa ±15% (≈ ±7% de velocidade) sem escorregar
+                float a = er * have * bk * 2.2f, on = kap >= 0f ? -1f : 1f;
+                vx += tr.nx[idx] * on * a * dt; vy += tr.ny[idx] * on * a * dt;
+            }
             if (lateralSlip > 6f && speed() > 14f) util = Math.min(utilMax, util + 0.16f * dt);
             // limite
             float sp = speed();
@@ -245,6 +257,7 @@ final class Car {
             tr.project(x, y, idx, pr);
             float ngz = tr.groundZ(pr);
             if (ngz < z - 0.05f && ngz < -50f) { grounded = false; vz = Math.max(0f, climb); }
+            else if (ngz < z - 0.45f && z > -0.5f) { grounded = false; vz = Math.max(0f, climb); }   // crista do morro: decola
             else { z = ngz; climb = dt > 0 ? (ngz - prevZ) / dt : 0f; if (climb < 0) climb = 0; }
         }
         if (grounded && z > -0.5f) climbDecay(dt);
@@ -285,6 +298,80 @@ final class Car {
         yaw = wrapAngle(yaw);
     }
 
+
+    // ---------------------------------------------------------------- Globo da Morte
+    static final float GLOBE_R = 12f;
+    float gpx, gpy, gpz, ghx, ghy, ghz, gvx, gvy, gvz;   // posição (relativa ao centro), direção e velocidade
+    boolean gOn = true, globeCrash;
+    float gAng;
+
+    void globeReset() {
+        gpx = 0; gpy = 0; gpz = -GLOBE_R; ghx = 1; ghy = 0; ghz = 0; gvx = gvy = gvz = 0; gOn = true; globeCrash = false;
+        pyaw = Float.NaN; vx = vy = 0; vz = 0; grounded = true; fell = false;
+    }
+
+    private void globeWorld(Track tr) { x = tr.px[0] + gpx; y = tr.py[0] + gpy; z = GLOBE_R + gpz; }
+
+    /** Esfera: o carro roda por dentro, com o teto voltado para o centro; perde o contato se v²/R < g·z/R. */
+    private void stepGlobe(float dt, Track tr, float g, boolean canDrive) {
+        final float R = GLOBE_R;
+        if (invuln > 0) invuln -= dt;
+        if (wantNitro) { wantNitro = false; useNitro(); }
+        if (!canDrive) { throttle = 0; brake = 0; steer = 0; gvx = gvy = gvz = 0; globeWorld(tr); return; }
+        float top = maxSpd * (nitroT > 0 ? 1f + nitroMult : 1f) * (boostT > 0 ? 1.28f : 1f);
+        if (gOn) {
+            float nx = gpx / R, ny = gpy / R, nz = gpz / R;
+            // gravidade tangencial
+            gvx += g * nz * nx * dt; gvy += g * nz * ny * dt; gvz += (-g + g * nz * nz) * dt;
+            float sp = (float) Math.sqrt(gvx * gvx + gvy * gvy + gvz * gvz);
+            float dx = sp > 0.5f ? gvx / sp : ghx, dy = sp > 0.5f ? gvy / sp : ghy, dz = sp > 0.5f ? gvz / sp : ghz;
+            if (throttle > 0) {
+                float a = accel * throttle * (nitroT > 0 ? 2.2f : 1f) * (1f - (float) Math.pow(Math.min(1.2f, sp / top), 3));
+                if (sp < top) { gvx += dx * a * dt; gvy += dy * a * dt; gvz += dz * a * dt; }
+            }
+            if (brake > 0 && sp > 0.5f) { float f = Math.max(0f, 1f - brakeDecel * brake * dt / sp); gvx *= f; gvy *= f; gvz *= f; }
+            float drag0 = 1f - (0.03f + 0.04f * drag) * dt;
+            gvx *= drag0; gvy *= drag0; gvz *= drag0;
+            // esterço: gira a velocidade em torno do teto do carro (−n)
+            sp = (float) Math.sqrt(gvx * gvx + gvy * gvy + gvz * gvz);
+            float ratio = Math.min(1.5f, sp / Math.max(1f, top));
+            float om = turn * steer * Math.min(1f, sp / 9f) / (1f + 0.45f * ratio) * dt;
+            if (Math.abs(om) > 1e-5f && sp > 0.5f) {
+                float ux = -nx, uy = -ny, uz = -nz, c0 = (float) Math.cos(om), s0 = (float) Math.sin(om);
+                float cx = uy * gvz - uz * gvy, cy = uz * gvx - ux * gvz, cz = ux * gvy - uy * gvx;
+                gvx = gvx * c0 + cx * s0; gvy = gvy * c0 + cy * s0; gvz = gvz * c0 + cz * s0;
+            }
+            // avança e recoloca na esfera
+            gpx += gvx * dt; gpy += gvy * dt; gpz += gvz * dt;
+            float l = (float) Math.sqrt(gpx * gpx + gpy * gpy + gpz * gpz);
+            gpx *= R / l; gpy *= R / l; gpz *= R / l;
+            nx = gpx / R; ny = gpy / R; nz = gpz / R;
+            float vn = gvx * nx + gvy * ny + gvz * nz;
+            gvx -= vn * nx; gvy -= vn * ny; gvz -= vn * nz;
+            sp = (float) Math.sqrt(gvx * gvx + gvy * gvy + gvz * gvz);
+            if (sp > 0.3f) { ghx = gvx / sp; ghy = gvy / sp; ghz = gvz / sp; }
+            else { float hn = ghx * nx + ghy * ny + ghz * nz; ghx -= hn * nx; ghy -= hn * ny; ghz -= hn * nz; float hl = (float) Math.sqrt(ghx * ghx + ghy * ghy + ghz * ghz); if (hl > 1e-4f) { ghx /= hl; ghy /= hl; ghz /= hl; } }
+            // contato: força normal v²/R − g·z/R
+            if (sp > 1f && sp * sp / R - g * gpz / R < 0f) gOn = false;
+        } else {
+            gvz -= g * dt;
+            gpx += gvx * dt; gpy += gvy * dt; gpz += gvz * dt;
+            float l = (float) Math.sqrt(gpx * gpx + gpy * gpy + gpz * gpz);
+            if (l >= R) {
+                float nx = gpx / l, ny = gpy / l, nz = gpz / l;
+                gpx = nx * R; gpy = ny * R; gpz = nz * R;
+                float vn = gvx * nx + gvy * ny + gvz * nz;
+                if (vn > 17f) globeCrash = true;
+                gvx -= vn * nx; gvy -= vn * ny; gvz -= vn * nz;
+                gOn = true;
+            }
+        }
+        float hs = (float) Math.sqrt(gvx * gvx + gvy * gvy + gvz * gvz);
+        vx = hs; vy = 0f; vz = 0f;   // só para o velocímetro
+        yaw = (float) Math.atan2(ghy, ghx);
+        grounded = gOn;
+        globeWorld(tr);
+    }
 
     // ---------------------------------------------------------------- looping
     /** Posição no looping: círculo vertical de raio R no plano (reta da pista, altura), com a lateral indo da faixa de entrada à de saída. */

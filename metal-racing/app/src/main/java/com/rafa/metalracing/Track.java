@@ -7,7 +7,7 @@ import java.util.Random;
  * Equivale ao "grid de tiles + spline" do original: cada amostra tem um tipo de piso e uma altura.
  */
 final class Track {
-    static final int ASPH = 0, ICE = 1, MUD = 2, OIL = 3, ACID = 4, LAVA = 5, BOOST = 6, RAMP = 7, GAP = 8, MAG = 9;
+    static final int ASPH = 0, ICE = 1, MUD = 2, OIL = 3, ACID = 4, LAVA = 5, BOOST = 6, RAMP = 7, GAP = 8, MAG = 9, HILL = 10;
 
     static final float SPACING = 3f;
     static final float RAMP_H = 6.0f;
@@ -20,6 +20,11 @@ final class Track {
     /** Looping (pista de teste): ponto de entrada (amostra), raio, lateral de entrada/saída e largura da fita; saída = onde o carro reaparece se cair. */
     static final float LOOP_R = 9f, LOOP_LAT0 = -4.5f, LOOP_LAT1 = 4.5f, LOOP_HALFW = 3.5f;
     final int loopIdx, loopExit;      // -1 = sem looping
+    final int kind; final boolean globe;
+    /** Curva inclinada de 180° (pista de teste): inclinação 0..1 por amostra e lado (+1 curva à esquerda); lado de fora mais alto. */
+    static final float BANK_H = 10f;
+    final float[] bank; final int bankSgn;
+    final boolean[] reserved;         // trechos ocupados pelo looping, pela curva inclinada e pelo morro
     final byte[] zone;
     final boolean[] open;
     final float[] rampZ;
@@ -33,12 +38,16 @@ final class Track {
 
     Track(int planet, int race) { this(planet, race, false); }
 
-    Track(int planet, int race, boolean withLoop) {
-        this.planet = planet; this.race = race;
+    Track(int planet, int race, boolean withLoop) { this(planet, race, withLoop ? 1 : 0); }
+
+    /** kind: 0 = pista normal; 1 = pista de teste (looping, curva inclinada, morro); 2 = Globo da Morte. */
+    Track(int planet, int race, int kind) {
+        this.planet = planet; this.race = race; this.kind = kind; this.globe = kind == 2;
+        boolean withLoop = kind == 1;
         this.halfW = 12f;
         float[][] pts = null;
-        for (int attempt = 0; attempt < 240; attempt++) {
-            int hp = attempt < 120 ? 1 + (race >= 2 ? 1 : 0) : attempt < 200 ? 1 : 0;   // sem 180° só como último recurso
+        for (int attempt = 0; attempt < (withLoop ? 4000 : 240); attempt++) {
+            int hp = withLoop ? (attempt < 3500 ? 1 : 0) : attempt < 120 ? 1 + (race >= 2 ? 1 : 0) : attempt < 200 ? 1 : 0;   // sem 180° só como último recurso
             float[][] c = controlLoop(new Random(planet * 7919L + race * 104729L + attempt * 31L), race, hp);
             pts = c == null ? null : resample(c);
             if (validate(pts, withLoop ? 60 : 40)) break;
@@ -90,6 +99,20 @@ final class Track {
             le = li + (int) Math.ceil((LOOP_R + 9f) / SPACING);
         }
         loopIdx = li; loopExit = le;
+        reserved = new boolean[n]; bank = new float[n];
+        if (li >= 0) for (int k = li - 12; k <= le + 12; k++) reserved[wrap(k)] = true;
+        int bs = 0;
+        if (kind == 1 && hpStart.length > 0) {
+            int a = hpStart[0] - 9, b = hpEnd[0] + 9;
+            for (int k = a; k <= b; k++) {
+                bank[wrap(k)] = Math.min(1f, Math.min((k - a) / 9f, (b - k) / 9f));
+                reserved[wrap(k)] = true;
+            }
+            bs = hpDir[0];
+        }
+        bankSgn = bs;
+        bankK = bankKappa();
+        if (kind == 1) putHill(new Random(planet * 53L + race * 17L + 3));
         placeZones(new Random(planet * 31L + race * 977L + 5));
         int pc = 10;
         pkType = new int[pc]; pkIdx = new int[pc]; pkOff = new float[pc];
@@ -97,7 +120,7 @@ final class Track {
         for (int i = 0; i < pc; i++) {
             pkType[i] = i % 5 == 0 ? 1 : i % 5 == 2 ? 2 : 0;
             int idx = (int) ((i + 0.5f) / pc * n) + r.nextInt(8);
-            for (int tries = 0; tries < 30 && (zone[idx % n] == GAP || zone[idx % n] == RAMP || zone[(idx + 4) % n] == GAP || inLoopZone(idx % n)); tries++) idx += 5;
+            for (int tries = 0; tries < 30 && (zone[idx % n] == GAP || zone[idx % n] == RAMP || zone[(idx + 4) % n] == GAP || reserved[idx % n]); tries++) idx += 5;
             pkIdx[i] = idx % n;
             pkOff[i] = (i % 3 - 1) * 5f;
         }
@@ -291,7 +314,7 @@ final class Track {
     boolean inLoopZone(int i) { return loopIdx >= 0 && i >= loopIdx - 10 && i <= loopExit + 10; }
 
     private boolean free(int s, int len, int margin) {
-        for (int k = -margin; k < len + margin; k++) if (inLoopZone((s + k + n * 4) % n)) return false;
+        for (int k = -margin; k < len + margin; k++) if (reserved[(s + k + n * 4) % n]) return false;
         for (int k = -margin; k < len + margin; k++) if (zone[(s + k + n * 4) % n] != ASPH || open[(s + k + n * 4) % n]) return false;
         return true;
     }
@@ -377,6 +400,57 @@ final class Track {
         }
     }
 
+
+    static final float HILL_H = 12f;
+
+    /** Morro: subida longa e levemente íngreme (≈ 8°) até 12 m de altura, seguida de descida muito íngreme (≈ 53°). */
+    private void putHill(Random r) {
+        for (int climb = 30; climb >= 18; climb -= 4) {
+            int len = climb + 4;
+            for (int t = 0; t < 700; t++) {
+                int s = 30 + r.nextInt(n - 70);
+                boolean ok = true; float mc = 0;
+                for (int k = -6; k < len + 6 && ok; k++) {
+                    int i = wrap(s + k);
+                    if (reserved[i] || zone[i] != ASPH || open[i]) ok = false;
+                    mc = Math.max(mc, Math.abs(curv[i]));
+                }
+                if (!ok || mc > 0.007f) continue;
+                for (int k = 0; k < len; k++) {
+                    int i = wrap(s + k);
+                    zone[i] = HILL;
+                    rampZ[i] = k < climb ? HILL_H * (k + 1) / climb : k == climb ? HILL_H : HILL_H * (climb + 3 - k) / 3f;
+                }
+                for (int k = -8; k < len + 8; k++) reserved[wrap(s + k)] = true;
+                hillStart = s; hillLen = len;
+                return;
+            }
+        }
+    }
+    int hillStart = -1, hillLen;
+
+    /** Altura extra da curva inclinada na posição lateral d (lado de fora mais alto). */
+    float bankZ(int i, float d) {
+        if (bankSgn == 0) return 0f;
+        float b = bank[wrap(i)];
+        if (b <= 0f) return 0f;
+        float dd = Math.max(-halfW, Math.min(halfW, d));
+        return BANK_H * b * (0.5f - bankSgn * dd / (2f * halfW));
+    }
+
+    /** Velocidade em que a inclinação sustenta a curva sem esterçar: v² = g·tanφ / curvatura. */
+    float bankKappa() {
+        float k = 0; int c = 0;
+        for (int i = 0; i < n; i++) if (bank[i] >= 1f) { k += Math.abs(curv[i]); c++; }
+        return c > 0 ? k / c : 0.014f;
+    }
+
+    float bankIdealSpeed(float g) {
+        if (bankSgn == 0) return 0f;
+        return (float) Math.sqrt(g * (BANK_H / (2f * halfW)) / Math.max(1e-4f, bankK));
+    }
+    float bankK;
+
     // ---------- consultas ----------
     int wrap(int i) { return ((i % n) + n) % n; }
 
@@ -410,13 +484,14 @@ final class Track {
         if (Math.abs(p.d) > halfW + 0.5f && open[i]) return -100f;
         int z = zone[i];
         if (z == GAP) return -100f;
-        if (z == RAMP) {
+        float base = 0f;
+        if (z == RAMP || z == HILL) {
             int a = wrap(i - 1);
-            float prev = zone[a] == RAMP ? rampZ[a] : 0f;
+            float prev = zone[a] == RAMP || zone[a] == HILL ? rampZ[a] : 0f;
             float f = Math.max(0f, Math.min(1f, p.idxF - i + 0.5f));
-            return prev + (rampZ[i] - prev) * f;
+            base = prev + (rampZ[i] - prev) * f;
         }
-        return 0f;
+        return base + bankZ(i, p.d);
     }
 
     float headingAt(int idx) { int i = wrap(idx); return (float) Math.atan2(ty[i], tx[i]); }
