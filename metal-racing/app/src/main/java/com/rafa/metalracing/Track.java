@@ -15,6 +15,8 @@ final class Track {
     final int n;
     final float halfW;
     final float[] px, py, tx, ty, nx, ny, curv;
+    /** Curvas de 180°: amostra de entrada, de saída e sentido (+1 esquerda, -1 direita). */
+    final int[] hpStart, hpEnd, hpDir;
     final byte[] zone;
     final boolean[] open;
     final float[] rampZ;
@@ -58,6 +60,22 @@ final class Track {
             curv[i] = s / 7f;
         }
         length = n * SPACING;
+        // detecta as curvas de 180°: trechos contínuos de curva fechada (raio < 125 m) que somam ≥ 150°
+        java.util.ArrayList<int[]> hp = new java.util.ArrayList<>();
+        float run = 0; int rs = 0; boolean in = false;
+        for (int i = 0; i <= n; i++) {
+            boolean cur = i < n && Math.abs(curv[i]) > 0.008f;
+            if (cur) {
+                if (!in) { in = true; rs = i; run = 0; }
+                int b = (i + 1) % n;
+                run += (float) Math.asin(Math.max(-1f, Math.min(1f, tx[i] * ty[b] - ty[i] * tx[b])));
+            } else if (in) {
+                in = false;
+                if (Math.abs(run) >= 2.62f) hp.add(new int[]{rs, i - 1, run > 0 ? 1 : -1});
+            }
+        }
+        hpStart = new int[hp.size()]; hpEnd = new int[hp.size()]; hpDir = new int[hp.size()];
+        for (int i = 0; i < hp.size(); i++) { hpStart[i] = hp.get(i)[0]; hpEnd[i] = hp.get(i)[1]; hpDir[i] = hp.get(i)[2]; }
         zone = new byte[n]; open = new boolean[n]; rampZ = new float[n];
         placeZones(new Random(planet * 31L + race * 977L + 5));
         int pc = 10;

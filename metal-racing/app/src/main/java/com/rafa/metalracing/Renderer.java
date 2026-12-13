@@ -103,6 +103,15 @@ final class Renderer {
             if (!ok) continue;
             pr.add(new float[]{x, y, 1.5f + q.nextFloat() * 3f, 1.5f + q.nextFloat() * 6f, q.nextInt(3), q.nextFloat()});
         }
+        // placas das curvas de 180°: aviso antes da entrada e setas ao longo do lado externo do arco
+        for (int h = 0; h < t.hpStart.length; h++) {
+            float side = -t.hpDir[h];                       // lado externo: oposto ao centro da curva
+            for (int back : new int[]{26, 12}) {            // ≈ 78 m e 36 m antes
+                int k = t.wrap(t.hpStart[h] - back);
+                addSign(pr, t, k, side * (t.halfW + 3.5f), back > 20 ? 10 : 11, t.hpDir[h]);
+            }
+            for (int k = t.hpStart[h] + 2; k <= t.hpEnd[h] - 1; k += 7) addSign(pr, t, k, side * (t.halfW + 3.5f), 12, t.hpDir[h]);
+        }
         props = pr.toArray(new float[0][]);
         List<Float> pl = new ArrayList<>();
         for (int i = 0; i < 40; i++) {
@@ -128,6 +137,12 @@ final class Renderer {
             float u = t.px[i * 4] - t.py[i * 4], v = (t.px[i * 4] + t.py[i * 4]) * 0.57f;
             mini[i * 2] = (u - mnx) * miniScale; mini[i * 2 + 1] = (v - mny) * miniScale;
         }
+    }
+
+    /** Placa em pé ao lado da pista, de frente para quem vem pela pista. {x,y,tx,ty,tipo,sentido,_,_}; tipo 10 = aviso 180°, 11 = aviso 180° (próxima), 12 = seta. */
+    private static void addSign(List<float[]> pr, Track t, int k, float off, int kind, int dir) {
+        int i = t.wrap(k);
+        pr.add(new float[]{t.px[i] + t.nx[i] * off, t.py[i] + t.ny[i] * off, t.tx[i], t.ty[i], kind, dir, t.nx[i], t.ny[i]});
     }
 
     static int shade(int c, float f) {
@@ -349,7 +364,54 @@ final class Renderer {
         tp.setAlpha(255);
     }
 
+    /** Ponto da placa: u = lateral (para a esquerda de quem dirige), v = altura. */
+    private float bx, by;
+    private float spx(float[] g, float u, float v) { bx = g[0] + g[6] * u; by = g[1] + g[7] * u; return sx(bx, by); }
+    private float spy(float[] g, float v) { return sy(bx, by, v); }
+
+    private void drawSign(Canvas cv, float[] g) {
+        float dir = g[5], pw = 0.35f;
+        // poste
+        p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(0.45f * S); p.setColor(0xFF455A64);
+        float x0 = spx(g, 0, 0), y0 = spy(g, 0), y1 = spy(g, 2.4f);
+        cv.drawLine(x0, y0, x0, y1, p);
+        boolean warn = g[4] < 12;
+        float hw = warn ? 2.3f : 2.0f, zb = 2.2f, zt = zb + (warn ? 4.4f : 2.6f);
+        // quadro preto e fundo amarelo
+        p.setStyle(Paint.Style.FILL);
+        poly(cv, 0xFF111111, spx(g, -hw - pw, 0), spy(g, zb - pw), spx(g, hw + pw, 0), spy(g, zb - pw), spx(g, hw + pw, 0), spy(g, zt + pw), spx(g, -hw - pw, 0), spy(g, zt + pw));
+        poly(cv, warn ? 0xFFFFC107 : 0xFFFFD600, spx(g, -hw, 0), spy(g, zb), spx(g, hw, 0), spy(g, zb), spx(g, hw, 0), spy(g, zt), spx(g, -hw, 0), spy(g, zt));
+        p.setStyle(Paint.Style.STROKE); p.setStrokeCap(Paint.Cap.ROUND); p.setColor(0xFF111111);
+        if (warn) {
+            // seta de retorno em U (curva para o lado em que a pista vira); sinal "dir" espelha
+            p.setStrokeWidth(0.5f * S);
+            float m = dir, zc = zb + 2.3f;
+            float ax = spx(g, -0.9f * m, 0), ay = spy(g, zb + 0.6f), bxp = spx(g, -0.9f * m, 0), byp = spy(g, zc);
+            cv.drawLine(ax, ay, bxp, byp, p);
+            float cx2 = spx(g, 0, 0), cy2 = spy(g, zc + 0.9f);
+            cv.drawLine(bxp, byp, cx2, cy2, p);
+            float dx2 = spx(g, 0.9f * m, 0), dy2 = spy(g, zc);
+            cv.drawLine(cx2, cy2, dx2, dy2, p);
+            float ex = spx(g, 0.9f * m, 0), ey = spy(g, zb + 1.1f);
+            cv.drawLine(dx2, dy2, ex, ey, p);
+            // ponta da seta
+            cv.drawLine(ex, ey, spx(g, 0.5f * m, 0), spy(g, zb + 1.6f), p);
+            cv.drawLine(ex, ey, spx(g, 1.3f * m, 0), spy(g, zb + 1.6f), p);
+            // distância (aviso próximo = faixa preta embaixo)
+            if (g[4] == 11) { p.setStrokeWidth(0.35f * S); cv.drawLine(spx(g, -1.6f, 0), spy(g, zt - 0.4f), spx(g, 1.6f, 0), spy(g, zt - 0.4f), p); }
+        } else {
+            // chevron apontando para o lado da curva
+            p.setStrokeWidth(0.55f * S);
+            float m = dir, zc = zb + 1.3f;
+            float tipx = spx(g, 0.9f * m, 0), tipy = spy(g, zc);
+            cv.drawLine(spx(g, -0.7f * m, 0), spy(g, zc + 0.9f), tipx, tipy, p);
+            cv.drawLine(spx(g, -0.7f * m, 0), spy(g, zc - 0.9f), tipx, tipy, p);
+        }
+        p.setStrokeCap(Paint.Cap.BUTT); p.setStyle(Paint.Style.FILL);
+    }
+
     private void drawProp(Canvas cv, float[] pr, int planet) {
+        if (pr.length > 6) { drawSign(cv, pr); return; }
         int type = (int) pr[4];
         int col;
         switch (planet) {
