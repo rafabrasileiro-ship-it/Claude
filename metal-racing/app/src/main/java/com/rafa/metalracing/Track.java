@@ -30,8 +30,9 @@ final class Track {
         this.planet = planet; this.race = race;
         this.halfW = 12f;
         float[][] pts = null;
-        for (int attempt = 0; attempt < 60; attempt++) {
-            float[][] c = controlLoop(new Random(planet * 7919L + race * 104729L + attempt * 31L), race);
+        for (int attempt = 0; attempt < 240; attempt++) {
+            int hp = attempt < 120 ? 1 + (race >= 2 ? 1 : 0) : attempt < 200 ? 1 : 0;   // sem 180° só como último recurso
+            float[][] c = controlLoop(new Random(planet * 7919L + race * 104729L + attempt * 31L), race, hp);
             pts = c == null ? null : resample(c);
             if (validate(pts)) break;
         }
@@ -79,7 +80,7 @@ final class Track {
      * muda a direção em mais de 90°; cada vértice vira um arco circular tangente às duas retas.
      * Devolve a poligonal densa nos arcos (retas só com os extremos) ou null se não couber.
      */
-    private static float[][] controlLoop(Random r, int race) {
+    private static float[][] controlLoop(Random r, int race, int hairpins) {
         int k = 9 + r.nextInt(4) + (race >= 3 ? 1 : 0);
         float R = 175f * (1f + 0.05f * race);
         float sx = 1.30f + r.nextFloat() * 0.30f;
@@ -100,6 +101,28 @@ final class Track {
             }
             if (ok) break;
         }
+        // curvas de 180°: dois vértices seguidos de 90° ligados por um único arco de raio longo (o trecho entre eles some)
+        int[] hpAt = new int[hairpins];
+        int made = 0;
+        for (int h = 0; h < hairpins; h++) {
+            int start = r.nextInt(k), found = -1;
+            for (int t = 0; t < k && found < 0; t++) {
+                int c = (start + t) % k;
+                boolean far = true;
+                for (int q = 0; q < made; q++) { int dd = Math.abs(c - hpAt[q]); dd = Math.min(dd, k - dd); if (dd < 4) far = false; }
+                if (far && hairpinAt(vx, vy, k, c, r)) found = c;
+            }
+            if (found < 0) return null;
+            hpAt[made++] = found;
+        }
+        float[] fix = new float[k];
+        for (int q = 0; q < made; q++) {
+            int i = hpAt[q], j = (i + 1) % k, a = (i + k - 1) % k, m = (i + 2) % k;
+            float mid = (float) Math.hypot(vx[j] - vx[i], vy[j] - vy[i]);
+            float rc = mid / ((float) Math.tan(turn(vx, vy, a, i, j) / 2) + (float) Math.tan(turn(vx, vy, i, j, m) / 2));
+            if (rc < 50f) return null;
+            fix[i] = rc; fix[j] = -rc;      // negativo = segundo vértice do par
+        }
         java.util.ArrayList<float[]> pts = new java.util.ArrayList<>();
         for (int i = 0; i < k; i++) {
             int a = (i + k - 1) % k, b = (i + 1) % k;
@@ -112,6 +135,13 @@ final class Track {
             float tan = (float) Math.tan(phi / 2);
             float want = 34f + r.nextFloat() * 30f;
             float rc = Math.min(want, 0.46f * Math.min(li, lo) / tan);
+            if (fix[i] != 0) {
+                rc = Math.abs(fix[i]);
+                if (rc * tan > 0.7f * (fix[i] > 0 ? li : lo)) return null;
+            } else if (fix[a] < 0 || fix[b] > 0) {
+                // vizinho de uma curva de 180°: o trecho que sobra é curto, limita ao que cabe
+                rc = Math.min(rc, 0.3f * Math.min(li, lo) / tan);
+            }
             if (rc < MIN_CORNER_R) return null;
             float t = rc * tan;
             float ax = vx[i] - inx * t, ay = vy[i] - iny * t;                   // início do arco
@@ -127,6 +157,27 @@ final class Track {
         float[][] c = new float[2][pts.size()];
         for (int i = 0; i < c[0].length; i++) { c[0][i] = pts.get(i)[0]; c[1][i] = pts.get(i)[1]; }
         return c;
+    }
+
+    /** Tenta transformar o vértice i e o seguinte numa curva de 180° (raio ≥ 50 m). Só altera os vértices se der certo. */
+    private static boolean hairpinAt(float[] vx, float[] vy, int k, int i, Random r) {
+        int p = (i + k - 1) % k, j = (i + 1) % k, m = (i + 2) % k, n2 = (i + 3) % k, p2 = (i + k - 2) % k;
+        float sxI = vx[i], syI = vy[i], sxJ = vx[j], syJ = vy[j], sxM = vx[m], syM = vy[m];
+        float dx = vx[i] - vx[p], dy = vy[i] - vy[p], dl = (float) Math.hypot(dx, dy);
+        dx /= dl; dy /= dl;
+        float L = 125f + r.nextFloat() * 45f, M = 1.25f * L + r.nextFloat() * 60f;
+        float li = Math.max(dl, 1.1f * L);
+        vx[i] = vx[p] + dx * li; vy[i] = vy[p] + dy * li;
+        vx[j] = vx[i] - dy * L; vy[j] = vy[i] + dx * L;       // 90° à esquerda
+        vx[m] = vx[j] - dx * M; vy[m] = vy[j] - dy * M;       // volta paralela, sentido oposto
+        boolean ok = turn(vx, vy, p2, p, i) <= MAX_TURN * 0.98f && turn(vx, vy, j, m, n2) <= MAX_TURN * 0.98f;
+        if (ok) {
+            float tp = (float) Math.tan(turn(vx, vy, p2, p, i) / 2), tm = (float) Math.tan(turn(vx, vy, j, m, n2) / 2);
+            float lp = (float) Math.hypot(vx[p] - vx[p2], vy[p] - vy[p2]), lm = (float) Math.hypot(vx[n2] - vx[m], vy[n2] - vy[m]);
+            ok = 0.3f * Math.min(lp, li) / Math.max(tp, 0.01f) >= MIN_CORNER_R && 0.3f * Math.min(M, lm) / Math.max(tm, 0.01f) >= MIN_CORNER_R;
+        }
+        if (!ok) { vx[i] = sxI; vy[i] = syI; vx[j] = sxJ; vy[j] = syJ; vx[m] = sxM; vy[m] = syM; }
+        return ok;
     }
 
     private static float turn(float[] x, float[] y, int a, int i, int b) {
