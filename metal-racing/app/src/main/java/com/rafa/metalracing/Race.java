@@ -55,10 +55,12 @@ final class Race {
     float sayCool;
     float hudShake;
 
-    Race(int planet, int div, int raceIdx, boolean client, long seed, int laps) {
+    Race(int planet, int div, int raceIdx, boolean client, long seed, int laps) { this(planet, div, raceIdx, client, seed, laps, false); }
+
+    Race(int planet, int div, int raceIdx, boolean client, long seed, int laps, boolean withLoop) {
         this.planet = planet; this.div = div; this.client = client; this.laps = laps;
         pl = Catalog.PLANETS[planet];
-        track = new Track(planet, raceIdx);
+        track = new Track(planet, raceIdx, withLoop);
         pickT = new float[track.pkIdx.length]; pickOn = new boolean[track.pkIdx.length];
         java.util.Arrays.fill(pickOn, true);
         rnd = new Random(seed);
@@ -79,6 +81,9 @@ final class Race {
         c.invuln = 0;
         return c;
     }
+
+    /** Velocidade mínima de entrada para completar o looping (5·g·R: contato garantido no topo). */
+    float loopVmin() { return (float) Math.sqrt(5f * 26f * pl.gravity * Track.LOOP_R); }
 
     Car byId(int id) { for (Car c : cars) if (c.id == id) return c; return null; }
 
@@ -215,6 +220,7 @@ final class Race {
 
     void respawn(Car c) {
         int i = c.fell ? track.wrap(c.lastSafe - 12) : c.lastSafe;
+        c.inLoop = false; c.loopFail = false; c.loopCrash = false;
         track.project(track.px[i], track.py[i], i, c.pr);
         c.place(track.px[i], track.py[i], track.headingAt(i));
         c.vx = (float) Math.cos(c.yaw) * 14f; c.vy = (float) Math.sin(c.yaw) * 14f;
@@ -266,6 +272,11 @@ final class Race {
             if (!c.human && !client) AI.drive(c, this, dt);
             if (c.finished && c.human) { c.throttle = 0.6f; c.brake = 0; }
             c.update(dt, track, pl, go);
+            if (c.loopDone) { c.loopDone = false; say(3, c.name + " nails the loop!"); popup(c.x, c.y, "LOOPING!", 0xFF80DEEA); }
+            if (c.loopFail && c.grounded && !c.inLoop) {   // caiu do looping: explode ao tocar o chão e reaparece depois dele
+                c.loopFail = false; c.loopCrash = true; c.hp = 0; c.fell = false; c.lastSafe = track.loopExit;
+                say(5, c.name + " can't make the loop!");
+            }
             if (c.fell && !client) destroy(c);
             if (c.hp <= 0 && c.alive && !client) destroy(c);
         }

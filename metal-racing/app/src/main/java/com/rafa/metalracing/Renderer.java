@@ -294,6 +294,7 @@ final class Renderer {
                 if (h.type == Race.H_NAPALM) { p.setColor(0xCCFFEB3B); oval(cv, cx - rr * 0.5f, cy - rr * 0.3f - (float) Math.sin(now * 12) * 3, cx + rr * 0.5f, cy + rr * 0.2f); }
             }
         }
+        if (t.loopIdx >= 0) drawLoop(cv, t);
         // objetos ordenados por profundidade: props + carros
         int no = 0;
         if (oObj.length < props.length + r.cars.size()) { oObj = new Object[props.length + r.cars.size() + 8]; oDep = new float[oObj.length]; }
@@ -410,6 +411,145 @@ final class Renderer {
         p.setStrokeCap(Paint.Cap.BUTT); p.setStyle(Paint.Style.FILL);
     }
 
+
+    // ---------------------------------------------------------------- looping
+    private float lpx, lpy, lpz;
+    /** Ponto do looping: th = ângulo no círculo, u = deslocamento lateral na fita. */
+    private void loopPt(Track t, float th, float u) {
+        int i = t.loopIdx;
+        float R = Track.LOOP_R, lat = Track.LOOP_LAT0 + (Track.LOOP_LAT1 - Track.LOOP_LAT0) * th / (2f * (float) Math.PI) + u;
+        float sg = R * (float) Math.sin(th);
+        lpx = t.px[i] + t.tx[i] * sg + t.nx[i] * lat;
+        lpy = t.py[i] + t.ty[i] * sg + t.ny[i] * lat;
+        lpz = R * (1f - (float) Math.cos(th));
+    }
+
+    /** Fita do looping: piso de tela de metal (fios e travessas), trilhos laranja e apoios; o carro aparece através dela. */
+    private void drawLoop(Canvas cv, Track t) {
+        int i = t.loopIdx;
+        float cx = sx(t.px[i], t.py[i]);
+        if (cx < -40 * S || cx > W + 40 * S) return;
+        float cy = sy(t.px[i], t.py[i], Track.LOOP_R);
+        if (cy < -30 * S || cy > H + 30 * S) return;
+        final int N = 40;
+        float hw = Track.LOOP_HALFW;
+        // faixa de entrada no chão
+        for (int k = 0; k < 4; k++) {
+            float d0 = -10f + k * 2.2f;
+            float ax = t.px[i] + t.tx[i] * d0 + t.nx[i] * Track.LOOP_LAT0, ay = t.py[i] + t.ty[i] * d0 + t.ny[i] * Track.LOOP_LAT0;
+            float bx = t.tx[i] * 1.2f, by = t.ty[i] * 1.2f, wx = t.nx[i] * hw, wy = t.ny[i] * hw;
+            poly(cv, 0xCCFFC107, sx(ax - wx, ay - wy), sy(ax - wx, ay - wy, 0), sx(ax + wx, ay + wy), sy(ax + wx, ay + wy, 0), sx(ax + wx + bx, ay + wy + by), sy(ax + wx + bx, ay + wy + by, 0), sx(ax - wx + bx, ay - wy + by), sy(ax - wx + bx, ay - wy + by, 0));
+        }
+        // apoios do chão até a fita
+        p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(0.28f * S); p.setColor(0xFF37474F);
+        for (int k = 1; k < 8; k++) {
+            float th = k * (float) Math.PI / 4f;
+            if (k % 2 == 1 && k != 1 && k != 7) continue;
+            loopPt(t, th, -hw); float ax = lpx, ay = lpy, az = lpz;
+            cv.drawLine(sx(ax, ay), sy(ax, ay, az), sx(ax, ay), sy(ax, ay, 0), p);
+            loopPt(t, th, hw); ax = lpx; ay = lpy; az = lpz;
+            cv.drawLine(sx(ax, ay), sy(ax, ay, az), sx(ax, ay), sy(ax, ay, 0), p);
+        }
+        // tela: enchimento muito transparente + travessas
+        for (int k = 0; k < N; k++) {
+            float th0 = 2f * (float) Math.PI * k / N, th1 = 2f * (float) Math.PI * (k + 1) / N;
+            loopPt(t, th0, -hw); float x0 = lpx, y0 = lpy, z0 = lpz;
+            loopPt(t, th0, hw); float x1 = lpx, y1 = lpy, z1 = lpz;
+            loopPt(t, th1, hw); float x2 = lpx, y2 = lpy, z2 = lpz;
+            loopPt(t, th1, -hw); float x3 = lpx, y3 = lpy, z3 = lpz;
+            poly(cv, 0x2290A4AE, sx(x0, y0), sy(x0, y0, z0), sx(x1, y1), sy(x1, y1, z1), sx(x2, y2), sy(x2, y2, z2), sx(x3, y3), sy(x3, y3, z3));
+            p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(0.12f * S); p.setColor(0xCCB0BEC5);
+            cv.drawLine(sx(x0, y0), sy(x0, y0, z0), sx(x1, y1), sy(x1, y1, z1), p);           // travessa
+            for (int w = 1; w <= 2; w++) {                                                     // fios longitudinais
+                float f = w / 3f;
+                float ax = x0 + (x1 - x0) * f, ay = y0 + (y1 - y0) * f, az = z0 + (z1 - z0) * f;
+                float bx = x3 + (x2 - x3) * f, by = y3 + (y2 - y3) * f, bz = z3 + (z2 - z3) * f;
+                cv.drawLine(sx(ax, ay), sy(ax, ay, az), sx(bx, by), sy(bx, by, bz), p);
+            }
+            p.setStrokeWidth(0.3f * S); p.setColor(0xFFFF6F00);                                // trilhos laterais
+            cv.drawLine(sx(x0, y0), sy(x0, y0, z0), sx(x3, y3), sy(x3, y3, z3), p);
+            cv.drawLine(sx(x1, y1), sy(x1, y1, z1), sx(x2, y2), sy(x2, y2, z2), p);
+        }
+        p.setStyle(Paint.Style.FILL);
+    }
+
+    // caixas orientadas com inclinação (carro no looping)
+    private final float[] tfx = new float[8 * 64], tfd = new float[64];
+    private final int[] tfc = new int[64];
+    private int tfn;
+    private final float[] tvx = new float[8], tvy = new float[8], tvz = new float[8];
+    private static final int[][] BOXF = {{0, 1, 2, 3}, {4, 5, 6, 7}, {0, 1, 5, 4}, {3, 2, 6, 7}, {0, 3, 7, 4}, {1, 2, 6, 5}};
+
+    /** Acrescenta as faces visíveis de uma caixa (eixos ex,ey,ez em mundo; a,b,c = meias medidas). */
+    private void tbox(float cx, float cy, float cz, float[] ex, float[] ey, float[] ez, float a, float b, float c, int color) {
+        final float KZ = 2f * AY / 0.95f;
+        for (int v = 0; v < 8; v++) {
+            float sa = (v & 1) == 0 ? -a : a, sb = (v & 2) == 0 ? -b : b, sc = (v & 4) == 0 ? -c : c;
+            tvx[v] = cx + ex[0] * sa + ey[0] * sb + ez[0] * sc; tvy[v] = cy + ex[1] * sa + ey[1] * sb + ez[1] * sc; tvz[v] = cz + ex[2] * sa + ey[2] * sb + ez[2] * sc;
+        }
+        for (int ax = 0; ax < 3; ax++) for (int sgn = -1; sgn <= 1; sgn += 2) {
+            float[] e = ax == 0 ? ex : ax == 1 ? ey : ez;
+            float vis = (e[0] + e[1] + e[2] * KZ) * sgn;
+            if (vis <= 0.001f) continue;
+            if (tfn >= 64) return;
+            float dx = 0, dy = 0, dz = 0;
+            // vértices da face, em ordem de contorno
+            int[] f = ax == 0 ? (sgn > 0 ? FACE_X1 : FACE_X0) : ax == 1 ? (sgn > 0 ? FACE_Y1 : FACE_Y0) : (sgn > 0 ? FACE_Z1 : FACE_Z0);
+            for (int k = 0; k < 4; k++) {
+                tfx[tfn * 8 + k * 2] = sx(tvx[f[k]], tvy[f[k]]); tfx[tfn * 8 + k * 2 + 1] = sy(tvx[f[k]], tvy[f[k]], tvz[f[k]]);
+                dx += tvx[f[k]]; dy += tvy[f[k]]; dz += tvz[f[k]];
+            }
+            float lit = 0.62f + 0.38f * Math.max(0f, (e[0] * -0.35f + e[1] * 0.2f + e[2] * 0.9f) * sgn);
+            tfd[tfn] = (dx + dy) / 4f + dz / 4f * KZ;
+            tfc[tfn] = shade(color, lit);
+            tfn++;
+        }
+    }
+    private static final int[] FACE_X0 = {0, 2, 6, 4}, FACE_X1 = {1, 3, 7, 5}, FACE_Y0 = {0, 1, 5, 4}, FACE_Y1 = {2, 3, 7, 6}, FACE_Z0 = {0, 1, 3, 2}, FACE_Z1 = {4, 5, 7, 6};
+
+    private final float[] aT = new float[3], aN = new float[3], aU = new float[3], ctr = new float[3];
+
+    /** Parte (caixa) do carro em coordenadas locais: centro (lx,ly,lz) e meias medidas. */
+    private void part(float x, float y, float z, float lx, float ly, float lz, float a, float b, float c, int color) {
+        float wx = x + aT[0] * lx + aN[0] * ly + aU[0] * lz, wy = y + aT[1] * lx + aN[1] * ly + aU[1] * lz, wz = z + aT[2] * lx + aN[2] * ly + aU[2] * lz;
+        tbox(wx, wy, wz, aT, aN, aU, a, b, c, color);
+    }
+
+    /** Carro simplificado, girado no plano do looping (pitch = θ), com faces ordenadas por profundidade. */
+    private void drawTiltedCar(Canvas cv, float x, float y, float z, float yaw, float pitch, Car c, double now) {
+        CarArt.Spec sp = CarArt.spec(c.ch);
+        float cy_ = (float) Math.cos(yaw), sy_ = (float) Math.sin(yaw), cp = (float) Math.cos(pitch), sp_ = (float) Math.sin(pitch);
+        // eixos do carro em mundo: frente, esquerda, cima
+        aT[0] = cy_ * cp; aT[1] = sy_ * cp; aT[2] = sp_;
+        aN[0] = -sy_; aN[1] = cy_; aN[2] = 0f;
+        aU[0] = -cy_ * sp_; aU[1] = -sy_ * sp_; aU[2] = cp;
+        tfn = 0;
+        float L = sp.L, bw = sp.W * sp.bwF, hb = sp.hb, ride = sp.ride + 0.2f;
+        int body = c.invuln > 0 && ((int) (now * 12) % 2 == 0) ? 0xFFFFFFFF : c.ch.color;
+        part(x, y, z, 0, 0, ride + hb / 2, L / 2, bw / 2, hb / 2, body);                                 // carroceria
+        part(x, y, z, -0.06f * L, 0, ride + hb + hb * 0.32f, 0.22f * L, bw * 0.4f, hb * 0.32f, shade(body, 0.92f));   // cabine
+        part(x, y, z, -0.06f * L, 0, ride + hb + hb * 0.42f, 0.225f * L, bw * 0.41f, hb * 0.14f, 0xFF263238);          // vidros
+        part(x, y, z, 0.28f * L, 0, ride + hb + 0.04f, 0.2f * L, bw * 0.13f, 0.04f, c.color);                          // faixa da cor do piloto
+        if (c.lo.weapon[0] >= 0) part(x, y, z, 0.05f * L, 0, ride + hb + hb * 0.85f, 0.12f * L, 0.18f, 0.12f, 0xFF212121);
+        float wr = Math.min(sp.wheelR, 0.8f) * 0.55f, ww = sp.wheelW * 0.5f;
+        for (int ax = 0; ax < 2; ax++) for (int sd = -1; sd <= 1; sd += 2)
+            part(x, y, z, sp.axles[ax] * L, sd * (bw / 2 + ww * 0.3f), wr, wr, ww / 2, wr, 0xFF111111);
+        // ordena (inserção) e desenha
+        for (int i = 1; i < tfn; i++) {
+            float d = tfd[i]; int col = tfc[i];
+            float f0 = tfx[i * 8], f1 = tfx[i * 8 + 1], f2 = tfx[i * 8 + 2], f3 = tfx[i * 8 + 3], f4 = tfx[i * 8 + 4], f5 = tfx[i * 8 + 5], f6 = tfx[i * 8 + 6], f7 = tfx[i * 8 + 7];
+            int j = i - 1;
+            while (j >= 0 && tfd[j] > d) {
+                System.arraycopy(tfx, j * 8, tfx, (j + 1) * 8, 8); tfd[j + 1] = tfd[j]; tfc[j + 1] = tfc[j]; j--;
+            }
+            tfx[(j + 1) * 8] = f0; tfx[(j + 1) * 8 + 1] = f1; tfx[(j + 1) * 8 + 2] = f2; tfx[(j + 1) * 8 + 3] = f3;
+            tfx[(j + 1) * 8 + 4] = f4; tfx[(j + 1) * 8 + 5] = f5; tfx[(j + 1) * 8 + 6] = f6; tfx[(j + 1) * 8 + 7] = f7;
+            tfd[j + 1] = d; tfc[j + 1] = col;
+        }
+        for (int i = 0; i < tfn; i++)
+            poly(cv, tfc[i], tfx[i * 8], tfx[i * 8 + 1], tfx[i * 8 + 2], tfx[i * 8 + 3], tfx[i * 8 + 4], tfx[i * 8 + 5], tfx[i * 8 + 6], tfx[i * 8 + 7]);
+    }
+
     private void drawProp(Canvas cv, float[] pr, int planet) {
         if (pr.length > 6) { drawSign(cv, pr); return; }
         int type = (int) pr[4];
@@ -461,7 +601,8 @@ final class Renderer {
         float sh = 1f / (1f + Math.max(0, z) * 0.12f) * CarArt.spec(c.ch).L / 4.4f;
         oval(cv, sx0 - 3.4f * S * sh, sy0 - 1.3f * S * sh, sx0 + 3.4f * S * sh, sy0 + 1.3f * S * sh);
         if (z < -1) return;
-        drawCarModel(cv, x, y, Math.max(z, 0f), yaw, c.lo, c.color, now, c.invuln > 0 && ((int) (now * 12) % 2 == 0));
+        if (c.inLoop || c.loopFail || Math.abs(c.ipitch) > 0.02f) drawTiltedCar(cv, x, y, z, yaw, c.ipitch, c, now);
+        else drawCarModel(cv, x, y, Math.max(z, 0f), yaw, c.lo, c.color, now, c.invuln > 0 && ((int) (now * 12) % 2 == 0));
         // efeitos de estado
         float cx = sx(x, y), cy = sy(x, y, z + 1f);
         if (c.shieldT > 0) { p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2.5f * dp); p.setColor(0xAA40C4FF); oval(cv, cx - 4 * S, cy - 2.4f * S, cx + 4 * S, cy + 2.4f * S); }

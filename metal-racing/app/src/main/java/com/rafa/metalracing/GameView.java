@@ -280,7 +280,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         if (m == 2) return;
         int pl = save.planet, dv = save.div, rc = save.race;
         int laps = m == 1 ? 2 : 4;
-        race = new Race(pl, dv, rc + (m == 1 ? 1 : 0), false, System.nanoTime(), laps);
+        race = new Race(pl, dv, rc + (m == 1 ? 1 : 0), false, System.nanoTime(), laps, m == 1);   // pista de teste tem looping
         me = new Car(0, save.name, save.lo.copy(), NetSession.SLOT_COLORS[0]);
         me.human = true; me.local = true;
         int grid = Math.max(0, Math.min(3, 4 - save.lastPlace));
@@ -1106,7 +1106,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             int n = (int) Math.ceil(race.countdown);
             text(c, n > 0 ? String.valueOf(n) : "GO!", W / 2f, H * 0.45f, 90, 0xFFFFD54F, Paint.Align.CENTER);
         } else if (race.time < 1.2f) text(c, "VAI!", W / 2f, H * 0.45f, 80, 0xFF69F0AE, Paint.Align.CENTER);
-        if (!me.alive) text(c, me.fell ? "FORA DA PISTA!" : "DESTRUÍDO!", W / 2f, H * 0.42f, 40, 0xFFFF5252, Paint.Align.CENTER);
+        if (!me.alive) text(c, me.fell ? "FORA DA PISTA!" : me.loopCrash ? "SEM VELOCIDADE PARA O LOOPING!" : "DESTRUÍDO!", W / 2f, H * 0.42f, me.loopCrash ? 30 : 40, 0xFFFF5252, Paint.Align.CENTER);
         if (me.finished) text(c, "BANDEIRADA! " + ordinal(me.place), W / 2f, H * 0.38f, 44, 0xFFFFD54F, Paint.Align.CENTER);
         if (me.alive && me.speed() > 6 && race.phase == 1) {
             int i = me.idx; float dot = (me.vx * race.track.tx[i] + me.vy * race.track.ty[i]) / me.speed();
@@ -1114,6 +1114,14 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         }
         float kmh = me.speed() * 3.6f;
         text(c, (int) kmh + " km/h", W - 20 * dp, 90 * dp, 16, 0xFFFFFFFF, Paint.Align.RIGHT);
+        Track tr = race.track;
+        if (tr.loopIdx >= 0 && me.alive && !me.inLoop && race.phase == 1) {
+            int d = tr.loopIdx - me.idx;
+            if (d > -2 && d < 55) {
+                boolean ok = kmh >= race.loopVmin() * 3.6f;
+                text(c, "LOOPING À FRENTE · mínimo " + (int) Math.ceil(race.loopVmin() * 3.6f) + " km/h (faixa da direita)", W / 2f, H * 0.2f, 20, ok ? 0xFF69F0AE : 0xFFFFD54F, Paint.Align.CENTER);
+            }
+        }
     }
 
     void drawControls(Canvas c) {

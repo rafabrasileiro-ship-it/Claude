@@ -17,6 +17,9 @@ final class Track {
     final float[] px, py, tx, ty, nx, ny, curv;
     /** Curvas de 180°: amostra de entrada, de saída e sentido (+1 esquerda, -1 direita). */
     final int[] hpStart, hpEnd, hpDir;
+    /** Looping (pista de teste): ponto de entrada (amostra), raio, lateral de entrada/saída e largura da fita; saída = onde o carro reaparece se cair. */
+    static final float LOOP_R = 9f, LOOP_LAT0 = -4.5f, LOOP_LAT1 = 4.5f, LOOP_HALFW = 3.5f;
+    final int loopIdx, loopExit;      // -1 = sem looping
     final byte[] zone;
     final boolean[] open;
     final float[] rampZ;
@@ -28,7 +31,9 @@ final class Track {
 
     static final class Proj { int idx; float idxF, d; }
 
-    Track(int planet, int race) {
+    Track(int planet, int race) { this(planet, race, false); }
+
+    Track(int planet, int race, boolean withLoop) {
         this.planet = planet; this.race = race;
         this.halfW = 12f;
         float[][] pts = null;
@@ -36,7 +41,7 @@ final class Track {
             int hp = attempt < 120 ? 1 + (race >= 2 ? 1 : 0) : attempt < 200 ? 1 : 0;   // sem 180° só como último recurso
             float[][] c = controlLoop(new Random(planet * 7919L + race * 104729L + attempt * 31L), race, hp);
             pts = c == null ? null : resample(c);
-            if (validate(pts)) break;
+            if (validate(pts, withLoop ? 60 : 40)) break;
         }
         pts = startOnStraight(pts);
         n = pts[0].length;
@@ -77,6 +82,14 @@ final class Track {
         hpStart = new int[hp.size()]; hpEnd = new int[hp.size()]; hpDir = new int[hp.size()];
         for (int i = 0; i < hp.size(); i++) { hpStart[i] = hp.get(i)[0]; hpEnd[i] = hp.get(i)[1]; hpDir[i] = hp.get(i)[2]; }
         zone = new byte[n]; open = new boolean[n]; rampZ = new float[n];
+        int li = -1, le = -1;
+        if (withLoop) {   // no fim da reta de largada: bastante pista para ganhar velocidade
+            int e = 0;
+            while (e < n - 40 && Math.abs(curv[e + 1]) < 0.0035f) e++;
+            li = Math.max(26, e - 8);
+            le = li + (int) Math.ceil((LOOP_R + 9f) / SPACING);
+        }
+        loopIdx = li; loopExit = le;
         placeZones(new Random(planet * 31L + race * 977L + 5));
         int pc = 10;
         pkType = new int[pc]; pkIdx = new int[pc]; pkOff = new float[pc];
@@ -84,7 +97,7 @@ final class Track {
         for (int i = 0; i < pc; i++) {
             pkType[i] = i % 5 == 0 ? 1 : i % 5 == 2 ? 2 : 0;
             int idx = (int) ((i + 0.5f) / pc * n) + r.nextInt(8);
-            for (int tries = 0; tries < 30 && (zone[idx % n] == GAP || zone[idx % n] == RAMP || zone[(idx + 4) % n] == GAP); tries++) idx += 5;
+            for (int tries = 0; tries < 30 && (zone[idx % n] == GAP || zone[idx % n] == RAMP || zone[(idx + 4) % n] == GAP || inLoopZone(idx % n)); tries++) idx += 5;
             pkIdx[i] = idx % n;
             pkOff[i] = (i % 3 - 1) * 5f;
         }
@@ -243,7 +256,7 @@ final class Track {
         return new int[]{best % n, bestLen};
     }
 
-    private boolean validate(float[][] p) {
+    private boolean validate(float[][] p, int minStraight) {
         if (p == null) return false;
         int n = p[0].length;
         float minR = 1e9f;
@@ -261,7 +274,7 @@ final class Track {
                 if (i + n - j < 45) continue;
                 if (Math.hypot(p[0][i] - p[0][j], p[1][i] - p[1][j]) < 62f) return false;
             }
-        return longestStraight(p)[1] >= 40;   // reta de largada com ≥ 120 m
+        return longestStraight(p)[1] >= minStraight;   // reta de largada com ≥ 120 m (≥ 180 m na pista com looping)
     }
 
     /** Gira o laço para que a linha de largada fique na reta mais longa, com o grid atrás dela. */
@@ -275,7 +288,10 @@ final class Track {
     }
 
     // ---------- zonas ----------
+    boolean inLoopZone(int i) { return loopIdx >= 0 && i >= loopIdx - 10 && i <= loopExit + 10; }
+
     private boolean free(int s, int len, int margin) {
+        for (int k = -margin; k < len + margin; k++) if (inLoopZone((s + k + n * 4) % n)) return false;
         for (int k = -margin; k < len + margin; k++) if (zone[(s + k + n * 4) % n] != ASPH || open[(s + k + n * 4) % n]) return false;
         return true;
     }

@@ -35,18 +35,21 @@ final class Car {
     float selfDmg; // dano próprio acumulado (cliente → host)
     float rx, ry, rz, ryaw; // posição de render (interpolada)
     float px, py, pz, pyaw = Float.NaN; // pose no início do último passo de física
-    float ix, iy, iz, iyaw;             // pose desenhada neste quadro
+    float ix, iy, iz, iyaw, ipitch;     // pose desenhada neste quadro
+    float pitch, ppitch;                // inclinação no looping (0 = rodas no chão, π = de cabeça para baixo)
+    boolean inLoop, loopFail, loopDone, loopCrash; float loopTh, loopV;
 
     /** Guarda a pose antes de um passo de física. */
-    void savePrev() { px = x; py = y; pz = z; pyaw = yaw; }
+    void savePrev() { px = x; py = y; pz = z; pyaw = yaw; ppitch = pitch; }
 
     /** Pose de desenho: remota usa a interpolação de rede; local mistura o passo anterior com o atual. */
     void pose(float a) {
-        if (remote) { ix = rx; iy = ry; iz = rz; iyaw = ryaw; return; }
+        if (remote) { ix = rx; iy = ry; iz = rz; iyaw = ryaw; ipitch = 0f; return; }
         float dx = x - px, dy = y - py;
-        if (Float.isNaN(pyaw) || dx * dx + dy * dy > 100f) { ix = x; iy = y; iz = z; iyaw = yaw; return; } // teleporte (respawn)
+        if (Float.isNaN(pyaw) || dx * dx + dy * dy > 100f) { ix = x; iy = y; iz = z; iyaw = yaw; ipitch = pitch; return; } // teleporte (respawn)
         ix = px + dx * a; iy = py + dy * a; iz = pz + (z - pz) * a;
         iyaw = pyaw + wrapAngle(yaw - pyaw) * a;
+        ipitch = ppitch + wrapAngle(pitch - ppitch) * a;
     }
     float invuln;
 
@@ -117,6 +120,7 @@ final class Car {
     void place(float px, float py, float heading) {
         x = px; y = py; z = 0; vz = 0; yaw = heading; vx = vy = 0; pyaw = Float.NaN; steer = 0; climb = 0; grounded = true; fell = false;
         slickT = empT = nitroT = boostT = spinT = burnT = 0;
+        pitch = ppitch = ipitch = 0f; inLoop = loopFail = false;
     }
 
     /** Um passo de física. */
@@ -224,6 +228,12 @@ final class Car {
         if (wantJet) { wantJet = false; useJets(); }
         if (wantNitro) { wantNitro = false; useNitro(); }
 
+        // looping
+        if (tr.loopIdx >= 0) {
+            if (inLoop) { stepLoop(dt, tr, g); return; }
+            if (grounded && alive && !loopFail && canDrive) tryEnterLoop(tr);
+        }
+
         // integra
         x += vx * dt; y += vy * dt;
         if (!grounded) {
@@ -266,13 +276,75 @@ final class Car {
                 }
             }
         }
-        if (grounded && zone != Track.GAP && zone != Track.RAMP && z > -0.5f) lastSafe = idx;
+        if (grounded && zone != Track.GAP && zone != Track.RAMP && z > -0.5f && !loopFail && !tr.inLoopZone(idx)) lastSafe = idx;
 
         // progresso
         float d = pr.idxF - lastF;
         if (d > tr.n / 2f) d -= tr.n; else if (d < -tr.n / 2f) d += tr.n;
         progress += d; lastF = pr.idxF;
         yaw = wrapAngle(yaw);
+    }
+
+
+    // ---------------------------------------------------------------- looping
+    /** Posição no looping: círculo vertical de raio R no plano (reta da pista, altura), com a lateral indo da faixa de entrada à de saída. */
+    private void loopPos(Track tr, float th) {
+        int i = tr.loopIdx;
+        float R = Track.LOOP_R, lat = Track.LOOP_LAT0 + (Track.LOOP_LAT1 - Track.LOOP_LAT0) * th / (2f * (float) Math.PI);
+        float s = R * (float) Math.sin(th);
+        x = tr.px[i] + tr.tx[i] * s + tr.nx[i] * lat;
+        y = tr.py[i] + tr.ty[i] * s + tr.ny[i] * lat;
+        z = R * (1f - (float) Math.cos(th));
+        yaw = (float) Math.atan2(ty0(tr), tx0(tr));
+        pitch = th;
+    }
+    private float tx0(Track tr) { return tr.tx[tr.loopIdx]; }
+    private float ty0(Track tr) { return tr.ty[tr.loopIdx]; }
+
+    /** Entra no looping ao cruzar o ponto de entrada dentro da fita (faixa da direita). */
+    private void tryEnterLoop(Track tr) {
+        int i = tr.loopIdx;
+        float rel = (x - tr.px[i]) * tr.tx[i] + (y - tr.py[i]) * tr.ty[i];
+        float lat = (x - tr.px[i]) * tr.nx[i] + (y - tr.py[i]) * tr.ny[i];
+        float fwd = vx * tr.tx[i] + vy * tr.ty[i];
+        if (rel < -1.5f || rel > 1.5f + Math.max(0f, fwd) * (1f / 60f) || fwd < 4f) return;
+        if (Math.abs(lat - Track.LOOP_LAT0) > Track.LOOP_HALFW - 0.6f) return;
+        inLoop = true; loopTh = 0f; loopV = speed();
+        loopPos(tr, 0f);
+        vx = vy = 0f; vz = 0f; grounded = false;
+    }
+
+    private void stepLoop(float dt, Track tr, float g) {
+        float R = Track.LOOP_R, v0 = loopV;
+        float th = loopTh, v2 = v0 * v0 - 2f * g * R * (1f - (float) Math.cos(th));
+        // perde o contato quando a força normal v²/R + g·cosθ chega a zero; ou para por falta de energia
+        if (v2 <= 4f || v2 / R + g * (float) Math.cos(th) < 0f) { detachLoop(tr, Math.max(0f, v2)); return; }
+        float v = (float) Math.sqrt(v2);
+        th += v / R * dt;
+        float full = 2f * (float) Math.PI;
+        if (th >= full) {   // completou: segue pela faixa de saída com a velocidade que sobrou
+            loopTh = 0f; inLoop = false; loopDone = true;
+            loopPos(tr, 0f);
+            x += tr.nx[tr.loopIdx] * (Track.LOOP_LAT1 - Track.LOOP_LAT0);
+            y += tr.ny[tr.loopIdx] * (Track.LOOP_LAT1 - Track.LOOP_LAT0);
+            z = 0f; pitch = 0f; grounded = true; vz = 0f; climb = 0f;
+            vx = tr.tx[tr.loopIdx] * v; vy = tr.ty[tr.loopIdx] * v;
+            return;
+        }
+        loopTh = th;
+        loopPos(tr, th);
+        vx = tr.tx[tr.loopIdx] * v; vy = tr.ty[tr.loopIdx] * v;   // só para o velocímetro
+    }
+
+    private void detachLoop(Track tr, float v2) {
+        int i = tr.loopIdx;
+        float th = loopTh, v = (float) Math.sqrt(v2);
+        float lat = (Track.LOOP_LAT1 - Track.LOOP_LAT0) / (2f * (float) Math.PI * Track.LOOP_R);
+        vx = (tr.tx[i] * (float) Math.cos(th) + tr.nx[i] * lat) * v;
+        vy = (tr.ty[i] * (float) Math.cos(th) + tr.ny[i] * lat) * v;
+        vz = v * (float) Math.sin(th);
+        inLoop = false; grounded = false; loopFail = true; pitch = th;
+        lastSafe = tr.loopExit;
     }
 
     private void climbDecay(float dt) { if (z <= 0.01f) climb *= Math.max(0f, 1f - 8f * dt); }

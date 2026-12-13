@@ -87,6 +87,12 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `MusicPlayer`, `AudioEngine`, `Announcer` | trilha em `res/raw` (MediaPlayer), mixer de efeitos, locutor com fila de prioridade (TTS + legenda) |
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 
+### Pista de teste com looping
+A **Pista de teste** tem um looping (círculo vertical de 9 m de raio) no fim da reta de largada, com piso de tela de metal
+para ver o carro por dentro. Entre pela faixa da direita (marcada em amarelo). É preciso entrar a pelo menos 5·g·R de energia
+(≈ 123 km/h no planeta 1; muda com a gravidade). Sem velocidade, o carro perde o contato, cai, explode ao tocar o chão e
+reaparece logo depois do looping. O aviso "LOOPING À FRENTE" mostra a velocidade mínima.
+
 ### Trilha sonora
 Faixas fornecidas pelo autor do projeto, convertidas para OGG Vorbis 64 kbps com volume normalizado (`app/src/main/res/raw`).
 - **Corridas:** Bad to the Bone, Highway Star, Paranoid, Peter Gunn, Born to Be Wild.
