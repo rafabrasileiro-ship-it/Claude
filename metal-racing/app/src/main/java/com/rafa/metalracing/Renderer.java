@@ -599,6 +599,19 @@ final class Renderer {
         carBoxes(cv, x, y, z, c, now);
     }
 
+    /** Carro deitado no plano da curva inclinada: o teto acompanha a normal da pista e as quatro rodas ficam sobre ela. */
+    private void drawBankedCar(Canvas cv, float x, float y, float z, float yaw, float slope, float nx, float ny, Car c, double now) {
+        float cy_ = (float) Math.cos(yaw), sy_ = (float) Math.sin(yaw);
+        float ul = (float) Math.sqrt(1f + slope * slope);
+        aU[0] = -slope * nx / ul; aU[1] = -slope * ny / ul; aU[2] = 1f / ul;
+        float f0x = cy_, f0y = sy_, f0z = slope * (cy_ * nx + sy_ * ny);
+        float dot = f0x * aU[0] + f0y * aU[1] + f0z * aU[2];
+        float tx_ = f0x - dot * aU[0], ty_ = f0y - dot * aU[1], tz_ = f0z - dot * aU[2], tl = (float) Math.sqrt(tx_ * tx_ + ty_ * ty_ + tz_ * tz_);
+        aT[0] = tx_ / tl; aT[1] = ty_ / tl; aT[2] = tz_ / tl;
+        aN[0] = aU[1] * aT[2] - aU[2] * aT[1]; aN[1] = aU[2] * aT[0] - aU[0] * aT[2]; aN[2] = aU[0] * aT[1] - aU[1] * aT[0];
+        carBoxes(cv, x, y, z, c, now);
+    }
+
     private void carBoxes(Canvas cv, float x, float y, float z, Car c, double now) {
         CarArt.Spec sp = CarArt.spec(c.ch);
         tfn = 0;
@@ -753,16 +766,27 @@ final class Renderer {
                 sx(wx[2], wy[2]), sy(wx[2], wy[2], z0 + h), sx(wx[3], wy[3]), sy(wx[3], wy[3], z0 + h));
     }
 
+    private final Track.Proj shP = new Track.Proj();
+
     private void drawRaceCar(Canvas cv, Race r, Car c, double now) {
         if (r.track.globe) { drawGlobeCar(cv, c, now); return; }
         float x = c.ix, y = c.iy, z = c.iz, yaw = c.iyaw;
-        // sombra
-        float sx0 = sx(x, y), sy0 = sy(x, y, 0);
+        // chão sob o carro (curva inclinada, rampa, morro): a sombra fica na pista, não no nível zero
+        Track tk = r.track; float gz = 0f, slope = 0f, bnx = 0f, bny = 0f;
+        if (tk.bankSgn != 0 || tk.hillStart >= 0 || tk.kind != 0) {
+            tk.project(x, y, c.idx, shP);
+            int bi = tk.wrap(shP.idx);
+            if (c.z > -0.5f) { float g = tk.groundZ(shP); if (g > -50f) gz = Math.max(0f, g); }
+            float b = tk.bankSgn != 0 ? tk.bank[bi] : 0f;
+            if (b > 0.02f && c.z > -0.5f && Math.abs(z - gz) < 1.5f) { slope = -tk.bankSgn * Track.BANK_H * b / (2f * tk.halfW); bnx = tk.nx[bi]; bny = tk.ny[bi]; }
+        }
+        float sx0 = sx(x, y), sy0 = sy(x, y, gz);
         p.setStyle(Paint.Style.FILL); p.setColor(0x55000000);
-        float sh = 1f / (1f + Math.max(0, z) * 0.12f) * CarArt.spec(c.ch).L / 4.4f;
+        float sh = 1f / (1f + Math.max(0, z - gz) * 0.12f) * CarArt.spec(c.ch).L / 4.4f;
         oval(cv, sx0 - 3.4f * S * sh, sy0 - 1.3f * S * sh, sx0 + 3.4f * S * sh, sy0 + 1.3f * S * sh);
         if (z < -1) return;
         if (c.inLoop || c.loopFail || Math.abs(c.ipitch) > 0.02f) drawTiltedCar(cv, x, y, z, yaw, c.ipitch, r.track.loopDir, c, now);
+        else if (slope != 0f) drawBankedCar(cv, x, y, z, yaw, slope, bnx, bny, c, now);
         else drawCarModel(cv, x, y, Math.max(z, 0f), yaw, c.lo, c.color, now, c.invuln > 0 && ((int) (now * 12) % 2 == 0));
         // efeitos de estado
         float cx = sx(x, y), cy = sy(x, y, z + 1f);

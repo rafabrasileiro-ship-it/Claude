@@ -1230,22 +1230,32 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     // ---------------------------------------------------------------- CORRIDA + HUD
     static String ordinal(int n) { return n + "º"; }
 
-    float hintY;   // próxima linha livre para avisos (abaixo do minimapa e da fala do locutor)
+    float hintY;   // base da próxima legenda de aviso (sobe a cada aviso empilhado)
 
-    /** Aviso da pista no alto da tela: texto quebrado, centralizado, sobre uma faixa escura que não invade os botões da direita. */
+    /**
+     * Aviso da Pista de teste, como legenda de filme: embaixo, centralizado, texto quebrado sobre uma faixa escura,
+     * entre os botões da esquerda e os da direita (não cobre nenhum botão).
+     */
     void hint(Canvas c, String s, int color) {
-        float hw = Math.min(W * 0.5f, 380 * dp);
-        hw = Math.max(Math.min(hw, 2 * (ctlR[C_ORD].left - 6 * dp - W / 2f)), 190 * dp);
-        boolean narrow = hw < 270 * dp;
-        float size = narrow ? 12.5f : 14.5f;
-        int n = wrap(s, hw - 20 * dp, size, narrow ? 4 : 3);
+        float cx = W / 2f, left = 0, right = W;
+        for (int i = 0; i < C_COUNT; i++) {
+            if (i == C_PAUSE || ctlR[i].bottom < H * 0.5f) continue;
+            if (ctlR[i].centerX() < cx) left = Math.max(left, ctlR[i].right); else right = Math.min(right, ctlR[i].left);
+        }
+        float half = Math.min(cx - left, right - cx) - 8 * dp;
+        float hw = Math.min(2 * half, 460 * dp);
+        if (hw < 300 * dp) { cx = (left + right) / 2f; hw = Math.min(460 * dp, right - left - 12 * dp); }   // vão estreito: usa o espaço livre entre os botões
+        hw = Math.max(hw, 170 * dp);
+        float size = hw < 270 * dp ? 12.5f : 14.5f;
+        int n = wrap(s, hw - 20 * dp, size, 3);
         float mx = 0; for (int i = 0; i < n; i++) mx = Math.max(mx, tp.measureText(wrapBuf.get(i)));
         float bw = Math.min(hw, mx + 22 * dp), lh = size * 1.32f * dp, bh = n * lh + 10 * dp;
-        p.setStyle(Paint.Style.FILL); p.setColor(0x99000000);
-        c.drawRoundRect(rr(W / 2f - bw / 2, hintY, W / 2f + bw / 2, hintY + bh), 10 * dp, 10 * dp, p);
-        float ty = hintY + 5 * dp + size * dp * 0.95f;
-        for (int i = 0; i < n; i++) { text(c, wrapBuf.get(i), W / 2f, ty, size, color, Paint.Align.CENTER); ty += lh; }
-        hintY += bh + 4 * dp;
+        float top = hintY - bh;
+        p.setStyle(Paint.Style.FILL); p.setColor(0xB0000000);
+        c.drawRoundRect(rr(cx - bw / 2, top, cx + bw / 2, hintY), 8 * dp, 8 * dp, p);
+        float ty = top + 5 * dp + size * dp * 0.95f;
+        for (int i = 0; i < n; i++) { text(c, wrapBuf.get(i), cx, ty, size, color, Paint.Align.CENTER); ty += lh; }
+        hintY = top - 4 * dp;
     }
 
     void drawHud(Canvas c) {
@@ -1266,7 +1276,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             textFit(c, ann.line, W / 2f, ly + 20 * dp, 14, 0xFFFFCC80, Paint.Align.CENTER, w - 16 * dp);
             ly += 34 * dp;
         }
-        hintY = ly;
+        hintY = H - 8 * dp;
         // topo-direita: integridade, calor e velocidade (ao lado do botão de pausa)
         float rx = W - 46 * dp - 8 * dp - 190 * dp, ry = m2;
         p.setColor(0x99000000); c.drawRoundRect(rr(rx, ry, rx + 190 * dp, ry + 78 * dp), 10 * dp, 10 * dp, p);
@@ -1300,6 +1310,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         }
         Track tr = race.track;
         float gg = 26f * race.pl.gravity;
+        if (tr.kind == 0) return;     // avisos só na Pista de teste
         if (tr.globe && me.alive && race.phase == 1) {
             float vf = (float) Math.sqrt(5f * gg * Car.GLOBE_R) * 3.6f;
             hint(c, "GLOBO DA MORTE · volta completa na vertical a partir de " + (int) Math.ceil(vf) + " km/h", kmh >= vf ? 0xFF69F0AE : 0xFFFFD54F);

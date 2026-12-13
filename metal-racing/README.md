@@ -113,6 +113,9 @@ os chassis com 0 eixos (hover) e 1 eixo (meia-esteira) causavam um erro silencio
 Agora o desenho aceita qualquer quantidade de eixos (hover com saias, meia-esteira com esteiras) e erros de desenho de um objeto não
 derrubam mais o quadro inteiro.
 
+**v20:** os avisos (looping, curva inclinada, morro, globo) aparecem só na Pista de teste e agora como legenda de filme, embaixo e centralizados
+entre os botões. Nas curvas inclinadas o carro se deita no plano da pista (rodas sobre o piso) e a sombra fica na pista, não no nível zero.
+
 ### Telas e resoluções (todos os botões visíveis)
 O jogo lê a tela do aparelho a cada mudança (rotação, dobrar/abrir, janela dividida) e monta a interface numa **área útil**:
 - resolução em pixels, densidade (dp), tamanho da janela, barras do sistema, recorte da câmera (*notch*) e uma margem de 18 dp para os cantos
