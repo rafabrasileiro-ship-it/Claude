@@ -3,7 +3,7 @@ package com.rafa.metalracing;
 import java.util.Random;
 
 /**
- * Pista 2.5D: curva fechada (spline Catmull-Rom reamostrada) + zonas de superfície e altura Z.
+ * Pista 2.5D: circuito fechado de retas e curvas (arcos de até 90°, reamostrado) + zonas de superfície e altura Z.
  * Equivale ao "grid de tiles + spline" do original: cada amostra tem um tipo de piso e uma altura.
  */
 final class Track {
@@ -31,9 +31,11 @@ final class Track {
         this.halfW = 12f;
         float[][] pts = null;
         for (int attempt = 0; attempt < 60; attempt++) {
-            pts = resample(controlLoop(new Random(planet * 7919L + race * 104729L + attempt * 31L), race));
+            float[][] c = controlLoop(new Random(planet * 7919L + race * 104729L + attempt * 31L), race);
+            pts = c == null ? null : resample(c);
             if (validate(pts)) break;
         }
+        pts = startOnStraight(pts);
         n = pts[0].length;
         px = pts[0]; py = pts[1];
         tx = new float[n]; ty = new float[n]; nx = new float[n]; ny = new float[n]; curv = new float[n];
@@ -69,36 +71,77 @@ final class Track {
         }
     }
 
+    static final float MAX_TURN = (float) (Math.PI / 2);   // maior mudança de direção de uma curva: 90°
+    static final float MIN_CORNER_R = 32f;                  // raio mínimo do eixo da pista nas curvas
+
+    /**
+     * Circuito de retas e curvas: um polígono fechado (em estrela, sem cruzamentos) em que nenhum vértice
+     * muda a direção em mais de 90°; cada vértice vira um arco circular tangente às duas retas.
+     * Devolve a poligonal densa nos arcos (retas só com os extremos) ou null se não couber.
+     */
     private static float[][] controlLoop(Random r, int race) {
-        int m = 36;
-        float R = 165f * (1f + 0.06f * race);
-        float a2 = 0.05f + r.nextFloat() * 0.10f, a3 = 0.04f + r.nextFloat() * 0.10f, a5 = 0.02f + r.nextFloat() * 0.05f;
-        float p2 = r.nextFloat() * 6.28f, p3 = r.nextFloat() * 6.28f, p5 = r.nextFloat() * 6.28f;
-        float sx = 1.35f + r.nextFloat() * 0.25f;
-        float[][] c = new float[2][m];
-        for (int k = 0; k < m; k++) {
-            double th = 2 * Math.PI * k / m;
-            double rr = R * (1 + a2 * Math.cos(2 * th + p2) + a3 * Math.cos(3 * th + p3) + a5 * Math.cos(5 * th + p5));
-            c[0][k] = (float) (rr * Math.cos(th) * sx);
-            c[1][k] = (float) (rr * Math.sin(th));
+        int k = 9 + r.nextInt(4) + (race >= 3 ? 1 : 0);
+        float R = 175f * (1f + 0.05f * race);
+        float sx = 1.30f + r.nextFloat() * 0.30f;
+        float[] vx = new float[k], vy = new float[k];
+        for (int i = 0; i < k; i++) {
+            double th = 2 * Math.PI * (i + (r.nextFloat() - 0.5f) * 0.55f) / k;
+            double rr = R * (0.58 + 0.60 * r.nextFloat());
+            vx[i] = (float) (rr * Math.cos(th) * sx); vy[i] = (float) (rr * Math.sin(th));
         }
+        // suaviza vértices cuja curva passaria de 90°
+        for (int pass = 0; pass < 60; pass++) {
+            boolean ok = true;
+            for (int i = 0; i < k; i++) {
+                int a = (i + k - 1) % k, b = (i + 1) % k;
+                if (turn(vx, vy, a, i, b) > MAX_TURN * 0.97f) {
+                    vx[i] = 0.5f * vx[i] + 0.25f * (vx[a] + vx[b]); vy[i] = 0.5f * vy[i] + 0.25f * (vy[a] + vy[b]); ok = false;
+                }
+            }
+            if (ok) break;
+        }
+        java.util.ArrayList<float[]> pts = new java.util.ArrayList<>();
+        for (int i = 0; i < k; i++) {
+            int a = (i + k - 1) % k, b = (i + 1) % k;
+            float inx = vx[i] - vx[a], iny = vy[i] - vy[a], onx = vx[b] - vx[i], ony = vy[b] - vy[i];
+            float li = (float) Math.hypot(inx, iny), lo = (float) Math.hypot(onx, ony);
+            inx /= li; iny /= li; onx /= lo; ony /= lo;
+            float phi = (float) Math.acos(Math.max(-1f, Math.min(1f, inx * onx + iny * ony)));
+            if (phi > MAX_TURN + 0.01f) return null;
+            if (phi < 0.06f) { pts.add(new float[]{vx[i], vy[i]}); continue; }
+            float tan = (float) Math.tan(phi / 2);
+            float want = 34f + r.nextFloat() * 30f;
+            float rc = Math.min(want, 0.46f * Math.min(li, lo) / tan);
+            if (rc < MIN_CORNER_R) return null;
+            float t = rc * tan;
+            float ax = vx[i] - inx * t, ay = vy[i] - iny * t;                   // início do arco
+            float sign = inx * ony - iny * onx > 0 ? 1f : -1f;                  // 1 = curva à esquerda
+            float cx = ax - iny * rc * sign, cy = ay + inx * rc * sign;         // centro
+            float a0 = (float) Math.atan2(ay - cy, ax - cx);
+            int steps = Math.max(2, (int) Math.ceil(rc * phi / 1.5f));
+            for (int s = 0; s <= steps; s++) {
+                float ang = a0 + sign * phi * s / steps;
+                pts.add(new float[]{cx + rc * (float) Math.cos(ang), cy + rc * (float) Math.sin(ang)});
+            }
+        }
+        float[][] c = new float[2][pts.size()];
+        for (int i = 0; i < c[0].length; i++) { c[0][i] = pts.get(i)[0]; c[1][i] = pts.get(i)[1]; }
         return c;
     }
 
+    private static float turn(float[] x, float[] y, int a, int i, int b) {
+        float ix = x[i] - x[a], iy = y[i] - y[a], ox = x[b] - x[i], oy = y[b] - y[i];
+        float d = (ix * ox + iy * oy) / ((float) Math.hypot(ix, iy) * (float) Math.hypot(ox, oy));
+        return (float) Math.acos(Math.max(-1f, Math.min(1f, d)));
+    }
+
+    /** Reamostra a poligonal fechada em pontos com espaçamento uniforme (SPACING). */
     private static float[][] resample(float[][] c) {
-        int m = c[0].length, sub = 24;
-        float[] dx = new float[m * sub + 1], dy = new float[m * sub + 1];
-        int q = 0;
-        for (int k = 0; k < m; k++) {
-            int i0 = (k + m - 1) % m, i1 = k, i2 = (k + 1) % m, i3 = (k + 2) % m;
-            for (int s = 0; s < sub; s++, q++) {
-                float t = s / (float) sub, t2 = t * t, t3 = t2 * t;
-                dx[q] = 0.5f * ((2 * c[0][i1]) + (-c[0][i0] + c[0][i2]) * t + (2 * c[0][i0] - 5 * c[0][i1] + 4 * c[0][i2] - c[0][i3]) * t2 + (-c[0][i0] + 3 * c[0][i1] - 3 * c[0][i2] + c[0][i3]) * t3);
-                dy[q] = 0.5f * ((2 * c[1][i1]) + (-c[1][i0] + c[1][i2]) * t + (2 * c[1][i0] - 5 * c[1][i1] + 4 * c[1][i2] - c[1][i3]) * t2 + (-c[1][i0] + 3 * c[1][i1] - 3 * c[1][i2] + c[1][i3]) * t3);
-            }
-        }
-        dx[q] = dx[0]; dy[q] = dy[0];
-        int total = q;
+        int m = c[0].length;
+        float[] dx = new float[m + 1], dy = new float[m + 1];
+        System.arraycopy(c[0], 0, dx, 0, m); System.arraycopy(c[1], 0, dy, 0, m);
+        dx[m] = dx[0]; dy[m] = dy[0];
+        int total = m;
         float[] cum = new float[total + 1];
         for (int i = 1; i <= total; i++) cum[i] = cum[i - 1] + (float) Math.hypot(dx[i] - dx[i - 1], dy[i] - dy[i - 1]);
         int n = Math.round(cum[total] / SPACING);
@@ -115,7 +158,24 @@ final class Track {
         return out;
     }
 
+    /** Maior trecho reto: devolve {início, comprimento} em amostras. */
+    private static int[] longestStraight(float[][] p) {
+        int n = p[0].length, best = 0, bestLen = 0, run = 0, start = 0;
+        float[] cr = new float[n];
+        for (int i = 0; i < n; i++) {
+            int a = (i + n - 1) % n, b = (i + 1) % n;
+            float ax = p[0][i] - p[0][a], ay = p[1][i] - p[1][a], bx = p[0][b] - p[0][i], by = p[1][b] - p[1][i];
+            cr[i] = Math.abs(ax * by - ay * bx) / (SPACING * SPACING);
+        }
+        for (int i = 0; i < 2 * n; i++) {
+            if (cr[i % n] < 0.0035f) { if (run == 0) start = i; run++; if (run > bestLen && run <= n) { bestLen = run; best = start; } }
+            else run = 0;
+        }
+        return new int[]{best % n, bestLen};
+    }
+
     private boolean validate(float[][] p) {
+        if (p == null) return false;
         int n = p[0].length;
         float minR = 1e9f;
         for (int i = 0; i < n; i++) {
@@ -126,13 +186,23 @@ final class Track {
             float lc = (float) Math.hypot(cx, cy);
             if (cr > 1e-3f) minR = Math.min(minR, la * lb * lc / (2 * cr));
         }
-        if (minR < 38f) return false;
+        if (minR < MIN_CORNER_R - 3f) return false;
         for (int i = 0; i < n; i += 2)
             for (int j = i + 45; j < n; j += 2) {
                 if (i + n - j < 45) continue;
                 if (Math.hypot(p[0][i] - p[0][j], p[1][i] - p[1][j]) < 62f) return false;
             }
-        return true;
+        return longestStraight(p)[1] >= 40;   // reta de largada com ≥ 120 m
+    }
+
+    /** Gira o laço para que a linha de largada fique na reta mais longa, com o grid atrás dela. */
+    private static float[][] startOnStraight(float[][] p) {
+        int n = p[0].length;
+        int[] s = longestStraight(p);
+        int off = (s[0] + Math.min(26, s[1] / 2 + 8)) % n;
+        float[][] o = new float[2][n];
+        for (int i = 0; i < n; i++) { o[0][i] = p[0][(i + off) % n]; o[1][i] = p[1][(i + off) % n]; }
+        return o;
     }
 
     // ---------- zonas ----------
@@ -141,12 +211,19 @@ final class Track {
         return true;
     }
 
-    private int pickStart(Random r, int len, float maxCurv) {
-        for (int t = 0; t < 400; t++) {
-            int s = 25 + r.nextInt(n - 50);
-            float c = 0;
-            for (int k = -6; k < len + 6; k++) c = Math.max(c, Math.abs(curv[(s + k + n) % n]));
-            if (c <= maxCurv && free(s, len, 8)) return s;
+    /** Procura um trecho livre; se a pista tiver poucas retas, afrouxa o limite de curvatura e a folga em etapas. */
+    private int pickStart(Random r, int len, float maxCurv) { return pickStart(r, len, maxCurv, 3f); }
+
+    private int pickStart(Random r, int len, float maxCurv, float maxLoosen) {
+        for (int tier = 0; tier < 3; tier++) {
+            float lim = maxCurv * Math.min(maxLoosen, 1f + tier * 0.9f);
+            int pad = tier == 0 ? 6 : 3;
+            for (int t = 0; t < 400; t++) {
+                int s = 25 + r.nextInt(n - 50);
+                float c = 0;
+                for (int k = -pad; k < len + pad; k++) c = Math.max(c, Math.abs(curv[(s + k + n) % n]));
+                if (c <= lim && free(s, len, pad + 2)) return s;
+            }
         }
         return -1;
     }
@@ -160,7 +237,7 @@ final class Track {
 
     private void putJump(float gapM, Random r) {
         int ramp = Math.round(18f / SPACING), gap = Math.round(gapM / SPACING);
-        int s = pickStart(r, ramp + gap, 0.0055f);
+        int s = pickStart(r, ramp + gap, 0.0055f, 1.6f);
         if (s < 0) return;
         for (int k = 0; k < ramp; k++) { zone[(s + k) % n] = RAMP; rampZ[(s + k) % n] = RAMP_H * (k + 1) / ramp; }
         for (int k = 0; k < gap; k++) zone[(s + ramp + k) % n] = GAP;
@@ -176,16 +253,22 @@ final class Track {
     private void placeZones(Random r) {
         int extra = race / 2;
         float c = 0.004f;
+        // saltos primeiro: precisam das retas mais longas
+        switch (planet) {
+            case 0: case 3: putJump(24, r); break;
+            case 1: putJump(26, r); putJump(26, r); break;
+            case 4: for (int i = 0; i < 3; i++) putJump(32 + extra * 2, r); break;
+            case 5: putJump(30, r); putJump(30, r); break;
+            default: break;
+        }
         switch (planet) {
             case 0:
                 for (int i = 0; i < 3 + extra; i++) put(OIL, 30, r, c);
                 for (int i = 0; i < 2 + extra; i++) put(ACID, 24, r, c);
                 for (int i = 0; i < 2; i++) put(BOOST, 15, r, c);
-                putJump(24, r);
                 break;
             case 1:
                 for (int i = 0; i < 3 + extra; i++) put(LAVA, 24, r, c);
-                for (int i = 0; i < 2; i++) putJump(26, r);
                 for (int i = 0; i < 2; i++) put(BOOST, 15, r, c);
                 break;
             case 2:
@@ -195,10 +278,8 @@ final class Track {
             case 3:
                 for (int i = 0; i < 4 + extra; i++) put(MUD, 54, r, 0.006f);
                 for (int i = 0; i < 3; i++) put(ACID, 24, r, c);
-                putJump(24, r);
                 break;
             case 4:
-                for (int i = 0; i < 3; i++) putJump(32 + extra * 2, r);
                 for (int i = 0; i < 2; i++) put(MUD, 40, r, c);
                 for (int i = 0; i < 2; i++) put(BOOST, 15, r, c);
                 putOpen(60, r);
@@ -206,7 +287,6 @@ final class Track {
             default:
                 for (int i = 0; i < 3; i++) put(MAG, 90, r, 0.006f);
                 for (int i = 0; i < 2; i++) put(BOOST, 15, r, c);
-                for (int i = 0; i < 2; i++) putJump(30, r);
                 for (int i = 0; i < 3; i++) putOpen(60, r);
                 break;
         }

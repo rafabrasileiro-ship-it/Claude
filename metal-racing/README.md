@@ -79,7 +79,7 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 ## Arquitetura (`app/src/main/java/com/rafa/metalracing`)
 | Arquivo | Papel |
 |---|---|
-| `Track` | pista = spline Catmull-Rom reamostrada + zonas de piso/altura Z (rampas, abismos, gelo, lama, óleo, ácido, lava, boost, magnético, bordas abertas) |
+| `Track` | pista = circuito de retas e curvas (6 a 13 curvas por pista, de até 90°, raio mínimo ≈ 32 m), reamostrado, com a largada na maior reta + zonas de piso/altura Z (rampas, abismos, gelo, lama, óleo, ácido, lava, boost, magnético, bordas abertas) |
 | `Car` | física arcade 2.5D (motor, aero ∝ v², suspensão no pouso, pneus por superfície, freios com trail-braking, paredes em ângulo) |
 | `Race`, `AI` | simulação da corrida, armas/projéteis/hazards, pickups, voltas, bots com freada em curva e mira |
 | `Catalog`, `Loadout`, `Save` | chassis/peças/armas/planetas, equipamento, progresso em JSON |
