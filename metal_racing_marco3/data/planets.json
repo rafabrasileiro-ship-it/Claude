@@ -1,0 +1,136 @@
+{
+ "planets": [
+  {
+   "id": "chem_vi",
+   "name": "Chem VI",
+   "gravity": 1.0,
+   "grip": 1.0,
+   "heat_penalty": 0.0,
+   "description": "Complexo industrial tóxico, aço enferrujado, névoa verde",
+   "tier": 1.0,
+   "theme": {
+    "bg": "#17241a",
+    "ambient": "#8ca68c",
+    "fog": "#527a4d",
+    "fog_density": 0.0022,
+    "road": "#545761",
+    "wall": "#80472a",
+    "ground": "#2b3324",
+    "sun": "#fff2d9",
+    "sun_energy": 1.15,
+    "offtrack_dps": 0,
+    "order": 1
+   }
+  },
+  {
+   "id": "drakonis",
+   "name": "Drakonis",
+   "gravity": 1.05,
+   "grip": 0.95,
+   "heat_penalty": 0.25,
+   "description": "Planeta vulcânico",
+   "tier": 1.5,
+   "theme": {
+    "bg": "#2a1008",
+    "ambient": "#b07a5a",
+    "fog": "#80351a",
+    "fog_density": 0.0028,
+    "road": "#3a3233",
+    "wall": "#2a1f1c",
+    "ground": "#ff5a14",
+    "sun": "#ffb070",
+    "sun_energy": 1.0,
+    "offtrack_dps": 18,
+    "order": 2
+   }
+  },
+  {
+   "id": "nho",
+   "name": "Nho",
+   "gravity": 0.95,
+   "grip": 0.62,
+   "heat_penalty": 0.0,
+   "description": "Mundo glacial",
+   "tier": 2.0,
+   "theme": {
+    "bg": "#a9c7e0",
+    "ambient": "#c8dcf0",
+    "fog": "#bfd6ea",
+    "fog_density": 0.003,
+    "road": "#8fb4d6",
+    "wall": "#e8f2fa",
+    "ground": "#dfeaf3",
+    "sun": "#e8f0ff",
+    "sun_energy": 1.0,
+    "offtrack_dps": 0,
+    "order": 3
+   }
+  },
+  {
+   "id": "bogmire",
+   "name": "Bogmire",
+   "gravity": 1.0,
+   "grip": 0.78,
+   "heat_penalty": 0.0,
+   "description": "Pântano alienígena",
+   "tier": 2.5,
+   "theme": {
+    "bg": "#0c1a14",
+    "ambient": "#4f8a74",
+    "fog": "#1c4a3a",
+    "fog_density": 0.0035,
+    "road": "#3e4a42",
+    "wall": "#3b2f4d",
+    "ground": "#173a2c",
+    "sun": "#b9ffe0",
+    "sun_energy": 0.85,
+    "offtrack_dps": 0,
+    "order": 4
+   }
+  },
+  {
+   "id": "new_mojave",
+   "name": "New Mojave",
+   "gravity": 0.92,
+   "grip": 0.85,
+   "heat_penalty": 0.0,
+   "description": "Cânions vermelhos",
+   "tier": 3.0,
+   "theme": {
+    "bg": "#d9a56b",
+    "ambient": "#f0c898",
+    "fog": "#d89a62",
+    "fog_density": 0.002,
+    "road": "#7a6458",
+    "wall": "#a8482c",
+    "ground": "#c98a4e",
+    "sun": "#fff0d0",
+    "sun_energy": 1.3,
+    "offtrack_dps": 0,
+    "order": 5
+   }
+  },
+  {
+   "id": "inferno_prime",
+   "name": "Inferno Prime",
+   "gravity": 1.18,
+   "grip": 0.9,
+   "heat_penalty": 0.25,
+   "description": "Forja planetária",
+   "tier": 3.5,
+   "theme": {
+    "bg": "#14060c",
+    "ambient": "#8a4a70",
+    "fog": "#4a1230",
+    "fog_density": 0.003,
+    "road": "#2f2a35",
+    "wall": "#555060",
+    "ground": "#ff3a0a",
+    "sun": "#ff9a60",
+    "sun_energy": 0.9,
+    "offtrack_dps": 30,
+    "order": 6
+   }
+  }
+ ]
+}

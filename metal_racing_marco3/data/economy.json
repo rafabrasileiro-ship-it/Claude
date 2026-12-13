@@ -1,0 +1,94 @@
+{
+ "max_level": 5,
+ "resale": 0.7,
+ "garage_slots": 3,
+ "subsystems": [
+  {
+   "id": "engine",
+   "name": "Motor",
+   "costs": [
+    3500,
+    8000,
+    16000,
+    30000
+   ]
+  },
+  {
+   "id": "tires",
+   "name": "Pneus",
+   "costs": [
+    3000,
+    7000,
+    14000,
+    26000
+   ]
+  },
+  {
+   "id": "suspension",
+   "name": "Suspensão",
+   "costs": [
+    2800,
+    6500,
+    13000,
+    24000
+   ]
+  },
+  {
+   "id": "armor",
+   "name": "Armadura",
+   "costs": [
+    3500,
+    8500,
+    17500,
+    32000
+   ]
+  },
+  {
+   "id": "brakes",
+   "name": "Freios / Drift",
+   "costs": [
+    2500,
+    5500,
+    11000,
+    21000
+   ]
+  },
+  {
+   "id": "propulsion",
+   "name": "Propulsão",
+   "costs": [
+    4000,
+    9500,
+    19000,
+    34000
+   ]
+  },
+  {
+   "id": "cooling",
+   "name": "Resfriamento / Munição",
+   "costs": [
+    4000,
+    9500,
+    19000,
+    35000
+   ]
+  }
+ ],
+ "race_prize": [
+  10000,
+  6500,
+  4000,
+  2000
+ ],
+ "race_points": [
+  400,
+  300,
+  200,
+  100
+ ],
+ "fastest_lap": 1500,
+ "no_death": 2000,
+ "unlock_division_a": 1000,
+ "unlock_next_planet": 1300,
+ "start_credits": 5000
+}

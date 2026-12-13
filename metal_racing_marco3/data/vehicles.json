@@ -1,0 +1,642 @@
+{
+ "vehicles": [
+  {
+   "id": "dirt_devil",
+   "name": "Dirt Devil",
+   "variant": "Dirt Devil Mk.II",
+   "cost": 0,
+   "weight_class": "Leve",
+   "stats": {
+    "speed": 72,
+    "accel": 82,
+    "armor": 55,
+    "traction": 78
+   },
+   "mass_kg": 1100,
+   "armor_max": 137.5,
+   "center_of_mass": [
+    0,
+    -0.25,
+    0
+   ],
+   "knockback_resist": 0.39,
+   "body": {
+    "length": 3.9,
+    "width": 1.8,
+    "height": 0.8,
+    "color": "#e0662b"
+   },
+   "wheels": {
+    "count": 4,
+    "wheel_base": 2.42,
+    "track_width": 1.48,
+    "radius": 0.36,
+    "width": 0.32,
+    "axles": [
+     -0.5,
+     0.5
+    ],
+    "drive": "RWD",
+    "steered_axle": 0
+   },
+   "suspension": {
+    "rest_length": 0.45,
+    "spring_stiffness": 16861,
+    "damping": 1637,
+    "max_travel": 0.3
+   },
+   "engine": {
+    "peak_torque": 422,
+    "max_rpm": 7000,
+    "idle_rpm": 900,
+    "top_speed_kph": 150,
+    "heat_tolerance": 0.68
+   },
+   "transmission": {
+    "gear_ratios": [
+     3.5,
+     2.3,
+     1.65,
+     1.2,
+     0.8
+    ],
+    "reverse_ratio": 3.0,
+    "final_drive": 6.73,
+    "shift_rpm_up": 6200,
+    "shift_rpm_down": 2600
+   },
+   "tire": {
+    "base_grip": 1.07,
+    "lateral_grip": 0.93,
+    "offroad_penalty": 0.24,
+    "ice_traction": 0.74
+   },
+   "brake": {
+    "brake_force": 12100,
+    "drift_slip_angle": 0.4,
+    "drift_recovery_rate": 2.17
+   },
+   "aero": {
+    "drag_coeff": 0.83,
+    "downforce_coeff": 0.53,
+    "nitro_impulse": 6050,
+    "jump_impulse": 8250,
+    "propulsion": "nitro",
+    "propulsion_charges": 3
+   },
+   "loadout": {
+    "primary": "vulcan",
+    "heavy": "hellfire",
+    "rear": "mines"
+   },
+   "description": "Buggy leve e ágil; ótimo em saltos."
+  },
+  {
+   "id": "marauder",
+   "name": "Marauder",
+   "variant": "Marauder V8",
+   "cost": 18000,
+   "weight_class": "Médio",
+   "stats": {
+    "speed": 78,
+    "accel": 76,
+    "armor": 74,
+    "traction": 72
+   },
+   "mass_kg": 1650,
+   "armor_max": 185.0,
+   "center_of_mass": [
+    0,
+    -0.25,
+    0
+   ],
+   "knockback_resist": 0.53,
+   "body": {
+    "length": 4.5,
+    "width": 1.95,
+    "height": 0.85,
+    "color": "#8a1f1f"
+   },
+   "wheels": {
+    "count": 4,
+    "wheel_base": 2.79,
+    "track_width": 1.6,
+    "radius": 0.36,
+    "width": 0.32,
+    "axles": [
+     -0.5,
+     0.5
+    ],
+    "drive": "RWD",
+    "steered_axle": 0
+   },
+   "suspension": {
+    "rest_length": 0.45,
+    "spring_stiffness": 25291,
+    "damping": 2455,
+    "max_travel": 0.3
+   },
+   "engine": {
+    "peak_torque": 614,
+    "max_rpm": 7000,
+    "idle_rpm": 900,
+    "top_speed_kph": 158,
+    "heat_tolerance": 0.77
+   },
+   "transmission": {
+    "gear_ratios": [
+     3.5,
+     2.3,
+     1.65,
+     1.2,
+     0.8
+    ],
+    "reverse_ratio": 3.0,
+    "final_drive": 6.41,
+    "shift_rpm_up": 6200,
+    "shift_rpm_down": 2600
+   },
+   "tire": {
+    "base_grip": 1.03,
+    "lateral_grip": 0.92,
+    "offroad_penalty": 0.26,
+    "ice_traction": 0.71
+   },
+   "brake": {
+    "brake_force": 18150,
+    "drift_slip_angle": 0.42,
+    "drift_recovery_rate": 2.1
+   },
+   "aero": {
+    "drag_coeff": 0.96,
+    "downforce_coeff": 0.54,
+    "nitro_impulse": 9075,
+    "jump_impulse": 12375,
+    "propulsion": "nitro",
+    "propulsion_charges": 3
+   },
+   "loadout": {
+    "primary": "plasma",
+    "heavy": "mortar",
+    "rear": "oil"
+   },
+   "description": "Muscle car blindado; forte no combate frontal."
+  },
+  {
+   "id": "vulcan_interceptor",
+   "name": "Vulcan Interceptor",
+   "variant": "Interceptor GT",
+   "cost": 35000,
+   "weight_class": "Leve-Médio",
+   "stats": {
+    "speed": 92,
+    "accel": 85,
+    "armor": 62,
+    "traction": 76
+   },
+   "mass_kg": 1300,
+   "armor_max": 155.0,
+   "center_of_mass": [
+    0,
+    -0.25,
+    0
+   ],
+   "knockback_resist": 0.44,
+   "body": {
+    "length": 4.4,
+    "width": 1.85,
+    "height": 0.7,
+    "color": "#2a6fd0"
+   },
+   "wheels": {
+    "count": 4,
+    "wheel_base": 2.73,
+    "track_width": 1.52,
+    "radius": 0.36,
+    "width": 0.32,
+    "axles": [
+     -0.5,
+     0.5
+    ],
+    "drive": "RWD",
+    "steered_axle": 0
+   },
+   "suspension": {
+    "rest_length": 0.45,
+    "spring_stiffness": 19927,
+    "damping": 1934,
+    "max_travel": 0.3
+   },
+   "engine": {
+    "peak_torque": 507,
+    "max_rpm": 7000,
+    "idle_rpm": 900,
+    "top_speed_kph": 175,
+    "heat_tolerance": 0.71
+   },
+   "transmission": {
+    "gear_ratios": [
+     3.5,
+     2.3,
+     1.65,
+     1.2,
+     0.8
+    ],
+    "reverse_ratio": 3.0,
+    "final_drive": 5.77,
+    "shift_rpm_up": 6200,
+    "shift_rpm_down": 2600
+   },
+   "tire": {
+    "base_grip": 1.06,
+    "lateral_grip": 0.93,
+    "offroad_penalty": 0.25,
+    "ice_traction": 0.73
+   },
+   "brake": {
+    "brake_force": 14300,
+    "drift_slip_angle": 0.41,
+    "drift_recovery_rate": 2.15
+   },
+   "aero": {
+    "drag_coeff": 0.88,
+    "downforce_coeff": 0.58,
+    "nitro_impulse": 7150,
+    "jump_impulse": 9750,
+    "propulsion": "nitro",
+    "propulsion_charges": 3
+   },
+   "loadout": {
+    "primary": "vulcan",
+    "heavy": "emp",
+    "rear": "oil"
+   },
+   "description": "Aerodinâmico e veloz; mira estável."
+  },
+  {
+   "id": "brutus_6x6",
+   "name": "Brutus 6x6",
+   "variant": "Brutus Siege",
+   "cost": 52000,
+   "weight_class": "Pesado",
+   "stats": {
+    "speed": 68,
+    "accel": 62,
+    "armor": 98,
+    "traction": 84
+   },
+   "mass_kg": 3200,
+   "armor_max": 245.0,
+   "center_of_mass": [
+    0,
+    -0.25,
+    0
+   ],
+   "knockback_resist": 0.7,
+   "body": {
+    "length": 5.6,
+    "width": 2.2,
+    "height": 1.15,
+    "color": "#5b6b3a"
+   },
+   "wheels": {
+    "count": 6,
+    "wheel_base": 3.47,
+    "track_width": 1.8,
+    "radius": 0.46,
+    "width": 0.32,
+    "axles": [
+     -0.5,
+     0.12,
+     0.5
+    ],
+    "drive": "AWD",
+    "steered_axle": 0
+   },
+   "suspension": {
+    "rest_length": 0.45,
+    "spring_stiffness": 32700,
+    "damping": 3174,
+    "max_travel": 0.3
+   },
+   "engine": {
+    "peak_torque": 1101,
+    "max_rpm": 7000,
+    "idle_rpm": 900,
+    "top_speed_kph": 145,
+    "heat_tolerance": 0.89
+   },
+   "transmission": {
+    "gear_ratios": [
+     3.5,
+     2.3,
+     1.65,
+     1.2,
+     0.8
+    ],
+    "reverse_ratio": 3.0,
+    "final_drive": 8.9,
+    "shift_rpm_up": 6200,
+    "shift_rpm_down": 2600
+   },
+   "tire": {
+    "base_grip": 1.1,
+    "lateral_grip": 0.95,
+    "offroad_penalty": 0.21,
+    "ice_traction": 0.77
+   },
+   "brake": {
+    "brake_force": 35200,
+    "drift_slip_angle": 0.39,
+    "drift_recovery_rate": 2.25
+   },
+   "aero": {
+    "drag_coeff": 1.35,
+    "downforce_coeff": 0.52,
+    "nitro_impulse": 17600,
+    "jump_impulse": 24000,
+    "propulsion": "jump",
+    "propulsion_charges": 3
+   },
+   "loadout": {
+    "primary": "plasma",
+    "heavy": "flamethrower",
+    "rear": "mines"
+   },
+   "description": "Caminhão-tanque 6x6; resiste a empurrões."
+  },
+  {
+   "id": "frostbite",
+   "name": "Frostbite",
+   "variant": "Avalanche",
+   "cost": 68000,
+   "weight_class": "Médio-Pesado",
+   "stats": {
+    "speed": 76,
+    "accel": 80,
+    "armor": 78,
+    "traction": 96
+   },
+   "mass_kg": 2200,
+   "armor_max": 195.0,
+   "center_of_mass": [
+    0,
+    -0.25,
+    0
+   ],
+   "knockback_resist": 0.56,
+   "body": {
+    "length": 4.6,
+    "width": 2.1,
+    "height": 1.0,
+    "color": "#7fd0e8"
+   },
+   "wheels": {
+    "count": 4,
+    "wheel_base": 2.85,
+    "track_width": 1.72,
+    "radius": 0.4,
+    "width": 0.32,
+    "axles": [
+     -0.5,
+     0.5
+    ],
+    "drive": "AWD",
+    "steered_axle": 0
+   },
+   "suspension": {
+    "rest_length": 0.45,
+    "spring_stiffness": 33722,
+    "damping": 3273,
+    "max_travel": 0.3
+   },
+   "engine": {
+    "peak_torque": 836,
+    "max_rpm": 7000,
+    "idle_rpm": 900,
+    "top_speed_kph": 155,
+    "heat_tolerance": 0.79
+   },
+   "transmission": {
+    "gear_ratios": [
+     3.5,
+     2.3,
+     1.65,
+     1.2,
+     0.8
+    ],
+    "reverse_ratio": 3.0,
+    "final_drive": 7.24,
+    "shift_rpm_up": 6200,
+    "shift_rpm_down": 2600
+   },
+   "tire": {
+    "base_grip": 1.18,
+    "lateral_grip": 0.99,
+    "offroad_penalty": 0.17,
+    "ice_traction": 0.83
+   },
+   "brake": {
+    "brake_force": 24200,
+    "drift_slip_angle": 0.36,
+    "drift_recovery_rate": 2.4
+   },
+   "aero": {
+    "drag_coeff": 1.1,
+    "downforce_coeff": 0.54,
+    "nitro_impulse": 12100,
+    "jump_impulse": 16500,
+    "propulsion": "nitro",
+    "propulsion_charges": 3
+   },
+   "loadout": {
+    "primary": "railgun",
+    "heavy": "hellfire",
+    "rear": "oil"
+   },
+   "description": "Tração extrema; domina o gelo de Nho."
+  },
+  {
+   "id": "swamp_rat",
+   "name": "Swamp Rat",
+   "variant": "Dune Wraith / Sandcrawler",
+   "cost": 85000,
+   "weight_class": "Médio",
+   "stats": {
+    "speed": 80,
+    "accel": 84,
+    "armor": 70,
+    "traction": 92
+   },
+   "mass_kg": 1900,
+   "armor_max": 175.0,
+   "center_of_mass": [
+    0,
+    -0.25,
+    0
+   ],
+   "knockback_resist": 0.5,
+   "body": {
+    "length": 4.3,
+    "width": 2.0,
+    "height": 1.05,
+    "color": "#c9a24a"
+   },
+   "wheels": {
+    "count": 4,
+    "wheel_base": 2.67,
+    "track_width": 1.64,
+    "radius": 0.4,
+    "width": 0.32,
+    "axles": [
+     -0.5,
+     0.5
+    ],
+    "drive": "AWD",
+    "steered_axle": 0
+   },
+   "suspension": {
+    "rest_length": 0.45,
+    "spring_stiffness": 29123,
+    "damping": 2827,
+    "max_travel": 0.3
+   },
+   "engine": {
+    "peak_torque": 737,
+    "max_rpm": 7000,
+    "idle_rpm": 900,
+    "top_speed_kph": 160,
+    "heat_tolerance": 0.75
+   },
+   "transmission": {
+    "gear_ratios": [
+     3.5,
+     2.3,
+     1.65,
+     1.2,
+     0.8
+    ],
+    "reverse_ratio": 3.0,
+    "final_drive": 7.01,
+    "shift_rpm_up": 6200,
+    "shift_rpm_down": 2600
+   },
+   "tire": {
+    "base_grip": 1.15,
+    "lateral_grip": 0.98,
+    "offroad_penalty": 0.18,
+    "ice_traction": 0.81
+   },
+   "brake": {
+    "brake_force": 20900,
+    "drift_slip_angle": 0.37,
+    "drift_recovery_rate": 2.35
+   },
+   "aero": {
+    "drag_coeff": 1.02,
+    "downforce_coeff": 0.55,
+    "nitro_impulse": 10450,
+    "jump_impulse": 14250,
+    "propulsion": "jump",
+    "propulsion_charges": 3
+   },
+   "loadout": {
+    "primary": "plasma",
+    "heavy": "mortar",
+    "rear": "mines"
+   },
+   "description": "Suspensão alta; ignora lama e dunas."
+  },
+  {
+   "id": "havoc_x1",
+   "name": "Havoc X-1",
+   "variant": "Havoc Apex",
+   "cost": 140000,
+   "weight_class": "Médio-Pesado",
+   "stats": {
+    "speed": 96,
+    "accel": 94,
+    "armor": 90,
+    "traction": 90
+   },
+   "mass_kg": 2000,
+   "armor_max": 225.0,
+   "center_of_mass": [
+    0,
+    -0.25,
+    0
+   ],
+   "knockback_resist": 0.64,
+   "body": {
+    "length": 4.7,
+    "width": 2.0,
+    "height": 0.75,
+    "color": "#9b3fd1"
+   },
+   "wheels": {
+    "count": 4,
+    "wheel_base": 2.91,
+    "track_width": 1.64,
+    "radius": 0.4,
+    "width": 0.32,
+    "axles": [
+     -0.5,
+     0.5
+    ],
+    "drive": "AWD",
+    "steered_axle": 0
+   },
+   "suspension": {
+    "rest_length": 0.45,
+    "spring_stiffness": 30656,
+    "damping": 2975,
+    "max_travel": 0.3
+   },
+   "engine": {
+    "peak_torque": 816,
+    "max_rpm": 7000,
+    "idle_rpm": 900,
+    "top_speed_kph": 180,
+    "heat_tolerance": 0.85
+   },
+   "transmission": {
+    "gear_ratios": [
+     3.5,
+     2.3,
+     1.65,
+     1.2,
+     0.8
+    ],
+    "reverse_ratio": 3.0,
+    "final_drive": 6.23,
+    "shift_rpm_up": 6200,
+    "shift_rpm_down": 2600
+   },
+   "tire": {
+    "base_grip": 1.14,
+    "lateral_grip": 0.97,
+    "offroad_penalty": 0.19,
+    "ice_traction": 0.8
+   },
+   "brake": {
+    "brake_force": 22000,
+    "drift_slip_angle": 0.38,
+    "drift_recovery_rate": 2.33
+   },
+   "aero": {
+    "drag_coeff": 1.05,
+    "downforce_coeff": 0.59,
+    "nitro_impulse": 11000,
+    "jump_impulse": 15000,
+    "propulsion": "nitro",
+    "propulsion_charges": 3
+   },
+   "loadout": {
+    "primary": "railgun",
+    "heavy": "emp",
+    "rear": "mines"
+   },
+   "description": "Protótipo endgame; equilíbrio supremo."
+  }
+ ]
+}
