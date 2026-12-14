@@ -46,6 +46,7 @@ final class NetSession implements Race.NetListener {
     private float beaconT, lobbyT, netT, joinT, hbT;
     private int lastSnapMs = -1;
     private long t0 = System.nanoTime();
+    private long lastRx;
 
     private NetSession(boolean host, String name, Loadout lo) { this.host = host; myName = name; myLo = lo; }
 
@@ -109,8 +110,23 @@ final class NetSession implements Race.NetListener {
             else if (!host && tr.relaySlot < 0) return;
         }
         Net.Packet p;
-        while ((p = tr.in.poll()) != null) handle(p);
         long now = System.currentTimeMillis();
+        while ((p = tr.in.poll()) != null) {
+            try {
+                if (p.peer != null) p.peer.lastSeen = now;
+                if (!host) lastRx = now;
+                handle(p);
+            } catch (RuntimeException e) { /* pacote truncado, corrompido ou de outro programa na mesma porta: ignora */ }
+        }
+        if (lastRx == 0) lastRx = now;
+        if (!host && connected && now - lastRx > 12000) { status = "Conexão perdida com o host"; closed = true; return; }
+        if (host) for (int i = 1; i < 4; i++) {   // jogador que ficou mudo (sem sinal, queda de rede): sai da sala/corrida e o carro vira IA
+            Net.Peer pe = tr.bySlot[i];
+            if (pe != null && used[i] && pe.lastSeen > 0 && now - pe.lastSeen > 12000) {
+                used[i] = false; ready[i] = false; pe.pending.clear(); pe.sentAt.clear();
+                if (race != null) { Car c = race.byId(i); if (c != null) { c.remote = false; c.human = false; } }
+            }
+        }
         // reenvio confiável
         for (Net.Peer pe : peers()) {
             for (Iterator<Map.Entry<Integer, byte[]>> it = pe.pending.entrySet().iterator(); it.hasNext(); ) {
@@ -169,7 +185,7 @@ final class NetSession implements Race.NetListener {
                 if (peer == null && !tr.relay) peer = tr.peerFor(p.from, true);
                 if (peer == null) { tr.sendRaw(p.from, new byte[]{T_FULL}); return; }
                 if (race != null) { tr.send(peer, new byte[]{T_FULL}); return; }
-                peer.name = getStr(b); byte[] lb = new byte[Loadout.PACK]; b.get(lb); peer.lo = Loadout.unpack(lb, 0);
+                peer.lastSeen = System.currentTimeMillis(); peer.name = getStr(b); byte[] lb = new byte[Loadout.PACK]; b.get(lb); peer.lo = Loadout.unpack(lb, 0);
                 int s = peer.id; used[s] = true; names[s] = peer.name; los[s] = peer.lo; ready[s] = false;
                 tr.send(peer, new byte[]{T_WELCOME, (byte) s});
                 return;
@@ -214,6 +230,7 @@ final class NetSession implements Race.NetListener {
         m[0] = T_REL; int seq = p.nextSeq++;
         ByteBuffer.wrap(m, 1, 4).putInt(seq);
         System.arraycopy(pl, 0, m, 5, pl.length);
+        if (p.pending.size() > 300) { Integer first = p.pending.keySet().iterator().next(); p.pending.remove(first); p.sentAt.remove(first); }   // par sem responder: não acumula sem limite
         p.pending.put(seq, m); p.sentAt.put(seq, System.currentTimeMillis());
         tr.send(p, m);
     }

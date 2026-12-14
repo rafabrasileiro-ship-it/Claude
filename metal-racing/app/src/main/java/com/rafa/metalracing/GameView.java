@@ -255,6 +255,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     void update(float dt) {
         ann.update(dt);
         if (toastT > 0) toastT -= dt;
+        for (int i = msgs.size() - 1; i >= 0; i--) { Object[] m = msgs.get(i); m[2] = (Float) m[2] - dt; if ((Float) m[2] <= 0f) msgs.remove(i); }
         turn += dt * 0.8f;
         if (net != null) net.update(dt);
         if (st == St.LOBBY && net != null) lobbyUpdate();
@@ -414,7 +415,13 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
 
     // ---------------------------------------------------------------- Race.Listener
     @Override public void say(int prio, String text) { ann.say(prio, text); }
-    @Override public void popup(float x, float y, String text, int color) { rd.popup(x, y, text, color); }
+    /** Mensagens do jogo (bônus, looping, etc.): sempre na parte de baixo da tela, centralizadas. */
+    final java.util.ArrayList<Object[]> msgs = new java.util.ArrayList<>();
+    @Override public void popup(float x, float y, String text, int color) {
+        if (me == null || Math.abs(x - me.x) + Math.abs(y - me.y) > 20f) return;   // só os eventos do jogador
+        for (Object[] m : msgs) if (m[0].equals(text)) { m[2] = 1.6f; return; }
+        msgs.add(new Object[]{text, color, 1.6f}); if (msgs.size() > 3) msgs.remove(0);
+    }
     @Override public void explosion(float x, float y, float r) {
         rd.explosion(x, y, r);
         if (me != null && Math.hypot(me.x - x, me.y - y) > 60) rd.shake *= 0.3f;
@@ -479,8 +486,9 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         float hd = H / dp;
         ck = Math.max(0.7f, Math.min(1f, (hd - 86f) / 248f));
         float d = dp * ck, m = 1 * dp, b = 70 * d;
-        ctlR[C_L].set(m, H - m - b, m + b, H - m);
-        ctlR[C_R].set(m + b + 8 * d, H - m - b, m + b * 2 + 8 * d, H - m);
+        float bw = b * 1.3f;   // botões de direção um pouco mais largos (mesma altura)
+        ctlR[C_L].set(m, H - m - b, m + bw, H - m);
+        ctlR[C_R].set(m + bw + 8 * d, H - m - b, m + bw * 2 + 8 * d, H - m);
         float fx = W - m - 40 * d, fy = H - m - 56 * d, fr = 40 * d, sr = 29 * d;
         ctlR[C_FIRE].set(fx - fr, fy - fr, fx + fr, fy + fr);
         setCircle(C_ORD, fx - 70 * d, fy - 54 * d, sr);
@@ -499,7 +507,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         final boolean racing = st == St.RACE;
         final int vw = getWidth(), vh = getHeight();
         final int h = Math.min(vh, Math.round(200 * density));
-        final int wl = Math.round((ox + 170 * dp) / ts), wr = Math.round((ox + W - 250 * dp) / ts);
+        final int wl = Math.round((ox + 200 * dp) / ts), wr = Math.round((ox + W - 250 * dp) / ts);
         post(() -> {
             try {
                 java.util.ArrayList<android.graphics.Rect> r = new java.util.ArrayList<>();
@@ -1236,7 +1244,9 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
      * Aviso da Pista de teste, como legenda de filme: embaixo, centralizado, texto quebrado sobre uma faixa escura,
      * entre os botões da esquerda e os da direita (não cobre nenhum botão).
      */
-    void hint(Canvas c, String s, int color) {
+    void hint(Canvas c, String s, int color) { hint(c, s, color, 0); }
+
+    void hint(Canvas c, String s, int color, float bigSize) {
         float cx = W / 2f, left = 0, right = W;
         for (int i = 0; i < C_COUNT; i++) {
             if (i == C_PAUSE || ctlR[i].bottom < H * 0.5f) continue;
@@ -1244,9 +1254,13 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         }
         float half = Math.min(cx - left, right - cx) - 8 * dp;
         float hw = Math.min(2 * half, 460 * dp);
-        if (hw < 300 * dp) { cx = (left + right) / 2f; hw = Math.min(460 * dp, right - left - 12 * dp); }   // vão estreito: usa o espaço livre entre os botões
-        hw = Math.max(hw, 170 * dp);
-        float size = hw < 270 * dp ? 12.5f : 14.5f;
+        if (hw < 300 * dp) {   // sem vão entre os botões: a mensagem continua centralizada, mas sobe para logo acima deles
+            float top = H;
+            for (int i = 0; i < C_COUNT; i++) if (i != C_PAUSE && ctlR[i].bottom >= H * 0.5f) top = Math.min(top, ctlR[i].top);
+            hintY = Math.min(hintY, top - 6 * dp);
+            hw = Math.min(W - 16 * dp, 420 * dp);
+        }
+        float size = bigSize > 0 ? bigSize : hw < 270 * dp ? 12.5f : 14.5f;
         int n = wrap(s, hw - 20 * dp, size, 3);
         float mx = 0; for (int i = 0; i < n; i++) mx = Math.max(mx, tp.measureText(wrapBuf.get(i)));
         float bw = Math.min(hw, mx + 22 * dp), lh = size * 1.32f * dp, bh = n * lh + 10 * dp;
@@ -1269,14 +1283,9 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         float ms = Math.min(150 * dp, W * 0.18f), ly = m2;
         if (!race.track.globe) { rd.drawMinimap(c, race, W / 2f - ms / 2, m2, ms); ly = m2 + ms * 0.62f; }
         ly = Math.max(ly + 6 * dp, 84 * dp);     // abaixo do painel da direita (que vai até 80 dp)
-        if (ann.lineT > 0) {
-            tp.setTextSize(14 * dp);
-            float w = Math.min(Math.max(140 * dp, W - 2 * 164 * dp), tp.measureText(ann.line) + 28 * dp);
-            p.setColor(0xAA000000); c.drawRoundRect(rr(W / 2f - w / 2, ly, W / 2f + w / 2, ly + 28 * dp), 10 * dp, 10 * dp, p);
-            textFit(c, ann.line, W / 2f, ly + 20 * dp, 14, 0xFFFFCC80, Paint.Align.CENTER, w - 16 * dp);
-            ly += 34 * dp;
-        }
         hintY = H - 8 * dp;
+        if (ann.lineT > 0 && ann.line != null) hint(c, ann.line, 0xFFFFCC80);
+        for (Object[] m : msgs) hint(c, (String) m[0], (Integer) m[1]);
         // topo-direita: integridade, calor e velocidade (ao lado do botão de pausa)
         float rx = W - 46 * dp - 8 * dp - 190 * dp, ry = m2;
         p.setColor(0x99000000); c.drawRoundRect(rr(rx, ry, rx + 190 * dp, ry + 78 * dp), 10 * dp, 10 * dp, p);
@@ -1297,11 +1306,11 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
 
         drawControls(c);
 
-        // faixas centrais
+        // mensagens: tudo na parte de baixo, centralizado
         if (race.phase == 0) {
             int n = (int) Math.ceil(race.countdown);
-            text(c, n > 0 ? String.valueOf(n) : "GO!", W / 2f, H * 0.45f, 90, 0xFFFFD54F, Paint.Align.CENTER);
-        } else if (race.time < 1.2f) text(c, "VAI!", W / 2f, H * 0.45f, 80, 0xFF69F0AE, Paint.Align.CENTER);
+            hint(c, n > 0 ? String.valueOf(n) : "GO!", 0xFFFFD54F, 40);
+        } else if (race.time < 1.2f) hint(c, "VAI!", 0xFF69F0AE, 36);
         if (!me.alive) hint(c, me.fell ? "FORA DA PISTA!" : me.loopCrash ? (race.track.globe ? "BATEU NA GAIOLA!" : "SEM VELOCIDADE PARA O LOOPING!") : "DESTRUÍDO!", 0xFFFF5252);
         if (me.finished) hint(c, "BANDEIRADA! " + ordinal(me.place), 0xFFFFD54F);
         if (me.alive && me.speed() > 6 && race.phase == 1 && !race.track.globe) {

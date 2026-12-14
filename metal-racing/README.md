@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v28
+Asfalto com granulado, brita, trincas e faixas de desgaste dos pneus; looping e parafuso em ferro; botões ◀ ▶ mais largos; todas as mensagens ficam embaixo, centralizadas; multiplayer ignora pacotes inválidos, derruba jogadores mudos (12 s) e o cliente detecta queda do host.
+
 ### Parafuso na pista de teste
 A pista de teste ganhou um **parafuso**: uma fita de tela de metal, no mesmo modelo do looping, que gira duas vezes em torno do eixo da reta (raio 7 m, 28 m por volta) enquanto o carro avança 78 m. O giro começa e termina suave, e o carro sai na mesma reta e na mesma posição lateral em que entrou. Há faixas amarelas na entrada e verdes na saída, e um aviso com a velocidade mínima (cerca de 118 km/h).
 

@@ -197,10 +197,12 @@ final class Renderer {
                 for (int i = 0; i < 150; i++) dot(a, q.nextInt(64), q.nextInt(64), q.nextInt(4) == 0 ? 2 : 1, q.nextBoolean() ? 0x30000000 : 0x1EFFFFFF);
                 for (int i = 0; i < 10; i++) dot(a, q.nextInt(64), q.nextInt(64), 4, 0x16000000);
                 break;
-            case T_ASPH:
-                for (int i = 0; i < 260; i++) dot(a, q.nextInt(64), q.nextInt(64), 0, q.nextBoolean() ? 0x55000000 : 0x40FFFFFF);
-                for (int i = 0; i < 24; i++) dot(a, q.nextInt(64), q.nextInt(64), 1, 0x30000000);
-                for (int k = 0; k < 2; k++) { int x = q.nextInt(64), y = q.nextInt(64); for (int i = 0; i < 9; i++) { int nx = x + q.nextInt(7) - 3, ny = y + q.nextInt(7) - 3; seg(a, x, y, nx, ny, 0x70000000); x = nx; y = ny; } }
+            case T_ASPH:   // asfalto: manchas de tom, brita fina, pedras maiores, trincas ramificadas e junta de piche
+                for (int i = 0; i < 7; i++) dot(a, q.nextInt(64), q.nextInt(64), 9 + q.nextInt(5), q.nextBoolean() ? 0x14000000 : 0x10FFFFFF);
+                for (int i = 0; i < 520; i++) { int v = q.nextInt(4); dot(a, q.nextInt(64), q.nextInt(64), 0, v == 0 ? 0x44000000 : v == 1 ? 0x30FFFFFF : v == 2 ? 0x26B0B0B0 : 0x38202020); }
+                for (int i = 0; i < 34; i++) { int x = q.nextInt(64), y = q.nextInt(64); dot(a, x, y, 1, 0x3CC8C8C8); dot(a, x + 1, y + 1, 0, 0x50000000); }
+                for (int k = 0; k < 2; k++) { int x = q.nextInt(64), y = q.nextInt(64); for (int i = 0; i < 9; i++) { int nx = x + q.nextInt(9) - 4, ny = y + q.nextInt(9) - 4; seg(a, x, y, nx, ny, 0x50000000); if (q.nextInt(5) == 0) seg(a, nx, ny, nx + q.nextInt(7) - 3, ny + q.nextInt(7) - 3, 0x3C000000); x = nx; y = ny; } }
+                seg(a, 0, 40, 63, 40, 0x44000000); seg(a, 0, 41, 63, 41, 0x22FFFFFF);
                 break;
             case T_ICE:
                 for (int i = 0; i < 40; i++) { int x = q.nextInt(64), y = q.nextInt(64); seg(a, x, y, x + q.nextInt(15) - 7, y + q.nextInt(9) - 4, q.nextBoolean() ? 0x90FFFFFF : 0x502196F3); }
@@ -389,6 +391,14 @@ final class Renderer {
             poly(cv, base, sx(lx0, ly0), sy(lx0, ly0, zl0), sx(lx1, ly1), sy(lx1, ly1, zl1), sx(rx1, ry1), sy(rx1, ry1, zr1), sx(rx0, ry0), sy(rx0, ry0, zr0));
             if (rise || banked) seam(cv, base);
             texOver(cv, texFor(z), (zl0 + zr0 + zl1 + zr1) * 0.25f, false);
+            if (z == Track.ASPH && !banked && !rise) {   // faixas escuras de desgaste dos pneus (asfalto polido pelo uso)
+                for (int sd = -1; sd <= 1; sd += 2) {
+                    float o0 = sd * 5.5f - 1.7f, o1 = sd * 5.5f + 1.7f;
+                    float ax = t.px[i] + t.nx[i] * o0, ay = t.py[i] + t.ny[i] * o0, bx = t.px[i] + t.nx[i] * o1, by = t.py[i] + t.ny[i] * o1;
+                    float cx2 = t.px[j] + t.nx[j] * o1, cy2 = t.py[j] + t.ny[j] * o1, dx2 = t.px[j] + t.nx[j] * o0, dy2 = t.py[j] + t.ny[j] * o0;
+                    poly(cv, 0x1C000000, sx(ax, ay), sy(ax, ay, 0), sx(bx, by), sy(bx, by, 0), sx(cx2, cy2), sy(cx2, cy2, 0), sx(dx2, dy2), sy(dx2, dy2, 0));
+                }
+            }
             sheen(cv, sheenFor(z) * (banked ? 1.15f : 1f), (zl0 + zr0 + zl1 + zr1) * 0.25f);
             if (z == Track.BOOST || z == Track.MAG) { // chevrons
                 float mx = (t.px[i] + t.px[j]) / 2, my = (t.py[i] + t.py[j]) / 2;
@@ -635,13 +645,13 @@ final class Renderer {
             loopPt(t, th, hw); ax = lpx; ay = lpy; az = lpz;
             cnt = loopLine(cnt, ax, ay, az, ax, ay, 0f);
         }
-        loopBatch(cv, cnt, 0.3f * S, 0xFF37474F);
+        loopBatch(cv, cnt, 0.5f * S, 0xFF1E2327);
         // tela: enchimento muito transparente (um só polígono, sem somar a transparência onde a fita se sobrepõe)
-        loopFill.rewind();
-        for (int k = 0; k <= N; k++) { loopPt(t, TWO_PI * k / N, -hw); float px_ = sx(lpx, lpy), py_ = sy(lpx, lpy, lpz); if (k == 0) loopFill.moveTo(px_, py_); else loopFill.lineTo(px_, py_); }
-        for (int k = N; k >= 0; k--) { loopPt(t, TWO_PI * k / N, hw); loopFill.lineTo(sx(lpx, lpy), sy(lpx, lpy, lpz)); }
-        loopFill.close();
-        p.setStyle(Paint.Style.FILL); p.setColor(0x2890A4AE); cv.drawPath(loopFill, p);
+        path.rewind();
+        for (int k = 0; k <= N; k++) { loopPt(t, TWO_PI * k / N, -hw); float px_ = sx(lpx, lpy), py_ = sy(lpx, lpy, lpz); if (k == 0) path.moveTo(px_, py_); else path.lineTo(px_, py_); }
+        for (int k = N; k >= 0; k--) { loopPt(t, TWO_PI * k / N, hw); path.lineTo(sx(lpx, lpy), sy(lpx, lpy, lpz)); }
+        path.close();
+        p.setStyle(Paint.Style.FILL); p.setColor(0x9038424A); cv.drawPath(path, p); texOver(cv, T_METAL, 0f, true);
         // travessas e fios longitudinais
         cnt = 0;
         for (int k = 0; k <= N; k++) {
@@ -659,7 +669,8 @@ final class Renderer {
                 ax = lpx; ay = lpy; az = lpz;
             }
         }
-        loopBatch(cv, cnt, 0.12f * S, 0xBBB0BEC5);
+        loopBatch(cv, cnt, 0.2f * S, 0xFF2B3238);
+        loopBatch(cv, cnt, 0.07f * S, 0xFF6F7D88);
         // trilhos laterais
         cnt = 0;
         for (int side = -1; side <= 1; side += 2) {
@@ -670,7 +681,8 @@ final class Renderer {
                 ax = lpx; ay = lpy; az = lpz;
             }
         }
-        loopBatch(cv, cnt, 0.3f * S, 0xFFFF6F00);
+        loopBatch(cv, cnt, 0.55f * S, 0xFF1B2024);
+        loopBatch(cv, cnt, 0.2f * S, 0xFF8493A0);
         p.setStyle(Paint.Style.FILL);
     }
 
@@ -711,12 +723,12 @@ final class Renderer {
                 if (lpz > 1.2f) cnt = loopLine(cnt, lpx, lpy, lpz, lpx, lpy, 0f);
             }
         }
-        loopBatch(cv, cnt, 0.3f * S, 0xFF37474F);
-        loopFill.rewind();
-        for (int k = 0; k <= N; k++) { screwPt(t, L * k / N, -hw); float px_ = sx(lpx, lpy), py_ = sy(lpx, lpy, lpz); if (k == 0) loopFill.moveTo(px_, py_); else loopFill.lineTo(px_, py_); }
-        for (int k = N; k >= 0; k--) { screwPt(t, L * k / N, hw); loopFill.lineTo(sx(lpx, lpy), sy(lpx, lpy, lpz)); }
-        loopFill.close();
-        p.setStyle(Paint.Style.FILL); p.setColor(0x2890A4AE); cv.drawPath(loopFill, p);
+        loopBatch(cv, cnt, 0.5f * S, 0xFF1E2327);
+        path.rewind();
+        for (int k = 0; k <= N; k++) { screwPt(t, L * k / N, -hw); float px_ = sx(lpx, lpy), py_ = sy(lpx, lpy, lpz); if (k == 0) path.moveTo(px_, py_); else path.lineTo(px_, py_); }
+        for (int k = N; k >= 0; k--) { screwPt(t, L * k / N, hw); path.lineTo(sx(lpx, lpy), sy(lpx, lpy, lpz)); }
+        path.close();
+        p.setStyle(Paint.Style.FILL); p.setColor(0x9038424A); cv.drawPath(path, p); texOver(cv, T_METAL, 0f, true);
         cnt = 0;
         for (int k = 0; k <= N; k++) {   // travessas
             screwPt(t, L * k / N, -hw); float ax = lpx, ay = lpy, az = lpz;
@@ -728,13 +740,15 @@ final class Renderer {
             screwPt(t, 0f, u); float ax = lpx, ay = lpy, az = lpz;
             for (int k = 1; k <= N; k++) { screwPt(t, L * k / N, u); cnt = loopLine(cnt, ax, ay, az, lpx, lpy, lpz); ax = lpx; ay = lpy; az = lpz; }
         }
-        loopBatch(cv, cnt, 0.12f * S, 0xBBB0BEC5);
+        loopBatch(cv, cnt, 0.2f * S, 0xFF2B3238);
+        loopBatch(cv, cnt, 0.07f * S, 0xFF6F7D88);
         cnt = 0;
         for (int sd = -1; sd <= 1; sd += 2) {   // trilhos laranja
             screwPt(t, 0f, sd * hw); float ax = lpx, ay = lpy, az = lpz;
             for (int k = 1; k <= N; k++) { screwPt(t, L * k / N, sd * hw); cnt = loopLine(cnt, ax, ay, az, lpx, lpy, lpz); ax = lpx; ay = lpy; az = lpz; }
         }
-        loopBatch(cv, cnt, 0.3f * S, 0xFFFF6F00);
+        loopBatch(cv, cnt, 0.55f * S, 0xFF1B2024);
+        loopBatch(cv, cnt, 0.2f * S, 0xFF8493A0);
         p.setStyle(Paint.Style.FILL);
     }
 
