@@ -88,6 +88,11 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v30
+**Metralhadoras** (arma frontal): M60 7,62 mm (inicial), M60 dupla, Vulcan .50 BMG e Vulcan .50 BMG dupla. Os upgrades aumentam a cadência (-7% de recarga por nível), a munição e o dano; as duplas disparam dois projéteis e têm o dobro de munição. Plasma e Railgun foram removidos (saves antigos: o que era Plasma vira M60 dupla e o Railgun vira Vulcan .50). Preços de carros, peças e armas recalculados; valores agora em R$.
+
+**Modo orçamento (multiplayer):** o host escolhe Livre, R$ 10 mil, 50 mil, 100 mil ou ajusta de 1.000 em 1.000 (botões -1k/+1k, e -10k/+10k). Todos montam o carro com o mesmo dinheiro numa oficina própria (perfil temporário, sem mexer no seu progresso); o host recusa carros acima do orçamento.
+
 ### v29
 Botão **PAUSE** no canto superior direito. No menu de pausa, **REPOSICIONAR BOTÕES** permite arrastar os botões de direção, freio/gás e armas para onde preferir (salvo no aparelho; há RESTAURAR PADRÃO).
 

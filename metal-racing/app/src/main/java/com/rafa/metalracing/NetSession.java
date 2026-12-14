@@ -17,7 +17,8 @@ final class NetSession implements Race.NetListener {
     Net.Peer hostPeer;
     int mySlot;
     final String myName;
-    final Loadout myLo;
+    Loadout myLo;
+    int budget;      // 0 = sem orçamento (cada um usa a própria garagem); >0 = dinheiro igual para todos montarem o carro
     int planet, div, raceIdx;
     String status = "Conectando…";
     boolean connected, full, closed;
@@ -142,7 +143,7 @@ final class NetSession implements Race.NetListener {
         } else if (!connected) {
             joinT -= dt;
             if (joinT <= 0) { joinT = 0.5f; sendJoin(); }
-        } else if (race == null) { hbT -= dt; if (hbT <= 0) { hbT = 1f; tr.send(hostPeer, new byte[]{T_READY, (byte) (ready[mySlot] ? 1 : 0)}); } }
+        } else if (race == null) { hbT -= dt; if (hbT <= 0) { hbT = 1f; sendReady(); } }
     }
 
     private List<Net.Peer> peers() {
@@ -161,7 +162,7 @@ final class NetSession implements Race.NetListener {
 
     private void sendLobby() {
         ByteBuffer b = ByteBuffer.allocate(512);
-        b.put((byte) T_LOBBY); b.put((byte) planet); b.put((byte) div); b.put((byte) raceIdx);
+        b.put((byte) T_LOBBY); b.put((byte) planet); b.put((byte) div); b.put((byte) raceIdx); b.putInt(budget);
         for (int i = 0; i < 4; i++) {
             b.put((byte) (used[i] ? (ready[i] ? 2 : 1) : 0));
             if (used[i]) { putStr(b, names[i]); b.put(los[i].pack()); }
@@ -172,8 +173,24 @@ final class NetSession implements Race.NetListener {
 
     void setReady(boolean r) {
         ready[mySlot] = r;
-        if (!host && connected) tr.send(hostPeer, new byte[]{T_READY, (byte) (r ? 1 : 0)});
+        if (!host && connected) sendReady();
     }
+
+    /** Cliente: pronto + carro montado (o host confere o orçamento). */
+    private void sendReady() {
+        ByteBuffer b = ByteBuffer.allocate(2 + Loadout.PACK);
+        b.put((byte) T_READY); b.put((byte) (ready[mySlot] ? 1 : 0)); b.put(myLo.pack());
+        tr.send(hostPeer, b.array());
+    }
+
+    /** Troca o carro desta máquina (modo orçamento ou volta à garagem). */
+    void setLoadout(Loadout l) { myLo = l; los[mySlot] = l; if (!host && connected) sendReady(); }
+
+    /** Host: define o orçamento da sala (0 = desligado) e reinicia o carro dos jogadores para o básico. */
+    void setBudget(int b) { budget = Math.max(0, b); for (int i = 1; i < 4; i++) { if (used[i] && los[i] != null) los[i] = checked(los[i]); ready[i] = false; } }
+
+    /** Com orçamento, um carro acima do valor (adulterado ou desatualizado) volta ao carro básico. */
+    Loadout checked(Loadout l) { return budget > 0 && Catalog.loadoutCost(l) > budget ? Catalog.budgetBase() : l; }
 
     // ================================================================ recepção
     private void handle(Net.Packet p) {
@@ -186,13 +203,20 @@ final class NetSession implements Race.NetListener {
                 if (peer == null) { tr.sendRaw(p.from, new byte[]{T_FULL}); return; }
                 if (race != null) { tr.send(peer, new byte[]{T_FULL}); return; }
                 peer.lastSeen = System.currentTimeMillis(); peer.name = getStr(b); byte[] lb = new byte[Loadout.PACK]; b.get(lb); peer.lo = Loadout.unpack(lb, 0);
-                int s = peer.id; used[s] = true; names[s] = peer.name; los[s] = peer.lo; ready[s] = false;
+                int s = peer.id; used[s] = true; names[s] = peer.name; los[s] = checked(peer.lo); ready[s] = false;
                 tr.send(peer, new byte[]{T_WELCOME, (byte) s});
                 return;
             }
             if (peer == null) return;
             switch (t) {
-                case T_READY: ready[peer.id] = b.get() != 0; break;
+                case T_READY: {
+                    ready[peer.id] = b.get() != 0;
+                    if (b.remaining() >= Loadout.PACK && race == null) {
+                        byte[] lb = new byte[Loadout.PACK]; b.get(lb);
+                        peer.lo = Loadout.unpack(lb, 0); los[peer.id] = checked(peer.lo);
+                    }
+                    break;
+                }
                 case T_LEAVE: used[peer.id] = false; ready[peer.id] = false; if (race != null) { Car c = race.byId(peer.id); if (c != null) { c.remote = false; c.human = false; } } break;
                 case T_STATE: onState(peer, b); break;
                 case T_REL: onRel(peer, b); break;
@@ -214,7 +238,7 @@ final class NetSession implements Race.NetListener {
     }
 
     private void onLobby(ByteBuffer b) {
-        planet = b.get(); div = b.get(); raceIdx = b.get();
+        planet = b.get(); div = b.get(); raceIdx = b.get(); budget = b.getInt();
         for (int i = 0; i < 4; i++) {
             int u = b.get();
             used[i] = u > 0; ready[i] = u == 2;
@@ -295,7 +319,7 @@ final class NetSession implements Race.NetListener {
         long seed = System.nanoTime();
         stPlanet = planet; stDiv = div; stRace = raceIdx; stLaps = laps; stSeed = seed;
         for (int i = 0; i < 4; i++) {
-            if (used[i]) { stKind[i] = 1; stName[i] = names[i]; stLo[i] = los[i]; }
+            if (used[i]) { stKind[i] = 1; stName[i] = names[i]; stLo[i] = checked(los[i]); }
             else { stKind[i] = 0; stName[i] = BOT_NAMES[i]; stLo[i] = Loadout.forBot(planet, div, i); }
         }
         ByteBuffer b = ev(E_START);

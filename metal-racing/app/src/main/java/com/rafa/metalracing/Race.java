@@ -6,7 +6,7 @@ import java.util.Random;
 
 /** Simulação completa da corrida (host / solo). No modo cliente só simula o carro local. */
 final class Race {
-    static final int P_BULLET = 0, P_PLASMA = 1, P_RAIL = 2, P_MISSILE = 3, P_MORTAR = 4;
+    static final int P_BULLET = 0, P_PLASMA = 1, P_RAIL = 2, P_MISSILE = 3, P_MORTAR = 4, P_BULLET50 = 5;
     static final int H_MINE = 0, H_OIL = 1, H_NAPALM = 2;
     static final int SFX_SHOT = 0, SFX_MISSILE = 1, SFX_BOOM = 2, SFX_PICK = 3, SFX_HIT = 4, SFX_NITRO = 5, SFX_BEEP = 6, SFX_GO = 7, SFX_RAIL = 8, SFX_EMP = 9;
 
@@ -108,8 +108,8 @@ final class Race {
         Catalog.Weapon wd = Catalog.WEAPONS[slot][w];
         if (slot == Catalog.PRIMARY) {
             if (c.overheated || c.ammo[0] <= 0) return false;
-            c.ammo[0]--;
-            float heatPer = (w == Catalog.W_VULCAN ? 0.045f : w == Catalog.W_PLASMA ? 0.10f : 0.25f) * pl.heat / (0.7f + 0.3f * c.recharge) * Catalog.wCdMul(c.lo.wlvl[slot]);
+            c.ammo[0] = Math.max(0, c.ammo[0] - (Catalog.isDual(w) ? 2 : 1));
+            float heatPer = (w == Catalog.W_M60 ? 0.04f : w == Catalog.W_M60X2 ? 0.06f : w == Catalog.W_VULCAN ? 0.06f : 0.09f) * pl.heat / (0.7f + 0.3f * c.recharge) * Catalog.wCdMul(c.lo.wlvl[slot]);
             c.heat += heatPer;
             if (c.heat >= 1f) { c.overheated = true; c.heat = 1f; }
         } else if (slot == Catalog.ORDNANCE || slot == Catalog.REAR) {
@@ -129,14 +129,17 @@ final class Race {
         final float mul = Catalog.wDmgMul(c.lo.wlvl[slot]);
         int nProj = projs.size(), nHaz = hazards.size();
         if (slot == Catalog.PRIMARY) {
-            Proj p = new Proj();
-            p.owner = c.id; p.z = c.z + 0.9f;
-            float side = (rnd.nextBoolean() ? 0.7f : -0.7f);
-            p.x = x + fx * 2.2f - fy * side; p.y = y + fy * 2.2f + fx * side;
-            if (w == Catalog.W_VULCAN) { p.type = P_BULLET; p.vx = fx * 125f + vx * 0.4f; p.vy = fy * 125f + vy * 0.4f; p.ttl = 0.8f; sfx(SFX_SHOT); }
-            else if (w == Catalog.W_PLASMA) { p.type = P_PLASMA; p.vx = fx * 95f + vx * 0.4f; p.vy = fy * 95f + vy * 0.4f; p.ttl = 1.1f; sfx(SFX_SHOT); }
-            else { p.type = P_RAIL; p.vx = fx * 260f; p.vy = fy * 260f; p.ttl = 0.55f; p.x = x + fx * 2f; p.y = y + fy * 2f; sfx(SFX_RAIL); }
-            projs.add(p);
+            boolean dual = Catalog.isDual(w), heavy = w == Catalog.W_VULCAN || w == Catalog.W_VULCANX2;
+            for (int k = 0; k < (dual ? 2 : 1); k++) {
+                Proj p = new Proj();
+                p.owner = c.id; p.z = c.z + 0.9f;
+                float side = dual ? (k == 0 ? 0.7f : -0.7f) : 0f;
+                p.x = x + fx * 2.2f - fy * side; p.y = y + fy * 2.2f + fx * side;
+                float v = heavy ? 150f : 125f;
+                p.type = heavy ? P_BULLET50 : P_BULLET; p.vx = fx * v + vx * 0.4f; p.vy = fy * v + vy * 0.4f; p.ttl = heavy ? 0.9f : 0.8f;
+                projs.add(p);
+            }
+            sfx(SFX_SHOT);
         } else if (slot == Catalog.ORDNANCE) {
             if (w == Catalog.W_MISSILE) {
                 Proj p = new Proj(); p.type = P_MISSILE; p.owner = c.id; p.x = x + fx * 2.4f; p.y = y + fy * 2.4f; p.z = c.z + 0.8f;
@@ -187,7 +190,8 @@ final class Race {
                 hazards.add(h);
             }
         }
-        for (int i = nProj; i < projs.size(); i++) projs.get(i).mul = mul;
+        final float base = slot == Catalog.PRIMARY ? Catalog.WEAPONS[0][w].dmg / 3.5f : 1f;   // o dano-base do projétil é 3,5; escala pela arma
+        for (int i = nProj; i < projs.size(); i++) projs.get(i).mul = mul * base;
         for (int i = nHaz; i < hazards.size(); i++) hazards.get(i).mul = mul;
     }
 
@@ -393,7 +397,7 @@ final class Race {
                 if (!segHit(ox, oy, p.x, p.y, c, 1.9f)) continue;
                 if ((p.hitMask & (1 << c.id)) != 0) continue;
                 switch (p.type) {
-                    case P_BULLET: dmg(c, 3.5f * p.mul, Car.KIN, p.owner, 0); p.alive = false; sfx(SFX_HIT); break;
+                    case P_BULLET50: case P_BULLET: dmg(c, 3.5f * p.mul, Car.KIN, p.owner, 0); p.alive = false; sfx(SFX_HIT); break;
                     case P_PLASMA: dmg(c, 9f * p.mul, Car.ENERGY, p.owner, 0.25f); c.burnT = Math.max(c.burnT, 0.6f); p.alive = false; sfx(SFX_HIT); break;
                     case P_RAIL:
                         dmg(c, 52f * p.mul, Car.KIN, p.owner, 0); p.hitMask |= 1 << c.id;

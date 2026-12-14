@@ -69,7 +69,7 @@ final class CarArt {
     }
 
     // ================================================================ primitivas
-    private final float[] pwx = new float[4], pwy = new float[4], th = new float[4], pts16 = new float[16], sides2 = new float[2];
+    private final float[] pwx = new float[4], pwy = new float[4], th = new float[4], pts16 = new float[16], sides2 = new float[2], sides1 = new float[1];
     private static final float[] PLX = {1, 1, -1, -1}, PLY = {1, -1, -1, 1};
     private float x, y, c, s, yaw;   // pose do carro sendo desenhado
     private Canvas cv;
@@ -613,41 +613,30 @@ final class CarArt {
         }
     }
 
-    /** Arma frontal: Vulcan (gatling dupla), Plasma (canhão com bobinas brilhantes) ou Railgun (trilhos longos). */
+    /** Arma frontal: M60 7,62 (simples ou dupla) ou Vulcan .50 BMG rotativa (simples ou dupla). */
     private void frontWeapon(float ox, float z0) {
         int w = lo.weapon[0];
         if (w < 0) return;
-        if (w == Catalog.W_PLASMA) {
-            box(z0, ox - 0.35f, 0, 0.9f, 0.78f, 0.42f, 0xFF4527A0);
-            strip(ox - 0.75f, ox + 0.05f, 0, 0.08f, z0 + 0.43f, z0 + 0.43f, 0xFF7C4DFF);
-            int g = mix(0xFF00B8D4, 0xFFB2FFFF, pulse(9f));
-            if (frontNear) {
-                box(z0 + 0.1f, ox + 0.45f, 0, 1.2f, 0.34f, 0.32f, GUN_DARK);
-                for (int k = 0; k < 3; k++) glow(z0 + 0.04f, ox + 0.15f + k * 0.32f, 0, 0.13f, 0.54f, 0.46f, g, 1.3f);
-                glow(z0 + 0.06f, ox + 1.1f, 0, 0.3f, 0.44f, 0.42f, 0xFFE0F7FA, 1.4f);
+        boolean dual = Catalog.isDual(w), vulcan = w == Catalog.W_VULCAN || w == Catalog.W_VULCANX2;
+        float[] sides = dual ? sides2 : sides1;
+        sides1[0] = 0f;
+        int spin = (int) (now * 30) % 3;
+        for (float sd : sides) {
+            float oy = sd * W * 0.26f;
+            if (!vulcan) {
+                // M60: receptor, caixa de fita lateral, cano longo com quebra-chamas e bipé
+                box(z0, ox - 0.25f, oy, 0.8f, 0.3f, 0.32f, GUN);
+                box(z0 + 0.04f, ox - 0.3f, oy + (sd == 0 ? 0.3f : -sd * 0.3f), 0.32f, 0.22f, 0.26f, 0xFF4E5B31);
+                box(z0 + 0.1f, ox + 0.75f, oy, 1.3f, 0.12f, 0.12f, GUN_DARK);
+                box(z0 + 0.08f, ox + 1.45f, oy, 0.22f, 0.2f, 0.2f, STEEL);
+                strip(ox + 0.05f, ox + 0.5f, oy, 0.03f, z0 + 0.34f, z0 + 0.34f, 0xFFB0BEC5);
             } else {
-                glow(z0 + 0.06f, ox + 1.1f, 0, 0.3f, 0.44f, 0.42f, 0xFFE0F7FA, 1.4f);
-                box(z0 + 0.1f, ox + 0.45f, 0, 1.2f, 0.34f, 0.32f, GUN_DARK);
-                for (int k = 2; k >= 0; k--) glow(z0 + 0.04f, ox + 0.15f + k * 0.32f, 0, 0.13f, 0.54f, 0.46f, g, 1.3f);
-            }
-        } else if (w == Catalog.W_RAIL) {
-            box(z0, ox - 0.55f, 0, 0.85f, 0.95f, 0.5f, GUN_DARK);
-            for (int k = 0; k < 3; k++) strip(ox - 0.9f + k * 0.28f, ox - 0.78f + k * 0.28f, 0, 0.4f, z0 + 0.51f, z0 + 0.51f, mix(0xFF0091EA, 0xFF80D8FF, pulse(6f + k)));
-            box(z0 + 0.06f, ox + 0.85f, -ns * 0.25f, 2.6f, 0.13f, 0.44f, 0xFF78909C);
-            strip(ox - 0.35f, ox + 2.1f, 0, 0.1f, z0 + 0.28f, z0 + 0.28f, mix(0xFF40C4FF, 0xFFFFFFFF, pulse(12f)));
-            box(z0 + 0.06f, ox + 0.85f, ns * 0.25f, 2.6f, 0.13f, 0.44f, 0xFF78909C);
-            for (int sd = -1; sd <= 1; sd += 2) glow(z0 + 0.06f, ox + 2.1f, sd * 0.25f, 0.08f, 0.15f, 0.46f, 0xFF80D8FF, 1.3f);
-        } else {
-            // Vulcan gêmeo
-            int spin = (int) (now * 30) % 3;
-            float[] sides = sides2;
-            for (float sd : sides) {
-                float oy = sd * W * 0.26f;
-                box(z0, ox - 0.3f, oy, 0.7f, 0.44f, 0.4f, GUN);
-                box(z0 + 0.05f, ox - 0.35f, oy - sd * 0.3f, 0.4f, 0.2f, 0.28f, 0xFFFFB300);
-                box(z0 + 0.07f, ox + 0.5f, oy, 0.95f, 0.32f, 0.3f, GUN_DARK);
-                for (int k = 0; k < 3; k++) strip(ox + 0.05f, ox + 0.95f, oy + (k - 1) * 0.1f, 0.025f, z0 + 0.375f, z0 + 0.375f, k == spin ? 0xFFCFD8DC : 0xFF78909C);
-                box(z0 + 0.05f, ox + 1.02f, oy, 0.12f, 0.38f, 0.36f, STEEL);
+                // Vulcan .50: bloco de canos giratórios, mais grosso e longo
+                box(z0, ox - 0.3f, oy, 0.8f, 0.52f, 0.46f, GUN);
+                box(z0 + 0.05f, ox - 0.35f, oy - (sd == 0 ? -0.34f : sd * 0.34f), 0.42f, 0.22f, 0.3f, 0xFFFFB300);
+                box(z0 + 0.07f, ox + 0.6f, oy, 1.15f, 0.4f, 0.36f, GUN_DARK);
+                for (int k = 0; k < 3; k++) strip(ox + 0.05f, ox + 1.15f, oy + (k - 1) * 0.12f, 0.03f, z0 + 0.43f, z0 + 0.43f, k == spin ? 0xFFCFD8DC : 0xFF78909C);
+                box(z0 + 0.05f, ox + 1.25f, oy, 0.14f, 0.46f, 0.42f, STEEL);
             }
         }
     }

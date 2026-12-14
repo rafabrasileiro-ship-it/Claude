@@ -50,8 +50,8 @@ final class Save {
         for (int[] r : wLvl) java.util.Arrays.fill(r, 0);
         ownWeapon[Catalog.UTILITY][Catalog.W_NITRO] = true;          // nitro vem de série
         lo.chassis = Catalog.STARTER_CARS[0]; ownChassis[lo.chassis] = true;
-        lo.weapon[0] = Catalog.W_VULCAN; lo.weapon[1] = -1; lo.weapon[2] = -1; lo.weapon[3] = Catalog.W_NITRO;
-        ownWeapon[0][0] = true;
+        lo.weapon[0] = Catalog.W_M60; lo.weapon[1] = -1; lo.weapon[2] = -1; lo.weapon[3] = Catalog.W_NITRO;
+        ownWeapon[0][Catalog.W_M60] = true;
     }
 
     /** Escolha inicial: um carro e uma arma, grátis. */
@@ -76,10 +76,10 @@ final class Save {
 
     int weaponCount() { int n = 0; for (int i = 0; i < 3; i++) if (lo.weapon[i] >= 0) n++; return n; }
 
-    void load() {
+    void load() { String s = sp.getString("save", null); if (s != null) parse(s); }
+
+    private void parse(String s) {
         try {
-            String s = sp.getString("save", null);
-            if (s == null) return;
             JSONObject o = new JSONObject(s);
             cash = o.optInt("cash", cash); planet = o.optInt("planet"); div = o.optInt("div"); race = o.optInt("race");
             points = o.optInt("points"); maxPlanet = o.optInt("maxPlanet"); name = o.optString("name", name);
@@ -106,7 +106,35 @@ final class Save {
         } catch (Exception ignored) {}
     }
 
+    // ---- perfil temporário do modo orçamento (multiplayer): nada disso toca no progresso salvo
+    boolean sandbox; private String backup;
+
+    /** Entra (ou reinicia) o perfil de orçamento: dinheiro = budget, tudo liberado, só o carro básico e a M60 de graça. */
+    void enterBudget(int budget) {
+        if (!sandbox) { backup = json(); sandbox = true; }
+        resetProgress();
+        java.util.Arrays.fill(ownChassis, false);
+        for (boolean[] r : ownWeapon) java.util.Arrays.fill(r, false);
+        ownChassis[0] = true; lo.chassis = 0;
+        ownWeapon[Catalog.PRIMARY][Catalog.W_M60] = true; ownWeapon[Catalog.UTILITY][Catalog.W_NITRO] = true;
+        lo.weapon[0] = Catalog.W_M60; lo.weapon[1] = lo.weapon[2] = -1; lo.weapon[3] = Catalog.W_NITRO;
+        cash = budget; maxPlanet = 5; started = true;
+        sync();
+    }
+
+    void leaveBudget() {
+        if (!sandbox) return;
+        sandbox = false;
+        if (backup != null) { resetProgress(); parse(backup); backup = null; }
+        sync();
+    }
+
     void save() {
+        if (sandbox) return;
+        try { sp.edit().putString("save", json()).apply(); } catch (Exception ignored) {}
+    }
+
+    private String json() {
         try {
             sync();
             JSONObject o = new JSONObject();
@@ -123,8 +151,8 @@ final class Save {
             JSONArray p = new JSONArray(); for (int x : lo.part) p.put(x); l.put("p", p);
             JSONArray w = new JSONArray(); for (int x : lo.weapon) w.put(x); l.put("w", w);
             o.put("lo", l);
-            sp.edit().putString("save", o.toString()).apply();
-        } catch (Exception ignored) {}
+            return o.toString();
+        } catch (Exception e) { return "{}"; }
     }
 
     static int prize(int place, int planet) { return Math.round(Catalog.PRIZE[Math.max(0, Math.min(3, place - 1))] * Catalog.PLANETS[planet].prize); }

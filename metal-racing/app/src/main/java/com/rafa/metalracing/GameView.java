@@ -162,7 +162,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             case LOBBY: if (lobbyMode == 0) { go(St.MENU); } else { closeNet(); lobbyMode = 0; } return true;
             case PICK_CAR: go(pickMode == 0 ? St.MENU : St.WORKSHOP); return true;
             case PICK_WEAPON: if (pickMode == 0) go(St.PICK_CAR); else go(St.WORKSHOP); return true;
-            case WORKSHOP: go(preRace ? St.CAMPAIGN : St.MENU); return true;
+            case WORKSHOP: if (save.sandbox) { save.sync(); if (net != null) net.setLoadout(save.lo.copy()); go(St.LOBBY); } else go(preRace ? St.CAMPAIGN : St.MENU); return true;
             default: go(st == St.PODIUM && mode == 0 ? St.CAMPAIGN : St.MENU); return true;
         }
     }
@@ -177,7 +177,9 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
 
     void toast(String t) { toast = t; toastT = 2.5f; }
 
-    void closeNet() { if (net != null) { net.close(); net = null; } }
+    void closeNet() { if (net != null) { net.close(); net = null; } leaveBudget(); }
+    int budgetApplied;
+    void leaveBudget() { if (save.sandbox) save.leaveBudget(); budgetApplied = 0; }
 
     // ================================================================ laço
     static final float FRAME = 1f / 60f;      // passo fixo da física (a física não muda com a taxa de quadros)
@@ -261,7 +263,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         for (int i = msgs.size() - 1; i >= 0; i--) { Object[] m = msgs.get(i); m[2] = (Float) m[2] - dt; if ((Float) m[2] <= 0f) msgs.remove(i); }
         turn += dt * 0.8f;
         if (net != null) net.update(dt);
-        if (st == St.LOBBY && net != null) lobbyUpdate();
+        if ((st == St.LOBBY || (st == St.WORKSHOP && save.sandbox) || (st == St.PICK_CAR && save.sandbox) || (st == St.PICK_WEAPON && save.sandbox)) && net != null) lobbyUpdate();
         if (st != St.RACE || race == null) return;
         if (paused) { java.util.Arrays.fill(ctl, false); joyOn = false; }
         if (paused && mode != 2) return;
@@ -387,7 +389,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         }
         endWait = 0;
         gainPts = 0; gainCash = 0; gainPrize = 0; podiumMsg = "";
-        if (mode != 1) {
+        if (mode != 1 && !save.sandbox) {
             gainPrize = Save.prize(place, race.planet);
             gainCash = gainPrize + cash;
             save.cash += gainCash;
@@ -412,7 +414,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     }
     float endWait;
     void closeNetLater() {
-        final NetSession n = net; net = null;
+        final NetSession n = net; net = null; leaveBudget();
         if (n != null) new Thread(() -> { try { for (int i = 0; i < 40; i++) { n.update(0.05f); Thread.sleep(50); } } catch (Exception ignored) {} n.close(); }).start();
     }
 
@@ -680,7 +682,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
 
     static int shadeI(int c, float f) { int r = Math.min(255, (int) (((c >> 16) & 255) * f)), g = Math.min(255, (int) (((c >> 8) & 255) * f)), b = Math.min(255, (int) ((c & 255) * f)); return 0xFF000000 | r << 16 | g << 8 | b; }
 
-    String money(int v) { return String.format(Locale.US, "$%,d", v); }
+    String money(int v) { return String.format(new Locale("pt", "BR"), "R$ %,d", v); }
 
     // ---------------------------------------------------------------- MENU
     void drawMenu(Canvas c) {
@@ -926,7 +928,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         else text(c, "Dano: — (efeito especial)", 0, y, 13, 0xFFFFCC80, Paint.Align.LEFT);
         y += 17 * dp;
         text(c, String.format(Locale.US, "Recarga: %.2f s", wd.cooldown * Catalog.wCdMul(lvl)), 0, y, 13, 0xFFB3E5FC, Paint.Align.LEFT); y += 17 * dp;
-        text(c, cat == 3 ? "Carga: " + (wd.ammo + Catalog.wAmmoBonus(cat, lvl)) + " por corrida" : "Munição: " + (wd.ammo + Catalog.wAmmoBonus(cat, lvl)) + " por volta", 0, y, 13, 0xFFC5E1A5, Paint.Align.LEFT); y += 17 * dp;
+        text(c, cat == 3 ? "Carga: " + (wd.ammo + Catalog.wAmmoBonus(cat, wi, lvl)) + " por corrida" : "Munição: " + (wd.ammo + Catalog.wAmmoBonus(cat, wi, lvl)) + " por volta", 0, y, 13, 0xFFC5E1A5, Paint.Align.LEFT); y += 17 * dp;
         if (!starter) text(c, "Nível " + (lvl + 1) + "/" + (Catalog.WEAPON_MAX_LVL + 1) + " — melhore na oficina", 0, y, 12, 0xFFB0BEC5, Paint.Align.LEFT);
         c.restore(); probeXform(1f, 0, 0);
         float by = H - bh, bw = Math.min(260 * dp, pw * 0.64f), bx = px + pw - bw;
@@ -957,7 +959,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     void drawWorkshop(Canvas c) {
         save.sync();
         float lw = Math.max(210 * dp, W * 0.34f);
-        text(c, "OFICINA", 4 * dp, 30 * dp, 24, 0xFFFFFFFF, Paint.Align.LEFT);
+        text(c, save.sandbox ? "ORÇAM." : "OFICINA", 4 * dp, 30 * dp, save.sandbox ? 18 : 24, 0xFFFFFFFF, Paint.Align.LEFT);
         text(c, money(save.cash), lw - 6 * dp, 30 * dp, 19, 0xFF69F0AE, Paint.Align.RIGHT);
         if (preRace) textFit(c, "Próxima: " + Catalog.PLANETS[save.planet].name + " — corrida " + (save.race + 1) + "/" + Catalog.racesIn(save.div), 4 * dp, 48 * dp, 12, 0xFFFFD54F, Paint.Align.LEFT, lw - 8 * dp);
         Catalog.Chassis ch = save.lo.ch();
@@ -970,7 +972,9 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         textFit(c, ch.name + " (" + ch.kind + ")", lw * 0.5f, nameY, 15, 0xFFFFFFFF, Paint.Align.CENTER, lw - 8 * dp);
         if (radar) drawRadar(c, lw * 0.5f, top + room * 0.76f, Math.min(lw * 0.22f, room * 0.15f));
         if (button(c, "TROCAR / COMPRAR CARRO", bx, yA, bw, bh1, 0xFF6A1B9A)) { pickMode = 1; pickIdx = indexOf(Catalog.ORDER, save.lo.chassis); go(St.PICK_CAR); }
-        if (preRace) {
+        if (save.sandbox) {
+            if (button(c, "PRONTO — VOLTAR À SALA", bx, yB, bw, bh2, 0xFF2E7D32)) { save.sync(); if (net != null) net.setLoadout(save.lo.copy()); go(St.LOBBY); }
+        } else if (preRace) {
             float vw = bw * 0.38f;
             if (button(c, "VOLTAR", bx, yB, vw, bh2, 0xFF455A64)) { save.save(); go(St.CAMPAIGN); }
             if (button(c, "LARGAR! ▶", bx + vw + 6 * dp, yB, bw - vw - 6 * dp, bh2, 0xFFD84315)) { save.save(); startRace(0); }
@@ -1054,7 +1058,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         float bw = ROW_BTN_W * dp, bh = ROW_BTN_H * dp, bx = x + w - bw - 8 * dp, tw = bx - (x + 12 * dp) - 8 * dp;
         if (wi < 0) {
             textFit(c, Catalog.WEAPON_CAT[cat] + ": vazio", x + 12 * dp, y + 26 * dp, 15, 0xFF9E9E9E, Paint.Align.LEFT, tw);
-            para(c, cat == 0 ? "Canhão no capô: Vulcan, Plasma ou Railgun" : cat == 1 ? "No teto: mísseis, morteiro ou EMP" : cat == 2 ? "No engate: minas, óleo, napalm ou flak" : "Nitro ou propulsores de salto", x + 12 * dp, y + 46 * dp, tw, 11.5f, 0xFFB0BEC5, 2);
+            para(c, cat == 0 ? "Metralhadora no capô: M60 ou Vulcan .50 BMG (simples ou dupla)" : cat == 1 ? "No teto: mísseis, morteiro ou EMP" : cat == 2 ? "No engate: minas, óleo, napalm ou flak" : "Nitro ou propulsores de salto", x + 12 * dp, y + 46 * dp, tw, 11.5f, 0xFFB0BEC5, 2);
             if (buttonAt(c, "+ ACRESCENTAR", bx, y + (h - bh) / 2, bw, bh, 0xFFEF6C00)) { pickMode = 1; wpSlot = cat; pickIdx = 0; go(St.PICK_WEAPON); }
             return;
         }
@@ -1065,10 +1069,10 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         boolean max = lvl >= Catalog.WEAPON_MAX_LVL;
         String eff;
         if (cat == Catalog.UTILITY || wd.dmg <= 0) {
-            eff = "Nível " + (lvl + 1) + ": recarga -" + Math.round((1 - Catalog.wCdMul(lvl)) * 100) + "%" + (Catalog.wAmmoBonus(cat, lvl) > 0 ? ", +" + Catalog.wAmmoBonus(cat, lvl) + (cat == Catalog.UTILITY ? " carga" : " munição") : "");
-            if (lvl < Catalog.WEAPON_MAX_LVL) eff += "  →  próximo: recarga -" + Math.round((1 - Catalog.wCdMul(lvl + 1)) * 100) + "%" + (Catalog.wAmmoBonus(cat, lvl + 1) > Catalog.wAmmoBonus(cat, lvl) ? ", +" + (Catalog.wAmmoBonus(cat, lvl + 1) - Catalog.wAmmoBonus(cat, lvl)) + (cat == Catalog.UTILITY ? " carga" : " munição") : "");
+            eff = "Nível " + (lvl + 1) + ": recarga -" + Math.round((1 - Catalog.wCdMul(lvl)) * 100) + "%" + (Catalog.wAmmoBonus(cat, wi, lvl) > 0 ? ", +" + Catalog.wAmmoBonus(cat, wi, lvl) + (cat == Catalog.UTILITY ? " carga" : " munição") : "");
+            if (lvl < Catalog.WEAPON_MAX_LVL) eff += "  →  próximo: recarga -" + Math.round((1 - Catalog.wCdMul(lvl + 1)) * 100) + "%" + (Catalog.wAmmoBonus(cat, wi, lvl + 1) > Catalog.wAmmoBonus(cat, wi, lvl) ? ", +" + (Catalog.wAmmoBonus(cat, wi, lvl + 1) - Catalog.wAmmoBonus(cat, wi, lvl)) + (cat == Catalog.UTILITY ? " carga" : " munição") : "");
         } else eff = "Nível " + (lvl + 1) + ": dano +" + Math.round((Catalog.wDmgMul(lvl) - 1) * 100) + "%, recarga -" + Math.round((1 - Catalog.wCdMul(lvl)) * 100) + "%"
-                + (Catalog.wAmmoBonus(cat, lvl) > 0 ? ", +" + Catalog.wAmmoBonus(cat, lvl) + " munição" : "");
+                + (Catalog.wAmmoBonus(cat, wi, lvl) > 0 ? ", +" + Catalog.wAmmoBonus(cat, wi, lvl) + " munição" : "");
         if (!max && cat != Catalog.UTILITY && wd.dmg > 0) eff += "  →  próximo: dano +" + Math.round((Catalog.wDmgMul(lvl + 1) - 1) * 100) + "%";
         para(c, eff, x + 12 * dp, y + 52 * dp, tw, 11, 0xFFB0BEC5, 2);
         float by1 = y + 8 * dp, by2 = y + h - 8 * dp - bh;       // dois botões empilhados à direita
@@ -1170,7 +1174,12 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     void lobbyUpdate() {
         if (net == null) return;
         if (!net.host && net.startReady && race == null) { Race r = net.buildRace(true); startNetRace(r); }
-        if (net.closed && st == St.LOBBY) { toast(net.status); closeNet(); lobbyMode = 0; }
+        if (net.closed) { toast(net.status); closeNet(); lobbyMode = 0; if (st != St.LOBBY) go(St.LOBBY); return; }
+        if (net != null && race == null && net.budget != budgetApplied && (net.host || net.connected)) {   // o orçamento da sala mudou: perfil temporário novo
+            budgetApplied = net.budget;
+            if (budgetApplied > 0) save.enterBudget(budgetApplied); else save.leaveBudget();
+            save.sync(); net.setLoadout(save.lo.copy());
+        }
     }
 
     static String randomCode() { String a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; Random r = new Random(); StringBuilder sb = new StringBuilder(); for (int i = 0; i < 5; i++) sb.append(a.charAt(r.nextInt(a.length()))); return sb.toString(); }
@@ -1226,14 +1235,33 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
                 } else text(c, "IA (robô)", x + 18 * dp, yy + 28 * dp, 15, 0xFF607D8B, Paint.Align.LEFT);
             }
             float bx = x + sw + 14 * dp, bw2 = W - bx - 4 * dp;
+            float sh = 24 * dp, sg = 4 * dp;
             if (host) {
-                textFit(c, "Planeta: " + Catalog.PLANETS[net.planet].name + " • " + Catalog.DIV_NAME[net.div], bx, 96 * dp, 13, 0xFFFFFFFF, Paint.Align.LEFT, bw2);
-                if (button(c, "INICIAR CORRIDA", bx, 108 * dp, bw2, 48 * dp, 0xFFD84315)) { Race r = net.hostStart(4); net.race = r; startNetRace(r); }
+                textFit(c, "Planeta: " + Catalog.PLANETS[net.planet].name + " • " + Catalog.DIV_NAME[net.div], bx, 90 * dp, 13, 0xFFFFFFFF, Paint.Align.LEFT, bw2);
+                if (button(c, "INICIAR CORRIDA", bx, 98 * dp, bw2, 36 * dp, 0xFFD84315)) { Race r = net.hostStart(4); net.race = r; startNetRace(r); }
+                textFit(c, net.budget > 0 ? "ORÇAMENTO: " + money(net.budget) : "ORÇAMENTO: livre (garagem de cada um)", bx, 148 * dp, 12, 0xFFFFD54F, Paint.Align.LEFT, bw2);
+                float hb = (bw2 - sg) / 2f, y1 = 152 * dp;
+                if (button(c, "Livre", bx, y1, hb, sh, net.budget == 0 ? 0xFF2E7D32 : 0xFF37474F)) net.setBudget(0);
+                if (button(c, "10 mil", bx + hb + sg, y1, hb, sh, net.budget == 10000 ? 0xFF2E7D32 : 0xFF37474F)) net.setBudget(10000);
+                y1 += sh + sg;
+                if (button(c, "50 mil", bx, y1, hb, sh, net.budget == 50000 ? 0xFF2E7D32 : 0xFF37474F)) net.setBudget(50000);
+                if (button(c, "100 mil", bx + hb + sg, y1, hb, sh, net.budget == 100000 ? 0xFF2E7D32 : 0xFF37474F)) net.setBudget(100000);
+                y1 += sh + sg;
+                float q = (bw2 - 3 * sg) / 4f;   // ajuste fino: de 1.000 em 1.000 (e de 10 mil em 10 mil)
+                int cur = net.budget > 0 ? net.budget : 20000;
+                if (button(c, "-10k", bx, y1, q, sh, 0xFF455A64)) net.setBudget(Math.max(1000, cur - 10000));
+                if (button(c, "-1k", bx + (q + sg), y1, q, sh, 0xFF455A64)) net.setBudget(Math.max(1000, cur - 1000));
+                if (button(c, "+1k", bx + (q + sg) * 2, y1, q, sh, 0xFF455A64)) net.setBudget(Math.min(500000, cur + 1000));
+                if (button(c, "+10k", bx + (q + sg) * 3, y1, q, sh, 0xFF455A64)) net.setBudget(Math.min(500000, cur + 10000));
+                y1 += sh + sg + 2 * dp;
+                if (net.budget > 0 && button(c, "MONTAR MEU CARRO", bx, y1, bw2, 26 * dp, 0xFF00796B)) { save.sync(); go(St.WORKSHOP); }
             } else {
-                if (button(c, net.ready[net.mySlot] ? "CANCELAR PRONTO" : "ESTOU PRONTO", bx, 108 * dp, bw2, 48 * dp, 0xFF2E7D32)) net.setReady(!net.ready[net.mySlot]);
-                textFit(c, "Aguardando o host iniciar…", bx, 176 * dp, 13, 0xFF90A4AE, Paint.Align.LEFT, bw2);
+                if (button(c, net.ready[net.mySlot] ? "CANCELAR PRONTO" : "ESTOU PRONTO", bx, 98 * dp, bw2, 40 * dp, 0xFF2E7D32)) net.setReady(!net.ready[net.mySlot]);
+                textFit(c, net.budget > 0 ? "ORÇAMENTO: " + money(net.budget) : "Sem orçamento: usa seu carro", bx, 156 * dp, 12, 0xFFFFD54F, Paint.Align.LEFT, bw2);
+                if (net.budget > 0 && button(c, "MONTAR MEU CARRO", bx, 164 * dp, bw2, 30 * dp, 0xFF00796B)) { save.sync(); go(St.WORKSHOP); }
+                textFit(c, "Aguardando o host iniciar…", bx, 208 * dp, 13, 0xFF90A4AE, Paint.Align.LEFT, bw2);
             }
-            if (button(c, "SAIR DA SALA", bx, H - 42 * dp, bw2, 42 * dp, 0xFF455A64)) { closeNet(); lobbyMode = 0; }
+            if (button(c, "SAIR DA SALA", bx, H - 34 * dp, bw2, 34 * dp, 0xFF455A64)) { closeNet(); lobbyMode = 0; }
         }
     }
 

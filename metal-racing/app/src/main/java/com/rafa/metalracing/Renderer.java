@@ -501,6 +501,8 @@ final class Renderer {
             if (cx < -26 * S || cx > W + 26 * S || cy < -26 * S || cy > H + 26 * S) continue;
             float ang = (float) Math.atan2(q.vy, q.vx);
             switch (q.type) {
+                case Race.P_BULLET50: p.setColor(0xFFFFB74D); p.setStrokeWidth(0.55f * S); p.setStyle(Paint.Style.STROKE);
+                    cv.drawLine(cx, cy, sx(q.x - (float) Math.cos(ang) * 4.2f, q.y - (float) Math.sin(ang) * 4.2f), sy(q.x - (float) Math.cos(ang) * 4.2f, q.y - (float) Math.sin(ang) * 4.2f, q.z), p); break;
                 case Race.P_BULLET: p.setColor(0xFFFFF176); p.setStrokeWidth(0.35f * S); p.setStyle(Paint.Style.STROKE);
                     cv.drawLine(cx, cy, sx(q.x - (float) Math.cos(ang) * 3f, q.y - (float) Math.sin(ang) * 3f), sy(q.x - (float) Math.cos(ang) * 3f, q.y - (float) Math.sin(ang) * 3f, q.z), p); break;
                 case Race.P_PLASMA: p.setStyle(Paint.Style.FILL); p.setColor(0x6600E5FF); cv.drawCircle(cx, cy, 1.1f * S, p); p.setColor(0xFFB2EBF2); cv.drawCircle(cx, cy, 0.5f * S, p); break;

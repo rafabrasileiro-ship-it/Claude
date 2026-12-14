@@ -95,7 +95,7 @@ final class Car {
     /** Munição concedida a cada volta (inclusive a primeira). */
     int lapAmmo(int slot) {
         int w = lo.weapon[slot];
-        return w < 0 ? 0 : Catalog.WEAPONS[slot][w].ammo + Catalog.wAmmoBonus(slot, lo.wlvl[slot]);
+        return w < 0 ? 0 : Catalog.ammoFor(slot, w, lo.wlvl[slot]);
     }
 
     void refill(Catalog.Planet pl) {
