@@ -23,6 +23,7 @@ final class MusicPlayer {
     private final Random rnd = new Random();
     private final int[][] order = new int[2][];
     private final int[] pos = new int[2];
+    private final boolean[] played = new boolean[2];
     private MediaPlayer mp;
     private int list = -1, cur = -1;
     private float vol = 0.5f;
@@ -45,7 +46,8 @@ final class MusicPlayer {
     synchronized void setList(int l) {
         if (l == list && mp != null) return;
         list = l;
-        startCurrent();
+        if (played[l]) advance();   // voltou a esta lista: sorteia a próxima faixa (não recomeça a que tocou por último)
+        else { played[l] = true; startCurrent(); }
     }
 
     synchronized void next() { if (list >= 0) advance(); }
