@@ -212,6 +212,11 @@ final class Race {
         if (!c.alive) return;
         c.alive = false; c.hp = 0; c.respawnT = 2.5f; c.deaths++;
         c.vx = c.vy = 0;
+        if (c.fell) {   // caiu para fora do circuito: renasce no centro da pista, no ponto (da pista) onde explodiu
+            Track.Proj tp = new Track.Proj();
+            track.project(c.x, c.y, c.idx, tp);
+            c.fallOut = Math.abs(tp.d) > track.halfW; c.fallIdx = tp.idx;
+        }
         boom(c.x, c.y, 11f);
         Car k = (c.lastHitBy >= 0 && time - c.lastHitT < 6f) ? byId(c.lastHitBy) : null;
         if (c.fell) {
@@ -229,6 +234,11 @@ final class Race {
     void respawn(Car c) {
         if (track.globe) { c.globeReset(); c.hp = c.maxHp; c.alive = true; c.invuln = 2.2f; c.fell = false; c.heat = 0; c.overheated = false; c.globeCrash = false; c.update(0f, track, pl, false); return; }
         int i = c.fell ? track.wrap(c.lastSafe - 12) : c.lastSafe;
+        if (c.fell && c.fallOut) {   // queda para fora da pista: centro da pista no ponto onde explodiu (se esse ponto não for vão/rampa/looping, senão o último trecho seguro)
+            int fi = track.wrap(c.fallIdx), zz = track.zoneAt(fi);
+            i = (zz == Track.GAP || zz == Track.RAMP || track.inLoopZone(fi)) ? c.lastSafe : fi;
+        }
+        c.fallOut = false; c.overWall = false;
         c.inLoop = false; c.onScrew = false; c.loopFail = false; c.loopCrash = false;
         track.project(track.px[i], track.py[i], i, c.pr);
         c.place(track.px[i], track.py[i], track.headingAt(i));

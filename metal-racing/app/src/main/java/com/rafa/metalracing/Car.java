@@ -30,6 +30,8 @@ final class Car {
     final int[] ammo = new int[4];
     float climb; boolean grounded = true;
     boolean fell;
+    boolean overWall;      // passou por cima da mureta (saltando) e está fora dos limites do circuito: não há chão, só queda
+    boolean fallOut; int fallIdx;   // a queda foi para fora da pista; índice da pista onde o carro explodiu
     boolean remote;
     float aiStuck, aiThink;
     float selfDmg; // dano próprio acumulado (cliente → host)
@@ -119,7 +121,7 @@ final class Car {
     }
 
     void place(float px, float py, float heading) {
-        x = px; y = py; z = 0; vz = 0; yaw = heading; vx = vy = 0; pyaw = Float.NaN; steer = 0; climb = 0; grounded = true; fell = false;
+        x = px; y = py; z = 0; vz = 0; yaw = heading; vx = vy = 0; pyaw = Float.NaN; steer = 0; climb = 0; grounded = true; fell = false; overWall = false; fallOut = false;
         slickT = empT = nitroT = boostT = spinT = burnT = 0;
         pitch = ppitch = ipitch = 0f; inLoop = loopFail = onScrew = false;
     }
@@ -147,7 +149,7 @@ final class Car {
         tr.project(x, y, idx, pr);
         idx = pr.idx;
         int zone = tr.zoneAt(idx);
-        float gz = tr.groundZ(pr);
+        float gz = overWall && !grounded ? -100f : tr.groundZ(pr);   // fora dos limites (por cima da mureta) não existe chão
         surface = zone;
         if (z <= gz + 0.05f) {
             if (!grounded) land(gz);
@@ -275,13 +277,18 @@ final class Car {
             else { z = ngz; climb = dt > 0 ? (ngz - prevZ) / dt : 0f; if (climb < 0) climb = 0; }
         }
         if (grounded && z > -0.5f) climbDecay(dt);
-        if (z < -7f && alive) { fell = true; hp = 0; }
+        if (alive && (z < -7f || (overWall && z < -1.2f))) { fell = true; hp = 0; }
 
         // paredes
         tr.project(x, y, idx, pr);
         idx = pr.idx;
         float lim = tr.halfW - 1.3f;
-        boolean wallsHere = !tr.open[tr.wrap(idx)] && z > -1f && !loopFail;
+        // saltando bem acima da mureta (rampa) o carro passa por cima dela; se cruzar a borda, cai para fora do circuito
+        boolean high = !grounded && !loopFail && !inLoop && z > tr.wallTop(idx) + 0.25f;
+        if (grounded) overWall = false;
+        else if (high && Math.abs(pr.d) > tr.halfW + 0.2f) overWall = true;
+        else if (overWall && Math.abs(pr.d) <= tr.halfW) overWall = false;   // voltou para cima da pista
+        boolean wallsHere = !tr.open[tr.wrap(idx)] && z > -1f && !loopFail && !high && !overWall;
         if (wallsHere && Math.abs(pr.d) > lim) {
             float sgn = pr.d > 0 ? 1f : -1f;
             float onx = tr.nx[idx] * sgn, ony = tr.ny[idx] * sgn;

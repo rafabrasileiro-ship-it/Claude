@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v38
+**Queda para fora do circuito**: saltando de uma rampa (bem acima da mureta) o carro passa por cima dela; se cruzar a borda, não há chão fora da pista: ele cai, explode e reaparece no centro da pista, no ponto (da pista) onde explodiu. Vale para todos os carros (jogador, bots e rede) e também para as seções abertas. Quedas em vãos de salto continuam voltando ao último trecho seguro. Os saltos retos normais não mudam.
+
 ### v37
 **Esteira simétrica (Avalanche)**: as esteiras do half-track agora ficam inteiramente fora da carroceria, como os pneus, então os dois lados têm a mesma largura em qualquer ângulo. Folha de referência do Avalanche atualizada.
 

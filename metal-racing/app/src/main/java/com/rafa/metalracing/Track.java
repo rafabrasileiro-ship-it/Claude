@@ -665,6 +665,9 @@ final class Track {
     }
 
     int zoneAt(int idx) { return zone[wrap(idx)]; }
+    static final float WALL_H = 1.3f;
+    /** Altura do topo da mureta no índice i (acompanha a rampa/morro). */
+    float wallTop(int idx) { int i = wrap(idx); return (zone[i] == RAMP || zone[i] == HILL ? rampZ[i] : 0f) + WALL_H; }
 
     /** Altura do chão (≈ -100 = vazio). */
     float groundZ(Proj p) {
