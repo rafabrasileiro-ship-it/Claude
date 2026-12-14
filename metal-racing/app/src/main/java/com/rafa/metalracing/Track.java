@@ -233,14 +233,14 @@ final class Track {
     }
 
     /** Pista de dois níveis (kind 3): raio das curvas, comprimento das retas e desnível (≈ 10 alturas de carro). */
-    static final float TL_R = 44f, TL_L = 560f, TL_H = 16f, TL_START = 200f;
+    static final float TL_R = 44f, TL_L = 560f, TL_H = 40f, TL_LOOPS = 1f, TL_START = 200f;
 
     /**
      * Reta superior (nível 0) → curva em espiral para a esquerda de 270° + 90° para a direita, descendo TL_H → reta inferior, exatamente
      * embaixo da superior → curva simétrica (270° à direita + 90° à esquerda) que sobe de volta. Devolve {x[], y[], nível[]} a cada SPACING m.
      */
     private static float[][] twoLevel() {
-        final float R = TL_R, L = TL_L, PI = (float) Math.PI, a1 = 1.5f * PI * R, a2 = 0.5f * PI * R;
+        final float R = TL_R, L = TL_L, PI = (float) Math.PI, a1 = (1.5f + 2f * TL_LOOPS) * PI * R, a2 = 0.5f * PI * R;
         final float[] len = {L, a1, a2, L, a1, a2}, turn = {0, 1, -1, 0, -1, 1};
         final float total = 2f * L + 2f * (a1 + a2), dd = a1 + a2 / 3f;   // a descida termina 30° dentro do 2º arco, antes de a fita passar sob a reta de cima
         final float[] sx = new float[6], sy = new float[6], sh = new float[6], s0 = new float[6];
@@ -264,7 +264,7 @@ final class Track {
             o[0][i] = px0; o[1][i] = py0; o[2][i] = lv;
             // nas duas espirais a fita dá uma volta completa em torno do eixo (de ponta-cabeça no meio da curva)
             float u3 = s >= s0[1] && s < s0[3] ? (s - s0[1]) / (a1 + a2) : s >= s0[4] ? (s - s0[4]) / (a1 + a2) : -1f;
-            o[3][i] = u3 < 0f ? 0f : 2f * PI * sm(u3);
+            o[3][i] = 0f;   // fita sem giro: a espiral é uma rampa helicoidal (voltas completas descendo/subindo)
         }
         return o;
     }
