@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v33
+**Pneus rentes à carroceria**: a face externa dos pneus agora fica rente ao flanco do carro (antes passava para fora, principalmente nos buggies), então a forma do conjunto carroceria + pneus se mantém em qualquer rotação.
+
 ### v32
 **Relay com porta**: o campo "Servidor relay" aceita `endereco:porta` (ex.: `meuservidor.com:5000` ou o endereço de um túnel como playit.gg). Sem porta, usa a 47779. Para mudar a porta no servidor: `node relay.js 5000`. O link de convite também leva a porta.
 

@@ -563,7 +563,9 @@ final class CarArt {
 
     private void wheels(float side, boolean near) {
         float wr = sp.wheelR, ww = sp.wheelW, gz = base - sp.ride;
-        float oy = side * (W / 2f - ww / 2f + 0.04f), face = side * (W / 2f + 0.045f);
+        // pneus rentes à carroceria: a face externa fica a ~0,1 do flanco da carroceria (não "salta" para fora em nenhum ângulo)
+        float outer = Math.min(W / 2f + 0.045f, bw / 2f + 0.10f);
+        float oy = side * (outer - ww / 2f), face = side * (outer + 0.005f);
         if (sp.tracks) {
             float xa = sp.trackA * L, xb = sp.trackB * L, mid = (xa + xb) / 2f, tl = xb - xa;
             float toy = side * (W / 2f - 0.34f);
