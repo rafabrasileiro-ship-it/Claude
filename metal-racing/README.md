@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v36
+**Mísseis Hellfire**: no teto, seis mísseis finos (corpo verde-oliva, ogiva escura, aletas e faixa de identificação) em vez dos blocos vermelhos; em voo, o míssil agora é fino, com aletas e chama de escape. **Referências 3D**: pasta `referencias-3d/` com uma folha por carro (8 ângulos isométricos + topo, frente, traseira, esquerda, direita e fundo), sem armas montadas.
+
 ### v35
 **Pneus redondos e sem troca brusca**: os pneus deixaram de ser caixas e viraram cilindros (16 faces, banda de rodagem sombreada e aro). Ficam inteiramente fora da carroceria, sem trecho embutido, então a espessura é igual nos dois lados em qualquer ângulo e não há mais inversão ao girar. Vale para todos os carros com rodas, inclusive durante looping e parafuso. O carro fica um pouco mais largo ao redor dos pneus (só o desenho, a colisão não mudou).
 

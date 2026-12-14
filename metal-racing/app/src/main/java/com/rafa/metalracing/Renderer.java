@@ -508,9 +508,24 @@ final class Renderer {
                 case Race.P_PLASMA: p.setStyle(Paint.Style.FILL); p.setColor(0x6600E5FF); cv.drawCircle(cx, cy, 1.1f * S, p); p.setColor(0xFFB2EBF2); cv.drawCircle(cx, cy, 0.5f * S, p); break;
                 case Race.P_RAIL: p.setColor(0xFFE1F5FE); p.setStrokeWidth(0.5f * S); p.setStyle(Paint.Style.STROKE);
                     cv.drawLine(cx, cy, sx(q.x - (float) Math.cos(ang) * 22f, q.y - (float) Math.sin(ang) * 22f), sy(q.x - (float) Math.cos(ang) * 22f, q.y - (float) Math.sin(ang) * 22f, q.z), p); break;
-                case Race.P_MISSILE: p.setStyle(Paint.Style.FILL); p.setColor(0xFFFF9800); cv.drawCircle(sx(q.x - (float) Math.cos(ang) * 1.5f, q.y - (float) Math.sin(ang) * 1.5f), sy(q.x, q.y, q.z), 0.8f * S, p);
-                    p.setColor(0xFFECEFF1); cv.drawCircle(cx, cy, 0.7f * S, p);
-                    if (emit && rnd.nextInt(2) == 0) spark(q.x, q.y, q.z, 0xFFFFAB40, 0, 0, 0.35f, 0.7f); break;
+                case Race.P_MISSILE: {   // Hellfire: corpo fino com ogiva escura, aletas e chama de escape
+                    float ux = (float) Math.cos(ang), uy = (float) Math.sin(ang), px2 = -uy, py2 = ux;
+                    float mtx = q.x - ux * 1.7f, mty = q.y - uy * 1.7f, hx = q.x + ux * 0.3f, hy = q.y + uy * 0.3f;
+                    float flame = 1.2f + 0.6f * rnd.nextFloat();
+                    p.setStyle(Paint.Style.STROKE); p.setStrokeCap(Paint.Cap.ROUND);
+                    p.setStrokeWidth(0.5f * S); p.setColor(0xCCFF9800);
+                    cv.drawLine(sx(mtx, mty), sy(mtx, mty, q.z), sx(mtx - ux * flame, mty - uy * flame), sy(mtx - ux * flame, mty - uy * flame, q.z), p);
+                    p.setStrokeWidth(0.22f * S); p.setColor(0xFFFFF59D);
+                    cv.drawLine(sx(mtx, mty), sy(mtx, mty, q.z), sx(mtx - ux * flame * 0.6f, mty - uy * flame * 0.6f), sy(mtx - ux * flame * 0.6f, mty - uy * flame * 0.6f, q.z), p);
+                    p.setStrokeWidth(0.3f * S); p.setColor(0xFF6B7A4A);                                  // corpo
+                    cv.drawLine(sx(mtx, mty), sy(mtx, mty, q.z), sx(hx - ux * 0.4f, hy - uy * 0.4f), sy(hx - ux * 0.4f, hy - uy * 0.4f, q.z), p);
+                    p.setColor(0xFF263238); p.setStrokeWidth(0.26f * S);                                 // ogiva
+                    cv.drawLine(sx(hx - ux * 0.4f, hy - uy * 0.4f), sy(hx - ux * 0.4f, hy - uy * 0.4f, q.z), sx(hx, hy), sy(hx, hy, q.z), p);
+                    p.setColor(0xFF90A4AE); p.setStrokeWidth(0.12f * S);                                 // aletas
+                    cv.drawLine(sx(mtx + px2 * 0.4f, mty + py2 * 0.4f), sy(mtx + px2 * 0.4f, mty + py2 * 0.4f, q.z), sx(mtx - px2 * 0.4f, mty - py2 * 0.4f), sy(mtx - px2 * 0.4f, mty - py2 * 0.4f, q.z), p);
+                    cv.drawLine(sx(mtx + ux * 0.3f, mty + uy * 0.3f), sy(mtx + ux * 0.3f, mty + uy * 0.3f, q.z + 0.4f), sx(mtx + ux * 0.3f, mty + uy * 0.3f), sy(mtx + ux * 0.3f, mty + uy * 0.3f, q.z - 0.4f), p);
+                    p.setStrokeCap(Paint.Cap.BUTT);
+                    if (emit && rnd.nextInt(2) == 0) spark(mtx, mty, q.z, 0xFFFFAB40, 0, 0, 0.35f, 0.7f); break; }
                 case Race.P_MORTAR: p.setStyle(Paint.Style.FILL); p.setColor(0x55000000); cv.drawCircle(cx, sy(q.x, q.y, 0), 0.8f * S, p); p.setColor(0xFF8D6E63); cv.drawCircle(cx, cy, 0.8f * S, p); break;
                 default: break;
             }

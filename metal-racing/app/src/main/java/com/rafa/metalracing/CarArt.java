@@ -718,12 +718,16 @@ final class CarArt {
         }
     }
 
+    /** Mísseis Hellfire: seis mísseis finos (2 fileiras x 3) apontando para a frente, com ogiva escura, corpo verde-oliva e quatro aletas pequenas. */
     private void warheads(float front, float pz) {
         for (int row = 1; row >= 0; row--)
             for (int col = -1; col <= 1; col++) {
-                float oy = col * 0.34f, zz = pz + 0.08f + row * 0.25f;
-                box(zz, front + 0.06f, oy, 0.16f, 0.22f, 0.18f, 0xFFD32F2F);
-                box(zz + 0.04f, front + 0.16f, oy, 0.06f, 0.12f, 0.1f, 0xFFECEFF1);
+                float oy = col * 0.34f, zz = pz + 0.1f + row * 0.25f, x0 = front - 0.55f;
+                box(zz, x0 + 0.3f, oy, 0.9f, 0.1f, 0.1f, 0xFF6B7A4A);               // corpo fino
+                box(zz + 0.01f, x0 + 0.82f, oy, 0.2f, 0.08f, 0.08f, 0xFF263238);    // buscador/ogiva
+                box(zz + 0.045f, x0 - 0.02f, oy, 0.14f, 0.22f, 0.02f, 0xFF455A64);   // aletas traseiras (horizontais)
+                box(zz - 0.045f, x0 - 0.02f, oy, 0.14f, 0.02f, 0.2f, 0xFF455A64);    // aletas traseiras (verticais)
+                box(zz + 0.03f, x0 + 0.42f, oy, 0.06f, 0.02f, 0.14f, 0xFF90A4AE);    // faixa de identificação
             }
     }
 
