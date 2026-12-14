@@ -37,6 +37,7 @@ final class Car {
     float px, py, pz, pyaw = Float.NaN; // pose no início do último passo de física
     float ix, iy, iz, iyaw, ipitch;     // pose desenhada neste quadro
     float pitch, ppitch;                // inclinação no looping (0 = rodas no chão, π = de cabeça para baixo)
+    boolean onScrew; float screwX;      // onScrew: o "looping" em curso é o parafuso (screwX = avanço em metros)
     boolean inLoop, loopFail, loopDone, loopCrash; float loopTh, loopV, loopLat;   // loopLat: posição lateral do carro na fita (igual à da entrada)
 
     /** Guarda a pose antes de um passo de física. */
@@ -120,7 +121,7 @@ final class Car {
     void place(float px, float py, float heading) {
         x = px; y = py; z = 0; vz = 0; yaw = heading; vx = vy = 0; pyaw = Float.NaN; steer = 0; climb = 0; grounded = true; fell = false;
         slickT = empT = nitroT = boostT = spinT = burnT = 0;
-        pitch = ppitch = ipitch = 0f; inLoop = loopFail = false;
+        pitch = ppitch = ipitch = 0f; inLoop = loopFail = onScrew = false;
     }
 
     private void tickTimers(float dt) {
@@ -142,7 +143,7 @@ final class Car {
         final boolean hover = ch.hover;
         float g = 26f * pl.gravity;
         if (tr.globe) { stepGlobe(dt, tr, g, canDrive); return; }
-        if (inLoop) { tickTimers(dt); stepLoop(dt, tr, g); return; }   // na fita o carro só segue a trajetória
+        if (inLoop) { tickTimers(dt); if (onScrew) stepScrew(dt, tr, g); else stepLoop(dt, tr, g); return; }   // na fita o carro só segue a trajetória
         tr.project(x, y, idx, pr);
         idx = pr.idx;
         int zone = tr.zoneAt(idx);
@@ -250,6 +251,11 @@ final class Car {
         // looping: qualquer carro que cruze o pé da fita é levado por ela
         if (tr.loopIdx >= 0 && grounded && alive && !loopFail && canDrive) {
             tryEnterLoop(tr, dt);
+            if (inLoop) return;
+        }
+
+        if (tr.screwIdx >= 0 && grounded && alive && !loopFail && canDrive) {
+            tryEnterScrew(tr, dt);
             if (inLoop) return;
         }
 
@@ -448,6 +454,65 @@ final class Car {
         vz = v * u;
         inLoop = false; grounded = false; loopFail = true; pitch = th;
         lastSafe = tr.loopExit;
+    }
+
+    // ---------------------------------------------------------------- parafuso
+    private final float[] sf = new float[9];
+
+    private void screwPos(Track tr, float sx_) {
+        int i = tr.screwIdx;
+        Track.screwFrame(sx_, loopLat, tr.screwDir, sf);
+        x = tr.px[i] + tr.tx[i] * sf[0] + tr.nx[i] * sf[1];
+        y = tr.py[i] + tr.ty[i] * sf[0] + tr.ny[i] * sf[1];
+        z = sf[2];
+        yaw = (float) Math.atan2(tr.ty[i], tr.tx[i]);
+    }
+
+    private void tryEnterScrew(Track tr, float dt) {
+        int i = tr.screwIdx;
+        float dx = x - tr.px[i], dy = y - tr.py[i];
+        float rel = dx * tr.tx[i] + dy * tr.ty[i], lat = dx * tr.nx[i] + dy * tr.ny[i];
+        float fwd = vx * tr.tx[i] + vy * tr.ty[i];
+        if (fwd < 3f || Math.abs(lat) > tr.halfW) return;
+        if (rel > 1.5f || rel < -fwd * dt - 0.5f) return;
+        loopLat = Math.max(-10f, Math.min(10f, lat));
+        inLoop = true; onScrew = true; screwX = 0f; loopV = speed();
+        screwPos(tr, 0f);
+        vz = 0f; grounded = false;
+    }
+
+    private void stepScrew(float dt, Track tr, float g) {
+        final float R = Track.SCREW_R;
+        wantNitro = wantJet = false;
+        float sx_ = screwX, phi = Track.screwPhi(sx_), pd = Track.screwPhiD(sx_), cs = (float) Math.cos(phi);
+        float lh = (float) Math.sqrt(1f + R * R * pd * pd), kap = R * pd * pd / (1f + R * R * pd * pd);
+        float v2 = loopV * loopV - 2f * g * R * (1f - cs);
+        if (v2 <= 4f || v2 * kap + g * cs < 0f) { detachScrew(tr, Math.max(0f, v2)); return; }
+        float v = (float) Math.sqrt(v2);
+        sx_ += v / lh * dt;
+        int i = tr.screwIdx;
+        if (sx_ >= Track.SCREW_LEN) {   // completou: segue na mesma reta, na mesma posição lateral
+            x = tr.px[i] + tr.tx[i] * Track.SCREW_LEN + tr.nx[i] * loopLat; y = tr.py[i] + tr.ty[i] * Track.SCREW_LEN + tr.ny[i] * loopLat;
+            yaw = (float) Math.atan2(tr.ty[i], tr.tx[i]);
+            inLoop = false; onScrew = false; loopDone = true; screwX = 0f;
+            z = 0f; pitch = 0f; grounded = true; vz = 0f; climb = 0f;
+            vx = tr.tx[i] * v; vy = tr.ty[i] * v;
+            return;
+        }
+        screwX = sx_;
+        screwPos(tr, sx_);
+        vx = tr.tx[i] * v; vy = tr.ty[i] * v;
+    }
+
+    private void detachScrew(Track tr, float v2) {
+        int i = tr.screwIdx;
+        float v = (float) Math.sqrt(v2);
+        Track.screwFrame(screwX, loopLat, tr.screwDir, sf);
+        vx = (tr.tx[i] * sf[3] + tr.nx[i] * sf[4]) * v;
+        vy = (tr.ty[i] * sf[3] + tr.ny[i] * sf[4]) * v;
+        vz = sf[5] * v;
+        inLoop = false; onScrew = false; grounded = false; loopFail = true; pitch = 0f;
+        lastSafe = tr.screwExit;
     }
 
     private void climbDecay(float dt) { if (z <= 0.01f) climb *= Math.max(0f, 1f - 8f * dt); }

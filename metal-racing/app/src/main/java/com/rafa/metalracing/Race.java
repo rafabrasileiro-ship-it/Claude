@@ -86,6 +86,7 @@ final class Race {
     }
 
     /** Velocidade mínima de entrada para completar o looping (contato garantido no topo da hélice). */
+    float screwVmin() { return Track.screwVmin(26f * pl.gravity); }
     float loopVmin() { return Track.loopVmin(26f * pl.gravity); }
 
     Car byId(int id) { for (Car c : cars) if (c.id == id) return c; return null; }
@@ -224,7 +225,7 @@ final class Race {
     void respawn(Car c) {
         if (track.globe) { c.globeReset(); c.hp = c.maxHp; c.alive = true; c.invuln = 2.2f; c.fell = false; c.heat = 0; c.overheated = false; c.globeCrash = false; c.update(0f, track, pl, false); return; }
         int i = c.fell ? track.wrap(c.lastSafe - 12) : c.lastSafe;
-        c.inLoop = false; c.loopFail = false; c.loopCrash = false;
+        c.inLoop = false; c.onScrew = false; c.loopFail = false; c.loopCrash = false;
         track.project(track.px[i], track.py[i], i, c.pr);
         c.place(track.px[i], track.py[i], track.headingAt(i));
         c.vx = (float) Math.cos(c.yaw) * 14f; c.vy = (float) Math.sin(c.yaw) * 14f;
@@ -277,9 +278,9 @@ final class Race {
             if (c.finished && c.human) { c.throttle = 0.6f; c.brake = 0; }
             c.update(dt, track, pl, go);
             if (c.globeCrash) { c.globeCrash = false; c.hp = 0; c.loopCrash = true; say(5, c.name + " hits the cage!"); }
-            if (c.loopDone) { c.loopDone = false; say(3, c.name + " nails the loop!"); popup(c.x, c.y, "LOOPING!", 0xFF80DEEA); }
+            if (c.loopDone) { c.loopDone = false; say(3, c.name + (track.screwIdx >= 0 && Math.abs(c.x - track.px[track.screwExit]) + Math.abs(c.y - track.py[track.screwExit]) < 12f ? " nails the corkscrew!" : " nails the loop!")); popup(c.x, c.y, track.screwIdx >= 0 && Math.abs(c.x - track.px[track.screwExit]) + Math.abs(c.y - track.py[track.screwExit]) < 12f ? "PARAFUSO!" : "LOOPING!", 0xFF80DEEA); }
             if (c.loopFail && c.grounded && !c.inLoop) {   // caiu do looping: explode ao tocar o chão e reaparece depois dele
-                c.loopFail = false; c.loopCrash = true; c.hp = 0; c.fell = false; c.lastSafe = track.loopExit;
+                c.loopFail = false; c.loopCrash = true; c.hp = 0; c.fell = false;
                 say(5, c.name + " can't make the loop!");
             }
             if (c.fell && !client) destroy(c);

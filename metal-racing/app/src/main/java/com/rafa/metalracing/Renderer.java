@@ -310,11 +310,15 @@ final class Renderer {
         if (t.loopIdx >= 0) {
             int rel = t.wrap(focus.idx - t.loopIdx + t.n / 2) - t.n / 2;
             if (focus.inLoop || focus.loopFail || (focus.alive && rel >= -14 && rel <= 14)) zt = 0.66f;   // perto do looping: afasta a câmera
-            if (focus.inLoop) {   // na fita a câmera enquadra o looping inteiro: o carro sobe 16 m e não pode sair da tela
+            if (focus.inLoop && !focus.onScrew) {   // na fita a câmera enquadra o looping inteiro: o carro sobe 16 m e não pode sair da tela
                 int li = t.loopIdx;
                 tx = t.px[li] + t.nx[li] * t.loopDir * Track.LOOP_SHIFT * 0.5f; ty = t.py[li] + t.ny[li] * t.loopDir * Track.LOOP_SHIFT * 0.5f;
                 tz = 2f;
             }
+        }
+        if (t.screwIdx >= 0) {
+            int rel = t.wrap(focus.idx - t.screwIdx + t.n / 2) - t.n / 2;
+            if ((focus.inLoop && focus.onScrew) || (focus.alive && rel >= -14 && rel <= 30)) zt = Math.min(zt, 0.55f);
         }
         zoom += (zt - zoom) * Math.min(1f, dt * 2.5f);
         S = baseS * zoom;
@@ -450,6 +454,7 @@ final class Renderer {
             }
         }
         if (t.loopIdx >= 0) drawLoop(cv, t);
+        if (t.screwIdx >= 0) drawScrew(cv, t);
         // objetos ordenados por profundidade: props + carros
         int no = 0;
         if (oObj.length < props.length + r.cars.size()) { oObj = new Object[props.length + r.cars.size() + 8]; oDep = new float[oObj.length]; }
@@ -667,6 +672,80 @@ final class Renderer {
         }
         loopBatch(cv, cnt, 0.3f * S, 0xFFFF6F00);
         p.setStyle(Paint.Style.FILL);
+    }
+
+
+    // ---------------------------------------------------------------- parafuso
+    private final float[] scf = new float[9];
+    static final int SCREW_N = 64;
+
+    private void screwPt(Track t, float x, float u) {
+        int i = t.screwIdx;
+        Track.screwFrame(x, u, t.screwDir, scf);
+        lpx = t.px[i] + t.tx[i] * scf[0] + t.nx[i] * scf[1];
+        lpy = t.py[i] + t.ty[i] * scf[0] + t.ny[i] * scf[1];
+        lpz = scf[2];
+    }
+
+    /** Fita do parafuso: mesma tela de metal do looping, mas girando em torno do eixo da reta. */
+    private void drawScrew(Canvas cv, Track t) {
+        int i = t.screwIdx;
+        float hw = t.halfW, L = Track.SCREW_LEN;
+        float mx = t.px[i] + t.tx[i] * L * 0.5f, my = t.py[i] + t.ty[i] * L * 0.5f;
+        float cx = sx(mx, my), cy = sy(mx, my, Track.SCREW_R);
+        if (cx < -60 * S || cx > W + 60 * S || cy < -50 * S || cy > H + 50 * S) return;
+        final int N = SCREW_N;
+        float wx = t.nx[i] * hw, wy = t.ny[i] * hw;
+        for (int k = 0; k < 4; k++) {   // faixas de aviso na entrada (amarelas) e na saída (verdes)
+            float d0 = -11f + k * 2.4f, bx = t.tx[i] * 1.2f, by = t.ty[i] * 1.2f;
+            float ax = t.px[i] + t.tx[i] * d0, ay = t.py[i] + t.ty[i] * d0;
+            poly(cv, 0xCCFFC107, sx(ax - wx, ay - wy), sy(ax - wx, ay - wy, 0), sx(ax + wx, ay + wy), sy(ax + wx, ay + wy, 0), sx(ax + wx + bx, ay + wy + by), sy(ax + wx + bx, ay + wy + by, 0), sx(ax - wx + bx, ay - wy + by), sy(ax - wx + bx, ay - wy + by, 0));
+            ax = t.px[i] + t.tx[i] * (L + 3f + k * 2.4f); ay = t.py[i] + t.ty[i] * (L + 3f + k * 2.4f);
+            poly(cv, 0xCC69F0AE, sx(ax - wx, ay - wy), sy(ax - wx, ay - wy, 0), sx(ax + wx, ay + wy), sy(ax + wx, ay + wy, 0), sx(ax + wx + bx, ay + wy + by), sy(ax + wx + bx, ay + wy + by, 0), sx(ax - wx + bx, ay - wy + by), sy(ax - wx + bx, ay - wy + by, 0));
+        }
+        int cnt = 0;
+        for (int k = 4; k < N; k += 6) {   // apoios dos trilhos até o chão
+            float x = L * k / N;
+            for (int sd = -1; sd <= 1; sd += 2) {
+                screwPt(t, x, sd * hw);
+                if (lpz > 1.2f) cnt = loopLine(cnt, lpx, lpy, lpz, lpx, lpy, 0f);
+            }
+        }
+        loopBatch(cv, cnt, 0.3f * S, 0xFF37474F);
+        loopFill.rewind();
+        for (int k = 0; k <= N; k++) { screwPt(t, L * k / N, -hw); float px_ = sx(lpx, lpy), py_ = sy(lpx, lpy, lpz); if (k == 0) loopFill.moveTo(px_, py_); else loopFill.lineTo(px_, py_); }
+        for (int k = N; k >= 0; k--) { screwPt(t, L * k / N, hw); loopFill.lineTo(sx(lpx, lpy), sy(lpx, lpy, lpz)); }
+        loopFill.close();
+        p.setStyle(Paint.Style.FILL); p.setColor(0x2890A4AE); cv.drawPath(loopFill, p);
+        cnt = 0;
+        for (int k = 0; k <= N; k++) {   // travessas
+            screwPt(t, L * k / N, -hw); float ax = lpx, ay = lpy, az = lpz;
+            screwPt(t, L * k / N, hw);
+            cnt = loopLine(cnt, ax, ay, az, lpx, lpy, lpz);
+        }
+        for (int w = 1; w <= 4; w++) {   // fios longitudinais
+            float u = -hw + 2f * hw * w / 5f;
+            screwPt(t, 0f, u); float ax = lpx, ay = lpy, az = lpz;
+            for (int k = 1; k <= N; k++) { screwPt(t, L * k / N, u); cnt = loopLine(cnt, ax, ay, az, lpx, lpy, lpz); ax = lpx; ay = lpy; az = lpz; }
+        }
+        loopBatch(cv, cnt, 0.12f * S, 0xBBB0BEC5);
+        cnt = 0;
+        for (int sd = -1; sd <= 1; sd += 2) {   // trilhos laranja
+            screwPt(t, 0f, sd * hw); float ax = lpx, ay = lpy, az = lpz;
+            for (int k = 1; k <= N; k++) { screwPt(t, L * k / N, sd * hw); cnt = loopLine(cnt, ax, ay, az, lpx, lpy, lpz); ax = lpx; ay = lpy; az = lpz; }
+        }
+        loopBatch(cv, cnt, 0.3f * S, 0xFFFF6F00);
+        p.setStyle(Paint.Style.FILL);
+    }
+
+    /** Carro no parafuso: frente = tangente da trajetória, teto = normal da fita (quadro de Track.screwFrame levado para o mundo). */
+    private void drawScrewCar(Canvas cv, Track t, float x, float y, float z, float yaw, Car c, double now) {
+        int i = t.screwIdx;
+        Track.screwFrame(c.screwX, 0f, t.screwDir, scf);
+        aT[0] = t.tx[i] * scf[3] + t.nx[i] * scf[4]; aT[1] = t.ty[i] * scf[3] + t.ny[i] * scf[4]; aT[2] = scf[5];
+        aU[0] = t.nx[i] * scf[7]; aU[1] = t.ny[i] * scf[7]; aU[2] = scf[8];
+        aN[0] = aU[1] * aT[2] - aU[2] * aT[1]; aN[1] = aU[2] * aT[0] - aU[0] * aT[2]; aN[2] = aU[0] * aT[1] - aU[1] * aT[0];
+        tiltedBody(cv, x, y, z, yaw, c, now);
     }
 
     // caixas orientadas com inclinação (carro no looping)
@@ -934,7 +1013,8 @@ final class Renderer {
         float sh = 1f / (1f + Math.max(0, z - gz) * 0.12f) * CarArt.spec(c.ch).L / 4.4f;
         oval(cv, sx0 - 3.4f * S * sh, sy0 - 1.3f * S * sh, sx0 + 3.4f * S * sh, sy0 + 1.3f * S * sh);
         if (z < -1) return;
-        if (c.inLoop || c.loopFail || Math.abs(c.ipitch) > 0.02f) drawTiltedCar(cv, x, y, z, yaw, c.ipitch, r.track.loopDir, c, now);
+        if (c.inLoop && c.onScrew) drawScrewCar(cv, r.track, x, y, z, yaw, c, now);
+        else if (c.inLoop || c.loopFail || Math.abs(c.ipitch) > 0.02f) drawTiltedCar(cv, x, y, z, yaw, c.ipitch, r.track.loopDir, c, now);
         else if (slope != 0f) drawBankedCar(cv, x, y, z, yaw, slope, bnx, bny, c, now);
         else drawCarModel(cv, x, y, Math.max(z, 0f), yaw, c.lo, c.color, now, c.invuln > 0 && ((int) (now * 12) % 2 == 0));
         // efeitos de estado

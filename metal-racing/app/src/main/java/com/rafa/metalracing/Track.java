@@ -43,6 +43,56 @@ final class Track {
         float lmax = loopLatD((float) Math.PI);
         return (float) Math.sqrt(g * (5f * LOOP_R + lmax * lmax / LOOP_R));
     }
+    /**
+     * Parafuso (pista de teste): a fita gira em torno do eixo da reta (raio SCREW_R, 2 voltas, 28 m por volta) enquanto avança SCREW_LEN m;
+     * o carro entra e sai na mesma reta, sem desvio lateral. O giro começa e termina suave (rampa SCREW_LR). screwIdx = pé de entrada (-1 = não há).
+     */
+    static final float SCREW_R = 7f, SCREW_W = 2f * (float) Math.PI / 28f, SCREW_LR = 22f;
+    static final float SCREW_PHI = 4f * (float) Math.PI, SCREW_LM = SCREW_PHI / SCREW_W - SCREW_LR, SCREW_LEN = SCREW_LM + 2f * SCREW_LR;
+    int screwIdx = -1, screwDir = 1, screwExit = -1;
+
+    private static float sm(float t) { t = Math.max(0f, Math.min(1f, t)); return t * t * (3f - 2f * t); }
+    /** Velocidade angular do giro (rad por metro de avanço) em x. */
+    static float screwPhiD(float x) {
+        if (x <= 0f || x >= SCREW_LEN) return 0f;
+        if (x < SCREW_LR) return SCREW_W * sm(x / SCREW_LR);
+        if (x < SCREW_LR + SCREW_LM) return SCREW_W;
+        return SCREW_W * sm((SCREW_LEN - x) / SCREW_LR);
+    }
+    private static float screwUp(float t) { return SCREW_W * SCREW_LR * (t * t * t - t * t * t * t * 0.5f); }
+    /** Ângulo de giro (0 = rodas no chão) em x. */
+    static float screwPhi(float x) {
+        if (x <= 0f) return 0f;
+        if (x >= SCREW_LEN) return SCREW_PHI;
+        if (x < SCREW_LR) return screwUp(x / SCREW_LR);
+        if (x < SCREW_LR + SCREW_LM) return SCREW_W * SCREW_LR * 0.5f + SCREW_W * (x - SCREW_LR);
+        return SCREW_PHI - screwUp((SCREW_LEN - x) / SCREW_LR);
+    }
+    /**
+     * Quadro da fita em x e deslocamento lateral u (já espelhado por dir): out = {P(reta), P(esq), P(cima), frente(reta,esq,cima), teto(reta,esq,cima)}.
+     * Centro da trajetória: (x, R·senφ, R·(1−cosφ)); teto = normal da fita (−senφ, cosφ); largura w = teto × frente.
+     */
+    static void screwFrame(float x, float u, int dir, float[] out) {
+        float phi = screwPhi(x), pd = screwPhiD(x), R = SCREW_R;
+        float sn = (float) Math.sin(phi), cs = (float) Math.cos(phi), lh = (float) Math.sqrt(1f + R * R * pd * pd);
+        float up = dir * u;
+        out[0] = x + up * (-R * pd / lh); out[1] = dir * (R * sn + up * cs / lh); out[2] = R * (1f - cs) + up * sn / lh;
+        out[3] = 1f / lh; out[4] = dir * R * cs * pd / lh; out[5] = R * sn * pd / lh;
+        out[6] = 0f; out[7] = -dir * sn; out[8] = cs;
+    }
+    /** Velocidade mínima de entrada (m/s): em todo ponto, v² ≥ 2·g·h e v²·κ ≥ −g·cosφ (κ = R·φ'²/(1+R²φ'²)). */
+    static float screwVmin(float g) {
+        float need = 0f;
+        for (float x = 0f; x <= SCREW_LEN; x += 0.5f) {
+            float phi = screwPhi(x), pd = screwPhiD(x), cs = (float) Math.cos(phi), h = SCREW_R * (1f - cs);
+            float kap = SCREW_R * pd * pd / (1f + SCREW_R * SCREW_R * pd * pd);
+            float v2 = 2f * g * h + 4f;
+            if (cs < 0f && kap > 1e-5f) v2 += -g * cs / kap;
+            need = Math.max(need, v2);
+        }
+        return (float) Math.sqrt(need) * 1.04f;
+    }
+
     final int kind; final boolean globe;
     /** Curva inclinada de 180° (pista de teste): inclinação 0..1 por amostra e lado (+1 curva à esquerda); lado de fora mais alto. */
     static final float BANK_H = 10f;
@@ -161,6 +211,7 @@ final class Track {
         }
         bankSgn = bs;
         bankK = bankKappa();
+        if (kind == 1) putScrew(new Random(planet * 61L + race * 29L + 7));
         if (kind == 1) putHill(new Random(planet * 53L + race * 17L + 3));
         placeZones(new Random(planet * 31L + race * 977L + 5));
         int pc = 10;
@@ -418,7 +469,10 @@ final class Track {
     }
 
     // ---------- zonas ----------
-    boolean inLoopZone(int i) { return loopIdx >= 0 && i >= loopIdx - 10 && i <= loopExit + 10; }
+    boolean inLoopZone(int i) {
+        if (screwIdx >= 0 && wrap(i - screwIdx + n / 2) - n / 2 >= -10 && wrap(i - screwIdx + n / 2) - n / 2 <= (int) (SCREW_LEN / SPACING) + 12) return true;
+        return loopIdx >= 0 && i >= loopIdx - 10 && i <= loopExit + 10;
+    }
 
     private boolean free(int s, int len, int margin) {
         for (int k = -margin; k < len + margin; k++) if (reserved[(s + k + n * 4) % n]) return false;
@@ -513,6 +567,27 @@ final class Track {
     static final int HILL_DESC = 8;   // amostras da descida (24 m para 12 m de altura: ≈ 27°)
 
     /** Morro: subida longa e levemente íngreme (≈ 8°) até 12 m de altura, seguida de descida íngreme (≈ 27°). */
+    /** Procura uma reta longa livre para o parafuso (entrada em screwIdx, saída SCREW_LEN m adiante). */
+    private void putScrew(Random r) {
+        int len = (int) Math.ceil(SCREW_LEN / SPACING) + 1;
+        for (int pass = 0; pass < 5; pass++) {
+            float maxCurv = pass == 0 ? 0.0025f : pass == 1 ? 0.005f : pass == 2 ? 0.009f : 0.014f;
+            int mg = pass < 3 ? 8 : pass == 3 ? 4 : 1;
+            for (int t = 0; t < 900; t++) {
+                int s = 20 + r.nextInt(n - 40);
+                boolean ok = true;
+                for (int k = -mg; k < len + mg && ok; k++) {
+                    int i = wrap(s + k);
+                    if (reserved[i] || zone[i] != ASPH || open[i] || Math.abs(curv[i]) > maxCurv) ok = false;
+                }
+                if (!ok) continue;
+                for (int k = -Math.max(mg, 6); k < len + Math.max(mg, 6); k++) reserved[wrap(s + k)] = true;
+                screwIdx = s; screwExit = wrap(s + len); screwDir = (planet + race) % 2 == 0 ? 1 : -1;
+                return;
+            }
+        }
+    }
+
     private void putHill(Random r) {
         final int[][] climbs = {{30, 26, 22, 18}, {30, 26, 22, 18}, {16, 14, 12}};   // 3ª tentativa: morro mais curto (e mais inclinado) só se não couber outro
         for (int pass = 0; pass < 3; pass++) {

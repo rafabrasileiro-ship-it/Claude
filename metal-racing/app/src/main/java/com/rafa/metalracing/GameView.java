@@ -1325,6 +1325,13 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             int d = tr.hillStart - me.idx;
             if (d > -2 && d < 45) hint(c, "MORRO À FRENTE · subida longa e alta, descida íngreme (em alta velocidade o carro decola no topo)", 0xFFFFD54F);
         }
+        if (tr.screwIdx >= 0 && me.alive && !me.inLoop && race.phase == 1) {
+            int d = tr.screwIdx - me.idx;
+            if (d > -2 && d < 55) {
+                boolean ok = kmh >= race.screwVmin() * 3.6f;
+                hint(c, "PARAFUSO À FRENTE · mínimo " + (int) Math.ceil(race.screwVmin() * 3.6f) + " km/h · a saída segue na mesma reta", ok ? 0xFF69F0AE : 0xFFFFD54F);
+            }
+        }
         if (tr.loopIdx >= 0 && me.alive && !me.inLoop && race.phase == 1) {
             int d = tr.loopIdx - me.idx;
             if (d > -2 && d < 55) {
