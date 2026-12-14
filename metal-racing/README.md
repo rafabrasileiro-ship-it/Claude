@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### Texturas e curvas inclinadas
+Chão, asfalto, zonas (gelo, lama, lava, ácido, metal) e muros têm textura. Nas curvas inclinadas as laterais são desenhadas antes de todas as superfícies, então nada aparece através da pista.
+
 ### Looping e curva inclinada nas pistas
 As pistas de corrida agora também têm **looping** e/ou **curva inclinada** (mistura fixa por planeta/corrida, igual nos dois lados do multiplayer): algumas têm ambos, outras só um deles, outras nenhum. Os avisos escritos aparecem sempre na parte mais baixa da tela; o alerta de contramão não aparece no Globo da Morte.
 

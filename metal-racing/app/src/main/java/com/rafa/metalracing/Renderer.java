@@ -171,6 +171,97 @@ final class Renderer {
         path.close(); p.setStyle(Paint.Style.FILL); p.setColor(color); cv.drawPath(path, p);
     }
 
+
+    // ---------------------------------------------------------------- texturas (tiles 64x64 em sombreamento translúcido, projetados no plano do chão)
+    static final int T_GROUND = 0, T_ASPH = 1, T_ICE = 2, T_MUD = 3, T_LAVA = 4, T_METAL = 5, T_WALL = 6, T_ACID = 7;
+    private final android.graphics.Shader[] texSh = new android.graphics.Shader[8];
+    private final android.graphics.Matrix texM = new android.graphics.Matrix();
+    private final float[] texV = new float[9];
+    private final Paint texP = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private static final float TEX_WS = 0.25f;   // metros de mundo por pixel do tile
+
+    private static void dot(int[] a, int x, int y, int r, int col) {
+        for (int dy = -r; dy <= r; dy++) for (int dx = -r; dx <= r; dx++) {
+            if (dx * dx + dy * dy > r * r + r) continue;
+            a[(((y + dy) & 63) << 6) + ((x + dx) & 63)] = col;
+        }
+    }
+    private static void seg(int[] a, int x0, int y0, int x1, int y1, int col) {
+        int n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)); if (n == 0) n = 1;
+        for (int i = 0; i <= n; i++) a[(((y0 + (y1 - y0) * i / n) & 63) << 6) + ((x0 + (x1 - x0) * i / n) & 63)] = col;
+    }
+    private static int[] genTile(int kind) {
+        int[] a = new int[4096]; Random q = new Random(1000 + kind * 77L);
+        switch (kind) {
+            case T_GROUND:
+                for (int i = 0; i < 150; i++) dot(a, q.nextInt(64), q.nextInt(64), q.nextInt(4) == 0 ? 2 : 1, q.nextBoolean() ? 0x30000000 : 0x1EFFFFFF);
+                for (int i = 0; i < 10; i++) dot(a, q.nextInt(64), q.nextInt(64), 4, 0x16000000);
+                break;
+            case T_ASPH:
+                for (int i = 0; i < 260; i++) dot(a, q.nextInt(64), q.nextInt(64), 0, q.nextBoolean() ? 0x55000000 : 0x40FFFFFF);
+                for (int i = 0; i < 24; i++) dot(a, q.nextInt(64), q.nextInt(64), 1, 0x30000000);
+                for (int k = 0; k < 2; k++) { int x = q.nextInt(64), y = q.nextInt(64); for (int i = 0; i < 9; i++) { int nx = x + q.nextInt(7) - 3, ny = y + q.nextInt(7) - 3; seg(a, x, y, nx, ny, 0x70000000); x = nx; y = ny; } }
+                break;
+            case T_ICE:
+                for (int i = 0; i < 40; i++) { int x = q.nextInt(64), y = q.nextInt(64); seg(a, x, y, x + q.nextInt(15) - 7, y + q.nextInt(9) - 4, q.nextBoolean() ? 0x90FFFFFF : 0x502196F3); }
+                for (int i = 0; i < 40; i++) dot(a, q.nextInt(64), q.nextInt(64), 0, 0x80FFFFFF);
+                break;
+            case T_MUD:
+                for (int i = 0; i < 26; i++) dot(a, q.nextInt(64), q.nextInt(64), 1 + q.nextInt(3), 0x55000000);
+                for (int i = 0; i < 90; i++) dot(a, q.nextInt(64), q.nextInt(64), 0, 0x40FFD6A0);
+                break;
+            case T_LAVA:
+                for (int k = 0; k < 8; k++) { int x = q.nextInt(64), y = q.nextInt(64); for (int i = 0; i < 7; i++) { int nx = x + q.nextInt(11) - 5, ny = y + q.nextInt(11) - 5; seg(a, x, y, nx, ny, 0xA0FFEE58); x = nx; y = ny; } }
+                for (int i = 0; i < 16; i++) dot(a, q.nextInt(64), q.nextInt(64), 2, 0x50300000);
+                break;
+            case T_ACID:
+                for (int i = 0; i < 14; i++) { int cx = q.nextInt(64), cy = q.nextInt(64), r = 2 + q.nextInt(3); for (int t = 0; t < 16; t++) { double an = t * Math.PI / 8; dot(a, cx + (int) Math.round(Math.cos(an) * r), cy + (int) Math.round(Math.sin(an) * r), 0, 0x90E8FFB0); } }
+                for (int i = 0; i < 60; i++) dot(a, q.nextInt(64), q.nextInt(64), 0, 0x40003000);
+                break;
+            case T_METAL:
+                for (int y = 0; y < 64; y++) { int c = q.nextInt(3) == 0 ? 0x30FFFFFF : q.nextInt(3) == 0 ? 0x30000000 : 0; if (c != 0) seg(a, 0, y, 63, y, c); }
+                for (int y = 0; y < 64; y += 32) for (int x = 0; x < 64; x += 32) { dot(a, x + 4, y + 4, 1, 0x80000000); dot(a, x + 28, y + 4, 1, 0x80000000); dot(a, x + 4, y + 28, 1, 0x80000000); dot(a, x + 28, y + 28, 1, 0x80000000); }
+                for (int x = 0; x < 64; x += 32) seg(a, x, 0, x, 63, 0x60000000);
+                for (int y = 0; y < 64; y += 32) seg(a, 0, y, 63, y, 0x60000000);
+                break;
+            default: // WALL: blocos de concreto
+                for (int y = 0; y < 64; y += 16) { seg(a, 0, y, 63, y, 0x70000000); for (int x = (y / 16 % 2) * 16; x < 64; x += 32) seg(a, x, y, x, y + 15, 0x60000000); }
+                for (int i = 0; i < 120; i++) dot(a, q.nextInt(64), q.nextInt(64), 0, q.nextBoolean() ? 0x35000000 : 0x25FFFFFF);
+        }
+        return a;
+    }
+    private android.graphics.Shader texShader(int kind) {
+        if (texSh[kind] == null) {
+            android.graphics.Bitmap b = android.graphics.Bitmap.createBitmap(64, 64, android.graphics.Bitmap.Config.ARGB_8888);
+            b.setPixels(genTile(kind), 0, 64, 0, 0, 64, 64);
+            texSh[kind] = new android.graphics.BitmapShader(b, android.graphics.Shader.TileMode.REPEAT, android.graphics.Shader.TileMode.REPEAT);
+        }
+        return texSh[kind];
+    }
+    private static int texFor(int zone) {
+        switch (zone) {
+            case Track.ICE: return T_ICE; case Track.MUD: return T_MUD; case Track.LAVA: return T_LAVA; case Track.ACID: return T_ACID;
+            case Track.BOOST: case Track.MAG: case Track.RAMP: return T_METAL;
+            default: return T_ASPH;
+        }
+    }
+    /** Cobre o último polígono desenhado (path) com a textura; plano horizontal na altura z (acompanha o mundo) ou, com wall, plano fixo na tela. */
+    private void texOver(Canvas cv, int kind, float z, boolean wall) {
+        android.graphics.Shader sh = texShader(kind);
+        float a, b, c, d;
+        if (wall) { a = 0.5f * dp; b = 0; c = 0; d = 0.5f * dp; }
+        else { float k = TEX_WS * S; a = k * AX; b = k * AY; c = -k * AX; d = k * AY; }
+        texV[0] = a; texV[1] = c; texV[2] = sx(0, 0); texV[3] = b; texV[4] = d; texV[5] = sy(0, 0, wall ? 0f : z); texV[6] = 0; texV[7] = 0; texV[8] = 1;
+        texM.setValues(texV); sh.setLocalMatrix(texM);
+        texP.setShader(sh); texP.setStyle(Paint.Style.FILL);
+        cv.drawPath(path, texP);
+        texP.setShader(null);
+    }
+    /** Fecha frestas (anti-aliasing) entre polígonos vizinhos: contorno da mesma cor. */
+    private void seam(Canvas cv, int color) {
+        p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(1.2f); p.setColor(color); cv.drawPath(path, p); p.setStyle(Paint.Style.FILL);
+    }
+
     /** Elipse sem alocar RectF. */
     final RectF rf = new RectF();
     void oval(Canvas cv, float l, float t, float r, float b) { rf.set(l, t, r, b); cv.drawOval(rf, p); }
@@ -209,6 +300,7 @@ final class Renderer {
         if (t.globe) { camX = t.px[0]; camY = t.py[0]; camZ = 8.4f; }   // câmera fixa no centro do globo
 
         cv.drawColor(pl.ground);
+        path.rewind(); path.addRect(0, 0, W, H, Path.Direction.CW); texOver(cv, T_GROUND, 0f, false);
         // pools
         p.setStyle(Paint.Style.FILL);
         int poolCol = r.planet == 1 ? 0xFFFF5A00 : r.planet == 3 ? 0xFF7CB342 : r.planet == 2 ? 0xFFEAF6FF : r.planet == 0 ? 0xFF1A1410 : r.planet == 4 ? 0xFF9E4B2A : 0xFF3B1E6E;
@@ -220,13 +312,14 @@ final class Renderer {
         }
         // pista
         int n = t.globe ? 0 : t.n;
-        for (int i = 0; i < n; i++) {
+        for (int pass = 0; pass < 2; pass++) for (int i = 0; i < n; i++) {
             if (i == t.loopIdx) continue;   // entre o pé da entrada e o da saída do looping não há pista (a fita faz a ligação)
             int j = (i + 1) % n;
             float cx = sx(t.px[i], t.py[i]), cy = sy(t.px[i], t.py[i], 0);
             if (cx < -200 * dp - 30 * S || cx > W + 200 * dp + 30 * S || cy < -30 * S - 100 || cy > H + 30 * S + 100) continue;
             int z = t.zone[i];
             if (z == Track.GAP) {
+                if (pass == 0) continue;
                 float hw = t.halfW;
                 float lx0 = t.px[i] + t.nx[i] * hw, ly0 = t.py[i] + t.ny[i] * hw, rx0 = t.px[i] - t.nx[i] * hw, ry0 = t.py[i] - t.ny[i] * hw;
                 float lx1 = t.px[j] + t.nx[j] * hw, ly1 = t.py[j] + t.ny[j] * hw, rx1 = t.px[j] - t.nx[j] * hw, ry1 = t.py[j] - t.ny[j] * hw;
@@ -256,11 +349,16 @@ final class Renderer {
                 default: if ((i / 6) % 2 == 0) base = shade(base, 1.06f); break;
             }
             if (t.open[i] && z == Track.ASPH) base = shade(base, 0.9f);
-            if (rise || banked) { // laterais da rampa / do lado alto da curva inclinada
-                poly(cv, shade(base, 0.55f), sx(lx0, ly0), sy(lx0, ly0, zl0), sx(lx1, ly1), sy(lx1, ly1, zl1), sx(lx1, ly1), sy(lx1, ly1, 0), sx(lx0, ly0), sy(lx0, ly0, 0));
-                poly(cv, shade(base, 0.7f), sx(rx0, ry0), sy(rx0, ry0, zr0), sx(rx1, ry1), sy(rx1, ry1, zr1), sx(rx1, ry1), sy(rx1, ry1, 0), sx(rx0, ry0), sy(rx0, ry0, 0));
+            if (pass == 0) {   // 1ª passada: todas as laterais (o "casco" sob a pista) antes de qualquer superfície, para nada transparecer por cima
+                if (!(rise || banked)) continue;
+                int ds = shade(base, 0.55f), dd = shade(base, 0.7f);
+                poly(cv, ds, sx(lx0, ly0), sy(lx0, ly0, zl0), sx(lx1, ly1), sy(lx1, ly1, zl1), sx(lx1, ly1), sy(lx1, ly1, 0), sx(lx0, ly0), sy(lx0, ly0, 0)); seam(cv, ds); texOver(cv, T_ASPH, 0f, true);
+                poly(cv, dd, sx(rx0, ry0), sy(rx0, ry0, zr0), sx(rx1, ry1), sy(rx1, ry1, zr1), sx(rx1, ry1), sy(rx1, ry1, 0), sx(rx0, ry0), sy(rx0, ry0, 0)); seam(cv, dd); texOver(cv, T_ASPH, 0f, true);
+                continue;
             }
             poly(cv, base, sx(lx0, ly0), sy(lx0, ly0, zl0), sx(lx1, ly1), sy(lx1, ly1, zl1), sx(rx1, ry1), sy(rx1, ry1, zr1), sx(rx0, ry0), sy(rx0, ry0, zr0));
+            if (rise || banked) seam(cv, base);
+            texOver(cv, texFor(z), (zl0 + zr0 + zl1 + zr1) * 0.25f, false);
             if (z == Track.BOOST || z == Track.MAG) { // chevrons
                 float mx = (t.px[i] + t.px[j]) / 2, my = (t.py[i] + t.py[j]) / 2;
                 int ch = z == Track.BOOST ? 0xFF8A5A00 : 0xFFD1B3FF;
@@ -293,6 +391,7 @@ final class Renderer {
                 float zz0 = (ri ? t.rampZ[i] : 0) + t.bankZ(i, hw), zz1 = (rj ? t.rampZ[j] : ri ? t.rampZ[i] : 0) + t.bankZ(j, hw);
                 int col = (i / 4) % 2 == 0 ? 0xFFB71C1C : 0xFFECEFF1;
                 poly(cv, shade(col, side > 0 ? 0.85f : 1.0f), sx(x0, y0), sy(x0, y0, zz0 + 1.3f), sx(x1, y1), sy(x1, y1, zz1 + 1.3f), sx(x1, y1), sy(x1, y1, zz1), sx(x0, y0), sy(x0, y0, zz0));
+                texOver(cv, T_WALL, 0f, true);
             }
         }
         // pickups e hazards
