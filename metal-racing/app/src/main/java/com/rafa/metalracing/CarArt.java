@@ -610,10 +610,10 @@ final class CarArt {
         float oy = side * (inner + ww / 2f), face = side * (outer + 0.005f);
         if (sp.tracks) {
             float xa = sp.trackA * L, xb = sp.trackB * L, mid = (xa + xb) / 2f, tl = xb - xa;
-            float toy = side * (W / 2f - 0.34f);
-            prism(gz, mid, toy, tl, 0.68f, wr * 0.95f, wr * 0.95f, 0xFF212121, 0xFF37474F, 1f);
+            float tw0 = 0.6f, toy = side * (bw / 2f + tw0 / 2f);   // esteira inteiramente fora da carroceria (mesma regra dos pneus: sem trecho embutido)
+            prism(gz, mid, toy, tl, tw0, wr * 0.95f, wr * 0.95f, 0xFF212121, 0xFF37474F, 1f);
             if (near) {
-                float fo = side * (W / 2f - 0.34f + 0.345f);
+                float fo = side * (bw / 2f + tw0 + 0.005f);
                 for (int k = 0; k < 4; k++) {
                     float px = xa + (k + 0.5f) * tl / 4f;
                     vquad(px - 0.28f, px + 0.28f, fo, gz + 0.12f, gz + 0.68f, 0xFF616161);

@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v37
+**Esteira simétrica (Avalanche)**: as esteiras do half-track agora ficam inteiramente fora da carroceria, como os pneus, então os dois lados têm a mesma largura em qualquer ângulo. Folha de referência do Avalanche atualizada.
+
 ### Referências das armas
 Pasta `referencias-3d/armas/`: 11 folhas (M60, M60 dupla, Vulcan, Vulcan dupla, Hellfire, Morteiro, EMP, Minas, Óleo, Napalm, Flak), cada uma com 8 ângulos isométricos e 6 vistas retas, sem o carro.
 
