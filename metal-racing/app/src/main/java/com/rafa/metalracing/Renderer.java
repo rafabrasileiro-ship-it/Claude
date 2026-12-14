@@ -173,8 +173,8 @@ final class Renderer {
 
 
     // ---------------------------------------------------------------- texturas (tiles 64x64 em sombreamento translúcido, projetados no plano do chão)
-    static final int T_GROUND = 0, T_ASPH = 1, T_ICE = 2, T_MUD = 3, T_LAVA = 4, T_METAL = 5, T_WALL = 6, T_ACID = 7;
-    private final android.graphics.Shader[] texSh = new android.graphics.Shader[8];
+    static final int T_GROUND = 0, T_ASPH = 1, T_ICE = 2, T_MUD = 3, T_LAVA = 4, T_METAL = 5, T_WALL = 6, T_ACID = 7, T_SHEEN = 8;
+    private final android.graphics.Shader[] texSh = new android.graphics.Shader[9];
     private final android.graphics.Matrix texM = new android.graphics.Matrix();
     private final float[] texV = new float[9];
     private final Paint texP = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -224,6 +224,14 @@ final class Renderer {
                 for (int x = 0; x < 64; x += 32) seg(a, x, 0, x, 63, 0x60000000);
                 for (int y = 0; y < 64; y += 32) seg(a, 0, y, 63, y, 0x60000000);
                 break;
+            case T_SHEEN:   // faixas diagonais de brilho (reflexo da luz) + pontos de brilho
+                for (int y = 0; y < 64; y++) for (int x = 0; x < 64; x++) {
+                    float f = (x + y) % 64, d1 = Math.abs(f - 20f) / 11f, d2 = Math.abs(f - 47f) / 4f;
+                    float v = Math.max(0f, 1f - d1); v = v * v * 0.55f + Math.max(0f, 1f - d2) * 0.35f;
+                    if (v > 0.01f) a[(y << 6) + x] = ((int) (v * 230) << 24) | 0xFFFFFF;
+                }
+                for (int i = 0; i < 9; i++) { int gx = q.nextInt(64), gy = q.nextInt(64); seg(a, gx - 2, gy, gx + 2, gy, 0x70FFFFFF); seg(a, gx, gy - 2, gx, gy + 2, 0x70FFFFFF); }
+                break;
             default: // WALL: blocos de concreto
                 for (int y = 0; y < 64; y += 16) { seg(a, 0, y, 63, y, 0x70000000); for (int x = (y / 16 % 2) * 16; x < 64; x += 32) seg(a, x, y, x, y + 15, 0x60000000); }
                 for (int i = 0; i < 120; i++) dot(a, q.nextInt(64), q.nextInt(64), 0, q.nextBoolean() ? 0x35000000 : 0x25FFFFFF);
@@ -256,6 +264,25 @@ final class Renderer {
         texP.setShader(sh); texP.setStyle(Paint.Style.FILL);
         cv.drawPath(path, texP);
         texP.setShader(null);
+    }
+    private double texT;
+    private static float sheenFor(int zone) {
+        switch (zone) {
+            case Track.OIL: return 1f; case Track.ICE: return 0.9f; case Track.BOOST: case Track.MAG: case Track.RAMP: return 0.8f;
+            case Track.ACID: return 0.6f; case Track.LAVA: return 0.5f; case Track.MUD: return 0.15f; default: return 0.6f;
+        }
+    }
+    /** Reflexo: brilho especular em faixas que desliza com a câmera (paralaxe) e cintila, sobre o último polígono (path). */
+    private void sheen(Canvas cv, float strength) {
+        android.graphics.Shader sh = texShader(T_SHEEN);
+        float k = 3.2f * dp;
+        float ox2 = sx(0, 0) * 0.45f + (float) texT * 7f * dp, oy2 = sy(0, 0, 0) * 0.45f;
+        texV[0] = k; texV[1] = 0; texV[2] = ox2; texV[3] = 0; texV[4] = k; texV[5] = oy2; texV[6] = 0; texV[7] = 0; texV[8] = 1;
+        texM.setValues(texV); sh.setLocalMatrix(texM);
+        texP.setShader(sh); texP.setStyle(Paint.Style.FILL);
+        texP.setAlpha((int) (255 * Math.min(1f, strength * (0.8f + 0.2f * (float) Math.sin(texT * 2.1)))));
+        cv.drawPath(path, texP);
+        texP.setShader(null); texP.setAlpha(255);
     }
     /** Fecha frestas (anti-aliasing) entre polígonos vizinhos: contorno da mesma cor. */
     private void seam(Canvas cv, int color) {
@@ -299,6 +326,7 @@ final class Renderer {
         shakeX = (rnd.nextFloat() - 0.5f) * shake * 14f * dp; shakeY = (rnd.nextFloat() - 0.5f) * shake * 14f * dp;
         if (t.globe) { camX = t.px[0]; camY = t.py[0]; camZ = 8.4f; }   // câmera fixa no centro do globo
 
+        texT = now;
         cv.drawColor(pl.ground);
         path.rewind(); path.addRect(0, 0, W, H, Path.Direction.CW); texOver(cv, T_GROUND, 0f, false);
         // pools
@@ -359,6 +387,7 @@ final class Renderer {
             poly(cv, base, sx(lx0, ly0), sy(lx0, ly0, zl0), sx(lx1, ly1), sy(lx1, ly1, zl1), sx(rx1, ry1), sy(rx1, ry1, zr1), sx(rx0, ry0), sy(rx0, ry0, zr0));
             if (rise || banked) seam(cv, base);
             texOver(cv, texFor(z), (zl0 + zr0 + zl1 + zr1) * 0.25f, false);
+            sheen(cv, sheenFor(z) * (banked ? 1.25f : 1f));
             if (z == Track.BOOST || z == Track.MAG) { // chevrons
                 float mx = (t.px[i] + t.px[j]) / 2, my = (t.py[i] + t.py[j]) / 2;
                 int ch = z == Track.BOOST ? 0xFF8A5A00 : 0xFFD1B3FF;
