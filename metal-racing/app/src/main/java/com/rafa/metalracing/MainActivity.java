@@ -19,9 +19,27 @@ public class MainActivity extends Activity implements SensorEventListener {
         view = new GameView(this);
         setContentView(view);
         sm = (SensorManager) getSystemService(SENSOR_SERVICE);
+        handleLink(getIntent());
         hideBars();
         preferHighHz();
         if (android.os.Build.VERSION.SDK_INT >= 24) try { getWindow().setSustainedPerformanceMode(true); } catch (Exception ignored) {}
+    }
+
+    @Override protected void onNewIntent(android.content.Intent i) {
+        super.onNewIntent(i);
+        setIntent(i);
+        handleLink(i);
+    }
+
+    /** Link de convite: metalracing://entrar/CODIGO?r=servidor */
+    private void handleLink(android.content.Intent i) {
+        try {
+            android.net.Uri u = i != null ? i.getData() : null;
+            if (u == null || !"metalracing".equals(u.getScheme())) return;
+            String code = u.getLastPathSegment();
+            if (code != null) view.pendingInvite(code, u.getQueryParameter("r"));
+            i.setData(null);
+        } catch (Exception ignored) {}
     }
 
     /** Pede o modo de maior taxa (até 120 Hz) na mesma resolução da tela. */

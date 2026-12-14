@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v31
+**Convite por link** (esquema próprio): na sala online o host toca em CONVIDAR e compartilha `metalracing://entrar/CODIGO?r=servidor` por WhatsApp ou outro app. Quem tem o app instalado abre o link e entra direto na sala; o servidor relay vai no próprio link, então o amigo não precisa configurar nada. Requer `relay/relay.js` rodando em um servidor com IP público. Links de esquema próprio podem aparecer como texto simples em alguns apps; o código de 5 letras segue valendo em ENTRAR COM CÓDIGO.
+
 ### v30
 **Metralhadoras** (arma frontal): M60 7,62 mm (inicial), M60 dupla, Vulcan .50 BMG e Vulcan .50 BMG dupla. Os upgrades aumentam a cadência (-7% de recarga por nível), a munição e o dano; as duplas disparam dois projéteis e têm o dobro de munição. Plasma e Railgun foram removidos (saves antigos: o que era Plasma vira M60 dupla e o Railgun vira Vulcan .50). Preços de carros, peças e armas recalculados; valores agora em R$.
 

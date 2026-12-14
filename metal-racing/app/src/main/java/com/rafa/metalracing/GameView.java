@@ -175,6 +175,41 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         if (s != St.LOBBY && disc != null) { disc.close(); disc = null; }
     }
 
+    // ---- convite por link
+    volatile String inviteCode, inviteRelay;
+    void pendingInvite(String code, String relay) { inviteRelay = relay; inviteCode = code; }
+
+    void consumeInvite() {
+        String code = inviteCode; if (code == null) return;
+        inviteCode = null;
+        code = code.trim().toUpperCase();
+        String relay = inviteRelay != null && !inviteRelay.trim().isEmpty() ? inviteRelay.trim() : save.relayHost;
+        if (code.length() != 5) { toast("Convite inválido"); return; }
+        if (relay == null || relay.isEmpty()) { toast("Convite sem servidor. Defina o relay em Configurações"); return; }
+        race = null; me = null;
+        closeNet();
+        lobbyMode = 1;
+        net = NetSession.createClient(save.name, save.lo.copy(), null, relay, code);
+        go(St.LOBBY);
+        toast("Entrando na sala " + code + "…");
+    }
+
+    String inviteLink() {
+        String r = save.relayHost == null ? "" : save.relayHost.trim();
+        String l = "metalracing://entrar/" + onlineCode;
+        if (!r.isEmpty()) l += "?r=" + android.net.Uri.encode(r);
+        return l;
+    }
+
+    void shareInvite() {
+        final String txt = "Vem correr comigo no Metal Racing! Abra o link com o app instalado:\n" + inviteLink() + "\n(Código da sala: " + onlineCode + ")";
+        act.runOnUiThread(() -> {
+            android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_SEND);
+            i.setType("text/plain"); i.putExtra(android.content.Intent.EXTRA_TEXT, txt);
+            act.startActivity(android.content.Intent.createChooser(i, "Convidar amigo"));
+        });
+    }
+
     void toast(String t) { toast = t; toastT = 2.5f; }
 
     void closeNet() { if (net != null) { net.close(); net = null; } leaveBudget(); }
@@ -262,6 +297,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         if (toastT > 0) toastT -= dt;
         for (int i = msgs.size() - 1; i >= 0; i--) { Object[] m = msgs.get(i); m[2] = (Float) m[2] - dt; if ((Float) m[2] <= 0f) msgs.remove(i); }
         turn += dt * 0.8f;
+        if (inviteCode != null) consumeInvite();
         if (net != null) net.update(dt);
         if ((st == St.LOBBY || (st == St.WORKSHOP && save.sandbox) || (st == St.PICK_CAR && save.sandbox) || (st == St.PICK_WEAPON && save.sandbox)) && net != null) lobbyUpdate();
         if (st != St.RACE || race == null) return;
@@ -1261,7 +1297,10 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
                 if (net.budget > 0 && button(c, "MONTAR MEU CARRO", bx, 164 * dp, bw2, 30 * dp, 0xFF00796B)) { save.sync(); go(St.WORKSHOP); }
                 textFit(c, "Aguardando o host iniciar…", bx, 208 * dp, 13, 0xFF90A4AE, Paint.Align.LEFT, bw2);
             }
-            if (button(c, "SAIR DA SALA", bx, H - 34 * dp, bw2, 34 * dp, 0xFF455A64)) { closeNet(); lobbyMode = 0; }
+            boolean inv = host && net.tr != null && net.tr.relay;
+            float hw = inv ? (bw2 - 6 * dp) / 2 : bw2;
+            if (inv && button(c, "CONVIDAR", bx, H - 34 * dp, hw, 34 * dp, 0xFF6A1B9A)) shareInvite();
+            if (button(c, "SAIR DA SALA", inv ? bx + hw + 6 * dp : bx, H - 34 * dp, hw, 34 * dp, 0xFF455A64)) { closeNet(); lobbyMode = 0; }
         }
     }
 
