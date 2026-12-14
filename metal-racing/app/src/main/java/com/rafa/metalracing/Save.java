@@ -23,6 +23,7 @@ final class Save {
     final int[][] wLvl = new int[4][4];
     final Loadout lo = new Loadout();
     String name = "Piloto";
+    final float[] ctlOff = new float[16];   // deslocamento (fração da tela) de cada botão da corrida em relação à posição padrão
     int control = 0; // 0 botões, 1 joystick, 2 inclinação
     int uiSize = 0;  // tamanho da interface: 0 automático, 1 menor, 2 maior (ScreenInfo.USER_SCALE)
     boolean autoGas = true, voice = true;
@@ -83,6 +84,7 @@ final class Save {
             cash = o.optInt("cash", cash); planet = o.optInt("planet"); div = o.optInt("div"); race = o.optInt("race");
             points = o.optInt("points"); maxPlanet = o.optInt("maxPlanet"); name = o.optString("name", name);
             control = o.optInt("control"); uiSize = Math.max(0, Math.min(2, o.optInt("uiSize"))); autoGas = o.optBoolean("autoGas", true); voice = o.optBoolean("voice", true);
+            JSONArray co = o.optJSONArray("ctlOff"); if (co != null) for (int i = 0; i < co.length() && i < ctlOff.length; i++) ctlOff[i] = (float) co.optDouble(i, 0);
             song = o.optInt("song"); musicVol = (float) o.optDouble("musicVol", 0.5); sfxVol = (float) o.optDouble("sfxVol", 0.8);
             relayHost = o.optString("relay", ""); lastPlace = o.optInt("lastPlace", 3);
             JSONArray a = o.optJSONArray("ownCh"); if (a != null) for (int i = 0; i < a.length() && i < ownChassis.length; i++) ownChassis[i] = a.getBoolean(i);
@@ -111,7 +113,7 @@ final class Save {
             o.put("cash", cash).put("planet", planet).put("div", div).put("race", race).put("points", points)
                     .put("maxPlanet", maxPlanet).put("name", name).put("control", control).put("uiSize", uiSize).put("autoGas", autoGas)
                     .put("voice", voice).put("song", song).put("musicVol", musicVol).put("sfxVol", sfxVol)
-                    .put("relay", relayHost).put("lastPlace", lastPlace).put("started", started);
+                    .put("ctlOff", new JSONArray(java.util.Arrays.toString(ctlOff))).put("relay", relayHost).put("lastPlace", lastPlace).put("started", started);
             JSONArray a = new JSONArray(); for (boolean b : ownChassis) a.put(b); o.put("ownCh", a);
             a = new JSONArray(); for (boolean[] r : ownWeapon) { JSONArray b = new JSONArray(); for (boolean x : r) b.put(x); a.put(b); } o.put("ownW", a);
             a = new JSONArray(); for (int[] r : wLvl) { JSONArray b = new JSONArray(); for (int x : r) b.put(x); a.put(b); } o.put("wLvl", a);

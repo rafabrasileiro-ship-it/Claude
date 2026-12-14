@@ -63,7 +63,9 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     // jogo
     Race race; Car me; int mode; // 0 campanha, 1 teste, 2 rede
     NetSession net;
-    boolean paused; String toast; float toastT;
+    boolean paused, editLayout; String toast; float toastT;
+    int dragCtl = -1; float dragX, dragY;
+    final RectF[] ctlDef = new RectF[C_COUNT];
     float finishShow;
     // podium
     List<Car> results; int gainPts, gainCash, gainPrize; String podiumMsg = "";
@@ -80,7 +82,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         density = dp = a.getResources().getDisplayMetrics().density;
         getHolder().addCallback(this);
         tp.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
-        for (int i = 0; i < C_COUNT; i++) ctlR[i] = new RectF();
+        for (int i = 0; i < C_COUNT; i++) { ctlR[i] = new RectF(); ctlDef[i] = new RectF(); }
         setFocusable(true);
         ann.voiceOn = save.voice;
         audio.sfxVol = save.sfxVol;
@@ -254,6 +256,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     // ================================================================ lógica
     void update(float dt) {
         ann.update(dt);
+        if (!paused) editLayout = false;
         if (toastT > 0) toastT -= dt;
         for (int i = msgs.size() - 1; i >= 0; i--) { Object[] m = msgs.get(i); m[2] = (Float) m[2] - dt; if ((Float) m[2] <= 0f) msgs.remove(i); }
         turn += dt * 0.8f;
@@ -439,7 +442,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     boolean handleTouch(MotionEvent e) {
         int a = e.getActionMasked();
         if (st == St.RACE && !paused) { raceTouch(e); return true; }
-        if (st == St.RACE && paused) { /* menu de pausa usa toques simples */ }
+        if (st == St.RACE && paused && editLayout) { layoutTouch(e); return true; }
         float x = e.getX() - ox, y = e.getY() - oy;   // toque no espaço da interface (área útil)
         if (a == MotionEvent.ACTION_DOWN) { downX = x; downY = y; lastY = y; dragging = false; }
         else if (a == MotionEvent.ACTION_MOVE) {
@@ -447,6 +450,29 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             if (dragging) { scroll -= y - lastY; scroll = Math.max(0, Math.min(maxScroll, scroll)); lastY = y; }
         } else if (a == MotionEvent.ACTION_UP) { if (!dragging) { tapX = x; tapY = y; } }
         return true;
+    }
+
+    /** Modo de reposicionar botões: arrastar um botão o move; toques soltos vão para os botões CONCLUÍDO / RESTAURAR. */
+    void layoutTouch(MotionEvent e) {
+        int a = e.getActionMasked();
+        float x = e.getX() - ox, y = e.getY() - oy;
+        if (a == MotionEvent.ACTION_DOWN) {
+            dragCtl = -1;
+            for (int k = C_PAUSE - 1; k >= 0 && dragCtl < 0; k--) {
+                if (k == C_GAS && save.autoGas) continue;
+                if ((k == C_L || k == C_R) && save.control != 0) continue;
+                RectF r = ctlR[k]; float m = 6 * dp;
+                if (x >= r.left - m && x <= r.right + m && y >= r.top - m && y <= r.bottom + m) dragCtl = k;
+            }
+            dragX = x; dragY = y;
+        } else if (a == MotionEvent.ACTION_MOVE && dragCtl >= 0) {
+            save.ctlOff[dragCtl * 2] += (x - dragX) / W; save.ctlOff[dragCtl * 2 + 1] += (y - dragY) / H;
+            dragX = x; dragY = y;
+            layoutControls();
+        } else if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) {
+            if (dragCtl >= 0) save.save(); else if (a == MotionEvent.ACTION_UP) { tapX = x; tapY = y; }
+            dragCtl = -1;
+        }
     }
 
     void raceTouch(MotionEvent e) {
@@ -496,7 +522,15 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         setCircle(C_UTIL, fx + 2 * d, fy - 82 * d, sr);
         setCircle(C_BRK, fx - 156 * d, fy + 22 * d, 34 * d);
         setCircle(C_GAS, fx - 156 * d, fy - 46 * d, 34 * d);
-        ctlR[C_PAUSE].set(W - 44 * dp, 2 * dp, W - 2 * dp, 44 * dp);
+        ctlR[C_PAUSE].set(W - 62 * dp, 2 * dp, W - 2 * dp, 34 * dp);
+        for (int k = 0; k < C_PAUSE; k++) {   // posições personalizadas (fração da tela), mantidas dentro da tela
+            ctlDef[k].set(ctlR[k]);
+            float ox_ = save.ctlOff[k * 2] * W, oy_ = save.ctlOff[k * 2 + 1] * H;
+            ctlR[k].offset(ox_, oy_);
+            float cx_ = Math.max(0, -ctlR[k].left) + Math.min(0, W - ctlR[k].right), cy_ = Math.max(0, -ctlR[k].top) + Math.min(0, H - ctlR[k].bottom);
+            ctlR[k].offset(cx_, cy_);
+            save.ctlOff[k * 2] = (ctlR[k].left - ctlDef[k].left) / W; save.ctlOff[k * 2 + 1] = (ctlR[k].top - ctlDef[k].top) / H;
+        }
         updateGestureExclusion();
     }
     void setCircle(int k, float cx, float cy, float r) { ctlR[k].set(cx - r, cy - r, cx + r, cy + r); }
@@ -507,7 +541,9 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         final boolean racing = st == St.RACE;
         final int vw = getWidth(), vh = getHeight();
         final int h = Math.min(vh, Math.round(200 * density));
-        final int wl = Math.round((ox + 200 * dp) / ts), wr = Math.round((ox + W - 250 * dp) / ts);
+        float lmax = 0, rmin = W;
+        for (int k = 0; k < C_PAUSE; k++) { if (ctlR[k].bottom < H * 0.5f) continue; if (ctlR[k].centerX() < W / 2f) lmax = Math.max(lmax, ctlR[k].right); else rmin = Math.min(rmin, ctlR[k].left); }
+        final int wl = Math.round((ox + lmax + 8 * dp) / ts), wr = Math.round((ox + rmin - 8 * dp) / ts);
         post(() -> {
             try {
                 java.util.ArrayList<android.graphics.Rect> r = new java.util.ArrayList<>();
@@ -1287,7 +1323,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         if (ann.lineT > 0 && ann.line != null) hint(c, ann.line, 0xFFFFCC80);
         for (Object[] m : msgs) hint(c, (String) m[0], (Integer) m[1]);
         // topo-direita: integridade, calor e velocidade (ao lado do botão de pausa)
-        float rx = W - 46 * dp - 8 * dp - 190 * dp, ry = m2;
+        float rx = W - 64 * dp - 6 * dp - 190 * dp, ry = m2;
         p.setColor(0x99000000); c.drawRoundRect(rr(rx, ry, rx + 190 * dp, ry + 78 * dp), 10 * dp, 10 * dp, p);
         int segs = 10; float fill = Math.max(0, me.hp) / me.maxHp;
         for (int i = 0; i < segs; i++) {
@@ -1302,7 +1338,8 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         text(c, (int) kmh + " km/h", rx + 180 * dp, ry + 71 * dp, 16, 0xFFFFFFFF, Paint.Align.RIGHT);
         // pausa
         p.setColor(0x99000000); c.drawRoundRect(ctlR[C_PAUSE], 10 * dp, 10 * dp, p);
-        text(c, "II", ctlR[C_PAUSE].centerX(), ctlR[C_PAUSE].centerY() + 7 * dp, 20, 0xFFFFFFFF, Paint.Align.CENTER);
+        p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(1.5f * dp); p.setColor(ctl[C_PAUSE] ? 0xFFFFD54F : 0x88FFFFFF); c.drawRoundRect(ctlR[C_PAUSE], 10 * dp, 10 * dp, p); p.setStyle(Paint.Style.FILL);
+        text(c, "PAUSE", ctlR[C_PAUSE].centerX(), ctlR[C_PAUSE].centerY() + 5 * dp, 13, 0xFFFFFFFF, Paint.Align.CENTER);
 
         drawControls(c);
 
@@ -1400,14 +1437,34 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     }
 
     void drawPause(Canvas c) {
+        if (editLayout) { drawEditLayout(c); return; }
         p.setStyle(Paint.Style.FILL); p.setColor(0xAA000000); c.drawRect(-ox, -oy, bufW - ox, bufH - oy, p);   // escurece o buffer inteiro
         text(c, "PAUSADO", W / 2f, 38 * dp, 32, 0xFFFFFFFF, Paint.Align.CENTER);
-        // 5 botões que se ajustam à altura disponível
-        float g = 8 * dp, y0 = 52 * dp, bh = Math.max(34 * dp, Math.min(46 * dp, (H - y0 - 4 * g) / 5f)), bw = Math.min(300 * dp, W * 0.6f), x = W / 2f - bw / 2;
-        if (button(c, "CONTINUAR", x, y0, bw, bh, 0xFFD84315)) paused = false;
+        // 6 botões que se ajustam à altura disponível
+        float g = 6 * dp, y0 = 50 * dp, bh = Math.max(30 * dp, Math.min(44 * dp, (H - y0 - 5 * g - 4 * dp) / 6f)), bw = Math.min(300 * dp, W * 0.6f), x = W / 2f - bw / 2;
+        if (button(c, "CONTINUAR", x, y0, bw, bh, 0xFFD84315)) { paused = false; editLayout = false; }
         if (button(c, "♪ " + music.title() + "  ▶▶", x, y0 + bh + g, bw, bh, 0xFF37474F)) music.next();
         if (button(c, "Controle: " + CTRL[save.control], x, y0 + (bh + g) * 2, bw, bh, 0xFF37474F)) { save.control = (save.control + 1) % 3; tiltBase = tilt; save.save(); }
         if (button(c, "Narrador: " + (save.voice ? "LIGADO" : "DESLIGADO"), x, y0 + (bh + g) * 3, bw, bh, 0xFF37474F)) { save.voice = !save.voice; ann.voiceOn = save.voice; save.save(); }
-        if (button(c, "ABANDONAR CORRIDA", x, y0 + (bh + g) * 4, bw, bh, 0xFF8E0000)) { paused = false; quitRace(); }
+        if (button(c, "REPOSICIONAR BOTÕES", x, y0 + (bh + g) * 4, bw, bh, 0xFF00796B)) { editLayout = true; dragCtl = -1; }
+        if (button(c, "ABANDONAR CORRIDA", x, y0 + (bh + g) * 5, bw, bh, 0xFF8E0000)) { paused = false; quitRace(); }
+    }
+
+    /** Tela de reposicionar: os botões aparecem onde estão e podem ser arrastados. */
+    void drawEditLayout(Canvas c) {
+        p.setStyle(Paint.Style.FILL); p.setColor(0x88000000); c.drawRect(-ox, -oy, bufW - ox, bufH - oy, p);
+        drawControls(c);
+        p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2f * dp);
+        for (int k = 0; k < C_PAUSE; k++) {
+            if (k == C_GAS && save.autoGas) continue;
+            if ((k == C_L || k == C_R) && save.control != 0) continue;
+            p.setColor(k == dragCtl ? 0xFFFFD54F : 0xCC69F0AE);
+            if (k == C_L || k == C_R) c.drawRoundRect(ctlR[k], 18 * dp, 18 * dp, p); else c.drawCircle(ctlR[k].centerX(), ctlR[k].centerY(), ctlR[k].width() / 2 + 2 * dp, p);
+        }
+        p.setStyle(Paint.Style.FILL);
+        text(c, "ARRASTE OS BOTÕES PARA O LUGAR QUE PREFERIR", W / 2f, 24 * dp, 15, 0xFFFFFFFF, Paint.Align.CENTER);
+        float bw = Math.min(190 * dp, W * 0.3f), bh = 36 * dp, y = 34 * dp, gap = 10 * dp;
+        if (button(c, "CONCLUÍDO", W / 2f - bw - gap / 2, y, bw, bh, 0xFF2E7D32)) { editLayout = false; save.save(); }
+        if (button(c, "RESTAURAR PADRÃO", W / 2f + gap / 2, y, bw, bh, 0xFF37474F)) { java.util.Arrays.fill(save.ctlOff, 0f); layoutControls(); save.save(); }
     }
 }
