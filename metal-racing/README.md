@@ -89,7 +89,7 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
 ### Reflexo no piso
-O piso de asfalto, gelo, óleo, metal, lava e ácido tem brilho especular em faixas que desliza com a câmera e cintila; é mais forte em óleo, gelo e metal, e nas curvas inclinadas.
+O piso tem brilho suave e fixo na pista (sem deslizar nem cintilar), como asfalto polido; mais forte em óleo, gelo e metal.
 
 ### Texturas e curvas inclinadas
 Chão, asfalto, zonas (gelo, lama, lava, ácido, metal) e muros têm textura. Nas curvas inclinadas as laterais são desenhadas antes de todas as superfícies, então nada aparece através da pista.
