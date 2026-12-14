@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v34
+**Pneus simétricos na rotação**: os pneus agora ficam quase inteiramente fora da carroceria. Antes, o trecho embutido no corpo aparecia por cima no lado da câmera e sumia atrás dele no lado oposto, então um lado parecia mais largo e, ao girar, os dois trocavam de repente. Agora os dois lados têm a mesma largura em qualquer ângulo.
+
 ### v33
 **Pneus rentes à carroceria**: a face externa dos pneus agora fica rente ao flanco do carro (antes passava para fora, principalmente nos buggies), então a forma do conjunto carroceria + pneus se mantém em qualquer rotação.
 

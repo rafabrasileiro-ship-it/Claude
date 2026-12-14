@@ -563,8 +563,9 @@ final class CarArt {
 
     private void wheels(float side, boolean near) {
         float wr = sp.wheelR, ww = sp.wheelW, gz = base - sp.ride;
-        // pneus rentes à carroceria: a face externa fica a ~0,1 do flanco da carroceria (não "salta" para fora em nenhum ângulo)
-        float outer = Math.min(W / 2f + 0.045f, bw / 2f + 0.10f);
+        // pneus quase inteiramente fora da carroceria: o trecho embutido no corpo some atrás dele no lado distante mas aparece por cima no lado
+        // próximo, e isso fazia os pneus de um lado parecerem mais largos que os do outro. Com o embutido mínimo, os dois lados ficam iguais.
+        float outer = Math.min(bw / 2f - 0.06f + ww, W / 2f + 0.30f);
         float oy = side * (outer - ww / 2f), face = side * (outer + 0.005f);
         if (sp.tracks) {
             float xa = sp.trackA * L, xb = sp.trackB * L, mid = (xa + xb) / 2f, tl = xb - xa;
