@@ -299,6 +299,38 @@ final class Renderer {
         path.close(); p.setStyle(Paint.Style.FILL); p.setColor(color); cv.drawPath(path, p);
     }
 
+    /** Índices da pista do nível mais baixo ao mais alto (pista de dois níveis: a laje de cima é pintada por último). */
+    private int[] ordCache; private Track ordFor;
+    private int[] levelOrder(Track t) {
+        if (ordFor == t && ordCache != null) return ordCache;
+        Integer[] a = new Integer[t.n];
+        for (int i = 0; i < t.n; i++) a[i] = i;
+        java.util.Arrays.sort(a, (u, v) -> {
+            float zu = Math.round(t.rampZ[u] * 2f), zv = Math.round(t.rampZ[v] * 2f);
+            return zu != zv ? Float.compare(zu, zv) : Integer.compare(u, v);
+        });
+        int[] o = new int[t.n];
+        for (int i = 0; i < t.n; i++) o[i] = a[i];
+        ordFor = t; ordCache = o;
+        return o;
+    }
+
+    private void drawWall(Canvas cv, Track t, int i) {
+        int n = t.n, j = (i + 1) % n;
+        float cx = sx(t.px[i], t.py[i]), cy = sy(t.px[i], t.py[i], t.kind == 3 ? t.rampZ[i] : 0f);
+        if (cx < -60 * dp - 20 * S || cx > W + 60 * dp + 20 * S || cy < -300 || cy > H + 300) return;
+        if (t.open[i] || i == t.loopIdx) return;
+        for (int side = -1; side <= 1; side += 2) {
+            float hw = t.halfW * side;
+            float x0 = t.px[i] + t.nx[i] * hw, y0 = t.py[i] + t.ny[i] * hw, x1 = t.px[j] + t.nx[j] * hw, y1 = t.py[j] + t.ny[j] * hw;
+            boolean ri = t.zone[i] == Track.RAMP || t.zone[i] == Track.HILL, rj = t.zone[j] == Track.RAMP || t.zone[j] == Track.HILL;
+            float zz0 = (ri ? t.rampZ[i] : 0) + t.bankZ(i, hw), zz1 = (rj ? t.rampZ[j] : ri ? t.rampZ[i] : 0) + t.bankZ(j, hw);
+            int col = (i / 4) % 2 == 0 ? 0xFFB71C1C : 0xFFECEFF1;
+            poly(cv, shade(col, side > 0 ? 0.85f : 1.0f), sx(x0, y0), sy(x0, y0, zz0 + 1.3f), sx(x1, y1), sy(x1, y1, zz1 + 1.3f), sx(x1, y1), sy(x1, y1, zz1), sx(x0, y0), sy(x0, y0, zz0));
+            texOver(cv, T_WALL, 0f, true);
+        }
+    }
+
     // ---------------------------------------------------------------- corrida
     void drawRace(Canvas cv, Race r, Car focus, float dt, double now) {
         prepare(r);
@@ -307,7 +339,7 @@ final class Renderer {
         for (int i = 0; i < r.cars.size(); i++) r.cars.get(i).pose(alpha);
         Track t = r.track; Catalog.Planet pl = r.pl;
         float fx0 = focus.ix, fy0 = focus.iy;
-        float tx = fx0 + focus.vx * 0.45f, ty = fy0 + focus.vy * 0.45f, tz = Math.max(0f, focus.iz) * 0.55f;   // acompanha também a altura
+        float tx = fx0 + focus.vx * 0.45f, ty = fy0 + focus.vy * 0.45f, tz = t.kind == 3 ? focus.iz : Math.max(0f, focus.iz) * 0.55f;   // acompanha também a altura
         float zt = 1f;
         if (t.loopIdx >= 0) {
             int rel = t.wrap(focus.idx - t.loopIdx + t.n / 2) - t.n / 2;
@@ -344,10 +376,12 @@ final class Renderer {
         }
         // pista
         int n = t.globe ? 0 : t.n;
-        for (int pass = 0; pass < 2; pass++) for (int i = 0; i < n; i++) {
+        int[] ord = t.kind == 3 ? levelOrder(t) : null;   // pista de dois níveis: do nível mais baixo ao mais alto
+        for (int pp = 0; pp < (ord != null ? 1 : 2); pp++) for (int ii = 0; ii < n; ii++) for (int sub = 0; sub < (ord != null ? 2 : 1); sub++) {
+            int i = ord != null ? ord[ii] : ii, pass = ord != null ? sub : pp;
             if (i == t.loopIdx) continue;   // entre o pé da entrada e o da saída do looping não há pista (a fita faz a ligação)
             int j = (i + 1) % n;
-            float cx = sx(t.px[i], t.py[i]), cy = sy(t.px[i], t.py[i], 0);
+            float cx = sx(t.px[i], t.py[i]), cy = sy(t.px[i], t.py[i], t.kind == 3 ? t.rampZ[i] : 0f);
             if (cx < -200 * dp - 30 * S || cx > W + 200 * dp + 30 * S || cy < -30 * S - 100 || cy > H + 30 * S + 100) continue;
             int z = t.zone[i];
             if (z == Track.GAP) {
@@ -384,8 +418,10 @@ final class Renderer {
             if (pass == 0) {   // 1ª passada: todas as laterais (o "casco" sob a pista) antes de qualquer superfície, para nada transparecer por cima
                 if (!(rise || banked)) continue;
                 int ds = shade(base, 0.55f), dd = shade(base, 0.7f);
-                poly(cv, ds, sx(lx0, ly0), sy(lx0, ly0, zl0), sx(lx1, ly1), sy(lx1, ly1, zl1), sx(lx1, ly1), sy(lx1, ly1, 0), sx(lx0, ly0), sy(lx0, ly0, 0)); seam(cv, ds); texOver(cv, T_ASPH, 0f, true);
-                poly(cv, dd, sx(rx0, ry0), sy(rx0, ry0, zr0), sx(rx1, ry1), sy(rx1, ry1, zr1), sx(rx1, ry1), sy(rx1, ry1, 0), sx(rx0, ry0), sy(rx0, ry0, 0)); seam(cv, dd); texOver(cv, T_ASPH, 0f, true);
+                float tk = t.kind == 3 ? 1.4f : 0f;   // pista de dois níveis: a laje tem espessura (nos outros mapas a lateral desce até o chão)
+                float bl0 = t.kind == 3 ? zl0 - tk : 0f, bl1 = t.kind == 3 ? zl1 - tk : 0f, br0 = t.kind == 3 ? zr0 - tk : 0f, br1 = t.kind == 3 ? zr1 - tk : 0f;
+                poly(cv, ds, sx(lx0, ly0), sy(lx0, ly0, zl0), sx(lx1, ly1), sy(lx1, ly1, zl1), sx(lx1, ly1), sy(lx1, ly1, bl1), sx(lx0, ly0), sy(lx0, ly0, bl0)); seam(cv, ds); texOver(cv, T_ASPH, 0f, true);
+                poly(cv, dd, sx(rx0, ry0), sy(rx0, ry0, zr0), sx(rx1, ry1), sy(rx1, ry1, zr1), sx(rx1, ry1), sy(rx1, ry1, br1), sx(rx0, ry0), sy(rx0, ry0, br0)); seam(cv, dd); texOver(cv, T_ASPH, 0f, true);
                 continue;
             }
             poly(cv, base, sx(lx0, ly0), sy(lx0, ly0, zl0), sx(lx1, ly1), sy(lx1, ly1, zl1), sx(rx1, ry1), sy(rx1, ry1, zr1), sx(rx0, ry0), sy(rx0, ry0, zr0));
@@ -418,38 +454,26 @@ final class Renderer {
                     poly(cv, c % 2 == 0 ? 0xFFFFFFFF : 0xFF111111, sx(x0, y0), sy(x0, y0, 0), sx(x1, y1), sy(x1, y1, 0), sx(x1 + t.tx[0] * d, y1 + t.ty[0] * d), sy(x1, y1, 0), sx(x0 + t.tx[0] * d, y0 + t.ty[0] * d), sy(x0, y0, 0));
                 }
             }
+            if (ord != null && pass == 1) drawWall(cv, t, i);
         }
         // paredes
-        for (int i = 0; i < n; i++) {
-            int j = (i + 1) % n;
-            float cx = sx(t.px[i], t.py[i]), cy = sy(t.px[i], t.py[i], 0);
-            if (cx < -60 * dp - 20 * S || cx > W + 60 * dp + 20 * S || cy < -300 || cy > H + 300) continue;
-            if (t.open[i] || i == t.loopIdx) continue;
-            for (int side = -1; side <= 1; side += 2) {
-                float hw = t.halfW * side;
-                float x0 = t.px[i] + t.nx[i] * hw, y0 = t.py[i] + t.ny[i] * hw, x1 = t.px[j] + t.nx[j] * hw, y1 = t.py[j] + t.ny[j] * hw;
-                boolean ri = t.zone[i] == Track.RAMP || t.zone[i] == Track.HILL, rj = t.zone[j] == Track.RAMP || t.zone[j] == Track.HILL;
-                float zz0 = (ri ? t.rampZ[i] : 0) + t.bankZ(i, hw), zz1 = (rj ? t.rampZ[j] : ri ? t.rampZ[i] : 0) + t.bankZ(j, hw);
-                int col = (i / 4) % 2 == 0 ? 0xFFB71C1C : 0xFFECEFF1;
-                poly(cv, shade(col, side > 0 ? 0.85f : 1.0f), sx(x0, y0), sy(x0, y0, zz0 + 1.3f), sx(x1, y1), sy(x1, y1, zz1 + 1.3f), sx(x1, y1), sy(x1, y1, zz1), sx(x0, y0), sy(x0, y0, zz0));
-                texOver(cv, T_WALL, 0f, true);
-            }
-        }
+        for (int i = 0; i < n && ord == null; i++) drawWall(cv, t, i);
         // pickups e hazards
         for (int i = 0; i < r.pickOn.length; i++) {
             if (!r.pickOn[i] || t.globe) continue;
             int idx = t.pkIdx[i];
             float x = t.px[idx] + t.nx[idx] * t.pkOff[i], y = t.py[idx] + t.ny[idx] * t.pkOff[i];
-            float cx = sx(x, y), cy = sy(x, y, 0.8f + (float) Math.sin(now * 3 + i) * 0.3f);
+            float pz = t.kind == 3 ? t.rampZ[idx] : 0f;
+            float cx = sx(x, y), cy = sy(x, y, pz + 0.8f + (float) Math.sin(now * 3 + i) * 0.3f);
             int pt = t.pkType[i];
-            p.setStyle(Paint.Style.FILL); p.setColor(0x44000000); oval(cv, cx - 1.6f * S, sy(x, y, 0) - 0.5f * S, cx + 1.6f * S, sy(x, y, 0) + 0.5f * S);
+            p.setStyle(Paint.Style.FILL); p.setColor(0x44000000); oval(cv, cx - 1.6f * S, sy(x, y, pz) - 0.5f * S, cx + 1.6f * S, sy(x, y, pz) + 0.5f * S);
             p.setColor(pt == 0 ? 0xFF66BB6A : pt == 1 ? 0xFFEF5350 : 0xFF29B6F6);
             cv.drawCircle(cx, cy - S, 1.3f * S, p);
             tp.setColor(0xFFFFFFFF); tp.setTextAlign(Paint.Align.CENTER); tp.setTextSize(1.7f * S);
             cv.drawText(pt == 0 ? "$" : pt == 1 ? "+" : "A", cx, cy - S + 0.6f * S, tp);
         }
         for (int i_h = 0; i_h < r.hazards.size(); i_h++) { Race.Hazard h = r.hazards.get(i_h);
-            float cx = sx(h.x, h.y), cy = sy(h.x, h.y, 0);
+            float cx = sx(h.x, h.y), cy = sy(h.x, h.y, h.z);
             if (cx < -20 * S || cx > W + 20 * S || cy < -12 * S || cy > H + 12 * S) continue;
             if (h.type == Race.H_MINE) {
                 p.setStyle(Paint.Style.FILL); p.setColor(0xFF263238); oval(cv, cx - 1.4f * S, cy - 0.7f * S, cx + 1.4f * S, cy + 0.7f * S);
@@ -1035,7 +1059,7 @@ final class Renderer {
         if (tk.bankSgn != 0 || tk.hillStart >= 0 || tk.kind != 0) {
             tk.project(x, y, c.idx, shP);
             int bi = tk.wrap(shP.idx);
-            if (c.z > -0.5f) { float g = tk.groundZ(shP); if (g > -50f) gz = Math.max(0f, g); }
+            if (c.z > -0.5f || tk.kind == 3) { float g = tk.groundZ(shP); if (g > -50f) gz = tk.kind == 3 ? g : Math.max(0f, g); }
             float b = tk.bankSgn != 0 ? tk.bank[bi] : 0f;
             if (b > 0.02f && c.z > -0.5f && Math.abs(z - gz) < 1.5f) { slope = -tk.bankSgn * Track.BANK_H * b / (2f * tk.halfW); bnx = tk.nx[bi]; bny = tk.ny[bi]; }
         }
@@ -1043,11 +1067,11 @@ final class Renderer {
         p.setStyle(Paint.Style.FILL); p.setColor(0x55000000);
         float sh = 1f / (1f + Math.max(0, z - gz) * 0.12f) * CarArt.spec(c.ch).L / 4.4f;
         oval(cv, sx0 - 3.4f * S * sh, sy0 - 1.3f * S * sh, sx0 + 3.4f * S * sh, sy0 + 1.3f * S * sh);
-        if (z < -1) return;
+        if (z < (tk.kind == 3 ? gz - 8f : -1f)) return;
         if (c.inLoop && c.onScrew) drawScrewCar(cv, r.track, x, y, z, yaw, c, now);
         else if (c.inLoop || c.loopFail || Math.abs(c.ipitch) > 0.02f) drawTiltedCar(cv, x, y, z, yaw, c.ipitch, r.track.loopDir, c, now);
         else if (slope != 0f) drawBankedCar(cv, x, y, z, yaw, slope, bnx, bny, c, now);
-        else drawCarModel(cv, x, y, Math.max(z, 0f), yaw, c.lo, c.color, now, c.invuln > 0 && ((int) (now * 12) % 2 == 0));
+        else drawCarModel(cv, x, y, tk.kind == 3 ? z : Math.max(z, 0f), yaw, c.lo, c.color, now, c.invuln > 0 && ((int) (now * 12) % 2 == 0));
         // efeitos de estado
         float cx = sx(x, y), cy = sy(x, y, z + 1f);
         if (c.shieldT > 0) { p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2.5f * dp); p.setColor(0xAA40C4FF); oval(cv, cx - 4 * S, cy - 2.4f * S, cx + 4 * S, cy + 2.4f * S); }

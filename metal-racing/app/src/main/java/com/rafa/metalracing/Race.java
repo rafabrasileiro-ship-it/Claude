@@ -11,10 +11,10 @@ final class Race {
     static final int SFX_SHOT = 0, SFX_MISSILE = 1, SFX_BOOM = 2, SFX_PICK = 3, SFX_HIT = 4, SFX_NITRO = 5, SFX_BEEP = 6, SFX_GO = 7, SFX_RAIL = 8, SFX_EMP = 9;
 
     static final class Proj {
-        int type, owner, target = -1, bounces; float x, y, z, vx, vy, vz, ttl, mul = 1f; boolean alive = true; int hitMask;
+        int type, owner, target = -1, bounces; float fl, x, y, z, vx, vy, vz, ttl, mul = 1f; boolean alive = true; int hitMask;
     }
     static final class Hazard {
-        int type, owner; float x, y, r, ttl, arm, mul = 1f; boolean ownerLeft;
+        int type, owner; float x, y, z, r, ttl, arm, mul = 1f; boolean ownerLeft;
     }
 
     interface Listener {
@@ -155,7 +155,7 @@ final class Race {
                 projs.add(p); sfx(SFX_MISSILE);
             } else if (w == Catalog.W_MORTAR) {
                 for (int k = 0; k < 2; k++) {
-                    Proj p = new Proj(); p.type = P_MORTAR; p.owner = c.id; p.x = x + fx * 2f; p.y = y + fy * 2f; p.z = c.z + 1f;
+                    Proj p = new Proj(); p.type = P_MORTAR; p.fl = c.z; p.owner = c.id; p.x = x + fx * 2f; p.y = y + fy * 2f; p.z = c.z + 1f;
                     float spread = (k == 0 ? -0.08f : 0.08f);
                     float a = yaw + spread;
                     p.vx = (float) Math.cos(a) * (sp + 38f); p.vy = (float) Math.sin(a) * (sp + 38f); p.vz = 12f + k * 2f; p.ttl = 4f;
@@ -183,7 +183,7 @@ final class Race {
                 }
                 boomSmall(x, y);
             } else {
-                Hazard h = new Hazard(); h.owner = c.id; h.x = x - fx * 3.4f; h.y = y - fy * 3.4f;
+                Hazard h = new Hazard(); h.z = c.z; h.owner = c.id; h.x = x - fx * 3.4f; h.y = y - fy * 3.4f;
                 if (w == Catalog.W_MINE) { h.type = H_MINE; h.r = 2.8f; h.ttl = 40f; h.arm = 0.4f; }
                 else if (w == Catalog.W_OIL) { h.type = H_OIL; h.r = 2.75f; h.ttl = 4f; h.x = x - fx * 8f; h.y = y - fy * 8f; }
                 else { h.type = H_NAPALM; h.r = 5.0f; h.ttl = 4f; }
@@ -242,6 +242,7 @@ final class Race {
         c.inLoop = false; c.onScrew = false; c.loopFail = false; c.loopCrash = false;
         track.project(track.px[i], track.py[i], i, c.pr);
         c.place(track.px[i], track.py[i], track.headingAt(i));
+        if (track.kind == 3) c.z = track.rampZ[i];
         c.vx = (float) Math.cos(c.yaw) * 14f; c.vy = (float) Math.sin(c.yaw) * 14f;
         c.hp = c.maxHp; c.alive = true; c.invuln = 2.2f;
         c.fell = false; c.idx = i;
@@ -251,13 +252,14 @@ final class Race {
         c.heat = 0; c.overheated = false;
     }
 
+    float exZ;   // altura do evento que explode (só a pista de dois níveis usa)
     void explode(float x, float y, float r, float dmgAmt, int owner, boolean selfHit, float launch) {
         boom(x, y, r);
         for (int i_c = 0; i_c < cars.size(); i_c++) { Car c = cars.get(i_c);
             if (!c.alive) continue;
             if (c.id == owner && !selfHit) continue;
             float d = (float) Math.hypot(c.x - x, c.y - y);
-            if (d > r + 1.2f) continue;
+            if (d > r + 1.2f || track.kind == 3 && Math.abs(c.z - exZ) > 5f) continue;
             float f = 1f - Math.min(1f, d / (r + 1.2f)) * 0.55f;
             dmg(c, dmgAmt * f, Car.EXPL, owner, 0);
             float nx = d > 0.1f ? (c.x - x) / d : 0f, ny = d > 0.1f ? (c.y - y) / d : 1f;
@@ -319,7 +321,7 @@ final class Race {
         if (d > track.n / 2f) d -= track.n; else if (d < -track.n / 2f) d += track.n;
         c.progress += d; c.lastF = c.pr.idxF;
         int z = track.zoneAt(c.idx);
-        if (c.z > -0.5f && z != Track.GAP && z != Track.RAMP && Math.abs(c.pr.d) < track.halfW) c.lastSafe = c.idx;
+        if (c.z > (track.kind == 3 ? track.rampZ[c.idx] : 0f) - 0.5f && z != Track.GAP && z != Track.RAMP && Math.abs(c.pr.d) < track.halfW) c.lastSafe = c.idx;
     }
 
     /** Cliente: reposiciona o carro local após respawn ordenado pelo host. */
@@ -370,6 +372,7 @@ final class Race {
             Proj p = projs.get(i);
             if (!p.alive) { projs.remove(i); continue; }
             float ox = p.x, oy = p.y;
+            exZ = p.type == P_MORTAR ? p.fl : p.z - 0.9f;
             p.ttl -= dt;
             if (p.type == P_MISSILE) {
                 Car t = p.target >= 0 ? byId(p.target) : null;
@@ -387,8 +390,8 @@ final class Race {
             }
             if (p.type == P_MORTAR) {
                 p.vz -= g * dt; p.z += p.vz * dt;
-                if (p.z <= 0.2f && p.vz < 0) {
-                    p.bounces++; p.z = 0.2f; p.vz = Math.max(5f, -p.vz * 0.55f); p.vx *= 0.72f; p.vy *= 0.72f;
+                if (p.z <= p.fl + 0.2f && p.vz < 0) {
+                    p.bounces++; p.z = p.fl + 0.2f; p.vz = Math.max(5f, -p.vz * 0.55f); p.vx *= 0.72f; p.vy *= 0.72f;
                     if (p.bounces >= 3) { explode(p.x, p.y, 8f, 34f * p.mul, p.owner, false, 5f); p.alive = false; continue; }
                 }
             }
@@ -400,7 +403,7 @@ final class Race {
             for (int i_c = 0; i_c < cars.size(); i_c++) { Car c = cars.get(i_c);
                 if (c.id == p.owner || !c.alive) continue;
                 if (p.type == P_MORTAR) {
-                    if (p.z < 3.5f && Math.hypot(c.x - p.x, c.y - p.y) < 4.5f) { explode(p.x, p.y, 8f, 34f * p.mul, p.owner, false, 5f); p.alive = false; break; }
+                    if (p.z - p.fl < 3.5f && p.z > p.fl - 3f && Math.hypot(c.x - p.x, c.y - p.y) < 4.5f) { explode(p.x, p.y, 8f, 34f * p.mul, p.owner, false, 5f); p.alive = false; break; }
                     continue;
                 }
                 if (Math.abs(c.z + 0.8f - p.z) > 4f) continue;
@@ -429,9 +432,10 @@ final class Race {
         for (int i = hazards.size() - 1; i >= 0; i--) {
             Hazard h = hazards.get(i);
             h.ttl -= dt; if (h.arm > 0) h.arm -= dt;
+            exZ = h.z;
             if (h.ttl <= 0) { hazards.remove(i); continue; }
             for (int i_c = 0; i_c < cars.size(); i_c++) { Car c = cars.get(i_c);
-                if (!c.alive || c.z > 2.5f) continue;
+                if (!c.alive || (track.kind == 3 ? Math.abs(c.z - h.z) > 4f : c.z > 2.5f)) continue;
                 float d = (float) Math.hypot(c.x - h.x, c.y - h.y);
                 if (h.type == H_MINE) {
                     if (h.arm <= 0 && d < h.r + 0.8f && (c.id != h.owner || h.ttl < 38.5f)) {
@@ -461,7 +465,7 @@ final class Race {
             int idx = track.pkIdx[i];
             float px = track.px[idx] + track.nx[idx] * track.pkOff[i], py = track.py[idx] + track.ny[idx] * track.pkOff[i];
             for (int i_c = 0; i_c < cars.size(); i_c++) { Car c = cars.get(i_c);
-                if (!c.alive || c.z > 2f || Math.hypot(c.x - px, c.y - py) > 3.4f) continue;
+                if (!c.alive || c.z - (track.kind == 3 ? track.rampZ[idx] : 0f) > 2f || Math.hypot(c.x - px, c.y - py) > 3.4f) continue;
                 pickOn[i] = false; pickT[i] = 12f;
                 int t = track.pkType[i];
                 sfx(SFX_PICK);

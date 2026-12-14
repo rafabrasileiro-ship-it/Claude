@@ -149,6 +149,7 @@ final class Car {
         tr.project(x, y, idx, pr);
         idx = pr.idx;
         int zone = tr.zoneAt(idx);
+        float lv = tr.kind == 3 ? tr.rampZ[idx] : 0f;   // pista de dois níveis: as alturas de referência são relativas ao nível da laje
         float gz = overWall && !grounded ? -100f : tr.groundZ(pr);   // fora dos limites (por cima da mureta) não existe chão
         surface = zone;
         if (z <= gz + 0.05f) {
@@ -213,7 +214,7 @@ final class Car {
             float tr0 = turn * steer * Math.min(1f, Math.abs(vf) / 9f) * (vf >= 0 ? 1f : -1f) / (1f + 0.45f * speedRatio);
             if (brake > 0 && vf > top * 0.4f) tr0 *= 1f + turnIn;
             if (!spinning) yaw += tr0 * dt;
-            float bk = tr.bankSgn != 0 && z > -0.5f ? tr.bank[idx] : 0f;
+            float bk = tr.bankSgn != 0 && z > lv - 0.5f ? tr.bank[idx] : 0f;
             float assist = 0f;
             if (bk > 0.01f) {
                 // contramão: o carro virado contra o sentido da pista vê a curva ao contrário (sinal da curvatura e direção-alvo invertidos)
@@ -273,11 +274,11 @@ final class Car {
             tr.project(x, y, idx, pr);
             float ngz = tr.groundZ(pr);
             if (ngz < z - 0.05f && ngz < -50f) { grounded = false; vz = Math.max(0f, climb); }
-            else if (ngz < z - 0.3f && z > -0.5f) { grounded = false; vz = Math.max(0f, climb); }   // crista do morro: decola
+            else if (ngz < z - 0.3f && z > lv - 0.5f) { grounded = false; vz = Math.max(0f, climb); }   // crista do morro: decola
             else { z = ngz; climb = dt > 0 ? (ngz - prevZ) / dt : 0f; if (climb < 0) climb = 0; }
         }
-        if (grounded && z > -0.5f) climbDecay(dt);
-        if (alive && (z < -7f || (overWall && z < -1.2f))) { fell = true; hp = 0; }
+        if (grounded && z > lv - 0.5f) climbDecay(dt);
+        if (alive && (z < lv - 7f || (overWall && z < lv - 1.2f))) { fell = true; hp = 0; }
 
         // paredes
         tr.project(x, y, idx, pr);
@@ -288,7 +289,7 @@ final class Car {
         if (grounded) overWall = false;
         else if (high && Math.abs(pr.d) > tr.halfW + 0.2f) overWall = true;
         else if (overWall && Math.abs(pr.d) <= tr.halfW) overWall = false;   // voltou para cima da pista
-        boolean wallsHere = !tr.open[tr.wrap(idx)] && z > -1f && !loopFail && !high && !overWall;
+        boolean wallsHere = !tr.open[tr.wrap(idx)] && z > lv - 1f && !loopFail && !high && !overWall;
         if (wallsHere && Math.abs(pr.d) > lim) {
             float sgn = pr.d > 0 ? 1f : -1f;
             float onx = tr.nx[idx] * sgn, ony = tr.ny[idx] * sgn;
@@ -310,7 +311,7 @@ final class Car {
                 }
             }
         }
-        if (grounded && zone != Track.GAP && zone != Track.RAMP && z > -0.5f && !loopFail && !tr.inLoopZone(idx)) lastSafe = idx;
+        if (grounded && zone != Track.GAP && zone != Track.RAMP && z > lv - 0.5f && !loopFail && !tr.inLoopZone(idx)) lastSafe = idx;
 
         // progresso
         float d = pr.idxF - lastF;

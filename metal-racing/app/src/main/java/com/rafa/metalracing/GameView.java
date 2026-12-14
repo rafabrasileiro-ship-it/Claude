@@ -360,11 +360,13 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
 
     // ---------------------------------------------------------------- iniciar/terminar corrida
     void startRace(int m) {
+        final boolean twoLvl = m == 4;   // 4 = pista de teste de dois níveis (espirais de descida e subida); é um teste como o 1
+        if (twoLvl) m = 1;
         mode = m; finishing = false; paused = false; acc = 0; steerSmooth = 0; finishShow = 0; rd.clearFx();
         if (m == 2) return;
         int pl = save.planet, dv = save.div, rc = save.race;
         int laps = m == 3 ? 100000 : m == 1 ? 2 : 4;
-        race = new Race(pl, dv, rc + (m == 1 ? 1 : 0), false, System.nanoTime(), laps, m == 1 ? 1 : m == 3 ? 2 : 0);   // 1 = pista de teste (looping, curva inclinada, morro); 3 = Globo da Morte
+        race = new Race(pl, dv, rc + (m == 1 ? 1 : 0), false, System.nanoTime(), laps, twoLvl ? 3 : m == 1 ? 1 : m == 3 ? 2 : 0);   // 1 = pista de teste (looping, curva inclinada, morro); 3 = Globo da Morte
         me = new Car(0, save.name, save.lo.copy(), NetSession.SLOT_COLORS[0]);
         me.human = true; me.local = true;
         int grid = Math.max(0, Math.min(3, 4 - save.lastPlace));
@@ -762,7 +764,9 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             if (button(c, "◀ Planeta", x2, y0, hw, bh, 0xFF37474F) && save.planet > 0) { save.planet--; save.div = 0; save.race = 0; save.points = 0; save.save(); }
             if (button(c, "Planeta ▶", x2 + hw + 8 * dp, y0, hw, bh, 0xFF37474F) && save.planet < save.maxPlanet) { save.planet++; save.div = 0; save.race = 0; save.points = 0; save.save(); }
         }
-        if (button(c, "PISTA DE TESTE", x2, y0 + bh + g, w2, bh, 0xFF00897B)) startRace(1);
+        float hw2 = (w2 - 8 * dp) / 2;
+        if (button(c, "PISTA DE TESTE", x2, y0 + bh + g, hw2, bh, 0xFF00897B)) startRace(1);
+        if (button(c, "DOIS NÍVEIS", x2 + hw2 + 8 * dp, y0 + bh + g, hw2, bh, 0xFF00695C)) startRace(4);
         if (button(c, "GLOBO DA MORTE", x2, y0 + (bh + g) * 2, w2, bh, 0xFFB71C1C)) startRace(3);
     }
 
@@ -1415,7 +1419,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             int n = (int) Math.ceil(race.countdown);
             hint(c, n > 0 ? String.valueOf(n) : "GO!", 0xFFFFD54F, 40);
         } else if (race.time < 1.2f) hint(c, "VAI!", 0xFF69F0AE, 36);
-        if (!me.alive) hint(c, me.fell ? "FORA DA PISTA!" : me.loopCrash ? (race.track.globe ? "BATEU NA GAIOLA!" : "SEM VELOCIDADE PARA O LOOPING!") : "DESTRUÍDO!", 0xFFFF5252);
+        if (!me.alive) hint(c, me.fell ? "FORA DA PISTA!" : me.loopCrash && race.track.globe ? "BATEU NA GAIOLA!" : "DESTRUÍDO!", 0xFFFF5252);
         if (me.finished) hint(c, "BANDEIRADA! " + ordinal(me.place), 0xFFFFD54F);
         if (me.alive && me.speed() > 6 && race.phase == 1 && !race.track.globe) {
             int i = me.idx; float dot = (me.vx * race.track.tx[i] + me.vy * race.track.ty[i]) / me.speed();
@@ -1427,30 +1431,9 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             float vf = (float) Math.sqrt(5f * gg * Car.GLOBE_R) * 3.6f;
             hint(c, "GLOBO DA MORTE · volta completa na vertical a partir de " + (int) Math.ceil(vf) + " km/h", kmh >= vf ? 0xFF69F0AE : 0xFFFFD54F);
         }
-        if (tr.bankSgn != 0 && me.alive && race.phase == 1) {
-            int d = tr.bankStart - me.idx;
-            if (d > -2 && d < 45) {
-                float vi = tr.bankIdealSpeed(gg) * 3.6f;
-                hint(c, "CURVA INCLINADA · sem esterçar a " + (int) vi + " km/h  (mais rápido: sobe · mais lento: desce)", Math.abs(kmh - vi) < vi * 0.12f ? 0xFF69F0AE : 0xFFFFD54F);
-            }
-        }
         if (tr.hillStart >= 0 && me.alive && race.phase == 1) {
             int d = tr.hillStart - me.idx;
             if (d > -2 && d < 45) hint(c, "MORRO À FRENTE · subida longa e alta, descida íngreme (em alta velocidade o carro decola no topo)", 0xFFFFD54F);
-        }
-        if (tr.screwIdx >= 0 && me.alive && !me.inLoop && race.phase == 1) {
-            int d = tr.screwIdx - me.idx;
-            if (d > -2 && d < 55) {
-                boolean ok = kmh >= race.screwVmin() * 3.6f;
-                hint(c, "PARAFUSO À FRENTE · mínimo " + (int) Math.ceil(race.screwVmin() * 3.6f) + " km/h · a saída segue na mesma reta", ok ? 0xFF69F0AE : 0xFFFFD54F);
-            }
-        }
-        if (tr.loopIdx >= 0 && me.alive && !me.inLoop && race.phase == 1) {
-            int d = tr.loopIdx - me.idx;
-            if (d > -2 && d < 55) {
-                boolean ok = kmh >= race.loopVmin() * 3.6f;
-                hint(c, "LOOPING À FRENTE · mínimo " + (int) Math.ceil(race.loopVmin() * 3.6f) + " km/h · a saída é na reta ao lado", ok ? 0xFF69F0AE : 0xFFFFD54F);
-            }
         }
     }
 

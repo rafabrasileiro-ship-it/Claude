@@ -128,6 +128,8 @@ final class Track {
         this.halfW = 12f;
         float[][] pts = null;
         int jogL = -1, jogDir = 1;
+        float[] lv3 = null;
+        if (kind == 3) { float[][] t3 = twoLevel(); pts = new float[][]{t3[0], t3[1]}; lv3 = t3[2]; }
         if (withLoop) {   // pista de teste: reta longa de largada, com o looping no fim dela e a reta de saída deslocada uma largura de pista
             int[] info = new int[1];
             for (int attempt = 0; attempt < 4000 && pts == null; attempt++) {
@@ -211,9 +213,10 @@ final class Track {
         }
         bankSgn = bs;
         bankK = bankKappa();
-        if (kind == 1) putScrew(new Random(planet * 61L + race * 29L + 7));
+        if (kind == 3) { for (int i = 0; i < n; i++) { zone[i] = HILL; rampZ[i] = lv3[i]; } }
+        if (kind == 1 || (kind == 0 && race % 3 == 0)) putScrew(new Random(planet * 61L + race * 29L + 7));   // pista de teste e corridas 1, 4, 7... (a cada 3)
         if (kind == 1) putHill(new Random(planet * 53L + race * 17L + 3));
-        placeZones(new Random(planet * 31L + race * 977L + 5));
+        if (kind != 3) placeZones(new Random(planet * 31L + race * 977L + 5));
         int pc = 10;
         pkType = new int[pc]; pkIdx = new int[pc]; pkOff = new float[pc];
         Random r = new Random(planet * 13L + race * 71L + 9);
@@ -224,6 +227,40 @@ final class Track {
             pkIdx[i] = idx % n;
             pkOff[i] = (i % 3 - 1) * 5f;
         }
+    }
+
+    /** Pista de dois níveis (kind 3): raio das curvas, comprimento das retas e desnível (≈ 10 alturas de carro). */
+    static final float TL_R = 44f, TL_L = 560f, TL_H = 16f, TL_START = 200f;
+
+    /**
+     * Reta superior (nível 0) → curva em espiral para a esquerda de 270° + 90° para a direita, descendo TL_H → reta inferior, exatamente
+     * embaixo da superior → curva simétrica (270° à direita + 90° à esquerda) que sobe de volta. Devolve {x[], y[], nível[]} a cada SPACING m.
+     */
+    private static float[][] twoLevel() {
+        final float R = TL_R, L = TL_L, PI = (float) Math.PI, a1 = 1.5f * PI * R, a2 = 0.5f * PI * R;
+        final float[] len = {L, a1, a2, L, a1, a2}, turn = {0, 1, -1, 0, -1, 1};
+        final float total = 2f * L + 2f * (a1 + a2), dd = a1 + a2 / 3f;   // a descida termina 30° dentro do 2º arco, antes de a fita passar sob a reta de cima
+        final float[] sx = new float[6], sy = new float[6], sh = new float[6], s0 = new float[6];
+        float x = 0f, y = 0f, h = 0f, acc = 0f;
+        for (int k = 0; k < 6; k++) {
+            sx[k] = x; sy[k] = y; sh[k] = h; s0[k] = acc; acc += len[k];
+            if (turn[k] == 0f) { x += len[k] * (float) Math.cos(h); y += len[k] * (float) Math.sin(h); }
+            else { float dh = turn[k] * len[k] / R; x += turn[k] * R * ((float) Math.sin(h + dh) - (float) Math.sin(h)); y -= turn[k] * R * ((float) Math.cos(h + dh) - (float) Math.cos(h)); h += dh; }
+        }
+        int n = Math.round(total / SPACING);
+        float step = total / n;
+        float[][] o = new float[3][n];
+        for (int i = 0; i < n; i++) {
+            float s = (TL_START + i * step) % total;
+            int k = 5;
+            while (k > 0 && s < s0[k]) k--;
+            float u = s - s0[k], px0, py0;
+            if (turn[k] == 0f) { px0 = sx[k] + u * (float) Math.cos(sh[k]); py0 = sy[k] + u * (float) Math.sin(sh[k]); }
+            else { float dh = turn[k] * u / R; px0 = sx[k] + turn[k] * R * ((float) Math.sin(sh[k] + dh) - (float) Math.sin(sh[k])); py0 = sy[k] - turn[k] * R * ((float) Math.cos(sh[k] + dh) - (float) Math.cos(sh[k])); }
+            float lv = s < L ? 0f : s < s0[4] ? -TL_H * sm((s - L) / dd) : -TL_H * (1f - sm((s - s0[4]) / dd));
+            o[0][i] = px0; o[1][i] = py0; o[2][i] = lv;
+        }
+        return o;
     }
 
     static final float MAX_TURN = (float) (Math.PI / 2);   // maior mudança de direção de uma curva: 90°

@@ -88,6 +88,11 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v39
+- Removidos os avisos de looping, parafuso e curva inclinada (o aviso do morro e o do Globo continuam).
+- O parafuso agora aparece na 1ª corrida de cada divisão e a cada 3 corridas (1, 4, 7...).
+- **Nova pista de teste "DOIS NÍVEIS"**: reta superior, curva em espiral descendente (270° + 90°), reta inferior exatamente embaixo da superior (16 m de desnível, cerca de 10 alturas de carro) e curva em espiral ascendente que fecha o circuito. Tiros, explosões, minas e coletáveis só valem no mesmo nível.
+
 ### v38
 **Queda para fora do circuito**: saltando de uma rampa (bem acima da mureta) o carro passa por cima dela; se cruzar a borda, não há chão fora da pista: ele cai, explode e reaparece no centro da pista, no ponto (da pista) onde explodiu. Vale para todos os carros (jogador, bots e rede) e também para as seções abertas. Quedas em vãos de salto continuam voltando ao último trecho seguro. Os saltos retos normais não mudam.
 
