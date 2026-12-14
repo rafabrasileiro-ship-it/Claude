@@ -322,11 +322,13 @@ final class Renderer {
         if (t.open[i] || i == t.loopIdx) return;
         for (int side = -1; side <= 1; side += 2) {
             float hw = t.halfW * side;
-            float x0 = t.px[i] + t.nx[i] * hw, y0 = t.py[i] + t.ny[i] * hw, x1 = t.px[j] + t.nx[j] * hw, y1 = t.py[j] + t.ny[j] * hw;
+            float rc0 = (float) Math.cos(t.roll[i]), rs0 = (float) Math.sin(t.roll[i]), rc1 = (float) Math.cos(t.roll[j]), rs1 = (float) Math.sin(t.roll[j]);
+            float x0 = t.px[i] + t.nx[i] * hw * rc0, y0 = t.py[i] + t.ny[i] * hw * rc0, x1 = t.px[j] + t.nx[j] * hw * rc1, y1 = t.py[j] + t.ny[j] * hw * rc1;
             boolean ri = t.zone[i] == Track.RAMP || t.zone[i] == Track.HILL, rj = t.zone[j] == Track.RAMP || t.zone[j] == Track.HILL;
-            float zz0 = (ri ? t.rampZ[i] : 0) + t.bankZ(i, hw), zz1 = (rj ? t.rampZ[j] : ri ? t.rampZ[i] : 0) + t.bankZ(j, hw);
+            float zz0 = (ri ? t.rampZ[i] : 0) + t.bankZ(i, hw) + hw * rs0, zz1 = (rj ? t.rampZ[j] : ri ? t.rampZ[i] : 0) + t.bankZ(j, hw) + hw * rs1;
             int col = (i / 4) % 2 == 0 ? 0xFFB71C1C : 0xFFECEFF1;
-            poly(cv, shade(col, side > 0 ? 0.85f : 1.0f), sx(x0, y0), sy(x0, y0, zz0 + 1.3f), sx(x1, y1), sy(x1, y1, zz1 + 1.3f), sx(x1, y1), sy(x1, y1, zz1), sx(x0, y0), sy(x0, y0, zz0));
+            float W3 = 1.3f, tx0 = -t.nx[i] * rs0 * W3, ty0 = -t.ny[i] * rs0 * W3, tz0 = rc0 * W3, tx1 = -t.nx[j] * rs1 * W3, ty1 = -t.ny[j] * rs1 * W3, tz1 = rc1 * W3;   // topo = borda + 1,3·U
+            poly(cv, shade(col, side > 0 ? 0.85f : 1.0f), sx(x0 + tx0, y0 + ty0), sy(x0 + tx0, y0 + ty0, zz0 + tz0), sx(x1 + tx1, y1 + ty1), sy(x1 + tx1, y1 + ty1, zz1 + tz1), sx(x1, y1), sy(x1, y1, zz1), sx(x0, y0), sy(x0, y0, zz0));
             texOver(cv, T_WALL, 0f, true);
         }
     }
@@ -397,9 +399,10 @@ final class Renderer {
             float z0 = t.rampZ[i], z1 = t.zone[j] == Track.RAMP || t.zone[j] == Track.HILL ? t.rampZ[j] : (rise ? t.rampZ[i] : 0f);
             if (rise) { z0 = i > 0 && (t.zone[pa] == Track.RAMP || t.zone[pa] == Track.HILL) ? t.rampZ[pa] : 0f; z1 = t.rampZ[i]; }
             float hw = t.halfW;
-            float lx0 = t.px[i] + t.nx[i] * hw, ly0 = t.py[i] + t.ny[i] * hw, rx0 = t.px[i] - t.nx[i] * hw, ry0 = t.py[i] - t.ny[i] * hw;
-            float lx1 = t.px[j] + t.nx[j] * hw, ly1 = t.py[j] + t.ny[j] * hw, rx1 = t.px[j] - t.nx[j] * hw, ry1 = t.py[j] - t.ny[j] * hw;
-            float zl0 = z0 + t.bankZ(i, hw), zr0 = z0 + t.bankZ(i, -hw), zl1 = z1 + t.bankZ(j, hw), zr1 = z1 + t.bankZ(j, -hw);
+            float rc0 = (float) Math.cos(t.roll[i]), rs0 = (float) Math.sin(t.roll[i]), rc1 = (float) Math.cos(t.roll[j]), rs1 = (float) Math.sin(t.roll[j]);   // fita girada (espirais)
+            float lx0 = t.px[i] + t.nx[i] * hw * rc0, ly0 = t.py[i] + t.ny[i] * hw * rc0, rx0 = t.px[i] - t.nx[i] * hw * rc0, ry0 = t.py[i] - t.ny[i] * hw * rc0;
+            float lx1 = t.px[j] + t.nx[j] * hw * rc1, ly1 = t.py[j] + t.ny[j] * hw * rc1, rx1 = t.px[j] - t.nx[j] * hw * rc1, ry1 = t.py[j] - t.ny[j] * hw * rc1;
+            float zl0 = z0 + t.bankZ(i, hw) + hw * rs0, zr0 = z0 + t.bankZ(i, -hw) - hw * rs0, zl1 = z1 + t.bankZ(j, hw) + hw * rs1, zr1 = z1 + t.bankZ(j, -hw) - hw * rs1;
             boolean banked = t.bank[i] > 0f || t.bank[j] > 0f;
             int base = pl.road;
             switch (z) {
@@ -419,10 +422,17 @@ final class Renderer {
                 if (!(rise || banked)) continue;
                 int ds = shade(base, 0.55f), dd = shade(base, 0.7f);
                 float tk = t.kind == 3 ? 1.4f : 0f;   // pista de dois níveis: a laje tem espessura (nos outros mapas a lateral desce até o chão)
-                float bl0 = t.kind == 3 ? zl0 - tk : 0f, bl1 = t.kind == 3 ? zl1 - tk : 0f, br0 = t.kind == 3 ? zr0 - tk : 0f, br1 = t.kind == 3 ? zr1 - tk : 0f;
-                poly(cv, ds, sx(lx0, ly0), sy(lx0, ly0, zl0), sx(lx1, ly1), sy(lx1, ly1, zl1), sx(lx1, ly1), sy(lx1, ly1, bl1), sx(lx0, ly0), sy(lx0, ly0, bl0)); seam(cv, ds); texOver(cv, T_ASPH, 0f, true);
-                poly(cv, dd, sx(rx0, ry0), sy(rx0, ry0, zr0), sx(rx1, ry1), sy(rx1, ry1, zr1), sx(rx1, ry1), sy(rx1, ry1, br1), sx(rx0, ry0), sy(rx0, ry0, br0)); seam(cv, dd); texOver(cv, T_ASPH, 0f, true);
+                // a laje desce tk ao longo do "teto" da fita (−U): (nx·senφ·tk, ny·senφ·tk, −cosφ·tk)
+                float ux0 = t.nx[i] * rs0 * tk, uy0 = t.ny[i] * rs0 * tk, ux1 = t.nx[j] * rs1 * tk, uy1 = t.ny[j] * rs1 * tk;
+                float bl0 = t.kind == 3 ? zl0 - tk * rc0 : 0f, bl1 = t.kind == 3 ? zl1 - tk * rc1 : 0f, br0 = t.kind == 3 ? zr0 - tk * rc0 : 0f, br1 = t.kind == 3 ? zr1 - tk * rc1 : 0f;
+                if (t.kind != 3) { ux0 = uy0 = ux1 = uy1 = 0f; }
+                poly(cv, ds, sx(lx0, ly0), sy(lx0, ly0, zl0), sx(lx1, ly1), sy(lx1, ly1, zl1), sx(lx1 + ux1, ly1 + uy1), sy(lx1 + ux1, ly1 + uy1, bl1), sx(lx0 + ux0, ly0 + uy0), sy(lx0 + ux0, ly0 + uy0, bl0)); seam(cv, ds); texOver(cv, T_ASPH, 0f, true);
+                poly(cv, dd, sx(rx0, ry0), sy(rx0, ry0, zr0), sx(rx1, ry1), sy(rx1, ry1, zr1), sx(rx1 + ux1, ry1 + uy1), sy(rx1 + ux1, ry1 + uy1, br1), sx(rx0 + ux0, ry0 + uy0), sy(rx0 + ux0, ry0 + uy0, br0)); seam(cv, dd); texOver(cv, T_ASPH, 0f, true);
                 continue;
+            }
+            if (t.roll[i] != 0f || t.roll[j] != 0f) {   // de ponta-cabeça: a face de cima não aparece, mostra a de baixo (mais escura)
+                float rm = (t.roll[i] + t.roll[j]) * 0.5f;
+                if (-t.nx[i] * (float) Math.sin(rm) - t.ny[i] * (float) Math.sin(rm) + (float) Math.cos(rm) * 1.05f < 0f) base = shade(base, 0.55f);
             }
             poly(cv, base, sx(lx0, ly0), sy(lx0, ly0, zl0), sx(lx1, ly1), sy(lx1, ly1, zl1), sx(rx1, ry1), sy(rx1, ry1, zr1), sx(rx0, ry0), sy(rx0, ry0, zr0));
             if (rise || banked) seam(cv, base);
@@ -859,6 +869,17 @@ final class Renderer {
         tiltedBody(cv, x, y, z, yaw, c, now);
     }
 
+    /** Carro na fita girada em phi em torno da direção da pista (n = normal lateral): o teto acompanha U = (−n·senφ, cosφ). */
+    private void drawRolledCar(Canvas cv, float x, float y, float z, float yaw, float phi, float nx, float ny, Car c, double now) {
+        float cy_ = (float) Math.cos(yaw), sy_ = (float) Math.sin(yaw), sp_ = (float) Math.sin(phi), cp = (float) Math.cos(phi);
+        aU[0] = -sp_ * nx; aU[1] = -sp_ * ny; aU[2] = cp;
+        float dot = cy_ * aU[0] + sy_ * aU[1];
+        float tx_ = cy_ - dot * aU[0], ty_ = sy_ - dot * aU[1], tz_ = -dot * aU[2], tl = (float) Math.sqrt(tx_ * tx_ + ty_ * ty_ + tz_ * tz_);
+        aT[0] = tx_ / tl; aT[1] = ty_ / tl; aT[2] = tz_ / tl;
+        aN[0] = aU[1] * aT[2] - aU[2] * aT[1]; aN[1] = aU[2] * aT[0] - aU[0] * aT[2]; aN[2] = aU[0] * aT[1] - aU[1] * aT[0];
+        tiltedBody(cv, x, y, z, yaw, c, now);
+    }
+
     /** Carro deitado no plano da curva inclinada: o teto acompanha a normal da pista e as quatro rodas ficam sobre ela. */
     private void drawBankedCar(Canvas cv, float x, float y, float z, float yaw, float slope, float nx, float ny, Car c, double now) {
         float cy_ = (float) Math.cos(yaw), sy_ = (float) Math.sin(yaw);
@@ -1062,6 +1083,20 @@ final class Renderer {
             if (c.z > -0.5f || tk.kind == 3) { float g = tk.groundZ(shP); if (g > -50f) gz = tk.kind == 3 ? g : Math.max(0f, g); }
             float b = tk.bankSgn != 0 ? tk.bank[bi] : 0f;
             if (b > 0.02f && c.z > -0.5f && Math.abs(z - gz) < 1.5f) { slope = -tk.bankSgn * Track.BANK_H * b / (2f * tk.halfW); bnx = tk.nx[bi]; bny = tk.ny[bi]; }
+        }
+        float rollPh = 0f;
+        if (tk.kind == 3) {   // espiral: a fita gira; o carro acompanha a fita (de ponta-cabeça no meio da curva)
+            tk.project(x, y, c.idx, shP);
+            int ri0 = tk.wrap(shP.idx), ri1 = tk.wrap(shP.idx + (shP.idxF >= shP.idx ? 1 : -1));
+            rollPh = tk.roll[ri0] + (tk.roll[ri1] - tk.roll[ri0]) * Math.abs(shP.idxF - shP.idx);
+            if (Math.abs(rollPh) > 0.01f && Math.abs(rollPh - 6.2831853f) > 0.01f) {
+                float cp_ = (float) Math.cos(rollPh), sp2 = (float) Math.sin(rollPh), dl = shP.d;
+                float ccx = x - tk.nx[ri0] * dl, ccy = y - tk.ny[ri0] * dl;
+                x = ccx + tk.nx[ri0] * dl * cp_; y = ccy + tk.ny[ri0] * dl * cp_; z = gz + dl * sp2 + Math.max(0f, z - gz) * cp_;
+                if (z < gz - 30f) return;
+                drawRolledCar(cv, x, y, z, yaw, rollPh, tk.nx[ri0], tk.ny[ri0], c, now);
+                return;
+            }
         }
         float sx0 = sx(x, y), sy0 = sy(x, y, gz);
         p.setStyle(Paint.Style.FILL); p.setColor(0x55000000);

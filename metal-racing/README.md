@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v40
+- Pista **DOIS NÍVEIS**: nas duas espirais (descida e subida) a fita dá uma volta completa em torno do eixo; o carro roda de ponta-cabeça no meio da curva e volta ao normal na saída. A face de baixo da pista aparece mais escura.
+
 ### v39
 - Removidos os avisos de looping, parafuso e curva inclinada (o aviso do morro e o do Globo continuam).
 - O parafuso agora aparece na 1ª corrida de cada divisão e a cada 3 corridas (1, 4, 7...).

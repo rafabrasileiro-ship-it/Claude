@@ -101,6 +101,8 @@ final class Track {
     final byte[] zone;
     final boolean[] open;
     final float[] rampZ;
+    /** Giro da fita em torno do eixo (rad), só na pista de dois níveis: 0 = rodas para baixo, π = de ponta-cabeça. */
+    final float[] roll;
     final float length;
     final int planet, race;
     // pickups: tipo (0 grana, 1 chave, 2 munição), amostra, deslocamento lateral
@@ -128,8 +130,8 @@ final class Track {
         this.halfW = 12f;
         float[][] pts = null;
         int jogL = -1, jogDir = 1;
-        float[] lv3 = null;
-        if (kind == 3) { float[][] t3 = twoLevel(); pts = new float[][]{t3[0], t3[1]}; lv3 = t3[2]; }
+        float[] lv3 = null, rl3 = null;
+        if (kind == 3) { float[][] t3 = twoLevel(); pts = new float[][]{t3[0], t3[1]}; lv3 = t3[2]; rl3 = t3[3]; }
         if (withLoop) {   // pista de teste: reta longa de largada, com o looping no fim dela e a reta de saída deslocada uma largura de pista
             int[] info = new int[1];
             for (int attempt = 0; attempt < 4000 && pts == null; attempt++) {
@@ -194,6 +196,7 @@ final class Track {
         }
         hpStart = new int[hp.size()]; hpEnd = new int[hp.size()]; hpDir = new int[hp.size()];
         for (int i = 0; i < hp.size(); i++) { hpStart[i] = hp.get(i)[0]; hpEnd[i] = hp.get(i)[1]; hpDir[i] = hp.get(i)[2]; }
+        roll = new float[n]; if (rl3 != null) System.arraycopy(rl3, 0, roll, 0, n);
         zone = new byte[n]; open = new boolean[n]; rampZ = new float[n];
         int li = jogL, le = jogL >= 0 ? jogL + 8 : -1;
         loopIdx = li; loopExit = le; loopDir = jogDir;
@@ -223,7 +226,7 @@ final class Track {
         for (int i = 0; i < pc; i++) {
             pkType[i] = i % 5 == 0 ? 1 : i % 5 == 2 ? 2 : 0;
             int idx = (int) ((i + 0.5f) / pc * n) + r.nextInt(8);
-            for (int tries = 0; tries < 30 && (zone[idx % n] == GAP || zone[idx % n] == RAMP || zone[(idx + 4) % n] == GAP || reserved[idx % n]); tries++) idx += 5;
+            for (int tries = 0; tries < 30 && (roll[idx % n] != 0f || roll[(idx + 3) % n] != 0f || zone[idx % n] == GAP || zone[idx % n] == RAMP || zone[(idx + 4) % n] == GAP || reserved[idx % n]); tries++) idx += 5;
             pkIdx[i] = idx % n;
             pkOff[i] = (i % 3 - 1) * 5f;
         }
@@ -249,7 +252,7 @@ final class Track {
         }
         int n = Math.round(total / SPACING);
         float step = total / n;
-        float[][] o = new float[3][n];
+        float[][] o = new float[4][n];
         for (int i = 0; i < n; i++) {
             float s = (TL_START + i * step) % total;
             int k = 5;
@@ -259,6 +262,9 @@ final class Track {
             else { float dh = turn[k] * u / R; px0 = sx[k] + turn[k] * R * ((float) Math.sin(sh[k] + dh) - (float) Math.sin(sh[k])); py0 = sy[k] - turn[k] * R * ((float) Math.cos(sh[k] + dh) - (float) Math.cos(sh[k])); }
             float lv = s < L ? 0f : s < s0[4] ? -TL_H * sm((s - L) / dd) : -TL_H * (1f - sm((s - s0[4]) / dd));
             o[0][i] = px0; o[1][i] = py0; o[2][i] = lv;
+            // nas duas espirais a fita dá uma volta completa em torno do eixo (de ponta-cabeça no meio da curva)
+            float u3 = s >= s0[1] && s < s0[3] ? (s - s0[1]) / (a1 + a2) : s >= s0[4] ? (s - s0[4]) / (a1 + a2) : -1f;
+            o[3][i] = u3 < 0f ? 0f : 2f * PI * sm(u3);
         }
         return o;
     }
