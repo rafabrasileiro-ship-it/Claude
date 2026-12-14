@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### Referências das armas
+Pasta `referencias-3d/armas/`: 11 folhas (M60, M60 dupla, Vulcan, Vulcan dupla, Hellfire, Morteiro, EMP, Minas, Óleo, Napalm, Flak), cada uma com 8 ângulos isométricos e 6 vistas retas, sem o carro.
+
 ### v36
 **Mísseis Hellfire**: no teto, seis mísseis finos (corpo verde-oliva, ogiva escura, aletas e faixa de identificação) em vez dos blocos vermelhos; em voo, o míssil agora é fino, com aletas e chama de escape. **Referências 3D**: pasta `referencias-3d/` com uma folha por carro (8 ângulos isométricos + topo, frente, traseira, esquerda, direita e fundo), sem armas montadas.
 
