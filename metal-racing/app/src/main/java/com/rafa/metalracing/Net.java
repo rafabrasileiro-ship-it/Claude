@@ -44,7 +44,14 @@ final class Net {
             this.isHost = isHost; this.relay = relayHost != null; this.code = code;
             if (relay) {
                 sock = new DatagramSocket();
-                relayAddr = new InetSocketAddress(InetAddress.getByName(relayHost), PORT_RELAY);
+                String h = relayHost.trim().replaceFirst("^[a-zA-Z]+://", "").replaceAll("/.*$", "");
+                int port = PORT_RELAY, ci = h.lastIndexOf(':');
+                if (ci > 0 && h.indexOf(':') == ci) {   // endereço:porta (IPv4 ou nome)
+                    try { port = Integer.parseInt(h.substring(ci + 1).trim()); } catch (Exception ignored) {}
+                    h = h.substring(0, ci);
+                }
+                if (port < 1 || port > 65535) port = PORT_RELAY;
+                relayAddr = new InetSocketAddress(InetAddress.getByName(h), port);
             } else {
                 DatagramSocket s;
                 if (isHost) { s = new DatagramSocket(null); s.setReuseAddress(true); s.bind(new InetSocketAddress(PORT_GAME)); }

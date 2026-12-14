@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v32
+**Relay com porta**: o campo "Servidor relay" aceita `endereco:porta` (ex.: `meuservidor.com:5000` ou o endereço de um túnel como playit.gg). Sem porta, usa a 47779. Para mudar a porta no servidor: `node relay.js 5000`. O link de convite também leva a porta.
+
 ### v31
 **Convite por link** (esquema próprio): na sala online o host toca em CONVIDAR e compartilha `metalracing://entrar/CODIGO?r=servidor` por WhatsApp ou outro app. Quem tem o app instalado abre o link e entra direto na sala; o servidor relay vai no próprio link, então o amigo não precisa configurar nada. Requer `relay/relay.js` rodando em um servidor com IP público. Links de esquema próprio podem aparecer como texto simples em alguns apps; o código de 5 letras segue valendo em ENTRAR COM CÓDIGO.
 

@@ -1184,7 +1184,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         if (button(c, "Efeitos: " + (int) (save.sfxVol * 100) + "%  (toque p/ +)", x + half + g, y, half, rh, 0xFF37474F)) { save.sfxVol = save.sfxVol >= 0.95f ? 0f : save.sfxVol + 0.2f; audio.sfxVol = save.sfxVol; save.save(); }
         y += rh + g;
         if (button(c, "Tamanho da interface: " + ScreenInfo.USER_NAME[save.uiSize], x, y, half, rh, 0xFF37474F)) { save.uiSize = (save.uiSize + 1) % 3; save.save(); applyScreen(getWidth(), getHeight()); }
-        if (button(c, "Servidor relay: " + (save.relayHost.isEmpty() ? "(não definido)" : save.relayHost), x + half + g, y, half, rh, 0xFF37474F)) prompt("Endereço do relay (ex.: meuservidor.com)", save.relayHost, s -> { save.relayHost = s.trim(); save.save(); });
+        if (button(c, "Servidor relay: " + (save.relayHost.isEmpty() ? "(não definido)" : save.relayHost), x + half + g, y, half, rh, 0xFF37474F)) prompt("Endereço do relay (ex.: meuservidor.com ou 1.2.3.4:5000)", save.relayHost, s -> { save.relayHost = s.trim(); save.save(); });
         y += rh + g;
         if (button(c, "VOLTAR", x, y, half, rh, 0xFF455A64)) { save.save(); go(St.MENU); }
         if (button(c, "Apagar progresso", x + half + g, y, half, rh, 0xFF8E0000)) confirm("Apagar todo o progresso?", () -> { save.resetProgress(); save.sync(); save.save(); go(St.MENU); });
