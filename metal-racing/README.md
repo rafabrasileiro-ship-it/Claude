@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v42
+- Pista **DOIS NÍVEIS**: nas espirais helicoidais a fita gira 360° em torno do eixo; o carro roda de ponta-cabeça no meio da espiral (face de baixo da pista mais escura) e volta ao normal na saída.
+
 ### v41
 - Pista **DOIS NÍVEIS** refeita: desnível de 16 m para 40 m e as curvas agora são espirais helicoidais (uma volta completa extra + 270° + 90°) que levam o carro da reta de cima até a reta de baixo (e de volta), girando em círculos e passando por cima/por baixo de si mesmo. A fita deixou de girar de ponta-cabeça.
 

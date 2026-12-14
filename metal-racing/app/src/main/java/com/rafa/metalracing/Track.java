@@ -264,7 +264,7 @@ final class Track {
             o[0][i] = px0; o[1][i] = py0; o[2][i] = lv;
             // nas duas espirais a fita dá uma volta completa em torno do eixo (de ponta-cabeça no meio da curva)
             float u3 = s >= s0[1] && s < s0[3] ? (s - s0[1]) / (a1 + a2) : s >= s0[4] ? (s - s0[4]) / (a1 + a2) : -1f;
-            o[3][i] = 0f;   // fita sem giro: a espiral é uma rampa helicoidal (voltas completas descendo/subindo)
+            o[3][i] = u3 < 0f ? 0f : 2f * PI * sm(u3);
         }
         return o;
     }
