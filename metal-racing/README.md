@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v35
+**Pneus redondos e sem troca brusca**: os pneus deixaram de ser caixas e viraram cilindros (16 faces, banda de rodagem sombreada e aro). Ficam inteiramente fora da carroceria, sem trecho embutido, então a espessura é igual nos dois lados em qualquer ângulo e não há mais inversão ao girar. Vale para todos os carros com rodas, inclusive durante looping e parafuso. O carro fica um pouco mais largo ao redor dos pneus (só o desenho, a colisão não mudou).
+
 ### v34
 **Pneus simétricos na rotação**: os pneus agora ficam quase inteiramente fora da carroceria. Antes, o trecho embutido no corpo aparecia por cima no lado da câmera e sumia atrás dele no lado oposto, então um lado parecia mais largo e, ao girar, os dois trocavam de repente. Agora os dois lados têm a mesma largura em qualquer ângulo.
 

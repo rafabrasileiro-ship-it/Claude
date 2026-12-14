@@ -561,12 +561,53 @@ final class CarArt {
         wheels(side, near);
     }
 
+    // ---------------------------------------------------------------- pneu redondo (cilindro com eixo em y local)
+    private static final int CYL_N = 16;
+    private final float[] cqx = new float[CYL_N * 2], cqy = new float[CYL_N * 2], cqz = new float[CYL_N * 2], cpt = new float[CYL_N * 2];
+    private final float[] cdir = new float[3];
+
+    /** Ponto local -> mundo (respeita o referencial inclinado) em ow[]. */
+    private void lp(float lx, float ly, float lz) {
+        if (tilt) { tw(lx, ly, lz); return; }
+        ow[0] = wx(lx, ly); ow[1] = wy(lx, ly); ow[2] = lz;
+    }
+
+    private float lit(float nx, float ny, float nz, float base) { return Math.max(0.45f, Math.min(1.2f, base + 0.5f * nz + 0.15f * (nx + ny))); }
+
+    /** Cilindro de raio rad e largura wid centrado em (ox, oy, mz); a banda de rodagem tem a cor tread e as faces a cor cap. */
+    private void cylinderY(float ox, float oy, float wid, float rad, float mz, float side, int tread, int cap) {
+        int n = CYL_N;
+        for (int k = 0; k < n; k++) {
+            double a = k * Math.PI * 2 / n;
+            float lx = ox + (float) Math.cos(a) * rad, lz = mz + (float) Math.sin(a) * rad;
+            lp(lx, oy - wid / 2f, lz); cqx[k] = ow[0]; cqy[k] = ow[1]; cqz[k] = ow[2];
+            lp(lx, oy + wid / 2f, lz); cqx[n + k] = ow[0]; cqy[n + k] = ow[1]; cqz[n + k] = ow[2];
+        }
+        lp(ox, oy, mz); float cx0 = ow[0], cy0 = ow[1], cz0 = ow[2];
+        // banda de rodagem: só as faixas voltadas para a câmera (convexo: não se sobrepõem)
+        for (int k = 0; k < n; k++) {
+            int j = (k + 1) % n;
+            double am = (k + 0.5) * Math.PI * 2 / n;
+            lp(ox + (float) Math.cos(am), oy, mz + (float) Math.sin(am)); float nx = ow[0] - cx0, ny = ow[1] - cy0, nz = ow[2] - cz0;
+            if (nx + ny + nz * KZ <= 0f) continue;
+            r.poly(cv, Renderer.shade(tread, lit(nx, ny, nz, 0.62f)), r.sx(cqx[k], cqy[k]), r.sy(cqx[k], cqy[k], cqz[k]), r.sx(cqx[j], cqy[j]), r.sy(cqx[j], cqy[j], cqz[j]),
+                    r.sx(cqx[n + j], cqy[n + j]), r.sy(cqx[n + j], cqy[n + j], cqz[n + j]), r.sx(cqx[n + k], cqy[n + k]), r.sy(cqx[n + k], cqy[n + k], cqz[n + k]));
+        }
+        // face visível (a que aponta para a câmera): a externa do lado da câmera, a interna do lado oposto
+        lp(ox, oy + 1f, mz); float dx = ow[0] - cx0, dy = ow[1] - cy0, dz = ow[2] - cz0;   // direção +y local no mundo
+        float f = dx + dy + dz * KZ;
+        if (Math.abs(f) < 1e-4f) return;
+        int off = f > 0 ? n : 0;
+        for (int k = 0; k < n; k++) { cpt[k * 2] = r.sx(cqx[off + k], cqy[off + k]); cpt[k * 2 + 1] = r.sy(cqx[off + k], cqy[off + k], cqz[off + k]); }
+        r.poly(cv, Renderer.shade(cap, 0.95f), cpt);
+    }
+
     private void wheels(float side, boolean near) {
         float wr = sp.wheelR, ww = sp.wheelW, gz = base - sp.ride;
-        // pneus quase inteiramente fora da carroceria: o trecho embutido no corpo some atrás dele no lado distante mas aparece por cima no lado
-        // próximo, e isso fazia os pneus de um lado parecerem mais largos que os do outro. Com o embutido mínimo, os dois lados ficam iguais.
-        float outer = Math.min(bw / 2f - 0.06f + ww, W / 2f + 0.30f);
-        float oy = side * (outer - ww / 2f), face = side * (outer + 0.005f);
+        // pneus inteiramente fora da carroceria (sem trecho embutido): nenhum lado aparece mais largo que o outro em qualquer ângulo
+        ww *= 0.8f;
+        float inner = bw / 2f, outer = inner + ww;
+        float oy = side * (inner + ww / 2f), face = side * (outer + 0.005f);
         if (sp.tracks) {
             float xa = sp.trackA * L, xb = sp.trackB * L, mid = (xa + xb) / 2f, tl = xb - xa;
             float toy = side * (W / 2f - 0.34f);
@@ -583,10 +624,11 @@ final class CarArt {
         }
         for (float a : sp.axles) {
             float ox = a * L;
-            prism(gz, ox, oy, wr * 1.02f, ww, wr, wr, TIRE, 0xFF2C2C2C, 1f);
+            float mz = gz + wr / 2f;
+            cylinderY(ox, oy, ww, wr * 0.5f, mz, side, TIRE, 0xFF2C2C2C);
             if (near) {
-                float rr = wr * 0.33f, mz = gz + wr / 2f;
-                vcircle(ox, face, mz, wr * 0.47f, 0xFF262626);                          // flanco do pneu
+                float rr = wr * 0.33f;
+                vcircle(ox, face, mz, wr * 0.40f, 0xFF262626);                          // flanco do pneu
                 vcircle(ox, face, mz, rr, 0xFFB0BEC5);                                   // aro
                 for (int k = 0; k < 5; k++) {                                           // raios
                     double ang = k * Math.PI * 2 / 5 + 0.3;
