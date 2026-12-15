@@ -438,8 +438,14 @@ final class CarArt {
         vquad(doorA - 0.025f, doorA + 0.025f, oy, base + 0.12f, base + hb - 0.03f, seam);
         vquad(doorB - 0.025f, doorB + 0.025f, oy, base + 0.12f, base + hb - 0.03f, seam);
         if (sp.L > 4.3f && !sp.bed && sp.cargoEnd < -1f) { float m = (doorA + doorB) / 2f; vquad(m - 0.025f, m + 0.025f, oy, base + 0.12f, base + hb - 0.03f, seam); }
-        // maçaneta
+        // maçaneta (com sombra), realce nas juntas, tampa do tanque e friso do arco das rodas
         vquad(doorB - 0.45f, doorB - 0.25f, oy, base + hb * 0.7f, base + hb * 0.78f, CHROME);
+        vquad(doorB - 0.45f, doorB - 0.25f, oy, base + hb * 0.68f, base + hb * 0.7f, 0x66000000);
+        vquad(doorA + 0.025f, doorA + 0.045f, oy, base + 0.12f, base + hb - 0.03f, 0x30FFFFFF);
+        vquad(doorB + 0.025f, doorB + 0.045f, oy, base + 0.12f, base + hb - 0.03f, 0x30FFFFFF);
+        vquad(doorA - 0.5f, doorA - 0.3f, oy, base + hb * 0.55f, base + hb * 0.68f, 0xFF90A4AE);   // tampa do tanque
+        vquad(doorA - 0.46f, doorA - 0.34f, oy, base + hb * 0.58f, base + hb * 0.65f, 0xFF37474F);
+        for (float a : sp.axles) { float ax = a * L, rw = sp.wheelR * 0.62f, top = base - sp.ride + sp.wheelR + 0.10f; if (top > base + 0.05f && top < base + hb * 0.9f) vquad(ax - rw - 0.04f, ax + rw + 0.04f, oy, top, top + 0.05f, Renderer.shade(body, 0.7f)); }
         detailSide(oy);
     }
 
@@ -866,6 +872,8 @@ final class CarArt {
             fcircle(x1 + 0.008f, cy, base - 0.1f, 0.22f, 0xFF455A64);
             fcircle(x1 + 0.012f, cy, base - 0.1f, 0.19f, 0xFFFFF59D);            // lente
             fcircle(x1 + 0.016f, cy, base - 0.1f, 0.09f, 0xFFFFFFFF);
+            fhalo(x1 + 0.002f, cy, base - 0.1f, 0.5f, 0.5f, 0x1CFFF59D);
+            fhalo(x1 + 0.003f, cy, base - 0.1f, 0.33f, 0.33f, 0x30FFF9C4);
             fquad(x1 + 0.006f, cy - 0.22f, cy + 0.22f, base + 0.2f, base + 0.27f, 0xFFFFA000);   // lanterna de posição
         }
     }
@@ -1022,6 +1030,7 @@ final class CarArt {
         box(base + 0.02f, nose + 0.1f, 0, 0.34f, bw, 0.3f, TR_CHROME);                           // para-choque largo
         box(base - 0.2f, nose + 0.06f, 0, 0.2f, bw * 0.96f, 0.14f, STEEL);                       // barra inferior
         for (int sd = -1; sd <= 1; sd += 2) glow(base + hb * 0.12f, nose + 0.1f, sd * bw * 0.32f, 0.36f, 0.26f, 0.2f, 0xFFFFF59D, 1.4f);   // faróis auxiliares
+        if (visible) for (int sd = -1; sd <= 1; sd += 2) fhalo(nose + 0.285f, sd * bw * 0.32f, base + hb * 0.12f + 0.1f, 0.36f, 0.26f, 0x22FFF59D);
         if (!visible) return;
         fquad(nose + 0.27f + 0.004f, -0.3f, 0.3f, base + 0.04f, base + 0.14f, 0xFFECEFF1);       // placa
         fquad(nose + 0.006f, -bw / 2f, bw / 2f, hz - 0.06f, hz, TR_CHROME);                       // friso cromado do topo
@@ -1038,7 +1047,10 @@ final class CarArt {
         float tail = -0.5f * L;
         if (visible) {
             box(base - 0.1f, tail - 0.04f, 0, 0.14f, bw * 0.96f, 0.3f, 0xFF212121);              // travessa traseira
-            for (int sd = -1; sd <= 1; sd += 2) glow(base + 0.1f, tail - 0.005f, sd * 0.9f, 0.08f, 0.3f, 0.22f, 0xFFE53935, 1.25f);   // lanternas
+            for (int sd = -1; sd <= 1; sd += 2) { glow(base + 0.1f, tail - 0.005f, sd * 0.9f, 0.08f, 0.3f, 0.22f, 0xFFE53935, 1.25f);   // lanternas
+                fhalo(tail - 0.05f, sd * 0.9f, base + 0.21f, 0.34f, 0.3f, 0x26FF1744);
+                fquad(tail - 0.06f, sd * 0.9f - 0.12f, sd * 0.9f + 0.12f, base + 0.28f, base + 0.3f, 0x88FFCDD2); }
+            box(base + 0.2f, tail - 0.1f, 0, 0.1f, bw * 0.9f, 0.04f, 0xFF455A64);                 // friso cromado traseiro
             fquad(tail - 0.115f, -0.25f, 0.25f, base - 0.04f, base + 0.1f, 0xFFECEFF1);          // placa
         }
         rearWeapon(tail);
@@ -1071,6 +1083,9 @@ final class CarArt {
                 fquad(nose + 0.005f, -W * 0.22f, W * 0.22f, base + hb * 0.15f, base + Math.min(hb * 0.62f, hb * sp.hoodF - 0.05f), 0xFF151515); // grade
                 for (int v = 1; v < 4; v++) { float zz = base + hb * (0.15f + v * 0.11f); fquad(nose + 0.01f, -W * 0.21f, W * 0.21f, zz, zz + 0.025f, 0xFF616161); }
                 fquad(nose + 0.01f, -0.25f, 0.25f, base + 0.04f, base + 0.14f, 0xFFECEFF1); // placa
+                fquad(nose + 0.012f, -0.23f, 0.23f, base + 0.095f, base + 0.105f, 0xFF455A64);   // texto da placa
+                fquad(nose + 0.012f, -W * 0.46f, W * 0.46f, base + 0.2f, base + 0.24f, 0xFF37474F);   // spoiler/para-choque
+                fquad(nose + 0.014f, -W * 0.46f, W * 0.46f, base + 0.24f, base + 0.255f, 0x40FFFFFF);
                 for (int sd = -1; sd <= 1; sd += 2) fquad(nose + 0.012f, sd * W * 0.34f - W * 0.11f, sd * W * 0.34f + W * 0.11f, base + hb * sp.hoodF * 0.4f, base + hb * sp.hoodF * 0.4f + 0.04f, 0xFF424242);   // aro dos faróis
                 fquad(nose + 0.012f, -W * 0.23f, W * 0.23f, base + hb * 0.62f, base + hb * 0.66f, Renderer.shade(body, 0.6f));   // moldura da grade
                 fquad(nose + 0.012f, -0.02f, 0.02f, base + hb * 0.15f, base + hb * 0.62f, 0xFF424242);
@@ -1097,6 +1112,8 @@ final class CarArt {
             }
             if (!sp.hover) {
                 fquad(tail - 0.005f, -0.25f, 0.25f, base + 0.08f, base + 0.24f, 0xFFECEFF1);
+                fquad(tail - 0.007f, -W * 0.45f, W * 0.45f, base + 0.28f, base + 0.31f, 0xFF37474F);   // para-choque
+                for (int sd = -1; sd <= 1; sd += 2) fquad(tail - 0.008f, sd * W * 0.35f - W * 0.07f, sd * W * 0.35f + W * 0.07f, base + hb * 0.45f + 0.13f, base + hb * 0.45f + 0.17f, 0x88FFCDD2);   // brilho das lanternas
                 for (int sd = -1; sd <= 1; sd += 2) box(base - 0.05f, tail - 0.08f, sd * W * 0.28f, 0.22f, 0.13f, 0.13f, CHROME); // escapamentos
             } else for (int sd = -1; sd <= 1; sd += 2) glow(base + 0.1f, tail - 0.05f, sd * W * 0.22f, 0.12f, 0.45f, 0.3f, 0xFF40C4FF, 1.35f);
             rearWeapon(tail);
@@ -1224,6 +1241,13 @@ final class CarArt {
             box(z0, bx, 0, 0.6f, 0.62f, 0.32f, CHROME);
             for (int v = 0; v < 3; v++) strip(bx - 0.25f, bx + 0.25f, -0.2f + v * 0.2f, 0.03f, z0 + 0.33f, z0 + 0.33f, 0xFF78909C);
             box(z0 + 0.32f, bx + 0.05f, 0, 0.42f, 0.5f, 0.2f, GUN_DARK);
+        }
+        if (!sp.hover && !sp.tractor && !sp.armored) {
+            float ha = sp.hoodStart * L + 0.7f, hbx = nose - 0.7f;
+            if (hbx - ha > 0.7f) for (int sd = -1; sd <= 1; sd += 2) for (int v = 0; v < 3; v++) {
+                float yy = sd * (W * 0.16f + v * 0.07f);
+                strip(ha, hbx, yy, 0.018f, hoodZ(ha) + 0.012f, hoodZ(hbx) + 0.012f, 0x66000000);   // vincos do capô
+            }
         }
         if (!sp.gunLow) {
             float ox = nose - 0.6f;

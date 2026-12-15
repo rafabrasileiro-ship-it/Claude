@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v77
+- Carros ainda mais detalhados: juntas das portas com realce, sombra sob a maçaneta, tampa do tanque, friso nos arcos das rodas, vincos no capô, para-choques e placas com detalhes, brilho nas lanternas. Jacaré no mesmo nível: halos de luz nos faróis e nas lanternas, friso cromado traseiro e brilho nas luzes.
+
 ### v76
 - Carros mais realistas sem perder o jeito de videogame: reflexo do céu nos vidros (para-brisa e vidro traseiro), halo de luz nos faróis e lanternas com brilho na lente, lábio e brilho cromado nos aros das rodas e brilho no flanco dos pneus.
 
