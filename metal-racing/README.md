@@ -88,6 +88,10 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v54
+- Carros e armas montadas 50% maiores em todas as dimensões (visual, sombra, escudo, nome); a pista não mudou. Colisão carro×carro e acerto de tiros ajustados ao novo tamanho.
+- Nomes originais do Larry (Olaf, Ivan, Butcher, Jake, Brinder, Bifurc, Thread, Darkwind) recortados com a música separada em `vozes/limpas/nomes/` (ainda não usados no jogo: os pilotos atuais têm outros nomes).
+
 ### v53
 - Voz do narrador (Larry) de volta, agora com a música de fundo separada da voz (Demucs): 23 frases em `vozes/limpas/`.
 - Nomes dos pilotos continuam sendo os clones de voz (XTTS, licença não comercial).

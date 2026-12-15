@@ -349,11 +349,11 @@ final class Race {
             Car a = cars.get(i), b = cars.get(j);
             if (!a.alive || !b.alive) continue;
             float dx = b.x - a.x, dy = b.y - a.y, d = (float) Math.hypot(dx, dy);
-            if (d >= 3.6f || d < 0.01f || Math.abs(a.z - b.z) > 2f) continue;
+            if (d >= 5.4f || d < 0.01f || Math.abs(a.z - b.z) > 2f) continue;
             float nx = dx / d, ny = dy / d;
             float rel = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny;
             float inv = 1f / a.mass + 1f / b.mass;
-            float push = (3.6f - d) * 0.5f;
+            float push = (5.4f - d) * 0.5f;
             if (!a.remote) { a.x -= nx * push; a.y -= ny * push; }
             if (!b.remote) { b.x += nx * push; b.y += ny * push; }
             if (rel > 0) {
@@ -419,7 +419,7 @@ final class Race {
                     continue;
                 }
                 if (Math.abs(c.z + 0.8f - p.z) > 4f) continue;
-                if (!segHit(ox, oy, p.x, p.y, c, 1.9f)) continue;
+                if (!segHit(ox, oy, p.x, p.y, c, 2.85f)) continue;
                 if ((p.hitMask & (1 << c.id)) != 0) continue;
                 switch (p.type) {
                     case P_BULLET50: case P_BULLET: dmg(c, 3.5f * p.mul, Car.KIN, p.owner, 0); p.alive = false; sfx(SFX_HIT); break;

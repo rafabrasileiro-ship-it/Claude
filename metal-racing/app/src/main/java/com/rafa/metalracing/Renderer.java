@@ -1100,7 +1100,7 @@ final class Renderer {
         }
         float sx0 = sx(x, y), sy0 = sy(x, y, gz);
         p.setStyle(Paint.Style.FILL); p.setColor(0x55000000);
-        float sh = 1f / (1f + Math.max(0, z - gz) * 0.12f) * CarArt.spec(c.ch).L / 4.4f;
+        float sh = 1f / (1f + Math.max(0, z - gz) * 0.12f) * CarArt.spec(c.ch).L / 4.4f * CarArt.SCALE;
         oval(cv, sx0 - 3.4f * S * sh, sy0 - 1.3f * S * sh, sx0 + 3.4f * S * sh, sy0 + 1.3f * S * sh);
         if (z < (tk.kind == 3 ? gz - 8f : -1f)) return;
         if (c.inLoop && c.onScrew) drawScrewCar(cv, r.track, x, y, z, yaw, c, now);
@@ -1109,7 +1109,7 @@ final class Renderer {
         else drawCarModel(cv, x, y, tk.kind == 3 ? z : Math.max(z, 0f), yaw, c.lo, c.color, now, c.invuln > 0 && ((int) (now * 12) % 2 == 0));
         // efeitos de estado
         float cx = sx(x, y), cy = sy(x, y, z + 1f);
-        if (c.shieldT > 0) { p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2.5f * dp); p.setColor(0xAA40C4FF); oval(cv, cx - 4 * S, cy - 2.4f * S, cx + 4 * S, cy + 2.4f * S); }
+        if (c.shieldT > 0) { p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2.5f * dp); p.setColor(0xAA40C4FF); oval(cv, cx - 6 * S, cy - 3.6f * S, cx + 6 * S, cy + 3.6f * S); }
         if (c.empT > 0) { p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2f * dp); p.setColor((int) (now * 20) % 2 == 0 ? 0xFF80D8FF : 0xFFFFFFFF); cv.drawCircle(cx + (float) Math.sin(now * 30) * 6, cy - S, 1.5f * S, p); }
         if (emit && c.burnT > 0 && rnd.nextInt(2) == 0) spark(x, y, z + 1f, 0xFFFF7A1A, (rnd.nextFloat() - 0.5f) * 3, (rnd.nextFloat() - 0.5f) * 3, 0.5f, 0.7f);
         if (c.nitroT > 0 || c.boostT > 0) {
@@ -1120,7 +1120,7 @@ final class Renderer {
         if (emit && c.grounded && c.speed() > 12f && c.lateralSlip > 7f && rnd.nextInt(4) == 0) spark(x, y, 0.1f, 0x60B0B0B0, 0, 0, 0.3f, 0.5f);   // fumaça leve da derrapagem
         if (emit && c.hp < c.maxHp * 0.3f && rnd.nextInt(3) == 0) spark(x, y, z + 1.2f, 0xFF424242, (rnd.nextFloat() - 0.5f) * 2, (rnd.nextFloat() - 0.5f) * 2, 0.8f, 1.1f);
         // nome
-        if (!c.local) { tp.setTextSize(9 * dp); tp.setTextAlign(Paint.Align.CENTER); tp.setColor(c.color); cv.drawText(c.name, cx, sy(x, y, z + 4.2f), tp); }
+        if (!c.local) { tp.setTextSize(9 * dp); tp.setTextAlign(Paint.Align.CENTER); tp.setColor(c.color); cv.drawText(c.name, cx, sy(x, y, z + 6.3f), tp); }
     }
 
     /** Modelo do carro em coordenadas de mundo (também usado na garagem). */

@@ -232,16 +232,23 @@ final class CarArt {
     private float base, bw, L, W, hb, roofTop, rx0, rx1, deckTop, ns;
     private boolean frontNear;
 
+    /** Carros e armas montadas são desenhados 50% maiores em todas as dimensões (a pista não muda). */
+    static final float SCALE = 1.5f;
+
     void draw(Canvas cv, float x, float y, float z, float yaw, Loadout lo, int slotColor, double now, boolean blink) {
         tilt = false;
-        drawImpl(cv, x, y, z, yaw, lo, slotColor, now, blink);
+        float ax = r.sx(x, y), ay = r.sy(x, y, z);
+        cv.save(); cv.scale(SCALE, SCALE, ax, ay);
+        try { drawImpl(cv, x, y, z, yaw, lo, slotColor, now, blink); } finally { cv.restore(); }
     }
 
     /** Desenha o carro detalhado num referencial inclinado: frente fT, esquerda fN e teto fU (vetores unitários no mundo). */
     void drawTilted(Canvas cv, float x, float y, float z, float yaw, Loadout lo, int slotColor, double now, boolean blink, float[] fT, float[] fN, float[] fU) {
         System.arraycopy(fT, 0, tT, 0, 3); System.arraycopy(fN, 0, tN, 0, 3); System.arraycopy(fU, 0, tU, 0, 3);
         tilt = true; tz = z;
-        try { drawImpl(cv, x, y, z, yaw, lo, slotColor, now, blink); } finally { tilt = false; }
+        float ax = r.sx(x, y), ay = r.sy(x, y, z);
+        cv.save(); cv.scale(SCALE, SCALE, ax, ay);
+        try { drawImpl(cv, x, y, z, yaw, lo, slotColor, now, blink); } finally { tilt = false; cv.restore(); }
     }
 
     private void drawImpl(Canvas cv, float x, float y, float z, float yaw, Loadout lo, int slotColor, double now, boolean blink) {
