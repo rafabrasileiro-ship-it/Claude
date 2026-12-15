@@ -787,6 +787,28 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         }
     }
 
+    /** Bandeira quadriculada tremulando (mastro à esquerda); cx = centro, top = topo, w = largura. */
+    void drawCheckeredFlag(Canvas c, float cx, float top, float w) {
+        final int NX = 12, NY = 7; float h = w * 0.58f, cw = w / NX, ch = h / NY, x0 = cx - w / 2f, t = (float) (now * 6.0);
+        p.setStyle(Paint.Style.FILL);
+        p.setColor(0xFF90A4AE); c.drawRect(x0 - 5 * dp, top - 4 * dp, x0 - 1.5f * dp, top + h + 38 * dp, p);   // mastro
+        p.setColor(0xFFFFD54F); c.drawCircle(x0 - 3.2f * dp, top - 5 * dp, 4 * dp, p);
+        for (int i = 0; i < NX; i++) {
+            float amp = (1.5f + i * 0.9f) * dp;
+            float yA = (float) Math.sin(t - i * 0.55) * amp, yB = (float) Math.sin(t - (i + 1) * 0.55) * (1.5f + (i + 1) * 0.9f) * dp;
+            for (int j = 0; j < NY; j++) {
+                boolean white = (i + j) % 2 == 0;
+                float shade = 0.82f + 0.18f * (float) Math.cos(t - i * 0.55);   // reflexo ondulando
+                int g = Math.max(0, Math.min(255, (int) ((white ? 245 : 22) * shade)));
+                p.setColor(0xFF000000 | g << 16 | g << 8 | g);
+                path.rewind();
+                path.moveTo(x0 + i * cw, top + j * ch + yA); path.lineTo(x0 + (i + 1) * cw, top + j * ch + yB);
+                path.lineTo(x0 + (i + 1) * cw, top + (j + 1) * ch + yB); path.lineTo(x0 + i * cw, top + (j + 1) * ch + yA); path.close();
+                c.drawPath(path, p);
+            }
+        }
+    }
+
     // ---------------------------------------------------------------- PISTA DE TESTES
     void drawTests(Canvas c) {
         float x = 6 * dp, g = 8 * dp, bw = Math.min(300 * dp, W * 0.46f);
@@ -1488,7 +1510,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             hint(c, n > 0 ? String.valueOf(n) : "GO!", 0xFFFFD54F, 40);
         } else if (race.time < 1.2f) hint(c, "VAI!", 0xFF69F0AE, 36);
         if (!me.alive) hint(c, me.spiralFail ? "SEM VELOCIDADE NA ESPIRAL!" : me.fell ? "FORA DA PISTA!" : me.loopCrash && race.track.globe ? "BATEU NA GAIOLA!" : "DESTRUÍDO!", 0xFFFF5252);
-        if (me.finished) hint(c, "BANDEIRADA! " + ordinal(me.place), 0xFFFFD54F);
+        if (me.finished) { hint(c, "BANDEIRADA! " + ordinal(me.place), 0xFFFFD54F); drawCheckeredFlag(c, W / 2f, 16 * dp, Math.min(W * 0.34f, 190 * dp)); }
         if (me.alive && me.speed() > 6 && race.phase == 1 && !race.track.globe) {
             int i = me.idx; float dot = (me.vx * race.track.tx[i] + me.vy * race.track.ty[i]) / me.speed();
             if (dot < -0.4f) hint(c, "CONTRAMÃO!", 0xFFFF5252);

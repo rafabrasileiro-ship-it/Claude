@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v60
+- Bandeira quadriculada tremulando no topo da tela quando o jogador cruza a linha de chegada (junto da mensagem BANDEIRADA!).
+
 ### v59
 - Faixa quadriculada na largada: 2 fileiras de 12 quadrados, de lado a lado da pista (antes era uma fileira fina).
 
