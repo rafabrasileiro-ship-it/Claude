@@ -88,6 +88,10 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v53
+- Voz do narrador (Larry) de volta, agora com a música de fundo separada da voz (Demucs): 23 frases em `vozes/limpas/`.
+- Nomes dos pilotos continuam sendo os clones de voz (XTTS, licença não comercial).
+
 ### v52
 - Removidas todas as vozes gravadas do Larry Huffman do app (frases e nomes de pilotos), até haver versões limpas, sem música de fundo. Os clipes antigos ficam arquivados em `vozes/` (fora do APK).
 - O narrador usa temporariamente a voz de síntese do aparelho (TTS) em inglês, com as mesmas legendas.
