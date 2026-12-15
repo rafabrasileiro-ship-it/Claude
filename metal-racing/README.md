@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v48
+- **Correção**: os clipes de voz do Larry das v44–v47 estavam mudos (erro no fade dos recortes). Todos foram recortados de novo e conferidos; agora as falas e os nomes de pilotos soam de fato.
+
 ### v47
 - **Nomes dos pilotos do Larry**: os bots agora se chamam Olaf, Ivan, Butcher, Jake e Darkwind (sorteados por corrida) e o Larry fala o nome do piloto antes da frase ("Olaf… is in another time zone!", "…finishes second!", "…should avoid mines!", "…is in the lead", "…scores a first-place knockout!", contramão). Nomes de jogadores sem gravação continuam só com a frase.
 - **Derrapagem em todo o jogo** (sem o drift de freio de mão): a trajetória do carro tem inércia e escorrega nas curvas fortes. O nível depende do **pneu** (Slick/Mag-Grip aderem mais; Off-Road/Mud-Terrain menos no asfalto) e do **terreno** (gelo, lama e óleo escorregam muito; Spike no gelo e Mud na lama ajudam). Frear forte ou acelerar com o volante a fundo em velocidade alta aumenta a derrapagem. Curva inclinada e parafuso/looping mantêm a física própria. A pista DRIFT segue como pista de testes.
