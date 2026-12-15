@@ -88,6 +88,10 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v57
+- Texturas mais detalhadas: asfalto (marcas de pneu, remendos, brita), terra (pedregulhos, rachaduras), gelo, lama, lava, ácido, chapa xadrez e concreto; tile com detalhes menores.
+- Explosão de carro: rodas, motor, câmbio, lataria e ferragens voam em todas as direções, para fora da pista, quicam e somem.
+
 ### v56
 - Largada: distância longitudinal entre os carros +50% (3 m → 4,5 m) e a lateral aumentada (4 → 4,5 m do eixo), de modo que o vão entre carros iguala o vão do carro ao muro.
 - Looping e parafuso: trilhos laterais de metal bem mais grossos, com realce claro.

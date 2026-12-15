@@ -22,6 +22,10 @@ final class Renderer {
     final Path path = new Path();
     float originX, originY;
 
+    /** Pedaço de carro que voa na explosão (roda, motor ou lataria). */
+    static final class Deb { float x, y, z, vx, vy, vz, rot, vrot, life, max, w, l, h; int type, color; }
+    private final List<Deb> debris = new ArrayList<>();
+    private int debrisBody = 0xFFD84315;
     static final class Fx { float x, y, z, vx, vy, vz, life, max, size; int color; boolean ring; float ringR; }
     static final class Pop { float x, y, life; String text; int color; }
     final List<Fx> fx = new ArrayList<>();
@@ -66,7 +70,49 @@ final class Renderer {
             q.max = q.life = 0.5f + rnd.nextFloat() * 0.5f; q.size = 0.5f + rnd.nextFloat() * 1.0f;
             q.color = rnd.nextBoolean() ? 0xFFFF7A1A : 0xFFFFE082; fx.add(q);
         }
+        if (r >= 10.5f) spawnDebris(x, y);
         shake = Math.min(1f, shake + r / 14f);
+    }
+
+    /** Roda, motor e lataria voam para todos os lados, para fora da pista, e somem. */
+    private void spawnDebris(float x, float y) {
+        int body = debrisBody; float bd = 1e9f;
+        if (lastRace != null) for (Car c : lastRace.cars) { float d = (float) Math.hypot(c.x - x, c.y - y); if (d < bd) { bd = d; body = c.lo.ch().color; } }
+        for (int i = 0; i < 4; i++) addDeb(x, y, 0, body, 0.9f, 0.9f, 0.5f);            // rodas
+        addDeb(x, y, 1, 0xFF607D8B, 1.2f, 1.4f, 0.9f);                                  // motor
+        addDeb(x, y, 1, 0xFF37474F, 0.8f, 0.8f, 0.6f);                                  // câmbio
+        for (int i = 0; i < 6; i++) addDeb(x, y, 2, body, 1.2f + rnd.nextFloat() * 1.2f, 0.9f + rnd.nextFloat() * 1.0f, 0.15f);   // lataria
+        for (int i = 0; i < 3; i++) addDeb(x, y, 2, 0xFF455A64, 0.8f, 0.8f, 0.15f);     // chapas e ferragens
+    }
+    private void addDeb(float x, float y, int type, int color, float l, float w, float h) {
+        if (debris.size() > 40) return;
+        Deb d = new Deb(); float a = rnd.nextFloat() * 6.2832f, sp = 12f + rnd.nextFloat() * 22f;
+        d.x = x; d.y = y; d.z = 0.8f; d.vx = (float) Math.cos(a) * sp; d.vy = (float) Math.sin(a) * sp; d.vz = 8f + rnd.nextFloat() * 14f;
+        d.rot = rnd.nextFloat() * 6.28f; d.vrot = (rnd.nextFloat() - 0.5f) * 16f;
+        d.type = type; d.color = type == 0 ? 0xFF1A1A1A : color; d.l = l * 1.6f; d.w = w * 1.6f; d.h = h * 1.6f; d.max = d.life = 2.2f + rnd.nextFloat() * 0.6f;
+        debris.add(d);
+    }
+    private Race lastRace;
+    private void updateDebris(float dt) {
+        for (int i = debris.size() - 1; i >= 0; i--) {
+            Deb d = debris.get(i);
+            d.life -= dt; if (d.life <= 0) { debris.remove(i); continue; }
+            d.x += d.vx * dt; d.y += d.vy * dt; d.z += d.vz * dt; d.vz -= 24f * dt; d.rot += d.vrot * dt;
+            if (d.z < 0f) { d.z = 0f; d.vz *= -0.35f; d.vx *= 0.7f; d.vy *= 0.7f; d.vrot *= 0.7f; if (d.type == 0 && Math.abs(d.vz) > 1f) { d.vx *= 1.1f; d.vy *= 1.1f; } }
+        }
+    }
+    private void drawDebris(Canvas cv) {
+        for (int i = 0; i < debris.size(); i++) {
+            Deb d = debris.get(i);
+            float a = Math.min(1f, d.life / 0.5f);   // some no último meio segundo
+            float cx = sx(d.x, d.y), cy = sy(d.x, d.y, 0);
+            if (cx < -20 * S || cx > W + 20 * S || cy < -20 * S || cy > H + 20 * S) continue;
+            p.setStyle(Paint.Style.FILL); p.setColor(((int) (0x55 * a) << 24)); oval(cv, cx - d.l * 0.6f * S, cy - d.l * 0.25f * S, cx + d.l * 0.6f * S, cy + d.l * 0.25f * S);
+            if (a < 1f) { cv.saveLayerAlpha(cx - 4 * S, cy - 8 * S, cx + 4 * S, cy + 4 * S, (int) (255 * a)); }
+            box(cv, d.x, d.y, d.z, d.rot, d.l, d.w, d.h, d.color, 1f);
+            if (d.type == 0) box(cv, d.x, d.y, d.z + d.h, d.rot, d.l * 0.4f, d.w * 0.4f, 0.05f, 0xFFB0BEC5, 1f);
+            if (a < 1f) cv.restore();
+        }
     }
 
     /** Partículas reaproveitadas: evita criar objetos a cada faísca. */
@@ -78,7 +124,7 @@ final class Renderer {
         return f;
     }
 
-    void clearFx() { fxPool.addAll(fx); fx.clear(); pops.clear(); }
+    void clearFx() { fxPool.addAll(fx); fx.clear(); pops.clear(); debris.clear(); }
 
     void popup(float x, float y, String t, int c) { Pop q = new Pop(); q.x = x; q.y = y; q.text = t; q.color = c; q.life = 1.4f; pops.add(q); if (pops.size() > 12) pops.remove(0); }
 
@@ -189,7 +235,7 @@ final class Renderer {
     private final android.graphics.Matrix texM = new android.graphics.Matrix();
     private final float[] texV = new float[9];
     private final Paint texP = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private static final float TEX_WS = 0.25f;   // metros de mundo por pixel do tile
+    private static final float TEX_WS = 0.2f;   // metros de mundo por pixel do tile
 
     private static void dot(int[] a, int x, int y, int r, int col) {
         for (int dy = -r; dy <= r; dy++) for (int dx = -r; dx <= r; dx++) {
@@ -247,6 +293,46 @@ final class Renderer {
             default: // WALL: blocos de concreto
                 for (int y = 0; y < 64; y += 16) { seg(a, 0, y, 63, y, 0x70000000); for (int x = (y / 16 % 2) * 16; x < 64; x += 32) seg(a, x, y, x, y + 15, 0x60000000); }
                 for (int i = 0; i < 120; i++) dot(a, q.nextInt(64), q.nextInt(64), 0, q.nextBoolean() ? 0x35000000 : 0x25FFFFFF);
+        }
+        // detalhe extra por superfície (mais grão, relevo e desgaste)
+        Random q2 = new Random(5000 + kind * 31L);
+        switch (kind) {
+            case T_GROUND:   // pedregulhos com luz/sombra, tufos e rachaduras de terra seca
+                for (int i = 0; i < 260; i++) dot(a, q2.nextInt(64), q2.nextInt(64), 0, q2.nextBoolean() ? 0x38000000 : 0x2CFFFFFF);
+                for (int i = 0; i < 22; i++) { int x = q2.nextInt(64), y = q2.nextInt(64), r = 1 + q2.nextInt(2); dot(a, x, y, r, 0x28000000); dot(a, x - 1, y - 1, 0, 0x50FFFFFF); dot(a, x + r, y + r, 0, 0x60000000); }
+                for (int k = 0; k < 3; k++) { int x = q2.nextInt(64), y = q2.nextInt(64); for (int i = 0; i < 6; i++) { int nx = x + q2.nextInt(9) - 4, ny = y + q2.nextInt(9) - 4; seg(a, x, y, nx, ny, 0x34000000); x = nx; y = ny; } }
+                break;
+            case T_ASPH:     // marcas de pneu, remendos, óleo seco, brita clara e escura
+                for (int k = 0; k < 2; k++) { int y0 = q2.nextInt(64); for (int x = 0; x < 64; x++) { int y = y0 + (int) Math.round(Math.sin(x * 0.18 + k) * 2); dot(a, x, y, 0, 0x22000000); dot(a, x, y + 3, 0, 0x1C000000); } }
+                for (int i = 0; i < 3; i++) { int x = q2.nextInt(50), y = q2.nextInt(50), w = 6 + q2.nextInt(8), h = 5 + q2.nextInt(7); seg(a, x, y, x + w, y, 0x40000000); seg(a, x, y + h, x + w, y + h, 0x40000000); seg(a, x, y, x, y + h, 0x40000000); seg(a, x + w, y, x + w, y + h, 0x40000000); }
+                for (int i = 0; i < 6; i++) dot(a, q2.nextInt(64), q2.nextInt(64), 2 + q2.nextInt(2), 0x16000000);
+                for (int i = 0; i < 380; i++) dot(a, q2.nextInt(64), q2.nextInt(64), 0, q2.nextInt(3) == 0 ? 0x3CFFFFFF : 0x30000000);
+                break;
+            case T_ICE:      // fraturas, bolhas e cristais
+                for (int i = 0; i < 18; i++) { int x = q2.nextInt(64), y = q2.nextInt(64); seg(a, x, y, x + q2.nextInt(21) - 10, y + q2.nextInt(21) - 10, 0x60FFFFFF); }
+                for (int i = 0; i < 24; i++) { int x = q2.nextInt(64), y = q2.nextInt(64); dot(a, x, y, 1, 0x30FFFFFF); dot(a, x + 1, y + 1, 0, 0x60FFFFFF); }
+                break;
+            case T_MUD:      // poças rasas, marcas de pneu e seixos
+                for (int i = 0; i < 12; i++) { int x = q2.nextInt(64), y = q2.nextInt(64); dot(a, x, y, 2, 0x40000000); dot(a, x - 1, y - 1, 0, 0x50FFFFFF); }
+                for (int i = 0; i < 160; i++) dot(a, q2.nextInt(64), q2.nextInt(64), 0, q2.nextBoolean() ? 0x30000000 : 0x28FFE0B0);
+                break;
+            case T_LAVA:     // crosta escura com veios incandescentes
+                for (int i = 0; i < 40; i++) dot(a, q2.nextInt(64), q2.nextInt(64), 1, 0x40200000);
+                for (int k = 0; k < 6; k++) { int x = q2.nextInt(64), y = q2.nextInt(64); for (int i = 0; i < 5; i++) { int nx = x + q2.nextInt(13) - 6, ny = y + q2.nextInt(13) - 6; seg(a, x, y, nx, ny, 0x80FF7043); x = nx; y = ny; } }
+                break;
+            case T_ACID:
+                for (int i = 0; i < 20; i++) { int x = q2.nextInt(64), y = q2.nextInt(64); dot(a, x, y, 1, 0x50C6FF00); dot(a, x, y, 0, 0x90F4FF81); }
+                break;
+            case T_METAL:    // chapa xadrez, riscos e ferrugem
+                for (int y = 0; y < 64; y += 8) for (int x = (y / 8 % 2) * 4; x < 64; x += 8) { seg(a, x, y, x + 3, y + 3, 0x40FFFFFF); seg(a, x, y + 1, x + 3, y + 4, 0x30000000); }
+                for (int i = 0; i < 14; i++) { int x = q2.nextInt(64), y = q2.nextInt(64); seg(a, x, y, x + q2.nextInt(17) - 8, y + q2.nextInt(5) - 2, 0x38FFFFFF); }
+                for (int i = 0; i < 10; i++) dot(a, q2.nextInt(64), q2.nextInt(64), 1 + q2.nextInt(2), 0x1E8D4B00);
+                break;
+            case T_WALL:     // concreto com poros, rachaduras e manchas de umidade
+                for (int i = 0; i < 160; i++) dot(a, q2.nextInt(64), q2.nextInt(64), 0, q2.nextBoolean() ? 0x40000000 : 0x28FFFFFF);
+                for (int i = 0; i < 3; i++) { int x = q2.nextInt(64), y = q2.nextInt(64); for (int j = 0; j < 5; j++) { int nx = x + q2.nextInt(7) - 3, ny = y + 2 + q2.nextInt(4); seg(a, x, y, nx, ny, 0x48000000); x = nx; y = ny; } }
+                break;
+            default: break;
         }
         return a;
     }
@@ -348,7 +434,8 @@ final class Renderer {
     void drawRace(Canvas cv, Race r, Car focus, float dt, double now) {
         prepare(r);
         fxAcc += dt; emit = fxAcc >= 1f / 60f - 0.0005f; if (emit) fxAcc = Math.max(0f, fxAcc - 1f / 60f);
-        updateFx(dt);
+        lastRace = r;
+        updateFx(dt); updateDebris(dt);
         for (int i = 0; i < r.cars.size(); i++) r.cars.get(i).pose(alpha);
         Track t = r.track; Catalog.Planet pl = r.pl;
         float fx0 = focus.ix, fy0 = focus.iy;
@@ -575,6 +662,7 @@ final class Renderer {
                 default: break;
             }
         }
+        drawDebris(cv);
         // partículas
         p.setStyle(Paint.Style.FILL);
         for (int i_f = 0; i_f < fx.size(); i_f++) { Fx f = fx.get(i_f);
