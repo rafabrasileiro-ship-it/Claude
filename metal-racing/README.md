@@ -88,6 +88,12 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v86
+- Música no menu inicial: a trilha dos menus agora é garantida (reinicia sozinha se o player falhar, o primeiro toque a inicia se ainda não tocou, e ela toca um pouco mais alta que antes).
+- Pneus mais redondos (28 facetas) e aros/discos com 16 lados.
+- Configurações: "Acelerador: AUTOMÁTICO / BOTÃO GÁS". O padrão continua automático, com os botões nas mesmas posições; no modo botão aparece o GÁS.
+- Picapes, caminhões, half-track e o Jacaré soltam fumaça preta pelas pontas dos escapamentos (mais forte ao acelerar e com nitro).
+
 ### v85
 - Carros ainda mais detalhados: linha de caráter e reflexo na chapa, faixa de lama na saia, riscos, manchas e respingos, retrovisores externos, antena, ombro do pneu, pinça de freio e brilho no flanco.
 - Nomes falados pelo Larry mais agudos (tom próximo ao de "…is about to blow!"): pitch elevado com preservação de duração, realce de agudos, compressão e volume maior. Originais mantidos em `vozes/pilotos/`.

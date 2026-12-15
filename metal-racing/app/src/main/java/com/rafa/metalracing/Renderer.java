@@ -1511,6 +1511,7 @@ final class Renderer {
         float cx = sx(x, y), cy = sy(x, y, z + 1f);
         if (c.shieldT > 0) { p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2.5f * dp); p.setColor(0xAA40C4FF); oval(cv, cx - 6 * S, cy - 3.6f * S, cx + 6 * S, cy + 3.6f * S); }
         if (c.empT > 0) { p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2f * dp); p.setColor((int) (now * 20) % 2 == 0 ? 0xFF80D8FF : 0xFFFFFFFF); cv.drawCircle(cx + (float) Math.sin(now * 30) * 6, cy - S, 1.5f * S, p); }
+        if (emit && c.alive) dieselSmoke(c, x, y, z, yaw);
         if (emit && c.burnT > 0 && rnd.nextInt(2) == 0) spark(x, y, z + 1f, 0xFFFF7A1A, (rnd.nextFloat() - 0.5f) * 3, (rnd.nextFloat() - 0.5f) * 3, 0.5f, 0.7f);
         if (c.ch.shape == Catalog.SH_JET && c.alive) afterburner(cv, x, y, z, yaw, c, now);
         else if (c.nitroT > 0 || c.boostT > 0) {
@@ -1522,6 +1523,28 @@ final class Renderer {
         if (emit && c.hp < c.maxHp * 0.3f && rnd.nextInt(3) == 0) spark(x, y, z + 1.2f, 0xFF424242, (rnd.nextFloat() - 0.5f) * 2, (rnd.nextFloat() - 0.5f) * 2, 0.8f, 1.1f);
         // nome
         if (!c.local) { tp.setTextSize(9 * dp); tp.setTextAlign(Paint.Align.CENTER); tp.setColor(c.color); cv.drawText(c.name, cx, sy(x, y, z + 6.3f), tp); }
+    }
+
+    /** Veículos a diesel (picapes, caminhões, half-track e o Jacaré) soltam fumaça preta pela ponta dos escapamentos; mais forte ao acelerar. */
+    private void dieselSmoke(Car c, float x, float y, float z, float yaw) {
+        int sh = c.ch.shape;
+        boolean tractor = sh == Catalog.SH_TRACTOR;
+        if (!(sh == Catalog.SH_PICKUP || sh == Catalog.SH_TRUCK || sh == Catalog.SH_HALFTRACK || tractor)) return;
+        CarArt.Spec sp = CarArt.spec(c.ch);
+        float k = CarArt.SCALE, cs = (float) Math.cos(yaw), sn = (float) Math.sin(yaw);
+        float load = c.throttle > 0.5f ? 1f : 0.35f;
+        if (c.nitroT > 0 || c.boostT > 0) load = 1.6f;
+        if (rnd.nextFloat() > 0.55f * load) return;
+        float lx, ly, lz;
+        if (tractor) { lx = (sp.gh[0][0] * sp.L - 0.2f) * k; ly = (rnd.nextBoolean() ? 1 : -1) * 0.36f * k; lz = (sp.ride + sp.hb + sp.gh[0][1] + 0.4f) * k; }
+        else { lx = (-0.5f * sp.L - 0.19f) * k; ly = (rnd.nextBoolean() ? 1 : -1) * sp.W * 0.28f * k; lz = sp.ride * k; }
+        float wx = x + cs * lx - sn * ly, wy = y + sn * lx + cs * ly;
+        Fx f = newFx(); f.buoy = true; f.x = wx; f.y = wy; f.z = z + lz;
+        float back = tractor ? 0.6f : 2.2f + 1.5f * load;
+        f.vx = -cs * back + c.vx * 0.55f + (rnd.nextFloat() - 0.5f) * 0.8f; f.vy = -sn * back + c.vy * 0.55f + (rnd.nextFloat() - 0.5f) * 0.8f;
+        f.vz = (tractor ? 3.2f : 1.4f) + rnd.nextFloat() * 1.2f;
+        f.max = f.life = 0.7f + rnd.nextFloat() * 0.5f + 0.2f * load; f.size = 0.55f + 0.35f * load * rnd.nextFloat();
+        f.color = rnd.nextInt(3) == 0 ? 0xFF3A3A3A : 0xFF1C1C1C; fx.add(f);
     }
 
     /** Pós-combustão das duas turbinas do caça: chamas longas e tremulantes com núcleo azul-branco (maiores com nitro). */

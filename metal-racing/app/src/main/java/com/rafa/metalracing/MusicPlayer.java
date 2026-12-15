@@ -28,6 +28,9 @@ final class MusicPlayer {
     private int list = -1, cur = -1;
     private float vol = 0.5f;
     private boolean paused;
+    private int errors;
+    private boolean prepared;
+    private float gain() { return list == MENU ? 1.3f : 1f; }   // as faixas dos menus são ~1,5 dB mais baixas que as de corrida
 
     MusicPlayer(Context c) {
         ctx = c.getApplicationContext();
@@ -50,6 +53,14 @@ final class MusicPlayer {
         else { played[l] = true; startCurrent(); }
     }
 
+    /** Garante que a trilha da lista atual esteja tocando (reinicia se o player falhou ou ainda não começou, ex.: logo na abertura do app). */
+    synchronized void ensurePlaying() {
+        if (list < 0 || paused) return;
+        if (mp == null) { startCurrent(); return; }
+        if (!prepared) return;
+        try { if (!mp.isPlaying()) mp.start(); } catch (Exception e) { startCurrent(); }
+    }
+
     synchronized void next() { if (list >= 0) advance(); }
 
     private void advance() {
@@ -58,7 +69,7 @@ final class MusicPlayer {
     }
 
     private void startCurrent() {
-        releasePlayer();
+        releasePlayer(); prepared = false;
         if (list < 0) return;
         cur = order[list][pos[list]];
         try {
@@ -66,10 +77,10 @@ final class MusicPlayer {
             m.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build());
             AssetFileDescriptor a = ctx.getResources().openRawResourceFd(RES[list][cur]);
             try { m.setDataSource(a.getFileDescriptor(), a.getStartOffset(), a.getLength()); } finally { a.close(); }
-            m.setVolume(vol, vol);
-            m.setOnPreparedListener(p -> { synchronized (MusicPlayer.this) { if (p == mp && !paused) p.start(); } });
+            float g = Math.min(1f, vol * gain()); m.setVolume(g, g);
+            m.setOnPreparedListener(p -> { synchronized (MusicPlayer.this) { errors = 0; if (p == mp) prepared = true; if (p == mp && !paused) p.start(); } });
             m.setOnCompletionListener(p -> { synchronized (MusicPlayer.this) { if (p == mp) advance(); } });
-            m.setOnErrorListener((p, w, e) -> { synchronized (MusicPlayer.this) { if (p == mp) { releasePlayer(); } } return true; });
+            m.setOnErrorListener((p, w, e) -> { synchronized (MusicPlayer.this) { if (p == mp) { releasePlayer(); if (++errors < 6) advance(); } } return true; });
             mp = m;
             m.prepareAsync();
         } catch (Exception e) { releasePlayer(); }
@@ -81,7 +92,7 @@ final class MusicPlayer {
 
     synchronized void setVolume(float v) {
         vol = Math.max(0f, Math.min(1f, v));
-        if (mp != null) try { mp.setVolume(vol, vol); } catch (Exception ignored) {}
+        if (mp != null) try { float g = Math.min(1f, vol * gain()); mp.setVolume(g, g); } catch (Exception ignored) {}
     }
 
     synchronized void pause(boolean p) {

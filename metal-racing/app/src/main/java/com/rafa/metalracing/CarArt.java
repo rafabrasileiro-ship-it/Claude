@@ -93,7 +93,7 @@ final class CarArt {
     }
 
     // ================================================================ primitivas
-    private final float[] pwx = new float[4], pwy = new float[4], th = new float[4], pts16 = new float[16], sides2 = new float[2], sides1 = new float[1];
+    private final float[] pwx = new float[4], pwy = new float[4], th = new float[4], pts16 = new float[32], pts8 = new float[16], cpt16 = new float[32], sides2 = new float[2], sides1 = new float[1];
     private static final float[] PLX = {1, 1, -1, -1}, PLY = {1, -1, -1, 1};
     private float x, y, c, s, yaw;   // pose do carro sendo desenhado
     private float ancX, ancY;        // âncora (tela) das texturas de pintura: acompanham o carro
@@ -147,7 +147,7 @@ final class CarArt {
         if (nx * (mx - cx) + ny * (my - cy) + nz * (mz - cz) < 0f) { nx = -nx; ny = -ny; nz = -nz; }
         return nx + ny + nz * KZ <= 0f;
     }
-    private final float[] qx = new float[8], qy = new float[8], qz = new float[8];
+    private final float[] qx = new float[16], qy = new float[16], qz = new float[16];
 
     private void prismT(float z0, float ox, float oy, float len, float wid, float hF, float hB, int side, int top, float lm) {
         th[0] = hF; th[1] = hF; th[2] = hB; th[3] = hB;
@@ -245,13 +245,13 @@ final class CarArt {
     /** Octógono vertical no plano y = oy (rodas). */
     private void vcircle(float ox, float oy, float oz, float rad, int color) {
         float[] pts = pts16;
-        for (int k = 0; k < 8; k++) {
-            double a = k * Math.PI / 4 + Math.PI / 8;
+        for (int k = 0; k < 16; k++) {
+            double a = k * Math.PI / 8 + Math.PI / 16;
             float lx = ox + (float) Math.cos(a) * rad, lz = oz + (float) Math.sin(a) * rad;
             if (tilt) { tw(lx, oy, lz); qx[k] = ow[0]; qy[k] = ow[1]; qz[k] = ow[2]; pts[k * 2] = r.sx(ow[0], ow[1]); pts[k * 2 + 1] = r.sy(ow[0], ow[1], ow[2]); continue; }
             pts[k * 2] = r.sx(wx(lx, oy), wy(lx, oy)); pts[k * 2 + 1] = r.sy(wx(lx, oy), wy(lx, oy), lz);
         }
-        if (tilt && tBack(qx, qy, qz, 8)) return;
+        if (tilt && tBack(qx, qy, qz, 16)) return;
         r.poly(cv, color, pts);
     }
 
@@ -1129,7 +1129,7 @@ final class CarArt {
     /** Halo de luz (octógono no plano x = ox, voltado para frente/trás): brilho suave em volta de faróis e lanternas. */
     private void fhalo(float ox, float oy, float oz, float ry, float rz, int color) {
         if (tilt) return;
-        float[] pts = pts16;
+        float[] pts = pts8;
         for (int k = 0; k < 8; k++) {
             double a = k * Math.PI / 4 + Math.PI / 8;
             float ly = oy + (float) Math.cos(a) * ry, lz = oz + (float) Math.sin(a) * rz;
@@ -1232,7 +1232,7 @@ final class CarArt {
     }
 
     // ---------------------------------------------------------------- pneu redondo (cilindro com eixo em y local)
-    private static final int CYL_N = 16;
+    private static final int CYL_N = 28;
     private final float[] cqx = new float[CYL_N * 2], cqy = new float[CYL_N * 2], cqz = new float[CYL_N * 2], cpt = new float[CYL_N * 2];
     private final float[] cdir = new float[3];
 
@@ -1246,7 +1246,7 @@ final class CarArt {
 
     /** Cilindro de eixo qualquer, de p0 a p1 (coordenadas locais do carro), com raio rad; só desenha as facetas voltadas para a câmera e a tampa que a câmera vê. */
     private void cylG(float x0, float y0, float z0, float x1, float y1, float z1, float rad, int col, int cap0, int cap1) {
-        final int n = CYL_N;
+        final int n = 16;
         float dx = x1 - x0, dy = y1 - y0, dz = z1 - z0, dl = (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
         if (dl < 1e-5f) return;
         dx /= dl; dy /= dl; dz /= dl;
@@ -1276,8 +1276,8 @@ final class CarArt {
         lp(mx + dx, my + dy, mz + dz); float f = (ow[0] - cx0) + (ow[1] - cy0) + (ow[2] - cz0) * KZ;
         if (Math.abs(f) < 1e-4f) return;
         int off = f > 0 ? n : 0;
-        for (int k = 0; k < n; k++) { cpt[k * 2] = r.sx(cqx[off + k], cqy[off + k]); cpt[k * 2 + 1] = r.sy(cqx[off + k], cqy[off + k], cqz[off + k]); }
-        r.poly(cv, f > 0 ? cap1 : cap0, cpt);
+        for (int k = 0; k < n; k++) { cpt16[k * 2] = r.sx(cqx[off + k], cqy[off + k]); cpt16[k * 2 + 1] = r.sy(cqx[off + k], cqy[off + k], cqz[off + k]); }
+        r.poly(cv, f > 0 ? cap1 : cap0, cpt16);
     }
 
     /** Cilindro horizontal ao longo de x (cano). */

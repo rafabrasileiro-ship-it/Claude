@@ -490,6 +490,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
 
     // ================================================================ toque
     @Override public boolean onTouchEvent(MotionEvent ev) {
+        if (ev.getActionMasked() == MotionEvent.ACTION_DOWN) music.ensurePlaying();   // se a música do menu não começou, o primeiro toque a inicia
         if (ts == 1f) return handleTouch(ev);
         MotionEvent e = MotionEvent.obtain(ev); // toque em pixels da tela -> pixels do buffer
         e.transform(touchM);
@@ -1285,7 +1286,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         if (button(c, "Nome: " + save.name, x, y, half, rh, 0xFF37474F)) prompt("Seu nome", save.name, s -> { if (!s.isEmpty()) { save.name = s.substring(0, Math.min(14, s.length())); save.save(); } });
         if (button(c, "Controle: " + CTRL[save.control], x + half + g, y, half, rh, 0xFF37474F)) { save.control = (save.control + 1) % 3; save.save(); }
         y += rh + g;
-        if (button(c, "Acelerar sozinho: " + (save.autoGas ? "SIM" : "NÃO"), x, y, half, rh, 0xFF37474F)) { save.autoGas = !save.autoGas; save.save(); }
+        if (button(c, "Acelerador: " + (save.autoGas ? "AUTOMÁTICO" : "BOTÃO GÁS"), x, y, half, rh, 0xFF37474F)) { save.autoGas = !save.autoGas; save.save(); }
         if (button(c, "Narrador (voz): " + (save.voice ? "LIGADO" : "DESLIGADO"), x + half + g, y, half, rh, 0xFF37474F)) { save.voice = !save.voice; ann.voiceOn = save.voice; save.save(); }
         y += rh + g;
         if (button(c, "Música: " + (int) (save.musicVol * 100) + "%  (toque p/ +)", x, y, half, rh, 0xFF37474F)) { save.musicVol = save.musicVol >= 0.95f ? 0f : save.musicVol + 0.15f; music.setVolume(save.musicVol); save.save(); }
