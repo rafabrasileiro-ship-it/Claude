@@ -879,6 +879,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             case Catalog.SH_SEDAN: return "Sedã equilibrado: boa velocidade, estável nas curvas, blindagem média.";
             case Catalog.SH_PICKUP: return "Picape robusta: pesada, resiste a pancadas e a terreno ruim.";
             case Catalog.SH_SUV: return "SUV alto e resistente: mais blindagem e tração fora do asfalto, menos ágil.";
+            case Catalog.SH_JET: return "Caça F-14 sem asas: duas turbinas e velocidade absurda; o nitro acende o pós-combustão. Rodas de trem de pouso e centro de gravidade alto: péssimo nas curvas.";
             case Catalog.SH_BUGGY: return "Buggy de gaiola: leve, ótimo na terra e nos saltos, porém frágil.";
             case Catalog.SH_MUSCLE: return "Muscle car: V8 enorme e muita velocidade nas retas.";
             case Catalog.SH_WEDGE: return "Aero em cunha: muito rápido e colado ao chão, sofre no terreno ruim.";

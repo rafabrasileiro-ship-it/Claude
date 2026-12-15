@@ -22,7 +22,7 @@ final class CarArt {
         float[][] gh;               // perfil da cabine {x (fração), altura acima da cintura}; null = aberto
         float[] axles = {-0.31f, 0.31f};
         float wheelR = 0.9f, wheelW = 0.55f, ride = 0.40f;
-        boolean open, hover, armored, bed, gunLow, tracks, intakes;
+        boolean open, hover, armored, bed, gunLow, tracks, intakes, jet;
         float bedEnd, cargoEnd = -9f, cargoH, trackA, trackB;
     }
 
@@ -32,6 +32,7 @@ final class CarArt {
     private static final float[][] GH_SUV = {{-0.50f, 0.52f}, {-0.45f, 0.72f}, {0.02f, 0.72f}, {0.21f, 0f}};
     private static final float[][] GH_MUSCLE = {{-0.42f, 0.08f}, {-0.20f, 0.50f}, {-0.04f, 0.50f}, {0.07f, 0f}};
     private static final float[][] GH_WEDGE = {{-0.34f, 0f}, {-0.20f, 0.42f}, {-0.04f, 0.42f}, {0.12f, 0f}};
+    private static final float[][] GH_JET = {{0.02f, 0f}, {0.09f, 0.62f}, {0.19f, 0.62f}, {0.31f, 0f}};
     private static final float[][] GH_TRUCK = {{0.12f, 0.85f}, {0.36f, 0.85f}, {0.44f, 0.20f}};
     private static final float[][] GH_HTRACK = {{-0.14f, 0.55f}, {0.08f, 0.55f}, {0.18f, 0.28f}};
 
@@ -54,10 +55,11 @@ final class CarArt {
             case Catalog.SH_HALFTRACK: set(sp, 5.4f, 2.45f, 0.85f, 0.18f, 0.55f, GH_HTRACK); sp.armored = true; sp.tracks = true; sp.trackA = -0.47f; sp.trackB = 0.04f;
                                     sp.axles = new float[]{0.33f}; sp.wheelR = 1.0f; sp.wheelW = 0.6f; sp.ride = 0.5f; break;
             case Catalog.SH_HOVER:  set(sp, 4.6f, 2.30f, 0.50f, -0.02f, 0.45f, GH_WEDGE); sp.gw = 0.55f; sp.hover = true; sp.axles = new float[0]; sp.ride = 0.75f; break;
+            case Catalog.SH_JET:    set(sp, 7.6f, 2.5f, 0.78f, 0.31f, 0.55f, GH_JET); sp.jet = true; sp.axles = new float[]{-0.30f, 0.36f}; sp.wheelR = 0.5f; sp.wheelW = 0.34f; sp.ride = 1.15f; sp.bwF = 0.86f; break;
             default:                set(sp, 4.4f, 2.20f, 0.70f, 0.15f, 0.85f, GH_SEDAN); break;
         }
         float sc = 0.92f + (ch.mass - 1000f) / 1400f * 0.2f;
-        if (ch.shape != Catalog.SH_TRUCK && ch.shape != Catalog.SH_HALFTRACK) { sp.L *= sc; sp.W *= 0.94f + 0.06f * sc; }
+        if (ch.shape != Catalog.SH_TRUCK && ch.shape != Catalog.SH_HALFTRACK && ch.shape != Catalog.SH_JET) { sp.L *= sc; sp.W *= 0.94f + 0.06f * sc; }
         if ((ch.fx & Catalog.FX_BIGTIRE) != 0) { sp.wheelR = 1.45f; sp.wheelW = 0.78f; sp.ride = 0.85f; }
         else if ((ch.fx & Catalog.FX_LIFT) != 0) { sp.wheelR = Math.max(sp.wheelR, 1.15f); sp.ride = Math.max(sp.ride, 0.62f); }
         CACHE.put(ch, sp);
@@ -278,6 +280,7 @@ final class CarArt {
         }
 
         sideGroup(-ns, false);                       // 1. lado oposto à câmera
+        if (sp.jet) { if (frontNear) jetRear(); else jetNose(); }
         if (frontNear) rearEnd(false); else frontEnd(false);   // 2. ponta distante
         belt();                                      // 3. cintura (inclui itens do capô quando a frente está longe)
         sideDetails();                               //    detalhes pintados na lateral visível
@@ -286,6 +289,7 @@ final class CarArt {
         if (frontNear) { roofItems(); hoodItems(); } // 6. teto e capô
         else { roofItems(); deckItems(); }
         if (frontNear) frontEnd(true); else rearEnd(true);     // 7. ponta próxima
+        if (sp.jet) { if (frontNear) jetNose(); else jetRear(); jetDetails(); }
         sideGroup(ns, true);                         // 8. lado da câmera
     }
 
@@ -523,6 +527,59 @@ final class CarArt {
         heavyWeapon(mid, rt);
     }
 
+
+    // ---------------------------------------------------------------- caça F-14 sem asas
+    private static final int JET_DARK = 0xFF263238, JET_NOZZLE = 0xFF5D4037;
+
+    /** Cone do nariz, radome e sonda. */
+    private void jetNose() {
+        float n = 0.5f * L;
+        prism(base, n - 0.9f, 0, 1.8f, bw * 0.80f, hb * 0.62f, hb * 0.45f, body, Renderer.shade(body, 1.08f), 1f);
+        prism(base + 0.04f, n - 0.1f, 0, 1.0f, bw * 0.46f, hb * 0.45f, hb * 0.30f, Renderer.shade(body, 0.92f), Renderer.shade(body, 1.0f), 1f);
+        box(base + hb * 0.28f, n + 0.55f, 0, 0.9f, 0.08f, 0.08f, STEEL);                          // sonda de pitot
+        box(base + 0.02f, n - 0.55f, 0, 0.5f, bw * 0.4f, hb * 0.34f, JET_DARK);                    // radome escuro
+    }
+
+    /** Duas turbinas com bocais, derivas verticais duplas e estabilizadores. */
+    private void jetRear() {
+        float t = -0.5f * L;
+        for (int sd = -1; sd <= 1; sd += 2) {
+            float oy = sd * W * 0.22f;
+            box(base + 0.02f, t - 0.15f, oy, 1.1f, W * 0.34f, hb * 0.92f, Renderer.shade(body, 0.85f));           // carenagem da turbina
+            box(base + 0.12f, t - 0.8f, oy, 0.6f, W * 0.3f, hb * 0.7f, JET_NOZZLE);                                // bocal
+            for (int k = 0; k < 6; k++) { float a = k * 0.5f; box(base + 0.12f, t - 0.5f - a * 0.12f, oy, 0.05f, W * 0.31f, hb * 0.72f, k % 2 == 0 ? 0xFF8D6E63 : 0xFF3E2723); }   // pétalas
+            glow(base + 0.16f, t - 1.12f, oy, 0.06f, W * 0.22f, hb * 0.5f, 0xFFFF8F00, 0.9f);                    // interior incandescente
+            box(base + hb * 0.78f, t + 0.25f, sd * W * 0.38f, 1.5f, 0.12f, 1.9f, Renderer.shade(body, 0.95f));    // deriva vertical
+            box(base + hb * 0.78f + 1.9f, t + 0.05f, sd * W * 0.38f, 0.9f, 0.14f, 0.1f, 0xFFB71C1C);               // marca na ponta
+            box(base + hb * 0.25f, t + 0.4f, sd * (W / 2f + 0.55f), 1.5f, 1.2f, 0.1f, Renderer.shade(body, 0.8f)); // estabilizador
+        }
+    }
+
+    /** Entradas de ar, tomadas, restos das asas, trem de pouso e marcas pintadas. */
+    private void jetDetails() {
+        float yS = ns * (bw / 2f);
+        for (int sd = -1; sd <= 1; sd += 2) {   // tomadas de ar retangulares sob a cabine
+            float oy = sd * (bw / 2f - 0.05f);
+            box(base + 0.05f, 0.18f * L, oy, 1.6f, 0.5f, hb * 0.78f, Renderer.shade(body, 0.8f));
+            fquad(0.18f * L + 0.81f, oy - 0.22f, oy + 0.22f, base + 0.12f, base + hb * 0.7f, 0xFF0A0A0A);
+            box(base + hb * 0.4f, -0.02f * L, sd * (bw / 2f + 0.25f), 1.6f, 0.9f, 0.1f, Renderer.shade(body, 0.7f));   // toco da asa
+            box(base + hb * 0.42f, -0.02f * L, sd * (bw / 2f + 0.8f), 0.6f, 0.25f, 0.14f, 0xFFB0BEC5);                   // ponto de fixação
+        }
+        // trem de pouso: pernas altas e finas
+        float gz = base - sp.ride;
+        for (float a : sp.axles) for (int sd = -1; sd <= 1; sd += 2) {
+            if (a > 0 && sd < 0) continue;
+            float oy = a > 0 ? 0f : sd * (bw / 2f - 0.1f);
+            box(gz + sp.wheelR, a * L, oy, 0.22f, 0.22f, sp.ride - sp.wheelR + 0.1f, 0xFF90A4AE);
+            box(gz + sp.wheelR * 1.8f, a * L - 0.25f, oy, 0.08f, 0.08f, (sp.ride - sp.wheelR) * 0.6f, 0xFF607D8B);   // compasso
+        }
+        // marcações: faixa, numeração, estrela e linhas de painel
+        vquad(-0.46f * L, 0.12f * L, yS + ns * 0.01f, base + hb * 0.5f, base + hb * 0.56f, 0xFFECEFF1);
+        for (int k = 0; k < 5; k++) { float px = (-0.40f + k * 0.04f) * L; vquad(px, px + 0.08f, yS + ns * 0.01f, base + hb * 0.22f, base + hb * 0.38f, k % 2 == 0 ? 0xFF0D47A1 : 0xFFECEFF1); }
+        for (int k = 0; k < 4; k++) { float px = (-0.2f + k * 0.17f) * L; vquad(px, px + 0.035f, yS + ns * 0.01f, base + 0.1f, base + hb - 0.05f, Renderer.shade(body, 0.55f)); }
+        vquad(0.36f * L, 0.40f * L, yS + ns * 0.01f, base + hb * 0.45f, base + hb * 0.5f, 0xFFFFC107);
+    }
+
     // ---------------------------------------------------------------- pontas
     private void frontEnd(boolean visible) {
         float fz = base + hb * sp.hoodF, nose = 0.5f * L;
@@ -538,6 +595,9 @@ final class CarArt {
                 fquad(nose + 0.005f, -W * 0.22f, W * 0.22f, base + hb * 0.15f, base + Math.min(hb * 0.62f, hb * sp.hoodF - 0.05f), 0xFF151515); // grade
                 for (int v = 1; v < 4; v++) { float zz = base + hb * (0.15f + v * 0.11f); fquad(nose + 0.01f, -W * 0.21f, W * 0.21f, zz, zz + 0.025f, 0xFF616161); }
                 fquad(nose + 0.01f, -0.25f, 0.25f, base + 0.04f, base + 0.14f, 0xFFECEFF1); // placa
+                for (int sd = -1; sd <= 1; sd += 2) fquad(nose + 0.012f, sd * W * 0.34f - W * 0.11f, sd * W * 0.34f + W * 0.11f, base + hb * sp.hoodF * 0.4f, base + hb * sp.hoodF * 0.4f + 0.04f, 0xFF424242);   // aro dos faróis
+                fquad(nose + 0.012f, -W * 0.23f, W * 0.23f, base + hb * 0.62f, base + hb * 0.66f, Renderer.shade(body, 0.6f));   // moldura da grade
+                fquad(nose + 0.012f, -0.02f, 0.02f, base + hb * 0.15f, base + hb * 0.62f, 0xFF424242);
             }
             for (int sd = -1; sd <= 1; sd += 2) {
                 float hz = base + hb * sp.hoodF * 0.52f;
@@ -656,6 +716,9 @@ final class CarArt {
                     vquad(ox + dx - 0.04f, ox + dx + 0.04f, face, mz + dz - 0.04f, mz + dz + 0.04f, 0xFF78909C);
                 }
                 vcircle(ox, face, mz, rr * 0.35f, 0xFF455A64);                           // cubo
+                for (int k = 0; k < 6; k++) { double an = k * Math.PI / 3; vquad(ox + (float) Math.cos(an) * rr * 0.55f - 0.03f, ox + (float) Math.cos(an) * rr * 0.55f + 0.03f, face, mz + (float) Math.sin(an) * rr * 0.55f - 0.03f, mz + (float) Math.sin(an) * rr * 0.55f + 0.03f, 0xFFCFD8DC); }   // parafusos da roda
+                vcircle(ox, face, mz, wr * 0.46f, 0x55000000);                           // sombra do aro no flanco
+                vquad(ox - wr * 0.3f, ox + wr * 0.3f, face, mz - wr * 0.47f, mz - wr * 0.43f, 0xFF616161);   // disco de freio visível
             }
         }
     }

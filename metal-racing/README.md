@@ -88,6 +88,11 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v63
+- Novo carro no lugar do Trailblazer: **Jet F-14**, caça de duas turbinas sem asas (nariz com radome e sonda, entradas de ar, tocos das asas, derivas duplas, bocais com pétalas, trem de pouso alto). Velocidade extrema (64), mas curvas péssimas: aderência pela metade (rodas de trem de pouso), derrapa mais ao esterçar e a traseira solta em velocidade (centro de gravidade alto).
+- Nitro do Jet: as duas turbinas soltam o pós-combustão (chamas longas amarelas/laranja com núcleo azul-branco); sem nitro há só um brilho azul.
+- Carros mais detalhados: parafusos, sombra e disco de freio nas rodas, aro dos faróis e moldura da grade.
+
 ### v62
 - Seleção de piloto em duas fileiras (4 × 2) com painel de detalhes e botões à direita; as cartas agora são carregadas por assets (com recurso como reserva) para sempre aparecerem.
 - Mais detalhe: textura em duas escalas na pista e no chão (manchas, remendos, rachaduras longas), carros com vinco de cintura, rebites, respiros e riscos de pintura, armas com anéis, aletas e bocas de cano, e cenário com telhados, escadas, veios de lava, neve, juncos, blocos caídos e antenas.

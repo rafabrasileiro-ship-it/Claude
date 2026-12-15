@@ -96,6 +96,7 @@ final class Car {
         downforce = ae.v[0]; drag = ae.v[1];
         kinRes = ar.v[1]; explRes = ar.v[2]; recharge = ar.v[3];
         maxSpd = baseSpeed;
+        if (ch.shape == Catalog.SH_JET) { latGrip *= 0.5f; tireSurf[0] *= 0.7f; }   // rodas de trem de pouso: pouquíssima aderência
         maxHp *= pilotArmor; maxSpd *= pilotSpeed;   // atributos do piloto
     }
 
@@ -232,7 +233,11 @@ final class Car {
             if (zone != Track.ICE && zone != Track.MUD && zone != Track.OIL) slide *= Math.max(0.55f, tireSurf[0]);
             if (brake > 0 && vf > top * 0.3f) slide *= 0.85f;                       // frear forte na curva tira aderência
             if (throttle > 0 && Math.abs(steer) > 0.7f && vf > top * 0.8f) slide *= 0.9f;   // potência + volante a fundo
-            if (!slick) total = Math.max(0.18f, total * slide);
+            if (ch.shape == Catalog.SH_JET) {   // centro de gravidade alto: tomba o peso para fora ao esterçar em velocidade
+                slide *= 1f - 0.45f * Math.min(1f, Math.abs(steer)) * Math.min(1f, speedRatio * 1.3f);
+                if (Math.abs(steer) > 0.85f && vf > top * 0.75f && !spinning) yaw += steer * 0.5f * dt;   // a traseira "solta"
+            }
+            if (!slick) total = Math.max(0.12f, total * slide);
             drifting = lateralSlip > 5f && vf > 8f;   // (só indicador: há derrapagem)
             float tr0 = turn * steer * Math.min(1f, Math.abs(vf) / 9f) * (vf >= 0 ? 1f : -1f) / (1f + 0.45f * speedRatio);
             if (brake > 0 && vf > top * 0.4f) tr0 *= 1f + turnIn;

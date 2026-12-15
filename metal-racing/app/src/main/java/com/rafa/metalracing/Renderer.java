@@ -1346,7 +1346,8 @@ final class Renderer {
         if (c.shieldT > 0) { p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2.5f * dp); p.setColor(0xAA40C4FF); oval(cv, cx - 6 * S, cy - 3.6f * S, cx + 6 * S, cy + 3.6f * S); }
         if (c.empT > 0) { p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2f * dp); p.setColor((int) (now * 20) % 2 == 0 ? 0xFF80D8FF : 0xFFFFFFFF); cv.drawCircle(cx + (float) Math.sin(now * 30) * 6, cy - S, 1.5f * S, p); }
         if (emit && c.burnT > 0 && rnd.nextInt(2) == 0) spark(x, y, z + 1f, 0xFFFF7A1A, (rnd.nextFloat() - 0.5f) * 3, (rnd.nextFloat() - 0.5f) * 3, 0.5f, 0.7f);
-        if (c.nitroT > 0 || c.boostT > 0) {
+        if (c.ch.shape == Catalog.SH_JET && c.alive) afterburner(cv, x, y, z, yaw, c, now);
+        else if (c.nitroT > 0 || c.boostT > 0) {
             float bx = x - (float) Math.cos(yaw) * 3f, by = y - (float) Math.sin(yaw) * 3f;
             if (emit) spark(bx, by, z + 0.6f, 0xFF40C4FF, -c.vx * 0.1f, -c.vy * 0.1f, 0.3f, 0.9f);
             if (emit) spark(bx, by, z + 0.6f, 0xFFFFFFFF, -c.vx * 0.1f, -c.vy * 0.1f, 0.2f, 0.5f);
@@ -1355,6 +1356,24 @@ final class Renderer {
         if (emit && c.hp < c.maxHp * 0.3f && rnd.nextInt(3) == 0) spark(x, y, z + 1.2f, 0xFF424242, (rnd.nextFloat() - 0.5f) * 2, (rnd.nextFloat() - 0.5f) * 2, 0.8f, 1.1f);
         // nome
         if (!c.local) { tp.setTextSize(9 * dp); tp.setTextAlign(Paint.Align.CENTER); tp.setColor(c.color); cv.drawText(c.name, cx, sy(x, y, z + 6.3f), tp); }
+    }
+
+    /** Pós-combustão das duas turbinas do caça: chamas longas e tremulantes com núcleo azul-branco (maiores com nitro). */
+    private void afterburner(Canvas cv, float x, float y, float z, float yaw, Car c, double now) {
+        boolean on = c.nitroT > 0 || c.boostT > 0;
+        CarArt.Spec sp = CarArt.spec(c.ch);
+        float K = CarArt.SCALE, cs = (float) Math.cos(yaw), sn = (float) Math.sin(yaw);
+        float len = (on ? 9f : 1.6f + Math.min(2f, c.speed() * 0.04f)) * (0.85f + 0.3f * (float) Math.abs(Math.sin(now * 40)));
+        float zz = z + (sp.ride + sp.hb * 0.55f) * K;
+        for (int sd = -1; sd <= 1; sd += 2) {
+            float lx = -0.5f * sp.L * K - 1.1f * K, ly = sd * sp.W * 0.22f * K;
+            float nx = x + cs * lx - sn * ly, ny = y + sn * lx + cs * ly;
+            float tx = nx - cs * len, ty = ny - sn * len, wx = -sn * 0.9f * K, wy = cs * 0.9f * K;
+            if (on) poly(cv, 0x99FF6D00, sx(nx + wx, ny + wy), sy(nx + wx, ny + wy, zz), sx(nx - wx, ny - wy), sy(nx - wx, ny - wy, zz), sx(tx, ty), sy(tx, ty, zz - 0.3f));
+            poly(cv, on ? 0xCCFFD54F : 0x8840C4FF, sx(nx + wx * 0.6f, ny + wy * 0.6f), sy(nx + wx * 0.6f, ny + wy * 0.6f, zz), sx(nx - wx * 0.6f, ny - wy * 0.6f), sy(nx - wx * 0.6f, ny - wy * 0.6f, zz), sx(nx - cs * len * 0.7f, ny - sn * len * 0.7f), sy(nx, ny, zz - 0.2f));
+            poly(cv, on ? 0xFFE3F2FD : 0xAAB3E5FC, sx(nx + wx * 0.25f, ny + wy * 0.25f), sy(nx + wx * 0.25f, ny + wy * 0.25f, zz), sx(nx - wx * 0.25f, ny - wy * 0.25f), sy(nx - wx * 0.25f, ny - wy * 0.25f, zz), sx(nx - cs * len * 0.4f, ny - sn * len * 0.4f), sy(nx, ny, zz - 0.1f));
+            if (on && emit) spark(tx, ty, zz, rnd.nextBoolean() ? 0xFFFF9800 : 0xFFFFEB3B, -c.vx * 0.05f, -c.vy * 0.05f, 0.35f, 0.9f);
+        }
     }
 
     /** Modelo do carro em coordenadas de mundo (também usado na garagem). */
