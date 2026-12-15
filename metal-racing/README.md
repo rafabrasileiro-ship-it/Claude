@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v74
+- Jacaré: capô plano (sem inclinação) e frente refeita pelas proporções do Scania: grades altas, para-lamas dianteiros mais baixos que o capô com farol redondo na frente, para-choque cromado largo.
+
 ### v73
 - Jacaré: parte central do capô mais alta que os para-lamas dos faróis.
 

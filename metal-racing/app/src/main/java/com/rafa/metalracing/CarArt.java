@@ -56,7 +56,7 @@ final class CarArt {
             case Catalog.SH_HALFTRACK: set(sp, 5.4f, 2.45f, 0.85f, 0.18f, 0.55f, GH_HTRACK); sp.armored = true; sp.tracks = true; sp.trackA = -0.47f; sp.trackB = 0.04f;
                                     sp.axles = new float[]{0.33f}; sp.wheelR = 1.0f; sp.wheelW = 0.6f; sp.ride = 0.5f; break;
             case Catalog.SH_HOVER:  set(sp, 4.6f, 2.30f, 0.50f, -0.02f, 0.45f, GH_WEDGE); sp.gw = 0.55f; sp.hover = true; sp.axles = new float[0]; sp.ride = 0.75f; break;
-            case Catalog.SH_TRACTOR: set(sp, 7.4f, 2.5f, 0.95f, 0.30f, 1.3f, GH_TRACTOR); sp.tractor = true; sp.axles = new float[]{-0.46f, -0.28f, 0.335f}; sp.wheelR = 1.3f; sp.wheelW = 0.76f; sp.ride = 1.0f; sp.gunLow = true; break;
+            case Catalog.SH_TRACTOR: set(sp, 7.4f, 2.5f, 0.95f, 0.30f, 1.0f, GH_TRACTOR); sp.tractor = true; sp.axles = new float[]{-0.46f, -0.28f, 0.335f}; sp.wheelR = 1.3f; sp.wheelW = 0.76f; sp.ride = 1.0f; sp.gunLow = true; break;
             case Catalog.SH_JET:    set(sp, 7.6f, 2.5f, 0.78f, 0.31f, 0.55f, GH_JET); sp.jet = true; sp.axles = new float[]{-0.30f, 0.36f}; sp.wheelR = 0.5f; sp.wheelW = 0.34f; sp.ride = 1.15f; sp.bwF = 0.86f; break;
             default:                set(sp, 4.4f, 2.20f, 0.70f, 0.15f, 0.85f, GH_SEDAN); break;
         }
@@ -654,13 +654,16 @@ final class CarArt {
         fquad(nose + 0.1f + 0.18f, -0.3f, 0.3f, base + 0.02f, base + 0.12f, 0xFFECEFF1);                    // placa
         for (int sd = -1; sd <= 1; sd += 2) {
             float yc = sd * (bw * 0.16f);
-            float za = base + hb * 0.28f, zb = hz - 0.04f;
+            float za = base + hb * 0.36f, zb = hz - 0.04f;
             fquad(nose + 0.012f, yc - 0.3f, yc + 0.3f, za - 0.05f, zb + 0.05f, 0xFFCFD8DC);                // moldura cromada
             fquad(nose + 0.018f, yc - 0.27f, yc + 0.27f, za, zb, 0xFF2B2B2B);                              // fundo escuro
             for (int v = 0; v < 8; v++) { float yy = yc - 0.24f + v * 0.068f; fquad(nose + 0.024f, yy, yy + 0.04f, za + 0.02f, zb - 0.02f, 0xFFF5EBCB); }   // aletas verticais creme
-            glow(base + hb * 0.62f, nose - 0.62f, sd * (bw / 2f - 0.34f), 0.2f, 0.44f, 0.4f, 0xFFFFF59D, 1.5f);   // farol redondo no para-lama
-            glow(base + hb * 0.18f, nose + 0.1f, sd * bw * 0.32f, 0.36f, 0.26f, 0.2f, 0xFFFFF59D, 1.4f);           // farol auxiliar no para-choque
-            box(base + hb * 0.18f, 0.335f * L, sd * (bw / 2f + 0.02f), 1.7f, 0.5f, hb * 0.98f - hb * 0.18f, Renderer.shade(body, 1.0f));   // para-lama dianteiro arredondado
+            // para-lama dianteiro: baixo, arredondado, abaixo do topo do capô; farol redondo na frente dele
+            float fz0 = base + hb * 0.18f, fh = hb * 0.7f - hb * 0.18f, fy = sd * (bw / 2f + 0.12f);
+            box(fz0, 0.355f * L, fy, 1.9f, 0.66f, fh, body);
+            box(fz0 + fh, 0.355f * L, fy, 1.5f, 0.5f, 0.1f, Renderer.shade(body, 1.1f));                    // arredondamento do topo
+            glow(base + hb * 0.26f, 0.355f * L + 0.95f - 0.06f, fy, 0.16f, 0.4f, 0.4f, 0xFFFFF59D, 1.5f);   // farol redondo
+            glow(base + hb * 0.12f, nose + 0.1f, sd * bw * 0.32f, 0.36f, 0.26f, 0.2f, 0xFFFFF59D, 1.4f);   // farol auxiliar no para-choque
             glow(roof - 0.02f, 0.17f * L + 0.6f, sd * bw * 0.34f, 0.1f, 0.16f, 0.1f, 0xFFFFA000, 1.4f);          // luzes de posição
         }
         glow(roof - 0.02f, 0.17f * L + 0.6f, 0, 0.1f, 0.16f, 0.1f, 0xFFFFA000, 1.4f);
