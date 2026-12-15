@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v70
+- Jacaré refeito a partir das fotos de referência: caminhão de capô (cabine recuada), laranja, duas grades verticais creme, faróis redondos nos para-lamas, para-choque cromado largo, escapamentos verticais atrás da cabine, tanques cromados e para-lamas pretos no truque traseiro.
+
 ### v69
 - Highway King redesenhado e renomeado **Jacaré**: cavalo de cabine avançada (cabine alta sobre o eixo dianteiro, face reta com grade larga de aletas, faróis quadrados, para-sol, defletor de ar, escapamentos junto à cabine, tanques, quinta roda), duas rodas na frente e truque traseiro de 4 rodas duplas. Cor azul. Mesmos atributos (forte e pouco ágil).
 

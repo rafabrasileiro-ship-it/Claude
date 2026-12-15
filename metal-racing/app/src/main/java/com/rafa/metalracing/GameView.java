@@ -883,7 +883,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             case Catalog.SH_BUGGY: return "Buggy de gaiola: leve, ótimo na terra e nos saltos, porém frágil.";
             case Catalog.SH_MUSCLE: return "Muscle car: V8 enorme e muita velocidade nas retas.";
             case Catalog.SH_WEDGE: return "Aero em cunha: muito rápido e colado ao chão, sofre no terreno ruim.";
-            case Catalog.SH_TRACTOR: return "Jacaré: cavalo de cabine avançada, duas rodas na frente e truque traseiro de rodado duplo. Muito forte e pesado, mas pouco ágil nas curvas.";
+            case Catalog.SH_TRACTOR: return "Jacaré: cavalo mecânico clássico de capô, duas rodas na frente e truque traseiro de rodado duplo. Muito forte e pesado, mas pouco ágil nas curvas.";
             case Catalog.SH_TRUCK: return "Caminhão blindado: lento, mas é um tanque de guerra.";
             case Catalog.SH_HALFTRACK: return "Half-track: esteiras para neve e lama e blindagem pesada.";
             default: return "Hover: flutua sobre óleo, lama e ácido. O mais rápido da galáxia.";

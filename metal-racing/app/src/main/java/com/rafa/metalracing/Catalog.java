@@ -55,7 +55,7 @@ final class Catalog {
         new Chassis("Black Baron", "Sedã Blindado", 175, 1900, 38, 2.0f, 0.20f, 3, 25000, 2, 0xFF37474F, false, Catalog.SH_SEDAN, FX_PLATES | FX_BULLBAR),
         // ---- SUVs (18-20)
         new Chassis("Jet F-14", "Caça sem asas", 140, 1650, 64, 1.15f, 0.20f, 2, 9000, 1, 0xFF8FA3B5, false, Catalog.SH_JET, 0),
-        new Chassis("Jacaré", "Cavalo cabine avançada 6x4", 240, 3300, 38, 1.35f, 0.50f, 3, 24000, 2, 0xFF1565C0, false, Catalog.SH_TRACTOR, FX_BULLBAR),
+        new Chassis("Jacaré", "Cavalo de capô 6x4", 240, 3300, 38, 1.35f, 0.50f, 3, 24000, 2, 0xFFE8501C, false, Catalog.SH_TRACTOR, 0),
         new Chassis("Sahara Hunter", "SUV Off-road", 165, 1800, 40, 2.3f, 0.55f, 3, 28500, 4, 0xFFFFA726, false, Catalog.SH_SUV, FX_LIFT | FX_BIGTIRE | FX_RACK | FX_SPARE | FX_SNORKEL | FX_LIGHTBAR),
         // ---- Picapes (21-23)
         new Chassis("Rustbucket", "Picape", 130, 1500, 38, 2.2f, 0.35f, 1, 4000, 0, 0xFFA1887F, false, Catalog.SH_PICKUP, FX_TOOLBOX),
