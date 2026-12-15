@@ -88,6 +88,10 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v52
+- Removidas todas as vozes gravadas do Larry Huffman do app (frases e nomes de pilotos), até haver versões limpas, sem música de fundo. Os clipes antigos ficam arquivados em `vozes/` (fora do APK).
+- O narrador usa temporariamente a voz de síntese do aparelho (TTS) em inglês, com as mesmas legendas.
+
 ### v51
 - Narrador de volta ao inglês (clipes originais, legendas e TTS em inglês); as frases em português ficam em `vozes/pt/`.
 - Menu inicial: novo botão PISTA DE TESTES, que abre a lista (pista de teste, dois níveis, globo da morte, drift); removidos da tela da campanha.
