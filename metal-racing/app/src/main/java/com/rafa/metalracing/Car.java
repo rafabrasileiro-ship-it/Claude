@@ -64,7 +64,7 @@ final class Car {
     final Track.Proj pr = new Track.Proj();
     int idx = 0; float lastF; float progress; int lap; boolean finished; float finishTime; int place;
     int lastSafe;
-    float lateralSlip;
+    float lateralSlip; int gunAlt;
     int surface;
 
     // estatística

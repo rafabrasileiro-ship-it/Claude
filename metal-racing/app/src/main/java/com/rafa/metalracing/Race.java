@@ -131,11 +131,15 @@ final class Race {
         int nProj = projs.size(), nHaz = hazards.size();
         if (slot == Catalog.PRIMARY) {
             boolean dual = Catalog.isDual(w), heavy = w == Catalog.W_VULCAN || w == Catalog.W_VULCANX2;
-            for (int k = 0; k < (dual ? 2 : 1); k++) {
+            boolean jet = c.ch.shape == Catalog.SH_JET;
+            int shots = jet ? (dual ? 2 : 1) : (dual ? 2 : 1);
+            for (int k = 0; k < shots; k++) {
                 Proj p = new Proj();
-                p.owner = c.id; p.z = c.z + 0.9f;
-                float side = dual ? (k == 0 ? 0.7f : -0.7f) : 0f;
-                p.x = x + fx * 2.2f - fy * side; p.y = y + fy * 2.2f + fx * side;
+                p.owner = c.id;
+                int side = jet ? (dual ? (k == 0 ? 1 : -1) : ((c.gunAlt++ & 1) == 0 ? 1 : -1)) : (dual ? (k == 0 ? 1 : -1) : 0);   // o tiro sai da ponta do cano
+                float[] mz = CarArt.muzzle(c.ch, w, side);
+                p.x = x + fx * mz[0] - fy * mz[1]; p.y = y + fy * mz[0] + fx * mz[1];
+                p.z = c.z + Math.max(0.6f, mz[2]);
                 float v = heavy ? 150f : 125f;
                 p.type = heavy ? P_BULLET50 : P_BULLET; p.vx = fx * v + vx * 0.4f; p.vy = fy * v + vy * 0.4f; p.ttl = heavy ? 0.9f : 0.8f;
                 projs.add(p);

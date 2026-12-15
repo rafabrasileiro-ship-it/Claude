@@ -70,6 +70,22 @@ final class CarArt {
         sp.L = L; sp.W = W; sp.hb = hb; sp.hoodStart = hs; sp.hoodF = hf; sp.gh = gh;
     }
 
+    /** Posição da ponta do cano da metralhadora no mundo, relativa ao centro do carro: {frente, lado, altura}. side = -1/+1 só para armas duplas ou do caça. */
+    static float[] muzzle(Catalog.Chassis ch, int weapon, int side) {
+        Spec sp = spec(ch);
+        boolean vulcan = weapon == Catalog.W_VULCAN || weapon == Catalog.W_VULCANX2;
+        float tip = vulcan ? 1.32f : 1.58f, fwd, lat, z;
+        if (sp.jet) { fwd = jetGunX() + tip; lat = side * (sp.W * sp.bwF / 2f + 0.55f); z = sp.ride + sp.hb * 0.55f + 0.3f; }
+        else {
+            float nose = 0.5f * sp.L, ox = sp.gunLow ? nose + 0.15f : nose - 0.6f;
+            fwd = ox + tip; lat = Catalog.isDual(weapon) ? side * sp.W * 0.26f : 0f;
+            float hz = sp.hb;
+            if (!sp.gunLow) { float a = sp.hoodStart * sp.L, b = 0.5f * sp.L; if (ox > a) hz = sp.hb + (sp.hb * sp.hoodF - sp.hb) * Math.min(1f, (ox - a) / Math.max(0.01f, b - a)); z = sp.ride + hz + 0.3f; }
+            else z = sp.ride + sp.hb * 0.25f + 0.3f;
+        }
+        return new float[]{fwd * SCALE, lat * SCALE, z * SCALE};
+    }
+
     // ================================================================ primitivas
     private final float[] pwx = new float[4], pwy = new float[4], th = new float[4], pts16 = new float[16], sides2 = new float[2], sides1 = new float[1];
     private static final float[] PLX = {1, 1, -1, -1}, PLY = {1, -1, -1, 1};
@@ -320,6 +336,7 @@ final class CarArt {
             if (xb - xa < 0.01f) continue;
             switch (type) {
                 case 1: {
+                    if (sp.jet) break;   // o nariz do caça é montado em jetNose()
                     prism(base, (xa + xb) / 2, 0, xb - xa, bw * 0.97f, hb * sp.hoodF, hb, body, bodyTop, 1f);
                     float z0 = base + hb + 0.01f, z1 = base + hb * sp.hoodF + 0.01f;
                     strip(xa, xb - 0.06f, 0, W * 0.15f, z0, z1, slot);
@@ -531,13 +548,19 @@ final class CarArt {
     // ---------------------------------------------------------------- caça F-14 sem asas
     private static final int JET_DARK = 0xFF263238, JET_NOZZLE = 0xFF5D4037;
 
-    /** Cone do nariz, radome e sonda. */
+    /** Nariz longo e fino de caça: fuselagem que afina até o radome pontudo, com sonda de pitot. */
     private void jetNose() {
-        float n = 0.5f * L;
-        prism(base, n - 0.9f, 0, 1.8f, bw * 0.80f, hb * 0.62f, hb * 0.45f, body, Renderer.shade(body, 1.08f), 1f);
-        prism(base + 0.04f, n - 0.1f, 0, 1.0f, bw * 0.46f, hb * 0.45f, hb * 0.30f, Renderer.shade(body, 0.92f), Renderer.shade(body, 1.0f), 1f);
-        box(base + hb * 0.28f, n + 0.55f, 0, 0.9f, 0.08f, 0.08f, STEEL);                          // sonda de pitot
-        box(base + 0.02f, n - 0.55f, 0, 0.5f, bw * 0.4f, hb * 0.34f, JET_DARK);                    // radome escuro
+        float xs = 0.31f * L;
+        float[][] sg = {   // {início, comprimento, largura/bw, altura inicial/hb, altura final/hb}
+            {0f, 0.55f, 0.86f, 0.78f, 0.70f}, {0.55f, 0.60f, 0.64f, 0.70f, 0.58f}, {1.15f, 0.60f, 0.44f, 0.58f, 0.47f},
+            {1.75f, 0.62f, 0.28f, 0.47f, 0.36f}, {2.37f, 0.55f, 0.15f, 0.36f, 0.24f}};
+        for (int i = 0; i < sg.length; i++) {
+            float[] g = sg[i]; boolean tip = i >= 3;
+            int col = tip ? (i == 4 ? JET_DARK : Renderer.shade(body, 0.85f)) : body;
+            prism(base + hb * (0.78f - g[3]) * 0.5f, xs + g[0] + g[1] / 2f, 0, g[1], bw * g[2], hb * g[3], hb * g[4], col, Renderer.shade(col, 1.1f), 1f);
+        }
+        box(base + hb * 0.2f, xs + 2.92f + 0.4f, 0, 0.9f, 0.05f, 0.05f, STEEL);                   // sonda de pitot
+        strip(xs + 0.35f, xs + 1.9f, 0, 0.03f, base + hb * 0.74f, base + hb * 0.55f, 0xFF37474F);   // linha de painel no dorso
     }
 
     /** Duas turbinas com bocais, derivas verticais duplas e estabilizadores. */
@@ -555,6 +578,17 @@ final class CarArt {
         }
     }
 
+    /** Metralhadoras montadas nos tocos das asas, uma de cada lado. */
+    private void jetGuns() {
+        if (lo.weapon[0] < 0) return;
+        for (int sd = -1; sd <= 1; sd += 2) {
+            float oy = sd * (bw / 2f + 0.55f);
+            box(base + hb * 0.28f, -0.02f * L, oy, 1.1f, 0.3f, hb * 0.26f, Renderer.shade(body, 0.7f));   // pilone
+            frontWeapon(jetGunX(), base + hb * 0.55f, oy, sd);
+        }
+    }
+    static float jetGunX() { return -0.4f; }
+
     /** Entradas de ar, tomadas, restos das asas, trem de pouso e marcas pintadas. */
     private void jetDetails() {
         float yS = ns * (bw / 2f);
@@ -565,6 +599,7 @@ final class CarArt {
             box(base + hb * 0.4f, -0.02f * L, sd * (bw / 2f + 0.25f), 1.6f, 0.9f, 0.1f, Renderer.shade(body, 0.7f));   // toco da asa
             box(base + hb * 0.42f, -0.02f * L, sd * (bw / 2f + 0.8f), 0.6f, 0.25f, 0.14f, 0xFFB0BEC5);                   // ponto de fixação
         }
+        jetGuns();
         // trem de pouso: pernas altas e finas
         float gz = base - sp.ride;
         for (float a : sp.axles) for (int sd = -1; sd <= 1; sd += 2) {
@@ -727,6 +762,7 @@ final class CarArt {
     private float pulse(float speed) { return 0.5f + 0.5f * (float) Math.sin(now * speed); }
 
     private void hoodItems() {
+        if (sp.jet) return;
         float nose = 0.5f * L;
         if (ch.shape == Catalog.SH_MUSCLE) {
             // compressor (blower) sobre o capô
@@ -742,15 +778,18 @@ final class CarArt {
     }
 
     /** Arma frontal: M60 7,62 (simples ou dupla) ou Vulcan .50 BMG rotativa (simples ou dupla). */
-    private void frontWeapon(float ox, float z0) {
+    private void frontWeapon(float ox, float z0) { frontWeapon(ox, z0, 0f, 0); }
+
+    /** fixedSide != 0: arma montada em oyFixed (pilone lateral) em vez de no eixo do capô. */
+    private void frontWeapon(float ox, float z0, float oyFixed, int fixedSide) {
         int w = lo.weapon[0];
         if (w < 0) return;
-        boolean dual = Catalog.isDual(w), vulcan = w == Catalog.W_VULCAN || w == Catalog.W_VULCANX2;
+        boolean dual = Catalog.isDual(w) && fixedSide == 0, vulcan = w == Catalog.W_VULCAN || w == Catalog.W_VULCANX2;
         float[] sides = dual ? sides2 : sides1;
-        sides1[0] = 0f;
+        sides1[0] = fixedSide;
         int spin = (int) (now * 30) % 3;
         for (float sd : sides) {
-            float oy = sd * W * 0.26f;
+            float oy = fixedSide != 0 ? oyFixed : sd * W * 0.26f;
             if (!vulcan) {
                 // M60: receptor, caixa de fita lateral, cano longo com quebra-chamas e bipé
                 box(z0, ox - 0.25f, oy, 0.8f, 0.3f, 0.32f, GUN);
