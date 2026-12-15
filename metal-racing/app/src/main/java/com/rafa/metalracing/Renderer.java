@@ -587,12 +587,15 @@ final class Renderer {
                 poly(cv, 0x55FFFFFF, sx(mx + t.nx[i] * 0.25f, my + t.ny[i] * 0.25f), sy(mx, my, 0), sx(mx2 + t.nx[j] * 0.25f, my2 + t.ny[j] * 0.25f), sy(mx2, my2, 0), sx(mx2 - t.nx[j] * 0.25f, my2 - t.ny[j] * 0.25f), sy(mx2, my2, 0), sx(mx - t.nx[i] * 0.25f, my - t.ny[i] * 0.25f), sy(mx, my, 0));
             }
             // linha de largada/chegada
-            if (i == 0) {
-                for (int c = 0; c < 6; c++) {
-                    float a0 = -hw + c * hw / 3f, a1 = a0 + hw / 3f;
-                    float x0 = t.px[0] + t.nx[0] * a0, y0 = t.py[0] + t.ny[0] * a0, x1 = t.px[0] + t.nx[0] * a1, y1 = t.py[0] + t.ny[0] * a1;
-                    float d = 1.5f;
-                    poly(cv, c % 2 == 0 ? 0xFFFFFFFF : 0xFF111111, sx(x0, y0), sy(x0, y0, 0), sx(x1, y1), sy(x1, y1, 0), sx(x1 + t.tx[0] * d, y1 + t.ty[0] * d), sy(x1, y1, 0), sx(x0 + t.tx[0] * d, y0 + t.ty[0] * d), sy(x0, y0, 0));
+            if (i == 0) {   // faixa quadriculada: 2 fileiras de 12 quadrados de lado a lado da pista
+                final int NC = 12; final float d = 1.5f;
+                for (int row = 0; row < 2; row++) for (int c = 0; c < NC; c++) {
+                    float a0 = -hw + c * 2f * hw / NC, a1 = a0 + 2f * hw / NC, d0 = row * d, d1 = d0 + d;
+                    float x0 = t.px[0] + t.nx[0] * a0 + t.tx[0] * d0, y0 = t.py[0] + t.ny[0] * a0 + t.ty[0] * d0;
+                    float x1 = t.px[0] + t.nx[0] * a1 + t.tx[0] * d0, y1 = t.py[0] + t.ny[0] * a1 + t.ty[0] * d0;
+                    float x2 = t.px[0] + t.nx[0] * a1 + t.tx[0] * d1, y2 = t.py[0] + t.ny[0] * a1 + t.ty[0] * d1;
+                    float x3 = t.px[0] + t.nx[0] * a0 + t.tx[0] * d1, y3 = t.py[0] + t.ny[0] * a0 + t.ty[0] * d1;
+                    poly(cv, (c + row) % 2 == 0 ? 0xFFF5F5F5 : 0xFF111111, sx(x0, y0), sy(x0, y0, 0), sx(x1, y1), sy(x1, y1, 0), sx(x2, y2), sy(x2, y2, 0), sx(x3, y3), sy(x3, y3, 0));
                 }
             }
             if (ord != null && pass == 1) drawWall(cv, t, i);
