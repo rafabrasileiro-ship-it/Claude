@@ -486,6 +486,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         if (me != null && Math.hypot(me.x - x, me.y - y) > 60) rd.shake *= 0.3f;
     }
     @Override public void sfx(int id) { audio.play(id); }
+    @Override public void casing(float x, float y, float z, float vx, float vy, boolean big) { rd.casing(x, y, z, vx, vy, big); }
 
     // ================================================================ toque
     @Override public boolean onTouchEvent(MotionEvent ev) {

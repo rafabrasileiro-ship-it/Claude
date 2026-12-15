@@ -26,7 +26,7 @@ final class Renderer {
     static final class Deb { float x, y, z, vx, vy, vz, rot, vrot, life, max, w, l, h; int type, color; }
     private final List<Deb> debris = new ArrayList<>();
     private int debrisBody = 0xFFD84315;
-    static final class Fx { float x, y, z, vx, vy, vz, life, max, size; int color; boolean ring, buoy; float ringR; }
+    static final class Fx { float x, y, z, vx, vy, vz, life, max, size; int color; boolean ring, buoy, brass; float ringR, rot, vrot; }
     static final class Pop { float x, y, life; String text; int color; }
     final List<Fx> fx = new ArrayList<>();
     final List<Pop> pops = new ArrayList<>();
@@ -151,8 +151,16 @@ final class Renderer {
     private Fx newFx() {
         if (fxPool.isEmpty()) return new Fx();
         Fx f = fxPool.remove(fxPool.size() - 1);
-        f.z = f.vx = f.vy = f.vz = f.size = f.ringR = 0; f.ring = false; f.buoy = false;
+        f.z = f.vx = f.vy = f.vz = f.size = f.ringR = 0; f.ring = false; f.buoy = false; f.brass = false; f.rot = f.vrot = 0;
         return f;
+    }
+
+    /** Estojo de latão: cilindro minúsculo que sai pelo lado da arma, gira no ar, quica e fica no chão por um instante. */
+    void casing(float x, float y, float z, float vx, float vy, boolean big) {
+        if (fx.size() > 300) return;
+        Fx q = newFx(); q.brass = true; q.x = x; q.y = y; q.z = z; q.vx = vx; q.vy = vy; q.vz = 3f + rnd.nextFloat() * 3f;
+        q.rot = rnd.nextFloat() * 6.28f; q.vrot = (rnd.nextBoolean() ? 1 : -1) * (10f + rnd.nextFloat() * 14f);
+        q.max = q.life = 1.1f + rnd.nextFloat() * 0.5f; q.size = big ? 1.25f : 1f; q.color = 0xFFD7A93A; fx.add(q);
     }
 
     void clearFx() { fxPool.addAll(fx); fx.clear(); pops.clear(); debris.clear(); wrecks.clear(); }
@@ -171,6 +179,7 @@ final class Renderer {
             f.x += f.vx * dt; f.y += f.vy * dt; f.z += f.vz * dt;
             if (f.buoy) { f.vx *= 1f - 0.6f * dt; f.vy *= 1f - 0.6f * dt; continue; }   // fogo e fumaça: sobem sem cair
             f.vz -= 14f * dt;
+            if (f.brass) { f.rot += f.vrot * dt; if (f.z <= 0.02f && f.vz < 0) { f.z = 0.02f; f.vz *= -0.4f; f.vx *= 0.5f; f.vy *= 0.5f; f.vrot *= 0.5f; } continue; }
             if (f.z < 0) { f.z = 0; f.vz *= -0.3f; }
         }
         for (int i = pops.size() - 1; i >= 0; i--) { Pop q = pops.get(i); q.life -= dt; q.y -= 0f; if (q.life <= 0) pops.remove(i); }
@@ -795,11 +804,13 @@ final class Renderer {
                 case Race.P_MISSILE: {   // Hellfire: corpo fino com ogiva escura, aletas e chama de escape
                     float ux = (float) Math.cos(ang), uy = (float) Math.sin(ang), px2 = -uy, py2 = ux;
                     float mtx = q.x - ux * 1.7f, mty = q.y - uy * 1.7f, hx = q.x + ux * 0.3f, hy = q.y + uy * 0.3f;
-                    float flame = 1.2f + 0.6f * rnd.nextFloat();
+                    float msp = (float) Math.hypot(q.vx, q.vy), acc = Math.max(0f, Math.min(1f, (msp - 25f) / 80f));   // 0 = acabou de sair, 1 = velocidade máxima
+                    float flame = (0.7f + 2.6f * acc) * (0.85f + 0.3f * rnd.nextFloat());
+                    p.setStyle(Paint.Style.FILL); p.setColor(((int) (70 + 60 * (1f - acc)) << 24) | 0xFFB74D); cv.drawCircle(sx(mtx, mty), sy(mtx, mty, q.z), (0.5f + 0.7f * (1f - acc)) * S, p);   // clarão da ignição
                     p.setStyle(Paint.Style.STROKE); p.setStrokeCap(Paint.Cap.ROUND);
-                    p.setStrokeWidth(0.5f * S); p.setColor(0xCCFF9800);
+                    p.setStrokeWidth((0.4f + 0.3f * acc) * S); p.setColor(0xCCFF9800);
                     cv.drawLine(sx(mtx, mty), sy(mtx, mty, q.z), sx(mtx - ux * flame, mty - uy * flame), sy(mtx - ux * flame, mty - uy * flame, q.z), p);
-                    p.setStrokeWidth(0.22f * S); p.setColor(0xFFFFF59D);
+                    p.setStrokeWidth((0.18f + 0.14f * acc) * S); p.setColor(acc > 0.6f ? 0xFFE3F2FD : 0xFFFFF59D);
                     cv.drawLine(sx(mtx, mty), sy(mtx, mty, q.z), sx(mtx - ux * flame * 0.6f, mty - uy * flame * 0.6f), sy(mtx - ux * flame * 0.6f, mty - uy * flame * 0.6f, q.z), p);
                     p.setStrokeWidth(0.3f * S); p.setColor(0xFF6B7A4A);                                  // corpo
                     cv.drawLine(sx(mtx, mty), sy(mtx, mty, q.z), sx(hx - ux * 0.4f, hy - uy * 0.4f), sy(hx - ux * 0.4f, hy - uy * 0.4f, q.z), p);
@@ -809,7 +820,11 @@ final class Renderer {
                     cv.drawLine(sx(mtx + px2 * 0.4f, mty + py2 * 0.4f), sy(mtx + px2 * 0.4f, mty + py2 * 0.4f, q.z), sx(mtx - px2 * 0.4f, mty - py2 * 0.4f), sy(mtx - px2 * 0.4f, mty - py2 * 0.4f, q.z), p);
                     cv.drawLine(sx(mtx + ux * 0.3f, mty + uy * 0.3f), sy(mtx + ux * 0.3f, mty + uy * 0.3f, q.z + 0.4f), sx(mtx + ux * 0.3f, mty + uy * 0.3f), sy(mtx + ux * 0.3f, mty + uy * 0.3f, q.z - 0.4f), p);
                     p.setStrokeCap(Paint.Cap.BUTT);
-                    if (emit && rnd.nextInt(2) == 0) spark(mtx, mty, q.z, 0xFFFFAB40, 0, 0, 0.35f, 0.7f); break; }
+                    if (emit) {
+                        if (rnd.nextInt(2) == 0) spark(mtx - ux * flame, mty - uy * flame, q.z, 0xFFFFAB40, 0, 0, 0.3f, 0.5f + 0.3f * acc);
+                        if (rnd.nextFloat() < 0.35f + 0.5f * acc) spark(mtx - ux * (flame + 0.6f), mty - uy * (flame + 0.6f), q.z, 0xFF9E9E9E, 0, 0, 0.45f + 0.3f * acc, 0.8f);   // rastro de fumaça
+                    }
+                    break; }
                 case Race.P_MORTAR: p.setStyle(Paint.Style.FILL); p.setColor(0x55000000); cv.drawCircle(cx, sy(q.x, q.y, 0), 0.8f * S, p); p.setColor(0xFF8D6E63); cv.drawCircle(cx, cy, 0.8f * S, p); break;
                 default: break;
             }
@@ -828,6 +843,16 @@ final class Renderer {
             }
             float px = sx(f.x, f.y), py = sy(f.x, f.y, f.z);
             if (px < -40 || px > W + 40 || py < -40 || py > H + 40) continue;
+            if (f.brass) {   // estojo cilíndrico minúsculo, na cor de latão levemente dourado
+                float cl = 0.13f * f.size * S, ca = (float) Math.cos(f.rot), sa = (float) Math.sin(f.rot);
+                p.setStyle(Paint.Style.STROKE); p.setStrokeCap(Paint.Cap.ROUND);
+                p.setStrokeWidth(0.13f * f.size * S + 1f); p.setColor(0xFFB8862B);
+                cv.drawLine(px - ca * cl, py - sa * cl * 0.7f, px + ca * cl, py + sa * cl * 0.7f, p);
+                p.setStrokeWidth(Math.max(1f, 0.06f * f.size * S)); p.setColor(0xFFF3D77A);
+                cv.drawLine(px - ca * cl, py - sa * cl * 0.7f - 0.5f, px + ca * cl, py + sa * cl * 0.7f - 0.5f, p);
+                p.setStrokeCap(Paint.Cap.BUTT); p.setStyle(Paint.Style.FILL);
+                continue;
+            }
             p.setColor((((int) (a * 230)) << 24) | (f.color & 0xFFFFFF));
             cv.drawCircle(px, py, f.buoy && (f.color & 0xFFFFFF) < 0x606060 ? f.size * S * (1.6f - a * 0.9f) : f.size * S * (0.4f + a * 0.6f), p);
         }

@@ -88,6 +88,13 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v83
+- Lança-mísseis redesenhado: pedestal giratório e seis tubos cilíndricos com mísseis visíveis nas bocas.
+- Morteiro redesenhado: placa de base, anel giratório, mancais, bipé, culatra, tubo inclinado com abraçadeiras e boca reforçada.
+- Vulcan: carcaça maciça (sem partes transparentes), tambor de munição e caixa de latão; reduzida para 80%.
+- Ejeção de estojos de latão (minúsculos e cilíndricos); nas metralhadoras duplas cada uma ejeta para o seu lado.
+- Mísseis aceleram durante o voo, com chama maior e rastro de fumaça crescentes.
+
 ### v82
 - Corrigido: os canos da Vulcan (e das outras armas de capô) não são mais encobertos pelos faróis e pela grade quando o carro está de frente para a câmera.
 

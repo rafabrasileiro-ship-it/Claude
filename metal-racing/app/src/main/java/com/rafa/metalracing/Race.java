@@ -22,6 +22,8 @@ final class Race {
         void popup(float x, float y, String text, int color);
         void explosion(float x, float y, float r);
         void sfx(int id);
+        /** Estojo ejetado pela metralhadora (posição, velocidade lateral, grande = .50). */
+        default void casing(float x, float y, float z, float vx, float vy, boolean big) {}
     }
 
     /** Eventos que precisam ir pela rede para jogadores remotos. */
@@ -122,6 +124,8 @@ final class Race {
     }
 
     /** Cria o efeito do disparo (host / solo). */
+    private float r_cas() { return (float) Math.random(); }
+
     void spawnFire(Car c, int slot, float x, float y, float yaw, float vx, float vy) {
         int w = c.lo.weapon[slot];
         if (w < 0) return;
@@ -143,13 +147,19 @@ final class Race {
                 float v = heavy ? 150f : 125f;
                 p.type = heavy ? P_BULLET50 : P_BULLET; p.vx = fx * v + vx * 0.4f; p.vy = fy * v + vy * 0.4f; p.ttl = heavy ? 0.9f : 0.8f;
                 projs.add(p);
+                if (ui != null) {   // estojo: sai pelo lado da arma que atirou (arma simples: lado direito)
+                    float lx = -fy, ly = fx, es = side == 0 ? -1f : side, tip = heavy ? 1.16f : 1.58f;
+                    float ex = p.x - fx * (tip + 0.2f) + lx * es * 0.25f, ey = p.y - fy * (tip + 0.2f) + ly * es * 0.25f;
+                    float sv = 3.5f + r_cas() * 2.5f;
+                    ui.casing(ex, ey, p.z - 0.05f, vx * 0.8f + lx * es * sv - fx * 0.8f, vy * 0.8f + ly * es * sv - fy * 0.8f, heavy);
+                }
             }
             sfx(SFX_SHOT);
             if (c.local && heavy) say(2, "Jams into burst!");
         } else if (slot == Catalog.ORDNANCE) {
             if (w == Catalog.W_MISSILE) {
                 Proj p = new Proj(); p.type = P_MISSILE; p.owner = c.id; p.x = x + fx * 2.4f; p.y = y + fy * 2.4f; p.z = c.z + 0.8f;
-                p.vx = fx * (sp + 35f); p.vy = fy * (sp + 35f); p.ttl = 3.5f;
+                p.vx = fx * (sp + 12f); p.vy = fy * (sp + 12f); p.ttl = 3.5f;
                 float best = 1e9f;
                 for (int i_o = 0; i_o < cars.size(); i_o++) { Car o = cars.get(i_o);
                     if (o == c || !o.alive) continue;
@@ -398,12 +408,16 @@ final class Race {
                     float cur = (float) Math.atan2(p.vy, p.vx);
                     float diff = Car.wrapAngle(want - cur);
                     float step = Math.max(-3.2f * dt, Math.min(3.2f * dt, diff));
-                    float sp = Math.min(90f, (float) Math.hypot(p.vx, p.vy) + 30f * dt);
+                    float sp = Math.min(105f, (float) Math.hypot(p.vx, p.vy) + 46f * dt);
                     cur += step;
                     p.vx = (float) Math.cos(cur) * sp; p.vy = (float) Math.sin(cur) * sp;
                     // escudo de flak desvia
                     if (t.shieldT > 0 && Math.hypot(t.x - p.x, t.y - p.y) < 14f) { p.alive = false; boomSmall(p.x, p.y); continue; }
                 }
+            }
+            if (p.type == P_MISSILE && (p.target < 0 || byId(p.target) == null || !byId(p.target).alive)) {   // sem alvo: também acelera em linha reta
+                float sp0 = (float) Math.hypot(p.vx, p.vy);
+                if (sp0 > 0.1f) { float sp1 = Math.min(105f, sp0 + 46f * dt), k = sp1 / sp0; p.vx *= k; p.vy *= k; }
             }
             if (p.type == P_MORTAR) {
                 p.vz -= g * dt; p.z += p.vz * dt;

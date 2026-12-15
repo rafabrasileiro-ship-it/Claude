@@ -80,7 +80,7 @@ final class CarArt {
     static float[] muzzle(Catalog.Chassis ch, int weapon, int side) {
         Spec sp = spec(ch);
         boolean vulcan = weapon == Catalog.W_VULCAN || weapon == Catalog.W_VULCANX2;
-        float tip = vulcan ? 1.32f : 1.58f, fwd, lat, z;
+        float tip = vulcan ? 1.16f : 1.58f, fwd, lat, z;
         if (sp.jet) { fwd = jetGunX() + tip; lat = side * (sp.W * sp.bwF / 2f + 0.55f); z = sp.ride + sp.hb * 0.55f + 0.3f; }
         else {
             float nose = 0.5f * sp.L, ox = sp.gunLow ? nose + 0.15f : nose - 0.6f;
@@ -1389,11 +1389,20 @@ final class CarArt {
                 strip(ox + 0.05f, ox + 0.5f, oy, 0.03f, z0 + 0.34f, z0 + 0.34f, 0xFFB0BEC5);
                 for (int k = 0; k < 4; k++) strip(ox - 0.55f + k * 0.18f, ox - 0.5f + k * 0.18f, oy, 0.1f, z0 + 0.325f, z0 + 0.325f, 0xFF607D8B);   // aletas do receptor
             } else {
-                // Vulcan .50: bloco de canos giratórios, mais grosso e longo
-                box(z0, ox - 0.3f, oy, 0.8f, 0.52f, 0.46f, GUN);
-                box(z0 + 0.05f, ox - 0.35f, oy - (sd == 0 ? -0.34f : sd * 0.34f), 0.42f, 0.22f, 0.3f, 0xFFFFB300);
-                vulcanCluster(ox, oy, z0 + 0.23f);
-                for (int k = 0; k < 3; k++) strip(ox - 0.6f + k * 0.15f, ox - 0.55f + k * 0.15f, oy, 0.24f, z0 + 0.465f, z0 + 0.465f, 0xFF78909C);
+                // Vulcan .50 (80% do tamanho): carcaça maciça, tambor de munição, caixa lateral e bloco de seis canos
+                final float k = 0.8f;
+                if (!frontNear) vulcanCluster(ox, oy, z0 + 0.23f * k, k);
+                float rx = ox - 0.3f * k, ry = oy;
+                box(z0, rx, ry, 0.8f * k, 0.52f * k, 0.44f * k, 0xFF2F3B42);                                         // carcaça do motor
+                box(z0 + 0.44f * k, rx - 0.04f * k, ry, 0.6f * k, 0.4f * k, 0.07f * k, 0xFF607D8B);                  // tampa superior
+                box(z0 + 0.08f * k, rx + 0.34f * k, ry, 0.14f * k, 0.56f * k, 0.3f * k, 0xFF455A64);                 // anel de montagem
+                post(rx - 0.18f * k, ry, z0 + 0.44f * k, z0 + 0.72f * k, 0.2f * k, 0xFF4E5B31, 0xFF6B7A4A);          // tambor de munição
+                post(rx - 0.18f * k, ry, z0 + 0.72f * k, z0 + 0.78f * k, 0.22f * k, 0xFF90A4AE, 0xFFB0BEC5);         // aro do tambor
+                float sdv = sd == 0 ? 1f : -sd;
+                box(z0 + 0.05f * k, rx - 0.05f * k, ry + sdv * 0.38f * k, 0.46f * k, 0.22f * k, 0.3f * k, 0xFFC89B2A);   // caixa de latão
+                box(z0 + 0.3f * k, rx - 0.05f * k, ry + sdv * 0.38f * k, 0.46f * k, 0.22f * k, 0.04f * k, 0xFF8D6E19);
+                for (int q = 0; q < 3; q++) strip(rx - 0.4f * k + q * 0.15f * k, rx - 0.36f * k + q * 0.15f * k, ry, 0.2f * k, z0 + 0.52f * k, z0 + 0.52f * k, 0xFF90A4AE);   // aletas de refrigeração
+                if (frontNear) vulcanCluster(ox, oy, z0 + 0.23f * k, k);
             }
         }
         gloss = false;
@@ -1405,21 +1414,9 @@ final class CarArt {
         if (w < 0) return;
         gloss = true;
         if (w == Catalog.W_MISSILE) {
-            box(z0, mid, 0, 0.3f, 0.3f, 0.14f, GUN_DARK);
-            float pz = z0 + 0.14f, front = mid + 0.62f;
-            if (!frontNear) warheads(front, pz);
-            box(pz, mid, 0, 1.25f, 1.15f, 0.56f, 0xFF556B2F);
-            for (int sd = -1; sd <= 1; sd += 2) strip(mid - 0.55f, mid + 0.55f, sd * 0.45f, 0.06f, pz + 0.57f, pz + 0.57f, 0xFFFFD600);
-            strip(mid - 0.3f, mid + 0.3f, 0, 0.12f, pz + 0.57f, pz + 0.57f, 0xFF33402A);
-            if (frontNear) warheads(front, pz);
+            missilePod(mid, z0);
         } else if (w == Catalog.W_MORTAR) {
-            box(z0, mid, 0, 1.0f, 1.0f, 0.22f, GUN);
-            for (int sd = -1; sd <= 1; sd += 2) box(z0 + 0.22f, mid - 0.25f, sd * 0.38f, 0.22f, 0.16f, 0.3f, 0xFFFFB300);
-            // tubo inclinado para a frente: segmentos subindo
-            int tube = 0xFF4E5B31;
-            cylG(mid - 0.12f, 0, z0 + 0.3f, mid + 0.5f, 0, z0 + 1.2f, 0.25f, tube, 0xFF3A4524, 0xFF0A0A0A);   // tubo cilíndrico inclinado
-            cylG(mid + 0.4f, 0, z0 + 1.06f, mid + 0.5f, 0, z0 + 1.2f, 0.29f, 0xFF5D6B3A, 0xFF3A4524, 0xFF0A0A0A);   // boca reforçada
-            box(z0 + 0.22f, mid, 0, 0.7f, 0.62f, 0.1f, GUN_DARK);
+            mortarGun(mid, z0);
         } else {
             // EMP: mastro com bobinas e esfera pulsante
             box(z0, mid, 0, 0.18f, 0.18f, 0.7f, GUN_DARK);
@@ -1433,42 +1430,75 @@ final class CarArt {
         gloss = false;
     }
 
-    /** Mísseis Hellfire: seis mísseis finos (2 fileiras x 3) apontando para a frente, com ogiva escura, corpo verde-oliva e quatro aletas pequenas. */
-    private void warheads(float front, float pz) {
-        for (int row = 1; row >= 0; row--)
-            for (int col = -1; col <= 1; col++) {
-                float oy = col * 0.34f, zz = pz + 0.1f + row * 0.25f, x0 = front - 0.55f;
-                barrel(x0 - 0.15f, x0 + 0.78f, oy, zz + 0.05f, 0.055f, 0xFF6B7A4A);               // corpo cilíndrico
-                cylG(x0 + 0.78f, oy, zz + 0.05f, x0 + 0.98f, oy, zz + 0.05f, 0.05f, 0xFF263238, 0xFF263238, 0xFF111111);   // ogiva
-                box(zz + 0.045f, x0 - 0.02f, oy, 0.14f, 0.22f, 0.02f, 0xFF455A64);   // aletas traseiras (horizontais)
-                box(zz - 0.045f, x0 - 0.02f, oy, 0.14f, 0.02f, 0.2f, 0xFF455A64);    // aletas traseiras (verticais)
-                box(zz + 0.03f, x0 + 0.42f, oy, 0.06f, 0.02f, 0.14f, 0xFF90A4AE);    // faixa de identificação
-            }
+    /** Lança-mísseis: pedestal giratório, berço e seis tubos cilíndricos (2 x 3) com mísseis Hellfire dentro. */
+    private void missilePod(float mid, float z0) {
+        post(mid, 0, z0, z0 + 0.16f, 0.24f, 0xFF37474F, 0xFF546E7A);                              // pedestal giratório
+        box(z0 + 0.16f, mid, 0, 0.7f, 0.8f, 0.08f, GUN_DARK);                                        // berço
+        float pz = z0 + 0.24f, back = mid - 0.62f, front = mid + 0.66f, rr = 0.165f, ds = 0.35f;
+        float zc0 = pz + 0.2f;
+        // tubos ordenados do mais distante ao mais próximo
+        int nt = 6; float[] key = new float[nt]; int[] ord = new int[nt];
+        for (int q = 0; q < nt; q++) { lp(mid, ((q % 3) - 1) * ds, zc0 + (q / 3) * 0.34f); key[q] = ow[0] + ow[1] + ow[2] * KZ; ord[q] = q; }
+        for (int i = 1; i < nt; i++) { int v = ord[i], j = i - 1; while (j >= 0 && key[ord[j]] > key[v]) { ord[j + 1] = ord[j]; j--; } ord[j + 1] = v; }
+        boolean fwd = frontNear;   // chapa traseira só pintada antes dos tubos quando a câmera vê a frente
+        if (fwd) box(pz, back - 0.04f, 0, 0.1f, 1.2f, 0.95f, 0xFF3C4A2A);
+        for (int q = 0; q < nt; q++) {
+            int id = ord[q];
+            float oy = ((id % 3) - 1) * ds, oz = zc0 + (id / 3) * 0.34f;
+            barrel(back, front, oy, oz, rr, 0xFF556B2F);                                             // tubo
+            barrel(back + 0.25f, back + 0.33f, oy, oz, rr + 0.025f, 0xFFFFD600);                      // anéis de aviso
+            barrel(front - 0.35f, front - 0.27f, oy, oz, rr + 0.025f, 0xFF33402A);
+            cylG(front - 0.08f, oy, oz, front + 0.12f, oy, oz, 0.1f, 0xFF6B7A4A, 0xFF6B7A4A, 0xFF1B2A30);   // míssil na boca do tubo
+            cylG(front + 0.12f, oy, oz, front + 0.3f, oy, oz, 0.085f, 0xFF263238, 0xFF263238, 0xFF111111);   // ogiva
+        }
+        if (!fwd) box(pz, back - 0.04f, 0, 0.1f, 1.2f, 0.95f, 0xFF3C4A2A);
+        box(pz + 0.7f, mid - 0.1f, 0, 1.0f, 1.12f, 0.04f, 0xFF33402A);                               // cinta superior
+        for (int sd = -1; sd <= 1; sd += 2) strip(mid - 0.45f, mid + 0.45f, sd * 0.55f, 0.05f, pz + 0.745f, pz + 0.745f, 0xFFFFD600);
+    }
+
+    /** Morteiro: placa de base, anel giratório, mancais, bipé, culatra e tubo cilíndrico inclinado com abraçadeiras. */
+    private void mortarGun(float mid, float z0) {
+        int tube = 0xFF4E5B31;
+        box(z0, mid, 0, 1.05f, 1.05f, 0.1f, GUN);                                                    // placa de base
+        for (int sd = -1; sd <= 1; sd += 2) for (int fb = -1; fb <= 1; fb += 2) box(z0 + 0.1f, mid + fb * 0.42f, sd * 0.42f, 0.1f, 0.1f, 0.05f, STEEL);   // parafusos
+        post(mid - 0.05f, 0, z0 + 0.1f, z0 + 0.26f, 0.4f, 0xFF455A64, 0xFF607D8B);                  // anel giratório
+        float bx0 = mid - 0.12f, bz0 = z0 + 0.34f, bx1 = mid + 0.5f, bz1 = z0 + 1.2f;
+        for (int sd = -1; sd <= 1; sd += 2) {                                                         // mancais e bipé
+            box(z0 + 0.26f, mid - 0.05f, sd * 0.34f, 0.2f, 0.14f, 0.32f, 0xFFFFB300);
+            cylG(mid + 0.1f, sd * 0.2f, z0 + 0.5f, mid + 0.5f, sd * 0.42f, z0 + 0.1f, 0.04f, STEEL, STEEL, STEEL);
+        }
+        cylG(bx0 - 0.1f, 0, bz0 - 0.05f, bx0 + 0.12f, 0, bz0 + 0.2f, 0.3f, 0xFF3A4524, 0xFF2B331A, 0xFF2B331A);   // culatra
+        cylG(bx0, 0, bz0, bx1, 0, bz1, 0.25f, tube, 0xFF3A4524, 0xFF0A0A0A);                          // tubo
+        for (int q = 1; q <= 3; q++) {                                                                // abraçadeiras
+            float t = q * 0.22f; float cx = bx0 + (bx1 - bx0) * t, cz = bz0 + (bz1 - bz0) * t;
+            cylG(cx - 0.03f, 0, cz - 0.045f, cx + 0.03f, 0, cz + 0.045f, 0.285f, 0xFF607D8B, 0xFF455A64, 0xFF455A64);
+        }
+        cylG(bx0 + (bx1 - bx0) * 0.86f, 0, bz0 + (bz1 - bz0) * 0.86f, bx1, 0, bz1, 0.3f, 0xFF5D6B3A, 0xFF3A4524, 0xFF0A0A0A);   // boca reforçada
+        box(z0 + 0.26f, mid - 0.3f, 0, 0.3f, 0.4f, 0.4f, 0xFF3E4A25);                                  // caixa de granadas
     }
 
     /** Arma traseira presa no engate: dispensador de minas, tambor de óleo, tanques de napalm ou bateria flak. */
     /** Vulcan: seis canos cilíndricos em torno de um eixo central, que giram (spinA) enquanto a arma dispara. */
-    private void vulcanCluster(float ox, float oy, float zc) {
-        final int N = 6; final float R = 0.15f, rb = 0.062f, xa = ox + 0.1f, xb = ox + 1.45f;
+    private void vulcanCluster(float ox, float oy, float zc, float k) {
+        final int N = 6; final float R = 0.15f * k, rb = 0.062f * k, xa = ox + 0.1f * k, xb = ox + 1.45f * k;
         float[] key = new float[N + 1]; int[] ord = new int[N + 1];
-        for (int k = 0; k <= N; k++) {
+        for (int q = 0; q <= N; q++) {
             float ly = oy, lz = zc;
-            if (k < N) { double a = spinA + k * Math.PI * 2 / N; ly += (float) Math.cos(a) * R; lz += (float) Math.sin(a) * R; }
-            lp((xa + xb) / 2f, ly, lz); key[k] = ow[0] + ow[1] + ow[2] * KZ; ord[k] = k;
+            if (q < N) { double a = spinA + q * Math.PI * 2 / N; ly += (float) Math.cos(a) * R; lz += (float) Math.sin(a) * R; }
+            lp((xa + xb) / 2f, ly, lz); key[q] = ow[0] + ow[1] + ow[2] * KZ; ord[q] = q;
         }
         for (int i = 1; i <= N; i++) { int v = ord[i], j = i - 1; while (j >= 0 && key[ord[j]] > key[v]) { ord[j + 1] = ord[j]; j--; } ord[j + 1] = v; }   // do mais distante ao mais próximo
         for (int q = 0; q <= N; q++) {
-            int k = ord[q];
-            if (k == N) {   // eixo central, flanges traseira, intermediária e dianteira
-                barrel(xa - 0.12f, xb - 0.05f, oy, zc, 0.085f, 0xFF37474F);
-                barrel(xa - 0.1f, xa + 0.06f, oy, zc, R + rb + 0.03f, STEEL);
-                barrel(ox + 0.62f, ox + 0.7f, oy, zc, R + rb + 0.02f, 0xFF546E7A);
-                barrel(xb - 0.2f, xb - 0.12f, oy, zc, R + rb + 0.025f, STEEL);
+            int id = ord[q];
+            if (id == N) {   // eixo central e flanges
+                barrel(xa - 0.12f * k, xb - 0.05f * k, oy, zc, 0.085f * k, 0xFF37474F);
+                barrel(xa - 0.1f * k, xa + 0.06f * k, oy, zc, R + rb + 0.03f * k, STEEL);
+                barrel(ox + 0.62f * k, ox + 0.7f * k, oy, zc, R + rb + 0.02f * k, 0xFF546E7A);
+                barrel(xb - 0.2f * k, xb - 0.12f * k, oy, zc, R + rb + 0.025f * k, STEEL);
                 continue;
             }
-            double a = spinA + k * Math.PI * 2 / N; float ly = oy + (float) Math.cos(a) * R, lz = zc + (float) Math.sin(a) * R;
-            barrel(xa, xb, ly, lz, rb, k == 0 ? 0xFF90A4AE : 0xFF78909C);
-            barrel(xb - 0.02f, xb + 0.0f, ly, lz, rb * 0.55f, 0xFF050505);   // boca escura
+            double a = spinA + id * Math.PI * 2 / N; float ly = oy + (float) Math.cos(a) * R, lz = zc + (float) Math.sin(a) * R;
+            barrel(xa, xb, ly, lz, rb, id == 0 ? 0xFF90A4AE : 0xFF78909C);
         }
     }
 
