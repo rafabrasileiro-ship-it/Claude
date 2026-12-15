@@ -31,6 +31,7 @@ final class Car {
     boolean overheated;
     float util, utilMax;
     final float[] cd = new float[4];
+    float spinV, spinA;   // giro do bloco de canos da Vulcan
     final int[] ammo = new int[4];
     float climb; boolean grounded = true;
     boolean fell;
@@ -150,6 +151,7 @@ final class Car {
         if (nitroT > 0) nitroT -= dt;
         if (boostT > 0) boostT -= dt;
         for (int i = 0; i < 4; i++) if (cd[i] > 0) cd[i] -= dt;
+        spinV += ((cd[0] > 0 ? 30f : 0f) - spinV) * Math.min(1f, dt * 5f); spinA += spinV * dt;
         heat = Math.max(0f, heat - 0.38f * recharge * dt);
         if (overheated && heat < 0.35f) overheated = false;
         if (util < utilMax) util = Math.min(utilMax, util + 0.035f * dt / Catalog.wCdMul(lo.wlvl[3]));

@@ -1154,6 +1154,7 @@ final class Renderer {
         final float kz = 2f * AY / 0.95f;
         if (aU[0] + aU[1] + aU[2] * kz > -9f) {
             try {
+                art.spinA = c.spinA;
                 art.drawTilted(cv, x, y, z, yaw, c.lo, c.color, now, c.invuln > 0 && ((int) (now * 12) % 2 == 0), aT, aN, aU);
                 return;
             } catch (RuntimeException e) { fault("carro inclinado", e); }
@@ -1480,7 +1481,7 @@ final class Renderer {
         if (c.inLoop && c.onScrew) drawScrewCar(cv, r.track, x, y, z, yaw, c, now);
         else if (c.inLoop || c.loopFail || Math.abs(c.ipitch) > 0.02f) drawTiltedCar(cv, x, y, z, yaw, c.ipitch, r.track.loopDir, c, now);
         else if (slope != 0f) drawBankedCar(cv, x, y, z, yaw, slope, bnx, bny, c, now);
-        else drawCarModel(cv, x, y, tk.kind == 3 ? z : Math.max(z, 0f), yaw, c.lo, c.color, now, c.invuln > 0 && ((int) (now * 12) % 2 == 0));
+        else { carSpin = c.spinA; drawCarModel(cv, x, y, tk.kind == 3 ? z : Math.max(z, 0f), yaw, c.lo, c.color, now, c.invuln > 0 && ((int) (now * 12) % 2 == 0)); }
         // efeitos de estado
         float cx = sx(x, y), cy = sy(x, y, z + 1f);
         if (c.shieldT > 0) { p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2.5f * dp); p.setColor(0xAA40C4FF); oval(cv, cx - 6 * S, cy - 3.6f * S, cx + 6 * S, cy + 3.6f * S); }
@@ -1517,7 +1518,10 @@ final class Renderer {
     }
 
     /** Modelo do carro em coordenadas de mundo (também usado na garagem). */
+    float carSpin = Float.NaN;   // giro da Vulcan quando o modelo é de um carro em corrida (NaN = animação ociosa)
     void drawCarModel(Canvas cv, float x, float y, float z, float yaw, Loadout lo, int slotColor, double now, boolean blink) {
+        art.spinA = Float.isNaN(carSpin) ? (float) (now * 2.0) : carSpin;
+        carSpin = Float.NaN;
         art.draw(cv, x, y, z, yaw, lo, slotColor, now, blink);
     }
 

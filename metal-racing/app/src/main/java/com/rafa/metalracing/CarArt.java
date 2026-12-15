@@ -280,6 +280,7 @@ final class CarArt {
 
     // estado do carro corrente
     private Spec sp; private Loadout lo; private Catalog.Chassis ch;
+    float spinA;   // ângulo (rad) do bloco de canos da Vulcan
     private int body, slot, fx; private double now;
     private float base, bw, L, W, hb, roofTop, rx0, rx1, deckTop, ns;
     private boolean frontNear;
@@ -1217,6 +1218,47 @@ final class CarArt {
 
     private float lit(float nx, float ny, float nz, float base) { return Math.max(0.45f, Math.min(1.2f, base + 0.5f * nz + 0.15f * (nx + ny))); }
 
+    /** Cilindro de eixo qualquer, de p0 a p1 (coordenadas locais do carro), com raio rad; só desenha as facetas voltadas para a câmera e a tampa que a câmera vê. */
+    private void cylG(float x0, float y0, float z0, float x1, float y1, float z1, float rad, int col, int cap0, int cap1) {
+        final int n = CYL_N;
+        float dx = x1 - x0, dy = y1 - y0, dz = z1 - z0, dl = (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
+        if (dl < 1e-5f) return;
+        dx /= dl; dy /= dl; dz /= dl;
+        float ux = 0, uy = 0, uz = 1;
+        if (Math.abs(dz) > 0.9f) { ux = 1; uz = 0; }
+        float e1x = dy * uz - dz * uy, e1y = dz * ux - dx * uz, e1z = dx * uy - dy * ux;
+        float il = 1f / (float) Math.sqrt(e1x * e1x + e1y * e1y + e1z * e1z); e1x *= il; e1y *= il; e1z *= il;
+        float e2x = dy * e1z - dz * e1y, e2y = dz * e1x - dx * e1z, e2z = dx * e1y - dy * e1x;
+        for (int k = 0; k < n; k++) {
+            double a = k * Math.PI * 2 / n; float ca = (float) Math.cos(a) * rad, sa = (float) Math.sin(a) * rad;
+            float ox = ca * e1x + sa * e2x, oy = ca * e1y + sa * e2y, oz = ca * e1z + sa * e2z;
+            lp(x0 + ox, y0 + oy, z0 + oz); cqx[k] = ow[0]; cqy[k] = ow[1]; cqz[k] = ow[2];
+            lp(x1 + ox, y1 + oy, z1 + oz); cqx[n + k] = ow[0]; cqy[n + k] = ow[1]; cqz[n + k] = ow[2];
+        }
+        float mx = (x0 + x1) / 2f, my = (y0 + y1) / 2f, mz = (z0 + z1) / 2f;
+        lp(mx, my, mz); float cx0 = ow[0], cy0 = ow[1], cz0 = ow[2];
+        for (int k = 0; k < n; k++) {
+            int j = (k + 1) % n;
+            double am = (k + 0.5) * Math.PI * 2 / n; float ca = (float) Math.cos(am), sa = (float) Math.sin(am);
+            lp(mx + ca * e1x + sa * e2x, my + ca * e1y + sa * e2y, mz + ca * e1z + sa * e2z);
+            float nx = ow[0] - cx0, ny = ow[1] - cy0, nz = ow[2] - cz0;
+            if (nx + ny + nz * KZ <= 0f) continue;
+            float gl = gloss ? 1f + 0.35f * Math.max(0f, 1f - Math.abs(nx * 0.7f + ny * 0.7f + nz * 0.4f - 0.55f) * 2.2f) : 1f;
+            r.poly(cv, Renderer.shade(col, lit(nx, ny, nz, 0.62f) * gl), r.sx(cqx[k], cqy[k]), r.sy(cqx[k], cqy[k], cqz[k]), r.sx(cqx[j], cqy[j]), r.sy(cqx[j], cqy[j], cqz[j]),
+                    r.sx(cqx[n + j], cqy[n + j]), r.sy(cqx[n + j], cqy[n + j], cqz[n + j]), r.sx(cqx[n + k], cqy[n + k]), r.sy(cqx[n + k], cqy[n + k], cqz[n + k]));
+        }
+        lp(mx + dx, my + dy, mz + dz); float f = (ow[0] - cx0) + (ow[1] - cy0) + (ow[2] - cz0) * KZ;
+        if (Math.abs(f) < 1e-4f) return;
+        int off = f > 0 ? n : 0;
+        for (int k = 0; k < n; k++) { cpt[k * 2] = r.sx(cqx[off + k], cqy[off + k]); cpt[k * 2 + 1] = r.sy(cqx[off + k], cqy[off + k], cqz[off + k]); }
+        r.poly(cv, f > 0 ? cap1 : cap0, cpt);
+    }
+
+    /** Cilindro horizontal ao longo de x (cano). */
+    private void barrel(float xa, float xb, float oy, float oz, float rad, int col) { cylG(xa, oy, oz, xb, oy, oz, rad, col, Renderer.shade(col, 0.8f), Renderer.shade(col, 0.5f)); }
+    /** Cilindro vertical. */
+    private void post(float ox, float oy, float za, float zb, float rad, int col, int top) { cylG(ox, oy, za, ox, oy, zb, rad, col, Renderer.shade(col, 0.7f), top); }
+
     /** Cilindro de raio rad e largura wid centrado em (ox, oy, mz); a banda de rodagem tem a cor tread e as faces a cor cap. */
     private void cylinderY(float ox, float oy, float wid, float rad, float mz, float side, int tread, int cap) {
         int n = CYL_N;
@@ -1337,20 +1379,17 @@ final class CarArt {
                 // M60: receptor, caixa de fita lateral, cano longo com quebra-chamas e bipé
                 box(z0, ox - 0.25f, oy, 0.8f, 0.3f, 0.32f, GUN);
                 box(z0 + 0.04f, ox - 0.3f, oy + (sd == 0 ? 0.3f : -sd * 0.3f), 0.32f, 0.22f, 0.26f, 0xFF4E5B31);
-                box(z0 + 0.1f, ox + 0.75f, oy, 1.3f, 0.12f, 0.12f, GUN_DARK);
-                box(z0 + 0.08f, ox + 1.45f, oy, 0.22f, 0.2f, 0.2f, STEEL);
+                barrel(ox + 0.1f, ox + 1.5f, oy, z0 + 0.17f, 0.065f, GUN_DARK);                       // cano cilíndrico
+                barrel(ox + 0.1f, ox + 0.62f, oy, z0 + 0.17f, 0.105f, GUN);                           // camisa perfurada
+                for (int k = 0; k < 3; k++) barrel(ox + 0.5f + k * 0.3f, ox + 0.56f + k * 0.3f, oy, z0 + 0.17f, 0.09f, 0xFF455A64);   // anéis
+                barrel(ox + 1.34f, ox + 1.58f, oy, z0 + 0.17f, 0.095f, STEEL);                        // quebra-chamas
                 strip(ox + 0.05f, ox + 0.5f, oy, 0.03f, z0 + 0.34f, z0 + 0.34f, 0xFFB0BEC5);
-                for (int k = 0; k < 3; k++) strip(ox + 0.25f + k * 0.38f, ox + 0.3f + k * 0.38f, oy, 0.07f, z0 + 0.225f, z0 + 0.225f, 0xFF455A64);   // anéis do cano
                 for (int k = 0; k < 4; k++) strip(ox - 0.55f + k * 0.18f, ox - 0.5f + k * 0.18f, oy, 0.1f, z0 + 0.325f, z0 + 0.325f, 0xFF607D8B);   // aletas do receptor
-                strip(ox + 1.5f, ox + 1.58f, oy, 0.05f, z0 + 0.285f, z0 + 0.285f, 0xFF212121);   // boca do cano
             } else {
                 // Vulcan .50: bloco de canos giratórios, mais grosso e longo
                 box(z0, ox - 0.3f, oy, 0.8f, 0.52f, 0.46f, GUN);
                 box(z0 + 0.05f, ox - 0.35f, oy - (sd == 0 ? -0.34f : sd * 0.34f), 0.42f, 0.22f, 0.3f, 0xFFFFB300);
-                box(z0 + 0.07f, ox + 0.6f, oy, 1.15f, 0.4f, 0.36f, GUN_DARK);
-                for (int k = 0; k < 3; k++) strip(ox + 0.05f, ox + 1.15f, oy + (k - 1) * 0.12f, 0.03f, z0 + 0.43f, z0 + 0.43f, k == spin ? 0xFFCFD8DC : 0xFF78909C);
-                box(z0 + 0.05f, ox + 1.25f, oy, 0.14f, 0.46f, 0.42f, STEEL);
-                for (int k = 0; k < 5; k++) strip(ox + 0.1f + k * 0.2f, ox + 0.16f + k * 0.2f, oy, 0.18f, z0 + 0.365f, z0 + 0.365f, 0xFF546E7A);   // anéis do bloco de canos
+                vulcanCluster(ox, oy, z0 + 0.23f);
                 for (int k = 0; k < 3; k++) strip(ox - 0.6f + k * 0.15f, ox - 0.55f + k * 0.15f, oy, 0.24f, z0 + 0.465f, z0 + 0.465f, 0xFF78909C);
             }
         }
@@ -1375,8 +1414,8 @@ final class CarArt {
             for (int sd = -1; sd <= 1; sd += 2) box(z0 + 0.22f, mid - 0.25f, sd * 0.38f, 0.22f, 0.16f, 0.3f, 0xFFFFB300);
             // tubo inclinado para a frente: segmentos subindo
             int tube = 0xFF4E5B31;
-            for (int kk = 0; kk < 4; kk++) { float k = frontNear ? kk : 3 - kk; box(z0 + 0.22f + k * 0.2f, mid - 0.05f + k * 0.16f, 0, 0.42f, 0.46f, 0.42f, k == 3 ? 0xFF5D6B3A : tube); }
-            strip(mid + 0.33f, mid + 0.61f, 0, 0.16f, z0 + 1.245f, z0 + 1.245f, 0xFF0A0A0A);
+            cylG(mid - 0.12f, 0, z0 + 0.3f, mid + 0.5f, 0, z0 + 1.2f, 0.25f, tube, 0xFF3A4524, 0xFF0A0A0A);   // tubo cilíndrico inclinado
+            cylG(mid + 0.4f, 0, z0 + 1.06f, mid + 0.5f, 0, z0 + 1.2f, 0.29f, 0xFF5D6B3A, 0xFF3A4524, 0xFF0A0A0A);   // boca reforçada
             box(z0 + 0.22f, mid, 0, 0.7f, 0.62f, 0.1f, GUN_DARK);
         } else {
             // EMP: mastro com bobinas e esfera pulsante
@@ -1396,8 +1435,8 @@ final class CarArt {
         for (int row = 1; row >= 0; row--)
             for (int col = -1; col <= 1; col++) {
                 float oy = col * 0.34f, zz = pz + 0.1f + row * 0.25f, x0 = front - 0.55f;
-                box(zz, x0 + 0.3f, oy, 0.9f, 0.1f, 0.1f, 0xFF6B7A4A);               // corpo fino
-                box(zz + 0.01f, x0 + 0.82f, oy, 0.2f, 0.08f, 0.08f, 0xFF263238);    // buscador/ogiva
+                barrel(x0 - 0.15f, x0 + 0.78f, oy, zz + 0.05f, 0.055f, 0xFF6B7A4A);               // corpo cilíndrico
+                cylG(x0 + 0.78f, oy, zz + 0.05f, x0 + 0.98f, oy, zz + 0.05f, 0.05f, 0xFF263238, 0xFF263238, 0xFF111111);   // ogiva
                 box(zz + 0.045f, x0 - 0.02f, oy, 0.14f, 0.22f, 0.02f, 0xFF455A64);   // aletas traseiras (horizontais)
                 box(zz - 0.045f, x0 - 0.02f, oy, 0.14f, 0.02f, 0.2f, 0xFF455A64);    // aletas traseiras (verticais)
                 box(zz + 0.03f, x0 + 0.42f, oy, 0.06f, 0.02f, 0.14f, 0xFF90A4AE);    // faixa de identificação
@@ -1405,6 +1444,31 @@ final class CarArt {
     }
 
     /** Arma traseira presa no engate: dispensador de minas, tambor de óleo, tanques de napalm ou bateria flak. */
+    /** Vulcan: seis canos cilíndricos em torno de um eixo central, que giram (spinA) enquanto a arma dispara. */
+    private void vulcanCluster(float ox, float oy, float zc) {
+        final int N = 6; final float R = 0.15f, rb = 0.062f, xa = ox + 0.1f, xb = ox + 1.45f;
+        float[] key = new float[N + 1]; int[] ord = new int[N + 1];
+        for (int k = 0; k <= N; k++) {
+            float ly = oy, lz = zc;
+            if (k < N) { double a = spinA + k * Math.PI * 2 / N; ly += (float) Math.cos(a) * R; lz += (float) Math.sin(a) * R; }
+            lp((xa + xb) / 2f, ly, lz); key[k] = ow[0] + ow[1] + ow[2] * KZ; ord[k] = k;
+        }
+        for (int i = 1; i <= N; i++) { int v = ord[i], j = i - 1; while (j >= 0 && key[ord[j]] > key[v]) { ord[j + 1] = ord[j]; j--; } ord[j + 1] = v; }   // do mais distante ao mais próximo
+        for (int q = 0; q <= N; q++) {
+            int k = ord[q];
+            if (k == N) {   // eixo central, flanges traseira, intermediária e dianteira
+                barrel(xa - 0.12f, xb - 0.05f, oy, zc, 0.085f, 0xFF37474F);
+                barrel(xa - 0.1f, xa + 0.06f, oy, zc, R + rb + 0.03f, STEEL);
+                barrel(ox + 0.62f, ox + 0.7f, oy, zc, R + rb + 0.02f, 0xFF546E7A);
+                barrel(xb - 0.2f, xb - 0.12f, oy, zc, R + rb + 0.025f, STEEL);
+                continue;
+            }
+            double a = spinA + k * Math.PI * 2 / N; float ly = oy + (float) Math.cos(a) * R, lz = zc + (float) Math.sin(a) * R;
+            barrel(xa, xb, ly, lz, rb, k == 0 ? 0xFF90A4AE : 0xFF78909C);
+            barrel(xb - 0.02f, xb + 0.0f, ly, lz, rb * 0.55f, 0xFF050505);   // boca escura
+        }
+    }
+
     private void rearWeapon(float tail) {
         int w = lo.weapon[2];
         if (w < 0) return;
@@ -1443,8 +1507,8 @@ final class CarArt {
                 box(z0, ox, 0, 0.85f, 1.15f, 0.3f, 0xFF455A64);
                 for (int a = 1; a >= -1; a -= 2) for (int b = -1; b <= 1; b += 2) {
                     float px = ox + a * 0.2f * (frontNear ? -1 : 1), py = b * 0.27f * ns;
-                    box(z0 + 0.3f, px, py, 0.17f, 0.17f, 0.55f, GUN_DARK);
-                    box(z0 + 0.85f, px, py, 0.17f, 0.17f, 0.06f, 0xFFFF9100);
+                    post(px, py, z0 + 0.3f, z0 + 0.85f, 0.09f, GUN_DARK, 0xFF0A0A0A);
+                    post(px, py, z0 + 0.85f, z0 + 0.91f, 0.105f, 0xFFFF9100, 0xFF0A0A0A);
                 }
             }
         }
