@@ -31,6 +31,8 @@ final class CarArt {
     private static final float[][] GH_PICKUP = {{-0.07f, 0.62f}, {0.14f, 0.62f}, {0.28f, 0f}};
     private static final float[][] GH_SUV = {{-0.50f, 0.52f}, {-0.45f, 0.72f}, {0.02f, 0.72f}, {0.21f, 0f}};
     private static final float[][] GH_MUSCLE = {{-0.42f, 0.08f}, {-0.20f, 0.50f}, {-0.04f, 0.50f}, {0.07f, 0f}};
+    private static final float[][] GH_OPALA = {{-0.31f, 0.14f}, {-0.22f, 0.56f}, {-0.03f, 0.56f}, {0.14f, 0f}};
+    private static final float[][] GH_MAVERICK = {{-0.36f, 0.08f}, {-0.23f, 0.52f}, {-0.05f, 0.52f}, {0.12f, 0f}};
     private static final float[][] GH_WEDGE = {{-0.34f, 0f}, {-0.20f, 0.42f}, {-0.04f, 0.42f}, {0.12f, 0f}};
     private static final float[][] GH_JET = {{0.02f, 0f}, {0.09f, 0.62f}, {0.19f, 0.62f}, {0.31f, 0f}};
     private static final float[][] GH_TRACTOR = {{-0.14f, 1.5f}, {0.17f, 1.5f}, {0.26f, 0.15f}, {0.30f, 0f}};
@@ -46,6 +48,8 @@ final class CarArt {
         switch (ch.shape) {
             case Catalog.SH_HATCH:  set(sp, 3.9f, 2.05f, 0.62f, 0.14f, 0.82f, GH_HATCH); break;
             case Catalog.SH_SEDAN:  set(sp, 4.9f, 2.10f, 0.66f, 0.20f, 0.86f, GH_SEDAN); break;
+            case Catalog.SH_OPALA:  set(sp, 5.1f, 2.0f, 0.62f, 0.12f, 0.80f, GH_OPALA); break;
+            case Catalog.SH_MAVERICK: set(sp, 4.6f, 1.95f, 0.60f, 0.10f, 0.78f, GH_MAVERICK); break;
             case Catalog.SH_PICKUP: set(sp, 5.3f, 2.25f, 0.80f, 0.28f, 0.88f, GH_PICKUP); sp.bed = true; sp.bedEnd = -0.08f; sp.axles = new float[]{-0.32f, 0.31f}; break;
             case Catalog.SH_SUV:    set(sp, 4.7f, 2.20f, 0.80f, 0.21f, 0.90f, GH_SUV); break;
             case Catalog.SH_MUSCLE: set(sp, 4.8f, 2.20f, 0.60f, 0.05f, 0.84f, GH_MUSCLE); break;
@@ -420,6 +424,8 @@ final class CarArt {
         if (sp.hover) { vquad(-0.45f * L, 0.42f * L, ns * (bw / 2f + 0.005f), base + hb * 0.35f, base + hb * 0.5f, slot); return; }
         float oy = ns * (bw / 2f + 0.005f);
         int dark = 0xFF111111;
+        if (ch.shape == Catalog.SH_OPALA || ch.shape == Catalog.SH_MAVERICK)   // friso lateral cromado e porta única longa
+            vquad(-0.40f * L, 0.40f * L, oy, base + hb * 0.40f, base + hb * 0.45f, 0xFFCFD8DC);
         // soleira
         vquad(-0.46f * L, 0.46f * L, oy, base, base + 0.10f, Renderer.shade(body, 0.45f));
         // caixas de roda
@@ -670,9 +676,9 @@ final class CarArt {
     private void jetDetails() {
         float yS = ns * (bw / 2f);
         for (int sd = -1; sd <= 1; sd += 2) {   // tomadas de ar retangulares sob a cabine
-            float oy = sd * (bw / 2f - 0.05f);
-            box(base + 0.05f, 0.18f * L, oy, 1.6f, 0.5f, hb * 0.78f, Renderer.shade(body, 0.8f));
-            fquad(0.18f * L + 0.81f, oy - 0.22f, oy + 0.22f, base + 0.12f, base + hb * 0.7f, 0xFF0A0A0A);
+            float oy = sd * (bw / 2f - 0.05f), ix = -0.17f * L;
+            box(base + 0.0f, ix, oy, 1.6f, 0.5f, hb * 0.5f, Renderer.shade(body, 0.8f));
+            fquad(ix + 0.81f, oy - 0.22f, oy + 0.22f, base + 0.06f, base + hb * 0.44f, 0xFF0A0A0A);
             box(base + hb * 0.4f, -0.02f * L, sd * (bw / 2f + 0.25f), 1.6f, 0.9f, 0.1f, Renderer.shade(body, 0.7f));   // toco da asa
             box(base + hb * 0.42f, -0.02f * L, sd * (bw / 2f + 0.8f), 0.6f, 0.25f, 0.14f, 0xFFB0BEC5);                   // ponto de fixação
         }
@@ -1124,6 +1130,17 @@ final class CarArt {
                 fquad(nose + 0.012f, -W * 0.23f, W * 0.23f, base + hb * 0.62f, base + hb * 0.66f, Renderer.shade(body, 0.6f));   // moldura da grade
                 fquad(nose + 0.012f, -0.02f, 0.02f, base + hb * 0.15f, base + hb * 0.62f, 0xFF424242);
             }
+            if (ch.shape == Catalog.SH_OPALA) {   // grade larga preta com frisos cromados e faróis retangulares
+                fquad(nose + 0.02f, -W * 0.40f, W * 0.40f, base + hb * 0.30f, base + hb * 0.62f, 0xFF0E0E0E);
+                for (int v = 0; v < 5; v++) fquad(nose + 0.025f, -W * 0.40f, W * 0.40f, base + hb * (0.33f + v * 0.055f), base + hb * (0.345f + v * 0.055f), 0xFFB0BEC5);
+                fquad(nose + 0.03f, -0.03f, 0.03f, base + hb * 0.30f, base + hb * 0.62f, 0xFFB0BEC5);
+                fquad(nose + 0.03f, -W * 0.47f, W * 0.47f, base + 0.12f, base + 0.2f, 0xFFCFD8DC);   // para-choque cromado
+            } else if (ch.shape == Catalog.SH_MAVERICK) {   // grade fina em trapézio, faróis redondos
+                fquad(nose + 0.02f, -W * 0.28f, W * 0.28f, base + hb * 0.28f, base + hb * 0.56f, 0xFF1B1B1B);
+                for (int v = 0; v < 4; v++) fquad(nose + 0.025f, -W * 0.28f, W * 0.28f, base + hb * (0.31f + v * 0.06f), base + hb * (0.325f + v * 0.06f), 0xFFCFD8DC);
+                fquad(nose + 0.03f, -W * 0.48f, W * 0.48f, base + 0.1f, base + 0.17f, 0xFFCFD8DC);
+                for (int sd = -1; sd <= 1; sd += 2) fcircle(nose + 0.035f, sd * W * 0.37f, base + hb * 0.46f, 0.2f, 0xFFECEFF1);
+            }
             if (!sp.tractor) for (int sd = -1; sd <= 1; sd += 2) {
                 float hz = base + hb * sp.hoodF * 0.52f;
                 glow(hz, nose - 0.04f, sd * W * 0.34f, 0.1f, W * 0.20f, Math.min(0.22f, hb * sp.hoodF * 0.4f), 0xFFFFF59D, 1.35f);
@@ -1143,6 +1160,11 @@ final class CarArt {
             for (int sd = -1; sd <= 1; sd += 2) {
                 glow(base + hb * 0.45f, tail + 0.04f, sd * W * 0.35f, 0.1f, W * 0.20f, 0.20f, sp.hover ? 0xFFE040FB : 0xFFE53935, 1.25f);
                 fhalo(tail - 0.02f, sd * W * 0.35f, base + hb * 0.45f + 0.1f, W * 0.18f, 0.3f, sp.hover ? 0x22E040FB : 0x26FF1744);
+            }
+            if (ch.shape == Catalog.SH_OPALA) {   // faixa de lanternas em toda a largura
+                fquad(tail - 0.012f, -W * 0.46f, W * 0.46f, base + hb * 0.38f, base + hb * 0.58f, 0xFF7F0F10);
+                fquad(tail - 0.013f, -W * 0.46f, W * 0.46f, base + hb * 0.38f, base + hb * 0.42f, 0xFFE53935);
+                fquad(tail - 0.014f, -0.05f, 0.05f, base + hb * 0.38f, base + hb * 0.58f, 0xFFCFD8DC);
             }
             if (!sp.hover) {
                 fquad(tail - 0.005f, -0.25f, 0.25f, base + 0.08f, base + 0.24f, 0xFFECEFF1);
