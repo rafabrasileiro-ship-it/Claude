@@ -360,13 +360,15 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
 
     // ---------------------------------------------------------------- iniciar/terminar corrida
     void startRace(int m) {
+        final boolean drift = m == 5;   // 5 = pista DRIFT (física de derrapagem)
+        if (drift) m = 1;
         final boolean twoLvl = m == 4;   // 4 = pista de teste de dois níveis (espirais de descida e subida); é um teste como o 1
         if (twoLvl) m = 1;
         mode = m; finishing = false; paused = false; acc = 0; steerSmooth = 0; finishShow = 0; rd.clearFx();
         if (m == 2) return;
         int pl = save.planet, dv = save.div, rc = save.race;
         int laps = m == 3 ? 100000 : m == 1 ? 2 : 4;
-        race = new Race(pl, dv, rc + (m == 1 ? 1 : 0), false, System.nanoTime(), laps, twoLvl ? 3 : m == 1 ? 1 : m == 3 ? 2 : 0);   // 1 = pista de teste (looping, curva inclinada, morro); 3 = Globo da Morte
+        race = new Race(pl, dv, rc + (m == 1 ? 1 : 0), false, System.nanoTime(), laps, drift ? 4 : twoLvl ? 3 : m == 1 ? 1 : m == 3 ? 2 : 0);   // 1 = pista de teste (looping, curva inclinada, morro); 3 = Globo da Morte
         me = new Car(0, save.name, save.lo.copy(), NetSession.SLOT_COLORS[0]);
         me.human = true; me.local = true;
         int grid = Math.max(0, Math.min(3, 4 - save.lastPlace));
@@ -767,7 +769,8 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         float hw2 = (w2 - 8 * dp) / 2;
         if (button(c, "PISTA DE TESTE", x2, y0 + bh + g, hw2, bh, 0xFF00897B)) startRace(1);
         if (button(c, "DOIS NÍVEIS", x2 + hw2 + 8 * dp, y0 + bh + g, hw2, bh, 0xFF00695C)) startRace(4);
-        if (button(c, "GLOBO DA MORTE", x2, y0 + (bh + g) * 2, w2, bh, 0xFFB71C1C)) startRace(3);
+        if (button(c, "GLOBO DA MORTE", x2, y0 + (bh + g) * 2, hw2, bh, 0xFFB71C1C)) startRace(3);
+        if (button(c, "DRIFT", x2 + hw2 + 8 * dp, y0 + (bh + g) * 2, hw2, bh, 0xFFE65100)) startRace(5);
     }
 
     // ---------------------------------------------------------------- ESCOLHA DE CARRO / ARMA E OFICINA
@@ -1430,6 +1433,10 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         if (tr.globe && me.alive && race.phase == 1) {
             float vf = (float) Math.sqrt(5f * gg * Car.GLOBE_R) * 3.6f;
             hint(c, "GLOBO DA MORTE · volta completa na vertical a partir de " + (int) Math.ceil(vf) + " km/h", kmh >= vf ? 0xFF69F0AE : 0xFFFFD54F);
+        }
+        if (tr.drift && me.alive && race.phase == 1) {
+            if (me.drifting) hint(c, "DRIFT! " + String.format(java.util.Locale.US, "%.1f", me.driftShow) + " s  (solte para ganhar impulso)", 0xFFFFAB40);
+            else hint(c, "DRIFT · freio + esterço na curva derrapa; contra-esterce para sair", 0xFF90A4AE);
         }
         if (tr.hillStart >= 0 && me.alive && race.phase == 1) {
             int d = tr.hillStart - me.idx;

@@ -88,6 +88,10 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v45
+- **Pista DRIFT** (botão ao lado do Globo da Morte): circuito de 2,8 km só de curvas de 90° e retornos de 180°. A **física de derrapagem vale só nela** (o resto do jogo não muda) e só para o jogador: freio + esterço (freio de mão) ou potência numa curva rápida soltam a traseira; o carro mantém a inércia (deriva), contra-esterçar recupera; derrapar custa velocidade e, depois de uma deriva longa, dá um impulso na saída. Mostra "DRIFT! x s".
+- Narração: **"Spin out!"** quando alguém roda no óleo (poça da pista ou óleo solto), **"Ouch!"** quando alguém passa por cima de uma mina e **"…is dominating the race!"** quando um piloto completa 2 voltas seguidas em 1º.
+
 ### v44
 - **Vozes do Larry Huffman**: a narração gravada foi separada em 31 frases (`vozes/`, com `INDICE.md`) e aplicada no jogo (`res/raw/larry_*.ogg`): largada ("Let the carnage begin!"), apresentação da pista ("The stage is set…"), troca de liderança, "is in another time zone!" (carro destruído), "Road kill!", "scores a first-place knockout!", "Get hammered!", última volta, acidentes, looping/parafuso ("Whoa!"), pickup ("Power's up!"). Clipes sem uso automático ainda (2º/3º lugar, nomes de pilotos, minas, rajadas, "Spin out!", "Ouch!", contramão) ficam prontos para uso. O texto continua na legenda; falas sem clipe seguem no TTS.
 

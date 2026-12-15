@@ -50,6 +50,7 @@ final class Announcer {
         if (t.equals("Power's up!")) return "pickup_power_up";
         if (t.startsWith("Spin out")) return "acidente_spin_out";
         if (t.startsWith("Ouch")) return "acidente_ouch";
+        if (t.contains("dominating")) return "lider_dominating";
         if (t.contains("wrong way")) return "errado_wrong_way";
         return null;
     }

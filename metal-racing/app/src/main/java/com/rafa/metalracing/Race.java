@@ -293,6 +293,9 @@ final class Race {
             if (!c.human && !client) AI.drive(c, this, dt);
             if (c.finished && c.human) { c.throttle = 0.6f; c.brake = 0; }
             c.update(dt, track, pl, go);
+            boolean onOil = c.surface == Track.OIL && c.grounded;   // rodou no óleo da pista (entrando rápido)
+            if (onOil && !c.wasOil && c.speed() > 12f && !c.ch.hover) say(4, "Spin out!");
+            c.wasOil = onOil;
             if (c.globeCrash) { c.globeCrash = false; c.hp = 0; c.loopCrash = true; say(5, c.name + " hits the cage!"); }
             if (c.loopDone) { c.loopDone = false; say(3, c.name + (track.screwIdx >= 0 && Math.abs(c.x - track.px[track.screwExit]) + Math.abs(c.y - track.py[track.screwExit]) < 12f ? " nails the corkscrew!" : " nails the loop!")); popup(c.x, c.y, track.screwIdx >= 0 && Math.abs(c.x - track.px[track.screwExit]) + Math.abs(c.y - track.py[track.screwExit]) < 12f ? "PARAFUSO!" : "LOOPING!", 0xFF80DEEA); }
             if (c.loopFail && c.grounded && !c.inLoop) {   // caiu do looping: explode ao tocar o chão e reaparece depois dele
@@ -439,6 +442,7 @@ final class Race {
                 float d = (float) Math.hypot(c.x - h.x, c.y - h.y);
                 if (h.type == H_MINE) {
                     if (h.arm <= 0 && d < h.r + 0.8f && (c.id != h.owner || h.ttl < 38.5f)) {
+                        say(4, "Ouch!");
                         explode(h.x, h.y, 7f, 55f * h.mul, h.owner, true, 13f);
                         hazards.remove(i); break;
                     }
@@ -447,7 +451,7 @@ final class Race {
                     if (d >= h.r + 1f) h.ownerLeft = true;
                 } else if (d < h.r) {
                     if (h.type == H_OIL && !c.ch.hover) {
-                        if (c.slickT <= 0 && !c.remote) { c.slickSpin = (rnd.nextBoolean() ? 1 : -1) * 3.2f; c.spinT = 0.9f; }
+                        if (c.slickT <= 0 && !c.remote) { c.slickSpin = (rnd.nextBoolean() ? 1 : -1) * 3.2f; c.spinT = 0.9f; say(4, "Spin out!"); }
                         c.slickT = 0.35f;
                         if (c.remote && net != null) net.slick(c);
                     } else if (h.type == H_NAPALM) {
@@ -489,6 +493,8 @@ final class Race {
             int lapNow = Math.max(0, (int) Math.floor(c.progress / n));
             if (lapNow > c.lap && !c.finished) {
                 c.lap = lapNow;
+                if (c.place == 1) c.firstLaps++; else c.firstLaps = 0;
+                if (c.firstLaps >= 2 && c.lap < laps) say(5, c.name + " is dominating the race!");
                 if (!c.remote) for (int s = 0; s <= 2; s++) c.ammo[s] = c.lapAmmo(s); // nova volta: recarrega a cota, sem acumular a sobra
                 if (c.lap < laps) {
                     if (lapLeader[c.lap] < 0) {

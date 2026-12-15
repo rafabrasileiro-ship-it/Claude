@@ -17,7 +17,9 @@ final class Car {
     float[] tireSurf = new float[4];
     float tireLong;
     float aiSpeedScale = 1f;
-    boolean spiralFail;   // caiu da fita de ponta-cabeça por falta de velocidade
+    boolean spiralFail;
+    /** Derrapagem (só na pista DRIFT): em deriva, tempo acumulado de deriva e contagem de voltas seguidas em 1º / entrada no óleo (narração). */
+    boolean drifting; float driftT, driftShow; int firstLaps; boolean wasOil;   // caiu da fita de ponta-cabeça por falta de velocidade
 
     // estado
     float x, y, z, vz, yaw, vx, vy;
@@ -124,6 +126,7 @@ final class Car {
     void place(float px, float py, float heading) {
         x = px; y = py; z = 0; vz = 0; yaw = heading; vx = vy = 0; pyaw = Float.NaN; steer = 0; climb = 0; grounded = true; fell = false; overWall = false; fallOut = false;
         slickT = empT = nitroT = boostT = spinT = burnT = 0;
+        drifting = false; driftT = 0f; driftShow = 0f; firstLaps = 0; wasOil = false;
         pitch = ppitch = ipitch = 0f; inLoop = loopFail = onScrew = false;
     }
 
@@ -165,6 +168,7 @@ final class Car {
 
         float fx = (float) Math.cos(yaw), fy = (float) Math.sin(yaw);
         float vf = vx * fx + vy * fy;
+        final float vf0 = vf;   // velocidade para a frente antes dos comandos (a derrapagem conserva o resto do movimento)
 
         // superfície
         float gripMul = 1f, spdMul = 1f, longMul = 1f, pen = 1f - ch.surfRes;
@@ -212,8 +216,25 @@ final class Car {
             float dForce = downforce * speedRatio * speedRatio;
             float total = latGrip * gripMul + dForce + antiRoll * 0.25f * (hover ? 1f : 0.6f);
             if (slick) total = 0.05f;
+            if (tr.drift && human && !slick && !hover) {   // DRIFT: freio + esterço (freio de mão) ou potência numa curva rápida soltam a traseira; contra-esterçar recupera
+                boolean hb = brake > 0 && Math.abs(steer) > 0.25f && vf > top * 0.35f;
+                boolean pwr = throttle > 0 && Math.abs(steer) > 0.7f && vf > top * 0.75f;
+                if (hb || pwr) drifting = true;
+                else if (drifting && lateralSlip < 3.5f) drifting = false;
+                if (!grounded || vf < 8f) drifting = false;
+                if (drifting) {
+                    total = 0.32f;
+                    steer = Math.max(-1f, Math.min(1f, steer));
+                    vf *= 1f - 0.09f * dt;
+                    driftT += dt; driftShow = driftT;
+                } else {
+                    if (driftT > 0.7f) boostT = Math.max(boostT, Math.min(1.3f, driftT * 0.35f));   // saída de deriva longa dá um impulso
+                    driftT = 0f; if (driftShow > 0f) driftShow -= dt * 3f;
+                }
+            } else drifting = false;
             float tr0 = turn * steer * Math.min(1f, Math.abs(vf) / 9f) * (vf >= 0 ? 1f : -1f) / (1f + 0.45f * speedRatio);
             if (brake > 0 && vf > top * 0.4f) tr0 *= 1f + turnIn;
+            if (drifting) tr0 *= 1.35f;
             if (!spinning) yaw += tr0 * dt;
             float bk = tr.bankSgn != 0 && z > lv - 0.5f ? tr.bank[idx] : 0f;
             float assist = 0f;
@@ -229,6 +250,7 @@ final class Car {
             if (assist != 0f) { float ca = (float) Math.cos(assist), sa = (float) Math.sin(assist); oldLatX = latX * ca - latY * sa; oldLatY = latX * sa + latY * ca; }   // a inclinação gira também a trajetória
             // lateral relativa à nova direção: tudo que não é "frente nova"
             float nvx = fx * vf + oldLatX, nvy = fy * vf + oldLatY;
+            if (drifting) { nvx = vx + fx * (vf - vf0); nvy = vy + fy * (vf - vf0); }   // deriva: a trajetória não gira junto com o carro (inércia)
             float dotF = nvx * fx + nvy * fy;
             float lx = nvx - fx * dotF, ly = nvy - fy * dotF;
             lateralSlip = (float) Math.hypot(lx, ly);

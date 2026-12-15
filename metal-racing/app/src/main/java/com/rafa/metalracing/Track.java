@@ -94,6 +94,8 @@ final class Track {
     }
 
     final int kind; final boolean globe;
+    /** Pista DRIFT (kind 4): só nela vale a física de derrapagem. */
+    final boolean drift;
     /** Curva inclinada de 180° (pista de teste): inclinação 0..1 por amostra e lado (+1 curva à esquerda); lado de fora mais alto. */
     static final float BANK_H = 10f;
     final float[] bank; final int bankSgn;
@@ -124,13 +126,14 @@ final class Track {
 
     /** kind: 0 = pista normal; 1 = pista de teste (looping, curva inclinada, morro); 2 = Globo da Morte. */
     Track(int planet, int race, int kind) {
-        this.planet = planet; this.race = race; this.kind = kind; this.globe = kind == 2;
+        this.planet = planet; this.race = race; this.kind = kind; this.globe = kind == 2; this.drift = kind == 4;
         int feat = kind == 1 ? 3 : kind == 0 ? featuresFor(planet, race) : 0;   // 1 = looping, 2 = curva inclinada
         boolean withLoop = (feat & 1) != 0;
         this.halfW = 12f;
         float[][] pts = null;
         int jogL = -1, jogDir = 1;
         float[] lv3 = null, rl3 = null;
+        if (kind == 4) { pts = startOnStraight(resample(driftLoop())); }
         if (kind == 3) { float[][] t3 = twoLevel(); pts = new float[][]{t3[0], t3[1]}; lv3 = t3[2]; rl3 = t3[3]; }
         if (withLoop) {   // pista de teste: reta longa de largada, com o looping no fim dela e a reta de saída deslocada uma largura de pista
             int[] info = new int[1];
@@ -239,6 +242,48 @@ final class Track {
      * Reta superior (nível 0) → curva em espiral para a esquerda de 270° + 90° para a direita, descendo TL_H → reta inferior, exatamente
      * embaixo da superior → curva simétrica (270° à direita + 90° à esquerda) que sobe de volta. Devolve {x[], y[], nível[]} a cada SPACING m.
      */
+    /**
+     * Pista DRIFT: serpentina de curvas de 90° (raio 36) e retornos de 180° (raio 50) ligados por retas curtas; fecha pelo lado esquerdo.
+     * Comandos: {tipo, valor} — 0 = reta (m), 1 = esquerda (graus), 2 = direita (graus); o raio é 36 para ≤ 90° e 50 acima.
+     */
+    private static float[][] driftLoop() {
+        final float[][] cmd = {
+            {0, 200}, {1, 90}, {0, 24}, {2, 90}, {0, 50}, {1, 90}, {0, 14}, {1, 90}, {0, 130}, {2, 180}, {0, 70}, {1, 90}, {0, 24}, {2, 90},
+            {0, 60}, {1, 90}, {0, 14}, {1, 90}, {0, 90}, {2, 90}, {0, 24}, {1, 90}, {0, 60}, {2, 180}, {0, 60}, {1, 90}, {0, 14}, {1, 90}};
+        java.util.ArrayList<float[]> pts = new java.util.ArrayList<>();
+        float x = 0f, y = 0f, h = 0f;
+        pts.add(new float[]{x, y});
+        for (int k = 0; k <= cmd.length; k++) {
+            float type, val;
+            if (k < cmd.length) { type = cmd[k][0]; val = cmd[k][1]; }
+            else break;
+            if (type == 0) {
+                for (float d = 1.5f; d <= val + 0.01f; d += 1.5f) pts.add(new float[]{x + (float) Math.cos(h) * d, y + (float) Math.sin(h) * d});
+                x += (float) Math.cos(h) * val; y += (float) Math.sin(h) * val;
+            } else {
+                float sg = type == 1 ? 1f : -1f, R = val > 90f ? 50f : 36f, tot = (float) Math.toRadians(val);
+                float cx = x - (float) Math.sin(h) * R * sg, cy = y + (float) Math.cos(h) * R * sg;
+                float a0 = (float) Math.atan2(y - cy, x - cx);
+                int steps = Math.max(4, (int) Math.ceil(R * tot / 1.5f));
+                for (int s = 1; s <= steps; s++) { float a = a0 + sg * tot * s / steps; pts.add(new float[]{cx + R * (float) Math.cos(a), cy + R * (float) Math.sin(a)}); }
+                float a = a0 + sg * tot;
+                x = cx + R * (float) Math.cos(a); y = cy + R * (float) Math.sin(a); h += sg * tot;
+            }
+        }
+        // heading oeste em (x, y): reta até x = 0, esquerda 90° (sul), reta para baixo até y = 36, esquerda 90° (leste) em (0, 0)
+        float hh = (float) Math.atan2(Math.sin(h), Math.cos(h));
+        for (float d = 1.5f; d <= x + 0.01f; d += 1.5f) pts.add(new float[]{x - d, y});
+        float cx0 = 0f, cy0 = y - 36f;
+        for (int s = 1; s <= 26; s++) { float a = (float) Math.PI / 2f + (float) Math.PI / 2f * s / 26f; pts.add(new float[]{cx0 + 36f * (float) Math.cos(a), cy0 + 36f * (float) Math.sin(a)}); }
+        float dy = y - 36f - 36f;
+        for (float d = 1.5f; d <= dy + 0.01f; d += 1.5f) pts.add(new float[]{-36f, y - 36f - d});
+        float cy1 = 36f;
+        for (int s = 1; s <= 26; s++) { float a = (float) Math.PI + (float) Math.PI / 2f * s / 26f; pts.add(new float[]{0f + 36f * (float) Math.cos(a) * 1f, cy1 + 36f * (float) Math.sin(a) * 1f}); }
+        float[][] c = new float[2][pts.size() - 1];
+        for (int i = 0; i < c[0].length; i++) { c[0][i] = pts.get(i)[0]; c[1][i] = pts.get(i)[1]; }
+        return c;
+    }
+
     /** Velocidade mínima (m/s) para o carro continuar colado à fita de ponta-cabeça na espiral: v² ≈ 0,64·g·R (a força centrípeta da curva o mantém na pista). */
     static float spiralVmin(float g) { return (float) Math.sqrt(g * TL_R) * 0.8f; }
 
