@@ -88,6 +88,10 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v49
+- **8 pilotos escolháveis** (botão PILOTO na campanha): Joaquim Teixeira, Creusa Passatão, Bigode, Macumba, Chibata, Karen, Tonho Graxa e Maria Fumaça, com as cartas ilustradas. Cada piloto altera o carro: velocidade máx. (±5%), blindagem/vida (±12%) e dano das armas (±12%). **Melhores**: Joaquim, Passatão e Bigode; **pior**: Karen. Os outros 7 pilotos são os rivais (com os mesmos atributos) e o piloto escolhido dá o nome ao seu carro.
+- Vozes do Larry (clonadas) para os 8 nomes, que substituem os nomes antigos: **Joaquim** (antes "Joaquim Teixeira") e **Passatão** (antes "Creusa Passatão"), além de Fumaça e Tonho. O Larry fala o nome antes de frases como "…is in another time zone!".
+
 ### v48
 - **Correção**: os clipes de voz do Larry das v44–v47 estavam mudos (erro no fade dos recortes). Todos foram recortados de novo e conferidos; agora as falas e os nomes de pilotos soam de fato.
 

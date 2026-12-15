@@ -96,6 +96,15 @@ final class Car {
         downforce = ae.v[0]; drag = ae.v[1];
         kinRes = ar.v[1]; explRes = ar.v[2]; recharge = ar.v[3];
         maxSpd = baseSpeed;
+        maxHp *= pilotArmor; maxSpd *= pilotSpeed;   // atributos do piloto
+    }
+
+    float pilotSpeed = 1f, pilotArmor = 1f, pilotWeapon = 1f;
+    void setPilot(int p) {
+        if (p < 0 || p >= Pilots.ALL.length) return;
+        Pilots.Pilot pi = Pilots.ALL[p];
+        pilotSpeed = pi.speedMul(); pilotArmor = pi.armorMul(); pilotWeapon = pi.weaponMul();
+        setLoadout(lo);
     }
 
     /** Munição concedida a cada volta (inclusive a primeira). */

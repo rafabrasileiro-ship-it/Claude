@@ -34,10 +34,10 @@ final class Announcer {
     static final String[] KEYS = {"largada_carnage", "largada_carnage_alt", "pre_stage_set", "pre_about_to_blow", "lider_is_in_the_lead", "pos_finishes_second", "pos_takes_third",
         "morte_another_time_zone", "morte_road_kill", "kill_first_place_knockout", "arma_get_hammered", "arma_avoid_mines", "arma_light_them_up", "arma_jams_into_burst",
         "acidente_spin_out", "volta_last_lap", "acidente_wipe_out", "acidente_ouch", "arma_unleash_hot_fury", "lider_dominating", "errado_wrong_way", "reacao_whoa", "pickup_power_up",
-        "nome_olaf", "nome_ivan", "nome_butcher", "nome_jake", "nome_darkwind"};
+        "nome_joaquim", "nome_passatao", "nome_bigode", "nome_macumba", "nome_chibata", "nome_karen", "nome_tonho", "nome_fumaca"};
     /** Nomes gravados pelo Larry e o instante (ms) em que a frase seguinte deve entrar. */
-    static final String[] NAMES = {"Olaf", "Ivan", "Butcher", "Jake", "Darkwind"};
-    static final int[] NAME_MS = {850, 850, 780, 750, 830};
+    static final String[] NAMES = Pilots.shortNames();
+    static final int[] NAME_MS = {840, 1690, 650, 900, 570, 750, 1370, 1060};   // duração de cada nome (Joaquim, Passatão, Bigode, Macumba, Chibata, Karen, Tonho, Fumaça)
     private static final java.util.HashSet<String> NAMED = new java.util.HashSet<>(java.util.Arrays.asList("lider_is_in_the_lead", "pos_finishes_second", "pos_takes_third", "morte_another_time_zone", "kill_first_place_knockout", "arma_avoid_mines", "errado_wrong_way"));
     private final android.os.Handler handler = new android.os.Handler(android.os.Looper.getMainLooper());
 
@@ -95,7 +95,7 @@ final class Announcer {
                 clipAt.put(ck, now);
                 int ni = -1;
                 if (NAMED.contains(ck)) for (int i = 0; i < NAMES.length; i++) if (text.startsWith(NAMES[i] + " ")) ni = i;
-                Integer nid = ni >= 0 ? clips.get("nome_" + NAMES[ni].toLowerCase(Locale.US)) : null;
+                Integer nid = ni >= 0 ? clips.get("nome_" + Pilots.ALL[ni].key) : null;
                 try {
                     if (nid != null) {   // "Olaf" … "is in another time zone!"
                         pool.play(nid, 1f, 1f, 1, 0, 1f);

@@ -127,7 +127,7 @@ final class Race {
         if (w < 0) return;
         float fx = (float) Math.cos(yaw), fy = (float) Math.sin(yaw);
         float sp = (float) Math.hypot(vx, vy);
-        final float mul = Catalog.wDmgMul(c.lo.wlvl[slot]);
+        final float mul = Catalog.wDmgMul(c.lo.wlvl[slot]) * c.pilotWeapon;
         int nProj = projs.size(), nHaz = hazards.size();
         if (slot == Catalog.PRIMARY) {
             boolean dual = Catalog.isDual(w), heavy = w == Catalog.W_VULCAN || w == Catalog.W_VULCANX2;
