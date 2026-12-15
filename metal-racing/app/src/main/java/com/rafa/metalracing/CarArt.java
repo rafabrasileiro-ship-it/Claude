@@ -22,7 +22,7 @@ final class CarArt {
         float[][] gh;               // perfil da cabine {x (fração), altura acima da cintura}; null = aberto
         float[] axles = {-0.31f, 0.31f};
         float wheelR = 0.9f, wheelW = 0.55f, ride = 0.40f;
-        boolean open, hover, armored, bed, gunLow, tracks, intakes, jet;
+        boolean open, hover, armored, bed, gunLow, tracks, intakes, jet, tractor;
         float bedEnd, cargoEnd = -9f, cargoH, trackA, trackB;
     }
 
@@ -33,6 +33,7 @@ final class CarArt {
     private static final float[][] GH_MUSCLE = {{-0.42f, 0.08f}, {-0.20f, 0.50f}, {-0.04f, 0.50f}, {0.07f, 0f}};
     private static final float[][] GH_WEDGE = {{-0.34f, 0f}, {-0.20f, 0.42f}, {-0.04f, 0.42f}, {0.12f, 0f}};
     private static final float[][] GH_JET = {{0.02f, 0f}, {0.09f, 0.62f}, {0.19f, 0.62f}, {0.31f, 0f}};
+    private static final float[][] GH_TRACTOR = {{-0.20f, 1.45f}, {0.01f, 1.45f}, {0.10f, 0.95f}, {0.14f, 0f}};
     private static final float[][] GH_TRUCK = {{0.12f, 0.85f}, {0.36f, 0.85f}, {0.44f, 0.20f}};
     private static final float[][] GH_HTRACK = {{-0.14f, 0.55f}, {0.08f, 0.55f}, {0.18f, 0.28f}};
 
@@ -55,11 +56,12 @@ final class CarArt {
             case Catalog.SH_HALFTRACK: set(sp, 5.4f, 2.45f, 0.85f, 0.18f, 0.55f, GH_HTRACK); sp.armored = true; sp.tracks = true; sp.trackA = -0.47f; sp.trackB = 0.04f;
                                     sp.axles = new float[]{0.33f}; sp.wheelR = 1.0f; sp.wheelW = 0.6f; sp.ride = 0.5f; break;
             case Catalog.SH_HOVER:  set(sp, 4.6f, 2.30f, 0.50f, -0.02f, 0.45f, GH_WEDGE); sp.gw = 0.55f; sp.hover = true; sp.axles = new float[0]; sp.ride = 0.75f; break;
+            case Catalog.SH_TRACTOR: set(sp, 7.8f, 2.5f, 0.95f, 0.14f, 0.78f, GH_TRACTOR); sp.tractor = true; sp.axles = new float[]{-0.40f, -0.16f, 0.31f}; sp.wheelR = 0.85f; sp.wheelW = 0.55f; sp.ride = 0.60f; sp.gunLow = false; break;
             case Catalog.SH_JET:    set(sp, 7.6f, 2.5f, 0.78f, 0.31f, 0.55f, GH_JET); sp.jet = true; sp.axles = new float[]{-0.30f, 0.36f}; sp.wheelR = 0.5f; sp.wheelW = 0.34f; sp.ride = 1.15f; sp.bwF = 0.86f; break;
             default:                set(sp, 4.4f, 2.20f, 0.70f, 0.15f, 0.85f, GH_SEDAN); break;
         }
         float sc = 0.92f + (ch.mass - 1000f) / 1400f * 0.2f;
-        if (ch.shape != Catalog.SH_TRUCK && ch.shape != Catalog.SH_HALFTRACK && ch.shape != Catalog.SH_JET) { sp.L *= sc; sp.W *= 0.94f + 0.06f * sc; }
+        if (ch.shape != Catalog.SH_TRUCK && ch.shape != Catalog.SH_HALFTRACK && ch.shape != Catalog.SH_JET && ch.shape != Catalog.SH_TRACTOR) { sp.L *= sc; sp.W *= 0.94f + 0.06f * sc; }
         if ((ch.fx & Catalog.FX_BIGTIRE) != 0) { sp.wheelR = 1.45f; sp.wheelW = 0.78f; sp.ride = 0.85f; }
         else if ((ch.fx & Catalog.FX_LIFT) != 0) { sp.wheelR = Math.max(sp.wheelR, 1.15f); sp.ride = Math.max(sp.ride, 0.62f); }
         CACHE.put(ch, sp);
@@ -306,6 +308,7 @@ final class CarArt {
         else { roofItems(); deckItems(); }
         if (frontNear) frontEnd(true); else rearEnd(true);     // 7. ponta próxima
         if (sp.jet) { if (frontNear) jetNose(); else jetRear(); jetDetails(); }
+        if (sp.tractor) tractorDetails();
         sideGroup(ns, true);                         // 8. lado da câmera
     }
 
@@ -615,6 +618,35 @@ final class CarArt {
         vquad(0.36f * L, 0.40f * L, yS + ns * 0.01f, base + hb * 0.45f, base + hb * 0.5f, 0xFFFFC107);
     }
 
+    // ---------------------------------------------------------------- cavalo mecânico (caminhão-trator)
+    private void tractorDetails() {
+        float tail = -0.5f * L, nose = 0.5f * L;
+        // quinta roda (placa de engate) e chassi atrás da cabine
+        box(base + hb * 0.02f, -0.36f * L, 0, 1.5f, bw * 0.55f, hb * 0.28f, 0xFF212121);
+        box(base + hb * 0.3f, -0.36f * L, 0, 1.3f, bw * 0.5f, 0.12f, 0xFF455A64);
+        box(base + hb * 0.3f, -0.36f * L - 0.5f, 0, 0.18f, 0.4f, 0.1f, 0xFF90A4AE);       // pino de trava
+        for (int sd = -1; sd <= 1; sd += 2) {
+            box(base - 0.1f, -0.28f * L, sd * (bw / 2f + 0.28f), 1.7f, 0.42f, 0.42f, 0xFFCFD8DC);         // tanque de combustível cromado
+            box(base - 0.03f, -0.28f * L, sd * (bw / 2f + 0.28f), 0.1f, 0.44f, 0.44f, 0xFF616161);          // cinta do tanque
+            box(base + hb * 0.5f, -0.23f * L, sd * (bw / 2f - 0.15f), 0.2f, 0.2f, 2.3f + hb * 0.6f, 0xFFCFD8DC);   // escapamento vertical cromado
+            box(base + hb * 0.5f + 2.3f + hb * 0.6f, -0.23f * L, sd * (bw / 2f - 0.15f), 0.3f, 0.3f, 0.12f, 0xFF424242);   // ponteira
+            box(base + hb * 0.12f, -0.48f * L, sd * (bw / 2f - 0.5f), 0.15f, 0.55f, 0.55f, 0xFF111111);     // para-lama traseiro
+            box(base + hb * 0.45f, 0.06f * L, sd * (bw / 2f + 0.06f), 0.5f, 0.1f, 0.2f, 0xFFCFD8DC);        // retrovisor/suporte
+        }
+        // grade cromada e para-choque
+        box(base + hb * 0.05f, nose + 0.12f, 0, 0.25f, bw * 0.95f, 0.22f, 0xFFCFD8DC);                       // para-choque
+        for (int v = -3; v <= 3; v++) fquad(nose + 0.01f, v * bw * 0.13f - 0.03f, v * bw * 0.13f + 0.03f, base + hb * 0.2f, base + hb * 0.74f, 0xFFECEFF1);   // barras da grade
+        // buzinas de ar e faixa do capô
+        box(base + hb + 1.4f, 0.03f * L, bw * 0.3f, 0.3f, 0.12f, 0.35f, 0xFFB0BEC5);
+        box(base + hb + 1.4f, 0.03f * L, -bw * 0.3f, 0.3f, 0.12f, 0.35f, 0xFFB0BEC5);
+        // faixa e portas da cabine
+        float yS = ns * (bw / 2f);
+        vquad(-0.20f * L, 0.14f * L, yS + ns * 0.012f, base + hb * 0.55f, base + hb * 0.62f, 0xFFECEFF1);
+        vquad(-0.19f * L, -0.18f * L + 0.04f, yS + ns * 0.012f, base + hb, base + hb + 1.3f, Renderer.shade(body, 0.55f));
+        vquad(-0.03f * L, -0.03f * L + 0.04f, yS + ns * 0.012f, base + hb, base + hb + 1.3f, Renderer.shade(body, 0.55f));
+        vquad(-0.23f * L, -0.21f * L, yS + ns * 0.012f, base + hb * 0.2f, base + hb * 0.9f, Renderer.shade(body, 0.7f));   // painel do dormitório
+    }
+
     // ---------------------------------------------------------------- pontas
     private void frontEnd(boolean visible) {
         float fz = base + hb * sp.hoodF, nose = 0.5f * L;
@@ -722,7 +754,7 @@ final class CarArt {
         // pneus inteiramente fora da carroceria (sem trecho embutido): nenhum lado aparece mais largo que o outro em qualquer ângulo
         ww *= 0.8f;
         float inner = bw / 2f, outer = inner + ww;
-        float oy = side * (inner + ww / 2f), face = side * (outer + 0.005f);
+        float oy0 = side * (inner + ww / 2f), face0 = side * (outer + 0.005f);
         if (sp.tracks) {
             float xa = sp.trackA * L, xb = sp.trackB * L, mid = (xa + xb) / 2f, tl = xb - xa;
             float tw0 = 0.6f, toy = side * (bw / 2f + tw0 / 2f);   // esteira inteiramente fora da carroceria (mesma regra dos pneus: sem trecho embutido)
@@ -737,8 +769,9 @@ final class CarArt {
                 for (int k = 0; k < 10; k++) { float px = xa + (k + 0.5f) * tl / 10f; vquad(px - 0.04f, px + 0.04f, fo, gz + wr * 0.85f, gz + wr * 0.95f, 0xFF455A64); }
             }
         }
-        for (float a : sp.axles) {
-            float ox = a * L;
+        for (float a : sp.axles) for (int dd = 0; dd < (sp.tractor && a < 0 ? 2 : 1); dd++) {   // truque traseiro do cavalo: rodado duplo
+            float ox = a * L, dOff = dd * (ww + 0.06f);
+            float oy = oy0 + side * dOff, face = face0 + side * dOff;
             float mz = gz + wr / 2f;
             cylinderY(ox, oy, ww, wr * 0.5f, mz, side, TIRE, 0xFF2C2C2C);
             if (near) {

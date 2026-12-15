@@ -28,7 +28,7 @@ final class Catalog {
     }
 
     static final int SH_CLASSIC = 0, SH_HATCH = 1, SH_SEDAN = 2, SH_PICKUP = 3, SH_SUV = 4,
-            SH_BUGGY = 5, SH_MUSCLE = 6, SH_WEDGE = 7, SH_TRUCK = 8, SH_HALFTRACK = 9, SH_HOVER = 10, SH_JET = 11;
+            SH_BUGGY = 5, SH_MUSCLE = 6, SH_WEDGE = 7, SH_TRUCK = 8, SH_HALFTRACK = 9, SH_HOVER = 10, SH_JET = 11, SH_TRACTOR = 12;
     static final int FX_BULLBAR = 1, FX_RACK = 2, FX_PLATES = 4, FX_LIFT = 8, FX_SPARE = 16, FX_LIGHTBAR = 32,
             FX_SPOILER = 64, FX_STRIPES = 128, FX_SNORKEL = 256, FX_TOOLBOX = 512, FX_SIREN = 1024, FX_BIGTIRE = 2048;
 
@@ -55,7 +55,7 @@ final class Catalog {
         new Chassis("Black Baron", "Sedã Blindado", 175, 1900, 38, 2.0f, 0.20f, 3, 25000, 2, 0xFF37474F, false, Catalog.SH_SEDAN, FX_PLATES | FX_BULLBAR),
         // ---- SUVs (18-20)
         new Chassis("Jet F-14", "Caça sem asas", 140, 1650, 64, 1.15f, 0.20f, 2, 9000, 1, 0xFF8FA3B5, false, Catalog.SH_JET, 0),
-        new Chassis("Rhino", "SUV Blindado", 190, 2200, 37, 1.9f, 0.40f, 3, 24000, 2, 0xFF5D4037, false, Catalog.SH_SUV, FX_PLATES | FX_BULLBAR | FX_RACK),
+        new Chassis("Highway King", "Cavalo mecânico 6x4", 240, 3300, 38, 1.35f, 0.50f, 3, 24000, 2, 0xFFB71C1C, false, Catalog.SH_TRACTOR, FX_BULLBAR),
         new Chassis("Sahara Hunter", "SUV Off-road", 165, 1800, 40, 2.3f, 0.55f, 3, 28500, 4, 0xFFFFA726, false, Catalog.SH_SUV, FX_LIFT | FX_BIGTIRE | FX_RACK | FX_SPARE | FX_SNORKEL | FX_LIGHTBAR),
         // ---- Picapes (21-23)
         new Chassis("Rustbucket", "Picape", 130, 1500, 38, 2.2f, 0.35f, 1, 4000, 0, 0xFFA1887F, false, Catalog.SH_PICKUP, FX_TOOLBOX),

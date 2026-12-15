@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v68
+- Novo veículo no lugar do Rhino: **Highway King**, cavalo mecânico 6x4 de capô longo e cabine alta com dormitório: duas rodas na frente e truque traseiro com 4 rodas duplas (2 eixos × 2 lados, rodado duplo), quinta roda, tanques e escapamentos cromados, grade e para-choque. Muito forte (vida 240, massa 3300) e pouco ágil (giro 1,35).
+
 ### v67
 - Rampas: só são colocadas onde a rampa começa logo depois do fim de uma curva e a reta seguinte tem pelo menos 90 m (em geral 100 m ou mais) a partir do início da rampa; nunca mais imediatamente antes de uma curva. Em pistas sem reta longa livre o salto é omitido (69 de 81 saltos mantidos nas 6 pistas × 9 corridas; New Mojave corrida 1 passou de 3 para 1 salto).
 
