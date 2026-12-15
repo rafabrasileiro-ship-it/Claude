@@ -462,8 +462,39 @@ final class CarArt {
     }
 
     // ---------------------------------------------------------------- cabine
+    /** Capota do caça: bolha longa e arredondada (gota), toda opaca e pintada em ordem de x, sem partes vazadas em nenhum ângulo. */
+    private void jetCanopy() {
+        final int N = 12;
+        float xa = -0.02f * L, xb = 0.335f * L, zt = base + hb, wmax = bw * 0.52f, hmax = 0.74f * hb + 0.2f;
+        float[] hh = new float[N + 1];
+        for (int i = 0; i <= N; i++) {
+            float t = i / (float) N;
+            double u = Math.pow(t, 0.72);                            // cume deslocado para frente, cauda longa e afilada atrás
+            hh[i] = hmax * (float) Math.pow(Math.sin(Math.PI * u), 0.75);
+        }
+        for (int k = 0; k < N; k++) {
+            int i = frontNear ? k : N - 1 - k;
+            float x0 = xa + (xb - xa) * i / N, x1 = xa + (xb - xa) * (i + 1) / N;
+            float hB = Math.max(0.02f, hh[i]), hF = Math.max(0.02f, hh[i + 1]);
+            float tm = (i + 0.5f) / N;
+            float wid = Math.max(0.16f, wmax * (float) Math.pow(Math.sin(Math.PI * Math.pow(tm, 0.72)), 0.55));
+            float lum = 0.95f + 0.2f * (float) Math.sin(Math.PI * tm);
+            int sideC = 0xFF22405C, topC = Renderer.shade(0xFF5B94C4, lum);
+            if (i == 0) topC = Renderer.shade(0xFF7FB2DC, 0.95f);   // para-brisa
+            prism(zt, (x0 + x1) / 2f, 0, x1 - x0, wid, hF, hB, sideC, topC, 1f);
+            float zA = zt + hB + 0.012f, zB = zt + hF + 0.012f;
+            quad(0x40FFFFFF, x0, -wid * 0.36f, zA, x1, -wid * 0.36f, zB, x1, -wid * 0.16f, zB, x0, -wid * 0.16f, zA);   // reflexo
+            if (i % 4 == 2) strip(x0, x1, 0, 0.03f, zA, zB, 0xFF1B2733);                       // arcos de moldura
+        }
+        // moldura escura e arco da base da capota
+        strip(xa + 0.1f, xb - 0.1f, 0, 0.035f, zt + hh[N / 3] + 0.02f, zt + hh[N / 3] + 0.02f, 0xFF1B2733);
+        float oy = ns * (wmax / 2f * 0.3f);
+        vquad(xa + 0.4f, xb - 0.5f, ns * (wmax * 0.5f), zt, zt + 0.06f, 0xFF1B2733);
+    }
+
     private void cabin() {
         if (sp.open) { cockpit(); return; }
+        if (sp.jet) { jetCanopy(); return; }
         float[][] gh = sp.gh; int n = gh.length - 1;
         float gwid = W * sp.gw;
         int pillar = Renderer.shade(body, 0.72f), roofCol = Renderer.shade(body, 1.05f);
@@ -820,8 +851,11 @@ final class CarArt {
     }
 
     /** Truque traseiro: arco laranja sobre o terço superior da banda de rodagem dos dois eixos, rodado duplo e abas de lama. */
+    /** Meia-largura do chassi traseiro: os pneus duplos ficam colados nele e o pneu externo alinha com o dianteiro. */
+    private float rIn() { return bw / 2f - sp.wheelW * 0.8f - 0.06f; }
+
     private void trRear(float side, boolean near) {
-        float ww = sp.wheelW * 0.8f, R = sp.wheelR * 0.5f, mz = base - sp.ride + sp.wheelR / 2f, inner = bw / 2f;
+        float ww = sp.wheelW * 0.8f, R = sp.wheelR * 0.5f, mz = base - sp.ride + sp.wheelR / 2f, inner = rIn();
         float x2 = sp.axles[0] * L, x1 = sp.axles[1] * L;                        // eixo traseiro e eixo da frente do truque
         float y0 = side * inner, y1 = side * (inner + 2f * ww + 0.06f);          // faixa coberta: os dois pneus
         float yA = Math.min(y0, y1) - 0.02f, yB = Math.max(y0, y1) + 0.02f;
@@ -841,7 +875,7 @@ final class CarArt {
     }
 
     private void trFlap(float side, float fxp) {
-        float ww = sp.wheelW * 0.8f, wid = 2f * ww + 0.06f - 0.12f, oy = side * (bw / 2f + (2f * ww + 0.06f) / 2f);
+        float ww = sp.wheelW * 0.8f, wid = 2f * ww + 0.06f - 0.12f, oy = side * (rIn() + (2f * ww + 0.06f) / 2f);
         box(base - 0.85f, fxp, oy, 0.06f, wid, 0.72f, TR_RUBBER);
         if (!frontNear) fquad(fxp - 0.032f, oy - wid / 2f + 0.08f, oy + wid / 2f - 0.08f, base - 0.77f, base - 0.64f, 0xFFB71C1C);
     }
@@ -919,10 +953,10 @@ final class CarArt {
     /** Chassi baixo atrás da cabine. */
     private void trDeck() {
         float xa = -0.5f * L, xb = sp.gh[0][0] * L;
-        prism(base, (xa + xb) / 2f, 0, xb - xa, bw, TR_DECK, TR_DECK, TR_FRAME, TR_FRAME_TOP, 1f);
+        prism(base, (xa + xb) / 2f, 0, xb - xa, 2f * rIn(), TR_DECK, TR_DECK, TR_FRAME, TR_FRAME_TOP, 1f);
         float zt = base + TR_DECK + 0.008f;
-        for (int sd = -1; sd <= 1; sd += 2) strip(xa + 0.08f, xb - 0.04f, sd * 0.62f, 0.035f, zt, zt, 0xFF4E5860);   // longarinas
-        float oy = ns * (bw / 2f + 0.004f);
+        for (int sd = -1; sd <= 1; sd += 2) strip(xa + 0.08f, xb - 0.04f, sd * 0.3f, 0.035f, zt, zt, 0xFF4E5860);   // longarinas
+        float oy = ns * (rIn() + 0.004f);
         for (int k = 0; k < 4; k++) { float px = xa + 0.45f + k * 0.62f; vquad(px - 0.09f, px + 0.09f, oy, base + 0.15f, base + 0.27f, 0xFFFF8F00); }   // refletores
         vquad(xa, xb, oy, base + TR_DECK - 0.05f, base + TR_DECK, 0xFF4E5860);
     }
@@ -930,19 +964,19 @@ final class CarArt {
     /** Quinta roda sobre o chassi, centrada acima do truque. */
     private void trFifthWheel() {
         float fx0 = -2.3f, z0 = base + TR_DECK;
-        box(z0, fx0, 0, 1.5f, 1.25f, 0.1f, 0xFF455A64);
-        box(z0 + 0.1f, fx0, 0, 1.3f, 1.1f, 0.07f, TR_STEEL);
+        box(z0, fx0, 0, 1.5f, 0.92f, 0.1f, 0xFF455A64);
+        box(z0 + 0.1f, fx0, 0, 1.3f, 0.8f, 0.07f, TR_STEEL);
         float zt = z0 + 0.178f;
         strip(fx0 - 0.65f, fx0 + 0.05f, 0, 0.11f, zt, zt, 0xFF1B1F23);                           // fenda em V para o pino-rei
-        strip(fx0 - 0.5f, fx0 - 0.46f, 0, 0.5f, zt, zt, 0xFF5C6B74);
-        box(z0 + 0.1f, fx0 + 0.82f, 0, 0.14f, 1.0f, 0.1f, 0xFF455A64);                           // calço dianteiro
+        strip(fx0 - 0.5f, fx0 - 0.46f, 0, 0.38f, zt, zt, 0xFF5C6B74);
+        box(z0 + 0.1f, fx0 + 0.82f, 0, 0.14f, 0.8f, 0.1f, 0xFF455A64);                           // calço dianteiro
     }
 
     /** Escapamentos verticais cromados atrás da cabine (do lado distante para o próximo). */
     private void trStacks() {
         float xa = sp.gh[0][0] * L, sx = xa - 0.2f, z0 = base + TR_DECK, roofZ = base + hb + sp.gh[0][1];
         for (float sd : sides2) {
-            float y = sd * 0.93f;
+            float y = sd * 0.36f;
             tube(2, sx, y, z0, 0.62f, 0.19f, 0xFFB0BEC5, 0xFF607D8B);                            // silencioso
             tube(2, sx, y, z0 + 0.62f, roofZ + 0.38f - z0 - 0.62f, 0.095f, TR_CHROME, 0xFF607D8B);   // tubo
             for (int k = 0; k < 3; k++) { float z = z0 + 0.95f + k * 0.62f; box(z, sx, y, 0.22f, 0.22f, 0.06f, 0xFF37474F); box(z, (sx + xa) / 2f, y, xa - sx, 0.1f, 0.05f, 0xFF455A64); }   // abraçadeiras e suportes
@@ -1046,11 +1080,11 @@ final class CarArt {
     private void trTail(boolean visible) {
         float tail = -0.5f * L;
         if (visible) {
-            box(base - 0.1f, tail - 0.04f, 0, 0.14f, bw * 0.96f, 0.3f, 0xFF212121);              // travessa traseira
-            for (int sd = -1; sd <= 1; sd += 2) { glow(base + 0.1f, tail - 0.005f, sd * 0.9f, 0.08f, 0.3f, 0.22f, 0xFFE53935, 1.25f);   // lanternas
-                fhalo(tail - 0.05f, sd * 0.9f, base + 0.21f, 0.34f, 0.3f, 0x26FF1744);
-                fquad(tail - 0.06f, sd * 0.9f - 0.12f, sd * 0.9f + 0.12f, base + 0.28f, base + 0.3f, 0x88FFCDD2); }
-            box(base + 0.2f, tail - 0.1f, 0, 0.1f, bw * 0.9f, 0.04f, 0xFF455A64);                 // friso cromado traseiro
+            box(base - 0.1f, tail - 0.04f, 0, 0.14f, 2f * rIn() * 0.96f, 0.3f, 0xFF212121);              // travessa traseira
+            for (int sd = -1; sd <= 1; sd += 2) { glow(base + 0.1f, tail - 0.005f, sd * 0.3f, 0.08f, 0.26f, 0.22f, 0xFFE53935, 1.25f);   // lanternas
+                fhalo(tail - 0.05f, sd * 0.3f, base + 0.21f, 0.3f, 0.3f, 0x26FF1744);
+                fquad(tail - 0.06f, sd * 0.3f - 0.1f, sd * 0.3f + 0.1f, base + 0.28f, base + 0.3f, 0x88FFCDD2); }
+            box(base + 0.2f, tail - 0.1f, 0, 0.1f, 2f * rIn() * 0.9f, 0.04f, 0xFF455A64);                 // friso cromado traseiro
             fquad(tail - 0.115f, -0.25f, 0.25f, base - 0.04f, base + 0.1f, 0xFFECEFF1);          // placa
         }
         rearWeapon(tail);
