@@ -56,7 +56,7 @@ final class CarArt {
             case Catalog.SH_HALFTRACK: set(sp, 5.4f, 2.45f, 0.85f, 0.18f, 0.55f, GH_HTRACK); sp.armored = true; sp.tracks = true; sp.trackA = -0.47f; sp.trackB = 0.04f;
                                     sp.axles = new float[]{0.33f}; sp.wheelR = 1.0f; sp.wheelW = 0.6f; sp.ride = 0.5f; break;
             case Catalog.SH_HOVER:  set(sp, 4.6f, 2.30f, 0.50f, -0.02f, 0.45f, GH_WEDGE); sp.gw = 0.55f; sp.hover = true; sp.axles = new float[0]; sp.ride = 0.75f; break;
-            case Catalog.SH_TRACTOR: set(sp, 7.4f, 2.5f, 0.95f, 0.30f, 1.05f, GH_TRACTOR); sp.tractor = true; sp.axles = new float[]{-0.46f, -0.28f, 0.335f}; sp.wheelR = 0.92f; sp.wheelW = 0.6f; sp.ride = 0.7f; sp.gunLow = true; break;
+            case Catalog.SH_TRACTOR: set(sp, 7.4f, 2.5f, 0.95f, 0.30f, 1.05f, GH_TRACTOR); sp.tractor = true; sp.axles = new float[]{-0.46f, -0.28f, 0.335f}; sp.wheelR = 1.15f; sp.wheelW = 0.7f; sp.ride = 0.85f; sp.gunLow = true; break;
             case Catalog.SH_JET:    set(sp, 7.6f, 2.5f, 0.78f, 0.31f, 0.55f, GH_JET); sp.jet = true; sp.axles = new float[]{-0.30f, 0.36f}; sp.wheelR = 0.5f; sp.wheelW = 0.34f; sp.ride = 1.15f; sp.bwF = 0.86f; break;
             default:                set(sp, 4.4f, 2.20f, 0.70f, 0.15f, 0.85f, GH_SEDAN); break;
         }
@@ -631,7 +631,7 @@ final class CarArt {
             box(base - 0.12f, tx, yy, 1.3f, 0.42f, 0.42f, 0xFFCFD8DC);                       // tanque cromado
             box(base - 0.05f, tx + 0.35f, yy, 0.1f, 0.44f, 0.44f, 0xFF616161);               // cintas
             box(base - 0.05f, tx - 0.35f, yy, 0.1f, 0.44f, 0.44f, 0xFF616161);
-            box(base + hb * 0.4f, -0.365f * L, sd * (bw / 2f - 0.2f), 2.0f, 0.5f, 0.34f, 0xFF161616);    // para-lamas do truque
+            box(base + hb * 0.62f, -0.365f * L, sd * (bw / 2f - 0.2f), 2.2f, 0.62f, 0.34f, 0xFF161616);    // para-lamas do truque
             box(base + hb * 0.5f, -0.155f * L - 0.35f, sd * (bw / 2f - 0.14f), 0.22f, 0.22f, roof - base - hb * 0.5f + 0.35f, body);   // escapamento vertical atrás da cabine
             box(roof + 0.3f, -0.155f * L - 0.35f, sd * (bw / 2f - 0.14f), 0.3f, 0.3f, 0.07f, 0xFFCFD8DC);
             box(base + hb * 0.15f, 0.12f * L, sd * (bw / 2f + 0.02f), 0.8f, 0.45f, 0.3f, 0xFF424242);    // degrau

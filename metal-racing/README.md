@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v71
+- Jacaré com pneus e rodas maiores (raio 0,92 -> 1,15) e para-lamas traseiros reposicionados.
+
 ### v70
 - Jacaré refeito a partir das fotos de referência: caminhão de capô (cabine recuada), laranja, duas grades verticais creme, faróis redondos nos para-lamas, para-choque cromado largo, escapamentos verticais atrás da cabine, tanques cromados e para-lamas pretos no truque traseiro.
 
