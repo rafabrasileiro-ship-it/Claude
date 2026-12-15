@@ -630,7 +630,21 @@ final class Track {
                 return;
             }
         }
-        // sem trecho seguro nesta pista: o salto é omitido (melhor sem rampa do que uma aterrissagem em curva)
+        // sem trecho ideal: mantém o salto no melhor lugar possível (a maior reta depois do vão, preferindo curva antes da rampa)
+        int bestS = -1, bestScore = -1;
+        for (int t = 0; t < 2500; t++) {
+            int s = 25 + r.nextInt(n - 50);
+            if (!free(s, ramp + gap + 4, 3)) continue;
+            int run = 0; while (run < 40 && Math.abs(curv[(s + ramp + gap + run) % n]) <= 0.0076f) run++;
+            int pre = 0; while (pre < 12 && Math.abs(curv[(s - 1 - pre + n * 2) % n]) <= 0.004f) pre++;   // reta logo antes da rampa (menos é melhor)
+            int score = run * 4 + (12 - pre);
+            if (score > bestScore) { bestScore = score; bestS = s; }
+        }
+        if (bestS < 0) { bestS = pickStart(r, ramp + gap, 0.0055f, 3f); if (bestS < 0) return; }
+        int s = bestS, run = 0; while (run < 40 && Math.abs(curv[(s + ramp + gap + run) % n]) <= 0.0076f) run++;
+        for (int k = 0; k < ramp; k++) { zone[(s + k) % n] = RAMP; rampZ[(s + k) % n] = RAMP_H * (k + 1) / ramp; }
+        for (int k = 0; k < gap; k++) zone[(s + ramp + k) % n] = GAP;
+        for (int k = ramp + gap; k < ramp + gap + Math.max(0, run - 2); k++) landing[(s + k) % n] = true;
     }
 
     private void putOpen(float meters, Random r) {

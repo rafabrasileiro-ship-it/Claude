@@ -88,6 +88,10 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v66
+- Todos os saltos voltam (81 de 81 nas 6 pistas × 9 corridas): quando não há o trecho ideal, o salto fica no melhor lugar possível (maior reta depois do vão, preferindo curva antes da rampa). Mesmo assim todos os saltos medidos têm 36 m ou mais de reta de aterrissagem.
+- Óleo, minas e napalm lançados pelos jogadores continuam funcionando em qualquer ponto da pista, inclusive na rampa e na aterrissagem (nunca foram bloqueados).
+
 ### v65
 - Rampas reposicionadas: cada rampa agora vem logo depois de uma curva (o carro sai dela já em linha reta) e depois do vão há uma reta de aterrissagem de pelo menos 36 m (em geral 54 m ou mais), sem óleo, ácido etc. nesse trecho. Se uma pista não tem trecho seguro, o salto é omitido em vez de aterrissar em curva.
 
