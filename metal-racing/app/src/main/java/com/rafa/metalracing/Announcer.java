@@ -50,6 +50,13 @@ final class Announcer {
         if (t.equals("Power's up!")) return "pickup_power_up";
         if (t.startsWith("Spin out")) return "acidente_spin_out";
         if (t.startsWith("Ouch")) return "acidente_ouch";
+        if (t.contains("should avoid mines")) return "arma_avoid_mines";
+        if (t.startsWith("Light them up")) return "arma_light_them_up";
+        if (t.startsWith("Jams into burst")) return "arma_jams_into_burst";
+        if (t.contains("hot fury")) return "arma_unleash_hot_fury";
+        if (t.contains("finishes second")) return "pos_finishes_second";
+        if (t.contains("takes third")) return "pos_takes_third";
+        if (t.contains("about to blow")) return "pre_about_to_blow";
         if (t.contains("dominating")) return "lider_dominating";
         if (t.contains("wrong way")) return "errado_wrong_way";
         return null;

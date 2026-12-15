@@ -46,6 +46,7 @@ final class Race {
     Listener ui;
     NetListener net;
     float countdown = 3.6f, time;
+    boolean aboutSaid;
     int phase; // 0 contagem, 1 corrida, 2 encerrando, 3 fim
     float endT;
     final List<Car> finishOrder = new ArrayList<>();
@@ -140,6 +141,7 @@ final class Race {
                 projs.add(p);
             }
             sfx(SFX_SHOT);
+            if (c.local && heavy) say(2, "Jams into burst!");
         } else if (slot == Catalog.ORDNANCE) {
             if (w == Catalog.W_MISSILE) {
                 Proj p = new Proj(); p.type = P_MISSILE; p.owner = c.id; p.x = x + fx * 2.4f; p.y = y + fy * 2.4f; p.z = c.z + 0.8f;
@@ -162,6 +164,7 @@ final class Race {
                     projs.add(p);
                 }
                 sfx(SFX_MISSILE);
+                if (c.local) say(3, "Unleash this hot fury!");
             } else {
                 for (int i_o = 0; i_o < cars.size(); i_o++) { Car o = cars.get(i_o);
                     if (o == c || !o.alive) continue;
@@ -188,6 +191,7 @@ final class Race {
                 else if (w == Catalog.W_OIL) { h.type = H_OIL; h.r = 2.75f; h.ttl = 4f; h.x = x - fx * 8f; h.y = y - fy * 8f; }
                 else { h.type = H_NAPALM; h.r = 5.0f; h.ttl = 4f; }
                 hazards.add(h);
+                if (c.local) say(3, w == Catalog.W_MINE ? c.name + " should avoid mines!" : w == Catalog.W_NAPALM ? "Light them up!" : "Oil slick!");
             }
         }
         final float base = slot == Catalog.PRIMARY ? Catalog.WEAPONS[0][w].dmg / 3.5f : 1f;   // o dano-base do projétil é 3,5; escala pela arma
@@ -273,6 +277,7 @@ final class Race {
         if (phase == 0) {
             float prev = countdown;
             countdown -= dt;
+            if (!aboutSaid && countdown < 1.0f && countdown > 0f) { aboutSaid = true; say(5, "It's about to blow!"); }
             if ((int) Math.ceil(prev) != (int) Math.ceil(countdown) && countdown > 0) sfx(SFX_BEEP);
             if (countdown <= 0) { phase = 1; sfx(SFX_GO); say(9, "Let the carnage begin!"); }
         } else time += dt;
@@ -296,6 +301,10 @@ final class Race {
             boolean onOil = c.surface == Track.OIL && c.grounded;   // rodou no óleo da pista (entrando rápido)
             if (onOil && !c.wasOil && c.speed() > 12f && !c.ch.hover) say(4, "Spin out!");
             c.wasOil = onOil;
+            if (!track.globe && c.alive && c.grounded && phase == 1 && c.speed() > 8f && Math.cos(Car.wrapAngle(c.yaw - track.headingAt(c.idx))) < -0.5f) {   // contramão
+                c.wrongT += dt;
+                if (c.wrongT > 1.5f && !c.wrongSaid) { c.wrongSaid = true; say(3, c.name + " is headed the wrong way!"); }
+            } else { c.wrongT = 0f; c.wrongSaid = false; }
             if (c.globeCrash) { c.globeCrash = false; c.hp = 0; c.loopCrash = true; say(5, c.name + " hits the cage!"); }
             if (c.loopDone) { c.loopDone = false; say(3, c.name + (track.screwIdx >= 0 && Math.abs(c.x - track.px[track.screwExit]) + Math.abs(c.y - track.py[track.screwExit]) < 12f ? " nails the corkscrew!" : " nails the loop!")); popup(c.x, c.y, track.screwIdx >= 0 && Math.abs(c.x - track.px[track.screwExit]) + Math.abs(c.y - track.py[track.screwExit]) < 12f ? "PARAFUSO!" : "LOOPING!", 0xFF80DEEA); }
             if (c.loopFail && c.grounded && !c.inLoop) {   // caiu do looping: explode ao tocar o chão e reaparece depois dele
@@ -505,7 +514,7 @@ final class Race {
             }
             if (!c.finished && c.progress >= laps * n) {
                 c.finished = true; c.finishTime = time; finishOrder.add(c);
-                say(7, c.name + " takes the checkered flag!");
+                say(7, finishOrder.size() == 2 ? c.name + " finishes second!" : finishOrder.size() == 3 ? c.name + " takes third!" : c.name + " takes the checkered flag!");
             }
         }
         // ranking

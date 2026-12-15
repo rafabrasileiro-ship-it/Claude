@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v46
+- Mais gatilhos de voz do Larry: **"It's about to blow!"** no último segundo da contagem; **"…finishes second!"** / **"…takes third!"** na chegada em 2º e 3º; **"…should avoid mines!"** ao soltar uma mina; **"Light them up!"** ao soltar napalm; **"Jams into burst!"** ao disparar a Vulcan; **"Unleash this hot fury!"** ao lançar os morteiros; **"…is headed the wrong way!"** quando um carro anda por 1,5 s na contramão. Armas só narram os disparos do jogador local. Os clipes com nomes de pilotos continuam guardados em `vozes/`, sem uso.
+
 ### v45
 - **Pista DRIFT** (botão ao lado do Globo da Morte): circuito de 2,8 km só de curvas de 90° e retornos de 180°. A **física de derrapagem vale só nela** (o resto do jogo não muda) e só para o jogador: freio + esterço (freio de mão) ou potência numa curva rápida soltam a traseira; o carro mantém a inércia (deriva), contra-esterçar recupera; derrapar custa velocidade e, depois de uma deriva longa, dá um impulso na saída. Mostra "DRIFT! x s".
 - Narração: **"Spin out!"** quando alguém roda no óleo (poça da pista ou óleo solto), **"Ouch!"** quando alguém passa por cima de uma mina e **"…is dominating the race!"** quando um piloto completa 2 voltas seguidas em 1º.

@@ -19,6 +19,7 @@ final class Car {
     float aiSpeedScale = 1f;
     boolean spiralFail;
     /** Derrapagem (só na pista DRIFT): em deriva, tempo acumulado de deriva e contagem de voltas seguidas em 1º / entrada no óleo (narração). */
+    float wrongT; boolean wrongSaid;
     boolean drifting; float driftT, driftShow; int firstLaps; boolean wasOil;   // caiu da fita de ponta-cabeça por falta de velocidade
 
     // estado
