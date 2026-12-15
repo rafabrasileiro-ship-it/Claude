@@ -475,6 +475,7 @@ final class Race {
                     for (int s = 0; s <= 2; s++) if (c.lo.weapon[s] >= 0) c.ammo[s] += Math.max(1, c.lapAmmo(s) / 2);
                     c.util = Math.min(c.utilMax, c.util + 1f); c.heat = 0; c.overheated = false;
                     popup(c.x, c.y, "AMMO!", 0xFF40C4FF);
+                    if (c.local) say(2, "Power's up!");
                 }
                 if (c.remote && net != null) net.pickup(c, t);
                 break;

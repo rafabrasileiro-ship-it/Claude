@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v44
+- **Vozes do Larry Huffman**: a narração gravada foi separada em 31 frases (`vozes/`, com `INDICE.md`) e aplicada no jogo (`res/raw/larry_*.ogg`): largada ("Let the carnage begin!"), apresentação da pista ("The stage is set…"), troca de liderança, "is in another time zone!" (carro destruído), "Road kill!", "scores a first-place knockout!", "Get hammered!", última volta, acidentes, looping/parafuso ("Whoa!"), pickup ("Power's up!"). Clipes sem uso automático ainda (2º/3º lugar, nomes de pilotos, minas, rajadas, "Spin out!", "Ouch!", contramão) ficam prontos para uso. O texto continua na legenda; falas sem clipe seguem no TTS.
+
 ### v43
 - **Física da espiral** (pista DOIS NÍVEIS): de ponta-cabeça só a velocidade segura o carro na fita. Abaixo de cerca de 97 km/h (v² ≥ 0,64·g·R, limitado a 80% da velocidade máxima do carro) o carro se solta, explode ("SEM VELOCIDADE NA ESPIRAL!") e renasce antes da espiral. A exigência cresce com o giro da fita (zero com as rodas para baixo). Os bots aceleram antes de entrar na espiral.
 

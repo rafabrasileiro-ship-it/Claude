@@ -1,6 +1,8 @@
 package com.rafa.metalracing;
 
 import android.content.Context;
+import android.media.AudioAttributes;
+import android.media.SoundPool;
 import android.speech.tts.TextToSpeech;
 
 import java.util.Locale;
@@ -14,7 +16,46 @@ final class Announcer {
     private int curPrio = -1; private long lastEnd;
     private long lastSpoken;
 
+    // vozes gravadas do Larry Huffman (res/raw/larry_*.ogg): cada fala do jogo, por contexto, usa o clipe correspondente em vez do TTS
+    private SoundPool pool;
+    private final java.util.HashMap<String, Integer> clips = new java.util.HashMap<>();
+    private final java.util.HashMap<String, Long> clipAt = new java.util.HashMap<>();
+
+    private void loadClips(Context ctx) {
+        try {
+            pool = new SoundPool.Builder().setMaxStreams(2).setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()).build();
+            for (String k : KEYS) {
+                int id = ctx.getResources().getIdentifier("larry_" + k, "raw", ctx.getPackageName());
+                if (id != 0) clips.put(k, pool.load(ctx, id, 1));
+            }
+        } catch (Exception ignored) { pool = null; }
+    }
+
+    static final String[] KEYS = {"largada_carnage", "largada_carnage_alt", "pre_stage_set", "pre_about_to_blow", "lider_is_in_the_lead", "pos_finishes_second", "pos_takes_third",
+        "morte_another_time_zone", "morte_road_kill", "kill_first_place_knockout", "arma_get_hammered", "arma_avoid_mines", "arma_light_them_up", "arma_jams_into_burst",
+        "acidente_spin_out", "volta_last_lap", "acidente_wipe_out", "acidente_ouch", "arma_unleash_hot_fury", "lider_dominating", "errado_wrong_way", "reacao_whoa", "pickup_power_up"};
+
+    /** Escolhe o clipe do Larry para a fala do jogo (null = sem clipe, usa o TTS). */
+    static String clipFor(String t) {
+        if (t.startsWith("Let the carnage")) return "largada_carnage";
+        if (t.startsWith("Welcome to")) return "pre_stage_set";
+        if (t.contains("another time zone")) return "morte_another_time_zone";
+        if (t.contains("first-place knockout")) return "kill_first_place_knockout";
+        if (t.contains("blows ")) return "arma_get_hammered";
+        if (t.contains("gets blown away")) return "morte_road_kill";
+        if (t.equals("Final lap!")) return "volta_last_lap";
+        if (t.contains("surges into the lead")) return "lider_is_in_the_lead";
+        if (t.contains("hits the cage") || t.contains("can't make the loop")) return "acidente_wipe_out";
+        if (t.contains("nails the")) return "reacao_whoa";
+        if (t.equals("Power's up!")) return "pickup_power_up";
+        if (t.startsWith("Spin out")) return "acidente_spin_out";
+        if (t.startsWith("Ouch")) return "acidente_ouch";
+        if (t.contains("wrong way")) return "errado_wrong_way";
+        return null;
+    }
+
     Announcer(Context ctx) {
+        loadClips(ctx);
         try {
             tts = new TextToSpeech(ctx.getApplicationContext(), st -> {
                 if (st == TextToSpeech.SUCCESS) {
@@ -32,10 +73,18 @@ final class Announcer {
         if (now < lastEnd && prio <= curPrio) return;    // prioridade
         line = text; lineT = 3.2f;
         lastSpoken = now; curPrio = prio; lastEnd = now + 1800 + text.length() * 45L;
+        String ck = clipFor(text);
+        Integer cid = ck != null ? clips.get(ck) : null;
+        if (voiceOn && cid != null && pool != null) {
+            long last = clipAt.containsKey(ck) ? clipAt.get(ck) : 0L;
+            if (now - last > 4000 || prio >= 7) { clipAt.put(ck, now); try { pool.play(cid, 1f, 1f, 1, 0, 1f); } catch (Exception ignored) {} }
+            return;
+        }
         if (ready && voiceOn) { try { tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "ml" + now); } catch (Exception ignored) {} }
     }
 
     void update(float dt) { if (lineT > 0) lineT -= dt; }
 
-    void shutdown() { try { if (tts != null) { tts.stop(); tts.shutdown(); } } catch (Exception ignored) {} }
+    void shutdown() { try { if (pool != null) pool.release(); } catch (Exception ignored) {}
+        try { if (tts != null) { tts.stop(); tts.shutdown(); } } catch (Exception ignored) {} }
 }
