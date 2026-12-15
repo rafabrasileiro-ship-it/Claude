@@ -611,40 +611,32 @@ final class Track {
     private void putJump(float gapM, Random r) {
         int ramp = Math.round(18f / SPACING), gap = Math.round(gapM / SPACING);
         if (landing == null) landing = new boolean[n];
-        final int[] LAND = {36, 30, 24, 18, 14};
-        final float[] LIM = {0.0045f, 0.0055f, 0.0062f, 0.0070f, 0.0075f};
-        for (int tier = 0; tier < LAND.length; tier++) {
-            float lim = LIM[tier]; int land = LAND[tier];
-            boolean needCurve = tier < 3;
-            for (int t = 0; t < 1500; t++) {
-                int s = 25 + r.nextInt(n - 50);
-                boolean afterCurve = !needCurve;
-                for (int k = 3; k <= 16 && !afterCurve; k++) if (Math.abs(curv[(s - k + n * 2) % n]) > 0.008f) afterCurve = true;   // curva logo antes da rampa
+        final float STRAIGHT = 0.006f;
+        // candidatos: a rampa começa logo depois do fim de uma curva e a reta seguinte é longa (rampa + vão + voo + aterrissagem)
+        final int[] MIN_RUN = {44, 38, 34, 30};   // 132 / 114 / 102 / 90 m de reta a partir do início da rampa
+        for (int tier = 0; tier < MIN_RUN.length; tier++) {
+            int need = Math.max(MIN_RUN[tier], ramp + gap + 18);
+            int best = -1; float bestScore = -1;
+            for (int s = 20; s < n - 20; s++) {
+                boolean afterCurve = false;
+                for (int k = 1; k <= 12 && !afterCurve; k++) if (Math.abs(curv[(s - k + n * 2) % n]) > 0.008f) afterCurve = true;   // curva termina pouco antes da rampa
                 if (!afterCurve) continue;
-                float c = 0;
-                for (int k = -2; k < ramp + gap + land; k++) c = Math.max(c, Math.abs(curv[(s + k + n * 2) % n]));
-                if (c > lim || !free(s, ramp + gap + land, 3)) continue;
-                for (int k = 0; k < ramp; k++) { zone[(s + k) % n] = RAMP; rampZ[(s + k) % n] = RAMP_H * (k + 1) / ramp; }
-                for (int k = 0; k < gap; k++) zone[(s + ramp + k) % n] = GAP;
-                for (int k = ramp + gap; k < ramp + gap + land; k++) landing[(s + k) % n] = true;
-                return;
+                int run = 0; while (run < 70 && Math.abs(curv[(s + run) % n]) <= STRAIGHT) run++;
+                if (run < need) continue;
+                int land = Math.min(36, run - ramp - gap - 3);
+                if (!free(s, ramp + gap + land, 3)) continue;
+                float score = Math.min(run, 60) + r.nextFloat() * 14f;   // prefere retas longas, com sorteio para variar entre corridas
+                if (score > bestScore) { bestScore = score; best = s; }
             }
+            if (best < 0) continue;
+            int s = best, run = 0; while (run < 70 && Math.abs(curv[(s + run) % n]) <= STRAIGHT) run++;
+            int land = Math.min(36, run - ramp - gap - 3);
+            for (int k = 0; k < ramp; k++) { zone[(s + k) % n] = RAMP; rampZ[(s + k) % n] = RAMP_H * (k + 1) / ramp; }
+            for (int k = 0; k < gap; k++) zone[(s + ramp + k) % n] = GAP;
+            for (int k = ramp + gap; k < ramp + gap + land; k++) landing[(s + k) % n] = true;
+            return;
         }
-        // sem trecho ideal: mantém o salto no melhor lugar possível (a maior reta depois do vão, preferindo curva antes da rampa)
-        int bestS = -1, bestScore = -1;
-        for (int t = 0; t < 2500; t++) {
-            int s = 25 + r.nextInt(n - 50);
-            if (!free(s, ramp + gap + 4, 3)) continue;
-            int run = 0; while (run < 40 && Math.abs(curv[(s + ramp + gap + run) % n]) <= 0.0076f) run++;
-            int pre = 0; while (pre < 12 && Math.abs(curv[(s - 1 - pre + n * 2) % n]) <= 0.004f) pre++;   // reta logo antes da rampa (menos é melhor)
-            int score = run * 4 + (12 - pre);
-            if (score > bestScore) { bestScore = score; bestS = s; }
-        }
-        if (bestS < 0) { bestS = pickStart(r, ramp + gap, 0.0055f, 3f); if (bestS < 0) return; }
-        int s = bestS, run = 0; while (run < 40 && Math.abs(curv[(s + ramp + gap + run) % n]) <= 0.0076f) run++;
-        for (int k = 0; k < ramp; k++) { zone[(s + k) % n] = RAMP; rampZ[(s + k) % n] = RAMP_H * (k + 1) / ramp; }
-        for (int k = 0; k < gap; k++) zone[(s + ramp + k) % n] = GAP;
-        for (int k = ramp + gap; k < ramp + gap + Math.max(0, run - 2); k++) landing[(s + k) % n] = true;
+        // não há reta longa depois de uma curva livre nesta pista: o salto é omitido (nunca uma rampa logo antes de uma curva)
     }
 
     private void putOpen(float meters, Random r) {

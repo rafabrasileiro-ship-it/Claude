@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v67
+- Rampas: só são colocadas onde a rampa começa logo depois do fim de uma curva e a reta seguinte tem pelo menos 90 m (em geral 100 m ou mais) a partir do início da rampa; nunca mais imediatamente antes de uma curva. Em pistas sem reta longa livre o salto é omitido (69 de 81 saltos mantidos nas 6 pistas × 9 corridas; New Mojave corrida 1 passou de 3 para 1 salto).
+
 ### v66
 - Todos os saltos voltam (81 de 81 nas 6 pistas × 9 corridas): quando não há o trecho ideal, o salto fica no melhor lugar possível (maior reta depois do vão, preferindo curva antes da rampa). Mesmo assim todos os saltos medidos têm 36 m ou mais de reta de aterrissagem.
 - Óleo, minas e napalm lançados pelos jogadores continuam funcionando em qualquer ponto da pista, inclusive na rampa e na aterrissagem (nunca foram bloqueados).
