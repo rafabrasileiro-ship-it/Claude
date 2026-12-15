@@ -33,7 +33,7 @@ final class CarArt {
     private static final float[][] GH_MUSCLE = {{-0.42f, 0.08f}, {-0.20f, 0.50f}, {-0.04f, 0.50f}, {0.07f, 0f}};
     private static final float[][] GH_WEDGE = {{-0.34f, 0f}, {-0.20f, 0.42f}, {-0.04f, 0.42f}, {0.12f, 0f}};
     private static final float[][] GH_JET = {{0.02f, 0f}, {0.09f, 0.62f}, {0.19f, 0.62f}, {0.31f, 0f}};
-    private static final float[][] GH_TRACTOR = {{-0.20f, 1.45f}, {0.01f, 1.45f}, {0.10f, 0.95f}, {0.14f, 0f}};
+    private static final float[][] GH_TRACTOR = {{-0.12f, 1.65f}, {0.40f, 1.65f}, {0.47f, 1.0f}, {0.50f, 0f}};
     private static final float[][] GH_TRUCK = {{0.12f, 0.85f}, {0.36f, 0.85f}, {0.44f, 0.20f}};
     private static final float[][] GH_HTRACK = {{-0.14f, 0.55f}, {0.08f, 0.55f}, {0.18f, 0.28f}};
 
@@ -56,7 +56,7 @@ final class CarArt {
             case Catalog.SH_HALFTRACK: set(sp, 5.4f, 2.45f, 0.85f, 0.18f, 0.55f, GH_HTRACK); sp.armored = true; sp.tracks = true; sp.trackA = -0.47f; sp.trackB = 0.04f;
                                     sp.axles = new float[]{0.33f}; sp.wheelR = 1.0f; sp.wheelW = 0.6f; sp.ride = 0.5f; break;
             case Catalog.SH_HOVER:  set(sp, 4.6f, 2.30f, 0.50f, -0.02f, 0.45f, GH_WEDGE); sp.gw = 0.55f; sp.hover = true; sp.axles = new float[0]; sp.ride = 0.75f; break;
-            case Catalog.SH_TRACTOR: set(sp, 7.8f, 2.5f, 0.95f, 0.14f, 0.78f, GH_TRACTOR); sp.tractor = true; sp.axles = new float[]{-0.40f, -0.16f, 0.31f}; sp.wheelR = 0.85f; sp.wheelW = 0.55f; sp.ride = 0.60f; sp.gunLow = false; break;
+            case Catalog.SH_TRACTOR: set(sp, 7.4f, 2.5f, 0.95f, 0.49f, 0.9f, GH_TRACTOR); sp.tractor = true; sp.axles = new float[]{-0.42f, -0.22f, 0.34f}; sp.wheelR = 0.78f; sp.wheelW = 0.55f; sp.ride = 0.62f; sp.gunLow = true; break;
             case Catalog.SH_JET:    set(sp, 7.6f, 2.5f, 0.78f, 0.31f, 0.55f, GH_JET); sp.jet = true; sp.axles = new float[]{-0.30f, 0.36f}; sp.wheelR = 0.5f; sp.wheelW = 0.34f; sp.ride = 1.15f; sp.bwF = 0.86f; break;
             default:                set(sp, 4.4f, 2.20f, 0.70f, 0.15f, 0.85f, GH_SEDAN); break;
         }
@@ -620,31 +620,35 @@ final class CarArt {
 
     // ---------------------------------------------------------------- cavalo mecânico (caminhão-trator)
     private void tractorDetails() {
-        float tail = -0.5f * L, nose = 0.5f * L;
+        float tail = -0.5f * L, nose = 0.5f * L, roof = base + hb + 1.65f;
         // quinta roda (placa de engate) e chassi atrás da cabine
-        box(base + hb * 0.02f, -0.36f * L, 0, 1.5f, bw * 0.55f, hb * 0.28f, 0xFF212121);
-        box(base + hb * 0.3f, -0.36f * L, 0, 1.3f, bw * 0.5f, 0.12f, 0xFF455A64);
-        box(base + hb * 0.3f, -0.36f * L - 0.5f, 0, 0.18f, 0.4f, 0.1f, 0xFF90A4AE);       // pino de trava
+        box(base + hb * 0.02f, -0.31f * L, 0, 1.6f, bw * 0.55f, hb * 0.28f, 0xFF212121);
+        box(base + hb * 0.3f, -0.31f * L, 0, 1.4f, bw * 0.5f, 0.12f, 0xFF455A64);
+        box(base + hb * 0.3f, -0.31f * L - 0.55f, 0, 0.18f, 0.4f, 0.1f, 0xFF90A4AE);       // pino de trava
         for (int sd = -1; sd <= 1; sd += 2) {
-            box(base - 0.1f, -0.28f * L, sd * (bw / 2f + 0.28f), 1.7f, 0.42f, 0.42f, 0xFFCFD8DC);         // tanque de combustível cromado
-            box(base - 0.03f, -0.28f * L, sd * (bw / 2f + 0.28f), 0.1f, 0.44f, 0.44f, 0xFF616161);          // cinta do tanque
-            box(base + hb * 0.5f, -0.23f * L, sd * (bw / 2f - 0.15f), 0.2f, 0.2f, 2.3f + hb * 0.6f, 0xFFCFD8DC);   // escapamento vertical cromado
-            box(base + hb * 0.5f + 2.3f + hb * 0.6f, -0.23f * L, sd * (bw / 2f - 0.15f), 0.3f, 0.3f, 0.12f, 0xFF424242);   // ponteira
-            box(base + hb * 0.12f, -0.48f * L, sd * (bw / 2f - 0.5f), 0.15f, 0.55f, 0.55f, 0xFF111111);     // para-lama traseiro
-            box(base + hb * 0.45f, 0.06f * L, sd * (bw / 2f + 0.06f), 0.5f, 0.1f, 0.2f, 0xFFCFD8DC);        // retrovisor/suporte
+            box(base - 0.1f, -0.06f * L - 0.9f, sd * (bw / 2f + 0.28f), 1.6f, 0.42f, 0.42f, 0xFFCFD8DC);   // tanque de combustível cromado atrás da cabine
+            box(base - 0.03f, -0.06f * L - 0.9f, sd * (bw / 2f + 0.28f), 0.1f, 0.44f, 0.44f, 0xFF616161);  // cinta do tanque
+            box(base + hb * 0.5f, -0.15f * L, sd * (bw / 2f - 0.12f), 0.2f, 0.2f, roof - base - hb * 0.5f - 0.1f, 0xFFCFD8DC);   // escapamento vertical junto à cabine
+            box(roof - 0.1f, -0.15f * L, sd * (bw / 2f - 0.12f), 0.3f, 0.3f, 0.12f, 0xFF424242);                // ponteira
+            box(base + hb * 0.12f, -0.49f * L, sd * (bw / 2f - 0.5f), 0.15f, 0.55f, 0.55f, 0xFF111111);       // para-lama traseiro
+            box(base + hb * 0.2f, 0.46f * L, sd * (bw / 2f - 0.05f), 0.8f, 0.5f, 0.35f, 0xFF212121);          // degrau de acesso à cabine
+            glow(base + hb * 0.55f, nose - 0.02f, sd * bw * 0.4f, 0.12f, 0.45f, 0.3f, 0xFFFFF59D, 1.4f);       // faróis quadrados nas pontas da grade
+            glow(roof - 0.08f, nose - 0.05f, sd * bw * 0.38f, 0.1f, 0.2f, 0.08f, 0xFFFFA000, 1.4f);            // luzes de posição no teto
         }
-        // grade cromada e para-choque
-        box(base + hb * 0.05f, nose + 0.12f, 0, 0.25f, bw * 0.95f, 0.22f, 0xFFCFD8DC);                       // para-choque
-        for (int v = -3; v <= 3; v++) fquad(nose + 0.01f, v * bw * 0.13f - 0.03f, v * bw * 0.13f + 0.03f, base + hb * 0.2f, base + hb * 0.74f, 0xFFECEFF1);   // barras da grade
-        // buzinas de ar e faixa do capô
-        box(base + hb + 1.4f, 0.03f * L, bw * 0.3f, 0.3f, 0.12f, 0.35f, 0xFFB0BEC5);
-        box(base + hb + 1.4f, 0.03f * L, -bw * 0.3f, 0.3f, 0.12f, 0.35f, 0xFFB0BEC5);
-        // faixa e portas da cabine
+        // cabine avançada: face reta com grade larga de aletas, para-choque, para-sol e defletor de ar
+        box(base + hb * 0.04f, nose + 0.14f, 0, 0.3f, bw * 1.0f, 0.25f, 0xFFCFD8DC);                          // para-choque cromado
+        fquad(nose + 0.015f, -bw * 0.34f, bw * 0.34f, base + hb * 0.28f, base + hb + 0.55f, 0xFF161616);        // grade (fundo)
+        for (int v = 0; v < 7; v++) { float zz = base + hb * 0.3f + v * 0.22f; fquad(nose + 0.02f, -bw * 0.33f, bw * 0.33f, zz, zz + 0.07f, 0xFFB0BEC5); }   // aletas horizontais
+        fquad(nose + 0.02f, -0.3f, 0.3f, base + hb + 0.6f, base + hb + 1.05f, 0xFFECEFF1);                   // placa/emblema genérico
+        box(roof - 0.05f, nose - 0.3f, 0, 0.7f, bw * 0.98f, 0.14f, Renderer.shade(body, 0.8f));              // para-sol
+        prism(roof, -0.02f * L, 0, 1.6f, bw * 0.9f, 0.55f, 0.9f, Renderer.shade(body, 0.95f), Renderer.shade(body, 1.1f), 1f);   // defletor de ar sobre a cabine
+        // faixa, portas e dormitório
         float yS = ns * (bw / 2f);
-        vquad(-0.20f * L, 0.14f * L, yS + ns * 0.012f, base + hb * 0.55f, base + hb * 0.62f, 0xFFECEFF1);
-        vquad(-0.19f * L, -0.18f * L + 0.04f, yS + ns * 0.012f, base + hb, base + hb + 1.3f, Renderer.shade(body, 0.55f));
-        vquad(-0.03f * L, -0.03f * L + 0.04f, yS + ns * 0.012f, base + hb, base + hb + 1.3f, Renderer.shade(body, 0.55f));
-        vquad(-0.23f * L, -0.21f * L, yS + ns * 0.012f, base + hb * 0.2f, base + hb * 0.9f, Renderer.shade(body, 0.7f));   // painel do dormitório
+        vquad(-0.12f * L, 0.5f * L, yS + ns * 0.012f, base + hb * 0.5f, base + hb * 0.57f, 0xFFECEFF1);
+        vquad(0.22f * L, 0.22f * L + 0.05f, yS + ns * 0.012f, base + hb, base + hb + 1.3f, Renderer.shade(body, 0.5f));
+        vquad(0.46f * L - 0.05f, 0.46f * L, yS + ns * 0.012f, base + hb, base + hb + 1.3f, Renderer.shade(body, 0.5f));
+        vquad(0.05f * L, 0.15f * L, yS + ns * 0.012f, base + hb + 0.1f, base + hb + 0.7f, 0xFF263238);        // janela do dormitório
+        vquad(-0.12f * L, 0.5f * L, yS + ns * 0.012f, base + hb * 0.06f, base + hb * 0.14f, Renderer.shade(body, 0.6f));   // saia lateral
     }
 
     // ---------------------------------------------------------------- pontas

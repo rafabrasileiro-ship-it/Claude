@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v69
+- Highway King redesenhado e renomeado **Jacaré**: cavalo de cabine avançada (cabine alta sobre o eixo dianteiro, face reta com grade larga de aletas, faróis quadrados, para-sol, defletor de ar, escapamentos junto à cabine, tanques, quinta roda), duas rodas na frente e truque traseiro de 4 rodas duplas. Cor azul. Mesmos atributos (forte e pouco ágil).
+
 ### v68
 - Novo veículo no lugar do Rhino: **Highway King**, cavalo mecânico 6x4 de capô longo e cabine alta com dormitório: duas rodas na frente e truque traseiro com 4 rodas duplas (2 eixos × 2 lados, rodado duplo), quinta roda, tanques e escapamentos cromados, grade e para-choque. Muito forte (vida 240, massa 3300) e pouco ágil (giro 1,35).
 
