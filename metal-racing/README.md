@@ -88,6 +88,11 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v61
+- Bandeira quadriculada menor (cerca de 60% do tamanho anterior) e sem o texto BANDEIRADA!.
+- Removidas as legendas de looping, parafuso (e o aviso de falta de velocidade na espiral); não há legenda de curva inclinada.
+- Seleção de piloto: os 8 pilotos aparecem juntos na mesma tela (toque na carta para escolher), com detalhes e botões embaixo.
+
 ### v60
 - Bandeira quadriculada tremulando no topo da tela quando o jogador cruza a linha de chegada (junto da mensagem BANDEIRADA!).
 

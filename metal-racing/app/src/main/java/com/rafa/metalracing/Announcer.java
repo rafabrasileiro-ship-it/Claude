@@ -85,7 +85,7 @@ final class Announcer {
         long now = System.currentTimeMillis();
         if (now - lastSpoken < 900 && prio < 6) return; // cooldown
         if (now < lastEnd && prio <= curPrio) return;    // prioridade
-        line = text; lineT = 3.2f;
+        if (!text.contains("nails the")) { line = text; lineT = 3.2f; }   // sem legenda para looping/parafuso
         lastSpoken = now; curPrio = prio; lastEnd = now + 1800 + text.length() * 45L;
         String ck = clipFor(text);
         Integer cid = ck != null ? clips.get(ck) : null;

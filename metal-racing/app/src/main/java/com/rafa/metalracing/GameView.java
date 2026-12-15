@@ -829,34 +829,41 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
 
     void drawPilot(Canvas c) {
         if (pilotView < 0) pilotView = save.pilot;
+        final int N = Pilots.ALL.length;
         Pilots.Pilot pi = Pilots.ALL[pilotView];
-        float ch = H - 16 * dp, cw = ch * 330f / 480f, cx0 = 8 * dp, cy0 = 8 * dp;
-        pilotR.set(cx0, cy0, cx0 + cw, cy0 + ch);
-        if (!pilotArt.draw(c, pilotView, pilotR)) { p.setStyle(Paint.Style.FILL); p.setColor(0xFF37474F); c.drawRoundRect(pilotR, 8 * dp, 8 * dp, p); text(c, pi.full, cx0 + cw / 2, cy0 + ch / 2, 18, 0xFFFFFFFF, Paint.Align.CENTER); }
-        // cobre as barras antigas da carta e desenha os atributos atuais
-        float bx = cx0 + cw * 0.05f, by = cy0 + ch * 0.725f, bw2 = cw * 0.34f, bh2 = ch * 0.125f;
-        p.setStyle(Paint.Style.FILL); p.setColor(0xFF222222); c.drawRect(bx, by, bx + bw2, by + bh2, p);
-        String[] lab = {"SPEED", "ARMOR", "WEAPON"}; int[] val = {pi.speed, pi.armor, pi.weapon}; int[] col = {0xFFFFD54F, 0xFFFF9800, 0xFFFF5722};
-        float rowH = bh2 / 3f;
-        for (int r = 0; r < 3; r++) {
-            float ry = by + r * rowH;
-            text(c, lab[r], bx + 3 * dp, ry + rowH * 0.72f, 6.5f, 0xFFFFFFFF, Paint.Align.LEFT);
-            float px0 = bx + bw2 * 0.45f, pw = (bw2 * 0.52f) / 5f;
-            for (int k = 0; k < 5; k++) { p.setColor(k < val[r] ? col[r] : 0xFF555555); c.drawRect(px0 + k * pw, ry + rowH * 0.22f, px0 + (k + 1) * pw - 1.5f * dp, ry + rowH * 0.78f, p); }
+        float top = 34 * dp, bottomH = 78 * dp, gap = 5 * dp, m = 8 * dp;
+        float cw = (W - 2 * m - (N - 1) * gap) / N, ch = cw * 480f / 330f;
+        float maxH = H - top - bottomH - 6 * dp;
+        if (ch > maxH) { ch = maxH; cw = ch * 330f / 480f; }
+        float rowW = N * cw + (N - 1) * gap, x0 = (W - rowW) / 2f;
+        text(c, "ESCOLHA SEU PILOTO", m, 24 * dp, 20, 0xFFFFFFFF, Paint.Align.LEFT);
+        text(c, "Toque em um piloto  •  os outros 7 correm contra você", W - m, 24 * dp, 12, 0xFF90A4AE, Paint.Align.RIGHT);
+        int[] col = {0xFFFFD54F, 0xFFFF9800, 0xFFFF5722};
+        for (int i = 0; i < N; i++) {
+            Pilots.Pilot q = Pilots.ALL[i];
+            float cx0 = x0 + i * (cw + gap);
+            pilotR.set(cx0, top, cx0 + cw, top + ch);
+            if (tapIn(cx0, top, cw, ch)) pilotView = i;
+            if (!pilotArt.draw(c, i, pilotR)) { p.setStyle(Paint.Style.FILL); p.setColor(0xFF37474F); c.drawRoundRect(pilotR, 6 * dp, 6 * dp, p); text(c, q.shortName, cx0 + cw / 2, top + ch / 2, 10, 0xFFFFFFFF, Paint.Align.CENTER); }
+            // cobre as barras antigas da carta e desenha os atributos atuais (sem rótulos: a carta é pequena)
+            float bx = cx0 + cw * 0.05f, by = top + ch * 0.725f, bw2 = cw * 0.34f, bh2 = ch * 0.125f, rowH = bh2 / 3f;
+            p.setStyle(Paint.Style.FILL); p.setColor(0xFF222222); c.drawRect(bx, by, bx + bw2, by + bh2, p);
+            int[] val = {q.speed, q.armor, q.weapon};
+            for (int r = 0; r < 3; r++) {
+                float ry = by + r * rowH, px0 = bx + bw2 * 0.08f, pw = (bw2 * 0.86f) / 5f;
+                for (int k = 0; k < 5; k++) { p.setColor(k < val[r] ? col[r] : 0xFF555555); c.drawRect(px0 + k * pw, ry + rowH * 0.2f, px0 + (k + 1) * pw - 0.8f * dp, ry + rowH * 0.8f, p); }
+            }
+            if (i == pilotView) { p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(3 * dp); p.setColor(0xFFFFD54F); c.drawRoundRect(rr(cx0 - 1.5f * dp, top - 1.5f * dp, cx0 + cw + 1.5f * dp, top + ch + 1.5f * dp), 6 * dp, 6 * dp, p); }
+            else if (i == save.pilot) { p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2 * dp); p.setColor(0xFF69F0AE); c.drawRoundRect(rr(cx0, top, cx0 + cw, top + ch), 6 * dp, 6 * dp, p); }
+            p.setStyle(Paint.Style.FILL);
         }
-        float x = cx0 + cw + 14 * dp, w = W - x - 8 * dp;
-        text(c, "ESCOLHA SEU PILOTO", x, 30 * dp, 22, 0xFFFFFFFF, Paint.Align.LEFT);
-        text(c, "Piloto " + (pilotView + 1) + "/" + Pilots.ALL.length + (pilotView == save.pilot ? "  •  ESCOLHIDO" : ""), x, 52 * dp, 13, 0xFFB0BEC5, Paint.Align.LEFT);
-        text(c, pi.full, x, 84 * dp, 24, 0xFFFFD54F, Paint.Align.LEFT);
-        text(c, String.format(java.util.Locale.US, "Velocidade máx. %+d%%", Math.round((pi.speedMul() - 1f) * 100)), x, 112 * dp, 14, 0xFFE0E0E0, Paint.Align.LEFT);
-        text(c, String.format(java.util.Locale.US, "Blindagem (vida) %+d%%", Math.round((pi.armorMul() - 1f) * 100)), x, 132 * dp, 14, 0xFFE0E0E0, Paint.Align.LEFT);
-        text(c, String.format(java.util.Locale.US, "Dano das armas %+d%%", Math.round((pi.weaponMul() - 1f) * 100)), x, 152 * dp, 14, 0xFFE0E0E0, Paint.Align.LEFT);
-        text(c, "Os outros 7 pilotos correm contra você.", x, 176 * dp, 12, 0xFF90A4AE, Paint.Align.LEFT);
-        float g = 8 * dp, bh = Math.max(38 * dp, Math.min(46 * dp, H * 0.13f)), hw = (w - g) / 2, y0 = H - (2 * bh + g) - 8 * dp;
-        if (button(c, "◀ ANTERIOR", x, y0, hw, bh, 0xFF37474F)) pilotView = (pilotView + Pilots.ALL.length - 1) % Pilots.ALL.length;
-        if (button(c, "PRÓXIMO ▶", x + hw + g, y0, hw, bh, 0xFF37474F)) pilotView = (pilotView + 1) % Pilots.ALL.length;
-        if (button(c, pilotPre ? "ESCOLHER ▶" : pilotView == save.pilot ? "ESCOLHIDO ✓" : "ESCOLHER", x, y0 + bh + g, hw, bh, pilotPre || pilotView != save.pilot ? 0xFFD84315 : 0xFF2E7D32)) { save.pilot = pilotView; save.save(); if (pilotPre) { pilotPre = false; pilotView = -1; openWorkshop(true); } }
-        if (button(c, "VOLTAR", x + hw + g, y0 + bh + g, hw, bh, 0xFF455A64)) { pilotView = -1; pilotPre = false; go(St.CAMPAIGN); }
+        // detalhes do piloto selecionado + botões
+        float by0 = top + ch + 6 * dp, bh = Math.min(40 * dp, H - by0 - 6 * dp), bwb = Math.min(150 * dp, W * 0.22f);
+        float tw = W - 3 * m - bwb * 2 - 8 * dp;
+        textFit(c, pi.full + (pilotView == save.pilot ? "  •  ESCOLHIDO" : ""), m, by0 + 16 * dp, 17, 0xFFFFD54F, Paint.Align.LEFT, tw);
+        textFit(c, String.format(java.util.Locale.US, "Velocidade %+d%%  •  Blindagem %+d%%  •  Armas %+d%%", Math.round((pi.speedMul() - 1f) * 100), Math.round((pi.armorMul() - 1f) * 100), Math.round((pi.weaponMul() - 1f) * 100)), m, by0 + 36 * dp, 12, 0xFFE0E0E0, Paint.Align.LEFT, tw);
+        if (button(c, "VOLTAR", W - m - bwb * 2 - 8 * dp, by0, bwb, bh, 0xFF455A64)) { pilotView = -1; pilotPre = false; go(St.CAMPAIGN); return; }
+        if (button(c, pilotPre ? "ESCOLHER ▶" : pilotView == save.pilot ? "ESCOLHIDO ✓" : "ESCOLHER", W - m - bwb, by0, bwb, bh, pilotPre || pilotView != save.pilot ? 0xFFD84315 : 0xFF2E7D32)) { save.pilot = pilotView; save.save(); if (pilotPre) { pilotPre = false; pilotView = -1; openWorkshop(true); } }
     }
 
     // ---------------------------------------------------------------- ESCOLHA DE CARRO / ARMA E OFICINA
@@ -1509,8 +1516,8 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             int n = (int) Math.ceil(race.countdown);
             hint(c, n > 0 ? String.valueOf(n) : "GO!", 0xFFFFD54F, 40);
         } else if (race.time < 1.2f) hint(c, "VAI!", 0xFF69F0AE, 36);
-        if (!me.alive) hint(c, me.spiralFail ? "SEM VELOCIDADE NA ESPIRAL!" : me.fell ? "FORA DA PISTA!" : me.loopCrash && race.track.globe ? "BATEU NA GAIOLA!" : "DESTRUÍDO!", 0xFFFF5252);
-        if (me.finished) { hint(c, "BANDEIRADA! " + ordinal(me.place), 0xFFFFD54F); drawCheckeredFlag(c, W / 2f, 16 * dp, Math.min(W * 0.34f, 190 * dp)); }
+        if (!me.alive) hint(c, me.fell ? "FORA DA PISTA!" : me.loopCrash && race.track.globe ? "BATEU NA GAIOLA!" : "DESTRUÍDO!", 0xFFFF5252);
+        if (me.finished) { drawCheckeredFlag(c, W / 2f, 16 * dp, Math.min(W * 0.2f, 110 * dp)); }
         if (me.alive && me.speed() > 6 && race.phase == 1 && !race.track.globe) {
             int i = me.idx; float dot = (me.vx * race.track.tx[i] + me.vy * race.track.ty[i]) / me.speed();
             if (dot < -0.4f) hint(c, "CONTRAMÃO!", 0xFFFF5252);

@@ -306,7 +306,7 @@ final class Race {
                 if (c.wrongT > 1.5f && !c.wrongSaid) { c.wrongSaid = true; say(3, c.name + " is headed the wrong way!"); }
             } else { c.wrongT = 0f; c.wrongSaid = false; }
             if (c.globeCrash) { c.globeCrash = false; c.hp = 0; c.loopCrash = true; say(5, c.name + " hits the cage!"); }
-            if (c.loopDone) { c.loopDone = false; say(3, c.name + (track.screwIdx >= 0 && Math.abs(c.x - track.px[track.screwExit]) + Math.abs(c.y - track.py[track.screwExit]) < 12f ? " nails the corkscrew!" : " nails the loop!")); popup(c.x, c.y, track.screwIdx >= 0 && Math.abs(c.x - track.px[track.screwExit]) + Math.abs(c.y - track.py[track.screwExit]) < 12f ? "PARAFUSO!" : "LOOPING!", 0xFF80DEEA); }
+            if (c.loopDone) { c.loopDone = false; say(3, c.name + (track.screwIdx >= 0 && Math.abs(c.x - track.px[track.screwExit]) + Math.abs(c.y - track.py[track.screwExit]) < 12f ? " nails the corkscrew!" : " nails the loop!")); }
             if (c.loopFail && c.grounded && !c.inLoop) {   // caiu do looping: explode ao tocar o chão e reaparece depois dele
                 c.loopFail = false; c.loopCrash = true; c.hp = 0; c.fell = false;
                 say(5, c.name + " can't make the loop!");
