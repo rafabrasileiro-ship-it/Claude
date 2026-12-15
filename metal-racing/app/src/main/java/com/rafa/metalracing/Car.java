@@ -217,25 +217,16 @@ final class Car {
             float dForce = downforce * speedRatio * speedRatio;
             float total = latGrip * gripMul + dForce + antiRoll * 0.25f * (hover ? 1f : 0.6f);
             if (slick) total = 0.05f;
-            if (tr.drift && human && !slick && !hover) {   // DRIFT: freio + esterço (freio de mão) ou potência numa curva rápida soltam a traseira; contra-esterçar recupera
-                boolean hb = brake > 0 && Math.abs(steer) > 0.25f && vf > top * 0.35f;
-                boolean pwr = throttle > 0 && Math.abs(steer) > 0.7f && vf > top * 0.75f;
-                if (hb || pwr) drifting = true;
-                else if (drifting && lateralSlip < 3.5f) drifting = false;
-                if (!grounded || vf < 8f) drifting = false;
-                if (drifting) {
-                    total = 0.32f;
-                    steer = Math.max(-1f, Math.min(1f, steer));
-                    vf *= 1f - 0.09f * dt;
-                    driftT += dt; driftShow = driftT;
-                } else {
-                    if (driftT > 0.7f) boostT = Math.max(boostT, Math.min(1.3f, driftT * 0.35f));   // saída de deriva longa dá um impulso
-                    driftT = 0f; if (driftShow > 0f) driftShow -= dt * 3f;
-                }
-            } else drifting = false;
+            // derrapagem (todas as pistas): a trajetória tem inércia; o quanto o carro escorrega depende do pneu e do piso
+            // (gelo/lama/óleo já entram em gripMul; no asfalto vale o pneu: Slick/Mag-Grip aderem mais que Off-Road/Mud). Hover adere mais.
+            float slide = hover ? 0.7f : 0.5f;
+            if (zone != Track.ICE && zone != Track.MUD && zone != Track.OIL) slide *= Math.max(0.55f, tireSurf[0]);
+            if (brake > 0 && vf > top * 0.3f) slide *= 0.85f;                       // frear forte na curva tira aderência
+            if (throttle > 0 && Math.abs(steer) > 0.7f && vf > top * 0.8f) slide *= 0.9f;   // potência + volante a fundo
+            if (!slick) total = Math.max(0.18f, total * slide);
+            drifting = lateralSlip > 5f && vf > 8f;   // (só indicador: há derrapagem)
             float tr0 = turn * steer * Math.min(1f, Math.abs(vf) / 9f) * (vf >= 0 ? 1f : -1f) / (1f + 0.45f * speedRatio);
             if (brake > 0 && vf > top * 0.4f) tr0 *= 1f + turnIn;
-            if (drifting) tr0 *= 1.35f;
             if (!spinning) yaw += tr0 * dt;
             float bk = tr.bankSgn != 0 && z > lv - 0.5f ? tr.bank[idx] : 0f;
             float assist = 0f;
@@ -251,7 +242,7 @@ final class Car {
             if (assist != 0f) { float ca = (float) Math.cos(assist), sa = (float) Math.sin(assist); oldLatX = latX * ca - latY * sa; oldLatY = latX * sa + latY * ca; }   // a inclinação gira também a trajetória
             // lateral relativa à nova direção: tudo que não é "frente nova"
             float nvx = fx * vf + oldLatX, nvy = fy * vf + oldLatY;
-            if (drifting) { nvx = vx + fx * (vf - vf0); nvy = vy + fy * (vf - vf0); }   // deriva: a trajetória não gira junto com o carro (inércia)
+            if (bk <= 0.01f) { nvx = vx + fx * (vf - vf0); nvy = vy + fy * (vf - vf0); }   // a trajetória não gira junto com o carro (inércia); na curva inclinada vale o modelo da pista
             float dotF = nvx * fx + nvy * fy;
             float lx = nvx - fx * dotF, ly = nvy - fy * dotF;
             lateralSlip = (float) Math.hypot(lx, ly);

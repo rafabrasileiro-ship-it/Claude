@@ -1117,7 +1117,7 @@ final class Renderer {
             if (emit) spark(bx, by, z + 0.6f, 0xFF40C4FF, -c.vx * 0.1f, -c.vy * 0.1f, 0.3f, 0.9f);
             if (emit) spark(bx, by, z + 0.6f, 0xFFFFFFFF, -c.vx * 0.1f, -c.vy * 0.1f, 0.2f, 0.5f);
         }
-        if (emit && c.grounded && c.speed() > 12f && c.lateralSlip > 5f) spark(x, y, 0.1f, 0xFFB0B0B0, 0, 0, 0.5f, 0.9f);
+        if (emit && c.grounded && c.speed() > 12f && c.lateralSlip > 7f && rnd.nextInt(4) == 0) spark(x, y, 0.1f, 0x60B0B0B0, 0, 0, 0.3f, 0.5f);   // fumaça leve da derrapagem
         if (emit && c.hp < c.maxHp * 0.3f && rnd.nextInt(3) == 0) spark(x, y, z + 1.2f, 0xFF424242, (rnd.nextFloat() - 0.5f) * 2, (rnd.nextFloat() - 0.5f) * 2, 0.8f, 1.1f);
         // nome
         if (!c.local) { tp.setTextSize(9 * dp); tp.setTextAlign(Paint.Align.CENTER); tp.setColor(c.color); cv.drawText(c.name, cx, sy(x, y, z + 4.2f), tp); }

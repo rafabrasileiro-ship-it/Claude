@@ -9,7 +9,7 @@ import java.util.*;
 final class NetSession implements Race.NetListener {
     static final int T_JOIN = 2, T_WELCOME = 3, T_FULL = 4, T_LOBBY = 5, T_SNAP = 7, T_STATE = 8, T_REL = 9, T_ACK = 10, T_LEAVE = 11, T_READY = 12;
     static final int E_START = 1, E_FIRE = 2, E_IMPULSE = 3, E_PICKUP = 4, E_SAY = 5, E_POPUP = 6, E_BOOM = 7, E_RESPAWN = 8, E_END = 9;
-    static final String[] BOT_NAMES = {"Viper", "Rusty", "Havoc", "Jinx"};
+    static final String[] BOT_NAMES = {"Olaf", "Ivan", "Butcher", "Jake", "Darkwind"};
     static final int[] SLOT_COLORS = {0xFFE53935, 0xFF1E88E5, 0xFF43A047, 0xFFFDD835};
 
     final boolean host;

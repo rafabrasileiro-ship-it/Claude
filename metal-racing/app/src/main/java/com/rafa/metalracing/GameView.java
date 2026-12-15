@@ -33,6 +33,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     final AudioEngine audio = new AudioEngine();
     final MusicPlayer music;
     final Announcer ann;
+    final SkidSound skid;
     final Renderer rd = new Renderer();
     final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG), tp = new Paint(Paint.ANTI_ALIAS_FLAG);
     final Path path = new Path();
@@ -78,7 +79,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
 
     GameView(Activity a) {
         super(a);
-        act = a; save = new Save(a); ann = new Announcer(a);
+        act = a; save = new Save(a); ann = new Announcer(a); skid = new SkidSound(a);
         density = dp = a.getResources().getDisplayMetrics().density;
         getHolder().addCallback(this);
         tp.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
@@ -152,8 +153,8 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     void stopThread() { running = false; try { if (thread != null) thread.join(500); } catch (Exception ignored) {} thread = null; }
 
     void onResume() { audio.start(); audio.pause(false); music.setList(musicList()); music.pause(false); }
-    void onPause() { audio.pause(true); music.pause(true); if (st == St.RACE && !paused && mode != 2) paused = true; save.save(); }
-    void onDestroy() { stopThread(); audio.release(); music.release(); ann.shutdown(); closeNet(); if (disc != null) disc.close(); save.save(); }
+    void onPause() { skid.stop(); audio.pause(true); music.pause(true); if (st == St.RACE && !paused && mode != 2) paused = true; save.save(); }
+    void onDestroy() { stopThread(); audio.release(); music.release(); ann.shutdown(); skid.release(); closeNet(); if (disc != null) disc.close(); save.save(); }
 
     boolean onBack() {
         switch (st) {
@@ -293,6 +294,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     // ================================================================ lógica
     void update(float dt) {
         ann.update(dt);
+        skid.update(dt, me != null ? me.lateralSlip : 0f, me != null ? me.speed() : 0f, st == St.RACE && !paused && race != null && me != null && me.alive && me.grounded && race.phase == 1, save.sfxVol);
         if (!paused) editLayout = false;
         if (toastT > 0) toastT -= dt;
         for (int i = msgs.size() - 1; i >= 0; i--) { Object[] m = msgs.get(i); m[2] = (Float) m[2] - dt; if ((Float) m[2] <= 0f) msgs.remove(i); }
@@ -378,7 +380,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             int slot = 1;
             for (int g = 0; g < 4; g++) {
                 if (g == grid) continue;
-                Car b = new Car(slot, NetSession.BOT_NAMES[slot], Loadout.forBot(pl, dv, slot), NetSession.SLOT_COLORS[slot]);
+                Car b = new Car(slot, NetSession.BOT_NAMES[(slot + rc) % NetSession.BOT_NAMES.length], Loadout.forBot(pl, dv, slot), NetSession.SLOT_COLORS[slot]);
                 b.aiSpeedScale = 0.85f + 0.025f * pl + 0.03f * dv - 0.012f * slot;
                 race.addCar(b, g); slot++;
             }
@@ -1178,6 +1180,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
 
     void drawSettings(Canvas c) {
         text(c, "CONFIGURAÇÕES", 4 * dp, 30 * dp, 26, 0xFFFFFFFF, Paint.Align.LEFT);
+        text(c, "Som de derrapagem: audible-edge (Tom Haigh), CC-BY 3.0, opengameart.org", W - 4 * dp, 14 * dp, 10, 0x99BDBDBD, Paint.Align.RIGHT);
         // grade de 2 colunas × 5 linhas: tudo cabe sem rolar, mesmo com 320 dp de altura
         float x = 4 * dp, w = W - 8 * dp, g = 8 * dp, half = (w - g) / 2, y = 44 * dp;
         float rh = Math.max(34 * dp, Math.min(44 * dp, (H - y - 44 * dp - 4 * g) / 5f));
@@ -1433,10 +1436,6 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         if (tr.globe && me.alive && race.phase == 1) {
             float vf = (float) Math.sqrt(5f * gg * Car.GLOBE_R) * 3.6f;
             hint(c, "GLOBO DA MORTE · volta completa na vertical a partir de " + (int) Math.ceil(vf) + " km/h", kmh >= vf ? 0xFF69F0AE : 0xFFFFD54F);
-        }
-        if (tr.drift && me.alive && race.phase == 1) {
-            if (me.drifting) hint(c, "DRIFT! " + String.format(java.util.Locale.US, "%.1f", me.driftShow) + " s  (solte para ganhar impulso)", 0xFFFFAB40);
-            else hint(c, "DRIFT · freio + esterço na curva derrapa; contra-esterce para sair", 0xFF90A4AE);
         }
         if (tr.hillStart >= 0 && me.alive && race.phase == 1) {
             int d = tr.hillStart - me.idx;

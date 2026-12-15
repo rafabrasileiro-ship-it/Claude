@@ -88,6 +88,12 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v47
+- **Nomes dos pilotos do Larry**: os bots agora se chamam Olaf, Ivan, Butcher, Jake e Darkwind (sorteados por corrida) e o Larry fala o nome do piloto antes da frase ("Olaf… is in another time zone!", "…finishes second!", "…should avoid mines!", "…is in the lead", "…scores a first-place knockout!", contramão). Nomes de jogadores sem gravação continuam só com a frase.
+- **Derrapagem em todo o jogo** (sem o drift de freio de mão): a trajetória do carro tem inércia e escorrega nas curvas fortes. O nível depende do **pneu** (Slick/Mag-Grip aderem mais; Off-Road/Mud-Terrain menos no asfalto) e do **terreno** (gelo, lama e óleo escorregam muito; Spike no gelo e Mud na lama ajudam). Frear forte ou acelerar com o volante a fundo em velocidade alta aumenta a derrapagem. Curva inclinada e parafuso/looping mantêm a física própria. A pista DRIFT segue como pista de testes.
+- Fumaça de derrapagem bem menor e mais discreta.
+- **Som de derrapagem** (pneu cantando, CC-BY 3.0, audible-edge/Tom Haigh, via OpenGameArt; ver `CREDITOS.md`): volume baixo (máx. 28% × volume de efeitos), sobe e desce suave com a derrapagem do carro do jogador, para não cobrir os outros sons.
+
 ### v46
 - Mais gatilhos de voz do Larry: **"It's about to blow!"** no último segundo da contagem; **"…finishes second!"** / **"…takes third!"** na chegada em 2º e 3º; **"…should avoid mines!"** ao soltar uma mina; **"Light them up!"** ao soltar napalm; **"Jams into burst!"** ao disparar a Vulcan; **"Unleash this hot fury!"** ao lançar os morteiros; **"…is headed the wrong way!"** quando um carro anda por 1,5 s na contramão. Armas só narram os disparos do jogador local. Os clipes com nomes de pilotos continuam guardados em `vozes/`, sem uso.
 

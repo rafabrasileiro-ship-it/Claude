@@ -33,7 +33,13 @@ final class Announcer {
 
     static final String[] KEYS = {"largada_carnage", "largada_carnage_alt", "pre_stage_set", "pre_about_to_blow", "lider_is_in_the_lead", "pos_finishes_second", "pos_takes_third",
         "morte_another_time_zone", "morte_road_kill", "kill_first_place_knockout", "arma_get_hammered", "arma_avoid_mines", "arma_light_them_up", "arma_jams_into_burst",
-        "acidente_spin_out", "volta_last_lap", "acidente_wipe_out", "acidente_ouch", "arma_unleash_hot_fury", "lider_dominating", "errado_wrong_way", "reacao_whoa", "pickup_power_up"};
+        "acidente_spin_out", "volta_last_lap", "acidente_wipe_out", "acidente_ouch", "arma_unleash_hot_fury", "lider_dominating", "errado_wrong_way", "reacao_whoa", "pickup_power_up",
+        "nome_olaf", "nome_ivan", "nome_butcher", "nome_jake", "nome_darkwind"};
+    /** Nomes gravados pelo Larry e o instante (ms) em que a frase seguinte deve entrar. */
+    static final String[] NAMES = {"Olaf", "Ivan", "Butcher", "Jake", "Darkwind"};
+    static final int[] NAME_MS = {850, 850, 780, 750, 830};
+    private static final java.util.HashSet<String> NAMED = new java.util.HashSet<>(java.util.Arrays.asList("lider_is_in_the_lead", "pos_finishes_second", "pos_takes_third", "morte_another_time_zone", "kill_first_place_knockout", "arma_avoid_mines", "errado_wrong_way"));
+    private final android.os.Handler handler = new android.os.Handler(android.os.Looper.getMainLooper());
 
     /** Escolhe o clipe do Larry para a fala do jogo (null = sem clipe, usa o TTS). */
     static String clipFor(String t) {
@@ -85,7 +91,19 @@ final class Announcer {
         Integer cid = ck != null ? clips.get(ck) : null;
         if (voiceOn && cid != null && pool != null) {
             long last = clipAt.containsKey(ck) ? clipAt.get(ck) : 0L;
-            if (now - last > 4000 || prio >= 7) { clipAt.put(ck, now); try { pool.play(cid, 1f, 1f, 1, 0, 1f); } catch (Exception ignored) {} }
+            if (now - last > 4000 || prio >= 7) {
+                clipAt.put(ck, now);
+                int ni = -1;
+                if (NAMED.contains(ck)) for (int i = 0; i < NAMES.length; i++) if (text.startsWith(NAMES[i] + " ")) ni = i;
+                Integer nid = ni >= 0 ? clips.get("nome_" + NAMES[ni].toLowerCase(Locale.US)) : null;
+                try {
+                    if (nid != null) {   // "Olaf" … "is in another time zone!"
+                        pool.play(nid, 1f, 1f, 1, 0, 1f);
+                        final int fc = cid;
+                        handler.postDelayed(() -> { try { pool.play(fc, 1f, 1f, 1, 0, 1f); } catch (Exception ignored) {} }, NAME_MS[ni]);
+                    } else pool.play(cid, 1f, 1f, 1, 0, 1f);
+                } catch (Exception ignored) {}
+            }
             return;
         }
         if (ready && voiceOn) { try { tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "ml" + now); } catch (Exception ignored) {} }
