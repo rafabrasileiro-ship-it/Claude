@@ -386,6 +386,19 @@ final class CarArt {
         if (sp.L > 4.3f && !sp.bed && sp.cargoEnd < -1f) { float m = (doorA + doorB) / 2f; vquad(m - 0.025f, m + 0.025f, oy, base + 0.12f, base + hb - 0.03f, seam); }
         // maçaneta
         vquad(doorB - 0.45f, doorB - 0.25f, oy, base + hb * 0.7f, base + hb * 0.78f, CHROME);
+        detailSide(oy);
+    }
+
+    /** Detalhes extras na lateral: linha de cintura, rebites, respiros, riscos de pintura e tanque. */
+    private void detailSide(float oy) {
+        int dk = Renderer.shade(body, 0.62f), lt = Renderer.shade(body, 1.3f);
+        vquad(-0.46f * L, 0.46f * L, oy, base + hb * 0.5f, base + hb * 0.53f, dk);            // vinco de cintura
+        vquad(-0.46f * L, 0.46f * L, oy, base + hb * 0.53f, base + hb * 0.555f, lt);          // realce acima do vinco
+        for (int v = 0; v < 9; v++) { float px = (-0.42f + v * 0.105f) * L; vquad(px - 0.025f, px + 0.025f, oy, base + hb * 0.14f, base + hb * 0.14f + 0.05f, 0xFF9E9E9E); }   // rebites
+        float vx = 0.28f * L; for (int v = 0; v < 3; v++) vquad(vx + v * 0.12f, vx + v * 0.12f + 0.06f, oy, base + hb * 0.62f, base + hb * 0.9f, 0xFF161616);   // respiro lateral
+        vquad(-0.3f * L, -0.16f * L, oy, base + hb * 0.27f, base + hb * 0.31f, lt);           // risco de pintura
+        vquad(0.02f * L, 0.14f * L, oy, base + hb * 0.34f, base + hb * 0.37f, dk);
+        vquad(-0.12f * L, -0.02f * L, oy, base + hb * 0.78f, base + hb * 0.82f, Renderer.shade(body, 0.8f));   // mancha de fuligem
     }
 
     // ---------------------------------------------------------------- cabine
@@ -682,6 +695,9 @@ final class CarArt {
                 box(z0 + 0.1f, ox + 0.75f, oy, 1.3f, 0.12f, 0.12f, GUN_DARK);
                 box(z0 + 0.08f, ox + 1.45f, oy, 0.22f, 0.2f, 0.2f, STEEL);
                 strip(ox + 0.05f, ox + 0.5f, oy, 0.03f, z0 + 0.34f, z0 + 0.34f, 0xFFB0BEC5);
+                for (int k = 0; k < 3; k++) strip(ox + 0.25f + k * 0.38f, ox + 0.3f + k * 0.38f, oy, 0.07f, z0 + 0.225f, z0 + 0.225f, 0xFF455A64);   // anéis do cano
+                for (int k = 0; k < 4; k++) strip(ox - 0.55f + k * 0.18f, ox - 0.5f + k * 0.18f, oy, 0.1f, z0 + 0.325f, z0 + 0.325f, 0xFF607D8B);   // aletas do receptor
+                strip(ox + 1.5f, ox + 1.58f, oy, 0.05f, z0 + 0.285f, z0 + 0.285f, 0xFF212121);   // boca do cano
             } else {
                 // Vulcan .50: bloco de canos giratórios, mais grosso e longo
                 box(z0, ox - 0.3f, oy, 0.8f, 0.52f, 0.46f, GUN);
@@ -689,6 +705,8 @@ final class CarArt {
                 box(z0 + 0.07f, ox + 0.6f, oy, 1.15f, 0.4f, 0.36f, GUN_DARK);
                 for (int k = 0; k < 3; k++) strip(ox + 0.05f, ox + 1.15f, oy + (k - 1) * 0.12f, 0.03f, z0 + 0.43f, z0 + 0.43f, k == spin ? 0xFFCFD8DC : 0xFF78909C);
                 box(z0 + 0.05f, ox + 1.25f, oy, 0.14f, 0.46f, 0.42f, STEEL);
+                for (int k = 0; k < 5; k++) strip(ox + 0.1f + k * 0.2f, ox + 0.16f + k * 0.2f, oy, 0.18f, z0 + 0.365f, z0 + 0.365f, 0xFF546E7A);   // anéis do bloco de canos
+                for (int k = 0; k < 3; k++) strip(ox - 0.6f + k * 0.15f, ox - 0.55f + k * 0.15f, oy, 0.24f, z0 + 0.465f, z0 + 0.465f, 0xFF78909C);
             }
         }
     }

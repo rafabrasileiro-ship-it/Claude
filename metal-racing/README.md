@@ -88,6 +88,10 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v62
+- Seleção de piloto em duas fileiras (4 × 2) com painel de detalhes e botões à direita; as cartas agora são carregadas por assets (com recurso como reserva) para sempre aparecerem.
+- Mais detalhe: textura em duas escalas na pista e no chão (manchas, remendos, rachaduras longas), carros com vinco de cintura, rebites, respiros e riscos de pintura, armas com anéis, aletas e bocas de cano, e cenário com telhados, escadas, veios de lava, neve, juncos, blocos caídos e antenas.
+
 ### v61
 - Bandeira quadriculada menor (cerca de 60% do tamanho anterior) e sem o texto BANDEIRADA!.
 - Removidas as legendas de looping, parafuso (e o aviso de falta de velocidade na espiral); não há legenda de curva inclinada.

@@ -20,10 +20,18 @@ final class PilotArt {
         if (pilot < 0 || pilot >= bmp.length) return false;
         if (!tried[pilot]) {
             tried[pilot] = true;
-            try {
-                int id = ctx.getResources().getIdentifier("pilot_" + Pilots.ALL[pilot].key, "drawable", ctx.getPackageName());
-                if (id != 0) bmp[pilot] = BitmapFactory.decodeResource(ctx.getResources(), id);
-            } catch (Exception ignored) {}
+            BitmapFactory.Options o = new BitmapFactory.Options(); o.inScaled = false; o.inPreferredConfig = Bitmap.Config.ARGB_8888;
+            String key = Pilots.ALL[pilot].key;
+            try (java.io.InputStream in = ctx.getAssets().open("pilots/pilot_" + key + ".webp")) {   // 1ª tentativa: assets (não depende de resolução de recursos)
+                bmp[pilot] = BitmapFactory.decodeStream(in, null, o);
+            } catch (Throwable ignored) {}
+            if (bmp[pilot] == null) {
+                try {
+                    int id = ctx.getResources().getIdentifier("pilot_" + key, "drawable", ctx.getPackageName());
+                    if (id != 0) bmp[pilot] = BitmapFactory.decodeResource(ctx.getResources(), id, o);
+                } catch (Throwable t) { android.util.Log.w("MetalRacing", "carta do piloto " + key + ": " + t); }
+            }
+            if (bmp[pilot] == null) android.util.Log.w("MetalRacing", "carta do piloto " + key + " não carregou");
         }
         if (bmp[pilot] == null) return false;
         c.drawBitmap(bmp[pilot], null, dst, p);

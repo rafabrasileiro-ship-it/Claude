@@ -263,8 +263,8 @@ final class Renderer {
 
 
     // ---------------------------------------------------------------- texturas (tiles 64x64 em sombreamento translúcido, projetados no plano do chão)
-    static final int T_GROUND = 0, T_ASPH = 1, T_ICE = 2, T_MUD = 3, T_LAVA = 4, T_METAL = 5, T_WALL = 6, T_ACID = 7, T_SHEEN = 8;
-    private final android.graphics.Shader[] texSh = new android.graphics.Shader[9];
+    static final int T_GROUND = 0, T_ASPH = 1, T_ICE = 2, T_MUD = 3, T_LAVA = 4, T_METAL = 5, T_WALL = 6, T_ACID = 7, T_SHEEN = 8, T_MACRO = 9;
+    private final android.graphics.Shader[] texSh = new android.graphics.Shader[10];
     private final android.graphics.Matrix texM = new android.graphics.Matrix();
     private final float[] texV = new float[9];
     private final Paint texP = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -322,6 +322,12 @@ final class Renderer {
                     float v = Math.max(0f, 1f - d1); v = v * v * 0.55f + Math.max(0f, 1f - d2) * 0.35f;
                     if (v > 0.01f) a[(y << 6) + x] = ((int) (v * 230) << 24) | 0xFFFFFF;
                 }
+                break;
+            case T_MACRO:   // detalhe em escala maior: manchas, remendos, rachaduras longas e juntas (aparece só em ampliação)
+                for (int i = 0; i < 9; i++) dot(a, q.nextInt(64), q.nextInt(64), 7 + q.nextInt(6), q.nextBoolean() ? 0x12000000 : 0x0EFFFFFF);
+                for (int k = 0; k < 4; k++) { int x = q.nextInt(64), y = q.nextInt(64); for (int i = 0; i < 14; i++) { int nx = x + q.nextInt(9) - 3, ny = y + q.nextInt(9) - 4; seg(a, x, y, nx, ny, 0x42000000); if (q.nextInt(4) == 0) seg(a, nx, ny, nx + q.nextInt(9) - 4, ny + q.nextInt(9) - 4, 0x2C000000); x = nx; y = ny; } }
+                for (int i = 0; i < 3; i++) { int x = q.nextInt(48), y = q.nextInt(48), w = 8 + q.nextInt(12), h = 8 + q.nextInt(10); seg(a, x, y, x + w, y, 0x38000000); seg(a, x, y + h, x + w, y + h, 0x38000000); seg(a, x, y, x, y + h, 0x38000000); seg(a, x + w, y, x + w, y + h, 0x38000000); }
+                for (int i = 0; i < 30; i++) { int x = q.nextInt(64), y = q.nextInt(64); dot(a, x, y, 1, 0x30000000); dot(a, x - 1, y - 1, 0, 0x40FFFFFF); }
                 break;
             default: // WALL: blocos de concreto
                 for (int y = 0; y < 64; y += 16) { seg(a, 0, y, 63, y, 0x70000000); for (int x = (y / 16 % 2) * 16; x < 64; x += 32) seg(a, x, y, x, y + 15, 0x60000000); }
@@ -394,6 +400,13 @@ final class Renderer {
         texM.setValues(texV); sh.setLocalMatrix(texM);
         texP.setShader(sh); texP.setStyle(Paint.Style.FILL);
         cv.drawPath(path, texP);
+        if (!wall && (kind == T_ASPH || kind == T_GROUND || kind == T_MUD || kind == T_ICE)) {   // 2ª camada em escala maior (detalhe de longe e de perto)
+            android.graphics.Shader m2 = texShader(T_MACRO);
+            float k2 = TEX_WS * S * 3.3f;
+            texV[0] = k2 * AX; texV[1] = -k2 * AX; texV[2] = sx(0, 0) + 11f * S; texV[3] = k2 * AY; texV[4] = k2 * AY; texV[5] = sy(0, 0, z) + 5f * S;
+            texM.setValues(texV); m2.setLocalMatrix(texM);
+            texP.setShader(m2); cv.drawPath(path, texP);
+        }
         texP.setShader(null);
     }
     private double texT;
@@ -1204,6 +1217,8 @@ final class Renderer {
                 if (k == 0) {
                     box(cv, x, y, 0, 0f, w * 0.5f, w * 0.5f, h * 1.3f, 0xFF6D4C41, 1f);
                     box(cv, x, y, h * 1.3f, 0f, w * 0.56f, w * 0.56f, 1.2f, 0xFF212121, 1f);
+                    for (int q = 1; q < 5; q++) box(cv, x, y, h * 1.3f * q / 5f, 0f, w * 0.56f, w * 0.56f, 0.4f, 0xFF4E342E, 1f);   // anéis de tijolo
+                    box(cv, x + w * 0.4f, y, 0, 0f, 0.5f, 0.5f, h * 1.1f, 0xFF90A4AE, 1f);   // escada de serviço
                     p.setStyle(Paint.Style.FILL); p.setColor(0x55555555);
                     float t0 = (float) (texT * 0.4 + rn * 6) % 1f;
                     for (int q = 0; q < 3; q++) { float tt = (t0 + q / 3f) % 1f; float cx = sx(x, y), cy = sy(x, y, h * 1.3f + 2 + tt * 14); oval(cv, cx - (1.5f + tt * 3) * S, cy - (1f + tt * 2) * S, cx + (1.5f + tt * 3) * S, cy + (1f + tt * 2) * S); }
@@ -1211,20 +1226,29 @@ final class Renderer {
                     box(cv, x, y, 0, 0f, w * 1.6f, w, h * 0.45f, 0xFF546E7A, 1f);
                     box(cv, x, y, h * 0.45f, 0f, w * 1.7f, w * 1.1f, 0.8f, 0xFF37474F, 1f);
                     for (int q = -1; q <= 1; q++) box(cv, x + q * w * 0.4f, y - w * 0.51f, h * 0.12f, 0f, w * 0.22f, 0.2f, h * 0.2f, 0xFFFF9800, 1.3f);
+                    for (int q = -2; q <= 2; q++) box(cv, x + q * w * 0.3f, y, h * 0.45f + 0.8f, 0f, w * 0.12f, w * 0.9f, 0.7f, 0xFF263238, 1f);   // telhado de zinco
+                    box(cv, x + w * 0.5f, y + w * 0.2f, h * 0.45f + 0.8f, 0f, 1.2f, 1.2f, 2.4f, 0xFF455A64, 1f);   // exaustor
+                    box(cv, x - w * 0.9f, y, 0, 0f, 0.6f, 0.6f, h * 0.35f, 0xFF8D6E63, 1f);   // cano vertical
                 }
                 break;
             case 1:   // Drakonis: vulcões com cratera de lava
                 cone(cv, x, y, 0, w * 2.4f, h * 1.1f, 0xFF3E2723);
+                cone(cv, x + w * 0.9f, y - w * 0.3f, 0, w * 1.0f, h * 0.45f, 0xFF4E342E);   // cone parasita
+                box(cv, x + w * 0.3f, y + w * 0.9f, 0, 0f, w * 0.9f, 0.5f, 0.4f, 0xFFFF5A00, 1.6f);   // veio de lava na base
                 box(cv, x, y, h * 1.1f - 1f, 0f, w * 0.5f, w * 0.5f, 1.4f, 0xFFFF5A00, 1.5f);
                 break;
             case 2:   // Nho: espigões de gelo
                 cone(cv, x, y, 0, w * 1.6f, h * 1.3f, 0xFFE3F2FD);
                 cone(cv, x + w * 0.9f, y - w * 0.4f, 0, w, h * 0.8f, 0xFF81D4FA);
+                cone(cv, x - w * 0.8f, y + w * 0.5f, 0, w * 0.6f, h * 0.45f, 0xFFB3E5FC);
+                box(cv, x, y + w * 0.9f, 0, 0f, w * 1.2f, 0.7f, 0.6f, 0xFFFFFFFF, 1.1f);   // neve acumulada
                 break;
             case 3:   // Bogmire: árvores mortas e juncos
                 box(cv, x, y, 0, 0f, 1.1f, 1.1f, h * 0.7f, 0xFF4E342E, 1f);
                 box(cv, x, y, h * 0.55f, 0f, w * 0.9f, w * 0.9f, w * 0.5f, 0xFF33691E, 1f);
                 box(cv, x + 1.5f, y - 1f, h * 0.7f, 0f, w * 0.6f, w * 0.6f, w * 0.4f, 0xFF558B2F, 1f);
+                for (int q = 0; q < 4; q++) box(cv, x + 2f + q * 0.7f, y + 1.8f, 0, 0f, 0.15f, 0.15f, 2.2f + q * 0.4f, 0xFF8BC34A, 1f);   // juncos
+                box(cv, x - 1.6f, y + 0.6f, h * 0.45f, 0.5f, 2.4f, 0.4f, 0.4f, 0xFF4E342E, 1f);   // galho seco
                 break;
             case 4:   // New Mojave: mesas e cactos
                 if (k == 2) {
@@ -1234,6 +1258,8 @@ final class Renderer {
                 } else {
                     box(cv, x, y, 0, 0f, w * 2f, w * 1.6f, h * 0.5f, 0xFF8E4A2A, 1f);
                     box(cv, x, y, h * 0.5f, 0f, w * 1.5f, w * 1.2f, h * 0.2f, 0xFFBF6B3C, 1f);
+                    box(cv, x + w * 1.2f, y + w * 0.3f, 0, 0f, w * 0.5f, w * 0.4f, h * 0.18f, 0xFFA05A34, 1f);   // blocos caídos
+                    box(cv, x - w * 0.5f, y + w * 0.9f, 0, 0f, w * 0.7f, w * 0.3f, 0.5f, 0xFFD7A678, 1f);
                     box(cv, x, y, h * 0.7f, 0f, w * 1.0f, w * 0.8f, h * 0.12f, 0xFFD98E5F, 1f);
                 }
                 break;
@@ -1242,6 +1268,8 @@ final class Renderer {
                     box(cv, x, y, 0, 0f, w * 0.7f, w * 0.7f, h * 1.4f, 0xFF1A1030, 1f);
                     int neon = rn < 0.5f ? 0xFFFF00E5 : 0xFF00E5FF;
                     for (int q = 1; q < 6; q++) box(cv, x, y, h * 1.4f * q / 6f, 0f, w * 0.76f, w * 0.76f, 0.35f, neon, 1.4f);
+                    box(cv, x, y, h * 1.4f, 0f, w * 0.3f, w * 0.3f, 3.5f, 0xFF455A64, 1f);   // antena
+                    box(cv, x, y, h * 1.4f + 3.5f, 0f, 0.5f, 0.5f, 0.5f, 0xFFFF1744, 1.8f);  // luz de aviso
                 } else {
                     for (int q = 0; q < 4; q++) box(cv, x, y, q * h * 0.18f, 0f, w * (3f - q * 0.4f), w * (1.6f - q * 0.2f), h * 0.18f, q % 2 == 0 ? 0xFF2A2440 : 0xFF3B2A66, 1f);
                     box(cv, x, y, h * 0.72f, 0f, w * 1.6f, w * 0.3f, 0.4f, 0xFFFF00E5, 1.4f);
