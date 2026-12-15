@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v76
+- Carros mais realistas sem perder o jeito de videogame: reflexo do céu nos vidros (para-brisa e vidro traseiro), halo de luz nos faróis e lanternas com brilho na lente, lábio e brilho cromado nos aros das rodas e brilho no flanco dos pneus.
+
 ### v75
 - Jacaré não muda mais de forma ao girar: o desenho foi refeito em camadas (corredor central + dois corredores laterais, sempre pintados na mesma ordem em qualquer ângulo). Os para-lamas laranjas do truque traseiro (terço superior da banda de rodagem) aparecem em todos os ângulos, sem sumir nem surgir durante o giro; o capô, os para-lamas dianteiros, a grade e os faróis mantêm o formato. Chassi baixo escuro atrás da cabine, quinta roda, escapamentos, tanques, degrau e retrovisor redesenhados.
 - Superfícies mais realistas: lataria dos carros com grão, riscos, lascas, chanfro claro nas arestas, sombra de contato e reflexo; pneus com blocos de banda de rodagem alternados; armas e tanques com filete de brilho metálico; cenário com textura própria (rocha, gelo, lama, concreto, chapa), sombra de contato no chão, base escurecida e variação de tom por objeto.

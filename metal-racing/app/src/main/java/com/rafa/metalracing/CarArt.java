@@ -487,7 +487,14 @@ final class CarArt {
                     vquad(xa, xb, oy, zt, zt + 0.06f, pillar);
                     if (Math.abs(hB - hF) < 0.001f && xa > -0.49f * L) vquad(xa, xa + 0.08f, oy, zt, zt + hF, pillar);
                 }
-            } else if (wind && !sp.armored) {
+            }
+            if (!roof && !sp.armored && (tilt || (wind ? frontNear : !frontNear))) {   // reflexo do céu no vidro (faixas claras inclinadas)
+                for (int g = 0; g < 2; g++) {
+                    float y0 = -gwid * (0.34f - g * 0.22f), y1 = y0 + gwid * (g == 0 ? 0.13f : 0.06f);
+                    quad(g == 0 ? 0x38FFFFFF : 0x26FFFFFF, xa, y1, zt + hB + 0.012f, xb, y1, zt + hF + 0.012f, xb, y0, zt + hF + 0.012f, xa, y0, zt + hB + 0.012f);
+                }
+            }
+            if (!roof && wind && !sp.armored) {
                 // limpador de para-brisa
                 float t = 0.35f; float px = xa + (xb - xa) * t, pz = zt + hB + (hF - hB) * t;
                 strip(px - 0.03f, px + 0.03f, -gwid * 0.15f, gwid * 0.2f, pz + 0.01f, pz + 0.01f, 0xFF212121);
@@ -1038,6 +1045,18 @@ final class CarArt {
     }
 
     // ---------------------------------------------------------------- pontas
+    /** Halo de luz (octógono no plano x = ox, voltado para frente/trás): brilho suave em volta de faróis e lanternas. */
+    private void fhalo(float ox, float oy, float oz, float ry, float rz, int color) {
+        if (tilt) return;
+        float[] pts = pts16;
+        for (int k = 0; k < 8; k++) {
+            double a = k * Math.PI / 4 + Math.PI / 8;
+            float ly = oy + (float) Math.cos(a) * ry, lz = oz + (float) Math.sin(a) * rz;
+            pts[k * 2] = r.sx(wx(ox, ly), wy(ox, ly)); pts[k * 2 + 1] = r.sy(wx(ox, ly), wy(ox, ly), lz);
+        }
+        r.poly(cv, color, pts);
+    }
+
     private void frontEnd(boolean visible) {
         float fz = base + hb * sp.hoodF, nose = 0.5f * L;
         if ((fx & Catalog.FX_BULLBAR) != 0) {
@@ -1059,6 +1078,10 @@ final class CarArt {
             if (!sp.tractor) for (int sd = -1; sd <= 1; sd += 2) {
                 float hz = base + hb * sp.hoodF * 0.52f;
                 glow(hz, nose - 0.04f, sd * W * 0.34f, 0.1f, W * 0.20f, Math.min(0.22f, hb * sp.hoodF * 0.4f), 0xFFFFF59D, 1.35f);
+                float lh = Math.min(0.22f, hb * sp.hoodF * 0.4f);
+                fhalo(nose + 0.02f, sd * W * 0.34f, hz + lh * 0.5f, W * 0.20f, lh * 1.6f, 0x1CFFF59D);
+                fhalo(nose + 0.025f, sd * W * 0.34f, hz + lh * 0.5f, W * 0.12f, lh * 0.95f, 0x30FFF9C4);
+                fquad(nose + 0.03f, sd * W * 0.34f - W * 0.05f, sd * W * 0.34f + W * 0.01f, hz + lh * 0.55f, hz + lh * 0.85f, 0x99FFFFFF);   // brilho da lente
             }
             if (sp.gunLow) frontWeapon(nose + 0.15f, base + hb * 0.25f);
         }
@@ -1068,8 +1091,10 @@ final class CarArt {
         float tail = -0.5f * L;
         if (!visible) rearWeapon(tail);
         if (visible) {
-            for (int sd = -1; sd <= 1; sd += 2)
+            for (int sd = -1; sd <= 1; sd += 2) {
                 glow(base + hb * 0.45f, tail + 0.04f, sd * W * 0.35f, 0.1f, W * 0.20f, 0.20f, sp.hover ? 0xFFE040FB : 0xFFE53935, 1.25f);
+                fhalo(tail - 0.02f, sd * W * 0.35f, base + hb * 0.45f + 0.1f, W * 0.18f, 0.3f, sp.hover ? 0x22E040FB : 0x26FF1744);
+            }
             if (!sp.hover) {
                 fquad(tail - 0.005f, -0.25f, 0.25f, base + 0.08f, base + 0.24f, 0xFFECEFF1);
                 for (int sd = -1; sd <= 1; sd += 2) box(base - 0.05f, tail - 0.08f, sd * W * 0.28f, 0.22f, 0.13f, 0.13f, CHROME); // escapamentos
@@ -1172,6 +1197,7 @@ final class CarArt {
     private void wheelDecals(float ox, float face, float mz, float wr) {
         float rr = wr * 0.33f;
         vcircle(ox, face, mz, wr * 0.40f, 0xFF262626);                          // flanco do pneu
+        vcircle(ox, face, mz, rr * 1.1f, 0xFF37474F);                            // lábio do aro
         vcircle(ox, face, mz, rr, 0xFFB0BEC5);                                   // aro
         for (int k = 0; k < 5; k++) {                                           // raios
             double ang = k * Math.PI * 2 / 5 + 0.3;
@@ -1182,6 +1208,8 @@ final class CarArt {
         for (int k = 0; k < 6; k++) { double an = k * Math.PI / 3; vquad(ox + (float) Math.cos(an) * rr * 0.55f - 0.03f, ox + (float) Math.cos(an) * rr * 0.55f + 0.03f, face, mz + (float) Math.sin(an) * rr * 0.55f - 0.03f, mz + (float) Math.sin(an) * rr * 0.55f + 0.03f, 0xFFCFD8DC); }   // parafusos da roda
         vcircle(ox, face, mz, wr * 0.46f, 0x55000000);                           // sombra do aro no flanco
         vquad(ox - wr * 0.3f, ox + wr * 0.3f, face, mz - wr * 0.47f, mz - wr * 0.43f, 0xFF616161);   // disco de freio visível
+        vquad(ox - rr * 0.75f, ox - rr * 0.2f, face, mz + rr * 0.55f, mz + rr * 0.68f, 0x80FFFFFF);   // brilho do cromado no aro (luz vem de cima/trás)
+        vquad(ox - wr * 0.34f, ox - wr * 0.12f, face, mz + wr * 0.39f, mz + wr * 0.42f, 0x22FFFFFF);   // brilho do flanco
     }
 
     // ================================================================ armas
