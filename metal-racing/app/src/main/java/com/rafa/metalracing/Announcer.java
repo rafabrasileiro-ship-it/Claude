@@ -89,6 +89,7 @@ final class Announcer {
         lastSpoken = now; curPrio = prio; lastEnd = now + 1800 + text.length() * 45L;
         String ck = clipFor(text);
         Integer cid = ck != null ? clips.get(ck) : null;
+        if (voiceOn && "reacao_whoa".equals(ck) && Math.random() >= 0.2) return;   // "Whoa!" só em 1 de cada 5 ocorrências
         if (voiceOn && cid != null && pool != null) {
             long last = clipAt.containsKey(ck) ? clipAt.get(ck) : 0L;
             if (now - last > 4000 || prio >= 7) {
