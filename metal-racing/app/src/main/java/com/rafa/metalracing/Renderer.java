@@ -113,6 +113,17 @@ final class Renderer {
             if (!ok) continue;
             pr.add(new float[]{x, y, 1.5f + q.nextFloat() * 3f, 1.5f + q.nextFloat() * 6f, q.nextInt(3), q.nextFloat()});
         }
+        // cenário de fundo do planeta: grandes marcos nas margens da pista
+        for (int i = 0; i < 160; i++) {
+            int k = q.nextInt(t.n);
+            float w = 7f + q.nextFloat() * 8f;
+            float off = (t.halfW + 6f + w * 0.9f + q.nextFloat() * 55f) * (q.nextBoolean() ? 1 : -1);
+            float x = t.px[k] + t.nx[k] * off, y = t.py[k] + t.ny[k] * off;
+            boolean ok = true;
+            for (int j = 0; j < t.n && ok; j += 2) if (Math.hypot(x - t.px[j], y - t.py[j]) < t.halfW + 4f + w * 0.9f) ok = false;
+            if (!ok) continue;
+            pr.add(new float[]{x, y, w, 12f + q.nextFloat() * 22f, 10 + q.nextInt(3), q.nextFloat()});
+        }
         // placas das curvas de 180°: aviso antes da entrada e setas ao longo do lado externo do arco
         for (int h = 0; h < t.hpStart.length; h++) {
             float side = -t.hpDir[h];                       // lado externo: oposto ao centro da curva
@@ -732,8 +743,9 @@ final class Renderer {
                 ax = lpx; ay = lpy; az = lpz;
             }
         }
-        loopBatch(cv, cnt, 0.55f * S, 0xFF1B2024);
-        loopBatch(cv, cnt, 0.2f * S, 0xFF8493A0);
+        loopBatch(cv, cnt, 1.5f * S, 0xFF1B2024);
+        loopBatch(cv, cnt, 0.8f * S, 0xFF6B7A86);
+        loopBatch(cv, cnt, 0.22f * S, 0xFFC5D0D8);
         p.setStyle(Paint.Style.FILL);
     }
 
@@ -798,8 +810,9 @@ final class Renderer {
             screwPt(t, 0f, sd * hw); float ax = lpx, ay = lpy, az = lpz;
             for (int k = 1; k <= N; k++) { screwPt(t, L * k / N, sd * hw); cnt = loopLine(cnt, ax, ay, az, lpx, lpy, lpz); ax = lpx; ay = lpy; az = lpz; }
         }
-        loopBatch(cv, cnt, 0.55f * S, 0xFF1B2024);
-        loopBatch(cv, cnt, 0.2f * S, 0xFF8493A0);
+        loopBatch(cv, cnt, 1.5f * S, 0xFF1B2024);
+        loopBatch(cv, cnt, 0.8f * S, 0xFF6B7A86);
+        loopBatch(cv, cnt, 0.22f * S, 0xFFC5D0D8);
         p.setStyle(Paint.Style.FILL);
     }
 
@@ -1030,6 +1043,7 @@ final class Renderer {
     private void drawProp(Canvas cv, float[] pr, int planet) {
         if (pr.length > 6) { drawSign(cv, pr); return; }
         int type = (int) pr[4];
+        if (type >= 10) { drawScenery(cv, pr, planet, type - 10); return; }
         int col;
         switch (planet) {
             case 0: col = type == 0 ? 0xFF6D4C41 : type == 1 ? 0xFF546E7A : 0xFF8D6E63; break;
@@ -1042,6 +1056,74 @@ final class Renderer {
         float h = pr[3] * (type == 1 ? 1.6f : 1f);
         box(cv, pr[0], pr[1], 0, 0f, pr[2], pr[2], h, col, 1f);
         if (planet == 5 && type != 0) { p.setColor(0x88FFFFFF & col | 0x88000000); }
+    }
+
+    /** Pirâmide/cone de 4 faces: base quadrada de lado w em z0, ápice em z0+h. */
+    void cone(Canvas cv, float cx, float cy, float z0, float w, float h, int color) {
+        float[] ex = {1, -1, -1, 1}, ey = {1, 1, -1, -1};
+        for (int pass = 0; pass < 2; pass++) for (int i = 0; i < 4; i++) {
+            int j = (i + 1) % 4;
+            float mx = (ex[i] + ex[j]) / 2, my = (ey[i] + ey[j]) / 2;
+            boolean front = mx + my > 0;
+            if (front != (pass == 1)) continue;
+            float ax = cx + ex[i] * w / 2, ay = cy + ey[i] * w / 2, bx = cx + ex[j] * w / 2, by = cy + ey[j] * w / 2;
+            float lit = 0.6f + 0.4f * Math.max(0f, -mx * 0.5f + my * 0.2f + 0.6f);
+            poly(cv, shade(color, front ? lit : 0.5f), sx(ax, ay), sy(ax, ay, z0), sx(bx, by), sy(bx, by, z0), sx(cx, cy), sy(cx, cy, z0 + h));
+        }
+    }
+
+    /** Cenário ao fundo, por planeta. pr = {x, y, largura, altura, tipo+10, aleatório}. */
+    private void drawScenery(Canvas cv, float[] pr, int planet, int k) {
+        float x = pr[0], y = pr[1], w = pr[2], h = pr[3], rn = pr[5];
+        switch (planet) {
+            case 0:   // Chem VI: fundição — chaminés e galpões com janelas em brasa
+                if (k == 0) {
+                    box(cv, x, y, 0, 0f, w * 0.5f, w * 0.5f, h * 1.3f, 0xFF6D4C41, 1f);
+                    box(cv, x, y, h * 1.3f, 0f, w * 0.56f, w * 0.56f, 1.2f, 0xFF212121, 1f);
+                    p.setStyle(Paint.Style.FILL); p.setColor(0x55555555);
+                    float t0 = (float) (texT * 0.4 + rn * 6) % 1f;
+                    for (int q = 0; q < 3; q++) { float tt = (t0 + q / 3f) % 1f; float cx = sx(x, y), cy = sy(x, y, h * 1.3f + 2 + tt * 14); oval(cv, cx - (1.5f + tt * 3) * S, cy - (1f + tt * 2) * S, cx + (1.5f + tt * 3) * S, cy + (1f + tt * 2) * S); }
+                } else {
+                    box(cv, x, y, 0, 0f, w * 1.6f, w, h * 0.45f, 0xFF546E7A, 1f);
+                    box(cv, x, y, h * 0.45f, 0f, w * 1.7f, w * 1.1f, 0.8f, 0xFF37474F, 1f);
+                    for (int q = -1; q <= 1; q++) box(cv, x + q * w * 0.4f, y - w * 0.51f, h * 0.12f, 0f, w * 0.22f, 0.2f, h * 0.2f, 0xFFFF9800, 1.3f);
+                }
+                break;
+            case 1:   // Drakonis: vulcões com cratera de lava
+                cone(cv, x, y, 0, w * 2.4f, h * 1.1f, 0xFF3E2723);
+                box(cv, x, y, h * 1.1f - 1f, 0f, w * 0.5f, w * 0.5f, 1.4f, 0xFFFF5A00, 1.5f);
+                break;
+            case 2:   // Nho: espigões de gelo
+                cone(cv, x, y, 0, w * 1.6f, h * 1.3f, 0xFFE3F2FD);
+                cone(cv, x + w * 0.9f, y - w * 0.4f, 0, w, h * 0.8f, 0xFF81D4FA);
+                break;
+            case 3:   // Bogmire: árvores mortas e juncos
+                box(cv, x, y, 0, 0f, 1.1f, 1.1f, h * 0.7f, 0xFF4E342E, 1f);
+                box(cv, x, y, h * 0.55f, 0f, w * 0.9f, w * 0.9f, w * 0.5f, 0xFF33691E, 1f);
+                box(cv, x + 1.5f, y - 1f, h * 0.7f, 0f, w * 0.6f, w * 0.6f, w * 0.4f, 0xFF558B2F, 1f);
+                break;
+            case 4:   // New Mojave: mesas e cactos
+                if (k == 2) {
+                    box(cv, x, y, 0, 0f, 1.2f, 1.2f, h * 0.5f, 0xFF558B2F, 1f);
+                    box(cv, x + 1.5f, y, h * 0.2f, 0f, 1.5f, 0.8f, 0.8f, 0xFF558B2F, 1f);
+                    box(cv, x + 2f, y, h * 0.2f, 0f, 0.8f, 0.8f, h * 0.22f, 0xFF558B2F, 1f);
+                } else {
+                    box(cv, x, y, 0, 0f, w * 2f, w * 1.6f, h * 0.5f, 0xFF8E4A2A, 1f);
+                    box(cv, x, y, h * 0.5f, 0f, w * 1.5f, w * 1.2f, h * 0.2f, 0xFFBF6B3C, 1f);
+                    box(cv, x, y, h * 0.7f, 0f, w * 1.0f, w * 0.8f, h * 0.12f, 0xFFD98E5F, 1f);
+                }
+                break;
+            default:  // Inferno Prime: torres de néon e arquibancada do coliseu
+                if (k == 0) {
+                    box(cv, x, y, 0, 0f, w * 0.7f, w * 0.7f, h * 1.4f, 0xFF1A1030, 1f);
+                    int neon = rn < 0.5f ? 0xFFFF00E5 : 0xFF00E5FF;
+                    for (int q = 1; q < 6; q++) box(cv, x, y, h * 1.4f * q / 6f, 0f, w * 0.76f, w * 0.76f, 0.35f, neon, 1.4f);
+                } else {
+                    for (int q = 0; q < 4; q++) box(cv, x, y, q * h * 0.18f, 0f, w * (3f - q * 0.4f), w * (1.6f - q * 0.2f), h * 0.18f, q % 2 == 0 ? 0xFF2A2440 : 0xFF3B2A66, 1f);
+                    box(cv, x, y, h * 0.72f, 0f, w * 1.6f, w * 0.3f, 0.4f, 0xFFFF00E5, 1.4f);
+                }
+                break;
+        }
     }
 
     // ---------------------------------------------------------------- caixas e carros

@@ -73,15 +73,15 @@ final class Race {
     Car addCar(Car c, int gridPos) {
         cars.add(c);
         int row = gridPos / 2, col = gridPos % 2;
-        int idx = track.wrap(-4 - row * 3);
-        float off = col == 0 ? -4f : 4f;
+        int idx = track.wrap(-4 - Math.round(row * 4.5f));
+        float off = col == 0 ? -4.5f : 4.5f;
         float h = track.headingAt(idx);
         c.refill(pl);
         c.place(track.px[idx] + track.nx[idx] * off, track.py[idx] + track.ny[idx] * off, h);
         c.idx = idx;
         if (track.globe) { c.globeReset(); c.update(0f, track, pl, false); return c; }
         track.project(c.x, c.y, -1, c.pr);
-        c.lastF = c.pr.idxF; c.progress = -(float) (4 + row * 3) ; c.lastSafe = idx;
+        c.lastF = c.pr.idxF; c.progress = -(float) (4 + Math.round(row * 4.5f)) ; c.lastSafe = idx;
         c.invuln = 0;
         return c;
     }

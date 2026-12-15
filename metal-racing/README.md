@@ -88,6 +88,11 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v56
+- Largada: distância longitudinal entre os carros +50% (3 m → 4,5 m) e a lateral aumentada (4 → 4,5 m do eixo), de modo que o vão entre carros iguala o vão do carro ao muro.
+- Looping e parafuso: trilhos laterais de metal bem mais grossos, com realce claro.
+- Cenário ao fundo por planeta: fundição com chaminés e galpões (Chem VI), vulcões (Drakonis), espigões de gelo (Nho), árvores mortas (Bogmire), mesas e cactos (New Mojave), torres de néon e arquibancadas (Inferno Prime).
+
 ### v55
 - "Whoa!" do Larry agora toca só em 1 de cada 5 ocorrências (a legenda continua aparecendo).
 
