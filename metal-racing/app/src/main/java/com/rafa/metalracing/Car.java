@@ -17,6 +17,7 @@ final class Car {
     float[] tireSurf = new float[4];
     float tireLong;
     float aiSpeedScale = 1f;
+    boolean spiralFail;   // caiu da fita de ponta-cabeça por falta de velocidade
 
     // estado
     float x, y, z, vz, yaw, vx, vy;
@@ -278,6 +279,10 @@ final class Car {
             else { z = ngz; climb = dt > 0 ? (ngz - prevZ) / dt : 0f; if (climb < 0) climb = 0; }
         }
         if (grounded && z > lv - 0.5f) climbDecay(dt);
+        if (alive && grounded && tr.kind == 3 && Math.abs(pr.d) < tr.halfW + 1f) {   // espiral: de ponta-cabeça só a velocidade segura o carro na fita
+            float cph = (float) Math.cos(tr.rollAt(pr));
+            if (cph < -0.15f && speed() < Math.min(Track.spiralVmin(g), 0.8f * maxSpd) * (float) Math.sqrt(-cph)) { fell = true; spiralFail = true; hp = 0; }
+        }
         if (alive && (z < lv - 7f || (overWall && z < lv - 1.2f))) { fell = true; hp = 0; }
 
         // paredes
@@ -311,7 +316,7 @@ final class Car {
                 }
             }
         }
-        if (grounded && zone != Track.GAP && zone != Track.RAMP && z > lv - 0.5f && !loopFail && !tr.inLoopZone(idx)) lastSafe = idx;
+        if (grounded && zone != Track.GAP && zone != Track.RAMP && tr.roll[idx] == 0f && z > lv - 0.5f && !loopFail && !tr.inLoopZone(idx)) lastSafe = idx;
 
         // progresso
         float d = pr.idxF - lastF;

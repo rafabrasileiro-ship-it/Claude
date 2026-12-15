@@ -43,7 +43,10 @@ final class AI {
         float cornerV = maxK < 1e-4f ? 999f : (float) Math.sqrt(52f * Math.max(0.3f, c.latGrip * (c.surface == Track.ICE ? 0.5f : 1f)) / maxK);
         float target = Math.min(c.maxSpd * 1.1f, cornerV);
         if (ramp) target = c.maxSpd * 1.1f;
-        if (Math.abs(err) > 0.7f) target = Math.min(target, 22f);
+        if (t.kind == 3) {   // espiral de ponta-cabeça: entra com velocidade para não cair da fita
+            for (int k = -2; k < 22; k++) if (t.roll[(c.idx + k + n) % n] != 0f) { target = Math.max(target, Math.min(Track.spiralVmin(26f * r.pl.gravity) * 1.25f, c.maxSpd * 1.05f)); break; }
+        }
+        if (Math.abs(err) > 0.7f && t.roll[c.idx] == 0f) target = Math.min(target, 22f);
         c.throttle = sp < target ? 1f : 0f;
         c.brake = sp > target + 3f ? Math.min(1f, (sp - target) / 12f) : 0f;
 

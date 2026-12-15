@@ -239,6 +239,15 @@ final class Track {
      * Reta superior (nível 0) → curva em espiral para a esquerda de 270° + 90° para a direita, descendo TL_H → reta inferior, exatamente
      * embaixo da superior → curva simétrica (270° à direita + 90° à esquerda) que sobe de volta. Devolve {x[], y[], nível[]} a cada SPACING m.
      */
+    /** Velocidade mínima (m/s) para o carro continuar colado à fita de ponta-cabeça na espiral: v² ≈ 0,64·g·R (a força centrípeta da curva o mantém na pista). */
+    static float spiralVmin(float g) { return (float) Math.sqrt(g * TL_R) * 0.8f; }
+
+    /** Giro da fita (rad) na posição idxF entre as amostras (interpolado). */
+    float rollAt(Proj p) {
+        int i0 = wrap(p.idx), i1 = wrap(p.idx + (p.idxF >= p.idx ? 1 : -1));
+        return roll[i0] + (roll[i1] - roll[i0]) * Math.abs(p.idxF - p.idx);
+    }
+
     private static float[][] twoLevel() {
         final float R = TL_R, L = TL_L, PI = (float) Math.PI, a1 = (1.5f + 2f * TL_LOOPS) * PI * R, a2 = 0.5f * PI * R;
         final float[] len = {L, a1, a2, L, a1, a2}, turn = {0, 1, -1, 0, -1, 1};

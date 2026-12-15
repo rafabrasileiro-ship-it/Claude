@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v43
+- **Física da espiral** (pista DOIS NÍVEIS): de ponta-cabeça só a velocidade segura o carro na fita. Abaixo de cerca de 97 km/h (v² ≥ 0,64·g·R, limitado a 80% da velocidade máxima do carro) o carro se solta, explode ("SEM VELOCIDADE NA ESPIRAL!") e renasce antes da espiral. A exigência cresce com o giro da fita (zero com as rodas para baixo). Os bots aceleram antes de entrar na espiral.
+
 ### v42
 - Pista **DOIS NÍVEIS**: nas espirais helicoidais a fita gira 360° em torno do eixo; o carro roda de ponta-cabeça no meio da espiral (face de baixo da pista mais escura) e volta ao normal na saída.
 

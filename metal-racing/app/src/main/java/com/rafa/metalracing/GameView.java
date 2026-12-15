@@ -1419,7 +1419,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             int n = (int) Math.ceil(race.countdown);
             hint(c, n > 0 ? String.valueOf(n) : "GO!", 0xFFFFD54F, 40);
         } else if (race.time < 1.2f) hint(c, "VAI!", 0xFF69F0AE, 36);
-        if (!me.alive) hint(c, me.fell ? "FORA DA PISTA!" : me.loopCrash && race.track.globe ? "BATEU NA GAIOLA!" : "DESTRUÍDO!", 0xFFFF5252);
+        if (!me.alive) hint(c, me.spiralFail ? "SEM VELOCIDADE NA ESPIRAL!" : me.fell ? "FORA DA PISTA!" : me.loopCrash && race.track.globe ? "BATEU NA GAIOLA!" : "DESTRUÍDO!", 0xFFFF5252);
         if (me.finished) hint(c, "BANDEIRADA! " + ordinal(me.place), 0xFFFFD54F);
         if (me.alive && me.speed() > 6 && race.phase == 1 && !race.track.globe) {
             int i = me.idx; float dot = (me.vx * race.track.tx[i] + me.vy * race.track.ty[i]) / me.speed();
