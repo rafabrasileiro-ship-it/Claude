@@ -56,7 +56,7 @@ final class CarArt {
             case Catalog.SH_HALFTRACK: set(sp, 5.4f, 2.45f, 0.85f, 0.18f, 0.55f, GH_HTRACK); sp.armored = true; sp.tracks = true; sp.trackA = -0.47f; sp.trackB = 0.04f;
                                     sp.axles = new float[]{0.33f}; sp.wheelR = 1.0f; sp.wheelW = 0.6f; sp.ride = 0.5f; break;
             case Catalog.SH_HOVER:  set(sp, 4.6f, 2.30f, 0.50f, -0.02f, 0.45f, GH_WEDGE); sp.gw = 0.55f; sp.hover = true; sp.axles = new float[0]; sp.ride = 0.75f; break;
-            case Catalog.SH_TRACTOR: set(sp, 7.4f, 2.5f, 0.95f, 0.30f, 1.05f, GH_TRACTOR); sp.tractor = true; sp.axles = new float[]{-0.46f, -0.28f, 0.335f}; sp.wheelR = 1.15f; sp.wheelW = 0.7f; sp.ride = 0.85f; sp.gunLow = true; break;
+            case Catalog.SH_TRACTOR: set(sp, 7.4f, 2.5f, 0.95f, 0.30f, 1.05f, GH_TRACTOR); sp.tractor = true; sp.axles = new float[]{-0.46f, -0.28f, 0.335f}; sp.wheelR = 1.3f; sp.wheelW = 0.76f; sp.ride = 1.0f; sp.gunLow = true; break;
             case Catalog.SH_JET:    set(sp, 7.6f, 2.5f, 0.78f, 0.31f, 0.55f, GH_JET); sp.jet = true; sp.axles = new float[]{-0.30f, 0.36f}; sp.wheelR = 0.5f; sp.wheelW = 0.34f; sp.ride = 1.15f; sp.bwF = 0.86f; break;
             default:                set(sp, 4.4f, 2.20f, 0.70f, 0.15f, 0.85f, GH_SEDAN); break;
         }
@@ -788,7 +788,17 @@ final class CarArt {
                 for (int k = 0; k < 10; k++) { float px = xa + (k + 0.5f) * tl / 10f; vquad(px - 0.04f, px + 0.04f, fo, gz + wr * 0.85f, gz + wr * 0.95f, 0xFF455A64); }
             }
         }
-        for (float a : sp.axles) for (int dd = 0; dd < (sp.tractor && a < 0 ? 2 : 1); dd++) {   // truque traseiro do cavalo: rodado duplo
+                if (sp.tractor) {   // para-lamas laranja do truque: cobre só o terço superior da banda de rodagem (laterais dos pneus livres)
+            float R = wr * 0.5f, mzF = gz + wr / 2f, topF = gz + wr;
+            float wTot = 2 * ww + 0.06f + 0.05f, cy = side * (inner + (2 * ww + 0.06f) / 2f);
+            float xa0 = sp.axles[0] * L, xa1 = sp.axles[1] * L, ex = 0.94f * R;
+            float xm = (xa0 + xa1) / 2f, ln = Math.abs(xa1 - xa0) + 2 * ex + 0.12f;
+            box(topF + 0.03f, xm, cy, ln, wTot, 0.1f, body);
+            for (float xe : new float[]{xa0 - ex - 0.04f, xa1 + ex + 0.04f})
+                box(mzF + R / 3f, xe, cy, 0.1f, wTot, topF + 0.13f - (mzF + R / 3f), body);
+            box(mzF + R / 3f, xm, cy, 0.1f, wTot, 0.04f, Renderer.shade(body, 0.6f));
+        }
+for (float a : sp.axles) for (int dd = 0; dd < (sp.tractor && a < 0 ? 2 : 1); dd++) {   // truque traseiro do cavalo: rodado duplo
             float ox = a * L, dOff = dd * (ww + 0.06f);
             float oy = oy0 + side * dOff, face = face0 + side * dOff;
             float mz = gz + wr / 2f;

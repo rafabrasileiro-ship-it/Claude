@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v72
+- Jacaré: pneus e rodas ainda maiores (raio 1,3) e para-lamas laranjas sobre o truque traseiro, cobrindo só o terço superior da banda de rodagem (laterais dos pneus livres).
+
 ### v71
 - Jacaré com pneus e rodas maiores (raio 0,92 -> 1,15) e para-lamas traseiros reposicionados.
 
