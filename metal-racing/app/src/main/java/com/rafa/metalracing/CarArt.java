@@ -342,7 +342,7 @@ final class CarArt {
         cabin();                                     // 5. cabine / cockpit
         if (frontNear) { roofItems(); hoodItems(); } // 6. teto e capô
         else { roofItems(); deckItems(); }
-        if (frontNear) frontEnd(true); else rearEnd(true);     // 7. ponta próxima
+        if (frontNear) { frontEnd(true); hoodGun(); } else rearEnd(true);     // 7. ponta próxima
         if (sp.jet) { if (frontNear) jetNose(); else jetRear(); jetDetails(); }
         sideGroup(ns, true);                         // 8. lado da câmera
     }
@@ -1355,10 +1355,13 @@ final class CarArt {
                 strip(ha, hbx, yy, 0.018f, hoodZ(ha) + 0.012f, hoodZ(hbx) + 0.012f, 0x66000000);   // vincos do capô
             }
         }
-        if (!sp.gunLow) {
-            float ox = nose - 0.6f;
-            frontWeapon(ox, hoodZ(ox) + 0.01f);
-        }
+        if (!frontNear) hoodGun();   // de frente para a câmera a arma é pintada depois da ponta (faróis e grade), para não ser encoberta por ela
+    }
+
+    private void hoodGun() {
+        if (sp.gunLow || sp.jet) return;
+        float ox = 0.5f * L - 0.6f;
+        frontWeapon(ox, hoodZ(ox) + 0.01f);
     }
 
     /** Arma frontal: M60 7,62 (simples ou dupla) ou Vulcan .50 BMG rotativa (simples ou dupla). */

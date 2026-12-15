@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v82
+- Corrigido: os canos da Vulcan (e das outras armas de capô) não são mais encobertos pelos faróis e pela grade quando o carro está de frente para a câmera.
+
 ### v81
 - Armas com canos cilíndricos: M60 (cano, camisa e quebra-chamas), mísseis, morteiro (tubo inclinado) e tubos do flak.
 - Vulcan: 6 canos cilíndricos em torno de um eixo central, que giram enquanto a arma dispara (e desaceleram ao parar).
