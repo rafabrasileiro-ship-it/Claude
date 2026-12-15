@@ -88,6 +88,10 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v80
+- Jacaré: capô mais alto e totalmente plano; o topo fica na altura da base da janela lateral e do para-brisa.
+- Todos os carros: vidros mais escuros e opacos (sem aparência transparente nas janelas inclinadas).
+
 ### v79
 - Black Baron virou **Opala**: cupê de duas portas dos anos 80 (grade larga com frisos, para-choque cromado, faixa de lanternas, friso lateral).
 - Grand Duke virou **Maverick**: cupê dos anos 70 (grade trapezoidal, faróis redondos, friso lateral).

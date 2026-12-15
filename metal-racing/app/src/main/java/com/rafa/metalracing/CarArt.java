@@ -17,7 +17,7 @@ final class CarArt {
 
     // ================================================================ especificação das carrocerias
     static final class Spec {
-        float L, W, hb, hoodStart, hoodF, gw = 0.80f, bwF = 0.92f;
+        float hoodUp, L, W, hb, hoodStart, hoodF, gw = 0.80f, bwF = 0.92f;
         float[][] segs;             // faixas do corpo (calculadas uma vez)
         float[][] gh;               // perfil da cabine {x (fração), altura acima da cintura}; null = aberto
         float[] axles = {-0.31f, 0.31f};
@@ -35,7 +35,7 @@ final class CarArt {
     private static final float[][] GH_MAVERICK = {{-0.36f, 0.08f}, {-0.23f, 0.52f}, {-0.05f, 0.52f}, {0.12f, 0f}};
     private static final float[][] GH_WEDGE = {{-0.34f, 0f}, {-0.20f, 0.42f}, {-0.04f, 0.42f}, {0.12f, 0f}};
     private static final float[][] GH_JET = {{0.02f, 0f}, {0.09f, 0.62f}, {0.19f, 0.62f}, {0.31f, 0f}};
-    private static final float[][] GH_TRACTOR = {{-0.14f, 1.5f}, {0.17f, 1.5f}, {0.26f, 0.15f}, {0.30f, 0f}};
+    private static final float[][] GH_TRACTOR = {{-0.14f, 1.5f}, {0.20f, 1.5f}, {0.30f, 0.52f}};
     private static final float[][] GH_TRUCK = {{0.12f, 0.85f}, {0.36f, 0.85f}, {0.44f, 0.20f}};
     private static final float[][] GH_HTRACK = {{-0.14f, 0.55f}, {0.08f, 0.55f}, {0.18f, 0.28f}};
 
@@ -60,7 +60,7 @@ final class CarArt {
             case Catalog.SH_HALFTRACK: set(sp, 5.4f, 2.45f, 0.85f, 0.18f, 0.55f, GH_HTRACK); sp.armored = true; sp.tracks = true; sp.trackA = -0.47f; sp.trackB = 0.04f;
                                     sp.axles = new float[]{0.33f}; sp.wheelR = 1.0f; sp.wheelW = 0.6f; sp.ride = 0.5f; break;
             case Catalog.SH_HOVER:  set(sp, 4.6f, 2.30f, 0.50f, -0.02f, 0.45f, GH_WEDGE); sp.gw = 0.55f; sp.hover = true; sp.axles = new float[0]; sp.ride = 0.75f; break;
-            case Catalog.SH_TRACTOR: set(sp, 7.4f, 2.5f, 0.95f, 0.30f, 1.0f, GH_TRACTOR); sp.tractor = true; sp.gw = 0.92f; sp.axles = new float[]{-0.412f, -0.223f, 0.335f}; sp.wheelR = 1.3f; sp.wheelW = 0.76f; sp.ride = 1.0f; sp.gunLow = true; break;
+            case Catalog.SH_TRACTOR: set(sp, 7.4f, 2.5f, 0.95f, 0.30f, 1.0f, GH_TRACTOR); sp.tractor = true; sp.hoodUp = 0.52f; sp.gw = 0.92f; sp.axles = new float[]{-0.412f, -0.223f, 0.335f}; sp.wheelR = 1.3f; sp.wheelW = 0.76f; sp.ride = 1.0f; sp.gunLow = true; break;
             case Catalog.SH_JET:    set(sp, 7.6f, 2.5f, 0.78f, 0.31f, 0.55f, GH_JET); sp.jet = true; sp.axles = new float[]{-0.30f, 0.36f}; sp.wheelR = 0.5f; sp.wheelW = 0.34f; sp.ride = 1.15f; sp.bwF = 0.86f; break;
             default:                set(sp, 4.4f, 2.20f, 0.70f, 0.15f, 0.85f, GH_SEDAN); break;
         }
@@ -85,7 +85,7 @@ final class CarArt {
         else {
             float nose = 0.5f * sp.L, ox = sp.gunLow ? nose + 0.15f : nose - 0.6f;
             fwd = ox + tip; lat = Catalog.isDual(weapon) ? side * sp.W * 0.26f : 0f;
-            float hz = sp.hb;
+            float hz = sp.hb + sp.hoodUp;
             if (!sp.gunLow) { float a = sp.hoodStart * sp.L, b = 0.5f * sp.L; if (ox > a) hz = sp.hb + (sp.hb * sp.hoodF - sp.hb) * Math.min(1f, (ox - a) / Math.max(0.01f, b - a)); z = sp.ride + hz + 0.3f; }
             else z = sp.ride + sp.hb * 0.25f + 0.3f;
         }
@@ -275,7 +275,7 @@ final class CarArt {
     }
 
     // ================================================================ carro
-    private static final int GLASS = 0xFF1E2F40, GLASS_TOP = 0xFF7FB2E5, GLASS_REAR = 0xFF5C8DB5;
+    private static final int GLASS = 0xFF1E2F40, GLASS_TOP = 0xFF4A7BA6, GLASS_REAR = 0xFF3C6788;
     private static final int GUN = 0xFF37474F, GUN_DARK = 0xFF263238, STEEL = 0xFF90A4AE, CHROME = 0xFFCFD8DC, TIRE = 0xFF1A1A1A;
 
     // estado do carro corrente
@@ -349,6 +349,7 @@ final class CarArt {
     // ---------------------------------------------------------------- cintura
     private float hoodZ(float ox) {
         float a = sp.hoodStart * L, b = 0.5f * L;
+        if (sp.tractor) return base + hb + (ox > a ? sp.hoodUp : 0f);
         if (ox <= a) return base + hb;
         float t = Math.min(1f, (ox - a) / Math.max(0.01f, b - a));
         return base + hb + (hb * sp.hoodF - hb) * t;
@@ -711,10 +712,10 @@ final class CarArt {
         if (frontNear) trTail(false); else trNose(false);      // 2. ponta distante
         if (frontNear) {
             trDeck(); deckItems(); trFifthWheel(); trStacks();  // 3. chassi traseiro (o mais distante) e o que fica sobre ele
-            trBelt(); trCab(); trRoof();                        // 4. cintura + capô, cabine e teto
+            trBelt(); trCab(); trHood(); trRoof();              // 4. cintura, cabine, capô (à frente da cabine) e teto
             trNose(true);                                       // 5. ponta próxima
         } else {
-            trBelt(); trCab(); trRoof();
+            trBelt(); trHood(); trCab(); trRoof();
             trDeck(); trStacks(); trFifthWheel(); deckItems();
             trTail(true);
         }
@@ -994,11 +995,18 @@ final class CarArt {
     private void trBelt() {
         float xa = sp.gh[0][0] * L, xb = 0.5f * L, hz = base + hb, hs = sp.hoodStart * L;
         prism(base, (xa + xb) / 2f, 0, xb - xa, bw, hb, hb, body, Renderer.shade(body, 1.04f), 1f);
-        float zt = hz + 0.01f;
-        strip(hs, xb - 0.06f, 0, W * 0.15f, zt, zt, slot);
-        for (int v = 0; v < 3; v++) strip(hs + 0.15f + v * 0.16f, hs + 0.22f + v * 0.16f, 0, W * 0.3f, zt + 0.004f, zt + 0.004f, Renderer.shade(body, 0.55f));   // grade de ventilação
         float oy = ns * (bw / 2f + 0.005f);
         vquad(xa, xb, oy, base, base + 0.09f, Renderer.shade(body, 0.45f));                     // soleira
+    }
+
+    /** Capô alto e plano: o topo fica na altura da base da janela lateral e do para-brisa. */
+    private void trHood() {
+        float xb = 0.5f * L, hs = sp.hoodStart * L, up = sp.hoodUp, z0 = base + hb, hz = z0 + up;
+        prism(z0, (hs + xb) / 2f, 0, xb - hs, bw, up, up, body, Renderer.shade(body, 1.04f), 1f);
+        float zt = hz + 0.01f;
+        strip(hs + 0.1f, xb - 0.06f, 0, W * 0.15f, zt, zt, slot);
+        for (int v = 0; v < 3; v++) strip(hs + 0.15f + v * 0.16f, hs + 0.22f + v * 0.16f, 0, W * 0.3f, zt + 0.004f, zt + 0.004f, Renderer.shade(body, 0.55f));   // grade de ventilação
+        float oy = ns * (bw / 2f + 0.005f);
         vquad(hs + 0.1f, xb - 0.15f, oy, hz - 0.36f, hz - 0.30f, TR_CREAM);                     // friso creme do capô
         vquad(hs + 0.1f, xb - 0.15f, oy, hz - 0.12f, hz - 0.09f, Renderer.shade(body, 0.6f));   // vinco
         for (int v = 0; v < 4; v++) { float px = hs + 0.3f + v * 0.12f; vquad(px, px + 0.05f, oy, hz - 0.28f, hz - 0.16f, Renderer.shade(body, 0.5f)); }   // aletas laterais do capô
@@ -1065,7 +1073,7 @@ final class CarArt {
 
     // ---- pontas
     private void trNose(boolean visible) {
-        float nose = 0.5f * L, hz = base + hb * sp.hoodF;
+        float nose = 0.5f * L, hz = base + hb * sp.hoodF + sp.hoodUp;
         if (!visible) frontWeapon(nose + 0.15f, base + hb * 0.25f);
         box(base + 0.02f, nose + 0.1f, 0, 0.34f, bw, 0.3f, TR_CHROME);                           // para-choque largo
         box(base - 0.2f, nose + 0.06f, 0, 0.2f, bw * 0.96f, 0.14f, STEEL);                       // barra inferior
