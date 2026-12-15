@@ -24,7 +24,7 @@ import java.util.Random;
 
 /** Loop do jogo, máquina de estados, telas (menu/garagem/lobby/…), HUD e controles multitoque. */
 final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runnable, Race.Listener {
-    enum St { PILOT, MENU, CAMPAIGN, PICK_CAR, PICK_WEAPON, WORKSHOP, LOBBY, SETTINGS, RACE, PODIUM }
+    enum St { TESTS, PILOT, MENU, CAMPAIGN, PICK_CAR, PICK_WEAPON, WORKSHOP, LOBBY, SETTINGS, RACE, PODIUM }
     // controles
     static final int C_L = 0, C_R = 1, C_GAS = 2, C_BRK = 3, C_FIRE = 4, C_ORD = 5, C_REAR = 6, C_UTIL = 7, C_PAUSE = 8, C_COUNT = 9;
 
@@ -165,7 +165,8 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             case PICK_CAR: go(pickMode == 0 ? St.MENU : St.WORKSHOP); return true;
             case PICK_WEAPON: if (pickMode == 0) go(St.PICK_CAR); else go(St.WORKSHOP); return true;
             case WORKSHOP: if (save.sandbox) { save.sync(); if (net != null) net.setLoadout(save.lo.copy()); go(St.LOBBY); } else go(preRace ? St.CAMPAIGN : St.MENU); return true;
-            case PILOT: pilotView = -1; go(St.CAMPAIGN); return true;
+            case TESTS: go(St.MENU); return true;
+            case PILOT: pilotView = -1; pilotPre = false; go(St.CAMPAIGN); return true;
             default: go(st == St.PODIUM && mode == 0 ? St.CAMPAIGN : St.MENU); return true;
         }
     }
@@ -625,6 +626,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
                     case MENU: drawMenu(c); break;
                     case CAMPAIGN: drawCampaign(c); break;
                     case PILOT: drawPilot(c); break;
+                    case TESTS: drawTests(c); break;
                     case PICK_CAR: drawPickCar(c); break;
                     case PICK_WEAPON: drawPickWeapon(c); break;
                     case WORKSHOP: drawWorkshop(c); break;
@@ -748,12 +750,13 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         text(c, "Combate • Corrida • Heavy Metal", 8 * dp, (ty + 22) * dp, 14, 0xFFFFAB91, Paint.Align.LEFT);
         text(c, money(save.cash), 8 * dp, (ty + 46) * dp, 20, 0xFF69F0AE, Paint.Align.LEFT);
         // 4 botões na vertical: a altura se ajusta ao espaço que sobra (celulares de 360 dp de altura)
-        float g = 8 * dp, y0 = (ty + 60) * dp, bw = Math.min(300 * dp, W * 0.46f), x = 6 * dp;
-        float bh = Math.max(34 * dp, Math.min(50 * dp, (H - y0 - 3 * g) / 4f));
+        float g = 6 * dp, y0 = (ty + 54) * dp, bw = Math.min(300 * dp, W * 0.46f), x = 6 * dp;
+        float bh = Math.max(24 * dp, Math.min(48 * dp, (H - y0 - 4 * g - 4 * dp) / 5f));
         if (button(c, save.started ? "CAMPANHA" : "NOVA CAMPANHA", x, y0, bw, bh, 0xFFD84315)) { if (save.started) go(St.CAMPAIGN); else startNewGame(); }
         if (button(c, "MULTIPLAYER (1-4)", x, y0 + (bh + g), bw, bh, 0xFF1565C0)) { lobbyMode = 0; closeNet(); go(St.LOBBY); }
         if (button(c, "OFICINA", x, y0 + (bh + g) * 2, bw, bh, 0xFF6A1B9A)) { if (save.started) openWorkshop(false); else startNewGame(); }
-        if (button(c, "CONFIGURAÇÕES", x, y0 + (bh + g) * 3, bw, bh, 0xFF455A64)) go(St.SETTINGS);
+        if (button(c, "PISTA DE TESTES", x, y0 + (bh + g) * 3, bw, bh, 0xFF00897B)) go(St.TESTS);
+        if (button(c, "CONFIGURAÇÕES", x, y0 + (bh + g) * 4, bw, bh, 0xFF455A64)) go(St.SETTINGS);
         text(c, "♪ " + music.title(), W - 4 * dp, H - 4 * dp, 12, 0xFFBDBDBD, Paint.Align.RIGHT);
     }
 
@@ -771,7 +774,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         // 3 linhas × 2 colunas de botões, encostadas embaixo (cabem em 320 dp de altura)
         float g = 8 * dp, bh = Math.max(38 * dp, Math.min(46 * dp, H * 0.13f)), bw = Math.min(270 * dp, W * 0.42f);
         float y0 = Math.min(H - (3 * bh + 2 * g), Math.max(156 * dp, H * 0.5f));
-        if (button(c, "PRÓXIMA CORRIDA ▶", x, y0, bw, bh, 0xFFD84315)) openWorkshop(true);
+        if (button(c, "PRÓXIMA CORRIDA ▶", x, y0, bw, bh, 0xFFD84315)) { pilotPre = true; pilotView = -1; go(St.PILOT); }
         float hb = (bw - 8 * dp) / 2;
         if (button(c, "OFICINA", x, y0 + bh + g, hb, bh, 0xFF6A1B9A)) openWorkshop(false);
         if (button(c, "PILOTO", x + hb + 8 * dp, y0 + bh + g, hb, bh, 0xFF00838F)) go(St.PILOT);
@@ -782,14 +785,23 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             if (button(c, "◀ Planeta", x2, y0, hw, bh, 0xFF37474F) && save.planet > 0) { save.planet--; save.div = 0; save.race = 0; save.points = 0; save.save(); }
             if (button(c, "Planeta ▶", x2 + hw + 8 * dp, y0, hw, bh, 0xFF37474F) && save.planet < save.maxPlanet) { save.planet++; save.div = 0; save.race = 0; save.points = 0; save.save(); }
         }
-        float hw2 = (w2 - 8 * dp) / 2;
-        if (button(c, "PISTA DE TESTE", x2, y0 + bh + g, hw2, bh, 0xFF00897B)) startRace(1);
-        if (button(c, "DOIS NÍVEIS", x2 + hw2 + 8 * dp, y0 + bh + g, hw2, bh, 0xFF00695C)) startRace(4);
-        if (button(c, "GLOBO DA MORTE", x2, y0 + (bh + g) * 2, hw2, bh, 0xFFB71C1C)) startRace(3);
-        if (button(c, "DRIFT", x2 + hw2 + 8 * dp, y0 + (bh + g) * 2, hw2, bh, 0xFFE65100)) startRace(5);
+    }
+
+    // ---------------------------------------------------------------- PISTA DE TESTES
+    void drawTests(Canvas c) {
+        float x = 6 * dp, g = 8 * dp, bw = Math.min(300 * dp, W * 0.46f);
+        text(c, "PISTA DE TESTES", x, 34 * dp, 28, 0xFFFFFFFF, Paint.Align.LEFT);
+        text(c, "Pistas para testar a física, fora da campanha.", x, 56 * dp, 13, 0xFFB0BEC5, Paint.Align.LEFT);
+        float y0 = 72 * dp, bh = Math.max(34 * dp, Math.min(46 * dp, (H - y0 - 5 * g) / 5f));
+        if (button(c, "PISTA DE TESTE (looping/espiral)", x, y0, bw, bh, 0xFF00897B)) startRace(1);
+        if (button(c, "DOIS NÍVEIS", x, y0 + (bh + g), bw, bh, 0xFF00695C)) startRace(4);
+        if (button(c, "GLOBO DA MORTE", x, y0 + (bh + g) * 2, bw, bh, 0xFFB71C1C)) startRace(3);
+        if (button(c, "DRIFT", x, y0 + (bh + g) * 3, bw, bh, 0xFFE65100)) startRace(5);
+        if (button(c, "VOLTAR", x, y0 + (bh + g) * 4, bw, bh, 0xFF455A64)) go(St.MENU);
     }
 
     // ---------------------------------------------------------------- PILOTO
+    boolean pilotPre;   // escolha de piloto antes da corrida
     int pilotView = -1;
     final RectF pilotR = new RectF();
 
@@ -821,8 +833,8 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         float g = 8 * dp, bh = Math.max(38 * dp, Math.min(46 * dp, H * 0.13f)), hw = (w - g) / 2, y0 = H - (2 * bh + g) - 8 * dp;
         if (button(c, "◀ ANTERIOR", x, y0, hw, bh, 0xFF37474F)) pilotView = (pilotView + Pilots.ALL.length - 1) % Pilots.ALL.length;
         if (button(c, "PRÓXIMO ▶", x + hw + g, y0, hw, bh, 0xFF37474F)) pilotView = (pilotView + 1) % Pilots.ALL.length;
-        if (button(c, pilotView == save.pilot ? "ESCOLHIDO ✓" : "ESCOLHER", x, y0 + bh + g, hw, bh, pilotView == save.pilot ? 0xFF2E7D32 : 0xFFD84315)) { save.pilot = pilotView; save.save(); }
-        if (button(c, "VOLTAR", x + hw + g, y0 + bh + g, hw, bh, 0xFF455A64)) { pilotView = -1; go(St.CAMPAIGN); }
+        if (button(c, pilotPre ? "ESCOLHER ▶" : pilotView == save.pilot ? "ESCOLHIDO ✓" : "ESCOLHER", x, y0 + bh + g, hw, bh, pilotPre || pilotView != save.pilot ? 0xFFD84315 : 0xFF2E7D32)) { save.pilot = pilotView; save.save(); if (pilotPre) { pilotPre = false; pilotView = -1; openWorkshop(true); } }
+        if (button(c, "VOLTAR", x + hw + g, y0 + bh + g, hw, bh, 0xFF455A64)) { pilotView = -1; pilotPre = false; go(St.CAMPAIGN); }
     }
 
     // ---------------------------------------------------------------- ESCOLHA DE CARRO / ARMA E OFICINA

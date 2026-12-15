@@ -68,41 +68,14 @@ final class Announcer {
         return null;
     }
 
-    /** Legenda/voz de reserva em português para as falas do jogo (as chaves em inglês continuam sendo o gatilho dos clipes). */
-    static String pt(String t) {
-        String[][] suf = {{" is in another time zone!", " está em outro fuso horário!"}, {" scores a first-place knockout!", " marca um nocaute de primeiro lugar!"},
-            {" gets blown away!", " foi pelos ares!"}, {" surges into the lead!", " assume a liderança!"}, {" hits the cage!", " bateu na gaiola!"},
-            {" can't make the loop!", " não completa o looping!"}, {" nails the loop!", " manda bem no looping!"}, {" nails the corkscrew!", " manda bem no parafuso!"},
-            {" is dominating the race!", " domina a corrida!"}, {" finishes second!", " termina em segundo!"}, {" takes third!", " chega em terceiro!"},
-            {" takes the checkered flag!", " cruza a bandeira quadriculada!"}, {" should avoid mines!", " deveria evitar as minas!"}, {" is headed the wrong way!", " está indo na contramão!"}};
-        for (String[] r : suf) if (t.endsWith(r[0])) return t.substring(0, t.length() - r[0].length()) + r[1];
-        int b = t.indexOf(" blows ");
-        if (b > 0 && t.endsWith(" away!")) return t.substring(0, b) + " acaba com " + t.substring(b + 7, t.length() - 6) + "!";
-        if (t.startsWith("Welcome to ")) return "Bem-vindo a " + t.substring(11);
-        if (t.startsWith("Lap ")) return "Volta " + t.substring(4);
-        switch (t) {
-            case "Let the carnage begin!": return "Que comece a carnificina!";
-            case "It's about to blow!": return "Vai explodir!";
-            case "Final lap!": return "Última volta!";
-            case "Jams into burst!": return "Rajada sem parar!";
-            case "Unleash this hot fury!": return "Liberando a fúria!";
-            case "Light them up!": return "Acende eles!";
-            case "Oil slick!": return "Mancha de óleo!";
-            case "Spin out!": return "Rodou!";
-            case "Ouch!": return "Ai!";
-            case "Power's up!": return "Poder ativado!";
-            default: return t;
-        }
-    }
-
     Announcer(Context ctx) {
         loadClips(ctx);
         try {
             tts = new TextToSpeech(ctx.getApplicationContext(), st -> {
                 if (st == TextToSpeech.SUCCESS) {
-                    int r = tts.setLanguage(new Locale("pt", "BR"));
+                    int r = tts.setLanguage(Locale.US);
                     ready = r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED;
-                    tts.setPitch(0.7f); tts.setSpeechRate(1.12f);
+                    tts.setPitch(0.6f); tts.setSpeechRate(1.12f);
                 }
             });
         } catch (Exception ignored) {}
@@ -112,8 +85,7 @@ final class Announcer {
         long now = System.currentTimeMillis();
         if (now - lastSpoken < 900 && prio < 6) return; // cooldown
         if (now < lastEnd && prio <= curPrio) return;    // prioridade
-        String shown = pt(text);
-        line = shown; lineT = 3.2f;
+        line = text; lineT = 3.2f;
         lastSpoken = now; curPrio = prio; lastEnd = now + 1800 + text.length() * 45L;
         String ck = clipFor(text);
         Integer cid = ck != null ? clips.get(ck) : null;
@@ -134,7 +106,7 @@ final class Announcer {
             }
             return;
         }
-        if (ready && voiceOn) { try { tts.speak(shown, TextToSpeech.QUEUE_FLUSH, null, "ml" + now); } catch (Exception ignored) {} }
+        if (ready && voiceOn) { try { tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "ml" + now); } catch (Exception ignored) {} }
     }
 
     void update(float dt) { if (lineT > 0) lineT -= dt; }

@@ -88,6 +88,11 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v51
+- Narrador de volta ao inglês (clipes originais, legendas e TTS em inglês); as frases em português ficam em `vozes/pt/`.
+- Menu inicial: novo botão PISTA DE TESTES, que abre a lista (pista de teste, dois níveis, globo da morte, drift); removidos da tela da campanha.
+- PRÓXIMA CORRIDA agora abre a escolha de piloto antes da oficina/corrida.
+
 ### v50
 - Narrador (Larry) agora em português: 22 frases geradas com clone de voz (XTTS v2) a partir da referência do Larry; nomes dos pilotos mantidos.
 - Legendas e voz de reserva (TTS) em pt-BR.
