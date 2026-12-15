@@ -280,6 +280,8 @@ final class CarArt {
 
     // estado do carro corrente
     private Spec sp; private Loadout lo; private Catalog.Chassis ch;
+    float heat;    // incandescência dos canos da Vulcan (0..1)
+    private float emis;   // >0: cor emissiva (não escurece com a luz)
     float spinA;   // ângulo (rad) do bloco de canos da Vulcan
     private int body, slot, fx; private double now;
     private float base, bw, L, W, hb, roofTop, rx0, rx1, deckTop, ns;
@@ -1244,7 +1246,7 @@ final class CarArt {
             float nx = ow[0] - cx0, ny = ow[1] - cy0, nz = ow[2] - cz0;
             if (nx + ny + nz * KZ <= 0f) continue;
             float gl = gloss ? 1f + 0.35f * Math.max(0f, 1f - Math.abs(nx * 0.7f + ny * 0.7f + nz * 0.4f - 0.55f) * 2.2f) : 1f;
-            r.poly(cv, Renderer.shade(col, lit(nx, ny, nz, 0.62f) * gl), r.sx(cqx[k], cqy[k]), r.sy(cqx[k], cqy[k], cqz[k]), r.sx(cqx[j], cqy[j]), r.sy(cqx[j], cqy[j], cqz[j]),
+            r.poly(cv, emis > 0f ? mix(Renderer.shade(col, lit(nx, ny, nz, 0.62f) * gl), col, emis) : Renderer.shade(col, lit(nx, ny, nz, 0.62f) * gl), r.sx(cqx[k], cqy[k]), r.sy(cqx[k], cqy[k], cqz[k]), r.sx(cqx[j], cqy[j]), r.sy(cqx[j], cqy[j], cqz[j]),
                     r.sx(cqx[n + j], cqy[n + j]), r.sy(cqx[n + j], cqy[n + j], cqz[n + j]), r.sx(cqx[n + k], cqy[n + k]), r.sy(cqx[n + k], cqy[n + k], cqz[n + k]));
         }
         lp(mx + dx, my + dy, mz + dz); float f = (ow[0] - cx0) + (ow[1] - cy0) + (ow[2] - cz0) * KZ;
@@ -1402,6 +1404,15 @@ final class CarArt {
                 box(z0 + 0.05f * k, rx - 0.05f * k, ry + sdv * 0.38f * k, 0.46f * k, 0.22f * k, 0.3f * k, 0xFFC89B2A);   // caixa de latão
                 box(z0 + 0.3f * k, rx - 0.05f * k, ry + sdv * 0.38f * k, 0.46f * k, 0.22f * k, 0.04f * k, 0xFF8D6E19);
                 for (int q = 0; q < 3; q++) strip(rx - 0.4f * k + q * 0.15f * k, rx - 0.36f * k + q * 0.15f * k, ry, 0.2f * k, z0 + 0.52f * k, z0 + 0.52f * k, 0xFF90A4AE);   // aletas de refrigeração
+                box(z0 + 0.51f * k, rx + 0.1f * k, ry, 0.5f * k, 0.07f * k, 0.05f * k, 0xFFB0BEC5);                  // trilho superior
+                for (int q = 0; q < 4; q++) box(z0 + 0.51f * k, rx - 0.06f * k + q * 0.11f * k, ry, 0.03f * k, 0.1f * k, 0.06f * k, 0xFF263238);   // fendas do trilho
+                post(rx + 0.42f * k, ry, z0 - 0.05f * k, z0, 0.12f * k, 0xFF263238, 0xFF37474F);                    // haste de montagem
+                for (int sdd = -1; sdd <= 1; sdd += 2) {
+                    post(rx - 0.15f * k, ry + sdd * 0.27f * k, z0 + 0.06f * k, z0 + 0.38f * k, 0.035f * k, 0xFFB0BEC5, 0xFFCFD8DC);   // parafusos laterais
+                    post(rx + 0.15f * k, ry + sdd * 0.27f * k, z0 + 0.06f * k, z0 + 0.38f * k, 0.035f * k, 0xFFB0BEC5, 0xFFCFD8DC);
+                }
+                for (int q = 0; q < 5; q++) strip(rx - 0.55f * k + q * 0.09f * k, rx - 0.51f * k + q * 0.09f * k, ry + sdv * 0.2f * k, 0.03f * k, z0 + 0.42f * k, z0 + 0.5f * k, 0xFFFFD54F);   // elos da fita de munição
+                if (frontNear) fquad(rx + 0.41f * k, ry - 0.2f * k, ry + 0.2f * k, z0 + 0.4f * k, z0 + 0.43f * k, 0xFFFFC107);    // faixa de aviso
                 if (frontNear) vulcanCluster(ox, oy, z0 + 0.23f * k, k);
             }
         }
@@ -1449,10 +1460,18 @@ final class CarArt {
             barrel(back + 0.25f, back + 0.33f, oy, oz, rr + 0.025f, 0xFFFFD600);                      // anéis de aviso
             barrel(front - 0.35f, front - 0.27f, oy, oz, rr + 0.025f, 0xFF33402A);
             cylG(front - 0.08f, oy, oz, front + 0.12f, oy, oz, 0.1f, 0xFF6B7A4A, 0xFF6B7A4A, 0xFF1B2A30);   // míssil na boca do tubo
-            cylG(front + 0.12f, oy, oz, front + 0.3f, oy, oz, 0.085f, 0xFF263238, 0xFF263238, 0xFF111111);   // ogiva
+            cylG(front + 0.12f, oy, oz, front + 0.24f, oy, oz, 0.085f, 0xFF455A64, 0xFF455A64, 0xFF263238);   // corpo da ogiva
+            cylG(front + 0.24f, oy, oz, front + 0.33f, oy, oz, 0.055f, 0xFF26A8C8, 0xFF26A8C8, 0xFF80DEEA);   // buscador de vidro
+            barrel(front + 0.02f, front + 0.05f, oy, oz, 0.108f, 0xFFB0BEC5);                                // anel de identificação
+            if (frontNear) fquad(back - 0.095f, oy - 0.07f, oy + 0.07f, oz - 0.07f, oz + 0.07f, 0xFF1B1B1B);   // bocal de escape no fundo
         }
         if (!fwd) box(pz, back - 0.04f, 0, 0.1f, 1.2f, 0.95f, 0xFF3C4A2A);
         box(pz + 0.7f, mid - 0.1f, 0, 1.0f, 1.12f, 0.04f, 0xFF33402A);                               // cinta superior
+        post(mid - 0.35f, 0.3f, pz + 0.74f, pz + 0.84f, 0.1f, 0xFF37474F, 0xFF263238);               // cúpula do sensor
+        cylG(mid - 0.35f, 0.3f, pz + 0.84f, mid - 0.35f, 0.3f, pz + 0.9f, 0.06f, 0xFF26A8C8, 0xFF26A8C8, 0xFF80DEEA);   // lente
+        box(pz + 0.74f, mid + 0.25f, -0.3f, 0.5f, 0.35f, 0.07f, 0xFF455A64);                          // painel de antena
+        for (int q = 0; q < 3; q++) strip(mid + 0.06f + q * 0.14f, mid + 0.1f + q * 0.14f, -0.3f, 0.12f, pz + 0.815f, pz + 0.815f, 0xFF263238);
+        for (int q = 0; q < 5; q++) { float px = mid - 0.5f + q * 0.24f; strip(px, px + 0.12f, 0, 0.03f, pz + 0.745f, pz + 0.745f, q % 2 == 0 ? 0xFFFFD600 : 0xFF212121); }
         for (int sd = -1; sd <= 1; sd += 2) strip(mid - 0.45f, mid + 0.45f, sd * 0.55f, 0.05f, pz + 0.745f, pz + 0.745f, 0xFFFFD600);
     }
 
@@ -1498,8 +1517,24 @@ final class CarArt {
                 continue;
             }
             double a = spinA + id * Math.PI * 2 / N; float ly = oy + (float) Math.cos(a) * R, lz = zc + (float) Math.sin(a) * R;
-            barrel(xa, xb, ly, lz, rb, id == 0 ? 0xFF90A4AE : 0xFF78909C);
+            int bc = id == 0 ? 0xFF90A4AE : 0xFF78909C;
+            if (heat > 0.01f) {   // cano incandescente: vermelho escuro -> laranja -> amarelo-branco, cor emissiva
+                int hc = heatColor(heat); bc = mix(bc, hc, Math.min(1f, heat * 1.8f));
+                emis = Math.min(1f, heat * 1.3f);
+                cylG(xa, ly, lz, xb, ly, lz, rb, bc, bc, mix(0xFF111111, hc, heat));
+                emis = 0f;
+                if (heat > 0.25f) glow(lz - 0.02f, xb, ly, 0.03f * k, 0.05f, 0.05f, hc, 1.3f);   // brilho na boca do cano
+            } else barrel(xa, xb, ly, lz, rb, bc);
+            barrel(xa + 0.28f * k, xa + 0.34f * k, ly, lz, rb + 0.012f * k, 0xFF546E7A);   // braçadeira de cada cano
         }
+        // flanges e parafusos já desenhados com o eixo; trava dianteira
+    }
+
+    /** Cor de ferro aquecido: 0 = aço, ~0.3 vermelho escuro, ~0.65 laranja, 1 = amarelo quase branco. */
+    private static int heatColor(float h) {
+        if (h < 0.35f) return mix(0xFF78909C, 0xFF9B1C0C, h / 0.35f);
+        if (h < 0.7f) return mix(0xFF9B1C0C, 0xFFFF5A14, (h - 0.35f) / 0.35f);
+        return mix(0xFFFF5A14, 0xFFFFD27A, (h - 0.7f) / 0.3f);
     }
 
     private void rearWeapon(float tail) {

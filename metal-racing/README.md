@@ -88,6 +88,11 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v84
+- Vulcan mais detalhada: trilho superior, parafusos, elos da fita de munição, faixa de aviso, haste de montagem e braçadeiras nos canos.
+- Lança-mísseis mais detalhado: cúpula de sensor com lente, painel de antena, faixas de aviso, buscador de vidro, anel de identificação e bocais de escape.
+- Canos da Vulcan esquentam: a partir de 20 tiros seguidos ficam incandescentes (vermelho, laranja, amarelo) e chegam ao auge aos 30; voltam ao normal em 5 s sem atirar.
+
 ### v83
 - Lança-mísseis redesenhado: pedestal giratório e seis tubos cilíndricos com mísseis visíveis nas bocas.
 - Morteiro redesenhado: placa de base, anel giratório, mancais, bipé, culatra, tubo inclinado com abraçadeiras e boca reforçada.

@@ -31,7 +31,12 @@ final class Car {
     boolean overheated;
     float util, utilMax;
     final float[] cd = new float[4];
-    float spinV, spinA;   // giro do bloco de canos da Vulcan
+    float spinV, spinA;
+    int streak; float sinceShot = 9f, barrelHeat;   // tiros seguidos, tempo desde o último tiro, incandescência dos canos (0..1)
+    void notePrimaryShot() {
+        streak = sinceShot < 0.5f ? streak + 1 : 1; sinceShot = 0f;
+        barrelHeat = Math.max(barrelHeat, Math.max(0f, Math.min(1f, (streak - 20) / 10f)));
+    }   // giro do bloco de canos da Vulcan
     final int[] ammo = new int[4];
     float climb; boolean grounded = true;
     boolean fell;
@@ -151,6 +156,8 @@ final class Car {
         if (nitroT > 0) nitroT -= dt;
         if (boostT > 0) boostT -= dt;
         for (int i = 0; i < 4; i++) if (cd[i] > 0) cd[i] -= dt;
+        sinceShot += dt;
+        if (sinceShot > 0.5f) { streak = 0; barrelHeat = Math.max(0f, barrelHeat - dt / 5f); }   // volta ao normal em 5 s
         spinV += ((cd[0] > 0 ? 30f : 0f) - spinV) * Math.min(1f, dt * 5f); spinA += spinV * dt;
         heat = Math.max(0f, heat - 0.38f * recharge * dt);
         if (overheated && heat < 0.35f) overheated = false;

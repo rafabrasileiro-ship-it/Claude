@@ -134,6 +134,7 @@ final class Race {
         final float mul = Catalog.wDmgMul(c.lo.wlvl[slot]) * c.pilotWeapon;
         int nProj = projs.size(), nHaz = hazards.size();
         if (slot == Catalog.PRIMARY) {
+            c.notePrimaryShot();
             boolean dual = Catalog.isDual(w), heavy = w == Catalog.W_VULCAN || w == Catalog.W_VULCANX2;
             boolean jet = c.ch.shape == Catalog.SH_JET;
             int shots = jet ? (dual ? 2 : 1) : (dual ? 2 : 1);
