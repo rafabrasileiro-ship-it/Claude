@@ -574,6 +574,7 @@ final class Track {
     private boolean free(int s, int len, int margin) {
         for (int k = -margin; k < len + margin; k++) if (reserved[(s + k + n * 4) % n]) return false;
         for (int k = -margin; k < len + margin; k++) if (zone[(s + k + n * 4) % n] != ASPH || open[(s + k + n * 4) % n]) return false;
+        if (landing != null) for (int k = -margin; k < len + margin; k++) if (landing[(s + k + n * 4) % n]) return false;   // zona de aterrissagem de um salto
         return true;
     }
 
@@ -601,12 +602,35 @@ final class Track {
         for (int k = 0; k < len; k++) zone[(s + k) % n] = (byte) type;
     }
 
+    private boolean[] landing;   // trecho reto de aterrissagem depois de cada salto (nada é colocado ali)
+
+    /**
+     * Salto: a rampa vem logo DEPOIS de uma curva (o carro sai da curva já reto, na velocidade de entrada) e o trecho de
+     * aterrissagem depois do vão é reto e longo — assim ninguém aterrissa já em curva e sai da pista.
+     */
     private void putJump(float gapM, Random r) {
         int ramp = Math.round(18f / SPACING), gap = Math.round(gapM / SPACING);
-        int s = pickStart(r, ramp + gap, 0.0055f, 1.6f);
-        if (s < 0) return;
-        for (int k = 0; k < ramp; k++) { zone[(s + k) % n] = RAMP; rampZ[(s + k) % n] = RAMP_H * (k + 1) / ramp; }
-        for (int k = 0; k < gap; k++) zone[(s + ramp + k) % n] = GAP;
+        if (landing == null) landing = new boolean[n];
+        final int[] LAND = {36, 30, 24, 18, 14};
+        final float[] LIM = {0.0045f, 0.0055f, 0.0062f, 0.0070f, 0.0075f};
+        for (int tier = 0; tier < LAND.length; tier++) {
+            float lim = LIM[tier]; int land = LAND[tier];
+            boolean needCurve = tier < 3;
+            for (int t = 0; t < 1500; t++) {
+                int s = 25 + r.nextInt(n - 50);
+                boolean afterCurve = !needCurve;
+                for (int k = 3; k <= 16 && !afterCurve; k++) if (Math.abs(curv[(s - k + n * 2) % n]) > 0.008f) afterCurve = true;   // curva logo antes da rampa
+                if (!afterCurve) continue;
+                float c = 0;
+                for (int k = -2; k < ramp + gap + land; k++) c = Math.max(c, Math.abs(curv[(s + k + n * 2) % n]));
+                if (c > lim || !free(s, ramp + gap + land, 3)) continue;
+                for (int k = 0; k < ramp; k++) { zone[(s + k) % n] = RAMP; rampZ[(s + k) % n] = RAMP_H * (k + 1) / ramp; }
+                for (int k = 0; k < gap; k++) zone[(s + ramp + k) % n] = GAP;
+                for (int k = ramp + gap; k < ramp + gap + land; k++) landing[(s + k) % n] = true;
+                return;
+            }
+        }
+        // sem trecho seguro nesta pista: o salto é omitido (melhor sem rampa do que uma aterrissagem em curva)
     }
 
     private void putOpen(float meters, Random r) {

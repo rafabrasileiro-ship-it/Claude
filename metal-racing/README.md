@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v65
+- Rampas reposicionadas: cada rampa agora vem logo depois de uma curva (o carro sai dela já em linha reta) e depois do vão há uma reta de aterrissagem de pelo menos 36 m (em geral 54 m ou mais), sem óleo, ácido etc. nesse trecho. Se uma pista não tem trecho seguro, o salto é omitido em vez de aterrissar em curva.
+
 ### v64
 - Jet F-14: nariz longo e fino (5 trechos que afinam até um radome pontudo, com sonda), mais parecido com um caça de verdade.
 - As metralhadoras do Jet ficam nos tocos onde as asas foram cortadas (uma de cada lado, em pilones); com arma simples os tiros alternam entre os dois lados, com arma dupla saem dos dois.
