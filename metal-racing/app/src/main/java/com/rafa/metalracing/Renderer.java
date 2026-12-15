@@ -26,7 +26,7 @@ final class Renderer {
     static final class Deb { float x, y, z, vx, vy, vz, rot, vrot, life, max, w, l, h; int type, color; }
     private final List<Deb> debris = new ArrayList<>();
     private int debrisBody = 0xFFD84315;
-    static final class Fx { float x, y, z, vx, vy, vz, life, max, size; int color; boolean ring; float ringR; }
+    static final class Fx { float x, y, z, vx, vy, vz, life, max, size; int color; boolean ring, buoy; float ringR; }
     static final class Pop { float x, y, life; String text; int color; }
     final List<Fx> fx = new ArrayList<>();
     final List<Pop> pops = new ArrayList<>();
@@ -78,6 +78,7 @@ final class Renderer {
     private void spawnDebris(float x, float y) {
         int body = debrisBody; float bd = 1e9f;
         if (lastRace != null) for (Car c : lastRace.cars) { float d = (float) Math.hypot(c.x - x, c.y - y); if (d < bd) { bd = d; body = c.lo.ch().color; } }
+        addWreck(x, y, body);
         for (int i = 0; i < 4; i++) addDeb(x, y, 0, body, 0.9f, 0.9f, 0.5f);            // rodas
         addDeb(x, y, 1, 0xFF607D8B, 1.2f, 1.4f, 0.9f);                                  // motor
         addDeb(x, y, 1, 0xFF37474F, 0.8f, 0.8f, 0.6f);                                  // câmbio
@@ -91,6 +92,36 @@ final class Renderer {
         d.rot = rnd.nextFloat() * 6.28f; d.vrot = (rnd.nextFloat() - 0.5f) * 16f;
         d.type = type; d.color = type == 0 ? 0xFF1A1A1A : color; d.l = l * 1.6f; d.w = w * 1.6f; d.h = h * 1.6f; d.max = d.life = 2.2f + rnd.nextFloat() * 0.6f;
         debris.add(d);
+    }
+    /** Carcaça incendiada que fica no lugar do carro destruído, soltando fogo e fumaça. */
+    static final class Wreck { float x, y, life, rot; int color; }
+    private final List<Wreck> wrecks = new ArrayList<>();
+    private void addWreck(float x, float y, int body) {
+        if (wrecks.size() > 8) wrecks.remove(0);
+        Wreck w = new Wreck(); w.x = x; w.y = y; w.life = 9f; w.rot = rnd.nextFloat() * 6.28f; w.color = body; wrecks.add(w);
+    }
+    private void updateWrecks(float dt) {
+        for (int i = wrecks.size() - 1; i >= 0; i--) {
+            Wreck w = wrecks.get(i);
+            w.life -= dt; if (w.life <= 0) { wrecks.remove(i); continue; }
+            if (!emit || fx.size() > 230) continue;
+            float k = Math.min(1f, w.life / 2f);   // nos últimos 2 s o fogo vai apagando
+            float ox = (rnd.nextFloat() - 0.5f) * 2.6f, oy = (rnd.nextFloat() - 0.5f) * 2.6f;
+            if (rnd.nextFloat() < 0.7f * k) { Fx f = newFx(); f.buoy = true; f.x = w.x + ox; f.y = w.y + oy; f.z = 0.8f; f.vz = 3f + rnd.nextFloat() * 3f; f.max = f.life = 0.35f + rnd.nextFloat() * 0.3f; f.size = 0.9f + rnd.nextFloat() * 0.8f; f.color = rnd.nextBoolean() ? 0xFFFF6A00 : 0xFFFFD54F; fx.add(f); }
+            if (rnd.nextFloat() < 0.5f) { Fx f = newFx(); f.buoy = true; f.x = w.x + ox; f.y = w.y + oy; f.z = 1.6f; f.vz = 3.5f + rnd.nextFloat() * 2f; f.vx = 1.2f + rnd.nextFloat(); f.vy = -0.8f; f.max = f.life = 1.6f + rnd.nextFloat() * 1.2f; f.size = 1.1f + rnd.nextFloat() * 0.9f; f.color = rnd.nextBoolean() ? 0xFF2B2B2B : 0xFF4A4A4A; fx.add(f); }
+        }
+    }
+    private void drawWrecks(Canvas cv) {
+        for (int i = 0; i < wrecks.size(); i++) {
+            Wreck w = wrecks.get(i);
+            float cx = sx(w.x, w.y), cy = sy(w.x, w.y, 0);
+            if (cx < -30 * S || cx > W + 30 * S || cy < -30 * S || cy > H + 30 * S) continue;
+            p.setStyle(Paint.Style.FILL); p.setColor(0x66000000); oval(cv, cx - 3.2f * S, cy - 1.3f * S, cx + 3.2f * S, cy + 1.3f * S);
+            box(cv, w.x, w.y, 0.3f, w.rot, 4.6f, 2.7f, 0.9f, 0xFF1C1C1C, 1f);                  // chassi carbonizado
+            box(cv, w.x - 0.4f, w.y + 0.2f, 1.2f, w.rot + 0.3f, 2.3f, 2.0f, 0.7f, shade(w.color, 0.25f), 1f);   // cabine retorcida
+            float pul = 0.5f + 0.5f * (float) Math.sin(texT * 14 + w.rot * 5);
+            p.setColor(((int) (70 + 60 * pul) << 24) | 0xFF6A00); oval(cv, cx - 2.6f * S, cy - 1.2f * S, cx + 2.6f * S, cy + 1.2f * S);   // brasa
+        }
     }
     private Race lastRace;
     private void updateDebris(float dt) {
@@ -120,11 +151,11 @@ final class Renderer {
     private Fx newFx() {
         if (fxPool.isEmpty()) return new Fx();
         Fx f = fxPool.remove(fxPool.size() - 1);
-        f.z = f.vx = f.vy = f.vz = f.size = f.ringR = 0; f.ring = false;
+        f.z = f.vx = f.vy = f.vz = f.size = f.ringR = 0; f.ring = false; f.buoy = false;
         return f;
     }
 
-    void clearFx() { fxPool.addAll(fx); fx.clear(); pops.clear(); debris.clear(); }
+    void clearFx() { fxPool.addAll(fx); fx.clear(); pops.clear(); debris.clear(); wrecks.clear(); }
 
     void popup(float x, float y, String t, int c) { Pop q = new Pop(); q.x = x; q.y = y; q.text = t; q.color = c; q.life = 1.4f; pops.add(q); if (pops.size() > 12) pops.remove(0); }
 
@@ -137,7 +168,9 @@ final class Renderer {
         for (int i = fx.size() - 1; i >= 0; i--) {
             Fx f = fx.get(i);
             f.life -= dt; if (f.life <= 0) { int last = fx.size() - 1; fx.set(i, fx.get(last)); fx.remove(last); fxPool.add(f); continue; }
-            f.x += f.vx * dt; f.y += f.vy * dt; f.z += f.vz * dt; f.vz -= 14f * dt;
+            f.x += f.vx * dt; f.y += f.vy * dt; f.z += f.vz * dt;
+            if (f.buoy) { f.vx *= 1f - 0.6f * dt; f.vy *= 1f - 0.6f * dt; continue; }   // fogo e fumaça: sobem sem cair
+            f.vz -= 14f * dt;
             if (f.z < 0) { f.z = 0; f.vz *= -0.3f; }
         }
         for (int i = pops.size() - 1; i >= 0; i--) { Pop q = pops.get(i); q.life -= dt; q.y -= 0f; if (q.life <= 0) pops.remove(i); }
@@ -435,7 +468,7 @@ final class Renderer {
         prepare(r);
         fxAcc += dt; emit = fxAcc >= 1f / 60f - 0.0005f; if (emit) fxAcc = Math.max(0f, fxAcc - 1f / 60f);
         lastRace = r;
-        updateFx(dt); updateDebris(dt);
+        updateFx(dt); updateDebris(dt); updateWrecks(dt);
         for (int i = 0; i < r.cars.size(); i++) r.cars.get(i).pose(alpha);
         Track t = r.track; Catalog.Planet pl = r.pl;
         float fx0 = focus.ix, fy0 = focus.iy;
@@ -662,7 +695,7 @@ final class Renderer {
                 default: break;
             }
         }
-        drawDebris(cv);
+        drawWrecks(cv); drawDebris(cv);
         // partículas
         p.setStyle(Paint.Style.FILL);
         for (int i_f = 0; i_f < fx.size(); i_f++) { Fx f = fx.get(i_f);
@@ -677,7 +710,7 @@ final class Renderer {
             float px = sx(f.x, f.y), py = sy(f.x, f.y, f.z);
             if (px < -40 || px > W + 40 || py < -40 || py > H + 40) continue;
             p.setColor((((int) (a * 230)) << 24) | (f.color & 0xFFFFFF));
-            cv.drawCircle(px, py, f.size * S * (0.4f + a * 0.6f), p);
+            cv.drawCircle(px, py, f.buoy && (f.color & 0xFFFFFF) < 0x606060 ? f.size * S * (1.6f - a * 0.9f) : f.size * S * (0.4f + a * 0.6f), p);
         }
         // popups
         tp.setTextAlign(Paint.Align.CENTER); tp.setTextSize(15 * dp);
