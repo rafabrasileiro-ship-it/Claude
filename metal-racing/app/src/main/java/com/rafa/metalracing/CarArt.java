@@ -56,7 +56,7 @@ final class CarArt {
             case Catalog.SH_HALFTRACK: set(sp, 5.4f, 2.45f, 0.85f, 0.18f, 0.55f, GH_HTRACK); sp.armored = true; sp.tracks = true; sp.trackA = -0.47f; sp.trackB = 0.04f;
                                     sp.axles = new float[]{0.33f}; sp.wheelR = 1.0f; sp.wheelW = 0.6f; sp.ride = 0.5f; break;
             case Catalog.SH_HOVER:  set(sp, 4.6f, 2.30f, 0.50f, -0.02f, 0.45f, GH_WEDGE); sp.gw = 0.55f; sp.hover = true; sp.axles = new float[0]; sp.ride = 0.75f; break;
-            case Catalog.SH_TRACTOR: set(sp, 7.4f, 2.5f, 0.95f, 0.30f, 1.0f, GH_TRACTOR); sp.tractor = true; sp.axles = new float[]{-0.46f, -0.28f, 0.335f}; sp.wheelR = 1.3f; sp.wheelW = 0.76f; sp.ride = 1.0f; sp.gunLow = true; break;
+            case Catalog.SH_TRACTOR: set(sp, 7.4f, 2.5f, 0.95f, 0.30f, 1.0f, GH_TRACTOR); sp.tractor = true; sp.gw = 0.92f; sp.axles = new float[]{-0.412f, -0.223f, 0.335f}; sp.wheelR = 1.3f; sp.wheelW = 0.76f; sp.ride = 1.0f; sp.gunLow = true; break;
             case Catalog.SH_JET:    set(sp, 7.6f, 2.5f, 0.78f, 0.31f, 0.55f, GH_JET); sp.jet = true; sp.axles = new float[]{-0.30f, 0.36f}; sp.wheelR = 0.5f; sp.wheelW = 0.34f; sp.ride = 1.15f; sp.bwF = 0.86f; break;
             default:                set(sp, 4.4f, 2.20f, 0.70f, 0.15f, 0.85f, GH_SEDAN); break;
         }
@@ -92,6 +92,8 @@ final class CarArt {
     private final float[] pwx = new float[4], pwy = new float[4], th = new float[4], pts16 = new float[16], sides2 = new float[2], sides1 = new float[1];
     private static final float[] PLX = {1, 1, -1, -1}, PLY = {1, -1, -1, 1};
     private float x, y, c, s, yaw;   // pose do carro sendo desenhado
+    private float ancX, ancY;        // âncora (tela) das texturas de pintura: acompanham o carro
+    private boolean gloss;           // true enquanto desenha armas e tanques: filete de reflexo metálico nas faces de cima
     private Canvas cv;
 
     private float wx(float ox, float oy) { return x + c * ox - s * oy; }
@@ -166,7 +168,7 @@ final class CarArt {
         tface(4, 5, 6, 7, cxm, cym, czm, top, lm, 1.12f);
     }
 
-    /** Prisma: base em z0, altura hF na frente (+x local) e hB atrás. */
+    /** Prisma: base em z0, altura hF na frente (+x local) e hB atrás. Painéis grandes ganham chanfro claro no topo, sombra no pé, brilho e desgaste de pintura. */
     private void prism(float z0, float ox, float oy, float len, float wid, float hF, float hB, int side, int top, float lm) {
         if (tilt) { prismT(z0, ox, oy, len, wid, hF, hB, side, top, lm); return; }
         float cx = wx(ox, oy), cy = wy(ox, oy);
@@ -175,6 +177,7 @@ final class CarArt {
             float lx = PLX[i] * len / 2, ly = PLY[i] * wid / 2;
             pwx[i] = cx + lx * c - ly * s; pwy[i] = cy + lx * s + ly * c;
         }
+        final float zs = r.S * 0.95f;
         for (int i = 0; i < 4; i++) {
             int j = (i + 1) % 4;
             float ex = pwy[j] - pwy[i], ey = -(pwx[j] - pwx[i]);
@@ -183,13 +186,38 @@ final class CarArt {
             float l = (float) Math.hypot(ex, ey); if (l < 1e-6f) continue; ex /= l; ey /= l;
             if (ex + ey <= 0) continue;
             float lit = 0.55f + 0.45f * Math.max(0f, -ex * 0.5f + ey * 0.2f + 0.6f);
-            r.poly(cv, Renderer.shade(side, lit * 0.85f * lm), r.sx(pwx[i], pwy[i]), r.sy(pwx[i], pwy[i], z0), r.sx(pwx[j], pwy[j]), r.sy(pwx[j], pwy[j], z0),
-                    r.sx(pwx[j], pwy[j]), r.sy(pwx[j], pwy[j], z0 + th[j]), r.sx(pwx[i], pwy[i]), r.sy(pwx[i], pwy[i], z0 + th[i]));
+            float x0 = r.sx(pwx[i], pwy[i]), y0 = r.sy(pwx[i], pwy[i], z0), x1 = r.sx(pwx[j], pwy[j]), y1 = r.sy(pwx[j], pwy[j], z0);
+            float x2 = r.sx(pwx[j], pwy[j]), y2 = r.sy(pwx[j], pwy[j], z0 + th[j]), x3 = r.sx(pwx[i], pwy[i]), y3 = r.sy(pwx[i], pwy[i], z0 + th[i]);
+            r.poly(cv, Renderer.shade(side, lit * 0.85f * lm), x0, y0, x1, y1, x2, y2, x3, y3);
+            float hmin = Math.min(th[i], th[j]), ew = (i & 1) == 0 ? wid : len;
+            if (hmin >= 0.28f && ew >= 0.55f) {
+                float bh = Math.min(0.08f, hmin * 0.14f) * zs, ah = Math.min(0.16f, hmin * 0.26f) * zs;
+                r.poly(cv, 0x2EFFFFFF, x3, y3, x2, y2, x2, y2 + bh, x3, y3 + bh);          // chanfro claro na aresta de cima
+                r.poly(cv, 0x2E000000, x0, y0, x1, y1, x1, y1 - ah, x0, y0 - ah);          // sombra de contato na base
+                if (hmin >= 0.5f && ew >= 1.2f) { r.poly(cv, 0x1A000000, x0, y0, x1, y1, x2, y2, x3, y3); r.texAt(cv, Renderer.T_PAINT, ancX, ancY, 0.5f * r.dp); }   // desgaste da pintura nas laterais maiores
+            }
         }
         float slope = (hB - hF) / Math.max(0.01f, len);
         float tl = Math.max(0.7f, Math.min(1.35f, 1.12f + slope * (-c * 0.5f + s * 0.2f) * 0.5f));
-        r.poly(cv, Renderer.shade(top, tl * lm), r.sx(pwx[0], pwy[0]), r.sy(pwx[0], pwy[0], z0 + hF), r.sx(pwx[1], pwy[1]), r.sy(pwx[1], pwy[1], z0 + hF),
-                r.sx(pwx[2], pwy[2]), r.sy(pwx[2], pwy[2], z0 + hB), r.sx(pwx[3], pwy[3]), r.sy(pwx[3], pwy[3], z0 + hB));
+        float t0x = r.sx(pwx[0], pwy[0]), t0y = r.sy(pwx[0], pwy[0], z0 + hF), t1x = r.sx(pwx[1], pwy[1]), t1y = r.sy(pwx[1], pwy[1], z0 + hF);
+        float t2x = r.sx(pwx[2], pwy[2]), t2y = r.sy(pwx[2], pwy[2], z0 + hB), t3x = r.sx(pwx[3], pwy[3]), t3y = r.sy(pwx[3], pwy[3], z0 + hB);
+        r.poly(cv, Renderer.shade(top, tl * lm), t0x, t0y, t1x, t1y, t2x, t2y, t3x, t3y);
+        if (gloss && len >= 0.25f && wid >= 0.09f && Math.abs(hF - hB) < 0.01f) {
+            // filete de reflexo metálico ao longo do comprimento, do lado voltado para a luz (canos, receptores, tanques, casulos)
+            final float u0 = 0.24f, u1 = 0.40f;
+            r.poly(cv, 0x38FFFFFF, t0x + (t1x - t0x) * u0, t0y + (t1y - t0y) * u0, t3x + (t2x - t3x) * u0, t3y + (t2y - t3y) * u0,
+                    t3x + (t2x - t3x) * u1, t3y + (t2y - t3y) * u1, t0x + (t1x - t0x) * u1, t0y + (t1y - t0y) * u1);
+        }
+        if (len >= 0.9f && wid >= 0.9f) {
+            // reflexo diagonal de luz sobre a tinta (faixa do lado +y para o lado -y) e desgaste
+            float a0 = 0.10f, aw = 0.13f, ad = 0.38f;
+            r.poly(cv, 0x24FFFFFF, t0x + (t3x - t0x) * a0, t0y + (t3y - t0y) * a0, t0x + (t3x - t0x) * (a0 + aw), t0y + (t3y - t0y) * (a0 + aw),
+                    t1x + (t2x - t1x) * (a0 + aw + ad), t1y + (t2y - t1y) * (a0 + aw + ad), t1x + (t2x - t1x) * (a0 + ad), t1y + (t2y - t1y) * (a0 + ad));
+            if (len * wid >= 1.6f) {
+                r.poly(cv, 0x14000000, t0x, t0y, t1x, t1y, t2x, t2y, t3x, t3y);
+                r.texAt(cv, Renderer.T_PAINT, ancX, ancY, 0.5f * r.dp);
+            }
+        }
     }
 
     private void box(float z0, float ox, float oy, float len, float wid, float h, int color) { prism(z0, ox, oy, len, wid, h, h, color, color, 1f); }
@@ -273,6 +301,7 @@ final class CarArt {
 
     private void drawImpl(Canvas cv, float x, float y, float z, float yaw, Loadout lo, int slotColor, double now, boolean blink) {
         this.cv = cv; this.x = x; this.y = y; this.yaw = yaw;
+        ancX = r.sx(x, y); ancY = r.sy(x, y, z);
         c = (float) Math.cos(yaw); s = (float) Math.sin(yaw);
         ch = lo.ch(); sp = spec(ch); this.lo = lo; this.now = now;
         body = blink ? 0xFFFFFFFF : ch.color; slot = slotColor; fx = ch.fx;
@@ -289,13 +318,15 @@ final class CarArt {
             for (int i = 0; i < sp.gh.length - 1; i++)
                 if (sp.gh[i][1] > 0 && Math.abs(sp.gh[i][1] - sp.gh[i + 1][1]) < 0.001f) { rx0 = sp.gh[i][0] * L; rx1 = sp.gh[i + 1][0] * L; break; }
         }
-        deckTop = base + hb + (sp.cargoEnd > -1f ? sp.cargoH : 0f) + (sp.gh != null && sp.gh[0][0] <= -0.45f ? sp.gh[0][1] : 0f);
+        deckTop = sp.tractor ? base + TR_DECK : base + hb + (sp.cargoEnd > -1f ? sp.cargoH : 0f) + (sp.gh != null && sp.gh[0][0] <= -0.45f ? sp.gh[0][1] : 0f);
 
         if (sp.hover) {
             r.p.setStyle(Paint.Style.FILL); r.p.setColor(0x5540C4FF);
             float cx = r.sx(x, y), cy = r.sy(x, y, z + 0.05f);
             r.oval(cv, cx - 2.4f * r.S, cy - 1.0f * r.S, cx + 2.4f * r.S, cy + 1.0f * r.S);
         }
+
+        if (sp.tractor) { drawTractor(); return; }   // cavalo mecânico: desenho próprio, mesma ordem de camadas em qualquer ângulo
 
         sideGroup(-ns, false);                       // 1. lado oposto à câmera
         if (sp.jet) { if (frontNear) jetRear(); else jetNose(); }
@@ -308,7 +339,6 @@ final class CarArt {
         else { roofItems(); deckItems(); }
         if (frontNear) frontEnd(true); else rearEnd(true);     // 7. ponta próxima
         if (sp.jet) { if (frontNear) jetNose(); else jetRear(); jetDetails(); }
-        if (sp.tractor) tractorDetails();
         sideGroup(ns, true);                         // 8. lado da câmera
     }
 
@@ -618,55 +648,393 @@ final class CarArt {
         vquad(0.36f * L, 0.40f * L, yS + ns * 0.01f, base + hb * 0.45f, base + hb * 0.5f, 0xFFFFC107);
     }
 
-    // ---------------------------------------------------------------- cavalo mecânico de capô (estilo caminhão clássico)
-    private void tractorDetails() {
-        float nose = 0.5f * L, cabH = 1.5f, roof = base + hb + cabH, hz = base + hb * sp.hoodF;
-        float tx = -0.17f * L;
-        // quinta roda sobre o chassi, atrás da cabine
-        box(base + hb * 0.02f, -0.33f * L, 0, 1.6f, bw * 0.55f, hb * 0.28f, 0xFF212121);
-        box(base + hb * 0.3f, -0.33f * L, 0, 1.4f, bw * 0.5f, 0.12f, 0xFF455A64);
-        box(base + hb * 0.3f, -0.33f * L - 0.55f, 0, 0.18f, 0.4f, 0.1f, 0xFF90A4AE);
-        for (int sd = -1; sd <= 1; sd += 2) {
-            float yy = sd * (bw / 2f + 0.22f);
-            box(base - 0.12f, tx, yy, 1.3f, 0.42f, 0.42f, 0xFFCFD8DC);                       // tanque cromado
-            box(base - 0.05f, tx + 0.35f, yy, 0.1f, 0.44f, 0.44f, 0xFF616161);               // cintas
-            box(base - 0.05f, tx - 0.35f, yy, 0.1f, 0.44f, 0.44f, 0xFF616161);
-            box(base + hb * 0.62f, -0.365f * L, sd * (bw / 2f - 0.2f), 2.2f, 0.62f, 0.34f, 0xFF161616);    // para-lamas do truque
-            box(base + hb * 0.5f, -0.155f * L - 0.35f, sd * (bw / 2f - 0.14f), 0.22f, 0.22f, roof - base - hb * 0.5f + 0.35f, body);   // escapamento vertical atrás da cabine
-            box(roof + 0.3f, -0.155f * L - 0.35f, sd * (bw / 2f - 0.14f), 0.3f, 0.3f, 0.07f, 0xFFCFD8DC);
-            box(base + hb * 0.15f, 0.12f * L, sd * (bw / 2f + 0.02f), 0.8f, 0.45f, 0.3f, 0xFF424242);    // degrau
+    // ---------------------------------------------------------------- cavalo mecânico de capô 6x4 (desenho próprio, em camadas)
+    // Ordem de pintura (a mesma em qualquer ângulo): lado distante -> ponta distante -> chassi, cintura, cabine e teto na ordem da câmera -> ponta próxima -> lado próximo.
+    // Cada lado (|y| > bw/2) é um "corredor" separado do corpo central por um plano: o corredor próximo é sempre pintado depois do corpo e o distante antes.
+    // Dentro de um corredor as peças ficam em faixas de x que não se cruzam; só o conjunto arco + pneu tem ordem própria (interior do arco, pneus, exterior do arco).
+
+    private static final float TR_DECK = 0.46f;   // altura do chassi baixo atrás da cabine
+    private static final int TR_FRAME = 0xFF2B3036, TR_FRAME_TOP = 0xFF3A4148, TR_STEEL = 0xFF78909C, TR_CHROME = 0xFFD7DEE2, TR_CREAM = 0xFFF3E5C8, TR_RUBBER = 0xFF151515;
+
+    private void drawTractor() {
+        trSide(-ns, false);                                    // 1. lado distante
+        if (frontNear) trTail(false); else trNose(false);      // 2. ponta distante
+        if (frontNear) {
+            trDeck(); deckItems(); trFifthWheel(); trStacks();  // 3. chassi traseiro (o mais distante) e o que fica sobre ele
+            trBelt(); trCab(); trRoof();                        // 4. cintura + capô, cabine e teto
+            trNose(true);                                       // 5. ponta próxima
+        } else {
+            trBelt(); trCab(); trRoof();
+            trDeck(); trStacks(); trFifthWheel(); deckItems();
+            trTail(true);
         }
-        box(roof, -0.04f * L, 0, 1.5f, 1.0f, 0.16f, Renderer.shade(body, 0.9f));                          // aerofólio/entrada de ar do teto
-        box(roof - 0.04f, 0.17f * L + 0.32f, 0, 0.75f, bw * 0.98f, 0.12f, Renderer.shade(body, 0.75f));   // para-sol
-        for (int sd = -1; sd <= 1; sd += 2) {                                                              // retrovisores com haste
-            box(base + hb + 0.55f, 0.2f * L, sd * (bw / 2f + 0.3f), 0.1f, 0.5f, 0.07f, 0xFFCFD8DC);
-            box(base + hb + 0.4f, 0.2f * L, sd * (bw / 2f + 0.62f), 0.12f, 0.16f, 0.7f, 0xFF212121);
+        trSide(ns, true);                                       // 6. lado próximo
+    }
+
+    // ---- primitivas extras: normal -> mundo, cilindros, discos frontais e arcos de para-lama
+    private float nwx, nwy, nwz;      // normal da última face testada, em coordenadas do mundo
+
+    /** Normal local -> mundo (guardada em nw*); devolve o produto com a direção da câmera (> 0: a face olha para a câmera). */
+    private float facing(float nlx, float nly, float nlz) {
+        if (tilt) { nwx = tT[0] * nlx + tN[0] * nly + tU[0] * nlz; nwy = tT[1] * nlx + tN[1] * nly + tU[1] * nlz; nwz = tT[2] * nlx + tN[2] * nly + tU[2] * nlz; }
+        else { nwx = nlx * c - nly * s; nwy = nlx * s + nly * c; nwz = nlz; }
+        return nwx + nwy + nwz * KZ;
+    }
+
+    /** Cor de uma face curva a partir da última normal testada (mesma luz dos prismas: laterais mais escuras, topo mais claro). */
+    private int shadeNw(int color, float bright) {
+        float hl = (float) Math.sqrt(nwx * nwx + nwy * nwy);
+        float side = hl > 1e-4f ? (0.55f + 0.45f * Math.max(0f, -nwx / hl * 0.5f + nwy / hl * 0.2f + 0.6f)) * 0.85f : 0.9f;
+        float t = Math.max(0f, Math.min(1f, nwz));
+        return Renderer.shade(color, (side * (1f - t) + 1.12f * t) * bright);
+    }
+
+    /** Quadrilátero com vértices em coordenadas locais (sem teste de face: quem chama já decidiu). */
+    private void quadRaw(int color, float ax, float ay, float az, float bx, float by, float bz, float cx2, float cy2, float cz, float dx, float dy, float dz) {
+        lp(ax, ay, az); float x0 = r.sx(ow[0], ow[1]), y0 = r.sy(ow[0], ow[1], ow[2]);
+        lp(bx, by, bz); float x1 = r.sx(ow[0], ow[1]), y1 = r.sy(ow[0], ow[1], ow[2]);
+        lp(cx2, cy2, cz); float x2 = r.sx(ow[0], ow[1]), y2 = r.sy(ow[0], ow[1], ow[2]);
+        lp(dx, dy, dz); float x3 = r.sx(ow[0], ow[1]), y3 = r.sy(ow[0], ow[1], ow[2]);
+        r.poly(cv, color, x0, y0, x1, y1, x2, y2, x3, y3);
+    }
+
+    private static final int TUBE_N = 12;
+    private final float[] tbx = new float[TUBE_N * 2], tby = new float[TUBE_N * 2], tbz = new float[TUBE_N * 2], tcap = new float[TUBE_N * 2];
+
+    /** Cilindro de TUBE_N lados. axis 0: eixo ao longo de x, centrado em (cx,cy,cz) com comprimento len; axis 2: eixo vertical, base em cz e altura len. */
+    private void tube(int axis, float cx, float cy, float cz, float len, float rad, int color, int capColor) {
+        final int n = TUBE_N;
+        for (int k = 0; k < n; k++) {
+            double a = k * Math.PI * 2 / n;
+            float ca = (float) Math.cos(a) * rad, sa = (float) Math.sin(a) * rad;
+            for (int e = 0; e < 2; e++) {
+                if (axis == 0) lp(cx + (e == 0 ? -len / 2f : len / 2f), cy + ca, cz + sa);
+                else lp(cx + ca, cy + sa, cz + (e == 0 ? 0f : len));
+                tbx[e * n + k] = ow[0]; tby[e * n + k] = ow[1]; tbz[e * n + k] = ow[2];
+            }
         }
-        // lateral: portas, friso do capô e para-lamas
-        float yS = ns * (bw / 2f);
-        vquad(0.05f * L, 0.05f * L + 0.06f, yS + ns * 0.012f, base + hb * 0.15f, base + hb + cabH - 0.15f, Renderer.shade(body, 0.55f));
-        vquad(0.16f * L, 0.16f * L + 0.06f, yS + ns * 0.012f, base + hb * 0.15f, base + hb + cabH - 0.15f, Renderer.shade(body, 0.55f));
-        vquad(0.30f * L, nose - 0.5f, yS + ns * 0.012f, hz - 0.35f, hz - 0.3f, 0xFFF3E5C8);               // friso creme no capô
-        if (!frontNear) return;
-        // ---- frente: capô curto, duas grades verticais, faróis redondos e para-choque cromado
-        box(base + hb * 0.02f, nose + 0.1f, 0, 0.34f, bw * 1.04f, 0.3f, 0xFFCFD8DC);                      // para-choque largo
-        box(base - 0.2f, nose + 0.06f, 0, 0.2f, bw * 0.98f, 0.14f, 0xFF90A4AE);                            // barra inferior
-        fquad(nose + 0.1f + 0.18f, -0.3f, 0.3f, base + 0.02f, base + 0.12f, 0xFFECEFF1);                    // placa
+        for (int k = 0; k < n; k++) {
+            int j = (k + 1) % n;
+            double am = (k + 0.5) * Math.PI * 2 / n;
+            float cm = (float) Math.cos(am), sm = (float) Math.sin(am);
+            if (facing(axis == 0 ? 0f : cm, axis == 0 ? cm : sm, axis == 0 ? sm : 0f) <= 0.001f) continue;
+            r.poly(cv, shadeNw(color, 1f),
+                    r.sx(tbx[k], tby[k]), r.sy(tbx[k], tby[k], tbz[k]), r.sx(tbx[j], tby[j]), r.sy(tbx[j], tby[j], tbz[j]),
+                    r.sx(tbx[n + j], tby[n + j]), r.sy(tbx[n + j], tby[n + j], tbz[n + j]), r.sx(tbx[n + k], tby[n + k]), r.sy(tbx[n + k], tby[n + k], tbz[n + k]));
+        }
+        for (int e = 0; e < 2; e++) {
+            float sg = e == 0 ? -1f : 1f;
+            if (facing(axis == 0 ? sg : 0f, 0f, axis == 2 ? sg : 0f) <= 0.001f) continue;
+            for (int k = 0; k < n; k++) { tcap[k * 2] = r.sx(tbx[e * n + k], tby[e * n + k]); tcap[k * 2 + 1] = r.sy(tbx[e * n + k], tby[e * n + k], tbz[e * n + k]); }
+            r.poly(cv, shadeNw(capColor, 1f), tcap);
+        }
+    }
+
+    private final float[] fcp = new float[20];
+    /** Disco no plano frontal x = ox (faróis): só aparece quando a frente do carro está voltada para a câmera. */
+    private void fcircle(float ox, float oy, float oz, float rad, int color) {
+        if (facing(1f, 0f, 0f) <= 0.001f) return;
+        for (int k = 0; k < 10; k++) {
+            double a = k * Math.PI / 5 + Math.PI / 10;
+            lp(ox, oy + (float) Math.cos(a) * rad, oz + (float) Math.sin(a) * rad);
+            fcp[k * 2] = r.sx(ow[0], ow[1]); fcp[k * 2 + 1] = r.sy(ow[0], ow[1], ow[2]);
+        }
+        r.poly(cv, color, fcp);
+    }
+
+    // arco de para-lama: perfil (x,z) em volta do(s) pneu(s), extrudado ao longo de y
+    private final float[] shPX = new float[64], shPZ = new float[64], shNX = new float[64], shNZ = new float[64], arcX = new float[2];
+    private int shN; private float shT;
+
+    /** Perfil dos arcos (graus, de trás para a frente) em volta dos centros axs[0..na-1] (do mais traseiro ao mais dianteiro); o fim de um arco se liga ao começo do seguinte por uma ponte reta. xExt > 0 prolonga o teto para a frente. */
+    private void buildArch(float[] axs, int na, float mz, float rs, float thick, float aRear, float aFront, float step, float xExt) {
+        shN = 0; shT = thick;
+        for (int k = 0; k < na; k++) {
+            float a0 = aRear, a1 = aFront;
+            int steps = Math.max(1, Math.round(Math.abs(a0 - a1) / step));
+            for (int j = 0; j <= steps; j++) {
+                double a = Math.toRadians(a0 + (a1 - a0) * j / steps);
+                float cs = (float) Math.cos(a), sn = (float) Math.sin(a);
+                shPX[shN] = axs[k] + rs * cs; shPZ[shN] = mz + rs * sn; shNX[shN] = cs; shNZ[shN] = sn; shN++;
+            }
+        }
+        if (xExt > shPX[shN - 1]) { shPX[shN] = xExt; shPZ[shN] = shPZ[shN - 1]; shNX[shN] = 0f; shNZ[shN] = 1f; shN++; }
+    }
+
+    /** Face de dentro do arco (só as que a câmera enxerga): ficam atrás do pneu, então são pintadas antes dele. */
+    private void archInner(float yA, float yB, int col) {
+        for (int i = 0; i + 1 < shN; i++) {
+            float nx = shNX[i] + shNX[i + 1], nz = shNZ[i] + shNZ[i + 1], l = (float) Math.sqrt(nx * nx + nz * nz);
+            if (l < 1e-6f) continue;
+            nx /= l; nz /= l;
+            if (facing(-nx, 0f, -nz) <= 0.001f) continue;
+            quadRaw(shadeNw(col, 0.5f), shPX[i], yA, shPZ[i], shPX[i + 1], yA, shPZ[i + 1], shPX[i + 1], yB, shPZ[i + 1], shPX[i], yB, shPZ[i]);
+        }
+    }
+
+    /** Casca externa do arco, borda lateral voltada para a câmera e as duas pontas: ficam sobre o pneu, então são pintadas depois dele. */
+    private void archOuter(float yA, float yB, int col) {
+        for (int i = 0; i + 1 < shN; i++) {
+            float nx = shNX[i] + shNX[i + 1], nz = shNZ[i] + shNZ[i + 1], l = (float) Math.sqrt(nx * nx + nz * nz);
+            if (l < 1e-6f) continue;
+            nx /= l; nz /= l;
+            if (facing(nx, 0f, nz) <= 0.001f) continue;
+            float ax = shPX[i] + shNX[i] * shT, az = shPZ[i] + shNZ[i] * shT, bx = shPX[i + 1] + shNX[i + 1] * shT, bz = shPZ[i + 1] + shNZ[i + 1] * shT;
+            quadRaw(shadeNw(col, 1f), ax, yA, az, bx, yA, bz, bx, yB, bz, ax, yB, az);
+        }
+        float sgn = facing(0f, 1f, 0f) > 0.001f ? 1f : -1f;
+        if (facing(0f, sgn, 0f) > 0.001f) {
+            int cs = shadeNw(col, 0.8f);
+            float y = sgn > 0 ? yB : yA;
+            for (int i = 0; i + 1 < shN; i++) {
+                float ax = shPX[i] + shNX[i] * shT, az = shPZ[i] + shNZ[i] * shT, bx = shPX[i + 1] + shNX[i + 1] * shT, bz = shPZ[i + 1] + shNZ[i + 1] * shT;
+                quadRaw(cs, shPX[i], y, shPZ[i], shPX[i + 1], y, shPZ[i + 1], bx, y, bz, ax, y, az);
+            }
+        }
+        for (int e = 0; e < 2; e++) {   // pontas abertas do arco
+            int i = e == 0 ? 0 : shN - 1, j = e == 0 ? 1 : shN - 2;
+            float tx = shPX[i] - shPX[j], tz = shPZ[i] - shPZ[j], tl = (float) Math.sqrt(tx * tx + tz * tz);
+            if (tl < 1e-6f || facing(tx / tl, 0f, tz / tl) <= 0.001f) continue;
+            float ax = shPX[i] + shNX[i] * shT, az = shPZ[i] + shNZ[i] * shT;
+            quadRaw(shadeNw(col, 0.7f), shPX[i], yA, shPZ[i], shPX[i], yB, shPZ[i], ax, yB, az, ax, yA, az);
+        }
+    }
+
+    // ---- lados: cada lado é desenhado de trás para a frente se a frente do carro estiver perto da câmera, e ao contrário se não estiver
+    private void trSide(float side, boolean near) {
+        if (frontNear) { trRear(side, near); trMid(side, near); trFront(side, near); }
+        else { trFront(side, near); trMid(side, near); trRear(side, near); }
+    }
+
+    /** Truque traseiro: arco laranja sobre o terço superior da banda de rodagem dos dois eixos, rodado duplo e abas de lama. */
+    private void trRear(float side, boolean near) {
+        float ww = sp.wheelW * 0.8f, R = sp.wheelR * 0.5f, mz = base - sp.ride + sp.wheelR / 2f, inner = bw / 2f;
+        float x2 = sp.axles[0] * L, x1 = sp.axles[1] * L;                        // eixo traseiro e eixo da frente do truque
+        float y0 = side * inner, y1 = side * (inner + 2f * ww + 0.06f);          // faixa coberta: os dois pneus
+        float yA = Math.min(y0, y1) - 0.02f, yB = Math.max(y0, y1) + 0.02f;
+        arcX[0] = x2; arcX[1] = x1;
+        buildArch(arcX, 2, mz, R + 0.05f, 0.07f, 150f, 30f, 10f, Float.NaN);            // 30° a 150°: exatamente o terço superior do pneu
+        if (frontNear) trFlap(side, x2 - R - 0.1f);                              // aba de lama atrás: a peça mais distante
+        archInner(yA, yB, body);
+        for (int k = 0; k < 2; k++) {                                            // por x: o eixo mais distante da câmera primeiro
+            float ax = (frontNear ? k == 0 : k == 1) ? x2 : x1;
+            for (int j = 0; j < 2; j++) {                                        // por y: no lado próximo o pneu externo é o mais perto da câmera; no distante, o interno
+                int d = near ? j : 1 - j;                                        // 0 = pneu interno, 1 = externo
+                tire(ax, side * (inner + ww / 2f + d * (ww + 0.06f)), ww, side, near && d == 1);
+            }
+        }
+        archOuter(yA, yB, body);
+        if (!frontNear) trFlap(side, x2 - R - 0.1f);
+    }
+
+    private void trFlap(float side, float fxp) {
+        float ww = sp.wheelW * 0.8f, wid = 2f * ww + 0.06f - 0.12f, oy = side * (bw / 2f + (2f * ww + 0.06f) / 2f);
+        box(base - 0.85f, fxp, oy, 0.06f, wid, 0.72f, TR_RUBBER);
+        if (!frontNear) fquad(fxp - 0.032f, oy - wid / 2f + 0.08f, oy + wid / 2f - 0.08f, base - 0.77f, base - 0.64f, 0xFFB71C1C);
+    }
+
+    /** Para-lama dianteiro: arco alto sobre o pneu, teto reto até o farol e o nariz com o farol redondo. */
+    private void trFront(float side, boolean near) {
+        float ww = sp.wheelW * 0.8f, R = sp.wheelR * 0.5f, mz = base - sp.ride + sp.wheelR / 2f, inner = bw / 2f;
+        float xf = sp.axles[2] * L, nose = 0.5f * L;
+        float y0 = side * inner, y1 = side * (inner + ww + 0.1f);
+        float yA = Math.min(y0, y1), yB = Math.max(y0, y1);
+        arcX[0] = xf;
+        buildArch(arcX, 1, mz, R + 0.1f, 0.08f, 180f, 90f, 10f, nose - 0.04f);
+        if (!frontNear) trPod(side, yA, yB);
+        archInner(yA, yB, body);
+        tire(xf, side * (inner + ww / 2f), ww, side, near);
+        if (frontNear) trPod(side, yA, yB);
+        archOuter(yA, yB, body);
+    }
+
+    /** Caixa do farol sob a ponta do para-lama dianteiro. */
+    private void trPod(float side, float yA, float yB) {
+        float xf = sp.axles[2] * L, R = sp.wheelR * 0.5f, nose = 0.5f * L;
+        float x0 = xf + R + 0.05f, x1 = nose - 0.06f, cy = (yA + yB) / 2f, wid = yB - yA - 0.02f;
+        float zb = base - 0.52f, zt = base + 0.40f;
+        box(zb, (x0 + x1) / 2f, cy, x1 - x0, wid, zt - zb, body);
+        if (frontNear) {
+            fcircle(x1 + 0.004f, cy, base - 0.1f, 0.27f, 0xFF90A4AE);            // aro cromado
+            fcircle(x1 + 0.008f, cy, base - 0.1f, 0.22f, 0xFF455A64);
+            fcircle(x1 + 0.012f, cy, base - 0.1f, 0.19f, 0xFFFFF59D);            // lente
+            fcircle(x1 + 0.016f, cy, base - 0.1f, 0.09f, 0xFFFFFFFF);
+            fquad(x1 + 0.006f, cy - 0.22f, cy + 0.22f, base + 0.2f, base + 0.27f, 0xFFFFA000);   // lanterna de posição
+        }
+    }
+
+    /** Entre os eixos: tanque cromado (ou o utilitário), degrau da porta e retrovisor com haste. */
+    private void trMid(float side, boolean near) {
+        boolean util = lo.weapon[3] >= 0;
+        if (frontNear) { trTank(side, near, util); trStep(side); trMirror(side); }
+        else { trMirror(side); trStep(side); trTank(side, near, util); }
+    }
+
+    private void trTank(float side, boolean near, boolean util) {
+        if (util) { utility(side, near); return; }
+        float cy = side * (bw / 2f + 0.3f), cz = base + 0.04f, tx = -0.3f;
+        box(cz - 0.1f, tx, side * (bw / 2f + 0.03f), 1.0f, 0.06f, 0.2f, 0xFF3A4148);          // suporte na lateral do chassi
+        tube(0, tx, cy, cz, 1.3f, 0.26f, TR_CHROME, 0xFF9AA5AB);
+        for (int e = -1; e <= 1; e += 2) box(cz - 0.29f, tx + e * 0.38f, cy, 0.1f, 0.6f, 0.58f, 0xFF4A5560);   // cintas
+        box(cz + 0.26f, tx + 0.2f, cy, 0.2f, 0.2f, 0.06f, 0xFF212121);                          // tampa de abastecimento
+    }
+
+    private void trStep(float side) {
+        float sx = 0.85f, cy = side * (bw / 2f + 0.24f);
+        box(base + 0.1f, sx, cy, 0.8f, 0.48f, 0.08f, 0xFF3A3F44);
+        for (int v = 0; v < 4; v++) strip(sx - 0.34f + v * 0.2f, sx - 0.26f + v * 0.2f, cy, 0.2f, base + 0.19f, base + 0.19f, 0xFF59626A);   // antiderrapante
+        box(base + 0.18f, sx, side * (bw / 2f + 0.03f), 0.5f, 0.06f, 0.36f, 0xFF3A3F44);        // suporte
+    }
+
+    private void trMirror(float side) {
+        float mx = 0.2f * L, zArm = base + hb + 0.55f;
+        box(zArm, mx, side * (bw / 2f + 0.3f), 0.1f, 0.5f, 0.07f, TR_CHROME);                  // haste
+        box(base + hb + 0.4f, mx, side * (bw / 2f + 0.62f), 0.12f, 0.16f, 0.7f, 0xFF212121);   // corpo do espelho
+        if (!frontNear) fquad(mx - 0.061f, side * (bw / 2f + 0.62f) - 0.06f, side * (bw / 2f + 0.62f) + 0.06f, base + hb + 0.47f, base + hb + 1.02f, GLASS_TOP);   // espelho (voltado para trás)
+    }
+
+    /** Pneu (banda de rodagem + flancos); com decals = true desenha também aro, raios, cubo e parafusos na face externa. */
+    private void tire(float ox, float oy, float ww, float side, boolean decals) {
+        float wr = sp.wheelR, mz = base - sp.ride + wr / 2f, face = oy + side * (ww / 2f + 0.005f);
+        cylinderY(ox, oy, ww, wr * 0.5f, mz, side, TIRE, 0xFF2C2C2C);
+        if (decals) wheelDecals(ox, face, mz, wr);
+    }
+
+    // ---- corpo central
+    /** Chassi baixo atrás da cabine. */
+    private void trDeck() {
+        float xa = -0.5f * L, xb = sp.gh[0][0] * L;
+        prism(base, (xa + xb) / 2f, 0, xb - xa, bw, TR_DECK, TR_DECK, TR_FRAME, TR_FRAME_TOP, 1f);
+        float zt = base + TR_DECK + 0.008f;
+        for (int sd = -1; sd <= 1; sd += 2) strip(xa + 0.08f, xb - 0.04f, sd * 0.62f, 0.035f, zt, zt, 0xFF4E5860);   // longarinas
+        float oy = ns * (bw / 2f + 0.004f);
+        for (int k = 0; k < 4; k++) { float px = xa + 0.45f + k * 0.62f; vquad(px - 0.09f, px + 0.09f, oy, base + 0.15f, base + 0.27f, 0xFFFF8F00); }   // refletores
+        vquad(xa, xb, oy, base + TR_DECK - 0.05f, base + TR_DECK, 0xFF4E5860);
+    }
+
+    /** Quinta roda sobre o chassi, centrada acima do truque. */
+    private void trFifthWheel() {
+        float fx0 = -2.3f, z0 = base + TR_DECK;
+        box(z0, fx0, 0, 1.5f, 1.25f, 0.1f, 0xFF455A64);
+        box(z0 + 0.1f, fx0, 0, 1.3f, 1.1f, 0.07f, TR_STEEL);
+        float zt = z0 + 0.178f;
+        strip(fx0 - 0.65f, fx0 + 0.05f, 0, 0.11f, zt, zt, 0xFF1B1F23);                           // fenda em V para o pino-rei
+        strip(fx0 - 0.5f, fx0 - 0.46f, 0, 0.5f, zt, zt, 0xFF5C6B74);
+        box(z0 + 0.1f, fx0 + 0.82f, 0, 0.14f, 1.0f, 0.1f, 0xFF455A64);                           // calço dianteiro
+    }
+
+    /** Escapamentos verticais cromados atrás da cabine (do lado distante para o próximo). */
+    private void trStacks() {
+        float xa = sp.gh[0][0] * L, sx = xa - 0.2f, z0 = base + TR_DECK, roofZ = base + hb + sp.gh[0][1];
+        for (float sd : sides2) {
+            float y = sd * 0.93f;
+            tube(2, sx, y, z0, 0.62f, 0.19f, 0xFFB0BEC5, 0xFF607D8B);                            // silencioso
+            tube(2, sx, y, z0 + 0.62f, roofZ + 0.38f - z0 - 0.62f, 0.095f, TR_CHROME, 0xFF607D8B);   // tubo
+            for (int k = 0; k < 3; k++) { float z = z0 + 0.95f + k * 0.62f; box(z, sx, y, 0.22f, 0.22f, 0.06f, 0xFF37474F); box(z, (sx + xa) / 2f, y, xa - sx, 0.1f, 0.05f, 0xFF455A64); }   // abraçadeiras e suportes
+            box(roofZ + 0.38f, sx, y, 0.3f, 0.3f, 0.05f, 0xFF455A64);                            // aba do topo
+        }
+    }
+
+    /** Cintura laranja sob a cabine e o capô (largura inteira), com a faixa do piloto, respiros e frisos. */
+    private void trBelt() {
+        float xa = sp.gh[0][0] * L, xb = 0.5f * L, hz = base + hb, hs = sp.hoodStart * L;
+        prism(base, (xa + xb) / 2f, 0, xb - xa, bw, hb, hb, body, Renderer.shade(body, 1.04f), 1f);
+        float zt = hz + 0.01f;
+        strip(hs, xb - 0.06f, 0, W * 0.15f, zt, zt, slot);
+        for (int v = 0; v < 3; v++) strip(hs + 0.15f + v * 0.16f, hs + 0.22f + v * 0.16f, 0, W * 0.3f, zt + 0.004f, zt + 0.004f, Renderer.shade(body, 0.55f));   // grade de ventilação
+        float oy = ns * (bw / 2f + 0.005f);
+        vquad(xa, xb, oy, base, base + 0.09f, Renderer.shade(body, 0.45f));                     // soleira
+        vquad(hs + 0.1f, xb - 0.15f, oy, hz - 0.36f, hz - 0.30f, TR_CREAM);                     // friso creme do capô
+        vquad(hs + 0.1f, xb - 0.15f, oy, hz - 0.12f, hz - 0.09f, Renderer.shade(body, 0.6f));   // vinco
+        for (int v = 0; v < 4; v++) { float px = hs + 0.3f + v * 0.12f; vquad(px, px + 0.05f, oy, hz - 0.28f, hz - 0.16f, Renderer.shade(body, 0.5f)); }   // aletas laterais do capô
+    }
+
+    /** Cabine (laranja, com janelas pintadas) e para-brisa inclinado de vidro. */
+    private void trCab() {
+        float[][] gh = sp.gh; int n = gh.length - 1;
+        float gwid = W * sp.gw, zt = base + hb;
+        int roofCol = Renderer.shade(body, 1.05f);
+        for (int k = 0; k < n; k++) {
+            int i = frontNear ? k : n - 1 - k;
+            float[] pa = gh[i], pb = gh[i + 1];
+            float xa = pa[0] * L, xb = pb[0] * L, hB = pa[1], hF = pb[1];
+            boolean roof = Math.abs(hB - hF) < 0.001f, glass = !roof && i == 1;
+            prism(zt, (xa + xb) / 2f, 0, xb - xa, gwid, hF, hB, body, roof ? roofCol : glass ? GLASS_TOP : Renderer.shade(body, 1.04f), 1f);
+            if (roof) {
+                float zr = zt + hF + 0.01f;
+                strip(xa + 0.05f, xb - 0.05f, 0, W * 0.15f, zr, zr, slot);
+                trCabSide(xa, xb, zt, gwid);
+                if (!frontNear) {   // parede traseira: vidro, moldura e para-lama de lama
+                    fquad(xa - 0.004f, -0.78f, 0.78f, zt + 0.5f, zt + 1.28f, Renderer.shade(body, 0.55f));
+                    fquad(xa - 0.008f, -0.72f, 0.72f, zt + 0.56f, zt + 1.22f, GLASS);
+                    fquad(xa - 0.012f, -0.6f, -0.3f, zt + 0.7f, zt + 1.2f, 0x28FFFFFF);
+                }
+            } else if (glass) {
+                float t = 0.35f, px = xa + (xb - xa) * t, pz = zt + hB + (hF - hB) * t;
+                strip(px - 0.03f, px + 0.03f, -gwid * 0.15f, gwid * 0.2f, pz + 0.01f, pz + 0.01f, 0xFF212121);   // limpador
+                float u0 = 0.08f, u1 = 0.92f, za = zt + hB + (hF - hB) * u0 + 0.012f, zb = zt + hB + (hF - hB) * u1 + 0.012f, xa0 = xa + (xb - xa) * u0, xb0 = xa + (xb - xa) * u1;
+                quad(0x30FFFFFF, xa0, -0.95f, za, xa0, -0.62f, za, xb0, -0.2f, zb, xb0, -0.53f, zb);         // reflexo diagonal no vidro
+                quad(0x1CFFFFFF, xa0, -0.45f, za, xa0, -0.33f, za, xb0, 0.08f, zb, xb0, -0.04f, zb);
+                // colunas A
+                for (int sd = -1; sd <= 1; sd += 2) quad(Renderer.shade(body, 0.75f), xa0, sd * (gwid / 2f - 0.01f), za, xa0, sd * (gwid / 2f - 0.1f), za, xb0, sd * (gwid / 2f - 0.1f), zb, xb0, sd * (gwid / 2f - 0.01f), zb);
+            }
+        }
+    }
+
+    /** Janelas, portas e puxador na lateral da cabine voltada para a câmera (plano y = ns·gwid/2). */
+    private void trCabSide(float xa, float xb, float zt, float gwid) {
+        float oy = ns * (gwid / 2f + 0.006f);
+        int frame = Renderer.shade(body, 0.58f), seam = Renderer.shade(body, 0.5f);
+        float wa = -0.12f, wb = 1.02f, wz0 = zt + 0.52f, wz1 = zt + 1.36f;
+        vquad(wa - 0.06f, wb + 0.06f, oy, wz0 - 0.06f, wz1 + 0.06f, frame);                    // porta: moldura e vidro
+        vquad(wa, wb, oy, wz0, wz1, GLASS);
+        quad(0x30FFFFFF, wa + 0.12f, oy, wz0, wa + 0.34f, oy, wz0, wa + 0.64f, oy, wz1, wa + 0.42f, oy, wz1);
+        quad(0x1CFFFFFF, wa + 0.5f, oy, wz0, wa + 0.6f, oy, wz0, wa + 0.9f, oy, wz1, wa + 0.8f, oy, wz1);
+        vquad(-0.98f, -0.34f, oy, zt + 0.66f, zt + 1.26f, frame);                              // janelinha traseira
+        vquad(-0.93f, -0.39f, oy, zt + 0.71f, zt + 1.21f, GLASS);
+        vquad(-0.24f, -0.20f, oy, base + 0.12f, zt + 1.4f, seam);                               // costuras da porta
+        vquad(1.14f, 1.18f, oy, base + 0.12f, zt + 1.4f, seam);
+        vquad(-0.24f, 1.18f, oy, zt + 1.39f, zt + 1.43f, seam);
+        vquad(-0.02f, 0.2f, oy, zt + 0.22f, zt + 0.3f, TR_CHROME);                              // puxador
+        vquad(0.46f, 1.08f, oy, base + 0.18f, base + 0.52f, 0xFF161616);                        // vão do degrau
+    }
+
+    /** Teto: defletor (sem arma pesada), pala-sol com lanternas e, por fim, os itens genéricos do teto (arma pesada). */
+    private void trRoof() {
+        float roofZ = base + hb + sp.gh[0][1], gwid = W * sp.gw;
+        if (lo.weapon[1] < 0) box(roofZ, -0.35f, 0, 1.2f, 0.9f, 0.1f, Renderer.shade(body, 0.92f));
+        box(roofZ - 0.1f, 1.46f, 0, 0.4f, gwid, 0.12f, Renderer.shade(body, 0.75f));            // pala-sol
+        for (int k = -2; k <= 2; k++) glow(roofZ + 0.02f, 1.6f, k * gwid * 0.18f, 0.1f, 0.18f, 0.1f, 0xFFFFA000, 1.4f);   // luzes de posição
+        roofItems();
+    }
+
+    // ---- pontas
+    private void trNose(boolean visible) {
+        float nose = 0.5f * L, hz = base + hb * sp.hoodF;
+        if (!visible) frontWeapon(nose + 0.15f, base + hb * 0.25f);
+        box(base + 0.02f, nose + 0.1f, 0, 0.34f, bw, 0.3f, TR_CHROME);                           // para-choque largo
+        box(base - 0.2f, nose + 0.06f, 0, 0.2f, bw * 0.96f, 0.14f, STEEL);                       // barra inferior
+        for (int sd = -1; sd <= 1; sd += 2) glow(base + hb * 0.12f, nose + 0.1f, sd * bw * 0.32f, 0.36f, 0.26f, 0.2f, 0xFFFFF59D, 1.4f);   // faróis auxiliares
+        if (!visible) return;
+        fquad(nose + 0.27f + 0.004f, -0.3f, 0.3f, base + 0.04f, base + 0.14f, 0xFFECEFF1);       // placa
+        fquad(nose + 0.006f, -bw / 2f, bw / 2f, hz - 0.06f, hz, TR_CHROME);                       // friso cromado do topo
         for (int sd = -1; sd <= 1; sd += 2) {
-            float yc = sd * (bw * 0.16f);
-            float za = base + hb * 0.36f, zb = hz - 0.04f;
-            fquad(nose + 0.012f, yc - 0.3f, yc + 0.3f, za - 0.05f, zb + 0.05f, 0xFFCFD8DC);                // moldura cromada
-            fquad(nose + 0.018f, yc - 0.27f, yc + 0.27f, za, zb, 0xFF2B2B2B);                              // fundo escuro
+            float yc = sd * (bw * 0.16f), za = base + hb * 0.36f, zb = hz - 0.08f;
+            fquad(nose + 0.012f, yc - 0.3f, yc + 0.3f, za - 0.05f, zb + 0.05f, TR_CHROME);       // moldura cromada
+            fquad(nose + 0.018f, yc - 0.27f, yc + 0.27f, za, zb, 0xFF2B2B2B);                     // fundo escuro
             for (int v = 0; v < 8; v++) { float yy = yc - 0.24f + v * 0.068f; fquad(nose + 0.024f, yy, yy + 0.04f, za + 0.02f, zb - 0.02f, 0xFFF5EBCB); }   // aletas verticais creme
-            // para-lama dianteiro: baixo, arredondado, abaixo do topo do capô; farol redondo na frente dele
-            float fz0 = base + hb * 0.18f, fh = hb * 0.7f - hb * 0.18f, fy = sd * (bw / 2f + 0.12f);
-            box(fz0, 0.355f * L, fy, 1.9f, 0.66f, fh, body);
-            box(fz0 + fh, 0.355f * L, fy, 1.5f, 0.5f, 0.1f, Renderer.shade(body, 1.1f));                    // arredondamento do topo
-            glow(base + hb * 0.26f, 0.355f * L + 0.95f - 0.06f, fy, 0.16f, 0.4f, 0.4f, 0xFFFFF59D, 1.5f);   // farol redondo
-            glow(base + hb * 0.12f, nose + 0.1f, sd * bw * 0.32f, 0.36f, 0.26f, 0.2f, 0xFFFFF59D, 1.4f);   // farol auxiliar no para-choque
-            glow(roof - 0.02f, 0.17f * L + 0.6f, sd * bw * 0.34f, 0.1f, 0.16f, 0.1f, 0xFFFFA000, 1.4f);          // luzes de posição
         }
-        glow(roof - 0.02f, 0.17f * L + 0.6f, 0, 0.1f, 0.16f, 0.1f, 0xFFFFA000, 1.4f);
+        frontWeapon(nose + 0.15f, base + hb * 0.25f);
+    }
+
+    private void trTail(boolean visible) {
+        float tail = -0.5f * L;
+        if (visible) {
+            box(base - 0.1f, tail - 0.04f, 0, 0.14f, bw * 0.96f, 0.3f, 0xFF212121);              // travessa traseira
+            for (int sd = -1; sd <= 1; sd += 2) glow(base + 0.1f, tail - 0.005f, sd * 0.9f, 0.08f, 0.3f, 0.22f, 0xFFE53935, 1.25f);   // lanternas
+            fquad(tail - 0.115f, -0.25f, 0.25f, base - 0.04f, base + 0.1f, 0xFFECEFF1);          // placa
+        }
+        rearWeapon(tail);
     }
 
     // ---------------------------------------------------------------- pontas
@@ -759,7 +1127,7 @@ final class CarArt {
             double am = (k + 0.5) * Math.PI * 2 / n;
             lp(ox + (float) Math.cos(am), oy, mz + (float) Math.sin(am)); float nx = ow[0] - cx0, ny = ow[1] - cy0, nz = ow[2] - cz0;
             if (nx + ny + nz * KZ <= 0f) continue;
-            r.poly(cv, Renderer.shade(tread, lit(nx, ny, nz, 0.62f)), r.sx(cqx[k], cqy[k]), r.sy(cqx[k], cqy[k], cqz[k]), r.sx(cqx[j], cqy[j]), r.sy(cqx[j], cqy[j], cqz[j]),
+            r.poly(cv, Renderer.shade(tread, lit(nx, ny, nz, 0.62f) * ((k & 1) == 0 ? 1f : 0.8f)), r.sx(cqx[k], cqy[k]), r.sy(cqx[k], cqy[k], cqz[k]), r.sx(cqx[j], cqy[j]), r.sy(cqx[j], cqy[j], cqz[j]),
                     r.sx(cqx[n + j], cqy[n + j]), r.sy(cqx[n + j], cqy[n + j], cqz[n + j]), r.sx(cqx[n + k], cqy[n + k]), r.sy(cqx[n + k], cqy[n + k], cqz[n + k]));
         }
         // face visível (a que aponta para a câmera): a externa do lado da câmera, a interna do lado oposto
@@ -791,36 +1159,29 @@ final class CarArt {
                 for (int k = 0; k < 10; k++) { float px = xa + (k + 0.5f) * tl / 10f; vquad(px - 0.04f, px + 0.04f, fo, gz + wr * 0.85f, gz + wr * 0.95f, 0xFF455A64); }
             }
         }
-                if (sp.tractor) {   // para-lamas laranja do truque: cobre só o terço superior da banda de rodagem (laterais dos pneus livres)
-            float R = wr * 0.5f, mzF = gz + wr / 2f, topF = gz + wr;
-            float wTot = 2 * ww + 0.06f + 0.05f, cy = side * (inner + (2 * ww + 0.06f) / 2f);
-            float xa0 = sp.axles[0] * L, xa1 = sp.axles[1] * L, ex = 0.94f * R;
-            float xm = (xa0 + xa1) / 2f, ln = Math.abs(xa1 - xa0) + 2 * ex + 0.12f;
-            box(topF + 0.03f, xm, cy, ln, wTot, 0.1f, body);
-            for (float xe : new float[]{xa0 - ex - 0.04f, xa1 + ex + 0.04f})
-                box(mzF + R / 3f, xe, cy, 0.1f, wTot, topF + 0.13f - (mzF + R / 3f), body);
-            box(mzF + R / 3f, xm, cy, 0.1f, wTot, 0.04f, Renderer.shade(body, 0.6f));
-        }
-for (float a : sp.axles) for (int dd = 0; dd < (sp.tractor && a < 0 ? 2 : 1); dd++) {   // truque traseiro do cavalo: rodado duplo
-            float ox = a * L, dOff = dd * (ww + 0.06f);
-            float oy = oy0 + side * dOff, face = face0 + side * dOff;
+        for (float a : sp.axles) {
+            float ox = a * L;
+            float oy = oy0, face = face0;
             float mz = gz + wr / 2f;
             cylinderY(ox, oy, ww, wr * 0.5f, mz, side, TIRE, 0xFF2C2C2C);
-            if (near) {
-                float rr = wr * 0.33f;
-                vcircle(ox, face, mz, wr * 0.40f, 0xFF262626);                          // flanco do pneu
-                vcircle(ox, face, mz, rr, 0xFFB0BEC5);                                   // aro
-                for (int k = 0; k < 5; k++) {                                           // raios
-                    double ang = k * Math.PI * 2 / 5 + 0.3;
-                    float dx = (float) Math.cos(ang) * rr * 0.75f, dz = (float) Math.sin(ang) * rr * 0.75f;
-                    vquad(ox + dx - 0.04f, ox + dx + 0.04f, face, mz + dz - 0.04f, mz + dz + 0.04f, 0xFF78909C);
-                }
-                vcircle(ox, face, mz, rr * 0.35f, 0xFF455A64);                           // cubo
-                for (int k = 0; k < 6; k++) { double an = k * Math.PI / 3; vquad(ox + (float) Math.cos(an) * rr * 0.55f - 0.03f, ox + (float) Math.cos(an) * rr * 0.55f + 0.03f, face, mz + (float) Math.sin(an) * rr * 0.55f - 0.03f, mz + (float) Math.sin(an) * rr * 0.55f + 0.03f, 0xFFCFD8DC); }   // parafusos da roda
-                vcircle(ox, face, mz, wr * 0.46f, 0x55000000);                           // sombra do aro no flanco
-                vquad(ox - wr * 0.3f, ox + wr * 0.3f, face, mz - wr * 0.47f, mz - wr * 0.43f, 0xFF616161);   // disco de freio visível
-            }
+            if (near) wheelDecals(ox, face, mz, wr);
         }
+    }
+
+    /** Flanco, aro, raios, cubo, parafusos e disco de freio na face externa do pneu (plano y = face). */
+    private void wheelDecals(float ox, float face, float mz, float wr) {
+        float rr = wr * 0.33f;
+        vcircle(ox, face, mz, wr * 0.40f, 0xFF262626);                          // flanco do pneu
+        vcircle(ox, face, mz, rr, 0xFFB0BEC5);                                   // aro
+        for (int k = 0; k < 5; k++) {                                           // raios
+            double ang = k * Math.PI * 2 / 5 + 0.3;
+            float dx = (float) Math.cos(ang) * rr * 0.75f, dz = (float) Math.sin(ang) * rr * 0.75f;
+            vquad(ox + dx - 0.04f, ox + dx + 0.04f, face, mz + dz - 0.04f, mz + dz + 0.04f, 0xFF78909C);
+        }
+        vcircle(ox, face, mz, rr * 0.35f, 0xFF455A64);                           // cubo
+        for (int k = 0; k < 6; k++) { double an = k * Math.PI / 3; vquad(ox + (float) Math.cos(an) * rr * 0.55f - 0.03f, ox + (float) Math.cos(an) * rr * 0.55f + 0.03f, face, mz + (float) Math.sin(an) * rr * 0.55f - 0.03f, mz + (float) Math.sin(an) * rr * 0.55f + 0.03f, 0xFFCFD8DC); }   // parafusos da roda
+        vcircle(ox, face, mz, wr * 0.46f, 0x55000000);                           // sombra do aro no flanco
+        vquad(ox - wr * 0.3f, ox + wr * 0.3f, face, mz - wr * 0.47f, mz - wr * 0.43f, 0xFF616161);   // disco de freio visível
     }
 
     // ================================================================ armas
@@ -849,6 +1210,7 @@ for (float a : sp.axles) for (int dd = 0; dd < (sp.tractor && a < 0 ? 2 : 1); dd
     private void frontWeapon(float ox, float z0, float oyFixed, int fixedSide) {
         int w = lo.weapon[0];
         if (w < 0) return;
+        gloss = true;
         boolean dual = Catalog.isDual(w) && fixedSide == 0, vulcan = w == Catalog.W_VULCAN || w == Catalog.W_VULCANX2;
         float[] sides = dual ? sides2 : sides1;
         sides1[0] = fixedSide;
@@ -876,12 +1238,14 @@ for (float a : sp.axles) for (int dd = 0; dd < (sp.tractor && a < 0 ? 2 : 1); dd
                 for (int k = 0; k < 3; k++) strip(ox - 0.6f + k * 0.15f, ox - 0.55f + k * 0.15f, oy, 0.24f, z0 + 0.465f, z0 + 0.465f, 0xFF78909C);
             }
         }
+        gloss = false;
     }
 
     /** Arma pesada no teto: casulo de mísseis, morteiro ou bobina EMP. */
     private void heavyWeapon(float mid, float z0) {
         int w = lo.weapon[1];
         if (w < 0) return;
+        gloss = true;
         if (w == Catalog.W_MISSILE) {
             box(z0, mid, 0, 0.3f, 0.3f, 0.14f, GUN_DARK);
             float pz = z0 + 0.14f, front = mid + 0.62f;
@@ -908,6 +1272,7 @@ for (float a : sp.axles) for (int dd = 0; dd < (sp.tractor && a < 0 ? 2 : 1); dd
             glow(z0 + 0.56f, mid, 0, 0.5f, 0.5f, 0.09f, ca, 1.2f);
             glow(z0 + 0.7f, mid, 0, 0.36f, 0.36f, 0.34f, mix(0xFFB3E5FC, 0xFFFFFFFF, p), 1.4f);
         }
+        gloss = false;
     }
 
     /** Mísseis Hellfire: seis mísseis finos (2 fileiras x 3) apontando para a frente, com ogiva escura, corpo verde-oliva e quatro aletas pequenas. */
@@ -927,6 +1292,7 @@ for (float a : sp.axles) for (int dd = 0; dd < (sp.tractor && a < 0 ? 2 : 1); dd
     private void rearWeapon(float tail) {
         int w = lo.weapon[2];
         if (w < 0) return;
+        gloss = true;
         float ox = tail - 0.5f, z0 = base - 0.05f;
         box(z0 + 0.05f, tail - 0.18f, 0, 0.4f, 0.22f, 0.12f, GUN_DARK); // engate
         switch (w) {
@@ -966,6 +1332,7 @@ for (float a : sp.axles) for (int dd = 0; dd < (sp.tractor && a < 0 ? 2 : 1); dd
                 }
             }
         }
+        gloss = false;
     }
 
     /** Utilitário: garrafas de nitro (azuis) ou propulsores de salto nas laterais. */
@@ -973,19 +1340,22 @@ for (float a : sp.axles) for (int dd = 0; dd < (sp.tractor && a < 0 ? 2 : 1); dd
         int w = lo.weapon[3];
         float off = (fx & Catalog.FX_PLATES) != 0 ? 0.32f : 0.17f;
         float oy = side * (bw / 2f + off);
+        float ux = sp.tractor ? -0.3f : 0f;   // no cavalo mecânico fica entre a cabine e o truque traseiro, no lugar do tanque
+        gloss = true;
         if (w == Catalog.W_NITRO) {
             float len = Math.min(L * 0.28f, 1.3f);
-            box(base + 0.02f, 0, oy, len, 0.3f, 0.3f, 0xFF1565C0);
-            for (int e = -1; e <= 1; e += 2) box(base + 0.04f, e * (len / 2f + 0.05f), oy, 0.1f, 0.26f, 0.26f, CHROME);
-            strip(-len * 0.25f, len * 0.25f, oy, 0.06f, base + 0.325f, base + 0.325f, 0xFFFFFFFF);
-            if (near) vquad(-len * 0.3f, len * 0.3f, oy + side * 0.151f, base + 0.12f, base + 0.2f, 0xFF00E5FF);
+            box(base + 0.02f, ux, oy, len, 0.3f, 0.3f, 0xFF1565C0);
+            for (int e = -1; e <= 1; e += 2) box(base + 0.04f, ux + e * (len / 2f + 0.05f), oy, 0.1f, 0.26f, 0.26f, CHROME);
+            strip(ux - len * 0.25f, ux + len * 0.25f, oy, 0.06f, base + 0.325f, base + 0.325f, 0xFFFFFFFF);
+            if (near) vquad(ux - len * 0.3f, ux + len * 0.3f, oy + side * 0.151f, base + 0.12f, base + 0.2f, 0xFF00E5FF);
         } else if (w == Catalog.W_JETS) {
             for (int e = -1; e <= 1; e += 2) {
-                float px = e * 0.12f * L;
+                float px = ux + e * (sp.tractor ? 0.06f : 0.12f) * L;
                 box(base - 0.1f, px, oy, 0.5f, 0.36f, 0.45f, GUN);
                 glow(base - 0.22f, px, oy, 0.38f, 0.26f, 0.12f, mix(0xFFFF6D00, 0xFFFFAB40, pulse(11f)), 1.35f);
                 box(base + 0.35f, px, oy, 0.56f, 0.4f, 0.06f, 0xFFFFB300);
             }
         }
+        gloss = false;
     }
 }

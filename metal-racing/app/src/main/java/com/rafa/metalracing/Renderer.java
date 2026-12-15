@@ -39,7 +39,7 @@ final class Renderer {
 
     // decoração cacheada
     private Race decoFor;
-    private float[][] props; // x,y,w,h,type,color
+    float[][] props; // x,y,w,h,type,color
     private float[] pools;   // x,y,r
     private float[] mini;    // minimapa normalizado
     private float miniMinX, miniMinY, miniScale;
@@ -178,22 +178,26 @@ final class Renderer {
     }
 
     // ---------------------------------------------------------------- cenário
-    private void prepare(Race r) {
+    void prepare(Race r) {
         if (decoFor == r) return;
         decoFor = r;
         Track t = r.track; Random q = new Random(r.planet * 17L + 3);
+        buildGuard(t);
         List<float[]> pr = new ArrayList<>();
-        for (int i = 0; i < 170; i++) {
+        // pedras, blocos e tocos pequenos nas margens (nenhum pode cobrir a pista, os muros ou os carros)
+        for (int tries = 0, got = 0; tries < 900 && got < 150; tries++) {
             int k = q.nextInt(t.n);
             float off = (t.halfW + 6f + q.nextFloat() * 70f) * (q.nextBoolean() ? 1 : -1);
             float x = t.px[k] + t.nx[k] * off, y = t.py[k] + t.ny[k] * off;
             boolean ok = true;
             for (int j = 0; j < t.n && ok; j += 2) if (Math.hypot(x - t.px[j], y - t.py[j]) < t.halfW + 5f) ok = false;
             if (!ok) continue;
-            pr.add(new float[]{x, y, 1.5f + q.nextFloat() * 3f, 1.5f + q.nextFloat() * 6f, q.nextInt(3), q.nextFloat()});
+            float[] it = new float[]{x, y, 1.5f + q.nextFloat() * 3f, 1.5f + q.nextFloat() * 6f, q.nextInt(3), q.nextFloat()};
+            if (occludesTrack(x, y, it[2] * 0.8f, it[3] * (it[4] == 1 ? 1.6f : 1f))) continue;
+            pr.add(it); got++;
         }
-        // cenário de fundo do planeta: grandes marcos nas margens da pista
-        for (int i = 0; i < 160; i++) {
+        // cenário de fundo do planeta: grandes marcos que ficam ATRÁS ou AO LADO da pista na tela (nunca à frente dela)
+        for (int tries = 0, got = 0; tries < 1500 && got < 110; tries++) {
             int k = q.nextInt(t.n);
             float w = 7f + q.nextFloat() * 8f;
             float off = (t.halfW + 6f + w * 0.9f + q.nextFloat() * 55f) * (q.nextBoolean() ? 1 : -1);
@@ -201,7 +205,9 @@ final class Renderer {
             boolean ok = true;
             for (int j = 0; j < t.n && ok; j += 2) if (Math.hypot(x - t.px[j], y - t.py[j]) < t.halfW + 4f + w * 0.9f) ok = false;
             if (!ok) continue;
-            pr.add(new float[]{x, y, w, 12f + q.nextFloat() * 22f, 10 + q.nextInt(3), q.nextFloat()});
+            float[] it = new float[]{x, y, w, 12f + q.nextFloat() * 22f, 10 + q.nextInt(3), q.nextFloat()};
+            if (occludesTrack(x, y, sceneryR(r.planet, (int) it[4] - 10, w), sceneryH(r.planet, (int) it[4] - 10, w, it[3]))) continue;
+            pr.add(it); got++;
         }
         // placas das curvas de 180°: aviso antes da entrada e setas ao longo do lado externo do arco
         for (int h = 0; h < t.hpStart.length; h++) {
@@ -239,10 +245,86 @@ final class Renderer {
         }
     }
 
+    // ---- visibilidade da pista: o cenário nunca pode ficar entre a câmera e a pista
+    private float[] guard = new float[0];   // pares (u, v) em coordenadas de tela unitárias (S = 1) ao longo da pista, dos muros e das estruturas altas
+    private int guardN;
+    static final float GU = 3.6f, GV_UP = 4.8f, GV_DN = 1.4f;   // meia-largura e alcance vertical (carro/muro/trilho) de cada ponto protegido
+
+    private void guardAdd(float x, float y, float z) {
+        if (guardN * 2 + 2 > guard.length) guard = java.util.Arrays.copyOf(guard, Math.max(1024, guard.length * 2));
+        guard[guardN * 2] = (x - y) * AX; guard[guardN * 2 + 1] = (x + y) * AY - z * 0.95f; guardN++;
+    }
+
+    private float[] gGround = new float[0];   // só a superfície da pista e os muros (z = 0 e z da rampa): usado para as placas
+    private int gGroundN;
+
+    private void buildGuard(Track t) {
+        guardN = 0; gGroundN = 0;
+        float hw = t.halfW + 2.5f;
+        for (int i = 0; i < t.n; i++) {
+            boolean hi = t.zone[i] == Track.RAMP || t.zone[i] == Track.HILL;
+            float z0 = hi ? t.rampZ[i] : 0f;
+            boolean struct = t.inLoopZone(i);
+            for (float d = -hw; d <= hw + 0.01f; d += 3f) {
+                float x = t.px[i] + t.nx[i] * d, y = t.py[i] + t.ny[i] * d;
+                guardAdd(x, y, z0);
+                if (gGroundN * 2 + 2 > gGround.length) gGround = java.util.Arrays.copyOf(gGround, Math.max(1024, gGround.length * 2));
+                gGround[gGroundN * 2] = (x - y) * AX; gGround[gGroundN * 2 + 1] = (x + y) * AY - z0 * 0.95f; gGroundN++;
+                if (struct) for (float z = 4f; z <= 18f; z += 4f) guardAdd(x, y, z);   // looping e parafuso: a fita sobe até ~16 m
+            }
+        }
+    }
+
+    /** O volume (raio r no chão, altura h) cobriria, na tela, alguma parte da pista? */
+    boolean occludesTrack(float x, float y, float rad, float h) {
+        float uc = (x - y) * AX, vc = (x + y) * AY, ru = 1.732f * rad + GU, top = vc - rad - 0.95f * h, bot = vc + rad;
+        for (int i = 0; i < guardN; i++) {
+            float du = guard[i * 2] - uc; if (du > ru || du < -ru) continue;
+            float vq = guard[i * 2 + 1];
+            if (top < vq + GV_DN && bot > vq - GV_UP) return true;
+        }
+        return false;
+    }
+
+    /** A placa (quadro em pé, g = {x,y,tx,ty,tipo,sentido,nx,ny}) taparia a superfície da pista na tela? */
+    boolean signOccludes(float[] g) {
+        boolean warn = g[4] < 12;
+        float hw = (warn ? 2.3f : 2.0f) + 0.35f, zb = 1.85f, zt = 2.2f + (warn ? 4.4f : 2.6f) + 0.35f;
+        float u1 = (g[0] + g[6] * hw - (g[1] + g[7] * hw)) * AX, u2 = (g[0] - g[6] * hw - (g[1] - g[7] * hw)) * AX;
+        float k1 = (g[0] + g[6] * hw + g[1] + g[7] * hw) * AY, k2 = (g[0] - g[6] * hw + g[1] - g[7] * hw) * AY;
+        float umin = Math.min(u1, u2), umax = Math.max(u1, u2);
+        float vmin = Math.min(k1, k2) - zt * 0.95f, vmax = Math.max(k1, k2) - zb * 0.95f;
+        for (int i = 0; i < gGroundN; i++) {
+            float u = gGround[i * 2]; if (u < umin - 2.7f || u > umax + 2.7f) continue;
+            float v = gGround[i * 2 + 1];
+            if (vmin < v + 1.4f && vmax > v - 1.4f) return true;
+        }
+        return false;
+    }
+
+    static float sceneryR(int planet, int k, float w) { return planet == 1 || planet == 2 ? w * 1.9f : planet == 5 && k != 0 ? w * 1.6f : w * 1.3f + 1.5f; }
+
+    static float sceneryH(int planet, int k, float w, float h) {
+        switch (planet) {
+            case 0: return k == 0 ? h * 1.3f + 1.6f : h * 0.45f + 3.4f;
+            case 1: return h * 1.1f + 1.5f;
+            case 2: return h * 1.3f;
+            case 3: return Math.max(h * 0.7f, h * 0.55f + w * 0.5f);
+            case 4: return k == 2 ? h * 0.5f : h * 0.84f;
+            default: return k == 0 ? h * 1.4f + 4.1f : h * 0.72f + 0.5f;
+        }
+    }
+
     /** Placa em pé ao lado da pista, de frente para quem vem pela pista. {x,y,tx,ty,tipo,sentido,_,_}; tipo 10 = aviso 180°, 11 = aviso 180° (próxima), 12 = seta. */
-    private static void addSign(List<float[]> pr, Track t, int k, float off, int kind, int dir) {
+    private void addSign(List<float[]> pr, Track t, int k, float off, int kind, int dir) {
         int i = t.wrap(k);
-        pr.add(new float[]{t.px[i] + t.nx[i] * off, t.py[i] + t.ny[i] * off, t.tx[i], t.ty[i], kind, dir, t.nx[i], t.ny[i]});
+        float sg = Math.signum(off), a = Math.abs(off);
+        // lado externo da curva se não tapar a pista; senão o lado oposto, ou mais afastada
+        for (float o : new float[]{sg * a, -sg * a, sg * (a + 6f), -sg * (a + 6f), sg * (a + 12f), -sg * (a + 12f)}) {
+            float[] g = {t.px[i] + t.nx[i] * o, t.py[i] + t.ny[i] * o, t.tx[i], t.ty[i], kind, dir, t.nx[i], t.ny[i]};
+            if (signOccludes(g)) continue;
+            pr.add(g); return;
+        }
     }
 
     static int shade(int c, float f) {
@@ -263,8 +345,8 @@ final class Renderer {
 
 
     // ---------------------------------------------------------------- texturas (tiles 64x64 em sombreamento translúcido, projetados no plano do chão)
-    static final int T_GROUND = 0, T_ASPH = 1, T_ICE = 2, T_MUD = 3, T_LAVA = 4, T_METAL = 5, T_WALL = 6, T_ACID = 7, T_SHEEN = 8, T_MACRO = 9;
-    private final android.graphics.Shader[] texSh = new android.graphics.Shader[10];
+    static final int T_GROUND = 0, T_ASPH = 1, T_ICE = 2, T_MUD = 3, T_LAVA = 4, T_METAL = 5, T_WALL = 6, T_ACID = 7, T_SHEEN = 8, T_MACRO = 9, T_PAINT = 10, T_ROCK = 11;
+    private final android.graphics.Shader[] texSh = new android.graphics.Shader[12];
     private final android.graphics.Matrix texM = new android.graphics.Matrix();
     private final float[] texV = new float[9];
     private final Paint texP = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -328,6 +410,18 @@ final class Renderer {
                 for (int k = 0; k < 4; k++) { int x = q.nextInt(64), y = q.nextInt(64); for (int i = 0; i < 14; i++) { int nx = x + q.nextInt(9) - 3, ny = y + q.nextInt(9) - 4; seg(a, x, y, nx, ny, 0x42000000); if (q.nextInt(4) == 0) seg(a, nx, ny, nx + q.nextInt(9) - 4, ny + q.nextInt(9) - 4, 0x2C000000); x = nx; y = ny; } }
                 for (int i = 0; i < 3; i++) { int x = q.nextInt(48), y = q.nextInt(48), w = 8 + q.nextInt(12), h = 8 + q.nextInt(10); seg(a, x, y, x + w, y, 0x38000000); seg(a, x, y + h, x + w, y + h, 0x38000000); seg(a, x, y, x, y + h, 0x38000000); seg(a, x + w, y, x + w, y + h, 0x38000000); }
                 for (int i = 0; i < 30; i++) { int x = q.nextInt(64), y = q.nextInt(64); dot(a, x, y, 1, 0x30000000); dot(a, x - 1, y - 1, 0, 0x40FFFFFF); }
+                break;
+            case T_PAINT:   // pintura de lataria: grão fino, riscos, lascas com ferrugem e poeira
+                for (int i = 0; i < 230; i++) dot(a, q.nextInt(64), q.nextInt(64), 0, q.nextInt(3) == 0 ? 0x22FFFFFF : 0x1C000000);
+                for (int i = 0; i < 12; i++) { int x = q.nextInt(64), y = q.nextInt(64); seg(a, x, y, x + q.nextInt(15) - 7, y + q.nextInt(7) - 3, 0x34FFFFFF); }
+                for (int i = 0; i < 7; i++) { int x = q.nextInt(64), y = q.nextInt(64); dot(a, x, y, 1, 0x3C3E2723); dot(a, x - 1, y - 1, 0, 0x30FFFFFF); }
+                for (int i = 0; i < 4; i++) dot(a, q.nextInt(64), q.nextInt(64), 8 + q.nextInt(4), 0x0C000000);
+                break;
+            case T_ROCK:    // rocha/terra: veios, fendas, grãos claros e escuros
+                for (int i = 0; i < 8; i++) { int cx = q.nextInt(64), cy = q.nextInt(64); int col = q.nextBoolean() ? 0x12000000 : 0x0CFFFFFF; for (int t = 0; t < 12; t++) dot(a, cx + q.nextInt(15) - 7, cy + q.nextInt(11) - 5, 2 + q.nextInt(3), col); }   // manchas irregulares (sem círculos perfeitos)
+                for (int k = 0; k < 5; k++) { int x = q.nextInt(64), y = q.nextInt(64); for (int i = 0; i < 8; i++) { int nx = x + q.nextInt(11) - 5, ny = y + q.nextInt(7) - 1; seg(a, x, y, nx, ny, 0x46000000); seg(a, x + 1, y + 1, nx + 1, ny + 1, 0x22FFFFFF); x = nx; y = ny; } }
+                for (int i = 0; i < 200; i++) dot(a, q.nextInt(64), q.nextInt(64), 0, q.nextBoolean() ? 0x34000000 : 0x26FFFFFF);
+                for (int i = 0; i < 12; i++) { int x = q.nextInt(64), y = q.nextInt(64); dot(a, x, y, 1, 0x2A000000); dot(a, x - 1, y - 1, 0, 0x40FFFFFF); }
                 break;
             default: // WALL: blocos de concreto
                 for (int y = 0; y < 64; y += 16) { seg(a, 0, y, 63, y, 0x70000000); for (int x = (y / 16 % 2) * 16; x < 64; x += 32) seg(a, x, y, x, y + 15, 0x60000000); }
@@ -407,6 +501,15 @@ final class Renderer {
             texM.setValues(texV); m2.setLocalMatrix(texM);
             texP.setShader(m2); cv.drawPath(path, texP);
         }
+        texP.setShader(null);
+    }
+    /** Cobre o último polígono (path) com um tile ancorado em (ax, ay) na tela (a textura acompanha o objeto); scale = pixels de tela por pixel do tile. */
+    void texAt(Canvas cv, int kind, float ax, float ay, float scale) {
+        android.graphics.Shader sh = texShader(kind);
+        texV[0] = scale; texV[1] = 0; texV[2] = ax; texV[3] = 0; texV[4] = scale; texV[5] = ay; texV[6] = 0; texV[7] = 0; texV[8] = 1;
+        texM.setValues(texV); sh.setLocalMatrix(texM);
+        texP.setShader(sh); texP.setStyle(Paint.Style.FILL);
+        cv.drawPath(path, texP);
         texP.setShader(null);
     }
     private double texT;
@@ -1191,7 +1294,11 @@ final class Renderer {
             default: col = type == 0 ? 0xFF311B92 : type == 1 ? 0xFFAA00FF : 0xFF00E5FF; break;
         }
         float h = pr[3] * (type == 1 ? 1.6f : 1f);
+        contactShadow(cv, pr[0], pr[1], pr[2] * 0.85f, 0x3A);
+        boxVar = 0.86f + 0.26f * pr[5]; boxFinish = true; boxTexScale = 0.8f;
+        boxTex = planet == 2 ? T_ICE : planet == 3 ? T_MUD : planet == 5 ? T_METAL : T_ROCK;
         box(cv, pr[0], pr[1], 0, 0f, pr[2], pr[2], h, col, 1f);
+        boxTex = -1; boxFinish = false; boxVar = 1f;
         if (planet == 5 && type != 0) { p.setColor(0x88FFFFFF & col | 0x88000000); }
     }
 
@@ -1205,12 +1312,37 @@ final class Renderer {
             if (front != (pass == 1)) continue;
             float ax = cx + ex[i] * w / 2, ay = cy + ey[i] * w / 2, bx = cx + ex[j] * w / 2, by = cy + ey[j] * w / 2;
             float lit = 0.6f + 0.4f * Math.max(0f, -mx * 0.5f + my * 0.2f + 0.6f);
-            poly(cv, shade(color, front ? lit : 0.5f), sx(ax, ay), sy(ax, ay, z0), sx(bx, by), sy(bx, by, z0), sx(cx, cy), sy(cx, cy, z0 + h));
+            float x0 = sx(ax, ay), y0 = sy(ax, ay, z0), x1 = sx(bx, by), y1 = sy(bx, by, z0), x2 = sx(cx, cy), y2 = sy(cx, cy, z0 + h);
+            poly(cv, shade(color, (front ? lit : 0.5f) * boxVar), x0, y0, x1, y1, x2, y2);
+            if (!front) continue;
+            if (boxTex >= 0 && w >= 1.2f) texAt(cv, boxTex, sx(cx, cy), sy(cx, cy, z0), 0.7f * dp * boxTexScale);
+            if (boxFinish && h >= 2f) {   // base escurecida (oclusão do chão)
+                float f = 0.28f;
+                poly(cv, 0x30000000, x0, y0, x1, y1, x1 + (x2 - x1) * f, y1 + (y2 - y1) * f, x0 + (x2 - x0) * f, y0 + (y2 - y0) * f);
+            }
         }
+    }
+
+    // acabamento de caixas e cones do cenário e dos obstáculos: textura ancorada no objeto, sombra no pé, chanfro claro no topo e variação de tom
+    private int boxTex = -1; private float boxTexScale = 1f, boxVar = 1f; private boolean boxFinish;
+
+    /** Sombra de contato: elipse escura e achatada sob o objeto, deslocada para longe da luz (vem de -x, +y). */
+    private void contactShadow(Canvas cv, float x, float y, float rad, int alpha) {
+        float cx = sx(x + rad * 0.22f, y - rad * 0.12f), cy = sy(x + rad * 0.22f, y - rad * 0.12f, 0);
+        p.setStyle(Paint.Style.FILL); p.setColor(alpha << 24);
+        oval(cv, cx - rad * 1.3f * S, cy - rad * 0.62f * S, cx + rad * 1.3f * S, cy + rad * 0.62f * S);
     }
 
     /** Cenário ao fundo, por planeta. pr = {x, y, largura, altura, tipo+10, aleatório}. */
     private void drawScenery(Canvas cv, float[] pr, int planet, int k) {
+        float x = pr[0], y = pr[1], w = pr[2], h = pr[3], rn = pr[5];
+        contactShadow(cv, x, y, sceneryR(planet, k, w) * 0.62f, 0x38);
+        boxVar = 0.88f + 0.22f * rn; boxFinish = true; boxTexScale = 1.2f;
+        boxTex = planet == 0 ? (k == 0 ? T_WALL : T_METAL) : planet == 2 ? T_ICE : planet == 3 ? T_MUD : planet == 5 ? (k == 0 ? T_METAL : T_WALL) : T_ROCK;
+        try { drawSceneryBody(cv, pr, planet, k); } finally { boxTex = -1; boxFinish = false; boxVar = 1f; }
+    }
+
+    private void drawSceneryBody(Canvas cv, float[] pr, int planet, int k) {
         float x = pr[0], y = pr[1], w = pr[2], h = pr[3], rn = pr[5];
         switch (planet) {
             case 0:   // Chem VI: fundição — chaminés e galpões com janelas em brasa
@@ -1297,11 +1429,19 @@ final class Renderer {
             float l = (float) Math.hypot(ex, ey); ex /= l; ey /= l;
             if (ex + ey <= 0) continue;
             float lit = 0.55f + 0.45f * Math.max(0f, -ex * 0.5f + ey * 0.2f + 0.6f);
-            poly(cv, shade(color, lit * 0.85f * lightMul), sx(wx[i], wy[i]), sy(wx[i], wy[i], z0), sx(wx[j], wy[j]), sy(wx[j], wy[j], z0),
-                    sx(wx[j], wy[j]), sy(wx[j], wy[j], z0 + h), sx(wx[i], wy[i]), sy(wx[i], wy[i], z0 + h));
+            float x0 = sx(wx[i], wy[i]), y0 = sy(wx[i], wy[i], z0), x1 = sx(wx[j], wy[j]), y1 = sy(wx[j], wy[j], z0);
+            float x2 = x1, y2 = sy(wx[j], wy[j], z0 + h), x3 = x0, y3 = sy(wx[i], wy[i], z0 + h);
+            poly(cv, shade(color, lit * 0.85f * lightMul * boxVar), x0, y0, x1, y1, x2, y2, x3, y3);
+            if (boxTex >= 0 && lightMul <= 1.05f && h >= 1.6f && Math.max(len, wid) >= 1.6f) texAt(cv, boxTex, sx(cx, cy), sy(cx, cy, z0), 0.55f * dp * boxTexScale);
+            if (boxFinish && lightMul <= 1.05f && h >= 1.6f) {
+                float zs = S * 0.95f, ah = Math.min(0.9f, h * 0.22f) * zs, bh = Math.min(0.22f, h * 0.07f) * zs;
+                poly(cv, 0x3A000000, x0, y0, x1, y1, x1, y1 - ah, x0, y0 - ah);       // sombra no pé (oclusão do chão)
+                poly(cv, 0x28FFFFFF, x3, y3, x2, y2, x2, y2 + bh, x3, y3 + bh);       // chanfro claro na aresta de cima
+            }
         }
-        poly(cv, shade(color, 1.12f * lightMul), sx(wx[0], wy[0]), sy(wx[0], wy[0], z0 + h), sx(wx[1], wy[1]), sy(wx[1], wy[1], z0 + h),
+        poly(cv, shade(color, 1.12f * lightMul * boxVar), sx(wx[0], wy[0]), sy(wx[0], wy[0], z0 + h), sx(wx[1], wy[1]), sy(wx[1], wy[1], z0 + h),
                 sx(wx[2], wy[2]), sy(wx[2], wy[2], z0 + h), sx(wx[3], wy[3]), sy(wx[3], wy[3], z0 + h));
+        if (boxTex >= 0 && lightMul <= 1.05f && len * wid >= 3f && h >= 0.8f) texAt(cv, boxTex, sx(cx, cy), sy(cx, cy, z0 + h), 0.55f * dp * boxTexScale);
     }
 
     private final Track.Proj shP = new Track.Proj();

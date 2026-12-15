@@ -246,6 +246,7 @@ final class Race {
             int fi = track.wrap(c.fallIdx), zz = track.zoneAt(fi);
             i = (zz == Track.GAP || zz == Track.RAMP || track.inLoopZone(fi)) ? c.lastSafe : fi;
         }
+        i = track.safeRespawn(i);   // nunca recomeça dentro de um vão (nem logo antes dele, sem espaço para ganhar velocidade)
         c.fallOut = false; c.overWall = false; c.spiralFail = false;
         c.inLoop = false; c.onScrew = false; c.loopFail = false; c.loopCrash = false;
         track.project(track.px[i], track.py[i], i, c.pr);

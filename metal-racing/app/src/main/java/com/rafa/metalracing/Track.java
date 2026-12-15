@@ -100,6 +100,7 @@ final class Track {
     static final float BANK_H = 10f;
     final float[] bank; final int bankSgn;
     final boolean[] reserved;         // trechos ocupados pelo looping, pela curva inclinada e pelo morro
+    private boolean[] startArea;      // grade de largada e arrancada (também em reserved)
     final byte[] zone;
     final boolean[] open;
     final float[] rampZ;
@@ -204,6 +205,8 @@ final class Track {
         int li = jogL, le = jogL >= 0 ? jogL + 8 : -1;
         loopIdx = li; loopExit = le; loopDir = jogDir;
         reserved = new boolean[n]; bank = new float[n];
+        startArea = new boolean[n];
+        for (int k = -START_BACK; k <= START_FWD; k++) { reserved[wrap(k)] = true; startArea[wrap(k)] = true; }   // área de largada: sem rampa, vão, trecho aberto, superfície especial, parafuso ou looping
         if (li >= 0) for (int k = li - 12; k <= le + 14; k++) reserved[wrap(k)] = true;
         int bs = 0;
         if ((feat & 2) != 0) for (int h = 0; h < hpStart.length && bs == 0; h++) {
@@ -571,10 +574,41 @@ final class Track {
         return loopIdx >= 0 && i >= loopIdx - 10 && i <= loopExit + 10;
     }
 
+    /** Amostras reservadas para a grade de largada: atrás da linha (as filas) e à frente dela (a arrancada). 1 amostra = 3 m. */
+    static final int START_BACK = 16, START_FWD = 12;
+
+    /**
+     * Amostra segura para o carro recomeçar a partir de i (procura para trás): fora de vão e rampa, com 8 amostras livres
+     * deles à frente para ganhar velocidade. O looping e o parafuso não entram nesta conta: quem falha neles já renasce na
+     * saída da estrutura (lastSafe), e voltar para a entrada o faria tentar de novo em baixa velocidade, sem fim.
+     */
+    int safeRespawn(int i) {
+        for (int back = 0; back < n; back++) {
+            int j = wrap(i - back);
+            boolean ok = true;
+            for (int k = 0; k <= 8 && ok; k++) { int z = zone[wrap(j + k)]; if (z == GAP || z == RAMP) ok = false; }
+            if (ok) return j;
+        }
+        return wrap(i);
+    }
+
     private boolean free(int s, int len, int margin) {
         for (int k = -margin; k < len + margin; k++) if (reserved[(s + k + n * 4) % n]) return false;
         for (int k = -margin; k < len + margin; k++) if (zone[(s + k + n * 4) % n] != ASPH || open[(s + k + n * 4) % n]) return false;
         if (landing != null) for (int k = -margin; k < len + margin; k++) if (landing[(s + k + n * 4) % n]) return false;   // zona de aterrissagem de um salto
+        return true;
+    }
+
+    /** Rampa + vão (com folga) totalmente livres; a aterrissagem (reta) pode entrar na área de largada, que é só um trecho reto. */
+    private boolean freeJump(int s, int rg, int land, int margin) {
+        for (int k = -margin; k < rg + margin; k++) {
+            int i = (s + k + n * 4) % n;
+            if (reserved[i] || zone[i] != ASPH || open[i] || (landing != null && landing[i])) return false;
+        }
+        for (int k = rg + margin; k < rg + land + margin; k++) {
+            int i = (s + k + n * 4) % n;
+            if ((reserved[i] && !startArea[i]) || zone[i] != ASPH || open[i] || (landing != null && landing[i])) return false;
+        }
         return true;
     }
 
@@ -602,6 +636,8 @@ final class Track {
         for (int k = 0; k < len; k++) zone[(s + k) % n] = (byte) type;
     }
 
+    static final int JUMP_LAND = 18;   // amostras de reta depois do vão (mais 3 de folga)
+    static final int JUMP_AFTER = 12;   // a rampa começa no máximo tantas amostras depois do fim de uma curva
     private boolean[] landing;   // trecho reto de aterrissagem depois de cada salto (nada é colocado ali)
 
     /**
@@ -615,16 +651,16 @@ final class Track {
         // candidatos: a rampa começa logo depois do fim de uma curva e a reta seguinte é longa (rampa + vão + voo + aterrissagem)
         final int[] MIN_RUN = {44, 38, 34, 30};   // 132 / 114 / 102 / 90 m de reta a partir do início da rampa
         for (int tier = 0; tier < MIN_RUN.length; tier++) {
-            int need = Math.max(MIN_RUN[tier], ramp + gap + 18);
+            int need = Math.max(MIN_RUN[tier], ramp + gap + JUMP_LAND);
             int best = -1; float bestScore = -1;
             for (int s = 20; s < n - 20; s++) {
                 boolean afterCurve = false;
-                for (int k = 1; k <= 12 && !afterCurve; k++) if (Math.abs(curv[(s - k + n * 2) % n]) > 0.008f) afterCurve = true;   // curva termina pouco antes da rampa
+                for (int k = 1; k <= JUMP_AFTER && !afterCurve; k++) if (Math.abs(curv[(s - k + n * 2) % n]) > 0.008f) afterCurve = true;   // curva termina pouco antes da rampa
                 if (!afterCurve) continue;
                 int run = 0; while (run < 70 && Math.abs(curv[(s + run) % n]) <= STRAIGHT) run++;
                 if (run < need) continue;
                 int land = Math.min(36, run - ramp - gap - 3);
-                if (!free(s, ramp + gap + land, 3)) continue;
+                if (!freeJump(s, ramp + gap, land, 3)) continue;
                 float score = Math.min(run, 60) + r.nextFloat() * 14f;   // prefere retas longas, com sorteio para variar entre corridas
                 if (score > bestScore) { bestScore = score; best = s; }
             }

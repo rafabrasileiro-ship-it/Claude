@@ -88,6 +88,13 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v75
+- Jacaré não muda mais de forma ao girar: o desenho foi refeito em camadas (corredor central + dois corredores laterais, sempre pintados na mesma ordem em qualquer ângulo). Os para-lamas laranjas do truque traseiro (terço superior da banda de rodagem) aparecem em todos os ângulos, sem sumir nem surgir durante o giro; o capô, os para-lamas dianteiros, a grade e os faróis mantêm o formato. Chassi baixo escuro atrás da cabine, quinta roda, escapamentos, tanques, degrau e retrovisor redesenhados.
+- Superfícies mais realistas: lataria dos carros com grão, riscos, lascas, chanfro claro nas arestas, sombra de contato e reflexo; pneus com blocos de banda de rodagem alternados; armas e tanques com filete de brilho metálico; cenário com textura própria (rocha, gelo, lama, concreto, chapa), sombra de contato no chão, base escurecida e variação de tom por objeto.
+- Cenário nunca cobre a pista: todo objeto é conferido na projeção da tela (pista, muros e estruturas altas); o que taparia a visão é descartado ou afastado (placas tentam outros lados).
+- Largada: a grade ganhou área reservada (16 amostras atrás da linha e 12 à frente) sem rampa, vão, trecho aberto, superfície especial, parafuso ou looping; os carros não caem mais no buraco na largada em nenhuma pista (72 de 72 pistas conferidas). Quem renasce nunca volta para dentro de um vão nem logo antes dele.
+- Rampas: só depois de curva e com reta longa à frente, e a aterrissagem nunca cai em curva. Com a área de largada reservada, 60 das 81 rampas possíveis foram mantidas; as demais foram omitidas por falta de reta adequada (nunca rampa logo antes de curva).
+
 ### v74
 - Jacaré: capô plano (sem inclinação) e frente refeita pelas proporções do Scania: grades altas, para-lamas dianteiros mais baixos que o capô com farol redondo na frente, para-choque cromado largo.
 
