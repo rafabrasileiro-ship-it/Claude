@@ -852,12 +852,13 @@ final class Renderer {
             if (f.smoke) {   // fiapo de fumaça: pequeno no escapamento, se abre, clareia e some; sempre translúcido para não formar uma massa
                 float age = 1f - a, rad = f.size * S * (0.5f + 2.6f * (float) Math.pow(age, 0.6));
                 float fade = (float) Math.pow(a, 1.2f) * Math.min(1f, age * 12f + 0.3f);
-                int grey = Math.min(0x7A, 0x1E + (int) (age * 0x60));
+                int g0 = f.color & 0xFF, grey = Math.min(0xB4, g0 + (int) (age * 0x50));
                 int col = (grey << 16) | (grey << 8) | grey;
                 p.setStyle(Paint.Style.FILL);
-                p.setColor((((int) (fade * 26)) << 24) | col); cv.drawCircle(px, py, rad * 1.35f, p);
-                p.setColor((((int) (fade * 46)) << 24) | col); cv.drawCircle(px, py, rad * 0.85f, p);
-                p.setColor((((int) (fade * 40)) << 24) | (col >> 1 & 0x7F7F7F)); cv.drawCircle(px - rad * 0.12f, py + rad * 0.08f, rad * 0.4f, p);
+                float dn = f.vrot > 0f ? f.vrot : 1f;
+                p.setColor((((int) Math.min(255f, fade * 26 * dn)) << 24) | col); cv.drawCircle(px, py, rad * 1.35f, p);
+                p.setColor((((int) Math.min(255f, fade * 46 * dn)) << 24) | col); cv.drawCircle(px, py, rad * 0.85f, p);
+                p.setColor((((int) Math.min(255f, fade * 40 * dn)) << 24) | (col >> 1 & 0x7F7F7F)); cv.drawCircle(px - rad * 0.12f, py + rad * 0.08f, rad * 0.4f, p);
                 continue;
             }
             if (f.brass) {   // estojo cilíndrico minúsculo, na cor de latão levemente dourado
@@ -1528,42 +1529,86 @@ final class Renderer {
         float cx = sx(x, y), cy = sy(x, y, z + 1f);
         if (c.shieldT > 0) { p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2.5f * dp); p.setColor(0xAA40C4FF); oval(cv, cx - 6 * S, cy - 3.6f * S, cx + 6 * S, cy + 3.6f * S); }
         if (c.empT > 0) { p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2f * dp); p.setColor((int) (now * 20) % 2 == 0 ? 0xFF80D8FF : 0xFFFFFFFF); cv.drawCircle(cx + (float) Math.sin(now * 30) * 6, cy - S, 1.5f * S, p); }
-        if (emit && c.alive) dieselSmoke(c, x, y, z, yaw);
+        if (emit && c.alive) { exhaustSmoke(c, x, y, z, yaw); tireSmoke(c, x, y, z, yaw); }
         if (emit && c.burnT > 0 && rnd.nextInt(2) == 0) spark(x, y, z + 1f, 0xFFFF7A1A, (rnd.nextFloat() - 0.5f) * 3, (rnd.nextFloat() - 0.5f) * 3, 0.5f, 0.7f);
         if (c.ch.shape == Catalog.SH_JET && c.alive) afterburner(cv, x, y, z, yaw, c, now);
-        else if (c.nitroT > 0 || c.boostT > 0) {
-            float bx = x - (float) Math.cos(yaw) * 3f, by = y - (float) Math.sin(yaw) * 3f;
-            if (emit) spark(bx, by, z + 0.6f, 0xFF40C4FF, -c.vx * 0.1f, -c.vy * 0.1f, 0.3f, 0.9f);
-            if (emit) spark(bx, by, z + 0.6f, 0xFFFFFFFF, -c.vx * 0.1f, -c.vy * 0.1f, 0.2f, 0.5f);
-        }
-        if (emit && c.grounded && c.speed() > 12f && c.lateralSlip > 7f && rnd.nextInt(4) == 0) spark(x, y, 0.1f, 0x60B0B0B0, 0, 0, 0.3f, 0.5f);   // fumaça leve da derrapagem
+        else if ((c.nitroT > 0 || c.boostT > 0) && c.alive) nitroFlames(cv, c, x, y, z, yaw, now);
         if (emit && c.hp < c.maxHp * 0.3f && rnd.nextInt(3) == 0) spark(x, y, z + 1.2f, 0xFF424242, (rnd.nextFloat() - 0.5f) * 2, (rnd.nextFloat() - 0.5f) * 2, 0.8f, 1.1f);
         // nome
         if (!c.local) { tp.setTextSize(9 * dp); tp.setTextAlign(Paint.Align.CENTER); tp.setColor(c.color); cv.drawText(c.name, cx, sy(x, y, z + 6.3f), tp); }
     }
 
-    /** Veículos a diesel (picapes, caminhões, half-track e o Jacaré) soltam fumaça preta pela ponta dos escapamentos; mais forte ao acelerar. */
-    private void dieselSmoke(Car c, float x, float y, float z, float yaw) {
+    /** Ponta do escapamento i (0/1) em coordenadas locais do carro (já multiplicadas pela escala): {x, y, z, vertical?1:0}. */
+    private float[] exhaustTip(CarArt.Spec sp, boolean tractor, boolean hover, int i, float[] o) {
+        float k = CarArt.SCALE, sd = i == 0 ? 1f : -1f;
+        if (tractor) { o[0] = (sp.gh[0][0] * sp.L - 0.2f) * k; o[1] = sd * 0.36f * k; o[2] = (sp.ride + sp.hb + sp.gh[0][1] + 0.4f) * k; o[3] = 1f; }
+        else if (hover) { o[0] = (-0.5f * sp.L - 0.1f) * k; o[1] = sd * sp.W * 0.22f * k; o[2] = (sp.ride + 0.15f) * k; o[3] = 0f; }
+        else { o[0] = (-0.5f * sp.L - 0.19f) * k; o[1] = sd * sp.W * 0.28f * k; o[2] = sp.ride * k; o[3] = 0f; }
+        return o;
+    }
+    private final float[] tipBuf = new float[4];
+
+    /** Fumaça pelas pontas dos escapamentos: preta nos veículos a diesel (picapes, caminhões, half-track, Jacaré) e cinza fina nos demais; mais forte ao acelerar. */
+    private void exhaustSmoke(Car c, float x, float y, float z, float yaw) {
         int sh = c.ch.shape;
-        boolean tractor = sh == Catalog.SH_TRACTOR;
-        if (!(sh == Catalog.SH_PICKUP || sh == Catalog.SH_TRUCK || sh == Catalog.SH_HALFTRACK || tractor)) return;
+        if (sh == Catalog.SH_JET || sh == Catalog.SH_HOVER) return;
+        boolean tractor = sh == Catalog.SH_TRACTOR, diesel = sh == Catalog.SH_PICKUP || sh == Catalog.SH_TRUCK || sh == Catalog.SH_HALFTRACK || tractor;
         CarArt.Spec sp = CarArt.spec(c.ch);
-        float k = CarArt.SCALE, cs = (float) Math.cos(yaw), sn = (float) Math.sin(yaw);
+        float cs = (float) Math.cos(yaw), sn = (float) Math.sin(yaw);
         float load = c.throttle > 0.5f ? 1f : 0.35f;
         if (c.nitroT > 0 || c.boostT > 0) load = 1.6f;
-        if (fx.size() > 330 || rnd.nextFloat() > 0.42f * load) return;
-        float lx, ly, lz;
-        if (tractor) { lx = (sp.gh[0][0] * sp.L - 0.2f) * k; ly = (rnd.nextBoolean() ? 1 : -1) * 0.36f * k; lz = (sp.ride + sp.hb + sp.gh[0][1] + 0.4f) * k; }
-        else { lx = (-0.5f * sp.L - 0.19f) * k; ly = (rnd.nextBoolean() ? 1 : -1) * sp.W * 0.28f * k; lz = sp.ride * k; }
-        float wx = x + cs * lx - sn * ly, wy = y + sn * lx + cs * ly;
-        Fx f = newFx(); f.buoy = true; f.x = wx; f.y = wy; f.z = z + lz;
+        if (fx.size() > 330 || rnd.nextFloat() > (diesel ? 0.42f : 0.3f) * load) return;
+        float[] t = exhaustTip(sp, tractor, false, rnd.nextBoolean() ? 0 : 1, tipBuf);
+        float wx = x + cs * t[0] - sn * t[1], wy = y + sn * t[0] + cs * t[1];
+        Fx f = newFx(); f.buoy = true; f.x = wx; f.y = wy; f.z = z + t[2];
         float back = tractor ? 0.6f : 2.2f + 1.5f * load;
         f.vx = -cs * back + c.vx * 0.55f + (rnd.nextFloat() - 0.5f) * 0.8f; f.vy = -sn * back + c.vy * 0.55f + (rnd.nextFloat() - 0.5f) * 0.8f;
         f.vz = (tractor ? 3.2f : 1.4f) + rnd.nextFloat() * 1.2f;
-        f.max = f.life = 0.7f + rnd.nextFloat() * 0.5f + 0.2f * load; f.size = 0.55f + 0.35f * load * rnd.nextFloat();
-        f.color = rnd.nextInt(3) == 0 ? 0xFF2E2E2E : 0xFF141414; f.smoke = true; f.rot = rnd.nextFloat() * 6.28f;
-        f.max = f.life = 0.9f + rnd.nextFloat() * 0.7f; f.size = 0.28f + 0.2f * rnd.nextFloat() + 0.08f * load;
+        f.max = f.life = (diesel ? 0.9f : 0.7f) + rnd.nextFloat() * 0.7f; f.size = (diesel ? 0.28f : 0.22f) + 0.2f * rnd.nextFloat() + 0.08f * load;
+        f.color = diesel ? (rnd.nextInt(3) == 0 ? 0xFF2E2E2E : 0xFF141414) : (rnd.nextInt(2) == 0 ? 0xFF8A8A8A : 0xFF9E9E9E);
+        f.smoke = true; f.rot = rnd.nextFloat() * 6.28f; if (!diesel) f.vrot = 0.8f;
         fx.add(f);
+    }
+
+    /** Fumaça cinza dos pneus traseiros, só em derrapagem (em todos os veículos de rodas). */
+    private void tireSmoke(Car c, float x, float y, float z, float yaw) {
+        int sh = c.ch.shape;
+        if (sh == Catalog.SH_JET || sh == Catalog.SH_HOVER || !c.grounded || c.speed() < 12f || c.lateralSlip < 7f || fx.size() > 330) return;
+        CarArt.Spec sp = CarArt.spec(c.ch);
+        float k = CarArt.SCALE, cs = (float) Math.cos(yaw), sn = (float) Math.sin(yaw);
+        float ax = Float.MAX_VALUE; for (float a : sp.axles) ax = Math.min(ax, a);
+        float intensity = Math.min(1.6f, (c.lateralSlip - 5f) / 6f);
+        for (int sd = -1; sd <= 1; sd += 2) {
+            if (rnd.nextFloat() > 0.55f * intensity) continue;
+            float lx = ax * sp.L * k, ly = sd * (sp.W * 0.5f + 0.2f) * k;
+            Fx f = newFx(); f.x = x + cs * lx - sn * ly; f.y = y + sn * lx + cs * ly; f.z = 0.25f;
+            f.vx = c.vx * 0.35f + (rnd.nextFloat() - 0.5f) * 1.4f; f.vy = c.vy * 0.35f + (rnd.nextFloat() - 0.5f) * 1.4f; f.vz = 0.8f + rnd.nextFloat() * 0.8f;
+            f.max = f.life = 0.8f + rnd.nextFloat() * 0.7f; f.size = 0.55f + 0.35f * rnd.nextFloat() + 0.2f * intensity;
+            f.color = 0xFF9A9A9A; f.smoke = true; f.rot = rnd.nextFloat() * 6.28f; f.vrot = 2.0f;
+            fx.add(f);
+        }
+    }
+
+    /** Chama azul do nitro nas pontas dos escapamentos (para cima nas chaminés do Jacaré). */
+    private void nitroFlames(Canvas cv, Car c, float x, float y, float z, float yaw, double now) {
+        CarArt.Spec sp = CarArt.spec(c.ch);
+        boolean tractor = c.ch.shape == Catalog.SH_TRACTOR, hover = c.ch.shape == Catalog.SH_HOVER;
+        float k = CarArt.SCALE, cs = (float) Math.cos(yaw), sn = (float) Math.sin(yaw);
+        for (int i = 0; i < 2; i++) {
+            float[] t = exhaustTip(sp, tractor, hover, i, tipBuf);
+            float tx = x + cs * t[0] - sn * t[1], ty = y + sn * t[0] + cs * t[1], tz = z + t[2];
+            float len = (2.6f + 1.6f * (float) Math.abs(Math.sin(now * 47 + i * 2.1))) * (tractor ? 0.9f : 1f), wd = 0.3f * k;
+            float ex, ey, ez;
+            if (tractor) { ex = tx; ey = ty; ez = tz + len; } else { ex = tx - cs * len; ey = ty - sn * len; ez = tz - 0.1f; }
+            float px = -sn * wd, py = cs * wd;
+            if (tractor) { px = 0; py = 0; }
+            float sx0 = sx(tx, ty), sy0 = sy(tx, ty, tz), sx1 = sx(ex, ey), sy1 = sy(ex, ey, ez), hw = tractor ? 0.28f * k * S : 0f;
+            float ox = tractor ? hw : sx(tx + px, ty + py) - sx0, oy = tractor ? 0f : sy(tx + px, ty + py, tz) - sy0;
+            poly(cv, 0x882979FF, sx0 + ox, sy0 + oy, sx0 - ox, sy0 - oy, sx1, sy1);
+            poly(cv, 0xCC40C4FF, sx0 + ox * 0.62f, sy0 + oy * 0.62f, sx0 - ox * 0.62f, sy0 - oy * 0.62f, sx0 + (sx1 - sx0) * 0.78f, sy0 + (sy1 - sy0) * 0.78f);
+            poly(cv, 0xFFE3F2FD, sx0 + ox * 0.3f, sy0 + oy * 0.3f, sx0 - ox * 0.3f, sy0 - oy * 0.3f, sx0 + (sx1 - sx0) * 0.45f, sy0 + (sy1 - sy0) * 0.45f);
+            if (emit) spark(ex, ey, ez, rnd.nextBoolean() ? 0xFF40C4FF : 0xFFFFFFFF, -c.vx * 0.1f - cs * 3f, -c.vy * 0.1f - sn * 3f, 0.2f, 0.16f);
+        }
     }
 
     /** Pós-combustão das duas turbinas do caça: chamas longas e tremulantes com núcleo azul-branco (maiores com nitro). */

@@ -297,7 +297,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     // ================================================================ lógica
     void update(float dt) {
         ann.update(dt);
-        skid.update(dt, me != null ? me.lateralSlip : 0f, me != null ? me.speed() : 0f, st == St.RACE && !paused && race != null && me != null && me.alive && me.grounded && race.phase == 1, save.sfxVol);
+        skid.update(dt, me != null ? me.lateralSlip : 0f, me != null ? me.speed() : 0f, st == St.RACE && !paused && race != null && me != null && me.alive && me.grounded && race.phase == 1, save.sfxVol, skidKind());
         if (!paused) editLayout = false;
         if (toastT > 0) toastT -= dt;
         for (int i = msgs.size() - 1; i >= 0; i--) { Object[] m = msgs.get(i); m[2] = (Float) m[2] - dt; if ((Float) m[2] <= 0f) msgs.remove(i); }
@@ -420,6 +420,14 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         rd.resize(bufW, bufH, dp); layoutControls();
         ann.say(1, "Welcome to " + race.pl.name + "!");
         for (int i = 0; i < C_COUNT; i++) { ctl[i] = false; prevCtl[i] = false; }
+    }
+
+    /** Tipo do som de derrapagem do carro do jogador: piso solto (lama, gelo, óleo), pneu pesado (diesel) ou asfalto. */
+    private int skidKind() {
+        if (me == null) return SkidSound.ASPHALT;
+        if (me.surface == Track.MUD || me.surface == Track.ICE || me.surface == Track.OIL) return SkidSound.LOOSE;
+        int sh = me.ch.shape;
+        return sh == Catalog.SH_PICKUP || sh == Catalog.SH_TRUCK || sh == Catalog.SH_HALFTRACK || sh == Catalog.SH_TRACTOR ? SkidSound.HEAVY : SkidSound.ASPHALT;
     }
 
     int musicList() { return st == St.RACE || st == St.PODIUM ? MusicPlayer.RACE : MusicPlayer.MENU; }
@@ -1279,8 +1287,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
 
     void drawSettings(Canvas c) {
         text(c, "CONFIGURAÇÕES", 4 * dp, 30 * dp, 26, 0xFFFFFFFF, Paint.Align.LEFT);
-        text(c, "Som de derrapagem: audible-edge (Tom Haigh), CC-BY 3.0, opengameart.org", W - 4 * dp, 14 * dp, 10, 0x99BDBDBD, Paint.Align.RIGHT);
-        // grade de 2 colunas × 5 linhas: tudo cabe sem rolar, mesmo com 320 dp de altura
+                // grade de 2 colunas × 5 linhas: tudo cabe sem rolar, mesmo com 320 dp de altura
         float x = 4 * dp, w = W - 8 * dp, g = 8 * dp, half = (w - g) / 2, y = 44 * dp;
         float rh = Math.max(34 * dp, Math.min(44 * dp, (H - y - 44 * dp - 4 * g) / 5f));
         if (button(c, "Nome: " + save.name, x, y, half, rh, 0xFF37474F)) prompt("Seu nome", save.name, s -> { if (!s.isEmpty()) { save.name = s.substring(0, Math.min(14, s.length())); save.save(); } });

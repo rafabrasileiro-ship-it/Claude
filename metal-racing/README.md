@@ -88,6 +88,11 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v90
+- Fumaça: veículos a diesel (picapes, caminhões, half-track, Jacaré) soltam fumaça preta pelos escapamentos; os demais soltam fumaça cinza fina pelas pontas dos escapamentos (não os carros-jato nem o hover). A fumaça cinza dos pneus traseiros só aparece em derrapagem, em todos os veículos de rodas.
+- Nitro: a chama azul sai das pontas dos escapamentos de todos os veículos (para cima nas chaminés do Jacaré; nas turbinas do caça e nos propulsores do hover).
+- Sons de derrapagem: pesquisa (o guincho de pneu concentra energia em 500–1500 Hz com picos tonais e oscila por stick-slip) e três laços sintetizados, sem amostras de terceiros: asfalto (agudo, carros leves), pesado (grave, diesel) e piso solto (lama, gelo, óleo). O tom sobe com a derrapagem e a velocidade. O laço antigo CC-BY foi removido.
+
 ### v89
 - Jacaré: o capô e o para-choque avançam 0,5 m à frente dos paralamas que abrigam os faróis.
 
@@ -256,7 +261,7 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 - **Nomes dos pilotos do Larry**: os bots agora se chamam Olaf, Ivan, Butcher, Jake e Darkwind (sorteados por corrida) e o Larry fala o nome do piloto antes da frase ("Olaf… is in another time zone!", "…finishes second!", "…should avoid mines!", "…is in the lead", "…scores a first-place knockout!", contramão). Nomes de jogadores sem gravação continuam só com a frase.
 - **Derrapagem em todo o jogo** (sem o drift de freio de mão): a trajetória do carro tem inércia e escorrega nas curvas fortes. O nível depende do **pneu** (Slick/Mag-Grip aderem mais; Off-Road/Mud-Terrain menos no asfalto) e do **terreno** (gelo, lama e óleo escorregam muito; Spike no gelo e Mud na lama ajudam). Frear forte ou acelerar com o volante a fundo em velocidade alta aumenta a derrapagem. Curva inclinada e parafuso/looping mantêm a física própria. A pista DRIFT segue como pista de testes.
 - Fumaça de derrapagem bem menor e mais discreta.
-- **Som de derrapagem** (pneu cantando, CC-BY 3.0, audible-edge/Tom Haigh, via OpenGameArt; ver `CREDITOS.md`): volume baixo (máx. 28% × volume de efeitos), sobe e desce suave com a derrapagem do carro do jogador, para não cobrir os outros sons.
+- **Som de derrapagem** sintetizado para o jogo (v90): ver notas da versão.
 
 ### v46
 - Mais gatilhos de voz do Larry: **"It's about to blow!"** no último segundo da contagem; **"…finishes second!"** / **"…takes third!"** na chegada em 2º e 3º; **"…should avoid mines!"** ao soltar uma mina; **"Light them up!"** ao soltar napalm; **"Jams into burst!"** ao disparar a Vulcan; **"Unleash this hot fury!"** ao lançar os morteiros; **"…is headed the wrong way!"** quando um carro anda por 1,5 s na contramão. Armas só narram os disparos do jogador local. Os clipes com nomes de pilotos continuam guardados em `vozes/`, sem uso.
