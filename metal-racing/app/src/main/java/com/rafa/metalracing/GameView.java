@@ -342,7 +342,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         // ramp suave
         steerSmooth += (target - steerSmooth) * Math.min(1f, 10f / 60f * 1.4f);
         c.steer = steerSmooth; // yaw positivo = sentido horário na tela = curva à direita
-        boolean auto = save.autoGas;
+        boolean auto = gasAuto();
         c.throttle = ctl[C_GAS] || (auto && !ctl[C_BRK]) ? 1f : 0f;
         c.brake = ctl[C_BRK] ? 1f : 0f;
         if (c.finished) { c.throttle = 0.5f; c.brake = 0; }
@@ -421,6 +421,9 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         ann.say(1, "Welcome to " + race.pl.name + "!");
         for (int i = 0; i < C_COUNT; i++) { ctl[i] = false; prevCtl[i] = false; }
     }
+
+    /** Aceleração automática: opção das configurações, sempre ligada no multiplayer (sem botão de gás na tela). */
+    private boolean gasAuto() { return save.autoGas || mode == 2; }
 
     /** Tipo do som de derrapagem do carro do jogador: piso solto (lama, gelo, óleo), pneu pesado (diesel) ou asfalto. */
     private int skidKind() {
@@ -525,7 +528,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         if (a == MotionEvent.ACTION_DOWN) {
             dragCtl = -1;
             for (int k = C_PAUSE - 1; k >= 0 && dragCtl < 0; k--) {
-                if (k == C_GAS && save.autoGas) continue;
+                if (k == C_GAS && gasAuto()) continue;
                 if ((k == C_L || k == C_R) && save.control != 0) continue;
                 RectF r = ctlR[k]; float m = 6 * dp;
                 if (x >= r.left - m && x <= r.right + m && y >= r.top - m && y <= r.bottom + m) dragCtl = k;
@@ -552,7 +555,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             float x = e.getX(i) - ox, y = e.getY(i) - oy;
             boolean hit = false;
             for (int k = 0; k < C_COUNT; k++) {
-                if (k == C_GAS && save.autoGas) continue;
+                if (k == C_GAS && gasAuto()) continue;
                 if ((k == C_L || k == C_R) && save.control != 0) continue;
                 RectF r = ctlR[k]; float m = 8 * dp;
                 if (x >= r.left - m && x <= r.right + m && y >= r.top - m && y <= r.bottom + m) { ctl[k] = true; hit = true; if (k == C_PAUSE && e.getActionMasked() == MotionEvent.ACTION_DOWN) tapPause = true; break; }
@@ -1559,7 +1562,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             p.setColor(0x33FFFFFF); c.drawCircle(jx, jy, 56 * dp, p);
             p.setColor(0x88FFFFFF); c.drawCircle(jx + (joyOn ? Math.max(-48 * dp, Math.min(48 * dp, joyDx)) : 0), jy, 28 * dp, p);
         } else text(c, "INCLINE O APARELHO", 110 * dp, H - 14 * dp, 13, 0x99FFFFFF, Paint.Align.LEFT);
-        if (!save.autoGas) drawBtn(c, C_GAS, "GÁS", 0x6600C853, 14 * ck);
+        if (!gasAuto()) drawBtn(c, C_GAS, "GÁS", 0x6600C853, 14 * ck);
         drawBtn(c, C_BRK, "FREIO", 0x66FF1744, 12 * ck);
         // disparo principal + anel de calor
         RectF f = ctlR[C_FIRE];
@@ -1618,7 +1621,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         drawControls(c);
         p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2f * dp);
         for (int k = 0; k < C_PAUSE; k++) {
-            if (k == C_GAS && save.autoGas) continue;
+            if (k == C_GAS && gasAuto()) continue;
             if ((k == C_L || k == C_R) && save.control != 0) continue;
             p.setColor(k == dragCtl ? 0xFFFFD54F : 0xCC69F0AE);
             if (k == C_L || k == C_R) c.drawRoundRect(ctlR[k], 18 * dp, 18 * dp, p); else c.drawCircle(ctlR[k].centerX(), ctlR[k].centerY(), ctlR[k].width() / 2 + 2 * dp, p);

@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v91
+- Multiplayer: a aceleração é sempre automática para os dois jogadores, sem botão de acelerador na tela (a opção das Configurações continua valendo nos outros modos).
+
 ### v90
 - Fumaça: veículos a diesel (picapes, caminhões, half-track, Jacaré) soltam fumaça preta pelos escapamentos; os demais soltam fumaça cinza fina pelas pontas dos escapamentos (não os carros-jato nem o hover). A fumaça cinza dos pneus traseiros só aparece em derrapagem, em todos os veículos de rodas.
 - Nitro: a chama azul sai das pontas dos escapamentos de todos os veículos (para cima nas chaminés do Jacaré; nas turbinas do caça e nos propulsores do hover).
