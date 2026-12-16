@@ -849,16 +849,15 @@ final class Renderer {
             }
             float px = sx(f.x, f.y), py = sy(f.x, f.y, f.z);
             if (px < -40 || px > W + 40 || py < -40 || py > H + 40) continue;
-            if (f.smoke) {   // nuvem macia: halo externo, corpo e núcleo escuro; cresce, clareia e se dissolve com a idade
-                float age = 1f - a, rad = f.size * S * (0.45f + 2.1f * (float) Math.pow(age, 0.7));
-                float fade = (float) Math.pow(a, 0.85f) * Math.min(1f, age * 9f + 0.25f);
-                int g0 = f.color & 0xFF, grey = Math.min(0x70, (int) (g0 + age * 0x50));
+            if (f.smoke) {   // fiapo de fumaça: pequeno no escapamento, se abre, clareia e some; sempre translúcido para não formar uma massa
+                float age = 1f - a, rad = f.size * S * (0.5f + 2.6f * (float) Math.pow(age, 0.6));
+                float fade = (float) Math.pow(a, 1.2f) * Math.min(1f, age * 12f + 0.3f);
+                int grey = Math.min(0x7A, 0x1E + (int) (age * 0x60));
                 int col = (grey << 16) | (grey << 8) | grey;
                 p.setStyle(Paint.Style.FILL);
-                p.setColor((((int) (fade * 70)) << 24) | Math.min(0xFFFFFF, col + 0x181818)); cv.drawCircle(px, py, rad * 1.45f, p);
-                p.setColor((((int) (fade * 120)) << 24) | col); cv.drawCircle(px + rad * 0.12f, py - rad * 0.1f, rad, p);
-                p.setColor((((int) (fade * 150)) << 24) | (col >> 1 & 0x7F7F7F)); cv.drawCircle(px - rad * 0.18f, py + rad * 0.12f, rad * 0.55f, p);
-                p.setColor((((int) (fade * 55)) << 24) | 0x909090); cv.drawCircle(px + rad * 0.35f, py - rad * 0.4f, rad * 0.3f, p);   // brilho difuso no topo da nuvem
+                p.setColor((((int) (fade * 26)) << 24) | col); cv.drawCircle(px, py, rad * 1.35f, p);
+                p.setColor((((int) (fade * 46)) << 24) | col); cv.drawCircle(px, py, rad * 0.85f, p);
+                p.setColor((((int) (fade * 40)) << 24) | (col >> 1 & 0x7F7F7F)); cv.drawCircle(px - rad * 0.12f, py + rad * 0.08f, rad * 0.4f, p);
                 continue;
             }
             if (f.brass) {   // estojo cilíndrico minúsculo, na cor de latão levemente dourado
@@ -1552,7 +1551,7 @@ final class Renderer {
         float k = CarArt.SCALE, cs = (float) Math.cos(yaw), sn = (float) Math.sin(yaw);
         float load = c.throttle > 0.5f ? 1f : 0.35f;
         if (c.nitroT > 0 || c.boostT > 0) load = 1.6f;
-        if (fx.size() > 330 || rnd.nextFloat() > 0.8f * load) return;
+        if (fx.size() > 330 || rnd.nextFloat() > 0.42f * load) return;
         float lx, ly, lz;
         if (tractor) { lx = (sp.gh[0][0] * sp.L - 0.2f) * k; ly = (rnd.nextBoolean() ? 1 : -1) * 0.36f * k; lz = (sp.ride + sp.hb + sp.gh[0][1] + 0.4f) * k; }
         else { lx = (-0.5f * sp.L - 0.19f) * k; ly = (rnd.nextBoolean() ? 1 : -1) * sp.W * 0.28f * k; lz = sp.ride * k; }
@@ -1563,7 +1562,7 @@ final class Renderer {
         f.vz = (tractor ? 3.2f : 1.4f) + rnd.nextFloat() * 1.2f;
         f.max = f.life = 0.7f + rnd.nextFloat() * 0.5f + 0.2f * load; f.size = 0.55f + 0.35f * load * rnd.nextFloat();
         f.color = rnd.nextInt(3) == 0 ? 0xFF2E2E2E : 0xFF141414; f.smoke = true; f.rot = rnd.nextFloat() * 6.28f;
-        f.max = f.life = f.life * 1.7f; f.size = f.size * 1.1f;
+        f.max = f.life = 0.9f + rnd.nextFloat() * 0.7f; f.size = 0.28f + 0.2f * rnd.nextFloat() + 0.08f * load;
         fx.add(f);
     }
 
