@@ -397,6 +397,7 @@ final class NetSession implements Race.NetListener {
             int f = (c.alive ? 1 : 0) | (c.finished ? 2 : 0) | (c.shieldT > 0 ? 4 : 0) | (c.empT > 0 ? 8 : 0) | (c.nitroT > 0 ? 16 : 0)
                     | (c.boostT > 0 ? 32 : 0) | (c.burnT > 0 ? 64 : 0) | (c.slickT > 0 ? 128 : 0);
             b.put((byte) f); b.put((byte) c.lap); b.put((byte) c.place);
+            putLoop(b, c);
         }
         int np = Math.min(40, race.projs.size());
         b.put((byte) np);
@@ -430,6 +431,7 @@ final class NetSession implements Race.NetListener {
             float x = b.getFloat(), y = b.getFloat(), z = b.getFloat(), yaw = b.getFloat(), vx = b.getFloat(), vy = b.getFloat();
             float hp = b.getShort(), prog = b.getFloat();
             int f = b.get() & 0xFF, lap = b.get(), place = b.get();
+            int ls = b.get() & 0xFF; float lpitch = b.getFloat(), lscrew = b.getFloat();
             Car c = race.byId(id);
             if (c == null) continue;
             boolean wasAlive = c.alive;
@@ -448,6 +450,7 @@ final class NetSession implements Race.NetListener {
             c.alive = (f & 1) != 0;
             c.nitroT = (f & 16) != 0 ? 0.3f : 0f; c.boostT = (f & 32) != 0 ? 0.3f : 0f; c.empT = (f & 8) != 0 ? 0.3f : 0f; c.burnT = (f & 64) != 0 ? 0.3f : 0f;
             c.x = x; c.y = y; c.z = z; c.yaw = yaw; c.vx = vx; c.vy = vy;
+            applyLoop(c, ls, lpitch, lscrew);
             pushSample(c, now, x, y, z, yaw, vx, vy);
             if (!c.alive && wasAlive) c.respawnT = 2.5f;
         }
@@ -473,13 +476,13 @@ final class NetSession implements Race.NetListener {
         float[][] buf = c.buf;
         if (c.bufN > 0 && now - buf[(c.bufN - 1) % 8][0] < 0.004) return;
         float[] s = buf[c.bufN % 8];
-        s[0] = (float) (now % 100000.0); s[1] = x; s[2] = y; s[3] = z; s[4] = yaw; s[5] = vx; s[6] = vy; s[7] = 0;
+        s[0] = (float) (now % 100000.0); s[1] = x; s[2] = y; s[3] = z; s[4] = yaw; s[5] = vx; s[6] = vy; s[7] = c.rpitchIn;
         c.bufN++;
     }
 
     /** Interpolação Hermite com atraso de 100 ms para carros remotos. */
     static void interpolate(Car c, double now) {
-        if (c.bufN < 2) { c.rx = c.x; c.ry = c.y; c.rz = c.z; c.ryaw = c.yaw; return; }
+        if (c.bufN < 2) { c.rx = c.x; c.ry = c.y; c.rz = c.z; c.ryaw = c.yaw; c.rpitch = c.rpitchIn; return; }
         float t = (float) ((now - 0.10) % 100000.0);
         int newest = c.bufN - 1;
         float[] a = null, b = null;
@@ -490,7 +493,7 @@ final class NetSession implements Race.NetListener {
         if (a == null) { // fora da janela: usa a amostra mais recente com extrapolação curta
             float[] s = c.buf[newest % 8];
             float dt = Math.min(0.15f, Math.max(0f, t - s[0]));
-            c.rx = s[1] + s[5] * dt; c.ry = s[2] + s[6] * dt; c.rz = s[3]; c.ryaw = s[4];
+            c.rx = s[1] + s[5] * dt; c.ry = s[2] + s[6] * dt; c.rz = s[3]; c.ryaw = s[4]; c.rpitch = s[7];
             return;
         }
         float dt = b[0] - a[0];
@@ -501,16 +504,28 @@ final class NetSession implements Race.NetListener {
         c.ry = h00 * a[2] + h10 * dt * a[6] + h01 * b[2] + h11 * dt * b[6];
         c.rz = a[3] + (b[3] - a[3]) * u;
         c.ryaw = a[4] + Car.wrapAngle(b[4] - a[4]) * u;
+        c.rpitch = a[7] + Car.wrapAngle(b[7] - a[7]) * u;
+    }
+
+    static void putLoop(ByteBuffer b, Car c) {
+        b.put((byte) ((c.inLoop ? 1 : 0) | (c.loopFail ? 2 : 0) | (c.onScrew ? 4 : 0)));
+        b.putFloat(Float.isNaN(c.pitch) ? 0f : c.pitch); b.putFloat(c.screwX);
+    }
+
+    static void applyLoop(Car c, int ls, float pitch, float screwX) {
+        c.inLoop = (ls & 1) != 0; c.loopFail = (ls & 2) != 0; c.onScrew = (ls & 4) != 0;
+        c.rpitchIn = pitch; c.pitch = pitch; c.screwX = screwX;
     }
 
     // ---------------------------------------------------------------- cliente → host
     private void sendState() {
         Car c = race.byId(mySlot);
         if (c == null) return;
-        ByteBuffer b = ByteBuffer.allocate(64);
+        ByteBuffer b = ByteBuffer.allocate(96);
         b.put((byte) T_STATE);
         b.putFloat(c.x); b.putFloat(c.y); b.putFloat(c.z); b.putFloat(c.yaw); b.putFloat(c.vx); b.putFloat(c.vy);
         b.put((byte) (c.fell ? 1 : 0));
+        putLoop(b, c);
         b.putFloat(c.selfDmg); c.selfDmg = 0;
         b.put((byte) Math.min(255, (int) (c.util * 10)));
         tr.send(hostPeer, Arrays.copyOf(b.array(), b.position()));
@@ -521,8 +536,11 @@ final class NetSession implements Race.NetListener {
         Car c = race.byId(p.id);
         if (c == null || !c.alive) return;
         float x = b.getFloat(), y = b.getFloat(), z = b.getFloat(), yaw = b.getFloat(), vx = b.getFloat(), vy = b.getFloat();
-        boolean fell = b.get() != 0; float sd = b.getFloat();
+        boolean fell = b.get() != 0;
+        int ls = b.get() & 0xFF; float lpitch = b.getFloat(), lscrew = b.getFloat();
+        float sd = b.getFloat();
         c.x = x; c.y = y; c.z = z; c.yaw = yaw; c.vx = vx; c.vy = vy;
+        applyLoop(c, ls, lpitch, lscrew);
         pushSample(c, System.nanoTime() / 1e9, x, y, z, yaw, vx, vy);
         if (fell) c.fell = true;
         if (sd > 0 && sd < 200) { c.hp -= sd; if (c.hp <= 0) race.destroy(c); }

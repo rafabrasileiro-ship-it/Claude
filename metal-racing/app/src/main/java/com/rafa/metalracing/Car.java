@@ -48,6 +48,7 @@ final class Car {
     float rx, ry, rz, ryaw; // posição de render (interpolada)
     float px, py, pz, pyaw = Float.NaN; // pose no início do último passo de física
     float ix, iy, iz, iyaw, ipitch;     // pose desenhada neste quadro
+    float rpitch, rpitchIn;             // inclinação de carro remoto (rede)
     float pitch, ppitch;                // inclinação no looping (0 = rodas no chão, π = de cabeça para baixo)
     boolean onScrew; float screwX;      // onScrew: o "looping" em curso é o parafuso (screwX = avanço em metros)
     boolean inLoop, loopFail, loopDone, loopCrash; float loopTh, loopV, loopLat;   // loopLat: posição lateral do carro na fita (igual à da entrada)
@@ -57,7 +58,7 @@ final class Car {
 
     /** Pose de desenho: remota usa a interpolação de rede; local mistura o passo anterior com o atual. */
     void pose(float a) {
-        if (remote) { ix = rx; iy = ry; iz = rz; iyaw = ryaw; ipitch = 0f; return; }
+        if (remote) { ix = rx; iy = ry; iz = rz; iyaw = ryaw; ipitch = rpitch; return; }
         float dx = x - px, dy = y - py;
         if (Float.isNaN(pyaw) || dx * dx + dy * dy > 100f) { ix = x; iy = y; iz = z; iyaw = yaw; ipitch = pitch; return; } // teleporte (respawn)
         ix = px + dx * a; iy = py + dy * a; iz = pz + (z - pz) * a;

@@ -88,6 +88,10 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v93
+- Multiplayer: o carro do outro jogador agora acompanha a inclinação no looping/parafuso (antes aparecia flutuando de ponta-cabeça ou reto no ar).
+- Rede envia estado de looping (ângulo, parafuso) e interpola no receptor.
+
 ### v92
 - Menus maiores (interface até 30% maior em celulares ~6"), botões com letra maior.
 - Textos mínimos: "Gás: AUTO", "Voz: SIM", "OFICINA ▶", "SALA LAN", "MEU CARRO"…
