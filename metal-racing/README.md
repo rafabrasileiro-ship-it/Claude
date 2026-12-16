@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v87
+- Fumaça diesel mais realista: nuvens macias em camadas (halo, corpo e núcleo escuro) que crescem, clareiam e se dissolvem, com redemoinhos suaves, deriva de vento e subida que desacelera; mais volume e duração.
+
 ### v86
 - Música no menu inicial: a trilha dos menus agora é garantida (reinicia sozinha se o player falhar, o primeiro toque a inicia se ainda não tocou, e ela toca um pouco mais alta que antes).
 - Pneus mais redondos (28 facetas) e aros/discos com 16 lados.
