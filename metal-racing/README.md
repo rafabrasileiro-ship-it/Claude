@@ -88,6 +88,11 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v92
+- Menus maiores (interface até 30% maior em celulares ~6"), botões com letra maior.
+- Textos mínimos: "Gás: AUTO", "Voz: SIM", "OFICINA ▶", "SALA LAN", "MEU CARRO"…
+- Lobby reorganizado (orçamento em 2 linhas).
+
 ### v91
 - Multiplayer: a aceleração é sempre automática para os dois jogadores, sem botão de acelerador na tela (a opção das Configurações continua valendo nos outros modos).
 

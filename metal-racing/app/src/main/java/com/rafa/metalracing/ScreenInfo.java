@@ -16,11 +16,11 @@ package com.rafa.metalracing;
  */
 final class ScreenInfo {
     /** Menor área útil (em dp lógicos) para a qual as telas foram dimensionadas. */
-    static final float MIN_W = 600f, MIN_H = 320f;
+    static final float MIN_W = 560f, MIN_H = 296f;
     /** Folga até a borda física da tela, em dp. */
     static final float EDGE_DP = 18f;
     /** Opções de "tamanho da interface" (Configurações): automático, menor, maior. */
-    static final float[] USER_SCALE = {1f, 0.85f, 1.15f};
+    static final float[] USER_SCALE = {1f, 0.85f, 1.3f};
     static final String[] USER_NAME = {"Automático", "Menor", "Maior"};
 
     // ---- entrada (px reais da tela, exceto buf*)
@@ -47,7 +47,7 @@ final class ScreenInfo {
         if (bufW - l - r < bufW * 0.6f || bufH - t - b < bufH * 0.6f) { l = r = t = b = edge; }
         float aw = Math.max(1f, bufW - l - r), ah = Math.max(1f, bufH - t - b);
         float fit = Math.min(aw / (MIN_W * base), ah / (MIN_H * base));
-        float cap = pref > 1f ? pref : 1f;                       // "maior" amplia, mas só se couber
+        float cap = pref > 1f ? pref : 1.3f;                     // automático já amplia até 30% (celulares de ~6"); "maior" amplia mais, mas só se couber
         scale = Math.min(fit, cap);
         if (pref < 1f) scale = Math.min(scale, pref);            // "menor" encolhe sempre
         scale = Math.max(0.4f, scale);
