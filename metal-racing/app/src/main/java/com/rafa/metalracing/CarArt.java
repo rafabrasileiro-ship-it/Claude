@@ -725,6 +725,7 @@ final class CarArt {
     // Cada lado (|y| > bw/2) é um "corredor" separado do corpo central por um plano: o corredor próximo é sempre pintado depois do corpo e o distante antes.
     // Dentro de um corredor as peças ficam em faixas de x que não se cruzam; só o conjunto arco + pneu tem ordem própria (interior do arco, pneus, exterior do arco).
 
+    private static final float TR_PODBACK = 0.5f;   // o capô e o para-choque avançam este tanto à frente dos paralamas dos faróis
     private static final float TR_DECK = 0.46f;   // altura do chassi baixo atrás da cabine
     private static final int TR_FRAME = 0xFF2B3036, TR_FRAME_TOP = 0xFF3A4148, TR_STEEL = 0xFF78909C, TR_CHROME = 0xFFD7DEE2, TR_CREAM = 0xFFF3E5C8, TR_RUBBER = 0xFF151515;
 
@@ -915,7 +916,7 @@ final class CarArt {
         float y0 = side * inner, y1 = side * (inner + ww + 0.1f);
         float yA = Math.min(y0, y1), yB = Math.max(y0, y1);
         arcX[0] = xf;
-        buildArch(arcX, 1, mz, R + 0.1f, 0.08f, 180f, 90f, 10f, nose - 0.04f);
+        buildArch(arcX, 1, mz, R + 0.1f, 0.08f, 180f, 90f, 10f, nose - TR_PODBACK - 0.04f);
         if (!frontNear) trPod(side, yA, yB);
         archInner(yA, yB, body);
         tire(xf, side * (inner + ww / 2f), ww, side, near);
@@ -926,7 +927,7 @@ final class CarArt {
     /** Caixa do farol sob a ponta do para-lama dianteiro. */
     private void trPod(float side, float yA, float yB) {
         float xf = sp.axles[2] * L, R = sp.wheelR * 0.5f, nose = 0.5f * L;
-        float x0 = xf + R + 0.05f, x1 = nose - 0.06f, cy = (yA + yB) / 2f, wid = yB - yA - 0.02f;
+        float x0 = xf + R + 0.05f, x1 = nose - TR_PODBACK - 0.06f, cy = (yA + yB) / 2f, wid = yB - yA - 0.02f;
         float zb = base - 0.52f, zt = base + 0.40f;
         box(zb, (x0 + x1) / 2f, cy, x1 - x0, wid, zt - zb, body);
         if (frontNear) {

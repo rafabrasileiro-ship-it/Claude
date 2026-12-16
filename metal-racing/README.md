@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v89
+- Jacaré: o capô e o para-choque avançam 0,5 m à frente dos paralamas que abrigam os faróis.
+
 ### v88
 - Fumaça diesel refeita: fiapos pequenos e translúcidos que saem finos do escapamento, se abrem, clareiam e somem, bem menos densos e sem formar uma massa escura.
 
