@@ -88,6 +88,10 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v95
+- Informações de peso retiradas dos menus para simplificar: o peso continua influindo no desempenho, só não aparece mais em números.
+- Som de derrapagem refeito a partir de gravações reais de pneu em domínio público (CC0, Freesound): guincho no asfalto, derrapagem grave e áspera nos veículos pesados e derrapagem na terra no piso solto. O tom quase não muda mais com a velocidade (era o que lembrava hélice de drone). Créditos em `CREDITOS.md`.
+
 ### v94
 - Campanha nova começa pela escolha do piloto (passo 1/3), depois carro (2/3) e arma (3/3).
 - Peso: chassi, peças e armas têm peso em kg, e o peso total muda aceleração, controle, freio e velocidade final. Loja e oficina mostram o peso de cada arma e quanto o carro perde com ela (ex.: Vulcan dupla, 190 kg num hatch: acel. −16%, controle −10%).

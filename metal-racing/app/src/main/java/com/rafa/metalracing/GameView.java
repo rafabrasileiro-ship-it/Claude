@@ -899,19 +899,13 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             case Catalog.SH_BUGGY: return "Buggy de gaiola: leve, ótimo na terra e nos saltos, porém frágil.";
             case Catalog.SH_MUSCLE: return "Muscle car: V8 enorme e muita velocidade nas retas.";
             case Catalog.SH_WEDGE: return "Aero em cunha: muito rápido e colado ao chão, sofre no terreno ruim.";
-            case Catalog.SH_TRACTOR: return "Jacaré: cavalo mecânico clássico de capô, duas rodas na frente e truque traseiro de rodado duplo. Aliviado em 300 kg: acelera e corre mais e contorna bem, mas tem menos blindagem.";
+            case Catalog.SH_TRACTOR: return "Jacaré: cavalo mecânico clássico de capô, duas rodas na frente e truque traseiro de rodado duplo. Rápido e ágil para o tamanho, mas com menos blindagem.";
             case Catalog.SH_TRUCK: return "Caminhão blindado: lento, mas é um tanque de guerra.";
             case Catalog.SH_HALFTRACK: return "Half-track: esteiras para neve e lama e blindagem pesada.";
             default: return "Hover: flutua sobre óleo, lama e ácido. O mais rápido da galáxia.";
         }
     }
 
-    /** "95 kg: acel. −8%, controle −5%": quanto a arma pesa e quanto tira do carro l (medido sem a arma que estiver no slot). */
-    static String weightCost(Loadout l, int cat, int w, int lvl) {
-        int kgW = Catalog.weaponKg(cat, w, lvl);
-        int[] loss = Catalog.weightLossPct(Catalog.kgWithoutSlot(l, cat), kgW);
-        return Catalog.kg(kgW) + ": acel. −" + loss[0] + "%, controle −" + loss[1] + "%, freio −" + loss[2] + "%";
-    }
 
     static String slotName(int cat) {
         return cat == 0 ? "Arma frontal (capô)" : cat == 1 ? "Arma pesada (teto)" : cat == 2 ? "Arma traseira (engate)" : "Utilitário (laterais)";
@@ -1060,7 +1054,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         bar(c, "Controle", (t.turn - 1.7f) / 1.15f, 0, y, iwk, 0xFF66BB6A); y += 18 * dp;
         bar(c, "Blindagem", (t.maxHp - 80f) / 130f, 0, y, iwk, 0xFF42A5F5); y += 18 * dp;
         bar(c, "Terreno", ch.surfRes / 0.9f, 0, y, iwk, 0xFFAB47BC); y += 18 * dp;
-        textFit(c, "HP " + (int) t.maxHp + "  •  " + Catalog.kg((int) t.mass) + "  •  munição x" + (ch.tier == 1 ? "1" : ch.tier == 2 ? "1,5" : "2"), 0, y + 12 * dp, 12, 0xFFB0BEC5, Paint.Align.LEFT, iwk);
+        textFit(c, "HP " + (int) t.maxHp + "  •  munição x" + (ch.tier == 1 ? "1" : ch.tier == 2 ? "1,5" : "2"), 0, y + 12 * dp, 12, 0xFFB0BEC5, Paint.Align.LEFT, iwk);
         c.restore(); probeXform(1f, 0, 0);
         // ações
         float by = H - bh, bw = Math.min(250 * dp, pw * 0.62f);
@@ -1120,7 +1114,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         panel(c, px, topY, pw, ph);
         int lvl = starter ? 0 : save.wLvl[cat][wi];
         int dl = wrap(Catalog.WEAPON_DESC[cat][wi], iw, 12, 4);
-        float k = panelScale(54 + dl * 15.84f + 5 * 17 + (starter ? 0 : 16) + 6, ph - 2 * pad);
+        float k = panelScale(54 + dl * 15.84f + 3 * 17 + (starter ? 0 : 16) + 6, ph - 2 * pad);
         c.save(); c.translate(px + pad, topY + pad); c.scale(k, k); probeXform(k, px + pad, topY + pad);
         float y = 18 * dp;
         text(c, wd.name, 0, y, 20, 0xFFFFFFFF, Paint.Align.LEFT); y += 18 * dp;
@@ -1131,11 +1125,6 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         y += 17 * dp;
         text(c, String.format(Locale.US, "Recarga: %.2f s", wd.cooldown * Catalog.wCdMul(lvl)), 0, y, 13, 0xFFB3E5FC, Paint.Align.LEFT); y += 17 * dp;
         text(c, cat == 3 ? "Carga: " + (wd.ammo + Catalog.wAmmoBonus(cat, wi, lvl)) + " por corrida" : "Munição: " + (wd.ammo + Catalog.wAmmoBonus(cat, wi, lvl)) + " por volta", 0, y, 13, 0xFFC5E1A5, Paint.Align.LEFT); y += 17 * dp;
-        // peso: o custo dinâmico de levar esta arma neste carro
-        int kgW = Catalog.weaponKg(cat, wi, lvl), base = Catalog.kgWithoutSlot(l, cat);
-        int[] loss = Catalog.weightLossPct(base, kgW);
-        text(c, "Peso: " + Catalog.kg(kgW) + "  (carro: " + Catalog.kg(base + kgW) + ")", 0, y, 13, 0xFFFFAB91, Paint.Align.LEFT); y += 17 * dp;
-        textFit(c, "Perde: acel. −" + loss[0] + "%, controle −" + loss[1] + "%, freio −" + loss[2] + "%", 0, y, 13, 0xFFFF8A65, Paint.Align.LEFT, iw / k); y += 17 * dp;
         if (!starter) text(c, "Nível " + (lvl + 1) + "/" + (Catalog.WEAPON_MAX_LVL + 1) + " — melhore na oficina", 0, y, 12, 0xFFB0BEC5, Paint.Align.LEFT);
         c.restore(); probeXform(1f, 0, 0);
         float by = H - bh, bw = Math.min(260 * dp, pw * 0.64f), bx = px + pw - bw;
@@ -1176,7 +1165,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         boolean radar = room >= 250 * dp;       // o radar só aparece em telas altas
         float cy = radar ? top + room * 0.26f : top + room * 0.40f, nameY = radar ? top + room * 0.50f : yA - 12 * dp;
         turntable(c, lw * 0.5f, cy, Math.min(H / 17f, lw / 9f), save.lo, top, nameY - 15 * dp);
-        textFit(c, ch.name + "  •  " + Catalog.kg(Catalog.loadoutKg(save.lo)), lw * 0.5f, nameY, 15, 0xFFFFFFFF, Paint.Align.CENTER, lw - 8 * dp);
+        textFit(c, ch.name + " (" + ch.kind + ")", lw * 0.5f, nameY, 15, 0xFFFFFFFF, Paint.Align.CENTER, lw - 8 * dp);
         if (radar) drawRadar(c, lw * 0.5f, top + room * 0.76f, Math.min(lw * 0.22f, room * 0.15f));
         if (button(c, "TROCAR CARRO", bx, yA, bw, bh1, 0xFF6A1B9A)) { pickMode = 1; pickIdx = indexOf(Catalog.ORDER, save.lo.chassis); go(St.PICK_CAR); }
         if (save.sandbox) {
@@ -1196,7 +1185,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         scroll = Math.max(0, Math.min(maxScroll, scroll));
         c.save(); c.clipRect(tx - 2 * dp, 0, W, H); c.translate(0, -scroll); inList = true;
         float y = 2 * dp;
-        textFit(c, "ARMAS (" + save.weaponCount() + "/3) — cada arma pesa e tira desempenho", tx + 4 * dp, y + 19 * dp, 14, 0xFFFF8A65, Paint.Align.LEFT, rw - 8 * dp); y += WS_HEAD * dp;
+        textFit(c, "ARMAS (" + save.weaponCount() + "/3) — acrescentar arma é pago", tx + 4 * dp, y + 19 * dp, 14, 0xFFFF8A65, Paint.Align.LEFT, rw - 8 * dp); y += WS_HEAD * dp;
         for (int cat = 0; cat < 4; cat++) { weaponRow(c, tx, y, rw, WS_WEAPON * dp, cat); y += (WS_WEAPON + WS_GAP) * dp; }
         text(c, "UPGRADES DO CARRO — " + ch.name, tx + 4 * dp, y + 19 * dp, 14, 0xFFFF8A65, Paint.Align.LEFT); y += WS_HEAD * dp;
         for (int cat : UPG_CATS) { partRow(c, tx, y, rw, WS_PART * dp, cat); y += (WS_PART + WS_GAP) * dp; }
@@ -1273,7 +1262,6 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         int lvl = save.wLvl[cat][wi];
         textFit(c, Catalog.WEAPON_CAT[cat] + ": " + wd.name, x + 12 * dp, y + 22 * dp, 15, 0xFFFFFFFF, Paint.Align.LEFT, tw);
         pips(c, x + 12 * dp, y + 30 * dp, lvl, Catalog.WEAPON_MAX_LVL + 1);
-        textFit(c, weightCost(save.lo, cat, wi, lvl), x + 96 * dp, y + 37 * dp, 11.5f, 0xFFFFAB91, Paint.Align.LEFT, tw - 84 * dp);
         boolean max = lvl >= Catalog.WEAPON_MAX_LVL;
         String eff;
         if (cat == Catalog.UTILITY || wd.dmg <= 0) {

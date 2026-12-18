@@ -250,16 +250,6 @@ final class Catalog {
         return new float[]{q, (float) Math.pow(q, TURN_EXP), (float) Math.pow(q, BRAKE_EXP), (float) Math.pow(q, SPEED_EXP)};
     }
 
-    /** Quanto o carro perde (em %, arredondado) ao receber extraKg a mais do que baseKg: {aceleração, controle, freio, velocidade}. */
-    static int[] weightLossPct(float baseKg, float extraKg) {
-        float[] d = dynamics(baseKg, baseKg + extraKg);
-        return new int[]{Math.round((1f - d[0]) * 100), Math.round((1f - d[1]) * 100), Math.round((1f - d[2]) * 100), Math.round((1f - d[3]) * 100)};
-    }
-
-    /** Peso do carro sem a arma do slot (para medir o custo de colocar uma arma ali). */
-    static int kgWithoutSlot(Loadout l, int slot) { return loadoutKg(l) - weaponKg(slot, l.weapon[slot], l.wlvl[slot]); }
-
-    static String kg(int v) { return String.format(new java.util.Locale("pt", "BR"), "%,d kg", v); }
 
     /** Custo total de um carro montado do zero (chassi + peças + pneu + armas + níveis): usado no modo orçamento. */
     static int loadoutCost(Loadout l) {

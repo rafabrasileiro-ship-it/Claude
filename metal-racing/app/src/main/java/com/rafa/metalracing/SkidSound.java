@@ -5,14 +5,13 @@ import android.media.AudioAttributes;
 import android.media.SoundPool;
 
 /**
- * Som de derrapagem, sintetizado para o jogo (sem amostras de terceiros). Três laços: guincho de pneu no asfalto (carros leves),
- * guincho grave de pneu pesado (diesel) e deslizamento granulado em piso solto (lama, gelo, óleo). O "screech" é um tom de stick-slip
- * (asfalto ~1,3–1,6 kHz; diesel ~0,7–1 kHz) com harmônicos, altura que vaga ao acaso e jitter rápido de ciclo, mais chiado de borracha.
- * Nenhuma modulação periódica de amplitude abaixo de 100 Hz: era ela que fazia o som antigo lembrar hélices de drone.
- * É só mais um som: volume baixo, sobe e desce suavemente com a derrapagem do carro do jogador e respeita o volume de efeitos.
+ * Som de derrapagem a partir de gravações reais de pneu (domínio público, CC0, Freesound; créditos em CREDITOS.md), recortadas,
+ * filtradas e postas em laço: guincho de pneu no asfalto (carros leves), derrapagem grave e áspera (veículos pesados, diesel) e
+ * derrapagem na terra (lama, gelo, óleo). O tom quase não muda com a velocidade (variar muito o tom fazia o som parecer motor/hélice).
+ * É só mais um som: volume moderado, sobe e desce suavemente com a derrapagem do carro do jogador e respeita o volume de efeitos.
  */
 final class SkidSound {
-    private static final float MAXV = 0.3f;
+    private static final float MAXV = 0.38f;
     static final int ASPHALT = 0, HEAVY = 1, LOOSE = 2;
     private static final String[] NAMES = {"sfx_skid_asphalt", "sfx_skid_heavy", "sfx_skid_loose"};
     private SoundPool pool;
@@ -40,7 +39,7 @@ final class SkidSound {
             if (stream != 0 && kind != curKind) { pool.stop(stream); stream = 0; }
             if (v > 0.01f) {
                 if (stream == 0) { stream = pool.play(sid[kind], v, v, 1, -1, 1f); curKind = kind; }
-                else { pool.setVolume(stream, v, v); pool.setRate(stream, 0.88f + Math.min(0.3f, Math.max(0f, slip - 4f) / 40f) + Math.min(0.2f, speed / 300f)); }
+                else { pool.setVolume(stream, v, v); pool.setRate(stream, 0.97f + Math.min(0.06f, Math.max(0f, slip - 4f) / 100f)); }   // só um leve aperto com a derrapagem
             } else if (stream != 0) { pool.stop(stream); stream = 0; }
         } catch (Exception ignored) {}
     }
