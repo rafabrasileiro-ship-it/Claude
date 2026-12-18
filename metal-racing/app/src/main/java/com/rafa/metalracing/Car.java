@@ -91,15 +91,17 @@ final class Car {
         lo = l; ch = l.ch();
         Catalog.Part en = l.p(Catalog.ENGINE), su = l.p(Catalog.SUSP), ti = l.p(Catalog.TIRES), br = l.p(Catalog.BRAKES),
                 ae = l.p(Catalog.AERO), ar = l.p(Catalog.ARMOR);
-        mass = ch.mass; maxHp = ch.hp + ar.v[0];
-        baseSpeed = ch.baseSpeed + en.v[1] - ae.v[1] * 3f;
-        accel = en.v[0] / mass * ti.v[1] * 1.0f;
+        // peso total (chassi + peças + armas): é ele que move as estatísticas; com o equipamento de série (M60 + nitro) valem as do chassi
+        mass = Catalog.loadoutKg(l); maxHp = ch.hp + ar.v[0];
+        float[] dy = Catalog.dynamics(ch.mass + Catalog.STOCK_KG, mass);
+        baseSpeed = (ch.baseSpeed + en.v[1] - ae.v[1] * 3f) * dy[3];
+        accel = en.v[0] / ch.mass * ti.v[1] * dy[0];
         nitroMult = en.v[2];
-        turn = ch.turn;
+        turn = ch.turn * dy[1];
         damp = su.v[0]; antiRoll = su.v[1];
         latGrip = ti.v[0]; tireLong = ti.v[1];
         for (int i = 0; i < 4; i++) tireSurf[i] = ti.v[2 + i];
-        brakeDecel = br.v[0]; turnIn = br.v[1];
+        brakeDecel = br.v[0] * dy[2]; turnIn = br.v[1];
         downforce = ae.v[0]; drag = ae.v[1];
         kinRes = ar.v[1]; explRes = ar.v[2]; recharge = ar.v[3];
         maxSpd = baseSpeed;
@@ -283,7 +285,9 @@ final class Car {
             float sp = speed();
             if (sp > top * 1.04f) { float s = Math.max(top * 1.04f, sp - 40f * dt) / sp; vx *= s; vy *= s; }
         } else {
-            vx *= (1f - 0.05f * dt); vy *= (1f - 0.05f * dt);
+            // no ar não há tração nem motor que empurre: rodas soltas e carroceria contra o vento freiam o carro rápido
+            float s = (float) Math.exp(-AIR_DRAG * dt);
+            vx *= s; vy *= s;
             lateralSlip = 0;
         }
 
@@ -565,6 +569,9 @@ final class Car {
         inLoop = false; onScrew = false; grounded = false; loopFail = true; pitch = 0f;
         lastSafe = tr.screwExit;
     }
+
+    /** Arrasto no ar (1/s): num salto típico de rampa (~1,5 s no ar) o carro perde cerca de 30% da velocidade antes de pousar. */
+    static float AIR_DRAG = 0.25f;
 
     private void climbDecay(float dt) { if (z <= 0.01f) climb *= Math.max(0f, 1f - 8f * dt); }
 

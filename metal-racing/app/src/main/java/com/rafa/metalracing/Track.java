@@ -687,10 +687,10 @@ final class Track {
         float c = 0.004f;
         // saltos primeiro: precisam das retas mais longas
         switch (planet) {
-            case 0: case 3: putJump(24, r); break;
-            case 1: putJump(26, r); putJump(26, r); break;
-            case 4: for (int i = 0; i < 3; i++) putJump(32 + extra * 2, r); break;
-            case 5: putJump(30, r); putJump(30, r); break;
+            case 0: case 3: putJump(22, r); break;   // vãos 2 m mais curtos desde que o carro perde velocidade no ar (Car.AIR_DRAG)
+            case 1: putJump(24, r); putJump(24, r); break;
+            case 4: for (int i = 0; i < 3; i++) putJump(30 + extra * 2, r); break;
+            case 5: putJump(28, r); putJump(28, r); break;
             default: break;
         }
         switch (planet) {

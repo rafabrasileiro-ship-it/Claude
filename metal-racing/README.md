@@ -88,6 +88,16 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v94
+- Campanha nova começa pela escolha do piloto (passo 1/3), depois carro (2/3) e arma (3/3).
+- Peso: chassi, peças e armas têm peso em kg, e o peso total muda aceleração, controle, freio e velocidade final. Loja e oficina mostram o peso de cada arma e quanto o carro perde com ela (ex.: Vulcan dupla, 190 kg num hatch: acel. −16%, controle −10%).
+- Jacaré 300 kg mais leve: +10% de aceleração, +25% de velocidade e bem mais controle; blindagem 240 → 175 HP e menos tração no terreno.
+- Saltos: no ar o carro perde velocidade rápido (cerca de 30% num salto típico); vãos 2 m mais curtos para compensar.
+- Lança-mísseis menor, mísseis mais finos; no F-14 os lançadores ficam embaixo, na barriga do caça.
+- F-14 com canopy em bolha arredondada, nariz liso e bocais redondos; caça, Jacaré e caminhões cabem nas prévias dos menus sem cobrir títulos e botões.
+- Chama azul do nitro nos escapes verticais (Jacaré) se curva para trás conforme a velocidade.
+- Som de derrapagem refeito: guincho ("screech") de borracha no asfalto, sem o efeito de hélice de drone.
+
 ### v93
 - Multiplayer: o carro do outro jogador agora acompanha a inclinação no looping/parafuso (antes aparecia flutuando de ponta-cabeça ou reto no ar).
 - Rede envia estado de looping (ângulo, parafuso) e interpola no receptor.

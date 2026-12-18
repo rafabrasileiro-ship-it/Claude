@@ -57,8 +57,18 @@ final class Renderer {
         try { android.util.Log.e("MetalRacing", "falha ao desenhar " + where, e); } catch (Throwable ignored) {}
     }
 
-    float sx(float x, float y) { return W / 2f + ((x - camX) - (y - camY)) * AX * S + shakeX; }
-    float sy(float x, float y, float z) { return H * 0.60f + ((x - camX) + (y - camY)) * AY * S - (z - camZ) * S * 0.95f + shakeY; }
+    /** Caixa da projeção: com box ligado, cada ponto projetado alarga [bx0,bx1]×[by0,by1] (só para medir a prévia do carro nos menus). */
+    boolean box; float bx0, bx1, by0, by1;
+    float sx(float x, float y) {
+        float v = W / 2f + ((x - camX) - (y - camY)) * AX * S + shakeX;
+        if (box) { if (v < bx0) bx0 = v; if (v > bx1) bx1 = v; }
+        return v;
+    }
+    float sy(float x, float y, float z) {
+        float v = H * 0.60f + ((x - camX) + (y - camY)) * AY * S - (z - camZ) * S * 0.95f + shakeY;
+        if (box) { if (v < by0) by0 = v; if (v > by1) by1 = v; }
+        return v;
+    }
 
     // ---------------------------------------------------------------- efeitos
     void explosion(float x, float y, float r) {
@@ -807,28 +817,30 @@ final class Renderer {
                 case Race.P_PLASMA: p.setStyle(Paint.Style.FILL); p.setColor(0x6600E5FF); cv.drawCircle(cx, cy, 1.1f * S, p); p.setColor(0xFFB2EBF2); cv.drawCircle(cx, cy, 0.5f * S, p); break;
                 case Race.P_RAIL: p.setColor(0xFFE1F5FE); p.setStrokeWidth(0.5f * S); p.setStyle(Paint.Style.STROKE);
                     cv.drawLine(cx, cy, sx(q.x - (float) Math.cos(ang) * 22f, q.y - (float) Math.sin(ang) * 22f), sy(q.x - (float) Math.cos(ang) * 22f, q.y - (float) Math.sin(ang) * 22f, q.z), p); break;
-                case Race.P_MISSILE: {   // Hellfire: corpo fino com ogiva escura, aletas e chama de escape
+                case Race.P_MISSILE: {   // míssil fino: corpo esguio com ogiva escura, aletas e chama de escape
                     float ux = (float) Math.cos(ang), uy = (float) Math.sin(ang), px2 = -uy, py2 = ux;
-                    float mtx = q.x - ux * 1.7f, mty = q.y - uy * 1.7f, hx = q.x + ux * 0.3f, hy = q.y + uy * 0.3f;
+                    float mtx = q.x - ux * 1.2f, mty = q.y - uy * 1.2f, hx = q.x + ux * 0.2f, hy = q.y + uy * 0.2f;
                     float msp = (float) Math.hypot(q.vx, q.vy), acc = Math.max(0f, Math.min(1f, (msp - 25f) / 80f));   // 0 = acabou de sair, 1 = velocidade máxima
-                    float flame = (0.7f + 2.6f * acc) * (0.85f + 0.3f * rnd.nextFloat());
-                    p.setStyle(Paint.Style.FILL); p.setColor(((int) (70 + 60 * (1f - acc)) << 24) | 0xFFB74D); cv.drawCircle(sx(mtx, mty), sy(mtx, mty, q.z), (0.5f + 0.7f * (1f - acc)) * S, p);   // clarão da ignição
+                    float flame = (0.55f + 2.0f * acc) * (0.85f + 0.3f * rnd.nextFloat());
+                    p.setStyle(Paint.Style.FILL); p.setColor(((int) (70 + 60 * (1f - acc)) << 24) | 0xFFB74D); cv.drawCircle(sx(mtx, mty), sy(mtx, mty, q.z), (0.35f + 0.5f * (1f - acc)) * S, p);   // clarão da ignição
                     p.setStyle(Paint.Style.STROKE); p.setStrokeCap(Paint.Cap.ROUND);
-                    p.setStrokeWidth((0.4f + 0.3f * acc) * S); p.setColor(0xCCFF9800);
+                    p.setStrokeWidth((0.26f + 0.2f * acc) * S); p.setColor(0xCCFF9800);
                     cv.drawLine(sx(mtx, mty), sy(mtx, mty, q.z), sx(mtx - ux * flame, mty - uy * flame), sy(mtx - ux * flame, mty - uy * flame, q.z), p);
-                    p.setStrokeWidth((0.18f + 0.14f * acc) * S); p.setColor(acc > 0.6f ? 0xFFE3F2FD : 0xFFFFF59D);
+                    p.setStrokeWidth((0.12f + 0.09f * acc) * S); p.setColor(acc > 0.6f ? 0xFFE3F2FD : 0xFFFFF59D);
                     cv.drawLine(sx(mtx, mty), sy(mtx, mty, q.z), sx(mtx - ux * flame * 0.6f, mty - uy * flame * 0.6f), sy(mtx - ux * flame * 0.6f, mty - uy * flame * 0.6f, q.z), p);
-                    p.setStrokeWidth(0.3f * S); p.setColor(0xFF6B7A4A);                                  // corpo
-                    cv.drawLine(sx(mtx, mty), sy(mtx, mty, q.z), sx(hx - ux * 0.4f, hy - uy * 0.4f), sy(hx - ux * 0.4f, hy - uy * 0.4f, q.z), p);
-                    p.setColor(0xFF263238); p.setStrokeWidth(0.26f * S);                                 // ogiva
-                    cv.drawLine(sx(hx - ux * 0.4f, hy - uy * 0.4f), sy(hx - ux * 0.4f, hy - uy * 0.4f, q.z), sx(hx, hy), sy(hx, hy, q.z), p);
-                    p.setColor(0xFF90A4AE); p.setStrokeWidth(0.12f * S);                                 // aletas
-                    cv.drawLine(sx(mtx + px2 * 0.4f, mty + py2 * 0.4f), sy(mtx + px2 * 0.4f, mty + py2 * 0.4f, q.z), sx(mtx - px2 * 0.4f, mty - py2 * 0.4f), sy(mtx - px2 * 0.4f, mty - py2 * 0.4f, q.z), p);
-                    cv.drawLine(sx(mtx + ux * 0.3f, mty + uy * 0.3f), sy(mtx + ux * 0.3f, mty + uy * 0.3f, q.z + 0.4f), sx(mtx + ux * 0.3f, mty + uy * 0.3f), sy(mtx + ux * 0.3f, mty + uy * 0.3f, q.z - 0.4f), p);
+                    p.setStrokeWidth(0.17f * S); p.setColor(0xFF6B7A4A);                                 // corpo
+                    cv.drawLine(sx(mtx, mty), sy(mtx, mty, q.z), sx(hx - ux * 0.3f, hy - uy * 0.3f), sy(hx - ux * 0.3f, hy - uy * 0.3f, q.z), p);
+                    p.setColor(0xFF8D9A6E); p.setStrokeWidth(0.06f * S);                                 // reflexo no corpo
+                    cv.drawLine(sx(mtx + ux * 0.1f, mty + uy * 0.1f), sy(mtx + ux * 0.1f, mty + uy * 0.1f, q.z + 0.05f), sx(hx - ux * 0.35f, hy - uy * 0.35f), sy(hx - ux * 0.35f, hy - uy * 0.35f, q.z + 0.05f), p);
+                    p.setColor(0xFF263238); p.setStrokeWidth(0.14f * S);                                 // ogiva
+                    cv.drawLine(sx(hx - ux * 0.3f, hy - uy * 0.3f), sy(hx - ux * 0.3f, hy - uy * 0.3f, q.z), sx(hx, hy), sy(hx, hy, q.z), p);
+                    p.setColor(0xFF90A4AE); p.setStrokeWidth(0.08f * S);                                 // aletas
+                    cv.drawLine(sx(mtx + px2 * 0.27f, mty + py2 * 0.27f), sy(mtx + px2 * 0.27f, mty + py2 * 0.27f, q.z), sx(mtx - px2 * 0.27f, mty - py2 * 0.27f), sy(mtx - px2 * 0.27f, mty - py2 * 0.27f, q.z), p);
+                    cv.drawLine(sx(mtx + ux * 0.2f, mty + uy * 0.2f), sy(mtx + ux * 0.2f, mty + uy * 0.2f, q.z + 0.27f), sx(mtx + ux * 0.2f, mty + uy * 0.2f), sy(mtx + ux * 0.2f, mty + uy * 0.2f, q.z - 0.27f), p);
                     p.setStrokeCap(Paint.Cap.BUTT);
                     if (emit) {
-                        if (rnd.nextInt(2) == 0) spark(mtx - ux * flame, mty - uy * flame, q.z, 0xFFFFAB40, 0, 0, 0.3f, 0.5f + 0.3f * acc);
-                        if (rnd.nextFloat() < 0.35f + 0.5f * acc) spark(mtx - ux * (flame + 0.6f), mty - uy * (flame + 0.6f), q.z, 0xFF9E9E9E, 0, 0, 0.45f + 0.3f * acc, 0.8f);   // rastro de fumaça
+                        if (rnd.nextInt(2) == 0) spark(mtx - ux * flame, mty - uy * flame, q.z, 0xFFFFAB40, 0, 0, 0.22f, 0.5f + 0.3f * acc);
+                        if (rnd.nextFloat() < 0.35f + 0.5f * acc) spark(mtx - ux * (flame + 0.5f), mty - uy * (flame + 0.5f), q.z, 0xFF9E9E9E, 0, 0, 0.32f + 0.22f * acc, 0.8f);   // rastro de fumaça
                     }
                     break; }
                 case Race.P_MORTAR: p.setStyle(Paint.Style.FILL); p.setColor(0x55000000); cv.drawCircle(cx, sy(q.x, q.y, 0), 0.8f * S, p); p.setColor(0xFF8D6E63); cv.drawCircle(cx, cy, 0.8f * S, p); break;
@@ -1598,6 +1610,7 @@ final class Renderer {
             float[] t = exhaustTip(sp, tractor, hover, i, tipBuf);
             float tx = x + cs * t[0] - sn * t[1], ty = y + sn * t[0] + cs * t[1], tz = z + t[2];
             float len = (2.6f + 1.6f * (float) Math.abs(Math.sin(now * 47 + i * 2.1))) * (tractor ? 0.9f : 1f), wd = 0.3f * k;
+            if (tractor) { bentFlame(cv, c, tx, ty, tz, cs, sn, len, 0.28f * k * S); continue; }   // chaminé: a chama sobe e o vento a deita para trás
             float ex, ey, ez;
             if (tractor) { ex = tx; ey = ty; ez = tz + len; } else { ex = tx - cs * len; ey = ty - sn * len; ez = tz - 0.1f; }
             float px = -sn * wd, py = cs * wd;
@@ -1608,6 +1621,36 @@ final class Renderer {
             poly(cv, 0xCC40C4FF, sx0 + ox * 0.62f, sy0 + oy * 0.62f, sx0 - ox * 0.62f, sy0 - oy * 0.62f, sx0 + (sx1 - sx0) * 0.78f, sy0 + (sy1 - sy0) * 0.78f);
             poly(cv, 0xFFE3F2FD, sx0 + ox * 0.3f, sy0 + oy * 0.3f, sx0 - ox * 0.3f, sy0 - oy * 0.3f, sx0 + (sx1 - sx0) * 0.45f, sy0 + (sy1 - sy0) * 0.45f);
             if (emit) spark(ex, ey, ez, rnd.nextBoolean() ? 0xFF40C4FF : 0xFFFFFFFF, -c.vx * 0.1f - cs * 3f, -c.vy * 0.1f - sn * 3f, 0.2f, 0.16f);
+        }
+    }
+
+    private final float[] bfx = new float[10], bfy = new float[10], bfz = new float[10], bfs = new float[40];
+    /**
+     * Chama do nitro numa chaminé vertical: sai para cima e o vento relativo a curva para trás conforme a velocidade do carro
+     * (parado: reta para cima; a ~45 m/s, deitada quase na horizontal). Fita afunilada em três camadas (azul, azul-claro e núcleo branco).
+     */
+    private void bentFlame(Canvas cv, Car c, float tx, float ty, float tz, float cs, float sn, float len, float w0) {
+        float v = c.speed(), bend = Math.min(1f, v / 45f) * 1.35f;   // ângulo final em relação à vertical (rad)
+        final int N = 9;
+        float[] lens = {1f, 0.78f, 0.45f}, wid = {1f, 0.62f, 0.3f}; int[] col = {0x882979FF, 0xCC40C4FF, 0xFFE3F2FD};
+        for (int layer = 0; layer < 3; layer++) {
+            float L = len * lens[layer] * (1f + 0.25f * Math.min(1f, v / 45f)), px = tx, py = ty, pz = tz;
+            for (int k = 0; k <= N; k++) {
+                float s = k / (float) N;
+                if (k > 0) { float ph = bend * (float) Math.pow(s - 0.5f / N, 1.4), d = L / N; px += -cs * (float) Math.sin(ph) * d; py += -sn * (float) Math.sin(ph) * d; pz += (float) Math.cos(ph) * d; }
+                bfx[k] = sx(px, py); bfy[k] = sy(px, py, pz);
+                if (layer == 0) { bfz[k] = pz; }
+            }
+            if (layer == 0 && emit) spark(px, py, pz, rnd.nextBoolean() ? 0xFF40C4FF : 0xFFFFFFFF, -c.vx * 0.1f - cs * 3f, -c.vy * 0.1f - sn * 3f, 0.2f, 0.16f);
+            for (int k = 0; k <= N; k++) {
+                int a = Math.max(0, k - 1), b = Math.min(N, k + 1);
+                float dx = bfx[b] - bfx[a], dy = bfy[b] - bfy[a], dl = (float) Math.hypot(dx, dy);
+                if (dl < 1e-4f) { dx = 0; dy = -1; dl = 1; }
+                float w = w0 * wid[layer] * (float) Math.pow(1f - k / (float) N, 0.8), nx = -dy / dl * w, ny = dx / dl * w;
+                bfs[k * 2] = bfx[k] + nx; bfs[k * 2 + 1] = bfy[k] + ny;
+                bfs[(2 * N + 1 - k) * 2] = bfx[k] - nx; bfs[(2 * N + 1 - k) * 2 + 1] = bfy[k] - ny;
+            }
+            poly(cv, col[layer], bfs);
         }
     }
 

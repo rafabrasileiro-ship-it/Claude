@@ -6,8 +6,9 @@ import android.media.SoundPool;
 
 /**
  * Som de derrapagem, sintetizado para o jogo (sem amostras de terceiros). Três laços: guincho de pneu no asfalto (carros leves),
- * guincho grave de pneu pesado (diesel) e deslizamento granulado em piso solto (lama, gelo, óleo). O guincho real concentra energia
- * em 500–1500 Hz com picos tonais e oscila por stick-slip; aqui há tons com harmônicos, vibrato lento e modulação de amplitude irregular.
+ * guincho grave de pneu pesado (diesel) e deslizamento granulado em piso solto (lama, gelo, óleo). O "screech" é um tom de stick-slip
+ * (asfalto ~1,3–1,6 kHz; diesel ~0,7–1 kHz) com harmônicos, altura que vaga ao acaso e jitter rápido de ciclo, mais chiado de borracha.
+ * Nenhuma modulação periódica de amplitude abaixo de 100 Hz: era ela que fazia o som antigo lembrar hélices de drone.
  * É só mais um som: volume baixo, sobe e desce suavemente com a derrapagem do carro do jogador e respeita o volume de efeitos.
  */
 final class SkidSound {

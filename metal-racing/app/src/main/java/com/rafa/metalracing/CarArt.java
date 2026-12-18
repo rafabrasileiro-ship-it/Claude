@@ -336,6 +336,7 @@ final class CarArt {
         if (sp.tractor) { drawTractor(); return; }   // cavalo mecânico: desenho próprio, mesma ordem de camadas em qualquer ângulo
 
         sideGroup(-ns, false);                       // 1. lado oposto à câmera
+        if (sp.jet && lo.weapon[1] == Catalog.W_MISSILE) jetBellyMissiles();   //    mísseis na barriga do caça (a fuselagem os cobre por cima)
         if (sp.jet) { if (frontNear) jetRear(); else jetNose(); }
         if (frontNear) rearEnd(false); else frontEnd(false);   // 2. ponta distante
         belt();                                      // 3. cintura (inclui itens do capô quando a frente está longe)
@@ -486,34 +487,82 @@ final class CarArt {
     }
 
     // ---------------------------------------------------------------- cabine
-    /** Capota do caça: bolha longa e arredondada (gota), toda opaca e pintada em ordem de x, sem partes vazadas em nenhum ângulo. */
+    /**
+     * Capota do caça: bolha em gota com seção elíptica (malha de quadriláteros). Como a bolha é convexa, basta pintar as faces
+     * voltadas para a câmera, em qualquer ordem: fica opaca e sem partes vazadas em qualquer ângulo. O vidro clareia para cima
+     * (reflexo do céu) e tem brilho especular; molduras escuras no arco do para-brisa e no meio, e friso na base.
+     */
+    private static final float[][] CAN_BANDS = {{0.205f, 0.228f}, {0.545f, 0.566f}};   // molduras (frações do comprimento, a partir da frente)
+    private static final float[] CAN_T = buildCanT(), CAN_TH = buildCanTh();
+    private static float[] buildCanT() {
+        java.util.TreeSet<Float> ts = new java.util.TreeSet<>();
+        for (int i = 0; i <= 18; i++) ts.add(i / 18f);
+        for (float[] b : CAN_BANDS) { ts.add(b[0]); ts.add(b[1]); }
+        float[] r = new float[ts.size()]; int k = 0; for (float v : ts) r[k++] = v; return r;
+    }
+    private static float[] buildCanTh() {   // ângulos da seção: friso fino em cada base (0..5° e 175..180°) e o resto uniforme
+        int n = 12; float[] r = new float[n + 3];
+        r[0] = 0f; r[1] = (float) Math.toRadians(5);
+        for (int j = 0; j <= n; j++) r[2 + j] = (float) (Math.toRadians(5) + (Math.PI - Math.toRadians(10)) * j / n);
+        float[] o = new float[n + 4]; System.arraycopy(r, 0, o, 0, n + 3); o[n + 3] = (float) Math.PI; return o;
+    }
+    private float[] canX = new float[0], canY, canZ, canSX, canSY, axX, axY, axZ;
+
     private void jetCanopy() {
-        final int N = 12;
-        float xa = -0.02f * L, xb = 0.335f * L, zt = base + hb, wmax = bw * 0.52f, hmax = 0.74f * hb + 0.2f;
-        float[] hh = new float[N + 1];
-        for (int i = 0; i <= N; i++) {
-            float t = i / (float) N;
-            double u = Math.pow(t, 0.72);                            // cume deslocado para frente, cauda longa e afilada atrás
-            hh[i] = hmax * (float) Math.pow(Math.sin(Math.PI * u), 0.75);
+        final float[] ts = CAN_T, th = CAN_TH;
+        final int NI = ts.length, NJ = th.length;
+        if (canX.length != NI * NJ) { canX = new float[NI * NJ]; canY = new float[NI * NJ]; canZ = new float[NI * NJ]; canSX = new float[NI * NJ]; canSY = new float[NI * NJ]; axX = new float[NI]; axY = new float[NI]; axZ = new float[NI]; }
+        float xf = 0.335f * L, xr = -0.03f * L, zt = base + hb, hmax = 0.74f * hb + 0.22f, wmax = bw * 0.27f;
+        for (int i = 0; i < NI; i++) {
+            float t = ts[i], x = xf - (xf - xr) * t;          // t = 0 na frente (pé do para-brisa), 1 na cauda
+            float sn = (float) Math.sin(Math.PI * Math.pow(t, 0.72));   // cume a ~38% da frente, cauda longa
+            float h = Math.max(0.012f, hmax * (float) Math.pow(sn, 0.6)), w = Math.max(0.025f, wmax * (float) Math.pow(sn, 0.4));
+            lp(x, 0, zt); axX[i] = ow[0]; axY[i] = ow[1]; axZ[i] = ow[2];
+            for (int j = 0; j < NJ; j++) {
+                lp(x, w * (float) Math.cos(th[j]), zt + h * (float) Math.sin(th[j]));
+                int v = i * NJ + j;
+                canX[v] = ow[0]; canY[v] = ow[1]; canZ[v] = ow[2]; canSX[v] = r.sx(ow[0], ow[1]); canSY[v] = r.sy(ow[0], ow[1], ow[2]);
+            }
         }
-        for (int k = 0; k < N; k++) {
-            int i = frontNear ? k : N - 1 - k;
-            float x0 = xa + (xb - xa) * i / N, x1 = xa + (xb - xa) * (i + 1) / N;
-            float hB = Math.max(0.02f, hh[i]), hF = Math.max(0.02f, hh[i + 1]);
-            float tm = (i + 0.5f) / N;
-            float wid = Math.max(0.16f, wmax * (float) Math.pow(Math.sin(Math.PI * Math.pow(tm, 0.72)), 0.55));
-            float lum = 0.95f + 0.2f * (float) Math.sin(Math.PI * tm);
-            int sideC = 0xFF22405C, topC = Renderer.shade(0xFF5B94C4, lum);
-            if (i == 0) topC = Renderer.shade(0xFF7FB2DC, 0.95f);   // para-brisa
-            prism(zt, (x0 + x1) / 2f, 0, x1 - x0, wid, hF, hB, sideC, topC, 1f);
-            float zA = zt + hB + 0.012f, zB = zt + hF + 0.012f;
-            quad(0x40FFFFFF, x0, -wid * 0.36f, zA, x1, -wid * 0.36f, zB, x1, -wid * 0.16f, zB, x0, -wid * 0.16f, zA);   // reflexo
-            if (i % 4 == 2) strip(x0, x1, 0, 0.03f, zA, zB, 0xFF1B2733);                       // arcos de moldura
+        final float vl = (float) Math.sqrt(2 + KZ * KZ), hx0 = -0.35f, hy0 = 0.2f, hz0 = 0.9f, hl = (float) Math.sqrt(hx0 * hx0 + hy0 * hy0 + hz0 * hz0);
+        float lx = hx0 / hl, ly = hy0 / hl, lz = hz0 / hl;
+        float hx = lx + 1f / vl, hy = ly + 1f / vl, hz = lz + KZ / vl, hn = (float) Math.sqrt(hx * hx + hy * hy + hz * hz); hx /= hn; hy /= hn; hz /= hn;
+        for (int i = 0; i < NI - 1; i++) {
+            float tm = (ts[i] + ts[i + 1]) / 2f;
+            boolean frame = false; for (float[] b : CAN_BANDS) if (tm > b[0] && tm < b[1]) frame = true;
+            float cx = (axX[i] + axX[i + 1]) / 2f, cy = (axY[i] + axY[i + 1]) / 2f, cz = (axZ[i] + axZ[i + 1]) / 2f;
+            for (int j = 0; j < NJ - 1; j++) {
+                int a = i * NJ + j, b = (i + 1) * NJ + j, c2 = (i + 1) * NJ + j + 1, d = i * NJ + j + 1;
+                float e1x = canX[b] - canX[a], e1y = canY[b] - canY[a], e1z = canZ[b] - canZ[a];
+                float e2x = canX[d] - canX[a], e2y = canY[d] - canY[a], e2z = canZ[d] - canZ[a];
+                float nx = e1y * e2z - e1z * e2y, ny = e1z * e2x - e1x * e2z, nz = e1x * e2y - e1y * e2x;
+                float nl = (float) Math.sqrt(nx * nx + ny * ny + nz * nz); if (nl < 1e-9f) continue;
+                nx /= nl; ny /= nl; nz /= nl;
+                float mx = (canX[a] + canX[c2]) / 2f - cx, my = (canY[a] + canY[c2]) / 2f - cy, mz = (canZ[a] + canZ[c2]) / 2f - cz;
+                if (nx * mx + ny * my + nz * mz < 0f) { nx = -nx; ny = -ny; nz = -nz; }
+                if (nx + ny + nz * KZ <= 0.001f) continue;   // de costas para a câmera
+                float dif = Math.max(0f, nx * lx + ny * ly + nz * lz);
+                int col;
+                if (frame || j == 0 || j == NJ - 2) col = Renderer.shade(0xFF2A3A48, 0.7f + 0.5f * dif);   // moldura e friso da base
+                else {
+                    float up = Math.max(0f, Math.min(1f, (nz + 0.2f) / 1.2f));                                  // de lado escuro, em cima reflete o céu
+                    col = Renderer.shade(mix(0xFF173049, 0xFF6EA6D4, up), 0.78f + 0.32f * dif);
+                    if (tm < CAN_BANDS[0][0]) col = mix(col, 0xFF9CCBEA, 0.18f);                                  // para-brisa mais claro
+                    float spec = (float) Math.pow(Math.max(0f, nx * hx + ny * hy + nz * hz), 28);
+                    if (spec > 0.02f) col = mix(col, 0xFFFFFFFF, Math.min(0.85f, spec));
+                }
+                polyD(col, canSX[a], canSY[a], canSX[b], canSY[b], canSX[c2], canSY[c2], canSX[d], canSY[d]);
+            }
         }
-        // moldura escura e arco da base da capota
-        strip(xa + 0.1f, xb - 0.1f, 0, 0.035f, zt + hh[N / 3] + 0.02f, zt + hh[N / 3] + 0.02f, 0xFF1B2733);
-        float oy = ns * (wmax / 2f * 0.3f);
-        vquad(xa + 0.4f, xb - 0.5f, ns * (wmax * 0.5f), zt, zt + 0.06f, 0xFF1B2733);
+    }
+
+    /** Quadrilátero dilatado ~0,5 px a partir do centro: faces vizinhas de uma malha se sobrepõem e não deixam frestas do antisserrilhado. */
+    private void polyD(int col, float x0, float y0, float x1, float y1, float x2, float y2, float x3, float y3) {
+        float cx = (x0 + x1 + x2 + x3) / 4f, cy = (y0 + y1 + y2 + y3) / 4f, d = 0.4f;
+        float l0 = d / Math.max(1e-3f, (float) Math.hypot(x0 - cx, y0 - cy)), l1 = d / Math.max(1e-3f, (float) Math.hypot(x1 - cx, y1 - cy));
+        float l2 = d / Math.max(1e-3f, (float) Math.hypot(x2 - cx, y2 - cy)), l3 = d / Math.max(1e-3f, (float) Math.hypot(x3 - cx, y3 - cy));
+        r.poly(cv, col, x0 + (x0 - cx) * l0, y0 + (y0 - cy) * l0, x1 + (x1 - cx) * l1, y1 + (y1 - cy) * l1,
+                x2 + (x2 - cx) * l2, y2 + (y2 - cy) * l2, x3 + (x3 - cx) * l3, y3 + (y3 - cy) * l3);
     }
 
     private void cabin() {
@@ -655,28 +704,62 @@ final class CarArt {
 
     /** Nariz longo e fino de caça: fuselagem que afina até o radome pontudo, com sonda de pitot. */
     private void jetNose() {
-        float xs = 0.31f * L;
-        float[][] sg = {   // {início, comprimento, largura/bw, altura inicial/hb, altura final/hb}
-            {0f, 0.55f, 0.86f, 0.78f, 0.70f}, {0.55f, 0.60f, 0.64f, 0.70f, 0.58f}, {1.15f, 0.60f, 0.44f, 0.58f, 0.47f},
-            {1.75f, 0.62f, 0.28f, 0.47f, 0.36f}, {2.37f, 0.55f, 0.15f, 0.36f, 0.24f}};
-        for (int i = 0; i < sg.length; i++) {
-            float[] g = sg[i]; boolean tip = i >= 3;
-            int col = tip ? (i == 4 ? JET_DARK : Renderer.shade(body, 0.85f)) : body;
-            prism(base + hb * (0.78f - g[3]) * 0.5f, xs + g[0] + g[1] / 2f, 0, g[1], bw * g[2], hb * g[3], hb * g[4], col, Renderer.shade(col, 1.1f), 1f);
+        float xs = 0.31f * L, len = 2.92f, zc = base + hb * 0.39f;
+        // nariz liso: seções de cantos arredondados que afinam até o radome (malha convexa: só as faces voltadas para a câmera)
+        final int NI = 15, NJ = 20;
+        if (nsX.length != (NI + 1) * NJ) { nsX = new float[(NI + 1) * NJ]; nsY = new float[(NI + 1) * NJ]; nsZ = new float[(NI + 1) * NJ]; nsSX = new float[(NI + 1) * NJ]; nsSY = new float[(NI + 1) * NJ]; nsAX = new float[NI + 1]; nsAY = new float[NI + 1]; nsAZ = new float[NI + 1]; }
+        for (int i = 0; i <= NI; i++) {
+            float t = i / (float) NI, x = xs + len * t;
+            float a = noseHW(t), b = noseHH(t), ex = 2f / (2.8f - 0.8f * t);   // seção: quase retangular atrás, redonda no radome
+            lp(x, 0, zc); nsAX[i] = ow[0]; nsAY[i] = ow[1]; nsAZ[i] = ow[2];
+            for (int j = 0; j < NJ; j++) {
+                double th = 2 * Math.PI * j / NJ; float cs = (float) Math.cos(th), sn = (float) Math.sin(th);
+                float ly = a * Math.signum(cs) * (float) Math.pow(Math.abs(cs), ex), lz = b * Math.signum(sn) * (float) Math.pow(Math.abs(sn), ex);
+                lp(x, ly, zc + lz);
+                int v = i * NJ + j; nsX[v] = ow[0]; nsY[v] = ow[1]; nsZ[v] = ow[2]; nsSX[v] = r.sx(ow[0], ow[1]); nsSY[v] = r.sy(ow[0], ow[1], ow[2]);
+            }
         }
-        box(base + hb * 0.2f, xs + 2.92f + 0.4f, 0, 0.9f, 0.05f, 0.05f, STEEL);                   // sonda de pitot
-        strip(xs + 0.35f, xs + 1.9f, 0, 0.03f, base + hb * 0.74f, base + hb * 0.55f, 0xFF37474F);   // linha de painel no dorso
+        int mid = Renderer.shade(body, 0.85f);
+        float lx = -0.35f, ly = 0.2f, lz = 0.9f, ll = (float) Math.sqrt(lx * lx + ly * ly + lz * lz); lx /= ll; ly /= ll; lz /= ll;
+        for (int i = 0; i < NI; i++) {
+            float tm = (i + 0.5f) / NI;
+            int col = tm < 0.62f ? body : tm < 0.8f ? mid : JET_DARK;
+            float cx = (nsAX[i] + nsAX[i + 1]) / 2f, cy = (nsAY[i] + nsAY[i + 1]) / 2f, cz = (nsAZ[i] + nsAZ[i + 1]) / 2f;
+            for (int j = 0; j < NJ; j++) {
+                int jn = (j + 1) % NJ, a = i * NJ + j, b = (i + 1) * NJ + j, c2 = (i + 1) * NJ + jn, d = i * NJ + jn;
+                float e1x = nsX[b] - nsX[a], e1y = nsY[b] - nsY[a], e1z = nsZ[b] - nsZ[a], e2x = nsX[d] - nsX[a], e2y = nsY[d] - nsY[a], e2z = nsZ[d] - nsZ[a];
+                float nx = e1y * e2z - e1z * e2y, ny = e1z * e2x - e1x * e2z, nz = e1x * e2y - e1y * e2x, nl = (float) Math.sqrt(nx * nx + ny * ny + nz * nz);
+                if (nl < 1e-9f) continue;
+                nx /= nl; ny /= nl; nz /= nl;
+                if (nx * ((nsX[a] + nsX[c2]) / 2f - cx) + ny * ((nsY[a] + nsY[c2]) / 2f - cy) + nz * ((nsZ[a] + nsZ[c2]) / 2f - cz) < 0f) { nx = -nx; ny = -ny; nz = -nz; }
+                if (nx + ny + nz * KZ <= 0.001f) continue;
+                float dif = Math.max(0f, nx * lx + ny * ly + nz * lz);
+                polyD(Renderer.shade(col, 0.6f + 0.56f * dif), nsSX[a], nsSY[a], nsSX[b], nsSY[b], nsSX[c2], nsSY[c2], nsSX[d], nsSY[d]);
+            }
+        }
+        // ponta do radome tampada (a última seção é pequena)
+        box(zc - hb * 0.02f, xs + len + 0.4f, 0, 0.9f, 0.05f, 0.05f, STEEL);                        // sonda de pitot
+        float t0 = 0.12f, t1 = 0.65f;
+        strip(xs + len * t0, xs + len * t1, 0, 0.03f, zc + noseHH(t0) + 0.01f, zc + noseHH(t1) + 0.01f, 0xFF37474F);   // linha de painel no dorso
     }
+    private float[] nsX = new float[0], nsY, nsZ, nsSX, nsSY, nsAX, nsAY, nsAZ;
+    /** Meia largura e meia altura do nariz do caça a uma fração t do comprimento (0 = junto à fuselagem, 1 = ponta do radome). */
+    private float noseHW(float t) { return bw * (0.43f * (float) Math.pow(1f - Math.pow(t, 1.35), 0.62) + 0.02f); }
+    private float noseHH(float t) { return hb * (0.39f * (float) Math.pow(1f - Math.pow(t, 1.5), 0.55) + 0.03f); }
 
     /** Duas turbinas com bocais, derivas verticais duplas e estabilizadores. */
     private void jetRear() {
         float t = -0.5f * L;
-        for (int sd = -1; sd <= 1; sd += 2) {
-            float oy = sd * W * 0.22f;
+        for (int q = 0; q < 2; q++) {
+            float sd = q == 0 ? -ns : ns;                                                                           // a turbina distante primeiro
+            float oy = sd * W * 0.22f, nz = base + 0.02f + hb * 0.46f, nr = Math.min(W * 0.15f, hb * 0.44f);
             box(base + 0.02f, t - 0.15f, oy, 1.1f, W * 0.34f, hb * 0.92f, Renderer.shade(body, 0.85f));           // carenagem da turbina
-            box(base + 0.12f, t - 0.8f, oy, 0.6f, W * 0.3f, hb * 0.7f, JET_NOZZLE);                                // bocal
-            for (int k = 0; k < 6; k++) { float a = k * 0.5f; box(base + 0.12f, t - 0.5f - a * 0.12f, oy, 0.05f, W * 0.31f, hb * 0.72f, k % 2 == 0 ? 0xFF8D6E63 : 0xFF3E2723); }   // pétalas
-            glow(base + 0.16f, t - 1.12f, oy, 0.06f, W * 0.22f, hb * 0.5f, 0xFFFF8F00, 0.9f);                    // interior incandescente
+            // bocal redondo: pétalas em anel que afinam para trás e o miolo incandescente
+            cylG(t - 0.5f, oy, nz, t - 1.1f, oy, nz, nr * 0.93f, JET_NOZZLE, JET_NOZZLE, 0xFF2B1B14);
+            for (int k = 0; k < 6; k++) { float xk = t - 0.52f - k * 0.1f; cylG(xk, oy, nz, xk - 0.05f, oy, nz, nr * (1f - 0.025f * k), k % 2 == 0 ? 0xFF8D6E63 : 0xFF3E2723, 0xFF5D4037, 0xFF3E2723); }   // pétalas
+            emis = 0.85f;
+            cylG(t - 1.08f, oy, nz, t - 1.12f, oy, nz, nr * 0.62f, 0xFFFF8F00, 0xFFFF8F00, mix(0xFFFF6F00, 0xFFFFC107, pulse(9f)));   // interior incandescente
+            emis = 0f;
             box(base + hb * 0.78f, t + 0.25f, sd * W * 0.38f, 1.5f, 0.12f, 1.9f, Renderer.shade(body, 0.95f));    // deriva vertical
             box(base + hb * 0.78f + 1.9f, t + 0.05f, sd * W * 0.38f, 0.9f, 0.14f, 0.1f, 0xFFB71C1C);               // marca na ponta
             box(base + hb * 0.25f, t + 0.4f, sd * (W / 2f + 0.55f), 1.5f, 1.2f, 0.1f, Renderer.shade(body, 0.8f)); // estabilizador
@@ -1454,7 +1537,7 @@ final class CarArt {
         if (w < 0) return;
         gloss = true;
         if (w == Catalog.W_MISSILE) {
-            missilePod(mid, z0);
+            if (!sp.jet) missilePod(mid, z0);   // no F-14 o casulo vai na barriga (jetBellyMissiles)
         } else if (w == Catalog.W_MORTAR) {
             mortarGun(mid, z0);
         } else {
@@ -1470,38 +1553,73 @@ final class CarArt {
         gloss = false;
     }
 
-    /** Lança-mísseis: pedestal giratório, berço e seis tubos cilíndricos (2 x 3) com mísseis Hellfire dentro. */
+    /** Lança-mísseis compacto: pedestal giratório, berço e seis tubos cilíndricos (2 x 3) com mísseis finos dentro (escala K_POD). */
+    private static final float K_POD = 0.68f;
     private void missilePod(float mid, float z0) {
-        post(mid, 0, z0, z0 + 0.16f, 0.24f, 0xFF37474F, 0xFF546E7A);                              // pedestal giratório
-        box(z0 + 0.16f, mid, 0, 0.7f, 0.8f, 0.08f, GUN_DARK);                                        // berço
-        float pz = z0 + 0.24f, back = mid - 0.62f, front = mid + 0.66f, rr = 0.165f, ds = 0.35f;
-        float zc0 = pz + 0.2f;
+        final float k = K_POD;
+        post(mid, 0, z0, z0 + 0.16f * k, 0.24f * k, 0xFF37474F, 0xFF546E7A);                          // pedestal giratório
+        box(z0 + 0.16f * k, mid, 0, 0.7f * k, 0.8f * k, 0.08f * k, GUN_DARK);                          // berço
+        float pz = z0 + 0.24f * k, back = mid - 0.62f * k, front = mid + 0.66f * k, rr = 0.15f * k, ds = 0.33f * k, dz = 0.31f * k;
+        float zc0 = pz + 0.19f * k;
         // tubos ordenados do mais distante ao mais próximo
         int nt = 6; float[] key = new float[nt]; int[] ord = new int[nt];
-        for (int q = 0; q < nt; q++) { lp(mid, ((q % 3) - 1) * ds, zc0 + (q / 3) * 0.34f); key[q] = ow[0] + ow[1] + ow[2] * KZ; ord[q] = q; }
+        for (int q = 0; q < nt; q++) { lp(mid, ((q % 3) - 1) * ds, zc0 + (q / 3) * dz); key[q] = ow[0] + ow[1] + ow[2] * KZ; ord[q] = q; }
         for (int i = 1; i < nt; i++) { int v = ord[i], j = i - 1; while (j >= 0 && key[ord[j]] > key[v]) { ord[j + 1] = ord[j]; j--; } ord[j + 1] = v; }
         boolean fwd = frontNear;   // chapa traseira só pintada antes dos tubos quando a câmera vê a frente
-        if (fwd) box(pz, back - 0.04f, 0, 0.1f, 1.2f, 0.95f, 0xFF3C4A2A);
+        if (fwd) box(pz, back - 0.04f * k, 0, 0.1f * k, 1.12f * k, 0.88f * k, 0xFF3C4A2A);
         for (int q = 0; q < nt; q++) {
             int id = ord[q];
-            float oy = ((id % 3) - 1) * ds, oz = zc0 + (id / 3) * 0.34f;
-            barrel(back, front, oy, oz, rr, 0xFF556B2F);                                             // tubo
-            barrel(back + 0.25f, back + 0.33f, oy, oz, rr + 0.025f, 0xFFFFD600);                      // anéis de aviso
-            barrel(front - 0.35f, front - 0.27f, oy, oz, rr + 0.025f, 0xFF33402A);
-            cylG(front - 0.08f, oy, oz, front + 0.12f, oy, oz, 0.1f, 0xFF6B7A4A, 0xFF6B7A4A, 0xFF1B2A30);   // míssil na boca do tubo
-            cylG(front + 0.12f, oy, oz, front + 0.24f, oy, oz, 0.085f, 0xFF455A64, 0xFF455A64, 0xFF263238);   // corpo da ogiva
-            cylG(front + 0.24f, oy, oz, front + 0.33f, oy, oz, 0.055f, 0xFF26A8C8, 0xFF26A8C8, 0xFF80DEEA);   // buscador de vidro
-            barrel(front + 0.02f, front + 0.05f, oy, oz, 0.108f, 0xFFB0BEC5);                                // anel de identificação
-            if (frontNear) fquad(back - 0.095f, oy - 0.07f, oy + 0.07f, oz - 0.07f, oz + 0.07f, 0xFF1B1B1B);   // bocal de escape no fundo
+            float oy = ((id % 3) - 1) * ds, oz = zc0 + (id / 3) * dz;
+            barrel(back, front, oy, oz, rr, 0xFF556B2F);                                                // tubo
+            barrel(back + 0.25f * k, back + 0.31f * k, oy, oz, rr + 0.018f * k, 0xFFFFD600);              // anéis de aviso
+            barrel(front - 0.33f * k, front - 0.27f * k, oy, oz, rr + 0.018f * k, 0xFF33402A);
+            barrel(front - 0.03f * k, front, oy, oz, rr + 0.012f * k, 0xFF3A4826);                        // lábio da boca do tubo
+            // míssil fino: corpo, aletas de cauda recolhidas, ogiva cônica e buscador de vidro
+            cylG(front - 0.06f * k, oy, oz, front + 0.1f * k, oy, oz, 0.058f * k, 0xFF7A8A55, 0xFF7A8A55, 0xFF1B2A30);
+            barrel(front + 0.01f * k, front + 0.03f * k, oy, oz, 0.064f * k, 0xFFB0BEC5);                  // anel de identificação
+            cylG(front + 0.1f * k, oy, oz, front + 0.17f * k, oy, oz, 0.05f * k, 0xFF455A64, 0xFF455A64, 0xFF37474F);
+            cylG(front + 0.17f * k, oy, oz, front + 0.22f * k, oy, oz, 0.036f * k, 0xFF37474F, 0xFF37474F, 0xFF263238);
+            cylG(front + 0.22f * k, oy, oz, front + 0.26f * k, oy, oz, 0.022f * k, 0xFF26A8C8, 0xFF26A8C8, 0xFF80DEEA);   // buscador
+            if (frontNear) fquad(back - 0.095f * k, oy - 0.06f * k, oy + 0.06f * k, oz - 0.06f * k, oz + 0.06f * k, 0xFF1B1B1B);   // bocal de escape no fundo
         }
-        if (!fwd) box(pz, back - 0.04f, 0, 0.1f, 1.2f, 0.95f, 0xFF3C4A2A);
-        box(pz + 0.7f, mid - 0.1f, 0, 1.0f, 1.12f, 0.04f, 0xFF33402A);                               // cinta superior
-        post(mid - 0.35f, 0.3f, pz + 0.74f, pz + 0.84f, 0.1f, 0xFF37474F, 0xFF263238);               // cúpula do sensor
-        cylG(mid - 0.35f, 0.3f, pz + 0.84f, mid - 0.35f, 0.3f, pz + 0.9f, 0.06f, 0xFF26A8C8, 0xFF26A8C8, 0xFF80DEEA);   // lente
-        box(pz + 0.74f, mid + 0.25f, -0.3f, 0.5f, 0.35f, 0.07f, 0xFF455A64);                          // painel de antena
-        for (int q = 0; q < 3; q++) strip(mid + 0.06f + q * 0.14f, mid + 0.1f + q * 0.14f, -0.3f, 0.12f, pz + 0.815f, pz + 0.815f, 0xFF263238);
-        for (int q = 0; q < 5; q++) { float px = mid - 0.5f + q * 0.24f; strip(px, px + 0.12f, 0, 0.03f, pz + 0.745f, pz + 0.745f, q % 2 == 0 ? 0xFFFFD600 : 0xFF212121); }
-        for (int sd = -1; sd <= 1; sd += 2) strip(mid - 0.45f, mid + 0.45f, sd * 0.55f, 0.05f, pz + 0.745f, pz + 0.745f, 0xFFFFD600);
+        if (!fwd) box(pz, back - 0.04f * k, 0, 0.1f * k, 1.12f * k, 0.88f * k, 0xFF3C4A2A);
+        float tz = zc0 + dz + rr + 0.01f * k;                                                            // cinta superior, logo acima da fileira de cima
+        box(tz, mid - 0.1f * k, 0, 1.0f * k, 1.04f * k, 0.035f * k, 0xFF33402A);
+        post(mid - 0.35f * k, 0.28f * k, tz + 0.035f * k, tz + 0.12f * k, 0.09f * k, 0xFF37474F, 0xFF263238);   // cúpula do sensor
+        cylG(mid - 0.35f * k, 0.28f * k, tz + 0.12f * k, mid - 0.35f * k, 0.28f * k, tz + 0.17f * k, 0.055f * k, 0xFF26A8C8, 0xFF26A8C8, 0xFF80DEEA);   // lente
+        box(tz + 0.035f * k, mid + 0.25f * k, -0.28f * k, 0.5f * k, 0.33f * k, 0.06f * k, 0xFF455A64);   // painel de antena
+        for (int q = 0; q < 3; q++) strip(mid + 0.06f * k + q * 0.14f * k, mid + 0.1f * k + q * 0.14f * k, -0.28f * k, 0.11f * k, tz + 0.1f * k, tz + 0.1f * k, 0xFF263238);
+        for (int q = 0; q < 5; q++) { float px = mid - 0.5f * k + q * 0.24f * k; strip(px, px + 0.12f * k, 0, 0.028f * k, tz + 0.04f * k, tz + 0.04f * k, q % 2 == 0 ? 0xFFFFD600 : 0xFF212121); }
+        for (int sd = -1; sd <= 1; sd += 2) strip(mid - 0.45f * k, mid + 0.45f * k, sd * 0.5f * k, 0.045f * k, tz + 0.04f * k, tz + 0.04f * k, 0xFFFFD600);
+    }
+
+    /**
+     * F-14: lançadores de mísseis na barriga do caça, um sob cada lado do ventre (como os pilones de barriga do caça real),
+     * pendurados por pilones: dois tubos lado a lado em cada um, com mísseis finos. Desenhados antes da fuselagem, que os cobre
+     * por cima; o do lado da câmera aparece abaixo da borda da fuselagem.
+     */
+    private void jetBellyMissiles() {
+        float xm = 0.17f * L, half = 0.125f * L, back = xm - half, front = xm + half;   // à frente das garrafas de nitro e atrás do trem do nariz
+        float rr = 0.11f, zTop = base - 0.2f, zc = zTop - 0.03f - rr;
+        for (int pass = 0; pass < 2; pass++) {
+            float sd = pass == 0 ? -ns : ns, yc = sd * 0.7f;                                          // o lançador distante primeiro
+            box(zTop, xm, yc, 0.15f * L, 0.12f, 0.2f, JET_DARK);                                        // pilone até o ventre
+            box(zTop - 0.03f, xm, yc, 0.2f * L, 0.5f, 0.03f, GUN_DARK);                                 // berço
+            if (frontNear) box(zc - rr - 0.02f, back - 0.035f, yc, 0.07f, 0.5f, 2 * rr + 0.04f, 0xFF3C4A2A);   // chapa de trás
+            for (int t = 0; t < 2; t++) {
+                float oy = yc + (t == 0 ? -sd : sd) * 0.125f;                                           // o tubo distante primeiro
+                barrel(back, front, oy, zc, rr, 0xFF5E7533);                                             // tubo
+                barrel(back + 0.25f, back + 0.31f, oy, zc, rr + 0.015f, 0xFFFFD600);                       // anéis de aviso
+                barrel(front - 0.36f, front - 0.3f, oy, zc, rr + 0.015f, 0xFF33402A);
+                barrel(front - 0.03f, front, oy, zc, rr + 0.01f, 0xFF3A4826);                              // lábio da boca
+                cylG(front - 0.06f, oy, zc, front + 0.12f, oy, zc, 0.046f, 0xFF7A8A55, 0xFF7A8A55, 0xFF1B2A30);   // míssil fino
+                barrel(front + 0.01f, front + 0.03f, oy, zc, 0.052f, 0xFFB0BEC5);
+                cylG(front + 0.12f, oy, zc, front + 0.2f, oy, zc, 0.038f, 0xFF455A64, 0xFF455A64, 0xFF37474F);
+                cylG(front + 0.2f, oy, zc, front + 0.26f, oy, zc, 0.027f, 0xFF37474F, 0xFF37474F, 0xFF263238);
+                cylG(front + 0.26f, oy, zc, front + 0.3f, oy, zc, 0.016f, 0xFF26A8C8, 0xFF26A8C8, 0xFF80DEEA);   // buscador
+            }
+            if (!frontNear) box(zc - rr - 0.02f, back - 0.035f, yc, 0.07f, 0.5f, 2 * rr + 0.04f, 0xFF3C4A2A);
+        }
     }
 
     /** Morteiro: placa de base, anel giratório, mancais, bipé, culatra e tubo cilíndrico inclinado com abraçadeiras. */

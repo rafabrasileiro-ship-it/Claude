@@ -55,7 +55,7 @@ final class Catalog {
         new Chassis("Opala", "Cupê 2 portas", 175, 1900, 38, 2.0f, 0.20f, 3, 25000, 2, 0xFF1F3F7A, false, Catalog.SH_OPALA, FX_STRIPES),
         // ---- SUVs (18-20)
         new Chassis("Jet F-14", "Caça sem asas", 140, 1650, 64, 1.15f, 0.20f, 2, 9000, 1, 0xFF8FA3B5, false, Catalog.SH_JET, 0),
-        new Chassis("Jacaré", "Cavalo de capô 6x4", 240, 3300, 38, 1.35f, 0.50f, 3, 24000, 2, 0xFFE8501C, false, Catalog.SH_TRACTOR, 0),
+        new Chassis("Jacaré", "Cavalo de capô 6x4", 175, 3000, 47.5f, 2.15f, 0.38f, 3, 24000, 2, 0xFFE8501C, false, Catalog.SH_TRACTOR, 0),   // aliviado 300 kg: +10% aceleração, +25% velocidade, muito mais controle; menos blindagem e tração no terreno
         new Chassis("Sahara Hunter", "SUV Off-road", 165, 1800, 40, 2.3f, 0.55f, 3, 28500, 4, 0xFFFFA726, false, Catalog.SH_SUV, FX_LIFT | FX_BIGTIRE | FX_RACK | FX_SPARE | FX_SNORKEL | FX_LIGHTBAR),
         // ---- Picapes (21-23)
         new Chassis("Rustbucket", "Picape", 130, 1500, 38, 2.2f, 0.35f, 1, 4000, 0, 0xFFA1887F, false, Catalog.SH_PICKUP, FX_TOOLBOX),
@@ -210,6 +210,56 @@ final class Catalog {
     static final int[] PTS = {400, 300, 200, 100};
     static final int[] PRIZE = {4000, 3000, 2000, 1000};
 
+
+    // ---------- Pesos (kg) ----------
+    // O peso total do carro montado (chassi + peças + armas) define a dinâmica: aceleração ∝ 1/peso, e controle, freio e
+    // velocidade final caem com potências menores do peso. As estatísticas de série de cada chassi valem com o equipamento
+    // de referência (M60 + nitro, STOCK_KG); mais leve que isso o carro melhora, mais pesado piora.
+    /** Peso acrescentado por peça, por categoria e nível (o nível 0 é a peça de série, já contada no chassi). */
+    static final int[][] PART_KG = {
+        {0, 30, 45, 70, 100, 140},   // motor: V6, V8, V8 turbo, V10, V12, V16
+        {0, 5, 8, 12},               // suspensão
+        {0, 12, 16, 18, 10},         // pneus: slick, off-road, spike, lama, mag-grip
+        {0, 4, 8, 10},               // freios
+        {0, 8, 18, 30},              // aerodinâmica
+        {0, 60, 110, 80},            // blindagem: o titânio protege mais que o composto e pesa menos que a reativa
+    };
+    /** Peso de cada arma no nível 1 (montagem + munição de uma volta). Cada nível acima acrescenta 6% (mais munição e reforço). */
+    static final int[][] WEAPON_KG = {
+        {30, 60, 95, 190},   // M60, M60 dupla, Vulcan .50, Vulcan .50 dupla
+        {55, 85, 60},        // lança-mísseis, morteiro, EMP
+        {45, 40, 55, 65},    // minas, óleo, napalm, flak
+        {25, 70},            // nitro, jump jets
+    };
+    static final int STOCK_KG = 30 + 25;   // M60 + nitro: o equipamento com que as estatísticas de série foram medidas
+    static final float TURN_EXP = 0.6f, BRAKE_EXP = 0.5f, SPEED_EXP = 0.12f;
+
+    static int weaponKg(int cat, int w, int lvl) { return w < 0 ? 0 : Math.round(WEAPON_KG[cat][w] * (1f + 0.06f * lvl)); }
+
+    /** Peso total (kg) do carro montado. */
+    static int loadoutKg(Loadout l) {
+        int kg = Math.round(CHASSIS[l.chassis].mass);
+        for (int cat = 0; cat < PARTS.length; cat++) kg += PART_KG[cat][Math.max(0, Math.min(PART_KG[cat].length - 1, l.part[cat]))];
+        for (int slot = 0; slot < 4; slot++) kg += weaponKg(slot, l.weapon[slot], l.wlvl[slot]);
+        return kg;
+    }
+
+    /** Fatores de dinâmica de um carro de peso kg em relação ao seu peso de referência (chassi + STOCK_KG): {aceleração, controle, freio, velocidade}. */
+    static float[] dynamics(float refKg, float kg) {
+        float q = refKg / Math.max(1f, kg);
+        return new float[]{q, (float) Math.pow(q, TURN_EXP), (float) Math.pow(q, BRAKE_EXP), (float) Math.pow(q, SPEED_EXP)};
+    }
+
+    /** Quanto o carro perde (em %, arredondado) ao receber extraKg a mais do que baseKg: {aceleração, controle, freio, velocidade}. */
+    static int[] weightLossPct(float baseKg, float extraKg) {
+        float[] d = dynamics(baseKg, baseKg + extraKg);
+        return new int[]{Math.round((1f - d[0]) * 100), Math.round((1f - d[1]) * 100), Math.round((1f - d[2]) * 100), Math.round((1f - d[3]) * 100)};
+    }
+
+    /** Peso do carro sem a arma do slot (para medir o custo de colocar uma arma ali). */
+    static int kgWithoutSlot(Loadout l, int slot) { return loadoutKg(l) - weaponKg(slot, l.weapon[slot], l.wlvl[slot]); }
+
+    static String kg(int v) { return String.format(new java.util.Locale("pt", "BR"), "%,d kg", v); }
 
     /** Custo total de um carro montado do zero (chassi + peças + pneu + armas + níveis): usado no modo orçamento. */
     static int loadoutCost(Loadout l) {
