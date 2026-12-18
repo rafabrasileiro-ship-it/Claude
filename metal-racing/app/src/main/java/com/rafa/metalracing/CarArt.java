@@ -22,7 +22,7 @@ final class CarArt {
         float[][] gh;               // perfil da cabine {x (fração), altura acima da cintura}; null = aberto
         float[] axles = {-0.31f, 0.31f};
         float wheelR = 0.9f, wheelW = 0.55f, ride = 0.40f;
-        boolean open, hover, armored, bed, gunLow, tracks, intakes, jet, tractor, trike;
+        boolean open, hover, armored, bed, gunLow, tracks, intakes, jet, tractor, trike, drill;
         float bedEnd, cargoEnd = -9f, cargoH, trackA, trackB;
     }
 
@@ -52,6 +52,7 @@ final class CarArt {
             case Catalog.SH_MAVERICK: set(sp, 4.6f, 1.95f, 0.60f, 0.10f, 0.78f, GH_MAVERICK); break;
             case Catalog.SH_PICKUP: set(sp, 5.3f, 2.25f, 0.80f, 0.28f, 0.88f, GH_PICKUP); sp.bed = true; sp.bedEnd = -0.08f; sp.axles = new float[]{-0.32f, 0.31f}; break;
             case Catalog.SH_SUV:    set(sp, 4.7f, 2.20f, 0.80f, 0.21f, 0.90f, GH_SUV); break;
+            case Catalog.SH_DRILL:  set(sp, 4.8f, 2.25f, 0.82f, 0.30f, 0.80f, GH_SUV); sp.drill = true; break;
             case Catalog.SH_MUSCLE: set(sp, 4.8f, 2.20f, 0.60f, 0.05f, 0.84f, GH_MUSCLE); break;
             case Catalog.SH_WEDGE:  set(sp, 4.6f, 2.20f, 0.50f, -0.06f, 0.42f, GH_WEDGE); sp.gw = 0.58f; sp.axles = new float[]{-0.30f, 0.30f}; sp.ride = 0.32f; sp.intakes = true; break;
             case Catalog.SH_BUGGY:  set(sp, 3.9f, 2.15f, 0.42f, 0.18f, 0.72f, null); sp.open = true; sp.bwF = 0.62f; sp.wheelR = 1.0f; sp.wheelW = 0.6f; sp.ride = 0.45f; break;
@@ -852,12 +853,19 @@ final class CarArt {
         cylinderY(xr, oy, ww, rr, hub, side, TIRE, 0xFF2C2C2C);
         if (near) wheelDecals(xr, side * (inner + ww + 0.005f), hub, sp.wheelR);
         // para-lama: chapa sobre a roda (cobre também o vão até o quadro) com abas mais baixas na frente e atrás
-        float fw = ww + 0.23f, fy = side * (inner - 0.15f + fw / 2f), top = hub + rr + 0.04f;
-        box(top, xr, fy, 1.05f, fw, 0.08f, Renderer.shade(body, 0.92f));
-        box(top - 0.13f, xr + 0.66f, fy, 0.34f, fw, 0.08f, Renderer.shade(body, 0.82f));
-        box(top - 0.13f, xr - 0.66f, fy, 0.34f, fw, 0.08f, Renderer.shade(body, 0.82f));
+        float fw = ww + 0.12f, fy = side * (inner - 0.04f + fw / 2f), top = hub + rr + 0.04f;
+        int fc = Renderer.shade(body, 0.92f);
+        box(top, xr, fy, 0.92f, fw, 0.05f, fc);
+        box(top - 0.10f, xr + 0.56f, fy, 0.26f, fw, 0.05f, Renderer.shade(body, 0.82f));
+        box(top - 0.10f, xr - 0.56f, fy, 0.26f, fw, 0.05f, Renderer.shade(body, 0.82f));
         gloss = true;
-        for (int k = -1; k <= 1; k++) post(xr + k * 0.42f, side * (inner + ww * 0.6f), top + 0.08f, top + 0.40f, 0.04f, CHROME, 0xFFECEFF1);
+        box(top + 0.05f, xr, side * (inner + ww + 0.07f), 1.24f, 0.03f, 0.03f, CHROME);                 // friso cromado na borda externa
+        for (int k = -1; k <= 1; k++) post(xr + k * 0.42f, side * (inner + ww * 0.6f), top + 0.05f, top + 0.46f, 0.035f, CHROME, 0xFFECEFF1);
+        for (int k = -2; k <= 2; k++) box(top + 0.05f, xr + k * 0.2f, side * (inner + ww + 0.07f), 0.035f, 0.035f, 0.035f, 0xFFECEFF1);   // rebites
+        // mola e amortecedor entre o quadro e o eixo
+        float sy2 = side * (inner - 0.05f);
+        cylG(xr + 0.12f, sy2, hub + 0.02f, xr + 0.05f, sy2 * 0.8f, base + 0.30f, 0.045f, 0xFFFFB300, 0xFFFFD54F, 0xFFFFD54F);
+        for (int k = 0; k < 3; k++) { float zz = hub + 0.06f + k * 0.08f; box(zz, xr + 0.1f - k * 0.02f, sy2 * (1f - 0.07f * k), 0.12f, 0.12f, 0.025f, 0xFFFFC107); }
         gloss = false;
         utility(side, near);
     }
@@ -876,6 +884,11 @@ final class CarArt {
         float xa = -0.5f * L + 0.25f, xb = sp.axles[1] * L - 0.45f;
         prism(base, (xa + xb) / 2f, 0, xb - xa, bw, 0.22f, 0.22f, TRK_FRAME, Renderer.shade(TRK_FRAME, 1.12f), 1f);
         strip(xa + 0.1f, xb - 0.1f, 0, bw * 0.12f, base + 0.225f, base + 0.225f, slot);
+        {   // eixo traseiro com diferencial
+            float xr0 = sp.axles[0] * L; gloss = true;
+            cylG(xr0, -bw / 2f - 0.05f, base + 0.15f, xr0, bw / 2f + 0.05f, base + 0.15f, 0.07f, STEEL, STEEL, STEEL);
+            cylG(xr0 - 0.08f, -0.2f, base + 0.15f, xr0 + 0.08f, 0.2f, base + 0.15f, 0.2f, 0xFF607D8B, 0xFF78909C, 0xFF78909C); gloss = false;
+        }
         for (int k = 0; k < 5; k++) { float px = xa + 0.35f + k * (xb - xa - 0.7f) / 4f; box(base + 0.02f, px, 0, 0.07f, bw + 0.1f, 0.2f, GUN_DARK); }   // travessas
     }
 
@@ -893,6 +906,10 @@ final class CarArt {
             for (int k = 0; k < 4; k++) box(base + 0.81f, xe - 0.33f + k * 0.22f, sd * 0.2f, 0.12f, 0.2f, 0.07f, CHROME);   // tampas de válvula
         }
         box(base + 0.8f, xe, 0, 0.56f, 0.44f, 0.26f, CHROME);                                      // compressor
+        for (int k = 0; k < 4; k++) box(base + 0.68f, xe - 0.33f + k * 0.22f, 0, 0.05f, 0.72f, 0.06f, 0xFF212121);   // correia/fios de vela
+        box(base + 0.9f, xe + 0.45f, 0, 0.1f, 0.5f, 0.3f, 0xFF455A64);                                // radiador
+        fquad(xe + 0.505f, -0.2f, 0.2f, base + 0.9f, base + 1.2f, 0xFF212121);
+        box(base + 0.15f, xe, 0, 0.5f, 0.55f, 0.08f, 0xFF212121);                                   // carter
         box(base + 1.06f, xe + 0.08f, 0, 0.32f, 0.28f, 0.2f, 0xFF212121);                          // tomada de ar
         glow(base + 1.07f, xe + 0.26f, 0, 0.04f, 0.2f, 0.12f, mix(0xFFFF6D00, 0xFFFFAB40, pulse(9f)), 1.3f);
         for (int sd = -1; sd <= 1; sd += 2) post(pxNear, sd * 0.2f, base + 0.2f, base + 1.43f, 0.04f, GUN_DARK, GUN);
@@ -940,6 +957,8 @@ final class CarArt {
         prism(zt, 0.62f, 0, 0.9f, 0.5f, 0.34f, 0.30f, body, Renderer.shade(body, 1.08f), 1f);
         strip(0.2f, 1.0f, 0, 0.07f, zt + 0.33f, zt + 0.31f, slot);
         box(zt + 0.3f, 0.2f, 0, 0.1f, 0.18f, 0.09f, CHROME);                                      // tampa do tanque
+        strip(0.2f, 1.0f, 0, 0.03f, zt + 0.335f, zt + 0.315f, 0xFFFFEB3B);
+        box(zt - 0.04f, 0.62f, 0, 0.5f, 0.54f, 0.05f, GUN_DARK);                                   // cinta do tanque
     }
 
     /** Garfo, roda dianteira única, guidão e farol. */
@@ -951,11 +970,15 @@ final class CarArt {
         wheelDecals(xf, ns * (wwF / 2f + 0.005f), hub, rf * 2f);
         cylG(xh, ns * 0.26f, base + 0.62f, xf, ns * 0.26f, hub, 0.05f, CHROME, 0xFFB0BEC5, 0xFF607D8B);     // perna próxima
         cylG(xf, -0.3f, hub, xf, 0.3f, hub, 0.035f, GUN_DARK, GUN, GUN);                                    // eixo
+        cylG(xf, ns * 0.23f, hub, xf, ns * 0.25f, hub, 0.3f, 0xFFB0BEC5, 0xFF90A4AE, 0xFF78909C);           // disco de freio
+        cylG(xf - 0.05f, ns * 0.27f, hub + 0.25f, xf - 0.05f, ns * 0.27f, hub + 0.4f, 0.08f, 0xFFFFB300, 0xFFFFD54F, 0xFFFFD54F);   // pinça
+        for (int sd = -1; sd <= 1; sd += 2) cylG(xh - 0.02f, sd * 0.26f, base + 0.56f, xh - 0.15f, sd * 0.26f, base + 0.35f, 0.075f, 0xFF212121, 0xFF424242, 0xFF424242);   // sanfona
         cylG(xh, -0.27f, base + 0.62f, xh, 0.27f, base + 0.62f, 0.055f, CHROME, 0xFFB0BEC5, 0xFF607D8B);    // mesa do garfo
         cylG(xh, 0, base + 0.6f, 0.88f, 0, base + 1.0f, 0.05f, STEEL, STEEL, STEEL);                        // coluna
         cylG(0.88f, -0.62f, base + 1.0f, 0.88f, 0.62f, base + 1.0f, 0.045f, CHROME, CHROME, CHROME);        // guidão
         for (int sd = -1; sd <= 1; sd += 2) cylG(0.88f, sd * 0.48f, base + 1.0f, 0.88f, sd * 0.64f, base + 1.0f, 0.075f, 0xFF212121, 0xFF424242, 0xFF424242);   // manoplas
         gloss = false;
+        box(base + 0.46f, xh + 0.15f, 0, 0.24f, 0.4f, 0.34f, 0xFF263238);                                   // caixa do farol
         glow(base + 0.50f, xh + 0.18f, 0, 0.16f, 0.3f, 0.26f, 0xFFFFF59D, 1.35f);                          // farol
         if (frontNear) fhalo(xh + 0.27f, 0, base + 0.63f, 0.34f, 0.3f, 0x30FFF59D);
         // escoras que prendem as metralhadoras de guidão à mesa do garfo
@@ -1362,8 +1385,28 @@ final class CarArt {
         r.poly(cv, color, pts);
     }
 
+    // broca giratoria: faixas em espiral deslizam sozinhas, sempre girando (independe da velocidade)
+    private void drillBit(boolean near) {
+        float nose = 0.5f * L, z = base + hb * 0.34f, x0 = nose + 0.12f, len = 1.75f, r0 = 0.46f;
+        int ph = (int) (now * 16);
+        int n = 14;
+        if (near) cylG(nose + 0.02f, 0, z, x0 + 0.3f, 0, z, 0.52f, 0xFF37474F, 0xFF263238, 0xFF455A64);
+        else cylG(x0 + 0.3f, 0, z, nose + 0.02f, 0, z, 0.52f, 0xFF37474F, 0xFF455A64, 0xFF263238);
+        for (int k = 0; k < n; k++) {
+            int i = near ? k : n - 1 - k;
+            float t0 = i / (float) n, t1 = (i + 1) / (float) n;
+            float xa = x0 + 0.3f + t0 * len, xb = x0 + 0.3f + t1 * len;
+            float ra = r0 * (1 - t0) + 0.03f, rb = r0 * (1 - t1) + 0.03f;
+            boolean lite = ((i + ph) & 1) == 0;
+            int c = lite ? 0xFFECEFF1 : 0xFF607D8B;
+            if (near) cylG(xa, 0, z, xb, 0, z, (ra + rb) * 0.5f, c, mix(c, 0xFF000000, 0.3f), mix(c, 0xFF000000, 0.3f));
+            else cylG(xb, 0, z, xa, 0, z, (ra + rb) * 0.5f, c, mix(c, 0xFF000000, 0.3f), mix(c, 0xFF000000, 0.3f));
+        }
+    }
+
     private void frontEnd(boolean visible) {
         float fz = base + hb * sp.hoodF, nose = 0.5f * L;
+        if (sp.drill && !visible) drillBit(false);
         if ((fx & Catalog.FX_BULLBAR) != 0) {
             float bx = nose + 0.22f;
             box(base - 0.05f, bx, 0, 0.14f, W * 0.82f, 0.14f, 0xFF37474F);
@@ -1403,6 +1446,7 @@ final class CarArt {
                 fquad(nose + 0.03f, sd * W * 0.34f - W * 0.05f, sd * W * 0.34f + W * 0.01f, hz + lh * 0.55f, hz + lh * 0.85f, 0x99FFFFFF);   // brilho da lente
             }
             if (sp.gunLow) frontWeapon(nose + 0.15f, base + hb * 0.25f);
+            if (sp.drill) drillBit(true);
         }
     }
 

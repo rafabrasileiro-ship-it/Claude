@@ -88,6 +88,11 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v97
+- Triciclo mais detalhado: para-lamas mais finos com friso cromado e rebites, eixo traseiro com diferencial, molas, motor com correia, radiador e cárter, disco de freio, sanfonas e caixa do farol, tanque com cinta e faixa.
+- Frostbite guardado no APK (oculto na loja e nos bots; saves migram para o novo carro).
+- Novo veículo "Penetrator" (Perfuratriz): SUV blindado com uma broca cônica no nariz que gira sempre, mesmo parado.
+
 ### v96
 - Novo triciclo de sucata ("Ratrod Trike": uma roda na frente, duas grandes atrás, motor V8 com compressor exposto, escapes cromados e para-lamas com espetos) no lugar do Swamp Rat na loja e nos bots. Leve, ágil e frágil; aceita todas as armas.
 - O Swamp Rat continua no APK, mas oculto (fora da loja e dos bots). Quem já tinha o Swamp Rat num save ganha o triciclo, com as peças e pneus.

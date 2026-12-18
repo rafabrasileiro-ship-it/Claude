@@ -103,6 +103,12 @@ final class Save {
                     tireOwn[ci] |= 1 << Math.max(0, Math.min(4, partLvl[ci][Catalog.TIRES]));
                 }
             }
+            if (ownChassis[Catalog.FROSTBITE]) {   // a Perfuratriz Penetrator substituiu o Frostbite
+                ownChassis[Catalog.PENETRATOR] = true; ownChassis[Catalog.FROSTBITE] = false;
+                System.arraycopy(partLvl[Catalog.FROSTBITE], 0, partLvl[Catalog.PENETRATOR], 0, 6);
+                tireOwn[Catalog.PENETRATOR] = tireOwn[Catalog.FROSTBITE];
+            }
+            if (lo.chassis == Catalog.FROSTBITE) lo.chassis = Catalog.PENETRATOR;
             if (ownChassis[Catalog.SWAMP_RAT]) {   // o triciclo substituiu o Swamp Rat: quem tinha o buggy fica com o triciclo (peças e pneus incluídos)
                 ownChassis[Catalog.TRIKE] = true; ownChassis[Catalog.SWAMP_RAT] = false;
                 System.arraycopy(partLvl[Catalog.SWAMP_RAT], 0, partLvl[Catalog.TRIKE], 0, 6);
