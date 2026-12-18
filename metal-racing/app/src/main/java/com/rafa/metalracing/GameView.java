@@ -901,6 +901,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             case Catalog.SH_WEDGE: return "Aero em cunha: muito rápido e colado ao chão, sofre no terreno ruim.";
             case Catalog.SH_TRACTOR: return "Jacaré: cavalo mecânico clássico de capô, duas rodas na frente e truque traseiro de rodado duplo. Rápido e ágil para o tamanho, mas com menos blindagem.";
             case Catalog.SH_TRUCK: return "Caminhão blindado: lento, mas é um tanque de guerra.";
+            case Catalog.SH_TRIKE: return "Triciclo de sucata: motor V8 exposto, uma roda na frente e duas grandes atrás. Leve, ágil e rápido, mas frágil.";
             case Catalog.SH_HALFTRACK: return "Half-track: esteiras para neve e lama e blindagem pesada.";
             default: return "Hover: flutua sobre óleo, lama e ácido. O mais rápido da galáxia.";
         }

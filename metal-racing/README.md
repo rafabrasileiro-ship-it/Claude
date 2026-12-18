@@ -88,6 +88,10 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v96
+- Novo triciclo de sucata ("Ratrod Trike": uma roda na frente, duas grandes atrás, motor V8 com compressor exposto, escapes cromados e para-lamas com espetos) no lugar do Swamp Rat na loja e nos bots. Leve, ágil e frágil; aceita todas as armas.
+- O Swamp Rat continua no APK, mas oculto (fora da loja e dos bots). Quem já tinha o Swamp Rat num save ganha o triciclo, com as peças e pneus.
+
 ### v95
 - Informações de peso retiradas dos menus para simplificar: o peso continua influindo no desempenho, só não aparece mais em números.
 - Som de derrapagem refeito a partir de gravações reais de pneu em domínio público (CC0, Freesound): guincho no asfalto, derrapagem grave e áspera nos veículos pesados e derrapagem na terra no piso solto. O tom quase não muda mais com a velocidade (era o que lembrava hélice de drone). Créditos em `CREDITOS.md`.

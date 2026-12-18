@@ -103,6 +103,12 @@ final class Save {
                     tireOwn[ci] |= 1 << Math.max(0, Math.min(4, partLvl[ci][Catalog.TIRES]));
                 }
             }
+            if (ownChassis[Catalog.SWAMP_RAT]) {   // o triciclo substituiu o Swamp Rat: quem tinha o buggy fica com o triciclo (peças e pneus incluídos)
+                ownChassis[Catalog.TRIKE] = true; ownChassis[Catalog.SWAMP_RAT] = false;
+                System.arraycopy(partLvl[Catalog.SWAMP_RAT], 0, partLvl[Catalog.TRIKE], 0, 6);
+                tireOwn[Catalog.TRIKE] = tireOwn[Catalog.SWAMP_RAT];
+            }
+            if (lo.chassis == Catalog.SWAMP_RAT) lo.chassis = Catalog.TRIKE;
             started = o.optBoolean("started", o.has("lo") && (race > 0 || planet > 0 || maxPlanet > 0 || cash != START_CASH));
         } catch (Exception ignored) {}
     }

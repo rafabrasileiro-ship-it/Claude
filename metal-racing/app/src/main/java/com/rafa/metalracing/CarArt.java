@@ -22,7 +22,7 @@ final class CarArt {
         float[][] gh;               // perfil da cabine {x (fração), altura acima da cintura}; null = aberto
         float[] axles = {-0.31f, 0.31f};
         float wheelR = 0.9f, wheelW = 0.55f, ride = 0.40f;
-        boolean open, hover, armored, bed, gunLow, tracks, intakes, jet, tractor;
+        boolean open, hover, armored, bed, gunLow, tracks, intakes, jet, tractor, trike;
         float bedEnd, cargoEnd = -9f, cargoH, trackA, trackB;
     }
 
@@ -61,6 +61,7 @@ final class CarArt {
                                     sp.axles = new float[]{0.33f}; sp.wheelR = 1.0f; sp.wheelW = 0.6f; sp.ride = 0.5f; break;
             case Catalog.SH_HOVER:  set(sp, 4.6f, 2.30f, 0.50f, -0.02f, 0.45f, GH_WEDGE); sp.gw = 0.55f; sp.hover = true; sp.axles = new float[0]; sp.ride = 0.75f; break;
             case Catalog.SH_TRACTOR: set(sp, 7.4f, 2.5f, 0.95f, 0.30f, 1.0f, GH_TRACTOR); sp.tractor = true; sp.hoodUp = 0.52f; sp.gw = 0.92f; sp.axles = new float[]{-0.412f, -0.223f, 0.335f}; sp.wheelR = 1.3f; sp.wheelW = 0.76f; sp.ride = 1.0f; sp.gunLow = true; break;
+            case Catalog.SH_TRIKE:  set(sp, 4.6f, 2.3f, 0.5f, 0.2f, 1.0f, null); sp.open = true; sp.trike = true; sp.bwF = 0.36f; sp.wheelR = 1.5f; sp.wheelW = 0.9f; sp.ride = 0.6f; sp.axles = new float[]{-0.22f, 0.36f}; break;
             case Catalog.SH_JET:    set(sp, 7.6f, 2.5f, 0.78f, 0.31f, 0.55f, GH_JET); sp.jet = true; sp.axles = new float[]{-0.30f, 0.36f}; sp.wheelR = 0.5f; sp.wheelW = 0.34f; sp.ride = 1.15f; sp.bwF = 0.86f; break;
             default:                set(sp, 4.4f, 2.20f, 0.70f, 0.15f, 0.85f, GH_SEDAN); break;
         }
@@ -325,6 +326,7 @@ final class CarArt {
             for (int i = 0; i < sp.gh.length - 1; i++)
                 if (sp.gh[i][1] > 0 && Math.abs(sp.gh[i][1] - sp.gh[i + 1][1]) < 0.001f) { rx0 = sp.gh[i][0] * L; rx1 = sp.gh[i + 1][0] * L; break; }
         }
+        if (sp.trike) { roofTop = base + 1.47f; rx0 = -1.55f; rx1 = -0.35f; }   // grelha sobre o motor
         deckTop = sp.tractor ? base + TR_DECK : base + hb + (sp.cargoEnd > -1f ? sp.cargoH : 0f) + (sp.gh != null && sp.gh[0][0] <= -0.45f ? sp.gh[0][1] : 0f);
 
         if (sp.hover) {
@@ -333,7 +335,8 @@ final class CarArt {
             r.oval(cv, cx - 2.4f * r.S, cy - 1.0f * r.S, cx + 2.4f * r.S, cy + 1.0f * r.S);
         }
 
-        if (sp.tractor) { drawTractor(); return; }   // cavalo mecânico: desenho próprio, mesma ordem de camadas em qualquer ângulo
+        if (sp.tractor) { drawTractor(); return; }
+        if (sp.trike) { drawTrike(); return; }   // cavalo mecânico: desenho próprio, mesma ordem de camadas em qualquer ângulo
 
         sideGroup(-ns, false);                       // 1. lado oposto à câmera
         if (sp.jet && lo.weapon[1] == Catalog.W_MISSILE) jetBellyMissiles();   //    mísseis na barriga do caça (a fuselagem os cobre por cima)
@@ -825,6 +828,143 @@ final class CarArt {
             trTail(true);
         }
         trSide(ns, true);                                       // 6. lado próximo
+    }
+
+    // ---------------------------------------------------------------- triciclo de sucata (roda dianteira única, duas traseiras grandes, motor exposto)
+    private static final int TRK_FRAME = 0xFF3A3F44;
+
+    private void drawTrike() {
+        trSideT(-ns, false);                                       // 1. lado distante (roda traseira, para-lama, equipamento do flanco)
+        if (frontNear) {
+            tRearT(); tFrameT(); tEngineT(); tRackT();             // 2. traseira e motor (distantes)
+            tRiderT(); tTankT(); tFrontT(); tGunsT();              // 3. piloto, tanque, garfo e arma (próximos)
+        } else {
+            tGunsT(); tFrontT(); tFrameT(); tTankT(); tRiderT();   // 2. frente (distante), quadro, tanque e piloto
+            tEngineT(); tRackT(); tRearT();                        // 3. motor, grelha e traseira (próximos)
+        }
+        trSideT(ns, true);                                         // 4. lado próximo
+    }
+
+    /** Roda traseira de um lado, com para-lama de chapa e espetos, e o equipamento de flanco (nitro, propulsores). */
+    private void trSideT(float side, boolean near) {
+        float rr = sp.wheelR * 0.5f, ww = sp.wheelW * 0.8f, inner = bw / 2f, xr = sp.axles[0] * L;
+        float hub = base + 0.15f, oy = side * (inner + ww / 2f);
+        cylinderY(xr, oy, ww, rr, hub, side, TIRE, 0xFF2C2C2C);
+        if (near) wheelDecals(xr, side * (inner + ww + 0.005f), hub, sp.wheelR);
+        // para-lama: chapa sobre a roda (cobre também o vão até o quadro) com abas mais baixas na frente e atrás
+        float fw = ww + 0.23f, fy = side * (inner - 0.15f + fw / 2f), top = hub + rr + 0.04f;
+        box(top, xr, fy, 1.05f, fw, 0.08f, Renderer.shade(body, 0.92f));
+        box(top - 0.13f, xr + 0.66f, fy, 0.34f, fw, 0.08f, Renderer.shade(body, 0.82f));
+        box(top - 0.13f, xr - 0.66f, fy, 0.34f, fw, 0.08f, Renderer.shade(body, 0.82f));
+        gloss = true;
+        for (int k = -1; k <= 1; k++) post(xr + k * 0.42f, side * (inner + ww * 0.6f), top + 0.08f, top + 0.40f, 0.04f, CHROME, 0xFFECEFF1);
+        gloss = false;
+        utility(side, near);
+    }
+
+    /** Traseira: engate com a arma traseira, barra de reboque e lanternas. */
+    private void tRearT() {
+        float tail = -0.5f * L;
+        if (!frontNear) rearWeaponTrike(tail);
+        box(base + 0.04f, tail + 0.04f, 0, 0.55f, 0.2f, 0.12f, GUN_DARK);                       // barra de reboque
+        for (int sd = -1; sd <= 1; sd += 2) glow(base + 0.28f, tail + 0.25f, sd * 0.3f, 0.08f, 0.22f, 0.14f, 0xFFE53935, 1.25f);
+        if (frontNear) rearWeaponTrike(tail);
+    }
+    private void rearWeaponTrike(float tail) { rearWeapon(tail); }
+
+    private void tFrameT() {
+        float xa = -0.5f * L + 0.25f, xb = sp.axles[1] * L - 0.45f;
+        prism(base, (xa + xb) / 2f, 0, xb - xa, bw, 0.22f, 0.22f, TRK_FRAME, Renderer.shade(TRK_FRAME, 1.12f), 1f);
+        strip(xa + 0.1f, xb - 0.1f, 0, bw * 0.12f, base + 0.225f, base + 0.225f, slot);
+        for (int k = 0; k < 5; k++) { float px = xa + 0.35f + k * (xb - xa - 0.7f) / 4f; box(base + 0.02f, px, 0, 0.07f, bw + 0.1f, 0.2f, GUN_DARK); }   // travessas
+    }
+
+    /** Motor V8 exposto entre as rodas, compressor cromado, escapes e a grelha (postes) que sustenta a arma de teto. */
+    private void tEngineT() {
+        float xe = -0.95f, tail = -0.5f * L, tip = tail - 0.19f;
+        gloss = true;
+        if (frontNear) tPipes(xe, tip);
+        // postes da grelha: o mais distante primeiro, depois o motor, depois o mais próximo
+        float pxFar = frontNear ? rx0 : rx1, pxNear = frontNear ? rx1 : rx0;
+        for (int sd = -1; sd <= 1; sd += 2) post(pxFar, sd * 0.2f, base + 0.2f, base + 1.43f, 0.04f, GUN_DARK, GUN);
+        box(base + 0.18f, xe, 0, 1.0f, 0.7f, 0.5f, 0xFF37474F);                                   // bloco
+        for (int sd = -1; sd <= 1; sd += 2) {                                                     // cabeçotes
+            box(base + 0.68f, xe, sd * 0.2f, 0.92f, 0.24f, 0.13f, 0xFF263238);
+            for (int k = 0; k < 4; k++) box(base + 0.81f, xe - 0.33f + k * 0.22f, sd * 0.2f, 0.12f, 0.2f, 0.07f, CHROME);   // tampas de válvula
+        }
+        box(base + 0.8f, xe, 0, 0.56f, 0.44f, 0.26f, CHROME);                                      // compressor
+        box(base + 1.06f, xe + 0.08f, 0, 0.32f, 0.28f, 0.2f, 0xFF212121);                          // tomada de ar
+        glow(base + 1.07f, xe + 0.26f, 0, 0.04f, 0.2f, 0.12f, mix(0xFFFF6D00, 0xFFFFAB40, pulse(9f)), 1.3f);
+        for (int sd = -1; sd <= 1; sd += 2) post(pxNear, sd * 0.2f, base + 0.2f, base + 1.43f, 0.04f, GUN_DARK, GUN);
+        if (!frontNear) tPipes(xe, tip);
+        gloss = false;
+    }
+
+    /** Escapes cromados que saem do motor entre as rodas e se abrem para fora atrás delas, terminando no ponto do nitro. */
+    private void tPipes(float xe, float tip) {
+        float yTip = W * 0.28f, bend = tip + 0.55f;
+        for (int i = 0; i < 2; i++) {
+            float sd = i == 0 ? -ns : ns;
+            cylG(xe + 0.35f, sd * 0.28f, base + 0.74f, xe - 0.5f, sd * 0.30f, base + 0.56f, 0.07f, CHROME, 0xFFB0BEC5, 0xFF607D8B);
+            cylG(xe - 0.5f, sd * 0.30f, base + 0.56f, bend, sd * 0.32f, base + 0.30f, 0.08f, CHROME, 0xFFB0BEC5, 0xFF607D8B);
+            cylG(bend, sd * 0.32f, base + 0.30f, tip + 0.02f, sd * yTip, base + 0.02f, 0.085f, CHROME, 0xFFB0BEC5, 0xFF607D8B);
+            cylG(tip + 0.30f, sd * (yTip - 0.04f), base + 0.06f, tip, sd * yTip, base + 0.02f, 0.14f, 0xFF90A4AE, 0xFFB0BEC5, 0xFF263238);   // megafone
+        }
+    }
+
+    /** Plataforma da grelha com a arma pesada. */
+    private void tRackT() {
+        float mid = (rx0 + rx1) / 2f;
+        box(base + 1.40f, mid, 0, rx1 - rx0 + 0.3f, 0.62f, 0.07f, GUN_DARK);
+        box(base + 1.40f, mid, 0, 0.12f, 0.8f, 0.07f, GUN_DARK);
+        heavyWeapon(mid, roofTop);
+    }
+
+    private void tRiderT() {
+        float zs = base + 0.22f;
+        int suit = Renderer.shade(slot, 0.7f), dark = 0xFF212121;
+        // perna distante, banco, perna próxima ficam em volta do tanque: pernas nas laterais
+        box(zs + 0.08f, 0.55f, -ns * 0.38f, 0.75f, 0.15f, 0.15f, suit);
+        box(zs - 0.17f, 0.98f, -ns * 0.38f, 0.28f, 0.17f, 0.2f, dark);
+        box(zs, 0.05f, 0, 0.7f, 0.55f, 0.18f, dark);                                             // banco
+        box(zs + 0.18f, 0.0f, 0, 0.38f, 0.5f, 0.5f, suit);                                       // tronco
+        box(zs + 0.68f, 0.05f, 0, 0.36f, 0.36f, 0.34f, slot);                                    // capacete
+        if (frontNear) fquad(0.05f + 0.185f, -0.14f, 0.14f, zs + 0.8f, zs + 0.9f, 0xFF102030);   // viseira
+        for (int sd = -1; sd <= 1; sd += 2) cylG(0.05f, sd * 0.28f, zs + 0.55f, 0.88f, sd * 0.5f, zs + 0.78f, 0.07f, suit, suit, 0xFF424242);   // braços até o guidão
+        box(zs + 0.08f, 0.55f, ns * 0.38f, 0.75f, 0.15f, 0.15f, suit);
+        box(zs - 0.17f, 0.98f, ns * 0.38f, 0.28f, 0.17f, 0.2f, dark);
+    }
+
+    private void tTankT() {
+        float zt = base + 0.42f;
+        prism(zt, 0.62f, 0, 0.9f, 0.5f, 0.34f, 0.30f, body, Renderer.shade(body, 1.08f), 1f);
+        strip(0.2f, 1.0f, 0, 0.07f, zt + 0.33f, zt + 0.31f, slot);
+        box(zt + 0.3f, 0.2f, 0, 0.1f, 0.18f, 0.09f, CHROME);                                      // tampa do tanque
+    }
+
+    /** Garfo, roda dianteira única, guidão e farol. */
+    private void tFrontT() {
+        float xf = sp.axles[1] * L, rf = 0.55f, wwF = 0.42f, hub = base - 0.05f, xh = xf - 0.45f;
+        gloss = true;
+        cylG(xh, -ns * 0.26f, base + 0.62f, xf, -ns * 0.26f, hub, 0.05f, CHROME, 0xFFB0BEC5, 0xFF607D8B);   // perna distante
+        cylinderY(xf, 0, wwF, rf, hub, ns, TIRE, 0xFF2C2C2C);
+        wheelDecals(xf, ns * (wwF / 2f + 0.005f), hub, rf * 2f);
+        cylG(xh, ns * 0.26f, base + 0.62f, xf, ns * 0.26f, hub, 0.05f, CHROME, 0xFFB0BEC5, 0xFF607D8B);     // perna próxima
+        cylG(xf, -0.3f, hub, xf, 0.3f, hub, 0.035f, GUN_DARK, GUN, GUN);                                    // eixo
+        cylG(xh, -0.27f, base + 0.62f, xh, 0.27f, base + 0.62f, 0.055f, CHROME, 0xFFB0BEC5, 0xFF607D8B);    // mesa do garfo
+        cylG(xh, 0, base + 0.6f, 0.88f, 0, base + 1.0f, 0.05f, STEEL, STEEL, STEEL);                        // coluna
+        cylG(0.88f, -0.62f, base + 1.0f, 0.88f, 0.62f, base + 1.0f, 0.045f, CHROME, CHROME, CHROME);        // guidão
+        for (int sd = -1; sd <= 1; sd += 2) cylG(0.88f, sd * 0.48f, base + 1.0f, 0.88f, sd * 0.64f, base + 1.0f, 0.075f, 0xFF212121, 0xFF424242, 0xFF424242);   // manoplas
+        gloss = false;
+        glow(base + 0.50f, xh + 0.18f, 0, 0.16f, 0.3f, 0.26f, 0xFFFFF59D, 1.35f);                          // farol
+        if (frontNear) fhalo(xh + 0.27f, 0, base + 0.63f, 0.34f, 0.3f, 0x30FFF59D);
+        // escoras que prendem as metralhadoras de guidão à mesa do garfo
+        for (int sd = -1; sd <= 1; sd += 2) cylG(xh, sd * 0.27f, base + 0.62f, xh + 0.3f, sd * 0.56f, base + 0.52f, 0.045f, GUN_DARK, GUN, GUN);
+    }
+
+    private void tGunsT() {
+        float ox = 0.5f * L - 0.6f;
+        frontWeapon(ox, base + hb + 0.01f);
     }
 
     // ---- primitivas extras: normal -> mundo, cilindros, discos frontais e arcos de para-lama
@@ -1735,7 +1875,7 @@ final class CarArt {
         int w = lo.weapon[3];
         float off = (fx & Catalog.FX_PLATES) != 0 ? 0.32f : 0.17f;
         float oy = side * (bw / 2f + off);
-        float ux = sp.tractor ? -0.3f : 0f;   // no cavalo mecânico fica entre a cabine e o truque traseiro, no lugar do tanque
+        float ux = sp.tractor ? -0.3f : sp.trike ? 0.62f : 0f;   // no cavalo mecânico fica entre a cabine e o truque traseiro, no lugar do tanque
         gloss = true;
         if (w == Catalog.W_NITRO) {
             float len = Math.min(L * 0.28f, 1.3f);

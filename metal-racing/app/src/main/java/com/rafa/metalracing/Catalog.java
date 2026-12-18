@@ -28,7 +28,7 @@ final class Catalog {
     }
 
     static final int SH_CLASSIC = 0, SH_HATCH = 1, SH_SEDAN = 2, SH_PICKUP = 3, SH_SUV = 4,
-            SH_BUGGY = 5, SH_MUSCLE = 6, SH_WEDGE = 7, SH_TRUCK = 8, SH_HALFTRACK = 9, SH_HOVER = 10, SH_JET = 11, SH_TRACTOR = 12, SH_MAVERICK = 13, SH_OPALA = 14;
+            SH_BUGGY = 5, SH_MUSCLE = 6, SH_WEDGE = 7, SH_TRUCK = 8, SH_HALFTRACK = 9, SH_HOVER = 10, SH_JET = 11, SH_TRACTOR = 12, SH_MAVERICK = 13, SH_OPALA = 14, SH_TRIKE = 15;
     static final int FX_BULLBAR = 1, FX_RACK = 2, FX_PLATES = 4, FX_LIFT = 8, FX_SPARE = 16, FX_LIGHTBAR = 32,
             FX_SPOILER = 64, FX_STRIPES = 128, FX_SNORKEL = 256, FX_TOOLBOX = 512, FX_SIREN = 1024, FX_BIGTIRE = 2048;
 
@@ -61,13 +61,19 @@ final class Catalog {
         new Chassis("Rustbucket", "Picape", 130, 1500, 38, 2.2f, 0.35f, 1, 4000, 0, 0xFFA1887F, false, Catalog.SH_PICKUP, FX_TOOLBOX),
         new Chassis("Hauler 4x4", "Picape 4x4", 160, 1900, 39, 2.1f, 0.45f, 2, 12500, 2, 0xFFEF6C00, false, Catalog.SH_PICKUP, FX_LIFT | FX_BULLBAR | FX_LIGHTBAR),
         new Chassis("Thunder Titan", "Picape Monster", 185, 2300, 38, 2.0f, 0.55f, 3, 27500, 3, 0xFFD50000, false, Catalog.SH_PICKUP, FX_LIFT | FX_BIGTIRE | FX_BULLBAR | FX_LIGHTBAR | FX_STRIPES),
+        // ---- triciclo (24): ocupa o lugar do Swamp Rat na loja e nos bots; o Swamp Rat (7) continua no jogo, oculto
+        new Chassis("Ratrod Trike", "Triciclo", 135, 1250, 41, 2.6f, 0.45f, 2, 19500, 3, 0xFF7A4A2E, false, Catalog.SH_TRIKE, 0),
     };
+    /** Chassis ocultos (fora da loja, dos bots e dos sorteios): continuam no jogo e valem se algum save ou jogador da rede ainda os usar. */
+    static final int SWAMP_RAT = 7, TRIKE = 24;
+    static boolean hidden(int chassis) { return chassis == SWAMP_RAT; }
 
     /** Ordem de exibição na loja: por planeta de desbloqueio e depois por preço. */
     static final int[] ORDER = buildOrder();
     private static int[] buildOrder() {
-        Integer[] o = new Integer[CHASSIS.length];
-        for (int i = 0; i < o.length; i++) o[i] = i;
+        java.util.ArrayList<Integer> keep = new java.util.ArrayList<>();
+        for (int i = 0; i < CHASSIS.length; i++) if (!hidden(i)) keep.add(i);
+        Integer[] o = keep.toArray(new Integer[0]);
         java.util.Arrays.sort(o, (a, b) -> {
             int c = Integer.compare(CHASSIS[a].unlock, CHASSIS[b].unlock);
             return c != 0 ? c : Integer.compare(CHASSIS[a].price, CHASSIS[b].price);
@@ -82,8 +88,8 @@ final class Catalog {
         {0, 1, 2, 11, 14, 21},
         {1, 2, 3, 12, 15, 18, 4},
         {2, 3, 5, 13, 17, 19, 22, 12},
-        {5, 7, 16, 23, 19, 22, 3, 6},
-        {8, 9, 20, 16, 23, 7, 13, 6},
+        {5, 24, 16, 23, 19, 22, 3, 6},
+        {8, 9, 20, 16, 23, 24, 13, 6},
         {8, 9, 10, 20, 23, 16, 17, 19},
     };
 
