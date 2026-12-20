@@ -31,7 +31,7 @@ final class Car {
     boolean overheated;
     float util, utilMax;
     final float[] cd = new float[4];
-    float spinV, spinA;
+    float spinV, spinA, wheelA;
     int streak; float sinceShot = 9f, barrelHeat;   // tiros seguidos, tempo desde o último tiro, incandescência dos canos (0..1)
     void notePrimaryShot() {
         streak = sinceShot < 0.5f ? streak + 1 : 1; sinceShot = 0f;
@@ -191,6 +191,7 @@ final class Car {
 
         float fx = (float) Math.cos(yaw), fy = (float) Math.sin(yaw);
         float vf = vx * fx + vy * fy;
+        wheelA += vf * dt / 1.32f;   // giro das rodas da locomotiva (raio 0,88 m local = 1,32 no mundo)
         final float vf0 = vf;   // velocidade para a frente antes dos comandos (a derrapagem conserva o resto do movimento)
 
         // superfície
