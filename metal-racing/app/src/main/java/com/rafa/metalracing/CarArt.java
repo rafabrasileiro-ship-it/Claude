@@ -953,7 +953,7 @@ final class CarArt {
     private void locoSide(float side, boolean near) {
         float gz = base - sp.ride, y = side * (bw / 2f + 0.1f);
         gloss = true;
-        float[][] wh = {{-3.0f, 0.42f}, {-2.25f, 0.42f}, {0.1f, 0.88f}, {1.35f, 0.88f}, {2.75f, 0.48f}};
+        float[][] wh = {{-3.0f, 0.42f}, {-2.25f, 0.42f}, {-0.3f, 0.88f}, {0.95f, 0.88f}, {2.75f, 0.48f}};
         for (float[] w : wh) {
             float rr = w[1], hub = gz + rr;
             cylinderY(w[0], y, 0.14f, rr, hub, side, 0xFF17171B, LC_RED);
@@ -971,11 +971,10 @@ final class CarArt {
             }
         }
         float hz = gz + 0.88f - 0.3f;
-        cylG(0.1f, y + side * 0.12f, gz + 0.88f + 0.3f, 1.35f, y + side * 0.12f, gz + 0.88f + 0.3f, 0.06f, STEEL, CHROME, CHROME);   // biela
-        cylG(1.35f, y + side * 0.12f, gz + 0.88f + 0.3f, 2.3f, y + side * 0.12f, base + 0.55f, 0.05f, STEEL, CHROME, CHROME);
+        cylG(-0.3f, y + side * 0.12f, gz + 0.88f + 0.3f, 0.95f, y + side * 0.12f, gz + 0.88f + 0.3f, 0.06f, STEEL, CHROME, CHROME);   // biela
+        cylG(0.95f, y + side * 0.12f, gz + 0.88f + 0.3f, 2.3f, y + side * 0.12f, base + 0.55f, 0.05f, STEEL, CHROME, CHROME);
         cylG(1.9f, side * (bw / 2f + 0.02f), base + 0.55f, 2.65f, side * (bw / 2f + 0.02f), base + 0.55f, 0.24f, LC_BRASS, 0xFFE6C34A, 0xFF8D6E1C);   // cilindro de vapor
-        cylG(-0.2f, y + side * 0.14f, base + 0.35f, 0.2f, y + side * 0.14f, base + 0.35f, 0.02f, STEEL, STEEL, STEEL);
-        gloss = false;
+                gloss = false;
         utility(side, near);
     }
 
@@ -1003,18 +1002,19 @@ final class CarArt {
     private void locoCab() {
         float cx = -1.0f, cw = bw - 0.1f;
         box(base + 0.12f, cx, 0, 1.45f, bw, 0.2f, 0xFF1E1E24);
-        box(base + 0.3f, cx, 0, 1.4f, cw, 1.0f, LC_BLUE);
+        box(base + 0.3f, cx, 0, 1.4f, cw, 1.6f, LC_BLUE);
         for (int sd = -1; sd <= 1; sd += 2) if (sd == ns) {
             float yy = sd * (cw / 2f + 0.012f);
-            vquad(cx - 0.55f, cx - 0.05f, yy, base + 0.75f, base + 1.1f, 0xFF102030);              // janelas
-            vquad(cx + 0.1f, cx + 0.6f, yy, base + 0.75f, base + 1.1f, 0xFF102030);
-            vquad(cx - 0.6f, cx - 0.5f, yy, base + 0.45f, base + 0.7f, LC_RED);
+            vquad(cx - 0.55f, cx - 0.05f, yy, base + 1.0f, base + 1.7f, 0xFF102030);              // janelas altas
+            vquad(cx + 0.1f, cx + 0.6f, yy, base + 1.0f, base + 1.7f, 0xFF102030);
+            vquad(cx - 0.6f, cx + 0.65f, yy, base + 1.74f, base + 1.78f, LC_BRASS);
+            vquad(cx - 0.6f, cx + 0.65f, yy, base + 0.5f, base + 0.9f, LC_RED);
             vquad(cx - 0.62f, cx + 0.65f, yy, base + 0.35f, base + 0.39f, LC_BRASS);
         }
-        box(base + 1.3f, cx, 0, 1.75f, cw + 0.2f, 0.12f, LC_RED);                                    // teto vermelho
-        box(base + 1.42f, cx, 0, 1.55f, cw - 0.1f, 0.05f, Renderer.shade(LC_RED, 1.15f));
-        for (int sx = -1; sx <= 1; sx += 2) for (int sd = -1; sd <= 1; sd += 2) post(cx + sx * 0.65f, sd * (cw / 2f - 0.05f), base + 1.1f, base + 1.3f, 0.04f, LC_BRASS, LC_BRASS);
-        if (frontNear) heavyWeapon(cx, base + 1.47f); else heavyWeapon(cx, base + 1.47f);
+        box(base + 1.9f, cx, 0, 1.75f, cw + 0.2f, 0.12f, LC_RED);                                    // teto vermelho
+        box(base + 2.02f, cx, 0, 1.55f, cw - 0.1f, 0.05f, Renderer.shade(LC_RED, 1.15f));
+        for (int sx = -1; sx <= 1; sx += 2) for (int sd = -1; sd <= 1; sd += 2) post(cx + sx * 0.65f, sd * (cw / 2f - 0.05f), base + 1.9f, base + 1.9f, 0.04f, LC_BRASS, LC_BRASS);
+        if (frontNear) heavyWeapon(cx, base + 2.07f); else heavyWeapon(cx, base + 2.07f);
         if (frontNear) rearWeapon(-0.5f * L);
     }
 
@@ -1023,7 +1023,9 @@ final class CarArt {
         gloss = true;
         box(base + 0.12f, 1.3f, 0, 3.2f, bw, 0.25f, 0xFF1E1E24);                                  // chassi sob a caldeira
         cylG(-0.3f, 0, zc, 2.55f, 0, zc, 0.62f, LC_BLACK, 0xFF2A2A33, 0xFF111116);                // caldeira
-        for (int k = 0; k < 5; k++) { float bx = 0.0f + k * 0.58f; cylG(bx, 0, zc, bx + 0.1f, 0, zc, 0.645f, LC_BRASS, LC_BRASS, LC_BRASS); }   // cintas de latão
+        noCap = true;
+        for (int k = 0; k < 5; k++) { float bx = 0.0f + k * 0.58f; cylG(bx, 0, zc, bx + 0.1f, 0, zc, 0.645f, LC_BRASS, LC_BRASS, LC_BRASS); }   // cintas de latão (sem tampas: não podem aparecer como discos)
+        noCap = false;
         cylG(-0.3f, 0, zc + 0.5f, 2.3f, 0, zc + 0.5f, 0.03f, LC_BRASS, LC_BRASS, LC_BRASS);       // corrimão
         cylG(2.5f, 0, zc, 3.1f, 0, zc, 0.67f, 0xFF121217, 0xFF2A2A33, 0xFF16161C);                // caixa de fumaça
         // domos: latão (vapor) perto da cabine, azul (areia) à frente
@@ -1741,6 +1743,7 @@ final class CarArt {
     private float lit(float nx, float ny, float nz, float base) { return Math.max(0.45f, Math.min(1.2f, base + 0.5f * nz + 0.15f * (nx + ny))); }
 
     /** Cilindro de eixo qualquer, de p0 a p1 (coordenadas locais do carro), com raio rad; só desenha as facetas voltadas para a câmera e a tampa que a câmera vê. */
+    private boolean noCap;   // cintas e anéis: só a superfície lateral (a tampa cobriria a peça por trás)
     private void cylG(float x0, float y0, float z0, float x1, float y1, float z1, float rad, int col, int cap0, int cap1) {
         final int n = 16;
         float dx = x1 - x0, dy = y1 - y0, dz = z1 - z0, dl = (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
@@ -1769,6 +1772,7 @@ final class CarArt {
             r.poly(cv, emis > 0f ? mix(Renderer.shade(col, lit(nx, ny, nz, 0.62f) * gl), col, emis) : Renderer.shade(col, lit(nx, ny, nz, 0.62f) * gl), r.sx(cqx[k], cqy[k]), r.sy(cqx[k], cqy[k], cqz[k]), r.sx(cqx[j], cqy[j]), r.sy(cqx[j], cqy[j], cqz[j]),
                     r.sx(cqx[n + j], cqy[n + j]), r.sy(cqx[n + j], cqy[n + j], cqz[n + j]), r.sx(cqx[n + k], cqy[n + k]), r.sy(cqx[n + k], cqy[n + k], cqz[n + k]));
         }
+        if (noCap) return;
         lp(mx + dx, my + dy, mz + dz); float f = (ow[0] - cx0) + (ow[1] - cy0) + (ow[2] - cz0) * KZ;
         if (Math.abs(f) < 1e-4f) return;
         int off = f > 0 ? n : 0;

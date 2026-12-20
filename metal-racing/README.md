@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v100
+- Steam Baron: as cintas de latão da caldeira não aparecem mais como discos (a caldeira deixou de parecer transparente), cabine mais alta e as duas rodas motrizes maiores mais para trás.
+
 ### v99
 - Hauler 4x4 guardado no APK (oculto na loja e nos bots; saves migram para o novo carro).
 - Novo blindado "Guarani 6x6": camuflagem verde/marrom/areia, nariz inclinado com chapa antiderrapante, três eixos de pneus grandes, grade do radiador, faróis, espelhos, antena e torre remota no teto.
