@@ -88,6 +88,11 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v107
+- Nitro acumulável: o jogador guarda até 2 nitros. Se o nitro está ativo e há outro pronto, um novo toque no botão acumula o 2º: a chama passa de azul para amarelo‑alaranjado com núcleo azul (mais longa e mais larga), o aumento de velocidade sobe 50% em relação ao de 1 nitro e a duração sobe 50% (2,2 s → 3,3 s); o botão fica laranja enquanto o 2º nitro está ativo. O piloto automático (bots) não acumula.
+- Superfícies sólidas em todos os veículos: removidos halos e sobreposições translúcidas (cores opacas no lugar), e os polígonos passam por um desenho que fecha as frestas de anti‑aliasing entre as peças, de modo que o fundo não aparece através do carro.
+- Pista de testes de dois níveis refeita como pista de velocidade máxima, sem nenhuma curva: duas retas sobrepostas (699 m em cima, 741 m embaixo, ≈ 30 m de desnível). No fim da reta de cima o carro entra num meio‑parafuso que o vira de ponta‑cabeça e segue num meio‑looping de descida até a reta de baixo; no fim da reta de baixo, um meio‑looping de subida vira meio‑parafuso e devolve o carro à reta de cima. Nas transições a velocidade de entrada é mantida (mínimo ≈ 24,5 m/s para o carro continuar colado no topo; abaixo disso ele se solta, cai e volta à reta). Faixas amarelas marcam as entradas e verdes as saídas; a câmera se afasta nas transições e o minimapa ganhou formato de oval.
+
 ### v106
 - Sandcrawler guardado no APK (oculto na loja e nos bots; saves migram para o novo carro).
 - Novo caminhão militar "Tatra 8x8": cabine avançada com para-brisa e espelhos nervurados, frente com grade, emblema, faróis e ganchos, quatro eixos de pneus grandes, carroceria com lona e correias.

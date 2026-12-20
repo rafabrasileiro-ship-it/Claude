@@ -367,7 +367,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     void startRace(int m) {
         final boolean drift = m == 5;   // 5 = pista DRIFT (física de derrapagem)
         if (drift) m = 1;
-        final boolean twoLvl = m == 4;   // 4 = pista de teste de dois níveis (espirais de descida e subida); é um teste como o 1
+        final boolean twoLvl = m == 4;   // 4 = pista de teste de dois níveis (duas retas sobrepostas ligadas por meio-parafuso + meio-looping, sem curvas); é um teste como o 1
         if (twoLvl) m = 1;
         mode = m; finishing = false; paused = false; acc = 0; steerSmooth = 0; finishShow = 0; rd.clearFx();
         if (m == 2) return;

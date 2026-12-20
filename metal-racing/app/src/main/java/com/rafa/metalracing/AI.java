@@ -33,6 +33,10 @@ final class AI {
         int look = 3 + (int) (sp * 0.16f);
         int ti = (c.idx + look) % n;
         if (t.loopIdx >= 0 && c.idx <= t.loopIdx && c.idx > t.loopIdx - 40 && c.idx + look > t.loopIdx) ti = t.loopIdx;   // mira no pé do looping (a reta de saída fica uma largura ao lado)
+        if (t.kind == 3) {   // pista de dois níveis: não mira dentro das transições; no fim da reta o carro entra nelas sozinho
+            int sc = t.sec[c.idx];
+            if (sc == Track.TL_U || sc == Track.TL_D) { int e = t.tlEntry[sc == Track.TL_U ? 0 : 1]; if (e >= 0 && (e - c.idx + n) % n < look) ti = e; }
+        }
         float tx = t.px[ti] + t.nx[ti] * lane, ty = t.py[ti] + t.ny[ti] * lane;
         float want = (float) Math.atan2(ty - c.y, tx - c.x);
         float err = Car.wrapAngle(want - c.yaw);
@@ -43,10 +47,7 @@ final class AI {
         float cornerV = maxK < 1e-4f ? 999f : (float) Math.sqrt(52f * Math.max(0.3f, c.latGrip * (c.surface == Track.ICE ? 0.5f : 1f)) / maxK);
         float target = Math.min(c.maxSpd * 1.1f, cornerV);
         if (ramp) target = c.maxSpd * 1.1f;
-        if (t.kind == 3) {   // espiral de ponta-cabeça: entra com velocidade para não cair da fita
-            for (int k = -2; k < 22; k++) if (t.roll[(c.idx + k + n) % n] != 0f) { target = Math.max(target, Math.min(Track.spiralVmin(26f * r.pl.gravity) * 1.25f, c.maxSpd * 1.05f)); break; }
-        }
-        if (Math.abs(err) > 0.7f && t.roll[c.idx] == 0f) target = Math.min(target, 22f);
+        if (Math.abs(err) > 0.7f) target = Math.min(target, 22f);
         c.throttle = sp < target ? 1f : 0f;
         c.brake = sp > target + 3f ? Math.min(1f, (sp - target) / 12f) : 0f;
 
@@ -82,6 +83,6 @@ final class AI {
             if (fd > 12f && r.rnd.nextFloat() < 0.35f && r.tryFire(c, Catalog.ORDNANCE)) r.spawnFire(c, Catalog.ORDNANCE, c.x, c.y, c.yaw, c.vx, c.vy);
         }
         if (back != null && r.rnd.nextFloat() < 0.3f && r.tryFire(c, Catalog.REAR)) r.spawnFire(c, Catalog.REAR, c.x, c.y, c.yaw, c.vx, c.vy);
-        if (maxK < 0.002f && sp > c.maxSpd * 0.8f && c.grounded && !ramp && c.lo.weapon[3] == Catalog.W_NITRO) c.wantNitro = true;
+        if (maxK < 0.002f && sp > c.maxSpd * 0.8f && c.grounded && !ramp && c.nitroT <= 0 && c.lo.weapon[3] == Catalog.W_NITRO) c.wantNitro = true;   // o piloto automático não acumula nitros
     }
 }

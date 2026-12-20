@@ -82,7 +82,7 @@ final class Race {
         c.place(track.px[idx] + track.nx[idx] * off, track.py[idx] + track.ny[idx] * off, h);
         c.idx = idx;
         if (track.globe) { c.globeReset(); c.update(0f, track, pl, false); return c; }
-        track.project(c.x, c.y, -1, c.pr);
+        track.project(c.x, c.y, idx, c.pr);
         c.lastF = c.pr.idxF; c.progress = -(float) (4 + Math.round(row * 4.5f)) ; c.lastSafe = idx;
         c.invuln = 0;
         return c;
@@ -258,8 +258,8 @@ final class Race {
             i = (zz == Track.GAP || zz == Track.RAMP || track.inLoopZone(fi)) ? c.lastSafe : fi;
         }
         i = track.safeRespawn(i);   // nunca recomeça dentro de um vão (nem logo antes dele, sem espaço para ganhar velocidade)
-        c.fallOut = false; c.overWall = false; c.spiralFail = false;
-        c.inLoop = false; c.onScrew = false; c.loopFail = false; c.loopCrash = false;
+        c.fallOut = false; c.overWall = false;
+        c.inLoop = false; c.onScrew = false; c.onTL = false; c.loopFail = false; c.loopCrash = false;
         track.project(track.px[i], track.py[i], i, c.pr);
         c.place(track.px[i], track.py[i], track.headingAt(i));
         if (track.kind == 3) c.z = track.rampZ[i];
@@ -322,7 +322,7 @@ final class Race {
                 if (c.wrongT > 1.5f && !c.wrongSaid) { c.wrongSaid = true; say(3, c.name + " is headed the wrong way!"); }
             } else { c.wrongT = 0f; c.wrongSaid = false; }
             if (c.globeCrash) { c.globeCrash = false; c.hp = 0; c.loopCrash = true; say(5, c.name + " hits the cage!"); }
-            if (c.loopDone) { c.loopDone = false; say(3, c.name + (track.screwIdx >= 0 && Math.abs(c.x - track.px[track.screwExit]) + Math.abs(c.y - track.py[track.screwExit]) < 12f ? " nails the corkscrew!" : " nails the loop!")); }
+            if (c.loopDone) { c.loopDone = false; say(3, c.name + (track.kind == 3 ? (c.z > -10f ? " nails the corkscrew!" : " nails the loop!") : track.screwIdx >= 0 && Math.abs(c.x - track.px[track.screwExit]) + Math.abs(c.y - track.py[track.screwExit]) < 12f ? " nails the corkscrew!" : " nails the loop!")); }
             if (c.loopFail && c.grounded && !c.inLoop) {   // caiu do looping: explode ao tocar o chão e reaparece depois dele
                 c.loopFail = false; c.loopCrash = true; c.hp = 0; c.fell = false;
                 say(5, c.name + " can't make the loop!");
@@ -343,6 +343,13 @@ final class Race {
 
     /** Host: acompanha progresso de carros controlados por outros aparelhos. */
     void remoteTrack(Car c) {
+        if (track.kind == 3 && c.inLoop && c.onTL) {   // numa transição da pista de dois níveis as retas se sobrepõem em planta: o progresso vem da posição q na fita
+            float f = track.tlEntry[c.tlB ? 1 : 0] + Math.max(0f, Math.min(Track.TL_Q, c.screwX)) / Track.SPACING, d = f - c.lastF;
+            if (d > track.n / 2f) d -= track.n; else if (d < -track.n / 2f) d += track.n;
+            c.progress += d; c.lastF = f >= track.n ? f - track.n : f;
+            c.idx = track.wrap(Math.round(f));
+            return;
+        }
         track.project(c.x, c.y, c.idx, c.pr);
         c.idx = c.pr.idx;
         float d = c.pr.idxF - c.lastF;
@@ -356,7 +363,8 @@ final class Race {
     void applyRespawn(Car c, float x, float y, float yaw, float vx, float vy) {
         c.place(x, y, yaw); c.vx = vx; c.vy = vy;
         c.hp = c.maxHp; c.alive = true; c.fell = false; c.invuln = 2.2f; c.heat = 0; c.overheated = false;
-        track.project(x, y, -1, c.pr); c.idx = c.pr.idx; c.lastF = c.pr.idxF; c.lastSafe = c.idx;
+        track.project(x, y, track.kind == 3 ? track.nearestLevel(x, y, yaw) : -1, c.pr); c.idx = c.pr.idx; c.lastF = c.pr.idxF; c.lastSafe = c.idx;
+        if (track.kind == 3) c.z = track.rampZ[c.idx];
     }
 
     private void collide(float dt) {

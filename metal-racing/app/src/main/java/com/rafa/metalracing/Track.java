@@ -109,8 +109,11 @@ final class Track {
     final byte[] zone;
     final boolean[] open;
     final float[] rampZ;
-    /** Giro da fita em torno do eixo (rad), só na pista de dois níveis: 0 = rodas para baixo, π = de ponta-cabeça. */
-    final float[] roll;
+    /** Pista de dois níveis: trecho de cada amostra (TL_U..TL_SB) e posição q (m) dela ao longo da transição ou da reta. */
+    final byte[] sec; final float[] tq;
+    /** Amostra de entrada e de saída de cada transição (0 = A: cima → baixo; 1 = B: baixo → cima); -1 fora da pista de dois níveis. */
+    final int[] tlEntry = {-1, -1}, tlExit = {-1, -1};
+    private boolean[] tlNear;   // amostras das transições e uma margem de 7 de cada lado (não são "chão seguro" para renascer)
     final float length;
     final int planet, race;
     // pickups: tipo (0 grana, 1 chave, 2 munição), amostra, deslocamento lateral
@@ -138,9 +141,9 @@ final class Track {
         this.halfW = 12f;
         float[][] pts = null;
         int jogL = -1, jogDir = 1;
-        float[] lv3 = null, rl3 = null;
+        float[] lv3 = null, sec3 = null, q3 = null;
         if (kind == 4) { pts = startOnStraight(resample(driftLoop())); }
-        if (kind == 3) { float[][] t3 = twoLevel(); pts = new float[][]{t3[0], t3[1]}; lv3 = t3[2]; rl3 = t3[3]; }
+        if (kind == 3) { float[][] t3 = twoLevel(); pts = new float[][]{t3[0], t3[1]}; lv3 = t3[2]; sec3 = t3[3]; q3 = t3[4]; }
         if (withLoop) {   // pista de teste: reta longa de largada, com o looping no fim dela e a reta de saída deslocada uma largura de pista
             int[] info = new int[1];
             for (int attempt = 0; attempt < 4000 && pts == null; attempt++) {
@@ -174,6 +177,9 @@ final class Track {
             float l = (float) Math.hypot(dx, dy);
             tx[i] = dx / l; ty[i] = dy / l; nx[i] = -ty[i]; ny[i] = tx[i];
         }
+        if (kind == 3) {   // sem curvas: todas as amostras seguem o eixo x (sentido +x em cima, -x embaixo; nas transições, o do trecho)
+            for (int i = 0; i < n; i++) { tx[i] = tlDir((int) sec3[i], q3[i]); ty[i] = 0f; nx[i] = 0f; ny[i] = tx[i]; }
+        }
         if (jogL >= 0) {   // o desvio lateral do looping (de L para L+1) não é curva: as duas amostras seguem a direção da reta
             for (int q = jogL; q <= jogL + 1; q++) { tx[q] = tx[jogL - 1]; ty[q] = ty[jogL - 1]; nx[q] = nx[jogL - 1]; ny[q] = ny[jogL - 1]; }
         }
@@ -205,7 +211,8 @@ final class Track {
         }
         hpStart = new int[hp.size()]; hpEnd = new int[hp.size()]; hpDir = new int[hp.size()];
         for (int i = 0; i < hp.size(); i++) { hpStart[i] = hp.get(i)[0]; hpEnd[i] = hp.get(i)[1]; hpDir[i] = hp.get(i)[2]; }
-        roll = new float[n]; if (rl3 != null) System.arraycopy(rl3, 0, roll, 0, n);
+        sec = new byte[n]; tq = new float[n];
+        if (kind == 3) for (int i = 0; i < n; i++) { sec[i] = (byte) sec3[i]; tq[i] = q3[i]; }
         zone = new byte[n]; open = new boolean[n]; rampZ = new float[n];
         int li = jogL, le = jogL >= 0 ? jogL + 8 : -1;
         loopIdx = li; loopExit = le; loopDir = jogDir;
@@ -227,7 +234,19 @@ final class Track {
         }
         bankSgn = bs;
         bankK = bankKappa();
-        if (kind == 3) { for (int i = 0; i < n; i++) { zone[i] = HILL; rampZ[i] = lv3[i]; } }
+        if (kind == 3) {
+            tlNear = new boolean[n];
+            for (int i = 0; i < n; i++) {
+                boolean tr = sec[i] != TL_U && sec[i] != TL_D;
+                zone[i] = (byte) (tr ? GAP : HILL); rampZ[i] = lv3[i];   // nas transições não há chão: só a fita (desenhada e percorrida à parte)
+                if (tr) for (int k = -7; k <= 7; k++) { tlNear[wrap(i + k)] = true; reserved[wrap(i + k)] = true; }
+            }
+            for (int i = 0; i < n; i++) {
+                boolean a = sec[i] == TL_U || sec[i] == TL_D, b = sec[(i + 1) % n] == TL_U || sec[(i + 1) % n] == TL_D;
+                if (a && !b) tlEntry[sec[i] == TL_U ? 0 : 1] = i;
+                if (!a && b) tlExit[sec[(i + 1) % n] == TL_D ? 0 : 1] = (i + 1) % n;
+            }
+        }
         if (kind == 1 || (kind == 0 && race % 3 == 0)) putScrew(new Random(planet * 61L + race * 29L + 7));   // pista de teste e corridas 1, 4, 7... (a cada 3)
         if (kind == 1) putHill(new Random(planet * 53L + race * 17L + 3));
         if (kind != 3) placeZones(new Random(planet * 31L + race * 977L + 5));
@@ -237,19 +256,12 @@ final class Track {
         for (int i = 0; i < pc; i++) {
             pkType[i] = i % 5 == 0 ? 1 : i % 5 == 2 ? 2 : 0;
             int idx = (int) ((i + 0.5f) / pc * n) + r.nextInt(8);
-            for (int tries = 0; tries < 30 && (roll[idx % n] != 0f || roll[(idx + 3) % n] != 0f || zone[idx % n] == GAP || zone[idx % n] == RAMP || zone[(idx + 4) % n] == GAP || reserved[idx % n]); tries++) idx += 5;
+            for (int tries = 0; tries < 30 && (zone[idx % n] == GAP || zone[idx % n] == RAMP || zone[(idx + 4) % n] == GAP || reserved[idx % n]); tries++) idx += 5;
             pkIdx[i] = idx % n;
             pkOff[i] = (i % 3 - 1) * 5f;
         }
     }
 
-    /** Pista de dois níveis (kind 3): raio das curvas, comprimento das retas e desnível (≈ 10 alturas de carro). */
-    static final float TL_R = 44f, TL_L = 560f, TL_H = 40f, TL_LOOPS = 1f, TL_START = 200f;
-
-    /**
-     * Reta superior (nível 0) → curva em espiral para a esquerda de 270° + 90° para a direita, descendo TL_H → reta inferior, exatamente
-     * embaixo da superior → curva simétrica (270° à direita + 90° à esquerda) que sobe de volta. Devolve {x[], y[], nível[]} a cada SPACING m.
-     */
     /**
      * Pista DRIFT: serpentina de curvas de 90° (raio 36) e retornos de 180° (raio 50) ligados por retas curtas; fecha pelo lado esquerdo.
      * Comandos: {tipo, valor} — 0 = reta (m), 1 = esquerda (graus), 2 = direita (graus); o raio é 36 para ≤ 90° e 50 acima.
@@ -292,41 +304,98 @@ final class Track {
         return c;
     }
 
-    /** Velocidade mínima (m/s) para o carro continuar colado à fita de ponta-cabeça na espiral: v² ≈ 0,64·g·R (a força centrípeta da curva o mantém na pista). */
-    static float spiralVmin(float g) { return (float) Math.sqrt(g * TL_R) * 0.8f; }
+    // ---------------------------------------------------------------- pista de dois níveis (kind 3)
+    /**
+     * Duas retas sobrepostas, sem curvas (serve de teste de velocidade máxima): em cima (z = 0) o carro vai para +x; embaixo (z = TL_ZD),
+     * exatamente sob a de cima, volta para -x. A ligação é feita por duas transições, percorridas pelo parâmetro q (0..TL_Q):
+     *  A (cima → baixo): no fim da reta de cima (x = 699) um meio-parafuso (a fita gira 180° em torno do eixo da reta, 21 m) deixa o carro de
+     *     ponta-cabeça no topo (z = 8); dali um meio-looping de descida (60 m) o leva, de rodas para baixo e no sentido oposto, ao início da reta de baixo (x = 720);
+     *  B (baixo → cima): no fim da reta de baixo (x = -21) um meio-looping de subida (60 m) leva o carro, de ponta-cabeça, ao topo (z = 8),
+     *     de onde um meio-parafuso (21 m) o devolve de rodas para baixo ao início da reta de cima (x = 0).
+     * A lateral do carro (u) é conservada: y = +u em cima e y = -u embaixo.
+     */
+    static final int TL_U = 0, TL_SA = 1, TL_LA = 2, TL_D = 3, TL_LB = 4, TL_SB = 5;
+    static final float TL_PI = (float) Math.PI;
+    static final float TL_RS = 4f, TL_LS = 21f, TL_LR = 7f, TL_W = 2f * TL_PI / 28f;   // meio-parafuso: raio da hélice, avanço, rampas de início/fim e giro por metro
+    static final float TL_ARC = 60f, TL_RL = TL_ARC / TL_PI, TL_Q = TL_LS + TL_ARC;     // meio-looping: arco, raio; comprimento de cada transição
+    static final float TL_X0 = 699f, TL_X1 = TL_X0 + TL_LS, TL_XB = -TL_LS;               // fim da reta de cima; início da de baixo; fim da de baixo
+    static final float TL_ZD = 2f * TL_RS - 2f * TL_RL;                                   // altura da reta de baixo (≈ -30 m)
+    static final float TL_START = 201f;                                                   // x da linha de largada, na reta de cima
 
-    /** Giro da fita (rad) na posição idxF entre as amostras (interpolado). */
-    float rollAt(Proj p) {
-        int i0 = wrap(p.idx), i1 = wrap(p.idx + (p.idxF >= p.idx ? 1 : -1));
-        return roll[i0] + (roll[i1] - roll[i0]) * Math.abs(p.idxF - p.idx);
+    private static float tlUp(float t) { return TL_W * TL_LR * (t * t * t - t * t * t * t * 0.5f); }
+
+    /** Velocidade angular do giro do meio-parafuso (rad por metro de avanço) em x (0..TL_LS). */
+    static float tlPhiD(float x) {
+        if (x <= 0f || x >= TL_LS) return 0f;
+        if (x < TL_LR) return TL_W * sm(x / TL_LR);
+        if (x < TL_LS - TL_LR) return TL_W;
+        return TL_W * sm((TL_LS - x) / TL_LR);
     }
 
-    private static float[][] twoLevel() {
-        final float R = TL_R, L = TL_L, PI = (float) Math.PI, a1 = (1.5f + 2f * TL_LOOPS) * PI * R, a2 = 0.5f * PI * R;
-        final float[] len = {L, a1, a2, L, a1, a2}, turn = {0, 1, -1, 0, -1, 1};
-        final float total = 2f * L + 2f * (a1 + a2), dd = a1 + a2 / 3f;   // a descida termina 30° dentro do 2º arco, antes de a fita passar sob a reta de cima
-        final float[] sx = new float[6], sy = new float[6], sh = new float[6], s0 = new float[6];
-        float x = 0f, y = 0f, h = 0f, acc = 0f;
-        for (int k = 0; k < 6; k++) {
-            sx[k] = x; sy[k] = y; sh[k] = h; s0[k] = acc; acc += len[k];
-            if (turn[k] == 0f) { x += len[k] * (float) Math.cos(h); y += len[k] * (float) Math.sin(h); }
-            else { float dh = turn[k] * len[k] / R; x += turn[k] * R * ((float) Math.sin(h + dh) - (float) Math.sin(h)); y -= turn[k] * R * ((float) Math.cos(h + dh) - (float) Math.cos(h)); h += dh; }
+    /** Giro do meio-parafuso (0 = rodas para baixo … π = de ponta-cabeça) em x (0..TL_LS): começa e termina suave. */
+    static float tlPhi(float x) {
+        if (x <= 0f) return 0f;
+        if (x >= TL_LS) return TL_PI;
+        if (x < TL_LR) return tlUp(x / TL_LR);
+        if (x < TL_LS - TL_LR) return TL_W * TL_LR * 0.5f + TL_W * (x - TL_LR);
+        return TL_PI - tlUp((TL_LS - x) / TL_LR);
+    }
+
+    /** Sentido (+1 = +x, -1 = -x) em que o plano da pista é percorrido no trecho sec, na posição q. */
+    static float tlDir(int sec, float q) {
+        switch (sec) {
+            case TL_D: return -1f;
+            case TL_LA: return q <= TL_LS + TL_ARC * 0.5f ? 1f : -1f;
+            case TL_LB: return q <= TL_ARC * 0.5f ? -1f : 1f;
+            default: return 1f;
         }
-        int n = Math.round(total / SPACING);
-        float step = total / n;
-        float[][] o = new float[4][n];
-        for (int i = 0; i < n; i++) {
-            float s = (TL_START + i * step) % total;
-            int k = 5;
-            while (k > 0 && s < s0[k]) k--;
-            float u = s - s0[k], px0, py0;
-            if (turn[k] == 0f) { px0 = sx[k] + u * (float) Math.cos(sh[k]); py0 = sy[k] + u * (float) Math.sin(sh[k]); }
-            else { float dh = turn[k] * u / R; px0 = sx[k] + turn[k] * R * ((float) Math.sin(sh[k] + dh) - (float) Math.sin(sh[k])); py0 = sy[k] - turn[k] * R * ((float) Math.cos(sh[k] + dh) - (float) Math.cos(sh[k])); }
-            float lv = s < L ? 0f : s < s0[4] ? -TL_H * sm((s - L) / dd) : -TL_H * (1f - sm((s - s0[4]) / dd));
-            o[0][i] = px0; o[1][i] = py0; o[2][i] = lv;
-            // nas duas espirais a fita dá uma volta completa em torno do eixo (de ponta-cabeça no meio da curva)
-            float u3 = s >= s0[1] && s < s0[3] ? (s - s0[1]) / (a1 + a2) : s >= s0[4] ? (s - s0[4]) / (a1 + a2) : -1f;
-            o[3][i] = u3 < 0f ? 0f : 2f * PI * sm(u3);
+    }
+
+    /**
+     * Quadro da transição b (false = A: cima → baixo; true = B: baixo → cima) na posição q (0..TL_Q), com deslocamento lateral u:
+     * o = {P(3), T(3), U(3), W(3)} = ponto, frente (tangente), teto (normal da fita, para o centro da curva) e lateral (U × T), no mundo.
+     */
+    static void tlFrame(boolean b, float q, float u, float[] o) {
+        final float R = TL_RS, RL = TL_RL;
+        float cx, cy, cz, tx_, ty_, tz_, ux, uy, uz, wx, wy, wz;
+        if (b ? q >= TL_ARC : q <= TL_LS) {   // meio-parafuso: hélice de raio R em torno do eixo da reta (x, 0, R)
+            float xs = Math.max(0f, Math.min(TL_LS, b ? q - TL_ARC : q));
+            float phi = tlPhi(xs) + (b ? TL_PI : 0f), pd = tlPhiD(xs);
+            float sn = (float) Math.sin(phi), cs = (float) Math.cos(phi), lh = (float) Math.sqrt(1f + R * R * pd * pd);
+            cx = (b ? TL_XB : TL_X0) + xs; cy = R * sn; cz = R * (1f - cs);
+            tx_ = 1f / lh; ty_ = R * cs * pd / lh; tz_ = R * sn * pd / lh;
+            ux = 0f; uy = -sn; uz = cs;
+            wx = -R * pd / lh; wy = cs / lh; wz = sn / lh;
+        } else {   // meio-looping: semicírculo vertical de raio RL, o carro pelo lado de dentro
+            float psi = Math.max(0f, Math.min(TL_ARC, b ? q : q - TL_LS)) / RL;
+            float sn = (float) Math.sin(psi), cs = (float) Math.cos(psi);
+            if (!b) { cx = TL_X1 + RL * sn; cz = 2f * R - RL * (1f - cs); tx_ = cs; tz_ = -sn; ux = -sn; uz = -cs; }
+            else { cx = TL_XB - RL * sn; cz = TL_ZD + RL * (1f - cs); tx_ = -cs; tz_ = sn; ux = sn; uz = cs; }
+            cy = 0f; ty_ = 0f; uy = 0f; wx = 0f; wy = -1f; wz = 0f;
+        }
+        o[0] = cx + u * wx; o[1] = cy + u * wy; o[2] = cz + u * wz;
+        o[3] = tx_; o[4] = ty_; o[5] = tz_; o[6] = ux; o[7] = uy; o[8] = uz; o[9] = wx; o[10] = wy; o[11] = wz;
+    }
+
+    /** Velocidade mínima (m/s) nas transições: no topo do meio-looping (de ponta-cabeça) é preciso v² ≥ g·RL para o carro continuar colado à fita. */
+    static float tlVmin(float g) { return (float) Math.sqrt(g * TL_RL) * 1.1f; }
+
+    /** Amostras da pista de dois níveis: {x[], y[], z[], trecho[], q[]}, a cada SPACING m, com a linha de largada em x = TL_START da reta de cima. */
+    private static float[][] twoLevel() {
+        final int nu = (int) (TL_X0 / SPACING) + 1, nt = (int) (TL_Q / SPACING) - 1, nd = (int) ((TL_X1 - TL_XB) / SPACING) + 1;
+        final int n = nu + nt + nd + nt, j0 = Math.round(TL_START / SPACING);
+        float[][] o = new float[5][n];
+        float[] f = new float[12];
+        for (int j = 0; j < n; j++) {
+            float x, y = 0f, z = 0f, q;
+            int s;
+            if (j < nu) { s = TL_U; x = j * SPACING; q = x; }                                  // reta de cima: x = 0 … 699
+            else if (j < nu + nt) {                                                            // transição A (a 1ª e a última amostras são as das retas)
+                q = (j - nu + 1) * SPACING; tlFrame(false, q, 0f, f); x = f[0]; y = f[1]; z = f[2]; s = q <= TL_LS ? TL_SA : TL_LA;
+            } else if (j < nu + nt + nd) { s = TL_D; x = TL_X1 - (j - nu - nt) * SPACING; z = TL_ZD; q = TL_X1 - x; }   // reta de baixo: x = 720 … -21
+            else { q = (j - nu - nt - nd + 1) * SPACING; tlFrame(true, q, 0f, f); x = f[0]; y = f[1]; z = f[2]; s = q <= TL_ARC ? TL_LB : TL_SB; }
+            int i = ((j - j0) % n + n) % n;
+            o[0][i] = x; o[1][i] = y; o[2][i] = z; o[3][i] = s; o[4][i] = q;
         }
         return o;
     }
@@ -575,6 +644,7 @@ final class Track {
 
     // ---------- zonas ----------
     boolean inLoopZone(int i) {
+        if (kind == 3) return tlNear[wrap(i)];
         if (screwIdx >= 0 && wrap(i - screwIdx + n / 2) - n / 2 >= -10 && wrap(i - screwIdx + n / 2) - n / 2 <= (int) (screwLen(screwTurns) / SPACING) + 12) return true;
         return loopIdx >= 0 && i >= loopIdx - 10 && i <= loopExit + 10;
     }
@@ -833,6 +903,18 @@ final class Track {
         out.d = dx * nx[best] + dy * ny[best];
     }
 
+    /** Amostra mais próxima, em planta, das retas da pista de dois níveis que seguem no sentido de yaw (as duas retas ficam uma sob a outra). */
+    int nearestLevel(float x, float y, float yaw) {
+        float c = (float) Math.cos(yaw);
+        int best = 0; float bd = Float.MAX_VALUE;
+        for (int i = 0; i < n; i++) {
+            if ((sec[i] != TL_U && sec[i] != TL_D) || tx[i] * c <= 0f) continue;
+            float dx = x - px[i], dy = y - py[i], d = dx * dx + dy * dy;
+            if (d < bd) { bd = d; best = i; }
+        }
+        return best;
+    }
+
     int zoneAt(int idx) { return zone[wrap(idx)]; }
     static final float WALL_H = 1.3f;
     /** Altura do topo da mureta no índice i (acompanha a rampa/morro). */
@@ -841,6 +923,7 @@ final class Track {
     /** Altura do chão (≈ -100 = vazio). */
     float groundZ(Proj p) {
         int i = wrap(p.idx);
+        if (kind == 3) return sec[i] == TL_U || sec[i] == TL_D ? rampZ[i] : -100f;   // retas planas; nas transições só existe a fita (o carro vai nela, sem chão)
         if (Math.abs(p.d) > halfW + 0.5f && open[i]) return -100f;
         int z = zone[i];
         if (z == GAP) return -100f;

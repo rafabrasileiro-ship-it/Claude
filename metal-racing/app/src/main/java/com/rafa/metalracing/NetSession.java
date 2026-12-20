@@ -508,12 +508,12 @@ final class NetSession implements Race.NetListener {
     }
 
     static void putLoop(ByteBuffer b, Car c) {
-        b.put((byte) ((c.inLoop ? 1 : 0) | (c.loopFail ? 2 : 0) | (c.onScrew ? 4 : 0)));
+        b.put((byte) ((c.inLoop ? 1 : 0) | (c.loopFail ? 2 : 0) | (c.onScrew ? 4 : 0) | (c.onTL ? 8 : 0) | (c.tlB ? 16 : 0)));
         b.putFloat(Float.isNaN(c.pitch) ? 0f : c.pitch); b.putFloat(c.screwX);
     }
 
     static void applyLoop(Car c, int ls, float pitch, float screwX) {
-        c.inLoop = (ls & 1) != 0; c.loopFail = (ls & 2) != 0; c.onScrew = (ls & 4) != 0;
+        c.inLoop = (ls & 1) != 0; c.loopFail = (ls & 2) != 0; c.onScrew = (ls & 4) != 0; c.onTL = (ls & 8) != 0; c.tlB = (ls & 16) != 0;
         c.rpitchIn = pitch; c.pitch = pitch; c.screwX = screwX;
     }
 

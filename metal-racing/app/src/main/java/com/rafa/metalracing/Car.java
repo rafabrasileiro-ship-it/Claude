@@ -17,7 +17,6 @@ final class Car {
     float[] tireSurf = new float[4];
     float tireLong;
     float aiSpeedScale = 1f;
-    boolean spiralFail;
     /** Derrapagem (só na pista DRIFT): em deriva, tempo acumulado de deriva e contagem de voltas seguidas em 1º / entrada no óleo (narração). */
     float wrongT; boolean wrongSaid;
     boolean drifting; float driftT, driftShow; int firstLaps; boolean wasOil;   // caiu da fita de ponta-cabeça por falta de velocidade
@@ -55,6 +54,7 @@ final class Car {
     float rpitch, rpitchIn;             // inclinação de carro remoto (rede)
     float pitch, ppitch;                // inclinação no looping (0 = rodas no chão, π = de cabeça para baixo)
     boolean onScrew; float screwX;      // onScrew: o "looping" em curso é o parafuso (screwX = avanço em metros)
+    boolean onTL, tlB;                  // onTL: a fita em curso é uma transição da pista de dois níveis (tlB: false = A, cima → baixo; true = B, baixo → cima); screwX = q (m)
     boolean inLoop, loopFail, loopDone, loopCrash; float loopTh, loopV, loopLat;   // loopLat: posição lateral do carro na fita (igual à da entrada)
 
     /** Guarda a pose antes de um passo de física. */
@@ -151,7 +151,7 @@ final class Car {
         x = px; y = py; z = 0; vz = 0; yaw = heading; vx = vy = 0; pyaw = Float.NaN; steer = 0; climb = 0; grounded = true; fell = false; overWall = false; fallOut = false;
         slickT = empT = nitroT = boostT = spinT = burnT = 0; nitroLvl = 0;
         drifting = false; driftT = 0f; driftShow = 0f; firstLaps = 0; wasOil = false;
-        pitch = ppitch = ipitch = 0f; inLoop = loopFail = onScrew = false;
+        pitch = ppitch = ipitch = 0f; inLoop = loopFail = onScrew = onTL = false;
     }
 
     private void tickTimers(float dt) {
@@ -176,7 +176,7 @@ final class Car {
         final boolean hover = ch.hover;
         float g = 26f * pl.gravity;
         if (tr.globe) { stepGlobe(dt, tr, g, canDrive); return; }
-        if (inLoop) { tickTimers(dt); if (onScrew) stepScrew(dt, tr, g); else stepLoop(dt, tr, g); return; }   // na fita o carro só segue a trajetória
+        if (inLoop) { tickTimers(dt); if (onTL) stepTL(dt, tr, g); else if (onScrew) stepScrew(dt, tr, g); else stepLoop(dt, tr, g); return; }   // na fita o carro só segue a trajetória
         tr.project(x, y, idx, pr);
         idx = pr.idx;
         int zone = tr.zoneAt(idx);
@@ -310,6 +310,11 @@ final class Car {
             if (inLoop) return;
         }
 
+        if (tr.kind == 3 && grounded && alive && !loopFail && canDrive) {   // pista de dois níveis: o fim de cada reta é a entrada de uma transição
+            tryEnterTL(tr, dt);
+            if (inLoop) return;
+        }
+
         // integra
         x += vx * dt; y += vy * dt;
         if (!grounded) {
@@ -326,10 +331,6 @@ final class Car {
             else { z = ngz; climb = dt > 0 ? (ngz - prevZ) / dt : 0f; if (climb < 0) climb = 0; }
         }
         if (grounded && z > lv - 0.5f) climbDecay(dt);
-        if (alive && grounded && tr.kind == 3 && Math.abs(pr.d) < tr.halfW + 1f) {   // espiral: de ponta-cabeça só a velocidade segura o carro na fita
-            float cph = (float) Math.cos(tr.rollAt(pr));
-            if (cph < -0.15f && speed() < Math.min(Track.spiralVmin(g), 0.8f * maxSpd) * (float) Math.sqrt(-cph)) { fell = true; spiralFail = true; hp = 0; }
-        }
         if (alive && (z < lv - 7f || (overWall && z < lv - 1.2f))) { fell = true; hp = 0; }
 
         // paredes
@@ -363,7 +364,7 @@ final class Car {
                 }
             }
         }
-        if (grounded && zone != Track.GAP && zone != Track.RAMP && tr.roll[idx] == 0f && z > lv - 0.5f && !loopFail && !tr.inLoopZone(idx)) lastSafe = idx;
+        if (grounded && zone != Track.GAP && zone != Track.RAMP && z > lv - 0.5f && !loopFail && !tr.inLoopZone(idx)) lastSafe = idx;
 
         // progresso
         float d = pr.idxF - lastF;
@@ -573,6 +574,82 @@ final class Car {
         vz = sf[5] * v;
         inLoop = false; onScrew = false; grounded = false; loopFail = true; pitch = 0f;
         lastSafe = tr.screwExit;
+    }
+
+    // ---------------------------------------------------------------- pista de dois níveis: meio-parafuso + meio-looping
+    private final float[] tf = new float[12];
+
+    private void tlPlace(Track tr, float q) {
+        Track.tlFrame(tlB, q, loopLat, tf);
+        x = tf[0]; y = tf[1]; z = tf[2];
+        yaw = tf[3] >= 0f ? 0f : (float) Math.PI;   // sentido em planta (só para os efeitos; o desenho usa o quadro T/U/W)
+    }
+
+    /** Entra na transição ao cruzar o último ponto de uma das duas retas, em qualquer ponto da largura da pista. */
+    private void tryEnterTL(Track tr, float dt) {
+        for (int b = 0; b < 2; b++) {
+            int i = tr.tlEntry[b];
+            if (i < 0) continue;
+            float dx = x - tr.px[i], dy = y - tr.py[i];
+            float rel = dx * tr.tx[i] + dy * tr.ty[i], lat = dx * tr.nx[i] + dy * tr.ny[i];
+            float fwd = vx * tr.tx[i] + vy * tr.ty[i];
+            if (fwd < 3f || Math.abs(lat) > tr.halfW || Math.abs(z - tr.rampZ[i]) > 2f) continue;
+            if (rel > 1.5f || rel < -fwd * dt - 0.5f) continue;
+            loopLat = Math.max(-10f, Math.min(10f, lat));
+            inLoop = true; onTL = true; tlB = b == 1; screwX = 0f; loopV = speed();
+            tlPlace(tr, 0f);
+            vz = 0f; grounded = false;
+            return;
+        }
+    }
+
+    /**
+     * Um passo na transição: a velocidade de entrada é mantida (os trilhos seguram o carro; as retas são o teste de velocidade máxima e as
+     * transições não somam nem tiram nada). Só o contato conta: de ponta-cabeça o carro precisa de v²·κ + g·cos ≥ 0 (no topo do looping, v² ≥ g·R).
+     */
+    private void stepTL(float dt, Track tr, float g) {
+        wantNitro = wantJet = false;
+        final float R = Track.TL_RS;
+        float q = screwX, v = loopV;
+        boolean screw = tlB ? q >= Track.TL_ARC : q <= Track.TL_LS;
+        Track.tlFrame(tlB, q, 0f, tf);
+        float lh = 1f, nrm;
+        if (screw) {
+            float xs = Math.max(0f, Math.min(Track.TL_LS, tlB ? q - Track.TL_ARC : q)), pd = Track.tlPhiD(xs);
+            float phi = Track.tlPhi(xs) + (tlB ? Track.TL_PI : 0f), kap = R * pd * pd / (1f + R * R * pd * pd);
+            lh = (float) Math.sqrt(1f + R * R * pd * pd);
+            boolean topSlack = Math.abs(phi - Track.TL_PI) < 0.4f;   // junto do topo a fita acaba de girar e o looping começa: contato garantido pelo trecho vizinho
+            nrm = topSlack ? 1f : v * v * kap + g * tf[8];
+        } else nrm = v * v / Track.TL_RL + g * tf[8];
+        if (nrm < 0f) { detachTL(tr, q, v); return; }
+        q += (screw ? v / lh : v) * dt;
+        wheelA += v * dt / 0.55f;
+        int e = tr.tlEntry[tlB ? 1 : 0];
+        float f = e + Math.min(q, Track.TL_Q) / Track.SPACING, d = f - lastF;   // progresso: uma amostra a cada 3 m de q
+        if (d > tr.n / 2f) d -= tr.n; else if (d < -tr.n / 2f) d += tr.n;
+        progress += d; lastF = f;
+        if (lastF >= tr.n) lastF -= tr.n;
+        idx = tr.wrap(Math.round(f));
+        if (q >= Track.TL_Q) {   // completou: sai na reta seguinte, na mesma posição lateral, com a velocidade que entrou
+            int ex = tr.tlExit[tlB ? 1 : 0];
+            x = tr.px[ex] + tr.nx[ex] * loopLat; y = tr.py[ex] + tr.ny[ex] * loopLat; z = tr.rampZ[ex];
+            yaw = (float) Math.atan2(tr.ty[ex], tr.tx[ex]);
+            inLoop = false; onTL = false; loopDone = true; screwX = 0f;
+            pitch = 0f; grounded = true; vz = 0f; climb = 0f; idx = ex; lastF = ex;
+            vx = tr.tx[ex] * v; vy = tr.ty[ex] * v;
+            return;
+        }
+        screwX = q;
+        tlPlace(tr, q);
+        Track.tlFrame(tlB, q, 0f, tf);
+        vx = (tf[3] >= 0f ? 1f : -1f) * v; vy = 0f;   // só para o velocímetro e a câmera: sentido da planta
+    }
+
+    /** Sem contato: o carro sai tangente à fita com a velocidade que tinha e cai. */
+    private void detachTL(Track tr, float q, float v) {
+        Track.tlFrame(tlB, q, loopLat, tf);
+        vx = tf[3] * v; vy = tf[4] * v; vz = tf[5] * v;
+        inLoop = false; onTL = false; grounded = false; loopFail = true; pitch = 0f;
     }
 
     /** Arrasto no ar (1/s): num salto típico de rampa (~1,5 s no ar) o carro perde cerca de 30% da velocidade antes de pousar. */

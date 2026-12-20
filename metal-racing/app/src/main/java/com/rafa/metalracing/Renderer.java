@@ -258,17 +258,21 @@ final class Renderer {
         // minimapa
         float mnx = 1e9f, mny = 1e9f, mxx = -1e9f, mxy = -1e9f;
         for (int i = 0; i < t.n; i++) {
-            float u = t.px[i] - t.py[i], v = (t.px[i] + t.py[i]) * 0.57f;
+            float u = miniU(t, t.px[i], t.py[i]), v = miniV(t, t.px[i], t.py[i], t.rampZ[i]);
             mnx = Math.min(mnx, u); mxx = Math.max(mxx, u); mny = Math.min(mny, v); mxy = Math.max(mxy, v);
         }
         miniMinX = mnx; miniMinY = mny; miniScale = 1f / Math.max(mxx - mnx, mxy - mny);
         int m = t.n / 4;
         mini = new float[m * 2];
         for (int i = 0; i < m; i++) {
-            float u = t.px[i * 4] - t.py[i * 4], v = (t.px[i * 4] + t.py[i * 4]) * 0.57f;
+            float u = miniU(t, t.px[i * 4], t.py[i * 4]), v = miniV(t, t.px[i * 4], t.py[i * 4], t.rampZ[i * 4]);
             mini[i * 2] = (u - mnx) * miniScale; mini[i * 2 + 1] = (v - mny) * miniScale;
         }
     }
+
+    /** Minimapa: vista isométrica da planta; na pista de dois níveis (retas sobrepostas) a planta é a própria reta e a altura separa as duas, como um oval. */
+    private static float miniU(Track t, float x, float y) { return t.kind == 3 ? x : x - y; }
+    private static float miniV(Track t, float x, float y, float z) { return t.kind == 3 ? -z * 9f : (x + y) * 0.57f; }
 
     // ---- visibilidade da pista: o cenário nunca pode ficar entre a câmera e a pista
     private float[] guard = new float[0];   // pares (u, v) em coordenadas de tela unitárias (S = 1) ao longo da pista, dos muros e das estruturas altas
@@ -286,10 +290,18 @@ final class Renderer {
     private void buildGuard(Track t) {
         guardN = 0; gGroundN = 0;
         float hw = t.halfW + 2.5f;
+        if (t.kind == 3) {   // as fitas das transições (de z = -30 até 8) também não podem ficar atrás do cenário
+            float[] f = new float[12];
+            for (int b = 0; b < 2; b++) for (float q = 0f; q <= Track.TL_Q + 0.01f; q += 3f) for (float d = -hw; d <= hw + 0.01f; d += 6f) {
+                Track.tlFrame(b == 1, q, d, f);
+                guardAdd(f[0], f[1], f[2]);
+            }
+        }
         for (int i = 0; i < t.n; i++) {
+            if (t.kind == 3 && t.sec[i] != Track.TL_U && t.sec[i] != Track.TL_D) continue;
             boolean hi = t.zone[i] == Track.RAMP || t.zone[i] == Track.HILL;
             float z0 = hi ? t.rampZ[i] : 0f;
-            boolean struct = t.inLoopZone(i);
+            boolean struct = t.kind != 3 && t.inLoopZone(i);
             for (float d = -hw; d <= hw + 0.01f; d += 3f) {
                 float x = t.px[i] + t.nx[i] * d, y = t.py[i] + t.ny[i] * d;
                 guardAdd(x, y, z0);
@@ -621,16 +633,22 @@ final class Renderer {
     private int[] ordCache; private Track ordFor;
     private int[] levelOrder(Track t) {
         if (ordFor == t && ordCache != null) return ordCache;
-        Integer[] a = new Integer[t.n];
-        for (int i = 0; i < t.n; i++) a[i] = i;
-        java.util.Arrays.sort(a, (u, v) -> {
+        java.util.ArrayList<Integer> a = new java.util.ArrayList<>();
+        for (int i = 0; i < t.n; i++) if (straightQuad(t, i)) a.add(i);   // as transições e as amostras de entrada (cuja seguinte já é fita) não têm laje
+        java.util.Collections.sort(a, (u, v) -> {
             float zu = Math.round(t.rampZ[u] * 2f), zv = Math.round(t.rampZ[v] * 2f);
             return zu != zv ? Float.compare(zu, zv) : Integer.compare(u, v);
         });
-        int[] o = new int[t.n];
-        for (int i = 0; i < t.n; i++) o[i] = a[i];
+        int[] o = new int[a.size()];
+        for (int i = 0; i < o.length; i++) o[i] = a.get(i);
         ordFor = t; ordCache = o;
         return o;
+    }
+
+    /** Pista de dois níveis: a amostra i tem laje (ela e a seguinte são de reta; o resto é fita de transição, desenhada à parte). */
+    private static boolean straightQuad(Track t, int i) {
+        int a = t.sec[i], b = t.sec[(i + 1) % t.n];
+        return (a == Track.TL_U || a == Track.TL_D) && (b == Track.TL_U || b == Track.TL_D);
     }
 
     private void drawWall(Canvas cv, Track t, int i) {
@@ -640,13 +658,12 @@ final class Renderer {
         if (t.open[i] || i == t.loopIdx) return;
         for (int side = -1; side <= 1; side += 2) {
             float hw = t.halfW * side;
-            float rc0 = (float) Math.cos(t.roll[i]), rs0 = (float) Math.sin(t.roll[i]), rc1 = (float) Math.cos(t.roll[j]), rs1 = (float) Math.sin(t.roll[j]);
-            float x0 = t.px[i] + t.nx[i] * hw * rc0, y0 = t.py[i] + t.ny[i] * hw * rc0, x1 = t.px[j] + t.nx[j] * hw * rc1, y1 = t.py[j] + t.ny[j] * hw * rc1;
+            float x0 = t.px[i] + t.nx[i] * hw, y0 = t.py[i] + t.ny[i] * hw, x1 = t.px[j] + t.nx[j] * hw, y1 = t.py[j] + t.ny[j] * hw;
             boolean ri = t.zone[i] == Track.RAMP || t.zone[i] == Track.HILL, rj = t.zone[j] == Track.RAMP || t.zone[j] == Track.HILL;
-            float zz0 = (ri ? t.rampZ[i] : 0) + t.bankZ(i, hw) + hw * rs0, zz1 = (rj ? t.rampZ[j] : ri ? t.rampZ[i] : 0) + t.bankZ(j, hw) + hw * rs1;
+            float zz0 = (ri ? t.rampZ[i] : 0) + t.bankZ(i, hw), zz1 = (rj ? t.rampZ[j] : ri ? t.rampZ[i] : 0) + t.bankZ(j, hw);
             int col = (i / 4) % 2 == 0 ? 0xFFB71C1C : 0xFFECEFF1;
-            float W3 = 1.3f, tx0 = -t.nx[i] * rs0 * W3, ty0 = -t.ny[i] * rs0 * W3, tz0 = rc0 * W3, tx1 = -t.nx[j] * rs1 * W3, ty1 = -t.ny[j] * rs1 * W3, tz1 = rc1 * W3;   // topo = borda + 1,3·U
-            poly(cv, shade(col, side > 0 ? 0.85f : 1.0f), sx(x0 + tx0, y0 + ty0), sy(x0 + tx0, y0 + ty0, zz0 + tz0), sx(x1 + tx1, y1 + ty1), sy(x1 + tx1, y1 + ty1, zz1 + tz1), sx(x1, y1), sy(x1, y1, zz1), sx(x0, y0), sy(x0, y0, zz0));
+            float W3 = 1.3f;   // topo = borda + 1,3 para cima
+            poly(cv, shade(col, side > 0 ? 0.85f : 1.0f), sx(x0, y0), sy(x0, y0, zz0 + W3), sx(x1, y1), sy(x1, y1, zz1 + W3), sx(x1, y1), sy(x1, y1, zz1), sx(x0, y0), sy(x0, y0, zz0));
             texOver(cv, T_WALL, 0f, true);
         }
     }
@@ -675,6 +692,15 @@ final class Renderer {
             int rel = t.wrap(focus.idx - t.screwIdx + t.n / 2) - t.n / 2;
             if ((focus.inLoop && focus.onScrew) || (focus.alive && rel >= -14 && rel <= 30)) zt = Math.min(zt, 0.55f);
         }
+        if (t.kind == 3) {   // transições (meio-parafuso + meio-looping): câmera afastada e sem adiantar o foco, antes, durante e logo depois
+            boolean near = focus.loopFail || (focus.inLoop && focus.onTL);
+            if (!near && focus.alive) for (int b = 0; b < 2 && !near; b++) {
+                if (t.tlEntry[b] < 0) continue;
+                near = (t.tlEntry[b] - focus.idx + t.n) % t.n <= 14 || (focus.idx - t.tlExit[b] + t.n) % t.n <= 8;
+            }
+            if (near) zt = 0.5f;
+            if (focus.inLoop && focus.onTL) { tx = fx0; ty = fy0; }
+        }
         zoom += (zt - zoom) * Math.min(1f, dt * 2.5f);
         S = baseS * zoom;
         float k = Math.min(1f, dt * 4.5f);
@@ -698,7 +724,7 @@ final class Renderer {
         // pista
         int n = t.globe ? 0 : t.n;
         int[] ord = t.kind == 3 ? levelOrder(t) : null;   // pista de dois níveis: do nível mais baixo ao mais alto
-        for (int pp = 0; pp < (ord != null ? 1 : 2); pp++) for (int ii = 0; ii < n; ii++) for (int sub = 0; sub < (ord != null ? 2 : 1); sub++) {
+        for (int pp = 0; pp < (ord != null ? 1 : 2); pp++) for (int ii = 0; ii < (ord != null ? ord.length : n); ii++) for (int sub = 0; sub < (ord != null ? 2 : 1); sub++) {
             int i = ord != null ? ord[ii] : ii, pass = ord != null ? sub : pp;
             if (i == t.loopIdx) continue;   // entre o pé da entrada e o da saída do looping não há pista (a fita faz a ligação)
             int j = (i + 1) % n;
@@ -717,11 +743,11 @@ final class Renderer {
             int pa = (i + n - 1) % n;
             float z0 = t.rampZ[i], z1 = t.zone[j] == Track.RAMP || t.zone[j] == Track.HILL ? t.rampZ[j] : (rise ? t.rampZ[i] : 0f);
             if (rise) { z0 = i > 0 && (t.zone[pa] == Track.RAMP || t.zone[pa] == Track.HILL) ? t.rampZ[pa] : 0f; z1 = t.rampZ[i]; }
+            if (t.kind == 3) z0 = z1 = t.rampZ[i];   // as duas retas são planas
             float hw = t.halfW;
-            float rc0 = (float) Math.cos(t.roll[i]), rs0 = (float) Math.sin(t.roll[i]), rc1 = (float) Math.cos(t.roll[j]), rs1 = (float) Math.sin(t.roll[j]);   // fita girada (espirais)
-            float lx0 = t.px[i] + t.nx[i] * hw * rc0, ly0 = t.py[i] + t.ny[i] * hw * rc0, rx0 = t.px[i] - t.nx[i] * hw * rc0, ry0 = t.py[i] - t.ny[i] * hw * rc0;
-            float lx1 = t.px[j] + t.nx[j] * hw * rc1, ly1 = t.py[j] + t.ny[j] * hw * rc1, rx1 = t.px[j] - t.nx[j] * hw * rc1, ry1 = t.py[j] - t.ny[j] * hw * rc1;
-            float zl0 = z0 + t.bankZ(i, hw) + hw * rs0, zr0 = z0 + t.bankZ(i, -hw) - hw * rs0, zl1 = z1 + t.bankZ(j, hw) + hw * rs1, zr1 = z1 + t.bankZ(j, -hw) - hw * rs1;
+            float lx0 = t.px[i] + t.nx[i] * hw, ly0 = t.py[i] + t.ny[i] * hw, rx0 = t.px[i] - t.nx[i] * hw, ry0 = t.py[i] - t.ny[i] * hw;
+            float lx1 = t.px[j] + t.nx[j] * hw, ly1 = t.py[j] + t.ny[j] * hw, rx1 = t.px[j] - t.nx[j] * hw, ry1 = t.py[j] - t.ny[j] * hw;
+            float zl0 = z0 + t.bankZ(i, hw), zr0 = z0 + t.bankZ(i, -hw), zl1 = z1 + t.bankZ(j, hw), zr1 = z1 + t.bankZ(j, -hw);
             boolean banked = t.bank[i] > 0f || t.bank[j] > 0f;
             int base = pl.road;
             switch (z) {
@@ -741,17 +767,11 @@ final class Renderer {
                 if (!(rise || banked)) continue;
                 int ds = shade(base, 0.55f), dd = shade(base, 0.7f);
                 float tk = t.kind == 3 ? 1.4f : 0f;   // pista de dois níveis: a laje tem espessura (nos outros mapas a lateral desce até o chão)
-                // a laje desce tk ao longo do "teto" da fita (−U): (nx·senφ·tk, ny·senφ·tk, −cosφ·tk)
-                float ux0 = t.nx[i] * rs0 * tk, uy0 = t.ny[i] * rs0 * tk, ux1 = t.nx[j] * rs1 * tk, uy1 = t.ny[j] * rs1 * tk;
-                float bl0 = t.kind == 3 ? zl0 - tk * rc0 : 0f, bl1 = t.kind == 3 ? zl1 - tk * rc1 : 0f, br0 = t.kind == 3 ? zr0 - tk * rc0 : 0f, br1 = t.kind == 3 ? zr1 - tk * rc1 : 0f;
-                if (t.kind != 3) { ux0 = uy0 = ux1 = uy1 = 0f; }
+                float ux0 = 0f, uy0 = 0f, ux1 = 0f, uy1 = 0f;
+                float bl0 = t.kind == 3 ? zl0 - tk : 0f, bl1 = t.kind == 3 ? zl1 - tk : 0f, br0 = t.kind == 3 ? zr0 - tk : 0f, br1 = t.kind == 3 ? zr1 - tk : 0f;
                 poly(cv, ds, sx(lx0, ly0), sy(lx0, ly0, zl0), sx(lx1, ly1), sy(lx1, ly1, zl1), sx(lx1 + ux1, ly1 + uy1), sy(lx1 + ux1, ly1 + uy1, bl1), sx(lx0 + ux0, ly0 + uy0), sy(lx0 + ux0, ly0 + uy0, bl0)); seam(cv, ds); texOver(cv, T_ASPH, 0f, true);
                 poly(cv, dd, sx(rx0, ry0), sy(rx0, ry0, zr0), sx(rx1, ry1), sy(rx1, ry1, zr1), sx(rx1 + ux1, ry1 + uy1), sy(rx1 + ux1, ry1 + uy1, br1), sx(rx0 + ux0, ry0 + uy0), sy(rx0 + ux0, ry0 + uy0, br0)); seam(cv, dd); texOver(cv, T_ASPH, 0f, true);
                 continue;
-            }
-            if (t.roll[i] != 0f || t.roll[j] != 0f) {   // de ponta-cabeça: a face de cima não aparece, mostra a de baixo (mais escura)
-                float rm = (t.roll[i] + t.roll[j]) * 0.5f;
-                if (-t.nx[i] * (float) Math.sin(rm) - t.ny[i] * (float) Math.sin(rm) + (float) Math.cos(rm) * 1.05f < 0f) base = shade(base, 0.55f);
             }
             poly(cv, base, sx(lx0, ly0), sy(lx0, ly0, zl0), sx(lx1, ly1), sy(lx1, ly1, zl1), sx(rx1, ry1), sy(rx1, ry1, zr1), sx(rx0, ry0), sy(rx0, ry0, zr0));
             if (rise || banked) seam(cv, base);
@@ -821,6 +841,7 @@ final class Renderer {
         }
         if (t.loopIdx >= 0) drawLoop(cv, t);
         if (t.screwIdx >= 0) drawScrew(cv, t);
+        if (t.kind == 3) drawTL(cv, t);
         // objetos ordenados por profundidade: props + carros
         int no = 0;
         if (oObj.length < props.length + r.cars.size()) { oObj = new Object[props.length + r.cars.size() + 8]; oDep = new float[oObj.length]; }
@@ -1092,6 +1113,66 @@ final class Renderer {
     }
 
 
+    // ---------------------------------------------------------------- pista de dois níveis: fitas de transição
+    private final float[] tlg = new float[12];
+    static final int TL_N = 54;
+
+    private void tlPt(boolean b, float q, float u) {
+        Track.tlFrame(b, q, u, tlg);
+        lpx = tlg[0]; lpy = tlg[1]; lpz = tlg[2];
+    }
+
+    /** Faixa de aviso (largura da pista, 1,2 m de comprimento) na reta da amostra i, d0 metros adiante dela (negativo = atrás). */
+    private void tlStripe(Canvas cv, Track t, int i, float d0, int color) {
+        float hw = t.halfW, z = t.rampZ[i];
+        float ax = t.px[i] + t.tx[i] * d0, ay = t.py[i] + t.ty[i] * d0, bx = t.tx[i] * 1.2f, by = t.ty[i] * 1.2f, wx = t.nx[i] * hw, wy = t.ny[i] * hw;
+        poly(cv, color, sx(ax - wx, ay - wy), sy(ax - wx, ay - wy, z), sx(ax + wx, ay + wy), sy(ax + wx, ay + wy, z), sx(ax + wx + bx, ay + wy + by), sy(ax + wx + bx, ay + wy + by, z), sx(ax - wx + bx, ay - wy + by), sy(ax - wx + bx, ay - wy + by, z));
+    }
+
+    /**
+     * Fitas das duas transições (meio-parafuso + meio-looping) com a mesma tela de metal e os mesmos trilhos do looping e do parafuso;
+     * faixas amarelas antes de cada entrada e verdes depois de cada saída. O carro aparece através da tela.
+     */
+    private void drawTL(Canvas cv, Track t) {
+        float hw = t.halfW;
+        final int N = TL_N;
+        for (int b = 0; b < 2; b++) {
+            if (t.tlEntry[b] < 0) continue;
+            for (int k = 0; k < 4; k++) { tlStripe(cv, t, t.tlEntry[b], -11f + k * 2.4f, 0xCCFFC107); tlStripe(cv, t, t.tlExit[b], 3f + k * 2.4f, 0xCC69F0AE); }
+            boolean bb = b == 1;
+            tlPt(bb, Track.TL_Q * 0.5f, 0f);
+            float cx = sx(lpx, lpy), cy = sy(lpx, lpy, lpz);
+            if (cx < -64 * S || cx > W + 64 * S || cy < -64 * S || cy > H + 64 * S) continue;
+            path.rewind();   // tela: um só polígono translúcido (a transparência não soma onde a fita se sobrepõe na tela)
+            for (int k = 0; k <= N; k++) { tlPt(bb, Track.TL_Q * k / N, -hw); float px_ = sx(lpx, lpy), py_ = sy(lpx, lpy, lpz); if (k == 0) path.moveTo(px_, py_); else path.lineTo(px_, py_); }
+            for (int k = N; k >= 0; k--) { tlPt(bb, Track.TL_Q * k / N, hw); path.lineTo(sx(lpx, lpy), sy(lpx, lpy, lpz)); }
+            path.close();
+            p.setStyle(Paint.Style.FILL); p.setColor(0x9038424A); cv.drawPath(path, p); texOver(cv, T_METAL, 0f, true);
+            int cnt = 0;
+            for (int k = 0; k <= N; k++) {   // travessas
+                tlPt(bb, Track.TL_Q * k / N, -hw); float ax = lpx, ay = lpy, az = lpz;
+                tlPt(bb, Track.TL_Q * k / N, hw);
+                cnt = loopLine(cnt, ax, ay, az, lpx, lpy, lpz);
+            }
+            for (int w = 1; w <= 4; w++) {   // fios longitudinais
+                float u = -hw + 2f * hw * w / 5f;
+                tlPt(bb, 0f, u); float ax = lpx, ay = lpy, az = lpz;
+                for (int k = 1; k <= N; k++) { tlPt(bb, Track.TL_Q * k / N, u); cnt = loopLine(cnt, ax, ay, az, lpx, lpy, lpz); ax = lpx; ay = lpy; az = lpz; }
+            }
+            loopBatch(cv, cnt, 0.2f * S, 0xFF2B3238);
+            loopBatch(cv, cnt, 0.07f * S, 0xFF6F7D88);
+            cnt = 0;
+            for (int sd = -1; sd <= 1; sd += 2) {   // trilhos laterais
+                tlPt(bb, 0f, sd * hw); float ax = lpx, ay = lpy, az = lpz;
+                for (int k = 1; k <= N; k++) { tlPt(bb, Track.TL_Q * k / N, sd * hw); cnt = loopLine(cnt, ax, ay, az, lpx, lpy, lpz); ax = lpx; ay = lpy; az = lpz; }
+            }
+            loopBatch(cv, cnt, 1.5f * S, 0xFF1B2024);
+            loopBatch(cv, cnt, 0.8f * S, 0xFF6B7A86);
+            loopBatch(cv, cnt, 0.22f * S, 0xFFC5D0D8);
+            p.setStyle(Paint.Style.FILL);
+        }
+    }
+
     // ---------------------------------------------------------------- parafuso
     private final float[] scf = new float[9];
     static final int SCREW_N = 64;
@@ -1224,14 +1305,13 @@ final class Renderer {
         tiltedBody(cv, x, y, z, yaw, c, now);
     }
 
-    /** Carro na fita girada em phi em torno da direção da pista (n = normal lateral): o teto acompanha U = (−n·senφ, cosφ). */
-    private void drawRolledCar(Canvas cv, float x, float y, float z, float yaw, float phi, float nx, float ny, Car c, double now) {
-        float cy_ = (float) Math.cos(yaw), sy_ = (float) Math.sin(yaw), sp_ = (float) Math.sin(phi), cp = (float) Math.cos(phi);
-        aU[0] = -sp_ * nx; aU[1] = -sp_ * ny; aU[2] = cp;
-        float dot = cy_ * aU[0] + sy_ * aU[1];
-        float tx_ = cy_ - dot * aU[0], ty_ = sy_ - dot * aU[1], tz_ = -dot * aU[2], tl = (float) Math.sqrt(tx_ * tx_ + ty_ * ty_ + tz_ * tz_);
-        aT[0] = tx_ / tl; aT[1] = ty_ / tl; aT[2] = tz_ / tl;
-        aN[0] = aU[1] * aT[2] - aU[2] * aT[1]; aN[1] = aU[2] * aT[0] - aU[0] * aT[2]; aN[2] = aU[0] * aT[1] - aU[1] * aT[0];
+    /** Carro numa transição da pista de dois níveis: frente, teto e lateral vêm do quadro da fita (Track.tlFrame) na posição q = screwX. */
+    private final float[] tlf = new float[12];
+    private void drawTLCar(Canvas cv, float x, float y, float z, float yaw, Car c, double now) {
+        Track.tlFrame(c.tlB, c.screwX, 0f, tlf);
+        aT[0] = tlf[3]; aT[1] = tlf[4]; aT[2] = tlf[5];
+        aU[0] = tlf[6]; aU[1] = tlf[7]; aU[2] = tlf[8];
+        aN[0] = tlf[9]; aN[1] = tlf[10]; aN[2] = tlf[11];
         tiltedBody(cv, x, y, z, yaw, c, now);
     }
 
@@ -1561,19 +1641,12 @@ final class Renderer {
             float b = tk.bankSgn != 0 ? tk.bank[bi] : 0f;
             if (b > 0.02f && c.z > -0.5f && Math.abs(z - gz) < 1.5f) { slope = -tk.bankSgn * Track.BANK_H * b / (2f * tk.halfW); bnx = tk.nx[bi]; bny = tk.ny[bi]; }
         }
-        float rollPh = 0f;
-        if (tk.kind == 3) {   // espiral: a fita gira; o carro acompanha a fita (de ponta-cabeça no meio da curva)
-            tk.project(x, y, c.idx, shP);
-            int ri0 = tk.wrap(shP.idx), ri1 = tk.wrap(shP.idx + (shP.idxF >= shP.idx ? 1 : -1));
-            rollPh = tk.roll[ri0] + (tk.roll[ri1] - tk.roll[ri0]) * Math.abs(shP.idxF - shP.idx);
-            if (Math.abs(rollPh) > 0.01f && Math.abs(rollPh - 6.2831853f) > 0.01f) {
-                float cp_ = (float) Math.cos(rollPh), sp2 = (float) Math.sin(rollPh), dl = shP.d;
-                float ccx = x - tk.nx[ri0] * dl, ccy = y - tk.ny[ri0] * dl;
-                x = ccx + tk.nx[ri0] * dl * cp_; y = ccy + tk.ny[ri0] * dl * cp_; z = gz + dl * sp2 + Math.max(0f, z - gz) * cp_;
-                if (z < gz - 30f) return;
-                drawRolledCar(cv, x, y, z, yaw, rollPh, tk.nx[ri0], tk.ny[ri0], c, now);
-                return;
-            }
+        if (c.inLoop && c.onTL) {   // transição da pista de dois níveis: o carro acompanha a fita (de ponta-cabeça no topo), sem sombra no chão
+            drawTLCar(cv, x, y, z, yaw, c, now);
+            if (c.alive) { if (c.ch.shape == Catalog.SH_JET) afterburner(cv, x, y, z, yaw, c, now); else if (c.nitroT > 0 || c.boostT > 0) nitroFlames(cv, c, x, y, z, yaw, now); }
+            if (c.shieldT > 0) { float cx = sx(x, y), cy = sy(x, y, z + 1f); p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2.5f * dp); p.setColor(0xAA40C4FF); oval(cv, cx - 6 * S, cy - 3.6f * S, cx + 6 * S, cy + 3.6f * S); }
+            if (!c.local) { float cx = sx(x, y), cy = sy(x, y, z + 1f); tp.setTextSize(9 * dp); tp.setTextAlign(Paint.Align.CENTER); tp.setColor(c.color); cv.drawText(c.name, cx, sy(x, y, z + 6.3f), tp); }
+            return;
         }
         float sx0 = sx(x, y), sy0 = sy(x, y, gz);
         p.setStyle(Paint.Style.FILL); p.setColor(0x55000000);
@@ -1669,23 +1742,24 @@ final class Renderer {
         CarArt.Spec sp = CarArt.spec(c.ch);
         boolean tractor = c.ch.shape == Catalog.SH_TRACTOR || c.ch.shape == Catalog.SH_LOCO, hover = c.ch.shape == Catalog.SH_HOVER;
         float k = CarArt.SCALE, cs = (float) Math.cos(yaw), sn = (float) Math.sin(yaw);
+        boolean til = c.inLoop && c.onTL;   // numa transição da pista de dois níveis a chama segue o eixo inclinado do carro (aT/aN/aU já preenchidos)
         boolean n2 = c.nitroT > 0 && c.nitroLvl >= 2;   // dois nitros acumulados: chama amarelo-alaranjada com núcleo azul, maior
         int cOut = n2 ? 0x99FF6D00 : 0x882979FF, cMid = n2 ? 0xDDFFC400 : 0xCC40C4FF, cCore = n2 ? 0xFF2F80FF : 0xFFE3F2FD;
         for (int i = 0; i < 2; i++) {
             float[] t = exhaustTip(sp, tractor, hover, i, tipBuf);
-            float tx = x + cs * t[0] - sn * t[1], ty = y + sn * t[0] + cs * t[1], tz = z + t[2];
+            float tx = til ? x + aT[0] * t[0] + aN[0] * t[1] + aU[0] * t[2] : x + cs * t[0] - sn * t[1];
+            float ty = til ? y + aT[1] * t[0] + aN[1] * t[1] + aU[1] * t[2] : y + sn * t[0] + cs * t[1];
+            float tz = til ? z + aT[2] * t[0] + aN[2] * t[1] + aU[2] * t[2] : z + t[2];
             float len = (2.6f + 1.6f * (float) Math.abs(Math.sin(now * 47 + i * 2.1))) * (tractor ? 0.9f : 1f) * (n2 ? 1.3f : 1f), wd = 0.3f * k * (n2 ? 1.2f : 1f);
-            if (tractor) { bentFlame(cv, c, tx, ty, tz, cs, sn, len, 0.28f * k * S); continue; }   // chaminé: a chama sobe e o vento a deita para trás
-            float ex, ey, ez;
-            if (tractor) { ex = tx; ey = ty; ez = tz + len; } else { ex = tx - cs * len; ey = ty - sn * len; ez = tz - 0.1f; }
-            float px = -sn * wd, py = cs * wd;
-            if (tractor) { px = 0; py = 0; }
-            float sx0 = sx(tx, ty), sy0 = sy(tx, ty, tz), sx1 = sx(ex, ey), sy1 = sy(ex, ey, ez), hw = tractor ? 0.28f * k * S : 0f;
-            float ox = tractor ? hw : sx(tx + px, ty + py) - sx0, oy = tractor ? 0f : sy(tx + px, ty + py, tz) - sy0;
+            if (tractor) { if (!til) bentFlame(cv, c, tx, ty, tz, cs, sn, len, 0.28f * k * S); continue; }   // chaminé: a chama sobe e o vento a deita para trás
+            float ex = til ? tx - aT[0] * len : tx - cs * len, ey = til ? ty - aT[1] * len : ty - sn * len, ez = til ? tz - aT[2] * len : tz - 0.1f;
+            float px = til ? aN[0] * wd : -sn * wd, py = til ? aN[1] * wd : cs * wd, pz = til ? aN[2] * wd : 0f;
+            float sx0 = sx(tx, ty), sy0 = sy(tx, ty, tz), sx1 = sx(ex, ey), sy1 = sy(ex, ey, ez);
+            float ox = sx(tx + px, ty + py) - sx0, oy = sy(tx + px, ty + py, tz + pz) - sy0;
             poly(cv, cOut, sx0 + ox, sy0 + oy, sx0 - ox, sy0 - oy, sx1, sy1);
             poly(cv, cMid, sx0 + ox * 0.62f, sy0 + oy * 0.62f, sx0 - ox * 0.62f, sy0 - oy * 0.62f, sx0 + (sx1 - sx0) * 0.78f, sy0 + (sy1 - sy0) * 0.78f);
             poly(cv, cCore, sx0 + ox * 0.3f, sy0 + oy * 0.3f, sx0 - ox * 0.3f, sy0 - oy * 0.3f, sx0 + (sx1 - sx0) * (n2 ? 0.58f : 0.45f), sy0 + (sy1 - sy0) * (n2 ? 0.58f : 0.45f));
-            if (emit) spark(ex, ey, ez, n2 ? (rnd.nextBoolean() ? 0xFFFF9800 : 0xFFFFEB3B) : rnd.nextBoolean() ? 0xFF40C4FF : 0xFFFFFFFF, -c.vx * 0.1f - cs * 3f, -c.vy * 0.1f - sn * 3f, 0.2f, 0.16f);
+            if (emit) spark(ex, ey, ez, n2 ? (rnd.nextBoolean() ? 0xFFFF9800 : 0xFFFFEB3B) : rnd.nextBoolean() ? 0xFF40C4FF : 0xFFFFFFFF, -c.vx * 0.1f - (til ? aT[0] : cs) * 3f, -c.vy * 0.1f - (til ? aT[1] : sn) * 3f, 0.2f, 0.16f);
         }
     }
 
@@ -1728,6 +1802,20 @@ final class Renderer {
         float K = CarArt.SCALE, cs = (float) Math.cos(yaw), sn = (float) Math.sin(yaw);
         float len = (on ? (n2 ? 12f : 9f) : 1.6f + Math.min(2f, c.speed() * 0.04f)) * (0.85f + 0.3f * (float) Math.abs(Math.sin(now * 40)));
         float zz = z + (sp.ride + sp.hb * 0.55f) * K;
+        if (c.inLoop && c.onTL) {   // numa transição da pista de dois níveis (aT/aN/aU já preenchidos): chama ao longo do eixo inclinado do carro
+            float zo = (sp.ride + sp.hb * 0.55f) * K, w = 0.9f * K;
+            for (int sd = -1; sd <= 1; sd += 2) {
+                float lx = -0.5f * sp.L * K - 1.1f * K, ly = sd * sp.W * 0.22f * K;
+                float nx = x + aT[0] * lx + aN[0] * ly + aU[0] * zo, ny = y + aT[1] * lx + aN[1] * ly + aU[1] * zo, nz = z + aT[2] * lx + aN[2] * ly + aU[2] * zo;
+                float bx = -aT[0], by = -aT[1], bz = -aT[2], wx = aN[0] * w, wy = aN[1] * w, wz = aN[2] * w;
+                float tx = nx + bx * len, ty = ny + by * len, tz = nz + bz * len;
+                if (on) poly(cv, 0x99FF6D00, sx(nx + wx, ny + wy), sy(nx + wx, ny + wy, nz + wz), sx(nx - wx, ny - wy), sy(nx - wx, ny - wy, nz - wz), sx(tx, ty), sy(tx, ty, tz));
+                poly(cv, on ? 0xCCFFD54F : 0x8840C4FF, sx(nx + wx * 0.6f, ny + wy * 0.6f), sy(nx + wx * 0.6f, ny + wy * 0.6f, nz + wz * 0.6f), sx(nx - wx * 0.6f, ny - wy * 0.6f), sy(nx - wx * 0.6f, ny - wy * 0.6f, nz - wz * 0.6f), sx(nx + bx * len * 0.7f, ny + by * len * 0.7f), sy(nx + bx * len * 0.7f, ny + by * len * 0.7f, nz + bz * len * 0.7f));
+                poly(cv, on ? (n2 ? 0xFF2F80FF : 0xFFE3F2FD) : 0xAAB3E5FC, sx(nx + wx * 0.25f, ny + wy * 0.25f), sy(nx + wx * 0.25f, ny + wy * 0.25f, nz + wz * 0.25f), sx(nx - wx * 0.25f, ny - wy * 0.25f), sy(nx - wx * 0.25f, ny - wy * 0.25f, nz - wz * 0.25f), sx(nx + bx * len * 0.4f, ny + by * len * 0.4f), sy(nx + bx * len * 0.4f, ny + by * len * 0.4f, nz + bz * len * 0.4f));
+                if (on && emit) spark(tx, ty, tz, rnd.nextBoolean() ? 0xFFFF9800 : 0xFFFFEB3B, -c.vx * 0.05f, -c.vy * 0.05f, 0.35f, 0.9f);
+            }
+            return;
+        }
         for (int sd = -1; sd <= 1; sd += 2) {
             float lx = -0.5f * sp.L * K - 1.1f * K, ly = sd * sp.W * 0.22f * K;
             float nx = x + cs * lx - sn * ly, ny = y + sn * lx + cs * ly;
@@ -1767,7 +1855,7 @@ final class Renderer {
         for (int i_c = 0; i_c < r.cars.size(); i_c++) { Car c = r.cars.get(i_c);
             if (!c.alive) continue;
             float x = c.remote ? c.rx : c.x, y = c.remote ? c.ry : c.y;
-            float u = (x - y - miniMinX) * miniScale, v = ((x + y) * 0.57f - miniMinY) * miniScale;
+            float u = (miniU(r.track, x, y) - miniMinX) * miniScale, v = (miniV(r.track, x, y, c.remote ? c.rz : c.z) - miniMinY) * miniScale;
             p.setColor(c.color); cv.drawCircle(left + pad + u * w, top + pad + v * w, (c.local ? 5 : 3.6f) * dp, p);
         }
     }
