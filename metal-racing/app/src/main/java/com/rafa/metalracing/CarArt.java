@@ -179,6 +179,7 @@ final class CarArt {
 
     /** Prisma: base em z0, altura hF na frente (+x local) e hB atrás. Painéis grandes ganham chanfro claro no topo, sombra no pé, brilho e desgaste de pintura. */
     private void prism(float z0, float ox, float oy, float len, float wid, float hF, float hB, int side, int top, float lm) {
+        item(ox - len / 2f, ox + len / 2f, oy - wid / 2f, oy + wid / 2f, z0 + Math.min(0f, Math.min(hF, hB)), z0 + Math.max(0f, Math.max(hF, hB)));
         if (tilt) { prismT(z0, ox, oy, len, wid, hF, hB, side, top, lm); return; }
         float cx = wx(ox, oy), cy = wy(ox, oy);
         th[0] = hF; th[1] = hF; th[2] = hB; th[3] = hB;
@@ -247,6 +248,7 @@ final class CarArt {
 
     /** Octógono vertical no plano y = oy (rodas). */
     private void vcircle(float ox, float oy, float oz, float rad, int color) {
+        item(ox - rad, ox + rad, oy, oy, oz - rad, oz + rad);
         float[] pts = pts16;
         for (int k = 0; k < 16; k++) {
             double a = k * Math.PI / 8 + Math.PI / 16;
@@ -259,6 +261,8 @@ final class CarArt {
     }
 
     private void quad(int color, float ax, float ay, float az, float bx, float by, float bz, float cx2, float cy2, float cz, float dx, float dy, float dz) {
+        item(Math.min(Math.min(ax, bx), Math.min(cx2, dx)), Math.max(Math.max(ax, bx), Math.max(cx2, dx)), Math.min(Math.min(ay, by), Math.min(cy2, dy)), Math.max(Math.max(ay, by), Math.max(cy2, dy)),
+                Math.min(Math.min(az, bz), Math.min(cz, dz)), Math.max(Math.max(az, bz), Math.max(cz, dz)));
         if (tilt) {
             float[] lxs = {ax, bx, cx2, dx}, lys = {ay, by, cy2, dy}, lzs = {az, bz, cz, dz};
             for (int i = 0; i < 4; i++) { tw(lxs[i], lys[i], lzs[i]); qx[i] = ow[0]; qy[i] = ow[1]; qz[i] = ow[2]; }
@@ -282,6 +286,161 @@ final class CarArt {
         t = Math.max(0f, Math.min(1f, t));
         int ar = (a >> 16) & 255, ag = (a >> 8) & 255, ab = a & 255, br = (b >> 16) & 255, bg = (b >> 8) & 255, bb = b & 255;
         return 0xFF000000 | ((int) (ar + (br - ar) * t) << 16) | ((int) (ag + (bg - ag) * t) << 8) | (int) (ab + (bb - ab) * t);
+    }
+
+    // ================================================================ ordem de pintura por profundidade
+    // Cada primitiva (prisma, cilindro, quadrilátero...) é um "item" com uma caixa alinhada aos eixos do carro. Os polígonos são gravados
+    // (Renderer.recOn) e, no fim do carro, os itens são pintados em ordem de profundidade: se duas caixas estão separadas ao longo de um
+    // eixo, a do lado da câmera vem depois (decalques colados numa face seguem a face; o lado de trás fica coberto). Peças embutidas em
+    // outras mantêm a ordem em que foram chamadas. A ordem só depende das caixas e do lado de que a câmera vê cada eixo: fica em cache.
+    private boolean sorting;
+    private int nIt;
+    private int[] itP0 = new int[1024], itP1 = new int[1024];
+    private float[] itB = new float[1024 * 6];
+    private boolean[] itBd = new boolean[1024];
+    private int[] adjOff = new int[1025], adjFill = new int[1025], predOff = new int[1025], stk = new int[1024], cur = new int[1024];
+    private byte[] state = new byte[1024];
+    private int[] eFrom = new int[8192], eTo = new int[8192], adj = new int[8192], pred = new int[8192];
+    private final float[] dAx = new float[3];
+    private static final float SEP_EPS = 0.02f;
+    private boolean ovOn; private final float[] ovBox = new float[6];
+    /** Até ovOn = false, todos os itens usam esta caixa (peças que se movem com a animação). */
+    private void ovSet(float xa, float xb, float ya, float yb, float za, float zb) {
+        ovBox[0] = Math.min(xa, xb); ovBox[1] = Math.max(xa, xb); ovBox[2] = Math.min(ya, yb); ovBox[3] = Math.max(ya, yb); ovBox[4] = Math.min(za, zb); ovBox[5] = Math.max(za, zb); ovOn = true;
+    }
+
+    private void growItems() {
+        int m = itP0.length * 2;
+        itP0 = java.util.Arrays.copyOf(itP0, m); itP1 = java.util.Arrays.copyOf(itP1, m); itB = java.util.Arrays.copyOf(itB, m * 6);
+        itBd = java.util.Arrays.copyOf(itBd, m); adjOff = new int[m + 1]; adjFill = new int[m + 1]; predOff = new int[m + 1]; stk = new int[m]; cur = new int[m]; state = new byte[m];
+    }
+
+    /** Abre um item limitado pela caixa (coordenadas locais do carro); os polígonos desenhados a seguir pertencem a ele. */
+    private void item(float xa, float xb, float ya, float yb, float za, float zb) {
+        if (!sorting) return;
+        if (ovOn) { xa = ovBox[0]; xb = ovBox[1]; ya = ovBox[2]; yb = ovBox[3]; za = ovBox[4]; zb = ovBox[5]; }   // peça animada: caixa fixa que envolve todo o movimento
+        if (nIt > 0) itP1[nIt - 1] = r.recN;
+        if (nIt == itP0.length) growItems();
+        int k = nIt++, o = k * 6;
+        itP0[k] = r.recN; itBd[k] = true;
+        itB[o] = Math.min(xa, xb); itB[o + 1] = Math.max(xa, xb); itB[o + 2] = Math.min(ya, yb); itB[o + 3] = Math.max(ya, yb); itB[o + 4] = Math.min(za, zb); itB[o + 5] = Math.max(za, zb);
+    }
+
+    /** Item sem caixa conhecida (mantém a ordem de chamada em relação a todos). */
+    private void itemFree() {
+        if (!sorting) return;
+        if (nIt > 0) itP1[nIt - 1] = r.recN;
+        if (nIt == itP0.length) growItems();
+        int k = nIt++;
+        itP0[k] = r.recN; itBd[k] = false;
+    }
+
+    private void beginSort() {
+        nIt = 0; r.recReset(); r.recOn = true; sorting = true;
+        itemFree();
+    }
+
+    /** +1 se o item i deve ser pintado antes do j (está mais longe), -1 se depois, 0 se indeterminado. Eixos que se contradizem: as peças não se encobrem. */
+    private int farther(int i, int j) {
+        if (!itBd[i] || !itBd[j]) return 0;
+        int oi = i * 6, oj = j * 6, v = 0;
+        for (int k = 0; k < 3; k++) {
+            float d = dAx[k];
+            float imn = itB[oi + 2 * k], imx = itB[oi + 2 * k + 1], jmn = itB[oj + 2 * k], jmx = itB[oj + 2 * k + 1];
+            if (imx - imn <= SEP_EPS && jmx - jmn <= SEP_EPS && Math.abs(imn - jmn) <= SEP_EPS) return 0;   // decalques no mesmo plano: vale a ordem de chamada
+            if (Math.abs(d) < 0.02f) continue;
+            boolean ij = itB[oi + 2 * k + 1] <= itB[oj + 2 * k] + SEP_EPS;   // i abaixo de j ao longo do eixo k
+            boolean ji = itB[oj + 2 * k + 1] <= itB[oi + 2 * k] + SEP_EPS;
+            if (ij == ji) continue;
+            int f = (ij == (d > 0f)) ? 1 : -1;
+            if (v != 0 && v != f) return 0;
+            v = f;
+        }
+        return v;
+    }
+
+    /** Uma das caixas está (quase) toda dentro da outra: peça embutida, cuja ordem de chamada é parte do desenho. */
+    private boolean boxesNested(int i, int j) {
+        int oi = i * 6, oj = j * 6;
+        boolean iIn = true, jIn = true;
+        for (int k = 0; k < 6; k += 2) {
+            float imn = itB[oi + k], imx = itB[oi + k + 1], jmn = itB[oj + k], jmx = itB[oj + k + 1];
+            float ov = Math.min(imx, jmx) - Math.max(imn, jmn);
+            if (ov < -SEP_EPS) return false;
+            if (ov < (imx - imn) * 0.55f - SEP_EPS) iIn = false;
+            if (ov < (jmx - jmn) * 0.55f - SEP_EPS) jIn = false;
+        }
+        return iIn || jIn;
+    }
+
+    private void addEdge(int a, int b) {
+        if (ne == eFrom.length) { eFrom = java.util.Arrays.copyOf(eFrom, ne * 2); eTo = java.util.Arrays.copyOf(eTo, ne * 2); adj = new int[ne * 2]; pred = new int[ne * 2]; }
+        eFrom[ne] = a; eTo[ne] = b; ne++;
+    }
+    private int ne;
+
+    /** Ordens já calculadas: a ordem depende só das caixas dos itens e do lado de que a câmera os vê, não do ângulo exato. */
+    private final java.util.HashMap<Long, int[]> orderCache = new java.util.HashMap<>();
+
+    /** Ordena os itens gravados e os pinta. */
+    private void flushSort(Canvas cv) {
+        if (!sorting) return;
+        if (nIt > 0) itP1[nIt - 1] = r.recN;
+        sorting = false; r.recOn = false;
+        final int n = nIt;
+        // direção da câmera em cada eixo local do carro
+        if (tilt) { dAx[0] = tT[0] + tT[1] + tT[2] * KZ; dAx[1] = tN[0] + tN[1] + tN[2] * KZ; dAx[2] = tU[0] + tU[1] + tU[2] * KZ; }
+        else { dAx[0] = c + s; dAx[1] = c - s; dAx[2] = KZ; }
+        long key = n * 0x9E3779B97F4A7C15L;
+        for (int k = 0; k < 3; k++) key = key * 31 + (Math.abs(dAx[k]) < 0.02f ? 0 : dAx[k] > 0f ? 1 : 2);
+        for (int i = 0; i < n; i++) {
+            if (!itBd[i]) { key = key * 1000003L + 7; continue; }
+            int o = i * 6;
+            for (int k = 0; k < 6; k++) key = key * 1000003L + Math.round((itB[o + k] - (k >= 4 ? base : 0f)) * 4f);   // relativo à base: a altura do carro não muda a ordem
+        }
+        int[] perm = orderCache.get(key);
+        if (perm == null || perm.length != n) {
+            perm = computeOrder(n);
+            if (orderCache.size() > 160) orderCache.clear();
+            orderCache.put(key, perm);
+        }
+        for (int q = 0; q < n; q++) { int i = perm[q]; for (int pI = itP0[i]; pI < itP1[i]; pI++) r.recReplay(cv, pI); }
+    }
+
+    /** Ordem de pintura de todos os itens: seguem a ordem de chamada, e cada um traz antes de si (só quando preciso) os que estão mais longe da câmera. */
+    private int[] computeOrder(int n) {
+        ne = 0;
+        for (int i = 0; i < n; i++) {
+            if (!itBd[i]) continue;
+            for (int j = i + 1; j < n; j++) {
+                if (!itBd[j]) continue;
+                int f = farther(i, j);
+                if (f > 0) addEdge(i, j); else if (f < 0) addEdge(j, i);
+                else if (boxesNested(i, j)) addEdge(i, j);   // peça embutida em outra: vale a ordem de chamada
+            }
+        }
+        java.util.Arrays.fill(adjOff, 0, n + 1, 0); java.util.Arrays.fill(predOff, 0, n + 1, 0);
+        for (int e = 0; e < ne; e++) { adjOff[eFrom[e] + 1]++; predOff[eTo[e] + 1]++; }
+        for (int i = 0; i < n; i++) { adjOff[i + 1] += adjOff[i]; predOff[i + 1] += predOff[i]; }
+        System.arraycopy(adjOff, 0, adjFill, 0, n + 1);
+        for (int e = 0; e < ne; e++) adj[adjFill[eFrom[e]]++] = eTo[e];
+        System.arraycopy(predOff, 0, adjFill, 0, n + 1);
+        for (int i = 0; i < n; i++) for (int e = adjOff[i]; e < adjOff[i + 1]; e++) pred[adjFill[adj[e]]++] = i;   // predecessores de cada item em ordem crescente de índice
+        java.util.Arrays.fill(state, 0, n, (byte) 0);
+        int[] out = new int[n];
+        int placed = 0, sp0 = 0;
+        for (int s0 = 0; s0 < n; s0++) {
+            if (state[s0] != 0) continue;
+            stk[sp0] = s0; cur[s0] = predOff[s0]; state[s0] = 1; sp0++;
+            while (sp0 > 0) {
+                int nd = stk[sp0 - 1];
+                if (cur[nd] < predOff[nd + 1]) {
+                    int pr = pred[cur[nd]++];
+                    if (state[pr] == 0) { state[pr] = 1; cur[pr] = predOff[pr]; stk[sp0++] = pr; }   // (state 1 = ciclo: ignora a aresta)
+                } else { sp0--; state[nd] = 2; out[placed++] = nd; }
+            }
+        }
+        return out;
     }
 
     // ================================================================ carro
@@ -318,6 +477,12 @@ final class CarArt {
     }
 
     private void drawImpl(Canvas cv, float x, float y, float z, float yaw, Loadout lo, int slotColor, double now, boolean blink) {
+        beginSort();
+        try { drawImpl0(cv, x, y, z, yaw, lo, slotColor, now, blink); }
+        finally { flushSort(cv); }
+    }
+
+    private void drawImpl0(Canvas cv, float x, float y, float z, float yaw, Loadout lo, int slotColor, double now, boolean blink) {
         this.cv = cv; this.x = x; this.y = y; this.yaw = yaw;
         ancX = r.sx(x, y); ancY = r.sy(x, y, z);
         c = (float) Math.cos(yaw); s = (float) Math.sin(yaw);
@@ -530,6 +695,7 @@ final class CarArt {
         final int NI = ts.length, NJ = th.length;
         if (canX.length != NI * NJ) { canX = new float[NI * NJ]; canY = new float[NI * NJ]; canZ = new float[NI * NJ]; canSX = new float[NI * NJ]; canSY = new float[NI * NJ]; axX = new float[NI]; axY = new float[NI]; axZ = new float[NI]; }
         float xf = 0.335f * L, xr = -0.03f * L, zt = base + hb, hmax = 0.74f * hb + 0.22f, wmax = bw * 0.27f;
+        item(xr - 0.05f, xf + 0.05f, -wmax - 0.05f, wmax + 0.05f, zt - 0.05f, zt + hmax + 0.05f);
         for (int i = 0; i < NI; i++) {
             float t = ts[i], x = xf - (xf - xr) * t;          // t = 0 na frente (pé do para-brisa), 1 na cauda
             float sn = (float) Math.sin(Math.PI * Math.pow(t, 0.72));   // cume a ~38% da frente, cauda longa
@@ -722,6 +888,7 @@ final class CarArt {
     /** Nariz longo e fino de caça: fuselagem que afina até o radome pontudo, com sonda de pitot. */
     private void jetNose() {
         float xs = 0.31f * L, len = 2.92f, zc = base + hb * 0.39f;
+        item(xs - 0.05f, xs + len + 0.05f, -noseHW(0f) - 0.05f, noseHW(0f) + 0.05f, zc - noseHH(0f) - 0.05f, zc + noseHH(0f) + 0.05f);
         // nariz liso: seções de cantos arredondados que afinam até o radome (malha convexa: só as faces voltadas para a câmera)
         final int NI = 15, NJ = 20;
         if (nsX.length != (NI + 1) * NJ) { nsX = new float[(NI + 1) * NJ]; nsY = new float[(NI + 1) * NJ]; nsZ = new float[(NI + 1) * NJ]; nsSX = new float[(NI + 1) * NJ]; nsSY = new float[(NI + 1) * NJ]; nsAX = new float[NI + 1]; nsAY = new float[NI + 1]; nsAZ = new float[NI + 1]; }
@@ -1071,10 +1238,12 @@ final class CarArt {
             if (near) {
                 float face = y + side * 0.075f;
                 vcircle(w[0], face, hub, rr * 0.88f, 0xFF14141A);
+                ovSet(w[0] - rr, w[0] + rr, face, face, hub - rr, hub + rr);   // os raios giram: caixa fixa do disco
                 for (int k = 0; k < 10; k++) {   // raios (giram com o carro)
                     double a = k * Math.PI / 5 + 0.2 + a0; float cx = (float) Math.cos(a), cz = (float) Math.sin(a), px = -cz * rr * 0.04f, pz = cx * rr * 0.04f;
                     quadRaw(LC_RED, w[0] + px, face, hub + pz, w[0] - px, face, hub - pz, w[0] + cx * rr * 0.86f - px, face, hub + cz * rr * 0.86f - pz, w[0] + cx * rr * 0.86f + px, face, hub + cz * rr * 0.86f + pz);
                 }
+                ovOn = false;
                 vcircle(w[0], face, hub, rr * 0.2f, LC_RED);
                 vcircle(w[0], face, hub, rr * 0.12f, LC_BRASS);
                 vcircle(w[0], face, hub, rr * 0.05f, 0xFF3E2723);
@@ -1085,6 +1254,7 @@ final class CarArt {
         float p1x = -2.9f + cr * (float) Math.cos(th), p1z = hub + cr * (float) Math.sin(th);
         float p2x = -0.95f + cr * (float) Math.cos(th), p2z = hub + cr * (float) Math.sin(th);
         float dz = p2z - hub, xc = p2x + (float) Math.sqrt(1.5f * 1.5f - dz * dz);       // cruzeta: ponta da biela sobre o eixo do cilindro
+        ovSet(-3.5f, 2.0f, Math.min(y, yR) - 0.1f, Math.max(y, yR) + 0.1f, hub - 0.45f, hub + 0.45f);   // o mecanismo se move: uma caixa fixa para todas as peças
         cylG(1.0f, yR, hub, 1.75f, yR, hub, 0.2f, LC_BRASS, 0xFFE6C34A, 0xFF8D6E1C);       // cilindro de vapor
         box(hub + 0.2f, 1.3f, yR, 0.4f, 0.3f, 0.12f, LC_BRASS);                              // caixa de válvulas
         cylG(xc, yR, hub, 1.0f, yR, hub, 0.04f, CHROME, CHROME, CHROME);                    // haste do êmbolo (entra e sai do cilindro)
@@ -1093,6 +1263,7 @@ final class CarArt {
         cylG(p1x, yR, p1z, p2x, yR, p2z, 0.05f, STEEL, CHROME, CHROME);                      // biela de acoplamento
         cylG(p1x, y, p1z, p1x, yR, p1z, 0.05f, 0xFF455A64, 0xFF607D8B, 0xFF607D8B);          // pinos de manivela
         cylG(p2x, y, p2z, p2x, yR, p2z, 0.05f, 0xFF455A64, 0xFF607D8B, 0xFF607D8B);
+        ovOn = false;
         gloss = false;
         utility(side, near);
     }
@@ -1344,6 +1515,8 @@ final class CarArt {
 
     /** Quadrilátero com vértices em coordenadas locais (sem teste de face: quem chama já decidiu). */
     private void quadRaw(int color, float ax, float ay, float az, float bx, float by, float bz, float cx2, float cy2, float cz, float dx, float dy, float dz) {
+        item(Math.min(Math.min(ax, bx), Math.min(cx2, dx)), Math.max(Math.max(ax, bx), Math.max(cx2, dx)), Math.min(Math.min(ay, by), Math.min(cy2, dy)), Math.max(Math.max(ay, by), Math.max(cy2, dy)),
+                Math.min(Math.min(az, bz), Math.min(cz, dz)), Math.max(Math.max(az, bz), Math.max(cz, dz)));
         lp(ax, ay, az); float x0 = r.sx(ow[0], ow[1]), y0 = r.sy(ow[0], ow[1], ow[2]);
         lp(bx, by, bz); float x1 = r.sx(ow[0], ow[1]), y1 = r.sy(ow[0], ow[1], ow[2]);
         lp(cx2, cy2, cz); float x2 = r.sx(ow[0], ow[1]), y2 = r.sy(ow[0], ow[1], ow[2]);
@@ -1357,6 +1530,7 @@ final class CarArt {
     /** Cilindro de TUBE_N lados. axis 0: eixo ao longo de x, centrado em (cx,cy,cz) com comprimento len; axis 2: eixo vertical, base em cz e altura len. */
     private void tube(int axis, float cx, float cy, float cz, float len, float rad, int color, int capColor) {
         final int n = TUBE_N;
+        if (axis == 0) item(cx - len / 2f, cx + len / 2f, cy - rad, cy + rad, cz - rad, cz + rad); else item(cx - rad, cx + rad, cy - rad, cy + rad, cz, cz + len);
         for (int k = 0; k < n; k++) {
             double a = k * Math.PI * 2 / n;
             float ca = (float) Math.cos(a) * rad, sa = (float) Math.sin(a) * rad;
@@ -1386,6 +1560,7 @@ final class CarArt {
     private final float[] fcp = new float[20];
     /** Disco no plano frontal x = ox (faróis): só aparece quando a frente do carro está voltada para a câmera. */
     private void fcircle(float ox, float oy, float oz, float rad, int color) {
+        item(ox, ox, oy - rad, oy + rad, oz - rad, oz + rad);
         if (facing(1f, 0f, 0f) <= 0.001f) return;
         for (int k = 0; k < 10; k++) {
             double a = k * Math.PI / 5 + Math.PI / 10;
@@ -1833,6 +2008,7 @@ final class CarArt {
         final int n = 16;
         float dx = x1 - x0, dy = y1 - y0, dz = z1 - z0, dl = (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
         if (dl < 1e-5f) return;
+        item(Math.min(x0, x1) - rad, Math.max(x0, x1) + rad, Math.min(y0, y1) - rad, Math.max(y0, y1) + rad, Math.min(z0, z1) - rad, Math.max(z0, z1) + rad);
         dx /= dl; dy /= dl; dz /= dl;
         float ux = 0, uy = 0, uz = 1;
         if (Math.abs(dz) > 0.9f) { ux = 1; uz = 0; }
@@ -1873,6 +2049,7 @@ final class CarArt {
     /** Cilindro de raio rad e largura wid centrado em (ox, oy, mz); a banda de rodagem tem a cor tread e as faces a cor cap. */
     private void cylinderY(float ox, float oy, float wid, float rad, float mz, float side, int tread, int cap) {
         int n = CYL_N;
+        item(ox - rad, ox + rad, oy - wid / 2f, oy + wid / 2f, mz - rad, mz + rad);
         for (int k = 0; k < n; k++) {
             double a = k * Math.PI * 2 / n;
             float lx = ox + (float) Math.cos(a) * rad, lz = mz + (float) Math.sin(a) * rad;
@@ -2150,6 +2327,12 @@ final class CarArt {
     /** Vulcan: seis canos cilíndricos em torno de um eixo central, que giram (spinA) enquanto a arma dispara. */
     private void vulcanCluster(float ox, float oy, float zc, float k) {
         final int N = 6; final float R = 0.15f * k, rb = 0.062f * k, xa = ox + 0.1f * k, xb = ox + 1.45f * k;
+        final float rr = R + rb + 0.04f * k;   // os canos giram: todas as peças do conjunto usam a mesma caixa
+        ovBox[0] = xa - 0.12f * k; ovBox[1] = xb; ovBox[2] = oy - rr; ovBox[3] = oy + rr; ovBox[4] = zc - rr; ovBox[5] = zc + rr; ovOn = true;
+        try { vulcanBarrels(ox, oy, zc, k, N, R, rb, xa, xb); } finally { ovOn = false; }
+    }
+
+    private void vulcanBarrels(float ox, float oy, float zc, float k, final int N, final float R, final float rb, final float xa, final float xb) {
         float[] key = new float[N + 1]; int[] ord = new int[N + 1];
         for (int q = 0; q <= N; q++) {
             float ly = oy, lz = zc;

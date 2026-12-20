@@ -598,7 +598,25 @@ final class Renderer {
         for (int i = 0; i < n; i++) { sdx[i] = xy[i * 2]; sdy[i] = xy[i * 2 + 1]; }
         solid(cv, color, n);
     }
+    // ---- gravação: com recOn os polígonos sólidos não são desenhados e sim guardados (o CarArt os ordena por profundidade e depois os reproduz)
+    boolean recOn; int recN, recF;
+    float[] recXY = new float[16384]; int[] recC = new int[2048]; int[] recS = new int[2049];
+    void recReset() { recN = 0; recF = 0; recS[0] = 0; }
+    /** Desenha o polígono i da gravação (fora do modo de gravação). */
+    void recReplay(Canvas cv, int i) {
+        int o = recS[i], n = (recS[i + 1] - o) / 2;
+        for (int k = 0; k < n; k++) { sdx[k] = recXY[o + 2 * k]; sdy[k] = recXY[o + 2 * k + 1]; }
+        solid(cv, recC[i], n);
+    }
     private void solid(Canvas cv, int color, int n) {
+        if (recOn) {
+            if (recN + 2 >= recC.length) { recC = java.util.Arrays.copyOf(recC, recC.length * 2); recS = java.util.Arrays.copyOf(recS, recC.length + 1); }
+            if (recF + 2 * n > recXY.length) recXY = java.util.Arrays.copyOf(recXY, recXY.length * 2);
+            recC[recN] = color;
+            for (int i = 0; i < n; i++) { recXY[recF++] = sdx[i]; recXY[recF++] = sdy[i]; }
+            recN++; recS[recN] = recF;
+            return;
+        }
         float a2 = 0f, per = 0f;
         for (int i = 0; i < n; i++) {
             int j = i + 1 == n ? 0 : i + 1;

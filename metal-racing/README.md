@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v108
+- Ordem de pintura automática das peças dos veículos: cada peça é gravada, ordenada pela posição em relação à câmera (caixas delimitadoras) e pintada do fundo para a frente, com cache da ordem. Corrige peças do lado oculto ou encobertas que apareciam por cima das próximas (ilusão de transparência) no Pocket Rocket, locomotiva, F-14, Brutus, Guarani, Jacaré, triciclo, Thunder Titan, Tatra e Havoc (e demais veículos).
+
 ### v107
 - Nitro acumulável: o jogador guarda até 2 nitros. Se o nitro está ativo e há outro pronto, um novo toque no botão acumula o 2º: a chama passa de azul para amarelo‑alaranjado com núcleo azul (mais longa e mais larga), o aumento de velocidade sobe 50% em relação ao de 1 nitro e a duração sobe 50% (2,2 s → 3,3 s); o botão fica laranja enquanto o 2º nitro está ativo. O piloto automático (bots) não acumula.
 - Superfícies sólidas em todos os veículos: removidos halos e sobreposições translúcidas (cores opacas no lugar), e os polígonos passam por um desenho que fecha as frestas de anti‑aliasing entre as peças, de modo que o fundo não aparece através do carro.
