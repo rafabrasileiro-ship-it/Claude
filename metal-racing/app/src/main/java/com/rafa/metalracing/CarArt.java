@@ -200,9 +200,9 @@ final class CarArt {
             float hmin = Math.min(th[i], th[j]), ew = (i & 1) == 0 ? wid : len;
             if (hmin >= 0.28f && ew >= 0.55f) {
                 float bh = Math.min(0.08f, hmin * 0.14f) * zs, ah = Math.min(0.16f, hmin * 0.26f) * zs;
-                r.poly(cv, 0x2EFFFFFF, x3, y3, x2, y2, x2, y2 + bh, x3, y3 + bh);          // chanfro claro na aresta de cima
-                r.poly(cv, 0x2E000000, x0, y0, x1, y1, x1, y1 - ah, x0, y0 - ah);          // sombra de contato na base
-                if (hmin >= 0.5f && ew >= 1.2f) { r.poly(cv, 0x1A000000, x0, y0, x1, y1, x2, y2, x3, y3); r.texAt(cv, Renderer.T_PAINT, ancX, ancY, 0.5f * r.dp); }   // desgaste da pintura nas laterais maiores
+                r.poly(cv, Renderer.shade(side, lit * 0.85f * lm * 1.25f), x3, y3, x2, y2, x2, y2 + bh, x3, y3 + bh);          // chanfro claro na aresta de cima
+                r.poly(cv, Renderer.shade(side, lit * 0.85f * lm * 0.8f), x0, y0, x1, y1, x1, y1 - ah, x0, y0 - ah);          // sombra de contato na base
+                   // desgaste da pintura nas laterais maiores
             }
         }
         float slope = (hB - hF) / Math.max(0.01f, len);
@@ -213,17 +213,15 @@ final class CarArt {
         if (gloss && len >= 0.25f && wid >= 0.09f && Math.abs(hF - hB) < 0.01f) {
             // filete de reflexo metálico ao longo do comprimento, do lado voltado para a luz (canos, receptores, tanques, casulos)
             final float u0 = 0.24f, u1 = 0.40f;
-            r.poly(cv, 0x38FFFFFF, t0x + (t1x - t0x) * u0, t0y + (t1y - t0y) * u0, t3x + (t2x - t3x) * u0, t3y + (t2y - t3y) * u0,
+            r.poly(cv, Renderer.shade(top, tl * lm * 1.3f), t0x + (t1x - t0x) * u0, t0y + (t1y - t0y) * u0, t3x + (t2x - t3x) * u0, t3y + (t2y - t3y) * u0,
                     t3x + (t2x - t3x) * u1, t3y + (t2y - t3y) * u1, t0x + (t1x - t0x) * u1, t0y + (t1y - t0y) * u1);
         }
         if (len >= 0.9f && wid >= 0.9f) {
             // reflexo diagonal de luz sobre a tinta (faixa do lado +y para o lado -y) e desgaste
             float a0 = 0.10f, aw = 0.13f, ad = 0.38f;
-            r.poly(cv, 0x24FFFFFF, t0x + (t3x - t0x) * a0, t0y + (t3y - t0y) * a0, t0x + (t3x - t0x) * (a0 + aw), t0y + (t3y - t0y) * (a0 + aw),
+            r.poly(cv, Renderer.shade(top, tl * lm * 1.1f), t0x + (t3x - t0x) * a0, t0y + (t3y - t0y) * a0, t0x + (t3x - t0x) * (a0 + aw), t0y + (t3y - t0y) * (a0 + aw),
                     t1x + (t2x - t1x) * (a0 + aw + ad), t1y + (t2y - t1y) * (a0 + aw + ad), t1x + (t2x - t1x) * (a0 + ad), t1y + (t2y - t1y) * (a0 + ad));
             if (len * wid >= 1.6f) {
-                r.poly(cv, 0x14000000, t0x, t0y, t1x, t1y, t2x, t2y, t3x, t3y);
-                r.texAt(cv, Renderer.T_PAINT, ancX, ancY, 0.5f * r.dp);
             }
         }
     }
@@ -460,25 +458,23 @@ final class CarArt {
         if (sp.L > 4.3f && !sp.bed && sp.cargoEnd < -1f) { float m = (doorA + doorB) / 2f; vquad(m - 0.025f, m + 0.025f, oy, base + 0.12f, base + hb - 0.03f, seam); }
         // maçaneta (com sombra), realce nas juntas, tampa do tanque e friso do arco das rodas
         vquad(doorB - 0.45f, doorB - 0.25f, oy, base + hb * 0.7f, base + hb * 0.78f, CHROME);
-        vquad(doorB - 0.45f, doorB - 0.25f, oy, base + hb * 0.68f, base + hb * 0.7f, 0x66000000);
-        vquad(doorA + 0.025f, doorA + 0.045f, oy, base + 0.12f, base + hb - 0.03f, 0x30FFFFFF);
-        vquad(doorB + 0.025f, doorB + 0.045f, oy, base + 0.12f, base + hb - 0.03f, 0x30FFFFFF);
+        vquad(doorB - 0.45f, doorB - 0.25f, oy, base + hb * 0.68f, base + hb * 0.7f, Renderer.shade(body, 0.4f));
+        vquad(doorA + 0.025f, doorA + 0.045f, oy, base + 0.12f, base + hb - 0.03f, Renderer.shade(body, 0.7f));
+        vquad(doorB + 0.025f, doorB + 0.045f, oy, base + 0.12f, base + hb - 0.03f, Renderer.shade(body, 0.7f));
         vquad(doorA - 0.5f, doorA - 0.3f, oy, base + hb * 0.55f, base + hb * 0.68f, 0xFF90A4AE);   // tampa do tanque
         vquad(doorA - 0.46f, doorA - 0.34f, oy, base + hb * 0.58f, base + hb * 0.65f, 0xFF37474F);
         for (float a : sp.axles) { float ax = a * L, rw = sp.wheelR * 0.62f, top = base - sp.ride + sp.wheelR + 0.10f; if (top > base + 0.05f && top < base + hb * 0.9f) vquad(ax - rw - 0.04f, ax + rw + 0.04f, oy, top, top + 0.05f, Renderer.shade(body, 0.7f)); }
         // superfície: linha de caráter, reflexo da chapa, respingos de lama, riscos e amassados (determinísticos por modelo)
         vquad(-0.44f * L, 0.44f * L, oy, base + hb * 0.60f, base + hb * 0.625f, Renderer.shade(body, 1.35f));
-        vquad(-0.44f * L, 0.44f * L, oy, base + hb * 0.575f, base + hb * 0.60f, 0x30000000);
-        vquad(doorA + 0.12f, doorB - 0.12f, oy, base + hb * 0.80f, base + hb * 0.90f, 0x16FFFFFF);
-        vquad(doorA + 0.12f, doorB - 0.12f, oy, base + hb * 0.30f, base + hb * 0.36f, 0x14000000);              // painel da porta
-        vquad(-0.46f * L, 0.46f * L, oy, base + 0.10f, base + 0.24f, 0x3A3B2A1A);                              // faixa de lama na saia
+        vquad(-0.44f * L, 0.44f * L, oy, base + hb * 0.575f, base + hb * 0.60f, Renderer.shade(body, 0.8f));
+        
+        vquad(doorA + 0.12f, doorB - 0.12f, oy, base + hb * 0.30f, base + hb * 0.36f, Renderer.shade(body, 0.9f));              // painel da porta
+        vquad(-0.46f * L, 0.46f * L, oy, base + 0.10f, base + 0.24f, Renderer.shade(body, 0.62f));                              // faixa de lama na saia
         int h = ch.name.hashCode() * 31 + ch.shape;
         for (int q = 0; q < 7; q++) {
             h = h * 1103515245 + 12345; float u = ((h >>> 8) & 1023) / 1023f; h = h * 1103515245 + 12345; float v = ((h >>> 8) & 1023) / 1023f;
             float px = (-0.42f + 0.84f * u) * L, pz = base + 0.14f + v * (hb - 0.3f);
-            if (q < 3) vquad(px, px + 0.22f + 0.18f * v, oy, pz, pz + 0.025f, 0x38FFFFFF);                     // risco claro
-            else if (q < 5) vquad(px, px + 0.16f, oy, pz, pz + 0.07f, 0x1E000000);                              // mancha escura
-            else vquad(px, px + 0.1f, oy, base + 0.1f, base + 0.1f + 0.1f * v + 0.06f, 0x4A4A3322);              // respingo de lama
+            // (sem marcas translúcidas sobre a lataria)
         }
         detailSide(oy);
     }
@@ -610,7 +606,7 @@ final class CarArt {
             if (!roof && !sp.armored && (tilt || (wind ? frontNear : !frontNear))) {   // reflexo do céu no vidro (faixas claras inclinadas)
                 for (int g = 0; g < 2; g++) {
                     float y0 = -gwid * (0.34f - g * 0.22f), y1 = y0 + gwid * (g == 0 ? 0.13f : 0.06f);
-                    quad(g == 0 ? 0x38FFFFFF : 0x26FFFFFF, xa, y1, zt + hB + 0.012f, xb, y1, zt + hF + 0.012f, xb, y0, zt + hF + 0.012f, xa, y0, zt + hB + 0.012f);
+                    quad(g == 0 ? 0xFF3F6D96 : 0xFF38607F, xa, y1, zt + hB + 0.012f, xb, y1, zt + hF + 0.012f, xb, y0, zt + hF + 0.012f, xa, y0, zt + hB + 0.012f);
                 }
             }
             if (!roof && wind && !sp.armored) {
@@ -992,21 +988,21 @@ final class CarArt {
         float cx = -2.8f, cw = bw - 0.1f, tail = -0.5f * L;
         if (frontNear) rearWeapon(tail);
         box(base + 0.12f, cx, 0, 2.05f, bw, 0.2f, 0xFF1E1E24);
-        box(base + 0.3f, cx, 0, 2.0f, cw, 2.4f, LC_BLUE);
+        box(base + 0.3f, cx, 0, 2.0f, cw, 2.64f, LC_BLUE);
         for (int sd = -1; sd <= 1; sd += 2) if (sd == ns) {
             float yy = sd * (cw / 2f + 0.012f);
-            vquad(cx - 0.75f, cx - 0.15f, yy, base + 1.5f, base + 2.5f, 0xFF102030);              // janelas altas
-            vquad(cx + 0.05f, cx + 0.65f, yy, base + 1.5f, base + 2.5f, 0xFF102030);
-            vquad(cx - 0.9f, cx + 0.9f, yy, base + 2.54f, base + 2.58f, LC_BRASS);
+            vquad(cx - 0.75f, cx - 0.15f, yy, base + 1.5f, base + 2.74f, 0xFF102030);              // janelas altas
+            vquad(cx + 0.05f, cx + 0.65f, yy, base + 1.5f, base + 2.74f, 0xFF102030);
+            vquad(cx - 0.9f, cx + 0.9f, yy, base + 2.78f, base + 2.82f, LC_BRASS);
             vquad(cx - 0.9f, cx + 0.9f, yy, base + 0.5f, base + 1.2f, LC_RED);
             vquad(cx - 0.92f, cx + 0.92f, yy, base + 0.35f, base + 0.39f, LC_BRASS);
         }
         fquad(tail + 0.02f, -0.7f, 0.7f, base + 0.5f, base + 1.3f, LC_RED);
         for (int sd = -1; sd <= 1; sd += 2) glow(base + 0.45f, tail + 0.02f, sd * 0.7f, 0.08f, 0.2f, 0.14f, 0xFFFFB300, 1.25f);
-        box(base + 2.7f, cx, 0, 2.35f, cw + 0.2f, 0.12f, LC_RED);                                    // teto vermelho
-        box(base + 2.82f, cx, 0, 2.15f, cw - 0.1f, 0.05f, Renderer.shade(LC_RED, 1.15f));
-        for (int sx = -1; sx <= 1; sx += 2) for (int sd = -1; sd <= 1; sd += 2) post(cx + sx * 0.9f, sd * (cw / 2f - 0.05f), base + 2.7f, base + 2.7f, 0.04f, LC_BRASS, LC_BRASS);
-        heavyWeapon(cx, base + 2.87f);
+        box(base + 2.94f, cx, 0, 2.35f, cw + 0.2f, 0.12f, LC_RED);                                    // teto vermelho
+        box(base + 3.06f, cx, 0, 2.15f, cw - 0.1f, 0.05f, Renderer.shade(LC_RED, 1.15f));
+        for (int sx = -1; sx <= 1; sx += 2) for (int sd = -1; sd <= 1; sd += 2) post(cx + sx * 0.9f, sd * (cw / 2f - 0.05f), base + 2.94f, base + 2.94f, 0.04f, LC_BRASS, LC_BRASS);
+        heavyWeapon(cx, base + 3.11f);
         if (!frontNear) rearWeapon(tail);
         box(base + 0.08f, tail + 0.15f, 0, 0.35f, 0.25f, 0.12f, GUN_DARK);                         // engate
     }
@@ -1015,32 +1011,32 @@ final class CarArt {
         float zc = base + 1.2f;
         gloss = true;
         box(base + 0.12f, 0.35f, 0, 4.6f, bw, 0.25f, 0xFF1E1E24);                                 // chassi sob a caldeira
-        cylG(-1.8f, 0, zc, 2.55f, 0, zc, 0.62f, LC_BLACK, 0xFF2A2A33, 0xFF111116);                // caldeira
+        cylG(-1.8f, 0, zc, 2.55f, 0, zc, 0.775f, LC_BLACK, 0xFF2A2A33, 0xFF111116);                // caldeira
         noCap = true;
-        for (int k = 0; k < 6; k++) { float bx = -1.3f + k * 0.65f; cylG(bx, 0, zc, bx + 0.1f, 0, zc, 0.645f, LC_BRASS, LC_BRASS, LC_BRASS); }   // cintas de latão (sem tampas)
+        for (int k = 0; k < 6; k++) { float bx = -1.3f + k * 0.65f; cylG(bx, 0, zc, bx + 0.1f, 0, zc, 0.80f, LC_BRASS, LC_BRASS, LC_BRASS); }   // cintas de latão (sem tampas)
         noCap = false;
-        cylG(-1.8f, 0, zc + 0.5f, 2.3f, 0, zc + 0.5f, 0.03f, LC_BRASS, LC_BRASS, LC_BRASS);       // corrimão
-        cylG(2.5f, 0, zc, 3.1f, 0, zc, 0.67f, 0xFF121217, 0xFF2A2A33, 0xFF16161C);                // caixa de fumaça
-        post(-0.6f, 0, zc + 0.5f, zc + 0.78f, 0.26f, LC_BRASS, 0xFFE6C34A);                        // domo de vapor
-        post(-0.6f, 0, zc + 0.78f, zc + 0.95f, 0.15f, LC_BRASS, 0xFFE6C34A);
-        post(1.0f, 0, zc + 0.5f, zc + 0.8f, 0.24f, LC_BLUE, LC_BLUE);                              // domo de areia
-        post(1.0f, 0, zc + 0.8f, zc + 0.9f, 0.15f, LC_BLUE, LC_BRASS);
+        cylG(-1.8f, 0, zc + 0.65f, 2.3f, 0, zc + 0.65f, 0.03f, LC_BRASS, LC_BRASS, LC_BRASS);       // corrimão
+        cylG(2.5f, 0, zc, 3.1f, 0, zc, 0.83f, 0xFF121217, 0xFF2A2A33, 0xFF16161C);                // caixa de fumaça
+        post(-0.6f, 0, zc + 0.65f, zc + 0.93f, 0.26f, LC_BRASS, 0xFFE6C34A);                        // domo de vapor
+        post(-0.6f, 0, zc + 0.93f, zc + 1.1f, 0.15f, LC_BRASS, 0xFFE6C34A);
+        post(1.0f, 0, zc + 0.65f, zc + 0.95f, 0.24f, LC_BLUE, LC_BLUE);                              // domo de areia
+        post(1.0f, 0, zc + 0.95f, zc + 1.05f, 0.15f, LC_BLUE, LC_BRASS);
         float[] fr = {0.16f, 0.17f, 0.2f, 0.26f, 0.34f, 0.44f, 0.55f};
-        for (int i = 0; i < fr.length; i++) { float z0 = zc + 0.55f + i * 0.17f; post(2.35f, 0, z0, z0 + 0.19f, fr[i], i < 3 ? 0xFF101014 : 0xFF1C1C22, i == fr.length - 1 ? 0xFF050507 : 0xFF1C1C22); }
-        post(2.35f, 0, zc + 1.7f, zc + 1.74f, 0.58f, LC_BRASS, 0xFF050507);
-        post(1.8f, 0, zc + 0.5f, zc + 0.65f, 0.025f, LC_BRASS, LC_BRASS);                          // sino
-        post(1.8f, 0, zc + 0.65f, zc + 0.8f, 0.09f, LC_BRASS, LC_BRASS);
+        for (int i = 0; i < fr.length; i++) { float z0 = zc + 0.7f + i * 0.17f; post(2.35f, 0, z0, z0 + 0.19f, fr[i], i < 3 ? 0xFF101014 : 0xFF1C1C22, i == fr.length - 1 ? 0xFF050507 : 0xFF1C1C22); }
+        post(2.35f, 0, zc + 1.85f, zc + 1.89f, 0.58f, LC_BRASS, 0xFF050507);
+        post(1.8f, 0, zc + 0.65f, zc + 0.8f, 0.025f, LC_BRASS, LC_BRASS);                          // sino
+        post(1.8f, 0, zc + 0.8f, zc + 0.95f, 0.09f, LC_BRASS, LC_BRASS);
         gloss = false;
     }
 
     private void locoFront() {
         float zc = base + 1.2f, tipX = 0.5f * L, bx = 2.95f, hw = bw / 2f, zb = base - 0.1f, ht = tipX - bx;
         // caixa do farol azul com lente grande
-        box(zc + 0.7f, 2.95f, 0, 0.5f, 0.5f, 0.1f, LC_BLUE);
-        box(zc + 0.8f, 2.95f, 0, 0.42f, 0.42f, 0.5f, LC_BLUE);
-        box(zc + 1.3f, 2.95f, 0, 0.5f, 0.5f, 0.07f, LC_BRASS);
-        glow(zc + 0.9f, 3.12f, 0, 0.04f, 0.3f, 0.3f, 0xFFFFF59D, 1.4f);
-        if (frontNear) { fhalo(3.18f, 0, zc + 1.05f, 0.6f, 0.6f, 0x30FFF59D); fcircle(3.17f, 0, zc + 1.05f, 0.18f, 0xFFFFF9C4); }
+        box(zc + 0.85f, 2.95f, 0, 0.5f, 0.5f, 0.1f, LC_BLUE);
+        box(zc + 0.95f, 2.95f, 0, 0.42f, 0.42f, 0.5f, LC_BLUE);
+        box(zc + 1.45f, 2.95f, 0, 0.5f, 0.5f, 0.07f, LC_BRASS);
+        glow(zc + 1.05f, 3.12f, 0, 0.04f, 0.3f, 0.3f, 0xFFFFF59D, 1.4f);
+        if (frontNear) { fhalo(3.18f, 0, zc + 1.2f, 0.6f, 0.6f, 0x30FFF59D); fcircle(3.17f, 0, zc + 1.2f, 0.18f, 0xFFFFF9C4); }
         // limpa-trilhos: triângulo visto de cima (ponta à frente) e plano inclinado a 45° visto de lado
         int pb = Renderer.shade(LC_BLUE, 1.08f);
         if (facing(0.7071f, 0f, 0.7071f) > 0f) {
@@ -1053,7 +1049,7 @@ final class CarArt {
         if (facing(0.74f, 0.66f, 0f) > 0f) quadRaw(Renderer.shade(LC_BLUE, 0.8f), tipX, 0, zb, bx, hw, zb, bx, hw, zb + ht, tipX, 0, zb);
         if (facing(0.74f, -0.66f, 0f) > 0f) quadRaw(Renderer.shade(LC_BLUE, 0.65f), tipX, 0, zb, bx, -hw, zb, bx, -hw, zb + ht, tipX, 0, zb);
         box(base + 0.5f, 3.0f, 0, 0.1f, bw, 0.2f, LC_RED);
-        if (frontNear) { fcircle(3.115f, 0, zc, 0.38f, 0xFF050507); fcircle(3.12f, 0, zc, 0.22f, LC_BRASS); fcircle(3.125f, 0, zc, 0.15f, LC_BLUE); fcircle(3.13f, 0, zc, 0.06f, 0xFFECEFF1); }
+        if (frontNear) { fcircle(3.115f, 0, zc, 0.48f, 0xFF050507); fcircle(3.12f, 0, zc, 0.28f, LC_BRASS); fcircle(3.125f, 0, zc, 0.19f, LC_BLUE); fcircle(3.13f, 0, zc, 0.08f, 0xFFECEFF1); }
         frontWeapon(tipX - 0.6f, base + 0.7f);
     }
 
@@ -1524,14 +1520,14 @@ final class CarArt {
                 if (!frontNear) {   // parede traseira: vidro, moldura e para-lama de lama
                     fquad(xa - 0.004f, -0.78f, 0.78f, zt + 0.5f, zt + 1.28f, Renderer.shade(body, 0.55f));
                     fquad(xa - 0.008f, -0.72f, 0.72f, zt + 0.56f, zt + 1.22f, GLASS);
-                    fquad(xa - 0.012f, -0.6f, -0.3f, zt + 0.7f, zt + 1.2f, 0x28FFFFFF);
+                    fquad(xa - 0.012f, -0.6f, -0.3f, zt + 0.7f, zt + 1.2f, 0xFF2C4560);
                 }
             } else if (glass) {
                 float t = 0.35f, px = xa + (xb - xa) * t, pz = zt + hB + (hF - hB) * t;
                 strip(px - 0.03f, px + 0.03f, -gwid * 0.15f, gwid * 0.2f, pz + 0.01f, pz + 0.01f, 0xFF212121);   // limpador
                 float u0 = 0.08f, u1 = 0.92f, za = zt + hB + (hF - hB) * u0 + 0.012f, zb = zt + hB + (hF - hB) * u1 + 0.012f, xa0 = xa + (xb - xa) * u0, xb0 = xa + (xb - xa) * u1;
-                quad(0x30FFFFFF, xa0, -0.95f, za, xa0, -0.62f, za, xb0, -0.2f, zb, xb0, -0.53f, zb);         // reflexo diagonal no vidro
-                quad(0x1CFFFFFF, xa0, -0.45f, za, xa0, -0.33f, za, xb0, 0.08f, zb, xb0, -0.04f, zb);
+                quad(0xFF2C4560, xa0, -0.95f, za, xa0, -0.62f, za, xb0, -0.2f, zb, xb0, -0.53f, zb);         // reflexo diagonal no vidro
+                quad(0xFF273F58, xa0, -0.45f, za, xa0, -0.33f, za, xb0, 0.08f, zb, xb0, -0.04f, zb);
                 // colunas A
                 for (int sd = -1; sd <= 1; sd += 2) quad(Renderer.shade(body, 0.75f), xa0, sd * (gwid / 2f - 0.01f), za, xa0, sd * (gwid / 2f - 0.1f), za, xb0, sd * (gwid / 2f - 0.1f), zb, xb0, sd * (gwid / 2f - 0.01f), zb);
             }
@@ -1545,8 +1541,8 @@ final class CarArt {
         float wa = -0.12f, wb = 1.02f, wz0 = zt + 0.52f, wz1 = zt + 1.36f;
         vquad(wa - 0.06f, wb + 0.06f, oy, wz0 - 0.06f, wz1 + 0.06f, frame);                    // porta: moldura e vidro
         vquad(wa, wb, oy, wz0, wz1, GLASS);
-        quad(0x30FFFFFF, wa + 0.12f, oy, wz0, wa + 0.34f, oy, wz0, wa + 0.64f, oy, wz1, wa + 0.42f, oy, wz1);
-        quad(0x1CFFFFFF, wa + 0.5f, oy, wz0, wa + 0.6f, oy, wz0, wa + 0.9f, oy, wz1, wa + 0.8f, oy, wz1);
+        quad(0xFF2C4560, wa + 0.12f, oy, wz0, wa + 0.34f, oy, wz0, wa + 0.64f, oy, wz1, wa + 0.42f, oy, wz1);
+        quad(0xFF273F58, wa + 0.5f, oy, wz0, wa + 0.6f, oy, wz0, wa + 0.9f, oy, wz1, wa + 0.8f, oy, wz1);
         vquad(-0.98f, -0.34f, oy, zt + 0.66f, zt + 1.26f, frame);                              // janelinha traseira
         vquad(-0.93f, -0.39f, oy, zt + 0.71f, zt + 1.21f, GLASS);
         vquad(-0.24f, -0.20f, oy, base + 0.12f, zt + 1.4f, seam);                               // costuras da porta

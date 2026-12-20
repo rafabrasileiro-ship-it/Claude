@@ -89,7 +89,7 @@ final class Race {
     }
 
     /** Velocidade mínima de entrada para completar o looping (contato garantido no topo da hélice). */
-    float screwVmin() { return Track.screwVmin(26f * pl.gravity); }
+    float screwVmin() { return Track.screwVmin(26f * pl.gravity, track.screwTurns); }
     float loopVmin() { return Track.loopVmin(26f * pl.gravity); }
 
     Car byId(int id) { for (Car c : cars) if (c.id == id) return c; return null; }

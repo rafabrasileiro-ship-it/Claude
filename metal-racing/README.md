@@ -88,6 +88,11 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v105
+- Locomotiva: cilindro da caldeira 25% mais largo (domos, chaminé, farol e placa acompanham); cabine 10% mais alta; faíscas das rodas de aço muito mais intensas (agora também em linha reta, mais fortes ao derrapar).
+- Veículos sem transparência: reflexos, marcas de desgaste, sombras e vincos translúcidos da lataria e dos vidros viraram cores opacas.
+- Parafuso das pistas da campanha: alterna 1 e 2 voltas entre os circuitos.
+
 ### v104
 - Prévia dos veículos no menu de escolha 1,9x maior por padrão (o zoom de 1x a 3x parte desse tamanho).
 - Guarani 6x6: nitro/afterburner e jump jets não são mais desenhados nas laterais.

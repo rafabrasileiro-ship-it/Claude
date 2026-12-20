@@ -178,7 +178,7 @@ final class Renderer {
     void popup(float x, float y, String t, int c) { Pop q = new Pop(); q.x = x; q.y = y; q.text = t; q.color = c; q.life = 1.4f; pops.add(q); if (pops.size() > 12) pops.remove(0); }
 
     void spark(float x, float y, float z, int color, float vx, float vy, float life, float size) {
-        if (fx.size() > 260) return;
+        if (fx.size() > 400) return;
         Fx q = newFx(); q.x = x; q.y = y; q.z = z; q.vx = vx; q.vy = vy; q.vz = 1.5f + rnd.nextFloat() * 2; q.max = q.life = life; q.size = size; q.color = color; fx.add(q);
     }
 
@@ -1051,7 +1051,7 @@ final class Renderer {
 
     private void screwPt(Track t, float x, float u) {
         int i = t.screwIdx;
-        Track.screwFrame(x, u, t.screwDir, scf);
+        Track.screwFrame(x, u, t.screwDir, t.screwTurns, scf);
         lpx = t.px[i] + t.tx[i] * scf[0] + t.nx[i] * scf[1];
         lpy = t.py[i] + t.ty[i] * scf[0] + t.ny[i] * scf[1];
         lpz = scf[2];
@@ -1060,7 +1060,7 @@ final class Renderer {
     /** Fita do parafuso: mesma tela de metal do looping, mas girando em torno do eixo da reta. */
     private void drawScrew(Canvas cv, Track t) {
         int i = t.screwIdx;
-        float hw = t.halfW, L = Track.SCREW_LEN;
+        float hw = t.halfW, L = Track.screwLen(t.screwTurns);
         float mx = t.px[i] + t.tx[i] * L * 0.5f, my = t.py[i] + t.ty[i] * L * 0.5f;
         float cx = sx(mx, my), cy = sy(mx, my, Track.SCREW_R);
         if (cx < -60 * S || cx > W + 60 * S || cy < -50 * S || cy > H + 50 * S) return;
@@ -1114,7 +1114,7 @@ final class Renderer {
     /** Carro no parafuso: frente = tangente da trajetória, teto = normal da fita (quadro de Track.screwFrame levado para o mundo). */
     private void drawScrewCar(Canvas cv, Track t, float x, float y, float z, float yaw, Car c, double now) {
         int i = t.screwIdx;
-        Track.screwFrame(c.screwX, 0f, t.screwDir, scf);
+        Track.screwFrame(c.screwX, 0f, t.screwDir, t.screwTurns, scf);
         aT[0] = t.tx[i] * scf[3] + t.nx[i] * scf[4]; aT[1] = t.ty[i] * scf[3] + t.ny[i] * scf[4]; aT[2] = scf[5];
         aU[0] = t.nx[i] * scf[7]; aU[1] = t.ny[i] * scf[7]; aU[2] = scf[8];
         aN[0] = aU[1] * aT[2] - aU[2] * aT[1]; aN[1] = aU[2] * aT[0] - aU[0] * aT[2]; aN[2] = aU[0] * aT[1] - aU[1] * aT[0];
@@ -1553,7 +1553,7 @@ final class Renderer {
     /** Ponta do escapamento i (0/1) em coordenadas locais do carro (já multiplicadas pela escala): {x, y, z, vertical?1:0}. */
     private float[] exhaustTip(CarArt.Spec sp, boolean tractor, boolean hover, int i, float[] o) {
         float k = CarArt.SCALE, sd = i == 0 ? 1f : -1f;
-        if (sp.loco) { o[0] = 2.35f * k; o[1] = 0f; o[2] = (sp.ride + 2.85f) * k; o[3] = 1f; }
+        if (sp.loco) { o[0] = 2.35f * k; o[1] = 0f; o[2] = (sp.ride + 3.0f) * k; o[3] = 1f; }
         else if (tractor) { o[0] = (sp.gh[0][0] * sp.L - 0.2f) * k; o[1] = sd * 0.36f * k; o[2] = (sp.ride + sp.hb + sp.gh[0][1] + 0.4f) * k; o[3] = 1f; }
         else if (hover) { o[0] = (-0.5f * sp.L - 0.1f) * k; o[1] = sd * sp.W * 0.22f * k; o[2] = (sp.ride + 0.15f) * k; o[3] = 0f; }
         else { o[0] = (-0.5f * sp.L - 0.19f) * k; o[1] = sd * sp.W * 0.28f * k; o[2] = sp.ride * k; o[3] = 0f; }
@@ -1586,19 +1586,20 @@ final class Renderer {
     /** Fumaça cinza dos pneus traseiros, só em derrapagem (em todos os veículos de rodas). */
     private void tireSmoke(Car c, float x, float y, float z, float yaw) {
         int sh = c.ch.shape;
-        if (sh == Catalog.SH_JET || sh == Catalog.SH_HOVER || !c.grounded || c.speed() < 12f || c.lateralSlip < 7f || fx.size() > 330) return;
+        if (sh == Catalog.SH_LOCO) { if (!c.grounded || c.speed() < 6f || fx.size() > 400) return; }   // rodas de aço faíscam em qualquer velocidade, mais forte ao derrapar
+        else if (sh == Catalog.SH_JET || sh == Catalog.SH_HOVER || !c.grounded || c.speed() < 12f || c.lateralSlip < 7f || fx.size() > 330) return;
         CarArt.Spec sp = CarArt.spec(c.ch);
         float k = CarArt.SCALE, cs = (float) Math.cos(yaw), sn = (float) Math.sin(yaw);
         if (sh == Catalog.SH_LOCO) {   // rodas de aço: nada de fumaça de pneu, só faíscas raspando no asfalto
-            float inten = Math.min(1.6f, (c.lateralSlip - 5f) / 6f);
+            float inten = Math.max(Math.min(2f, (c.lateralSlip - 5f) / 5f), 0.25f + Math.min(0.3f, c.speed() / 150f));
             float[] axs = {-2.9f, -0.95f};
             for (int sd = -1; sd <= 1; sd += 2) for (float axl : axs) {
-                if (rnd.nextFloat() > 0.9f * inten) continue;
+                if (rnd.nextFloat() > 1.4f * inten + 0.15f) continue;
                 float lx = axl * k, ly = sd * (sp.W * 0.5f + 0.1f) * k;
                 float px = x + cs * lx - sn * ly, py = y + sn * lx + cs * ly;
-                for (int n = 0; n < 2; n++) {
+                for (int n = 0; n < 6; n++) {
                     int col = rnd.nextInt(3) == 0 ? 0xFFFFFFFF : rnd.nextBoolean() ? 0xFFFFD54F : 0xFFFF9100;
-                    spark(px, py, 0.15f, col, c.vx * 0.3f + (rnd.nextFloat() - 0.5f) * 7f + sd * -sn * 2f, c.vy * 0.3f + (rnd.nextFloat() - 0.5f) * 7f + sd * cs * 2f, 0.25f + rnd.nextFloat() * 0.3f, 0.1f + rnd.nextFloat() * 0.08f);
+                    spark(px, py, 0.15f, col, c.vx * 0.3f + (rnd.nextFloat() - 0.5f) * 12f + sd * -sn * 4f, c.vy * 0.3f + (rnd.nextFloat() - 0.5f) * 12f + sd * cs * 4f, 0.3f + rnd.nextFloat() * 0.45f, 0.14f + rnd.nextFloat() * 0.12f);
                 }
             }
             return;

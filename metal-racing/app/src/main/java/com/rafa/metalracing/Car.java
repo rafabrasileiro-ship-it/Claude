@@ -517,7 +517,7 @@ final class Car {
 
     private void screwPos(Track tr, float sx_) {
         int i = tr.screwIdx;
-        Track.screwFrame(sx_, loopLat, tr.screwDir, sf);
+        Track.screwFrame(sx_, loopLat, tr.screwDir, tr.screwTurns, sf);
         x = tr.px[i] + tr.tx[i] * sf[0] + tr.nx[i] * sf[1];
         y = tr.py[i] + tr.ty[i] * sf[0] + tr.ny[i] * sf[1];
         z = sf[2];
@@ -540,15 +540,15 @@ final class Car {
     private void stepScrew(float dt, Track tr, float g) {
         final float R = Track.SCREW_R;
         wantNitro = wantJet = false;
-        float sx_ = screwX, phi = Track.screwPhi(sx_), pd = Track.screwPhiD(sx_), cs = (float) Math.cos(phi);
+        float sx_ = screwX, phi = Track.screwPhi(sx_, tr.screwTurns), pd = Track.screwPhiD(sx_, tr.screwTurns), cs = (float) Math.cos(phi);
         float lh = (float) Math.sqrt(1f + R * R * pd * pd), kap = R * pd * pd / (1f + R * R * pd * pd);
         float v2 = loopV * loopV - 2f * g * R * (1f - cs);
         if (v2 <= 4f || v2 * kap + g * cs < 0f) { detachScrew(tr, Math.max(0f, v2)); return; }
         float v = (float) Math.sqrt(v2);
         sx_ += v / lh * dt;
         int i = tr.screwIdx;
-        if (sx_ >= Track.SCREW_LEN) {   // completou: segue na mesma reta, na mesma posição lateral
-            x = tr.px[i] + tr.tx[i] * Track.SCREW_LEN + tr.nx[i] * loopLat; y = tr.py[i] + tr.ty[i] * Track.SCREW_LEN + tr.ny[i] * loopLat;
+        if (sx_ >= Track.screwLen(tr.screwTurns)) {   // completou: segue na mesma reta, na mesma posição lateral
+            x = tr.px[i] + tr.tx[i] * Track.screwLen(tr.screwTurns) + tr.nx[i] * loopLat; y = tr.py[i] + tr.ty[i] * Track.screwLen(tr.screwTurns) + tr.ny[i] * loopLat;
             yaw = (float) Math.atan2(tr.ty[i], tr.tx[i]);
             inLoop = false; onScrew = false; loopDone = true; screwX = 0f;
             z = 0f; pitch = 0f; grounded = true; vz = 0f; climb = 0f;
@@ -563,7 +563,7 @@ final class Car {
     private void detachScrew(Track tr, float v2) {
         int i = tr.screwIdx;
         float v = (float) Math.sqrt(v2);
-        Track.screwFrame(screwX, loopLat, tr.screwDir, sf);
+        Track.screwFrame(screwX, loopLat, tr.screwDir, tr.screwTurns, sf);
         vx = (tr.tx[i] * sf[3] + tr.nx[i] * sf[4]) * v;
         vy = (tr.ty[i] * sf[3] + tr.ny[i] * sf[4]) * v;
         vz = sf[5] * v;
