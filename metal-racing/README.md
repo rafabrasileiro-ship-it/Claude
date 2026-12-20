@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v109
+- Revertido o desenho dos veículos para o da v107: a ordenação automática de peças da v108 causava peças sumindo e o carro piscando.
+
 ### v108
 - Ordem de pintura automática das peças dos veículos: cada peça é gravada, ordenada pela posição em relação à câmera (caixas delimitadoras) e pintada do fundo para a frente, com cache da ordem. Corrige peças do lado oculto ou encobertas que apareciam por cima das próximas (ilusão de transparência) no Pocket Rocket, locomotiva, F-14, Brutus, Guarani, Jacaré, triciclo, Thunder Titan, Tatra e Havoc (e demais veículos).
 
