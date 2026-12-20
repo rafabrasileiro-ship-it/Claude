@@ -88,6 +88,10 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v99
+- Hauler 4x4 guardado no APK (oculto na loja e nos bots; saves migram para o novo carro).
+- Novo blindado "Guarani 6x6": camuflagem verde/marrom/areia, nariz inclinado com chapa antiderrapante, três eixos de pneus grandes, grade do radiador, faróis, espelhos, antena e torre remota no teto.
+
 ### v98
 - Rustbucket guardado no APK (oculto na loja e nos bots; saves migram para o novo carro).
 - Nova locomotiva a vapor "Steam Baron" (carro inicial no lugar do Rustbucket): caldeira com cintas de latão, chaminé em funil que solta fumaça, domos, sino, farol azul, rodas motrizes vermelhas com bielas, cabine de teto vermelho, tender com lenha e limpa-trilhos azul.

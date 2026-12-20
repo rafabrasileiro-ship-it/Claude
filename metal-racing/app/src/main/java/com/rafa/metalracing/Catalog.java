@@ -28,7 +28,7 @@ final class Catalog {
     }
 
     static final int SH_CLASSIC = 0, SH_HATCH = 1, SH_SEDAN = 2, SH_PICKUP = 3, SH_SUV = 4,
-            SH_BUGGY = 5, SH_MUSCLE = 6, SH_WEDGE = 7, SH_TRUCK = 8, SH_HALFTRACK = 9, SH_HOVER = 10, SH_JET = 11, SH_TRACTOR = 12, SH_MAVERICK = 13, SH_OPALA = 14, SH_TRIKE = 15, SH_DRILL = 16, SH_LOCO = 17;
+            SH_BUGGY = 5, SH_MUSCLE = 6, SH_WEDGE = 7, SH_TRUCK = 8, SH_HALFTRACK = 9, SH_HOVER = 10, SH_JET = 11, SH_TRACTOR = 12, SH_MAVERICK = 13, SH_OPALA = 14, SH_TRIKE = 15, SH_DRILL = 16, SH_LOCO = 17, SH_APC = 18;
     static final int FX_BULLBAR = 1, FX_RACK = 2, FX_PLATES = 4, FX_LIFT = 8, FX_SPARE = 16, FX_LIGHTBAR = 32,
             FX_SPOILER = 64, FX_STRIPES = 128, FX_SNORKEL = 256, FX_TOOLBOX = 512, FX_SIREN = 1024, FX_BIGTIRE = 2048;
 
@@ -65,10 +65,11 @@ final class Catalog {
         new Chassis("Ratrod Trike", "Triciclo", 135, 1250, 41, 2.6f, 0.45f, 2, 19500, 3, 0xFF7A4A2E, false, Catalog.SH_TRIKE, 0),
         new Chassis("Penetrator", "Perfuratriz", 135, 1500, 39, 2.4f, 0.50f, 2, 18000, 2, 0xFFE65100, false, Catalog.SH_DRILL, FX_PLATES | FX_LIGHTBAR | FX_LIFT),
         new Chassis("Steam Baron", "Locomotiva a vapor", 125, 1900, 38, 2.0f, 0.35f, 1, 4000, 0, 0xFF1F3FBF, false, Catalog.SH_LOCO, 0),
+        new Chassis("Guarani 6x6", "Blindado 6x6", 150, 2200, 38, 2.0f, 0.55f, 2, 12500, 2, 0xFF5E6B3B, false, Catalog.SH_APC, FX_PLATES),
     };
     /** Chassis ocultos (fora da loja, dos bots e dos sorteios): continuam no jogo e valem se algum save ou jogador da rede ainda os usar. */
-    static final int SWAMP_RAT = 7, TRIKE = 24, FROSTBITE = 5, PENETRATOR = 25, RUSTBUCKET = 21, LOCO = 26;
-    static boolean hidden(int chassis) { return chassis == SWAMP_RAT || chassis == FROSTBITE || chassis == RUSTBUCKET; }
+    static final int SWAMP_RAT = 7, TRIKE = 24, FROSTBITE = 5, PENETRATOR = 25, RUSTBUCKET = 21, LOCO = 26, HAULER = 22, GUARANI = 27;
+    static boolean hidden(int chassis) { return chassis == SWAMP_RAT || chassis == FROSTBITE || chassis == RUSTBUCKET || chassis == HAULER; }
 
     /** Ordem de exibição na loja: por planeta de desbloqueio e depois por preço. */
     static final int[] ORDER = buildOrder();
@@ -89,8 +90,8 @@ final class Catalog {
     static final int[][] BOT_POOL = {
         {0, 1, 2, 11, 14, 26},
         {1, 2, 3, 12, 15, 18, 4},
-        {2, 3, 25, 13, 17, 19, 22, 12},
-        {25, 24, 16, 23, 19, 22, 3, 6},
+        {2, 3, 25, 13, 17, 19, 27, 12},
+        {25, 24, 16, 23, 19, 27, 3, 6},
         {8, 9, 20, 16, 23, 24, 13, 6},
         {8, 9, 10, 20, 23, 16, 17, 19},
     };

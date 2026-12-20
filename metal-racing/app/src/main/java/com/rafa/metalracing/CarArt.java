@@ -22,7 +22,7 @@ final class CarArt {
         float[][] gh;               // perfil da cabine {x (fração), altura acima da cintura}; null = aberto
         float[] axles = {-0.31f, 0.31f};
         float wheelR = 0.9f, wheelW = 0.55f, ride = 0.40f;
-        boolean open, hover, armored, bed, gunLow, tracks, intakes, jet, tractor, trike, drill, loco;
+        boolean open, hover, armored, bed, gunLow, tracks, intakes, jet, tractor, trike, drill, loco, apc;
         float bedEnd, cargoEnd = -9f, cargoH, trackA, trackB;
     }
 
@@ -54,6 +54,7 @@ final class CarArt {
             case Catalog.SH_SUV:    set(sp, 4.7f, 2.20f, 0.80f, 0.21f, 0.90f, GH_SUV); break;
             case Catalog.SH_DRILL:  set(sp, 4.8f, 2.25f, 0.82f, 0.30f, 0.80f, GH_SUV); sp.drill = true; break;
             case Catalog.SH_LOCO:   set(sp, 7.6f, 2.3f, 0.5f, 0.2f, 1.0f, null); sp.open = true; sp.loco = true; sp.bwF = 0.82f; sp.wheelR = 1.7f; sp.wheelW = 0.3f; sp.ride = 0.55f; sp.axles = new float[]{-0.30f, 0.30f}; break;
+            case Catalog.SH_APC:    set(sp, 6.6f, 2.5f, 0.5f, 0.2f, 1.0f, null); sp.open = true; sp.apc = true; sp.bwF = 0.8f; sp.wheelR = 1.4f; sp.wheelW = 0.6f; sp.ride = 0.45f; sp.axles = new float[]{-0.29f, 0.2f}; break;
             case Catalog.SH_MUSCLE: set(sp, 4.8f, 2.20f, 0.60f, 0.05f, 0.84f, GH_MUSCLE); break;
             case Catalog.SH_WEDGE:  set(sp, 4.6f, 2.20f, 0.50f, -0.06f, 0.42f, GH_WEDGE); sp.gw = 0.58f; sp.axles = new float[]{-0.30f, 0.30f}; sp.ride = 0.32f; sp.intakes = true; break;
             case Catalog.SH_BUGGY:  set(sp, 3.9f, 2.15f, 0.42f, 0.18f, 0.72f, null); sp.open = true; sp.bwF = 0.62f; sp.wheelR = 1.0f; sp.wheelW = 0.6f; sp.ride = 0.45f; break;
@@ -339,7 +340,8 @@ final class CarArt {
 
         if (sp.tractor) { drawTractor(); return; }
         if (sp.trike) { drawTrike(); return; }
-        if (sp.loco) { drawLoco(); return; }   // cavalo mecânico: desenho próprio, mesma ordem de camadas em qualquer ângulo
+        if (sp.loco) { drawLoco(); return; }
+        if (sp.apc) { drawApc(); return; }   // cavalo mecânico: desenho próprio, mesma ordem de camadas em qualquer ângulo
 
         sideGroup(-ns, false);                       // 1. lado oposto à câmera
         if (sp.jet && lo.weapon[1] == Catalog.W_MISSILE) jetBellyMissiles();   //    mísseis na barriga do caça (a fuselagem os cobre por cima)
@@ -831,6 +833,110 @@ final class CarArt {
             trTail(true);
         }
         trSide(ns, true);                                       // 6. lado próximo
+    }
+
+    // ---------------------------------------------------------------- blindado 6x6 camuflado
+    private static final int AP_TAN = 0xFFA9703F, AP_DARK = 0xFF3F4A28, AP_BRN = 0xFF7A4B26;
+
+    private void drawApc() {
+        apcSide(-ns, false);
+        float z0 = base + 0.3f;
+        if (frontNear) { apcRear(z0); apcFront(z0); apcDeck(z0); }
+        else { apcFront(z0); apcDeck(z0); apcRear(z0); }
+        apcTurret(z0 + 1.3f);
+        apcSide(ns, true);
+    }
+
+    private void apcSide(float side, boolean near) {
+        float gz = base - sp.ride, rr = 0.78f, ww = 0.5f, y = side * (bw / 2f + ww / 2f - 0.05f), face = y + side * (ww / 2f + 0.005f);
+        float[] ax = {-2.0f, -0.4f, 1.3f};
+        for (float x : ax) {
+            float hub = gz + rr;
+            cylinderY(x, y, ww, rr, hub, side, 0xFF1A1A1A, 0xFF242424);
+            if (near) {
+                vcircle(x, face, hub, rr * 0.97f, 0xFF1B1B1B);
+                for (int k = 0; k < 14; k++) { double a = k * Math.PI * 2 / 14; float cx = (float) Math.cos(a), cz = (float) Math.sin(a); vquad(x + cx * rr * 0.86f - 0.05f, x + cx * rr * 0.86f + 0.05f, face, hub + cz * rr * 0.86f - 0.05f, hub + cz * rr * 0.86f + 0.05f, 0xFF2E2E2E); }   // garras do pneu
+                vcircle(x, face, hub, rr * 0.62f, 0xFF222222);
+                vcircle(x, face, hub, rr * 0.5f, 0xFF5A6537);
+                vcircle(x, face, hub, rr * 0.4f, 0xFF4B5530);
+                vcircle(x, face, hub, rr * 0.12f, 0xFF333A22);
+                for (int k = 0; k < 8; k++) { double a = k * Math.PI / 4; vquad(x + (float) Math.cos(a) * rr * 0.28f - 0.025f, x + (float) Math.cos(a) * rr * 0.28f + 0.025f, face, hub + (float) Math.sin(a) * rr * 0.28f - 0.025f, hub + (float) Math.sin(a) * rr * 0.28f + 0.025f, 0xFF22281A); }
+            }
+        }
+        utility(side, near);
+    }
+
+    /** Parte traseira alta do casco, com camuflagem e grade do radiador na lateral. */
+    private void apcRear(float z0) {
+        int c = body;
+        box(z0, -1.2f, 0, 4.2f, bw, 1.25f, c);
+        for (int sd = -1; sd <= 1; sd += 2) if (sd == ns) {
+            float yy = sd * (bw / 2f + 0.012f);
+            vquad(-3.2f, -2.2f, yy, z0 + 0.1f, z0 + 1.2f, AP_TAN);                                   // manchas de camuflagem
+            vquad(-2.2f, -1.7f, yy, z0 + 0.45f, z0 + 1.2f, AP_BRN);
+            vquad(-1.7f, -1.3f, yy, z0 + 0.1f, z0 + 0.8f, AP_TAN);
+            vquad(-0.5f, -0.1f, yy, z0 + 0.1f, z0 + 1.2f, AP_DARK);
+            vquad(-1.2f, -0.55f, yy, z0 + 0.35f, z0 + 1.0f, 0xFF20241A);                              // grade do radiador
+            for (int k = 0; k < 7; k++) vquad(-1.18f, -0.57f, yy + sd * 0.004f, z0 + 0.4f + k * 0.085f, z0 + 0.43f + k * 0.085f, 0xFF4A5240);
+            for (int k = 0; k < 6; k++) box(z0 + 0.15f + (k % 2) * 0.6f, -3.1f + k * 0.5f, sd * (bw / 2f), 0.05f, 0.03f, 0.05f, 0xFF2E3320);   // rebites
+        }
+        fquad(-3.3f - 0.0f, -bw / 2f, bw / 2f, z0 + 0.05f, z0 + 1.2f, AP_BRN);
+        strip(-3.1f, 0.8f, 0, 0.45f, z0 + 1.255f, z0 + 1.255f, AP_TAN);
+        strip(-1.0f, 0.8f, -0.5f, 0.3f, z0 + 1.255f, z0 + 1.255f, AP_DARK);
+        box(z0 + 0.25f, -3.38f, 0, 0.2f, 1.2f, 0.18f, GUN_DARK);
+        rearWeaponApc();
+    }
+    private void rearWeaponApc() { if (!frontNear) rearWeapon(-0.5f * L); }
+
+    private void apcDeck(float z0) {
+        // faróis sobre os cantos do convés (caixas com lente), espelhos e antena
+        for (int sd = -1; sd <= 1; sd += 2) {
+            box(z0 + 0.95f, 1.55f, sd * 0.92f, 0.3f, 0.3f, 0.28f, 0xFF3A3A30);
+            glow(z0 + 1.0f, 1.7f, sd * 0.92f, 0.05f, 0.2f, 0.18f, 0xFFFFE082, 1.4f);
+            box(z0 + 0.95f, 0.85f, sd * 1.22f, 0.12f, 0.1f, 0.5f, 0xFF212121);       // espelho
+            box(z0 + 1.3f, 0.85f, sd * 1.22f, 0.07f, 0.28f, 0.4f, 0xFF2C2C2C);
+        }
+        box(z0 + 0.95f, 0.3f, 0, 0.9f, 1.0f, 0.05f, AP_DARK);                         // escotilha do motorista
+        box(z0 + 1.0f, 0.3f, 0, 0.5f, 0.6f, 0.12f, 0xFF2B3320);
+        post(-2.4f, 0.8f, z0 + 1.25f, z0 + 2.3f, 0.025f, 0xFF212121, 0xFF212121);    // antena
+        if (frontNear) { fhalo(1.9f, 0.92f, z0 + 1.1f, 0.5f, 0.4f, 0x30FFE082); fhalo(1.9f, -0.92f, z0 + 1.1f, 0.5f, 0.4f, 0x30FFE082); }
+    }
+
+    private void apcFront(float z0) {
+        int c = body;
+        box(z0, 1.2f, 0, 1.2f, bw, 0.98f, c);                                          // convés baixo
+        prism(z0, 2.55f, 0, 1.5f, bw, 0.1f, 0.98f, c, Renderer.shade(c, 1.12f), 1f);   // nariz inclinado
+        strip(0.6f, 3.2f, 0, 0.7f, z0 + 0.985f, z0 + 0.985f, 0xFF8A8F7A);              // chapa antiderrapante
+        strip(0.6f, 3.2f, 0.7f, 0.4f, z0 + 0.985f, z0 + 0.985f, AP_TAN);
+        strip(0.6f, 2.8f, -0.9f, 0.2f, z0 + 0.985f, z0 + 0.985f, AP_BRN);
+        for (int sd = -1; sd <= 1; sd += 2) if (sd == ns) {
+            float yy = sd * (bw / 2f + 0.012f);
+            vquad(0.6f, 1.4f, yy, z0 + 0.15f, z0 + 0.95f, AP_BRN);
+            vquad(1.4f, 1.9f, yy, z0 + 0.1f, z0 + 0.9f, AP_DARK);
+            vquad(1.9f, 2.7f, yy, z0 + 0.1f, z0 + 0.5f, AP_TAN);
+        }
+        if (frontNear) {
+            fquad(3.31f, -bw / 2f, bw / 2f, z0, z0 + 0.1f, AP_DARK);
+            fquad(3.305f, -bw / 2f, -0.1f, z0, z0 + 0.1f, AP_TAN);
+            fquad(3.31f, -0.5f, 0.5f, z0 + 0.0f, z0 + 0.09f, 0xFF212121);
+            for (int sd = -1; sd <= 1; sd += 2) glow(z0 + 0.02f, 3.3f, sd * 0.8f, 0.04f, 0.2f, 0.08f, 0xFFFFE082, 1.3f);
+        }
+        frontWeapon(0.5f * L - 0.9f, z0 + 0.9f);
+    }
+
+    /** Torre remota sobre a parte traseira: base de caixas, caixa do sensor e a arma pesada no topo. */
+    private void apcTurret(float zt) {
+        float tx = -1.4f;
+        box(zt, tx, 0, 1.3f, 1.2f, 0.4f, AP_DARK);
+        box(zt + 0.05f, tx + 0.1f, 0, 1.0f, 1.3f, 0.3f, AP_BRN);
+        box(zt + 0.4f, tx, 0, 1.0f, 0.95f, 0.45f, body);
+        box(zt + 0.85f, tx - 0.05f, 0, 0.8f, 0.8f, 0.2f, AP_TAN);
+        post(tx - 0.2f, -0.3f, zt + 1.05f, zt + 1.4f, 0.07f, GUN_DARK, GUN);          // coluna do sensor
+        post(tx - 0.2f, 0.3f, zt + 1.05f, zt + 1.4f, 0.07f, GUN_DARK, GUN);
+        box(zt + 1.4f, tx - 0.15f, 0, 0.6f, 0.5f, 0.4f, AP_BRN);                       // caixa do sensor
+        glow(zt + 1.6f, tx + 0.17f, 0, 0.05f, 0.3f, 0.12f, 0xFF263238, 1.2f);
+        glow(zt + 0.62f, tx + 0.52f, -0.22f, 0.05f, 0.18f, 0.12f, 0xFF90A4AE, 1.2f);
+        heavyWeapon(tx + 0.1f, zt + 1.05f);
     }
 
     // ---------------------------------------------------------------- locomotiva a vapor
@@ -2041,7 +2147,7 @@ final class CarArt {
         int w = lo.weapon[3];
         float off = (fx & Catalog.FX_PLATES) != 0 ? 0.32f : 0.17f;
         float oy = side * (bw / 2f + off);
-        float ux = sp.tractor ? -0.3f : sp.trike ? 0.62f : sp.loco ? -1.3f : 0f;   // no cavalo mecânico fica entre a cabine e o truque traseiro, no lugar do tanque
+        float ux = sp.tractor ? -0.3f : sp.trike ? 0.62f : sp.loco ? -1.3f : sp.apc ? 0.4f : 0f;   // no cavalo mecânico fica entre a cabine e o truque traseiro, no lugar do tanque
         gloss = true;
         if (w == Catalog.W_NITRO) {
             float len = Math.min(L * 0.28f, 1.3f);

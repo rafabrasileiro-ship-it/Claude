@@ -430,7 +430,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         if (me == null) return SkidSound.ASPHALT;
         if (me.surface == Track.MUD || me.surface == Track.ICE || me.surface == Track.OIL) return SkidSound.LOOSE;
         int sh = me.ch.shape;
-        return sh == Catalog.SH_PICKUP || sh == Catalog.SH_TRUCK || sh == Catalog.SH_HALFTRACK || sh == Catalog.SH_TRACTOR || sh == Catalog.SH_LOCO ? SkidSound.HEAVY : SkidSound.ASPHALT;
+        return sh == Catalog.SH_PICKUP || sh == Catalog.SH_TRUCK || sh == Catalog.SH_HALFTRACK || sh == Catalog.SH_TRACTOR || sh == Catalog.SH_LOCO || sh == Catalog.SH_APC ? SkidSound.HEAVY : SkidSound.ASPHALT;
     }
 
     int musicList() { return st == St.RACE || st == St.PODIUM ? MusicPlayer.RACE : MusicPlayer.MENU; }
@@ -901,6 +901,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             case Catalog.SH_WEDGE: return "Aero em cunha: muito rápido e colado ao chão, sofre no terreno ruim.";
             case Catalog.SH_TRACTOR: return "Jacaré: cavalo mecânico clássico de capô, duas rodas na frente e truque traseiro de rodado duplo. Rápido e ágil para o tamanho, mas com menos blindagem.";
             case Catalog.SH_TRUCK: return "Caminhão blindado: lento, mas é um tanque de guerra.";
+            case Catalog.SH_APC: return "Blindado 6x6 camuflado: casco inclinado, torre no teto e três eixos de pneus enormes. Aguenta muito dano e passa por qualquer terreno.";
             case Catalog.SH_LOCO: return "Locomotiva a vapor: caldeira, chaminé fumegante e cabine de época. Pesada e resistente, acelera devagar mas é difícil de parar.";
             case Catalog.SH_DRILL: return "Perfuratriz blindada: broca giratória no nariz, chassi reforçado e boa tração. Pesado nas curvas, mas aguenta muito dano.";
             case Catalog.SH_TRIKE: return "Triciclo de sucata: motor V8 exposto, uma roda na frente e duas grandes atrás. Leve, ágil e rápido, mas frágil.";

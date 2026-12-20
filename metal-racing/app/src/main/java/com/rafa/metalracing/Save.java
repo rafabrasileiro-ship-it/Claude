@@ -103,6 +103,12 @@ final class Save {
                     tireOwn[ci] |= 1 << Math.max(0, Math.min(4, partLvl[ci][Catalog.TIRES]));
                 }
             }
+            if (ownChassis[Catalog.HAULER]) {   // o blindado Guarani 6x6 substituiu o Hauler 4x4
+                ownChassis[Catalog.GUARANI] = true; ownChassis[Catalog.HAULER] = false;
+                System.arraycopy(partLvl[Catalog.HAULER], 0, partLvl[Catalog.GUARANI], 0, 6);
+                tireOwn[Catalog.GUARANI] = tireOwn[Catalog.HAULER];
+            }
+            if (lo.chassis == Catalog.HAULER) lo.chassis = Catalog.GUARANI;
             if (ownChassis[Catalog.RUSTBUCKET]) {   // a locomotiva Steam Baron substituiu o Rustbucket
                 ownChassis[Catalog.LOCO] = true; ownChassis[Catalog.RUSTBUCKET] = false;
                 System.arraycopy(partLvl[Catalog.RUSTBUCKET], 0, partLvl[Catalog.LOCO], 0, 6);
