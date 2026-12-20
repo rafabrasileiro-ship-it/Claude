@@ -88,6 +88,9 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v101
+- Steam Baron: cabine 50% mais alta; fumaça preta só pela chaminé (mais intensa); sem fumaça de pneu: ao derrapar as rodas de aço soltam faíscas e fagulhas.
+
 ### v100
 - Steam Baron: as cintas de latão da caldeira não aparecem mais como discos (a caldeira deixou de parecer transparente), cabine mais alta e as duas rodas motrizes maiores mais para trás.
 

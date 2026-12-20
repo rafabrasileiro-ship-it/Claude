@@ -1570,7 +1570,7 @@ final class Renderer {
         float cs = (float) Math.cos(yaw), sn = (float) Math.sin(yaw);
         float load = c.throttle > 0.5f ? 1f : 0.35f;
         if (c.nitroT > 0 || c.boostT > 0) load = 1.6f;
-        if (fx.size() > 330 || rnd.nextFloat() > (diesel ? 0.42f : 0.3f) * load) return;
+        if (fx.size() > 330 || rnd.nextFloat() > (sh == Catalog.SH_LOCO ? 0.8f : diesel ? 0.42f : 0.3f) * load) return;
         float[] t = exhaustTip(sp, tractor, false, rnd.nextBoolean() ? 0 : 1, tipBuf);
         float wx = x + cs * t[0] - sn * t[1], wy = y + sn * t[0] + cs * t[1];
         Fx f = newFx(); f.buoy = true; f.x = wx; f.y = wy; f.z = z + t[2];
@@ -1589,6 +1589,20 @@ final class Renderer {
         if (sh == Catalog.SH_JET || sh == Catalog.SH_HOVER || !c.grounded || c.speed() < 12f || c.lateralSlip < 7f || fx.size() > 330) return;
         CarArt.Spec sp = CarArt.spec(c.ch);
         float k = CarArt.SCALE, cs = (float) Math.cos(yaw), sn = (float) Math.sin(yaw);
+        if (sh == Catalog.SH_LOCO) {   // rodas de aço: nada de fumaça de pneu, só faíscas raspando no asfalto
+            float inten = Math.min(1.6f, (c.lateralSlip - 5f) / 6f);
+            float[] axs = {-0.3f, 0.95f};
+            for (int sd = -1; sd <= 1; sd += 2) for (float axl : axs) {
+                if (rnd.nextFloat() > 0.9f * inten) continue;
+                float lx = axl * k, ly = sd * (sp.W * 0.5f + 0.1f) * k;
+                float px = x + cs * lx - sn * ly, py = y + sn * lx + cs * ly;
+                for (int n = 0; n < 2; n++) {
+                    int col = rnd.nextInt(3) == 0 ? 0xFFFFFFFF : rnd.nextBoolean() ? 0xFFFFD54F : 0xFFFF9100;
+                    spark(px, py, 0.15f, col, c.vx * 0.3f + (rnd.nextFloat() - 0.5f) * 7f + sd * -sn * 2f, c.vy * 0.3f + (rnd.nextFloat() - 0.5f) * 7f + sd * cs * 2f, 0.25f + rnd.nextFloat() * 0.3f, 0.1f + rnd.nextFloat() * 0.08f);
+                }
+            }
+            return;
+        }
         float ax = Float.MAX_VALUE; for (float a : sp.axles) ax = Math.min(ax, a);
         float intensity = Math.min(1.6f, (c.lateralSlip - 5f) / 6f);
         for (int sd = -1; sd <= 1; sd += 2) {

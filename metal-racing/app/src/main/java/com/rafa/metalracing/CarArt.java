@@ -1002,19 +1002,19 @@ final class CarArt {
     private void locoCab() {
         float cx = -1.0f, cw = bw - 0.1f;
         box(base + 0.12f, cx, 0, 1.45f, bw, 0.2f, 0xFF1E1E24);
-        box(base + 0.3f, cx, 0, 1.4f, cw, 1.6f, LC_BLUE);
+        box(base + 0.3f, cx, 0, 1.4f, cw, 2.4f, LC_BLUE);
         for (int sd = -1; sd <= 1; sd += 2) if (sd == ns) {
             float yy = sd * (cw / 2f + 0.012f);
-            vquad(cx - 0.55f, cx - 0.05f, yy, base + 1.0f, base + 1.7f, 0xFF102030);              // janelas altas
-            vquad(cx + 0.1f, cx + 0.6f, yy, base + 1.0f, base + 1.7f, 0xFF102030);
-            vquad(cx - 0.6f, cx + 0.65f, yy, base + 1.74f, base + 1.78f, LC_BRASS);
-            vquad(cx - 0.6f, cx + 0.65f, yy, base + 0.5f, base + 0.9f, LC_RED);
+            vquad(cx - 0.55f, cx - 0.05f, yy, base + 1.5f, base + 2.5f, 0xFF102030);              // janelas altas
+            vquad(cx + 0.1f, cx + 0.6f, yy, base + 1.5f, base + 2.5f, 0xFF102030);
+            vquad(cx - 0.6f, cx + 0.65f, yy, base + 2.54f, base + 2.58f, LC_BRASS);
+            vquad(cx - 0.6f, cx + 0.65f, yy, base + 0.5f, base + 1.2f, LC_RED);
             vquad(cx - 0.62f, cx + 0.65f, yy, base + 0.35f, base + 0.39f, LC_BRASS);
         }
-        box(base + 1.9f, cx, 0, 1.75f, cw + 0.2f, 0.12f, LC_RED);                                    // teto vermelho
-        box(base + 2.02f, cx, 0, 1.55f, cw - 0.1f, 0.05f, Renderer.shade(LC_RED, 1.15f));
-        for (int sx = -1; sx <= 1; sx += 2) for (int sd = -1; sd <= 1; sd += 2) post(cx + sx * 0.65f, sd * (cw / 2f - 0.05f), base + 1.9f, base + 1.9f, 0.04f, LC_BRASS, LC_BRASS);
-        if (frontNear) heavyWeapon(cx, base + 2.07f); else heavyWeapon(cx, base + 2.07f);
+        box(base + 2.7f, cx, 0, 1.75f, cw + 0.2f, 0.12f, LC_RED);                                    // teto vermelho
+        box(base + 2.82f, cx, 0, 1.55f, cw - 0.1f, 0.05f, Renderer.shade(LC_RED, 1.15f));
+        for (int sx = -1; sx <= 1; sx += 2) for (int sd = -1; sd <= 1; sd += 2) post(cx + sx * 0.65f, sd * (cw / 2f - 0.05f), base + 2.7f, base + 2.7f, 0.04f, LC_BRASS, LC_BRASS);
+        if (frontNear) heavyWeapon(cx, base + 2.87f); else heavyWeapon(cx, base + 2.87f);
         if (frontNear) rearWeapon(-0.5f * L);
     }
 
