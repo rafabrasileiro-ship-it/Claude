@@ -396,7 +396,7 @@ final class NetSession implements Race.NetListener {
             b.putShort((short) Math.max(0, c.hp)); b.putFloat(c.progress);
             int f = (c.alive ? 1 : 0) | (c.finished ? 2 : 0) | (c.shieldT > 0 ? 4 : 0) | (c.empT > 0 ? 8 : 0) | (c.nitroT > 0 ? 16 : 0)
                     | (c.boostT > 0 ? 32 : 0) | (c.burnT > 0 ? 64 : 0) | (c.slickT > 0 ? 128 : 0);
-            b.put((byte) f); b.put((byte) c.lap); b.put((byte) c.place);
+            b.put((byte) f); b.put((byte) c.lap); b.put((byte) (c.place | (c.nitroT > 0 && c.nitroLvl >= 2 ? 0x80 : 0)));
             putLoop(b, c);
         }
         int np = Math.min(40, race.projs.size());
@@ -430,7 +430,7 @@ final class NetSession implements Race.NetListener {
             int id = b.get();
             float x = b.getFloat(), y = b.getFloat(), z = b.getFloat(), yaw = b.getFloat(), vx = b.getFloat(), vy = b.getFloat();
             float hp = b.getShort(), prog = b.getFloat();
-            int f = b.get() & 0xFF, lap = b.get(), place = b.get();
+            int f = b.get() & 0xFF, lap = b.get(), placeB = b.get() & 0xFF, place = placeB & 0x7F;
             int ls = b.get() & 0xFF; float lpitch = b.getFloat(), lscrew = b.getFloat();
             Car c = race.byId(id);
             if (c == null) continue;
@@ -448,7 +448,7 @@ final class NetSession implements Race.NetListener {
                 continue;
             }
             c.alive = (f & 1) != 0;
-            c.nitroT = (f & 16) != 0 ? 0.3f : 0f; c.boostT = (f & 32) != 0 ? 0.3f : 0f; c.empT = (f & 8) != 0 ? 0.3f : 0f; c.burnT = (f & 64) != 0 ? 0.3f : 0f;
+            c.nitroT = (f & 16) != 0 ? 0.3f : 0f; c.nitroLvl = (f & 16) != 0 ? ((placeB & 0x80) != 0 ? 2 : 1) : 0; c.boostT = (f & 32) != 0 ? 0.3f : 0f; c.empT = (f & 8) != 0 ? 0.3f : 0f; c.burnT = (f & 64) != 0 ? 0.3f : 0f;
             c.x = x; c.y = y; c.z = z; c.yaw = yaw; c.vx = vx; c.vy = vy;
             applyLoop(c, ls, lpitch, lscrew);
             pushSample(c, now, x, y, z, yaw, vx, vy);

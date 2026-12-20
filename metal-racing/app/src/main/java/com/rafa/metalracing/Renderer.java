@@ -570,6 +570,53 @@ final class Renderer {
         path.close(); p.setStyle(Paint.Style.FILL); p.setColor(color); cv.drawPath(path, p);
     }
 
+    // ---- polígonos "sólidos" (veículos): cada aresta é empurrada para fora um fio de cabelo, de modo que faces vizinhas se sobreponham e o
+    //      anti-aliasing não deixe frestas por onde o fundo (chão, pista) apareça através do carro.
+    static final float SEAM = 0.34f;   // unidades do canvas (o carro é escalado 1,5x: ~0,5 px na tela)
+    private final float[] sdx = new float[64], sdy = new float[64], snx = new float[64], sny = new float[64];
+
+    void polyS(Canvas cv, int color, float x0, float y0, float x1, float y1, float x2, float y2) {
+        sdx[0] = x0; sdy[0] = y0; sdx[1] = x1; sdy[1] = y1; sdx[2] = x2; sdy[2] = y2; solid(cv, color, 3);
+    }
+    void polyS(Canvas cv, int color, float x0, float y0, float x1, float y1, float x2, float y2, float x3, float y3) {
+        sdx[0] = x0; sdy[0] = y0; sdx[1] = x1; sdy[1] = y1; sdx[2] = x2; sdy[2] = y2; sdx[3] = x3; sdy[3] = y3; solid(cv, color, 4);
+    }
+    void polyS(Canvas cv, int color, float... xy) {
+        int n = Math.min(64, xy.length / 2);
+        for (int i = 0; i < n; i++) { sdx[i] = xy[i * 2]; sdy[i] = xy[i * 2 + 1]; }
+        solid(cv, color, n);
+    }
+    private void solid(Canvas cv, int color, int n) {
+        float a2 = 0f, per = 0f;
+        for (int i = 0; i < n; i++) {
+            int j = i + 1 == n ? 0 : i + 1;
+            float ex = sdx[j] - sdx[i], ey = sdy[j] - sdy[i];
+            a2 += sdx[i] * sdy[j] - sdx[j] * sdy[i];
+            float l = (float) Math.sqrt(ex * ex + ey * ey);
+            per += l;
+            if (l > 1e-4f) { snx[i] = ey / l; sny[i] = -ex / l; } else { snx[i] = Float.NaN; sny[i] = 0f; }
+        }
+        float area = Math.abs(a2) * 0.5f;
+        // frisos e faixas finas quase não engordam (a espessura delas é o desenho); faces grandes ganham a folga inteira
+        float d = per > 1e-4f ? Math.min(SEAM, 0.12f * (2f * area / per)) : 0f;
+        if (d < 0.01f || area < 1e-3f) {
+            path.rewind(); path.moveTo(sdx[0], sdy[0]);
+            for (int i = 1; i < n; i++) path.lineTo(sdx[i], sdy[i]);
+        } else {
+            float sg = a2 >= 0f ? d : -d;     // normal para fora = sinal da área * (ey, -ex); embute d
+            for (int i = 0; i < n; i++) if (Float.isNaN(snx[i])) { int q = i == 0 ? n - 1 : i - 1; int g = 0; while (Float.isNaN(snx[q]) && g++ < n) q = q == 0 ? n - 1 : q - 1; if (Float.isNaN(snx[q])) { snx[i] = 0f; sny[i] = 0f; } else { snx[i] = snx[q]; sny[i] = sny[q]; } }
+            path.rewind();
+            for (int i = 0; i < n; i++) {
+                int pI = i == 0 ? n - 1 : i - 1;
+                float ax = snx[pI], ay = sny[pI], bx = snx[i], by = sny[i];
+                float k = Math.max(0.34f, 1f + ax * bx + ay * by);
+                float ox = (ax + bx) * sg / k, oy = (ay + by) * sg / k;
+                if (i == 0) path.moveTo(sdx[i] + ox, sdy[i] + oy); else path.lineTo(sdx[i] + ox, sdy[i] + oy);
+            }
+        }
+        path.close(); p.setStyle(Paint.Style.FILL); p.setColor(color); cv.drawPath(path, p);
+    }
+
     /** Índices da pista do nível mais baixo ao mais alto (pista de dois níveis: a laje de cima é pintada por último). */
     private int[] ordCache; private Track ordFor;
     private int[] levelOrder(Track t) {
@@ -1622,10 +1669,12 @@ final class Renderer {
         CarArt.Spec sp = CarArt.spec(c.ch);
         boolean tractor = c.ch.shape == Catalog.SH_TRACTOR || c.ch.shape == Catalog.SH_LOCO, hover = c.ch.shape == Catalog.SH_HOVER;
         float k = CarArt.SCALE, cs = (float) Math.cos(yaw), sn = (float) Math.sin(yaw);
+        boolean n2 = c.nitroT > 0 && c.nitroLvl >= 2;   // dois nitros acumulados: chama amarelo-alaranjada com núcleo azul, maior
+        int cOut = n2 ? 0x99FF6D00 : 0x882979FF, cMid = n2 ? 0xDDFFC400 : 0xCC40C4FF, cCore = n2 ? 0xFF2F80FF : 0xFFE3F2FD;
         for (int i = 0; i < 2; i++) {
             float[] t = exhaustTip(sp, tractor, hover, i, tipBuf);
             float tx = x + cs * t[0] - sn * t[1], ty = y + sn * t[0] + cs * t[1], tz = z + t[2];
-            float len = (2.6f + 1.6f * (float) Math.abs(Math.sin(now * 47 + i * 2.1))) * (tractor ? 0.9f : 1f), wd = 0.3f * k;
+            float len = (2.6f + 1.6f * (float) Math.abs(Math.sin(now * 47 + i * 2.1))) * (tractor ? 0.9f : 1f) * (n2 ? 1.3f : 1f), wd = 0.3f * k * (n2 ? 1.2f : 1f);
             if (tractor) { bentFlame(cv, c, tx, ty, tz, cs, sn, len, 0.28f * k * S); continue; }   // chaminé: a chama sobe e o vento a deita para trás
             float ex, ey, ez;
             if (tractor) { ex = tx; ey = ty; ez = tz + len; } else { ex = tx - cs * len; ey = ty - sn * len; ez = tz - 0.1f; }
@@ -1633,10 +1682,10 @@ final class Renderer {
             if (tractor) { px = 0; py = 0; }
             float sx0 = sx(tx, ty), sy0 = sy(tx, ty, tz), sx1 = sx(ex, ey), sy1 = sy(ex, ey, ez), hw = tractor ? 0.28f * k * S : 0f;
             float ox = tractor ? hw : sx(tx + px, ty + py) - sx0, oy = tractor ? 0f : sy(tx + px, ty + py, tz) - sy0;
-            poly(cv, 0x882979FF, sx0 + ox, sy0 + oy, sx0 - ox, sy0 - oy, sx1, sy1);
-            poly(cv, 0xCC40C4FF, sx0 + ox * 0.62f, sy0 + oy * 0.62f, sx0 - ox * 0.62f, sy0 - oy * 0.62f, sx0 + (sx1 - sx0) * 0.78f, sy0 + (sy1 - sy0) * 0.78f);
-            poly(cv, 0xFFE3F2FD, sx0 + ox * 0.3f, sy0 + oy * 0.3f, sx0 - ox * 0.3f, sy0 - oy * 0.3f, sx0 + (sx1 - sx0) * 0.45f, sy0 + (sy1 - sy0) * 0.45f);
-            if (emit) spark(ex, ey, ez, rnd.nextBoolean() ? 0xFF40C4FF : 0xFFFFFFFF, -c.vx * 0.1f - cs * 3f, -c.vy * 0.1f - sn * 3f, 0.2f, 0.16f);
+            poly(cv, cOut, sx0 + ox, sy0 + oy, sx0 - ox, sy0 - oy, sx1, sy1);
+            poly(cv, cMid, sx0 + ox * 0.62f, sy0 + oy * 0.62f, sx0 - ox * 0.62f, sy0 - oy * 0.62f, sx0 + (sx1 - sx0) * 0.78f, sy0 + (sy1 - sy0) * 0.78f);
+            poly(cv, cCore, sx0 + ox * 0.3f, sy0 + oy * 0.3f, sx0 - ox * 0.3f, sy0 - oy * 0.3f, sx0 + (sx1 - sx0) * (n2 ? 0.58f : 0.45f), sy0 + (sy1 - sy0) * (n2 ? 0.58f : 0.45f));
+            if (emit) spark(ex, ey, ez, n2 ? (rnd.nextBoolean() ? 0xFFFF9800 : 0xFFFFEB3B) : rnd.nextBoolean() ? 0xFF40C4FF : 0xFFFFFFFF, -c.vx * 0.1f - cs * 3f, -c.vy * 0.1f - sn * 3f, 0.2f, 0.16f);
         }
     }
 
@@ -1648,7 +1697,9 @@ final class Renderer {
     private void bentFlame(Canvas cv, Car c, float tx, float ty, float tz, float cs, float sn, float len, float w0) {
         float v = c.speed(), bend = Math.min(1f, v / 45f) * 1.35f;   // ângulo final em relação à vertical (rad)
         final int N = 9;
-        float[] lens = {1f, 0.78f, 0.45f}, wid = {1f, 0.62f, 0.3f}; int[] col = {0x882979FF, 0xCC40C4FF, 0xFFE3F2FD};
+        boolean n2 = c.nitroT > 0 && c.nitroLvl >= 2;
+        float[] lens = {1f, 0.78f, n2 ? 0.6f : 0.45f}, wid = {1f, 0.62f, 0.3f}; int[] col = n2 ? new int[]{0x99FF6D00, 0xDDFFC400, 0xFF2F80FF} : new int[]{0x882979FF, 0xCC40C4FF, 0xFFE3F2FD};
+        if (n2) { len *= 1.3f; w0 *= 1.2f; }
         for (int layer = 0; layer < 3; layer++) {
             float L = len * lens[layer] * (1f + 0.25f * Math.min(1f, v / 45f)), px = tx, py = ty, pz = tz;
             for (int k = 0; k <= N; k++) {
@@ -1657,7 +1708,7 @@ final class Renderer {
                 bfx[k] = sx(px, py); bfy[k] = sy(px, py, pz);
                 if (layer == 0) { bfz[k] = pz; }
             }
-            if (layer == 0 && emit) spark(px, py, pz, rnd.nextBoolean() ? 0xFF40C4FF : 0xFFFFFFFF, -c.vx * 0.1f - cs * 3f, -c.vy * 0.1f - sn * 3f, 0.2f, 0.16f);
+            if (layer == 0 && emit) spark(px, py, pz, n2 ? (rnd.nextBoolean() ? 0xFFFF9800 : 0xFFFFEB3B) : rnd.nextBoolean() ? 0xFF40C4FF : 0xFFFFFFFF, -c.vx * 0.1f - cs * 3f, -c.vy * 0.1f - sn * 3f, 0.2f, 0.16f);
             for (int k = 0; k <= N; k++) {
                 int a = Math.max(0, k - 1), b = Math.min(N, k + 1);
                 float dx = bfx[b] - bfx[a], dy = bfy[b] - bfy[a], dl = (float) Math.hypot(dx, dy);
@@ -1672,10 +1723,10 @@ final class Renderer {
 
     /** Pós-combustão das duas turbinas do caça: chamas longas e tremulantes com núcleo azul-branco (maiores com nitro). */
     private void afterburner(Canvas cv, float x, float y, float z, float yaw, Car c, double now) {
-        boolean on = c.nitroT > 0 || c.boostT > 0;
+        boolean on = c.nitroT > 0 || c.boostT > 0, n2 = c.nitroT > 0 && c.nitroLvl >= 2;
         CarArt.Spec sp = CarArt.spec(c.ch);
         float K = CarArt.SCALE, cs = (float) Math.cos(yaw), sn = (float) Math.sin(yaw);
-        float len = (on ? 9f : 1.6f + Math.min(2f, c.speed() * 0.04f)) * (0.85f + 0.3f * (float) Math.abs(Math.sin(now * 40)));
+        float len = (on ? (n2 ? 12f : 9f) : 1.6f + Math.min(2f, c.speed() * 0.04f)) * (0.85f + 0.3f * (float) Math.abs(Math.sin(now * 40)));
         float zz = z + (sp.ride + sp.hb * 0.55f) * K;
         for (int sd = -1; sd <= 1; sd += 2) {
             float lx = -0.5f * sp.L * K - 1.1f * K, ly = sd * sp.W * 0.22f * K;
@@ -1683,7 +1734,7 @@ final class Renderer {
             float tx = nx - cs * len, ty = ny - sn * len, wx = -sn * 0.9f * K, wy = cs * 0.9f * K;
             if (on) poly(cv, 0x99FF6D00, sx(nx + wx, ny + wy), sy(nx + wx, ny + wy, zz), sx(nx - wx, ny - wy), sy(nx - wx, ny - wy, zz), sx(tx, ty), sy(tx, ty, zz - 0.3f));
             poly(cv, on ? 0xCCFFD54F : 0x8840C4FF, sx(nx + wx * 0.6f, ny + wy * 0.6f), sy(nx + wx * 0.6f, ny + wy * 0.6f, zz), sx(nx - wx * 0.6f, ny - wy * 0.6f), sy(nx - wx * 0.6f, ny - wy * 0.6f, zz), sx(nx - cs * len * 0.7f, ny - sn * len * 0.7f), sy(nx, ny, zz - 0.2f));
-            poly(cv, on ? 0xFFE3F2FD : 0xAAB3E5FC, sx(nx + wx * 0.25f, ny + wy * 0.25f), sy(nx + wx * 0.25f, ny + wy * 0.25f, zz), sx(nx - wx * 0.25f, ny - wy * 0.25f), sy(nx - wx * 0.25f, ny - wy * 0.25f, zz), sx(nx - cs * len * 0.4f, ny - sn * len * 0.4f), sy(nx, ny, zz - 0.1f));
+            poly(cv, on ? (n2 ? 0xFF2F80FF : 0xFFE3F2FD) : 0xAAB3E5FC, sx(nx + wx * 0.25f, ny + wy * 0.25f), sy(nx + wx * 0.25f, ny + wy * 0.25f, zz), sx(nx - wx * 0.25f, ny - wy * 0.25f), sy(nx - wx * 0.25f, ny - wy * 0.25f, zz), sx(nx - cs * len * 0.4f, ny - sn * len * 0.4f), sy(nx, ny, zz - 0.1f));
             if (on && emit) spark(tx, ty, zz, rnd.nextBoolean() ? 0xFFFF9800 : 0xFFFFEB3B, -c.vx * 0.05f, -c.vy * 0.05f, 0.35f, 0.9f);
         }
     }

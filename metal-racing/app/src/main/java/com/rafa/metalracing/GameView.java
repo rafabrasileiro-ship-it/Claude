@@ -351,7 +351,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             if (ctl[C_ORD] && !prevCtl[C_ORD]) fire(c, Catalog.ORDNANCE);
             if (ctl[C_REAR] && !prevCtl[C_REAR]) fire(c, Catalog.REAR);
             if (ctl[C_UTIL] && !prevCtl[C_UTIL]) {
-                if (c.lo.weapon[3] == Catalog.W_JETS) c.wantJet = true; else { if (c.util >= 1f && c.nitroT <= 0) audio.play(Race.SFX_NITRO); c.wantNitro = true; }
+                if (c.lo.weapon[3] == Catalog.W_JETS) c.wantJet = true; else { if (c.util >= 1f && (c.nitroT <= 0 || c.nitroLvl < 2)) audio.play(Race.SFX_NITRO); c.wantNitro = true; }
             }
         }
         System.arraycopy(ctl, 0, prevCtl, 0, C_COUNT);
@@ -1651,7 +1651,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         drawWeaponBtn(c, C_REAR, 2, "TRASEIRA");
         // nitro / jets
         RectF u = ctlR[C_UTIL];
-        p.setColor(ctl[C_UTIL] ? 0xCC00B0FF : 0x8800B0FF); c.drawCircle(u.centerX(), u.centerY(), u.width() / 2, p);
+        p.setColor(me.nitroT > 0 && me.nitroLvl >= 2 ? (ctl[C_UTIL] ? 0xCCFF8F00 : 0x99FF8F00) : ctl[C_UTIL] ? 0xCC00B0FF : 0x8800B0FF); c.drawCircle(u.centerX(), u.centerY(), u.width() / 2, p);
         p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(5 * dp); p.setColor(0xFFB3E5FC);
         float frac = me.utilMax > 0 ? me.util / me.utilMax : 0;
         c.drawArc(rr(u.left + 4 * dp, u.top + 4 * dp, u.right - 4 * dp, u.bottom - 4 * dp), -90, 360 * Math.min(1f, frac), false, p); p.setStyle(Paint.Style.FILL);

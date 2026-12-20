@@ -28,6 +28,10 @@ final class Car {
     boolean wantNitro, wantJet;
     float hp; boolean alive = true; float respawnT;
     float shieldT, empT, slickT, slickSpin, burnT, nitroT, boostT, heat, spinT;
+    int nitroLvl;   // 0 = sem nitro; 1 = um nitro; 2 = dois nitros acumulados (chama amarelo-laranja, +50% de efeito e de duração)
+    static final float NITRO_T = 2.2f, NITRO2_T = NITRO_T * 1.5f, NITRO2_K = 1.5f;
+    float nitroK() { return nitroLvl >= 2 ? NITRO2_K : 1f; }
+    float nitroAcc() { return nitroT <= 0 ? 1f : nitroLvl >= 2 ? 1f + 1.2f * NITRO2_K : 2.2f; }
     boolean overheated;
     float util, utilMax;
     final float[] cd = new float[4];
@@ -145,7 +149,7 @@ final class Car {
 
     void place(float px, float py, float heading) {
         x = px; y = py; z = 0; vz = 0; yaw = heading; vx = vy = 0; pyaw = Float.NaN; steer = 0; climb = 0; grounded = true; fell = false; overWall = false; fallOut = false;
-        slickT = empT = nitroT = boostT = spinT = burnT = 0;
+        slickT = empT = nitroT = boostT = spinT = burnT = 0; nitroLvl = 0;
         drifting = false; driftT = 0f; driftShow = 0f; firstLaps = 0; wasOil = false;
         pitch = ppitch = ipitch = 0f; inLoop = loopFail = onScrew = false;
     }
@@ -156,7 +160,7 @@ final class Car {
         if (empT > 0) empT -= dt;
         if (slickT > 0) slickT -= dt;
         if (burnT > 0) { burnT -= dt; damage(14f * dt, FIRE, 0); }
-        if (nitroT > 0) nitroT -= dt;
+        if (nitroT > 0) { nitroT -= dt; if (nitroT <= 0) nitroLvl = 0; }
         if (boostT > 0) boostT -= dt;
         for (int i = 0; i < 4; i++) if (cd[i] > 0) cd[i] -= dt;
         sinceShot += dt;
@@ -212,7 +216,7 @@ final class Car {
 
         float top = maxSpd;
         if (boostT > 0) top *= 1.28f;
-        if (nitroT > 0) top *= 1f + nitroMult;
+        if (nitroT > 0) top *= 1f + nitroMult * nitroK();
         if (empT > 0) top *= 0.5f;
         top *= spdMul * aiSpeedScale;
 
@@ -221,7 +225,7 @@ final class Car {
         if (spinning) { spinT -= dt; yaw += slickSpin * dt; }
 
         if (grounded) {
-            float acc = accel * longMul * (nitroT > 0 ? 2.2f : 1f) * (boostT > 0 ? 1.8f : 1f) * (empT > 0 ? 0.6f : 1f);
+            float acc = accel * longMul * nitroAcc() * (boostT > 0 ? 1.8f : 1f) * (empT > 0 ? 0.6f : 1f);
             if (throttle > 0 && !spinning) {
                 float r = Math.max(0f, vf / top);
                 float a = acc * throttle * (1f - r * r * r);
@@ -388,7 +392,7 @@ final class Car {
         if (invuln > 0) invuln -= dt;
         if (wantNitro) { wantNitro = false; useNitro(); }
         if (!canDrive) { throttle = 0; brake = 0; steer = 0; gvx = gvy = gvz = 0; globeWorld(tr); return; }
-        float top = maxSpd * (nitroT > 0 ? 1f + nitroMult : 1f) * (boostT > 0 ? 1.28f : 1f);
+        float top = maxSpd * (nitroT > 0 ? 1f + nitroMult * nitroK() : 1f) * (boostT > 0 ? 1.28f : 1f);
         if (gOn) {
             float nx = gpx / R, ny = gpy / R, nz = gpz / R;
             // gravidade tangencial
@@ -396,7 +400,7 @@ final class Car {
             float sp = (float) Math.sqrt(gvx * gvx + gvy * gvy + gvz * gvz);
             float dx = sp > 0.5f ? gvx / sp : ghx, dy = sp > 0.5f ? gvy / sp : ghy, dz = sp > 0.5f ? gvz / sp : ghz;
             if (throttle > 0) {
-                float a = accel * throttle * (nitroT > 0 ? 2.2f : 1f) * (1f - (float) Math.pow(Math.min(1.2f, sp / top), 3));
+                float a = accel * throttle * nitroAcc() * (1f - (float) Math.pow(Math.min(1.2f, sp / top), 3));
                 if (sp < top) { gvx += dx * a * dt; gvy += dy * a * dt; gvz += dz * a * dt; }
             }
             if (brake > 0 && sp > 0.5f) { float f = Math.max(0f, 1f - brakeDecel * brake * dt / sp); gvx *= f; gvy *= f; gvz *= f; }
@@ -595,9 +599,12 @@ final class Car {
         if (gz > -50f) z = gz;
     }
 
+    /** Aciona o nitro. Com um nitro em andamento, outro toque ACUMULA o 2º (até 2): +50% no incremento de velocidade e +50% de duração. */
     boolean useNitro() {
-        if (lo.weapon[3] != Catalog.W_NITRO || util < 1f || nitroT > 0 || empT > 0 || !alive) return false;
-        util -= 1f; nitroT = 2.2f; return true;
+        if (lo.weapon[3] != Catalog.W_NITRO || util < 1f || empT > 0 || !alive) return false;
+        if (nitroT <= 0) { util -= 1f; nitroT = NITRO_T; nitroLvl = 1; return true; }
+        if (nitroLvl < 2) { util -= 1f; nitroLvl = 2; nitroT = NITRO2_T; return true; }
+        return false;
     }
 
     boolean useJets() {
