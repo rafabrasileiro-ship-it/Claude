@@ -88,6 +88,10 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v104
+- Prévia dos veículos no menu de escolha 1,9x maior por padrão (o zoom de 1x a 3x parte desse tamanho).
+- Guarani 6x6: nitro/afterburner e jump jets não são mais desenhados nas laterais.
+
 ### v103
 - Locomotiva: as rodas giram mais de 2x mais rápido, de acordo com a velocidade.
 - Escolha de veículo (carros iniciais e concessionária): painel de estatísticas mais estreito, prévia em escala real (mesmo tamanho da corrida; veículos grandes podem passar da área) e barra vertical discreta na borda esquerda para zoom de 1x a 3x.

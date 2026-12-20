@@ -864,7 +864,7 @@ final class CarArt {
                 for (int k = 0; k < 8; k++) { double a = k * Math.PI / 4; vquad(x + (float) Math.cos(a) * rr * 0.28f - 0.025f, x + (float) Math.cos(a) * rr * 0.28f + 0.025f, face, hub + (float) Math.sin(a) * rr * 0.28f - 0.025f, hub + (float) Math.sin(a) * rr * 0.28f + 0.025f, 0xFF22281A); }
             }
         }
-        utility(side, near);
+        // nitro/jump jets do Guarani ficam ocultos (o equipamento existe, mas não é desenhado)
     }
 
     /** Parte traseira alta do casco, com camuflagem e grade do radiador na lateral. */

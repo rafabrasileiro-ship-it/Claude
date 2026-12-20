@@ -1043,7 +1043,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
 
     /** Prévia em escala real: o veículo aparece no mesmo tamanho que tem na corrida (vezes o zoom), sem encolher para caber. */
     void turntableScaled(Canvas c, float cx, float cy, Loadout l) {
-        float scale = rd.baseS / ts * carZoom, r = scale * 4.0f;
+        float scale = rd.baseS / ts * 1.9f * carZoom, r = scale * 4.0f;
         p.setStyle(Paint.Style.FILL); p.setColor(0x66000000); c.drawOval(rr(cx - r, cy - r * 0.5f + scale * 0.3f, cx + r, cy + r * 0.5f + scale * 0.6f), p);
         p.setColor(0x33FF8A65); c.drawOval(rr(cx - r * 0.86f, cy - r * 0.43f + scale * 0.3f, cx + r * 0.86f, cy + r * 0.43f + scale * 0.4f), p);
         carAt(c, cx, cy + scale * 0.6f, scale, turn, l);
