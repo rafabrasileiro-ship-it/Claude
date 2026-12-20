@@ -103,6 +103,12 @@ final class Save {
                     tireOwn[ci] |= 1 << Math.max(0, Math.min(4, partLvl[ci][Catalog.TIRES]));
                 }
             }
+            if (ownChassis[Catalog.RUSTBUCKET]) {   // a locomotiva Steam Baron substituiu o Rustbucket
+                ownChassis[Catalog.LOCO] = true; ownChassis[Catalog.RUSTBUCKET] = false;
+                System.arraycopy(partLvl[Catalog.RUSTBUCKET], 0, partLvl[Catalog.LOCO], 0, 6);
+                tireOwn[Catalog.LOCO] = tireOwn[Catalog.RUSTBUCKET];
+            }
+            if (lo.chassis == Catalog.RUSTBUCKET) lo.chassis = Catalog.LOCO;
             if (ownChassis[Catalog.FROSTBITE]) {   // a Perfuratriz Penetrator substituiu o Frostbite
                 ownChassis[Catalog.PENETRATOR] = true; ownChassis[Catalog.FROSTBITE] = false;
                 System.arraycopy(partLvl[Catalog.FROSTBITE], 0, partLvl[Catalog.PENETRATOR], 0, 6);

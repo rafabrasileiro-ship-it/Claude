@@ -88,6 +88,10 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v98
+- Rustbucket guardado no APK (oculto na loja e nos bots; saves migram para o novo carro).
+- Nova locomotiva a vapor "Steam Baron" (carro inicial no lugar do Rustbucket): caldeira com cintas de latão, chaminé em funil que solta fumaça, domos, sino, farol azul, rodas motrizes vermelhas com bielas, cabine de teto vermelho, tender com lenha e limpa-trilhos azul.
+
 ### v97
 - Triciclo mais detalhado: para-lamas mais finos com friso cromado e rebites, eixo traseiro com diferencial, molas, motor com correia, radiador e cárter, disco de freio, sanfonas e caixa do farol, tanque com cinta e faixa.
 - Frostbite guardado no APK (oculto na loja e nos bots; saves migram para o novo carro).

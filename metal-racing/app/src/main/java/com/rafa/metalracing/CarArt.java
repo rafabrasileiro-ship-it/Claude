@@ -22,7 +22,7 @@ final class CarArt {
         float[][] gh;               // perfil da cabine {x (fração), altura acima da cintura}; null = aberto
         float[] axles = {-0.31f, 0.31f};
         float wheelR = 0.9f, wheelW = 0.55f, ride = 0.40f;
-        boolean open, hover, armored, bed, gunLow, tracks, intakes, jet, tractor, trike, drill;
+        boolean open, hover, armored, bed, gunLow, tracks, intakes, jet, tractor, trike, drill, loco;
         float bedEnd, cargoEnd = -9f, cargoH, trackA, trackB;
     }
 
@@ -53,6 +53,7 @@ final class CarArt {
             case Catalog.SH_PICKUP: set(sp, 5.3f, 2.25f, 0.80f, 0.28f, 0.88f, GH_PICKUP); sp.bed = true; sp.bedEnd = -0.08f; sp.axles = new float[]{-0.32f, 0.31f}; break;
             case Catalog.SH_SUV:    set(sp, 4.7f, 2.20f, 0.80f, 0.21f, 0.90f, GH_SUV); break;
             case Catalog.SH_DRILL:  set(sp, 4.8f, 2.25f, 0.82f, 0.30f, 0.80f, GH_SUV); sp.drill = true; break;
+            case Catalog.SH_LOCO:   set(sp, 7.6f, 2.3f, 0.5f, 0.2f, 1.0f, null); sp.open = true; sp.loco = true; sp.bwF = 0.82f; sp.wheelR = 1.7f; sp.wheelW = 0.3f; sp.ride = 0.55f; sp.axles = new float[]{-0.30f, 0.30f}; break;
             case Catalog.SH_MUSCLE: set(sp, 4.8f, 2.20f, 0.60f, 0.05f, 0.84f, GH_MUSCLE); break;
             case Catalog.SH_WEDGE:  set(sp, 4.6f, 2.20f, 0.50f, -0.06f, 0.42f, GH_WEDGE); sp.gw = 0.58f; sp.axles = new float[]{-0.30f, 0.30f}; sp.ride = 0.32f; sp.intakes = true; break;
             case Catalog.SH_BUGGY:  set(sp, 3.9f, 2.15f, 0.42f, 0.18f, 0.72f, null); sp.open = true; sp.bwF = 0.62f; sp.wheelR = 1.0f; sp.wheelW = 0.6f; sp.ride = 0.45f; break;
@@ -337,7 +338,8 @@ final class CarArt {
         }
 
         if (sp.tractor) { drawTractor(); return; }
-        if (sp.trike) { drawTrike(); return; }   // cavalo mecânico: desenho próprio, mesma ordem de camadas em qualquer ângulo
+        if (sp.trike) { drawTrike(); return; }
+        if (sp.loco) { drawLoco(); return; }   // cavalo mecânico: desenho próprio, mesma ordem de camadas em qualquer ângulo
 
         sideGroup(-ns, false);                       // 1. lado oposto à câmera
         if (sp.jet && lo.weapon[1] == Catalog.W_MISSILE) jetBellyMissiles();   //    mísseis na barriga do caça (a fuselagem os cobre por cima)
@@ -829,6 +831,126 @@ final class CarArt {
             trTail(true);
         }
         trSide(ns, true);                                       // 6. lado próximo
+    }
+
+    // ---------------------------------------------------------------- locomotiva a vapor
+    private static final int LC_BLUE = 0xFF1F3FBF, LC_RED = 0xFFC62828, LC_BRASS = 0xFFD4A82A, LC_BLACK = 0xFF1B1B22;
+
+    private void drawLoco() {
+        locoSide(-ns, false);
+        if (frontNear) { locoTender(); locoCab(); locoBoiler(); locoFront(); }
+        else { locoFront(); locoBoiler(); locoCab(); locoTender(); }
+        locoSide(ns, true);
+    }
+
+    /** Rodas (motrizes grandes vermelhas, guia e do tender), bielas, cilindro e equipamento do flanco. */
+    private void locoSide(float side, boolean near) {
+        float gz = base - sp.ride, y = side * (bw / 2f + 0.1f);
+        gloss = true;
+        float[][] wh = {{-3.0f, 0.42f}, {-2.25f, 0.42f}, {0.1f, 0.88f}, {1.35f, 0.88f}, {2.75f, 0.48f}};
+        for (float[] w : wh) {
+            float rr = w[1], hub = gz + rr;
+            cylinderY(w[0], y, 0.14f, rr, hub, side, 0xFF17171B, LC_RED);
+            if (near) {
+                float face = y + side * 0.075f;
+                vcircle(w[0], face, hub, rr * 0.88f, 0xFF14141A);
+                for (int k = 0; k < 10; k++) {   // raios
+                    double a = k * Math.PI / 5 + 0.2; float cx = (float) Math.cos(a), cz = (float) Math.sin(a), px = -cz * rr * 0.04f, pz = cx * rr * 0.04f;
+                    quadRaw(LC_RED, w[0] + px, face, hub + pz, w[0] - px, face, hub - pz, w[0] + cx * rr * 0.86f - px, face, hub + cz * rr * 0.86f - pz, w[0] + cx * rr * 0.86f + px, face, hub + cz * rr * 0.86f + pz);
+                }
+                vcircle(w[0], face, hub, rr * 0.86f * 0.97f, 0x00000000);
+                vcircle(w[0], face, hub, rr * 0.2f, LC_RED);
+                vcircle(w[0], face, hub, rr * 0.12f, LC_BRASS);
+                vcircle(w[0], face, hub, rr * 0.05f, 0xFF3E2723);
+            }
+        }
+        float hz = gz + 0.88f - 0.3f;
+        cylG(0.1f, y + side * 0.12f, gz + 0.88f + 0.3f, 1.35f, y + side * 0.12f, gz + 0.88f + 0.3f, 0.06f, STEEL, CHROME, CHROME);   // biela
+        cylG(1.35f, y + side * 0.12f, gz + 0.88f + 0.3f, 2.3f, y + side * 0.12f, base + 0.55f, 0.05f, STEEL, CHROME, CHROME);
+        cylG(1.9f, side * (bw / 2f + 0.02f), base + 0.55f, 2.65f, side * (bw / 2f + 0.02f), base + 0.55f, 0.24f, LC_BRASS, 0xFFE6C34A, 0xFF8D6E1C);   // cilindro de vapor
+        cylG(-0.2f, y + side * 0.14f, base + 0.35f, 0.2f, y + side * 0.14f, base + 0.35f, 0.02f, STEEL, STEEL, STEEL);
+        gloss = false;
+        utility(side, near);
+    }
+
+    private void locoTender() {
+        float tail = -0.5f * L;
+        box(base + 0.12f, -2.65f, 0, 1.95f, bw, 0.2f, 0xFF1E1E24);                                 // chassi
+        box(base + 0.3f, -2.65f, 0, 1.9f, bw - 0.1f, 0.85f, LC_BLUE);                              // caixa do tender
+        for (int sd = -1; sd <= 1; sd += 2) if (sd == ns) {
+            float yy = sd * (bw / 2f - 0.05f + 0.01f);
+            vquad(-3.45f, -1.85f, yy, base + 0.42f, base + 1.05f, LC_RED);                          // painel vermelho
+            vquad(-3.4f, -1.9f, yy, base + 0.46f, base + 0.5f, LC_BRASS);
+            vquad(-3.4f, -1.9f, yy, base + 0.97f, base + 1.01f, LC_BRASS);
+        }
+        fquad(tail + 0.03f, -0.7f, 0.7f, base + 0.4f, base + 1.0f, LC_RED);
+        for (int k = 0; k < 9; k++) {                                                              // pilha de lenha
+            float lx = -3.35f + (k % 3) * 0.55f, ly = -0.5f + (k / 3) * 0.45f - 0.05f;
+            box(base + 1.15f, lx, ly, 0.5f, 0.38f, 0.18f + 0.08f * ((k * 5) % 3), (k & 1) == 0 ? 0xFF8D6E4A : 0xFF6D4C41);
+        }
+        box(base + 1.12f, -2.65f, 0, 1.85f, bw - 0.12f, 0.05f, 0xFF3E2723);
+        box(base + 0.08f, tail + 0.15f, 0, 0.35f, 0.25f, 0.12f, GUN_DARK);                         // engate
+        for (int sd = -1; sd <= 1; sd += 2) glow(base + 0.5f, tail + 0.05f, sd * 0.6f, 0.08f, 0.2f, 0.14f, 0xFFFFB300, 1.25f);
+        if (!frontNear) rearWeapon(tail);
+    }
+
+    private void locoCab() {
+        float cx = -1.0f, cw = bw - 0.1f;
+        box(base + 0.12f, cx, 0, 1.45f, bw, 0.2f, 0xFF1E1E24);
+        box(base + 0.3f, cx, 0, 1.4f, cw, 1.0f, LC_BLUE);
+        for (int sd = -1; sd <= 1; sd += 2) if (sd == ns) {
+            float yy = sd * (cw / 2f + 0.012f);
+            vquad(cx - 0.55f, cx - 0.05f, yy, base + 0.75f, base + 1.1f, 0xFF102030);              // janelas
+            vquad(cx + 0.1f, cx + 0.6f, yy, base + 0.75f, base + 1.1f, 0xFF102030);
+            vquad(cx - 0.6f, cx - 0.5f, yy, base + 0.45f, base + 0.7f, LC_RED);
+            vquad(cx - 0.62f, cx + 0.65f, yy, base + 0.35f, base + 0.39f, LC_BRASS);
+        }
+        box(base + 1.3f, cx, 0, 1.75f, cw + 0.2f, 0.12f, LC_RED);                                    // teto vermelho
+        box(base + 1.42f, cx, 0, 1.55f, cw - 0.1f, 0.05f, Renderer.shade(LC_RED, 1.15f));
+        for (int sx = -1; sx <= 1; sx += 2) for (int sd = -1; sd <= 1; sd += 2) post(cx + sx * 0.65f, sd * (cw / 2f - 0.05f), base + 1.1f, base + 1.3f, 0.04f, LC_BRASS, LC_BRASS);
+        if (frontNear) heavyWeapon(cx, base + 1.47f); else heavyWeapon(cx, base + 1.47f);
+        if (frontNear) rearWeapon(-0.5f * L);
+    }
+
+    private void locoBoiler() {
+        float zc = base + 1.2f;
+        gloss = true;
+        box(base + 0.12f, 1.3f, 0, 3.2f, bw, 0.25f, 0xFF1E1E24);                                  // chassi sob a caldeira
+        cylG(-0.3f, 0, zc, 2.55f, 0, zc, 0.62f, LC_BLACK, 0xFF2A2A33, 0xFF111116);                // caldeira
+        for (int k = 0; k < 5; k++) { float bx = 0.0f + k * 0.58f; cylG(bx, 0, zc, bx + 0.1f, 0, zc, 0.645f, LC_BRASS, LC_BRASS, LC_BRASS); }   // cintas de latão
+        cylG(-0.3f, 0, zc + 0.5f, 2.3f, 0, zc + 0.5f, 0.03f, LC_BRASS, LC_BRASS, LC_BRASS);       // corrimão
+        cylG(2.5f, 0, zc, 3.1f, 0, zc, 0.67f, 0xFF121217, 0xFF2A2A33, 0xFF16161C);                // caixa de fumaça
+        // domos: latão (vapor) perto da cabine, azul (areia) à frente
+        post(0.25f, 0, zc + 0.5f, zc + 0.78f, 0.26f, LC_BRASS, 0xFFE6C34A);
+        post(0.25f, 0, zc + 0.78f, zc + 0.95f, 0.15f, LC_BRASS, 0xFFE6C34A);
+        post(1.5f, 0, zc + 0.5f, zc + 0.8f, 0.24f, LC_BLUE, LC_BLUE);
+        post(1.5f, 0, zc + 0.8f, zc + 0.9f, 0.15f, LC_BLUE, LC_BRASS);
+        // chaminé em funil
+        float[] fr = {0.16f, 0.17f, 0.2f, 0.26f, 0.34f, 0.44f, 0.55f};
+        for (int i = 0; i < fr.length; i++) { float z0 = zc + 0.55f + i * 0.17f; post(2.35f, 0, z0, z0 + 0.19f, fr[i], i < 3 ? 0xFF101014 : 0xFF1C1C22, i == fr.length - 1 ? 0xFF050507 : 0xFF1C1C22); }
+        post(2.35f, 0, zc + 1.7f, zc + 1.74f, 0.58f, LC_BRASS, 0xFF050507);                        // aro da boca
+        // sino
+        post(1.95f, 0, zc + 0.5f, zc + 0.65f, 0.025f, LC_BRASS, LC_BRASS);
+        post(1.95f, 0, zc + 0.65f, zc + 0.8f, 0.09f, LC_BRASS, LC_BRASS);
+        gloss = false;
+    }
+
+    private void locoFront() {
+        float zc = base + 1.2f, tipX = 0.5f * L;
+        // caixa do farol azul com lente grande
+        box(zc + 0.7f, 2.95f, 0, 0.5f, 0.5f, 0.1f, LC_BLUE);
+        box(zc + 0.8f, 2.95f, 0, 0.42f, 0.42f, 0.5f, LC_BLUE);
+        box(zc + 1.3f, 2.95f, 0, 0.5f, 0.5f, 0.07f, LC_BRASS);
+        glow(zc + 0.9f, 3.12f, 0, 0.04f, 0.3f, 0.3f, 0xFFFFF59D, 1.4f);
+        if (frontNear) { fhalo(3.18f, 0, zc + 1.05f, 0.6f, 0.6f, 0x30FFF59D); fcircle(3.17f, 0, zc + 1.05f, 0.18f, 0xFFFFF9C4); }
+        // pára-choque / limpa-trilhos azul com aletas
+        prism(base - 0.05f, 3.45f, 0, 0.7f, bw, 0.12f, 0.65f, LC_BLUE, Renderer.shade(LC_BLUE, 1.12f), 1f);
+        for (int k = -4; k <= 4; k++) fquad(tipX - 0.02f + 0.0f, k * bw / 9f - 0.025f, k * bw / 9f + 0.025f, base - 0.02f, base + 0.12f, 0xFF102060);
+        for (int k = -4; k <= 4; k++) strip(3.1f, tipX - 0.02f, k * bw / 9f, 0.02f, base + 0.6f, base + 0.1f, 0xFF102060);
+        box(base + 0.5f, 3.1f, 0, 0.1f, bw, 0.2f, LC_RED);
+        // placa numerada no centro da frente da caixa de fumaça
+        if (frontNear) { fcircle(3.115f, 0, zc, 0.38f, 0xFF050507); fcircle(3.12f, 0, zc, 0.22f, LC_BRASS); fcircle(3.125f, 0, zc, 0.15f, LC_BLUE); fcircle(3.13f, 0, zc, 0.06f, 0xFFECEFF1); }
+        frontWeapon(tipX - 0.6f, base + 0.7f);
     }
 
     // ---------------------------------------------------------------- triciclo de sucata (roda dianteira única, duas traseiras grandes, motor exposto)
@@ -1919,7 +2041,7 @@ final class CarArt {
         int w = lo.weapon[3];
         float off = (fx & Catalog.FX_PLATES) != 0 ? 0.32f : 0.17f;
         float oy = side * (bw / 2f + off);
-        float ux = sp.tractor ? -0.3f : sp.trike ? 0.62f : 0f;   // no cavalo mecânico fica entre a cabine e o truque traseiro, no lugar do tanque
+        float ux = sp.tractor ? -0.3f : sp.trike ? 0.62f : sp.loco ? -1.3f : 0f;   // no cavalo mecânico fica entre a cabine e o truque traseiro, no lugar do tanque
         gloss = true;
         if (w == Catalog.W_NITRO) {
             float len = Math.min(L * 0.28f, 1.3f);

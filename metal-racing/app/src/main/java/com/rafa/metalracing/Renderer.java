@@ -1553,7 +1553,8 @@ final class Renderer {
     /** Ponta do escapamento i (0/1) em coordenadas locais do carro (já multiplicadas pela escala): {x, y, z, vertical?1:0}. */
     private float[] exhaustTip(CarArt.Spec sp, boolean tractor, boolean hover, int i, float[] o) {
         float k = CarArt.SCALE, sd = i == 0 ? 1f : -1f;
-        if (tractor) { o[0] = (sp.gh[0][0] * sp.L - 0.2f) * k; o[1] = sd * 0.36f * k; o[2] = (sp.ride + sp.hb + sp.gh[0][1] + 0.4f) * k; o[3] = 1f; }
+        if (sp.loco) { o[0] = 2.35f * k; o[1] = 0f; o[2] = (sp.ride + 2.85f) * k; o[3] = 1f; }
+        else if (tractor) { o[0] = (sp.gh[0][0] * sp.L - 0.2f) * k; o[1] = sd * 0.36f * k; o[2] = (sp.ride + sp.hb + sp.gh[0][1] + 0.4f) * k; o[3] = 1f; }
         else if (hover) { o[0] = (-0.5f * sp.L - 0.1f) * k; o[1] = sd * sp.W * 0.22f * k; o[2] = (sp.ride + 0.15f) * k; o[3] = 0f; }
         else { o[0] = (-0.5f * sp.L - 0.19f) * k; o[1] = sd * sp.W * 0.28f * k; o[2] = sp.ride * k; o[3] = 0f; }
         return o;
@@ -1564,7 +1565,7 @@ final class Renderer {
     private void exhaustSmoke(Car c, float x, float y, float z, float yaw) {
         int sh = c.ch.shape;
         if (sh == Catalog.SH_JET || sh == Catalog.SH_HOVER) return;
-        boolean tractor = sh == Catalog.SH_TRACTOR, diesel = sh == Catalog.SH_PICKUP || sh == Catalog.SH_TRUCK || sh == Catalog.SH_HALFTRACK || tractor;
+        boolean tractor = sh == Catalog.SH_TRACTOR || sh == Catalog.SH_LOCO, diesel = sh == Catalog.SH_PICKUP || sh == Catalog.SH_TRUCK || sh == Catalog.SH_HALFTRACK || tractor;
         CarArt.Spec sp = CarArt.spec(c.ch);
         float cs = (float) Math.cos(yaw), sn = (float) Math.sin(yaw);
         float load = c.throttle > 0.5f ? 1f : 0.35f;
@@ -1604,7 +1605,7 @@ final class Renderer {
     /** Chama azul do nitro nas pontas dos escapamentos (para cima nas chaminés do Jacaré). */
     private void nitroFlames(Canvas cv, Car c, float x, float y, float z, float yaw, double now) {
         CarArt.Spec sp = CarArt.spec(c.ch);
-        boolean tractor = c.ch.shape == Catalog.SH_TRACTOR, hover = c.ch.shape == Catalog.SH_HOVER;
+        boolean tractor = c.ch.shape == Catalog.SH_TRACTOR || c.ch.shape == Catalog.SH_LOCO, hover = c.ch.shape == Catalog.SH_HOVER;
         float k = CarArt.SCALE, cs = (float) Math.cos(yaw), sn = (float) Math.sin(yaw);
         for (int i = 0; i < 2; i++) {
             float[] t = exhaustTip(sp, tractor, hover, i, tipBuf);
