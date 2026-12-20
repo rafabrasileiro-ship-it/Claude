@@ -513,6 +513,15 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         if (st == St.RACE && !paused) { raceTouch(e); return true; }
         if (st == St.RACE && paused && editLayout) { layoutTouch(e); return true; }
         float x = e.getX() - ox, y = e.getY() - oy;   // toque no espaço da interface (área útil)
+        if (st == St.PICK_CAR) {   // barra de zoom da prévia (borda esquerda): arrastar muda o zoom, sem virar toque
+            float[] zb = zoomBar();
+            if (a == MotionEvent.ACTION_DOWN && x >= zb[0] && x <= zb[2] && y >= zb[1] && y <= zb[3]) { zoomDrag = true; setZoomFromY(y); return true; }
+            if (zoomDrag) {
+                if (a == MotionEvent.ACTION_MOVE) setZoomFromY(y);
+                else if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) zoomDrag = false;
+                return true;
+            }
+        }
         if (a == MotionEvent.ACTION_DOWN) { downX = x; downY = y; lastY = y; dragging = false; }
         else if (a == MotionEvent.ACTION_MOVE) {
             if (Math.abs(y - downY) > 12 * dp) dragging = true;
@@ -1023,12 +1032,29 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     /** Painel de informações: o conteúdo (desenhado a partir de (0,0), em dp) encolhe se não couber na altura disponível. */
     private float panelScale(float contentDp, float availPx) { return Math.min(1f, availPx / (contentDp * dp)); }
 
+    float carZoom = 1f;          // zoom da prévia na escolha de veículo (1x a 3x)
+    boolean zoomDrag;
+    /** Área da barra de zoom (lado esquerdo): {x0, y0, x1, y1} em px da interface. */
+    float[] zoomBar() { return new float[]{0, 62 * dp, 26 * dp, H - 40 * dp}; }
+    void setZoomFromY(float y) {
+        float[] z = zoomBar(); float t = (y - (z[1] + 10 * dp)) / (z[3] - z[1] - 20 * dp);
+        carZoom = 3f - 2f * Math.max(0f, Math.min(1f, t));
+    }
+
+    /** Prévia em escala real: o veículo aparece no mesmo tamanho que tem na corrida (vezes o zoom), sem encolher para caber. */
+    void turntableScaled(Canvas c, float cx, float cy, Loadout l) {
+        float scale = rd.baseS / ts * carZoom, r = scale * 4.0f;
+        p.setStyle(Paint.Style.FILL); p.setColor(0x66000000); c.drawOval(rr(cx - r, cy - r * 0.5f + scale * 0.3f, cx + r, cy + r * 0.5f + scale * 0.6f), p);
+        p.setColor(0x33FF8A65); c.drawOval(rr(cx - r * 0.86f, cy - r * 0.43f + scale * 0.3f, cx + r * 0.86f, cy + r * 0.43f + scale * 0.4f), p);
+        carAt(c, cx, cy + scale * 0.6f, scale, turn, l);
+    }
+
     void drawPickCar(Canvas c) {
         int[] list = carList();
         pickIdx = Math.max(0, Math.min(list.length - 1, pickIdx));
         int ci = list[pickIdx]; Catalog.Chassis ch = Catalog.CHASSIS[ci];
         boolean starter = pickMode == 0;
-        float lw = W * 0.5f, bh = 42 * dp, g = 8 * dp;
+        float lw = W * 0.62f, bh = 42 * dp, g = 8 * dp;
         text(c, starter ? "ESCOLHA SEU CARRO" : "CONCESSIONÁRIA", 4 * dp, 28 * dp, 24, 0xFFFFFFFF, Paint.Align.LEFT);
         textFit(c, starter ? "Passo 2/3: carro (grátis)" : "Seu dinheiro: " + money(save.cash), 4 * dp, 48 * dp, 13, starter ? 0xFFFFAB91 : 0xFF69F0AE, Paint.Align.LEFT, lw - 8 * dp);
         // prévia: carro sem armas extras
@@ -1036,8 +1062,14 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         if (starter) { l.weapon[0] = -1; l.weapon[3] = -1; }
         else { for (int i = 0; i < 4; i++) { l.weapon[i] = save.lo.weapon[i]; l.wlvl[i] = save.lo.wlvl[i]; } System.arraycopy(save.partLvl[ci], 0, l.part, 0, 6); }
         float cy = H * 0.52f, ab = 46 * dp;
-        turntable(c, lw * 0.5f, cy, Math.min(H / 13f, lw / 8.5f), l, 54 * dp, H - 27 * dp);
-        if (button(c, "◀", 0, cy - ab / 2, ab, ab, 0xFF37474F)) pickIdx = (pickIdx + list.length - 1) % list.length;
+        c.save(); c.clipRect(0, 0, lw, H);
+        turntableScaled(c, lw * 0.5f, cy + H * 0.08f, l);
+        c.restore();
+        // barra de zoom discreta, na borda esquerda
+        float[] zb = zoomBar(); float zx = 12 * dp, zt = zb[1] + 10 * dp, zbm = zb[3] - 10 * dp, kn = zt + (3f - carZoom) / 2f * (zbm - zt);
+        p.setStyle(Paint.Style.FILL); p.setColor(0x44FFFFFF); c.drawRoundRect(rr(zx - 2 * dp, zt, zx + 2 * dp, zbm), 2 * dp, 2 * dp, p);
+        p.setColor(zoomDrag ? 0xCCFF8A65 : 0x88FF8A65); c.drawCircle(zx, kn, 7 * dp, p);
+        if (button(c, "◀", 30 * dp, cy - ab / 2, ab, ab, 0xFF37474F)) pickIdx = (pickIdx + list.length - 1) % list.length;
         if (button(c, "▶", lw - ab, cy - ab / 2, ab, ab, 0xFF37474F)) pickIdx = (pickIdx + 1) % list.length;
         text(c, (pickIdx + 1) + " / " + list.length, lw * 0.5f, H - 12 * dp, 14, 0xFFB0BEC5, Paint.Align.CENTER);
         // painel de dados
@@ -1048,8 +1080,8 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         float k = panelScale(158 + dl * 15.84f, ph - 2 * pad);
         c.save(); c.translate(px + pad, pad); c.scale(k, k); probeXform(k, px + pad, pad);
         float y = 22 * dp;
-        text(c, ch.name, 0, y, 22, locked ? 0xFF9E9E9E : 0xFFFFFFFF, Paint.Align.LEFT); y += 20 * dp;
-        text(c, ch.kind.toUpperCase(), 0, y, 12.5f, 0xFFFF8A65, Paint.Align.LEFT); y += 16 * dp;
+        textFit(c, ch.name, 0, y, 22, locked ? 0xFF9E9E9E : 0xFFFFFFFF, Paint.Align.LEFT, iw / k); y += 20 * dp;
+        textFit(c, ch.kind.toUpperCase(), 0, y, 12.5f, 0xFFFF8A65, Paint.Align.LEFT, iw / k); y += 16 * dp;
         y = para(c, classDesc(ch), 0, y, iw / k, 12, 0xFFE0E0E0, 4) - 6 * dp;
         Car t = new Car(9, "t", l, 0);
         float iwk = iw / k;

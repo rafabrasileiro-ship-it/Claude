@@ -191,7 +191,7 @@ final class Car {
 
         float fx = (float) Math.cos(yaw), fy = (float) Math.sin(yaw);
         float vf = vx * fx + vy * fy;
-        wheelA += vf * dt / 1.32f;   // giro das rodas da locomotiva (raio 0,88 m local = 1,32 no mundo)
+        wheelA += vf * dt / 0.55f;   // giro das rodas da locomotiva: mais de 2x o rolamento real, para o giro ser bem visível
         final float vf0 = vf;   // velocidade para a frente antes dos comandos (a derrapagem conserva o resto do movimento)
 
         // superfície
