@@ -1565,7 +1565,7 @@ final class Renderer {
     private void exhaustSmoke(Car c, float x, float y, float z, float yaw) {
         int sh = c.ch.shape;
         if (sh == Catalog.SH_JET || sh == Catalog.SH_HOVER) return;
-        boolean tractor = sh == Catalog.SH_TRACTOR || sh == Catalog.SH_LOCO, diesel = sh == Catalog.SH_PICKUP || sh == Catalog.SH_TRUCK || sh == Catalog.SH_HALFTRACK || sh == Catalog.SH_APC || tractor;
+        boolean tractor = sh == Catalog.SH_TRACTOR || sh == Catalog.SH_LOCO, diesel = sh == Catalog.SH_PICKUP || sh == Catalog.SH_TRUCK || sh == Catalog.SH_HALFTRACK || sh == Catalog.SH_APC || sh == Catalog.SH_TATRA || tractor;
         CarArt.Spec sp = CarArt.spec(c.ch);
         float cs = (float) Math.cos(yaw), sn = (float) Math.sin(yaw);
         float load = c.throttle > 0.5f ? 1f : 0.35f;

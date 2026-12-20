@@ -103,6 +103,12 @@ final class Save {
                     tireOwn[ci] |= 1 << Math.max(0, Math.min(4, partLvl[ci][Catalog.TIRES]));
                 }
             }
+            if (ownChassis[Catalog.SANDCRAWLER]) {   // o Tatra 8x8 substituiu o Sandcrawler
+                ownChassis[Catalog.TATRA] = true; ownChassis[Catalog.SANDCRAWLER] = false;
+                System.arraycopy(partLvl[Catalog.SANDCRAWLER], 0, partLvl[Catalog.TATRA], 0, 6);
+                tireOwn[Catalog.TATRA] = tireOwn[Catalog.SANDCRAWLER];
+            }
+            if (lo.chassis == Catalog.SANDCRAWLER) lo.chassis = Catalog.TATRA;
             if (ownChassis[Catalog.HAULER]) {   // o blindado Guarani 6x6 substituiu o Hauler 4x4
                 ownChassis[Catalog.GUARANI] = true; ownChassis[Catalog.HAULER] = false;
                 System.arraycopy(partLvl[Catalog.HAULER], 0, partLvl[Catalog.GUARANI], 0, 6);

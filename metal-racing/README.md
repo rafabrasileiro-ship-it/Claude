@@ -88,6 +88,10 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v106
+- Sandcrawler guardado no APK (oculto na loja e nos bots; saves migram para o novo carro).
+- Novo caminhão militar "Tatra 8x8": cabine avançada com para-brisa e espelhos nervurados, frente com grade, emblema, faróis e ganchos, quatro eixos de pneus grandes, carroceria com lona e correias.
+
 ### v105
 - Locomotiva: cilindro da caldeira 25% mais largo (domos, chaminé, farol e placa acompanham); cabine 10% mais alta; faíscas das rodas de aço muito mais intensas (agora também em linha reta, mais fortes ao derrapar).
 - Veículos sem transparência: reflexos, marcas de desgaste, sombras e vincos translúcidos da lataria e dos vidros viraram cores opacas.
