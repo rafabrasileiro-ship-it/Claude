@@ -55,7 +55,7 @@ final class Fx {
     }
 
     /** Folha de animação (.tex de uma camada, dois canais) como textura 2D comum. */
-    private static int tex2(Gfx.Files fs, String name) {
+    static int tex2(Gfx.Files fs, String name) {
         ByteBuffer b = Gfx.readAll(fs, name);
         if (b.getInt() != 0x5854524D) throw new Gfx.Fail(name + ": formato");
         int fmt = b.getInt(), w = b.getInt(), h = b.getInt(); b.getInt(); int levels = b.getInt();

@@ -36,6 +36,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     final SkidSound skid;
     final PilotArt pilotArt;
     final Renderer rd = new Renderer();
+    final Motor motor;   // motor 3D (garagem e corrida); o Renderer antigo só entra se o aparelho não tiver OpenGL ES 3
     final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG), tp = new Paint(Paint.ANTI_ALIAS_FLAG);
     final Path path = new Path();
     float density, dp;
@@ -80,9 +81,10 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
 
     GameView(Activity a) {
         super(a);
-        act = a; save = new Save(a); ann = new Announcer(a); skid = new SkidSound(a); pilotArt = new PilotArt(a);
+        act = a; save = new Save(a); motor = new Motor(n -> act.getAssets().open("gl/" + n, android.content.res.AssetManager.ACCESS_STREAMING), save); ann = new Announcer(a); skid = new SkidSound(a); pilotArt = new PilotArt(a);
         density = dp = a.getResources().getDisplayMetrics().density;
         getHolder().addCallback(this);
+        setZOrderMediaOverlay(true); getHolder().setFormat(android.graphics.PixelFormat.TRANSLUCENT);   // a imagem 3D fica na superfície de baixo
         tp.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
         for (int i = 0; i < C_COUNT; i++) { ctlR[i] = new RectF(); ctlDef[i] = new RectF(); }
         setFocusable(true);
@@ -96,17 +98,23 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         holder = h;
         // Limita a resolução do buffer: o compositor amplia de graça. Telas 1440p desenham em 1080p
         // e o Canvas por software (Android 7) desenha em 720p.
-        int vw = getWidth(), vh = getHeight();
-        int cap = Build.VERSION.SDK_INT >= 26 ? 1080 : 720;
-        int sh = Math.min(vw, vh);
-        if (vw > 0 && sh > cap) {
-            float k = cap / (float) sh;
-            h.setFixedSize(Math.round(vw * k), Math.round(vh * k));
-        }
+        cap(h, getWidth(), getHeight());
         if (Build.VERSION.SDK_INT >= 30) {
             applyRate(h.getSurface(), 0);
         }
         degraded = false; retries = 0; badWin = 0;
+    }
+    static void cap(SurfaceHolder h, int vw, int vh) {
+        int cap = Build.VERSION.SDK_INT >= 26 ? 1080 : 720, sh = Math.min(vw, vh);
+        if (vw > 0 && sh > cap) { float k = cap / (float) sh; h.setFixedSize(Math.round(vw * k), Math.round(vh * k)); }
+    }
+    /** Superfície do motor 3D, embaixo desta. */
+    void glSurface(android.view.SurfaceView v) {
+        v.getHolder().addCallback(new SurfaceHolder.Callback() {
+            @Override public void surfaceCreated(SurfaceHolder h) { cap(h, v.getWidth(), v.getHeight()); }
+            @Override public void surfaceChanged(SurfaceHolder h, int f, int w, int hh) { motor.host.window(h.getSurface(), w, hh); }
+            @Override public void surfaceDestroyed(SurfaceHolder h) { motor.host.window(null, 0, 0); }
+        });
     }
     @Override public void surfaceChanged(SurfaceHolder h, int f, int w, int hh) {
         bufW = w; bufH = hh;
@@ -151,11 +159,11 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     }
     @Override public void surfaceDestroyed(SurfaceHolder h) { stopThread(); }
 
-    void stopThread() { running = false; try { if (thread != null) thread.join(500); } catch (Exception ignored) {} thread = null; }
+    void stopThread() { running = false; try { if (thread != null) thread.join(900); } catch (Exception ignored) {} thread = null; }
 
     void onResume() { audio.start(); audio.pause(false); music.setList(musicList()); music.pause(false); }
     void onPause() { skid.stop(); audio.pause(true); music.pause(true); if (st == St.RACE && !paused && mode != 2) paused = true; save.save(); }
-    void onDestroy() { stopThread(); audio.release(); music.release(); ann.shutdown(); skid.release(); closeNet(); if (disc != null) disc.close(); save.save(); }
+    void onDestroy() { stopThread(); motor.quit(); audio.release(); music.release(); ann.shutdown(); skid.release(); closeNet(); if (disc != null) disc.close(); save.save(); }
 
     boolean onBack() {
         switch (st) {
@@ -258,7 +266,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     @Override public void run() {
         try { android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_DISPLAY); } catch (Exception ignored) {}
         long last = System.nanoTime(), deadline = last;
-        pickRate();
+        motor.host.thread(true); pickRate();
         while (running) {
             long t = System.nanoTime();
             if (holder == null || !holder.getSurface().isValid()) { try { Thread.sleep(20); } catch (Exception ignored) {} last = System.nanoTime(); continue; }
@@ -269,6 +277,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             dt = Math.max(0f, Math.min(0.1f, dt));
             now = t / 1e9;
             update(dt);
+            gl = motor.frame(this, dt);
             Canvas c = null;
             try {
                 c = Build.VERSION.SDK_INT >= 26 ? holder.getSurface().lockHardwareCanvas() : holder.lockCanvas();
@@ -292,7 +301,9 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             long wait = deadline - 1_000_000L - t2;
             if (wait > 500_000L) try { Thread.sleep(wait / 1_000_000L, (int) (wait % 1_000_000L)); } catch (Exception ignored) {}
         }
+        motor.host.thread(false);
     }
+    private boolean gl; private float veil = 1f;   // gl: há imagem 3D neste quadro; veil: véu preto que se abre quando a imagem aparece
 
     // ================================================================ lógica
     void update(float dt) {
@@ -308,13 +319,14 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         if (st != St.RACE || race == null) return;
         if (paused) { java.util.Arrays.fill(ctl, false); joyOn = false; }
         if (paused && mode != 2) return;
+        if (motor.holds(race) && mode != 2) return;   // o mundo 3D da corrida ainda está carregando
         float step = FRAME; float dtl = Math.min(dt, 0.05f);
         acc += dtl;
         while (acc >= step - 1e-5f) { applyInput(); race.step(step); acc = Math.max(0f, acc - step); if (race.phase == 3) break; }
         rd.alpha = Math.min(1f, acc / step);
         if (net != null) net.tickRace(dtl);
         for (int i = 0; i < race.cars.size(); i++) { Car c = race.cars.get(i); if (c.remote) NetSession.interpolate(c, now); }
-        trails(dtl);
+        if (motor.dead) trails(dtl);
         if (race.phase == 3 && !finishing) finishRace();
         if (mode == 2 && net != null && net.closed && race.phase < 3) { toast(net.status); quitRace(); }
     }
@@ -493,11 +505,13 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         msgs.add(new Object[]{text, color, 1.6f}); if (msgs.size() > 3) msgs.remove(0);
     }
     @Override public void explosion(float x, float y, float r) {
-        rd.explosion(x, y, r);
-        if (me != null && Math.hypot(me.x - x, me.y - y) > 60) rd.shake *= 0.3f;
+        RaceGL g = motor.race; float s0 = g != null ? g.shake : 0f;
+        if (g != null) g.explosion(x, y, r); else rd.explosion(x, y, r);
+        if (me != null && Math.hypot(me.x - x, me.y - y) > 60) { if (g != null) g.shake = Math.max(s0, g.shake * .3f); else rd.shake *= 0.3f; }
     }
     @Override public void sfx(int id) { audio.play(id); }
-    @Override public void casing(float x, float y, float z, float vx, float vy, boolean big) { rd.casing(x, y, z, vx, vy, big); }
+    @Override public void casing(float x, float y, float z, float vx, float vy, boolean big) { if (motor.race != null) motor.race.casing(x, y, z, vx, vy, big); else rd.casing(x, y, z, vx, vy, big); }
+    @Override public void hit(int kind, float x, float y, float z, float k) { if (motor.race != null) motor.race.hit(kind, x, y, z, k); }
 
     // ================================================================ toque
     @Override public boolean onTouchEvent(MotionEvent ev) {
@@ -635,13 +649,19 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     // ================================================================ desenho
     void draw(Canvas c, float dt) {
         float tx = tapX, ty = tapY; // snapshot
+        if (!motor.dead) {
+            c.drawColor(0, android.graphics.PorterDuff.Mode.CLEAR);   // a imagem 3D está na superfície de baixo
+            if (motor.loading() || (st == St.RACE && race != null && motor.holds(race))) { veil = 1f; drawLoading(c); tapX = -1; return; }
+            if (!gl) veil = 1f; else veil = Math.max(0f, veil - dt * 2.8f);
+        }
         if (st == St.RACE && race != null) {
             // o mundo usa o buffer inteiro; se algo falhar nele, o HUD (botões) continua sendo desenhado
-            try { rd.drawRace(c, race, me, paused ? 0f : dt, now); } catch (RuntimeException e) { rd.fault("corrida", e); }
+            if (motor.dead) try { rd.drawRace(c, race, me, paused ? 0f : dt, now); } catch (RuntimeException e) { rd.fault("corrida", e); }
+            else if (motor.race != null && !paused) motor.race.labels(c, tp, p, dp, dt);
             c.save(); c.translate(ox, oy);
             try { if (paused) drawPause(c); else drawHud(c); } catch (RuntimeException e) { rd.fault("HUD", e); }
         } else {
-            drawBackdrop(c);
+            if (motor.dead) drawBackdrop(c);
             c.save(); c.translate(ox, oy);
             try {
                 switch (st) {
@@ -667,7 +687,14 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             textFit(c, toast, W / 2f, H - 18 * dp, 16, 0xFFFFFFFF, Paint.Align.CENTER, w - 20 * dp);
         }
         c.restore();
+        if (!motor.dead && veil > 0f) c.drawColor((int) (veil * veil * 255f) << 24);
         if (tapX == tx && tapY == ty) tapX = -1; // tap não consumido some após um frame
+    }
+
+    void drawLoading(Canvas c) {
+        c.drawColor(0xFF0B0C0F); p.setStyle(Paint.Style.FILL);
+        p.setColor(0xFF2A2F37); c.drawRect(bufW * .3f, bufH * .8f, bufW * .7f, bufH * .8f + 6 * dp, p);
+        p.setColor(0xFFFF6A1A); c.drawRect(bufW * .3f, bufH * .8f, bufW * (.3f + .4f * motor.progress()), bufH * .8f + 6 * dp, p);
     }
 
     // ---------------------------------------------------------------- cache de desenho (nada é alocado por quadro)
@@ -710,6 +737,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
 
     /** Modelo do carro (isométrico) com o ponto do chão em (cx, cy) do canvas; s = pixels por metro. */
     void carAt(Canvas c, float cx, float cy, float s, float yaw, Loadout l) {
+        if (!motor.dead) { if (motor.gar != null) { motor.gar.show = l; motor.gar.wantX = (cx + ox) / bufW; } return; }
         rd.camX = 0; rd.camY = 0; rd.camZ = 0; rd.S = s; rd.shakeX = rd.shakeY = 0;
         c.save(); c.translate(cx - rd.W / 2f, cy - rd.H * 0.60f);
         rd.drawCarModel(c, 0, 0, 0, yaw, l, NetSession.SLOT_COLORS[0], now, false);
@@ -926,6 +954,9 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     }
 
     void startNewGame() { pickMode = 0; pickIdx = 0; pilotNew = true; pilotPre = false; pilotView = -1; go(St.PILOT); }   // 1º passo: o piloto
+
+    /** Carro que a garagem mostra ao abrir o jogo. */
+    int previewCar() { return save.started ? save.lo.chassis : Catalog.STARTER_CARS[0]; }
 
     void openWorkshop(boolean before) { preRace = before; go(St.WORKSHOP); }
 

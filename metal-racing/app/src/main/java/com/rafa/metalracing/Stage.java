@@ -58,7 +58,7 @@ final class Stage {
     private final float[] planes = new float[24], lvp = new float[16], shM = new float[16];
     private float shTexel;
 
-    private Gfx.Prog obj, objPeek, objFol, depthFol, depth, bright, down, up, fin;
+    private Gfx.Prog obj, objPeek, objFol, objMir, depthFol, depth, bright, down, up, fin;
     int matA, matN, noise; private int ubo, white;
     private int msFbo, msCol, msDep, shFbo, shTex, emptyVao; private Gfx.Target col; private Gfx.Target[] bl = new Gfx.Target[0];
     private int cw, ch, cs, css; private float csc; private boolean cb;
@@ -91,6 +91,13 @@ final class Stage {
     }
     static Gfx.Prog prog(String n, String v, String f, String def) {
         return new Gfx.Prog(n, v.replaceFirst("\n", "\n" + def), f.replaceFirst("\n", "\n" + def));
+    }
+    /** Refaz os programas de objeto com outro acabamento de sombra (soft). */
+    void reprogram(boolean soft) {
+        if (soft == this.soft) return;
+        this.soft = soft;
+        for (Gfx.Prog p : new Gfx.Prog[]{obj, objPeek, objFol, objMir, depthFol, depth, bright, down, up, fin}) if (p != null) GLES30.glDeleteProgram(p.id);
+        objMir = null; programs();
     }
     private void mats(Gfx.Prog p) {
         int b = GLES30.glGetUniformBlockIndex(p.id, "Mats");
@@ -166,10 +173,10 @@ final class Stage {
     }
 
     /** O que mais há para desenhar (pista, chão, partículas), em cada etapa. */
-    interface Extra { void shadow(Stage s, float[] lightVp); void solid(Stage s); void blend(Stage s); }
+    interface Extra { void shadow(Stage s, float[] lightVp); void solid(Stage s); void blend(Stage s); default void back(Stage s) { } }
 
     private final float[] tmp = new float[3];
-    float shZ0 = -2f, shZ1 = 14f;
+    float shZ0 = -2f, shZ1 = 14f, shBox;   // shBox > 0: as sombras cobrem só um quadrado de lado 2·shBox em volta do foco
 
     private void fitShadow() {
         float lx = sun[0], ly = sun[1], lz = sun[2], l = (float) Math.sqrt(lx * lx + ly * ly + lz * lz); lx /= l; ly /= l; lz /= l;
@@ -177,7 +184,8 @@ final class Stage {
         float bx = ly * 0f - lz * ay, by = lz * ax - lx * 0f, bz = lx * ay - ly * ax;                                                             // L × a
         float a0 = 1e9f, a1 = -1e9f, b0 = 1e9f, b1 = -1e9f, c0 = 1e9f, c1 = -1e9f;
         for (int k = 0; k < 8; k++) {
-            ground((k & 1) == 0 ? -1f : 1f, (k & 2) == 0 ? -1f : 1f, fz + ((k & 4) == 0 ? shZ0 : shZ1), tmp);
+            if (shBox > 0f) { tmp[0] = fx + ((k & 1) == 0 ? -shBox : shBox); tmp[1] = fy + ((k & 2) == 0 ? -shBox : shBox); tmp[2] = (k & 4) == 0 ? shZ0 : shZ1; }
+            else ground((k & 1) == 0 ? -1f : 1f, (k & 2) == 0 ? -1f : 1f, fz + ((k & 4) == 0 ? shZ0 : shZ1), tmp);
             float a = tmp[0] * ax + tmp[1] * ay, b = tmp[0] * bx + tmp[1] * by + tmp[2] * bz, c = tmp[0] * lx + tmp[1] * ly + tmp[2] * lz;
             a0 = Math.min(a0, a); a1 = Math.max(a1, a); b0 = Math.min(b0, b); b1 = Math.max(b1, b); c0 = Math.min(c0, c); c1 = Math.max(c1, c);
         }
@@ -238,6 +246,7 @@ final class Stage {
         GLES30.glClearColor(tone(clear[0]), tone(clear[1]), tone(clear[2]), 0f);
         GLES30.glClear(GLES30.GL_COLOR_BUFFER_BIT | GLES30.GL_DEPTH_BUFFER_BIT);
         bindCommon();
+        if (ex != null) ex.back(this);
         objects();
         if (ex != null) {
             ex.solid(this);
@@ -292,6 +301,19 @@ final class Stage {
         if (any) { frame(objPeek); objPeek.f("uPeek", peek[0] * rw / W, rh - peek[1] * rh / H, peek[2] * rh / H, peek[3]); drawItems(objPeek, false); }
     }
 
+    private boolean mir; private final float[] vp0 = new float[16];
+    /** Reflexo no piso: redesenha os objetos espelhados no plano z = z0. O alfa guarda a força do reflexo (k no piso, caindo com a altura), para o fundo ser misturado por ele. */
+    void mirror(float z0, float k, float fall) {
+        if (objMir == null) { objMir = prog("objMir", Shaders.OBJ_V, Shaders.OBJ_F, "#define MIR\n"); mats(objMir); }
+        System.arraycopy(vp, 0, vp0, 0, 16); float ez = eye[2];
+        for (int r = 0; r < 4; r++) { vp[8 + r] = -vp0[8 + r]; vp[12 + r] = vp0[12 + r] + 2f * z0 * vp0[8 + r]; }
+        eye[2] = 2f * z0 - ez;
+        GLES30.glBindBufferBase(GLES30.GL_UNIFORM_BUFFER, 0, ubo);
+        frame(objMir); objMir.f("uMir", z0, k, fall);
+        mir = true; GLES30.glFrontFace(GLES30.GL_CW); drawItems(objMir, false); GLES30.glFrontFace(GLES30.GL_CCW); mir = false;
+        System.arraycopy(vp0, 0, vp, 0, 16); eye[2] = ez;
+    }
+
     private void drawItems(Gfx.Prog p, boolean shadow) {
         int uN = p.u("uNode"), uS = p.u("uScale"), uI = p.u("uInst"), uP = p.u("uPaint"), uP2 = p.u("uPaint2"), uSl = p.u("uSlot"), uL = p.u("uLit"), uD = p.u("uDirt"), uC = p.u("uCond"), uF = p.u("uFlash"), uR = p.u("uRoll"), uM = p.u("uMatO");
         boolean pk = p == objPeek, props = false, flip = false, fo = p == objFol || p == depthFol; int lastM = -1; if (!shadow) p.f("uCover", cover[0], cover[1], cover[2]);
@@ -299,7 +321,7 @@ final class Stage {
             Item t = pool.get(i);
             if (t.fol != fo || (shadow ? !t.cast : t.peek != pk && !fo)) continue;
             if (!shadow && t.br > 0f && !visible(t.bx, t.by, t.bz, t.br)) continue;
-            if (t.flip != flip) { flip = t.flip; GLES30.glFrontFace(flip ? GLES30.GL_CW : GLES30.GL_CCW); }
+            if (t.flip != flip) { flip = t.flip; GLES30.glFrontFace(flip != mir ? GLES30.GL_CW : GLES30.GL_CCW); }
             GLES30.glBindVertexArray(t.m.vao);
             GLES30.glUniform4fv(uN, t.nNode * 3, t.node, 0);
             GLES30.glUniform1f(uS, t.m.scale); GLES30.glUniform1i(uI, t.inst ? 1 : 0);
@@ -316,7 +338,7 @@ final class Stage {
             if (t.inst) GLES30.glDrawElementsInstanced(GLES30.GL_TRIANGLES, c, GLES30.GL_UNSIGNED_SHORT, t.first * 2, t.nNode);
             else GLES30.glDrawElements(GLES30.GL_TRIANGLES, c, GLES30.GL_UNSIGNED_SHORT, t.first * 2);
         }
-        if (flip) GLES30.glFrontFace(GLES30.GL_CCW);
+        if (flip) GLES30.glFrontFace(mir ? GLES30.GL_CW : GLES30.GL_CCW);
         if (props) { bind(0, GLES30.GL_TEXTURE_2D_ARRAY, matA); bind(1, GLES30.GL_TEXTURE_2D_ARRAY, matN); GLES30.glBindBufferBase(GLES30.GL_UNIFORM_BUFFER, 0, ubo); }
     }
 

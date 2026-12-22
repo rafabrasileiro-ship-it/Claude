@@ -28,6 +28,7 @@ final class Save {
     int control = 0; // 0 botões, 1 joystick, 2 inclinação
     int uiSize = 0;  // tamanho da interface: 0 automático, 1 menor, 2 maior (ScreenInfo.USER_SCALE)
     boolean autoGas = true, voice = true;
+    int gfx = 0, gfxLevel = -1;   // gráficos: 0 automático, 1 máximo, 2 alto, 3 médio, 4 baixo; nível medido neste aparelho (-1 = ainda não medido)
     int song = 0;
     float musicVol = 0.5f, sfxVol = 0.8f;
     String relayHost = "";
@@ -84,7 +85,7 @@ final class Save {
             JSONObject o = new JSONObject(s);
             cash = o.optInt("cash", cash); planet = o.optInt("planet"); div = o.optInt("div"); race = o.optInt("race");
             points = o.optInt("points"); maxPlanet = o.optInt("maxPlanet"); name = o.optString("name", name);
-            control = o.optInt("control"); uiSize = Math.max(0, Math.min(2, o.optInt("uiSize"))); autoGas = o.optBoolean("autoGas", true); pilot = Math.max(0, Math.min(Pilots.ALL.length - 1, o.optInt("pilot", Pilots.DEFAULT))); voice = o.optBoolean("voice", true);
+            control = o.optInt("control"); uiSize = Math.max(0, Math.min(2, o.optInt("uiSize"))); gfx = Math.max(0, Math.min(4, o.optInt("gfx"))); gfxLevel = Math.max(-1, Math.min(4, o.optInt("gfxLevel", -1))); autoGas = o.optBoolean("autoGas", true); pilot = Math.max(0, Math.min(Pilots.ALL.length - 1, o.optInt("pilot", Pilots.DEFAULT))); voice = o.optBoolean("voice", true);
             JSONArray co = o.optJSONArray("ctlOff"); if (co != null) for (int i = 0; i < co.length() && i < ctlOff.length; i++) ctlOff[i] = (float) co.optDouble(i, 0);
             song = o.optInt("song"); musicVol = (float) o.optDouble("musicVol", 0.5); sfxVol = (float) o.optDouble("sfxVol", 0.8);
             relayHost = o.optString("relay", ""); lastPlace = o.optInt("lastPlace", 3);
@@ -170,7 +171,7 @@ final class Save {
             sync();
             JSONObject o = new JSONObject();
             o.put("cash", cash).put("planet", planet).put("div", div).put("race", race).put("points", points)
-                    .put("maxPlanet", maxPlanet).put("name", name).put("control", control).put("uiSize", uiSize).put("autoGas", autoGas)
+                    .put("maxPlanet", maxPlanet).put("name", name).put("control", control).put("uiSize", uiSize).put("gfx", gfx).put("gfxLevel", gfxLevel).put("autoGas", autoGas)
                     .put("pilot", pilot).put("voice", voice).put("song", song).put("musicVol", musicVol).put("sfxVol", sfxVol)
                     .put("ctlOff", new JSONArray(java.util.Arrays.toString(ctlOff))).put("relay", relayHost).put("lastPlace", lastPlace).put("started", started);
             JSONArray a = new JSONArray(); for (boolean b : ownChassis) a.put(b); o.put("ownCh", a);

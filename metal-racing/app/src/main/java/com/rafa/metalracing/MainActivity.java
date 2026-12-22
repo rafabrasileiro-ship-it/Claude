@@ -17,7 +17,13 @@ public class MainActivity extends Activity implements SensorEventListener {
         super.onCreate(b);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         view = new GameView(this);
-        setContentView(view);
+        // duas superfícies: a imagem 3D embaixo e a interface por cima
+        android.view.SurfaceView gl = new android.view.SurfaceView(this);
+        view.glSurface(gl);
+        android.widget.FrameLayout f = new android.widget.FrameLayout(this);
+        f.addView(gl, new android.widget.FrameLayout.LayoutParams(-1, -1));
+        f.addView(view, new android.widget.FrameLayout.LayoutParams(-1, -1));
+        setContentView(f);
         sm = (SensorManager) getSystemService(SENSOR_SERVICE);
         handleLink(getIntent());
         hideBars();

@@ -10,7 +10,7 @@ import java.util.Random;
 /** A corrida no motor 3D: câmera, carros em todas as poses, tiros, minas, itens, explosões, destroços, marcas no chão, luzes e clima. */
 final class RaceGL implements Stage.Extra {
     final Stage s; final Race r; final Track t; final WorldGL w; final CarGL cg; final Fx fx;
-    float camX, camY, camZ, zoom = 1f, shake, alpha = 1f; private boolean first = true;
+    float camX, camY, camZ, zoom = 1f, shake, alpha = 1f; private boolean first = true; boolean warm, podium;   // warm: quadros de aquecimento durante a carga; podium: câmera se aproxima do carro parado
     private float time, tick60; private int ticks; private float blur;
     private final Random rnd = new Random(3);
     private final float[] a3 = new float[3], b3 = new float[3], d3 = new float[3], f12 = new float[12], sc = new float[9];
@@ -49,6 +49,8 @@ final class RaceGL implements Stage.Extra {
     }
 
     // ------------------------------------------------------------------ câmera
+    /** Esquece o aquecimento: a corrida começa com a câmera perto do carro e se afasta durante a contagem. */
+    void restart() { first = true; time = 0f; tick60 = 0f; st.clear(); fx.clear(); }
     private void camera(Car me, float dt) {
         float tx = me.ix + me.vx * .45f, ty = me.iy + me.vy * .45f, tz = t.kind == 3 ? me.iz : Math.max(0f, me.iz) * .55f, zt = 1f;
         if (t.loopIdx >= 0) {
@@ -70,8 +72,9 @@ final class RaceGL implements Stage.Extra {
         boolean fast = me.alive && (me.nitroT > 0 || me.boostT > 0);
         if (fast) zt *= .95f;
         if (t.globe) { tx = t.px[0]; ty = t.py[0]; tz = 8.4f; }
-        if (first) { first = false; zoom = zt; camX = tx; camY = ty; camZ = tz; }
-        zoom += (zt - zoom) * Math.min(1f, dt * 2.5f);
+        if (first) { first = false; zoom = zt * (t.globe || warm || r.phase != 0 ? 1f : 1.75f); camX = tx; camY = ty; camZ = tz; }
+        if (podium) { zt = 1.5f; tx = me.ix; ty = me.iy; tz = me.iz; }
+        zoom += (zt - zoom) * Math.min(1f, dt * (podium ? .8f : r.phase == 0 ? .95f : 2.5f));
         float k = Math.min(1f, dt * 4.5f);
         camX += (tx - camX) * k; camY += (ty - camY) * k; camZ += (tz - camZ) * k;
         if (t.globe || Math.abs(camX - tx) > 120f || Math.abs(camY - ty) > 120f) { camX = tx; camY = ty; camZ = tz; }
@@ -110,12 +113,14 @@ final class RaceGL implements Stage.Extra {
     }
 
     // ------------------------------------------------------------------ quadro
-    void draw(Car me, float dt, double now, int out) {
+    void draw(Car me, float dt, double now, int out) { draw(me, dt, now, out, dt); }
+    /** dt = tempo da simulação (0 na pausa); real = tempo de verdade, para a câmera. */
+    void draw(Car me, float dt, double now, int out, float real) {
         time = (float) (now % 900.0);
         tick60 += dt; ticks = 0; while (tick60 >= 1f / 60f - .0005f && ticks < 4) { tick60 -= 1f / 60f; ticks++; } if (ticks == 4 || tick60 < 0f) tick60 = 0f;
         fx.update(dt);
         for (int i = 0; i < r.cars.size(); i++) r.cars.get(i).pose(alpha);
-        camera(me, dt);
+        camera(me, podium ? real : dt);
         s.begin(time);
         w.place(s.fx, s.fy, s.fz, peek);
         for (int i = 0; i < r.cars.size(); i++) { Car c = r.cars.get(i); if (c.alive) car(c, dt); else of(c).mark = false; }

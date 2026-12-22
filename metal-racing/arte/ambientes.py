@@ -41,16 +41,24 @@ def rgb9e5(c):
 
 def basis(d): x, y, z = d[..., 0], d[..., 1], d[..., 2]; return [0.282095 + 0 * x, 0.488603 * y, 0.488603 * z, 0.488603 * x, 1.092548 * x * y, 1.092548 * y * z, 0.315392 * (3 * z * z - 1), 1.092548 * x * z, 0.546274 * (x * x - y * y)]
 
+def estudio(p):
+    """Panorama da garagem (garagem.py ambiente) + caixas de luz macias na frente do carro, que só aparecem nos reflexos."""
+    eq = np.load(p).astype(np.float32); h, w = eq.shape[:2]; y, x = np.mgrid[0:h, 0:w]; az = ((x + .5) / w - .5) * 360; el = 90 - (y + .5) / h * 180
+    sm = lambda a, b, t: (lambda q: q * q * (3 - 2 * q))(np.clip((t - a) / (b - a), 0, 1))
+    for a, e, wa, we, c in ((-128, 33, 21, 6.5, (6.2, 5.9, 5.4)), (126, 30, 17, 5.5, (4.2, 4.5, 5.0)), (0, 62, 40, 5, (3., 2.9, 2.7))):
+        d = np.maximum(np.abs(az - a) * np.cos(np.radians(el)) / wa, np.abs(el - e) / we); eq = np.maximum(eq, (1 - sm(.80, 1.0, d))[..., None] * np.array(c, np.float32))
+    return eq
+
 def make(src, name, base, sun_az, level, clamp, sat=1.0, tint=(1, 1, 1), sky=None):
-    eq = read_hdr(PH + src + '.hdr'); eq = shrink(eq, 2)
+    est = src.endswith('.npy'); eq = estudio(src) if est else shrink(read_hdr(PH + src + '.hdr'), 2)
     h, w = eq.shape[:2]; v = (np.arange(h) + .5) / h * np.pi; u = ((np.arange(w) + .5) / w - .5) * 2 * np.pi
     L = eq @ np.array([.3, .59, .11], np.float32); k = np.unravel_index(np.argmax(shrink(eq, 4).sum(-1)), (h // 4, w // 4)); az = ((k[1] + .5) * 4 / w - .5) * 2 * np.pi; el = 90 - (k[0] + .5) * 4 / h * 180
-    rot = 0 if sun_az is None else az - sun_az
+    rot = np.pi / 2 if est else 0 if sun_az is None else az - sun_az
     wgt = np.sin(v)[:, None] * (np.pi / h) * (2 * np.pi / w)
-    mean = (L * wgt).sum() / (4 * np.pi)
+    mean = 1. if est else (L * wgt).sum() / (4 * np.pi)
     eq = eq / mean; m = eq.max(-1, keepdims=True); eq = eq * np.minimum(1, clamp / np.maximum(m, 1e-6))   # o sol direto é uma luz à parte
     l = (eq @ np.array([.3, .59, .11], np.float32))[..., None]; eq = np.maximum(0, l + (eq - l) * sat) * np.array(tint, np.float32)
-    mean = ((eq @ np.array([.3, .59, .11], np.float32)) * wgt).sum() / (4 * np.pi); eq *= level / mean
+    mean = ((eq @ np.array([.3, .59, .11], np.float32)) * wgt).sum() / (4 * np.pi); eq *= 1 if est else level / mean
     # SH
     st = np.sin(v)[:, None]; dv = np.stack([st * np.cos(u - rot)[None], st * np.sin(u - rot)[None], np.repeat(np.cos(v)[:, None], w, 1)], -1)
     A = [1, 2 / 3, 2 / 3, 2 / 3] + [1 / 4] * 5; sh = [(eq * (b * wgt)[..., None]).sum((0, 1)) * a for b, a in zip(basis(dv), A)]
@@ -75,6 +83,6 @@ def make(src, name, base, sun_az, level, clamp, sat=1.0, tint=(1, 1, 1), sky=Non
 
 if __name__ == '__main__':
     SUN = np.arctan2(0.35, -0.55)
-    J = {'garagem': ('autoshop_01', 'garagem', 256, None, 1.0, 14, 0.9), '0': ('abandoned_tank_farm_01', 'ceu0', 128, SUN, 1.0, 8, .8, (1.0, .97, .88)), '1': ('the_sky_is_on_fire', 'ceu1', 128, SUN, 1.0, 8, 1.15, (1.1, .9, .85)),
+    J = {'garagem': (os.environ.get('GARAGEM', 'autoshop_01'), 'garagem', 256, None, 1.0, 14, 1.0), '0': ('abandoned_tank_farm_01', 'ceu0', 128, SUN, 1.0, 8, .8, (1.0, .97, .88)), '1': ('the_sky_is_on_fire', 'ceu1', 128, SUN, 1.0, 8, 1.15, (1.1, .9, .85)),
          '2': ('snowy_field', 'ceu2', 128, SUN, 1.0, 8, .9), '3': ('misty_pines', 'ceu3', 128, SUN, 1.0, 8, 1.0, (.95, 1.0, .92)), '4': ('goegap_road', 'ceu4', 128, SUN, 1.0, 8, 1.0, (1.05, 1, .92)), '5': ('shanghai_bund', 'ceu5', 128, SUN, 1.0, 10, 1.2)}
     for k in (sys.argv[3:] or J): make(*J[k])

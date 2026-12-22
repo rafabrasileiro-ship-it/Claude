@@ -19,20 +19,35 @@ final class Gfx {
 
     static final class Fail extends RuntimeException { Fail(String m) { super(m); } }
 
+    /** Quantos arquivos e programas já foram carregados: move a barra de progresso. */
+    static volatile int done;
+
     static ByteBuffer direct(int bytes) { return ByteBuffer.allocateDirect(bytes).order(ByteOrder.nativeOrder()); }
     static FloatBuffer floats(int n) { return direct(n * 4).asFloatBuffer(); }
 
     static ByteBuffer readAll(Files fs, String name) {
+        done++;
         try (InputStream in = fs.open(name)) {
-            byte[] t = new byte[65536];
-            ByteBuffer b = direct(Math.max(65536, in.available() + 16));
-            for (int k; (k = in.read(t)) > 0; ) {
-                if (b.remaining() < k) { ByteBuffer c = direct(b.capacity() * 2); b.flip(); c.put(b); b = c; }
-                b.put(t, 0, k);
-            }
-            b.flip();
+            byte[] t = new byte[Math.max(65536, in.available() + 16)]; int n = 0;
+            for (int k; (k = in.read(t, n, t.length - n)) > 0; ) { n += k; if (n == t.length) t = java.util.Arrays.copyOf(t, n * 2); }
+            if (n > 12 && t[0] == 'M' && t[1] == 'R' && t[2] == 'Z' && t[3] == '2') { t = unpack(t); n = t.length; }
+            ByteBuffer b = direct(n); b.put(t, 0, n); b.flip();
             return b.order(ByteOrder.LITTLE_ENDIAN);
         } catch (IOException e) { throw new Fail("arquivo " + name + ": " + e); }
+    }
+    private static int i32(byte[] b, int o) { return b[o] & 255 | (b[o + 1] & 255) << 8 | (b[o + 2] & 255) << 16 | b[o + 3] << 24; }
+    /** Desfaz a arrumação de arte/compacta.py (colunas e diferenças, que o APK comprime muito melhor). */
+    private static byte[] unpack(byte[] s) {
+        byte[] d = new byte[i32(s, 4)]; int ns = i32(s, 8), p = 12 + ns * 12, o = 0;
+        for (int g = 0; g < ns; g++) {
+            int kind = i32(s, 12 + g * 12), st = i32(s, 16 + g * 12), n = i32(s, 20 + g * 12);
+            if (kind == 0) System.arraycopy(s, p, d, o, n);
+            else if (kind == 3) { int c = n / st; for (int k = 0; k < st; k++) for (int i = 0, a = p + k * c, w = o + k; i < c; i++, w += st) d[w] = s[a + i]; }
+            else if (kind == 1) { int c = n / st; for (int k = 0; k < st; k += 2) for (int i = 0, a = p + k * c, w = o + k, v = 0; i < c; i++, w += st) { v += s[a + i] & 255 | (s[a + c + i] & 255) << 8; d[w] = (byte) v; d[w + 1] = (byte) (v >> 8); } }
+            else { int c = n / 2; for (int i = 0, w = o, v = 0; i < c; i++, w += 2) { int z = s[p + i] & 255 | (s[p + c + i] & 255) << 8; v += (z >>> 1) ^ -(z & 1); d[w] = (byte) v; d[w + 1] = (byte) (v >> 8); } }
+            p += n; o += n;
+        }
+        return d;
     }
 
     static void check(String where) {
@@ -45,7 +60,7 @@ final class Gfx {
         final int id; final String name;
         private final HashMap<String, Integer> loc = new HashMap<>();
         Prog(String name, String vs, String fs) {
-            this.name = name;
+            this.name = name; done++;
             int v = shader(GLES30.GL_VERTEX_SHADER, vs, name), f = shader(GLES30.GL_FRAGMENT_SHADER, fs, name);
             id = GLES30.glCreateProgram();
             GLES30.glAttachShader(id, v); GLES30.glAttachShader(id, f);
@@ -184,8 +199,9 @@ final class Gfx {
         int nAnch; int[] aType; float[] aPar;                                // por encaixe: tipo e {x,y,z,dx,dy,dz,tam}
         int[] gStart, gCount;                                                // grupos opcionais de triângulos (0 = sempre)
         Mesh() { }
-        Mesh(Files fs, String name) {
-            ByteBuffer b = readAll(fs, name);
+        Mesh(Files fs, String name) { this(readAll(fs, name), name); }
+        /** Malha a partir do arquivo já lido (a leitura pode ter sido feita em outra thread). */
+        Mesh(ByteBuffer b, String name) {
             if (b.getInt() != 0x314D524D) throw new Fail(name + ": formato");
             verts = b.getInt(); count = b.getInt(); nNodes = b.getInt(); nAnch = b.getInt(); int ng = b.getInt();
             scale = b.getFloat();

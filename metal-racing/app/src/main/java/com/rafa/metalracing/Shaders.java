@@ -53,7 +53,7 @@ final class Shaders {
         + " vC=vec4(col,q>0?1.:0.); vL=b.x; vUv=aUv*(b.y/256.); vA=vec4(b.z,b.w,c.x,c.y); vB=vec4(c.z*uLit[int(c.w+.5)],d.x,d.y,d.z); float wl=float(aIdx.w)/255.; vO=vec4(float(aIdx.z)/255.*(1.-.75*wl*max(0.,vN.z)),aPos.w,wl>0.?.55:p.z,d.w);\n"
         + " gl_Position=uVP*vec4(vP,1.); }\n";
     static final String OBJ_F = F + LIGHT
-        + "in vec3 vP, vN; in vec4 vO; in vec2 vUv; flat in vec4 vC, vA, vB; flat in float vL; uniform sampler2DArray uAlb, uNrm; uniform vec4 uDirt; uniform vec4 uCond; uniform vec3 uFlash; uniform vec4 uPeek; uniform float uRoll; uniform vec3 uCover; out vec4 o;\n"
+        + "in vec3 vP, vN; in vec4 vO; in vec2 vUv; flat in vec4 vC, vA, vB; flat in float vL; uniform sampler2DArray uAlb, uNrm; uniform vec4 uDirt; uniform vec4 uCond; uniform vec3 uFlash; uniform vec4 uPeek; uniform float uRoll; uniform vec3 uCover, uMir; out vec4 o;\n"
         + "void main(){\n"
         + "#ifdef PEEK\n"
         + " if(uPeek.z>0.){ vec2 q=(gl_FragCoord.xy-uPeek.xy)/uPeek.z; float r=dot(q,q); if(r<1.&&gl_FragCoord.w>uPeek.w){ ivec2 i=ivec2(gl_FragCoord.xy)&1; float th=float(i.x*2+(i.x^i.y))*.25; if(1.-r*r>th+.02) discard; } }\n"
@@ -68,7 +68,8 @@ final class Shaders {
         + " float hs=1.-smoothstep(uCond.w*.15,uCond.w,vO.z); float d=vB.z*clamp((hs*hs*1.2+max(0.,g.z)*.22+(1.-vO.x)*.45)*(z.r*1.5+.1)*(.45+uDirt.a)-.42+uDirt.a*.75,0.,.92)*min(1.,uDirt.a*4.); alb=mix(alb,uDirt.rgb*(.7+.6*z.g),d); rug=mix(rug,.92,d); met*=1.-d; coat*=1.-d*.92;\n"
         + " float so=uCond.y*clamp(z.r*1.8-.25+uCond.y*.35,0.,1.); alb*=1.-.86*so; coat*=1.-so; rug=mix(rug,.85,so);\n"
         + " vec3 em=alb*vB.x; if(vO.w>.5){ if(vO.w<1.5){ float e=uCond.z; em+=vec3(3.2,.55,.06)*e*e+vec3(2.,1.6,.6)*e*e*e*e; } }\n"
-        + " vec3 c=shade(alb,rug,met,ao,n,g,coat,em,vP,V,shadow(vP,g)); c+=uFlash*(.35+.65*pow(1.-max(dot(g,V),0.),2.)); o=tone(fog(c,vP)); }\n";
+        + " vec3 c=shade(alb,rug,met,ao,n,g,coat,em,vP,V,shadow(vP,g)); c+=uFlash*(.35+.65*pow(1.-max(dot(g,V),0.),2.)); o=tone(fog(c,vP));\n"
+        + "#ifdef MIR\n o.a=uMir.y*exp(-max(0.,vP.z-uMir.x)*uMir.z);\n#endif\n}\n";
     static final String DEPTH_V = V
         + "layout(location=0) in vec4 aPos; layout(location=2) in vec2 aUv; layout(location=3) in uvec4 aIdx; uniform mat4 uVP; uniform vec4 uNode[48]; uniform float uScale; uniform int uInst; out vec2 vUv;\n"
         + "void main(){ vUv=aUv/16384.; int n=(uInst>0?gl_InstanceID:int(aIdx.y))*3; vec4 p=vec4(aPos.xyz*uScale,1.); gl_Position=uVP*vec4(dot(uNode[n],p),dot(uNode[n+1],p),dot(uNode[n+2],p),1.); }\n";
@@ -216,6 +217,15 @@ final class Shaders {
         + " vec2 e=abs(p.xy-uBox.xy)/uBox.w; vA=(1.-smoothstep(.72,1.,max(e.x,e.y)))*(.45+.55*h(i*7.1)); vQ=q; vS=s; gl_Position=uVP*vec4(P,1.); }\n";
     static final String WEA_F = "#version 300 es\nprecision mediump float;\nin vec2 vQ; in float vA; flat in float vS; uniform vec4 uCol; uniform highp float uTime; uniform vec4 uKind2; out vec4 o;\n"
         + "void main(){ float r=dot(vQ,vQ); float a=uKind2.x>0.?(1.-abs(vQ.x))*(1.-vQ.y*vQ.y):1.-smoothstep(.15,1.,r); a*=vA*uCol.a; if(uKind2.y>0.) a*=.25+.75*pow(.5+.5*sin(float(uTime)*(1.5+3.*vS)+vS*40.),2.); if(a<.004) discard; o=vec4(uCol.rgb*a,uKind2.z>0.?a*uKind2.z:a); }\n";
+
+    // ------------------------------------------------------------------ garagem dos menus
+    /** Fundo pronto da garagem: uMap = escala e deslocamento de uv; uK = (claridade, granulado). */
+    static final String PLATE_F = F + "in vec2 uv; uniform sampler2D uT; uniform vec4 uMap; uniform vec3 uK; out vec4 o; void main(){ vec3 c=texture(uT,uv*uMap.xy+uMap.zw).rgb; float n=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))+uK.z)); o=vec4(c*uK.x+(n-.5)*uK.y,0.); }\n";
+    /** Sombra larga e macia no piso: mapa de sombras com 24 amostras + oclusão de contato (retângulo arredondado sob o carro). */
+    static final String SOFTSH_V = V + "uniform mat4 uVP; uniform vec2 uZ; out vec3 vP; void main(){ vec2 q=vec2(float(gl_VertexID&1),float(gl_VertexID>>1))*2.-1.; vP=vec3(q*uZ.y,uZ.x); gl_Position=uVP*vec4(vP,1.); }\n";
+    static final String SOFTSH_F = F + "in vec3 vP; uniform sampler2DShadow uShadow; uniform mat4 uShM; uniform vec4 uBox, uK; out vec4 o;\n"
+        + "void main(){ float l=0.; for(int i=0;i<24;i++){ float a=float(i)*2.39996, r=sqrt((float(i)+.5)/24.)*uK.z; vec3 p=(uShM*vec4(vP+vec3(cos(a)*r,sin(a)*r,.02),1.)).xyz; l+=texture(uShadow,p); } l=mix(1.,l/24.,uK.y);\n"
+        + " vec2 q=abs(vec2(vP.x*uBox.x+vP.y*uBox.y,-vP.x*uBox.y+vP.y*uBox.x)-vec2(uK.w,0.))-uBox.zw+.9; float d=length(max(q,0.))+min(max(q.x,q.y),0.)-.9; float a=1.-uK.x*(1.-smoothstep(-1.1,.85,d)); float e=1.-smoothstep(5.4,7.2,length(vP.xy)); o=vec4(vec3(mix(1.,l*a,e)),1.); }\n";
 
     // ------------------------------------------------------------------ acabamento de tela
     static final String FULL_V = V + "out vec2 uv; void main(){ vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.); uv=p*.5+.5; gl_Position=vec4(p,0.,1.); }\n";
