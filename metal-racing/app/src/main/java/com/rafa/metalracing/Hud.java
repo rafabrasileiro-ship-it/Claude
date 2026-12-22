@@ -1,37 +1,62 @@
 package com.rafa.metalracing;
 
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RectF;
 
 /** Painel da corrida: posição, classificação, minimapa, integridade, velocidade, botões, mensagens, pausa e a arrumação dos botões. Medidas em dp. */
 final class Hud {
     private static final int L = Ui.L, C = Ui.C, R = Ui.R;
     private final GameView g; private final Ui u; private final Save save; private final RectF rf = new RectF();
-    private Race cur; private float hpShow = 1f, hurt, last, placeT, spd; private int place;
+    private Race cur; private final Path map = new Path(); private float mapX, mapY, mapK, mapH; private float hpShow = 1f, hurt, last, placeT, spd; private int place;
     Hud(GameView g, Ui u) { this.g = g; this.u = u; save = g.save; }
 
-    private void reset(Race r) { cur = r; hpShow = 1f; hurt = 0f; last = g.me.hp; place = g.me.place; placeT = 0f; spd = 0f; }
+    private void reset(Race r) { cur = r; hpShow = 1f; hurt = 0f; last = g.me.hp; place = g.me.place; placeT = 0f; spd = 0f; trace(r.track); }
+    // minimapa: a pista vista do mesmo ângulo da câmera clássica (na de dois níveis, vista de lado)
+    private static float mu(Track t, float x, float y) { return t.kind == 3 ? x : x - y; }
+    private static float mv(Track t, float x, float y, float z) { return t.kind == 3 ? -z * 9f : (x + y) * .57f; }
+    private void trace(Track t) {
+        map.rewind(); if (t.globe) return; float x0 = 1e9f, x1 = -1e9f, y0 = 1e9f, y1 = -1e9f; for (int i = 0; i < t.n; i += 2) { float x = mu(t, t.px[i], t.py[i]), y = mv(t, t.px[i], t.py[i], t.rampZ[i]); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+        mapK = 1f / Math.max(x1 - x0, (y1 - y0) / .56f); mapX = (x0 + x1) * .5f; mapY = y0; mapH = (y1 - y0) * mapK; for (int i = 0; i < t.n; i += 3) { float x = (mu(t, t.px[i], t.py[i]) - mapX) * mapK * 100f, y = (mv(t, t.px[i], t.py[i], t.rampZ[i]) - mapY) * mapK * 100f; if (i == 0) map.moveTo(x, y); else map.lineTo(x, y); } map.close();
+    }
+    private void minimap(Race r) {
+        Track t = r.track; float w = Math.min(132f, u.W * .19f), cx = u.W * .5f, y0 = 5f, q = w / 100f; u.glow(cx, y0 + mapH * w * .5f, w * .78f, 0x73000000);
+        u.c.save(); u.c.translate(cx, y0); u.c.scale(q, q); Paint p = u.line(0xB3000000, 6.4f / q); p.setStrokeJoin(Paint.Join.ROUND); u.c.drawPath(map, p); u.c.drawPath(map, u.line(0xF2E4EAF1, 2.7f / q)); u.c.restore();
+        float sx = cx + (mu(t, t.px[0], t.py[0]) - mapX) * mapK * w, sy = y0 + (mv(t, t.px[0], t.py[0], t.rampZ[0]) - mapY) * mapK * w; u.rect(sx - 1.6f, sy - 5f, 3.2f, 10f, Ui.ORANGE);
+        for (int k = 0; k < 2; k++) for (int i = 0; i < r.cars.size(); i++) { Car c = r.cars.get(i); if (!c.alive || c == g.me != (k == 1)) continue; float x = cx + (mu(t, c.ix, c.iy) - mapX) * mapK * w, y = y0 + (mv(t, c.ix, c.iy, c.iz) - mapY) * mapK * w, d = k == 1 ? 5f : 3.6f; u.c.drawCircle(x, y, d + 1.3f, u.fill(k == 1 ? 0xFFFFFFFF : 0xD0000000)); u.c.drawCircle(x, y, d, u.fill(c.color)); }
+    }
 
     // ------------------------------------------------------------------ corrida
     void draw(float dt) {
         final Race race = g.race; final Car me = g.me; float W = u.W, H = u.H; if (race != cur) reset(race);
         float hp = Math.max(0f, me.hp) / me.maxHp; if (me.hp < last - .5f) hurt = Math.min(1f, hurt + (last - me.hp) / me.maxHp * 4f + .15f); last = me.hp; hurt = Math.max(0f, hurt - dt * 1.9f); hpShow += (hp - hpShow) * Math.min(1f, dt * (hp > hpShow ? 9f : 2.6f));
         if (me.place != place && race.phase == 1) { place = me.place; placeT = 1f; } placeT = Math.max(0f, placeT - dt * 2.4f); float kmh = me.speed() * 3.6f; spd += (kmh - spd) * Math.min(1f, dt * 14f);
+        show = race.phase == 0 && !race.track.globe && !g.motor.dead && !Ui.still ? Math.max(0f, Math.min(1f, (1.75f - race.countdown) / .5f)) : 1f;   // durante a abertura da largada só aparecem o nome da corrida e o semáforo
         // dano: as bordas da tela ficam vermelhas
         float v = Math.max(hurt * .75f, me.alive && hp < .25f && hp > 0f ? .22f + .14f * (float) Math.sin(g.now * 7) : 0f); if (v > .02f) { final int k = 0xFFFF1810, z = 0x00FF1810; float b = 58f; u.a = v * .62f; u.shade(u.L0, u.T0, b, u.B0 - u.T0, true, k, z); u.shade(u.R0 - b, u.T0, b, u.B0 - u.T0, true, z, k); u.shade(u.L0, u.T0, u.R0 - u.L0, b * .7f, false, k, z); u.shade(u.L0, u.B0 - b * .7f, u.R0 - u.L0, b * .7f, false, z, k); u.a = 1f; }
-        u.glow(u.L0, u.T0, 235f, 0xA0000000); u.glow(u.R0, u.T0, 265f, 0xA0000000);
+        u.a = show; if (show > .01f) panel(race, me, hp, kmh, dt);
+        u.a = 1f; messages(race, me, kmh);
+    }
+    private float show = 1f;
+
+    private void panel(Race race, Car me, float hp, float kmh, float dt) {
+        float W = u.W, H = u.H; u.glow(u.L0, u.T0, 235f, 0xA0000000); u.glow(u.R0, u.T0, 265f, 0xA0000000);
         // posição, volta, dinheiro e classificação
         int pl = Math.max(1, me.place), n = race.cars.size(), pc = pl == 1 ? 0xFFFFD36A : pl == 2 ? 0xFFE6EDF5 : pl == 3 ? 0xFFFFB27A : Ui.TXT; float s = 1f + .35f * placeT * placeT; u.c.save(); u.c.scale(s, s, 14f, 24f); u.text(String.valueOf(pl), 0, 45f, 66f, pc, L, u.big); float pw = u.width(String.valueOf(pl), 66f, u.big); u.text("º", pw + 1f, 24f, 28f, pc, L, u.big); u.c.restore(); if (n > 1) u.text("/ " + n, pw + 13f, 45f, 25f, Ui.DIM, L, u.head);
         u.icon(Icon.FLAG, 7f, 58f, 14f, Ui.DIM); u.text(race.laps > 999 ? "VOLTA " + (me.lap + 1) : "VOLTA " + Math.min(race.laps, me.lap + 1) + " / " + race.laps, 17f, 63.5f, 18f, Ui.TXT, L, u.head); u.icon(Icon.CASH, 7f, 76f, 14f, Ui.GREEN); u.text(g.money(me.cashRace), 17f, 81.5f, 18f, 0xFFB6F7C8, L, u.head);
         if (n > 1 && H - 71f * g.ck > 156f) for (int p = 1; p <= n && p <= 4; p++) for (int i = 0; i < n; i++) { Car q = race.cars.get(i); if (q.place != p) continue; float y = 91f + (p - 1) * 14.5f; boolean m = q == me; if (m) u.shade(-3f, y - 1f, 92f, 13f, true, 0x80FF6A1A, 0x00FF6A1A); u.rect(1f, y + 1f, 3f, 9.5f, q.color); u.text(p + "", 9f, y + 9.8f, 12.5f, m ? 0xFFFFE0BC : Ui.DIM, L, u.head); u.fit(q.name, 18f, y + 9.6f, 10.8f, q.alive ? m ? 0xFFFFE0BC : Ui.TXT : Ui.MUTE, L, u.semi, 72f); break; }
         // minimapa
-        if (!race.track.globe) { float ms = Math.min(150f, W * .18f), k = 1f / u.dp; u.c.save(); u.c.scale(k, k); g.rd.drawMinimap(u.c, race, (W - ms) * .5f * u.dp, 0f, ms * u.dp); u.c.restore(); }
+        if (!race.track.globe) minimap(race);
         // integridade, calor e velocidade
         RectF pr = g.ctlR[GameView.C_PAUSE]; float xr = pr.left / u.dp - 8f, bw = Math.min(168f, W * .26f), x0 = xr - bw; int hc = hp > .5f ? 0xFF5BE584 : hp > .25f ? 0xFFFFC233 : 0xFFFF4B4B; u.icon(Icon.SHIELD, x0 - 10f, 9f, 16f, hc); float q = bw / 12f;
         for (int i = 0; i < 12; i++) { float a = i / 12f, f = Math.max(0f, Math.min(1f, (hp - a) * 12f)), f2 = Math.max(0f, Math.min(1f, (hpShow - a) * 12f)); slant(x0 + i * q, 3f, q - 2f, 12f, 0x40FFFFFF, 1f); if (f2 > f + .02f) slant(x0 + i * q, 3f, q - 2f, 12f, 0xCCFFFFFF, f2); if (f > .04f) slant(x0 + i * q, 3f, q - 2f, 12f, hc, f); }
         u.icon(Icon.HEAT, x0 - 10f, 22f, 13f, me.overheated ? Ui.RED : Ui.DIM); slant(x0, 19.5f, bw - 2f, 4.6f, 0x40FFFFFF, 1f); if (me.heat > .01f) slant(x0, 19.5f, bw - 2f, 4.6f, me.overheated ? ((int) (g.now * 8) & 1) == 0 ? 0xFFFF4B4B : 0xFFFFB0A0 : Ui.mix(0xFFFFC233, 0xFFFF5A1F, me.heat), Math.min(1f, me.heat)); if (me.overheated) u.text("SUPERAQUECIDO", x0, 36f, 11f, 0xFFFF8A80, L, u.bold);
         u.text("km/h", xr, 57f, 12f, Ui.DIM, R, u.semi); u.text(String.valueOf(Math.round(spd)), xr - 27f, 58f, 50f, me.nitroT > 0 ? me.nitroLvl >= 2 ? 0xFFFFC25A : 0xFF9BE4FF : Ui.TXT, R, u.big);
         pause(pr); controls();
+    }
+
+    private void messages(Race race, Car me, float kmh) {
+        float W = u.W, H = u.H;
         // mensagens: sempre embaixo, centralizadas
         hintY = H - 5f; if (g.ann.lineT > 0 && g.ann.line != null) hint(g.ann.line, 0xFFFFD9A8, Icon.VOICE, 0f); for (int i = 0; i < g.msgs.size(); i++) { Object[] m = g.msgs.get(i); hint((String) m[0], (Integer) m[1], -1, 0f); }
         if (race.phase == 0) start(race); else if (race.time < 1.3f) lamps("VAI!", 3, true, 1f);
@@ -46,12 +71,16 @@ final class Hud {
 
     // ------------------------------------------------------------------ largada
     private void start(Race r) {
-        int n = (int) Math.ceil(r.countdown); if (n > 3) { hint(r.pl.name + (g.mode == 0 ? "  •  " + Catalog.DIV_NAME[save.div] + "  •  corrida " + (save.race + 1) + " de " + Catalog.racesIn(save.div) : ""), 0xFFFFD9A8, Icon.PLANET, 19f); return; }
+        int n = (int) Math.ceil(r.countdown); if (show < .5f) {   // nome da corrida sobre a abertura
+            float k = Math.min(1f, orbit(r) * 3f) * Math.min(1f, (r.countdown - 1.9f) * 3f); if (k > 0f) { u.a = k; float x = 2f - 18f * (1f - k); u.shade(u.L0, u.H - 130f, u.R0 - u.L0, u.B0 - u.H + 130f, false, 0x00050608, 0xC8050608); u.text(r.pl.name.toUpperCase(), x, u.H - 40f, 46f, Ui.mix(r.pl.accent | 0xFF000000, 0xFFFFFFFF, .3f), L, u.big); u.text(g.mode == 0 ? Catalog.DIV_NAME[save.div] + ", corrida " + (save.race + 1) + " de " + Catalog.racesIn(save.div) + "  •  " + r.laps + " voltas" : r.laps < 999 ? r.laps + " voltas" : "Treino livre", x + 1f, u.H - 23f, 15f, Ui.AMBER, L, u.semi); u.a = 1f; }
+        }
+        if (n > 3) return;
         lamps(n > 0 ? String.valueOf(n) : "VAI!", 4 - n, n <= 0, r.countdown - (n - 1)); 
     }
+    private float first = -1f; private Race firstOf; private float orbit(Race r) { if (firstOf != r) { firstOf = r; first = r.countdown; } return first - r.countdown; }
     /** Semáforo da largada com o número; f = fração que falta do segundo atual (1 → 0). */
     private void lamps(String s, int on, boolean go, float f) {
-        float w = 196f, h = 58f, x = u.W * .5f - w * .5f, y = hintY - h; u.c.drawPath(u.cut(x, y, w, h, 13f), u.fill(0xD8090B0E)); u.c.drawPath(u.cut(x, y, w, h, 13f), u.line(go ? 0xB353E07A : 0x59FFFFFF, 1.3f)); float k = 1f + .45f * Math.max(0f, f - .72f) / .28f; if (go) k = 1f; float cx = x + 40f, cy = y + h * .5f;
+        float w = 196f, h = 58f, x = u.W * .5f - w * .5f, y = hintY - h; if (show < .5f && u.W < 700f) x = u.W - w - 6f; u.c.drawPath(u.cut(x, y, w, h, 13f), u.fill(0xD8090B0E)); u.c.drawPath(u.cut(x, y, w, h, 13f), u.line(go ? 0xB353E07A : 0x59FFFFFF, 1.3f)); float k = 1f + .45f * Math.max(0f, f - .72f) / .28f; if (go) k = 1f; float cx = x + 40f, cy = y + h * .5f;
         for (int i = 0; i < 3; i++) { float lx = x + (go ? 108f : 88f) + i * (go ? 32f : 38f), r = go ? 12f : 14f; boolean l = i < on; int c = go ? 0xFF53E07A : 0xFFFF3B30; if (l) u.glow(lx, cy, r * 2.1f, Ui.alpha(c, .55f)); u.c.drawCircle(lx, cy, r, u.fill(l ? c : 0xFF24282F)); if (l) u.c.drawCircle(lx - r * .28f, cy - r * .3f, r * .34f, u.fill(0x99FFFFFF)); u.c.drawCircle(lx, cy, r, u.line(0x66000000, 1.4f)); }
         u.c.save(); u.c.scale(k, k, cx, cy); u.mid(s, go ? cx + 9f : cx, cy, go ? 42f : 54f, go ? 0xFF9BF5B4 : 0xFFFFD36A, C, u.big, 90f); u.c.restore(); hintY = y - 4f;
     }
@@ -60,7 +89,7 @@ final class Hud {
     private float hintY;
     /** Mensagem na parte de baixo, centralizada entre os botões da esquerda e os da direita (as seguintes empilham para cima). */
     private void hint(String s, int color, int icon, float big) {
-        float cx = u.W * .5f, l = 0f, r = u.W, top = u.H; for (int i = 0; i < GameView.C_COUNT; i++) { RectF q = g.ctlR[i]; if (i == GameView.C_PAUSE || !g.shown(i) || q.bottom < g.H * .5f) continue; top = Math.min(top, q.top / u.dp); if (q.centerX() < cx * u.dp) l = Math.max(l, q.right / u.dp); else r = Math.min(r, q.left / u.dp); }
+        float cx = u.W * .5f, l = 0f, r = u.W, top = u.H; for (int i = 0; i < GameView.C_PAUSE; i++) { RectF q = g.ctlR[i]; if ( !g.shown(i) || q.bottom < g.H * .5f) continue; top = Math.min(top, q.top / u.dp); if (q.centerX() < cx * u.dp) l = Math.max(l, q.right / u.dp); else r = Math.min(r, q.left / u.dp); }
         float hw = Math.min(2f * (Math.min(cx - l, r - cx) - 8f), 460f); if (hw < 230f) { hintY = Math.min(hintY, top - 5f); hw = Math.min(u.W - 16f, 420f); }   // sem vão entre os botões: sobe para logo acima deles
         android.graphics.Typeface f = big > 0f ? u.head : u.semi; float sz = big > 0f ? big : 14f, ex = icon >= 0 ? sz * 1.35f + 4f : 0f; int n = u.wrap(s, hw - 26f - ex, sz, f, 3); float mx = 0f; for (int i = 0; i < n; i++) mx = Math.max(mx, u.tp.measureText(u.lines.get(i)));
         float w = mx + ex + 24f, lh = sz * (big > 0f ? 1.02f : 1.24f), h = n * lh + 9f, x = cx - w * .5f, y = hintY - h; u.c.drawPath(u.cut(x, y, w, h, 7f), u.fill(0xC4080A0D)); u.rect(x, y + 7f, 2.6f, h - 7f, color); if (icon >= 0) u.icon(icon, x + 11f + sz * .62f, y + h * .5f, sz * 1.25f, color);
@@ -68,7 +97,8 @@ final class Hud {
     }
 
     // ------------------------------------------------------------------ botões
-    private void pause(RectF r) { float k = 1f / u.dp, cx = r.centerX() * k, cy = r.centerY() * k; u.c.drawCircle(cx, cy, 16f, u.fill(0x99101419)); u.c.drawCircle(cx, cy, 16f, u.line(0x59FFFFFF, 1.2f)); u.icon(Icon.PAUSE, cx, cy, 21f, Ui.TXT); if (g.probe != null) g.probe.button("PAUSA", r.left, r.top, r.width(), r.height(), false, false); }
+    private void pause(RectF r) { float k = 1f / u.dp, cx = r.centerX() * k, cy = r.centerY() * k; u.c.drawCircle(cx, cy, 16f, u.fill(0x99101419)); u.c.drawCircle(cx, cy, 16f, u.line(0x59FFFFFF, 1.2f)); u.icon(Icon.PAUSE, cx, cy, 21f, Ui.TXT); if (g.probe != null) g.probe.button("PAUSA", r.left, r.top, r.width(), r.height(), false, false);
+        if (!g.shown(GameView.C_CAM)) return; r = g.ctlR[GameView.C_CAM]; cx = r.centerX() * k; cy = r.centerY() * k; boolean on = save.cam == 1; u.c.drawCircle(cx, cy, 16f, u.fill(0x99101419)); u.c.drawCircle(cx, cy, 16f, u.line(on ? 0xCCFF8A3C : 0x59FFFFFF, 1.2f)); u.icon(Icon.CAMERA, cx, cy, 19f, on ? Ui.AMBER : Ui.TXT); if (g.probe != null) g.probe.button("CÂMERA", r.left, r.top, r.width(), r.height(), false, false); }
     private void disc(float cx, float cy, float r, boolean dn, int ac, boolean ok) {
         u.c.drawCircle(cx, cy, r, u.fill(dn ? Ui.alpha(ac, .62f) : ok ? 0x73101419 : 0x4D101419)); u.c.drawCircle(cx, cy, r - .8f, u.line(ok ? Ui.alpha(ac, dn ? 1f : .75f) : 0x33FFFFFF, 1.6f)); rf.set(cx - r * .80f, cy - r * .80f, cx + r * .80f, cy + r * .80f); u.c.drawArc(rf, 205f, 90f, false, u.line(0x33FFFFFF, r * .06f));
     }
@@ -90,7 +120,7 @@ final class Hud {
         RectF q = g.ctlR[GameView.C_UTIL]; cx = q.centerX() * k; cy = q.centerY() * k; r = q.width() * .5f * k; boolean jet = me.lo.weapon[3] == Catalog.W_JETS, two = me.nitroT > 0 && me.nitroLvl >= 2; int ac = two ? 0xFFFFA726 : Ui.CYAN; float fr = me.utilMax > 0 ? me.util / me.utilMax : 0f; boolean ok = me.util >= 1f;
         if (me.nitroT > 0) u.glow(cx, cy, r * 1.7f, Ui.alpha(ac, .5f)); disc(cx, cy, r, on[GameView.C_UTIL] || me.nitroT > 0, ac, ok); ring(cx, cy, r - 4f, fr, ac, 3.6f); u.icon(jet ? Icon.JETS : Icon.NITRO, cx, cy - r * .06f, r * 1.0f, ok ? 0xFFFFFFFF : 0x80FFFFFF); small(jet ? "SALTO" : "NITRO", cx, cy + r * .66f, 8.6f * ck, ok); badge(String.valueOf((int) me.util), cx + r * .74f, cy - r * .74f, 8.6f * ck, ok ? ac : 0xFF3A414B, ok ? Ui.INK : Ui.DIM);
     }
-    private void pedal(int i, String s, int ac) { RectF q = g.ctlR[i]; float k = 1f / u.dp, cx = q.centerX() * k, cy = q.centerY() * k, r = q.width() * .5f * k; disc(cx, cy, r, g.ctl[i], ac, true); u.icon(i == GameView.C_BRK ? Icon.BRAKE : Icon.PEDAL, cx, cy - r * .14f, r * .92f, 0xFFFFFFFF); small(s, cx, cy + r * .62f, 9.4f * g.ck, true); }
+    private void pedal(int i, String s, int ac) { RectF q = g.ctlR[i]; float k = 1f / u.dp, cx = q.centerX() * k, cy = q.centerY() * k, r = q.width() * .5f * k; disc(cx, cy, r, g.ctl[i], ac, true); u.icon(i == GameView.C_BRK ? Icon.DOWN2 : Icon.UP2, cx, cy - r * .14f, r * .92f, 0xFFFFFFFF); small(s, cx, cy + r * .62f, 9.4f * g.ck, true); }
     private static final String[][] WN = {{"MÍSSIL", "MORTEIRO", "EMP"}, {"MINA", "ÓLEO", "NAPALM", "ESCUDO"}};
     private void weapon(int i, int slot) {
         RectF q = g.ctlR[i]; Car me = g.me; float k = 1f / u.dp, cx = q.centerX() * k, cy = q.centerY() * k, r = q.width() * .5f * k; int w = me.lo.weapon[slot]; boolean ok = w >= 0 && me.ammo[slot] > 0; int ac = slot == 1 ? 0xFFFFB020 : 0xFFFF7A33; disc(cx, cy, r, ok && g.ctl[i], ac, ok);

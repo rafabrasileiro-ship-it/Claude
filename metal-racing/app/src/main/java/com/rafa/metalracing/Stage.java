@@ -140,10 +140,12 @@ final class Stage {
 
     private float far = 160f;
     /** Câmera livre (abertura, pódio, fotos): do olho (ex,ey,ez) para o alvo, que aparece em (ax, ay) da tela; fov vertical em graus. */
-    void look(float ex, float ey, float ez, float tx, float ty, float tz, float fov, float ax, float ay) {
+    void look(float ex, float ey, float ez, float tx, float ty, float tz, float fov, float ax, float ay) { look(ex, ey, ez, tx, ty, tz, fov, ax, ay, 0f, 0f, 1f); }
+    /** A mesma câmera com outra direção "para cima" (vx, vy, vz). */
+    void look(float ex, float ey, float ez, float tx, float ty, float tz, float fov, float ax, float ay, float vx, float vy, float vz) {
         float a = tx - ex, b = ty - ey, c = tz - ez, l = (float) Math.sqrt(a * a + b * b + c * c); a /= l; b /= l; c /= l;
-        float h = (float) Math.sqrt(a * a + b * b), x = -b / h, y = a / h;   // direita = vertical × frente; cima = frente × direita
-        far = 900f; camera(tx, ty, tz, H * .5f / (l * (float) Math.tan(Math.toRadians(fov) * .5)), ax, ay, fov, x, y, 0f, -c * y, c * x, a * y - b * x); far = 160f;
+        float x = vy * c - vz * b, y = vz * a - vx * c, z = vx * b - vy * a, h = (float) Math.sqrt(x * x + y * y + z * z); if (h < 1e-5f) { x = 1f; y = z = 0f; h = 1f; } x /= h; y /= h; z /= h;   // direita = cima × frente; cima = frente × direita
+        far = 900f; camera(tx, ty, tz, H * .5f / (l * (float) Math.tan(Math.toRadians(fov) * .5)), ax, ay, fov, x, y, z, b * z - c * y, c * x - a * z, a * y - b * x); far = 160f;
     }
 
     boolean visible(float x, float y, float z, float r) {
@@ -281,7 +283,7 @@ final class Stage {
         fin.use(); fin.i("uT", 0); fin.i("uB", 1);
         bind(1, GLES30.GL_TEXTURE_2D, bl.length > 0 ? bl[0].tex : white); bind(0, GLES30.GL_TEXTURE_2D, col.tex);
         fin.f("uBk", bl.length > 0 ? bloomK : 0f); fin.f("uRad", radial); fin.f("uVig", vignette); fin.f("uLift", lift[0], lift[1], lift[2]); fin.f("uGain", gain[0], gain[1], gain[2]);
-        fin.f("uSat", saturation); fin.f("uFade", fade);
+        fin.f("uSat", saturation); fin.f("uFade", fade); fin.f("uAA", msFbo == 0 ? 1f / rw : 0f, 1f / rh);
         GLES30.glDrawArrays(GLES30.GL_TRIANGLES, 0, 3);
         GLES30.glBindVertexArray(0);
     }

@@ -150,7 +150,7 @@ final class Screens {
         backdrop("planeta" + save.planet + ".jpg", 1.05f + .03f * (float) Math.sin(g.now * .15)); u.shade(u.L0, u.T0, W * .74f, u.B0 - u.T0, true, 0xEE07080A, 0x0007080A); u.shade(u.L0, H * .5f, u.R0 - u.L0, u.B0 - H * .5f, false, 0x0007080A, 0xD807080A);
         if (u.top("CAMPANHA", null, true)) { g.go(GameView.St.MENU); return; }
         float y = 48f + Math.max(0f, (H - 296f) * .22f); u.push(-26f, 0f, .03f);
-        u.text("PLANETA " + (save.planet + 1) + " DE 6", 1f, y + 9f, 12f, Ui.AMBER, L, u.bold); u.fit(pl.name.toUpperCase(), 0, y + 45f, 54f, ac, L, u.big, aw); u.fit(pl.theme, 1f, y + 60f, 13.5f, Ui.TXT, L, u.semi, aw); u.pop();
+        u.text("PLANETA " + (save.planet + 1) + " DE 6", 1f, y + 9f, 12f, Ui.AMBER, L, u.bold); u.fit(pl.name.toUpperCase(), 0, y + 48f, 54f, ac, L, u.big, aw); u.fit(pl.theme, 1f, y + 63f, 13.5f, Ui.TXT, L, u.semi, aw); u.pop(); y += 3f;
         float x = 0; u.push(-26f, 0f, .08f); x += u.tag(Catalog.DIV_NAME[save.div].toUpperCase(), Icon.MEDAL, x, y + 68f, 19f, Ui.AMBER) + 6f; if (pl.gravity < 1f) x += u.tag("GRAVIDADE " + String.format(java.util.Locale.US, "%.2f", pl.gravity).replace('.', ',') + " g", Icon.INFO, x, y + 68f, 19f, Ui.CYAN) + 6f;
         // corridas da divisão e pontos
         float y2 = y + 100f, bw = Math.min(300f, aw * .72f), q = (bw - (n - 1) * 5f) / n; u.text("CORRIDA " + (save.race + 1) + " DE " + n, 1f, y2, 12.5f, Ui.TXT, L, u.bold); u.text(save.points + " / " + need + " PONTOS", bw, y2, 12.5f, save.points >= need ? Ui.GREEN : Ui.DIM, R, u.bold);
@@ -203,14 +203,14 @@ final class Screens {
         u.push(-30f, 0f, 0f); g.pilotR.set(0, y0, cw, y0 + ch); u.c.save(); u.c.clipPath(u.cut(0, y0, cw, ch, 10f)); if (!g.pilotArt.draw(u.c, v, g.pilotR)) { u.rect(0, y0, cw, ch, 0xFF2A3038); u.head(pi.shortName, cw * .5f, y0 + ch * .5f, 26f, Ui.TXT, C); }
         else { u.rect(cw * .05f, y0 + ch * .725f, cw * .34f, ch * .125f, 0xFF1B1B1D); bars(pi, cw * .08f, y0 + ch * .735f, cw * .28f, ch * .105f); } u.c.restore(); u.c.drawPath(u.cut(0, y0, cw, ch, 10f), u.line(0xCCFF8A3C, 1.6f)); u.pop();
         // rostos
-        float x = cw + 16f, rw = W - x, gap = 6f, fw = (rw - 3 * gap) / 4f, fh = Math.min(112f, (ch - 6f - bh - 88f - gap) / 2f);
+        float x = cw + 16f, rw = W - x, gap = 5f, fw = (rw - 7 * gap) / 8f, fh = Math.min(ch - bh - 92f, fw * 1.62f);
         for (int i = 0; i < 8; i++) {
-            float xx = x + (i % 4) * (fw + gap), yy = y0 + (i / 4) * (fh + gap); u.push(0f, 16f, .04f + .02f * i); if (u.tap(xx, yy, fw, fh)) { g.pilotView = i; g.audio.play(Race.SFX_PICK); }
-            face(i, xx, yy, fw, fh, 176f * Math.max(1f, fw / fh / 1.5f), 7f); u.c.save(); u.c.clipPath(u.cut(xx, yy, fw, fh, 7f)); if (i != v) u.rect(xx, yy, fw, fh, 0x59050608); u.shade(xx, yy + fh * .5f, fw, fh * .5f, false, 0, 0xE0000000); u.c.restore();
-            u.c.drawPath(u.cut(xx, yy, fw, fh, 7f), u.line(i == v ? Ui.ORANGE : i == save.pilot ? Ui.GREEN : 0x40FFFFFF, i == v ? 2.2f : 1f)); u.fit(Pilots.ALL[i].shortName, xx + 7f, yy + fh - 6f, 16f, i == v ? 0xFFFFD9A8 : Ui.TXT, L, u.head, fw - 24f); if (i == save.pilot) u.icon(Icon.CHECK, xx + fw - 11f, yy + fh - 11f, 14f, Ui.GREEN); u.pop();
+            float xx = x + i * (fw + gap), yy = y0 - (i == v ? 3f : 0f), hh = fh + (i == v ? 3f : 0f); u.push(0f, 22f, .04f + .025f * i); if (u.tap(xx, yy, fw, hh)) { g.pilotView = i; g.audio.play(Race.SFX_PICK); }
+            face(i, xx, yy, fw, hh, 132f, 7f); u.c.save(); u.c.clipPath(u.cut(xx, yy, fw, hh, 7f)); if (i != v) u.rect(xx, yy, fw, hh, 0x66050608); u.shade(xx, yy + hh * .55f, fw, hh * .45f, false, 0, 0xF0000000); u.c.restore();
+            u.c.drawPath(u.cut(xx, yy, fw, hh, 7f), u.line(i == v ? Ui.ORANGE : i == save.pilot ? Ui.GREEN : 0x40FFFFFF, i == v ? 2.2f : 1f)); u.fit(Pilots.ALL[i].shortName, xx + fw * .5f, yy + hh - 6f, 16f, i == v ? 0xFFFFD9A8 : Ui.TXT, C, u.head, fw - 6f); if (i == save.pilot) u.icon(Icon.CHECK, xx + fw - 9f, yy + 10f, 14f, Ui.GREEN); u.pop();
         }
         // atributos
-        float y1 = y0 + 2 * fh + gap + 8f, cw3 = (rw - 12f) / 3f; u.push(0f, 16f, .16f); u.fit(pi.full, x, y1 + 21f, 30f, 0xFFFFD08A, L, u.big, rw * .62f); if (v == save.pilot) u.tag("ESCOLHIDO", Icon.CHECK, W - u.width("ESCOLHIDO", 12f, u.bold) - 27f, y1 + 3f, 18f, Ui.GREEN);
+        float y1 = y0 + fh + 8f + Math.max(0f, ch - bh - 92f - fh) * .4f, cw3 = (rw - 12f) / 3f; u.push(0f, 16f, .16f); u.fit(pi.full, x, y1 + 21f, 30f, 0xFFFFD08A, L, u.big, rw * .62f); if (v == save.pilot) u.tag("ESCOLHIDO", Icon.CHECK, W - u.width("ESCOLHIDO", 12f, u.bold) - 27f, y1 + 3f, 18f, Ui.GREEN);
         int[] val = {pi.speed, pi.armor, pi.weapon}, pct = {Math.round((pi.speedMul() - 1f) * 100), Math.round((pi.armorMul() - 1f) * 100), Math.round((pi.weaponMul() - 1f) * 100)};
         for (int i = 0; i < 3; i++) { float xx = x + i * (cw3 + 6f), yy = y1 + 32f; u.panel(xx, yy, cw3, 42f, 0xA60A0C10, 0x26FFFFFF); u.icon(ATI[i], xx + 15f, yy + 15f, 17f, ATC[i]); u.fit(ATR[i], xx + 27f, yy + 19f, 11f, Ui.DIM, L, u.bold, cw3 - 62f); u.text(String.format(java.util.Locale.US, "%+d%%", pct[i]), xx + cw3 - 8f, yy + 20f, 18f, pct[i] < 0 ? 0xFFFF9A9A : Ui.TXT, R, u.head); for (int k = 0; k < 5; k++) u.c.drawPath(u.cut(xx + 9f + k * (cw3 - 16f) / 5f, yy + 29f, (cw3 - 16f) / 5f - 3f, 6f, 2f), u.fill(k < val[i] ? ATC[i] : 0x33FFFFFF)); }
         u.pop(); float yb = y0 + ch - bh, bw = Math.min(230f, rw * .56f); u.push(0f, 16f, .2f); u.para("Os outros sete correm contra você.", x, yb + bh * .5f + 4f, rw - bw - 10f, 12f, Ui.DIM, 1);
@@ -221,7 +221,7 @@ final class Screens {
     // ------------------------------------------------------------------ escolha do carro
     private final int[] near = new int[2];
     private void pickCar() {
-        final int[] ls = g.carList(); g.pickIdx = Math.max(0, Math.min(ls.length - 1, g.pickIdx)); final int ci = ls[g.pickIdx]; final Catalog.Chassis ch = Catalog.CHASSIS[ci]; boolean starter = g.pickMode == 0, locked = !starter && ch.unlock > save.maxPlanet;
+        final int[] ls = g.carList(); g.pickIdx = Math.max(0, Math.min(ls.length - 1, g.pickIdx)); final int ci = ls[g.pickIdx]; final Catalog.Chassis ch = Catalog.CHASSIS[ci]; boolean starter = g.pickMode == 0, locked = !starter && !save.ownChassis[ci] && ch.unlock > save.maxPlanet;
         float W = u.W, H = u.H, pw = Math.max(218f, Math.min(268f, W * .355f)), px = W - pw, bh = Math.max(40f, Math.min(48f, H * .14f));
         Loadout l = new Loadout(); l.chassis = ci; if (starter) { l.weapon[0] = -1; l.weapon[3] = -1; } else { for (int i = 0; i < 4; i++) { l.weapon[i] = save.lo.weapon[i]; l.wlvl[i] = save.lo.wlvl[i]; } System.arraycopy(save.partLvl[ci], 0, l.part, 0, 6); }
         near[0] = ls[(g.pickIdx + 1) % ls.length]; near[1] = ls[(g.pickIdx + ls.length - 1) % ls.length]; float mid = (px + u.L0) * .5f + 10f;
@@ -348,9 +348,9 @@ final class Screens {
         field("Locutor", Icon.VOICE); if ((k = u.seg(SN, save.voice ? 0 : 1, sx + cx, sy, cw, sh)) >= 0) { save.voice = k == 0; g.ann.voiceOn = save.voice; ch = true; } u.pop();
         sx = sw + 22f; sy = y0; u.push(20f, 0f, .05f);
         field("Gráficos", Icon.QUALITY); if ((k = u.seg(GFX, save.gfx, sx + cx, sy, cw, sh)) >= 0 && k != save.gfx) { save.gfx = k; if (k == 0) save.gfxLevel = -1; g.motor.option(); ch = true; } sy += sh + gap;
-        field("Câmera", Icon.PLANET); if ((k = u.seg(GameView.CAM, save.cam, sx + cx, sy, cw, sh)) >= 0) { save.cam = k; ch = true; } sy += sh + gap;
+        field("Câmera", Icon.CAMERA); if ((k = u.seg(GameView.CAM, save.cam, sx + cx, sy, cw, sh)) >= 0) { save.cam = k; ch = true; } sy += sh + gap;
         field("Interface", Icon.SCREEN); if ((k = u.seg(UIS, save.uiSize, sx + cx, sy, cw, sh)) >= 0 && k != save.uiSize) { save.uiSize = k; save.save(); g.applyScreen(g.getWidth(), g.getHeight()); } sy += sh + gap;
-        field("Vibração", Icon.PAD); if ((k = u.seg(SN, save.vibra ? 0 : 1, sx + cx, sy, cw, sh)) >= 0) { save.vibra = k == 0; ch = true; if (save.vibra) g.buzz(40, 160); } sy += sh + gap;
+        field("Vibração", Icon.BUZZ); if ((k = u.seg(SN, save.vibra ? 0 : 1, sx + cx, sy, cw, sh)) >= 0) { save.vibra = k == 0; ch = true; if (save.vibra) g.buzz(40, 160); } sy += sh + gap;
         field("Servidor", Icon.SERVER); if (u.btn(save.relayHost.isEmpty() ? "NENHUM" : save.relayHost, sx + cx, sy, cw, sh, Ui.DARK)) g.prompt("Endereço do servidor de salas (ex.: meuservidor.com ou 1.2.3.4:5000)", save.relayHost, s -> { save.relayHost = s.trim(); save.save(); }); sy += sh + gap;
         float hw = (sw - 8f) * .5f; if (u.btn("CRÉDITOS", Icon.INFO, sx, sy, hw, sh, Ui.DARK)) { save.save(); g.go(GameView.St.CREDITS); return; } if (u.btn("APAGAR TUDO", Icon.TRASH, sx + hw + 8f, sy, hw, sh, Ui.DANGER)) g.ask("APAGAR TODO O PROGRESSO?", "Carros, armas, dinheiro e campanha serão perdidos. Não dá para desfazer.", "APAGAR", () -> { save.resetProgress(); save.sync(); save.save(); g.go(GameView.St.MENU); }); u.pop();
         if (ch) save.save();
@@ -392,22 +392,22 @@ final class Screens {
 
     // ------------------------------------------------------------------ pódio
     private void podium() {
-        float W = u.W, H = u.H, lw = Math.min(330f, W * .47f), rw = Math.min(270f, W * .36f), rx = W - rw, bh = Math.max(40f, Math.min(48f, H * .14f)); int place = g.results == null ? 4 : g.results.indexOf(g.me) + 1; boolean test = g.mode == 1;
+        float W = u.W, H = u.H, lw = Math.min(330f, W * .425f), rw = Math.min(270f, W * .305f), rx = W - rw, bh = Math.max(40f, Math.min(48f, H * .14f)); int place = g.results == null ? 4 : g.results.indexOf(g.me) + 1; boolean test = g.mode == 1;
         u.shade(u.L0, u.T0, lw + 90f - u.L0, u.B0 - u.T0, true, 0xD8060709, 0x00060709); u.shade(rx - 80f, u.T0, u.R0 - rx + 80f, u.B0 - u.T0, true, 0x00060709, 0xD0060709); u.shade(u.L0, u.T0, u.R0 - u.L0, 60f - u.T0, false, 0xA0060709, 0x00060709);
         int tc = place == 1 ? 0xFFFFD36A : place == 2 ? 0xFFDDE6F0 : place == 3 ? 0xFFFFA45C : Ui.TXT; float k = u.in(.02f); u.push(0f, -20f, .02f); u.text(test ? "TESTE CONCLUÍDO" : place == 1 ? "VITÓRIA!" : place + "º LUGAR", 0, 38f, 50f, test ? Ui.TXT : tc, L, u.big); if (!test && place <= 3) u.icon(Icon.TROPHY, u.width(place == 1 ? "VITÓRIA!" : place + "º LUGAR", 50f, u.big) + 26f, 22f, 32f, tc); u.pop();
         float y = 54f, rh = Math.min(50f, (H - y - 18f) / 4f);
         if (g.results != null) for (int i = 0; i < g.results.size() && i < 4; i++) {
-            Car r = g.results.get(i); boolean me = r == g.me; u.push(-60f, 0f, .16f + .09f * i); u.c.drawPath(u.cut(0, y, lw, rh, 9f), u.fill(me ? 0xE65A2408 : 0xD0101419)); u.c.drawPath(u.cut(0, y, lw, rh, 9f), u.line(me ? Ui.ORANGE : 0x2EFFFFFF, me ? 1.6f : 1f)); float yc = y + rh * .5f;
+            Car r = g.results.get(i); boolean me = r == g.me; u.push(-60f, 0f, 1.0f + .10f * i); u.c.drawPath(u.cut(0, y, lw, rh, 9f), u.fill(me ? 0xE65A2408 : 0xD0101419)); u.c.drawPath(u.cut(0, y, lw, rh, 9f), u.line(me ? Ui.ORANGE : 0x2EFFFFFF, me ? 1.6f : 1f)); float yc = y + rh * .5f;
             u.mid((i + 1) + "º", 24f, yc, 28f, i == 0 ? 0xFFFFD36A : i == 1 ? 0xFFDDE6F0 : i == 2 ? 0xFFFFA45C : Ui.DIM, C, u.big, 40f); u.rect(46f, y + 8f, 3.5f, rh - 16f, r.color); int pi = Pilots.byShortName(r.name); float nx = 58f; if (pi >= 0) { face(pi, 57f, yc - 16f, 32f, 32f, 170f, 5f); nx = 97f; }
             u.fit(r.name + (me ? "  (você)" : ""), nx, yc - 1f, 20f, Ui.TXT, L, u.head, lw - nx - 52f); u.fit(r.ch.name, nx, yc + 13f, 11.5f, Ui.DIM, L, u.semi, lw - nx - 52f); u.icon(Icon.SKULL, lw - 32f, yc, 17f, r.kills > 0 ? 0xFFFF8A80 : Ui.MUTE); u.mid(String.valueOf(r.kills), lw - 11f, yc, 19f, r.kills > 0 ? Ui.TXT : Ui.MUTE, R, u.head, 20f); u.pop(); y += rh + 6f;
         }
         if (!test) {
-            float t = Ui.still ? 1f : Math.max(0f, Math.min(1f, (u.t - .55f) / 1.1f)); t = 1f - (1f - t) * (1f - t); float ph = H - 54f - bh - 8f, x = rx + 12f, iw = rw - 24f, yy = 54f; u.push(40f, 0f, .30f); u.panel(rx, yy, rw, ph); yy += 24f; String[] a = {"Prêmio da colocação", "Dinheiro da pista", "TOTAL"}; int[] v = {g.gainPrize, g.gainCash - g.gainPrize, g.gainCash};
+            float t = Ui.still ? 1f : Math.max(0f, Math.min(1f, (u.t - 1.5f) / 1.1f)); t = 1f - (1f - t) * (1f - t); float ph = H - 54f - bh - 8f, x = rx + 12f, iw = rw - 24f, yy = 54f; u.push(40f, 0f, 1.2f); u.panel(rx, yy, rw, ph); yy += 24f; String[] a = {"Prêmio da colocação", "Dinheiro da pista", "TOTAL"}; int[] v = {g.gainPrize, g.gainCash - g.gainPrize, g.gainCash};
             for (int i = 0; i < 3; i++) { if (i == 2) u.rect(x, yy - 14f, iw, 1f, 0x33FFFFFF); u.fit(a[i], x, yy + (i == 2 ? 4f : 0f), i == 2 ? 20f : 12.5f, i == 2 ? Ui.TXT : Ui.DIM, L, i == 2 ? u.head : u.semi, iw * .55f); u.text(g.money(Math.round(v[i] * t)), x + iw, yy + (i == 2 ? 5f : 1f), i == 2 ? 28f : 19f, 0xFFB6F7C8, R, i == 2 ? u.big : u.head); yy += i == 1 ? 25f : 20f; } yy += 8f;
             if (g.mode == 0) { u.icon(Icon.STAR, x + 7f, yy - 1f, 17f, Ui.AMBER); u.text("+" + Math.round(g.gainPts * t) + " PONTOS", x + 19f, yy + 5f, 21f, 0xFFFFD36A, L, u.head); yy += 20f; }
             if (!g.podiumMsg.isEmpty()) u.para(g.podiumMsg, x, yy, iw, 12.5f, Ui.TXT, Math.max(1, (int) ((54f + ph - yy) / 15.5f) + 1)); u.pop();
         }
-        u.push(0f, 24f, test ? .3f : .5f); boolean go = u.btn(g.mode == 0 ? "OFICINA ▶" : "CONTINUAR ▶", rx, H - bh, rw, bh, Ui.PRIMARY); u.pop();
+        u.push(0f, 24f, test ? .8f : 1.4f); boolean go = u.btn(g.mode == 0 ? "OFICINA ▶" : "CONTINUAR ▶", rx, H - bh, rw, bh, Ui.PRIMARY); u.pop();
         if (go) { g.race = null; g.me = null; if (g.mode == 0) g.openWorkshop(true); else if (g.mode == 1) g.openWorkshop(false); else g.go(GameView.St.MENU); }
     }
 }

@@ -105,7 +105,7 @@ final class Motor {
         for (int i = 0; i < Catalog.CHASSIS.length; i++) { String n = CarGL.car(i, false); if (!need.contains(n)) cg.drop(n); }
         s.shBox = 0f; s.shZ0 = -2f; s.shZ1 = 14f; s.radial = 0f; s.fade = 1f; fx.weatherK = level < 3 ? 1f : level < 4 ? .7f : .45f;
         sky = new Gfx.Env(fs, "ceu" + r.planet + ".env"); s.env = sky;
-        world = new WorldGL(s, r.track, r.planet); RaceGL g = new RaceGL(s, r, world, cg, fx);
+        world = new WorldGL(s, r.track, r.planet); RaceGL g = new RaceGL(s, r, world, cg, fx); g.mode = save.cam;
         for (String n : need) cg.mesh(n);
         for (String n : new String[]{"w_missil", "w_granada", "w_mina", "w_capsula", "w_grana", "w_municao", "w_reparo"}) cg.mesh(n);
         for (int i = 0; i < 2 && i < r.cars.size(); i++) for (int k = 0; k < 4; k++) if (r.cars.get(i).lo.weapon[k] >= 0) Gfx.done++;
@@ -135,7 +135,7 @@ final class Motor {
             if (!host.begin()) return false;
             if (r == null && inRace) { inRace = false; drop(); gar.apply(); }
             s.size(host.w, host.h);
-            if (r != null) { quality(level, false); race.alpha = g.rd.alpha; race.podium = g.st == GameView.St.PODIUM; race.draw(me != null ? me : r.cars.get(0), g.paused && g.mode != 2 || race.podium ? 0f : dt, g.now, 0, dt); watch(dt, g); }
+            if (r != null) { quality(level, false); race.alpha = g.rd.alpha; race.mode = save.cam; race.podium = g.st == GameView.St.PODIUM; race.draw(me != null ? me : r.cars.get(0), g.paused && g.mode != 2 || race.podium ? 0f : dt, g.now, 0, dt); watch(dt, g); }
             else { quality(level, true); gar.draw(dt, 0); }
             if (host.swap()) return true;
         } catch (RuntimeException e) { die(e); }

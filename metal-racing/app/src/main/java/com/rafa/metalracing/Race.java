@@ -256,7 +256,7 @@ final class Race {
         } else say(4, c.name + " gets blown away!");
         if (k != null && k != c) {
             k.kills++; k.attackBonus++; k.cashRace += 1000;
-            popup(k.x, k.y, "Attack Bonus! $1,000", 0xFFFFD54F);
+            popup(k.x, k.y, "Bônus de ataque! R$ 1.000", 0xFFFFD54F);
         }
         c.lastHitBy = -1;
     }
@@ -522,12 +522,12 @@ final class Race {
                 pickOn[i] = false; pickT[i] = 12f;
                 int t = track.pkType[i];
                 sfx(SFX_PICK);
-                if (t == 0) { c.cashRace += 1000; popup(c.x, c.y, "+$1,000", 0xFF69F0AE); }
-                else if (t == 1) { c.hp = Math.min(c.maxHp, c.hp + c.maxHp * 0.5f); popup(c.x, c.y, "+50% HP", 0xFFFF5252); }
+                if (t == 0) { c.cashRace += 1000; popup(c.x, c.y, "+R$ 1.000", 0xFF69F0AE); }
+                else if (t == 1) { c.hp = Math.min(c.maxHp, c.hp + c.maxHp * 0.5f); popup(c.x, c.y, "+50% de blindagem", 0xFFFF5252); }
                 else {
                     for (int s = 0; s <= 2; s++) if (c.lo.weapon[s] >= 0) c.ammo[s] += Math.max(1, c.lapAmmo(s) / 2);
                     c.util = Math.min(c.utilMax, c.util + 1f); c.heat = 0; c.overheated = false;
-                    popup(c.x, c.y, "AMMO!", 0xFF40C4FF);
+                    popup(c.x, c.y, "Munição!", 0xFF40C4FF);
                     if (c.local) say(2, "Power's up!");
                 }
                 if (c.remote && net != null) net.pickup(c, t);
@@ -547,7 +547,7 @@ final class Race {
                 if (!c.remote) for (int s = 0; s <= 2; s++) c.ammo[s] = c.lapAmmo(s); // nova volta: recarrega a cota, sem acumular a sobra
                 if (c.lap < laps) {
                     if (lapLeader[c.lap] < 0) {
-                        lapLeader[c.lap] = c.id; c.cashRace += 500; popup(c.x, c.y, "Lap Bonus! $500", 0xFF69F0AE);
+                        lapLeader[c.lap] = c.id; c.cashRace += 500; popup(c.x, c.y, "Bônus de volta! R$ 500", 0xFF69F0AE);
                     }
                     if (c.local) say(3, c.lap == laps - 1 ? "Final lap!" : "Lap " + (c.lap + 1) + "!");
                 }

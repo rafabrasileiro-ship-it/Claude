@@ -50,8 +50,72 @@ final class RaceGL implements Stage.Extra {
 
     // ------------------------------------------------------------------ câmera
     /** Esquece o aquecimento: a corrida começa com a câmera perto do carro e se afasta durante a contagem. */
-    void restart() { first = true; time = 0f; tick60 = 0f; st.clear(); fx.clear(); }
-    private void camera(Car me, float dt) {
+    void restart() { first = snap = true; side = 0; orbit = 0f; time = 0f; tick60 = 0f; st.clear(); fx.clear(); }
+    /** Câmera da corrida: 0 clássica (do alto), 1 perseguição (atrás do carro). */
+    int mode;
+    private boolean open, snap = true; private int side; private float orbit, fovS = 58f;      // open: o céu aparece no quadro
+    private final float[] A = new float[9], B = new float[9], F = {1f, 0f, 0f}, V = {0f, 0f, 1f}, last = new float[9], at = new float[3];   // {olho, alvo, fov, posição do alvo na tela}
+
+    private void camera(Car me, float dt, float real) {
+        open = false; s.shBox = 0f; classic(me, podium ? real : dt);
+        if (cine != null) { peek = false; s.radial = 0f; view(cine, false); return; }
+        float q = shake * shake * .030f, sx = fx.rr() * q, sy = fx.rr() * q;
+        A[0] = s.eye[0]; A[1] = s.eye[1]; A[2] = s.eye[2]; A[3] = camX; A[4] = camY; A[5] = camZ; A[6] = 26f; A[7] = .5f; A[8] = .60f; boolean low = false;
+        if (mode == 1 && !t.globe) { chase(me, dt); low = true; peek = false; }
+        if (podium) {   // volta lenta em torno do carro, com o mundo parado
+            if (orbit == 0f) { System.arraycopy(last, 0, B, 0, 9); a0 = (float) Math.atan2(B[1] - B[4], B[0] - B[3]); } orbit += real; Car c = star(me); float k = ease(orbit / 2.2f), a = a0 + .16f * orbit + 1.1f * k, d = 5.6f + 1.05f * len(c);
+            shot(A, c, a, d, 1.5f + .13f * d, 40f, .56f, .62f); blend(B, A, k, 0f); peek = false; view(A, true); return;
+        }
+        if (r.phase == 0 && !warm && !t.globe) {   // antes da largada: o carro visto de perto; depois a câmera voa até o lugar
+            if (side == 0) side = clear(me); orbit += dt; float k = ease((2.35f - r.countdown) / 1.75f), d = 5.0f + 1.0f * len(me);
+            if (k < 1f) { shot(B, me, me.iyaw + side * .0174533f + Math.signum(side) * .13f * Math.min(orbit, 9f), d, 1.25f + .10f * d, 37f, .52f, .60f); blend(B, A, k, low ? .30f : .06f); peek = false; view(A, true); return; }
+        }
+        A[7] += sx * s.H / s.W; A[8] += sy; System.arraycopy(A, 0, last, 0, 9);
+        if (low) view(A, true); else if (q > 0f) s.iso(camX, camY, camZ, s.H / 34f * zoom * 1.2f, A[7], A[8], 26f);
+        if (peek) {   // abre uma janela nas fitas do looping e do parafuso que ficam entre a câmera e o carro
+            float z = me.iz + 1f, cw = s.vp[3] * me.ix + s.vp[7] * me.iy + s.vp[11] * z + s.vp[15]; s.project(me.ix, me.iy, z, a3);
+            s.peek[0] = a3[0]; s.peek[1] = a3[1]; s.peek[2] = a3[2] * 6.2f; s.peek[3] = 1f / Math.max(1f, cw - 4.5f);
+        }
+    }
+    private float a0;
+    private static float ease(float x) { x = Math.max(0f, Math.min(1f, x)); return x * x * x * (x * (x * 6f - 15f) + 10f); }
+    private static float len(Car c) { float[] P = Encaixes.P[c.lo.chassis]; return (P[Encaixes.X1] - P[Encaixes.X0]) * CarGL.K; }
+    private void view(float[] c, boolean sky) { open = true; s.shBox = 46f; if (sky && mode == 1 && !podium && r.phase != 0) s.look(c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8], V[0], V[1], V[2]); else s.look(c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8]); }
+    /** Carro do pódio: o do jogador ou, se ele não estiver na pista, o primeiro colocado que estiver. */
+    private Car star(Car me) { if (me.alive) return me; Car b = me; int p = 99; for (int i = 0; i < r.cars.size(); i++) { Car c = r.cars.get(i); if (c.alive && c.place < p) { p = c.place; b = c; } } return b; }
+    /** Olho a uma distância d do carro, no azimute a (mundo) e na altura h. */
+    private void shot(float[] o, Car c, float a, float d, float h, float fov, float ax, float ay) {
+        float g = Math.max(t.kind == 3 ? -1e9f : 0f, c.iz), up = .22f * Encaixes.P[c.lo.chassis][Encaixes.H] * CarGL.K; o[0] = c.ix + (float) Math.cos(a) * d; o[1] = c.iy + (float) Math.sin(a) * d; o[2] = g + h; o[3] = c.ix; o[4] = c.iy; o[5] = g + .45f + up; o[6] = fov; o[7] = ax; o[8] = ay;
+    }
+    /** Lado (graus em relação ao nariz) de onde o carro aparece na largada sem outro carro na frente da câmera. */
+    private int clear(Car me) {
+        int best = -36; float bs = -1e9f; for (int a : new int[]{-36, 36, -64, 64, -105, 105, -145, 145}) {
+            float m = 9f, d = 5f + len(me); for (int j = 0; j < 4; j++) { float w = me.iyaw + a * .0174533f + Math.signum(a) * .11f * j, ex = (float) Math.cos(w), ey = (float) Math.sin(w); for (int i = 0; i < r.cars.size(); i++) { Car c = r.cars.get(i); if (c == me || !c.alive) continue; float x = c.ix - me.ix, y = c.iy - me.iy, u = Math.max(0f, Math.min(d + 2f, x * ex + y * ey)); m = Math.min(m, (float) Math.hypot(x - ex * u, y - ey * u) - len(c) * .5f); } }
+            float sc2 = Math.min(m, 2.2f) * 10f - Math.abs(Math.abs(a) - 36) * .05f; if (sc2 > bs + .01f) { bs = sc2; best = a; }
+        }
+        return best;
+    }
+    /** Leva a câmera de p (k = 0) até o (k = 1) girando em torno do alvo; o resultado fica em o. */
+    private static void blend(float[] p, float[] o, float k, float hop) {
+        if (k >= 1f) return; float ax = p[0] - p[3], ay = p[1] - p[4], az = p[2] - p[5], bx = o[0] - o[3], by = o[1] - o[4], bz = o[2] - o[5], da = (float) Math.sqrt(ax * ax + ay * ay + az * az), db = (float) Math.sqrt(bx * bx + by * by + bz * bz);
+        float ta = (float) Math.atan2(ay, ax), tb = (float) Math.atan2(by, bx), ea = (float) Math.asin(az / da), eb = (float) Math.asin(bz / db), dt = tb - ta; dt -= (float) Math.floor(dt / 6.2831853f + .5f) * 6.2831853f;
+        float a = ta + dt * k, e = ea + (eb - ea) * k + hop * 4f * k * (1f - k), d = da * (float) Math.pow(db / da, k); for (int i = 3; i < 9; i++) o[i] = p[i] + (o[i] - p[i]) * k;
+        o[0] = o[3] + (float) (Math.cos(e) * Math.cos(a)) * d; o[1] = o[4] + (float) (Math.cos(e) * Math.sin(a)) * d; o[2] = o[5] + (float) Math.sin(e) * d;
+    }
+    /** Câmera de perseguição: atrás e acima do carro; no looping e no parafuso ela gira junto com a pista. */
+    private void chase(Car me, float dt) {
+        St q = of(me); boolean dead = !me.alive; if (!dead) pose(me, q, 0f); float[] T = cg.T, U = cg.U, O = cg.O; boolean ride = me.inLoop && !dead; if (dead) { at[2] = Math.max(at[2], .4f); }
+        if (!dead) {
+            if (snap || Math.abs(O[0] - at[0]) + Math.abs(O[1] - at[1]) > 40f) { snap = false; for (int i = 0; i < 3; i++) { F[i] = T[i]; V[i] = ride ? U[i] : i == 2 ? 1f : 0f; } }
+            at[0] = O[0]; at[1] = O[1]; at[2] = O[2]; float kf = Math.min(1f, dt * (ride ? 9f : 6.5f)), ku = Math.min(1f, dt * (ride ? 9f : 4f)); boolean fly = me.loopFail;
+            for (int i = 0; i < 3; i++) { if (!fly) F[i] += ((i == 2 && !ride ? T[2] * .75f : T[i]) - F[i]) * kf; V[i] += ((ride ? U[i] : i == 2 ? 1f : 0f) - V[i]) * ku; }
+        }
+        float l = (float) Math.sqrt(F[0] * F[0] + F[1] * F[1] + F[2] * F[2]); if (l < 1e-3f) { F[0] = 1f; l = 1f; } for (int i = 0; i < 3; i++) F[i] /= l; l = F[0] * V[0] + F[1] * V[1] + F[2] * V[2]; for (int i = 0; i < 3; i++) V[i] -= F[i] * l; l = (float) Math.sqrt(V[0] * V[0] + V[1] * V[1] + V[2] * V[2]); if (l < 1e-3f) { V[2] = 1f; l = 1f; } for (int i = 0; i < 3; i++) V[i] /= l;
+        float v = Math.min(1f, me.speed() / 62f), H = Encaixes.P[me.lo.chassis][Encaixes.H] * CarGL.K, want = 58f + 11f * v + (me.nitroT > 0 && !dead ? me.nitroLvl >= 2 ? 9f : 6f : 0f), d = (4.3f + .72f * len(me)) * (ride ? .80f : 1f + .10f * v), h = 1.7f + .52f * H; fovS += (want - fovS) * Math.min(1f, dt * 3.5f); if (dt == 0f && fovS == 58f) fovS = want;
+        for (int i = 0; i < 3; i++) { A[i] = at[i] - F[i] * d + V[i] * h; A[i + 3] = at[i] + F[i] * 9f + V[i] * (.9f + .28f * H); } if (!ride && t.kind != 3) A[2] = Math.max(A[2], at[2] * .5f + 1.2f); A[6] = fovS; A[7] = .5f; A[8] = .52f;
+    }
+    /** Câmera clássica, do alto: aproxima no looping, no parafuso e na pista de dois níveis. */
+    private void classic(Car me, float dt) {
         float tx = me.ix + me.vx * .45f, ty = me.iy + me.vy * .45f, tz = t.kind == 3 ? me.iz : Math.max(0f, me.iz) * .55f, zt = 1f;
         if (t.loopIdx >= 0) {
             int rel = t.wrap(me.idx - t.loopIdx + t.n / 2) - t.n / 2;
@@ -72,27 +136,20 @@ final class RaceGL implements Stage.Extra {
         boolean fast = me.alive && (me.nitroT > 0 || me.boostT > 0);
         if (fast) zt *= .95f;
         if (t.globe) { tx = t.px[0]; ty = t.py[0]; tz = 8.4f; }
-        if (first) { first = false; zoom = zt * (t.globe || warm || r.phase != 0 ? 1f : 1.75f); camX = tx; camY = ty; camZ = tz; }
-        if (podium) { zt = 1.5f; tx = me.ix; ty = me.iy; tz = me.iz; }
-        zoom += (zt - zoom) * Math.min(1f, dt * (podium ? .8f : r.phase == 0 ? .95f : 2.5f));
+        if (first) { first = false; zoom = zt; camX = tx; camY = ty; camZ = tz; }
+        zoom += (zt - zoom) * Math.min(1f, dt * 2.5f);
         float k = Math.min(1f, dt * 4.5f);
         camX += (tx - camX) * k; camY += (ty - camY) * k; camZ += (tz - camZ) * k;
         if (t.globe || Math.abs(camX - tx) > 120f || Math.abs(camY - ty) > 120f) { camX = tx; camY = ty; camZ = tz; }
         float want = fast && !t.globe ? (me.nitroLvl >= 2 ? .095f : .065f) * Math.min(1f, me.speed() / 40f) : 0f;
         blur += (want - blur) * Math.min(1f, dt * 5f); s.radial = blur < .004f ? 0f : blur;
-        shake = Math.max(0f, shake - dt * 2.2f); float q = shake * shake * .030f;
-        if (cine != null) { peek = false; s.radial = 0f; s.shBox = 46f; s.look(cine[0], cine[1], cine[2], cine[3], cine[4], cine[5], cine[6], cine[7], cine[8]); return; }
-        s.shBox = 0f;
-        s.iso(camX, camY, camZ, s.H / 34f * zoom * 1.2f, .5f + fx.rr() * q * s.H / s.W, .60f + fx.rr() * q, 26f);
-        if (peek) {   // abre uma janela nas fitas do looping e do parafuso que ficam entre a câmera e o carro
-            float z = me.iz + 1f, cw = s.vp[3] * me.ix + s.vp[7] * me.iy + s.vp[11] * z + s.vp[15]; s.project(me.ix, me.iy, z, a3);
-            s.peek[0] = a3[0]; s.peek[1] = a3[1]; s.peek[2] = a3[2] * 6.2f; s.peek[3] = 1f / Math.max(1f, cw - 4.5f);
-        }
+        shake = Math.max(0f, shake - dt * 2.2f);
+        s.iso(camX, camY, camZ, s.H / 34f * zoom * 1.2f, .5f, .60f, 26f);
     }
     /** Câmera livre {olho xyz, alvo xyz, fov, posição do alvo na tela ax, ay}; nulo = câmera do jogo. */
     float[] cine; float skyK = 1f; private Gfx.Prog sky;
     @Override public void back(Stage st) {
-        if (cine == null) return;
+        if (!open) return;
         if (sky == null) sky = Stage.prog("céu", Shaders.FULL_V, Shaders.SKY_F, "");
         android.opengl.GLES30.glDisable(android.opengl.GLES30.GL_DEPTH_TEST); android.opengl.GLES30.glDepthMask(false); android.opengl.GLES30.glDisable(android.opengl.GLES30.GL_CULL_FACE);
         st.frame(sky); float a = 1f / st.p00, b = 1f / st.p11;
@@ -133,7 +190,7 @@ final class RaceGL implements Stage.Extra {
         tick60 += dt; ticks = 0; while (tick60 >= 1f / 60f - .0005f && ticks < 4) { tick60 -= 1f / 60f; ticks++; } if (ticks == 4 || tick60 < 0f) tick60 = 0f;
         fx.update(dt);
         for (int i = 0; i < r.cars.size(); i++) r.cars.get(i).pose(alpha);
-        camera(me, podium ? real : dt);
+        camera(me, dt, real);
         s.begin(time);
         w.place(s.fx, s.fy, s.fz, peek);
         for (int i = 0; i < r.cars.size(); i++) { Car c = r.cars.get(i); if (c.alive) car(c, dt); else of(c).mark = false; }
@@ -504,9 +561,10 @@ final class RaceGL implements Stage.Extra {
 
     /** Nomes e vida dos rivais e avisos que sobem (bônus, itens). */
     void labels(Canvas cv, Paint tp, Paint bar, float dp, float dt) {
+        boolean quiet = r.phase == 0 && !t.globe && r.countdown > 1.2f;
         tp.setTextAlign(Paint.Align.CENTER);
         for (int i = 0; i < r.cars.size(); i++) {
-            Car c = r.cars.get(i); if (c.local || !c.alive) continue;
+            Car c = r.cars.get(i); if (c.local || !c.alive || quiet) continue;
             s.project(c.ix, c.iy, Math.max(c.iz, t.kind == 3 ? -1e9f : 0f) + Encaixes.P[c.lo.chassis][Encaixes.H] * CarGL.K + 1.35f, a3); if (a3[0] < -90 * dp || a3[0] > s.W + 90 * dp || a3[1] < -10 * dp || a3[1] > s.H + 20 * dp) continue;
             tp.setTextSize(10.5f * dp); float x = a3[0], y = a3[1], h = 17f * dp, f = Math.max(0f, Math.min(1f, c.hp / Math.max(1f, c.maxHp)));
             tp.setColor(0xB0000000); cv.drawText(c.name, x + dp, y + dp, tp); tp.setColor(0xFF000000 | mix(c.color, 0xFFFFFF, .35f)); cv.drawText(c.name, x, y, tp);

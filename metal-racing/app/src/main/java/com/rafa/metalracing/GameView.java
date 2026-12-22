@@ -26,7 +26,7 @@ import java.util.Random;
 final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runnable, Race.Listener {
     enum St { TESTS, PILOT, MENU, CAMPAIGN, PICK_CAR, PICK_WEAPON, WORKSHOP, LOBBY, SETTINGS, RACE, PODIUM, CREDITS }
     // controles
-    static final int C_L = 0, C_R = 1, C_GAS = 2, C_BRK = 3, C_FIRE = 4, C_ORD = 5, C_REAR = 6, C_UTIL = 7, C_PAUSE = 8, C_COUNT = 9;
+    static final int C_L = 0, C_R = 1, C_GAS = 2, C_BRK = 3, C_FIRE = 4, C_ORD = 5, C_REAR = 6, C_UTIL = 7, C_PAUSE = 8, C_CAM = 9, C_COUNT = 10;
 
     final Activity act;
     final Save save;
@@ -598,7 +598,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         joyOn = false;
         int up = e.getActionMasked() == MotionEvent.ACTION_UP || e.getActionMasked() == MotionEvent.ACTION_CANCEL ? 0 : -1;
         int skip = e.getActionMasked() == MotionEvent.ACTION_POINTER_UP ? e.getActionIndex() : -1;
-        boolean tapPause = false;
+        boolean tapPause = false, tapCam = false; int act = e.getActionMasked(), fresh = act == MotionEvent.ACTION_DOWN ? 0 : act == MotionEvent.ACTION_POINTER_DOWN ? e.getActionIndex() : -1;
         for (int i = 0; i < e.getPointerCount(); i++) {
             if (up == 0 || i == skip) continue;
             float x = e.getX(i) - ox, y = e.getY(i) - oy;
@@ -606,7 +606,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             for (int k = 0; k < C_COUNT; k++) {
                 if (!shown(k)) continue;
                 RectF r = ctlR[k]; float m = 8 * dp;
-                if (x >= r.left - m && x <= r.right + m && y >= r.top - m && y <= r.bottom + m) { ctl[k] = true; hit = true; if (k == C_PAUSE && e.getActionMasked() == MotionEvent.ACTION_DOWN) tapPause = true; break; }
+                if (x >= r.left - m && x <= r.right + m && y >= r.top - m && y <= r.bottom + m) { ctl[k] = true; hit = true; if (i == fresh) { if (k == C_PAUSE) tapPause = true; if (k == C_CAM) tapCam = true; } break; }
             }
             if (!hit && save.control == 1 && x < W * 0.45f) {
                 if (!joyOn) { if (!joyWasOn || e.getActionMasked() == MotionEvent.ACTION_DOWN || e.getActionMasked() == MotionEvent.ACTION_POINTER_DOWN) { joyOx = x; joyOy = y; } joyOn = true; }
@@ -614,12 +614,13 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             }
         }
         joyWasOn = joyOn;
-        if (ctl[C_PAUSE]) { ctl[C_PAUSE] = false; if (tapPause && mode != 2) paused = true; else if (tapPause) paused = true; }
+        if (ctl[C_PAUSE]) { ctl[C_PAUSE] = false; if (tapPause) paused = true; }
+        if (tapCam) { save.cam ^= 1; save.save(); audio.play(Race.SFX_PICK); }
     }
     boolean joyWasOn;
 
     /** O botão k da corrida aparece na tela (depende do tipo de controle e do acelerador automático). */
-    boolean shown(int k) { return !(k == C_GAS && gasAuto()) && !((k == C_L || k == C_R) && save.control != 0); }
+    boolean shown(int k) { return !(k == C_CAM && (motor.dead || race != null && race.track.globe)) && !(k == C_GAS && gasAuto()) && !((k == C_L || k == C_R) && save.control != 0); }
 
     float ck = 1f;   // escala do conjunto de botões da corrida (diminui em telas baixas para não passar do topo)
 
@@ -637,7 +638,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         setCircle(C_UTIL, fx + 2 * d, fy - 82 * d, sr);
         setCircle(C_BRK, fx - 156 * d, fy + 22 * d, 34 * d);
         setCircle(C_GAS, fx - 156 * d, fy - 46 * d, 34 * d);
-        ctlR[C_PAUSE].set(W - 36 * dp, 0, W, 34 * dp);
+        ctlR[C_PAUSE].set(W - 36 * dp, 0, W, 34 * dp); ctlR[C_CAM].set(W - 36 * dp, 40 * dp, W, 74 * dp);
         for (int k = 0; k < C_PAUSE; k++) {   // posições personalizadas (fração da tela), mantidas dentro da tela
             ctlDef[k].set(ctlR[k]);
             float ox_ = save.ctlOff[k * 2] * W, oy_ = save.ctlOff[k * 2 + 1] * H;
