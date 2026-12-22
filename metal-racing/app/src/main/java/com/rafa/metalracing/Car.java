@@ -12,7 +12,7 @@ final class Car {
     int color;
 
     // derivados do loadout
-    float maxHp, mass, baseSpeed, maxSpd, accel, turn, latGrip, downforce, drag, damp, antiRoll,
+    float maxHp, terr, mass, baseSpeed, maxSpd, accel, turn, latGrip, downforce, drag, damp, antiRoll,
             brakeDecel, turnIn, kinRes, explRes, recharge, nitroMult, aiSkill = 1f;
     float[] tireSurf = new float[4];
     float tireLong;
@@ -95,15 +95,15 @@ final class Car {
         lo = l; ch = l.ch();
         Catalog.Part en = l.p(Catalog.ENGINE), su = l.p(Catalog.SUSP), ti = l.p(Catalog.TIRES), br = l.p(Catalog.BRAKES),
                 ae = l.p(Catalog.AERO), ar = l.p(Catalog.ARMOR);
-        // peso total (chassi + peças + armas): é ele que move as estatísticas; com o equipamento de série (M60 + nitro) valem as do chassi
-        mass = Catalog.loadoutKg(l); maxHp = ch.hp + ar.v[0];
+        // os pontos (fábrica + peças) definem a física; o peso montado (peças e armas) acima do de série tira um pouco de aceleração, giro, freio e velocidade
+        int[] pt = Catalog.points(l); mass = Catalog.loadoutKg(l); maxHp = Catalog.bliOf(pt[Catalog.BLI]); terr = Catalog.terOf(pt[Catalog.TER]);
         float[] dy = Catalog.dynamics(ch.mass + Catalog.STOCK_KG, mass);
-        baseSpeed = (ch.baseSpeed + en.v[1] - ae.v[1] * 3f) * dy[3];
-        accel = en.v[0] / ch.mass * ti.v[1] * dy[0];
+        baseSpeed = Catalog.velOf(pt[Catalog.VEL]) * dy[3];
+        accel = Catalog.aceOf(pt[Catalog.ACE]) * dy[0];
         nitroMult = en.v[2];
-        turn = ch.turn * dy[1];
+        turn = Catalog.ctrOf(pt[Catalog.CTR]) * dy[1];
         damp = su.v[0]; antiRoll = su.v[1];
-        latGrip = ti.v[0]; tireLong = ti.v[1];
+        latGrip = ti.v[0] * (.94f + .0015f * pt[Catalog.CTR]); tireLong = ti.v[1];
         for (int i = 0; i < 4; i++) tireSurf[i] = ti.v[2 + i];
         brakeDecel = br.v[0] * dy[2]; turnIn = br.v[1];
         downforce = ae.v[0]; drag = ae.v[1];
@@ -199,14 +199,14 @@ final class Car {
         final float vf0 = vf;   // velocidade para a frente antes dos comandos (a derrapagem conserva o resto do movimento)
 
         // superfície
-        float gripMul = 1f, spdMul = 1f, longMul = 1f, pen = 1f - ch.surfRes;
+        float gripMul = 1f, spdMul = 1f, longMul = 1f, pen = 1f - terr, hurt = 1.28f - .8f * terr;   // terreno: menos perda na lama e no ácido, mais aderência no gelo e menos dano do piso
         boolean slick = slickT > 0;
         switch (zone) {
-            case Track.ICE: gripMul = hover ? 0.8f : 0.45f * tireSurf[1]; longMul = hover ? 1f : Math.max(0.4f, tireSurf[1]); break;
-            case Track.MUD: gripMul = tireSurf[2]; spdMul = 1f - 0.28f * pen; longMul = 0.85f + 0.15f * tireSurf[2]; break;
+            case Track.ICE: gripMul = hover ? 0.8f : 0.45f * tireSurf[1] * (.86f + .4f * terr); longMul = hover ? 1f : Math.max(0.4f, tireSurf[1]); break;
+            case Track.MUD: gripMul = tireSurf[2] * (.93f + .2f * terr); spdMul = 1f - 0.28f * pen; longMul = 0.85f + 0.15f * tireSurf[2]; break;
             case Track.OIL: if (!hover) slick = true; break;
-            case Track.ACID: if (!hover && grounded) { damage(9f * dt, ENV, 0); spdMul = 1f - 0.12f * pen; } break;
-            case Track.LAVA: if (!hover && grounded) { damage(15f * pl.heat * dt, ENV, 0); } break;
+            case Track.ACID: if (!hover && grounded) { damage(9f * hurt * dt, ENV, 0); spdMul = 1f - 0.12f * pen; } break;
+            case Track.LAVA: if (!hover && grounded) { damage(15f * hurt * pl.heat * dt, ENV, 0); } break;
             case Track.BOOST: if (grounded) boostT = Math.max(boostT, 1.1f); break;
             case Track.MAG: spdMul = 1.2f; break;
             default: break;

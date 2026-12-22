@@ -4,27 +4,43 @@ package com.rafa.metalracing;
 final class Catalog {
     private Catalog() {}
 
+    // ---------- Pontos ----------
+    // Cada veículo tem 5 características de 0 a 100 e exatamente 200 pontos de fábrica divididos entre elas. As peças da oficina somam
+    // pontos (até 100 em cada uma) e a física do carro sai desses números, então o que a tela mostra é o que o carro faz na pista.
+    static final int VEL = 0, ACE = 1, CTR = 2, BLI = 3, TER = 4, BASE_PTS = 200;
+    static final String[] STAT = {"Velocidade", "Aceleração", "Controle", "Blindagem", "Terreno"};
+    /** Velocidade final (m/s), aceleração (m/s²), giro (rad/s), vida e resistência ao terreno (0..1) para p pontos. */
+    static float velOf(float p) { return 34f + 30f * (float) Math.pow(p / 100f, 1.6); }
+    static float aceOf(float p) { return 5f + .15f * p; }
+    static float ctrOf(float p) { return 1f + 1.9f * (float) Math.pow(p / 100f, .55); }
+    static float bliOf(float p) { return 85f + 1.6f * p; }
+    static float terOf(float p) { return .0095f * p; }
+
     // ---------- Chassis ----------
     static final class Chassis {
         final String name, kind;
         final int hp, tier, price, unlock, color;
         final float mass, baseSpeed, turn, surfRes;
         final boolean hover;
+        /** Pontos de fábrica: velocidade, aceleração, controle, blindagem e terreno (somam 200). */
+        final int[] pts;
         /** Carroceria (SH_*). */
-        int shape;
+        final int shape;
         /** Opcionais visuais (FX_*). */
-        int fx;
-        Chassis(String name, String kind, int hp, float mass, float baseSpeed, float turn, float surfRes,
-                int tier, int price, int unlock, int color, boolean hover, int shape, int fx) {
-            this(name, kind, hp, mass, baseSpeed, turn, surfRes, tier, price, unlock, color, hover);
-            this.shape = shape; this.fx = fx;
+        final int fx;
+        Chassis(String name, String kind, int v, int a, int c, int b, int t, float mass, int tier, int price, int unlock, int color, boolean hover, int shape, int fx) {
+            this.name = name; this.kind = kind; pts = new int[]{v, a, c, b, t}; this.mass = mass; this.tier = tier; this.price = price;
+            this.unlock = unlock; this.color = color; this.hover = hover; this.shape = shape; this.fx = fx;
+            hp = Math.round(bliOf(b)); baseSpeed = velOf(v); turn = ctrOf(c); surfRes = terOf(t);
         }
-        Chassis(String name, String kind, int hp, float mass, float baseSpeed, float turn, float surfRes,
-                int tier, int price, int unlock, int color, boolean hover) {
-            this.name = name; this.kind = kind; this.hp = hp; this.mass = mass; this.baseSpeed = baseSpeed;
-            this.turn = turn; this.surfRes = surfRes; this.tier = tier; this.price = price;
-            this.unlock = unlock; this.color = color; this.hover = hover;
-        }
+    }
+
+    /** Pontos do carro montado: os de fábrica mais os das peças, de 1 a 100 em cada característica. */
+    static int[] points(Loadout l) {
+        int[] o = CHASSIS[l.chassis].pts.clone();
+        for (int cat = 0; cat < PARTS.length; cat++) { int[] q = PART_PTS[cat][Math.max(0, Math.min(PART_PTS[cat].length - 1, l.part[cat]))]; for (int i = 0; i < 5; i++) o[i] += q[i]; }
+        for (int i = 0; i < 5; i++) o[i] = Math.max(1, Math.min(100, o[i]));
+        return o;
     }
 
     static final int SH_CLASSIC = 0, SH_HATCH = 1, SH_SEDAN = 2, SH_PICKUP = 3, SH_SUV = 4,
@@ -32,41 +48,42 @@ final class Catalog {
     static final int FX_BULLBAR = 1, FX_RACK = 2, FX_PLATES = 4, FX_LIFT = 8, FX_SPARE = 16, FX_LIGHTBAR = 32,
             FX_SPOILER = 64, FX_STRIPES = 128, FX_SNORKEL = 256, FX_TOOLBOX = 512, FX_SIREN = 1024, FX_BIGTIRE = 2048;
 
+    // nome, tipo, velocidade, aceleração, controle, blindagem, terreno, peso (kg), nível, preço, planeta, cor, flutua, carroceria, opcionais
     static final Chassis[] CHASSIS = {
-        new Chassis("Scrapper", "Leve", 100, 1000, 38, 2.5f, 0.10f, 1, 0, 0, 0xFFB0B7C3, false, Catalog.SH_BUGGY, FX_PLATES),
-        new Chassis("Dirt Devil", "Buggy", 115, 1100, 40, 2.6f, 0.30f, 1, 7500, 0, 0xFFE8A33D, false, Catalog.SH_BUGGY, FX_LIFT | FX_LIGHTBAR),
-        new Chassis("Marauder", "Muscle", 140, 1500, 41, 2.2f, 0.15f, 2, 11000, 0, 0xFFD64545, false, Catalog.SH_MUSCLE, FX_STRIPES),
-        new Chassis("Vulcan Interceptor", "Aero", 120, 1100, 44, 2.4f, 0.15f, 2, 15000, 1, 0xFFFF7A2F, false, Catalog.SH_WEDGE, FX_SPOILER),
-        new Chassis("Brutus 6x6", "Pesado", 190, 2300, 38, 1.9f, 0.40f, 3, 22000, 1, 0xFF6C7A4E, false, Catalog.SH_TRUCK, FX_PLATES | FX_BULLBAR),
-        new Chassis("Frostbite", "Rally AWD", 130, 1250, 41, 2.5f, 0.35f, 2, 18000, 2, 0xFF4FC3F7, false, Catalog.SH_HATCH, FX_SPOILER | FX_LIGHTBAR | FX_RACK | FX_LIFT),
-        new Chassis("Avalanche", "Half-Track", 185, 2100, 37, 2.0f, 0.45f, 3, 27000, 2, 0xFFCFD8DC, false, Catalog.SH_HALFTRACK, FX_PLATES),
-        new Chassis("Swamp Rat", "Monster Buggy", 150, 1700, 39, 2.3f, 0.60f, 2, 19500, 3, 0xFF8BC34A, false, Catalog.SH_BUGGY, FX_BIGTIRE | FX_LIGHTBAR | FX_SNORKEL),
-        new Chassis("Dune Wraith", "Aero Racer", 125, 1050, 46, 2.5f, 0.25f, 2, 26000, 4, 0xFFFFD54F, false, Catalog.SH_WEDGE, FX_SPOILER | FX_STRIPES),
-        new Chassis("Sandcrawler", "Gunship", 200, 2400, 39, 1.9f, 0.45f, 3, 30000, 4, 0xFFBF8F4E, false, Catalog.SH_TRUCK, FX_RACK | FX_LIGHTBAR | FX_BULLBAR),
-        new Chassis("Havoc X-1", "Hover", 170, 1300, 48, 2.7f, 0.90f, 3, 55000, 5, 0xFFB388FF, true, Catalog.SH_HOVER, FX_STRIPES),
+        new Chassis("Scrapper", "Leve", 28, 62, 62, 22, 26, 1000, 1, 0, 0, 0xFFB0B7C3, false, SH_BUGGY, FX_PLATES),
+        new Chassis("Dirt Devil", "Buggy", 34, 52, 58, 18, 38, 1100, 1, 7500, 0, 0xFFE8A33D, false, SH_BUGGY, FX_LIFT | FX_LIGHTBAR),
+        new Chassis("Marauder", "Muscle", 46, 54, 40, 44, 16, 1500, 2, 11000, 0, 0xFFD64545, false, SH_MUSCLE, FX_STRIPES),
+        new Chassis("Vulcan Interceptor", "Aero", 60, 52, 52, 24, 12, 1100, 2, 15000, 1, 0xFFFF7A2F, false, SH_WEDGE, FX_SPOILER),
+        new Chassis("Brutus 6x6", "Pesado", 22, 18, 28, 88, 44, 2300, 3, 22000, 1, 0xFF6C7A4E, false, SH_TRUCK, FX_PLATES | FX_BULLBAR),
+        new Chassis("Frostbite", "Rally AWD", 40, 48, 54, 24, 34, 1250, 2, 18000, 2, 0xFF4FC3F7, false, SH_HATCH, FX_SPOILER | FX_LIGHTBAR | FX_RACK | FX_LIFT),
+        new Chassis("Avalanche", "Half-Track", 18, 24, 32, 74, 52, 2100, 3, 27000, 2, 0xFFCFD8DC, false, SH_HALFTRACK, FX_PLATES),
+        new Chassis("Swamp Rat", "Monster Buggy", 30, 34, 44, 36, 56, 1700, 2, 19500, 3, 0xFF8BC34A, false, SH_BUGGY, FX_BIGTIRE | FX_LIGHTBAR | FX_SNORKEL),
+        new Chassis("Dune Wraith", "Aero Racer", 66, 56, 50, 14, 14, 1050, 2, 26000, 4, 0xFFFFD54F, false, SH_WEDGE, FX_SPOILER | FX_STRIPES),
+        new Chassis("Sandcrawler", "Gunship", 26, 16, 24, 88, 46, 2400, 3, 30000, 4, 0xFFBF8F4E, false, SH_TRUCK, FX_RACK | FX_LIGHTBAR | FX_BULLBAR),
+        new Chassis("Havoc X-1", "Hover", 58, 34, 34, 12, 62, 1300, 3, 55000, 5, 0xFFB388FF, true, SH_HOVER, FX_STRIPES),
         // ---- Hatchbacks (11-13): leves e ágeis
-        new Chassis("Pocket Rocket", "Hatch", 105, 950, 40, 2.8f, 0.10f, 1, 2500, 0, 0xFFFF5252, false, Catalog.SH_HATCH, 0),
-        new Chassis("Street GTI", "Hot Hatch", 115, 1050, 42, 2.7f, 0.12f, 2, 8000, 1, 0xFF2979FF, false, Catalog.SH_HATCH, FX_SPOILER | FX_STRIPES),
-        new Chassis("Turbo Hornet", "Hatch Rally AWD", 125, 1150, 43, 2.7f, 0.30f, 2, 16500, 2, 0xFFFFEB3B, false, Catalog.SH_HATCH, FX_SPOILER | FX_LIGHTBAR | FX_STRIPES),
-        // ---- Sedãs (14-17)
-        new Chassis("Road Sentinel", "Sedã", 125, 1350, 39, 2.3f, 0.15f, 1, 4500, 0, 0xFF90A4AE, false, Catalog.SH_SEDAN, 0),
-        new Chassis("Highway Patrol", "Sedã Interceptor", 135, 1450, 42, 2.4f, 0.15f, 2, 10500, 1, 0xFF263238, false, Catalog.SH_SEDAN, FX_SIREN | FX_BULLBAR),
-        new Chassis("Maverick", "Cupê V8", 150, 1600, 44, 2.3f, 0.15f, 3, 32000, 3, 0xFFE8A317, false, Catalog.SH_MAVERICK, FX_STRIPES),
-        new Chassis("Opala", "Cupê 2 portas", 175, 1900, 38, 2.0f, 0.20f, 3, 25000, 2, 0xFF1F3F7A, false, Catalog.SH_OPALA, FX_STRIPES),
-        // ---- SUVs (18-20)
-        new Chassis("Jet F-14", "Caça sem asas", 140, 1650, 64, 1.15f, 0.20f, 2, 9000, 1, 0xFF8FA3B5, false, Catalog.SH_JET, 0),
-        new Chassis("Jacaré", "Cavalo de capô 6x4", 175, 3000, 47.5f, 2.15f, 0.38f, 3, 24000, 2, 0xFFE8501C, false, Catalog.SH_TRACTOR, 0),   // aliviado 300 kg: +10% aceleração, +25% velocidade, muito mais controle; menos blindagem e tração no terreno
-        new Chassis("Sahara Hunter", "SUV Off-road", 165, 1800, 40, 2.3f, 0.55f, 3, 28500, 4, 0xFFFFA726, false, Catalog.SH_SUV, FX_LIFT | FX_BIGTIRE | FX_RACK | FX_SPARE | FX_SNORKEL | FX_LIGHTBAR),
+        new Chassis("Pocket Rocket", "Hatch", 34, 72, 74, 12, 8, 950, 1, 2500, 0, 0xFFFF5252, false, SH_HATCH, 0),
+        new Chassis("Street GTI", "Hot Hatch", 44, 64, 66, 16, 10, 1050, 2, 8000, 1, 0xFF2979FF, false, SH_HATCH, FX_SPOILER | FX_STRIPES),
+        new Chassis("Turbo Hornet", "Hatch Rally AWD", 44, 56, 56, 14, 30, 1150, 2, 16500, 2, 0xFFFFEB3B, false, SH_HATCH, FX_SPOILER | FX_LIGHTBAR | FX_STRIPES),
+        // ---- Sedãs e cupês (14-17)
+        new Chassis("Road Sentinel", "Sedã", 38, 46, 54, 40, 22, 1350, 1, 4500, 0, 0xFF90A4AE, false, SH_SEDAN, 0),
+        new Chassis("Highway Patrol", "Sedã Interceptor", 50, 46, 48, 40, 16, 1450, 2, 10500, 1, 0xFF263238, false, SH_SEDAN, FX_SIREN | FX_BULLBAR),
+        new Chassis("Maverick", "Cupê V8", 58, 52, 40, 36, 14, 1600, 3, 32000, 3, 0xFFE8A317, false, SH_MAVERICK, FX_STRIPES),
+        new Chassis("Opala", "Cupê 2 portas", 46, 42, 34, 60, 18, 1900, 3, 25000, 2, 0xFF1F3F7A, false, SH_OPALA, FX_STRIPES),
+        // ---- caça, caminhão e SUV (18-20)
+        new Chassis("Jet F-14", "Caça sem asas", 100, 44, 5, 32, 19, 1650, 2, 9000, 1, 0xFF8FA3B5, false, SH_JET, 0),
+        new Chassis("Jacaré", "Cavalo de capô 6x4", 64, 16, 42, 52, 26, 3000, 3, 24000, 2, 0xFFE8501C, false, SH_TRACTOR, 0),
+        new Chassis("Sahara Hunter", "SUV Off-road", 30, 32, 40, 46, 52, 1800, 3, 28500, 4, 0xFFFFA726, false, SH_SUV, FX_LIFT | FX_BIGTIRE | FX_RACK | FX_SPARE | FX_SNORKEL | FX_LIGHTBAR),
         // ---- Picapes (21-23)
-        new Chassis("Rustbucket", "Picape", 130, 1500, 38, 2.2f, 0.35f, 1, 4000, 0, 0xFFA1887F, false, Catalog.SH_PICKUP, FX_TOOLBOX),
-        new Chassis("Hauler 4x4", "Picape 4x4", 160, 1900, 39, 2.1f, 0.45f, 2, 12500, 2, 0xFFEF6C00, false, Catalog.SH_PICKUP, FX_LIFT | FX_BULLBAR | FX_LIGHTBAR),
-        new Chassis("Thunder Titan", "Picape Monster", 185, 2300, 38, 2.0f, 0.55f, 3, 27500, 3, 0xFFD50000, false, Catalog.SH_PICKUP, FX_LIFT | FX_BIGTIRE | FX_BULLBAR | FX_LIGHTBAR | FX_STRIPES),
+        new Chassis("Rustbucket", "Picape", 30, 42, 42, 46, 40, 1500, 1, 4000, 0, 0xFFA1887F, false, SH_PICKUP, FX_TOOLBOX),
+        new Chassis("Hauler 4x4", "Picape 4x4", 26, 32, 36, 58, 48, 1900, 2, 12500, 2, 0xFFEF6C00, false, SH_PICKUP, FX_LIFT | FX_BULLBAR | FX_LIGHTBAR),
+        new Chassis("Thunder Titan", "Picape Monster", 24, 26, 30, 66, 54, 2300, 3, 27500, 3, 0xFFD50000, false, SH_PICKUP, FX_LIFT | FX_BIGTIRE | FX_BULLBAR | FX_LIGHTBAR | FX_STRIPES),
         // ---- triciclo (24): ocupa o lugar do Swamp Rat na loja e nos bots; o Swamp Rat (7) continua no jogo, oculto
-        new Chassis("Ratrod Trike", "Triciclo", 135, 1250, 41, 2.6f, 0.45f, 2, 19500, 3, 0xFF7A4A2E, false, Catalog.SH_TRIKE, 0),
-        new Chassis("Penetrator", "Perfuratriz", 135, 1500, 39, 2.4f, 0.50f, 2, 18000, 2, 0xFFE65100, false, Catalog.SH_DRILL, FX_PLATES | FX_LIGHTBAR | FX_LIFT),
-        new Chassis("Steam Baron", "Locomotiva a vapor", 125, 1900, 38, 2.0f, 0.35f, 1, 4000, 0, 0xFF1F3FBF, false, Catalog.SH_LOCO, 0),
-        new Chassis("Guarani 6x6", "Blindado 6x6", 150, 2200, 38, 2.0f, 0.55f, 2, 12500, 2, 0xFF5E6B3B, false, Catalog.SH_APC, FX_PLATES),
-        new Chassis("Tatra 8x8", "Militar 8x8", 200, 2400, 39, 1.9f, 0.45f, 3, 30000, 4, 0xFF6E7A3E, false, Catalog.SH_TATRA, FX_RACK | FX_LIGHTBAR),
+        new Chassis("Ratrod Trike", "Triciclo", 42, 54, 52, 20, 32, 1250, 2, 19500, 3, 0xFF7A4A2E, false, SH_TRIKE, 0),
+        new Chassis("Penetrator", "Perfuratriz", 32, 34, 42, 48, 44, 1500, 2, 18000, 2, 0xFFE65100, false, SH_DRILL, FX_PLATES | FX_LIGHTBAR | FX_LIFT),
+        new Chassis("Steam Baron", "Locomotiva a vapor", 36, 20, 24, 78, 42, 1900, 1, 4000, 0, 0xFF1F3FBF, false, SH_LOCO, 0),
+        new Chassis("Guarani 6x6", "Blindado 6x6", 22, 24, 30, 70, 54, 2200, 2, 12500, 2, 0xFF5E6B3B, false, SH_APC, FX_PLATES),
+        new Chassis("Tatra 8x8", "Militar 8x8", 26, 16, 26, 82, 50, 2400, 3, 30000, 4, 0xFF6E7A3E, false, SH_TATRA, FX_RACK | FX_LIGHTBAR),
     };
     /** Chassis ocultos (fora da loja, dos bots e dos sorteios): continuam no jogo e valem se algum save ou jogador da rede ainda os usar. */
     static final int SWAMP_RAT = 7, TRIKE = 24, FROSTBITE = 5, PENETRATOR = 25, RUSTBUCKET = 21, LOCO = 26, HAULER = 22, GUARANI = 27, SANDCRAWLER = 9, TATRA = 28;
@@ -129,6 +146,16 @@ final class Catalog {
           new Part("Asa Traseira", 6500, 0.50f, 0.25f), new Part("Difusor Completo", 13000, 0.80f, 0.45f) },
         { new Part("Chapa Leve", 0, 0, 0f, 0f, 1.00f), new Part("Composto", 3500, 30, 0.10f, 0.05f, 1.15f),
           new Part("Reativa", 9000, 50, 0.10f, 0.25f, 1.30f), new Part("Titânio", 19000, 90, 0.25f, 0.15f, 1.50f) },
+    };
+
+    /** Pontos que cada peça soma: {velocidade, aceleração, controle, blindagem, terreno}. */
+    static final int[][][] PART_PTS = {
+        {{0, 0, 0, 0, 0}, {5, 8, 0, 0, 0}, {10, 16, 0, 0, 0}, {15, 24, 0, 0, 0}, {20, 32, 0, 0, 0}, {25, 40, 0, 0, 0}},
+        {{0, 0, 0, 0, 0}, {0, 0, 4, 0, 1}, {0, 0, 8, 0, 3}, {0, 0, 12, 0, 6}},
+        {{0, 0, 0, 0, 0}, {0, 0, -4, 0, 14}, {0, 0, -4, 0, 16}, {0, 0, -6, 0, 22}, {0, 4, 8, 0, 6}},
+        {{0, 0, 0, 0, 0}, {0, 0, 2, 0, 0}, {0, 0, 4, 0, 0}, {0, 0, 6, 0, 0}},
+        {{0, 0, 0, 0, 0}, {-1, 0, 3, 0, 0}, {-2, 0, 6, 0, 0}, {-4, 0, 10, 0, 0}},
+        {{0, 0, 0, 0, 0}, {0, 0, 0, 12, 0}, {0, 0, 0, 20, 0}, {0, 0, 0, 34, 0}},
     };
 
     // ---------- Armas ----------

@@ -1117,11 +1117,8 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         y = para(c, classDesc(ch), 0, y, iw / k, 12, 0xFFE0E0E0, 4) - 6 * dp;
         Car t = new Car(9, "t", l, 0);
         float iwk = iw / k;
-        bar(c, "Velocidade", (t.baseSpeed - 34f) / 15f, 0, y, iwk, 0xFFFF7043); y += 18 * dp;
-        bar(c, "Aceleração", t.accel / 22f, 0, y, iwk, 0xFFFFCA28); y += 18 * dp;
-        bar(c, "Controle", (t.turn - 1.7f) / 1.15f, 0, y, iwk, 0xFF66BB6A); y += 18 * dp;
-        bar(c, "Blindagem", (t.maxHp - 80f) / 130f, 0, y, iwk, 0xFF42A5F5); y += 18 * dp;
-        bar(c, "Terreno", ch.surfRes / 0.9f, 0, y, iwk, 0xFFAB47BC); y += 18 * dp;
+        int[] pts = Catalog.points(l); int[] cor = {0xFFFF7043, 0xFFFFCA28, 0xFF66BB6A, 0xFF42A5F5, 0xFFAB47BC};
+        for (int i = 0; i < 5; i++) { bar(c, Catalog.STAT[i] + " " + pts[i], pts[i] / 100f, 0, y, iwk, cor[i]); y += 18 * dp; }
         textFit(c, "HP " + (int) t.maxHp + "  •  munição x" + (ch.tier == 1 ? "1" : ch.tier == 2 ? "1,5" : "2"), 0, y + 12 * dp, 12, 0xFFB0BEC5, Paint.Align.LEFT, iwk);
         c.restore(); probeXform(1f, 0, 0);
         // ações

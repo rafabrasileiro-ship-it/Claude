@@ -250,6 +250,7 @@ final class Track {
         if (kind == 1 || (kind == 0 && race % 3 == 0)) putScrew(new Random(planet * 61L + race * 29L + 7));   // pista de teste e corridas 1, 4, 7... (a cada 3)
         if (kind == 1) putHill(new Random(planet * 53L + race * 17L + 3));
         if (kind != 3) placeZones(new Random(planet * 31L + race * 977L + 5));
+        if (kind == 0 || kind == 1) for (int f : new int[]{loopIdx, screwIdx}) if (f >= 0) for (int k = 2; k <= 9; k++) if (zone[wrap(f - k)] == ASPH) zone[wrap(f - k)] = BOOST;   // acelerador na chegada do looping e do parafuso: quem vem embalado alcança a velocidade da fita, mesmo com carro pesado
         int pc = 10;
         pkType = new int[pc]; pkIdx = new int[pc]; pkOff = new float[pc];
         Random r = new Random(planet * 13L + race * 71L + 9);

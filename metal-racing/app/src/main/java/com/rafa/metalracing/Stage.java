@@ -122,7 +122,7 @@ final class Stage {
         fx = x; fy = y; fz = z;
         eye[0] = x - Fw[0] * camD; eye[1] = y - Fw[1] * camD; eye[2] = z - Fw[2] * camD;
         p11 = 1f / tn; p00 = p11 * H / W; ndcX = ax * 2f - 1f; ndcY = 1f - ay * 2f;
-        zn = Math.max(camD * .06f, camD - 75f); zf = camD + 160f;
+        zn = Math.max(camD * .06f, camD - 75f); zf = camD + far;
         float a = (zf + zn) / (zf - zn), b = 2f * zf * zn / (zf - zn);
         float ex = eye[0], ey = eye[1], ez = eye[2];
         float rd = -(rx * ex + ry * ey + rz * ez), ud = -(ux * ex + uy * ey + uz * ez), fd = -(Fw[0] * ex + Fw[1] * ey + Fw[2] * ez);
@@ -136,6 +136,14 @@ final class Stage {
             float A = m[3] + s * m[r], B = m[7] + s * m[4 + r], C = m[11] + s * m[8 + r], D = m[15] + s * m[12 + r], l = (float) Math.sqrt(A * A + B * B + C * C);
             planes[k * 4] = A / l; planes[k * 4 + 1] = B / l; planes[k * 4 + 2] = C / l; planes[k * 4 + 3] = D / l;
         }
+    }
+
+    private float far = 160f;
+    /** Câmera livre (abertura, pódio, fotos): do olho (ex,ey,ez) para o alvo, que aparece em (ax, ay) da tela; fov vertical em graus. */
+    void look(float ex, float ey, float ez, float tx, float ty, float tz, float fov, float ax, float ay) {
+        float a = tx - ex, b = ty - ey, c = tz - ez, l = (float) Math.sqrt(a * a + b * b + c * c); a /= l; b /= l; c /= l;
+        float h = (float) Math.sqrt(a * a + b * b), x = -b / h, y = a / h;   // direita = vertical × frente; cima = frente × direita
+        far = 900f; camera(tx, ty, tz, H * .5f / (l * (float) Math.tan(Math.toRadians(fov) * .5)), ax, ay, fov, x, y, 0f, -c * y, c * x, a * y - b * x); far = 160f;
     }
 
     boolean visible(float x, float y, float z, float r) {
@@ -288,6 +296,7 @@ final class Stage {
         GLES30.glDrawArrays(GLES30.GL_TRIANGLES, 0, 3);
     }
 
+    void fullscreen() { GLES30.glBindVertexArray(emptyVao); GLES30.glDrawArrays(GLES30.GL_TRIANGLES, 0, 3); }
     final float[] peek = {0f, 0f, 0f, 0f};
     private boolean hasFol() { for (int i = 0; i < nItems; i++) if (pool.get(i).fol) return true; return false; }
 

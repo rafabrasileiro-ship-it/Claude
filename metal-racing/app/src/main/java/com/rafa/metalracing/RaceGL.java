@@ -10,7 +10,7 @@ import java.util.Random;
 /** A corrida no motor 3D: câmera, carros em todas as poses, tiros, minas, itens, explosões, destroços, marcas no chão, luzes e clima. */
 final class RaceGL implements Stage.Extra {
     final Stage s; final Race r; final Track t; final WorldGL w; final CarGL cg; final Fx fx;
-    float camX, camY, camZ, zoom = 1f, shake, alpha = 1f; private boolean first = true; boolean warm, podium;   // warm: quadros de aquecimento durante a carga; podium: câmera se aproxima do carro parado
+    float camX, camY, camZ, zoom = 1f, shake, alpha = 1f; private boolean first = true; boolean warm, podium, hi;   // hi: malhas completas (fotos); warm: quadros de aquecimento durante a carga; podium: câmera se aproxima do carro parado
     private float time, tick60; private int ticks; private float blur;
     private final Random rnd = new Random(3);
     private final float[] a3 = new float[3], b3 = new float[3], d3 = new float[3], f12 = new float[12], sc = new float[9];
@@ -30,7 +30,7 @@ final class RaceGL implements Stage.Extra {
         fx.clear(); fx.weather = t.globe ? new Fx.Layer[0] : weather(r.planet); fx.weatherZ = Math.min(0f, w.ter.base);
         w.apply(); parts();
     }
-    void free() { w.free(); for (Gfx.Mesh m : deb) m.free(); }
+    void free() { w.free(); for (Gfx.Mesh m : deb) m.free(); if (sky != null) android.opengl.GLES30.glDeleteProgram(sky.id); sky = null; }
 
     /** Cor linear → cor de partícula (o shader eleva ao quadrado). */
     private static int rgb(float a, float b, float c, float k) { return 0xFF000000 | ch(a * k) << 16 | ch(b * k) << 8 | ch(c * k); }
@@ -81,11 +81,24 @@ final class RaceGL implements Stage.Extra {
         float want = fast && !t.globe ? (me.nitroLvl >= 2 ? .095f : .065f) * Math.min(1f, me.speed() / 40f) : 0f;
         blur += (want - blur) * Math.min(1f, dt * 5f); s.radial = blur < .004f ? 0f : blur;
         shake = Math.max(0f, shake - dt * 2.2f); float q = shake * shake * .030f;
+        if (cine != null) { peek = false; s.radial = 0f; s.shBox = 46f; s.look(cine[0], cine[1], cine[2], cine[3], cine[4], cine[5], cine[6], cine[7], cine[8]); return; }
+        s.shBox = 0f;
         s.iso(camX, camY, camZ, s.H / 34f * zoom * 1.2f, .5f + fx.rr() * q * s.H / s.W, .60f + fx.rr() * q, 26f);
         if (peek) {   // abre uma janela nas fitas do looping e do parafuso que ficam entre a câmera e o carro
             float z = me.iz + 1f, cw = s.vp[3] * me.ix + s.vp[7] * me.iy + s.vp[11] * z + s.vp[15]; s.project(me.ix, me.iy, z, a3);
             s.peek[0] = a3[0]; s.peek[1] = a3[1]; s.peek[2] = a3[2] * 6.2f; s.peek[3] = 1f / Math.max(1f, cw - 4.5f);
         }
+    }
+    /** Câmera livre {olho xyz, alvo xyz, fov, posição do alvo na tela ax, ay}; nulo = câmera do jogo. */
+    float[] cine; float skyK = 1f; private Gfx.Prog sky;
+    @Override public void back(Stage st) {
+        if (cine == null) return;
+        if (sky == null) sky = Stage.prog("céu", Shaders.FULL_V, Shaders.SKY_F, "");
+        android.opengl.GLES30.glDisable(android.opengl.GLES30.GL_DEPTH_TEST); android.opengl.GLES30.glDepthMask(false); android.opengl.GLES30.glDisable(android.opengl.GLES30.GL_CULL_FACE);
+        st.frame(sky); float a = 1f / st.p00, b = 1f / st.p11;
+        sky.f("uA", st.Fw[0] - st.R[0] * a * st.ndcX - st.U[0] * b * st.ndcY, st.Fw[1] - st.R[1] * a * st.ndcX - st.U[1] * b * st.ndcY, st.Fw[2] - st.R[2] * a * st.ndcX - st.U[2] * b * st.ndcY);
+        sky.f("uB", st.R[0] * a, st.R[1] * a, st.R[2] * a); sky.f("uC", st.U[0] * b, st.U[1] * b, st.U[2] * b); sky.f("uSk", skyK, 9f);
+        st.fullscreen(); android.opengl.GLES30.glEnable(android.opengl.GLES30.GL_DEPTH_TEST); android.opengl.GLES30.glDepthMask(true); android.opengl.GLES30.glEnable(android.opengl.GLES30.GL_CULL_FACE);
     }
     private boolean peek; boolean dry;   // dry: só simula, sem desenhar (testes)
 
@@ -174,7 +187,7 @@ final class RaceGL implements Stage.Extra {
         pose(c, q, dt);
         CarGL.Vis v = q.v; int sh = c.ch.shape; boolean n2 = c.nitroT > 0 && c.nitroLvl >= 2, nit = c.nitroT > 0 || c.boostT > 0;
         float dirty = Math.min(.8f, .10f + dustK * .75f + (c.surface == Track.MUD && c.grounded ? .8f : 0f)); v.dirt += (dirty - v.dirt) * Math.min(1f, dt * (c.surface == Track.MUD ? 1.2f : .04f));
-        cg.steer = v.steer; cg.dist = v.dist; cg.spinA = c.spinA; cg.heat = c.barrelHeat; cg.soot = v.soot; cg.wear = .22f + .5f * v.soot; cg.dirt = v.dirt; cg.time = time; cg.slotColor = c.color; cg.hi = false; cg.shadow = true;
+        cg.steer = v.steer; cg.dist = v.dist; cg.spinA = c.spinA; cg.heat = c.barrelHeat; cg.soot = v.soot; cg.wear = .22f + .5f * v.soot; cg.dirt = v.dirt; cg.time = time; cg.slotColor = c.color; cg.hi = hi; cg.shadow = true;
         cg.nitro = nit ? 1f : 0f; cg.brake = c.brake > .1f ? 1.7f : .30f + .4f * w.look.dark; cg.head = .12f + .88f * w.look.dark; cg.recoil = Math.max(0f, .055f * (1f - c.sinceShot / .075f)); cg.blink = c.invuln > 0 && ((int) (time * 12f) & 1) == 0; cg.emp = c.empT > 0;
         cg.add(c.lo, v);
         ground(c, q);
