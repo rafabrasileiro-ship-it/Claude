@@ -1,0 +1,778 @@
+{
+ "id": "L005",
+ "number": 5,
+ "origin": "autoral",
+ "title": "Pontualidade e Compromissos",
+ "grammar": "Horas exatas com o'clock; at + hora; early, on time e late; perguntas com What time…?",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "What time is it?",
+   "pt": "Que horas são?"
+  },
+  {
+   "id": "c2",
+   "en": "It is seven o'clock",
+   "pt": "São sete horas",
+   "note": "“O'clock” é só para horas exatas."
+  },
+  {
+   "id": "c3",
+   "en": "early",
+   "pt": "cedo / adiantado"
+  },
+  {
+   "id": "c4",
+   "en": "late",
+   "pt": "tarde / atrasado"
+  },
+  {
+   "id": "c5",
+   "en": "at eight o'clock",
+   "pt": "às oito horas",
+   "note": "Para marcar a hora, use “at”."
+  },
+  {
+   "id": "c6",
+   "en": "The meeting is today",
+   "pt": "A reunião é hoje"
+  },
+  {
+   "id": "c7",
+   "en": "tomorrow",
+   "pt": "amanhã"
+  },
+  {
+   "id": "c8",
+   "en": "in the morning",
+   "pt": "de manhã"
+  },
+  {
+   "id": "c9",
+   "en": "I keep my word",
+   "pt": "Eu cumpro a minha palavra",
+   "note": "“Keep” é guardar, manter: guardar a palavra dada."
+  },
+  {
+   "id": "c10",
+   "en": "Let's go",
+   "pt": "Vamos",
+   "note": "Convite para sair ou começar."
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "ayrton",
+   "en": "It is seven o'clock.",
+   "pt": "São sete horas.",
+   "alt": [
+    "It's seven."
+   ]
+  },
+  {
+   "id": "s2",
+   "who": "helena",
+   "en": "What time is it, Ayrton?",
+   "pt": "Que horas são, Ayrton?"
+  },
+  {
+   "id": "s3",
+   "who": "lucas",
+   "en": "The meeting is today at eight o'clock.",
+   "pt": "A reunião é hoje, às oito horas.",
+   "alt": [
+    "The meeting is today at eight."
+   ]
+  },
+  {
+   "id": "s4",
+   "who": "ayrton",
+   "en": "I am early today.",
+   "pt": "Estou adiantado hoje.",
+   "alt": [
+    "I'm early today."
+   ]
+  },
+  {
+   "id": "s5",
+   "who": "alice",
+   "en": "You are not late, Sir.",
+   "pt": "O senhor não está atrasado."
+  },
+  {
+   "id": "s6",
+   "who": "helena",
+   "en": "The concert is tomorrow.",
+   "pt": "O concerto é amanhã."
+  },
+  {
+   "id": "s7",
+   "who": "lucas",
+   "en": "We are ready at six in the morning.",
+   "pt": "Estamos prontos às seis da manhã."
+  },
+  {
+   "id": "s8",
+   "who": "ayrton",
+   "en": "I keep my word.",
+   "pt": "Eu cumpro a minha palavra."
+  },
+  {
+   "id": "s9",
+   "who": "miguel",
+   "en": "Let's go, Dad! It is late!",
+   "pt": "Vamos, papai! Está tarde!"
+  },
+  {
+   "id": "s10",
+   "who": "alice",
+   "en": "Tomorrow is a good day.",
+   "pt": "Amanhã é um bom dia."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "A reunião das oito",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "helena",
+     "en": "Ayrton, what time is it?",
+     "pt": "Ayrton, que horas são?"
+    },
+    {
+     "who": "ayrton",
+     "en": "It is seven o'clock. The meeting is at eight.",
+     "pt": "São sete horas. A reunião é às oito."
+    },
+    {
+     "who": "helena",
+     "en": "You are early!",
+     "pt": "Você está adiantado!"
+    },
+    {
+     "who": "ayrton",
+     "en": "Early is on time. I keep my word.",
+     "pt": "Chegar cedo é chegar na hora. Eu cumpro a minha palavra."
+    },
+    {
+     "who": "helena",
+     "en": "And the concert is tomorrow. Remember?",
+     "pt": "E o concerto é amanhã. Lembra?"
+    },
+    {
+     "who": "ayrton",
+     "en": "Yes! At six o'clock. Let's go together.",
+     "pt": "Sim! Às seis horas. Vamos juntos."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O treino de Lucas",
+  "lines": [
+   {
+    "who": "lucas",
+    "en": "Good morning, Theo! It is six o'clock.",
+    "pt": "Bom dia, Theo! São seis horas."
+   },
+   {
+    "who": "theo",
+    "en": "Six in the morning? It is early, Dad!",
+    "pt": "Seis da manhã? É cedo, papai!"
+   },
+   {
+    "who": "lucas",
+    "en": "The training is at seven. Are you ready?",
+    "pt": "O treino é às sete. Você está pronto?"
+   },
+   {
+    "who": "theo",
+    "en": "Yes, Sir! I am ready now.",
+    "pt": "Sim, senhor! Estou pronto agora."
+   },
+   {
+    "who": "lucas",
+    "en": "Good. We are not late.",
+    "pt": "Ótimo. Não estamos atrasados."
+   },
+   {
+    "who": "theo",
+    "en": "Let's go, Dad!",
+    "pt": "Vamos, papai!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Que horas são no começo da conversa?",
+    "options": [
+     "Seis da manhã",
+     "Sete da manhã",
+     "Seis da tarde"
+    ],
+    "answer": "Seis da manhã",
+    "lang": "pt"
+   },
+   {
+    "q": "A que horas é o treino?",
+    "options": [
+     "Às sete",
+     "Às seis",
+     "Às oito"
+    ],
+    "answer": "Às sete",
+    "lang": "pt"
+   },
+   {
+    "q": "Como Theo reage no fim?",
+    "options": [
+     "Está pronto e animado",
+     "Volta a dormir",
+     "Quer ficar em casa"
+    ],
+    "answer": "Está pronto e animado",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Relógio Parado",
+  "icon": "⏰",
+  "cast": [
+   "miguel",
+   "ayrton",
+   "heloisa",
+   "helena"
+  ],
+  "intro": "O relógio da sala parou na véspera do concerto de Helena. A família vai chegar a tempo?",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "miguel",
+      "en": "Dad, what time is it?",
+      "pt": "Papai, que horas são?"
+     },
+     {
+      "who": "ayrton",
+      "en": "The clock says four o'clock. We are early.",
+      "pt": "O relógio marca quatro horas. Estamos adiantados."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Ayrton confia em quê para saber a hora?",
+     "options": [
+      "No relógio da sala",
+      "No sol",
+      "No telefone de Helena"
+     ],
+     "answer": "No relógio da sala",
+     "lang": "pt",
+     "why": "“The clock says…”: o relógio marca."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "heloisa",
+      "en": "Dad, the clock is not working!",
+      "pt": "Papai, o relógio não está funcionando!"
+     },
+     {
+      "who": "ayrton",
+      "en": "Oh, no! It is five o'clock now.",
+      "pt": "Ah, não! São cinco horas agora."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "O concerto é às seis. Complete: “The concert is ___ six o'clock.”",
+     "options": [
+      "at",
+      "in",
+      "from"
+     ],
+     "answer": "at",
+     "lang": "en",
+     "why": "Hora marcada pede “at”."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "miguel",
+      "en": "I am ready, Dad. Let's go!",
+      "pt": "Estou pronto, papai. Vamos!"
+     },
+     {
+      "who": "ayrton",
+      "en": "Good boy. Heloísa, your shoes, please.",
+      "pt": "Bom menino. Heloísa, os sapatos, por favor."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O imprevisto aconteceu. Qual é a melhor atitude?",
+     "options": [
+      "Ficar calmo e agir logo",
+      "Culpar o relógio",
+      "Desistir do concerto"
+     ],
+     "answer": "Ficar calmo e agir logo",
+     "lang": "pt",
+     "why": "Quem mantém a calma ganha tempo."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "helena",
+      "en": "Ayrton! It is six o'clock, and you are here!",
+      "pt": "Ayrton! São seis horas, e vocês estão aqui!"
+     },
+     {
+      "who": "ayrton",
+      "en": "I keep my word, my dear.",
+      "pt": "Eu cumpro a minha palavra, querida."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Como a família chegou ao concerto?",
+     "options": [
+      "Na hora certa",
+      "Uma hora atrasada",
+      "No dia seguinte"
+     ],
+     "answer": "Na hora certa",
+     "lang": "pt",
+     "why": "Eram seis em ponto: a hora do concerto."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "ayrton",
+  "ask": "Good morning! What time is it?",
+  "askPt": "Bom dia! Que horas são?",
+  "model": "It is eight o'clock.",
+  "modelPt": "São oito horas.",
+  "accept": [
+   "It is eight o'clock.",
+   "It is seven o'clock.",
+   "It is nine o'clock, Sir."
+  ],
+  "turns": [
+   {
+    "ask": "What time is the meeting?",
+    "askPt": "A que horas é a reunião?",
+    "model": "The meeting is at nine o'clock.",
+    "modelPt": "A reunião é às nove horas.",
+    "accept": [
+     "The meeting is at nine o'clock.",
+     "It is at nine.",
+     "The meeting is at ten o'clock."
+    ]
+   },
+   {
+    "ask": "Are we late?",
+    "askPt": "Estamos atrasados?",
+    "model": "No, Sir. We are early.",
+    "modelPt": "Não, senhor. Estamos adiantados.",
+    "accept": [
+     "No, Sir. We are early.",
+     "No, we are not late.",
+     "No, we are on time."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w60",
+ "tips": [
+  "w_sound",
+  "final_nasal",
+  "ae_sound"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que trata o tempo dos outros como um bem precioso.",
+  "presupposition": "Quando você marcar o próximo compromisso, vai notar que “at eight o'clock” vem à mente antes do português.",
+  "futurePacing": [
+   "Imagine-se olhando para o relógio, tranquilo, dez minutos antes da hora.",
+   "Ouça alguém dizer: “You are early!”",
+   "Sinta o respeito que nasce de uma palavra cumprida."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Que horas são?",
+   "objective": "Perguntar e dizer as horas exatas.",
+   "intro": "Quando você concluir estes 3 minutos, o relógio vai falar inglês com você.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Você chegou às 7h40 para um encontro às 8h. Você está…",
+     "options": [
+      "early",
+      "late",
+      "tired"
+     ],
+     "answer": "early",
+     "explain": "Antes da hora marcada: “early”.",
+     "speak": "early"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Alguém pergunta as horas e o relógio marca 9h em ponto. O que você responde?",
+     "options": [
+      "It is nine o'clock",
+      "They are nine o'clock",
+      "At nine tomorrow"
+     ],
+     "answer": "It is nine o'clock",
+     "explain": "Hora sempre no singular: “It is nine o'clock”.",
+     "speak": "It is nine o'clock"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Na hora marcada",
+   "objective": "Marcar compromissos com “at” e dizer se está cedo ou tarde.",
+   "intro": "Quando você marcar a primeira hora em inglês, vai notar que “at” resolve tudo.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Marcando a hora",
+     "body": "It is seven o'clock. = São sete horas. (sempre “it is”, no singular)\nThe meeting is at eight. = A reunião é às oito.\nat + hora: at six, at ten o'clock\nearly = cedo · on time = na hora · late = atrasado",
+     "examples": [
+      "s3",
+      "s1",
+      "s5"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "at",
+     "options": [
+      "at",
+      "in",
+      "on"
+     ],
+     "explain": "Com horas, use “at”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "is",
+     "options": [
+      "is",
+      "are",
+      "am"
+     ],
+     "explain": "Para dizer as horas: “It is…”, mesmo que sejam sete."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "late",
+     "options": [
+      "late",
+      "early",
+      "time"
+     ],
+     "explain": "“Not late”: não está atrasado."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O treino de Lucas",
+   "objective": "Captar quem fala, o que acontece e por quê.",
+   "intro": "Quando você relaxar e só escutar, vai notar que o sentido chega antes da tradução.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s6"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "A reunião das oito",
+   "objective": "Prever a próxima fala, como numa conversa de verdade.",
+   "intro": "Quando você adivinhar a resposta antes de ela aparecer, vai saber que já pensa em inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Ganhar firmeza na dicção e responder de viva voz.",
+   "intro": "Quando você falar devagar e com calma, vai notar que a clareza vem sozinha.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "Em “what” e “word”, comece com a boca em bico, como em “u”, e abra: “uót”, “uârd”. Nada de V no começo.",
+     "tip": "w_sound"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Relógio Parado",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Um colega quer saber a hora da reunião. O que você diz?",
+     "options": [
+      "It is at ten o'clock.",
+      "It is in ten o'clock.",
+      "It is on ten late."
+     ],
+     "answer": "It is at ten o'clock.",
+     "explain": "Hora marcada: “at ten o'clock”.",
+     "speak": "It is at ten o'clock."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "am",
+     "options": [
+      "am",
+      "is",
+      "are"
+     ],
+     "explain": "Com “I”, use “am”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    },
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

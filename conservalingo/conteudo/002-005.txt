@@ -1,0 +1,291 @@
+=== 2 | w46 | r_sound final_consonant schwa
+G Apresentar-se e apresentar alguém: My name is…, I am…, This is…; a forma curta I'm.
+c My name is | Meu nome é
+c Nice to meet you | Prazer em conhecer você | Só no primeiro encontro. Depois, use “Nice to see you”.
+c This is my wife | Esta é minha esposa | “This is…” serve para apresentar qualquer pessoa.
+c my husband | meu marido
+c What is your name? | Qual é o seu nome?
+c Where are you from? | De onde você é?
+c I am from Brazil | Eu sou do Brasil | “From” indica origem.
+c our new neighbors | nossos novos vizinhos
+c Welcome | Bem-vindo / Bem-vinda | Igual para homem, mulher, um ou vários.
+c Please, come in | Por favor, entre
+s lucas My name is Lucas. | Meu nome é Lucas. | I am Lucas.
+s alice I am from Brazil. | Eu sou do Brasil. | I come from Brazil.
+s lucas This is my wife, Alice. | Esta é minha esposa, Alice.
+s helena Nice to meet you, Alice. | Prazer em conhecer você, Alice. | It is nice to meet you, Alice. ; Pleased to meet you, Alice.
+s ayrton What is your name, Sir? | Qual é o seu nome, senhor?
+s alice Where are you from, Helena? | De onde você é, Helena?
+s helena Ayrton is my husband. | Ayrton é meu marido.
+s ayrton You are our new neighbors. | Vocês são nossos novos vizinhos.
+s helena Welcome! Please, come in. | Bem-vindos! Por favor, entrem.
+s lucas We are your neighbors, and we are from Brazil. | Nós somos seus vizinhos e somos do Brasil.
+N My name is, this is | My name is Lucas. = Meu nome é Lucas. // This is my wife. = Esta é minha esposa. // No dia a dia, “I am” vira “I'm”: I'm Lucas. O sentido não muda.
+f 1 is / are / am | “My name” é uma coisa só: use “is”.
+f 2 am / is / are | Com “I”, use sempre “am”.
+f 8 are / is / am | Com “you”, use “are”, para uma pessoa ou para várias.
+f 3 This / You / Name | Para apresentar alguém: “This is…”.
+x Você acaba de ser apresentado a um novo vizinho. O que você diz? | *Nice to meet you | Good night | Goodbye | “Nice to meet you” é a frase do primeiro encontro.
+x Você quer apresentar a sua esposa. Como começa? | *This is my wife | What is my wife? | My name is wife | Para apresentar alguém, comece com “This is…”.
+x Os novos vizinhos estão na porta da sua casa. O que você diz? | *Welcome! Please, come in. | What is your name? Goodbye. | Good night, neighbors. | “Welcome” recebe; “please, come in” convida a entrar.
+P O fim de “nice” é um S seco, sem “i”: “náis”. E “meet you” sai junto, numa palavra só: “mítiu”. | final_consonant
+T1 Muito prazer | Dizer seu nome, de onde você é e apresentar a família. | Quando você concluir estes 3 minutos, vai saber se apresentar a qualquer pessoa.
+T2 Meu nome, minha família | Montar frases com “My name is” e “This is”. | Quando você montar a primeira frase, vai notar que a ordem é igual à do português.
+D Os novos vizinhos
+ayrton: Good evening. What is your name? | Boa noite. Qual é o seu nome?
+lucas: My name is Lucas, Sir. This is my wife, Alice. | Meu nome é Lucas, senhor. Esta é minha esposa, Alice.
+alice: Nice to meet you, Sir. | Prazer em conhecer o senhor.
+ayrton: Nice to meet you, Alice. This is Helena, my wife. | Prazer em conhecer você, Alice. Esta é Helena, minha esposa.
+helena: Welcome! Where are you from? | Bem-vindos! De onde vocês são?
+lucas: We are from Brazil, Ma'am. | Nós somos do Brasil, senhora.
+L Dois meninos no portão
+theo: Hello! My name is Theo. What is your name? | Olá! Meu nome é Theo. Qual é o seu nome?
+miguel: I am Miguel. This is my sister, Heloísa. | Eu sou o Miguel. Esta é minha irmã, Heloísa.
+theo: Nice to meet you, Heloísa. | Prazer em conhecer você, Heloísa.
+heloisa: Hello, Theo! Welcome! | Olá, Theo! Bem-vindo!
+theo: Thank you. This is my mom, Alice. | Obrigado. Esta é minha mãe, Alice.
+miguel: Good afternoon, Ma'am. Please, come in. | Boa tarde, senhora. Por favor, entre.
+? Quem é Heloísa? | *A irmã de Miguel | A mãe de Theo | A esposa de Lucas
+? Quem Theo apresenta? | *A mãe dele | O pai dele | O professor
+? O que Miguel diz a Alice? | *Que ela pode entrar | Que está tarde | Que o pai saiu
+H 🏡 Uma Mesa a Mais | Chove, e os novos vizinhos chegam sem guarda-chuva. Ajude Helena a transformar desconhecidos em amigos.
+helena: Ayrton, our new neighbors are here! | Ayrton, nossos novos vizinhos estão aqui!
+ayrton: Good evening! Welcome! Please, come in. | Boa noite! Bem-vindos! Por favor, entrem.
+!d Por que Ayrton diz “Please, come in”? | *Para convidá-los a entrar | Para pedir que esperem | Para se despedir | “Come in” é o convite para entrar.
+lucas: Thank you, Sir. My name is Lucas. | Obrigado, senhor. Meu nome é Lucas.
+lucas: This is my wife, Alice, and this is Theo. | Esta é minha esposa, Alice, e este é o Theo.
+!ce Complete a resposta de Helena: “Nice to ___ you, Alice.” | *meet | name | from | “Nice to meet you”: prazer em conhecer você.
+helena: Hello, Theo! Where are you from? | Olá, Theo! De onde você é?
+theo: I am from Brazil, Ma'am. And you? | Eu sou do Brasil, senhora. E a senhora?
+!m Theo tem 6 anos e responde “Ma'am”. O que isso mostra? | *Educação e respeito com os adultos | Que ele está com medo | Que ele não entendeu | Tratar os mais velhos por “Sir” e “Ma'am” se aprende em casa, desde pequeno.
+helena: We are from Brazil too. You are home! | Nós também somos do Brasil. Vocês estão em casa!
+alice: Thank you, Helena. You are very kind. | Obrigada, Helena. Você é muito gentil.
+!d Como a noite termina? | *Com novos amigos à mesa | Com uma discussão | Com os vizinhos indo embora tristes | “You are home” quer dizer: sintam-se em casa.
+R ayrton Good evening! What is your name? | Boa noite! Qual é o seu nome?
+> My name is Lucas. | Meu nome é Lucas. | I am Lucas. ; Good evening! My name is Lucas.
++ Nice to meet you! Where are you from? | Prazer em conhecer você! De onde você é?
+> Nice to meet you, Sir. I am from Brazil. | Prazer em conhecer o senhor. Eu sou do Brasil. | I am from Brazil. ; I am from Brazil, Sir.
++ Welcome! Please, come in. | Bem-vindo! Por favor, entre.
+> Thank you, Sir. You are very kind. | Obrigado, senhor. O senhor é muito gentil. | Thank you. ; Thank you, Sir.
+I Você é o tipo de pessoa que transforma um desconhecido em amigo com um nome e um aperto de mão.
+J Quando você se apresentar em inglês pela primeira vez, vai perceber que as palavras já estavam prontas.
+F Imagine a campainha tocando num fim de tarde. | Abra a porta, sorria e diga com calma: “Welcome! Please, come in.” | Sinta a alegria de quem faz da própria casa um lugar de encontro.
+
+=== 3 | w65 | final_consonant h_aspirated z_between
+G Verbo to be com he, she, it e they: he is, she is, they are; negativa com not.
+c He is | Ele é / Ele está | “He” é só para homem ou menino.
+c She is | Ela é / Ela está | “She” é só para mulher ou menina.
+c They are | Eles são / Elas estão | Serve para homens, mulheres e coisas.
+c a good friend | um bom amigo / uma boa amiga
+c kind | gentil
+c tired | cansado / cansada
+c He is not | Ele não é / não está | Para negar, coloque “not” depois do verbo.
+c an officer | um oficial | Antes de som de vogal, use “an”: an officer.
+c a piano teacher | uma professora de piano
+c Who is he? | Quem é ele? | “Who” pergunta por pessoas.
+s helena He is a good friend. | Ele é um bom amigo.
+s ayrton She is a piano teacher. | Ela é professora de piano. | She teaches piano.
+s alice They are very kind. | Eles são muito gentis.
+s lucas He is not late today. | Ele não está atrasado hoje. | He is on time today.
+s helena Lucas is an officer. | Lucas é oficial.
+s ayrton Who is he, Helena? | Quem é ele, Helena?
+s alice She is tired, but she is happy. | Ela está cansada, mas está feliz.
+s miguel They are my friends, Dad. | Eles são meus amigos, papai.
+s lucas It is a good day. | É um bom dia. | It's a beautiful day.
+s helena Theo is not tired. He is ready. | Theo não está cansado. Ele está pronto.
+N He, she, it, they | He is = ele é/está // She is = ela é/está // It is = é/está (coisas, animais, tempo) // They are = eles/elas são/estão // Para negar, ponha “not” depois do verbo: He is not late.
+f 1 is / are / am | Com “he”, use “is”.
+f 3 are / is / am | Com “they”, use “are”.
+f 7 she / he / it | A frase fala de uma mulher: “she”.
+f 5 an / a / the | “Officer” começa com som de vogal: an officer.
+x Você fala de Helena. Qual está certo? | *She is kind | He is kind | They is kind | Helena é mulher: “she is”.
+x Você fala de Theo e Miguel juntos. Qual está certo? | *They are friends | He is friends | She are friends | Dois ou mais: “they are”.
+x Lucas nunca se atrasa. O que você diz dele? | *He is not late. | She is not late. | He not is late. | O “not” vem depois do verbo: he is not.
+P O H de “he” é só um sopro, como quem limpa os óculos. E “is” termina com som de Z: “ríz”, com o R soprado. | h_aspirated
+T1 Ele, ela, eles | Falar de outras pessoas: he, she, they. | Quando você concluir estes 3 minutos, vai conseguir falar bem de quem não está na sala.
+T2 Is e are, sem confusão | Escolher entre “is” e “are” e negar com “not”. | Quando você acertar a terceira lacuna, vai notar que a regra é uma só.
+D Quem é ele?
+helena: Ayrton, who is he? | Ayrton, quem é ele?
+ayrton: He is Lucas, our neighbor. He is an officer. | Ele é o Lucas, nosso vizinho. Ele é oficial.
+helena: And who is she? | E quem é ela?
+ayrton: She is Alice, his wife. She is very kind. | Ela é a Alice, esposa dele. É muito gentil.
+helena: Are they good friends? | Eles são bons amigos?
+ayrton: Yes, they are. A good friend is a treasure. | São, sim. Um bom amigo é um tesouro.
+L A foto na parede
+heloisa: Mom, who is she? | Mamãe, quem é ela?
+helena: She is my mother. She is a piano teacher. | Ela é minha mãe. É professora de piano.
+heloisa: Is he your father? | Ele é o seu pai?
+helena: Yes, he is. He is not young, but he is strong. | É, sim. Ele não é jovem, mas é forte.
+heloisa: They are happy, Mom! | Eles estão felizes, mamãe!
+helena: Yes, my dear. They are together. | Sim, querida. Eles estão juntos.
+? De quem é a foto? | *Dos pais de Helena | Dos vizinhos | Dos professores da escola
+? O que a mãe de Helena faz? | *É professora de piano | É médica | É cozinheira
+? Segundo Helena, por que eles estão felizes? | *Porque estão juntos | Porque são jovens | Porque estão viajando
+H 🎹 O Menino Novo | Theo é novo no bairro e está sozinho na calçada. Veja o que Miguel decide fazer.
+miguel: Mom, who is he? He is alone. | Mamãe, quem é ele? Ele está sozinho.
+helena: He is Theo, our new neighbor. He is six. | Ele é o Theo, nosso novo vizinho. Ele tem seis anos.
+!d Como está Theo no começo da história? | *Sozinho | Atrasado | Doente | “He is alone”: ele está sozinho.
+miguel: Hello, Theo! I am Miguel. Are you tired? | Olá, Theo! Eu sou o Miguel. Você está cansado?
+theo: No, I am not tired. I am new here. | Não, não estou cansado. Eu sou novo aqui.
+!me Miguel percebe que Theo está triste. Qual é a melhor frase? | *Come and play with us, Theo! | Goodbye, Theo. | You are late, Theo. | Incluir quem está sozinho é um gesto simples que muda o dia de alguém.
+theo: Thank you, Miguel! You are very kind. | Obrigado, Miguel! Você é muito gentil.
+miguel: This is Heloísa. She is my sister. | Esta é a Heloísa. Ela é minha irmã.
+!ce Complete: “Miguel and Heloísa ___ kind.” | *are | is | am | São duas pessoas (they): “are”.
+alice: Helena, they are together. He is happy now! | Helena, eles estão juntos. Ele está feliz agora!
+helena: A good friend is a gift, Alice. | Um bom amigo é um presente, Alice.
+!d O que mudou para Theo? | *Ele ganhou amigos | Ele voltou para casa triste | Ele se mudou de novo | “He is happy now”: agora ele está feliz.
+R helena Good afternoon! Who is he? | Boa tarde! Quem é ele?
+> He is my friend. | Ele é meu amigo. | He is a good friend. ; He is Theo.
++ And who is she? | E quem é ela?
+> She is my sister. | Ela é minha irmã. | She is my wife. ; She is my friend.
++ Are they happy here? | Eles estão felizes aqui?
+> Yes, they are. They are very happy. | Estão, sim. Estão muito felizes. | Yes, they are. ; Yes, they are happy.
+I Você é o tipo de pessoa que fala bem dos outros, mesmo quando eles não estão por perto.
+J Quando você contar em inglês quem são as pessoas da sua vida, vai perceber quanto carinho cabe em poucas palavras.
+F Pense em alguém de quem você gosta muito. | Diga, com voz tranquila: “He is a good friend” ou “She is very kind”. | Imagine essa pessoa ouvindo isso de você e sorrindo.
+
+=== 4 | w37 | th_voiceless z_between final_consonant
+G Expressões de cortesia: please, thank you, you're welcome, excuse me, I'm sorry; pedidos com May I…?
+c Please | Por favor | Pode vir no começo ou no fim do pedido.
+c You're welcome | De nada | É a resposta para “thank you”.
+c Excuse me | Com licença | Para passar, chamar alguém ou interromper com educação.
+c I am sorry | Sinto muito / Desculpe | Para pedir desculpas de verdade.
+c May I come in? | Posso entrar? | “May I” é o jeito mais educado de pedir permissão.
+c Thank you very much | Muito obrigado / Muito obrigada
+c No problem | Sem problema | Responde a um pedido de desculpas.
+c a glass of water | um copo de água
+c after you | depois de você | Para ceder a passagem.
+c Can you repeat, please? | Você pode repetir, por favor?
+s theo Excuse me, Sir. | Com licença, senhor. | Pardon me, Sir.
+s alice May I come in, please? | Posso entrar, por favor? | Can I come in, please?
+s helena A glass of water, please. | Um copo de água, por favor.
+s lucas Thank you very much, Ma'am. | Muito obrigado, senhora. | Thanks a lot, Ma'am.
+s helena You're welcome, Lucas. | De nada, Lucas.
+s miguel I am sorry, Dad. | Desculpe, papai. | Sorry, Dad.
+s ayrton No problem, my son. | Sem problema, meu filho.
+s lucas After you, Ma'am. | Depois da senhora.
+s alice I am sorry. Can you repeat, please? | Desculpe. Você pode repetir, por favor?
+s ayrton Excuse me. Is this your book? | Com licença. Este livro é seu?
+N As palavras que abrem portas | Please = por favor // Thank you → You're welcome // Excuse me = com licença (antes) // I am sorry = desculpe (depois) // May I…? = posso…? (com todo o respeito)
+f 2 May / Is / Are | Para pedir permissão com respeito: “May I…?”.
+f 6 sorry / welcome / please | Para se desculpar: “I am sorry”.
+f 5 welcome / sorry / water | Resposta para “thank you”: “You're welcome”.
+f 3 please / sorry / welcome | Todo pedido fica melhor com “please”.
+x Você precisa passar entre duas pessoas que conversam. O que diz? | *Excuse me | You're welcome | Good night | “Excuse me” pede licença antes.
+x Alguém lhe diz “Thank you very much”. O que você responde? | *You're welcome | I am sorry | Excuse me | “You're welcome” é o nosso “de nada”.
+x Você não entendeu o que o professor disse. O que diz? | *Can you repeat, please? | No problem, please. | After you, please. | “Can you repeat, please?” pede que a pessoa repita.
+P “Thank” e “three” pedem a língua entre os dentes e um sopro. Se sair “tank” (tanque), encoste menos a língua. | th_voiceless
+T1 Por favor e obrigado | Pedir, agradecer e pedir licença com educação. | Quando você concluir estes 3 minutos, vai ter no bolso as palavras que abrem todas as portas.
+T2 Pedidos com respeito | Usar “May I” e “please” para pedir qualquer coisa. | Quando você pedir com “May I”, vai notar como as pessoas respondem com um sorriso.
+D Um copo de água
+lucas: Excuse me, Ma'am. May I come in? | Com licença, senhora. Posso entrar?
+helena: Yes, please! Come in, Lucas. | Sim, por favor! Entre, Lucas.
+lucas: Thank you. A glass of water, please. | Obrigado. Um copo de água, por favor.
+helena: No problem. Here you are. | Sem problema. Aqui está.
+lucas: Thank you very much, Helena. | Muito obrigado, Helena.
+helena: You're welcome, Lucas. | De nada, Lucas.
+L Na biblioteca
+theo: Excuse me, Miguel. Is this your book? | Com licença, Miguel. Este livro é seu?
+miguel: Can you repeat, please? | Você pode repetir, por favor?
+theo: Is this your book? | Este livro é seu?
+miguel: Yes, it is. Thank you, Theo! | É, sim. Obrigado, Theo!
+theo: You're welcome. May I read it too? | De nada. Posso ler também?
+miguel: No problem. After you! | Sem problema. Você primeiro!
+? O que Theo encontra? | *O livro de Miguel | Um copo de água | Uma chave
+? O que Miguel pede no começo? | *Que Theo repita | Que Theo saia | Que Theo espere
+? O que acontece no fim? | *Miguel empresta o livro | Miguel vai para casa | Theo perde o livro
+H 🚪 A Porta do Elevador | Theo está com pressa e esbarra num senhor no elevador. O que ele faz agora vale mais do que chegar primeiro.
+theo: Mom, the elevator is here! | Mamãe, o elevador chegou!
+alice: Wait, Theo! He is in front of you. | Espere, Theo! Ele está na sua frente.
+!d O que Theo quer fazer? | *Entrar depressa no elevador | Subir pela escada | Falar com o vizinho | Ele vê o elevador e corre, sem olhar quem está na frente.
+theo: Oh! I am sorry, Sir. | Ah! Desculpe, senhor.
+ayrton: No problem, my boy. Are you fine? | Sem problema, meu menino. Você está bem?
+!m Theo esbarrou sem querer. Por que é certo pedir desculpas mesmo assim? | *Porque o cuidado com o outro vale mais que a intenção | Porque a mãe está olhando | Porque ele vai perder o elevador | Quem pede desculpas de coração conserta o que quebrou.
+theo: Yes, Sir. After you, please. | Estou, sim, senhor. Depois do senhor, por favor.
+ayrton: Thank you very much, Theo. | Muito obrigado, Theo.
+!ce O que Theo responde a “Thank you very much”? | *You're welcome, Sir. | I am sorry, Sir. | Good night, Sir. | Para “thank you”, a resposta é “you're welcome”.
+alice: I am proud of you, my son. | Estou orgulhosa de você, meu filho.
+theo: “After you” is easy, Mom! | “After you” é fácil, mamãe!
+!d O que Theo aprendeu? | *Que ceder a vez é fácil e faz bem | Que é preciso chegar primeiro | Que elevadores são perigosos | Gentileza pequena, dita na hora certa, vira hábito.
+R helena Hello! Please, come in. | Olá! Por favor, entre.
+> Thank you very much, Ma'am. | Muito obrigado, senhora. | Thank you, Ma'am. ; Thank you very much.
++ A glass of water? | Um copo de água?
+> Yes, please. Thank you. | Sim, por favor. Obrigado. | Yes, please. ; A glass of water, please.
++ Oh, I am sorry! The glass is empty. | Ah, desculpe! O copo está vazio.
+> No problem, Ma'am. | Sem problema, senhora. | No problem. ; It is no problem, Ma'am.
+I Você é o tipo de pessoa que pede com “por favor” e agradece de verdade, até nas pequenas coisas.
+J Quando “please” e “thank you” saírem sozinhos da sua boca, vai perceber que a cortesia não tem sotaque.
+F Imagine-se numa loja, longe de casa. | Diga sorrindo: “Excuse me. Can you repeat, please?” | Repare como a pessoa do outro lado se anima a ajudar você.
+
+=== 5 | w60 | w_sound final_nasal ae_sound
+G Horas exatas com o'clock; at + hora; early, on time e late; perguntas com What time…?
+c What time is it? | Que horas são?
+c It is seven o'clock | São sete horas | “O'clock” é só para horas exatas.
+c early | cedo / adiantado
+c late | tarde / atrasado
+c at eight o'clock | às oito horas | Para marcar a hora, use “at”.
+c The meeting is today | A reunião é hoje
+c tomorrow | amanhã
+c in the morning | de manhã
+c I keep my word | Eu cumpro a minha palavra | “Keep” é guardar, manter: guardar a palavra dada.
+c Let's go | Vamos | Convite para sair ou começar.
+s ayrton It is seven o'clock. | São sete horas. | It's seven.
+s helena What time is it, Ayrton? | Que horas são, Ayrton?
+s lucas The meeting is today at eight o'clock. | A reunião é hoje, às oito horas. | The meeting is today at eight.
+s ayrton I am early today. | Estou adiantado hoje. | I'm early today.
+s alice You are not late, Sir. | O senhor não está atrasado.
+s helena The concert is tomorrow. | O concerto é amanhã.
+s lucas We are ready at six in the morning. | Estamos prontos às seis da manhã.
+s ayrton I keep my word. | Eu cumpro a minha palavra.
+s miguel Let's go, Dad! It is late! | Vamos, papai! Está tarde!
+s alice Tomorrow is a good day. | Amanhã é um bom dia.
+N Marcando a hora | It is seven o'clock. = São sete horas. (sempre “it is”, no singular) // The meeting is at eight. = A reunião é às oito. // at + hora: at six, at ten o'clock // early = cedo · on time = na hora · late = atrasado
+f 3 at / in / on | Com horas, use “at”.
+f 1 is / are / am | Para dizer as horas: “It is…”, mesmo que sejam sete.
+f 5 late / early / time | “Not late”: não está atrasado.
+f 4 am / is / are | Com “I”, use “am”.
+x Você chegou às 7h40 para um encontro às 8h. Você está… | *early | late | tired | Antes da hora marcada: “early”.
+x Alguém pergunta as horas e o relógio marca 9h em ponto. O que você responde? | *It is nine o'clock | They are nine o'clock | At nine tomorrow | Hora sempre no singular: “It is nine o'clock”.
+x Um colega quer saber a hora da reunião. O que você diz? | *It is at ten o'clock. | It is in ten o'clock. | It is on ten late. | Hora marcada: “at ten o'clock”.
+P Em “what” e “word”, comece com a boca em bico, como em “u”, e abra: “uót”, “uârd”. Nada de V no começo. | w_sound
+T1 Que horas são? | Perguntar e dizer as horas exatas. | Quando você concluir estes 3 minutos, o relógio vai falar inglês com você.
+T2 Na hora marcada | Marcar compromissos com “at” e dizer se está cedo ou tarde. | Quando você marcar a primeira hora em inglês, vai notar que “at” resolve tudo.
+D A reunião das oito
+helena: Ayrton, what time is it? | Ayrton, que horas são?
+ayrton: It is seven o'clock. The meeting is at eight. | São sete horas. A reunião é às oito.
+helena: You are early! | Você está adiantado!
+ayrton: Early is on time. I keep my word. | Chegar cedo é chegar na hora. Eu cumpro a minha palavra.
+helena: And the concert is tomorrow. Remember? | E o concerto é amanhã. Lembra?
+ayrton: Yes! At six o'clock. Let's go together. | Sim! Às seis horas. Vamos juntos.
+L O treino de Lucas
+lucas: Good morning, Theo! It is six o'clock. | Bom dia, Theo! São seis horas.
+theo: Six in the morning? It is early, Dad! | Seis da manhã? É cedo, papai!
+lucas: The training is at seven. Are you ready? | O treino é às sete. Você está pronto?
+theo: Yes, Sir! I am ready now. | Sim, senhor! Estou pronto agora.
+lucas: Good. We are not late. | Ótimo. Não estamos atrasados.
+theo: Let's go, Dad! | Vamos, papai!
+? Que horas são no começo da conversa? | *Seis da manhã | Sete da manhã | Seis da tarde
+? A que horas é o treino? | *Às sete | Às seis | Às oito
+? Como Theo reage no fim? | *Está pronto e animado | Volta a dormir | Quer ficar em casa
+H ⏰ O Relógio Parado | O relógio da sala parou na véspera do concerto de Helena. A família vai chegar a tempo?
+miguel: Dad, what time is it? | Papai, que horas são?
+ayrton: The clock says four o'clock. We are early. | O relógio marca quatro horas. Estamos adiantados.
+!d Ayrton confia em quê para saber a hora? | *No relógio da sala | No sol | No telefone de Helena | “The clock says…”: o relógio marca.
+heloisa: Dad, the clock is not working! | Papai, o relógio não está funcionando!
+ayrton: Oh, no! It is five o'clock now. | Ah, não! São cinco horas agora.
+!ce O concerto é às seis. Complete: “The concert is ___ six o'clock.” | *at | in | from | Hora marcada pede “at”.
+miguel: I am ready, Dad. Let's go! | Estou pronto, papai. Vamos!
+ayrton: Good boy. Heloísa, your shoes, please. | Bom menino. Heloísa, os sapatos, por favor.
+!m O imprevisto aconteceu. Qual é a melhor atitude? | *Ficar calmo e agir logo | Culpar o relógio | Desistir do concerto | Quem mantém a calma ganha tempo.
+helena: Ayrton! It is six o'clock, and you are here! | Ayrton! São seis horas, e vocês estão aqui!
+ayrton: I keep my word, my dear. | Eu cumpro a minha palavra, querida.
+!d Como a família chegou ao concerto? | *Na hora certa | Uma hora atrasada | No dia seguinte | Eram seis em ponto: a hora do concerto.
+R ayrton Good morning! What time is it? | Bom dia! Que horas são?
+> It is eight o'clock. | São oito horas. | It is seven o'clock. ; It is nine o'clock, Sir.
++ What time is the meeting? | A que horas é a reunião?
+> The meeting is at nine o'clock. | A reunião é às nove horas. | It is at nine. ; The meeting is at ten o'clock.
++ Are we late? | Estamos atrasados?
+> No, Sir. We are early. | Não, senhor. Estamos adiantados. | No, we are not late. ; No, we are on time.
+I Você é o tipo de pessoa que trata o tempo dos outros como um bem precioso.
+J Quando você marcar o próximo compromisso, vai notar que “at eight o'clock” vem à mente antes do português.
+F Imagine-se olhando para o relógio, tranquilo, dez minutos antes da hora. | Ouça alguém dizer: “You are early!” | Sinta o respeito que nasce de uma palavra cumprida.

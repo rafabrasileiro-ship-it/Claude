@@ -1,28 +1,35 @@
-// GERADO: índice dos níveis com conteúdo disponível (src/data/levels/*.json).
+// GERADO por scripts/build-index.ts — cada nível só é lido quando alguém o abre.
 import type { LevelContent } from '../../types';
 
-import L001 from './L001.json';
-import L002 from './L002.json';
-import L006 from './L006.json';
-import L011 from './L011.json';
-import L016 from './L016.json';
-import L017 from './L017.json';
-import L021 from './L021.json';
-import L027 from './L027.json';
-import L053 from './L053.json';
-import L079 from './L079.json';
-import L112 from './L112.json';
-
-export const LEVEL_FILES: Record<string, LevelContent> = {
-  L001: L001 as unknown as LevelContent,
-  L002: L002 as unknown as LevelContent,
-  L006: L006 as unknown as LevelContent,
-  L011: L011 as unknown as LevelContent,
-  L016: L016 as unknown as LevelContent,
-  L017: L017 as unknown as LevelContent,
-  L021: L021 as unknown as LevelContent,
-  L027: L027 as unknown as LevelContent,
-  L053: L053 as unknown as LevelContent,
-  L079: L079 as unknown as LevelContent,
-  L112: L112 as unknown as LevelContent,
+export const LEVEL_FILES: Record<string, () => LevelContent> = {
+  L001: () => require('./L001.json') as LevelContent,
+  L002: () => require('./L002.json') as LevelContent,
+  L003: () => require('./L003.json') as LevelContent,
+  L004: () => require('./L004.json') as LevelContent,
+  L005: () => require('./L005.json') as LevelContent,
+  L006: () => require('./L006.json') as LevelContent,
+  L007: () => require('./L007.json') as LevelContent,
+  L008: () => require('./L008.json') as LevelContent,
+  L009: () => require('./L009.json') as LevelContent,
+  L010: () => require('./L010.json') as LevelContent,
+  L011: () => require('./L011.json') as LevelContent,
+  L012: () => require('./L012.json') as LevelContent,
+  L013: () => require('./L013.json') as LevelContent,
+  L014: () => require('./L014.json') as LevelContent,
+  L015: () => require('./L015.json') as LevelContent,
+  L016: () => require('./L016.json') as LevelContent,
+  L017: () => require('./L017.json') as LevelContent,
+  L018: () => require('./L018.json') as LevelContent,
+  L019: () => require('./L019.json') as LevelContent,
+  L020: () => require('./L020.json') as LevelContent,
+  L021: () => require('./L021.json') as LevelContent,
+  L022: () => require('./L022.json') as LevelContent,
+  L023: () => require('./L023.json') as LevelContent,
+  L024: () => require('./L024.json') as LevelContent,
+  L025: () => require('./L025.json') as LevelContent,
+  L026: () => require('./L026.json') as LevelContent,
+  L027: () => require('./L027.json') as LevelContent,
+  L053: () => require('./L053.json') as LevelContent,
+  L079: () => require('./L079.json') as LevelContent,
+  L112: () => require('./L112.json') as LevelContent,
 };

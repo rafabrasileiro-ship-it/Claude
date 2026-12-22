@@ -1,0 +1,775 @@
+{
+ "id": "L020",
+ "number": 20,
+ "origin": "autoral",
+ "title": "História Básica da Pátria",
+ "grammar": "Primeiro contato com o passado: was e were; datas e anos; first, then, after that.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "It was a great day",
+   "pt": "Foi um grande dia",
+   "note": "“Was” é o passado de “is” e “am”."
+  },
+  {
+   "id": "c2",
+   "en": "They were brave",
+   "pt": "Eles foram corajosos",
+   "note": "“Were” é o passado de “are”."
+  },
+  {
+   "id": "c3",
+   "en": "a long time ago",
+   "pt": "há muito tempo"
+  },
+  {
+   "id": "c4",
+   "en": "in 1822",
+   "pt": "em 1822",
+   "note": "Diga em dois pares: eighteen twenty-two."
+  },
+  {
+   "id": "c5",
+   "en": "the prince",
+   "pt": "o príncipe"
+  },
+  {
+   "id": "c6",
+   "en": "independence",
+   "pt": "independência"
+  },
+  {
+   "id": "c7",
+   "en": "by the river",
+   "pt": "à beira do rio"
+  },
+  {
+   "id": "c8",
+   "en": "a free country",
+   "pt": "um país livre"
+  },
+  {
+   "id": "c9",
+   "en": "our history",
+   "pt": "nossa história"
+  },
+  {
+   "id": "c10",
+   "en": "Remember this day",
+   "pt": "Lembre-se deste dia"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "beto",
+   "en": "Dom Pedro was a young prince.",
+   "pt": "Dom Pedro era um jovem príncipe."
+  },
+  {
+   "id": "s2",
+   "who": "beto",
+   "en": "It was September 7, 1822.",
+   "pt": "Era 7 de setembro de 1822."
+  },
+  {
+   "id": "s3",
+   "who": "clara",
+   "en": "They were by the river.",
+   "pt": "Eles estavam à beira do rio."
+  },
+  {
+   "id": "s4",
+   "who": "gael",
+   "en": "Was he brave, Dad?",
+   "pt": "Ele era corajoso, papai?"
+  },
+  {
+   "id": "s5",
+   "who": "beto",
+   "en": "Brazil was free.",
+   "pt": "O Brasil estava livre."
+  },
+  {
+   "id": "s6",
+   "who": "ayrton",
+   "en": "My great-grandfather was an engineer too.",
+   "pt": "Meu bisavô também era engenheiro."
+  },
+  {
+   "id": "s7",
+   "who": "lucas",
+   "en": "They were tired, but they were ready.",
+   "pt": "Eles estavam cansados, mas estavam prontos."
+  },
+  {
+   "id": "s8",
+   "who": "clara",
+   "en": "That was a long time ago.",
+   "pt": "Isso foi há muito tempo.",
+   "alt": [
+    "It was a long time ago."
+   ]
+  },
+  {
+   "id": "s9",
+   "who": "beto",
+   "en": "Our history is a long road.",
+   "pt": "Nossa história é uma longa estrada."
+  },
+  {
+   "id": "s10",
+   "who": "lucas",
+   "en": "Remember this day with gratitude.",
+   "pt": "Lembre-se deste dia com gratidão."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O grito do Ipiranga",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "gael",
+     "en": "Dad, who was Dom Pedro?",
+     "pt": "Papai, quem foi Dom Pedro?"
+    },
+    {
+     "who": "beto",
+     "en": "He was a prince. He was only twenty-three.",
+     "pt": "Ele era um príncipe. Tinha só vinte e três anos."
+    },
+    {
+     "who": "gael",
+     "en": "Where was he on September 7?",
+     "pt": "Onde ele estava no dia 7 de setembro?"
+    },
+    {
+     "who": "beto",
+     "en": "He was by the river, with his men.",
+     "pt": "Ele estava à beira do rio, com os seus homens."
+    },
+    {
+     "who": "clara",
+     "en": "“Independence or death!” Those were his words.",
+     "pt": "“Independência ou morte!” Essas foram as palavras dele."
+    },
+    {
+     "who": "gael",
+     "en": "And after that, Brazil was a free country!",
+     "pt": "E depois disso, o Brasil era um país livre!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O álbum do bisavô",
+  "lines": [
+   {
+    "who": "miguel",
+    "en": "Dad, who was this man?",
+    "pt": "Papai, quem era este homem?"
+   },
+   {
+    "who": "ayrton",
+    "en": "He was my great-grandfather. It was 1935.",
+    "pt": "Era o meu bisavô. Era 1935."
+   },
+   {
+    "who": "miguel",
+    "en": "Was he rich?",
+    "pt": "Ele era rico?"
+   },
+   {
+    "who": "ayrton",
+    "en": "No. They were poor, but they were honest.",
+    "pt": "Não. Eles eram pobres, mas eram honestos."
+   },
+   {
+    "who": "miguel",
+    "en": "And this bridge?",
+    "pt": "E esta ponte?"
+   },
+   {
+    "who": "ayrton",
+    "en": "It was his first bridge. It is still there!",
+    "pt": "Foi a primeira ponte dele. Ela ainda está lá!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "De quem é a foto?",
+    "options": [
+     "Do bisavô de Ayrton",
+     "De Dom Pedro",
+     "Do professor"
+    ],
+    "answer": "Do bisavô de Ayrton",
+    "lang": "pt"
+   },
+   {
+    "q": "Como era a família naquela época?",
+    "options": [
+     "Pobre e honesta",
+     "Rica e famosa",
+     "Grande e triste"
+    ],
+    "answer": "Pobre e honesta",
+    "lang": "pt"
+   },
+   {
+    "q": "O que ainda existe hoje?",
+    "options": [
+     "A ponte",
+     "A casa",
+     "O carro"
+    ],
+    "answer": "A ponte",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Carta no Sótão",
+  "icon": "📜",
+  "cast": [
+   "beto",
+   "clara",
+   "gael"
+  ],
+  "intro": "Beto encontra no sótão da avó uma carta amarelada. O selo é de 1889, e a letra é bonita.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "Clara, look! This letter was in an old box.",
+      "pt": "Clara, olhe! Esta carta estava numa caixa velha."
+     },
+     {
+      "who": "clara",
+      "en": "1889! That was the year of our flag.",
+      "pt": "1889! Esse foi o ano da nossa bandeira."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Onde Beto achou a carta?",
+     "options": [
+      "Numa caixa velha",
+      "No correio",
+      "Na escola"
+     ],
+     "answer": "Numa caixa velha",
+     "lang": "pt",
+     "why": "“In an old box”: numa caixa velha."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gael",
+      "en": "Who was Antônio, Dad?",
+      "pt": "Quem era Antônio, papai?"
+     },
+     {
+      "who": "beto",
+      "en": "He was a teacher, like me. His students were poor children.",
+      "pt": "Ele era professor, como eu. Os alunos dele eram crianças pobres."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete: “His students ___ happy at school.”",
+     "options": [
+      "were",
+      "was",
+      "is"
+     ],
+     "answer": "were",
+     "lang": "en",
+     "why": "Vários, no passado: “were”."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "clara",
+      "en": "“We were cold, but we were together,” he says.",
+      "pt": "“Estávamos com frio, mas estávamos juntos”, ele diz."
+     },
+     {
+      "who": "gael",
+      "en": "Was the school big?",
+      "pt": "A escola era grande?"
+     },
+     {
+      "who": "beto",
+      "en": "No. It was one small room, and it was full.",
+      "pt": "Não. Era uma salinha só, e estava cheia."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que torna grande uma escola pequena?",
+     "options": [
+      "A dedicação de quem ensina e de quem aprende",
+      "O tamanho das salas",
+      "Os computadores"
+     ],
+     "answer": "A dedicação de quem ensina e de quem aprende",
+     "lang": "pt",
+     "why": "Grandes histórias começam em salas pequenas."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "Remember this name, Gael. It is your name too.",
+      "pt": "Lembre-se deste nome, Gael. É o seu nome também."
+     },
+     {
+      "who": "gael",
+      "en": "Gael Antônio! I am in the letter!",
+      "pt": "Gael Antônio! Eu estou na carta!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que Gael descobre?",
+     "options": [
+      "Que tem o nome do antepassado",
+      "Que a carta é falsa",
+      "Que vai mudar de escola"
+     ],
+     "answer": "Que tem o nome do antepassado",
+     "lang": "pt",
+     "why": "O segundo nome dele vem do professor de 1889."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "beto",
+  "ask": "Good evening! Do you like history?",
+  "askPt": "Boa noite! Você gosta de história?",
+  "model": "Yes, I like our history.",
+  "modelPt": "Sim, gosto da nossa história.",
+  "accept": [
+   "Yes, I like our history.",
+   "Yes, I do.",
+   "Yes, I like it very much."
+  ],
+  "turns": [
+   {
+    "ask": "Then tell me: who was Dom Pedro?",
+    "askPt": "Então me diga: quem foi Dom Pedro?",
+    "model": "He was a prince. He was brave.",
+    "modelPt": "Ele era um príncipe. Ele era corajoso.",
+    "accept": [
+     "He was a prince. He was brave.",
+     "He was a young prince.",
+     "He was a prince."
+    ]
+   },
+   {
+    "ask": "And what year was it?",
+    "askPt": "E que ano era?",
+    "model": "It was 1822.",
+    "modelPt": "Era 1822.",
+    "accept": [
+     "It was 1822.",
+     "It was eighteen twenty-two.",
+     "Eighteen twenty-two."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w86",
+ "tips": [
+  "ed_ending",
+  "w_sound",
+  "tion"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que sabe de onde veio e, por isso, sabe para onde vai.",
+  "presupposition": "Quando você contar uma história de família, “It was a long time ago” vai abrir a cena sozinho.",
+  "futurePacing": [
+   "Imagine-se mostrando uma foto antiga a um amigo de fora.",
+   "Diga: “He was my great-grandfather. They were brave.”",
+   "Sinta a honra de continuar essa história."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Há muito tempo",
+   "objective": "Contar quando e onde algo aconteceu.",
+   "intro": "Quando você concluir estes 3 minutos, vai poder contar um pedaço da nossa história.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Você fala do dia do seu casamento, anos atrás. O que diz?",
+     "options": [
+      "It was a great day",
+      "It is a great day",
+      "It were a great day"
+     ],
+     "answer": "It was a great day",
+     "explain": "Um dia, no passado: “it was”.",
+     "speak": "It was a great day"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Como se lê o ano 1822?",
+     "options": [
+      "eighteen twenty-two",
+      "one eight two two",
+      "eighteen and twenty-two hundred"
+     ],
+     "answer": "eighteen twenty-two",
+     "explain": "Em pares: eighteen · twenty-two.",
+     "speak": "eighteen twenty-two"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Was e were",
+   "objective": "Falar do passado com o verbo to be.",
+   "intro": "Quando você disser “It was a great day”, o passado vai deixar de ser difícil.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Was e were",
+     "body": "I was / he was / she was / it was = eu era, estava; ele foi…\nYou were / we were / they were\nPergunta: Was he brave? · Negativa: They were not alone.\nAnos se leem em pares: 1822 = eighteen twenty-two · 1889 = eighteen eighty-nine",
+     "examples": [
+      "s1",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "was",
+     "options": [
+      "was",
+      "were",
+      "is"
+     ],
+     "explain": "Dom Pedro = he, no passado: “was”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "were",
+     "options": [
+      "were",
+      "was",
+      "are"
+     ],
+     "explain": "Eles, no passado: “were”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "Was",
+     "options": [
+      "Was",
+      "Were",
+      "Is"
+     ],
+     "explain": "Com “he”, a pergunta no passado é “Was he…?”"
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O álbum do bisavô",
+   "objective": "Entender uma conversa inteira só pelo ouvido.",
+   "intro": "Quando você ouvir a conversa pela segunda vez, vai entender muito mais do que imagina.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O grito do Ipiranga",
+   "objective": "Acompanhar o diálogo e responder no momento certo.",
+   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.3"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Falar com clareza, palavra por palavra, e conversar em inglês.",
+   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Independence” tem a força no meio: in-de-PEN-dens. O fim é um S seco, sem “i”.",
+     "tip": "final_consonant"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Carta no Sótão",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Os soldados tiveram coragem. Como você diz?",
+     "options": [
+      "They were brave.",
+      "They was brave.",
+      "They are brave yesterday."
+     ],
+     "answer": "They were brave.",
+     "explain": "Vários, no passado: “were”.",
+     "speak": "They were brave."
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "ago",
+     "options": [
+      "ago",
+      "before",
+      "late"
+     ],
+     "explain": "Há muito tempo: “a long time ago”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s10"
+    },
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s9"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

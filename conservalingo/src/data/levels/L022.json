@@ -1,0 +1,767 @@
+{
+ "id": "L022",
+ "number": 22,
+ "origin": "autoral",
+ "title": "Os Animais da Fazenda",
+ "grammar": "There is / there are com animais; verbos da fazenda: feed, milk, ride; plural irregular: sheep, geese.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "feed the hens",
+   "pt": "alimentar as galinhas"
+  },
+  {
+   "id": "c2",
+   "en": "milk the cow",
+   "pt": "tirar leite da vaca"
+  },
+  {
+   "id": "c3",
+   "en": "ride a horse",
+   "pt": "andar a cavalo"
+  },
+  {
+   "id": "c4",
+   "en": "three sheep",
+   "pt": "três ovelhas",
+   "note": "“Sheep” é igual no singular e no plural."
+  },
+  {
+   "id": "c5",
+   "en": "a baby goat",
+   "pt": "um cabritinho"
+  },
+  {
+   "id": "c6",
+   "en": "fresh eggs",
+   "pt": "ovos frescos"
+  },
+  {
+   "id": "c7",
+   "en": "The rooster wakes us up",
+   "pt": "O galo nos acorda"
+  },
+  {
+   "id": "c8",
+   "en": "in the barn",
+   "pt": "no celeiro"
+  },
+  {
+   "id": "c9",
+   "en": "Close the gate",
+   "pt": "Feche a porteira"
+  },
+  {
+   "id": "c10",
+   "en": "Be gentle",
+   "pt": "Seja delicado / Com carinho"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "noah",
+   "en": "I feed the hens every morning.",
+   "pt": "Eu alimento as galinhas todas as manhãs."
+  },
+  {
+   "id": "s2",
+   "who": "arthur",
+   "en": "Can you ride a horse?",
+   "pt": "Você sabe andar a cavalo?"
+  },
+  {
+   "id": "s3",
+   "who": "noah",
+   "en": "There are three sheep in the barn.",
+   "pt": "Há três ovelhas no celeiro."
+  },
+  {
+   "id": "s4",
+   "who": "antonella",
+   "en": "The baby goat is so small!",
+   "pt": "O cabritinho é tão pequeno!"
+  },
+  {
+   "id": "s5",
+   "who": "noah",
+   "en": "Dad milks the cow at five.",
+   "pt": "O papai tira leite da vaca às cinco."
+  },
+  {
+   "id": "s6",
+   "who": "cecilia",
+   "en": "There are fresh eggs in the basket.",
+   "pt": "Há ovos frescos na cesta."
+  },
+  {
+   "id": "s7",
+   "who": "noah",
+   "en": "The rooster wakes us up.",
+   "pt": "O galo nos acorda."
+  },
+  {
+   "id": "s8",
+   "who": "arthur",
+   "en": "Close the gate, please.",
+   "pt": "Feche a porteira, por favor."
+  },
+  {
+   "id": "s9",
+   "who": "noah",
+   "en": "Be gentle with the baby goat.",
+   "pt": "Seja delicado com o cabritinho."
+  },
+  {
+   "id": "s10",
+   "who": "cecilia",
+   "en": "The ducks swim in the lake.",
+   "pt": "Os patos nadam no lago."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "A visita dos primos da cidade",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "noah",
+     "en": "Welcome to our farm! Can you ride a horse?",
+     "pt": "Bem-vindos à nossa fazenda! Vocês sabem andar a cavalo?"
+    },
+    {
+     "who": "arthur",
+     "en": "No, but I can learn.",
+     "pt": "Não, mas eu posso aprender."
+    },
+    {
+     "who": "cecilia",
+     "en": "What is that sound?",
+     "pt": "Que som é esse?"
+    },
+    {
+     "who": "noah",
+     "en": "It is the rooster. He wakes us up every day.",
+     "pt": "É o galo. Ele nos acorda todos os dias."
+    },
+    {
+     "who": "cecilia",
+     "en": "He needs a clock! It is noon!",
+     "pt": "Ele precisa de um relógio! É meio-dia!"
+    },
+    {
+     "who": "noah",
+     "en": "He likes to sing, Cecília.",
+     "pt": "Ele gosta de cantar, Cecília."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O ovo quentinho",
+  "lines": [
+   {
+    "who": "noah",
+    "en": "Antonella, we feed the hens first.",
+    "pt": "Antonella, primeiro alimentamos as galinhas."
+   },
+   {
+    "who": "antonella",
+    "en": "Good morning, hens!",
+    "pt": "Bom dia, galinhas!"
+   },
+   {
+    "who": "noah",
+    "en": "Look, there are four fresh eggs.",
+    "pt": "Olhe, há quatro ovos frescos."
+   },
+   {
+    "who": "antonella",
+    "en": "This egg is warm, Noah!",
+    "pt": "Este ovo está quentinho, Noah!"
+   },
+   {
+    "who": "noah",
+    "en": "Be gentle. Put it in the basket.",
+    "pt": "Com cuidado. Ponha na cesta."
+   },
+   {
+    "who": "antonella",
+    "en": "Thank you, hens! See you tomorrow!",
+    "pt": "Obrigada, galinhas! Até amanhã!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Quantos ovos há?",
+    "options": [
+     "Quatro",
+     "Três",
+     "Dez"
+    ],
+    "answer": "Quatro",
+    "lang": "pt"
+   },
+   {
+    "q": "Como é o ovo que Antonella pega?",
+    "options": [
+     "Quentinho",
+     "Quebrado",
+     "Gelado"
+    ],
+    "answer": "Quentinho",
+    "lang": "pt"
+   },
+   {
+    "q": "O que Antonella faz no fim?",
+    "options": [
+     "Agradece às galinhas",
+     "Come o ovo",
+     "Fecha a porteira"
+    ],
+    "answer": "Agradece às galinhas",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Ovelha que Faltava",
+  "icon": "🐑",
+  "cast": [
+   "noah",
+   "arthur",
+   "cecilia"
+  ],
+  "intro": "No fim da tarde, Noah conta o rebanho. Eram dez ovelhas. Agora são nove.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "noah",
+      "en": "Seven, eight, nine. Arthur, one sheep is not here!",
+      "pt": "Sete, oito, nove. Arthur, uma ovelha não está aqui!"
+     },
+     {
+      "who": "arthur",
+      "en": "Nine is a good number, Noah. Dinner is ready!",
+      "pt": "Nove é um bom número, Noah. O jantar está pronto!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Qual é o problema?",
+     "options": [
+      "Falta uma ovelha",
+      "O jantar queimou",
+      "O galo fugiu"
+     ],
+     "answer": "Falta uma ovelha",
+     "lang": "pt",
+     "why": "Eram dez e agora são nove."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "noah",
+      "en": "No. She is small, and it is dark.",
+      "pt": "Não. Ela é pequena, e está escuro."
+     },
+     {
+      "who": "arthur",
+      "en": "Then I go with you. Where is the flashlight?",
+      "pt": "Então eu vou com você. Onde está a lanterna?"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Por que Noah não se contenta com nove ovelhas?",
+     "options": [
+      "Porque cada uma é importante",
+      "Porque ele gosta do número dez",
+      "Porque não quer jantar"
+     ],
+     "answer": "Porque cada uma é importante",
+     "lang": "pt",
+     "why": "O bom pastor procura a que se perdeu."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "cecilia",
+      "en": "Listen! She is near the gate!",
+      "pt": "Escutem! Ela está perto da porteira!"
+     },
+     {
+      "who": "noah",
+      "en": "Come here, little one. We are your friends.",
+      "pt": "Venha cá, pequenina. Nós somos seus amigos."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Arthur quer ajudar a acalmar a ovelha. Complete: “Be ___, Arthur.”",
+     "options": [
+      "gentle",
+      "late",
+      "loud"
+     ],
+     "answer": "gentle",
+     "lang": "en",
+     "why": "“Be gentle”: com delicadeza."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "noah",
+      "en": "Ten sheep! Now we close the gate.",
+      "pt": "Dez ovelhas! Agora fechamos a porteira."
+     },
+     {
+      "who": "arthur",
+      "en": "And now, dinner! I am as hungry as a horse!",
+      "pt": "E agora, o jantar! Estou com fome de cavalo!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Como termina o dia?",
+     "options": [
+      "Com as dez ovelhas em segurança",
+      "Com nove ovelhas no celeiro",
+      "Com o jantar frio e uma briga"
+     ],
+     "answer": "Com as dez ovelhas em segurança",
+     "lang": "pt",
+     "why": "“Ten sheep!”: o rebanho está completo."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "noah",
+  "ask": "Hello! Welcome to our farm. Do you like animals?",
+  "askPt": "Olá! Bem-vindo à nossa fazenda. Você gosta de animais?",
+  "model": "Yes, I like horses very much.",
+  "modelPt": "Sim, gosto muito de cavalos.",
+  "accept": [
+   "Yes, I like horses very much.",
+   "Yes, I do.",
+   "Yes, I like animals.",
+   "Yes, I like cows."
+  ],
+  "turns": [
+   {
+    "ask": "Good! Can you ride a horse?",
+    "askPt": "Que bom! Você sabe andar a cavalo?",
+    "model": "No, but I can learn.",
+    "modelPt": "Não, mas posso aprender.",
+    "accept": [
+     "No, but I can learn.",
+     "Yes, I can.",
+     "No, I can't.",
+     "Yes, I can ride a horse."
+    ]
+   },
+   {
+    "ask": "First, we feed the hens. Can you help me?",
+    "askPt": "Primeiro alimentamos as galinhas. Você pode me ajudar?",
+    "model": "Yes, I can help you.",
+    "modelPt": "Sim, posso ajudar.",
+    "accept": [
+     "Yes, I can help you.",
+     "Yes, I can.",
+     "Yes, of course!"
+    ]
+   }
+  ]
+ },
+ "wisdom": "w10",
+ "tips": [
+  "short_i",
+  "s_cluster",
+  "j_dg"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que cuida com carinho de quem depende de você.",
+  "presupposition": "Quando você vir uma ovelha, vai lembrar de esticar o som: “sheep”.",
+  "futurePacing": [
+   "Imagine o cheiro de terra molhada e o canto do galo.",
+   "Diga: “Good morning, farm!” e nomeie três animais.",
+   "Sinta a calma de quem começa o dia cuidando da vida."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Bom dia, fazenda!",
+   "objective": "Falar dos animais e das tarefas da fazenda.",
+   "intro": "Quando você concluir estes 3 minutos, vai conhecer a fazenda inteira em inglês.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Você sai do pasto das vacas. O que precisa fazer?",
+     "options": [
+      "Close the gate",
+      "Open the barn",
+      "Ride the hen"
+     ],
+     "answer": "Close the gate",
+     "explain": "Porteira aberta, vaca perdida: “Close the gate”.",
+     "speak": "Close the gate"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Há uma ovelha aqui e outra ali. Como você diz?",
+     "options": [
+      "There are two sheep",
+      "There are two sheeps",
+      "There is two sheep"
+     ],
+     "answer": "There are two sheep",
+     "explain": "“Sheep” não muda no plural.",
+     "speak": "There are two sheep"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Uma ovelha, duas ovelhas",
+   "objective": "Contar animais com “there is” e “there are”.",
+   "intro": "Quando você contar “two sheep”, sem S, vai sorrir com a pegadinha.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Um ou muitos bichos",
+     "body": "one cow → two cows · one hen → two hens (com S)\none sheep → two sheep (igual!)\none goose → two geese\nThere is one horse. There are five cows.",
+     "examples": [
+      "s3",
+      "s2",
+      "s5"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "are",
+     "options": [
+      "are",
+      "is",
+      "be"
+     ],
+     "explain": "Três ovelhas: “There are”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "ride",
+     "options": [
+      "ride",
+      "rides",
+      "drive"
+     ],
+     "explain": "Andar a cavalo: “ride a horse”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "milks",
+     "options": [
+      "milks",
+      "milk",
+      "milking"
+     ],
+     "explain": "Dad = he: “milks”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O ovo quentinho",
+   "objective": "Reconhecer no ouvido as expressões que você já viu.",
+   "intro": "Quando a primeira frase conhecida aparecer, o resto da conversa vai se abrir para você.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s8"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s7"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "A visita dos primos da cidade",
+   "objective": "Entrar na conversa e montar as falas principais.",
+   "intro": "Quando as palavras surgirem uma a uma, deixe a melodia da frase guiar você.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.3"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.4",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Treinar os sons difíceis e manter uma conversa curta.",
+   "intro": "Quando a boca aprender o caminho, a frase vai sair inteira, sem esforço.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Sheep” (ovelha) tem I longo: “shíip”. “Ship” (navio) tem I curto: “shêp”. Estique o som para a ovelha!",
+     "tip": "short_i"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Ovelha que Faltava",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Antonella quer pegar o pintinho com força. O que Noah diz?",
+     "options": [
+      "Be gentle, please!",
+      "Be late, please!",
+      "Be hungry, please!"
+     ],
+     "answer": "Be gentle, please!",
+     "explain": "“Be gentle”: com delicadeza.",
+     "speak": "Be gentle, please!"
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "gentle",
+     "options": [
+      "gentle",
+      "late",
+      "busy"
+     ],
+     "explain": "Tratar com cuidado: “be gentle”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

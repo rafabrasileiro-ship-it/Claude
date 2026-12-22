@@ -1,0 +1,774 @@
+{
+ "id": "L018",
+ "number": 18,
+ "origin": "autoral",
+ "title": "Leis e Ordem",
+ "grammar": "Can e can't (poder, saber); must e must not (dever, proibição).",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "You must stop here",
+   "pt": "Você deve parar aqui",
+   "note": "“Must” é obrigação."
+  },
+  {
+   "id": "c2",
+   "en": "You must not park here",
+   "pt": "É proibido estacionar aqui",
+   "note": "“Must not” é proibição."
+  },
+  {
+   "id": "c3",
+   "en": "Can I help you?",
+   "pt": "Posso ajudar?"
+  },
+  {
+   "id": "c4",
+   "en": "the law",
+   "pt": "a lei"
+  },
+  {
+   "id": "c5",
+   "en": "Respect the sign",
+   "pt": "Respeite a placa"
+  },
+  {
+   "id": "c6",
+   "en": "We can cross now",
+   "pt": "Podemos atravessar agora"
+  },
+  {
+   "id": "c7",
+   "en": "I can't",
+   "pt": "Não posso / Não consigo",
+   "note": "“Can't” = “cannot”."
+  },
+  {
+   "id": "c8",
+   "en": "a good citizen",
+   "pt": "um bom cidadão / uma boa cidadã"
+  },
+  {
+   "id": "c9",
+   "en": "the red light",
+   "pt": "o sinal vermelho"
+  },
+  {
+   "id": "c10",
+   "en": "for our safety",
+   "pt": "para a nossa segurança"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "lucas",
+   "en": "You must stop at the red light.",
+   "pt": "Você deve parar no sinal vermelho."
+  },
+  {
+   "id": "s2",
+   "who": "clara",
+   "en": "You must not run in the hospital.",
+   "pt": "É proibido correr no hospital.",
+   "alt": [
+    "You mustn't run in the hospital."
+   ]
+  },
+  {
+   "id": "s3",
+   "who": "gael",
+   "en": "Can we cross now, Dad?",
+   "pt": "Podemos atravessar agora, papai?"
+  },
+  {
+   "id": "s4",
+   "who": "beto",
+   "en": "A good citizen respects the law.",
+   "pt": "Um bom cidadão respeita a lei."
+  },
+  {
+   "id": "s5",
+   "who": "ayrton",
+   "en": "You can't park here, Sir.",
+   "pt": "O senhor não pode estacionar aqui.",
+   "alt": [
+    "You cannot park here, Sir."
+   ]
+  },
+  {
+   "id": "s6",
+   "who": "lucas",
+   "en": "The law is for our safety.",
+   "pt": "A lei é para a nossa segurança."
+  },
+  {
+   "id": "s7",
+   "who": "clara",
+   "en": "Children must wear a seat belt.",
+   "pt": "As crianças devem usar cinto de segurança."
+  },
+  {
+   "id": "s8",
+   "who": "theo",
+   "en": "I can swim, Dad!",
+   "pt": "Eu sei nadar, papai!"
+  },
+  {
+   "id": "s9",
+   "who": "ayrton",
+   "en": "We must respect the sign.",
+   "pt": "Devemos respeitar a placa."
+  },
+  {
+   "id": "s10",
+   "who": "lucas",
+   "en": "Excuse me, Ma'am. Can I help you?",
+   "pt": "Com licença, senhora. Posso ajudar?"
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Sinal vermelho",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "gael",
+     "en": "Dad, the street is empty. Can we cross?",
+     "pt": "Papai, a rua está vazia. Podemos atravessar?"
+    },
+    {
+     "who": "beto",
+     "en": "No, my son. The light is red. We must wait.",
+     "pt": "Não, meu filho. O sinal está vermelho. Devemos esperar."
+    },
+    {
+     "who": "gael",
+     "en": "But there are no cars!",
+     "pt": "Mas não há carros!"
+    },
+    {
+     "who": "beto",
+     "en": "The law is the law, with cars or without cars.",
+     "pt": "Lei é lei, com carros ou sem carros."
+    },
+    {
+     "who": "gael",
+     "en": "Green! Now we can cross!",
+     "pt": "Verde! Agora podemos atravessar!"
+    },
+    {
+     "who": "beto",
+     "en": "Good job, citizen.",
+     "pt": "Muito bem, cidadão."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "No posto médico",
+  "lines": [
+   {
+    "who": "clara",
+    "en": "Good morning. Can I help you?",
+    "pt": "Bom dia. Posso ajudar?"
+   },
+   {
+    "who": "ayrton",
+    "en": "Good morning, Doctor. My daughter has a fever.",
+    "pt": "Bom dia, doutora. Minha filha está com febre."
+   },
+   {
+    "who": "clara",
+    "en": "Hello, Heloísa! You must drink water and rest.",
+    "pt": "Olá, Heloísa! Você deve beber água e descansar."
+   },
+   {
+    "who": "heloisa",
+    "en": "Can I play outside?",
+    "pt": "Posso brincar lá fora?"
+   },
+   {
+    "who": "clara",
+    "en": "Not today. You can play tomorrow.",
+    "pt": "Hoje não. Você pode brincar amanhã."
+   },
+   {
+    "who": "ayrton",
+    "en": "The doctor is the law, my dear.",
+    "pt": "A doutora é a lei, querida."
+   }
+  ],
+  "questions": [
+   {
+    "q": "O que Heloísa tem?",
+    "options": [
+     "Febre",
+     "Sede",
+     "Medo"
+    ],
+    "answer": "Febre",
+    "lang": "pt"
+   },
+   {
+    "q": "O que ela deve fazer?",
+    "options": [
+     "Beber água e descansar",
+     "Correr",
+     "Ir à escola"
+    ],
+    "answer": "Beber água e descansar",
+    "lang": "pt"
+   },
+   {
+    "q": "Quando ela pode brincar lá fora?",
+    "options": [
+     "Amanhã",
+     "Hoje",
+     "Nunca"
+    ],
+    "answer": "Amanhã",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "Ninguém Está Vendo",
+  "icon": "🚦",
+  "cast": [
+   "miguel",
+   "ayrton",
+   "lucas"
+  ],
+  "intro": "São onze da noite. A rua está deserta, e Ayrton está com pressa para chegar em casa.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "miguel",
+      "en": "Dad, the light is red, but there are no cars.",
+      "pt": "Papai, o sinal está vermelho, mas não há carros."
+     },
+     {
+      "who": "ayrton",
+      "en": "I know. We must stop.",
+      "pt": "Eu sei. Devemos parar."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que Ayrton faz no sinal vermelho?",
+     "options": [
+      "Para, mesmo com a rua vazia",
+      "Passa devagar",
+      "Volta para trás"
+     ],
+     "answer": "Para, mesmo com a rua vazia",
+     "lang": "pt",
+     "why": "“We must stop”: devemos parar."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "miguel",
+      "en": "Nobody is here. Nobody can see us!",
+      "pt": "Não há ninguém aqui. Ninguém pode nos ver!"
+     },
+     {
+      "who": "ayrton",
+      "en": "You can see me, Miguel.",
+      "pt": "Você pode me ver, Miguel."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que Ayrton quis dizer?",
+     "options": [
+      "Que o filho aprende com o que ele faz",
+      "Que Miguel enxerga bem",
+      "Que há câmeras na rua"
+     ],
+     "answer": "Que o filho aprende com o que ele faz",
+     "lang": "pt",
+     "why": "O exemplo ensina mais que qualquer multa."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "lucas",
+      "en": "Good evening! Can I help you?",
+      "pt": "Boa noite! Posso ajudar?"
+     },
+     {
+      "who": "ayrton",
+      "en": "No, thank you, Lucas. We are waiting for the green light.",
+      "pt": "Não, obrigado, Lucas. Estamos esperando o sinal verde."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Lucas elogia os dois. Complete: “Good citizens ___ the law.”",
+     "options": [
+      "respect",
+      "respects",
+      "to respect"
+     ],
+     "answer": "respect",
+     "lang": "en",
+     "why": "Good citizens = they: “respect”, sem S."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "miguel",
+      "en": "Green light! We can go, Dad.",
+      "pt": "Sinal verde! Podemos ir, papai."
+     },
+     {
+      "who": "ayrton",
+      "en": "One minute late, and one good example.",
+      "pt": "Um minuto de atraso e um bom exemplo."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que valeu mais que a pressa?",
+     "options": [
+      "Fazer o certo",
+      "Chegar primeiro",
+      "Economizar gasolina"
+     ],
+     "answer": "Fazer o certo",
+     "lang": "pt",
+     "why": "Um minuto a mais não custa nada; um mau exemplo custa caro."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "lucas",
+  "ask": "Good evening, Sir. You can't park here.",
+  "askPt": "Boa noite, senhor. O senhor não pode estacionar aqui.",
+  "model": "I am sorry, Officer. I can move the car now.",
+  "modelPt": "Desculpe, oficial. Posso tirar o carro agora.",
+  "accept": [
+   "I am sorry, Officer. I can move the car now.",
+   "I am sorry, Officer.",
+   "I am sorry. I can move my car."
+  ],
+  "turns": [
+   {
+    "ask": "Thank you. You must respect the sign.",
+    "askPt": "Obrigado. O senhor deve respeitar a placa.",
+    "model": "Yes, Sir. The law is the law.",
+    "modelPt": "Sim, senhor. Lei é lei.",
+    "accept": [
+     "Yes, Sir. The law is the law.",
+     "Yes, Sir.",
+     "You are right, Officer.",
+     "Yes, I must respect the sign."
+    ]
+   },
+   {
+    "ask": "You can park across from the bank.",
+    "askPt": "O senhor pode estacionar em frente ao banco.",
+    "model": "Thank you for your help, Officer.",
+    "modelPt": "Obrigado pela ajuda, oficial.",
+    "accept": [
+     "Thank you for your help, Officer.",
+     "Thank you very much.",
+     "Thank you, Officer."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w36",
+ "tips": [
+  "short_i",
+  "final_consonant",
+  "r_sound"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que faz o certo mesmo quando ninguém está olhando.",
+  "presupposition": "Quando você parar no próximo sinal vermelho, vai lembrar: “We must stop.”",
+  "futurePacing": [
+   "Imagine-se numa cidade nova, lendo as placas sem esforço.",
+   "Diga para si: “I can do this.”",
+   "Sinta a tranquilidade de quem anda dentro da lei."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Pode ou não pode?",
+   "objective": "Dizer o que é permitido, proibido e obrigatório.",
+   "intro": "Quando você concluir estes 3 minutos, as placas em inglês vão falar com você.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "O sinal está vermelho. O que diz a lei?",
+     "options": [
+      "You must stop",
+      "You can run",
+      "You must cross"
+     ],
+     "answer": "You must stop",
+     "explain": "Vermelho é obrigação de parar.",
+     "speak": "You must stop"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Você vê uma senhora com muitas sacolas. O que pergunta?",
+     "options": [
+      "Can I help you?",
+      "Must I help you?",
+      "Can you help me?"
+     ],
+     "answer": "Can I help you?",
+     "explain": "“Can I help you?” oferece ajuda.",
+     "speak": "Can I help you?"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Must, can e a lei",
+   "objective": "Usar “must” e “can” com o verbo puro.",
+   "intro": "Quando você ler “You must stop”, vai entender antes de traduzir.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Can e must",
+     "body": "I can = posso, sei fazer\nI can't = não posso, não sei\nYou must = você deve (obrigação)\nYou must not = você não pode (proibição)\nDepois deles, o verbo vem puro, sem “to” e sem S: He must stop. She can swim.",
+     "examples": [
+      "s1",
+      "s4",
+      "s5"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "must",
+     "options": [
+      "must",
+      "can",
+      "is"
+     ],
+     "explain": "Parar no vermelho é obrigação: “must”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "respects",
+     "options": [
+      "respects",
+      "respect",
+      "must"
+     ],
+     "explain": "Um cidadão = he: “respects”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "can't",
+     "options": [
+      "can't",
+      "must",
+      "can"
+     ],
+     "explain": "Não é permitido: “can't”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "No posto médico",
+   "objective": "Reconhecer no ouvido as expressões que você já viu.",
+   "intro": "Quando a primeira frase conhecida aparecer, o resto da conversa vai se abrir para você.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s8"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Sinal vermelho",
+   "objective": "Entrar na conversa e montar as falas principais.",
+   "intro": "Quando as palavras surgirem uma a uma, deixe a melodia da frase guiar você.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Treinar os sons difíceis e manter uma conversa curta.",
+   "intro": "Quando a boca aprender o caminho, a frase vai sair inteira, sem esforço.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Can” é rápido e fraco: “kân”. “Can't” é forte e corta no T: “ként”. É a força, mais que o T, que mostra o “não”.",
+     "tip": "ae_sound"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s1",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "Ninguém Está Vendo",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "A placa diz “No parking”. O que ela significa?",
+     "options": [
+      "You must not park here.",
+      "You must park here.",
+      "You can park here."
+     ],
+     "answer": "You must not park here.",
+     "explain": "“No parking” é proibição: “must not”.",
+     "speak": "You must not park here."
+    },
+    {
+     "kind": "fill",
+     "ref": "s7",
+     "blank": "wear",
+     "options": [
+      "wear",
+      "wears",
+      "to wear"
+     ],
+     "explain": "Depois de “must”, o verbo vem puro: “wear”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

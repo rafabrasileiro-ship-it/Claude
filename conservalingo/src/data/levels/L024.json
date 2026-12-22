@@ -1,0 +1,764 @@
+{
+ "id": "L024",
+ "number": 24,
+ "origin": "autoral",
+ "title": "Respeito aos Mais Velhos",
+ "grammar": "Imperativo gentil e can para ajudar: Can I carry it for you?; Let me help; perguntas aos avós.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Let me help you",
+   "pt": "Deixe-me ajudar"
+  },
+  {
+   "id": "c2",
+   "en": "Can I carry your bag?",
+   "pt": "Posso levar a sua sacola?"
+  },
+  {
+   "id": "c3",
+   "en": "Take my seat, please",
+   "pt": "Sente-se no meu lugar, por favor"
+  },
+  {
+   "id": "c4",
+   "en": "Speak louder, please",
+   "pt": "Fale mais alto, por favor"
+  },
+  {
+   "id": "c5",
+   "en": "gray hair",
+   "pt": "cabelos brancos",
+   "note": "Em inglês, o cabelo “branco” da idade é “gray”."
+  },
+  {
+   "id": "c6",
+   "en": "Tell me about your life",
+   "pt": "Conte-me sobre a sua vida"
+  },
+  {
+   "id": "c7",
+   "en": "Walk slowly",
+   "pt": "Ande devagar"
+  },
+  {
+   "id": "c8",
+   "en": "older people",
+   "pt": "as pessoas mais velhas"
+  },
+  {
+   "id": "c9",
+   "en": "Hold my hand",
+   "pt": "Segure a minha mão"
+  },
+  {
+   "id": "c10",
+   "en": "a kind word",
+   "pt": "uma palavra gentil"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "davi",
+   "en": "Let me help you, Grandma.",
+   "pt": "Deixe-me ajudar, vovó."
+  },
+  {
+   "id": "s2",
+   "who": "arthur",
+   "en": "Can I carry your bag, Ma'am?",
+   "pt": "Posso levar a sua sacola, senhora?"
+  },
+  {
+   "id": "s3",
+   "who": "theo",
+   "en": "Take my seat, please, Sir.",
+   "pt": "Sente-se no meu lugar, por favor, senhor."
+  },
+  {
+   "id": "s4",
+   "who": "gael",
+   "en": "Grandpa, tell me about your life.",
+   "pt": "Vovô, conte-me sobre a sua vida."
+  },
+  {
+   "id": "s5",
+   "who": "heloisa",
+   "en": "Hold my hand, Grandma.",
+   "pt": "Segure a minha mão, vovó."
+  },
+  {
+   "id": "s6",
+   "who": "miguel",
+   "en": "We walk slowly with Grandpa.",
+   "pt": "Nós andamos devagar com o vovô."
+  },
+  {
+   "id": "s7",
+   "who": "cecilia",
+   "en": "Your gray hair is beautiful.",
+   "pt": "O seu cabelo branco é lindo."
+  },
+  {
+   "id": "s8",
+   "who": "arthur",
+   "en": "We respect older people.",
+   "pt": "Nós respeitamos os mais velhos."
+  },
+  {
+   "id": "s9",
+   "who": "noah",
+   "en": "A kind word makes them happy.",
+   "pt": "Uma palavra gentil os deixa felizes."
+  },
+  {
+   "id": "s10",
+   "who": "davi",
+   "en": "Speak louder, please. He can't hear well.",
+   "pt": "Fale mais alto, por favor. Ele não ouve bem."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O banco do ônibus",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "theo",
+     "en": "Dad, that man has gray hair, and he is standing.",
+     "pt": "Papai, aquele homem tem cabelo branco e está de pé."
+    },
+    {
+     "who": "lucas",
+     "en": "Then what do we do, Theo?",
+     "pt": "Então o que nós fazemos, Theo?"
+    },
+    {
+     "who": "theo",
+     "en": "Excuse me, Sir. Take my seat, please.",
+     "pt": "Com licença, senhor. Sente-se no meu lugar, por favor."
+    },
+    {
+     "who": "lucas",
+     "en": "Good job, my son. Now hold my hand.",
+     "pt": "Muito bem, meu filho. Agora segure a minha mão."
+    },
+    {
+     "who": "theo",
+     "en": "Dad, he is smiling!",
+     "pt": "Papai, ele está sorrindo!"
+    },
+    {
+     "who": "lucas",
+     "en": "A kind boy is good medicine.",
+     "pt": "Um menino gentil é um bom remédio."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "A história da vovó",
+  "lines": [
+   {
+    "who": "cecilia",
+    "en": "Grandma is slow today, Arthur.",
+    "pt": "A vovó está devagar hoje, Arthur."
+   },
+   {
+    "who": "arthur",
+    "en": "Her legs are tired. We can walk slowly.",
+    "pt": "As pernas dela estão cansadas. Podemos andar devagar."
+   },
+   {
+    "who": "cecilia",
+    "en": "She has a story in the bag!",
+    "pt": "Ela tem uma história na sacola!"
+   },
+   {
+    "who": "arthur",
+    "en": "A story? You mean a book.",
+    "pt": "Uma história? Você quer dizer um livro."
+   },
+   {
+    "who": "cecilia",
+    "en": "No! The story of the bag! It was a gift from Grandpa.",
+    "pt": "Não! A história da sacola! Foi um presente do vovô."
+   },
+   {
+    "who": "arthur",
+    "en": "Then let me carry it with care.",
+    "pt": "Então deixe-me levá-la com cuidado."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Como as crianças andam com a avó?",
+    "options": [
+     "Devagar",
+     "Correndo",
+     "De bicicleta"
+    ],
+    "answer": "Devagar",
+    "lang": "pt"
+   },
+   {
+    "q": "De quem foi o presente?",
+    "options": [
+     "Do avô",
+     "De Arthur",
+     "Do vizinho"
+    ],
+    "answer": "Do avô",
+    "lang": "pt"
+   },
+   {
+    "q": "O que Arthur decide fazer?",
+    "options": [
+     "Levar a sacola com cuidado",
+     "Abrir a sacola",
+     "Vender a sacola"
+    ],
+    "answer": "Levar a sacola com cuidado",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Cadeira Vazia",
+  "icon": "👵",
+  "cast": [
+   "liz",
+   "davi"
+  ],
+  "intro": "No recreio, todos correm. Na varanda, uma vizinha idosa olha sozinha. Liz tem quatro anos e uma ideia.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "liz",
+      "en": "Davi, why is Mrs. Rosa alone?",
+      "pt": "Davi, por que a dona Rosa está sozinha?"
+     },
+     {
+      "who": "davi",
+      "en": "Her children live far away.",
+      "pt": "Os filhos dela moram longe."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Por que dona Rosa está sozinha?",
+     "options": [
+      "Os filhos moram longe",
+      "Ela não gosta de crianças",
+      "Ela está doente"
+     ],
+     "answer": "Os filhos moram longe",
+     "lang": "pt",
+     "why": "“Far away”: longe."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "liz",
+      "en": "Hello, Mrs. Rosa! Can I sit here?",
+      "pt": "Olá, dona Rosa! Posso me sentar aqui?"
+     },
+     {
+      "who": "davi",
+      "en": "Liz, speak louder. She can't hear well.",
+      "pt": "Liz, fale mais alto. Ela não ouve bem."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Liz quer ouvir uma história. O que ela diz?",
+     "options": [
+      "Tell me about your life, please!",
+      "Tell you about my toys, please!",
+      "Walk away, please!"
+     ],
+     "answer": "Tell me about your life, please!",
+     "lang": "en",
+     "why": "“Tell me about…”: conte-me sobre…"
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "liz",
+      "en": "Mrs. Rosa was a dancer!",
+      "pt": "A dona Rosa era dançarina!"
+     },
+     {
+      "who": "davi",
+      "en": "A dancer? Really? With gray hair?",
+      "pt": "Dançarina? Sério? De cabelo branco?"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que Liz descobriu que Davi não via?",
+     "options": [
+      "Que todo idoso guarda uma vida inteira",
+      "Que dona Rosa é brava",
+      "Que dançar é difícil"
+     ],
+     "answer": "Que todo idoso guarda uma vida inteira",
+     "lang": "pt",
+     "why": "Atrás dos cabelos brancos há histórias que ninguém perguntou."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "liz",
+      "en": "She was young too, Davi! Look at this photo!",
+      "pt": "Ela também foi jovem, Davi! Olhe esta foto!"
+     },
+     {
+      "who": "davi",
+      "en": "Mrs. Rosa, can I come tomorrow too?",
+      "pt": "Dona Rosa, posso vir amanhã também?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que Davi quer fazer?",
+     "options": [
+      "Voltar no dia seguinte",
+      "Dançar no palco",
+      "Ir para casa"
+     ],
+     "answer": "Voltar no dia seguinte",
+     "lang": "pt",
+     "why": "Uma visita virou amizade."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "davi",
+  "ask": "Excuse me, Sir. Can I carry your bag?",
+  "askPt": "Com licença, senhor. Posso levar a sua sacola?",
+  "model": "Yes, please. You are very kind.",
+  "modelPt": "Sim, por favor. Você é muito gentil.",
+  "accept": [
+   "Yes, please. You are very kind.",
+   "Yes, please. Thank you.",
+   "Thank you, my boy."
+  ],
+  "turns": [
+   {
+    "ask": "You're welcome. Do you live near here?",
+    "askPt": "De nada. O senhor mora aqui perto?",
+    "model": "Yes, I live next to the church.",
+    "modelPt": "Sim, moro ao lado da igreja.",
+    "accept": [
+     "Yes, I live next to the church.",
+     "Yes, I do.",
+     "Yes, I live near the park."
+    ]
+   },
+   {
+    "ask": "Can you tell me a story from your life?",
+    "askPt": "O senhor pode me contar uma história da sua vida?",
+    "model": "Yes! It was a long time ago.",
+    "modelPt": "Sim! Foi há muito tempo.",
+    "accept": [
+     "Yes! It was a long time ago.",
+     "Yes, I can.",
+     "Yes, of course!"
+    ]
+   }
+  ]
+ },
+ "wisdom": "w45",
+ "tips": [
+  "final_consonant",
+  "th_voiced",
+  "h_aspirated"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que diminui o passo para andar ao lado de quem é mais velho.",
+  "presupposition": "Quando você encontrar um idoso com sacolas, vai se lembrar: “Let me help you.”",
+  "futurePacing": [
+   "Pense num avô, numa avó ou num vizinho de cabelos brancos.",
+   "Imagine a pergunta: “Tell me about your life.”",
+   "Veja os olhos dele brilharem ao começar a contar."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Cabelos brancos",
+   "objective": "Oferecer ajuda a quem é mais velho.",
+   "intro": "Quando você concluir estes 3 minutos, vai ter mais três jeitos de ser gentil.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "O ônibus está cheio, e entra uma senhora de cabelos brancos. O que você diz?",
+     "options": [
+      "Take my seat, please",
+      "Walk slowly, please",
+      "I am tired, Ma'am"
+     ],
+     "answer": "Take my seat, please",
+     "explain": "Ceda o lugar: “Take my seat, please”.",
+     "speak": "Take my seat, please"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "A sua avó carrega uma sacola pesada. O que você oferece?",
+     "options": [
+      "Can I carry your bag?",
+      "Can you carry my bag?",
+      "Where is my bag?"
+     ],
+     "answer": "Can I carry your bag?",
+     "explain": "“Can I carry…?” oferece ajuda.",
+     "speak": "Can I carry your bag?"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Deixe-me ajudar",
+   "objective": "Usar “Let me” e “Can I” para se oferecer.",
+   "intro": "Quando você disser “Let me help you”, alguém vai abrir um sorriso.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Oferecer ajuda",
+     "body": "Let me help you. = Deixe-me ajudar.\nCan I carry your bag? = Posso levar a sua sacola?\nLet me + verbo puro: let me see, let me open the door.\nCom adultos, feche com Sir, Ma'am, Grandpa ou Grandma.",
+     "examples": [
+      "s1",
+      "s2",
+      "s4"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "Let",
+     "options": [
+      "Let",
+      "Lets",
+      "Make"
+     ],
+     "explain": "“Let me help you”: deixe-me ajudar."
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "carry",
+     "options": [
+      "carry",
+      "carries",
+      "carrying"
+     ],
+     "explain": "Depois de “Can I”, verbo puro: “carry”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "about",
+     "options": [
+      "about",
+      "of",
+      "with"
+     ],
+     "explain": "Contar sobre algo: “tell me about”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "A história da vovó",
+   "objective": "Entender uma conversa inteira só pelo ouvido.",
+   "intro": "Quando você ouvir a conversa pela segunda vez, vai entender muito mais do que imagina.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O banco do ônibus",
+   "objective": "Acompanhar o diálogo e responder no momento certo.",
+   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Falar com clareza, palavra por palavra, e conversar em inglês.",
+   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Hold”, “hand” e “help” pedem o sopro do H e a última consoante firme: “hôuld”, “hénd”, “hélp”.",
+     "tip": "h_aspirated"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Cadeira Vazia",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "O seu avô não ouve bem. O que você explica ao amigo?",
+     "options": [
+      "Speak louder, please.",
+      "Speak slower than me.",
+      "Speak English only."
+     ],
+     "answer": "Speak louder, please.",
+     "explain": "“Louder” é mais alto.",
+     "speak": "Speak louder, please."
+    },
+    {
+     "kind": "fill",
+     "ref": "s10",
+     "blank": "can't",
+     "options": [
+      "can't",
+      "don't",
+      "isn't"
+     ],
+     "explain": "Não consegue ouvir: “can't hear”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s9"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

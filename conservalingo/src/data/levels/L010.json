@@ -1,0 +1,781 @@
+{
+ "id": "L010",
+ "number": 10,
+ "origin": "autoral",
+ "title": "Hospitalidade: Recebendo Visitas",
+ "grammar": "Oferecer com Would you like…?; convites e imperativos gentis: Have a seat, Make yourself at home.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Make yourself at home",
+   "pt": "Sinta-se em casa",
+   "note": "Frase clássica de quem recebe bem."
+  },
+  {
+   "id": "c2",
+   "en": "Have a seat, please",
+   "pt": "Sente-se, por favor"
+  },
+  {
+   "id": "c3",
+   "en": "Would you like some coffee?",
+   "pt": "Você gostaria de um café?",
+   "note": "Muito mais gentil do que “Do you want…?”."
+  },
+  {
+   "id": "c4",
+   "en": "Yes, please",
+   "pt": "Sim, por favor"
+  },
+  {
+   "id": "c5",
+   "en": "No, thank you",
+   "pt": "Não, obrigado",
+   "note": "Para recusar com educação."
+  },
+  {
+   "id": "c6",
+   "en": "Stay for dinner",
+   "pt": "Fique para o jantar"
+  },
+  {
+   "id": "c7",
+   "en": "our guests",
+   "pt": "nossos convidados"
+  },
+  {
+   "id": "c8",
+   "en": "Help yourself",
+   "pt": "Sirva-se"
+  },
+  {
+   "id": "c9",
+   "en": "How nice to see you",
+   "pt": "Que bom ver você"
+  },
+  {
+   "id": "c10",
+   "en": "Come back soon",
+   "pt": "Volte logo"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "maria",
+   "en": "Have a seat, please.",
+   "pt": "Sente-se, por favor.",
+   "alt": [
+    "Please have a seat."
+   ]
+  },
+  {
+   "id": "s2",
+   "who": "gabriel",
+   "en": "Would you like some coffee?",
+   "pt": "Você gostaria de um café?",
+   "alt": [
+    "Would you like coffee?"
+   ]
+  },
+  {
+   "id": "s3",
+   "who": "davi",
+   "en": "No, thank you. I am fine.",
+   "pt": "Não, obrigado. Estou bem."
+  },
+  {
+   "id": "s4",
+   "who": "maria",
+   "en": "Make yourself at home.",
+   "pt": "Sinta-se em casa."
+  },
+  {
+   "id": "s5",
+   "who": "gabriel",
+   "en": "Our guests are here, Maria!",
+   "pt": "Nossos convidados estão aqui, Maria!"
+  },
+  {
+   "id": "s6",
+   "who": "maria",
+   "en": "How nice to see you, Helena!",
+   "pt": "Que bom ver você, Helena!"
+  },
+  {
+   "id": "s7",
+   "who": "maria",
+   "en": "Stay for dinner, please.",
+   "pt": "Fique para o jantar, por favor.",
+   "alt": [
+    "Please stay for dinner."
+   ]
+  },
+  {
+   "id": "s8",
+   "who": "gabriel",
+   "en": "There is cake. Help yourself!",
+   "pt": "Tem bolo. Sirva-se!"
+  },
+  {
+   "id": "s9",
+   "who": "liz",
+   "en": "Come back soon, please!",
+   "pt": "Volte logo, por favor!",
+   "alt": [
+    "Please come back soon!"
+   ]
+  },
+  {
+   "id": "s10",
+   "who": "davi",
+   "en": "Would you like some water, Sir?",
+   "pt": "O senhor gostaria de um pouco de água?"
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Visita na cozinha",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "maria",
+     "en": "Good afternoon! How nice to see you!",
+     "pt": "Boa tarde! Que bom ver você!"
+    },
+    {
+     "who": "gabriel",
+     "en": "Have a seat. Would you like some coffee?",
+     "pt": "Sente-se. Você gostaria de um café?"
+    },
+    {
+     "who": "maria",
+     "en": "The coffee is fresh, and the cake is warm.",
+     "pt": "O café é fresco, e o bolo está quentinho."
+    },
+    {
+     "who": "liz",
+     "en": "I am the waitress today!",
+     "pt": "Hoje eu sou a garçonete!"
+    },
+    {
+     "who": "gabriel",
+     "en": "Careful, Liz! Guests first, please.",
+     "pt": "Cuidado, Liz! Primeiro os convidados, por favor."
+    },
+    {
+     "who": "maria",
+     "en": "Make yourself at home. This is a happy house!",
+     "pt": "Sinta-se em casa. Esta é uma casa feliz!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O convidado tímido",
+  "lines": [
+   {
+    "who": "davi",
+    "en": "Hello, Paulo! Come in, please.",
+    "pt": "Olá, Paulo! Entre, por favor."
+   },
+   {
+    "who": "maria",
+    "en": "Hello, Paulo. Would you like some juice?",
+    "pt": "Olá, Paulo. Você gostaria de um suco?"
+   },
+   {
+    "who": "davi",
+    "en": "Mom, he is a little shy.",
+    "pt": "Mamãe, ele é um pouco tímido."
+   },
+   {
+    "who": "maria",
+    "en": "No problem. There is some cake. Help yourself!",
+    "pt": "Não tem problema. Há bolo. Sirva-se!"
+   },
+   {
+    "who": "liz",
+    "en": "The chocolate cake is the best!",
+    "pt": "O bolo de chocolate é o melhor!"
+   },
+   {
+    "who": "maria",
+    "en": "Stay for dinner, Paulo. Your mom is welcome too.",
+    "pt": "Fique para o jantar, Paulo. Sua mãe também é bem-vinda."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Como é Paulo?",
+    "options": [
+     "Um pouco tímido",
+     "Muito falante",
+     "Bravo"
+    ],
+    "answer": "Um pouco tímido",
+    "lang": "pt"
+   },
+   {
+    "q": "O que Maria oferece primeiro?",
+    "options": [
+     "Suco",
+     "Café",
+     "Água"
+    ],
+    "answer": "Suco",
+    "lang": "pt"
+   },
+   {
+    "q": "Quem mais é convidado para o jantar?",
+    "options": [
+     "A mãe de Paulo",
+     "O avô de Paulo",
+     "O professor"
+    ],
+    "answer": "A mãe de Paulo",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "Visita Inesperada",
+  "icon": "🍰",
+  "cast": [
+   "gabriel",
+   "maria",
+   "davi",
+   "liz"
+  ],
+  "intro": "A casa está uma bagunça, o bolo ainda está no forno e a campainha toca. E agora, Maria?",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "gabriel",
+      "en": "Maria, our guests are early!",
+      "pt": "Maria, nossos convidados chegaram cedo!"
+     },
+     {
+      "who": "maria",
+      "en": "Early? The living room is a mess!",
+      "pt": "Cedo? A sala está uma bagunça!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Qual é o problema?",
+     "options": [
+      "A casa não está arrumada",
+      "O bolo queimou",
+      "Os convidados se perderam"
+     ],
+     "answer": "A casa não está arrumada",
+     "lang": "pt",
+     "why": "“A mess” é uma bagunça."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "davi",
+      "en": "Mom, I am on my way to the door!",
+      "pt": "Mamãe, estou indo abrir a porta!"
+     },
+     {
+      "who": "maria",
+      "en": "Thank you, Davi. Be nice!",
+      "pt": "Obrigada, Davi. Seja gentil!"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Davi abre a porta. Qual é a melhor recepção?",
+     "options": [
+      "Hello! Please, come in. Have a seat.",
+      "You are early. Wait.",
+      "Who are you?"
+     ],
+     "answer": "Hello! Please, come in. Have a seat.",
+     "lang": "en",
+     "why": "Um sorriso na porta vale mais que a casa perfeita."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gabriel",
+      "en": "Would you like some coffee? The cake is almost ready.",
+      "pt": "Vocês gostariam de um café? O bolo está quase pronto."
+     },
+     {
+      "who": "maria",
+      "en": "I am sorry. The house is a little messy.",
+      "pt": "Desculpem. A casa está um pouco bagunçada."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que uma boa visita valoriza mais?",
+     "options": [
+      "O carinho de quem recebe",
+      "O chão brilhando",
+      "O tamanho da casa"
+     ],
+     "answer": "O carinho de quem recebe",
+     "lang": "pt",
+     "why": "Hospitalidade é abrir o coração, não exibir a casa."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "liz",
+      "en": "Our house is messy, but our cake is perfect!",
+      "pt": "Nossa casa está bagunçada, mas nosso bolo é perfeito!"
+     },
+     {
+      "who": "maria",
+      "en": "That is true! Make yourselves at home!",
+      "pt": "É verdade! Sintam-se em casa!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Como Liz salva a situação?",
+     "options": [
+      "Com sinceridade e bom humor",
+      "Arrumando a sala",
+      "Escondendo o bolo"
+     ],
+     "answer": "Com sinceridade e bom humor",
+     "lang": "pt",
+     "why": "A graça da criança deixou todos à vontade."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "maria",
+  "ask": "Hello! How nice to see you! Have a seat, please.",
+  "askPt": "Olá! Que bom ver você! Sente-se, por favor.",
+  "model": "Thank you! It is nice to see you too.",
+  "modelPt": "Obrigado! Também é bom ver a senhora.",
+  "accept": [
+   "Thank you! It is nice to see you too.",
+   "Thank you.",
+   "Thank you very much.",
+   "Thank you, Maria."
+  ],
+  "turns": [
+   {
+    "ask": "Would you like some coffee?",
+    "askPt": "Você gostaria de um café?",
+    "model": "Yes, please. Thank you.",
+    "modelPt": "Sim, por favor. Obrigado.",
+    "accept": [
+     "Yes, please. Thank you.",
+     "Yes, please.",
+     "No, thank you. I am fine."
+    ]
+   },
+   {
+    "ask": "Stay for dinner! There is a lot of food.",
+    "askPt": "Fique para o jantar! Há muita comida.",
+    "model": "Thank you! You are very kind.",
+    "modelPt": "Obrigado! Você é muito gentil.",
+    "accept": [
+     "Thank you! You are very kind.",
+     "Thank you very much.",
+     "Yes, thank you!"
+    ]
+   }
+  ]
+ },
+ "wisdom": "w47",
+ "tips": [
+  "h_aspirated",
+  "w_sound",
+  "s_cluster"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que faz a visita se sentir em casa antes mesmo de se sentar.",
+  "presupposition": "Quando a campainha tocar, vai perceber que “Welcome” e “Have a seat” já estão na ponta da língua.",
+  "futurePacing": [
+   "Imagine um amigo estrangeiro na sua porta.",
+   "Diga com um sorriso: “Make yourself at home.”",
+   "Repare nos ombros dele relaxando: ele está entre amigos."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "A casa é sua",
+   "objective": "Receber uma visita da porta até a mesa.",
+   "intro": "Quando você concluir estes 3 minutos, vai receber qualquer visita como um bom anfitrião.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Uma visita chega cansada. O que você diz primeiro?",
+     "options": [
+      "Have a seat, please",
+      "Come back soon",
+      "Pass the salt"
+     ],
+     "answer": "Have a seat, please",
+     "explain": "Primeiro, ofereça uma cadeira.",
+     "speak": "Have a seat, please"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Oferecem café, mas você não quer. Como responde?",
+     "options": [
+      "No, thank you",
+      "No, I don't",
+      "Yes, please"
+     ],
+     "answer": "No, thank you",
+     "explain": "“No, thank you” recusa sem ofender.",
+     "speak": "No, thank you"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Ofereça com gentileza",
+   "objective": "Usar “Would you like…?” e responder com educação.",
+   "intro": "Quando você oferecer o primeiro café em inglês, vai ver como é simples ser gentil.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Would you like…?",
+     "body": "Would you like some coffee? = Você gostaria de um café?\nYes, please. / No, thank you. = Sim, por favor. / Não, obrigado.\n“Would you like” oferece; “do you want” soa seco com visitas.",
+     "examples": [
+      "s2",
+      "s1",
+      "s8"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "like",
+     "options": [
+      "like",
+      "likes",
+      "want"
+     ],
+     "explain": "“Would you like…?” é a forma gentil de oferecer."
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "seat",
+     "options": [
+      "seat",
+      "table",
+      "house"
+     ],
+     "explain": "“Have a seat”: sente-se."
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "yourself",
+     "options": [
+      "yourself",
+      "you",
+      "your"
+     ],
+     "explain": "“Help yourself”: sirva-se."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O convidado tímido",
+   "objective": "Reconhecer no ouvido as expressões que você já viu.",
+   "intro": "Quando a primeira frase conhecida aparecer, o resto da conversa vai se abrir para você.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s7"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Visita na cozinha",
+   "objective": "Entrar na conversa e montar as falas principais.",
+   "intro": "Quando as palavras surgirem uma a uma, deixe a melodia da frase guiar você.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Treinar os sons difíceis e manter uma conversa curta.",
+   "intro": "Quando a boca aprender o caminho, a frase vai sair inteira, sem esforço.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "Em “Would you like”, o “would you” sai junto: “uúdju”. O L de “would” é mudo.",
+     "tip": "w_sound"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "Visita Inesperada",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "As visitas vão embora. O que você diz na porta?",
+     "options": [
+      "Come back soon!",
+      "Have a seat, please!",
+      "Make yourself at home!"
+     ],
+     "answer": "Come back soon!",
+     "explain": "Na despedida, convide para voltar.",
+     "speak": "Come back soon!"
+    },
+    {
+     "kind": "fill",
+     "ref": "s10",
+     "blank": "some",
+     "options": [
+      "some",
+      "a",
+      "two"
+     ],
+     "explain": "“Water” não se conta: “some water”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

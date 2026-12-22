@@ -1,0 +1,775 @@
+{
+ "id": "L007",
+ "number": 7,
+ "origin": "autoral",
+ "title": "Os Cômodos da Casa",
+ "grammar": "There is e there are para dizer o que há na casa; where is…?; in the + cômodo.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "the kitchen",
+   "pt": "a cozinha"
+  },
+  {
+   "id": "c2",
+   "en": "the living room",
+   "pt": "a sala de estar"
+  },
+  {
+   "id": "c3",
+   "en": "the bedroom",
+   "pt": "o quarto"
+  },
+  {
+   "id": "c4",
+   "en": "the bathroom",
+   "pt": "o banheiro"
+  },
+  {
+   "id": "c5",
+   "en": "There is a table",
+   "pt": "Há uma mesa / Tem uma mesa",
+   "note": "“There is” para um; “there are” para vários."
+  },
+  {
+   "id": "c6",
+   "en": "There are two windows",
+   "pt": "Há duas janelas"
+  },
+  {
+   "id": "c7",
+   "en": "Where is the key?",
+   "pt": "Onde está a chave?"
+  },
+  {
+   "id": "c8",
+   "en": "in the backyard",
+   "pt": "no quintal"
+  },
+  {
+   "id": "c9",
+   "en": "the door",
+   "pt": "a porta"
+  },
+  {
+   "id": "c10",
+   "en": "Dinner is ready",
+   "pt": "O jantar está pronto"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "maria",
+   "en": "Dad is in the kitchen.",
+   "pt": "O papai está na cozinha."
+  },
+  {
+   "id": "s2",
+   "who": "davi",
+   "en": "There is a table in the kitchen.",
+   "pt": "Há uma mesa na cozinha."
+  },
+  {
+   "id": "s3",
+   "who": "maria",
+   "en": "There are two windows in the bedroom.",
+   "pt": "Há duas janelas no quarto."
+  },
+  {
+   "id": "s4",
+   "who": "gabriel",
+   "en": "Where is the key, Maria?",
+   "pt": "Onde está a chave, Maria?"
+  },
+  {
+   "id": "s5",
+   "who": "liz",
+   "en": "The dog is in the backyard!",
+   "pt": "O cachorro está no quintal!"
+  },
+  {
+   "id": "s6",
+   "who": "maria",
+   "en": "The bathroom is clean.",
+   "pt": "O banheiro está limpo."
+  },
+  {
+   "id": "s7",
+   "who": "gabriel",
+   "en": "There are three bedrooms in our house.",
+   "pt": "Há três quartos na nossa casa.",
+   "alt": [
+    "Our house has three bedrooms."
+   ]
+  },
+  {
+   "id": "s8",
+   "who": "davi",
+   "en": "The key is on the table.",
+   "pt": "A chave está em cima da mesa.",
+   "alt": [
+    "The key is on top of the table."
+   ]
+  },
+  {
+   "id": "s9",
+   "who": "gabriel",
+   "en": "Close the door, please.",
+   "pt": "Feche a porta, por favor.",
+   "alt": [
+    "Please close the door."
+   ]
+  },
+  {
+   "id": "s10",
+   "who": "maria",
+   "en": "The living room is big and warm.",
+   "pt": "A sala é grande e aconchegante."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Onde está a chave?",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "gabriel",
+     "en": "Maria, where is the car key?",
+     "pt": "Maria, onde está a chave do carro?"
+    },
+    {
+     "who": "maria",
+     "en": "Is it in the kitchen?",
+     "pt": "Está na cozinha?"
+    },
+    {
+     "who": "gabriel",
+     "en": "No. There is only bread on the table.",
+     "pt": "Não. Só há pão em cima da mesa."
+    },
+    {
+     "who": "davi",
+     "en": "Dad, there is a key in the bathroom!",
+     "pt": "Papai, há uma chave no banheiro!"
+    },
+    {
+     "who": "gabriel",
+     "en": "In the bathroom? Thank you, my son!",
+     "pt": "No banheiro? Obrigado, meu filho!"
+    },
+    {
+     "who": "maria",
+     "en": "Every key has a home, Gabriel.",
+     "pt": "Toda chave tem o seu lugar, Gabriel."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "A visita à casa nova",
+  "lines": [
+   {
+    "who": "maria",
+    "en": "Welcome to our house! This is the living room.",
+    "pt": "Bem-vindos à nossa casa! Esta é a sala."
+   },
+   {
+    "who": "davi",
+    "en": "And there is a big kitchen for Dad!",
+    "pt": "E há uma cozinha grande para o papai!"
+   },
+   {
+    "who": "maria",
+    "en": "There are three bedrooms and two bathrooms.",
+    "pt": "Há três quartos e dois banheiros."
+   },
+   {
+    "who": "liz",
+    "en": "And there is a tree in the backyard!",
+    "pt": "E há uma árvore no quintal!"
+   },
+   {
+    "who": "gabriel",
+    "en": "The kitchen is my favorite room.",
+    "pt": "A cozinha é o meu cômodo favorito."
+   },
+   {
+    "who": "maria",
+    "en": "Of course, Chef!",
+    "pt": "Claro, Chef!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Quantos quartos há na casa?",
+    "options": [
+     "Três",
+     "Dois",
+     "Quatro"
+    ],
+    "answer": "Três",
+    "lang": "pt"
+   },
+   {
+    "q": "O que há no quintal?",
+    "options": [
+     "Uma árvore",
+     "Uma piscina",
+     "Um carro"
+    ],
+    "answer": "Uma árvore",
+    "lang": "pt"
+   },
+   {
+    "q": "Qual é o cômodo favorito de Gabriel?",
+    "options": [
+     "A cozinha",
+     "A sala",
+     "O quarto"
+    ],
+    "answer": "A cozinha",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Noite sem Luz",
+  "icon": "🔦",
+  "cast": [
+   "liz",
+   "maria",
+   "gabriel",
+   "davi"
+  ],
+  "intro": "A luz acaba bem na hora do jantar. A casa fica escura, mas a família conhece cada canto.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "liz",
+      "en": "Mom! The house is dark!",
+      "pt": "Mamãe! A casa está escura!"
+     },
+     {
+      "who": "maria",
+      "en": "No problem, my dear. I am here.",
+      "pt": "Não tem problema, querida. Eu estou aqui."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que aconteceu?",
+     "options": [
+      "Acabou a luz",
+      "O jantar queimou",
+      "Alguém bateu à porta"
+     ],
+     "answer": "Acabou a luz",
+     "lang": "pt",
+     "why": "“The house is dark”: a casa está escura."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gabriel",
+      "en": "Davi, where is the flashlight?",
+      "pt": "Davi, onde está a lanterna?"
+     },
+     {
+      "who": "davi",
+      "en": "There is one in my bedroom, Dad.",
+      "pt": "Há uma no meu quarto, papai."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Há duas velas na gaveta. Como Maria diz isso?",
+     "options": [
+      "There are two candles here.",
+      "There is two candles here.",
+      "They are two candles here."
+     ],
+     "answer": "There are two candles here.",
+     "lang": "en",
+     "why": "Duas velas: “There are”."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gabriel",
+      "en": "Good! Dinner is ready, and there are candles.",
+      "pt": "Ótimo! O jantar está pronto, e há velas."
+     },
+     {
+      "who": "maria",
+      "en": "A dinner with candles! How nice!",
+      "pt": "Um jantar à luz de velas! Que lindo!"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "A família transformou um problema em quê?",
+     "options": [
+      "Num momento especial",
+      "Numa briga",
+      "Numa desculpa para dormir"
+     ],
+     "answer": "Num momento especial",
+     "lang": "pt",
+     "why": "O que faz a festa não é a luz: é estar junto."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "liz",
+      "en": "Look! The light is back!",
+      "pt": "Olhem! A luz voltou!"
+     },
+     {
+      "who": "davi",
+      "en": "No, Dad! Please, keep the candles!",
+      "pt": "Não, papai! Por favor, deixe as velas!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que Davi quer quando a luz volta?",
+     "options": [
+      "Continuar à luz de velas",
+      "Ir dormir",
+      "Ligar a televisão"
+     ],
+     "answer": "Continuar à luz de velas",
+     "lang": "pt",
+     "why": "Ele gostou tanto do momento que não quer que acabe."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "gabriel",
+  "ask": "Hello! Welcome to our house. Where is Maria?",
+  "askPt": "Olá! Bem-vindo à nossa casa. Onde está a Maria?",
+  "model": "She is in the kitchen.",
+  "modelPt": "Ela está na cozinha.",
+  "accept": [
+   "She is in the kitchen.",
+   "She is in the living room.",
+   "Maria is in the kitchen."
+  ],
+  "turns": [
+   {
+    "ask": "Good. And how many bedrooms are there in your house?",
+    "askPt": "Ótimo. E quantos quartos há na sua casa?",
+    "model": "There are three bedrooms.",
+    "modelPt": "Há três quartos.",
+    "accept": [
+     "There are three bedrooms.",
+     "There are two bedrooms.",
+     "There is one bedroom."
+    ]
+   },
+   {
+    "ask": "Is there a backyard?",
+    "askPt": "Há um quintal?",
+    "model": "Yes, there is a big backyard.",
+    "modelPt": "Há, sim, um quintal grande.",
+    "accept": [
+     "Yes, there is a big backyard.",
+     "Yes, there is.",
+     "No, there is not."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w50",
+ "tips": [
+  "short_i",
+  "th_voiced",
+  "final_consonant"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que cuida da casa porque sabe que ela guarda as pessoas que ama.",
+  "presupposition": "Quando você caminhar pela sua casa hoje, vai notar que cada cômodo já tem nome em inglês.",
+  "futurePacing": [
+   "Imagine-se abrindo a porta para um visitante de outro país.",
+   "Mostre a sala e diga: “Welcome! This is the living room.”",
+   "Veja como ele se sente à vontade na sua casa."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Um passeio pela casa",
+   "objective": "Dizer o nome dos cômodos e onde cada um está.",
+   "intro": "Quando você concluir estes 3 minutos, vai andar pela sua casa em inglês.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Você quer saber onde fica a chave. O que pergunta?",
+     "options": [
+      "Where is the key?",
+      "Who is the key?",
+      "What time is the key?"
+     ],
+     "answer": "Where is the key?",
+     "explain": "“Where” pergunta por lugar.",
+     "speak": "Where is the key?"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Na sala há quatro cadeiras. Como você diz?",
+     "options": [
+      "There are four chairs",
+      "There is four chairs",
+      "They are four chairs"
+     ],
+     "answer": "There are four chairs",
+     "explain": "Vários: “There are”.",
+     "speak": "There are four chairs"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "O que há em cada cômodo",
+   "objective": "Usar “there is” e “there are”.",
+   "intro": "Quando você olhar em volta, vai começar a pensar: “There is a window here”.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "There is, there are",
+     "body": "Em português dizemos “há” ou “tem”. Em inglês:\nThere is a table. = Há uma mesa. (um)\nThere are two windows. = Há duas janelas. (vários)\nIs there a key here? = Há uma chave aqui?",
+     "examples": [
+      "s2",
+      "s3",
+      "s1"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "is",
+     "options": [
+      "is",
+      "are",
+      "am"
+     ],
+     "explain": "Uma mesa só: “There is”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "are",
+     "options": [
+      "are",
+      "is",
+      "be"
+     ],
+     "explain": "Duas janelas: “There are”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "in",
+     "options": [
+      "in",
+      "at",
+      "on"
+     ],
+     "explain": "Dentro de um cômodo: “in the kitchen”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "A visita à casa nova",
+   "objective": "Achar os detalhes importantes sem ler nada.",
+   "intro": "Quando você fechar os olhos e ouvir, vai perceber que já separa cada palavra.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s6"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Onde está a chave?",
+   "objective": "Usar as novas expressões dentro de um diálogo real.",
+   "intro": "Quando você chegar à última fala, estas pessoas já vão parecer vizinhas suas.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Dizer as frases do nível em voz alta, sem ler por letras.",
+   "intro": "Quando você imitar a música da frase, e não só as palavras, vai soar muito mais natural.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Living” tem I curto, quase um “ê” rápido. “Kitchen” também: “kêtchen”. Não estique o som.",
+     "tip": "short_i"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Noite sem Luz",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Alguém pergunta pelo seu pai, que está cozinhando. O que você diz?",
+     "options": [
+      "He is in the kitchen.",
+      "He is in the bathroom.",
+      "There are the kitchen."
+     ],
+     "answer": "He is in the kitchen.",
+     "explain": "Quem cozinha está “in the kitchen”.",
+     "speak": "He is in the kitchen."
+    },
+    {
+     "kind": "fill",
+     "ref": "s7",
+     "blank": "There",
+     "options": [
+      "There",
+      "They",
+      "These"
+     ],
+     "explain": "Para dizer o que existe: “There are…”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s7"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

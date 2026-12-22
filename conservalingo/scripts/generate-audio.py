@@ -1,105 +1,216 @@
 #!/usr/bin/env python3
-"""Gera as vozes neurais em inglês (Piper) pré-gravadas do app.
+"""Grava as vozes em inglês do app com o Kokoro-82M (Apache 2.0: uso comercial liberado).
 
-Uso: python scripts/generate-audio.py <pasta_com_modelos_piper>
-(roda antes `npx tsx scripts/audio-jobs.ts`, que lista cada texto em inglês que o app pode falar)
-Modelos esperados: en_US-ryan-high.onnx (voz masculina) e en_US-amy-medium.onnx (voz feminina).
-Saída: src/audio/clips/*.m4a e src/audio/manifest.ts (chave "voz|velocidade|texto" -> arquivo).
-Só o texto em INGLÊS é pré-gravado; português é falado pelo aparelho em pt-BR (ver src/engine/audio.ts).
+Uso:
+  npx tsx scripts/audio-jobs.ts                         # lista todo texto que o app fala (por pacote)
+  python scripts/generate-audio.py [--workers 4]        # grava só o que falta e refaz os índices
+  python scripts/generate-audio.py --index-only         # só refaz src/audio/packs/*
+
+Cada personagem tem voz própria (scripts/voices.json). Falas curtas são sintetizadas em grupo (o modelo rende melhor)
+e cortadas nos silêncios com os tempos reais de cada fonema, que também dão o instante exato de cada palavra.
+Saída: src/audio/clips/*.ogg (Opus) e src/audio/packs/*.ts (um índice por nível, carregado só quando preciso).
 """
-import hashlib, json, re, subprocess, sys, tempfile, wave
-import numpy as np
+import argparse, hashlib, json, os, re, subprocess, sys, unicodedata
 from pathlib import Path
-from piper import PiperVoice, SynthesisConfig
+import multiprocessing as mp
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "src/data"
-OUT = ROOT / "src/audio/clips"
-models = Path(sys.argv[1])
-VOICES = {"M": "en_US-ryan-high.onnx", "F": "en_US-amy-medium.onnx"}
-SLOW = 1.9  # length_scale: maior = mais devagar (alonga fonemas, mantém o tom)
+CLIPS = ROOT / "src/audio/clips"
+PACKS = ROOT / "src/audio/packs"
+JOBS = ROOT / "scripts/audio-jobs.json"
+CACHE = ROOT / "scripts/audio-cache.json"       # arquivo -> [duração_ms, [início de cada palavra em ms]]
+CAST = {k: v for k, v in json.loads((ROOT / "scripts/voices.json").read_text()).items() if k != "_"}
+SAY = {k: v for k, v in json.loads((ROOT / "scripts/pronounce.json").read_text()).items() if k != "_"}
+SR = 24000
+FRAME = 600                                      # amostras por quadro de duração do Kokoro
+BITRATE = "16k"
+MASTERS = os.environ.get("TL_MASTERS")          # pasta opcional para as matrizes em FLAC
+MAX_PS = 230                                     # fonemas por grupo
+TERMINAL = ".!?…"
 
-# A lista de trechos vem do próprio motor do app (scripts/audio-jobs.ts), para nunca faltar um clipe que o app pede.
-subprocess.run(["npx", "tsx", "scripts/audio-jobs.ts"], cwd=ROOT, check=True)
-jobs = {tuple(j): 1 for j in json.loads((ROOT / "scripts/audio-jobs.json").read_text())}  # (voz, velocidade, texto)
+def sig(voice):
+    return json.dumps(CAST[voice], sort_keys=True)
 
-OUT.mkdir(parents=True, exist_ok=True)
-loaded = {v: PiperVoice.load(models / f) for v, f in VOICES.items()}
-manifest = {}
-CACHE = ROOT / "src/audio/marks.cache.json"
-cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
-marks = {}  # chave -> início (ms) de cada palavra do texto (para mostrar/realçar palavra a palavra)
-SKIP = set("ˈˌːˑ,.;:!?—-\"'()")
-PAUSE = {",": 2.0, ";": 2.0, ":": 2.0, ".": 4.0, "!": 4.0, "?": 4.0}
+def clip_name(voice, text):
+    return hashlib.sha1(f"{voice}|{sig(voice)}|{text}".encode()).hexdigest()[:12] + ".ogg"
 
-def word_marks(text, chunks, sr):
-    """Estima o início de cada palavra: duração real de cada frase (Piper) repartida por nº de fonemas + pausas."""
-    toks = text.split()
-    groups = []  # por chunk: lista de (peso, pausa)
-    for ch in chunks:
-        for g in "".join(ch["ph"]).split(" "):
-            if not g: continue
-            w = sum(1 for c in g if c not in SKIP) or 1
-            groups.append((ch["i"], w, PAUSE.get(g[-1], 0.0)))
-    if len(groups) != len(toks):  # fallback: letras
-        groups = [(0, max(1, len(re.sub(r"\W", "", t))), PAUSE.get(t[-1], 0.0)) for t in toks]
-        chunks = [{"i": 0, "n": sum(c["n"] for c in chunks)}]
-    starts = []; t0 = 0
-    for ch in chunks:
-        gs = [g for g in groups if g[0] == ch["i"]]
-        total = sum(w + p for _, w, p in gs) or 1
-        # a pausa final da frase fica no fim do trecho (não conta para a próxima palavra)
-        acc = 0.0
-        for _, w, p in gs:
-            starts.append(t0 + ch["n"] * acc / total)
-            acc += w + p
-        t0 += ch["n"]
-    return starts
+def spoken(text):
+    """Texto entregue ao sintetizador (aspas curvas e travessões viram pontuação simples)."""
+    t = unicodedata.normalize("NFC", text).replace("’", "'").replace("“", "").replace("”", "").replace('"', "").replace(" — ", ", ").replace("–", "-")
+    t = t.strip()
+    if t and t[-1] not in TERMINAL:
+        t = t.rstrip(",;:") + "."
+    return t
 
-for (voice, speed, text) in sorted(jobs):
-    key = f"{voice}|{speed}|{text}"
-    name = hashlib.sha1(key.encode()).hexdigest()[:12] + ".m4a"
-    manifest[key] = name
-    dest = OUT / name
-    if dest.exists() and key in cache:
-        marks[key] = cache[key]; continue
-    cfg = SynthesisConfig(length_scale=SLOW if speed == "s" else 1.0, noise_scale=0.6, noise_w_scale=0.7)
-    chunks = []; audio = []; sr = 22050
-    for i, ch in enumerate(loaded[voice].synthesize(text, cfg)):
-        sr = ch.sample_rate
-        audio.append(ch.audio_float_array)
-        chunks.append({"i": i, "ph": ch.phonemes, "n": len(ch.audio_float_array)})
-    full = np.concatenate(audio)
-    loud = np.nonzero(np.abs(full) > 0.0032)[0]
-    lead = int(loud[0]) if len(loud) else 0
-    st = [max(0, int(round((x - lead) / sr * 1000))) for x in word_marks(text, chunks, sr)]
-    marks[key] = st
-    if len(marks) % 100 == 0: CACHE.write_text(json.dumps({**cache, **marks}))
-    with tempfile.NamedTemporaryFile(suffix=".wav") as tmp:
-        with wave.open(tmp.name, "wb") as wf:
-            wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
-            wf.writeframes(np.clip(full * 32767, -32767, 32767).astype(np.int16).tobytes())
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp.name, "-ac", "1", "-ar", "24000",
-                        "-af", "silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse,apad=pad_dur=0.08",
-                        "-c:a", "aac", "-b:a", "40k", str(dest)], check=True)
+# ───────────────────────── processo de síntese ─────────────────────────
+_S = {}
+def _init(threads):
+    import warnings; warnings.filterwarnings("ignore")
+    import torch
+    torch.set_num_threads(threads)
+    from kokoro import KPipeline
+    pipe = KPipeline(lang_code="a", repo_id="hexgrad/Kokoro-82M")
+    for w, ps in SAY.items():
+        pipe.g2p.lexicon.golds[w] = ps
+        pipe.g2p.lexicon.golds[w.lower()] = ps
+    _S["pipe"] = pipe; _S["torch"] = torch; _S["mix"] = {}
 
-CACHE.write_text(json.dumps(marks))
+def _voice(v):
+    if v not in _S["mix"]:
+        _S["mix"][v] = sum(w * _S["pipe"].load_single_voice(n) for n, w in CAST[v]["mix"].items())
+    return _S["mix"][v]
 
-# remove clipes órfãos
-for f in OUT.glob("*.m4a"):
-    if f.name not in manifest.values(): f.unlink()
+def phon(text):
+    """Fonemas do texto e, para cada palavra escrita (separada por espaço), a posição onde ela começa."""
+    pipe = _S["pipe"]; vocab = pipe.model.vocab
+    words = spoken(text).split()
+    out = ""; starts = []
+    _, toks = pipe.g2p(" ".join(words))
+    group = ""; groups = []
+    for t in toks:
+        group += "".join(c for c in (t.phonemes or "") if c in vocab)
+        if t.whitespace:
+            groups.append(group); group = ""
+    groups.append(group)
+    if len(groups) != len(words):                 # o G2P juntou/separou palavras: faz uma a uma
+        groups = []
+        for w in words:
+            _, tk = pipe.g2p(w)
+            groups.append("".join(c for t in tk for c in (t.phonemes or "") if c in vocab))
+    for g in groups:
+        if out: out += " "
+        starts.append(len(out)); out += g
+    return out, starts
 
-lines = ["// GERADO por scripts/generate-audio.py — não editar à mão.",
-         "/* eslint-disable */",
-         "export const clips: Record<string, number> = {"]
-for k, n in sorted(manifest.items()):
-    lines.append(f"  {json.dumps(k, ensure_ascii=False)}: require('./clips/{n}'),")
-lines.append("};")
-lines.append("")
-lines.append("/** início (ms) de cada palavra, por chave de clipe */")
-lines.append("export const marks: Record<string, number[]> = {")
-for k, v in sorted(marks.items()):
-    lines.append(f"  {json.dumps(k, ensure_ascii=False)}: {json.dumps(v)},")
-lines.append("};")
-(ROOT / "src/audio/manifest.ts").write_text("\n".join(lines) + "\n")
-print(f"{len(manifest)} clipes, {sum(p.stat().st_size for p in OUT.glob('*.m4a'))/1e6:.1f} MB")
+def _synth(ps, voice, speed):
+    pack = _voice(voice)
+    r = _S["pipe"].model(ps, pack[min(len(ps), 510) - 1], speed, return_output=True)
+    return r.audio.numpy(), r.pred_dur.numpy()
+
+def _finish(voice, text, audio, marks, dest):
+    """Corta silêncio, aplica o timbre, normaliza o volume e grava em Opus. Devolve (duração, marcas)."""
+    import numpy as np
+    from scipy.signal import resample_poly
+    s = CAST[voice]["shift"]
+    if abs(s - 1) > 1e-3:
+        audio = resample_poly(audio, 100, int(round(100 * s))); marks = [m / s for m in marks]
+    env = np.abs(audio); peak = env.max() or 1
+    k = SR // 200
+    smooth = np.convolve(env, np.ones(k) / k, "same")
+    on = np.nonzero(smooth > peak * 0.012)[0]
+    a = max(0, on[0] - int(0.025 * SR)) if len(on) else 0
+    b = min(len(audio), on[-1] + int(0.07 * SR)) if len(on) else len(audio)
+    audio = audio[a:b].astype(np.float64)
+    voiced = np.abs(audio) > np.abs(audio).max() * 0.05
+    rms = np.sqrt((audio[voiced] ** 2).mean()) if voiced.any() else 1
+    audio = audio * min(0.135 / rms, 0.94 / (np.abs(audio).max() or 1) * 1.35)
+    audio = np.tanh(audio * 1.02)                 # limita picos sem estalar
+    f = int(0.006 * SR); audio[:f] *= np.linspace(0, 1, f); audio[-f:] *= np.linspace(1, 0, f)
+    audio = np.concatenate([audio, np.zeros(int(0.05 * SR))])
+    if MASTERS:                                   # matriz sem perda: permite trocar de codec sem regravar
+        import soundfile as sf
+        sf.write(str(Path(MASTERS) / (dest.stem + ".flac")), audio.astype(np.float32), SR, subtype="PCM_16")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "pipe:0", "-c:a", "libopus", "-b:a", BITRATE,
+                    "-vbr", "on", "-application", "voip", "-frame_duration", "60", "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact", str(dest)],
+                   input=audio.astype(np.float32).tobytes(), check=True)
+    n = len(text.split())
+    ms = [int(max(0, round((m - a) / SR * 1000))) for m in marks][:n]
+    return [int(len(audio) / SR * 1000), ms]
+
+def run_group(args):
+    """Sintetiza um grupo de falas da mesma voz e corta uma a uma."""
+    voice, texts = args
+    import numpy as np
+    c = CAST[voice]; speed = c["speed"] / c["shift"]
+    items = []; ps = ""
+    for t in texts:
+        p, st = phon(t)
+        if ps: ps += " "
+        items.append((t, len(ps), len(ps) + len(p), [len(ps) + x for x in st])); ps += p
+    audio, dur = _synth(ps, voice, speed)
+    edge = np.concatenate([[0], np.cumsum(dur)]) * FRAME   # edge[i+1] = início do i-ésimo fonema
+    at = lambda i: int(min(edge[i + 1], len(audio)))
+    k = SR // 100
+    smooth = np.convolve(np.abs(audio), np.ones(k) / k, "same")
+    cuts = [0]
+    for (_, _, e0, _), (_, s1, _, _) in zip(items, items[1:]):
+        lo, hi = at(e0 - 1), max(at(e0 - 1) + 240, at(s1))   # do ponto final até o 1º fonema da próxima fala
+        cuts.append(lo + int(np.argmin(smooth[lo:hi])))
+    cuts.append(len(audio))
+    out = {}
+    for (t, _, _, st), a, b in zip(items, cuts, cuts[1:]):
+        name = clip_name(voice, t)
+        out[name] = _finish(voice, t, audio[a:b], [at(x) - a for x in st], CLIPS / name)
+    return out
+
+def group(voice, texts):
+    """Agrupa falas curtas até ~MAX_PS fonemas (estimado pelas letras)."""
+    cur = []; size = 0
+    for t in texts:
+        n = len(t) + 3
+        if cur and (size + n > MAX_PS or len(cur) >= 10):
+            yield voice, cur; cur = []; size = 0
+        cur.append(t); size += n
+    if cur: yield voice, cur
+
+def write_packs(packs, cache):
+    PACKS.mkdir(parents=True, exist_ok=True)
+    keep = {"index.ts"}
+    q = lambda s: json.dumps(s, ensure_ascii=False)
+    total = 0
+    for pack, jobs in packs.items():
+        rows = []
+        for v, t, *key in jobs:
+            n = clip_name(v, t)
+            if n not in cache: continue
+            rows.append(f"  {q(v + '|' + (key[0] if key else t))}: [require('../clips/{n}'), {json.dumps(cache[n][1], separators=(',', ':'))}, {cache[n][0]}],")
+        total += len(rows); keep.add(f"{pack}.ts")
+        (PACKS / f"{pack}.ts").write_text("// GERADO por scripts/generate-audio.py — não editar à mão.\nimport type { Pack } from './index';\nconst pack: Pack = {\n" + "\n".join(rows) + "\n};\nexport default pack;\n")
+    names = sorted(packs)
+    (PACKS / "index.ts").write_text(
+        "// GERADO por scripts/generate-audio.py — não editar à mão.\n"
+        "/** [clipe, início (ms) de cada palavra, duração (ms)] */\nexport type Clip = [number, number[], number];\n"
+        "/** 'voz|texto' → clipe. Cada pacote só é carregado quando o app precisa dele. */\nexport type Pack = Record<string, Clip>;\n"
+        "export const PACKS: Record<string, () => Pack> = {\n" + "\n".join(f"  {q(n)}: () => require('./{n}').default," for n in names) + "\n};\n")
+    for f in PACKS.glob("*.ts"):
+        if f.name not in keep: f.unlink()
+    return total
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--index-only", action="store_true")
+    ap.add_argument("--redo", nargs="*", default=[], help="nomes de clipes para refazer individualmente")
+    a = ap.parse_args()
+    packs = json.loads(JOBS.read_text())
+    cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
+    CLIPS.mkdir(parents=True, exist_ok=True)
+    want = {}
+    for jobs in packs.values():
+        for v, t, *_ in jobs: want[clip_name(v, t)] = (v, t)
+    todo = {}
+    solo = []
+    for n, (v, t) in want.items():
+        if n in a.redo: solo.append((v, [t]))
+        elif n not in cache or not (CLIPS / n).exists(): todo.setdefault(v, []).append(t)
+    if not a.index_only and (todo or solo):
+        groups = solo + [g for v, ts in todo.items() for g in group(v, sorted(ts, key=lambda x: (-len(x) // 40, x)))]
+        print(f"{sum(len(g[1]) for g in groups)} falas em {len(groups)} grupos", flush=True)
+        ctx = mp.get_context("spawn")
+        with ctx.Pool(a.workers, initializer=_init, initargs=(1,)) as pool:
+            for i, res in enumerate(pool.imap_unordered(run_group, groups), 1):
+                cache.update(res)
+                if i % 40 == 0 or i == len(groups):
+                    CACHE.write_text(json.dumps(cache, separators=(",", ":"), sort_keys=True))
+                    print(f"{i}/{len(groups)} grupos", flush=True)
+    # remove clipes que ninguém mais usa
+    for f in CLIPS.glob("*"):
+        if f.name not in want: f.unlink()
+    cache = {n: cache[n] for n in sorted(want) if n in cache}
+    CACHE.write_text(json.dumps(cache, separators=(",", ":"), sort_keys=True))
+    total = write_packs(packs, cache)
+    size = sum(f.stat().st_size for f in CLIPS.glob("*.ogg"))
+    print(f"✔ {len(cache)} clipes · {sum(c[0] for c in cache.values())/3.6e6:.2f} h · {size/1e6:.1f} MB · {total} entradas em {len(packs)} pacotes")
+
+if __name__ == "__main__":
+    main()

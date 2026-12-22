@@ -1,0 +1,774 @@
+{
+ "id": "L009",
+ "number": 9,
+ "origin": "autoral",
+ "title": "Gratidão à Mesa",
+ "grammar": "Agradecer por algo com thank you for…; Let us…; possessivo our.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Let us give thanks",
+   "pt": "Demos graças",
+   "note": "“Let us” é a forma solene de “let's”."
+  },
+  {
+   "id": "c2",
+   "en": "thank you for this food",
+   "pt": "obrigado por este alimento",
+   "note": "“Thank you for” + o motivo."
+  },
+  {
+   "id": "c3",
+   "en": "We are grateful",
+   "pt": "Somos gratos"
+  },
+  {
+   "id": "c4",
+   "en": "our daily bread",
+   "pt": "o pão nosso de cada dia"
+  },
+  {
+   "id": "c5",
+   "en": "Amen",
+   "pt": "Amém",
+   "note": "Pronuncia-se “eimén” ou “amén”."
+  },
+  {
+   "id": "c6",
+   "en": "Bless this family",
+   "pt": "Abençoa esta família"
+  },
+  {
+   "id": "c7",
+   "en": "every day",
+   "pt": "todos os dias"
+  },
+  {
+   "id": "c8",
+   "en": "God is good",
+   "pt": "Deus é bom"
+  },
+  {
+   "id": "c9",
+   "en": "hands together",
+   "pt": "mãos juntas"
+  },
+  {
+   "id": "c10",
+   "en": "before dinner",
+   "pt": "antes do jantar"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "maria",
+   "en": "Let us give thanks before dinner.",
+   "pt": "Demos graças antes do jantar."
+  },
+  {
+   "id": "s2",
+   "who": "gabriel",
+   "en": "Thank you, Lord, for this food.",
+   "pt": "Obrigado, Senhor, por este alimento."
+  },
+  {
+   "id": "s3",
+   "who": "davi",
+   "en": "Thank you for my family.",
+   "pt": "Obrigado pela minha família."
+  },
+  {
+   "id": "s4",
+   "who": "maria",
+   "en": "We are grateful every day.",
+   "pt": "Somos gratos todos os dias.",
+   "alt": [
+    "Every day we are grateful."
+   ]
+  },
+  {
+   "id": "s5",
+   "who": "liz",
+   "en": "God is good. Amen!",
+   "pt": "Deus é bom. Amém!"
+  },
+  {
+   "id": "s6",
+   "who": "gabriel",
+   "en": "Our daily bread is a gift.",
+   "pt": "O pão nosso de cada dia é um presente."
+  },
+  {
+   "id": "s7",
+   "who": "maria",
+   "en": "Hands together, please, Liz.",
+   "pt": "Mãos juntas, por favor, Liz."
+  },
+  {
+   "id": "s8",
+   "who": "davi",
+   "en": "I am grateful for my friends.",
+   "pt": "Sou grato pelos meus amigos.",
+   "alt": [
+    "I'm thankful for my friends."
+   ]
+  },
+  {
+   "id": "s9",
+   "who": "gabriel",
+   "en": "Bless this family, Lord.",
+   "pt": "Abençoa esta família, Senhor."
+  },
+  {
+   "id": "s10",
+   "who": "maria",
+   "en": "There is food on the table and love at home.",
+   "pt": "Há comida na mesa e amor em casa."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Antes do jantar",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "maria",
+     "en": "Dinner is ready. Hands together, please.",
+     "pt": "O jantar está pronto. Mãos juntas, por favor."
+    },
+    {
+     "who": "gabriel",
+     "en": "Let us give thanks. Davi, are you ready?",
+     "pt": "Demos graças. Davi, você está pronto?"
+    },
+    {
+     "who": "davi",
+     "en": "Yes, Dad. Thank you, Lord, for this food.",
+     "pt": "Sim, papai. Obrigado, Senhor, por este alimento."
+    },
+    {
+     "who": "liz",
+     "en": "And thank you for the chicken!",
+     "pt": "E obrigada pelo frango!"
+    },
+    {
+     "who": "maria",
+     "en": "And bless the hands of the cook.",
+     "pt": "E abençoa as mãos do cozinheiro."
+    },
+    {
+     "who": "gabriel",
+     "en": "Amen! Let's eat.",
+     "pt": "Amém! Vamos comer."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Três motivos",
+  "lines": [
+   {
+    "who": "gabriel",
+    "en": "Children, let us say three thank-yous.",
+    "pt": "Crianças, vamos dizer três “obrigados”."
+   },
+   {
+    "who": "davi",
+    "en": "Thank you for my school.",
+    "pt": "Obrigado pela minha escola."
+   },
+   {
+    "who": "liz",
+    "en": "Thank you for my dog!",
+    "pt": "Obrigada pelo meu cachorro!"
+   },
+   {
+    "who": "maria",
+    "en": "Thank you for this family.",
+    "pt": "Obrigada por esta família."
+   },
+   {
+    "who": "gabriel",
+    "en": "Very good. God is good every day.",
+    "pt": "Muito bem. Deus é bom todos os dias."
+   },
+   {
+    "who": "davi",
+    "en": "Dad, that is four!",
+    "pt": "Papai, foram quatro!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Pelo que Davi agradece?",
+    "options": [
+     "Pela escola",
+     "Pelo cachorro",
+     "Pelo jantar"
+    ],
+    "answer": "Pela escola",
+    "lang": "pt"
+   },
+   {
+    "q": "Quem agradece pelo cachorro?",
+    "options": [
+     "Liz",
+     "Maria",
+     "Davi"
+    ],
+    "answer": "Liz",
+    "lang": "pt"
+   },
+   {
+    "q": "O que Davi percebe no fim?",
+    "options": [
+     "Que eles passaram de três",
+     "Que esqueceram a Liz",
+     "Que a comida esfriou"
+    ],
+    "answer": "Que eles passaram de três",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Pão do Vizinho",
+  "icon": "🍞",
+  "cast": [
+   "maria",
+   "gabriel",
+   "davi",
+   "liz"
+  ],
+  "intro": "Falta pouco para o jantar quando alguém bate à porta. A mesa é simples, mas o coração é grande.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "maria",
+      "en": "There is only one bread today, Gabriel.",
+      "pt": "Só há um pão hoje, Gabriel."
+     },
+     {
+      "who": "gabriel",
+      "en": "It is good bread, and we are grateful.",
+      "pt": "É um bom pão, e somos gratos."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Como está a mesa hoje?",
+     "options": [
+      "Simples, com um só pão",
+      "Cheia de doces",
+      "Vazia"
+     ],
+     "answer": "Simples, com um só pão",
+     "lang": "pt",
+     "why": "“Only one bread”: só um pão."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "davi",
+      "en": "Dad, Mr. Lima is at the door. He is alone.",
+      "pt": "Papai, o senhor Lima está na porta. Ele está sozinho."
+     },
+     {
+      "who": "gabriel",
+      "en": "Good evening, neighbor! Please, come in.",
+      "pt": "Boa noite, vizinho! Por favor, entre."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Com pouco pão, Gabriel convida mesmo assim. O que isso mostra?",
+     "options": [
+      "Que dividir vale mais que sobrar",
+      "Que ele não gosta de pão",
+      "Que ele não pensou bem"
+     ],
+     "answer": "Que dividir vale mais que sobrar",
+     "lang": "pt",
+     "why": "O pão partido alimenta duas vezes: quem recebe e quem dá."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "maria",
+      "en": "Let us give thanks. Davi, please.",
+      "pt": "Demos graças. Davi, por favor."
+     },
+     {
+      "who": "davi",
+      "en": "Thank you for this food and for our neighbor.",
+      "pt": "Obrigado por este alimento e pelo nosso vizinho."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete a oração: “Thank you ___ this bread.”",
+     "options": [
+      "for",
+      "of",
+      "to"
+     ],
+     "answer": "for",
+     "lang": "en",
+     "why": "Gratidão por algo: “thank you for”."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "liz",
+      "en": "Mom! There is a cake too! It is from Mr. Lima!",
+      "pt": "Mamãe! Há um bolo também! É do senhor Lima!"
+     },
+     {
+      "who": "maria",
+      "en": "Our daily bread, and a cake. God is good.",
+      "pt": "O pão nosso de cada dia, e um bolo. Deus é bom."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que o vizinho trouxe?",
+     "options": [
+      "Um bolo",
+      "Um pão",
+      "Um cachorro"
+     ],
+     "answer": "Um bolo",
+     "lang": "pt",
+     "why": "Quem reparte acaba recebendo."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "gabriel",
+  "ask": "Dinner is ready. Let us give thanks. Who is first?",
+  "askPt": "O jantar está pronto. Demos graças. Quem começa?",
+  "model": "Thank you, Lord, for this food.",
+  "modelPt": "Obrigado, Senhor, por este alimento.",
+  "accept": [
+   "Thank you, Lord, for this food.",
+   "Thank you for this food.",
+   "Thank you, Lord."
+  ],
+  "turns": [
+   {
+    "ask": "Very nice. And for your family?",
+    "askPt": "Muito bonito. E pela sua família?",
+    "model": "Thank you for my family.",
+    "modelPt": "Obrigado pela minha família.",
+    "accept": [
+     "Thank you for my family.",
+     "Bless my family, Lord.",
+     "Bless this family."
+    ]
+   },
+   {
+    "ask": "Are you grateful today?",
+    "askPt": "Você está grato hoje?",
+    "model": "Yes, I am grateful every day.",
+    "modelPt": "Sim, sou grato todos os dias.",
+    "accept": [
+     "Yes, I am grateful every day.",
+     "Yes, I am.",
+     "Yes, I am very grateful."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w43",
+ "tips": [
+  "th_voiceless",
+  "th_voiced",
+  "final_nasal"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que agradece antes de pedir.",
+  "presupposition": "Quando você se sentar à mesa, “thank you for this food” vai surgir com a mesma paz de sempre.",
+  "futurePacing": [
+   "Respire e pense em três coisas boas de hoje.",
+   "Diga cada uma com “Thank you for…”.",
+   "Guarde essa calma com você até a próxima refeição."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Obrigado por este pão",
+   "objective": "Agradecer antes de comer, com palavras simples.",
+   "intro": "Quando você concluir estes 3 minutos, vai poder fazer uma oração à mesa em inglês.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "A família se senta para jantar. O que o pai diz para começar a oração?",
+     "options": [
+      "Let us give thanks",
+      "Let us go home",
+      "Pass the salt"
+     ],
+     "answer": "Let us give thanks",
+     "explain": "“Let us give thanks” convida todos a agradecer.",
+     "speak": "Let us give thanks"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Como você agradece pelo presente que ganhou?",
+     "options": [
+      "Thank you for the gift",
+      "Thank you of the gift",
+      "Thank you with gift"
+     ],
+     "answer": "Thank you for the gift",
+     "explain": "Sempre “thank you for” + o motivo.",
+     "speak": "Thank you for the gift"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Obrigado por tudo",
+   "objective": "Dizer pelo que você é grato com “thank you for”.",
+   "intro": "Quando você contar três motivos de gratidão, vai notar como o dia melhora.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Thank you for…",
+     "body": "Thank you for this food. = Obrigado por este alimento.\nThank you for my family. = Obrigado pela minha família.\n“For” + o motivo da gratidão.\nLet us give thanks. = Demos graças. (convite para todos)",
+     "examples": [
+      "s3",
+      "s4",
+      "s6"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "for",
+     "options": [
+      "for",
+      "to",
+      "of"
+     ],
+     "explain": "Agradecer por algo: “thank you for”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "are",
+     "options": [
+      "are",
+      "is",
+      "am"
+     ],
+     "explain": "Com “we”, use “are”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "Our",
+     "options": [
+      "Our",
+      "We",
+      "Us"
+     ],
+     "explain": "O pão nosso: “our daily bread”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Três motivos",
+   "objective": "Captar quem fala, o que acontece e por quê.",
+   "intro": "Quando você relaxar e só escutar, vai notar que o sentido chega antes da tradução.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s9"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Antes do jantar",
+   "objective": "Prever a próxima fala, como numa conversa de verdade.",
+   "intro": "Quando você adivinhar a resposta antes de ela aparecer, vai saber que já pensa em inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Ganhar firmeza na dicção e responder de viva voz.",
+   "intro": "Quando você falar devagar e com calma, vai notar que a clareza vem sozinha.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "Repare: “thank” é um sopro (língua nos dentes, sem voz) e “this” vibra. Diga devagar: “thank… this… thank… this”.",
+     "tip": "th_voiceless"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Pão do Vizinho",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "A oração terminou. O que todos dizem?",
+     "options": [
+      "Amen.",
+      "Hello.",
+      "Excuse me."
+     ],
+     "answer": "Amen.",
+     "explain": "“Amen” encerra a oração, como em português.",
+     "speak": "Amen."
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "grateful",
+     "options": [
+      "grateful",
+      "hungry",
+      "late"
+     ],
+     "explain": "Quem agradece está “grateful”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s8"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

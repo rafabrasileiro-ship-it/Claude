@@ -1,0 +1,783 @@
+{
+ "id": "L004",
+ "number": 4,
+ "origin": "autoral",
+ "title": "Por Favor, Obrigado e Com Licença",
+ "grammar": "Expressões de cortesia: please, thank you, you're welcome, excuse me, I'm sorry; pedidos com May I…?",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Please",
+   "pt": "Por favor",
+   "note": "Pode vir no começo ou no fim do pedido."
+  },
+  {
+   "id": "c2",
+   "en": "You're welcome",
+   "pt": "De nada",
+   "note": "É a resposta para “thank you”."
+  },
+  {
+   "id": "c3",
+   "en": "Excuse me",
+   "pt": "Com licença",
+   "note": "Para passar, chamar alguém ou interromper com educação."
+  },
+  {
+   "id": "c4",
+   "en": "I am sorry",
+   "pt": "Sinto muito / Desculpe",
+   "note": "Para pedir desculpas de verdade."
+  },
+  {
+   "id": "c5",
+   "en": "May I come in?",
+   "pt": "Posso entrar?",
+   "note": "“May I” é o jeito mais educado de pedir permissão."
+  },
+  {
+   "id": "c6",
+   "en": "Thank you very much",
+   "pt": "Muito obrigado / Muito obrigada"
+  },
+  {
+   "id": "c7",
+   "en": "No problem",
+   "pt": "Sem problema",
+   "note": "Responde a um pedido de desculpas."
+  },
+  {
+   "id": "c8",
+   "en": "a glass of water",
+   "pt": "um copo de água"
+  },
+  {
+   "id": "c9",
+   "en": "after you",
+   "pt": "depois de você",
+   "note": "Para ceder a passagem."
+  },
+  {
+   "id": "c10",
+   "en": "Can you repeat, please?",
+   "pt": "Você pode repetir, por favor?"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "theo",
+   "en": "Excuse me, Sir.",
+   "pt": "Com licença, senhor.",
+   "alt": [
+    "Pardon me, Sir."
+   ]
+  },
+  {
+   "id": "s2",
+   "who": "alice",
+   "en": "May I come in, please?",
+   "pt": "Posso entrar, por favor?",
+   "alt": [
+    "Can I come in, please?"
+   ]
+  },
+  {
+   "id": "s3",
+   "who": "helena",
+   "en": "A glass of water, please.",
+   "pt": "Um copo de água, por favor."
+  },
+  {
+   "id": "s4",
+   "who": "lucas",
+   "en": "Thank you very much, Ma'am.",
+   "pt": "Muito obrigado, senhora.",
+   "alt": [
+    "Thanks a lot, Ma'am."
+   ]
+  },
+  {
+   "id": "s5",
+   "who": "helena",
+   "en": "You're welcome, Lucas.",
+   "pt": "De nada, Lucas."
+  },
+  {
+   "id": "s6",
+   "who": "miguel",
+   "en": "I am sorry, Dad.",
+   "pt": "Desculpe, papai.",
+   "alt": [
+    "Sorry, Dad."
+   ]
+  },
+  {
+   "id": "s7",
+   "who": "ayrton",
+   "en": "No problem, my son.",
+   "pt": "Sem problema, meu filho."
+  },
+  {
+   "id": "s8",
+   "who": "lucas",
+   "en": "After you, Ma'am.",
+   "pt": "Depois da senhora."
+  },
+  {
+   "id": "s9",
+   "who": "alice",
+   "en": "I am sorry. Can you repeat, please?",
+   "pt": "Desculpe. Você pode repetir, por favor?"
+  },
+  {
+   "id": "s10",
+   "who": "ayrton",
+   "en": "Excuse me. Is this your book?",
+   "pt": "Com licença. Este livro é seu?"
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Um copo de água",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "lucas",
+     "en": "Excuse me, Ma'am. May I come in?",
+     "pt": "Com licença, senhora. Posso entrar?"
+    },
+    {
+     "who": "helena",
+     "en": "Yes, please! Come in, Lucas.",
+     "pt": "Sim, por favor! Entre, Lucas."
+    },
+    {
+     "who": "lucas",
+     "en": "Thank you. A glass of water, please.",
+     "pt": "Obrigado. Um copo de água, por favor."
+    },
+    {
+     "who": "helena",
+     "en": "No problem. Here you are.",
+     "pt": "Sem problema. Aqui está."
+    },
+    {
+     "who": "lucas",
+     "en": "Thank you very much, Helena.",
+     "pt": "Muito obrigado, Helena."
+    },
+    {
+     "who": "helena",
+     "en": "You're welcome, Lucas.",
+     "pt": "De nada, Lucas."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Na biblioteca",
+  "lines": [
+   {
+    "who": "theo",
+    "en": "Excuse me, Miguel. Is this your book?",
+    "pt": "Com licença, Miguel. Este livro é seu?"
+   },
+   {
+    "who": "miguel",
+    "en": "Can you repeat, please?",
+    "pt": "Você pode repetir, por favor?"
+   },
+   {
+    "who": "theo",
+    "en": "Is this your book?",
+    "pt": "Este livro é seu?"
+   },
+   {
+    "who": "miguel",
+    "en": "Yes, it is. Thank you, Theo!",
+    "pt": "É, sim. Obrigado, Theo!"
+   },
+   {
+    "who": "theo",
+    "en": "You're welcome. May I read it too?",
+    "pt": "De nada. Posso ler também?"
+   },
+   {
+    "who": "miguel",
+    "en": "No problem. After you!",
+    "pt": "Sem problema. Você primeiro!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "O que Theo encontra?",
+    "options": [
+     "O livro de Miguel",
+     "Um copo de água",
+     "Uma chave"
+    ],
+    "answer": "O livro de Miguel",
+    "lang": "pt"
+   },
+   {
+    "q": "O que Miguel pede no começo?",
+    "options": [
+     "Que Theo repita",
+     "Que Theo saia",
+     "Que Theo espere"
+    ],
+    "answer": "Que Theo repita",
+    "lang": "pt"
+   },
+   {
+    "q": "O que acontece no fim?",
+    "options": [
+     "Miguel empresta o livro",
+     "Miguel vai para casa",
+     "Theo perde o livro"
+    ],
+    "answer": "Miguel empresta o livro",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Porta do Elevador",
+  "icon": "🚪",
+  "cast": [
+   "theo",
+   "alice",
+   "ayrton"
+  ],
+  "intro": "Theo está com pressa e esbarra num senhor no elevador. O que ele faz agora vale mais do que chegar primeiro.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "theo",
+      "en": "Mom, the elevator is here!",
+      "pt": "Mamãe, o elevador chegou!"
+     },
+     {
+      "who": "alice",
+      "en": "Wait, Theo! He is in front of you.",
+      "pt": "Espere, Theo! Ele está na sua frente."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que Theo quer fazer?",
+     "options": [
+      "Entrar depressa no elevador",
+      "Subir pela escada",
+      "Falar com o vizinho"
+     ],
+     "answer": "Entrar depressa no elevador",
+     "lang": "pt",
+     "why": "Ele vê o elevador e corre, sem olhar quem está na frente."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "theo",
+      "en": "Oh! I am sorry, Sir.",
+      "pt": "Ah! Desculpe, senhor."
+     },
+     {
+      "who": "ayrton",
+      "en": "No problem, my boy. Are you fine?",
+      "pt": "Sem problema, meu menino. Você está bem?"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Theo esbarrou sem querer. Por que é certo pedir desculpas mesmo assim?",
+     "options": [
+      "Porque o cuidado com o outro vale mais que a intenção",
+      "Porque a mãe está olhando",
+      "Porque ele vai perder o elevador"
+     ],
+     "answer": "Porque o cuidado com o outro vale mais que a intenção",
+     "lang": "pt",
+     "why": "Quem pede desculpas de coração conserta o que quebrou."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "theo",
+      "en": "Yes, Sir. After you, please.",
+      "pt": "Estou, sim, senhor. Depois do senhor, por favor."
+     },
+     {
+      "who": "ayrton",
+      "en": "Thank you very much, Theo.",
+      "pt": "Muito obrigado, Theo."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "O que Theo responde a “Thank you very much”?",
+     "options": [
+      "You're welcome, Sir.",
+      "I am sorry, Sir.",
+      "Good night, Sir."
+     ],
+     "answer": "You're welcome, Sir.",
+     "lang": "en",
+     "why": "Para “thank you”, a resposta é “you're welcome”."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "I am proud of you, my son.",
+      "pt": "Estou orgulhosa de você, meu filho."
+     },
+     {
+      "who": "theo",
+      "en": "“After you” is easy, Mom!",
+      "pt": "“After you” é fácil, mamãe!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que Theo aprendeu?",
+     "options": [
+      "Que ceder a vez é fácil e faz bem",
+      "Que é preciso chegar primeiro",
+      "Que elevadores são perigosos"
+     ],
+     "answer": "Que ceder a vez é fácil e faz bem",
+     "lang": "pt",
+     "why": "Gentileza pequena, dita na hora certa, vira hábito."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "helena",
+  "ask": "Hello! Please, come in.",
+  "askPt": "Olá! Por favor, entre.",
+  "model": "Thank you very much, Ma'am.",
+  "modelPt": "Muito obrigado, senhora.",
+  "accept": [
+   "Thank you very much, Ma'am.",
+   "Thank you, Ma'am.",
+   "Thank you very much."
+  ],
+  "turns": [
+   {
+    "ask": "A glass of water?",
+    "askPt": "Um copo de água?",
+    "model": "Yes, please. Thank you.",
+    "modelPt": "Sim, por favor. Obrigado.",
+    "accept": [
+     "Yes, please. Thank you.",
+     "Yes, please.",
+     "A glass of water, please."
+    ]
+   },
+   {
+    "ask": "Oh, I am sorry! The glass is empty.",
+    "askPt": "Ah, desculpe! O copo está vazio.",
+    "model": "No problem, Ma'am.",
+    "modelPt": "Sem problema, senhora.",
+    "accept": [
+     "No problem, Ma'am.",
+     "No problem.",
+     "It is no problem, Ma'am."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w37",
+ "tips": [
+  "th_voiceless",
+  "z_between",
+  "final_consonant"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que pede com “por favor” e agradece de verdade, até nas pequenas coisas.",
+  "presupposition": "Quando “please” e “thank you” saírem sozinhos da sua boca, vai perceber que a cortesia não tem sotaque.",
+  "futurePacing": [
+   "Imagine-se numa loja, longe de casa.",
+   "Diga sorrindo: “Excuse me. Can you repeat, please?”",
+   "Repare como a pessoa do outro lado se anima a ajudar você."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Por favor e obrigado",
+   "objective": "Pedir, agradecer e pedir licença com educação.",
+   "intro": "Quando você concluir estes 3 minutos, vai ter no bolso as palavras que abrem todas as portas.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Você precisa passar entre duas pessoas que conversam. O que diz?",
+     "options": [
+      "Excuse me",
+      "You're welcome",
+      "Good night"
+     ],
+     "answer": "Excuse me",
+     "explain": "“Excuse me” pede licença antes.",
+     "speak": "Excuse me"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Alguém lhe diz “Thank you very much”. O que você responde?",
+     "options": [
+      "You're welcome",
+      "I am sorry",
+      "Excuse me"
+     ],
+     "answer": "You're welcome",
+     "explain": "“You're welcome” é o nosso “de nada”.",
+     "speak": "You're welcome"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Pedidos com respeito",
+   "objective": "Usar “May I” e “please” para pedir qualquer coisa.",
+   "intro": "Quando você pedir com “May I”, vai notar como as pessoas respondem com um sorriso.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "As palavras que abrem portas",
+     "body": "Please = por favor\nThank you → You're welcome\nExcuse me = com licença (antes)\nI am sorry = desculpe (depois)\nMay I…? = posso…? (com todo o respeito)",
+     "examples": [
+      "s2",
+      "s6",
+      "s5"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "May",
+     "options": [
+      "May",
+      "Is",
+      "Are"
+     ],
+     "explain": "Para pedir permissão com respeito: “May I…?”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "sorry",
+     "options": [
+      "sorry",
+      "welcome",
+      "please"
+     ],
+     "explain": "Para se desculpar: “I am sorry”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "welcome",
+     "options": [
+      "welcome",
+      "sorry",
+      "water"
+     ],
+     "explain": "Resposta para “thank you”: “You're welcome”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Na biblioteca",
+   "objective": "Entender uma conversa inteira só pelo ouvido.",
+   "intro": "Quando você ouvir a conversa pela segunda vez, vai entender muito mais do que imagina.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s8"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Um copo de água",
+   "objective": "Acompanhar o diálogo e responder no momento certo.",
+   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Falar com clareza, palavra por palavra, e conversar em inglês.",
+   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Thank” e “three” pedem a língua entre os dentes e um sopro. Se sair “tank” (tanque), encoste menos a língua.",
+     "tip": "th_voiceless"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Porta do Elevador",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Você não entendeu o que o professor disse. O que diz?",
+     "options": [
+      "Can you repeat, please?",
+      "No problem, please.",
+      "After you, please."
+     ],
+     "answer": "Can you repeat, please?",
+     "explain": "“Can you repeat, please?” pede que a pessoa repita.",
+     "speak": "Can you repeat, please?"
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "please",
+     "options": [
+      "please",
+      "sorry",
+      "welcome"
+     ],
+     "explain": "Todo pedido fica melhor com “please”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s7"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s10"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

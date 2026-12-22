@@ -1,0 +1,437 @@
+=== 21 | w51 | final_consonant r_sound h_aspirated
+G Adjetivos antes do substantivo: a big blue bird; cores e tamanhos; What color is it?
+c a big brown dog | um cachorro grande e marrom | O adjetivo vem ANTES do substantivo.
+c a small white cat | um gato pequeno e branco
+c What color is it? | De que cor é?
+c The sky is blue | O céu é azul
+c a red bird | um pássaro vermelho
+c an orange butterfly | uma borboleta laranja
+c The sun is yellow | O sol é amarelo
+c black and white | preto e branco
+c God made everything | Deus fez todas as coisas
+c Look at that! | Olhe aquilo!
+s miguel I have a big brown dog. | Eu tenho um cachorro grande e marrom.
+s heloisa The sky is blue today. | O céu está azul hoje.
+s gael What color is it, Laura? | De que cor é, Laura?
+s laura It is a red bird! | É um pássaro vermelho!
+s arthur The horse is black and white. | O cavalo é preto e branco.
+s cecilia Look at the orange butterfly! | Olhe a borboleta laranja!
+s theo My small white cat sleeps all day. | Meu gatinho branco dorme o dia todo. | My little white cat sleeps all day.
+s liz The sun is yellow and warm. | O sol é amarelo e quentinho.
+s noah The green frog is in the water. | O sapo verde está na água.
+s davi God made everything beautiful. | Deus fez tudo bonito.
+N O adjetivo vem antes | Em português: um cachorro grande. // Em inglês: a big dog. // Dois adjetivos: tamanho primeiro, cor depois: a big brown dog. // O adjetivo não vai para o plural: two red birds.
+f 1 brown / browns / bird | A cor não muda e vem antes de “dog”.
+f 4 red / reds / read | “Red” é vermelho.
+f 10 made / make / makes | “God made”: Deus fez.
+f 2 blue / blew / brown | O céu é “blue”.
+x Como se diz “um cavalo grande”? | *a big horse | a horse big | big a horse | O adjetivo vem antes: a big horse.
+x Você quer saber a cor de um carro. O que pergunta? | *What color is it? | Who color is it? | How much color is it? | “What color is it?”: de que cor é?
+x Theo viu dois pássaros vermelhos. O que ele diz? | *Two red birds! | Two reds birds! | Two birds reds! | O adjetivo não vai para o plural e vem antes.
+P Em “horse” e “house”, sopre o H. Em “orange”, junte tudo em duas batidas: “ó-rinj”. | h_aspirated
+T1 As cores do mundo | Dizer cores e descrever animais. | Quando você concluir estes 3 minutos, vai ver o quintal em inglês e em cores.
+T2 Grande, marrom e peludo | Pôr o adjetivo antes do substantivo. | Quando você disser “a big brown dog”, vai sentir que a ordem inglesa já faz sentido.
+D Bichos no quintal
+miguel: Look! A big green frog! | Olhe! Um sapo verde e grande!
+heloisa: Is it a prince? | É um príncipe?
+miguel: No, Heloísa. It is only a frog. | Não, Heloísa. É só um sapo.
+heloisa: And that orange butterfly? | E aquela borboleta laranja?
+miguel: That is a flower with wings, Dad says. | Aquilo é uma flor com asas, diz o papai.
+heloisa: God made everything beautiful! | Deus fez tudo bonito!
+L O cachorro de Theo
+theo: I have a new friend. He is brown. | Eu tenho um novo amigo. Ele é marrom.
+gael: Is he big or small? | Ele é grande ou pequeno?
+theo: Big! And he has a white tail. | Grande! E tem o rabo branco.
+gael: Is he a horse? | É um cavalo?
+theo: No! He is a dog. His name is Captain. | Não! É um cachorro. O nome dele é Capitão.
+gael: Captain? I like that name! | Capitão? Gostei do nome!
+? De que cor é o rabo do animal? | *Branco | Marrom | Preto
+? Que animal é? | *Um cachorro | Um cavalo | Um gato
+? Qual é o nome dele? | *Capitão | Príncipe | Theo
+H 🌈 A Caixa de Lápis | Laura quer pintar o arco-íris, mas os lápis estão com Gael, e ele não quer dividir.
+laura: Gael, I need the red pencil, please. | Gael, eu preciso do lápis vermelho, por favor.
+gael: No, Laura. They are my pencils. | Não, Laura. São os meus lápis.
+!d O que Laura pede? | *O lápis vermelho | O papel azul | Um brinquedo | “The red pencil”: o lápis vermelho.
+gael: My sky is blue. My sun is yellow. My house is red. | Meu céu é azul. Meu sol é amarelo. Minha casa é vermelha.
+laura: My picture is only white. | O meu desenho é só branco.
+!m O que Gael deveria fazer? | *Dividir os lápis com a irmã | Esconder a caixa | Pintar mais depressa | Um desenho fica mais bonito quando duas mãos pintam.
+gael: I am sorry, Laura. What color do you want? | Desculpe, Laura. Que cor você quer?
+laura: Red, orange, yellow, green, and blue! | Vermelho, laranja, amarelo, verde e azul!
+!ce Complete: “We have ___ now.” | *a big rainbow | a rainbow big | rainbow a big | O adjetivo vem antes: a big rainbow.
+laura: Look at that! It is our rainbow! | Olhe só! É o nosso arco-íris!
+gael: It is beautiful with two artists. | Fica lindo com dois artistas.
+!d Por que o desenho ficou melhor? | *Porque os irmãos pintaram juntos | Porque Gael usou só o azul | Porque a mãe ajudou | “With two artists”: com dois artistas.
+R miguel Hello! I have a dog. Do you have a pet? | Olá! Eu tenho um cachorro. Você tem um bichinho?
+> Yes, I have a small white cat. | Sim, tenho um gato pequeno e branco. | Yes, I have a dog. ; Yes, I have a big brown dog. ; No, I don't.
++ What color are its eyes? | De que cor são os olhos dele?
+> They are green. | São verdes. | They are blue. ; They are brown. ; Green.
++ My dog is black and white. He is my best friend! | Meu cachorro é preto e branco. É o meu melhor amigo!
+> He is beautiful! | Ele é lindo! | Your dog is beautiful! ; I like your dog!
+I Você é o tipo de pessoa que ainda para o que está fazendo para olhar uma borboleta.
+J Quando você olhar pela janela, as cores vão aparecer primeiro em inglês.
+F Olhe em volta e escolha três coisas. | Diga a cor de cada uma: “a white wall, a blue cup…” | Sinta o gosto de aprender como criança, sem medo.
+
+=== 22 | w10 | short_i s_cluster j_dg
+G There is / there are com animais; verbos da fazenda: feed, milk, ride; plural irregular: sheep, geese.
+c feed the hens | alimentar as galinhas
+c milk the cow | tirar leite da vaca
+c ride a horse | andar a cavalo
+c three sheep | três ovelhas | “Sheep” é igual no singular e no plural.
+c a baby goat | um cabritinho
+c fresh eggs | ovos frescos
+c The rooster wakes us up | O galo nos acorda
+c in the barn | no celeiro
+c Close the gate | Feche a porteira
+c Be gentle | Seja delicado / Com carinho
+s noah I feed the hens every morning. | Eu alimento as galinhas todas as manhãs.
+s arthur Can you ride a horse? | Você sabe andar a cavalo?
+s noah There are three sheep in the barn. | Há três ovelhas no celeiro.
+s antonella The baby goat is so small! | O cabritinho é tão pequeno!
+s noah Dad milks the cow at five. | O papai tira leite da vaca às cinco.
+s cecilia There are fresh eggs in the basket. | Há ovos frescos na cesta.
+s noah The rooster wakes us up. | O galo nos acorda.
+s arthur Close the gate, please. | Feche a porteira, por favor.
+s noah Be gentle with the baby goat. | Seja delicado com o cabritinho.
+s cecilia The ducks swim in the lake. | Os patos nadam no lago.
+N Um ou muitos bichos | one cow → two cows · one hen → two hens (com S) // one sheep → two sheep (igual!) // one goose → two geese // There is one horse. There are five cows.
+f 3 are / is / be | Três ovelhas: “There are”.
+f 2 ride / rides / drive | Andar a cavalo: “ride a horse”.
+f 5 milks / milk / milking | Dad = he: “milks”.
+f 9 gentle / late / busy | Tratar com cuidado: “be gentle”.
+x Você sai do pasto das vacas. O que precisa fazer? | *Close the gate | Open the barn | Ride the hen | Porteira aberta, vaca perdida: “Close the gate”.
+x Há uma ovelha aqui e outra ali. Como você diz? | *There are two sheep | There are two sheeps | There is two sheep | “Sheep” não muda no plural.
+x Antonella quer pegar o pintinho com força. O que Noah diz? | *Be gentle, please! | Be late, please! | Be hungry, please! | “Be gentle”: com delicadeza.
+P “Sheep” (ovelha) tem I longo: “shíip”. “Ship” (navio) tem I curto: “shêp”. Estique o som para a ovelha! | short_i
+T1 Bom dia, fazenda! | Falar dos animais e das tarefas da fazenda. | Quando você concluir estes 3 minutos, vai conhecer a fazenda inteira em inglês.
+T2 Uma ovelha, duas ovelhas | Contar animais com “there is” e “there are”. | Quando você contar “two sheep”, sem S, vai sorrir com a pegadinha.
+D A visita dos primos da cidade
+noah: Welcome to our farm! Can you ride a horse? | Bem-vindos à nossa fazenda! Vocês sabem andar a cavalo?
+arthur: No, but I can learn. | Não, mas eu posso aprender.
+cecilia: What is that sound? | Que som é esse?
+noah: It is the rooster. He wakes us up every day. | É o galo. Ele nos acorda todos os dias.
+cecilia: He needs a clock! It is noon! | Ele precisa de um relógio! É meio-dia!
+noah: He likes to sing, Cecília. | Ele gosta de cantar, Cecília.
+L O ovo quentinho
+noah: Antonella, we feed the hens first. | Antonella, primeiro alimentamos as galinhas.
+antonella: Good morning, hens! | Bom dia, galinhas!
+noah: Look, there are four fresh eggs. | Olhe, há quatro ovos frescos.
+antonella: This egg is warm, Noah! | Este ovo está quentinho, Noah!
+noah: Be gentle. Put it in the basket. | Com cuidado. Ponha na cesta.
+antonella: Thank you, hens! See you tomorrow! | Obrigada, galinhas! Até amanhã!
+? Quantos ovos há? | *Quatro | Três | Dez
+? Como é o ovo que Antonella pega? | *Quentinho | Quebrado | Gelado
+? O que Antonella faz no fim? | *Agradece às galinhas | Come o ovo | Fecha a porteira
+H 🐑 A Ovelha que Faltava | No fim da tarde, Noah conta o rebanho. Eram dez ovelhas. Agora são nove.
+noah: Seven, eight, nine. Arthur, one sheep is not here! | Sete, oito, nove. Arthur, uma ovelha não está aqui!
+arthur: Nine is a good number, Noah. Dinner is ready! | Nove é um bom número, Noah. O jantar está pronto!
+!d Qual é o problema? | *Falta uma ovelha | O jantar queimou | O galo fugiu | Eram dez e agora são nove.
+noah: No. She is small, and it is dark. | Não. Ela é pequena, e está escuro.
+arthur: Then I go with you. Where is the flashlight? | Então eu vou com você. Onde está a lanterna?
+!m Por que Noah não se contenta com nove ovelhas? | *Porque cada uma é importante | Porque ele gosta do número dez | Porque não quer jantar | O bom pastor procura a que se perdeu.
+cecilia: Listen! She is near the gate! | Escutem! Ela está perto da porteira!
+noah: Come here, little one. We are your friends. | Venha cá, pequenina. Nós somos seus amigos.
+!ce Arthur quer ajudar a acalmar a ovelha. Complete: “Be ___, Arthur.” | *gentle | late | loud | “Be gentle”: com delicadeza.
+noah: Ten sheep! Now we close the gate. | Dez ovelhas! Agora fechamos a porteira.
+arthur: And now, dinner! I am as hungry as a horse! | E agora, o jantar! Estou com fome de cavalo!
+!d Como termina o dia? | *Com as dez ovelhas em segurança | Com nove ovelhas no celeiro | Com o jantar frio e uma briga | “Ten sheep!”: o rebanho está completo.
+R noah Hello! Welcome to our farm. Do you like animals? | Olá! Bem-vindo à nossa fazenda. Você gosta de animais?
+> Yes, I like horses very much. | Sim, gosto muito de cavalos. | Yes, I do. ; Yes, I like animals. ; Yes, I like cows.
++ Good! Can you ride a horse? | Que bom! Você sabe andar a cavalo?
+> No, but I can learn. | Não, mas posso aprender. | Yes, I can. ; No, I can't. ; Yes, I can ride a horse.
++ First, we feed the hens. Can you help me? | Primeiro alimentamos as galinhas. Você pode me ajudar?
+> Yes, I can help you. | Sim, posso ajudar. | Yes, I can. ; Yes, of course!
+I Você é o tipo de pessoa que cuida com carinho de quem depende de você.
+J Quando você vir uma ovelha, vai lembrar de esticar o som: “sheep”.
+F Imagine o cheiro de terra molhada e o canto do galo. | Diga: “Good morning, farm!” e nomeie três animais. | Sinta a calma de quem começa o dia cuidando da vida.
+
+=== 23 | w59 | s_cluster w_sound final_nasal
+G It is + tempo: It is raining, It is cold; estações com in: in spring, in winter.
+c It is raining | Está chovendo
+c It is cold today | Está frio hoje
+c in the summer | no verão
+c in the winter | no inverno
+c spring flowers | flores da primavera
+c the leaves fall | as folhas caem | Por isso o outono também se chama “fall”.
+c Wear your coat | Vista o casaco
+c The wind is strong | O vento está forte
+c a rainbow | um arco-íris
+c the seasons | as estações do ano
+s heloisa It is raining again, Miguel! | Está chovendo de novo, Miguel!
+s cecilia It is cold today. Wear your coat. | Está frio hoje. Vista o casaco.
+s gael In the summer we swim in the river. | No verão nadamos no rio. | We swim in the river in the summer.
+s davi In the winter we drink hot chocolate. | No inverno tomamos chocolate quente. | We drink hot chocolate in the winter.
+s laura I love spring flowers! | Eu amo as flores da primavera!
+s arthur In the fall, the leaves fall. | No outono, as folhas caem.
+s theo The wind is strong today. | O vento está forte hoje.
+s liz Look, Davi! A rainbow! | Olhe, Davi! Um arco-íris!
+s miguel There are four seasons in a year. | Há quatro estações no ano. | A year has four seasons.
+s noah The plants need sun and rain. | As plantas precisam de sol e chuva.
+N O tempo lá fora | It is sunny / cold / hot / windy. = Está sol / frio / calor / ventando. // It is raining. = Está chovendo. // Em inglês o tempo sempre precisa do “it”. // Estações com in: in the spring, in the summer, in the fall, in the winter.
+f 2 cold / hot / late | Se precisa de casaco, está “cold”.
+f 3 In / On / At | Estações pedem “in”.
+f 1 raining / rains / rain | Está acontecendo agora: “It is raining”.
+f 10 need / needs / needing | Plants = they: “need”, sem S.
+x A sua irmã vai sair sem casaco no frio. O que você diz? | *Wear your coat | Swim in the river | Open the window | “Wear your coat”: vista o casaco.
+x Olhando a janela, você vê a chuva. O que diz? | *It is raining | Is raining | It rain | O tempo precisa do “it”: “It is raining”.
+x Em que estação as folhas caem? | *In the fall. | In the summer. | In the spring. | “Fall” é cair e também é outono.
+P “Spring” e “strong” começam com S direto, sem “e”. “Rain” termina com N: a língua toca o céu da boca. | s_cluster
+T1 Como está o tempo? | Falar da chuva, do sol e do vento. | Quando você concluir estes 3 minutos, vai poder puxar conversa com qualquer pessoa.
+T2 As quatro estações | Usar “it is” para o tempo e “in” para as estações. | Quando você olhar o céu, vai pensar primeiro: “It is…”
+D Chove no sábado
+davi: Oh, no! It is raining, and it is Saturday. | Ah, não! Está chovendo, e é sábado.
+liz: Can we play outside, Davi? | Podemos brincar lá fora, Davi?
+davi: No, the wind is strong. Look at the trees! | Não, o vento está forte. Olhe as árvores!
+liz: The trees are dancing! | As árvores estão dançando!
+davi: Dad says the rain feeds the farm. | O papai diz que a chuva alimenta a fazenda.
+liz: Then thank you, rain! | Então obrigada, chuva!
+L Quatro estações
+miguel: Teacher Tio Bento, what is your favorite season? | Professor Tio Bento, qual é a sua estação favorita?
+bento: Every season has a gift, my friends. | Cada estação tem um presente, meus amigos.
+laura: Spring has flowers! | A primavera tem flores!
+gael: And the summer has the river! | E o verão tem o rio!
+arthur: The fall has fruit, and the winter has soup! | O outono tem frutas, e o inverno tem sopa!
+bento: There is a time for everything. | Há um tempo para tudo.
+? Qual é o presente do verão? | *O rio | As flores | A sopa
+? O que há no inverno, segundo Arthur? | *Sopa | Frutas | Sol
+? O que Tio Bento ensina? | *Que há tempo para tudo | Que o inverno é ruim | Que é preciso estudar mais
+H 🌱 A Semente Impaciente | Maitê planta uma semente e espera que ela cresça até o jantar. Theo tenta explicar o tempo das coisas.
+maite: Theo, where is my flower? | Theo, onde está a minha flor?
+theo: Maitê, you planted it this morning! | Maitê, você plantou hoje de manhã!
+!d Por que a flor não apareceu? | *Porque foi plantada hoje | Porque o gato comeu | Porque está chovendo | Plantas precisam de tempo.
+theo: First it needs water. Then it needs sun. | Primeiro ela precisa de água. Depois precisa de sol.
+maite: And hugs? | E de abraços?
+!ce Complete: “It ___ time, too.” | *needs | need | is need | It = ela: “needs”, com S.
+alice: It is winter now. The seed is sleeping. | Agora é inverno. A semente está dormindo.
+theo: So we wait, and we give it water every day. | Então nós esperamos e damos água todos os dias.
+!m O que a semente ensina à família? | *A cuidar e a esperar | A desistir depressa | A plantar só no verão | Paciência é cuidar hoje do que só vai florescer amanhã.
+maite: Mom! There is a green leaf! | Mamãe! Há uma folhinha verde!
+theo: Hello, little plant. Welcome to spring! | Olá, plantinha. Bem-vinda à primavera!
+!d Em que estação a planta aparece? | *Na primavera | No inverno | No outono | “Welcome to spring!”: bem-vinda à primavera!
+R arthur Hi! How is the weather today? | Oi! Como está o tempo hoje?
+> It is sunny and warm. | Está sol e agradável. | It is cold today. ; It is raining. ; It is hot.
++ I like the rain. What season do you like? | Eu gosto da chuva. De que estação você gosta?
+> I like the spring. | Eu gosto da primavera. | I like the summer. ; I like the winter. ; I like the fall.
++ Why do you like it? | Por que você gosta?
+> The flowers are beautiful. | As flores são lindas. | We swim in the river. ; I like flowers. ; It is beautiful.
+I Você é o tipo de pessoa que encontra um presente em cada estação da vida.
+J Quando começar a chover, vai ouvir a frase pronta: “It is raining.”
+F Olhe pela janela agora. | Descreva o céu em uma frase, começando com “It is…”. | Agradeça pelo tempo que faz, seja ele qual for.
+
+=== 24 | w45 | final_consonant th_voiced h_aspirated
+G Imperativo gentil e can para ajudar: Can I carry it for you?; Let me help; perguntas aos avós.
+c Let me help you | Deixe-me ajudar
+c Can I carry your bag? | Posso levar a sua sacola?
+c Take my seat, please | Sente-se no meu lugar, por favor
+c Speak louder, please | Fale mais alto, por favor
+c gray hair | cabelos brancos | Em inglês, o cabelo “branco” da idade é “gray”.
+c Tell me about your life | Conte-me sobre a sua vida
+c Walk slowly | Ande devagar
+c older people | as pessoas mais velhas
+c Hold my hand | Segure a minha mão
+c a kind word | uma palavra gentil
+s davi Let me help you, Grandma. | Deixe-me ajudar, vovó.
+s arthur Can I carry your bag, Ma'am? | Posso levar a sua sacola, senhora?
+s theo Take my seat, please, Sir. | Sente-se no meu lugar, por favor, senhor.
+s gael Grandpa, tell me about your life. | Vovô, conte-me sobre a sua vida.
+s heloisa Hold my hand, Grandma. | Segure a minha mão, vovó.
+s miguel We walk slowly with Grandpa. | Nós andamos devagar com o vovô.
+s cecilia Your gray hair is beautiful. | O seu cabelo branco é lindo.
+s arthur We respect older people. | Nós respeitamos os mais velhos.
+s noah A kind word makes them happy. | Uma palavra gentil os deixa felizes.
+s davi Speak louder, please. He can't hear well. | Fale mais alto, por favor. Ele não ouve bem.
+N Oferecer ajuda | Let me help you. = Deixe-me ajudar. // Can I carry your bag? = Posso levar a sua sacola? // Let me + verbo puro: let me see, let me open the door. // Com adultos, feche com Sir, Ma'am, Grandpa ou Grandma.
+f 1 Let / Lets / Make | “Let me help you”: deixe-me ajudar.
+f 2 carry / carries / carrying | Depois de “Can I”, verbo puro: “carry”.
+f 4 about / of / with | Contar sobre algo: “tell me about”.
+f 10 can't / don't / isn't | Não consegue ouvir: “can't hear”.
+x O ônibus está cheio, e entra uma senhora de cabelos brancos. O que você diz? | *Take my seat, please | Walk slowly, please | I am tired, Ma'am | Ceda o lugar: “Take my seat, please”.
+x A sua avó carrega uma sacola pesada. O que você oferece? | *Can I carry your bag? | Can you carry my bag? | Where is my bag? | “Can I carry…?” oferece ajuda.
+x O seu avô não ouve bem. O que você explica ao amigo? | *Speak louder, please. | Speak slower than me. | Speak English only. | “Louder” é mais alto.
+P “Hold”, “hand” e “help” pedem o sopro do H e a última consoante firme: “hôuld”, “hénd”, “hélp”. | h_aspirated
+T1 Cabelos brancos | Oferecer ajuda a quem é mais velho. | Quando você concluir estes 3 minutos, vai ter mais três jeitos de ser gentil.
+T2 Deixe-me ajudar | Usar “Let me” e “Can I” para se oferecer. | Quando você disser “Let me help you”, alguém vai abrir um sorriso.
+D O banco do ônibus
+theo: Dad, that man has gray hair, and he is standing. | Papai, aquele homem tem cabelo branco e está de pé.
+lucas: Then what do we do, Theo? | Então o que nós fazemos, Theo?
+theo: Excuse me, Sir. Take my seat, please. | Com licença, senhor. Sente-se no meu lugar, por favor.
+lucas: Good job, my son. Now hold my hand. | Muito bem, meu filho. Agora segure a minha mão.
+theo: Dad, he is smiling! | Papai, ele está sorrindo!
+lucas: A kind boy is good medicine. | Um menino gentil é um bom remédio.
+L A história da vovó
+cecilia: Grandma is slow today, Arthur. | A vovó está devagar hoje, Arthur.
+arthur: Her legs are tired. We can walk slowly. | As pernas dela estão cansadas. Podemos andar devagar.
+cecilia: She has a story in the bag! | Ela tem uma história na sacola!
+arthur: A story? You mean a book. | Uma história? Você quer dizer um livro.
+cecilia: No! The story of the bag! It was a gift from Grandpa. | Não! A história da sacola! Foi um presente do vovô.
+arthur: Then let me carry it with care. | Então deixe-me levá-la com cuidado.
+? Como as crianças andam com a avó? | *Devagar | Correndo | De bicicleta
+? De quem foi o presente? | *Do avô | De Arthur | Do vizinho
+? O que Arthur decide fazer? | *Levar a sacola com cuidado | Abrir a sacola | Vender a sacola
+H 👵 A Cadeira Vazia | No recreio, todos correm. Na varanda, uma vizinha idosa olha sozinha. Liz tem quatro anos e uma ideia.
+liz: Davi, why is Mrs. Rosa alone? | Davi, por que a dona Rosa está sozinha?
+davi: Her children live far away. | Os filhos dela moram longe.
+!d Por que dona Rosa está sozinha? | *Os filhos moram longe | Ela não gosta de crianças | Ela está doente | “Far away”: longe.
+liz: Hello, Mrs. Rosa! Can I sit here? | Olá, dona Rosa! Posso me sentar aqui?
+davi: Liz, speak louder. She can't hear well. | Liz, fale mais alto. Ela não ouve bem.
+!ce Liz quer ouvir uma história. O que ela diz? | *Tell me about your life, please! | Tell you about my toys, please! | Walk away, please! | “Tell me about…”: conte-me sobre…
+liz: Mrs. Rosa was a dancer! | A dona Rosa era dançarina!
+davi: A dancer? Really? With gray hair? | Dançarina? Sério? De cabelo branco?
+!m O que Liz descobriu que Davi não via? | *Que todo idoso guarda uma vida inteira | Que dona Rosa é brava | Que dançar é difícil | Atrás dos cabelos brancos há histórias que ninguém perguntou.
+liz: She was young too, Davi! Look at this photo! | Ela também foi jovem, Davi! Olhe esta foto!
+davi: Mrs. Rosa, can I come tomorrow too? | Dona Rosa, posso vir amanhã também?
+!d O que Davi quer fazer? | *Voltar no dia seguinte | Dançar no palco | Ir para casa | Uma visita virou amizade.
+R davi Excuse me, Sir. Can I carry your bag? | Com licença, senhor. Posso levar a sua sacola?
+> Yes, please. You are very kind. | Sim, por favor. Você é muito gentil. | Yes, please. Thank you. ; Thank you, my boy.
++ You're welcome. Do you live near here? | De nada. O senhor mora aqui perto?
+> Yes, I live next to the church. | Sim, moro ao lado da igreja. | Yes, I do. ; Yes, I live near the park.
++ Can you tell me a story from your life? | O senhor pode me contar uma história da sua vida?
+> Yes! It was a long time ago. | Sim! Foi há muito tempo. | Yes, I can. ; Yes, of course!
+I Você é o tipo de pessoa que diminui o passo para andar ao lado de quem é mais velho.
+J Quando você encontrar um idoso com sacolas, vai se lembrar: “Let me help you.”
+F Pense num avô, numa avó ou num vizinho de cabelos brancos. | Imagine a pergunta: “Tell me about your life.” | Veja os olhos dele brilharem ao começar a contar.
+
+=== 25 | w44 | th_voiced final_consonant schwa
+G Have to e must para deveres; Yes, Mom / Yes, Sir; before e after com verbos em -ing.
+c Yes, Mom | Sim, mamãe | “Sim, senhora” em casa. Com o pai: “Yes, Dad” ou “Yes, Sir”.
+c right away | agora mesmo / já
+c Clean your room | Arrume o seu quarto
+c Wash your hands | Lave as mãos
+c I have to study | Eu tenho que estudar | “Have to” = ter que.
+c after dinner | depois do jantar
+c Tell the truth | Diga a verdade
+c It was my fault | A culpa foi minha
+c Mom is right | A mamãe tem razão
+c Obey your parents | Obedeça aos seus pais
+s miguel Yes, Mom. Right away! | Sim, mamãe. Agora mesmo!
+s heloisa I have to clean my room. | Eu tenho que arrumar o meu quarto.
+s arthur Wash your hands before dinner. | Lave as mãos antes do jantar. | Before dinner, wash your hands.
+s theo It was my fault, Dad. | A culpa foi minha, papai.
+s gael I have to study before I play. | Tenho que estudar antes de brincar.
+s davi Mom is right. It is late. | A mamãe tem razão. Está tarde.
+s noah We obey our parents because they love us. | Obedecemos aos nossos pais porque eles nos amam.
+s cecilia Can I have a cookie after dinner? | Posso comer um biscoito depois do jantar?
+s arthur Always tell the truth, Cecília. | Sempre diga a verdade, Cecília.
+s laura Good night, Daddy. I am in bed! | Boa noite, papai. Estou na cama!
+N Have to: ter que | I have to study. = Eu tenho que estudar. // She has to study. = Ela tem que estudar. // before = antes · after = depois // before dinner, after school // “Right away” mostra boa vontade: já, agora mesmo.
+f 2 have / has / am | Com “I”: “I have to”.
+f 3 before / after / behind | Primeiro as mãos, depois a comida: “before dinner”.
+f 7 because / but / or | O motivo vem com “because”.
+f 4 fault / name / turn | Assumir o erro: “It was my fault”.
+x A mãe chama para o jantar. Qual é a melhor resposta? | *Yes, Mom. Right away! | Wait. I am busy. | No, Mom. Goodbye. | “Right away”: agora mesmo.
+x Você quebrou o vaso. O que diz? | *I am sorry. It was my fault | It was the cat | I have to eat | Assumir o erro é o primeiro passo para consertar.
+x Miguel precisa fazer a lição antes de sair. O que ele diz? | *I have to study. | I has to study. | I have study to. | “I have to” + verbo.
+P “Have to” sai junto: “héf-tu”, com som de F. E “father” e “mother” vibram no TH. | th_voiced
+T1 Sim, mamãe! | Responder com boa vontade e cumprir as tarefas. | Quando você concluir estes 3 minutos, vai ter as frases que alegram qualquer pai.
+T2 Primeiro o dever | Usar “have to”, “before” e “after”. | Quando você disser “I have to…”, vai notar que o dever também pode ser leve.
+D Cinco minutinhos
+helena: Miguel, dinner is ready. Wash your hands. | Miguel, o jantar está pronto. Lave as mãos.
+miguel: Five more minutes, Mom? | Mais cinco minutos, mamãe?
+helena: Miguel. Right away, please. | Miguel. Agora mesmo, por favor.
+miguel: Yes, Mom. You are right. | Sim, mamãe. A senhora tem razão.
+heloisa: My hands are clean! Look! | As minhas mãos estão limpas! Olhe!
+helena: Clean? They are blue, Heloísa! | Limpas? Elas estão azuis, Heloísa!
+L Lição de casa
+clara: Gael, do you have homework? | Gael, você tem lição de casa?
+gael: Yes, Mom. I have to read ten pages. | Tenho, mamãe. Tenho que ler dez páginas.
+clara: And then you can play with Theo. | E depois você pode brincar com o Theo.
+gael: Can I play first? | Posso brincar primeiro?
+clara: First the book, then the ball. | Primeiro o livro, depois a bola.
+gael: Yes, Mom. Page one! | Sim, mamãe. Página um!
+? O que Gael tem que fazer? | *Ler dez páginas | Arrumar o quarto | Lavar o carro
+? O que ele quer fazer primeiro? | *Brincar | Comer | Dormir
+? Como ele responde no fim? | *Obedece com bom humor | Fica bravo | Foge para a rua
+H 🏺 O Vaso Quebrado | A bola voa pela sala. O vaso da vovó cai. Só Theo viu o que aconteceu.
+maite: Theo! The vase is on the floor! | Theo! O vaso está no chão!
+theo: Oh, no! It was Mom's favorite. | Ah, não! Era o favorito da mamãe.
+!d O que aconteceu? | *O vaso preferido da mãe quebrou | Theo perdeu a bola | Maitê se machucou | “Mom's favorite”: o preferido da mamãe.
+theo: I can say it was the cat. | Eu posso dizer que foi o gato.
+maite: But we don't have a cat, Theo! | Mas nós não temos gato, Theo!
+!m O que Theo deveria fazer? | *Contar a verdade à mãe | Esconder o vaso | Culpar a irmã | A mentira quebra algo mais difícil de colar que um vaso.
+theo: Mom, I am sorry. It was my fault. | Mamãe, desculpe. A culpa foi minha.
+alice: Thank you for the truth, my son. | Obrigada pela verdade, meu filho.
+!ce Complete o que Alice diz: “You have ___ clean it, and then we fix it.” | *to | for | of | “Have to”: ter que.
+theo: Are you angry, Mom? | A senhora está brava, mamãe?
+alice: The vase is broken, but my trust is not. | O vaso está quebrado, mas a minha confiança não.
+!d O que Alice valorizou mais que o vaso? | *A sinceridade do filho | A bola nova | O silêncio | Confiança vale mais que porcelana.
+R miguel Hi! Can you play now? | Oi! Você pode brincar agora?
+> No, I have to study first. | Não, tenho que estudar primeiro. | I have to clean my room. ; Yes, I can. ; No, I can't.
++ Oh. Is it homework? | Ah. É lição de casa?
+> Yes, I have to read a book. | É, tenho que ler um livro. | Yes, it is. ; Yes, I have homework.
++ Good! We can play after that. | Ótimo! Podemos brincar depois disso.
+> Yes! First the book, then the ball. | Sim! Primeiro o livro, depois a bola. | Yes! See you later. ; Yes, after that.
+I Você é o tipo de pessoa que diz a verdade antes que alguém pergunte.
+J Quando alguém que você ama pedir ajuda, vai responder com alegria: “Right away!”
+F Lembre-se de uma tarefa que você vem adiando. | Diga: “I have to do it. Right away!” | Sinta o alívio de riscá-la da lista ainda hoje.
+
+=== 26 | w05 | s_cluster tion final_consonant
+G Revisão da Era 1 na escola: can, have to, there is, Simple Present e imperativos gentis.
+c Open your books | Abram os livros
+c Raise your hand | Levante a mão
+c May I go to the restroom? | Posso ir ao banheiro? | Nos EUA, na escola, diz-se “restroom”.
+c I don't understand | Eu não entendo
+c How do you spell it? | Como se soletra?
+c my classmates | meus colegas de classe
+c The answer is correct | A resposta está certa
+c recess | recreio
+c my favorite subject | minha matéria favorita
+c homework | lição de casa | Não tem plural: “a lot of homework”.
+s beto Open your books to page ten. | Abram os livros na página dez.
+s gael May I go to the restroom, Sir? | Posso ir ao banheiro, senhor?
+s arthur I don't understand this question. | Eu não entendo esta pergunta.
+s miguel How do you spell “friend”? | Como se soletra “friend”?
+s davi My favorite subject is history. | Minha matéria favorita é história. | History is my favorite subject.
+s noah There are twenty students in my class. | Há vinte alunos na minha classe.
+s theo Raise your hand before you speak. | Levante a mão antes de falar.
+s cecilia I play with my classmates at recess. | Eu brinco com meus colegas no recreio.
+s miguel The answer is correct, Arthur! | A resposta está certa, Arthur!
+s arthur I have a lot of homework today. | Tenho muita lição de casa hoje.
+N As frases da sala de aula | I don't understand. = Eu não entendo. (sem vergonha de dizer!) // How do you spell it? = Como se soletra? // May I…? = Posso…? // Can you help me? = Você pode me ajudar? // Perguntar é a maneira mais rápida de aprender.
+f 3 don't / doesn't / am not | Com “I”: “I don't understand”.
+f 6 are / is / be | Vinte alunos: “There are”.
+f 2 May / Must / Do | Pedido respeitoso: “May I…?”.
+f 4 How / What / Who | Como se soletra: “How do you spell…?”
+x Você não entendeu a explicação. O que diz ao professor? | *I don't understand, Sir | I am not here, Sir | It is recess, Sir | Dizer que não entendeu é coragem, não fraqueza.
+x Antes de falar na aula, o que você faz? | *Raise your hand | Raise the flag | Close your eyes | “Raise your hand”: levante a mão.
+x Você não sabe como se escreve uma palavra. O que pergunta? | *How do you spell it? | How much is it? | Where do you spell it? | “Spell” é soletrar.
+P “School”, “student” e “spell” começam no S puro. Pense numa cobra: “ssskúl”, “ssstiúdent”, “ssspél”. | s_cluster
+T1 Na sala de aula | Usar as frases que todo bom aluno precisa. | Quando você concluir estes 3 minutos, vai poder assistir a uma aula em inglês.
+T2 Pergunte sem medo | Dizer que não entendeu e pedir ajuda com educação. | Quando você fizer a primeira pergunta, vai descobrir que metade da turma tinha a mesma dúvida.
+D A pergunta difícil
+beto: Good morning, class. Open your books, please. | Bom dia, turma. Abram os livros, por favor.
+gael: Sir, may I ask a question? | Senhor, posso fazer uma pergunta?
+beto: Yes, Gael. Raise your hand first! | Sim, Gael. Levante a mão primeiro!
+gael: I am sorry. I don't understand this word. | Desculpe. Não entendo esta palavra.
+beto: Good question! How do you spell it, class? | Boa pergunta! Como se soletra, turma?
+miguel: H-O-N-O-R. Honor! | H-O-N-O-R. Honor!
+L O recreio
+cecilia: Hi! Are you new in our school? | Oi! Você é nova na nossa escola?
+heloisa: Yes. I don't know my classmates. | Sou. Eu não conheço os meus colegas.
+cecilia: Now you know me! I am Cecília. | Agora você me conhece! Eu sou a Cecília.
+heloisa: What is your favorite subject? | Qual é a sua matéria favorita?
+cecilia: Recess! | O recreio!
+heloisa: Me too! | A minha também!
+? Quem é nova na escola? | *Heloísa | Cecília | A professora
+? Qual é a “matéria” favorita de Cecília? | *O recreio | História | Matemática
+? Como termina a conversa? | *As duas ficam amigas | Elas brigam | Heloísa vai embora
+H 📝 A Prova de História | Arthur esqueceu de estudar. A folha de respostas do colega está bem à vista.
+beto: Good luck, class. You have thirty minutes. | Boa sorte, turma. Vocês têm trinta minutos.
+arthur: Oh, no. I don't know question five. | Ah, não. Eu não sei a questão cinco.
+!d Qual é o problema de Arthur? | *Ele não sabe uma resposta | Ele perdeu o lápis | Ele chegou atrasado | “I don't know question five.”
+arthur: Miguel's answers are right there. | As respostas do Miguel estão bem ali.
+arthur: No. They are not my answers. | Não. Elas não são as minhas respostas.
+!m O que Arthur escolheu? | *Uma nota honesta | Uma nota alta | Sair da sala | A prova mais importante não estava no papel.
+beto: Arthur, question five is empty. | Arthur, a questão cinco está em branco.
+arthur: I don't know it, Sir. I have to study more. | Eu não sei, senhor. Tenho que estudar mais.
+!ce Beto quer ajudar. Complete: “Can you ___ to my office at recess?” | *come | comes | coming | Depois de “can”, verbo puro: “come”.
+beto: Nine correct answers, and one honest answer. | Nove respostas certas e uma resposta honesta.
+arthur: Is honest a good grade, Sir? | Honesto é uma boa nota, senhor?
+!d O que Beto valorizou? | *A honestidade de Arthur | A letra bonita | A rapidez | Uma nota se recupera na prova seguinte; a honra, não.
+R beto Good morning! Do you have a question? | Bom dia! Você tem uma pergunta?
+> Yes, Sir. I don't understand this word. | Sim, senhor. Não entendo esta palavra. | Yes, I don't understand. ; Yes, how do you spell it?
++ Good question. What is your favorite subject? | Boa pergunta. Qual é a sua matéria favorita?
+> My favorite subject is history. | Minha matéria favorita é história. | My favorite subject is English. ; I like math. ; History.
++ Excellent! Do you have homework today? | Excelente! Você tem lição de casa hoje?
+> Yes, I have a lot of homework. | Sim, tenho muita lição de casa. | Yes, I do. ; No, I don't.
+I Você é o tipo de pessoa que prefere uma nota honesta a um elogio emprestado.
+J Quando você abrir a Era 2, vai perceber que já conversa, pergunta e agradece em inglês.
+F Olhe para trás: vinte e seis níveis de casa, trabalho e respeito. | Diga em voz alta: “I can speak English every day.” | Sinta orgulho. O alicerce está pronto.

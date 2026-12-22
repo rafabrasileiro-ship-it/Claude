@@ -1,0 +1,780 @@
+{
+ "id": "L003",
+ "number": 3,
+ "origin": "autoral",
+ "title": "Ele, Ela, Eles: o Verbo to be",
+ "grammar": "Verbo to be com he, she, it e they: he is, she is, they are; negativa com not.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "He is",
+   "pt": "Ele é / Ele está",
+   "note": "“He” é só para homem ou menino."
+  },
+  {
+   "id": "c2",
+   "en": "She is",
+   "pt": "Ela é / Ela está",
+   "note": "“She” é só para mulher ou menina."
+  },
+  {
+   "id": "c3",
+   "en": "They are",
+   "pt": "Eles são / Elas estão",
+   "note": "Serve para homens, mulheres e coisas."
+  },
+  {
+   "id": "c4",
+   "en": "a good friend",
+   "pt": "um bom amigo / uma boa amiga"
+  },
+  {
+   "id": "c5",
+   "en": "kind",
+   "pt": "gentil"
+  },
+  {
+   "id": "c6",
+   "en": "tired",
+   "pt": "cansado / cansada"
+  },
+  {
+   "id": "c7",
+   "en": "He is not",
+   "pt": "Ele não é / não está",
+   "note": "Para negar, coloque “not” depois do verbo."
+  },
+  {
+   "id": "c8",
+   "en": "an officer",
+   "pt": "um oficial",
+   "note": "Antes de som de vogal, use “an”: an officer."
+  },
+  {
+   "id": "c9",
+   "en": "a piano teacher",
+   "pt": "uma professora de piano"
+  },
+  {
+   "id": "c10",
+   "en": "Who is he?",
+   "pt": "Quem é ele?",
+   "note": "“Who” pergunta por pessoas."
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "helena",
+   "en": "He is a good friend.",
+   "pt": "Ele é um bom amigo."
+  },
+  {
+   "id": "s2",
+   "who": "ayrton",
+   "en": "She is a piano teacher.",
+   "pt": "Ela é professora de piano.",
+   "alt": [
+    "She teaches piano."
+   ]
+  },
+  {
+   "id": "s3",
+   "who": "alice",
+   "en": "They are very kind.",
+   "pt": "Eles são muito gentis."
+  },
+  {
+   "id": "s4",
+   "who": "lucas",
+   "en": "He is not late today.",
+   "pt": "Ele não está atrasado hoje.",
+   "alt": [
+    "He is on time today."
+   ]
+  },
+  {
+   "id": "s5",
+   "who": "helena",
+   "en": "Lucas is an officer.",
+   "pt": "Lucas é oficial."
+  },
+  {
+   "id": "s6",
+   "who": "ayrton",
+   "en": "Who is he, Helena?",
+   "pt": "Quem é ele, Helena?"
+  },
+  {
+   "id": "s7",
+   "who": "alice",
+   "en": "She is tired, but she is happy.",
+   "pt": "Ela está cansada, mas está feliz."
+  },
+  {
+   "id": "s8",
+   "who": "miguel",
+   "en": "They are my friends, Dad.",
+   "pt": "Eles são meus amigos, papai."
+  },
+  {
+   "id": "s9",
+   "who": "lucas",
+   "en": "It is a good day.",
+   "pt": "É um bom dia.",
+   "alt": [
+    "It's a beautiful day."
+   ]
+  },
+  {
+   "id": "s10",
+   "who": "helena",
+   "en": "Theo is not tired. He is ready.",
+   "pt": "Theo não está cansado. Ele está pronto."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Quem é ele?",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "helena",
+     "en": "Ayrton, who is he?",
+     "pt": "Ayrton, quem é ele?"
+    },
+    {
+     "who": "ayrton",
+     "en": "He is Lucas, our neighbor. He is an officer.",
+     "pt": "Ele é o Lucas, nosso vizinho. Ele é oficial."
+    },
+    {
+     "who": "helena",
+     "en": "And who is she?",
+     "pt": "E quem é ela?"
+    },
+    {
+     "who": "ayrton",
+     "en": "She is Alice, his wife. She is very kind.",
+     "pt": "Ela é a Alice, esposa dele. É muito gentil."
+    },
+    {
+     "who": "helena",
+     "en": "Are they good friends?",
+     "pt": "Eles são bons amigos?"
+    },
+    {
+     "who": "ayrton",
+     "en": "Yes, they are. A good friend is a treasure.",
+     "pt": "São, sim. Um bom amigo é um tesouro."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "A foto na parede",
+  "lines": [
+   {
+    "who": "heloisa",
+    "en": "Mom, who is she?",
+    "pt": "Mamãe, quem é ela?"
+   },
+   {
+    "who": "helena",
+    "en": "She is my mother. She is a piano teacher.",
+    "pt": "Ela é minha mãe. É professora de piano."
+   },
+   {
+    "who": "heloisa",
+    "en": "Is he your father?",
+    "pt": "Ele é o seu pai?"
+   },
+   {
+    "who": "helena",
+    "en": "Yes, he is. He is not young, but he is strong.",
+    "pt": "É, sim. Ele não é jovem, mas é forte."
+   },
+   {
+    "who": "heloisa",
+    "en": "They are happy, Mom!",
+    "pt": "Eles estão felizes, mamãe!"
+   },
+   {
+    "who": "helena",
+    "en": "Yes, my dear. They are together.",
+    "pt": "Sim, querida. Eles estão juntos."
+   }
+  ],
+  "questions": [
+   {
+    "q": "De quem é a foto?",
+    "options": [
+     "Dos pais de Helena",
+     "Dos vizinhos",
+     "Dos professores da escola"
+    ],
+    "answer": "Dos pais de Helena",
+    "lang": "pt"
+   },
+   {
+    "q": "O que a mãe de Helena faz?",
+    "options": [
+     "É professora de piano",
+     "É médica",
+     "É cozinheira"
+    ],
+    "answer": "É professora de piano",
+    "lang": "pt"
+   },
+   {
+    "q": "Segundo Helena, por que eles estão felizes?",
+    "options": [
+     "Porque estão juntos",
+     "Porque são jovens",
+     "Porque estão viajando"
+    ],
+    "answer": "Porque estão juntos",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Menino Novo",
+  "icon": "🎹",
+  "cast": [
+   "miguel",
+   "helena",
+   "theo",
+   "alice"
+  ],
+  "intro": "Theo é novo no bairro e está sozinho na calçada. Veja o que Miguel decide fazer.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "miguel",
+      "en": "Mom, who is he? He is alone.",
+      "pt": "Mamãe, quem é ele? Ele está sozinho."
+     },
+     {
+      "who": "helena",
+      "en": "He is Theo, our new neighbor. He is six.",
+      "pt": "Ele é o Theo, nosso novo vizinho. Ele tem seis anos."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Como está Theo no começo da história?",
+     "options": [
+      "Sozinho",
+      "Atrasado",
+      "Doente"
+     ],
+     "answer": "Sozinho",
+     "lang": "pt",
+     "why": "“He is alone”: ele está sozinho."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "miguel",
+      "en": "Hello, Theo! I am Miguel. Are you tired?",
+      "pt": "Olá, Theo! Eu sou o Miguel. Você está cansado?"
+     },
+     {
+      "who": "theo",
+      "en": "No, I am not tired. I am new here.",
+      "pt": "Não, não estou cansado. Eu sou novo aqui."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Miguel percebe que Theo está triste. Qual é a melhor frase?",
+     "options": [
+      "Come and play with us, Theo!",
+      "Goodbye, Theo.",
+      "You are late, Theo."
+     ],
+     "answer": "Come and play with us, Theo!",
+     "lang": "en",
+     "why": "Incluir quem está sozinho é um gesto simples que muda o dia de alguém."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "theo",
+      "en": "Thank you, Miguel! You are very kind.",
+      "pt": "Obrigado, Miguel! Você é muito gentil."
+     },
+     {
+      "who": "miguel",
+      "en": "This is Heloísa. She is my sister.",
+      "pt": "Esta é a Heloísa. Ela é minha irmã."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete: “Miguel and Heloísa ___ kind.”",
+     "options": [
+      "are",
+      "is",
+      "am"
+     ],
+     "answer": "are",
+     "lang": "en",
+     "why": "São duas pessoas (they): “are”."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "Helena, they are together. He is happy now!",
+      "pt": "Helena, eles estão juntos. Ele está feliz agora!"
+     },
+     {
+      "who": "helena",
+      "en": "A good friend is a gift, Alice.",
+      "pt": "Um bom amigo é um presente, Alice."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que mudou para Theo?",
+     "options": [
+      "Ele ganhou amigos",
+      "Ele voltou para casa triste",
+      "Ele se mudou de novo"
+     ],
+     "answer": "Ele ganhou amigos",
+     "lang": "pt",
+     "why": "“He is happy now”: agora ele está feliz."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "helena",
+  "ask": "Good afternoon! Who is he?",
+  "askPt": "Boa tarde! Quem é ele?",
+  "model": "He is my friend.",
+  "modelPt": "Ele é meu amigo.",
+  "accept": [
+   "He is my friend.",
+   "He is a good friend.",
+   "He is Theo."
+  ],
+  "turns": [
+   {
+    "ask": "And who is she?",
+    "askPt": "E quem é ela?",
+    "model": "She is my sister.",
+    "modelPt": "Ela é minha irmã.",
+    "accept": [
+     "She is my sister.",
+     "She is my wife.",
+     "She is my friend."
+    ]
+   },
+   {
+    "ask": "Are they happy here?",
+    "askPt": "Eles estão felizes aqui?",
+    "model": "Yes, they are. They are very happy.",
+    "modelPt": "Estão, sim. Estão muito felizes.",
+    "accept": [
+     "Yes, they are. They are very happy.",
+     "Yes, they are.",
+     "Yes, they are happy."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w65",
+ "tips": [
+  "final_consonant",
+  "h_aspirated",
+  "z_between"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que fala bem dos outros, mesmo quando eles não estão por perto.",
+  "presupposition": "Quando você contar em inglês quem são as pessoas da sua vida, vai perceber quanto carinho cabe em poucas palavras.",
+  "futurePacing": [
+   "Pense em alguém de quem você gosta muito.",
+   "Diga, com voz tranquila: “He is a good friend” ou “She is very kind”.",
+   "Imagine essa pessoa ouvindo isso de você e sorrindo."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Ele, ela, eles",
+   "objective": "Falar de outras pessoas: he, she, they.",
+   "intro": "Quando você concluir estes 3 minutos, vai conseguir falar bem de quem não está na sala.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Você fala de Helena. Qual está certo?",
+     "options": [
+      "She is kind",
+      "He is kind",
+      "They is kind"
+     ],
+     "answer": "She is kind",
+     "explain": "Helena é mulher: “she is”.",
+     "speak": "She is kind"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Você fala de Theo e Miguel juntos. Qual está certo?",
+     "options": [
+      "They are friends",
+      "He is friends",
+      "She are friends"
+     ],
+     "answer": "They are friends",
+     "explain": "Dois ou mais: “they are”.",
+     "speak": "They are friends"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Is e are, sem confusão",
+   "objective": "Escolher entre “is” e “are” e negar com “not”.",
+   "intro": "Quando você acertar a terceira lacuna, vai notar que a regra é uma só.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "He, she, it, they",
+     "body": "He is = ele é/está\nShe is = ela é/está\nIt is = é/está (coisas, animais, tempo)\nThey are = eles/elas são/estão\nPara negar, ponha “not” depois do verbo: He is not late.",
+     "examples": [
+      "s1",
+      "s3",
+      "s7"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "is",
+     "options": [
+      "is",
+      "are",
+      "am"
+     ],
+     "explain": "Com “he”, use “is”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "are",
+     "options": [
+      "are",
+      "is",
+      "am"
+     ],
+     "explain": "Com “they”, use “are”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s7",
+     "blank": "she",
+     "options": [
+      "she",
+      "he",
+      "it"
+     ],
+     "explain": "A frase fala de uma mulher: “she”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "A foto na parede",
+   "objective": "Achar os detalhes importantes sem ler nada.",
+   "intro": "Quando você fechar os olhos e ouvir, vai perceber que já separa cada palavra.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s6"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Quem é ele?",
+   "objective": "Usar as novas expressões dentro de um diálogo real.",
+   "intro": "Quando você chegar à última fala, estas pessoas já vão parecer vizinhas suas.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.3"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Dizer as frases do nível em voz alta, sem ler por letras.",
+   "intro": "Quando você imitar a música da frase, e não só as palavras, vai soar muito mais natural.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "O H de “he” é só um sopro, como quem limpa os óculos. E “is” termina com som de Z: “ríz”, com o R soprado.",
+     "tip": "h_aspirated"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Menino Novo",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Lucas nunca se atrasa. O que você diz dele?",
+     "options": [
+      "He is not late.",
+      "She is not late.",
+      "He not is late."
+     ],
+     "answer": "He is not late.",
+     "explain": "O “not” vem depois do verbo: he is not.",
+     "speak": "He is not late."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "an",
+     "options": [
+      "an",
+      "a",
+      "the"
+     ],
+     "explain": "“Officer” começa com som de vogal: an officer."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s7"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

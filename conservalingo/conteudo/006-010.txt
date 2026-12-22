@@ -1,0 +1,364 @@
+=== 6 | w04 | th_voiced final_consonant r_sound
+G Apresentar a família com this is e these are; possessivos my, your, our, his, her.
+c my family | minha família
+c These are my children | Estes são meus filhos | “This” é um; “these” são vários. “Children” é o plural de “child”.
+c my son | meu filho
+c my daughter | minha filha
+c his mother | a mãe dele | “His” = dele; “her” = dela.
+c her brother | o irmão dela
+c our house | nossa casa
+c grandparents | avós
+c We are a happy family | Somos uma família feliz
+c I love you | Eu te amo
+s maria This is my family. | Esta é minha família.
+s gabriel These are my children. | Estes são meus filhos. | These are my kids.
+s maria Davi is my son. | Davi é meu filho.
+s gabriel Liz is our daughter. | Liz é nossa filha.
+s liz Davi is my big brother. | Davi é meu irmão mais velho. | Davi is my older brother.
+s davi This is our house. | Esta é nossa casa.
+s maria His mother is a good cook. | A mãe dele cozinha bem. | His mother cooks well.
+s davi These are my grandparents. | Estes são meus avós.
+s maria Her brother is eight years old. | O irmão dela tem oito anos.
+s gabriel I love you, my dear family. | Eu amo vocês, minha querida família.
+N Um ou vários? Meu ou nosso? | This is my son. = Este é meu filho. (um) // These are my children. = Estes são meus filhos. (vários) // my = meu(s) · your = seu(s) · our = nosso(s) · his = dele · her = dela // O possessivo não muda no plural: my son, my children.
+f 2 These / This / They | São vários filhos: “These are…”.
+f 1 This / These / Those | Uma família só: “This is…”.
+f 4 our / us / we | Nossa filha: “our daughter”.
+f 9 Her / His / He | Irmão da Liz, uma menina: “her brother”.
+x Você mostra a foto dos seus dois filhos. O que diz? | *These are my children | This is my children | These is my son | Dois filhos: “These are my children”.
+x Como se diz “a mãe dele”? | *his mother | her mother | my mother | “His” é dele; “her” é dela.
+x Você apresenta a sua casa a uma visita. O que diz? | *This is our house. | These are our house. | He is our house. | Uma casa: “This is our house”.
+P Em “this”, “these” e “mother”, a língua toca os dentes e a voz vibra. “This” é curto; “these” é longo: “díiz”. | th_voiced
+T1 Esta é minha família | Apresentar pais, filhos e irmãos. | Quando você concluir estes 3 minutos, vai poder apresentar a sua família inteira.
+T2 This is, these are | Mostrar uma pessoa ou várias e dizer de quem é. | Quando você trocar “this” por “these” sem pensar, vai saber que aprendeu.
+D O álbum de família
+liz: Dad, who are they? | Papai, quem são eles?
+gabriel: These are my grandparents, Liz. | Estes são meus avós, Liz.
+liz: And this is Mom! | E esta é a mamãe!
+maria: Yes, this is me, and this is your father. | É, esta sou eu, e este é o seu pai.
+gabriel: She is my wife and my best friend. | Ela é minha esposa e minha melhor amiga.
+liz: We are a happy family! | Somos uma família feliz!
+L Trabalho de escola
+davi: Mom, this is my homework: my family. | Mamãe, esta é a minha lição de casa: minha família.
+maria: Good! Who are they? | Que bom! Quem são eles?
+davi: These are my parents, and this is my sister. | Estes são meus pais, e esta é minha irmã.
+maria: And who is he, with the big hat? | E quem é ele, com o chapéu grande?
+davi: He is Dad! He is a chef. | É o papai! Ele é chef.
+maria: I love it, my son. | Adorei, meu filho.
+? Qual é a lição de casa de Davi? | *Falar da família | Fazer um bolo | Desenhar a escola
+? Quem usa o chapéu grande no desenho? | *O pai | O avô | Davi
+? O que Maria acha do trabalho? | *Ela adora | Ela pede para refazer | Ela não entende
+H 📷 A Foto de Família | Todos na sala, câmera pronta, e ninguém para quieto. Ajude Maria a tirar a foto do ano.
+maria: Family, please! One photo! | Família, por favor! Uma foto!
+gabriel: I am ready. Where are my children? | Estou pronto. Onde estão meus filhos?
+!d Quem ainda não chegou para a foto? | *Os filhos | Os avós | Maria | Gabriel pergunta: “Where are my children?”
+liz: Mom, my brother is under the table! | Mamãe, meu irmão está embaixo da mesa!
+davi: This is my secret house. | Esta é a minha casa secreta.
+!ce Liz fala do irmão dela. Complete: “He is ___ brother.” | *her | his | our | O irmão da Liz: “her brother”.
+maria: Davi, come here, please. We are a team. | Davi, venha aqui, por favor. Nós somos um time.
+davi: I am sorry, Mom. I am ready now. | Desculpe, mamãe. Estou pronto agora.
+!m Davi largou a brincadeira para atender à mãe. O que isso ensina? | *Que a família vem antes da brincadeira | Que brincar é errado | Que fotos são chatas | Há hora de brincar e hora de estar junto.
+gabriel: One, two, three. Smile! | Um, dois, três. Sorriam!
+liz: I love you, my family! | Eu amo vocês, minha família!
+!d Como ficou a foto? | *Com todos juntos e sorrindo | Sem o Davi | Só com os avós | No fim, a família inteira aparece na foto.
+R maria Hello! Who are they? | Olá! Quem são eles?
+> These are my children. | Estes são meus filhos. | This is my family. ; These are my parents.
++ They are beautiful! And who is she? | Eles são lindos! E quem é ela?
+> She is my daughter. | Ela é minha filha. | She is my mother. ; She is my sister.
++ Are you a happy family? | Vocês são uma família feliz?
+> Yes, we are a happy family. | Sim, somos uma família feliz. | Yes, we are. ; Yes, we are very happy.
+I Você é o tipo de pessoa que apresenta a própria família com orgulho e carinho.
+J Quando você mostrar uma foto de família a um amigo estrangeiro, as palavras vão sair com naturalidade.
+F Lembre-se de uma foto que você ama. | Aponte para cada rosto e diga: “This is my mother. These are my children.” | Sinta a gratidão por cada pessoa que está ali.
+
+=== 7 | w50 | short_i th_voiced final_consonant
+G There is e there are para dizer o que há na casa; where is…?; in the + cômodo.
+c the kitchen | a cozinha
+c the living room | a sala de estar
+c the bedroom | o quarto
+c the bathroom | o banheiro
+c There is a table | Há uma mesa / Tem uma mesa | “There is” para um; “there are” para vários.
+c There are two windows | Há duas janelas
+c Where is the key? | Onde está a chave?
+c in the backyard | no quintal
+c the door | a porta
+c Dinner is ready | O jantar está pronto
+s maria Dad is in the kitchen. | O papai está na cozinha.
+s davi There is a table in the kitchen. | Há uma mesa na cozinha.
+s maria There are two windows in the bedroom. | Há duas janelas no quarto.
+s gabriel Where is the key, Maria? | Onde está a chave, Maria?
+s liz The dog is in the backyard! | O cachorro está no quintal!
+s maria The bathroom is clean. | O banheiro está limpo.
+s gabriel There are three bedrooms in our house. | Há três quartos na nossa casa. | Our house has three bedrooms.
+s davi The key is on the table. | A chave está em cima da mesa. | The key is on top of the table.
+s gabriel Close the door, please. | Feche a porta, por favor. | Please close the door.
+s maria The living room is big and warm. | A sala é grande e aconchegante.
+N There is, there are | Em português dizemos “há” ou “tem”. Em inglês: // There is a table. = Há uma mesa. (um) // There are two windows. = Há duas janelas. (vários) // Is there a key here? = Há uma chave aqui?
+f 2 is / are / am | Uma mesa só: “There is”.
+f 3 are / is / be | Duas janelas: “There are”.
+f 1 in / at / on | Dentro de um cômodo: “in the kitchen”.
+f 7 There / They / These | Para dizer o que existe: “There are…”.
+x Você quer saber onde fica a chave. O que pergunta? | *Where is the key? | Who is the key? | What time is the key? | “Where” pergunta por lugar.
+x Na sala há quatro cadeiras. Como você diz? | *There are four chairs | There is four chairs | They are four chairs | Vários: “There are”.
+x Alguém pergunta pelo seu pai, que está cozinhando. O que você diz? | *He is in the kitchen. | He is in the bathroom. | There are the kitchen. | Quem cozinha está “in the kitchen”.
+P “Living” tem I curto, quase um “ê” rápido. “Kitchen” também: “kêtchen”. Não estique o som. | short_i
+T1 Um passeio pela casa | Dizer o nome dos cômodos e onde cada um está. | Quando você concluir estes 3 minutos, vai andar pela sua casa em inglês.
+T2 O que há em cada cômodo | Usar “there is” e “there are”. | Quando você olhar em volta, vai começar a pensar: “There is a window here”.
+D Onde está a chave?
+gabriel: Maria, where is the car key? | Maria, onde está a chave do carro?
+maria: Is it in the kitchen? | Está na cozinha?
+gabriel: No. There is only bread on the table. | Não. Só há pão em cima da mesa.
+davi: Dad, there is a key in the bathroom! | Papai, há uma chave no banheiro!
+gabriel: In the bathroom? Thank you, my son! | No banheiro? Obrigado, meu filho!
+maria: Every key has a home, Gabriel. | Toda chave tem o seu lugar, Gabriel.
+L A visita à casa nova
+maria: Welcome to our house! This is the living room. | Bem-vindos à nossa casa! Esta é a sala.
+davi: And there is a big kitchen for Dad! | E há uma cozinha grande para o papai!
+maria: There are three bedrooms and two bathrooms. | Há três quartos e dois banheiros.
+liz: And there is a tree in the backyard! | E há uma árvore no quintal!
+gabriel: The kitchen is my favorite room. | A cozinha é o meu cômodo favorito.
+maria: Of course, Chef! | Claro, Chef!
+? Quantos quartos há na casa? | *Três | Dois | Quatro
+? O que há no quintal? | *Uma árvore | Uma piscina | Um carro
+? Qual é o cômodo favorito de Gabriel? | *A cozinha | A sala | O quarto
+H 🔦 A Noite sem Luz | A luz acaba bem na hora do jantar. A casa fica escura, mas a família conhece cada canto.
+liz: Mom! The house is dark! | Mamãe! A casa está escura!
+maria: No problem, my dear. I am here. | Não tem problema, querida. Eu estou aqui.
+!d O que aconteceu? | *Acabou a luz | O jantar queimou | Alguém bateu à porta | “The house is dark”: a casa está escura.
+gabriel: Davi, where is the flashlight? | Davi, onde está a lanterna?
+davi: There is one in my bedroom, Dad. | Há uma no meu quarto, papai.
+!ce Há duas velas na gaveta. Como Maria diz isso? | *There are two candles here. | There is two candles here. | They are two candles here. | Duas velas: “There are”.
+gabriel: Good! Dinner is ready, and there are candles. | Ótimo! O jantar está pronto, e há velas.
+maria: A dinner with candles! How nice! | Um jantar à luz de velas! Que lindo!
+!m A família transformou um problema em quê? | *Num momento especial | Numa briga | Numa desculpa para dormir | O que faz a festa não é a luz: é estar junto.
+liz: Look! The light is back! | Olhem! A luz voltou!
+davi: No, Dad! Please, keep the candles! | Não, papai! Por favor, deixe as velas!
+!d O que Davi quer quando a luz volta? | *Continuar à luz de velas | Ir dormir | Ligar a televisão | Ele gostou tanto do momento que não quer que acabe.
+R gabriel Hello! Welcome to our house. Where is Maria? | Olá! Bem-vindo à nossa casa. Onde está a Maria?
+> She is in the kitchen. | Ela está na cozinha. | She is in the living room. ; Maria is in the kitchen.
++ Good. And how many bedrooms are there in your house? | Ótimo. E quantos quartos há na sua casa?
+> There are three bedrooms. | Há três quartos. | There are two bedrooms. ; There is one bedroom.
++ Is there a backyard? | Há um quintal?
+> Yes, there is a big backyard. | Há, sim, um quintal grande. | Yes, there is. ; No, there is not.
+I Você é o tipo de pessoa que cuida da casa porque sabe que ela guarda as pessoas que ama.
+J Quando você caminhar pela sua casa hoje, vai notar que cada cômodo já tem nome em inglês.
+F Imagine-se abrindo a porta para um visitante de outro país. | Mostre a sala e diga: “Welcome! This is the living room.” | Veja como ele se sente à vontade na sua casa.
+
+=== 8 | w25 | final_consonant r_sound z_between
+G Comida e bebida com there is some…; I like / I want; Pass the…, please.
+c breakfast | café da manhã
+c lunch | almoço
+c dinner | jantar
+c bread and butter | pão com manteiga
+c rice and beans | arroz e feijão
+c Pass the salt, please | Passe o sal, por favor
+c I like it | Eu gosto (disso)
+c some juice | um pouco de suco | “Some” é uma quantidade sem dizer quanto.
+c It is delicious | Está delicioso
+c Let's eat | Vamos comer
+s gabriel Breakfast is ready! | O café da manhã está pronto!
+s davi I like bread and butter. | Eu gosto de pão com manteiga.
+s maria There is some juice on the table. | Há um pouco de suco na mesa.
+s maria Pass the salt, please. | Passe o sal, por favor. | Please pass the salt.
+s liz I want some milk, please. | Eu quero um pouco de leite, por favor. | I would like some milk, please.
+s gabriel There are eggs and cheese for breakfast. | Há ovos e queijo no café da manhã.
+s maria Dinner is at seven o'clock. | O jantar é às sete horas.
+s davi The rice is delicious, Dad! | O arroz está delicioso, papai!
+s maria We eat dinner together. | Nós jantamos juntos. | We have dinner together.
+s gabriel Lunch is rice and beans today. | O almoço hoje é arroz e feijão. | Today lunch is rice and beans.
+N Some: um pouco, alguns | Some juice = um pouco de suco // Some eggs = alguns ovos // There is some juice. (não se conta) // There are some eggs. (dá para contar) // Para pedir com educação: “…, please”.
+f 3 some / a / two | “Juice” não se conta: “some juice”.
+f 6 are / is / am | Vários itens: “There are eggs and cheese”.
+f 5 want / wants / am | Com “I”: “I want”.
+f 2 like / likes / is | Com “I”: “I like”.
+x Você está à mesa e precisa do sal, que está longe. O que diz? | *Pass the salt, please | Give me salt now | I am the salt | Um “please” muda tudo à mesa.
+x Qual é a refeição da manhã? | *breakfast | dinner | lunch | “Breakfast” quebra o jejum da noite.
+x A comida do Chef Gabriel está ótima. O que você diz? | *It is delicious! | It is late! | It is a table! | “Delicious”: delicioso.
+P “Breakfast” começa com o som de “bré” e termina em “fâst”, com o T seco. Nada de “brekfésti”. | final_consonant
+T1 O que há para comer? | Dar nome às refeições e aos alimentos de todo dia. | Quando você concluir estes 3 minutos, vai poder pôr a mesa em inglês.
+T2 Um pouco de tudo | Usar “some”, “I like” e “I want” com educação. | Quando você pedir o suco em inglês, vai notar que “please” dá sabor à frase.
+D Sábado de panquecas
+gabriel: Good morning, family! Breakfast is ready! | Bom dia, família! O café da manhã está pronto!
+davi: Pancakes! I like Saturdays, Dad. | Panquecas! Eu gosto de sábado, papai.
+maria: Pass the butter, please. | Passe a manteiga, por favor.
+liz: I want some juice, please. | Eu quero um pouco de suco, por favor.
+gabriel: Here you are, princess. | Aqui está, princesa.
+maria: It is delicious, Chef. Let's eat! | Está delicioso, Chef. Vamos comer!
+L Arroz, feijão e segredo
+maria: Gabriel, the beans are delicious! | Gabriel, o feijão está delicioso!
+gabriel: Thank you, my dear. There is a secret. | Obrigado, querida. Há um segredo.
+davi: Is it garlic, Dad? | É alho, papai?
+gabriel: No, my son. It is time. Good food is slow. | Não, meu filho. É tempo. Comida boa é lenta.
+liz: I like it! I like slow beans! | Eu gosto! Eu gosto de feijão lento!
+maria: Pass the rice, please. I am hungry! | Passe o arroz, por favor. Estou com fome!
+? Qual é o segredo do feijão? | *O tempo | O alho | O sal
+? O que Liz diz? | *Que gosta de feijão lento | Que não quer feijão | Que quer suco
+? O que Maria pede? | *O arroz | A manteiga | O sal
+H 🥣 A Sopa Salgada | Davi e Liz resolvem fazer uma surpresa para o papai: o jantar fica por conta deles.
+davi: Mom, dinner is a surprise for Dad! | Mamãe, o jantar é uma surpresa para o papai!
+liz: There is some soup, and there is some salt. | Há um pouco de sopa, e há um pouco de sal.
+!d Quem prepara o jantar hoje? | *As crianças | O papai | Os avós | É uma surpresa dos filhos para o pai.
+gabriel: Good evening! What is this? Soup? | Boa noite! O que é isto? Sopa?
+davi: Yes, Dad! Let's eat! | É, papai! Vamos comer!
+!ce Gabriel quer uma colher. Como pede com educação? | *Pass the spoon, please. | Spoon, now. | I am a spoon. | Pedido à mesa: “Pass the…, please”.
+gabriel: Oh! There is a lot of salt here. | Ah! Há muito sal aqui.
+liz: Are you sad, Dad? | Você está triste, papai?
+!me Os filhos olham para o pai. Qual resposta edifica? | *Thank you! There is a lot of love here too. | This soup is terrible. | No more surprises. | Corrigir com ternura ensina mais que uma bronca.
+gabriel: Some water, some potatoes, and it is perfect! | Um pouco de água, umas batatas, e está perfeita!
+maria: It is delicious now. Good job, team! | Está deliciosa agora. Bom trabalho, time!
+!d Como Gabriel resolveu o problema? | *Pondo água e batatas | Jogando a sopa fora | Pedindo pizza | Com paciência, a sopa salgada virou um bom jantar.
+R maria Good morning! Breakfast is ready. Are you hungry? | Bom dia! O café da manhã está pronto. Está com fome?
+> Yes, I am very hungry! | Sim, estou com muita fome! | Yes, I am. ; Yes, I am hungry.
++ There is some bread and some cheese. What do you like? | Há pão e queijo. Do que você gosta?
+> I like bread and butter. | Eu gosto de pão com manteiga. | I like bread and cheese. ; I like cheese, please.
++ Here you are. Is it good? | Aqui está. Está bom?
+> Yes, it is delicious. Thank you! | Sim, está delicioso. Obrigado! | It is delicious! ; Yes, it is very good.
+I Você é o tipo de pessoa que faz da mesa um lugar de conversa, e não só de comida.
+J Quando você se sentar para comer hoje, vai ouvir por dentro: “Let's eat!”
+F Sinta o cheiro de pão quente numa manhã de sábado. | Diga à sua família: “Breakfast is ready!” | Ouça as risadas em volta da mesa.
+
+=== 9 | w43 | th_voiceless th_voiced final_nasal
+G Agradecer por algo com thank you for…; Let us…; possessivo our.
+c Let us give thanks | Demos graças | “Let us” é a forma solene de “let's”.
+c thank you for this food | obrigado por este alimento | “Thank you for” + o motivo.
+c We are grateful | Somos gratos
+c our daily bread | o pão nosso de cada dia
+c Amen | Amém | Pronuncia-se “eimén” ou “amén”.
+c Bless this family | Abençoa esta família
+c every day | todos os dias
+c God is good | Deus é bom
+c hands together | mãos juntas
+c before dinner | antes do jantar
+s maria Let us give thanks before dinner. | Demos graças antes do jantar.
+s gabriel Thank you, Lord, for this food. | Obrigado, Senhor, por este alimento.
+s davi Thank you for my family. | Obrigado pela minha família.
+s maria We are grateful every day. | Somos gratos todos os dias. | Every day we are grateful.
+s liz God is good. Amen! | Deus é bom. Amém!
+s gabriel Our daily bread is a gift. | O pão nosso de cada dia é um presente.
+s maria Hands together, please, Liz. | Mãos juntas, por favor, Liz.
+s davi I am grateful for my friends. | Sou grato pelos meus amigos. | I'm thankful for my friends.
+s gabriel Bless this family, Lord. | Abençoa esta família, Senhor.
+s maria There is food on the table and love at home. | Há comida na mesa e amor em casa.
+N Thank you for… | Thank you for this food. = Obrigado por este alimento. // Thank you for my family. = Obrigado pela minha família. // “For” + o motivo da gratidão. // Let us give thanks. = Demos graças. (convite para todos)
+f 3 for / to / of | Agradecer por algo: “thank you for”.
+f 4 are / is / am | Com “we”, use “are”.
+f 6 Our / We / Us | O pão nosso: “our daily bread”.
+f 8 grateful / hungry / late | Quem agradece está “grateful”.
+x A família se senta para jantar. O que o pai diz para começar a oração? | *Let us give thanks | Let us go home | Pass the salt | “Let us give thanks” convida todos a agradecer.
+x Como você agradece pelo presente que ganhou? | *Thank you for the gift | Thank you of the gift | Thank you with gift | Sempre “thank you for” + o motivo.
+x A oração terminou. O que todos dizem? | *Amen. | Hello. | Excuse me. | “Amen” encerra a oração, como em português.
+P Repare: “thank” é um sopro (língua nos dentes, sem voz) e “this” vibra. Diga devagar: “thank… this… thank… this”. | th_voiceless
+T1 Obrigado por este pão | Agradecer antes de comer, com palavras simples. | Quando você concluir estes 3 minutos, vai poder fazer uma oração à mesa em inglês.
+T2 Obrigado por tudo | Dizer pelo que você é grato com “thank you for”. | Quando você contar três motivos de gratidão, vai notar como o dia melhora.
+D Antes do jantar
+maria: Dinner is ready. Hands together, please. | O jantar está pronto. Mãos juntas, por favor.
+gabriel: Let us give thanks. Davi, are you ready? | Demos graças. Davi, você está pronto?
+davi: Yes, Dad. Thank you, Lord, for this food. | Sim, papai. Obrigado, Senhor, por este alimento.
+liz: And thank you for the chicken! | E obrigada pelo frango!
+maria: And bless the hands of the cook. | E abençoa as mãos do cozinheiro.
+gabriel: Amen! Let's eat. | Amém! Vamos comer.
+L Três motivos
+gabriel: Children, let us say three thank-yous. | Crianças, vamos dizer três “obrigados”.
+davi: Thank you for my school. | Obrigado pela minha escola.
+liz: Thank you for my dog! | Obrigada pelo meu cachorro!
+maria: Thank you for this family. | Obrigada por esta família.
+gabriel: Very good. God is good every day. | Muito bem. Deus é bom todos os dias.
+davi: Dad, that is four! | Papai, foram quatro!
+? Pelo que Davi agradece? | *Pela escola | Pelo cachorro | Pelo jantar
+? Quem agradece pelo cachorro? | *Liz | Maria | Davi
+? O que Davi percebe no fim? | *Que eles passaram de três | Que esqueceram a Liz | Que a comida esfriou
+H 🍞 O Pão do Vizinho | Falta pouco para o jantar quando alguém bate à porta. A mesa é simples, mas o coração é grande.
+maria: There is only one bread today, Gabriel. | Só há um pão hoje, Gabriel.
+gabriel: It is good bread, and we are grateful. | É um bom pão, e somos gratos.
+!d Como está a mesa hoje? | *Simples, com um só pão | Cheia de doces | Vazia | “Only one bread”: só um pão.
+davi: Dad, Mr. Lima is at the door. He is alone. | Papai, o senhor Lima está na porta. Ele está sozinho.
+gabriel: Good evening, neighbor! Please, come in. | Boa noite, vizinho! Por favor, entre.
+!m Com pouco pão, Gabriel convida mesmo assim. O que isso mostra? | *Que dividir vale mais que sobrar | Que ele não gosta de pão | Que ele não pensou bem | O pão partido alimenta duas vezes: quem recebe e quem dá.
+maria: Let us give thanks. Davi, please. | Demos graças. Davi, por favor.
+davi: Thank you for this food and for our neighbor. | Obrigado por este alimento e pelo nosso vizinho.
+!ce Complete a oração: “Thank you ___ this bread.” | *for | of | to | Gratidão por algo: “thank you for”.
+liz: Mom! There is a cake too! It is from Mr. Lima! | Mamãe! Há um bolo também! É do senhor Lima!
+maria: Our daily bread, and a cake. God is good. | O pão nosso de cada dia, e um bolo. Deus é bom.
+!d O que o vizinho trouxe? | *Um bolo | Um pão | Um cachorro | Quem reparte acaba recebendo.
+R gabriel Dinner is ready. Let us give thanks. Who is first? | O jantar está pronto. Demos graças. Quem começa?
+> Thank you, Lord, for this food. | Obrigado, Senhor, por este alimento. | Thank you for this food. ; Thank you, Lord.
++ Very nice. And for your family? | Muito bonito. E pela sua família?
+> Thank you for my family. | Obrigado pela minha família. | Bless my family, Lord. ; Bless this family.
++ Are you grateful today? | Você está grato hoje?
+> Yes, I am grateful every day. | Sim, sou grato todos os dias. | Yes, I am. ; Yes, I am very grateful.
+I Você é o tipo de pessoa que agradece antes de pedir.
+J Quando você se sentar à mesa, “thank you for this food” vai surgir com a mesma paz de sempre.
+F Respire e pense em três coisas boas de hoje. | Diga cada uma com “Thank you for…”. | Guarde essa calma com você até a próxima refeição.
+
+=== 10 | w47 | h_aspirated w_sound s_cluster
+G Oferecer com Would you like…?; convites e imperativos gentis: Have a seat, Make yourself at home.
+c Make yourself at home | Sinta-se em casa | Frase clássica de quem recebe bem.
+c Have a seat, please | Sente-se, por favor
+c Would you like some coffee? | Você gostaria de um café? | Muito mais gentil do que “Do you want…?”.
+c Yes, please | Sim, por favor
+c No, thank you | Não, obrigado | Para recusar com educação.
+c Stay for dinner | Fique para o jantar
+c our guests | nossos convidados
+c Help yourself | Sirva-se
+c How nice to see you | Que bom ver você
+c Come back soon | Volte logo
+s maria Have a seat, please. | Sente-se, por favor. | Please have a seat.
+s gabriel Would you like some coffee? | Você gostaria de um café? | Would you like coffee?
+s davi No, thank you. I am fine. | Não, obrigado. Estou bem.
+s maria Make yourself at home. | Sinta-se em casa.
+s gabriel Our guests are here, Maria! | Nossos convidados estão aqui, Maria!
+s maria How nice to see you, Helena! | Que bom ver você, Helena!
+s maria Stay for dinner, please. | Fique para o jantar, por favor. | Please stay for dinner.
+s gabriel There is cake. Help yourself! | Tem bolo. Sirva-se!
+s liz Come back soon, please! | Volte logo, por favor! | Please come back soon!
+s davi Would you like some water, Sir? | O senhor gostaria de um pouco de água?
+N Would you like…? | Would you like some coffee? = Você gostaria de um café? // Yes, please. / No, thank you. = Sim, por favor. / Não, obrigado. // “Would you like” oferece; “do you want” soa seco com visitas.
+f 2 like / likes / want | “Would you like…?” é a forma gentil de oferecer.
+f 1 seat / table / house | “Have a seat”: sente-se.
+f 8 yourself / you / your | “Help yourself”: sirva-se.
+f 10 some / a / two | “Water” não se conta: “some water”.
+x Uma visita chega cansada. O que você diz primeiro? | *Have a seat, please | Come back soon | Pass the salt | Primeiro, ofereça uma cadeira.
+x Oferecem café, mas você não quer. Como responde? | *No, thank you | No, I don't | Yes, please | “No, thank you” recusa sem ofender.
+x As visitas vão embora. O que você diz na porta? | *Come back soon! | Have a seat, please! | Make yourself at home! | Na despedida, convide para voltar.
+P Em “Would you like”, o “would you” sai junto: “uúdju”. O L de “would” é mudo. | w_sound
+T1 A casa é sua | Receber uma visita da porta até a mesa. | Quando você concluir estes 3 minutos, vai receber qualquer visita como um bom anfitrião.
+T2 Ofereça com gentileza | Usar “Would you like…?” e responder com educação. | Quando você oferecer o primeiro café em inglês, vai ver como é simples ser gentil.
+D Visita na cozinha
+maria: Good afternoon! How nice to see you! | Boa tarde! Que bom ver você!
+gabriel: Have a seat. Would you like some coffee? | Sente-se. Você gostaria de um café?
+maria: The coffee is fresh, and the cake is warm. | O café é fresco, e o bolo está quentinho.
+liz: I am the waitress today! | Hoje eu sou a garçonete!
+gabriel: Careful, Liz! Guests first, please. | Cuidado, Liz! Primeiro os convidados, por favor.
+maria: Make yourself at home. This is a happy house! | Sinta-se em casa. Esta é uma casa feliz!
+L O convidado tímido
+davi: Hello, Paulo! Come in, please. | Olá, Paulo! Entre, por favor.
+maria: Hello, Paulo. Would you like some juice? | Olá, Paulo. Você gostaria de um suco?
+davi: Mom, he is a little shy. | Mamãe, ele é um pouco tímido.
+maria: No problem. There is some cake. Help yourself! | Não tem problema. Há bolo. Sirva-se!
+liz: The chocolate cake is the best! | O bolo de chocolate é o melhor!
+maria: Stay for dinner, Paulo. Your mom is welcome too. | Fique para o jantar, Paulo. Sua mãe também é bem-vinda.
+? Como é Paulo? | *Um pouco tímido | Muito falante | Bravo
+? O que Maria oferece primeiro? | *Suco | Café | Água
+? Quem mais é convidado para o jantar? | *A mãe de Paulo | O avô de Paulo | O professor
+H 🍰 Visita Inesperada | A casa está uma bagunça, o bolo ainda está no forno e a campainha toca. E agora, Maria?
+gabriel: Maria, our guests are early! | Maria, nossos convidados chegaram cedo!
+maria: Early? The living room is a mess! | Cedo? A sala está uma bagunça!
+!d Qual é o problema? | *A casa não está arrumada | O bolo queimou | Os convidados se perderam | “A mess” é uma bagunça.
+davi: Mom, I am on my way to the door! | Mamãe, estou indo abrir a porta!
+maria: Thank you, Davi. Be nice! | Obrigada, Davi. Seja gentil!
+!ce Davi abre a porta. Qual é a melhor recepção? | *Hello! Please, come in. Have a seat. | You are early. Wait. | Who are you? | Um sorriso na porta vale mais que a casa perfeita.
+gabriel: Would you like some coffee? The cake is almost ready. | Vocês gostariam de um café? O bolo está quase pronto.
+maria: I am sorry. The house is a little messy. | Desculpem. A casa está um pouco bagunçada.
+!m O que uma boa visita valoriza mais? | *O carinho de quem recebe | O chão brilhando | O tamanho da casa | Hospitalidade é abrir o coração, não exibir a casa.
+liz: Our house is messy, but our cake is perfect! | Nossa casa está bagunçada, mas nosso bolo é perfeito!
+maria: That is true! Make yourselves at home! | É verdade! Sintam-se em casa!
+!d Como Liz salva a situação? | *Com sinceridade e bom humor | Arrumando a sala | Escondendo o bolo | A graça da criança deixou todos à vontade.
+R maria Hello! How nice to see you! Have a seat, please. | Olá! Que bom ver você! Sente-se, por favor.
+> Thank you! It is nice to see you too. | Obrigado! Também é bom ver a senhora. | Thank you. ; Thank you very much. ; Thank you, Maria.
++ Would you like some coffee? | Você gostaria de um café?
+> Yes, please. Thank you. | Sim, por favor. Obrigado. | Yes, please. ; No, thank you. I am fine.
++ Stay for dinner! There is a lot of food. | Fique para o jantar! Há muita comida.
+> Thank you! You are very kind. | Obrigado! Você é muito gentil. | Thank you very much. ; Yes, thank you!
+I Você é o tipo de pessoa que faz a visita se sentir em casa antes mesmo de se sentar.
+J Quando a campainha tocar, vai perceber que “Welcome” e “Have a seat” já estão na ponta da língua.
+F Imagine um amigo estrangeiro na sua porta. | Diga com um sorriso: “Make yourself at home.” | Repare nos ombros dele relaxando: ele está entre amigos.

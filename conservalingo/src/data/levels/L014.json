@@ -1,0 +1,777 @@
+{
+ "id": "L014",
+ "number": 14,
+ "origin": "autoral",
+ "title": "Rotina Produtiva (Simple Present)",
+ "grammar": "Simple Present na rotina; advérbios de frequência: always, usually, sometimes, never; do e does.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "I wake up early",
+   "pt": "Eu acordo cedo"
+  },
+  {
+   "id": "c2",
+   "en": "I always make my bed",
+   "pt": "Eu sempre arrumo a cama",
+   "note": "“Always” vem antes do verbo."
+  },
+  {
+   "id": "c3",
+   "en": "He never sleeps late",
+   "pt": "Ele nunca dorme até tarde"
+  },
+  {
+   "id": "c4",
+   "en": "usually",
+   "pt": "geralmente"
+  },
+  {
+   "id": "c5",
+   "en": "sometimes",
+   "pt": "às vezes"
+  },
+  {
+   "id": "c6",
+   "en": "Do you exercise?",
+   "pt": "Você faz exercício?",
+   "note": "“Do” abre a pergunta com I, you, we, they."
+  },
+  {
+   "id": "c7",
+   "en": "She doesn't watch TV",
+   "pt": "Ela não vê TV",
+   "note": "“Doesn't” já leva o S; o verbo volta ao normal."
+  },
+  {
+   "id": "c8",
+   "en": "I don't waste time",
+   "pt": "Eu não perco tempo"
+  },
+  {
+   "id": "c9",
+   "en": "go to bed",
+   "pt": "ir para a cama"
+  },
+  {
+   "id": "c10",
+   "en": "after work",
+   "pt": "depois do trabalho"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "rafael",
+   "en": "I wake up at five o'clock.",
+   "pt": "Eu acordo às cinco horas.",
+   "alt": [
+    "I wake up at five."
+   ]
+  },
+  {
+   "id": "s2",
+   "who": "flavia",
+   "en": "Rafael always wakes up early.",
+   "pt": "Rafael sempre acorda cedo."
+  },
+  {
+   "id": "s3",
+   "who": "jose",
+   "en": "I usually read after dinner.",
+   "pt": "Geralmente leio depois do jantar."
+  },
+  {
+   "id": "s4",
+   "who": "beatriz",
+   "en": "Do you exercise in the morning?",
+   "pt": "Você faz exercício de manhã?",
+   "alt": [
+    "Do you work out in the morning?"
+   ]
+  },
+  {
+   "id": "s5",
+   "who": "jose",
+   "en": "He never arrives late.",
+   "pt": "Ele nunca chega atrasado."
+  },
+  {
+   "id": "s6",
+   "who": "flavia",
+   "en": "She doesn't watch TV in the morning.",
+   "pt": "Ela não vê TV de manhã."
+  },
+  {
+   "id": "s7",
+   "who": "noah",
+   "en": "I always make my bed, Mom.",
+   "pt": "Eu sempre arrumo a cama, mamãe."
+  },
+  {
+   "id": "s8",
+   "who": "rafael",
+   "en": "We sometimes work on Saturday.",
+   "pt": "Às vezes trabalhamos no sábado.",
+   "alt": [
+    "Sometimes we work on Saturday."
+   ]
+  },
+  {
+   "id": "s9",
+   "who": "beatriz",
+   "en": "I don't waste time after work.",
+   "pt": "Eu não perco tempo depois do trabalho."
+  },
+  {
+   "id": "s10",
+   "who": "flavia",
+   "en": "The children go to bed at eight.",
+   "pt": "As crianças vão para a cama às oito."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Antes do sol",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "flavia",
+     "en": "Rafael, do you always wake up at five?",
+     "pt": "Rafael, você sempre acorda às cinco?"
+    },
+    {
+     "who": "rafael",
+     "en": "Yes, always. The cows don't use a clock.",
+     "pt": "Sempre. As vacas não usam relógio."
+    },
+    {
+     "who": "flavia",
+     "en": "And do you sleep well?",
+     "pt": "E você dorme bem?"
+    },
+    {
+     "who": "rafael",
+     "en": "I usually go to bed at nine.",
+     "pt": "Geralmente vou para a cama às nove."
+    },
+    {
+     "who": "noah",
+     "en": "Dad never watches TV, Mom!",
+     "pt": "O papai nunca vê TV, mamãe!"
+    },
+    {
+     "who": "rafael",
+     "en": "The sunrise is my TV, Noah.",
+     "pt": "O nascer do sol é a minha TV, Noah."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "A pesquisa de Arthur",
+  "lines": [
+   {
+    "who": "arthur",
+    "en": "Dad, one question. Do you read every day?",
+    "pt": "Papai, uma pergunta. Você lê todos os dias?"
+   },
+   {
+    "who": "jose",
+    "en": "Yes, I usually read after dinner.",
+    "pt": "Leio, geralmente depois do jantar."
+   },
+   {
+    "who": "arthur",
+    "en": "Does Mom exercise?",
+    "pt": "A mamãe faz exercício?"
+   },
+   {
+    "who": "jose",
+    "en": "Yes, she walks in the morning.",
+    "pt": "Faz, ela caminha de manhã."
+   },
+   {
+    "who": "arthur",
+    "en": "And do you waste time, Dad?",
+    "pt": "E você perde tempo, papai?"
+   },
+   {
+    "who": "jose",
+    "en": "Sometimes, my son. Then I start again.",
+    "pt": "Às vezes, meu filho. Então eu recomeço."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Quando José costuma ler?",
+    "options": [
+     "Depois do jantar",
+     "De manhã cedo",
+     "Nunca"
+    ],
+    "answer": "Depois do jantar",
+    "lang": "pt"
+   },
+   {
+    "q": "O que Beatriz faz de manhã?",
+    "options": [
+     "Caminha",
+     "Lê",
+     "Dorme"
+    ],
+    "answer": "Caminha",
+    "lang": "pt"
+   },
+   {
+    "q": "O que José faz quando perde tempo?",
+    "options": [
+     "Recomeça",
+     "Desiste",
+     "Reclama"
+    ],
+    "answer": "Recomeça",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Formiga e o Celular",
+  "icon": "🐜",
+  "cast": [
+   "flavia",
+   "noah",
+   "rafael"
+  ],
+  "intro": "Noah prometeu cuidar das galinhas antes da escola, mas o joguinho do celular é tão divertido…",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "flavia",
+      "en": "Noah, do you feed the hens every morning?",
+      "pt": "Noah, você alimenta as galinhas toda manhã?"
+     },
+     {
+      "who": "noah",
+      "en": "Yes, Mom! Always! Well, sometimes.",
+      "pt": "Sim, mamãe! Sempre! Bem, às vezes."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que Noah acaba confessando?",
+     "options": [
+      "Que nem sempre cumpre a tarefa",
+      "Que não gosta de galinhas",
+      "Que acorda às cinco"
+     ],
+     "answer": "Que nem sempre cumpre a tarefa",
+     "lang": "pt",
+     "why": "De “always” ele passou para “sometimes”."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "rafael",
+      "en": "Look at this ant, my son. Does she stop?",
+      "pt": "Olhe esta formiga, meu filho. Ela para?"
+     },
+     {
+      "who": "noah",
+      "en": "No, Dad. She doesn't stop.",
+      "pt": "Não, papai. Ela não para."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete: “The ant ___ waste time.”",
+     "options": [
+      "doesn't",
+      "don't",
+      "isn't"
+     ],
+     "answer": "doesn't",
+     "lang": "en",
+     "why": "The ant = she / it: “doesn't”."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "rafael",
+      "en": "She doesn't have a boss, but she works.",
+      "pt": "Ela não tem chefe, mas trabalha."
+     },
+     {
+      "who": "noah",
+      "en": "And I have a phone, and I don't work.",
+      "pt": "E eu tenho um celular e não trabalho."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que Noah entendeu olhando a formiga?",
+     "options": [
+      "Que o dever se cumpre sem ninguém mandar",
+      "Que formigas são chatas",
+      "Que o pai está bravo"
+     ],
+     "answer": "Que o dever se cumpre sem ninguém mandar",
+     "lang": "pt",
+     "why": "Disciplina é fazer o certo quando ninguém está vendo."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "flavia",
+      "en": "Noah, the hens are happy today!",
+      "pt": "Noah, as galinhas estão felizes hoje!"
+     },
+     {
+      "who": "noah",
+      "en": "First the hens, then the game, Mom.",
+      "pt": "Primeiro as galinhas, depois o jogo, mamãe."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que mudou na rotina de Noah?",
+     "options": [
+      "O dever vem antes do jogo",
+      "Ele vendeu o celular",
+      "Ele não joga mais"
+     ],
+     "answer": "O dever vem antes do jogo",
+     "lang": "pt",
+     "why": "“First the hens, then the game.”"
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "rafael",
+  "ask": "Good morning! What time do you wake up?",
+  "askPt": "Bom dia! A que horas você acorda?",
+  "model": "I wake up at six o'clock.",
+  "modelPt": "Eu acordo às seis horas.",
+  "accept": [
+   "I wake up at six o'clock.",
+   "I usually wake up at seven.",
+   "I wake up at five."
+  ],
+  "turns": [
+   {
+    "ask": "Good. Do you exercise?",
+    "askPt": "Bom. Você faz exercício?",
+    "model": "Yes, I always exercise in the morning.",
+    "modelPt": "Sim, sempre faço exercício de manhã.",
+    "accept": [
+     "Yes, I always exercise in the morning.",
+     "Yes, I do.",
+     "No, I don't.",
+     "Sometimes I exercise."
+    ]
+   },
+   {
+    "ask": "And what do you do after work?",
+    "askPt": "E o que você faz depois do trabalho?",
+    "model": "I usually read a book.",
+    "modelPt": "Geralmente leio um livro.",
+    "accept": [
+     "I usually read a book.",
+     "I have dinner with my family.",
+     "I go home."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w10",
+ "tips": [
+  "short_i",
+  "ed_ending",
+  "final_consonant"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que constrói o futuro com pequenos hábitos de todo dia.",
+  "presupposition": "Quando o despertador tocar amanhã, vai lembrar de “I wake up early” e sorrir.",
+  "futurePacing": [
+   "Veja-se de manhã, com a cama arrumada e o dia pela frente.",
+   "Diga: “I always start with the important things.”",
+   "Sinta a leveza de quem não deve nada ao próprio dia."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Um dia bem usado",
+   "objective": "Contar a sua rotina, da cama ao trabalho.",
+   "intro": "Quando você concluir estes 3 minutos, vai poder descrever o seu dia inteiro.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Você acorda às 5h todos os dias, sem falhar. O que diz?",
+     "options": [
+      "I always wake up at five",
+      "I never wake up at five",
+      "I sometimes wake up at five"
+     ],
+     "answer": "I always wake up at five",
+     "explain": "Todos os dias, sem falhar: “always”.",
+     "speak": "I always wake up at five"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Você quer saber se um amigo faz exercício. O que pergunta?",
+     "options": [
+      "Do you exercise?",
+      "Does you exercise?",
+      "Are you exercise?"
+     ],
+     "answer": "Do you exercise?",
+     "explain": "Com “you”: “Do you…?”",
+     "speak": "Do you exercise?"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Sempre, às vezes, nunca",
+   "objective": "Dizer com que frequência você faz cada coisa.",
+   "intro": "Quando você disser “I always…”, vai descobrir hábitos dos quais se orgulha.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Do, does, don't, doesn't",
+     "body": "Do you work? = Você trabalha?\nDoes he work? = Ele trabalha?\nI don't work. / He doesn't work. = não trabalho / não trabalha\nAlways, usually, sometimes, never ficam antes do verbo: I always wake up early.",
+     "examples": [
+      "s4",
+      "s6",
+      "s2"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "Do",
+     "options": [
+      "Do",
+      "Does",
+      "Are"
+     ],
+     "explain": "Com “you”, a pergunta começa com “Do”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "doesn't",
+     "options": [
+      "doesn't",
+      "don't",
+      "isn't"
+     ],
+     "explain": "Com “she”, negue com “doesn't”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "wakes",
+     "options": [
+      "wakes",
+      "wake",
+      "waking"
+     ],
+     "explain": "Rafael = he: “wakes”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "A pesquisa de Arthur",
+   "objective": "Reconhecer no ouvido as expressões que você já viu.",
+   "intro": "Quando a primeira frase conhecida aparecer, o resto da conversa vai se abrir para você.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Antes do sol",
+   "objective": "Entrar na conversa e montar as falas principais.",
+   "intro": "Quando as palavras surgirem uma a uma, deixe a melodia da frase guiar você.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.3"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Treinar os sons difíceis e manter uma conversa curta.",
+   "intro": "Quando a boca aprender o caminho, a frase vai sair inteira, sem esforço.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Live” (morar) tem I curto; “leave” (sair) tem I longo. Em “wakes” e “works”, termine com S seco, sem “is” no final.",
+     "tip": "short_i"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Formiga e o Celular",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Cecília não toma café. Como você diz?",
+     "options": [
+      "She doesn't drink coffee.",
+      "She don't drink coffee.",
+      "She doesn't drinks coffee."
+     ],
+     "answer": "She doesn't drink coffee.",
+     "explain": "“Doesn't” já carrega o S; “drink” fica sem S.",
+     "speak": "She doesn't drink coffee."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "never",
+     "options": [
+      "never",
+      "always",
+      "sometimes"
+     ],
+     "explain": "Quem não se atrasa “never arrives late”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

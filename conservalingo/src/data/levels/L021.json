@@ -1,515 +1,412 @@
 {
  "id": "L021",
  "number": 21,
- "origin": "adaptado",
+ "origin": "autoral",
  "title": "Cores, Animais e Natureza",
- "grammar": "Cores, animais, natureza, atividades ao ar livre, obediência aos pais, rotina escolar saudável.",
+ "grammar": "Adjetivos antes do substantivo: a big blue bird; cores e tamanhos; What color is it?",
  "chunks": [
   {
    "id": "c1",
-   "en": "blue",
-   "pt": "azul"
+   "en": "a big brown dog",
+   "pt": "um cachorro grande e marrom",
+   "note": "O adjetivo vem ANTES do substantivo."
   },
   {
    "id": "c2",
-   "en": "green",
-   "pt": "verde"
+   "en": "a small white cat",
+   "pt": "um gato pequeno e branco"
   },
   {
    "id": "c3",
-   "en": "yellow",
-   "pt": "amarelo"
+   "en": "What color is it?",
+   "pt": "De que cor é?"
   },
   {
    "id": "c4",
-   "en": "red",
-   "pt": "vermelho"
+   "en": "The sky is blue",
+   "pt": "O céu é azul"
   },
   {
    "id": "c5",
-   "en": "white",
-   "pt": "branco"
+   "en": "a red bird",
+   "pt": "um pássaro vermelho"
   },
   {
    "id": "c6",
-   "en": "black",
-   "pt": "preto"
+   "en": "an orange butterfly",
+   "pt": "uma borboleta laranja"
   },
   {
    "id": "c7",
-   "en": "dog",
-   "pt": "cachorro"
+   "en": "The sun is yellow",
+   "pt": "O sol é amarelo"
   },
   {
    "id": "c8",
-   "en": "cat",
-   "pt": "gato"
+   "en": "black and white",
+   "pt": "preto e branco"
   },
   {
    "id": "c9",
-   "en": "horse",
-   "pt": "cavalo"
+   "en": "God made everything",
+   "pt": "Deus fez todas as coisas"
   },
   {
    "id": "c10",
-   "en": "cow",
-   "pt": "vaca"
-  },
-  {
-   "id": "c11",
-   "en": "bird",
-   "pt": "pássaro"
-  },
-  {
-   "id": "c12",
-   "en": "eagle",
-   "pt": "águia"
-  },
-  {
-   "id": "c13",
-   "en": "tree",
-   "pt": "árvore"
-  },
-  {
-   "id": "c14",
-   "en": "river",
-   "pt": "rio"
-  },
-  {
-   "id": "c15",
-   "en": "mountain",
-   "pt": "montanha"
-  },
-  {
-   "id": "c16",
-   "en": "sun",
-   "pt": "sol"
-  },
-  {
-   "id": "c17",
-   "en": "rain",
-   "pt": "chuva"
-  },
-  {
-   "id": "c18",
-   "en": "play outside",
-   "pt": "brincar ao ar livre"
-  },
-  {
-   "id": "c19",
-   "en": "obey",
-   "pt": "obedecer"
-  },
-  {
-   "id": "c20",
-   "en": "listen",
-   "pt": "ouvir"
-  },
-  {
-   "id": "c21",
-   "en": "homework",
-   "pt": "lição de casa"
-  },
-  {
-   "id": "c22",
-   "en": "school",
-   "pt": "escola"
-  },
-  {
-   "id": "c23",
-   "en": "teacher",
-   "pt": "professora"
-  },
-  {
-   "id": "c24",
-   "en": "Yes, Mom",
-   "pt": "Sim, mamãe"
+   "en": "Look at that!",
+   "pt": "Olhe aquilo!"
   }
  ],
- "sentences": [],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "miguel",
+   "en": "I have a big brown dog.",
+   "pt": "Eu tenho um cachorro grande e marrom."
+  },
+  {
+   "id": "s2",
+   "who": "heloisa",
+   "en": "The sky is blue today.",
+   "pt": "O céu está azul hoje."
+  },
+  {
+   "id": "s3",
+   "who": "gael",
+   "en": "What color is it, Laura?",
+   "pt": "De que cor é, Laura?"
+  },
+  {
+   "id": "s4",
+   "who": "laura",
+   "en": "It is a red bird!",
+   "pt": "É um pássaro vermelho!"
+  },
+  {
+   "id": "s5",
+   "who": "arthur",
+   "en": "The horse is black and white.",
+   "pt": "O cavalo é preto e branco."
+  },
+  {
+   "id": "s6",
+   "who": "cecilia",
+   "en": "Look at the orange butterfly!",
+   "pt": "Olhe a borboleta laranja!"
+  },
+  {
+   "id": "s7",
+   "who": "theo",
+   "en": "My small white cat sleeps all day.",
+   "pt": "Meu gatinho branco dorme o dia todo.",
+   "alt": [
+    "My little white cat sleeps all day."
+   ]
+  },
+  {
+   "id": "s8",
+   "who": "liz",
+   "en": "The sun is yellow and warm.",
+   "pt": "O sol é amarelo e quentinho."
+  },
+  {
+   "id": "s9",
+   "who": "noah",
+   "en": "The green frog is in the water.",
+   "pt": "O sapo verde está na água."
+  },
+  {
+   "id": "s10",
+   "who": "davi",
+   "en": "God made everything beautiful.",
+   "pt": "Deus fez tudo bonito."
+  }
+ ],
  "dialogues": [
   {
    "id": "d1",
-   "title": "Colors",
+   "title": "Bichos no quintal",
    "vocab": [
-    "c1",
-    "c2",
-    "c3",
-    "c4",
-    "c5",
-    "c6"
-   ],
-   "lines": [
-    {
-     "who": "miguel",
-     "en": "The flag is green and yellow, and it has a blue circle.",
-     "pt": "A bandeira é verde e amarela, e tem um círculo azul."
-    },
-    {
-     "who": "heloisa",
-     "en": "My dress is white.",
-     "pt": "Meu vestido é branco."
-    },
-    {
-     "who": "arthur",
-     "en": "My shoes are black. My ball is red.",
-     "pt": "Meus sapatos são pretos. Minha bola é vermelha."
-    },
-    {
-     "who": "cecilia",
-     "en": "I like all the colors.",
-     "pt": "Eu gosto de todas as cores."
-    }
-   ]
-  },
-  {
-   "id": "d2",
-   "title": "Animals",
-   "vocab": [
-    "c7",
     "c8",
     "c9",
-    "c10",
-    "c11",
-    "c12"
+    "c10"
    ],
    "lines": [
-    {
-     "who": "noah",
-     "en": "There is a horse and a cow on the farm.",
-     "pt": "Há um cavalo e uma vaca na fazenda."
-    },
-    {
-     "who": "antonella",
-     "en": "I see a little bird.",
-     "pt": "Eu vejo um passarinho."
-    },
-    {
-     "who": "theo",
-     "en": "Look! The eagle is flying high.",
-     "pt": "Olhem! A águia está voando alto."
-    },
-    {
-     "who": "maite",
-     "en": "Doggy! My dog is nice.",
-     "pt": "Cachorrinho! Meu cachorro é legal."
-    }
-   ]
-  },
-  {
-   "id": "d3",
-   "title": "Nature and outdoor play",
-   "vocab": [
-    "c13",
-    "c14",
-    "c15",
-    "c16",
-    "c17",
-    "c18"
-   ],
-   "lines": [
-    {
-     "who": "davi",
-     "en": "The sun is bright. Let us play outside.",
-     "pt": "O sol está forte. Vamos brincar lá fora."
-    },
-    {
-     "who": "liz",
-     "en": "I see a big tree near the river.",
-     "pt": "Eu vejo uma árvore grande perto do rio."
-    },
     {
      "who": "miguel",
-     "en": "We can climb the mountain with Dad.",
-     "pt": "Podemos subir a montanha com o papai."
+     "en": "Look! A big green frog!",
+     "pt": "Olhe! Um sapo verde e grande!"
     },
     {
      "who": "heloisa",
-     "en": "Look at the rain. God makes the flowers grow.",
-     "pt": "Olhe a chuva. Deus faz as flores crescerem."
-    }
-   ]
-  },
-  {
-   "id": "d4",
-   "title": "Obedience and school",
-   "vocab": [
-    "c19",
-    "c20",
-    "c21",
-    "c22",
-    "c23",
-    "c24"
-   ],
-   "lines": [
-    {
-     "who": "arthur",
-     "en": "Dad says: obey your parents and listen to your teacher.",
-     "pt": "O papai diz: obedeça seus pais e ouça sua professora."
+     "en": "Is it a prince?",
+     "pt": "É um príncipe?"
     },
     {
-     "who": "noah",
-     "en": "Mom, may I play now?",
-     "pt": "Mamãe, posso brincar agora?"
+     "who": "miguel",
+     "en": "No, Heloísa. It is only a frog.",
+     "pt": "Não, Heloísa. É só um sapo."
     },
     {
-     "who": "flavia",
-     "en": "First, finish your homework, Noah.",
-     "pt": "Primeiro, termine sua lição de casa, Noah."
+     "who": "heloisa",
+     "en": "And that orange butterfly?",
+     "pt": "E aquela borboleta laranja?"
     },
     {
-     "who": "noah",
-     "en": "Yes, Mom. I will obey.",
-     "pt": "Sim, mamãe. Eu vou obedecer."
+     "who": "miguel",
+     "en": "That is a flower with wings, Dad says.",
+     "pt": "Aquilo é uma flor com asas, diz o papai."
+    },
+    {
+     "who": "heloisa",
+     "en": "God made everything beautiful!",
+     "pt": "Deus fez tudo bonito!"
     }
    ]
   }
  ],
  "listening": {
-  "title": "A Brincadeira",
+  "title": "O cachorro de Theo",
   "lines": [
    {
     "who": "theo",
-    "en": "Miguel, the dog is brown and the cat is white.",
-    "pt": "Miguel, o cachorro é marrom e o gato é branco."
+    "en": "I have a new friend. He is brown.",
+    "pt": "Eu tenho um novo amigo. Ele é marrom."
    },
    {
-    "who": "miguel",
-    "en": "Yes. We must be kind to animals.",
-    "pt": "Sim. Devemos ser gentis com os animais."
+    "who": "gael",
+    "en": "Is he big or small?",
+    "pt": "Ele é grande ou pequeno?"
    },
    {
-    "who": "cecilia",
-    "en": "Look at the green trees! Nature is beautiful.",
-    "pt": "Olhem as árvores verdes! A natureza é linda."
+    "who": "theo",
+    "en": "Big! And he has a white tail.",
+    "pt": "Grande! E tem o rabo branco."
    },
    {
-    "who": "noah",
-    "en": "Mom said we should obey and come home at six.",
-    "pt": "A mamãe disse que devemos obedecer e voltar para casa às seis."
+    "who": "gael",
+    "en": "Is he a horse?",
+    "pt": "É um cavalo?"
    },
    {
-    "who": "antonella",
-    "en": "Okay, Noah. I obey Mom and Dad.",
-    "pt": "Está bem, Noah. Eu obedeço à mamãe e ao papai."
+    "who": "theo",
+    "en": "No! He is a dog. His name is Captain.",
+    "pt": "Não! É um cachorro. O nome dele é Capitão."
    },
    {
-    "who": "arthur",
-    "en": "Obedience makes a family happy.",
-    "pt": "A obediência faz uma família feliz."
+    "who": "gael",
+    "en": "Captain? I like that name!",
+    "pt": "Capitão? Gostei do nome!"
    }
   ],
   "questions": [
    {
-    "q": "Qual é a cor do cachorro?",
+    "q": "De que cor é o rabo do animal?",
     "options": [
-     "Brown",
-     "White",
-     "Green"
+     "Branco",
+     "Marrom",
+     "Preto"
     ],
-    "answer": "Brown",
-    "lang": "en"
+    "answer": "Branco",
+    "lang": "pt"
    },
    {
-    "q": "A que horas devem voltar?",
+    "q": "Que animal é?",
     "options": [
-     "At six",
-     "At nine",
-     "At noon"
+     "Um cachorro",
+     "Um cavalo",
+     "Um gato"
     ],
-    "answer": "At six",
-    "lang": "en"
+    "answer": "Um cachorro",
+    "lang": "pt"
    },
    {
-    "q": "O que faz uma família feliz?",
+    "q": "Qual é o nome dele?",
     "options": [
-     "Obedience",
-     "Money",
-     "Television"
+     "Capitão",
+     "Príncipe",
+     "Theo"
     ],
-    "answer": "Obedience",
-    "lang": "en"
+    "answer": "Capitão",
+    "lang": "pt"
    }
   ]
  },
  "chronicle": {
-  "title": "Situação Real: Cores, Animais e Natureza",
-  "icon": "🎭",
-  "intro": "Acompanhe cada cena e escolha a fala certa em cada ponto de parada.",
+  "title": "A Caixa de Lápis",
+  "icon": "🌈",
   "cast": [
-   "miguel",
-   "heloisa",
-   "arthur",
-   "cecilia",
-   "noah",
-   "antonella",
-   "theo",
-   "maite",
-   "davi",
-   "liz",
-   "flavia"
+   "laura",
+   "gael"
   ],
+  "intro": "Laura quer pintar o arco-íris, mas os lápis estão com Gael, e ele não quer dividir.",
   "segments": [
    {
     "lines": [
      {
-      "who": "miguel",
-      "en": "The flag is green and yellow, and it has a blue circle.",
-      "pt": "A bandeira é verde e amarela, e tem um círculo azul."
+      "who": "laura",
+      "en": "Gael, I need the red pencil, please.",
+      "pt": "Gael, eu preciso do lápis vermelho, por favor."
      },
      {
-      "who": "heloisa",
-      "en": "My dress is white.",
-      "pt": "Meu vestido é branco."
-     },
-     {
-      "who": "arthur",
-      "en": "My shoes are black. My ball is red.",
-      "pt": "Meus sapatos são pretos. Minha bola é vermelha."
+      "who": "gael",
+      "en": "No, Laura. They are my pencils.",
+      "pt": "Não, Laura. São os meus lápis."
      }
     ],
     "stop": {
      "kind": "deduce",
-     "q": "Qual é a próxima fala de Cecília?",
+     "q": "O que Laura pede?",
      "options": [
-      "I like all the colors.",
-      "Doggy! My dog is nice.",
-      "Look at the rain. God makes the flowers grow."
+      "O lápis vermelho",
+      "O papel azul",
+      "Um brinquedo"
      ],
-     "answer": "I like all the colors.",
-     "lang": "en",
-     "why": "Cecília diz: “I like all the colors.” — Eu gosto de todas as cores."
+     "answer": "O lápis vermelho",
+     "lang": "pt",
+     "why": "“The red pencil”: o lápis vermelho."
     }
    },
    {
     "lines": [
      {
-      "who": "noah",
-      "en": "There is a horse and a cow on the farm.",
-      "pt": "Há um cavalo e uma vaca na fazenda."
+      "who": "gael",
+      "en": "My sky is blue. My sun is yellow. My house is red.",
+      "pt": "Meu céu é azul. Meu sol é amarelo. Minha casa é vermelha."
      },
      {
-      "who": "antonella",
-      "en": "I see a little bird.",
-      "pt": "Eu vejo um passarinho."
-     },
-     {
-      "who": "theo",
-      "en": "Look! The eagle is flying high.",
-      "pt": "Olhem! A águia está voando alto."
+      "who": "laura",
+      "en": "My picture is only white.",
+      "pt": "O meu desenho é só branco."
      }
     ],
     "stop": {
-     "kind": "deduce",
-     "q": "Qual é a próxima fala de Maitê?",
+     "kind": "moral",
+     "q": "O que Gael deveria fazer?",
      "options": [
-      "I like all the colors.",
-      "Look at the rain. God makes the flowers grow.",
-      "Doggy! My dog is nice."
+      "Dividir os lápis com a irmã",
+      "Esconder a caixa",
+      "Pintar mais depressa"
      ],
-     "answer": "Doggy! My dog is nice.",
-     "lang": "en",
-     "why": "Maitê diz: “Doggy! My dog is nice.” — Cachorrinho! Meu cachorro é legal."
+     "answer": "Dividir os lápis com a irmã",
+     "lang": "pt",
+     "why": "Um desenho fica mais bonito quando duas mãos pintam."
     }
    },
    {
     "lines": [
      {
-      "who": "davi",
-      "en": "The sun is bright. Let us play outside.",
-      "pt": "O sol está forte. Vamos brincar lá fora."
+      "who": "gael",
+      "en": "I am sorry, Laura. What color do you want?",
+      "pt": "Desculpe, Laura. Que cor você quer?"
      },
      {
-      "who": "liz",
-      "en": "I see a big tree near the river.",
-      "pt": "Eu vejo uma árvore grande perto do rio."
-     },
-     {
-      "who": "miguel",
-      "en": "We can climb the mountain with Dad.",
-      "pt": "Podemos subir a montanha com o papai."
+      "who": "laura",
+      "en": "Red, orange, yellow, green, and blue!",
+      "pt": "Vermelho, laranja, amarelo, verde e azul!"
      }
     ],
     "stop": {
-     "kind": "deduce",
-     "q": "Qual é a próxima fala de Heloísa?",
+     "kind": "complete",
+     "q": "Complete: “We have ___ now.”",
      "options": [
-      "Doggy! My dog is nice.",
-      "Look at the rain. God makes the flowers grow.",
-      "I like all the colors."
+      "a big rainbow",
+      "a rainbow big",
+      "rainbow a big"
      ],
-     "answer": "Look at the rain. God makes the flowers grow.",
+     "answer": "a big rainbow",
      "lang": "en",
-     "why": "Heloísa diz: “Look at the rain. God makes the flowers grow.” — Olhe a chuva. Deus faz as flores crescerem."
+     "why": "O adjetivo vem antes: a big rainbow."
     }
    },
    {
     "lines": [
      {
-      "who": "arthur",
-      "en": "Dad says: obey your parents and listen to your teacher.",
-      "pt": "O papai diz: obedeça seus pais e ouça sua professora."
+      "who": "laura",
+      "en": "Look at that! It is our rainbow!",
+      "pt": "Olhe só! É o nosso arco-íris!"
      },
      {
-      "who": "noah",
-      "en": "Mom, may I play now?",
-      "pt": "Mamãe, posso brincar agora?"
-     },
-     {
-      "who": "flavia",
-      "en": "First, finish your homework, Noah.",
-      "pt": "Primeiro, termine sua lição de casa, Noah."
+      "who": "gael",
+      "en": "It is beautiful with two artists.",
+      "pt": "Fica lindo com dois artistas."
      }
     ],
     "stop": {
      "kind": "deduce",
-     "q": "Qual é a próxima fala de Noah?",
+     "q": "Por que o desenho ficou melhor?",
      "options": [
-      "Yes, Mom. I will obey.",
-      "I like all the colors.",
-      "Doggy! My dog is nice."
+      "Porque os irmãos pintaram juntos",
+      "Porque Gael usou só o azul",
+      "Porque a mãe ajudou"
      ],
-     "answer": "Yes, Mom. I will obey.",
-     "lang": "en",
-     "why": "Noah diz: “Yes, Mom. I will obey.” — Sim, mamãe. Eu vou obedecer."
+     "answer": "Porque os irmãos pintaram juntos",
+     "lang": "pt",
+     "why": "“With two artists”: com dois artistas."
     }
    }
   ]
  },
  "roleplay": {
-  "who": "theo",
-  "ask": "What color is the dog?",
-  "askPt": "De que cor é o cachorro?",
-  "model": "The dog is brown.",
-  "modelPt": "O cachorro é marrom.",
+  "who": "miguel",
+  "ask": "Hello! I have a dog. Do you have a pet?",
+  "askPt": "Olá! Eu tenho um cachorro. Você tem um bichinho?",
+  "model": "Yes, I have a small white cat.",
+  "modelPt": "Sim, tenho um gato pequeno e branco.",
   "accept": [
-   "The dog is brown.",
-   "It is brown."
+   "Yes, I have a small white cat.",
+   "Yes, I have a dog.",
+   "Yes, I have a big brown dog.",
+   "No, I don't."
+  ],
+  "turns": [
+   {
+    "ask": "What color are its eyes?",
+    "askPt": "De que cor são os olhos dele?",
+    "model": "They are green.",
+    "modelPt": "São verdes.",
+    "accept": [
+     "They are green.",
+     "They are blue.",
+     "They are brown.",
+     "Green."
+    ]
+   },
+   {
+    "ask": "My dog is black and white. He is my best friend!",
+    "askPt": "Meu cachorro é preto e branco. É o meu melhor amigo!",
+    "model": "He is beautiful!",
+    "modelPt": "Ele é lindo!",
+    "accept": [
+     "He is beautiful!",
+     "Your dog is beautiful!",
+     "I like your dog!"
+    ]
+   }
   ]
  },
- "wisdom": "w06",
+ "wisdom": "w51",
  "tips": [
   "final_consonant",
-  "final_nasal",
-  "short_i"
+  "r_sound",
+  "h_aspirated"
  ],
  "pnl": {
-  "identity": "Quem estuda todos os dias, como você, constrói com as próprias mãos o futuro da sua família.",
-  "presupposition": "Quando você concluir o Checkpoint de Honra deste nível, “Cores, Animais e Natureza” vai fazer parte do seu inglês de todos os dias.",
+  "identity": "Você é o tipo de pessoa que ainda para o que está fazendo para olhar uma borboleta.",
+  "presupposition": "Quando você olhar pela janela, as cores vão aparecer primeiro em inglês.",
   "futurePacing": [
-   "Feche os olhos por um instante e respire fundo.",
-   "Imagine-se usando o que aprendeu em “Cores, Animais e Natureza” numa conversa real, com calma e segurança.",
-   "Ouça a sua própria voz, firme e clara, e veja o respeito no olhar de quem escuta.",
-   "Sinta a satisfação de quem constrói o próprio legado, um nível de cada vez."
+   "Olhe em volta e escolha três coisas.",
+   "Diga a cor de cada uma: “a white wall, a blue cup…”",
+   "Sinta o gosto de aprender como criança, sem medo."
   ]
  },
  "lessons": [
   {
    "slot": 1,
    "type": "fundamento",
-   "title": "Vocabulário: Colors",
-   "objective": "Conhecer os novos blocos de expressão do nível, com áudio normal e devagar.",
-   "intro": "Quando você concluir estes 3 minutos, estes novos blocos de expressão já vão soar familiares.",
+   "title": "As cores do mundo",
+   "objective": "Dizer cores e descrever animais.",
+   "intro": "Quando você concluir estes 3 minutos, vai ver o quintal em inglês e em cores.",
    "steps": [
     {
      "kind": "learn",
@@ -524,6 +421,23 @@
      "ref": "c3"
     },
     {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Como se diz “um cavalo grande”?",
+     "options": [
+      "a big horse",
+      "a horse big",
+      "big a horse"
+     ],
+     "answer": "a big horse",
+     "explain": "O adjetivo vem antes: a big horse.",
+     "speak": "a big horse"
+    },
+    {
      "kind": "learn",
      "ref": "c4"
     },
@@ -532,50 +446,125 @@
      "ref": "c5"
     },
     {
-     "kind": "learn",
-     "ref": "c6"
-    },
-    {
-     "kind": "choose",
-     "ref": "c1",
-     "dir": "en-pt"
-    },
-    {
      "kind": "listen",
-     "ref": "c2"
+     "ref": "c4"
     },
     {
      "kind": "choose",
-     "ref": "c3",
-     "dir": "pt-en"
-    },
-    {
-     "kind": "choose",
-     "ref": "c4",
+     "ref": "c5",
      "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Você quer saber a cor de um carro. O que pergunta?",
+     "options": [
+      "What color is it?",
+      "Who color is it?",
+      "How much color is it?"
+     ],
+     "answer": "What color is it?",
+     "explain": "“What color is it?”: de que cor é?",
+     "speak": "What color is it?"
     }
    ]
   },
   {
    "slot": 2,
    "type": "construcao",
-   "title": "Gramática em ação",
-   "objective": "Montar frases do nível e aplicar a gramática em contexto.",
-   "intro": "Quando você montar a última frase, vai perceber como a gramática fica simples na prática.",
+   "title": "Grande, marrom e peludo",
+   "objective": "Pôr o adjetivo antes do substantivo.",
+   "intro": "Quando você disser “a big brown dog”, vai sentir que a ordem inglesa já faz sentido.",
    "steps": [
     {
      "kind": "note",
-     "title": "Gramática do nível",
-     "body": "Cores, animais, natureza, atividades ao ar livre, obediência aos pais, rotina escolar saudável.\nObserve como as frases abaixo aplicam isso:",
+     "title": "O adjetivo vem antes",
+     "body": "Em português: um cachorro grande.\nEm inglês: a big dog.\nDois adjetivos: tamanho primeiro, cor depois: a big brown dog.\nO adjetivo não vai para o plural: two red birds.",
      "examples": [
-      "d1.0",
-      "d2.0"
+      "s1",
+      "s4",
+      "s10"
      ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
     },
     {
      "kind": "learn",
      "ref": "c7"
     },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "brown",
+     "options": [
+      "brown",
+      "browns",
+      "bird"
+     ],
+     "explain": "A cor não muda e vem antes de “dog”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "red",
+     "options": [
+      "red",
+      "reds",
+      "read"
+     ],
+     "explain": "“Red” é vermelho."
+    },
+    {
+     "kind": "fill",
+     "ref": "s10",
+     "blank": "made",
+     "options": [
+      "made",
+      "make",
+      "makes"
+     ],
+     "explain": "“God made”: Deus fez."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O cachorro de Theo",
+   "objective": "Captar quem fala, o que acontece e por quê.",
+   "intro": "Quando você relaxar e só escutar, vai notar que o sentido chega antes da tradução.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s10"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Bichos no quintal",
+   "objective": "Prever a próxima fala, como numa conversa de verdade.",
+   "intro": "Quando você adivinhar a resposta antes de ela aparecer, vai saber que já pensa em inglês.",
+   "dialogue": "d1",
+   "steps": [
     {
      "kind": "learn",
      "ref": "c8"
@@ -589,119 +578,57 @@
      "ref": "c10"
     },
     {
-     "kind": "learn",
-     "ref": "c11"
-    },
-    {
-     "kind": "learn",
-     "ref": "c12"
-    },
-    {
-     "kind": "bank",
-     "ref": "d1.0",
-     "dir": "pt-en"
-    },
-    {
-     "kind": "bank",
-     "ref": "d1.1",
-     "dir": "en-pt"
-    },
-    {
-     "kind": "bank",
-     "ref": "d2.0",
-     "dir": "pt-en"
-    }
-   ]
-  },
-  {
-   "slot": 3,
-   "type": "escuta",
-   "title": "Estação de Escuta: A Brincadeira",
-   "objective": "Entender a conversa só pelo ouvido e captar os detalhes.",
-   "intro": "Quando você ouvir o diálogo pela segunda vez, vai entender muito mais do que imagina.",
-   "steps": [
-    {
-     "kind": "questions"
-    },
-    {
-     "kind": "dictation",
-     "ref": "l.5"
-    },
-    {
-     "kind": "dictation",
-     "ref": "l.1"
-    }
-   ]
-  },
-  {
-   "slot": 4,
-   "type": "dialogo",
-   "title": "Diálogo: Nature and outdoor play",
-   "objective": "Acompanhar a conversa da família e prever a próxima fala.",
-   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
-   "steps": [
-    {
      "kind": "next",
-     "ref": "d3.1"
-    },
-    {
-     "kind": "next",
-     "ref": "d3.3"
+     "ref": "d1.2"
     },
     {
      "kind": "bank",
-     "ref": "d3.2",
+     "ref": "d1.4",
      "dir": "pt-en"
     },
     {
      "kind": "listen",
-     "ref": "d3.0"
+     "ref": "d1.0"
     },
     {
      "kind": "choose",
-     "ref": "c13",
-     "dir": "en-pt"
-    },
-    {
-     "kind": "choose",
-     "ref": "c14",
+     "ref": "c8",
      "dir": "pt-en"
     }
-   ],
-   "dialogue": "d3"
+   ]
   },
   {
    "slot": 5,
    "type": "fala",
    "title": "Fale com clareza",
-   "objective": "Falar com precisão, palavra por palavra.",
-   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "objective": "Ganhar firmeza na dicção e responder de viva voz.",
+   "intro": "Quando você falar devagar e com calma, vai notar que a clareza vem sozinha.",
    "steps": [
     {
      "kind": "note",
-     "title": "Micro-dica: Consoante final seca",
-     "body": "Ouça cada frase devagar (🐢) antes de falar. Toque nas palavras douradas ou vermelhas do resultado para ver a dica certa para você.",
-     "tip": "final_consonant"
+     "title": "Micro-dica de pronúncia",
+     "body": "Em “horse” e “house”, sopre o H. Em “orange”, junte tudo em duas batidas: “ó-rinj”.",
+     "tip": "h_aspirated"
     },
     {
      "kind": "speak",
-     "ref": "c16"
+     "ref": "c1"
     },
     {
      "kind": "speak",
-     "ref": "d1.3"
+     "ref": "s1"
     },
     {
      "kind": "speak",
-     "ref": "d2.1"
+     "ref": "s2"
     },
     {
      "kind": "speak",
-     "ref": "d3.2"
+     "ref": "s4"
     },
     {
      "kind": "speak",
-     "ref": "d4.1"
+     "ref": "s5"
     },
     {
      "kind": "roleplay"
@@ -711,52 +638,38 @@
   {
    "slot": 6,
    "type": "escrita",
-   "title": "Escrita e tradução",
-   "objective": "Traduzir com cada vez menos dicas.",
-   "intro": "Quando você escrever a última frase sem dicas, vai saber que este conteúdo já é seu.",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
    "steps": [
     {
-     "kind": "learn",
-     "ref": "c19"
-    },
-    {
-     "kind": "learn",
-     "ref": "c20"
-    },
-    {
-     "kind": "learn",
-     "ref": "c21"
-    },
-    {
-     "kind": "learn",
-     "ref": "c22"
-    },
-    {
-     "kind": "learn",
-     "ref": "c23"
-    },
-    {
-     "kind": "learn",
-     "ref": "c24"
-    },
-    {
      "kind": "bank",
-     "ref": "d4.0",
+     "ref": "s7",
      "dir": "pt-en"
     },
     {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "en-pt"
+    },
+    {
      "kind": "write",
-     "ref": "d2.3",
+     "ref": "s6",
      "hint": "first"
     },
     {
      "kind": "write",
-     "ref": "d4.2",
+     "ref": "s1",
      "hint": "first"
     },
     {
      "kind": "write",
-     "ref": "d4.3",
+     "ref": "s2",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
      "hint": "none"
     }
    ]
@@ -765,7 +678,7 @@
    "slot": 7,
    "type": "intercalacao",
    "title": "Tudo junto",
-   "objective": "Misturar o tema atual com conteúdos de níveis anteriores.",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
    "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
    "steps": [
     {
@@ -777,17 +690,17 @@
   {
    "slot": 8,
    "type": "cronica",
-   "title": "Situação Real: Cores, Animais e Natureza",
-   "objective": "Viver a cena e escolher a fala ou a atitude certa em cada parada.",
-   "intro": "Quando chegar cada ponto de parada, você vai escolher como alguém que pensa antes de agir.",
+   "title": "A Caixa de Lápis",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
    "steps": []
   },
   {
    "slot": 9,
    "type": "revisao",
    "title": "Revisão cirúrgica",
-   "objective": "Reforçar o que está mais perto de ser esquecido.",
-   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
    "steps": [
     {
      "kind": "review",
@@ -799,42 +712,56 @@
    "slot": 10,
    "type": "checkpoint",
    "title": "Checkpoint de Honra",
-   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
-   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
    "steps": [
     {
      "kind": "listen",
-     "ref": "c21"
+     "ref": "c3"
     },
     {
-     "kind": "question",
-     "index": 1
+     "kind": "context",
+     "q": "Theo viu dois pássaros vermelhos. O que ele diz?",
+     "options": [
+      "Two red birds!",
+      "Two reds birds!",
+      "Two birds reds!"
+     ],
+     "answer": "Two red birds!",
+     "explain": "O adjetivo não vai para o plural e vem antes.",
+     "speak": "Two red birds!"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "blue",
+     "options": [
+      "blue",
+      "blew",
+      "brown"
+     ],
+     "explain": "O céu é “blue”."
     },
     {
      "kind": "dictation",
-     "ref": "l.4"
+     "ref": "s6"
     },
     {
      "kind": "bank",
-     "ref": "d2.2",
+     "ref": "s9",
      "dir": "pt-en"
     },
     {
      "kind": "write",
-     "ref": "d1.2",
+     "ref": "s3",
      "hint": "none"
     },
     {
      "kind": "speak",
-     "ref": "d1.1"
+     "ref": "s7"
     },
     {
      "kind": "roleplay"
-    },
-    {
-     "kind": "choose",
-     "ref": "c11",
-     "dir": "en-pt"
     }
    ]
   }

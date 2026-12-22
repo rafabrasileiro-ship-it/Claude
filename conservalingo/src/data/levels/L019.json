@@ -1,0 +1,776 @@
+{
+ "id": "L019",
+ "number": 19,
+ "origin": "autoral",
+ "title": "Símbolos Nacionais",
+ "grammar": "Cores e símbolos com the… is / has; imperativos cívicos: Stand up, Raise the flag; plural irregular.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "our flag",
+   "pt": "nossa bandeira"
+  },
+  {
+   "id": "c2",
+   "en": "the national anthem",
+   "pt": "o hino nacional",
+   "note": "Anthem termina com M: feche os lábios."
+  },
+  {
+   "id": "c3",
+   "en": "Stand up, please",
+   "pt": "Levantem-se, por favor"
+  },
+  {
+   "id": "c4",
+   "en": "green and yellow",
+   "pt": "verde e amarelo"
+  },
+  {
+   "id": "c5",
+   "en": "Raise the flag",
+   "pt": "Hasteie a bandeira"
+  },
+  {
+   "id": "c6",
+   "en": "twenty-seven stars",
+   "pt": "vinte e sete estrelas",
+   "note": "Uma para cada estado e o Distrito Federal."
+  },
+  {
+   "id": "c7",
+   "en": "Order and Progress",
+   "pt": "Ordem e Progresso"
+  },
+  {
+   "id": "c8",
+   "en": "hand on your heart",
+   "pt": "a mão no coração"
+  },
+  {
+   "id": "c9",
+   "en": "my homeland",
+   "pt": "minha pátria"
+  },
+  {
+   "id": "c10",
+   "en": "with respect",
+   "pt": "com respeito"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "beto",
+   "en": "Our flag is green, yellow, blue, and white.",
+   "pt": "Nossa bandeira é verde, amarela, azul e branca."
+  },
+  {
+   "id": "s2",
+   "who": "lucas",
+   "en": "Stand up for the national anthem.",
+   "pt": "Levantem-se para o hino nacional."
+  },
+  {
+   "id": "s3",
+   "who": "gael",
+   "en": "There are twenty-seven stars on the flag.",
+   "pt": "Há vinte e sete estrelas na bandeira.",
+   "alt": [
+    "The flag has twenty-seven stars."
+   ]
+  },
+  {
+   "id": "s4",
+   "who": "beto",
+   "en": "The words are “Order and Progress.”",
+   "pt": "As palavras são “Ordem e Progresso”."
+  },
+  {
+   "id": "s5",
+   "who": "lucas",
+   "en": "We raise the flag at eight in the morning.",
+   "pt": "Hasteamos a bandeira às oito da manhã."
+  },
+  {
+   "id": "s6",
+   "who": "theo",
+   "en": "I know the anthem, Dad!",
+   "pt": "Eu sei o hino, papai!"
+  },
+  {
+   "id": "s7",
+   "who": "ayrton",
+   "en": "Fold the flag with respect.",
+   "pt": "Dobre a bandeira com respeito."
+  },
+  {
+   "id": "s8",
+   "who": "clara",
+   "en": "Brazil is my homeland.",
+   "pt": "O Brasil é minha pátria.",
+   "alt": [
+    "My homeland is Brazil."
+   ]
+  },
+  {
+   "id": "s9",
+   "who": "lucas",
+   "en": "Put your hand on your heart.",
+   "pt": "Ponha a mão no coração.",
+   "alt": [
+    "Place your hand on your heart."
+   ]
+  },
+  {
+   "id": "s10",
+   "who": "beto",
+   "en": "The blue circle is the sky.",
+   "pt": "O círculo azul é o céu."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "A pergunta de Gael",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "gael",
+     "en": "Dad, why is our flag green and yellow?",
+     "pt": "Papai, por que a nossa bandeira é verde e amarela?"
+    },
+    {
+     "who": "beto",
+     "en": "They are old colors, from two royal families.",
+     "pt": "São cores antigas, de duas famílias reais."
+    },
+    {
+     "who": "gael",
+     "en": "And the stars?",
+     "pt": "E as estrelas?"
+    },
+    {
+     "who": "beto",
+     "en": "They show the sky over Rio in 1889.",
+     "pt": "Elas mostram o céu do Rio em 1889."
+    },
+    {
+     "who": "gael",
+     "en": "So our flag is a map of the sky!",
+     "pt": "Então a nossa bandeira é um mapa do céu!"
+    },
+    {
+     "who": "beto",
+     "en": "Yes, and one star is your state.",
+     "pt": "É, e uma estrela é o seu estado."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Na cerimônia",
+  "lines": [
+   {
+    "who": "lucas",
+    "en": "Good morning, students. Stand up, please.",
+    "pt": "Bom dia, alunos. Levantem-se, por favor."
+   },
+   {
+    "who": "theo",
+    "en": "Is it time for the anthem, Dad?",
+    "pt": "É hora do hino, papai?"
+   },
+   {
+    "who": "lucas",
+    "en": "Yes. Hand on your heart, Theo.",
+    "pt": "É. A mão no coração, Theo."
+   },
+   {
+    "who": "gael",
+    "en": "The flag is so big!",
+    "pt": "A bandeira é tão grande!"
+   },
+   {
+    "who": "lucas",
+    "en": "Raise it slowly, Gael. With respect.",
+    "pt": "Hasteie devagar, Gael. Com respeito."
+   },
+   {
+    "who": "theo",
+    "en": "Look! It is dancing in the wind!",
+    "pt": "Olhem! Ela está dançando no vento!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Quem hasteia a bandeira?",
+    "options": [
+     "Gael",
+     "Theo",
+     "Lucas"
+    ],
+    "answer": "Gael",
+    "lang": "pt"
+   },
+   {
+    "q": "Como a bandeira deve ser hasteada?",
+    "options": [
+     "Devagar",
+     "Depressa",
+     "No escuro"
+    ],
+    "answer": "Devagar",
+    "lang": "pt"
+   },
+   {
+    "q": "O que Theo diz no fim?",
+    "options": [
+     "Que ela dança no vento",
+     "Que ela é pequena",
+     "Que está cansado"
+    ],
+    "answer": "Que ela dança no vento",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Bandeira no Chão",
+  "icon": "🇧🇷",
+  "cast": [
+   "theo",
+   "lucas",
+   "beto",
+   "gael"
+  ],
+  "intro": "Na festa da escola, o vento derruba a bandeira. Todo mundo passa. Theo para.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "theo",
+      "en": "Dad, our flag is on the ground!",
+      "pt": "Papai, a nossa bandeira está no chão!"
+     },
+     {
+      "who": "lucas",
+      "en": "Then we must raise it again, my son.",
+      "pt": "Então devemos erguê-la de novo, meu filho."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que Theo encontrou?",
+     "options": [
+      "A bandeira caída no chão",
+      "Uma moeda",
+      "O chapéu do pai"
+     ],
+     "answer": "A bandeira caída no chão",
+     "lang": "pt",
+     "why": "“On the ground”: no chão."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "theo",
+      "en": "It is dirty. Is it garbage now?",
+      "pt": "Está suja. Agora é lixo?"
+     },
+     {
+      "who": "lucas",
+      "en": "Never. We clean it with respect.",
+      "pt": "Nunca. Nós a limpamos com respeito."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Por que não se joga fora a bandeira suja?",
+     "options": [
+      "Porque ela representa todos nós",
+      "Porque ela é cara",
+      "Porque é proibido lavar"
+     ],
+     "answer": "Porque ela representa todos nós",
+     "lang": "pt",
+     "why": "Um símbolo vale pelo que ele guarda, não pelo pano."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "Class, stand up, please. Theo has something for us.",
+      "pt": "Turma, levantem-se, por favor. O Theo tem algo para nós."
+     },
+     {
+      "who": "theo",
+      "en": "Our flag is clean!",
+      "pt": "Nossa bandeira está limpa!"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete o que Beto pede: “___ the flag, Theo.”",
+     "options": [
+      "Raise",
+      "Raises",
+      "Rising"
+     ],
+     "answer": "Raise",
+     "lang": "en",
+     "why": "Comando pede o verbo puro: “Raise”."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gael",
+      "en": "The anthem, everybody! Hand on your heart!",
+      "pt": "O hino, pessoal! A mão no coração!"
+     },
+     {
+      "who": "lucas",
+      "en": "One small boy, and one hundred people stand up.",
+      "pt": "Um menino pequeno, e cem pessoas se levantam."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que o gesto de Theo provocou?",
+     "options": [
+      "Todos se levantaram com respeito",
+      "A festa acabou",
+      "O professor ficou bravo"
+     ],
+     "answer": "Todos se levantaram com respeito",
+     "lang": "pt",
+     "why": "Quem respeita primeiro convida os outros a respeitar."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "lucas",
+  "ask": "Good morning! Is this your flag?",
+  "askPt": "Bom dia! Esta é a sua bandeira?",
+  "model": "Yes, it is. Brazil is my homeland.",
+  "modelPt": "É, sim. O Brasil é minha pátria.",
+  "accept": [
+   "Yes, it is. Brazil is my homeland.",
+   "Yes, it is my flag.",
+   "Yes, it is."
+  ],
+  "turns": [
+   {
+    "ask": "What colors are on it?",
+    "askPt": "Quais são as cores dela?",
+    "model": "Green, yellow, blue, and white.",
+    "modelPt": "Verde, amarelo, azul e branco.",
+    "accept": [
+     "Green, yellow, blue, and white.",
+     "It is green, yellow, blue, and white.",
+     "Green and yellow."
+    ]
+   },
+   {
+    "ask": "Beautiful. And how many stars are there?",
+    "askPt": "Linda. E quantas estrelas há?",
+    "model": "There are twenty-seven stars.",
+    "modelPt": "Há vinte e sete estrelas.",
+    "accept": [
+     "There are twenty-seven stars.",
+     "Twenty-seven.",
+     "Twenty-seven stars, Sir."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w82",
+ "tips": [
+  "r_sound",
+  "final_consonant",
+  "s_cluster"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que ama a sua terra sem precisar falar mal da terra de ninguém.",
+  "presupposition": "Quando você vir a nossa bandeira no alto, vai pensar em inglês: “This is my homeland.”",
+  "futurePacing": [
+   "Imagine um colega estrangeiro apontando para a bandeira na sua mesa.",
+   "Explique com orgulho: “The stars are our states.”",
+   "Veja o interesse dele crescer a cada palavra."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "As cores da pátria",
+   "objective": "Descrever a bandeira e os símbolos nacionais.",
+   "intro": "Quando você concluir estes 3 minutos, vai poder explicar a nossa bandeira a um estrangeiro.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "O hino vai começar. O que o oficial diz à turma?",
+     "options": [
+      "Stand up, please",
+      "Sit down, please",
+      "Run, please"
+     ],
+     "answer": "Stand up, please",
+     "explain": "Para o hino, todos de pé.",
+     "speak": "Stand up, please"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Um amigo pergunta as cores da bandeira do Brasil. O que você diz?",
+     "options": [
+      "Green, yellow, blue, and white",
+      "Red, white, and blue",
+      "Green and black"
+     ],
+     "answer": "Green, yellow, blue, and white",
+     "explain": "Verde, amarelo, azul e branco.",
+     "speak": "Green, yellow, blue, and white"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "De pé para o hino",
+   "objective": "Usar comandos cívicos e descrever com cores.",
+   "intro": "Quando você ouvir o hino outra vez, vai lembrar destas palavras.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Um país em poucas palavras",
+     "body": "Our flag is green. = Nossa bandeira é verde. (a cor não muda no plural: green flags)\nThe flag has 27 stars. = A bandeira tem 27 estrelas.\nStand up. Sit down. Raise the flag. = verbos puros para comandos.",
+     "examples": [
+      "s3",
+      "s2",
+      "s5"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "on",
+     "options": [
+      "on",
+      "in",
+      "to"
+     ],
+     "explain": "As estrelas estão sobre o tecido: “on the flag”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "Stand",
+     "options": [
+      "Stand",
+      "Sit",
+      "Go"
+     ],
+     "explain": "De pé para o hino: “Stand up”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "raise",
+     "options": [
+      "raise",
+      "raises",
+      "rises"
+     ],
+     "explain": "Com “we”: “we raise the flag”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Na cerimônia",
+   "objective": "Achar os detalhes importantes sem ler nada.",
+   "intro": "Quando você fechar os olhos e ouvir, vai perceber que já separa cada palavra.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s8"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s7"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "A pergunta de Gael",
+   "objective": "Usar as novas expressões dentro de um diálogo real.",
+   "intro": "Quando você chegar à última fala, estas pessoas já vão parecer vizinhas suas.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.3"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Dizer as frases do nível em voz alta, sem ler por letras.",
+   "intro": "Quando você imitar a música da frase, e não só as palavras, vai soar muito mais natural.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Flag” e “respect” começam ou terminam em consoantes juntas. Não ponha vogal no meio nem no fim: “flég”, “rispékt”.",
+     "tip": "final_consonant"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Bandeira no Chão",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "O que está escrito na bandeira do Brasil?",
+     "options": [
+      "Order and Progress",
+      "Faith and Hope",
+      "Hard Work and Order"
+     ],
+     "answer": "Order and Progress",
+     "explain": "“Ordem e Progresso”.",
+     "speak": "Order and Progress"
+    },
+    {
+     "kind": "fill",
+     "ref": "s7",
+     "blank": "with",
+     "options": [
+      "with",
+      "of",
+      "for"
+     ],
+     "explain": "Com respeito: “with respect”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    },
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

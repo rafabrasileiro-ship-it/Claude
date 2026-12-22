@@ -1,0 +1,776 @@
+{
+ "id": "L012",
+ "number": 12,
+ "origin": "autoral",
+ "title": "Números e Quantidades",
+ "grammar": "Números de 11 a 100; how many e how much; preços com dollars.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "How many",
+   "pt": "quantos / quantas",
+   "note": "Para o que se conta: how many chairs."
+  },
+  {
+   "id": "c2",
+   "en": "How much is it?",
+   "pt": "Quanto custa?",
+   "note": "Para preço e para o que não se conta."
+  },
+  {
+   "id": "c3",
+   "en": "twelve chairs",
+   "pt": "doze cadeiras"
+  },
+  {
+   "id": "c4",
+   "en": "twenty dollars",
+   "pt": "vinte dólares",
+   "note": "A partir de 21, use hífen: twenty-one."
+  },
+  {
+   "id": "c5",
+   "en": "thirteen",
+   "pt": "treze",
+   "note": "De 13 a 19, a força está no fim: thirTEEN."
+  },
+  {
+   "id": "c6",
+   "en": "thirty",
+   "pt": "trinta",
+   "note": "De 30 a 90, a força está no começo: THIRty."
+  },
+  {
+   "id": "c7",
+   "en": "fifty",
+   "pt": "cinquenta"
+  },
+  {
+   "id": "c8",
+   "en": "a dozen eggs",
+   "pt": "uma dúzia de ovos"
+  },
+  {
+   "id": "c9",
+   "en": "Count again, please",
+   "pt": "Conte de novo, por favor"
+  },
+  {
+   "id": "c10",
+   "en": "one hundred",
+   "pt": "cem"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "jose",
+   "en": "There are twelve chairs in the store.",
+   "pt": "Há doze cadeiras na loja."
+  },
+  {
+   "id": "s2",
+   "who": "beatriz",
+   "en": "How much is it?",
+   "pt": "Quanto custa?",
+   "alt": [
+    "How much does it cost?"
+   ]
+  },
+  {
+   "id": "s3",
+   "who": "jose",
+   "en": "It is twenty dollars.",
+   "pt": "Custa vinte dólares.",
+   "alt": [
+    "It costs twenty dollars."
+   ]
+  },
+  {
+   "id": "s4",
+   "who": "flavia",
+   "en": "How many eggs are there?",
+   "pt": "Quantos ovos há?"
+  },
+  {
+   "id": "s5",
+   "who": "noah",
+   "en": "There are thirteen eggs, Mom!",
+   "pt": "Há treze ovos, mamãe!"
+  },
+  {
+   "id": "s6",
+   "who": "rafael",
+   "en": "We have fifty cows on the farm.",
+   "pt": "Temos cinquenta vacas na fazenda."
+  },
+  {
+   "id": "s7",
+   "who": "jose",
+   "en": "Thirty minus ten is twenty.",
+   "pt": "Trinta menos dez são vinte."
+  },
+  {
+   "id": "s8",
+   "who": "flavia",
+   "en": "A dozen eggs, please.",
+   "pt": "Uma dúzia de ovos, por favor."
+  },
+  {
+   "id": "s9",
+   "who": "arthur",
+   "en": "There are one hundred students in my school.",
+   "pt": "Há cem alunos na minha escola."
+  },
+  {
+   "id": "s10",
+   "who": "rafael",
+   "en": "The number is wrong. Count again, please.",
+   "pt": "O número está errado. Conte de novo, por favor."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "A feira de sábado",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "flavia",
+     "en": "Good morning! How much is it?",
+     "pt": "Bom dia! Quanto custa?"
+    },
+    {
+     "who": "rafael",
+     "en": "A dozen eggs? Five dollars, Ma'am.",
+     "pt": "Uma dúzia de ovos? Cinco dólares, senhora."
+    },
+    {
+     "who": "flavia",
+     "en": "Rafael, I am your wife!",
+     "pt": "Rafael, eu sou sua esposa!"
+    },
+    {
+     "who": "rafael",
+     "en": "Then it is one hundred dollars!",
+     "pt": "Então são cem dólares!"
+    },
+    {
+     "who": "noah",
+     "en": "Mom, there are thirteen eggs in the box!",
+     "pt": "Mamãe, há treze ovos na caixa!"
+    },
+    {
+     "who": "flavia",
+     "en": "One more for a good customer. Thank you, Sir!",
+     "pt": "Um a mais para uma boa freguesa. Obrigada, senhor!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Contando o estoque",
+  "lines": [
+   {
+    "who": "jose",
+    "en": "Arthur, how many chairs are there?",
+    "pt": "Arthur, quantas cadeiras há?"
+   },
+   {
+    "who": "arthur",
+    "en": "There are thirty chairs, Dad.",
+    "pt": "Há trinta cadeiras, papai."
+   },
+   {
+    "who": "jose",
+    "en": "Thirty or thirteen? Count again, please.",
+    "pt": "Trinta ou treze? Conte de novo, por favor."
+   },
+   {
+    "who": "arthur",
+    "en": "Eleven, twelve, thirteen. Thirteen, Dad.",
+    "pt": "Onze, doze, treze. Treze, papai."
+   },
+   {
+    "who": "jose",
+    "en": "Good. An honest number is a good number.",
+    "pt": "Ótimo. Um número honesto é um bom número."
+   },
+   {
+    "who": "arthur",
+    "en": "And there are fifty tables!",
+    "pt": "E há cinquenta mesas!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Quantas cadeiras há de verdade?",
+    "options": [
+     "Treze",
+     "Trinta",
+     "Doze"
+    ],
+    "answer": "Treze",
+    "lang": "pt"
+   },
+   {
+    "q": "O que José pede?",
+    "options": [
+     "Que Arthur conte de novo",
+     "Que Arthur venda as cadeiras",
+     "Que Arthur vá embora"
+    ],
+    "answer": "Que Arthur conte de novo",
+    "lang": "pt"
+   },
+   {
+    "q": "Quantas mesas há?",
+    "options": [
+     "Cinquenta",
+     "Quinze",
+     "Cinco"
+    ],
+    "answer": "Cinquenta",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Troco a Mais",
+  "icon": "💵",
+  "cast": [
+   "beatriz",
+   "arthur",
+   "jose"
+  ],
+  "intro": "Uma cliente paga a cadeira e recebe dinheiro demais de volta. Arthur percebe o erro antes de todos.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "beatriz",
+      "en": "How much is this chair, Arthur?",
+      "pt": "Quanto custa esta cadeira, Arthur?"
+     },
+     {
+      "who": "arthur",
+      "en": "It is forty dollars, Mom.",
+      "pt": "Custa quarenta dólares, mamãe."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que Beatriz quer saber?",
+     "options": [
+      "O preço da cadeira",
+      "A cor da cadeira",
+      "Quantas cadeiras há"
+     ],
+     "answer": "O preço da cadeira",
+     "lang": "pt",
+     "why": "“How much is…?” pergunta o preço."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beatriz",
+      "en": "Here is fifty dollars.",
+      "pt": "Aqui estão cinquenta dólares."
+     },
+     {
+      "who": "arthur",
+      "en": "Thank you. And here is twenty for you.",
+      "pt": "Obrigado. E aqui estão vinte para você."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Cinquenta menos quarenta. Quanto é o troco certo?",
+     "options": [
+      "ten dollars",
+      "twenty dollars",
+      "thirty dollars"
+     ],
+     "answer": "ten dollars",
+     "lang": "en",
+     "why": "Fifty minus forty is ten."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beatriz",
+      "en": "Twenty? Count again, my son.",
+      "pt": "Vinte? Conte de novo, meu filho."
+     },
+     {
+      "who": "arthur",
+      "en": "Oh! I am sorry. It is ten dollars!",
+      "pt": "Ah! Desculpe. São dez dólares!"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Beatriz podia ficar calada. Por que ela avisou?",
+     "options": [
+      "Porque o que não é seu se devolve",
+      "Porque queria outra cadeira",
+      "Porque não sabe contar"
+     ],
+     "answer": "Porque o que não é seu se devolve",
+     "lang": "pt",
+     "why": "Honestidade é fazer o certo até quando o erro favorece você."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "Good job! Ten dollars and one honest family.",
+      "pt": "Bom trabalho! Dez dólares e uma família honesta."
+     },
+     {
+      "who": "arthur",
+      "en": "How much is an honest family, Dad?",
+      "pt": "Quanto custa uma família honesta, papai?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "A pergunta de Arthur é uma brincadeira. Qual é a resposta?",
+     "options": [
+      "Não tem preço",
+      "Dez dólares",
+      "Cem dólares"
+     ],
+     "answer": "Não tem preço",
+     "lang": "pt",
+     "why": "Há coisas que nenhum dinheiro compra."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "jose",
+  "ask": "Welcome to my store! How many chairs do you need?",
+  "askPt": "Bem-vindo à minha loja! De quantas cadeiras você precisa?",
+  "model": "I need four chairs, please.",
+  "modelPt": "Preciso de quatro cadeiras, por favor.",
+  "accept": [
+   "I need four chairs, please.",
+   "Four chairs, please.",
+   "Twelve chairs, please.",
+   "I need two chairs."
+  ],
+  "turns": [
+   {
+    "ask": "Very good. It is twenty dollars for one chair.",
+    "askPt": "Muito bem. São vinte dólares por cadeira.",
+    "model": "How much is it for four?",
+    "modelPt": "Quanto fica para quatro?",
+    "accept": [
+     "How much is it for four?",
+     "How much is it?",
+     "How much are four chairs?"
+    ]
+   },
+   {
+    "ask": "For you, seventy dollars.",
+    "askPt": "Para você, setenta dólares.",
+    "model": "Thank you. Here is the money.",
+    "modelPt": "Obrigado. Aqui está o dinheiro.",
+    "accept": [
+     "Thank you. Here is the money.",
+     "Thank you very much.",
+     "Thank you, Sir. Here you are."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w29",
+ "tips": [
+  "th_voiceless",
+  "final_nasal",
+  "schwa"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que confere a conta e devolve o troco a mais.",
+  "presupposition": "Quando você ouvir um preço em inglês, vai perceber que o número aparece na mente sem esforço.",
+  "futurePacing": [
+   "Imagine-se numa loja, com a nota na mão.",
+   "Pergunte com calma: “How much is it?”",
+   "Ouça o valor, sorria e responda: “Here you are.”"
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Quanto custa?",
+   "objective": "Perguntar preços e contar até cem.",
+   "intro": "Quando você concluir estes 3 minutos, vai fazer contas em inglês sem susto.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Você quer saber o preço de uma mesa. O que pergunta?",
+     "options": [
+      "How much is it?",
+      "How many is it?",
+      "What time is it?"
+     ],
+     "answer": "How much is it?",
+     "explain": "Preço: “How much is it?”",
+     "speak": "How much is it?"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Você quer uma dúzia de ovos. Quantos são?",
+     "options": [
+      "twelve",
+      "twenty",
+      "two"
+     ],
+     "answer": "twelve",
+     "explain": "Uma dúzia são doze: “twelve”.",
+     "speak": "twelve"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Quantos ou quanto?",
+   "objective": "Escolher entre “how many” e “how much”.",
+   "intro": "Quando você perguntar o primeiro preço, vai notar que “how much” resolve qualquer compra.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "How many ou how much?",
+     "body": "How many chairs? = Quantas cadeiras? (dá para contar)\nHow much money? = Quanto dinheiro? (não se conta)\nHow much is it? = Quanto custa?\n13 thirTEEN × 30 THIRty: ouça onde está a força.",
+     "examples": [
+      "s4",
+      "s2",
+      "s1"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "many",
+     "options": [
+      "many",
+      "much",
+      "time"
+     ],
+     "explain": "Ovos se contam: “how many”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "much",
+     "options": [
+      "much",
+      "many",
+      "old"
+     ],
+     "explain": "Preço: “how much”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "are",
+     "options": [
+      "are",
+      "is",
+      "am"
+     ],
+     "explain": "Doze cadeiras: “There are”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Contando o estoque",
+   "objective": "Entender uma conversa inteira só pelo ouvido.",
+   "intro": "Quando você ouvir a conversa pela segunda vez, vai entender muito mais do que imagina.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s8"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "A feira de sábado",
+   "objective": "Acompanhar o diálogo e responder no momento certo.",
+   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.4",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Falar com clareza, palavra por palavra, e conversar em inglês.",
+   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Thirteen” (13) tem a força no fim: thir-TEEN. “Thirty” (30) tem a força no começo: THIR-ty. Bata palma na sílaba forte.",
+     "tip": "th_voiceless"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Troco a Mais",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "A vendedora diz “thirty dollars”. Quanto você paga?",
+     "options": [
+      "$30",
+      "$13",
+      "$3"
+     ],
+     "answer": "$30",
+     "explain": "“THIRty”, com força no começo, é trinta.",
+     "speak": "thirty dollars"
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "have",
+     "options": [
+      "have",
+      "has",
+      "are"
+     ],
+     "explain": "Com “we”: “we have”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s10"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

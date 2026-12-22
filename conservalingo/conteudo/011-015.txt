@@ -1,0 +1,364 @@
+=== 11 | w03 | r_sound w_sound final_consonant
+G Simple Present para falar de trabalho: I work, he works; profissões com a / an; What do you do?
+c What do you do? | O que você faz? (profissão) | Pergunta pela profissão, não pelo que a pessoa faz agora.
+c I am a businessman | Eu sou empresário | Mulher: businesswoman.
+c an architect | um arquiteto / uma arquiteta | Som de vogal: “an architect”.
+c I work in an office | Eu trabalho num escritório
+c He works on a farm | Ele trabalha numa fazenda | Com he, she e it, o verbo ganha S.
+c She builds houses | Ela constrói casas
+c I start at eight | Eu começo às oito
+c a farmer | um agricultor / fazendeiro
+c an engineer | um engenheiro / uma engenheira
+c our company | nossa empresa
+s jose I am a businessman. | Eu sou empresário.
+s beatriz I am an architect. | Eu sou arquiteta.
+s jose I work in an office. | Eu trabalho num escritório.
+s flavia Rafael works on a farm. | Rafael trabalha numa fazenda.
+s jose Beatriz builds houses. | Beatriz constrói casas.
+s rafael What do you do, José? | O que você faz, José?
+s beatriz I start at eight o'clock. | Eu começo às oito horas. | I start work at eight.
+s jose Our company makes furniture. | Nossa empresa fabrica móveis.
+s flavia He is an engineer and a farmer. | Ele é engenheiro e agricultor.
+s rafael I work with my wife every day. | Eu trabalho com minha esposa todos os dias.
+N I work, he works | I work = eu trabalho // You work = você trabalha // He works / She works = ele/ela trabalha (com S!) // We work / They work = nós/eles trabalham // Profissão pede a ou an: I am an architect.
+f 4 works / work / working | Rafael = he: o verbo ganha S.
+f 3 work / works / am | Com “I”, sem S: “I work”.
+f 2 an / a / the | “Architect” começa com som de vogal: “an”.
+f 5 builds / build / building | Beatriz = she: “builds”.
+x Você quer saber a profissão de alguém. O que pergunta? | *What do you do? | How are you? | What time do you do? | “What do you do?” pergunta pela profissão.
+x José fala da esposa, que é arquiteta. O que ele diz? | *She builds houses | She build houses | He builds houses | Beatriz = she: “builds”, com S.
+x Perguntam a sua profissão, e você é engenheiro. O que responde? | *I am an engineer. | I am engineer. | I am a engineer. | Profissão pede artigo, e “engineer” começa com vogal: “an”.
+P Em “work”, o OR soa como “âr”, com o R enrolado, e termina no K seco: “uârk”. “Walk” é outra palavra. | r_sound
+T1 O que você faz? | Dizer a sua profissão e onde trabalha. | Quando você concluir estes 3 minutos, vai saber responder à pergunta mais comum entre adultos.
+T2 O S que faz diferença | Usar o S do verbo com he e she. | Quando o S de “works” sair sem pensar, você terá vencido a pegadinha mais famosa do inglês.
+D Um aperto de mão
+jose: Good morning! I am José. What do you do? | Bom dia! Eu sou o José. O que você faz?
+rafael: I am an engineer. I work on a farm. | Eu sou engenheiro. Trabalho numa fazenda.
+jose: Interesting! My company makes furniture. | Interessante! Minha empresa fabrica móveis.
+rafael: And your wife? | E a sua esposa?
+jose: Beatriz is an architect. She builds houses. | Beatriz é arquiteta. Ela constrói casas.
+rafael: Good work feeds a family, José. | O bom trabalho sustenta a família, José.
+L Profissão do papai
+cecilia: Arthur, what does Dad do? | Arthur, o que o papai faz?
+arthur: He is a businessman. He works in an office. | Ele é empresário. Trabalha num escritório.
+cecilia: And Mom? | E a mamãe?
+arthur: Mom is an architect. She draws houses. | A mamãe é arquiteta. Ela desenha casas.
+cecilia: I draw houses too! I am an architect! | Eu também desenho casas! Eu sou arquiteta!
+arthur: You are five, Cecília! | Você tem cinco anos, Cecília!
+? Onde o pai trabalha? | *Num escritório | Numa fazenda | Numa escola
+? O que a mãe desenha? | *Casas | Carros | Animais
+? Por que Cecília diz que é arquiteta? | *Porque ela também desenha casas | Porque trabalha com a mãe | Porque tem nove anos
+H 🪑 A Primeira Cadeira | José começou a empresa com uma cadeira, um martelo e muita vontade. Veja como nasce um negócio de família.
+jose: Arthur, this is my first chair. | Arthur, esta é a minha primeira cadeira.
+arthur: It is old, Dad! | É velha, papai!
+!d O que José mostra ao filho? | *A primeira cadeira que ele fez | Uma cadeira nova da loja | A cadeira do escritório | “My first chair”: a minha primeira cadeira.
+jose: It is old, but it is strong. My father works with wood. | É velha, mas é forte. Meu pai trabalha com madeira.
+arthur: Grandpa makes chairs too? | O vovô também faz cadeiras?
+!ce Complete: “Grandpa ___ with wood.” | *works | work | is work | Grandpa = he: “works”, com S.
+jose: Yes. Every day he starts at six. | Faz. Todos os dias ele começa às seis.
+beatriz: And now your father has a company, Arthur. | E agora o seu pai tem uma empresa, Arthur.
+!m O que o avô passou para José, além da madeira? | *O amor pelo trabalho bem feito | Uma fortuna pronta | Um emprego fácil | Uma empresa começa muito antes da placa na porta: começa no exemplo.
+arthur: Dad, I want to make a chair. | Papai, eu quero fazer uma cadeira.
+jose: Good. We start tomorrow at eight. | Ótimo. Começamos amanhã às oito.
+!d O que vai acontecer amanhã? | *Pai e filho vão fazer uma cadeira | Eles vão comprar uma cadeira | O avô vai se aposentar | “We start tomorrow”: começamos amanhã.
+R jose Good morning! I am José. What do you do? | Bom dia! Eu sou o José. O que você faz?
+> I am an engineer. | Eu sou engenheiro. | I am a teacher. ; I am a businessman. ; I am an architect.
++ Very good. Where do you work? | Muito bem. Onde você trabalha?
+> I work in an office. | Eu trabalho num escritório. | I work on a farm. ; I work in a school.
++ And what time do you start? | E a que horas você começa?
+> I start at eight o'clock. | Eu começo às oito horas. | I start at seven. ; At eight o'clock.
+I Você é o tipo de pessoa que fala do próprio trabalho com brilho nos olhos.
+J Quando alguém perguntar “What do you do?”, vai notar que a resposta sai antes de você pensar nela.
+F Imagine um aperto de mão firme num encontro de negócios. | Diga, com segurança, o que você faz e onde trabalha. | Ouça a outra pessoa responder: “Interesting! Tell me more.”
+
+=== 12 | w29 | th_voiceless final_nasal schwa
+G Números de 11 a 100; how many e how much; preços com dollars.
+c How many | quantos / quantas | Para o que se conta: how many chairs.
+c How much is it? | Quanto custa? | Para preço e para o que não se conta.
+c twelve chairs | doze cadeiras
+c twenty dollars | vinte dólares | A partir de 21, use hífen: twenty-one.
+c thirteen | treze | De 13 a 19, a força está no fim: thirTEEN.
+c thirty | trinta | De 30 a 90, a força está no começo: THIRty.
+c fifty | cinquenta
+c a dozen eggs | uma dúzia de ovos
+c Count again, please | Conte de novo, por favor
+c one hundred | cem
+s jose There are twelve chairs in the store. | Há doze cadeiras na loja.
+s beatriz How much is it? | Quanto custa? | How much does it cost?
+s jose It is twenty dollars. | Custa vinte dólares. | It costs twenty dollars.
+s flavia How many eggs are there? | Quantos ovos há?
+s noah There are thirteen eggs, Mom! | Há treze ovos, mamãe!
+s rafael We have fifty cows on the farm. | Temos cinquenta vacas na fazenda.
+s jose Thirty minus ten is twenty. | Trinta menos dez são vinte.
+s flavia A dozen eggs, please. | Uma dúzia de ovos, por favor.
+s arthur There are one hundred students in my school. | Há cem alunos na minha escola.
+s rafael The number is wrong. Count again, please. | O número está errado. Conte de novo, por favor.
+N How many ou how much? | How many chairs? = Quantas cadeiras? (dá para contar) // How much money? = Quanto dinheiro? (não se conta) // How much is it? = Quanto custa? // 13 thirTEEN × 30 THIRty: ouça onde está a força.
+f 4 many / much / time | Ovos se contam: “how many”.
+f 2 much / many / old | Preço: “how much”.
+f 1 are / is / am | Doze cadeiras: “There are”.
+f 6 have / has / are | Com “we”: “we have”.
+x Você quer saber o preço de uma mesa. O que pergunta? | *How much is it? | How many is it? | What time is it? | Preço: “How much is it?”
+x Você quer uma dúzia de ovos. Quantos são? | *twelve | twenty | two | Uma dúzia são doze: “twelve”.
+x A vendedora diz “thirty dollars”. Quanto você paga? | *$30 | $13 | $3 | “THIRty”, com força no começo, é trinta. | thirty dollars
+P “Thirteen” (13) tem a força no fim: thir-TEEN. “Thirty” (30) tem a força no começo: THIR-ty. Bata palma na sílaba forte. | th_voiceless
+T1 Quanto custa? | Perguntar preços e contar até cem. | Quando você concluir estes 3 minutos, vai fazer contas em inglês sem susto.
+T2 Quantos ou quanto? | Escolher entre “how many” e “how much”. | Quando você perguntar o primeiro preço, vai notar que “how much” resolve qualquer compra.
+D A feira de sábado
+flavia: Good morning! How much is it? | Bom dia! Quanto custa?
+rafael: A dozen eggs? Five dollars, Ma'am. | Uma dúzia de ovos? Cinco dólares, senhora.
+flavia: Rafael, I am your wife! | Rafael, eu sou sua esposa!
+rafael: Then it is one hundred dollars! | Então são cem dólares!
+noah: Mom, there are thirteen eggs in the box! | Mamãe, há treze ovos na caixa!
+flavia: One more for a good customer. Thank you, Sir! | Um a mais para uma boa freguesa. Obrigada, senhor!
+L Contando o estoque
+jose: Arthur, how many chairs are there? | Arthur, quantas cadeiras há?
+arthur: There are thirty chairs, Dad. | Há trinta cadeiras, papai.
+jose: Thirty or thirteen? Count again, please. | Trinta ou treze? Conte de novo, por favor.
+arthur: Eleven, twelve, thirteen. Thirteen, Dad. | Onze, doze, treze. Treze, papai.
+jose: Good. An honest number is a good number. | Ótimo. Um número honesto é um bom número.
+arthur: And there are fifty tables! | E há cinquenta mesas!
+? Quantas cadeiras há de verdade? | *Treze | Trinta | Doze
+? O que José pede? | *Que Arthur conte de novo | Que Arthur venda as cadeiras | Que Arthur vá embora
+? Quantas mesas há? | *Cinquenta | Quinze | Cinco
+H 💵 O Troco a Mais | Uma cliente paga a cadeira e recebe dinheiro demais de volta. Arthur percebe o erro antes de todos.
+beatriz: How much is this chair, Arthur? | Quanto custa esta cadeira, Arthur?
+arthur: It is forty dollars, Mom. | Custa quarenta dólares, mamãe.
+!d O que Beatriz quer saber? | *O preço da cadeira | A cor da cadeira | Quantas cadeiras há | “How much is…?” pergunta o preço.
+beatriz: Here is fifty dollars. | Aqui estão cinquenta dólares.
+arthur: Thank you. And here is twenty for you. | Obrigado. E aqui estão vinte para você.
+!ce Cinquenta menos quarenta. Quanto é o troco certo? | *ten dollars | twenty dollars | thirty dollars | Fifty minus forty is ten.
+beatriz: Twenty? Count again, my son. | Vinte? Conte de novo, meu filho.
+arthur: Oh! I am sorry. It is ten dollars! | Ah! Desculpe. São dez dólares!
+!m Beatriz podia ficar calada. Por que ela avisou? | *Porque o que não é seu se devolve | Porque queria outra cadeira | Porque não sabe contar | Honestidade é fazer o certo até quando o erro favorece você.
+jose: Good job! Ten dollars and one honest family. | Bom trabalho! Dez dólares e uma família honesta.
+arthur: How much is an honest family, Dad? | Quanto custa uma família honesta, papai?
+!d A pergunta de Arthur é uma brincadeira. Qual é a resposta? | *Não tem preço | Dez dólares | Cem dólares | Há coisas que nenhum dinheiro compra.
+R jose Welcome to my store! How many chairs do you need? | Bem-vindo à minha loja! De quantas cadeiras você precisa?
+> I need four chairs, please. | Preciso de quatro cadeiras, por favor. | Four chairs, please. ; Twelve chairs, please. ; I need two chairs.
++ Very good. It is twenty dollars for one chair. | Muito bem. São vinte dólares por cadeira.
+> How much is it for four? | Quanto fica para quatro? | How much is it? ; How much are four chairs?
++ For you, seventy dollars. | Para você, setenta dólares.
+> Thank you. Here is the money. | Obrigado. Aqui está o dinheiro. | Thank you very much. ; Thank you, Sir. Here you are.
+I Você é o tipo de pessoa que confere a conta e devolve o troco a mais.
+J Quando você ouvir um preço em inglês, vai perceber que o número aparece na mente sem esforço.
+F Imagine-se numa loja, com a nota na mão. | Pergunte com calma: “How much is it?” | Ouça o valor, sorria e responda: “Here you are.”
+
+=== 13 | w33 | z_between th_voiceless final_nasal
+G Dias da semana com on; meses e datas simples; I have a meeting…
+c on Monday | na segunda-feira | Com dias, use “on”. O dia tem sempre letra maiúscula.
+c Tuesday | terça-feira
+c Wednesday | quarta-feira | O primeiro D é mudo: “uênzdei”.
+c Thursday and Friday | quinta e sexta-feira
+c on the weekend | no fim de semana
+c I have a meeting | Tenho uma reunião
+c Are you free? | Você está livre?
+c the day after tomorrow | depois de amanhã
+c I am busy | Estou ocupado / ocupada
+c on Sunday | no domingo
+s jose I have a meeting on Monday. | Tenho uma reunião na segunda-feira.
+s beatriz Are you free on Tuesday? | Você está livre na terça-feira?
+s jose I am busy on Wednesday. | Estou ocupado na quarta-feira.
+s flavia The market is on Thursday. | A feira é na quinta-feira.
+s rafael On Friday we work until noon. | Na sexta trabalhamos até o meio-dia. | We work until noon on Friday.
+s beatriz The family is together on the weekend. | A família fica junta no fim de semana.
+s jose We go to church on Sunday. | Nós vamos à igreja no domingo. | On Sunday we go to church.
+s flavia The meeting is the day after tomorrow. | A reunião é depois de amanhã.
+s arthur My birthday is on Saturday! | Meu aniversário é no sábado!
+s beatriz I am free in the afternoon. | Estou livre à tarde.
+N On, at, in | on + dia: on Monday, on Sunday // at + hora: at three o'clock // in + parte do dia: in the morning, in the afternoon // Tudo junto: on Monday, at nine, in the morning.
+f 1 on / in / at | Com dias da semana: “on”.
+f 10 in / on / at | Com partes do dia: “in the afternoon”.
+f 3 busy / free / late | Quem não tem tempo está “busy”.
+f 7 go / goes / are | Com “we”: “we go”.
+x Você quer marcar um café com um amigo. O que pergunta primeiro? | *Are you free on Friday? | Are you Friday? | Is Friday free of you? | “Are you free on…?” pergunta se a pessoa tem tempo.
+x Hoje é terça. A reunião é na quinta. Como você diz? | *It is the day after tomorrow | It is tomorrow | It is today | De terça para quinta: depois de amanhã.
+x Convidaram você para segunda, mas a sua agenda está cheia. O que diz? | *I am sorry. I am busy on Monday. | I am Monday. Sorry. | I am free in Monday. | Recuse com “I am sorry” e “I am busy”.
+P “Wednesday” tem letras mudas: diga só “uênz-dei”. E “Thursday” começa com o sopro do TH: “thârz-dei”. | silent
+T1 A semana em inglês | Dizer os dias e perguntar se alguém está livre. | Quando você concluir estes 3 minutos, vai marcar um encontro sem consultar o tradutor.
+T2 Compromisso marcado | Usar “on”, “at” e “in” no lugar certo. | Quando você olhar a sua agenda, vai ler os dias em inglês sem perceber.
+D Uma vaga na agenda
+beatriz: José, are you free on Tuesday? | José, você está livre na terça?
+jose: I am sorry. I have a meeting on Tuesday. | Desculpe. Tenho uma reunião na terça.
+beatriz: And on Wednesday? | E na quarta?
+jose: I am busy on Wednesday too. | Também estou ocupado na quarta.
+beatriz: And on Saturday? It is Arthur's birthday. | E no sábado? É o aniversário do Arthur.
+jose: On Saturday I am free. The family is first. | No sábado estou livre. A família vem primeiro.
+L Duas famílias, uma data
+flavia: Beatriz, are you free on Friday? | Beatriz, você está livre na sexta?
+beatriz: In the morning I am busy. In the afternoon I am free. | De manhã estou ocupada. À tarde estou livre.
+flavia: Good! At three o'clock at the farm? | Ótimo! Às três horas na fazenda?
+beatriz: Perfect. Is Rafael there on Friday? | Perfeito. O Rafael está lá na sexta?
+flavia: Yes, he works on the farm every day. | Está, ele trabalha na fazenda todos os dias.
+beatriz: Then it is a date. Friday at three! | Então está marcado. Sexta às três!
+? Quando Beatriz está livre? | *Sexta à tarde | Sexta de manhã | Quinta à tarde
+? Onde elas vão se encontrar? | *Na fazenda | No escritório | Na escola
+? A que horas é o encontro? | *Às três | Às duas | Às nove
+H 📅 A Agenda Cheia | José tem reunião todos os dias da semana. Um recado colado na geladeira muda os planos dele.
+jose: Monday, a meeting. Tuesday, a meeting. Wednesday, a meeting! | Segunda, reunião. Terça, reunião. Quarta, reunião!
+beatriz: And Thursday, José? | E quinta, José?
+!d Como está a semana de José? | *Cheia de reuniões | Livre | De férias | Todo dia tem “a meeting”.
+cecilia: Dad, are you free on Saturday? | Papai, você está livre no sábado?
+jose: On Saturday I have a meeting too, my dear. | No sábado também tenho uma reunião, querida.
+!m Cecília fica calada e olha para o chão. O que José deveria perceber? | *Que a filha precisa do tempo dele | Que ela não gosta de sábados | Que ela está com sono | Presença também é compromisso.
+beatriz: José, read this paper. It is from Cecília. | José, leia este papel. É da Cecília.
+jose: “A meeting with Dad. Saturday at ten.” | “Uma reunião com o papai. Sábado às dez.”
+!ce Complete o recado: “A meeting with Dad ___ Saturday.” | *on | in | at | Dias da semana pedem “on”.
+jose: Cecília, on Saturday I am busy. | Cecília, no sábado estou ocupado.
+jose: I have a meeting with you! | Tenho uma reunião com você!
+!d O que José decidiu? | *Passar o sábado com a filha | Trabalhar no sábado | Cancelar a semana inteira | A reunião mais importante da semana é com ela.
+R beatriz Hello! Are you free on Monday? | Olá! Você está livre na segunda-feira?
+> I am sorry. I am busy on Monday. | Desculpe. Estou ocupado na segunda. | I am busy on Monday. ; Yes, I am free on Monday.
++ No problem. And on Thursday? | Sem problema. E na quinta-feira?
+> Yes, I am free on Thursday. | Sim, estou livre na quinta. | On Thursday I am free. ; Yes, I am.
++ Great! At nine or at ten? | Ótimo! Às nove ou às dez?
+> At nine o'clock, please. | Às nove horas, por favor. | At ten o'clock, please. ; At nine. ; At ten.
+I Você é o tipo de pessoa que organiza a semana para que o importante não perca lugar para o urgente.
+J Quando você abrir a agenda na próxima segunda, vai notar que “Monday” já soa natural.
+F Veja a sua semana como uma mesa posta, cada coisa no lugar. | Escolha um dia e diga: “On Saturday I am free.” | Sinta a alegria de dar esse tempo a quem você ama.
+
+=== 14 | w10 | short_i ed_ending final_consonant
+G Simple Present na rotina; advérbios de frequência: always, usually, sometimes, never; do e does.
+c I wake up early | Eu acordo cedo
+c I always make my bed | Eu sempre arrumo a cama | “Always” vem antes do verbo.
+c He never sleeps late | Ele nunca dorme até tarde
+c usually | geralmente
+c sometimes | às vezes
+c Do you exercise? | Você faz exercício? | “Do” abre a pergunta com I, you, we, they.
+c She doesn't watch TV | Ela não vê TV | “Doesn't” já leva o S; o verbo volta ao normal.
+c I don't waste time | Eu não perco tempo
+c go to bed | ir para a cama
+c after work | depois do trabalho
+s rafael I wake up at five o'clock. | Eu acordo às cinco horas. | I wake up at five.
+s flavia Rafael always wakes up early. | Rafael sempre acorda cedo.
+s jose I usually read after dinner. | Geralmente leio depois do jantar.
+s beatriz Do you exercise in the morning? | Você faz exercício de manhã? | Do you work out in the morning?
+s jose He never arrives late. | Ele nunca chega atrasado.
+s flavia She doesn't watch TV in the morning. | Ela não vê TV de manhã.
+s noah I always make my bed, Mom. | Eu sempre arrumo a cama, mamãe.
+s rafael We sometimes work on Saturday. | Às vezes trabalhamos no sábado. | Sometimes we work on Saturday.
+s beatriz I don't waste time after work. | Eu não perco tempo depois do trabalho.
+s flavia The children go to bed at eight. | As crianças vão para a cama às oito.
+N Do, does, don't, doesn't | Do you work? = Você trabalha? // Does he work? = Ele trabalha? // I don't work. / He doesn't work. = não trabalho / não trabalha // Always, usually, sometimes, never ficam antes do verbo: I always wake up early.
+f 4 Do / Does / Are | Com “you”, a pergunta começa com “Do”.
+f 6 doesn't / don't / isn't | Com “she”, negue com “doesn't”.
+f 2 wakes / wake / waking | Rafael = he: “wakes”.
+f 5 never / always / sometimes | Quem não se atrasa “never arrives late”.
+x Você acorda às 5h todos os dias, sem falhar. O que diz? | *I always wake up at five | I never wake up at five | I sometimes wake up at five | Todos os dias, sem falhar: “always”.
+x Você quer saber se um amigo faz exercício. O que pergunta? | *Do you exercise? | Does you exercise? | Are you exercise? | Com “you”: “Do you…?”
+x Cecília não toma café. Como você diz? | *She doesn't drink coffee. | She don't drink coffee. | She doesn't drinks coffee. | “Doesn't” já carrega o S; “drink” fica sem S.
+P “Live” (morar) tem I curto; “leave” (sair) tem I longo. Em “wakes” e “works”, termine com S seco, sem “is” no final. | short_i
+T1 Um dia bem usado | Contar a sua rotina, da cama ao trabalho. | Quando você concluir estes 3 minutos, vai poder descrever o seu dia inteiro.
+T2 Sempre, às vezes, nunca | Dizer com que frequência você faz cada coisa. | Quando você disser “I always…”, vai descobrir hábitos dos quais se orgulha.
+D Antes do sol
+flavia: Rafael, do you always wake up at five? | Rafael, você sempre acorda às cinco?
+rafael: Yes, always. The cows don't use a clock. | Sempre. As vacas não usam relógio.
+flavia: And do you sleep well? | E você dorme bem?
+rafael: I usually go to bed at nine. | Geralmente vou para a cama às nove.
+noah: Dad never watches TV, Mom! | O papai nunca vê TV, mamãe!
+rafael: The sunrise is my TV, Noah. | O nascer do sol é a minha TV, Noah.
+L A pesquisa de Arthur
+arthur: Dad, one question. Do you read every day? | Papai, uma pergunta. Você lê todos os dias?
+jose: Yes, I usually read after dinner. | Leio, geralmente depois do jantar.
+arthur: Does Mom exercise? | A mamãe faz exercício?
+jose: Yes, she walks in the morning. | Faz, ela caminha de manhã.
+arthur: And do you waste time, Dad? | E você perde tempo, papai?
+jose: Sometimes, my son. Then I start again. | Às vezes, meu filho. Então eu recomeço.
+? Quando José costuma ler? | *Depois do jantar | De manhã cedo | Nunca
+? O que Beatriz faz de manhã? | *Caminha | Lê | Dorme
+? O que José faz quando perde tempo? | *Recomeça | Desiste | Reclama
+H 🐜 A Formiga e o Celular | Noah prometeu cuidar das galinhas antes da escola, mas o joguinho do celular é tão divertido…
+flavia: Noah, do you feed the hens every morning? | Noah, você alimenta as galinhas toda manhã?
+noah: Yes, Mom! Always! Well, sometimes. | Sim, mamãe! Sempre! Bem, às vezes.
+!d O que Noah acaba confessando? | *Que nem sempre cumpre a tarefa | Que não gosta de galinhas | Que acorda às cinco | De “always” ele passou para “sometimes”.
+rafael: Look at this ant, my son. Does she stop? | Olhe esta formiga, meu filho. Ela para?
+noah: No, Dad. She doesn't stop. | Não, papai. Ela não para.
+!ce Complete: “The ant ___ waste time.” | *doesn't | don't | isn't | The ant = she / it: “doesn't”.
+rafael: She doesn't have a boss, but she works. | Ela não tem chefe, mas trabalha.
+noah: And I have a phone, and I don't work. | E eu tenho um celular e não trabalho.
+!m O que Noah entendeu olhando a formiga? | *Que o dever se cumpre sem ninguém mandar | Que formigas são chatas | Que o pai está bravo | Disciplina é fazer o certo quando ninguém está vendo.
+flavia: Noah, the hens are happy today! | Noah, as galinhas estão felizes hoje!
+noah: First the hens, then the game, Mom. | Primeiro as galinhas, depois o jogo, mamãe.
+!d O que mudou na rotina de Noah? | *O dever vem antes do jogo | Ele vendeu o celular | Ele não joga mais | “First the hens, then the game.”
+R rafael Good morning! What time do you wake up? | Bom dia! A que horas você acorda?
+> I wake up at six o'clock. | Eu acordo às seis horas. | I usually wake up at seven. ; I wake up at five.
++ Good. Do you exercise? | Bom. Você faz exercício?
+> Yes, I always exercise in the morning. | Sim, sempre faço exercício de manhã. | Yes, I do. ; No, I don't. ; Sometimes I exercise.
++ And what do you do after work? | E o que você faz depois do trabalho?
+> I usually read a book. | Geralmente leio um livro. | I have dinner with my family. ; I go home.
+I Você é o tipo de pessoa que constrói o futuro com pequenos hábitos de todo dia.
+J Quando o despertador tocar amanhã, vai lembrar de “I wake up early” e sorrir.
+F Veja-se de manhã, com a cama arrumada e o dia pela frente. | Diga: “I always start with the important things.” | Sinta a leveza de quem não deve nada ao próprio dia.
+
+=== 15 | w41 | w_sound final_consonant th_voiced
+G Imperativo e Simple Present para conselhos: Do your best, Don't give up, Finish the job.
+c hard work | trabalho duro
+c Do your best | Faça o seu melhor | “Do your best”, e não “make your best”.
+c Finish the job | Termine o serviço
+c Don't give up | Não desista | “Give up” = desistir.
+c an honest day | um dia honesto | O H de “honest” é mudo; por isso, “an”.
+c We help each other | Nós ajudamos uns aos outros
+c Take care of your tools | Cuide das suas ferramentas
+c I am proud of you | Tenho orgulho de você
+c rest | descanso / descansar
+c a promise is a promise | promessa é promessa
+s jose Hard work pays off. | O trabalho duro compensa.
+s flavia Do your best every day. | Faça o seu melhor todos os dias. | Every day, do your best.
+s jose Finish the job, and then rest. | Termine o serviço e depois descanse.
+s rafael Don't give up, Noah! | Não desista, Noah!
+s rafael Take care of your tools. | Cuide das suas ferramentas.
+s jose We help each other in our company. | Na nossa empresa ajudamos uns aos outros. | In our company we help each other.
+s beatriz I am proud of you, Arthur. | Tenho orgulho de você, Arthur.
+s arthur A promise is a promise, Dad. | Promessa é promessa, papai.
+s flavia It is an honest day of work. | É um dia honesto de trabalho.
+s beatriz On Sunday we rest and give thanks. | No domingo descansamos e agradecemos.
+N Conselho sem rodeio | Para aconselhar, use o verbo puro: Finish the job. = Termine o serviço. // Para dizer “não faça”, use “Don't”: Don't give up. = Não desista. // Com “please” o conselho vira pedido: Help me, please.
+f 4 Don't / Doesn't / Not | Para dizer “não faça”, use “Don't”.
+f 2 Do / Make / Does | A expressão é “do your best”.
+f 5 of / for / to | “Take care of”: cuidar de.
+f 9 an / a / the | O H de “honest” é mudo: “an honest day”.
+x Seu filho errou a conta três vezes e quer parar. O que você diz? | *Don't give up! | Give up! | You are late! | “Don't give up”: não desista.
+x Um colega vai fazer uma prova difícil. O que você deseja a ele? | *Do your best! | Make your homework! | Rest your best! | “Do your best” é a expressão certa.
+x O aprendiz deixou o martelo na chuva. O que o mestre diz? | *Take care of your tools. | Take off your tools. | Don't take care of tools. | “Take care of” é cuidar.
+P “Work” e “word” têm o mesmo som no meio: “uârk”, “uârd”. Em “honest”, o H não soa: “ónest”. | silent
+T1 Trabalho bem feito | Encorajar alguém a caprichar e não desistir. | Quando você concluir estes 3 minutos, vai ter palavras de ânimo prontas para quem precisa.
+T2 Faça, não faça | Dar conselhos curtos e firmes. | Quando você disser “Don't give up” a alguém, vai sentir que serve para você também.
+D O móvel torto
+arthur: Dad, this table is not good. I give up. | Papai, esta mesa não está boa. Eu desisto.
+jose: Don't give up, my son. What is the problem? | Não desista, meu filho. Qual é o problema?
+arthur: One leg is short. | Uma perna está curta.
+jose: Then we fix it. Measure twice, cut once. | Então nós consertamos. Meça duas vezes, corte uma.
+arthur: It is perfect now! Hard work pays off. | Agora está perfeita! O trabalho duro compensa.
+jose: Yes, and I am proud of you. | Compensa, e eu tenho orgulho de você.
+L Fim de expediente
+flavia: Rafael, it is six o'clock. Let's go home. | Rafael, são seis horas. Vamos para casa.
+rafael: One minute. I always finish the job. | Um minuto. Eu sempre termino o serviço.
+noah: I can help you, Dad! | Eu posso ajudar, papai!
+rafael: Good! Clean the tools, please. | Ótimo! Limpe as ferramentas, por favor.
+noah: Ready! Now we rest? | Pronto! Agora descansamos?
+rafael: Now we rest. Tomorrow is Sunday. | Agora descansamos. Amanhã é domingo.
+? Por que Rafael não sai logo? | *Porque quer terminar o serviço | Porque está atrasado | Porque perdeu a chave
+? O que Noah faz para ajudar? | *Limpa as ferramentas | Alimenta as vacas | Fecha a porteira
+? Que dia é amanhã? | *Domingo | Sábado | Segunda-feira
+H 🔨 A Encomenda de Sexta | Uma cliente espera doze cadeiras até sexta-feira. Na quinta à noite, faltam três.
+jose: Twelve chairs for Friday, and there are only nine. | Doze cadeiras para sexta, e só há nove.
+beatriz: It is late, José. You are tired. | Está tarde, José. Você está cansado.
+!d Quantas cadeiras faltam? | *Três | Nove | Doze | Doze menos nove: três.
+jose: A promise is a promise, my dear. | Promessa é promessa, querida.
+arthur: Dad, I can help! I have two hands. | Papai, eu posso ajudar! Tenho duas mãos.
+!m Arthur se oferece sem ninguém pedir. O que isso mostra? | *Que a família divide o peso | Que ele quer dormir tarde | Que ele quer um presente | Trabalho partilhado pesa menos e ensina mais.
+beatriz: Then we help each other. Coffee for you, José. | Então nós ajudamos uns aos outros. Café para você, José.
+jose: One more chair. Don't give up, team! | Mais uma cadeira. Não desista, time!
+!ce Complete o conselho: “___ the job, and then rest.” | *Finish | Finishes | Finishing | Conselho pede o verbo puro: “Finish”.
+jose: Good morning, Ma'am. Here are your twelve chairs. | Bom dia, senhora. Aqui estão suas doze cadeiras.
+arthur: Hard work pays off, Dad. Now I want my bed! | O trabalho duro compensa, papai. Agora eu quero a minha cama!
+!d Como termina a história? | *Com a promessa cumprida e um menino com sono | Com a cliente indo embora | Com três cadeiras faltando | As doze cadeiras chegaram na sexta, como prometido.
+R jose Hello! How is your work today? | Olá! Como está o seu trabalho hoje?
+> It is hard, but I don't give up. | Está difícil, mas eu não desisto. | It is good, thank you. ; It is hard today.
++ Good! And do you finish the job? | Ótimo! E você termina o serviço?
+> Yes, I always finish the job. | Sim, sempre termino o serviço. | Yes, I do. ; Always, Sir.
++ I am proud of you. Now rest! | Tenho orgulho de você. Agora descanse!
+> Thank you, Sir. See you tomorrow. | Obrigado, senhor. Até amanhã. | Thank you. ; Thank you, José.
+I Você é o tipo de pessoa que termina o que começa, mesmo quando ninguém cobra.
+J Quando algo der trabalho nesta semana, vai ouvir por dentro: “Don't give up.”
+F Lembre-se de algo que você terminou com esforço. | Diga em voz baixa: “Hard work pays off.” | Leve essa certeza para o próximo desafio.

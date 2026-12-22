@@ -1,508 +1,419 @@
 {
  "id": "L006",
  "number": 6,
- "origin": "adaptado",
+ "origin": "autoral",
  "title": "O Lar e a Família",
- "grammar": "Grau de parentesco, cômodos da casa, refeições em família, agradecimento à mesa.",
+ "grammar": "Apresentar a família com this is e these are; possessivos my, your, our, his, her.",
  "chunks": [
   {
    "id": "c1",
-   "en": "husband",
-   "pt": "marido"
+   "en": "my family",
+   "pt": "minha família"
   },
   {
    "id": "c2",
-   "en": "wife",
-   "pt": "esposa"
+   "en": "These are my children",
+   "pt": "Estes são meus filhos",
+   "note": "“This” é um; “these” são vários. “Children” é o plural de “child”."
   },
   {
    "id": "c3",
-   "en": "father",
-   "pt": "pai"
+   "en": "my son",
+   "pt": "meu filho"
   },
   {
    "id": "c4",
-   "en": "mother",
-   "pt": "mãe"
+   "en": "my daughter",
+   "pt": "minha filha"
   },
   {
    "id": "c5",
-   "en": "son",
-   "pt": "filho"
+   "en": "his mother",
+   "pt": "a mãe dele",
+   "note": "“His” = dele; “her” = dela."
   },
   {
    "id": "c6",
-   "en": "daughter",
-   "pt": "filha"
+   "en": "her brother",
+   "pt": "o irmão dela"
   },
   {
    "id": "c7",
-   "en": "kitchen",
-   "pt": "cozinha"
+   "en": "our house",
+   "pt": "nossa casa"
   },
   {
    "id": "c8",
-   "en": "living room",
-   "pt": "sala de estar"
+   "en": "grandparents",
+   "pt": "avós"
   },
   {
    "id": "c9",
-   "en": "bedroom",
-   "pt": "quarto"
+   "en": "We are a happy family",
+   "pt": "Somos uma família feliz"
   },
   {
    "id": "c10",
-   "en": "bathroom",
-   "pt": "banheiro"
-  },
-  {
-   "id": "c11",
-   "en": "dining room",
-   "pt": "sala de jantar"
-  },
-  {
-   "id": "c12",
-   "en": "garden",
-   "pt": "jardim"
-  },
-  {
-   "id": "c13",
-   "en": "breakfast",
-   "pt": "café da manhã"
-  },
-  {
-   "id": "c14",
-   "en": "lunch",
-   "pt": "almoço"
-  },
-  {
-   "id": "c15",
-   "en": "dinner",
-   "pt": "jantar"
-  },
-  {
-   "id": "c16",
-   "en": "bread",
-   "pt": "pão"
-  },
-  {
-   "id": "c17",
-   "en": "soup",
-   "pt": "sopa"
-  },
-  {
-   "id": "c18",
-   "en": "water",
-   "pt": "água"
-  },
-  {
-   "id": "c19",
-   "en": "Let us give thanks",
-   "pt": "Vamos dar graças"
-  },
-  {
-   "id": "c20",
-   "en": "bless this food",
-   "pt": "abençoe este alimento"
-  },
-  {
-   "id": "c21",
-   "en": "delicious",
-   "pt": "delicioso"
-  },
-  {
-   "id": "c22",
-   "en": "more",
-   "pt": "mais"
-  },
-  {
-   "id": "c23",
-   "en": "Pass the bread, please",
-   "pt": "Passe o pão, por favor"
-  },
-  {
-   "id": "c24",
-   "en": "Amen",
-   "pt": "Amém"
+   "en": "I love you",
+   "pt": "Eu te amo"
   }
  ],
- "sentences": [],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "maria",
+   "en": "This is my family.",
+   "pt": "Esta é minha família."
+  },
+  {
+   "id": "s2",
+   "who": "gabriel",
+   "en": "These are my children.",
+   "pt": "Estes são meus filhos.",
+   "alt": [
+    "These are my kids."
+   ]
+  },
+  {
+   "id": "s3",
+   "who": "maria",
+   "en": "Davi is my son.",
+   "pt": "Davi é meu filho."
+  },
+  {
+   "id": "s4",
+   "who": "gabriel",
+   "en": "Liz is our daughter.",
+   "pt": "Liz é nossa filha."
+  },
+  {
+   "id": "s5",
+   "who": "liz",
+   "en": "Davi is my big brother.",
+   "pt": "Davi é meu irmão mais velho.",
+   "alt": [
+    "Davi is my older brother."
+   ]
+  },
+  {
+   "id": "s6",
+   "who": "davi",
+   "en": "This is our house.",
+   "pt": "Esta é nossa casa."
+  },
+  {
+   "id": "s7",
+   "who": "maria",
+   "en": "His mother is a good cook.",
+   "pt": "A mãe dele cozinha bem.",
+   "alt": [
+    "His mother cooks well."
+   ]
+  },
+  {
+   "id": "s8",
+   "who": "davi",
+   "en": "These are my grandparents.",
+   "pt": "Estes são meus avós."
+  },
+  {
+   "id": "s9",
+   "who": "maria",
+   "en": "Her brother is eight years old.",
+   "pt": "O irmão dela tem oito anos."
+  },
+  {
+   "id": "s10",
+   "who": "gabriel",
+   "en": "I love you, my dear family.",
+   "pt": "Eu amo vocês, minha querida família."
+  }
+ ],
  "dialogues": [
   {
    "id": "d1",
-   "title": "My family",
+   "title": "O álbum de família",
    "vocab": [
-    "c1",
-    "c2",
-    "c3",
-    "c4",
-    "c5",
-    "c6"
-   ],
-   "lines": [
-    {
-     "who": "maria",
-     "en": "This is my husband, Gabriel.",
-     "pt": "Este é meu marido, Gabriel."
-    },
-    {
-     "who": "gabriel",
-     "en": "And this is my wife, Maria.",
-     "pt": "E esta é minha esposa, Maria."
-    },
-    {
-     "who": "davi",
-     "en": "I am your son, Davi. I love my mother and my father.",
-     "pt": "Sou seu filho, Davi. Amo minha mãe e meu pai."
-    },
-    {
-     "who": "liz",
-     "en": "I am your daughter, Liz.",
-     "pt": "Sou sua filha, Liz."
-    }
-   ]
-  },
-  {
-   "id": "d2",
-   "title": "Rooms of the house",
-   "vocab": [
-    "c7",
     "c8",
     "c9",
-    "c10",
-    "c11",
-    "c12"
+    "c10"
    ],
    "lines": [
-    {
-     "who": "maria",
-     "en": "Welcome to our home. This is the living room.",
-     "pt": "Bem-vindos ao nosso lar. Esta é a sala de estar."
-    },
-    {
-     "who": "davi",
-     "en": "Mom, where is Dad?",
-     "pt": "Mãe, onde está o papai?"
-    },
-    {
-     "who": "maria",
-     "en": "He is in the kitchen. He is cooking.",
-     "pt": "Ele está na cozinha. Está cozinhando."
-    },
     {
      "who": "liz",
-     "en": "I am in the garden with the flowers.",
-     "pt": "Estou no jardim com as flores."
-    }
-   ]
-  },
-  {
-   "id": "d3",
-   "title": "Family meals",
-   "vocab": [
-    "c13",
-    "c14",
-    "c15",
-    "c16",
-    "c17",
-    "c18"
-   ],
-   "lines": [
+     "en": "Dad, who are they?",
+     "pt": "Papai, quem são eles?"
+    },
     {
      "who": "gabriel",
-     "en": "Dinner is ready. Please come to the table.",
-     "pt": "O jantar está pronto. Venham à mesa, por favor."
-    },
-    {
-     "who": "davi",
-     "en": "I want soup and bread, please.",
-     "pt": "Quero sopa e pão, por favor."
+     "en": "These are my grandparents, Liz.",
+     "pt": "Estes são meus avós, Liz."
     },
     {
      "who": "liz",
-     "en": "I want water, Dad.",
-     "pt": "Quero água, papai."
+     "en": "And this is Mom!",
+     "pt": "E esta é a mamãe!"
     },
     {
      "who": "maria",
-     "en": "We eat dinner together every night.",
-     "pt": "Jantamos juntos toda noite."
-    }
-   ]
-  },
-  {
-   "id": "d4",
-   "title": "Thanks at the table",
-   "vocab": [
-    "c19",
-    "c20",
-    "c21",
-    "c22",
-    "c23",
-    "c24"
-   ],
-   "lines": [
+     "en": "Yes, this is me, and this is your father.",
+     "pt": "É, esta sou eu, e este é o seu pai."
+    },
     {
      "who": "gabriel",
-     "en": "Let us give thanks. Lord, bless this food.",
-     "pt": "Vamos dar graças. Senhor, abençoe este alimento."
+     "en": "She is my wife and my best friend.",
+     "pt": "Ela é minha esposa e minha melhor amiga."
     },
     {
      "who": "liz",
-     "en": "Amen.",
-     "pt": "Amém."
-    },
-    {
-     "who": "davi",
-     "en": "Pass the bread, please. This soup is delicious.",
-     "pt": "Passe o pão, por favor. Esta sopa está deliciosa."
-    },
-    {
-     "who": "maria",
-     "en": "Thank you, my dear. Would you like more?",
-     "pt": "Obrigada, querido. Você quer mais?"
+     "en": "We are a happy family!",
+     "pt": "Somos uma família feliz!"
     }
    ]
   }
  ],
  "listening": {
-  "title": "O Jantar",
+  "title": "Trabalho de escola",
   "lines": [
    {
-    "who": "maria",
-    "en": "Welcome to our home, neighbors. Dinner is ready.",
-    "pt": "Bem-vindos à nossa casa, vizinhos. O jantar está pronto."
+    "who": "davi",
+    "en": "Mom, this is my homework: my family.",
+    "pt": "Mamãe, esta é a minha lição de casa: minha família."
    },
    {
-    "who": "gabriel",
-    "en": "Please sit at the table. We have soup and fresh bread.",
-    "pt": "Por favor, sentem-se à mesa. Temos sopa e pão fresco."
+    "who": "maria",
+    "en": "Good! Who are they?",
+    "pt": "Que bom! Quem são eles?"
    },
    {
     "who": "davi",
-    "en": "Mom, I set the table. I put five plates.",
-    "pt": "Mãe, eu arrumei a mesa. Coloquei cinco pratos."
+    "en": "These are my parents, and this is my sister.",
+    "pt": "Estes são meus pais, e esta é minha irmã."
    },
    {
     "who": "maria",
-    "en": "Thank you, Davi. Liz, please bring the water.",
-    "pt": "Obrigada, Davi. Liz, por favor, traga a água."
+    "en": "And who is he, with the big hat?",
+    "pt": "E quem é ele, com o chapéu grande?"
    },
    {
-    "who": "liz",
-    "en": "Yes, Mom. Here is the water.",
-    "pt": "Sim, mãe. Aqui está a água."
+    "who": "davi",
+    "en": "He is Dad! He is a chef.",
+    "pt": "É o papai! Ele é chef."
    },
    {
-    "who": "gabriel",
-    "en": "Let us give thanks before we eat.",
-    "pt": "Vamos agradecer antes de comer."
+    "who": "maria",
+    "en": "I love it, my son.",
+    "pt": "Adorei, meu filho."
    }
   ],
   "questions": [
    {
-    "q": "O que há para o jantar?",
+    "q": "Qual é a lição de casa de Davi?",
     "options": [
-     "Soup and bread",
-     "Pizza and juice",
-     "Fish and rice"
+     "Falar da família",
+     "Fazer um bolo",
+     "Desenhar a escola"
     ],
-    "answer": "Soup and bread",
-    "lang": "en"
+    "answer": "Falar da família",
+    "lang": "pt"
    },
    {
-    "q": "Quantos pratos Davi colocou?",
+    "q": "Quem usa o chapéu grande no desenho?",
     "options": [
-     "Four",
-     "Five",
-     "Six"
+     "O pai",
+     "O avô",
+     "Davi"
     ],
-    "answer": "Five",
-    "lang": "en"
+    "answer": "O pai",
+    "lang": "pt"
    },
    {
-    "q": "O que fazem antes de comer?",
+    "q": "O que Maria acha do trabalho?",
     "options": [
-     "Give thanks",
-     "Watch TV",
-     "Wash the car"
+     "Ela adora",
+     "Ela pede para refazer",
+     "Ela não entende"
     ],
-    "answer": "Give thanks",
-    "lang": "en"
+    "answer": "Ela adora",
+    "lang": "pt"
    }
   ]
  },
  "chronicle": {
-  "title": "O Jantar de Domingo na Casa de Maria Fulana",
-  "icon": "🍲",
-  "intro": "Maria Fulana e Gabriel preparam uma recepção calorosa para os vizinhos.",
+  "title": "A Foto de Família",
+  "icon": "📷",
   "cast": [
    "maria",
    "gabriel",
-   "davi",
-   "liz"
+   "liz",
+   "davi"
   ],
+  "intro": "Todos na sala, câmera pronta, e ninguém para quieto. Ajude Maria a tirar a foto do ano.",
   "segments": [
    {
     "lines": [
      {
       "who": "maria",
-      "en": "Gabriel, the neighbors will arrive at six. Is the roast ready?",
-      "pt": "Gabriel, os vizinhos chegam às seis. O assado está pronto?"
+      "en": "Family, please! One photo!",
+      "pt": "Família, por favor! Uma foto!"
      },
      {
       "who": "gabriel",
-      "en": "Almost. Davi, please set the table.",
-      "pt": "Quase. Davi, por favor, arrume a mesa."
-     },
-     {
-      "who": "davi",
-      "en": "Yes, Dad. How many plates do we need?",
-      "pt": "Sim, pai. Quantos pratos precisamos?"
-     },
-     {
-      "who": "maria",
-      "en": "Four for us and two for our guests.",
-      "pt": "Quatro para nós e dois para os nossos convidados."
-     }
-    ],
-    "stop": {
-     "kind": "complete",
-     "q": "Complete: “We need six plates: four for us and ____ for our guests.”",
-     "options": [
-      "two",
-      "ten",
-      "one"
-     ],
-     "answer": "two",
-     "why": "Quatro da família mais dois convidados somam seis pratos.",
-     "lang": "en"
-    }
-   },
-   {
-    "lines": [
-     {
-      "who": "maria",
-      "en": "Welcome, neighbors! Please come in.",
-      "pt": "Bem-vindos, vizinhos! Entrem, por favor."
-     },
-     {
-      "who": "davi",
-      "en": "Mom, Mrs. Santos looks tired.",
-      "pt": "Mãe, a dona Santos parece cansada."
-     },
-     {
-      "who": "gabriel",
-      "en": "Make yourselves at home. Dinner is ready.",
-      "pt": "Fiquem à vontade. O jantar está pronto."
-     }
-    ],
-    "stop": {
-     "kind": "moral",
-     "q": "Qual é a melhor atitude de Maria?",
-     "options": [
-      "Offer her a chair and a glass of water",
-      "Ignore it and keep cooking",
-      "Ask her to leave early"
-     ],
-     "answer": "Offer her a chair and a glass of water",
-     "why": "Hospitalidade é perceber a necessidade do hóspede e servi-lo.",
-     "lang": "en"
-    }
-   },
-   {
-    "lines": [
-     {
-      "who": "gabriel",
-      "en": "Let us give thanks for this food and for good neighbors.",
-      "pt": "Vamos agradecer por esta comida e por bons vizinhos."
-     },
-     {
-      "who": "liz",
-      "en": "Can I say the prayer, Dad?",
-      "pt": "Posso fazer a oração, pai?"
-     },
-     {
-      "who": "gabriel",
-      "en": "Of course, Liz.",
-      "pt": "Claro, Liz."
+      "en": "I am ready. Where are my children?",
+      "pt": "Estou pronto. Onde estão meus filhos?"
      }
     ],
     "stop": {
      "kind": "deduce",
-     "q": "O que acontece a seguir?",
+     "q": "Quem ainda não chegou para a foto?",
      "options": [
-      "Liz says a short prayer of thanks",
-      "Everyone starts eating at once",
-      "Liz leaves the table"
+      "Os filhos",
+      "Os avós",
+      "Maria"
      ],
-     "answer": "Liz says a short prayer of thanks",
-     "why": "Gabriel acabou de permitir; a oração de gratidão vem antes da refeição.",
-     "lang": "en"
+     "answer": "Os filhos",
+     "lang": "pt",
+     "why": "Gabriel pergunta: “Where are my children?”"
     }
    },
    {
     "lines": [
      {
-      "who": "davi",
-      "en": "Mom, may I have more soup, please?",
-      "pt": "Mãe, posso tomar mais sopa, por favor?"
+      "who": "liz",
+      "en": "Mom, my brother is under the table!",
+      "pt": "Mamãe, meu irmão está embaixo da mesa!"
      },
      {
-      "who": "maria",
-      "en": "Yes, Davi. Good manners make a meal sweeter.",
-      "pt": "Sim, Davi. Boas maneiras tornam a refeição mais doce."
+      "who": "davi",
+      "en": "This is my secret house.",
+      "pt": "Esta é a minha casa secreta."
      }
     ],
     "stop": {
      "kind": "complete",
-     "q": "Complete: “May I have more soup, ____?”",
+     "q": "Liz fala do irmão dela. Complete: “He is ___ brother.”",
      "options": [
-      "please",
-      "now",
-      "fast"
+      "her",
+      "his",
+      "our"
      ],
-     "answer": "please",
-     "why": "“Please” é a palavra de cortesia ao pedir algo.",
-     "lang": "en"
+     "answer": "her",
+     "lang": "en",
+     "why": "O irmão da Liz: “her brother”."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "maria",
+      "en": "Davi, come here, please. We are a team.",
+      "pt": "Davi, venha aqui, por favor. Nós somos um time."
+     },
+     {
+      "who": "davi",
+      "en": "I am sorry, Mom. I am ready now.",
+      "pt": "Desculpe, mamãe. Estou pronto agora."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Davi largou a brincadeira para atender à mãe. O que isso ensina?",
+     "options": [
+      "Que a família vem antes da brincadeira",
+      "Que brincar é errado",
+      "Que fotos são chatas"
+     ],
+     "answer": "Que a família vem antes da brincadeira",
+     "lang": "pt",
+     "why": "Há hora de brincar e hora de estar junto."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gabriel",
+      "en": "One, two, three. Smile!",
+      "pt": "Um, dois, três. Sorriam!"
+     },
+     {
+      "who": "liz",
+      "en": "I love you, my family!",
+      "pt": "Eu amo vocês, minha família!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Como ficou a foto?",
+     "options": [
+      "Com todos juntos e sorrindo",
+      "Sem o Davi",
+      "Só com os avós"
+     ],
+     "answer": "Com todos juntos e sorrindo",
+     "lang": "pt",
+     "why": "No fim, a família inteira aparece na foto."
     }
    }
   ]
  },
  "roleplay": {
   "who": "maria",
-  "ask": "Would you like some soup?",
-  "askPt": "O senhor aceita um pouco de sopa?",
-  "model": "Yes, please. Thank you very much.",
-  "modelPt": "Sim, por favor. Muito obrigado.",
+  "ask": "Hello! Who are they?",
+  "askPt": "Olá! Quem são eles?",
+  "model": "These are my children.",
+  "modelPt": "Estes são meus filhos.",
   "accept": [
-   "Yes, please. Thank you very much.",
-   "Yes, please. Thank you."
+   "These are my children.",
+   "This is my family.",
+   "These are my parents."
+  ],
+  "turns": [
+   {
+    "ask": "They are beautiful! And who is she?",
+    "askPt": "Eles são lindos! E quem é ela?",
+    "model": "She is my daughter.",
+    "modelPt": "Ela é minha filha.",
+    "accept": [
+     "She is my daughter.",
+     "She is my mother.",
+     "She is my sister."
+    ]
+   },
+   {
+    "ask": "Are you a happy family?",
+    "askPt": "Vocês são uma família feliz?",
+    "model": "Yes, we are a happy family.",
+    "modelPt": "Sim, somos uma família feliz.",
+    "accept": [
+     "Yes, we are a happy family.",
+     "Yes, we are.",
+     "Yes, we are very happy."
+    ]
+   }
   ]
  },
  "wisdom": "w04",
  "tips": [
+  "th_voiced",
   "final_consonant",
-  "r_sound",
-  "short_i"
+  "r_sound"
  ],
  "pnl": {
-  "identity": "Quem estuda todos os dias, como você, constrói com as próprias mãos o futuro da sua família.",
-  "presupposition": "Quando você concluir o Checkpoint de Honra deste nível, “O Lar e a Família” vai fazer parte do seu inglês de todos os dias.",
+  "identity": "Você é o tipo de pessoa que apresenta a própria família com orgulho e carinho.",
+  "presupposition": "Quando você mostrar uma foto de família a um amigo estrangeiro, as palavras vão sair com naturalidade.",
   "futurePacing": [
-   "Feche os olhos por um instante e respire fundo.",
-   "Imagine-se usando o que aprendeu em “O Lar e a Família” numa conversa real, com calma e segurança.",
-   "Ouça a sua própria voz, firme e clara, e veja o respeito no olhar de quem escuta.",
-   "Sinta a satisfação de quem constrói o próprio legado, um nível de cada vez."
+   "Lembre-se de uma foto que você ama.",
+   "Aponte para cada rosto e diga: “This is my mother. These are my children.”",
+   "Sinta a gratidão por cada pessoa que está ali."
   ]
  },
  "lessons": [
   {
    "slot": 1,
    "type": "fundamento",
-   "title": "Vocabulário: My family",
-   "objective": "Conhecer os novos blocos de expressão do nível, com áudio normal e devagar.",
-   "intro": "Quando você concluir estes 3 minutos, estes novos blocos de expressão já vão soar familiares.",
+   "title": "Esta é minha família",
+   "objective": "Apresentar pais, filhos e irmãos.",
+   "intro": "Quando você concluir estes 3 minutos, vai poder apresentar a sua família inteira.",
    "steps": [
     {
      "kind": "learn",
@@ -517,6 +428,23 @@
      "ref": "c3"
     },
     {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Você mostra a foto dos seus dois filhos. O que diz?",
+     "options": [
+      "These are my children",
+      "This is my children",
+      "These is my son"
+     ],
+     "answer": "These are my children",
+     "explain": "Dois filhos: “These are my children”.",
+     "speak": "These are my children"
+    },
+    {
      "kind": "learn",
      "ref": "c4"
     },
@@ -525,50 +453,125 @@
      "ref": "c5"
     },
     {
-     "kind": "learn",
-     "ref": "c6"
-    },
-    {
-     "kind": "choose",
-     "ref": "c1",
-     "dir": "en-pt"
-    },
-    {
      "kind": "listen",
-     "ref": "c2"
+     "ref": "c4"
     },
     {
      "kind": "choose",
-     "ref": "c3",
-     "dir": "pt-en"
-    },
-    {
-     "kind": "choose",
-     "ref": "c4",
+     "ref": "c5",
      "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Como se diz “a mãe dele”?",
+     "options": [
+      "his mother",
+      "her mother",
+      "my mother"
+     ],
+     "answer": "his mother",
+     "explain": "“His” é dele; “her” é dela.",
+     "speak": "his mother"
     }
    ]
   },
   {
    "slot": 2,
    "type": "construcao",
-   "title": "Gramática em ação",
-   "objective": "Montar frases do nível e aplicar a gramática em contexto.",
-   "intro": "Quando você montar a última frase, vai perceber como a gramática fica simples na prática.",
+   "title": "This is, these are",
+   "objective": "Mostrar uma pessoa ou várias e dizer de quem é.",
+   "intro": "Quando você trocar “this” por “these” sem pensar, vai saber que aprendeu.",
    "steps": [
     {
      "kind": "note",
-     "title": "Gramática do nível",
-     "body": "Grau de parentesco, cômodos da casa, refeições em família, agradecimento à mesa.\nObserve como as frases abaixo aplicam isso:",
+     "title": "Um ou vários? Meu ou nosso?",
+     "body": "This is my son. = Este é meu filho. (um)\nThese are my children. = Estes são meus filhos. (vários)\nmy = meu(s) · your = seu(s) · our = nosso(s) · his = dele · her = dela\nO possessivo não muda no plural: my son, my children.",
      "examples": [
-      "d1.0",
-      "d2.0"
+      "s2",
+      "s1",
+      "s4"
      ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
     },
     {
      "kind": "learn",
      "ref": "c7"
     },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "These",
+     "options": [
+      "These",
+      "This",
+      "They"
+     ],
+     "explain": "São vários filhos: “These are…”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "This",
+     "options": [
+      "This",
+      "These",
+      "Those"
+     ],
+     "explain": "Uma família só: “This is…”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "our",
+     "options": [
+      "our",
+      "us",
+      "we"
+     ],
+     "explain": "Nossa filha: “our daughter”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Trabalho de escola",
+   "objective": "Reconhecer no ouvido as expressões que você já viu.",
+   "intro": "Quando a primeira frase conhecida aparecer, o resto da conversa vai se abrir para você.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O álbum de família",
+   "objective": "Entrar na conversa e montar as falas principais.",
+   "intro": "Quando as palavras surgirem uma a uma, deixe a melodia da frase guiar você.",
+   "dialogue": "d1",
+   "steps": [
     {
      "kind": "learn",
      "ref": "c8"
@@ -582,119 +585,57 @@
      "ref": "c10"
     },
     {
-     "kind": "learn",
-     "ref": "c11"
-    },
-    {
-     "kind": "learn",
-     "ref": "c12"
-    },
-    {
-     "kind": "bank",
-     "ref": "d1.0",
-     "dir": "pt-en"
-    },
-    {
-     "kind": "bank",
-     "ref": "d1.1",
-     "dir": "en-pt"
-    },
-    {
-     "kind": "bank",
-     "ref": "d2.0",
-     "dir": "pt-en"
-    }
-   ]
-  },
-  {
-   "slot": 3,
-   "type": "escuta",
-   "title": "Estação de Escuta: O Jantar",
-   "objective": "Entender a conversa só pelo ouvido e captar os detalhes.",
-   "intro": "Quando você ouvir o diálogo pela segunda vez, vai entender muito mais do que imagina.",
-   "steps": [
-    {
-     "kind": "questions"
-    },
-    {
-     "kind": "dictation",
-     "ref": "l.4"
-    },
-    {
-     "kind": "dictation",
-     "ref": "l.5"
-    }
-   ]
-  },
-  {
-   "slot": 4,
-   "type": "dialogo",
-   "title": "Diálogo: Family meals",
-   "objective": "Acompanhar a conversa da família e prever a próxima fala.",
-   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
-   "steps": [
-    {
      "kind": "next",
-     "ref": "d3.1"
-    },
-    {
-     "kind": "next",
-     "ref": "d3.3"
+     "ref": "d1.2"
     },
     {
      "kind": "bank",
-     "ref": "d3.2",
+     "ref": "d1.4",
      "dir": "pt-en"
     },
     {
      "kind": "listen",
-     "ref": "d3.0"
+     "ref": "d1.0"
     },
     {
      "kind": "choose",
-     "ref": "c13",
-     "dir": "en-pt"
-    },
-    {
-     "kind": "choose",
-     "ref": "c14",
+     "ref": "c8",
      "dir": "pt-en"
     }
-   ],
-   "dialogue": "d3"
+   ]
   },
   {
    "slot": 5,
    "type": "fala",
    "title": "Fale com clareza",
-   "objective": "Falar com precisão, palavra por palavra.",
-   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "objective": "Treinar os sons difíceis e manter uma conversa curta.",
+   "intro": "Quando a boca aprender o caminho, a frase vai sair inteira, sem esforço.",
    "steps": [
     {
      "kind": "note",
-     "title": "Micro-dica: Consoante final seca",
-     "body": "Ouça cada frase devagar (🐢) antes de falar. Toque nas palavras douradas ou vermelhas do resultado para ver a dica certa para você.",
-     "tip": "final_consonant"
+     "title": "Micro-dica de pronúncia",
+     "body": "Em “this”, “these” e “mother”, a língua toca os dentes e a voz vibra. “This” é curto; “these” é longo: “díiz”.",
+     "tip": "th_voiced"
     },
     {
      "kind": "speak",
-     "ref": "c17"
+     "ref": "c1"
     },
     {
      "kind": "speak",
-     "ref": "d1.3"
+     "ref": "s2"
     },
     {
      "kind": "speak",
-     "ref": "d2.1"
+     "ref": "s4"
     },
     {
      "kind": "speak",
-     "ref": "d3.2"
+     "ref": "s5"
     },
     {
      "kind": "speak",
-     "ref": "d4.0"
+     "ref": "s6"
     },
     {
      "kind": "roleplay"
@@ -704,52 +645,38 @@
   {
    "slot": 6,
    "type": "escrita",
-   "title": "Escrita e tradução",
-   "objective": "Traduzir com cada vez menos dicas.",
-   "intro": "Quando você escrever a última frase sem dicas, vai saber que este conteúdo já é seu.",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
    "steps": [
     {
-     "kind": "learn",
-     "ref": "c19"
-    },
-    {
-     "kind": "learn",
-     "ref": "c20"
-    },
-    {
-     "kind": "learn",
-     "ref": "c21"
-    },
-    {
-     "kind": "learn",
-     "ref": "c22"
-    },
-    {
-     "kind": "learn",
-     "ref": "c23"
-    },
-    {
-     "kind": "learn",
-     "ref": "c24"
-    },
-    {
      "kind": "bank",
-     "ref": "d4.0",
+     "ref": "s9",
      "dir": "pt-en"
     },
     {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "en-pt"
+    },
+    {
      "kind": "write",
-     "ref": "d2.2",
+     "ref": "s6",
      "hint": "first"
     },
     {
      "kind": "write",
-     "ref": "d2.3",
+     "ref": "s8",
      "hint": "first"
     },
     {
      "kind": "write",
-     "ref": "d4.2",
+     "ref": "s2",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
      "hint": "none"
     }
    ]
@@ -758,7 +685,7 @@
    "slot": 7,
    "type": "intercalacao",
    "title": "Tudo junto",
-   "objective": "Misturar o tema atual com conteúdos de níveis anteriores.",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
    "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
    "steps": [
     {
@@ -770,16 +697,16 @@
   {
    "slot": 8,
    "type": "cronica",
-   "title": "O Jantar de Domingo na Casa de Maria Fulana",
-   "objective": "Viver a cena e escolher a fala ou a atitude certa em cada parada.",
-   "intro": "Quando chegar cada ponto de parada, você vai escolher como alguém que pensa antes de agir.",
+   "title": "A Foto de Família",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
    "steps": []
   },
   {
    "slot": 9,
    "type": "revisao",
    "title": "Revisão cirúrgica",
-   "objective": "Reforçar o que está mais perto de ser esquecido.",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
    "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
    "steps": [
     {
@@ -797,37 +724,51 @@
    "steps": [
     {
      "kind": "listen",
-     "ref": "c21"
+     "ref": "c3"
     },
     {
-     "kind": "question",
-     "index": 1
+     "kind": "context",
+     "q": "Você apresenta a sua casa a uma visita. O que diz?",
+     "options": [
+      "This is our house.",
+      "These are our house.",
+      "He is our house."
+     ],
+     "answer": "This is our house.",
+     "explain": "Uma casa: “This is our house”.",
+     "speak": "This is our house."
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "Her",
+     "options": [
+      "Her",
+      "His",
+      "He"
+     ],
+     "explain": "Irmão da Liz, uma menina: “her brother”."
     },
     {
      "kind": "dictation",
-     "ref": "l.0"
+     "ref": "s6"
     },
     {
      "kind": "bank",
-     "ref": "d4.3",
+     "ref": "s10",
      "dir": "pt-en"
     },
     {
      "kind": "write",
-     "ref": "d1.2",
+     "ref": "s3",
      "hint": "none"
     },
     {
      "kind": "speak",
-     "ref": "d4.1"
+     "ref": "s9"
     },
     {
      "kind": "roleplay"
-    },
-    {
-     "kind": "choose",
-     "ref": "c11",
-     "dir": "en-pt"
     }
    ]
   }

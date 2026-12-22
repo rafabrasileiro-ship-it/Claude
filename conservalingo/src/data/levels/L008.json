@@ -1,0 +1,778 @@
+{
+ "id": "L008",
+ "number": 8,
+ "origin": "autoral",
+ "title": "Refeições em Família",
+ "grammar": "Comida e bebida com there is some…; I like / I want; Pass the…, please.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "breakfast",
+   "pt": "café da manhã"
+  },
+  {
+   "id": "c2",
+   "en": "lunch",
+   "pt": "almoço"
+  },
+  {
+   "id": "c3",
+   "en": "dinner",
+   "pt": "jantar"
+  },
+  {
+   "id": "c4",
+   "en": "bread and butter",
+   "pt": "pão com manteiga"
+  },
+  {
+   "id": "c5",
+   "en": "rice and beans",
+   "pt": "arroz e feijão"
+  },
+  {
+   "id": "c6",
+   "en": "Pass the salt, please",
+   "pt": "Passe o sal, por favor"
+  },
+  {
+   "id": "c7",
+   "en": "I like it",
+   "pt": "Eu gosto (disso)"
+  },
+  {
+   "id": "c8",
+   "en": "some juice",
+   "pt": "um pouco de suco",
+   "note": "“Some” é uma quantidade sem dizer quanto."
+  },
+  {
+   "id": "c9",
+   "en": "It is delicious",
+   "pt": "Está delicioso"
+  },
+  {
+   "id": "c10",
+   "en": "Let's eat",
+   "pt": "Vamos comer"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "gabriel",
+   "en": "Breakfast is ready!",
+   "pt": "O café da manhã está pronto!"
+  },
+  {
+   "id": "s2",
+   "who": "davi",
+   "en": "I like bread and butter.",
+   "pt": "Eu gosto de pão com manteiga."
+  },
+  {
+   "id": "s3",
+   "who": "maria",
+   "en": "There is some juice on the table.",
+   "pt": "Há um pouco de suco na mesa."
+  },
+  {
+   "id": "s4",
+   "who": "maria",
+   "en": "Pass the salt, please.",
+   "pt": "Passe o sal, por favor.",
+   "alt": [
+    "Please pass the salt."
+   ]
+  },
+  {
+   "id": "s5",
+   "who": "liz",
+   "en": "I want some milk, please.",
+   "pt": "Eu quero um pouco de leite, por favor.",
+   "alt": [
+    "I would like some milk, please."
+   ]
+  },
+  {
+   "id": "s6",
+   "who": "gabriel",
+   "en": "There are eggs and cheese for breakfast.",
+   "pt": "Há ovos e queijo no café da manhã."
+  },
+  {
+   "id": "s7",
+   "who": "maria",
+   "en": "Dinner is at seven o'clock.",
+   "pt": "O jantar é às sete horas."
+  },
+  {
+   "id": "s8",
+   "who": "davi",
+   "en": "The rice is delicious, Dad!",
+   "pt": "O arroz está delicioso, papai!"
+  },
+  {
+   "id": "s9",
+   "who": "maria",
+   "en": "We eat dinner together.",
+   "pt": "Nós jantamos juntos.",
+   "alt": [
+    "We have dinner together."
+   ]
+  },
+  {
+   "id": "s10",
+   "who": "gabriel",
+   "en": "Lunch is rice and beans today.",
+   "pt": "O almoço hoje é arroz e feijão.",
+   "alt": [
+    "Today lunch is rice and beans."
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Sábado de panquecas",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "gabriel",
+     "en": "Good morning, family! Breakfast is ready!",
+     "pt": "Bom dia, família! O café da manhã está pronto!"
+    },
+    {
+     "who": "davi",
+     "en": "Pancakes! I like Saturdays, Dad.",
+     "pt": "Panquecas! Eu gosto de sábado, papai."
+    },
+    {
+     "who": "maria",
+     "en": "Pass the butter, please.",
+     "pt": "Passe a manteiga, por favor."
+    },
+    {
+     "who": "liz",
+     "en": "I want some juice, please.",
+     "pt": "Eu quero um pouco de suco, por favor."
+    },
+    {
+     "who": "gabriel",
+     "en": "Here you are, princess.",
+     "pt": "Aqui está, princesa."
+    },
+    {
+     "who": "maria",
+     "en": "It is delicious, Chef. Let's eat!",
+     "pt": "Está delicioso, Chef. Vamos comer!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Arroz, feijão e segredo",
+  "lines": [
+   {
+    "who": "maria",
+    "en": "Gabriel, the beans are delicious!",
+    "pt": "Gabriel, o feijão está delicioso!"
+   },
+   {
+    "who": "gabriel",
+    "en": "Thank you, my dear. There is a secret.",
+    "pt": "Obrigado, querida. Há um segredo."
+   },
+   {
+    "who": "davi",
+    "en": "Is it garlic, Dad?",
+    "pt": "É alho, papai?"
+   },
+   {
+    "who": "gabriel",
+    "en": "No, my son. It is time. Good food is slow.",
+    "pt": "Não, meu filho. É tempo. Comida boa é lenta."
+   },
+   {
+    "who": "liz",
+    "en": "I like it! I like slow beans!",
+    "pt": "Eu gosto! Eu gosto de feijão lento!"
+   },
+   {
+    "who": "maria",
+    "en": "Pass the rice, please. I am hungry!",
+    "pt": "Passe o arroz, por favor. Estou com fome!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Qual é o segredo do feijão?",
+    "options": [
+     "O tempo",
+     "O alho",
+     "O sal"
+    ],
+    "answer": "O tempo",
+    "lang": "pt"
+   },
+   {
+    "q": "O que Liz diz?",
+    "options": [
+     "Que gosta de feijão lento",
+     "Que não quer feijão",
+     "Que quer suco"
+    ],
+    "answer": "Que gosta de feijão lento",
+    "lang": "pt"
+   },
+   {
+    "q": "O que Maria pede?",
+    "options": [
+     "O arroz",
+     "A manteiga",
+     "O sal"
+    ],
+    "answer": "O arroz",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Sopa Salgada",
+  "icon": "🥣",
+  "cast": [
+   "davi",
+   "liz",
+   "gabriel",
+   "maria"
+  ],
+  "intro": "Davi e Liz resolvem fazer uma surpresa para o papai: o jantar fica por conta deles.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "davi",
+      "en": "Mom, dinner is a surprise for Dad!",
+      "pt": "Mamãe, o jantar é uma surpresa para o papai!"
+     },
+     {
+      "who": "liz",
+      "en": "There is some soup, and there is some salt.",
+      "pt": "Há um pouco de sopa, e há um pouco de sal."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Quem prepara o jantar hoje?",
+     "options": [
+      "As crianças",
+      "O papai",
+      "Os avós"
+     ],
+     "answer": "As crianças",
+     "lang": "pt",
+     "why": "É uma surpresa dos filhos para o pai."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gabriel",
+      "en": "Good evening! What is this? Soup?",
+      "pt": "Boa noite! O que é isto? Sopa?"
+     },
+     {
+      "who": "davi",
+      "en": "Yes, Dad! Let's eat!",
+      "pt": "É, papai! Vamos comer!"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Gabriel quer uma colher. Como pede com educação?",
+     "options": [
+      "Pass the spoon, please.",
+      "Spoon, now.",
+      "I am a spoon."
+     ],
+     "answer": "Pass the spoon, please.",
+     "lang": "en",
+     "why": "Pedido à mesa: “Pass the…, please”."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gabriel",
+      "en": "Oh! There is a lot of salt here.",
+      "pt": "Ah! Há muito sal aqui."
+     },
+     {
+      "who": "liz",
+      "en": "Are you sad, Dad?",
+      "pt": "Você está triste, papai?"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Os filhos olham para o pai. Qual resposta edifica?",
+     "options": [
+      "Thank you! There is a lot of love here too.",
+      "This soup is terrible.",
+      "No more surprises."
+     ],
+     "answer": "Thank you! There is a lot of love here too.",
+     "lang": "en",
+     "why": "Corrigir com ternura ensina mais que uma bronca."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gabriel",
+      "en": "Some water, some potatoes, and it is perfect!",
+      "pt": "Um pouco de água, umas batatas, e está perfeita!"
+     },
+     {
+      "who": "maria",
+      "en": "It is delicious now. Good job, team!",
+      "pt": "Está deliciosa agora. Bom trabalho, time!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Como Gabriel resolveu o problema?",
+     "options": [
+      "Pondo água e batatas",
+      "Jogando a sopa fora",
+      "Pedindo pizza"
+     ],
+     "answer": "Pondo água e batatas",
+     "lang": "pt",
+     "why": "Com paciência, a sopa salgada virou um bom jantar."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "maria",
+  "ask": "Good morning! Breakfast is ready. Are you hungry?",
+  "askPt": "Bom dia! O café da manhã está pronto. Está com fome?",
+  "model": "Yes, I am very hungry!",
+  "modelPt": "Sim, estou com muita fome!",
+  "accept": [
+   "Yes, I am very hungry!",
+   "Yes, I am.",
+   "Yes, I am hungry."
+  ],
+  "turns": [
+   {
+    "ask": "There is some bread and some cheese. What do you like?",
+    "askPt": "Há pão e queijo. Do que você gosta?",
+    "model": "I like bread and butter.",
+    "modelPt": "Eu gosto de pão com manteiga.",
+    "accept": [
+     "I like bread and butter.",
+     "I like bread and cheese.",
+     "I like cheese, please."
+    ]
+   },
+   {
+    "ask": "Here you are. Is it good?",
+    "askPt": "Aqui está. Está bom?",
+    "model": "Yes, it is delicious. Thank you!",
+    "modelPt": "Sim, está delicioso. Obrigado!",
+    "accept": [
+     "Yes, it is delicious. Thank you!",
+     "It is delicious!",
+     "Yes, it is very good."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w25",
+ "tips": [
+  "final_consonant",
+  "r_sound",
+  "z_between"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que faz da mesa um lugar de conversa, e não só de comida.",
+  "presupposition": "Quando você se sentar para comer hoje, vai ouvir por dentro: “Let's eat!”",
+  "futurePacing": [
+   "Sinta o cheiro de pão quente numa manhã de sábado.",
+   "Diga à sua família: “Breakfast is ready!”",
+   "Ouça as risadas em volta da mesa."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "O que há para comer?",
+   "objective": "Dar nome às refeições e aos alimentos de todo dia.",
+   "intro": "Quando você concluir estes 3 minutos, vai poder pôr a mesa em inglês.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Você está à mesa e precisa do sal, que está longe. O que diz?",
+     "options": [
+      "Pass the salt, please",
+      "Give me salt now",
+      "I am the salt"
+     ],
+     "answer": "Pass the salt, please",
+     "explain": "Um “please” muda tudo à mesa.",
+     "speak": "Pass the salt, please"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Qual é a refeição da manhã?",
+     "options": [
+      "breakfast",
+      "dinner",
+      "lunch"
+     ],
+     "answer": "breakfast",
+     "explain": "“Breakfast” quebra o jejum da noite.",
+     "speak": "breakfast"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Um pouco de tudo",
+   "objective": "Usar “some”, “I like” e “I want” com educação.",
+   "intro": "Quando você pedir o suco em inglês, vai notar que “please” dá sabor à frase.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Some: um pouco, alguns",
+     "body": "Some juice = um pouco de suco\nSome eggs = alguns ovos\nThere is some juice. (não se conta)\nThere are some eggs. (dá para contar)\nPara pedir com educação: “…, please”.",
+     "examples": [
+      "s3",
+      "s6",
+      "s5"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "some",
+     "options": [
+      "some",
+      "a",
+      "two"
+     ],
+     "explain": "“Juice” não se conta: “some juice”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "are",
+     "options": [
+      "are",
+      "is",
+      "am"
+     ],
+     "explain": "Vários itens: “There are eggs and cheese”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "want",
+     "options": [
+      "want",
+      "wants",
+      "am"
+     ],
+     "explain": "Com “I”: “I want”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Arroz, feijão e segredo",
+   "objective": "Entender uma conversa inteira só pelo ouvido.",
+   "intro": "Quando você ouvir a conversa pela segunda vez, vai entender muito mais do que imagina.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s9"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Sábado de panquecas",
+   "objective": "Acompanhar o diálogo e responder no momento certo.",
+   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Falar com clareza, palavra por palavra, e conversar em inglês.",
+   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Breakfast” começa com o som de “bré” e termina em “fâst”, com o T seco. Nada de “brekfésti”.",
+     "tip": "final_consonant"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Sopa Salgada",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "A comida do Chef Gabriel está ótima. O que você diz?",
+     "options": [
+      "It is delicious!",
+      "It is late!",
+      "It is a table!"
+     ],
+     "answer": "It is delicious!",
+     "explain": "“Delicious”: delicioso.",
+     "speak": "It is delicious!"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "like",
+     "options": [
+      "like",
+      "likes",
+      "is"
+     ],
+     "explain": "Com “I”: “I like”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

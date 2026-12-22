@@ -1,514 +1,413 @@
 {
  "id": "L017",
  "number": 17,
- "origin": "adaptado",
+ "origin": "autoral",
  "title": "Tradição, Fé e Sabedoria",
- "grammar": "Dias da semana (ênfase no domingo em família), virtudes cardeais, provérbios em inglês.",
+ "grammar": "Verbo + preposição: believe in, listen to, pray for; pronomes me, you, him, her, us, them.",
  "chunks": [
   {
    "id": "c1",
-   "en": "Sunday",
-   "pt": "domingo"
+   "en": "I believe in God",
+   "pt": "Eu creio em Deus",
+   "note": "“Believe in”: crer em."
   },
   {
    "id": "c2",
-   "en": "Monday",
-   "pt": "segunda-feira"
+   "en": "We pray for them",
+   "pt": "Nós oramos por eles"
   },
   {
    "id": "c3",
-   "en": "Tuesday",
-   "pt": "terça-feira"
+   "en": "Listen to your grandfather",
+   "pt": "Ouça o seu avô",
+   "note": "“Listen” sempre pede “to”."
   },
   {
    "id": "c4",
-   "en": "Wednesday",
-   "pt": "quarta-feira"
+   "en": "an old tradition",
+   "pt": "uma antiga tradição"
   },
   {
    "id": "c5",
-   "en": "Thursday",
-   "pt": "quinta-feira"
+   "en": "the truth",
+   "pt": "a verdade"
   },
   {
    "id": "c6",
-   "en": "Friday",
-   "pt": "sexta-feira"
+   "en": "Read it to me",
+   "pt": "Leia para mim"
   },
   {
    "id": "c7",
-   "en": "Saturday",
-   "pt": "sábado"
+   "en": "a wise man",
+   "pt": "um homem sábio"
   },
   {
    "id": "c8",
-   "en": "pray",
-   "pt": "orar"
+   "en": "Tell us a story",
+   "pt": "Conte uma história para nós"
   },
   {
    "id": "c9",
-   "en": "together",
-   "pt": "juntos"
+   "en": "the church bells",
+   "pt": "os sinos da igreja"
   },
   {
    "id": "c10",
-   "en": "Bible",
-   "pt": "Bíblia"
-  },
-  {
-   "id": "c11",
-   "en": "grandparents",
-   "pt": "avós"
-  },
-  {
-   "id": "c12",
-   "en": "tradition",
-   "pt": "tradição"
-  },
-  {
-   "id": "c13",
-   "en": "blessing",
-   "pt": "bênção"
-  },
-  {
-   "id": "c14",
-   "en": "prudence",
-   "pt": "prudência"
-  },
-  {
-   "id": "c15",
-   "en": "justice",
-   "pt": "justiça"
-  },
-  {
-   "id": "c16",
-   "en": "fortitude",
-   "pt": "fortaleza"
-  },
-  {
-   "id": "c17",
-   "en": "temperance",
-   "pt": "temperança"
-  },
-  {
-   "id": "c18",
-   "en": "faith",
-   "pt": "fé"
-  },
-  {
-   "id": "c19",
-   "en": "virtue",
-   "pt": "virtude"
-  },
-  {
-   "id": "c20",
-   "en": "wisdom",
-   "pt": "sabedoria"
-  },
-  {
-   "id": "c21",
-   "en": "proverb",
-   "pt": "provérbio"
-  },
-  {
-   "id": "c22",
-   "en": "honor",
-   "pt": "honrar"
-  },
-  {
-   "id": "c23",
-   "en": "humble",
-   "pt": "humilde"
-  },
-  {
-   "id": "c24",
-   "en": "diligent",
-   "pt": "diligente"
-  },
-  {
-   "id": "c25",
-   "en": "patient",
-   "pt": "paciente"
+   "en": "faith and hope",
+   "pt": "fé e esperança"
   }
  ],
- "sentences": [],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "beto",
+   "en": "I believe in God.",
+   "pt": "Eu creio em Deus.",
+   "alt": [
+    "I trust in God."
+   ]
+  },
+  {
+   "id": "s2",
+   "who": "clara",
+   "en": "We pray for our patients.",
+   "pt": "Nós oramos pelos nossos pacientes."
+  },
+  {
+   "id": "s3",
+   "who": "lucas",
+   "en": "Listen to your grandfather, Theo.",
+   "pt": "Ouça o seu avô, Theo."
+  },
+  {
+   "id": "s4",
+   "who": "ayrton",
+   "en": "Always tell the truth.",
+   "pt": "Diga sempre a verdade."
+  },
+  {
+   "id": "s5",
+   "who": "gael",
+   "en": "Dad, tell us a story, please!",
+   "pt": "Papai, conte uma história para nós, por favor!"
+  },
+  {
+   "id": "s6",
+   "who": "laura",
+   "en": "Read it to me, Mom!",
+   "pt": "Leia para mim, mamãe!"
+  },
+  {
+   "id": "s7",
+   "who": "beto",
+   "en": "My grandfather is a wise man.",
+   "pt": "Meu avô é um homem sábio."
+  },
+  {
+   "id": "s8",
+   "who": "clara",
+   "en": "The church bells ring on Sunday.",
+   "pt": "Os sinos da igreja tocam no domingo."
+  },
+  {
+   "id": "s9",
+   "who": "ayrton",
+   "en": "Faith and hope walk together.",
+   "pt": "A fé e a esperança caminham juntas."
+  },
+  {
+   "id": "s10",
+   "who": "beto",
+   "en": "This old tradition is a gift to us.",
+   "pt": "Esta antiga tradição é um presente para nós."
+  }
+ ],
  "dialogues": [
   {
    "id": "d1",
-   "title": "Days of the week",
-   "vocab": [
-    "c1",
-    "c2",
-    "c3",
-    "c4",
-    "c5",
-    "c6",
-    "c7"
-   ],
-   "lines": [
-    {
-     "who": "beto",
-     "en": "Children, what day is today?",
-     "pt": "Crianças, que dia é hoje?"
-    },
-    {
-     "who": "gael",
-     "en": "Today is Sunday, Dad!",
-     "pt": "Hoje é domingo, papai!"
-    },
-    {
-     "who": "beto",
-     "en": "Correct. Monday comes after Sunday, and Friday comes before Saturday.",
-     "pt": "Correto. A segunda vem depois do domingo, e a sexta vem antes do sábado."
-    },
-    {
-     "who": "laura",
-     "en": "I like Sunday the most.",
-     "pt": "Eu gosto mais do domingo."
-    }
-   ]
-  },
-  {
-   "id": "d2",
-   "title": "Sunday with the family",
+   "title": "A Bíblia da avó",
    "vocab": [
     "c8",
     "c9",
-    "c10",
-    "c11",
-    "c12",
-    "c13"
+    "c10"
    ],
    "lines": [
     {
+     "who": "laura",
+     "en": "Mom, what is this old book?",
+     "pt": "Mamãe, o que é este livro velho?"
+    },
+    {
      "who": "clara",
-     "en": "On Sunday, we go to church together.",
-     "pt": "No domingo, vamos juntos à igreja."
+     "en": "This is my grandmother's Bible, Laura.",
+     "pt": "Esta é a Bíblia da minha avó, Laura."
     },
     {
      "who": "gael",
-     "en": "We pray, and we read the Bible.",
-     "pt": "Nós oramos e lemos a Bíblia."
+     "en": "Read it to us, please!",
+     "pt": "Leia para nós, por favor!"
+    },
+    {
+     "who": "clara",
+     "en": "“The Lord is my shepherd.” She reads this every night.",
+     "pt": "“O Senhor é o meu pastor.” Ela lê isto todas as noites."
     },
     {
      "who": "beto",
-     "en": "Then we visit the grandparents. It is a family tradition.",
-     "pt": "Depois visitamos os avós. É uma tradição de família."
+     "en": "One book, four generations. That is a tradition.",
+     "pt": "Um livro, quatro gerações. Isso é uma tradição."
     },
     {
      "who": "laura",
-     "en": "Family is a blessing.",
-     "pt": "A família é uma bênção."
-    }
-   ]
-  },
-  {
-   "id": "d3",
-   "title": "The cardinal virtues",
-   "vocab": [
-    "c14",
-    "c15",
-    "c16",
-    "c17",
-    "c18",
-    "c19"
-   ],
-   "lines": [
-    {
-     "who": "beto",
-     "en": "A virtue is a good habit. There are four cardinal virtues.",
-     "pt": "Uma virtude é um bom hábito. Há quatro virtudes cardeais."
-    },
-    {
-     "who": "clara",
-     "en": "They are prudence, justice, fortitude and temperance.",
-     "pt": "São prudência, justiça, fortaleza e temperança."
-    },
-    {
-     "who": "gael",
-     "en": "Prudence means thinking before acting.",
-     "pt": "Prudência significa pensar antes de agir."
-    },
-    {
-     "who": "beto",
-     "en": "And faith gives us strength.",
-     "pt": "E a fé nos dá força."
-    }
-   ]
-  },
-  {
-   "id": "d4",
-   "title": "Proverbs and wisdom",
-   "vocab": [
-    "c20",
-    "c21",
-    "c22",
-    "c23",
-    "c24",
-    "c25"
-   ],
-   "lines": [
-    {
-     "who": "beto",
-     "en": "A proverb is a short sentence full of wisdom.",
-     "pt": "Um provérbio é uma frase curta cheia de sabedoria."
-    },
-    {
-     "who": "clara",
-     "en": "Honor your father and your mother.",
-     "pt": "Honra teu pai e tua mãe."
-    },
-    {
-     "who": "gael",
-     "en": "A soft answer turns away anger.",
-     "pt": "A resposta branda desvia o furor."
-    },
-    {
-     "who": "beto",
-     "en": "Be humble, be diligent and be patient.",
-     "pt": "Seja humilde, diligente e paciente."
+     "en": "I want to read it too!",
+     "pt": "Eu também quero ler!"
     }
    ]
   }
  ],
  "listening": {
-  "title": "O Domingo",
+  "title": "Os sinos de domingo",
   "lines": [
    {
-    "who": "beto",
-    "en": "Today is Sunday. We go to church as a family.",
-    "pt": "Hoje é domingo. Vamos à igreja em família."
+    "who": "theo",
+    "en": "Dad, listen! What is that?",
+    "pt": "Papai, escute! O que é isso?"
    },
    {
-    "who": "clara",
-    "en": "Gael, put on your good shoes.",
-    "pt": "Gael, calce os seus sapatos bons."
+    "who": "lucas",
+    "en": "The church bells. They call us every Sunday.",
+    "pt": "Os sinos da igreja. Eles nos chamam todo domingo."
    },
    {
-    "who": "gael",
-    "en": "Yes, Mom. Dad, will you tell a story after lunch?",
-    "pt": "Sim, mãe. Pai, você vai contar uma história depois do almoço?"
+    "who": "theo",
+    "en": "Is Grandpa at the church?",
+    "pt": "O vovô está na igreja?"
    },
    {
-    "who": "beto",
-    "en": "Yes. A story about an honest king.",
-    "pt": "Sim. Uma história sobre um rei honesto."
+    "who": "lucas",
+    "en": "Yes. He sings, and we listen to him.",
+    "pt": "Está. Ele canta, e nós o ouvimos."
    },
    {
-    "who": "laura",
-    "en": "I like stories, Daddy.",
-    "pt": "Eu gosto de histórias, papai."
+    "who": "theo",
+    "en": "He sings very loud, Dad!",
+    "pt": "Ele canta muito alto, papai!"
    },
    {
-    "who": "clara",
-    "en": "After the story, we will thank God for our family.",
-    "pt": "Depois da história, agradeceremos a Deus pela nossa família."
+    "who": "lucas",
+    "en": "That is faith, my son. It is never quiet.",
+    "pt": "Isso é fé, meu filho. Ela nunca fica calada."
    }
   ],
   "questions": [
    {
-    "q": "Que dia é hoje?",
+    "q": "O que Theo ouve?",
     "options": [
-     "Sunday",
-     "Monday",
-     "Friday"
+     "Os sinos da igreja",
+     "Uma buzina",
+     "O telefone"
     ],
-    "answer": "Sunday",
-    "lang": "en"
+    "answer": "Os sinos da igreja",
+    "lang": "pt"
    },
    {
-    "q": "Sobre o que será a história?",
+    "q": "O que o avô faz na igreja?",
     "options": [
-     "An honest king",
-     "A funny dog",
-     "A long trip"
+     "Canta bem alto",
+     "Dorme",
+     "Toca piano"
     ],
-    "answer": "An honest king",
-    "lang": "en"
+    "answer": "Canta bem alto",
+    "lang": "pt"
    },
    {
-    "q": "O que farão depois da história?",
+    "q": "O que Lucas acha do canto do avô?",
     "options": [
-     "Thank God",
-     "Play soccer",
-     "Go shopping"
+     "Que mostra a fé dele",
+     "Que está errado",
+     "Que é muito baixo"
     ],
-    "answer": "Thank God",
-    "lang": "en"
+    "answer": "Que mostra a fé dele",
+    "lang": "pt"
    }
   ]
  },
  "chronicle": {
-  "title": "Situação Real: Tradição, Fé e Sabedoria",
-  "icon": "🎭",
-  "intro": "Acompanhe cada cena e escolha a fala certa em cada ponto de parada.",
+  "title": "A História do Avô",
+  "icon": "🕯️",
   "cast": [
-   "beto",
    "gael",
+   "beto",
    "laura",
    "clara"
   ],
+  "intro": "Chove no domingo, e o passeio foi cancelado. Beto decide que a sala de casa também pode ser uma viagem.",
   "segments": [
    {
     "lines": [
      {
-      "who": "beto",
-      "en": "Children, what day is today?",
-      "pt": "Crianças, que dia é hoje?"
-     },
-     {
       "who": "gael",
-      "en": "Today is Sunday, Dad!",
-      "pt": "Hoje é domingo, papai!"
+      "en": "It is raining, Dad. No park today.",
+      "pt": "Está chovendo, papai. Nada de parque hoje."
      },
      {
       "who": "beto",
-      "en": "Correct. Monday comes after Sunday, and Friday comes before Saturday.",
-      "pt": "Correto. A segunda vem depois do domingo, e a sexta vem antes do sábado."
+      "en": "Good! Then I have a story for you.",
+      "pt": "Ótimo! Então eu tenho uma história para vocês."
      }
     ],
     "stop": {
      "kind": "deduce",
-     "q": "Qual é a próxima fala de Laura?",
+     "q": "O que Beto propõe no lugar do passeio?",
      "options": [
-      "I like Sunday the most.",
-      "Family is a blessing.",
-      "And faith gives us strength."
+      "Contar uma história",
+      "Assistir à TV",
+      "Dormir cedo"
      ],
-     "answer": "I like Sunday the most.",
-     "lang": "en",
-     "why": "Laura diz: “I like Sunday the most.” — Eu gosto mais do domingo."
-    }
-   },
-   {
-    "lines": [
-     {
-      "who": "clara",
-      "en": "On Sunday, we go to church together.",
-      "pt": "No domingo, vamos juntos à igreja."
-     },
-     {
-      "who": "gael",
-      "en": "We pray, and we read the Bible.",
-      "pt": "Nós oramos e lemos a Bíblia."
-     },
-     {
-      "who": "beto",
-      "en": "Then we visit the grandparents. It is a family tradition.",
-      "pt": "Depois visitamos os avós. É uma tradição de família."
-     }
-    ],
-    "stop": {
-     "kind": "deduce",
-     "q": "Qual é a próxima fala de Laura?",
-     "options": [
-      "I like Sunday the most.",
-      "And faith gives us strength.",
-      "Family is a blessing."
-     ],
-     "answer": "Family is a blessing.",
-     "lang": "en",
-     "why": "Laura diz: “Family is a blessing.” — A família é uma bênção."
+     "answer": "Contar uma história",
+     "lang": "pt",
+     "why": "“I have a story for you”: tenho uma história para vocês."
     }
    },
    {
     "lines": [
      {
       "who": "beto",
-      "en": "A virtue is a good habit. There are four cardinal virtues.",
-      "pt": "Uma virtude é um bom hábito. Há quatro virtudes cardeais."
+      "en": "My grandfather is a farmer. One night, he is lost.",
+      "pt": "Meu avô é agricultor. Uma noite, ele se perde."
      },
      {
-      "who": "clara",
-      "en": "They are prudence, justice, fortitude and temperance.",
-      "pt": "São prudência, justiça, fortaleza e temperança."
-     },
-     {
-      "who": "gael",
-      "en": "Prudence means thinking before acting.",
-      "pt": "Prudência significa pensar antes de agir."
+      "who": "laura",
+      "en": "Is he afraid, Daddy?",
+      "pt": "Ele está com medo, papai?"
      }
     ],
     "stop": {
-     "kind": "deduce",
-     "q": "Qual é a próxima fala de Beto?",
+     "kind": "complete",
+     "q": "Laura quer que o pai continue. O que ela diz?",
      "options": [
-      "Family is a blessing.",
-      "And faith gives us strength.",
-      "I like Sunday the most."
+      "Tell us more, please!",
+      "Tell more we!",
+      "Listen us!"
      ],
-     "answer": "And faith gives us strength.",
+     "answer": "Tell us more, please!",
      "lang": "en",
-     "why": "Beto diz: “And faith gives us strength.” — E a fé nos dá força."
+     "why": "“Tell us”: conte para nós."
     }
    },
    {
     "lines": [
      {
       "who": "beto",
-      "en": "A proverb is a short sentence full of wisdom.",
-      "pt": "Um provérbio é uma frase curta cheia de sabedoria."
+      "en": "Yes, but he listens. He hears the church bells.",
+      "pt": "Está, mas ele escuta. Ele ouve os sinos da igreja."
      },
      {
       "who": "clara",
-      "en": "Honor your father and your mother.",
-      "pt": "Honra teu pai e tua mãe."
-     },
+      "en": "He follows the sound, and he finds the way home.",
+      "pt": "Ele segue o som e encontra o caminho de casa."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que os sinos representam nessa história?",
+     "options": [
+      "Algo firme que guia quem está perdido",
+      "Um barulho que assusta",
+      "Um aviso de chuva"
+     ],
+     "answer": "Algo firme que guia quem está perdido",
+     "lang": "pt",
+     "why": "Em toda vida há noites escuras; por isso guardamos os sinos."
+    }
+   },
+   {
+    "lines": [
      {
       "who": "gael",
-      "en": "A soft answer turns away anger.",
-      "pt": "A resposta branda desvia o furor."
+      "en": "Dad, I hear the bells now!",
+      "pt": "Papai, eu ouço os sinos agora!"
+     },
+     {
+      "who": "beto",
+      "en": "Listen to them, Gael. They are for you too.",
+      "pt": "Ouça-os, Gael. Eles são para você também."
      }
     ],
     "stop": {
      "kind": "deduce",
-     "q": "Qual é a próxima fala de Beto?",
+     "q": "Por que Beto conta essa história aos filhos?",
      "options": [
-      "Be humble, be diligent and be patient.",
-      "I like Sunday the most.",
-      "Family is a blessing."
+      "Para passar adiante o que recebeu",
+      "Para assustá-los",
+      "Para eles dormirem"
      ],
-     "answer": "Be humble, be diligent and be patient.",
-     "lang": "en",
-     "why": "Beto diz: “Be humble, be diligent and be patient.” — Seja humilde, diligente e paciente."
+     "answer": "Para passar adiante o que recebeu",
+     "lang": "pt",
+     "why": "Tradição é isso: uma história que passa de pai para filho."
     }
    }
   ]
  },
  "roleplay": {
   "who": "beto",
-  "ask": "What do you do on Sunday?",
-  "askPt": "O que você faz no domingo?",
-  "model": "On Sunday, we go to church with our family.",
-  "modelPt": "No domingo, vamos à igreja com a nossa família.",
+  "ask": "Good evening! Do you like old stories?",
+  "askPt": "Boa noite! Você gosta de histórias antigas?",
+  "model": "Yes, I do. Tell us a story, please.",
+  "modelPt": "Gosto, sim. Conte-nos uma história, por favor.",
   "accept": [
-   "On Sunday, we go to church with our family.",
-   "On Sunday I go to church with my family."
+   "Yes, I do. Tell us a story, please.",
+   "Yes, I like them.",
+   "Yes, tell me a story, please."
+  ],
+  "turns": [
+   {
+    "ask": "This one is from my grandfather. Do you listen to your grandparents?",
+    "askPt": "Esta é do meu avô. Você ouve os seus avós?",
+    "model": "Yes, I always listen to them.",
+    "modelPt": "Sim, eu sempre os ouço.",
+    "accept": [
+     "Yes, I always listen to them.",
+     "Yes, I do.",
+     "Yes, I listen to them."
+    ]
+   },
+   {
+    "ask": "Good. And what do you believe in?",
+    "askPt": "Muito bem. E em que você crê?",
+    "model": "I believe in God and in the truth.",
+    "modelPt": "Eu creio em Deus e na verdade.",
+    "accept": [
+     "I believe in God and in the truth.",
+     "I believe in God.",
+     "I believe in the truth."
+    ]
+   }
   ]
  },
  "wisdom": "w07",
  "tips": [
+  "th_voiceless",
   "r_sound",
-  "th_voiced",
-  "final_consonant"
+  "z_between"
  ],
  "pnl": {
-  "identity": "Você é alguém que termina o que começa. É assim que se forma o caráter.",
-  "presupposition": "Quando você concluir o Checkpoint de Honra deste nível, “Tradição, Fé e Sabedoria” vai fazer parte do seu inglês de todos os dias.",
+  "identity": "Você é o tipo de pessoa que guarda o que recebeu dos avós para entregar aos netos.",
+  "presupposition": "Quando você ouvir um sino de igreja, vai se lembrar destas palavras.",
   "futurePacing": [
-   "Feche os olhos por um instante e respire fundo.",
-   "Imagine-se usando o que aprendeu em “Tradição, Fé e Sabedoria” numa conversa real, com calma e segurança.",
-   "Ouça a sua própria voz, firme e clara, e veja o respeito no olhar de quem escuta.",
-   "Sinta a satisfação de quem constrói o próprio legado, um nível de cada vez."
+   "Lembre-se da voz de alguém mais velho que você ama.",
+   "Diga em inglês uma verdade que essa pessoa lhe ensinou.",
+   "Imagine um neto seu ouvindo a mesma frase um dia."
   ]
  },
  "lessons": [
   {
    "slot": 1,
    "type": "fundamento",
-   "title": "Vocabulário: Days of the week",
-   "objective": "Conhecer os novos blocos de expressão do nível, com áudio normal e devagar.",
-   "intro": "Quando você concluir estes 3 minutos, estes novos blocos de expressão já vão soar familiares.",
+   "title": "O que não envelhece",
+   "objective": "Falar de fé, verdade e tradição.",
+   "intro": "Quando você concluir estes 3 minutos, vai ter palavras simples para as coisas mais importantes.",
    "steps": [
     {
      "kind": "learn",
@@ -523,12 +422,69 @@
      "ref": "c3"
     },
     {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Seu avô começa a contar uma história. O que você diz ao seu irmão?",
+     "options": [
+      "Listen to him",
+      "Listen he",
+      "Listen for he"
+     ],
+     "answer": "Listen to him",
+     "explain": "“Listen to” + “him”.",
+     "speak": "Listen to him"
+    },
+    {
      "kind": "learn",
      "ref": "c4"
     },
     {
      "kind": "learn",
      "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Um amigo está doente. O que você promete?",
+     "options": [
+      "I pray for you",
+      "I pray you",
+      "I pray in you"
+     ],
+     "answer": "I pray for you",
+     "explain": "Orar por alguém: “pray for”.",
+     "speak": "I pray for you"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Ouça-me, conte-nos",
+   "objective": "Usar “me, him, her, us, them” e as preposições certas.",
+   "intro": "Quando você ouvir “listen to me”, vai notar que o “to” já parece óbvio.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Para mim, para nós, por eles",
+     "body": "me = mim, me · him = ele · her = ela · us = nós · them = eles/elas\nListen to me. = Ouça-me.\nTell us a story. = Conte-nos uma história.\nPray for them. = Ore por eles.\nAlguns verbos pedem preposição fixa: listen TO, believe IN, pray FOR.",
+     "examples": [
+      "s1",
+      "s3",
+      "s5"
+     ]
     },
     {
      "kind": "learn",
@@ -539,42 +495,77 @@
      "ref": "c7"
     },
     {
-     "kind": "choose",
-     "ref": "c1",
-     "dir": "en-pt"
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "in",
+     "options": [
+      "in",
+      "on",
+      "at"
+     ],
+     "explain": "Crer em: “believe in”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "to",
+     "options": [
+      "to",
+      "for",
+      "at"
+     ],
+     "explain": "“Listen” sempre vem com “to”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "us",
+     "options": [
+      "us",
+      "we",
+      "our"
+     ],
+     "explain": "Depois do verbo: “tell us”."
     },
     {
      "kind": "listen",
-     "ref": "c2"
+     "ref": "c6"
     },
     {
-     "kind": "choose",
-     "ref": "c3",
+     "kind": "bank",
+     "ref": "s10",
      "dir": "pt-en"
-    },
-    {
-     "kind": "choose",
-     "ref": "c4",
-     "dir": "en-pt"
     }
    ]
   },
   {
-   "slot": 2,
-   "type": "construcao",
-   "title": "Gramática em ação",
-   "objective": "Montar frases do nível e aplicar a gramática em contexto.",
-   "intro": "Quando você montar a última frase, vai perceber como a gramática fica simples na prática.",
+   "slot": 3,
+   "type": "escuta",
+   "title": "Os sinos de domingo",
+   "objective": "Captar quem fala, o que acontece e por quê.",
+   "intro": "Quando você relaxar e só escutar, vai notar que o sentido chega antes da tradução.",
    "steps": [
     {
-     "kind": "note",
-     "title": "Gramática do nível",
-     "body": "Dias da semana (ênfase no domingo em família), virtudes cardeais, provérbios em inglês.\nObserve como as frases abaixo aplicam isso:",
-     "examples": [
-      "d1.0",
-      "d2.0"
-     ]
+     "kind": "questions"
     },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "A Bíblia da avó",
+   "objective": "Prever a próxima fala, como numa conversa de verdade.",
+   "intro": "Quando você adivinhar a resposta antes de ela aparecer, vai saber que já pensa em inglês.",
+   "dialogue": "d1",
+   "steps": [
     {
      "kind": "learn",
      "ref": "c8"
@@ -588,123 +579,57 @@
      "ref": "c10"
     },
     {
-     "kind": "learn",
-     "ref": "c11"
-    },
-    {
-     "kind": "learn",
-     "ref": "c12"
-    },
-    {
-     "kind": "learn",
-     "ref": "c13"
-    },
-    {
-     "kind": "bank",
-     "ref": "d1.0",
-     "dir": "pt-en"
-    },
-    {
-     "kind": "bank",
-     "ref": "d1.1",
-     "dir": "en-pt"
-    },
-    {
-     "kind": "bank",
-     "ref": "d2.0",
-     "dir": "pt-en"
-    }
-   ]
-  },
-  {
-   "slot": 3,
-   "type": "escuta",
-   "title": "Estação de Escuta: O Domingo",
-   "objective": "Entender a conversa só pelo ouvido e captar os detalhes.",
-   "intro": "Quando você ouvir o diálogo pela segunda vez, vai entender muito mais do que imagina.",
-   "steps": [
-    {
-     "kind": "questions"
-    },
-    {
-     "kind": "dictation",
-     "ref": "l.4"
-    },
-    {
-     "kind": "dictation",
-     "ref": "l.1"
-    }
-   ]
-  },
-  {
-   "slot": 4,
-   "type": "dialogo",
-   "title": "Diálogo: The cardinal virtues",
-   "objective": "Acompanhar a conversa da família e prever a próxima fala.",
-   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
-   "steps": [
-    {
      "kind": "next",
-     "ref": "d3.1"
-    },
-    {
-     "kind": "next",
-     "ref": "d3.3"
+     "ref": "d1.2"
     },
     {
      "kind": "bank",
-     "ref": "d3.2",
+     "ref": "d1.4",
      "dir": "pt-en"
     },
     {
      "kind": "listen",
-     "ref": "d3.0"
+     "ref": "d1.0"
     },
     {
      "kind": "choose",
-     "ref": "c14",
-     "dir": "en-pt"
-    },
-    {
-     "kind": "choose",
-     "ref": "c15",
+     "ref": "c8",
      "dir": "pt-en"
     }
-   ],
-   "dialogue": "d3"
+   ]
   },
   {
    "slot": 5,
    "type": "fala",
    "title": "Fale com clareza",
-   "objective": "Falar com precisão, palavra por palavra.",
-   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "objective": "Ganhar firmeza na dicção e responder de viva voz.",
+   "intro": "Quando você falar devagar e com calma, vai notar que a clareza vem sozinha.",
    "steps": [
     {
      "kind": "note",
-     "title": "Micro-dica: O R americano",
-     "body": "Ouça cada frase devagar (🐢) antes de falar. Toque nas palavras douradas ou vermelhas do resultado para ver a dica certa para você.",
-     "tip": "r_sound"
+     "title": "Micro-dica de pronúncia",
+     "body": "“Faith” e “truth” terminam com a língua entre os dentes e um sopro: “fêith”, “trúth”. Não troque por F nem por T.",
+     "tip": "th_voiceless"
     },
     {
      "kind": "speak",
-     "ref": "c18"
+     "ref": "c1"
     },
     {
      "kind": "speak",
-     "ref": "d1.3"
+     "ref": "s3"
     },
     {
      "kind": "speak",
-     "ref": "d2.3"
+     "ref": "s4"
     },
     {
      "kind": "speak",
-     "ref": "d3.2"
+     "ref": "s5"
     },
     {
      "kind": "speak",
-     "ref": "d4.1"
+     "ref": "s6"
     },
     {
      "kind": "roleplay"
@@ -714,52 +639,38 @@
   {
    "slot": 6,
    "type": "escrita",
-   "title": "Escrita e tradução",
-   "objective": "Traduzir com cada vez menos dicas.",
-   "intro": "Quando você escrever a última frase sem dicas, vai saber que este conteúdo já é seu.",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
    "steps": [
     {
-     "kind": "learn",
-     "ref": "c20"
-    },
-    {
-     "kind": "learn",
-     "ref": "c21"
-    },
-    {
-     "kind": "learn",
-     "ref": "c22"
-    },
-    {
-     "kind": "learn",
-     "ref": "c23"
-    },
-    {
-     "kind": "learn",
-     "ref": "c24"
-    },
-    {
-     "kind": "learn",
-     "ref": "c25"
-    },
-    {
      "kind": "bank",
-     "ref": "d4.0",
+     "ref": "s8",
      "dir": "pt-en"
     },
     {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "en-pt"
+    },
+    {
      "kind": "write",
-     "ref": "d4.2",
+     "ref": "s6",
      "hint": "first"
     },
     {
      "kind": "write",
-     "ref": "d2.1",
+     "ref": "s9",
      "hint": "first"
     },
     {
      "kind": "write",
-     "ref": "d4.3",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
      "hint": "none"
     }
    ]
@@ -768,8 +679,8 @@
    "slot": 7,
    "type": "intercalacao",
    "title": "Tudo junto",
-   "objective": "Misturar o tema atual com conteúdos de níveis anteriores.",
-   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
    "steps": [
     {
      "kind": "interleave",
@@ -780,17 +691,17 @@
   {
    "slot": 8,
    "type": "cronica",
-   "title": "Situação Real: Tradição, Fé e Sabedoria",
-   "objective": "Viver a cena e escolher a fala ou a atitude certa em cada parada.",
-   "intro": "Quando chegar cada ponto de parada, você vai escolher como alguém que pensa antes de agir.",
+   "title": "A História do Avô",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
    "steps": []
   },
   {
    "slot": 9,
    "type": "revisao",
    "title": "Revisão cirúrgica",
-   "objective": "Reforçar o que está mais perto de ser esquecido.",
-   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
    "steps": [
     {
      "kind": "review",
@@ -802,42 +713,56 @@
    "slot": 10,
    "type": "checkpoint",
    "title": "Checkpoint de Honra",
-   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
-   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
    "steps": [
     {
      "kind": "listen",
-     "ref": "c22"
+     "ref": "c3"
     },
     {
-     "kind": "question",
-     "index": 1
+     "kind": "context",
+     "q": "Theo quer ouvir uma história com a irmã. O que ele pede?",
+     "options": [
+      "Tell us a story, please.",
+      "Tell we a story, please.",
+      "Tell a story us, please."
+     ],
+     "answer": "Tell us a story, please.",
+     "explain": "“Us” = para nós, logo depois do verbo.",
+     "speak": "Tell us a story, please."
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "for",
+     "options": [
+      "for",
+      "to",
+      "in"
+     ],
+     "explain": "Orar por: “pray for”."
     },
     {
      "kind": "dictation",
-     "ref": "l.3"
+     "ref": "s6"
     },
     {
      "kind": "bank",
-     "ref": "d1.2",
+     "ref": "s10",
      "dir": "pt-en"
     },
     {
      "kind": "write",
-     "ref": "d2.2",
+     "ref": "s2",
      "hint": "none"
     },
     {
      "kind": "speak",
-     "ref": "d1.1"
+     "ref": "s8"
     },
     {
      "kind": "roleplay"
-    },
-    {
-     "kind": "choose",
-     "ref": "c12",
-     "dir": "en-pt"
     }
    ]
   }

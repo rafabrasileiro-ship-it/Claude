@@ -1,0 +1,777 @@
+{
+ "id": "L023",
+ "number": 23,
+ "origin": "autoral",
+ "title": "A Natureza e as Estações",
+ "grammar": "It is + tempo: It is raining, It is cold; estações com in: in spring, in winter.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "It is raining",
+   "pt": "Está chovendo"
+  },
+  {
+   "id": "c2",
+   "en": "It is cold today",
+   "pt": "Está frio hoje"
+  },
+  {
+   "id": "c3",
+   "en": "in the summer",
+   "pt": "no verão"
+  },
+  {
+   "id": "c4",
+   "en": "in the winter",
+   "pt": "no inverno"
+  },
+  {
+   "id": "c5",
+   "en": "spring flowers",
+   "pt": "flores da primavera"
+  },
+  {
+   "id": "c6",
+   "en": "the leaves fall",
+   "pt": "as folhas caem",
+   "note": "Por isso o outono também se chama “fall”."
+  },
+  {
+   "id": "c7",
+   "en": "Wear your coat",
+   "pt": "Vista o casaco"
+  },
+  {
+   "id": "c8",
+   "en": "The wind is strong",
+   "pt": "O vento está forte"
+  },
+  {
+   "id": "c9",
+   "en": "a rainbow",
+   "pt": "um arco-íris"
+  },
+  {
+   "id": "c10",
+   "en": "the seasons",
+   "pt": "as estações do ano"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "heloisa",
+   "en": "It is raining again, Miguel!",
+   "pt": "Está chovendo de novo, Miguel!"
+  },
+  {
+   "id": "s2",
+   "who": "cecilia",
+   "en": "It is cold today. Wear your coat.",
+   "pt": "Está frio hoje. Vista o casaco."
+  },
+  {
+   "id": "s3",
+   "who": "gael",
+   "en": "In the summer we swim in the river.",
+   "pt": "No verão nadamos no rio.",
+   "alt": [
+    "We swim in the river in the summer."
+   ]
+  },
+  {
+   "id": "s4",
+   "who": "davi",
+   "en": "In the winter we drink hot chocolate.",
+   "pt": "No inverno tomamos chocolate quente.",
+   "alt": [
+    "We drink hot chocolate in the winter."
+   ]
+  },
+  {
+   "id": "s5",
+   "who": "laura",
+   "en": "I love spring flowers!",
+   "pt": "Eu amo as flores da primavera!"
+  },
+  {
+   "id": "s6",
+   "who": "arthur",
+   "en": "In the fall, the leaves fall.",
+   "pt": "No outono, as folhas caem."
+  },
+  {
+   "id": "s7",
+   "who": "theo",
+   "en": "The wind is strong today.",
+   "pt": "O vento está forte hoje."
+  },
+  {
+   "id": "s8",
+   "who": "liz",
+   "en": "Look, Davi! A rainbow!",
+   "pt": "Olhe, Davi! Um arco-íris!"
+  },
+  {
+   "id": "s9",
+   "who": "miguel",
+   "en": "There are four seasons in a year.",
+   "pt": "Há quatro estações no ano.",
+   "alt": [
+    "A year has four seasons."
+   ]
+  },
+  {
+   "id": "s10",
+   "who": "noah",
+   "en": "The plants need sun and rain.",
+   "pt": "As plantas precisam de sol e chuva."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Chove no sábado",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "davi",
+     "en": "Oh, no! It is raining, and it is Saturday.",
+     "pt": "Ah, não! Está chovendo, e é sábado."
+    },
+    {
+     "who": "liz",
+     "en": "Can we play outside, Davi?",
+     "pt": "Podemos brincar lá fora, Davi?"
+    },
+    {
+     "who": "davi",
+     "en": "No, the wind is strong. Look at the trees!",
+     "pt": "Não, o vento está forte. Olhe as árvores!"
+    },
+    {
+     "who": "liz",
+     "en": "The trees are dancing!",
+     "pt": "As árvores estão dançando!"
+    },
+    {
+     "who": "davi",
+     "en": "Dad says the rain feeds the farm.",
+     "pt": "O papai diz que a chuva alimenta a fazenda."
+    },
+    {
+     "who": "liz",
+     "en": "Then thank you, rain!",
+     "pt": "Então obrigada, chuva!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Quatro estações",
+  "lines": [
+   {
+    "who": "miguel",
+    "en": "Teacher Tio Bento, what is your favorite season?",
+    "pt": "Professor Tio Bento, qual é a sua estação favorita?"
+   },
+   {
+    "who": "bento",
+    "en": "Every season has a gift, my friends.",
+    "pt": "Cada estação tem um presente, meus amigos."
+   },
+   {
+    "who": "laura",
+    "en": "Spring has flowers!",
+    "pt": "A primavera tem flores!"
+   },
+   {
+    "who": "gael",
+    "en": "And the summer has the river!",
+    "pt": "E o verão tem o rio!"
+   },
+   {
+    "who": "arthur",
+    "en": "The fall has fruit, and the winter has soup!",
+    "pt": "O outono tem frutas, e o inverno tem sopa!"
+   },
+   {
+    "who": "bento",
+    "en": "There is a time for everything.",
+    "pt": "Há um tempo para tudo."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Qual é o presente do verão?",
+    "options": [
+     "O rio",
+     "As flores",
+     "A sopa"
+    ],
+    "answer": "O rio",
+    "lang": "pt"
+   },
+   {
+    "q": "O que há no inverno, segundo Arthur?",
+    "options": [
+     "Sopa",
+     "Frutas",
+     "Sol"
+    ],
+    "answer": "Sopa",
+    "lang": "pt"
+   },
+   {
+    "q": "O que Tio Bento ensina?",
+    "options": [
+     "Que há tempo para tudo",
+     "Que o inverno é ruim",
+     "Que é preciso estudar mais"
+    ],
+    "answer": "Que há tempo para tudo",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Semente Impaciente",
+  "icon": "🌱",
+  "cast": [
+   "maite",
+   "theo",
+   "alice"
+  ],
+  "intro": "Maitê planta uma semente e espera que ela cresça até o jantar. Theo tenta explicar o tempo das coisas.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "maite",
+      "en": "Theo, where is my flower?",
+      "pt": "Theo, onde está a minha flor?"
+     },
+     {
+      "who": "theo",
+      "en": "Maitê, you planted it this morning!",
+      "pt": "Maitê, você plantou hoje de manhã!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Por que a flor não apareceu?",
+     "options": [
+      "Porque foi plantada hoje",
+      "Porque o gato comeu",
+      "Porque está chovendo"
+     ],
+     "answer": "Porque foi plantada hoje",
+     "lang": "pt",
+     "why": "Plantas precisam de tempo."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "theo",
+      "en": "First it needs water. Then it needs sun.",
+      "pt": "Primeiro ela precisa de água. Depois precisa de sol."
+     },
+     {
+      "who": "maite",
+      "en": "And hugs?",
+      "pt": "E de abraços?"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete: “It ___ time, too.”",
+     "options": [
+      "needs",
+      "need",
+      "is need"
+     ],
+     "answer": "needs",
+     "lang": "en",
+     "why": "It = ela: “needs”, com S."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "It is winter now. The seed is sleeping.",
+      "pt": "Agora é inverno. A semente está dormindo."
+     },
+     {
+      "who": "theo",
+      "en": "So we wait, and we give it water every day.",
+      "pt": "Então nós esperamos e damos água todos os dias."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que a semente ensina à família?",
+     "options": [
+      "A cuidar e a esperar",
+      "A desistir depressa",
+      "A plantar só no verão"
+     ],
+     "answer": "A cuidar e a esperar",
+     "lang": "pt",
+     "why": "Paciência é cuidar hoje do que só vai florescer amanhã."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "maite",
+      "en": "Mom! There is a green leaf!",
+      "pt": "Mamãe! Há uma folhinha verde!"
+     },
+     {
+      "who": "theo",
+      "en": "Hello, little plant. Welcome to spring!",
+      "pt": "Olá, plantinha. Bem-vinda à primavera!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Em que estação a planta aparece?",
+     "options": [
+      "Na primavera",
+      "No inverno",
+      "No outono"
+     ],
+     "answer": "Na primavera",
+     "lang": "pt",
+     "why": "“Welcome to spring!”: bem-vinda à primavera!"
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "arthur",
+  "ask": "Hi! How is the weather today?",
+  "askPt": "Oi! Como está o tempo hoje?",
+  "model": "It is sunny and warm.",
+  "modelPt": "Está sol e agradável.",
+  "accept": [
+   "It is sunny and warm.",
+   "It is cold today.",
+   "It is raining.",
+   "It is hot."
+  ],
+  "turns": [
+   {
+    "ask": "I like the rain. What season do you like?",
+    "askPt": "Eu gosto da chuva. De que estação você gosta?",
+    "model": "I like the spring.",
+    "modelPt": "Eu gosto da primavera.",
+    "accept": [
+     "I like the spring.",
+     "I like the summer.",
+     "I like the winter.",
+     "I like the fall."
+    ]
+   },
+   {
+    "ask": "Why do you like it?",
+    "askPt": "Por que você gosta?",
+    "model": "The flowers are beautiful.",
+    "modelPt": "As flores são lindas.",
+    "accept": [
+     "The flowers are beautiful.",
+     "We swim in the river.",
+     "I like flowers.",
+     "It is beautiful."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w59",
+ "tips": [
+  "s_cluster",
+  "w_sound",
+  "final_nasal"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que encontra um presente em cada estação da vida.",
+  "presupposition": "Quando começar a chover, vai ouvir a frase pronta: “It is raining.”",
+  "futurePacing": [
+   "Olhe pela janela agora.",
+   "Descreva o céu em uma frase, começando com “It is…”.",
+   "Agradeça pelo tempo que faz, seja ele qual for."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Como está o tempo?",
+   "objective": "Falar da chuva, do sol e do vento.",
+   "intro": "Quando você concluir estes 3 minutos, vai poder puxar conversa com qualquer pessoa.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "A sua irmã vai sair sem casaco no frio. O que você diz?",
+     "options": [
+      "Wear your coat",
+      "Swim in the river",
+      "Open the window"
+     ],
+     "answer": "Wear your coat",
+     "explain": "“Wear your coat”: vista o casaco.",
+     "speak": "Wear your coat"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Olhando a janela, você vê a chuva. O que diz?",
+     "options": [
+      "It is raining",
+      "Is raining",
+      "It rain"
+     ],
+     "answer": "It is raining",
+     "explain": "O tempo precisa do “it”: “It is raining”.",
+     "speak": "It is raining"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "As quatro estações",
+   "objective": "Usar “it is” para o tempo e “in” para as estações.",
+   "intro": "Quando você olhar o céu, vai pensar primeiro: “It is…”",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "O tempo lá fora",
+     "body": "It is sunny / cold / hot / windy. = Está sol / frio / calor / ventando.\nIt is raining. = Está chovendo.\nEm inglês o tempo sempre precisa do “it”.\nEstações com in: in the spring, in the summer, in the fall, in the winter.",
+     "examples": [
+      "s2",
+      "s3",
+      "s1"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "cold",
+     "options": [
+      "cold",
+      "hot",
+      "late"
+     ],
+     "explain": "Se precisa de casaco, está “cold”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "In",
+     "options": [
+      "In",
+      "On",
+      "At"
+     ],
+     "explain": "Estações pedem “in”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "raining",
+     "options": [
+      "raining",
+      "rains",
+      "rain"
+     ],
+     "explain": "Está acontecendo agora: “It is raining”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Quatro estações",
+   "objective": "Achar os detalhes importantes sem ler nada.",
+   "intro": "Quando você fechar os olhos e ouvir, vai perceber que já separa cada palavra.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Chove no sábado",
+   "objective": "Usar as novas expressões dentro de um diálogo real.",
+   "intro": "Quando você chegar à última fala, estas pessoas já vão parecer vizinhas suas.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.4",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Dizer as frases do nível em voz alta, sem ler por letras.",
+   "intro": "Quando você imitar a música da frase, e não só as palavras, vai soar muito mais natural.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Spring” e “strong” começam com S direto, sem “e”. “Rain” termina com N: a língua toca o céu da boca.",
+     "tip": "s_cluster"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Semente Impaciente",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Em que estação as folhas caem?",
+     "options": [
+      "In the fall.",
+      "In the summer.",
+      "In the spring."
+     ],
+     "answer": "In the fall.",
+     "explain": "“Fall” é cair e também é outono.",
+     "speak": "In the fall."
+    },
+    {
+     "kind": "fill",
+     "ref": "s10",
+     "blank": "need",
+     "options": [
+      "need",
+      "needs",
+      "needing"
+     ],
+     "explain": "Plants = they: “need”, sem S."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s9"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

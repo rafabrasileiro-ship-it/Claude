@@ -1,0 +1,365 @@
+=== 16 | w08 | r_sound s_cluster final_consonant
+G Imperativo para dar direções: go straight, turn left; lugares com next to, across from, on the corner.
+c Go straight | Siga em frente
+c Turn left | Vire à esquerda
+c Turn right | Vire à direita
+c next to the church | ao lado da igreja
+c across from the park | em frente ao parque | Do outro lado da rua.
+c on the corner | na esquina
+c How do I get to…? | Como eu chego a…? | Pergunta clássica de quem está perdido.
+c City Hall | a prefeitura
+c Follow me | Siga-me
+c It is my duty | É o meu dever
+s lucas Go straight and turn left. | Siga em frente e vire à esquerda.
+s clara How do I get to City Hall? | Como eu chego à prefeitura?
+s beto The school is next to the church. | A escola fica ao lado da igreja.
+s ayrton The bank is across from the park. | O banco fica em frente ao parque.
+s lucas Turn right on the corner. | Vire à direita na esquina.
+s gael Dad, where is the museum? | Papai, onde fica o museu?
+s lucas Follow me, Ma'am. It is near. | Siga-me, senhora. É perto.
+s ayrton The new bridge is behind City Hall. | A ponte nova fica atrás da prefeitura.
+s lucas It is my duty to help. | É meu dever ajudar. | Helping is my duty.
+s clara The hospital is between the bank and the school. | O hospital fica entre o banco e a escola.
+N Dar direções | Use o verbo puro: Go straight. Turn left. Turn right. // Onde fica? // next to = ao lado de · across from = em frente a // behind = atrás de · between = entre // on the corner = na esquina
+f 3 to / of / at | “Next to”: ao lado de.
+f 5 on / in / at | Na esquina: “on the corner”.
+f 1 left / late / lost | Direções: “left” é esquerda.
+f 10 between / behind / next | Entre duas coisas: “between… and…”.
+x Um turista quer chegar à igreja. O que ele pergunta? | *How do I get to the church? | How do I do the church? | What time is the church? | “How do I get to…?” pede o caminho.
+x A farmácia fica do outro lado da rua do parque. Como você diz? | *It is across from the park | It is next the park | It is on the park | Do outro lado: “across from”.
+x Um turista precisa seguir reto e virar à direita. O que você diz? | *Go straight and turn right. | Go right and turn straight. | Turn and go late. | “Go straight” é seguir em frente; “right” é direita.
+P “Street”, “straight” e “school” começam direto no S, sem “e” na frente: “strít”, “strêit”, “skúl”. | s_cluster
+T1 À esquerda ou à direita? | Pedir e dar direções na cidade. | Quando você concluir estes 3 minutos, nenhum turista vai ficar perdido perto de você.
+T2 Onde fica? | Localizar lugares com “next to”, “across from” e “between”. | Quando você pensar no seu bairro, vai começar a vê-lo com placas em inglês.
+D Clara está perdida
+clara: Excuse me, Sir. How do I get to City Hall? | Com licença, senhor. Como eu chego à prefeitura?
+lucas: Go straight and turn left on the corner. | Siga em frente e vire à esquerda na esquina.
+clara: Is it next to the church? | Fica ao lado da igreja?
+lucas: No, Ma'am. It is across from the park. | Não, senhora. Fica em frente ao parque.
+clara: Thank you very much, Officer. | Muito obrigada, oficial.
+lucas: You're welcome. It is my duty to help. | De nada. É meu dever ajudar.
+L O passeio da escola
+gael: Dad, where are we now? | Papai, onde estamos agora?
+beto: We are on Liberty Street, next to the bank. | Estamos na Rua da Liberdade, ao lado do banco.
+gael: And where is the museum? | E onde fica o museu?
+beto: Go straight. It is between two big trees. | Siga em frente. Fica entre duas árvores grandes.
+gael: Follow me, Dad! I know the way! | Siga-me, papai! Eu sei o caminho!
+beto: Turn right, Captain, not left! | Vire à direita, capitão, não à esquerda!
+? Onde eles estão no começo? | *Ao lado do banco | Dentro do museu | Na escola
+? Onde fica o museu? | *Entre duas árvores | Atrás da igreja | Na esquina
+? O que acontece no fim? | *Gael quase vira para o lado errado | Eles desistem do museu | Beto perde o Gael
+H 🗺️ O Mapa de Papel | O celular do turista descarregou. Lucas tira do bolso uma coisa que nunca fica sem bateria.
+ayrton: Lucas, this man is lost. His phone is dead. | Lucas, este homem está perdido. O celular dele descarregou.
+lucas: No problem. I always have a map. | Não tem problema. Eu sempre tenho um mapa.
+!d Por que o turista precisa de ajuda? | *O celular dele descarregou | Ele perdeu o ônibus | Ele está doente | “His phone is dead”: o celular descarregou.
+lucas: You are here, Sir, next to the church. | O senhor está aqui, ao lado da igreja.
+ayrton: Go straight, and turn right on the corner. | Siga em frente e vire à direita na esquina.
+!ce Complete: “The hotel is ___ from the park.” | *across | between | next | “Across from”: do outro lado da rua.
+lucas: It is late, Sir. Follow me, please. | Está tarde, senhor. Siga-me, por favor.
+ayrton: Lucas, it is your day off. | Lucas, hoje é a sua folga.
+!m Lucas ajuda mesmo no dia de folga. Por quê? | *Porque servir é parte de quem ele é | Porque o turista vai pagar | Porque não tem o que fazer | O dever de um bom cidadão não tira folga.
+lucas: Here is your hotel, Sir. Good night. | Aqui está o seu hotel, senhor. Boa noite.
+lucas: Please, keep the map. | Por favor, fique com o mapa.
+!d O que Lucas dá ao turista no fim? | *O mapa | O celular | Dinheiro | “Keep the map”: fique com o mapa.
+R lucas Good afternoon! Are you lost? | Boa tarde! Você está perdido?
+> Yes, Sir. How do I get to the museum? | Sim, senhor. Como eu chego ao museu? | Yes, I am. How do I get to the church? ; How do I get to City Hall?
++ Go straight and turn left. It is next to the bank. | Siga em frente e vire à esquerda. Fica ao lado do banco.
+> Straight and left. Thank you, Officer. | Em frente e à esquerda. Obrigado, oficial. | Thank you very much. ; Go straight and turn left. Thank you.
++ Is it your first day in our city? | É o seu primeiro dia na nossa cidade?
+> Yes, it is. It is a beautiful city. | É, sim. É uma cidade bonita. | Yes, it is. ; Yes, it is my first day.
+I Você é o tipo de pessoa que para o que está fazendo para ajudar quem está perdido.
+J Quando você andar pela cidade hoje, vai se pegar pensando: “Turn left, go straight.”
+F Imagine um turista com o mapa nas mãos e a dúvida no rosto. | Aponte o caminho: “Go straight and turn right.” | Veja o alívio dele: você fez diferença.
+
+=== 17 | w07 | th_voiceless r_sound z_between
+G Verbo + preposição: believe in, listen to, pray for; pronomes me, you, him, her, us, them.
+c I believe in God | Eu creio em Deus | “Believe in”: crer em.
+c We pray for them | Nós oramos por eles
+c Listen to your grandfather | Ouça o seu avô | “Listen” sempre pede “to”.
+c an old tradition | uma antiga tradição
+c the truth | a verdade
+c Read it to me | Leia para mim
+c a wise man | um homem sábio
+c Tell us a story | Conte uma história para nós
+c the church bells | os sinos da igreja
+c faith and hope | fé e esperança
+s beto I believe in God. | Eu creio em Deus. | I trust in God.
+s clara We pray for our patients. | Nós oramos pelos nossos pacientes.
+s lucas Listen to your grandfather, Theo. | Ouça o seu avô, Theo.
+s ayrton Always tell the truth. | Diga sempre a verdade.
+s gael Dad, tell us a story, please! | Papai, conte uma história para nós, por favor!
+s laura Read it to me, Mom! | Leia para mim, mamãe!
+s beto My grandfather is a wise man. | Meu avô é um homem sábio.
+s clara The church bells ring on Sunday. | Os sinos da igreja tocam no domingo.
+s ayrton Faith and hope walk together. | A fé e a esperança caminham juntas.
+s beto This old tradition is a gift to us. | Esta antiga tradição é um presente para nós.
+N Para mim, para nós, por eles | me = mim, me · him = ele · her = ela · us = nós · them = eles/elas // Listen to me. = Ouça-me. // Tell us a story. = Conte-nos uma história. // Pray for them. = Ore por eles. // Alguns verbos pedem preposição fixa: listen TO, believe IN, pray FOR.
+f 1 in / on / at | Crer em: “believe in”.
+f 3 to / for / at | “Listen” sempre vem com “to”.
+f 5 us / we / our | Depois do verbo: “tell us”.
+f 2 for / to / in | Orar por: “pray for”.
+x Seu avô começa a contar uma história. O que você diz ao seu irmão? | *Listen to him | Listen he | Listen for he | “Listen to” + “him”.
+x Um amigo está doente. O que você promete? | *I pray for you | I pray you | I pray in you | Orar por alguém: “pray for”.
+x Theo quer ouvir uma história com a irmã. O que ele pede? | *Tell us a story, please. | Tell we a story, please. | Tell a story us, please. | “Us” = para nós, logo depois do verbo.
+P “Faith” e “truth” terminam com a língua entre os dentes e um sopro: “fêith”, “trúth”. Não troque por F nem por T. | th_voiceless
+T1 O que não envelhece | Falar de fé, verdade e tradição. | Quando você concluir estes 3 minutos, vai ter palavras simples para as coisas mais importantes.
+T2 Ouça-me, conte-nos | Usar “me, him, her, us, them” e as preposições certas. | Quando você ouvir “listen to me”, vai notar que o “to” já parece óbvio.
+D A Bíblia da avó
+laura: Mom, what is this old book? | Mamãe, o que é este livro velho?
+clara: This is my grandmother's Bible, Laura. | Esta é a Bíblia da minha avó, Laura.
+gael: Read it to us, please! | Leia para nós, por favor!
+clara: “The Lord is my shepherd.” She reads this every night. | “O Senhor é o meu pastor.” Ela lê isto todas as noites.
+beto: One book, four generations. That is a tradition. | Um livro, quatro gerações. Isso é uma tradição.
+laura: I want to read it too! | Eu também quero ler!
+L Os sinos de domingo
+theo: Dad, listen! What is that? | Papai, escute! O que é isso?
+lucas: The church bells. They call us every Sunday. | Os sinos da igreja. Eles nos chamam todo domingo.
+theo: Is Grandpa at the church? | O vovô está na igreja?
+lucas: Yes. He sings, and we listen to him. | Está. Ele canta, e nós o ouvimos.
+theo: He sings very loud, Dad! | Ele canta muito alto, papai!
+lucas: That is faith, my son. It is never quiet. | Isso é fé, meu filho. Ela nunca fica calada.
+? O que Theo ouve? | *Os sinos da igreja | Uma buzina | O telefone
+? O que o avô faz na igreja? | *Canta bem alto | Dorme | Toca piano
+? O que Lucas acha do canto do avô? | *Que mostra a fé dele | Que está errado | Que é muito baixo
+H 🕯️ A História do Avô | Chove no domingo, e o passeio foi cancelado. Beto decide que a sala de casa também pode ser uma viagem.
+gael: It is raining, Dad. No park today. | Está chovendo, papai. Nada de parque hoje.
+beto: Good! Then I have a story for you. | Ótimo! Então eu tenho uma história para vocês.
+!d O que Beto propõe no lugar do passeio? | *Contar uma história | Assistir à TV | Dormir cedo | “I have a story for you”: tenho uma história para vocês.
+beto: My grandfather is a farmer. One night, he is lost. | Meu avô é agricultor. Uma noite, ele se perde.
+laura: Is he afraid, Daddy? | Ele está com medo, papai?
+!ce Laura quer que o pai continue. O que ela diz? | *Tell us more, please! | Tell more we! | Listen us! | “Tell us”: conte para nós.
+beto: Yes, but he listens. He hears the church bells. | Está, mas ele escuta. Ele ouve os sinos da igreja.
+clara: He follows the sound, and he finds the way home. | Ele segue o som e encontra o caminho de casa.
+!m O que os sinos representam nessa história? | *Algo firme que guia quem está perdido | Um barulho que assusta | Um aviso de chuva | Em toda vida há noites escuras; por isso guardamos os sinos.
+gael: Dad, I hear the bells now! | Papai, eu ouço os sinos agora!
+beto: Listen to them, Gael. They are for you too. | Ouça-os, Gael. Eles são para você também.
+!d Por que Beto conta essa história aos filhos? | *Para passar adiante o que recebeu | Para assustá-los | Para eles dormirem | Tradição é isso: uma história que passa de pai para filho.
+R beto Good evening! Do you like old stories? | Boa noite! Você gosta de histórias antigas?
+> Yes, I do. Tell us a story, please. | Gosto, sim. Conte-nos uma história, por favor. | Yes, I like them. ; Yes, tell me a story, please.
++ This one is from my grandfather. Do you listen to your grandparents? | Esta é do meu avô. Você ouve os seus avós?
+> Yes, I always listen to them. | Sim, eu sempre os ouço. | Yes, I do. ; Yes, I listen to them.
++ Good. And what do you believe in? | Muito bem. E em que você crê?
+> I believe in God and in the truth. | Eu creio em Deus e na verdade. | I believe in God. ; I believe in the truth.
+I Você é o tipo de pessoa que guarda o que recebeu dos avós para entregar aos netos.
+J Quando você ouvir um sino de igreja, vai se lembrar destas palavras.
+F Lembre-se da voz de alguém mais velho que você ama. | Diga em inglês uma verdade que essa pessoa lhe ensinou. | Imagine um neto seu ouvindo a mesma frase um dia.
+
+=== 18 | w36 | short_i final_consonant r_sound
+G Can e can't (poder, saber); must e must not (dever, proibição).
+c You must stop here | Você deve parar aqui | “Must” é obrigação.
+c You must not park here | É proibido estacionar aqui | “Must not” é proibição.
+c Can I help you? | Posso ajudar?
+c the law | a lei
+c Respect the sign | Respeite a placa
+c We can cross now | Podemos atravessar agora
+c I can't | Não posso / Não consigo | “Can't” = “cannot”.
+c a good citizen | um bom cidadão / uma boa cidadã
+c the red light | o sinal vermelho
+c for our safety | para a nossa segurança
+s lucas You must stop at the red light. | Você deve parar no sinal vermelho.
+s clara You must not run in the hospital. | É proibido correr no hospital. | You mustn't run in the hospital.
+s gael Can we cross now, Dad? | Podemos atravessar agora, papai?
+s beto A good citizen respects the law. | Um bom cidadão respeita a lei.
+s ayrton You can't park here, Sir. | O senhor não pode estacionar aqui. | You cannot park here, Sir.
+s lucas The law is for our safety. | A lei é para a nossa segurança.
+s clara Children must wear a seat belt. | As crianças devem usar cinto de segurança.
+s theo I can swim, Dad! | Eu sei nadar, papai!
+s ayrton We must respect the sign. | Devemos respeitar a placa.
+s lucas Excuse me, Ma'am. Can I help you? | Com licença, senhora. Posso ajudar?
+N Can e must | I can = posso, sei fazer // I can't = não posso, não sei // You must = você deve (obrigação) // You must not = você não pode (proibição) // Depois deles, o verbo vem puro, sem “to” e sem S: He must stop. She can swim.
+f 1 must / can / is | Parar no vermelho é obrigação: “must”.
+f 4 respects / respect / must | Um cidadão = he: “respects”.
+f 5 can't / must / can | Não é permitido: “can't”.
+f 7 wear / wears / to wear | Depois de “must”, o verbo vem puro: “wear”.
+x O sinal está vermelho. O que diz a lei? | *You must stop | You can run | You must cross | Vermelho é obrigação de parar.
+x Você vê uma senhora com muitas sacolas. O que pergunta? | *Can I help you? | Must I help you? | Can you help me? | “Can I help you?” oferece ajuda.
+x A placa diz “No parking”. O que ela significa? | *You must not park here. | You must park here. | You can park here. | “No parking” é proibição: “must not”.
+P “Can” é rápido e fraco: “kân”. “Can't” é forte e corta no T: “ként”. É a força, mais que o T, que mostra o “não”. | ae_sound
+T1 Pode ou não pode? | Dizer o que é permitido, proibido e obrigatório. | Quando você concluir estes 3 minutos, as placas em inglês vão falar com você.
+T2 Must, can e a lei | Usar “must” e “can” com o verbo puro. | Quando você ler “You must stop”, vai entender antes de traduzir.
+D Sinal vermelho
+gael: Dad, the street is empty. Can we cross? | Papai, a rua está vazia. Podemos atravessar?
+beto: No, my son. The light is red. We must wait. | Não, meu filho. O sinal está vermelho. Devemos esperar.
+gael: But there are no cars! | Mas não há carros!
+beto: The law is the law, with cars or without cars. | Lei é lei, com carros ou sem carros.
+gael: Green! Now we can cross! | Verde! Agora podemos atravessar!
+beto: Good job, citizen. | Muito bem, cidadão.
+L No posto médico
+clara: Good morning. Can I help you? | Bom dia. Posso ajudar?
+ayrton: Good morning, Doctor. My daughter has a fever. | Bom dia, doutora. Minha filha está com febre.
+clara: Hello, Heloísa! You must drink water and rest. | Olá, Heloísa! Você deve beber água e descansar.
+heloisa: Can I play outside? | Posso brincar lá fora?
+clara: Not today. You can play tomorrow. | Hoje não. Você pode brincar amanhã.
+ayrton: The doctor is the law, my dear. | A doutora é a lei, querida.
+? O que Heloísa tem? | *Febre | Sede | Medo
+? O que ela deve fazer? | *Beber água e descansar | Correr | Ir à escola
+? Quando ela pode brincar lá fora? | *Amanhã | Hoje | Nunca
+H 🚦 Ninguém Está Vendo | São onze da noite. A rua está deserta, e Ayrton está com pressa para chegar em casa.
+miguel: Dad, the light is red, but there are no cars. | Papai, o sinal está vermelho, mas não há carros.
+ayrton: I know. We must stop. | Eu sei. Devemos parar.
+!d O que Ayrton faz no sinal vermelho? | *Para, mesmo com a rua vazia | Passa devagar | Volta para trás | “We must stop”: devemos parar.
+miguel: Nobody is here. Nobody can see us! | Não há ninguém aqui. Ninguém pode nos ver!
+ayrton: You can see me, Miguel. | Você pode me ver, Miguel.
+!m O que Ayrton quis dizer? | *Que o filho aprende com o que ele faz | Que Miguel enxerga bem | Que há câmeras na rua | O exemplo ensina mais que qualquer multa.
+lucas: Good evening! Can I help you? | Boa noite! Posso ajudar?
+ayrton: No, thank you, Lucas. We are waiting for the green light. | Não, obrigado, Lucas. Estamos esperando o sinal verde.
+!ce Lucas elogia os dois. Complete: “Good citizens ___ the law.” | *respect | respects | to respect | Good citizens = they: “respect”, sem S.
+miguel: Green light! We can go, Dad. | Sinal verde! Podemos ir, papai.
+ayrton: One minute late, and one good example. | Um minuto de atraso e um bom exemplo.
+!d O que valeu mais que a pressa? | *Fazer o certo | Chegar primeiro | Economizar gasolina | Um minuto a mais não custa nada; um mau exemplo custa caro.
+R lucas Good evening, Sir. You can't park here. | Boa noite, senhor. O senhor não pode estacionar aqui.
+> I am sorry, Officer. I can move the car now. | Desculpe, oficial. Posso tirar o carro agora. | I am sorry, Officer. ; I am sorry. I can move my car.
++ Thank you. You must respect the sign. | Obrigado. O senhor deve respeitar a placa.
+> Yes, Sir. The law is the law. | Sim, senhor. Lei é lei. | Yes, Sir. ; You are right, Officer. ; Yes, I must respect the sign.
++ You can park across from the bank. | O senhor pode estacionar em frente ao banco.
+> Thank you for your help, Officer. | Obrigado pela ajuda, oficial. | Thank you very much. ; Thank you, Officer.
+I Você é o tipo de pessoa que faz o certo mesmo quando ninguém está olhando.
+J Quando você parar no próximo sinal vermelho, vai lembrar: “We must stop.”
+F Imagine-se numa cidade nova, lendo as placas sem esforço. | Diga para si: “I can do this.” | Sinta a tranquilidade de quem anda dentro da lei.
+
+=== 19 | w82 | r_sound final_consonant s_cluster
+G Cores e símbolos com the… is / has; imperativos cívicos: Stand up, Raise the flag; plural irregular.
+c our flag | nossa bandeira
+c the national anthem | o hino nacional | Anthem termina com M: feche os lábios.
+c Stand up, please | Levantem-se, por favor
+c green and yellow | verde e amarelo
+c Raise the flag | Hasteie a bandeira
+c twenty-seven stars | vinte e sete estrelas | Uma para cada estado e o Distrito Federal.
+c Order and Progress | Ordem e Progresso
+c hand on your heart | a mão no coração
+c my homeland | minha pátria
+c with respect | com respeito
+s beto Our flag is green, yellow, blue, and white. | Nossa bandeira é verde, amarela, azul e branca.
+s lucas Stand up for the national anthem. | Levantem-se para o hino nacional.
+s gael There are twenty-seven stars on the flag. | Há vinte e sete estrelas na bandeira. | The flag has twenty-seven stars.
+s beto The words are “Order and Progress.” | As palavras são “Ordem e Progresso”.
+s lucas We raise the flag at eight in the morning. | Hasteamos a bandeira às oito da manhã.
+s theo I know the anthem, Dad! | Eu sei o hino, papai!
+s ayrton Fold the flag with respect. | Dobre a bandeira com respeito.
+s clara Brazil is my homeland. | O Brasil é minha pátria. | My homeland is Brazil.
+s lucas Put your hand on your heart. | Ponha a mão no coração. | Place your hand on your heart.
+s beto The blue circle is the sky. | O círculo azul é o céu.
+N Um país em poucas palavras | Our flag is green. = Nossa bandeira é verde. (a cor não muda no plural: green flags) // The flag has 27 stars. = A bandeira tem 27 estrelas. // Stand up. Sit down. Raise the flag. = verbos puros para comandos.
+f 3 on / in / to | As estrelas estão sobre o tecido: “on the flag”.
+f 2 Stand / Sit / Go | De pé para o hino: “Stand up”.
+f 5 raise / raises / rises | Com “we”: “we raise the flag”.
+f 7 with / of / for | Com respeito: “with respect”.
+x O hino vai começar. O que o oficial diz à turma? | *Stand up, please | Sit down, please | Run, please | Para o hino, todos de pé.
+x Um amigo pergunta as cores da bandeira do Brasil. O que você diz? | *Green, yellow, blue, and white | Red, white, and blue | Green and black | Verde, amarelo, azul e branco.
+x O que está escrito na bandeira do Brasil? | *Order and Progress | Faith and Hope | Hard Work and Order | “Ordem e Progresso”.
+P “Flag” e “respect” começam ou terminam em consoantes juntas. Não ponha vogal no meio nem no fim: “flég”, “rispékt”. | final_consonant
+T1 As cores da pátria | Descrever a bandeira e os símbolos nacionais. | Quando você concluir estes 3 minutos, vai poder explicar a nossa bandeira a um estrangeiro.
+T2 De pé para o hino | Usar comandos cívicos e descrever com cores. | Quando você ouvir o hino outra vez, vai lembrar destas palavras.
+D A pergunta de Gael
+gael: Dad, why is our flag green and yellow? | Papai, por que a nossa bandeira é verde e amarela?
+beto: They are old colors, from two royal families. | São cores antigas, de duas famílias reais.
+gael: And the stars? | E as estrelas?
+beto: They show the sky over Rio in 1889. | Elas mostram o céu do Rio em 1889.
+gael: So our flag is a map of the sky! | Então a nossa bandeira é um mapa do céu!
+beto: Yes, and one star is your state. | É, e uma estrela é o seu estado.
+L Na cerimônia
+lucas: Good morning, students. Stand up, please. | Bom dia, alunos. Levantem-se, por favor.
+theo: Is it time for the anthem, Dad? | É hora do hino, papai?
+lucas: Yes. Hand on your heart, Theo. | É. A mão no coração, Theo.
+gael: The flag is so big! | A bandeira é tão grande!
+lucas: Raise it slowly, Gael. With respect. | Hasteie devagar, Gael. Com respeito.
+theo: Look! It is dancing in the wind! | Olhem! Ela está dançando no vento!
+? Quem hasteia a bandeira? | *Gael | Theo | Lucas
+? Como a bandeira deve ser hasteada? | *Devagar | Depressa | No escuro
+? O que Theo diz no fim? | *Que ela dança no vento | Que ela é pequena | Que está cansado
+H 🇧🇷 A Bandeira no Chão | Na festa da escola, o vento derruba a bandeira. Todo mundo passa. Theo para.
+theo: Dad, our flag is on the ground! | Papai, a nossa bandeira está no chão!
+lucas: Then we must raise it again, my son. | Então devemos erguê-la de novo, meu filho.
+!d O que Theo encontrou? | *A bandeira caída no chão | Uma moeda | O chapéu do pai | “On the ground”: no chão.
+theo: It is dirty. Is it garbage now? | Está suja. Agora é lixo?
+lucas: Never. We clean it with respect. | Nunca. Nós a limpamos com respeito.
+!m Por que não se joga fora a bandeira suja? | *Porque ela representa todos nós | Porque ela é cara | Porque é proibido lavar | Um símbolo vale pelo que ele guarda, não pelo pano.
+beto: Class, stand up, please. Theo has something for us. | Turma, levantem-se, por favor. O Theo tem algo para nós.
+theo: Our flag is clean! | Nossa bandeira está limpa!
+!ce Complete o que Beto pede: “___ the flag, Theo.” | *Raise | Raises | Rising | Comando pede o verbo puro: “Raise”.
+gael: The anthem, everybody! Hand on your heart! | O hino, pessoal! A mão no coração!
+lucas: One small boy, and one hundred people stand up. | Um menino pequeno, e cem pessoas se levantam.
+!d O que o gesto de Theo provocou? | *Todos se levantaram com respeito | A festa acabou | O professor ficou bravo | Quem respeita primeiro convida os outros a respeitar.
+R lucas Good morning! Is this your flag? | Bom dia! Esta é a sua bandeira?
+> Yes, it is. Brazil is my homeland. | É, sim. O Brasil é minha pátria. | Yes, it is my flag. ; Yes, it is.
++ What colors are on it? | Quais são as cores dela?
+> Green, yellow, blue, and white. | Verde, amarelo, azul e branco. | It is green, yellow, blue, and white. ; Green and yellow.
++ Beautiful. And how many stars are there? | Linda. E quantas estrelas há?
+> There are twenty-seven stars. | Há vinte e sete estrelas. | Twenty-seven. ; Twenty-seven stars, Sir.
+I Você é o tipo de pessoa que ama a sua terra sem precisar falar mal da terra de ninguém.
+J Quando você vir a nossa bandeira no alto, vai pensar em inglês: “This is my homeland.”
+F Imagine um colega estrangeiro apontando para a bandeira na sua mesa. | Explique com orgulho: “The stars are our states.” | Veja o interesse dele crescer a cada palavra.
+
+=== 20 | w86 | ed_ending w_sound tion
+G Primeiro contato com o passado: was e were; datas e anos; first, then, after that.
+c It was a great day | Foi um grande dia | “Was” é o passado de “is” e “am”.
+c They were brave | Eles foram corajosos | “Were” é o passado de “are”.
+c a long time ago | há muito tempo
+c in 1822 | em 1822 | Diga em dois pares: eighteen twenty-two.
+c the prince | o príncipe
+c independence | independência
+c by the river | à beira do rio
+c a free country | um país livre
+c our history | nossa história
+c Remember this day | Lembre-se deste dia
+s beto Dom Pedro was a young prince. | Dom Pedro era um jovem príncipe.
+s beto It was September 7, 1822. | Era 7 de setembro de 1822.
+s clara They were by the river. | Eles estavam à beira do rio.
+s gael Was he brave, Dad? | Ele era corajoso, papai?
+s beto Brazil was free. | O Brasil estava livre.
+s ayrton My great-grandfather was an engineer too. | Meu bisavô também era engenheiro.
+s lucas They were tired, but they were ready. | Eles estavam cansados, mas estavam prontos.
+s clara That was a long time ago. | Isso foi há muito tempo. | It was a long time ago.
+s beto Our history is a long road. | Nossa história é uma longa estrada.
+s lucas Remember this day with gratitude. | Lembre-se deste dia com gratidão.
+N Was e were | I was / he was / she was / it was = eu era, estava; ele foi… // You were / we were / they were // Pergunta: Was he brave? · Negativa: They were not alone. // Anos se leem em pares: 1822 = eighteen twenty-two · 1889 = eighteen eighty-nine
+f 1 was / were / is | Dom Pedro = he, no passado: “was”.
+f 3 were / was / are | Eles, no passado: “were”.
+f 4 Was / Were / Is | Com “he”, a pergunta no passado é “Was he…?”
+f 8 ago / before / late | Há muito tempo: “a long time ago”.
+x Você fala do dia do seu casamento, anos atrás. O que diz? | *It was a great day | It is a great day | It were a great day | Um dia, no passado: “it was”.
+x Como se lê o ano 1822? | *eighteen twenty-two | one eight two two | eighteen and twenty-two hundred | Em pares: eighteen · twenty-two.
+x Os soldados tiveram coragem. Como você diz? | *They were brave. | They was brave. | They are brave yesterday. | Vários, no passado: “were”.
+P “Independence” tem a força no meio: in-de-PEN-dens. O fim é um S seco, sem “i”. | final_consonant
+T1 Há muito tempo | Contar quando e onde algo aconteceu. | Quando você concluir estes 3 minutos, vai poder contar um pedaço da nossa história.
+T2 Was e were | Falar do passado com o verbo to be. | Quando você disser “It was a great day”, o passado vai deixar de ser difícil.
+D O grito do Ipiranga
+gael: Dad, who was Dom Pedro? | Papai, quem foi Dom Pedro?
+beto: He was a prince. He was only twenty-three. | Ele era um príncipe. Tinha só vinte e três anos.
+gael: Where was he on September 7? | Onde ele estava no dia 7 de setembro?
+beto: He was by the river, with his men. | Ele estava à beira do rio, com os seus homens.
+clara: “Independence or death!” Those were his words. | “Independência ou morte!” Essas foram as palavras dele.
+gael: And after that, Brazil was a free country! | E depois disso, o Brasil era um país livre!
+L O álbum do bisavô
+miguel: Dad, who was this man? | Papai, quem era este homem?
+ayrton: He was my great-grandfather. It was 1935. | Era o meu bisavô. Era 1935.
+miguel: Was he rich? | Ele era rico?
+ayrton: No. They were poor, but they were honest. | Não. Eles eram pobres, mas eram honestos.
+miguel: And this bridge? | E esta ponte?
+ayrton: It was his first bridge. It is still there! | Foi a primeira ponte dele. Ela ainda está lá!
+? De quem é a foto? | *Do bisavô de Ayrton | De Dom Pedro | Do professor
+? Como era a família naquela época? | *Pobre e honesta | Rica e famosa | Grande e triste
+? O que ainda existe hoje? | *A ponte | A casa | O carro
+H 📜 A Carta no Sótão | Beto encontra no sótão da avó uma carta amarelada. O selo é de 1889, e a letra é bonita.
+beto: Clara, look! This letter was in an old box. | Clara, olhe! Esta carta estava numa caixa velha.
+clara: 1889! That was the year of our flag. | 1889! Esse foi o ano da nossa bandeira.
+!d Onde Beto achou a carta? | *Numa caixa velha | No correio | Na escola | “In an old box”: numa caixa velha.
+gael: Who was Antônio, Dad? | Quem era Antônio, papai?
+beto: He was a teacher, like me. His students were poor children. | Ele era professor, como eu. Os alunos dele eram crianças pobres.
+!ce Complete: “His students ___ happy at school.” | *were | was | is | Vários, no passado: “were”.
+clara: “We were cold, but we were together,” he says. | “Estávamos com frio, mas estávamos juntos”, ele diz.
+gael: Was the school big? | A escola era grande?
+beto: No. It was one small room, and it was full. | Não. Era uma salinha só, e estava cheia.
+!m O que torna grande uma escola pequena? | *A dedicação de quem ensina e de quem aprende | O tamanho das salas | Os computadores | Grandes histórias começam em salas pequenas.
+beto: Remember this name, Gael. It is your name too. | Lembre-se deste nome, Gael. É o seu nome também.
+gael: Gael Antônio! I am in the letter! | Gael Antônio! Eu estou na carta!
+!d O que Gael descobre? | *Que tem o nome do antepassado | Que a carta é falsa | Que vai mudar de escola | O segundo nome dele vem do professor de 1889.
+R beto Good evening! Do you like history? | Boa noite! Você gosta de história?
+> Yes, I like our history. | Sim, gosto da nossa história. | Yes, I do. ; Yes, I like it very much.
++ Then tell me: who was Dom Pedro? | Então me diga: quem foi Dom Pedro?
+> He was a prince. He was brave. | Ele era um príncipe. Ele era corajoso. | He was a young prince. ; He was a prince.
++ And what year was it? | E que ano era?
+> It was 1822. | Era 1822. | It was eighteen twenty-two. ; Eighteen twenty-two.
+I Você é o tipo de pessoa que sabe de onde veio e, por isso, sabe para onde vai.
+J Quando você contar uma história de família, “It was a long time ago” vai abrir a cena sozinho.
+F Imagine-se mostrando uma foto antiga a um amigo de fora. | Diga: “He was my great-grandfather. They were brave.” | Sinta a honra de continuar essa história.

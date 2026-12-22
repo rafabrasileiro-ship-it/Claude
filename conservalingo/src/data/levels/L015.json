@@ -1,0 +1,773 @@
+{
+ "id": "L015",
+ "number": 15,
+ "origin": "autoral",
+ "title": "Ética do Trabalho",
+ "grammar": "Imperativo e Simple Present para conselhos: Do your best, Don't give up, Finish the job.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "hard work",
+   "pt": "trabalho duro"
+  },
+  {
+   "id": "c2",
+   "en": "Do your best",
+   "pt": "Faça o seu melhor",
+   "note": "“Do your best”, e não “make your best”."
+  },
+  {
+   "id": "c3",
+   "en": "Finish the job",
+   "pt": "Termine o serviço"
+  },
+  {
+   "id": "c4",
+   "en": "Don't give up",
+   "pt": "Não desista",
+   "note": "“Give up” = desistir."
+  },
+  {
+   "id": "c5",
+   "en": "an honest day",
+   "pt": "um dia honesto",
+   "note": "O H de “honest” é mudo; por isso, “an”."
+  },
+  {
+   "id": "c6",
+   "en": "We help each other",
+   "pt": "Nós ajudamos uns aos outros"
+  },
+  {
+   "id": "c7",
+   "en": "Take care of your tools",
+   "pt": "Cuide das suas ferramentas"
+  },
+  {
+   "id": "c8",
+   "en": "I am proud of you",
+   "pt": "Tenho orgulho de você"
+  },
+  {
+   "id": "c9",
+   "en": "rest",
+   "pt": "descanso / descansar"
+  },
+  {
+   "id": "c10",
+   "en": "a promise is a promise",
+   "pt": "promessa é promessa"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "jose",
+   "en": "Hard work pays off.",
+   "pt": "O trabalho duro compensa."
+  },
+  {
+   "id": "s2",
+   "who": "flavia",
+   "en": "Do your best every day.",
+   "pt": "Faça o seu melhor todos os dias.",
+   "alt": [
+    "Every day, do your best."
+   ]
+  },
+  {
+   "id": "s3",
+   "who": "jose",
+   "en": "Finish the job, and then rest.",
+   "pt": "Termine o serviço e depois descanse."
+  },
+  {
+   "id": "s4",
+   "who": "rafael",
+   "en": "Don't give up, Noah!",
+   "pt": "Não desista, Noah!"
+  },
+  {
+   "id": "s5",
+   "who": "rafael",
+   "en": "Take care of your tools.",
+   "pt": "Cuide das suas ferramentas."
+  },
+  {
+   "id": "s6",
+   "who": "jose",
+   "en": "We help each other in our company.",
+   "pt": "Na nossa empresa ajudamos uns aos outros.",
+   "alt": [
+    "In our company we help each other."
+   ]
+  },
+  {
+   "id": "s7",
+   "who": "beatriz",
+   "en": "I am proud of you, Arthur.",
+   "pt": "Tenho orgulho de você, Arthur."
+  },
+  {
+   "id": "s8",
+   "who": "arthur",
+   "en": "A promise is a promise, Dad.",
+   "pt": "Promessa é promessa, papai."
+  },
+  {
+   "id": "s9",
+   "who": "flavia",
+   "en": "It is an honest day of work.",
+   "pt": "É um dia honesto de trabalho."
+  },
+  {
+   "id": "s10",
+   "who": "beatriz",
+   "en": "On Sunday we rest and give thanks.",
+   "pt": "No domingo descansamos e agradecemos."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O móvel torto",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "arthur",
+     "en": "Dad, this table is not good. I give up.",
+     "pt": "Papai, esta mesa não está boa. Eu desisto."
+    },
+    {
+     "who": "jose",
+     "en": "Don't give up, my son. What is the problem?",
+     "pt": "Não desista, meu filho. Qual é o problema?"
+    },
+    {
+     "who": "arthur",
+     "en": "One leg is short.",
+     "pt": "Uma perna está curta."
+    },
+    {
+     "who": "jose",
+     "en": "Then we fix it. Measure twice, cut once.",
+     "pt": "Então nós consertamos. Meça duas vezes, corte uma."
+    },
+    {
+     "who": "arthur",
+     "en": "It is perfect now! Hard work pays off.",
+     "pt": "Agora está perfeita! O trabalho duro compensa."
+    },
+    {
+     "who": "jose",
+     "en": "Yes, and I am proud of you.",
+     "pt": "Compensa, e eu tenho orgulho de você."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Fim de expediente",
+  "lines": [
+   {
+    "who": "flavia",
+    "en": "Rafael, it is six o'clock. Let's go home.",
+    "pt": "Rafael, são seis horas. Vamos para casa."
+   },
+   {
+    "who": "rafael",
+    "en": "One minute. I always finish the job.",
+    "pt": "Um minuto. Eu sempre termino o serviço."
+   },
+   {
+    "who": "noah",
+    "en": "I can help you, Dad!",
+    "pt": "Eu posso ajudar, papai!"
+   },
+   {
+    "who": "rafael",
+    "en": "Good! Clean the tools, please.",
+    "pt": "Ótimo! Limpe as ferramentas, por favor."
+   },
+   {
+    "who": "noah",
+    "en": "Ready! Now we rest?",
+    "pt": "Pronto! Agora descansamos?"
+   },
+   {
+    "who": "rafael",
+    "en": "Now we rest. Tomorrow is Sunday.",
+    "pt": "Agora descansamos. Amanhã é domingo."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Por que Rafael não sai logo?",
+    "options": [
+     "Porque quer terminar o serviço",
+     "Porque está atrasado",
+     "Porque perdeu a chave"
+    ],
+    "answer": "Porque quer terminar o serviço",
+    "lang": "pt"
+   },
+   {
+    "q": "O que Noah faz para ajudar?",
+    "options": [
+     "Limpa as ferramentas",
+     "Alimenta as vacas",
+     "Fecha a porteira"
+    ],
+    "answer": "Limpa as ferramentas",
+    "lang": "pt"
+   },
+   {
+    "q": "Que dia é amanhã?",
+    "options": [
+     "Domingo",
+     "Sábado",
+     "Segunda-feira"
+    ],
+    "answer": "Domingo",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Encomenda de Sexta",
+  "icon": "🔨",
+  "cast": [
+   "jose",
+   "beatriz",
+   "arthur"
+  ],
+  "intro": "Uma cliente espera doze cadeiras até sexta-feira. Na quinta à noite, faltam três.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "Twelve chairs for Friday, and there are only nine.",
+      "pt": "Doze cadeiras para sexta, e só há nove."
+     },
+     {
+      "who": "beatriz",
+      "en": "It is late, José. You are tired.",
+      "pt": "Está tarde, José. Você está cansado."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Quantas cadeiras faltam?",
+     "options": [
+      "Três",
+      "Nove",
+      "Doze"
+     ],
+     "answer": "Três",
+     "lang": "pt",
+     "why": "Doze menos nove: três."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "A promise is a promise, my dear.",
+      "pt": "Promessa é promessa, querida."
+     },
+     {
+      "who": "arthur",
+      "en": "Dad, I can help! I have two hands.",
+      "pt": "Papai, eu posso ajudar! Tenho duas mãos."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Arthur se oferece sem ninguém pedir. O que isso mostra?",
+     "options": [
+      "Que a família divide o peso",
+      "Que ele quer dormir tarde",
+      "Que ele quer um presente"
+     ],
+     "answer": "Que a família divide o peso",
+     "lang": "pt",
+     "why": "Trabalho partilhado pesa menos e ensina mais."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beatriz",
+      "en": "Then we help each other. Coffee for you, José.",
+      "pt": "Então nós ajudamos uns aos outros. Café para você, José."
+     },
+     {
+      "who": "jose",
+      "en": "One more chair. Don't give up, team!",
+      "pt": "Mais uma cadeira. Não desista, time!"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete o conselho: “___ the job, and then rest.”",
+     "options": [
+      "Finish",
+      "Finishes",
+      "Finishing"
+     ],
+     "answer": "Finish",
+     "lang": "en",
+     "why": "Conselho pede o verbo puro: “Finish”."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "Good morning, Ma'am. Here are your twelve chairs.",
+      "pt": "Bom dia, senhora. Aqui estão suas doze cadeiras."
+     },
+     {
+      "who": "arthur",
+      "en": "Hard work pays off, Dad. Now I want my bed!",
+      "pt": "O trabalho duro compensa, papai. Agora eu quero a minha cama!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Como termina a história?",
+     "options": [
+      "Com a promessa cumprida e um menino com sono",
+      "Com a cliente indo embora",
+      "Com três cadeiras faltando"
+     ],
+     "answer": "Com a promessa cumprida e um menino com sono",
+     "lang": "pt",
+     "why": "As doze cadeiras chegaram na sexta, como prometido."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "jose",
+  "ask": "Hello! How is your work today?",
+  "askPt": "Olá! Como está o seu trabalho hoje?",
+  "model": "It is hard, but I don't give up.",
+  "modelPt": "Está difícil, mas eu não desisto.",
+  "accept": [
+   "It is hard, but I don't give up.",
+   "It is good, thank you.",
+   "It is hard today."
+  ],
+  "turns": [
+   {
+    "ask": "Good! And do you finish the job?",
+    "askPt": "Ótimo! E você termina o serviço?",
+    "model": "Yes, I always finish the job.",
+    "modelPt": "Sim, sempre termino o serviço.",
+    "accept": [
+     "Yes, I always finish the job.",
+     "Yes, I do.",
+     "Always, Sir."
+    ]
+   },
+   {
+    "ask": "I am proud of you. Now rest!",
+    "askPt": "Tenho orgulho de você. Agora descanse!",
+    "model": "Thank you, Sir. See you tomorrow.",
+    "modelPt": "Obrigado, senhor. Até amanhã.",
+    "accept": [
+     "Thank you, Sir. See you tomorrow.",
+     "Thank you.",
+     "Thank you, José."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w41",
+ "tips": [
+  "w_sound",
+  "final_consonant",
+  "th_voiced"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que termina o que começa, mesmo quando ninguém cobra.",
+  "presupposition": "Quando algo der trabalho nesta semana, vai ouvir por dentro: “Don't give up.”",
+  "futurePacing": [
+   "Lembre-se de algo que você terminou com esforço.",
+   "Diga em voz baixa: “Hard work pays off.”",
+   "Leve essa certeza para o próximo desafio."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Trabalho bem feito",
+   "objective": "Encorajar alguém a caprichar e não desistir.",
+   "intro": "Quando você concluir estes 3 minutos, vai ter palavras de ânimo prontas para quem precisa.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Seu filho errou a conta três vezes e quer parar. O que você diz?",
+     "options": [
+      "Don't give up!",
+      "Give up!",
+      "You are late!"
+     ],
+     "answer": "Don't give up!",
+     "explain": "“Don't give up”: não desista.",
+     "speak": "Don't give up!"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Um colega vai fazer uma prova difícil. O que você deseja a ele?",
+     "options": [
+      "Do your best!",
+      "Make your homework!",
+      "Rest your best!"
+     ],
+     "answer": "Do your best!",
+     "explain": "“Do your best” é a expressão certa.",
+     "speak": "Do your best!"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Faça, não faça",
+   "objective": "Dar conselhos curtos e firmes.",
+   "intro": "Quando você disser “Don't give up” a alguém, vai sentir que serve para você também.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Conselho sem rodeio",
+     "body": "Para aconselhar, use o verbo puro: Finish the job. = Termine o serviço.\nPara dizer “não faça”, use “Don't”: Don't give up. = Não desista.\nCom “please” o conselho vira pedido: Help me, please.",
+     "examples": [
+      "s4",
+      "s2",
+      "s5"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "Don't",
+     "options": [
+      "Don't",
+      "Doesn't",
+      "Not"
+     ],
+     "explain": "Para dizer “não faça”, use “Don't”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "Do",
+     "options": [
+      "Do",
+      "Make",
+      "Does"
+     ],
+     "explain": "A expressão é “do your best”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "of",
+     "options": [
+      "of",
+      "for",
+      "to"
+     ],
+     "explain": "“Take care of”: cuidar de."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Fim de expediente",
+   "objective": "Achar os detalhes importantes sem ler nada.",
+   "intro": "Quando você fechar os olhos e ouvir, vai perceber que já separa cada palavra.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O móvel torto",
+   "objective": "Usar as novas expressões dentro de um diálogo real.",
+   "intro": "Quando você chegar à última fala, estas pessoas já vão parecer vizinhas suas.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Dizer as frases do nível em voz alta, sem ler por letras.",
+   "intro": "Quando você imitar a música da frase, e não só as palavras, vai soar muito mais natural.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Work” e “word” têm o mesmo som no meio: “uârk”, “uârd”. Em “honest”, o H não soa: “ónest”.",
+     "tip": "silent"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Encomenda de Sexta",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "O aprendiz deixou o martelo na chuva. O que o mestre diz?",
+     "options": [
+      "Take care of your tools.",
+      "Take off your tools.",
+      "Don't take care of tools."
+     ],
+     "answer": "Take care of your tools.",
+     "explain": "“Take care of” é cuidar.",
+     "speak": "Take care of your tools."
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "an",
+     "options": [
+      "an",
+      "a",
+      "the"
+     ],
+     "explain": "O H de “honest” é mudo: “an honest day”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s9"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

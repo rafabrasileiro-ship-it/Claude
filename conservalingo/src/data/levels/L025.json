@@ -1,0 +1,770 @@
+{
+ "id": "L025",
+ "number": 25,
+ "origin": "autoral",
+ "title": "Obediência aos Pais",
+ "grammar": "Have to e must para deveres; Yes, Mom / Yes, Sir; before e after com verbos em -ing.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Yes, Mom",
+   "pt": "Sim, mamãe",
+   "note": "“Sim, senhora” em casa. Com o pai: “Yes, Dad” ou “Yes, Sir”."
+  },
+  {
+   "id": "c2",
+   "en": "right away",
+   "pt": "agora mesmo / já"
+  },
+  {
+   "id": "c3",
+   "en": "Clean your room",
+   "pt": "Arrume o seu quarto"
+  },
+  {
+   "id": "c4",
+   "en": "Wash your hands",
+   "pt": "Lave as mãos"
+  },
+  {
+   "id": "c5",
+   "en": "I have to study",
+   "pt": "Eu tenho que estudar",
+   "note": "“Have to” = ter que."
+  },
+  {
+   "id": "c6",
+   "en": "after dinner",
+   "pt": "depois do jantar"
+  },
+  {
+   "id": "c7",
+   "en": "Tell the truth",
+   "pt": "Diga a verdade"
+  },
+  {
+   "id": "c8",
+   "en": "It was my fault",
+   "pt": "A culpa foi minha"
+  },
+  {
+   "id": "c9",
+   "en": "Mom is right",
+   "pt": "A mamãe tem razão"
+  },
+  {
+   "id": "c10",
+   "en": "Obey your parents",
+   "pt": "Obedeça aos seus pais"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "miguel",
+   "en": "Yes, Mom. Right away!",
+   "pt": "Sim, mamãe. Agora mesmo!"
+  },
+  {
+   "id": "s2",
+   "who": "heloisa",
+   "en": "I have to clean my room.",
+   "pt": "Eu tenho que arrumar o meu quarto."
+  },
+  {
+   "id": "s3",
+   "who": "arthur",
+   "en": "Wash your hands before dinner.",
+   "pt": "Lave as mãos antes do jantar.",
+   "alt": [
+    "Before dinner, wash your hands."
+   ]
+  },
+  {
+   "id": "s4",
+   "who": "theo",
+   "en": "It was my fault, Dad.",
+   "pt": "A culpa foi minha, papai."
+  },
+  {
+   "id": "s5",
+   "who": "gael",
+   "en": "I have to study before I play.",
+   "pt": "Tenho que estudar antes de brincar."
+  },
+  {
+   "id": "s6",
+   "who": "davi",
+   "en": "Mom is right. It is late.",
+   "pt": "A mamãe tem razão. Está tarde."
+  },
+  {
+   "id": "s7",
+   "who": "noah",
+   "en": "We obey our parents because they love us.",
+   "pt": "Obedecemos aos nossos pais porque eles nos amam."
+  },
+  {
+   "id": "s8",
+   "who": "cecilia",
+   "en": "Can I have a cookie after dinner?",
+   "pt": "Posso comer um biscoito depois do jantar?"
+  },
+  {
+   "id": "s9",
+   "who": "arthur",
+   "en": "Always tell the truth, Cecília.",
+   "pt": "Sempre diga a verdade, Cecília."
+  },
+  {
+   "id": "s10",
+   "who": "laura",
+   "en": "Good night, Daddy. I am in bed!",
+   "pt": "Boa noite, papai. Estou na cama!"
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Cinco minutinhos",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "helena",
+     "en": "Miguel, dinner is ready. Wash your hands.",
+     "pt": "Miguel, o jantar está pronto. Lave as mãos."
+    },
+    {
+     "who": "miguel",
+     "en": "Five more minutes, Mom?",
+     "pt": "Mais cinco minutos, mamãe?"
+    },
+    {
+     "who": "helena",
+     "en": "Miguel. Right away, please.",
+     "pt": "Miguel. Agora mesmo, por favor."
+    },
+    {
+     "who": "miguel",
+     "en": "Yes, Mom. You are right.",
+     "pt": "Sim, mamãe. A senhora tem razão."
+    },
+    {
+     "who": "heloisa",
+     "en": "My hands are clean! Look!",
+     "pt": "As minhas mãos estão limpas! Olhe!"
+    },
+    {
+     "who": "helena",
+     "en": "Clean? They are blue, Heloísa!",
+     "pt": "Limpas? Elas estão azuis, Heloísa!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Lição de casa",
+  "lines": [
+   {
+    "who": "clara",
+    "en": "Gael, do you have homework?",
+    "pt": "Gael, você tem lição de casa?"
+   },
+   {
+    "who": "gael",
+    "en": "Yes, Mom. I have to read ten pages.",
+    "pt": "Tenho, mamãe. Tenho que ler dez páginas."
+   },
+   {
+    "who": "clara",
+    "en": "And then you can play with Theo.",
+    "pt": "E depois você pode brincar com o Theo."
+   },
+   {
+    "who": "gael",
+    "en": "Can I play first?",
+    "pt": "Posso brincar primeiro?"
+   },
+   {
+    "who": "clara",
+    "en": "First the book, then the ball.",
+    "pt": "Primeiro o livro, depois a bola."
+   },
+   {
+    "who": "gael",
+    "en": "Yes, Mom. Page one!",
+    "pt": "Sim, mamãe. Página um!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "O que Gael tem que fazer?",
+    "options": [
+     "Ler dez páginas",
+     "Arrumar o quarto",
+     "Lavar o carro"
+    ],
+    "answer": "Ler dez páginas",
+    "lang": "pt"
+   },
+   {
+    "q": "O que ele quer fazer primeiro?",
+    "options": [
+     "Brincar",
+     "Comer",
+     "Dormir"
+    ],
+    "answer": "Brincar",
+    "lang": "pt"
+   },
+   {
+    "q": "Como ele responde no fim?",
+    "options": [
+     "Obedece com bom humor",
+     "Fica bravo",
+     "Foge para a rua"
+    ],
+    "answer": "Obedece com bom humor",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Vaso Quebrado",
+  "icon": "🏺",
+  "cast": [
+   "maite",
+   "theo",
+   "alice"
+  ],
+  "intro": "A bola voa pela sala. O vaso da vovó cai. Só Theo viu o que aconteceu.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "maite",
+      "en": "Theo! The vase is on the floor!",
+      "pt": "Theo! O vaso está no chão!"
+     },
+     {
+      "who": "theo",
+      "en": "Oh, no! It was Mom's favorite.",
+      "pt": "Ah, não! Era o favorito da mamãe."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que aconteceu?",
+     "options": [
+      "O vaso preferido da mãe quebrou",
+      "Theo perdeu a bola",
+      "Maitê se machucou"
+     ],
+     "answer": "O vaso preferido da mãe quebrou",
+     "lang": "pt",
+     "why": "“Mom's favorite”: o preferido da mamãe."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "theo",
+      "en": "I can say it was the cat.",
+      "pt": "Eu posso dizer que foi o gato."
+     },
+     {
+      "who": "maite",
+      "en": "But we don't have a cat, Theo!",
+      "pt": "Mas nós não temos gato, Theo!"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que Theo deveria fazer?",
+     "options": [
+      "Contar a verdade à mãe",
+      "Esconder o vaso",
+      "Culpar a irmã"
+     ],
+     "answer": "Contar a verdade à mãe",
+     "lang": "pt",
+     "why": "A mentira quebra algo mais difícil de colar que um vaso."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "theo",
+      "en": "Mom, I am sorry. It was my fault.",
+      "pt": "Mamãe, desculpe. A culpa foi minha."
+     },
+     {
+      "who": "alice",
+      "en": "Thank you for the truth, my son.",
+      "pt": "Obrigada pela verdade, meu filho."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete o que Alice diz: “You have ___ clean it, and then we fix it.”",
+     "options": [
+      "to",
+      "for",
+      "of"
+     ],
+     "answer": "to",
+     "lang": "en",
+     "why": "“Have to”: ter que."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "theo",
+      "en": "Are you angry, Mom?",
+      "pt": "A senhora está brava, mamãe?"
+     },
+     {
+      "who": "alice",
+      "en": "The vase is broken, but my trust is not.",
+      "pt": "O vaso está quebrado, mas a minha confiança não."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que Alice valorizou mais que o vaso?",
+     "options": [
+      "A sinceridade do filho",
+      "A bola nova",
+      "O silêncio"
+     ],
+     "answer": "A sinceridade do filho",
+     "lang": "pt",
+     "why": "Confiança vale mais que porcelana."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "miguel",
+  "ask": "Hi! Can you play now?",
+  "askPt": "Oi! Você pode brincar agora?",
+  "model": "No, I have to study first.",
+  "modelPt": "Não, tenho que estudar primeiro.",
+  "accept": [
+   "No, I have to study first.",
+   "I have to clean my room.",
+   "Yes, I can.",
+   "No, I can't."
+  ],
+  "turns": [
+   {
+    "ask": "Oh. Is it homework?",
+    "askPt": "Ah. É lição de casa?",
+    "model": "Yes, I have to read a book.",
+    "modelPt": "É, tenho que ler um livro.",
+    "accept": [
+     "Yes, I have to read a book.",
+     "Yes, it is.",
+     "Yes, I have homework."
+    ]
+   },
+   {
+    "ask": "Good! We can play after that.",
+    "askPt": "Ótimo! Podemos brincar depois disso.",
+    "model": "Yes! First the book, then the ball.",
+    "modelPt": "Sim! Primeiro o livro, depois a bola.",
+    "accept": [
+     "Yes! First the book, then the ball.",
+     "Yes! See you later.",
+     "Yes, after that."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w44",
+ "tips": [
+  "th_voiced",
+  "final_consonant",
+  "schwa"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que diz a verdade antes que alguém pergunte.",
+  "presupposition": "Quando alguém que você ama pedir ajuda, vai responder com alegria: “Right away!”",
+  "futurePacing": [
+   "Lembre-se de uma tarefa que você vem adiando.",
+   "Diga: “I have to do it. Right away!”",
+   "Sinta o alívio de riscá-la da lista ainda hoje."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Sim, mamãe!",
+   "objective": "Responder com boa vontade e cumprir as tarefas.",
+   "intro": "Quando você concluir estes 3 minutos, vai ter as frases que alegram qualquer pai.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "A mãe chama para o jantar. Qual é a melhor resposta?",
+     "options": [
+      "Yes, Mom. Right away!",
+      "Wait. I am busy.",
+      "No, Mom. Goodbye."
+     ],
+     "answer": "Yes, Mom. Right away!",
+     "explain": "“Right away”: agora mesmo.",
+     "speak": "Yes, Mom. Right away!"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Você quebrou o vaso. O que diz?",
+     "options": [
+      "I am sorry. It was my fault",
+      "It was the cat",
+      "I have to eat"
+     ],
+     "answer": "I am sorry. It was my fault",
+     "explain": "Assumir o erro é o primeiro passo para consertar.",
+     "speak": "I am sorry. It was my fault"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Primeiro o dever",
+   "objective": "Usar “have to”, “before” e “after”.",
+   "intro": "Quando você disser “I have to…”, vai notar que o dever também pode ser leve.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Have to: ter que",
+     "body": "I have to study. = Eu tenho que estudar.\nShe has to study. = Ela tem que estudar.\nbefore = antes · after = depois\nbefore dinner, after school\n“Right away” mostra boa vontade: já, agora mesmo.",
+     "examples": [
+      "s2",
+      "s3",
+      "s7"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "have",
+     "options": [
+      "have",
+      "has",
+      "am"
+     ],
+     "explain": "Com “I”: “I have to”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "before",
+     "options": [
+      "before",
+      "after",
+      "behind"
+     ],
+     "explain": "Primeiro as mãos, depois a comida: “before dinner”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s7",
+     "blank": "because",
+     "options": [
+      "because",
+      "but",
+      "or"
+     ],
+     "explain": "O motivo vem com “because”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Lição de casa",
+   "objective": "Captar quem fala, o que acontece e por quê.",
+   "intro": "Quando você relaxar e só escutar, vai notar que o sentido chega antes da tradução.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Cinco minutinhos",
+   "objective": "Prever a próxima fala, como numa conversa de verdade.",
+   "intro": "Quando você adivinhar a resposta antes de ela aparecer, vai saber que já pensa em inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Ganhar firmeza na dicção e responder de viva voz.",
+   "intro": "Quando você falar devagar e com calma, vai notar que a clareza vem sozinha.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Have to” sai junto: “héf-tu”, com som de F. E “father” e “mother” vibram no TH.",
+     "tip": "th_voiced"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Vaso Quebrado",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Miguel precisa fazer a lição antes de sair. O que ele diz?",
+     "options": [
+      "I have to study.",
+      "I has to study.",
+      "I have study to."
+     ],
+     "answer": "I have to study.",
+     "explain": "“I have to” + verbo.",
+     "speak": "I have to study."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "fault",
+     "options": [
+      "fault",
+      "name",
+      "turn"
+     ],
+     "explain": "Assumir o erro: “It was my fault”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    },
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s10"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

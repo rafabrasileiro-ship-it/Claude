@@ -1,0 +1,773 @@
+{
+ "id": "L013",
+ "number": 13,
+ "origin": "autoral",
+ "title": "A Agenda da Semana",
+ "grammar": "Dias da semana com on; meses e datas simples; I have a meeting…",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "on Monday",
+   "pt": "na segunda-feira",
+   "note": "Com dias, use “on”. O dia tem sempre letra maiúscula."
+  },
+  {
+   "id": "c2",
+   "en": "Tuesday",
+   "pt": "terça-feira"
+  },
+  {
+   "id": "c3",
+   "en": "Wednesday",
+   "pt": "quarta-feira",
+   "note": "O primeiro D é mudo: “uênzdei”."
+  },
+  {
+   "id": "c4",
+   "en": "Thursday and Friday",
+   "pt": "quinta e sexta-feira"
+  },
+  {
+   "id": "c5",
+   "en": "on the weekend",
+   "pt": "no fim de semana"
+  },
+  {
+   "id": "c6",
+   "en": "I have a meeting",
+   "pt": "Tenho uma reunião"
+  },
+  {
+   "id": "c7",
+   "en": "Are you free?",
+   "pt": "Você está livre?"
+  },
+  {
+   "id": "c8",
+   "en": "the day after tomorrow",
+   "pt": "depois de amanhã"
+  },
+  {
+   "id": "c9",
+   "en": "I am busy",
+   "pt": "Estou ocupado / ocupada"
+  },
+  {
+   "id": "c10",
+   "en": "on Sunday",
+   "pt": "no domingo"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "jose",
+   "en": "I have a meeting on Monday.",
+   "pt": "Tenho uma reunião na segunda-feira."
+  },
+  {
+   "id": "s2",
+   "who": "beatriz",
+   "en": "Are you free on Tuesday?",
+   "pt": "Você está livre na terça-feira?"
+  },
+  {
+   "id": "s3",
+   "who": "jose",
+   "en": "I am busy on Wednesday.",
+   "pt": "Estou ocupado na quarta-feira."
+  },
+  {
+   "id": "s4",
+   "who": "flavia",
+   "en": "The market is on Thursday.",
+   "pt": "A feira é na quinta-feira."
+  },
+  {
+   "id": "s5",
+   "who": "rafael",
+   "en": "On Friday we work until noon.",
+   "pt": "Na sexta trabalhamos até o meio-dia.",
+   "alt": [
+    "We work until noon on Friday."
+   ]
+  },
+  {
+   "id": "s6",
+   "who": "beatriz",
+   "en": "The family is together on the weekend.",
+   "pt": "A família fica junta no fim de semana."
+  },
+  {
+   "id": "s7",
+   "who": "jose",
+   "en": "We go to church on Sunday.",
+   "pt": "Nós vamos à igreja no domingo.",
+   "alt": [
+    "On Sunday we go to church."
+   ]
+  },
+  {
+   "id": "s8",
+   "who": "flavia",
+   "en": "The meeting is the day after tomorrow.",
+   "pt": "A reunião é depois de amanhã."
+  },
+  {
+   "id": "s9",
+   "who": "arthur",
+   "en": "My birthday is on Saturday!",
+   "pt": "Meu aniversário é no sábado!"
+  },
+  {
+   "id": "s10",
+   "who": "beatriz",
+   "en": "I am free in the afternoon.",
+   "pt": "Estou livre à tarde."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Uma vaga na agenda",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "beatriz",
+     "en": "José, are you free on Tuesday?",
+     "pt": "José, você está livre na terça?"
+    },
+    {
+     "who": "jose",
+     "en": "I am sorry. I have a meeting on Tuesday.",
+     "pt": "Desculpe. Tenho uma reunião na terça."
+    },
+    {
+     "who": "beatriz",
+     "en": "And on Wednesday?",
+     "pt": "E na quarta?"
+    },
+    {
+     "who": "jose",
+     "en": "I am busy on Wednesday too.",
+     "pt": "Também estou ocupado na quarta."
+    },
+    {
+     "who": "beatriz",
+     "en": "And on Saturday? It is Arthur's birthday.",
+     "pt": "E no sábado? É o aniversário do Arthur."
+    },
+    {
+     "who": "jose",
+     "en": "On Saturday I am free. The family is first.",
+     "pt": "No sábado estou livre. A família vem primeiro."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Duas famílias, uma data",
+  "lines": [
+   {
+    "who": "flavia",
+    "en": "Beatriz, are you free on Friday?",
+    "pt": "Beatriz, você está livre na sexta?"
+   },
+   {
+    "who": "beatriz",
+    "en": "In the morning I am busy. In the afternoon I am free.",
+    "pt": "De manhã estou ocupada. À tarde estou livre."
+   },
+   {
+    "who": "flavia",
+    "en": "Good! At three o'clock at the farm?",
+    "pt": "Ótimo! Às três horas na fazenda?"
+   },
+   {
+    "who": "beatriz",
+    "en": "Perfect. Is Rafael there on Friday?",
+    "pt": "Perfeito. O Rafael está lá na sexta?"
+   },
+   {
+    "who": "flavia",
+    "en": "Yes, he works on the farm every day.",
+    "pt": "Está, ele trabalha na fazenda todos os dias."
+   },
+   {
+    "who": "beatriz",
+    "en": "Then it is a date. Friday at three!",
+    "pt": "Então está marcado. Sexta às três!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Quando Beatriz está livre?",
+    "options": [
+     "Sexta à tarde",
+     "Sexta de manhã",
+     "Quinta à tarde"
+    ],
+    "answer": "Sexta à tarde",
+    "lang": "pt"
+   },
+   {
+    "q": "Onde elas vão se encontrar?",
+    "options": [
+     "Na fazenda",
+     "No escritório",
+     "Na escola"
+    ],
+    "answer": "Na fazenda",
+    "lang": "pt"
+   },
+   {
+    "q": "A que horas é o encontro?",
+    "options": [
+     "Às três",
+     "Às duas",
+     "Às nove"
+    ],
+    "answer": "Às três",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Agenda Cheia",
+  "icon": "📅",
+  "cast": [
+   "jose",
+   "beatriz",
+   "cecilia"
+  ],
+  "intro": "José tem reunião todos os dias da semana. Um recado colado na geladeira muda os planos dele.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "Monday, a meeting. Tuesday, a meeting. Wednesday, a meeting!",
+      "pt": "Segunda, reunião. Terça, reunião. Quarta, reunião!"
+     },
+     {
+      "who": "beatriz",
+      "en": "And Thursday, José?",
+      "pt": "E quinta, José?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Como está a semana de José?",
+     "options": [
+      "Cheia de reuniões",
+      "Livre",
+      "De férias"
+     ],
+     "answer": "Cheia de reuniões",
+     "lang": "pt",
+     "why": "Todo dia tem “a meeting”."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "cecilia",
+      "en": "Dad, are you free on Saturday?",
+      "pt": "Papai, você está livre no sábado?"
+     },
+     {
+      "who": "jose",
+      "en": "On Saturday I have a meeting too, my dear.",
+      "pt": "No sábado também tenho uma reunião, querida."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Cecília fica calada e olha para o chão. O que José deveria perceber?",
+     "options": [
+      "Que a filha precisa do tempo dele",
+      "Que ela não gosta de sábados",
+      "Que ela está com sono"
+     ],
+     "answer": "Que a filha precisa do tempo dele",
+     "lang": "pt",
+     "why": "Presença também é compromisso."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beatriz",
+      "en": "José, read this paper. It is from Cecília.",
+      "pt": "José, leia este papel. É da Cecília."
+     },
+     {
+      "who": "jose",
+      "en": "“A meeting with Dad. Saturday at ten.”",
+      "pt": "“Uma reunião com o papai. Sábado às dez.”"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete o recado: “A meeting with Dad ___ Saturday.”",
+     "options": [
+      "on",
+      "in",
+      "at"
+     ],
+     "answer": "on",
+     "lang": "en",
+     "why": "Dias da semana pedem “on”."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "Cecília, on Saturday I am busy.",
+      "pt": "Cecília, no sábado estou ocupado."
+     },
+     {
+      "who": "jose",
+      "en": "I have a meeting with you!",
+      "pt": "Tenho uma reunião com você!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que José decidiu?",
+     "options": [
+      "Passar o sábado com a filha",
+      "Trabalhar no sábado",
+      "Cancelar a semana inteira"
+     ],
+     "answer": "Passar o sábado com a filha",
+     "lang": "pt",
+     "why": "A reunião mais importante da semana é com ela."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "beatriz",
+  "ask": "Hello! Are you free on Monday?",
+  "askPt": "Olá! Você está livre na segunda-feira?",
+  "model": "I am sorry. I am busy on Monday.",
+  "modelPt": "Desculpe. Estou ocupado na segunda.",
+  "accept": [
+   "I am sorry. I am busy on Monday.",
+   "I am busy on Monday.",
+   "Yes, I am free on Monday."
+  ],
+  "turns": [
+   {
+    "ask": "No problem. And on Thursday?",
+    "askPt": "Sem problema. E na quinta-feira?",
+    "model": "Yes, I am free on Thursday.",
+    "modelPt": "Sim, estou livre na quinta.",
+    "accept": [
+     "Yes, I am free on Thursday.",
+     "On Thursday I am free.",
+     "Yes, I am."
+    ]
+   },
+   {
+    "ask": "Great! At nine or at ten?",
+    "askPt": "Ótimo! Às nove ou às dez?",
+    "model": "At nine o'clock, please.",
+    "modelPt": "Às nove horas, por favor.",
+    "accept": [
+     "At nine o'clock, please.",
+     "At ten o'clock, please.",
+     "At nine.",
+     "At ten."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w33",
+ "tips": [
+  "z_between",
+  "th_voiceless",
+  "final_nasal"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que organiza a semana para que o importante não perca lugar para o urgente.",
+  "presupposition": "Quando você abrir a agenda na próxima segunda, vai notar que “Monday” já soa natural.",
+  "futurePacing": [
+   "Veja a sua semana como uma mesa posta, cada coisa no lugar.",
+   "Escolha um dia e diga: “On Saturday I am free.”",
+   "Sinta a alegria de dar esse tempo a quem você ama."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "A semana em inglês",
+   "objective": "Dizer os dias e perguntar se alguém está livre.",
+   "intro": "Quando você concluir estes 3 minutos, vai marcar um encontro sem consultar o tradutor.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Você quer marcar um café com um amigo. O que pergunta primeiro?",
+     "options": [
+      "Are you free on Friday?",
+      "Are you Friday?",
+      "Is Friday free of you?"
+     ],
+     "answer": "Are you free on Friday?",
+     "explain": "“Are you free on…?” pergunta se a pessoa tem tempo.",
+     "speak": "Are you free on Friday?"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Hoje é terça. A reunião é na quinta. Como você diz?",
+     "options": [
+      "It is the day after tomorrow",
+      "It is tomorrow",
+      "It is today"
+     ],
+     "answer": "It is the day after tomorrow",
+     "explain": "De terça para quinta: depois de amanhã.",
+     "speak": "It is the day after tomorrow"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Compromisso marcado",
+   "objective": "Usar “on”, “at” e “in” no lugar certo.",
+   "intro": "Quando você olhar a sua agenda, vai ler os dias em inglês sem perceber.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "On, at, in",
+     "body": "on + dia: on Monday, on Sunday\nat + hora: at three o'clock\nin + parte do dia: in the morning, in the afternoon\nTudo junto: on Monday, at nine, in the morning.",
+     "examples": [
+      "s1",
+      "s10",
+      "s3"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "on",
+     "options": [
+      "on",
+      "in",
+      "at"
+     ],
+     "explain": "Com dias da semana: “on”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s10",
+     "blank": "in",
+     "options": [
+      "in",
+      "on",
+      "at"
+     ],
+     "explain": "Com partes do dia: “in the afternoon”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "busy",
+     "options": [
+      "busy",
+      "free",
+      "late"
+     ],
+     "explain": "Quem não tem tempo está “busy”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Duas famílias, uma data",
+   "objective": "Captar quem fala, o que acontece e por quê.",
+   "intro": "Quando você relaxar e só escutar, vai notar que o sentido chega antes da tradução.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Uma vaga na agenda",
+   "objective": "Prever a próxima fala, como numa conversa de verdade.",
+   "intro": "Quando você adivinhar a resposta antes de ela aparecer, vai saber que já pensa em inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.3"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Ganhar firmeza na dicção e responder de viva voz.",
+   "intro": "Quando você falar devagar e com calma, vai notar que a clareza vem sozinha.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Wednesday” tem letras mudas: diga só “uênz-dei”. E “Thursday” começa com o sopro do TH: “thârz-dei”.",
+     "tip": "silent"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Agenda Cheia",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Convidaram você para segunda, mas a sua agenda está cheia. O que diz?",
+     "options": [
+      "I am sorry. I am busy on Monday.",
+      "I am Monday. Sorry.",
+      "I am free in Monday."
+     ],
+     "answer": "I am sorry. I am busy on Monday.",
+     "explain": "Recuse com “I am sorry” e “I am busy”.",
+     "speak": "I am sorry. I am busy on Monday."
+    },
+    {
+     "kind": "fill",
+     "ref": "s7",
+     "blank": "go",
+     "options": [
+      "go",
+      "goes",
+      "are"
+     ],
+     "explain": "Com “we”: “we go”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    },
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

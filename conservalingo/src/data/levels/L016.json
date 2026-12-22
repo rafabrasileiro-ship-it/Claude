@@ -1,497 +1,411 @@
 {
  "id": "L016",
  "number": 16,
- "origin": "adaptado",
+ "origin": "autoral",
  "title": "Direções, Cidade e Dever Cívico",
- "grammar": "Direções, lugares da cidade, instituições, símbolos nacionais, deveres cívicos.",
+ "grammar": "Imperativo para dar direções: go straight, turn left; lugares com next to, across from, on the corner.",
  "chunks": [
   {
    "id": "c1",
-   "en": "left",
-   "pt": "esquerda"
+   "en": "Go straight",
+   "pt": "Siga em frente"
   },
   {
    "id": "c2",
-   "en": "right",
-   "pt": "direita"
+   "en": "Turn left",
+   "pt": "Vire à esquerda"
   },
   {
    "id": "c3",
-   "en": "straight ahead",
-   "pt": "em frente"
+   "en": "Turn right",
+   "pt": "Vire à direita"
   },
   {
    "id": "c4",
-   "en": "near",
-   "pt": "perto"
+   "en": "next to the church",
+   "pt": "ao lado da igreja"
   },
   {
    "id": "c5",
-   "en": "far",
-   "pt": "longe"
+   "en": "across from the park",
+   "pt": "em frente ao parque",
+   "note": "Do outro lado da rua."
   },
   {
    "id": "c6",
-   "en": "corner",
-   "pt": "esquina"
+   "en": "on the corner",
+   "pt": "na esquina"
   },
   {
    "id": "c7",
-   "en": "church",
-   "pt": "igreja"
+   "en": "How do I get to…?",
+   "pt": "Como eu chego a…?",
+   "note": "Pergunta clássica de quem está perdido."
   },
   {
    "id": "c8",
-   "en": "school",
-   "pt": "escola"
+   "en": "City Hall",
+   "pt": "a prefeitura"
   },
   {
    "id": "c9",
-   "en": "bank",
-   "pt": "banco"
+   "en": "Follow me",
+   "pt": "Siga-me"
   },
   {
    "id": "c10",
-   "en": "courthouse",
-   "pt": "fórum"
-  },
-  {
-   "id": "c11",
-   "en": "hospital",
-   "pt": "hospital"
-  },
-  {
-   "id": "c12",
-   "en": "park",
-   "pt": "parque"
-  },
-  {
-   "id": "c13",
-   "en": "flag",
-   "pt": "bandeira"
-  },
-  {
-   "id": "c14",
-   "en": "country",
-   "pt": "país"
-  },
-  {
-   "id": "c15",
-   "en": "anthem",
-   "pt": "hino"
-  },
-  {
-   "id": "c16",
-   "en": "homeland",
-   "pt": "pátria"
-  },
-  {
-   "id": "c17",
-   "en": "citizen",
-   "pt": "cidadão"
-  },
-  {
-   "id": "c18",
-   "en": "soldier",
-   "pt": "soldado"
-  },
-  {
-   "id": "c19",
-   "en": "duty",
-   "pt": "dever"
-  },
-  {
-   "id": "c20",
-   "en": "law",
-   "pt": "lei"
-  },
-  {
-   "id": "c21",
-   "en": "order",
-   "pt": "ordem"
-  },
-  {
-   "id": "c22",
-   "en": "freedom",
-   "pt": "liberdade"
-  },
-  {
-   "id": "c23",
-   "en": "vote",
-   "pt": "votar"
-  },
-  {
-   "id": "c24",
-   "en": "serve",
-   "pt": "servir"
+   "en": "It is my duty",
+   "pt": "É o meu dever"
   }
  ],
- "sentences": [],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "lucas",
+   "en": "Go straight and turn left.",
+   "pt": "Siga em frente e vire à esquerda."
+  },
+  {
+   "id": "s2",
+   "who": "clara",
+   "en": "How do I get to City Hall?",
+   "pt": "Como eu chego à prefeitura?"
+  },
+  {
+   "id": "s3",
+   "who": "beto",
+   "en": "The school is next to the church.",
+   "pt": "A escola fica ao lado da igreja."
+  },
+  {
+   "id": "s4",
+   "who": "ayrton",
+   "en": "The bank is across from the park.",
+   "pt": "O banco fica em frente ao parque."
+  },
+  {
+   "id": "s5",
+   "who": "lucas",
+   "en": "Turn right on the corner.",
+   "pt": "Vire à direita na esquina."
+  },
+  {
+   "id": "s6",
+   "who": "gael",
+   "en": "Dad, where is the museum?",
+   "pt": "Papai, onde fica o museu?"
+  },
+  {
+   "id": "s7",
+   "who": "lucas",
+   "en": "Follow me, Ma'am. It is near.",
+   "pt": "Siga-me, senhora. É perto."
+  },
+  {
+   "id": "s8",
+   "who": "ayrton",
+   "en": "The new bridge is behind City Hall.",
+   "pt": "A ponte nova fica atrás da prefeitura."
+  },
+  {
+   "id": "s9",
+   "who": "lucas",
+   "en": "It is my duty to help.",
+   "pt": "É meu dever ajudar.",
+   "alt": [
+    "Helping is my duty."
+   ]
+  },
+  {
+   "id": "s10",
+   "who": "clara",
+   "en": "The hospital is between the bank and the school.",
+   "pt": "O hospital fica entre o banco e a escola."
+  }
+ ],
  "dialogues": [
   {
    "id": "d1",
-   "title": "Directions",
+   "title": "Clara está perdida",
    "vocab": [
-    "c1",
-    "c2",
-    "c3",
-    "c4",
-    "c5",
-    "c6"
-   ],
-   "lines": [
-    {
-     "who": "ayrton",
-     "en": "Excuse me, Captain. Where is the city hall?",
-     "pt": "Com licença, capitão. Onde fica a prefeitura?"
-    },
-    {
-     "who": "lucas",
-     "en": "Go straight ahead. Turn left at the corner.",
-     "pt": "Siga em frente. Vire à esquerda na esquina."
-    },
-    {
-     "who": "ayrton",
-     "en": "Is it far from here?",
-     "pt": "Fica longe daqui?"
-    },
-    {
-     "who": "lucas",
-     "en": "No, it is near. It is on your right.",
-     "pt": "Não, é perto. Fica à sua direita."
-    }
-   ]
-  },
-  {
-   "id": "d2",
-   "title": "Places in the city",
-   "vocab": [
-    "c7",
     "c8",
     "c9",
-    "c10",
-    "c11",
-    "c12"
+    "c10"
    ],
    "lines": [
     {
-     "who": "lucas",
-     "en": "This is a peaceful city. The church is near the school.",
-     "pt": "Esta é uma cidade pacífica. A igreja fica perto da escola."
-    },
-    {
-     "who": "ayrton",
-     "en": "I am building a new hospital next to the park.",
-     "pt": "Estou construindo um novo hospital ao lado do parque."
+     "who": "clara",
+     "en": "Excuse me, Sir. How do I get to City Hall?",
+     "pt": "Com licença, senhor. Como eu chego à prefeitura?"
     },
     {
      "who": "lucas",
-     "en": "The bank and the courthouse are on the same street.",
-     "pt": "O banco e o fórum ficam na mesma rua."
+     "en": "Go straight and turn left on the corner.",
+     "pt": "Siga em frente e vire à esquerda na esquina."
     },
     {
-     "who": "ayrton",
-     "en": "A good city needs order.",
-     "pt": "Uma boa cidade precisa de ordem."
-    }
-   ]
-  },
-  {
-   "id": "d3",
-   "title": "Our country",
-   "vocab": [
-    "c13",
-    "c14",
-    "c15",
-    "c16",
-    "c17",
-    "c18"
-   ],
-   "lines": [
-    {
-     "who": "lucas",
-     "en": "I am a soldier. I serve my country.",
-     "pt": "Sou soldado. Sirvo meu país."
-    },
-    {
-     "who": "ayrton",
-     "en": "I am a citizen. I respect our flag.",
-     "pt": "Sou cidadão. Respeito nossa bandeira."
+     "who": "clara",
+     "en": "Is it next to the church?",
+     "pt": "Fica ao lado da igreja?"
     },
     {
      "who": "lucas",
-     "en": "We stand for the anthem with respect.",
-     "pt": "Ficamos de pé com respeito durante o hino."
+     "en": "No, Ma'am. It is across from the park.",
+     "pt": "Não, senhora. Fica em frente ao parque."
     },
     {
-     "who": "ayrton",
-     "en": "We love our homeland.",
-     "pt": "Amamos nossa pátria."
-    }
-   ]
-  },
-  {
-   "id": "d4",
-   "title": "Civic duty",
-   "vocab": [
-    "c19",
-    "c20",
-    "c21",
-    "c22",
-    "c23",
-    "c24"
-   ],
-   "lines": [
-    {
-     "who": "lucas",
-     "en": "Duty comes before comfort.",
-     "pt": "O dever vem antes do conforto."
-    },
-    {
-     "who": "ayrton",
-     "en": "We obey the law, and we vote with responsibility.",
-     "pt": "Obedecemos à lei e votamos com responsabilidade."
+     "who": "clara",
+     "en": "Thank you very much, Officer.",
+     "pt": "Muito obrigada, oficial."
     },
     {
      "who": "lucas",
-     "en": "Order protects our freedom.",
-     "pt": "A ordem protege nossa liberdade."
-    },
-    {
-     "who": "ayrton",
-     "en": "Free men serve their country with honor.",
-     "pt": "Homens livres servem seu país com honra."
+     "en": "You're welcome. It is my duty to help.",
+     "pt": "De nada. É meu dever ajudar."
     }
    ]
   }
  ],
  "listening": {
-  "title": "A Praça",
+  "title": "O passeio da escola",
   "lines": [
    {
-    "who": "lucas",
-    "en": "Excuse me, Sir. Where is the city hall?",
-    "pt": "Com licença, senhor. Onde fica a prefeitura?"
+    "who": "gael",
+    "en": "Dad, where are we now?",
+    "pt": "Papai, onde estamos agora?"
    },
    {
-    "who": "ayrton",
-    "en": "Go straight and turn left at the flag.",
-    "pt": "Siga em frente e vire à esquerda na bandeira."
+    "who": "beto",
+    "en": "We are on Liberty Street, next to the bank.",
+    "pt": "Estamos na Rua da Liberdade, ao lado do banco."
    },
    {
-    "who": "lucas",
-    "en": "Thank you. Is the library near?",
-    "pt": "Obrigado. A biblioteca é perto?"
+    "who": "gael",
+    "en": "And where is the museum?",
+    "pt": "E onde fica o museu?"
    },
    {
-    "who": "ayrton",
-    "en": "Yes, it is next to the church.",
-    "pt": "Sim, fica ao lado da igreja."
+    "who": "beto",
+    "en": "Go straight. It is between two big trees.",
+    "pt": "Siga em frente. Fica entre duas árvores grandes."
    },
    {
-    "who": "lucas",
-    "en": "I serve my country, and I respect the law.",
-    "pt": "Eu sirvo ao meu país e respeito a lei."
+    "who": "gael",
+    "en": "Follow me, Dad! I know the way!",
+    "pt": "Siga-me, papai! Eu sei o caminho!"
    },
    {
-    "who": "ayrton",
-    "en": "That is an honorable duty, Sir.",
-    "pt": "Esse é um dever honroso, senhor."
+    "who": "beto",
+    "en": "Turn right, Captain, not left!",
+    "pt": "Vire à direita, capitão, não à esquerda!"
    }
   ],
   "questions": [
    {
-    "q": "Onde virar à esquerda?",
+    "q": "Onde eles estão no começo?",
     "options": [
-     "At the flag",
-     "At the bank",
-     "At the school"
+     "Ao lado do banco",
+     "Dentro do museu",
+     "Na escola"
     ],
-    "answer": "At the flag",
-    "lang": "en"
+    "answer": "Ao lado do banco",
+    "lang": "pt"
    },
    {
-    "q": "Onde fica a biblioteca?",
+    "q": "Onde fica o museu?",
     "options": [
-     "Next to the church",
-     "Behind the bank",
-     "Near the river"
+     "Entre duas árvores",
+     "Atrás da igreja",
+     "Na esquina"
     ],
-    "answer": "Next to the church",
-    "lang": "en"
+    "answer": "Entre duas árvores",
+    "lang": "pt"
    },
    {
-    "q": "O que Lucas faz?",
+    "q": "O que acontece no fim?",
     "options": [
-     "He serves his country",
-     "He sells cars",
-     "He teaches piano"
+     "Gael quase vira para o lado errado",
+     "Eles desistem do museu",
+     "Beto perde o Gael"
     ],
-    "answer": "He serves his country",
-    "lang": "en"
+    "answer": "Gael quase vira para o lado errado",
+    "lang": "pt"
    }
   ]
  },
  "chronicle": {
-  "title": "A Lição de História do Professor Beto",
-  "icon": "🏛️",
-  "intro": "Beto leva Gael e Laura a um museu e narra o heroísmo de quem defendeu a pátria.",
+  "title": "O Mapa de Papel",
+  "icon": "🗺️",
   "cast": [
-   "beto",
-   "gael",
-   "laura"
+   "ayrton",
+   "lucas"
   ],
+  "intro": "O celular do turista descarregou. Lucas tira do bolso uma coisa que nunca fica sem bateria.",
   "segments": [
    {
     "lines": [
      {
-      "who": "beto",
-      "en": "Gael, Laura, welcome to the museum. Look at this old flag.",
-      "pt": "Gael, Laura, bem-vindos ao museu. Olhem esta bandeira antiga."
+      "who": "ayrton",
+      "en": "Lucas, this man is lost. His phone is dead.",
+      "pt": "Lucas, este homem está perdido. O celular dele descarregou."
      },
      {
-      "who": "gael",
-      "en": "Dad, who carried this flag?",
-      "pt": "Pai, quem carregou esta bandeira?"
-     },
-     {
-      "who": "beto",
-      "en": "A brave soldier. He defended his country.",
-      "pt": "Um soldado corajoso. Ele defendeu o seu país."
+      "who": "lucas",
+      "en": "No problem. I always have a map.",
+      "pt": "Não tem problema. Eu sempre tenho um mapa."
      }
     ],
     "stop": {
      "kind": "deduce",
-     "q": "O que Beto vai contar?",
+     "q": "Por que o turista precisa de ajuda?",
      "options": [
-      "A story of a soldier who defended his country",
-      "A story about a cartoon",
-      "A story about shopping"
+      "O celular dele descarregou",
+      "Ele perdeu o ônibus",
+      "Ele está doente"
      ],
-     "answer": "A story of a soldier who defended his country",
-     "why": "Beto já disse que o soldado defendeu o país: é essa a história.",
-     "lang": "en"
+     "answer": "O celular dele descarregou",
+     "lang": "pt",
+     "why": "“His phone is dead”: o celular descarregou."
     }
    },
    {
     "lines": [
      {
-      "who": "beto",
-      "en": "The soldier was hurt, but he did not leave his post.",
-      "pt": "O soldado estava ferido, mas não abandonou o seu posto."
+      "who": "lucas",
+      "en": "You are here, Sir, next to the church.",
+      "pt": "O senhor está aqui, ao lado da igreja."
      },
      {
-      "who": "laura",
-      "en": "Daddy, was he afraid?",
-      "pt": "Papai, ele teve medo?"
-     },
-     {
-      "who": "beto",
-      "en": "Yes, but courage is acting rightly even when we are afraid.",
-      "pt": "Sim, mas coragem é agir corretamente mesmo quando temos medo."
-     }
-    ],
-    "stop": {
-     "kind": "moral",
-     "q": "O que é coragem, segundo Beto?",
-     "options": [
-      "Acting rightly even when afraid",
-      "Never feeling fear",
-      "Showing off to others"
-     ],
-     "answer": "Acting rightly even when afraid",
-     "why": "Coragem não é ausência de medo, é fazer o certo apesar dele.",
-     "lang": "en"
-    }
-   },
-   {
-    "lines": [
-     {
-      "who": "gael",
-      "en": "What did the soldier do after the war?",
-      "pt": "O que o soldado fez depois da guerra?"
-     },
-     {
-      "who": "beto",
-      "en": "He went home, worked hard, and raised his family.",
-      "pt": "Voltou para casa, trabalhou duro e criou a sua família."
-     }
-    ],
-    "stop": {
-     "kind": "deduce",
-     "q": "Como foi a vida do soldado depois da guerra?",
-     "options": [
-      "He returned home and worked honestly",
-      "He became rich by deceit",
-      "He left his family"
-     ],
-     "answer": "He returned home and worked honestly",
-     "why": "O herói também é o homem que volta e sustenta a família com trabalho honesto.",
-     "lang": "en"
-    }
-   },
-   {
-    "lines": [
-     {
-      "who": "laura",
-      "en": "I want to be brave like him.",
-      "pt": "Eu quero ser corajosa como ele."
-     },
-     {
-      "who": "beto",
-      "en": "Brave and kind, my little one. History teaches us who we are.",
-      "pt": "Corajosa e bondosa, minha pequena. A história nos ensina quem somos."
+      "who": "ayrton",
+      "en": "Go straight, and turn right on the corner.",
+      "pt": "Siga em frente e vire à direita na esquina."
      }
     ],
     "stop": {
      "kind": "complete",
-     "q": "Complete: “History teaches us who we ____.”",
+     "q": "Complete: “The hotel is ___ from the park.”",
      "options": [
-      "are",
-      "is",
-      "was"
+      "across",
+      "between",
+      "next"
      ],
-     "answer": "are",
-     "why": "“Who we are”: o verbo concorda com “we”.",
-     "lang": "en"
+     "answer": "across",
+     "lang": "en",
+     "why": "“Across from”: do outro lado da rua."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "lucas",
+      "en": "It is late, Sir. Follow me, please.",
+      "pt": "Está tarde, senhor. Siga-me, por favor."
+     },
+     {
+      "who": "ayrton",
+      "en": "Lucas, it is your day off.",
+      "pt": "Lucas, hoje é a sua folga."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Lucas ajuda mesmo no dia de folga. Por quê?",
+     "options": [
+      "Porque servir é parte de quem ele é",
+      "Porque o turista vai pagar",
+      "Porque não tem o que fazer"
+     ],
+     "answer": "Porque servir é parte de quem ele é",
+     "lang": "pt",
+     "why": "O dever de um bom cidadão não tira folga."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "lucas",
+      "en": "Here is your hotel, Sir. Good night.",
+      "pt": "Aqui está o seu hotel, senhor. Boa noite."
+     },
+     {
+      "who": "lucas",
+      "en": "Please, keep the map.",
+      "pt": "Por favor, fique com o mapa."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que Lucas dá ao turista no fim?",
+     "options": [
+      "O mapa",
+      "O celular",
+      "Dinheiro"
+     ],
+     "answer": "O mapa",
+     "lang": "pt",
+     "why": "“Keep the map”: fique com o mapa."
     }
    }
   ]
  },
  "roleplay": {
   "who": "lucas",
-  "ask": "Where is the library?",
-  "askPt": "Onde fica a biblioteca?",
-  "model": "The library is next to the church.",
-  "modelPt": "A biblioteca fica ao lado da igreja.",
+  "ask": "Good afternoon! Are you lost?",
+  "askPt": "Boa tarde! Você está perdido?",
+  "model": "Yes, Sir. How do I get to the museum?",
+  "modelPt": "Sim, senhor. Como eu chego ao museu?",
   "accept": [
-   "The library is next to the church.",
-   "It is next to the church."
+   "Yes, Sir. How do I get to the museum?",
+   "Yes, I am. How do I get to the church?",
+   "How do I get to City Hall?"
+  ],
+  "turns": [
+   {
+    "ask": "Go straight and turn left. It is next to the bank.",
+    "askPt": "Siga em frente e vire à esquerda. Fica ao lado do banco.",
+    "model": "Straight and left. Thank you, Officer.",
+    "modelPt": "Em frente e à esquerda. Obrigado, oficial.",
+    "accept": [
+     "Straight and left. Thank you, Officer.",
+     "Thank you very much.",
+     "Go straight and turn left. Thank you."
+    ]
+   },
+   {
+    "ask": "Is it your first day in our city?",
+    "askPt": "É o seu primeiro dia na nossa cidade?",
+    "model": "Yes, it is. It is a beautiful city.",
+    "modelPt": "É, sim. É uma cidade bonita.",
+    "accept": [
+     "Yes, it is. It is a beautiful city.",
+     "Yes, it is.",
+     "Yes, it is my first day."
+    ]
+   }
   ]
  },
  "wisdom": "w08",
  "tips": [
   "r_sound",
-  "final_consonant",
-  "short_i"
+  "s_cluster",
+  "final_consonant"
  ],
  "pnl": {
-  "identity": "Quem estuda todos os dias, como você, constrói com as próprias mãos o futuro da sua família.",
-  "presupposition": "Quando você concluir o Checkpoint de Honra deste nível, “Direções, Cidade e Dever Cívico” vai fazer parte do seu inglês de todos os dias.",
+  "identity": "Você é o tipo de pessoa que para o que está fazendo para ajudar quem está perdido.",
+  "presupposition": "Quando você andar pela cidade hoje, vai se pegar pensando: “Turn left, go straight.”",
   "futurePacing": [
-   "Feche os olhos por um instante e respire fundo.",
-   "Imagine-se usando o que aprendeu em “Direções, Cidade e Dever Cívico” numa conversa real, com calma e segurança.",
-   "Ouça a sua própria voz, firme e clara, e veja o respeito no olhar de quem escuta.",
-   "Sinta a satisfação de quem constrói o próprio legado, um nível de cada vez."
+   "Imagine um turista com o mapa nas mãos e a dúvida no rosto.",
+   "Aponte o caminho: “Go straight and turn right.”",
+   "Veja o alívio dele: você fez diferença."
   ]
  },
  "lessons": [
   {
    "slot": 1,
    "type": "fundamento",
-   "title": "Vocabulário: Directions",
-   "objective": "Conhecer os novos blocos de expressão do nível, com áudio normal e devagar.",
-   "intro": "Quando você concluir estes 3 minutos, estes novos blocos de expressão já vão soar familiares.",
+   "title": "À esquerda ou à direita?",
+   "objective": "Pedir e dar direções na cidade.",
+   "intro": "Quando você concluir estes 3 minutos, nenhum turista vai ficar perdido perto de você.",
    "steps": [
     {
      "kind": "learn",
@@ -506,6 +420,23 @@
      "ref": "c3"
     },
     {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Um turista quer chegar à igreja. O que ele pergunta?",
+     "options": [
+      "How do I get to the church?",
+      "How do I do the church?",
+      "What time is the church?"
+     ],
+     "answer": "How do I get to the church?",
+     "explain": "“How do I get to…?” pede o caminho.",
+     "speak": "How do I get to the church?"
+    },
+    {
      "kind": "learn",
      "ref": "c4"
     },
@@ -514,50 +445,125 @@
      "ref": "c5"
     },
     {
-     "kind": "learn",
-     "ref": "c6"
-    },
-    {
-     "kind": "choose",
-     "ref": "c1",
-     "dir": "en-pt"
-    },
-    {
      "kind": "listen",
-     "ref": "c2"
+     "ref": "c4"
     },
     {
      "kind": "choose",
-     "ref": "c3",
-     "dir": "pt-en"
-    },
-    {
-     "kind": "choose",
-     "ref": "c4",
+     "ref": "c5",
      "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "A farmácia fica do outro lado da rua do parque. Como você diz?",
+     "options": [
+      "It is across from the park",
+      "It is next the park",
+      "It is on the park"
+     ],
+     "answer": "It is across from the park",
+     "explain": "Do outro lado: “across from”.",
+     "speak": "It is across from the park"
     }
    ]
   },
   {
    "slot": 2,
    "type": "construcao",
-   "title": "Gramática em ação",
-   "objective": "Montar frases do nível e aplicar a gramática em contexto.",
-   "intro": "Quando você montar a última frase, vai perceber como a gramática fica simples na prática.",
+   "title": "Onde fica?",
+   "objective": "Localizar lugares com “next to”, “across from” e “between”.",
+   "intro": "Quando você pensar no seu bairro, vai começar a vê-lo com placas em inglês.",
    "steps": [
     {
      "kind": "note",
-     "title": "Gramática do nível",
-     "body": "Direções, lugares da cidade, instituições, símbolos nacionais, deveres cívicos.\nObserve como as frases abaixo aplicam isso:",
+     "title": "Dar direções",
+     "body": "Use o verbo puro: Go straight. Turn left. Turn right.\nOnde fica?\nnext to = ao lado de · across from = em frente a\nbehind = atrás de · between = entre\non the corner = na esquina",
      "examples": [
-      "d1.0",
-      "d2.0"
+      "s3",
+      "s5",
+      "s1"
      ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
     },
     {
      "kind": "learn",
      "ref": "c7"
     },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "to",
+     "options": [
+      "to",
+      "of",
+      "at"
+     ],
+     "explain": "“Next to”: ao lado de."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "on",
+     "options": [
+      "on",
+      "in",
+      "at"
+     ],
+     "explain": "Na esquina: “on the corner”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "left",
+     "options": [
+      "left",
+      "late",
+      "lost"
+     ],
+     "explain": "Direções: “left” é esquerda."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O passeio da escola",
+   "objective": "Entender uma conversa inteira só pelo ouvido.",
+   "intro": "Quando você ouvir a conversa pela segunda vez, vai entender muito mais do que imagina.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s6"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Clara está perdida",
+   "objective": "Acompanhar o diálogo e responder no momento certo.",
+   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
+   "dialogue": "d1",
+   "steps": [
     {
      "kind": "learn",
      "ref": "c8"
@@ -571,119 +577,57 @@
      "ref": "c10"
     },
     {
-     "kind": "learn",
-     "ref": "c11"
-    },
-    {
-     "kind": "learn",
-     "ref": "c12"
-    },
-    {
-     "kind": "bank",
-     "ref": "d1.0",
-     "dir": "pt-en"
+     "kind": "next",
+     "ref": "d1.3"
     },
     {
      "kind": "bank",
      "ref": "d1.1",
-     "dir": "en-pt"
-    },
-    {
-     "kind": "bank",
-     "ref": "d2.0",
-     "dir": "pt-en"
-    }
-   ]
-  },
-  {
-   "slot": 3,
-   "type": "escuta",
-   "title": "Estação de Escuta: A Praça",
-   "objective": "Entender a conversa só pelo ouvido e captar os detalhes.",
-   "intro": "Quando você ouvir o diálogo pela segunda vez, vai entender muito mais do que imagina.",
-   "steps": [
-    {
-     "kind": "questions"
-    },
-    {
-     "kind": "dictation",
-     "ref": "l.2"
-    },
-    {
-     "kind": "dictation",
-     "ref": "l.5"
-    }
-   ]
-  },
-  {
-   "slot": 4,
-   "type": "dialogo",
-   "title": "Diálogo: Our country",
-   "objective": "Acompanhar a conversa da família e prever a próxima fala.",
-   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
-   "steps": [
-    {
-     "kind": "next",
-     "ref": "d3.1"
-    },
-    {
-     "kind": "next",
-     "ref": "d3.3"
-    },
-    {
-     "kind": "bank",
-     "ref": "d3.2",
      "dir": "pt-en"
     },
     {
      "kind": "listen",
-     "ref": "d3.0"
+     "ref": "d1.0"
     },
     {
      "kind": "choose",
-     "ref": "c13",
-     "dir": "en-pt"
-    },
-    {
-     "kind": "choose",
-     "ref": "c14",
+     "ref": "c8",
      "dir": "pt-en"
     }
-   ],
-   "dialogue": "d3"
+   ]
   },
   {
    "slot": 5,
    "type": "fala",
    "title": "Fale com clareza",
-   "objective": "Falar com precisão, palavra por palavra.",
+   "objective": "Falar com clareza, palavra por palavra, e conversar em inglês.",
    "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
    "steps": [
     {
      "kind": "note",
-     "title": "Micro-dica: O R americano",
-     "body": "Ouça cada frase devagar (🐢) antes de falar. Toque nas palavras douradas ou vermelhas do resultado para ver a dica certa para você.",
-     "tip": "r_sound"
+     "title": "Micro-dica de pronúncia",
+     "body": "“Street”, “straight” e “school” começam direto no S, sem “e” na frente: “strít”, “strêit”, “skúl”.",
+     "tip": "s_cluster"
     },
     {
      "kind": "speak",
-     "ref": "c20"
+     "ref": "c1"
     },
     {
      "kind": "speak",
-     "ref": "d1.2"
+     "ref": "s2"
     },
     {
      "kind": "speak",
-     "ref": "d2.3"
+     "ref": "s3"
     },
     {
      "kind": "speak",
-     "ref": "d3.3"
+     "ref": "s4"
     },
     {
      "kind": "speak",
-     "ref": "d4.0"
+     "ref": "s5"
     },
     {
      "kind": "roleplay"
@@ -693,52 +637,38 @@
   {
    "slot": 6,
    "type": "escrita",
-   "title": "Escrita e tradução",
-   "objective": "Traduzir com cada vez menos dicas.",
-   "intro": "Quando você escrever a última frase sem dicas, vai saber que este conteúdo já é seu.",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
    "steps": [
     {
-     "kind": "learn",
-     "ref": "c19"
-    },
-    {
-     "kind": "learn",
-     "ref": "c20"
-    },
-    {
-     "kind": "learn",
-     "ref": "c21"
-    },
-    {
-     "kind": "learn",
-     "ref": "c22"
-    },
-    {
-     "kind": "learn",
-     "ref": "c23"
-    },
-    {
-     "kind": "learn",
-     "ref": "c24"
-    },
-    {
      "kind": "bank",
-     "ref": "d4.0",
+     "ref": "s8",
      "dir": "pt-en"
     },
     {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "en-pt"
+    },
+    {
      "kind": "write",
-     "ref": "d4.2",
+     "ref": "s9",
      "hint": "first"
     },
     {
      "kind": "write",
-     "ref": "d4.3",
+     "ref": "s2",
      "hint": "first"
     },
     {
      "kind": "write",
-     "ref": "d1.3",
+     "ref": "s5",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
      "hint": "none"
     }
    ]
@@ -747,8 +677,8 @@
    "slot": 7,
    "type": "intercalacao",
    "title": "Tudo junto",
-   "objective": "Misturar o tema atual com conteúdos de níveis anteriores.",
-   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
    "steps": [
     {
      "kind": "interleave",
@@ -759,16 +689,16 @@
   {
    "slot": 8,
    "type": "cronica",
-   "title": "A Lição de História do Professor Beto",
-   "objective": "Viver a cena e escolher a fala ou a atitude certa em cada parada.",
-   "intro": "Quando chegar cada ponto de parada, você vai escolher como alguém que pensa antes de agir.",
+   "title": "O Mapa de Papel",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
    "steps": []
   },
   {
    "slot": 9,
    "type": "revisao",
    "title": "Revisão cirúrgica",
-   "objective": "Reforçar o que está mais perto de ser esquecido.",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
    "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
    "steps": [
     {
@@ -786,37 +716,51 @@
    "steps": [
     {
      "kind": "listen",
-     "ref": "c21"
+     "ref": "c3"
     },
     {
-     "kind": "question",
-     "index": 1
+     "kind": "context",
+     "q": "Um turista precisa seguir reto e virar à direita. O que você diz?",
+     "options": [
+      "Go straight and turn right.",
+      "Go right and turn straight.",
+      "Turn and go late."
+     ],
+     "answer": "Go straight and turn right.",
+     "explain": "“Go straight” é seguir em frente; “right” é direita.",
+     "speak": "Go straight and turn right."
+    },
+    {
+     "kind": "fill",
+     "ref": "s10",
+     "blank": "between",
+     "options": [
+      "between",
+      "behind",
+      "next"
+     ],
+     "explain": "Entre duas coisas: “between… and…”."
     },
     {
      "kind": "dictation",
-     "ref": "l.3"
+     "ref": "s9"
     },
     {
      "kind": "bank",
-     "ref": "d4.1",
+     "ref": "s10",
      "dir": "pt-en"
     },
     {
      "kind": "write",
-     "ref": "d2.1",
+     "ref": "s6",
      "hint": "none"
     },
     {
      "kind": "speak",
-     "ref": "d2.2"
+     "ref": "s8"
     },
     {
      "kind": "roleplay"
-    },
-    {
-     "kind": "choose",
-     "ref": "c11",
-     "dir": "en-pt"
     }
    ]
   }

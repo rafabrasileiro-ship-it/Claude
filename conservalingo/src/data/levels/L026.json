@@ -1,0 +1,769 @@
+{
+ "id": "L026",
+ "number": 26,
+ "origin": "autoral",
+ "title": "Rotina Escolar",
+ "grammar": "Revisão da Era 1 na escola: can, have to, there is, Simple Present e imperativos gentis.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Open your books",
+   "pt": "Abram os livros"
+  },
+  {
+   "id": "c2",
+   "en": "Raise your hand",
+   "pt": "Levante a mão"
+  },
+  {
+   "id": "c3",
+   "en": "May I go to the restroom?",
+   "pt": "Posso ir ao banheiro?",
+   "note": "Nos EUA, na escola, diz-se “restroom”."
+  },
+  {
+   "id": "c4",
+   "en": "I don't understand",
+   "pt": "Eu não entendo"
+  },
+  {
+   "id": "c5",
+   "en": "How do you spell it?",
+   "pt": "Como se soletra?"
+  },
+  {
+   "id": "c6",
+   "en": "my classmates",
+   "pt": "meus colegas de classe"
+  },
+  {
+   "id": "c7",
+   "en": "The answer is correct",
+   "pt": "A resposta está certa"
+  },
+  {
+   "id": "c8",
+   "en": "recess",
+   "pt": "recreio"
+  },
+  {
+   "id": "c9",
+   "en": "my favorite subject",
+   "pt": "minha matéria favorita"
+  },
+  {
+   "id": "c10",
+   "en": "homework",
+   "pt": "lição de casa",
+   "note": "Não tem plural: “a lot of homework”."
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "beto",
+   "en": "Open your books to page ten.",
+   "pt": "Abram os livros na página dez."
+  },
+  {
+   "id": "s2",
+   "who": "gael",
+   "en": "May I go to the restroom, Sir?",
+   "pt": "Posso ir ao banheiro, senhor?"
+  },
+  {
+   "id": "s3",
+   "who": "arthur",
+   "en": "I don't understand this question.",
+   "pt": "Eu não entendo esta pergunta."
+  },
+  {
+   "id": "s4",
+   "who": "miguel",
+   "en": "How do you spell “friend”?",
+   "pt": "Como se soletra “friend”?"
+  },
+  {
+   "id": "s5",
+   "who": "davi",
+   "en": "My favorite subject is history.",
+   "pt": "Minha matéria favorita é história.",
+   "alt": [
+    "History is my favorite subject."
+   ]
+  },
+  {
+   "id": "s6",
+   "who": "noah",
+   "en": "There are twenty students in my class.",
+   "pt": "Há vinte alunos na minha classe."
+  },
+  {
+   "id": "s7",
+   "who": "theo",
+   "en": "Raise your hand before you speak.",
+   "pt": "Levante a mão antes de falar."
+  },
+  {
+   "id": "s8",
+   "who": "cecilia",
+   "en": "I play with my classmates at recess.",
+   "pt": "Eu brinco com meus colegas no recreio."
+  },
+  {
+   "id": "s9",
+   "who": "miguel",
+   "en": "The answer is correct, Arthur!",
+   "pt": "A resposta está certa, Arthur!"
+  },
+  {
+   "id": "s10",
+   "who": "arthur",
+   "en": "I have a lot of homework today.",
+   "pt": "Tenho muita lição de casa hoje."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "A pergunta difícil",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "beto",
+     "en": "Good morning, class. Open your books, please.",
+     "pt": "Bom dia, turma. Abram os livros, por favor."
+    },
+    {
+     "who": "gael",
+     "en": "Sir, may I ask a question?",
+     "pt": "Senhor, posso fazer uma pergunta?"
+    },
+    {
+     "who": "beto",
+     "en": "Yes, Gael. Raise your hand first!",
+     "pt": "Sim, Gael. Levante a mão primeiro!"
+    },
+    {
+     "who": "gael",
+     "en": "I am sorry. I don't understand this word.",
+     "pt": "Desculpe. Não entendo esta palavra."
+    },
+    {
+     "who": "beto",
+     "en": "Good question! How do you spell it, class?",
+     "pt": "Boa pergunta! Como se soletra, turma?"
+    },
+    {
+     "who": "miguel",
+     "en": "H-O-N-O-R. Honor!",
+     "pt": "H-O-N-O-R. Honor!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O recreio",
+  "lines": [
+   {
+    "who": "cecilia",
+    "en": "Hi! Are you new in our school?",
+    "pt": "Oi! Você é nova na nossa escola?"
+   },
+   {
+    "who": "heloisa",
+    "en": "Yes. I don't know my classmates.",
+    "pt": "Sou. Eu não conheço os meus colegas."
+   },
+   {
+    "who": "cecilia",
+    "en": "Now you know me! I am Cecília.",
+    "pt": "Agora você me conhece! Eu sou a Cecília."
+   },
+   {
+    "who": "heloisa",
+    "en": "What is your favorite subject?",
+    "pt": "Qual é a sua matéria favorita?"
+   },
+   {
+    "who": "cecilia",
+    "en": "Recess!",
+    "pt": "O recreio!"
+   },
+   {
+    "who": "heloisa",
+    "en": "Me too!",
+    "pt": "A minha também!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Quem é nova na escola?",
+    "options": [
+     "Heloísa",
+     "Cecília",
+     "A professora"
+    ],
+    "answer": "Heloísa",
+    "lang": "pt"
+   },
+   {
+    "q": "Qual é a “matéria” favorita de Cecília?",
+    "options": [
+     "O recreio",
+     "História",
+     "Matemática"
+    ],
+    "answer": "O recreio",
+    "lang": "pt"
+   },
+   {
+    "q": "Como termina a conversa?",
+    "options": [
+     "As duas ficam amigas",
+     "Elas brigam",
+     "Heloísa vai embora"
+    ],
+    "answer": "As duas ficam amigas",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Prova de História",
+  "icon": "📝",
+  "cast": [
+   "beto",
+   "arthur"
+  ],
+  "intro": "Arthur esqueceu de estudar. A folha de respostas do colega está bem à vista.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "Good luck, class. You have thirty minutes.",
+      "pt": "Boa sorte, turma. Vocês têm trinta minutos."
+     },
+     {
+      "who": "arthur",
+      "en": "Oh, no. I don't know question five.",
+      "pt": "Ah, não. Eu não sei a questão cinco."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Qual é o problema de Arthur?",
+     "options": [
+      "Ele não sabe uma resposta",
+      "Ele perdeu o lápis",
+      "Ele chegou atrasado"
+     ],
+     "answer": "Ele não sabe uma resposta",
+     "lang": "pt",
+     "why": "“I don't know question five.”"
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "arthur",
+      "en": "Miguel's answers are right there.",
+      "pt": "As respostas do Miguel estão bem ali."
+     },
+     {
+      "who": "arthur",
+      "en": "No. They are not my answers.",
+      "pt": "Não. Elas não são as minhas respostas."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que Arthur escolheu?",
+     "options": [
+      "Uma nota honesta",
+      "Uma nota alta",
+      "Sair da sala"
+     ],
+     "answer": "Uma nota honesta",
+     "lang": "pt",
+     "why": "A prova mais importante não estava no papel."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "Arthur, question five is empty.",
+      "pt": "Arthur, a questão cinco está em branco."
+     },
+     {
+      "who": "arthur",
+      "en": "I don't know it, Sir. I have to study more.",
+      "pt": "Eu não sei, senhor. Tenho que estudar mais."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Beto quer ajudar. Complete: “Can you ___ to my office at recess?”",
+     "options": [
+      "come",
+      "comes",
+      "coming"
+     ],
+     "answer": "come",
+     "lang": "en",
+     "why": "Depois de “can”, verbo puro: “come”."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "Nine correct answers, and one honest answer.",
+      "pt": "Nove respostas certas e uma resposta honesta."
+     },
+     {
+      "who": "arthur",
+      "en": "Is honest a good grade, Sir?",
+      "pt": "Honesto é uma boa nota, senhor?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que Beto valorizou?",
+     "options": [
+      "A honestidade de Arthur",
+      "A letra bonita",
+      "A rapidez"
+     ],
+     "answer": "A honestidade de Arthur",
+     "lang": "pt",
+     "why": "Uma nota se recupera na prova seguinte; a honra, não."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "beto",
+  "ask": "Good morning! Do you have a question?",
+  "askPt": "Bom dia! Você tem uma pergunta?",
+  "model": "Yes, Sir. I don't understand this word.",
+  "modelPt": "Sim, senhor. Não entendo esta palavra.",
+  "accept": [
+   "Yes, Sir. I don't understand this word.",
+   "Yes, I don't understand.",
+   "Yes, how do you spell it?"
+  ],
+  "turns": [
+   {
+    "ask": "Good question. What is your favorite subject?",
+    "askPt": "Boa pergunta. Qual é a sua matéria favorita?",
+    "model": "My favorite subject is history.",
+    "modelPt": "Minha matéria favorita é história.",
+    "accept": [
+     "My favorite subject is history.",
+     "My favorite subject is English.",
+     "I like math.",
+     "History."
+    ]
+   },
+   {
+    "ask": "Excellent! Do you have homework today?",
+    "askPt": "Excelente! Você tem lição de casa hoje?",
+    "model": "Yes, I have a lot of homework.",
+    "modelPt": "Sim, tenho muita lição de casa.",
+    "accept": [
+     "Yes, I have a lot of homework.",
+     "Yes, I do.",
+     "No, I don't."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w05",
+ "tips": [
+  "s_cluster",
+  "tion",
+  "final_consonant"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que prefere uma nota honesta a um elogio emprestado.",
+  "presupposition": "Quando você abrir a Era 2, vai perceber que já conversa, pergunta e agradece em inglês.",
+  "futurePacing": [
+   "Olhe para trás: vinte e seis níveis de casa, trabalho e respeito.",
+   "Diga em voz alta: “I can speak English every day.”",
+   "Sinta orgulho. O alicerce está pronto."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Na sala de aula",
+   "objective": "Usar as frases que todo bom aluno precisa.",
+   "intro": "Quando você concluir estes 3 minutos, vai poder assistir a uma aula em inglês.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Você não entendeu a explicação. O que diz ao professor?",
+     "options": [
+      "I don't understand, Sir",
+      "I am not here, Sir",
+      "It is recess, Sir"
+     ],
+     "answer": "I don't understand, Sir",
+     "explain": "Dizer que não entendeu é coragem, não fraqueza.",
+     "speak": "I don't understand, Sir"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Antes de falar na aula, o que você faz?",
+     "options": [
+      "Raise your hand",
+      "Raise the flag",
+      "Close your eyes"
+     ],
+     "answer": "Raise your hand",
+     "explain": "“Raise your hand”: levante a mão.",
+     "speak": "Raise your hand"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Pergunte sem medo",
+   "objective": "Dizer que não entendeu e pedir ajuda com educação.",
+   "intro": "Quando você fizer a primeira pergunta, vai descobrir que metade da turma tinha a mesma dúvida.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "As frases da sala de aula",
+     "body": "I don't understand. = Eu não entendo. (sem vergonha de dizer!)\nHow do you spell it? = Como se soletra?\nMay I…? = Posso…?\nCan you help me? = Você pode me ajudar?\nPerguntar é a maneira mais rápida de aprender.",
+     "examples": [
+      "s3",
+      "s6",
+      "s2"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "don't",
+     "options": [
+      "don't",
+      "doesn't",
+      "am not"
+     ],
+     "explain": "Com “I”: “I don't understand”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "are",
+     "options": [
+      "are",
+      "is",
+      "be"
+     ],
+     "explain": "Vinte alunos: “There are”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "May",
+     "options": [
+      "May",
+      "Must",
+      "Do"
+     ],
+     "explain": "Pedido respeitoso: “May I…?”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O recreio",
+   "objective": "Reconhecer no ouvido as expressões que você já viu.",
+   "intro": "Quando a primeira frase conhecida aparecer, o resto da conversa vai se abrir para você.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "A pergunta difícil",
+   "objective": "Entrar na conversa e montar as falas principais.",
+   "intro": "Quando as palavras surgirem uma a uma, deixe a melodia da frase guiar você.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Treinar os sons difíceis e manter uma conversa curta.",
+   "intro": "Quando a boca aprender o caminho, a frase vai sair inteira, sem esforço.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“School”, “student” e “spell” começam no S puro. Pense numa cobra: “ssskúl”, “ssstiúdent”, “ssspél”.",
+     "tip": "s_cluster"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Prova de História",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Você não sabe como se escreve uma palavra. O que pergunta?",
+     "options": [
+      "How do you spell it?",
+      "How much is it?",
+      "Where do you spell it?"
+     ],
+     "answer": "How do you spell it?",
+     "explain": "“Spell” é soletrar.",
+     "speak": "How do you spell it?"
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "How",
+     "options": [
+      "How",
+      "What",
+      "Who"
+     ],
+     "explain": "Como se soletra: “How do you spell…?”"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s8"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

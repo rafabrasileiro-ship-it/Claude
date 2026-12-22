@@ -1,501 +1,423 @@
 {
  "id": "L002",
  "number": 2,
- "origin": "adaptado",
+ "origin": "autoral",
  "title": "Apresentações, Verbo to be e Cortesia",
- "grammar": "Cumprimentos formais, apresentações respeitosas, títulos de tratamento, verbo to be no presente.",
+ "grammar": "Apresentar-se e apresentar alguém: My name is…, I am…, This is…; a forma curta I'm.",
  "chunks": [
   {
    "id": "c1",
-   "en": "Good morning",
-   "pt": "Bom dia"
-  },
-  {
-   "id": "c2",
-   "en": "Good afternoon",
-   "pt": "Boa tarde"
-  },
-  {
-   "id": "c3",
-   "en": "Good evening",
-   "pt": "Boa noite"
-  },
-  {
-   "id": "c4",
-   "en": "Sir",
-   "pt": "Senhor"
-  },
-  {
-   "id": "c5",
-   "en": "Ma'am",
-   "pt": "Senhora"
-  },
-  {
-   "id": "c6",
-   "en": "Goodbye",
-   "pt": "Adeus"
-  },
-  {
-   "id": "c7",
    "en": "My name is",
    "pt": "Meu nome é"
   },
   {
-   "id": "c8",
+   "id": "c2",
    "en": "Nice to meet you",
-   "pt": "Prazer em conhecê-lo"
+   "pt": "Prazer em conhecer você",
+   "note": "Só no primeiro encontro. Depois, use “Nice to see you”."
+  },
+  {
+   "id": "c3",
+   "en": "This is my wife",
+   "pt": "Esta é minha esposa",
+   "note": "“This is…” serve para apresentar qualquer pessoa."
+  },
+  {
+   "id": "c4",
+   "en": "my husband",
+   "pt": "meu marido"
+  },
+  {
+   "id": "c5",
+   "en": "What is your name?",
+   "pt": "Qual é o seu nome?"
+  },
+  {
+   "id": "c6",
+   "en": "Where are you from?",
+   "pt": "De onde você é?"
+  },
+  {
+   "id": "c7",
+   "en": "I am from Brazil",
+   "pt": "Eu sou do Brasil",
+   "note": "“From” indica origem."
+  },
+  {
+   "id": "c8",
+   "en": "our new neighbors",
+   "pt": "nossos novos vizinhos"
   },
   {
    "id": "c9",
-   "en": "Mister",
-   "pt": "Senhor (título)"
+   "en": "Welcome",
+   "pt": "Bem-vindo / Bem-vinda",
+   "note": "Igual para homem, mulher, um ou vários."
   },
   {
    "id": "c10",
-   "en": "Miss",
-   "pt": "Senhorita"
-  },
-  {
-   "id": "c11",
-   "en": "Doctor",
-   "pt": "Doutor"
-  },
-  {
-   "id": "c12",
-   "en": "Welcome",
-   "pt": "Bem-vindo"
-  },
-  {
-   "id": "c13",
-   "en": "I am",
-   "pt": "Eu sou / estou"
-  },
-  {
-   "id": "c14",
-   "en": "You are",
-   "pt": "Você é / está"
-  },
-  {
-   "id": "c15",
-   "en": "He is",
-   "pt": "Ele é / está"
-  },
-  {
-   "id": "c16",
-   "en": "She is",
-   "pt": "Ela é / está"
-  },
-  {
-   "id": "c17",
-   "en": "We are",
-   "pt": "Nós somos / estamos"
-  },
-  {
-   "id": "c18",
-   "en": "They are",
-   "pt": "Eles são / estão"
-  },
-  {
-   "id": "c19",
-   "en": "Please",
-   "pt": "Por favor"
-  },
-  {
-   "id": "c20",
-   "en": "Thank you",
-   "pt": "Obrigado"
-  },
-  {
-   "id": "c21",
-   "en": "You are welcome",
-   "pt": "De nada"
-  },
-  {
-   "id": "c22",
-   "en": "Excuse me",
-   "pt": "Com licença"
-  },
-  {
-   "id": "c23",
-   "en": "I am sorry",
-   "pt": "Sinto muito"
-  },
-  {
-   "id": "c24",
-   "en": "With pleasure",
-   "pt": "Com prazer"
+   "en": "Please, come in",
+   "pt": "Por favor, entre"
   }
  ],
- "sentences": [],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "lucas",
+   "en": "My name is Lucas.",
+   "pt": "Meu nome é Lucas.",
+   "alt": [
+    "I am Lucas."
+   ]
+  },
+  {
+   "id": "s2",
+   "who": "alice",
+   "en": "I am from Brazil.",
+   "pt": "Eu sou do Brasil.",
+   "alt": [
+    "I come from Brazil."
+   ]
+  },
+  {
+   "id": "s3",
+   "who": "lucas",
+   "en": "This is my wife, Alice.",
+   "pt": "Esta é minha esposa, Alice."
+  },
+  {
+   "id": "s4",
+   "who": "helena",
+   "en": "Nice to meet you, Alice.",
+   "pt": "Prazer em conhecer você, Alice.",
+   "alt": [
+    "It is nice to meet you, Alice.",
+    "Pleased to meet you, Alice."
+   ]
+  },
+  {
+   "id": "s5",
+   "who": "ayrton",
+   "en": "What is your name, Sir?",
+   "pt": "Qual é o seu nome, senhor?"
+  },
+  {
+   "id": "s6",
+   "who": "alice",
+   "en": "Where are you from, Helena?",
+   "pt": "De onde você é, Helena?"
+  },
+  {
+   "id": "s7",
+   "who": "helena",
+   "en": "Ayrton is my husband.",
+   "pt": "Ayrton é meu marido."
+  },
+  {
+   "id": "s8",
+   "who": "ayrton",
+   "en": "You are our new neighbors.",
+   "pt": "Vocês são nossos novos vizinhos."
+  },
+  {
+   "id": "s9",
+   "who": "helena",
+   "en": "Welcome! Please, come in.",
+   "pt": "Bem-vindos! Por favor, entrem."
+  },
+  {
+   "id": "s10",
+   "who": "lucas",
+   "en": "We are your neighbors, and we are from Brazil.",
+   "pt": "Nós somos seus vizinhos e somos do Brasil."
+  }
+ ],
  "dialogues": [
   {
    "id": "d1",
-   "title": "Good morning, Sir",
+   "title": "Os novos vizinhos",
    "vocab": [
-    "c1",
-    "c2",
-    "c3",
-    "c4",
-    "c5",
-    "c6"
-   ],
-   "lines": [
-    {
-     "who": "alice",
-     "en": "Good morning, Sir.",
-     "pt": "Bom dia, senhor."
-    },
-    {
-     "who": "ayrton",
-     "en": "Good morning, Ma'am. You are on time.",
-     "pt": "Bom dia, senhora. A senhora está pontual."
-    },
-    {
-     "who": "alice",
-     "en": "Punctuality is a form of respect.",
-     "pt": "A pontualidade é uma forma de respeito."
-    },
-    {
-     "who": "ayrton",
-     "en": "Indeed. Good afternoon, and goodbye.",
-     "pt": "De fato. Boa tarde e adeus."
-    }
-   ]
-  },
-  {
-   "id": "d2",
-   "title": "Nice to meet you",
-   "vocab": [
-    "c7",
     "c8",
     "c9",
-    "c10",
-    "c11",
-    "c12"
+    "c10"
    ],
    "lines": [
     {
      "who": "ayrton",
-     "en": "My name is Ayrton. I am an engineer.",
-     "pt": "Meu nome é Ayrton. Sou engenheiro."
+     "en": "Good evening. What is your name?",
+     "pt": "Boa noite. Qual é o seu nome?"
+    },
+    {
+     "who": "lucas",
+     "en": "My name is Lucas, Sir. This is my wife, Alice.",
+     "pt": "Meu nome é Lucas, senhor. Esta é minha esposa, Alice."
     },
     {
      "who": "alice",
-     "en": "Nice to meet you, Mister Ayrton. I am Alice.",
-     "pt": "Prazer em conhecê-lo, senhor Ayrton. Sou Alice."
+     "en": "Nice to meet you, Sir.",
+     "pt": "Prazer em conhecer o senhor."
     },
     {
      "who": "ayrton",
-     "en": "Welcome to our meeting, Doctor Alice.",
-     "pt": "Bem-vinda à nossa reunião, doutora Alice."
+     "en": "Nice to meet you, Alice. This is Helena, my wife.",
+     "pt": "Prazer em conhecer você, Alice. Esta é Helena, minha esposa."
     },
     {
-     "who": "alice",
-     "en": "Thank you. The pleasure is mine.",
-     "pt": "Obrigada. O prazer é meu."
-    }
-   ]
-  },
-  {
-   "id": "d3",
-   "title": "I am, you are",
-   "vocab": [
-    "c13",
-    "c14",
-    "c15",
-    "c16",
-    "c17",
-    "c18"
-   ],
-   "lines": [
-    {
-     "who": "alice",
-     "en": "I am a lawyer. You are an engineer.",
-     "pt": "Sou advogada. Você é engenheiro."
+     "who": "helena",
+     "en": "Welcome! Where are you from?",
+     "pt": "Bem-vindos! De onde vocês são?"
     },
     {
-     "who": "ayrton",
-     "en": "Yes. He is a soldier, and she is a teacher.",
-     "pt": "Sim. Ele é soldado e ela é professora."
-    },
-    {
-     "who": "alice",
-     "en": "We are neighbors and they are our friends.",
-     "pt": "Somos vizinhos e eles são nossos amigos."
-    },
-    {
-     "who": "ayrton",
-     "en": "We are ready to begin.",
-     "pt": "Estamos prontos para começar."
-    }
-   ]
-  },
-  {
-   "id": "d4",
-   "title": "Courtesy and manners",
-   "vocab": [
-    "c19",
-    "c20",
-    "c21",
-    "c22",
-    "c23",
-    "c24"
-   ],
-   "lines": [
-    {
-     "who": "ayrton",
-     "en": "Excuse me, Ma'am. Please sit here.",
-     "pt": "Com licença, senhora. Por favor, sente-se aqui."
-    },
-    {
-     "who": "alice",
-     "en": "Thank you very much, Sir.",
-     "pt": "Muito obrigada, senhor."
-    },
-    {
-     "who": "ayrton",
-     "en": "You are welcome. I am sorry for the delay.",
-     "pt": "De nada. Sinto muito pelo atraso."
-    },
-    {
-     "who": "alice",
-     "en": "No problem. I will help you with pleasure.",
-     "pt": "Sem problema. Eu o ajudarei com prazer."
+     "who": "lucas",
+     "en": "We are from Brazil, Ma'am.",
+     "pt": "Nós somos do Brasil, senhora."
     }
    ]
   }
  ],
  "listening": {
-  "title": "A Reunião",
+  "title": "Dois meninos no portão",
   "lines": [
    {
-    "who": "ayrton",
-    "en": "Good morning, Doctor Alice. Welcome to our meeting.",
-    "pt": "Bom dia, doutora Alice. Bem-vinda à nossa reunião."
+    "who": "theo",
+    "en": "Hello! My name is Theo. What is your name?",
+    "pt": "Olá! Meu nome é Theo. Qual é o seu nome?"
    },
    {
-    "who": "alice",
-    "en": "Good morning, Mister Ayrton. Thank you, Sir.",
-    "pt": "Bom dia, senhor Ayrton. Obrigada, senhor."
+    "who": "miguel",
+    "en": "I am Miguel. This is my sister, Heloísa.",
+    "pt": "Eu sou o Miguel. Esta é minha irmã, Heloísa."
    },
    {
-    "who": "ayrton",
-    "en": "Our meeting starts at nine o'clock. You are on time.",
-    "pt": "Nossa reunião começa às nove horas. A senhora está pontual."
+    "who": "theo",
+    "en": "Nice to meet you, Heloísa.",
+    "pt": "Prazer em conhecer você, Heloísa."
    },
    {
-    "who": "alice",
-    "en": "Punctuality is respect, Sir. I always arrive early.",
-    "pt": "Pontualidade é respeito, senhor. Eu sempre chego cedo."
+    "who": "heloisa",
+    "en": "Hello, Theo! Welcome!",
+    "pt": "Olá, Theo! Bem-vindo!"
    },
    {
-    "who": "ayrton",
-    "en": "Excellent. Please, sit down.",
-    "pt": "Excelente. Por favor, sente-se."
+    "who": "theo",
+    "en": "Thank you. This is my mom, Alice.",
+    "pt": "Obrigado. Esta é minha mãe, Alice."
    },
    {
-    "who": "alice",
-    "en": "Thank you. The pleasure is mine.",
-    "pt": "Obrigada. O prazer é meu."
+    "who": "miguel",
+    "en": "Good afternoon, Ma'am. Please, come in.",
+    "pt": "Boa tarde, senhora. Por favor, entre."
    }
   ],
   "questions": [
    {
-    "q": "A que horas começa a reunião?",
+    "q": "Quem é Heloísa?",
     "options": [
-     "At eight",
-     "At nine",
-     "At ten"
+     "A irmã de Miguel",
+     "A mãe de Theo",
+     "A esposa de Lucas"
     ],
-    "answer": "At nine",
-    "lang": "en"
+    "answer": "A irmã de Miguel",
+    "lang": "pt"
    },
    {
-    "q": "Como Alice descreve a pontualidade?",
+    "q": "Quem Theo apresenta?",
     "options": [
-     "As respect",
-     "As luck",
-     "As luxury"
+     "A mãe dele",
+     "O pai dele",
+     "O professor"
     ],
-    "answer": "As respect",
-    "lang": "en"
+    "answer": "A mãe dele",
+    "lang": "pt"
    },
    {
-    "q": "Quando Alice costuma chegar?",
+    "q": "O que Miguel diz a Alice?",
     "options": [
-     "Early",
-     "Late",
-     "Never"
+     "Que ela pode entrar",
+     "Que está tarde",
+     "Que o pai saiu"
     ],
-    "answer": "Early",
-    "lang": "en"
+    "answer": "Que ela pode entrar",
+    "lang": "pt"
    }
   ]
  },
  "chronicle": {
-  "title": "O Relógio de Bolso de Ayrton",
-  "icon": "⌚",
-  "intro": "Ayrton ensina ao filho Miguel o valor da pontualidade e da palavra empenhada.",
+  "title": "Uma Mesa a Mais",
+  "icon": "🏡",
   "cast": [
+   "helena",
    "ayrton",
-   "miguel"
+   "lucas",
+   "theo",
+   "alice"
   ],
+  "intro": "Chove, e os novos vizinhos chegam sem guarda-chuva. Ajude Helena a transformar desconhecidos em amigos.",
   "segments": [
    {
     "lines": [
      {
-      "who": "ayrton",
-      "en": "Miguel, look at my pocket watch. It was my father's.",
-      "pt": "Miguel, olhe o meu relógio de bolso. Era do meu pai."
-     },
-     {
-      "who": "miguel",
-      "en": "It is beautiful, Dad. Why do you carry it?",
-      "pt": "É lindo, pai. Por que o senhor o leva consigo?"
+      "who": "helena",
+      "en": "Ayrton, our new neighbors are here!",
+      "pt": "Ayrton, nossos novos vizinhos estão aqui!"
      },
      {
       "who": "ayrton",
-      "en": "Because time is a gift. We must not waste it.",
-      "pt": "Porque o tempo é um presente. Não devemos desperdiçá-lo."
+      "en": "Good evening! Welcome! Please, come in.",
+      "pt": "Boa noite! Bem-vindos! Por favor, entrem."
      }
     ],
     "stop": {
      "kind": "deduce",
-     "q": "O que Ayrton quer ensinar com o relógio?",
+     "q": "Por que Ayrton diz “Please, come in”?",
      "options": [
-      "Time is a gift",
-      "Gold is everything",
-      "Watches are old"
+      "Para convidá-los a entrar",
+      "Para pedir que esperem",
+      "Para se despedir"
      ],
-     "answer": "Time is a gift",
-     "why": "O relógio lembra que o tempo é um dom a ser bem usado.",
-     "lang": "en"
+     "answer": "Para convidá-los a entrar",
+     "lang": "pt",
+     "why": "“Come in” é o convite para entrar."
     }
    },
    {
     "lines": [
      {
-      "who": "ayrton",
-      "en": "We have a visit at three o'clock. It is an important visit.",
-      "pt": "Temos uma visita às três horas. É uma visita importante."
+      "who": "lucas",
+      "en": "Thank you, Sir. My name is Lucas.",
+      "pt": "Obrigado, senhor. Meu nome é Lucas."
      },
      {
-      "who": "miguel",
-      "en": "But Dad, my friends want me to play now.",
-      "pt": "Mas, pai, meus amigos querem que eu brinque agora."
-     },
-     {
-      "who": "ayrton",
-      "en": "I gave my word to Mister Silva. A man keeps his word.",
-      "pt": "Dei a minha palavra ao senhor Silva. Um homem cumpre a sua palavra."
-     }
-    ],
-    "stop": {
-     "kind": "moral",
-     "q": "O que Miguel deve fazer?",
-     "options": [
-      "Go with Dad and keep the promise",
-      "Stay and play with friends",
-      "Tell a lie to avoid the visit"
-     ],
-     "answer": "Go with Dad and keep the promise",
-     "why": "Cumprir a palavra empenhada vale mais do que a diversão do momento.",
-     "lang": "en"
-    }
-   },
-   {
-    "lines": [
-     {
-      "who": "ayrton",
-      "en": "It is two thirty. We must leave now.",
-      "pt": "São duas e meia. Precisamos sair agora."
-     },
-     {
-      "who": "miguel",
-      "en": "Dad, the car is not starting!",
-      "pt": "Pai, o carro não está pegando!"
-     },
-     {
-      "who": "ayrton",
-      "en": "Stay calm. We will walk fast, and I will call Mister Silva.",
-      "pt": "Calma. Vamos andar depressa, e eu ligarei para o senhor Silva."
-     }
-    ],
-    "stop": {
-     "kind": "deduce",
-     "q": "O que Ayrton fará para honrar o compromisso?",
-     "options": [
-      "Walk fast and warn Mister Silva",
-      "Cancel the visit",
-      "Wait for the car all day"
-     ],
-     "answer": "Walk fast and warn Mister Silva",
-     "why": "Quem leva o compromisso a sério busca uma solução e avisa a outra parte.",
-     "lang": "en"
-    }
-   },
-   {
-    "lines": [
-     {
-      "who": "ayrton",
-      "en": "Mister Silva, we are here. Thank you for waiting.",
-      "pt": "Senhor Silva, chegamos. Obrigado por esperar."
-     },
-     {
-      "who": "miguel",
-      "en": "Dad, now I understand. Punctuality is respect.",
-      "pt": "Pai, agora eu entendo. Pontualidade é respeito."
+      "who": "lucas",
+      "en": "This is my wife, Alice, and this is Theo.",
+      "pt": "Esta é minha esposa, Alice, e este é o Theo."
      }
     ],
     "stop": {
      "kind": "complete",
-     "q": "Complete a fala de Miguel: “Punctuality is ____.”",
+     "q": "Complete a resposta de Helena: “Nice to ___ you, Alice.”",
      "options": [
-      "respect",
-      "luck",
-      "hurry"
+      "meet",
+      "name",
+      "from"
      ],
-     "answer": "respect",
-     "why": "Pontualidade é uma forma de respeito pelo tempo dos outros.",
-     "lang": "en"
+     "answer": "meet",
+     "lang": "en",
+     "why": "“Nice to meet you”: prazer em conhecer você."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "helena",
+      "en": "Hello, Theo! Where are you from?",
+      "pt": "Olá, Theo! De onde você é?"
+     },
+     {
+      "who": "theo",
+      "en": "I am from Brazil, Ma'am. And you?",
+      "pt": "Eu sou do Brasil, senhora. E a senhora?"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Theo tem 6 anos e responde “Ma'am”. O que isso mostra?",
+     "options": [
+      "Educação e respeito com os adultos",
+      "Que ele está com medo",
+      "Que ele não entendeu"
+     ],
+     "answer": "Educação e respeito com os adultos",
+     "lang": "pt",
+     "why": "Tratar os mais velhos por “Sir” e “Ma'am” se aprende em casa, desde pequeno."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "helena",
+      "en": "We are from Brazil too. You are home!",
+      "pt": "Nós também somos do Brasil. Vocês estão em casa!"
+     },
+     {
+      "who": "alice",
+      "en": "Thank you, Helena. You are very kind.",
+      "pt": "Obrigada, Helena. Você é muito gentil."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Como a noite termina?",
+     "options": [
+      "Com novos amigos à mesa",
+      "Com uma discussão",
+      "Com os vizinhos indo embora tristes"
+     ],
+     "answer": "Com novos amigos à mesa",
+     "lang": "pt",
+     "why": "“You are home” quer dizer: sintam-se em casa."
     }
    }
   ]
  },
  "roleplay": {
   "who": "ayrton",
-  "ask": "What time does our meeting start?",
-  "askPt": "A que horas começa a nossa reunião?",
-  "model": "Our meeting starts at nine o'clock.",
-  "modelPt": "Nossa reunião começa às nove horas.",
+  "ask": "Good evening! What is your name?",
+  "askPt": "Boa noite! Qual é o seu nome?",
+  "model": "My name is Lucas.",
+  "modelPt": "Meu nome é Lucas.",
   "accept": [
-   "Our meeting starts at nine o'clock.",
-   "The meeting starts at nine o'clock."
+   "My name is Lucas.",
+   "I am Lucas.",
+   "Good evening! My name is Lucas."
+  ],
+  "turns": [
+   {
+    "ask": "Nice to meet you! Where are you from?",
+    "askPt": "Prazer em conhecer você! De onde você é?",
+    "model": "Nice to meet you, Sir. I am from Brazil.",
+    "modelPt": "Prazer em conhecer o senhor. Eu sou do Brasil.",
+    "accept": [
+     "Nice to meet you, Sir. I am from Brazil.",
+     "I am from Brazil.",
+     "I am from Brazil, Sir."
+    ]
+   },
+   {
+    "ask": "Welcome! Please, come in.",
+    "askPt": "Bem-vindo! Por favor, entre.",
+    "model": "Thank you, Sir. You are very kind.",
+    "modelPt": "Obrigado, senhor. O senhor é muito gentil.",
+    "accept": [
+     "Thank you, Sir. You are very kind.",
+     "Thank you.",
+     "Thank you, Sir."
+    ]
+   }
   ]
  },
- "wisdom": "w02",
+ "wisdom": "w46",
  "tips": [
   "r_sound",
   "final_consonant",
   "schwa"
  ],
  "pnl": {
-  "identity": "Você é alguém que termina o que começa. É assim que se forma o caráter.",
-  "presupposition": "Quando você concluir o Checkpoint de Honra deste nível, “Apresentações, Verbo to be e Cortesia” vai fazer parte do seu inglês de todos os dias.",
+  "identity": "Você é o tipo de pessoa que transforma um desconhecido em amigo com um nome e um aperto de mão.",
+  "presupposition": "Quando você se apresentar em inglês pela primeira vez, vai perceber que as palavras já estavam prontas.",
   "futurePacing": [
-   "Feche os olhos por um instante e respire fundo.",
-   "Imagine-se usando o que aprendeu em “Apresentações, Verbo to be e Cortesia” numa conversa real, com calma e segurança.",
-   "Ouça a sua própria voz, firme e clara, e veja o respeito no olhar de quem escuta.",
-   "Sinta a satisfação de quem constrói o próprio legado, um nível de cada vez."
+   "Imagine a campainha tocando num fim de tarde.",
+   "Abra a porta, sorria e diga com calma: “Welcome! Please, come in.”",
+   "Sinta a alegria de quem faz da própria casa um lugar de encontro."
   ]
  },
  "lessons": [
   {
    "slot": 1,
    "type": "fundamento",
-   "title": "Vocabulário: Good morning, Sir",
-   "objective": "Conhecer os novos blocos de expressão do nível, com áudio normal e devagar.",
-   "intro": "Quando você concluir estes 3 minutos, estes novos blocos de expressão já vão soar familiares.",
+   "title": "Muito prazer",
+   "objective": "Dizer seu nome, de onde você é e apresentar a família.",
+   "intro": "Quando você concluir estes 3 minutos, vai saber se apresentar a qualquer pessoa.",
    "steps": [
     {
      "kind": "learn",
@@ -510,6 +432,23 @@
      "ref": "c3"
     },
     {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Você acaba de ser apresentado a um novo vizinho. O que você diz?",
+     "options": [
+      "Nice to meet you",
+      "Good night",
+      "Goodbye"
+     ],
+     "answer": "Nice to meet you",
+     "explain": "“Nice to meet you” é a frase do primeiro encontro.",
+     "speak": "Nice to meet you"
+    },
+    {
      "kind": "learn",
      "ref": "c4"
     },
@@ -518,50 +457,125 @@
      "ref": "c5"
     },
     {
-     "kind": "learn",
-     "ref": "c6"
-    },
-    {
-     "kind": "choose",
-     "ref": "c1",
-     "dir": "en-pt"
-    },
-    {
      "kind": "listen",
-     "ref": "c2"
+     "ref": "c4"
     },
     {
      "kind": "choose",
-     "ref": "c3",
-     "dir": "pt-en"
-    },
-    {
-     "kind": "choose",
-     "ref": "c4",
+     "ref": "c5",
      "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Você quer apresentar a sua esposa. Como começa?",
+     "options": [
+      "This is my wife",
+      "What is my wife?",
+      "My name is wife"
+     ],
+     "answer": "This is my wife",
+     "explain": "Para apresentar alguém, comece com “This is…”.",
+     "speak": "This is my wife"
     }
    ]
   },
   {
    "slot": 2,
    "type": "construcao",
-   "title": "Gramática em ação",
-   "objective": "Montar frases do nível e aplicar a gramática em contexto.",
-   "intro": "Quando você montar a última frase, vai perceber como a gramática fica simples na prática.",
+   "title": "Meu nome, minha família",
+   "objective": "Montar frases com “My name is” e “This is”.",
+   "intro": "Quando você montar a primeira frase, vai notar que a ordem é igual à do português.",
    "steps": [
     {
      "kind": "note",
-     "title": "Gramática do nível",
-     "body": "Cumprimentos formais, apresentações respeitosas, títulos de tratamento, verbo to be no presente.\nObserve como as frases abaixo aplicam isso:",
+     "title": "My name is, this is",
+     "body": "My name is Lucas. = Meu nome é Lucas.\nThis is my wife. = Esta é minha esposa.\nNo dia a dia, “I am” vira “I'm”: I'm Lucas. O sentido não muda.",
      "examples": [
-      "d1.0",
-      "d2.0"
+      "s1",
+      "s2",
+      "s8"
      ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
     },
     {
      "kind": "learn",
      "ref": "c7"
     },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "is",
+     "options": [
+      "is",
+      "are",
+      "am"
+     ],
+     "explain": "“My name” é uma coisa só: use “is”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "am",
+     "options": [
+      "am",
+      "is",
+      "are"
+     ],
+     "explain": "Com “I”, use sempre “am”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "are",
+     "options": [
+      "are",
+      "is",
+      "am"
+     ],
+     "explain": "Com “you”, use “are”, para uma pessoa ou para várias."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Dois meninos no portão",
+   "objective": "Reconhecer no ouvido as expressões que você já viu.",
+   "intro": "Quando a primeira frase conhecida aparecer, o resto da conversa vai se abrir para você.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s7"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Os novos vizinhos",
+   "objective": "Entrar na conversa e montar as falas principais.",
+   "intro": "Quando as palavras surgirem uma a uma, deixe a melodia da frase guiar você.",
+   "dialogue": "d1",
+   "steps": [
     {
      "kind": "learn",
      "ref": "c8"
@@ -575,119 +589,57 @@
      "ref": "c10"
     },
     {
-     "kind": "learn",
-     "ref": "c11"
-    },
-    {
-     "kind": "learn",
-     "ref": "c12"
-    },
-    {
-     "kind": "bank",
-     "ref": "d1.0",
-     "dir": "pt-en"
+     "kind": "next",
+     "ref": "d1.2"
     },
     {
      "kind": "bank",
      "ref": "d1.1",
-     "dir": "en-pt"
-    },
-    {
-     "kind": "bank",
-     "ref": "d2.0",
-     "dir": "pt-en"
-    }
-   ]
-  },
-  {
-   "slot": 3,
-   "type": "escuta",
-   "title": "Estação de Escuta: A Reunião",
-   "objective": "Entender a conversa só pelo ouvido e captar os detalhes.",
-   "intro": "Quando você ouvir o diálogo pela segunda vez, vai entender muito mais do que imagina.",
-   "steps": [
-    {
-     "kind": "questions"
-    },
-    {
-     "kind": "dictation",
-     "ref": "l.4"
-    },
-    {
-     "kind": "dictation",
-     "ref": "l.5"
-    }
-   ]
-  },
-  {
-   "slot": 4,
-   "type": "dialogo",
-   "title": "Diálogo: I am, you are",
-   "objective": "Acompanhar a conversa da família e prever a próxima fala.",
-   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
-   "steps": [
-    {
-     "kind": "next",
-     "ref": "d3.1"
-    },
-    {
-     "kind": "next",
-     "ref": "d3.3"
-    },
-    {
-     "kind": "bank",
-     "ref": "d3.2",
      "dir": "pt-en"
     },
     {
      "kind": "listen",
-     "ref": "d3.0"
+     "ref": "d1.0"
     },
     {
      "kind": "choose",
-     "ref": "c13",
-     "dir": "en-pt"
-    },
-    {
-     "kind": "choose",
-     "ref": "c14",
+     "ref": "c8",
      "dir": "pt-en"
     }
-   ],
-   "dialogue": "d3"
+   ]
   },
   {
    "slot": 5,
    "type": "fala",
    "title": "Fale com clareza",
-   "objective": "Falar com precisão, palavra por palavra.",
-   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "objective": "Treinar os sons difíceis e manter uma conversa curta.",
+   "intro": "Quando a boca aprender o caminho, a frase vai sair inteira, sem esforço.",
    "steps": [
     {
      "kind": "note",
-     "title": "Micro-dica: O R americano",
-     "body": "Ouça cada frase devagar (🐢) antes de falar. Toque nas palavras douradas ou vermelhas do resultado para ver a dica certa para você.",
-     "tip": "r_sound"
+     "title": "Micro-dica de pronúncia",
+     "body": "O fim de “nice” é um S seco, sem “i”: “náis”. E “meet you” sai junto, numa palavra só: “mítiu”.",
+     "tip": "final_consonant"
     },
     {
      "kind": "speak",
-     "ref": "c13"
+     "ref": "c1"
     },
     {
      "kind": "speak",
-     "ref": "d1.3"
+     "ref": "s2"
     },
     {
      "kind": "speak",
-     "ref": "d2.2"
+     "ref": "s3"
     },
     {
      "kind": "speak",
-     "ref": "d3.3"
+     "ref": "s4"
     },
     {
      "kind": "speak",
-     "ref": "d4.1"
+     "ref": "s5"
     },
     {
      "kind": "roleplay"
@@ -697,52 +649,38 @@
   {
    "slot": 6,
    "type": "escrita",
-   "title": "Escrita e tradução",
-   "objective": "Traduzir com cada vez menos dicas.",
-   "intro": "Quando você escrever a última frase sem dicas, vai saber que este conteúdo já é seu.",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
    "steps": [
     {
-     "kind": "learn",
-     "ref": "c19"
-    },
-    {
-     "kind": "learn",
-     "ref": "c20"
-    },
-    {
-     "kind": "learn",
-     "ref": "c21"
-    },
-    {
-     "kind": "learn",
-     "ref": "c22"
-    },
-    {
-     "kind": "learn",
-     "ref": "c23"
-    },
-    {
-     "kind": "learn",
-     "ref": "c24"
-    },
-    {
      "kind": "bank",
-     "ref": "d4.0",
+     "ref": "s8",
      "dir": "pt-en"
     },
     {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "en-pt"
+    },
+    {
      "kind": "write",
-     "ref": "d1.2",
+     "ref": "s3",
      "hint": "first"
     },
     {
      "kind": "write",
-     "ref": "d2.3",
+     "ref": "s4",
      "hint": "first"
     },
     {
      "kind": "write",
-     "ref": "d4.3",
+     "ref": "s2",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
      "hint": "none"
     }
    ]
@@ -751,8 +689,8 @@
    "slot": 7,
    "type": "intercalacao",
    "title": "Tudo junto",
-   "objective": "Misturar o tema atual com conteúdos de níveis anteriores.",
-   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
    "steps": [
     {
      "kind": "interleave",
@@ -763,16 +701,16 @@
   {
    "slot": 8,
    "type": "cronica",
-   "title": "O Relógio de Bolso de Ayrton",
-   "objective": "Viver a cena e escolher a fala ou a atitude certa em cada parada.",
-   "intro": "Quando chegar cada ponto de parada, você vai escolher como alguém que pensa antes de agir.",
+   "title": "Uma Mesa a Mais",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
    "steps": []
   },
   {
    "slot": 9,
    "type": "revisao",
    "title": "Revisão cirúrgica",
-   "objective": "Reforçar o que está mais perto de ser esquecido.",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
    "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
    "steps": [
     {
@@ -790,37 +728,51 @@
    "steps": [
     {
      "kind": "listen",
-     "ref": "c21"
+     "ref": "c3"
     },
     {
-     "kind": "question",
-     "index": 1
+     "kind": "context",
+     "q": "Os novos vizinhos estão na porta da sua casa. O que você diz?",
+     "options": [
+      "Welcome! Please, come in.",
+      "What is your name? Goodbye.",
+      "Good night, neighbors."
+     ],
+     "answer": "Welcome! Please, come in.",
+     "explain": "“Welcome” recebe; “please, come in” convida a entrar.",
+     "speak": "Welcome! Please, come in."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "This",
+     "options": [
+      "This",
+      "You",
+      "Name"
+     ],
+     "explain": "Para apresentar alguém: “This is…”."
     },
     {
      "kind": "dictation",
-     "ref": "l.1"
+     "ref": "s3"
     },
     {
      "kind": "bank",
-     "ref": "d2.1",
+     "ref": "s10",
      "dir": "pt-en"
     },
     {
      "kind": "write",
-     "ref": "d4.2",
+     "ref": "s7",
      "hint": "none"
     },
     {
      "kind": "speak",
-     "ref": "d1.0"
+     "ref": "s8"
     },
     {
      "kind": "roleplay"
-    },
-    {
-     "kind": "choose",
-     "ref": "c11",
-     "dir": "en-pt"
     }
    ]
   }

@@ -1,497 +1,415 @@
 {
  "id": "L011",
  "number": 11,
- "origin": "adaptado",
+ "origin": "autoral",
  "title": "Profissões, Horas e Rotina",
- "grammar": "Profissões, números, horas, rotina produtiva, negócios básicos.",
+ "grammar": "Simple Present para falar de trabalho: I work, he works; profissões com a / an; What do you do?",
  "chunks": [
   {
    "id": "c1",
-   "en": "engineer",
-   "pt": "engenheiro"
+   "en": "What do you do?",
+   "pt": "O que você faz? (profissão)",
+   "note": "Pergunta pela profissão, não pelo que a pessoa faz agora."
   },
   {
    "id": "c2",
-   "en": "doctor",
-   "pt": "médico"
+   "en": "I am a businessman",
+   "pt": "Eu sou empresário",
+   "note": "Mulher: businesswoman."
   },
   {
    "id": "c3",
-   "en": "lawyer",
-   "pt": "advogado"
+   "en": "an architect",
+   "pt": "um arquiteto / uma arquiteta",
+   "note": "Som de vogal: “an architect”."
   },
   {
    "id": "c4",
-   "en": "teacher",
-   "pt": "professor"
+   "en": "I work in an office",
+   "pt": "Eu trabalho num escritório"
   },
   {
    "id": "c5",
-   "en": "farmer",
-   "pt": "agricultor"
+   "en": "He works on a farm",
+   "pt": "Ele trabalha numa fazenda",
+   "note": "Com he, she e it, o verbo ganha S."
   },
   {
    "id": "c6",
-   "en": "manager",
-   "pt": "gestor"
+   "en": "She builds houses",
+   "pt": "Ela constrói casas"
   },
   {
    "id": "c7",
-   "en": "one",
-   "pt": "um"
+   "en": "I start at eight",
+   "pt": "Eu começo às oito"
   },
   {
    "id": "c8",
-   "en": "two",
-   "pt": "dois"
+   "en": "a farmer",
+   "pt": "um agricultor / fazendeiro"
   },
   {
    "id": "c9",
-   "en": "five",
-   "pt": "cinco"
+   "en": "an engineer",
+   "pt": "um engenheiro / uma engenheira"
   },
   {
    "id": "c10",
-   "en": "ten",
-   "pt": "dez"
-  },
-  {
-   "id": "c11",
-   "en": "hour",
-   "pt": "hora"
-  },
-  {
-   "id": "c12",
-   "en": "o'clock",
-   "pt": "em ponto"
-  },
-  {
-   "id": "c13",
-   "en": "wake up",
-   "pt": "acordar"
-  },
-  {
-   "id": "c14",
-   "en": "work",
-   "pt": "trabalhar"
-  },
-  {
-   "id": "c15",
-   "en": "early",
-   "pt": "cedo"
-  },
-  {
-   "id": "c16",
-   "en": "late",
-   "pt": "tarde (atrasado)"
-  },
-  {
-   "id": "c17",
-   "en": "every day",
-   "pt": "todos os dias"
-  },
-  {
-   "id": "c18",
-   "en": "rest",
-   "pt": "descansar"
-  },
-  {
-   "id": "c19",
-   "en": "hard work",
-   "pt": "trabalho duro"
-  },
-  {
-   "id": "c20",
-   "en": "honesty",
-   "pt": "honestidade"
-  },
-  {
-   "id": "c21",
-   "en": "profit",
-   "pt": "lucro"
-  },
-  {
-   "id": "c22",
-   "en": "property",
-   "pt": "propriedade"
-  },
-  {
-   "id": "c23",
-   "en": "agreement",
-   "pt": "acordo"
-  },
-  {
-   "id": "c24",
-   "en": "contract",
-   "pt": "contrato"
+   "en": "our company",
+   "pt": "nossa empresa"
   }
  ],
- "sentences": [],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "jose",
+   "en": "I am a businessman.",
+   "pt": "Eu sou empresário."
+  },
+  {
+   "id": "s2",
+   "who": "beatriz",
+   "en": "I am an architect.",
+   "pt": "Eu sou arquiteta."
+  },
+  {
+   "id": "s3",
+   "who": "jose",
+   "en": "I work in an office.",
+   "pt": "Eu trabalho num escritório."
+  },
+  {
+   "id": "s4",
+   "who": "flavia",
+   "en": "Rafael works on a farm.",
+   "pt": "Rafael trabalha numa fazenda."
+  },
+  {
+   "id": "s5",
+   "who": "jose",
+   "en": "Beatriz builds houses.",
+   "pt": "Beatriz constrói casas."
+  },
+  {
+   "id": "s6",
+   "who": "rafael",
+   "en": "What do you do, José?",
+   "pt": "O que você faz, José?"
+  },
+  {
+   "id": "s7",
+   "who": "beatriz",
+   "en": "I start at eight o'clock.",
+   "pt": "Eu começo às oito horas.",
+   "alt": [
+    "I start work at eight."
+   ]
+  },
+  {
+   "id": "s8",
+   "who": "jose",
+   "en": "Our company makes furniture.",
+   "pt": "Nossa empresa fabrica móveis."
+  },
+  {
+   "id": "s9",
+   "who": "flavia",
+   "en": "He is an engineer and a farmer.",
+   "pt": "Ele é engenheiro e agricultor."
+  },
+  {
+   "id": "s10",
+   "who": "rafael",
+   "en": "I work with my wife every day.",
+   "pt": "Eu trabalho com minha esposa todos os dias."
+  }
+ ],
  "dialogues": [
   {
    "id": "d1",
-   "title": "Professions",
+   "title": "Um aperto de mão",
    "vocab": [
-    "c1",
-    "c2",
-    "c3",
-    "c4",
-    "c5",
-    "c6"
-   ],
-   "lines": [
-    {
-     "who": "jose",
-     "en": "I am the founder of this company.",
-     "pt": "Sou o fundador desta empresa."
-    },
-    {
-     "who": "flavia",
-     "en": "I am the manager of a farm. My husband is an engineer.",
-     "pt": "Sou a gestora de uma fazenda. Meu marido é engenheiro."
-    },
-    {
-     "who": "jose",
-     "en": "My wife is an architect. Work is a blessing.",
-     "pt": "Minha esposa é arquiteta. O trabalho é uma bênção."
-    },
-    {
-     "who": "flavia",
-     "en": "Good work builds a good country.",
-     "pt": "O bom trabalho constrói um bom país."
-    }
-   ]
-  },
-  {
-   "id": "d2",
-   "title": "Numbers and time",
-   "vocab": [
-    "c7",
     "c8",
     "c9",
-    "c10",
-    "c11",
-    "c12"
+    "c10"
    ],
    "lines": [
     {
      "who": "jose",
-     "en": "What time is it?",
-     "pt": "Que horas são?"
+     "en": "Good morning! I am José. What do you do?",
+     "pt": "Bom dia! Eu sou o José. O que você faz?"
     },
     {
-     "who": "flavia",
-     "en": "It is eight o'clock.",
-     "pt": "São oito horas em ponto."
-    },
-    {
-     "who": "jose",
-     "en": "The meeting is at nine. We have one hour.",
-     "pt": "A reunião é às nove. Temos uma hora."
-    },
-    {
-     "who": "flavia",
-     "en": "Ten people will come. We will be ready.",
-     "pt": "Dez pessoas virão. Estaremos prontos."
-    }
-   ]
-  },
-  {
-   "id": "d3",
-   "title": "A productive routine",
-   "vocab": [
-    "c13",
-    "c14",
-    "c15",
-    "c16",
-    "c17",
-    "c18"
-   ],
-   "lines": [
-    {
-     "who": "flavia",
-     "en": "I wake up early every day.",
-     "pt": "Eu acordo cedo todos os dias."
+     "who": "rafael",
+     "en": "I am an engineer. I work on a farm.",
+     "pt": "Eu sou engenheiro. Trabalho numa fazenda."
     },
     {
      "who": "jose",
-     "en": "I work hard, and I rest on Sunday.",
-     "pt": "Eu trabalho duro e descanso no domingo."
+     "en": "Interesting! My company makes furniture.",
+     "pt": "Interessante! Minha empresa fabrica móveis."
     },
     {
-     "who": "flavia",
-     "en": "Never be late. Time is a gift.",
-     "pt": "Nunca se atrase. O tempo é um presente."
-    },
-    {
-     "who": "jose",
-     "en": "A good routine is the road to success.",
-     "pt": "Uma boa rotina é o caminho para o sucesso."
-    }
-   ]
-  },
-  {
-   "id": "d4",
-   "title": "Business basics",
-   "vocab": [
-    "c19",
-    "c20",
-    "c21",
-    "c22",
-    "c23",
-    "c24"
-   ],
-   "lines": [
-    {
-     "who": "jose",
-     "en": "Honesty is the base of every good business.",
-     "pt": "A honestidade é a base de todo bom negócio."
-    },
-    {
-     "who": "flavia",
-     "en": "We have an agreement. Please sign the contract.",
-     "pt": "Temos um acordo. Por favor, assine o contrato."
+     "who": "rafael",
+     "en": "And your wife?",
+     "pt": "E a sua esposa?"
     },
     {
      "who": "jose",
-     "en": "Profit comes from hard work.",
-     "pt": "O lucro vem do trabalho duro."
+     "en": "Beatriz is an architect. She builds houses.",
+     "pt": "Beatriz é arquiteta. Ela constrói casas."
     },
     {
-     "who": "flavia",
-     "en": "And private property must be respected.",
-     "pt": "E a propriedade privada deve ser respeitada."
+     "who": "rafael",
+     "en": "Good work feeds a family, José.",
+     "pt": "O bom trabalho sustenta a família, José."
     }
    ]
   }
  ],
  "listening": {
-  "title": "A Fábrica",
+  "title": "Profissão do papai",
   "lines": [
    {
-    "who": "jose",
-    "en": "Flavia, we open at seven o'clock every day.",
-    "pt": "Flavia, abrimos às sete horas todos os dias."
+    "who": "cecilia",
+    "en": "Arthur, what does Dad do?",
+    "pt": "Arthur, o que o papai faz?"
    },
    {
-    "who": "flavia",
-    "en": "I know. My team arrives at six thirty.",
-    "pt": "Eu sei. Minha equipe chega às seis e meia."
+    "who": "arthur",
+    "en": "He is a businessman. He works in an office.",
+    "pt": "Ele é empresário. Trabalha num escritório."
    },
    {
-    "who": "jose",
-    "en": "Good. Hard work builds a good company.",
-    "pt": "Bom. Trabalho duro constrói uma boa empresa."
+    "who": "cecilia",
+    "en": "And Mom?",
+    "pt": "E a mamãe?"
    },
    {
-    "who": "flavia",
-    "en": "We have twelve workers and three trucks.",
-    "pt": "Temos doze funcionários e três caminhões."
+    "who": "arthur",
+    "en": "Mom is an architect. She draws houses.",
+    "pt": "A mamãe é arquiteta. Ela desenha casas."
    },
    {
-    "who": "jose",
-    "en": "Honest work deserves a fair salary.",
-    "pt": "Trabalho honesto merece um salário justo."
+    "who": "cecilia",
+    "en": "I draw houses too! I am an architect!",
+    "pt": "Eu também desenho casas! Eu sou arquiteta!"
    },
    {
-    "who": "flavia",
-    "en": "I agree. Payday is on Friday.",
-    "pt": "Concordo. O pagamento é na sexta-feira."
+    "who": "arthur",
+    "en": "You are five, Cecília!",
+    "pt": "Você tem cinco anos, Cecília!"
    }
   ],
   "questions": [
    {
-    "q": "A que horas a fábrica abre?",
+    "q": "Onde o pai trabalha?",
     "options": [
-     "At seven",
-     "At six",
-     "At nine"
+     "Num escritório",
+     "Numa fazenda",
+     "Numa escola"
     ],
-    "answer": "At seven",
-    "lang": "en"
+    "answer": "Num escritório",
+    "lang": "pt"
    },
    {
-    "q": "Quantos funcionários há?",
+    "q": "O que a mãe desenha?",
     "options": [
-     "Ten",
-     "Twelve",
-     "Three"
+     "Casas",
+     "Carros",
+     "Animais"
     ],
-    "answer": "Twelve",
-    "lang": "en"
+    "answer": "Casas",
+    "lang": "pt"
    },
    {
-    "q": "Qual é o dia do pagamento?",
+    "q": "Por que Cecília diz que é arquiteta?",
     "options": [
-     "Monday",
-     "Friday",
-     "Sunday"
+     "Porque ela também desenha casas",
+     "Porque trabalha com a mãe",
+     "Porque tem nove anos"
     ],
-    "answer": "Friday",
-    "lang": "en"
+    "answer": "Porque ela também desenha casas",
+    "lang": "pt"
    }
   ]
  },
  "chronicle": {
-  "title": "O Primeiro Contrato de José",
-  "icon": "📜",
-  "intro": "José explica a Arthur e Cecília como funciona a criação de valor, o lucro honesto e o cumprimento de acordos.",
+  "title": "A Primeira Cadeira",
+  "icon": "🪑",
   "cast": [
    "jose",
    "arthur",
-   "cecilia"
+   "beatriz"
   ],
+  "intro": "José começou a empresa com uma cadeira, um martelo e muita vontade. Veja como nasce um negócio de família.",
   "segments": [
    {
     "lines": [
      {
       "who": "jose",
-      "en": "Arthur, Cecília, today I will sign a contract.",
-      "pt": "Arthur, Cecília, hoje vou assinar um contrato."
+      "en": "Arthur, this is my first chair.",
+      "pt": "Arthur, esta é a minha primeira cadeira."
      },
      {
       "who": "arthur",
-      "en": "What is a contract, Dad?",
-      "pt": "O que é um contrato, pai?"
-     },
-     {
-      "who": "jose",
-      "en": "It is a promise written on paper.",
-      "pt": "É uma promessa escrita no papel."
+      "en": "It is old, Dad!",
+      "pt": "É velha, papai!"
      }
     ],
     "stop": {
      "kind": "deduce",
-     "q": "O que é um contrato para José?",
+     "q": "O que José mostra ao filho?",
      "options": [
-      "A promise written on paper",
-      "A game",
-      "A gift"
+      "A primeira cadeira que ele fez",
+      "Uma cadeira nova da loja",
+      "A cadeira do escritório"
      ],
-     "answer": "A promise written on paper",
-     "why": "Um contrato registra uma palavra dada que deve ser cumprida.",
-     "lang": "en"
+     "answer": "A primeira cadeira que ele fez",
+     "lang": "pt",
+     "why": "“My first chair”: a minha primeira cadeira."
     }
    },
    {
     "lines": [
      {
-      "who": "cecilia",
-      "en": "Dad, will you earn money?",
-      "pt": "Pai, o senhor vai ganhar dinheiro?"
-     },
-     {
       "who": "jose",
-      "en": "Yes, honest profit. We create value, and customers pay for it.",
-      "pt": "Sim, lucro honesto. Criamos valor, e os clientes pagam por ele."
+      "en": "It is old, but it is strong. My father works with wood.",
+      "pt": "É velha, mas é forte. Meu pai trabalha com madeira."
      },
      {
       "who": "arthur",
-      "en": "Is profit bad, Dad?",
-      "pt": "Lucro é ruim, pai?"
-     }
-    ],
-    "stop": {
-     "kind": "moral",
-     "q": "Como José responde?",
-     "options": [
-      "No. Honest profit rewards good work",
-      "Yes. Profit is always wrong",
-      "Profit is only luck"
-     ],
-     "answer": "No. Honest profit rewards good work",
-     "why": "O lucro honesto é o prêmio de quem serve bem e cria valor.",
-     "lang": "en"
-    }
-   },
-   {
-    "lines": [
-     {
-      "who": "jose",
-      "en": "The customer wants a lower price, but my cost is higher.",
-      "pt": "O cliente quer um preço menor, mas o meu custo é maior."
-     },
-     {
-      "who": "arthur",
-      "en": "Can we change the contract and cheat him?",
-      "pt": "Podemos mudar o contrato e enganá-lo?"
-     }
-    ],
-    "stop": {
-     "kind": "moral",
-     "q": "O que José diz?",
-     "options": [
-      "No. A deal is a deal, and we keep our word",
-      "Yes, if he does not notice",
-      "Yes, if we need money"
-     ],
-     "answer": "No. A deal is a deal, and we keep our word",
-     "why": "Honestidade não depende de ser descoberto: acordo é acordo.",
-     "lang": "en"
-    }
-   },
-   {
-    "lines": [
-     {
-      "who": "jose",
-      "en": "We delivered on time. The customer paid and thanked us.",
-      "pt": "Entregamos no prazo. O cliente pagou e nos agradeceu."
-     },
-     {
-      "who": "cecilia",
-      "en": "Dad, I want to build a business too!",
-      "pt": "Pai, eu também quero construir um negócio!"
+      "en": "Grandpa makes chairs too?",
+      "pt": "O vovô também faz cadeiras?"
      }
     ],
     "stop": {
      "kind": "complete",
-     "q": "Complete: “Hard work ____ off.”",
+     "q": "Complete: “Grandpa ___ with wood.”",
      "options": [
-      "pays",
-      "stops",
-      "falls"
+      "works",
+      "work",
+      "is work"
      ],
-     "answer": "pays",
-     "why": "“Hard work pays off” significa que o trabalho duro compensa.",
-     "lang": "en"
+     "answer": "works",
+     "lang": "en",
+     "why": "Grandpa = he: “works”, com S."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "Yes. Every day he starts at six.",
+      "pt": "Faz. Todos os dias ele começa às seis."
+     },
+     {
+      "who": "beatriz",
+      "en": "And now your father has a company, Arthur.",
+      "pt": "E agora o seu pai tem uma empresa, Arthur."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que o avô passou para José, além da madeira?",
+     "options": [
+      "O amor pelo trabalho bem feito",
+      "Uma fortuna pronta",
+      "Um emprego fácil"
+     ],
+     "answer": "O amor pelo trabalho bem feito",
+     "lang": "pt",
+     "why": "Uma empresa começa muito antes da placa na porta: começa no exemplo."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "arthur",
+      "en": "Dad, I want to make a chair.",
+      "pt": "Papai, eu quero fazer uma cadeira."
+     },
+     {
+      "who": "jose",
+      "en": "Good. We start tomorrow at eight.",
+      "pt": "Ótimo. Começamos amanhã às oito."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que vai acontecer amanhã?",
+     "options": [
+      "Pai e filho vão fazer uma cadeira",
+      "Eles vão comprar uma cadeira",
+      "O avô vai se aposentar"
+     ],
+     "answer": "Pai e filho vão fazer uma cadeira",
+     "lang": "pt",
+     "why": "“We start tomorrow”: começamos amanhã."
     }
    }
   ]
  },
  "roleplay": {
   "who": "jose",
-  "ask": "What time do you start work?",
-  "askPt": "A que horas você começa a trabalhar?",
-  "model": "I start work at seven o'clock.",
-  "modelPt": "Eu começo a trabalhar às sete horas.",
+  "ask": "Good morning! I am José. What do you do?",
+  "askPt": "Bom dia! Eu sou o José. O que você faz?",
+  "model": "I am an engineer.",
+  "modelPt": "Eu sou engenheiro.",
   "accept": [
-   "I start work at seven o'clock.",
-   "I start work at seven."
+   "I am an engineer.",
+   "I am a teacher.",
+   "I am a businessman.",
+   "I am an architect."
+  ],
+  "turns": [
+   {
+    "ask": "Very good. Where do you work?",
+    "askPt": "Muito bem. Onde você trabalha?",
+    "model": "I work in an office.",
+    "modelPt": "Eu trabalho num escritório.",
+    "accept": [
+     "I work in an office.",
+     "I work on a farm.",
+     "I work in a school."
+    ]
+   },
+   {
+    "ask": "And what time do you start?",
+    "askPt": "E a que horas você começa?",
+    "model": "I start at eight o'clock.",
+    "modelPt": "Eu começo às oito horas.",
+    "accept": [
+     "I start at eight o'clock.",
+     "I start at seven.",
+     "At eight o'clock."
+    ]
+   }
   ]
  },
  "wisdom": "w03",
  "tips": [
-  "final_consonant",
   "r_sound",
-  "short_i"
+  "w_sound",
+  "final_consonant"
  ],
  "pnl": {
-  "identity": "Quem estuda todos os dias, como você, constrói com as próprias mãos o futuro da sua família.",
-  "presupposition": "Quando você concluir o Checkpoint de Honra deste nível, “Profissões, Horas e Rotina” vai fazer parte do seu inglês de todos os dias.",
+  "identity": "Você é o tipo de pessoa que fala do próprio trabalho com brilho nos olhos.",
+  "presupposition": "Quando alguém perguntar “What do you do?”, vai notar que a resposta sai antes de você pensar nela.",
   "futurePacing": [
-   "Feche os olhos por um instante e respire fundo.",
-   "Imagine-se usando o que aprendeu em “Profissões, Horas e Rotina” numa conversa real, com calma e segurança.",
-   "Ouça a sua própria voz, firme e clara, e veja o respeito no olhar de quem escuta.",
-   "Sinta a satisfação de quem constrói o próprio legado, um nível de cada vez."
+   "Imagine um aperto de mão firme num encontro de negócios.",
+   "Diga, com segurança, o que você faz e onde trabalha.",
+   "Ouça a outra pessoa responder: “Interesting! Tell me more.”"
   ]
  },
  "lessons": [
   {
    "slot": 1,
    "type": "fundamento",
-   "title": "Vocabulário: Professions",
-   "objective": "Conhecer os novos blocos de expressão do nível, com áudio normal e devagar.",
-   "intro": "Quando você concluir estes 3 minutos, estes novos blocos de expressão já vão soar familiares.",
+   "title": "O que você faz?",
+   "objective": "Dizer a sua profissão e onde trabalha.",
+   "intro": "Quando você concluir estes 3 minutos, vai saber responder à pergunta mais comum entre adultos.",
    "steps": [
     {
      "kind": "learn",
@@ -506,6 +424,23 @@
      "ref": "c3"
     },
     {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Você quer saber a profissão de alguém. O que pergunta?",
+     "options": [
+      "What do you do?",
+      "How are you?",
+      "What time do you do?"
+     ],
+     "answer": "What do you do?",
+     "explain": "“What do you do?” pergunta pela profissão.",
+     "speak": "What do you do?"
+    },
+    {
      "kind": "learn",
      "ref": "c4"
     },
@@ -514,50 +449,125 @@
      "ref": "c5"
     },
     {
-     "kind": "learn",
-     "ref": "c6"
-    },
-    {
-     "kind": "choose",
-     "ref": "c1",
-     "dir": "en-pt"
-    },
-    {
      "kind": "listen",
-     "ref": "c2"
+     "ref": "c4"
     },
     {
      "kind": "choose",
-     "ref": "c3",
-     "dir": "pt-en"
-    },
-    {
-     "kind": "choose",
-     "ref": "c4",
+     "ref": "c5",
      "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "José fala da esposa, que é arquiteta. O que ele diz?",
+     "options": [
+      "She builds houses",
+      "She build houses",
+      "He builds houses"
+     ],
+     "answer": "She builds houses",
+     "explain": "Beatriz = she: “builds”, com S.",
+     "speak": "She builds houses"
     }
    ]
   },
   {
    "slot": 2,
    "type": "construcao",
-   "title": "Gramática em ação",
-   "objective": "Montar frases do nível e aplicar a gramática em contexto.",
-   "intro": "Quando você montar a última frase, vai perceber como a gramática fica simples na prática.",
+   "title": "O S que faz diferença",
+   "objective": "Usar o S do verbo com he e she.",
+   "intro": "Quando o S de “works” sair sem pensar, você terá vencido a pegadinha mais famosa do inglês.",
    "steps": [
     {
      "kind": "note",
-     "title": "Gramática do nível",
-     "body": "Profissões, números, horas, rotina produtiva, negócios básicos.\nObserve como as frases abaixo aplicam isso:",
+     "title": "I work, he works",
+     "body": "I work = eu trabalho\nYou work = você trabalha\nHe works / She works = ele/ela trabalha (com S!)\nWe work / They work = nós/eles trabalham\nProfissão pede a ou an: I am an architect.",
      "examples": [
-      "d1.0",
-      "d2.0"
+      "s4",
+      "s3",
+      "s2"
      ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
     },
     {
      "kind": "learn",
      "ref": "c7"
     },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "works",
+     "options": [
+      "works",
+      "work",
+      "working"
+     ],
+     "explain": "Rafael = he: o verbo ganha S."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "work",
+     "options": [
+      "work",
+      "works",
+      "am"
+     ],
+     "explain": "Com “I”, sem S: “I work”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "an",
+     "options": [
+      "an",
+      "a",
+      "the"
+     ],
+     "explain": "“Architect” começa com som de vogal: “an”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Profissão do papai",
+   "objective": "Achar os detalhes importantes sem ler nada.",
+   "intro": "Quando você fechar os olhos e ouvir, vai perceber que já separa cada palavra.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Um aperto de mão",
+   "objective": "Usar as novas expressões dentro de um diálogo real.",
+   "intro": "Quando você chegar à última fala, estas pessoas já vão parecer vizinhas suas.",
+   "dialogue": "d1",
+   "steps": [
     {
      "kind": "learn",
      "ref": "c8"
@@ -571,119 +581,57 @@
      "ref": "c10"
     },
     {
-     "kind": "learn",
-     "ref": "c11"
-    },
-    {
-     "kind": "learn",
-     "ref": "c12"
-    },
-    {
-     "kind": "bank",
-     "ref": "d1.0",
-     "dir": "pt-en"
+     "kind": "next",
+     "ref": "d1.2"
     },
     {
      "kind": "bank",
      "ref": "d1.1",
-     "dir": "en-pt"
-    },
-    {
-     "kind": "bank",
-     "ref": "d2.0",
-     "dir": "pt-en"
-    }
-   ]
-  },
-  {
-   "slot": 3,
-   "type": "escuta",
-   "title": "Estação de Escuta: A Fábrica",
-   "objective": "Entender a conversa só pelo ouvido e captar os detalhes.",
-   "intro": "Quando você ouvir o diálogo pela segunda vez, vai entender muito mais do que imagina.",
-   "steps": [
-    {
-     "kind": "questions"
-    },
-    {
-     "kind": "dictation",
-     "ref": "l.4"
-    },
-    {
-     "kind": "dictation",
-     "ref": "l.5"
-    }
-   ]
-  },
-  {
-   "slot": 4,
-   "type": "dialogo",
-   "title": "Diálogo: A productive routine",
-   "objective": "Acompanhar a conversa da família e prever a próxima fala.",
-   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
-   "steps": [
-    {
-     "kind": "next",
-     "ref": "d3.1"
-    },
-    {
-     "kind": "next",
-     "ref": "d3.3"
-    },
-    {
-     "kind": "bank",
-     "ref": "d3.2",
      "dir": "pt-en"
     },
     {
      "kind": "listen",
-     "ref": "d3.0"
+     "ref": "d1.0"
     },
     {
      "kind": "choose",
-     "ref": "c13",
-     "dir": "en-pt"
-    },
-    {
-     "kind": "choose",
-     "ref": "c14",
+     "ref": "c8",
      "dir": "pt-en"
     }
-   ],
-   "dialogue": "d3"
+   ]
   },
   {
    "slot": 5,
    "type": "fala",
    "title": "Fale com clareza",
-   "objective": "Falar com precisão, palavra por palavra.",
-   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "objective": "Dizer as frases do nível em voz alta, sem ler por letras.",
+   "intro": "Quando você imitar a música da frase, e não só as palavras, vai soar muito mais natural.",
    "steps": [
     {
      "kind": "note",
-     "title": "Micro-dica: Consoante final seca",
-     "body": "Ouça cada frase devagar (🐢) antes de falar. Toque nas palavras douradas ou vermelhas do resultado para ver a dica certa para você.",
-     "tip": "final_consonant"
+     "title": "Micro-dica de pronúncia",
+     "body": "Em “work”, o OR soa como “âr”, com o R enrolado, e termina no K seco: “uârk”. “Walk” é outra palavra.",
+     "tip": "r_sound"
     },
     {
      "kind": "speak",
-     "ref": "c14"
+     "ref": "c1"
     },
     {
      "kind": "speak",
-     "ref": "d1.3"
+     "ref": "s1"
     },
     {
      "kind": "speak",
-     "ref": "d2.1"
+     "ref": "s3"
     },
     {
      "kind": "speak",
-     "ref": "d3.0"
+     "ref": "s4"
     },
     {
      "kind": "speak",
-     "ref": "d4.2"
+     "ref": "s6"
     },
     {
      "kind": "roleplay"
@@ -693,52 +641,38 @@
   {
    "slot": 6,
    "type": "escrita",
-   "title": "Escrita e tradução",
-   "objective": "Traduzir com cada vez menos dicas.",
-   "intro": "Quando você escrever a última frase sem dicas, vai saber que este conteúdo já é seu.",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
    "steps": [
     {
-     "kind": "learn",
-     "ref": "c19"
-    },
-    {
-     "kind": "learn",
-     "ref": "c20"
-    },
-    {
-     "kind": "learn",
-     "ref": "c21"
-    },
-    {
-     "kind": "learn",
-     "ref": "c22"
-    },
-    {
-     "kind": "learn",
-     "ref": "c23"
-    },
-    {
-     "kind": "learn",
-     "ref": "c24"
-    },
-    {
      "kind": "bank",
-     "ref": "d4.0",
+     "ref": "s9",
      "dir": "pt-en"
     },
     {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "en-pt"
+    },
+    {
      "kind": "write",
-     "ref": "d4.3",
+     "ref": "s3",
      "hint": "first"
     },
     {
      "kind": "write",
-     "ref": "d2.3",
+     "ref": "s4",
      "hint": "first"
     },
     {
      "kind": "write",
-     "ref": "d4.1",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
      "hint": "none"
     }
    ]
@@ -747,8 +681,8 @@
    "slot": 7,
    "type": "intercalacao",
    "title": "Tudo junto",
-   "objective": "Misturar o tema atual com conteúdos de níveis anteriores.",
-   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
    "steps": [
     {
      "kind": "interleave",
@@ -759,17 +693,17 @@
   {
    "slot": 8,
    "type": "cronica",
-   "title": "O Primeiro Contrato de José",
-   "objective": "Viver a cena e escolher a fala ou a atitude certa em cada parada.",
-   "intro": "Quando chegar cada ponto de parada, você vai escolher como alguém que pensa antes de agir.",
+   "title": "A Primeira Cadeira",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
    "steps": []
   },
   {
    "slot": 9,
    "type": "revisao",
    "title": "Revisão cirúrgica",
-   "objective": "Reforçar o que está mais perto de ser esquecido.",
-   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
    "steps": [
     {
      "kind": "review",
@@ -781,42 +715,56 @@
    "slot": 10,
    "type": "checkpoint",
    "title": "Checkpoint de Honra",
-   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
-   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
    "steps": [
     {
      "kind": "listen",
-     "ref": "c21"
+     "ref": "c3"
     },
     {
-     "kind": "question",
-     "index": 1
+     "kind": "context",
+     "q": "Perguntam a sua profissão, e você é engenheiro. O que responde?",
+     "options": [
+      "I am an engineer.",
+      "I am engineer.",
+      "I am a engineer."
+     ],
+     "answer": "I am an engineer.",
+     "explain": "Profissão pede artigo, e “engineer” começa com vogal: “an”.",
+     "speak": "I am an engineer."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "builds",
+     "options": [
+      "builds",
+      "build",
+      "building"
+     ],
+     "explain": "Beatriz = she: “builds”."
     },
     {
      "kind": "dictation",
-     "ref": "l.2"
+     "ref": "s3"
     },
     {
      "kind": "bank",
-     "ref": "d1.2",
+     "ref": "s10",
      "dir": "pt-en"
     },
     {
      "kind": "write",
-     "ref": "d2.2",
+     "ref": "s2",
      "hint": "none"
     },
     {
      "kind": "speak",
-     "ref": "d2.0"
+     "ref": "s9"
     },
     {
      "kind": "roleplay"
-    },
-    {
-     "kind": "choose",
-     "ref": "c11",
-     "dir": "en-pt"
     }
    ]
   }

@@ -1,0 +1,34 @@
+{
+ "_": "Elenco de vozes (Kokoro-82M, licença Apache 2.0). mix = mistura de timbres; shift = altura/formantes (crianças > 1, Tio Bento < 1); speed = ritmo final.",
+ "nf": { "mix": { "af_heart": 1 }, "shift": 1, "speed": 0.94 },
+ "nm": { "mix": { "am_michael": 1 }, "shift": 1, "speed": 0.98 },
+
+ "ayrton":  { "mix": { "am_michael": 0.65, "am_onyx": 0.35 }, "shift": 1, "speed": 0.96 },
+ "beto":    { "mix": { "am_puck": 1 }, "shift": 1, "speed": 0.96 },
+ "jose":    { "mix": { "am_fenrir": 1 }, "shift": 1, "speed": 0.95 },
+ "lucas":   { "mix": { "am_onyx": 0.7, "am_fenrir": 0.3 }, "shift": 1, "speed": 0.96 },
+ "gabriel": { "mix": { "am_liam": 0.55, "am_michael": 0.45 }, "shift": 1, "speed": 0.94 },
+ "rafael":  { "mix": { "am_echo": 0.65, "am_liam": 0.35 }, "shift": 0.97, "speed": 0.96 },
+
+ "helena":  { "mix": { "af_nova": 0.6, "af_heart": 0.4 }, "shift": 1, "speed": 0.93 },
+ "clara":   { "mix": { "af_sarah": 1 }, "shift": 1, "speed": 0.96 },
+ "beatriz": { "mix": { "af_kore": 1 }, "shift": 1, "speed": 0.94 },
+ "alice":   { "mix": { "af_bella": 1 }, "shift": 1, "speed": 0.96 },
+ "maria":   { "mix": { "af_aoede": 0.8, "af_bella": 0.2 }, "shift": 1.02, "speed": 0.94 },
+ "flavia":  { "mix": { "af_river": 0.5, "af_heart": 0.5 }, "shift": 1, "speed": 0.95 },
+
+ "arthur":    { "mix": { "af_sky": 0.7, "am_eric": 0.3 }, "shift": 1.2, "speed": 0.92 },
+ "miguel":    { "mix": { "af_alloy": 0.6, "af_heart": 0.4 }, "shift": 1.24, "speed": 0.9 },
+ "davi":      { "mix": { "af_river": 0.6, "af_sky": 0.4 }, "shift": 1.22, "speed": 0.92 },
+ "gael":      { "mix": { "af_nova": 0.5, "af_sky": 0.5 }, "shift": 1.27, "speed": 0.92 },
+ "noah":      { "mix": { "af_aoede": 0.6, "am_eric": 0.4 }, "shift": 1.3, "speed": 0.92 },
+ "theo":      { "mix": { "af_kore": 0.6, "af_jessica": 0.4 }, "shift": 1.3, "speed": 0.9 },
+ "cecilia":   { "mix": { "af_heart": 0.7, "af_jessica": 0.3 }, "shift": 1.26, "speed": 0.9 },
+ "heloisa":   { "mix": { "af_bella": 0.6, "af_nova": 0.4 }, "shift": 1.3, "speed": 0.88 },
+ "liz":       { "mix": { "af_aoede": 0.5, "af_heart": 0.5 }, "shift": 1.32, "speed": 0.88 },
+ "laura":     { "mix": { "af_jessica": 0.5, "af_sarah": 0.5 }, "shift": 1.33, "speed": 0.87 },
+ "antonella": { "mix": { "af_river": 0.5, "af_bella": 0.5 }, "shift": 1.34, "speed": 0.87 },
+ "maite":     { "mix": { "af_sky": 0.6, "af_heart": 0.4 }, "shift": 1.38, "speed": 0.85 },
+
+ "bento":   { "mix": { "am_onyx": 0.45, "am_michael": 0.55 }, "shift": 0.92, "speed": 0.9 }
+}
