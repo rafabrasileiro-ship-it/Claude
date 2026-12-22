@@ -94,14 +94,26 @@ final class Build {
         k.quad(bx - .7f, -L / 2 - .5f, top + 4.5f, -2.2f, -L / 2 - .5f, top + 4.05f, -2.2f, L / 2 + .5f, top + 4.05f, bx - .7f, L / 2 + .5f, top + 4.5f, Kit.ZINC); k.quad(bx - .7f, L / 2 + .5f, top + 4.4f, -2.2f, L / 2 + .5f, top + 3.95f, -2.2f, -L / 2 - .5f, top + 3.95f, bx - .7f, -L / 2 - .5f, top + 4.4f, Kit.ZINC);
         k.box(-2.35f, -L / 2 - .5f, top + 3.75f, -2.15f, L / 2 + .5f, top + 4.35f, Kit.RED, 2 | 32 | 16 | 4 | 8);
         k.box(3.95f, -L / 2, .25f, 4.1f, L / 2, 1.35f, Kit.BLACK, 2 | 32 | 1); for (int q = 0; q < 4; q++) { int c = pick(0, 1, 3, 5, 7, 8, 13, 20); float u = (c % 2) * 8f, v = (c / 2) * (16f / 12f), y0 = -L / 2 + q * L / 4 + .15f, y1 = y0 + L / 4 - .3f; k.plate(Kit.p(4.12f, y0, .3f), Kit.p(4.12f, y1, .3f), Kit.p(4.12f, y1, 1.3f), Kit.p(4.12f, y0, 1.3f), u + 8f, v, u, v + 16f / 12f, Kit.BANNER); }
-        int[] cs = {Kit.RED, Kit.BLUE, Kit.WHITE, Kit.ORANGE, Kit.CREAM, Kit.BLACK, Kit.CLOTH, Kit.OLIVE};
-        for (int r = 0; r < rows; r++) for (float y = -L / 2 + .5f; y < L / 2 - .3f; y += .72f) {
-            if (rnd() < .22f) continue; float x = 3.6f - r * .95f - .45f + rnd(-.06f, .06f), z = .62f + r * .52f, yy = y + rnd(-.1f, .1f), h = rnd(.62f, .92f); boolean up = rnd() < .35f; if (up) h += .5f;
-            k.box(x - .15f, yy - .22f, z, x + .15f, yy + .22f, z + h, cs[(int) (rnd() * 8) & 7], 2 | 4 | 8 | 32); k.box(x - .10f, yy - .10f, z + h, x + .12f, yy + .10f, z + h + .25f, Kit.SKIN, 2 | 4 | 8 | 32);
-            if (up && rnd() < .5f) for (int sd = -1; sd <= 1; sd += 2) k.box(x - .05f, yy + sd * .26f - .05f, z + h - .1f, x + .05f, yy + sd * .26f + .05f, z + h + .5f, Kit.SKIN, 2 | 4 | 8 | 32);
-        }
+        for (int r = 0; r < rows; r++) for (float y = -L / 2 + .5f; y < L / 2 - .3f; y += .74f) if (rnd() > .24f) person(k, 3.6f - r * .95f - .48f + rnd(-.05f, .05f), y + rnd(-.09f, .09f), .62f + r * .52f, rnd() < .33f);
         for (float y = -L / 2 + 3f; y < L / 2; y += 6f) { float x = bx - .2f; k.tube(x, y, top + 4.2f, x, y, top + 6.4f, .05f, 5, Kit.STEEL); k.box(x - .03f, y, top + 5.5f, x + .03f, y + 1.3f, top + 6.35f, pick(Kit.RED, Kit.BLUE, Kit.ORANGE, Kit.WHITE)); }
         WorldGL.Fixed f = w.done(k, false, pick(0xFF455A64, 0xFF6D4C41, 0xFF37474F), 0, 0); f.dirt = .2f;
+    }
+
+    private static final int[] SHIRT = {Kit.WHITE, 45, 43, Kit.BLUE, 46, Kit.CREAM, Kit.OLIVE, 45, 44, Kit.RED, 43, Kit.WHITE, 46, Kit.ORANGE, 45, 44}, PANTS = {45, 46, 44, 43, 45, 45}, HAIR = {Kit.BLACK, 45, 46, Kit.BLACK, 44, Kit.RED, Kit.BLUE, Kit.WHITE};
+    /** Torcedor sentado ou de pé: pernas, tronco mais largo nos ombros, braços e cabeça com cabelo ou boné. */
+    private void person(Kit k, float x, float y, float z, boolean up) {
+        int sh = SHIRT[(int) (rnd() * 16) & 15], pa = PANTS[(int) (rnd() * 5.99f)], hr = HAIR[(int) (rnd() * 8) & 7], sk = rnd() < .62f ? Kit.SKIN : 46; float g = rnd(.92f, 1.08f), lean = rnd(-.04f, .06f);
+        if (up) { for (int sd = -1; sd <= 1; sd += 2) k.box(x - .09f, y + sd * .10f - .075f, z - .06f, x + .08f, y + sd * .10f + .075f, z + .74f * g, pa, 2 | 4 | 8); z += .72f * g; }
+        else { k.box(x - .10f, y - .18f, z, x + .34f, y + .18f, z + .16f, pa, 2 | 4 | 8 | 32); k.box(x + .22f, y - .16f, z - .42f, x + .34f, y + .16f, z, pa, 2 | 4 | 8); z += .10f; }
+        float t0 = z, t1 = z + .54f * g, w0 = .155f, w1 = .225f * g, d0 = .10f, d1 = .115f, xt = x + lean;   // tronco: cintura estreita, ombros largos
+        k.quad(x + d0, y - w0, t0, x + d0, y + w0, t0, xt + d1, y + w1, t1, xt + d1, y - w1, t1, sh); k.quad(x - d0, y - w0, t0, x + d0, y - w0, t0, xt + d1, y - w1, t1, xt - d1, y - w1, t1, sh); k.quad(x + d0, y + w0, t0, x - d0, y + w0, t0, xt - d1, y + w1, t1, xt + d1, y + w1, t1, sh);
+        k.quad(xt - d1, y - w1, t1, xt + d1, y - w1, t1, xt + .05f, y, t1 + .07f, xt - .05f, y, t1 + .07f, sh); k.quad(xt + d1, y + w1, t1, xt - d1, y + w1, t1, xt - .05f, y, t1 + .07f, xt + .05f, y, t1 + .07f, sh);
+        float hz = t1 + .06f; k.box(xt - .075f, y - .08f, hz, xt + .105f, y + .08f, hz + .20f, sk, 2 | 4 | 8); k.box(xt - .115f, y - .092f, hz + .13f, xt + .085f, y + .092f, hz + .27f, hr, 2 | 4 | 8 | 32); if (hr != Kit.BLACK && hr < 40) k.box(xt + .08f, y - .07f, hz + .17f, xt + .19f, y + .07f, hz + .20f, hr, 2 | 4 | 8 | 32);   // aba do boné
+        for (int sd = -1; sd <= 1; sd += 2) {
+            float ya = y + sd * (w1 + .035f);
+            if (up && rnd() < .55f) { k.beam(xt, ya, t1 - .05f, xt + .08f, ya + sd * .13f, t1 + .30f, .09f, .09f, sh); k.beam(xt + .08f, ya + sd * .13f, t1 + .30f, xt + .10f, ya + sd * .05f, t1 + .56f, .075f, .075f, sk); }
+            else { k.beam(xt, ya, t1 - .03f, xt + .06f, ya + sd * .03f, t1 - .30f, .09f, .09f, sh); k.beam(xt + .06f, ya + sd * .03f, t1 - .30f, xt + .27f, y + sd * .09f, t1 - .36f, .075f, .075f, sk); }
+        }
     }
 
     // ------------------------------------------------------------------ placas

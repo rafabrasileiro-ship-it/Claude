@@ -167,16 +167,16 @@ final class Shaders {
         + " gl_Position=uVP*vec4(P,1.); vec4 e=uVP*vec4(P+normalize(uCam-P)*min(aP.w*b,6.),1.); gl_Position.z=e.z/e.w*gl_Position.w; }\n";
     static final String PART_F = F + LIGHT
         + "in vec3 vP; in vec2 vQ; in vec4 vT, vC; flat in vec4 vK; flat in float vM; uniform sampler2D uSm, uFa, uFb; out vec4 o;\n"
-        + "vec3 fire(float e){ return vec3(1.,.30,.045)*e*2.4+vec3(1.,.62,.20)*e*e*1.7+vec3(.5,.6,.55)*e*e*e; }\n"
+        + "vec3 fire(float e){ e=clamp(e,0.,1.15); return vec3(1.,.20,.018)*e*1.55+vec3(.9,.52,.05)*e*e*1.35+vec3(.25,.55,.32)*e*e*e*e; }\n"
         + "float hexl(vec2 p){ vec2 r=vec2(1.,1.7320508),h=r*.5,a=mod(p,r)-h,b=mod(p-h,r)-h,g=dot(a,a)<dot(b,b)?a:b; return smoothstep(.40,.49,max(dot(abs(g),vec2(.5,.8660254)),abs(g.x))); }\n"
         + "void main(){ int t=int(vK.x+.5); vec3 c=vec3(0.); float a=0.;\n"
         + "#ifdef ADD\n"
-        + " if(t==1){ vec2 m=mix(texture(uFb,vT.xy).rg,texture(uFb,vT.zw).rg,vM); c=fire(m.x*m.x*1.5*vC.a); }\n"
-        + " else if(t==4){ vec2 m=mix(texture(uSm,vT.xy).rg,texture(uSm,vT.zw).rg,vM); float d=m.y*(.35+.75*m.x), k=smoothstep(vK.w*.7,vK.w*.7+.55,d); c=fire(k*vC.a*1.25)*vC.rgb*vC.rgb; }\n"
+        + " if(t==1){ vec2 m=mix(texture(uFb,vT.xy).rg,texture(uFb,vT.zw).rg,vM); c=fire(m.x*(.35+.65*m.x)*1.12*vC.a)*1.25; }\n"
+        + " else if(t==4){ vec2 m=mix(texture(uSm,vT.xy).rg,texture(uSm,vT.zw).rg,vM); float d=m.y*(.35+.75*m.x), k=smoothstep(vK.w*.7,vK.w*.7+.55,d); c=fire(k*vC.a*.92)*vC.rgb*vC.rgb; }\n"
         + " else if(t==2){ float w=1.-vQ.x*vQ.x, l=vQ.y*.5+.5; float e=w*w*smoothstep(0.,.55,l)*(1.-smoothstep(.86,1.,l))*vC.a; c=mix(vC.rgb*vC.rgb,vec3(1.),smoothstep(.6,1.,w*l)*.75)*e*3.2; }\n"
         + " else if(t==3){ float r=1.-min(1.,length(vQ)); c=vC.rgb*vC.rgb*(r*r*(.35+.65*r*r))*vC.a*3.*vK.w; }\n"
-        + " else if(t==5){ float r=length(vQ); float n=texture(uNoise,vP.xy*.09).r; float e=smoothstep(.70,.93,r+(n-.5)*.08)*(1.-smoothstep(.93,1.,r)); c=vC.rgb*vC.rgb*e*vC.a*vK.w*2.; }\n"
-        + " else if(t==7){ float r=length(vQ); if(r>1.) discard; float z=sqrt(1.-r*r); vec2 p=vQ/(.45+z)*3.4+vec2(0.,uTime*.25); float rim=pow(r,4.)*(1.-smoothstep(.95,1.,r)), sw=pow(.5+.5*sin(vQ.y*5.-uTime*7.),8.); c=vC.rgb*vC.rgb*vC.a*(rim*1.5+hexl(p)*(.18+.75*rim+.5*sw)+.05); }\n"
+        + " else if(t==5){ float r=length(vQ); float n=texture(uNoise,vP.xy*.09).r; float th=vK.y>.5?.90:.72; float e=smoothstep(th,.95,r+(n-.5)*.05)*(1.-smoothstep(.95,1.,r)); c=vC.rgb*vC.rgb*e*vC.a*vK.w*2.; }\n"
+        + " else if(t==7){ float r=length(vQ); if(r>1.) discard; float z=sqrt(1.-r*r); vec2 p=vQ/(.45+z)*3.4+vec2(0.,uTime*.25); float rim=pow(r,4.)*(1.-smoothstep(.95,1.,r)), sw=pow(.5+.5*sin(vQ.y*5.-uTime*7.),8.); c=vC.rgb*vC.rgb*vC.a*(rim*.85+hexl(p)*(.12+.55*rim+.38*sw)+.03); }\n"
         + " c=1.-exp(-c); float m=max(c.r,max(c.g,c.b)); if(m<.003) discard; o=vec4(c,smoothstep(.30,1.,m)*.75);\n"
         + "#else\n"
         + " vec3 al=vC.rgb*vC.rgb;\n"
@@ -190,10 +190,10 @@ final class Shaders {
         + "void main(){ vP=aPos; vU=aUv; vC=aC; vK=vec4(aK.x*255.,aK.yz,0.); gl_Position=uVP*vec4(aPos,1.); vec4 e=uVP*vec4(aPos+normalize(uCam-aPos)*aK.w*5.1,1.); gl_Position.z=e.z/e.w*gl_Position.w; }\n";
     static final String RIB_F = F + LIGHT
         + "in vec3 vP; in vec2 vU; in vec4 vC; flat in vec4 vK; out vec4 o;\n"
-        + "vec4 flame(){ float x=vU.y,y=vU.x; vec2 n=texture(uNoise,vec2(x*.30-uTime*1.7+vK.y*3.,vK.y*7.3+y*.05)).rg; float w=(1.-pow(x,1.5))*(.60+.40*smoothstep(0.,.14,x))*(.72+.56*n.r); float e=1.-smoothstep(0.,1.,abs(y)/max(w,.02)); e*=1.-smoothstep(.72,1.,x+n.g*.25); float co=smoothstep(.35,.95,e)*(1.-smoothstep(.12,.62,x)); float dm=pow(.5+.5*cos(x*44.),5.)*(1.-smoothstep(.04,.46,x))*smoothstep(.3,.8,e); return vec4(e,co,dm,x); }\n"
+        + "vec4 flame(){ float x=vU.y,y=vU.x; vec2 n=texture(uNoise,vec2(x*.30-uTime*1.7+vK.y*3.,vK.y*7.3+y*.05)).rg; float w=(1.-pow(x,1.5))*(.60+.40*smoothstep(0.,.14,x))*(.72+.56*n.r); float e=1.-smoothstep(0.,1.,abs(y)/max(w,.02)); e*=1.-smoothstep(.72,1.,x+n.g*.25); float co=smoothstep(.28,.62,e)*(1.-smoothstep(.22,.70,x)); float dm=pow(.5+.5*cos(x*44.),5.)*(1.-smoothstep(.04,.46,x))*smoothstep(.3,.8,e); return vec4(e,co,dm,x); }\n"
         + "void main(){ int t=int(vK.x+.5); vec3 c=vec3(0.); float a=0.;\n"
         + "#ifdef ADD\n"
-        + " if(t==0){ vec4 f=flame(); bool two=vK.z>.5; if(two){ c=mix(vec3(1.,.26,.015),vec3(1.,.66,.05),f.x)*f.x*2.2; c=mix(c,vec3(.10,.42,1.)*2.4,f.y); c+=vec3(.5,.7,1.)*f.z*1.1; } else { c=mix(vec3(.02,.13,1.),vec3(.12,.55,1.),f.x)*f.x*1.7+vec3(.75,.92,1.)*f.y*1.8+vec3(.6,.85,1.)*f.z*.9; } c*=vC.a; }\n"
+        + " if(t==0){ vec4 f=flame(); bool two=vK.z>.5; if(two){ c=mix(vec3(1.,.20,.008),vec3(1.,.50,.02),f.x)*f.x*1.65; c=mix(c,vec3(.02,.20,1.)*2.2,f.y); c+=vec3(.25,.5,1.)*f.z*.5*f.y; } else { c=mix(vec3(.01,.08,1.),vec3(.03,.32,1.),f.x)*f.x*1.55+vec3(.42,.72,1.)*f.y*f.y*.95+vec3(.5,.8,1.)*f.z*.35; } c*=vC.a; }\n"
         + " else if(t==1){ float w=1.-vU.x*vU.x, l=vU.y; c=(vC.rgb*vC.rgb*w*w*1.6+vec3(1.,.95,.8)*pow(w,6.)*1.8)*smoothstep(0.,.75,l)*(1.-smoothstep(.93,1.,l))*vC.a; }\n"
         + " else if(t==2){ float x=vU.y,y=vU.x; vec2 n=texture(uNoise,vec2(x*.6-uTime*2.3,vK.y*5.+y*.09)).rg; float w=(1.-x*x)*(.7+.6*n.r); float e=1.-smoothstep(0.,1.,abs(y)/max(w,.02)); c=(vec3(1.,.34,.05)*e*2.+vec3(1.,.85,.55)*pow(e,3.)*(1.-x)*2.6)*vC.a; }\n"
         + " else if(t==4){ float x=vU.y, y=vU.x; float s=.10+.42*x, e=(exp(-pow((y-.26-.10*x)/s,2.))+exp(-pow((y+.26+.10*x)/s,2.)))*smoothstep(0.,.10,x)*pow(1.-x,1.4); c=vC.rgb*e*vC.a; o=vec4(c,0.); return; }\n"
@@ -225,6 +225,6 @@ final class Shaders {
     static final String UP_F = F + "in vec2 uv; uniform sampler2D uT; uniform vec2 uPx; uniform float uK; out vec4 o; void main(){ vec2 h=uPx*.5; vec3 c=texture(uT,uv+vec2(-h.x*2.,0.)).rgb+texture(uT,uv+vec2(h.x*2.,0.)).rgb+texture(uT,uv+vec2(0.,h.y*2.)).rgb+texture(uT,uv+vec2(0.,-h.y*2.)).rgb; c+=2.*(texture(uT,uv+vec2(-h.x,h.y)).rgb+texture(uT,uv+h).rgb+texture(uT,uv+vec2(h.x,-h.y)).rgb+texture(uT,uv-h).rgb); o=vec4(c*(uK/12.),1.); }\n";
     /** Composição: imagem + brilho, borrão radial (nitro), vinheta e ajuste de cor. */
     static final String FINAL_F = F + "in vec2 uv; uniform sampler2D uT, uB; uniform float uBk, uRad, uVig; uniform vec3 uLift, uGain; uniform float uSat, uFade; out vec4 o;\n"
-        + "void main(){ vec2 q=uv-vec2(.5,.42); float r2=dot(q,q); vec3 c=texture(uT,uv).rgb; if(uRad>.002){ float k=uRad*smoothstep(.04,.34,r2); if(k>.001){ c+=texture(uT,uv-q*k*.35).rgb+texture(uT,uv-q*k*.7).rgb+texture(uT,uv-q*k).rgb; c*=.25; } }\n"
+        + "void main(){ vec2 q=uv-vec2(.5,.42); float r2=dot(q,q); vec3 c=texture(uT,uv).rgb; if(uRad>.002){ float k=uRad*smoothstep(.05,.42,r2); if(k>.002){ float j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))); vec3 b=vec3(0.); for(int i=0;i<8;i++) b+=texture(uT,uv-q*k*((float(i)+j)*.125)).rgb; c=b*.125; } }\n"
         + " c+=texture(uB,uv).rgb*uBk; float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,uSat)*uGain+uLift*(1.-c); vec2 v=uv-.5; c*=1.-uVig*smoothstep(.10,.55,dot(v,v)*1.25); o=vec4(c*uFade,1.); }\n";
 }

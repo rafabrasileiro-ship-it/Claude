@@ -24,7 +24,18 @@ final class Race {
         void sfx(int id);
         /** Estojo ejetado pela metralhadora (posição, velocidade lateral, grande = .50). */
         default void casing(float x, float y, float z, float vx, float vy, boolean big) {}
+        /** Impacto sem explosão, só para o desenho: 0 = bala na lataria, 1 = batida entre carros (p = força), 2 = pulso EMP (p = direção). */
+        default void hit(int kind, float x, float y, float z, float p) {}
     }
+
+    /** Ponta do cano da metralhadora no referencial do carro, em metros de pista: {frente, lado, altura}. side = -1/+1 nas armas duplas e no caça; 0 na simples. */
+    static void muzzle(Loadout lo, int side, float[] o) {
+        float[] e = Encaixes.P[lo.chassis]; int w = lo.weapon[Catalog.PRIMARY];
+        boolean vulcan = w == Catalog.W_VULCAN || w == Catalog.W_VULCANX2, jet = lo.ch().shape == Catalog.SH_JET, dual = jet || Catalog.isDual(w);
+        float tip = vulcan ? 1.19f : 1.41f, h = vulcan ? 0.36f : 0.305f, k = CarArt.SCALE;
+        o[0] = (e[dual ? Encaixes.DX : Encaixes.GX] + tip) * k; o[1] = dual ? side * e[Encaixes.DY] * k : 0f; o[2] = (dual ? e[Encaixes.DZ] + (jet ? -h : h) : e[Encaixes.GZ] + h) * k;
+    }
+    private final float[] mz = new float[3];
 
     /** Eventos que precisam ir pela rede para jogadores remotos. */
     interface NetListener extends Listener {
@@ -142,14 +153,14 @@ final class Race {
                 Proj p = new Proj();
                 p.owner = c.id;
                 int side = jet ? (dual ? (k == 0 ? 1 : -1) : ((c.gunAlt++ & 1) == 0 ? 1 : -1)) : (dual ? (k == 0 ? 1 : -1) : 0);   // o tiro sai da ponta do cano
-                float[] mz = CarArt.muzzle(c.ch, w, side);
+                muzzle(c.lo, side, mz);
                 p.x = x + fx * mz[0] - fy * mz[1]; p.y = y + fy * mz[0] + fx * mz[1];
                 p.z = c.z + Math.max(0.6f, mz[2]);
                 float v = heavy ? 150f : 125f;
                 p.type = heavy ? P_BULLET50 : P_BULLET; p.vx = fx * v + vx * 0.4f; p.vy = fy * v + vy * 0.4f; p.ttl = heavy ? 0.9f : 0.8f;
                 projs.add(p);
                 if (ui != null) {   // estojo: sai pelo lado da arma que atirou (arma simples: lado direito)
-                    float lx = -fy, ly = fx, es = side == 0 ? -1f : side, tip = heavy ? 1.16f : 1.58f;
+                    float lx = -fy, ly = fx, es = side == 0 ? -1f : side, tip = heavy ? 1.6f : 1.9f;
                     float ex = p.x - fx * (tip + 0.2f) + lx * es * 0.25f, ey = p.y - fy * (tip + 0.2f) + ly * es * 0.25f;
                     float sv = 3.5f + r_cas() * 2.5f;
                     ui.casing(ex, ey, p.z - 0.05f, vx * 0.8f + lx * es * sv - fx * 0.8f, vy * 0.8f + ly * es * sv - fy * 0.8f, heavy);
@@ -187,7 +198,7 @@ final class Race {
                     float ang = Math.abs(Car.wrapAngle((float) Math.atan2(dy, dx) - yaw));
                     if (dist < 34f && ang < Math.toRadians(40)) { o.empT = 2.5f; o.nitroT = 0; popupAt(o, "EMP!", 0xFF40C4FF); }
                 }
-                projs.add(emp(c.x, c.y));
+                projs.add(emp(c.x, c.y)); if (ui != null) ui.hit(2, c.x, c.y, c.z, yaw);
                 sfx(SFX_EMP);
             }
         } else if (slot == Catalog.REAR) {
@@ -380,6 +391,7 @@ final class Race {
             float push = (5.4f - d) * 0.5f;
             if (!a.remote) { a.x -= nx * push; a.y -= ny * push; }
             if (!b.remote) { b.x += nx * push; b.y += ny * push; }
+            if (rel > 3f && ui != null) ui.hit(1, (a.x + b.x) / 2, (a.y + b.y) / 2, Math.max(a.z, b.z) + 0.8f, rel);
             if (rel > 0) {
                 float jn = (1f + 0.35f) * rel / inv;
                 float ax = -nx * jn / a.mass, ay = -ny * jn / a.mass, bx = nx * jn / b.mass, by = ny * jn / b.mass;
@@ -450,7 +462,7 @@ final class Race {
                 if (!segHit(ox, oy, p.x, p.y, c, 2.85f)) continue;
                 if ((p.hitMask & (1 << c.id)) != 0) continue;
                 switch (p.type) {
-                    case P_BULLET50: case P_BULLET: dmg(c, 3.5f * p.mul, Car.KIN, p.owner, 0); p.alive = false; sfx(SFX_HIT); break;
+                    case P_BULLET50: case P_BULLET: dmg(c, 3.5f * p.mul, Car.KIN, p.owner, 0); p.alive = false; sfx(SFX_HIT); if (ui != null) ui.hit(0, c.x - p.vx * 0.013f, c.y - p.vy * 0.013f, p.z, c.id); break;
                     case P_PLASMA: dmg(c, 9f * p.mul, Car.ENERGY, p.owner, 0.25f); c.burnT = Math.max(c.burnT, 0.6f); p.alive = false; sfx(SFX_HIT); break;
                     case P_RAIL:
                         dmg(c, 52f * p.mul, Car.KIN, p.owner, 0); p.hitMask |= 1 << c.id;

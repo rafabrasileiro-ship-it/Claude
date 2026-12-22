@@ -51,6 +51,16 @@ final class CarGL {
         for (int r = 0; r < 3; r++) o[r] = body[r * 4] * x + body[r * 4 + 1] * y + body[r * 4 + 2] * z + body[r * 4 + 3];
     }
 
+    /** Direção presa à carroceria → mundo (unitária). */
+    void dir(float x, float y, float z, float[] o) {
+        float l = 0f; for (int r = 0; r < 3; r++) { o[r] = body[r * 4] * x + body[r * 4 + 1] * y + body[r * 4 + 2] * z; l += o[r] * o[r]; }
+        l = (float) Math.sqrt(l) + 1e-9f; o[0] /= l; o[1] /= l; o[2] /= l;
+    }
+    /** Ponto do carro preso às rodas (sem a inclinação da suspensão) → mundo. */
+    void ground(float x, float y, float z, float[] o) {
+        for (int r = 0; r < 3; r++) o[r] = base[r * 4] * x + base[r * 4 + 1] * y + base[r * 4 + 2] * z + base[r * 4 + 3];
+    }
+
     void axes(float yaw) {
         float c = (float) Math.cos(yaw), q = (float) Math.sin(yaw);
         T[0] = c; T[1] = q; T[2] = 0f; N[0] = -q; N[1] = c; N[2] = 0f; U[0] = U[1] = 0f; U[2] = 1f;
@@ -142,7 +152,7 @@ final class CarGL {
         float pul = .5f + .5f * (float) Math.sin(time * 5f);
         t.lit[1] = head; t.lit[2] = brake; int bk = (int) (time * 5f) & 3; t.lit[3] = bk < 2 ? 1.6f : .12f; t.lit[4] = bk < 2 ? .12f : 1.6f; t.lit[5] = nitro; t.lit[7] = .75f + .25f * pul;
         if (blink) t.flash[0] = t.flash[1] = t.flash[2] = .55f;
-        if (emp) { float f = Math.random() < .5 ? .9f : .15f; t.flash[0] = .10f * f; t.flash[1] = .35f * f; t.flash[2] = .8f * f; }
+        if (emp) { float f = Math.random() < .5 ? .9f : .15f; t.flash[0] = .03f * f; t.flash[1] = .11f * f; t.flash[2] = .28f * f; }
         t.bx = O[0] + U[0] * 2f; t.by = O[1] + U[1] * 2f; t.bz = O[2] + U[2] * 2f; t.br = 9.5f;
         return t;
     }
