@@ -47,7 +47,7 @@ final class ScreenInfo {
         if (bufW - l - r < bufW * 0.6f || bufH - t - b < bufH * 0.6f) { l = r = t = b = edge; }
         float aw = Math.max(1f, bufW - l - r), ah = Math.max(1f, bufH - t - b);
         float fit = Math.min(aw / (MIN_W * base), ah / (MIN_H * base));
-        float cap = pref > 1f ? pref : 1.3f;                     // automático já amplia até 30% (celulares de ~6"); "maior" amplia mais, mas só se couber
+        float cap = pref > 1f ? 2f : 1.6f;                       // automático amplia até 60% (tablets); "maior" amplia mais, mas só se couber
         scale = Math.min(fit, cap);
         if (pref < 1f) scale = Math.min(scale, pref);            // "menor" encolhe sempre
         scale = Math.max(0.4f, scale);

@@ -17,7 +17,14 @@ final class PilotArt {
 
     /** Desenha a carta em dst; false se a imagem não existir. */
     boolean draw(Canvas c, int pilot, RectF dst) {
-        if (pilot < 0 || pilot >= bmp.length) return false;
+        Bitmap b = get(pilot); if (b == null) return false;
+        c.drawBitmap(b, null, dst, p);
+        return true;
+    }
+
+    /** Imagem da carta (carregada na primeira vez) ou nulo. */
+    Bitmap get(int pilot) {
+        if (pilot < 0 || pilot >= bmp.length) return null;
         if (!tried[pilot]) {
             tried[pilot] = true;
             BitmapFactory.Options o = new BitmapFactory.Options(); o.inScaled = false; o.inPreferredConfig = Bitmap.Config.ARGB_8888;
@@ -33,8 +40,6 @@ final class PilotArt {
             }
             if (bmp[pilot] == null) android.util.Log.w("MetalRacing", "carta do piloto " + key + " não carregou");
         }
-        if (bmp[pilot] == null) return false;
-        c.drawBitmap(bmp[pilot], null, dst, p);
-        return true;
+        return bmp[pilot];
     }
 }

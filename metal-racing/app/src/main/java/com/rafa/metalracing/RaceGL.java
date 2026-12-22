@@ -97,8 +97,8 @@ final class RaceGL implements Stage.Extra {
         android.opengl.GLES30.glDisable(android.opengl.GLES30.GL_DEPTH_TEST); android.opengl.GLES30.glDepthMask(false); android.opengl.GLES30.glDisable(android.opengl.GLES30.GL_CULL_FACE);
         st.frame(sky); float a = 1f / st.p00, b = 1f / st.p11;
         sky.f("uA", st.Fw[0] - st.R[0] * a * st.ndcX - st.U[0] * b * st.ndcY, st.Fw[1] - st.R[1] * a * st.ndcX - st.U[1] * b * st.ndcY, st.Fw[2] - st.R[2] * a * st.ndcX - st.U[2] * b * st.ndcY);
-        sky.f("uB", st.R[0] * a, st.R[1] * a, st.R[2] * a); sky.f("uC", st.U[0] * b, st.U[1] * b, st.U[2] * b); sky.f("uSk", skyK, 9f);
-        st.fullscreen(); android.opengl.GLES30.glEnable(android.opengl.GLES30.GL_DEPTH_TEST); android.opengl.GLES30.glDepthMask(true); android.opengl.GLES30.glEnable(android.opengl.GLES30.GL_CULL_FACE);
+        sky.f("uB", st.R[0] * a, st.R[1] * a, st.R[2] * a); sky.f("uC", st.U[0] * b, st.U[1] * b, st.U[2] * b); sky.f("uSk", .92f, .62f, skyK, w.look.dark > .5f ? 2.2f : .8f);
+        Stage.bind(5, android.opengl.GLES30.GL_TEXTURE_2D, w.sky()); sky.i("uSky", 5); st.fullscreen(); android.opengl.GLES30.glEnable(android.opengl.GLES30.GL_DEPTH_TEST); android.opengl.GLES30.glDepthMask(true); android.opengl.GLES30.glEnable(android.opengl.GLES30.GL_CULL_FACE);
     }
     private boolean peek; boolean dry;   // dry: só simula, sem desenhar (testes)
 

@@ -135,3 +135,5 @@ if __name__ == '__main__':
         if f: a = f(a, np.random.default_rng(int(k) * 7 + 3))
         if k == '3': a = nevoa(np.stack([gf(a[..., q], K * .22, mode=('nearest', 'wrap')) for q in range(3)], -1), a.mean((0, 1)) * 1.05, 14, .75)
         a = np.clip(a, 0, 1); Image.fromarray((a * 255 + .5).astype(np.uint8)).save(OUT + 'ceu%s.jpg' % k, quality=80, optimize=True); print(k, nome, a.shape, os.path.getsize(OUT + 'ceu%s.jpg' % k) // 1024, 'KB', flush=True)
+        if os.environ.get('TEX'):   # assets/gl: textura ETC2 de 4 em 4 linhas
+            import tex; q = np.asarray(Image.fromarray((a * 255 + .5).astype(np.uint8)).resize((W, H // 4 * 4), Image.LANCZOS)).astype(np.float32) / 255; q = q + np.random.default_rng(1).normal(0, .004, q.shape[:2])[..., None]; print('  tex', tex.write(os.environ['TEX'] + '/horizonte%s.tex' % k, tex.RGB, [[q.astype(np.float32)]]) // 1024, 'KB', q.shape, flush=True)

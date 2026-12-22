@@ -221,7 +221,8 @@ final class Shaders {
     // ------------------------------------------------------------------ garagem dos menus
     /** Fundo pronto da garagem: uMap = escala e deslocamento de uv; uK = (claridade, granulado). */
     /** Céu para as câmeras baixas: o ambiente do planeta, dissolvido na névoa perto do horizonte. */
-    static final String SKY_F = F + LIGHT + "in vec2 uv; uniform vec3 uA, uB, uC; uniform vec2 uSk; out vec4 o; void main(){ vec2 q=uv*2.-1.; vec3 d=normalize(uA+uB*q.x+uC*q.y); vec3 c=textureLod(uEnv,d,0.).rgb*uEnvK*uSk.x; o=vec4(tone(mix(c,uFog.rgb,exp(-max(0.,d.z)*uSk.y))).rgb,0.); }\n";
+    static final String SKY_F = F + LIGHT + "uniform highp sampler2D uSky; in vec2 uv; uniform vec3 uA, uB, uC; uniform vec4 uSk; out vec4 o; void main(){ vec2 q=uv*2.-1.; vec3 d=normalize(uA+uB*q.x+uC*q.y); float e=degrees(asin(clamp(d.z,-1.,1.)));\n"
+      + " vec3 c=texture(uSky,vec2(atan(d.y,d.x)*.1591549+.5,clamp((46.-e)*.02,.004,.996))).rgb; c=mix(c,tone(textureLod(uEnv,d,2.).rgb*uEnvK).rgb,smoothstep(38.,46.,e)); c=mix(c,tone(uFog.rgb).rgb,uSk.x*exp(-max(0.,e)*uSk.y)); float m=max(c.r,max(c.g,c.b)); o=vec4(c*uSk.z,clamp((m-.93)*uSk.w,0.,1.)); }\n";
     static final String PLATE_F = F + "in vec2 uv; uniform sampler2D uT; uniform vec4 uMap; uniform vec3 uK; out vec4 o; void main(){ vec3 c=texture(uT,uv*uMap.xy+uMap.zw).rgb; float n=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))+uK.z)); o=vec4(c*uK.x+(n-.5)*uK.y,0.); }\n";
     /** Sombra larga e macia no piso: mapa de sombras com 24 amostras + oclusão de contato (retângulo arredondado sob o carro). */
     static final String SOFTSH_V = V + "uniform mat4 uVP; uniform vec2 uZ; out vec3 vP; void main(){ vec2 q=vec2(float(gl_VertexID&1),float(gl_VertexID>>1))*2.-1.; vP=vec3(q*uZ.y,uZ.x); gl_Position=uVP*vec4(vP,1.); }\n";

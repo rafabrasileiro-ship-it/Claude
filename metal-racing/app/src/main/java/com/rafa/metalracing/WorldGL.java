@@ -72,7 +72,13 @@ final class WorldGL implements Stage.Extra {
         for (Gfx.Ground g : terr) g.free(); for (Gfx.Ground g : road) g.free(); for (Gfx.Ground g : liq) g.free();
         for (Fixed x : fixed) x.m.free(); fixed.clear();
         for (Gfx.Prog p : new Gfx.Prog[]{pRoad, pTerr, pLiq, pDepth}) GLES30.glDeleteProgram(p.id);
-        Gfx.delTex(chA); Gfx.delTex(chN);
+        Gfx.delTex(chA); Gfx.delTex(chN); Gfx.delTex(sky); sky = 0;
+    }
+    private int sky;
+    /** Horizonte do planeta (só as câmeras baixas o mostram): carregado na primeira vez que faz falta. */
+    int sky() {
+        if (sky == 0) { sky = Fx.tex2(s.fs, "horizonte" + planet + ".tex"); GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_WRAP_S, GLES30.GL_REPEAT); }
+        return sky;
     }
 
     // ------------------------------------------------------------------ desenho do chão
