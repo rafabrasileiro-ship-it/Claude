@@ -139,6 +139,8 @@ final class Data {
             }
             return this;
         }
+        /** botijão de gás: chute em cima dos inimigos e corra */
+        Seg barrel(float x) { crates.add(new float[]{x, BARREL}); return this; }
         /** x relativo à tela travada, item (-1 = aleatório) */
         Seg crate(float x, int item) { crates.add(new float[]{x, item}); return this; }
     }
@@ -155,6 +157,7 @@ final class Data {
         Stage horse() { horse = true; return this; }
     }
 
+    static final int BARREL = 100;
     static final ArrayList<Stage> STAGES = new ArrayList<>();
 
     static {
@@ -224,6 +227,41 @@ final class Data {
                 .seg(new Seg(TH_TRIBUNAL).r("Soltei o reforço pesado, Jair. Termine o serviço.").mount().add(K_GUARDA, 5, 0, 3f, 1.0f))
                 .seg(new Seg(TH_TRIBUNAL).r("Xerxes de Moraes. Cuidado com as canetadas e as multas!").add(K_XEREX, 1, 1, 0.5f, 0).add(K_GUARDA, 2, 0, 6f, 3f).crate(200, IT_PAO))
                 .seg(new Seg(TH_TRIBUNAL).r("O chefe supremo: Mula. Interrompa a pinga dele!").add(K_MULA, 1, 1, 0.5f, 0).add(K_GUARDA, 2, 0, 8f, 3f).crate(200, IT_PAO).crate(600, IT_PASTEL)));
+    }
+
+    static {
+        for (int s = 0; s < STAGES.size(); s++) {
+            ArrayList<Seg> g = STAGES.get(s).segs;
+            for (int i = 0; i < g.size(); i++) if ((s + i) % 2 == 1) g.get(i).barrel(230 + (i * 173 + s * 91) % 360);
+        }
+    }
+
+    // ---- arena (sobrevivência): ondas sem fim que passeiam por todos os cenários
+    static final int ARENA = 90;
+    private static final Stage ARENA_ST = new Stage("∞", "Arena do Povo — Sobrevivência",
+            "Recruta, aqui não tem missão: tem fila. Eles vêm em ondas, cada uma pior que a anterior, com um chefão a cada cinco. Sem continuar. Quero ver até onde você aguenta.").seg(new Seg(TH_PAULISTA));
+    private static final int[] AR_TH = {TH_PAULISTA, TH_CAMPUS, TH_PORTAO, TH_QUARENT, TH_NOVELA, TH_PALCO, TH_BBB, TH_JORNAL, TH_TRIBUNAL, TH_FAZENDA};
+    private static final int[][] AR_K = {{K_MANIF, K_PIQUET}, {K_ESTUD, K_CIRANDA, K_MPB}, {K_ABELIO, K_GREVISTA}, {K_PANDE, K_FISCAL}, {K_GALA, K_ATRIZ}, {K_DANCA}, {K_EXBBB, K_INFLU}, {K_CINE}, {K_GUARDA}, {K_MST, K_MSTB}};
+    private static final int[] AR_B = {K_CHEFAO, K_ATILA, K_DOMINGAO, K_REITOR, K_BONE, K_MSTBOSS, K_XEREX, K_MULA};
+
+    static Stage stage(int i) { return i == ARENA ? ARENA_ST : STAGES.get(i); }
+
+    static Stage newArena() { return new Stage(ARENA_ST.id, ARENA_ST.title, ARENA_ST.briefing).seg(wave(1, new java.util.Random())); }
+
+    /** onda n (a partir de 1): mais gente, mistura de tipos e um chefe a cada 5. */
+    static Seg wave(int n, java.util.Random r) {
+        int t = ((n - 1) / 2) % AR_TH.length;
+        Seg g = new Seg(AR_TH[t]);
+        boolean boss = n % 5 == 0;
+        int count = Math.min(12, boss ? 1 + n / 5 : 3 + n * 2 / 3);
+        for (int i = 0; i < count; i++) {
+            int[] pool = n > 4 && r.nextFloat() < 0.3f ? AR_K[r.nextInt(Math.min(AR_K.length, 2 + n / 2))] : AR_K[t];
+            g.add(pool[r.nextInt(pool.length)], 1, i % 2 == 0 ? 1 : -1, (boss ? 4f : 0f) + i * Math.max(0.6f, 1.3f - n * 0.04f), 0);
+        }
+        if (boss) g.add(AR_B[(n / 5 - 1) % AR_B.length], 1, 1, 0.5f, 0);
+        if (n % 2 == 0) g.crate(420, n % 6 == 0 ? IT_PAO : -1);
+        if (n % 3 == 0) g.barrel(260);
+        return g;
     }
 
     static final String[] STAGE_NAMES;

@@ -14,6 +14,10 @@ final class Ent {
     float t;
     float cd, flash, stunT, confT, inv, poise, shield, shieldT, walk;
     int atk;
+    /** inimigo de elite (mais forte, aura dourada) e chefe em fúria. */
+    boolean elite, rage, bounced;
+    /** quantas vezes já apanhou no ar (limite do malabarismo). */
+    int jug;
     boolean did, thrown, dying, guardUp, invul;
     float aux, aux2, life, wind, rec;
     /** cavalo comendo um item (animação da cabeça no chão). */

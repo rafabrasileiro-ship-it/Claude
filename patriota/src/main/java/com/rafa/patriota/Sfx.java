@@ -12,7 +12,7 @@ import java.util.Random;
 /** Efeitos sonoros e música gerados por código + voz por síntese (TTS) quando disponível. */
 final class Sfx implements Game.Listener {
     private static final int RATE = 22050;
-    private final AudioTrack[] fx = new AudioTrack[16];
+    private final AudioTrack[] fx = new AudioTrack[19];
     private AudioTrack musicBattle, musicTriumph;
     private AudioTrack currentMusic;
     private Context ctx;
@@ -105,6 +105,9 @@ final class Sfx implements Game.Listener {
             fx[Game.SFX_KICK] = track(punchFx(0.17f, 0.6f, 105));
             fx[Game.SFX_WHIP] = track(whipFx());
             fx[Game.SFX_NEIGH] = track(neigh(0.85f));
+            fx[Game.SFX_DODGE] = track(whoosh(0.2f));
+            fx[Game.SFX_PARRY] = track(clang(0.32f));
+            fx[Game.SFX_BOOM] = track(boom(0.75f));
             musicBattle = loop(song(true));
             musicTriumph = loop(song(false));
         } catch (Throwable ignored) { }
@@ -292,6 +295,27 @@ final class Sfx implements Game.Listener {
             float v = (float) Math.sin(ph) * 0.9f + lp * (i < n / 4 ? 0.9f : 0.2f);
             s[i] = (short) (v * env * amp * 12000);
         }
+        return s;
+    }
+
+    /** esquiva: sopro de ar que passa. */
+    private short[] whoosh(float sec) {
+        int n = (int) (sec * RATE); short[] s = new short[n]; float lp = 0;
+        for (int i = 0; i < n; i++) { float t = (float) i / n, e = (float) Math.sin(Math.PI * t); lp += (0.05f + 0.4f * e) * ((rnd.nextFloat() * 2 - 1) - lp); s[i] = (short) (lp * e * 15000); }
+        return s;
+    }
+
+    /** aparo: metal batendo (parciais inarmônicas que somem devagar). */
+    private short[] clang(float sec) {
+        int n = (int) (sec * RATE); short[] s = new short[n]; double[] f = {1180, 1873, 2710, 3390};
+        for (int i = 0; i < n; i++) { double v = 0; float t = (float) i / RATE; for (int k = 0; k < 4; k++) v += Math.sin(2 * Math.PI * f[k] * t) * Math.exp(-t * (9 + k * 6)) / (k + 1.5); s[i] = (short) (v * 8500 * (1f - (float) i / n)); }
+        return s;
+    }
+
+    /** explosão: ronco grave com estouro de ruído abafado. */
+    private short[] boom(float sec) {
+        int n = (int) (sec * RATE); short[] s = new short[n]; float lp = 0; double ph = 0;
+        for (int i = 0; i < n; i++) { float t = (float) i / n, e = (1 - t) * (1 - t); lp += (0.45f * e + 0.03f) * ((rnd.nextFloat() * 2 - 1) - lp); ph += 2 * Math.PI * (78 - 45 * t) / RATE; s[i] = (short) (Math.max(-1, Math.min(1, lp * 1.7f + Math.sin(ph) * 0.6f)) * e * 17000); }
         return s;
     }
 

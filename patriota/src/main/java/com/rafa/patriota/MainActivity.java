@@ -91,6 +91,12 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    public void onTrimMemory(int level) {
+        super.onTrimMemory(level);
+        if (level == TRIM_MEMORY_RUNNING_CRITICAL || level >= TRIM_MEMORY_UI_HIDDEN) Scene.trim();
+    }
+
+    @Override
     protected void onDestroy() {
         super.onDestroy();
         gameView.release();

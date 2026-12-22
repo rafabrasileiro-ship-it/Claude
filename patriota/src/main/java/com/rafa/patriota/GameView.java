@@ -20,7 +20,7 @@ final class GameView extends View {
 
     // ids de botões de menu
     private static final int B_ORIENT_H = 18, B_ORIENT_V = 19, B_PLAY = 1, B_STAGES = 2, B_OPTIONS = 3, B_CREDITS = 4, B_BACK = 5, B_HELP = 17, B_NEXT = 6,
-            B_RESUME = 7, B_RESTART = 8, B_MENU = 9, B_CONTINUE = 10, B_COOP = 11, B_HOST = 12, B_JOIN = 13, B_BTSET = 14, B_HOSTW = 15, B_JOINW = 16, B_DEV = 80, B_HERO = 20, B_STAGE = 40, B_OPT = 60;
+            B_RESUME = 7, B_RESTART = 8, B_MENU = 9, B_CONTINUE = 10, B_COOP = 11, B_HOST = 12, B_JOIN = 13, B_BTSET = 14, B_HOSTW = 15, B_JOINW = 16, B_DEV = 80, B_ARENA = 95, B_HERO = 20, B_STAGE = 40, B_OPT = 60;
 
     private final Sfx sfx;
     private final Game game;
@@ -106,6 +106,9 @@ final class GameView extends View {
             sfxLv = prefs.getInt("sfx", 3); voiceLv = prefs.getInt("voice", 3); musicLv = prefs.getInt("music", 2);
             sensLv = prefs.getInt("sens", 1); gfx = prefs.getInt("gfx", 2); vibOn = prefs.getInt("vib", 1);
             hero = prefs.getInt("hero", 0);
+            Game.diff = Math.max(0, Math.min(2, prefs.getInt("diff", 1)));
+            for (int i = 0; i < best.length; i++) best[i] = Math.max(0, Math.min(4, prefs.getInt("nota" + i, 0)));
+            arenaBest = prefs.getInt("arenaPts", 0); arenaWave = prefs.getInt("arenaOnda", 0);
             vertical = prefs.getInt("vert", 1) == 1; // o jogo abre em pé; o jogador pode trocar no menu
         } catch (Exception ignored) { }
         if (hero < 0 || hero > 5 || !heroUnlocked(hero)) hero = 0;
@@ -115,7 +118,9 @@ final class GameView extends View {
 
     private void savePrefs() {
         try {
-            prefs.edit().putInt("cleared", cleared).putInt("sfx", sfxLv).putInt("voice", voiceLv).putInt("music", musicLv)
+            SharedPreferences.Editor ed = prefs.edit();
+            for (int i = 0; i < best.length; i++) ed.putInt("nota" + i, best[i]);
+            ed.putInt("diff", Game.diff).putInt("arenaPts", arenaBest).putInt("arenaOnda", arenaWave).putInt("cleared", cleared).putInt("sfx", sfxLv).putInt("voice", voiceLv).putInt("music", musicLv)
                     .putInt("sens", sensLv).putInt("gfx", gfx).putInt("vib", vibOn).putInt("hero", hero).putInt("vert", vertical ? 1 : 0).apply();
         } catch (Exception ignored) { }
     }
@@ -254,18 +259,16 @@ final class GameView extends View {
     /** preenche toda a tela (inclusive o que sobra além do desenho de 800 x 450). */
     private void fill(Canvas c, int color) { Draw.rect(c, color, ex0 - 2, ey0 - 2, ex1 + 2, ey1 + 2); }
 
-    /** fundo de cenário (feito para 800 x 450) repetido para cobrir telas mais largas ou compridas. */
+    /** fundo de cenário (feito para 800 x 450) ampliado até cobrir a tela toda, inclusive com o celular em pé. */
     private void bgDesign(Canvas c, boolean lake, int theme, float cam, float time) {
-        boolean lite = Draw.q == 0;
-        if (ex0 < -1 || ey0 < -1) fill(c, 0xFF101820);
-        int k0 = ex0 < -1 ? -1 : 0, k1 = ex1 > 801 ? 1 : 0;
-        for (int k = k0; k <= k1; k++) {
-            c.save();
-            c.clipRect(k < 0 ? ex0 : k == 0 ? 0 : 800, 0, k < 0 ? 0 : k == 0 ? 800 : ex1, 450);
-            c.translate(k * 800, 0);
-            if (lake) Scene.lake(c, cam, time, lite); else Scene.bg(c, theme, cam, time, lite);
-            c.restore();
-        }
+        boolean lite = Draw.q == 0; Scene.inGame = false;
+        float w = ex1 - ex0, h = ey1 - ey0, k = Math.max(w / 800f, h * (port ? 0.72f : 1f) / 450f);
+        c.save();
+        c.clipRect(ex0, ey0, ex1, ey1);
+        c.translate(400 - 400 * k, port ? ey0 + h * 0.62f - Scene.FLOOR_TOP * k : ey0 + (h - 450 * k) * 0.5f);
+        c.scale(k, k);
+        if (lake) { Draw.rect(c, 0xFF8FC4DE, 0, -1600, 800, 2); Scene.lake(c, cam, time, lite); Draw.rect(c, 0xFF2A8FB4, 0, Scene.FLOOR_TOP, 800, 1500); } else Scene.bg(c, theme, cam, time, lite);
+        c.restore();
     }
 
     // ---------------------------------------------------------------- proteção contra erros
@@ -377,6 +380,9 @@ final class GameView extends View {
     }
 
     // ---- utilidades de UI
+    /** espaço reservado à direita do texto (nota da fase). */
+    private float btnPad;
+
     private void addBtn(Canvas c, int id, float l, float t, float r, float b, String label, boolean on, int color) {
         Btn bt;
         if (btnN < btns.size()) bt = btns.get(btnN); else { bt = new Btn(); btns.add(bt); }
@@ -389,13 +395,14 @@ final class GameView extends View {
         c.drawRoundRect(l + 3, t + 4, r + 3, b + 4, 12, 12, Draw.P);
         Draw.P.setColor(fill);
         c.drawRoundRect(l, t, r, b, 12, 12, Draw.P);
-        Draw.P.setStyle(Paint.Style.STROKE); Draw.P.setStrokeWidth(3); Draw.P.setColor(0xFFFFD400);
+        rrect(c, 0x2AFFFFFF, l + 3, t + 3, r - 3, t + (b - t) * 0.46f, 9); rrect(c, 0x26000000, l + 3, b - (b - t) * 0.2f, r - 3, b - 2, 9);
+        Draw.P.setStyle(Paint.Style.STROKE); Draw.P.setStrokeWidth(2.5f); Draw.P.setColor(on ? 0xFFFFD400 : 0xFF8A8A8A);
         c.drawRoundRect(l, t, r, b, 12, 12, Draw.P);
         Draw.P.setStyle(Paint.Style.FILL);
         float size = Math.min(22f, (b - t) * 0.5f);
         Draw.P.setTextSize(size);
-        while (Draw.P.measureText(label) > (r - l) - 16 && size > 10) { size -= 1; Draw.P.setTextSize(size); }
-        Draw.text(c, label, (l + r) / 2, (t + b) / 2 + size * 0.36f, size, on ? 0xFFFFFFFF : 0xFFAAAAAA, Paint.Align.CENTER);
+        while (Draw.P.measureText(label) > (r - l) - 16 - btnPad * 2 && size > 10) { size -= 1; Draw.P.setTextSize(size); }
+        Draw.text(c, label, (l + r) / 2 - btnPad * 0.7f, (t + b) / 2 + size * 0.36f, size, on ? 0xFFFFFFFF : 0xFFAAAAAA, Paint.Align.CENTER);
     }
 
     private void title(Canvas c, String s, float y) {
@@ -487,7 +494,7 @@ final class GameView extends View {
     }
 
     private void startGuest(int stage, int hostHero, int myHero) {
-        stageSel = stage; jetMode = Data.STAGES.get(stage).jet; hero = myHero;
+        stageSel = stage; jetMode = Data.stage(stage).jet; hero = myHero;
         game.resetMirror(); relay.rec = false;
         if (jetMode) { jet.start(hostHero, myHero); jet.mirror = true; jet.local = 1; jet.ps[0].maxHp = jet.ps[1].maxHp = 0; jet.ps[0].x = jet.ps[1].x = 0; jet.camX = 0; jet.adopt(1); }
         screen = SC_PLAY; screenT = 0; resetTouch(); curJx = curJy = sentJx = sentJy = 0;
@@ -590,7 +597,7 @@ final class GameView extends View {
         Draw.rect(c, 0x99000000, 560, 56, 792, 92);
         c.save(); c.clipRect(562, 58, 592, 90);
         Draw.noShadow = true;
-        R3.icon(c, heroLooks[q.hero], 577, 160, 0.8f, 0, Draw.P_IDLE);
+        R3.portrait(c, heroLooks[q.hero], 577, 76, 0.62f);
         Draw.noShadow = false;
         c.restore();
         Draw.text(c, (oi == 0 ? "1P " : "2P ") + Data.HERO_NAME[q.hero] + (Game.isDown(q.p) ? " (caído)" : ""), 598, 68, 11, oi == 0 ? 0xFF76FF03 : 0xFF40C4FF, Paint.Align.LEFT);
@@ -647,20 +654,28 @@ final class GameView extends View {
             float y0 = T + 100 + i * step;
             boolean ok = i <= cleared;
             String name = Data.STAGES.get(i).id + " · " + Data.STAGES.get(i).title.split(" — ")[0];
+            btnPad = best[i] > 0 ? 24 : 0;
             addBtn(c, B_STAGE + i, 50, y0, 750, y0 + h, ok ? name : "🔒 " + Data.STAGES.get(i).id + " · bloqueada", ok, ok ? (i < cleared ? 0xFF1B8F3A : 0xFF1D3E9A) : 0xFF555555);
+            btnPad = 0;
+            grade(c, i, 712, y0 + h / 2, h * 0.32f);
         }
         addBtn(c, B_BACK, 40, ey1 - 100, 380, ey1 - 20, "VOLTAR", true, 0xFF7B1FA2);
+    }
+
+    private String[] optLabels() {
+        return new String[]{"Efeitos sonoros: " + LV[sfxLv], "Volume das vozes: " + LV[voiceLv], "Música: " + LV[musicLv],
+                "Sensibilidade do analógico: " + new String[]{"Baixa", "Normal", "Alta"}[sensLv],
+                "Gráficos 3D: " + new String[]{"Leve", "Normal", "Alta", "Automático"}[gfx], "Vibração: " + (vibOn == 1 ? "Ligada" : "Desligada"),
+                "Dificuldade: " + new String[]{"Fácil", "Normal", "Difícil"}[Game.diff]};
     }
 
     private void drawOptionsP(Canvas c) {
         float T = ey0, H = ey1 - ey0;
         panelBg(c, Data.TH_QUARENT);
         titleP(c, "OPÇÕES");
-        String[] t = {"Efeitos sonoros: " + LV[sfxLv], "Volume das vozes: " + LV[voiceLv], "Música: " + LV[musicLv],
-                "Sensibilidade do analógico: " + new String[]{"Baixa", "Normal", "Alta"}[sensLv],
-                "Gráficos 3D: " + new String[]{"Leve", "Normal", "Alta", "Automático"}[gfx], "Vibração: " + (vibOn == 1 ? "Ligada" : "Desligada")};
-        float step = Math.min(130f, (H - 100 - 130) / 6f), h = step * 0.82f;
-        for (int i = 0; i < 6; i++) addBtn(c, B_OPT + i, 60, T + 110 + i * step, 740, T + 110 + i * step + h, t[i], true, 0xFF1D3E9A);
+        String[] t = optLabels();
+        float step = Math.min(130f, (H - 100 - 130) / 7f), h = step * 0.82f;
+        for (int i = 0; i < t.length; i++) addBtn(c, B_OPT + i, 60, T + 110 + i * step, 740, T + 110 + i * step + h, t[i], true, i == 6 ? 0xFFC62828 : 0xFF1D3E9A);
         addBtn(c, B_BACK, 40, ey1 - 100, 380, ey1 - 20, "VOLTAR", true, 0xFF7B1FA2);
     }
 
@@ -670,10 +685,10 @@ final class GameView extends View {
         titleP(c, "COMO JOGAR");
         String[][] rows = {
             {"ANALÓGICO", "Move o herói: para cima avança pela fase, para os lados troca de faixa. Segure para o lado e aperte A para arremessar um inimigo agarrado."},
-            {"A", "Soco esquerdo, soco direito e, no 3º toque seguido, chute baixo de lado. Segure A por 1 s para a onda de choque."},
+            {"A", "Combo de 4: soco, soco, chute e gancho, que joga o inimigo para cima. Continue batendo nele no ar! Segure A por 1 s para a onda de choque."},
             {"B", "Pula. No ar, aperte A para a voadora de lado (losango aberto)."},
-            {"C", "Toque: pega item ou agarra o inimigo. Segure: defesa de boxe, que bloqueia golpes de frente e anda devagar."},
-            {"D", "Especial: gasta 50 de Patriotismo (a barra enche mais devagar) e varre os inimigos da tela."},
+            {"C", "Com o analógico: ESQUIVA (perfeita = câmera lenta e golpe forte). Parado: agarra ou pega item. Segure: defesa. Defender bem na hora APARA e devolve o golpe."},
+            {"D", "Especial: gasta meia barra de Patriotismo. Com a barra cheia sai o ESPECIAL MÁXIMO: quase o dobro do dano e ainda cura."},
         };
         float rh = Math.min(190f, (H - 100 - 240) / 5f), y = T + 100;
         for (String[] r : rows) {
@@ -683,17 +698,17 @@ final class GameView extends View {
             Draw.wrapText(c, r[1], 184, y + 34, 570, 18, 0xFFFFFFFF);
             y += rh;
         }
-        Draw.wrapText(c, "A cavalo (fazenda): A = chicote, C = investida, D = 5 coices. Em dupla, cada celular controla o seu herói.", 40, y + 22, 720, 17, 0xFFFFE082);
+        Draw.wrapText(c, "Botijão de gás: chute nos inimigos e saia de perto! A cavalo: A = chicote, C = investida, D = 5 coices.", 40, y + 22, 720, 17, 0xFFFFE082);
         addBtn(c, B_BACK, 40, ey1 - 100, 380, ey1 - 20, "VOLTAR", true, 0xFF7B1FA2);
     }
 
     private void drawBriefP(Canvas c, float dt) {
         float T = ey0, H = ey1 - ey0;
-        Data.Stage st = Data.STAGES.get(stageSel);
+        Data.Stage st = Data.stage(stageSel);
         bgDesign(c, st.jet, st.theme0(), screenT * (st.jet ? 40 : 20), screenT);
         fill(c, 0xAA000000);
         Draw.text(c, "MISSÃO " + st.id, 400, T + 80, 44, 0xFFFFD400, Paint.Align.CENTER);
-        Draw.wrapText(c, st.title, 60, T + 120, 680, 24, 0xFFFFFFFF);
+        { float z = 24; Draw.P.setTextSize(z); while (z > 14 && Draw.P.measureText(st.title) > 740) { z--; Draw.P.setTextSize(z); } Draw.text(c, st.title, 400, T + 125, z, 0xFFFFFFFF, Paint.Align.CENTER); }
         // Coronel Helenão
         float py0 = T + H * 0.15f, ph = 300;
         c.save();
@@ -714,7 +729,7 @@ final class GameView extends View {
         Draw.wrapText(c, st.jet ? "Controles: analógico à esquerda (para cima avança) • A bate de frente nas baleias • B pula as ondas"
                 : "Controles: analógico à esquerda (para cima avança) • A soco (segure 1s = onda de choque) • B pulo (B+A voadora)", 40, y, 720, 16, 0xFFDDDDDD);
         Draw.wrapText(c, st.jet ? "C turbo • D chama os patriotas de jet-ski (gasta 50 de Patriotismo)"
-                : "C agarrar/pegar arma (perto do inimigo: A soca, direção+A arremessa) • D especial (gasta 50 de Patriotismo)", 40, y + 70, 720, 16, 0xFFDDDDDD);
+                : "Direção+C esquiva • C agarra/pega • C segurado defende (na hora certa, apara) • D especial (barra cheia = máximo)", 40, y + 70, 720, 16, 0xFFDDDDDD);
         Draw.text(c, coop ? "Dupla: " + Data.HERO_NAME[hero] + " + " + (partnerHero >= 0 ? Data.HERO_NAME[partnerHero] : "(amigo escolhendo...)") : "Personagem: " + Data.HERO_NAME[hero], 400, y + 160, 20, 0xFFFFD400, Paint.Align.CENTER);
         float by = ey1 - 110;
         addBtn(c, B_BACK, 40, by, 380, by + 80, "VOLTAR", true, 0xFF7B1FA2);
@@ -781,9 +796,9 @@ final class GameView extends View {
     private void drawMenuPortrait(Canvas c) {
         float T = ey0, H = ey1 - ey0;
         bgDesign(c, false, Data.TH_PAULISTA, screenT * 30, screenT);
-        fill(c, 0x77000000);
-        Draw.text(c, "OPERAÇÃO", 400, T + H * 0.075f, 56, 0xFFFFD400, Paint.Align.CENTER);
-        Draw.text(c, "PATRIOTA 3D", 400, T + H * 0.075f + 62, 56, 0xFFFFD400, Paint.Align.CENTER);
+        fill(c, 0x44000814);
+        logo(c, "OPERAÇÃO", 400, T + H * 0.075f, 60);
+        logo(c, "PATRIOTA 3D", 400, T + H * 0.075f + 64, 60);
         Draw.text(c, "Beat 'em up de rua — Jair Bonossauro", 400, T + H * 0.075f + 100, 20, 0xFFFFFFFF, Paint.Align.CENTER);
         R3.icon(c, heroLooks[hero], 400, T + H * 0.37f, 2.5f, 0, Draw.P_IDLE);
         float y = T + H * 0.40f;
@@ -791,20 +806,30 @@ final class GameView extends View {
         float bh = Math.min(70f, H * 0.04f);
         addBtn(c, B_ORIENT_H, 60, y + 12, 390, y + 12 + bh, "HORIZONTAL", true, vertical ? 0xFF37474F : 0xFF1B8F3A);
         addBtn(c, B_ORIENT_V, 410, y + 12, 740, y + 12 + bh, "VERTICAL", true, vertical ? 0xFF1B8F3A : 0xFF37474F);
-        String[] lab = {"JOGAR (MODO HISTÓRIA)", "2 JOGADORES", "SELEÇÃO DE FASES", "COMO JOGAR", "OPÇÕES", "CRÉDITOS"};
-        int[] id = {B_PLAY, B_COOP, B_STAGES, B_HELP, B_OPTIONS, B_CREDITS};
-        int[] col = {0xFF1B8F3A, 0xFFC62828, 0xFF1D3E9A, 0xFF00838F, 0xFF6A4C93, 0xFFB35C00};
-        float y0 = T + H * 0.50f, step = H * 0.072f, h = step * 0.84f;
-        for (int i = 0; i < 6; i++) addBtn(c, id[i], 110, y0 + i * step, 690, y0 + i * step + h, lab[i], true, col[i]);
+        String[] lab = {"JOGAR (MODO HISTÓRIA)", "2 JOGADORES", "SELEÇÃO DE FASES", arenaLabel(), "COMO JOGAR", "OPÇÕES", "CRÉDITOS"};
+        int[] id = {B_PLAY, B_COOP, B_STAGES, B_ARENA, B_HELP, B_OPTIONS, B_CREDITS};
+        int[] col = {0xFF1B8F3A, 0xFFC62828, 0xFF1D3E9A, 0xFFD84315, 0xFF00838F, 0xFF6A4C93, 0xFFB35C00};
+        float y0 = T + H * 0.485f, step = H * 0.064f, h = step * 0.84f;
+        for (int i = 0; i < 7; i++) addBtn(c, id[i], 110, y0 + i * step, 690, y0 + i * step + h, lab[i], true, col[i]);
         if (netMsgT > 0) Draw.text(c, netMsg, 400, ey1 - 60, 16, 0xFFFFAB91, Paint.Align.CENTER);
         Draw.text(c, "Progresso: " + Math.min(cleared, Data.STAGES.size()) + "/" + Data.STAGES.size() + " fases", 400, ey1 - 24, 16, 0xFFFFFFFF, Paint.Align.CENTER);
+    }
+
+    private String arenaLabel() { return arenaWave > 0 ? "ARENA (recorde: onda " + arenaWave + ")" : "ARENA — SOBREVIVÊNCIA"; }
+
+    /** letreiro do jogo com sombra grossa e brilho passando. */
+    private void logo(Canvas c, String t, float x, float y, float size) {
+        for (int i = 4; i >= 1; i--) Draw.text(c, t, x + i * 0.9f, y + i * 1.1f, size, i > 2 ? 0xFF0B4A22 : 0xFF14803A, Paint.Align.CENTER);
+        Draw.text(c, t, x, y, size, 0xFFFFD400, Paint.Align.CENTER);
+        c.save(); Draw.P.setTextSize(size); float w = Draw.P.measureText(t), sx = x - w / 2 - 60 + (screenT * 190) % (w + 420);
+        c.clipRect(sx, y - size, sx + 34, y + size * 0.3f); Draw.text(c, t, x, y, size, 0xFFFFF9C4, Paint.Align.CENTER); c.restore();
     }
 
     private void drawMenu(Canvas c) {
         if (port) { drawMenuPortrait(c); return; }
         bgDesign(c, false, Data.TH_PAULISTA, screenT * 30, screenT);
-        fill(c, 0x66000000);
-        Draw.text(c, "OPERAÇÃO PATRIOTA 3D", 400, 70, 42, 0xFFFFD400, Paint.Align.CENTER);
+        fill(c, 0x44000814);
+        logo(c, "OPERAÇÃO PATRIOTA 3D", 400, 66, 44);
         Draw.text(c, "Beat 'em up de rua — Jair Bonossauro", 400, 96, 16, 0xFFFFFFFF, Paint.Align.CENTER);
         R3.icon(c, heroLooks[hero], 150, 405, 1.9f, 0, Draw.P_IDLE);
         c.save(); c.translate(0, 0);
@@ -818,6 +843,7 @@ final class GameView extends View {
         // orientação do celular durante o jogo
         Draw.text(c, "JOGAR COM O CELULAR NA:", 690, 122, 11, 0xFFFFFFFF, Paint.Align.CENTER);
         addBtn(c, B_ORIENT_H, 590, 130, 790, 172, "HORIZONTAL", true, vertical ? 0xFF37474F : 0xFF1B8F3A);
+        addBtn(c, B_ARENA, 590, 250, 790, 304, arenaLabel(), true, 0xFFD84315);
         addBtn(c, B_ORIENT_V, 590, 180, 790, 222, "VERTICAL", true, vertical ? 0xFF1B8F3A : 0xFF37474F);
         c.restore();
         Draw.text(c, "Progresso: " + Math.min(cleared, Data.STAGES.size()) + "/" + Data.STAGES.size() + " fases", 790, 440, 14, 0xFFFFFFFF, Paint.Align.RIGHT);
@@ -829,10 +855,10 @@ final class GameView extends View {
         title(c, "COMO JOGAR", 44);
         String[][] rows = {
             {"ANALÓGICO", "Move o herói. Segure para o lado e aperte A para arremessar um inimigo agarrado."},
-            {"A", "Soco esquerdo, soco direito e, no 3º toque seguido, chute baixo de lado. Segure A por 1 s para a onda de choque."},
+            {"A", "Combo de 4: soco, soco, chute e gancho, que joga o inimigo para cima. Continue batendo nele no ar! Segure A por 1 s para a onda de choque."},
             {"B", "Pula. No ar, aperte A para a voadora de lado (losango aberto)."},
-            {"C", "Toque: pega item ou agarra o inimigo. Segure: defesa de boxe, que bloqueia golpes de frente e anda devagar."},
-            {"D", "Especial: gasta 50 de Patriotismo (a barra enche mais devagar) e varre os inimigos da tela."},
+            {"C", "Com o analógico: ESQUIVA (perfeita = câmera lenta e golpe forte). Parado: agarra ou pega item. Segure: defesa. Defender bem na hora APARA e devolve o golpe."},
+            {"D", "Especial: gasta meia barra de Patriotismo. Com a barra cheia sai o ESPECIAL MÁXIMO: quase o dobro do dano e ainda cura."},
         };
         float y = 82;
         for (String[] r : rows) {
@@ -842,7 +868,7 @@ final class GameView extends View {
             Draw.wrapText(c, r[1], 160, y + 20, 590, 14, 0xFFFFFFFF);
             y += 58;
         }
-        Draw.text(c, "A cavalo (fazenda): A = chicote, C = investida, D = 5 coices. Em dupla, cada celular controla o seu herói.", 215, 424, 12, 0xFFFFE082, Paint.Align.LEFT);
+        Draw.text(c, "Botijão de gás: chute nos inimigos e saia de perto! A cavalo: A = chicote, C = investida, D = 5 coices.", 215, 424, 12, 0xFFFFE082, Paint.Align.LEFT);
         addBtn(c, B_BACK, 30, 395, 190, 440, "VOLTAR", true, 0xFF7B1FA2);
     }
 
@@ -860,7 +886,7 @@ final class GameView extends View {
             R3.icon(c, heroLooks[i], (x0 + x1) / 2, 222, 1.15f, 0, i == hero ? Draw.P_WIND : Draw.P_IDLE);
             Draw.text(c, Data.HERO_NAME[i], (x0 + x1) / 2, 245, 11, 0xFFFFFFFF, Paint.Align.CENTER);
             String[] ds = Data.HERO_DESC[i].split("\n");
-            for (int k = 0; k < ds.length; k++) Draw.text(c, ds[k], (x0 + x1) / 2, 268 + k * 15, 9.2f, 0xFFDDDDDD, Paint.Align.CENTER);
+            for (int k = 0; k < ds.length; k++) { float z = 9.6f; Draw.P.setTextSize(z); while (z > 6 && Draw.P.measureText(ds[k]) > 118) { z -= 0.3f; Draw.P.setTextSize(z); } Draw.text(c, ds[k], (x0 + x1) / 2, 268 + k * 14, z, 0xFFDDDDDD, Paint.Align.CENTER); }
             Draw.text(c, "HP " + (int) Data.HERO_HP[i] + "  VEL " + (int) (Data.HERO_SPD[i] * 100) + "  DANO " + (int) (Data.HERO_DMG[i] * 100), (x0 + x1) / 2, 314, 8.5f, 0xFFFFD400, Paint.Align.CENTER);
             if (!ok) {
                 Draw.rect(c, 0xCC000000, x0, 70, x1, 360);
@@ -871,6 +897,12 @@ final class GameView extends View {
         }
         addBtn(c, B_BACK, 30, 385, 230, 435, "VOLTAR", true, 0xFF7B1FA2);
         addBtn(c, B_NEXT, 570, 385, 770, 435, coop && localIdx() == 1 ? "PRONTO ▶" : "AVANÇAR ▶", true, 0xFF1B8F3A);
+    }
+
+    private void grade(Canvas c, int i, float x, float y, float r) {
+        if (best[i] <= 0) return;
+        Draw.circle(c, 0xFF10161C, x, y, r); Draw.ring(c, GRC[best[i]], x, y, r, 2.5f);
+        Draw.text(c, GR[best[i]], x, y + r * 0.48f, r * 1.35f, GRC[best[i]], Paint.Align.CENTER);
     }
 
     private void drawStages(Canvas c) {
@@ -884,7 +916,10 @@ final class GameView extends View {
             boolean solo = false;
             boolean ok = i <= cleared && !solo;
             String name = Data.STAGES.get(i).id + " · " + Data.STAGES.get(i).title.split(" — ")[0];
+            btnPad = best[i] > 0 ? 24 : 0;
             addBtn(c, B_STAGE + i, x0, y0, x0 + 365, y0 + 56, solo ? Data.STAGES.get(i).id + " · só no modo solo" : ok ? name : "🔒 " + Data.STAGES.get(i).id + " · bloqueada", ok, ok ? (i < cleared ? 0xFF1B8F3A : 0xFF1D3E9A) : 0xFF555555);
+            btnPad = 0;
+            grade(c, i, x0 + 340, y0 + 28, 17);
         }
         addBtn(c, B_BACK, 30, 392, 230, 438, "VOLTAR", true, 0xFF7B1FA2);
     }
@@ -895,12 +930,8 @@ final class GameView extends View {
         if (port) { drawOptionsP(c); return; }
         panelBg(c, Data.TH_QUARENT);
         title(c, "OPÇÕES", 44);
-        addBtn(c, B_OPT + 0, 120, 70, 680, 118, "Efeitos sonoros: " + LV[sfxLv], true, 0xFF1D3E9A);
-        addBtn(c, B_OPT + 1, 120, 128, 680, 176, "Volume das vozes: " + LV[voiceLv], true, 0xFF1D3E9A);
-        addBtn(c, B_OPT + 2, 120, 186, 680, 234, "Música: " + LV[musicLv], true, 0xFF1D3E9A);
-        addBtn(c, B_OPT + 3, 120, 244, 680, 292, "Sensibilidade do analógico: " + new String[]{"Baixa", "Normal", "Alta"}[sensLv], true, 0xFF1D3E9A);
-        addBtn(c, B_OPT + 4, 120, 302, 680, 350, "Gráficos 3D: " + new String[]{"Leve", "Normal", "Alta", "Automático (ajusta pelo desempenho)"}[gfx], true, 0xFF1D3E9A);
-        addBtn(c, B_OPT + 5, 120, 360, 680, 408, "Vibração: " + (vibOn == 1 ? "Ligada" : "Desligada"), true, 0xFF1D3E9A);
+        String[] t = optLabels();
+        for (int i = 0; i < t.length; i++) { float x0 = i == 6 ? 215 : 30 + (i % 2) * 375, y0 = 76 + (i / 2) * 76; addBtn(c, B_OPT + i, x0, y0, x0 + 365, y0 + 60, t[i], true, i == 6 ? 0xFFC62828 : 0xFF1D3E9A); }
         addBtn(c, B_BACK, 30, 395, 190, 440, "VOLTAR", true, 0xFF7B1FA2);
     }
 
@@ -927,7 +958,7 @@ final class GameView extends View {
 
     private void drawBrief(Canvas c, float dt) {
         if (port) { drawBriefP(c, dt); return; }
-        Data.Stage st = Data.STAGES.get(stageSel);
+        Data.Stage st = Data.stage(stageSel);
         bgDesign(c, st.jet, st.theme0(), screenT * (st.jet ? 40 : 20), screenT);
         fill(c, 0xAA000000);
         Draw.text(c, "MISSÃO " + st.id, 400, 44, 30, 0xFFFFD400, Paint.Align.CENTER);
@@ -952,7 +983,7 @@ final class GameView extends View {
         Draw.text(c, st.jet ? "Controles: analógico à esquerda • A bate de frente nas baleias • B pula as ondas • C turbo"
                 : "Controles: analógico à esquerda • A soco (segure 1s = onda de choque) • B pulo (B+A voadora)", 400, 322, 13, 0xFFDDDDDD, Paint.Align.CENTER);
         Draw.text(c, st.jet ? "D chama os patriotas de jet-ski (gasta 50 de Patriotismo)"
-                : "C agarrar/pegar arma (perto do inimigo: A soca, direção+A arremessa) • D especial (gasta 50 de Patriotismo)", 400, 342, 13, 0xFFDDDDDD, Paint.Align.CENTER);
+                : "Direção+C esquiva • C agarra/pega • C segurado defende (na hora certa, apara) • D especial (barra cheia = máximo)", 400, 342, 13, 0xFFDDDDDD, Paint.Align.CENTER);
         Draw.text(c, coop ? "Dupla: " + Data.HERO_NAME[hero] + " + " + (partnerHero >= 0 ? Data.HERO_NAME[partnerHero] : "(amigo escolhendo...)") : "Personagem: " + Data.HERO_NAME[hero], 400, 372, 15, 0xFFFFD400, Paint.Align.CENTER);
         addBtn(c, B_BACK, 30, 392, 210, 440, "VOLTAR", true, 0xFF7B1FA2);
         addBtn(c, B_NEXT, 560, 392, 770, 440, cnt < full.length() ? "AVANÇAR ▶▶" : "AVANÇAR ▶", !coop || partnerHero >= 0, 0xFF1B8F3A);
@@ -961,19 +992,20 @@ final class GameView extends View {
     // ---------------------------------------------------------------- jogo
     private void startStage(int idx) {
         stageSel = idx;
-        jetMode = Data.STAGES.get(idx).jet;
+        jetMode = Data.stage(idx).jet;
         game.mirror = false; game.local = 0; relay.rec = coop; relay.ev.clear();
         if (jetMode) { if (coop) { int ph = partnerHero >= 0 ? partnerHero : 0; jet.start(hero, ph); net.send(Snap.msg(Snap.M_START, idx, hero, ph)); } else jet.start(hero); }
         else if (coop) { game.start(idx, hero, partnerHero >= 0 ? partnerHero : 0); net.send(Snap.msg(Snap.M_START, idx, hero, partnerHero >= 0 ? partnerHero : 0)); }
         else game.start(idx, hero);
         screen = SC_PLAY; screenT = 0;
+        hpTr = 1f; bossSeen = null; bossT = 0; comboShown = 0;
         resetTouch();
         playStageMusic(idx);
         last = System.nanoTime();
     }
 
     private void playStageMusic(int idx) {
-        if (Data.STAGES.get(idx).jet && sfx.stageMusic("musica_jetski")) { /* som de jet-ski de fundo */ } else if (Data.STAGES.get(idx).horse && sfx.stageMusic("amb_fogo")) { /* fogo crepitando na plantação */ } else if (idx == Data.ST_GROBO1 && sfx.stageMusic("voz_jornal_vinheta")) { /* vinheta do telejornal como música de fundo */ } else sfx.music(1);
+        if (Data.stage(idx).jet && sfx.stageMusic("musica_jetski")) { /* som de jet-ski de fundo */ } else if (Data.stage(idx).horse && sfx.stageMusic("amb_fogo")) { /* fogo crepitando na plantação */ } else if (idx == Data.ST_GROBO1 && sfx.stageMusic("voz_jornal_vinheta")) { /* vinheta do telejornal como música de fundo */ } else sfx.music(1);
     }
 
     /** espaço do jogo: o mundo 3D preenche a tela inteira (escala psc, tamanho virtual pvw x pvh). */
@@ -1018,7 +1050,7 @@ final class GameView extends View {
             Snap.smooth(g, dt);
             pingT += dt; if (pingT > 1f) { pingT = 0; net.ping(); }
             if (screen == SC_PLAY || screen == SC_PAUSE) {
-                if (g.result == 2) { screen = SC_OVER; screenT = 0; resetTouch(); sfx.music(0); }
+                if (g.result == 2) { onOver(); }
                 else if (g.result == 1) onWin();
             } else if ((screen == SC_OVER || screen == SC_WIN) && g.result == 0) {
                 screen = SC_PLAY; screenT = 0; resetTouch(); playStageMusic(stageSel);
@@ -1028,7 +1060,7 @@ final class GameView extends View {
             }
         } else if (screen == SC_PLAY) {
             g.update(dt);
-            if (g.result == 2) { screen = SC_OVER; screenT = 0; resetTouch(); sfx.music(0); }
+            if (g.result == 2) { onOver(); }
             else if (g.result == 1) onWin();
         } else {
             // animação leve de efeitos mesmo em overlays
@@ -1052,6 +1084,7 @@ final class GameView extends View {
             for (int i = 0; i < 12; i++) Draw.circle(c, 0x66FFFFFF, (i * 97 + g.time * 40) % pvw, (i * 53) % pvh, 18 + (i % 4) * 8);
             c.restore();
         }
+        drawBossIntro(c, g, dt);
         drawHud(c);
         if (g.np == 2) drawPartnerHud(c, g);
         drawEndOverlays(c, g.score, g.p.hp, g.p.maxHp);
@@ -1065,39 +1098,61 @@ final class GameView extends View {
     }
 
     private void drawEndOverlays0(Canvas c, int scoreV, float hpV, float maxHpV) {
+        float bl = port ? 190 : 280, br = 800 - bl; // em pé os botões são mais largos
         if (screen == SC_PAUSE) {
             fill(c, 0xAA000000);
             title(c, "PAUSADO", 110);
-            addBtn(c, B_RESUME, 290, 140, 510, 196, "CONTINUAR", true, 0xFF1B8F3A);
-            addBtn(c, B_RESTART, 290, 208, 510, 264, "REINICIAR FASE", !guestMode(), 0xFF1D3E9A);
-            addBtn(c, B_MENU, 290, 276, 510, 332, "MENU PRINCIPAL", true, 0xFFB35C00);
+            addBtn(c, B_RESUME, bl, 140, br, 196, "CONTINUAR", true, 0xFF1B8F3A);
+            addBtn(c, B_RESTART, bl, 208, br, 264, "REINICIAR FASE", !guestMode(), 0xFF1D3E9A);
+            addBtn(c, B_MENU, bl, 276, br, 332, "MENU PRINCIPAL", true, 0xFFB35C00);
         } else if (screen == SC_OVER) {
             fill(c, 0xBB200000);
-            Draw.text(c, "GAME OVER", 400, 110, 54, 0xFFFF5252, Paint.Align.CENTER);
-            Draw.text(c, "CORONEL HELENÃO (rádio): “Levanta, recruta!”", 400, 160, 20, 0xFFFFFFFF, Paint.Align.CENTER);
-            Draw.text(c, "Pontuação: " + scoreV, 400, 195, 18, 0xFFFFD400, Paint.Align.CENTER);
-            addBtn(c, B_CONTINUE, 290, 225, 510, 285, guestMode() ? "Aguardando o anfitrião..." : "CONTINUAR", !guestMode(), 0xFF1B8F3A);
-            addBtn(c, B_MENU, 290, 300, 510, 350, "MENU PRINCIPAL", true, 0xFFB35C00);
+            boolean ar = !jetMode && game.arena();
+            Draw.text(c, ar ? "FIM DA ARENA" : "GAME OVER", 400, 100, 54, 0xFFFF5252, Paint.Align.CENTER);
+            Draw.text(c, ar ? "Você chegou à onda " + game.wave() + " e derrotou " + game.kills : "CORONEL HELENÃO (rádio): “Levanta, recruta!”", 400, 145, 20, 0xFFFFFFFF, Paint.Align.CENTER);
+            Draw.text(c, "Pontuação: " + scoreV + (ar ? "   •   Recorde: " + arenaBest + " (onda " + arenaWave + ")" : ""), 400, 178, 18, 0xFFFFD400, Paint.Align.CENTER);
+            if (ar && !unlockMsg.isEmpty()) Draw.text(c, unlockMsg, 400, 208, 22, 0xFF76FF03, Paint.Align.CENTER);
+            addBtn(c, B_CONTINUE, bl, 225, br, 285, guestMode() ? "Aguardando o anfitrião..." : ar ? "TENTAR DE NOVO" : "CONTINUAR", !guestMode(), 0xFF1B8F3A);
+            addBtn(c, B_MENU, bl, 300, br, 350, "MENU PRINCIPAL", true, 0xFFB35C00);
         } else if (screen == SC_WIN) {
             fill(c, 0xBB001A00);
-            Draw.text(c, "MISSÃO CUMPRIDA!", 400, 100, 46, 0xFFFFD400, Paint.Align.CENTER);
-            Draw.text(c, Data.STAGES.get(stageSel).title, 400, 135, 18, 0xFFFFFFFF, Paint.Align.CENTER);
-            Draw.text(c, "Pontuação: " + scoreV, 400, 175, 26, 0xFFFFFFFF, Paint.Align.CENTER);
-            Draw.text(c, "Vida restante: " + (int) hpV + " / " + (int) maxHpV, 400, 205, 16, 0xFFCCFFCC, Paint.Align.CENTER);
-            if (!unlockMsg.isEmpty()) Draw.text(c, unlockMsg, 400, 235, 18, 0xFF76FF03, Paint.Align.CENTER);
+            int gd = Math.max(1, winGrade);
+            Draw.text(c, "MISSÃO CUMPRIDA!", 400, 62, 42, 0xFFFFD400, Paint.Align.CENTER);
+            Draw.text(c, Data.stage(stageSel).title, 400, 88, 16, 0xFFFFFFFF, Paint.Align.CENTER);
+            rrect(c, 0xCC0B1410, 130, 102, 670, 250, 14);
+            // linhas de estatística que entram uma a uma e, no fim, o carimbo da nota
+            String[] a = jetMode ? new String[]{"Pontuação", "Vida restante", "Baleias"} : new String[]{"Pontuação", "Tempo", "Dano sofrido", "Maior combo", "Derrotados", "Aparos"};
+            String[] v = jetMode ? new String[]{"" + scoreV, (int) hpV + " / " + (int) maxHpV, "" + jet.kills}
+                    : new String[]{"" + scoreV, String.format("%d:%02d", (int) game.stageT / 60, (int) game.stageT % 60), "" + (int) game.dmgTaken, "" + game.maxCombo, "" + game.kills, "" + game.parries};
+            for (int i = 0; i < a.length; i++) if (screenT > 0.25f + i * 0.13f) {
+                Draw.text(c, a[i], 155, 128 + i * 22, 16, 0xFFB0BEC5, Paint.Align.LEFT); Draw.text(c, v[i], 440, 128 + i * 22, 17, 0xFFFFFFFF, Paint.Align.RIGHT);
+            }
+            float gt = screenT - 1.15f;
+            if (gt > 0) {
+                float k = gt < 0.18f ? 2.6f - gt / 0.18f * 1.6f : 1f;
+                Draw.ring(c, GRC[gd], 560, 170, 56 * k, 6); Draw.circle(c, 0x40000000 | (GRC[gd] & 0xFFFFFF), 560, 170, 50 * k);
+                Draw.text(c, GR[gd], 560, 170 + 27 * k, 76 * k, GRC[gd], Paint.Align.CENTER);
+                Draw.text(c, newBest ? "NOVA MELHOR NOTA" : "NOTA", 560, 243, 11, 0xFFFFFFFF, Paint.Align.CENTER);
+            }
+            if (!unlockMsg.isEmpty()) Draw.text(c, unlockMsg, 400, port ? 418 : 412, 18, 0xFF76FF03, Paint.Align.CENTER);
             boolean more = nextStage() >= 0;
-            if (guestMode()) addBtn(c, B_NEXT, 270, 262, 530, 322, "Aguardando o anfitrião...", false, 0xFF1B8F3A);
-            else if (more) addBtn(c, B_NEXT, 270, 262, 530, 322, "PRÓXIMA MISSÃO ▶", true, 0xFF1B8F3A);
-            else addBtn(c, B_NEXT, 270, 262, 530, 322, "VER CRÉDITOS ▶", true, 0xFF1B8F3A);
-            addBtn(c, B_MENU, 270, 336, 530, 386, "MENU PRINCIPAL", true, 0xFFB35C00);
+            if (guestMode()) addBtn(c, B_NEXT, bl, 262, br, 322, "Aguardando o anfitrião...", false, 0xFF1B8F3A);
+            else if (more) addBtn(c, B_NEXT, bl, 262, br, 322, "PRÓXIMA MISSÃO ▶", true, 0xFF1B8F3A);
+            else addBtn(c, B_NEXT, bl, 262, br, 322, "VER CRÉDITOS ▶", true, 0xFF1B8F3A);
+            addBtn(c, B_MENU, bl, 336, br, 386, "MENU PRINCIPAL", true, 0xFFB35C00);
         }
     }
+
+    private int winGrade = 1;
+    private boolean newBest;
 
     private void onWin() {
         screen = SC_WIN; screenT = 0; resetTouch();
         unlockMsg = "";
         int before = cleared;
-        cleared = Math.max(cleared, stageSel + 1);
+        winGrade = stageGrade(); newBest = false;
+        if (stageSel < best.length) { newBest = winGrade > best[stageSel]; if (newBest) best[stageSel] = winGrade; }
+        if (stageSel != Data.ARENA) cleared = Math.max(cleared, stageSel + 1);
         if (cleared > before && cleared >= 1 && cleared <= 3) unlockMsg = "Desbloqueado: " + Data.HERO_NAME[cleared] + "!";
         savePrefs();
         sfx.music(2);
@@ -1120,7 +1175,7 @@ final class GameView extends View {
             j.smooth(dt);
             pingT += dt; if (pingT > 1f) { pingT = 0; net.ping(); }
             if (screen == SC_PLAY || screen == SC_PAUSE) {
-                if (j.result == 2) { screen = SC_OVER; screenT = 0; resetTouch(); sfx.music(0); }
+                if (j.result == 2) { onOver(); }
                 else if (j.result == 1) onWin();
             } else if ((screen == SC_OVER || screen == SC_WIN) && j.result == 0) {
                 screen = SC_PLAY; screenT = 0; resetTouch(); playStageMusic(stageSel);
@@ -1130,7 +1185,7 @@ final class GameView extends View {
             }
         } else if (screen == SC_PLAY) {
             j.update(dt);
-            if (j.result == 2) { screen = SC_OVER; screenT = 0; resetTouch(); sfx.music(0); }
+            if (j.result == 2) { onOver(); }
             else if (j.result == 1) onWin();
         } else if (screen == SC_WIN || screen == SC_OVER) j.update(0);
         j.sync();
@@ -1165,7 +1220,7 @@ final class GameView extends View {
         Draw.rect(c, 0x99000000, 560, 56, 792, 92);
         c.save(); c.clipRect(562, 58, 592, 90);
         Draw.noShadow = true;
-        R3.icon(c, heroLooks[q.hero], 577, 160, 0.8f, 0, Draw.P_IDLE);
+        R3.portrait(c, heroLooks[q.hero], 577, 76, 0.62f);
         Draw.noShadow = false;
         c.restore();
         Draw.text(c, (oi == 0 ? "1P " : "2P ") + Data.HERO_NAME[q.hero] + (q.hp <= 0 ? " (caído)" : ""), 598, 68, 11, oi == 0 ? 0xFF76FF03 : 0xFF40C4FF, Paint.Align.LEFT);
@@ -1184,33 +1239,15 @@ final class GameView extends View {
         float sh = hudSh(), lm = safeL / hudU(), rm = safeR / hudU();
         hudBegin(c);
         c.save(); c.translate(lm, 0);
-        Draw.rect(c, 0xFF223322, 8, 8, 66, 66);
-        c.save(); c.clipRect(8, 8, 66, 66);
-        Draw.Look hl = heroLooks[j.hero];
-        float hs0 = hl.scale; hl.scale = 1.5f;
-        Draw.noShadow = true;
-        R3.icon(c, hl, 30, 278, 1.5f, 0, Draw.P_IDLE);
-        Draw.noShadow = false;
-        hl.scale = hs0;
-        c.restore();
-        Draw.P.setStyle(Paint.Style.STROKE); Draw.P.setStrokeWidth(3); Draw.P.setColor(0xFFFFD400);
-        c.drawRect(8, 8, 66, 66, Draw.P); Draw.P.setStyle(Paint.Style.FILL);
-        Draw.text(c, Data.HERO_NAME[j.hero] + " (jet-ski)", 74, 20, 13, 0xFFFFFFFF, Paint.Align.LEFT);
-        float hpf = Math.max(0f, j.hp / j.maxHp);
-        Draw.rect(c, 0xFF000000, 73, 25, 277, 41);
-        Draw.rect(c, hpf > 0.3f ? 0xFF2E9B3A : 0xFFE53935, 75, 27, 75 + 200 * hpf, 39);
-        Draw.rect(c, 0xFF000000, 73, 45, 237, 57);
-        Draw.rect(c, j.meter >= 50 ? (((int) (j.time * 6) & 1) == 0 ? 0xFFFFEA00 : 0xFFFFB300) : 0xFFC9A400, 75, 47, 75 + 160 * j.meter / 100f, 55);
-        Draw.rect(c, 0xFF000000, 155, 45, 157, 57);
-        Draw.text(c, j.meter >= 50 ? "D: PATRIOTAS!" : "PATRIOTISMO", 243, 56, 10, 0xFFFFFFFF, Paint.Align.LEFT);
-        if (j.combo >= 2) Draw.text(c, "COMBO x" + j.combo, 74, 78, 14, 0xFFFFD400, Paint.Align.LEFT);
+        heroPanel(c, heroLooks[j.hero], Data.HERO_NAME[j.hero] + " (jet-ski)", j.hp / j.maxHp, j.meter, j.meter >= 50 ? "D: PATRIOTAS!" : "PATRIOTISMO", j.time);
+        if (j.combo >= 2) Draw.text(c, "COMBO x" + j.combo, 74, 82, 14, 0xFFFFD400, Paint.Align.LEFT);
         c.restore();
         c.save(); c.translate(sh - rm, 0);
         Draw.text(c, String.format("%07d", j.score), 730, 30, 22, 0xFFFFFFFF, Paint.Align.RIGHT);
         Draw.text(c, "Baleias: " + j.kills, 730, 48, 12, 0xFFDDDDDD, Paint.Align.RIGHT);
-        Draw.rect(c, 0xAA000000, 742, 8, 792, 50);
-        Draw.rect(c, 0xFFFFFFFF, 758, 18, 764, 40);
-        Draw.rect(c, 0xFFFFFFFF, 772, 18, 778, 40);
+        rrect(c, 0x99101820, 744, 8, 792, 50, 10);
+        rrect(c, 0xFFFFFFFF, 758, 19, 764, 39, 2);
+        rrect(c, 0xFFFFFFFF, 772, 19, 778, 39, 2);
         c.restore();
         c.save(); c.translate(sh / 2f, 0);
         // progresso da travessia
@@ -1239,6 +1276,7 @@ final class GameView extends View {
             Ent o = g.p;
             float pz = R3.zOf(o.y);
             if (g.penT > 0) R3.ringFx(c, o.x, o.h + 2, pz, 46 + (float) Math.sin(g.time * 12) * 3, 0xAA40C4FF, 4);
+            if (g.powT > 0) R3.ringFx(c, o.x, o.h + 2, pz, 36 + (float) Math.sin(g.time * 18) * 4, 0xCC80D8FF, 5);
             if (g.charged) R3.ringFx(c, o.x, o.h + 2, pz, 40 + (float) Math.sin(g.time * 20) * 6, 0xCCFFD400, 5);
             if (g.np == 2 && o.st != Game.S_DEAD) {
                 R3.proj(o.x, o.h + 112 * R3.BIG, pz);
@@ -1255,6 +1293,7 @@ final class GameView extends View {
             float sx = R3.px, sy = R3.py;
             if (e.st == Game.S_WIND) Draw.text(c, "!", sx, sy - 4, 24, 0xFFFF5252, Paint.Align.CENTER);
             if (e.confT > 0) Draw.text(c, "? ? ?", sx, sy - 4, 16, 0xFF66BB6A, Paint.Align.CENTER);
+            if (e.elite && !e.dying) Draw.text(c, "★ ELITE", sx, sy, 10, 0xFFFFD400, Paint.Align.CENTER);
             if (!k.boss && e.hp < e.maxHp && !e.dying) {
                 float bw = 36;
                 Draw.rect(c, 0xAA000000, sx - bw / 2, sy + 2, sx + bw / 2, sy + 6);
@@ -1315,39 +1354,154 @@ final class GameView extends View {
                     }
                     break;
                 }
+                case Game.FX_NUM: { // número do dano: salta e some
+                    float up = (1f - (1f - k) * (1f - k)) * 26, sz = Math.min(26, 11 + f.r * 0.45f) * (k < 0.15f ? 1.35f : 1f);
+                    Draw.text(c, String.valueOf(Math.max(1, Math.round(f.r))), sx, sy - up, sz, ((int) (Math.min(1f, (1f - k) * 2.5f) * 255) << 24) | (f.color & 0xFFFFFF), Paint.Align.CENTER);
+                    break;
+                }
+                case Game.FX_HIT: { // estouro do impacto: estrela + clarão
+                    float r = f.r * (0.55f + 0.6f * k), rot = f.x * 0.7f;
+                    if (Draw.q >= 1) Draw.puff(c, (a * 2 / 3 << 24) | (f.color & 0xFFFFFF), sx, sy, r * 1.7f);
+                    star(c, col, sx, sy, r, r * 0.34f * (1f - k), 8, rot); star(c, (a << 24) | 0xFFFFFF, sx, sy, r * 0.6f, r * 0.25f * (1f - k), 8, rot + 0.3f);
+                    for (int i = 0; i < 5; i++) { float an = rot + i * 1.31f, d = r * (0.8f + k * 1.3f); Draw.line(c, col, sx + (float) Math.cos(an) * d, sy + (float) Math.sin(an) * d, sx + (float) Math.cos(an) * d * 1.25f, sy + (float) Math.sin(an) * d * 1.25f, 2.4f); }
+                    break;
+                }
+                case Game.FX_SLASH: { // rastro do chute/gancho
+                    R3.proj(f.x + f.x2 * 30, f.h * R3.BIG, fz);
+                    float base = (float) Math.atan2(R3.py - sy, R3.px - sx), turn = f.x2 >= 0 ? 1 : -1, r = f.r;
+                    float a0 = f.y2 > 0 ? 1.5f : 1.1f, a1 = f.y2 > 0 ? -1.9f : -0.9f, h1 = a0 + (a1 - a0) * Math.min(1f, k * 2.2f), h0 = a0 + (a1 - a0) * Math.max(0f, k * 1.6f - 0.6f);
+                    float[] pts = new float[28];
+                    for (int i = 0; i < 7; i++) {
+                        float u = i / 6f, an = base + turn * (h0 + (h1 - h0) * u), th = r * 0.42f * u;
+                        pts[i * 2] = sx + (float) Math.cos(an) * r; pts[i * 2 + 1] = sy + (float) Math.sin(an) * r;
+                        pts[(13 - i) * 2] = sx + (float) Math.cos(an) * (r - th); pts[(13 - i) * 2 + 1] = sy + (float) Math.sin(an) * (r - th);
+                    }
+                    Draw.poly(c, (a * 3 / 4 << 24) | (f.color & 0xFFFFFF), pts);
+                    break;
+                }
+                case Game.FX_FIRE: { // explosão do botijão
+                    for (int i = 0; i < 9; i++) {
+                        float an = i * 0.7f + f.x, d = f.r * (0.2f + 0.75f * (float) Math.sqrt(k)) * (0.6f + (i % 3) * 0.25f), rr = f.r * (0.45f + 0.35f * k) * (1f - (i % 2) * 0.25f);
+                        int cc = k < 0.25f ? 0xFFF3B0 : k < 0.5f ? 0xFF9A20 : k < 0.7f ? 0xC0401A : 0x4A4440;
+                        Draw.puff(c, ((int) (a * 0.85f) << 24) | cc, sx + (float) Math.cos(an) * d, sy + (float) Math.sin(an) * d * 0.7f - 46 * k, rr);
+                    }
+                    if (k < 0.2f) Draw.circle(c, ((int) (255 * (1 - k * 5)) << 24) | 0xFFFFFF, sx, sy, f.r * 0.9f);
+                    for (int i = 0; i < 10; i++) { float an = i * 0.63f + 0.2f, d = f.r * 2f * k; Draw.circle(c, (a << 24) | 0xFFC14D, sx + (float) Math.cos(an) * d, sy + (float) Math.sin(an) * d * 0.8f - 60 * k + 110 * k * k, 3.4f * (1f - k) + 0.6f); }
+                    break;
+                }
                 default: break;
             }
         }
     }
 
+    private static void star(Canvas c, int col, float x, float y, float r, float in, int n, float rot) {
+        float[] p = new float[n * 4];
+        for (int i = 0; i < n * 2; i++) { float an = rot + (float) Math.PI * i / n, d = (i & 1) == 0 ? r * ((i & 2) == 0 ? 1f : 0.7f) : in; p[i * 2] = x + (float) Math.cos(an) * d; p[i * 2 + 1] = y + (float) Math.sin(an) * d; }
+        Draw.poly(c, col, p);
+    }
+
     // ---------------------------------------------------------------- HUD
+    private float hpTr = 1f, bossTr = 1f, bossT, rankPop;
+    private Ent bossTrOf, bossSeen;
+    private int comboShown;
+    private final int[] best = new int[16];
+    private int arenaBest, arenaWave;
+    private static final String[] GR = {"–", "C", "B", "A", "S"};
+    private static final int[] GRC = {0xFF9E9E9E, 0xFFB0BEC5, 0xFF64B5F6, 0xFF81C784, 0xFFFFD400};
+
+    private static void rrect(Canvas c, int col, float l, float t, float r, float b, float rad) {
+        if (r <= l) return;
+        Draw.P.setStyle(Paint.Style.FILL); Draw.P.setColor(col); c.drawRoundRect(l, t, r, b, rad, rad, Draw.P);
+    }
+
+    /** painel do herói: retrato, vida (com rastro do dano) e Patriotismo em duas cargas. */
+    private void heroPanel(Canvas c, Draw.Look lk, String name, float hp, float meter, String lab, float time) {
+        hp = Math.max(0f, Math.min(1f, hp));
+        if (hpTr < hp) hpTr = hp; else hpTr += (hp - hpTr) * 0.05f;
+        rrect(c, 0x8A0B0F14, 4, 4, 324, 70, 12);
+        rrect(c, 0xFFFFD400, 7, 7, 67, 67, 10); rrect(c, 0xFF2C5E3F, 9.5f, 9.5f, 64.5f, 64.5f, 8);
+        c.save(); c.clipRect(10, 10, 64, 64);
+        Draw.circle(c, 0x30FFFFFF, 37, 40, 24);
+        Draw.noShadow = true;
+        R3.portrait(c, lk, 37, 38, 1.05f);
+        Draw.noShadow = false;
+        c.restore();
+        Draw.text(c, name, 75, 21, 13, 0xFFFFFFFF, Paint.Align.LEFT);
+        rrect(c, 0xFF05080B, 73, 26, 281, 43, 6);
+        rrect(c, 0xFFFF8A65, 76, 29, 76 + 202 * hpTr, 40, 4);
+        int hc = hp > 0.55f ? 0xFF35B34A : hp > 0.28f ? 0xFFF9A825 : ((int) (time * 6) & 1) == 0 ? 0xFFFF1744 : 0xFFB71C1C;
+        if (hp > 0.015f) { rrect(c, hc, 76, 29, 76 + 202 * hp, 40, 4); rrect(c, 0x45FFFFFF, 78, 30, 74 + 202 * hp, 33.5f, 2); }
+        for (int i = 0; i < 2; i++) {
+            float x0 = 73 + i * 83, f = Math.max(0f, Math.min(1f, (meter - i * 50) / 50f));
+            rrect(c, 0xFF05080B, x0, 48, x0 + 80, 60, 5);
+            if (f > 0.03f) { int mc = f >= 1f ? (((int) (time * 6) & 1) == 0 ? 0xFFFFEE58 : 0xFFFFB300) : 0xFFB08A10; rrect(c, mc, x0 + 2.5f, 50.5f, x0 + 2.5f + 75 * f, 57.5f, 3); }
+        }
+        Draw.text(c, lab, 242, 58, 10, meter >= 50 ? 0xFFFFEE58 : 0xFFCFD8DC, Paint.Align.LEFT);
+    }
+
+    private static final int[] CR_N = {5, 10, 18, 28, 40};
+    private static final String[] CR_S = {"BOM!", "BRABO!", "ARRETADO!", "MITO!", "LENDÁRIO!"};
+    private static final int[] CR_C = {0xFFB3E5FC, 0xFF80D8FF, 0xFFFFD54F, 0xFFFF9100, 0xFFFF1744};
+
+    /** contador de combo com nota de estilo, à direita. */
+    private void drawCombo(Canvas c, Game g) {
+        if (g.combo != comboShown) { if (g.combo > comboShown) rankPop = 0.18f; comboShown = g.combo; }
+        if (rankPop > 0) rankPop -= 0.016f;
+        if (g.combo < 2) return;
+        int r = -1; for (int i = 0; i < CR_N.length; i++) if (g.combo >= CR_N[i]) r = i;
+        float y = g.np == 2 ? 140 : 104, k = 1f + Math.max(0, rankPop) * 1.8f;
+        int col = r < 0 ? 0xFFFFFFFF : CR_C[r];
+        Draw.text(c, String.valueOf(g.combo), 734, y, 40 * k, col, Paint.Align.RIGHT);
+        Draw.text(c, "GOLPES", 786, y - 2, 11, 0xFFFFFFFF, Paint.Align.RIGHT);
+        if (r >= 0) Draw.text(c, CR_S[r], 786, y + 21, 18, col, Paint.Align.RIGHT);
+        rrect(c, 0x88000000, 690, y + 27, 786, y + 31, 2); rrect(c, col, 690, y + 27, 690 + 96 * Math.max(0, Math.min(1f, g.comboTimer / 1.8f)), y + 31, 2);
+    }
+
+    /** entrada do chefe: tarjas de cinema e o nome atravessando a tela. */
+    private void drawBossIntro(Canvas c, Game g, float dt) {
+        if (g.bossRef != bossSeen) { bossSeen = g.bossRef; if (bossSeen != null) bossT = 2.3f; }
+        if (bossT <= 0 || bossSeen == null) return;
+        if (screen == SC_PLAY) bossT -= dt;
+        float k = Math.min(1f, Math.min((2.3f - bossT) / 0.25f, Math.max(0, bossT) / 0.3f)), w = pvw, h = pvh, my = h * (port ? 0.42f : 0.5f), bar = h * 0.07f * k;
+        worldBegin(c);
+        if (!port) { Draw.rect(c, 0xFF000000, 0, 0, w, bar); }
+        Draw.rect(c, 0xFF000000, 0, h - bar, w, h);
+        float hh = 34 * k;
+        Draw.poly(c, 0xD0B71C1C, 0, my - hh, w, my - hh - 14, w, my + hh - 14, 0, my + hh);
+        Draw.poly(c, 0xFFFFD400, 0, my - hh - 4, w, my - hh - 18, w, my - hh - 14, 0, my - hh);
+        Draw.poly(c, 0xFFFFD400, 0, my + hh, w, my + hh - 14, w, my + hh - 10, 0, my + hh + 4);
+        if (k > 0.4f) {
+            float sl = (bossT - 1.15f) * 26, sz = port ? 25 : 38;
+            String nm = Data.KINDS[bossSeen.kind].name.toUpperCase(); Draw.P.setTextSize(sz); while (sz > 14 && Draw.P.measureText(nm) > w - 60) { sz--; Draw.P.setTextSize(sz); }
+            Draw.text(c, "CHEFÃO", w / 2 - sl, my - 18, 13, 0xFFFFE082, Paint.Align.CENTER);
+            Draw.text(c, nm, w / 2 + sl, my + sz * 0.42f, sz, 0xFFFFFFFF, Paint.Align.CENTER);
+        }
+        c.restore();
+    }
+
+    /** fim de jogo: na arena, guarda o recorde. */
+    private void onOver() {
+        screen = SC_OVER; screenT = 0; resetTouch(); sfx.music(0); unlockMsg = "";
+        if (!jetMode && game.arena()) {
+            if (game.score > arenaBest || game.wave() > arenaWave) unlockMsg = "NOVO RECORDE!";
+            arenaBest = Math.max(arenaBest, game.score); arenaWave = Math.max(arenaWave, game.wave()); savePrefs();
+        }
+    }
+
+    private int stageGrade() {
+        if (!jetMode) return game.grade();
+        float f = jet.ps[jet.local].hp / Math.max(1f, jet.ps[jet.local].maxHp);
+        return f > 0.8f ? 4 : f > 0.55f ? 3 : f > 0.3f ? 2 : 1;
+    }
+
     private void drawHud(Canvas c) {
         Game g = game;
         float sh = hudSh(), lm = safeL / hudU(), rm = safeR / hudU();
         hudBegin(c);
         c.save(); c.translate(lm, 0);
-        // retrato
-        c.save();
-        c.clipRect(8, 8, 66, 66);
-        Draw.rect(c, 0xFF223322, 8, 8, 66, 66);
         Draw.Look lk = (g.hero == 0 && g.stageIdx == Data.STAGES.size() - 1) ? heroTorn : heroLooks[g.hero];
-        float old = lk.scale; lk.scale = 1.5f;
-        Draw.noShadow = true;
-        R3.icon(c, lk, 30, 278, 1.5f, 0, Draw.P_IDLE);
-        Draw.noShadow = false;
-        lk.scale = old;
-        c.restore();
-        Draw.P.setStyle(Paint.Style.STROKE); Draw.P.setStrokeWidth(3); Draw.P.setColor(0xFFFFD400);
-        c.drawRect(8, 8, 66, 66, Draw.P); Draw.P.setStyle(Paint.Style.FILL);
-        Draw.text(c, Data.HERO_NAME[g.hero], 74, 20, 13, 0xFFFFFFFF, Paint.Align.LEFT);
-        float hpf = Math.max(0f, g.p.hp / g.p.maxHp);
-        Draw.rect(c, 0xFF000000, 73, 25, 277, 41);
-        Draw.rect(c, hpf > 0.3f ? 0xFF2E9B3A : 0xFFE53935, 75, 27, 75 + 200 * hpf, 39);
-        Draw.rect(c, 0xFF000000, 73, 45, 237, 57);
-        Draw.rect(c, g.meter >= 50 ? (((int) (g.time * 6) & 1) == 0 ? 0xFFFFEA00 : 0xFFFFB300) : 0xFFC9A400, 75, 47, 75 + 160 * g.meter / 100f, 55);
-        Draw.rect(c, 0xFF000000, 73 + 80, 45, 75 + 80, 57);
-        Draw.text(c, g.meter >= 50 ? "D: ESPECIAL!" : "PATRIOTISMO", 243, 56, 10, 0xFFFFFFFF, Paint.Align.LEFT);
-        float yy = 76;
+        heroPanel(c, lk, Data.HERO_NAME[g.hero], g.p.hp / g.p.maxHp, g.meter, g.meter >= 99.5f ? "D: MÁXIMO!" : g.meter >= 50 ? "D: ESPECIAL!" : "PATRIOTISMO", g.time);
+        float yy = 80;
         if (g.weapon >= 0) { Draw.text(c, Data.ITEM_NAME[g.weapon] + " x" + g.wUses, 74, yy, 11, 0xFFFFFFFF, Paint.Align.LEFT); yy += 13; }
         if (g.coffeeT > 0) { Draw.text(c, "Café " + (int) g.coffeeT + "s", 74, yy, 11, 0xFFFFD27F, Paint.Align.LEFT); yy += 13; }
         if (g.penT > 0) { Draw.text(c, "Invencível " + (int) g.penT + "s", 74, yy, 11, 0xFF40C4FF, Paint.Align.LEFT); yy += 13; }
@@ -1358,10 +1512,11 @@ final class GameView extends View {
         // pontuação e pausa
         c.save(); c.translate(sh - rm, 0);
         Draw.text(c, String.format("%07d", g.score), 730, 30, 22, 0xFFFFFFFF, Paint.Align.RIGHT);
-        Draw.text(c, "Fase " + Data.STAGES.get(stageSel).id, 730, 48, 12, 0xFFDDDDDD, Paint.Align.RIGHT);
-        Draw.rect(c, 0xAA000000, 742, 8, 792, 50);
-        Draw.rect(c, 0xFFFFFFFF, 758, 18, 764, 40);
-        Draw.rect(c, 0xFFFFFFFF, 772, 18, 778, 40);
+        Draw.text(c, g.arena() ? "ONDA " + g.wave() + (arenaWave > 0 ? "  •  recorde " + arenaWave : "") : "Fase " + Data.stage(stageSel).id, 730, 48, 12, 0xFFDDDDDD, Paint.Align.RIGHT);
+        rrect(c, 0x99101820, 744, 8, 792, 50, 10);
+        rrect(c, 0xFFFFFFFF, 758, 19, 764, 39, 2);
+        rrect(c, 0xFFFFFFFF, 772, 19, 778, 39, 2);
+        drawCombo(c, g);
         if (g.goT > 0 && ((int) (g.time * 3) & 1) == 0) {
             Draw.text(c, "VÁ ▶", 735, 230, 30, 0xFFFFD400, Paint.Align.CENTER);
         }
@@ -1371,10 +1526,12 @@ final class GameView extends View {
         Ent b = g.bossRef;
         if (b != null && b.alive) {
             float f = Math.max(0f, b.hp / b.maxHp);
-            Draw.rect(c, 0xFF000000, 298, 8, 602, 24);
-            Draw.rect(c, 0xFFD32F2F, 300, 10, 300 + 300 * f, 22);
-            if (b.shield > 0) Draw.rect(c, 0xFF80DEEA, 300, 22, 300 + 300 * Math.min(1f, b.shield / 45f), 25);
-            Draw.text(c, Data.KINDS[b.kind].name.toUpperCase(), 450, 40, 13, 0xFFFFFFFF, Paint.Align.CENTER);
+            if (bossTr < f || bossTrOf != b) { bossTr = f; bossTrOf = b; } else bossTr += (f - bossTr) * 0.04f;
+            rrect(c, 0xDD0B0F14, 294, 7, 606, 27, 7);
+            rrect(c, 0xFFFFE0B2, 298, 11, 298 + 304 * bossTr, 23, 4);
+            if (f > 0.01f) { int bc = b.rage ? (((int) (g.time * 8) & 1) == 0 ? 0xFFFF1744 : 0xFFFF6D00) : 0xFFD32F2F; rrect(c, bc, 298, 11, 298 + 304 * f, 23, 4); rrect(c, 0x40FFFFFF, 300, 12, 296 + 304 * f, 16, 2); }
+            if (b.shield > 0) rrect(c, 0xFF80DEEA, 298, 23, 298 + 304 * Math.min(1f, b.shield / 45f), 27, 2);
+            Draw.text(c, Data.KINDS[b.kind].name.toUpperCase() + (b.rage ? "  —  EM FÚRIA" : ""), 450, 42, 13, b.rage ? 0xFFFF8A80 : 0xFFFFFFFF, Paint.Align.CENTER);
         }
         for (Ent x : g.ents) {
             if (x.type == Ent.ENEMY && x.alive && x.kind == Data.K_XANXA) {
@@ -1423,14 +1580,15 @@ final class GameView extends View {
         p.setStyle(Paint.Style.FILL); p.setColor(joyActive ? 0xAAFFFFFF : 0x55FFFFFF);
         c.drawCircle(jx0 + joyX * R * 0.7f, jy0 + joyY * R * 0.7f, 0.62f * u, p);
         String[] lab = {"A", "B", "C", "D"};
-        String[] sub = jetMode ? new String[]{"BATER", "PULO", "TURBO", "PATRIOTAS"} : new String[]{"SOCO", "PULO", "AGARRA", "ESPECIAL"};
+        String[] sub = jetMode ? new String[]{"BATER", "PULO", "TURBO", "PATRIOTAS"} : new String[]{"SOCO", "PULO", !game.mounted && joyActive && joyX * joyX + joyY * joyY > 0.12f ? "ESQUIVA" : game.mounted ? "INVESTIDA" : "AGARRA", game.meter >= 99.5f ? "MÁXIMO" : "ESPECIAL"};
         int[] col = {0xFFD32F2F, 0xFF1976D2, 0xFF388E3C, 0xFFFBC02D};
         for (int i = 0; i < 4; i++) {
             float x = bx(i), y = by(i), r = (i == 0 ? 0.88f : 0.76f) * u;
             boolean glow = i == 3 && (jetMode ? jet.meter : game.meter) >= 50 && (((int) ((jetMode ? jet.time : game.time) * 6)) & 1) == 0;
             p.setStyle(Paint.Style.FILL);
-            p.setColor(btnDown[i] ? 0xDD000000 | (col[i] & 0xFFFFFF) : (glow ? 0xBB000000 | (col[i] & 0xFFFFFF) : 0x77000000 | (col[i] & 0xFFFFFF)));
+            p.setColor(btnDown[i] ? 0xDD000000 | (col[i] & 0xFFFFFF) : (glow ? 0xBB000000 | (col[i] & 0xFFFFFF) : 0x60000000 | (col[i] & 0xFFFFFF)));
             c.drawCircle(x, y, r, p);
+            p.setColor(0x24FFFFFF); c.drawCircle(x, y - r * 0.16f, r * 0.78f, p);
             p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(4); p.setColor(0xCCFFFFFF);
             c.drawCircle(x, y, r, p);
             p.setStyle(Paint.Style.FILL);
@@ -1565,6 +1723,7 @@ final class GameView extends View {
                 break;
             }
             case B_PLAY: fromStageList = false; stageSel = 0; screen = SC_SELECT; screenT = 0; break;
+            case B_ARENA: fromStageList = false; stageSel = Data.ARENA; screen = SC_SELECT; screenT = 0; break;
             case B_STAGES: screen = SC_STAGES; screenT = 0; break;
             case B_COOP: net.close(); coopSub = 0; screen = SC_COOP; screenT = 0; break;
             case B_HOSTW:
@@ -1607,6 +1766,7 @@ final class GameView extends View {
             case B_RESTART: startStage(stageSel); break;
             case B_MENU: if (coop) endCoop(""); else goMenu(); break;
             case B_CONTINUE:
+                if (!jetMode && game.arena()) { startStage(stageSel); break; }
                 if (jetMode) jet.continueGame(); else game.continueGame();
                 screen = SC_PLAY; resetTouch(); last = System.nanoTime(); playStageMusic(stageSel);
                 break;
@@ -1626,6 +1786,7 @@ final class GameView extends View {
                         case 3: sensLv = (sensLv + 1) % 3; break;
                         case 4: gfx = (gfx + 1) % 4; Draw.q = gfx == 3 ? 2 : gfx; break;
                         case 5: vibOn = 1 - vibOn; break;
+                        case 6: Game.diff = (Game.diff + 1) % 3; break;
                         default: break;
                     }
                     applyAudio(); savePrefs();

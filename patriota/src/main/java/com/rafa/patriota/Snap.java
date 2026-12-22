@@ -65,6 +65,7 @@ final class Snap {
         int fl = (e.face > 0 ? 1 : 0) | (e.dying ? 2 : 0) | (e.guardUp ? 4 : 0) | (e.friendly ? 8 : 0) | (e.tall ? 16 : 0)
                 | (e.arc ? 32 : 0) | (e.thrown ? 64 : 0) | (e.invul ? 128 : 0);
         o.writeByte(fl);
+        o.writeByte((e.elite ? 1 : 0) | (e.rage ? 2 : 0));
         o.writeByte(e.st);
         o.writeShort(q4(e.hp)); o.writeShort(q4(e.maxHp));
         o.writeShort(q100(Math.min(e.t, 300f)));
@@ -83,6 +84,7 @@ final class Snap {
         int fl = in.readUnsignedByte();
         e.face = (fl & 1) != 0 ? 1 : -1; e.dying = (fl & 2) != 0; e.guardUp = (fl & 4) != 0; e.friendly = (fl & 8) != 0;
         e.tall = (fl & 16) != 0; e.arc = (fl & 32) != 0; e.thrown = (fl & 64) != 0; e.invul = (fl & 128) != 0;
+        int f2 = in.readUnsignedByte(); e.elite = (f2 & 1) != 0; e.rage = (f2 & 2) != 0;
         e.st = in.readByte();
         e.hp = in.readShort() / 4f; e.maxHp = in.readShort() / 4f;
         e.t = in.readShort() / 100f;
@@ -108,11 +110,12 @@ final class Snap {
             o.writeShort(g.combo); o.writeFloat(g.comboTimer);
             o.writeFloat(g.radioT); o.writeUTF(g.radioT > 0 && g.radio != null ? g.radio : "");
             o.writeFloat(g.goT);
+            o.writeFloat(g.stageT); o.writeFloat(g.dmgTaken); o.writeShort(g.maxCombo); o.writeShort(g.kills); o.writeByte(g.conts); o.writeByte(Math.min(120, g.parries));
             o.writeShort(g.ents.indexOf(g.bossRef));
             for (int i = 0; i < g.np; i++) {
                 Game.PS q = g.ps[i];
                 o.writeByte(q.hero); o.writeFloat(q.meter);
-                o.writeByte((q.mounted ? 1 : 0) | (q.cloroImmune ? 2 : 0) | (q.charged ? 4 : 0));
+                o.writeByte((q.mounted ? 1 : 0) | (q.cloroImmune ? 2 : 0) | (q.charged ? 4 : 0) | (q.spMax ? 8 : 0) | (q.powT > 0 ? 16 : 0));
                 o.writeByte(q.weapon); o.writeByte(q.wUses);
                 o.writeFloat(q.coffeeT); o.writeFloat(q.penT); o.writeFloat(q.blurT); o.writeFloat(q.slowT); o.writeFloat(q.rootT);
                 o.writeFloat(q.jx); o.writeFloat(q.jy);
@@ -153,20 +156,21 @@ final class Snap {
             DataInputStream in = new DataInputStream(new java.io.ByteArrayInputStream(m));
             in.readByte();
             int stage = in.readUnsignedByte();
-            if (g.stage == null || g.stageIdx != stage) { g.stageIdx = stage; g.stage = Data.STAGES.get(stage); }
+            if (g.stage == null || g.stageIdx != stage) { g.stageIdx = stage; g.stage = Data.stage(stage); }
             g.segIdx = in.readUnsignedByte(); g.result = in.readUnsignedByte(); g.np = in.readUnsignedByte();
             g.score = in.readInt();
             g.camTx = in.readFloat(); if (g.camTx < g.camX - 300 || g.camX == 0) g.camX = g.camTx; g.shake = in.readFloat(); g.punch = in.readFloat();
             g.combo = in.readShort(); g.comboTimer = in.readFloat();
             g.radioT = in.readFloat(); g.radio = in.readUTF();
             g.goT = in.readFloat();
+            g.stageT = in.readFloat(); g.dmgTaken = in.readFloat(); g.maxCombo = in.readShort(); g.kills = in.readShort(); g.conts = in.readByte(); g.parries = in.readByte();
             int boss = in.readShort();
             OLD.clear();
             for (Ent e : g.ents) OLD.put(e.nid, e);
             for (int i = 0; i < g.np; i++) {
                 Game.PS q = g.ps[i];
                 q.hero = in.readUnsignedByte(); q.meter = in.readFloat();
-                int fl = in.readUnsignedByte(); q.mounted = (fl & 1) != 0; q.cloroImmune = (fl & 2) != 0; q.charged = (fl & 4) != 0;
+                int fl = in.readUnsignedByte(); q.mounted = (fl & 1) != 0; q.cloroImmune = (fl & 2) != 0; q.charged = (fl & 4) != 0; q.spMax = (fl & 8) != 0; q.powT = (fl & 16) != 0 ? 1f : 0f;
                 q.weapon = in.readByte(); q.wUses = in.readUnsignedByte();
                 q.coffeeT = in.readFloat(); q.penT = in.readFloat(); q.blurT = in.readFloat(); q.slowT = in.readFloat(); q.rootT = in.readFloat();
                 q.jx = in.readFloat(); q.jy = in.readFloat();

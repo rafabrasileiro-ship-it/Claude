@@ -30,7 +30,7 @@ final class Draw {
     /** braço que soca: 0 = da frente, 1 = de trás (alterna a cada golpe do combo). */
     static int atkArm = 0;
     static final int P_IDLE = 0, P_PUNCH = 1, P_KICK = 2, P_HURT = 3, P_DOWN = 4, P_JUMP = 5, P_WIND = 6, P_GRAB = 7,
-            P_SPIN = 8, P_SPEC = 9, P_JKICK = 10, P_CHARGE = 11, P_GUARD = 12, P_RIDE = 13;
+            P_SPIN = 8, P_SPEC = 9, P_JKICK = 10, P_CHARGE = 11, P_GUARD = 12, P_RIDE = 13, P_UPPER = 14, P_DODGE = 15;
 
     // ---------------------------------------------------------------- primitivas
     static int mix(int a, int b, float t) {

@@ -615,10 +615,10 @@ final class R3 {
     /** vertical: o piso se dissolve em névoa perto do horizonte. */
     private static void horizonHaze(Canvas c) {
         if (!portrait || Draw.q < 1) return;
-        int n = 14;
+        int n = 36;
         for (int i = 0; i < n; i++) {
             float t = i / (float) n;
-            Draw.rect(c, ((int) (0xA8 * (1f - t) * (1f - t)) << 24) | (fog & 0xFFFFFF), 0, ftop - 2 + t * 110, vw, ftop + 110 * (i + 1f) / n);
+            Draw.rect(c, ((int) (0xA8 * (1f - t) * (1f - t)) << 24) | (fog & 0xFFFFFF), 0, ftop - 2 + t * 110, vw, ftop - 2 + 110 * (i + 1f) / n);
         }
     }
 
@@ -747,6 +747,8 @@ final class R3 {
     /** cavaleiro: 1 = chicote na mão próxima e bandeira do Brasil na outra; velocidade faz a bandeira tremular. */
     static int riderGear;
     static float gearSpeed, riderLean;
+    /** giro do modelo nos ícones dos menus e do HUD (0 = usa o giro do jogo). */
+    static float iconYaw;
 
     private static void leg(float z, float hip, float knee, int pants, int shoe, float g) {
         push();
@@ -754,9 +756,8 @@ final class R3 {
         oct(-4.9f * g, 20, z - 4.9f, 4.9f * g, 43.5f, z + 4.9f, pants, 0.8f, 1f, 0.5f);
         rot(knee, 0, 21);
         oct(-4.2f * g, 3, z - 4.2f, 4.2f * g, 22.5f, z + 4.2f, pants, 0.74f, 1f, 0.5f);
-        box(-4.4f, 0, z - 4.2f, 6, 4.6f, z + 4.2f, shoe);
-        box(6, 0, z - 3.8f, 10, 3.3f, z + 3.8f, shoe);
-        if (Draw.q >= 2) { bias = 1; box(-4.6f, 0, z - 4.4f, 10.2f, 1.1f, z + 4.4f, Draw.shade(shoe, 0.35f)); bias = 0; }
+        oct(-4.6f, 0, z - 4.4f, 5.4f, 9f, z + 4.4f, shoe, 1.05f, 0.94f, 0.55f);     // cano da bota
+        oct(-2f, 0, z - 4.1f, 11.2f, 4.6f, z + 4.1f, shoe, 1f, 0.82f, 0.55f);       // bico arredondado
         pop();
     }
 
@@ -765,7 +766,11 @@ final class R3 {
                        float flash, int weapon, boolean guard, boolean shadowOn) {
         float s = lk.scale;
         if (shadowOn) shadow(c, X, Z, 20 * s, 9 * s, H);
+        // na horizontal o corpo fica em 3/4 para a câmera (mostra peito e rosto em vez do perfil chapado)
+        boolean q34 = turn == 0f && !portrait && (shadowOn || iconYaw != 0f);
+        if (q34) turn = -face * (iconYaw != 0f ? iconYaw : pose == Draw.P_DOWN ? 0.12f : pose == Draw.P_PUNCH || pose == Draw.P_KICK || pose == Draw.P_JKICK || pose == Draw.P_UPPER ? 0.36f : 0.56f);
         model(X, H, Z, face, s, flash);
+        if (q34) turn = 0f;
         aoH = 74 * sc;
         int skin = lk.skin, shirt = lk.shirt, pants = lk.pants, hair = lk.hair, shoe = 0xFF1B1B1B;
         float g = lk.girth;
@@ -790,6 +795,11 @@ final class R3 {
             case Draw.P_KICK: // chute baixo, de lado, na altura do meio da coxa do inimigo
                 aHipF = 30 + 36 * ext; aKneeF = -62 * (1 - ext) - 3; aHipB = -8; aKneeB = -12; aLean = 9 * ext;
                 aShN = 48; aElN = 108; aShF = -20; aElF = 50; break;
+            case Draw.P_UPPER: // gancho: agacha e sobe girando com o punho para o alto
+                aShN = -30 + 205 * ext; aElN = 70 * (1 - ext) + 12; aShF = 40 - 60 * ext; aElF = 90;
+                aHipF = 30 - 20 * ext; aKneeF = -58 * (1 - ext) - 4; aHipB = -18; aKneeB = -34 * (1 - ext) - 6; aLean = -12 * (1 - ext) + 10 * ext; break;
+            case Draw.P_DODGE: // esquiva: corpo baixo, pernas abertas
+                aHipF = 74; aKneeF = -96; aHipB = -40; aKneeB = -40; aShN = 60; aElN = 110; aShF = 20; aElF = 100; aLean = -34; break;
             case Draw.P_JKICK: // voadora de lado: uma perna esticada, a outra recolhida ("losango aberto")
                 aHipF = 86; aKneeF = -2; aHipB = 64; aKneeB = -122; aLean = 16;
                 aShN = -42; aElN = 28; aShF = 58; aElF = 96; break;
@@ -813,6 +823,7 @@ final class R3 {
         }
         aLean += riderLean;
         if (pose == Draw.P_DOWN) { oy += 6 * s; }
+        if (pose == Draw.P_DODGE) { oy -= 15 * s; }
         rot(aLean, 0, pose == Draw.P_DOWN ? 4 : 30);
         float bob = -Math.abs(sw) * 1.4f;
         ty += td * bob; tx += tb * bob;
@@ -832,21 +843,26 @@ final class R3 {
         // ---- tronco (cintura mais estreita, ombros largos)
         float ch = breath * 0.4f;
         int torso = robe && lk.acc == Data.AC_TOGA ? 0xFF141414 : shirt;
-        oct(-7 * g, 42, -11.5f, 7 * g + ch, 72, 11.5f, torso, fem ? 0.82f : 0.9f, 1f, 0.8f);
+        if (fem || robe) oct(-7 * g, 42, -11.5f, 7 * g + ch, 72, 11.5f, torso, fem ? 0.82f : 0.9f, 1f, 0.8f);
+        else { // abdômen + caixa torácica + trapézio
+            oct(-6.6f * g, 42, -10.8f, 6.6f * g, 58, 10.8f, torso, 0.94f, 1f, 0.7f);
+            oct(-7.4f * g, 57, -12.2f, 7.6f * g + ch, 69, 12.2f, torso, 0.9f, 1f, 0.66f);
+            oct(-6.4f * g, 69, -10.6f, 6.2f * g, 73.4f, 10.6f, torso, 1.1f, 0.62f, 0.66f);
+        }
         if (!robe && !fem) box(-6.7f * g, 40, -10.9f, 6.7f * g, 44.5f, 10.9f, 0xFF1A1A1A); // cinto
-        if (!robe && !fem && Draw.q >= 2) { bias = 2; box(5.6f * g, 40.6f, -1.8f, 6.9f * g, 43.9f, 1.8f, 0xFFBFA14A); bias = 0; } // fivela
-        if (Draw.q >= 2 && !fem && !robe && !longS) { bias = 2; box(5.5f * g, 68.5f, -5, 7.2f * g, 72.2f, 5, Draw.shade(torso, -0.18f)); bias = 0; } // gola
+        if (!robe && !fem && Draw.q >= 2) { bias = 2; box(5.6f * g, 40.4f, -2.2f, 7.3f * g, 44.2f, 2.2f, 0xFFE2C25A); bias = 0; } // fivela
+        if (Draw.q >= 2 && !fem && !robe && !longS) { bias = 2; oct(-4.6f, 71.6f, -5.4f, 5.2f, 75f, 5.4f, Draw.shade(torso, -0.22f), 1.1f, 0.9f, 0.6f); bias = 0; } // gola
         bias = 3;
-        if (lk.hero == 0) { box(2, 67, -11.9f, 7.3f * g, 72.3f, 11.9f, 0xFF1B8F3A); box(2, 56, -12, 6, 61, -11.4f, 0xFF1D3E9A); }
+        if (lk.hero == 0) { oct(-4.8f, 71.4f, -5.7f, 5.6f, 75.2f, 5.7f, 0xFF1B8F3A, 1.1f, 0.9f, 0.6f); box(7.5f, 62.5f, -7.6f, 8.1f, 67, -3.4f, 0xFF1D3E9A); box(7.6f, 57.4f, -4.4f, 8.2f, 61.4f, 4.4f, 0xFF1B8F3A); }
         if (lk.torn) { box(-2, 46, -12, 5, 56, -11.4f, skin); box(-6, 60, -12, -1, 64, -11.4f, 0xFF7A5A20); }
         if (lk.acc == Data.AC_VEST) { box(-7.4f * g, 46, -12, 7.4f * g, 70, 12, 0xFFE53935); box(-7.6f * g, 54, -12.2f, 7.6f * g, 58, 12.2f, 0xFFBDBDBD); }
-        if (lk.acc == Data.AC_SUIT || lk.acc == Data.AC_ANCHOR) { box(5, 56, -3, 7.4f * g, 72, 3, 0xFFEEEEEE); box(6, 50, -1.3f, 7.7f * g, 70, 1.3f, 0xFFC62828); }
+        if (lk.acc == Data.AC_SUIT || lk.acc == Data.AC_ANCHOR) { box(6, 50, -3.4f, 7.9f * g, 72, 3.4f, 0xFFEEEEEE); bias = 4; box(6, 48, -1.3f, 8.3f * g, 70, 1.3f, 0xFFC62828); box(6, 52, -6.2f, 8.4f * g, 71, -3.4f, Draw.shade(torso, 0.16f)); box(6, 52, 3.4f, 8.4f * g, 71, 6.2f, Draw.shade(torso, 0.16f)); bias = 3; }
         if (lk.acc == Data.AC_HAWAII) { for (int i = 0; i < 5; i++) box(-5 + i * 2.6f, 48 + (i * 7) % 20, -12, -2 + i * 2.6f, 52 + (i * 7) % 20, -11.4f, i % 2 == 0 ? 0xFFE53935 : 0xFFE91E63); }
         if (lk.acc == Data.AC_COAT) { box(-7.6f * g, 22, -12.2f, 7.6f * g, 72.3f, 12.2f, 0xFFF4F4F4); box(6, 24, -1, 7.9f * g, 70, 1, 0xFF90A4AE); }
         if (lk.acc == Data.AC_MULA) { box(-7.4f * g, 44, -12, 7.4f * g, 72.2f, 12, 0xFFB71C1C); box(6, 44, -2.5f, 7.7f * g, 72, 2.5f, 0xFFEEEEEE); }
         if (lk.acc == Data.AC_DANCER) box(-7.3f, 58, -12, 7.3f, 66, 12, 0xFFFFFF00);
         if (lk.hero == 3) box(6, 50, -1.4f, 7.5f, 70, 1.4f, 0xFF2E7D32);
-        if (lk.hero == 5) { box(2, 67, -11.9f, 7.3f * g, 72.3f, 11.9f, 0xFFFFD400); box(2, 56, -12, 6, 61, -11.4f, 0xFF1B8F3A); }
+        if (lk.hero == 5) { oct(-4.8f, 71.4f, -5.7f, 5.6f, 75.2f, 5.7f, 0xFFFFD400, 1.1f, 0.9f, 0.6f); box(8.6f, 62.5f, -7.6f, 9.2f, 67, -3.4f, 0xFF1B8F3A); box(8.7f, 57.4f, -4.4f, 9.3f, 61.4f, 4.4f, 0xFFFFD400); }
         if (lk.hero == 4) { // cinto dourado e colar de pérolas
             box(-7.3f, 41, -11.9f, 7.3f, 44.5f, 11.9f, 0xFFD4AF37);
             for (int i = 0; i < 7; i++) box(7.4f, 66 - (float) Math.abs(i - 3) * 1.4f, -6 + i * 1.9f, 8.6f, 68 - (float) Math.abs(i - 3) * 1.4f, -4.4f + i * 1.9f, 0xFFFFFFF0);
@@ -863,20 +879,28 @@ final class R3 {
         oct(-3, 71, -3.2f, 3.4f, 76, 3.2f, Draw.shade(skin, -0.15f));
         push();
         rot(pose == Draw.P_HURT ? 10 : (pose == Draw.P_DOWN ? 0 : -aLean * 0.6f), 0, 75);
-        oct(-7, 75, -7, 7, 91, 7, skin, 0.86f, 1f, 0.72f);
+        oct(-7.2f, 79.5f, -7.2f, 7.2f, 91.5f, 7.2f, skin, 1f, 0.94f, 0.68f);     // crânio
+        oct(-5.4f, 74.6f, -6.2f, 7.2f, 80, 6.2f, skin, 0.7f, 1f, 0.62f);          // mandíbula
         bias = 3;
-        box(7, 80, -1.6f, 9.6f, 84.5f, 1.6f, Draw.shade(skin, -0.1f));           // nariz
-        if (Draw.q >= 1) { bias = 2; box(1.4f, 82.6f, -7.3f, 5.5f, 86.4f, -6.9f, 0xFFF4F4F4); box(1.4f, 82.6f, 6.9f, 5.5f, 86.4f, 7.3f, 0xFFF4F4F4); bias = 3; }
-        box(3.2f, 83, -7.5f, 5.3f, 86, -6.9f, 0xFF161616);                        // olho (lado da câmera)
-        box(3.2f, 83, 6.9f, 5.3f, 86, 7.5f, 0xFF161616);
-        box(6.9f, 83, -5, 7.4f, 86, -2, 0xFF161616); box(6.9f, 83, 2, 7.4f, 86, 5, 0xFF161616); // olhos de frente
-        box(1.5f, 86.8f, -7.5f, 6.4f, 88, -6.9f, Draw.shade(hair, -0.3f));        // sobrancelha
-        box(3, 77.8f, -7f, 6.8f, 79f, -6.3f, Draw.shade(skin, -0.5f));            // boca
-        box(-2.2f, 80.5f, -8.2f, 0.6f, 85, -7, Draw.shade(skin, -0.2f));          // orelha
+        int dk = Draw.shade(skin, -0.16f), brow = Draw.shade(hair, -0.3f);
+        oct(6.4f, 80.2f, -1.7f, 9.8f, 85.4f, 1.7f, Draw.shade(skin, -0.04f), 1f, 0.45f, 0.6f); // nariz
+        for (int sd = -1; sd <= 1; sd += 2) { // olhos, sobrancelhas e orelhas dos dois lados
+            float ez = sd * 3.6f;
+            bias = 3; if (Draw.q >= 1) box(6.6f, 83.4f, ez - 1.9f, 7.5f, 86.6f, ez + 1.9f, 0xFFF7F7F7);
+            bias = 4; box(7f, 83.5f, ez - 0.4f - 0.9f * (sd < 0 ? 0.2f : 0.8f), 7.8f, 86.3f, ez + 0.9f, 0xFF1A1410);
+            box(6.6f, 87.1f, ez - 2.3f, 7.9f, 88.4f, ez + 2.3f, brow);
+            bias = 3; oct(-2.2f, 80.8f, sd * 7.7f - 0.9f, 1.2f, 86, sd * 7.7f + 0.9f, dk);
+        }
+        bias = 4; box(6.6f, 77.4f, -2.8f, 7.5f, 78.6f, 2.8f, Draw.shade(skin, -0.45f)); bias = 3;   // boca
         // cabelo / chapéus
         if (lk.acc == Data.AC_KNIFE) { box(-8, 76, -8, 5, 93, 8, 0xFF1A1A1A); oct(-8, 88, -8, 8, 93.5f, 8, 0xFF1A1A1A, 1f, 0.85f, 0.72f); }
         else if (fem) { oct(-8, 87, -8, 6, 93.5f, 8, hair, 1f, 0.8f, 0.72f); box(-8.5f, 64, -8, -3, 90, 8, hair); if (lk.hero == 4) { box(-8, 86, -8.4f, 7, 91, -6.5f, hair); box(-8, 86, 6.5f, 7, 91, 8.4f, hair); box(-10, 52, -8, -4, 66, 8, hair); } }
-        else { oct(-7.6f, 87.5f, -7.6f, 5.8f, 93, 7.6f, hair, 1f, 0.8f, 0.72f); box(-7.6f, 79, -7.6f, -4.2f, 90, 7.6f, hair); }
+        else { // cabelo com volume: nuca, costeletas e topete penteado de lado
+            oct(-8.4f, 79.5f, -7.5f, -3.2f, 91, 7.5f, hair, 0.86f, 1f, 0.6f);
+            oct(-8.2f, 88.6f, -8.1f, 6.6f, 94.2f, 8.1f, hair, 1f, 0.78f, 0.62f);
+            box(-3.4f, 84.5f, -7.9f, 0.6f, 89.5f, -6.9f, hair); box(-3.4f, 84.5f, 6.9f, 0.6f, 89.5f, 7.9f, hair);
+            if (Draw.q >= 1) { bias = 4; oct(1.2f, 89.4f, -7.4f, 8.6f, 93.4f, 3.4f, Draw.shade(hair, 0.08f), 0.9f, 0.7f, 0.6f); bias = 3; }
+        }
         if (lk.acc == Data.AC_MULA) { box(-1, 75.5f, -7.5f, 7.6f, 80.5f, 7.5f, 0xFFF2F2F2); }
         if (lk.acc == Data.AC_MASK) { box(1, 76.5f, -7.5f, 7.7f, 82, 7.5f, 0xFFFFFFFF); box(9, 75, -8.5f, 9.8f, 92, 8.5f, 0x6680DEEA); }
         if (lk.acc == Data.AC_COAT || lk.acc == Data.AC_ANCHOR || lk.hero == 2) { box(1.8f, 82.3f, -7.8f, 6.2f, 86.8f, -7.3f, 0x8890CAF9); box(-4, 84.5f, -7.7f, 2, 85.4f, -7.3f, 0xFF222222); }
@@ -909,10 +933,12 @@ final class R3 {
         push();
         rot(sh, 0, 69);
         float ag = 1f + Math.min(0.35f, (lk.girth - 1f) * 1.3f);
-        oct(-3.6f * ag, 54, z - 3.6f * ag, 3.6f * ag, 72, z + 3.6f * ag, up, 0.82f, 1.05f, 0.5f);
+        oct(-3.8f * ag, 54, z - 3.8f * ag, 3.8f * ag, 68, z + 3.8f * ag, up, 0.84f, 1.08f, 0.5f);
+        oct(-4.6f * ag, 66, z - 4.5f * ag, 4.6f * ag, 73, z + 4.5f * ag, up, 1f, 0.62f, 0.5f);   // ombro
         rot(el, 0, 55);
         oct(-3.1f * ag, 41, z - 3.1f * ag, 3.1f * ag, 56.5f, z + 3.1f * ag, fo, 0.78f, 1f, 0.5f);
-        oct(-3.1f, 35.5f, z - 3.1f, 3.3f, 41.5f, z + 3.1f, skin, 0.85f, 1f, 0.6f);
+        oct(-3.5f, 34.4f, z - 3.5f, 3.7f, 41.8f, z + 3.5f, skin, 0.86f, 0.92f, 0.55f);
+        if (Draw.q >= 2) { bias = 1; oct(2.2f, 36.4f, z - 4.3f, 5f, 40.6f, z - 1.2f, Draw.shade(skin, -0.06f)); bias = 0; } // polegar
         if (riderGear == 1) {
             if (near) whip(z, sh + el, pose == Draw.P_RIDE ? pt : 0); else brFlag(z, sh + el);
         } else if (near) {
@@ -1268,6 +1294,19 @@ final class R3 {
         }
     }
 
+    /** botijão de gás: azul parado, vermelho piscando com o pavio aceso. */
+    private static void barrel(Canvas c, Ent e, float Z, float time) {
+        shadow(c, e.x, Z, 20, 12, 0);
+        boolean lit = e.life > 0;
+        model(e.x, 0, Z, 1, 1, lit && ((int) (time * 16) & 1) == 0 ? 0.1f : e.flash);
+        if (lit) rot(-e.walk * 1.6f, 0, 16);
+        int k = lit ? 0xFFE53935 : 0xFF2F7DC1;
+        oct(-14, 0, -14, 14, 6, 14, Draw.shade(k, -0.35f)); oct(-16, 6, -16, 16, 27, 16, k); oct(-16, 27, -16, 16, 34, 16, Draw.shade(k, 0.15f), 1f, 0.62f, 0.45f);
+        box(-8, 34, -8, -6, 42, 8, 0xFFB0BEC5); box(6, 34, -8, 8, 42, 8, 0xFFB0BEC5); box(-3, 34, -3, 3, 39, 3, 0xFFFFC107);
+        bias = 3; box(-9, 12, -16.6f, 9, 22, -16.1f, 0xFFFFD400); bias = 0;
+        if (lit) { spark(e.x, 44, Z, 12 + (float) Math.sin(time * 40) * 4, 0xFFFFC040); puff(e.x, 56, Z, 10, 0x66505050); }
+    }
+
     static void desk(Canvas c, float X, float Z, float flash, float frac) {
         shadow(c, X, Z, 74, 26, 0);
         model(X, 0, Z, 1, 1, flash);
@@ -1318,16 +1357,26 @@ final class R3 {
     }
 
     // ---------------------------------------------------------------- ícone (menus e HUD)
+    private static boolean headAnchor;
+
+    /** retrato: a cabeça do personagem centralizada em (cx,cy). */
+    static void portrait(Canvas c, Look lk, float cx, float cy, float k) {
+        float s0 = lk.scale; lk.scale = 1f; headAnchor = true;
+        icon(c, lk, cx, cy, k, 0, Draw.P_IDLE);
+        headAnchor = false; lk.scale = s0;
+    }
+
     /** Desenha uma pessoa 3D com os pés em (sx,sy) na tela, com escala k. */
     static void icon(Canvas c, Look lk, float sx, float sy, float k, float walk, int pose) {
         float oz0 = zoom; zoom = 1f;
         boolean pt0 = portrait; int vm0 = vmode; float va0 = vA, vb0 = vB;
         if (pt0) setLandscape(800); // ícones sempre na projeção horizontal
         int r0 = tR, g0 = tG, b0 = tB, sh0 = shadowCol; float rm0 = rim; boolean rf0 = reflect;
-        neutral(); noCast = true;
+        neutral(); noCast = true; iconYaw = 0.72f;
         begin(0);
         person(c, 400, 0, 0, 1, lk, walk, 0, pose, 0, 0, -1, false, false);
-        proj(400, 0, 0);
+        iconYaw = 0f;
+        proj(400, headAnchor ? 84 * BIG : 0, 0);
         c.save();
         c.translate(sx, sy);
         c.scale(k, k);
@@ -1373,6 +1422,7 @@ final class R3 {
 
     /** desenha o fundo 2D do cenário (feito para 800 x 450) cobrindo a tela virtual atual: lado a lado na horizontal, ampliado no horizonte na vertical. */
     static void backdrop(Canvas c, boolean lake, int theme, float camX, float time, boolean lite) {
+        Scene.inGame = true;
         if (portrait) {
             float s = Math.max(ftop / Scene.FLOOR_TOP, vw / 800f);
             c.save();
@@ -1383,14 +1433,14 @@ final class R3 {
             c.restore();
             return;
         }
-        float dx = (vw - 800) / 2f;
-        for (int k = vw > 801 ? -1 : 0; k <= (vw > 801 ? 1 : 0); k++) {
-            c.save();
-            if (vw > 801) c.clipRect(k < 0 ? 0 : k == 0 ? dx : dx + 800, 0, k < 0 ? dx : k == 0 ? dx + 800 : vw, 450);
-            c.translate(dx + k * 800, 0);
-            if (lake) Scene.lake(c, camX, time, lite); else Scene.bg(c, theme, camX, time, lite);
-            c.restore();
-        }
+        // telas mais largas que 16:9: o cenário é ampliado a partir da linha do piso (sem emendas nas laterais)
+        float s = vw / 800f;
+        c.save();
+        c.clipRect(0, 0, vw, 450);
+        c.translate(0, Scene.FLOOR_TOP * (1f - s));
+        c.scale(s, s);
+        if (lake) Scene.lake(c, camX, time, lite); else Scene.bg(c, theme, camX, time, lite);
+        c.restore();
     }
 
     static void world(Canvas c, Game g, Look[] kindLooks, Look[] heroLooks, Look heroTorn, boolean lite) {
@@ -1413,7 +1463,7 @@ final class R3 {
         if (e.x < g.camX - 200 || e.x > g.camX + Game.W + 200) return;
         float Z = zOf(e.y);
         switch (e.type) {
-            case Ent.CRATE: crate(c, e.x, Z, e.flash, g.theme()); break;
+            case Ent.CRATE: if (e.kind == Data.BARREL) barrel(c, e, Z, g.time); else crate(c, e.x, Z, e.flash, g.theme()); break;
             case Ent.ITEM: item(c, e.x, e.h, Z, e.kind, e.life); break;
             case Ent.PROJ: projectile(c, e, Z, g.time); break;
             case Ent.DESK: desk(c, e.x, Z, e.flash, e.hp / e.maxHp); break;
@@ -1430,7 +1480,11 @@ final class R3 {
                 if (e.st == Game.S_DEAD && ((int) (e.t * 14) & 1) == 0) return;
                 float flash = e.flash;
                 if (e.st == Game.S_WIND && ((int) (e.t * 20) & 1) == 0) flash = 0.01f;
-                person(c, e.x, e.h, Z, e.face, kindLooks[e.kind], e.walk, mv, pose, pt, flash, -1, e.guardUp, true);
+                Look kl = kindLooks[e.kind];
+                float ks = kl.scale; if (e.elite) kl.scale = ks * 1.13f;
+                if ((e.elite || e.rage) && !e.dying && Draw.q >= 1) for (int i = 0; i < 4; i++) { float u = (g.time * 1.3f + i * 0.25f) % 1f; puff(e.x + (float) Math.sin(i * 2.4f + g.time * 2) * 22, e.h + 8 + u * 105 * ks, Z + 4, 15 * (1.1f - u), ((int) (110 * (1f - u)) << 24) | (e.rage ? 0xFF2A10 : 0xFFC21A)); }
+                person(c, e.x, e.h, Z, e.face, kl, e.walk, mv, pose, pt, flash, -1, e.guardUp, true);
+                kl.scale = ks;
                 if (e.shield > 0) { model(e.x, e.h, Z, 1, k.scale, 0); cast = false; box(-30, 0, -30, 30, 104, 30, 0x4480DEEA); }
                 break;
             }
@@ -1478,8 +1532,8 @@ final class R3 {
             case Game.S_IDLE: mv = moving ? 1f : 0f; break;
             case Game.S_ATK: {
                 pt = g.atkProg();
-                boolean fin = g.comboStep == 3;
-                pose = (fin && g.weapon < 0 && g.hero != 2) ? Draw.P_KICK : Draw.P_PUNCH;
+                boolean mel = g.weapon < 0 && g.hero != 2;
+                pose = mel && g.comboStep == 4 ? Draw.P_UPPER : mel && g.comboStep == 3 ? Draw.P_KICK : Draw.P_PUNCH;
                 break;
             }
             case Game.S_JUMP: pose = Draw.P_JUMP; break;
@@ -1488,6 +1542,7 @@ final class R3 {
             case Game.S_DOWN: case Game.S_DEAD: pose = Draw.P_DOWN; break;
             case Game.S_GRAB: pose = Draw.P_GRAB; break;
             case Game.S_CHARGE: pose = Draw.P_CHARGE; break;
+            case Game.S_DODGE: pose = Draw.P_DODGE; break;
             case Game.S_GUARD: pose = Draw.P_GUARD; mv = moving ? 0.5f : 0f; break;
             case Game.S_SPECIAL: pose = g.spK == Game.SP_SPIN ? Draw.P_SPIN : g.spK == Game.SP_BURST ? Draw.P_WIND : Draw.P_SPEC; break;
             default: break;

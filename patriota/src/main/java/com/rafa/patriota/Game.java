@@ -25,11 +25,16 @@ final class Game {
     }
 
     static final int SFX_HIT = 0, SFX_HEAVY = 1, SFX_JUMP = 2, SFX_HURT = 3, SFX_SPECIAL = 4, SFX_ITEM = 5,
-            SFX_BREAK = 6, SFX_ROAR = 7, SFX_WIN = 8, SFX_LOSE = 9, SFX_THROW = 10, SFX_PUNCH = 11, SFX_KICK = 12, SFX_MOTO = 13, SFX_WHIP = 14, SFX_NEIGH = 15;
+            SFX_BREAK = 6, SFX_ROAR = 7, SFX_WIN = 8, SFX_LOSE = 9, SFX_THROW = 10, SFX_PUNCH = 11, SFX_KICK = 12, SFX_MOTO = 13, SFX_WHIP = 14, SFX_NEIGH = 15,
+            SFX_DODGE = 16, SFX_PARRY = 17, SFX_BOOM = 18;
 
     // estados
     static final int S_IDLE = 0, S_ATK = 1, S_JUMP = 2, S_JKICK = 3, S_HURT = 4, S_DOWN = 5, S_GETUP = 6,
-            S_GRAB = 7, S_SPECIAL = 8, S_CHARGE = 9, S_DEAD = 10, S_WIND = 11, S_HELD = 12, S_GUARD = 13;
+            S_GRAB = 7, S_SPECIAL = 8, S_CHARGE = 9, S_DEAD = 10, S_WIND = 11, S_HELD = 12, S_GUARD = 13, S_DODGE = 14;
+    static final float DODGE_DUR = 0.34f, PARRY_WIN = 0.24f;
+    /** dificuldade: 0 fácil, 1 normal, 2 difícil. */
+    static int diff = 1;
+    private static final float[] D_HP = {0.85f, 1.1f, 1.4f}, D_DMG = {0.7f, 1.2f, 1.6f}, D_ELITE = {0.04f, 0.1f, 0.22f};
 
     // projéteis
     static final int PJ_SYRINGE = 0, PJ_WAVE = 1, PJ_TROPHY = 2, PJ_PAPER = 3, PJ_BOOK = 4, PJ_MULTA = 5,
@@ -55,7 +60,7 @@ final class Game {
         float coffeeT, penT, blurT, slowT, rootT; boolean cloroImmune;
         float jx, jy; boolean heldA, heldC, charged; float cHold; float aHold; int spK; float spDur;
         float bufA, bufB, bufC, bufD, pvx, pvy; int comboStep; boolean comboQueued; float comboT;
-        Ent grabbed; int grabHits; float grabT, spTick; boolean roared; float lastHurtT;
+        Ent grabbed; int grabHits; float grabT, spTick; boolean roared; float lastHurtT; boolean spMax; float powT;
     }
     final PS[] ps = {new PS(), new PS()};
     int np = 1, curP = 0, nextNid = 0, auraIdx, local = 0;
@@ -79,7 +84,27 @@ final class Game {
         }
     }
 
-    static final int FX_RING = 0, FX_SPARK = 1, FX_LINE = 2, FX_BOOM = 3, FX_DUST = 4;
+    static final int FX_RING = 0, FX_SPARK = 1, FX_LINE = 2, FX_BOOM = 3, FX_DUST = 4, FX_NUM = 5, FX_HIT = 6, FX_SLASH = 7, FX_FIRE = 8;
+
+    // estatísticas da fase (viram a nota no fim)
+    float stageT, dmgTaken;
+    int kills, conts, parries;
+    boolean spMax;
+    /** tempo com o próximo golpe reforçado (depois de esquiva perfeita ou aparo). */
+    float powT;
+    /** quem está batendo agora (para o aparo devolver o golpe). */
+    private Ent atkr;
+
+    boolean arena() { return stageIdx == Data.ARENA; }
+    int wave() { return segIdx + 1; }
+
+    /** nota da fase: 4 = S, 3 = A, 2 = B, 1 = C. */
+    int grade() {
+        float hp = 0; for (int i = 0; i < np; i++) if (ps[i].p != null) hp += ps[i].p.maxHp;
+        float par = stage == null ? 90 : 24f * Math.max(1, stage.segs.size());
+        float v = 100 - Math.min(45, dmgTaken / Math.max(1, hp) * 42) - Math.min(25, Math.max(0, stageT - par) * 0.25f) + Math.min(14, maxCombo * 0.45f) + Math.min(6, parries * 1.5f) - conts * 25;
+        return v >= 96 ? 4 : v >= 80 ? 3 : v >= 60 ? 2 : 1;
+    }
 
     int hero, stageIdx;
     Data.Stage stage;
@@ -139,7 +164,7 @@ final class Game {
         q.jx = jx; q.jy = jy; q.heldA = heldA; q.heldC = heldC; q.cHold = cHold; q.charged = charged; q.aHold = aHold; q.spK = spK; q.spDur = spDur;
         q.bufA = bufA; q.bufB = bufB; q.bufC = bufC; q.bufD = bufD; q.pvx = pvx; q.pvy = pvy;
         q.comboStep = comboStep; q.comboQueued = comboQueued; q.comboT = comboT; q.grabbed = grabbed; q.grabHits = grabHits;
-        q.grabT = grabT; q.spTick = spTick; q.roared = roared; q.lastHurtT = lastHurtT;
+        q.grabT = grabT; q.spTick = spTick; q.roared = roared; q.lastHurtT = lastHurtT; q.spMax = spMax; q.powT = powT;
     }
 
     private void load(PS q) {
@@ -148,7 +173,7 @@ final class Game {
         jx = q.jx; jy = q.jy; heldA = q.heldA; heldC = q.heldC; cHold = q.cHold; charged = q.charged; aHold = q.aHold; spK = q.spK; spDur = q.spDur;
         bufA = q.bufA; bufB = q.bufB; bufC = q.bufC; bufD = q.bufD; pvx = q.pvx; pvy = q.pvy;
         comboStep = q.comboStep; comboQueued = q.comboQueued; comboT = q.comboT; grabbed = q.grabbed; grabHits = q.grabHits;
-        grabT = q.grabT; spTick = q.spTick; roared = q.roared; lastHurtT = q.lastHurtT;
+        grabT = q.grabT; spTick = q.spTick; roared = q.roared; lastHurtT = q.lastHurtT; spMax = q.spMax; powT = q.powT;
     }
 
     /** Prepara o jogo-espelho do celular convidado (o estado chega por Bluetooth). */
@@ -227,13 +252,14 @@ final class Game {
         coffeeT = penT = blurT = slowT = rootT = 0; cloroImmune = false;
         comboStep = 0; comboT = 0; comboQueued = false; grabbed = null; grabHits = 0; grabT = 0;
         bufA = bufB = bufC = bufD = 0; pvx = pvy = 0; heldA = false; heldC = false; cHold = 0; charged = false; aHold = 0;
-        jx = jy = 0; spK = 0; spDur = 0; spTick = 0; roared = false;
+        jx = jy = 0; spK = 0; spDur = 0; spTick = 0; roared = false; spMax = false; powT = 0;
     }
 
     /** Inicia a fase. heroB >= 0 liga o modo dupla (inimigos em dobro, chefes com o dobro de vida). */
     void start(int stageIndex, int heroIndex, int heroB) {
         np = heroB >= 0 ? 2 : 1; curP = 0; nextNid = 0;
-        stageIdx = stageIndex; stage = Data.STAGES.get(stageIndex);
+        stageIdx = stageIndex; stage = stageIndex == Data.ARENA ? Data.newArena() : Data.STAGES.get(stageIndex);
+        stageT = 0; dmgTaken = 0; kills = 0; conts = 0; parries = 0; maxCombo = 0; atkr = null;
         ents.clear(); pops.clear(); fxs.clear();
         if (np == 2) {
             initPlayer(heroB, 40, 392); mounted = stage.horse; save(ps[1]);
@@ -251,6 +277,7 @@ final class Game {
 
     /** Continua depois do game over: reinicia o bloco atual com vida cheia. */
     void continueGame() {
+        conts++;
         for (int i = ents.size() - 1; i >= 0; i--) {
             Ent e = ents.get(i);
             if (e.type == Ent.ENEMY || e.type == Ent.PROJ || e.type == Ent.DESK) ents.remove(i);
@@ -291,7 +318,7 @@ final class Game {
         if (slowT2 > 0) { slowT2 -= dt; dt *= 0.35f; }
         if (punch > 0) punch = Math.max(0f, punch - dt * 2.5f);
         if (comboTimer > 0) { comboTimer -= dt; if (comboTimer <= 0) combo = 0; }
-        time += dt;
+        time += dt; if (result == 0 && endT <= 0) stageT += dt;
         if (result != 0) {
             for (int i = fxs.size() - 1; i >= 0; i--) { Fx f = fxs.get(i); f.t += dt; if (f.t > f.life) fxs.remove(i); }
             return;
@@ -320,7 +347,8 @@ final class Game {
                 case Ent.ENEMY: use(nearest(e.x, e.y)); updateEnemy(e, dt); break;
                 case Ent.PROJ: use(e.friendly ? 0 : nearest(e.x, e.y)); updateProj(e, dt); break;
                 case Ent.ITEM: use(nearest(e.x, e.y)); updateItem(e, dt); break;
-                case Ent.CRATE: case Ent.DESK: if (e.flash > 0) e.flash -= dt; break;
+                case Ent.CRATE: if (e.flash > 0) e.flash -= dt; if (e.kind == Data.BARREL && e.life > 0) updateBarrel(e, dt); break;
+                case Ent.DESK: if (e.flash > 0) e.flash -= dt; break;
                 default: break;
             }
         }
@@ -382,7 +410,7 @@ final class Game {
         int alive = 0, living = 0;
         for (Ent e : ents) if (e.type == Ent.ENEMY && e.alive) { living++; if (!e.dying && !Data.KINDS[e.kind].boss) alive++; }
         boolean allSpawned = true;
-        int maxAlive = np == 2 ? 7 : 4;
+        int maxAlive = np == 2 ? 7 : diff == 2 || stageIdx >= 4 ? 5 : 4;
         for (int i = 0; i < sps.size(); i++) {
             if (spDone[i]) continue;
             allSpawned = false;
@@ -415,6 +443,11 @@ final class Game {
 
     private void clearSeg() {
         segActive = false; segIdx++;
+        if (arena()) {
+            score += 200 * segIdx;
+            stage.segs.add(Data.wave(segIdx + 1, rnd));
+            pop("ONDA " + segIdx + " VENCIDA!", camX + PW / 2f, 200, 2f, 0xFFFFD400);
+        }
         if (segIdx >= stage.segs.size()) {
             endT = 2.2f;
             return;
@@ -437,7 +470,10 @@ final class Game {
     Ent spawnEnemy(int kind, int side) {
         Kind k = Data.KINDS[kind];
         Ent e = new Ent();
-        e.type = Ent.ENEMY; e.kind = kind; e.hp = e.maxHp = k.hp * (np == 2 && k.boss ? 2f : 1f);
+        e.type = Ent.ENEMY; e.kind = kind; e.hp = e.maxHp = k.hp * (np == 2 && k.boss ? 2f : 1f) * D_HP[diff] * (arena() ? 1f + 0.05f * segIdx : 1f);
+        if (!k.boss && (stageIdx > 0 || segIdx > 1) && rnd.nextFloat() < D_ELITE[diff] + (arena() ? Math.min(0.25f, 0.015f * segIdx) : 0.012f * stageIdx)) {
+            e.elite = true; e.hp = e.maxHp = e.maxHp * 1.8f;
+        }
         e.y = Y0 + 8 + rnd.nextFloat() * (Y1 - Y0 - 16);
         e.x = side > 0 ? camX + W + 40 : camX - 40;
         e.face = -side; e.st = S_IDLE; e.cd = 0.6f + rnd.nextFloat();
@@ -504,7 +540,9 @@ final class Game {
         return e;
     }
 
-    void pop(String s, float x, float y, float life, int color) { pops.add(new Pop(s, x, y, life, color)); }
+    void pop(String s, float x, float y, float life, int color) {
+        for (int i = 0; i < pops.size(); i++) { Pop q = pops.get(i); if (q.t < 0.7f && q.s.equals(s)) return; } /* sem avisos repetidos empilhados */
+        pops.add(new Pop(s, x, y, life, color)); }
 
     private float bossVoiceCd;
 
@@ -643,7 +681,61 @@ final class Game {
     // ---------------------------------------------------------------- jogador
     private float atkSpeed() { return coffeeT > 0 ? 1.5f : 1f; }
 
-    private float dmgMul() { return Data.HERO_DMG[hero] * (mounted ? 1.3f : 1f); }
+    private float dmgMul() { return Data.HERO_DMG[hero] * (mounted ? 1.3f : 1f) * maxMul(); }
+
+    private float maxMul() { return spMax && p.st == S_SPECIAL ? 1.9f : 1f; }
+
+    /** golpes do combo: 4 a pé (soco, soco, chute, gancho que joga para cima), 3 montado. */
+    int comboLen() { return mounted ? 3 : 4; }
+
+    /** tem golpe ou projétil chegando? (a esquiva passa na frente do agarrão) */
+    private boolean threatened() {
+        for (Ent e : ents) {
+            if (!e.alive) continue;
+            if (e.type == Ent.ENEMY && !e.dying && (e.st == S_WIND || (e.st == S_ATK && e.t < 0.3f)) && Math.abs(e.x - p.x) < 190 && Math.abs(e.y - p.y) < 60) return true;
+            if (e.type == Ent.PROJ && !e.friendly && Math.abs(e.x - p.x) < 150 && Math.abs(e.y - p.y) < 40) return true;
+            if (e.type == Ent.CRATE && e.kind == Data.BARREL && e.life > 0 && Math.abs(e.x - p.x) < 120) return true;
+        }
+        return false;
+    }
+
+    private boolean stick() { return jx * jx + jy * jy > 0.12f; }
+
+    private void startDodge() {
+        Ent o = p;
+        float d = (float) Math.sqrt(jx * jx + jy * jy);
+        o.st = S_DODGE; o.t = 0; o.did = false; o.vx = jx / d * 430; o.vy = jy / d * 250;
+        comboStep = 0; comboQueued = false; pvx = pvy = 0;
+        L.sfx(SFX_DODGE);
+        fxs.add(new Fx(FX_DUST, o.x, o.y, 3, 0.4f, 13, 0xFFD7CCC8));
+    }
+
+    /** botijão de gás aceso: rola, bate em alguém (ou o pavio acaba) e explode. */
+    private void updateBarrel(Ent b, float dt) {
+        b.life -= dt; b.x += b.vx * dt; b.walk += b.vx * dt; b.vx *= Math.max(0f, 1f - 0.7f * dt);
+        if (b.x < camX + 20 || b.x > camX + PW - 20) { b.vx = -b.vx * 0.6f; b.x = Math.max(camX + 20, Math.min(camX + PW - 20, b.x)); }
+        boolean hit = false;
+        if (Math.abs(b.vx) > 60) for (Ent e : ents) if (e.type == Ent.ENEMY && e.alive && !e.dying && e.st != S_DOWN && Math.abs(e.x - b.x) < 26 && Math.abs(e.y - b.y) < 24 && e.h < 40) { hit = true; break; }
+        if (hit || b.life <= 0) explode(b);
+    }
+
+    private void explode(Ent b) {
+        b.alive = false; shake = Math.max(shake, 15); punch = Math.max(punch, 0.7f); hitStop = Math.max(hitStop, 0.06f);
+        L.sfx(SFX_BOOM); L.vibrate(60);
+        fxs.add(new Fx(FX_FIRE, b.x, b.y, 20, 0.7f, 78, 0xFFFF9800));
+        fxs.add(new Fx(FX_RING, b.x, b.y, 0, 0.45f, 125, 0xFFFFE082));
+        pop("BUM!", b.x, b.y - 90, 0.9f, 0xFFFF9800);
+        int who = curP;
+        for (Ent e : new ArrayList<>(ents)) {
+            if (!e.alive || e == b || Math.abs(e.x - b.x) > 120 || Math.abs(e.y - b.y) > 70) continue;
+            if (e.type == Ent.CRATE && e.kind == Data.BARREL) { if (e.life <= 0) e.life = 0.15f; else e.life = Math.min(e.life, 0.15f); }
+            else if (e.type == Ent.ENEMY && !e.dying && e.st != S_DEAD && e.st != S_HELD) landHit(e, 28, 2, e.x >= b.x ? 1 : -1, true);
+            else if (e.type == Ent.CRATE || e.type == Ent.DESK) landHit(e, 28, 2, 1, true);
+        }
+        atkr = null;
+        for (int i = 0; i < np; i++) { use(i); if (Math.abs(p.x - b.x) < 74 && Math.abs(p.y - b.y) < 44) hurtPlayer(9, p.x >= b.x ? -1 : 1, 1); }
+        use(who);
+    }
 
     private void updatePlayer(float dt) {
         final Ent o = p;
@@ -655,6 +747,7 @@ final class Game {
         if (blurT > 0) blurT -= dt;
         if (slowT > 0) slowT -= dt;
         if (rootT > 0) rootT -= dt;
+        if (powT > 0) powT -= dt;
         if (comboT > 0) comboT -= dt;
         if (heldC) cHold += dt;
         if (o.eat > 0) o.eat -= dt;
@@ -682,7 +775,7 @@ final class Game {
                 else if (pD) { bufD = 0; startSpecial(); }
                 else if (pC) { bufC = 0; pressC(); }
                 else if (pA) { bufA = 0; pressA(); }
-                else if (heldC && cHold > 0.15f && weapon < 0 && !mounted && grabbed == null) { o.st = S_GUARD; o.t = 0; pvx = pvy = 0; }
+                else if (heldC && cHold > 0.1f && weapon < 0 && !mounted && grabbed == null) { o.st = S_GUARD; o.t = 0; pvx = pvy = 0; }
                 break;
             }
             case S_GUARD: {
@@ -693,7 +786,16 @@ final class Game {
                 if (pB) { bufB = 0; o.st = S_JUMP; o.vh = 340; o.t = 0; L.sfx(SFX_JUMP); }
                 else if (pD) { bufD = 0; startSpecial(); }
                 else if (pA) { bufA = 0; pressA(); }
+                else if (pC && stick() && rootT <= 0) { bufC = 0; startDodge(); }
                 else if (!heldC) { o.st = S_IDLE; o.t = 0; }
+                break;
+            }
+            case S_DODGE: {
+                float k = Math.max(0f, 1f - o.t / DODGE_DUR * 0.75f);
+                o.x += o.vx * k * dt; o.y += o.vy * k * dt;
+                if (pB && o.t > 0.12f) { bufB = 0; o.st = S_JUMP; o.vh = 340; o.t = 0; L.sfx(SFX_JUMP); }
+                else if (pA && o.t > 0.16f) { bufA = 0; o.vx = o.vy = 0; pressA(); }
+                else if (o.t >= DODGE_DUR) { o.st = S_IDLE; o.t = 0; o.vx = o.vy = 0; cHold = 0; }
                 break;
             }
             case S_JUMP: {
@@ -719,16 +821,17 @@ final class Game {
             }
             case S_ATK: {
                 o.t += ad - dt;
-                int n = 3;
+                int n = comboLen();
                 float dur = attackDur();
                 float act = dur * 0.35f;
-                if (o.t < act) o.x += o.face * 70 * dt;
+                if (o.t < act) o.x += o.face * o.aux2 * dt;
                 if (!o.did && o.t >= act) { o.did = true; doAttackHit(); }
                 if (pA && o.t >= dur * 0.3f) { comboQueued = true; bufA = 0; }
                 // cancelamentos: depois do golpe conectar dá para emendar pulo ou especial
                 if (o.did && o.t >= act + 0.04f && weapon < 0) {
                     if (pB) { bufB = 0; pvx = o.face * 60; o.st = S_JUMP; o.vh = mounted ? 380 : 340; o.t = 0; comboStep = 0; L.sfx(SFX_JUMP); break; }
                     if (pD && meter >= 50) { bufD = 0; comboStep = 0; startSpecial(); break; }
+                    if (pC && !mounted && stick() && rootT <= 0) { bufC = 0; startDodge(); break; }
                 }
                 if (o.t >= dur) {
                     if (comboQueued && weapon < 0 && !(hero == 2 && !mounted) && comboStep < n) startAttack(true);
@@ -815,16 +918,23 @@ final class Game {
         if (hero == 2) return 0.28f;
         if (mounted && horse()) return comboStep == 3 ? 0.42f : 0.3f;
         if (mounted) return comboStep == 3 ? 0.5f : 0.32f;
-        return comboStep == 3 ? 0.36f : 0.22f;
+        return comboStep == 4 ? 0.4f : comboStep == 3 ? 0.27f : 0.21f;
     }
 
     private void startAttack(boolean chain) {
         Ent o = p;
-        int n = 3;
+        int n = comboLen();
         if (!chain && comboT <= 0) comboStep = 0;
         comboStep++;
         if (comboStep > n) comboStep = 1;
         o.st = S_ATK; o.t = 0; o.did = false; comboQueued = false;
+        // passo de ataque: avança o bastante para alcançar quem está logo à frente (inclusive no ar)
+        o.aux2 = 70;
+        if (!mounted) {
+            float bd = 125;
+            for (Ent e : ents) if (e.type == Ent.ENEMY && e.alive && !e.dying && Math.abs(e.y - o.y) < 28 && (e.st != S_DOWN || e.h > 5)) { float d = (e.x - o.x) * o.face; if (d > -5 && d < bd) bd = d; }
+            if (bd < 125) o.aux2 = Math.max(20, Math.min(520, (bd - 40) / (attackDur() * 0.35f)));
+        }
     }
 
     private void doAttackHit() {
@@ -840,26 +950,27 @@ final class Game {
             if (fin && n > 0) { shake = 6; voice(Data.HERO_FINISH[hero], false); }
             return;
         }
-        float[] dm = mounted ? new float[]{10, 10, 18} : new float[]{8, 9, 18};
+        float[] dm = mounted ? new float[]{10, 10, 18} : new float[]{8, 9, 11, 16};
         float dmg = dm[Math.min(comboStep, dm.length) - 1] * dmgMul();
         boolean finisher = comboStep == dm.length;
         ArrayList<Ent> ts;
         if (mounted && !finisher) ts = targets(o.x - 95, o.x + 95, 36, 80);
         else if (mounted) ts = targets(o.x, o.x + o.face * 140, 30, 80);
-        else ts = targets(o.x - 6, o.x + o.face * 62, 28, 60);
+        else ts = targets(o.x - 6, o.x + o.face * 62, 28, 90);
         int hits = 0;
         for (Ent t : ts) {
             int dir = mounted && !finisher ? (t.x >= o.x ? 1 : -1) : o.face;
-            if (landHit(t, dmg, finisher ? 1 : 0, dir, false)) hits++;
+            if (landHit(t, dmg, finisher ? (mounted ? 1 : t.h > 12 ? 2 : 3) : 0, dir, false)) hits++;
             if (mounted && finisher && t.alive && t.type == Ent.ENEMY) t.vy = -140;
         }
-        if (hits > 0) L.sfx(finisher ? SFX_KICK : SFX_PUNCH); else L.sfx(SFX_THROW);
+        if (!mounted && comboStep >= 3) { Fx a = new Fx(FX_SLASH, o.x + o.face * 26, o.y, finisher ? 54 : 34, 0.22f, finisher ? 40 : 34, finisher ? 0xFFFFE082 : 0xFFFFFFFF); a.x2 = o.face; a.y2 = finisher ? 1 : 0; fxs.add(a); }
+        if (hits > 0) L.sfx(finisher || comboStep == 3 ? SFX_KICK : SFX_PUNCH); else L.sfx(SFX_THROW);
         if (finisher && hits > 0) { shake = 6; voice(Data.HERO_FINISH[hero], false); }
     }
 
     private void useWeapon() {
         Ent o = p;
-        o.st = S_ATK; o.t = 0; o.did = false; comboQueued = false; comboStep = 1;
+        o.st = S_ATK; o.t = 0; o.did = false; comboQueued = false; comboStep = 1; o.aux2 = 70;
         // usos descontados no golpe
     }
 
@@ -903,6 +1014,7 @@ final class Game {
     private void pressC() {
         Ent o = p;
         if (mounted) { startSpecialKind(SP_LANCE); return; }
+        if (stick() && rootT <= 0 && threatened()) { startDodge(); return; }
         // pegar item (arma)
         Ent best = null; float bd = 40;
         for (Ent e : ents) if (e.type == Ent.ITEM && e.alive && e.kind >= Data.IT_JBL && Math.abs(e.y - o.y) < 28) {
@@ -927,7 +1039,7 @@ final class Game {
             g.st = S_HELD; g.holder = o; g.t = 0; g.guardUp = false;
             o.st = S_GRAB; o.t = 0; o.face = g.x >= o.x ? 1 : -1;
             L.sfx(SFX_HIT);
-        }
+        } else if (stick() && rootT <= 0) startDodge();
     }
 
     private void releaseGrab(boolean knock) {
@@ -990,12 +1102,18 @@ final class Game {
     private void startSpecialKind(int sp) {
         Ent o = p;
         if (sp == SP_LANCE) {
-            o.st = S_SPECIAL; o.t = 0; spK = SP_LANCE; spDur = 0.9f; o.hit.clear();
+            spMax = false; o.st = S_SPECIAL; o.t = 0; spK = SP_LANCE; spDur = 0.9f; o.hit.clear();
             o.vx = o.face * 520; o.inv = Math.max(o.inv, 1f);
             L.sfx(SFX_THROW);
             return;
         }
-        meter -= 50;
+        spMax = meter >= 99.5f;
+        meter = spMax ? 0 : meter - 50;
+        if (spMax) {
+            p.hp = Math.min(p.maxHp, p.hp + p.maxHp * 0.2f); slowT2 = 0.35f;
+            pop("ESPECIAL MÁXIMO!", o.x, o.y - 135, 1.5f, 0xFFFFD400);
+            fxs.add(new Fx(FX_RING, o.x, o.y, 0, 0.7f, 200, 0xFFFFD400));
+        }
         o.st = S_SPECIAL; o.t = 0; spK = sp; o.hit.clear(); spTick = 0; roared = false;
         o.inv = 99f; o.h = 0; o.vh = 0;
         L.sfx(SFX_SPECIAL); punch = 1f;
@@ -1034,7 +1152,7 @@ final class Game {
                 for (Ent t : targets(o.x - 55, o.x + 55, 62, 120)) {
                     if (o.hit.contains(t)) continue;
                     o.hit.add(t);
-                    landHit(t, (spK == SP_TRUCK ? 45 : 35) * Data.HERO_DMG[hero] / (spK == SP_TRUCK ? 1.5f : 1f), 2, o.face, true);
+                    landHit(t, (spK == SP_TRUCK ? 45 : 35) * Data.HERO_DMG[hero] / (spK == SP_TRUCK ? 1.5f : 1f) * maxMul(), 2, o.face, true);
                 }
                 if (o.t >= spDur) {
                     o.x = Math.max(camX + 40, Math.min(camX + PW - 40, o.x)); endSpecial();
@@ -1128,7 +1246,7 @@ final class Game {
     }
 
     private void endSpecial() {
-        Ent o = p;
+        Ent o = p; spMax = false;
         o.inv = 0.5f; o.vx = 0; o.st = S_IDLE; o.t = 0;
     }
 
@@ -1140,7 +1258,8 @@ final class Game {
         for (Ent e : ents) {
             if (!e.alive) continue;
             if (e.type == Ent.ENEMY) {
-                if (e.dying || e.st == S_DOWN || e.st == S_DEAD || e.st == S_HELD || e.st == S_GETUP) continue;
+                if (e.dying || e.st == S_DEAD || e.st == S_HELD || e.st == S_GETUP) continue;
+                if (e.st == S_DOWN && (e.h < 12 || e.thrown || e.jug >= 7)) continue; // no ar dá para continuar batendo
             } else if (e.type != Ent.CRATE && e.type != Ent.DESK) continue;
             float pad = 14 * (e.type == Ent.ENEMY ? Data.KINDS[e.kind].scale : 1.3f);
             if (e.x < lo - pad || e.x > hi + pad) continue;
@@ -1153,6 +1272,11 @@ final class Game {
 
     /** Golpe do jogador sobre um alvo. knock: 0 leve, 1 derruba, 2 derruba longe. */
     private boolean landHit(Ent t, float dmg, int knock, int dir, boolean breaks) {
+        if (t.type == Ent.CRATE && t.kind == Data.BARREL) {
+            t.flash = 0.15f; t.vx = dir * 330;
+            if (t.life <= 0) { t.life = 1.1f; L.sfx(SFX_PARRY); pop("CUIDADO: GÁS!", t.x, t.y - 80, 0.9f, 0xFFFF9800); }
+            return true;
+        }
         if (t.type == Ent.CRATE) {
             t.hp -= 1; t.flash = 0.15f; L.sfx(SFX_HIT);
             fxs.add(new Fx(FX_SPARK, t.x, t.y, 20, 0.25f, 12, 0xFFFFD27F));
@@ -1194,13 +1318,17 @@ final class Game {
             t.st = S_HURT; t.t = 0; t.stunT = 1.4f; t.cd = 2.5f; t.atk = -1;
             pop("INTERROMPIDO!", t.x, t.y - 120, 1.2f, 0xFFFFD400);
         }
+        boolean air = t.st == S_DOWN && t.h > 0;
+        if (powT > 0 && p.st != S_SPECIAL) { dmg *= 1.6f; powT = 0; }
+        if (air) { t.jug++; dmg *= 0.8f; if (t.jug == 2) pop("NO AR!", t.x, t.y - 120, 0.8f, 0xFF80D8FF); }
         t.hp -= dmg; t.flash = 0.15f;
+        fxs.add(new Fx(FX_NUM, t.x + (rnd.nextFloat() - 0.5f) * 24, t.y, 78 + t.h, 0.65f, dmg, dmg >= 15 ? 0xFFFFD400 : 0xFFFFFFFF));
         meter = Math.min(100, meter + 4 * METER_RATE);
         combo++; comboTimer = 1.8f; if (combo > maxCombo) maxCombo = combo;
         score += 10 * Math.max(1, 1 + combo / 10);
         if (combo > 0 && combo % 10 == 0) { meter = Math.min(100, meter + 10 * METER_RATE); pop("COMBO x" + combo + "!", t.x, t.y - 130, 1.1f, 0xFFFFD400); punch = 0.5f; }
         if (rnd.nextFloat() < 0.12f) brawlVoice();
-        fxs.add(new Fx(FX_SPARK, t.x, t.y, 40 + t.h, 0.25f, 16, 0xFFFFFFFF));
+        fxs.add(new Fx(FX_HIT, t.x - dir * 6, t.y, 44 + t.h, 0.22f, knock > 0 ? 34 : 22, knock > 0 ? 0xFFFFC107 : 0xFFFFF59D));
         L.vibrate(10);
         if (p.st != S_SPECIAL) hitStop = Math.max(hitStop, knock > 0 ? 0.075f : 0.035f);
         if (t.hp <= 0) { killEnemy(t, dir); return true; }
@@ -1209,9 +1337,11 @@ final class Game {
             if (t.poise >= 45 && t.st != S_DOWN && t.kind != Data.K_BONE) {
                 t.poise = 0; t.st = S_HURT; t.t = 0; t.stunT = 0.6f; t.vx = dir * 40;
             } else if (t.poise >= 45) t.poise = 0;
-            if (knock >= 2 && t.st != S_DOWN) { t.st = S_HURT; t.t = 0; t.stunT = 0.8f; }
+            if (knock == 2 && t.st != S_DOWN) { t.st = S_HURT; t.t = 0; t.stunT = 0.8f; }
         } else if (knock > 0) {
             launch(t, dir, knock);
+        } else if (air) {
+            t.vh = 215; t.vx = dir * 55; t.t = 0;
         } else {
             t.st = S_HURT; t.t = 0; t.stunT = 0.32f; t.vx = dir * 80;
         }
@@ -1220,7 +1350,7 @@ final class Game {
 
     private void launch(Ent t, int dir, int level) {
         t.st = S_DOWN; t.t = 0; t.aux = 0; t.holder = null;
-        t.vh = level == 1 ? 170 : 250; t.vx = dir * (level == 1 ? 170 : 330); t.h = Math.max(t.h, 0.5f);
+        t.vh = level == 3 ? 370 : level == 1 ? 170 : 250; t.vx = dir * (level == 3 ? 30 : level == 1 ? 170 : 330); t.bounced = false; t.h = Math.max(t.h, 0.5f);
         t.guardUp = false;
     }
 
@@ -1228,7 +1358,14 @@ final class Game {
         Kind k = Data.KINDS[t.kind];
         t.dying = true; t.hp = 0; t.guardUp = false; t.holder = null;
         t.st = S_DOWN; t.t = 0; t.vh = 220; t.vx = dir * 220; t.h = Math.max(t.h, 0.5f); t.aux = 0;
-        score += k.score;
+        score += t.elite ? k.score * 2 : k.score; kills++;
+        if (t.elite) { meter = Math.min(100, meter + 15); dropItem(t.x, t.y, rnd.nextFloat() < 0.5f ? Data.IT_PASTEL : Data.IT_CAFE); }
+        if (!k.boss && segActive) { // o último do bloco cai em câmera lenta
+            boolean last = true;
+            for (boolean d : spDone) last &= d;
+            if (last) for (Ent e : ents) if (e != t && e.type == Ent.ENEMY && e.alive && !e.dying) { last = false; break; }
+            if (last) { slowT2 = 0.55f; punch = 1f; fxs.add(new Fx(FX_RING, t.x, t.y, 0, 0.5f, 90, 0xFFFFFFFF)); }
+        }
         L.sfx(SFX_HEAVY);
         if (!k.boss && rnd.nextFloat() < 0.3f) brawlVoice();
         if (grabbed == t) grabbed = null;
@@ -1251,19 +1388,44 @@ final class Game {
         }
     }
 
+    /** Aparo: defendeu no instante do golpe. Atordoa quem bateu ou devolve o projétil. */
+    private void parry(Ent o) {
+        Ent a = atkr;
+        parries++; powT = 1.6f; slowT2 = 0.3f; hitStop = 0.09f; punch = Math.max(punch, 0.5f); o.inv = Math.max(o.inv, 0.25f); score += 80;
+        meter = Math.min(100, meter + 18 * METER_RATE);
+        L.sfx(SFX_PARRY); L.vibrate(20);
+        pop("APAROU!", o.x, o.y - 105, 1f, 0xFFFFD400);
+        fxs.add(new Fx(FX_HIT, o.x + o.face * 22, o.y, 58, 0.3f, 40, 0xFFFFFFFF));
+        if (a == null || !a.alive) return;
+        if (a.type == Ent.PROJ) { a.friendly = true; a.vx *= -1.4f; a.vy = 0; a.face = -a.face; a.dmg = Math.max(12, a.dmg * 2f); a.life = 2f; a.did = false; if (a.arc) { a.arc = false; a.vh = 0; } return; }
+        if (a.type != Ent.ENEMY || a.dying) return;
+        boolean boss = Data.KINDS[a.kind].boss;
+        if (boss && a.invul) return;
+        a.st = S_HURT; a.t = 0; a.stunT = boss ? 0.9f : 1.4f; a.vx = -a.face * 60; a.life = 0;
+    }
+
     /** Dano ao jogador. knock: 0 leve, 1 derruba. Retorna true se acertou. */
     private boolean hurtPlayer(float dmg, int fromDir, int knock) {
         Ent o = p;
         if (o.inv > 0 || penT > 0 || o.st == S_DEAD || o.st == S_SPECIAL || o.st == S_DOWN || o.st == S_GETUP) return false;
+        if (o.st == S_DODGE && o.t < DODGE_DUR * 0.85f) {
+            if (!o.did) {
+                o.did = true; powT = 1.6f; slowT2 = 0.45f; meter = Math.min(100, meter + 14 * METER_RATE); score += 50;
+                pop("ESQUIVA PERFEITA!", o.x, o.y - 105, 1f, 0xFF80D8FF); fxs.add(new Fx(FX_RING, o.x, o.y, 0, 0.4f, 60, 0xFF80D8FF));
+            }
+            return false;
+        }
+        if (o.st == S_GUARD && o.t < PARRY_WIN && fromDir == -o.face) { parry(o); return false; }
+        dmg *= D_DMG[diff] * (atkr != null && atkr.elite ? 1.3f : 1f) * (atkr != null && atkr.rage ? 1.15f : 1f);
         if (mounted) dmg *= 0.75f;
         if (o.st == S_GUARD && fromDir == -o.face) { // defesa de boxe: bloqueia golpes de frente
-            o.hp -= dmg * 0.2f; lastHurtT = time; o.inv = 0.15f;
+            dmgTaken += dmg * 0.2f; o.hp -= dmg * 0.2f; lastHurtT = time; o.inv = 0.15f;
             shake = Math.max(shake, 2); L.sfx(SFX_HIT);
             fxs.add(new Fx(FX_SPARK, o.x + o.face * 18, o.y, 60, 0.2f, 12, 0xFFFFFFFF));
             if (o.hp < 1) o.hp = 1;
             return true;
         }
-        o.hp -= dmg; o.flash = 0.2f; lastHurtT = time;
+        dmgTaken += Math.min(dmg, o.hp); o.hp -= dmg; o.flash = 0.2f; lastHurtT = time;
         shake = Math.max(shake, 5);
         L.sfx(SFX_HURT); L.vibrate(25);
         fxs.add(new Fx(FX_SPARK, o.x, o.y, 50, 0.25f, 16, 0xFFFF5252));
@@ -1325,6 +1487,7 @@ final class Game {
         }
         if (e.did) return;
         if (p.st == S_DEAD) return;
+        atkr = e;
         boolean inY = Math.abs(p.y - e.y) < 22;
         boolean inX = Math.abs(p.x - e.x) < e.w + 12;
         boolean inH = e.tall ? p.h < 45 : Math.abs(p.h - e.h) < 45;
@@ -1372,6 +1535,8 @@ final class Game {
 
     private void updateEnemy(Ent e, float dt) {
         Kind k = Data.KINDS[e.kind];
+        atkr = e;
+        if (e.h > 0 && e.st != S_DOWN && e.st != S_HELD && e.kind != Data.K_REITOR) e.h = Math.max(0, e.h - 420 * dt);
         if (e.flash > 0) e.flash -= dt;
         if (e.shield > 0) { e.shieldT -= dt; if (e.shieldT <= 0) e.shield = 0; }
         if (e.type == Ent.ENEMY && (e.kind == Data.K_INFLU || e.kind == Data.K_EXBBB) && !e.dying && e.st != S_DOWN) {
@@ -1407,6 +1572,11 @@ final class Game {
         e.t += dt;
         if (e.h > 0 || e.vh > 0) {
             e.x += e.vx * dt; e.vh -= GRAV * dt; e.h += e.vh * dt;
+            if (!e.bounced && !e.dying && segActive && Math.abs(e.vx) > 230 && (e.vx > 0 ? e.x > camX + PW - 22 : e.x < camX + 22)) {
+                e.bounced = true; e.vx *= -0.45f; e.vh = Math.max(e.vh, 230); shake = Math.max(shake, 6); L.sfx(SFX_HEAVY);
+                fxs.add(new Fx(FX_HIT, e.x, e.y, e.h + 30, 0.25f, 34, 0xFFFFC107)); pop("QUICOU!", e.x, e.y - 110, 0.8f, 0xFFFFC107);
+                damageSimple(e, 6);
+            }
             if (e.thrown) {
                 for (Ent o : new ArrayList<>(ents)) {
                     if (o == e || o.type != Ent.ENEMY || !o.alive || o.dying || o.st == S_DOWN || o.st == S_DEAD || o.st == S_HELD) continue;
@@ -1417,7 +1587,8 @@ final class Game {
                 }
             }
             if (e.h <= 0) {
-                e.h = 0; e.vh = 0; e.aux = 0; e.vx *= 0.3f;
+                e.h = 0; e.vh = 0; e.aux = 0; e.vx *= 0.3f; e.jug = 0;
+                fxs.add(new Fx(FX_DUST, e.x, e.y, 3, 0.4f, 14, 0xFFD7CCC8));
                 if (e.dying) { e.st = S_DEAD; e.t = 0; }
             }
         } else {
@@ -1474,7 +1645,7 @@ final class Game {
                         float tx = p.x - e.slot * range * 0.7f;
                         if (adx > range * 0.8f || ady > 14) steer(e, tx, p.y, sp, dt);
                         else if (e.cd > 0) steer(e, e.x, p.y + (float) Math.sin(time * 2 + e.slot) * 30, sp * 0.3f, dt);
-                        if (adx <= range && ady <= 16 && e.cd <= 0 && attackers(e) < 2) { e.atk = 0; startWindup(e); }
+                        if (adx <= range && ady <= 16 && e.cd <= 0 && attackers(e) < (diff == 2 ? 3 : 2)) { e.atk = 0; startWindup(e); }
                     }
                 }
                 break;
@@ -1565,7 +1736,12 @@ final class Game {
         Kind k = Data.KINDS[e.kind];
         float dx = p.x - e.x, dy = p.y - e.y;
         float adx = Math.abs(dx), ady = Math.abs(dy);
-        e.cd -= dt;
+        float bs = k.spd * (e.rage ? 1.3f : 1f);
+        if (!e.rage && e.hp < e.maxHp * 0.42f && !e.dying && e.st == S_IDLE && !e.invul) { // fúria: ataca mais e mais rápido
+            e.rage = true; shake = 14; punch = 1f; slowT2 = 0.4f; e.cd = 0.5f; L.sfx(SFX_ROAR);
+            fxs.add(new Fx(FX_RING, e.x, e.y, 0, 0.7f, 180, 0xFFFF1744)); pop("MODO FÚRIA!", e.x, e.y - 165, 1.8f, 0xFFFF5252);
+        }
+        e.cd -= e.rage ? dt * 1.7f : dt;
         if (e.kind == Data.K_REITOR) { e.h = e.aux + (float) Math.sin(time * 2.2) * 6f; }
         if (e.kind == Data.K_MULA && e.aux > 0) e.aux -= dt; // recarga da pinga
         switch (e.st) {
@@ -1584,15 +1760,15 @@ final class Game {
                 }
                 if (!stationary) {
                     float tx = p.x - e.face * pref;
-                    if (adx > pref + 30) steer(e, tx, p.y, k.spd, dt);
-                    else if (adx < pref - 60 && pref > 100) steer(e, e.x - e.face * 80, p.y, k.spd * 0.8f, dt);
-                    else steer(e, e.x, p.y, k.spd * 0.6f, dt);
+                    if (adx > pref + 30) steer(e, tx, p.y, bs, dt);
+                    else if (adx < pref - 60 && pref > 100) steer(e, e.x - e.face * 80, p.y, bs * 0.8f, dt);
+                    else steer(e, e.x, p.y, bs * 0.6f, dt);
                 }
                 if (e.cd <= 0 && (ady < 40 || pref > 100 || stationary)) chooseBoss(e, adx, ady);
                 break;
             }
             case S_WIND: {
-                e.t += dt;
+                e.t += e.rage ? dt * 1.2f : dt;
                 if (e.t >= e.wind) { bossStrike(e); }
                 break;
             }
