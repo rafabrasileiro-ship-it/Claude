@@ -79,7 +79,7 @@ final class Props {
     void take(float x, float y, float rad) { taken.add(new float[]{x, y, rad}); }
     /** Bom lugar para algo de raio rad e altura h? */
     boolean ok(float x, float y, float h, float rad, float dmin, int flags) {
-        float d = ter.distAt(x, y); if (d < dmin + rad || d > Terrain.REACH - 4f || ter.onSlope(x, y, rad)) return false;
+        float d = ter.distAt(x, y); if (d < dmin + rad || d > ter.reach - 4f || ter.onSlope(x, y, rad)) return false;
         float wet = ter.wetAt(x, y); if ((flags & WET) != 0 ? wet < .8f : (flags & ANYWET) == 0 && wet > .15f) return false;
         if ((flags & ANYWET) != 0 && wet > .15f && ter.levelAt(x, y) > 1.5f) return false;
         float z = ter.at(x, y); if (rad > 1.4f && (flags & (WET | ANYWET)) == 0) { float a = ter.at(x + rad, y), b = ter.at(x - rad, y), c = ter.at(x, y + rad), e = ter.at(x, y - rad); if (Math.max(Math.max(a, b), Math.max(c, e)) - Math.min(Math.min(a, b), Math.min(c, e)) > rad * .9f + .5f) return false; }

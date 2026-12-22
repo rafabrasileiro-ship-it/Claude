@@ -90,6 +90,7 @@ final class RaceGL implements Stage.Extra {
     private final float[] li = new float[40 * 8]; private int nl;
     private void light(float x, float y, float z, float rad, float cr, float cg_, float cb, float pri) {
         if (nl >= 40 || !s.visible(x, y, z, rad)) return;
+        float lk = r.planet == 2 ? .42f : r.planet == 4 ? .62f : 1f; cr *= lk; cg_ *= lk; cb *= lk;   // neve e areia refletem demais
         int o = nl++ * 8; li[o] = x; li[o + 1] = y; li[o + 2] = z; li[o + 3] = rad; li[o + 4] = cr; li[o + 5] = cg_; li[o + 6] = cb;
         float dx = x - s.fx, dy = y - s.fy; li[o + 7] = pri / (1f + (dx * dx + dy * dy) * .0016f);
     }
@@ -355,8 +356,8 @@ final class RaceGL implements Stage.Extra {
             Race.Proj q = r.projs.get(i); if (!q.alive) continue; float x = q.x - q.vx * lag, y = q.y - q.vy * lag, z = q.z; if (!s.visible(x, y, z, 6f)) continue;
             float v = (float) Math.sqrt(q.vx * q.vx + q.vy * q.vy) + 1e-4f, ux = q.vx / v, uy = q.vy / v;
             switch (q.type) {
-                case Race.P_BULLET: fx.beam(Fx.R_TRACER, x - ux * 3.4f, y - uy * 3.4f, z, ux, uy, 0f, 3.4f, .13f, 0xFFE07A, 1f, 0f, 0f, .6f); break;
-                case Race.P_BULLET50: fx.beam(Fx.R_TRACER, x - ux * 4.8f, y - uy * 4.8f, z, ux, uy, 0f, 4.8f, .19f, 0xFFA040, 1f, 0f, 0f, .6f); break;
+                case Race.P_BULLET: fx.beam(Fx.R_TRACER, x - ux * 3.4f, y - uy * 3.4f, z, ux, uy, 0f, 3.4f, .13f, 0xFFC04A, 1f, 0f, 0f, .6f); break;
+                case Race.P_BULLET50: fx.beam(Fx.R_TRACER, x - ux * 4.8f, y - uy * 4.8f, z, ux, uy, 0f, 4.8f, .19f, 0xFF8A2A, 1f, 0f, 0f, .6f); break;
                 case Race.P_RAIL: fx.beam(Fx.R_TRACER, x - ux * 22f, y - uy * 22f, z, ux, uy, 0f, 22f, .22f, 0xB0E4FF, 1f, 0f, 0f, .6f); break;
                 case Race.P_PLASMA: fx.now(Fx.GLOW, x, y, z, 1.5f, 0f, 0x40E0FF, 1f, 1f); break;
                 case Race.P_MISSILE: {

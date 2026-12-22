@@ -64,7 +64,7 @@ final class WorldGL implements Stage.Extra {
         Look k = look;
         for (int i = 0; i < 3; i++) { s.sun[i] = k.sun[i]; s.sunC[i] = k.sunC[i]; s.lift[i] = k.lift[i]; s.gain[i] = k.gain[i]; s.dirtC[i] = k.dust[i]; }
         for (int i = 0; i < 4; i++) { s.fog[i] = k.fog[i]; s.fogP[i] = k.fogP[i]; }
-        s.fogP[1] = ter.base; s.exposure = k.exp; s.envK = k.env; s.bloomK = k.bloom; s.vignette = k.vig; s.saturation = k.sat;
+        if (t.kind == 3) { s.fog[3] *= 1.7f; s.fogP[0] += 14f; } s.fogP[1] = ter.base; s.exposure = k.exp; s.envK = k.env; s.bloomK = k.bloom; s.vignette = k.vig; s.saturation = k.sat;
     }
 
     void free() {

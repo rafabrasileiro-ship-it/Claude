@@ -7,7 +7,7 @@ import java.util.ArrayList;
  * sem mureta, e líquidos. Só geometria: quem desenha é WorldGL. O relevo nunca tapa a pista: a altura é limitada pela linha de visão da câmera.
  */
 final class Terrain {
-    static final float CELL = 3f, REACH = 112f, VERGE = 14.6f;
+    static final float CELL = 3f, VERGE = 14.6f; final float reach;   // reach: até onde vai o terreno a partir da pista (nos dois níveis a câmera é mais alta e enxerga mais longe)
     static final int LIQ_NONE = 0;
 
     final Track t; final int planet; final float base;   // base: nível do chão (pista de dois níveis: o da reta de baixo)
@@ -29,7 +29,7 @@ final class Terrain {
     static float sm(float a, float b, float x) { float q = Math.max(0f, Math.min(1f, (x - a) / (b - a))); return q * q * (3f - 2f * q); }
 
     Terrain(Track t, int planet) {
-        this.t = t; this.planet = planet; base = t.kind == 3 ? Track.TL_ZD : 0f;
+        this.t = t; this.planet = planet; base = t.kind == 3 ? Track.TL_ZD : 0f; reach = t.kind == 3 ? 214f : 112f;
         int n = t.n; halfS = new float[n]; skip = new boolean[n]; kerb = new float[n];
         for (int i = 0; i < n; i++) {
             int z = t.zone[i];
@@ -84,11 +84,11 @@ final class Terrain {
     private void field() {
         float mnx = 1e9f, mny = 1e9f, mxx = -1e9f, mxy = -1e9f; int n = t.n;
         for (int i = 0; i < n; i++) { mnx = Math.min(mnx, t.px[i]); mny = Math.min(mny, t.py[i]); mxx = Math.max(mxx, t.px[i]); mxy = Math.max(mxy, t.py[i]); }
-        x0 = (float) Math.floor((mnx - REACH) / CELL) * CELL; y0 = (float) Math.floor((mny - REACH) / CELL) * CELL;
-        nx = (int) Math.ceil((mxx + REACH - x0) / CELL) + 1; ny = (int) Math.ceil((mxy + REACH - y0) / CELL) + 1;
+        x0 = (float) Math.floor((mnx - reach) / CELL) * CELL; y0 = (float) Math.floor((mny - reach) / CELL) * CELL;
+        nx = (int) Math.ceil((mxx + reach - x0) / CELL) + 1; ny = (int) Math.ceil((mxy + reach - y0) / CELL) + 1;
         int m = nx * ny; h = new float[m]; dist = new float[m]; lat = new float[m]; wet = new float[m]; lev = new float[m]; ao = new float[m]; near = new int[m];
         java.util.Arrays.fill(dist, 1e9f);
-        int rc = (int) Math.ceil(REACH / CELL) + 1;
+        int rc = (int) Math.ceil(reach / CELL) + 1;
         for (int i = 0; i < n; i++) {
             if (t.kind == 3 && t.sec[i] != Track.TL_D) continue;
             if (t.globe && i > 0) break;
@@ -115,7 +115,7 @@ final class Terrain {
             lim[k] = l;
         }
         for (int k = 0; k < m; k++) {
-            if (dist[k] > REACH + 6f) continue;
+            if (dist[k] > reach + 6f) continue;
             float x = x0 + k % nx * CELL, y = y0 + k / nx * CELL, e = Math.max(0f, dist[k] - 15f), al = Math.abs(lat[k]); int i = near[k];
             if (t.globe) { h[k] = dist[k] > 60f ? Math.min(lim[k], hill(x, y, dist[k] - 60f)) : 0f; continue; }
             float z = Math.min(hill(x, y, e) - .26f, Math.max(-.26f, lim[k])), pn = 0f, along = pd[i];
@@ -159,7 +159,7 @@ final class Terrain {
         for (int by = 0; by < ny - 1; by += B) for (int bx = 0; bx < nx - 1; bx += B) {
             Gfx.Ground g = new Gfx.Ground(); java.util.Arrays.fill(id, -1);
             for (int j = by; j < Math.min(ny - 1, by + B); j++) for (int i = bx; i < Math.min(nx - 1, bx + B); i++) {
-                int k = j * nx + i; if (Math.min(dist[k], dist[k + nx + 1]) > REACH) continue; boolean cut = t.loopIdx >= 0 && (Math.abs(near[k] - t.loopIdx) < 8);
+                int k = j * nx + i; if (Math.min(dist[k], dist[k + nx + 1]) > reach) continue; boolean cut = t.loopIdx >= 0 && (Math.abs(near[k] - t.loopIdx) < 8);
                 if (!cut && dist[k] < 11.5f && dist[k + 1] < 11.5f && dist[k + nx] < 11.5f && dist[k + nx + 1] < 11.5f && wet[k] < .3f && !t.globe && Math.abs(t.bankZ(near[k], 12f)) + Math.abs(t.bankZ(near[k], -12f)) < .1f) continue;   // escondido sob a pista
                 int[] q = new int[4];
                 for (int c = 0; c < 4; c++) {
@@ -184,7 +184,7 @@ final class Terrain {
         for (int by = 0; by < ny - 1; by += B) for (int bx = 0; bx < nx - 1; bx += B) {
             Gfx.Ground g = new Gfx.Ground();
             for (int j = by; j < Math.min(ny - 1, by + B); j++) for (int i = bx; i < Math.min(nx - 1, bx + B); i++) {
-                int k = j * nx + i, w = -1; float mn = 1e9f; for (int c = 0; c < 4; c++) { int q = k + (c & 1) + (c >> 1) * nx; if (dist[q] > REACH) continue; if (lev[q] > 0f && h[q] < mn) { mn = h[q]; w = q; } }
+                int k = j * nx + i, w = -1; float mn = 1e9f; for (int c = 0; c < 4; c++) { int q = k + (c & 1) + (c >> 1) * nx; if (dist[q] > reach) continue; if (lev[q] > 0f && h[q] < mn) { mn = h[q]; w = q; } }
                 if (w < 0 || mn > level(w) - .02f) continue;
                 float z = level(w); int[] q = new int[4];
                 for (int c = 0; c < 4; c++) { int a = i + (c == 1 || c == 2 ? 1 : 0), b = j + (c > 1 ? 1 : 0), m = b * nx + a; q[c] = g.vert(x0 + a * CELL, y0 + b * CELL, z, 0, 0, 1, 0, 0, Math.max(0f, z - h[m]) / 4f, 0, 0, 1, kind, 2); }

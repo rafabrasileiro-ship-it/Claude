@@ -235,7 +235,7 @@ final class Stage {
         }
         GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER, msFbo != 0 ? msFbo : col.fbo);
         GLES30.glViewport(0, 0, rw, rh);
-        GLES30.glClearColor(clear[0], clear[1], clear[2], 0f);
+        GLES30.glClearColor(tone(clear[0]), tone(clear[1]), tone(clear[2]), 0f);
         GLES30.glClear(GLES30.GL_COLOR_BUFFER_BIT | GLES30.GL_DEPTH_BUFFER_BIT);
         bindCommon();
         objects();
@@ -269,6 +269,8 @@ final class Stage {
         GLES30.glBindVertexArray(0);
     }
 
+    /** A mesma curva de cor dos materiais, para o fundo combinar com a névoa. */
+    private float tone(float c) { c *= exposure; c = (c * (2.51f * c + .03f)) / (c * (2.43f * c + .59f) + .14f); return (float) Math.pow(Math.max(0f, Math.min(1f, c)), .4545); }
     private void pass(Gfx.Prog p, Gfx.Target to, Gfx.Target from, float k) {
         GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER, to.fbo);
         GLES30.glViewport(0, 0, to.w, to.h);
