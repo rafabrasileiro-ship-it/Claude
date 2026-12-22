@@ -135,7 +135,7 @@ const HUD = {
     hset('bHorse', PL.mounted ? 'DESCER' : nearHorse ? 'MONTAR' : 'CHAMAR');
     hhide('bHeal', PL.items.carne <= 0 || hp >= 99 || !alive); hset('healN', String(PL.items.carne));
     hclass('bSf', 'on', PL.sfOn); hclass('bSf', 'off', !PL.sfOn && PL.sf < 15);
-    hclass('bAim', 'on', IN.aimToggle);
+    hclass('bAim', 'on', IN.aimToggle); hclass('bDuck', 'on', VIVO.duck); hhide('bRoll', PL.mounted); hhide('bDuck', PL.mounted);
     if (_hc.wIcon !== PL.weapon) { _hc.wIcon = PL.weapon; hel('wIcon').innerHTML = WICON[PL.weapon]; }
     hset('ammo', `${PL.mag[PL.weapon]}/${PL.ammo[PL.weapon]}`); hclass('bWeap', 'rl', PL.reloading);
     hclass('bReload', 'off', PL.mag[PL.weapon] >= WEAP[PL.weapon].mag || PL.ammo[PL.weapon] <= 0);
@@ -191,6 +191,7 @@ const HUD = {
       toS(T.x, T.z); const out = edge(R - 7);
       c.save(); c.translate(S[0], S[1]); c.rotate(Math.PI / 4); const z = out ? 4 : 5; c.fillStyle = '#e0a21c'; c.strokeStyle = '#1b0f0a'; c.lineWidth = 1.5; c.fillRect(-z, -z, 2 * z, 2 * z); c.strokeRect(-z, -z, 2 * z, 2 * z); c.restore();
     }
+    for (const [x, z, col, st] of vivoMarks()) { toS(x, z); edge(R - 7); if (st) { starPath(c, S[0], S[1], 7); c.fillStyle = col; c.fill(); c.lineWidth = 1.2; c.strokeStyle = '#1b0f0a'; c.stroke(); } else dot(col, 4, '#0a1a2a'); }
     // jogador: seta no centro, girada conforme o corpo em relação à câmera
     const body = PL.mounted ? HORSE.q.root.rotation.y : PL.h.root.rotation.y;
     c.save(); c.translate(R, R); c.rotate(-angDiff(yaw, body));
@@ -219,6 +220,7 @@ const HUD = {
     if (MIS.i >= 4 && CAMPS.rancho) label('Rancho Queimado', CAMPS.rancho.x, CAMPS.rancho.z - 6, Math.max(9, css / 48), '#e8b0a0');
     const T = missionTarget();
     if (T) { const [sx, sy] = at(T.x, T.z); c.save(); c.translate(sx, sy); c.rotate(Math.PI / 4); c.fillStyle = '#e0a21c'; c.strokeStyle = '#1b0f0a'; c.lineWidth = 2; c.fillRect(-6, -6, 12, 12); c.strokeRect(-6, -6, 12, 12); c.restore(); }
+    for (const [x, z, col] of vivoMarks()) { const [sx, sy] = at(x, z); starPath(c, sx, sy, 10); c.fillStyle = col; c.fill(); c.lineWidth = 1.5; c.strokeStyle = '#1b0f0a'; c.stroke(); }
     if (!PL.mounted) { const [hx, hy] = at(HORSE.a.pos.x, HORSE.a.pos.z); c.beginPath(); c.arc(hx, hy, 5, 0, TAU); c.fillStyle = '#7a4a24'; c.fill(); c.lineWidth = 1.5; c.strokeStyle = '#f3dfb8'; c.stroke(); }
     const p = PL.a.pos, [px, py] = at(p.x, p.z), yw = PL.mounted ? HORSE.q.root.rotation.y : PL.h.root.rotation.y;
     c.save(); c.translate(px, py); c.rotate(-yw); c.beginPath(); c.moveTo(0, -9); c.lineTo(6.5, 7); c.lineTo(0, 3.5); c.lineTo(-6.5, 7); c.closePath();

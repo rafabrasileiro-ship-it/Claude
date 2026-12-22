@@ -50,63 +50,43 @@ function canvasTex(w, h, draw, srgb = true) {
   t.anisotropy = 4;
   return t;
 }
-// ruído granulado claro (multiplica as cores de vértice)
-function grainTex(size, lo, hi, specks) {
-  return canvasTex(size, size, (c, w, h) => {
-    const img = c.createImageData(w, h), d = img.data;
-    for (let i = 0; i < w * h; i++) {
-      const x = i % w, y = i / w | 0;
-      let v = lo + (hi - lo) * (0.55 * Math.random() + 0.45 * fbm(x * 0.06, y * 0.06, 3));
-      d[i * 4] = v; d[i * 4 + 1] = v * 0.985; d[i * 4 + 2] = v * 0.96; d[i * 4 + 3] = 255;
-    }
-    c.putImageData(img, 0, 0);
-    for (let i = 0; i < specks; i++) { const v = 120 + Math.random() * 90 | 0; c.fillStyle = `rgba(${v},${v - 12},${v - 25},.5)`; c.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 2, 1 + Math.random() * 2); }
-  });
-}
-// tábuas horizontais (madeira das construções)
-function plankTex() {
-  return canvasTex(256, 256, (c, w, h) => {
-    const rows = 8, rh = h / rows;
-    for (let r = 0; r < rows; r++) {
-      const base = 200 + Math.random() * 45;
-      c.fillStyle = `rgb(${base},${base - 6},${base - 14})`; c.fillRect(0, r * rh, w, rh);
-      for (let k = 0; k < 40; k++) { // veios
-        const v = base - 20 - Math.random() * 40; c.strokeStyle = `rgba(${v},${v - 10},${v - 22},.35)`; c.lineWidth = 1;
-        const y = r * rh + Math.random() * rh; c.beginPath(); c.moveTo(0, y); c.bezierCurveTo(w * .3, y + rnd(-3, 3), w * .6, y + rnd(-3, 3), w, y + rnd(-2, 2)); c.stroke();
-      }
-      c.fillStyle = 'rgba(40,24,14,.55)'; c.fillRect(0, r * rh, w, 2); // fresta
-      for (let n = 0; n < 2; n++) { c.fillStyle = 'rgba(50,30,20,.6)'; const x = Math.random() * w; c.fillRect(x, r * rh + rh * .35, 3, 3); c.fillRect(x, r * rh + rh * .65, 3, 3); }
-      const j = Math.random() * w; c.fillStyle = 'rgba(40,24,14,.4)'; c.fillRect(j, r * rh, 2, rh); // emenda
-    }
-  });
-}
-
 /* ---------- Geometria mesclada ----------
    Tudo que é estático vira poucas malhas grandes com cores por vértice: centenas de objetos
    custam poucas chamadas de desenho (o original criava uma malha e um material por peça). */
 const UNIT = {};
+// normais suaves em geometria não indexada: soma as normais das faces que dividem a mesma posição
+function smoothNormals(g) {
+  const p = g.attributes.position, m = new Map(), n = new Float32Array(p.count * 3), a = new V3(), b = new V3(), c = new V3(), key = i => Math.round(p.getX(i) * 4e3) + ',' + Math.round(p.getY(i) * 4e3) + ',' + Math.round(p.getZ(i) * 4e3);
+  for (let i = 0; i < p.count; i += 3) { a.fromBufferAttribute(p, i); b.fromBufferAttribute(p, i + 1).sub(a); c.fromBufferAttribute(p, i + 2).sub(a); b.cross(c); for (let k = 0; k < 3; k++) { const q = key(i + k), v = m.get(q) || m.set(q, [0, 0, 0]).get(q); v[0] += b.x; v[1] += b.y; v[2] += b.z; } }
+  for (let i = 0; i < p.count; i++) { const v = m.get(key(i)), l = Math.hypot(v[0], v[1], v[2]) || 1; n[i * 3] = v[0] / l; n[i * 3 + 1] = v[1] / l; n[i * 3 + 2] = v[2] / l; }
+  g.setAttribute('normal', new THREE.BufferAttribute(n, 3)); return g;
+}
 // chaves: 'box', 'cyl:rTopo:rBase:lados', 'cone:lados', 'sph:w:h', 'ico:det', 'dod', 'tor:tubo:r:t', 'rock:semente'.
 // prefixo 'f' (ex.: 'fcyl:..') = versão facetada (normais por face).
 function unitGeo(key) {
   if (UNIT[key]) return UNIT[key];
-  let flat = key[0] === 'f' && key[1] !== 'r';
+  let flat = key[0] === 'f' && key[1] !== 'r', smooth = false;
   const [t0, a, b, c] = (flat ? key.slice(1) : key).split(':'); const t = t0; let g;
   if (t === 'box') g = new THREE.BoxGeometry(1, 1, 1);
   else if (t === 'cyl') g = new THREE.CylinderGeometry(+a, +b, 1, +c || 8);
+  else if (t === 'limb') g = new THREE.CylinderGeometry(+a, +b, 1, +c || 6, 1, true);
   else if (t === 'cone') g = new THREE.ConeGeometry(.5, 1, +a || 8);
   else if (t === 'sph') g = new THREE.SphereGeometry(.5, +a || 8, +b || 6);
   else if (t === 'ico') { g = new THREE.IcosahedronGeometry(.5, +a || 0); flat = true; }
   else if (t === 'dod') { g = new THREE.DodecahedronGeometry(.5, 0); flat = true; }
   else if (t === 'tor') g = new THREE.TorusGeometry(.5, +a, +b || 4, +c || 12);
-  else if (t === 'rock') { // rocha facetada: mesma posição = mesmo deslocamento (sem rachaduras)
-    g = new THREE.IcosahedronGeometry(.5, 1); flat = true; const p = g.attributes.position, s = +a;
+  else if (t === 'rock') { // matacão de granito: poliedro irregular com arestas gastas + ruído
+    g = new THREE.IcosahedronGeometry(.5, 3); smooth = true; const p = g.attributes.position, R = makeRng(+a * 977 + 5), pl = [];
+    for (let i = 0; i < 13; i++) { const z = R() * 2 - 1, t = R() * TAU, q = Math.sqrt(1 - z * z); pl.push([q * Math.cos(t), z, q * Math.sin(t), .36 + R() * .17]); }
     for (let i = 0; i < p.count; i++) {
-      const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = Math.round(x * 1e3) * 7 + Math.round(y * 1e3) * 13 + Math.round(z * 1e3) * 17;
-      const f = .78 + .44 * hash2(k, s); p.setXYZ(i, x * f, y * f * (y > 0 ? .8 : 1), z * f);
+      let x = p.getX(i) * 2, y = p.getY(i) * 2, z = p.getZ(i) * 2, e = 0;
+      for (const [nx, ny, nz, d] of pl) { const c = x * nx + y * ny + z * nz; if (c > .05) e += Math.exp(-14 * d / c); }
+      const f = Math.min(.62, -Math.log(e + 1e-9) / 14) * (1 + (fbm(x * 2.2 + y * 1.7 + a * 3, z * 2.2 - y * 1.3, 3) - .5) * .22); p.setXYZ(i, x * f, y * f, z * f);
     }
   }
   if (g.index) g = g.toNonIndexed();
   if (flat) g.computeVertexNormals();
+  if (smooth) smoothNormals(g);
   return UNIT[key] = g;
 }
 
@@ -118,6 +98,7 @@ function mtx(x, y, z, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1) {
 
 let groundFn = () => 0; // trocado pelo terreno quando ele existir (para a oclusão de contato)
 
+const _tb = new V3(), _tc = new V3();
 class Batch {
   constructor() { this.p = []; this.n = []; this.c = []; this.u = []; }
   get size() { return this.p.length; }
@@ -147,6 +128,17 @@ class Batch {
         if (ax >= ay && ax >= az) u.push(wz * us, wy * us); else if (ay >= az) u.push(wx * us, wz * us); else u.push(wx * us, wy * us);
       }
     }
+  }
+  // faces soltas com UV explícito (telhados, lonas)
+  tri(a, b, c, uv, col, nrm) {
+    const u = _tb.subVectors(b, a), v = _tc.subVectors(c, a), n = nrm || u.cross(v).normalize();
+    [a, b, c].forEach((q, i) => { this.p.push(q.x, q.y, q.z); this.n.push(n.x, n.y, n.z); this.c.push(col.r, col.g, col.b); this.u.push(uv[i * 2], uv[i * 2 + 1]); });
+  }
+  quad(a, b, c, d, uv, col) { this.tri(a, b, c, uv, col); this.tri(a, c, d, [uv[0], uv[1], uv[4], uv[5], uv[6], uv[7]], col); }
+  // galho/tronco cônico de a até b
+  limb(a, b, r0, r1, col, sides = 6) {
+    const L = _tb.subVectors(b, a).length(), q = new THREE.Quaternion().setFromUnitVectors(_tc.set(0, 1, 0), _tb.normalize()), m = new THREE.Matrix4().compose(new V3().addVectors(a, b).multiplyScalar(.5), q, new V3(r0 * 2, L * 1.04, r0 * 2));
+    this.add(unitGeo('limb:' + (.5 * r1 / r0).toFixed(3) + ':0.5:' + sides), m, col, { ao: false, uv: 1.2 });
   }
   geometry() {
     const g = new THREE.BufferGeometry();

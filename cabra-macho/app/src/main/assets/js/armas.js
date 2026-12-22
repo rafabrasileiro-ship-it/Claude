@@ -47,7 +47,7 @@ const GUNS = (() => {
     }),
   };
   const muzzle = { revolver: new V3(0, .045, .235), rifle: new V3(0, .04, .7), mauser: new V3(0, .04, .8), shotgun: new V3(0, .04, .62), peixeira: new V3(0, 0, .43) };
-  const mat = new THREE.MeshLambertMaterial({ vertexColors: true });
+  const mat = new THREE.MeshPhongMaterial({ vertexColors: true });
   return { make(kind) { const m = new THREE.Mesh(geos[kind], mat); m.castShadow = true; m.userData.muzzle = muzzle[kind]; return m; }, geos };
 })();
 

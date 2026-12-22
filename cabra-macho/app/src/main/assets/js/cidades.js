@@ -1,4 +1,4 @@
-/* Cabra Macho — construções do sertão (taipa, alpendres, casarões), interiores, vegetação de caatinga, mesas, água e estradas. */
+/* Cabra Macho — construções do sertão (taipa, alpendres, casarões), interiores, água e estradas. */
 'use strict';
 const ROOMS = [], TOWNS = [], LAMPS = [], SMOKERS = [], MAPRECTS = [], CIVZONES = [];
 const THORNS = []; // juremais: espinhos que ferem quem passa sem gibão de couro
@@ -56,7 +56,20 @@ function fenceLine(pts, h = 1.1, c = 0x6b4c2c) {
 }
 // prisma triangular (telhado de duas águas): w = largura através da cumeeira, d = comprimento da cumeeira.
 // Cumeeira ao longo de z local (ou de x com alongX).
-function gable(F, kind, col, x, y, z, w, d, hr, o, alongX) { F.put(kind, 'cyl:0.5:0.5:3', col, x, y + hr / 3, z, w / .866, d, hr / .75, -HP, 0, alongX ? -HP : 0, o); }
+function gable(F, kind, col, x, y, z, w, d, hr, o, alongX) { F.put(kind, 'fcyl:0.5:0.5:3', col, x, y + hr / 3, z, w / .866, d, hr / .75, -HP, 0, alongX ? -HP : 0, o); }
+// telhado de telha colonial: duas águas (cumeeira ao longo de x), beiral, caibros aparentes e oitões
+function tileRoof(RF, F, W, col, w, d, h, hr, roof) {
+  const ov = .75, hw = w / 2 + .5, hd = d / 2 + ov, k = hr / (d / 2), y0 = h - ov * k, L = Math.hypot(hd, hd * k), c = lin(mixHex(roof, 0xd8906a, .45).getHex()), T = .11;
+  for (const s of [-1, 1]) {
+    const A = RF.world(-hw * s, y0, hd * s), Bq = RF.world(hw * s, y0, hd * s), C = RF.world(hw * s, h + hr, 0), D = RF.world(-hw * s, h + hr, 0), up = new V3(0, T, 0), b = RF.B('tile', RF.x, RF.z);
+    const a2 = A.clone().add(up), b2 = Bq.clone().add(up), c2 = C.clone().add(up), d2 = D.clone().add(up), U = 2 * hw / 2.4, V = L / 2.4;
+    b.quad(a2, b2, c2, d2, [0, 0, U, 0, U, V, 0, V], c); b.quad(Bq, A, D, C, [U, 0, 0, 0, 0, V, U, V], new THREE.Color(.10, .065, .045)); b.quad(A, Bq, b2, a2, [0, 0, U, 0, U, .05, 0, .05], c); b.quad(Bq, C, c2, b2, [0, 0, V, 0, V, .05, 0, .05], c); b.quad(D, A, a2, d2, [0, 0, V, 0, V, .05, 0, .05], c);
+    for (let x = -hw + .3; x < hw; x += .85) F.put('wood', 'box', 0x4a3020, x, h - .30 * k - .07, s * (d / 2 + .3), .09, .11, .85, s * Math.atan(k), 0, 0, { ao: false });
+    // oitão (triângulo de parede)
+    const g1 = F.world(s * w / 2, h - .02, d / 2 * s), g2 = F.world(s * w / 2, h - .02, -d / 2 * s), g3 = F.world(s * w / 2, h + hr - .02, 0), m = lin(col); F.B('plain', F.x, F.z).tri(g1, g2, g3, [0, 0, d / 3, 0, d / 6, hr / 3], m);
+  }
+  RF.put('tile', 'cyl:0.5:0.5:8', c, 0, h + hr + T, 0, .30, hw * 2, .30, 0, 0, HP, { ao: false, uv: 2.4 });
+}
 /* ---------- construção de faroeste com fachada falsa ---------- */
 function building(o) {
   const w = o.w || 8, d = o.d || 8, h = o.h || 4.2, fh = o.fh === undefined ? 1.8 : o.fh, col = o.col || 0x8a5a36;
@@ -80,11 +93,11 @@ function building(o) {
     const r = F.aabb(0, 0, w, d); addWall(r[0], r[1], r[2], r[3], h + fh, null, 'b');
   }
   { const r = F.aabb(0, 0, w, d); MAPRECTS.push([r[0], r[1], r[2], r[3], o.enter ? 1 : 0]); }
+  if (taipa && o.barra !== false) { const bc = o.barra || pick([0x3f6f8a, 0xa8482c, 0x5a7a52, 0xb8862c, 0x7a3a2a]); if (o.enter) { const gap = 2.2, sg = (w - gap) / 2; for (const s of [-1, 1]) { W(bc, s * (w / 2 + .012), .5, 0, .03, 1, d); W(bc, s * (gap / 2 + sg / 2), .5, fz + .012, sg, 1, .03); } W(bc, 0, .5, -fz - .012, w, 1, .03); } else W(bc, 0, .5, 0, w + .05, 1, d + .05); }
   // telhado (separado nas construções com interior: some quando o jogador entra)
   const RF = o.enter ? new Frame(() => roofB, o.x, 0, o.z, o.ry || 0) : F;
   if (taipa) { // telhado de duas águas em telha de barro, beiral generoso
-    gable(RF, 'plain', o.roof || 0x9a4a2c, 0, h, 0, d + 1.2, w + 1.0, o.hr || 1.7, { ao: false, uv: 1.2 }, true);
-    RF.box(mixHex(o.roof || 0x9a4a2c, 0x000000, .25), 0, h + (o.hr || 1.7) + .02, 0, w + 1.0, .14, .3, { ao: false });
+    tileRoof(RF, F, W, col, w, d, h, o.hr || 1.7, o.roof || 0x9a4a2c);
   } else RF.box(o.roof || 0x6b5546, 0, h + .1, -.1, w + .35, .2, d + .35);
   if (adobe) { // parapeito e vigas
     for (const s of [-1, 1]) { RF.box(col, s * (w / 2 - .1), h + .35, 0, .25, .5, d, { uv: 3 }); RF.box(col, 0, h + .35, s * (d / 2 - .1), w, .5, .25, { uv: 3 }); }
@@ -136,7 +149,7 @@ function building(o) {
   if (o.lampFront) { F.box(0x222222, 1.6, 2.4, fz + .25, .24, .3, .24); F.glow(0xffd28a, 1.6, 2.4, fz + .25, .18, .22, .18); const p = F.world(1.6, 2.4, fz + .25); LAMPS.push([p.x, p.y, p.z]); }
   let room = null;
   if (o.enter) {
-    const roof = roofB.mesh(MAT.plain); scene.add(roof);
+    const roof = roofB.mesh(taipa ? MAT.tile : MAT.wood); scene.add(roof);
     const r = F.aabb(0, 0, w - .6, d - .6);
     room = { name: o.sign, type: o.enter, town: o.town, x0: r[0], x1: r[1], z0: r[2], z1: r[3], roof, keeper: null, keeperYaw: o.ry || 0,
       door: F.world(0, 0, fz + 1.6), inDoor: F.world(0, 0, fz - 1.2), F, w, d, kind: o.keeperKind };
@@ -300,61 +313,29 @@ function adobeHouse(x, z, col, ry) {
 }
 function tent(x, z, ry) {
   const F = new Frame(B, x, groundY(x, z), z, ry);
-  F.put('plain', 'cyl:0.5:0.5:3', 0xcfc0a0, 0, 1.15, 0, 3.4 / .866, 4.2, 3.4 / .75, -HP, 0, 0, { uv: 1.5 });
+  F.put('cloth', 'fcyl:0.5:0.5:3', 0xcfc0a0, 0, 1.15, 0, 3.4 / .866, 4.2, 3.4 / .75, -HP, 0, 0, { uv: 1.5 });
   F.box(0x3a2a1a, 0, .8, 2.12, .9, 1.4, .04, { ao: false });
   F.wood(0x4a2a18, 0, 1.4, 2.25, .1, 2.8, .1); F.wood(0x4a2a18, 0, 1.4, -2.25, .1, 2.8, .1);
   const r = F.aabb(0, 0, 3, 4.2); addWall(r[0], r[1], r[2], r[3], 3); MAPRECTS.push([r[0], r[1], r[2], r[3], 0]);
 }
-function peak(x, z, hgt, rad, col, snow) {
-  const F = new Frame(B, x, groundY(x, z) - 2, z, wrnd(0, TAU));
-  const cone = (px, pz, h, r, tilt) => { // cone levemente inclinado; a capa de neve acompanha o pico
-    const k = wrnd(.75, 1), c = -tilt * .6;
-    F.put('plain', 'fcone:7', col, px, h / 2, pz, r * 2, h, r * 2 * k, tilt, 0, c, { ao: false, uv: 6 });
-    if (snow) F.put('plain', 'fcone:7', 0xf2f6fa, px - Math.sin(c) * h * .3, h / 2 + Math.cos(c) * Math.cos(tilt) * h * .3, pz + Math.cos(c) * Math.sin(tilt) * h * .3, r * 2 * .42, h * .41, r * 2 * .42 * k, tilt, 0, c, { ao: false });
-  };
-  cone(0, 0, hgt, rad, 0);
-  for (let k = 0; k < 2; k++) { const a = wrnd(0, TAU), d = rad * wrnd(.55, .8); cone(Math.cos(a) * d, Math.sin(a) * d, hgt * wrnd(.45, .68), rad * wrnd(.55, .75), wrnd(-.12, .12)); }
-  addWallC(x, z, rad * .62, hgt);
-}
-
 /* ---------- pontos de apoio reutilizados pelas cenas ---------- */
 const CAMPS = {};
 function campfire(x, z) {
   const F = new Frame(B, x, groundY(x, z), z, 0);
-  for (let k = 0; k < 9; k++) { const a = k * TAU / 9; F.put('plain', 'rock:' + k, 0x6a625a, Math.cos(a) * .62, .08, Math.sin(a) * .62, .32, .22, .32, 0, k, 0); }
+  for (let k = 0; k < 9; k++) { const a = k * TAU / 9; F.put('rock', 'rock:' + k, 0x8a8278, Math.cos(a) * .62, .08, Math.sin(a) * .62, .32, .22, .32, 0, k, 0); }
   for (let k = 0; k < 3; k++) F.put('wood', 'cyl:0.5:0.5:6', 0x3a2416, 0, .16, 0, .14, 1.1, .14, HP, k * 1.05, .25);
   F.glow(0xff9a40, 0, .22, 0, .45, .14, .45);
   SMOKERS.push(new V3(x, groundY(x, z) + .6, z)); LAMPS.push([x, groundY(x, z) + .5, z]);
 }
 function rockOutcrop(x, z, s = 1, seed = 0) {
   const F = new Frame(B, x, groundY(x, z) - .3, z, seed);
-  F.put('plain', 'rock:' + (seed % 7), 0x9a6a4e, 0, s * .9, 0, s * 2.8, s * 2.3, s * 2.4, 0, seed, 0);
-  F.put('plain', 'rock:' + ((seed + 3) % 7), 0x8a5a42, s * 1.3, s * .5, s * .6, s * 1.6, s * 1.3, s * 1.5, 0, seed * 2, 0);
+  F.put('rock', 'rock:' + (seed % 7), 0xc4ad92, 0, s * .8, 0, s * 3.1, s * 2.7, s * 2.7, 0, seed, 0, { uv: 5, aoH: 2 });
+  F.put('rock', 'rock:' + ((seed + 3) % 7), 0xb59c80, s * 1.3, s * .4, s * .6, s * 1.9, s * 1.6, s * 1.8, 0, seed * 2, 0, { uv: 4, aoH: 1.5 });
+  F.put('rock', 'rock:' + ((seed + 5) % 7), 0xa89078, -s * 1.2, s * .15, s * .9, s * 1.0, s * .8, s * 1.1, 0, seed * 3, 0, { uv: 3 });
   addWallC(x, z, s * 1.25, s * 2.1, 'rock');
 }
 
-function buildRoads() {
-  const tex = canvasTex(64, 256, (c, w, h) => {
-    const g = c.createLinearGradient(0, 0, w, 0);
-    g.addColorStop(0, 'rgba(170,118,80,0)'); g.addColorStop(.18, 'rgba(176,124,84,.85)'); g.addColorStop(.5, 'rgba(190,140,98,.95)'); g.addColorStop(.82, 'rgba(176,124,84,.85)'); g.addColorStop(1, 'rgba(170,118,80,0)');
-    c.fillStyle = g; c.fillRect(0, 0, w, h);
-    for (const x of [18, 46]) { c.fillStyle = 'rgba(110,70,45,.35)'; c.fillRect(x - 3, 0, 6, h); }
-    for (let i = 0; i < 500; i++) { c.fillStyle = `rgba(${Math.random() < .5 ? '90,55,35' : '230,190,150'},.25)`; c.fillRect(8 + Math.random() * 48, Math.random() * h, 1 + Math.random() * 2, 1 + Math.random() * 3); }
-  });
-  const pos = [], uv = [], nor = [], idx = [];
-  for (const r of ROADS) {
-    if (r.rail) continue;
-    const S = r.samples; let along = 0; const base = pos.length / 3;
-    for (let i = 0; i < S.length; i++) {
-      const a = S[Math.max(0, i - 1)], b = S[Math.min(S.length - 1, i + 1)], dx = b.x - a.x, dz = b.z - a.z, L = Math.hypot(dx, dz) || 1, nx = -dz / L, nz = dx / L;
-      if (i) along += S[i].distanceTo(S[i - 1]);
-      for (const s of [-1, 1]) { const x = S[i].x + nx * s * r.w * .6, z = S[i].z + nz * s * r.w * .6; pos.push(x, groundY(x, z) + .06, z); uv.push(s < 0 ? 0 : 1, along / 6); nor.push(0, 1, 0); }
-      if (i) { const k = base + i * 2; idx.push(k - 2, k - 1, k, k - 1, k + 1, k); }
-    }
-  }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
-  const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }));
-  m.receiveShadow = true; m.renderOrder = -1; scene.add(m);
+function buildRoads() { // o leito é pintado no mapa de mistura do terreno (buildSplat)
   // postes de telégrafo com fios
   const wires = [];
   for (const r of ROADS.slice(0, 4)) {
@@ -373,138 +354,6 @@ function buildRoads() {
   }
   const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.Float32BufferAttribute(wires, 3));
   scene.add(new THREE.LineSegments(wg, new THREE.LineBasicMaterial({ color: 0x1a1410, transparent: true, opacity: .7 })));
-}
-
-/* ---------- vegetação, pedras, mesas ---------- */
-// material próprio para instâncias (todas com cor por instância): o r128 não troca de programa
-// entre InstancedMesh com e sem instanceColor que dividem o mesmo material
-const IMAT = MAT.plain.clone();
-function protoGeo(build) { const b = new Batch(); build(new Frame(() => b, 0, 0, 0, 0)); return b.geometry(); }
-function instanced(geo, mat, list, cast, cell = 150) {
-  if (!geo.boundingSphere) geo.computeBoundingSphere();
-  const groups = new Map(), o = new THREE.Object3D(), c = new THREE.Color(), out = [];
-  for (const it of list) { const k = Math.floor(it[0] / cell) + ',' + Math.floor(it[2] / cell); (groups.get(k) || groups.set(k, []).get(k)).push(it); }
-  for (const g of groups.values()) {
-    const gg = new THREE.BufferGeometry(); for (const n in geo.attributes) gg.setAttribute(n, geo.attributes[n]); if (geo.index) gg.setIndex(geo.index);
-    const ctr = new V3(); let sMax = 0; for (const it of g) { ctr.x += it[0]; ctr.y += it[1]; ctr.z += it[2]; sMax = Math.max(sMax, it[4]); } ctr.divideScalar(g.length);
-    let r = 0; for (const it of g) r = Math.max(r, Math.hypot(it[0] - ctr.x, it[1] - ctr.y, it[2] - ctr.z));
-    gg.boundingSphere = new THREE.Sphere(ctr.clone().add(geo.boundingSphere.center), r + geo.boundingSphere.radius * sMax);
-    const m = new THREE.InstancedMesh(gg, mat, g.length);
-    g.forEach(([x, y, z, ry, s, t], i) => { o.position.set(x, y, z); o.rotation.set(0, ry, 0); o.scale.setScalar(s); o.updateMatrix(); m.setMatrixAt(i, o.matrix); m.setColorAt(i, c.setScalar(t === undefined ? 1 : t)); });
-    m.castShadow = cast; m.receiveShadow = true; scene.add(m); out.push(m);
-  }
-  return out;
-}
-const inForest = (x, z, pad = 0) => REGIONS.forest.some(([a, b]) => Math.hypot(x - a, z - b) < 36 + pad);
-const inSnow = () => false; // (sertão: sem neve; mantido para quem ainda pergunta)
-function freeSpot(x, z, m = 6) {
-  if (Math.abs(x) > 250 || Math.abs(z) > 250) return false;
-  if (flatMask(x, z) < .5 || roadDist(x, z) < m || seaMask(x, z) > .02) return false;
-  if (groundY(x, z) > 30) return false;
-  nearWalls(x, z, 2, _nw); return _nw.length === 0;
-}
-let GRASS = null;
-const WIND = { value: 0 };
-function vegetation() {
-  const juazGeo = protoGeo(F => { // juazeiro: copa larga e baixa, sempre verde mesmo na seca
-    F.put('plain', 'cyl:0.4:0.6:6', 0x5a4030, 0, 1.3, 0, .55, 2.6, .55); F.put('plain', 'cyl:0.3:0.4:5', 0x5a4030, .7, 2.9, .2, .3, 1.5, .3, 0, 0, -.8);
-    for (const [x, y, z, k] of [[0, 3.5, 0, 3.8], [1.5, 3.2, .6, 2.7], [-1.4, 3.3, -.5, 2.9], [.2, 4.3, -.8, 2.5]]) F.put('plain', 'ico:1', pick([0x5f7a3c, 0x68823f, 0x56713a]), x, y, z, k, k * .6, k);
-  });
-  const juremaGeo = protoGeo(F => { // jurema: arbusto cinzento e espinhoso
-    for (let i = 0; i < 5; i++) F.put('plain', 'ico:0', i % 2 ? 0x6b6a4a : 0x5a5a40, Math.cos(i * 1.7) * .45, .5 + (i % 2) * .25, Math.sin(i * 1.7) * .45, .9, .8, .9);
-    for (let i = 0; i < 9; i++) F.put('plain', 'cone:4', 0x4a3a2a, Math.cos(i * 2.4) * .6, .75 + (i % 3) * .18, Math.sin(i * 2.4) * .6, .08, .5, .08, Math.sin(i) * .7, 0, Math.cos(i) * .7);
-  });
-  const sagGeo = protoGeo(F => {
-    F.put('plain', 'cyl:0.5:0.5:7', 0x4f7a3f, 0, 2.1, 0, .62, 4.2, .62); F.put('plain', 'sph:7:3', 0x4f7a3f, 0, 4.2, 0, .62, .5, .62);
-    F.put('plain', 'cyl:0.5:0.5:6', 0x4a7339, .5, 1.9, 0, .4, .7, .4, 0, 0, HP); F.put('plain', 'cyl:0.5:0.5:6', 0x4a7339, .82, 2.6, 0, .4, 1.5, .4); F.put('plain', 'sph:6:3', 0x4a7339, .82, 3.35, 0, .4, .3, .4);
-    F.put('plain', 'cyl:0.5:0.5:6', 0x4a7339, -.45, 2.7, 0, .38, .6, .38, 0, 0, HP); F.put('plain', 'cyl:0.5:0.5:6', 0x4a7339, -.74, 3.15, 0, .38, 1.0, .38); F.put('plain', 'sph:6:3', 0x4a7339, -.74, 3.65, 0, .38, .3, .38);
-  });
-  const bushGeo = protoGeo(F => { for (let i = 0; i < 3; i++) F.put('plain', 'ico:0', i % 2 ? 0x9a9a68 : 0x83885a, Math.cos(i * 2.1) * .3, .35 + (i % 2) * .15, Math.sin(i * 2.1) * .3, 1 - i * .1, .75, 1 - i * .1); });
-  const pearGeo = protoGeo(F => { for (let i = 0; i < 6; i++) F.put('plain', 'ico:0', 0x5f8a44, Math.cos(i * 2.3) * .3, .35 + (i % 3) * .3, Math.sin(i * 2.3) * .25, .55, .62, .16, 0, i * .9, Math.cos(i) * .4); });
-  const pines = [], sags = [], bushes = [], pears = [], jurs = [];
-  for (const [cx, cz] of REGIONS.forest) for (let i = 0; i < 70; i++) {
-    const a = wrnd(0, TAU), q = Math.sqrt(wr()) * 32, x = cx + Math.cos(a) * q, z = cz + Math.sin(a) * q;
-    if (roadDist(x, z) < 4 || Math.abs(x) > 240 || Math.abs(z) > 240 || seaMask(x, z) > .01) continue;
-    const k = wrnd(.8, 1.35); pines.push([x, groundY(x, z), z, wrnd(0, TAU), k, wrnd(.85, 1.1)]); addWallC(x, z, .4, 6);
-  }
-  for (let i = 0; i < 1500 && pines.length < 330; i++) { // juazeiros isolados e matas de beira de rio / Cariri
-    const x = wrnd(-235, 235), z = wrnd(-235, 235); if (!freeSpot(x, z, 6) || seaMask(x, z) > .01) continue;
-    if (!(inCariri(x, z) && wr() < .8) && !(riverDist(x, z) < 14 && wr() < .7) && wr() > .06) continue;
-    pines.push([x, groundY(x, z), z, wrnd(0, TAU), wrnd(.8, 1.4), wrnd(.85, 1.1)]); addWallC(x, z, .4, 6);
-  }
-  for (let i = 0; i < 2400 && jurs.length < 70; i++) { // juremais na Fronteira Seca (norte) e na grota
-    const x = wrnd(-235, 235), z = wrnd(-235, 235); if (!freeSpot(x, z, 5) || !(z > 40 || Math.hypot(x - 58, z + 18) < 40)) continue;
-    if (TOWNS.some(t => Math.hypot(x - t.x, z - t.z) < t.r)) continue;
-    jurs.push([x, groundY(x, z) - .05, z, wrnd(0, TAU), wrnd(.9, 1.5), wrnd(.8, 1.1)]); THORNS.push({ x, z, r: 1.5 * 1.0 });
-  }
-  for (let i = 0; i < 2600 && sags.length < 170; i++) { const x = wrnd(-235, 235), z = wrnd(-235, 235); if (!freeSpot(x, z, 7) || inForest(x, z, 4) || inSnow(x, z)) continue; sags.push([x, groundY(x, z) - .1, z, wrnd(0, TAU), wrnd(.75, 1.35), wrnd(.85, 1.1)]); addWallC(x, z, .35, 4); }
-  for (let i = 0; i < 3000 && bushes.length < 340; i++) { const x = wrnd(-240, 240), z = wrnd(-240, 240); if (!freeSpot(x, z, 3.5) || inSnow(x, z)) continue; bushes.push([x, groundY(x, z) - .05, z, wrnd(0, TAU), wrnd(.6, 1.3), wrnd(.8, 1.15)]); }
-  for (let i = 0; i < 2000 && pears.length < 130; i++) { const x = wrnd(-230, 230), z = wrnd(-230, 230); if (!freeSpot(x, z, 4) || inForest(x, z) || inSnow(x, z)) continue; pears.push([x, groundY(x, z), z, wrnd(0, TAU), wrnd(.7, 1.3), wrnd(.85, 1.1)]); }
-  instanced(juazGeo, IMAT, pines, true); instanced(sagGeo, IMAT, sags, true); instanced(juremaGeo, IMAT, jurs, false);
-  instanced(bushGeo, IMAT, bushes, false); instanced(pearGeo, IMAT, pears, false);
-  // pedras e árvores secas (estáticas, mescladas)
-  for (let i = 0, n = 0; i < 3000 && n < 170; i++) {
-    const x = wrnd(-245, 245), z = wrnd(-245, 245); if (!freeSpot(x, z, 4) || inSnow(x, z) && wr() < .6) continue; n++;
-    const big = wr() < .18, s = big ? wrnd(2.5, 5.5) : wrnd(.5, 1.8), F = new Frame(B, x, groundY(x, z), z, wrnd(0, TAU));
-    F.put('plain', 'rock:' + (i % 8), pick([0x8c4a30, 0x9a5a3a, 0x7a4430, 0xa0684a]), 0, s * .28, 0, s, s * wrnd(.6, 1), s * wrnd(.8, 1.2), 0, 0, 0, { uv: 3 });
-    if (big) { addWallC(x, z, s * .4, s * .7); if (wr() < .5) F.put('plain', 'rock:' + ((i + 3) % 8), 0x8c4a30, s * .55, s * .12, s * .2, s * .45, s * .35, s * .5); }
-  }
-  for (let i = 0, n = 0; i < 600 && n < 40; i++) { const x = wrnd(-220, 220), z = wrnd(-220, 220); if (!freeSpot(x, z, 5) || inSnow(x, z) || inForest(x, z)) continue; n++;
-    const F = new Frame(B, x, groundY(x, z), z, wrnd(0, TAU)), c = 0x6a5a4c; F.put('plain', 'cyl:0.35:0.5:6', c, 0, 1.4, 0, .35, 2.8, .35);
-    for (let k = 0; k < 4; k++) F.put('plain', 'cyl:0.3:0.5:5', c, Math.cos(k * 1.6) * .3, 2.2 + k * .25, Math.sin(k * 1.6) * .3, .14, 1.6, .14, Math.sin(k * 1.6) * .9, 0, -Math.cos(k * 1.6) * .9);
-    addWallC(x, z, .22, 3); }
-  for (let i = 0, n = 0; i < 400 && n < 16; i++) { const x = wrnd(-200, 200), z = wrnd(-200, 200); if (!freeSpot(x, z, 3) || inSnow(x, z)) continue; n++; // crânios de boi
-    const F = new Frame(B, x, groundY(x, z), z, wrnd(0, TAU)); F.box(0xeee6d6, 0, .12, 0, .3, .22, .45); for (const s of [-1, 1]) F.put('plain', 'cone:5', 0xeee6d6, s * .32, .2, -.1, .1, .55, .1, 0, 0, -s * 1.2); }
-  // capim seco instanciado, balançando ao vento
-  const gtex = canvasTex(128, 64, (c, w, h) => {
-    c.clearRect(0, 0, w, h);
-    for (let i = 0; i < 46; i++) {
-      const x = 14 + Math.random() * 100, top = 2 + Math.random() * 40 * (1 - Math.abs(x - 64) / 80), bend = (Math.random() - .5) * 26, g = c.createLinearGradient(0, h, 0, top);
-      const r = 196 + Math.random() * 40 | 0, gg = 168 + Math.random() * 36 | 0, b = 96 + Math.random() * 40 | 0;
-      g.addColorStop(0, `rgb(${r * .55 | 0},${gg * .5 | 0},${b * .45 | 0})`); g.addColorStop(1, `rgb(${r},${gg},${b})`);
-      c.strokeStyle = g; c.lineWidth = .8 + Math.random() * 1.3; c.beginPath(); c.moveTo(x, h); c.quadraticCurveTo(x + bend * .2, (h + top) / 2, x + bend, top); c.stroke();
-    }
-  });
-  gtex.wrapS = gtex.wrapT = THREE.ClampToEdgeWrapping;
-  const gg = (() => { const p = [], u = [], n = [], idx = []; for (let k = 0; k < 3; k++) { const a = k * Math.PI / 3, cx = Math.cos(a) * .5, cz = Math.sin(a) * .5, b = p.length / 3; p.push(-cx, 0, -cz, cx, 0, cz, cx, .5, cz, -cx, .5, -cz); u.push(0, 0, 1, 0, 1, 1, 0, 1); for (let i = 0; i < 4; i++) n.push(0, 1, 0); idx.push(b, b + 1, b + 2, b, b + 2, b + 3); }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(u, 2)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setIndex(idx); return g; })();
-  const gmat = new THREE.MeshLambertMaterial({ map: gtex, alphaTest: .45, side: THREE.DoubleSide });
-  gmat.onBeforeCompile = sh => { sh.uniforms.uTime = WIND; sh.vertexShader = 'uniform float uTime;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
-    #ifdef USE_INSTANCING
-      vec3 ip = vec3(instanceMatrix[3][0], 0.0, instanceMatrix[3][2]);
-    #else
-      vec3 ip = vec3(0.0);
-    #endif
-    float sw = position.y * position.y * 2.2;
-    transformed.x += sin(uTime * 1.9 + ip.x * .17 + ip.z * .11) * .16 * sw;
-    transformed.z += cos(uTime * 1.4 + ip.z * .13) * .08 * sw;`); };
-  const grass = [];
-  for (let i = 0; i < 14000 && grass.length < 4200; i++) {
-    const x = wrnd(-200, 200), z = wrnd(-200, 200), fm = flatMask(x, z);
-    if (seaMask(x, z) > .01 || inSnow(x, z) || roadDist(x, z) < 1.5 || groundY(x, z) > 12 || TOWNS.some(t => Math.hypot(x - t.x, z - t.z) < t.r * .8)) continue;
-    const g = fbm(x * .02 - 7, z * .02 + 3, 3); if (wr() > sstep(.4, .65, g) * .9 + .1 || (fm < .3 && wr() < .7)) continue;
-    nearWalls(x, z, .5, _nw); if (_nw.some(w => x > w.x0 - .3 && x < w.x1 + .3 && z > w.z0 - .3 && z < w.z1 + .3)) continue;
-    grass.push([x, groundY(x, z) - .03, z, wrnd(0, TAU), wrnd(.7, 1.5), wrnd(.75, 1.15)]);
-  }
-  GRASS = instanced(gg, gmat, grass, false, 100);
-}
-function mesas() {
-  const farB = new Batch(); const FB = (x, y, z, ry) => new Frame(() => farB, x, y, z, ry);
-  for (let i = 0; i < 46; i++) {
-    const a = wrnd(0, TAU), r = wrnd(270, 600), x = Math.cos(a) * r, z = Math.sin(a) * r;
-    if (Math.hypot(x - 120, z - 160) < 160) continue;
-    const H = wrnd(28, 80), R = wrnd(16, 52) * (wr() < .35 ? .45 : 1), n = 7 + (wr() * 3 | 0), F = FB(x, groundY(x, z) - 3, z, wrnd(0, TAU)), col = pick([0xc9875a, 0xb8703f, 0xd29a64]);
-    F.put('strata', `fcyl:0.36:0.5:${n}`, col, 0, H * .17, 0, R * 2.7, H * .34, R * 2.7, 0, 0, 0, { ao: false, uv: 18 });
-    F.put('strata', `fcyl:0.47:0.5:${n}`, col, 0, H * .62, 0, R * 1.9, H * .6, R * 1.9, 0, 0, 0, { ao: false, uv: 18 });
-    F.put('strata', `fcyl:0.5:0.5:${n}`, 0xa85a36, 0, H * .935, 0, R * 1.98, H * .07, R * 1.98, 0, 0, 0, { ao: false, uv: 18 });
-  }
-  const mtB = new Batch(); const MB = (x, y, z, ry) => new Frame(() => mtB, x, y, z, ry);
-  for (const [x, z, h] of [[40, 262, 95], [105, 246, 120], [170, 212, 90], [228, 128, 105], [-30, 272, 80], [256, 40, 70], [150, 300, 130]]) {
-    const F = MB(x, groundY(x, z) - 5, z, wrnd(0, TAU));
-    F.put('plain', 'fcone:8', 0x8a6850, 0, h / 2, 0, h * 1.3, h, h * 1.1, 0, 0, 0, { ao: false, uv: 24 });
-    for (const s of [-1, 1]) F.put('plain', 'fcone:7', 0x7a5a46, s * h * .55, h * .3, h * .1, h * .8, h * .6, h * .7, 0, 0, 0, { ao: false, uv: 24 });
-  }
-  for (const [b, mat] of [[farB, MAT.strata], [mtB, MAT.plain]]) { const m = b.mesh(mat, false, false); m.frustumCulled = false; scene.add(m); }
 }
 
 /* ---------- água ---------- */
@@ -541,7 +390,7 @@ function ambient() {
 }
 const _tq = new THREE.Quaternion(), _tm = new THREE.Matrix4(), _tv = new V3(), _ts = new V3();
 function updateAmbient(dt, t, P) {
-  WIND.value = t;
+  VIS.time.value = t;
   if (WATER) { WATER.material.normalMap.offset.set(t * .006, t * .004); }
   // tumbleweeds rolando com o vento (de leste para oeste)
   for (let i = 0; i < tumbles.length; i++) {
@@ -576,7 +425,7 @@ async function buildWorld(progress) {
   await step(.35, 'Represando o Açude do Cedro...', () => { townQuixada(); buildWater(); });
   await step(.45, 'Erguendo Pereiro, Missão Velha e Crato...', () => { townPereiro(); townMissao(); townCrato(); grotaSeca(); });
   await step(.6, 'Assentando os trilhos...', () => { buildRoads(); buildRail(); });
-  await step(.7, 'Plantando mandacaru...', () => { vegetation(); });
-  await step(.82, 'Esculpindo serras no horizonte...', () => { mesas(); ambient(); });
+  await step(.7, 'Plantando mandacaru...', () => { buildSplat(); vegetation(); });
+  await step(.82, 'Esculpindo serras no horizonte...', () => { serras(); ambient(); });
   await step(.9, 'Pintando placas...', () => { finalizeBatches(); finalizeSigns(); });
 }

@@ -20,7 +20,7 @@ function saveGame() {
   const p = PL.mounted ? HORSE.a.pos : PL.a.pos;
   storeJSON(SAVE_KEY, {
     v: 3, resp: Math.round(G.resp), temor: Math.round(G.temor), clues: G.clues, ending: G.ending, items: PL.items, water: Math.round(PL.water), money: G.money, deposit: G.deposit, kills: G.kills, pelts: G.pelts, must: G.must, tod: +G.tod.toFixed(2), robbed: G.robbed,
-    mis: MIS.i, heals: PL.heals, owned: PL.owned, ammo: PL.ammo, mag: PL.mag, weapon: PL.weapon, bounty: LAW.bounty, sf: Math.round(PL.sf),
+    vivo: vivoSave(), mis: MIS.i, heals: PL.heals, owned: PL.owned, ammo: PL.ammo, mag: PL.mag, weapon: PL.weapon, bounty: LAW.bounty, sf: Math.round(PL.sf),
     x: +p.x.toFixed(1), z: +p.z.toFixed(1), yaw: +CAM.yaw.toFixed(2),
   });
 }
@@ -40,7 +40,7 @@ function resetRun() {
   for (const a of ACT.slice()) if (a.team === 'gang' || a.role === 'law') removeActor(a);
   Object.assign(LAW, { wanted: false, bounty: 0, lostT: 0, spawnT: 0, recogT: 0 });
   Object.assign(G, { money: 500, resp: 20, temor: 0, clues: {}, ending: null, deposit: 0, kills: 0, pelts: 0, loot: 0, must: 0, robbed: false, tod: 16.6, ambT: 220, respawnAt: 0, cineLock: false, duelFire: false, saveT: 0 });
-  if (PL.sfOn) endSN(); trackerOff(); if (PL.mounted) dismount(true);
+  vivoReset(); if (PL.sfOn) endSN(); trackerOff(); if (PL.mounted) dismount(true);
   Object.assign(PL, { weapon: 'revolver', heals: 2, sf: 100, water: 100, heat: 0, marks: [], volley: null, tracker: 0, trackCd: 0, clean: 0, drunk: 0, stamina: 100, exhausted: false, reloading: false, aimOn: false, aim: 0, lock: null, busy: 0, hurtT: 9, cool: 0 });
   PL.items = { carne: 2, rapadura: 3, raiz: 1 }; PL.heals = 2;
   PL.owned = { rifle: true, revolver: true, mauser: true, shotgun: true, peixeira: true }; PL.mag = { rifle: 12, revolver: 6, mauser: 5, shotgun: 2, peixeira: 0 }; PL.ammo = { rifle: 48, revolver: 36, mauser: 20, shotgun: 16, peixeira: 0 };
@@ -48,7 +48,7 @@ function resetRun() {
   document.body.classList.remove('cine', 'sf'); inputReset(); HUD.hideCard();
 }
 function applySave(s) {
-  resetRun();
+  resetRun(); vivoReset(s.vivo);
   G.money = num(s.money, 500); G.resp = num(s.resp, 20); G.temor = num(s.temor, 0); G.clues = s.clues && typeof s.clues === 'object' ? s.clues : {}; G.ending = s.ending || null;
   if (s.items) PL.items = { carne: num(s.items.carne, 2) | 0, rapadura: num(s.items.rapadura, 3) | 0, raiz: num(s.items.raiz, 1) | 0 }; PL.water = clamp(num(s.water, 100), 0, 100); G.deposit = num(s.deposit, 0); G.kills = num(s.kills, 0); G.pelts = num(s.pelts, 0); G.must = num(s.must, 0) | 0;
   G.tod = num(s.tod, 16.6) % 24; G.robbed = !!s.robbed;
@@ -77,10 +77,11 @@ const QUAL = {
     this.level = l; const dpr = window.devicePixelRatio || 1;
     renderer.setPixelRatio(l === 2 ? Math.min(dpr, this.mobile ? 1.6 : 2) : l === 1 ? Math.min(dpr, this.mobile ? 1.2 : 1.25) : Math.min(dpr, .85));
     renderer.setSize(innerWidth, innerHeight, false);
+    POST.setup(l);
     const sz = l === 2 ? 2048 : 1024;
     if (sun.shadow.mapSize.x !== sz) { sun.shadow.mapSize.set(sz, sz); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } }
     const ext = l === 0 ? 26 : l === 1 ? 32 : 40; Object.assign(sun.shadow.camera, { left: -ext, right: ext, top: ext, bottom: -ext }); sun.shadow.camera.updateProjectionMatrix();
-    if (GRASS) for (const m of GRASS) { if (m.userData.full === undefined) m.userData.full = m.count; m.count = Math.floor(m.userData.full * [.3, .65, 1][l]); }
+    floraQuality(l);
     // no leve, só personagens e objetos soltos fazem sombra; no médio a sombra é refeita em quadros alternados
     for (const m of STATIC_CASTERS) m.castShadow = l > 0;
     renderer.shadowMap.autoUpdate = l === 2; renderer.shadowMap.needsUpdate = true;
@@ -109,7 +110,7 @@ function optLabel(k) {
 function pauseSummary() {
   const m = MIS.i < MLIST.length ? `Ato ${MIS.i + 1} de ${MLIST.length}: ${MLIST[MIS.i].title}` : 'Rastro encerrado';
   return `<b>Pausado</b> · ${m}<br>Rs ${G.money} · Respeito ${Math.round(G.resp)} · Temor ${Math.round(G.temor)} · couros ${G.pelts} · recompensas a receber: ${G.kills}` +
-    (LAW.bounty ? ` · <span class="w">sua cabeça vale Rs ${LAW.bounty}</span>` : '');
+    (LAW.bounty ? ` · <span class="w">sua cabeça vale Rs ${LAW.bounty}</span>` : '') + featsHTML();
 }
 function showMenu(kind) {
   G.menu = kind; const box = $('menuBtns'); box.textContent = ''; $('help').hidden = false;
@@ -132,7 +133,7 @@ function showMenu(kind) {
   add(optLabel('qual'), b => {
     const L = ['auto', 0, 1, 2]; G.qual = L[(L.indexOf(G.qual) + 1) % L.length];
     QUAL.apply(G.qual === 'auto' ? QUAL.level : G.qual); b.textContent = optLabel('qual'); saveOpts();
-    if (G.state === 'pause') { renderer.render(scene, camera); }
+    if (G.state === 'pause') { renderFrame(); }
   });
   add(optLabel('sens'), b => { const L = [.6, .8, 1, 1.3, 1.7], i = L.findIndex(v => Math.abs(v - G.sens) < .01); G.sens = L[(i + 1) % L.length]; b.textContent = optLabel('sens'); saveOpts(); });
   if (QUAL.mobile) add(optLabel('vibe'), b => { G.vibe = !G.vibe; b.textContent = optLabel('vibe'); saveOpts(); if (G.vibe) vibrate(30); });
@@ -210,15 +211,15 @@ function titleStep(rdt) {
 function frame(now) {
   requestAnimationFrame(frame);
   let rdt = (now - TIME.last) / 1000; TIME.last = now; if (!(rdt > 0)) rdt = 0; if (rdt > .05) rdt = .05;
-  if (G.state === 'play') { step(rdt); if (G.state === 'play') QUAL.sample(rdt); if (QUAL.level < 2) renderer.shadowMap.needsUpdate = QUAL.level === 0 || (G.frame++ & 1) === 0; renderer.render(scene, camera); }
-  else if (G.state === 'title') { titleStep(rdt); renderer.shadowMap.needsUpdate = true; renderer.render(scene, camera); }
+  if (G.state === 'play') { step(rdt); if (G.state === 'play') QUAL.sample(rdt); if (QUAL.level < 2) renderer.shadowMap.needsUpdate = QUAL.level === 0 || (G.frame++ & 1) === 0; renderFrame(); }
+  else if (G.state === 'title') { titleStep(rdt); renderer.shadowMap.needsUpdate = true; renderFrame(); }
   else inputEndFrame();
 }
 
 /* ---------- tela, vida do app e ajustes ---------- */
 function resize() {
   camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight, false);
-  if (G.state === 'pause' || G.state === 'shop') renderer.render(scene, camera);
+  if (G.state === 'pause' || G.state === 'shop') renderFrame();
   if (G.state === 'pause') HUD.drawBigMap($('bigmap'));
 }
 function fillGrain() {
@@ -253,7 +254,7 @@ async function boot() {
   try {
     await buildWorld(prog);
     prog(.92, 'Chamando os moradores...'); await tick();
-    spawnPopulation(); createPlayer(0, -4, 0); createHorse(3, -2, 0); initMissions();
+    spawnPopulation(); initVivo(); createPlayer(0, -4, 0); createHorse(3, -2, 0); initMissions();
     prog(.95, 'Desenhando o mapa...'); await tick();
     if (document.fonts && document.fonts.load) await Promise.race([document.fonts.load('20px Rye'), new Promise(r => setTimeout(r, 1500))]).catch(() => {});
     HUD.init(); initInput(); QUAL.apply(QUAL.level); updateEnv(G.tod = 17.4);

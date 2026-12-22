@@ -18,7 +18,7 @@ const AIM = { o: new V3(), d: new V3(), point: new V3(), actor: null, zone: null
 const MUST = [0x14100c, 0x8a4a20, 0xd8d8d8, 0xc9a04e];
 const _pv = new V3(), _pa = new V3(), _pb = new V3(), _pc = new V3(), _pd = new V3(), _pe = new V3(), _pf = new V3(), _pg = new V3();
 
-function heroLook() { return Object.assign({}, LOOKS.hero, { must: MUST[(G.must || 0) % MUST.length] }); }
+function heroLook() { return Object.assign({}, LOOKS.hero, { hero: true, must: MUST[(G.must || 0) % MUST.length] }); }
 function createPlayer(x, z, yaw) {
   const h = new Human(heroLook()); h.setPos(x, floorY(x, z), z, yaw);
   PL.a = new Actor('player', h, { team: 'player', hp: 100 }); PL.h = h; h.equip(PL.weapon, GUNS); setDrawn(false);
@@ -29,7 +29,7 @@ function rebuildHero() {
   PL.a.h = h; PL.h = h; scene.remove(old.root); old.mesh.geometry.dispose(); old.mesh.skeleton.dispose(); setDrawn(PL.drawn);
 }
 function createHorse(x, z, yaw) {
-  const q = new Quad(HORSE_COATS[(G.horseCoat || 0) % HORSE_COATS.length]); q.root.position.set(x, groundY(x, z), z); q.root.rotation.y = yaw;
+  const q = new Quad(Object.assign({ hero: true }, HORSE_COATS[(G.horseCoat || 0) % HORSE_COATS.length])); q.root.position.set(x, groundY(x, z), z); q.root.rotation.y = yaw;
   HORSE.a = new Actor('horse', q, { team: 'player', hp: 300 }); HORSE.q = q; HORSE.lp.copy(q.root.position);
 }
 function setDrawn(on) { PL.drawn = on; PL.h.drawn = on ? 1 : 0; PL.h.updateGunVis(); if (on) PL.drawT = 0; }
@@ -52,12 +52,13 @@ function updatePlayerMove(dt) {
   const sprint = IN.sprint && m > .3 && !aiming && !PL.exhausted && !PL.reloading;
   if (sprint) vt = 6.1;
   if (aiming || PL.hipT > 0) vt = Math.min(vt, m < .55 ? 1.3 : 2.5);
+  if (VIVO.duck) vt = Math.min(vt, 1.9);
   if (PL.room) vt = Math.min(vt, 2.3);
   if (PL.speed > 4.6 && sprint) { PL.stamina -= 13 * dt; if (PL.stamina <= 0) { PL.stamina = 0; PL.exhausted = true; } }
   else { PL.stamina = Math.min(100, PL.stamina + 16 * dt); if (PL.stamina > 30) PL.exhausted = false; }
   // o corpo acompanha a mira; senão vira para onde anda, mais devagar quanto mais rápido
   let face = h.root.rotation.y;
-  if (aiming || PL.hipT > 0) face = CAM.yaw; else if (m > .08) face = Math.atan2(dx, dz);
+  if (VIVO.roll > 0) face = Math.atan2(VIVO.rollX, VIVO.rollZ); else if (aiming || PL.hipT > 0) face = CAM.yaw; else if (m > .08) face = Math.atan2(dx, dz);
   const y0 = h.root.rotation.y; h.root.rotation.y = dampAng(y0, face, aiming ? 14 : lerp(10, 4.2, sstep(2, 6, PL.speed)), dt);
   const yawRate = dt > 1e-5 ? angDiff(y0, h.root.rotation.y) / dt : 0;
   // impulso: correndo, a velocidade segue o corpo (curvas abertas); mirando, segue o comando (passo lateral)
@@ -66,7 +67,7 @@ function updatePlayerMove(dt) {
   else { const f = h.root.rotation.y, al = Math.max(0, Math.cos(angDiff(f, Math.atan2(dx, dz)))), s = vt * (.3 + .7 * al); mvx = Math.sin(f) * s; mvz = Math.cos(f) * s; }
   const cur = Math.hypot(a.vel.x, a.vel.z), tgt = Math.hypot(mvx, mvz), acc = tgt > cur ? (tgt > 4 ? 3.2 : 6.5) : 9;
   const v0 = cur;
-  a.vel.x = damp(a.vel.x, mvx, acc, dt); a.vel.z = damp(a.vel.z, mvz, acc, dt);
+  a.vel.x = damp(a.vel.x, mvx, acc, dt); a.vel.z = damp(a.vel.z, mvz, acc, dt); rollVelocity();
   const ox = p.x, oz = p.z;
   p.x += a.vel.x * dt; p.z += a.vel.z * dt;
   collideCircle(p, .34, p.y); pushFromActors(p, .34);
@@ -148,6 +149,7 @@ function updateHorse(dt) {
       tv = m < .5 ? 2.2 : lerp(4.8, 8.8, sstep(.5, .95, m));
       if (IN.sprint && !HORSE.tired) tv = 13.5;
       if (PL.aim > .5) tv = Math.min(tv, 6);
+      if (Math.abs(IN.mx) < .22 && IN.mz > .4 && PL.aim < .2 && TIME.t - CAM.lastLook > .7) { VIVO.asst -= dt; if (VIVO.asst <= 0) { VIVO.asst = .15; VIVO.road = roadAssist(q.root.rotation.y); } if (VIVO.road !== null && VIVO.road !== undefined && Math.abs(angDiff(face, VIVO.road)) < .75) face = VIVO.road; }
       const diff = Math.abs(angDiff(q.root.rotation.y, face));
       if (diff > 2.3 && HORSE.speed > 5) { tv = 0; q.brake = 1; }
       else if (diff > 1.2) tv = Math.min(tv, Math.max(2.5, tv * (1 - (diff - 1.2) / 1.1)));
@@ -210,11 +212,12 @@ function updateCamera(rdt) {
     CAM.yaw = dampAng(CAM.yaw, Math.atan2(dx, dz), k, rdt); CAM.pitch = damp(CAM.pitch, clamp(Math.atan2(dy, Math.hypot(dx, dz)), -1, .8), k, rdt);
   }
   // a cavalo, a câmera volta para trás do animal quando o jogador não mexe nela
-  if (PL.mounted && HORSE.speed > 3 && TIME.t - CAM.lastLook > 1.6 && aim < .2) CAM.yaw = dampAng(CAM.yaw, HORSE.q.root.rotation.y, .9, rdt);
+  if (PL.mounted && HORSE.speed > 3 && TIME.t - CAM.lastLook > 1.2 && aim < .2) { CAM.yaw = dampAng(CAM.yaw, HORSE.q.root.rotation.y, 1.3, rdt); CAM.pitch = damp(CAM.pitch, -.10, .6, rdt); }
   const run = PL.mounted ? 0 : sstep(3.5, 6, PL.speed);
   let dist, off, hgt, fov;
-  if (PL.mounted) { dist = lerp(5.3, 2.5, aim); off = lerp(.35, .72, aim); hgt = lerp(1.95, 1.75, aim); fov = lerp(63 + sstep(8, 13, HORSE.speed) * 7, 62 / W.zoom, aim); }
+  if (PL.mounted) { const gl = sstep(7, 13, HORSE.speed); dist = lerp(4.9 + gl * .9, 2.5, aim); off = lerp(.55 - gl * .25, .72, aim); hgt = lerp(1.95 - gl * .15, 1.75, aim); fov = lerp(60 + gl * 13, 62 / W.zoom, aim); }
   else { dist = lerp(lerp(3.3, 3.9, run), 2.4, aim); off = lerp(.52, .78, aim); hgt = lerp(1.62, 1.6, aim); fov = lerp(62 + run * 5, 62 / W.zoom, aim); }
+  hgt -= .52 * (h.sneak || 0) + (VIVO.roll > 0 ? .45 : 0);
   if (PL.room) dist = Math.min(dist, 2.3);
   if (PL.sfOn) fov -= 5;
   if (!PL.a.alive) { dist = 4.8; off = 0; hgt = 1.0; fov = 55; CAM.pitch = damp(CAM.pitch, -.55, 1.5, rdt); CAM.yaw += rdt * .12; }
@@ -223,6 +226,8 @@ function updateCamera(rdt) {
   CAM.pivot.set(P.x, CAM.pivY, P.z);
   CAM.d = damp(CAM.d, dist, 7, rdt); CAM.o = damp(CAM.o, off, 7, rdt);
   camera.fov = damp(camera.fov, fov, 7, rdt); camera.updateProjectionMatrix();
+  // respiração da câmera, passada na corrida e galope
+  const gal = PL.mounted ? sstep(6, 13, HORSE.speed) : run * .6, bt = PL.mounted ? HORSE.q.cycle * TAU : h.phase * 2; CAM.pivot.y += Math.sin(bt) * .035 * gal + Math.sin(TIME.t * .9) * .006; CAM.bob = Math.sin(bt * .5) * .0045 * gal;
   // embriaguez: a câmera balança
   const sw = PL.drunk * .0035; const yaw = CAM.yaw + Math.sin(TIME.t * .9) * sw, pitch = CAM.pitch + Math.sin(TIME.t * 1.31) * sw * .6;
   const cp = Math.cos(pitch); CAM.fwd.set(Math.sin(yaw) * cp, Math.sin(pitch), Math.cos(yaw) * cp);
@@ -236,12 +241,13 @@ function updateCamera(rdt) {
   const want = Math.max(.35, Math.min(CAM.d, back));
   CAM.cur = want < CAM.cur ? want : damp(CAM.cur, want, 3.5, rdt);
   CAM.pos.copy(_pb).addScaledVector(_pc, CAM.cur);
+  h.root.visible = CAM.cur > 1.05 || !PL.a.alive; // câmera espremida contra uma parede: o corpo não tapa a tela
   const gy = groundY(CAM.pos.x, CAM.pos.z) + .3; if (CAM.pos.y < gy) CAM.pos.y = gy;
   // tremor e coice da arma
   CAM.shake = Math.max(0, CAM.shake - rdt * 2.2); CAM.kick = damp(CAM.kick, 0, 9, rdt);
   const s = CAM.shake * CAM.shake * .07, t = TIME.t * 37;
   camera.position.set(CAM.pos.x + Math.sin(t) * s, CAM.pos.y + Math.sin(t * 1.3 + 1) * s, CAM.pos.z + Math.cos(t * .9) * s);
-  _pd.copy(camera.position).add(CAM.fwd); camera.lookAt(_pd); camera.rotateX(CAM.kick);
+  _pd.copy(camera.position).add(CAM.fwd); camera.lookAt(_pd); camera.rotateX(CAM.kick); camera.rotateZ((CAM.bob || 0) + clamp(-(PL.mounted ? HORSE.q.turn * HORSE.speed * .004 : 0), -.05, .05));
   camera.updateMatrixWorld();
 }
 // raio da mira: do centro da tela para frente, pulando o trecho entre a câmera e o jogador
@@ -276,7 +282,7 @@ function playerFire() {
   if (PL.reloading) PL.reloading = false;
   PL.mag[k]--; PL.cool = W.rate; PL.lastShot = TIME.t; if (!PL.drawn) setDrawn(true); PL.drawT = 0; if (PL.aim < .5) PL.hipT = .9;
   const moving = sstep(.5, 4, PL.mounted ? HORSE.speed : PL.speed);
-  let spr = lerp(W.spread, W.aimSpread, sstep(.3, .9, PL.aim)) * (1 + moving * (PL.mounted ? 1.2 : 1.6)) + PL.drunk * .0009;
+  let spr = lerp(W.spread, W.aimSpread, sstep(.3, .9, PL.aim)) * (1 + moving * (PL.mounted ? 1.2 : 1.6)) + PL.drunk * .0009; if (VIVO.duck) spr *= .75;
   if (PL.sfOn) spr *= .35; if (PL.lock && PL.aim > .5 && W.pellets === 1) spr *= .8;
   const T = _pa.copy(AIM.point), mz = h.muzzleWorld(_pc), dir = _pd.subVectors(T, mz).normalize();
   let hit = false, kill = false, head = false;
@@ -380,7 +386,7 @@ function updateSF(rdt) {
     else if (!PL.sfFree) { PL.sf -= 9 * rdt; if (PL.sf <= 0) { PL.sf = 0; if (PL.marks.length) startVolley(); else endSN(); } }
     PL.heartT -= rdt; if (PL.heartT <= 0) { AUD.heart(); PL.heartT = .85; }
   } else PL.sf = Math.min(100, PL.sf + .5 * rdt);
-  TIME.scale = damp(TIME.scale, PL.sfOn ? .25 : 1, 8, rdt);
+  TIME.scale = damp(TIME.scale, timeTarget(), 8, rdt);
 }
 
 /* ---------- ações por quadro ---------- */
@@ -388,7 +394,7 @@ function playerActions(dt, rdt) {
   const h = PL.h, k = PL.weapon, W = WEAP[k], alive = PL.a.alive, pdt = PL.sfOn ? rdt * .8 : dt;
   PL.cool -= pdt; PL.switchT -= pdt; PL.hipT -= dt; PL.drawT += rdt; PL.hurtT += rdt;
   PL.drunk = Math.max(0, PL.drunk - .25 * rdt);
-  updateSF(rdt); updateSurvival(dt, rdt);
+  updateSF(rdt); updateSurvival(dt, rdt); vivoUpdate(dt, rdt);
   if (!alive) { PL.deadT += rdt; return; }
   for (const q of IN.q) {
     if (q === 'reload') startReload();
@@ -406,15 +412,15 @@ function playerActions(dt, rdt) {
     else if (q === 'track') trackerToggle();
   }
   // mira (com trava no alvo mais próximo no celular)
-  const want = IN.aim && PL.busy <= 0 && (!G.cineLock || G.duelFire);
+  const want = IN.aim && PL.busy <= 0 && VIVO.roll <= 0 && (!G.cineLock || G.duelFire);
   if (want && !PL.aimOn) { PL.aimOn = true; setDrawn(true); PL.lock = pickLock(IN.touch ? .62 : .14, !IN.touch); PL.lockT = TIME.t; }
   else if (!want && PL.aimOn) { PL.aimOn = false; PL.lock = null; }
   if (PL.aimOn) PL.drawT = 0;
   PL.aim = damp(PL.aim, PL.aimOn ? 1 : 0, 14, rdt);
-  if (PL.lock && (!PL.lock.alive || PL.lock.removed)) PL.lock = null;
+  if (PL.lock && (!PL.lock.alive || PL.lock.removed || PL.lock.surrender)) PL.lock = null;
   // tiro: toque = um disparo; segurar = cadência máxima da arma
   if (IN.firePress) PL.fireHeld = 0; if (IN.fire) PL.fireHeld += rdt;
-  if ((IN.firePress || (IN.fire && PL.fireHeld > .22)) && PL.busy <= 0 && (!G.cineLock || G.duelFire)) playerFire();
+  if ((IN.firePress || (IN.fire && PL.fireHeld > .22)) && PL.busy <= 0 && VIVO.roll <= 0 && (!G.cineLock || G.duelFire)) playerFire();
   // recarga bala a bala
   if (PL.reloading) {
     PL.reloadT -= pdt;

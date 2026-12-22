@@ -1,4 +1,4 @@
-CABRA MACHO — NO RASTRO DO CANGAÇO  (v1.2)
+CABRA MACHO — NO RASTRO DO CANGAÇO  (v2.0)
 ==========================================
 Sertão do Ceará, 1922–1938. Altivo Feitosa persegue o bando que levou sua família.
 Ramificação do engine de "Poeira Vermelha" (Three.js r128 em WebView), 100% offline.
@@ -12,7 +12,7 @@ Servir app/src/main/assets (python3 -m http.server) e abrir http://localhost:800
 Opções de URL: ?fps (quadros/s), ?god (invulnerável, para testes).
 
 CONTROLES
-PC: WASD anda · Shift corre · mouse olha / esquerdo atira / direito mira
+PC: WASD anda · Shift corre · Espaço rola · Z agacha · mouse olha / esquerdo atira / direito mira
     Q Sangue nos Olhos (marque alvos atirando, solte Q) · E interagir/investigar/montar
     F pressionar (Temor) · C Pouso na Caatinga · V rastro · 1–5 armas · R recarrega
     H carne de sol · J rapadura · G cantil · K raiz de umbuzeiro · Esc pausa
@@ -28,3 +28,14 @@ V   Grota Seca          — saídas bloqueadas, duelo final, escolha do desfecho
 Respeito (desconto de 25% nas bodegas, pistas grátis) x Temor (cabras hesitam,
 volantes te caçam) definem o final. Bodegas têm Truco, Porrinha e Tiro ao alvo.
 Detalhes técnicos: CABRA_MACHO.md
+
+NOVIDADES DA 2.0
+- Imagem refeita: luz HDR com brilho, raios de sol, sombra de contato e foco na mira; céu com nuvens; relevo com areia, barro rachado, trilhas e pedra; monólitos de granito; juazeiros, carnaúbas, mandacarus e capim ao vento.
+- Gente, cavalos e bichos remodelados, com chapéu de meia-lua, cartucheiras e embornais.
+- Rolar (Espaço / ROLAR) e agachar (Z / AGACHAR): agachado, o inimigo demora a ver você.
+- Encontros na estrada: tropeiro atacado, retirantes com sede, ladrão em fuga, duelo e onça-pintada.
+- Procurados na delegacia: escolha um cartaz, siga a estrela no mapa. Vivo paga mais.
+- Tempo muda: nublado, ventania e a rara chuva, que enche o cantil.
+- A cavalo, o Pé-Duro acompanha a estrada sozinho e atropela inimigo a galope.
+- Façanhas com prêmio em dinheiro (veja na pausa).
+- Se o aparelho engasgar: Pausa > Gráficos > leve.

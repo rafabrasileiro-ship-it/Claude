@@ -155,7 +155,7 @@ function npcShoot(a, moving) {
   const dir = _av4.sub(mz); const dist = dir.length(); dir.normalize();
   const pv = PL.mounted ? HORSE.speed : PL.speed;
   let err = (.042 + dist * .0007 + pv * .011 + (a.combatT < 1.6 ? .035 : 0)) * a.skill * W.err * (moving ? 1.8 : 1);
-  if (PL.room && !a.room) err *= 1.3;
+  if (PL.room && !a.room) err *= 1.3; err *= hardToHit();
   for (let i = 0; i < W.pellets; i++) {
     const d = spreadDir(dir, err, _ad);
     const s = traceShot(mz, d, W.range, _plt, a), end = _ae.copy(s.point);
@@ -202,7 +202,7 @@ function gunfireEvent(p, src) {
   for (const a of ACT) {
     if (!a.alive || a === src || a === PL.a) continue; const d = a.pos.distanceTo(p);
     if (a.role === 'civ' && d < 42) civScare(a, p);
-    else if (a.role === 'deer' && d < 75) deerFlee(a, p);
+    else if ((a.role === 'deer' || a.role === 'criacao') && d < 75) deerFlee(a, p);
     else if ((a.team === 'gang' || a.team === 'law') && a.hostile && a.st === 'idle' && d < 85) alertGroup(a);
     else if (a.role === 'keeper' && d < 20 && a.st === 'idle') a.scareT = rnd(4, 7);
   }
@@ -239,7 +239,7 @@ function aiEnemy(a, dt) {
     }
     h.gesture = a.gest; locomote(a, 0, 0, a.yawT, dt);
     if (a.hostile && P.alive) {
-      const R = PL.mounted && HORSE.speed > 7 ? 48 : 32;
+      const R = (PL.mounted && HORSE.speed > 7 ? 48 : VIVO.duck ? 13 : 32) * (1 - ENV.night * .3) * (1 - ENV.rain * .25) * (Math.abs(angDiff(h.yaw, face)) > 1.75 ? .45 : 1);
       if (a.sees && dist < R) { a.spotT += dt; if (a.spotT > .8) alertGroup(a); } else a.spotT = Math.max(0, a.spotT - dt * .5);
     }
     return;
@@ -348,7 +348,7 @@ function aiDeer(a, dt) {
     if (a.t <= 0) { a.st = 'graze'; a.t = rnd(4, 9); a.home.copy(p); q.alert = 0; }
     return;
   }
-  const noise = PL.a.alive ? (PL.mounted ? HORSE.speed * 2.6 : PL.speed * 3) : -99, R = 13 + noise;
+  const noise = a.role === 'criacao' ? (PL.a.alive ? (PL.mounted ? HORSE.speed : PL.speed) * 1.1 - 10 : -99) : VIVO.duck ? -5 : PL.a.alive ? (PL.mounted ? HORSE.speed * 2.6 : PL.speed * 3) : -99, R = 13 + noise;
   if (d < R) { a.spotT += dt; q.alert = 1; if (a.spotT > .45) deerFlee(a, P); }
   else { a.spotT = Math.max(0, a.spotT - dt); q.alert = d < R + 10 ? 1 : 0; }
   if (a.st === 'walk') {

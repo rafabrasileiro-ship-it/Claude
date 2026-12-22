@@ -16,3 +16,14 @@ Derivado do engine de Poeira Vermelha (scripts clássicos Three.js r128 comparti
 ## Testes
 Verificação headless (Playwright) dos cinco atos de ponta a ponta com `?god`; boot sem erros de console.
 Não validado em aparelho real: toque (botões POUSO/RASTRO), desempenho em celulares fracos.
+
+## Versão 2.0
+
+| Arquivo | Papel |
+|---|---|
+| `js/visual.js` | renderizador, texturas geradas na GPU, pós-processamento (AO, bloom, raios de sol, foco, FXAA) |
+| `js/flora.js` | vegetação da caatinga, capim na GPU, matacões e monólitos |
+| `js/corpos.js` | malhas contínuas de gente e bichos |
+| `js/vivo.js` | rolamento, agachar, clima, encontros, procurados, onça, façanhas e câmera |
+
+Níveis gráficos: 2 = tudo; 1 = sem AO, menos plantas (padrão no celular); 0 = sem pós-processamento. O modo automático baixa o nível abaixo de 38 quadros por segundo.

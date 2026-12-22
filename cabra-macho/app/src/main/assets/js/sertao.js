@@ -6,13 +6,7 @@ const SPOTS = {}; // pontos de interesse (pistas e cenas) preenchidos pelas fun�
 function caseCol() { return pick([0xe6d2b5, 0xd9c29a, 0xcfae84, 0xe8dcc4]); }
 function taipaHouse(x, z, ry, o = {}) { return building(Object.assign({ x, z, ry, w: 7, d: 6.5, h: 3.2, fh: 0, style: 'taipa', col: caseCol(), roof: pick([0x9a4a2c, 0x8a3e24, 0xa4552f]), props: true, doorCol: 0x2f5f7a, shutters: 0x2f5f7a, hr: 1.6 }, o)); }
 
-function monolith(x, z, hgt, rad, seed = 0) { // inselberg granítico: a "Pedra da Galinha Choca" é o maior
-  const F = new Frame(B, x, groundY(x, z) - 3, z, seed);
-  F.put('plain', 'fcone:9', 0x8a8478, 0, hgt * .5, 0, rad * 2, hgt, rad * 1.7, 0, 0, 0, { ao: false, uv: 10 });
-  F.put('plain', 'fcone:8', 0x7a7468, rad * .5, hgt * .32, rad * .3, rad * 1.4, hgt * .64, rad * 1.2, 0, 1, .06, { ao: false, uv: 10 });
-  F.put('plain', 'sph:10:6', 0x9a9486, -rad * .15, hgt * .88, 0, rad * 1.1, hgt * .3, rad * .9, 0, 0, 0, { ao: false, uv: 6 }); // o "bico" arredondado
-  addWallC(x, z, rad * .7, hgt);
-}
+function monolith(x, z, hgt, rad, seed = 0) { inselberg(x, z, hgt, rad, seed); addWallC(x, z, rad * .66, hgt); }
 
 function buildRail() {
   const x0 = RAIL_X;

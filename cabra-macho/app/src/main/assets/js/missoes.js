@@ -153,14 +153,14 @@ function fadeFlash() { const f = $('fade'); f.style.transition = 'none'; f.style
 
 /* ---------- reações aos tiros do jogador ---------- */
 function onActorHurt(a, src, zone) {
-  if (src !== PL.a) return;
+  if (src !== PL.a) return; if (a.role === 'viajante' && VIVO.enc && VIVO.enc.t !== 'duelo') { crime('assault', a); addResp(-6, 'agrediu um viajante'); }
   if (a.team === 'gang' || a.team === 'law') { if (a.st === 'idle' && a.hostile) alertGroup(a); PL.sf = Math.min(100, PL.sf + 4); }
   if (a.role === 'civ' || a.role === 'pilgrim') { if (a.role === 'civ') civScare(a, PL.a.pos); crime('assault', a); addResp(-6, 'agrediu um inocente'); }
   if (a.role === 'keeper' && a.st !== 'combat' && a !== G.robBanker) { a.scareT = 6; crime('assault', a); addResp(-6, 'agrediu um comerciante'); }
   if (a.role === 'deer') deerFlee(a, PL.a.pos);
   if (a.role === 'law' && !a.hostile) crime('assault', a);
   // cangaceiro ferido pode largar a arma e se render: poupe (Respeito) ou execute (Temor)
-  if (a.role === 'bandit' && !a.mission && a.alive && !a.surrender && a.hp < a.maxHp * .26 && Math.random() < .4) {
+  if (a.role === 'bandit' && !a.mission && a.alive && !a.surrender && a.hp < a.maxHp * (a.wantedMan ? .34 : .26) && Math.random() < (a.wantedMan ? .75 : .4)) {
     a.surrender = true; a.role = 'surrender'; a.hostile = false; a.st = 'idle'; a.weapon = null; a.h.equip(null, GUNS); a.h.aim = 0; a.h.gesture = 'handsUp'; a.hesT = 0;
     HUD.toast('Um cabra largou a arma e se rendeu.');
   }
@@ -169,7 +169,9 @@ function onActorHurt(a, src, zone) {
 }
 function onActorKilled(a, src, zone) {
   if (src !== PL.a) { if (MIS.d && MIS.d.onKilled) MIS.d.onKilled(a, src, zone); return; }
-  if (a.team === 'gang') { G.kills++; PL.sf = Math.min(100, PL.sf + (zone === 'head' ? 22 : 12)); addTemor(.9); }
+  vivoKill(a, zone); if (a.role === 'onca') PL.sf = Math.min(100, PL.sf + 10); else if (a.role === 'criacao') { addResp(-3, 'matou criação alheia'); }
+  else if (a.role === 'viajante') { if (!VIVO.enc || VIVO.enc.t !== 'duelo') { crime('murder', a); addResp(-14, 'matou um viajante'); addTemor(8); } }
+  else if (a.team === 'gang') { G.kills++; PL.sf = Math.min(100, PL.sf + (zone === 'head' ? 22 : 12)); addTemor(.9); }
   else if (a.role === 'law') { crime('lawkill', a); PL.sf = Math.min(100, PL.sf + 8); addTemor(1.5); }
   else if (a.surrender) { addTemor(6, 'matou quem se rendeu'); addResp(-6); }
   else if (a === G.robBanker) { G.robBanker = null; gainLoot(1000, 'Você esvaziou o cofre.'); }
@@ -231,11 +233,11 @@ const SHOP_LABEL = { BAR: 'Balcão da bodega', HOTEL: 'Balcão da pousada', 'ARM
 function updateContext() {
   let c = null; const P = PL.a;
   if (P.alive && !PL.mounted && PL.busy <= 0 && !G.cineLock) {
-    c = typeof campContext === 'function' ? campContext() : null;
+    c = typeof campContext === 'function' ? campContext() : null; if (!c) c = vivoContext();
     const r = PL.room;
     if (!c && r && r.keeperA && r.keeperA.alive && r.keeperA.st !== 'combat' && Math.hypot(P.pos.x - r.counter.x, P.pos.z - r.counter.z) < 2.6)
       c = { label: SHOP_LABEL[r.type] || 'Balcão', btn: 'BALCÃO', fn: () => openShop(r) };
-    if (!c) for (const a of ACT) if (a.surrender && a.alive && flat(a.pos, P.pos) < 2.8) {
+    if (!c) for (const a of ACT) if (a.surrender && !a.wantedMan && a.alive && flat(a.pos, P.pos) < 2.8) {
       c = { label: 'Poupar o rendido', label2: 'Executar', btn: 'POUPAR', fn: () => spareCabra(a), fn2: () => { killActor(a, _av.set(Math.sin(CAM.yaw), 0, Math.cos(CAM.yaw)), 'torso', PL.a); } }; break;
     }
     if (!c) for (const a of ACT) if (a.role === 'deer' && !a.alive && !a.skinned && a.deadT > .6 && flat(a.pos, P.pos) < 2.6) { c = { label: 'Esfolar o veado', btn: 'ESFOLAR', fn: () => skinDeer(a) }; break; }
@@ -304,7 +306,7 @@ function shopItems(r) {
     case 'XERIFE':
       it('Receber recompensas', `${G.kills} cabra${G.kills === 1 ? '' : 's'} abatido${G.kills === 1 ? '' : 's'} × Rs 20.`, -20 * G.kills, () => G.kills > 0, () => { G.kills = 0; });
       if (LAW.bounty > 0) it('Pagar a multa pela sua cabeça', 'Limpa seu nome com a volante.', LAW.bounty, () => true, () => { LAW.bounty = 0; HUD.toast('Seu nome está limpo.'); });
-      else it('Quadro de procurados', 'Nenhuma recompensa pela sua cabeça. Por enquanto.', 0, () => false, null, '—');
+      else sheriffItems(it);
       break;
     case 'BARBEARIA':
       it('Bigode novo', 'Corta e tinge o bigode de outra cor.', 5, () => true, () => { G.must = ((G.must || 0) + 1) % MUST.length; rebuildHero(); HUD.toast('Bigode novo, homem novo.'); });

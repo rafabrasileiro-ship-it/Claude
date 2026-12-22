@@ -25,9 +25,9 @@ class Particles {
         #include <fog_pars_fragment>
         void main(){ float r = length(gl_PointCoord - .5) * 2.; float a = vA * (1. - smoothstep(${additive ? '.0' : '.35'}, 1., r)); if (a < .004) discard;
           gl_FragColor = vec4(vC, a);
+          #include <fog_fragment>
           #include <tonemapping_fragment>
           #include <encodings_fragment>
-          #include <fog_fragment>
         }`,
       fog: true, transparent: true, depthWrite: false, blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending,
     });
@@ -137,7 +137,7 @@ const DECAL = (() => {
   });
   tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3).setUsage(THREE.DynamicDrawUsage)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2).setUsage(THREE.DynamicDrawUsage)); g.setIndex(idx);
-  const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }));
+  const m = new THREE.Mesh(g, new THREE.MeshPhongMaterial({ specular: 0, map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }));
   m.frustumCulled = false; m.renderOrder = 1; scene.add(m);
   let next = 0; const t1 = new V3(), t2 = new V3(), up = new V3();
   return {

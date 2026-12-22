@@ -206,7 +206,7 @@ campContext = function () { // eslint-disable-line no-func-assign
 };
 function blockExit(e) {
   const F = new Frame(B, e[0], groundY(e[0], e[1]), e[1], 0);
-  const g = new THREE.Group(); const mat = new THREE.MeshLambertMaterial({ color: 0x6a5a4a });
+  const g = new THREE.Group(); const mat = new THREE.MeshPhongMaterial({ color: 0x6a5a4a });
   for (let i = 0; i < 7; i++) { const m = new THREE.Mesh(new THREE.DodecahedronGeometry(1.4 + (i % 3) * .3, 0), mat); m.position.set((i - 3) * 1.8, .9, (i % 2) * .5); m.rotation.set(i, i * 2, 0); m.castShadow = true; g.add(m); }
   g.position.set(e[0], groundY(e[0], e[1]), e[1]); scene.add(g); MIS.meshes.push(g); addWall(e[0] - 7, e[0] + 7, e[1] - 1.6, e[1] + 1.6, 3.5, null, 'rock');
 }

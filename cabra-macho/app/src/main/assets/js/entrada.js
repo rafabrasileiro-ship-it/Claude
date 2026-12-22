@@ -53,6 +53,8 @@ function initInput() {
   btn('bHeal', () => IN.q.add('heal'));
   btn('bCtx', () => IN.q.add('ctx'));
   btn('bCamp', () => IN.q.add('camp'));
+  btn('bRoll', () => IN.q.add('roll'));
+  btn('bDuck', () => IN.q.add('duck'));
   btn('bTrack', () => IN.q.add('track'));
   btn('pauseB', () => IN.q.add('pause'));
   // ---- mouse ----
@@ -73,7 +75,7 @@ function initInput() {
   game.addEventListener('contextmenu', e => e.preventDefault());
   // ---- teclado ----
   const moveKeys = { KeyW: 1, ArrowUp: 1, KeyS: 1, ArrowDown: 1, KeyA: 1, ArrowLeft: 1, KeyD: 1, ArrowRight: 1, Space: 1 };
-  const acts = { KeyR: 'reload', KeyQ: 'sf', KeyE: 'horse', KeyF: 'ctx2', KeyH: 'heal', KeyV: 'track', KeyG: 'drink', KeyC: 'camp', KeyX: 'weapon', KeyJ: 'eat', KeyK: 'raiz', Digit1: 'w:rifle', Digit2: 'w:revolver', Digit3: 'w:mauser', Digit4: 'w:shotgun', Digit5: 'w:peixeira', Escape: 'pause', KeyP: 'pause' };
+  const acts = { KeyR: 'reload', KeyQ: 'sf', KeyE: 'horse', KeyF: 'ctx2', KeyH: 'heal', KeyV: 'track', KeyG: 'drink', KeyC: 'camp', KeyX: 'weapon', KeyJ: 'eat', KeyK: 'raiz', Space: 'roll', KeyZ: 'duck', ControlLeft: 'duck', Digit1: 'w:rifle', Digit2: 'w:revolver', Digit3: 'w:mauser', Digit4: 'w:shotgun', Digit5: 'w:peixeira', Escape: 'pause', KeyP: 'pause' };
   window.addEventListener('keydown', e => {
     if (moveKeys[e.code]) e.preventDefault();
     if (e.repeat) return;

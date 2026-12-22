@@ -90,107 +90,8 @@ const HUM_DEF = {
   coat: ['hips', 0, 1.0, -.05],
 };
 const LOOK_DEF = { skin: 0xc68a62, hair: 0x2a1a10, shirt: 0xd8cbb0, pants: 0x4a3a2c, boots: 0x3a2416, hat: 0x6b4a2c, hatType: 'cowboy', band: 0x2a1a10, belt: true, wide: 1 };
-// peças do chapéu: [geo, cor, x, y, z, sx, sy, sz, rx, ry, rz]
-function hatParts(L) {
-  const c = L.hat, dk = mixHex(c, 0x000000, .35), b = L.band, T = L.hatType;
-  if (T === 'cowboy') return [['cyl:0.5:0.5:16', c, 0, 1.815, -.005, .47, .024, .43], ['box', c, .205, 1.833, -.005, .09, .02, .3, 0, 0, .45], ['box', c, -.205, 1.833, -.005, .09, .02, .3, 0, 0, -.45],
-    ['cyl:0.42:0.5:10', c, 0, 1.895, -.005, .25, .15, .235], ['box', dk, 0, 1.968, -.005, .035, .03, .16], ['cyl:0.5:0.5:10', b, 0, 1.842, -.005, .255, .032, .24]];
-  if (T === 'couro') return [['cyl:0.5:0.5:16', c, 0, 1.815, -.005, .46, .022, .4], ['box', c, .22, 1.87, -.005, .1, .02, .3, 0, 0, .95], ['box', c, -.22, 1.87, -.005, .1, .02, .3, 0, 0, -.95],
-    ['cyl:0.45:0.5:12', c, 0, 1.885, -.005, .26, .13, .22], ['cyl:0.5:0.5:12', dk, 0, 1.835, -.005, .265, .03, .23], ['sph:5:3', 0xe0c050, 0, 1.925, .125, .05, .05, .02], ['sph:5:3', 0xe0c050, .17, 1.86, .1, .035, .035, .02], ['sph:5:3', 0xe0c050, -.17, 1.86, .1, .035, .035, .02]];
-  if (T === 'palha') return [['cyl:0.5:0.5:16', c, 0, 1.81, 0, .52, .02, .5], ['cyl:0.42:0.5:10', c, 0, 1.87, 0, .24, .1, .24], ['cyl:0.5:0.5:10', b, 0, 1.84, 0, .25, .025, .25]];
-  if (T === 'kepi') return [['cyl:0.5:0.5:14', c, 0, 1.85, 0, .24, .1, .25], ['box', dk, 0, 1.805, .15, .22, .02, .1], ['cyl:0.5:0.5:12', b, 0, 1.835, 0, .245, .025, .255]];
-  if (T === 'flat') return [['cyl:0.5:0.5:16', c, 0, 1.815, 0, .45, .022, .43], ['cyl:0.48:0.5:12', c, 0, 1.88, 0, .23, .12, .23], ['cyl:0.5:0.5:12', b, 0, 1.835, 0, .235, .03, .235]];
-  if (T === 'bowler') return [['sph:10:6', c, 0, 1.85, 0, .22, .19, .235], ['cyl:0.5:0.5:14', c, 0, 1.812, 0, .3, .022, .31], ['cyl:0.5:0.5:12', b, 0, 1.83, 0, .225, .03, .24]];
-  if (T === 'sombrero') return [['cyl:0.5:0.5:18', c, 0, 1.82, 0, .8, .03, .8], ['tor:0.12:4:18', c, 0, 1.835, 0, .8, .8, .5, HP], ['cyl:0.3:0.5:10', c, 0, 1.96, 0, .27, .29, .27], ['cyl:0.5:0.5:10', b, 0, 1.85, 0, .27, .04, .27]];
-  if (T === 'bonnet') return [['sph:10:6', c, 0, 1.76, -.025, .25, .22, .26], ['cyl:0.5:0.5:12', c, 0, 1.79, .1, .3, .02, .18, -.55], ['box', b, 0, 1.78, -.13, .2, .05, .05]];
-  return [];
-}
-function buildHumanGeo(L, I) {
-  const G = new SkinGeo(), W = L.wide || 1;
-  const P = (key, col, x, y, z, sx, sy, sz, w, rx = 0, ry = 0, rz = 0, o) => G.add(key, col, mtx(x, y, z, rx, ry, rz, sx, sy, sz), w, o);
-  const sleeve = L.sleeve || L.coat || L.shirt, torso = L.shirt;
-  // pernas e botas
-  for (const s of [-1, 1]) {
-    const x = .1 * s, TH = I[s < 0 ? 'thighR' : 'thighL'], SH = I[s < 0 ? 'shinR' : 'shinL'], FT = I[s < 0 ? 'footR' : 'footL'];
-    P('cyl:0.5:0.42:8', L.pants, x, .715, 0, .155 * W, .46, .16, seg(TH, I.hips, SH, x, .93, 0, x, .5, 0));
-    P('cyl:0.5:0.38:8', L.pants, x, .31, 0, .12, .43, .125, seg(SH, TH, FT, x, .5, 0, x, .085, 0));
-    P('cyl:0.5:0.47:8', L.boots, x, .205, .005, .13, .27, .14, seg(SH, null, FT, x, .5, 0, x, .085, 0, .2, .86));
-    P('box', L.boots, x, .052, .05, .105, .1, .26, FT); P('box', 0x1a100a, x, .012, .055, .11, .026, .27, FT, 0, 0, 0, { jit: 0 });
-    if (L.spurs) P('tor:0.2:4:8', 0xb8a888, x, .07, -.095, .07, .07, .07, FT, 0, HP);
-  }
-  // tronco
-  P('cyl:0.5:0.5:8', L.pants, 0, .965, 0, .35 * W, .2, .23, I.hips);
-  P('cyl:0.5:0.5:8', torso, 0, 1.15, 0, .33 * W, .27, .21, seg(I.spine, I.hips, I.chest, 0, 1.0, 0, 0, 1.32, 0));
-  P('cyl:0.5:0.44:8', torso, 0, 1.37, 0, .4 * W, .28, .24, I.chest);
-  for (const s of [-1, 1]) P('sph:8:6', sleeve, s * .185, 1.44, 0, .15, .14, .15, () => [[I[s < 0 ? 'armR' : 'armL'], .55], [I.chest, .45]]);
-  P('cyl:0.5:0.5:8', L.skin, 0, 1.545, .005, .1, .14, .1, seg(I.neck, I.chest, I.head, 0, 1.48, 0, 0, 1.62, 0));
-  // cabeça
-  P('sph:12:9', L.skin, 0, 1.7, .012, .205, .25, .225, I.head);
-  P('box', L.skin, 0, 1.617, .035, .14, .07, .13, I.head);
-  P('box', mixHex(L.skin, 0x000000, .12), 0, 1.69, .124, .035, .055, .045, I.head);
-  for (const s of [-1, 1]) {
-    P('box', 0x1a1410, s * .046, 1.715, .118, .032, .018, .008, I.head, 0, 0, 0, { jit: 0 });
-    P('box', L.hair, s * .046, 1.737, .117, .05, .012, .01, I.head);
-    P('sph:6:4', L.skin, s * .105, 1.7, 0, .03, .065, .045, I.head);
-  }
-  if (!L.bald) P('sph:10:6', L.hair, 0, 1.745, -.018, .218, .2, .228, I.head);
-  if (L.female) P('box', L.hair, 0, 1.58, -.085, .2, .3, .07, I.head);
-  if (L.must) { P('box', L.must, 0, 1.651, .116, .13, .026, .03, I.head); for (const s of [-1, 1]) P('box', L.must, s * .064, 1.632, .113, .028, .05, .022, I.head); }
-  if (L.beard) P('box', L.beard, 0, 1.6, .075, .155, .1, .1, I.head);
-  if (L.mask) { P('box', L.mask, 0, 1.63, .03, .224, .118, .21, I.head); P('cone:3', L.mask, 0, 1.555, .1, .15, .1, .04, I.head, Math.PI); }
-  if (L.scarf && !L.poncho) { P('cyl:0.5:0.5:8', L.scarf, 0, 1.52, 0, .15, .05, .15, I.neck); P('cone:3', L.scarf, 0, 1.47, .075, .11, .1, .03, I.chest, Math.PI); }
-  if (L.bandolier) { // cartucheiras cruzadas no peito
-    for (const sd of [-1, 1]) { P('box', L.bandolier, 0, 1.3, .105, .075, .62, .035, I.chest, 0, 0, sd * .62); for (let k = -2; k <= 2; k++) P('box', 0xc9a227, k * .062 * sd, 1.3 + k * .075, .13, .03, .045, .02, I.chest, 0, 0, sd * .62, { jit: 0 }); }
-  }
-  if (L.glasses) for (const sd of [-1, 1]) P('cyl:0.5:0.5:10', 0x1a1a1a, sd * .06, 1.715, .126, .06, .01, .06, I.head, HP);
-  // braços
-  for (const s of [-1, 1]) {
-    const x = .2 * s, AR = I[s < 0 ? 'armR' : 'armL'], FO = I[s < 0 ? 'foreR' : 'foreL'], HA = I[s < 0 ? 'handR' : 'handL'];
-    P('cyl:0.5:0.42:8', sleeve, x, 1.295, 0, .12, .32, .125, seg(AR, I.chest, FO, x, 1.44, 0, x, 1.15, 0));
-    P('cyl:0.46:0.38:8', sleeve, x, 1.025, 0, .105, .285, .105, seg(FO, AR, HA, x, 1.15, 0, x, .89, 0));
-    P('box', L.glove || L.skin, x, .826, .008, .07, .14, .09, HA); P('box', L.glove || L.skin, x - s * .012, .86, .052, .03, .07, .035, HA);
-  }
-  // roupas
-  if (L.vest) {
-    const w = seg(I.chest, I.spine, null, 0, 1.2, 0, 0, 1.42, 0, .6), vz = L.coat ? .143 : .118, vs = L.coat ? .07 : .098;
-    for (const s of [-1, 1]) { P('box', L.vest, s * vs, 1.3, vz, L.coat ? .13 : .18, .33, .026, w); P('box', mixHex(L.vest, 0x000000, .3), s * .05, 1.4, vz + .012, .03, .14, .01, I.chest, 0, 0, s * .4); }
-    if (!L.coat) P('box', L.vest, 0, 1.3, -.118, .37, .33, .026, w);
-    for (let k = 0; k < 3; k++) P('box', 0xc9a227, .02, 1.22 + k * .07, vz + .015, .015, .015, .01, w, 0, 0, 0, { jit: 0 });
-  }
-  if (L.apron) P('box', L.apron, 0, 1.08, .128, .3, .5, .02, seg(I.spine, I.hips, I.chest, 0, .85, 0, 0, 1.35, 0));
-  if (L.badge) for (const r of [0, .785]) P('box', 0xd8b440, .1, 1.39, L.vest ? .137 : .126, .05, .05, .01, I.chest, 0, 0, r, { jit: 0 });
-  if (L.coat) {
-    P('cyl:0.5:0.44:8', L.coat, 0, 1.37, 0, .425 * W, .3, .262, I.chest);
-    P('cyl:0.5:0.5:8', L.coat, 0, 1.14, 0, .36 * W, .27, .235, seg(I.spine, I.hips, I.chest, 0, 1.0, 0, 0, 1.32, 0));
-    P('cyl:0.72:1:10', L.coat, 0, .73, -.012, .32 * W, .64, .255, I.coat);
-    P('box', mixHex(L.coat, 0x000000, .2), 0, 1.5, -.06, .32, .1, .15, I.chest, -.3);
-  }
-  if (L.poncho) {
-    const top = .184, bot = .46, y0 = 1.515, H = .52, r = y => top + (bot - top) * (y0 - y) / H;
-    P('cyl:0.4:1:10', L.poncho, 0, y0 - H / 2, 0, bot * W, H, bot * .72, I.chest);
-    const band = (ya, yb, col) => { const ra = r(ya) * 1.012, rb = r(yb) * 1.012; P(`cyl:${(ra / rb).toFixed(3)}:1:10`, col, 0, (ya + yb) / 2, 0, rb * W, ya - yb, rb * .72, I.chest, 0, 0, 0, { jit: 0 }); };
-    if (L.stripe) { band(1.105, 1.06, L.stripe); band(1.04, 1.025, L.stripe2 || L.stripe); }
-    P('cyl:0.5:0.5:10', L.poncho, 0, 1.52, 0, .2, .05, .16, I.chest);
-    if (L.scarf) P('cone:3', L.scarf, 0, 1.47, .1, .12, .1, .03, I.chest, Math.PI);
-  }
-  if (L.dress) { P('cyl:0.42:1:12', L.dress, 0, .6, 0, .44, 1.0, .4, I.coat); P('cyl:0.5:0.5:10', mixHex(L.dress, 0xffffff, .25), 0, .11, 0, .44, .05, .4, I.coat); }
-  if (L.belt) {
-    P('cyl:0.5:0.5:10', 0x3a2414, 0, .915, 0, .372 * W, .055, .245, I.hips); P('box', 0xc9a227, 0, .915, .125, .05, .04, .01, I.hips, 0, 0, 0, { jit: 0 });
-    P('box', 0x4a2a16, -.218, .82, .02, .05, .2, .1, I.hips);
-    for (let k = 0; k < 6; k++) P('box', 0xc9a227, .05 + k * .028, .915, .122 - k * .008, .012, .03, .01, I.hips, 0, -.1 * k, 0, { jit: 0 });
-  }
-  for (const h of hatParts(L)) P(h[0], h[1], h[2], h[3], h[4], h[5], h[6], h[7], I.hat, h[8] || 0, h[9] || 0, h[10] || 0);
-  return G.geometry();
-}
-// chapéu solto (quando voa da cabeça)
-function makeLooseHat(L) {
-  const b = new Batch();
-  for (const h of hatParts(L)) b.add(unitGeo(h[0]), mtx(h[2], h[3] - 1.84, h[4], h[8] || 0, h[9] || 0, h[10] || 0, h[5], h[6], h[7]), lin(h[1]), { ao: false });
-  const m = b.mesh(MAT.plain, true, false); m.matrixAutoUpdate = true; return m;
-}
-
-const HUM_MAT = new THREE.MeshLambertMaterial({ vertexColors: true, skinning: true, map: TEX.grain });
-const QUAD_MAT = new THREE.MeshLambertMaterial({ vertexColors: true, skinning: true, map: TEX.grain });
+const HUM_MAT = litMat({ skinning: true, specular: 0x070605, shininess: 14 }, 'cloth', .55);
+const QUAD_MAT = litMat({ skinning: true, specular: 0x0e0b08, shininess: 18 }, 'cloth', .3);
 
 // pega das armas no referencial do peito: [x, y, z, rx, ry, rz]; esquerda = mão de apoio no referencial da arma
 const GRIP = {
@@ -270,6 +171,8 @@ class Human {
     E.shinR.x = mv * foot * (K * Math.pow(Math.max(0, -cp), 1.3) + .08 + .22 * run);
     E.footL.x = -.55 * (E.thighL.x + E.shinL.x) + .35 * Math.max(0, E.thighL.x) * (1 - Math.max(0, cp));
     E.footR.x = -.55 * (E.thighR.x + E.shinR.x) + .35 * Math.max(0, E.thighR.x) * (1 - Math.max(0, -cp));
+    const sk = (this.sneak || 0) * foot * (this.dead ? 0 : 1); // passo agachado: joelhos dobrados, passada curta
+    if (sk > .01) { hy -= .30 * sk; hz -= .06 * sk; E.thighL.x = E.thighL.x * (1 - sk * .35) - 1.02 * sk; E.thighR.x = E.thighR.x * (1 - sk * .35) - .82 * sk; E.shinL.x += 1.5 * sk; E.shinR.x += 1.42 * sk; E.footL.x -= .48 * sk; E.footR.x -= .58 * sk; }
     const c2 = Math.cos(2 * p);
     hy += mv * foot * (lerp(.022, -.05, run) * c2 - .045 * run);
     hx += -.025 * cp * mv * foot * (1 - run * .6);
@@ -277,7 +180,7 @@ class Human {
     // inclinação: para a frente com a velocidade e o impulso, para o lado nas curvas
     this.lean = damp(this.lean, clamp(-this.turn * v * .05, -.38, .38) * foot, 6, dt);
     const fwd = (lerp(.03, .2, run) * mv + clamp(this.accel * .03, -.12, .15)) * foot;
-    E.spine.x = fwd * .5; E.chest.x = fwd * .5; E.hips.z += this.lean * .55; E.spine.z = this.lean * .45;
+    E.spine.x = fwd * .5 + .34 * sk; E.chest.x = fwd * .5 + .12 * sk; E.head.x -= .34 * sk; E.hips.z += this.lean * .55; E.spine.z = this.lean * .45;
     E.spine.y = (.08 * sp * mv - hipYaw * .45) * foot; E.chest.y = (.1 * sp * mv - hipYaw * .55) * foot;
     // braços balançando ao contrário das pernas
     const AA = A * .85;
@@ -333,11 +236,17 @@ class Human {
       E.armL.z = .5 * l + 1.0 * down; E.armR.z = -.5 * l - 1.0 * down; E.armL.x = back * .6 * down; E.armR.x = back * .4 * down; E.foreL.x = -.5 * l; E.foreR.x = -.3 * l;
       E.spine.x = -back * .2 * l * (1 - down); E.head.x = -back * .4 * down; E.head.y = .5 * down; this.aim = 0;
     }
+    // ---- rolamento: corpo encolhido girando sobre o ombro ----
+    if (this.roll > 0 && !this.dead) {
+      const r = this.roll, t = sstep(0, .18, r) * sstep(1, .8, r), a = sstep(.02, .92, r) * TAU, q = .36 + .08 * (1 - Math.cos(a));
+      E.thighL.x = lerp(E.thighL.x, -2.1, t); E.thighR.x = lerp(E.thighR.x, -1.9, t); E.shinL.x = lerp(E.shinL.x, 2.2, t); E.shinR.x = lerp(E.shinR.x, 2.1, t); E.spine.x += .75 * t; E.chest.x += .5 * t; E.head.x += .55 * t; E.armL.x = lerp(E.armL.x, -1.5, t); E.armR.x = lerp(E.armR.x, -1.4, t); E.foreL.x = lerp(E.foreL.x, -1.5, t); E.foreR.x = lerp(E.foreR.x, -1.5, t);
+      this.body.quaternion.setFromAxisAngle(_gp.set(1, 0, 0), a); this.body.position.set(0, (q - (.98) * Math.cos(a)) * t + (1 - t) * 0, -.98 * Math.sin(a) * t); this.rolled = true;
+    } else if (this.rolled && !this.dead) { this.rolled = false; this.body.quaternion.identity(); this.body.position.set(0, 0, 0); }
     // ---- aplica ----
     for (const k in E) B[k].quaternion.setFromEuler(E[k]);
     B.hips.position.set(R.hips.x + hx, R.hips.y + hy, R.hips.z + hz);
     // ---- arma na mão com IK ----
-    if (this.weapon && this.drawn > .5 && !this.dead) this.solveArms(dt);
+    if (this.weapon && this.drawn > .5 && !this.dead && !(this.roll > 0)) this.solveArms(dt);
   }
   solveArms(dt) {
     const G = GRIP[this.weapon], B = this.B; this.root.updateMatrixWorld(true);
@@ -375,58 +284,6 @@ const QUAD_DEF = {
   upBR: ['body', -.2, 1.24, -.66], loBR: ['upBR', -.2, .72, -.76], hfBR: ['loBR', -.2, .2, -.7],
 };
 const LEGS = ['FL', 'FR', 'BL', 'BR'];
-function buildQuadGeo(L, I) {
-  const G = new SkinGeo(), D = QUAD_DEF, deer = L.kind === 'deer', C = L.coat, pts = L.points || C;
-  const P = (key, col, x, y, z, sx, sy, sz, w, rx = 0, ry = 0, rz = 0, o) => G.add(key, col, mtx(x, y, z, rx, ry, rz, sx, sy, sz), w, o);
-  const belly = L.belly || C;
-  // corpo
-  P('sph:12:8', C, 0, 1.36, -.02, deer ? .5 : .64, deer ? .56 : .66, deer ? 1.45 : 1.55, I.body, 0, 0, 0, { dark: -.12, y0: 1.2, y1: 1.7 });
-  P('sph:10:8', C, 0, 1.33, .58, deer ? .44 : .56, deer ? .56 : .64, deer ? .5 : .6, I.body);
-  P('sph:10:8', C, 0, 1.42, -.6, deer ? .48 : .62, deer ? .54 : .62, deer ? .56 : .66, I.body);
-  if (deer) P('sph:10:6', belly, 0, 1.2, 0, .4, .3, 1.2, I.body);
-  // pescoço
-  const n0 = [0, 0, 1.42, .6], n1 = [0, 0, 2.06, 1.05], na = alignRx(n0, n1), nl = Math.hypot(n1[2] - n0[2], n1[3] - n0[3]);
-  P('cyl:0.55:1:8', C, 0, (n0[2] + n1[2]) / 2, (n0[3] + n1[3]) / 2, deer ? .2 : .3, nl + .12, deer ? .28 : .42, seg(I.neck, I.body, I.head, 0, n0[2], n0[3], 0, n1[2], n1[3], .3, .75), na);
-  if (!deer) P('box', L.mane, 0, 1.84, .7, .07, nl + .1, .1, seg(I.neck, I.body, I.head, 0, n0[2], n0[3], 0, n1[2], n1[3], .3, .75), na);
-  else P('box', belly, 0, 1.64, .92, .12, .45, .1, I.neck, na);
-  // cabeça
-  const hc = deer ? [0, 1.98, 1.27] : [0, 1.94, 1.29];
-  P('cyl:0.62:1:8', C, hc[0], hc[1], hc[2], deer ? .17 : .22, deer ? .5 : .6, deer ? .22 : .3, I.head, 2.214);
-  P('sph:8:6', L.muzzle || mixHex(C, 0x000000, .4), 0, deer ? 1.8 : 1.76, deer ? 1.48 : 1.5, deer ? .12 : .19, deer ? .12 : .17, deer ? .16 : .22, I.head);
-  for (const s of [-1, 1]) {
-    P('cone:4', C, s * (deer ? .1 : .07), 2.22, 1.06, deer ? .1 : .07, deer ? .2 : .16, .05, I.head, 0, 0, -s * (deer ? .7 : .15));
-    P('sph:6:4', 0x111111, s * (deer ? .09 : .105), 2.0, 1.22, .04, .05, .05, I.head, 0, 0, 0, { jit: 0 });
-  }
-  if (L.blaze) P('box', 0xf0ece0, 0, 1.97, 1.36, .07, .03, .42, I.head, 2.214 - HP);
-  if (!deer) P('box', L.mane, 0, 2.17, 1.12, .08, .12, .1, I.head);
-  if (L.antlers) for (const s of [-1, 1]) {
-    P('cyl:0.6:1:5', 0xd8c8a0, s * .1, 2.36, 1.02, .04, .34, .04, I.head, -.3, 0, -s * .5);
-    P('cyl:0.6:1:5', 0xd8c8a0, s * .2, 2.56, .92, .035, .3, .035, I.head, -.6, 0, -s * .2);
-    P('cyl:0.5:1:5', 0xd8c8a0, s * .18, 2.5, 1.1, .03, .2, .03, I.head, .5, 0, -s * .3);
-  }
-  // cauda
-  if (deer) P('box', 0xf4f0e8, 0, 1.42, -.98, .12, .18, .06, I.tail, .4);
-  else P('cyl:0.3:1:6', L.mane, 0, 1.1, -.96, .2, .9, .13, I.tail, .2);
-  // pernas
-  for (const k of LEGS) {
-    const front = k[0] === 'F', a = D['up' + k], b = D['lo' + k], c = D['hf' + k], up = I['up' + k], lo = I['lo' + k], hf = I['hf' + k];
-    const ul = Math.hypot(a[2] - b[2], a[3] - b[3]), ll = Math.hypot(b[2] - c[2], b[3] - c[3]);
-    const uw = deer ? (front ? .1 : .14) : (front ? .2 : .27), ud = deer ? (front ? .13 : .2) : (front ? .26 : .36), lw = deer ? .05 : .1;
-    P(front ? 'cyl:0.5:0.36:8' : 'cyl:0.5:0.3:8', C, a[1], (a[2] + b[2]) / 2 + .04, (a[3] + b[3]) / 2, uw, ul + .12, ud, seg(up, I.body, lo, a[1], a[2], a[3], b[1], b[2], b[3], .25, .82), alignRx(b, a));
-    P('cyl:0.5:0.42:8', L.sock && L.sock.includes(k) ? 0xf0ece0 : pts, b[1], (b[2] + c[2]) / 2, (b[3] + c[3]) / 2, lw, ll + .05, lw * 1.1, seg(lo, up, hf, b[1], b[2], b[3], c[1], c[2], c[3], .2, .8), alignRx(c, b));
-    P('sph:6:4', pts, c[1], c[2] + .03, c[3], lw * 1.25, lw * 1.2, lw * 1.3, () => [[hf, .5], [lo, .5]]);
-    P('cyl:0.42:0.52:8', deer ? 0x2a2420 : 0x2a2420, c[1], .1, c[3] + .01, deer ? .07 : .15, .2, deer ? .08 : .16, hf);
-  }
-  // arreios
-  if (L.saddle) {
-    P('box', L.blanket, 0, 1.74, .02, .72, .04, .82, I.body); P('box', mixHex(L.blanket, 0xffffff, .35), 0, 1.745, .02, .74, .02, .2, I.body, 0, 0, 0, { jit: 0 });
-    P('box', 0x5a3420, 0, 1.79, .02, .52, .1, .62, I.body); P('box', 0x4a2a18, 0, 1.87, -.24, .44, .13, .1, I.body); P('cyl:0.5:0.5:6', 0x4a2a18, 0, 1.9, .28, .06, .15, .06, I.body);
-    for (const s of [-1, 1]) { P('box', 0x3a2414, s * .33, 1.46, .05, .025, .55, .05, I.body); P('box', 0x9a968c, s * .33, 1.17, .05, .06, .04, .13, I.body, 0, 0, 0, { jit: 0 }); }
-    P('box', 0x2a1a10, 0, 1.97, .68, .3, .02, .02, I.neck); // rédeas
-    for (const s of [-1, 1]) P('box', 0x2a1a10, s * .12, 1.88, .5, .02, .02, .75, I.neck, .55);
-  }
-  return G.geometry();
-}
 // marchas: offsets de fase por perna [FL, FR, BL, BR], fração de apoio, ciclo (m), amplitudes
 const GAITS = [
   { name: 'passo', ofs: [.25, .75, 0, .5], duty: .62, S: 1.65, amp: .3, flex: .6, bob: .018, pitch: .012, nod: .07, beats: 2 },
@@ -490,7 +347,7 @@ class Quad {
     // parado: pasta, olha em volta, respira
     const idle = 1 - mv;
     if (idle > .5 && !this.alert) { this.grazeT -= dt; if (this.grazeT < 0) { this.graze = this.graze ? 0 : 1; this.grazeT = this.graze ? 4 + Math.random() * 6 : 3 + Math.random() * 8; } } else this.graze = 0;
-    this.gz = damp(this.gz || 0, this.graze * idle, 2, dt);
+    this.gz = damp(this.gz || 0, this.look.kind === 'cat' ? .42 : this.graze * idle, 2, dt);
     E.neck.x += this.gz * 1.05 + Math.sin(this.t * .7) * .04 * idle; E.head.x += this.gz * .35; E.neck.y += Math.sin(this.t * .23) * .25 * idle * (1 - this.gz);
     if (this.alert) { E.neck.x -= .25 * idle; E.head.y += Math.sin(this.t * 1.7) * .3 * idle; }
     let py = by;

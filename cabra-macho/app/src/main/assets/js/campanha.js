@@ -4,7 +4,7 @@
 
 /* ---------- pistas ---------- */
 const PROP = {
-  geo: null, mat: new THREE.MeshLambertMaterial({ color: 0xd8c08a }), mat2: new THREE.MeshLambertMaterial({ color: 0x3a2a1c }),
+  geo: null, mat: new THREE.MeshPhongMaterial({ color: 0xd8c08a }), mat2: new THREE.MeshPhongMaterial({ color: 0x3a2a1c }),
   foot: new THREE.MeshBasicMaterial({ color: 0x1a120c, transparent: true, opacity: .75, depthWrite: false }),
 };
 function mkProp(c) {
@@ -155,7 +155,7 @@ const TRAIN = { on: false, g: null, front: { z: 0, v: 0 }, rear: { z: 0, v: 0 },
 const CAR_COL = [0x2a2420, 0x4a3226, 0x6a3a26, 0x5a3a2a, 0x7a4a2a, 0x3a2e28];
 function buildTrain() {
   const g = new THREE.Group(), cars = [];
-  const lam = c => new THREE.MeshLambertMaterial({ color: c });
+  const lam = c => new THREE.MeshPhongMaterial({ color: c });
   const defs = [['loco', 9, 0], ['tender', 6, 9.5], ['carA', 9, 16], ['carB', 9, 25.5], ['carC', 9, 35], ['caboose', 7, 44.5]];
   defs.forEach(([k, len, off], i) => {
     const cg = new THREE.Group(), h = k === 'loco' ? 3.6 : 3.1;

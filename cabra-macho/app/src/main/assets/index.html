@@ -28,12 +28,12 @@ html,body{height:100%;margin:0;overflow:hidden;background:var(--ink);color:var(-
 /* camadas de pós-processamento baratas (CSS) */
 #vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 55%,rgba(20,8,4,.55) 100%)}
 #grain{position:absolute;inset:-50%;pointer-events:none;opacity:.055;background-size:128px 128px;animation:grain .9s steps(6) infinite}
-body.q0 #grain{display:none}
+body.q0 #grain,body.post #grain,body.post #vig{display:none}
 /* Sangue Frio: vinheta âmbar e bordas escuras */
 #vig{transition:background .4s}
 body.sf #vig{background:radial-gradient(ellipse at 50% 48%,rgba(165,42,42,.28) 0%,rgba(165,42,42,.28) 38%,rgba(70,8,8,.62) 74%,rgba(30,2,2,.88) 100%)}
-body.sf canvas.gl{filter:saturate(.55) contrast(1.12) sepia(.25)}
-body.track canvas.gl{filter:sepia(.55) saturate(.65) contrast(1.15) brightness(.95)}
+body:not(.post).sf canvas.gl{filter:saturate(.55) contrast(1.12) sepia(.25)}
+body:not(.post).track canvas.gl{filter:sepia(.55) saturate(.65) contrast(1.15) brightness(.95)}
 body.track #vig{background:radial-gradient(ellipse at 50% 48%,rgba(255,210,120,.05) 30%,rgba(60,35,10,.55) 100%)}
 #marks{position:absolute;inset:0;pointer-events:none;z-index:2}
 #marks i{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border:2px solid #ff3a2a;border-radius:50%;box-shadow:0 0 8px #ff3a2a,inset 0 0 6px #ff3a2a;color:#ff3a2a;font:bold 12px/22px Georgia;text-align:center;font-style:normal}
@@ -45,6 +45,8 @@ body.track #vig{background:radial-gradient(ellipse at 50% 48%,rgba(255,210,120,.
 .bar.sm{margin-bottom:3px}.bar.sm i{height:5px}
 #wtB{background:linear-gradient(#7fc4e8,#3a86b0)}#rpB{background:linear-gradient(#a8e08a,#4a8a3a)}#tmB{background:linear-gradient(#e08a5a,#8a2a1a)}
 #stats .bar span{font-size:10px;opacity:.85;width:46px;flex:none}
+#bDuck{right:calc(182px + var(--sr));bottom:calc(176px + var(--sb));width:54px;height:54px;font-size:9px}#bDuck.on{background:rgba(224,162,28,.9);color:var(--ink)}
+#bRoll{right:calc(120px + var(--sr));bottom:calc(176px + var(--sb));width:54px;height:54px;font-size:9px}
 #bCamp{right:calc(16px + var(--sr));bottom:calc(240px + var(--sb));width:54px;height:54px;font-size:9px}
 #bTrack{right:calc(16px + var(--sr));bottom:calc(180px + var(--sb));width:54px;height:54px;font-size:9px}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(-2%,6%)}}
@@ -194,6 +196,8 @@ body.desk #prompt{bottom:calc(36px + var(--sb))}
   <button class="cb" id="bSf" aria-label="Sangue Frio"><svg viewBox="0 0 24 24"><path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-2.2a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6z"/></svg></button>
   <button class="cb" id="bHorse">MONTAR</button>
   <button class="cb" id="bHeal" hidden aria-label="Curativo"><svg viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg><span id="healN"></span></button>
+  <button class="cb" id="bRoll" aria-label="Rolar">ROLAR</button>
+  <button class="cb" id="bDuck" aria-label="Agachar">AGACHAR</button>
   <button class="cb" id="bCamp" aria-label="Pouso">POUSO</button>
   <button class="cb" id="bTrack" aria-label="Rastro">RASTRO</button>
   <button id="bCtx" hidden></button>
@@ -209,9 +213,9 @@ body.desk #prompt{bottom:calc(36px + var(--sb))}
   <p class="sub" id="menuSub">CABRA MACHO · O RASTRO DO CANGAÇO. Sertão do Ceará, 1922–1938. Altivo Feitosa viu o bando de Lampião levar sua família. Siga o rastro por quatro regiões, junte pistas, enfrente cinco chefes e decida: Respeito ou Temor.</p>
   <div class="row" id="menuBtns"></div>
   <div id="help" hidden>
-   <b>Celular:</b> lado esquerdo anda (até a borda corre), arraste o direito para olhar. MIRAR trava no alvo; o olho vermelho é o <b>Sangue nos Olhos</b>; RASTRO mostra pegadas e pistas; POUSO acampa fora das vilas.<br>
-   <b>PC:</b> WASD anda · Shift corre · mouse olha e atira (esq.) / mira (dir.) · <b>Q</b> Sangue nos Olhos (marque alvos com o tiro e solte Q) · <b>E</b> interagir / investigar / montar · <b>F</b> pressionar (Temor) · <b>C</b> Pouso na Caatinga · <b>V</b> rastro · <b>1–5</b> armas (Winchester, .38, Mauser, cartucheira, peixeira) · R recarrega · H carne de sol · J rapadura · G cantil · K raiz de umbuzeiro · Esc pausa.<br>
-   <b>Dicas:</b> a peixeira mata calada pelas costas. Ajudar gente ganha <b>Respeito</b> (desconto e pistas de graça); impor medo dá <b>Temor</b> (cabras hesitam, mas as volantes caçam você). O final depende dos dois.
+   <b>Celular:</b> lado esquerdo anda (até a borda corre), arraste o direito para olhar. MIRAR trava no alvo; o olho vermelho é o <b>Sangue nos Olhos</b>; RASTRO mostra pegadas e pistas; POUSO acampa fora das vilas; ROLAR escapa dos tiros; AGACHAR anda sem ser visto.<br>
+   <b>PC:</b> WASD anda · Shift corre · <b>Espaço</b> rola · <b>Z</b> agacha · mouse olha e atira (esq.) / mira (dir.) · <b>Q</b> Sangue nos Olhos (marque alvos com o tiro e solte Q) · <b>E</b> interagir / investigar / montar · <b>F</b> pressionar (Temor) · <b>C</b> Pouso na Caatinga · <b>V</b> rastro · <b>1–5</b> armas (Winchester, .38, Mauser, cartucheira, peixeira) · R recarrega · H carne de sol · J rapadura · G cantil · K raiz de umbuzeiro · Esc pausa.<br>
+   <b>Dicas:</b> a peixeira mata calada pelas costas. Ajudar gente ganha <b>Respeito</b> (desconto e pistas de graça); impor medo dá <b>Temor</b> (cabras hesitam, mas as volantes caçam você). O final depende dos dois. Na <b>delegacia</b> há cartazes de procurados: vivos pagam mais. A cavalo, siga reto e o Pé-Duro acompanha a estrada sozinho.
   </div>
  </div><canvas id="bigmap" hidden></canvas></div>
  <div id="loading"><h1 class="western">Cabra Macho</h1><div id="loadBar"><b></b></div><div id="loadTxt">Aprumando o chapéu de couro...</div></div>
@@ -220,16 +224,20 @@ body.desk #prompt{bottom:calc(36px + var(--sb))}
 <script src="js/three.min.js"></script>
 <script>if(!window.THREE)document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>')</script>
 <script src="js/util.js"></script>
+<script src="js/visual.js"></script>
 <script src="js/mundo.js"></script>
 <script src="js/cidades.js"></script>
+<script src="js/flora.js"></script>
 <script src="js/sertao.js"></script>
 <script src="js/personagens.js"></script>
+<script src="js/corpos.js"></script>
 <script src="js/efeitos.js"></script>
 <script src="js/armas.js"></script>
 <script src="js/atores.js"></script>
 <script src="js/entrada.js"></script>
 <script src="js/jogador.js"></script>
 <script src="js/missoes.js"></script>
+<script src="js/vivo.js"></script>
 <script src="js/campanha.js"></script>
 <script src="js/campanha2.js"></script>
 <script src="js/bodega.js"></script>
