@@ -23,6 +23,7 @@ final class Build {
 
     void all() {
         if (!t.globe && t.kind != 3) stands(); else if (t.globe) for (int i = 0; i < 6; i++) stand(new float[]{t.px[0] + (float) Math.cos(i * 1.047f + 3.4f) * 36f, t.py[0] + (float) Math.sin(i * 1.047f + 3.4f) * 36f, 0f, i * 1.047f + 3.4f + (float) Math.PI, 0, 1}, 20f, 8);
+        if (!t.globe && t.kind != 3) signs();
         int n = t.globe ? 6 : Math.round(t.n * 3f / 95f);
         for (int i = 0; i < n * .55f; i++) { float[] s = spot(9f, 5.4f, 16f, 34f, 30, 0); if (s != null) billboard(s); }
         for (int i = 0; i < n * .8f; i++) { float[] s = spot(13f, 1.6f, 15.9f, 24f, 30, 0); if (s != null) light(s); }
@@ -98,6 +99,30 @@ final class Build {
         }
         for (float y = -L / 2 + 3f; y < L / 2; y += 6f) { float x = bx - .2f; k.tube(x, y, top + 4.2f, x, y, top + 6.4f, .05f, 5, Kit.STEEL); k.box(x - .03f, y, top + 5.5f, x + .03f, y + 1.3f, top + 6.35f, pick(Kit.RED, Kit.BLUE, Kit.ORANGE, Kit.WHITE)); }
         WorldGL.Fixed f = w.done(k, false, pick(0xFF455A64, 0xFF6D4C41, 0xFF37474F), 0, 0); f.dirt = .2f;
+    }
+
+    // ------------------------------------------------------------------ placas
+    /** Placas de aviso antes de curvas de 180°, looping, parafuso, rampas, morros e zonas; setas ao longo das curvas fechadas. */
+    private void signs() {
+        for (int h = 0; h < t.hpStart.length; h++) {
+            float side = -t.hpDir[h]; int st = t.hpStart[h]; sign(st - 26, side, 6); sign(st - 18, side, 10); sign(st - 12, side, 9); sign(st - 6, side, 8);
+            for (int k = st + 2; k <= t.hpEnd[h] - 1; k += 6) sign(k, side, -1);
+        }
+        if (t.loopIdx >= 0) sign(t.loopIdx - 14, 1f, 2); if (t.screwIdx >= 0) sign(t.screwIdx - 14, 1f, 3);
+        for (int i = 0; i < t.n; i++) {
+            int z = t.zone[i], b = t.zone[t.wrap(i - 1)]; if (z == b) continue;
+            if (z == Track.RAMP && b != Track.GAP) sign(i - 14, 1f, 4); else if (z == Track.HILL) sign(i - 10, -1f, 5); else if (z == Track.LAVA || z == Track.ACID || z == Track.OIL || z == Track.ICE || z == Track.MUD) sign(i - 9, i % 2 == 0 ? 1f : -1f, 7);
+        }
+    }
+    /** Placa quadrada de frente para a câmera; cell −1 = seta no sentido da corrida. */
+    private void sign(int k, float sd, int cell) {
+        k = t.wrap(k); if (!w.wall(k) || t.inLoopZone(k) && cell != 2 && cell != 3) return; float d = sd * 16f, x = t.px[k] + t.nx[k] * d, y = t.py[k] + t.ny[k] * d; if (ter.distAt(x, y) < 14.2f || !p.free(x, y, .8f)) return;
+        p.take(x, y, 1.4f); float z = ter.edgeZ(k, true, sd * 12f) - .25f; Kit q = new Kit(x, y, z, 12f); q.flat(x, y, z, (float) Math.PI / 4); q.aoH = 0f; float a = 1.15f, z0 = 1.25f;
+        if (cell < 0) { int j = t.wrap(k + 3); cell = t.tx[j] * .7071f - t.ty[j] * .7071f > 0f ? 0 : 1; }
+        for (int e = -1; e <= 1; e += 2) q.tube(-.12f, e * .75f, -2.5f, -.12f, e * .75f, z0 + 2 * a - .2f, .06f, 6, Kit.STEEL);
+        q.box(-.05f, -a - .07f, z0 - .07f, .03f, a + .07f, z0 + 2 * a + .07f, Kit.IRON); float u = (cell % 4) * 4f, v = (cell / 4) * 4f;
+        q.plate(Kit.p(.045f, -a, z0), Kit.p(.045f, a, z0), Kit.p(.045f, a, z0 + 2 * a), Kit.p(.045f, -a, z0 + 2 * a), u + 4f, v, u, v + 4f, w.look.dark > .3f ? Kit.SIGN_E : Kit.SIGN);
+        w.done(q, false).dirt = .1f;
     }
 
     // ------------------------------------------------------------------ comuns

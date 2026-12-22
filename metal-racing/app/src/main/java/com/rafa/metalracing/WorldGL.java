@@ -16,27 +16,27 @@ final class WorldGL implements Stage.Extra {
         for (int i = 0; i < 6; i++) { LOOKS[i] = new Look(); LOOKS[i].lift = f(0, 0, 0); LOOKS[i].gain = f(1, 1, 1); }
         Look k = LOOKS[0];   // Chem VI: fundição no fim da tarde
         k.sun = f(-.62f, .34f, .70f); k.sunC = f(3.5f, 2.75f, 1.85f); k.env = .72f; k.exp = .66f; k.fog = f(.50f, .42f, .33f, .008f); k.fogP = f(8f, 0f, .30f, .05f); k.dust = f(.20f, .15f, .10f); k.liq = Track.ACID; k.gain = f(1.03f, 1f, .95f);
-        k.g = new float[][]{{.165f, .19f, .21f, .115f}, {1.05f, 1.0f, .98f, 9.9f}, {1.15f, 1.5f, 2.15f, 17f}, {.42f, .47f, .53f, 3.9f}, {3.0f, 2.7f, 2.5f, 31f}, {.78f, .74f, .62f, 0f}, {.70f, .035f, .02f, 0}, {.78f, .76f, .70f, 0}, {.115f, 11.1f, .52f, 0f}, {.45f, 1.0f, .06f, 1f}};
+        k.g = new float[][]{{.165f, .19f, .21f, .115f}, {1.05f, 1.0f, .98f, 9.9f}, {1.15f, 1.5f, 2.15f, 17f}, {.42f, .47f, .53f, 3.9f}, {3.0f, 2.7f, 2.5f, 31f}, {.78f, .74f, .62f, 0f}, {.70f, .035f, .02f, 1f}, {.78f, .76f, .70f, 0}, {.115f, 11.1f, .52f, 0f}, {.45f, 1.0f, .06f, 1f}};
         k.tint = new int[]{0xFF8E8A82, 0xFFF2B705, 0xFF5C5248}; k.cover = f(.24f, .20f, .16f);
         k = LOOKS[1];   // Drakonis: lava e cinza
         k.sun = f(-.55f, .30f, .78f); k.sunC = f(2.2f, 1.30f, .72f); k.env = .42f; k.exp = .78f; k.fog = f(.16f, .070f, .045f, .013f); k.fogP = f(2f, 0f, .22f, .16f); k.dust = f(.075f, .06f, .055f); k.liq = Track.LAVA; k.dark = .55f; k.bloom = 1.15f; k.gain = f(1.06f, 1.0f, .90f);
-        k.g = new float[][]{{.165f, .20f, .13f, .12f}, {1.0f, 1.12f, 1.30f, 23f}, {.26f, .28f, .32f, 9.3f}, {3.6f, 4.4f, 5.6f, 110f}, {1.7f, 1.55f, 1.55f, 31f}, {.80f, .62f, .45f, 0f}, {.85f, .16f, .01f, 0}, {.05f, .045f, .045f, 0}, {0f, 11.0f, .56f, 0f}, {7f, 1.35f, .12f, 1f}};
+        k.g = new float[][]{{.165f, .20f, .13f, .12f}, {1.0f, 1.12f, 1.30f, 23f}, {.20f, .21f, .235f, 9.3f}, {2.7f, 3.2f, 4.0f, 110f}, {1.7f, 1.55f, 1.55f, 31f}, {.80f, .62f, .45f, 0f}, {.85f, .16f, .01f, 1f}, {.05f, .045f, .045f, 0}, {0f, 11.0f, .56f, 0f}, {7f, 1.35f, .12f, 1f}};
         k.tint = new int[]{0xFF4A4446, 0xFF2C2628, 0xFF6B3A2A}; k.cover = f(.055f, .048f, .046f);
         k = LOOKS[2];   // Nho: gelo sob sol baixo
-        k.sun = f(-.60f, .36f, .66f); k.sunC = f(2.7f, 2.45f, 2.1f); k.env = .92f; k.exp = .60f; k.fog = f(.62f, .74f, .90f, .009f); k.fogP = f(8f, 0f, .25f, .08f); k.dust = f(.75f, .80f, .86f); k.liq = Track.ICE; k.gain = f(.98f, 1f, 1.04f);
-        k.g = new float[][]{{.165f, .16f, .09f, .14f}, {.62f, .66f, .74f, 5.2f}, {1.55f, 1.62f, 1.72f, 2.6f}, {1.7f, 1.78f, 1.75f, 3.8f}, {1.7f, 2.9f, 6.2f, 20f}, {.90f, .55f, .10f, 0f}, {.70f, .03f, .03f, 0}, {.85f, .87f, .90f, 0}, {0f, 8.8f, .42f, 0f}, {.1f, .3f, .4f, 0f}};
+        k.sun = f(-.60f, .36f, .66f); k.sunC = f(3.1f, 2.70f, 2.2f); k.env = .92f; k.exp = .60f; k.fog = f(.62f, .74f, .90f, .009f); k.fogP = f(8f, 0f, .25f, .08f); k.dust = f(.75f, .80f, .86f); k.liq = Track.ICE; k.gain = f(.98f, 1f, 1.04f);
+        k.g = new float[][]{{.165f, .16f, .09f, .14f}, {.62f, .66f, .74f, 5.2f}, {1.80f, 1.88f, 1.98f, 2.6f}, {2.05f, 2.14f, 2.18f, 3.8f}, {1.7f, 2.9f, 6.2f, 20f}, {.90f, .55f, .10f, 0f}, {.70f, .03f, .03f, .30f}, {.85f, .87f, .90f, 0}, {0f, 8.8f, .30f, 0f}, {.1f, .3f, .4f, 0f}};
         k.tint = new int[]{0xFFD9DEE4, 0xFFC62828, 0xFF7B8894}; k.cover = f(.80f, .84f, .90f);
         k = LOOKS[3];   // Bogmire: pântano com neblina
-        k.sun = f(-.50f, .32f, .80f); k.sunC = f(1.75f, 1.75f, 1.30f); k.env = .92f; k.exp = .70f; k.fog = f(.36f, .44f, .33f, .014f); k.fogP = f(2f, 0f, .20f, .26f); k.dust = f(.09f, .075f, .04f); k.liq = 11; k.gain = f(.97f, 1.03f, .95f);
-        k.g = new float[][]{{.165f, .19f, .17f, .13f}, {.44f, .44f, .42f, 4.4f}, {1.05f, 1.05f, .95f, 16.5f}, {.85f, 1.0f, .85f, 10f}, {.70f, .78f, .75f, 7.9f}, {.72f, .72f, .60f, 0f}, {.62f, .55f, .03f, 0}, {.05f, .05f, .045f, 0}, {.150f, 10.2f, .60f, 0f}, {.1f, .2f, .02f, 0f}};
+        k.sun = f(-.50f, .32f, .80f); k.sunC = f(2.05f, 1.95f, 1.35f); k.env = .70f; k.exp = .64f; k.fog = f(.25f, .31f, .22f, .011f); k.fogP = f(6f, 0f, .24f, .15f); k.dust = f(.09f, .075f, .04f); k.liq = 11; k.gain = f(.97f, 1.03f, .95f);
+        k.g = new float[][]{{.165f, .19f, .17f, .13f}, {.44f, .44f, .42f, 4.4f}, {.80f, .80f, .66f, 16.5f}, {.66f, .74f, .58f, 10f}, {.70f, .78f, .75f, 7.9f}, {.72f, .72f, .60f, 0f}, {.62f, .55f, .03f, 1f}, {.05f, .05f, .045f, 0}, {.150f, 10.2f, .60f, 0f}, {.1f, .2f, .02f, 0f}};
         k.tint = new int[]{0xFF7A7D66, 0xFF4B5A32, 0xFF6D5A41}; k.cover = f(.075f, .105f, .022f);
         k = LOOKS[4];   // New Mojave: deserto ao sol
-        k.sun = f(-.56f, .34f, .75f); k.sunC = f(4.1f, 3.35f, 2.45f); k.env = .74f; k.exp = .56f; k.fog = f(.86f, .66f, .45f, .008f); k.fogP = f(8f, 0f, .30f, .06f); k.dust = f(.55f, .36f, .20f); k.liq = 0; k.gain = f(1.03f, 1f, .95f);
-        k.g = new float[][]{{.165f, .15f, .14f, .10f}, {2.6f, 2.75f, 3.2f, 22f}, {2.9f, 2.45f, 2.05f, 8.2f}, {.66f, .66f, .66f, 2.2f}, {.78f, .72f, .70f, 2.8f}, {.82f, .78f, .66f, 0f}, {.66f, .06f, .02f, 0}, {.80f, .72f, .58f, 0}, {0f, 9.4f, .30f, 0f}, {0f, 0f, 0f, 0f}};
+        k.sun = f(-.56f, .34f, .75f); k.sunC = f(4.1f, 3.35f, 2.45f); k.env = .74f; k.exp = .50f; k.fog = f(.86f, .66f, .45f, .008f); k.fogP = f(8f, 0f, .30f, .06f); k.dust = f(.55f, .36f, .20f); k.liq = 0; k.gain = f(1.03f, 1f, .95f);
+        k.g = new float[][]{{.165f, .15f, .14f, .10f}, {2.6f, 2.75f, 3.2f, 22f}, {2.9f, 2.45f, 2.05f, 8.2f}, {.66f, .66f, .66f, 2.2f}, {.78f, .72f, .70f, 2.8f}, {.82f, .78f, .66f, 0f}, {.66f, .06f, .02f, .8f}, {.80f, .72f, .58f, 1f}, {0f, 9.4f, .30f, 0f}, {0f, 0f, 0f, 0f}};
         k.tint = new int[]{0xFFD8B58A, 0xFFB5452B, 0xFFC99A6B}; k.cover = f(.52f, .33f, .19f);
         k = LOOKS[5];   // Inferno Prime: arena neon à noite
         k.sun = f(-.50f, .30f, .81f); k.sunC = f(.62f, .70f, 1.25f); k.env = .55f; k.exp = .92f; k.fog = f(.050f, .030f, .105f, .012f); k.fogP = f(4f, 0f, .25f, .10f); k.dust = f(.05f, .045f, .07f); k.liq = 12; k.dark = 1f; k.bloom = 1.3f; k.vig = .4f; k.sat = 1.12f;
-        k.g = new float[][]{{.165f, .17f, .16f, .15f}, {.85f, .85f, .95f, 17f}, {2.0f, 2.1f, 2.6f, 38f}, {1.0f, 1.05f, 1.4f, 14.5f}, {1.4f, 1.45f, 1.9f, 25f}, {.35f, .95f, 1.3f, .55f}, {.75f, .02f, .55f, 0}, {.03f, .55f, .75f, 0}, {.16f, 13.3f, .48f, 0f}, {.12f, .5f, 1.1f, 1f}};
+        k.g = new float[][]{{.165f, .17f, .16f, .15f}, {.85f, .85f, .95f, 17f}, {1.5f, 1.6f, 2.1f, 38f}, {1.0f, 1.05f, 1.4f, 14.5f}, {.62f, .64f, .92f, 25f}, {.35f, .95f, 1.3f, .55f}, {.75f, .02f, .55f, 1f}, {.03f, .55f, .75f, 2f}, {.16f, 13.0f, .0f, 0f}, {.12f, .5f, 1.1f, 1f}};
         k.tint = new int[]{0xFF3A3852, 0xFFE040FB, 0xFF22D3EE};
     }
 
@@ -212,6 +212,7 @@ final class WorldGL implements Stage.Extra {
                 r.at(q0 + (e + .5f) * step / 2f, c); k.frame(c[0], c[1], c[2], c[3], c[4], c[5], c[9], c[10], c[11], side(c));
                 k.box(-.10f, -hw, -.10f, .10f, hw, .0f, (i % 4 == 0 && e == 0) ? Kit.INDUST : Kit.STEEL, 63);
             }
+            k.frame(0, 0, 0, 1, 0, 0, 0, 1, 0, false);
             for (int sd = -1; sd <= 1; sd += 2) rail(k, a, b, sd * hw, .42f, .16f, .12f, (i / 2) % 2 == 0 ? Kit.RED : Kit.WHITE);
             r.at(q0, c); k.frame(c[0], c[1], c[2], c[3], c[4], c[5], c[9], c[10], c[11], side(c));
             for (int sd = -1; sd <= 1; sd += 2) { k.box(-.05f, sd * hw - .05f, 0f, .05f, sd * hw + .05f, .42f, Kit.IRON); if (i % 3 == 0) k.box(-.09f, sd * hw - .09f + sd * .10f, .30f, .09f, sd * hw + .09f + sd * .10f, .48f, planet == 5 ? (sd > 0 ? Kit.N_MAG : Kit.N_CYAN) : Kit.N_ORA); }
@@ -234,7 +235,7 @@ final class WorldGL implements Stage.Extra {
 
     private void structures() {
         if (t.globe) { globe(); return; }
-        gantry();
+        gantry(); edges();
         if (t.loopIdx >= 0) {
             final int i = t.loopIdx; final float R = Track.LOOP_R, dir = t.loopDir;
             ribbon((q, o) -> {
@@ -294,6 +295,36 @@ final class WorldGL implements Stage.Extra {
             }
             if (!k.empty()) done(k, false);
         }
+    }
+
+    /** Cabeceiras dos vãos, laterais das rampas e pontes dos trechos sem mureta. */
+    private void edges() {
+        if (t.kind == 3) return; int n = t.n; float[] a = new float[4], b = new float[4]; Kit k = null; int run = 0;
+        for (int i = 0; i < n; i++) {
+            boolean ramp = t.zone[i] == Track.RAMP, op = t.open[i], g1 = ter.skip[t.wrap(i + 1)], g0 = ter.skip[t.wrap(i - 1)];
+            if (ter.skip[i] || !(ramp || op || g0 || g1)) { if (k != null) { done(k, false); k = null; } continue; }
+            if (k == null || ++run > 14) { if (k != null) done(k, false); k = new Kit(t.px[i], t.py[i], 0f, 70f); run = 0; }
+            ter.row(i, false, a); ter.row(i, true, b); k.aoH = 0f; k.u0 = i * 3f; float w = 12.45f; boolean side = ramp || op;
+            if (side) for (int sd = -1; sd <= 1; sd += 2) {   // lateral: faixa de aviso em cima, estrutura embaixo
+                float z0 = ter.edgeZ(i, false, sd * 12f), z1 = ter.edgeZ(i, true, sd * 12f), d = sd * w, ax = a[0] + a[2] * d, ay = a[1] + a[3] * d, bx = b[0] + b[2] * d, by = b[1] + b[3] * d, lo = op ? -1.5f : -1.2f, h0 = Math.min(.5f, z0 - lo), h1 = Math.min(.5f, z1 - lo);
+                k.frame(0, 0, 0, 1, 0, 0, 0, 1, 0, false); int m = op ? Kit.CONCRETE : Kit.CONT;
+                if (sd < 0) { k.quad(ax, ay, z0 - h0, bx, by, z1 - h1, bx, by, z1, ax, ay, z0, Kit.HAZARD); k.quad(ax, ay, op ? z0 + lo : lo, bx, by, op ? z1 + lo : lo, bx, by, z1 - h1, ax, ay, z0 - h0, m); }
+                else { k.quad(bx, by, z1 - h1, ax, ay, z0 - h0, ax, ay, z0, bx, by, z1, Kit.HAZARD); k.quad(bx, by, op ? z1 + lo : lo, ax, ay, op ? z0 + lo : lo, ax, ay, z0 - h0, bx, by, z1 - h1, m); }
+                if (ramp && i % 2 == 0) { float x = (ax + bx) / 2, y = (ay + by) / 2, z = (z0 + z1) / 2; k.beam(x + a[2] * sd * .1f, y + a[3] * sd * .1f, -1f, x + a[2] * sd * .1f, y + a[3] * sd * .1f, z - .1f, .22f, .22f, Kit.INDUST); }
+                if (op && i % 2 == 0) { k.frame(ax, ay, z0, t.tx[i], t.ty[i], 0, t.nx[i], t.ny[i], 0, false); k.box(-.12f, -.12f, 0f, .12f, .12f, .55f, Kit.BLACK); k.box(-.15f, -.15f, .55f, .15f, .15f, .72f, planet == 5 ? Kit.N_CYAN : Kit.N_ORA); }
+            }
+            if (op && i % 5 == 2) {   // pilares da ponte
+                k.frame(t.px[i], t.py[i], 0, t.tx[i], t.ty[i], 0, t.nx[i], t.ny[i], 0, false); k.aoH = 0f;
+                for (int sd = -1; sd <= 1; sd += 2) k.box(-.9f, sd * 10.6f - .9f, -14f, .9f, sd * 10.6f + .9f, -1.4f, Kit.CONCRETE, 15); k.box(-1.1f, -12.6f, -2.6f, 1.1f, 12.6f, -1.45f, Kit.CONCRETE);
+            }
+            for (int e = 0; e < 2; e++) if (e == 0 ? g0 : g1) {   // cabeceira: face vertical até o fundo do cânion
+                float[] c = e == 0 ? a : b; float z = ter.edgeZ(i, e == 1, 0f), q = e == 0 ? -1f : 1f; k.frame(c[0], c[1], z, t.tx[i] * q, t.ty[i] * q, 0, -t.ty[i] * q, t.tx[i] * q, 0, false); k.aoH = 0f;
+                k.box(-.35f, -w, -.62f, .05f, w, .02f, Kit.HAZARD); k.box(-.9f, -w - 1.2f, -z - 13f, -.02f, w + 1.2f, -.62f, Kit.CONCRETE, 2 | 4 | 8);
+                for (float y = -10f; y <= 10.1f; y += 4f) k.box(-.3f, y - .35f, -z - 13f, .28f, y + .35f, -.62f, ramp ? Kit.INDUST : Kit.CONCRETE, 2 | 4 | 8);
+                for (float y = -9f; y <= 9.1f; y += 6f) k.box(.04f, y - .28f, -.46f, .10f, y + .28f, -.18f, planet == 5 ? Kit.N_CYAN : Kit.N_ORA);
+            }
+        }
+        if (k != null) done(k, false);
     }
 
     /** Pórtico de largada e chegada: torres treliçadas, viga e painel de LED. */
