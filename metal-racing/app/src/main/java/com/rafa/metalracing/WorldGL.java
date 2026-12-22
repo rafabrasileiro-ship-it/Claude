@@ -55,7 +55,7 @@ final class WorldGL implements Stage.Extra {
         String def = s.soft ? "#define SOFT\n" : "";
         pRoad = Stage.prog("pista", Shaders.GND_V, Shaders.ROAD_F, def); pTerr = Stage.prog("terreno", Shaders.GND_V, Shaders.TERR_F, def); pLiq = Stage.prog("liquido", Shaders.GND_V, Shaders.LIQ_F, def); pDepth = Stage.prog("sombra chão", Shaders.GND_DEPTH_V, Shaders.DEPTH_F, "");
         chA = Gfx.texArray(s.fs, "chao" + planet + "_a.tex", true, 0); chN = Gfx.texArray(s.fs, "chao" + planet + "_n.tex", true, 0);
-        terr = ter.terrain(); road = ter.road(); liq = ter.liquid(look.liq);
+        terr = ter.terrain(); road = ter.road(); terr.addAll(ter.skirts); liq = ter.liquid(look.liq);
         barriers(); structures(); props = new Props(this);
         Gfx.check("mundo");
     }

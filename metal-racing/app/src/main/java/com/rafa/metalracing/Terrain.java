@@ -15,7 +15,7 @@ final class Terrain {
     float[] h, dist, lat, wet, lev, ao; int[] near;
     final float[] halfS;   // altura do eixo em cada meia amostra (fim do trecho da amostra i)
     final boolean[] skip;  // amostras sem superfície (vão, fitas do looping de dois níveis)
-    final float[] kerb;
+    final float[] kerb; final ArrayList<Gfx.Ground> skirts = new ArrayList<>();   // skirts: taludes do acostamento (material do terreno)
 
     // ---- ruído
     private static float hash(int x, int y, int s) { int n = x * 374761393 + y * 668265263 + s * 69069; n = (n ^ (n >>> 13)) * 1274126177; return ((n ^ (n >>> 16)) & 0xFFFFFF) / 16777215f; }
@@ -214,7 +214,7 @@ final class Terrain {
             ze[i][e] = (in ? 1f : -1f) * m * Track.SPACING;
         }
         for (int s0 = 0; s0 < n; s0 += B) {
-            Gfx.Ground g = new Gfx.Ground();
+            Gfx.Ground g = new Gfx.Ground(), sk = new Gfx.Ground();
             for (int i = s0; i < Math.min(n, s0 + B); i++) {
                 if (skip[i]) continue;
                 row(i, false, a); row(i, true, b);
@@ -234,11 +234,18 @@ final class Terrain {
                     }
                 }
                 for (int k = 0; k + 1 < m; k++) if (!slab || (k > 0 && k + 2 < m)) g.quad(r0[k], r0[k + 1], r1[k + 1], r1[k]);
-                if (!slab) for (int sd = -1; sd <= 1; sd += 2) skirt(g, i, sd, a, b);
+                if (!slab) for (int sd = -1; sd <= 1; sd += 2) skirt(sk, i, sd, a, b);
             }
             if (g.count > 0) { g.cast = g.maxz > base + 1.5f; out.add(g.upload()); }
+            if (sk.count > 0) { sk.cast = sk.maxz > base + 1.5f; skirts.add(sk.upload()); }
         }
         return out;
+    }
+
+    /** Está sobre o talude de um trecho alto (curva inclinada, morro, rampa)? */
+    boolean onSlope(float x, float y, float rad) {
+        int a = Math.round((x - x0) / CELL), b = Math.round((y - y0) / CELL); if (t.globe || t.kind == 3 || a < 0 || b < 0 || a >= nx || b >= ny) return false;
+        int k = b * nx + a, i = near[k]; float sd = lat[k] >= 0f ? 1f : -1f, hh = Math.max(edgeZ(i, false, sd * 12f), edgeZ(i, true, sd * 12f)) - base; return hh > .8f && dist[k] < VERGE + 1.5f + hh * .62f + rad;
     }
 
     /** Talude do acostamento até o terreno (nos trechos altos, uma encosta). */

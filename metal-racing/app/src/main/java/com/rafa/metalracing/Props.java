@@ -30,7 +30,7 @@ final class Props {
                 k("namaqualand_cliff_01", .8f, 1.7f, 2.2f, 30f, 100f, 4f, 4.8f, 0).c(0x463C40, .55f, 0f, .2f), k("rock_07", 4f, 9f, 16f, 15.8f, 50f, .16f, .14f, 0).c(0x504648, .7f, 0f, .2f), k("dead_tree_trunk_02", 1.0f, 1.5f, 2.5f, 18f, 60f, 1.4f, 1f, 0).c(0x3A322E, .55f, 0f, .15f),
                 k("morta1", .8f, 1.25f, 4f, 20f, 80f, .5f, 7f, UPRIGHT).c(0x4A3C34, .55f, 0f, 0f), k("morta2", .8f, 1.25f, 4f, 18f, 70f, .5f, 5.5f, UPRIGHT).c(0x4A3C34, .55f, 0f, 0f)};
             case 2: return new Kind[]{
-                k("pinheiro1", .8f, 1.35f, 13f, 20f, 105f, 1.8f, 9.5f, FOL | UPRIGHT).c(0xC8D8D0, .8f, 0f, .85f), k("pinheiro2", .7f, 1.3f, 13f, 18f, 105f, 1.5f, 7.2f, FOL | UPRIGHT).c(0xC8D8D0, .8f, 0f, .85f), k("boulder_01", 1.0f, 3.2f, 6f, 17f, 80f, .9f, 1f, ANYWET).c(0x8A94A4, .9f, 0f, 1f), k("rock_09", 9f, 20f, 7f, 16f, 60f, .07f, .035f, 0).c(0x9AA4B4, .9f, 0f, .8f),
+                k("pinheiro1", .8f, 1.35f, 13f, 20f, 105f, 1.8f, 9.5f, FOL | UPRIGHT).c(0xB4C8BC, .8f, 0f, .52f), k("pinheiro2", .7f, 1.3f, 13f, 18f, 105f, 1.5f, 7.2f, FOL | UPRIGHT).c(0xB4C8BC, .8f, 0f, .52f), k("boulder_01", 1.0f, 3.2f, 6f, 17f, 80f, .9f, 1f, ANYWET).c(0x8A94A4, .9f, 0f, 1f), k("rock_09", 9f, 20f, 7f, 16f, 60f, .07f, .035f, 0).c(0x9AA4B4, .9f, 0f, .8f),
                 k("namaqualand_cliff_02", .55f, .9f, 1.2f, 46f, 100f, 9f, 7f, 0).c(0x7A88A0, .55f, 0f, 1f), k("tree_stump_01", 1f, 1.6f, 2f, 17f, 50f, .8f, .57f, 0).c(0xC0C0C8, .9f, 0f, .8f), k("wooden_military_crate", 2.0f, 2.5f, 1.8f, 16.4f, 30f, .6f, .42f, UPRIGHT | CLUSTER).c(0xFFFFFF, 1f, 0f, .8f), k("Barrel_01", 1.5f, 1.6f, 2f, 16.2f, 30f, .4f, .9f, UPRIGHT | CLUSTER).c(0xFFFFFF, 1f, .4f, .8f)};
             case 3: return new Kind[]{
                 k("cipreste1", .85f, 1.3f, 8f, 19f, 100f, 1.6f, 9.5f, UPRIGHT | FOL | ANYWET).c(0x9A9080, .75f, 0f, .45f), k("cipreste2", .8f, 1.35f, 8f, 18f, 100f, 1.4f, 7.6f, UPRIGHT | FOL | ANYWET).c(0x9A9080, .75f, 0f, .45f), k("capim", .8f, 1.4f, 60f, 15.4f, 70f, .5f, 1.7f, FOL | UPRIGHT | ANYWET | CLUSTER).c(0xC8D0A0, .8f, 0f, 0f), k("root_cluster_01", 1.0f, 1.6f, 4f, 18f, 70f, 1.8f, 1.5f, ANYWET).c(0xB0A890, .8f, 0f, .5f),
@@ -79,7 +79,7 @@ final class Props {
     void take(float x, float y, float rad) { taken.add(new float[]{x, y, rad}); }
     /** Bom lugar para algo de raio rad e altura h? */
     boolean ok(float x, float y, float h, float rad, float dmin, int flags) {
-        float d = ter.distAt(x, y); if (d < dmin + rad || d > Terrain.REACH - 4f) return false;
+        float d = ter.distAt(x, y); if (d < dmin + rad || d > Terrain.REACH - 4f || ter.onSlope(x, y, rad)) return false;
         float wet = ter.wetAt(x, y); if ((flags & WET) != 0 ? wet < .8f : (flags & ANYWET) == 0 && wet > .15f) return false;
         if ((flags & ANYWET) != 0 && wet > .15f && ter.levelAt(x, y) > 1.5f) return false;
         float z = ter.at(x, y); if (rad > 1.4f && (flags & (WET | ANYWET)) == 0) { float a = ter.at(x + rad, y), b = ter.at(x - rad, y), c = ter.at(x, y + rad), e = ter.at(x, y - rad); if (Math.max(Math.max(a, b), Math.max(c, e)) - Math.min(Math.min(a, b), Math.min(c, e)) > rad * .9f + .5f) return false; }

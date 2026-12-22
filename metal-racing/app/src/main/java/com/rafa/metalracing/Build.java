@@ -19,6 +19,9 @@ final class Build {
         }
         return null;
     }
+    private final java.util.ArrayList<float[]> lamps = new java.util.ArrayList<>();
+    /** Torres de luz não ficam coladas umas nas outras. */
+    private boolean far(float[] s) { for (float[] q : lamps) if (Math.hypot(q[0] - s[0], q[1] - s[1]) < 34f) return false; lamps.add(s); return true; }
     private Kit kit(float[] s) { Kit k = new Kit(s[0], s[1], s[2], 90f); k.flat(s[0], s[1], s[2], s[3]); k.aoMin = .5f; k.aoH = 1.2f; return k; }
 
     void all() {
@@ -26,7 +29,7 @@ final class Build {
         if (!t.globe && t.kind != 3) signs();
         int n = t.globe ? 6 : Math.round(t.n * 3f / 95f);
         for (int i = 0; i < n * .55f; i++) { float[] s = spot(9f, 5.4f, 16f, 34f, 30, 0); if (s != null) billboard(s); }
-        for (int i = 0; i < n * .8f; i++) { float[] s = spot(13f, 1.6f, 15.9f, 24f, 30, 0); if (s != null) light(s); }
+        for (int i = 0; i < n * .8f; i++) { float[] s = spot(13f, 1.6f, 15.9f, 24f, 30, 0); if (s != null && far(s)) light(s); }
         if (planet == 0 || planet == 2 || planet == 4) tyres();
         switch (planet) {
             case 0:
