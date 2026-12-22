@@ -1,0 +1,6 @@
+<resources>
+    <style name="Jogo" parent="Base">
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="android:windowSplashScreenBackground">@color/fundo</item>
+    </style>
+</resources>

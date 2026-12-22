@@ -67,8 +67,8 @@ final class Screens {
     private void progress(float k, float y) { float w = Math.min(300f, u.W * .5f), x = (u.W - w) * .5f; u.round(x, y, w, 3.5f, 1.75f, 0x40FFFFFF); if (k > .01f) { u.round(x, y, Math.max(3.5f, w * k), 3.5f, 1.75f, Ui.ORANGE); u.glow(x + w * k, y + 1.75f, 10f, 0x99FF8A3C); } }
     /** Tela de abertura do jogo: imagem, logotipo e progresso. */
     void opening(float t, float k) {
-        u.rect(u.L0, u.T0, u.R0 - u.L0, u.B0 - u.T0, 0xFF07080A); Bitmap b = u.art("abertura.jpg"); if (b != null) { if (openT < 0f) openT = t; u.a = Math.min(1f, (t - openT) * 2.5f); u.image(b, u.L0, u.T0, u.R0 - u.L0, u.B0 - u.T0, 1.02f + .012f * t, .5f, .5f, 1f); u.shade(u.L0, u.H * .55f, u.R0 - u.L0, u.B0 - u.H * .55f, false, 0x00000000, 0xE0000000); u.a = 1f; }
-        float q = Math.max(0f, Math.min(1f, (t - .15f) / .6f)); q = 1f - (1f - q) * (1f - q) * (1f - q); u.a = q; logo(u.W * .5f, u.H * .74f, Math.min(u.W * .62f, 400f) * (1.12f - .12f * q)); u.a = 1f; progress(k, u.H - 14f);
+        u.rect(u.L0, u.T0, u.R0 - u.L0, u.B0 - u.T0, 0xFF07080A); Bitmap b = u.art("abertura.jpg"); if (b != null) { if (openT < 0f) openT = t; u.a = Math.min(1f, (t - openT) * 2.5f); u.image(b, u.L0, u.T0, u.R0 - u.L0, u.B0 - u.T0, 1.02f + .012f * t, .5f, .5f, 1f); u.shade(u.L0, u.H * .72f, u.R0 - u.L0, u.B0 - u.H * .72f, false, 0x00000000, 0xD0000000); u.shade(u.L0, u.T0, u.R0 - u.L0, u.H * .42f - u.T0, false, 0xB0000000, 0x00000000); u.a = 1f; }
+        float q = Math.max(0f, Math.min(1f, (t - .15f) / .6f)); q = 1f - (1f - q) * (1f - q) * (1f - q); u.a = q; logo(u.W * .5f, u.H * .17f, Math.min(u.W * .70f, 440f) * (1.12f - .12f * q)); u.a = 1f; progress(k, u.H - 14f);
     }
     private float openT = -1f;
     private static final String[] TIP = {"Dois nitros seguidos se somam: a chama fica amarela, e o impulso é maior e dura mais.", "No looping e no parafuso, entre rápido. Devagar demais, o carro cai.", "O metralhar contínuo aquece a arma. Solte o gatilho antes do superaquecimento.", "Cada carro tem 200 pontos divididos entre cinco características. Escolha conforme a pista.", "Pneu Spike é o melhor no gelo; Lama, na lama; Slick, no asfalto seco.", "Quanto pior a sua última colocação, mais à frente você larga.", "Destruir um adversário rende dinheiro e tira tempo dele.", "Terreno alto nas estatísticas significa menos perda de velocidade na lama e na água.", "Largue minas nas curvas: quem vem atrás tem menos espaço para desviar.", "Em Bogmire o ácido corrói. Prefira a linha seca da pista.", "Nas Configurações há uma câmera de perseguição, atrás do carro.", "Os botões da corrida podem ser arrastados: pausa, Reposicionar botões."};
@@ -114,7 +114,7 @@ final class Screens {
         if (save.started) {
             face(save.pilot, 0, y, 40f, 40f, 168f, 7f); u.c.drawPath(u.cut(0, y, 40f, 40f, 7f), u.line(0xB3FF8A3C, 1.2f));
             u.fit(pi.full, 48f, y + 17f, 22f, Ui.TXT, L, u.head, cw - 50f); u.icon(Icon.CASH, 57f, y + 30f, 17f, Ui.GREEN); u.text(g.money(save.cash), 69f, y + 36f, 19f, 0xFFB6F7C8, L, u.head);
-        } else { u.text("METAL RACING", 0, y + 26f, 40f, Ui.TXT, L, u.big); u.body("Combate, corrida e heavy metal", 1f, y + 39f, 12f, Ui.AMBER, L); }
+        } else { logo(111f, y + 16f, 226f); u.body("Combate, corrida e heavy metal", 4f, y + 42f, 12f, Ui.AMBER, L); }
         u.pop();
         // campanha
         float y1 = y + 49f, h1 = 84f; String lab = save.started ? "CAMPANHA" : "NOVA CAMPANHA"; Catalog.Planet pl = Catalog.PLANETS[save.planet]; u.push(-34f, 0f, .05f);

@@ -9,7 +9,7 @@ def ciKeystore = System.getenv('METAL_KEYSTORE')
 
 android {
     namespace 'com.rafa.metalracing'
-    compileSdk 34
+    compileSdk 36
 
     signingConfigs {
         if (ciKeystore) {
@@ -25,7 +25,7 @@ android {
     defaultConfig {
         applicationId 'com.rafa.metalracing'
         minSdk 24
-        targetSdk 34
+        targetSdk 36
         versionCode buildNumber
         versionName "1.0.${buildNumber}"
     }

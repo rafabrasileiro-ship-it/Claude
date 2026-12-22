@@ -1,0 +1,12 @@
+<resources>
+    <color name="fundo">#FF07080B</color>
+    <style name="Base" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@color/fundo</item>
+        <item name="android:colorPrimary">@color/fundo</item>
+        <item name="android:colorAccent">#FFFF7A1A</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowContentTransitions">false</item>
+    </style>
+    <style name="Jogo" parent="Base" />
+</resources>

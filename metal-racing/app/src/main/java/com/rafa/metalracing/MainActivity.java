@@ -28,6 +28,7 @@ public class MainActivity extends Activity implements SensorEventListener {
         handleLink(getIntent());
         hideBars();
         preferHighHz();
+        if (android.os.Build.VERSION.SDK_INT >= 33) Voltar.liga(this);
         if (android.os.Build.VERSION.SDK_INT >= 24) try { getWindow().setSustainedPerformanceMode(true); } catch (Exception ignored) {}
     }
 
@@ -84,7 +85,17 @@ public class MainActivity extends Activity implements SensorEventListener {
 
     @Override protected void onDestroy() { super.onDestroy(); view.onDestroy(); }
 
+    /** Android 7 a 12. */
+    @SuppressWarnings("deprecation")
     @Override public void onBackPressed() { if (!view.onBack()) super.onBackPressed(); }
+
+    /** Android 13+: gesto de voltar pela API nova (obrigatória a partir do alvo 36). Classe à parte: só é carregada onde a API existe. */
+    @android.annotation.TargetApi(33)
+    private static final class Voltar {
+        static void liga(final MainActivity a) {
+            a.getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, () -> { if (!a.view.onBack()) a.moveTaskToBack(true); });
+        }
+    }
 
     @Override public void onWindowFocusChanged(boolean f) { super.onWindowFocusChanged(f); if (f) hideBars(); }
 

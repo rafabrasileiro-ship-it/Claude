@@ -1,0 +1,18 @@
+# METAL RACING
+Corrida e combate em seis planetas. Motor 3D, veículos, armas, pistas, cenários e interface feitos para este jogo.
+
+# TEXTURAS, CÉUS E OBJETOS DE CENÁRIO
+Poly Haven (polyhaven.com), domínio público (CC0): Rob Tuytel, Rico Cilliers, Dimitrios Savva, Amal Kumar, Jenelle van Heerden, Dario Barresi, James Ray Cock, Greg Zaal, Charlotte Baglioni, Sergej Majboroda, Kless Gyzen, Jorge Camacho e outros. Adaptados para o jogo.
+
+# ÍCONES
+Material Design Icons, de Pictogrammers (pictogrammers.com). Licença Apache 2.0.
+game-icons.net, de Lorc, Delapouite, Skoll e Carl Olsen. Licença CC BY 3.0 (creativecommons.org/licenses/by/3.0). Convertidos para o formato do jogo.
+
+# LETRAS
+Saira Condensed, de Omnibus-Type. Teko, de Indian Type Foundry. Barlow Condensed, de Jeremy Tribby. Russo One, de Jovanny Lemonad. Black Ops One, de Sorkin Type. Licença SIL Open Font 1.1.
+
+# SONS DE DERRAPAGEM
+Freesound (freesound.org), domínio público (CC0): audible-edge e craigsmith.
+
+# NARRAÇÃO
+Larry Huffman.

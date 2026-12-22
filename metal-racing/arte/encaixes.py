@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Lê as malhas prontas e grava Encaixes.java (pontos das armas usados pela simulação e pelo desenho). Uso: encaixes.py <assets/gl> <Encaixes.java>"""
 import sys, struct, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from compacta import abre
 A, OUT = sys.argv[1], sys.argv[2]
 def ler(n):
-    b = open(os.path.join(A, n), 'rb').read(); m, nv, ni, nn, na, ng = struct.unpack_from('<6I', b, 0); sc = struct.unpack_from('<f', b, 24)[0]; box = struct.unpack_from('<6f', b, 28); o = 52
+    b = abre(open(os.path.join(A, n), 'rb').read()); m, nv, ni, nn, na, ng = struct.unpack_from('<6I', b, 0); sc = struct.unpack_from('<f', b, 24)[0]; box = struct.unpack_from('<6f', b, 28); o = 52
     nodes = []
     for _ in range(nn): t = struct.unpack_from('<I8f', b, o); o += 36; nodes.append(t)
     an = []
