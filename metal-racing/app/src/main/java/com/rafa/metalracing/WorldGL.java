@@ -84,8 +84,8 @@ final class WorldGL implements Stage.Extra {
     // ------------------------------------------------------------------ desenho do chão
     @Override public void shadow(Stage st, float[] lvp) {
         pDepth.use(); pDepth.m4("uVP", lvp);
-        for (Gfx.Ground g : road) if (g.cast && st.visible(g.cx, g.cy, g.cz, g.cr + 30f)) g.draw();
-        for (Gfx.Ground g : terr) if (g.cast && st.visible(g.cx, g.cy, g.cz, g.cr + 25f)) g.draw();
+        for (Gfx.Ground g : road) if (g.cast && st.shaded(g.cx, g.cy, g.cz, g.cr) && st.visible(g.cx, g.cy, g.cz, g.cr + 30f)) g.draw();
+        for (Gfx.Ground g : terr) if (g.cast && st.shaded(g.cx, g.cy, g.cz, g.cr) && st.visible(g.cx, g.cy, g.cz, g.cr + 25f)) g.draw();
     }
     private void prep(Stage st, Gfx.Prog p) {
         st.frame(p); float[] u = new float[40];

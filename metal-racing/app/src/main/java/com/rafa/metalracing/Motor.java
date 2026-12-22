@@ -21,6 +21,8 @@ final class Motor {
     Stage s; Fx fx; CarGL cg; Garage gar; RaceGL race; private WorldGL world; private Gfx.Env sky;
     private volatile boolean busy, quit; private volatile Throwable err; volatile boolean dead; String why = "";
     private boolean booted, inRace; private int level = 1, from, steps = 1; private float bar; private String what = "";
+    /** A tela desenhada por último cobre tudo com uma imagem opaca: este quadro 3D pode ser poupado. */
+    boolean hide;
     // medição durante a corrida
     private float win; private int winN, bad;
 
@@ -128,9 +130,10 @@ final class Motor {
         if (err != null) { die(err); return false; }
         if (host.lost) { host.lost = false; booted = false; race = null; world = null; sky = null; }   // o sistema descartou o contexto: refaz tudo
         final int w = g.bufW, h = g.bufH; if (w <= 0 || h <= 0) return false;
-        if (!booted) { booted = true; inRace = false; final int car = g.previewCar(); load("inicial", 62, () -> boot(car, w, h)); return false; }
+        if (!booted) { booted = true; inRace = false; final int car = g.previewCar(); load("inicial", 41, () -> boot(car, w, h)); return false; }
         final Race r = g.st == GameView.St.RACE || g.st == GameView.St.PODIUM ? g.race : null; final Car me = g.me;
-        if (r != null && (race == null || race.r != r)) { inRace = true; load("corrida", 74, () -> world(r, me, w, h)); return false; }
+        if (r != null && (race == null || race.r != r)) { inRace = true; load("corrida", 56, () -> world(r, me, w, h)); return false; }
+        if (hide) { hide = false; if (r == null && !inRace) return true; }
         try {
             if (!host.begin()) return false;
             if (r == null && inRace) { inRace = false; drop(); gar.apply(); }

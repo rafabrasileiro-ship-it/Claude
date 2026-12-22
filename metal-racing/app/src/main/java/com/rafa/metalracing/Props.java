@@ -114,12 +114,14 @@ final class Props {
     void place(float lod) {
         shown = 0;
         for (Kind q : ks) {
-            Stage.Item a = null, b = null; boolean fol = q.m.gStart != null && q.m.gStart.length > 1;
-            for (int i = 0; i < q.n; i++) {
-                int o = i * 16; float[] p = q.pos; if (!s.visible(p[o + 12], p[o + 13], p[o + 14], p[o + 15] + (p[o + 15] > 2f ? 5f : 1f))) continue;
-                if (a == null || a.nNode == 16) { a = item(q); if (fol) { a.first = q.m.gStart[0]; a.count = q.m.gCount[0]; b = item(q); b.first = q.m.gStart[1]; b.count = q.m.gCount[1]; b.fol = true; if (a.count == 0) { s.nItems--; a = s.pool.get(s.nItems - 1); b = a; a.first = q.m.gStart[1]; a.count = q.m.gCount[1]; a.fol = true; } } }
-                if (a.nNode < 16) { System.arraycopy(p, o, a.node, a.nNode * 12, 12); a.nNode++; if (b != null && b != a) { System.arraycopy(p, o, b.node, b.nNode * 12, 12); b.nNode++; } }
-                shown++;
+            for (int pass = 0; pass < (s.open ? 2 : 1); pass++) {   // na câmera aberta, os de longe vão à parte, sem sombra
+                Stage.Item a = null, b = null; boolean fol = q.m.gStart != null && q.m.gStart.length > 1;
+                for (int i = 0; i < q.n; i++) {
+                    int o = i * 16; float[] p = q.pos; if (s.open && s.shaded(p[o + 12], p[o + 13], p[o + 14], p[o + 15]) != (pass == 0) || !s.visible(p[o + 12], p[o + 13], p[o + 14], p[o + 15] + (s.open && pass == 1 ? 0f : p[o + 15] > 2f ? 5f : 1f))) continue;
+                    if (a == null || a.nNode == 16) { a = item(q); a.cast &= pass == 0; if (fol) { a.first = q.m.gStart[0]; a.count = q.m.gCount[0]; b = item(q); b.cast &= pass == 0; b.first = q.m.gStart[1]; b.count = q.m.gCount[1]; b.fol = true; if (a.count == 0) { s.nItems--; a = s.pool.get(s.nItems - 1); b = a; a.first = q.m.gStart[1]; a.count = q.m.gCount[1]; a.fol = true; } } }
+                    if (a.nNode < 16) { System.arraycopy(p, o, a.node, a.nNode * 12, 12); a.nNode++; if (b != null && b != a) { System.arraycopy(p, o, b.node, b.nNode * 12, 12); b.nNode++; } }
+                    shown++;
+                }
             }
         }
     }

@@ -7,6 +7,8 @@ import java.util.*;
 
 /** Lobby + sincronização de corrida: host autoritativo, 20 Hz, UDP confiável por cima para eventos. */
 final class NetSession implements Race.NetListener {
+    /** Versão das regras (estatísticas, pistas, mensagens): só aparelhos com o mesmo número correm juntos. Subir quando elas mudarem. */
+    static final int RULES = 110;
     static final int T_JOIN = 2, T_WELCOME = 3, T_FULL = 4, T_LOBBY = 5, T_SNAP = 7, T_STATE = 8, T_REL = 9, T_ACK = 10, T_LEAVE = 11, T_READY = 12;
     static final int E_START = 1, E_FIRE = 2, E_IMPULSE = 3, E_PICKUP = 4, E_SAY = 5, E_POPUP = 6, E_BOOM = 7, E_RESPAWN = 8, E_END = 9;
     static final String[] BOT_NAMES = Pilots.shortNames();
@@ -156,7 +158,7 @@ final class NetSession implements Race.NetListener {
     // ================================================================ lobby
     private void sendJoin() {
         ByteBuffer b = ByteBuffer.allocate(128);
-        b.put((byte) T_JOIN); putStr(b, myName); b.put(myLo.pack());
+        b.put((byte) T_JOIN); putStr(b, myName); b.put(myLo.pack()); b.putShort((short) RULES);
         tr.send(hostPeer, Arrays.copyOf(b.array(), b.position()));
     }
 
@@ -192,6 +194,7 @@ final class NetSession implements Race.NetListener {
     /** Com orçamento, um carro acima do valor (adulterado ou desatualizado) volta ao carro básico. */
     Loadout checked(Loadout l) { return budget > 0 && Catalog.loadoutCost(l) > budget ? Catalog.budgetBase() : l; }
 
+    private static final String OLD = "Versões diferentes do jogo: atualize os dois aparelhos";
     // ================================================================ recepção
     private void handle(Net.Packet p) {
         ByteBuffer b = ByteBuffer.wrap(p.data);
@@ -201,10 +204,11 @@ final class NetSession implements Race.NetListener {
             if (t == T_JOIN) {
                 if (peer == null && !tr.relay) peer = tr.peerFor(p.from, true);
                 if (peer == null) { tr.sendRaw(p.from, new byte[]{T_FULL}); return; }
-                if (race != null) { tr.send(peer, new byte[]{T_FULL}); return; }
-                peer.lastSeen = System.currentTimeMillis(); peer.name = getStr(b); byte[] lb = new byte[Loadout.PACK]; b.get(lb); peer.lo = Loadout.unpack(lb, 0);
+                if (race != null) { tr.send(peer, new byte[]{T_FULL}); if (!used[peer.id]) tr.forget(peer); return; }
+                String nm = getStr(b); byte[] lb = new byte[Loadout.PACK]; b.get(lb); if (b.remaining() < 2 || b.getShort() != RULES) { tr.send(peer, new byte[]{T_FULL, 1}); if (!used[peer.id]) tr.forget(peer); return; }
+                peer.lastSeen = System.currentTimeMillis(); peer.name = nm; peer.lo = Loadout.unpack(lb, 0);
                 int s = peer.id; used[s] = true; names[s] = peer.name; los[s] = checked(peer.lo); ready[s] = false;
-                tr.send(peer, new byte[]{T_WELCOME, (byte) s});
+                tr.send(peer, new byte[]{T_WELCOME, (byte) s, (byte) (RULES >> 8), (byte) RULES});
                 return;
             }
             if (peer == null) return;
@@ -225,8 +229,8 @@ final class NetSession implements Race.NetListener {
             }
         } else {
             switch (t) {
-                case T_WELCOME: mySlot = b.get(); connected = true; used[mySlot] = true; status = "Conectado"; break;
-                case T_FULL: full = true; status = "Sala cheia ou corrida em andamento"; break;
+                case T_WELCOME: { int sl = b.get(); if (b.remaining() < 2 || b.getShort() != RULES) { full = true; status = OLD; break; } mySlot = sl; } connected = true; used[mySlot] = true; status = "Conectado"; break;
+                case T_FULL: full = true; status = b.hasRemaining() ? OLD : "Sala cheia ou corrida em andamento"; break;
                 case T_LOBBY: onLobby(b); break;
                 case T_SNAP: onSnap(b); break;
                 case T_REL: onRel(hostPeer, b); break;

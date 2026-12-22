@@ -148,7 +148,11 @@ final class Stage {
         far = 900f; camera(tx, ty, tz, H * .5f / (l * (float) Math.tan(Math.toRadians(fov) * .5)), ax, ay, fov, x, y, z, b * z - c * y, c * x - a * z, a * y - b * x); far = 160f;
     }
 
+    boolean open;   // câmera aberta (perseguição, largada, pódio): mostra o horizonte
+    /** Na câmera aberta a sombra só cobre as redondezas: diz se a esfera pode entrar nela. */
+    boolean shaded(float x, float y, float z, float r) { if (!open) return true; float a = x - eye[0], b = y - eye[1], c = z - eye[2], d = shBox * 1.9f + r; return a * a + b * b + c * c < d * d; }
     boolean visible(float x, float y, float z, float r) {
+        if (open) { float a = x - eye[0], b = y - eye[1], c = z - eye[2]; if (r * r < (a * a + b * b + c * c) * 1.1e-4f) return false; }   // pequeno demais para aparecer
         for (int k = 0; k < 6; k++) if (planes[k * 4] * x + planes[k * 4 + 1] * y + planes[k * 4 + 2] * z + planes[k * 4 + 3] < -r) return false;
         return true;
     }
@@ -330,7 +334,7 @@ final class Stage {
         boolean pk = p == objPeek, props = false, flip = false, fo = p == objFol || p == depthFol; int lastM = -1; if (!shadow) p.f("uCover", cover[0], cover[1], cover[2]);
         for (int i = 0; i < nItems; i++) {
             Item t = pool.get(i);
-            if (t.fol != fo || (shadow ? !t.cast : t.peek != pk && !fo)) continue;
+            if (t.fol != fo || (shadow ? !t.cast || t.br > 0f && !shaded(t.bx, t.by, t.bz, t.br) : t.peek != pk && !fo)) continue;
             if (!shadow && t.br > 0f && !visible(t.bx, t.by, t.bz, t.br)) continue;
             if (t.flip != flip) { flip = t.flip; GLES30.glFrontFace(flip != mir ? GLES30.GL_CW : GLES30.GL_CCW); }
             GLES30.glBindVertexArray(t.m.vao);

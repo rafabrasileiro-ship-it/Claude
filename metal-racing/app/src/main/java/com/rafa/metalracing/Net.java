@@ -74,6 +74,9 @@ final class Net {
             } catch (Exception ignored) {}
         }
 
+        /** Devolve a vaga de quem não pôde entrar (rede local). */
+        synchronized void forget(Peer p) { if (relay || p == null) return; bySlot[p.id] = null; byAddr.remove(p.addr); }
+
         synchronized Peer peerFor(SocketAddress a, boolean create) {
             Peer p = byAddr.get(a);
             if (p == null && create) {

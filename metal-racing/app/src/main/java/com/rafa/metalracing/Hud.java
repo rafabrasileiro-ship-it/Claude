@@ -89,10 +89,12 @@ final class Hud {
     private float hintY;
     /** Mensagem na parte de baixo, centralizada entre os botões da esquerda e os da direita (as seguintes empilham para cima). */
     private void hint(String s, int color, int icon, float big) {
-        float cx = u.W * .5f, l = 0f, r = u.W, top = u.H; for (int i = 0; i < GameView.C_PAUSE; i++) { RectF q = g.ctlR[i]; if ( !g.shown(i) || q.bottom < g.H * .5f) continue; top = Math.min(top, q.top / u.dp); if (q.centerX() < cx * u.dp) l = Math.max(l, q.right / u.dp); else r = Math.min(r, q.left / u.dp); }
-        float hw = Math.min(2f * (Math.min(cx - l, r - cx) - 8f), 460f); if (hw < 230f) { hintY = Math.min(hintY, top - 5f); hw = Math.min(u.W - 16f, 420f); }   // sem vão entre os botões: sobe para logo acima deles
-        android.graphics.Typeface f = big > 0f ? u.head : u.semi; float sz = big > 0f ? big : 14f, ex = icon >= 0 ? sz * 1.35f + 4f : 0f; int n = u.wrap(s, hw - 26f - ex, sz, f, 3); float mx = 0f; for (int i = 0; i < n; i++) mx = Math.max(mx, u.tp.measureText(u.lines.get(i)));
-        float w = mx + ex + 24f, lh = sz * (big > 0f ? 1.02f : 1.24f), h = n * lh + 9f, x = cx - w * .5f, y = hintY - h; u.c.drawPath(u.cut(x, y, w, h, 7f), u.fill(0xC4080A0D)); u.rect(x, y + 7f, 2.6f, h - 7f, color); if (icon >= 0) u.icon(icon, x + 11f + sz * .62f, y + h * .5f, sz * 1.25f, color);
+        float cx = u.W * .5f, l = 0f, r = u.W; for (int i = 0; i < GameView.C_PAUSE; i++) { RectF q = g.ctlR[i]; if (!g.shown(i) || q.bottom < g.H * .5f) continue; if (q.centerX() < cx * u.dp) l = Math.max(l, q.right / u.dp); else r = Math.min(r, q.left / u.dp); }
+        android.graphics.Typeface f = big > 0f ? u.head : u.semi; float sz = big > 0f ? big : 14f, ex = icon >= 0 ? sz * 1.35f + 4f : 0f, gap = 2f * (Math.min(cx - l, r - cx) - 8f); u.tp.setTypeface(f); u.tp.setTextSize(sz); float need = u.tp.measureText(s) + ex + 27f, hw = Math.min(gap, 460f); boolean up = false;
+        if (need > gap) { if (big > 0f && need * .70f <= gap) { sz *= gap / need * .98f; ex = icon >= 0 ? sz * 1.35f + 4f : 0f; } else if (gap < 200f) { up = true; hw = Math.min(u.W - 16f, 420f); } }
+        int n = u.wrap(s, hw - 26f - ex, sz, f, 3); float mx = 0f; for (int i = 0; i < n; i++) mx = Math.max(mx, u.tp.measureText(u.lines.get(i)));
+        float w = mx + ex + 24f, lh = sz * (big > 0f ? 1.02f : 1.24f), h = n * lh + 9f, x = cx - w * .5f; if (up) for (int i = 0; i < GameView.C_PAUSE; i++) { RectF q = g.ctlR[i]; if (g.shown(i) && q.bottom > g.H * .5f && q.right / u.dp > x - 4f && q.left / u.dp < x + w + 4f) hintY = Math.min(hintY, q.top / u.dp - 5f); }   // não cabe entre os botões: sobe para logo acima dos que estão no caminho
+        float y = hintY - h; u.c.drawPath(u.cut(x, y, w, h, 7f), u.fill(0xC4080A0D)); u.rect(x, y + 7f, 2.6f, h - 7f, color); if (icon >= 0) u.icon(icon, x + 11f + sz * .62f, y + h * .5f, sz * 1.25f, color);
         float ty = y + 4.5f + lh * .5f + sz * u.cap(f) * .5f; for (int i = 0; i < n; i++) { u.text(u.lines.get(i), x + 12f + ex, ty, sz, color, L, f); ty += lh; } hintY = y - 4f;
     }
 

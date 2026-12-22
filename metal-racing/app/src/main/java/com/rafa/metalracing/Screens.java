@@ -56,7 +56,7 @@ final class Screens {
     /** Fundo inteiro com a imagem do planeta (aproxima devagar) ou, sem ela, a cor do planeta. */
     private void backdrop(String art, float zoom) {
         float w = u.R0 - u.L0, h = u.B0 - u.T0;
-        if (!u.image(u.art(art), u.L0, u.T0, w, h, zoom, .5f, .5f, 1f)) u.shade(u.L0, u.T0, w, h, false, 0xFF1A1310, 0xFF070809);
+        if (!u.image(u.art(art), u.L0, u.T0, w, h, zoom, .5f, .5f, 1f)) u.shade(u.L0, u.T0, w, h, false, 0xFF1A1310, 0xFF070809); g.motor.hide = true;
     }
 
     // ------------------------------------------------------------------ abertura, carga, avisos e perguntas
