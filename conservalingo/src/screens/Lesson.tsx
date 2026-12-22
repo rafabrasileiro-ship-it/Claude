@@ -8,7 +8,7 @@ import { Bubbles, useDialogue } from '../components/Dialogue';
 import ChronicleScreen from './Chronicle';
 import { useStore } from '../store';
 import { levelContent, people, wisdom, wisdomById } from '../engine/content';
-import { blockOf, itemOf, lessonId, levelDef, slotDef } from '../engine/levels';
+import { blockOf, itemOf, lessonId, levelDef, slotDef, voiceOf } from '../engine/levels';
 import { buildLesson, buildPhonPractice, buildPractice, isGraded } from '../engine/exercises';
 import { mulberry32 } from '../engine/rng';
 import { review } from '../engine/srs';
@@ -168,7 +168,7 @@ function Session({ target, onExit }: { target: LessonRef; onExit: () => void }) 
           <Text style={{ color: '#fff', fontFamily: fonts.serif, fontSize: fs(17), lineHeight: fs(17) * 1.5 }}>“{w.en}”</Text>
           <Text style={{ color: '#D7DEEA', fontFamily: fonts.sans, fontSize: fs(14) }}>{w.pt}</Text>
           <Text style={{ color: colors.gold, fontFamily: fonts.sansMedium }}>— {w.source}</Text>
-          <Btn kind="gold" title="🔊 Ouvir em inglês" onPress={() => say(w.en, 'M')} />
+          <Btn kind="gold" title="🔊 Ouvir em inglês" onPress={() => say(w.en)} />
           <Btn kind="ghost" title="🇧🇷 Ouvir tradução" onPress={() => sayPt(w.pt)} />
           <Text style={{ color: '#B8C4D8', fontFamily: fonts.sans, fontSize: fs(12) }}>Guardado no Caderno de Campo → Provérbios.</Text>
         </Card>
@@ -257,7 +257,7 @@ function Transcript({ listening }: { listening: Listening }) {
     <Card style={{ gap: space.sm }}>
       <Text style={s.kicker}>TRANSCRIÇÃO · {listening.title.toUpperCase()}</Text>
       {listening.lines.map((d, i) => (
-        <Pressable key={i} onPress={() => say(d.en, people[d.who]?.sex ?? 'M')}>
+        <Pressable key={i} onPress={() => say(d.en, voiceOf(d.who))}>
           <P><Text style={{ fontFamily: fonts.sansBold }}>{people[d.who]?.name}: </Text>{d.en}{'\n'}<Text style={{ color: colors.muted }}>{d.pt}</Text></P>
         </Pressable>
       ))}
@@ -288,7 +288,7 @@ function Story({ lv, dialogue, onStart, onExit }: { lv: LevelContent; dialogue: 
         <Card style={{ backgroundColor: colors.goldSoft }}>
           <Text style={s.kicker}>BLOCOS DE EXPRESSÃO</Text>
           {vocab.map((v) => (
-            <Pressable key={v!.ref} onPress={() => say(v!.en, 'M')}><P>🔊 <Text style={{ fontFamily: fonts.sansBold }}>{v!.en}</Text> — {v!.pt}</P></Pressable>
+            <Pressable key={v!.ref} onPress={() => say(v!.en)}><P>🔊 <Text style={{ fontFamily: fonts.sansBold }}>{v!.en}</Text> — {v!.pt}</P></Pressable>
           ))}
         </Card>
       )}

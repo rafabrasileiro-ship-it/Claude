@@ -32,7 +32,7 @@ function Segment({ seg, slow, onAnswer, answered, seed }: { seg: ChronicleData['
           const picked = answered === o; const show = answered !== null;
           const good = show && o === st.answer; const bad = show && picked && !good;
           return (
-            <Pressable key={o} disabled={show} onPress={() => { onAnswer(o === st.answer, o); if (st.lang !== 'pt' && hasClip(o)) say(o, 'M'); }}
+            <Pressable key={o} disabled={show} onPress={() => { onAnswer(o === st.answer, o); if (st.lang !== 'pt' && hasClip(o)) say(o); }}
               accessibilityRole="button" style={[s.opt, good && { borderColor: colors.olive, backgroundColor: colors.oliveSoft }, bad && { borderColor: colors.crimson, backgroundColor: colors.crimsonSoft }]}>
               <Text style={[s.optT, good && { color: colors.olive }, bad && { color: colors.crimson }]}>{o}</Text>
             </Pressable>

@@ -1,0 +1,437 @@
+=== 33 | w28 | r_sound schwa final_consonant
+G Passado contínuo (was / were + -ing) para o que estava acontecendo; so (por isso).
+c Think before you act | Pense antes de agir
+c I was driving home | Eu estava dirigindo para casa | Was / were + verbo com -ing: ação em andamento.
+c It was getting dark | Estava escurecendo
+c so I slowed down | por isso reduzi a velocidade | “So” apresenta a consequência.
+c a wise decision | uma decisão sábia
+c a shortcut | um atalho
+c just in case | por via das dúvidas
+c Take a second look | Olhe de novo
+c ask for advice | pedir conselho
+c in a hurry | com pressa
+s ayrton I was driving home when the rain started. | Eu estava dirigindo para casa quando a chuva começou.
+s ayrton It was getting dark, so I slowed down. | Estava escurecendo, por isso reduzi a velocidade.
+s helena Think before you act, Miguel. | Pense antes de agir, Miguel.
+s miguel I was in a hurry, and I fell. | Eu estava com pressa e caí.
+s ayrton We checked the bridge again, just in case. | Verificamos a ponte de novo, por via das dúvidas.
+s helena It was a wise decision. | Foi uma decisão sábia.
+s ayrton The shortcut was not safe. | O atalho não era seguro.
+s helena Take a second look at your answer. | Olhe de novo a sua resposta.
+s ayrton I always ask my wife for advice. | Eu sempre peço conselho à minha esposa.
+s miguel They were waiting for us at the gate. | Eles estavam nos esperando no portão.
+N O que estava acontecendo | I was driving. = Eu estava dirigindo. // They were waiting. = Eles estavam esperando. // I was driving WHEN the rain started. (uma ação longa, cortada por outra curta) // SO = por isso: It was dark, so I slowed down.
+f 1 was / were / am | “I”, no passado: “was”.
+f 2 so / because / but | Consequência: “so” (por isso).
+f 10 were / was / are | “They”, no passado: “were”.
+f 4 hurry / late / fast | “In a hurry”: com pressa.
+x Você conta o que fazia quando o telefone tocou. O que diz? | *I was cooking when the phone rang | I cook when the phone rang | I am cooking when the phone rang | Ação em andamento no passado: “was cooking”.
+x Vai chover ou não? Você leva o guarda-chuva mesmo assim. Por quê? | *Just in case | In a hurry | Once upon a time | “Just in case”: por via das dúvidas.
+x Estava tarde. Por isso, eles foram embora. Como se diz? | *It was late, so they left. | It was late, because they left. | It was late, but they left late. | A consequência vem com “so”.
+P No -ing, não pronuncie o G: “dráivin(g)”, com o som indo para o nariz. E “was” termina com som de Z. | final_nasal
+T1 Pense duas vezes | Falar de cuidado e boas decisões. | Quando você concluir estes 3 minutos, vai ter palavras para a virtude que evita metade dos problemas.
+T2 Eu estava dirigindo quando… | Contar o que acontecia e o que interrompeu. | Quando você juntar “was driving” e “when”, vai sentir a cena ganhar movimento.
+D O atalho
+miguel: Dad, why are we taking the long road? | Papai, por que estamos indo pelo caminho mais longo?
+ayrton: The shortcut has an old bridge. | O atalho tem uma ponte velha.
+miguel: But it is faster, and we are in a hurry! | Mas é mais rápido, e estamos com pressa!
+ayrton: It was raining all night, so the river is high. | Choveu a noite toda, por isso o rio está cheio.
+miguel: How do you know that the bridge is not safe? | Como o senhor sabe que a ponte não é segura?
+ayrton: I don't. That is why we are not using it. | Não sei. É por isso que não vamos usá-la.
+L A segunda olhada
+helena: You were working late last night. | Você estava trabalhando até tarde ontem à noite.
+ayrton: I was checking the numbers for the new bridge. | Eu estava conferindo os números da ponte nova.
+helena: Again? You checked them on Monday. | De novo? Você conferiu na segunda.
+ayrton: I took a second look, just in case, and I found a mistake. | Olhei de novo, por via das dúvidas, e achei um erro.
+helena: A big mistake? | Um erro grande?
+ayrton: A small number, but a very big bridge. | Um número pequeno, mas uma ponte muito grande.
+? O que Ayrton estava fazendo à noite? | *Conferindo os números | Dormindo | Tocando piano
+? O que ele encontrou? | *Um erro | Um atalho | Uma chave
+? Por que o erro era importante? | *Porque a ponte é grande | Porque Helena reclamou | Porque era segunda-feira
+H 🌉 A Ponte Interditada | Falta um dia para a festa de inauguração. Ayrton vê uma rachadura fina, e todos querem que ele assine o papel.
+ayrton: I was walking on the bridge when I saw a small crack. | Eu estava andando na ponte quando vi uma pequena rachadura.
+lucas: The mayor is waiting for your signature, Ayrton. | O prefeito está esperando a sua assinatura, Ayrton.
+!d O que Ayrton viu? | *Uma pequena rachadura | Um carro parado | O prefeito | “A small crack”: uma pequena rachadura.
+lucas: The band is ready, and the food is ready. | A banda está pronta, e a comida está pronta.
+ayrton: I know. But the bridge is not ready. | Eu sei. Mas a ponte não está pronta.
+!m Assinar agradaria a todos. Por que Ayrton não assinou? | *Porque vidas valem mais que uma festa | Porque não gosta do prefeito | Porque perdeu a caneta | Prudência é ter coragem de dizer “ainda não”.
+helena: Were they angry with you? | Eles ficaram bravos com você?
+ayrton: Yes. They were shouting, so I waited, and I explained. | Ficaram. Estavam gritando, por isso esperei e expliquei.
+!ce Complete: “It was dangerous, ___ I said no.” | *so | because | but | Perigo → consequência: “so”.
+lucas: My friend, we tested the bridge today. The crack was deep. | Meu amigo, testamos a ponte hoje. A rachadura era profunda.
+lucas: Next month, my children are going to cross it, thanks to you. | No mês que vem, meus filhos vão atravessá-la, graças a você.
+!d Como a história terminou? | *A cautela dele evitou um desastre | A festa aconteceu no mesmo dia | Ayrton perdeu o emprego | O teste mostrou que a rachadura era grave.
+R ayrton Good evening! You are late. What happened? | Boa noite! Você está atrasado. O que aconteceu?
+> I was driving when the rain started. | Eu estava dirigindo quando a chuva começou. | It was raining, so I slowed down. ; I was working. ; I am sorry. It was raining.
++ Did you take the shortcut? | Você pegou o atalho?
+> No, it was not safe. | Não, não era seguro. | No, I didn't. ; No, it was dark, so I took the long road.
++ That was a wise decision. | Foi uma decisão sábia.
+> Thank you. I think before I act. | Obrigado. Eu penso antes de agir. | Thank you, Sir. ; I was careful, just in case.
+I Você é o tipo de pessoa que prefere chegar dez minutos depois a não chegar.
+J Quando você tiver de decidir algo importante, vai ouvir por dentro: “Take a second look.”
+F Pense numa decisão que está na sua mesa nesta semana. | Pergunte-se com calma: “Is it safe? Is it right?” | Sinta a paz de quem decide sem pressa.
+
+=== 34 | w35 | j_dg final_consonant th_voiced
+G Because (porque) e so (por isso) para justificar; deserve; each of us, both of them.
+c It isn't fair | Não é justo | “Fair” é justo, equilibrado.
+c She deserves it | Ela merece
+c because they worked hard | porque eles trabalharam muito
+c Keep your promise | Cumpra a sua promessa
+c an equal part | uma parte igual
+c listen to both sides | ouvir os dois lados
+c Who started it? | Quem começou?
+c the right thing | a coisa certa
+c apologize | pedir desculpas
+c Give it back | Devolva
+s heloisa It isn't fair! It was my turn! | Não é justo! Era a minha vez!
+s helena Let's listen to both sides. | Vamos ouvir os dois lados.
+s miguel I deserve it because I helped. | Eu mereço porque ajudei.
+s ayrton Each of you gets an equal part. | Cada um de vocês recebe uma parte igual.
+s helena Who started it, Miguel? | Quem começou, Miguel?
+s miguel I took her toy, so she cried. | Peguei o brinquedo dela, por isso ela chorou.
+s ayrton Do the right thing, my son. | Faça a coisa certa, meu filho.
+s helena Give it back and apologize. | Devolva e peça desculpas.
+s ayrton The workers did a good job, so they deserve a good pay. | Os operários fizeram um bom trabalho, por isso merecem um bom pagamento.
+s helena He kept his promise. | Ele cumpriu a promessa.
+N Because ou so? | Because = porque (dá o motivo): She cried because I took her toy. // So = por isso (dá a consequência): I took her toy, so she cried. // As duas frases contam o mesmo fato, em ordem trocada.
+f 3 because / so / but | O motivo vem com “because”.
+f 6 so / because / or | A consequência vem com “so”.
+f 4 equal / late / big | Partes do mesmo tamanho: “equal”.
+f 10 kept / keep / keeped | Passado de “keep”: “kept”.
+x Duas crianças brigam e contam histórias diferentes. O que você faz primeiro? | *Listen to both sides | Give it back | Go to bed | Justiça começa por ouvir.
+x Seu funcionário trabalhou muito e pede um dia de folga. O que você diz? | *You deserve it | You lost it | You started it | “Deserve” é merecer.
+x Ele chorou porque perdeu o jogo. Como se diz? | *He cried because he lost the game. | He cried so he lost the game. | He cried but he lost the game. | O motivo vem com “because”.
+P “Because” tem a força no fim: bi-CÓZ. “Justice” e “judge” começam com “dj”: “djâstis”, “djâdj”. | j_dg
+T1 É justo ou não é? | Falar de merecimento, partilha e justiça. | Quando você concluir estes 3 minutos, vai poder resolver uma briga de irmãos em inglês.
+T2 Porque e por isso | Ligar causa e consequência com “because” e “so”. | Quando você inverter a frase sem mudar o sentido, vai ver que dominou as duas palavras.
+D O último pedaço
+heloisa: Mom! Miguel ate my piece of cake! | Mamãe! O Miguel comeu o meu pedaço de bolo!
+miguel: I was hungry, and it was on the table. | Eu estava com fome, e ele estava na mesa.
+helena: Whose piece was it, Miguel? | De quem era o pedaço, Miguel?
+miguel: It was hers. I am sorry, Heloísa. | Era dela. Desculpe, Heloísa.
+helena: Good. So what is the right thing now? | Muito bem. Então, qual é a coisa certa agora?
+miguel: She gets my dessert tomorrow, because I ate hers today. | Ela fica com a minha sobremesa amanhã, porque comi a dela hoje.
+L O pagamento dos operários
+lucas: The project cost more than the plan, Ayrton. | O projeto custou mais do que o previsto, Ayrton.
+ayrton: Yes, but the team finished on time because they worked hard. | Custou, mas a equipe terminou no prazo porque trabalhou muito.
+lucas: Some people want to pay them less. | Algumas pessoas querem pagar menos a eles.
+ayrton: It isn't fair. We made a promise. | Não é justo. Nós fizemos uma promessa.
+lucas: So what are you going to do? | Então o que você vai fazer?
+ayrton: I am going to keep it. They deserve every cent. | Vou cumpri-la. Eles merecem cada centavo.
+? Qual é o problema? | *O projeto custou mais que o previsto | Os operários atrasaram | A ponte caiu
+? O que algumas pessoas querem fazer? | *Pagar menos | Pagar mais | Contratar mais gente
+? O que Ayrton decide? | *Pagar o combinado | Demitir todos | Esperar um ano
+H ⚖️ O Concurso de Piano | Helena é jurada de um concurso. Uma das finalistas é a própria aluna dela.
+helena: Two children were playing in the final, and one was my student. | Duas crianças tocavam na final, e uma era minha aluna.
+ayrton: So you wanted her to win. | Então você queria que ela ganhasse.
+!d Qual era a dificuldade de Helena? | *Julgar a própria aluna | Escolher a música | Tocar na final | Uma das finalistas estudava com ela.
+helena: Yes. But the other girl played better. | Queria. Mas a outra menina tocou melhor.
+ayrton: Did anybody know that? | Alguém sabia disso?
+!m Ninguém perceberia. O que Helena deveria fazer? | *Dar o prêmio a quem tocou melhor | Premiar a própria aluna | Dividir o prêmio sem explicar | Justiça é dar a cada um o que é seu, mesmo quando dói.
+helena: I gave the prize to the other girl because she deserved it. | Dei o prêmio à outra menina porque ela merecia.
+miguel: Was your student sad, Mom? | A sua aluna ficou triste, mamãe?
+!ce Complete: “She was sad, ___ she thanked me.” | *but | because | so | Contraste: “but” (mas).
+helena: She said: “Now I know that your praise is true.” | Ela disse: “Agora sei que o seu elogio é verdadeiro.”
+ayrton: That is worth more than a prize, Helena. | Isso vale mais que um prêmio, Helena.
+!d O que a aluna ganhou naquele dia? | *A certeza de que Helena é justa | Uma medalha | Um piano | Elogio de quem é justo vale ouro.
+R helena Heloísa says that you took her book. Is it true? | A Heloísa diz que você pegou o livro dela. É verdade?
+> Yes, I took it because I wanted to read. | Sim, peguei porque queria ler. | Yes, I am sorry. ; Yes, it is true. ; No, it was mine.
++ Did you ask her first? | Você pediu a ela primeiro?
+> No, I didn't. It wasn't fair. | Não pedi. Não foi justo. | No, I didn't. ; No, I am sorry. ; Yes, I asked her.
++ So what is the right thing to do? | Então, qual é a coisa certa a fazer?
+> I am going to give it back and apologize. | Vou devolver e pedir desculpas. | Give it back. ; I am going to apologize. ; I am going to give it back.
+I Você é o tipo de pessoa que ouve os dois lados antes de decidir.
+J Quando surgir uma discussão em casa, vai lembrar: “Let's listen to both sides.”
+F Imagine dois amigos com versões diferentes da mesma história. | Ouça um, ouça o outro, e só depois fale. | Sinta o respeito que nasce de um julgamento justo.
+
+=== 35 | w53 | ed_ending r_sound j_dg
+G While e when com o passado contínuo; afraid of; irregulares: stood, held, fought.
+c I was afraid | Eu estava com medo
+c Be brave | Seja corajoso / corajosa
+c while everyone was sleeping | enquanto todos dormiam | “While” + ação em andamento.
+c He stood up for her | Ele a defendeu | “Stand up for”: tomar a defesa de alguém.
+c face your fears | enfrentar os seus medos
+c Hold on tight | Segure firme
+c a strong heart | um coração forte
+c I did it anyway | Eu fiz mesmo assim
+c She didn't run away | Ela não fugiu
+c the storm | a tempestade
+s heloisa I was afraid of the storm. | Eu estava com medo da tempestade.
+s ayrton Be brave, Miguel. I am here. | Seja corajoso, Miguel. Eu estou aqui.
+s helena While I was playing, my hands were shaking. | Enquanto eu tocava, minhas mãos tremiam.
+s miguel I was afraid, but I did it anyway. | Eu estava com medo, mas fiz mesmo assim.
+s lucas He stood up for the younger boy. | Ele defendeu o menino mais novo.
+s ayrton Hold on tight while we cross the bridge. | Segure firme enquanto atravessamos a ponte.
+s helena A brave person faces her fears. | Uma pessoa corajosa enfrenta os seus medos.
+s miguel She didn't run away. | Ela não fugiu.
+s ayrton While everyone was sleeping, he was working. | Enquanto todos dormiam, ele trabalhava.
+s lucas Courage is not the absence of fear. | Coragem não é a ausência de medo.
+N While e when | While = enquanto (ação longa): While I was playing, my hands were shaking. // When = quando (ação curta): I was playing when the lights went out. // Afraid pede “of”: afraid of the dark. // Coragem: be brave (adjetivo), courage (substantivo).
+f 1 of / from / with | “Afraid of”: com medo de.
+f 3 While / Because / So | Duas ações ao mesmo tempo: “while”.
+f 5 stood / stand / standed | Passado de “stand”: “stood”.
+f 8 didn't / doesn't / wasn't | Negativa no passado: “didn't run”.
+x Seu filho vai à primeira apresentação e está tremendo. O que você diz? | *Be brave. I am here | Run away now | It isn't fair | “Be brave” e a sua presença valem mais que mil conselhos.
+x Você teve medo, mas foi em frente. Como conta isso? | *I did it anyway | I ran away | I lost my keys | “Anyway”: mesmo assim.
+x Enquanto eu lia, ele cozinhava. Como se diz? | *While I was reading, he was cooking. | While I read, he cooks yesterday. | When I reading, he cooking. | Duas ações em andamento: “was… -ing” nas duas.
+P “Courage” tem a força no começo: “KÂ-ridj”. O fim soa “idj”, como em “village” e “message”. | j_dg
+T1 Coragem não é falta de medo | Falar de medo, coragem e firmeza. | Quando você concluir estes 3 minutos, vai ter palavras para encorajar alguém antes de um desafio.
+T2 Enquanto isso… | Narrar duas ações ao mesmo tempo com “while”. | Quando você ligar duas cenas com “while”, vai se sentir um contador de histórias.
+D No palco
+helena: Miguel, the audience is waiting. | Miguel, a plateia está esperando.
+miguel: Mom, my hands are shaking. I am afraid. | Mamãe, minhas mãos estão tremendo. Estou com medo.
+helena: I was shaking at my first concert too. | Eu também tremia no meu primeiro concerto.
+miguel: And what did you do? | E o que a senhora fez?
+helena: I prayed, and I played anyway. Face your fears, my son. | Orei e toquei mesmo assim. Enfrente os seus medos, meu filho.
+miguel: Then hold my hand until the stage, please. | Então segure a minha mão até o palco, por favor.
+L A noite da tempestade
+heloisa: Dad! The windows are shaking! | Papai! As janelas estão tremendo!
+ayrton: It is only the storm. Come here. | É só a tempestade. Venha cá.
+heloisa: While you were sleeping, I was hiding under the bed. | Enquanto o senhor dormia, eu estava escondida debaixo da cama.
+ayrton: Do you know who built this house? | Você sabe quem construiu esta casa?
+heloisa: You did, Dad. | Foi o senhor, papai.
+ayrton: Then you know it has a strong heart. Now, sleep. | Então você sabe que ela tem um coração forte. Agora, durma.
+? Onde Heloísa estava escondida? | *Debaixo da cama | No armário | Na cozinha
+? Quem construiu a casa? | *Ayrton | O avô | Lucas
+? Por que ela pode dormir tranquila? | *Porque a casa é forte e o pai está ali | Porque a chuva parou | Porque já é de manhã
+H 🛡️ O Menino Menor | No recreio, três meninos grandes tomam o lanche de um aluno novo. Miguel está vendo tudo.
+miguel: Dad, three big boys were laughing at Tiago. | Papai, três meninos grandes estavam rindo do Tiago.
+ayrton: And what were you doing? | E o que você estava fazendo?
+!d O que Ayrton quer saber? | *Qual foi a atitude do filho | Quanto custou o lanche | O nome da escola | “What were you doing?”: o que você estava fazendo?
+miguel: I was watching. My legs were heavy. | Eu estava olhando. Minhas pernas estavam pesadas.
+ayrton: That is fear, my son. It is not a crime. | Isso é medo, meu filho. Não é crime.
+!m Sentir medo é errado? | *Não; o que conta é o que se faz com ele | É, sempre | Só para meninos | Coragem é agir certo com o medo ao lado.
+miguel: Then I stood next to Tiago, and I said: “Give it back.” | Então fiquei ao lado do Tiago e disse: “Devolvam.”
+helena: Were you alone, Miguel? | Você estava sozinho, Miguel?
+!ce Complete: “I was afraid, but I did it ___.” | *anyway | because | while | “Anyway”: mesmo assim.
+miguel: For a minute, yes. Then Theo came, and then Arthur. | Por um minuto, estava. Depois o Theo veio, e depois o Arthur.
+ayrton: One brave boy makes two more. | Um menino corajoso faz surgir mais dois.
+!d O que aconteceu depois que Miguel deu o primeiro passo? | *Outros amigos ficaram ao lado dele | Todos fugiram | Ele perdeu o lanche | A coragem de um acorda a dos outros.
+R lucas Tell me, were you afraid when you were a child? | Conte-me, você tinha medo quando era criança?
+> Yes, I was afraid of the dark. | Tinha, eu tinha medo do escuro. | Yes, I was. ; I was afraid of storms. ; Yes, I was afraid of dogs.
++ And what did you do? | E o que você fazia?
+> I called my father. | Eu chamava meu pai. | I prayed. ; I held my mother's hand. ; I was brave.
++ And now, who do you stand up for? | E agora, quem você defende?
+> I stand up for my family. | Eu defendo a minha família. | I stand up for my children. ; My family. ; I stand up for my friends.
+I Você é o tipo de pessoa que dá o primeiro passo, mesmo com as pernas pesadas.
+J Quando o medo aparecer, vai se lembrar de quatro palavras: “I did it anyway.”
+F Pense num passo que você tem adiado por medo. | Diga com firmeza: “Be brave. God is with me.” | Imagine-se do outro lado, olhando para trás com um sorriso.
+
+=== 36 | w87 | short_i th_voiceless final_consonant
+G Too much, too many e enough; would like; but para contraste.
+c too much sugar | açúcar demais | “Too much” para o que não se conta.
+c too many cookies | biscoitos demais | “Too many” para o que se conta.
+c That is enough | Já chega / É o suficiente
+c only one more | só mais um
+c Slow down | Vá mais devagar
+c a healthy meal | uma refeição saudável
+c I was full | Eu estava satisfeito (de comida)
+c turn it off | desligar
+c in the right measure | na medida certa
+c feel better | sentir-se melhor
+s helena There is too much sugar in this juice. | Há açúcar demais neste suco.
+s heloisa I ate too many cookies, Mom. | Comi biscoitos demais, mamãe.
+s ayrton That is enough for today. | Já chega por hoje.
+s miguel Only one more game, please! | Só mais um jogo, por favor!
+s helena Turn it off and go outside. | Desligue isso e vá lá para fora.
+s ayrton I was full, but the pie was delicious. | Eu estava satisfeito, mas a torta estava deliciosa.
+s helena We cooked a healthy meal. | Preparamos uma refeição saudável.
+s ayrton Work is good in the right measure. | O trabalho é bom na medida certa.
+s heloisa I feel better now, Dad. | Eu me sinto melhor agora, papai.
+s helena He was working too much, so he got sick. | Ele estava trabalhando demais, por isso ficou doente.
+N Demais, bastante, na medida | too much + o que não se conta: too much sugar, too much work // too many + o que se conta: too many cookies // enough = suficiente: enough food // Verbo + too much: He works too much.
+f 1 much / many / more | “Sugar” não se conta: “too much”.
+f 2 many / much / enough | “Cookies” se contam: “too many”.
+f 3 enough / too / many | Já chega: “That is enough”.
+f 5 off / on / up | Desligar: “turn it off”.
+x O seu filho está há três horas na frente da tela. O que você diz? | *Turn it off, please | Turn it on, please | Only three more hours | “Turn off”: desligar.
+x Há vinte bolas num cesto onde cabem dez. Como você diz? | *There are too many balls | There is too much balls | There is enough balls | Bolas se contam: “too many”.
+x Oferecem mais um prato, mas você está satisfeito. O que diz? | *No, thank you. I am full. | No, thank you. I am empty. | Yes, I am too many. | “I am full”: estou satisfeito.
+P “Enough” engana: termina com som de F: “inâf”. O mesmo em “laugh” (rir): “léf”. | silent
+T1 Na medida certa | Dizer quando é demais e quando basta. | Quando você concluir estes 3 minutos, vai saber dizer “já chega” com leveza.
+T2 Too much, too many | Escolher entre “much” e “many” e usar “enough”. | Quando você pensar no que conta e no que não conta, a escolha vai sair sozinha.
+D Só mais um
+heloisa: Mom, only one more cookie, please! | Mamãe, só mais um biscoito, por favor!
+helena: How many did you eat, Heloísa? | Quantos você comeu, Heloísa?
+heloisa: One. And then one more. And then one more. | Um. E depois mais um. E depois mais um.
+helena: That is too many before dinner. | Isso é demais antes do jantar.
+heloisa: My stomach thinks it is enough. | A minha barriga acha que é o suficiente.
+helena: Your stomach is wise, my dear. Listen to it. | A sua barriga é sábia, querida. Ouça-a.
+L Trabalho demais
+helena: Slow down, my love. You were working until midnight. | Vá mais devagar, meu amor. Você trabalhou até meia-noite.
+ayrton: There are too many problems with this project. | Há problemas demais neste projeto.
+helena: The project has an engineer. The children have only one father. | O projeto tem um engenheiro. As crianças só têm um pai.
+ayrton: You are right. What time is it? | Você tem razão. Que horas são?
+helena: Six o'clock. Turn off the computer. | Seis horas. Desligue o computador.
+ayrton: It is off. Who wants to play ball? | Está desligado. Quem quer jogar bola?
+? Até que horas Ayrton trabalhou? | *Até meia-noite | Até as seis | Até as nove
+? O que Helena lembra a ele? | *Que os filhos precisam do pai | Que o chefe ligou | Que o jantar esfriou
+? O que ele faz no fim? | *Desliga o computador e vai brincar | Continua trabalhando | Vai dormir
+H 🎮 O Jogo sem Fim | Miguel ganhou um jogo novo no sábado. No domingo à noite, ninguém mais via o rosto dele.
+helena: Miguel, you were playing when I woke up. | Miguel, você estava jogando quando eu acordei.
+miguel: And I am playing now, Mom! It is a great game! | E estou jogando agora, mamãe! É um ótimo jogo!
+!d Qual é o problema? | *Miguel passou o dia todo jogando | O jogo é ruim | Miguel dormiu demais | Ele jogava de manhã e continua à noite.
+heloisa: Miguel, my drawing is ready. Look! | Miguel, o meu desenho está pronto. Olhe!
+miguel: Not now, Heloísa. | Agora não, Heloísa.
+!m O que o exagero está tirando de Miguel? | *O tempo com quem ele ama | O dinheiro da mesada | A nota na escola | O bom, sem medida, vira peso.
+ayrton: I like your game, Miguel. But who is the boss: you or the game? | Gosto do seu jogo, Miguel. Mas quem manda: você ou o jogo?
+miguel: I think it is the game, Dad. | Acho que é o jogo, papai.
+!ce Miguel decide mudar. Complete: “One hour is ___.” | *enough | too many | much | “Enough”: o suficiente.
+miguel: Heloísa, show me your drawing. Is that me? | Heloísa, mostre o seu desenho. Esse sou eu?
+heloisa: Yes! But I was drawing your back, because I never saw your face! | É! Mas eu estava desenhando as suas costas, porque nunca via o seu rosto!
+!d Por que o desenho mostrava as costas dele? | *Porque ele só olhava para a tela | Porque Heloísa não sabe desenhar | Porque ele estava dormindo | O desenho disse o que ninguém tinha coragem de dizer.
+R helena Would you like some more cake? | Você gostaria de mais um pouco de bolo?
+> No, thank you. I am full. | Não, obrigado. Estou satisfeito. | Yes, please. Only a little. ; No, thank you. That is enough.
++ Did you eat too much? | Você comeu demais?
+> Yes, I ate too many cookies. | Comi, comi biscoitos demais. | Yes, I did. ; No, it was enough. ; A little!
++ Then let's walk in the park. | Então vamos caminhar no parque.
+> Good idea! I am going to feel better. | Boa ideia! Vou me sentir melhor. | Good idea! ; Yes, let's go. ; That is a good idea.
+I Você é o tipo de pessoa que sabe parar no ponto certo, sem precisar que ninguém mande.
+J Quando algo bom começar a passar da conta, vai dizer com um sorriso: “That is enough.”
+F Escolha uma coisa boa que anda ocupando espaço demais. | Diga: “One hour is enough.” | Imagine o que vai caber no tempo que sobrar.
+
+=== 37 | w40 | final_nasal w_sound th_voiced
+G How long…?; take (levar tempo); when + passado; not yet, already.
+c Be patient | Tenha paciência / Seja paciente
+c How long does it take? | Quanto tempo leva?
+c It takes time | Leva tempo | “Take” = levar (tempo).
+c not yet | ainda não
+c Wait for me | Espere por mim | “Wait” pede “for”.
+c step by step | passo a passo
+c practice every day | praticar todos os dias
+c I am still learning | Ainda estou aprendendo
+c worth the wait | que vale a espera
+c Try again | Tente de novo
+s helena Be patient. You are still learning. | Tenha paciência. Você ainda está aprendendo.
+s miguel How long does it take, Mom? | Quanto tempo leva, mamãe?
+s helena It takes time to play well. | Leva tempo para tocar bem.
+s heloisa Is it ready? Not yet! | Está pronto? Ainda não!
+s ayrton We built the bridge step by step. | Construímos a ponte passo a passo.
+s miguel Wait for me, Dad! | Espere por mim, papai!
+s helena He practiced every day for two years. | Ele praticou todos os dias por dois anos.
+s ayrton Good things are worth the wait. | As coisas boas valem a espera.
+s helena You made a mistake, so try again. | Você errou, então tente de novo.
+s heloisa The cake was still in the oven! | O bolo ainda estava no forno!
+N Quanto tempo leva? | How long does it take? = Quanto tempo leva? // It takes ten minutes. = Leva dez minutos. // It took two years. = Levou dois anos. // still = ainda (continua) · not yet = ainda não · already = já
+f 3 takes / take / is | “It” no presente: “it takes”.
+f 1 still / yet / already | Ação que continua: “still learning”.
+f 6 for / to / at | “Wait for”: esperar por.
+f 9 again / still / yet | De novo: “try again”.
+x As crianças perguntam se o jantar está pronto, mas falta um pouco. O que você diz? | *Not yet | Always | Yesterday | “Not yet”: ainda não.
+x Você quer saber a duração da viagem. O que pergunta? | *How long does it take? | How much does it take? | How old does it take? | Duração: “How long…?”
+x Um aluno ficou frustrado porque errou a música. O que o professor diz? | *Be patient and try again. | Be late and try again. | Wait for the end of the year. | Paciência e nova tentativa: “try again”.
+P “Patient” e “patience” têm som de “sh” no meio: “pêi-shent”, “pêi-shens”. | tion
+T1 Tudo tem seu tempo | Falar de espera, prática e paciência. | Quando você concluir estes 3 minutos, esperar vai ficar um pouco mais fácil.
+T2 Quanto tempo leva? | Usar “take”, “still” e “not yet”. | Quando alguém perguntar “How long does it take?”, você vai ter a resposta na ponta da língua.
+D As mãos de Miguel
+miguel: Mom, I can't play this song! | Mamãe, eu não consigo tocar esta música!
+helena: Not yet, Miguel. You can't play it yet. | Ainda não, Miguel. Você ainda não consegue.
+miguel: How long did it take you? | Quanto tempo a senhora levou?
+helena: Three months. And I cried twice. | Três meses. E chorei duas vezes.
+miguel: Only twice? I am ahead of you! | Só duas vezes? Eu estou na sua frente!
+helena: Then try again. Slowly, step by step. | Então tente de novo. Devagar, passo a passo.
+L O bolo no forno
+heloisa: Dad, is the cake ready? | Papai, o bolo está pronto?
+ayrton: Not yet, Heloísa. It takes forty minutes. | Ainda não, Heloísa. Leva quarenta minutos.
+heloisa: How many minutes did we wait? | Quantos minutos nós esperamos?
+ayrton: Two. | Dois.
+heloisa: Only two? My minutes are very slow! | Só dois? Os meus minutos são muito lentos!
+ayrton: Then let's set the table while we wait. | Então vamos pôr a mesa enquanto esperamos.
+? Quanto tempo leva o bolo? | *Quarenta minutos | Dois minutos | Uma hora
+? Quanto eles já esperaram? | *Dois minutos | Dez minutos | Meia hora
+? O que Ayrton sugere? | *Pôr a mesa enquanto esperam | Abrir o forno | Comprar um bolo
+H 🌳 A Árvore do Avô | O avô de Ayrton plantou uma árvore que nunca chegou a ver grande. Miguel quer entender por quê.
+miguel: Dad, who planted this big tree? | Papai, quem plantou esta árvore grande?
+ayrton: My grandfather. He was seventy years old. | Meu avô. Ele tinha setenta anos.
+!d Quando a árvore foi plantada? | *Quando o avô já era idoso | Quando Miguel nasceu | Ontem | “He was seventy years old.”
+miguel: Seventy? But it takes thirty years to grow! | Setenta? Mas leva trinta anos para crescer!
+ayrton: Yes. The neighbors were laughing at him. | Leva. Os vizinhos riam dele.
+!m Por que alguém planta uma árvore que não verá crescer? | *Por amor a quem ainda virá | Por engano | Para agradar aos vizinhos | Paciência também é pensar em quem vem depois.
+miguel: What did he say to the neighbors? | O que ele disse aos vizinhos?
+ayrton: He said: “My grandson is going to need some shade.” | Ele disse: “O meu neto vai precisar de uma sombra.”
+!ce Complete: “He was patient, ___ now we have shade.” | *so | but | while | Consequência: “so”.
+miguel: Dad, where is the shovel? | Papai, onde está a pá?
+ayrton: What are you going to do, my son? | O que você vai fazer, meu filho?
+!d O que Miguel provavelmente vai fazer? | *Plantar uma árvore também | Cortar a árvore | Procurar um tesouro | Ele entendeu a lição do bisavô.
+R ayrton You are learning English. How long does it take? | Você está aprendendo inglês. Quanto tempo leva?
+> It takes time, but I practice every day. | Leva tempo, mas eu pratico todos os dias. | It takes time. ; It takes two years. ; I practice every day.
++ Good! Do you sometimes make mistakes? | Muito bem! Você erra às vezes?
+> Yes, but I try again. | Erro, mas tento de novo. | Yes, I do. ; Yes, I am still learning. ; Yes, many mistakes!
++ That is the secret. Step by step. | Esse é o segredo. Passo a passo.
+> Good things are worth the wait. | As coisas boas valem a espera. | Yes, step by step. ; Thank you, Sir. ; I am patient.
+I Você é o tipo de pessoa que troca o “não consigo” pelo “ainda não”.
+J Quando a impaciência bater, vai se lembrar de duas palavras pequenas e poderosas: “Not yet.”
+F Olhe para algo que você começou e ainda não terminou. | Diga: “Step by step. It takes time.” | Veja-se daqui a um ano, à sombra do que plantou hoje.
+
+=== 38 | w23 | th_voiceless r_sound ed_ending
+G Passado contínuo + when; frases com but e so; stop + -ing; calm down, lose my temper.
+c Calm down | Acalme-se
+c Count to ten | Conte até dez
+c I lost my temper | Perdi a calma | “Temper” é o gênio, o humor.
+c Take a deep breath | Respire fundo
+c Stop shouting | Pare de gritar | “Stop” + verbo com -ing: parar de fazer.
+c I was angry | Eu estava com raiva
+c Watch your words | Cuidado com as palavras
+c He controlled himself | Ele se controlou
+c I regret it | Eu me arrependo disso
+c Forgive me | Perdoe-me
+s helena Take a deep breath and count to ten. | Respire fundo e conte até dez.
+s miguel I was angry, so I lost my temper. | Eu estava com raiva, por isso perdi a calma.
+s ayrton Stop shouting, please. | Pare de gritar, por favor.
+s helena He was angry, but he controlled himself. | Ele estava com raiva, mas se controlou.
+s miguel I said a bad word, and I regret it. | Eu disse uma palavra feia e me arrependo.
+s ayrton Forgive me, Helena. I was wrong. | Perdoe-me, Helena. Eu estava errado.
+s helena Watch your words with your sister. | Cuidado com as palavras com a sua irmã.
+s heloisa Calm down, Miguel! It is only a game! | Calma, Miguel! É só um jogo!
+s ayrton I was driving when a man shouted at me. | Eu estava dirigindo quando um homem gritou comigo.
+s helena You can't take back a word. | Não dá para recolher uma palavra dita. | You cannot take back a word.
+N Stop + -ing | Stop shouting. = Pare de gritar. // Stop running. = Pare de correr. // himself / herself / myself = a si mesmo: He controlled himself. = Ele se controlou. // angry WITH a person; angry ABOUT a thing.
+f 3 shouting / shout / shouted | Depois de “stop”: verbo com -ing.
+f 4 himself / him / he | Ele a si mesmo: “himself”.
+f 2 lost / lose / losed | Passado de “lose”: “lost”.
+f 9 was / were / am | “I”, no passado: “was driving”.
+x Seu irmão está vermelho de raiva. O que você sugere? | *Take a deep breath | Shout louder | Lose your temper | Respirar fundo esfria a cabeça.
+x Você falou o que não devia e quer consertar. O que diz? | *I regret it. Forgive me | It was your fault | Watch me shout | “Regret” é arrepender-se.
+x As crianças correm pela sala. O que você pede? | *Stop running, please. | Stop to run, please. | Stop run, please. | “Stop” + verbo com -ing.
+P “Breath” (fôlego) termina com sopro: “bréth”. “Breathe” (respirar) vibra e é longo: “bríith”. | th_voiceless
+T1 Respire e conte até dez | Falar de raiva e de calma. | Quando você concluir estes 3 minutos, vai ter um freio em inglês para os dias difíceis.
+T2 Pare de gritar | Usar “stop + -ing” e “himself”. | Quando você disser “Calm down” com voz baixa, vai ver como funciona também em você.
+D A torre de blocos
+miguel: Heloísa! That was my tower! | Heloísa! Essa era a minha torre!
+heloisa: I was dancing, and it fell. I am sorry. | Eu estava dançando, e ela caiu. Desculpe.
+miguel: You always break my things! | Você sempre quebra as minhas coisas!
+helena: Miguel, take a deep breath. Count to ten. | Miguel, respire fundo. Conte até dez.
+miguel: One, two, three… I am still angry at ten, Mom. | Um, dois, três… Ainda estou com raiva no dez, mamãe.
+helena: Then count to twenty, my son. | Então conte até vinte, meu filho.
+L O homem no trânsito
+helena: You look tired. What happened? | Você parece cansado. O que aconteceu?
+ayrton: I was driving home when a man shouted at me. | Eu estava dirigindo para casa quando um homem gritou comigo.
+helena: Did you shout back? | Você gritou de volta?
+ayrton: I wanted to, yes, but Miguel was in the car. | Eu quis, sim, mas o Miguel estava no carro.
+helena: So you controlled yourself. | Então você se controlou.
+ayrton: Yes. The man won the shout, and I won the day. | É. O homem venceu no grito, e eu venci o dia.
+? O que aconteceu no trânsito? | *Um homem gritou com Ayrton | Ayrton bateu o carro | O carro quebrou
+? Por que Ayrton não gritou? | *Porque o filho estava no carro | Porque estava rouco | Porque o homem era grande
+? O que ele acha que ganhou? | *O dia | A briga | Um amigo
+H 🎹 A Tampa do Piano | Miguel errou a mesma nota dez vezes. Na décima primeira, ele fechou a tampa com toda a força.
+helena: I was cooking when I heard a loud noise. | Eu estava cozinhando quando ouvi um barulho alto.
+miguel: I hate this piano! I hate this song! | Odeio este piano! Odeio esta música!
+!d O que foi o barulho? | *Miguel fechou o piano com força | Uma panela caiu | A porta quebrou | Ele perdeu a calma depois de tanto errar.
+helena: There is a mark on the wood, Miguel. | Há uma marca na madeira, Miguel.
+miguel: I lost my temper. I am so sorry, Mom. | Eu perdi a calma. Desculpe mesmo, mamãe.
+!m O que Helena deve ensinar nesse momento? | *Que a raiva passa, mas a marca fica | Que piano é só um móvel | Que ele nunca vai tocar bem | Palavras e gestos na hora da raiva deixam marcas.
+helena: This piano was my mother's. Look here. Another mark. | Este piano era da minha mãe. Olhe aqui. Outra marca.
+miguel: Who did that? | Quem fez isso?
+!ce Complete a confissão de Helena: “I did. I was ten, and I lost my ___.” | *temper | key | game | “Lose my temper”: perder a calma.
+miguel: You? But you never shout, Mom! | A senhora? Mas a senhora nunca grita, mamãe!
+helena: I am still learning too. Now, one deep breath, and from the top. | Eu também ainda estou aprendendo. Agora, uma respiração funda, e do começo.
+!d Por que Helena mostrou a própria marca? | *Para mostrar que também se aprende a ter calma | Para pôr a culpa na avó | Para vender o piano | Autodomínio não nasce pronto: treina-se, como o piano.
+R helena You look angry. What happened? | Você parece bravo. O que aconteceu?
+> A man shouted at me. | Um homem gritou comigo. | I lost my temper. ; My brother broke my car. ; I was working, and the computer stopped.
++ I am sorry. What did you do? | Sinto muito. O que você fez?
+> I took a deep breath and counted to ten. | Respirei fundo e contei até dez. | I counted to ten. ; I was angry, but I controlled myself. ; I walked away.
++ That was hard, and you did it. | Isso foi difícil, e você conseguiu.
+> Thank you. I feel better now. | Obrigado. Eu me sinto melhor agora. | Thank you, Helena. ; Yes, I am calm now.
+I Você é o tipo de pessoa que governa a própria língua, e não o contrário.
+J Quando a raiva subir, o seu fôlego vai lembrar primeiro: “Take a deep breath.”
+F Imagine a cena que mais costuma tirar você do sério. | Respire, conte até dez em inglês, devagar. | Perceba: a cena é a mesma, mas quem manda agora é você.

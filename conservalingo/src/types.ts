@@ -1,5 +1,6 @@
 export type Sex = 'M' | 'F';
-export type Voice = 'M' | 'F';
+/** Id do elenco de vozes: o próprio personagem ('ayrton', 'liz'…) ou um narrador ('nf' / 'nm'). */
+export type Voice = string;
 
 export interface DialogueLine { who: string; en: string; pt: string }
 
@@ -20,7 +21,11 @@ export interface Question { q: string; options: string[]; answer: string; lang?:
 export interface Listening { title: string; lines: DialogueLine[]; questions: Question[] }
 export interface ChronicleStop extends Question { kind: 'deduce' | 'moral' | 'complete'; why: string }
 export interface ChronicleData { title: string; icon: string; intro: string; cast: string[]; segments: { lines: DialogueLine[]; stop: ChronicleStop }[] }
-export interface Roleplay { who: string; ask: string; askPt: string; model: string; modelPt: string; accept: string[] }
+export interface Turn { ask: string; askPt: string; model: string; modelPt: string; accept: string[] }
+/** Conversa guiada: a primeira pergunta e, nos níveis novos, mais duas falas que continuam o assunto. */
+export interface Roleplay extends Turn { who: string; turns?: Turn[] }
+/** Rádio True Lingo: um episódio por bloco de níveis (diálogo de ~1 minuto e 3 perguntas). */
+export interface RadioEpisode { id: string; block: number; title: string; icon: string; intro: string; lines: DialogueLine[]; questions: Question[] }
 
 export type Step =
   | { kind: 'learn'; ref: Ref }
@@ -58,7 +63,7 @@ export interface Exercise {
   prompt: string;        // instrução curta em PT
   question: string;      // texto exibido (ou frase de áudio)
   speak?: string;        // texto em inglês a ser falado (clipe pré-gravado)
-  voice?: Voice;         // voz do falante (masculina/feminina)
+  voice?: Voice;         // voz de quem fala (personagem ou narrador)
   options?: string[];    // 'choose' / 'listen'
   bank?: string[];       // palavras embaralhadas (inclui distratores)
   answer: string;        // resposta correta

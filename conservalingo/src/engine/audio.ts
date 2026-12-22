@@ -1,16 +1,43 @@
 import * as Speech from 'expo-speech';
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
-import { clips, marks } from '../audio/manifest';
+import { PACKS, type Clip, type Pack } from '../audio/packs';
+import { narrator, wordKey } from './voice';
+import type { Voice } from '../types';
 
 /**
- * Inglês: vozes neurais pré-gravadas (masculina/feminina, normal/lenta) — pronúncia nativa dos EUA.
- * Português: voz pt-BR do aparelho, sempre com o idioma explícito, nunca misturado com o inglês.
- * Cada texto é falado SOMENTE na sua língua.
+ * Inglês: vozes neurais pré-gravadas, uma por personagem, com pronúncia nativa dos EUA.
+ * Português: voz pt-BR do aparelho, sempre com o idioma explícito. Cada texto é falado SOMENTE na sua língua.
+ * 🐢 Devagar: o mesmo clipe esticado no tempo, sem mudar a altura da voz (pitch), já no primeiro toque.
  */
-type Voice = 'M' | 'F';
+export const SLOW_RATE = 0.7;
 let player: AudioPlayer | null = null;
 let modeSet = false;
 
+// ─────────────── Clipes: um pacote por nível, carregado só quando preciso ───────────────
+const loaded = new Map<string, Pack>();
+export function loadPack(id: string): Pack | undefined {
+  const have = loaded.get(id);
+  if (have) return have;
+  const p = PACKS[id]?.();
+  if (p) loaded.set(id, p);
+  return p;
+}
+/** Prepara os clipes de um nível (e de itens de outros níveis, pela chave do Caderno: "L003:c2"). */
+export function preload(...ids: (string | undefined)[]) {
+  ids.forEach((k) => { const m = k && /^([LR]\d{2,3}|words|wisdom)/.exec(k); if (m) loadPack(m[1]); });
+}
+function clipFor(text: string, voice: Voice): Clip | undefined {
+  const keys = [`${voice}|${text}`, `${narrator(text)}|${text}`, `nf|${text}`, `nm|${text}`];
+  const single = !/\s/.test(text.trim());
+  if (single) { const w = wordKey(text); keys.push(`${narrator(w)}|${w}`); loadPack('words'); }
+  for (const k of keys) for (const p of loaded.values()) if (p[k]) return p[k];
+  for (const id of Object.keys(PACKS)) if (!loaded.has(id)) { const p = loadPack(id); const k = p && keys.find((x) => p[x]); if (k) return p![k]; }
+  return undefined;
+}
+/** Existe clipe pré-gravado para este texto em inglês? (evita ler português com voz inglesa) */
+export const hasClip = (text: string, voice: Voice = 'nf') => clipFor(text, voice) !== undefined;
+
+// ─────────────── Voz do aparelho (português e reserva do inglês) ───────────────
 const ptVoice: { id?: string } = {};
 const enVoice: { id?: string } = {};
 
@@ -36,22 +63,25 @@ function speakDevice(text: string, language: 'en-US' | 'pt-BR', slow: boolean, v
   Speech.speak(text, { language, voice, rate: slow ? 0.7 : 0.95 }); // sem alterar pitch: evita som robótico
 }
 
-/** Existe clipe pré-gravado para este texto em inglês? (evita ler português com voz inglesa) */
-export const hasClip = (text: string) => clips[`M|n|${text}`] !== undefined || clips[`F|n|${text}`] !== undefined;
+/** Toca um clipe. A velocidade é definida ANTES de carregar e tocar: o 🐢 já sai devagar no primeiro toque. */
+function playClip(src: number, slow: boolean) {
+  if (!modeSet) { modeSet = true; setAudioModeAsync({ playsInSilentMode: true }).catch(() => {}); }
+  const rate = slow ? SLOW_RATE : 1;
+  if (!player) player = createAudioPlayer(null);
+  player.shouldCorrectPitch = true;
+  player.setPlaybackRate(rate, 'high');
+  player.replace(src);
+  player.setPlaybackRate(rate, 'high');
+  player.play();
+  return player;
+}
 
 /** Fala um texto em INGLÊS (clipe pré-gravado; se faltar, usa a melhor voz en-US do aparelho). */
-export function say(text: string, voice: Voice = 'M', slow = false) {
+export function say(text: string, voice: Voice = narrator(text), slow = false) {
   try {
     stopAll();
-    const isSlow = slow;
-    const src = clips[`${voice}|${isSlow ? 's' : 'n'}|${text}`] ?? clips[`${voice}|n|${text}`] ?? clips[`M|${isSlow ? 's' : 'n'}|${text}`] ?? clips[`M|n|${text}`];
-    if (src !== undefined) {
-      if (!modeSet) { modeSet = true; setAudioModeAsync({ playsInSilentMode: true }).catch(() => {}); }
-      if (!player) player = createAudioPlayer(src);
-      else player.replace(src);
-      player.play();
-      return;
-    }
+    const clip = clipFor(text, voice);
+    if (clip) { playClip(clip[0], slow); return; }
     const go = (id?: string) => speakDevice(text, 'en-US', slow, id);
     if (enVoice.id) go(enVoice.id);
     else bestVoice('en-US').then((id) => { enVoice.id = id; go(id); });
@@ -71,14 +101,12 @@ export function sayPt(text: string, slow = false) {
 export function stopSpeaking() { stopAll(); }
 
 /**
- * Fala em inglês e avisa, palavra por palavra, qual está sendo pronunciada AGORA.
+ * Fala em inglês e avisa, palavra por palavra, qual está sendo pronunciada AGORA (tempos reais da gravação).
  * onWord(i): índice da palavra (texto.split(/\s+/)); onEnd(completed): true se terminou, false se foi interrompida.
  * Retorna uma função para cancelar.
  */
 export function sayTimed(text: string, voice: Voice, slow: boolean, onWord: (i: number) => void, onEnd: (completed: boolean) => void): () => void {
   stopAll();
-  const key = `${voice}|${slow ? 's' : 'n'}|${text}`;
-  const k2 = clips[key] !== undefined ? key : clips[`M|${slow ? 's' : 'n'}|${text}`] !== undefined ? `M|${slow ? 's' : 'n'}|${text}` : '';
   let done = false; let timer: ReturnType<typeof setInterval> | null = null; let last = -1;
   const handle = { stop: () => { try { Speech.stop(); player?.pause(); } catch { /* noop */ } finish(false); } };
   const finish = (ok: boolean) => {
@@ -91,22 +119,31 @@ export function sayTimed(text: string, voice: Voice, slow: boolean, onWord: (i: 
   const advance = (ms: number, ts: number[]) => {
     let i = -1;
     for (let j = 0; j < ts.length; j++) { if (ts[j] <= ms) i = j; else break; }
-    if (i !== last) { last = i; if (i >= 0) onWord(i); }
+    if (i > last) { last = i; onWord(i); }
   };
   try {
-    if (k2) {
-      const ts = marks[k2] ?? [];
-      if (!modeSet) { modeSet = true; setAudioModeAsync({ playsInSilentMode: true }).catch(() => {}); }
-      if (!player) player = createAudioPlayer(clips[k2]); else player.replace(clips[k2]);
-      player.play();
-      const t0 = Date.now(); let started = false;
+    const clip = clipFor(text, voice);
+    if (clip) {
+      const [src, ts, dur] = clip;
+      const p = playClip(src, slow);
+      const rate = slow ? SLOW_RATE : 1;
+      const t0 = Date.now();
+      // Relógio local, corrigido pela posição real do player a cada 200 ms (menos chamadas nativas, animação lisa).
+      let base = -1; let at = 0; let sync = 0;
       timer = setInterval(() => {
-        const p = player; if (!p) return;
-        if (p.playing) started = true;
-        advance((p.currentTime || 0) * 1000, ts);
-        const dur = p.duration || 0;
-        if ((started && !p.playing) || (dur > 0 && p.currentTime >= dur - 0.03) || Date.now() - t0 > 30000) finish(true);
-      }, 30);
+        const now = Date.now();
+        if (base < 0 || now - sync > 200) {
+          sync = now;
+          const pos = (p.currentTime || 0) * 1000;
+          if (pos > 0) { base = pos; at = now; }
+        }
+        if (base >= 0) {
+          const est = base + (now - at) * rate;
+          advance(est + 40, ts);
+          if (est >= dur - 20) { finish(true); return; }
+        }
+        if (now - t0 > dur / rate + 6000) finish(true); // nunca trava a tela se o aparelho não informar a posição
+      }, 33);
     } else {
       // sem clipe: voz do aparelho, tempos estimados pelas letras
       const words = text.split(/\s+/).filter(Boolean);

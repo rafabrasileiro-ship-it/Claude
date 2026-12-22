@@ -1,0 +1,768 @@
+{
+ "id": "L037",
+ "number": 37,
+ "origin": "autoral",
+ "title": "Paciência",
+ "grammar": "How long…?; take (levar tempo); when + passado; not yet, already.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Be patient",
+   "pt": "Tenha paciência / Seja paciente"
+  },
+  {
+   "id": "c2",
+   "en": "How long does it take?",
+   "pt": "Quanto tempo leva?"
+  },
+  {
+   "id": "c3",
+   "en": "It takes time",
+   "pt": "Leva tempo",
+   "note": "“Take” = levar (tempo)."
+  },
+  {
+   "id": "c4",
+   "en": "not yet",
+   "pt": "ainda não"
+  },
+  {
+   "id": "c5",
+   "en": "Wait for me",
+   "pt": "Espere por mim",
+   "note": "“Wait” pede “for”."
+  },
+  {
+   "id": "c6",
+   "en": "step by step",
+   "pt": "passo a passo"
+  },
+  {
+   "id": "c7",
+   "en": "practice every day",
+   "pt": "praticar todos os dias"
+  },
+  {
+   "id": "c8",
+   "en": "I am still learning",
+   "pt": "Ainda estou aprendendo"
+  },
+  {
+   "id": "c9",
+   "en": "worth the wait",
+   "pt": "que vale a espera"
+  },
+  {
+   "id": "c10",
+   "en": "Try again",
+   "pt": "Tente de novo"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "helena",
+   "en": "Be patient. You are still learning.",
+   "pt": "Tenha paciência. Você ainda está aprendendo."
+  },
+  {
+   "id": "s2",
+   "who": "miguel",
+   "en": "How long does it take, Mom?",
+   "pt": "Quanto tempo leva, mamãe?"
+  },
+  {
+   "id": "s3",
+   "who": "helena",
+   "en": "It takes time to play well.",
+   "pt": "Leva tempo para tocar bem."
+  },
+  {
+   "id": "s4",
+   "who": "heloisa",
+   "en": "Is it ready? Not yet!",
+   "pt": "Está pronto? Ainda não!"
+  },
+  {
+   "id": "s5",
+   "who": "ayrton",
+   "en": "We built the bridge step by step.",
+   "pt": "Construímos a ponte passo a passo."
+  },
+  {
+   "id": "s6",
+   "who": "miguel",
+   "en": "Wait for me, Dad!",
+   "pt": "Espere por mim, papai!"
+  },
+  {
+   "id": "s7",
+   "who": "helena",
+   "en": "He practiced every day for two years.",
+   "pt": "Ele praticou todos os dias por dois anos."
+  },
+  {
+   "id": "s8",
+   "who": "ayrton",
+   "en": "Good things are worth the wait.",
+   "pt": "As coisas boas valem a espera."
+  },
+  {
+   "id": "s9",
+   "who": "helena",
+   "en": "You made a mistake, so try again.",
+   "pt": "Você errou, então tente de novo."
+  },
+  {
+   "id": "s10",
+   "who": "heloisa",
+   "en": "The cake was still in the oven!",
+   "pt": "O bolo ainda estava no forno!"
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "As mãos de Miguel",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "miguel",
+     "en": "Mom, I can't play this song!",
+     "pt": "Mamãe, eu não consigo tocar esta música!"
+    },
+    {
+     "who": "helena",
+     "en": "Not yet, Miguel. You can't play it yet.",
+     "pt": "Ainda não, Miguel. Você ainda não consegue."
+    },
+    {
+     "who": "miguel",
+     "en": "How long did it take you?",
+     "pt": "Quanto tempo a senhora levou?"
+    },
+    {
+     "who": "helena",
+     "en": "Three months. And I cried twice.",
+     "pt": "Três meses. E chorei duas vezes."
+    },
+    {
+     "who": "miguel",
+     "en": "Only twice? I am ahead of you!",
+     "pt": "Só duas vezes? Eu estou na sua frente!"
+    },
+    {
+     "who": "helena",
+     "en": "Then try again. Slowly, step by step.",
+     "pt": "Então tente de novo. Devagar, passo a passo."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O bolo no forno",
+  "lines": [
+   {
+    "who": "heloisa",
+    "en": "Dad, is the cake ready?",
+    "pt": "Papai, o bolo está pronto?"
+   },
+   {
+    "who": "ayrton",
+    "en": "Not yet, Heloísa. It takes forty minutes.",
+    "pt": "Ainda não, Heloísa. Leva quarenta minutos."
+   },
+   {
+    "who": "heloisa",
+    "en": "How many minutes did we wait?",
+    "pt": "Quantos minutos nós esperamos?"
+   },
+   {
+    "who": "ayrton",
+    "en": "Two.",
+    "pt": "Dois."
+   },
+   {
+    "who": "heloisa",
+    "en": "Only two? My minutes are very slow!",
+    "pt": "Só dois? Os meus minutos são muito lentos!"
+   },
+   {
+    "who": "ayrton",
+    "en": "Then let's set the table while we wait.",
+    "pt": "Então vamos pôr a mesa enquanto esperamos."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Quanto tempo leva o bolo?",
+    "options": [
+     "Quarenta minutos",
+     "Dois minutos",
+     "Uma hora"
+    ],
+    "answer": "Quarenta minutos",
+    "lang": "pt"
+   },
+   {
+    "q": "Quanto eles já esperaram?",
+    "options": [
+     "Dois minutos",
+     "Dez minutos",
+     "Meia hora"
+    ],
+    "answer": "Dois minutos",
+    "lang": "pt"
+   },
+   {
+    "q": "O que Ayrton sugere?",
+    "options": [
+     "Pôr a mesa enquanto esperam",
+     "Abrir o forno",
+     "Comprar um bolo"
+    ],
+    "answer": "Pôr a mesa enquanto esperam",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Árvore do Avô",
+  "icon": "🌳",
+  "cast": [
+   "miguel",
+   "ayrton"
+  ],
+  "intro": "O avô de Ayrton plantou uma árvore que nunca chegou a ver grande. Miguel quer entender por quê.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "miguel",
+      "en": "Dad, who planted this big tree?",
+      "pt": "Papai, quem plantou esta árvore grande?"
+     },
+     {
+      "who": "ayrton",
+      "en": "My grandfather. He was seventy years old.",
+      "pt": "Meu avô. Ele tinha setenta anos."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Quando a árvore foi plantada?",
+     "options": [
+      "Quando o avô já era idoso",
+      "Quando Miguel nasceu",
+      "Ontem"
+     ],
+     "answer": "Quando o avô já era idoso",
+     "lang": "pt",
+     "why": "“He was seventy years old.”"
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "miguel",
+      "en": "Seventy? But it takes thirty years to grow!",
+      "pt": "Setenta? Mas leva trinta anos para crescer!"
+     },
+     {
+      "who": "ayrton",
+      "en": "Yes. The neighbors were laughing at him.",
+      "pt": "Leva. Os vizinhos riam dele."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Por que alguém planta uma árvore que não verá crescer?",
+     "options": [
+      "Por amor a quem ainda virá",
+      "Por engano",
+      "Para agradar aos vizinhos"
+     ],
+     "answer": "Por amor a quem ainda virá",
+     "lang": "pt",
+     "why": "Paciência também é pensar em quem vem depois."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "miguel",
+      "en": "What did he say to the neighbors?",
+      "pt": "O que ele disse aos vizinhos?"
+     },
+     {
+      "who": "ayrton",
+      "en": "He said: “My grandson is going to need some shade.”",
+      "pt": "Ele disse: “O meu neto vai precisar de uma sombra.”"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete: “He was patient, ___ now we have shade.”",
+     "options": [
+      "so",
+      "but",
+      "while"
+     ],
+     "answer": "so",
+     "lang": "en",
+     "why": "Consequência: “so”."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "miguel",
+      "en": "Dad, where is the shovel?",
+      "pt": "Papai, onde está a pá?"
+     },
+     {
+      "who": "ayrton",
+      "en": "What are you going to do, my son?",
+      "pt": "O que você vai fazer, meu filho?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que Miguel provavelmente vai fazer?",
+     "options": [
+      "Plantar uma árvore também",
+      "Cortar a árvore",
+      "Procurar um tesouro"
+     ],
+     "answer": "Plantar uma árvore também",
+     "lang": "pt",
+     "why": "Ele entendeu a lição do bisavô."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "ayrton",
+  "ask": "You are learning English. How long does it take?",
+  "askPt": "Você está aprendendo inglês. Quanto tempo leva?",
+  "model": "It takes time, but I practice every day.",
+  "modelPt": "Leva tempo, mas eu pratico todos os dias.",
+  "accept": [
+   "It takes time, but I practice every day.",
+   "It takes time.",
+   "It takes two years.",
+   "I practice every day."
+  ],
+  "turns": [
+   {
+    "ask": "Good! Do you sometimes make mistakes?",
+    "askPt": "Muito bem! Você erra às vezes?",
+    "model": "Yes, but I try again.",
+    "modelPt": "Erro, mas tento de novo.",
+    "accept": [
+     "Yes, but I try again.",
+     "Yes, I do.",
+     "Yes, I am still learning.",
+     "Yes, many mistakes!"
+    ]
+   },
+   {
+    "ask": "That is the secret. Step by step.",
+    "askPt": "Esse é o segredo. Passo a passo.",
+    "model": "Good things are worth the wait.",
+    "modelPt": "As coisas boas valem a espera.",
+    "accept": [
+     "Good things are worth the wait.",
+     "Yes, step by step.",
+     "Thank you, Sir.",
+     "I am patient."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w40",
+ "tips": [
+  "final_nasal",
+  "w_sound",
+  "th_voiced"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que troca o “não consigo” pelo “ainda não”.",
+  "presupposition": "Quando a impaciência bater, vai se lembrar de duas palavras pequenas e poderosas: “Not yet.”",
+  "futurePacing": [
+   "Olhe para algo que você começou e ainda não terminou.",
+   "Diga: “Step by step. It takes time.”",
+   "Veja-se daqui a um ano, à sombra do que plantou hoje."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Tudo tem seu tempo",
+   "objective": "Falar de espera, prática e paciência.",
+   "intro": "Quando você concluir estes 3 minutos, esperar vai ficar um pouco mais fácil.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "As crianças perguntam se o jantar está pronto, mas falta um pouco. O que você diz?",
+     "options": [
+      "Not yet",
+      "Always",
+      "Yesterday"
+     ],
+     "answer": "Not yet",
+     "explain": "“Not yet”: ainda não.",
+     "speak": "Not yet"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Você quer saber a duração da viagem. O que pergunta?",
+     "options": [
+      "How long does it take?",
+      "How much does it take?",
+      "How old does it take?"
+     ],
+     "answer": "How long does it take?",
+     "explain": "Duração: “How long…?”",
+     "speak": "How long does it take?"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Quanto tempo leva?",
+   "objective": "Usar “take”, “still” e “not yet”.",
+   "intro": "Quando alguém perguntar “How long does it take?”, você vai ter a resposta na ponta da língua.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Quanto tempo leva?",
+     "body": "How long does it take? = Quanto tempo leva?\nIt takes ten minutes. = Leva dez minutos.\nIt took two years. = Levou dois anos.\nstill = ainda (continua) · not yet = ainda não · already = já",
+     "examples": [
+      "s3",
+      "s1",
+      "s6"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "takes",
+     "options": [
+      "takes",
+      "take",
+      "is"
+     ],
+     "explain": "“It” no presente: “it takes”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "still",
+     "options": [
+      "still",
+      "yet",
+      "already"
+     ],
+     "explain": "Ação que continua: “still learning”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "for",
+     "options": [
+      "for",
+      "to",
+      "at"
+     ],
+     "explain": "“Wait for”: esperar por."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O bolo no forno",
+   "objective": "Captar quem fala, o que acontece e por quê.",
+   "intro": "Quando você relaxar e só escutar, vai notar que o sentido chega antes da tradução.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s6"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "As mãos de Miguel",
+   "objective": "Prever a próxima fala, como numa conversa de verdade.",
+   "intro": "Quando você adivinhar a resposta antes de ela aparecer, vai saber que já pensa em inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.3"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Ganhar firmeza na dicção e responder de viva voz.",
+   "intro": "Quando você falar devagar e com calma, vai notar que a clareza vem sozinha.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Patient” e “patience” têm som de “sh” no meio: “pêi-shent”, “pêi-shens”.",
+     "tip": "tion"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Árvore do Avô",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Um aluno ficou frustrado porque errou a música. O que o professor diz?",
+     "options": [
+      "Be patient and try again.",
+      "Be late and try again.",
+      "Wait for the end of the year."
+     ],
+     "answer": "Be patient and try again.",
+     "explain": "Paciência e nova tentativa: “try again”.",
+     "speak": "Be patient and try again."
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "again",
+     "options": [
+      "again",
+      "still",
+      "yet"
+     ],
+     "explain": "De novo: “try again”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s9"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

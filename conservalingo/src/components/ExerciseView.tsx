@@ -27,7 +27,7 @@ export default function ExerciseView({ ex, onDone, onSpeakScore, asrAllowed = tr
   const [checked, setChecked] = useState<null | boolean>(null);
   const [sp, setSp] = useState<SpeakState>({ status: 'idle', text: '', conf: -1, uri: null });
   const stopRef = useRef<() => void>(() => {});
-  const voice = ex.voice ?? 'M';
+  const voice = ex.voice;
   const asr = useMemo(() => asrAllowed && asrAvailable(), [asrAllowed]);
 
   useEffect(() => {
@@ -123,7 +123,7 @@ export default function ExerciseView({ ex, onDone, onSpeakScore, asrAllowed = tr
               <Text style={[s.noteLine, { fontFamily: fonts.sansBold }]}>🗣️ {tip.title}</Text>
               <Text style={s.noteLine}>{tip.tip}</Text>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 6 }}>
-                {tip.words.slice(0, 4).map((w) => <Pressable key={w} onPress={() => say(w, 'M')} style={s.chip}><Text style={s.chipText}>🔊 {w}</Text></Pressable>)}
+                {tip.words.slice(0, 4).map((w) => <Pressable key={w} onPress={() => say(w)} style={s.chip}><Text style={s.chipText}>🔊 {w}</Text></Pressable>)}
               </View>
             </View>
           )}
@@ -147,7 +147,7 @@ export default function ExerciseView({ ex, onDone, onSpeakScore, asrAllowed = tr
               <P style={{ textAlign: 'center', color: colors.muted }}>{ex.question}</P>
             </>
           ) : (
-            result ? <WordFeedback words={result.words} uri={sp.uri} voice={voice} /> : (
+            result ? <WordFeedback words={result.words} uri={sp.uri} /> : (
               <View style={{ gap: 6 }}>
                 <Text style={s.big}>{ex.question}</Text>
                 {ex.hint ? <Text style={s.hintLine}>{ex.word ? `Dica: ${ex.hint}` : ex.hint}</Text> : null}

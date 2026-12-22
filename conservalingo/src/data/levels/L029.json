@@ -1,0 +1,775 @@
+{
+ "id": "L029",
+ "number": 29,
+ "origin": "autoral",
+ "title": "Domingos em Casa",
+ "grammar": "Sequência no passado: first, then, after that, finally; went, ate, made, came.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "We went to church",
+   "pt": "Fomos à igreja",
+   "note": "Went é o passado de “go”."
+  },
+  {
+   "id": "c2",
+   "en": "Everybody came",
+   "pt": "Todos vieram",
+   "note": "“Everybody” é singular: everybody is."
+  },
+  {
+   "id": "c3",
+   "en": "We ate together",
+   "pt": "Comemos juntos",
+   "note": "Ate é o passado de “eat”."
+  },
+  {
+   "id": "c4",
+   "en": "She made lasagna",
+   "pt": "Ela fez lasanha"
+  },
+  {
+   "id": "c5",
+   "en": "first, then, after that",
+   "pt": "primeiro, depois, em seguida"
+  },
+  {
+   "id": "c6",
+   "en": "finally",
+   "pt": "por fim"
+  },
+  {
+   "id": "c7",
+   "en": "We took a nap",
+   "pt": "Tiramos um cochilo",
+   "note": "“Take a nap”: tirar um cochilo."
+  },
+  {
+   "id": "c8",
+   "en": "a board game",
+   "pt": "um jogo de tabuleiro"
+  },
+  {
+   "id": "c9",
+   "en": "nobody was in a hurry",
+   "pt": "ninguém tinha pressa"
+  },
+  {
+   "id": "c10",
+   "en": "We washed the dishes",
+   "pt": "Lavamos a louça"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "clara",
+   "en": "First, we went to church.",
+   "pt": "Primeiro fomos à igreja."
+  },
+  {
+   "id": "s2",
+   "who": "beto",
+   "en": "Then everybody came to our house.",
+   "pt": "Depois todos vieram à nossa casa.",
+   "alt": [
+    "Then everyone came to our house."
+   ]
+  },
+  {
+   "id": "s3",
+   "who": "clara",
+   "en": "My mother made lasagna.",
+   "pt": "Minha mãe fez lasanha."
+  },
+  {
+   "id": "s4",
+   "who": "gael",
+   "en": "We ate together under the tree.",
+   "pt": "Comemos juntos debaixo da árvore."
+  },
+  {
+   "id": "s5",
+   "who": "laura",
+   "en": "Grandpa took a nap on the sofa!",
+   "pt": "O vovô tirou um cochilo no sofá!"
+  },
+  {
+   "id": "s6",
+   "who": "beto",
+   "en": "After that, we played a board game.",
+   "pt": "Em seguida jogamos um jogo de tabuleiro."
+  },
+  {
+   "id": "s7",
+   "who": "gael",
+   "en": "I washed the dishes with Mom.",
+   "pt": "Eu lavei a louça com a mamãe."
+  },
+  {
+   "id": "s8",
+   "who": "clara",
+   "en": "Finally, we drank coffee and talked.",
+   "pt": "Por fim, tomamos café e conversamos."
+  },
+  {
+   "id": "s9",
+   "who": "beto",
+   "en": "Nobody was in a hurry.",
+   "pt": "Ninguém tinha pressa."
+  },
+  {
+   "id": "s10",
+   "who": "clara",
+   "en": "It was a slow and happy Sunday.",
+   "pt": "Foi um domingo lento e feliz."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Segunda-feira no trabalho",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "clara",
+     "en": "Good morning, Beto! How was your class today?",
+     "pt": "Bom dia, Beto! Como foi a sua aula hoje?"
+    },
+    {
+     "who": "beto",
+     "en": "Good! I told them about our Sunday.",
+     "pt": "Boa! Contei a eles sobre o nosso domingo."
+    },
+    {
+     "who": "clara",
+     "en": "The whole story?",
+     "pt": "A história inteira?"
+    },
+    {
+     "who": "beto",
+     "en": "First church, then lasagna, and then your father's nap.",
+     "pt": "Primeiro a igreja, depois a lasanha e depois o cochilo do seu pai."
+    },
+    {
+     "who": "clara",
+     "en": "Did you tell them that he snored?",
+     "pt": "Você contou que ele roncou?"
+    },
+    {
+     "who": "beto",
+     "en": "Of course! That was the best part of the lesson.",
+     "pt": "Claro! Essa foi a melhor parte da aula."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Quem lavou a louça?",
+  "lines": [
+   {
+    "who": "clara",
+    "en": "Lunch was wonderful. Who washed the dishes?",
+    "pt": "O almoço estava maravilhoso. Quem lavou a louça?"
+   },
+   {
+    "who": "gael",
+    "en": "I washed the plates, and Dad washed the glasses.",
+    "pt": "Eu lavei os pratos, e o papai lavou os copos."
+   },
+   {
+    "who": "laura",
+    "en": "And I washed the dog!",
+    "pt": "E eu lavei o cachorro!"
+   },
+   {
+    "who": "clara",
+    "en": "The dog? With what, Laura?",
+    "pt": "O cachorro? Com quê, Laura?"
+   },
+   {
+    "who": "laura",
+    "en": "With the dish soap, Mommy!",
+    "pt": "Com o detergente, mamãe!"
+   },
+   {
+    "who": "beto",
+    "en": "Well, he never smelled so good.",
+    "pt": "Bem, ele nunca cheirou tão bem."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Quem lavou os copos?",
+    "options": [
+     "Beto",
+     "Gael",
+     "Clara"
+    ],
+    "answer": "Beto",
+    "lang": "pt"
+   },
+   {
+    "q": "O que Laura lavou?",
+    "options": [
+     "O cachorro",
+     "Os pratos",
+     "O carro"
+    ],
+    "answer": "O cachorro",
+    "lang": "pt"
+   },
+   {
+    "q": "O que ela usou?",
+    "options": [
+     "Detergente",
+     "Xampu",
+     "Só água"
+    ],
+    "answer": "Detergente",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Domingo sem Celular",
+  "icon": "🍝",
+  "cast": [
+   "clara",
+   "beto",
+   "gael",
+   "laura"
+  ],
+  "intro": "Clara propõe uma regra: todos os telefones numa cesta até a noite. Beto é o primeiro a sofrer.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "clara",
+      "en": "Today, all the phones go in this basket.",
+      "pt": "Hoje, todos os telefones vão para esta cesta."
+     },
+     {
+      "who": "beto",
+      "en": "All the phones? Even mine?",
+      "pt": "Todos os telefones? Até o meu?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Qual foi a regra de Clara?",
+     "options": [
+      "Um domingo sem telefone",
+      "Um domingo sem comida",
+      "Falar só inglês"
+     ],
+     "answer": "Um domingo sem telefone",
+     "lang": "pt",
+     "why": "“All the phones go in this basket.”"
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gael",
+      "en": "First it was strange. Then we found the old board game.",
+      "pt": "Primeiro foi estranho. Depois achamos o velho jogo de tabuleiro."
+     },
+     {
+      "who": "laura",
+      "en": "I won! I won two times!",
+      "pt": "Eu ganhei! Ganhei duas vezes!"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete: “After that, Grandpa ___ a story.”",
+     "options": [
+      "told",
+      "tell",
+      "telled"
+     ],
+     "answer": "told",
+     "lang": "en",
+     "why": "Passado de “tell”: “told”."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "clara",
+      "en": "We talked until nine o'clock.",
+      "pt": "Conversamos até as nove horas."
+     },
+     {
+      "who": "beto",
+      "en": "Clara, I forgot the phone in the basket!",
+      "pt": "Clara, esqueci o telefone na cesta!"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que a família ganhou naquele dia?",
+     "options": [
+      "Tempo de verdade uns com os outros",
+      "Um telefone novo",
+      "Uma dor de cabeça"
+     ],
+     "answer": "Tempo de verdade uns com os outros",
+     "lang": "pt",
+     "why": "Presença é o presente que não cabe na tela."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gael",
+      "en": "Mom, can we do it again next Sunday?",
+      "pt": "Mamãe, podemos fazer isso de novo no próximo domingo?"
+     },
+     {
+      "who": "beto",
+      "en": "I am going to buy a bigger basket!",
+      "pt": "Eu vou comprar uma cesta maior!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que mostra que a ideia deu certo?",
+     "options": [
+      "Eles querem repetir",
+      "Eles devolveram a cesta",
+      "Beto comprou outro telefone"
+     ],
+     "answer": "Eles querem repetir",
+     "lang": "pt",
+     "why": "Gael pede para fazer de novo."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "clara",
+  "ask": "Good morning! How was your Sunday?",
+  "askPt": "Bom dia! Como foi o seu domingo?",
+  "model": "It was great. We went to church.",
+  "modelPt": "Foi ótimo. Fomos à igreja.",
+  "accept": [
+   "It was great. We went to church.",
+   "It was good, thank you.",
+   "It was great.",
+   "We went to the park."
+  ],
+  "turns": [
+   {
+    "ask": "Lovely! And after that?",
+    "askPt": "Que bom! E depois disso?",
+    "model": "After that, we ate lunch together.",
+    "modelPt": "Depois disso, almoçamos juntos.",
+    "accept": [
+     "After that, we ate lunch together.",
+     "Then we ate together.",
+     "We had lunch with my parents.",
+     "I took a nap."
+    ]
+   },
+   {
+    "ask": "Who washed the dishes?",
+    "askPt": "Quem lavou a louça?",
+    "model": "Everybody helped!",
+    "modelPt": "Todos ajudaram!",
+    "accept": [
+     "Everybody helped!",
+     "I washed the dishes.",
+     "My brother washed the dishes.",
+     "We washed the dishes together."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w49",
+ "tips": [
+  "ed_ending",
+  "th_voiced",
+  "h_aspirated"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que reserva um dia da semana para o que não tem pressa.",
+  "presupposition": "Quando perguntarem “How was your weekend?”, vai começar com “First…” e sorrir.",
+  "futurePacing": [
+   "Lembre-se do último domingo bom que você viveu.",
+   "Conte em três passos: first, then, finally.",
+   "Imagine quem você vai convidar para o próximo."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Domingo em família",
+   "objective": "Contar um domingo do começo ao fim.",
+   "intro": "Quando você concluir estes 3 minutos, vai poder contar o seu fim de semana na segunda-feira.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Você conta o seu domingo e quer começar do início. Qual palavra usa?",
+     "options": [
+      "First",
+      "Finally",
+      "After that"
+     ],
+     "answer": "First",
+     "explain": "“First” abre a sequência.",
+     "speak": "First"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "O que quer dizer “Grandpa took a nap”?",
+     "options": [
+      "O vovô tirou um cochilo",
+      "O vovô pegou um mapa",
+      "O vovô perdeu o ônibus"
+     ],
+     "answer": "O vovô tirou um cochilo",
+     "explain": "“Take a nap”: cochilar.",
+     "speak": "Grandpa took a nap"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Primeiro, depois, por fim",
+   "objective": "Pôr os fatos em ordem com verbos irregulares.",
+   "intro": "Quando você ligar as frases com “then”, a sua história vai ganhar ritmo.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Contando em ordem",
+     "body": "First… = Primeiro…\nThen… / After that… = Depois… / Em seguida…\nFinally… = Por fim…\nPassados que você vai usar sempre: go → went · come → came · eat → ate · make → made · take → took · drink → drank",
+     "examples": [
+      "s1",
+      "s2",
+      "s5"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "went",
+     "options": [
+      "went",
+      "go",
+      "goed"
+     ],
+     "explain": "O passado de “go” é “went”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "came",
+     "options": [
+      "came",
+      "come",
+      "comed"
+     ],
+     "explain": "O passado de “come” é “came”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "took",
+     "options": [
+      "took",
+      "take",
+      "taked"
+     ],
+     "explain": "“Take a nap” no passado: “took a nap”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Quem lavou a louça?",
+   "objective": "Captar quem fala, o que acontece e por quê.",
+   "intro": "Quando você relaxar e só escutar, vai notar que o sentido chega antes da tradução.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s9"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Segunda-feira no trabalho",
+   "objective": "Prever a próxima fala, como numa conversa de verdade.",
+   "intro": "Quando você adivinhar a resposta antes de ela aparecer, vai saber que já pensa em inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.3"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Ganhar firmeza na dicção e responder de viva voz.",
+   "intro": "Quando você falar devagar e com calma, vai notar que a clareza vem sozinha.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Ate” (comeu) tem o mesmo som de “eight” (oito): “êit”. Quem dá o sentido é a frase: “We ate at eight!”",
+     "tip": "final_consonant"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Domingo sem Celular",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Alguém pergunta o que vocês comeram no almoço. O que você diz?",
+     "options": [
+      "We ate lasagna.",
+      "We eated lasagna.",
+      "We eat lasagna yesterday."
+     ],
+     "answer": "We ate lasagna.",
+     "explain": "Passado de “eat”: “ate”.",
+     "speak": "We ate lasagna."
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "Finally",
+     "options": [
+      "Finally",
+      "First",
+      "Before"
+     ],
+     "explain": "Para encerrar a sequência: “Finally”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

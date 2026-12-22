@@ -1,0 +1,770 @@
+{
+ "id": "L038",
+ "number": 38,
+ "origin": "autoral",
+ "title": "Autodomínio",
+ "grammar": "Passado contínuo + when; frases com but e so; stop + -ing; calm down, lose my temper.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Calm down",
+   "pt": "Acalme-se"
+  },
+  {
+   "id": "c2",
+   "en": "Count to ten",
+   "pt": "Conte até dez"
+  },
+  {
+   "id": "c3",
+   "en": "I lost my temper",
+   "pt": "Perdi a calma",
+   "note": "“Temper” é o gênio, o humor."
+  },
+  {
+   "id": "c4",
+   "en": "Take a deep breath",
+   "pt": "Respire fundo"
+  },
+  {
+   "id": "c5",
+   "en": "Stop shouting",
+   "pt": "Pare de gritar",
+   "note": "“Stop” + verbo com -ing: parar de fazer."
+  },
+  {
+   "id": "c6",
+   "en": "I was angry",
+   "pt": "Eu estava com raiva"
+  },
+  {
+   "id": "c7",
+   "en": "Watch your words",
+   "pt": "Cuidado com as palavras"
+  },
+  {
+   "id": "c8",
+   "en": "He controlled himself",
+   "pt": "Ele se controlou"
+  },
+  {
+   "id": "c9",
+   "en": "I regret it",
+   "pt": "Eu me arrependo disso"
+  },
+  {
+   "id": "c10",
+   "en": "Forgive me",
+   "pt": "Perdoe-me"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "helena",
+   "en": "Take a deep breath and count to ten.",
+   "pt": "Respire fundo e conte até dez."
+  },
+  {
+   "id": "s2",
+   "who": "miguel",
+   "en": "I was angry, so I lost my temper.",
+   "pt": "Eu estava com raiva, por isso perdi a calma."
+  },
+  {
+   "id": "s3",
+   "who": "ayrton",
+   "en": "Stop shouting, please.",
+   "pt": "Pare de gritar, por favor."
+  },
+  {
+   "id": "s4",
+   "who": "helena",
+   "en": "He was angry, but he controlled himself.",
+   "pt": "Ele estava com raiva, mas se controlou."
+  },
+  {
+   "id": "s5",
+   "who": "miguel",
+   "en": "I said a bad word, and I regret it.",
+   "pt": "Eu disse uma palavra feia e me arrependo."
+  },
+  {
+   "id": "s6",
+   "who": "ayrton",
+   "en": "Forgive me, Helena. I was wrong.",
+   "pt": "Perdoe-me, Helena. Eu estava errado."
+  },
+  {
+   "id": "s7",
+   "who": "helena",
+   "en": "Watch your words with your sister.",
+   "pt": "Cuidado com as palavras com a sua irmã."
+  },
+  {
+   "id": "s8",
+   "who": "heloisa",
+   "en": "Calm down, Miguel! It is only a game!",
+   "pt": "Calma, Miguel! É só um jogo!"
+  },
+  {
+   "id": "s9",
+   "who": "ayrton",
+   "en": "I was driving when a man shouted at me.",
+   "pt": "Eu estava dirigindo quando um homem gritou comigo."
+  },
+  {
+   "id": "s10",
+   "who": "helena",
+   "en": "You can't take back a word.",
+   "pt": "Não dá para recolher uma palavra dita.",
+   "alt": [
+    "You cannot take back a word."
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "A torre de blocos",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "miguel",
+     "en": "Heloísa! That was my tower!",
+     "pt": "Heloísa! Essa era a minha torre!"
+    },
+    {
+     "who": "heloisa",
+     "en": "I was dancing, and it fell. I am sorry.",
+     "pt": "Eu estava dançando, e ela caiu. Desculpe."
+    },
+    {
+     "who": "miguel",
+     "en": "You always break my things!",
+     "pt": "Você sempre quebra as minhas coisas!"
+    },
+    {
+     "who": "helena",
+     "en": "Miguel, take a deep breath. Count to ten.",
+     "pt": "Miguel, respire fundo. Conte até dez."
+    },
+    {
+     "who": "miguel",
+     "en": "One, two, three… I am still angry at ten, Mom.",
+     "pt": "Um, dois, três… Ainda estou com raiva no dez, mamãe."
+    },
+    {
+     "who": "helena",
+     "en": "Then count to twenty, my son.",
+     "pt": "Então conte até vinte, meu filho."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O homem no trânsito",
+  "lines": [
+   {
+    "who": "helena",
+    "en": "You look tired. What happened?",
+    "pt": "Você parece cansado. O que aconteceu?"
+   },
+   {
+    "who": "ayrton",
+    "en": "I was driving home when a man shouted at me.",
+    "pt": "Eu estava dirigindo para casa quando um homem gritou comigo."
+   },
+   {
+    "who": "helena",
+    "en": "Did you shout back?",
+    "pt": "Você gritou de volta?"
+   },
+   {
+    "who": "ayrton",
+    "en": "I wanted to, yes, but Miguel was in the car.",
+    "pt": "Eu quis, sim, mas o Miguel estava no carro."
+   },
+   {
+    "who": "helena",
+    "en": "So you controlled yourself.",
+    "pt": "Então você se controlou."
+   },
+   {
+    "who": "ayrton",
+    "en": "Yes. The man won the shout, and I won the day.",
+    "pt": "É. O homem venceu no grito, e eu venci o dia."
+   }
+  ],
+  "questions": [
+   {
+    "q": "O que aconteceu no trânsito?",
+    "options": [
+     "Um homem gritou com Ayrton",
+     "Ayrton bateu o carro",
+     "O carro quebrou"
+    ],
+    "answer": "Um homem gritou com Ayrton",
+    "lang": "pt"
+   },
+   {
+    "q": "Por que Ayrton não gritou?",
+    "options": [
+     "Porque o filho estava no carro",
+     "Porque estava rouco",
+     "Porque o homem era grande"
+    ],
+    "answer": "Porque o filho estava no carro",
+    "lang": "pt"
+   },
+   {
+    "q": "O que ele acha que ganhou?",
+    "options": [
+     "O dia",
+     "A briga",
+     "Um amigo"
+    ],
+    "answer": "O dia",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Tampa do Piano",
+  "icon": "🎹",
+  "cast": [
+   "helena",
+   "miguel"
+  ],
+  "intro": "Miguel errou a mesma nota dez vezes. Na décima primeira, ele fechou a tampa com toda a força.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "helena",
+      "en": "I was cooking when I heard a loud noise.",
+      "pt": "Eu estava cozinhando quando ouvi um barulho alto."
+     },
+     {
+      "who": "miguel",
+      "en": "I hate this piano! I hate this song!",
+      "pt": "Odeio este piano! Odeio esta música!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que foi o barulho?",
+     "options": [
+      "Miguel fechou o piano com força",
+      "Uma panela caiu",
+      "A porta quebrou"
+     ],
+     "answer": "Miguel fechou o piano com força",
+     "lang": "pt",
+     "why": "Ele perdeu a calma depois de tanto errar."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "helena",
+      "en": "There is a mark on the wood, Miguel.",
+      "pt": "Há uma marca na madeira, Miguel."
+     },
+     {
+      "who": "miguel",
+      "en": "I lost my temper. I am so sorry, Mom.",
+      "pt": "Eu perdi a calma. Desculpe mesmo, mamãe."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que Helena deve ensinar nesse momento?",
+     "options": [
+      "Que a raiva passa, mas a marca fica",
+      "Que piano é só um móvel",
+      "Que ele nunca vai tocar bem"
+     ],
+     "answer": "Que a raiva passa, mas a marca fica",
+     "lang": "pt",
+     "why": "Palavras e gestos na hora da raiva deixam marcas."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "helena",
+      "en": "This piano was my mother's. Look here. Another mark.",
+      "pt": "Este piano era da minha mãe. Olhe aqui. Outra marca."
+     },
+     {
+      "who": "miguel",
+      "en": "Who did that?",
+      "pt": "Quem fez isso?"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete a confissão de Helena: “I did. I was ten, and I lost my ___.”",
+     "options": [
+      "temper",
+      "key",
+      "game"
+     ],
+     "answer": "temper",
+     "lang": "en",
+     "why": "“Lose my temper”: perder a calma."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "miguel",
+      "en": "You? But you never shout, Mom!",
+      "pt": "A senhora? Mas a senhora nunca grita, mamãe!"
+     },
+     {
+      "who": "helena",
+      "en": "I am still learning too. Now, one deep breath, and from the top.",
+      "pt": "Eu também ainda estou aprendendo. Agora, uma respiração funda, e do começo."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Por que Helena mostrou a própria marca?",
+     "options": [
+      "Para mostrar que também se aprende a ter calma",
+      "Para pôr a culpa na avó",
+      "Para vender o piano"
+     ],
+     "answer": "Para mostrar que também se aprende a ter calma",
+     "lang": "pt",
+     "why": "Autodomínio não nasce pronto: treina-se, como o piano."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "helena",
+  "ask": "You look angry. What happened?",
+  "askPt": "Você parece bravo. O que aconteceu?",
+  "model": "A man shouted at me.",
+  "modelPt": "Um homem gritou comigo.",
+  "accept": [
+   "A man shouted at me.",
+   "I lost my temper.",
+   "My brother broke my car.",
+   "I was working, and the computer stopped."
+  ],
+  "turns": [
+   {
+    "ask": "I am sorry. What did you do?",
+    "askPt": "Sinto muito. O que você fez?",
+    "model": "I took a deep breath and counted to ten.",
+    "modelPt": "Respirei fundo e contei até dez.",
+    "accept": [
+     "I took a deep breath and counted to ten.",
+     "I counted to ten.",
+     "I was angry, but I controlled myself.",
+     "I walked away."
+    ]
+   },
+   {
+    "ask": "That was hard, and you did it.",
+    "askPt": "Isso foi difícil, e você conseguiu.",
+    "model": "Thank you. I feel better now.",
+    "modelPt": "Obrigado. Eu me sinto melhor agora.",
+    "accept": [
+     "Thank you. I feel better now.",
+     "Thank you, Helena.",
+     "Yes, I am calm now."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w23",
+ "tips": [
+  "th_voiceless",
+  "r_sound",
+  "ed_ending"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que governa a própria língua, e não o contrário.",
+  "presupposition": "Quando a raiva subir, o seu fôlego vai lembrar primeiro: “Take a deep breath.”",
+  "futurePacing": [
+   "Imagine a cena que mais costuma tirar você do sério.",
+   "Respire, conte até dez em inglês, devagar.",
+   "Perceba: a cena é a mesma, mas quem manda agora é você."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Respire e conte até dez",
+   "objective": "Falar de raiva e de calma.",
+   "intro": "Quando você concluir estes 3 minutos, vai ter um freio em inglês para os dias difíceis.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Seu irmão está vermelho de raiva. O que você sugere?",
+     "options": [
+      "Take a deep breath",
+      "Shout louder",
+      "Lose your temper"
+     ],
+     "answer": "Take a deep breath",
+     "explain": "Respirar fundo esfria a cabeça.",
+     "speak": "Take a deep breath"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Você falou o que não devia e quer consertar. O que diz?",
+     "options": [
+      "I regret it. Forgive me",
+      "It was your fault",
+      "Watch me shout"
+     ],
+     "answer": "I regret it. Forgive me",
+     "explain": "“Regret” é arrepender-se.",
+     "speak": "I regret it. Forgive me"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Pare de gritar",
+   "objective": "Usar “stop + -ing” e “himself”.",
+   "intro": "Quando você disser “Calm down” com voz baixa, vai ver como funciona também em você.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Stop + -ing",
+     "body": "Stop shouting. = Pare de gritar.\nStop running. = Pare de correr.\nhimself / herself / myself = a si mesmo: He controlled himself. = Ele se controlou.\nangry WITH a person; angry ABOUT a thing.",
+     "examples": [
+      "s3",
+      "s4",
+      "s2"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "shouting",
+     "options": [
+      "shouting",
+      "shout",
+      "shouted"
+     ],
+     "explain": "Depois de “stop”: verbo com -ing."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "himself",
+     "options": [
+      "himself",
+      "him",
+      "he"
+     ],
+     "explain": "Ele a si mesmo: “himself”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "lost",
+     "options": [
+      "lost",
+      "lose",
+      "losed"
+     ],
+     "explain": "Passado de “lose”: “lost”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O homem no trânsito",
+   "objective": "Reconhecer no ouvido as expressões que você já viu.",
+   "intro": "Quando a primeira frase conhecida aparecer, o resto da conversa vai se abrir para você.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s7"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "A torre de blocos",
+   "objective": "Entrar na conversa e montar as falas principais.",
+   "intro": "Quando as palavras surgirem uma a uma, deixe a melodia da frase guiar você.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Treinar os sons difíceis e manter uma conversa curta.",
+   "intro": "Quando a boca aprender o caminho, a frase vai sair inteira, sem esforço.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Breath” (fôlego) termina com sopro: “bréth”. “Breathe” (respirar) vibra e é longo: “bríith”.",
+     "tip": "th_voiceless"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Tampa do Piano",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "As crianças correm pela sala. O que você pede?",
+     "options": [
+      "Stop running, please.",
+      "Stop to run, please.",
+      "Stop run, please."
+     ],
+     "answer": "Stop running, please.",
+     "explain": "“Stop” + verbo com -ing.",
+     "speak": "Stop running, please."
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "was",
+     "options": [
+      "was",
+      "were",
+      "am"
+     ],
+     "explain": "“I”, no passado: “was driving”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

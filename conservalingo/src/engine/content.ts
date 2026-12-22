@@ -3,11 +3,14 @@ import wisdomData from '../data/wisdom.json';
 import readingData from '../data/reading.json';
 import pronData from '../data/pronunciation.json';
 import curriculumData from '../data/curriculum.json';
+import radioData from '../data/radio.json';
 import { LEVEL_FILES } from '../data/levels';
-import type { Curriculum, LevelContent } from '../types';
+import type { Curriculum, LevelContent, RadioEpisode } from '../types';
 
 export const curriculum = curriculumData as Curriculum;
-export const levelContent = (id: string): LevelContent | undefined => LEVEL_FILES[id];
+/** Conteúdo de um nível (o arquivo só é lido quando alguém pede). */
+export const levelContent = (id: string): LevelContent | undefined => LEVEL_FILES[id]?.();
+export const radio = radioData as RadioEpisode[];
 export const wisdom = wisdomData as { id: string; en: string; pt: string; source: string; kind: string }[];
 export const wisdomById = (id: string) => wisdom.find((w) => w.id === id);
 export const readings = readingData as { id: string; title: string; author: string; level: number; cost: number; words: [string, string][]; sourceNote: string }[];

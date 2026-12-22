@@ -63,8 +63,8 @@ export default function Caderno({ onStart }: { onStart: (r: LessonRef) => void }
                         <Text style={s.small}>Memória: {pct(r)}</Text>
                       </View>
                       <View style={{ gap: 6 }}>
-                        <Pressable onPress={() => say(it.en, 'M')} style={s.icon} accessibilityLabel={`Ouvir ${it.en}`}><Text style={s.iconT}>🔊</Text></Pressable>
-                        <Pressable onPress={() => say(it.en, 'M', true)} style={s.icon} accessibilityLabel={`Ouvir devagar ${it.en}`}><Text style={s.iconT}>🐢</Text></Pressable>
+                        <Pressable onPress={() => say(it.en)} style={s.icon} accessibilityLabel={`Ouvir ${it.en}`}><Text style={s.iconT}>🔊</Text></Pressable>
+                        <Pressable onPress={() => say(it.en, undefined, true)} style={s.icon} accessibilityLabel={`Ouvir devagar ${it.en}`}><Text style={s.iconT}>🐢</Text></Pressable>
                       </View>
                     </Card>
                   );
@@ -94,8 +94,8 @@ export default function Caderno({ onStart }: { onStart: (r: LessonRef) => void }
                       <>
                         <P>{tip.tip}</P>
                         <View style={{ flexDirection: 'row', gap: space.sm }}>
-                          <View style={{ flex: 1 }}><Btn kind="ghost" style={{ paddingHorizontal: 6 }} title="🔊 Ouvir" onPress={() => say(e.w, 'M')} /></View>
-                          <View style={{ flex: 1 }}><Btn kind="ghost" style={{ paddingHorizontal: 6 }} title="🐢 Devagar" onPress={() => say(e.w, 'M', true)} /></View>
+                          <View style={{ flex: 1 }}><Btn kind="ghost" style={{ paddingHorizontal: 6 }} title="🔊 Ouvir" onPress={() => say(e.w)} /></View>
+                          <View style={{ flex: 1 }}><Btn kind="ghost" style={{ paddingHorizontal: 6 }} title="🐢 Devagar" onPress={() => say(e.w, undefined, true)} /></View>
                         </View>
                       </>
                     )}
@@ -119,8 +119,8 @@ export default function Caderno({ onStart }: { onStart: (r: LessonRef) => void }
                   <Text style={s.pt}>{w.pt}</Text>
                   <Text style={[s.small, { color: colors.gold }]}>— {w.source}</Text>
                   <View style={{ flexDirection: 'row', gap: space.sm }}>
-                    <Pressable onPress={() => say(w.en, 'M')} style={s.icon} accessibilityLabel="Ouvir"><Text style={s.iconT}>🔊</Text></Pressable>
-                    <Pressable onPress={() => say(w.en, 'M', true)} style={s.icon} accessibilityLabel="Ouvir devagar"><Text style={s.iconT}>🐢</Text></Pressable>
+                    <Pressable onPress={() => say(w.en)} style={s.icon} accessibilityLabel="Ouvir"><Text style={s.iconT}>🔊</Text></Pressable>
+                    <Pressable onPress={() => say(w.en, undefined, true)} style={s.icon} accessibilityLabel="Ouvir devagar"><Text style={s.iconT}>🐢</Text></Pressable>
                     <View style={{ flex: 1 }}>
                       <Btn kind={mem ? 'success' : 'ghost'} title={mem ? '✔ Memorizado' : 'Memorizei'}
                         onPress={() => updateProfile((p) => ({ ...p, proverbs: { ...p.proverbs, [w.id]: { ...p.proverbs[w.id], memorized: !mem } } }))} />

@@ -1,0 +1,775 @@
+{
+ "id": "L031",
+ "number": 31,
+ "origin": "autoral",
+ "title": "Relatos de Esforço",
+ "grammar": "Passado com ago, for e until; could no passado; built, kept, taught.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "ten years ago",
+   "pt": "dez anos atrás"
+  },
+  {
+   "id": "c2",
+   "en": "for many years",
+   "pt": "por muitos anos"
+  },
+  {
+   "id": "c3",
+   "en": "He built this house",
+   "pt": "Ele construiu esta casa",
+   "note": "“Build” → “built”."
+  },
+  {
+   "id": "c4",
+   "en": "She kept trying",
+   "pt": "Ela continuou tentando",
+   "note": "“Keep” + verbo com -ing: continuar."
+  },
+  {
+   "id": "c5",
+   "en": "until late at night",
+   "pt": "até tarde da noite"
+  },
+  {
+   "id": "c6",
+   "en": "It was worth it",
+   "pt": "Valeu a pena"
+  },
+  {
+   "id": "c7",
+   "en": "We could not pay",
+   "pt": "Não podíamos pagar",
+   "note": "“Could” é o passado de “can”."
+  },
+  {
+   "id": "c8",
+   "en": "little by little",
+   "pt": "pouco a pouco"
+  },
+  {
+   "id": "c9",
+   "en": "with his own hands",
+   "pt": "com as próprias mãos"
+  },
+  {
+   "id": "c10",
+   "en": "He never gave up",
+   "pt": "Ele nunca desistiu"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "beto",
+   "en": "My father built this house with his own hands.",
+   "pt": "Meu pai construiu esta casa com as próprias mãos."
+  },
+  {
+   "id": "s2",
+   "who": "clara",
+   "en": "I studied until late at night.",
+   "pt": "Eu estudava até tarde da noite."
+  },
+  {
+   "id": "s3",
+   "who": "beto",
+   "en": "He worked for many years without a car.",
+   "pt": "Ele trabalhou por muitos anos sem carro."
+  },
+  {
+   "id": "s4",
+   "who": "clara",
+   "en": "I kept trying, and I passed the test.",
+   "pt": "Continuei tentando e passei na prova."
+  },
+  {
+   "id": "s5",
+   "who": "beto",
+   "en": "Ten years ago, I was a student.",
+   "pt": "Dez anos atrás, eu era estudante.",
+   "alt": [
+    "I was a student ten years ago."
+   ]
+  },
+  {
+   "id": "s6",
+   "who": "clara",
+   "en": "It was hard, but it was worth it.",
+   "pt": "Foi difícil, mas valeu a pena."
+  },
+  {
+   "id": "s7",
+   "who": "gael",
+   "en": "Little by little, I learned to swim.",
+   "pt": "Pouco a pouco, aprendi a nadar.",
+   "alt": [
+    "I learned to swim little by little."
+   ]
+  },
+  {
+   "id": "s8",
+   "who": "beto",
+   "en": "My grandmother could not read.",
+   "pt": "Minha avó não sabia ler."
+  },
+  {
+   "id": "s9",
+   "who": "beto",
+   "en": "She learned at sixty years old.",
+   "pt": "Ela aprendeu aos sessenta anos."
+  },
+  {
+   "id": "s10",
+   "who": "clara",
+   "en": "He never gave up on his family.",
+   "pt": "Ele nunca desistiu da família."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O diploma de Clara",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "gael",
+     "en": "Mom, was it hard to become a doctor?",
+     "pt": "Mamãe, foi difícil virar médica?"
+    },
+    {
+     "who": "clara",
+     "en": "Yes. I studied until late, and I worked in a bakery.",
+     "pt": "Foi. Eu estudava até tarde e trabalhava numa padaria."
+    },
+    {
+     "who": "gael",
+     "en": "Did you want to give up?",
+     "pt": "A senhora quis desistir?"
+    },
+    {
+     "who": "clara",
+     "en": "Once. My father said: “Sleep first. Then decide.”",
+     "pt": "Uma vez. Meu pai disse: “Durma primeiro. Depois decida.”"
+    },
+    {
+     "who": "gael",
+     "en": "And in the morning?",
+     "pt": "E de manhã?"
+    },
+    {
+     "who": "clara",
+     "en": "In the morning I put on my shoes and kept going.",
+     "pt": "De manhã calcei os sapatos e continuei."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "A avó que aprendeu a ler",
+  "lines": [
+   {
+    "who": "beto",
+    "en": "Class, my grandmother could not read.",
+    "pt": "Turma, minha avó não sabia ler."
+   },
+   {
+    "who": "gael",
+    "en": "But she has a Bible, Dad! I mean, Sir!",
+    "pt": "Mas ela tem uma Bíblia, papai! Quer dizer, senhor!"
+   },
+   {
+    "who": "beto",
+    "en": "She kept it for fifty years. She only looked at the pages.",
+    "pt": "Ela a guardou por cinquenta anos. Só olhava as páginas."
+   },
+   {
+    "who": "gael",
+    "en": "And then?",
+    "pt": "E depois?"
+   },
+   {
+    "who": "beto",
+    "en": "At sixty, she went to school. She learned letter by letter.",
+    "pt": "Aos sessenta, ela foi à escola. Aprendeu letra por letra."
+   },
+   {
+    "who": "beto",
+    "en": "One night she read a psalm to us, and nobody could speak.",
+    "pt": "Uma noite ela leu um salmo para nós, e ninguém conseguiu falar."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Quanto tempo a avó guardou a Bíblia sem saber ler?",
+    "options": [
+     "Cinquenta anos",
+     "Sessenta anos",
+     "Dez anos"
+    ],
+    "answer": "Cinquenta anos",
+    "lang": "pt"
+   },
+   {
+    "q": "Quantos anos ela tinha quando foi à escola?",
+    "options": [
+     "Sessenta",
+     "Cinquenta",
+     "Seis"
+    ],
+    "answer": "Sessenta",
+    "lang": "pt"
+   },
+   {
+    "q": "Por que ninguém conseguiu falar?",
+    "options": [
+     "De emoção",
+     "De sono",
+     "De vergonha"
+    ],
+    "answer": "De emoção",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "Tijolo por Tijolo",
+  "icon": "🧱",
+  "cast": [
+   "gael",
+   "beto",
+   "clara"
+  ],
+  "intro": "A casa do avô tem uma parede torta. Gael acha engraçado, até saber quando ela foi levantada.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "gael",
+      "en": "Dad, this wall is not straight!",
+      "pt": "Papai, esta parede não é reta!"
+     },
+     {
+      "who": "beto",
+      "en": "No, it isn't. Your grandfather built it at night.",
+      "pt": "Não é, não. O seu avô a construiu à noite."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Por que a parede é torta?",
+     "options": [
+      "Porque foi feita à noite, no escuro",
+      "Porque a casa é velha",
+      "Porque Gael bateu nela"
+     ],
+     "answer": "Porque foi feita à noite, no escuro",
+     "lang": "pt",
+     "why": "“He built it at night.”"
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gael",
+      "en": "At night? Why?",
+      "pt": "À noite? Por quê?"
+     },
+     {
+      "who": "beto",
+      "en": "He worked in the fields until six. We could not pay for a builder.",
+      "pt": "Ele trabalhava na roça até as seis. Não podíamos pagar um pedreiro."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete: “He worked like this ___ three years.”",
+     "options": [
+      "for",
+      "ago",
+      "until"
+     ],
+     "answer": "for",
+     "lang": "en",
+     "why": "Duração: “for three years”."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "clara",
+      "en": "Your grandmother held the lamp for him.",
+      "pt": "A sua avó segurava a lamparina para ele."
+     },
+     {
+      "who": "gael",
+      "en": "Every night? Wasn't she tired?",
+      "pt": "Toda noite? Ela não ficava cansada?"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que a lamparina da avó representa?",
+     "options": [
+      "O apoio de quem está ao lado",
+      "A falta de dinheiro",
+      "Um passatempo"
+     ],
+     "answer": "O apoio de quem está ao lado",
+     "lang": "pt",
+     "why": "Um levanta a parede, o outro segura a luz: assim se faz uma família."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "One day I wanted to fix the wall.",
+      "pt": "Um dia eu quis consertar a parede."
+     },
+     {
+      "who": "beto",
+      "en": "My father said: “Leave it. It tells our story.”",
+      "pt": "Meu pai disse: “Deixe assim. Ela conta a nossa história.”"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Por que a parede continuou torta?",
+     "options": [
+      "Porque guarda a memória do esforço",
+      "Porque era caro consertar",
+      "Porque ninguém percebeu"
+     ],
+     "answer": "Porque guarda a memória do esforço",
+     "lang": "pt",
+     "why": "Nem todo defeito precisa de conserto: alguns merecem respeito."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "clara",
+  "ask": "Hello! Tell me about something hard in your life.",
+  "askPt": "Olá! Conte-me algo difícil da sua vida.",
+  "model": "I worked and studied for many years.",
+  "modelPt": "Eu trabalhei e estudei por muitos anos.",
+  "accept": [
+   "I worked and studied for many years.",
+   "I worked at night.",
+   "I studied until late.",
+   "I worked for many years."
+  ],
+  "turns": [
+   {
+    "ask": "Did you want to give up?",
+    "askPt": "Você quis desistir?",
+    "model": "Yes, but I kept trying.",
+    "modelPt": "Sim, mas continuei tentando.",
+    "accept": [
+     "Yes, but I kept trying.",
+     "No, I never gave up.",
+     "Sometimes, but I kept going.",
+     "No, I didn't."
+    ]
+   },
+   {
+    "ask": "And was it worth it?",
+    "askPt": "E valeu a pena?",
+    "model": "Yes, it was worth it.",
+    "modelPt": "Sim, valeu a pena.",
+    "accept": [
+     "Yes, it was worth it.",
+     "Yes, it was.",
+     "Yes, every day."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w58",
+ "tips": [
+  "ed_ending",
+  "th_voiceless",
+  "silent"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que continua, pouco a pouco, quando os outros já pararam.",
+  "presupposition": "Quando você olhar para algo que construiu, vai ouvir por dentro: “It was worth it.”",
+  "futurePacing": [
+   "Pense em alguém que se esforçou para que você estivesse aqui.",
+   "Diga em inglês: “He never gave up” ou “She never gave up”.",
+   "Honre essa pessoa com o seu próximo pequeno passo."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Com as próprias mãos",
+   "objective": "Contar histórias de esforço e superação.",
+   "intro": "Quando você concluir estes 3 minutos, vai poder honrar em inglês quem lutou por você.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Você trabalhou lá durante cinco anos. Como diz?",
+     "options": [
+      "I worked there for five years",
+      "I worked there five years ago",
+      "I worked there until five years"
+     ],
+     "answer": "I worked there for five years",
+     "explain": "Duração pede “for”.",
+     "speak": "I worked there for five years"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "O esforço foi grande, mas o resultado compensou. O que você diz?",
+     "options": [
+      "It was worth it",
+      "It was worse",
+      "It was a word"
+     ],
+     "answer": "It was worth it",
+     "explain": "“Worth it”: valer a pena.",
+     "speak": "It was worth it"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Dez anos atrás",
+   "objective": "Usar “ago”, “for” e “until” sem trocar.",
+   "intro": "Quando você disser “It was worth it”, vai lembrar por que continuou.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Ago, for, until",
+     "body": "ten years ago = dez anos atrás\nfor ten years = por dez anos\nuntil ten o'clock = até as dez horas\nCould = podia, conseguia: She could not read. = Ela não sabia ler.",
+     "examples": [
+      "s1",
+      "s5",
+      "s3"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "built",
+     "options": [
+      "built",
+      "build",
+      "builded"
+     ],
+     "explain": "Passado de “build”: “built”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "ago",
+     "options": [
+      "ago",
+      "for",
+      "until"
+     ],
+     "explain": "Dez anos atrás: “ten years ago”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "for",
+     "options": [
+      "for",
+      "ago",
+      "since"
+     ],
+     "explain": "Duração: “for many years”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s1",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "A avó que aprendeu a ler",
+   "objective": "Achar os detalhes importantes sem ler nada.",
+   "intro": "Quando você fechar os olhos e ouvir, vai perceber que já separa cada palavra.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s8"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s9"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O diploma de Clara",
+   "objective": "Usar as novas expressões dentro de um diálogo real.",
+   "intro": "Quando você chegar à última fala, estas pessoas já vão parecer vizinhas suas.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.3"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Dizer as frases do nível em voz alta, sem ler por letras.",
+   "intro": "Quando você imitar a música da frase, e não só as palavras, vai soar muito mais natural.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Built” e “could” têm letras mudas: “bílt”, “kúd”. Em “worth”, termine com a língua entre os dentes: “uârth”.",
+     "tip": "silent"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "Tijolo por Tijolo",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Sua avó aprendeu a ler aos sessenta anos. O que isso mostra?",
+     "options": [
+      "She never gave up.",
+      "She never got up.",
+      "She gave it to me."
+     ],
+     "answer": "She never gave up.",
+     "explain": "“Give up” é desistir.",
+     "speak": "She never gave up."
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "could",
+     "options": [
+      "could",
+      "can",
+      "did"
+     ],
+     "explain": "Não sabia, no passado: “could not”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s7"
+    },
+    {
+     "kind": "bank",
+     "ref": "s1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

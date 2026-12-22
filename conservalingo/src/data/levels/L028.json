@@ -1,0 +1,774 @@
+{
+ "id": "L028",
+ "number": 28,
+ "origin": "autoral",
+ "title": "Memórias de Família",
+ "grammar": "Used to para hábitos do passado; when I was a child; irregulares: had, told, sang.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "when I was a child",
+   "pt": "quando eu era criança"
+  },
+  {
+   "id": "c2",
+   "en": "We used to live here",
+   "pt": "Nós morávamos aqui",
+   "note": "“Used to” = costumava. Soa “iústu”."
+  },
+  {
+   "id": "c3",
+   "en": "my grandmother told me",
+   "pt": "minha avó me contou"
+  },
+  {
+   "id": "c4",
+   "en": "We had a big table",
+   "pt": "Nós tínhamos uma mesa grande"
+  },
+  {
+   "id": "c5",
+   "en": "I remember",
+   "pt": "Eu me lembro"
+  },
+  {
+   "id": "c6",
+   "en": "the old days",
+   "pt": "os velhos tempos"
+  },
+  {
+   "id": "c7",
+   "en": "She sang to us",
+   "pt": "Ela cantava para nós"
+  },
+  {
+   "id": "c8",
+   "en": "an old photo album",
+   "pt": "um álbum de fotos antigo"
+  },
+  {
+   "id": "c9",
+   "en": "I miss them",
+   "pt": "Sinto falta deles / Tenho saudade deles",
+   "note": "“Miss” é a nossa saudade em forma de verbo."
+  },
+  {
+   "id": "c10",
+   "en": "every summer",
+   "pt": "todo verão"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "beto",
+   "en": "When I was a child, we lived on a farm.",
+   "pt": "Quando eu era criança, morávamos numa fazenda."
+  },
+  {
+   "id": "s2",
+   "who": "clara",
+   "en": "We used to eat dinner at six.",
+   "pt": "Nós costumávamos jantar às seis.",
+   "alt": [
+    "We used to have dinner at six."
+   ]
+  },
+  {
+   "id": "s3",
+   "who": "beto",
+   "en": "My grandmother told me many stories.",
+   "pt": "Minha avó me contou muitas histórias."
+  },
+  {
+   "id": "s4",
+   "who": "clara",
+   "en": "We had a big table and ten chairs.",
+   "pt": "Tínhamos uma mesa grande e dez cadeiras."
+  },
+  {
+   "id": "s5",
+   "who": "gael",
+   "en": "Did you have a TV, Dad?",
+   "pt": "Vocês tinham TV, papai?"
+  },
+  {
+   "id": "s6",
+   "who": "beto",
+   "en": "No, we didn't. We had a radio.",
+   "pt": "Não, não tínhamos. Tínhamos um rádio."
+  },
+  {
+   "id": "s7",
+   "who": "clara",
+   "en": "She sang to us every night.",
+   "pt": "Ela cantava para nós todas as noites."
+  },
+  {
+   "id": "s8",
+   "who": "beto",
+   "en": "I miss my grandfather's jokes.",
+   "pt": "Tenho saudade das piadas do meu avô."
+  },
+  {
+   "id": "s9",
+   "who": "clara",
+   "en": "I remember the smell of fresh bread.",
+   "pt": "Eu me lembro do cheiro de pão fresco."
+  },
+  {
+   "id": "s10",
+   "who": "beto",
+   "en": "We visited them every summer.",
+   "pt": "Nós os visitávamos todo verão.",
+   "alt": [
+    "Every summer we visited them."
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O rádio do vovô",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "gael",
+     "en": "Dad, what did you do without a TV?",
+     "pt": "Papai, o que vocês faziam sem TV?"
+    },
+    {
+     "who": "beto",
+     "en": "We used to listen to the radio with Grandpa.",
+     "pt": "Costumávamos ouvir rádio com o vovô."
+    },
+    {
+     "who": "gael",
+     "en": "Was it boring?",
+     "pt": "Era chato?"
+    },
+    {
+     "who": "beto",
+     "en": "Boring? He told jokes, and we laughed for hours!",
+     "pt": "Chato? Ele contava piadas, e nós ríamos por horas!"
+    },
+    {
+     "who": "clara",
+     "en": "And your grandmother sang after dinner.",
+     "pt": "E a sua avó cantava depois do jantar."
+    },
+    {
+     "who": "beto",
+     "en": "Yes. I miss those nights, Clara.",
+     "pt": "É. Tenho saudade daquelas noites, Clara."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "A receita da bisavó",
+  "lines": [
+   {
+    "who": "laura",
+    "en": "Mommy, who made this cake first?",
+    "pt": "Mamãe, quem fez este bolo primeiro?"
+   },
+   {
+    "who": "clara",
+    "en": "My great-grandmother. She had eight children.",
+    "pt": "Minha bisavó. Ela teve oito filhos."
+   },
+   {
+    "who": "laura",
+    "en": "Eight? Where did they sleep?",
+    "pt": "Oito? Onde eles dormiam?"
+   },
+   {
+    "who": "clara",
+    "en": "Four in one room and four in the other!",
+    "pt": "Quatro num quarto e quatro no outro!"
+   },
+   {
+    "who": "laura",
+    "en": "Did they fight?",
+    "pt": "Eles brigavam?"
+   },
+   {
+    "who": "clara",
+    "en": "Sometimes. But they always had cake on Sunday.",
+    "pt": "Às vezes. Mas sempre tinham bolo no domingo."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Quantos filhos a bisavó teve?",
+    "options": [
+     "Oito",
+     "Quatro",
+     "Dez"
+    ],
+    "answer": "Oito",
+    "lang": "pt"
+   },
+   {
+    "q": "Como eles dormiam?",
+    "options": [
+     "Quatro em cada quarto",
+     "Todos na sala",
+     "Um em cada quarto"
+    ],
+    "answer": "Quatro em cada quarto",
+    "lang": "pt"
+   },
+   {
+    "q": "O que havia todo domingo?",
+    "options": [
+     "Bolo",
+     "Briga",
+     "Cinema"
+    ],
+    "answer": "Bolo",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Página que Faltava",
+  "icon": "📖",
+  "cast": [
+   "gael",
+   "beto",
+   "clara"
+  ],
+  "intro": "No álbum da família há um espaço em branco. Gael quer saber por quê, e Beto respira fundo antes de responder.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "gael",
+      "en": "Dad, there is an empty space here.",
+      "pt": "Papai, há um espaço vazio aqui."
+     },
+     {
+      "who": "beto",
+      "en": "Yes. There used to be a photo of my brother.",
+      "pt": "É. Havia uma foto do meu irmão."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que havia naquele espaço?",
+     "options": [
+      "Uma foto do irmão de Beto",
+      "Um desenho de Gael",
+      "Uma carta"
+     ],
+     "answer": "Uma foto do irmão de Beto",
+     "lang": "pt",
+     "why": "“There used to be…”: havia, e não há mais."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gael",
+      "en": "You have a brother?",
+      "pt": "O senhor tem um irmão?"
+     },
+     {
+      "who": "beto",
+      "en": "We had a fight a long time ago. We were both proud.",
+      "pt": "Nós brigamos há muito tempo. Nós dois éramos orgulhosos."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que separou os irmãos?",
+     "options": [
+      "O orgulho dos dois",
+      "A distância",
+      "O dinheiro"
+     ],
+     "answer": "O orgulho dos dois",
+     "lang": "pt",
+     "why": "Uma briga pequena, quando ninguém pede perdão, dura anos."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "clara",
+      "en": "Beto, you still remember his number.",
+      "pt": "Beto, você ainda se lembra do número dele."
+     },
+     {
+      "who": "beto",
+      "en": "I remember everything. I miss him.",
+      "pt": "Eu me lembro de tudo. Tenho saudade dele."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Beto telefona. Qual é a melhor primeira frase?",
+     "options": [
+      "I miss you, brother. I am sorry.",
+      "You were wrong.",
+      "Who is this?"
+     ],
+     "answer": "I miss you, brother. I am sorry.",
+     "lang": "en",
+     "why": "“I miss you” e “I am sorry”: seis palavras que derrubam um muro."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "Gael, your uncle told me a joke.",
+      "pt": "Gael, o seu tio me contou uma piada."
+     },
+     {
+      "who": "gael",
+      "en": "Then let's take a new photo for the album!",
+      "pt": "Então vamos tirar uma foto nova para o álbum!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que vai ocupar o espaço vazio?",
+     "options": [
+      "Uma foto nova, com o irmão",
+      "Um desenho",
+      "Nada"
+     ],
+     "answer": "Uma foto nova, com o irmão",
+     "lang": "pt",
+     "why": "Quem perdoa ganha a página de volta."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "beto",
+  "ask": "Hello! Where did you live when you were a child?",
+  "askPt": "Olá! Onde você morava quando era criança?",
+  "model": "I lived in a small town.",
+  "modelPt": "Eu morava numa cidade pequena.",
+  "accept": [
+   "I lived in a small town.",
+   "I used to live on a farm.",
+   "I lived with my grandparents.",
+   "I lived in a big city."
+  ],
+  "turns": [
+   {
+    "ask": "Nice! What did you use to do there?",
+    "askPt": "Que bom! O que você costumava fazer lá?",
+    "model": "I used to play in the street.",
+    "modelPt": "Eu costumava brincar na rua.",
+    "accept": [
+     "I used to play in the street.",
+     "I used to play soccer.",
+     "I used to swim in the river.",
+     "We used to ride horses."
+    ]
+   },
+   {
+    "ask": "Do you miss the old days?",
+    "askPt": "Você tem saudade dos velhos tempos?",
+    "model": "Yes, I miss my grandmother's stories.",
+    "modelPt": "Tenho saudade das histórias da minha avó.",
+    "accept": [
+     "Yes, I miss my grandmother's stories.",
+     "Yes, I do.",
+     "Yes, I miss my grandparents."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w84",
+ "tips": [
+  "ed_ending",
+  "r_sound",
+  "w_sound"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que guarda a memória da família como quem guarda um tesouro.",
+  "presupposition": "Quando você sentir o cheiro de pão fresco, uma lembrança vai chegar em inglês: “When I was a child…”",
+  "futurePacing": [
+   "Feche os olhos e entre na casa da sua infância.",
+   "Descreva uma cena: “We had a big table…”",
+   "Escolha alguém para ouvir essa história ainda nesta semana."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Quando eu era criança",
+   "objective": "Contar lembranças da infância.",
+   "intro": "Quando você concluir estes 3 minutos, vai poder abrir em inglês o álbum da sua família.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Você conta que morava no interior, mas hoje não mora mais. O que diz?",
+     "options": [
+      "I used to live in the country",
+      "I live in the country",
+      "I am going to live in the country"
+     ],
+     "answer": "I used to live in the country",
+     "explain": "O que era e não é mais: “used to”.",
+     "speak": "I used to live in the country"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "A sua avó já partiu, e você sente saudade. O que diz?",
+     "options": [
+      "I miss her",
+      "I lost her bus",
+      "I forgot her"
+     ],
+     "answer": "I miss her",
+     "explain": "Sentir saudade: “miss”.",
+     "speak": "I miss her"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "O que era costume",
+   "objective": "Usar “used to”, “had” e “didn't”.",
+   "intro": "Quando você disser “We used to…”, vai sentir o tempo voltar um pouquinho.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Used to: o que era costume",
+     "body": "We used to live on a farm. = Nós morávamos numa fazenda. (e não moramos mais)\nDid you have a TV? — No, we didn't.\n“Did” já marca o passado; o verbo volta ao normal: Did you live here?",
+     "examples": [
+      "s2",
+      "s5",
+      "s7"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "used",
+     "options": [
+      "used",
+      "use",
+      "using"
+     ],
+     "explain": "Costume do passado: “used to”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "have",
+     "options": [
+      "have",
+      "had",
+      "has"
+     ],
+     "explain": "Depois de “Did”, o verbo volta ao normal."
+    },
+    {
+     "kind": "fill",
+     "ref": "s7",
+     "blank": "sang",
+     "options": [
+      "sang",
+      "sing",
+      "singed"
+     ],
+     "explain": "Passado de “sing”: “sang”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s1",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "A receita da bisavó",
+   "objective": "Entender uma conversa inteira só pelo ouvido.",
+   "intro": "Quando você ouvir a conversa pela segunda vez, vai entender muito mais do que imagina.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s8"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O rádio do vovô",
+   "objective": "Acompanhar o diálogo e responder no momento certo.",
+   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.3"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Falar com clareza, palavra por palavra, e conversar em inglês.",
+   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Used to” vira uma palavra só: “iústu”. O D some. Já em “I use”, o S tem som de Z: “iúz”.",
+     "tip": "ed_ending"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Página que Faltava",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Você quer saber se o avô tinha carro. O que pergunta?",
+     "options": [
+      "Did he have a car?",
+      "Did he had a car?",
+      "Does he had a car?"
+     ],
+     "answer": "Did he have a car?",
+     "explain": "Depois de “did”, o verbo fica puro: “have”.",
+     "speak": "Did he have a car?"
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "had",
+     "options": [
+      "had",
+      "have",
+      "has"
+     ],
+     "explain": "Passado de “have”: “had”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s7"
+    },
+    {
+     "kind": "bank",
+     "ref": "s1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

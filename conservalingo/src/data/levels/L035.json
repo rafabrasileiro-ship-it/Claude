@@ -1,0 +1,769 @@
+{
+ "id": "L035",
+ "number": 35,
+ "origin": "autoral",
+ "title": "Fortaleza",
+ "grammar": "While e when com o passado contínuo; afraid of; irregulares: stood, held, fought.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "I was afraid",
+   "pt": "Eu estava com medo"
+  },
+  {
+   "id": "c2",
+   "en": "Be brave",
+   "pt": "Seja corajoso / corajosa"
+  },
+  {
+   "id": "c3",
+   "en": "while everyone was sleeping",
+   "pt": "enquanto todos dormiam",
+   "note": "“While” + ação em andamento."
+  },
+  {
+   "id": "c4",
+   "en": "He stood up for her",
+   "pt": "Ele a defendeu",
+   "note": "“Stand up for”: tomar a defesa de alguém."
+  },
+  {
+   "id": "c5",
+   "en": "face your fears",
+   "pt": "enfrentar os seus medos"
+  },
+  {
+   "id": "c6",
+   "en": "Hold on tight",
+   "pt": "Segure firme"
+  },
+  {
+   "id": "c7",
+   "en": "a strong heart",
+   "pt": "um coração forte"
+  },
+  {
+   "id": "c8",
+   "en": "I did it anyway",
+   "pt": "Eu fiz mesmo assim"
+  },
+  {
+   "id": "c9",
+   "en": "She didn't run away",
+   "pt": "Ela não fugiu"
+  },
+  {
+   "id": "c10",
+   "en": "the storm",
+   "pt": "a tempestade"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "heloisa",
+   "en": "I was afraid of the storm.",
+   "pt": "Eu estava com medo da tempestade."
+  },
+  {
+   "id": "s2",
+   "who": "ayrton",
+   "en": "Be brave, Miguel. I am here.",
+   "pt": "Seja corajoso, Miguel. Eu estou aqui."
+  },
+  {
+   "id": "s3",
+   "who": "helena",
+   "en": "While I was playing, my hands were shaking.",
+   "pt": "Enquanto eu tocava, minhas mãos tremiam."
+  },
+  {
+   "id": "s4",
+   "who": "miguel",
+   "en": "I was afraid, but I did it anyway.",
+   "pt": "Eu estava com medo, mas fiz mesmo assim."
+  },
+  {
+   "id": "s5",
+   "who": "lucas",
+   "en": "He stood up for the younger boy.",
+   "pt": "Ele defendeu o menino mais novo."
+  },
+  {
+   "id": "s6",
+   "who": "ayrton",
+   "en": "Hold on tight while we cross the bridge.",
+   "pt": "Segure firme enquanto atravessamos a ponte."
+  },
+  {
+   "id": "s7",
+   "who": "helena",
+   "en": "A brave person faces her fears.",
+   "pt": "Uma pessoa corajosa enfrenta os seus medos."
+  },
+  {
+   "id": "s8",
+   "who": "miguel",
+   "en": "She didn't run away.",
+   "pt": "Ela não fugiu."
+  },
+  {
+   "id": "s9",
+   "who": "ayrton",
+   "en": "While everyone was sleeping, he was working.",
+   "pt": "Enquanto todos dormiam, ele trabalhava."
+  },
+  {
+   "id": "s10",
+   "who": "lucas",
+   "en": "Courage is not the absence of fear.",
+   "pt": "Coragem não é a ausência de medo."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "No palco",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "helena",
+     "en": "Miguel, the audience is waiting.",
+     "pt": "Miguel, a plateia está esperando."
+    },
+    {
+     "who": "miguel",
+     "en": "Mom, my hands are shaking. I am afraid.",
+     "pt": "Mamãe, minhas mãos estão tremendo. Estou com medo."
+    },
+    {
+     "who": "helena",
+     "en": "I was shaking at my first concert too.",
+     "pt": "Eu também tremia no meu primeiro concerto."
+    },
+    {
+     "who": "miguel",
+     "en": "And what did you do?",
+     "pt": "E o que a senhora fez?"
+    },
+    {
+     "who": "helena",
+     "en": "I prayed, and I played anyway. Face your fears, my son.",
+     "pt": "Orei e toquei mesmo assim. Enfrente os seus medos, meu filho."
+    },
+    {
+     "who": "miguel",
+     "en": "Then hold my hand until the stage, please.",
+     "pt": "Então segure a minha mão até o palco, por favor."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "A noite da tempestade",
+  "lines": [
+   {
+    "who": "heloisa",
+    "en": "Dad! The windows are shaking!",
+    "pt": "Papai! As janelas estão tremendo!"
+   },
+   {
+    "who": "ayrton",
+    "en": "It is only the storm. Come here.",
+    "pt": "É só a tempestade. Venha cá."
+   },
+   {
+    "who": "heloisa",
+    "en": "While you were sleeping, I was hiding under the bed.",
+    "pt": "Enquanto o senhor dormia, eu estava escondida debaixo da cama."
+   },
+   {
+    "who": "ayrton",
+    "en": "Do you know who built this house?",
+    "pt": "Você sabe quem construiu esta casa?"
+   },
+   {
+    "who": "heloisa",
+    "en": "You did, Dad.",
+    "pt": "Foi o senhor, papai."
+   },
+   {
+    "who": "ayrton",
+    "en": "Then you know it has a strong heart. Now, sleep.",
+    "pt": "Então você sabe que ela tem um coração forte. Agora, durma."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Onde Heloísa estava escondida?",
+    "options": [
+     "Debaixo da cama",
+     "No armário",
+     "Na cozinha"
+    ],
+    "answer": "Debaixo da cama",
+    "lang": "pt"
+   },
+   {
+    "q": "Quem construiu a casa?",
+    "options": [
+     "Ayrton",
+     "O avô",
+     "Lucas"
+    ],
+    "answer": "Ayrton",
+    "lang": "pt"
+   },
+   {
+    "q": "Por que ela pode dormir tranquila?",
+    "options": [
+     "Porque a casa é forte e o pai está ali",
+     "Porque a chuva parou",
+     "Porque já é de manhã"
+    ],
+    "answer": "Porque a casa é forte e o pai está ali",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Menino Menor",
+  "icon": "🛡️",
+  "cast": [
+   "miguel",
+   "ayrton",
+   "helena"
+  ],
+  "intro": "No recreio, três meninos grandes tomam o lanche de um aluno novo. Miguel está vendo tudo.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "miguel",
+      "en": "Dad, three big boys were laughing at Tiago.",
+      "pt": "Papai, três meninos grandes estavam rindo do Tiago."
+     },
+     {
+      "who": "ayrton",
+      "en": "And what were you doing?",
+      "pt": "E o que você estava fazendo?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que Ayrton quer saber?",
+     "options": [
+      "Qual foi a atitude do filho",
+      "Quanto custou o lanche",
+      "O nome da escola"
+     ],
+     "answer": "Qual foi a atitude do filho",
+     "lang": "pt",
+     "why": "“What were you doing?”: o que você estava fazendo?"
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "miguel",
+      "en": "I was watching. My legs were heavy.",
+      "pt": "Eu estava olhando. Minhas pernas estavam pesadas."
+     },
+     {
+      "who": "ayrton",
+      "en": "That is fear, my son. It is not a crime.",
+      "pt": "Isso é medo, meu filho. Não é crime."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Sentir medo é errado?",
+     "options": [
+      "Não; o que conta é o que se faz com ele",
+      "É, sempre",
+      "Só para meninos"
+     ],
+     "answer": "Não; o que conta é o que se faz com ele",
+     "lang": "pt",
+     "why": "Coragem é agir certo com o medo ao lado."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "miguel",
+      "en": "Then I stood next to Tiago, and I said: “Give it back.”",
+      "pt": "Então fiquei ao lado do Tiago e disse: “Devolvam.”"
+     },
+     {
+      "who": "helena",
+      "en": "Were you alone, Miguel?",
+      "pt": "Você estava sozinho, Miguel?"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete: “I was afraid, but I did it ___.”",
+     "options": [
+      "anyway",
+      "because",
+      "while"
+     ],
+     "answer": "anyway",
+     "lang": "en",
+     "why": "“Anyway”: mesmo assim."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "miguel",
+      "en": "For a minute, yes. Then Theo came, and then Arthur.",
+      "pt": "Por um minuto, estava. Depois o Theo veio, e depois o Arthur."
+     },
+     {
+      "who": "ayrton",
+      "en": "One brave boy makes two more.",
+      "pt": "Um menino corajoso faz surgir mais dois."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que aconteceu depois que Miguel deu o primeiro passo?",
+     "options": [
+      "Outros amigos ficaram ao lado dele",
+      "Todos fugiram",
+      "Ele perdeu o lanche"
+     ],
+     "answer": "Outros amigos ficaram ao lado dele",
+     "lang": "pt",
+     "why": "A coragem de um acorda a dos outros."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "lucas",
+  "ask": "Tell me, were you afraid when you were a child?",
+  "askPt": "Conte-me, você tinha medo quando era criança?",
+  "model": "Yes, I was afraid of the dark.",
+  "modelPt": "Tinha, eu tinha medo do escuro.",
+  "accept": [
+   "Yes, I was afraid of the dark.",
+   "Yes, I was.",
+   "I was afraid of storms.",
+   "Yes, I was afraid of dogs."
+  ],
+  "turns": [
+   {
+    "ask": "And what did you do?",
+    "askPt": "E o que você fazia?",
+    "model": "I called my father.",
+    "modelPt": "Eu chamava meu pai.",
+    "accept": [
+     "I called my father.",
+     "I prayed.",
+     "I held my mother's hand.",
+     "I was brave."
+    ]
+   },
+   {
+    "ask": "And now, who do you stand up for?",
+    "askPt": "E agora, quem você defende?",
+    "model": "I stand up for my family.",
+    "modelPt": "Eu defendo a minha família.",
+    "accept": [
+     "I stand up for my family.",
+     "I stand up for my children.",
+     "My family.",
+     "I stand up for my friends."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w53",
+ "tips": [
+  "ed_ending",
+  "r_sound",
+  "j_dg"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que dá o primeiro passo, mesmo com as pernas pesadas.",
+  "presupposition": "Quando o medo aparecer, vai se lembrar de quatro palavras: “I did it anyway.”",
+  "futurePacing": [
+   "Pense num passo que você tem adiado por medo.",
+   "Diga com firmeza: “Be brave. God is with me.”",
+   "Imagine-se do outro lado, olhando para trás com um sorriso."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Coragem não é falta de medo",
+   "objective": "Falar de medo, coragem e firmeza.",
+   "intro": "Quando você concluir estes 3 minutos, vai ter palavras para encorajar alguém antes de um desafio.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Seu filho vai à primeira apresentação e está tremendo. O que você diz?",
+     "options": [
+      "Be brave. I am here",
+      "Run away now",
+      "It isn't fair"
+     ],
+     "answer": "Be brave. I am here",
+     "explain": "“Be brave” e a sua presença valem mais que mil conselhos.",
+     "speak": "Be brave. I am here"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Você teve medo, mas foi em frente. Como conta isso?",
+     "options": [
+      "I did it anyway",
+      "I ran away",
+      "I lost my keys"
+     ],
+     "answer": "I did it anyway",
+     "explain": "“Anyway”: mesmo assim.",
+     "speak": "I did it anyway"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Enquanto isso…",
+   "objective": "Narrar duas ações ao mesmo tempo com “while”.",
+   "intro": "Quando você ligar duas cenas com “while”, vai se sentir um contador de histórias.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "While e when",
+     "body": "While = enquanto (ação longa): While I was playing, my hands were shaking.\nWhen = quando (ação curta): I was playing when the lights went out.\nAfraid pede “of”: afraid of the dark.\nCoragem: be brave (adjetivo), courage (substantivo).",
+     "examples": [
+      "s1",
+      "s3",
+      "s5"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "of",
+     "options": [
+      "of",
+      "from",
+      "with"
+     ],
+     "explain": "“Afraid of”: com medo de."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "While",
+     "options": [
+      "While",
+      "Because",
+      "So"
+     ],
+     "explain": "Duas ações ao mesmo tempo: “while”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "stood",
+     "options": [
+      "stood",
+      "stand",
+      "standed"
+     ],
+     "explain": "Passado de “stand”: “stood”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "A noite da tempestade",
+   "objective": "Achar os detalhes importantes sem ler nada.",
+   "intro": "Quando você fechar os olhos e ouvir, vai perceber que já separa cada palavra.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s8"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "No palco",
+   "objective": "Usar as novas expressões dentro de um diálogo real.",
+   "intro": "Quando você chegar à última fala, estas pessoas já vão parecer vizinhas suas.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Dizer as frases do nível em voz alta, sem ler por letras.",
+   "intro": "Quando você imitar a música da frase, e não só as palavras, vai soar muito mais natural.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Courage” tem a força no começo: “KÂ-ridj”. O fim soa “idj”, como em “village” e “message”.",
+     "tip": "j_dg"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Menino Menor",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Enquanto eu lia, ele cozinhava. Como se diz?",
+     "options": [
+      "While I was reading, he was cooking.",
+      "While I read, he cooks yesterday.",
+      "When I reading, he cooking."
+     ],
+     "answer": "While I was reading, he was cooking.",
+     "explain": "Duas ações em andamento: “was… -ing” nas duas.",
+     "speak": "While I was reading, he was cooking."
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "didn't",
+     "options": [
+      "didn't",
+      "doesn't",
+      "wasn't"
+     ],
+     "explain": "Negativa no passado: “didn't run”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

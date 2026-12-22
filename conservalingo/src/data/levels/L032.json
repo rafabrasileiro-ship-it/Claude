@@ -1,0 +1,767 @@
+{
+ "id": "L032",
+ "number": 32,
+ "origin": "autoral",
+ "title": "Histórias que Ensinam",
+ "grammar": "Narrativa no passado: once upon a time, one day, suddenly, in the end; diálogos com said.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Once upon a time",
+   "pt": "Era uma vez"
+  },
+  {
+   "id": "c2",
+   "en": "one day",
+   "pt": "um dia, certo dia"
+  },
+  {
+   "id": "c3",
+   "en": "suddenly",
+   "pt": "de repente"
+  },
+  {
+   "id": "c4",
+   "en": "in the end",
+   "pt": "no final",
+   "note": "“In the end” é o desfecho; “at the end” é o ponto final de algo."
+  },
+  {
+   "id": "c5",
+   "en": "The boy shouted",
+   "pt": "O menino gritou"
+  },
+  {
+   "id": "c6",
+   "en": "They ran to help",
+   "pt": "Eles correram para ajudar"
+  },
+  {
+   "id": "c7",
+   "en": "It was a lie",
+   "pt": "Era mentira"
+  },
+  {
+   "id": "c8",
+   "en": "Nobody believed him",
+   "pt": "Ninguém acreditou nele"
+  },
+  {
+   "id": "c9",
+   "en": "the lesson of the story",
+   "pt": "a lição da história"
+  },
+  {
+   "id": "c10",
+   "en": "He said that",
+   "pt": "Ele disse que"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "beto",
+   "en": "Once upon a time, there was a shepherd boy.",
+   "pt": "Era uma vez um menino pastor."
+  },
+  {
+   "id": "s2",
+   "who": "beto",
+   "en": "One day, he shouted: “Wolf!”",
+   "pt": "Um dia ele gritou: “Lobo!”"
+  },
+  {
+   "id": "s3",
+   "who": "gael",
+   "en": "Everybody ran to help him.",
+   "pt": "Todos correram para ajudá-lo."
+  },
+  {
+   "id": "s4",
+   "who": "beto",
+   "en": "But it was a lie.",
+   "pt": "Mas era mentira."
+  },
+  {
+   "id": "s5",
+   "who": "laura",
+   "en": "Suddenly, the wolf came!",
+   "pt": "De repente, o lobo veio!"
+  },
+  {
+   "id": "s6",
+   "who": "gael",
+   "en": "He shouted, but nobody believed him.",
+   "pt": "Ele gritou, mas ninguém acreditou nele."
+  },
+  {
+   "id": "s7",
+   "who": "clara",
+   "en": "In the end, he learned the lesson.",
+   "pt": "No final, ele aprendeu a lição."
+  },
+  {
+   "id": "s8",
+   "who": "beto",
+   "en": "The turtle walked slowly and won the race.",
+   "pt": "A tartaruga andou devagar e venceu a corrida."
+  },
+  {
+   "id": "s9",
+   "who": "clara",
+   "en": "What is the lesson of the story?",
+   "pt": "Qual é a lição da história?"
+  },
+  {
+   "id": "s10",
+   "who": "gael",
+   "en": "A liar loses his friends.",
+   "pt": "O mentiroso perde os amigos."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O menino e o lobo",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "gael",
+     "en": "Dad, tell us the story of the wolf.",
+     "pt": "Papai, conte a história do lobo."
+    },
+    {
+     "who": "beto",
+     "en": "Once upon a time, a bored boy watched his sheep.",
+     "pt": "Era uma vez um menino entediado que cuidava das ovelhas."
+    },
+    {
+     "who": "laura",
+     "en": "And he shouted “Wolf!”",
+     "pt": "E ele gritou “Lobo!”"
+    },
+    {
+     "who": "beto",
+     "en": "Yes. Everybody ran, but there was no wolf.",
+     "pt": "Isso. Todos correram, mas não havia lobo."
+    },
+    {
+     "who": "gael",
+     "en": "And when the wolf really came?",
+     "pt": "E quando o lobo veio de verdade?"
+    },
+    {
+     "who": "beto",
+     "en": "He shouted again, and nobody believed him.",
+     "pt": "Ele gritou de novo, e ninguém acreditou."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "A tartaruga sem pressa",
+  "lines": [
+   {
+    "who": "clara",
+    "en": "One day, the rabbit laughed at the turtle.",
+    "pt": "Um dia, o coelho riu da tartaruga."
+   },
+   {
+    "who": "laura",
+    "en": "“You are so slow!” he said.",
+    "pt": "“Você é tão lenta!”, ele disse."
+   },
+   {
+    "who": "clara",
+    "en": "The race started. The rabbit ran fast, and then he slept.",
+    "pt": "A corrida começou. O coelho correu e depois dormiu."
+   },
+   {
+    "who": "gael",
+    "en": "That was a bad idea!",
+    "pt": "Que má ideia!"
+   },
+   {
+    "who": "clara",
+    "en": "The turtle never stopped. In the end, she won.",
+    "pt": "A tartaruga nunca parou. No final, ela venceu."
+   },
+   {
+    "who": "laura",
+    "en": "I am a turtle, Mommy!",
+    "pt": "Eu sou uma tartaruga, mamãe!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "O que o coelho fez no meio da corrida?",
+    "options": [
+     "Dormiu",
+     "Caiu",
+     "Desistiu"
+    ],
+    "answer": "Dormiu",
+    "lang": "pt"
+   },
+   {
+    "q": "Por que a tartaruga venceu?",
+    "options": [
+     "Porque nunca parou",
+     "Porque era rápida",
+     "Porque trapaceou"
+    ],
+    "answer": "Porque nunca parou",
+    "lang": "pt"
+   },
+   {
+    "q": "O que Laura diz no fim?",
+    "options": [
+     "Que ela é uma tartaruga",
+     "Que quer um coelho",
+     "Que está com sono"
+    ],
+    "answer": "Que ela é uma tartaruga",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Menino que Gritou “Papai!”",
+  "icon": "🐺",
+  "cast": [
+   "laura",
+   "beto"
+  ],
+  "intro": "Laura descobre que, se gritar à noite, o papai vem correndo. Uma, duas, três vezes…",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "laura",
+      "en": "Daddy! There is a monster!",
+      "pt": "Papai! Tem um monstro!"
+     },
+     {
+      "who": "beto",
+      "en": "I am here, Laura! Where is it?",
+      "pt": "Estou aqui, Laura! Onde está?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Por que Beto veio correndo?",
+     "options": [
+      "Porque a filha gritou de medo",
+      "Porque viu um lobo",
+      "Porque era hora do jantar"
+     ],
+     "answer": "Porque a filha gritou de medo",
+     "lang": "pt",
+     "why": "Laura disse que havia um monstro."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "laura",
+      "en": "Ha, ha! It was a joke, Daddy!",
+      "pt": "Ha, ha! Era brincadeira, papai!"
+     },
+     {
+      "who": "beto",
+      "en": "That is three times tonight, my dear.",
+      "pt": "Já são três vezes nesta noite, querida."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que Beto deveria fazer agora?",
+     "options": [
+      "Explicar com calma por que a palavra dela importa",
+      "Gritar mais alto que ela",
+      "Não vir nunca mais"
+     ],
+     "answer": "Explicar com calma por que a palavra dela importa",
+     "lang": "pt",
+     "why": "Criança aprende melhor com uma história do que com um grito."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "Do you remember the boy and the wolf?",
+      "pt": "Você se lembra do menino e do lobo?"
+     },
+     {
+      "who": "laura",
+      "en": "Nobody believed him, and he was alone.",
+      "pt": "Ninguém acreditou nele, e ele ficou sozinho."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete a promessa de Laura: “I am sorry. I ___ a lie.”",
+     "options": [
+      "told",
+      "tell",
+      "telled"
+     ],
+     "answer": "told",
+     "lang": "en",
+     "why": "“Tell a lie” no passado: “told a lie”."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "laura",
+      "en": "Daddy, now I am really afraid. Is it true that you always come?",
+      "pt": "Papai, agora estou com medo de verdade. É verdade que você sempre vem?"
+     },
+     {
+      "who": "beto",
+      "en": "Always, Laura. And now I believe you.",
+      "pt": "Sempre, Laura. E agora eu acredito em você."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Qual foi a lição da história para Laura?",
+     "options": [
+      "Quem diz a verdade é ouvido",
+      "Monstros existem",
+      "É divertido assustar o pai"
+     ],
+     "answer": "Quem diz a verdade é ouvido",
+     "lang": "pt",
+     "why": "A verdade é o que faz alguém vir correndo."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "beto",
+  "ask": "Good evening! Do you know a story?",
+  "askPt": "Boa noite! Você conhece uma história?",
+  "model": "Yes. Once upon a time, there was a rabbit.",
+  "modelPt": "Conheço. Era uma vez um coelho.",
+  "accept": [
+   "Yes. Once upon a time, there was a rabbit.",
+   "Yes, I do.",
+   "Once upon a time, there was a boy.",
+   "Yes, I know the story of the wolf."
+  ],
+  "turns": [
+   {
+    "ask": "Wonderful! And what happened?",
+    "askPt": "Que maravilha! E o que aconteceu?",
+    "model": "Suddenly, a wolf came.",
+    "modelPt": "De repente, um lobo apareceu.",
+    "accept": [
+     "Suddenly, a wolf came.",
+     "One day, he got lost.",
+     "He ran fast, and then he slept.",
+     "Suddenly, the wolf came!"
+    ]
+   },
+   {
+    "ask": "Oh, no! And in the end?",
+    "askPt": "Ah, não! E no final?",
+    "model": "In the end, he learned the lesson.",
+    "modelPt": "No final, ele aprendeu a lição.",
+    "accept": [
+     "In the end, he learned the lesson.",
+     "In the end, the turtle won.",
+     "Everybody was happy.",
+     "In the end, everybody was happy."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w22",
+ "tips": [
+  "ed_ending",
+  "th_voiced",
+  "final_nasal"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que ensina com histórias, e não com sermões.",
+  "presupposition": "Quando você contar a próxima história de dormir, vai se surpreender com um “Once upon a time…”.",
+  "futurePacing": [
+   "Veja um quarto com luz baixa e uma criança de olhos atentos.",
+   "Comece devagar: “Once upon a time…”",
+   "Repare no silêncio bom que toma conta do quarto."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Era uma vez",
+   "objective": "Abrir e encerrar uma história em inglês.",
+   "intro": "Quando você concluir estes 3 minutos, vai poder contar uma história na hora de dormir.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Você vai começar um conto para as crianças. Qual é a primeira frase?",
+     "options": [
+      "Once upon a time",
+      "In the end",
+      "What time is it"
+     ],
+     "answer": "Once upon a time",
+     "explain": "“Once upon a time”: era uma vez.",
+     "speak": "Once upon a time"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Na história, tudo está calmo e, sem aviso, aparece um urso. Que palavra você usa?",
+     "options": [
+      "Suddenly",
+      "Usually",
+      "Always"
+     ],
+     "answer": "Suddenly",
+     "explain": "“Suddenly”: de repente.",
+     "speak": "Suddenly"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "De repente, um lobo!",
+   "objective": "Contar com emoção e usar “said”.",
+   "intro": "Quando você disser “Suddenly…”, repare como todos param para ouvir.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Como se conta uma história",
+     "body": "Once upon a time… = Era uma vez…\nOne day… = Um dia…\nSuddenly… = De repente…\nIn the end… = No final…\n“He said:” abre a fala do personagem.\n“There was” apresenta quem aparece: There was a wolf.",
+     "examples": [
+      "s1",
+      "s5",
+      "s6"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "was",
+     "options": [
+      "was",
+      "were",
+      "is"
+     ],
+     "explain": "Um menino, no passado: “there was”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "Suddenly",
+     "options": [
+      "Suddenly",
+      "Slowly",
+      "Finally"
+     ],
+     "explain": "De surpresa: “suddenly”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "believed",
+     "options": [
+      "believed",
+      "believe",
+      "believes"
+     ],
+     "explain": "No passado: “believed”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s1",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "A tartaruga sem pressa",
+   "objective": "Entender uma conversa inteira só pelo ouvido.",
+   "intro": "Quando você ouvir a conversa pela segunda vez, vai entender muito mais do que imagina.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O menino e o lobo",
+   "objective": "Acompanhar o diálogo e responder no momento certo.",
+   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Falar com clareza, palavra por palavra, e conversar em inglês.",
+   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Once upon a time” sai como uma onda só: “uânsâpónâ-táim”. Não pare entre as palavras.",
+     "tip": "w_sound"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Menino que Gritou “Papai!”",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "O menino mentiu tantas vezes que ninguém mais acreditou. Como você diz?",
+     "options": [
+      "Nobody believed him.",
+      "Everybody believed him.",
+      "Nobody believe he."
+     ],
+     "answer": "Nobody believed him.",
+     "explain": "“Nobody” já é negativo; o verbo vai no passado.",
+     "speak": "Nobody believed him."
+    },
+    {
+     "kind": "fill",
+     "ref": "s7",
+     "blank": "end",
+     "options": [
+      "end",
+      "and",
+      "last"
+     ],
+     "explain": "No final: “in the end”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s10"
+    },
+    {
+     "kind": "bank",
+     "ref": "s1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s8"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

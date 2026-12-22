@@ -1,6 +1,7 @@
 import type { Exercise, LevelContent, LessonSpec, Profile, Step } from '../types';
 import { shuffle, pick } from './rng';
 import { people, levelContent, pronTips } from './content';
+import { narrator } from './voice';
 import { AVAILABLE, allItems, itemOf, lessonsDone, levelNumber, voiceOf, type Item } from './levels';
 import { dictationOk, firstLetters, weakWords, writeOk, tipFor } from './pron';
 import { dueKeys, weakestKeys } from './srs';
@@ -83,11 +84,11 @@ function question(lv: LevelContent, qi: number, rnd: () => number, id: string): 
   const q = lv.listening.questions[qi];
   return {
     id, kind: 'choose', prompt: `Pergunta sobre o áudio “${lv.listening.title}”`, question: q.q, options: shuffle([...q.options], rnd), answer: q.answer,
-    speak: q.lang === 'pt' ? undefined : q.answer, voice: 'M', explain: `Resposta: “${q.answer}”. Ouça o diálogo de novo para confirmar.`, srsKey: `${lv.id}@q${qi}`,
+    speak: q.lang === 'pt' ? undefined : q.answer, voice: narrator(q.answer), explain: `Resposta: “${q.answer}”. Ouça o diálogo de novo para confirmar.`, srsKey: `${lv.id}@q${qi}`,
   };
 }
 export function wordSpeak(w: string, id: string): Exercise {
-  return { id, kind: 'speak', word: true, prompt: 'Registro de Fonemas: diga a palavra', question: w, speak: w, voice: 'M', answer: w, hint: tipFor(w).title };
+  return { id, kind: 'speak', word: true, prompt: 'Registro de Fonemas: diga a palavra', question: w, speak: w, voice: narrator(w), answer: w, hint: tipFor(w).title };
 }
 
 /** Converte um passo do JSON do nível em exercício(s) concreto(s). */
@@ -109,7 +110,7 @@ export function buildStep(lv: LevelContent, slot: number, i: number, step: Step,
     case 'choose': return [choose(lv, item(step.ref), step.dir, rnd, id)];
     case 'context':
       return [{ id, kind: 'choose', prompt: 'Escolha a resposta certa', question: step.q, options: shuffle([...step.options], rnd), answer: step.answer,
-        speak: step.speak, voice: 'M', explain: step.explain, srsKey: stepKey(lv.id, slot, i) }];
+        speak: step.speak, voice: narrator(step.speak ?? ''), explain: step.explain, srsKey: stepKey(lv.id, slot, i) }];
     case 'listen': return [listen(lv, item(step.ref), rnd, id)];
     case 'fill': {
       const it = item(step.ref);

@@ -1,0 +1,771 @@
+{
+ "id": "L030",
+ "number": 30,
+ "origin": "autoral",
+ "title": "Verbos Irregulares do Dia a Dia",
+ "grammar": "Verbos irregulares do dia a dia: got up, drove, bought, brought, forgot, lost, left; perguntas com did.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "I got up late",
+   "pt": "Eu me levantei tarde"
+  },
+  {
+   "id": "c2",
+   "en": "I drove to work",
+   "pt": "Fui de carro para o trabalho",
+   "note": "Drove é o passado de “drive”."
+  },
+  {
+   "id": "c3",
+   "en": "I lost my keys",
+   "pt": "Perdi minhas chaves"
+  },
+  {
+   "id": "c4",
+   "en": "I forgot my lunch",
+   "pt": "Esqueci o meu almoço"
+  },
+  {
+   "id": "c5",
+   "en": "She brought it to me",
+   "pt": "Ela o trouxe para mim",
+   "note": "“Bring” → “brought”: brót."
+  },
+  {
+   "id": "c6",
+   "en": "We bought groceries",
+   "pt": "Fizemos as compras",
+   "note": "“Groceries” são os mantimentos do mercado."
+  },
+  {
+   "id": "c7",
+   "en": "I left early",
+   "pt": "Eu saí cedo",
+   "note": "“Leave” → “left”."
+  },
+  {
+   "id": "c8",
+   "en": "I thought about it",
+   "pt": "Pensei nisso",
+   "note": "“Think” → “thought”: thót."
+  },
+  {
+   "id": "c9",
+   "en": "We won the game",
+   "pt": "Ganhamos o jogo"
+  },
+  {
+   "id": "c10",
+   "en": "I fell asleep",
+   "pt": "Adormeci"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "beto",
+   "en": "I got up late this morning.",
+   "pt": "Eu me levantei tarde hoje de manhã."
+  },
+  {
+   "id": "s2",
+   "who": "clara",
+   "en": "I drove to the hospital at seven.",
+   "pt": "Fui de carro para o hospital às sete."
+  },
+  {
+   "id": "s3",
+   "who": "beto",
+   "en": "I lost my keys again!",
+   "pt": "Perdi minhas chaves de novo!"
+  },
+  {
+   "id": "s4",
+   "who": "gael",
+   "en": "Dad, you forgot your lunch.",
+   "pt": "Papai, o senhor esqueceu o almoço."
+  },
+  {
+   "id": "s5",
+   "who": "beto",
+   "en": "Your mother brought it to me.",
+   "pt": "A sua mãe o trouxe para mim."
+  },
+  {
+   "id": "s6",
+   "who": "clara",
+   "en": "We bought groceries for the week.",
+   "pt": "Fizemos as compras da semana."
+  },
+  {
+   "id": "s7",
+   "who": "gael",
+   "en": "We won the game on Saturday!",
+   "pt": "Ganhamos o jogo no sábado!"
+  },
+  {
+   "id": "s8",
+   "who": "clara",
+   "en": "Laura fell asleep in the car.",
+   "pt": "Laura adormeceu no carro."
+  },
+  {
+   "id": "s9",
+   "who": "beto",
+   "en": "What time did you leave, Clara?",
+   "pt": "A que horas você saiu, Clara?"
+  },
+  {
+   "id": "s10",
+   "who": "clara",
+   "en": "I thought about you all day.",
+   "pt": "Pensei em você o dia todo."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Tudo ao contrário",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "clara",
+     "en": "How was your day, Beto?",
+     "pt": "Como foi o seu dia, Beto?"
+    },
+    {
+     "who": "beto",
+     "en": "I got up late, and I lost my keys.",
+     "pt": "Eu me levantei tarde e perdi as chaves."
+    },
+    {
+     "who": "clara",
+     "en": "Where did you find them?",
+     "pt": "Onde você as achou?"
+    },
+    {
+     "who": "beto",
+     "en": "In the refrigerator, next to the milk.",
+     "pt": "Na geladeira, ao lado do leite."
+    },
+    {
+     "who": "clara",
+     "en": "And did you drive to work without coffee?",
+     "pt": "E você foi dirigindo para o trabalho sem café?"
+    },
+    {
+     "who": "beto",
+     "en": "Yes. I taught history to the wrong class!",
+     "pt": "Fui. Dei aula de história para a turma errada!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O gol de Gael",
+  "lines": [
+   {
+    "who": "clara",
+    "en": "Gael, how was the game?",
+    "pt": "Gael, como foi o jogo?"
+   },
+   {
+    "who": "gael",
+    "en": "We won, Mom! I scored the last goal!",
+    "pt": "Ganhamos, mamãe! Eu fiz o último gol!"
+   },
+   {
+    "who": "clara",
+    "en": "Wonderful! Who gave you the ball?",
+    "pt": "Que maravilha! Quem lhe passou a bola?"
+   },
+   {
+    "who": "gael",
+    "en": "Theo. He ran, and then he passed it to me.",
+    "pt": "O Theo. Ele correu e depois passou para mim."
+   },
+   {
+    "who": "clara",
+    "en": "Did you thank him?",
+    "pt": "Você agradeceu a ele?"
+   },
+   {
+    "who": "gael",
+    "en": "Yes. He made the goal too.",
+    "pt": "Agradeci. O gol foi dele também."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Quem fez o último gol?",
+    "options": [
+     "Gael",
+     "Theo",
+     "Beto"
+    ],
+    "answer": "Gael",
+    "lang": "pt"
+   },
+   {
+    "q": "O que Theo fez?",
+    "options": [
+     "Correu e passou a bola",
+     "Perdeu a bola",
+     "Dormiu no banco"
+    ],
+    "answer": "Correu e passou a bola",
+    "lang": "pt"
+   },
+   {
+    "q": "O que Gael reconhece?",
+    "options": [
+     "Que o gol foi dos dois",
+     "Que jogou sozinho",
+     "Que o time perdeu"
+    ],
+    "answer": "Que o gol foi dos dois",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Chave Errada",
+  "icon": "🔑",
+  "cast": [
+   "clara",
+   "beto"
+  ],
+  "intro": "Clara sai do plantão exausta. No estacionamento, o carro não abre. E não é por falta de tentativa.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "clara",
+      "en": "I left the hospital early. I was very tired.",
+      "pt": "Saí cedo do hospital. Eu estava muito cansada."
+     },
+     {
+      "who": "clara",
+      "en": "I put the key in the door. It didn't open!",
+      "pt": "Pus a chave na porta. Ela não abriu!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Qual foi o problema de Clara?",
+     "options": [
+      "A chave não abria o carro",
+      "O carro foi roubado",
+      "Ela perdeu a chave"
+     ],
+     "answer": "A chave não abria o carro",
+     "lang": "pt",
+     "why": "“It didn't open”: não abriu."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "Did you call me?",
+      "pt": "Você me ligou?"
+     },
+     {
+      "who": "clara",
+      "en": "No. An old man came and helped me.",
+      "pt": "Não. Um senhor veio e me ajudou."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete: “He ___ a flashlight.”",
+     "options": [
+      "brought",
+      "bring",
+      "bringed"
+     ],
+     "answer": "brought",
+     "lang": "en",
+     "why": "Passado de “bring”: “brought”."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "clara",
+      "en": "He looked at the car, and he laughed.",
+      "pt": "Ele olhou para o carro e riu."
+     },
+     {
+      "who": "clara",
+      "en": "It wasn't my car, Beto. It was his!",
+      "pt": "Não era o meu carro, Beto. Era o dele!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Por que a chave não funcionava?",
+     "options": [
+      "Porque o carro era de outra pessoa",
+      "Porque a chave quebrou",
+      "Porque estava frio"
+     ],
+     "answer": "Porque o carro era de outra pessoa",
+     "lang": "pt",
+     "why": "Clara tentava abrir o carro do senhor que a ajudou!"
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "Was he angry?",
+      "pt": "Ele ficou bravo?"
+     },
+     {
+      "who": "clara",
+      "en": "No. He bought me a coffee and walked me to my car.",
+      "pt": "Não. Ele me pagou um café e me acompanhou até o meu carro."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que transformou o engano numa boa lembrança?",
+     "options": [
+      "O bom humor e a gentileza dele",
+      "A sorte de Clara",
+      "O café forte"
+     ],
+     "answer": "O bom humor e a gentileza dele",
+     "lang": "pt",
+     "why": "Quem não se leva a sério demais faz amigos até no estacionamento."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "beto",
+  "ask": "Good evening! How was your day?",
+  "askPt": "Boa noite! Como foi o seu dia?",
+  "model": "It was long. I got up at six.",
+  "modelPt": "Foi longo. Eu me levantei às seis.",
+  "accept": [
+   "It was long. I got up at six.",
+   "It was good, thank you.",
+   "It was good.",
+   "I got up late today."
+  ],
+  "turns": [
+   {
+    "ask": "Did you drive to work?",
+    "askPt": "Você foi de carro para o trabalho?",
+    "model": "Yes, I drove to work.",
+    "modelPt": "Sim, fui de carro para o trabalho.",
+    "accept": [
+     "Yes, I drove to work.",
+     "Yes, I did.",
+     "No, I walked.",
+     "No, I took the bus."
+    ]
+   },
+   {
+    "ask": "And did you forget anything?",
+    "askPt": "E você esqueceu alguma coisa?",
+    "model": "I forgot my lunch!",
+    "modelPt": "Esqueci o meu almoço!",
+    "accept": [
+     "I forgot my lunch!",
+     "No, I didn't.",
+     "I forgot my keys.",
+     "Yes, I forgot my phone."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w34",
+ "tips": [
+  "short_i",
+  "final_consonant",
+  "r_sound"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que ri do próprio erro e segue em frente mais leve.",
+  "presupposition": "Quando algo der errado amanhã, vai pensar: “This is going to be a good story.”",
+  "futurePacing": [
+   "Lembre-se de um dia em que tudo saiu ao contrário.",
+   "Conte em três frases curtas, com verbos no passado.",
+   "Ria com quem estiver ouvindo. Era para isso que a história servia."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Um dia atrapalhado",
+   "objective": "Contar imprevistos do dia a dia.",
+   "intro": "Quando você concluir estes 3 minutos, vai poder rir em inglês do seu pior dia.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Você não acha as chaves. O que diz?",
+     "options": [
+      "I lost my keys",
+      "I lose my keys yesterday",
+      "I left my late"
+     ],
+     "answer": "I lost my keys",
+     "explain": "“Lose” → “lost”.",
+     "speak": "I lost my keys"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "O bebê dormiu no carro. Como você conta?",
+     "options": [
+      "She fell asleep",
+      "She fell down",
+      "She felt a sheep"
+     ],
+     "answer": "She fell asleep",
+     "explain": "“Fall asleep” é adormecer.",
+     "speak": "She fell asleep"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "A turma dos irregulares",
+   "objective": "Aprender passados irregulares pelo som.",
+   "intro": "Quando você juntar “bought, brought, thought”, vai ver que os irregulares também têm regra.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Os irregulares se aprendem em família",
+     "body": "got · forgot (terminam em OT)\nbought · brought · thought (soam “ót”)\ndrove · wrote · spoke (soam “ôu”)\nlost · left · felt (terminam em T)\nAgrupe pelo som, e a memória agradece.",
+     "examples": [
+      "s2",
+      "s5",
+      "s6"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "drove",
+     "options": [
+      "drove",
+      "drive",
+      "drived"
+     ],
+     "explain": "Passado de “drive”: “drove”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "brought",
+     "options": [
+      "brought",
+      "bring",
+      "bringed"
+     ],
+     "explain": "Passado de “bring”: “brought”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "bought",
+     "options": [
+      "bought",
+      "buy",
+      "buyed"
+     ],
+     "explain": "Passado de “buy”: “bought”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s2",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O gol de Gael",
+   "objective": "Reconhecer no ouvido as expressões que você já viu.",
+   "intro": "Quando a primeira frase conhecida aparecer, o resto da conversa vai se abrir para você.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Tudo ao contrário",
+   "objective": "Entrar na conversa e montar as falas principais.",
+   "intro": "Quando as palavras surgirem uma a uma, deixe a melodia da frase guiar você.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.3"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.4",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Treinar os sons difíceis e manter uma conversa curta.",
+   "intro": "Quando a boca aprender o caminho, a frase vai sair inteira, sem esforço.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Bought”, “brought” e “thought” rimam: “bót”, “brót”, “thót”. O GH é mudo; o T final é seco.",
+     "tip": "silent"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Chave Errada",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Sua esposa levou o almoço até o seu trabalho. O que você diz?",
+     "options": [
+      "She brought it to me.",
+      "She bought me it yesterday.",
+      "She bringed it."
+     ],
+     "answer": "She brought it to me.",
+     "explain": "“Bring” → “brought”. Não confunda com “bought” (comprou).",
+     "speak": "She brought it to me."
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "leave",
+     "options": [
+      "leave",
+      "left",
+      "leaves"
+     ],
+     "explain": "Depois de “did”, o verbo volta ao normal: “leave”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s10"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

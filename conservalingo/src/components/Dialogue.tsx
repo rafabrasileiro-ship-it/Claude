@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors, fonts, radius, space, fs } from '../theme';
 import { Avatar } from './ui';
 import { people } from '../engine/content';
+import { voiceOf } from '../engine/levels';
 import { sayPt, sayTimed, stopSpeaking } from '../engine/audio';
 import type { DialogueLine } from '../types';
 
@@ -19,10 +20,10 @@ export function useDialogue(lines: DialogueLine[], slow: boolean, onFocus?: (i: 
 
   const playLine = (i: number, seq: boolean) => {
     if (timer.current) clearTimeout(timer.current);
-    const d = lines[i]; const who = people[d.who];
+    const d = lines[i];
     setPlay({ line: i, word: -1, seq });
     cb.current.onFocus?.(i);
-    sayTimed(d.en, who?.sex ?? 'M', slow, (w) => setPlay({ line: i, word: w, seq }), (ok) => {
+    sayTimed(d.en, voiceOf(d.who), slow, (w) => setPlay({ line: i, word: w, seq }), (ok) => {
       if (!ok) return;
       if (seq && i + 1 < lines.length) { setPlay({ line: i, word: 999, seq }); timer.current = setTimeout(() => playLine(i + 1, true), 450); }
       else { setPlay(null); if (seq) cb.current.onFinish?.(); }

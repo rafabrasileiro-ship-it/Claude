@@ -1,0 +1,767 @@
+{
+ "id": "L033",
+ "number": 33,
+ "origin": "autoral",
+ "title": "Prudência",
+ "grammar": "Passado contínuo (was / were + -ing) para o que estava acontecendo; so (por isso).",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Think before you act",
+   "pt": "Pense antes de agir"
+  },
+  {
+   "id": "c2",
+   "en": "I was driving home",
+   "pt": "Eu estava dirigindo para casa",
+   "note": "Was / were + verbo com -ing: ação em andamento."
+  },
+  {
+   "id": "c3",
+   "en": "It was getting dark",
+   "pt": "Estava escurecendo"
+  },
+  {
+   "id": "c4",
+   "en": "so I slowed down",
+   "pt": "por isso reduzi a velocidade",
+   "note": "“So” apresenta a consequência."
+  },
+  {
+   "id": "c5",
+   "en": "a wise decision",
+   "pt": "uma decisão sábia"
+  },
+  {
+   "id": "c6",
+   "en": "a shortcut",
+   "pt": "um atalho"
+  },
+  {
+   "id": "c7",
+   "en": "just in case",
+   "pt": "por via das dúvidas"
+  },
+  {
+   "id": "c8",
+   "en": "Take a second look",
+   "pt": "Olhe de novo"
+  },
+  {
+   "id": "c9",
+   "en": "ask for advice",
+   "pt": "pedir conselho"
+  },
+  {
+   "id": "c10",
+   "en": "in a hurry",
+   "pt": "com pressa"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "ayrton",
+   "en": "I was driving home when the rain started.",
+   "pt": "Eu estava dirigindo para casa quando a chuva começou."
+  },
+  {
+   "id": "s2",
+   "who": "ayrton",
+   "en": "It was getting dark, so I slowed down.",
+   "pt": "Estava escurecendo, por isso reduzi a velocidade."
+  },
+  {
+   "id": "s3",
+   "who": "helena",
+   "en": "Think before you act, Miguel.",
+   "pt": "Pense antes de agir, Miguel."
+  },
+  {
+   "id": "s4",
+   "who": "miguel",
+   "en": "I was in a hurry, and I fell.",
+   "pt": "Eu estava com pressa e caí."
+  },
+  {
+   "id": "s5",
+   "who": "ayrton",
+   "en": "We checked the bridge again, just in case.",
+   "pt": "Verificamos a ponte de novo, por via das dúvidas."
+  },
+  {
+   "id": "s6",
+   "who": "helena",
+   "en": "It was a wise decision.",
+   "pt": "Foi uma decisão sábia."
+  },
+  {
+   "id": "s7",
+   "who": "ayrton",
+   "en": "The shortcut was not safe.",
+   "pt": "O atalho não era seguro."
+  },
+  {
+   "id": "s8",
+   "who": "helena",
+   "en": "Take a second look at your answer.",
+   "pt": "Olhe de novo a sua resposta."
+  },
+  {
+   "id": "s9",
+   "who": "ayrton",
+   "en": "I always ask my wife for advice.",
+   "pt": "Eu sempre peço conselho à minha esposa."
+  },
+  {
+   "id": "s10",
+   "who": "miguel",
+   "en": "They were waiting for us at the gate.",
+   "pt": "Eles estavam nos esperando no portão."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O atalho",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "miguel",
+     "en": "Dad, why are we taking the long road?",
+     "pt": "Papai, por que estamos indo pelo caminho mais longo?"
+    },
+    {
+     "who": "ayrton",
+     "en": "The shortcut has an old bridge.",
+     "pt": "O atalho tem uma ponte velha."
+    },
+    {
+     "who": "miguel",
+     "en": "But it is faster, and we are in a hurry!",
+     "pt": "Mas é mais rápido, e estamos com pressa!"
+    },
+    {
+     "who": "ayrton",
+     "en": "It was raining all night, so the river is high.",
+     "pt": "Choveu a noite toda, por isso o rio está cheio."
+    },
+    {
+     "who": "miguel",
+     "en": "How do you know that the bridge is not safe?",
+     "pt": "Como o senhor sabe que a ponte não é segura?"
+    },
+    {
+     "who": "ayrton",
+     "en": "I don't. That is why we are not using it.",
+     "pt": "Não sei. É por isso que não vamos usá-la."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "A segunda olhada",
+  "lines": [
+   {
+    "who": "helena",
+    "en": "You were working late last night.",
+    "pt": "Você estava trabalhando até tarde ontem à noite."
+   },
+   {
+    "who": "ayrton",
+    "en": "I was checking the numbers for the new bridge.",
+    "pt": "Eu estava conferindo os números da ponte nova."
+   },
+   {
+    "who": "helena",
+    "en": "Again? You checked them on Monday.",
+    "pt": "De novo? Você conferiu na segunda."
+   },
+   {
+    "who": "ayrton",
+    "en": "I took a second look, just in case, and I found a mistake.",
+    "pt": "Olhei de novo, por via das dúvidas, e achei um erro."
+   },
+   {
+    "who": "helena",
+    "en": "A big mistake?",
+    "pt": "Um erro grande?"
+   },
+   {
+    "who": "ayrton",
+    "en": "A small number, but a very big bridge.",
+    "pt": "Um número pequeno, mas uma ponte muito grande."
+   }
+  ],
+  "questions": [
+   {
+    "q": "O que Ayrton estava fazendo à noite?",
+    "options": [
+     "Conferindo os números",
+     "Dormindo",
+     "Tocando piano"
+    ],
+    "answer": "Conferindo os números",
+    "lang": "pt"
+   },
+   {
+    "q": "O que ele encontrou?",
+    "options": [
+     "Um erro",
+     "Um atalho",
+     "Uma chave"
+    ],
+    "answer": "Um erro",
+    "lang": "pt"
+   },
+   {
+    "q": "Por que o erro era importante?",
+    "options": [
+     "Porque a ponte é grande",
+     "Porque Helena reclamou",
+     "Porque era segunda-feira"
+    ],
+    "answer": "Porque a ponte é grande",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Ponte Interditada",
+  "icon": "🌉",
+  "cast": [
+   "ayrton",
+   "lucas",
+   "helena"
+  ],
+  "intro": "Falta um dia para a festa de inauguração. Ayrton vê uma rachadura fina, e todos querem que ele assine o papel.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "ayrton",
+      "en": "I was walking on the bridge when I saw a small crack.",
+      "pt": "Eu estava andando na ponte quando vi uma pequena rachadura."
+     },
+     {
+      "who": "lucas",
+      "en": "The mayor is waiting for your signature, Ayrton.",
+      "pt": "O prefeito está esperando a sua assinatura, Ayrton."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que Ayrton viu?",
+     "options": [
+      "Uma pequena rachadura",
+      "Um carro parado",
+      "O prefeito"
+     ],
+     "answer": "Uma pequena rachadura",
+     "lang": "pt",
+     "why": "“A small crack”: uma pequena rachadura."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "lucas",
+      "en": "The band is ready, and the food is ready.",
+      "pt": "A banda está pronta, e a comida está pronta."
+     },
+     {
+      "who": "ayrton",
+      "en": "I know. But the bridge is not ready.",
+      "pt": "Eu sei. Mas a ponte não está pronta."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Assinar agradaria a todos. Por que Ayrton não assinou?",
+     "options": [
+      "Porque vidas valem mais que uma festa",
+      "Porque não gosta do prefeito",
+      "Porque perdeu a caneta"
+     ],
+     "answer": "Porque vidas valem mais que uma festa",
+     "lang": "pt",
+     "why": "Prudência é ter coragem de dizer “ainda não”."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "helena",
+      "en": "Were they angry with you?",
+      "pt": "Eles ficaram bravos com você?"
+     },
+     {
+      "who": "ayrton",
+      "en": "Yes. They were shouting, so I waited, and I explained.",
+      "pt": "Ficaram. Estavam gritando, por isso esperei e expliquei."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete: “It was dangerous, ___ I said no.”",
+     "options": [
+      "so",
+      "because",
+      "but"
+     ],
+     "answer": "so",
+     "lang": "en",
+     "why": "Perigo → consequência: “so”."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "lucas",
+      "en": "My friend, we tested the bridge today. The crack was deep.",
+      "pt": "Meu amigo, testamos a ponte hoje. A rachadura era profunda."
+     },
+     {
+      "who": "lucas",
+      "en": "Next month, my children are going to cross it, thanks to you.",
+      "pt": "No mês que vem, meus filhos vão atravessá-la, graças a você."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Como a história terminou?",
+     "options": [
+      "A cautela dele evitou um desastre",
+      "A festa aconteceu no mesmo dia",
+      "Ayrton perdeu o emprego"
+     ],
+     "answer": "A cautela dele evitou um desastre",
+     "lang": "pt",
+     "why": "O teste mostrou que a rachadura era grave."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "ayrton",
+  "ask": "Good evening! You are late. What happened?",
+  "askPt": "Boa noite! Você está atrasado. O que aconteceu?",
+  "model": "I was driving when the rain started.",
+  "modelPt": "Eu estava dirigindo quando a chuva começou.",
+  "accept": [
+   "I was driving when the rain started.",
+   "It was raining, so I slowed down.",
+   "I was working.",
+   "I am sorry. It was raining."
+  ],
+  "turns": [
+   {
+    "ask": "Did you take the shortcut?",
+    "askPt": "Você pegou o atalho?",
+    "model": "No, it was not safe.",
+    "modelPt": "Não, não era seguro.",
+    "accept": [
+     "No, it was not safe.",
+     "No, I didn't.",
+     "No, it was dark, so I took the long road."
+    ]
+   },
+   {
+    "ask": "That was a wise decision.",
+    "askPt": "Foi uma decisão sábia.",
+    "model": "Thank you. I think before I act.",
+    "modelPt": "Obrigado. Eu penso antes de agir.",
+    "accept": [
+     "Thank you. I think before I act.",
+     "Thank you, Sir.",
+     "I was careful, just in case."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w28",
+ "tips": [
+  "r_sound",
+  "schwa",
+  "final_consonant"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que prefere chegar dez minutos depois a não chegar.",
+  "presupposition": "Quando você tiver de decidir algo importante, vai ouvir por dentro: “Take a second look.”",
+  "futurePacing": [
+   "Pense numa decisão que está na sua mesa nesta semana.",
+   "Pergunte-se com calma: “Is it safe? Is it right?”",
+   "Sinta a paz de quem decide sem pressa."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Pense duas vezes",
+   "objective": "Falar de cuidado e boas decisões.",
+   "intro": "Quando você concluir estes 3 minutos, vai ter palavras para a virtude que evita metade dos problemas.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Você conta o que fazia quando o telefone tocou. O que diz?",
+     "options": [
+      "I was cooking when the phone rang",
+      "I cook when the phone rang",
+      "I am cooking when the phone rang"
+     ],
+     "answer": "I was cooking when the phone rang",
+     "explain": "Ação em andamento no passado: “was cooking”.",
+     "speak": "I was cooking when the phone rang"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Vai chover ou não? Você leva o guarda-chuva mesmo assim. Por quê?",
+     "options": [
+      "Just in case",
+      "In a hurry",
+      "Once upon a time"
+     ],
+     "answer": "Just in case",
+     "explain": "“Just in case”: por via das dúvidas.",
+     "speak": "Just in case"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Eu estava dirigindo quando…",
+   "objective": "Contar o que acontecia e o que interrompeu.",
+   "intro": "Quando você juntar “was driving” e “when”, vai sentir a cena ganhar movimento.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "O que estava acontecendo",
+     "body": "I was driving. = Eu estava dirigindo.\nThey were waiting. = Eles estavam esperando.\nI was driving WHEN the rain started. (uma ação longa, cortada por outra curta)\nSO = por isso: It was dark, so I slowed down.",
+     "examples": [
+      "s1",
+      "s2",
+      "s10"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "was",
+     "options": [
+      "was",
+      "were",
+      "am"
+     ],
+     "explain": "“I”, no passado: “was”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "so",
+     "options": [
+      "so",
+      "because",
+      "but"
+     ],
+     "explain": "Consequência: “so” (por isso)."
+    },
+    {
+     "kind": "fill",
+     "ref": "s10",
+     "blank": "were",
+     "options": [
+      "were",
+      "was",
+      "are"
+     ],
+     "explain": "“They”, no passado: “were”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "A segunda olhada",
+   "objective": "Captar quem fala, o que acontece e por quê.",
+   "intro": "Quando você relaxar e só escutar, vai notar que o sentido chega antes da tradução.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s7"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O atalho",
+   "objective": "Prever a próxima fala, como numa conversa de verdade.",
+   "intro": "Quando você adivinhar a resposta antes de ela aparecer, vai saber que já pensa em inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Ganhar firmeza na dicção e responder de viva voz.",
+   "intro": "Quando você falar devagar e com calma, vai notar que a clareza vem sozinha.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "No -ing, não pronuncie o G: “dráivin(g)”, com o som indo para o nariz. E “was” termina com som de Z.",
+     "tip": "final_nasal"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Ponte Interditada",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Estava tarde. Por isso, eles foram embora. Como se diz?",
+     "options": [
+      "It was late, so they left.",
+      "It was late, because they left.",
+      "It was late, but they left late."
+     ],
+     "answer": "It was late, so they left.",
+     "explain": "A consequência vem com “so”.",
+     "speak": "It was late, so they left."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "hurry",
+     "options": [
+      "hurry",
+      "late",
+      "fast"
+     ],
+     "explain": "“In a hurry”: com pressa."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s9"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,768 @@
+{
+ "id": "L034",
+ "number": 34,
+ "origin": "autoral",
+ "title": "Justiça",
+ "grammar": "Because (porque) e so (por isso) para justificar; deserve; each of us, both of them.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "It isn't fair",
+   "pt": "Não é justo",
+   "note": "“Fair” é justo, equilibrado."
+  },
+  {
+   "id": "c2",
+   "en": "She deserves it",
+   "pt": "Ela merece"
+  },
+  {
+   "id": "c3",
+   "en": "because they worked hard",
+   "pt": "porque eles trabalharam muito"
+  },
+  {
+   "id": "c4",
+   "en": "Keep your promise",
+   "pt": "Cumpra a sua promessa"
+  },
+  {
+   "id": "c5",
+   "en": "an equal part",
+   "pt": "uma parte igual"
+  },
+  {
+   "id": "c6",
+   "en": "listen to both sides",
+   "pt": "ouvir os dois lados"
+  },
+  {
+   "id": "c7",
+   "en": "Who started it?",
+   "pt": "Quem começou?"
+  },
+  {
+   "id": "c8",
+   "en": "the right thing",
+   "pt": "a coisa certa"
+  },
+  {
+   "id": "c9",
+   "en": "apologize",
+   "pt": "pedir desculpas"
+  },
+  {
+   "id": "c10",
+   "en": "Give it back",
+   "pt": "Devolva"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "heloisa",
+   "en": "It isn't fair! It was my turn!",
+   "pt": "Não é justo! Era a minha vez!"
+  },
+  {
+   "id": "s2",
+   "who": "helena",
+   "en": "Let's listen to both sides.",
+   "pt": "Vamos ouvir os dois lados."
+  },
+  {
+   "id": "s3",
+   "who": "miguel",
+   "en": "I deserve it because I helped.",
+   "pt": "Eu mereço porque ajudei."
+  },
+  {
+   "id": "s4",
+   "who": "ayrton",
+   "en": "Each of you gets an equal part.",
+   "pt": "Cada um de vocês recebe uma parte igual."
+  },
+  {
+   "id": "s5",
+   "who": "helena",
+   "en": "Who started it, Miguel?",
+   "pt": "Quem começou, Miguel?"
+  },
+  {
+   "id": "s6",
+   "who": "miguel",
+   "en": "I took her toy, so she cried.",
+   "pt": "Peguei o brinquedo dela, por isso ela chorou."
+  },
+  {
+   "id": "s7",
+   "who": "ayrton",
+   "en": "Do the right thing, my son.",
+   "pt": "Faça a coisa certa, meu filho."
+  },
+  {
+   "id": "s8",
+   "who": "helena",
+   "en": "Give it back and apologize.",
+   "pt": "Devolva e peça desculpas."
+  },
+  {
+   "id": "s9",
+   "who": "ayrton",
+   "en": "The workers did a good job, so they deserve a good pay.",
+   "pt": "Os operários fizeram um bom trabalho, por isso merecem um bom pagamento."
+  },
+  {
+   "id": "s10",
+   "who": "helena",
+   "en": "He kept his promise.",
+   "pt": "Ele cumpriu a promessa."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O último pedaço",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "heloisa",
+     "en": "Mom! Miguel ate my piece of cake!",
+     "pt": "Mamãe! O Miguel comeu o meu pedaço de bolo!"
+    },
+    {
+     "who": "miguel",
+     "en": "I was hungry, and it was on the table.",
+     "pt": "Eu estava com fome, e ele estava na mesa."
+    },
+    {
+     "who": "helena",
+     "en": "Whose piece was it, Miguel?",
+     "pt": "De quem era o pedaço, Miguel?"
+    },
+    {
+     "who": "miguel",
+     "en": "It was hers. I am sorry, Heloísa.",
+     "pt": "Era dela. Desculpe, Heloísa."
+    },
+    {
+     "who": "helena",
+     "en": "Good. So what is the right thing now?",
+     "pt": "Muito bem. Então, qual é a coisa certa agora?"
+    },
+    {
+     "who": "miguel",
+     "en": "She gets my dessert tomorrow, because I ate hers today.",
+     "pt": "Ela fica com a minha sobremesa amanhã, porque comi a dela hoje."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O pagamento dos operários",
+  "lines": [
+   {
+    "who": "lucas",
+    "en": "The project cost more than the plan, Ayrton.",
+    "pt": "O projeto custou mais do que o previsto, Ayrton."
+   },
+   {
+    "who": "ayrton",
+    "en": "Yes, but the team finished on time because they worked hard.",
+    "pt": "Custou, mas a equipe terminou no prazo porque trabalhou muito."
+   },
+   {
+    "who": "lucas",
+    "en": "Some people want to pay them less.",
+    "pt": "Algumas pessoas querem pagar menos a eles."
+   },
+   {
+    "who": "ayrton",
+    "en": "It isn't fair. We made a promise.",
+    "pt": "Não é justo. Nós fizemos uma promessa."
+   },
+   {
+    "who": "lucas",
+    "en": "So what are you going to do?",
+    "pt": "Então o que você vai fazer?"
+   },
+   {
+    "who": "ayrton",
+    "en": "I am going to keep it. They deserve every cent.",
+    "pt": "Vou cumpri-la. Eles merecem cada centavo."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Qual é o problema?",
+    "options": [
+     "O projeto custou mais que o previsto",
+     "Os operários atrasaram",
+     "A ponte caiu"
+    ],
+    "answer": "O projeto custou mais que o previsto",
+    "lang": "pt"
+   },
+   {
+    "q": "O que algumas pessoas querem fazer?",
+    "options": [
+     "Pagar menos",
+     "Pagar mais",
+     "Contratar mais gente"
+    ],
+    "answer": "Pagar menos",
+    "lang": "pt"
+   },
+   {
+    "q": "O que Ayrton decide?",
+    "options": [
+     "Pagar o combinado",
+     "Demitir todos",
+     "Esperar um ano"
+    ],
+    "answer": "Pagar o combinado",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Concurso de Piano",
+  "icon": "⚖️",
+  "cast": [
+   "helena",
+   "ayrton",
+   "miguel"
+  ],
+  "intro": "Helena é jurada de um concurso. Uma das finalistas é a própria aluna dela.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "helena",
+      "en": "Two children were playing in the final, and one was my student.",
+      "pt": "Duas crianças tocavam na final, e uma era minha aluna."
+     },
+     {
+      "who": "ayrton",
+      "en": "So you wanted her to win.",
+      "pt": "Então você queria que ela ganhasse."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Qual era a dificuldade de Helena?",
+     "options": [
+      "Julgar a própria aluna",
+      "Escolher a música",
+      "Tocar na final"
+     ],
+     "answer": "Julgar a própria aluna",
+     "lang": "pt",
+     "why": "Uma das finalistas estudava com ela."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "helena",
+      "en": "Yes. But the other girl played better.",
+      "pt": "Queria. Mas a outra menina tocou melhor."
+     },
+     {
+      "who": "ayrton",
+      "en": "Did anybody know that?",
+      "pt": "Alguém sabia disso?"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Ninguém perceberia. O que Helena deveria fazer?",
+     "options": [
+      "Dar o prêmio a quem tocou melhor",
+      "Premiar a própria aluna",
+      "Dividir o prêmio sem explicar"
+     ],
+     "answer": "Dar o prêmio a quem tocou melhor",
+     "lang": "pt",
+     "why": "Justiça é dar a cada um o que é seu, mesmo quando dói."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "helena",
+      "en": "I gave the prize to the other girl because she deserved it.",
+      "pt": "Dei o prêmio à outra menina porque ela merecia."
+     },
+     {
+      "who": "miguel",
+      "en": "Was your student sad, Mom?",
+      "pt": "A sua aluna ficou triste, mamãe?"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete: “She was sad, ___ she thanked me.”",
+     "options": [
+      "but",
+      "because",
+      "so"
+     ],
+     "answer": "but",
+     "lang": "en",
+     "why": "Contraste: “but” (mas)."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "helena",
+      "en": "She said: “Now I know that your praise is true.”",
+      "pt": "Ela disse: “Agora sei que o seu elogio é verdadeiro.”"
+     },
+     {
+      "who": "ayrton",
+      "en": "That is worth more than a prize, Helena.",
+      "pt": "Isso vale mais que um prêmio, Helena."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que a aluna ganhou naquele dia?",
+     "options": [
+      "A certeza de que Helena é justa",
+      "Uma medalha",
+      "Um piano"
+     ],
+     "answer": "A certeza de que Helena é justa",
+     "lang": "pt",
+     "why": "Elogio de quem é justo vale ouro."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "helena",
+  "ask": "Heloísa says that you took her book. Is it true?",
+  "askPt": "A Heloísa diz que você pegou o livro dela. É verdade?",
+  "model": "Yes, I took it because I wanted to read.",
+  "modelPt": "Sim, peguei porque queria ler.",
+  "accept": [
+   "Yes, I took it because I wanted to read.",
+   "Yes, I am sorry.",
+   "Yes, it is true.",
+   "No, it was mine."
+  ],
+  "turns": [
+   {
+    "ask": "Did you ask her first?",
+    "askPt": "Você pediu a ela primeiro?",
+    "model": "No, I didn't. It wasn't fair.",
+    "modelPt": "Não pedi. Não foi justo.",
+    "accept": [
+     "No, I didn't. It wasn't fair.",
+     "No, I didn't.",
+     "No, I am sorry.",
+     "Yes, I asked her."
+    ]
+   },
+   {
+    "ask": "So what is the right thing to do?",
+    "askPt": "Então, qual é a coisa certa a fazer?",
+    "model": "I am going to give it back and apologize.",
+    "modelPt": "Vou devolver e pedir desculpas.",
+    "accept": [
+     "I am going to give it back and apologize.",
+     "Give it back.",
+     "I am going to apologize.",
+     "I am going to give it back."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w35",
+ "tips": [
+  "j_dg",
+  "final_consonant",
+  "th_voiced"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que ouve os dois lados antes de decidir.",
+  "presupposition": "Quando surgir uma discussão em casa, vai lembrar: “Let's listen to both sides.”",
+  "futurePacing": [
+   "Imagine dois amigos com versões diferentes da mesma história.",
+   "Ouça um, ouça o outro, e só depois fale.",
+   "Sinta o respeito que nasce de um julgamento justo."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "É justo ou não é?",
+   "objective": "Falar de merecimento, partilha e justiça.",
+   "intro": "Quando você concluir estes 3 minutos, vai poder resolver uma briga de irmãos em inglês.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Duas crianças brigam e contam histórias diferentes. O que você faz primeiro?",
+     "options": [
+      "Listen to both sides",
+      "Give it back",
+      "Go to bed"
+     ],
+     "answer": "Listen to both sides",
+     "explain": "Justiça começa por ouvir.",
+     "speak": "Listen to both sides"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Seu funcionário trabalhou muito e pede um dia de folga. O que você diz?",
+     "options": [
+      "You deserve it",
+      "You lost it",
+      "You started it"
+     ],
+     "answer": "You deserve it",
+     "explain": "“Deserve” é merecer.",
+     "speak": "You deserve it"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Porque e por isso",
+   "objective": "Ligar causa e consequência com “because” e “so”.",
+   "intro": "Quando você inverter a frase sem mudar o sentido, vai ver que dominou as duas palavras.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Because ou so?",
+     "body": "Because = porque (dá o motivo): She cried because I took her toy.\nSo = por isso (dá a consequência): I took her toy, so she cried.\nAs duas frases contam o mesmo fato, em ordem trocada.",
+     "examples": [
+      "s3",
+      "s6",
+      "s4"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "because",
+     "options": [
+      "because",
+      "so",
+      "but"
+     ],
+     "explain": "O motivo vem com “because”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "so",
+     "options": [
+      "so",
+      "because",
+      "or"
+     ],
+     "explain": "A consequência vem com “so”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "equal",
+     "options": [
+      "equal",
+      "late",
+      "big"
+     ],
+     "explain": "Partes do mesmo tamanho: “equal”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O pagamento dos operários",
+   "objective": "Reconhecer no ouvido as expressões que você já viu.",
+   "intro": "Quando a primeira frase conhecida aparecer, o resto da conversa vai se abrir para você.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O último pedaço",
+   "objective": "Entrar na conversa e montar as falas principais.",
+   "intro": "Quando as palavras surgirem uma a uma, deixe a melodia da frase guiar você.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.3"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.4",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Treinar os sons difíceis e manter uma conversa curta.",
+   "intro": "Quando a boca aprender o caminho, a frase vai sair inteira, sem esforço.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Because” tem a força no fim: bi-CÓZ. “Justice” e “judge” começam com “dj”: “djâstis”, “djâdj”.",
+     "tip": "j_dg"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Concurso de Piano",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Ele chorou porque perdeu o jogo. Como se diz?",
+     "options": [
+      "He cried because he lost the game.",
+      "He cried so he lost the game.",
+      "He cried but he lost the game."
+     ],
+     "answer": "He cried because he lost the game.",
+     "explain": "O motivo vem com “because”.",
+     "speak": "He cried because he lost the game."
+    },
+    {
+     "kind": "fill",
+     "ref": "s10",
+     "blank": "kept",
+     "options": [
+      "kept",
+      "keep",
+      "keeped"
+     ],
+     "explain": "Passado de “keep”: “kept”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

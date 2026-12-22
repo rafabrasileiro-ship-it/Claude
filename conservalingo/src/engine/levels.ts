@@ -1,10 +1,11 @@
 import { curriculum, levelContent, people, familyOf } from './content';
+import { narrator } from './voice';
 import type { LevelContent, LevelDef, Profile, Ref, Voice } from '../types';
 
 /** Os 130 níveis (5 Eras × 26). */
 export const LEVELS: LevelDef[] = curriculum.levels;
 /** Níveis com conteúdo pronto, na ordem da trilha. */
-export const AVAILABLE: LevelDef[] = LEVELS.filter((l) => l.status === 'available' && !!levelContent(l.id));
+export const AVAILABLE: LevelDef[] = LEVELS.filter((l) => l.status === 'available');
 
 export const pad2 = (n: number) => String(n).padStart(2, '0');
 export const lessonId = (levelId: string, slot: number) => `${levelId}-${pad2(slot)}`;
@@ -40,12 +41,12 @@ export function nextSlot(p: Profile, levelId: string): number | null {
 }
 
 // ───────────── Itens de conteúdo ─────────────
-export const voiceOf = (who?: string): Voice => (who ? people[who]?.sex ?? 'M' : 'M');
+export const voiceOf = (who?: string): Voice => (who && people[who] ? who : 'nf');
 export interface Item { ref: Ref; kind: 'chunk' | 'line'; en: string; pt: string; who?: string; voice: Voice; alt?: string[]; note?: string }
 
 export function itemOf(level: LevelContent, ref: Ref): Item | undefined {
   const c = level.chunks.find((x) => x.id === ref);
-  if (c) return { ref, kind: 'chunk', en: c.en, pt: c.pt, voice: 'M', note: c.note };
+  if (c) return { ref, kind: 'chunk', en: c.en, pt: c.pt, voice: narrator(c.en), note: c.note };
   const s = level.sentences.find((x) => x.id === ref);
   if (s) return { ref, kind: 'line', en: s.en, pt: s.pt, who: s.who, voice: voiceOf(s.who), alt: s.alt };
   let m = /^(d\d+)\.(\d+)$/.exec(ref);

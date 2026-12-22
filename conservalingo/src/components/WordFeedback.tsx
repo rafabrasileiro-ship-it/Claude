@@ -8,7 +8,7 @@ import { cleanWord, tipFor, type ScoredWord } from '../engine/pron';
 const COLOR = { good: colors.olive, near: colors.gold, bad: colors.crimson } as const;
 
 /** Frase com cada palavra colorida (verde/dourado/carmesim). Tocar numa palavra dourada/vermelha abre a dica de pronúncia. */
-export default function WordFeedback({ words, uri, voice = 'M' }: { words: ScoredWord[]; uri?: string | null; voice?: 'M' | 'F' }) {
+export default function WordFeedback({ words, uri }: { words: ScoredWord[]; uri?: string | null }) {
   const [sel, setSel] = useState<number | null>(null);
   const w = sel !== null ? words[sel] : null;
   const tip = w ? tipFor(w.word) : null;
@@ -31,7 +31,7 @@ export default function WordFeedback({ words, uri, voice = 'M' }: { words: Score
           <Text style={s.tipBody}>{tip.tip}</Text>
           <Text style={s.tipHead}>Ouça a diferença</Text>
           <View style={{ flexDirection: 'row', gap: space.sm }}>
-            <View style={{ flex: 1 }}><Btn kind="gold" title="🔊 Correta" onPress={() => say(cleanWord(w.word), voice)} /></View>
+            <View style={{ flex: 1 }}><Btn kind="gold" title="🔊 Correta" onPress={() => say(cleanWord(w.word))} /></View>
             <View style={{ flex: 1 }}><Btn kind="ghost" title={uri ? '🎙️ Você' : '🎙️ —'} disabled={!uri} onPress={() => uri && playUri(uri)} /></View>
           </View>
           {!uri && <Text style={s.legend}>A gravação da sua voz não está disponível neste aparelho.</Text>}

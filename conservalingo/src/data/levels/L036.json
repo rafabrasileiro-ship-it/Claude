@@ -1,0 +1,769 @@
+{
+ "id": "L036",
+ "number": 36,
+ "origin": "autoral",
+ "title": "Temperança",
+ "grammar": "Too much, too many e enough; would like; but para contraste.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "too much sugar",
+   "pt": "açúcar demais",
+   "note": "“Too much” para o que não se conta."
+  },
+  {
+   "id": "c2",
+   "en": "too many cookies",
+   "pt": "biscoitos demais",
+   "note": "“Too many” para o que se conta."
+  },
+  {
+   "id": "c3",
+   "en": "That is enough",
+   "pt": "Já chega / É o suficiente"
+  },
+  {
+   "id": "c4",
+   "en": "only one more",
+   "pt": "só mais um"
+  },
+  {
+   "id": "c5",
+   "en": "Slow down",
+   "pt": "Vá mais devagar"
+  },
+  {
+   "id": "c6",
+   "en": "a healthy meal",
+   "pt": "uma refeição saudável"
+  },
+  {
+   "id": "c7",
+   "en": "I was full",
+   "pt": "Eu estava satisfeito (de comida)"
+  },
+  {
+   "id": "c8",
+   "en": "turn it off",
+   "pt": "desligar"
+  },
+  {
+   "id": "c9",
+   "en": "in the right measure",
+   "pt": "na medida certa"
+  },
+  {
+   "id": "c10",
+   "en": "feel better",
+   "pt": "sentir-se melhor"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "helena",
+   "en": "There is too much sugar in this juice.",
+   "pt": "Há açúcar demais neste suco."
+  },
+  {
+   "id": "s2",
+   "who": "heloisa",
+   "en": "I ate too many cookies, Mom.",
+   "pt": "Comi biscoitos demais, mamãe."
+  },
+  {
+   "id": "s3",
+   "who": "ayrton",
+   "en": "That is enough for today.",
+   "pt": "Já chega por hoje."
+  },
+  {
+   "id": "s4",
+   "who": "miguel",
+   "en": "Only one more game, please!",
+   "pt": "Só mais um jogo, por favor!"
+  },
+  {
+   "id": "s5",
+   "who": "helena",
+   "en": "Turn it off and go outside.",
+   "pt": "Desligue isso e vá lá para fora."
+  },
+  {
+   "id": "s6",
+   "who": "ayrton",
+   "en": "I was full, but the pie was delicious.",
+   "pt": "Eu estava satisfeito, mas a torta estava deliciosa."
+  },
+  {
+   "id": "s7",
+   "who": "helena",
+   "en": "We cooked a healthy meal.",
+   "pt": "Preparamos uma refeição saudável."
+  },
+  {
+   "id": "s8",
+   "who": "ayrton",
+   "en": "Work is good in the right measure.",
+   "pt": "O trabalho é bom na medida certa."
+  },
+  {
+   "id": "s9",
+   "who": "heloisa",
+   "en": "I feel better now, Dad.",
+   "pt": "Eu me sinto melhor agora, papai."
+  },
+  {
+   "id": "s10",
+   "who": "helena",
+   "en": "He was working too much, so he got sick.",
+   "pt": "Ele estava trabalhando demais, por isso ficou doente."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Só mais um",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "heloisa",
+     "en": "Mom, only one more cookie, please!",
+     "pt": "Mamãe, só mais um biscoito, por favor!"
+    },
+    {
+     "who": "helena",
+     "en": "How many did you eat, Heloísa?",
+     "pt": "Quantos você comeu, Heloísa?"
+    },
+    {
+     "who": "heloisa",
+     "en": "One. And then one more. And then one more.",
+     "pt": "Um. E depois mais um. E depois mais um."
+    },
+    {
+     "who": "helena",
+     "en": "That is too many before dinner.",
+     "pt": "Isso é demais antes do jantar."
+    },
+    {
+     "who": "heloisa",
+     "en": "My stomach thinks it is enough.",
+     "pt": "A minha barriga acha que é o suficiente."
+    },
+    {
+     "who": "helena",
+     "en": "Your stomach is wise, my dear. Listen to it.",
+     "pt": "A sua barriga é sábia, querida. Ouça-a."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Trabalho demais",
+  "lines": [
+   {
+    "who": "helena",
+    "en": "Slow down, my love. You were working until midnight.",
+    "pt": "Vá mais devagar, meu amor. Você trabalhou até meia-noite."
+   },
+   {
+    "who": "ayrton",
+    "en": "There are too many problems with this project.",
+    "pt": "Há problemas demais neste projeto."
+   },
+   {
+    "who": "helena",
+    "en": "The project has an engineer. The children have only one father.",
+    "pt": "O projeto tem um engenheiro. As crianças só têm um pai."
+   },
+   {
+    "who": "ayrton",
+    "en": "You are right. What time is it?",
+    "pt": "Você tem razão. Que horas são?"
+   },
+   {
+    "who": "helena",
+    "en": "Six o'clock. Turn off the computer.",
+    "pt": "Seis horas. Desligue o computador."
+   },
+   {
+    "who": "ayrton",
+    "en": "It is off. Who wants to play ball?",
+    "pt": "Está desligado. Quem quer jogar bola?"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Até que horas Ayrton trabalhou?",
+    "options": [
+     "Até meia-noite",
+     "Até as seis",
+     "Até as nove"
+    ],
+    "answer": "Até meia-noite",
+    "lang": "pt"
+   },
+   {
+    "q": "O que Helena lembra a ele?",
+    "options": [
+     "Que os filhos precisam do pai",
+     "Que o chefe ligou",
+     "Que o jantar esfriou"
+    ],
+    "answer": "Que os filhos precisam do pai",
+    "lang": "pt"
+   },
+   {
+    "q": "O que ele faz no fim?",
+    "options": [
+     "Desliga o computador e vai brincar",
+     "Continua trabalhando",
+     "Vai dormir"
+    ],
+    "answer": "Desliga o computador e vai brincar",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Jogo sem Fim",
+  "icon": "🎮",
+  "cast": [
+   "helena",
+   "miguel",
+   "heloisa",
+   "ayrton"
+  ],
+  "intro": "Miguel ganhou um jogo novo no sábado. No domingo à noite, ninguém mais via o rosto dele.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "helena",
+      "en": "Miguel, you were playing when I woke up.",
+      "pt": "Miguel, você estava jogando quando eu acordei."
+     },
+     {
+      "who": "miguel",
+      "en": "And I am playing now, Mom! It is a great game!",
+      "pt": "E estou jogando agora, mamãe! É um ótimo jogo!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Qual é o problema?",
+     "options": [
+      "Miguel passou o dia todo jogando",
+      "O jogo é ruim",
+      "Miguel dormiu demais"
+     ],
+     "answer": "Miguel passou o dia todo jogando",
+     "lang": "pt",
+     "why": "Ele jogava de manhã e continua à noite."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "heloisa",
+      "en": "Miguel, my drawing is ready. Look!",
+      "pt": "Miguel, o meu desenho está pronto. Olhe!"
+     },
+     {
+      "who": "miguel",
+      "en": "Not now, Heloísa.",
+      "pt": "Agora não, Heloísa."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que o exagero está tirando de Miguel?",
+     "options": [
+      "O tempo com quem ele ama",
+      "O dinheiro da mesada",
+      "A nota na escola"
+     ],
+     "answer": "O tempo com quem ele ama",
+     "lang": "pt",
+     "why": "O bom, sem medida, vira peso."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "ayrton",
+      "en": "I like your game, Miguel. But who is the boss: you or the game?",
+      "pt": "Gosto do seu jogo, Miguel. Mas quem manda: você ou o jogo?"
+     },
+     {
+      "who": "miguel",
+      "en": "I think it is the game, Dad.",
+      "pt": "Acho que é o jogo, papai."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Miguel decide mudar. Complete: “One hour is ___.”",
+     "options": [
+      "enough",
+      "too many",
+      "much"
+     ],
+     "answer": "enough",
+     "lang": "en",
+     "why": "“Enough”: o suficiente."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "miguel",
+      "en": "Heloísa, show me your drawing. Is that me?",
+      "pt": "Heloísa, mostre o seu desenho. Esse sou eu?"
+     },
+     {
+      "who": "heloisa",
+      "en": "Yes! But I was drawing your back, because I never saw your face!",
+      "pt": "É! Mas eu estava desenhando as suas costas, porque nunca via o seu rosto!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Por que o desenho mostrava as costas dele?",
+     "options": [
+      "Porque ele só olhava para a tela",
+      "Porque Heloísa não sabe desenhar",
+      "Porque ele estava dormindo"
+     ],
+     "answer": "Porque ele só olhava para a tela",
+     "lang": "pt",
+     "why": "O desenho disse o que ninguém tinha coragem de dizer."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "helena",
+  "ask": "Would you like some more cake?",
+  "askPt": "Você gostaria de mais um pouco de bolo?",
+  "model": "No, thank you. I am full.",
+  "modelPt": "Não, obrigado. Estou satisfeito.",
+  "accept": [
+   "No, thank you. I am full.",
+   "Yes, please. Only a little.",
+   "No, thank you. That is enough."
+  ],
+  "turns": [
+   {
+    "ask": "Did you eat too much?",
+    "askPt": "Você comeu demais?",
+    "model": "Yes, I ate too many cookies.",
+    "modelPt": "Comi, comi biscoitos demais.",
+    "accept": [
+     "Yes, I ate too many cookies.",
+     "Yes, I did.",
+     "No, it was enough.",
+     "A little!"
+    ]
+   },
+   {
+    "ask": "Then let's walk in the park.",
+    "askPt": "Então vamos caminhar no parque.",
+    "model": "Good idea! I am going to feel better.",
+    "modelPt": "Boa ideia! Vou me sentir melhor.",
+    "accept": [
+     "Good idea! I am going to feel better.",
+     "Good idea!",
+     "Yes, let's go.",
+     "That is a good idea."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w87",
+ "tips": [
+  "short_i",
+  "th_voiceless",
+  "final_consonant"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que sabe parar no ponto certo, sem precisar que ninguém mande.",
+  "presupposition": "Quando algo bom começar a passar da conta, vai dizer com um sorriso: “That is enough.”",
+  "futurePacing": [
+   "Escolha uma coisa boa que anda ocupando espaço demais.",
+   "Diga: “One hour is enough.”",
+   "Imagine o que vai caber no tempo que sobrar."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Na medida certa",
+   "objective": "Dizer quando é demais e quando basta.",
+   "intro": "Quando você concluir estes 3 minutos, vai saber dizer “já chega” com leveza.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "O seu filho está há três horas na frente da tela. O que você diz?",
+     "options": [
+      "Turn it off, please",
+      "Turn it on, please",
+      "Only three more hours"
+     ],
+     "answer": "Turn it off, please",
+     "explain": "“Turn off”: desligar.",
+     "speak": "Turn it off, please"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Há vinte bolas num cesto onde cabem dez. Como você diz?",
+     "options": [
+      "There are too many balls",
+      "There is too much balls",
+      "There is enough balls"
+     ],
+     "answer": "There are too many balls",
+     "explain": "Bolas se contam: “too many”.",
+     "speak": "There are too many balls"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Too much, too many",
+   "objective": "Escolher entre “much” e “many” e usar “enough”.",
+   "intro": "Quando você pensar no que conta e no que não conta, a escolha vai sair sozinha.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Demais, bastante, na medida",
+     "body": "too much + o que não se conta: too much sugar, too much work\ntoo many + o que se conta: too many cookies\nenough = suficiente: enough food\nVerbo + too much: He works too much.",
+     "examples": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "much",
+     "options": [
+      "much",
+      "many",
+      "more"
+     ],
+     "explain": "“Sugar” não se conta: “too much”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "many",
+     "options": [
+      "many",
+      "much",
+      "enough"
+     ],
+     "explain": "“Cookies” se contam: “too many”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "enough",
+     "options": [
+      "enough",
+      "too",
+      "many"
+     ],
+     "explain": "Já chega: “That is enough”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Trabalho demais",
+   "objective": "Entender uma conversa inteira só pelo ouvido.",
+   "intro": "Quando você ouvir a conversa pela segunda vez, vai entender muito mais do que imagina.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s7"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Só mais um",
+   "objective": "Acompanhar o diálogo e responder no momento certo.",
+   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Falar com clareza, palavra por palavra, e conversar em inglês.",
+   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Enough” engana: termina com som de F: “inâf”. O mesmo em “laugh” (rir): “léf”.",
+     "tip": "silent"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s1",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Jogo sem Fim",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Oferecem mais um prato, mas você está satisfeito. O que diz?",
+     "options": [
+      "No, thank you. I am full.",
+      "No, thank you. I am empty.",
+      "Yes, I am too many."
+     ],
+     "answer": "No, thank you. I am full.",
+     "explain": "“I am full”: estou satisfeito.",
+     "speak": "No, thank you. I am full."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "off",
+     "options": [
+      "off",
+      "on",
+      "up"
+     ],
+     "explain": "Desligar: “turn it off”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

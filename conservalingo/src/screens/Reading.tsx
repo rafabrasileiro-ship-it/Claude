@@ -22,12 +22,12 @@ export default function Reading() {
         <P style={{ color: colors.muted }}>{open.author}</P>
         <View style={{ flexDirection: 'row', gap: space.sm }}>
           <Btn style={{ flex: 1 }} title="🔊 Normal" onPress={() => say(full)} />
-          <Btn style={{ flex: 1 }} kind="ghost" title="🐢 Lento" onPress={() => say(full, 'M', true)} />
+          <Btn style={{ flex: 1 }} kind="ghost" title="🐢 Lento" onPress={() => say(full, undefined, true)} />
         </View>
         <Btn kind="ghost" title={wordByWord ? 'Ocultar tradução' : 'Mostrar tradução palavra por palavra'} onPress={() => setWordByWord(!wordByWord)} />
         <Card style={s.text}>
           {open.words.map(([en, pt], i) => (
-            <Pressable key={i} onPress={() => { setGloss([en, pt]); say(en, 'M'); }} style={s.word}>
+            <Pressable key={i} onPress={() => { setGloss([en, pt]); say(en); }} style={s.word}>
               <Text style={s.en}>{en}</Text>
               {wordByWord && <Text style={s.pt}>{pt}</Text>}
             </Pressable>

@@ -1,0 +1,437 @@
+=== 27 | w01 | ed_ending final_consonant short_i
+G Simple Past regular e irregular: I found, I gave, I asked; planos com going to.
+c yesterday | ontem
+c I found a wallet | Eu achei uma carteira | Found é o passado de “find”.
+c I gave it back | Eu a devolvi | “Give back” = devolver.
+c It wasn't mine | Não era minha | “Wasn't” = “was not”.
+c I am going to save | Eu vou poupar | “Going to” fala de um plano já decidido.
+c last week | na semana passada
+c next month | no mês que vem
+c a reward | uma recompensa
+c I asked for help | Eu pedi ajuda | “Ask for”: pedir. “Ask”, sozinho, é perguntar.
+c What did you do? | O que você fez?
+s gael Yesterday I found a wallet at school. | Ontem achei uma carteira na escola. | I found a wallet at school yesterday.
+s beto What did you do with it? | O que você fez com ela?
+s gael I gave it back to the owner. | Eu a devolvi ao dono. | I returned it to the owner.
+s gael It wasn't mine, Dad. | Não era minha, papai.
+s clara We are going to visit Grandma next month. | Vamos visitar a vovó no mês que vem.
+s laura I asked for a puppy last week! | Eu pedi um cachorrinho na semana passada!
+s beto The owner gave him a reward. | O dono deu a ele uma recompensa.
+s gael I am going to save the money. | Eu vou poupar o dinheiro.
+s clara He worked hard yesterday. | Ele trabalhou muito ontem.
+s beto A good name is better than money. | Um bom nome vale mais que dinheiro.
+N Ontem e amanhã | Passado regular: + ed → worked, asked, helped // Passado irregular: find → found, give → gave, go → went // Pergunta: What did you do? (o verbo volta ao normal) // Plano: I am going to save. = Eu vou poupar.
+f 1 found / find / finded | O passado de “find” é irregular: “found”.
+f 3 gave / give / gived | O passado de “give” é “gave”.
+f 8 going / go / went | Plano: “I am going to…”.
+f 2 did / do / does | Pergunta no passado: “What did you do?”
+x Você conta o que fez no dia anterior. Qual frase usa? | *I found a key yesterday | I find a key yesterday | I am finding a key yesterday | “Yesterday” pede o passado: “found”.
+x Seus planos para o mês que vem já estão certos. O que diz? | *I am going to travel | I traveled | I travel yesterday | Plano decidido: “going to”.
+x Gael devolveu o dinheiro. O que ele diz ao pai? | *I gave it back. | I give it back yesterday. | I gived it back. | Passado de “give”: “gave”.
+P O “-ed” quase nunca é uma sílaba: “asked” soa “éskt”, “worked” soa “uârkt”. Só depois de T ou D ele vira “id”: “wanted”. | ed_ending
+T1 O que você fez ontem? | Contar o que aconteceu ontem e o que vem amanhã. | Quando você concluir estes 3 minutos, vai poder contar o seu dia de ontem.
+T2 Passado e planos | Usar “found, gave, did” e “going to”. | Quando você perguntar “What did you do?”, vai abrir a porta para mil histórias.
+D A carteira na escola
+gael: Dad, I found a wallet yesterday. | Papai, eu achei uma carteira ontem.
+beto: What did you do, my son? | O que você fez, meu filho?
+gael: I opened it, and there was money. I asked my teacher for help. | Eu a abri, e havia dinheiro. Pedi ajuda à minha professora.
+beto: And then? | E então?
+gael: We gave it to the principal. It wasn't mine. | Nós a entregamos ao diretor. Não era minha.
+beto: I am proud of you. That is a good name in the making. | Tenho orgulho de você. É assim que se constrói um bom nome.
+L O cofrinho
+clara: Gael, what are you going to do with the reward? | Gael, o que você vai fazer com a recompensa?
+gael: I am going to save half of it. | Vou poupar a metade.
+clara: And the other half? | E a outra metade?
+gael: I am going to buy a gift for Laura. | Vou comprar um presente para a Laura.
+laura: A puppy? | Um cachorrinho?
+gael: A small one. It doesn't bark. It is a toy! | Um pequeno. Ele não late. É de brinquedo!
+? Quanto Gael vai poupar? | *A metade | Tudo | Nada
+? Para quem é o presente? | *Para Laura | Para a mãe | Para o dono da carteira
+? O que é o presente? | *Um cachorrinho de brinquedo | Um cachorro de verdade | Um livro
+H 👛 A Carteira do Porteiro | A carteira que Gael achou tem uma foto dentro. O dono é alguém que ele vê todos os dias.
+gael: Dad, I looked inside. There was a photo. | Papai, eu olhei dentro. Havia uma foto.
+beto: Who was in the photo? | Quem estava na foto?
+!d O que ajudou Gael a descobrir o dono? | *Uma foto na carteira | Um telefone | Um bilhete | “There was a photo”: havia uma foto.
+gael: Mr. Pedro, from the school gate! And his daughters. | O seu Pedro, da portaria da escola! E as filhas dele.
+beto: He works two jobs, Gael. | Ele tem dois empregos, Gael.
+!m O que aquele dinheiro significava para seu Pedro? | *O sustento da família | Um dinheiro qualquer | Um presente para Gael | Para quem trabalha em dois empregos, cada nota tem nome e destino.
+gael: Sir, I found this yesterday. It is yours. | Senhor, eu achei isto ontem. É seu.
+beto: He opened it, and he cried. | Ele a abriu e chorou.
+!ce Complete: “Gael ___ the wallet back.” | *gave | give | gived | Passado de “give”: “gave”.
+gael: He gave me a hug, Mom. It was a big reward. | Ele me deu um abraço, mamãe. Foi uma grande recompensa.
+clara: And you gave him a good night's sleep. | E você deu a ele uma boa noite de sono.
+!d Qual foi a recompensa de Gael? | *Um abraço | Um cachorro | Cem dólares | “He gave me a hug.”
+R beto Good evening! What did you do yesterday? | Boa noite! O que você fez ontem?
+> I worked, and then I visited my mother. | Eu trabalhei e depois visitei minha mãe. | I worked yesterday. ; I visited my family. ; I studied English.
++ That is nice. And what are you going to do tomorrow? | Que bom. E o que você vai fazer amanhã?
+> I am going to rest with my family. | Vou descansar com minha família. | I am going to work. ; I am going to study. ; I'm going to visit a friend.
++ Good plan. Imagine this: you find a wallet. What do you do? | Bom plano. Imagine: você acha uma carteira. O que você faz?
+> I give it back to the owner. | Eu a devolvo ao dono. | I give it back. ; I look for the owner.
+I Você é o tipo de pessoa que devolve a carteira antes de contar o dinheiro.
+J Quando você contar o seu dia hoje à noite, o passado em inglês vai aparecer sem ser chamado.
+F Volte a um dia em que você fez o certo sem ninguém ver. | Conte em inglês: “I found it, and I gave it back.” | Guarde essa paz: ela é a verdadeira recompensa.
+
+=== 28 | w84 | ed_ending r_sound w_sound
+G Used to para hábitos do passado; when I was a child; irregulares: had, told, sang.
+c when I was a child | quando eu era criança
+c We used to live here | Nós morávamos aqui | “Used to” = costumava. Soa “iústu”.
+c my grandmother told me | minha avó me contou
+c We had a big table | Nós tínhamos uma mesa grande
+c I remember | Eu me lembro
+c the old days | os velhos tempos
+c She sang to us | Ela cantava para nós
+c an old photo album | um álbum de fotos antigo
+c I miss them | Sinto falta deles / Tenho saudade deles | “Miss” é a nossa saudade em forma de verbo.
+c every summer | todo verão
+s beto When I was a child, we lived on a farm. | Quando eu era criança, morávamos numa fazenda.
+s clara We used to eat dinner at six. | Nós costumávamos jantar às seis. | We used to have dinner at six.
+s beto My grandmother told me many stories. | Minha avó me contou muitas histórias.
+s clara We had a big table and ten chairs. | Tínhamos uma mesa grande e dez cadeiras.
+s gael Did you have a TV, Dad? | Vocês tinham TV, papai?
+s beto No, we didn't. We had a radio. | Não, não tínhamos. Tínhamos um rádio.
+s clara She sang to us every night. | Ela cantava para nós todas as noites.
+s beto I miss my grandfather's jokes. | Tenho saudade das piadas do meu avô.
+s clara I remember the smell of fresh bread. | Eu me lembro do cheiro de pão fresco.
+s beto We visited them every summer. | Nós os visitávamos todo verão. | Every summer we visited them.
+N Used to: o que era costume | We used to live on a farm. = Nós morávamos numa fazenda. (e não moramos mais) // Did you have a TV? — No, we didn't. // “Did” já marca o passado; o verbo volta ao normal: Did you live here?
+f 2 used / use / using | Costume do passado: “used to”.
+f 5 have / had / has | Depois de “Did”, o verbo volta ao normal.
+f 7 sang / sing / singed | Passado de “sing”: “sang”.
+f 4 had / have / has | Passado de “have”: “had”.
+x Você conta que morava no interior, mas hoje não mora mais. O que diz? | *I used to live in the country | I live in the country | I am going to live in the country | O que era e não é mais: “used to”.
+x A sua avó já partiu, e você sente saudade. O que diz? | *I miss her | I lost her bus | I forgot her | Sentir saudade: “miss”.
+x Você quer saber se o avô tinha carro. O que pergunta? | *Did he have a car? | Did he had a car? | Does he had a car? | Depois de “did”, o verbo fica puro: “have”.
+P “Used to” vira uma palavra só: “iústu”. O D some. Já em “I use”, o S tem som de Z: “iúz”. | ed_ending
+T1 Quando eu era criança | Contar lembranças da infância. | Quando você concluir estes 3 minutos, vai poder abrir em inglês o álbum da sua família.
+T2 O que era costume | Usar “used to”, “had” e “didn't”. | Quando você disser “We used to…”, vai sentir o tempo voltar um pouquinho.
+D O rádio do vovô
+gael: Dad, what did you do without a TV? | Papai, o que vocês faziam sem TV?
+beto: We used to listen to the radio with Grandpa. | Costumávamos ouvir rádio com o vovô.
+gael: Was it boring? | Era chato?
+beto: Boring? He told jokes, and we laughed for hours! | Chato? Ele contava piadas, e nós ríamos por horas!
+clara: And your grandmother sang after dinner. | E a sua avó cantava depois do jantar.
+beto: Yes. I miss those nights, Clara. | É. Tenho saudade daquelas noites, Clara.
+L A receita da bisavó
+laura: Mommy, who made this cake first? | Mamãe, quem fez este bolo primeiro?
+clara: My great-grandmother. She had eight children. | Minha bisavó. Ela teve oito filhos.
+laura: Eight? Where did they sleep? | Oito? Onde eles dormiam?
+clara: Four in one room and four in the other! | Quatro num quarto e quatro no outro!
+laura: Did they fight? | Eles brigavam?
+clara: Sometimes. But they always had cake on Sunday. | Às vezes. Mas sempre tinham bolo no domingo.
+? Quantos filhos a bisavó teve? | *Oito | Quatro | Dez
+? Como eles dormiam? | *Quatro em cada quarto | Todos na sala | Um em cada quarto
+? O que havia todo domingo? | *Bolo | Briga | Cinema
+H 📖 A Página que Faltava | No álbum da família há um espaço em branco. Gael quer saber por quê, e Beto respira fundo antes de responder.
+gael: Dad, there is an empty space here. | Papai, há um espaço vazio aqui.
+beto: Yes. There used to be a photo of my brother. | É. Havia uma foto do meu irmão.
+!d O que havia naquele espaço? | *Uma foto do irmão de Beto | Um desenho de Gael | Uma carta | “There used to be…”: havia, e não há mais.
+gael: You have a brother? | O senhor tem um irmão?
+beto: We had a fight a long time ago. We were both proud. | Nós brigamos há muito tempo. Nós dois éramos orgulhosos.
+!m O que separou os irmãos? | *O orgulho dos dois | A distância | O dinheiro | Uma briga pequena, quando ninguém pede perdão, dura anos.
+clara: Beto, you still remember his number. | Beto, você ainda se lembra do número dele.
+beto: I remember everything. I miss him. | Eu me lembro de tudo. Tenho saudade dele.
+!ce Beto telefona. Qual é a melhor primeira frase? | *I miss you, brother. I am sorry. | You were wrong. | Who is this? | “I miss you” e “I am sorry”: seis palavras que derrubam um muro.
+beto: Gael, your uncle told me a joke. | Gael, o seu tio me contou uma piada.
+gael: Then let's take a new photo for the album! | Então vamos tirar uma foto nova para o álbum!
+!d O que vai ocupar o espaço vazio? | *Uma foto nova, com o irmão | Um desenho | Nada | Quem perdoa ganha a página de volta.
+R beto Hello! Where did you live when you were a child? | Olá! Onde você morava quando era criança?
+> I lived in a small town. | Eu morava numa cidade pequena. | I used to live on a farm. ; I lived with my grandparents. ; I lived in a big city.
++ Nice! What did you use to do there? | Que bom! O que você costumava fazer lá?
+> I used to play in the street. | Eu costumava brincar na rua. | I used to play soccer. ; I used to swim in the river. ; We used to ride horses.
++ Do you miss the old days? | Você tem saudade dos velhos tempos?
+> Yes, I miss my grandmother's stories. | Tenho saudade das histórias da minha avó. | Yes, I do. ; Yes, I miss my grandparents.
+I Você é o tipo de pessoa que guarda a memória da família como quem guarda um tesouro.
+J Quando você sentir o cheiro de pão fresco, uma lembrança vai chegar em inglês: “When I was a child…”
+F Feche os olhos e entre na casa da sua infância. | Descreva uma cena: “We had a big table…” | Escolha alguém para ouvir essa história ainda nesta semana.
+
+=== 29 | w49 | ed_ending th_voiced h_aspirated
+G Sequência no passado: first, then, after that, finally; went, ate, made, came.
+c We went to church | Fomos à igreja | Went é o passado de “go”.
+c Everybody came | Todos vieram | “Everybody” é singular: everybody is.
+c We ate together | Comemos juntos | Ate é o passado de “eat”.
+c She made lasagna | Ela fez lasanha
+c first, then, after that | primeiro, depois, em seguida
+c finally | por fim
+c We took a nap | Tiramos um cochilo | “Take a nap”: tirar um cochilo.
+c a board game | um jogo de tabuleiro
+c nobody was in a hurry | ninguém tinha pressa
+c We washed the dishes | Lavamos a louça
+s clara First, we went to church. | Primeiro fomos à igreja.
+s beto Then everybody came to our house. | Depois todos vieram à nossa casa. | Then everyone came to our house.
+s clara My mother made lasagna. | Minha mãe fez lasanha.
+s gael We ate together under the tree. | Comemos juntos debaixo da árvore.
+s laura Grandpa took a nap on the sofa! | O vovô tirou um cochilo no sofá!
+s beto After that, we played a board game. | Em seguida jogamos um jogo de tabuleiro.
+s gael I washed the dishes with Mom. | Eu lavei a louça com a mamãe.
+s clara Finally, we drank coffee and talked. | Por fim, tomamos café e conversamos.
+s beto Nobody was in a hurry. | Ninguém tinha pressa.
+s clara It was a slow and happy Sunday. | Foi um domingo lento e feliz.
+N Contando em ordem | First… = Primeiro… // Then… / After that… = Depois… / Em seguida… // Finally… = Por fim… // Passados que você vai usar sempre: go → went · come → came · eat → ate · make → made · take → took · drink → drank
+f 1 went / go / goed | O passado de “go” é “went”.
+f 2 came / come / comed | O passado de “come” é “came”.
+f 5 took / take / taked | “Take a nap” no passado: “took a nap”.
+f 8 Finally / First / Before | Para encerrar a sequência: “Finally”.
+x Você conta o seu domingo e quer começar do início. Qual palavra usa? | *First | Finally | After that | “First” abre a sequência.
+x O que quer dizer “Grandpa took a nap”? | *O vovô tirou um cochilo | O vovô pegou um mapa | O vovô perdeu o ônibus | “Take a nap”: cochilar. | Grandpa took a nap
+x Alguém pergunta o que vocês comeram no almoço. O que você diz? | *We ate lasagna. | We eated lasagna. | We eat lasagna yesterday. | Passado de “eat”: “ate”.
+P “Ate” (comeu) tem o mesmo som de “eight” (oito): “êit”. Quem dá o sentido é a frase: “We ate at eight!” | final_consonant
+T1 Domingo em família | Contar um domingo do começo ao fim. | Quando você concluir estes 3 minutos, vai poder contar o seu fim de semana na segunda-feira.
+T2 Primeiro, depois, por fim | Pôr os fatos em ordem com verbos irregulares. | Quando você ligar as frases com “then”, a sua história vai ganhar ritmo.
+D Segunda-feira no trabalho
+clara: Good morning, Beto! How was your class today? | Bom dia, Beto! Como foi a sua aula hoje?
+beto: Good! I told them about our Sunday. | Boa! Contei a eles sobre o nosso domingo.
+clara: The whole story? | A história inteira?
+beto: First church, then lasagna, and then your father's nap. | Primeiro a igreja, depois a lasanha e depois o cochilo do seu pai.
+clara: Did you tell them that he snored? | Você contou que ele roncou?
+beto: Of course! That was the best part of the lesson. | Claro! Essa foi a melhor parte da aula.
+L Quem lavou a louça?
+clara: Lunch was wonderful. Who washed the dishes? | O almoço estava maravilhoso. Quem lavou a louça?
+gael: I washed the plates, and Dad washed the glasses. | Eu lavei os pratos, e o papai lavou os copos.
+laura: And I washed the dog! | E eu lavei o cachorro!
+clara: The dog? With what, Laura? | O cachorro? Com quê, Laura?
+laura: With the dish soap, Mommy! | Com o detergente, mamãe!
+beto: Well, he never smelled so good. | Bem, ele nunca cheirou tão bem.
+? Quem lavou os copos? | *Beto | Gael | Clara
+? O que Laura lavou? | *O cachorro | Os pratos | O carro
+? O que ela usou? | *Detergente | Xampu | Só água
+H 🍝 O Domingo sem Celular | Clara propõe uma regra: todos os telefones numa cesta até a noite. Beto é o primeiro a sofrer.
+clara: Today, all the phones go in this basket. | Hoje, todos os telefones vão para esta cesta.
+beto: All the phones? Even mine? | Todos os telefones? Até o meu?
+!d Qual foi a regra de Clara? | *Um domingo sem telefone | Um domingo sem comida | Falar só inglês | “All the phones go in this basket.”
+gael: First it was strange. Then we found the old board game. | Primeiro foi estranho. Depois achamos o velho jogo de tabuleiro.
+laura: I won! I won two times! | Eu ganhei! Ganhei duas vezes!
+!ce Complete: “After that, Grandpa ___ a story.” | *told | tell | telled | Passado de “tell”: “told”.
+clara: We talked until nine o'clock. | Conversamos até as nove horas.
+beto: Clara, I forgot the phone in the basket! | Clara, esqueci o telefone na cesta!
+!m O que a família ganhou naquele dia? | *Tempo de verdade uns com os outros | Um telefone novo | Uma dor de cabeça | Presença é o presente que não cabe na tela.
+gael: Mom, can we do it again next Sunday? | Mamãe, podemos fazer isso de novo no próximo domingo?
+beto: I am going to buy a bigger basket! | Eu vou comprar uma cesta maior!
+!d O que mostra que a ideia deu certo? | *Eles querem repetir | Eles devolveram a cesta | Beto comprou outro telefone | Gael pede para fazer de novo.
+R clara Good morning! How was your Sunday? | Bom dia! Como foi o seu domingo?
+> It was great. We went to church. | Foi ótimo. Fomos à igreja. | It was good, thank you. ; It was great. ; We went to the park.
++ Lovely! And after that? | Que bom! E depois disso?
+> After that, we ate lunch together. | Depois disso, almoçamos juntos. | Then we ate together. ; We had lunch with my parents. ; I took a nap.
++ Who washed the dishes? | Quem lavou a louça?
+> Everybody helped! | Todos ajudaram! | I washed the dishes. ; My brother washed the dishes. ; We washed the dishes together.
+I Você é o tipo de pessoa que reserva um dia da semana para o que não tem pressa.
+J Quando perguntarem “How was your weekend?”, vai começar com “First…” e sorrir.
+F Lembre-se do último domingo bom que você viveu. | Conte em três passos: first, then, finally. | Imagine quem você vai convidar para o próximo.
+
+=== 30 | w34 | short_i final_consonant r_sound
+G Verbos irregulares do dia a dia: got up, drove, bought, brought, forgot, lost, left; perguntas com did.
+c I got up late | Eu me levantei tarde
+c I drove to work | Fui de carro para o trabalho | Drove é o passado de “drive”.
+c I lost my keys | Perdi minhas chaves
+c I forgot my lunch | Esqueci o meu almoço
+c She brought it to me | Ela o trouxe para mim | “Bring” → “brought”: brót.
+c We bought groceries | Fizemos as compras | “Groceries” são os mantimentos do mercado.
+c I left early | Eu saí cedo | “Leave” → “left”.
+c I thought about it | Pensei nisso | “Think” → “thought”: thót.
+c We won the game | Ganhamos o jogo
+c I fell asleep | Adormeci
+s beto I got up late this morning. | Eu me levantei tarde hoje de manhã.
+s clara I drove to the hospital at seven. | Fui de carro para o hospital às sete.
+s beto I lost my keys again! | Perdi minhas chaves de novo!
+s gael Dad, you forgot your lunch. | Papai, o senhor esqueceu o almoço.
+s beto Your mother brought it to me. | A sua mãe o trouxe para mim.
+s clara We bought groceries for the week. | Fizemos as compras da semana.
+s gael We won the game on Saturday! | Ganhamos o jogo no sábado!
+s clara Laura fell asleep in the car. | Laura adormeceu no carro.
+s beto What time did you leave, Clara? | A que horas você saiu, Clara?
+s clara I thought about you all day. | Pensei em você o dia todo.
+N Os irregulares se aprendem em família | got · forgot (terminam em OT) // bought · brought · thought (soam “ót”) // drove · wrote · spoke (soam “ôu”) // lost · left · felt (terminam em T) // Agrupe pelo som, e a memória agradece.
+f 2 drove / drive / drived | Passado de “drive”: “drove”.
+f 5 brought / bring / bringed | Passado de “bring”: “brought”.
+f 6 bought / buy / buyed | Passado de “buy”: “bought”.
+f 9 leave / left / leaves | Depois de “did”, o verbo volta ao normal: “leave”.
+x Você não acha as chaves. O que diz? | *I lost my keys | I lose my keys yesterday | I left my late | “Lose” → “lost”.
+x O bebê dormiu no carro. Como você conta? | *She fell asleep | She fell down | She felt a sheep | “Fall asleep” é adormecer.
+x Sua esposa levou o almoço até o seu trabalho. O que você diz? | *She brought it to me. | She bought me it yesterday. | She bringed it. | “Bring” → “brought”. Não confunda com “bought” (comprou).
+P “Bought”, “brought” e “thought” rimam: “bót”, “brót”, “thót”. O GH é mudo; o T final é seco. | silent
+T1 Um dia atrapalhado | Contar imprevistos do dia a dia. | Quando você concluir estes 3 minutos, vai poder rir em inglês do seu pior dia.
+T2 A turma dos irregulares | Aprender passados irregulares pelo som. | Quando você juntar “bought, brought, thought”, vai ver que os irregulares também têm regra.
+D Tudo ao contrário
+clara: How was your day, Beto? | Como foi o seu dia, Beto?
+beto: I got up late, and I lost my keys. | Eu me levantei tarde e perdi as chaves.
+clara: Where did you find them? | Onde você as achou?
+beto: In the refrigerator, next to the milk. | Na geladeira, ao lado do leite.
+clara: And did you drive to work without coffee? | E você foi dirigindo para o trabalho sem café?
+beto: Yes. I taught history to the wrong class! | Fui. Dei aula de história para a turma errada!
+L O gol de Gael
+clara: Gael, how was the game? | Gael, como foi o jogo?
+gael: We won, Mom! I scored the last goal! | Ganhamos, mamãe! Eu fiz o último gol!
+clara: Wonderful! Who gave you the ball? | Que maravilha! Quem lhe passou a bola?
+gael: Theo. He ran, and then he passed it to me. | O Theo. Ele correu e depois passou para mim.
+clara: Did you thank him? | Você agradeceu a ele?
+gael: Yes. He made the goal too. | Agradeci. O gol foi dele também.
+? Quem fez o último gol? | *Gael | Theo | Beto
+? O que Theo fez? | *Correu e passou a bola | Perdeu a bola | Dormiu no banco
+? O que Gael reconhece? | *Que o gol foi dos dois | Que jogou sozinho | Que o time perdeu
+H 🔑 A Chave Errada | Clara sai do plantão exausta. No estacionamento, o carro não abre. E não é por falta de tentativa.
+clara: I left the hospital early. I was very tired. | Saí cedo do hospital. Eu estava muito cansada.
+clara: I put the key in the door. It didn't open! | Pus a chave na porta. Ela não abriu!
+!d Qual foi o problema de Clara? | *A chave não abria o carro | O carro foi roubado | Ela perdeu a chave | “It didn't open”: não abriu.
+beto: Did you call me? | Você me ligou?
+clara: No. An old man came and helped me. | Não. Um senhor veio e me ajudou.
+!ce Complete: “He ___ a flashlight.” | *brought | bring | bringed | Passado de “bring”: “brought”.
+clara: He looked at the car, and he laughed. | Ele olhou para o carro e riu.
+clara: It wasn't my car, Beto. It was his! | Não era o meu carro, Beto. Era o dele!
+!d Por que a chave não funcionava? | *Porque o carro era de outra pessoa | Porque a chave quebrou | Porque estava frio | Clara tentava abrir o carro do senhor que a ajudou!
+beto: Was he angry? | Ele ficou bravo?
+clara: No. He bought me a coffee and walked me to my car. | Não. Ele me pagou um café e me acompanhou até o meu carro.
+!m O que transformou o engano numa boa lembrança? | *O bom humor e a gentileza dele | A sorte de Clara | O café forte | Quem não se leva a sério demais faz amigos até no estacionamento.
+R beto Good evening! How was your day? | Boa noite! Como foi o seu dia?
+> It was long. I got up at six. | Foi longo. Eu me levantei às seis. | It was good, thank you. ; It was good. ; I got up late today.
++ Did you drive to work? | Você foi de carro para o trabalho?
+> Yes, I drove to work. | Sim, fui de carro para o trabalho. | Yes, I did. ; No, I walked. ; No, I took the bus.
++ And did you forget anything? | E você esqueceu alguma coisa?
+> I forgot my lunch! | Esqueci o meu almoço! | No, I didn't. ; I forgot my keys. ; Yes, I forgot my phone.
+I Você é o tipo de pessoa que ri do próprio erro e segue em frente mais leve.
+J Quando algo der errado amanhã, vai pensar: “This is going to be a good story.”
+F Lembre-se de um dia em que tudo saiu ao contrário. | Conte em três frases curtas, com verbos no passado. | Ria com quem estiver ouvindo. Era para isso que a história servia.
+
+=== 31 | w58 | ed_ending th_voiceless silent
+G Passado com ago, for e until; could no passado; built, kept, taught.
+c ten years ago | dez anos atrás
+c for many years | por muitos anos
+c He built this house | Ele construiu esta casa | “Build” → “built”.
+c She kept trying | Ela continuou tentando | “Keep” + verbo com -ing: continuar.
+c until late at night | até tarde da noite
+c It was worth it | Valeu a pena
+c We could not pay | Não podíamos pagar | “Could” é o passado de “can”.
+c little by little | pouco a pouco
+c with his own hands | com as próprias mãos
+c He never gave up | Ele nunca desistiu
+s beto My father built this house with his own hands. | Meu pai construiu esta casa com as próprias mãos.
+s clara I studied until late at night. | Eu estudava até tarde da noite.
+s beto He worked for many years without a car. | Ele trabalhou por muitos anos sem carro.
+s clara I kept trying, and I passed the test. | Continuei tentando e passei na prova.
+s beto Ten years ago, I was a student. | Dez anos atrás, eu era estudante. | I was a student ten years ago.
+s clara It was hard, but it was worth it. | Foi difícil, mas valeu a pena.
+s gael Little by little, I learned to swim. | Pouco a pouco, aprendi a nadar. | I learned to swim little by little.
+s beto My grandmother could not read. | Minha avó não sabia ler.
+s beto She learned at sixty years old. | Ela aprendeu aos sessenta anos.
+s clara He never gave up on his family. | Ele nunca desistiu da família.
+N Ago, for, until | ten years ago = dez anos atrás // for ten years = por dez anos // until ten o'clock = até as dez horas // Could = podia, conseguia: She could not read. = Ela não sabia ler.
+f 1 built / build / builded | Passado de “build”: “built”.
+f 5 ago / for / until | Dez anos atrás: “ten years ago”.
+f 3 for / ago / since | Duração: “for many years”.
+f 8 could / can / did | Não sabia, no passado: “could not”.
+x Você trabalhou lá durante cinco anos. Como diz? | *I worked there for five years | I worked there five years ago | I worked there until five years | Duração pede “for”.
+x O esforço foi grande, mas o resultado compensou. O que você diz? | *It was worth it | It was worse | It was a word | “Worth it”: valer a pena.
+x Sua avó aprendeu a ler aos sessenta anos. O que isso mostra? | *She never gave up. | She never got up. | She gave it to me. | “Give up” é desistir.
+P “Built” e “could” têm letras mudas: “bílt”, “kúd”. Em “worth”, termine com a língua entre os dentes: “uârth”. | silent
+T1 Com as próprias mãos | Contar histórias de esforço e superação. | Quando você concluir estes 3 minutos, vai poder honrar em inglês quem lutou por você.
+T2 Dez anos atrás | Usar “ago”, “for” e “until” sem trocar. | Quando você disser “It was worth it”, vai lembrar por que continuou.
+D O diploma de Clara
+gael: Mom, was it hard to become a doctor? | Mamãe, foi difícil virar médica?
+clara: Yes. I studied until late, and I worked in a bakery. | Foi. Eu estudava até tarde e trabalhava numa padaria.
+gael: Did you want to give up? | A senhora quis desistir?
+clara: Once. My father said: “Sleep first. Then decide.” | Uma vez. Meu pai disse: “Durma primeiro. Depois decida.”
+gael: And in the morning? | E de manhã?
+clara: In the morning I put on my shoes and kept going. | De manhã calcei os sapatos e continuei.
+L A avó que aprendeu a ler
+beto: Class, my grandmother could not read. | Turma, minha avó não sabia ler.
+gael: But she has a Bible, Dad! I mean, Sir! | Mas ela tem uma Bíblia, papai! Quer dizer, senhor!
+beto: She kept it for fifty years. She only looked at the pages. | Ela a guardou por cinquenta anos. Só olhava as páginas.
+gael: And then? | E depois?
+beto: At sixty, she went to school. She learned letter by letter. | Aos sessenta, ela foi à escola. Aprendeu letra por letra.
+beto: One night she read a psalm to us, and nobody could speak. | Uma noite ela leu um salmo para nós, e ninguém conseguiu falar.
+? Quanto tempo a avó guardou a Bíblia sem saber ler? | *Cinquenta anos | Sessenta anos | Dez anos
+? Quantos anos ela tinha quando foi à escola? | *Sessenta | Cinquenta | Seis
+? Por que ninguém conseguiu falar? | *De emoção | De sono | De vergonha
+H 🧱 Tijolo por Tijolo | A casa do avô tem uma parede torta. Gael acha engraçado, até saber quando ela foi levantada.
+gael: Dad, this wall is not straight! | Papai, esta parede não é reta!
+beto: No, it isn't. Your grandfather built it at night. | Não é, não. O seu avô a construiu à noite.
+!d Por que a parede é torta? | *Porque foi feita à noite, no escuro | Porque a casa é velha | Porque Gael bateu nela | “He built it at night.”
+gael: At night? Why? | À noite? Por quê?
+beto: He worked in the fields until six. We could not pay for a builder. | Ele trabalhava na roça até as seis. Não podíamos pagar um pedreiro.
+!ce Complete: “He worked like this ___ three years.” | *for | ago | until | Duração: “for three years”.
+clara: Your grandmother held the lamp for him. | A sua avó segurava a lamparina para ele.
+gael: Every night? Wasn't she tired? | Toda noite? Ela não ficava cansada?
+!m O que a lamparina da avó representa? | *O apoio de quem está ao lado | A falta de dinheiro | Um passatempo | Um levanta a parede, o outro segura a luz: assim se faz uma família.
+beto: One day I wanted to fix the wall. | Um dia eu quis consertar a parede.
+beto: My father said: “Leave it. It tells our story.” | Meu pai disse: “Deixe assim. Ela conta a nossa história.”
+!d Por que a parede continuou torta? | *Porque guarda a memória do esforço | Porque era caro consertar | Porque ninguém percebeu | Nem todo defeito precisa de conserto: alguns merecem respeito.
+R clara Hello! Tell me about something hard in your life. | Olá! Conte-me algo difícil da sua vida.
+> I worked and studied for many years. | Eu trabalhei e estudei por muitos anos. | I worked at night. ; I studied until late. ; I worked for many years.
++ Did you want to give up? | Você quis desistir?
+> Yes, but I kept trying. | Sim, mas continuei tentando. | No, I never gave up. ; Sometimes, but I kept going. ; No, I didn't.
++ And was it worth it? | E valeu a pena?
+> Yes, it was worth it. | Sim, valeu a pena. | Yes, it was. ; Yes, every day.
+I Você é o tipo de pessoa que continua, pouco a pouco, quando os outros já pararam.
+J Quando você olhar para algo que construiu, vai ouvir por dentro: “It was worth it.”
+F Pense em alguém que se esforçou para que você estivesse aqui. | Diga em inglês: “He never gave up” ou “She never gave up”. | Honre essa pessoa com o seu próximo pequeno passo.
+
+=== 32 | w22 | ed_ending th_voiced final_nasal
+G Narrativa no passado: once upon a time, one day, suddenly, in the end; diálogos com said.
+c Once upon a time | Era uma vez
+c one day | um dia, certo dia
+c suddenly | de repente
+c in the end | no final | “In the end” é o desfecho; “at the end” é o ponto final de algo.
+c The boy shouted | O menino gritou
+c They ran to help | Eles correram para ajudar
+c It was a lie | Era mentira
+c Nobody believed him | Ninguém acreditou nele
+c the lesson of the story | a lição da história
+c He said that | Ele disse que
+s beto Once upon a time, there was a shepherd boy. | Era uma vez um menino pastor.
+s beto One day, he shouted: “Wolf!” | Um dia ele gritou: “Lobo!”
+s gael Everybody ran to help him. | Todos correram para ajudá-lo.
+s beto But it was a lie. | Mas era mentira.
+s laura Suddenly, the wolf came! | De repente, o lobo veio!
+s gael He shouted, but nobody believed him. | Ele gritou, mas ninguém acreditou nele.
+s clara In the end, he learned the lesson. | No final, ele aprendeu a lição.
+s beto The turtle walked slowly and won the race. | A tartaruga andou devagar e venceu a corrida.
+s clara What is the lesson of the story? | Qual é a lição da história?
+s gael A liar loses his friends. | O mentiroso perde os amigos.
+N Como se conta uma história | Once upon a time… = Era uma vez… // One day… = Um dia… // Suddenly… = De repente… // In the end… = No final… // “He said:” abre a fala do personagem. // “There was” apresenta quem aparece: There was a wolf.
+f 1 was / were / is | Um menino, no passado: “there was”.
+f 5 Suddenly / Slowly / Finally | De surpresa: “suddenly”.
+f 6 believed / believe / believes | No passado: “believed”.
+f 7 end / and / last | No final: “in the end”.
+x Você vai começar um conto para as crianças. Qual é a primeira frase? | *Once upon a time | In the end | What time is it | “Once upon a time”: era uma vez.
+x Na história, tudo está calmo e, sem aviso, aparece um urso. Que palavra você usa? | *Suddenly | Usually | Always | “Suddenly”: de repente.
+x O menino mentiu tantas vezes que ninguém mais acreditou. Como você diz? | *Nobody believed him. | Everybody believed him. | Nobody believe he. | “Nobody” já é negativo; o verbo vai no passado.
+P “Once upon a time” sai como uma onda só: “uânsâpónâ-táim”. Não pare entre as palavras. | w_sound
+T1 Era uma vez | Abrir e encerrar uma história em inglês. | Quando você concluir estes 3 minutos, vai poder contar uma história na hora de dormir.
+T2 De repente, um lobo! | Contar com emoção e usar “said”. | Quando você disser “Suddenly…”, repare como todos param para ouvir.
+D O menino e o lobo
+gael: Dad, tell us the story of the wolf. | Papai, conte a história do lobo.
+beto: Once upon a time, a bored boy watched his sheep. | Era uma vez um menino entediado que cuidava das ovelhas.
+laura: And he shouted “Wolf!” | E ele gritou “Lobo!”
+beto: Yes. Everybody ran, but there was no wolf. | Isso. Todos correram, mas não havia lobo.
+gael: And when the wolf really came? | E quando o lobo veio de verdade?
+beto: He shouted again, and nobody believed him. | Ele gritou de novo, e ninguém acreditou.
+L A tartaruga sem pressa
+clara: One day, the rabbit laughed at the turtle. | Um dia, o coelho riu da tartaruga.
+laura: “You are so slow!” he said. | “Você é tão lenta!”, ele disse.
+clara: The race started. The rabbit ran fast, and then he slept. | A corrida começou. O coelho correu e depois dormiu.
+gael: That was a bad idea! | Que má ideia!
+clara: The turtle never stopped. In the end, she won. | A tartaruga nunca parou. No final, ela venceu.
+laura: I am a turtle, Mommy! | Eu sou uma tartaruga, mamãe!
+? O que o coelho fez no meio da corrida? | *Dormiu | Caiu | Desistiu
+? Por que a tartaruga venceu? | *Porque nunca parou | Porque era rápida | Porque trapaceou
+? O que Laura diz no fim? | *Que ela é uma tartaruga | Que quer um coelho | Que está com sono
+H 🐺 O Menino que Gritou “Papai!” | Laura descobre que, se gritar à noite, o papai vem correndo. Uma, duas, três vezes…
+laura: Daddy! There is a monster! | Papai! Tem um monstro!
+beto: I am here, Laura! Where is it? | Estou aqui, Laura! Onde está?
+!d Por que Beto veio correndo? | *Porque a filha gritou de medo | Porque viu um lobo | Porque era hora do jantar | Laura disse que havia um monstro.
+laura: Ha, ha! It was a joke, Daddy! | Ha, ha! Era brincadeira, papai!
+beto: That is three times tonight, my dear. | Já são três vezes nesta noite, querida.
+!m O que Beto deveria fazer agora? | *Explicar com calma por que a palavra dela importa | Gritar mais alto que ela | Não vir nunca mais | Criança aprende melhor com uma história do que com um grito.
+beto: Do you remember the boy and the wolf? | Você se lembra do menino e do lobo?
+laura: Nobody believed him, and he was alone. | Ninguém acreditou nele, e ele ficou sozinho.
+!ce Complete a promessa de Laura: “I am sorry. I ___ a lie.” | *told | tell | telled | “Tell a lie” no passado: “told a lie”.
+laura: Daddy, now I am really afraid. Is it true that you always come? | Papai, agora estou com medo de verdade. É verdade que você sempre vem?
+beto: Always, Laura. And now I believe you. | Sempre, Laura. E agora eu acredito em você.
+!d Qual foi a lição da história para Laura? | *Quem diz a verdade é ouvido | Monstros existem | É divertido assustar o pai | A verdade é o que faz alguém vir correndo.
+R beto Good evening! Do you know a story? | Boa noite! Você conhece uma história?
+> Yes. Once upon a time, there was a rabbit. | Conheço. Era uma vez um coelho. | Yes, I do. ; Once upon a time, there was a boy. ; Yes, I know the story of the wolf.
++ Wonderful! And what happened? | Que maravilha! E o que aconteceu?
+> Suddenly, a wolf came. | De repente, um lobo apareceu. | One day, he got lost. ; He ran fast, and then he slept. ; Suddenly, the wolf came!
++ Oh, no! And in the end? | Ah, não! E no final?
+> In the end, he learned the lesson. | No final, ele aprendeu a lição. | In the end, the turtle won. ; Everybody was happy. ; In the end, everybody was happy.
+I Você é o tipo de pessoa que ensina com histórias, e não com sermões.
+J Quando você contar a próxima história de dormir, vai se surpreender com um “Once upon a time…”.
+F Veja um quarto com luz baixa e uma criança de olhos atentos. | Comece devagar: “Once upon a time…” | Repare no silêncio bom que toma conta do quarto.
