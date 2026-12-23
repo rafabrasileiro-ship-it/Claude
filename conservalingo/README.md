@@ -102,6 +102,9 @@ históricos. O inglês britânico terá um capítulo próprio (`courses.dialect 
   de cada palavra vem da comparação com o que foi entendido. Sem reconhecedor, o app oferece autoavaliação ou digitação.
 - **Ligas**: os competidores são simulados no aparelho (não há servidor de ranking).
 - **Progresso**: fica só no aparelho; a cópia em texto do Painel Familiar serve para trocar de celular.
+- **Assinatura do APK**: usa a chave de teste padrão do React Native, que é pública. Serve para instalar direto no celular e atualizar
+  por cima; para a Play Store é preciso criar uma chave própria. Na troca de chave o Android exige desinstalar a versão anterior:
+  guarde antes a cópia em texto do Painel Familiar, que leva o progresso.
 - **Conteúdo**: escrito e revisado com apoio de IA. Os episódios históricos das crônicas foram conferidos em fontes públicas
   ([FONTES.md](FONTES.md) lista cada um); as anedotas sem documento aparecem como "conta-se". Uma leitura final por um editor humano continua recomendada.
 
