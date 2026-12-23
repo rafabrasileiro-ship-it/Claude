@@ -471,9 +471,10 @@ final class RaceGL implements Stage.Extra {
         for (int i = 0; i < r.projs.size(); i++) {
             Race.Proj q = r.projs.get(i); if (!q.alive) continue; float x = q.x - q.vx * lag, y = q.y - q.vy * lag, z = q.z; if (!s.visible(x, y, z, 6f)) continue;
             float v = (float) Math.sqrt(q.vx * q.vx + q.vy * q.vy) + 1e-4f, ux = q.vx / v, uy = q.vy / v;
+            float ex = s.eye[0] - x, ey = s.eye[1] - y, ez = s.eye[2] - z, fina = Math.min(1f, .05f * (float) Math.sqrt(ex * ex + ey * ey + ez * ez));   // perto da câmera a traçante afina, em vez de virar um jato
             switch (q.type) {
-                case Race.P_BULLET: fx.beam(Fx.R_TRACER, x - ux * 3.4f, y - uy * 3.4f, z, ux, uy, 0f, 3.4f, .13f, 0xFFC04A, 1f, 0f, 0f, .6f); break;
-                case Race.P_BULLET50: fx.beam(Fx.R_TRACER, x - ux * 4.8f, y - uy * 4.8f, z, ux, uy, 0f, 4.8f, .19f, 0xFF8A2A, 1f, 0f, 0f, .6f); break;
+                case Race.P_BULLET: fx.beam(Fx.R_TRACER, x - ux * 3.4f, y - uy * 3.4f, z, ux, uy, 0f, 3.4f, .13f * fina, 0xFFC04A, .4f + .6f * fina, 0f, 0f, .6f); break;
+                case Race.P_BULLET50: fx.beam(Fx.R_TRACER, x - ux * 4.8f, y - uy * 4.8f, z, ux, uy, 0f, 4.8f, .19f * fina, 0xFF8A2A, .4f + .6f * fina, 0f, 0f, .6f); break;
                 case Race.P_RAIL: fx.beam(Fx.R_TRACER, x - ux * 22f, y - uy * 22f, z, ux, uy, 0f, 22f, .22f, 0xB0E4FF, 1f, 0f, 0f, .6f); break;
                 case Race.P_PLASMA: fx.now(Fx.GLOW, x, y, z, 1.5f, 0f, 0x40E0FF, 1f, 1f); break;
                 case Race.P_MISSILE: {
