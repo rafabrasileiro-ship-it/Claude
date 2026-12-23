@@ -50,6 +50,29 @@ distrações de Chesterton (106). **Fábula antiga**: Ândrocles e o leão (100)
 
 ## Citações
 
-- Reagan, 1961, e Daniel Webster, 1834: [Wikiquote, Reagan](https://en.wikiquote.org/wiki/Ronald_Reagan), [Wikiquote, Webster](https://en.wikiquote.org/wiki/Daniel_Webster)
-- Eisenhower, “Plans are worthless, but planning is everything”: [WIST](https://wist.info/eisenhower-dwight/11736/), [The American Presidency Project](https://www.presidency.ucsb.edu/documents/remarks-the-national-defense-executive-reserve-conference)
-- As demais citações curtas de Provérbios e da Biblioteca Clássica trazem o autor e a obra na própria tela e não foram conferidas uma a uma.
+**Versículos** da Sabedoria do Dia: 73 dos 85 são idênticos aos da World English Bible, de domínio público, com “the Lord” no lugar
+de “Yahweh”. Dos outros 12, oito usam a redação tradicional em inglês (Provérbios 22:1, Salmo 23:1…), três trazem “(adaptado)” ou
+“(trecho)” na tela e um (Provérbios 17:6) só troca “are” por “is”.
+
+**Clássicos**, conferidos no texto de origem:
+
+| Autor | Onde conferir |
+|---|---|
+| G. K. Chesterton | [What's Wrong with the World](https://www.gutenberg.org/ebooks/1717), [Orthodoxy](https://www.gutenberg.org/ebooks/130), [A Short History of England](https://www.gutenberg.org/ebooks/20897), [The Everlasting Man](https://www.gutenberg.org/ebooks/65688), [All Things Considered](https://www.gutenberg.org/ebooks/11505) |
+| Edmund Burke | Obras, [vol. 2](https://www.gutenberg.org/ebooks/15198), [vol. 3](https://www.gutenberg.org/ebooks/15679) e [vol. 5](https://www.gutenberg.org/ebooks/15701) |
+| Benjamin Franklin | [Seleção de textos, com The Way to Wealth](https://www.gutenberg.org/ebooks/35508), [Poor Richard, 1754](https://founders.archives.gov/documents/Franklin/01-05-02-0051), [Wikiquote](https://en.wikiquote.org/wiki/Benjamin_Franklin) |
+| George Washington | [Rules of Civility](https://www.gutenberg.org/ebooks/12029), [Farewell Address](https://avalon.law.yale.edu/18th_century/washing.asp) |
+| Abraham Lincoln | [Discursos e cartas](https://www.gutenberg.org/ebooks/14721) |
+| Theodore Roosevelt | [An Autobiography](https://www.gutenberg.org/ebooks/3335) (ele cita Bill Widener), [African and European Addresses](https://www.gutenberg.org/ebooks/13930) |
+| Booker T. Washington | [Up from Slavery](https://www.gutenberg.org/ebooks/2376) |
+| Adam Smith, Samuel Johnson, Tocqueville | [The Wealth of Nations](https://www.gutenberg.org/ebooks/3300), [Rasselas](https://www.gutenberg.org/ebooks/652), [Democracy in America](https://www.gutenberg.org/ebooks/815) |
+| Thomas Jefferson | [Monticello](https://www.monticello.org/encyclopedia/honesty-first-chapter-book-wisdom/) |
+| Machado de Assis | [Histórias sem Data](https://www.gutenberg.org/ebooks/33056) |
+| Magna Carta | [The Magna Carta Project](https://magnacarta.cmp.uea.ac.uk/read/magna_carta_1215/Clause_40) |
+| Ronald Reagan | [Discurso de despedida](https://www.reaganlibrary.gov/archives/speech/farewell-address-nation), [Wikiquote](https://en.wikiquote.org/wiki/Ronald_Reagan) |
+| Daniel Webster, Eisenhower | [Wikiquote](https://en.wikiquote.org/wiki/Daniel_Webster), [The American Presidency Project](https://www.presidency.ucsb.edu/documents/remarks-the-national-defense-executive-reserve-conference) |
+| C. S. Lewis (três das cinco), Churchill, Newton, John Adams, Will Durant, Cícero, Marco Aurélio, Bunyan, Esopo | [Wikiquote](https://en.wikiquote.org/), na parte de citações com fonte |
+
+**Sem conferência no texto de origem**: “Do not waste time bothering…” e “The task of the modern educator…”, de C. S. Lewis (obras ainda
+com direitos autorais); “Glass, china, and reputation…” e “An ounce of prevention…”, de Franklin; a frase de Rui Barbosa; e a de Dom
+Pedro II, que o app já apresenta como “atribuído”.

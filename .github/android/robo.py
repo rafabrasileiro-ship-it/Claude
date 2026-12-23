@@ -75,9 +75,9 @@ def press(word, gap=0.06, erase=False):
     got = [t for t, b in nodes() if fold(t).startswith(word[0].lower()) and b[3] <= top and len(t) < 3 * len(word) and " " not in t]
     if erase and got: touch([(993, row(685))] * len(got[0])); time.sleep(0.4)
     return got[0] if got else ""
-def typing(word):
-    """Quatro vezes, uma devagar e três depressa: nenhuma letra pode sumir, dobrar ou trocar de lugar."""
-    got = [press(word, 0.5 if i == 0 else 0.06, erase=i < 3) for i in range(4)]; say("  escrito tocando nas teclas:", got)
+def typing(word, times=4):
+    """Uma vez devagar e as outras depressa: nenhuma letra pode sumir, dobrar ou trocar de lugar."""
+    got = [press(word, 0.5 if i == 0 else 0.06, erase=i < times - 1) for i in range(times)]; say("  escrito tocando nas teclas:", got)
     if any(g.lower() != word.lower() for g in got): raise RuntimeError(f"toquei {'-'.join(word)} e o campo mostrou {got}")
 def above_keyboard(name, what):
     """O teclado abriu? O botão ficou acima dele?"""
@@ -175,7 +175,7 @@ adb("logcat", "-G", "8M"); adb("logcat", "-c")
 def _():
     launch(); find("Vamos começar", wait=60); shot("01-ola")
     tap("Vamos começar"); tap("Seu primeiro nome"); above_keyboard("02-teclado", re.compile("^Continuar$", re.I)); wrong = None
-    try: typing("Rafael")
+    try: typing("Rafael", 12)   # campo com sugestões: é onde o teclado mais tropeça
     except RuntimeError as e: wrong = e   # segue até o fim das boas-vindas e só então acusa
     shot("02-nome"); back(); tap("Homem"); shot("02-quem")
     tap("Continuar"); reach(re.compile("Honrar minha família")); tap(re.compile("Honrar minha família")); shot("03-ancora"); tap("Continuar"); shot("04-meta"); tap("Continuar"); shot("05-inicio")
