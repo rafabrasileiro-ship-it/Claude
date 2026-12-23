@@ -3,7 +3,15 @@ import { hash } from './game';
 
 export const ANCHORS = ['Educar melhor meus filhos', 'Honrar minha família', 'Crescer profissionalmente', 'Servir bem à minha pátria'];
 
-export const REFRAME = 'Ajuste de Rota: grandes construtores corrigem a fundação antes de subir as paredes.';
+/** Ajuste de Rota: o erro vira informação, sem drama. */
+const REFRAMES = [
+  'Grandes construtores corrigem a fundação antes de subir as paredes.',
+  'Errar aqui é barato. É para isso que serve o treino.',
+  'Todo mestre já errou esta. Ela volta no fim da lição.',
+  'Olhe com calma, corrija e siga firme.',
+  'O que se corrige hoje não se erra amanhã.',
+];
+export const reframe = (key: string) => REFRAMES[hash(key) % REFRAMES.length];
 
 const IDENTITY = [
   'Você é o tipo de pessoa disciplinada que honra seus compromissos e constrói seu legado dia após dia.',

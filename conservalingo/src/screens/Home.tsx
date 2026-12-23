@@ -8,12 +8,19 @@ import { activeStreak, dayKey, lessonsToday, vaultAvailable } from '../engine/ga
 import { dueKeys } from '../engine/srs';
 import { weakWords } from '../engine/pron';
 import { Connector, NODE, OFFSETS, TrailNode, type NodeState } from '../components/Trail';
+import { ProgressBar } from '../components/ui';
+import Bento from '../components/Bento';
+import Svg from 'react-native-svg';
+import Portrait from '../art/Portrait';
+import TrailProp from '../art/Props';
+import { Scene, type SceneId } from '../art/Scene';
 import type { BlockDef, EraDef, LevelDef } from '../types';
 import type { LessonRef } from '../nav';
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V'];
-const H = { tip: 104, era: 118, block: 96, level: 132 };
-const NODE_TOP = 48; // espaço para o balão "COMEÇAR" acima do nó
+const H = { tip: 104, era: 164, block: 128, level: 142 };
+const ERA_SCENE: SceneId[] = ['rua', 'fazenda', 'escritorio', 'biblioteca', 'palco'];
+const NODE_TOP = 60; // espaço para o balão "COMEÇAR" acima do nó
 type Row =
   | { type: 'tip' }
   | { type: 'era'; era: EraDef }
@@ -63,46 +70,61 @@ export default function Home({ onOpenLevel, onStart }: { onOpenLevel: (levelId: 
     if (item.type === 'tip') {
       return (
         <View style={[s.tip, { height: H.tip - 14 }]}>
-          <Text style={{ fontSize: fs(24) }}>🦅</Text>
+          <Text style={{ fontSize: fs(24) }}>📜</Text>
           <Text style={s.tipText} numberOfLines={3}>“{tip.en}”{'\n'}<Text style={s.tipSrc}>{tip.source}</Text></Text>
         </View>
       );
     }
     if (item.type === 'era') {
       const e = item.era;
-      const avail = LEVELS.filter((l) => l.era === e.era && l.status === 'available').length;
+      const mine = LEVELS.filter((l) => l.era === e.era); const ok = mine.filter((l) => levelDone(profile, l.id)).length;
+      const ready = mine.some((l) => l.status === 'available');
       return (
         <View style={[s.era, { height: H.era - 16 }]}>
-          <Text style={s.eraK}>ERA {ROMAN[e.era - 1]} · CEFR {e.cefr} · NÍVEIS {e.from}–{e.to}</Text>
+          <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid slice"><Scene id={ERA_SCENE[e.era - 1]} /></Svg>
+          <View style={[StyleSheet.absoluteFill, { backgroundColor: '#142A4AB8' }]} />
+          <Text style={s.eraK}>ERA {ROMAN[e.era - 1]} · {e.cefr} · NÍVEIS {e.from}–{e.to}</Text>
           <Text style={s.eraT} numberOfLines={2}>{e.title}</Text>
-          <Text style={s.eraS}>{e.to - e.from + 1} níveis · {(e.to - e.from + 1) * 10} lições · {avail} disponíve{avail === 1 ? 'l' : 'is'} agora</Text>
+          {ready ? <View style={{ gap: 4, marginTop: 6 }}><ProgressBar value={ok / mine.length} color={colors.gold} height={10} /><Text style={s.eraS}>{ok === mine.length ? '🎓 Era concluída!' : `${ok} de ${mine.length} níveis concluídos`}</Text></View>
+            : <Text style={s.eraS}>Em preparação</Text>}
         </View>
       );
     }
     if (item.type === 'block') {
       const b = item.block;
       return (
-        <View style={[s.block, { height: H.block - 12 }]}>
-          <Text style={s.blockK}>NÍVEIS {b.label}</Text>
-          <Text style={s.blockT} numberOfLines={2}>{b.theme}</Text>
-          <Text style={s.blockC} numberOfLines={1}>Com {names(b.cast)}</Text>
+        <View style={[s.block, { height: H.block - 14 }]}>
+          <View style={{ flex: 1 }}>
+            <Text style={s.blockK}>NÍVEIS {b.label}</Text>
+            <Text style={s.blockT} numberOfLines={3}>{b.theme}</Text>
+          </View>
+          <View style={s.crew} accessibilityLabel={`Com ${names(b.cast)}`}>
+            {b.cast.slice(0, 4).map((c, i) => <View key={c} style={{ marginLeft: i % 2 ? -8 : 0, marginTop: i > 1 ? -8 : 0 }}><Portrait who={c} size={50} live={false} ring="#FFFFFF" /></View>)}
+          </View>
         </View>
       );
     }
     const l = item.level; const st = stateOf(l); const done = lessonsDone(profile, l.id);
     const leftLabel = item.x > 0 || (item.x === 0 && l.n % 2 === 0);
     const labelW = Math.min(170, half + (leftLabel ? item.x : -item.x) - NODE / 2 - 14);
+    const isCur = l.id === cur.id; const side = leftLabel ? half - item.x - NODE / 2 : half + item.x - NODE / 2; // espaço livre do outro lado do nó
+    const prop = !isCur && side >= 84 && l.n % 2 === 1;
     return (
       <View style={{ height: H.level }}>
+        {(isCur || prop) && (
+          <View pointerEvents="none" style={[{ position: 'absolute', top: NODE_TOP + (isCur ? -14 : -6) }, leftLabel ? { left: '50%', marginLeft: item.x + NODE / 2 + (isCur ? 10 : 16) } : { right: '50%', marginRight: -item.x + NODE / 2 + (isCur ? 10 : 16) }]}>
+            {isCur ? <Bento mood={done > 0 ? 'incentivador' : 'saudacao'} size={Math.max(58, Math.min(104, side - 14))} /> : <TrailProp era={l.era} n={l.n} size={Math.min(80, side - 18)} faded={st === 'locked' || st === 'planned'} />}
+          </View>
+        )}
         {item.prevX !== null && <Connector fromX={item.prevX} toX={item.x} gap={H.level} centerY={NODE_TOP + NODE / 2} faded={l.status === 'planned'} />}
         <View style={{ position: 'absolute', top: NODE_TOP, left: '50%', marginLeft: item.x - NODE / 2, width: NODE }}>
           <TrailNode icon={st === 'done' ? '✓' : String(l.n)} state={st} gold={l.n % 26 === 0} label={`Nível ${l.n}: ${l.title}`}
-            startText={done > 0 ? 'CONTINUAR' : 'COMEÇAR'} onPress={() => onOpenLevel(l.id)} />
+            startText={done > 0 ? 'CONTINUAR' : 'COMEÇAR'} progress={st === 'current' ? done / 10 : undefined} onPress={() => onOpenLevel(l.id)} />
         </View>
         <Pressable onPress={() => (st === 'done' || st === 'current') && onOpenLevel(l.id)} accessibilityElementsHidden
           style={[s.label, { top: NODE_TOP - 6, width: labelW }, leftLabel ? { right: '50%', marginRight: -item.x + NODE / 2 + 10, alignItems: 'flex-end' } : { left: '50%', marginLeft: item.x + NODE / 2 + 10 }]}>
           <Text style={[s.lvN, st === 'planned' && { color: colors.muted }]}>NÍVEL {l.n}</Text>
-          <Text style={[s.lvT, st === 'planned' && { color: colors.muted }, leftLabel && { textAlign: 'right' }]} numberOfLines={2}>{l.title}</Text>
+          <Text style={[s.lvT, st === 'planned' && { color: colors.muted }, leftLabel && { textAlign: 'right' }]} numberOfLines={3}>{l.title}</Text>
           <Text style={[s.lvS, st === 'done' && { color: colors.olive }]}>
             {st === 'planned' ? 'Em preparação' : st === 'done' ? '✔ Concluído' : st === 'locked' ? '🔒 Bloqueado' : `${done}/10 lições`}
           </Text>
@@ -166,14 +188,14 @@ const s = StyleSheet.create({
   tip: { marginTop: 14, flexDirection: 'row', gap: space.md, alignItems: 'center', backgroundColor: colors.goldSoft, borderRadius: radius.lg, padding: space.md, overflow: 'hidden' },
   tipText: { flex: 1, fontFamily: fonts.serif, fontSize: fs(13), color: colors.navy },
   tipSrc: { fontFamily: fonts.sans, color: colors.muted, fontSize: fs(11) },
-  era: { marginTop: 16, backgroundColor: colors.gold, borderRadius: radius.lg, padding: space.md, borderBottomWidth: 5, borderBottomColor: '#8A6508', overflow: 'hidden', justifyContent: 'center' },
-  eraK: { color: '#fff', fontFamily: fonts.sansBold, fontSize: fs(11), letterSpacing: 1.2 },
-  eraT: { color: '#fff', fontFamily: fonts.serif, fontSize: fs(17) },
+  era: { marginTop: 16, backgroundColor: colors.navy, borderRadius: 22, padding: space.md, overflow: 'hidden', justifyContent: 'flex-end' },
+  eraK: { color: '#F2C94C', fontFamily: fonts.sansBold, fontSize: fs(11), letterSpacing: 1.2 },
+  eraT: { color: '#fff', fontFamily: fonts.serif, fontSize: fs(18) },
   eraS: { color: '#FFF6DA', fontFamily: fonts.sansMedium, fontSize: fs(11) },
-  block: { marginTop: 12, backgroundColor: colors.navy, borderRadius: radius.lg, paddingHorizontal: space.md, paddingVertical: 10, borderBottomWidth: 4, borderBottomColor: '#0F2142', overflow: 'hidden', justifyContent: 'center' },
+  block: { marginTop: 14, flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: colors.navy, borderRadius: radius.lg, paddingHorizontal: space.md, paddingVertical: 8, borderBottomWidth: 4, borderBottomColor: '#0F2142', overflow: 'hidden' },
+  crew: { width: 92, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' },
   blockK: { color: colors.gold, fontFamily: fonts.sansBold, fontSize: fs(11), letterSpacing: 1.2 },
   blockT: { color: '#fff', fontFamily: fonts.sansBold, fontSize: fs(13) },
-  blockC: { color: '#B8C4D8', fontFamily: fonts.sans, fontSize: fs(11) },
   label: { position: 'absolute' },
   lvN: { fontFamily: fonts.sansBold, fontSize: fs(11), color: colors.gold, letterSpacing: 1 },
   lvT: { fontFamily: fonts.sansBold, fontSize: fs(12), color: colors.navy },

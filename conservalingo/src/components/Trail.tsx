@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
+import Svg, { Circle } from 'react-native-svg';
 import { colors, fonts, fs } from '../theme';
 
 export const NODE = 64; // nós circulares de 64dp (handoff v4)
@@ -36,8 +37,10 @@ function Bounce({ children }: { children: React.ReactNode }) {
   return <Animated.View style={{ transform: [{ translateY: v }] }}>{children}</Animated.View>;
 }
 
-export function TrailNode({ icon, state, gold, onPress, label, startText = 'COMEÇAR' }: {
-  icon: string; state: NodeState; gold?: boolean; onPress?: () => void; label: string; startText?: string;
+const RING = NODE + 16; const R = RING / 2 - 4; const LAP = 2 * Math.PI * R;
+
+export function TrailNode({ icon, state, gold, onPress, label, startText = 'COMEÇAR', progress }: {
+  icon: string; state: NodeState; gold?: boolean; onPress?: () => void; label: string; startText?: string; progress?: number;
 }) {
   const bg = state === 'locked' || state === 'planned' ? '#D8D4C6' : gold ? colors.gold : state === 'done' ? colors.olive : colors.cobalt;
   const edge = state === 'locked' || state === 'planned' ? '#BDB8A6' : gold ? '#8A6508' : state === 'done' ? '#134226' : '#142C52';
@@ -50,6 +53,12 @@ export function TrailNode({ icon, state, gold, onPress, label, startText = 'COME
             <View style={s.startArrow} />
           </Bounce>
         </View>
+      )}
+      {progress !== undefined && (
+        <Svg width={RING} height={RING} style={s.ring} pointerEvents="none">
+          <Circle cx={RING / 2} cy={RING / 2} r={R} stroke={colors.line} strokeWidth={6} fill="none" />
+          {progress > 0 && <Circle cx={RING / 2} cy={RING / 2} r={R} stroke={colors.gold} strokeWidth={6} fill="none" strokeLinecap="round" strokeDasharray={[LAP * progress, LAP]} transform={`rotate(-90 ${RING / 2} ${RING / 2})`} />}
+        </Svg>
       )}
       <Pressable disabled={state === 'locked' || state === 'planned' || !onPress} onPress={onPress} accessibilityRole="button" accessibilityLabel={label}
         accessibilityState={{ disabled: state === 'locked' || state === 'planned' }}>
@@ -66,7 +75,8 @@ export function TrailNode({ icon, state, gold, onPress, label, startText = 'COME
 const s = StyleSheet.create({
   node: { width: NODE, height: NODE, borderRadius: NODE / 2, alignItems: 'center', justifyContent: 'center', borderBottomWidth: 6 },
   planned: { borderWidth: 2, borderStyle: 'dashed', borderColor: '#BDB8A6', backgroundColor: '#EEEAE0' },
-  startWrap: { position: 'absolute', bottom: NODE + 6, alignItems: 'center', zIndex: 5, width: 200 },
+  ring: { position: 'absolute', top: -8, left: -8 },
+  startWrap: { position: 'absolute', bottom: NODE + 12, alignItems: 'center', zIndex: 5, width: 200 },
   start: { backgroundColor: '#fff', borderWidth: 2, borderColor: colors.line, borderBottomWidth: 4, borderRadius: 12, paddingVertical: 5, paddingHorizontal: 12 },
   startText: { color: colors.navy, fontFamily: fonts.sansBold, fontSize: fs(12), letterSpacing: 1 },
   startArrow: { alignSelf: 'center', width: 0, height: 0, borderLeftWidth: 8, borderRightWidth: 8, borderTopWidth: 9, borderLeftColor: 'transparent', borderRightColor: 'transparent', borderTopColor: colors.line },

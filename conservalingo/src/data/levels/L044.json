@@ -1,0 +1,767 @@
+{
+ "id": "L044",
+ "number": 44,
+ "origin": "autoral",
+ "title": "Metas da Família",
+ "grammar": "Will × going to; by + prazo; let's; verbos de meta (set, reach, keep going).",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Set a goal",
+   "pt": "Defina uma meta"
+  },
+  {
+   "id": "c2",
+   "en": "As a family",
+   "pt": "Em família"
+  },
+  {
+   "id": "c3",
+   "en": "By the end of the year",
+   "pt": "Até o fim do ano"
+  },
+  {
+   "id": "c4",
+   "en": "Keep going",
+   "pt": "Continue firme"
+  },
+  {
+   "id": "c5",
+   "en": "We can do it",
+   "pt": "Nós somos capazes"
+  },
+  {
+   "id": "c6",
+   "en": "Work as a team",
+   "pt": "Trabalhar em equipe"
+  },
+  {
+   "id": "c7",
+   "en": "One chapter a day",
+   "pt": "Um capítulo por dia"
+  },
+  {
+   "id": "c8",
+   "en": "We're almost there",
+   "pt": "Estamos quase lá"
+  },
+  {
+   "id": "c9",
+   "en": "Cross it off the list",
+   "pt": "Risque da lista"
+  },
+  {
+   "id": "c10",
+   "en": "We did it!",
+   "pt": "Conseguimos!"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "jose",
+   "en": "Let's set a goal as a family.",
+   "pt": "Vamos definir uma meta em família."
+  },
+  {
+   "id": "s2",
+   "who": "beatriz",
+   "en": "By the end of the year, we will finish the house.",
+   "pt": "Até o fim do ano, vamos terminar a casa."
+  },
+  {
+   "id": "s3",
+   "who": "arthur",
+   "en": "I'm going to read one chapter a day.",
+   "pt": "Eu vou ler um capítulo por dia."
+  },
+  {
+   "id": "s4",
+   "who": "jose",
+   "en": "We can do it if we work as a team.",
+   "pt": "Somos capazes, se trabalharmos em equipe."
+  },
+  {
+   "id": "s5",
+   "who": "cecilia",
+   "en": "Are we almost there?",
+   "pt": "Já estamos quase lá?"
+  },
+  {
+   "id": "s6",
+   "who": "beatriz",
+   "en": "Keep going! You are doing well.",
+   "pt": "Continue firme! Você está indo bem."
+  },
+  {
+   "id": "s7",
+   "who": "arthur",
+   "en": "Cross it off the list, Mom. We finished!",
+   "pt": "Risque da lista, mamãe. Terminamos!"
+  },
+  {
+   "id": "s8",
+   "who": "jose",
+   "en": "We did it, and we did it together.",
+   "pt": "Conseguimos, e conseguimos juntos."
+  },
+  {
+   "id": "s9",
+   "who": "beatriz",
+   "en": "What is your goal for this month?",
+   "pt": "Qual é a sua meta para este mês?"
+  },
+  {
+   "id": "s10",
+   "who": "cecilia",
+   "en": "My goal is to tie my shoes by Friday.",
+   "pt": "A minha meta é amarrar os sapatos até sexta."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "A reunião de domingo",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "jose",
+     "en": "It's a new year. Let's set a goal as a family.",
+     "pt": "É um ano novo. Vamos definir uma meta em família."
+    },
+    {
+     "who": "beatriz",
+     "en": "Let's read one chapter a day after dinner.",
+     "pt": "Vamos ler um capítulo por dia depois do jantar."
+    },
+    {
+     "who": "arthur",
+     "en": "And by the end of the year?",
+     "pt": "E até o fim do ano?"
+    },
+    {
+     "who": "beatriz",
+     "en": "By the end of the year, we will know the Gospels well.",
+     "pt": "Até o fim do ano, vamos conhecer bem os Evangelhos."
+    },
+    {
+     "who": "cecilia",
+     "en": "Can I turn the pages?",
+     "pt": "Eu posso virar as páginas?"
+    },
+    {
+     "who": "jose",
+     "en": "Of course. Every team needs a page turner!",
+     "pt": "Claro. Toda equipe precisa de quem vire as páginas!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "A lista na geladeira",
+  "lines": [
+   {
+    "who": "beatriz",
+    "en": "Let's check our goals. Did we plant the garden?",
+    "pt": "Vamos conferir as metas. Nós plantamos a horta?"
+   },
+   {
+    "who": "arthur",
+    "en": "Yes, we did. Cross it off the list!",
+    "pt": "Plantamos, sim. Risque da lista!"
+   },
+   {
+    "who": "beatriz",
+    "en": "Did your father fix the fence?",
+    "pt": "O seu pai consertou a cerca?"
+   },
+   {
+    "who": "arthur",
+    "en": "Almost. He fixed half of it, and then he found a bird's nest.",
+    "pt": "Quase. Ele consertou metade e aí achou um ninho."
+   },
+   {
+    "who": "beatriz",
+    "en": "So the fence is going to wait?",
+    "pt": "Então a cerca vai esperar?"
+   },
+   {
+    "who": "arthur",
+    "en": "Yes, ma'am. The birds have a goal too.",
+    "pt": "Sim, senhora. Os passarinhos também têm uma meta."
+   }
+  ],
+  "questions": [
+   {
+    "q": "O que já foi riscado da lista?",
+    "options": [
+     "A horta",
+     "A cerca",
+     "A pintura"
+    ],
+    "answer": "A horta",
+    "lang": "pt"
+   },
+   {
+    "q": "Por que José parou a cerca pela metade?",
+    "options": [
+     "Porque achou um ninho",
+     "Porque choveu",
+     "Porque faltou madeira"
+    ],
+    "answer": "Porque achou um ninho",
+    "lang": "pt"
+   },
+   {
+    "q": "O que a cerca vai fazer?",
+    "options": [
+     "Esperar os passarinhos",
+     "Mudar de lugar",
+     "Virar uma porta"
+    ],
+    "answer": "Esperar os passarinhos",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Pote de Pedrinhas",
+  "icon": "🫙",
+  "cast": [
+   "beatriz",
+   "arthur",
+   "jose",
+   "cecilia"
+  ],
+  "intro": "Cada boa ação vale uma pedrinha. Quando o pote encher, a família vai acampar. Uma manhã, ele amanhece cheio.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "beatriz",
+      "en": "The jar was half empty last night. Now it's full!",
+      "pt": "O pote estava pela metade ontem à noite. Agora está cheio!"
+     },
+     {
+      "who": "arthur",
+      "en": "We did it! We're going to go camping!",
+      "pt": "Conseguimos! Nós vamos acampar!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que há de estranho?",
+     "options": [
+      "O pote encheu em uma noite",
+      "O pote mudou de lugar",
+      "As pedras sumiram"
+     ],
+     "answer": "O pote encheu em uma noite",
+     "lang": "pt",
+     "why": "Da metade até a boca sem ninguém ver? Há um mistério aqui."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "These stones are wet, and there is mud on the floor.",
+      "pt": "Estas pedras estão molhadas, e há lama no chão."
+     },
+     {
+      "who": "cecilia",
+      "en": "Will it be sunny for our trip, Dad?",
+      "pt": "Vai fazer sol na nossa viagem, papai?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Quem encheu o pote?",
+     "options": [
+      "Cecília, com pedras do jardim",
+      "O gato",
+      "José, de surpresa"
+     ],
+     "answer": "Cecília, com pedras do jardim",
+     "lang": "pt",
+     "why": "Pedras molhadas, lama no chão... e alguém mudando de assunto."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "cecilia",
+      "en": "It was me. I wanted to get there faster.",
+      "pt": "Fui eu. Eu queria chegar lá mais rápido."
+     },
+     {
+      "who": "beatriz",
+      "en": "Thank you for the truth. That is one real stone.",
+      "pt": "Obrigada pela verdade. Essa é uma pedrinha de verdade."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que a família deve fazer agora?",
+     "options": [
+      "Tirar as pedras falsas e continuar",
+      "Acampar assim mesmo, em segredo",
+      "Jogar o pote fora"
+     ],
+     "answer": "Tirar as pedras falsas e continuar",
+     "lang": "pt",
+     "why": "Atalho não constrói nada. A verdade vale uma pedra, e o trabalho continua."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "arthur",
+      "en": "I'll help you, Cecília. We will fill it the right way.",
+      "pt": "Eu ajudo você, Cecília. Vamos encher do jeito certo."
+     },
+     {
+      "who": "jose",
+      "en": "Keep going! By the end of the month, we'll be there.",
+      "pt": "Continuem firmes! Até o fim do mês, chegaremos lá."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete o lema da família: “We ___ do it if we work as a team.”",
+     "options": [
+      "can",
+      "did",
+      "are"
+     ],
+     "answer": "can",
+     "lang": "en",
+     "why": "“We can do it” = nós somos capazes."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "jose",
+  "ask": "What is your goal for this year?",
+  "askPt": "Qual é a sua meta para este ano?",
+  "model": "I'm going to speak English with confidence.",
+  "modelPt": "Eu vou falar inglês com confiança.",
+  "accept": [
+   "I'm going to speak English with confidence.",
+   "My goal is to learn English.",
+   "I'm going to read more.",
+   "I will save some money."
+  ],
+  "turns": [
+   {
+    "ask": "Great goal! How will you do it?",
+    "askPt": "Ótima meta! Como você vai fazer isso?",
+    "model": "I will study a little every day.",
+    "modelPt": "Eu vou estudar um pouco todo dia.",
+    "accept": [
+     "I will study a little every day.",
+     "Step by step.",
+     "One lesson a day.",
+     "I'm going to work hard."
+    ]
+   },
+   {
+    "ask": "Keep going. You are almost there!",
+    "askPt": "Continue firme. Você está quase lá!",
+    "model": "Thank you. We can do it!",
+    "modelPt": "Obrigado. Nós somos capazes!",
+    "accept": [
+     "Thank you. We can do it!",
+     "Thank you, José.",
+     "Yes, sir. I won't give up."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w54",
+ "tips": [
+  "ed_ending",
+  "th_voiced",
+  "final_consonant"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que transforma desejo em meta, e meta em data.",
+  "presupposition": "Quando você riscar o próximo item da sua lista, a comemoração vai sair em inglês: “We did it!”",
+  "futurePacing": [
+   "Imagine a sua família em volta da mesa no último dia do ano.",
+   "Veja a lista com quase tudo riscado.",
+   "Ouça alguém dizer “We did it!” e perceba que a voz é a sua."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Uma meta, uma família",
+   "objective": "Definir metas e prazos.",
+   "intro": "Quando você concluir esta lição, a sua meta vai ter data e idioma.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "O prazo é sexta-feira. O que você diz?",
+     "options": [
+      "I will finish it by Friday.",
+      "I will finish it since Friday.",
+      "I finished it next Friday."
+     ],
+     "answer": "I will finish it by Friday.",
+     "explain": "“By” marca o prazo final.",
+     "speak": "I will finish it by Friday."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Seu filho está cansado, mas falta pouco. O que você diz?",
+     "options": [
+      "Keep going! We're almost there.",
+      "Stop now. It's far.",
+      "Cross it off the list."
+     ],
+     "answer": "Keep going! We're almost there.",
+     "explain": "“Keep going” = continue firme.",
+     "speak": "Keep going! We're almost there."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Estamos quase lá",
+   "objective": "Encorajar e comemorar.",
+   "intro": "Quando você disser “Keep going!” a alguém, vai perceber que também está falando com você.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Will ou going to?",
+     "body": "Decidiu agora: I'll do it!\nJá estava planejado: I'm going to read one chapter a day.\nby + prazo = até: by Friday, by the end of the year.\nLet's + verbo = vamos: Let's set a goal.",
+     "examples": [
+      "s1",
+      "s2",
+      "s4"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "set",
+     "options": [
+      "set",
+      "sets",
+      "setting"
+     ],
+     "explain": "Depois de “let's”: verbo na forma simples."
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "By",
+     "options": [
+      "By",
+      "In",
+      "Since"
+     ],
+     "explain": "Prazo final: “by the end of the year”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "as",
+     "options": [
+      "as",
+      "like",
+      "for"
+     ],
+     "explain": "“Work as a team” = trabalhar em equipe."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s2",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "A lista na geladeira",
+   "objective": "Entender uma conversa inteira só pelo ouvido.",
+   "intro": "Quando você ouvir a conversa pela segunda vez, vai entender muito mais do que imagina.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "A reunião de domingo",
+   "objective": "Acompanhar o diálogo e responder no momento certo.",
+   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.3"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Falar com clareza, palavra por palavra, e conversar em inglês.",
+   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Goal” termina com o L escuro: “gôul”. “By the” sai colado, com a língua entre os dentes: “bái dha”.",
+     "tip": "th_voiced"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Pote de Pedrinhas",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "A tarefa ficou pronta. O que vocês comemoram?",
+     "options": [
+      "We did it!",
+      "We do it!",
+      "We will do it!"
+     ],
+     "answer": "We did it!",
+     "explain": "Já aconteceu: “did”.",
+     "speak": "We did it!"
+    },
+    {
+     "kind": "fill",
+     "ref": "s7",
+     "blank": "off",
+     "options": [
+      "off",
+      "on",
+      "up"
+     ],
+     "explain": "“Cross it off the list” = riscar da lista."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    },
+    {
+     "kind": "bank",
+     "ref": "s2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

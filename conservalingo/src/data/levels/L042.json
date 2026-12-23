@@ -1,0 +1,776 @@
+{
+ "id": "L042",
+ "number": 42,
+ "origin": "autoral",
+ "title": "Planejamento com Going to",
+ "grammar": "Be going to: planos, negativas e perguntas; previsões com evidência.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "What are you going to do?",
+   "pt": "O que você vai fazer?"
+  },
+  {
+   "id": "c2",
+   "en": "I'm going to visit my mother",
+   "pt": "Eu vou visitar a minha mãe"
+  },
+  {
+   "id": "c3",
+   "en": "Next week",
+   "pt": "Na semana que vem"
+  },
+  {
+   "id": "c4",
+   "en": "Make a list",
+   "pt": "Faça uma lista"
+  },
+  {
+   "id": "c5",
+   "en": "Tomorrow morning",
+   "pt": "Amanhã de manhã"
+  },
+  {
+   "id": "c6",
+   "en": "It's going to rain",
+   "pt": "Vai chover"
+  },
+  {
+   "id": "c7",
+   "en": "Are you going to help?",
+   "pt": "Você vai ajudar?"
+  },
+  {
+   "id": "c8",
+   "en": "Get ready",
+   "pt": "Prepare-se"
+  },
+  {
+   "id": "c9",
+   "en": "In two days",
+   "pt": "Daqui a dois dias"
+  },
+  {
+   "id": "c10",
+   "en": "I'm not going to sell it",
+   "pt": "Eu não vou vender isso"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "arthur",
+   "en": "What are you going to do tomorrow?",
+   "pt": "O que você vai fazer amanhã?"
+  },
+  {
+   "id": "s2",
+   "who": "beatriz",
+   "en": "I'm going to visit my mother next week.",
+   "pt": "Eu vou visitar a minha mãe na semana que vem."
+  },
+  {
+   "id": "s3",
+   "who": "jose",
+   "en": "We're going to paint the garage on Saturday.",
+   "pt": "Nós vamos pintar a garagem no sábado."
+  },
+  {
+   "id": "s4",
+   "who": "cecilia",
+   "en": "It's going to rain. Bring your umbrella!",
+   "pt": "Vai chover. Traga o seu guarda-chuva!"
+  },
+  {
+   "id": "s5",
+   "who": "arthur",
+   "en": "I'm not going to watch TV tonight.",
+   "pt": "Eu não vou ver TV hoje à noite."
+  },
+  {
+   "id": "s6",
+   "who": "beatriz",
+   "en": "Make a list and check it twice.",
+   "pt": "Faça uma lista e confira duas vezes."
+  },
+  {
+   "id": "s7",
+   "who": "jose",
+   "en": "We are going to do this step by step.",
+   "pt": "Nós vamos fazer isso passo a passo."
+  },
+  {
+   "id": "s8",
+   "who": "beatriz",
+   "en": "Are you going to help your sister?",
+   "pt": "Você vai ajudar a sua irmã?"
+  },
+  {
+   "id": "s9",
+   "who": "jose",
+   "en": "The trip is in two days, so get ready.",
+   "pt": "A viagem é daqui a dois dias, então prepare-se."
+  },
+  {
+   "id": "s10",
+   "who": "cecilia",
+   "en": "I'm going to get up early tomorrow morning!",
+   "pt": "Eu vou acordar cedo amanhã de manhã!"
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O bazar no quintal",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "beatriz",
+     "en": "Next week, we are going to have a yard sale.",
+     "pt": "Na semana que vem, nós vamos fazer um bazar no quintal."
+    },
+    {
+     "who": "arthur",
+     "en": "What are we going to sell?",
+     "pt": "O que nós vamos vender?"
+    },
+    {
+     "who": "beatriz",
+     "en": "Old toys, old books, and that ugly lamp.",
+     "pt": "Brinquedos velhos, livros velhos e aquele abajur feio."
+    },
+    {
+     "who": "jose",
+     "en": "My lamp? I'm not going to sell my lamp!",
+     "pt": "O meu abajur? Eu não vou vender o meu abajur!"
+    },
+    {
+     "who": "cecilia",
+     "en": "Dad, it has a duck on it.",
+     "pt": "Papai, ele tem um pato."
+    },
+    {
+     "who": "jose",
+     "en": "Yes, and it is a very good duck.",
+     "pt": "Tem, e é um pato muito bom."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Malas prontas",
+  "lines": [
+   {
+    "who": "jose",
+    "en": "The trip is in two days. Let's make a list.",
+    "pt": "A viagem é daqui a dois dias. Vamos fazer uma lista."
+   },
+   {
+    "who": "beatriz",
+    "en": "I'm going to pack the clothes tomorrow morning.",
+    "pt": "Eu vou arrumar as roupas amanhã de manhã."
+   },
+   {
+    "who": "arthur",
+    "en": "I'm going to wash the car.",
+    "pt": "Eu vou lavar o carro."
+   },
+   {
+    "who": "cecilia",
+    "en": "And I'm going to sit in it!",
+    "pt": "E eu vou me sentar nele!"
+   },
+   {
+    "who": "jose",
+    "en": "First, you are going to feed the cat, Cecília.",
+    "pt": "Primeiro, você vai dar comida ao gato, Cecília."
+   },
+   {
+    "who": "cecilia",
+    "en": "Yes, sir. Step by step!",
+    "pt": "Sim, senhor. Passo a passo!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Quando é a viagem?",
+    "options": [
+     "Daqui a dois dias",
+     "Amanhã de manhã",
+     "Na semana que vem"
+    ],
+    "answer": "Daqui a dois dias",
+    "lang": "pt"
+   },
+   {
+    "q": "O que Beatriz vai fazer?",
+    "options": [
+     "Arrumar as roupas",
+     "Lavar o carro",
+     "Preparar o almoço"
+    ],
+    "answer": "Arrumar as roupas",
+    "lang": "pt"
+   },
+   {
+    "q": "Qual é a tarefa de Cecília?",
+    "options": [
+     "Dar comida ao gato",
+     "Lavar o carro",
+     "Fazer a lista"
+    ],
+    "answer": "Dar comida ao gato",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Abajur do Pato",
+  "icon": "🦆",
+  "cast": [
+   "arthur",
+   "jose",
+   "beatriz",
+   "cecilia"
+  ],
+  "intro": "No bazar do quintal, um homem quer o abajur de José e oferece um bom dinheiro. Ninguém entende por que ele recusa.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "arthur",
+      "en": "Dad, a man is going to pay fifty dollars for the duck!",
+      "pt": "Papai, um homem vai pagar cinquenta dólares pelo pato!"
+     },
+     {
+      "who": "jose",
+      "en": "Tell him thank you, but I'm not going to sell it.",
+      "pt": "Diga que agradeço, mas eu não vou vender."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que parece estranho?",
+     "options": [
+      "José recusa um bom preço por um abajur feio",
+      "O homem não gosta de patos",
+      "O bazar acabou cedo"
+     ],
+     "answer": "José recusa um bom preço por um abajur feio",
+     "lang": "pt",
+     "why": "Quando alguém recusa um bom preço, costuma haver uma história por trás."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beatriz",
+      "en": "José, fifty dollars is half of our trip!",
+      "pt": "José, cinquenta dólares é metade da nossa viagem!"
+     },
+     {
+      "who": "jose",
+      "en": "I know. Turn it around and read the bottom.",
+      "pt": "Eu sei. Vire o abajur e leia embaixo."
+     },
+     {
+      "who": "cecilia",
+      "en": "It says, “For my son José. Keep the light on. Dad.”",
+      "pt": "Está escrito: “Para o meu filho José. Mantenha a luz acesa. Papai.”"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Quem deu o abajur a José?",
+     "options": [
+      "O pai dele",
+      "Beatriz",
+      "Um vizinho"
+     ],
+     "answer": "O pai dele",
+     "lang": "pt",
+     "why": "Ele leu: “For my son José”, assinado “Dad”."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "arthur",
+      "en": "So, what are we going to do about the trip?",
+      "pt": "Então, o que nós vamos fazer sobre a viagem?"
+     },
+     {
+      "who": "jose",
+      "en": "Good question. Let's make a new list.",
+      "pt": "Boa pergunta. Vamos fazer uma lista nova."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Qual é a melhor saída?",
+     "options": [
+      "Buscar outro jeito de juntar o dinheiro",
+      "Vender o abajur escondido",
+      "Cancelar tudo com raiva"
+     ],
+     "answer": "Buscar outro jeito de juntar o dinheiro",
+     "lang": "pt",
+     "why": "Planos mudam. O que é da memória da família não tem preço."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beatriz",
+      "en": "I'm going to sell my old piano books.",
+      "pt": "Eu vou vender os meus livros antigos de piano."
+     },
+     {
+      "who": "arthur",
+      "en": "And I'm going to wash ten cars!",
+      "pt": "E eu vou lavar dez carros!"
+     },
+     {
+      "who": "cecilia",
+      "en": "And the duck is going to travel with us!",
+      "pt": "E o pato vai viajar conosco!"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete a frase de Cecília: “The duck is going ___ travel with us!”",
+     "options": [
+      "to",
+      "for",
+      "at"
+     ],
+     "answer": "to",
+     "lang": "en",
+     "why": "Sempre “going to” + verbo."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "jose",
+  "ask": "What are you going to do this weekend?",
+  "askPt": "O que você vai fazer neste fim de semana?",
+  "model": "I'm going to visit my parents.",
+  "modelPt": "Eu vou visitar os meus pais.",
+  "accept": [
+   "I'm going to visit my parents.",
+   "I'm going to study.",
+   "We're going to paint the house.",
+   "I'm going to rest."
+  ],
+  "turns": [
+   {
+    "ask": "That sounds good. Is it going to rain?",
+    "askPt": "Que bom. Vai chover?",
+    "model": "I don't think so. It's going to be sunny.",
+    "modelPt": "Acho que não. Vai fazer sol.",
+    "accept": [
+     "I don't think so. It's going to be sunny.",
+     "Yes, it's going to rain.",
+     "No, it's not going to rain."
+    ]
+   },
+   {
+    "ask": "Then get ready. What is the first step?",
+    "askPt": "Então se prepare. Qual é o primeiro passo?",
+    "model": "First, I'm going to make a list.",
+    "modelPt": "Primeiro, eu vou fazer uma lista.",
+    "accept": [
+     "First, I'm going to make a list.",
+     "I'm going to wash the car.",
+     "Step by step, sir."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w13",
+ "tips": [
+  "schwa",
+  "final_nasal",
+  "r_sound"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que põe o plano no papel e os pés no caminho.",
+  "presupposition": "Quando alguém perguntar do seu fim de semana, a resposta vai começar sozinha: “I'm going to…”",
+  "futurePacing": [
+   "Imagine a sua agenda aberta na semana que vem.",
+   "Leia em voz alta: “I'm going to…” e complete com o que importa.",
+   "Perceba: o futuro ficou mais perto e mais claro."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "O que você vai fazer?",
+   "objective": "Contar planos com “going to”.",
+   "intro": "Quando você concluir esta lição, a sua agenda de amanhã já vai soar em inglês.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "O céu está preto de nuvens. O que você diz?",
+     "options": [
+      "It's going to rain.",
+      "It's going rain.",
+      "It rained tomorrow."
+     ],
+     "answer": "It's going to rain.",
+     "explain": "O que está prestes a acontecer: “be going to”.",
+     "speak": "It's going to rain."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Um amigo pergunta o seu plano para amanhã. O que você responde?",
+     "options": [
+      "I'm going to study.",
+      "I going study.",
+      "I studied."
+     ],
+     "answer": "I'm going to study.",
+     "explain": "Não esqueça o “am”: “I'm going to”.",
+     "speak": "I'm going to study."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Passo a passo",
+   "objective": "Negar, perguntar e prever.",
+   "intro": "Quando você olhar para o céu hoje, vai saber dizer se vai chover.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Be going to",
+     "body": "Plano já decidido: I'm going to study.\nNegativa: I'm not going to sell it.\nPergunta: Are you going to help?\nE para o que está na cara que vai acontecer: Look at the sky! It's going to rain.",
+     "examples": [
+      "s3",
+      "s5",
+      "s8"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "going",
+     "options": [
+      "going",
+      "go",
+      "goes"
+     ],
+     "explain": "“We're going to paint”: be + going to."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "not",
+     "options": [
+      "not",
+      "don't",
+      "no"
+     ],
+     "explain": "Negativa: “I'm not going to”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "Are",
+     "options": [
+      "Are",
+      "Do",
+      "Is"
+     ],
+     "explain": "Pergunta com “you”: “Are you going to…?”"
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Malas prontas",
+   "objective": "Reconhecer no ouvido as expressões que você já viu.",
+   "intro": "Quando a primeira frase conhecida aparecer, o resto da conversa vai se abrir para você.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O bazar no quintal",
+   "objective": "Entrar na conversa e montar as falas principais.",
+   "intro": "Quando as palavras surgirem uma a uma, deixe a melodia da frase guiar você.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Treinar os sons difíceis e manter uma conversa curta.",
+   "intro": "Quando a boca aprender o caminho, a frase vai sair inteira, sem esforço.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "Na fala rápida, “going to” encolhe para algo como “gôna”. Reconheça ao ouvir; ao escrever, use sempre “going to”.",
+     "tip": "schwa"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Abajur do Pato",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Como você pergunta os planos de alguém?",
+     "options": [
+      "What are you going to do?",
+      "What do you going to do?",
+      "What you are going do?"
+     ],
+     "answer": "What are you going to do?",
+     "explain": "Pergunta: be + pessoa + going to.",
+     "speak": "What are you going to do?"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "visit",
+     "options": [
+      "visit",
+      "visiting",
+      "visited"
+     ],
+     "explain": "Depois de “going to”: verbo na forma simples."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s8"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s7"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

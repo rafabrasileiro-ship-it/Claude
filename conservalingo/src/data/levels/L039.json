@@ -1,0 +1,772 @@
+{
+ "id": "L039",
+ "number": 39,
+ "origin": "autoral",
+ "title": "Orçamento Doméstico",
+ "grammar": "How much / how many; much, many e a lot of; there isn't much left.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "How much money?",
+   "pt": "Quanto dinheiro?"
+  },
+  {
+   "id": "c2",
+   "en": "How many do we have?",
+   "pt": "Quantos nós temos?"
+  },
+  {
+   "id": "c3",
+   "en": "The electric bill",
+   "pt": "A conta de luz"
+  },
+  {
+   "id": "c4",
+   "en": "We spend too much",
+   "pt": "Nós gastamos demais"
+  },
+  {
+   "id": "c5",
+   "en": "Let's make a budget",
+   "pt": "Vamos fazer um orçamento"
+  },
+  {
+   "id": "c6",
+   "en": "At the end of the month",
+   "pt": "No fim do mês"
+  },
+  {
+   "id": "c7",
+   "en": "Pay the bills",
+   "pt": "Pagar as contas"
+  },
+  {
+   "id": "c8",
+   "en": "Buy groceries",
+   "pt": "Fazer as compras do mercado",
+   "note": "“Groceries” são os mantimentos da casa."
+  },
+  {
+   "id": "c9",
+   "en": "There isn't much left",
+   "pt": "Não sobrou muito"
+  },
+  {
+   "id": "c10",
+   "en": "A lot of money",
+   "pt": "Muito dinheiro"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "jose",
+   "en": "How much money do we spend on food?",
+   "pt": "Quanto dinheiro nós gastamos com comida?"
+  },
+  {
+   "id": "s2",
+   "who": "beatriz",
+   "en": "How many bills do we have this month?",
+   "pt": "Quantas contas temos este mês?"
+  },
+  {
+   "id": "s3",
+   "who": "jose",
+   "en": "Let's make a budget together.",
+   "pt": "Vamos fazer um orçamento juntos."
+  },
+  {
+   "id": "s4",
+   "who": "beatriz",
+   "en": "The electric bill is too high.",
+   "pt": "A conta de luz está alta demais."
+  },
+  {
+   "id": "s5",
+   "who": "arthur",
+   "en": "We don't need many things.",
+   "pt": "Nós não precisamos de muitas coisas."
+  },
+  {
+   "id": "s6",
+   "who": "jose",
+   "en": "There isn't much money left.",
+   "pt": "Não sobrou muito dinheiro."
+  },
+  {
+   "id": "s7",
+   "who": "cecilia",
+   "en": "I have a lot of coins in my pocket!",
+   "pt": "Eu tenho muitas moedas no bolso!"
+  },
+  {
+   "id": "s8",
+   "who": "beatriz",
+   "en": "We buy groceries every Saturday morning.",
+   "pt": "Nós fazemos as compras do mercado todo sábado de manhã."
+  },
+  {
+   "id": "s9",
+   "who": "jose",
+   "en": "At the end of the month, we pay the bills.",
+   "pt": "No fim do mês, nós pagamos as contas."
+  },
+  {
+   "id": "s10",
+   "who": "arthur",
+   "en": "Turn off the light. We spend too much!",
+   "pt": "Apague a luz. Nós gastamos demais!"
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "As luzes acesas",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "jose",
+     "en": "Family, today we are going to make a budget.",
+     "pt": "Família, hoje nós vamos fazer um orçamento."
+    },
+    {
+     "who": "arthur",
+     "en": "What is a budget, Dad?",
+     "pt": "O que é um orçamento, papai?"
+    },
+    {
+     "who": "jose",
+     "en": "It is a plan for our money.",
+     "pt": "É um plano para o nosso dinheiro."
+    },
+    {
+     "who": "beatriz",
+     "en": "The electric bill is high. How many lights are on?",
+     "pt": "A conta de luz está alta. Quantas luzes estão acesas?"
+    },
+    {
+     "who": "cecilia",
+     "en": "Six! And we are all in the kitchen!",
+     "pt": "Seis! E nós estamos todos na cozinha!"
+    },
+    {
+     "who": "jose",
+     "en": "Well, we found our first problem.",
+     "pt": "Bem, achamos o nosso primeiro problema."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Arroz ou chocolate?",
+  "lines": [
+   {
+    "who": "beatriz",
+    "en": "We have sixty dollars to buy groceries.",
+    "pt": "Nós temos sessenta dólares para as compras do mercado."
+   },
+   {
+    "who": "arthur",
+    "en": "How much is the rice?",
+    "pt": "Quanto custa o arroz?"
+   },
+   {
+    "who": "beatriz",
+    "en": "Four dollars. And the chocolate is nine.",
+    "pt": "Quatro dólares. E o chocolate custa nove."
+   },
+   {
+    "who": "arthur",
+    "en": "Nine? That is two bags of rice!",
+    "pt": "Nove? Isso são dois sacos de arroz!"
+   },
+   {
+    "who": "beatriz",
+    "en": "So, rice or chocolate?",
+    "pt": "Então, arroz ou chocolate?"
+   },
+   {
+    "who": "arthur",
+    "en": "Rice, Mom. And one very small chocolate.",
+    "pt": "Arroz, mamãe. E um chocolate bem pequeno."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Quanto dinheiro eles têm para as compras?",
+    "options": [
+     "Sessenta dólares",
+     "Dezesseis dólares",
+     "Noventa dólares"
+    ],
+    "answer": "Sessenta dólares",
+    "lang": "pt"
+   },
+   {
+    "q": "Quanto custa o chocolate?",
+    "options": [
+     "Nove dólares",
+     "Quatro dólares",
+     "Seis dólares"
+    ],
+    "answer": "Nove dólares",
+    "lang": "pt"
+   },
+   {
+    "q": "O que Arthur decide?",
+    "options": [
+     "Levar o arroz e um chocolate bem pequeno",
+     "Levar só o chocolate",
+     "Não levar nada"
+    ],
+    "answer": "Levar o arroz e um chocolate bem pequeno",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Conta de Luz",
+  "icon": "💡",
+  "cast": [
+   "beatriz",
+   "jose",
+   "arthur"
+  ],
+  "intro": "A conta veio o dobro do normal. À noite, José ouve um barulho que vem da garagem.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "beatriz",
+      "en": "This electric bill is too high, José.",
+      "pt": "Esta conta de luz está alta demais, José."
+     },
+     {
+      "who": "jose",
+      "en": "Wait. What is that noise in the garage?",
+      "pt": "Espere. Que barulho é esse na garagem?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que pode estar gastando tanta luz?",
+     "options": [
+      "Alguma coisa ligada na garagem",
+      "O relógio da sala",
+      "A campainha"
+     ],
+     "answer": "Alguma coisa ligada na garagem",
+     "lang": "pt",
+     "why": "Barulho dia e noite é sinal de máquina ligada."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "Arthur, how many days was this fan on?",
+      "pt": "Arthur, quantos dias este ventilador ficou ligado?"
+     },
+     {
+      "who": "arthur",
+      "en": "Five days, Dad. It is my fault. I am drying a secret.",
+      "pt": "Cinco dias, papai. A culpa é minha. Estou secando um segredo."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que Arthur fez de certo?",
+     "options": [
+      "Assumiu o que fez",
+      "Escondeu o ventilador",
+      "Culpou a irmã"
+     ],
+     "answer": "Assumiu o que fez",
+     "lang": "pt",
+     "why": "Dizer a verdade logo é o primeiro passo para consertar."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "Do you know how much this costs us?",
+      "pt": "Você sabe quanto isto nos custa?"
+     },
+     {
+      "who": "arthur",
+      "en": "A lot of money. I have twelve dollars. Take them, please.",
+      "pt": "Muito dinheiro. Eu tenho doze dólares. Pegue, por favor."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete a pergunta de José: “How ___ money do you have in your jar?”",
+     "options": [
+      "much",
+      "many",
+      "high"
+     ],
+     "answer": "much",
+     "lang": "en",
+     "why": "Dinheiro não se conta em unidades: “how much”."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "arthur",
+      "en": "And here is the secret: a box for the bills.",
+      "pt": "E aqui está o segredo: uma caixa para as contas."
+     },
+     {
+      "who": "jose",
+      "en": "You made this with your own hands?",
+      "pt": "Você fez isto com as suas próprias mãos?"
+     },
+     {
+      "who": "beatriz",
+      "en": "At the end of the month, it will help us all.",
+      "pt": "No fim do mês, ela vai ajudar todos nós."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Qual é uma atitude justa de José agora?",
+     "options": [
+      "Combinar um horário para usar o ventilador e guardar o presente",
+      "Jogar a caixa fora",
+      "Proibir Arthur de entrar na garagem"
+     ],
+     "answer": "Combinar um horário para usar o ventilador e guardar o presente",
+     "lang": "pt",
+     "why": "O gasto se corrige; o presente se guarda. Justiça e gratidão andam juntas."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "jose",
+  "ask": "How many bills do you pay every month?",
+  "askPt": "Quantas contas você paga todo mês?",
+  "model": "I pay four bills every month.",
+  "modelPt": "Eu pago quatro contas todo mês.",
+  "accept": [
+   "I pay four bills every month.",
+   "Too many!",
+   "I pay a lot of bills.",
+   "Three or four."
+  ],
+  "turns": [
+   {
+    "ask": "How much do you spend on groceries?",
+    "askPt": "Quanto você gasta com as compras do mercado?",
+    "model": "We spend sixty dollars a week.",
+    "modelPt": "Nós gastamos sessenta dólares por semana.",
+    "accept": [
+     "We spend sixty dollars a week.",
+     "We spend too much.",
+     "Not much.",
+     "I spend a lot of money."
+    ]
+   },
+   {
+    "ask": "A budget can help. Do you have one?",
+    "askPt": "Um orçamento pode ajudar. Você tem um?",
+    "model": "Not yet, but I am going to make one.",
+    "modelPt": "Ainda não, mas vou fazer um.",
+    "accept": [
+     "Not yet, but I am going to make one.",
+     "Yes, I do.",
+     "Yes, we have a family budget."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w88",
+ "tips": [
+  "j_dg",
+  "short_i",
+  "final_l"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que sabe para onde vai cada centavo do próprio suor.",
+  "presupposition": "Quando a próxima conta chegar, você vai pensar em inglês antes de abrir: “How much is it?”",
+  "futurePacing": [
+   "Imagine a mesa da sua casa com todas as contas em ordem.",
+   "Veja o total no fim do papel e, ao lado, um pouco que sobrou.",
+   "Perceba a paz de quem manda no dinheiro, e não o contrário."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "A mesa das contas",
+   "objective": "Perguntar “quanto” e “quantos”.",
+   "intro": "Quando você concluir esta lição, as contas da casa vão falar inglês com você.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Você quer saber o preço. O que pergunta?",
+     "options": [
+      "How much is it?",
+      "How many is it?",
+      "How old is it?"
+     ],
+     "answer": "How much is it?",
+     "explain": "Preço é sempre “how much”.",
+     "speak": "How much is it?"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Você quer saber quantas moedas o menino tem. O que pergunta?",
+     "options": [
+      "How many coins do you have?",
+      "How much coins do you have?",
+      "How coins do you have?"
+     ],
+     "answer": "How many coins do you have?",
+     "explain": "Moedas se contam: “how many”.",
+     "speak": "How many coins do you have?"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "O plano do mês",
+   "objective": "Falar de gastos e do que sobra.",
+   "intro": "Quando você disser “Let's make a budget”, vai soar como quem comanda o próprio dinheiro.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Much ou many?",
+     "body": "much + o que não se conta: much money, much time, much water.\nmany + o que se conta: many bills, many coins.\na lot of serve para os dois: a lot of money, a lot of bills.\nHow much is it? = Quanto custa?",
+     "examples": [
+      "s1",
+      "s2",
+      "s4"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "much",
+     "options": [
+      "much",
+      "many",
+      "more"
+     ],
+     "explain": "“Money” não se conta em unidades: “much money”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "many",
+     "options": [
+      "many",
+      "much",
+      "lot"
+     ],
+     "explain": "Contas a pagar se contam: “many bills”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "high",
+     "options": [
+      "high",
+      "tall",
+      "long"
+     ],
+     "explain": "Conta, preço e nota “altos”: “high”. “Tall” é para pessoas e árvores."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Arroz ou chocolate?",
+   "objective": "Achar os detalhes importantes sem ler nada.",
+   "intro": "Quando você fechar os olhos e ouvir, vai perceber que já separa cada palavra.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s6"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "As luzes acesas",
+   "objective": "Usar as novas expressões dentro de um diálogo real.",
+   "intro": "Quando você chegar à última fala, estas pessoas já vão parecer vizinhas suas.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.4",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Dizer as frases do nível em voz alta, sem ler por letras.",
+   "intro": "Quando você imitar a música da frase, e não só as palavras, vai soar muito mais natural.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Much” termina com “tch”: “mâtch”. Em “budget”, o meio soa “dj”: “bâdjet”.",
+     "tip": "j_dg"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Conta de Luz",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "O mês está acabando e o dinheiro também. O que você diz?",
+     "options": [
+      "There isn't much left.",
+      "There aren't many left.",
+      "How much is it?"
+     ],
+     "answer": "There isn't much left.",
+     "explain": "Dinheiro não se conta em unidades: “much”.",
+     "speak": "There isn't much left."
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "left",
+     "options": [
+      "left",
+      "right",
+      "down"
+     ],
+     "explain": "Aqui, “left” é o que sobra."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s8"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s7"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

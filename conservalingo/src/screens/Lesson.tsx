@@ -4,18 +4,24 @@ import { colors, fonts, radius, space, fs } from '../theme';
 import { Btn, Card, H1, P, ProgressBar } from '../components/ui';
 import ExerciseView from '../components/ExerciseView';
 import Bento, { type BentoMood } from '../components/Bento';
-import { Bubbles, useDialogue } from '../components/Dialogue';
+import { Bubbles, speakerOf, useDialogue } from '../components/Dialogue';
+import { SlowToggle } from '../components/SlowToggle';
+import Portrait from '../art/Portrait';
+import Stage from '../art/Stage';
+import Confetti from '../art/Confetti';
+import { avatarOf } from '../art/looks';
+import { sceneFor } from '../art/Scene';
 import ChronicleScreen from './Chronicle';
 import { useStore } from '../store';
 import { levelContent, people, wisdom, wisdomById } from '../engine/content';
 import { blockOf, itemOf, lessonId, levelDef, slotDef, voiceOf } from '../engine/levels';
-import { buildLesson, buildPhonPractice, buildPractice, isGraded } from '../engine/exercises';
+import { buildLesson, buildPairs, buildPhonPractice, buildPractice, isGraded } from '../engine/exercises';
 import { mulberry32 } from '../engine/rng';
 import { review } from '../engine/srs';
 import { bump, dayKey, hash, stars } from '../engine/game';
-import { completeLesson, type LessonResult } from '../engine/progress';
+import { DRILLS, completeLesson, type LessonResult } from '../engine/progress';
 import { recordPhon } from '../engine/pron';
-import { say, sayPt } from '../engine/audio';
+import { preload, say, sayPt } from '../engine/audio';
 import { fx } from '../engine/fx';
 import { futurePacing, identityLine, praise, presupposition, seedOf } from '../engine/pnl';
 import type { LessonRef } from '../nav';
@@ -43,11 +49,13 @@ function Session({ target, onExit }: { target: LessonRef; onExit: () => void }) 
       return { id: lessonId(lv.id, target.slot), lv, spec, exercises, title: spec.title, type: spec.type };
     }
     if (target.kind === 'practice') return { id: 'practice', exercises: buildPractice(profile, rnd), title: 'Treino de Revisão & Pronúncia', type: 'practice' as const };
+    if (target.kind === 'pairs') return { id: 'pares', exercises: buildPairs(profile, rnd), title: 'Pares', type: 'pairs' as const };
     return { id: 'phon', exercises: buildPhonPractice(profile), title: 'Treino de Pronúncia', type: 'phon' as const };
   }, []);
   const lv = 'lv' in meta ? meta.lv : undefined;
   const spec = 'spec' in meta ? meta.spec : undefined;
-  const recovery = meta.type === 'practice' || meta.type === 'phon'; // sessões de recuperação não gastam escudos
+  const recovery = DRILLS.includes(meta.type); // os treinos não gastam escudos
+  useEffect(() => { preload(lv?.id, 'words', ...meta.exercises.map((e) => e.srsKey), ...meta.exercises.flatMap((e) => (e.pairs ?? []).map((x) => x.key))); }, []);
 
   const [phase, setPhase] = useState<Phase>(spec ? 'intro' : 'quiz');
   const [queue, setQueue] = useState<Exercise[]>(meta.exercises);
@@ -139,12 +147,14 @@ function Session({ target, onExit }: { target: LessonRef; onExit: () => void }) 
     const res = result ?? { talents: 0, xp: 0, gold: 0, stars: stars(errors) };
     const checkpoint = meta.type === 'checkpoint';
     const def = lv ? levelDef(lv.id) : undefined;
-    const cast0 = def ? blockOf(def).cast[0] : 'bento';
+    const crew = def ? blockOf(def).cast : ['ayrton', 'maria', 'beto', 'alice', 'jose', 'flavia'];
+    const cast0 = crew[seedOf(meta.id + dayKey()) % crew.length];
     const pr = praise(cast0, profile.name);
     const seed = seedOf(meta.id + profile.xp);
     return (
+      <View style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={s.pad}>
-        <View style={{ alignItems: 'center' }}><Bento mood={errors === 0 || checkpoint ? 'celebracao' : 'orgulhoso'} size={110} /></View>
+        <View style={{ alignItems: 'center' }}><Bento mood={errors === 0 || checkpoint ? 'celebracao' : 'orgulhoso'} size={150} /></View>
         {errors === 0 && !recovery ? <WaxSeal /> : <Text style={{ fontSize: fs(40), textAlign: 'center' }}>{'⭐'.repeat(res.stars)}</Text>}
         <H1 style={{ textAlign: 'center' }}>{checkpoint ? 'Checkpoint de Honra concluído!' : recovery ? 'Treino concluído!' : errors === 0 ? 'Sem nenhum erro!' : 'Lição concluída!'}</H1>
         <Card style={{ flexDirection: 'row', justifyContent: 'space-around', flexWrap: 'wrap', gap: 6 }}>
@@ -159,7 +169,7 @@ function Session({ target, onExit }: { target: LessonRef; onExit: () => void }) 
           <P style={{ color: colors.muted }}>{checkpoint && lv ? lv.pnl.presupposition : presupposition(seed)}</P>
         </Card>
         <Card style={{ flexDirection: 'row', gap: space.md, alignItems: 'center' }}>
-          <Text style={{ fontSize: fs(34) }}>{pr.emoji}</Text>
+          <Portrait who={people[cast0] ? cast0 : 'bento'} size={76} mood="happy" />
           <P style={{ flex: 1 }}>{pr.text}</P>
         </Card>
         {meta.type === 'escuta' && lv && <Transcript listening={lv.listening} />}
@@ -174,6 +184,8 @@ function Session({ target, onExit }: { target: LessonRef; onExit: () => void }) 
         </Card>
         <Btn title={checkpoint ? 'Ensaio mental do nível' : 'Continuar'} onPress={() => (checkpoint ? setPhase('future') : onExit())} />
       </ScrollView>
+      {(errors === 0 || checkpoint) && <Confetti />}
+      </View>
     );
   }
 
@@ -190,7 +202,8 @@ function Session({ target, onExit }: { target: LessonRef; onExit: () => void }) 
           <Text style={s.comboT}>{combo >= 5 ? `💎 2× Talentos! · ${combo} seguidas` : `🔥 Foco Firme! · ${combo} seguidas`}</Text>
         </View>
       )}
-      <ExerciseView key={`${cur.id}-${idx}`} ex={cur} onDone={(ok) => onAnswer(cur, ok)} asrAllowed={profile.asr !== false}
+      <ExerciseView key={`${cur.id}-${idx}`} ex={cur} onDone={(ok) => onAnswer(cur, ok)} asrAllowed={profile.asr !== false} me={avatarOf(profile)} shields={!recovery}
+        onPairs={(r) => updateProfile((p) => ({ ...p, srs: r.reduce((m, x) => ({ ...m, [x.key]: review(p.srs[x.key], x.ok) }), p.srs) }))}
         onSpeakScore={(acc, words) => updateProfile((p) => { const q = recordPhon(p, words); return acc >= 0.9 ? bump(q, 'speakGood') : q; })} />
     </View>
   );
@@ -201,7 +214,7 @@ function Intro({ lv, spec, onStart, onExit }: { lv: LevelContent; spec: LessonSp
   const def = levelDef(lv.id)!;
   return (
     <ScrollView contentContainerStyle={[s.pad, { alignItems: 'stretch', paddingTop: space.xl }]}>
-      <View style={{ alignItems: 'center' }}><Bento mood={MOOD[spec.type] ?? 'orgulhoso'} size={120} /></View>
+      <View style={{ alignItems: 'center' }}><Bento mood={MOOD[spec.type] ?? 'orgulhoso'} size={160} /></View>
       <Text style={s.kickerC}>NÍVEL {def.n} · LIÇÃO {spec.slot} DE 10</Text>
       <Text style={s.slotT}>{sd.icon} {sd.title}</Text>
       <H1 style={{ textAlign: 'center' }}>{spec.title}</H1>
@@ -266,58 +279,70 @@ function Transcript({ listening }: { listening: Listening }) {
 }
 
 function Story({ lv, dialogue, onStart, onExit }: { lv: LevelContent; dialogue: Dialogue; onStart: () => void; onExit: () => void }) {
+  const { profile } = useStore();
   const [slow, setSlow] = useState(false);
+  const [heard, setHeard] = useState(false);
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const ys = useRef<number[]>([]);
-  const { play, stop, playLine, playAll } = useDialogue(dialogue.lines, slow, (i) => scroll.current?.scrollTo({ y: Math.max(0, (ys.current[i] ?? 0) - 120), animated: true }));
+  const { play, stop, playLine, playAll } = useDialogue(dialogue.lines, slow, (i) => scroll.current?.scrollTo({ y: Math.max(0, (ys.current[i] ?? 0) - 70), animated: true }), () => setHeard(true));
   const vocab = (dialogue.vocab ?? []).map((r) => itemOf(lv, r)).filter(Boolean);
+  const scene = useMemo(() => sceneFor(dialogue.lines.map((l) => l.en).join(' ')), []);
   return (
-    <ScrollView ref={scroll} contentContainerStyle={s.pad}>
-      <H1>{dialogue.title}</H1>
-      <P style={{ color: colors.muted }}>Ouça a conversa: cada palavra aparece no instante em que é falada. Toque em um balão para ouvir só ele.</P>
-      <View style={{ flexDirection: 'row', gap: space.sm }}>
-        <View style={{ flex: 1 }}>
-          {play ? <Btn kind="ghost" title="⏹ Parar" onPress={stop} /> : <Btn kind="gold" title="▶ Ouvir" onPress={playAll} />}
-        </View>
-        <View style={{ flex: 1 }}>
-          <Btn kind={slow ? 'success' : 'ghost'} style={{ paddingHorizontal: 6 }} title={slow ? '🐢 Devagar ✓' : '🐢 Devagar'} onPress={() => setSlow((v) => !v)} />
-        </View>
+    <View style={{ flex: 1 }}>
+      <View style={s.top}>
+        <Pressable onPress={() => { stop(); onExit(); }} hitSlop={12} accessibilityRole="button" accessibilityLabel="Sair da história"><Text style={{ fontSize: fs(24), color: colors.muted }}>✕</Text></Pressable>
+        <Text style={s.topT} numberOfLines={2}>{dialogue.title}</Text>
+        <SlowToggle on={slow} onPress={() => setSlow((v) => !v)} />
       </View>
-      <Bubbles lines={dialogue.lines} play={play} onTap={(i) => playLine(i, false)} onLayoutLine={(i, y) => { ys.current[i] = y; }} />
-      {vocab.length > 0 && (
-        <Card style={{ backgroundColor: colors.goldSoft }}>
-          <Text style={s.kicker}>BLOCOS DE EXPRESSÃO</Text>
-          {vocab.map((v) => (
-            <Pressable key={v!.ref} onPress={() => say(v!.en)}><P>🔊 <Text style={{ fontFamily: fonts.sansBold }}>{v!.en}</Text> — {v!.pt}</P></Pressable>
-          ))}
-        </Card>
-      )}
-      <Btn title="Praticar a conversa" onPress={() => { stop(); onStart(); }} />
-      <Btn kind="ghost" title="Sair" onPress={() => { stop(); onExit(); }} />
-    </ScrollView>
+      <View style={{ paddingHorizontal: space.md }}>
+        <Stage scene={scene} cast={dialogue.lines.map((l) => l.who)} speaking={speakerOf(dialogue.lines, play)} outfit={profile.outfit} ratio={1.95} />
+      </View>
+      <ScrollView ref={scroll} contentContainerStyle={s.pad}>
+        {!play && !heard && <P style={{ color: colors.muted }}>Cada palavra aparece no instante em que é falada. Toque em um balão para ouvir só ele.</P>}
+        <Bubbles lines={dialogue.lines} play={play} onTap={(i) => playLine(i, false)} onLayoutLine={(i, y) => { ys.current[i] = y; }} />
+        {vocab.length > 0 && !play && (
+          <Card style={{ backgroundColor: colors.goldSoft }}>
+            <Text style={s.kicker}>BLOCOS DE EXPRESSÃO</Text>
+            {vocab.map((v) => (
+              <Pressable key={v!.ref} onPress={() => say(v!.en)}><P>🔊 <Text style={{ fontFamily: fonts.sansBold }}>{v!.en}</Text> — {v!.pt}</P></Pressable>
+            ))}
+          </Card>
+        )}
+      </ScrollView>
+      <View style={s.foot}>
+        <View style={{ flex: 1 }}>{play ? <Btn kind="ghost" title="⏹ Parar" onPress={stop} /> : <Btn kind={heard ? 'ghost' : 'gold'} title={heard ? '🔁 De novo' : '▶ Ouvir'} onPress={playAll} />}</View>
+        <View style={{ flex: 1 }}><Btn kind={heard ? 'primary' : 'ghost'} title="Praticar" onPress={() => { stop(); onStart(); }} /></View>
+      </View>
+    </View>
   );
 }
 
 /** Escuta Ativa: áudio SEM texto; o aluno entende pelo ouvido e depois responde. */
 function Station({ listening, onStart, onExit }: { listening: Listening; onStart: () => void; onExit: () => void }) {
+  const { profile } = useStore();
   const [slow, setSlow] = useState(false);
   const [heard, setHeard] = useState(0);
   const { play, stop, playAll } = useDialogue(listening.lines, slow, undefined, () => setHeard((n) => n + 1));
+  const who = speakerOf(listening.lines, play);
+  const scene = useMemo(() => sceneFor(listening.lines.map((l) => l.en).join(' ')), []);
   return (
-    <ScrollView contentContainerStyle={s.pad}>
-      <H1>🎧 {listening.title}</H1>
-      <P style={{ color: colors.muted }}>Ouça sem ler. Depois responda às perguntas e faça o ditado. Ouça quantas vezes quiser, inclusive devagar.</P>
-      <View style={s.radio}>
-        <Bento mood={play ? 'incentivador' : 'pensativo'} size={90} />
-        <Text style={{ fontFamily: fonts.sansBold, fontSize: fs(15), color: colors.navy, textAlign: 'center' }}>
-          {play ? `Falando: ${people[listening.lines[play.line].who]?.name}` : heard ? 'Ouvido! Ouça de novo ou responda.' : 'Toque para ouvir'}
-        </Text>
+    <View style={{ flex: 1 }}>
+      <View style={s.top}>
+        <Pressable onPress={() => { stop(); onExit(); }} hitSlop={12} accessibilityRole="button" accessibilityLabel="Sair da escuta"><Text style={{ fontSize: fs(24), color: colors.muted }}>✕</Text></Pressable>
+        <Text style={s.topT} numberOfLines={2}>{listening.title}</Text>
+        <SlowToggle on={slow} onPress={() => setSlow((v) => !v)} />
       </View>
-      {play ? <Btn kind="ghost" title="⏹ Parar" onPress={stop} /> : <Btn kind="gold" title={heard ? '🔁 Ouvir de novo' : '▶ Ouvir o diálogo'} onPress={playAll} />}
-      <Btn kind={slow ? 'success' : 'ghost'} title={slow ? '🐢 Devagar ✓' : '🐢 Devagar'} onPress={() => setSlow((v) => !v)} />
-      <Btn title="Responder" disabled={!heard} onPress={() => { stop(); onStart(); }} />
-      <Btn kind="ghost" title="Sair" onPress={() => { stop(); onExit(); }} />
-    </ScrollView>
+      <ScrollView contentContainerStyle={s.pad}>
+        <Stage scene={scene} cast={listening.lines.map((l) => l.who)} speaking={who} outfit={profile.outfit} ratio={1.6} />
+        <Text style={s.now}>{who ? `${people[who]?.name} está falando…` : play ? '…' : heard ? 'Ouvido! Ouça de novo ou responda.' : 'Feche os olhos, se quiser, e escute.'}</Text>
+        <View style={s.dots}>{listening.lines.map((_, i) => <View key={i} style={[s.dot, (play ? i <= play.line : heard > 0) && { backgroundColor: colors.gold }]} />)}</View>
+        <P style={{ color: colors.muted, textAlign: 'center' }}>Aqui não há texto: entenda pelo ouvido. Depois vêm três perguntas e um ditado. Ouça quantas vezes quiser.</P>
+      </ScrollView>
+      <View style={s.foot}>
+        <View style={{ flex: 1 }}>{play ? <Btn kind="ghost" title="⏹ Parar" onPress={stop} /> : <Btn kind={heard ? 'ghost' : 'gold'} title={heard ? '🔁 De novo' : '▶ Ouvir'} onPress={playAll} />}</View>
+        <View style={{ flex: 1 }}><Btn title="Responder" disabled={!heard} onPress={() => { stop(); onStart(); }} /></View>
+      </View>
+    </View>
   );
 }
 
@@ -332,5 +357,10 @@ const s = StyleSheet.create({
   seal: { width: 110, height: 110, borderRadius: 55, backgroundColor: colors.gold, borderWidth: 6, borderColor: '#8A6508', alignItems: 'center', justifyContent: 'center' },
   sealT: { color: '#fff', fontSize: fs(30) },
   sealS: { color: '#fff', fontFamily: fonts.sansBold, fontSize: fs(14) },
-  radio: { alignItems: 'center', gap: 6, padding: space.lg, backgroundColor: colors.navySoft, borderRadius: radius.lg },
+  top: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: space.md, paddingVertical: 10 },
+  topT: { flex: 1, fontFamily: fonts.serif, fontSize: fs(15), lineHeight: fs(15) * 1.25, color: colors.navy },
+  foot: { flexDirection: 'row', gap: space.sm, padding: space.md, paddingBottom: space.lg + 16, borderTopWidth: 2, borderTopColor: colors.line },
+  now: { fontFamily: fonts.sansBold, fontSize: fs(16), color: colors.navy, textAlign: 'center' },
+  dots: { flexDirection: 'row', gap: 8, justifyContent: 'center' },
+  dot: { width: 14, height: 14, borderRadius: 7, backgroundColor: colors.line },
 });

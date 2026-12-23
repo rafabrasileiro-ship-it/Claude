@@ -1,0 +1,365 @@
+# Rádio True Lingo: um episódio por bloco de níveis (~1 minuto e 3 perguntas).
+# @ bloco | ícone | título | chamada      (R01 = bloco 0 … R21 = bloco 20)
+# personagem: EN | PT
+# ? pergunta | *certa | errada | errada   (em português até o A2; em inglês a partir do B1)
+
+@ 0 | 🎙️ | O primeiro programa | Estreia da Rádio True Lingo! O apresentador é pontual, mas onde está o convidado?
+ayrton: Good morning! This is True Lingo Radio. | Bom dia! Esta é a Rádio True Lingo.
+helena: Good morning! I am Helena. I am a teacher. | Bom dia! Eu sou a Helena. Sou professora.
+ayrton: And I am Ayrton. It is seven o'clock. | E eu sou o Ayrton. São sete horas.
+helena: Our guest today is Lucas. Where is he? | O nosso convidado de hoje é o Lucas. Onde ele está?
+ayrton: He is always on time. Is he sick? | Ele é sempre pontual. Ele está doente?
+lucas: Good morning, sir. Good morning, ma'am. I am here. | Bom dia, senhor. Bom dia, senhora. Estou aqui.
+helena: Lucas! Are you under the table? | Lucas! Você está embaixo da mesa?
+lucas: Yes, ma'am. My hat is under the table, too. | Sim, senhora. O meu quepe também está embaixo da mesa.
+ayrton: You are on time, but your hat is late! | Você está na hora, mas o seu quepe está atrasado!
+lucas: Thank you, sir. Now we are ready. | Obrigado, senhor. Agora estamos prontos.
+helena: Welcome, everyone! We are happy you are here. | Bem-vindos, todos! Estamos felizes por vocês estarem aqui.
+? Que horas são quando o programa começa? | *Sete horas | Oito horas | Nove horas
+? Onde está o Lucas? | *Embaixo da mesa | Na escola | Em casa
+? O que o Lucas foi buscar? | *O quepe | O livro | O relógio
+
+@ 1 | 🥚 | O ovo que sumiu | O chef Gabriel vai fazer um bolo ao vivo. Havia três ovos na mesa. Agora só há dois...
+gabriel: Welcome to our kitchen! Today we make a cake. | Bem-vindos à nossa cozinha! Hoje vamos fazer um bolo.
+maria: There are three eggs on the table. | Há três ovos na mesa.
+gabriel: There is milk, and there is flour. | Há leite e há farinha.
+davi: Dad, there are only two eggs now. | Pai, agora só há dois ovos.
+gabriel: Two? Where is my egg? | Dois? Onde está o meu ovo?
+liz: It is in my bed. | Está na minha cama.
+maria: In your bed, Liz? Why? | Na sua cama, Liz? Por quê?
+liz: The egg is cold. There is a baby bird inside. | O ovo está com frio. Há um passarinho bebê dentro.
+davi: Liz, this egg is from the store! | Liz, este ovo é do mercado!
+gabriel: Thank you, Liz. You have a big heart. | Obrigado, Liz. Você tem um coração grande.
+maria: Our cake has two eggs and a lot of love. | O nosso bolo tem dois ovos e muito amor.
+? O que eles vão fazer? | *Um bolo | Uma sopa | Um pão
+? Onde está o ovo que sumiu? | *Na cama da Liz | Na geladeira | No jardim
+? Por que a Liz pegou o ovo? | *Ela achou que havia um passarinho dentro | Ela estava com fome | Ela não gosta de bolo
+
+@ 2 | 🐓 | Quem acorda mais cedo? | Um concurso ao vivo: quem é o madrugador do dia? A resposta vai surpreender o José.
+jose: Who gets up early? Call us now! | Quem acorda cedo? Ligue para nós agora!
+beatriz: I get up at five thirty, and José at six. | Eu acordo às cinco e meia, e o José, às seis.
+jose: She always wins. Hello! Who is this? | Ela sempre ganha. Alô! Quem fala?
+flavia: This is Flávia. I work on a farm. | Aqui é a Flávia. Eu trabalho em uma fazenda.
+beatriz: What time do you get up, Flávia? | A que horas você acorda, Flávia?
+flavia: I get up at five. We have two hundred cows. | Eu acordo às cinco. Nós temos duzentas vacas.
+rafael: Excuse me. I get up at four thirty. | Com licença. Eu acordo às quatro e meia.
+jose: Four thirty! Rafael is our winner! | Quatro e meia! O Rafael é o nosso vencedor!
+rafael: No, sir. Our rooster gets up at four. | Não, senhor. O nosso galo acorda às quatro.
+beatriz: And who wakes up the rooster? | E quem acorda o galo?
+rafael: Antonella. She is three, and she never sleeps late. | A Antonella. Ela tem três anos e nunca dorme até tarde.
+jose: Antonella wins! The prize is a long nap. | A Antonella ganhou! O prêmio é uma boa soneca.
+? A que horas a Beatriz acorda? | *Às cinco e meia | Às seis | Às quatro
+? Onde a Flávia trabalha? | *Em uma fazenda | Em um hospital | Em uma escola
+? Quem acorda primeiro de todos? | *A Antonella | O Rafael | O galo
+
+@ 3 | 🚦 | Perdido no centro | O programa ajuda motoristas perdidos. O primeiro a ligar é alguém que constrói estradas!
+beto: Good afternoon! Today we help drivers in the city. | Boa tarde! Hoje ajudamos motoristas na cidade.
+clara: Hello! Where are you? | Alô! Onde você está?
+ayrton: I am next to the bank. I am lost. | Estou ao lado do banco. Estou perdido.
+beto: Ayrton, is that you? You build roads! | Ayrton, é você? Você constrói estradas!
+ayrton: Yes, but this street is new. | Sim, mas esta rua é nova.
+clara: Go straight and turn left at the church. | Siga em frente e vire à esquerda na igreja.
+ayrton: I am at the church. Now what? | Estou na igreja. E agora?
+lucas: Stop, sir! You must not turn here. It is closed. | Pare, senhor! Não é permitido virar aqui. Está fechado.
+ayrton: Good afternoon, officer. Can you help me? | Boa tarde, oficial. O senhor pode me ajudar?
+lucas: Yes, sir. Look up. Can you see the flag? | Sim, senhor. Olhe para cima. Consegue ver a bandeira?
+ayrton: Yes, I can! It is next to the park. | Sim, consigo! Ela fica ao lado do parque.
+lucas: Follow the flag, and you are home. | Siga a bandeira e o senhor chega em casa.
+beto: Dear friends, the flag is our best map! | Queridos amigos, a bandeira é o nosso melhor mapa!
+? Onde o Ayrton está no começo? | *Ao lado do banco | Atrás da escola | Dentro do hospital
+? Por que ele não pode virar ali? | *A rua está fechada | O carro quebrou | Já é noite
+? O que ele deve seguir? | *A bandeira | O ônibus | O rio
+
+@ 4 | 🐸 | Adivinhe o animal | Hora das crianças: charadas de animais. A última é a mais difícil de todas!
+miguel: Hello, kids! Let's play. Guess the animal! | Olá, crianças! Vamos brincar. Adivinhem o animal!
+heloisa: It is big and gray. | Ele é grande e cinza.
+gael: Is it an elephant? | É um elefante?
+miguel: Yes! Very good! Next one. | Sim! Muito bem! Próximo.
+cecilia: It is green, and it can jump. | Ele é verde e sabe pular.
+gael: I know! It is a frog! | Eu sei! É um sapo!
+cecilia: Right! Now it is your turn, Noah. | Certo! Agora é a sua vez, Noah.
+noah: It is brown, it has four legs, and it sleeps. | Ele é marrom, tem quatro patas e dorme.
+arthur: A dog? A horse? A cow? | Um cachorro? Um cavalo? Uma vaca?
+noah: No! It is my dad's old chair! | Não! É a cadeira velha do meu pai!
+heloisa: A chair is not an animal! And it can't sleep! | Cadeira não é animal! E não sabe dormir!
+noah: But my dad sleeps there every day. | Mas o meu pai dorme lá todos os dias.
+miguel: Be kind to animals, kids. And to old chairs! | Sejam gentis com os animais, crianças. E com as cadeiras velhas!
+? Qual é o primeiro animal? | *Um elefante | Um cavalo | Um sapo
+? O que o animal verde sabe fazer? | *Pular | Voar | Cantar
+? Qual é a resposta da charada do Noah? | *A cadeira do pai dele | O cachorro | A vaca
+
+@ 5 | 📻 | O rádio do avô | Uma lembrança de domingo: na noite em que o rádio parou, a história não parou.
+beto: Good evening, friends. Tonight we remember old Sundays. | Boa noite, amigos. Hoje vamos lembrar os domingos de antigamente.
+clara: When I was a girl, we had lunch at my grandmother's house. | Quando eu era menina, nós almoçávamos na casa da minha avó.
+beto: My grandfather had a big radio in the living room. | O meu avô tinha um rádio grande na sala.
+gael: Dad, did it have pictures? | Pai, ele tinha imagens?
+beto: No, son. We made the pictures in our heads. | Não, filho. Nós fazíamos as imagens na cabeça.
+clara: What did you listen to? | O que vocês ouviam?
+beto: We listened to stories. One night, the radio stopped. | Nós ouvíamos histórias. Uma noite, o rádio parou.
+gael: Oh, no! What did your grandfather do? | Ah, não! O que o seu avô fez?
+beto: He opened it, closed it, and told us the end himself. | Ele abriu, fechou e nos contou o final ele mesmo.
+clara: Did he know the end? | Ele sabia o final?
+beto: No, he didn't. But his story was better! | Não sabia. Mas a história dele era melhor!
+gael: Dad, turn off the radio and tell us that story. | Pai, desligue o rádio e conte essa história para nós.
+beto: Good night, friends. I have work to do! | Boa noite, amigos. Eu tenho trabalho a fazer!
+? Onde ficava o rádio do avô? | *Na sala | Na cozinha | No quintal
+? O que aconteceu uma noite? | *O rádio parou | A luz acabou | O avô dormiu
+? Quem contou o final da história? | *O avô | O rádio | O vizinho
+
+@ 6 | 🌉 | A ponte de brinquedo | Miguel tinha pressa e a cola ainda estava secando. Qual foi a palavra que salvou a ponte?
+helena: Welcome back. Our word today is patience. | Bem-vindos de volta. A nossa palavra de hoje é paciência.
+ayrton: Last night, Miguel and I were building a toy bridge. | Ontem à noite, o Miguel e eu estávamos construindo uma ponte de brinquedo.
+miguel: The glue was drying, but I was in a hurry. | A cola estava secando, mas eu estava com pressa.
+helena: So, what happened? | E então, o que aconteceu?
+miguel: I put a toy truck on it, and the bridge fell. | Eu coloquei um caminhão de brinquedo em cima, e a ponte caiu.
+ayrton: He was sad, but he didn't give up. | Ele ficou triste, mas não desistiu.
+miguel: We started again because Dad said one word. | Nós recomeçamos porque o papai disse uma palavra.
+helena: Was it patience? | Foi paciência?
+miguel: No, Mom. It was tomorrow! | Não, mãe. Foi amanhã!
+heloisa: Is the bridge ready now? | A ponte já está pronta?
+miguel: Yes! It was drying while I was sleeping. | Sim! Ela estava secando enquanto eu dormia.
+ayrton: This morning, it held ten toy trucks. | Hoje de manhã, ela aguentou dez caminhões de brinquedo.
+helena: Strong things need time, dear friends. | Coisas fortes precisam de tempo, queridos amigos.
+? O que o Miguel e o pai estavam construindo? | *Uma ponte de brinquedo | Um barco | Uma casinha
+? Por que a ponte caiu? | *A cola ainda estava secando | A Heloísa pisou nela | O vento derrubou
+? Qual foi a palavra do pai? | *Amanhã | Paciência | Cuidado
+
+@ 7 | 🪙 | O pote de moedas | Arthur e Cecília explicam ao vivo o que vão fazer com o dinheiro deles. José aprende uma lição.
+jose: Today, two young experts are going to talk about money. | Hoje, dois jovens especialistas vão falar sobre dinheiro.
+beatriz: Arthur, how much money do you have in your jar? | Arthur, quanto dinheiro você tem no seu pote?
+arthur: I have forty dollars. I'm going to buy a bicycle. | Eu tenho quarenta dólares. Vou comprar uma bicicleta.
+jose: How much does the bicycle cost? | Quanto custa a bicicleta?
+arthur: One hundred dollars, so I'm going to wash cars. | Cem dólares, então eu vou lavar carros.
+beatriz: And you, Cecília? How many coins do you have? | E você, Cecília? Quantas moedas você tem?
+cecilia: I had many coins, but I gave some to the church. | Eu tinha muitas moedas, mas dei algumas para a igreja.
+jose: Will you have enough for your new doll? | Você vai ter o suficiente para a sua boneca nova?
+cecilia: Not this month. But the doll will wait for me. | Este mês, não. Mas a boneca vai esperar por mim.
+arthur: I'll wash one more car, for her doll. | Eu vou lavar mais um carro, para a boneca dela.
+jose: My friends, that is the best investment of the day! | Meus amigos, esse é o melhor investimento do dia!
+? Quanto custa a bicicleta? | *Cem dólares | Quarenta dólares | Sessenta dólares
+? Para quem a Cecília deu algumas moedas? | *Para a igreja | Para o Arthur | Para a escola
+? Como o Arthur vai ajudar a irmã? | *Lavando mais um carro | Emprestando a bicicleta | Vendendo a boneca
+
+@ 8 | 🍰 | O bolo sem nome | Concurso de bolos na vizinhança. O melhor de todos não tem dono, mas tem um bilhete.
+maria: Live from our street, this is the neighborhood cake contest! | Ao vivo da nossa rua, este é o concurso de bolos da vizinhança!
+gabriel: I'm a chef, so I can't enter. I'm only the judge. | Eu sou chef, então não posso concorrer. Sou só o juiz.
+alice: My cake is smaller than the others, but it's sweeter. | O meu bolo é menor que os outros, mas é mais doce.
+lucas: Mine is the tallest. It's also the heaviest. | O meu é o mais alto. Também é o mais pesado.
+gabriel: Lucas, is this a cake or a brick? | Lucas, isto é um bolo ou um tijolo?
+lucas: It's stronger than a brick, sir. | É mais forte que um tijolo, senhor.
+maria: And whose cake is that, next to the window? | E de quem é aquele bolo, ao lado da janela?
+gabriel: It has no name. It's simple, but it's the best! | Não tem nome. É simples, mas é o melhor!
+alice: Look under the plate. There's a note. | Olhem embaixo do prato. Há um bilhete.
+maria: It says, "For the new neighbors, with love." | Ele diz: "Para os novos vizinhos, com amor."
+gabriel: Then we can't eat it. It belongs to them. | Então não podemos comer. Ele pertence a eles.
+lucas: Let's take it to them. My cake can hold the door open! | Vamos levar para eles. O meu bolo pode segurar a porta aberta!
+? Por que o Gabriel não pode concorrer? | *Porque ele é chef | Porque ele está doente | Porque ele chegou tarde
+? Como é o bolo do Lucas? | *Alto e pesado | Pequeno e doce | Simples e leve
+? Para quem era o melhor bolo? | *Para os novos vizinhos | Para o juiz | Para a Alice
+
+@ 9 | 🤝 | Um aperto de mão | Uma entrevista sobre negócios. O que vale mais: o dobro do dinheiro ou a palavra dada?
+beatriz: Good morning. Our guest has run a farm business for twelve years. | Bom dia. A nossa convidada administra um negócio rural há doze anos.
+flavia: Thank you for having me. I've brought you some cheese. | Obrigada pelo convite. Eu trouxe um queijo para vocês.
+jose: Flávia, what is the hardest deal you have ever made? | Flávia, qual foi o negócio mais difícil que você já fez?
+flavia: A buyer offered me double for corn that was already promised to a neighbor. | Um comprador me ofereceu o dobro por um milho já prometido a um vizinho.
+jose: Double! Was there a signed contract with the neighbor? | O dobro! Havia um contrato assinado com o vizinho?
+flavia: No, there wasn't. There was only a handshake. | Não havia. Havia apenas um aperto de mão.
+beatriz: So you could sell it to someone else. | Então você podia vender para outra pessoa.
+flavia: I could, but I wouldn't. My word is worth more than corn. | Eu podia, mas não venderia. A minha palavra vale mais do que milho.
+jose: Have you ever regretted it? | Você já se arrependeu?
+flavia: Never. That neighbor has sent me customers ever since. | Nunca. Aquele vizinho me manda clientes desde então.
+beatriz: Could you give our listeners some advice? | Você poderia dar um conselho aos nossos ouvintes?
+flavia: Keep small promises, and people will trust you with big ones. | Cumpra as promessas pequenas, e as pessoas confiarão as grandes a você.
+jose: And bring cheese to every interview! | E leve queijo a toda entrevista!
+? What did the buyer offer Flávia? | *Double the price | A new farm | A signed contract
+? What did she have with the neighbor? | *Only a handshake | A written contract | A bank loan
+? What has the neighbor done since then? | *He has sent her customers | He has sold her cheese | He has moved away
+
+@ 10 | 🕰️ | A máquina do tempo | Que invenção mudou o mundo mais do que qualquer exército? Gael acha que sabe a resposta.
+beto: Welcome to Time Machine, the history show for curious families. | Bem-vindos à Máquina do Tempo, o programa de história para famílias curiosas.
+clara: What invention has changed the world more than any army? | Que invenção mudou o mundo mais do que qualquer exército?
+gael: Is it the airplane? Is it the phone? | É o avião? É o telefone?
+beto: Good guesses, but this machine is much older. | Bons palpites, mas esta máquina é muito mais antiga.
+clara: In the fifteenth century, a German craftsman built a press with metal letters. | No século quinze, um artesão alemão construiu uma prensa com letras de metal.
+gael: Gutenberg! We read about him at school. | Gutenberg! Nós lemos sobre ele na escola.
+beto: Before him, monks copied books by hand, so books were rare. | Antes dele, monges copiavam os livros à mão, por isso os livros eram raros.
+clara: His most famous book was the Bible. | O livro mais famoso dele foi a Bíblia.
+gael: Have you ever seen one of those Bibles, Dad? | Você já viu uma dessas Bíblias, pai?
+beto: Yes, I have. I saw one in a museum, and I almost forgot to breathe. | Já, sim. Eu vi uma em um museu e quase esqueci de respirar.
+clara: Because of that press, ordinary families have learned to read. | Por causa daquela prensa, famílias comuns aprenderam a ler.
+gael: So every book on my shelf is a small miracle. | Então todo livro na minha estante é um pequeno milagre.
+beto: It is, son. Turn off the radio and open one. | É, sim, filho. Desligue o rádio e abra um.
+? When did the craftsman build his press? | *In the fifteenth century | In the tenth century | In the nineteenth century
+? Why were books rare before him? | *Monks copied them by hand | Nobody wanted them | They were made of metal
+? Where did Beto see one of those Bibles? | *In a museum | At school | On a shelf at home
+
+@ 11 | 🔨 | O balanço quebrado | Ao vivo da reunião da cidade: o parque precisa de conserto. Escrever uma carta ou levar o martelo?
+alice: Tonight we are live from the town meeting. The topic is the park. | Hoje estamos ao vivo da reunião da cidade. O assunto é o parque.
+lucas: The swings are broken, and nobody has fixed them. | Os balanços estão quebrados, e ninguém consertou.
+alice: If we write to the mayor, he will read our letter. | Se escrevermos ao prefeito, ele lerá a nossa carta.
+lucas: He should. But a letter won't hold a hammer. | Ele deveria. Mas uma carta não segura um martelo.
+alice: So what would you do if you were the mayor? | Então o que você faria se fosse o prefeito?
+lucas: If I were the mayor, I would call the fathers on my street. | Se eu fosse o prefeito, chamaria os pais da minha rua.
+theo: Dad, you don't have to be the mayor to call them! | Pai, você não precisa ser o prefeito para chamá-los!
+alice: Friends, that was Theo, our youngest citizen. | Amigos, esse foi o Theo, o nosso cidadão mais jovem.
+lucas: He's right. If ten neighbors come on Saturday, we will finish by noon. | Ele tem razão. Se dez vizinhos vierem no sábado, terminaremos até o meio-dia.
+alice: We must ask for permission first. That's the law. | Precisamos pedir autorização primeiro. É a lei.
+lucas: Of course. We ought to do the right thing in the right way. | Claro. Devemos fazer a coisa certa do jeito certo.
+theo: If you bring the hammer, I'll bring the lemonade! | Se você levar o martelo, eu levo a limonada!
+? What is broken in the park? | *The swings | The gate | The lights
+? What would Lucas do if he were the mayor? | *Call the fathers on his street | Write a long letter | Close the park
+? What must they do before the work? | *Ask for permission | Buy lemonade | Elect a new mayor
+
+@ 12 | 🌧️ | O joelho do vovô | A previsão do tempo da fazenda: o satélite diz uma coisa, o joelho do vovô diz outra. Quem acerta?
+rafael: Good evening, farmers. Here is the weather report. | Boa noite, agricultores. Aqui está a previsão do tempo.
+flavia: This time tomorrow, heavy rain will be falling on the valley. | Amanhã a esta hora, uma chuva forte estará caindo no vale.
+rafael: So don't plant tonight. Check your drains first. | Então não plantem hoje à noite. Primeiro, verifiquem os drenos.
+flavia: Our sensors show that the soil is already wet. | Os nossos sensores mostram que o solo já está molhado.
+noah: Mom, Grandpa's knee says the same thing! | Mãe, o joelho do vovô diz a mesma coisa!
+rafael: Friends, my father's knee has never been wrong. | Amigos, o joelho do meu pai nunca errou.
+flavia: The satellite says six o'clock. What does the knee say? | O satélite diz seis horas. O que diz o joelho?
+noah: Grandpa says five thirty, so bring in the laundry! | O vovô diz cinco e meia, então recolham a roupa!
+rafael: First we measure, and then we listen to experience. | Primeiro medimos, e depois ouvimos a experiência.
+flavia: Next week we will be harvesting the corn, as long as the ground is dry. | Na semana que vem estaremos colhendo o milho, desde que o chão esteja seco.
+noah: And if it isn't dry? | E se não estiver seco?
+rafael: Then we will be fixing the tractor. There is always work on a farm. | Então estaremos consertando o trator. Sempre há trabalho em uma fazenda.
+? What will be happening tomorrow at this time? | *Heavy rain will be falling | They will be harvesting corn | The tractor will be leaving
+? What else predicts the rain? | *Grandpa's knee | The neighbor's dog | The church bell
+? What will they do if the ground isn't dry? | *Fix the tractor | Plant more corn | Move to the city
+
+@ 13 | 🐐 | O caso do portão | Um portão foi quebrado e um menino foi acusado. Alice e Lucas examinam as provas.
+alice: Good evening. Tonight's case was reported by our own neighbors. | Boa noite. O caso de hoje foi relatado pelos nossos próprios vizinhos.
+lucas: A wooden gate was broken on Friday night, and a boy was accused. | Um portão de madeira foi quebrado na sexta à noite, e um menino foi acusado.
+alice: The owner said that he had seen the boy running away. | O dono disse que tinha visto o menino fugindo.
+lucas: And the boy told us that he had been chasing a loose dog. | E o menino nos contou que estava correndo atrás de um cachorro solto.
+alice: In law, a person is presumed innocent until guilt is proven. | No Direito, uma pessoa é considerada inocente até que a culpa seja provada.
+lucas: So the gate was examined. Two deep marks were found near the bottom. | Então o portão foi examinado. Duas marcas fundas foram encontradas perto da base.
+alice: They hadn't been made by a boy. They had been made by horns. | Elas não tinham sido feitas por um menino. Tinham sido feitas por chifres.
+lucas: The owner was asked whether he kept any animals. | Perguntaram ao dono se ele criava algum animal.
+alice: He admitted that his goat had been missing since Friday. | Ele admitiu que a cabra dele estava sumida desde sexta-feira.
+lucas: An apology was offered before the judge could even speak. | Um pedido de desculpas foi feito antes mesmo de o juiz falar.
+alice: Remember, friends: a good name can be broken faster than a gate. | Lembrem-se, amigos: um bom nome pode ser quebrado mais rápido do que um portão.
+lucas: And the goat? She was found in the boy's garden, eating roses. | E a cabra? Ela foi encontrada no jardim do menino, comendo rosas.
+? What was the boy accused of? | *Breaking a gate | Stealing a dog | Losing a goat
+? What was found near the bottom of the gate? | *Marks made by horns | The boy's shoes | A broken key
+? What is the lesson of the case? | *Don't accuse anyone without proof | Always lock the gate | Never run at night
+
+@ 14 | 📐 | A viga cansada | O engenheiro Ayrton conta o erro que quase cometeu e o homem simples que o salvou.
+helena: Engineers love talking about success. Tonight, mine will talk about a mistake. | Engenheiros adoram falar de sucesso. Hoje, o meu vai falar de um erro.
+ayrton: It was my first bridge. I had checked every number except one. | Era a minha primeira ponte. Eu tinha conferido todos os números, menos um.
+helena: Who noticed it? | Quem percebeu?
+ayrton: An old carpenter who had never opened an engineering book. | Um velho carpinteiro que nunca tinha aberto um livro de engenharia.
+helena: What did he see that you hadn't seen? | O que ele viu que você não tinha visto?
+ayrton: A crack as thin as a hair. He tapped the beam and said it sounded tired. | Uma rachadura fina como um fio de cabelo. Ele bateu na viga e disse que ela soava cansada.
+helena: If he had kept quiet, what would have happened? | Se ele tivesse ficado calado, o que teria acontecido?
+ayrton: The beam would have failed, and someone might have been hurt. | A viga teria cedido, e alguém poderia ter se machucado.
+helena: And if you had been too proud to listen? | E se você tivesse sido orgulhoso demais para ouvir?
+ayrton: Then I would have lost much more than a bridge. | Então eu teria perdido muito mais do que uma ponte.
+helena: In music we say the same: first you listen, and then you play. | Na música dizemos o mesmo: primeiro se escuta, e depois se toca.
+ayrton: Every bridge I have designed since then has his initials on one beam. | Toda ponte que projetei desde então tem as iniciais dele em uma viga.
+? Who noticed the problem? | *An old carpenter | A music teacher | Another engineer
+? What would have happened if he had kept quiet? | *The beam would have failed | The bridge would have been taller | The work would have been cheaper
+? How does Ayrton honor him? | *He puts his initials on a beam | He built him a statue | He wrote him a song
+
+@ 15 | 🚚 | O caminhão trocado | José esperava madeira e recebeu farinha. Sem acusar ninguém, a turma segue a pista.
+jose: Our truck arrived this morning, and it was full of flour. | O nosso caminhão chegou hoje de manhã, e estava cheio de farinha.
+beatriz: We make furniture. We can't have ordered eighty bags of flour. | Nós fazemos móveis. Não podemos ter encomendado oitenta sacos de farinha.
+rafael: It was loaded with oak on my farm last night. I signed the paper myself. | Ele foi carregado com carvalho na minha fazenda ontem à noite. Eu mesmo assinei o papel.
+jose: Then someone must have made a mistake. | Então alguém deve ter cometido um erro.
+flavia: Let's not blame anyone yet. Let's follow the chain, step by step. | Ainda não vamos culpar ninguém. Vamos seguir a cadeia, passo a passo.
+beatriz: The driver might have taken the wrong truck at the gas station. | O motorista pode ter pegado o caminhão errado no posto de gasolina.
+rafael: Moreover, both trucks are white, and their plates are almost the same. | Além disso, os dois caminhões são brancos, e as placas são quase iguais.
+flavia: Therefore, our wood must be in the other truck. | Portanto, a nossa madeira deve estar no outro caminhão.
+jose: I've just received a message. A bakery across town has forty oak boards! | Acabei de receber uma mensagem. Uma padaria do outro lado da cidade está com quarenta tábuas de carvalho!
+beatriz: They must be wondering how to bake them. | Eles devem estar se perguntando como assá-las.
+flavia: However, they have offered us fresh bread while we sort it out. | No entanto, eles nos ofereceram pão fresco enquanto resolvemos isso.
+jose: Nobody lied, nobody stole, and breakfast is free. What a day! | Ninguém mentiu, ninguém roubou, e o café da manhã é de graça. Que dia!
+? What was inside José's truck? | *Flour | Oak boards | Fresh bread
+? Why might the driver have been confused? | *The trucks looked almost the same | The road was dark | The paper was lost
+? Where was the wood? | *At a bakery | On the farm | At the gas station
+
+@ 16 | 🌬️ | O Vento e o Sol | Uma fábula de Esopo com vozes novas: quem é mais forte, a força ou a gentileza?
+beto: Tonight we bring you an old fable with new voices. | Hoje trazemos uma fábula antiga com vozes novas.
+clara: The Wind and the Sun were arguing about which of them was stronger. | O Vento e o Sol discutiam sobre qual deles era mais forte.
+gabriel: I am the Wind! I can tear the roofs off houses! | Eu sou o Vento! Posso arrancar os telhados das casas!
+maria: And I am the Sun. I prefer to knock softly. | E eu sou o Sol. Prefiro bater de leve.
+beto: Just then, a traveler came down the road in a heavy coat. | Nesse momento, um viajante veio pela estrada com um casaco pesado.
+gabriel: Whoever makes him take it off wins. I'll go first! | Quem conseguir que ele o tire ganha. Eu vou primeiro!
+clara: The harder the Wind blew, the tighter the man held his coat. | Quanto mais forte o Vento soprava, mais o homem segurava o casaco.
+maria: Now it's my turn. Good afternoon, traveler. | Agora é a minha vez. Boa tarde, viajante.
+clara: The Sun shone gently, and soon the man was smiling. | O Sol brilhou suavemente, e logo o homem estava sorrindo.
+beto: He took off his coat all by himself. | Ele tirou o casaco sozinho.
+gabriel: So I lost to a smile? | Então eu perdi para um sorriso?
+maria: You lost to kindness, my friend. It opens what force keeps shut. | Você perdeu para a gentileza, meu amigo. Ela abre o que a força mantém fechado.
+? What were the Wind and the Sun arguing about? | *Who was stronger | Who was older | Who was faster
+? What did the man do when the Wind blew? | *He held his coat tighter | He took off his coat | He went back home
+? What does the fable teach? | *Kindness can win where force fails | The strongest always wins | Never travel in winter
+
+@ 17 | 🚪 | A cerca de Chesterton | Café com Ideias: antes de derrubar uma cerca, descubra por que alguém a construiu.
+beto: Welcome to Coffee and Ideas, where old books meet warm cups. | Bem-vindos ao Café com Ideias, onde livros antigos encontram xícaras quentes.
+clara: Tonight's idea comes from G. K. Chesterton, and it concerns a fence. | A ideia de hoje vem de G. K. Chesterton e trata de uma cerca.
+beto: Imagine a gate standing across a road for no apparent reason. | Imaginem um portão atravessado em uma estrada, sem motivo aparente.
+clara: The hasty reformer sees no use for it and wants to clear it away. | O reformador apressado não vê utilidade nele e quer removê-lo.
+beto: The wiser one answers that whoever cannot see its use is the last person who should remove it. | O mais sábio responde que quem não enxerga a utilidade é a última pessoa que deveria removê-lo.
+clara: In other words, the removal of a custom demands an understanding of its purpose. | Em outras palavras, a remoção de um costume exige a compreensão da sua finalidade.
+gael: Dad, is that why you never let me move the shoes by the door? | Pai, é por isso que você nunca me deixa tirar os sapatos de perto da porta?
+beto: Precisely. At your age, I moved them, and my grandfather tripped in the dark. | Exatamente. Na sua idade, eu os tirei do lugar, e o meu avô tropeçou no escuro.
+clara: So the rule wasn't an obsession. It was a memory. | Então a regra não era uma mania. Era uma memória.
+beto: Many traditions are answers to questions we have forgotten. | Muitas tradições são respostas a perguntas que esquecemos.
+clara: That doesn't mean that nothing should ever change. | Isso não significa que nada deva mudar.
+beto: No, it means that curiosity should come before the hammer. | Não, significa que a curiosidade deve vir antes do martelo.
+? What should someone do before removing the gate? | *Understand why it is there | Ask for payment | Build another one
+? Why did Beto's family keep the shoes by the door? | *Someone had tripped in the dark | They were too dirty | It was an old joke
+? What does the program recommend? | *Being curious before changing things | Never changing anything | Changing things quickly
+
+@ 18 | 🎤 | Escola de oradores | Três oradores confessam seus fracassos e descobrem o segredo de um discurso curto.
+alice: Never before have so many listeners written to us about the fear of public speaking. | Nunca antes tantos ouvintes nos escreveram sobre o medo de falar em público.
+jose: I was one of them. At my first speech, I thanked the wrong company. | Eu era um deles. No meu primeiro discurso, agradeci à empresa errada.
+ayrton: I once explained a bridge for forty minutes to people who were waiting for dessert. | Uma vez expliquei uma ponte por quarenta minutos a pessoas que esperavam a sobremesa.
+alice: Not only did they survive, but they also improved. What changed? | Eles não só sobreviveram como também melhoraram. O que mudou?
+jose: My wife recommended that I speak to one person, not to a crowd. | A minha esposa recomendou que eu falasse com uma pessoa, e não com uma multidão.
+ayrton: And mine insisted that every speech be shorter than a song. | E a minha insistiu que todo discurso fosse mais curto do que uma canção.
+alice: Let's test that. José, you have fifteen seconds. Convince us to plant a tree. | Vamos testar. José, você tem quinze segundos. Convença-nos a plantar uma árvore.
+jose: Someone planted the shade you enjoyed today. Will your grandchildren be able to say the same? | Alguém plantou a sombra que você aproveitou hoje. Os seus netos poderão dizer o mesmo?
+ayrton: Rarely have I heard a better speech, and I still have time for dessert. | Raramente ouvi um discurso melhor, e ainda tenho tempo para a sobremesa.
+alice: Notice what he did: one image, one question, and then silence. | Notem o que ele fez: uma imagem, uma pergunta e, depois, silêncio.
+jose: The silence was an accident. I forgot the rest. | O silêncio foi um acidente. Eu esqueci o resto.
+alice: Then forget it every time. It is essential that a speaker know when to stop. | Então esqueça sempre. É essencial que um orador saiba a hora de parar.
+? What happened at José's first speech? | *He thanked the wrong company | He spoke for forty minutes | He forgot his wife's name
+? What did Ayrton's wife insist on? | *Short speeches | More dessert | Longer songs
+? What was in José's test speech? | *One image, one question, and silence | A list of numbers | A long family story
+
+@ 19 | ✒️ | A cláusula da página quarenta e um | Um contrato internacional quase deu errado. O que uma boa noite de sono pode salvar?
+beatriz: We're reporting from an airport, where a deal nearly fell through this morning. | Estamos falando de um aeroporto, onde um acordo quase fracassou hoje de manhã.
+jose: To put it mildly, it was touch and go until the last minute. | Para dizer o mínimo, ficou por um fio até o último minuto.
+flavia: The other side wanted an answer on the spot, and it seemed too good to be true. | O outro lado queria uma resposta na hora, e parecia bom demais para ser verdade.
+rafael: So I suggested that we sleep on it. | Então eu sugeri que consultássemos o travesseiro.
+beatriz: Weren't you afraid of losing the contract? | Vocês não tiveram medo de perder o contrato?
+jose: Somewhat. But if we had signed in a hurry, we would be in trouble today. | Um pouco. Mas, se tivéssemos assinado com pressa, estaríamos em apuros hoje.
+flavia: While reading the fine print, I found a clause on page forty-one. | Lendo as letras miúdas, encontrei uma cláusula na página quarenta e um.
+rafael: Arguably, it would have cost us three harvests. | Possivelmente, ela nos teria custado três colheitas.
+beatriz: And how did the other side react when you pointed it out? | E como o outro lado reagiu quando vocês a apontaram?
+jose: Their director looked genuinely surprised, shook my hand, and crossed it out himself. | O diretor deles pareceu sinceramente surpreso, apertou a minha mão e a riscou ele mesmo.
+flavia: It would appear that patience is cheaper than lawyers. | Ao que parece, a paciência é mais barata do que advogados.
+rafael: And that a good night's sleep is the best consultant in the business. | E que uma boa noite de sono é a melhor consultora do ramo.
+? What did Rafael suggest? | *Waiting until the next day | Signing immediately | Calling a lawyer
+? What did Flávia find in the fine print? | *A harmful clause | A lower price | A missing page
+? How did the director react? | *He crossed the clause out | He canceled the deal | He asked for more money
+
+@ 20 | 📦 | A cápsula do tempo | O último programa da temporada. Cada família guarda um objeto na caixa. E você também está nela.
+bento: Good evening. This is Uncle Bento, on the air for the last program of the season. | Boa noite. Aqui é o Tio Bento, no ar para o último programa da temporada.
+helena: When we started, some of you could barely say good morning. | Quando começamos, alguns de vocês mal conseguiam dizer bom dia.
+beto: By now you have understood jokes, trials, fables, and even a contract. | A esta altura, vocês já entenderam piadas, julgamentos, fábulas e até um contrato.
+maria: We asked each family to bring one object for the time capsule. | Pedimos a cada família que trouxesse um objeto para a cápsula do tempo.
+gabriel: We brought a wooden spoon that has fed four generations. | Nós trouxemos uma colher de pau que já alimentou quatro gerações.
+flavia: Ours is a seed. It looks like nothing, and that is precisely the point. | O nosso é uma semente. Ela não parece nada, e é exatamente essa a questão.
+jose: Ours is the first coin my father ever earned. He never spent it. | O nosso é a primeira moeda que o meu pai ganhou. Ele nunca a gastou.
+alice: Ours is a letter, to be opened by someone who has not been born yet. | O nosso é uma carta, para ser aberta por alguém que ainda não nasceu.
+ayrton: I brought a watch that still runs on time. | Eu trouxe um relógio que ainda anda na hora.
+lucas: And I found my hat, sir. It was under the table again. | E eu achei o meu quepe, senhor. Estava embaixo da mesa de novo.
+miguel: Uncle Bento, what will you put in the box? | Tio Bento, o que o senhor vai colocar na caixa?
+bento: The voice of a listener who kept going when it was hard. Yours, my friend. | A voz de um ouvinte que continuou quando era difícil. A sua, meu amigo.
+bento: Speak the truth, keep your word, and God bless you. Good night. | Fale a verdade, cumpra a sua palavra, e que Deus o abençoe. Boa noite.
+? What did Gabriel's family bring? | *A wooden spoon | A seed | A watch
+? Who will open Alice's letter? | *Someone who has not been born yet | Uncle Bento | José's father
+? What did Lucas find under the table? | *His hat | A coin | A letter

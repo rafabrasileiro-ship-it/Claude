@@ -750,7 +750,7 @@
    "cefr": "A2",
    "block": 7,
    "title": "Orçamento Doméstico",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 40,
@@ -759,7 +759,7 @@
    "cefr": "A2",
    "block": 7,
    "title": "Poupança",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 41,
@@ -768,7 +768,7 @@
    "cefr": "A2",
    "block": 7,
    "title": "Compra Consciente",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 42,
@@ -777,7 +777,7 @@
    "cefr": "A2",
    "block": 7,
    "title": "Planejamento com Going to",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 43,
@@ -786,7 +786,7 @@
    "cefr": "A2",
    "block": 7,
    "title": "O Futuro com Will",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 44,
@@ -795,7 +795,7 @@
    "cefr": "A2",
    "block": 7,
    "title": "Metas da Família",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 45,
@@ -804,7 +804,7 @@
    "cefr": "A2",
    "block": 8,
    "title": "A Vizinhança",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 46,
@@ -813,7 +813,7 @@
    "cefr": "A2",
    "block": 8,
    "title": "Hospitalidade",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 47,
@@ -822,7 +822,7 @@
    "cefr": "A2",
    "block": 8,
    "title": "Viagem em Família",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 48,
@@ -831,7 +831,7 @@
    "cefr": "A2",
    "block": 8,
    "title": "Comparativos",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 49,
@@ -840,7 +840,7 @@
    "cefr": "A2",
    "block": 8,
    "title": "Superlativos",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 50,
@@ -849,7 +849,7 @@
    "cefr": "A2",
    "block": 8,
    "title": "Preposições de Lugar",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 51,
@@ -858,7 +858,7 @@
    "cefr": "A2",
    "block": 8,
    "title": "Preposições de Tempo",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 52,
@@ -867,7 +867,7 @@
    "cefr": "A2",
    "block": 8,
    "title": "Regras de Convivência",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 53,
@@ -885,7 +885,7 @@
    "cefr": "B1",
    "block": 9,
    "title": "Propriedade Privada",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 55,
@@ -894,7 +894,7 @@
    "cefr": "B1",
    "block": 9,
    "title": "Lucro Honesto",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 56,
@@ -903,7 +903,7 @@
    "cefr": "B1",
    "block": 9,
    "title": "Negociação",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 57,
@@ -912,7 +912,7 @@
    "cefr": "B1",
    "block": 9,
    "title": "Liderança Servidora",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 58,
@@ -921,7 +921,7 @@
    "cefr": "B1",
    "block": 9,
    "title": "Empresa Familiar",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 59,
@@ -930,7 +930,7 @@
    "cefr": "B1",
    "block": 9,
    "title": "Mérito e Recompensa",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 60,

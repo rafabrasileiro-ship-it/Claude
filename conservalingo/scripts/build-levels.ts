@@ -207,7 +207,7 @@ function compile(r: Raw): LevelContent {
 }
 
 const src = join(root, 'conteudo');
-const raws = readdirSync(src).filter((f) => f.endsWith('.txt')).sort().flatMap((f) => parse(join(src, f)));
+const raws = readdirSync(src).filter((f) => /^\d{3}-\d{3}\.txt$/.test(f)).sort().flatMap((f) => parse(join(src, f)));
 const seen = new Set<number>();
 const levels = raws.map((r) => { if (seen.has(r.n)) errs.push(`nível ${r.n} repetido`); seen.add(r.n); const before = errs.length; const lv = compile(r); return errs.length === before ? lv : null; });
 if (errs.length) { console.error('✖ Roteiro com erros:\n - ' + errs.slice(0, 40).join('\n - ')); process.exit(1); }

@@ -1,0 +1,772 @@
+{
+ "id": "L055",
+ "number": 55,
+ "origin": "autoral",
+ "title": "Lucro Honesto",
+ "grammar": "Present perfect para experiência: have never, have you…?; particípios irregulares.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Make a profit",
+   "pt": "Ter lucro"
+  },
+  {
+   "id": "c2",
+   "en": "An honest living",
+   "pt": "Um sustento honesto"
+  },
+  {
+   "id": "c3",
+   "en": "Charge a fair price",
+   "pt": "Cobrar um preço justo"
+  },
+  {
+   "id": "c4",
+   "en": "A satisfied customer",
+   "pt": "Um cliente satisfeito"
+  },
+  {
+   "id": "c5",
+   "en": "I have never cheated anyone",
+   "pt": "Eu nunca enganei ninguém"
+  },
+  {
+   "id": "c6",
+   "en": "The real cost",
+   "pt": "O custo real"
+  },
+  {
+   "id": "c7",
+   "en": "Fix it for free",
+   "pt": "Consertar de graça"
+  },
+  {
+   "id": "c8",
+   "en": "We have earned their trust",
+   "pt": "Nós conquistamos a confiança deles"
+  },
+  {
+   "id": "c9",
+   "en": "It's worth every penny",
+   "pt": "Vale cada centavo"
+  },
+  {
+   "id": "c10",
+   "en": "In the long run",
+   "pt": "No longo prazo"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "jose",
+   "en": "My father taught me to make a profit and sleep well.",
+   "pt": "O meu pai me ensinou a ter lucro e a dormir bem."
+  },
+  {
+   "id": "s2",
+   "who": "jose",
+   "en": "I have never cheated anyone.",
+   "pt": "Eu nunca enganei ninguém."
+  },
+  {
+   "id": "s3",
+   "who": "beatriz",
+   "en": "A satisfied customer always comes back.",
+   "pt": "Um cliente satisfeito sempre volta."
+  },
+  {
+   "id": "s4",
+   "who": "flavia",
+   "en": "We charge a fair price for our coffee.",
+   "pt": "Nós cobramos um preço justo pelo nosso café."
+  },
+  {
+   "id": "s5",
+   "who": "arthur",
+   "en": "This bike is old, but it's worth every penny.",
+   "pt": "Esta bicicleta é velha, mas vale cada centavo."
+  },
+  {
+   "id": "s6",
+   "who": "beatriz",
+   "en": "We have earned their trust over the years.",
+   "pt": "Nós conquistamos a confiança deles ao longo dos anos."
+  },
+  {
+   "id": "s7",
+   "who": "jose",
+   "en": "If it breaks, we will fix it for free.",
+   "pt": "Se quebrar, nós vamos consertar de graça."
+  },
+  {
+   "id": "s8",
+   "who": "flavia",
+   "en": "A lie costs more in the long run.",
+   "pt": "Uma mentira custa mais no longo prazo."
+  },
+  {
+   "id": "s9",
+   "who": "jose",
+   "en": "Have you checked the real cost of the wood?",
+   "pt": "Você já verificou o custo real da madeira?"
+  },
+  {
+   "id": "s10",
+   "who": "beatriz",
+   "en": "He makes an honest living with his hands.",
+   "pt": "Ele tira o seu sustento honesto do trabalho das mãos."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "A assinatura escondida",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "flavia",
+     "en": "José, this table is beautiful. How much is it?",
+     "pt": "José, esta mesa é linda. Quanto custa?"
+    },
+    {
+     "who": "jose",
+     "en": "Nine hundred dollars. It has taken us three weeks.",
+     "pt": "Novecentos dólares. Nós levamos três semanas."
+    },
+    {
+     "who": "flavia",
+     "en": "Another store charges five hundred.",
+     "pt": "Outra loja cobra quinhentos."
+    },
+    {
+     "who": "jose",
+     "en": "Turn it over, and I'll show you the difference.",
+     "pt": "Vire a mesa, e eu lhe mostro a diferença."
+    },
+    {
+     "who": "flavia",
+     "en": "You have signed it under the top!",
+     "pt": "Você assinou embaixo do tampo!"
+    },
+    {
+     "who": "jose",
+     "en": "I only sign what I'm proud of. It's worth every penny.",
+     "pt": "Eu só assino aquilo de que me orgulho. Vale cada centavo."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O lucro da limonada",
+  "lines": [
+   {
+    "who": "arthur",
+    "en": "Dad, I have made twenty dollars!",
+    "pt": "Papai, eu ganhei vinte dólares!"
+   },
+   {
+    "who": "jose",
+    "en": "Very good. And how much have you spent?",
+    "pt": "Muito bem. E quanto você gastou?"
+   },
+   {
+    "who": "arthur",
+    "en": "Six on sugar and two on cups.",
+    "pt": "Seis com açúcar e dois com copos."
+   },
+   {
+    "who": "jose",
+    "en": "So you have made a profit of twelve, not twenty.",
+    "pt": "Então você teve um lucro de doze, não de vinte."
+   },
+   {
+    "who": "arthur",
+    "en": "And Cecília has drunk four dollars of lemonade.",
+    "pt": "E a Cecília bebeu quatro dólares de limonada."
+   },
+   {
+    "who": "jose",
+    "en": "Now you know the real cost of a sister.",
+    "pt": "Agora você sabe o custo real de uma irmã."
+   }
+  ],
+  "questions": [
+   {
+    "q": "How much has Arthur spent?",
+    "options": [
+     "Eight dollars",
+     "Six dollars",
+     "Twelve dollars"
+    ],
+    "answer": "Eight dollars",
+    "lang": "pt"
+   },
+   {
+    "q": "What did he buy?",
+    "options": [
+     "Sugar and cups",
+     "Lemons and ice",
+     "Cookies and juice"
+    ],
+    "answer": "Sugar and cups",
+    "lang": "pt"
+   },
+   {
+    "q": "Who has drunk the lemonade?",
+    "options": [
+     "Cecília",
+     "José",
+     "The neighbors"
+    ],
+    "answer": "Cecília",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Defeito que Ninguém Viu",
+  "icon": "🪑",
+  "cast": [
+   "jose",
+   "beatriz",
+   "arthur"
+  ],
+  "intro": "José vira uma cadeira de cabeça para baixo na oficina e fica em silêncio. Quarenta iguais a ela já foram vendidas.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "Look at this joint, Beatriz. The glue has failed.",
+      "pt": "Olhe este encaixe, Beatriz. A cola falhou."
+     },
+     {
+      "who": "beatriz",
+      "en": "We have sold forty of these. Has anybody complained?",
+      "pt": "Nós vendemos quarenta destas. Alguém reclamou?"
+     },
+     {
+      "who": "jose",
+      "en": "Nobody. Nobody has seen it yet.",
+      "pt": "Ninguém. Ninguém percebeu ainda."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What has José discovered?",
+     "options": [
+      "A hidden problem",
+      "A stolen chair",
+      "A cheaper glue"
+     ],
+     "answer": "A hidden problem",
+     "lang": "en",
+     "why": "“Has failed” = falhou. E só ele sabe."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beatriz",
+      "en": "If we call them all, we will lose this month's profit.",
+      "pt": "Se ligarmos para todos, vamos perder o lucro do mês."
+     },
+     {
+      "who": "arthur",
+      "en": "But what if a grandma falls, Dad?",
+      "pt": "Mas e se uma vovó cair, papai?"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que deve pesar mais nesta hora?",
+     "options": [
+      "A segurança de quem confiou neles",
+      "O lucro do mês",
+      "O silêncio dos clientes"
+     ],
+     "answer": "A segurança de quem confiou neles",
+     "lang": "pt",
+     "why": "Lucro honesto não se faz com o risco dos outros."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "Good morning, ma'am. We sold you a bad chair, and I would like to fix it.",
+      "pt": "Bom dia, senhora. Nós lhe vendemos uma cadeira ruim, e eu gostaria de consertá-la."
+     },
+     {
+      "who": "arthur",
+      "en": "That was call number forty. My finger hurts!",
+      "pt": "Essa foi a ligação número quarenta. O meu dedo está doendo!"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete a frase que José repete: “Honesty is cheaper in the long ___.”",
+     "options": [
+      "run",
+      "walk",
+      "road"
+     ],
+     "answer": "run",
+     "lang": "en",
+     "why": "“In the long run” = no longo prazo."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beatriz",
+      "en": "José, the phone hasn't stopped. Thirty new orders!",
+      "pt": "José, o telefone não parou. Trinta pedidos novos!"
+     },
+     {
+      "who": "jose",
+      "en": "But we haven't paid for any ad!",
+      "pt": "Mas nós não pagamos nenhum anúncio!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why did the orders come?",
+     "options": [
+      "People trust an honest company",
+      "The price was lower",
+      "It was almost Christmas"
+     ],
+     "answer": "People trust an honest company",
+     "lang": "en",
+     "why": "Quem conserta o que ninguém viu vira assunto na cidade."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "flavia",
+  "ask": "Why should I buy from your company?",
+  "askPt": "Por que eu deveria comprar da sua empresa?",
+  "model": "We have earned our customers' trust.",
+  "modelPt": "Nós conquistamos a confiança dos nossos clientes.",
+  "accept": [
+   "We have earned our customers' trust.",
+   "We charge a fair price.",
+   "We have never cheated anyone.",
+   "Our work is worth every penny."
+  ],
+  "turns": [
+   {
+    "ask": "And if the chair breaks?",
+    "askPt": "E se a cadeira quebrar?",
+    "model": "We will fix it for free.",
+    "modelPt": "Nós consertamos de graça.",
+    "accept": [
+     "We will fix it for free.",
+     "We fix it for free, ma'am.",
+     "I will bring you a new one.",
+     "It has never happened!"
+    ]
+   },
+   {
+    "ask": "I like that. How long have you been in business?",
+    "askPt": "Gosto disso. Há quanto tempo você está no ramo?",
+    "model": "Since 2010, with the same name.",
+    "modelPt": "Desde 2010, com o mesmo nome.",
+    "accept": [
+     "Since 2010, with the same name.",
+     "For ten years.",
+     "Since 1998.",
+     "For a long time, ma'am."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w97",
+ "tips": [
+  "ed_ending",
+  "final_consonant",
+  "th_voiceless"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que prefere perder um lucro a perder o sono.",
+  "presupposition": "Quando alguém elogiar o seu trabalho, você vai saber quanto custou, e que valeu cada centavo.",
+  "futurePacing": [
+   "Imagine um cliente contando a um amigo como foi tratado por você.",
+   "Ouça o tom de voz dele, a confiança.",
+   "Perceba: essa conversa vale mais do que qualquer anúncio."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Lucro e consciência",
+   "objective": "Falar de preço, custo e lucro.",
+   "intro": "Quando você concluir esta lição, vai saber dizer em inglês o que é um bom negócio.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "A customer asks if your company is honest. What do you say?",
+     "options": [
+      "We have never cheated anyone.",
+      "We have never cheat anyone.",
+      "We never have cheating anyone."
+     ],
+     "answer": "We have never cheated anyone.",
+     "explain": "“Have never” + particípio.",
+     "speak": "We have never cheated anyone."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "The chair you sold is broken. What does an honest seller say?",
+     "options": [
+      "We will fix it for free.",
+      "It's not my problem.",
+      "You broke it, sir."
+     ],
+     "answer": "We will fix it for free.",
+     "explain": "Consertar de graça é honrar a venda.",
+     "speak": "We will fix it for free."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Eu nunca enganei ninguém",
+   "objective": "Falar de experiência com “have”.",
+   "intro": "Quando você disser “I have never”, vai dizer com orgulho.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "O que eu já vivi",
+     "body": "have / has + particípio, sem data: I have sold, she has earned.\nnever fica no meio: I have never cheated anyone.\nPergunta: Have you checked the price?\nParticípios irregulares: sell → sold; make → made; pay → paid; spend → spent; drink → drunk.",
+     "examples": [
+      "s2",
+      "s6",
+      "s9"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "cheated",
+     "options": [
+      "cheated",
+      "cheat",
+      "cheating"
+     ],
+     "explain": "“Have” + particípio: “cheated”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "have",
+     "options": [
+      "have",
+      "has",
+      "are"
+     ],
+     "explain": "Com “we”: “have earned”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "Have",
+     "options": [
+      "Have",
+      "Has",
+      "Are"
+     ],
+     "explain": "Com “you”: “Have you checked…?”"
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s1",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O lucro da limonada",
+   "objective": "Achar os detalhes importantes sem ler nada.",
+   "intro": "Quando você fechar os olhos e ouvir, vai perceber que já separa cada palavra.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "A assinatura escondida",
+   "objective": "Usar as novas expressões dentro de um diálogo real.",
+   "intro": "Quando você chegar à última fala, estas pessoas já vão parecer vizinhas suas.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Dizer as frases do nível em voz alta, sem ler por letras.",
+   "intro": "Quando você imitar a música da frase, e não só as palavras, vai soar muito mais natural.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Earned” termina com D colado: “ârnd”, uma sílaba só. O “earn” soa como em “learn”.",
+     "tip": "ed_ending"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Defeito que Ninguém Viu",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "It was expensive, but you are very happy with it. What do you say?",
+     "options": [
+      "It's worth every penny.",
+      "It's worth nothing.",
+      "It costs a rainy day."
+     ],
+     "answer": "It's worth every penny.",
+     "explain": "“Worth every penny” = vale cada centavo.",
+     "speak": "It's worth every penny."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "comes",
+     "options": [
+      "comes",
+      "come",
+      "coming"
+     ],
+     "explain": "“A customer” = he/she: “comes”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s8"
+    },
+    {
+     "kind": "bank",
+     "ref": "s1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s9"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

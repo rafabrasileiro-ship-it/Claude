@@ -1,0 +1,769 @@
+{
+ "id": "L058",
+ "number": 58,
+ "origin": "autoral",
+ "title": "Empresa Familiar",
+ "grammar": "How long + present perfect; has × have; in the last five years.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Run a family business",
+   "pt": "Tocar uma empresa familiar"
+  },
+  {
+   "id": "c2",
+   "en": "We don't always agree",
+   "pt": "Nós nem sempre concordamos"
+  },
+  {
+   "id": "c3",
+   "en": "Put family first",
+   "pt": "Pôr a família em primeiro lugar"
+  },
+  {
+   "id": "c4",
+   "en": "Stick together",
+   "pt": "Permanecer unidos"
+  },
+  {
+   "id": "c5",
+   "en": "We have grown a lot",
+   "pt": "Nós crescemos muito"
+  },
+  {
+   "id": "c6",
+   "en": "The next generation",
+   "pt": "A próxima geração"
+  },
+  {
+   "id": "c7",
+   "en": "How long have you worked here?",
+   "pt": "Há quanto tempo o senhor trabalha aqui?"
+  },
+  {
+   "id": "c8",
+   "en": "Keep work and home apart",
+   "pt": "Separar o trabalho da casa"
+  },
+  {
+   "id": "c9",
+   "en": "Take over the company",
+   "pt": "Assumir a empresa"
+  },
+  {
+   "id": "c10",
+   "en": "Make a decision",
+   "pt": "Tomar uma decisão",
+   "note": "Em inglês se “faz” uma decisão: “make”."
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "jose",
+   "en": "It is not easy to run a family business.",
+   "pt": "Não é fácil tocar uma empresa familiar."
+  },
+  {
+   "id": "s2",
+   "who": "beatriz",
+   "en": "We have grown a lot in the last five years.",
+   "pt": "Nós crescemos muito nos últimos cinco anos."
+  },
+  {
+   "id": "s3",
+   "who": "flavia",
+   "en": "How long have you worked here, sir?",
+   "pt": "Há quanto tempo o senhor trabalha aqui?"
+  },
+  {
+   "id": "s4",
+   "who": "beatriz",
+   "en": "We try to keep work and home apart.",
+   "pt": "Nós tentamos separar o trabalho da casa."
+  },
+  {
+   "id": "s5",
+   "who": "jose",
+   "en": "We don't always agree, but we always listen.",
+   "pt": "Nós nem sempre concordamos, mas sempre ouvimos."
+  },
+  {
+   "id": "s6",
+   "who": "beatriz",
+   "en": "When it's hard to choose, we put family first.",
+   "pt": "Quando é difícil escolher, pomos a família em primeiro lugar."
+  },
+  {
+   "id": "s7",
+   "who": "jose",
+   "en": "We are teaching the next generation.",
+   "pt": "Nós estamos ensinando a próxima geração."
+  },
+  {
+   "id": "s8",
+   "who": "arthur",
+   "en": "One day, I will take over the company.",
+   "pt": "Um dia, eu vou assumir a empresa."
+  },
+  {
+   "id": "s9",
+   "who": "flavia",
+   "en": "In hard times, families stick together.",
+   "pt": "Nos tempos difíceis, as famílias permanecem unidas."
+  },
+  {
+   "id": "s10",
+   "who": "jose",
+   "en": "My wife and I make every big decision together.",
+   "pt": "A minha esposa e eu tomamos juntos toda decisão grande."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Assunto proibido",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "beatriz",
+     "en": "Dinner is ready! No business at the table.",
+     "pt": "O jantar está pronto! Nada de negócios à mesa."
+    },
+    {
+     "who": "jose",
+     "en": "Agreed. We keep work and home apart.",
+     "pt": "Combinado. Nós separamos o trabalho da casa."
+    },
+    {
+     "who": "arthur",
+     "en": "Dad, how was the company today?",
+     "pt": "Papai, como foi a empresa hoje?"
+    },
+    {
+     "who": "jose",
+     "en": "I can't answer. Your mother is looking at me.",
+     "pt": "Não posso responder. A sua mãe está olhando para mim."
+    },
+    {
+     "who": "cecilia",
+     "en": "Is this chair from the company?",
+     "pt": "Esta cadeira é da empresa?"
+    },
+    {
+     "who": "beatriz",
+     "en": "Yes, and even the chair has heard the rule. Eat!",
+     "pt": "É, e até a cadeira ouviu a regra. Coma!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "José e Família",
+  "lines": [
+   {
+    "who": "arthur",
+    "en": "Dad, how long have you had the company?",
+    "pt": "Papai, há quanto tempo o senhor tem a empresa?"
+   },
+   {
+    "who": "jose",
+    "en": "Since 1998. I started in your grandfather's garage.",
+    "pt": "Desde 1998. Eu comecei na garagem do seu avô."
+   },
+   {
+    "who": "arthur",
+    "en": "Has it always had the same name, “José and Family”?",
+    "pt": "Ela sempre teve o mesmo nome, “José e Família”?"
+   },
+   {
+    "who": "jose",
+    "en": "Always. It has never changed.",
+    "pt": "Sempre. Nunca mudou."
+   },
+   {
+    "who": "arthur",
+    "en": "But you didn't have a family in 1998!",
+    "pt": "Mas o senhor não tinha família em 1998!"
+   },
+   {
+    "who": "jose",
+    "en": "No, son. But I had a plan.",
+    "pt": "Não, filho. Mas eu tinha um plano."
+   }
+  ],
+  "questions": [
+   {
+    "q": "When did José start the company?",
+    "options": [
+     "In 1998",
+     "In 1989",
+     "In 2008"
+    ],
+    "answer": "In 1998",
+    "lang": "pt"
+   },
+   {
+    "q": "Where did he start?",
+    "options": [
+     "In a garage",
+     "In a store",
+     "At a school"
+    ],
+    "answer": "In a garage",
+    "lang": "pt"
+   },
+   {
+    "q": "Why is the name funny?",
+    "options": [
+     "He had no family yet",
+     "It is too long",
+     "He forgot his own name"
+    ],
+    "answer": "He had no family yet",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Envelope Azul",
+  "icon": "✉️",
+  "cast": [
+   "jose",
+   "beatriz",
+   "arthur",
+   "cecilia"
+  ],
+  "intro": "Uma empresa enorme quer comprar a marcenaria. O valor escrito no papel faz José sentar. Beatriz não senta.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "They have offered us a fortune. I have already decided.",
+      "pt": "Eles nos ofereceram uma fortuna. Eu já decidi."
+     },
+     {
+      "who": "beatriz",
+      "en": "You have decided? Without me?",
+      "pt": "Você decidiu? Sem mim?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What is the real problem at this moment?",
+     "options": [
+      "He almost decided alone",
+      "The offer is too low",
+      "The envelope is empty"
+     ],
+     "answer": "He almost decided alone",
+     "lang": "en",
+     "why": "Antes do dinheiro, havia uma conversa por fazer."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "arthur",
+      "en": "Mom? Dad? Is our house going to fall?",
+      "pt": "Mamãe? Papai? A nossa casa vai cair?"
+     },
+     {
+      "who": "beatriz",
+      "en": "No, my love. We don't always agree, but we stick together.",
+      "pt": "Não, meu amor. Nós nem sempre concordamos, mas permanecemos unidos."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que fazer quando o casal discorda?",
+     "options": [
+      "Sentar juntos e ouvir um ao outro",
+      "Deixar que o mais bravo decida",
+      "Fingir que nada aconteceu"
+     ],
+     "answer": "Sentar juntos e ouvir um ao outro",
+     "lang": "pt",
+     "why": "Casa forte não é a que nunca discorda: é a que sabe conversar."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "Let's read it together. “All thirty workers will lose their jobs.”",
+      "pt": "Vamos ler juntos. “Os trinta funcionários vão perder o emprego.”"
+     },
+     {
+      "who": "arthur",
+      "en": "Even Daniel? He has just started!",
+      "pt": "Até o Daniel? Ele acabou de começar!"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "José se lembra de uma frase antiga. Complete: “A house ___ against itself cannot stand.”",
+     "options": [
+      "divided",
+      "dividing",
+      "divides"
+     ],
+     "answer": "divided",
+     "lang": "en",
+     "why": "“Divided” = dividida. A frase é de Jesus, e Lincoln a repetiu em 1858."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "I have made my decision. No, wait. We have made our decision.",
+      "pt": "Eu tomei a minha decisão. Não, espere. Nós tomamos a nossa decisão."
+     },
+     {
+      "who": "cecilia",
+      "en": "Then can I draw on the blue envelope?",
+      "pt": "Então eu posso desenhar no envelope azul?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What did they decide?",
+     "options": [
+      "Not to sell the company",
+      "To sell it right away",
+      "To close the company"
+     ],
+     "answer": "Not to sell the company",
+     "lang": "en",
+     "why": "O envelope de uma fortuna virou papel de desenho."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "beatriz",
+  "ask": "How long has your family lived in this city?",
+  "askPt": "Há quanto tempo a sua família mora nesta cidade?",
+  "model": "We have lived here for twenty years.",
+  "modelPt": "Nós moramos aqui há vinte anos.",
+  "accept": [
+   "We have lived here for twenty years.",
+   "Since 2001.",
+   "For a long time.",
+   "My family has always lived here."
+  ],
+  "turns": [
+   {
+    "ask": "And how do you make big decisions at home?",
+    "askPt": "E como vocês tomam grandes decisões em casa?",
+    "model": "We sit at the table and talk.",
+    "modelPt": "Nós nos sentamos à mesa e conversamos.",
+    "accept": [
+     "We sit at the table and talk.",
+     "We decide together.",
+     "We pray, and then we decide.",
+     "We don't always agree, but we listen."
+    ]
+   },
+   {
+    "ask": "That's wise. What comes first, work or family?",
+    "askPt": "Isso é sábio. O que vem primeiro, o trabalho ou a família?",
+    "model": "We always put family first.",
+    "modelPt": "Nós sempre pomos a família em primeiro lugar.",
+    "accept": [
+     "We always put family first.",
+     "Family, of course.",
+     "Family comes first.",
+     "God first, then family."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w99",
+ "tips": [
+  "final_consonant",
+  "th_voiced",
+  "ed_ending"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que não troca a mesa de casa por nenhuma mesa de reunião.",
+  "presupposition": "Quando surgir uma decisão difícil, a primeira pergunta vai ser “What do we think?”, e não “What do I think?”",
+  "futurePacing": [
+   "Imagine a sua família daqui a vinte anos, em volta da mesma mesa.",
+   "Veja quem chegou, quem cresceu, quem conta as histórias.",
+   "Perceba que o que os manteve juntos foi conversar."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Nem sempre concordamos",
+   "objective": "Falar de família e de trabalho.",
+   "intro": "Quando você concluir esta lição, vai poder contar em inglês como a sua família toma decisões.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "You meet an old worker. You want to know about his years in the company. What do you ask?",
+     "options": [
+      "How long have you worked here?",
+      "How long do you work here?",
+      "How long you have worked here?"
+     ],
+     "answer": "How long have you worked here?",
+     "explain": "“How long have you” + particípio.",
+     "speak": "How long have you worked here?"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "You and your wife see a problem in different ways. What do you say?",
+     "options": [
+      "We don't always agree.",
+      "We don't always decide.",
+      "We are always agree."
+     ],
+     "answer": "We don't always agree.",
+     "explain": "“Agree” é verbo: não use “are”.",
+     "speak": "We don't always agree."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Há quanto tempo?",
+   "objective": "Perguntar com “How long have you…?”",
+   "intro": "Quando você encontrar alguém com história, vai saber por onde começar a conversa.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "How long?",
+     "body": "How long have you…? = há quanto tempo você…?\nHow long has he worked here? = he, she, it pedem “has”.\nResposta: for + duração; since + começo.\nin the last five years = nos últimos cinco anos: pede present perfect: We have grown a lot.",
+     "examples": [
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "grown",
+     "options": [
+      "grown",
+      "grew",
+      "grow"
+     ],
+     "explain": "“Have” + particípio: “grown”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "have",
+     "options": [
+      "have",
+      "has",
+      "are"
+     ],
+     "explain": "Com “you”: “How long have you…?”"
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "apart",
+     "options": [
+      "apart",
+      "part",
+      "away"
+     ],
+     "explain": "“Keep apart” = manter separado."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s2",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "José e Família",
+   "objective": "Reconhecer no ouvido as expressões que você já viu.",
+   "intro": "Quando a primeira frase conhecida aparecer, o resto da conversa vai se abrir para você.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s7"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Assunto proibido",
+   "objective": "Entrar na conversa e montar as falas principais.",
+   "intro": "Quando as palavras surgirem uma a uma, deixe a melodia da frase guiar você.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.3"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Treinar os sons difíceis e manter uma conversa curta.",
+   "intro": "Quando a boca aprender o caminho, a frase vai sair inteira, sem esforço.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Together” tem três sílabas, e a força fica no meio: “tu-GUÉ-dhâr”.",
+     "tip": "th_voiced"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Envelope Azul",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Your family is going through hard times. What do you say to them?",
+     "options": [
+      "Let's stick together.",
+      "Let's keep apart.",
+      "Let's take over."
+     ],
+     "answer": "Let's stick together.",
+     "explain": "“Stick together” = permanecer unidos.",
+     "speak": "Let's stick together."
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "together",
+     "options": [
+      "together",
+      "apart",
+      "alone"
+     ],
+     "explain": "“Stick together” = permanecer unidos."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    },
+    {
+     "kind": "bank",
+     "ref": "s2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s10"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

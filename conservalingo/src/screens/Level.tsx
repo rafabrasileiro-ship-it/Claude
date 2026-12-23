@@ -1,7 +1,10 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { colors, fonts, radius, space, fs } from '../theme';
-import { Avatar, Btn, Card, H1, P, ProgressBar } from '../components/ui';
+import { Btn, Card, H1, P, ProgressBar } from '../components/ui';
+import Portrait from '../art/Portrait';
+import Stage from '../art/Stage';
+import { sceneFor } from '../art/Scene';
 import { Connector, NODE, OFFSETS, TrailNode, type NodeState } from '../components/Trail';
 import { useStore } from '../store';
 import { curriculum, levelContent, people } from '../engine/content';
@@ -25,6 +28,8 @@ export default function LevelScreen({ levelId, onStart, onBack, onOpenLevel }: {
   const era = eraOf(def); const block = blockOf(def);
   const done = lessonsDone(profile, levelId);
   const next = nextSlot(profile, levelId);
+  const scene = useMemo(() => sceneFor(lv.dialogues.flatMap((d) => d.lines).map((l) => l.en).join(' ')), [levelId]);
+  const crew = [...new Set([...lv.dialogues.flatMap((d) => d.lines), ...lv.listening.lines].map((l) => l.who).concat(block.cast))];
   const { width } = useWindowDimensions();
   const half = (width - space.md * 2) / 2;
 
@@ -74,14 +79,15 @@ export default function LevelScreen({ levelId, onStart, onBack, onOpenLevel }: {
   return (
     <ScrollView contentContainerStyle={s.pad}>
       <Pressable onPress={onBack} hitSlop={12} accessibilityRole="button"><Text style={s.back}>← Trilha</Text></Pressable>
+      <Stage scene={scene} cast={crew.slice(0, 3)} outfit={profile.outfit} caption={`NÍVEL ${def.n}`} ratio={1.9} />
       <Card style={{ gap: 6 }}>
         <Text style={s.kicker}>ERA {ROMAN[era.era - 1]} · CEFR {era.cefr} · NÍVEL {def.n} DE 130</Text>
         <H1>{def.title}</H1>
         <P style={{ fontSize: fs(13), color: colors.muted }}>{block.theme}</P>
         <P style={{ fontSize: fs(13) }}>📐 {lv.grammar}</P>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 4 }}>
-          {block.cast.slice(0, 6).map((c) => (
-            <View key={c} style={s.castChip}><Avatar emoji={people[c]?.emoji ?? '🙂'} color={people[c]?.color ?? colors.navy} size={28} /><Text style={s.castT}>{people[c]?.name}</Text></View>
+          {crew.slice(0, 6).map((c) => (
+            <View key={c} style={s.castChip}><Portrait who={c} size={34} live={false} /><Text style={s.castT}>{people[c]?.name}</Text></View>
           ))}
         </View>
         <View style={{ gap: 4, marginTop: 6 }}>

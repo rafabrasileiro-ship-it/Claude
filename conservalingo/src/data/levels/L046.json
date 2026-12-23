@@ -1,0 +1,769 @@
+{
+ "id": "L046",
+ "number": 46,
+ "origin": "autoral",
+ "title": "Hospitalidade",
+ "grammar": "Ofertas e convites: May I…?, Let me…; did + verbo; it's on the house.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Come on in",
+   "pt": "Pode entrar"
+  },
+  {
+   "id": "c2",
+   "en": "We're glad you came",
+   "pt": "Que bom que vocês vieram"
+  },
+  {
+   "id": "c3",
+   "en": "May I take your coat?",
+   "pt": "Posso guardar o seu casaco?"
+  },
+  {
+   "id": "c4",
+   "en": "Set the table",
+   "pt": "Ponha a mesa"
+  },
+  {
+   "id": "c5",
+   "en": "There is room for everyone",
+   "pt": "Há lugar para todos"
+  },
+  {
+   "id": "c6",
+   "en": "You didn't have to",
+   "pt": "Não precisava",
+   "note": "É o que se diz, sorrindo, ao ganhar um presente."
+  },
+  {
+   "id": "c7",
+   "en": "A second helping",
+   "pt": "Um segundo prato",
+   "note": "Repetir a comida: “Would you like a second helping?”"
+  },
+  {
+   "id": "c8",
+   "en": "It's on the house",
+   "pt": "É por conta da casa"
+  },
+  {
+   "id": "c9",
+   "en": "Did you find it easily?",
+   "pt": "Você achou fácil?"
+  },
+  {
+   "id": "c10",
+   "en": "Let me walk you out",
+   "pt": "Eu acompanho você até a porta"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "maria",
+   "en": "Come on in! We're glad you came.",
+   "pt": "Podem entrar! Que bom que vocês vieram."
+  },
+  {
+   "id": "s2",
+   "who": "gabriel",
+   "en": "May I take your coat, ma'am?",
+   "pt": "Posso guardar o seu casaco, senhora?"
+  },
+  {
+   "id": "s3",
+   "who": "maria",
+   "en": "Davi, set the table for eight, please.",
+   "pt": "Davi, ponha a mesa para oito, por favor."
+  },
+  {
+   "id": "s4",
+   "who": "gabriel",
+   "en": "There is room for everyone at this table.",
+   "pt": "Há lugar para todos nesta mesa."
+  },
+  {
+   "id": "s5",
+   "who": "alice",
+   "en": "You brought dessert? You didn't have to!",
+   "pt": "Você trouxe sobremesa? Não precisava!"
+  },
+  {
+   "id": "s6",
+   "who": "lucas",
+   "en": "Would you like a second helping?",
+   "pt": "Você gostaria de um segundo prato?"
+  },
+  {
+   "id": "s7",
+   "who": "gabriel",
+   "en": "The coffee is on the house today.",
+   "pt": "O café é por conta da casa hoje."
+  },
+  {
+   "id": "s8",
+   "who": "alice",
+   "en": "Did you find it easily?",
+   "pt": "Você achou fácil?"
+  },
+  {
+   "id": "s9",
+   "who": "lucas",
+   "en": "It's late. Let me walk you out.",
+   "pt": "Está tarde. Eu acompanho você até a porta."
+  },
+  {
+   "id": "s10",
+   "who": "davi",
+   "en": "The guests are here, and the cake is not ready!",
+   "pt": "Os convidados chegaram, e o bolo não está pronto!"
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "A torta quase inteira",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "gabriel",
+     "en": "Come on in! Did you find it easily?",
+     "pt": "Podem entrar! Vocês acharam fácil?"
+    },
+    {
+     "who": "lucas",
+     "en": "Yes. We followed the smell of your bread.",
+     "pt": "Achamos. Nós seguimos o cheiro do seu pão."
+    },
+    {
+     "who": "alice",
+     "en": "And we brought you a pie.",
+     "pt": "E trouxemos uma torta para vocês."
+    },
+    {
+     "who": "maria",
+     "en": "You didn't have to! Thank you, Alice.",
+     "pt": "Não precisava! Obrigada, Alice."
+    },
+    {
+     "who": "theo",
+     "en": "I ate one piece in the car.",
+     "pt": "Eu comi um pedaço no carro."
+    },
+    {
+     "who": "alice",
+     "en": "Theo! That was our secret!",
+     "pt": "Theo! Era o nosso segredo!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Cinquenta anos",
+  "lines": [
+   {
+    "who": "gabriel",
+    "en": "Davi, set the table by the window, please.",
+    "pt": "Davi, ponha a mesa perto da janela, por favor."
+   },
+   {
+    "who": "davi",
+    "en": "For how many people, Dad?",
+    "pt": "Para quantas pessoas, papai?"
+   },
+   {
+    "who": "gabriel",
+    "en": "For two. They got married fifty years ago today.",
+    "pt": "Para duas. Eles se casaram há cinquenta anos, neste mesmo dia."
+   },
+   {
+    "who": "davi",
+    "en": "Fifty years? Can I take them the dessert?",
+    "pt": "Cinquenta anos? Posso levar a sobremesa para eles?"
+   },
+   {
+    "who": "gabriel",
+    "en": "Yes, and tell them it's on the house.",
+    "pt": "Pode, e diga a eles que é por conta da casa."
+   },
+   {
+    "who": "davi",
+    "en": "On the house? That's too high, Dad!",
+    "pt": "Em cima da casa? É alto demais, papai!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Para quantas pessoas é a mesa?",
+    "options": [
+     "Duas",
+     "Cinco",
+     "Cinquenta"
+    ],
+    "answer": "Duas",
+    "lang": "pt"
+   },
+   {
+    "q": "O que o casal está comemorando?",
+    "options": [
+     "Cinquenta anos de casamento",
+     "Um emprego novo",
+     "O aniversário de Davi"
+    ],
+    "answer": "Cinquenta anos de casamento",
+    "lang": "pt"
+   },
+   {
+    "q": "O que Davi entendeu errado?",
+    "options": [
+     "Que a sobremesa ia para o telhado",
+     "Que o casal ia embora",
+     "Que o bolo queimou"
+    ],
+    "answer": "Que a sobremesa ia para o telhado",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Convidado que Ninguém Convidou",
+  "icon": "🌷",
+  "cast": [
+   "maria",
+   "gabriel",
+   "liz",
+   "davi"
+  ],
+  "intro": "Um homem de terno chega com flores na hora do jantar. Maria pensa que é amigo de Gabriel. Gabriel pensa que é amigo de Maria.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "maria",
+      "en": "Come on in, sir! We're glad you came.",
+      "pt": "Pode entrar, senhor! Que bom que o senhor veio."
+     },
+     {
+      "who": "gabriel",
+      "en": "May I take your coat? Dinner is almost ready.",
+      "pt": "Posso guardar o seu casaco? O jantar está quase pronto."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Que detalhe ninguém percebeu ainda?",
+     "options": [
+      "Nenhum dos dois conhece o homem",
+      "O jantar queimou",
+      "O homem chegou atrasado"
+     ],
+     "answer": "Nenhum dos dois conhece o homem",
+     "lang": "pt",
+     "why": "Cada um pensa que ele é amigo do outro."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "liz",
+      "en": "Dad, who is he?",
+      "pt": "Papai, quem é ele?"
+     },
+     {
+      "who": "gabriel",
+      "en": "He is Mom's friend. There is room for everyone.",
+      "pt": "É amigo da mamãe. Há lugar para todos."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "O homem elogia a sopa. Complete a oferta de Maria: “Would you like a second ___?”",
+     "options": [
+      "helping",
+      "helper",
+      "help"
+     ],
+     "answer": "helping",
+     "lang": "en",
+     "why": "“A second helping” = um segundo prato."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "davi",
+      "en": "Mom, he says he is here for Julia's birthday.",
+      "pt": "Mamãe, ele disse que veio para o aniversário da Júlia."
+     },
+     {
+      "who": "maria",
+      "en": "Julia? But Julia lives at number fifty!",
+      "pt": "Júlia? Mas a Júlia mora no número cinquenta!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que aconteceu?",
+     "options": [
+      "O homem errou de casa",
+      "A Júlia se mudou",
+      "O aniversário é amanhã"
+     ],
+     "answer": "O homem errou de casa",
+     "lang": "pt",
+     "why": "O convite era para o número cinquenta."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gabriel",
+      "en": "Please, finish your soup, sir. Then I'll walk you there.",
+      "pt": "Por favor, termine a sua sopa, senhor. Depois eu acompanho o senhor até lá."
+     },
+     {
+      "who": "maria",
+      "en": "And take this cake to Julia. It's on the house!",
+      "pt": "E leve este bolo para a Júlia. É por conta da casa!"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Por que ninguém riu do convidado?",
+     "options": [
+      "Porque quem recebe bem não envergonha ninguém",
+      "Porque ele era importante",
+      "Porque queriam o bolo de volta"
+     ],
+     "answer": "Porque quem recebe bem não envergonha ninguém",
+     "lang": "pt",
+     "why": "Hospitalidade é fazer o outro se sentir em casa, até quando ele errou de casa."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "maria",
+  "ask": "Good evening! Come on in. May I take your coat?",
+  "askPt": "Boa noite! Pode entrar. Posso guardar o seu casaco?",
+  "model": "Yes, please. Thank you.",
+  "modelPt": "Pode, por favor. Obrigado.",
+  "accept": [
+   "Yes, please. Thank you.",
+   "Thank you, ma'am.",
+   "Yes, thank you very much."
+  ],
+  "turns": [
+   {
+    "ask": "Did you find the house easily?",
+    "askPt": "Você achou a casa fácil?",
+    "model": "Yes, I did. I brought you some flowers.",
+    "modelPt": "Achei, sim. Eu trouxe umas flores para vocês.",
+    "accept": [
+     "Yes, I did. I brought you some flowers.",
+     "Yes, it was easy.",
+     "Yes, I did.",
+     "No, I got lost."
+    ]
+   },
+   {
+    "ask": "You didn't have to! Would you like some soup?",
+    "askPt": "Não precisava! Você gostaria de um pouco de sopa?",
+    "model": "Yes, please. It smells delicious.",
+    "modelPt": "Sim, por favor. O cheiro está delicioso.",
+    "accept": [
+     "Yes, please. It smells delicious.",
+     "Yes, please.",
+     "No, thank you.",
+     "Yes, and a second helping too!"
+    ]
+   }
+  ]
+ },
+ "wisdom": "w90",
+ "tips": [
+  "schwa",
+  "final_consonant",
+  "h_aspirated"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa em cuja casa ninguém se sente estranho.",
+  "presupposition": "Quando alguém bater à sua porta, o sorriso e o “Come on in!” vão chegar juntos.",
+  "futurePacing": [
+   "Imagine a sua mesa com uma cadeira a mais.",
+   "Veja alguém que precisava de companhia sentado nela.",
+   "Perceba como a casa parece maior quando se reparte."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Pode entrar!",
+   "objective": "Receber visitas à porta.",
+   "intro": "Quando a campainha tocar, a sua primeira frase já vai estar pronta: “Come on in!”",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Uma visita trouxe um presente. Como agradecer com modéstia?",
+     "options": [
+      "Thank you! You didn't have to!",
+      "Thank you! You have to!",
+      "You must bring two!"
+     ],
+     "answer": "Thank you! You didn't have to!",
+     "explain": "“You didn't have to” = não precisava.",
+     "speak": "Thank you! You didn't have to!"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "O prato da visita está vazio, e ela gostou. O que você oferece?",
+     "options": [
+      "Would you like a second helping?",
+      "Would you like a second help?",
+      "Do you want my plate?"
+     ],
+     "answer": "Would you like a second helping?",
+     "explain": "“A second helping” = repetir.",
+     "speak": "Would you like a second helping?"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Por conta da casa",
+   "objective": "Oferecer, servir e se despedir.",
+   "intro": "Quando você concluir estes 3 minutos, vai saber receber um convidado do começo ao fim.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Receber com elegância",
+     "body": "May I…? = posso…? (bem educado): May I take your coat?\nLet me + verbo = deixe que eu: Let me walk you out.\nDid + pessoa + verbo simples: Did you find it easily?\non the house = por conta da casa, de graça.",
+     "examples": [
+      "s2",
+      "s8",
+      "s9"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "May",
+     "options": [
+      "May",
+      "Must",
+      "Did"
+     ],
+     "explain": "Oferta educada: “May I…?”"
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "find",
+     "options": [
+      "find",
+      "found",
+      "finds"
+     ],
+     "explain": "Depois de “did”: verbo na forma simples."
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "walk",
+     "options": [
+      "walk",
+      "walking",
+      "walked"
+     ],
+     "explain": "“Let me” + verbo simples."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Cinquenta anos",
+   "objective": "Reconhecer no ouvido as expressões que você já viu.",
+   "intro": "Quando a primeira frase conhecida aparecer, o resto da conversa vai se abrir para você.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s8"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s6"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "A torta quase inteira",
+   "objective": "Entrar na conversa e montar as falas principais.",
+   "intro": "Quando as palavras surgirem uma a uma, deixe a melodia da frase guiar você.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Treinar os sons difíceis e manter uma conversa curta.",
+   "intro": "Quando a boca aprender o caminho, a frase vai sair inteira, sem esforço.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "Em “house” o H é um sopro, e o fim é S, sem vogal: “RRÁUS”.",
+     "tip": "h_aspirated"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Convidado que Ninguém Convidou",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "No restaurante, a sobremesa é presente do chef. O que ele diz?",
+     "options": [
+      "It's on the house.",
+      "It's in the house.",
+      "It's under the house."
+     ],
+     "answer": "It's on the house.",
+     "explain": "“On the house” = por conta da casa.",
+     "speak": "It's on the house."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "room",
+     "options": [
+      "room",
+      "place",
+      "space"
+     ],
+     "explain": "“There is room for everyone” = há lugar para todos."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

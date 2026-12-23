@@ -1,0 +1,445 @@
+# Bloco 39–44: Orçamento, poupança, compra consciente, planejamento e futuro (José, Beatriz, Arthur, Cecília)
+
+=== 39 | w88 | j_dg short_i final_l
+G How much / how many; much, many e a lot of; there isn't much left.
+c How much money? | Quanto dinheiro?
+c How many do we have? | Quantos nós temos?
+c The electric bill | A conta de luz
+c We spend too much | Nós gastamos demais
+c Let's make a budget | Vamos fazer um orçamento
+c At the end of the month | No fim do mês
+c Pay the bills | Pagar as contas
+c Buy groceries | Fazer as compras do mercado | “Groceries” são os mantimentos da casa.
+c There isn't much left | Não sobrou muito
+c A lot of money | Muito dinheiro
+s jose How much money do we spend on food? | Quanto dinheiro nós gastamos com comida?
+s beatriz How many bills do we have this month? | Quantas contas temos este mês?
+s jose Let's make a budget together. | Vamos fazer um orçamento juntos.
+s beatriz The electric bill is too high. | A conta de luz está alta demais.
+s arthur We don't need many things. | Nós não precisamos de muitas coisas.
+s jose There isn't much money left. | Não sobrou muito dinheiro.
+s cecilia I have a lot of coins in my pocket! | Eu tenho muitas moedas no bolso!
+s beatriz We buy groceries every Saturday morning. | Nós fazemos as compras do mercado todo sábado de manhã.
+s jose At the end of the month, we pay the bills. | No fim do mês, nós pagamos as contas.
+s arthur Turn off the light. We spend too much! | Apague a luz. Nós gastamos demais!
+N Much ou many? | much + o que não se conta: much money, much time, much water. // many + o que se conta: many bills, many coins. // a lot of serve para os dois: a lot of money, a lot of bills. // How much is it? = Quanto custa?
+f 1 much / many / more | “Money” não se conta em unidades: “much money”.
+f 2 many / much / lot | Contas a pagar se contam: “many bills”.
+f 4 high / tall / long | Conta, preço e nota “altos”: “high”. “Tall” é para pessoas e árvores.
+f 6 left / right / down | Aqui, “left” é o que sobra.
+x Você quer saber o preço. O que pergunta? | *How much is it? | How many is it? | How old is it? | Preço é sempre “how much”.
+x Você quer saber quantas moedas o menino tem. O que pergunta? | *How many coins do you have? | How much coins do you have? | How coins do you have? | Moedas se contam: “how many”.
+x O mês está acabando e o dinheiro também. O que você diz? | *There isn't much left. | There aren't many left. | How much is it? | Dinheiro não se conta em unidades: “much”.
+P “Much” termina com “tch”: “mâtch”. Em “budget”, o meio soa “dj”: “bâdjet”. | j_dg
+T1 A mesa das contas | Perguntar “quanto” e “quantos”. | Quando você concluir esta lição, as contas da casa vão falar inglês com você.
+T2 O plano do mês | Falar de gastos e do que sobra. | Quando você disser “Let's make a budget”, vai soar como quem comanda o próprio dinheiro.
+D As luzes acesas
+jose: Family, today we are going to make a budget. | Família, hoje nós vamos fazer um orçamento.
+arthur: What is a budget, Dad? | O que é um orçamento, papai?
+jose: It is a plan for our money. | É um plano para o nosso dinheiro.
+beatriz: The electric bill is high. How many lights are on? | A conta de luz está alta. Quantas luzes estão acesas?
+cecilia: Six! And we are all in the kitchen! | Seis! E nós estamos todos na cozinha!
+jose: Well, we found our first problem. | Bem, achamos o nosso primeiro problema.
+L Arroz ou chocolate?
+beatriz: We have sixty dollars to buy groceries. | Nós temos sessenta dólares para as compras do mercado.
+arthur: How much is the rice? | Quanto custa o arroz?
+beatriz: Four dollars. And the chocolate is nine. | Quatro dólares. E o chocolate custa nove.
+arthur: Nine? That is two bags of rice! | Nove? Isso são dois sacos de arroz!
+beatriz: So, rice or chocolate? | Então, arroz ou chocolate?
+arthur: Rice, Mom. And one very small chocolate. | Arroz, mamãe. E um chocolate bem pequeno.
+? Quanto dinheiro eles têm para as compras? | *Sessenta dólares | Dezesseis dólares | Noventa dólares
+? Quanto custa o chocolate? | *Nove dólares | Quatro dólares | Seis dólares
+? O que Arthur decide? | *Levar o arroz e um chocolate bem pequeno | Levar só o chocolate | Não levar nada
+H 💡 A Conta de Luz | A conta veio o dobro do normal. À noite, José ouve um barulho que vem da garagem.
+beatriz: This electric bill is too high, José. | Esta conta de luz está alta demais, José.
+jose: Wait. What is that noise in the garage? | Espere. Que barulho é esse na garagem?
+!d O que pode estar gastando tanta luz? | *Alguma coisa ligada na garagem | O relógio da sala | A campainha | Barulho dia e noite é sinal de máquina ligada.
+jose: Arthur, how many days was this fan on? | Arthur, quantos dias este ventilador ficou ligado?
+arthur: Five days, Dad. It is my fault. I am drying a secret. | Cinco dias, papai. A culpa é minha. Estou secando um segredo.
+!m O que Arthur fez de certo? | *Assumiu o que fez | Escondeu o ventilador | Culpou a irmã | Dizer a verdade logo é o primeiro passo para consertar.
+jose: Do you know how much this costs us? | Você sabe quanto isto nos custa?
+arthur: A lot of money. I have twelve dollars. Take them, please. | Muito dinheiro. Eu tenho doze dólares. Pegue, por favor.
+!ce Complete a pergunta de José: “How ___ money do you have in your jar?” | *much | many | high | Dinheiro não se conta em unidades: “how much”.
+arthur: And here is the secret: a box for the bills. | E aqui está o segredo: uma caixa para as contas.
+jose: You made this with your own hands? | Você fez isto com as suas próprias mãos?
+beatriz: At the end of the month, it will help us all. | No fim do mês, ela vai ajudar todos nós.
+!m Qual é uma atitude justa de José agora? | *Combinar um horário para usar o ventilador e guardar o presente | Jogar a caixa fora | Proibir Arthur de entrar na garagem | O gasto se corrige; o presente se guarda. Justiça e gratidão andam juntas.
+R jose How many bills do you pay every month? | Quantas contas você paga todo mês?
+> I pay four bills every month. | Eu pago quatro contas todo mês. | Too many! ; I pay a lot of bills. ; Three or four.
++ How much do you spend on groceries? | Quanto você gasta com as compras do mercado?
+> We spend sixty dollars a week. | Nós gastamos sessenta dólares por semana. | We spend too much. ; Not much. ; I spend a lot of money.
++ A budget can help. Do you have one? | Um orçamento pode ajudar. Você tem um?
+> Not yet, but I am going to make one. | Ainda não, mas vou fazer um. | Yes, I do. ; Yes, we have a family budget.
+I Você é o tipo de pessoa que sabe para onde vai cada centavo do próprio suor.
+J Quando a próxima conta chegar, você vai pensar em inglês antes de abrir: “How much is it?”
+F Imagine a mesa da sua casa com todas as contas em ordem. | Veja o total no fim do papel e, ao lado, um pouco que sobrou. | Perceba a paz de quem manda no dinheiro, e não o contrário.
+
+=== 40 | w63 | short_i final_l z_between
+G A few / a little / enough; passado simples; save for, put aside.
+c Save some money | Guarde um pouco de dinheiro
+c A few coins | Algumas moedas
+c A little every week | Um pouco toda semana
+c Don't spend it all | Não gaste tudo
+c Every little bit helps | Cada pouquinho ajuda
+c Piggy bank | Cofrinho | “Piggy” é porquinho.
+c Savings account | Conta poupança
+c A rainy day | Um dia de aperto | Ao pé da letra, “um dia de chuva”: a reserva para imprevistos.
+c Do we have enough? | Nós temos o suficiente?
+c It adds up | Vai somando
+s jose Save some money for a rainy day. | Guarde um pouco de dinheiro para um dia de aperto.
+s cecilia There are a few coins in my piggy bank. | Há algumas moedas no meu cofrinho.
+s beatriz We put aside a little money every week. | Nós separamos um pouco de dinheiro toda semana.
+s jose Don't spend it all on candy. | Não gaste tudo em doces.
+s arthur I opened a savings account with my dad. | Eu abri uma conta poupança com o meu pai.
+s beatriz Do we have enough for the trip? | Nós temos o suficiente para a viagem?
+s jose Every little bit helps. | Cada pouquinho ajuda.
+s arthur Ten cents a day? It adds up! | Dez centavos por dia? Vai somando!
+s cecilia I only have a few dollars, but they are mine. | Eu só tenho alguns dólares, mas são meus.
+s beatriz He saves half of his allowance. | Ele guarda metade da mesada. | He saves half his allowance.
+N A few ou a little? | a few + o que se conta: a few coins, a few days. // a little + o que não se conta: a little money, a little time. // enough = o suficiente: enough money, enough chairs. // save FOR a trip = guardar para uma viagem.
+f 2 few / little / much | Moedas se contam: “a few coins”.
+f 3 little / few / many | Dinheiro não se conta em unidades: “a little money”.
+f 6 enough / many / few | “Enough” = o suficiente.
+f 5 opened / open / opening | Já aconteceu: “opened”.
+x Você achou três moedas no bolso. O que diz? | *I have a few coins. | I have a little coins. | I have much coins. | Moedas se contam: “a few”.
+x Seu filho quer gastar a mesada inteira hoje. O que você diz? | *Don't spend it all. | Spend it all. | It adds up to zero. | “Don't spend it all” = não gaste tudo.
+X O que é “a rainy day” quando o assunto é dinheiro? | *Um imprevisto | Um dia sem praia | O dia do pagamento | É a reserva para quando algo dá errado.
+P “Little” e “bit” têm o i curto, entre o “i” e o “ê”. Em “week”, o i é longo: “uíík”. | short_i
+T1 Moedas que crescem | Falar de quantias pequenas. | Quando você terminar esta lição, até as moedas do bolso vão ter nome em inglês.
+T2 O suficiente | Usar “enough” e falar de reserva. | Quando você disser “for a rainy day”, vai soar como quem aprendeu com o avô.
+D Os três potes
+cecilia: Dad, why do we have three jars? | Papai, por que nós temos três potes?
+jose: One to give, one to save, and one to spend. | Um para doar, um para guardar e um para gastar.
+arthur: Which one do we fill first? | Qual deles nós enchemos primeiro?
+jose: The giving jar. Then we save a little every week. | O pote da doação. Depois, guardamos um pouco toda semana.
+cecilia: And the spending jar is always hungry! | E o pote de gastar está sempre com fome!
+jose: That is why it eats last, my dear. | É por isso que ele come por último, minha querida.
+L A primeira conta
+beatriz: So, how was the bank? | E então, como foi no banco?
+arthur: Big and quiet! I opened my first savings account. | Grande e silencioso! Eu abri a minha primeira conta poupança.
+beatriz: How much did you put in? | Quanto você colocou?
+arthur: Thirty dollars. I kept five for Cecília's birthday. | Trinta dólares. Fiquei com cinco para o aniversário da Cecília.
+beatriz: That was kind. Did you sign your name? | Que gentil. Você assinou o seu nome?
+arthur: Yes! My hand was shaking, but it looks great. | Assinei! A minha mão tremia, mas ficou ótimo.
+? O que Arthur abriu no banco? | *Uma conta poupança | Uma carteira nova | Um pacote de balas
+? Quanto ele guardou para o aniversário da irmã? | *Cinco dólares | Trinta dólares | Quinze dólares
+? Como Arthur assinou o nome? | *Com a mão tremendo | Com um carimbo | Com a ajuda do pai
+H 🌧️ O Dia de Chuva | Cecília guarda moedas “for a rainy day”. Numa noite de tempestade, ela desce a escada com o cofrinho na mão.
+jose: The roof is leaking! Bring a bucket! | O telhado está pingando! Tragam um balde!
+arthur: There is water in the kitchen and in the living room! | Há água na cozinha e na sala!
+!d O que aconteceu com a casa? | *A chuva entrou pelo telhado | Um vidro quebrou | Alguém esqueceu a torneira aberta | “Leaking” é vazar, pingar.
+cecilia: Dad, it's a rainy day! I can open my piggy bank now! | Papai, é dia de chuva! Já posso abrir o meu cofrinho!
+jose: Oh, my dear. Come here. | Ah, minha querida. Venha cá.
+!d Por que Cecília desceu com o cofrinho? | *Entendeu “rainy day” ao pé da letra | Queria comprar doces | Estava com medo do escuro | Para ela, dia de chuva era chuva mesmo. E ela não estava tão errada!
+beatriz: Don't break it! We have enough in our savings account. | Não quebre! Nós temos o suficiente na conta poupança.
+jose: We save a little every week, for nights like this. | Nós guardamos um pouco toda semana, para noites como esta.
+!ce Complete o que José explica: “Every little bit ___.” | *helps | spends | leaks | “Every little bit helps”: cada pouquinho ajuda.
+cecilia: But I want to help too. Here are a few coins. | Mas eu também quero ajudar. Aqui estão algumas moedas.
+jose: Then we will buy one new roof tile. Your tile. | Então nós vamos comprar uma telha nova. A sua telha.
+!m O que José ensinou ao aceitar as moedas? | *Que a ajuda dela tem valor | Que o dinheiro dele acabou | Que criança deve pagar as contas | Aceitar a oferta de quem ama também é uma forma de honrar.
+R beatriz What are you saving for? | Para que você está guardando dinheiro?
+> I am saving for a trip. | Estou guardando para uma viagem. | I am saving for a house. ; For a rainy day. ; For my children.
++ How much do you put aside every month? | Quanto você separa todo mês?
+> A little, but it adds up. | Um pouco, mas vai somando. | Every little bit helps. ; A few dollars. ; Enough for a rainy day.
++ That is wise. Where do you keep it? | Isso é sábio. Onde você guarda?
+> It is in my savings account. | Está na minha conta poupança. | In my piggy bank. ; In a savings account. ; At the bank.
+I Você é o tipo de pessoa que semeia hoje a tranquilidade de amanhã.
+J Quando uma moeda cair no pote, você vai ouvir em inglês: “It adds up.”
+F Imagine um dia difícil daqui a alguns anos. | Veja você abrindo a reserva que começou pequena. | Perceba o alívio no rosto de quem você ama.
+
+=== 41 | w71 | silent schwa z_between
+G Too + adjetivo; adjetivo + enough; one / ones; need × want.
+c Do we need it? | Nós precisamos disso?
+c It's too expensive | É caro demais
+c It's on sale | Está em promoção
+c I'm just looking | Estou só olhando
+c We already have one | Nós já temos um
+c That's a good price | É um bom preço
+c I'll think about it | Vou pensar no assunto
+c Good enough | Bom o bastante
+c A used one | Um usado
+c Keep the receipt | Guarde o recibo | O “p” de “receipt” é mudo.
+s beatriz Do we need it, or do we just want it? | Nós precisamos disso ou só queremos?
+s jose It's too expensive. Let's try another store. | É caro demais. Vamos tentar outra loja.
+s arthur This helmet is on sale. | Este capacete está em promoção.
+s beatriz No, thank you. I'm just looking. | Não, obrigada. Estou só olhando.
+s jose We already have one at home. | Nós já temos um em casa.
+s cecilia This doll is pretty, but my old one is nicer. | Esta boneca é bonita, mas a minha antiga é mais legal.
+s arthur A used one is good enough for me. | Um usado é bom o bastante para mim.
+s beatriz Keep the receipt in your wallet. | Guarde o recibo na carteira.
+s jose I'll think about it and come back tomorrow. | Vou pensar no assunto e volto amanhã.
+s beatriz That's a good price for a winter coat. | É um bom preço para um casaco de inverno.
+N Too e enough | too + adjetivo = demais: too expensive (caro demais). // adjetivo + enough = o bastante: good enough, big enough. // one / ones evitam repetir a palavra: a used one (um usado), the red ones (os vermelhos).
+f 2 too / enough / many | “Too expensive” = caro demais.
+f 7 enough / too / very | Depois do adjetivo: “good enough”.
+f 6 one / ones / it | “My old one” = a minha antiga (a boneca).
+f 9 about / on / of | “Think about it” = pensar no assunto.
+x O vendedor se aproxima, mas você não vai comprar nada. O que diz? | *I'm just looking, thank you. | I'm just sleeping, thank you. | Look at me, please. | “Just looking” = só olhando.
+x O preço passou do que você pode pagar. O que diz? | *It's too expensive. | It's expensive enough. | It's too cheap. | “Too” = demais.
+x Você não quer decidir agora. O que diz? | *I'll think about it. | We already have one. | Keep the receipt. | “I'll think about it” = vou pensar no assunto.
+P Em “receipt” o P é mudo: “rissít”. Em “expensive”, a sílaba forte é a do meio: “eks-PÉN-siv”. | silent
+T1 Preciso ou quero? | Decidir antes de comprar. | Quando você perguntar “Do we need it?”, a vitrine perde metade da força.
+T2 Bom o bastante | Usar “too” e “enough”. | Quando você concluir estes 3 minutos, vai saber dizer “caro demais” com elegância.
+D A bicicleta da vitrine
+arthur: Dad, look! It's on sale! | Papai, olhe! Está em promoção!
+jose: One hundred and fifty dollars. Do you need it? | Cento e cinquenta dólares. Você precisa dela?
+arthur: Well, my old one still works. | Bem, a minha antiga ainda funciona.
+jose: So, do you need it today, or do you want it today? | Então, você precisa dela hoje ou quer hoje?
+arthur: I want it. A lot! | Eu quero. Muito!
+jose: Then think about it, and tell me tomorrow. | Então pense no assunto e me diga amanhã.
+L O abajur solitário
+beatriz: Good. We have the notebooks and the pencils. | Ótimo. Já temos os cadernos e os lápis.
+cecilia: Mom, can we buy this pink lamp? | Mamãe, podemos comprar este abajur cor-de-rosa?
+beatriz: Is it on our list? | Está na nossa lista?
+cecilia: No, but it looks so lonely. | Não, mas ele parece tão sozinho.
+beatriz: We already have one in your bedroom. | Nós já temos um no seu quarto.
+cecilia: You are right. Goodbye, little lamp! | A senhora tem razão. Tchau, abajurzinho!
+? O que Cecília quer comprar? | *Um abajur | Um caderno | Uma mochila
+? Por que Beatriz diz não? | *Porque já têm um em casa | Porque a loja fechou | Porque está quebrado
+? Como Cecília reage? | *Concorda e se despede do abajur | Chora e grita | Esconde o abajur
+H 👟 O Tênis da Vitrine | Arthur juntou quarenta dólares para um tênis novo. Na porta da loja, um menino olha a mesma vitrine.
+arthur: Mom, these are the ones! They make you run faster! | Mamãe, são estes! Eles fazem a gente correr mais rápido!
+beatriz: Eighty dollars? That's too expensive, Arthur. | Oitenta dólares? É caro demais, Arthur.
+!ce Complete a pergunta de Beatriz: “Do you ___ them, or do you want them?” | *need | keep | sell | “Need” = precisar; “want” = querer.
+arthur: Mom, look at that boy's shoes. I can see his toes. | Mamãe, olhe os sapatos daquele menino. Dá para ver os dedos dele.
+beatriz: Yes. I saw him too. | É. Eu também o vi.
+!d O que Arthur percebeu? | *Que o menino precisa mais do que ele | Que o menino corre muito | Que a loja vai fechar | Olhar em volta muda o que a gente acha que precisa.
+arthur: Are these on sale? They are thirty-five dollars. | Estes estão em promoção? Custam trinta e cinco dólares.
+beatriz: That's a good price. Are they for you? | É um bom preço. São para você?
+arthur: No, Mom. My old ones are good enough. | Não, mamãe. Os meus antigos são bons o bastante.
+!d Para quem é o tênis? | *Para o menino da vitrine | Para o Arthur | Para a Cecília | Arthur vai continuar com o antigo.
+arthur: Hi! I'm Arthur. These are for you, if you like them. | Oi! Eu sou o Arthur. Estes são para você, se você gostar.
+beatriz: Come, son. Let's not make him feel ashamed. | Venha, filho. Não vamos deixá-lo com vergonha.
+!m Por que saíram logo em seguida? | *Porque quem dá de coração não faz plateia | Porque estavam atrasados | Porque se arrependeram | Generosidade de verdade protege a dignidade de quem recebe.
+R jose That coat is nice. Are you going to buy it? | Esse casaco é bonito. Você vai comprar?
+> No, it's too expensive. | Não, é caro demais. | I'm just looking. ; I already have one. ; I'll think about it.
++ Look, this one is on sale. | Olhe, este está em promoção.
+> That's a good price, but I don't need it. | É um bom preço, mas eu não preciso. | It's good enough. I'll take it. ; I'll think about it. ; We already have one.
++ You know how to shop! | Você sabe comprar!
+> Thank you. We buy what we need. | Obrigado. Nós compramos o que precisamos. | Thank you, sir. ; I learned from my father.
+I Você é o tipo de pessoa que decide a compra com a cabeça, e não com a vitrine.
+J Quando uma promoção piscar na sua frente, você vai sorrir e pensar: “Do we need it?”
+F Imagine a sua casa só com o que serve e é querido. | Veja o dinheiro que sobrou virar passeio, livro, ajuda. | Perceba como ter o bastante é mais leve do que ter demais.
+
+=== 42 | w13 | schwa final_nasal r_sound
+G Be going to: planos, negativas e perguntas; previsões com evidência.
+c What are you going to do? | O que você vai fazer?
+c I'm going to visit my mother | Eu vou visitar a minha mãe
+c Next week | Na semana que vem
+c Make a list | Faça uma lista
+c Tomorrow morning | Amanhã de manhã
+c It's going to rain | Vai chover
+c Are you going to help? | Você vai ajudar?
+c Get ready | Prepare-se
+c In two days | Daqui a dois dias
+c I'm not going to sell it | Eu não vou vender isso
+s arthur What are you going to do tomorrow? | O que você vai fazer amanhã?
+s beatriz I'm going to visit my mother next week. | Eu vou visitar a minha mãe na semana que vem.
+s jose We're going to paint the garage on Saturday. | Nós vamos pintar a garagem no sábado.
+s cecilia It's going to rain. Bring your umbrella! | Vai chover. Traga o seu guarda-chuva!
+s arthur I'm not going to watch TV tonight. | Eu não vou ver TV hoje à noite.
+s beatriz Make a list and check it twice. | Faça uma lista e confira duas vezes.
+s jose We are going to do this step by step. | Nós vamos fazer isso passo a passo.
+s beatriz Are you going to help your sister? | Você vai ajudar a sua irmã?
+s jose The trip is in two days, so get ready. | A viagem é daqui a dois dias, então prepare-se.
+s cecilia I'm going to get up early tomorrow morning! | Eu vou acordar cedo amanhã de manhã!
+N Be going to | Plano já decidido: I'm going to study. // Negativa: I'm not going to sell it. // Pergunta: Are you going to help? // E para o que está na cara que vai acontecer: Look at the sky! It's going to rain.
+f 3 going / go / goes | “We're going to paint”: be + going to.
+f 5 not / don't / no | Negativa: “I'm not going to”.
+f 8 Are / Do / Is | Pergunta com “you”: “Are you going to…?”
+f 2 visit / visiting / visited | Depois de “going to”: verbo na forma simples.
+x O céu está preto de nuvens. O que você diz? | *It's going to rain. | It's going rain. | It rained tomorrow. | O que está prestes a acontecer: “be going to”.
+x Um amigo pergunta o seu plano para amanhã. O que você responde? | *I'm going to study. | I going study. | I studied. | Não esqueça o “am”: “I'm going to”.
+x Como você pergunta os planos de alguém? | *What are you going to do? | What do you going to do? | What you are going do? | Pergunta: be + pessoa + going to.
+P Na fala rápida, “going to” encolhe para algo como “gôna”. Reconheça ao ouvir; ao escrever, use sempre “going to”. | schwa
+T1 O que você vai fazer? | Contar planos com “going to”. | Quando você concluir esta lição, a sua agenda de amanhã já vai soar em inglês.
+T2 Passo a passo | Negar, perguntar e prever. | Quando você olhar para o céu hoje, vai saber dizer se vai chover.
+D O bazar no quintal
+beatriz: Next week, we are going to have a yard sale. | Na semana que vem, nós vamos fazer um bazar no quintal.
+arthur: What are we going to sell? | O que nós vamos vender?
+beatriz: Old toys, old books, and that ugly lamp. | Brinquedos velhos, livros velhos e aquele abajur feio.
+jose: My lamp? I'm not going to sell my lamp! | O meu abajur? Eu não vou vender o meu abajur!
+cecilia: Dad, it has a duck on it. | Papai, ele tem um pato.
+jose: Yes, and it is a very good duck. | Tem, e é um pato muito bom.
+L Malas prontas
+jose: The trip is in two days. Let's make a list. | A viagem é daqui a dois dias. Vamos fazer uma lista.
+beatriz: I'm going to pack the clothes tomorrow morning. | Eu vou arrumar as roupas amanhã de manhã.
+arthur: I'm going to wash the car. | Eu vou lavar o carro.
+cecilia: And I'm going to sit in it! | E eu vou me sentar nele!
+jose: First, you are going to feed the cat, Cecília. | Primeiro, você vai dar comida ao gato, Cecília.
+cecilia: Yes, sir. Step by step! | Sim, senhor. Passo a passo!
+? Quando é a viagem? | *Daqui a dois dias | Amanhã de manhã | Na semana que vem
+? O que Beatriz vai fazer? | *Arrumar as roupas | Lavar o carro | Preparar o almoço
+? Qual é a tarefa de Cecília? | *Dar comida ao gato | Lavar o carro | Fazer a lista
+H 🦆 O Abajur do Pato | No bazar do quintal, um homem quer o abajur de José e oferece um bom dinheiro. Ninguém entende por que ele recusa.
+arthur: Dad, a man is going to pay fifty dollars for the duck! | Papai, um homem vai pagar cinquenta dólares pelo pato!
+jose: Tell him thank you, but I'm not going to sell it. | Diga que agradeço, mas eu não vou vender.
+!d O que parece estranho? | *José recusa um bom preço por um abajur feio | O homem não gosta de patos | O bazar acabou cedo | Quando alguém recusa um bom preço, costuma haver uma história por trás.
+beatriz: José, fifty dollars is half of our trip! | José, cinquenta dólares é metade da nossa viagem!
+jose: I know. Turn it around and read the bottom. | Eu sei. Vire o abajur e leia embaixo.
+cecilia: It says, “For my son José. Keep the light on. Dad.” | Está escrito: “Para o meu filho José. Mantenha a luz acesa. Papai.”
+!d Quem deu o abajur a José? | *O pai dele | Beatriz | Um vizinho | Ele leu: “For my son José”, assinado “Dad”.
+arthur: So, what are we going to do about the trip? | Então, o que nós vamos fazer sobre a viagem?
+jose: Good question. Let's make a new list. | Boa pergunta. Vamos fazer uma lista nova.
+!m Qual é a melhor saída? | *Buscar outro jeito de juntar o dinheiro | Vender o abajur escondido | Cancelar tudo com raiva | Planos mudam. O que é da memória da família não tem preço.
+beatriz: I'm going to sell my old piano books. | Eu vou vender os meus livros antigos de piano.
+arthur: And I'm going to wash ten cars! | E eu vou lavar dez carros!
+cecilia: And the duck is going to travel with us! | E o pato vai viajar conosco!
+!ce Complete a frase de Cecília: “The duck is going ___ travel with us!” | *to | for | at | Sempre “going to” + verbo.
+R jose What are you going to do this weekend? | O que você vai fazer neste fim de semana?
+> I'm going to visit my parents. | Eu vou visitar os meus pais. | I'm going to study. ; We're going to paint the house. ; I'm going to rest.
++ That sounds good. Is it going to rain? | Que bom. Vai chover?
+> I don't think so. It's going to be sunny. | Acho que não. Vai fazer sol. | Yes, it's going to rain. ; No, it's not going to rain.
++ Then get ready. What is the first step? | Então se prepare. Qual é o primeiro passo?
+> First, I'm going to make a list. | Primeiro, eu vou fazer uma lista. | I'm going to wash the car. ; Step by step, sir.
+I Você é o tipo de pessoa que põe o plano no papel e os pés no caminho.
+J Quando alguém perguntar do seu fim de semana, a resposta vai começar sozinha: “I'm going to…”
+F Imagine a sua agenda aberta na semana que vem. | Leia em voz alta: “I'm going to…” e complete com o que importa. | Perceba: o futuro ficou mais perto e mais claro.
+
+=== 43 | w20 | final_l w_sound th_voiced
+G Will / won't: ofertas, promessas, decisões na hora e previsões.
+c I'll help you | Eu ajudo você
+c I promise | Eu prometo
+c I won't forget | Eu não vou esquecer
+c It will be fine | Vai ficar tudo bem
+c I'll be right back | Eu já volto
+c I will be there | Eu vou estar lá
+c You will understand | Você vai entender
+c Maybe it will snow | Talvez neve
+c Will you marry me? | Quer casar comigo?
+c I'll give you a clue | Vou lhe dar uma pista
+s arthur That box is heavy. I'll help you! | Essa caixa está pesada. Eu ajudo você!
+s jose I will be at your game. I promise. | Eu vou estar no seu jogo. Eu prometo.
+s beatriz Don't worry. It will be fine. | Não se preocupe. Vai ficar tudo bem.
+s arthur I won't forget my homework again. | Eu não vou mais esquecer a lição de casa.
+s cecilia Maybe it will snow on Christmas! | Talvez neve no Natal!
+s jose Wait here. I'll be right back. | Espere aqui. Eu já volto.
+s beatriz One day, you will understand. | Um dia, você vai entender.
+s arthur Will you be home for dinner, Dad? | O senhor vai estar em casa para o jantar, papai?
+s jose We won't sell this house. | Nós não vamos vender esta casa.
+s cecilia I will always love you, Mom. | Eu sempre vou amar a senhora, mamãe.
+N Will e won't | will = decisão na hora, oferta ou promessa: I'll help you. // will not = won't: I won't forget. // Pergunta: Will you be home? // going to = plano que já existia: I'm going to travel in July. // Para he, she e it não muda nada: She will come.
+f 2 will / am / do | Promessa: “I will be there”.
+f 4 won't / don't / not | Promessa negativa: “I won't”.
+f 8 Will / Do / Are | Pergunta com “will” no começo.
+f 7 understand / understands / understood | Depois de “will”: verbo na forma simples.
+x O telefone toca e você se oferece para atender. O que diz? | *I'll get it! | I got it yesterday. | I get it every day. | Decisão na hora: “I'll”.
+x Você garante que não vai esquecer. O que diz? | *I won't forget. | I don't forgot. | I will forget. | “Won't” = will not.
+x Uma senhora carrega sacolas pesadas. O que você diz? | *I'll help you, ma'am. | I helped you, ma'am. | Help me, ma'am. | Oferta de ajuda: “I'll help you”.
+P Em “I'll”, “you'll” e “will”, a língua sobe e o L fica escuro no fim: “áill”. “Won't” tem o som de “ou”: “uôunt”. | final_l
+T1 Eu ajudo você | Oferecer e prometer com “will”. | Quando você concluir esta lição, a sua palavra vai valer em duas línguas.
+T2 Um dia | Falar do futuro que se espera. | Quando você disser “I promise”, vai sentir o peso bom dessas palavras.
+D A caixa pesada
+beatriz: These books are for the church. The box is so heavy! | Estes livros são para a igreja. A caixa é tão pesada!
+arthur: I'll help you, Mom. | Eu ajudo a senhora, mamãe.
+cecilia: And I will open the door! | E eu vou abrir a porta!
+beatriz: Will you be careful on the stairs? | Vocês vão ter cuidado na escada?
+arthur: Yes, ma'am. I promise. | Sim, senhora. Eu prometo.
+beatriz: One day, you will carry me too! | Um dia, vocês vão me carregar também!
+L O jogo de sexta
+arthur: Dad, will you come to my game on Friday? | Papai, o senhor vai ao meu jogo na sexta?
+jose: I have a meeting at three. When is the game? | Eu tenho uma reunião às três. Quando é o jogo?
+arthur: At four. It's okay if you can't. | Às quatro. Tudo bem se o senhor não puder.
+jose: I will be there. I'll move the meeting. | Eu vou estar lá. Vou mudar a reunião.
+arthur: Really? Maybe we will lose, Dad. | Sério? Talvez a gente perca, papai.
+jose: Then we'll have ice cream anyway. | Então vamos tomar sorvete do mesmo jeito.
+? A que horas é o jogo? | *Às quatro | Às três | Às seis
+? O que José vai fazer com a reunião? | *Mudar o horário | Cancelar para sempre | Levar Arthur
+? E se o time perder? | *Vão tomar sorvete do mesmo jeito | Vão embora calados | Vão treinar à noite
+H 💌 O Bilhete no Casaco | Arthur acha um papel dobrado no bolso de um casaco velho do pai. É uma previsão.
+arthur: Dad, I found this in your old coat. | Papai, achei isto no seu casaco velho.
+cecilia: Read it, read it! | Leia, leia!
+arthur: “One day, I will marry the girl with the yellow umbrella.” | “Um dia, eu vou me casar com a moça do guarda-chuva amarelo.”
+!d O que está escrito no papel? | *Uma promessa sobre o futuro | Uma lista de compras | Uma conta a pagar | “Will” fala do futuro: ele previu o próprio casamento.
+cecilia: Who is she? Where is she now? | Quem é ela? Onde ela está agora?
+jose: I'll give you a clue. She will be home at six. | Vou lhes dar uma pista. Ela vai estar em casa às seis.
+!d Quem é a moça do guarda-chuva amarelo? | *Beatriz, a mãe deles | A professora de Arthur | Uma prima distante | Quem chega em casa às seis é a mamãe.
+beatriz: I'm home! Why is everybody looking at me? | Cheguei! Por que todo mundo está olhando para mim?
+arthur: Mom, did you have a yellow umbrella? | Mamãe, a senhora tinha um guarda-chuva amarelo?
+beatriz: Yes! I left it on the bus the day I met your father. | Tinha! Eu o esqueci no ônibus no dia em que conheci o seu pai.
+!ce Complete o que José diz ao sair da sala: “Wait here. I'll be right ___.” | *back | now | home | “I'll be right back” = eu já volto.
+beatriz: My umbrella! After twelve years! | O meu guarda-chuva! Depois de doze anos!
+jose: I kept it for the next rain. Will you walk with me? | Eu o guardei para a próxima chuva. Você caminha comigo?
+!m O que este casal ensina aos filhos? | *Que amor é promessa cumprida ao longo dos anos | Que coisa velha não serve | Que o amor depende de sorte | Ele escreveu “I will” e passou doze anos cumprindo.
+R beatriz This table is heavy, and I am alone. | Esta mesa é pesada, e eu estou sozinha.
+> I'll help you, ma'am. | Eu ajudo a senhora. | Don't worry. I'll help you. ; I will carry it. ; Wait. I'll be right there.
++ Thank you! Will you come to our dinner tonight? | Obrigada! Você vem ao nosso jantar hoje à noite?
+> Yes, I will. What time? | Vou, sim. A que horas? | Yes, I'll be there. ; I can't tonight, but thank you. ; Yes, ma'am. I promise.
++ At seven. Please bring your family. | Às sete. Por favor, traga a sua família.
+> We'll be there at seven. I won't forget. | Estaremos lá às sete. Não vou esquecer. | We will be there. ; I promise. ; Thank you, ma'am.
+I Você é o tipo de pessoa cuja promessa dispensa assinatura.
+J Quando alguém precisar de ajuda perto de você, a frase vai sair antes do pensamento: “I'll help you.”
+F Pense em uma promessa que você fez a quem ama. | Diga em voz baixa: “I will. I promise.” | Imagine o rosto dessa pessoa no dia em que você cumprir.
+
+=== 44 | w54 | ed_ending th_voiced final_consonant
+G Will × going to; by + prazo; let's; verbos de meta (set, reach, keep going).
+c Set a goal | Defina uma meta
+c As a family | Em família
+c By the end of the year | Até o fim do ano
+c Keep going | Continue firme
+c We can do it | Nós somos capazes
+c Work as a team | Trabalhar em equipe
+c One chapter a day | Um capítulo por dia
+c We're almost there | Estamos quase lá
+c Cross it off the list | Risque da lista
+c We did it! | Conseguimos!
+s jose Let's set a goal as a family. | Vamos definir uma meta em família.
+s beatriz By the end of the year, we will finish the house. | Até o fim do ano, vamos terminar a casa.
+s arthur I'm going to read one chapter a day. | Eu vou ler um capítulo por dia.
+s jose We can do it if we work as a team. | Somos capazes, se trabalharmos em equipe.
+s cecilia Are we almost there? | Já estamos quase lá?
+s beatriz Keep going! You are doing well. | Continue firme! Você está indo bem.
+s arthur Cross it off the list, Mom. We finished! | Risque da lista, mamãe. Terminamos!
+s jose We did it, and we did it together. | Conseguimos, e conseguimos juntos.
+s beatriz What is your goal for this month? | Qual é a sua meta para este mês?
+s cecilia My goal is to tie my shoes by Friday. | A minha meta é amarrar os sapatos até sexta.
+N Will ou going to? | Decidiu agora: I'll do it! // Já estava planejado: I'm going to read one chapter a day. // by + prazo = até: by Friday, by the end of the year. // Let's + verbo = vamos: Let's set a goal.
+f 1 set / sets / setting | Depois de “let's”: verbo na forma simples.
+f 2 By / In / Since | Prazo final: “by the end of the year”.
+f 4 as / like / for | “Work as a team” = trabalhar em equipe.
+f 7 off / on / up | “Cross it off the list” = riscar da lista.
+x O prazo é sexta-feira. O que você diz? | *I will finish it by Friday. | I will finish it since Friday. | I finished it next Friday. | “By” marca o prazo final.
+x Seu filho está cansado, mas falta pouco. O que você diz? | *Keep going! We're almost there. | Stop now. It's far. | Cross it off the list. | “Keep going” = continue firme.
+x A tarefa ficou pronta. O que vocês comemoram? | *We did it! | We do it! | We will do it! | Já aconteceu: “did”.
+P “Goal” termina com o L escuro: “gôul”. “By the” sai colado, com a língua entre os dentes: “bái dha”. | th_voiced
+T1 Uma meta, uma família | Definir metas e prazos. | Quando você concluir esta lição, a sua meta vai ter data e idioma.
+T2 Estamos quase lá | Encorajar e comemorar. | Quando você disser “Keep going!” a alguém, vai perceber que também está falando com você.
+D A reunião de domingo
+jose: It's a new year. Let's set a goal as a family. | É um ano novo. Vamos definir uma meta em família.
+beatriz: Let's read one chapter a day after dinner. | Vamos ler um capítulo por dia depois do jantar.
+arthur: And by the end of the year? | E até o fim do ano?
+beatriz: By the end of the year, we will know the Gospels well. | Até o fim do ano, vamos conhecer bem os Evangelhos.
+cecilia: Can I turn the pages? | Eu posso virar as páginas?
+jose: Of course. Every team needs a page turner! | Claro. Toda equipe precisa de quem vire as páginas!
+L A lista na geladeira
+beatriz: Let's check our goals. Did we plant the garden? | Vamos conferir as metas. Nós plantamos a horta?
+arthur: Yes, we did. Cross it off the list! | Plantamos, sim. Risque da lista!
+beatriz: Did your father fix the fence? | O seu pai consertou a cerca?
+arthur: Almost. He fixed half of it, and then he found a bird's nest. | Quase. Ele consertou metade e aí achou um ninho.
+beatriz: So the fence is going to wait? | Então a cerca vai esperar?
+arthur: Yes, ma'am. The birds have a goal too. | Sim, senhora. Os passarinhos também têm uma meta.
+? O que já foi riscado da lista? | *A horta | A cerca | A pintura
+? Por que José parou a cerca pela metade? | *Porque achou um ninho | Porque choveu | Porque faltou madeira
+? O que a cerca vai fazer? | *Esperar os passarinhos | Mudar de lugar | Virar uma porta
+H 🫙 O Pote de Pedrinhas | Cada boa ação vale uma pedrinha. Quando o pote encher, a família vai acampar. Uma manhã, ele amanhece cheio.
+beatriz: The jar was half empty last night. Now it's full! | O pote estava pela metade ontem à noite. Agora está cheio!
+arthur: We did it! We're going to go camping! | Conseguimos! Nós vamos acampar!
+!d O que há de estranho? | *O pote encheu em uma noite | O pote mudou de lugar | As pedras sumiram | Da metade até a boca sem ninguém ver? Há um mistério aqui.
+jose: These stones are wet, and there is mud on the floor. | Estas pedras estão molhadas, e há lama no chão.
+cecilia: Will it be sunny for our trip, Dad? | Vai fazer sol na nossa viagem, papai?
+!d Quem encheu o pote? | *Cecília, com pedras do jardim | O gato | José, de surpresa | Pedras molhadas, lama no chão... e alguém mudando de assunto.
+cecilia: It was me. I wanted to get there faster. | Fui eu. Eu queria chegar lá mais rápido.
+beatriz: Thank you for the truth. That is one real stone. | Obrigada pela verdade. Essa é uma pedrinha de verdade.
+!m O que a família deve fazer agora? | *Tirar as pedras falsas e continuar | Acampar assim mesmo, em segredo | Jogar o pote fora | Atalho não constrói nada. A verdade vale uma pedra, e o trabalho continua.
+arthur: I'll help you, Cecília. We will fill it the right way. | Eu ajudo você, Cecília. Vamos encher do jeito certo.
+jose: Keep going! By the end of the month, we'll be there. | Continuem firmes! Até o fim do mês, chegaremos lá.
+!ce Complete o lema da família: “We ___ do it if we work as a team.” | *can | did | are | “We can do it” = nós somos capazes.
+R jose What is your goal for this year? | Qual é a sua meta para este ano?
+> I'm going to speak English with confidence. | Eu vou falar inglês com confiança. | My goal is to learn English. ; I'm going to read more. ; I will save some money.
++ Great goal! How will you do it? | Ótima meta! Como você vai fazer isso?
+> I will study a little every day. | Eu vou estudar um pouco todo dia. | Step by step. ; One lesson a day. ; I'm going to work hard.
++ Keep going. You are almost there! | Continue firme. Você está quase lá!
+> Thank you. We can do it! | Obrigado. Nós somos capazes! | Thank you, José. ; Yes, sir. I won't give up.
+I Você é o tipo de pessoa que transforma desejo em meta, e meta em data.
+J Quando você riscar o próximo item da sua lista, a comemoração vai sair em inglês: “We did it!”
+F Imagine a sua família em volta da mesa no último dia do ano. | Veja a lista com quase tudo riscado. | Ouça alguém dizer “We did it!” e perceba que a voz é a sua.

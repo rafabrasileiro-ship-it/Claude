@@ -40,6 +40,8 @@ export type Step =
   | { kind: 'speak'; ref: Ref }
   | { kind: 'write'; ref: Ref; hint: 'first' | 'none' }
   | { kind: 'roleplay' }
+  /** Ligue os pares: referências de blocos (vazio = sorteia do nível). */
+  | { kind: 'match'; refs: Ref[] }
   | { kind: 'questions' }
   | { kind: 'question'; index: number }
   | { kind: 'interleave'; count: number }
@@ -56,7 +58,8 @@ export interface LevelContent {
 }
 
 // ─────────────────────── Exercícios (gerados pelo motor a partir dos passos) ───────────────────────
-export type ExerciseKind = 'learn' | 'note' | 'choose' | 'listen' | 'bank_en' | 'bank_pt' | 'speak' | 'dictation' | 'roleplay' | 'write';
+export type ExerciseKind = 'learn' | 'note' | 'choose' | 'listen' | 'bank_en' | 'bank_pt' | 'speak' | 'dictation' | 'roleplay' | 'write' | 'match';
+export interface PairItem { en: string; pt: string; voice: Voice; key: string }
 export interface Exercise {
   id: string;            // único dentro da sessão
   kind: ExerciseKind;
@@ -73,6 +76,12 @@ export interface Exercise {
   srsKey?: string;       // item do Caderno/FSRS (ex.: "L001:c3", "L001@2.5")
   note?: { title: string; body: string; examples: { en: string; pt: string; voice: Voice }[]; tip?: string };
   word?: boolean;        // fala de palavra isolada (Registro de Fonemas)
+  who?: string;          // personagem que fala (mostra o retrato animado)
+  cue?: { en: string; voice: Voice }; // fala que abre a pergunta (ex.: a fala anterior do diálogo)
+  meaning?: string;      // tradução mostrada depois do acerto
+  pairs?: PairItem[];    // 'match'
+  history?: { who: string; en: string; pt: string }[]; // 'roleplay': o que já foi dito na conversa
+  turn?: [number, number]; // 'roleplay': turno atual e total
 }
 
 /** Cartão FSRS (Free Spaced Repetition Scheduler, v4.5). */
@@ -101,6 +110,12 @@ export interface Profile {
   vault: string;                     // dia do último Cofre Diário resgatado
   goal: number;                      // meta diária de lições (definida pelos pais)
   asr: boolean;                      // microfone / reconhecimento de fala liberado
+  placed: number;                    // nível liberado pelo Teste de Nivelamento (0 = não fez)
+  days: Record<string, number>;      // sessões concluídas por dia (calendário da Constância)
+  radio: Record<string, number>;     // episódios ouvidos -> estrelas
+  best: { flash: number; ear: number }; // recordes do Desafio Relâmpago e do Ouvido Afiado
+  avatar?: string;                   // retrato escolhido (id de personagem)
+  outfit?: string;                   // traje da Loja em uso
 }
 
 export interface AppState {

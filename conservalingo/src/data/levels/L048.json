@@ -1,0 +1,767 @@
+{
+ "id": "L048",
+ "number": 48,
+ "origin": "autoral",
+ "title": "Comparativos",
+ "grammar": "Comparativos: -er than, more … than, as … as; better, worse, less.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Taller than me",
+   "pt": "Mais alto do que eu"
+  },
+  {
+   "id": "c2",
+   "en": "Better than yesterday",
+   "pt": "Melhor do que ontem"
+  },
+  {
+   "id": "c3",
+   "en": "More important than money",
+   "pt": "Mais importante do que o dinheiro"
+  },
+  {
+   "id": "c4",
+   "en": "Easier than it looks",
+   "pt": "Mais fácil do que parece"
+  },
+  {
+   "id": "c5",
+   "en": "It's getting better",
+   "pt": "Está melhorando"
+  },
+  {
+   "id": "c6",
+   "en": "A little older",
+   "pt": "Um pouco mais velho"
+  },
+  {
+   "id": "c7",
+   "en": "As strong as an ox",
+   "pt": "Forte como um touro"
+  },
+  {
+   "id": "c8",
+   "en": "Worse than before",
+   "pt": "Pior do que antes"
+  },
+  {
+   "id": "c9",
+   "en": "Less salt",
+   "pt": "Menos sal"
+  },
+  {
+   "id": "c10",
+   "en": "The same as yours",
+   "pt": "Igual ao seu"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "davi",
+   "en": "My friend is taller than me.",
+   "pt": "O meu amigo é mais alto do que eu."
+  },
+  {
+   "id": "s2",
+   "who": "maria",
+   "en": "Family is more important than money.",
+   "pt": "A família é mais importante do que o dinheiro."
+  },
+  {
+   "id": "s3",
+   "who": "lucas",
+   "en": "You are better than yesterday.",
+   "pt": "Você está melhor do que ontem."
+  },
+  {
+   "id": "s4",
+   "who": "gabriel",
+   "en": "This soup needs less salt.",
+   "pt": "Esta sopa precisa de menos sal."
+  },
+  {
+   "id": "s5",
+   "who": "alice",
+   "en": "Davi is a little older than Theo.",
+   "pt": "Davi é um pouco mais velho do que Theo."
+  },
+  {
+   "id": "s6",
+   "who": "lucas",
+   "en": "My grandfather was as strong as an ox.",
+   "pt": "O meu avô era forte como um touro."
+  },
+  {
+   "id": "s7",
+   "who": "davi",
+   "en": "Making bread is easier than it looks.",
+   "pt": "Fazer pão é mais fácil do que parece."
+  },
+  {
+   "id": "s8",
+   "who": "alice",
+   "en": "My English is slow, but it's getting better.",
+   "pt": "O meu inglês é lento, mas está melhorando."
+  },
+  {
+   "id": "s9",
+   "who": "liz",
+   "en": "My hat is the same as yours!",
+   "pt": "O meu chapéu é igual ao seu!"
+  },
+  {
+   "id": "s10",
+   "who": "maria",
+   "en": "The traffic is worse than before.",
+   "pt": "O trânsito está pior do que antes."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Duas sopas e um bolo",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "gabriel",
+     "en": "I made two soups. Which one is better?",
+     "pt": "Fiz duas sopas. Qual é melhor?"
+    },
+    {
+     "who": "maria",
+     "en": "The red one is lighter than the green one.",
+     "pt": "A vermelha é mais leve do que a verde."
+    },
+    {
+     "who": "davi",
+     "en": "The green one has less salt. I like it more.",
+     "pt": "A verde tem menos sal. Gosto mais dela."
+    },
+    {
+     "who": "gabriel",
+     "en": "And you, Liz? Which one is your favorite?",
+     "pt": "E você, Liz? Qual é a sua favorita?"
+    },
+    {
+     "who": "liz",
+     "en": "The cake! It's better than both soups!",
+     "pt": "O bolo! É melhor do que as duas sopas!"
+    },
+    {
+     "who": "gabriel",
+     "en": "That cake was for Sunday, my dear!",
+     "pt": "Esse bolo era para domingo, minha querida!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Mais uma vez, soldado",
+  "lines": [
+   {
+    "who": "theo",
+    "en": "Dad, this bike is bigger than me!",
+    "pt": "Papai, esta bicicleta é maior do que eu!"
+   },
+   {
+    "who": "lucas",
+    "en": "It's easier than it looks. I'm right behind you.",
+    "pt": "É mais fácil do que parece. Estou bem atrás de você."
+   },
+   {
+    "who": "theo",
+    "en": "I fell! This is worse than before!",
+    "pt": "Eu caí! Está pior do que antes!"
+   },
+   {
+    "who": "lucas",
+    "en": "Yesterday you fell five times. Today, only twice.",
+    "pt": "Ontem você caiu cinco vezes. Hoje, só duas."
+   },
+   {
+    "who": "theo",
+    "en": "So, it's getting better?",
+    "pt": "Então, está melhorando?"
+   },
+   {
+    "who": "lucas",
+    "en": "Much better, soldier. One more time!",
+    "pt": "Muito melhor, soldado. Mais uma vez!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "O que Theo está aprendendo?",
+    "options": [
+     "Andar de bicicleta",
+     "Nadar",
+     "Montar a cavalo"
+    ],
+    "answer": "Andar de bicicleta",
+    "lang": "pt"
+   },
+   {
+    "q": "Quantas vezes ele caiu hoje?",
+    "options": [
+     "Duas",
+     "Cinco",
+     "Nenhuma"
+    ],
+    "answer": "Duas",
+    "lang": "pt"
+   },
+   {
+    "q": "Como Lucas mostra que Theo melhorou?",
+    "options": [
+     "Comparando com ontem",
+     "Comparando com outro menino",
+     "Dando um prêmio"
+    ],
+    "answer": "Comparando com ontem",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "As Marcas na Porta",
+  "icon": "📏",
+  "cast": [
+   "gabriel",
+   "davi",
+   "liz",
+   "maria"
+  ],
+  "intro": "Na casa onde Gabriel cresceu, a porta da cozinha guarda riscos de lápis: a altura das crianças, ano após ano. O risco de Davi subiu demais em uma semana.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "gabriel",
+      "en": "Davi, you are taller than last week. Much taller!",
+      "pt": "Davi, você está mais alto do que na semana passada. Muito mais alto!"
+     },
+     {
+      "who": "davi",
+      "en": "Yes, sir. I am growing faster than the corn!",
+      "pt": "Sim, senhor. Estou crescendo mais rápido do que o milho!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que há de estranho?",
+     "options": [
+      "Ninguém cresce tanto em uma semana",
+      "A porta encolheu",
+      "O lápis é novo"
+     ],
+     "answer": "Ninguém cresce tanto em uma semana",
+     "lang": "pt",
+     "why": "A conta não fecha, e a pressa de Davi também não."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "liz",
+      "en": "Why does Davi walk like a duck today?",
+      "pt": "Por que o Davi está andando como um pato hoje?"
+     },
+     {
+      "who": "gabriel",
+      "en": "Take off your shoes, son. What is this? Paper?",
+      "pt": "Tire os sapatos, filho. O que é isto? Papel?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Por que há papel nos sapatos?",
+     "options": [
+      "Davi queria parecer mais alto",
+      "Os sapatos estavam molhados",
+      "Era a lição de casa"
+     ],
+     "answer": "Davi queria parecer mais alto",
+     "lang": "pt",
+     "why": "Papel dobrado dá alguns centímetros... e muita vergonha."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "davi",
+      "en": "All the boys in my class are taller than me.",
+      "pt": "Todos os meninos da minha turma são mais altos do que eu."
+     },
+     {
+      "who": "gabriel",
+      "en": "See this old mark? That was me, at eight.",
+      "pt": "Está vendo esta marca antiga? Era eu, com oito anos."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Davi encosta na marca e se espanta. Complete: “Dad, you were ___ than me!”",
+     "options": [
+      "shorter",
+      "short",
+      "shortest"
+     ],
+     "answer": "shorter",
+     "lang": "en",
+     "why": "Comparação de palavra curta: “shorter than”."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "maria",
+      "en": "You don't have to be taller than them. Be better than yesterday.",
+      "pt": "Você não precisa ser mais alto do que eles. Seja melhor do que ontem."
+     },
+     {
+      "who": "davi",
+      "en": "Then measure me again, Dad. With no shoes.",
+      "pt": "Então me meça de novo, papai. Sem sapatos."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Qual é a comparação que vale a pena?",
+     "options": [
+      "Com quem eu fui ontem",
+      "Com o menino mais alto",
+      "Com o que os outros têm"
+     ],
+     "answer": "Com quem eu fui ontem",
+     "lang": "pt",
+     "why": "O risco verdadeiro ficou mais baixo na porta, e Davi ficou maior."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "lucas",
+  "ask": "How is your English today?",
+  "askPt": "Como está o seu inglês hoje?",
+  "model": "It's better than yesterday.",
+  "modelPt": "Está melhor do que ontem.",
+  "accept": [
+   "It's better than yesterday.",
+   "It's getting better.",
+   "Better than last month!",
+   "It's a little better, sir."
+  ],
+  "turns": [
+   {
+    "ask": "Good! Is English easier than it looks?",
+    "askPt": "Que bom! O inglês é mais fácil do que parece?",
+    "model": "Yes, it is, but I have to practice.",
+    "modelPt": "É, sim, mas eu tenho que praticar.",
+    "accept": [
+     "Yes, it is, but I have to practice.",
+     "Yes, it is.",
+     "No, but it's getting better.",
+     "It's easier than before."
+    ]
+   },
+   {
+    "ask": "That's the spirit. Keep going!",
+    "askPt": "É esse o espírito. Continue firme!",
+    "model": "Thank you. I want to be better than yesterday.",
+    "modelPt": "Obrigado. Eu quero ser melhor do que ontem.",
+    "accept": [
+     "Thank you. I want to be better than yesterday.",
+     "Thank you, sir.",
+     "I will keep going."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w61",
+ "tips": [
+  "r_sound",
+  "final_consonant",
+  "th_voiced"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que só compete com quem foi ontem.",
+  "presupposition": "Quando você olhar para trás daqui a um mês, vai dizer sem perceber: “It's getting better.”",
+  "futurePacing": [
+   "Imagine um risco de lápis na porta para cada semana de estudo.",
+   "Veja o risco de hoje, um pouco acima do anterior.",
+   "Perceba quanto você cresceu sem fazer barulho."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Mais alto, mais velho",
+   "objective": "Comparar pessoas e coisas.",
+   "intro": "Quando você concluir esta lição, vai comparar tudo à sua volta, até o café de hoje com o de ontem.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "O café de hoje ganhou do de ontem. O que você diz?",
+     "options": [
+      "It's better than yesterday.",
+      "It's gooder than yesterday.",
+      "It's best yesterday."
+     ],
+     "answer": "It's better than yesterday.",
+     "explain": "“Good” vira “better”.",
+     "speak": "It's better than yesterday."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Dois irmãos têm a mesma altura. O que você diz?",
+     "options": [
+      "He is as tall as his brother.",
+      "He is taller as his brother.",
+      "He is more tall his brother."
+     ],
+     "answer": "He is as tall as his brother.",
+     "explain": "Igualdade: “as … as”.",
+     "speak": "He is as tall as his brother."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Melhor do que ontem",
+   "objective": "Usar “better”, “worse” e “as … as”.",
+   "intro": "Quando você disser “better than yesterday”, vai estar falando de você mesmo.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Comparar duas coisas",
+     "body": "Palavra curta + -er + than: taller than, older than.\nPalavra longa: more + palavra + than: more important than.\nIrregulares: good → better; bad → worse; far → farther.\nIgualdade: as + palavra + as: as strong as an ox.",
+     "examples": [
+      "s1",
+      "s2",
+      "s10"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "taller",
+     "options": [
+      "taller",
+      "tall",
+      "more tall"
+     ],
+     "explain": "Palavra curta: “taller than”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "more",
+     "options": [
+      "more",
+      "most",
+      "many"
+     ],
+     "explain": "Palavra longa: “more important than”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s10",
+     "blank": "worse",
+     "options": [
+      "worse",
+      "bad",
+      "badder"
+     ],
+     "explain": "“Bad” é irregular: “worse”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Mais uma vez, soldado",
+   "objective": "Entender uma conversa inteira só pelo ouvido.",
+   "intro": "Quando você ouvir a conversa pela segunda vez, vai entender muito mais do que imagina.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Duas sopas e um bolo",
+   "objective": "Acompanhar o diálogo e responder no momento certo.",
+   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Falar com clareza, palavra por palavra, e conversar em inglês.",
+   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Than” é curtinho, com a língua entre os dentes: “dhân”. A força cai na palavra que compara: “TALLER than me”.",
+     "tip": "th_voiced"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "As Marcas na Porta",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Parecia difícil, mas não é. O que você diz?",
+     "options": [
+      "It's easier than it looks.",
+      "It's more easy it looks.",
+      "It looks than easier."
+     ],
+     "answer": "It's easier than it looks.",
+     "explain": "“Easy” vira “easier”.",
+     "speak": "It's easier than it looks."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "better",
+     "options": [
+      "better",
+      "good",
+      "gooder"
+     ],
+     "explain": "“Good” é irregular: “better”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s10"
+    },
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

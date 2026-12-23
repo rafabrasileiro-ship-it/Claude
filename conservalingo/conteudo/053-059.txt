@@ -1,0 +1,514 @@
+# Bloco 53–59: Livre iniciativa, propriedade, lucro honesto, negociação e liderança (José, Beatriz, Flávia e famílias) — B1
+
+=== 53 | w95 | silent final_consonant schwa
+G Would e could em pedidos e propostas; would like to + verbo.
+c Start a business | Abrir um negócio
+c Free enterprise | Livre iniciativa
+c Sign the contract | Assinar o contrato
+c Read the fine print | Leia as letras miúdas
+c A fair agreement | Um acordo justo
+c Both sides win | Os dois lados ganham
+c I would like to propose | Eu gostaria de propor
+c Could you explain this clause? | O senhor poderia explicar esta cláusula?
+c Take a risk | Correr um risco
+c Let's shake on it | Vamos apertar as mãos e fechar | Negócio fechado com aperto de mão.
+s jose I started my business with one hammer and a small loan. | Eu abri o meu negócio com um martelo e um pequeno empréstimo.
+s beatriz Would you like to read the contract first? | O senhor gostaria de ler o contrato primeiro?
+s flavia Could you explain this clause, please? | O senhor poderia explicar esta cláusula, por favor?
+s jose A fair agreement is good for both sides. | Um acordo justo é bom para os dois lados.
+s beatriz Read the fine print before you sign the contract. | Leia as letras miúdas antes de assinar o contrato.
+s flavia I would like to propose a new price. | Eu gostaria de propor um novo preço.
+s jose Every business owner has to take a risk. | Todo dono de negócio tem que correr um risco.
+s arthur I would like to start a business with my sister. | Eu gostaria de abrir um negócio com a minha irmã.
+s flavia Free enterprise creates jobs and new ideas. | A livre iniciativa cria empregos e ideias novas.
+s jose We shook hands, and then we signed the papers. | Nós apertamos as mãos e então assinamos a papelada.
+N Would e could | would like to = gostaria de: I would like to propose a change. // Could you…? = poderia…? (pedido educado): Could you explain this? // I could = eu poderia: I could finish it by June. // Depois de would e could: verbo na forma simples: could explain, would pay.
+f 3 Could / Are / Have | Pedido educado: “Could you…?”
+f 6 like / likes / liking | “I would like to” = eu gostaria de.
+f 4 fair / far / fear | “Fair” = justo. “Far” é longe; “fear”, medo.
+f 10 signed / sign / signing | Já aconteceu: “signed”.
+x You don't understand part of the contract. What do you say? | *Could you explain this clause, please? | Could you to explain this clause? | You explain this clause now! | Depois de “could”: verbo sem “to”.
+x You have a new idea in a meeting. What do you say? | *I would like to propose something. | I would like propose something. | I would to like propose something. | “Would like” + to + verbo.
+x The deal is good for you and for your partner. What do you say? | *Both sides win. | One side wins. | Nobody wins. | “Both sides win” = os dois lados ganham.
+P Em “would” e “could” o L é mudo: “uúd”, “cúd”. | silent
+T1 A palavra e a assinatura | Falar de negócios e de contratos. | Quando você concluir esta lição, vai ler um contrato com outros olhos.
+T2 Eu gostaria de propor | Pedir e propor com “would” e “could”. | Quando você disser “I would like to propose”, a mesa inteira vai prestar atenção.
+D A barraca de limonada
+arthur: Dad, I would like to start a business. | Papai, eu gostaria de abrir um negócio.
+jose: Good. What will you sell, and what will it cost you? | Muito bem. O que você vai vender, e quanto isso vai lhe custar?
+arthur: Lemonade. The lemons are free. They come from your tree! | Limonada. Os limões são de graça. Vêm do seu limoeiro!
+jose: From my tree? Then we need a fair agreement. | Do meu limoeiro? Então precisamos de um acordo justo.
+cecilia: I could be the taste tester! | Eu poderia ser a provadora!
+jose: One glass for her, one for me, and the rest is yours. Let's shake on it. | Um copo para ela, um para mim, e o resto é seu. Vamos apertar as mãos e fechar.
+L Dez mesas até junho
+flavia: José, we are opening a small restaurant on the farm. | José, nós vamos abrir um pequeno restaurante na fazenda.
+jose: Congratulations! What do you need? | Parabéns! Do que você precisa?
+flavia: Ten tables and forty chairs. Could you make them by June? | Dez mesas e quarenta cadeiras. Você poderia fazê-las até junho?
+jose: Yes, if we sign the contract this week. | Sim, se assinarmos o contrato nesta semana.
+flavia: Then I'll sign it tomorrow, after I read it. | Então eu assino amanhã, depois de ler.
+jose: That's how I like it. Both sides win. | É assim que eu gosto. Os dois lados ganham.
+? What is Flávia opening? | *A small restaurant | A furniture store | A school
+? How many chairs does she need? | *Forty | Fourteen | Ten
+? When will she sign the contract? | *Tomorrow | In June | Next month
+H 🔍 A Lupa do Arthur | Um fornecedor oferece madeira pela metade do preço. José já está com a caneta na mão quando Arthur chega com a lupa da escola.
+beatriz: Half the price? It sounds too good to be true. | Metade do preço? Parece bom demais para ser verdade.
+jose: The contract has only one page. Let me sign it. | O contrato só tem uma página. Deixe-me assinar.
+!de What made Beatriz suspicious? | *The price was too low | The page was too long | The wood was too old | Quando a esmola é demais, o santo desconfia.
+arthur: Dad, wait! There are ants at the bottom of the page. | Papai, espere! Há formigas no pé da página.
+jose: Those are not ants, son. That is the fine print. | Isso não são formigas, filho. São as letras miúdas.
+!ce Complete o conselho que Beatriz sempre repete: “Read the fine ___ first.” | *print | paint | point | “Fine print” = letras miúdas.
+arthur: It says, “The price will double after three months.” | Está escrito: “O preço vai dobrar depois de três meses.”
+beatriz: So we would pay much more in the end. | Então nós pagaríamos muito mais no final.
+!de What is the trap? | *The price goes up later | The wood never arrives | The company is closed | O barato do começo sairia caro.
+jose: I would like to propose a change: one fair price, in big letters. | Eu gostaria de propor uma mudança: um preço justo, em letras grandes.
+arthur: Then you can sign it, Dad. With my pen! | Aí o senhor pode assinar, papai. Com a minha caneta!
+!m Por que um bom contrato é claro? | *Porque contrato honesto não precisa esconder nada | Porque letra grande gasta mais tinta | Porque ninguém lê mesmo | Nos negócios livres, a confiança nasce da clareza.
+R flavia I heard you want to start a business. | Ouvi dizer que você quer abrir um negócio.
+> Yes, I would like to open a small bakery. | Sim, eu gostaria de abrir uma pequena padaria. | Yes, ma'am. ; I would like to start a small company. ; I want to work for myself.
++ Wonderful! What is the biggest risk? | Maravilha! Qual é o maior risco?
+> I could lose my savings. | Eu poderia perder as minhas economias. | The rent is too high. ; The biggest risk is the price of flour. ; I don't have many customers yet.
++ Be careful, and read the fine print. Would you like some advice? | Tome cuidado e leia as letras miúdas. Você gostaria de um conselho?
+> Yes, please. Could you explain this clause? | Sim, por favor. A senhora poderia explicar esta cláusula? | Yes, please. ; That would be great. ; Thank you, I would love some.
+I Você é o tipo de pessoa cuja palavra vale tanto quanto a assinatura.
+J Quando um papel chegar para você assinar, os seus olhos vão direto às letras miúdas.
+F Imagine a porta de um negócio com o seu nome. | Veja o primeiro cliente entrando, e a sua mão estendida. | Perceba que tudo começou com uma proposta honesta.
+
+=== 54 | w96 | final_consonant schwa th_voiced
+G Present perfect com for e since; belong to; how long.
+c Private property | Propriedade privada
+c This land belongs to us | Esta terra nos pertence
+c Ask permission first | Peça permissão primeiro
+c For forty years | Há quarenta anos
+c Since 1998 | Desde 1998 | Diga “nineteen ninety-eight”.
+c The property line | A divisa do terreno
+c Protect what is yours | Proteja o que é seu
+c The deed to the house | A escritura da casa
+c Build a fence | Construir uma cerca
+c Respect what belongs to others | Respeite o que é dos outros
+s flavia This land belongs to us and to our children. | Esta terra pertence a nós e aos nossos filhos.
+s rafael We have lived on this farm for forty years. | Nós moramos nesta fazenda há quarenta anos.
+s jose I have had this workshop since 1998. | Eu tenho esta oficina desde 1998.
+s beatriz We can build a fence along the property line. | Nós podemos construir uma cerca ao longo da divisa do terreno.
+s noah Ask permission first, and then pick the fruit. | Peça permissão primeiro e depois colha a fruta.
+s beatriz We keep the deed to the house in a safe. | Nós guardamos a escritura da casa num cofre.
+s jose A man works harder when the field is his own. | Um homem trabalha com mais vontade quando o campo é dele.
+s flavia Our neighbors have never moved the fence. | Os nossos vizinhos nunca mexeram na cerca.
+s rafael Protect what is yours, and respect what belongs to others. | Proteja o que é seu e respeite o que é dos outros.
+s arthur How long have you had this hammer, Dad? | Há quanto tempo o senhor tem este martelo, papai?
+N Há quanto tempo? | have / has + particípio = começou antes e continua até hoje: We have lived here for forty years. // for + duração: for two hours, for years. // since + começo: since 1998, since Monday. // Em português usamos o presente (“moro desde…”). Em inglês, o present perfect.
+f 2 for / since / from | Duração (quarenta anos): “for”.
+f 3 since / for / in | Começo (1998): “since”.
+f 10 have / has / are | Com “you”: “How long have you…?”
+f 1 belongs / belong / belonging | “This land” = it: “belongs”.
+x Your family moved to this house in 2005 and still lives here. What do you say? | *We have lived here since 2005. | We live here since 2005. | We have lived here for 2005. | “Since” pede o present perfect em inglês.
+x There is a mango tree on your neighbor's land. What do you do first? | *Ask permission | Climb the fence | Fill your bag | “Ask permission first” = peça permissão primeiro.
+x You got your car three years ago, and you still have it. What do you say? | *I have had it for three years. | I have it since three years. | I had it for three years ago. | “For” + duração.
+P “Property” tem a força no começo: “PRÓ-pâr-ti”. O resto passa depressa. | schwa
+T1 A cerca e o vizinho | Falar do que é seu e do que é dos outros. | Quando você concluir esta lição, vai poder contar em inglês a história do seu pedaço de chão.
+T2 Há quarenta anos | Usar “for” e “since”. | Quando alguém perguntar “How long?”, a resposta vai sair com a data certa.
+D O castelo na sala
+cecilia: Stop! This is private property! | Pare! Isto é propriedade privada!
+arthur: It's the living room, Cecília. | É a sala, Cecília.
+cecilia: This pillow is my wall, and that one is my gate. | Esta almofada é o meu muro, e aquela é o meu portão.
+arthur: May I come in? I have brought cookies. | Posso entrar? Eu trouxe biscoitos.
+cecilia: You asked permission first. Come in, neighbor! | Você pediu permissão primeiro. Entre, vizinho!
+beatriz: And at six o'clock, your castle goes back to the sofa. | E às seis horas, o seu castelo volta para o sofá.
+L O papel na moldura
+jose: Beatriz, I have found the deed to our first house. | Beatriz, eu achei a escritura da nossa primeira casa.
+beatriz: The little blue house? We have kept that paper for years! | A casinha azul? Nós guardamos esse papel há anos!
+jose: Look at the signature. My hand was shaking. | Olhe a assinatura. A minha mão estava tremendo.
+beatriz: Of course. We saved for six years to buy it. | Claro. Nós economizamos seis anos para comprá-la.
+jose: Nobody gave it to us, and nobody could take it away. | Ninguém nos deu, e ninguém poderia tirá-la de nós.
+beatriz: Let's put this paper in a frame. | Vamos pôr este papel numa moldura.
+? What has José found? | *The deed to their first house | An old photo | A new contract
+? How long did they save? | *Six years | Sixteen years | Six months
+? What will they do with the paper? | *Put it in a frame | Sell it | Give it to Arthur
+H 🪨 O Marco de Pedra | Depois da enchente, o velho marco de pedra amanheceu dez metros dentro do terreno do vizinho. A fazenda de Flávia parece maior.
+noah: Dad, look! Our farm has grown! | Papai, olhe! A nossa fazenda cresceu!
+rafael: No, son. The river has moved the stone. | Não, filho. O rio mudou a pedra de lugar.
+!de Why does the farm look bigger? | *The flood moved the stone | They bought more land | The neighbor gave them a field | A pedra andou; a divisa, não.
+flavia: The neighbor is away until Friday. Nobody has seen it. | O vizinho está fora até sexta. Ninguém viu.
+noah: Then we could keep the extra land! | Então nós poderíamos ficar com a terra a mais!
+!m O que você diria a Noah? | *Que o que é do outro continua dele, mesmo sem ninguém ver | Que achado não é roubado | Que o vizinho tem terra demais | Caráter é o que se faz quando ninguém está olhando.
+rafael: The deed says one hundred steps from the old mango tree. | A escritura diz cem passos a partir da mangueira velha.
+noah: Ninety-eight, ninety-nine, one hundred. The line is right here! | Noventa e oito, noventa e nove, cem. A divisa é bem aqui!
+!ce Complete o que Rafael lê na escritura: “This land has belonged to them ___ 1950.” | *since | for | during | “Since” + o ano em que começou.
+flavia: Look, the neighbor has come back early. | Vejam, o vizinho voltou mais cedo.
+rafael: Good afternoon, sir! Your stone was lost, and we have brought it home. | Boa tarde, senhor! A sua pedra estava perdida, e nós a trouxemos para casa.
+!m O que Noah aprendeu naquele dia? | *Que respeitar a terra do outro protege a sua | Que pedra não tem dono | Que o rio decide a divisa | Onde todos respeitam o marco, todos dormem em paz.
+R jose What a nice house! How long have you lived here? | Que casa bonita! Há quanto tempo você mora aqui?
+> I have lived here for ten years. | Eu moro aqui há dez anos. | Since 2015. ; For three years. ; We have lived here since our wedding.
++ And does the land behind it belong to you? | E a terra atrás dela pertence a você?
+> No, it belongs to my neighbor. | Não, pertence ao meu vizinho. | Yes, it does. ; Yes, up to the fence. ; No, the property line is right there.
++ I see. May I pick one orange? | Entendi. Posso colher uma laranja?
+> Of course. Thank you for asking first. | Claro. Obrigado por pedir primeiro. | Of course, sir. ; Yes, but ask my neighbor first. ; Help yourself.
+I Você é o tipo de pessoa que respeita a cerca do outro como se fosse sua.
+J Quando você olhar para algo que conquistou, vai contar o tempo em inglês: “for years”.
+F Imagine um pedaço de chão que é fruto do seu trabalho. | Veja a porta, a janela, a árvore que você plantou. | Perceba a tranquilidade de quem construiu sem tirar nada de ninguém.
+
+=== 55 | w97 | ed_ending final_consonant th_voiceless
+G Present perfect para experiência: have never, have you…?; particípios irregulares.
+c Make a profit | Ter lucro
+c An honest living | Um sustento honesto
+c Charge a fair price | Cobrar um preço justo
+c A satisfied customer | Um cliente satisfeito
+c I have never cheated anyone | Eu nunca enganei ninguém
+c The real cost | O custo real
+c Fix it for free | Consertar de graça
+c We have earned their trust | Nós conquistamos a confiança deles
+c It's worth every penny | Vale cada centavo
+c In the long run | No longo prazo
+s jose My father taught me to make a profit and sleep well. | O meu pai me ensinou a ter lucro e a dormir bem.
+s jose I have never cheated anyone. | Eu nunca enganei ninguém.
+s beatriz A satisfied customer always comes back. | Um cliente satisfeito sempre volta.
+s flavia We charge a fair price for our coffee. | Nós cobramos um preço justo pelo nosso café.
+s arthur This bike is old, but it's worth every penny. | Esta bicicleta é velha, mas vale cada centavo.
+s beatriz We have earned their trust over the years. | Nós conquistamos a confiança deles ao longo dos anos.
+s jose If it breaks, we will fix it for free. | Se quebrar, nós vamos consertar de graça.
+s flavia A lie costs more in the long run. | Uma mentira custa mais no longo prazo.
+s jose Have you checked the real cost of the wood? | Você já verificou o custo real da madeira?
+s beatriz He makes an honest living with his hands. | Ele tira o seu sustento honesto do trabalho das mãos.
+N O que eu já vivi | have / has + particípio, sem data: I have sold, she has earned. // never fica no meio: I have never cheated anyone. // Pergunta: Have you checked the price? // Particípios irregulares: sell → sold; make → made; pay → paid; spend → spent; drink → drunk.
+f 2 cheated / cheat / cheating | “Have” + particípio: “cheated”.
+f 6 have / has / are | Com “we”: “have earned”.
+f 9 Have / Has / Are | Com “you”: “Have you checked…?”
+f 3 comes / come / coming | “A customer” = he/she: “comes”.
+x A customer asks if your company is honest. What do you say? | *We have never cheated anyone. | We have never cheat anyone. | We never have cheating anyone. | “Have never” + particípio.
+x The chair you sold is broken. What does an honest seller say? | *We will fix it for free. | It's not my problem. | You broke it, sir. | Consertar de graça é honrar a venda.
+x It was expensive, but you are very happy with it. What do you say? | *It's worth every penny. | It's worth nothing. | It costs a rainy day. | “Worth every penny” = vale cada centavo.
+P “Earned” termina com D colado: “ârnd”, uma sílaba só. O “earn” soa como em “learn”. | ed_ending
+T1 Lucro e consciência | Falar de preço, custo e lucro. | Quando você concluir esta lição, vai saber dizer em inglês o que é um bom negócio.
+T2 Eu nunca enganei ninguém | Falar de experiência com “have”. | Quando você disser “I have never”, vai dizer com orgulho.
+D A assinatura escondida
+flavia: José, this table is beautiful. How much is it? | José, esta mesa é linda. Quanto custa?
+jose: Nine hundred dollars. It has taken us three weeks. | Novecentos dólares. Nós levamos três semanas.
+flavia: Another store charges five hundred. | Outra loja cobra quinhentos.
+jose: Turn it over, and I'll show you the difference. | Vire a mesa, e eu lhe mostro a diferença.
+flavia: You have signed it under the top! | Você assinou embaixo do tampo!
+jose: I only sign what I'm proud of. It's worth every penny. | Eu só assino aquilo de que me orgulho. Vale cada centavo.
+L O lucro da limonada
+arthur: Dad, I have made twenty dollars! | Papai, eu ganhei vinte dólares!
+jose: Very good. And how much have you spent? | Muito bem. E quanto você gastou?
+arthur: Six on sugar and two on cups. | Seis com açúcar e dois com copos.
+jose: So you have made a profit of twelve, not twenty. | Então você teve um lucro de doze, não de vinte.
+arthur: And Cecília has drunk four dollars of lemonade. | E a Cecília bebeu quatro dólares de limonada.
+jose: Now you know the real cost of a sister. | Agora você sabe o custo real de uma irmã.
+? How much has Arthur spent? | *Eight dollars | Six dollars | Twelve dollars
+? What did he buy? | *Sugar and cups | Lemons and ice | Cookies and juice
+? Who has drunk the lemonade? | *Cecília | José | The neighbors
+H 🪑 O Defeito que Ninguém Viu | José vira uma cadeira de cabeça para baixo na oficina e fica em silêncio. Quarenta iguais a ela já foram vendidas.
+jose: Look at this joint, Beatriz. The glue has failed. | Olhe este encaixe, Beatriz. A cola falhou.
+beatriz: We have sold forty of these. Has anybody complained? | Nós vendemos quarenta destas. Alguém reclamou?
+jose: Nobody. Nobody has seen it yet. | Ninguém. Ninguém percebeu ainda.
+!de What has José discovered? | *A hidden problem | A stolen chair | A cheaper glue | “Has failed” = falhou. E só ele sabe.
+beatriz: If we call them all, we will lose this month's profit. | Se ligarmos para todos, vamos perder o lucro do mês.
+arthur: But what if a grandma falls, Dad? | Mas e se uma vovó cair, papai?
+!m O que deve pesar mais nesta hora? | *A segurança de quem confiou neles | O lucro do mês | O silêncio dos clientes | Lucro honesto não se faz com o risco dos outros.
+jose: Good morning, ma'am. We sold you a bad chair, and I would like to fix it. | Bom dia, senhora. Nós lhe vendemos uma cadeira ruim, e eu gostaria de consertá-la.
+arthur: That was call number forty. My finger hurts! | Essa foi a ligação número quarenta. O meu dedo está doendo!
+!ce Complete a frase que José repete: “Honesty is cheaper in the long ___.” | *run | walk | road | “In the long run” = no longo prazo.
+beatriz: José, the phone hasn't stopped. Thirty new orders! | José, o telefone não parou. Trinta pedidos novos!
+jose: But we haven't paid for any ad! | Mas nós não pagamos nenhum anúncio!
+!de Why did the orders come? | *People trust an honest company | The price was lower | It was almost Christmas | Quem conserta o que ninguém viu vira assunto na cidade.
+R flavia Why should I buy from your company? | Por que eu deveria comprar da sua empresa?
+> We have earned our customers' trust. | Nós conquistamos a confiança dos nossos clientes. | We charge a fair price. ; We have never cheated anyone. ; Our work is worth every penny.
++ And if the chair breaks? | E se a cadeira quebrar?
+> We will fix it for free. | Nós consertamos de graça. | We fix it for free, ma'am. ; I will bring you a new one. ; It has never happened!
++ I like that. How long have you been in business? | Gosto disso. Há quanto tempo você está no ramo?
+> Since 2010, with the same name. | Desde 2010, com o mesmo nome. | For ten years. ; Since 1998. ; For a long time, ma'am.
+I Você é o tipo de pessoa que prefere perder um lucro a perder o sono.
+J Quando alguém elogiar o seu trabalho, você vai saber quanto custou, e que valeu cada centavo.
+F Imagine um cliente contando a um amigo como foi tratado por você. | Ouça o tom de voz dele, a confiança. | Perceba: essa conversa vale mais do que qualquer anúncio.
+
+=== 56 | w55 | schwa final_l r_sound
+G Could e would na negociação; if + presente, could/will.
+c Make an offer | Fazer uma oferta
+c Could you lower the price? | Você poderia baixar o preço?
+c Meet in the middle | Chegar a um meio-termo
+c What do you have in mind? | O que você tem em mente?
+c Let me think it over | Deixe-me pensar com calma
+c That's my final offer | É a minha última oferta
+c It's a deal | Negócio fechado
+c If you order more | Se o senhor encomendar mais
+c We would need more time | Nós precisaríamos de mais tempo
+c Walk away | Desistir do negócio | Ao pé da letra, “ir embora andando”.
+s jose I would like to make an offer. | Eu gostaria de fazer uma oferta.
+s flavia Could you lower the price a little? | Você poderia baixar um pouco o preço?
+s beatriz If you order more, we could give you a discount. | Se o senhor encomendar mais, poderíamos lhe dar um desconto.
+s jose That's my final offer, sir. | É a minha última oferta, senhor.
+s flavia Let's meet in the middle and finish this today. | Vamos chegar a um meio-termo e terminar isto hoje.
+s beatriz What do you have in mind for the library? | O que você tem em mente para a biblioteca?
+s jose Let me think it over until Monday. | Deixe-me pensar com calma até segunda.
+s flavia A good negotiator knows when to walk away. | Um bom negociador sabe a hora de desistir do negócio.
+s beatriz We would need more time for a project like this. | Nós precisaríamos de mais tempo para um projeto como este.
+s rafael He listened for an hour, and then he said, “It's a deal.” | Ele ouviu por uma hora e depois disse: “Negócio fechado.”
+N Negociar com could e would | Could you…? = pedido: Could you lower the price? // We could… = possibilidade: We could give you a discount. // We would… = condição: We would need more time. // If + presente: If you order more, we could lower the price.
+f 2 Could / Are / Has | Pedido educado: “Could you…?”
+f 3 give / gives / giving | Depois de “could”: verbo na forma simples.
+f 5 middle / center / half | “Meet in the middle” = chegar a um meio-termo.
+f 9 need / needed / needing | Depois de “would”: verbo na forma simples.
+x The seller asks for 100, and you offered 80. How do you suggest 90? | *Let's meet in the middle. | Let's walk in the middle. | That's my final offer. | “Meet in the middle” = meio-termo.
+x You need a few days before you answer. What do you say? | *Let me think it over. | Let me think it under. | Let me walk it over. | “Think it over” = pensar com calma.
+x Both of you agree on everything. What do you say? | *It's a deal! | It's a duel! | It's a dial! | “Deal” = acordo, negócio.
+P “Deal” tem i longo e L escuro no fim: “DIÍ-ol”. Não diga “díu”. | final_l
+T1 O que você tem em mente? | Abrir uma negociação. | Quando você concluir esta lição, vai saber pedir desconto com a cabeça erguida.
+T2 Meio-termo | Ceder, esperar e fechar. | Quando você disser “Let me think it over”, vai ganhar tempo e respeito.
+D A hora de dormir
+cecilia: Dad, I would like to make an offer. | Papai, eu gostaria de fazer uma oferta.
+jose: I'm listening. What do you have in mind? | Estou ouvindo. O que você tem em mente?
+cecilia: I could go to bed at ten o'clock. | Eu poderia ir para a cama às dez horas.
+jose: At eight, with one story. That's my final offer. | Às oito, com uma história. É a minha última oferta.
+cecilia: Could we meet in the middle? Eight, with two stories! | Podemos chegar a um meio-termo? Às oito, com duas histórias!
+jose: It's a deal. You negotiate better than my suppliers. | Negócio fechado. Você negocia melhor do que os meus fornecedores.
+L Metade em março
+beatriz: José, the school wants thirty shelves by March. | José, a escola quer trinta estantes até março.
+jose: We would need more time. April is possible. | Nós precisaríamos de mais tempo. Abril é possível.
+beatriz: Could you deliver half in March and half in April? | Você poderia entregar metade em março e metade em abril?
+jose: Yes, if they order the chairs from us too. | Sim, se eles encomendarem as cadeiras conosco também.
+beatriz: I'll talk to them. And who is making dinner tonight? | Vou falar com eles. E quem vai fazer o jantar hoje?
+jose: You never stop negotiating. I am. | Você nunca para de negociar. Eu vou.
+? When does the school want the shelves? | *By March | By April | By May
+? How do they meet in the middle? | *Half in March and half in April | All of them in March | All of them in May
+? Who is making dinner? | *José | Beatriz | Nobody
+H 🤫 Dez Segundos de Silêncio | Um comprador quer todo o café da fazenda. Flávia negocia por telefone. Noah, com o relógio do pai na mão, acha tudo muito estranho.
+flavia: Eight hundred a bag? I see. | Oitocentos por saca? Entendo.
+noah: Dad, why has Mom stopped talking? | Papai, por que a mamãe parou de falar?
+!de Why is Flávia silent? | *She is giving the buyer time to think | The phone is broken | She has fallen asleep | O silêncio também faz parte da conversa.
+rafael: Watch and count, son. Seven, eight, nine, ten. | Observe e conte, filho. Sete, oito, nove, dez.
+flavia: Nine hundred? Thank you, sir. Let me think it over. | Novecentos? Obrigada, senhor. Deixe-me pensar com calma.
+!de What happened during the silence? | *The buyer made a better offer | The buyer hung up | The price fell | De oitocentos para novecentos, sem uma palavra.
+flavia: We could close at nine fifty, if you pay in thirty days. | Poderíamos fechar em novecentos e cinquenta, se o senhor pagar em trinta dias.
+noah: Nine, ten, eleven… Mom is so good at this! | Nove, dez, onze… A mamãe é muito boa nisto!
+!ce Complete a resposta do comprador: “All right, ma'am. It's a ___.” | *deal | duel | meal | “It's a deal” = negócio fechado.
+noah: You won, Mom! And you didn't even fight! | A senhora ganhou, mamãe! E nem precisou brigar!
+flavia: Nobody lost, son. He has good coffee, and we have a fair price. | Ninguém perdeu, filho. Ele tem um bom café, e nós temos um preço justo.
+!m Qual foi o segredo de Flávia? | *Ouvir mais do que falar | Falar mais alto | Fingir que ia desligar | “Swift to hear, slow to speak”: pronta para ouvir, tardia para falar.
+R jose Good morning. I would like to sell you this table for nine hundred. | Bom dia. Eu gostaria de lhe vender esta mesa por novecentos.
+> Could you lower the price a little? | O senhor poderia baixar um pouco o preço? | It's too expensive for me. ; I could pay eight hundred. ; Could we meet in the middle?
++ If you order the chairs too, I could give you a discount. | Se você encomendar as cadeiras também, eu poderia lhe dar um desconto.
+> Let me think it over. How much are the chairs? | Deixe-me pensar com calma. Quanto custam as cadeiras? | What do you have in mind? ; How much is the discount? ; That sounds good.
++ One thousand for everything. That's my final offer. | Mil por tudo. É a minha última oferta.
+> It's a deal. Let's shake on it. | Negócio fechado. Vamos apertar as mãos. | It's a deal! ; I'm sorry, I can't. ; Let me ask my wife first.
+I Você é o tipo de pessoa que ouve até o fim e, por isso, fecha bons acordos.
+J Quando a conversa esquentar, dez segundos de silêncio vão trabalhar por você.
+F Imagine você diante de alguém, com uma decisão importante na mesa. | Respire, ouça, espere. | Perceba como a sua voz sai mais firme depois do silêncio.
+
+=== 57 | w98 | final_consonant r_sound schwa
+G Present perfect com just, already e yet; the first / the last to + verbo.
+c Lead by example | Liderar pelo exemplo
+c Serve your team | Sirva a sua equipe
+c I have just finished | Eu acabei de terminar
+c Have you eaten yet? | Você já comeu?
+c I have already called him | Eu já liguei para ele
+c The first to arrive | O primeiro a chegar
+c The last to leave | O último a sair
+c Give credit to others | Dar o mérito aos outros
+c Take the blame | Assumir a culpa
+c Roll up your sleeves | Arregace as mangas
+s jose A good boss has to lead by example. | Um bom chefe tem que liderar pelo exemplo.
+s flavia Serve your team, and they will trust you. | Sirva a sua equipe, e ela vai confiar em você.
+s jose I have just finished the last chair. | Eu acabei de terminar a última cadeira.
+s beatriz Have you eaten yet? | Você já comeu?
+s flavia I have already called him twice. | Eu já liguei para ele duas vezes.
+s arthur My dad is the first to arrive and the last to leave. | O meu pai é o primeiro a chegar e o último a sair.
+s beatriz Great leaders give credit to others and take the blame. | Grandes líderes dão o mérito aos outros e assumem a culpa.
+s jose Roll up your sleeves, and let's finish this. | Arregace as mangas, e vamos terminar isto.
+s rafael The rain has not stopped yet. | A chuva ainda não parou.
+s flavia The best question is, “How can I help?” | A melhor pergunta é: “Como posso ajudar?”
+N Just, already e yet | have just + particípio = acabei de: I have just finished. // have already + particípio = já: I have already called him. // yet no fim da pergunta = já: Have you eaten yet? // yet no fim da negativa = ainda: It has not stopped yet.
+f 3 just / yet / ago | “Have just” + particípio = acabar de.
+f 5 already / yet / ago | “Have already” = já.
+f 9 stopped / stop / stopping | “Has not” + particípio: “stopped”.
+f 4 eaten / ate / eat | Particípio de “eat”: “eaten”.
+x You ended a phone call one minute ago. What do you say? | *I have just talked to him. | I have talk to him just. | I just am talk to him. | “Have just” + particípio.
+x Your friend looks hungry at three in the afternoon. What do you ask? | *Have you eaten yet? | Did you eaten yet? | Are you eat yet? | “Have you” + particípio + yet?
+x Your team made a mistake, and you are the leader. What do you say? | *I take the blame. | It was the new boy. | I wasn't here. | Líder de verdade assume a culpa.
+P Em “yet” e “just”, termine com o T seco, sem “i”: “iét”, “djâst”. | final_consonant
+T1 O primeiro a chegar | Falar de liderança e de exemplo. | Quando você concluir esta lição, vai ter palavras para o tipo de líder que quer ser.
+T2 Já, ainda, acabei de | Usar “just”, “already” e “yet”. | Quando perguntarem do seu trabalho, você vai poder responder: “I have already finished.”
+D O caminhão errado
+rafael: The truck has left with the wrong boxes! | O caminhão saiu com as caixas erradas!
+flavia: I have already called the driver. He is coming back. | Eu já liguei para o motorista. Ele está voltando.
+rafael: Who made the mistake? | Quem cometeu o erro?
+flavia: I'm the manager, so I take the blame. | Eu sou a gerente, então eu assumo a culpa.
+rafael: But it was the new boy, wasn't it? | Mas foi o rapaz novo, não foi?
+flavia: He has just started. We will teach him, not shame him. | Ele acabou de começar. Nós vamos ensiná-lo, não envergonhá-lo.
+L O último a sair
+beatriz: Have you eaten yet? It's nine o'clock. | Você já comeu? São nove horas.
+jose: Not yet. We have just finished the last table. | Ainda não. Acabamos de terminar a última mesa.
+beatriz: Has everybody gone home? | Todo mundo já foi para casa?
+jose: Yes. I'm the last to leave today. | Já. Eu sou o último a sair hoje.
+beatriz: And who did the best work? | E quem fez o melhor trabalho?
+jose: The team. I only rolled up my sleeves. | A equipe. Eu só arregacei as mangas.
+? What time is it? | *Nine o'clock | Six o'clock | Noon
+? What has the team just finished? | *The last table | Dinner | A meeting
+? Who gets the credit? | *The team | José | Beatriz
+H 🧹 O Homem da Vassoura | Seis da manhã, primeiro dia de Daniel, o novo marceneiro. Um homem de avental varre a oficina e lhe oferece café.
+jose: Good morning! You must be Daniel. Have you eaten yet? | Bom dia! Você deve ser o Daniel. Já comeu?
+arthur: I have just made coffee, sir. Would you like some? | Acabei de fazer café, senhor. Aceita um pouco?
+!de What is the man with the broom doing? | *Making the new worker feel welcome | Looking for a job | Selling coffee | Antes da ferramenta, o café: assim se recebe alguém.
+jose: The boss? He is around here somewhere. | O chefe? Está por aqui em algum lugar.
+arthur: Dad… I mean, sir… why don't you tell him? | Papai… quer dizer, senhor… por que o senhor não conta para ele?
+!de What did Arthur almost do? | *Tell the secret | Break a cup | Go back to bed | Escapou um “Dad”, e o segredo quase foi junto.
+beatriz: José, the bank has already called twice. They want the owner. | José, o banco já ligou duas vezes. Querem falar com o dono.
+jose: I'm coming. Daniel, could you finish this corner, please? | Já vou. Daniel, você poderia terminar este canto, por favor?
+!ce Complete o pensamento de Daniel: “The man with the broom is the ___!” | *owner | neighbor | driver | “Owner” = dono.
+arthur: Dad, you have thirty workers. Why do you sweep? | Papai, o senhor tem trinta funcionários. Por que o senhor varre?
+jose: Because nobody here is too big for a broom. | Porque aqui ninguém é grande demais para uma vassoura.
+!m O que Daniel aprendeu no primeiro dia? | *Que ali o maior é quem serve | Que o chefe não tem o que fazer | Que varrer é castigo | “Whoever desires to become great among you shall be your servant.”
+R jose You are new here. Have you met the team yet? | Você é novo aqui. Já conheceu a equipe?
+> Yes, I have already met everybody. | Sim, eu já conheci todo mundo. | Not yet, sir. ; I have just arrived. ; Yes, I have.
++ Good. We have a big order today. | Que bom. Temos um pedido grande hoje.
+> Then let's roll up our sleeves. | Então vamos arregaçar as mangas. | How can I help? ; I have already started. ; I'm ready, sir.
++ That's what I like to hear. What makes a good leader? | É isso que eu gosto de ouvir. O que faz um bom líder?
+> A good leader leads by example. | Um bom líder lidera pelo exemplo. | A good leader serves the team. ; He gives credit to others. ; He is the last to leave.
+I Você é o tipo de pessoa que lidera com as mangas arregaçadas.
+J Quando algo der errado na sua equipe, a primeira palavra vai ser “we”, e não “they”.
+F Imagine um grupo que depende de você. | Veja você chegando antes, ouvindo, servindo o café. | Perceba como as pessoas seguem quem caminha junto.
+
+=== 58 | w99 | final_consonant th_voiced ed_ending
+G How long + present perfect; has × have; in the last five years.
+c Run a family business | Tocar uma empresa familiar
+c We don't always agree | Nós nem sempre concordamos
+c Put family first | Pôr a família em primeiro lugar
+c Stick together | Permanecer unidos
+c We have grown a lot | Nós crescemos muito
+c The next generation | A próxima geração
+c How long have you worked here? | Há quanto tempo o senhor trabalha aqui?
+c Keep work and home apart | Separar o trabalho da casa
+c Take over the company | Assumir a empresa
+c Make a decision | Tomar uma decisão | Em inglês se “faz” uma decisão: “make”.
+s jose It is not easy to run a family business. | Não é fácil tocar uma empresa familiar.
+s beatriz We have grown a lot in the last five years. | Nós crescemos muito nos últimos cinco anos.
+s flavia How long have you worked here, sir? | Há quanto tempo o senhor trabalha aqui?
+s beatriz We try to keep work and home apart. | Nós tentamos separar o trabalho da casa.
+s jose We don't always agree, but we always listen. | Nós nem sempre concordamos, mas sempre ouvimos.
+s beatriz When it's hard to choose, we put family first. | Quando é difícil escolher, pomos a família em primeiro lugar.
+s jose We are teaching the next generation. | Nós estamos ensinando a próxima geração.
+s arthur One day, I will take over the company. | Um dia, eu vou assumir a empresa.
+s flavia In hard times, families stick together. | Nos tempos difíceis, as famílias permanecem unidas.
+s jose My wife and I make every big decision together. | A minha esposa e eu tomamos juntos toda decisão grande.
+N How long? | How long have you…? = há quanto tempo você…? // How long has he worked here? = he, she, it pedem “has”. // Resposta: for + duração; since + começo. // in the last five years = nos últimos cinco anos: pede present perfect: We have grown a lot.
+f 2 grown / grew / grow | “Have” + particípio: “grown”.
+f 3 have / has / are | Com “you”: “How long have you…?”
+f 4 apart / part / away | “Keep apart” = manter separado.
+f 9 together / apart / alone | “Stick together” = permanecer unidos.
+x You meet an old worker. You want to know about his years in the company. What do you ask? | *How long have you worked here? | How long do you work here? | How long you have worked here? | “How long have you” + particípio.
+x You and your wife see a problem in different ways. What do you say? | *We don't always agree. | We don't always decide. | We are always agree. | “Agree” é verbo: não use “are”.
+x Your family is going through hard times. What do you say to them? | *Let's stick together. | Let's keep apart. | Let's take over. | “Stick together” = permanecer unidos.
+P “Together” tem três sílabas, e a força fica no meio: “tu-GUÉ-dhâr”. | th_voiced
+T1 Nem sempre concordamos | Falar de família e de trabalho. | Quando você concluir esta lição, vai poder contar em inglês como a sua família toma decisões.
+T2 Há quanto tempo? | Perguntar com “How long have you…?” | Quando você encontrar alguém com história, vai saber por onde começar a conversa.
+D Assunto proibido
+beatriz: Dinner is ready! No business at the table. | O jantar está pronto! Nada de negócios à mesa.
+jose: Agreed. We keep work and home apart. | Combinado. Nós separamos o trabalho da casa.
+arthur: Dad, how was the company today? | Papai, como foi a empresa hoje?
+jose: I can't answer. Your mother is looking at me. | Não posso responder. A sua mãe está olhando para mim.
+cecilia: Is this chair from the company? | Esta cadeira é da empresa?
+beatriz: Yes, and even the chair has heard the rule. Eat! | É, e até a cadeira ouviu a regra. Coma!
+L José e Família
+arthur: Dad, how long have you had the company? | Papai, há quanto tempo o senhor tem a empresa?
+jose: Since 1998. I started in your grandfather's garage. | Desde 1998. Eu comecei na garagem do seu avô.
+arthur: Has it always had the same name, “José and Family”? | Ela sempre teve o mesmo nome, “José e Família”?
+jose: Always. It has never changed. | Sempre. Nunca mudou.
+arthur: But you didn't have a family in 1998! | Mas o senhor não tinha família em 1998!
+jose: No, son. But I had a plan. | Não, filho. Mas eu tinha um plano.
+? When did José start the company? | *In 1998 | In 1989 | In 2008
+? Where did he start? | *In a garage | In a store | At a school
+? Why is the name funny? | *He had no family yet | It is too long | He forgot his own name
+H ✉️ O Envelope Azul | Uma empresa enorme quer comprar a marcenaria. O valor escrito no papel faz José sentar. Beatriz não senta.
+jose: They have offered us a fortune. I have already decided. | Eles nos ofereceram uma fortuna. Eu já decidi.
+beatriz: You have decided? Without me? | Você decidiu? Sem mim?
+!de What is the real problem at this moment? | *He almost decided alone | The offer is too low | The envelope is empty | Antes do dinheiro, havia uma conversa por fazer.
+arthur: Mom? Dad? Is our house going to fall? | Mamãe? Papai? A nossa casa vai cair?
+beatriz: No, my love. We don't always agree, but we stick together. | Não, meu amor. Nós nem sempre concordamos, mas permanecemos unidos.
+!m O que fazer quando o casal discorda? | *Sentar juntos e ouvir um ao outro | Deixar que o mais bravo decida | Fingir que nada aconteceu | Casa forte não é a que nunca discorda: é a que sabe conversar.
+jose: Let's read it together. “All thirty workers will lose their jobs.” | Vamos ler juntos. “Os trinta funcionários vão perder o emprego.”
+arthur: Even Daniel? He has just started! | Até o Daniel? Ele acabou de começar!
+!ce José se lembra de uma frase antiga. Complete: “A house ___ against itself cannot stand.” | *divided | dividing | divides | “Divided” = dividida. A frase é de Jesus, e Lincoln a repetiu em 1858.
+jose: I have made my decision. No, wait. We have made our decision. | Eu tomei a minha decisão. Não, espere. Nós tomamos a nossa decisão.
+cecilia: Then can I draw on the blue envelope? | Então eu posso desenhar no envelope azul?
+!de What did they decide? | *Not to sell the company | To sell it right away | To close the company | O envelope de uma fortuna virou papel de desenho.
+R beatriz How long has your family lived in this city? | Há quanto tempo a sua família mora nesta cidade?
+> We have lived here for twenty years. | Nós moramos aqui há vinte anos. | Since 2001. ; For a long time. ; My family has always lived here.
++ And how do you make big decisions at home? | E como vocês tomam grandes decisões em casa?
+> We sit at the table and talk. | Nós nos sentamos à mesa e conversamos. | We decide together. ; We pray, and then we decide. ; We don't always agree, but we listen.
++ That's wise. What comes first, work or family? | Isso é sábio. O que vem primeiro, o trabalho ou a família?
+> We always put family first. | Nós sempre pomos a família em primeiro lugar. | Family, of course. ; Family comes first. ; God first, then family.
+I Você é o tipo de pessoa que não troca a mesa de casa por nenhuma mesa de reunião.
+J Quando surgir uma decisão difícil, a primeira pergunta vai ser “What do we think?”, e não “What do I think?”
+F Imagine a sua família daqui a vinte anos, em volta da mesma mesa. | Veja quem chegou, quem cresceu, quem conta as histórias. | Perceba que o que os manteve juntos foi conversar.
+
+=== 59 | w100 | r_sound final_consonant th_voiceless
+G Present perfect × mérito: has never missed, has earned; based on; twice as.
+c You have earned it | Você fez por merecer
+c Hard work pays off | O esforço compensa
+c Get a raise | Receber um aumento
+c The same opportunity | A mesma oportunidade
+c Based on merit | Com base no mérito
+c A well-deserved rest | Um descanso merecido
+c She has never missed a day | Ela nunca faltou um dia
+c Shortcuts don't last | Atalhos não duram
+c Be rewarded for | Ser recompensado por
+c Effort comes first | O esforço vem primeiro
+s jose Congratulations, Vera. You have earned it. | Parabéns, Vera. Você fez por merecer.
+s beatriz Hard work pays off, but it takes time. | O esforço compensa, mas leva tempo.
+s flavia Two of our workers will get a raise this month. | Dois dos nossos funcionários vão receber um aumento este mês.
+s rafael After the harvest, we took a well-deserved rest. | Depois da colheita, nós tiramos um descanso merecido.
+s flavia Everybody has the same opportunity here. | Todos têm a mesma oportunidade aqui.
+s jose We choose our leaders based on merit. | Nós escolhemos os nossos líderes com base no mérito.
+s beatriz Shortcuts don't last, my son. | Atalhos não duram, meu filho.
+s jose She has never missed a day of work. | Ela nunca faltou um dia de trabalho.
+s flavia People should be rewarded for their effort. | As pessoas devem ser recompensadas pelo seu esforço.
+s rafael Effort comes first, and the medal comes later. | O esforço vem primeiro, e a medalha vem depois.
+N Mérito em inglês | earn = ganhar com esforço: You have earned it. // win = vencer: He won the game. // get = receber: get a raise. // deserve = merecer: She deserves it. // based ON = com base em; rewarded FOR = recompensado por.
+f 1 earned / earn / earning | “Have” + particípio: “earned”.
+f 6 on / in / at | “Based on” = com base em.
+f 9 for / to / with | “Rewarded for” = recompensado por.
+f 8 missed / miss / missing | “Has never” + particípio: “missed”.
+x A friend worked hard and got the job. What do you say? | *Congratulations! You have earned it. | Congratulations! You are lucky. | Congratulations! You have cheated it. | “You have earned it” = você fez por merecer.
+x Your son wants to copy his homework. What do you teach him? | *Shortcuts don't last. | Shortcuts are the best. | Effort comes last. | “Shortcuts don't last” = atalhos não duram.
+x How do good companies choose their leaders? | *Based on merit | Based in the office | Based at luck | “Based on” = com base em.
+P “Earn”, “worth” e “work” têm a mesma vogal enrolada: “ârn”, “uârth”, “uârk”. | r_sound
+T1 Você fez por merecer | Falar de mérito e de esforço. | Quando você concluir esta lição, vai saber elogiar alguém do jeito que essa pessoa merece.
+T2 A mesma oportunidade | Falar de escolhas justas. | Quando você explicar uma escolha, vai dizer em inglês em que ela se baseou.
+D Meio sábado
+noah: Dad, why does Arthur have a medal and I don't? | Papai, por que o Arthur tem uma medalha e eu não?
+rafael: He has practiced every day for a year. | Ele treina todo dia há um ano.
+noah: I practiced on Saturday! | Eu treinei no sábado!
+rafael: One Saturday? | Um sábado?
+noah: Half a Saturday. It was very hot. | Meio sábado. Estava muito quente.
+flavia: Hard work pays off, son, but it has to be more than half a Saturday. | O esforço compensa, filho, mas tem que ser mais do que meio sábado.
+L Quem recebe o aumento?
+jose: Flávia, how do you decide who will get a raise? | Flávia, como você decide quem vai receber um aumento?
+flavia: I look at results and at attitude. | Eu olho os resultados e a atitude.
+jose: And what about new workers? | E os funcionários novos?
+flavia: They have the same opportunity from the first day. | Eles têm a mesma oportunidade desde o primeiro dia.
+jose: Has anybody ever complained? | Alguém já reclamou?
+flavia: Once. And he has worked twice as hard since then! | Uma vez. E, desde então, ele trabalha em dobro!
+? What does Flávia look at? | *Results and attitude | Age and height | The family name
+? What do new workers have? | *The same opportunity | A raise on the first day | A different boss
+? What did the man do after he complained? | *He worked harder | He left the farm | He asked for a rest
+H 🔧 A Vaga de Encarregado | José precisa de alguém para comandar a oficina. O sobrinho Paulo quer a vaga. Vera não pediu nada: só continua lixando.
+jose: My nephew Paulo wants to be the shop manager. | O meu sobrinho Paulo quer ser o encarregado da oficina.
+beatriz: Paulo is a good boy. But has he earned it? | O Paulo é um bom rapaz. Mas ele fez por merecer?
+!de What is Beatriz's question about? | *Merit, not family | Money, not time | Paulo's age | Sobrenome não é currículo.
+jose: Vera has worked here for twelve years. She has never missed a day. | A Vera trabalha aqui há doze anos. Ela nunca faltou um dia.
+beatriz: And who has taught Paulo everything he knows? | E quem ensinou ao Paulo tudo o que ele sabe?
+!ce José já sabe a resposta. Complete: “I should choose based ___ merit.” | *on | in | of | “Based on” = com base em.
+arthur: Dad, Paulo is at the door. He says, “Give the job to Vera.” | Papai, o Paulo está na porta. Ele diz: “Dê a vaga à Vera.”
+jose: He said that? | Ele disse isso?
+arthur: He says he still has a lot to learn from her. | Ele diz que ainda tem muito que aprender com ela.
+!m O que Paulo mostrou? | *Grandeza, ao reconhecer quem merecia mais | Preguiça de trabalhar | Medo do tio | É preciso ser grande para abrir passagem a quem merece.
+beatriz: So Vera is the new manager. And Paulo? | Então a Vera é a nova encarregada. E o Paulo?
+jose: Paulo has just earned something, too. | O Paulo também acaba de conquistar uma coisa.
+!de What has Paulo earned? | *His uncle's respect | A bigger office | A gold medal | Respeito não se herda: conquista-se.
+R flavia Congratulations! I heard you got the job. | Parabéns! Ouvi dizer que você conseguiu a vaga.
+> Thank you. I have worked hard for it. | Obrigado. Eu trabalhei muito para isso. | Thank you, ma'am. ; I'm very happy. ; Hard work pays off.
++ You have earned it. What is your secret? | Você fez por merecer. Qual é o seu segredo?
+> I have never missed a day. | Eu nunca faltei um dia. | Effort comes first. ; I practice every day. ; My family has helped me a lot.
++ Shortcuts don't last. What will you do now? | Atalhos não duram. O que você vai fazer agora?
+> First, a well-deserved rest! | Primeiro, um descanso merecido! | I'm going to take my wife to dinner. ; I will keep working hard. ; I will thank my parents.
+I Você é o tipo de pessoa que prefere merecer a ganhar.
+J Quando você terminar uma tarefa difícil, vai ouvir por dentro: “You have earned it.”
+F Imagine o dia em que o seu esforço vai ser reconhecido. | Veja quem está aplaudindo de pé. | Perceba que o prêmio maior é a pessoa em quem você se tornou.

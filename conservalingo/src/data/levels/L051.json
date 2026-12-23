@@ -1,0 +1,767 @@
+{
+ "id": "L051",
+ "number": 51,
+ "origin": "autoral",
+ "title": "Preposições de Tempo",
+ "grammar": "Preposições de tempo: at, on, in; from … to, during, until, before.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "At noon",
+   "pt": "Ao meio-dia"
+  },
+  {
+   "id": "c2",
+   "en": "On Christmas Day",
+   "pt": "No dia de Natal"
+  },
+  {
+   "id": "c3",
+   "en": "In May",
+   "pt": "Em maio"
+  },
+  {
+   "id": "c4",
+   "en": "From nine to five",
+   "pt": "Das nove às cinco"
+  },
+  {
+   "id": "c5",
+   "en": "Until midnight",
+   "pt": "Até meia-noite"
+  },
+  {
+   "id": "c6",
+   "en": "Before sunrise",
+   "pt": "Antes do nascer do sol"
+  },
+  {
+   "id": "c7",
+   "en": "Just in time",
+   "pt": "Bem na hora"
+  },
+  {
+   "id": "c8",
+   "en": "During the week",
+   "pt": "Durante a semana"
+  },
+  {
+   "id": "c9",
+   "en": "At the same time",
+   "pt": "Ao mesmo tempo"
+  },
+  {
+   "id": "c10",
+   "en": "All day long",
+   "pt": "O dia inteiro"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "gabriel",
+   "en": "Lunch is at noon on Sundays.",
+   "pt": "O almoço é ao meio-dia aos domingos."
+  },
+  {
+   "id": "s2",
+   "who": "alice",
+   "en": "Lucas comes home on Christmas Day.",
+   "pt": "Lucas chega em casa no dia de Natal."
+  },
+  {
+   "id": "s3",
+   "who": "gabriel",
+   "en": "I work from nine to five.",
+   "pt": "Eu trabalho das nove às cinco."
+  },
+  {
+   "id": "s4",
+   "who": "maria",
+   "en": "I don't watch TV during the week.",
+   "pt": "Eu não vejo TV durante a semana."
+  },
+  {
+   "id": "s5",
+   "who": "lucas",
+   "en": "We waited at the station until midnight.",
+   "pt": "Nós esperamos na estação até meia-noite."
+  },
+  {
+   "id": "s6",
+   "who": "maria",
+   "en": "My birthday is in May.",
+   "pt": "O meu aniversário é em maio."
+  },
+  {
+   "id": "s7",
+   "who": "gabriel",
+   "en": "The baker gets up before sunrise.",
+   "pt": "O padeiro acorda antes do nascer do sol."
+  },
+  {
+   "id": "s8",
+   "who": "alice",
+   "en": "You arrived just in time.",
+   "pt": "Você chegou bem na hora."
+  },
+  {
+   "id": "s9",
+   "who": "davi",
+   "en": "I can sing and wash dishes at the same time.",
+   "pt": "Eu consigo cantar e lavar a louça ao mesmo tempo."
+  },
+  {
+   "id": "s10",
+   "who": "theo",
+   "en": "It rained all day long.",
+   "pt": "Choveu o dia inteiro."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "A agenda do chef",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "maria",
+     "en": "When do you work next week?",
+     "pt": "Quando você trabalha na semana que vem?"
+    },
+    {
+     "who": "gabriel",
+     "en": "From nine to five during the week.",
+     "pt": "Das nove às cinco durante a semana."
+    },
+    {
+     "who": "maria",
+     "en": "And on Saturday?",
+     "pt": "E no sábado?"
+    },
+    {
+     "who": "gabriel",
+     "en": "Until midnight. There is a wedding.",
+     "pt": "Até meia-noite. Há um casamento."
+    },
+    {
+     "who": "maria",
+     "en": "Then Sunday is ours. All day long!",
+     "pt": "Então o domingo é nosso. O dia inteiro!"
+    },
+    {
+     "who": "gabriel",
+     "en": "After church, I am yours until Monday morning.",
+     "pt": "Depois da igreja, sou seu até segunda de manhã."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Dois minutos para o meio-dia",
+  "lines": [
+   {
+    "who": "gabriel",
+    "en": "The bread comes out at noon. Don't forget, Davi.",
+    "pt": "O pão sai ao meio-dia. Não esqueça, Davi."
+   },
+   {
+    "who": "davi",
+    "en": "Yes, sir. At noon.",
+    "pt": "Sim, senhor. Ao meio-dia."
+   },
+   {
+    "who": "gabriel",
+    "en": "What time is it now?",
+    "pt": "Que horas são agora?"
+   },
+   {
+    "who": "davi",
+    "en": "It's… Dad! It's two minutes to twelve!",
+    "pt": "São… Papai! Faltam dois minutos para o meio-dia!"
+   },
+   {
+    "who": "gabriel",
+    "en": "Run, son, run!",
+    "pt": "Corra, filho, corra!"
+   },
+   {
+    "who": "davi",
+    "en": "Just in time! It's golden, not black!",
+    "pt": "Bem na hora! Está dourado, não preto!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "A que horas o pão deve sair do forno?",
+    "options": [
+     "Ao meio-dia",
+     "Às duas",
+     "À meia-noite"
+    ],
+    "answer": "Ao meio-dia",
+    "lang": "pt"
+   },
+   {
+    "q": "Quanto tempo faltava?",
+    "options": [
+     "Dois minutos",
+     "Doze minutos",
+     "Meia hora"
+    ],
+    "answer": "Dois minutos",
+    "lang": "pt"
+   },
+   {
+    "q": "Como ficou o pão?",
+    "options": [
+     "Dourado",
+     "Queimado",
+     "Cru"
+    ],
+    "answer": "Dourado",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Ligação do Meio-Dia",
+  "icon": "📞",
+  "cast": [
+   "alice",
+   "theo",
+   "lucas"
+  ],
+  "intro": "Lucas está em missão em outro país. Todo domingo, Theo some da cama antes do nascer do sol.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "Theo, it's five in the morning. Why are you up?",
+      "pt": "Theo, são cinco da manhã. Por que você está de pé?"
+     },
+     {
+      "who": "theo",
+      "en": "Quiet, Mom. It's noon there.",
+      "pt": "Silêncio, mamãe. Lá é meio-dia."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que Theo quer dizer com “there”?",
+     "options": [
+      "O país onde o pai está",
+      "A cozinha",
+      "A escola"
+     ],
+     "answer": "O país onde o pai está",
+     "lang": "pt",
+     "why": "Cinco horas aqui, meio-dia lá: o mundo gira em fusos."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "Dad always calls at noon, his time.",
+      "pt": "O papai sempre liga ao meio-dia, no horário dele."
+     },
+     {
+      "who": "theo",
+      "en": "And here it's before sunrise. I never miss it.",
+      "pt": "E aqui é antes do nascer do sol. Eu nunca perco."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete a frase de Theo: “He calls us ___ Sundays.”",
+     "options": [
+      "on",
+      "in",
+      "at"
+     ],
+     "answer": "on",
+     "lang": "en",
+     "why": "Dias da semana pedem “on”."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "lucas",
+      "en": "Good morning, soldier! Is the house safe?",
+      "pt": "Bom dia, soldado! A casa está segura?"
+     },
+     {
+      "who": "theo",
+      "en": "Yes, sir! And Mom made coffee at four.",
+      "pt": "Sim, senhor! E a mamãe fez café às quatro."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que descobrimos sobre Alice?",
+     "options": [
+      "Ela também acordou cedo para esperar a ligação",
+      "Ela se esqueceu do marido",
+      "Ela não dormiu em casa"
+     ],
+     "answer": "Ela também acordou cedo para esperar a ligação",
+     "lang": "pt",
+     "why": "Café às quatro: ninguém ali queria perder o telefone tocar."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "lucas",
+      "en": "I'll be home in December, on Christmas Day.",
+      "pt": "Eu vou estar em casa em dezembro, no dia de Natal."
+     },
+     {
+      "who": "theo",
+      "en": "At what time, Dad? I'll be at the gate!",
+      "pt": "A que horas, papai? Eu vou estar no portão!"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que esta família ensina sobre o tempo?",
+     "options": [
+      "Que amor também é não perder a hora",
+      "Que acordar cedo faz mal",
+      "Que telefone é caro"
+     ],
+     "answer": "Que amor também é não perder a hora",
+     "lang": "pt",
+     "why": "Quem ama guarda a hora do outro como se fosse sua."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "gabriel",
+  "ask": "When can you come to our restaurant?",
+  "askPt": "Quando você pode vir ao nosso restaurante?",
+  "model": "I can come on Saturday, at noon.",
+  "modelPt": "Posso ir no sábado, ao meio-dia.",
+  "accept": [
+   "I can come on Saturday, at noon.",
+   "On Sunday, after church.",
+   "On Friday, at eight.",
+   "I am free on Saturday."
+  ],
+  "turns": [
+   {
+    "ask": "Perfect. When is your birthday?",
+    "askPt": "Perfeito. Quando é o seu aniversário?",
+    "model": "It's in May.",
+    "modelPt": "É em maio.",
+    "accept": [
+     "It's in May.",
+     "It's in July.",
+     "It's in December.",
+     "In May, on a Sunday."
+    ]
+   },
+   {
+    "ask": "Then we will make you a cake at the same time!",
+    "askPt": "Então nós vamos fazer um bolo para você ao mesmo tempo!",
+    "model": "Thank you! I won't be late.",
+    "modelPt": "Obrigado! Não vou me atrasar.",
+    "accept": [
+     "Thank you! I won't be late.",
+     "Thank you, sir.",
+     "I'll be there just in time.",
+     "That is very kind."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w93",
+ "tips": [
+  "th_voiceless",
+  "final_nasal",
+  "schwa"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que honra a hora marcada, porque honra quem espera.",
+  "presupposition": "Quando você olhar a agenda, as palavrinhas “at”, “on” e “in” vão cair sozinhas no lugar certo.",
+  "futurePacing": [
+   "Imagine alguém esperando por você num portão.",
+   "Veja o relógio: falta um minuto.",
+   "Perceba o sorriso dessa pessoa quando você chega na hora."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Ao meio-dia, em maio, no Natal",
+   "objective": "Escolher entre “at”, “in” e “on”.",
+   "intro": "Quando você concluir esta lição, o calendário inteiro vai caber em três palavrinhas.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "A reunião é na sexta. Como você diz?",
+     "options": [
+      "It's on Friday.",
+      "It's in Friday.",
+      "It's at Friday."
+     ],
+     "answer": "It's on Friday.",
+     "explain": "Dias pedem “on”.",
+     "speak": "It's on Friday."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Você nasceu em julho. Como você diz?",
+     "options": [
+      "I was born in July.",
+      "I was born on July.",
+      "I was born at July."
+     ],
+     "answer": "I was born in July.",
+     "explain": "Meses pedem “in”.",
+     "speak": "I was born in July."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Das nove às cinco",
+   "objective": "Falar de duração e de prazos.",
+   "intro": "Quando você marcar um compromisso em inglês, vai chegar “just in time”.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "At, on ou in?",
+     "body": "AT + hora: at noon, at five o'clock.\nON + dia: on Sunday, on Christmas Day.\nIN + mês, ano, estação ou parte do dia: in May, in 2020, in the winter, in the morning.\nExceção que vale decorar: at night.",
+     "examples": [
+      "s1",
+      "s6",
+      "s2"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "at",
+     "options": [
+      "at",
+      "in",
+      "on"
+     ],
+     "explain": "Hora: “at noon”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "in",
+     "options": [
+      "in",
+      "on",
+      "at"
+     ],
+     "explain": "Mês: “in May”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "on",
+     "options": [
+      "on",
+      "in",
+      "at"
+     ],
+     "explain": "Dia: “on Christmas Day”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Dois minutos para o meio-dia",
+   "objective": "Achar os detalhes importantes sem ler nada.",
+   "intro": "Quando você fechar os olhos e ouvir, vai perceber que já separa cada palavra.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s6"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s10"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "A agenda do chef",
+   "objective": "Usar as novas expressões dentro de um diálogo real.",
+   "intro": "Quando você chegar à última fala, estas pessoas já vão parecer vizinhas suas.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.3"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Dizer as frases do nível em voz alta, sem ler por letras.",
+   "intro": "Quando você imitar a música da frase, e não só as palavras, vai soar muito mais natural.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Month”, “birthday” e “fourth” têm TH soprado: língua entre os dentes, sem som de F nem de T.",
+     "tip": "th_voiceless"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Ligação do Meio-Dia",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "O trem ia sair, e você entrou no último segundo. O que diz?",
+     "options": [
+      "Just in time!",
+      "All day long!",
+      "Until time!"
+     ],
+     "answer": "Just in time!",
+     "explain": "“Just in time” = bem na hora.",
+     "speak": "Just in time!"
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "to",
+     "options": [
+      "to",
+      "for",
+      "in"
+     ],
+     "explain": "“From nine to five” = das nove às cinco."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

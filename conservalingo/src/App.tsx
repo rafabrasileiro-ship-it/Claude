@@ -20,16 +20,23 @@ import Family from './screens/Family';
 import Honra from './screens/Honra';
 import Caderno from './screens/Caderno';
 import Onboarding from './screens/Onboarding';
+import Praticar from './screens/Praticar';
+import Radio from './screens/Radio';
+import Flash from './screens/Flash';
+import Ear from './screens/Ear';
+import Placement from './screens/Placement';
+import Portrait from './art/Portrait';
+import { avatarOf } from './art/looks';
 import { ensureDaily, settleLeague, dayKey } from './engine/game';
 import { AVAILABLE, isDone, lessonUnlocked } from './engine/levels';
 import { dueKeys } from './engine/srs';
 import type { LessonRef } from './nav';
 
-type Tab = 'trilha' | 'caderno' | 'leitura' | 'honra' | 'familia';
+type Tab = 'trilha' | 'praticar' | 'caderno' | 'honra' | 'familia';
 const TABS: { id: Tab; icon: string; label: string }[] = [
   { id: 'trilha', icon: '🧭', label: 'Trilha' },
+  { id: 'praticar', icon: '🎯', label: 'Praticar' },
   { id: 'caderno', icon: '📓', label: 'Caderno' },
-  { id: 'leitura', icon: '📖', label: 'Leitura' },
   { id: 'honra', icon: '🎖️', label: 'Honra' },
   { id: 'familia', icon: '🏡', label: 'Família' },
 ];
@@ -66,12 +73,18 @@ function Shell() {
   }, [lesson, cast, levelId, tab]);
 
   if (profile.anchor === undefined) {
-    return <SafeAreaView style={s.root}><Onboarding /></SafeAreaView>;
+    return <SafeAreaView style={s.root}><Onboarding onPlacement={() => setLesson({ kind: 'placement' })} /></SafeAreaView>;
   }
   if (lesson) {
+    const exit = () => setLesson(null);
     return (
       <SafeAreaView style={s.root}>
-        <LessonScreen key={JSON.stringify(lesson)} target={lesson} onExit={() => setLesson(null)} />
+        {lesson.kind === 'radio' ? <Radio id={lesson.id} onExit={exit} />
+          : lesson.kind === 'flash' ? <Flash onExit={exit} />
+          : lesson.kind === 'ear' ? <Ear onExit={exit} />
+          : lesson.kind === 'placement' ? <Placement onExit={exit} />
+          : lesson.kind === 'reading' ? <Reading onExit={exit} />
+          : <LessonScreen key={JSON.stringify(lesson)} target={lesson} onExit={exit} />}
       </SafeAreaView>
     );
   }
@@ -81,14 +94,17 @@ function Shell() {
     <SafeAreaView style={s.root}>
       <View style={s.header}>
         <Text style={s.brand}>TRUE LINGO</Text>
-        <Text style={s.who}>{profile.name}</Text>
+        <Pressable onPress={() => setCast(true)} hitSlop={8} style={s.me} accessibilityRole="button" accessibilityLabel={`${profile.name}: retrato, trajes e personagens`}>
+          <Text style={s.who} numberOfLines={1}>{profile.name}</Text>
+          <Portrait who={avatarOf(profile)} size={40} live={false} outfit={profile.outfit} ring={colors.gold} />
+        </Pressable>
       </View>
       <View style={{ flex: 1 }}>
         {tab === 'trilha' && (levelId
           ? <LevelScreen key={levelId} levelId={levelId} onStart={setLesson} onBack={() => setLevelId(null)} onOpenLevel={setLevelId} />
           : <Home onOpenLevel={setLevelId} onStart={setLesson} />)}
         {tab === 'caderno' && <Caderno onStart={setLesson} />}
-        {tab === 'leitura' && <Reading />}
+        {tab === 'praticar' && <Praticar onStart={setLesson} />}
         {tab === 'honra' && <Honra onOpenCast={() => setCast(true)} />}
         {tab === 'familia' && <Family />}
       </View>
@@ -120,9 +136,10 @@ export default function App() {
 
 const s = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.ivory },
-  header: { backgroundColor: colors.navy, paddingTop: 12, paddingBottom: 10, paddingHorizontal: 16, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  header: { backgroundColor: colors.navy, paddingTop: 8, paddingBottom: 8, paddingHorizontal: 16, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   brand: { color: colors.gold, fontFamily: fonts.serif, fontSize: fs(18), letterSpacing: 2 },
-  who: { color: '#fff', fontFamily: fonts.sansMedium },
+  me: { flexDirection: 'row', alignItems: 'center', gap: 8, maxWidth: '50%' },
+  who: { color: '#fff', fontFamily: fonts.sansMedium, fontSize: fs(12), flexShrink: 1 },
   tabs: { flexDirection: 'row', borderTopWidth: 2, borderTopColor: colors.line, backgroundColor: colors.card },
   tab: { flex: 1, alignItems: 'center', paddingVertical: 8 },
   tabLabel: { fontFamily: fonts.sans, fontSize: fs(11), color: colors.muted },

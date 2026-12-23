@@ -1,0 +1,772 @@
+{
+ "id": "L059",
+ "number": 59,
+ "origin": "autoral",
+ "title": "Mérito e Recompensa",
+ "grammar": "Present perfect × mérito: has never missed, has earned; based on; twice as.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "You have earned it",
+   "pt": "Você fez por merecer"
+  },
+  {
+   "id": "c2",
+   "en": "Hard work pays off",
+   "pt": "O esforço compensa"
+  },
+  {
+   "id": "c3",
+   "en": "Get a raise",
+   "pt": "Receber um aumento"
+  },
+  {
+   "id": "c4",
+   "en": "The same opportunity",
+   "pt": "A mesma oportunidade"
+  },
+  {
+   "id": "c5",
+   "en": "Based on merit",
+   "pt": "Com base no mérito"
+  },
+  {
+   "id": "c6",
+   "en": "A well-deserved rest",
+   "pt": "Um descanso merecido"
+  },
+  {
+   "id": "c7",
+   "en": "She has never missed a day",
+   "pt": "Ela nunca faltou um dia"
+  },
+  {
+   "id": "c8",
+   "en": "Shortcuts don't last",
+   "pt": "Atalhos não duram"
+  },
+  {
+   "id": "c9",
+   "en": "Be rewarded for",
+   "pt": "Ser recompensado por"
+  },
+  {
+   "id": "c10",
+   "en": "Effort comes first",
+   "pt": "O esforço vem primeiro"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "jose",
+   "en": "Congratulations, Vera. You have earned it.",
+   "pt": "Parabéns, Vera. Você fez por merecer."
+  },
+  {
+   "id": "s2",
+   "who": "beatriz",
+   "en": "Hard work pays off, but it takes time.",
+   "pt": "O esforço compensa, mas leva tempo."
+  },
+  {
+   "id": "s3",
+   "who": "flavia",
+   "en": "Two of our workers will get a raise this month.",
+   "pt": "Dois dos nossos funcionários vão receber um aumento este mês."
+  },
+  {
+   "id": "s4",
+   "who": "rafael",
+   "en": "After the harvest, we took a well-deserved rest.",
+   "pt": "Depois da colheita, nós tiramos um descanso merecido."
+  },
+  {
+   "id": "s5",
+   "who": "flavia",
+   "en": "Everybody has the same opportunity here.",
+   "pt": "Todos têm a mesma oportunidade aqui."
+  },
+  {
+   "id": "s6",
+   "who": "jose",
+   "en": "We choose our leaders based on merit.",
+   "pt": "Nós escolhemos os nossos líderes com base no mérito."
+  },
+  {
+   "id": "s7",
+   "who": "beatriz",
+   "en": "Shortcuts don't last, my son.",
+   "pt": "Atalhos não duram, meu filho."
+  },
+  {
+   "id": "s8",
+   "who": "jose",
+   "en": "She has never missed a day of work.",
+   "pt": "Ela nunca faltou um dia de trabalho."
+  },
+  {
+   "id": "s9",
+   "who": "flavia",
+   "en": "People should be rewarded for their effort.",
+   "pt": "As pessoas devem ser recompensadas pelo seu esforço."
+  },
+  {
+   "id": "s10",
+   "who": "rafael",
+   "en": "Effort comes first, and the medal comes later.",
+   "pt": "O esforço vem primeiro, e a medalha vem depois."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Meio sábado",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "noah",
+     "en": "Dad, why does Arthur have a medal and I don't?",
+     "pt": "Papai, por que o Arthur tem uma medalha e eu não?"
+    },
+    {
+     "who": "rafael",
+     "en": "He has practiced every day for a year.",
+     "pt": "Ele treina todo dia há um ano."
+    },
+    {
+     "who": "noah",
+     "en": "I practiced on Saturday!",
+     "pt": "Eu treinei no sábado!"
+    },
+    {
+     "who": "rafael",
+     "en": "One Saturday?",
+     "pt": "Um sábado?"
+    },
+    {
+     "who": "noah",
+     "en": "Half a Saturday. It was very hot.",
+     "pt": "Meio sábado. Estava muito quente."
+    },
+    {
+     "who": "flavia",
+     "en": "Hard work pays off, son, but it has to be more than half a Saturday.",
+     "pt": "O esforço compensa, filho, mas tem que ser mais do que meio sábado."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Quem recebe o aumento?",
+  "lines": [
+   {
+    "who": "jose",
+    "en": "Flávia, how do you decide who will get a raise?",
+    "pt": "Flávia, como você decide quem vai receber um aumento?"
+   },
+   {
+    "who": "flavia",
+    "en": "I look at results and at attitude.",
+    "pt": "Eu olho os resultados e a atitude."
+   },
+   {
+    "who": "jose",
+    "en": "And what about new workers?",
+    "pt": "E os funcionários novos?"
+   },
+   {
+    "who": "flavia",
+    "en": "They have the same opportunity from the first day.",
+    "pt": "Eles têm a mesma oportunidade desde o primeiro dia."
+   },
+   {
+    "who": "jose",
+    "en": "Has anybody ever complained?",
+    "pt": "Alguém já reclamou?"
+   },
+   {
+    "who": "flavia",
+    "en": "Once. And he has worked twice as hard since then!",
+    "pt": "Uma vez. E, desde então, ele trabalha em dobro!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What does Flávia look at?",
+    "options": [
+     "Results and attitude",
+     "Age and height",
+     "The family name"
+    ],
+    "answer": "Results and attitude",
+    "lang": "pt"
+   },
+   {
+    "q": "What do new workers have?",
+    "options": [
+     "The same opportunity",
+     "A raise on the first day",
+     "A different boss"
+    ],
+    "answer": "The same opportunity",
+    "lang": "pt"
+   },
+   {
+    "q": "What did the man do after he complained?",
+    "options": [
+     "He worked harder",
+     "He left the farm",
+     "He asked for a rest"
+    ],
+    "answer": "He worked harder",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Vaga de Encarregado",
+  "icon": "🔧",
+  "cast": [
+   "jose",
+   "beatriz",
+   "arthur"
+  ],
+  "intro": "José precisa de alguém para comandar a oficina. O sobrinho Paulo quer a vaga. Vera não pediu nada: só continua lixando.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "My nephew Paulo wants to be the shop manager.",
+      "pt": "O meu sobrinho Paulo quer ser o encarregado da oficina."
+     },
+     {
+      "who": "beatriz",
+      "en": "Paulo is a good boy. But has he earned it?",
+      "pt": "O Paulo é um bom rapaz. Mas ele fez por merecer?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What is Beatriz's question about?",
+     "options": [
+      "Merit, not family",
+      "Money, not time",
+      "Paulo's age"
+     ],
+     "answer": "Merit, not family",
+     "lang": "en",
+     "why": "Sobrenome não é currículo."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "Vera has worked here for twelve years. She has never missed a day.",
+      "pt": "A Vera trabalha aqui há doze anos. Ela nunca faltou um dia."
+     },
+     {
+      "who": "beatriz",
+      "en": "And who has taught Paulo everything he knows?",
+      "pt": "E quem ensinou ao Paulo tudo o que ele sabe?"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "José já sabe a resposta. Complete: “I should choose based ___ merit.”",
+     "options": [
+      "on",
+      "in",
+      "of"
+     ],
+     "answer": "on",
+     "lang": "en",
+     "why": "“Based on” = com base em."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "arthur",
+      "en": "Dad, Paulo is at the door. He says, “Give the job to Vera.”",
+      "pt": "Papai, o Paulo está na porta. Ele diz: “Dê a vaga à Vera.”"
+     },
+     {
+      "who": "jose",
+      "en": "He said that?",
+      "pt": "Ele disse isso?"
+     },
+     {
+      "who": "arthur",
+      "en": "He says he still has a lot to learn from her.",
+      "pt": "Ele diz que ainda tem muito que aprender com ela."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que Paulo mostrou?",
+     "options": [
+      "Grandeza, ao reconhecer quem merecia mais",
+      "Preguiça de trabalhar",
+      "Medo do tio"
+     ],
+     "answer": "Grandeza, ao reconhecer quem merecia mais",
+     "lang": "pt",
+     "why": "É preciso ser grande para abrir passagem a quem merece."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beatriz",
+      "en": "So Vera is the new manager. And Paulo?",
+      "pt": "Então a Vera é a nova encarregada. E o Paulo?"
+     },
+     {
+      "who": "jose",
+      "en": "Paulo has just earned something, too.",
+      "pt": "O Paulo também acaba de conquistar uma coisa."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What has Paulo earned?",
+     "options": [
+      "His uncle's respect",
+      "A bigger office",
+      "A gold medal"
+     ],
+     "answer": "His uncle's respect",
+     "lang": "en",
+     "why": "Respeito não se herda: conquista-se."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "flavia",
+  "ask": "Congratulations! I heard you got the job.",
+  "askPt": "Parabéns! Ouvi dizer que você conseguiu a vaga.",
+  "model": "Thank you. I have worked hard for it.",
+  "modelPt": "Obrigado. Eu trabalhei muito para isso.",
+  "accept": [
+   "Thank you. I have worked hard for it.",
+   "Thank you, ma'am.",
+   "I'm very happy.",
+   "Hard work pays off."
+  ],
+  "turns": [
+   {
+    "ask": "You have earned it. What is your secret?",
+    "askPt": "Você fez por merecer. Qual é o seu segredo?",
+    "model": "I have never missed a day.",
+    "modelPt": "Eu nunca faltei um dia.",
+    "accept": [
+     "I have never missed a day.",
+     "Effort comes first.",
+     "I practice every day.",
+     "My family has helped me a lot."
+    ]
+   },
+   {
+    "ask": "Shortcuts don't last. What will you do now?",
+    "askPt": "Atalhos não duram. O que você vai fazer agora?",
+    "model": "First, a well-deserved rest!",
+    "modelPt": "Primeiro, um descanso merecido!",
+    "accept": [
+     "First, a well-deserved rest!",
+     "I'm going to take my wife to dinner.",
+     "I will keep working hard.",
+     "I will thank my parents."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w100",
+ "tips": [
+  "r_sound",
+  "final_consonant",
+  "th_voiceless"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que prefere merecer a ganhar.",
+  "presupposition": "Quando você terminar uma tarefa difícil, vai ouvir por dentro: “You have earned it.”",
+  "futurePacing": [
+   "Imagine o dia em que o seu esforço vai ser reconhecido.",
+   "Veja quem está aplaudindo de pé.",
+   "Perceba que o prêmio maior é a pessoa em quem você se tornou."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Você fez por merecer",
+   "objective": "Falar de mérito e de esforço.",
+   "intro": "Quando você concluir esta lição, vai saber elogiar alguém do jeito que essa pessoa merece.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "A friend worked hard and got the job. What do you say?",
+     "options": [
+      "Congratulations! You have earned it.",
+      "Congratulations! You are lucky.",
+      "Congratulations! You have cheated it."
+     ],
+     "answer": "Congratulations! You have earned it.",
+     "explain": "“You have earned it” = você fez por merecer.",
+     "speak": "Congratulations! You have earned it."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Your son wants to copy his homework. What do you teach him?",
+     "options": [
+      "Shortcuts don't last.",
+      "Shortcuts are the best.",
+      "Effort comes last."
+     ],
+     "answer": "Shortcuts don't last.",
+     "explain": "“Shortcuts don't last” = atalhos não duram.",
+     "speak": "Shortcuts don't last."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "A mesma oportunidade",
+   "objective": "Falar de escolhas justas.",
+   "intro": "Quando você explicar uma escolha, vai dizer em inglês em que ela se baseou.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Mérito em inglês",
+     "body": "earn = ganhar com esforço: You have earned it.\nwin = vencer: He won the game.\nget = receber: get a raise.\ndeserve = merecer: She deserves it.\nbased ON = com base em; rewarded FOR = recompensado por.",
+     "examples": [
+      "s1",
+      "s6",
+      "s9"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "earned",
+     "options": [
+      "earned",
+      "earn",
+      "earning"
+     ],
+     "explain": "“Have” + particípio: “earned”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "on",
+     "options": [
+      "on",
+      "in",
+      "at"
+     ],
+     "explain": "“Based on” = com base em."
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "for",
+     "options": [
+      "for",
+      "to",
+      "with"
+     ],
+     "explain": "“Rewarded for” = recompensado por."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Quem recebe o aumento?",
+   "objective": "Achar os detalhes importantes sem ler nada.",
+   "intro": "Quando você fechar os olhos e ouvir, vai perceber que já separa cada palavra.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s7"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Meio sábado",
+   "objective": "Usar as novas expressões dentro de um diálogo real.",
+   "intro": "Quando você chegar à última fala, estas pessoas já vão parecer vizinhas suas.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Dizer as frases do nível em voz alta, sem ler por letras.",
+   "intro": "Quando você imitar a música da frase, e não só as palavras, vai soar muito mais natural.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Earn”, “worth” e “work” têm a mesma vogal enrolada: “ârn”, “uârth”, “uârk”.",
+     "tip": "r_sound"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Vaga de Encarregado",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "How do good companies choose their leaders?",
+     "options": [
+      "Based on merit",
+      "Based in the office",
+      "Based at luck"
+     ],
+     "answer": "Based on merit",
+     "explain": "“Based on” = com base em.",
+     "speak": "Based on merit"
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "missed",
+     "options": [
+      "missed",
+      "miss",
+      "missing"
+     ],
+     "explain": "“Has never” + particípio: “missed”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s9"
+    },
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s10"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

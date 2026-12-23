@@ -1,0 +1,772 @@
+{
+ "id": "L040",
+ "number": 40,
+ "origin": "autoral",
+ "title": "Poupança",
+ "grammar": "A few / a little / enough; passado simples; save for, put aside.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Save some money",
+   "pt": "Guarde um pouco de dinheiro"
+  },
+  {
+   "id": "c2",
+   "en": "A few coins",
+   "pt": "Algumas moedas"
+  },
+  {
+   "id": "c3",
+   "en": "A little every week",
+   "pt": "Um pouco toda semana"
+  },
+  {
+   "id": "c4",
+   "en": "Don't spend it all",
+   "pt": "Não gaste tudo"
+  },
+  {
+   "id": "c5",
+   "en": "Every little bit helps",
+   "pt": "Cada pouquinho ajuda"
+  },
+  {
+   "id": "c6",
+   "en": "Piggy bank",
+   "pt": "Cofrinho",
+   "note": "“Piggy” é porquinho."
+  },
+  {
+   "id": "c7",
+   "en": "Savings account",
+   "pt": "Conta poupança"
+  },
+  {
+   "id": "c8",
+   "en": "A rainy day",
+   "pt": "Um dia de aperto",
+   "note": "Ao pé da letra, “um dia de chuva”: a reserva para imprevistos."
+  },
+  {
+   "id": "c9",
+   "en": "Do we have enough?",
+   "pt": "Nós temos o suficiente?"
+  },
+  {
+   "id": "c10",
+   "en": "It adds up",
+   "pt": "Vai somando"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "jose",
+   "en": "Save some money for a rainy day.",
+   "pt": "Guarde um pouco de dinheiro para um dia de aperto."
+  },
+  {
+   "id": "s2",
+   "who": "cecilia",
+   "en": "There are a few coins in my piggy bank.",
+   "pt": "Há algumas moedas no meu cofrinho."
+  },
+  {
+   "id": "s3",
+   "who": "beatriz",
+   "en": "We put aside a little money every week.",
+   "pt": "Nós separamos um pouco de dinheiro toda semana."
+  },
+  {
+   "id": "s4",
+   "who": "jose",
+   "en": "Don't spend it all on candy.",
+   "pt": "Não gaste tudo em doces."
+  },
+  {
+   "id": "s5",
+   "who": "arthur",
+   "en": "I opened a savings account with my dad.",
+   "pt": "Eu abri uma conta poupança com o meu pai."
+  },
+  {
+   "id": "s6",
+   "who": "beatriz",
+   "en": "Do we have enough for the trip?",
+   "pt": "Nós temos o suficiente para a viagem?"
+  },
+  {
+   "id": "s7",
+   "who": "jose",
+   "en": "Every little bit helps.",
+   "pt": "Cada pouquinho ajuda."
+  },
+  {
+   "id": "s8",
+   "who": "arthur",
+   "en": "Ten cents a day? It adds up!",
+   "pt": "Dez centavos por dia? Vai somando!"
+  },
+  {
+   "id": "s9",
+   "who": "cecilia",
+   "en": "I only have a few dollars, but they are mine.",
+   "pt": "Eu só tenho alguns dólares, mas são meus."
+  },
+  {
+   "id": "s10",
+   "who": "beatriz",
+   "en": "He saves half of his allowance.",
+   "pt": "Ele guarda metade da mesada.",
+   "alt": [
+    "He saves half his allowance."
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Os três potes",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "cecilia",
+     "en": "Dad, why do we have three jars?",
+     "pt": "Papai, por que nós temos três potes?"
+    },
+    {
+     "who": "jose",
+     "en": "One to give, one to save, and one to spend.",
+     "pt": "Um para doar, um para guardar e um para gastar."
+    },
+    {
+     "who": "arthur",
+     "en": "Which one do we fill first?",
+     "pt": "Qual deles nós enchemos primeiro?"
+    },
+    {
+     "who": "jose",
+     "en": "The giving jar. Then we save a little every week.",
+     "pt": "O pote da doação. Depois, guardamos um pouco toda semana."
+    },
+    {
+     "who": "cecilia",
+     "en": "And the spending jar is always hungry!",
+     "pt": "E o pote de gastar está sempre com fome!"
+    },
+    {
+     "who": "jose",
+     "en": "That is why it eats last, my dear.",
+     "pt": "É por isso que ele come por último, minha querida."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "A primeira conta",
+  "lines": [
+   {
+    "who": "beatriz",
+    "en": "So, how was the bank?",
+    "pt": "E então, como foi no banco?"
+   },
+   {
+    "who": "arthur",
+    "en": "Big and quiet! I opened my first savings account.",
+    "pt": "Grande e silencioso! Eu abri a minha primeira conta poupança."
+   },
+   {
+    "who": "beatriz",
+    "en": "How much did you put in?",
+    "pt": "Quanto você colocou?"
+   },
+   {
+    "who": "arthur",
+    "en": "Thirty dollars. I kept five for Cecília's birthday.",
+    "pt": "Trinta dólares. Fiquei com cinco para o aniversário da Cecília."
+   },
+   {
+    "who": "beatriz",
+    "en": "That was kind. Did you sign your name?",
+    "pt": "Que gentil. Você assinou o seu nome?"
+   },
+   {
+    "who": "arthur",
+    "en": "Yes! My hand was shaking, but it looks great.",
+    "pt": "Assinei! A minha mão tremia, mas ficou ótimo."
+   }
+  ],
+  "questions": [
+   {
+    "q": "O que Arthur abriu no banco?",
+    "options": [
+     "Uma conta poupança",
+     "Uma carteira nova",
+     "Um pacote de balas"
+    ],
+    "answer": "Uma conta poupança",
+    "lang": "pt"
+   },
+   {
+    "q": "Quanto ele guardou para o aniversário da irmã?",
+    "options": [
+     "Cinco dólares",
+     "Trinta dólares",
+     "Quinze dólares"
+    ],
+    "answer": "Cinco dólares",
+    "lang": "pt"
+   },
+   {
+    "q": "Como Arthur assinou o nome?",
+    "options": [
+     "Com a mão tremendo",
+     "Com um carimbo",
+     "Com a ajuda do pai"
+    ],
+    "answer": "Com a mão tremendo",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Dia de Chuva",
+  "icon": "🌧️",
+  "cast": [
+   "jose",
+   "arthur",
+   "cecilia",
+   "beatriz"
+  ],
+  "intro": "Cecília guarda moedas “for a rainy day”. Numa noite de tempestade, ela desce a escada com o cofrinho na mão.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "The roof is leaking! Bring a bucket!",
+      "pt": "O telhado está pingando! Tragam um balde!"
+     },
+     {
+      "who": "arthur",
+      "en": "There is water in the kitchen and in the living room!",
+      "pt": "Há água na cozinha e na sala!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que aconteceu com a casa?",
+     "options": [
+      "A chuva entrou pelo telhado",
+      "Um vidro quebrou",
+      "Alguém esqueceu a torneira aberta"
+     ],
+     "answer": "A chuva entrou pelo telhado",
+     "lang": "pt",
+     "why": "“Leaking” é vazar, pingar."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "cecilia",
+      "en": "Dad, it's a rainy day! I can open my piggy bank now!",
+      "pt": "Papai, é dia de chuva! Já posso abrir o meu cofrinho!"
+     },
+     {
+      "who": "jose",
+      "en": "Oh, my dear. Come here.",
+      "pt": "Ah, minha querida. Venha cá."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Por que Cecília desceu com o cofrinho?",
+     "options": [
+      "Entendeu “rainy day” ao pé da letra",
+      "Queria comprar doces",
+      "Estava com medo do escuro"
+     ],
+     "answer": "Entendeu “rainy day” ao pé da letra",
+     "lang": "pt",
+     "why": "Para ela, dia de chuva era chuva mesmo. E ela não estava tão errada!"
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beatriz",
+      "en": "Don't break it! We have enough in our savings account.",
+      "pt": "Não quebre! Nós temos o suficiente na conta poupança."
+     },
+     {
+      "who": "jose",
+      "en": "We save a little every week, for nights like this.",
+      "pt": "Nós guardamos um pouco toda semana, para noites como esta."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete o que José explica: “Every little bit ___.”",
+     "options": [
+      "helps",
+      "spends",
+      "leaks"
+     ],
+     "answer": "helps",
+     "lang": "en",
+     "why": "“Every little bit helps”: cada pouquinho ajuda."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "cecilia",
+      "en": "But I want to help too. Here are a few coins.",
+      "pt": "Mas eu também quero ajudar. Aqui estão algumas moedas."
+     },
+     {
+      "who": "jose",
+      "en": "Then we will buy one new roof tile. Your tile.",
+      "pt": "Então nós vamos comprar uma telha nova. A sua telha."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que José ensinou ao aceitar as moedas?",
+     "options": [
+      "Que a ajuda dela tem valor",
+      "Que o dinheiro dele acabou",
+      "Que criança deve pagar as contas"
+     ],
+     "answer": "Que a ajuda dela tem valor",
+     "lang": "pt",
+     "why": "Aceitar a oferta de quem ama também é uma forma de honrar."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "beatriz",
+  "ask": "What are you saving for?",
+  "askPt": "Para que você está guardando dinheiro?",
+  "model": "I am saving for a trip.",
+  "modelPt": "Estou guardando para uma viagem.",
+  "accept": [
+   "I am saving for a trip.",
+   "I am saving for a house.",
+   "For a rainy day.",
+   "For my children."
+  ],
+  "turns": [
+   {
+    "ask": "How much do you put aside every month?",
+    "askPt": "Quanto você separa todo mês?",
+    "model": "A little, but it adds up.",
+    "modelPt": "Um pouco, mas vai somando.",
+    "accept": [
+     "A little, but it adds up.",
+     "Every little bit helps.",
+     "A few dollars.",
+     "Enough for a rainy day."
+    ]
+   },
+   {
+    "ask": "That is wise. Where do you keep it?",
+    "askPt": "Isso é sábio. Onde você guarda?",
+    "model": "It is in my savings account.",
+    "modelPt": "Está na minha conta poupança.",
+    "accept": [
+     "It is in my savings account.",
+     "In my piggy bank.",
+     "In a savings account.",
+     "At the bank."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w63",
+ "tips": [
+  "short_i",
+  "final_l",
+  "z_between"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que semeia hoje a tranquilidade de amanhã.",
+  "presupposition": "Quando uma moeda cair no pote, você vai ouvir em inglês: “It adds up.”",
+  "futurePacing": [
+   "Imagine um dia difícil daqui a alguns anos.",
+   "Veja você abrindo a reserva que começou pequena.",
+   "Perceba o alívio no rosto de quem você ama."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Moedas que crescem",
+   "objective": "Falar de quantias pequenas.",
+   "intro": "Quando você terminar esta lição, até as moedas do bolso vão ter nome em inglês.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Você achou três moedas no bolso. O que diz?",
+     "options": [
+      "I have a few coins.",
+      "I have a little coins.",
+      "I have much coins."
+     ],
+     "answer": "I have a few coins.",
+     "explain": "Moedas se contam: “a few”.",
+     "speak": "I have a few coins."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Seu filho quer gastar a mesada inteira hoje. O que você diz?",
+     "options": [
+      "Don't spend it all.",
+      "Spend it all.",
+      "It adds up to zero."
+     ],
+     "answer": "Don't spend it all.",
+     "explain": "“Don't spend it all” = não gaste tudo.",
+     "speak": "Don't spend it all."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "O suficiente",
+   "objective": "Usar “enough” e falar de reserva.",
+   "intro": "Quando você disser “for a rainy day”, vai soar como quem aprendeu com o avô.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "A few ou a little?",
+     "body": "a few + o que se conta: a few coins, a few days.\na little + o que não se conta: a little money, a little time.\nenough = o suficiente: enough money, enough chairs.\nsave FOR a trip = guardar para uma viagem.",
+     "examples": [
+      "s2",
+      "s3",
+      "s6"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "few",
+     "options": [
+      "few",
+      "little",
+      "much"
+     ],
+     "explain": "Moedas se contam: “a few coins”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "little",
+     "options": [
+      "little",
+      "few",
+      "many"
+     ],
+     "explain": "Dinheiro não se conta em unidades: “a little money”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "enough",
+     "options": [
+      "enough",
+      "many",
+      "few"
+     ],
+     "explain": "“Enough” = o suficiente."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "A primeira conta",
+   "objective": "Entender uma conversa inteira só pelo ouvido.",
+   "intro": "Quando você ouvir a conversa pela segunda vez, vai entender muito mais do que imagina.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s7"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s10"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Os três potes",
+   "objective": "Acompanhar o diálogo e responder no momento certo.",
+   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.3"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Falar com clareza, palavra por palavra, e conversar em inglês.",
+   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Little” e “bit” têm o i curto, entre o “i” e o “ê”. Em “week”, o i é longo: “uíík”.",
+     "tip": "short_i"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Dia de Chuva",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "O que é “a rainy day” quando o assunto é dinheiro?",
+     "options": [
+      "Um imprevisto",
+      "Um dia sem praia",
+      "O dia do pagamento"
+     ],
+     "answer": "Um imprevisto",
+     "explain": "É a reserva para quando algo dá errado."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "opened",
+     "options": [
+      "opened",
+      "open",
+      "opening"
+     ],
+     "explain": "Já aconteceu: “opened”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

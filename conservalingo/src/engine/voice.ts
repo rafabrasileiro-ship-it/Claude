@@ -11,3 +11,5 @@ export function narrator(text: string): Voice {
 }
 /** Chave de uma palavra solta: sem pontuação e em minúsculas ("Welcome!" → "welcome"). */
 export const wordKey = (w: string) => w.replace(/[.,!?;:"“”()…]/g, '').replace(/’/g, "'").toLowerCase();
+/** Pares do Ouvido Afiado: as duas palavras do par sempre na mesma voz, para o aluno comparar só o som. */
+export const earVoice = (group: string, i: number): Voice => ((i + group.length) % 2 ? 'nm' : 'nf');

@@ -71,7 +71,7 @@ I Você é o tipo de pessoa que ainda para o que está fazendo para olhar uma bo
 J Quando você olhar pela janela, as cores vão aparecer primeiro em inglês.
 F Olhe em volta e escolha três coisas. | Diga a cor de cada uma: “a white wall, a blue cup…” | Sinta o gosto de aprender como criança, sem medo.
 
-=== 22 | w10 | short_i s_cluster j_dg
+=== 22 | w11 | short_i s_cluster j_dg
 G There is / there are com animais; verbos da fazenda: feed, milk, ride; plural irregular: sheep, geese.
 c feed the hens | alimentar as galinhas
 c milk the cow | tirar leite da vaca

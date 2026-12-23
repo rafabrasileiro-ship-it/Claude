@@ -1,1 +1,2143 @@
-[]
+[
+ {
+  "id": "R01",
+  "block": 0,
+  "icon": "🎙️",
+  "title": "O primeiro programa",
+  "intro": "Estreia da Rádio True Lingo! O apresentador é pontual, mas onde está o convidado?",
+  "lines": [
+   {
+    "who": "ayrton",
+    "en": "Good morning! This is True Lingo Radio.",
+    "pt": "Bom dia! Esta é a Rádio True Lingo."
+   },
+   {
+    "who": "helena",
+    "en": "Good morning! I am Helena. I am a teacher.",
+    "pt": "Bom dia! Eu sou a Helena. Sou professora."
+   },
+   {
+    "who": "ayrton",
+    "en": "And I am Ayrton. It is seven o'clock.",
+    "pt": "E eu sou o Ayrton. São sete horas."
+   },
+   {
+    "who": "helena",
+    "en": "Our guest today is Lucas. Where is he?",
+    "pt": "O nosso convidado de hoje é o Lucas. Onde ele está?"
+   },
+   {
+    "who": "ayrton",
+    "en": "He is always on time. Is he sick?",
+    "pt": "Ele é sempre pontual. Ele está doente?"
+   },
+   {
+    "who": "lucas",
+    "en": "Good morning, sir. Good morning, ma'am. I am here.",
+    "pt": "Bom dia, senhor. Bom dia, senhora. Estou aqui."
+   },
+   {
+    "who": "helena",
+    "en": "Lucas! Are you under the table?",
+    "pt": "Lucas! Você está embaixo da mesa?"
+   },
+   {
+    "who": "lucas",
+    "en": "Yes, ma'am. My hat is under the table, too.",
+    "pt": "Sim, senhora. O meu quepe também está embaixo da mesa."
+   },
+   {
+    "who": "ayrton",
+    "en": "You are on time, but your hat is late!",
+    "pt": "Você está na hora, mas o seu quepe está atrasado!"
+   },
+   {
+    "who": "lucas",
+    "en": "Thank you, sir. Now we are ready.",
+    "pt": "Obrigado, senhor. Agora estamos prontos."
+   },
+   {
+    "who": "helena",
+    "en": "Welcome, everyone! We are happy you are here.",
+    "pt": "Bem-vindos, todos! Estamos felizes por vocês estarem aqui."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Que horas são quando o programa começa?",
+    "options": [
+     "Sete horas",
+     "Oito horas",
+     "Nove horas"
+    ],
+    "answer": "Sete horas",
+    "lang": "pt"
+   },
+   {
+    "q": "Onde está o Lucas?",
+    "options": [
+     "Embaixo da mesa",
+     "Na escola",
+     "Em casa"
+    ],
+    "answer": "Embaixo da mesa",
+    "lang": "pt"
+   },
+   {
+    "q": "O que o Lucas foi buscar?",
+    "options": [
+     "O quepe",
+     "O livro",
+     "O relógio"
+    ],
+    "answer": "O quepe",
+    "lang": "pt"
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "block": 1,
+  "icon": "🥚",
+  "title": "O ovo que sumiu",
+  "intro": "O chef Gabriel vai fazer um bolo ao vivo. Havia três ovos na mesa. Agora só há dois...",
+  "lines": [
+   {
+    "who": "gabriel",
+    "en": "Welcome to our kitchen! Today we make a cake.",
+    "pt": "Bem-vindos à nossa cozinha! Hoje vamos fazer um bolo."
+   },
+   {
+    "who": "maria",
+    "en": "There are three eggs on the table.",
+    "pt": "Há três ovos na mesa."
+   },
+   {
+    "who": "gabriel",
+    "en": "There is milk, and there is flour.",
+    "pt": "Há leite e há farinha."
+   },
+   {
+    "who": "davi",
+    "en": "Dad, there are only two eggs now.",
+    "pt": "Pai, agora só há dois ovos."
+   },
+   {
+    "who": "gabriel",
+    "en": "Two? Where is my egg?",
+    "pt": "Dois? Onde está o meu ovo?"
+   },
+   {
+    "who": "liz",
+    "en": "It is in my bed.",
+    "pt": "Está na minha cama."
+   },
+   {
+    "who": "maria",
+    "en": "In your bed, Liz? Why?",
+    "pt": "Na sua cama, Liz? Por quê?"
+   },
+   {
+    "who": "liz",
+    "en": "The egg is cold. There is a baby bird inside.",
+    "pt": "O ovo está com frio. Há um passarinho bebê dentro."
+   },
+   {
+    "who": "davi",
+    "en": "Liz, this egg is from the store!",
+    "pt": "Liz, este ovo é do mercado!"
+   },
+   {
+    "who": "gabriel",
+    "en": "Thank you, Liz. You have a big heart.",
+    "pt": "Obrigado, Liz. Você tem um coração grande."
+   },
+   {
+    "who": "maria",
+    "en": "Our cake has two eggs and a lot of love.",
+    "pt": "O nosso bolo tem dois ovos e muito amor."
+   }
+  ],
+  "questions": [
+   {
+    "q": "O que eles vão fazer?",
+    "options": [
+     "Um bolo",
+     "Uma sopa",
+     "Um pão"
+    ],
+    "answer": "Um bolo",
+    "lang": "pt"
+   },
+   {
+    "q": "Onde está o ovo que sumiu?",
+    "options": [
+     "Na cama da Liz",
+     "Na geladeira",
+     "No jardim"
+    ],
+    "answer": "Na cama da Liz",
+    "lang": "pt"
+   },
+   {
+    "q": "Por que a Liz pegou o ovo?",
+    "options": [
+     "Ela achou que havia um passarinho dentro",
+     "Ela estava com fome",
+     "Ela não gosta de bolo"
+    ],
+    "answer": "Ela achou que havia um passarinho dentro",
+    "lang": "pt"
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "block": 2,
+  "icon": "🐓",
+  "title": "Quem acorda mais cedo?",
+  "intro": "Um concurso ao vivo: quem é o madrugador do dia? A resposta vai surpreender o José.",
+  "lines": [
+   {
+    "who": "jose",
+    "en": "Who gets up early? Call us now!",
+    "pt": "Quem acorda cedo? Ligue para nós agora!"
+   },
+   {
+    "who": "beatriz",
+    "en": "I get up at five thirty, and José at six.",
+    "pt": "Eu acordo às cinco e meia, e o José, às seis."
+   },
+   {
+    "who": "jose",
+    "en": "She always wins. Hello! Who is this?",
+    "pt": "Ela sempre ganha. Alô! Quem fala?"
+   },
+   {
+    "who": "flavia",
+    "en": "This is Flávia. I work on a farm.",
+    "pt": "Aqui é a Flávia. Eu trabalho em uma fazenda."
+   },
+   {
+    "who": "beatriz",
+    "en": "What time do you get up, Flávia?",
+    "pt": "A que horas você acorda, Flávia?"
+   },
+   {
+    "who": "flavia",
+    "en": "I get up at five. We have two hundred cows.",
+    "pt": "Eu acordo às cinco. Nós temos duzentas vacas."
+   },
+   {
+    "who": "rafael",
+    "en": "Excuse me. I get up at four thirty.",
+    "pt": "Com licença. Eu acordo às quatro e meia."
+   },
+   {
+    "who": "jose",
+    "en": "Four thirty! Rafael is our winner!",
+    "pt": "Quatro e meia! O Rafael é o nosso vencedor!"
+   },
+   {
+    "who": "rafael",
+    "en": "No, sir. Our rooster gets up at four.",
+    "pt": "Não, senhor. O nosso galo acorda às quatro."
+   },
+   {
+    "who": "beatriz",
+    "en": "And who wakes up the rooster?",
+    "pt": "E quem acorda o galo?"
+   },
+   {
+    "who": "rafael",
+    "en": "Antonella. She is three, and she never sleeps late.",
+    "pt": "A Antonella. Ela tem três anos e nunca dorme até tarde."
+   },
+   {
+    "who": "jose",
+    "en": "Antonella wins! The prize is a long nap.",
+    "pt": "A Antonella ganhou! O prêmio é uma boa soneca."
+   }
+  ],
+  "questions": [
+   {
+    "q": "A que horas a Beatriz acorda?",
+    "options": [
+     "Às cinco e meia",
+     "Às seis",
+     "Às quatro"
+    ],
+    "answer": "Às cinco e meia",
+    "lang": "pt"
+   },
+   {
+    "q": "Onde a Flávia trabalha?",
+    "options": [
+     "Em uma fazenda",
+     "Em um hospital",
+     "Em uma escola"
+    ],
+    "answer": "Em uma fazenda",
+    "lang": "pt"
+   },
+   {
+    "q": "Quem acorda primeiro de todos?",
+    "options": [
+     "A Antonella",
+     "O Rafael",
+     "O galo"
+    ],
+    "answer": "A Antonella",
+    "lang": "pt"
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "block": 3,
+  "icon": "🚦",
+  "title": "Perdido no centro",
+  "intro": "O programa ajuda motoristas perdidos. O primeiro a ligar é alguém que constrói estradas!",
+  "lines": [
+   {
+    "who": "beto",
+    "en": "Good afternoon! Today we help drivers in the city.",
+    "pt": "Boa tarde! Hoje ajudamos motoristas na cidade."
+   },
+   {
+    "who": "clara",
+    "en": "Hello! Where are you?",
+    "pt": "Alô! Onde você está?"
+   },
+   {
+    "who": "ayrton",
+    "en": "I am next to the bank. I am lost.",
+    "pt": "Estou ao lado do banco. Estou perdido."
+   },
+   {
+    "who": "beto",
+    "en": "Ayrton, is that you? You build roads!",
+    "pt": "Ayrton, é você? Você constrói estradas!"
+   },
+   {
+    "who": "ayrton",
+    "en": "Yes, but this street is new.",
+    "pt": "Sim, mas esta rua é nova."
+   },
+   {
+    "who": "clara",
+    "en": "Go straight and turn left at the church.",
+    "pt": "Siga em frente e vire à esquerda na igreja."
+   },
+   {
+    "who": "ayrton",
+    "en": "I am at the church. Now what?",
+    "pt": "Estou na igreja. E agora?"
+   },
+   {
+    "who": "lucas",
+    "en": "Stop, sir! You must not turn here. It is closed.",
+    "pt": "Pare, senhor! Não é permitido virar aqui. Está fechado."
+   },
+   {
+    "who": "ayrton",
+    "en": "Good afternoon, officer. Can you help me?",
+    "pt": "Boa tarde, oficial. O senhor pode me ajudar?"
+   },
+   {
+    "who": "lucas",
+    "en": "Yes, sir. Look up. Can you see the flag?",
+    "pt": "Sim, senhor. Olhe para cima. Consegue ver a bandeira?"
+   },
+   {
+    "who": "ayrton",
+    "en": "Yes, I can! It is next to the park.",
+    "pt": "Sim, consigo! Ela fica ao lado do parque."
+   },
+   {
+    "who": "lucas",
+    "en": "Follow the flag, and you are home.",
+    "pt": "Siga a bandeira e o senhor chega em casa."
+   },
+   {
+    "who": "beto",
+    "en": "Dear friends, the flag is our best map!",
+    "pt": "Queridos amigos, a bandeira é o nosso melhor mapa!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Onde o Ayrton está no começo?",
+    "options": [
+     "Ao lado do banco",
+     "Atrás da escola",
+     "Dentro do hospital"
+    ],
+    "answer": "Ao lado do banco",
+    "lang": "pt"
+   },
+   {
+    "q": "Por que ele não pode virar ali?",
+    "options": [
+     "A rua está fechada",
+     "O carro quebrou",
+     "Já é noite"
+    ],
+    "answer": "A rua está fechada",
+    "lang": "pt"
+   },
+   {
+    "q": "O que ele deve seguir?",
+    "options": [
+     "A bandeira",
+     "O ônibus",
+     "O rio"
+    ],
+    "answer": "A bandeira",
+    "lang": "pt"
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "block": 4,
+  "icon": "🐸",
+  "title": "Adivinhe o animal",
+  "intro": "Hora das crianças: charadas de animais. A última é a mais difícil de todas!",
+  "lines": [
+   {
+    "who": "miguel",
+    "en": "Hello, kids! Let's play. Guess the animal!",
+    "pt": "Olá, crianças! Vamos brincar. Adivinhem o animal!"
+   },
+   {
+    "who": "heloisa",
+    "en": "It is big and gray.",
+    "pt": "Ele é grande e cinza."
+   },
+   {
+    "who": "gael",
+    "en": "Is it an elephant?",
+    "pt": "É um elefante?"
+   },
+   {
+    "who": "miguel",
+    "en": "Yes! Very good! Next one.",
+    "pt": "Sim! Muito bem! Próximo."
+   },
+   {
+    "who": "cecilia",
+    "en": "It is green, and it can jump.",
+    "pt": "Ele é verde e sabe pular."
+   },
+   {
+    "who": "gael",
+    "en": "I know! It is a frog!",
+    "pt": "Eu sei! É um sapo!"
+   },
+   {
+    "who": "cecilia",
+    "en": "Right! Now it is your turn, Noah.",
+    "pt": "Certo! Agora é a sua vez, Noah."
+   },
+   {
+    "who": "noah",
+    "en": "It is brown, it has four legs, and it sleeps.",
+    "pt": "Ele é marrom, tem quatro patas e dorme."
+   },
+   {
+    "who": "arthur",
+    "en": "A dog? A horse? A cow?",
+    "pt": "Um cachorro? Um cavalo? Uma vaca?"
+   },
+   {
+    "who": "noah",
+    "en": "No! It is my dad's old chair!",
+    "pt": "Não! É a cadeira velha do meu pai!"
+   },
+   {
+    "who": "heloisa",
+    "en": "A chair is not an animal! And it can't sleep!",
+    "pt": "Cadeira não é animal! E não sabe dormir!"
+   },
+   {
+    "who": "noah",
+    "en": "But my dad sleeps there every day.",
+    "pt": "Mas o meu pai dorme lá todos os dias."
+   },
+   {
+    "who": "miguel",
+    "en": "Be kind to animals, kids. And to old chairs!",
+    "pt": "Sejam gentis com os animais, crianças. E com as cadeiras velhas!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Qual é o primeiro animal?",
+    "options": [
+     "Um elefante",
+     "Um cavalo",
+     "Um sapo"
+    ],
+    "answer": "Um elefante",
+    "lang": "pt"
+   },
+   {
+    "q": "O que o animal verde sabe fazer?",
+    "options": [
+     "Pular",
+     "Voar",
+     "Cantar"
+    ],
+    "answer": "Pular",
+    "lang": "pt"
+   },
+   {
+    "q": "Qual é a resposta da charada do Noah?",
+    "options": [
+     "A cadeira do pai dele",
+     "O cachorro",
+     "A vaca"
+    ],
+    "answer": "A cadeira do pai dele",
+    "lang": "pt"
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "block": 5,
+  "icon": "📻",
+  "title": "O rádio do avô",
+  "intro": "Uma lembrança de domingo: na noite em que o rádio parou, a história não parou.",
+  "lines": [
+   {
+    "who": "beto",
+    "en": "Good evening, friends. Tonight we remember old Sundays.",
+    "pt": "Boa noite, amigos. Hoje vamos lembrar os domingos de antigamente."
+   },
+   {
+    "who": "clara",
+    "en": "When I was a girl, we had lunch at my grandmother's house.",
+    "pt": "Quando eu era menina, nós almoçávamos na casa da minha avó."
+   },
+   {
+    "who": "beto",
+    "en": "My grandfather had a big radio in the living room.",
+    "pt": "O meu avô tinha um rádio grande na sala."
+   },
+   {
+    "who": "gael",
+    "en": "Dad, did it have pictures?",
+    "pt": "Pai, ele tinha imagens?"
+   },
+   {
+    "who": "beto",
+    "en": "No, son. We made the pictures in our heads.",
+    "pt": "Não, filho. Nós fazíamos as imagens na cabeça."
+   },
+   {
+    "who": "clara",
+    "en": "What did you listen to?",
+    "pt": "O que vocês ouviam?"
+   },
+   {
+    "who": "beto",
+    "en": "We listened to stories. One night, the radio stopped.",
+    "pt": "Nós ouvíamos histórias. Uma noite, o rádio parou."
+   },
+   {
+    "who": "gael",
+    "en": "Oh, no! What did your grandfather do?",
+    "pt": "Ah, não! O que o seu avô fez?"
+   },
+   {
+    "who": "beto",
+    "en": "He opened it, closed it, and told us the end himself.",
+    "pt": "Ele abriu, fechou e nos contou o final ele mesmo."
+   },
+   {
+    "who": "clara",
+    "en": "Did he know the end?",
+    "pt": "Ele sabia o final?"
+   },
+   {
+    "who": "beto",
+    "en": "No, he didn't. But his story was better!",
+    "pt": "Não sabia. Mas a história dele era melhor!"
+   },
+   {
+    "who": "gael",
+    "en": "Dad, turn off the radio and tell us that story.",
+    "pt": "Pai, desligue o rádio e conte essa história para nós."
+   },
+   {
+    "who": "beto",
+    "en": "Good night, friends. I have work to do!",
+    "pt": "Boa noite, amigos. Eu tenho trabalho a fazer!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Onde ficava o rádio do avô?",
+    "options": [
+     "Na sala",
+     "Na cozinha",
+     "No quintal"
+    ],
+    "answer": "Na sala",
+    "lang": "pt"
+   },
+   {
+    "q": "O que aconteceu uma noite?",
+    "options": [
+     "O rádio parou",
+     "A luz acabou",
+     "O avô dormiu"
+    ],
+    "answer": "O rádio parou",
+    "lang": "pt"
+   },
+   {
+    "q": "Quem contou o final da história?",
+    "options": [
+     "O avô",
+     "O rádio",
+     "O vizinho"
+    ],
+    "answer": "O avô",
+    "lang": "pt"
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "block": 6,
+  "icon": "🌉",
+  "title": "A ponte de brinquedo",
+  "intro": "Miguel tinha pressa e a cola ainda estava secando. Qual foi a palavra que salvou a ponte?",
+  "lines": [
+   {
+    "who": "helena",
+    "en": "Welcome back. Our word today is patience.",
+    "pt": "Bem-vindos de volta. A nossa palavra de hoje é paciência."
+   },
+   {
+    "who": "ayrton",
+    "en": "Last night, Miguel and I were building a toy bridge.",
+    "pt": "Ontem à noite, o Miguel e eu estávamos construindo uma ponte de brinquedo."
+   },
+   {
+    "who": "miguel",
+    "en": "The glue was drying, but I was in a hurry.",
+    "pt": "A cola estava secando, mas eu estava com pressa."
+   },
+   {
+    "who": "helena",
+    "en": "So, what happened?",
+    "pt": "E então, o que aconteceu?"
+   },
+   {
+    "who": "miguel",
+    "en": "I put a toy truck on it, and the bridge fell.",
+    "pt": "Eu coloquei um caminhão de brinquedo em cima, e a ponte caiu."
+   },
+   {
+    "who": "ayrton",
+    "en": "He was sad, but he didn't give up.",
+    "pt": "Ele ficou triste, mas não desistiu."
+   },
+   {
+    "who": "miguel",
+    "en": "We started again because Dad said one word.",
+    "pt": "Nós recomeçamos porque o papai disse uma palavra."
+   },
+   {
+    "who": "helena",
+    "en": "Was it patience?",
+    "pt": "Foi paciência?"
+   },
+   {
+    "who": "miguel",
+    "en": "No, Mom. It was tomorrow!",
+    "pt": "Não, mãe. Foi amanhã!"
+   },
+   {
+    "who": "heloisa",
+    "en": "Is the bridge ready now?",
+    "pt": "A ponte já está pronta?"
+   },
+   {
+    "who": "miguel",
+    "en": "Yes! It was drying while I was sleeping.",
+    "pt": "Sim! Ela estava secando enquanto eu dormia."
+   },
+   {
+    "who": "ayrton",
+    "en": "This morning, it held ten toy trucks.",
+    "pt": "Hoje de manhã, ela aguentou dez caminhões de brinquedo."
+   },
+   {
+    "who": "helena",
+    "en": "Strong things need time, dear friends.",
+    "pt": "Coisas fortes precisam de tempo, queridos amigos."
+   }
+  ],
+  "questions": [
+   {
+    "q": "O que o Miguel e o pai estavam construindo?",
+    "options": [
+     "Uma ponte de brinquedo",
+     "Um barco",
+     "Uma casinha"
+    ],
+    "answer": "Uma ponte de brinquedo",
+    "lang": "pt"
+   },
+   {
+    "q": "Por que a ponte caiu?",
+    "options": [
+     "A cola ainda estava secando",
+     "A Heloísa pisou nela",
+     "O vento derrubou"
+    ],
+    "answer": "A cola ainda estava secando",
+    "lang": "pt"
+   },
+   {
+    "q": "Qual foi a palavra do pai?",
+    "options": [
+     "Amanhã",
+     "Paciência",
+     "Cuidado"
+    ],
+    "answer": "Amanhã",
+    "lang": "pt"
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "block": 7,
+  "icon": "🪙",
+  "title": "O pote de moedas",
+  "intro": "Arthur e Cecília explicam ao vivo o que vão fazer com o dinheiro deles. José aprende uma lição.",
+  "lines": [
+   {
+    "who": "jose",
+    "en": "Today, two young experts are going to talk about money.",
+    "pt": "Hoje, dois jovens especialistas vão falar sobre dinheiro."
+   },
+   {
+    "who": "beatriz",
+    "en": "Arthur, how much money do you have in your jar?",
+    "pt": "Arthur, quanto dinheiro você tem no seu pote?"
+   },
+   {
+    "who": "arthur",
+    "en": "I have forty dollars. I'm going to buy a bicycle.",
+    "pt": "Eu tenho quarenta dólares. Vou comprar uma bicicleta."
+   },
+   {
+    "who": "jose",
+    "en": "How much does the bicycle cost?",
+    "pt": "Quanto custa a bicicleta?"
+   },
+   {
+    "who": "arthur",
+    "en": "One hundred dollars, so I'm going to wash cars.",
+    "pt": "Cem dólares, então eu vou lavar carros."
+   },
+   {
+    "who": "beatriz",
+    "en": "And you, Cecília? How many coins do you have?",
+    "pt": "E você, Cecília? Quantas moedas você tem?"
+   },
+   {
+    "who": "cecilia",
+    "en": "I had many coins, but I gave some to the church.",
+    "pt": "Eu tinha muitas moedas, mas dei algumas para a igreja."
+   },
+   {
+    "who": "jose",
+    "en": "Will you have enough for your new doll?",
+    "pt": "Você vai ter o suficiente para a sua boneca nova?"
+   },
+   {
+    "who": "cecilia",
+    "en": "Not this month. But the doll will wait for me.",
+    "pt": "Este mês, não. Mas a boneca vai esperar por mim."
+   },
+   {
+    "who": "arthur",
+    "en": "I'll wash one more car, for her doll.",
+    "pt": "Eu vou lavar mais um carro, para a boneca dela."
+   },
+   {
+    "who": "jose",
+    "en": "My friends, that is the best investment of the day!",
+    "pt": "Meus amigos, esse é o melhor investimento do dia!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Quanto custa a bicicleta?",
+    "options": [
+     "Cem dólares",
+     "Quarenta dólares",
+     "Sessenta dólares"
+    ],
+    "answer": "Cem dólares",
+    "lang": "pt"
+   },
+   {
+    "q": "Para quem a Cecília deu algumas moedas?",
+    "options": [
+     "Para a igreja",
+     "Para o Arthur",
+     "Para a escola"
+    ],
+    "answer": "Para a igreja",
+    "lang": "pt"
+   },
+   {
+    "q": "Como o Arthur vai ajudar a irmã?",
+    "options": [
+     "Lavando mais um carro",
+     "Emprestando a bicicleta",
+     "Vendendo a boneca"
+    ],
+    "answer": "Lavando mais um carro",
+    "lang": "pt"
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "block": 8,
+  "icon": "🍰",
+  "title": "O bolo sem nome",
+  "intro": "Concurso de bolos na vizinhança. O melhor de todos não tem dono, mas tem um bilhete.",
+  "lines": [
+   {
+    "who": "maria",
+    "en": "Live from our street, this is the neighborhood cake contest!",
+    "pt": "Ao vivo da nossa rua, este é o concurso de bolos da vizinhança!"
+   },
+   {
+    "who": "gabriel",
+    "en": "I'm a chef, so I can't enter. I'm only the judge.",
+    "pt": "Eu sou chef, então não posso concorrer. Sou só o juiz."
+   },
+   {
+    "who": "alice",
+    "en": "My cake is smaller than the others, but it's sweeter.",
+    "pt": "O meu bolo é menor que os outros, mas é mais doce."
+   },
+   {
+    "who": "lucas",
+    "en": "Mine is the tallest. It's also the heaviest.",
+    "pt": "O meu é o mais alto. Também é o mais pesado."
+   },
+   {
+    "who": "gabriel",
+    "en": "Lucas, is this a cake or a brick?",
+    "pt": "Lucas, isto é um bolo ou um tijolo?"
+   },
+   {
+    "who": "lucas",
+    "en": "It's stronger than a brick, sir.",
+    "pt": "É mais forte que um tijolo, senhor."
+   },
+   {
+    "who": "maria",
+    "en": "And whose cake is that, next to the window?",
+    "pt": "E de quem é aquele bolo, ao lado da janela?"
+   },
+   {
+    "who": "gabriel",
+    "en": "It has no name. It's simple, but it's the best!",
+    "pt": "Não tem nome. É simples, mas é o melhor!"
+   },
+   {
+    "who": "alice",
+    "en": "Look under the plate. There's a note.",
+    "pt": "Olhem embaixo do prato. Há um bilhete."
+   },
+   {
+    "who": "maria",
+    "en": "It says, \"For the new neighbors, with love.\"",
+    "pt": "Ele diz: \"Para os novos vizinhos, com amor.\""
+   },
+   {
+    "who": "gabriel",
+    "en": "Then we can't eat it. It belongs to them.",
+    "pt": "Então não podemos comer. Ele pertence a eles."
+   },
+   {
+    "who": "lucas",
+    "en": "Let's take it to them. My cake can hold the door open!",
+    "pt": "Vamos levar para eles. O meu bolo pode segurar a porta aberta!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Por que o Gabriel não pode concorrer?",
+    "options": [
+     "Porque ele é chef",
+     "Porque ele está doente",
+     "Porque ele chegou tarde"
+    ],
+    "answer": "Porque ele é chef",
+    "lang": "pt"
+   },
+   {
+    "q": "Como é o bolo do Lucas?",
+    "options": [
+     "Alto e pesado",
+     "Pequeno e doce",
+     "Simples e leve"
+    ],
+    "answer": "Alto e pesado",
+    "lang": "pt"
+   },
+   {
+    "q": "Para quem era o melhor bolo?",
+    "options": [
+     "Para os novos vizinhos",
+     "Para o juiz",
+     "Para a Alice"
+    ],
+    "answer": "Para os novos vizinhos",
+    "lang": "pt"
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "block": 9,
+  "icon": "🤝",
+  "title": "Um aperto de mão",
+  "intro": "Uma entrevista sobre negócios. O que vale mais: o dobro do dinheiro ou a palavra dada?",
+  "lines": [
+   {
+    "who": "beatriz",
+    "en": "Good morning. Our guest has run a farm business for twelve years.",
+    "pt": "Bom dia. A nossa convidada administra um negócio rural há doze anos."
+   },
+   {
+    "who": "flavia",
+    "en": "Thank you for having me. I've brought you some cheese.",
+    "pt": "Obrigada pelo convite. Eu trouxe um queijo para vocês."
+   },
+   {
+    "who": "jose",
+    "en": "Flávia, what is the hardest deal you have ever made?",
+    "pt": "Flávia, qual foi o negócio mais difícil que você já fez?"
+   },
+   {
+    "who": "flavia",
+    "en": "A buyer offered me double for corn that was already promised to a neighbor.",
+    "pt": "Um comprador me ofereceu o dobro por um milho já prometido a um vizinho."
+   },
+   {
+    "who": "jose",
+    "en": "Double! Was there a signed contract with the neighbor?",
+    "pt": "O dobro! Havia um contrato assinado com o vizinho?"
+   },
+   {
+    "who": "flavia",
+    "en": "No, there wasn't. There was only a handshake.",
+    "pt": "Não havia. Havia apenas um aperto de mão."
+   },
+   {
+    "who": "beatriz",
+    "en": "So you could sell it to someone else.",
+    "pt": "Então você podia vender para outra pessoa."
+   },
+   {
+    "who": "flavia",
+    "en": "I could, but I wouldn't. My word is worth more than corn.",
+    "pt": "Eu podia, mas não venderia. A minha palavra vale mais do que milho."
+   },
+   {
+    "who": "jose",
+    "en": "Have you ever regretted it?",
+    "pt": "Você já se arrependeu?"
+   },
+   {
+    "who": "flavia",
+    "en": "Never. That neighbor has sent me customers ever since.",
+    "pt": "Nunca. Aquele vizinho me manda clientes desde então."
+   },
+   {
+    "who": "beatriz",
+    "en": "Could you give our listeners some advice?",
+    "pt": "Você poderia dar um conselho aos nossos ouvintes?"
+   },
+   {
+    "who": "flavia",
+    "en": "Keep small promises, and people will trust you with big ones.",
+    "pt": "Cumpra as promessas pequenas, e as pessoas confiarão as grandes a você."
+   },
+   {
+    "who": "jose",
+    "en": "And bring cheese to every interview!",
+    "pt": "E leve queijo a toda entrevista!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What did the buyer offer Flávia?",
+    "options": [
+     "Double the price",
+     "A new farm",
+     "A signed contract"
+    ],
+    "answer": "Double the price",
+    "lang": "en"
+   },
+   {
+    "q": "What did she have with the neighbor?",
+    "options": [
+     "Only a handshake",
+     "A written contract",
+     "A bank loan"
+    ],
+    "answer": "Only a handshake",
+    "lang": "en"
+   },
+   {
+    "q": "What has the neighbor done since then?",
+    "options": [
+     "He has sent her customers",
+     "He has sold her cheese",
+     "He has moved away"
+    ],
+    "answer": "He has sent her customers",
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "block": 10,
+  "icon": "🕰️",
+  "title": "A máquina do tempo",
+  "intro": "Que invenção mudou o mundo mais do que qualquer exército? Gael acha que sabe a resposta.",
+  "lines": [
+   {
+    "who": "beto",
+    "en": "Welcome to Time Machine, the history show for curious families.",
+    "pt": "Bem-vindos à Máquina do Tempo, o programa de história para famílias curiosas."
+   },
+   {
+    "who": "clara",
+    "en": "What invention has changed the world more than any army?",
+    "pt": "Que invenção mudou o mundo mais do que qualquer exército?"
+   },
+   {
+    "who": "gael",
+    "en": "Is it the airplane? Is it the phone?",
+    "pt": "É o avião? É o telefone?"
+   },
+   {
+    "who": "beto",
+    "en": "Good guesses, but this machine is much older.",
+    "pt": "Bons palpites, mas esta máquina é muito mais antiga."
+   },
+   {
+    "who": "clara",
+    "en": "In the fifteenth century, a German craftsman built a press with metal letters.",
+    "pt": "No século quinze, um artesão alemão construiu uma prensa com letras de metal."
+   },
+   {
+    "who": "gael",
+    "en": "Gutenberg! We read about him at school.",
+    "pt": "Gutenberg! Nós lemos sobre ele na escola."
+   },
+   {
+    "who": "beto",
+    "en": "Before him, monks copied books by hand, so books were rare.",
+    "pt": "Antes dele, monges copiavam os livros à mão, por isso os livros eram raros."
+   },
+   {
+    "who": "clara",
+    "en": "His most famous book was the Bible.",
+    "pt": "O livro mais famoso dele foi a Bíblia."
+   },
+   {
+    "who": "gael",
+    "en": "Have you ever seen one of those Bibles, Dad?",
+    "pt": "Você já viu uma dessas Bíblias, pai?"
+   },
+   {
+    "who": "beto",
+    "en": "Yes, I have. I saw one in a museum, and I almost forgot to breathe.",
+    "pt": "Já, sim. Eu vi uma em um museu e quase esqueci de respirar."
+   },
+   {
+    "who": "clara",
+    "en": "Because of that press, ordinary families have learned to read.",
+    "pt": "Por causa daquela prensa, famílias comuns aprenderam a ler."
+   },
+   {
+    "who": "gael",
+    "en": "So every book on my shelf is a small miracle.",
+    "pt": "Então todo livro na minha estante é um pequeno milagre."
+   },
+   {
+    "who": "beto",
+    "en": "It is, son. Turn off the radio and open one.",
+    "pt": "É, sim, filho. Desligue o rádio e abra um."
+   }
+  ],
+  "questions": [
+   {
+    "q": "When did the craftsman build his press?",
+    "options": [
+     "In the fifteenth century",
+     "In the tenth century",
+     "In the nineteenth century"
+    ],
+    "answer": "In the fifteenth century",
+    "lang": "en"
+   },
+   {
+    "q": "Why were books rare before him?",
+    "options": [
+     "Monks copied them by hand",
+     "Nobody wanted them",
+     "They were made of metal"
+    ],
+    "answer": "Monks copied them by hand",
+    "lang": "en"
+   },
+   {
+    "q": "Where did Beto see one of those Bibles?",
+    "options": [
+     "In a museum",
+     "At school",
+     "On a shelf at home"
+    ],
+    "answer": "In a museum",
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "block": 11,
+  "icon": "🔨",
+  "title": "O balanço quebrado",
+  "intro": "Ao vivo da reunião da cidade: o parque precisa de conserto. Escrever uma carta ou levar o martelo?",
+  "lines": [
+   {
+    "who": "alice",
+    "en": "Tonight we are live from the town meeting. The topic is the park.",
+    "pt": "Hoje estamos ao vivo da reunião da cidade. O assunto é o parque."
+   },
+   {
+    "who": "lucas",
+    "en": "The swings are broken, and nobody has fixed them.",
+    "pt": "Os balanços estão quebrados, e ninguém consertou."
+   },
+   {
+    "who": "alice",
+    "en": "If we write to the mayor, he will read our letter.",
+    "pt": "Se escrevermos ao prefeito, ele lerá a nossa carta."
+   },
+   {
+    "who": "lucas",
+    "en": "He should. But a letter won't hold a hammer.",
+    "pt": "Ele deveria. Mas uma carta não segura um martelo."
+   },
+   {
+    "who": "alice",
+    "en": "So what would you do if you were the mayor?",
+    "pt": "Então o que você faria se fosse o prefeito?"
+   },
+   {
+    "who": "lucas",
+    "en": "If I were the mayor, I would call the fathers on my street.",
+    "pt": "Se eu fosse o prefeito, chamaria os pais da minha rua."
+   },
+   {
+    "who": "theo",
+    "en": "Dad, you don't have to be the mayor to call them!",
+    "pt": "Pai, você não precisa ser o prefeito para chamá-los!"
+   },
+   {
+    "who": "alice",
+    "en": "Friends, that was Theo, our youngest citizen.",
+    "pt": "Amigos, esse foi o Theo, o nosso cidadão mais jovem."
+   },
+   {
+    "who": "lucas",
+    "en": "He's right. If ten neighbors come on Saturday, we will finish by noon.",
+    "pt": "Ele tem razão. Se dez vizinhos vierem no sábado, terminaremos até o meio-dia."
+   },
+   {
+    "who": "alice",
+    "en": "We must ask for permission first. That's the law.",
+    "pt": "Precisamos pedir autorização primeiro. É a lei."
+   },
+   {
+    "who": "lucas",
+    "en": "Of course. We ought to do the right thing in the right way.",
+    "pt": "Claro. Devemos fazer a coisa certa do jeito certo."
+   },
+   {
+    "who": "theo",
+    "en": "If you bring the hammer, I'll bring the lemonade!",
+    "pt": "Se você levar o martelo, eu levo a limonada!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What is broken in the park?",
+    "options": [
+     "The swings",
+     "The gate",
+     "The lights"
+    ],
+    "answer": "The swings",
+    "lang": "en"
+   },
+   {
+    "q": "What would Lucas do if he were the mayor?",
+    "options": [
+     "Call the fathers on his street",
+     "Write a long letter",
+     "Close the park"
+    ],
+    "answer": "Call the fathers on his street",
+    "lang": "en"
+   },
+   {
+    "q": "What must they do before the work?",
+    "options": [
+     "Ask for permission",
+     "Buy lemonade",
+     "Elect a new mayor"
+    ],
+    "answer": "Ask for permission",
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "block": 12,
+  "icon": "🌧️",
+  "title": "O joelho do vovô",
+  "intro": "A previsão do tempo da fazenda: o satélite diz uma coisa, o joelho do vovô diz outra. Quem acerta?",
+  "lines": [
+   {
+    "who": "rafael",
+    "en": "Good evening, farmers. Here is the weather report.",
+    "pt": "Boa noite, agricultores. Aqui está a previsão do tempo."
+   },
+   {
+    "who": "flavia",
+    "en": "This time tomorrow, heavy rain will be falling on the valley.",
+    "pt": "Amanhã a esta hora, uma chuva forte estará caindo no vale."
+   },
+   {
+    "who": "rafael",
+    "en": "So don't plant tonight. Check your drains first.",
+    "pt": "Então não plantem hoje à noite. Primeiro, verifiquem os drenos."
+   },
+   {
+    "who": "flavia",
+    "en": "Our sensors show that the soil is already wet.",
+    "pt": "Os nossos sensores mostram que o solo já está molhado."
+   },
+   {
+    "who": "noah",
+    "en": "Mom, Grandpa's knee says the same thing!",
+    "pt": "Mãe, o joelho do vovô diz a mesma coisa!"
+   },
+   {
+    "who": "rafael",
+    "en": "Friends, my father's knee has never been wrong.",
+    "pt": "Amigos, o joelho do meu pai nunca errou."
+   },
+   {
+    "who": "flavia",
+    "en": "The satellite says six o'clock. What does the knee say?",
+    "pt": "O satélite diz seis horas. O que diz o joelho?"
+   },
+   {
+    "who": "noah",
+    "en": "Grandpa says five thirty, so bring in the laundry!",
+    "pt": "O vovô diz cinco e meia, então recolham a roupa!"
+   },
+   {
+    "who": "rafael",
+    "en": "First we measure, and then we listen to experience.",
+    "pt": "Primeiro medimos, e depois ouvimos a experiência."
+   },
+   {
+    "who": "flavia",
+    "en": "Next week we will be harvesting the corn, as long as the ground is dry.",
+    "pt": "Na semana que vem estaremos colhendo o milho, desde que o chão esteja seco."
+   },
+   {
+    "who": "noah",
+    "en": "And if it isn't dry?",
+    "pt": "E se não estiver seco?"
+   },
+   {
+    "who": "rafael",
+    "en": "Then we will be fixing the tractor. There is always work on a farm.",
+    "pt": "Então estaremos consertando o trator. Sempre há trabalho em uma fazenda."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What will be happening tomorrow at this time?",
+    "options": [
+     "Heavy rain will be falling",
+     "They will be harvesting corn",
+     "The tractor will be leaving"
+    ],
+    "answer": "Heavy rain will be falling",
+    "lang": "en"
+   },
+   {
+    "q": "What else predicts the rain?",
+    "options": [
+     "Grandpa's knee",
+     "The neighbor's dog",
+     "The church bell"
+    ],
+    "answer": "Grandpa's knee",
+    "lang": "en"
+   },
+   {
+    "q": "What will they do if the ground isn't dry?",
+    "options": [
+     "Fix the tractor",
+     "Plant more corn",
+     "Move to the city"
+    ],
+    "answer": "Fix the tractor",
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "id": "R14",
+  "block": 13,
+  "icon": "🐐",
+  "title": "O caso do portão",
+  "intro": "Um portão foi quebrado e um menino foi acusado. Alice e Lucas examinam as provas.",
+  "lines": [
+   {
+    "who": "alice",
+    "en": "Good evening. Tonight's case was reported by our own neighbors.",
+    "pt": "Boa noite. O caso de hoje foi relatado pelos nossos próprios vizinhos."
+   },
+   {
+    "who": "lucas",
+    "en": "A wooden gate was broken on Friday night, and a boy was accused.",
+    "pt": "Um portão de madeira foi quebrado na sexta à noite, e um menino foi acusado."
+   },
+   {
+    "who": "alice",
+    "en": "The owner said that he had seen the boy running away.",
+    "pt": "O dono disse que tinha visto o menino fugindo."
+   },
+   {
+    "who": "lucas",
+    "en": "And the boy told us that he had been chasing a loose dog.",
+    "pt": "E o menino nos contou que estava correndo atrás de um cachorro solto."
+   },
+   {
+    "who": "alice",
+    "en": "In law, a person is presumed innocent until guilt is proven.",
+    "pt": "No Direito, uma pessoa é considerada inocente até que a culpa seja provada."
+   },
+   {
+    "who": "lucas",
+    "en": "So the gate was examined. Two deep marks were found near the bottom.",
+    "pt": "Então o portão foi examinado. Duas marcas fundas foram encontradas perto da base."
+   },
+   {
+    "who": "alice",
+    "en": "They hadn't been made by a boy. They had been made by horns.",
+    "pt": "Elas não tinham sido feitas por um menino. Tinham sido feitas por chifres."
+   },
+   {
+    "who": "lucas",
+    "en": "The owner was asked whether he kept any animals.",
+    "pt": "Perguntaram ao dono se ele criava algum animal."
+   },
+   {
+    "who": "alice",
+    "en": "He admitted that his goat had been missing since Friday.",
+    "pt": "Ele admitiu que a cabra dele estava sumida desde sexta-feira."
+   },
+   {
+    "who": "lucas",
+    "en": "An apology was offered before the judge could even speak.",
+    "pt": "Um pedido de desculpas foi feito antes mesmo de o juiz falar."
+   },
+   {
+    "who": "alice",
+    "en": "Remember, friends: a good name can be broken faster than a gate.",
+    "pt": "Lembrem-se, amigos: um bom nome pode ser quebrado mais rápido do que um portão."
+   },
+   {
+    "who": "lucas",
+    "en": "And the goat? She was found in the boy's garden, eating roses.",
+    "pt": "E a cabra? Ela foi encontrada no jardim do menino, comendo rosas."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What was the boy accused of?",
+    "options": [
+     "Breaking a gate",
+     "Stealing a dog",
+     "Losing a goat"
+    ],
+    "answer": "Breaking a gate",
+    "lang": "en"
+   },
+   {
+    "q": "What was found near the bottom of the gate?",
+    "options": [
+     "Marks made by horns",
+     "The boy's shoes",
+     "A broken key"
+    ],
+    "answer": "Marks made by horns",
+    "lang": "en"
+   },
+   {
+    "q": "What is the lesson of the case?",
+    "options": [
+     "Don't accuse anyone without proof",
+     "Always lock the gate",
+     "Never run at night"
+    ],
+    "answer": "Don't accuse anyone without proof",
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "id": "R15",
+  "block": 14,
+  "icon": "📐",
+  "title": "A viga cansada",
+  "intro": "O engenheiro Ayrton conta o erro que quase cometeu e o homem simples que o salvou.",
+  "lines": [
+   {
+    "who": "helena",
+    "en": "Engineers love talking about success. Tonight, mine will talk about a mistake.",
+    "pt": "Engenheiros adoram falar de sucesso. Hoje, o meu vai falar de um erro."
+   },
+   {
+    "who": "ayrton",
+    "en": "It was my first bridge. I had checked every number except one.",
+    "pt": "Era a minha primeira ponte. Eu tinha conferido todos os números, menos um."
+   },
+   {
+    "who": "helena",
+    "en": "Who noticed it?",
+    "pt": "Quem percebeu?"
+   },
+   {
+    "who": "ayrton",
+    "en": "An old carpenter who had never opened an engineering book.",
+    "pt": "Um velho carpinteiro que nunca tinha aberto um livro de engenharia."
+   },
+   {
+    "who": "helena",
+    "en": "What did he see that you hadn't seen?",
+    "pt": "O que ele viu que você não tinha visto?"
+   },
+   {
+    "who": "ayrton",
+    "en": "A crack as thin as a hair. He tapped the beam and said it sounded tired.",
+    "pt": "Uma rachadura fina como um fio de cabelo. Ele bateu na viga e disse que ela soava cansada."
+   },
+   {
+    "who": "helena",
+    "en": "If he had kept quiet, what would have happened?",
+    "pt": "Se ele tivesse ficado calado, o que teria acontecido?"
+   },
+   {
+    "who": "ayrton",
+    "en": "The beam would have failed, and someone might have been hurt.",
+    "pt": "A viga teria cedido, e alguém poderia ter se machucado."
+   },
+   {
+    "who": "helena",
+    "en": "And if you had been too proud to listen?",
+    "pt": "E se você tivesse sido orgulhoso demais para ouvir?"
+   },
+   {
+    "who": "ayrton",
+    "en": "Then I would have lost much more than a bridge.",
+    "pt": "Então eu teria perdido muito mais do que uma ponte."
+   },
+   {
+    "who": "helena",
+    "en": "In music we say the same: first you listen, and then you play.",
+    "pt": "Na música dizemos o mesmo: primeiro se escuta, e depois se toca."
+   },
+   {
+    "who": "ayrton",
+    "en": "Every bridge I have designed since then has his initials on one beam.",
+    "pt": "Toda ponte que projetei desde então tem as iniciais dele em uma viga."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Who noticed the problem?",
+    "options": [
+     "An old carpenter",
+     "A music teacher",
+     "Another engineer"
+    ],
+    "answer": "An old carpenter",
+    "lang": "en"
+   },
+   {
+    "q": "What would have happened if he had kept quiet?",
+    "options": [
+     "The beam would have failed",
+     "The bridge would have been taller",
+     "The work would have been cheaper"
+    ],
+    "answer": "The beam would have failed",
+    "lang": "en"
+   },
+   {
+    "q": "How does Ayrton honor him?",
+    "options": [
+     "He puts his initials on a beam",
+     "He built him a statue",
+     "He wrote him a song"
+    ],
+    "answer": "He puts his initials on a beam",
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "id": "R16",
+  "block": 15,
+  "icon": "🚚",
+  "title": "O caminhão trocado",
+  "intro": "José esperava madeira e recebeu farinha. Sem acusar ninguém, a turma segue a pista.",
+  "lines": [
+   {
+    "who": "jose",
+    "en": "Our truck arrived this morning, and it was full of flour.",
+    "pt": "O nosso caminhão chegou hoje de manhã, e estava cheio de farinha."
+   },
+   {
+    "who": "beatriz",
+    "en": "We make furniture. We can't have ordered eighty bags of flour.",
+    "pt": "Nós fazemos móveis. Não podemos ter encomendado oitenta sacos de farinha."
+   },
+   {
+    "who": "rafael",
+    "en": "It was loaded with oak on my farm last night. I signed the paper myself.",
+    "pt": "Ele foi carregado com carvalho na minha fazenda ontem à noite. Eu mesmo assinei o papel."
+   },
+   {
+    "who": "jose",
+    "en": "Then someone must have made a mistake.",
+    "pt": "Então alguém deve ter cometido um erro."
+   },
+   {
+    "who": "flavia",
+    "en": "Let's not blame anyone yet. Let's follow the chain, step by step.",
+    "pt": "Ainda não vamos culpar ninguém. Vamos seguir a cadeia, passo a passo."
+   },
+   {
+    "who": "beatriz",
+    "en": "The driver might have taken the wrong truck at the gas station.",
+    "pt": "O motorista pode ter pegado o caminhão errado no posto de gasolina."
+   },
+   {
+    "who": "rafael",
+    "en": "Moreover, both trucks are white, and their plates are almost the same.",
+    "pt": "Além disso, os dois caminhões são brancos, e as placas são quase iguais."
+   },
+   {
+    "who": "flavia",
+    "en": "Therefore, our wood must be in the other truck.",
+    "pt": "Portanto, a nossa madeira deve estar no outro caminhão."
+   },
+   {
+    "who": "jose",
+    "en": "I've just received a message. A bakery across town has forty oak boards!",
+    "pt": "Acabei de receber uma mensagem. Uma padaria do outro lado da cidade está com quarenta tábuas de carvalho!"
+   },
+   {
+    "who": "beatriz",
+    "en": "They must be wondering how to bake them.",
+    "pt": "Eles devem estar se perguntando como assá-las."
+   },
+   {
+    "who": "flavia",
+    "en": "However, they have offered us fresh bread while we sort it out.",
+    "pt": "No entanto, eles nos ofereceram pão fresco enquanto resolvemos isso."
+   },
+   {
+    "who": "jose",
+    "en": "Nobody lied, nobody stole, and breakfast is free. What a day!",
+    "pt": "Ninguém mentiu, ninguém roubou, e o café da manhã é de graça. Que dia!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What was inside José's truck?",
+    "options": [
+     "Flour",
+     "Oak boards",
+     "Fresh bread"
+    ],
+    "answer": "Flour",
+    "lang": "en"
+   },
+   {
+    "q": "Why might the driver have been confused?",
+    "options": [
+     "The trucks looked almost the same",
+     "The road was dark",
+     "The paper was lost"
+    ],
+    "answer": "The trucks looked almost the same",
+    "lang": "en"
+   },
+   {
+    "q": "Where was the wood?",
+    "options": [
+     "At a bakery",
+     "On the farm",
+     "At the gas station"
+    ],
+    "answer": "At a bakery",
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "id": "R17",
+  "block": 16,
+  "icon": "🌬️",
+  "title": "O Vento e o Sol",
+  "intro": "Uma fábula de Esopo com vozes novas: quem é mais forte, a força ou a gentileza?",
+  "lines": [
+   {
+    "who": "beto",
+    "en": "Tonight we bring you an old fable with new voices.",
+    "pt": "Hoje trazemos uma fábula antiga com vozes novas."
+   },
+   {
+    "who": "clara",
+    "en": "The Wind and the Sun were arguing about which of them was stronger.",
+    "pt": "O Vento e o Sol discutiam sobre qual deles era mais forte."
+   },
+   {
+    "who": "gabriel",
+    "en": "I am the Wind! I can tear the roofs off houses!",
+    "pt": "Eu sou o Vento! Posso arrancar os telhados das casas!"
+   },
+   {
+    "who": "maria",
+    "en": "And I am the Sun. I prefer to knock softly.",
+    "pt": "E eu sou o Sol. Prefiro bater de leve."
+   },
+   {
+    "who": "beto",
+    "en": "Just then, a traveler came down the road in a heavy coat.",
+    "pt": "Nesse momento, um viajante veio pela estrada com um casaco pesado."
+   },
+   {
+    "who": "gabriel",
+    "en": "Whoever makes him take it off wins. I'll go first!",
+    "pt": "Quem conseguir que ele o tire ganha. Eu vou primeiro!"
+   },
+   {
+    "who": "clara",
+    "en": "The harder the Wind blew, the tighter the man held his coat.",
+    "pt": "Quanto mais forte o Vento soprava, mais o homem segurava o casaco."
+   },
+   {
+    "who": "maria",
+    "en": "Now it's my turn. Good afternoon, traveler.",
+    "pt": "Agora é a minha vez. Boa tarde, viajante."
+   },
+   {
+    "who": "clara",
+    "en": "The Sun shone gently, and soon the man was smiling.",
+    "pt": "O Sol brilhou suavemente, e logo o homem estava sorrindo."
+   },
+   {
+    "who": "beto",
+    "en": "He took off his coat all by himself.",
+    "pt": "Ele tirou o casaco sozinho."
+   },
+   {
+    "who": "gabriel",
+    "en": "So I lost to a smile?",
+    "pt": "Então eu perdi para um sorriso?"
+   },
+   {
+    "who": "maria",
+    "en": "You lost to kindness, my friend. It opens what force keeps shut.",
+    "pt": "Você perdeu para a gentileza, meu amigo. Ela abre o que a força mantém fechado."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What were the Wind and the Sun arguing about?",
+    "options": [
+     "Who was stronger",
+     "Who was older",
+     "Who was faster"
+    ],
+    "answer": "Who was stronger",
+    "lang": "en"
+   },
+   {
+    "q": "What did the man do when the Wind blew?",
+    "options": [
+     "He held his coat tighter",
+     "He took off his coat",
+     "He went back home"
+    ],
+    "answer": "He held his coat tighter",
+    "lang": "en"
+   },
+   {
+    "q": "What does the fable teach?",
+    "options": [
+     "Kindness can win where force fails",
+     "The strongest always wins",
+     "Never travel in winter"
+    ],
+    "answer": "Kindness can win where force fails",
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "id": "R18",
+  "block": 17,
+  "icon": "🚪",
+  "title": "A cerca de Chesterton",
+  "intro": "Café com Ideias: antes de derrubar uma cerca, descubra por que alguém a construiu.",
+  "lines": [
+   {
+    "who": "beto",
+    "en": "Welcome to Coffee and Ideas, where old books meet warm cups.",
+    "pt": "Bem-vindos ao Café com Ideias, onde livros antigos encontram xícaras quentes."
+   },
+   {
+    "who": "clara",
+    "en": "Tonight's idea comes from G. K. Chesterton, and it concerns a fence.",
+    "pt": "A ideia de hoje vem de G. K. Chesterton e trata de uma cerca."
+   },
+   {
+    "who": "beto",
+    "en": "Imagine a gate standing across a road for no apparent reason.",
+    "pt": "Imaginem um portão atravessado em uma estrada, sem motivo aparente."
+   },
+   {
+    "who": "clara",
+    "en": "The hasty reformer sees no use for it and wants to clear it away.",
+    "pt": "O reformador apressado não vê utilidade nele e quer removê-lo."
+   },
+   {
+    "who": "beto",
+    "en": "The wiser one answers that whoever cannot see its use is the last person who should remove it.",
+    "pt": "O mais sábio responde que quem não enxerga a utilidade é a última pessoa que deveria removê-lo."
+   },
+   {
+    "who": "clara",
+    "en": "In other words, the removal of a custom demands an understanding of its purpose.",
+    "pt": "Em outras palavras, a remoção de um costume exige a compreensão da sua finalidade."
+   },
+   {
+    "who": "gael",
+    "en": "Dad, is that why you never let me move the shoes by the door?",
+    "pt": "Pai, é por isso que você nunca me deixa tirar os sapatos de perto da porta?"
+   },
+   {
+    "who": "beto",
+    "en": "Precisely. At your age, I moved them, and my grandfather tripped in the dark.",
+    "pt": "Exatamente. Na sua idade, eu os tirei do lugar, e o meu avô tropeçou no escuro."
+   },
+   {
+    "who": "clara",
+    "en": "So the rule wasn't an obsession. It was a memory.",
+    "pt": "Então a regra não era uma mania. Era uma memória."
+   },
+   {
+    "who": "beto",
+    "en": "Many traditions are answers to questions we have forgotten.",
+    "pt": "Muitas tradições são respostas a perguntas que esquecemos."
+   },
+   {
+    "who": "clara",
+    "en": "That doesn't mean that nothing should ever change.",
+    "pt": "Isso não significa que nada deva mudar."
+   },
+   {
+    "who": "beto",
+    "en": "No, it means that curiosity should come before the hammer.",
+    "pt": "Não, significa que a curiosidade deve vir antes do martelo."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What should someone do before removing the gate?",
+    "options": [
+     "Understand why it is there",
+     "Ask for payment",
+     "Build another one"
+    ],
+    "answer": "Understand why it is there",
+    "lang": "en"
+   },
+   {
+    "q": "Why did Beto's family keep the shoes by the door?",
+    "options": [
+     "Someone had tripped in the dark",
+     "They were too dirty",
+     "It was an old joke"
+    ],
+    "answer": "Someone had tripped in the dark",
+    "lang": "en"
+   },
+   {
+    "q": "What does the program recommend?",
+    "options": [
+     "Being curious before changing things",
+     "Never changing anything",
+     "Changing things quickly"
+    ],
+    "answer": "Being curious before changing things",
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "id": "R19",
+  "block": 18,
+  "icon": "🎤",
+  "title": "Escola de oradores",
+  "intro": "Três oradores confessam seus fracassos e descobrem o segredo de um discurso curto.",
+  "lines": [
+   {
+    "who": "alice",
+    "en": "Never before have so many listeners written to us about the fear of public speaking.",
+    "pt": "Nunca antes tantos ouvintes nos escreveram sobre o medo de falar em público."
+   },
+   {
+    "who": "jose",
+    "en": "I was one of them. At my first speech, I thanked the wrong company.",
+    "pt": "Eu era um deles. No meu primeiro discurso, agradeci à empresa errada."
+   },
+   {
+    "who": "ayrton",
+    "en": "I once explained a bridge for forty minutes to people who were waiting for dessert.",
+    "pt": "Uma vez expliquei uma ponte por quarenta minutos a pessoas que esperavam a sobremesa."
+   },
+   {
+    "who": "alice",
+    "en": "Not only did they survive, but they also improved. What changed?",
+    "pt": "Eles não só sobreviveram como também melhoraram. O que mudou?"
+   },
+   {
+    "who": "jose",
+    "en": "My wife recommended that I speak to one person, not to a crowd.",
+    "pt": "A minha esposa recomendou que eu falasse com uma pessoa, e não com uma multidão."
+   },
+   {
+    "who": "ayrton",
+    "en": "And mine insisted that every speech be shorter than a song.",
+    "pt": "E a minha insistiu que todo discurso fosse mais curto do que uma canção."
+   },
+   {
+    "who": "alice",
+    "en": "Let's test that. José, you have fifteen seconds. Convince us to plant a tree.",
+    "pt": "Vamos testar. José, você tem quinze segundos. Convença-nos a plantar uma árvore."
+   },
+   {
+    "who": "jose",
+    "en": "Someone planted the shade you enjoyed today. Will your grandchildren be able to say the same?",
+    "pt": "Alguém plantou a sombra que você aproveitou hoje. Os seus netos poderão dizer o mesmo?"
+   },
+   {
+    "who": "ayrton",
+    "en": "Rarely have I heard a better speech, and I still have time for dessert.",
+    "pt": "Raramente ouvi um discurso melhor, e ainda tenho tempo para a sobremesa."
+   },
+   {
+    "who": "alice",
+    "en": "Notice what he did: one image, one question, and then silence.",
+    "pt": "Notem o que ele fez: uma imagem, uma pergunta e, depois, silêncio."
+   },
+   {
+    "who": "jose",
+    "en": "The silence was an accident. I forgot the rest.",
+    "pt": "O silêncio foi um acidente. Eu esqueci o resto."
+   },
+   {
+    "who": "alice",
+    "en": "Then forget it every time. It is essential that a speaker know when to stop.",
+    "pt": "Então esqueça sempre. É essencial que um orador saiba a hora de parar."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What happened at José's first speech?",
+    "options": [
+     "He thanked the wrong company",
+     "He spoke for forty minutes",
+     "He forgot his wife's name"
+    ],
+    "answer": "He thanked the wrong company",
+    "lang": "en"
+   },
+   {
+    "q": "What did Ayrton's wife insist on?",
+    "options": [
+     "Short speeches",
+     "More dessert",
+     "Longer songs"
+    ],
+    "answer": "Short speeches",
+    "lang": "en"
+   },
+   {
+    "q": "What was in José's test speech?",
+    "options": [
+     "One image, one question, and silence",
+     "A list of numbers",
+     "A long family story"
+    ],
+    "answer": "One image, one question, and silence",
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "id": "R20",
+  "block": 19,
+  "icon": "✒️",
+  "title": "A cláusula da página quarenta e um",
+  "intro": "Um contrato internacional quase deu errado. O que uma boa noite de sono pode salvar?",
+  "lines": [
+   {
+    "who": "beatriz",
+    "en": "We're reporting from an airport, where a deal nearly fell through this morning.",
+    "pt": "Estamos falando de um aeroporto, onde um acordo quase fracassou hoje de manhã."
+   },
+   {
+    "who": "jose",
+    "en": "To put it mildly, it was touch and go until the last minute.",
+    "pt": "Para dizer o mínimo, ficou por um fio até o último minuto."
+   },
+   {
+    "who": "flavia",
+    "en": "The other side wanted an answer on the spot, and it seemed too good to be true.",
+    "pt": "O outro lado queria uma resposta na hora, e parecia bom demais para ser verdade."
+   },
+   {
+    "who": "rafael",
+    "en": "So I suggested that we sleep on it.",
+    "pt": "Então eu sugeri que consultássemos o travesseiro."
+   },
+   {
+    "who": "beatriz",
+    "en": "Weren't you afraid of losing the contract?",
+    "pt": "Vocês não tiveram medo de perder o contrato?"
+   },
+   {
+    "who": "jose",
+    "en": "Somewhat. But if we had signed in a hurry, we would be in trouble today.",
+    "pt": "Um pouco. Mas, se tivéssemos assinado com pressa, estaríamos em apuros hoje."
+   },
+   {
+    "who": "flavia",
+    "en": "While reading the fine print, I found a clause on page forty-one.",
+    "pt": "Lendo as letras miúdas, encontrei uma cláusula na página quarenta e um."
+   },
+   {
+    "who": "rafael",
+    "en": "Arguably, it would have cost us three harvests.",
+    "pt": "Possivelmente, ela nos teria custado três colheitas."
+   },
+   {
+    "who": "beatriz",
+    "en": "And how did the other side react when you pointed it out?",
+    "pt": "E como o outro lado reagiu quando vocês a apontaram?"
+   },
+   {
+    "who": "jose",
+    "en": "Their director looked genuinely surprised, shook my hand, and crossed it out himself.",
+    "pt": "O diretor deles pareceu sinceramente surpreso, apertou a minha mão e a riscou ele mesmo."
+   },
+   {
+    "who": "flavia",
+    "en": "It would appear that patience is cheaper than lawyers.",
+    "pt": "Ao que parece, a paciência é mais barata do que advogados."
+   },
+   {
+    "who": "rafael",
+    "en": "And that a good night's sleep is the best consultant in the business.",
+    "pt": "E que uma boa noite de sono é a melhor consultora do ramo."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What did Rafael suggest?",
+    "options": [
+     "Waiting until the next day",
+     "Signing immediately",
+     "Calling a lawyer"
+    ],
+    "answer": "Waiting until the next day",
+    "lang": "en"
+   },
+   {
+    "q": "What did Flávia find in the fine print?",
+    "options": [
+     "A harmful clause",
+     "A lower price",
+     "A missing page"
+    ],
+    "answer": "A harmful clause",
+    "lang": "en"
+   },
+   {
+    "q": "How did the director react?",
+    "options": [
+     "He crossed the clause out",
+     "He canceled the deal",
+     "He asked for more money"
+    ],
+    "answer": "He crossed the clause out",
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "id": "R21",
+  "block": 20,
+  "icon": "📦",
+  "title": "A cápsula do tempo",
+  "intro": "O último programa da temporada. Cada família guarda um objeto na caixa. E você também está nela.",
+  "lines": [
+   {
+    "who": "bento",
+    "en": "Good evening. This is Uncle Bento, on the air for the last program of the season.",
+    "pt": "Boa noite. Aqui é o Tio Bento, no ar para o último programa da temporada."
+   },
+   {
+    "who": "helena",
+    "en": "When we started, some of you could barely say good morning.",
+    "pt": "Quando começamos, alguns de vocês mal conseguiam dizer bom dia."
+   },
+   {
+    "who": "beto",
+    "en": "By now you have understood jokes, trials, fables, and even a contract.",
+    "pt": "A esta altura, vocês já entenderam piadas, julgamentos, fábulas e até um contrato."
+   },
+   {
+    "who": "maria",
+    "en": "We asked each family to bring one object for the time capsule.",
+    "pt": "Pedimos a cada família que trouxesse um objeto para a cápsula do tempo."
+   },
+   {
+    "who": "gabriel",
+    "en": "We brought a wooden spoon that has fed four generations.",
+    "pt": "Nós trouxemos uma colher de pau que já alimentou quatro gerações."
+   },
+   {
+    "who": "flavia",
+    "en": "Ours is a seed. It looks like nothing, and that is precisely the point.",
+    "pt": "O nosso é uma semente. Ela não parece nada, e é exatamente essa a questão."
+   },
+   {
+    "who": "jose",
+    "en": "Ours is the first coin my father ever earned. He never spent it.",
+    "pt": "O nosso é a primeira moeda que o meu pai ganhou. Ele nunca a gastou."
+   },
+   {
+    "who": "alice",
+    "en": "Ours is a letter, to be opened by someone who has not been born yet.",
+    "pt": "O nosso é uma carta, para ser aberta por alguém que ainda não nasceu."
+   },
+   {
+    "who": "ayrton",
+    "en": "I brought a watch that still runs on time.",
+    "pt": "Eu trouxe um relógio que ainda anda na hora."
+   },
+   {
+    "who": "lucas",
+    "en": "And I found my hat, sir. It was under the table again.",
+    "pt": "E eu achei o meu quepe, senhor. Estava embaixo da mesa de novo."
+   },
+   {
+    "who": "miguel",
+    "en": "Uncle Bento, what will you put in the box?",
+    "pt": "Tio Bento, o que o senhor vai colocar na caixa?"
+   },
+   {
+    "who": "bento",
+    "en": "The voice of a listener who kept going when it was hard. Yours, my friend.",
+    "pt": "A voz de um ouvinte que continuou quando era difícil. A sua, meu amigo."
+   },
+   {
+    "who": "bento",
+    "en": "Speak the truth, keep your word, and God bless you. Good night.",
+    "pt": "Fale a verdade, cumpra a sua palavra, e que Deus o abençoe. Boa noite."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What did Gabriel's family bring?",
+    "options": [
+     "A wooden spoon",
+     "A seed",
+     "A watch"
+    ],
+    "answer": "A wooden spoon",
+    "lang": "en"
+   },
+   {
+    "q": "Who will open Alice's letter?",
+    "options": [
+     "Someone who has not been born yet",
+     "Uncle Bento",
+     "José's father"
+    ],
+    "answer": "Someone who has not been born yet",
+    "lang": "en"
+   },
+   {
+    "q": "What did Lucas find under the table?",
+    "options": [
+     "His hat",
+     "A coin",
+     "A letter"
+    ],
+    "answer": "His hat",
+    "lang": "en"
+   }
+  ]
+ }
+]

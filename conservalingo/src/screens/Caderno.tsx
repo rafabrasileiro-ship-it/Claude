@@ -37,7 +37,7 @@ export default function Caderno({ onStart }: { onStart: (r: LessonRef) => void }
   return (
     <View style={{ flex: 1 }}>
       <View style={s.tabs}>
-        {([['blocos', '🧩 Blocos'], ['fonemas', '🗣️ Fonemas'], ['proverbios', '📜 Provérbios']] as [Tab, string][]).map(([id, label]) => (
+        {([['blocos', 'Blocos'], ['fonemas', 'Fonemas'], ['proverbios', 'Provérbios']] as [Tab, string][]).map(([id, label]) => (
           <Pressable key={id} onPress={() => setTab(id)} style={[s.tab, tab === id && s.tabOn]} accessibilityRole="tab" accessibilityState={{ selected: tab === id }}>
             <Text style={[s.tabT, tab === id && { color: '#fff' }]} numberOfLines={1} adjustsFontSizeToFit>{label}</Text>
           </Pressable>

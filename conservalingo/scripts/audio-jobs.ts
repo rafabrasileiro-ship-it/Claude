@@ -4,10 +4,10 @@
  */
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { levelContent, pronTips, radio, readings, wisdom } from '../src/engine/content';
+import { earGroups, levelContent, pronTips, radio, readings, wisdom } from '../src/engine/content';
 import { AVAILABLE, itemOf, voiceOf } from '../src/engine/levels';
 import { cleanWord, tipById } from '../src/engine/pron';
-import { narrator, wordKey } from '../src/engine/voice';
+import { earVoice, narrator, wordKey } from '../src/engine/voice';
 import type { Voice } from '../src/types';
 
 /** [voz, texto, chave?] — a chave só difere do texto nas palavras soltas (minúsculas). */
@@ -43,6 +43,7 @@ export function audioJobs(): Record<string, Job[]> {
     }
   }
   pronTips.forEach((t) => t.words.forEach(words));
+  earGroups.forEach((g) => g.pairs.forEach((p, i) => { const v = earVoice(g.id, i); add('ear', v, p[0]); add('ear', v, p[2]); }));
   radio.forEach((e) => e.lines.forEach((ln) => add(e.id, voiceOf(ln.who), ln.en)));
   wisdom.forEach((w) => add('wisdom', narrator(w.en), w.en));
   readings.forEach((r) => { const t = r.words.map((w) => w[0]).join(' '); add('wisdom', narrator(t), t); r.words.forEach((w) => (/\s/.test(w[0]) ? add('wisdom', narrator(w[0]), w[0]) : words(w[0]))); });

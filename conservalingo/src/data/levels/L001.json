@@ -412,6 +412,32 @@
    "I am fine, thank you.",
    "Good morning! I am fine, thank you. And you?",
    "I am fine, thanks. And you?"
+  ],
+  "turns": [
+   {
+    "ask": "I am fine too. Is this your family?",
+    "askPt": "Eu também estou bem. Esta é a sua família?",
+    "model": "Yes, Sir. This is my family.",
+    "modelPt": "Sim, senhor. Esta é a minha família.",
+    "accept": [
+     "Yes, Sir. This is my family.",
+     "Yes, this is my family.",
+     "Yes, it is.",
+     "Yes, Sir."
+    ]
+   },
+   {
+    "ask": "You are on time. Thank you!",
+    "askPt": "Vocês chegaram na hora. Obrigado!",
+    "model": "Thank you, Sir. Good morning!",
+    "modelPt": "Obrigado, senhor. Bom dia!",
+    "accept": [
+     "Thank you, Sir. Good morning!",
+     "Thank you, Sir.",
+     "Thank you.",
+     "Good morning, Sir."
+    ]
+   }
   ]
  },
  "wisdom": "w19",

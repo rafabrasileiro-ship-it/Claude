@@ -1,0 +1,778 @@
+{
+ "id": "L043",
+ "number": 43,
+ "origin": "autoral",
+ "title": "O Futuro com Will",
+ "grammar": "Will / won't: ofertas, promessas, decisões na hora e previsões.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "I'll help you",
+   "pt": "Eu ajudo você"
+  },
+  {
+   "id": "c2",
+   "en": "I promise",
+   "pt": "Eu prometo"
+  },
+  {
+   "id": "c3",
+   "en": "I won't forget",
+   "pt": "Eu não vou esquecer"
+  },
+  {
+   "id": "c4",
+   "en": "It will be fine",
+   "pt": "Vai ficar tudo bem"
+  },
+  {
+   "id": "c5",
+   "en": "I'll be right back",
+   "pt": "Eu já volto"
+  },
+  {
+   "id": "c6",
+   "en": "I will be there",
+   "pt": "Eu vou estar lá"
+  },
+  {
+   "id": "c7",
+   "en": "You will understand",
+   "pt": "Você vai entender"
+  },
+  {
+   "id": "c8",
+   "en": "Maybe it will snow",
+   "pt": "Talvez neve"
+  },
+  {
+   "id": "c9",
+   "en": "Will you marry me?",
+   "pt": "Quer casar comigo?"
+  },
+  {
+   "id": "c10",
+   "en": "I'll give you a clue",
+   "pt": "Vou lhe dar uma pista"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "arthur",
+   "en": "That box is heavy. I'll help you!",
+   "pt": "Essa caixa está pesada. Eu ajudo você!"
+  },
+  {
+   "id": "s2",
+   "who": "jose",
+   "en": "I will be at your game. I promise.",
+   "pt": "Eu vou estar no seu jogo. Eu prometo."
+  },
+  {
+   "id": "s3",
+   "who": "beatriz",
+   "en": "Don't worry. It will be fine.",
+   "pt": "Não se preocupe. Vai ficar tudo bem."
+  },
+  {
+   "id": "s4",
+   "who": "arthur",
+   "en": "I won't forget my homework again.",
+   "pt": "Eu não vou mais esquecer a lição de casa."
+  },
+  {
+   "id": "s5",
+   "who": "cecilia",
+   "en": "Maybe it will snow on Christmas!",
+   "pt": "Talvez neve no Natal!"
+  },
+  {
+   "id": "s6",
+   "who": "jose",
+   "en": "Wait here. I'll be right back.",
+   "pt": "Espere aqui. Eu já volto."
+  },
+  {
+   "id": "s7",
+   "who": "beatriz",
+   "en": "One day, you will understand.",
+   "pt": "Um dia, você vai entender."
+  },
+  {
+   "id": "s8",
+   "who": "arthur",
+   "en": "Will you be home for dinner, Dad?",
+   "pt": "O senhor vai estar em casa para o jantar, papai?"
+  },
+  {
+   "id": "s9",
+   "who": "jose",
+   "en": "We won't sell this house.",
+   "pt": "Nós não vamos vender esta casa."
+  },
+  {
+   "id": "s10",
+   "who": "cecilia",
+   "en": "I will always love you, Mom.",
+   "pt": "Eu sempre vou amar a senhora, mamãe."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "A caixa pesada",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "beatriz",
+     "en": "These books are for the church. The box is so heavy!",
+     "pt": "Estes livros são para a igreja. A caixa é tão pesada!"
+    },
+    {
+     "who": "arthur",
+     "en": "I'll help you, Mom.",
+     "pt": "Eu ajudo a senhora, mamãe."
+    },
+    {
+     "who": "cecilia",
+     "en": "And I will open the door!",
+     "pt": "E eu vou abrir a porta!"
+    },
+    {
+     "who": "beatriz",
+     "en": "Will you be careful on the stairs?",
+     "pt": "Vocês vão ter cuidado na escada?"
+    },
+    {
+     "who": "arthur",
+     "en": "Yes, ma'am. I promise.",
+     "pt": "Sim, senhora. Eu prometo."
+    },
+    {
+     "who": "beatriz",
+     "en": "One day, you will carry me too!",
+     "pt": "Um dia, vocês vão me carregar também!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O jogo de sexta",
+  "lines": [
+   {
+    "who": "arthur",
+    "en": "Dad, will you come to my game on Friday?",
+    "pt": "Papai, o senhor vai ao meu jogo na sexta?"
+   },
+   {
+    "who": "jose",
+    "en": "I have a meeting at three. When is the game?",
+    "pt": "Eu tenho uma reunião às três. Quando é o jogo?"
+   },
+   {
+    "who": "arthur",
+    "en": "At four. It's okay if you can't.",
+    "pt": "Às quatro. Tudo bem se o senhor não puder."
+   },
+   {
+    "who": "jose",
+    "en": "I will be there. I'll move the meeting.",
+    "pt": "Eu vou estar lá. Vou mudar a reunião."
+   },
+   {
+    "who": "arthur",
+    "en": "Really? Maybe we will lose, Dad.",
+    "pt": "Sério? Talvez a gente perca, papai."
+   },
+   {
+    "who": "jose",
+    "en": "Then we'll have ice cream anyway.",
+    "pt": "Então vamos tomar sorvete do mesmo jeito."
+   }
+  ],
+  "questions": [
+   {
+    "q": "A que horas é o jogo?",
+    "options": [
+     "Às quatro",
+     "Às três",
+     "Às seis"
+    ],
+    "answer": "Às quatro",
+    "lang": "pt"
+   },
+   {
+    "q": "O que José vai fazer com a reunião?",
+    "options": [
+     "Mudar o horário",
+     "Cancelar para sempre",
+     "Levar Arthur"
+    ],
+    "answer": "Mudar o horário",
+    "lang": "pt"
+   },
+   {
+    "q": "E se o time perder?",
+    "options": [
+     "Vão tomar sorvete do mesmo jeito",
+     "Vão embora calados",
+     "Vão treinar à noite"
+    ],
+    "answer": "Vão tomar sorvete do mesmo jeito",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Bilhete no Casaco",
+  "icon": "💌",
+  "cast": [
+   "arthur",
+   "cecilia",
+   "jose",
+   "beatriz"
+  ],
+  "intro": "Arthur acha um papel dobrado no bolso de um casaco velho do pai. É uma previsão.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "arthur",
+      "en": "Dad, I found this in your old coat.",
+      "pt": "Papai, achei isto no seu casaco velho."
+     },
+     {
+      "who": "cecilia",
+      "en": "Read it, read it!",
+      "pt": "Leia, leia!"
+     },
+     {
+      "who": "arthur",
+      "en": "“One day, I will marry the girl with the yellow umbrella.”",
+      "pt": "“Um dia, eu vou me casar com a moça do guarda-chuva amarelo.”"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que está escrito no papel?",
+     "options": [
+      "Uma promessa sobre o futuro",
+      "Uma lista de compras",
+      "Uma conta a pagar"
+     ],
+     "answer": "Uma promessa sobre o futuro",
+     "lang": "pt",
+     "why": "“Will” fala do futuro: ele previu o próprio casamento."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "cecilia",
+      "en": "Who is she? Where is she now?",
+      "pt": "Quem é ela? Onde ela está agora?"
+     },
+     {
+      "who": "jose",
+      "en": "I'll give you a clue. She will be home at six.",
+      "pt": "Vou lhes dar uma pista. Ela vai estar em casa às seis."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Quem é a moça do guarda-chuva amarelo?",
+     "options": [
+      "Beatriz, a mãe deles",
+      "A professora de Arthur",
+      "Uma prima distante"
+     ],
+     "answer": "Beatriz, a mãe deles",
+     "lang": "pt",
+     "why": "Quem chega em casa às seis é a mamãe."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beatriz",
+      "en": "I'm home! Why is everybody looking at me?",
+      "pt": "Cheguei! Por que todo mundo está olhando para mim?"
+     },
+     {
+      "who": "arthur",
+      "en": "Mom, did you have a yellow umbrella?",
+      "pt": "Mamãe, a senhora tinha um guarda-chuva amarelo?"
+     },
+     {
+      "who": "beatriz",
+      "en": "Yes! I left it on the bus the day I met your father.",
+      "pt": "Tinha! Eu o esqueci no ônibus no dia em que conheci o seu pai."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete o que José diz ao sair da sala: “Wait here. I'll be right ___.”",
+     "options": [
+      "back",
+      "now",
+      "home"
+     ],
+     "answer": "back",
+     "lang": "en",
+     "why": "“I'll be right back” = eu já volto."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beatriz",
+      "en": "My umbrella! After twelve years!",
+      "pt": "O meu guarda-chuva! Depois de doze anos!"
+     },
+     {
+      "who": "jose",
+      "en": "I kept it for the next rain. Will you walk with me?",
+      "pt": "Eu o guardei para a próxima chuva. Você caminha comigo?"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que este casal ensina aos filhos?",
+     "options": [
+      "Que amor é promessa cumprida ao longo dos anos",
+      "Que coisa velha não serve",
+      "Que o amor depende de sorte"
+     ],
+     "answer": "Que amor é promessa cumprida ao longo dos anos",
+     "lang": "pt",
+     "why": "Ele escreveu “I will” e passou doze anos cumprindo."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "beatriz",
+  "ask": "This table is heavy, and I am alone.",
+  "askPt": "Esta mesa é pesada, e eu estou sozinha.",
+  "model": "I'll help you, ma'am.",
+  "modelPt": "Eu ajudo a senhora.",
+  "accept": [
+   "I'll help you, ma'am.",
+   "Don't worry. I'll help you.",
+   "I will carry it.",
+   "Wait. I'll be right there."
+  ],
+  "turns": [
+   {
+    "ask": "Thank you! Will you come to our dinner tonight?",
+    "askPt": "Obrigada! Você vem ao nosso jantar hoje à noite?",
+    "model": "Yes, I will. What time?",
+    "modelPt": "Vou, sim. A que horas?",
+    "accept": [
+     "Yes, I will. What time?",
+     "Yes, I'll be there.",
+     "I can't tonight, but thank you.",
+     "Yes, ma'am. I promise."
+    ]
+   },
+   {
+    "ask": "At seven. Please bring your family.",
+    "askPt": "Às sete. Por favor, traga a sua família.",
+    "model": "We'll be there at seven. I won't forget.",
+    "modelPt": "Estaremos lá às sete. Não vou esquecer.",
+    "accept": [
+     "We'll be there at seven. I won't forget.",
+     "We will be there.",
+     "I promise.",
+     "Thank you, ma'am."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w20",
+ "tips": [
+  "final_l",
+  "w_sound",
+  "th_voiced"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa cuja promessa dispensa assinatura.",
+  "presupposition": "Quando alguém precisar de ajuda perto de você, a frase vai sair antes do pensamento: “I'll help you.”",
+  "futurePacing": [
+   "Pense em uma promessa que você fez a quem ama.",
+   "Diga em voz baixa: “I will. I promise.”",
+   "Imagine o rosto dessa pessoa no dia em que você cumprir."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Eu ajudo você",
+   "objective": "Oferecer e prometer com “will”.",
+   "intro": "Quando você concluir esta lição, a sua palavra vai valer em duas línguas.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "O telefone toca e você se oferece para atender. O que diz?",
+     "options": [
+      "I'll get it!",
+      "I got it yesterday.",
+      "I get it every day."
+     ],
+     "answer": "I'll get it!",
+     "explain": "Decisão na hora: “I'll”.",
+     "speak": "I'll get it!"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Você garante que não vai esquecer. O que diz?",
+     "options": [
+      "I won't forget.",
+      "I don't forgot.",
+      "I will forget."
+     ],
+     "answer": "I won't forget.",
+     "explain": "“Won't” = will not.",
+     "speak": "I won't forget."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Um dia",
+   "objective": "Falar do futuro que se espera.",
+   "intro": "Quando você disser “I promise”, vai sentir o peso bom dessas palavras.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Will e won't",
+     "body": "will = decisão na hora, oferta ou promessa: I'll help you.\nwill not = won't: I won't forget.\nPergunta: Will you be home?\ngoing to = plano que já existia: I'm going to travel in July.\nPara he, she e it não muda nada: She will come.",
+     "examples": [
+      "s2",
+      "s4",
+      "s8"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "will",
+     "options": [
+      "will",
+      "am",
+      "do"
+     ],
+     "explain": "Promessa: “I will be there”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "won't",
+     "options": [
+      "won't",
+      "don't",
+      "not"
+     ],
+     "explain": "Promessa negativa: “I won't”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "Will",
+     "options": [
+      "Will",
+      "Do",
+      "Are"
+     ],
+     "explain": "Pergunta com “will” no começo."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s2",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O jogo de sexta",
+   "objective": "Achar os detalhes importantes sem ler nada.",
+   "intro": "Quando você fechar os olhos e ouvir, vai perceber que já separa cada palavra.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s7"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "A caixa pesada",
+   "objective": "Usar as novas expressões dentro de um diálogo real.",
+   "intro": "Quando você chegar à última fala, estas pessoas já vão parecer vizinhas suas.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Dizer as frases do nível em voz alta, sem ler por letras.",
+   "intro": "Quando você imitar a música da frase, e não só as palavras, vai soar muito mais natural.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "Em “I'll”, “you'll” e “will”, a língua sobe e o L fica escuro no fim: “áill”. “Won't” tem o som de “ou”: “uôunt”.",
+     "tip": "final_l"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s1",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Bilhete no Casaco",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Uma senhora carrega sacolas pesadas. O que você diz?",
+     "options": [
+      "I'll help you, ma'am.",
+      "I helped you, ma'am.",
+      "Help me, ma'am."
+     ],
+     "answer": "I'll help you, ma'am.",
+     "explain": "Oferta de ajuda: “I'll help you”.",
+     "speak": "I'll help you, ma'am."
+    },
+    {
+     "kind": "fill",
+     "ref": "s7",
+     "blank": "understand",
+     "options": [
+      "understand",
+      "understands",
+      "understood"
+     ],
+     "explain": "Depois de “will”: verbo na forma simples."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    },
+    {
+     "kind": "bank",
+     "ref": "s2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s8"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

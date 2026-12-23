@@ -1,53 +1,69 @@
 import React, { useEffect, useRef } from 'react';
-import { Animated, Easing, Image, StyleSheet, Text, View } from 'react-native';
-import { fs } from '../theme';
+import { Animated, Easing, StyleSheet, View } from 'react-native';
+import Svg from 'react-native-svg';
+import { BentoBack, BentoBody, BentoBow, BentoHead, BentoWing, type BentoMood } from '../art/BentoArt';
+import { useFace } from '../art/face';
 
-/** Os 6 estados emocionais do Tio Bento (águia-real mentora). */
-export type BentoMood = 'orgulhoso' | 'incentivador' | 'pensativo' | 'alerta' | 'celebracao' | 'saudacao';
-const BADGE: Record<BentoMood, string> = { orgulhoso: '⭐', incentivador: '👍', pensativo: '💭', alerta: '❗', celebracao: '🎉', saudacao: '🎖️' };
+export type { BentoMood };
 const LABEL: Record<BentoMood, string> = {
   orgulhoso: 'Tio Bento, orgulhoso', incentivador: 'Tio Bento, incentivando', pensativo: 'Tio Bento, pensativo',
   alerta: 'Tio Bento, em alerta de foco', celebracao: 'Tio Bento, celebrando', saudacao: 'Tio Bento, saudando com respeito',
 };
-const IMG = require('../../assets/bento.png');
+/** Ângulos [início, fim] das asas e da cabeça em cada estado; 'front' põe a asa à frente do corpo. */
+const POSE: Record<BentoMood, { l: [number, number]; r: [number, number]; head: [number, number]; front?: 'r' | 'both'; sr?: number }> = {
+  orgulhoso: { l: [9, 17], r: [-9, -17], head: [0, 0] },
+  incentivador: { l: [8, 13], r: [-108, -134], head: [2, 6], front: 'r' },
+  pensativo: { l: [5, 8], r: [132, 138], head: [4, 9], front: 'r', sr: 0.7 },
+  alerta: { l: [34, 46], r: [-132, -144], head: [-1.5, 1.5], front: 'r' },
+  celebracao: { l: [98, 128], r: [-98, -128], head: [-6, 6], front: 'both' },
+  saudacao: { l: [4, 6], r: [-40, -146], head: [0, 0], front: 'r', sr: 0.94 },
+};
+const deg = (v: Animated.Value, [a, b]: [number, number]) => v.interpolate({ inputRange: [0, 1], outputRange: [`${a}deg`, `${b}deg`] });
 
-/** Mascote animado (substitui as animações Lottie do handoff por animações nativas, sem dependências extras). */
-export default function Bento({ mood = 'orgulhoso', size = 96 }: { mood?: BentoMood; size?: number }) {
+/** Tio Bento em camadas (cauda, asas, colete, cabeça e gravata), com 6 estados emocionais animados. */
+export default function Bento({ mood = 'orgulhoso', size = 96, talking = false }: { mood?: BentoMood; size?: number; talking?: boolean }) {
   const v = useRef(new Animated.Value(0)).current;
+  const { blink, mouth } = useFace(talking);
   useEffect(() => {
     v.setValue(0);
     const t = (to: number, duration: number, easing = Easing.inOut(Easing.quad)) => Animated.timing(v, { toValue: to, duration, easing, useNativeDriver: true });
-    const anims: Record<BentoMood, Animated.CompositeAnimation> = {
-      orgulhoso: Animated.loop(Animated.sequence([t(1, 900), t(0, 900)])),
-      incentivador: Animated.loop(Animated.sequence([t(1, 260), t(0, 260), t(1, 260), t(0, 260), Animated.delay(900)])),
-      pensativo: Animated.loop(Animated.sequence([t(1, 1400), t(-1, 1400)])),
-      alerta: Animated.sequence([t(1, 70), t(-1, 70), t(1, 70), t(-1, 70), t(0, 70)]),
-      celebracao: Animated.loop(Animated.sequence([t(1, 320, Easing.out(Easing.quad)), t(0, 320, Easing.in(Easing.quad)), Animated.delay(250)])),
-      saudacao: Animated.sequence([t(1, 450), Animated.delay(400), t(0, 450)]),
+    const anims: Record<BentoMood, () => Animated.CompositeAnimation> = {
+      orgulhoso: () => Animated.loop(Animated.sequence([t(1, 1300), t(0, 1300)])),
+      incentivador: () => Animated.loop(Animated.sequence([t(1, 280), t(0, 280), t(1, 280), t(0, 280), Animated.delay(1100)])),
+      pensativo: () => Animated.loop(Animated.sequence([t(1, 1700), t(0, 1700)])),
+      alerta: () => Animated.loop(Animated.sequence([t(1, 110), t(0, 110), t(1, 110), t(0, 110), Animated.delay(1500)])),
+      celebracao: () => Animated.loop(Animated.sequence([t(1, 300, Easing.out(Easing.quad)), t(0, 300, Easing.in(Easing.quad))])),
+      saudacao: () => t(1, 520, Easing.out(Easing.back(1.4))), // ergue a asa à testa e mantém a continência
     };
-    const a = anims[mood];
+    const a = anims[mood]();
     a.start();
     return () => a.stop();
   }, [mood]);
 
-  const transform =
-    mood === 'orgulhoso' ? [{ scale: v.interpolate({ inputRange: [0, 1], outputRange: [1, 1.06] }) }]
-    : mood === 'incentivador' ? [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [0, -6] }) }]
-    : mood === 'pensativo' ? [{ rotate: v.interpolate({ inputRange: [-1, 1], outputRange: ['-6deg', '6deg'] }) }]
-    : mood === 'alerta' ? [{ translateX: v.interpolate({ inputRange: [-1, 1], outputRange: [-7, 7] }) }]
-    : mood === 'celebracao' ? [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [0, -size * 0.16] }) }, { rotate: v.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '-8deg'] }) }]
-    : [{ rotate: v.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '12deg'] }) }];
-
+  const p = POSE[mood];
+  const wing = (side: 'l' | 'r') => (
+    <Animated.View key={side} style={[StyleSheet.absoluteFill, { transformOrigin: side === 'l' ? '33% 54%' : '67% 54%', transform: [{ rotate: deg(v, p[side]) }, { scale: side === 'r' ? p.sr ?? 1 : 1 }] }]}>
+      <Svg width="100%" height="100%" viewBox="0 0 200 200"><BentoWing right={side === 'r'} /></Svg>
+    </Animated.View>
+  );
+  const body = mood === 'celebracao'
+    ? [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [0, -size * 0.1] }) }]
+    : mood === 'orgulhoso' ? [{ scaleY: v.interpolate({ inputRange: [0, 1], outputRange: [1, 1.018] }) }]
+    : mood === 'alerta' ? [{ translateX: v.interpolate({ inputRange: [0, 1], outputRange: [0, size * 0.02] }) }] : [];
   return (
     <View style={{ width: size * 1.1, height: size * 1.1, alignItems: 'center', justifyContent: 'center' }} accessible accessibilityLabel={LABEL[mood]}>
-      <Animated.View style={{ transform }}>
-        <Image source={IMG} style={{ width: size * 0.965, height: size }} resizeMode="contain" />
+      <Animated.View style={{ width: size * 1.08, height: size * 1.08, transformOrigin: '50% 100%', transform: body }}>
+        <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" viewBox="0 0 200 200"><BentoBack /></Svg>
+        {p.front !== 'both' && wing('l')}
+        {!p.front && wing('r')}
+        <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" viewBox="0 0 200 200"><BentoBody /></Svg>
+        {p.front === 'both' && <>{wing('l')}{wing('r')}</>}
+        <Animated.View style={[StyleSheet.absoluteFill, { transformOrigin: '50% 50%', transform: [{ rotate: deg(v, p.head) }] }]}>
+          <Svg width="100%" height="100%" viewBox="0 0 200 200"><BentoHead mood={mood} blink={blink} open={mouth === 'a' || mouth === 'o'} /></Svg>
+        </Animated.View>
+        <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" viewBox="0 0 200 200"><BentoBow /></Svg>
+        {p.front === 'r' && wing('r')}
       </Animated.View>
-      <View style={[s.badge, { right: 0, top: 0 }]}><Text style={{ fontSize: fs(Math.max(12, size / 7)) }}>{BADGE[mood]}</Text></View>
     </View>
   );
 }
-
-const s = StyleSheet.create({
-  badge: { position: 'absolute', backgroundColor: '#fff', borderRadius: 20, paddingHorizontal: 4, paddingVertical: 1, borderWidth: 1, borderColor: '#DCE1E7' },
-});

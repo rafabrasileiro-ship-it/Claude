@@ -1,0 +1,769 @@
+{
+ "id": "L047",
+ "number": 47,
+ "origin": "autoral",
+ "title": "Viagem em Família",
+ "grammar": "Miss, take, get e arrive em viagem; what a + substantivo; advérbio safely.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Pack your bags",
+   "pt": "Faça as malas"
+  },
+  {
+   "id": "c2",
+   "en": "Are we there yet?",
+   "pt": "Já chegamos?"
+  },
+  {
+   "id": "c3",
+   "en": "Let's take a break",
+   "pt": "Vamos fazer uma pausa"
+  },
+  {
+   "id": "c4",
+   "en": "We missed the exit",
+   "pt": "Passamos da saída",
+   "note": "“Miss” = perder, deixar passar."
+  },
+  {
+   "id": "c5",
+   "en": "A road trip",
+   "pt": "Uma viagem de carro"
+  },
+  {
+   "id": "c6",
+   "en": "Can you see the ocean?",
+   "pt": "Você consegue ver o mar?"
+  },
+  {
+   "id": "c7",
+   "en": "What a view!",
+   "pt": "Que vista!"
+  },
+  {
+   "id": "c8",
+   "en": "Fill up the tank",
+   "pt": "Encha o tanque"
+  },
+  {
+   "id": "c9",
+   "en": "Stretch my legs",
+   "pt": "Esticar as pernas"
+  },
+  {
+   "id": "c10",
+   "en": "Drive safely",
+   "pt": "Dirija com cuidado"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "maria",
+   "en": "Pack your bags. We leave at six.",
+   "pt": "Façam as malas. Saímos às seis."
+  },
+  {
+   "id": "s2",
+   "who": "davi",
+   "en": "Are we there yet, Dad?",
+   "pt": "Já chegamos, papai?"
+  },
+  {
+   "id": "s3",
+   "who": "lucas",
+   "en": "We missed the exit, so we have to turn around.",
+   "pt": "Passamos da saída, então temos que voltar."
+  },
+  {
+   "id": "s4",
+   "who": "gabriel",
+   "en": "Let's take a break and eat something.",
+   "pt": "Vamos fazer uma pausa e comer alguma coisa."
+  },
+  {
+   "id": "s5",
+   "who": "alice",
+   "en": "A road trip is long, but it brings us together.",
+   "pt": "Uma viagem de carro é longa, mas nos une."
+  },
+  {
+   "id": "s6",
+   "who": "lucas",
+   "en": "I need to stretch my legs.",
+   "pt": "Eu preciso esticar as pernas."
+  },
+  {
+   "id": "s7",
+   "who": "gabriel",
+   "en": "Fill up the tank before the mountains.",
+   "pt": "Encha o tanque antes das montanhas."
+  },
+  {
+   "id": "s8",
+   "who": "liz",
+   "en": "Can you see the ocean from here?",
+   "pt": "Você consegue ver o mar daqui?"
+  },
+  {
+   "id": "s9",
+   "who": "maria",
+   "en": "What a view! Take a picture!",
+   "pt": "Que vista! Tire uma foto!"
+  },
+  {
+   "id": "s10",
+   "who": "alice",
+   "en": "Drive safely and call us tonight.",
+   "pt": "Dirija com cuidado e ligue para nós hoje à noite."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "A mala da Liz",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "maria",
+     "en": "Pack your bags, everyone! We leave at six.",
+     "pt": "Façam as malas, pessoal! Saímos às seis."
+    },
+    {
+     "who": "liz",
+     "en": "I packed my bear, my drum, and a rock.",
+     "pt": "Eu pus na mala o meu urso, o meu tambor e uma pedra."
+    },
+    {
+     "who": "gabriel",
+     "en": "A rock? We are going to the beach, Liz.",
+     "pt": "Uma pedra? Nós vamos à praia, Liz."
+    },
+    {
+     "who": "liz",
+     "en": "My rock wants to see the ocean too.",
+     "pt": "A minha pedra também quer ver o mar."
+    },
+    {
+     "who": "davi",
+     "en": "And where are your clothes?",
+     "pt": "E onde estão as suas roupas?"
+    },
+    {
+     "who": "liz",
+     "en": "Oh. Can I borrow yours?",
+     "pt": "Ah. Posso pegar as suas emprestadas?"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O celeiro vermelho",
+  "lines": [
+   {
+    "who": "theo",
+    "en": "Are we there yet?",
+    "pt": "Já chegamos?"
+   },
+   {
+    "who": "lucas",
+    "en": "Not yet, son. Ten more minutes.",
+    "pt": "Ainda não, filho. Mais dez minutos."
+   },
+   {
+    "who": "alice",
+    "en": "Lucas, I think we missed the exit.",
+    "pt": "Lucas, acho que passamos da saída."
+   },
+   {
+    "who": "lucas",
+    "en": "Impossible. I know this road very well.",
+    "pt": "Impossível. Eu conheço muito bem esta estrada."
+   },
+   {
+    "who": "alice",
+    "en": "That is the same red barn, for the third time.",
+    "pt": "Esse é o mesmo celeiro vermelho, pela terceira vez."
+   },
+   {
+    "who": "lucas",
+    "en": "Well, let's take a break and ask for help.",
+    "pt": "Bem, vamos fazer uma pausa e pedir ajuda."
+   }
+  ],
+  "questions": [
+   {
+    "q": "O que Alice percebeu?",
+    "options": [
+     "Que passaram da saída",
+     "Que o carro quebrou",
+     "Que Theo dormiu"
+    ],
+    "answer": "Que passaram da saída",
+    "lang": "pt"
+   },
+   {
+    "q": "O que eles viram três vezes?",
+    "options": [
+     "O mesmo celeiro vermelho",
+     "A mesma praia",
+     "Um posto de gasolina"
+    ],
+    "answer": "O mesmo celeiro vermelho",
+    "lang": "pt"
+   },
+   {
+    "q": "O que Lucas decide?",
+    "options": [
+     "Fazer uma pausa e pedir ajuda",
+     "Voltar para casa",
+     "Ir mais rápido"
+    ],
+    "answer": "Fazer uma pausa e pedir ajuda",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Praia dos Pêssegos",
+  "icon": "🍑",
+  "cast": [
+   "davi",
+   "gabriel",
+   "maria",
+   "liz"
+  ],
+  "intro": "Faltam duas horas para a praia quando o carro começa a balançar. Davi olha pela janela e só vê árvores.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "davi",
+      "en": "Are we there yet? I can't see the ocean.",
+      "pt": "Já chegamos? Não consigo ver o mar."
+     },
+     {
+      "who": "gabriel",
+      "en": "That noise was our tire. Everybody out, please.",
+      "pt": "Aquele barulho foi o nosso pneu. Todos para fora, por favor."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que aconteceu?",
+     "options": [
+      "O pneu estourou",
+      "Eles chegaram à praia",
+      "Acabou a gasolina"
+     ],
+     "answer": "O pneu estourou",
+     "lang": "pt",
+     "why": "Carro balançando e barulho: foi o pneu."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "maria",
+      "en": "We don't have another tire, Gabriel.",
+      "pt": "Nós não temos outro pneu, Gabriel."
+     },
+     {
+      "who": "liz",
+      "en": "Look! A lady with a basket!",
+      "pt": "Olhem! Uma senhora com um cesto!"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete a ideia de Maria: “Let's take a ___ under that tree.”",
+     "options": [
+      "break",
+      "brake",
+      "broken"
+     ],
+     "answer": "break",
+     "lang": "en",
+     "why": "“Take a break” = fazer uma pausa."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "maria",
+      "en": "Her son can fix it, but it will take three hours.",
+      "pt": "O filho dela pode consertar, mas vai levar três horas."
+     },
+     {
+      "who": "gabriel",
+      "en": "Three hours? And these peaches are for us?",
+      "pt": "Três horas? E estes pêssegos são para nós?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que a senhora ofereceu?",
+     "options": [
+      "Pêssegos e o conserto do pneu",
+      "Uma carona até a praia",
+      "Um quarto para dormir"
+     ],
+     "answer": "Pêssegos e o conserto do pneu",
+     "lang": "pt",
+     "why": "Ela tinha um cesto cheio e um filho que sabia consertar."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "liz",
+      "en": "I love this beach!",
+      "pt": "Eu amo esta praia!"
+     },
+     {
+      "who": "davi",
+      "en": "This is a farm, Liz. But what a view!",
+      "pt": "Isto é uma fazenda, Liz. Mas que vista!"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que a família aprendeu na estrada?",
+     "options": [
+      "Que um contratempo pode virar aventura",
+      "Que viajar não vale a pena",
+      "Que é melhor ir sozinho"
+     ],
+     "answer": "Que um contratempo pode virar aventura",
+     "lang": "pt",
+     "why": "A diferença está no jeito de olhar para o imprevisto."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "lucas",
+  "ask": "Good morning! Where are you going on this road trip?",
+  "askPt": "Bom dia! Aonde você vai nesta viagem de carro?",
+  "model": "We are going to the beach.",
+  "modelPt": "Nós vamos à praia.",
+  "accept": [
+   "We are going to the beach.",
+   "To the mountains.",
+   "I'm going to visit my family.",
+   "We are going to the beach, sir."
+  ],
+  "turns": [
+   {
+    "ask": "Nice! Do you want to take a break?",
+    "askPt": "Que bom! Você quer fazer uma pausa?",
+    "model": "Yes, please. I need to stretch my legs.",
+    "modelPt": "Quero, por favor. Preciso esticar as pernas.",
+    "accept": [
+     "Yes, please. I need to stretch my legs.",
+     "Yes, let's take a break.",
+     "No, thank you. We are almost there.",
+     "I need to fill up the tank."
+    ]
+   },
+   {
+    "ask": "The gas station is over there. Drive safely!",
+    "askPt": "O posto fica ali. Dirija com cuidado!",
+    "model": "Thank you, sir. God bless you.",
+    "modelPt": "Obrigado, senhor. Deus o abençoe.",
+    "accept": [
+     "Thank you, sir. God bless you.",
+     "Thank you very much.",
+     "You too!",
+     "Thanks. What a view!"
+    ]
+   }
+  ]
+ },
+ "wisdom": "w91",
+ "tips": [
+  "schwa",
+  "final_consonant",
+  "short_i"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que transforma pneu furado em história de família.",
+  "presupposition": "Quando alguém no banco de trás perguntar se falta muito, você vai responder em inglês e rir por dentro.",
+  "futurePacing": [
+   "Imagine a próxima viagem com quem você ama.",
+   "Veja a janela aberta, o vento, alguém cantando desafinado.",
+   "Perceba que o melhor lugar da viagem é o carro cheio."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Já chegamos?",
+   "objective": "Falar de malas e de estrada.",
+   "intro": "Quando a sua família pegar a estrada, você já vai ter as frases na bagagem.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "As crianças perguntam isso a cada cinco minutos na estrada. O quê?",
+     "options": [
+      "Are we there yet?",
+      "Is there we yet?",
+      "Did we there yesterday?"
+     ],
+     "answer": "Are we there yet?",
+     "explain": "“Are we there yet?” = já chegamos?",
+     "speak": "Are we there yet?"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Você dirige há três horas e quer parar um pouco. O que diz?",
+     "options": [
+      "Let's take a break.",
+      "Let's take a brake.",
+      "Let's break it."
+     ],
+     "answer": "Let's take a break.",
+     "explain": "“Break” é pausa; “brake” é freio.",
+     "speak": "Let's take a break."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Passamos da saída",
+   "objective": "Resolver imprevistos na estrada.",
+   "intro": "Quando você concluir esta lição, até o caminho errado vai render uma boa história.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Miss, arrive e get",
+     "body": "miss the exit = passar da saída; miss the bus = perder o ônibus; miss my family = sentir falta da família.\narrive IN a city; arrive AT a place: arrive in Recife, arrive at the hotel.\nget home, get there = chegar (sem preposição).\nWhat a + coisa! = que coisa!: What a view!",
+     "examples": [
+      "s3",
+      "s4",
+      "s9"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "missed",
+     "options": [
+      "missed",
+      "lost",
+      "forgot"
+     ],
+     "explain": "“Miss the exit” = passar da saída."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "break",
+     "options": [
+      "break",
+      "brake",
+      "broke"
+     ],
+     "explain": "“Take a break” = fazer uma pausa. “Brake” é o freio."
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "What",
+     "options": [
+      "What",
+      "How",
+      "Which"
+     ],
+     "explain": "“What a view!” = que vista!"
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O celeiro vermelho",
+   "objective": "Achar os detalhes importantes sem ler nada.",
+   "intro": "Quando você fechar os olhos e ouvir, vai perceber que já separa cada palavra.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s9"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "A mala da Liz",
+   "objective": "Usar as novas expressões dentro de um diálogo real.",
+   "intro": "Quando você chegar à última fala, estas pessoas já vão parecer vizinhas suas.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Dizer as frases do nível em voz alta, sem ler por letras.",
+   "intro": "Quando você imitar a música da frase, e não só as palavras, vai soar muito mais natural.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Ocean” soa “ÔU-chân”: o C tem som de “ch”, e o fim é fraquinho.",
+     "tip": "schwa"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Praia dos Pêssegos",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Um amigo vai pegar a estrada. Como você se despede?",
+     "options": [
+      "Drive safely!",
+      "Drive yet!",
+      "Miss the exit!"
+     ],
+     "answer": "Drive safely!",
+     "explain": "“Drive safely” = dirija com cuidado.",
+     "speak": "Drive safely!"
+    },
+    {
+     "kind": "fill",
+     "ref": "s10",
+     "blank": "safely",
+     "options": [
+      "safely",
+      "safe",
+      "save"
+     ],
+     "explain": "Dirigir como? Com segurança: “safely”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    },
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

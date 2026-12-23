@@ -20,19 +20,23 @@ export const levelDone = (p: Profile, levelId: string) => isDone(p, levelId, 10)
 export const lessonsDone = (p: Profile, levelId: string) => curriculum.slots.filter((s) => isDone(p, levelId, s.slot)).length;
 export const levelsCompleted = (p: Profile) => AVAILABLE.filter((l) => levelDone(p, l.id)).length;
 
-/** Um nível disponível fica liberado quando o Checkpoint de Honra do nível disponível anterior é concluído. */
+/**
+ * Um nível fica liberado quando o Checkpoint de Honra do anterior é concluído. Também ficam abertos os níveis
+ * já começados (atualizações do app não trancam ninguém) e os liberados pelo Teste de Nivelamento.
+ */
 export function levelUnlocked(p: Profile, levelId: string): boolean {
   const i = AVAILABLE.findIndex((l) => l.id === levelId);
   if (i < 0) return false;
-  return i === 0 || levelDone(p, AVAILABLE[i - 1].id);
+  return i === 0 || AVAILABLE[i].n <= (p.placed ?? 0) || levelDone(p, AVAILABLE[i - 1].id) || lessonsDone(p, levelId) > 0;
 }
 export function lessonUnlocked(p: Profile, levelId: string, slot: number): boolean {
   if (!levelUnlocked(p, levelId)) return false;
   return slot === 1 || isDone(p, levelId, slot - 1);
 }
-/** Nível atual: o primeiro disponível ainda não concluído (ou o último, se todos estiverem concluídos). */
+/** Nível atual: o primeiro ainda não concluído a partir do ponto indicado pelo nivelamento (ou o último, se tudo foi concluído). */
 export function currentLevel(p: Profile): LevelDef {
-  return AVAILABLE.find((l) => levelUnlocked(p, l.id) && !levelDone(p, l.id)) ?? AVAILABLE[AVAILABLE.length - 1];
+  const open = AVAILABLE.filter((l) => levelUnlocked(p, l.id) && !levelDone(p, l.id));
+  return open.find((l) => l.n >= (p.placed ?? 0)) ?? open[0] ?? AVAILABLE[AVAILABLE.length - 1];
 }
 /** Próxima lição a fazer no nível (1–10), ou null se o nível estiver completo. */
 export function nextSlot(p: Profile, levelId: string): number | null {

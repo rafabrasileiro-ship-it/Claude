@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ScrollView, StyleSheet, Text, TextInput, View, Pressable } from 'react-native';
+import { ScrollView, Share, StyleSheet, Text, TextInput, View, Pressable } from 'react-native';
 import { colors, fonts, radius, space, fs } from '../theme';
 import { Btn, Card, H1, P } from '../components/ui';
 import { useStore } from '../store';
@@ -7,6 +7,9 @@ import { activeStreak, lessonsToday, newProfile, tierName } from '../engine/game
 import { AVAILABLE, currentLevel, levelsCompleted } from '../engine/levels';
 import { weakWords } from '../engine/pron';
 import Bento from '../components/Bento';
+import Portrait from '../art/Portrait';
+import { avatarOf } from '../art/looks';
+import { exportProfile, importProfile } from '../engine/backup';
 import type { Profile } from '../types';
 
 const GOALS = [1, 2, 3, 5];
@@ -26,6 +29,8 @@ export default function Family() {
   const [age, setAge] = useState('');
   const [sex, setSex] = useState<'M' | 'F'>('M');
   const [msg, setMsg] = useState('');
+  const [code, setCode] = useState('');
+  const [note, setNote] = useState<[boolean, string] | null>(null);
 
   if (!unlocked) {
     const hasPin = !!state.parentPin;
@@ -55,6 +60,19 @@ export default function Family() {
     setName(''); setAge('');
   };
 
+  const backup = (p: Profile) => {
+    Share.share({ title: `True Lingo: progresso de ${p.name}`, message: exportProfile(p) }).catch(() => setNote([false, 'Não foi possível abrir o compartilhamento.']));
+  };
+  const restore = () => {
+    const p = importProfile(code);
+    if (!p) { setNote([false, 'Código incompleto ou alterado. Copie a mensagem inteira, começando por TL1.']); return; }
+    setState((x) => {
+      const same = x.profiles.some((q) => q.id === p.id && q.name === p.name);
+      const id = same ? p.id : `p${Date.now()}`;
+      return { ...x, activeProfileId: id, profiles: same ? x.profiles.map((q) => (q.id === id ? p : q)) : [...x.profiles, { ...p, id }] };
+    });
+    setCode(''); setNote([true, `Progresso de ${p.name} restaurado: ${levelsCompleted(p)} níveis concluídos.`]);
+  };
   const edit = (id: string, fn: (p: Profile) => Profile) => setState((x) => ({ ...x, profiles: x.profiles.map((q) => (q.id === id ? fn(q) : q)) }));
 
   return (
@@ -72,7 +90,10 @@ export default function Family() {
         const weak = weakWords(p, 99).length;
         return (
           <Card key={p.id} style={[{ gap: 8 }, active && { borderColor: colors.gold, borderWidth: 2 }]}>
-            <Text style={s.name}>{p.isChild ? (p.sex === 'M' ? '👦' : '👧') : (p.sex === 'M' ? '👨' : '👩')} {p.name}{p.age ? `, ${p.age} anos` : ''}{active ? '  · em uso' : ''}</Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+              <Portrait who={avatarOf(p)} size={58} live={false} outfit={p.outfit} ring={active ? colors.gold : colors.line} />
+              <Text style={[s.name, { flex: 1 }]}>{p.name}{p.age ? `, ${p.age} anos` : ''}{active ? '\nem uso' : ''}</Text>
+            </View>
             <P style={{ fontSize: fs(13) }}>📍 Nível {cur.n}: {cur.title}</P>
             <P style={{ fontSize: fs(13) }}>🏅 {levelsCompleted(p)} de {AVAILABLE.length} níveis disponíveis concluídos (130 no total)</P>
             <P style={{ fontSize: fs(13) }}>📅 Hoje: {today}/{goal} {goal === 1 ? 'lição' : 'lições'}{today >= goal ? ' ✔ meta cumprida' : ''} · 🧭 {activeStreak(p)} dias</P>
@@ -88,6 +109,7 @@ export default function Family() {
             </View>
             <Btn kind={p.asr !== false ? 'ghost' : 'danger'} title={p.asr !== false ? '🎙️ Microfone: liberado' : '🎙️ Microfone: desligado'}
               onPress={() => edit(p.id, (q) => ({ ...q, asr: q.asr === false }))} />
+            <Btn kind="ghost" title="💾 Guardar cópia do progresso" onPress={() => backup(p)} />
             <View style={{ flexDirection: 'row', gap: space.sm }}>
               {!active && <Btn style={{ flex: 1 }} title="Usar este perfil" onPress={() => setState((x) => ({ ...x, activeProfileId: p.id }))} />}
               {state.profiles.length > 1 && (
@@ -108,6 +130,11 @@ export default function Family() {
         <Btn style={{ flex: 1 }} kind={sex === 'F' ? 'primary' : 'ghost'} title="Menina" onPress={() => setSex('F')} />
       </View>
       <Btn kind="gold" title="Adicionar perfil" disabled={!name.trim()} onPress={add} />
+      <H1 style={{ fontSize: fs(18) }}>Restaurar uma cópia</H1>
+      <P style={{ fontSize: fs(13), color: colors.muted }}>Trocou de celular? Cole aqui o código que você guardou (começa por TL1).</P>
+      <TextInput value={code} onChangeText={setCode} placeholder="TL1…" placeholderTextColor={colors.muted} autoCapitalize="none" autoCorrect={false} multiline numberOfLines={3} style={[s.inputText, { maxHeight: 120 }]} />
+      {note && <P style={{ color: note[0] ? colors.olive : colors.crimson, fontFamily: fonts.sansBold }}>{note[1]}</P>}
+      <Btn kind="gold" title="Restaurar" disabled={!code.trim()} onPress={restore} />
       <Btn kind="ghost" title="Trancar área dos pais" onPress={() => setUnlocked(false)} />
     </ScrollView>
   );

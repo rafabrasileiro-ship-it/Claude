@@ -1,0 +1,771 @@
+{
+ "id": "L041",
+ "number": 41,
+ "origin": "autoral",
+ "title": "Compra Consciente",
+ "grammar": "Too + adjetivo; adjetivo + enough; one / ones; need × want.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Do we need it?",
+   "pt": "Nós precisamos disso?"
+  },
+  {
+   "id": "c2",
+   "en": "It's too expensive",
+   "pt": "É caro demais"
+  },
+  {
+   "id": "c3",
+   "en": "It's on sale",
+   "pt": "Está em promoção"
+  },
+  {
+   "id": "c4",
+   "en": "I'm just looking",
+   "pt": "Estou só olhando"
+  },
+  {
+   "id": "c5",
+   "en": "We already have one",
+   "pt": "Nós já temos um"
+  },
+  {
+   "id": "c6",
+   "en": "That's a good price",
+   "pt": "É um bom preço"
+  },
+  {
+   "id": "c7",
+   "en": "I'll think about it",
+   "pt": "Vou pensar no assunto"
+  },
+  {
+   "id": "c8",
+   "en": "Good enough",
+   "pt": "Bom o bastante"
+  },
+  {
+   "id": "c9",
+   "en": "A used one",
+   "pt": "Um usado"
+  },
+  {
+   "id": "c10",
+   "en": "Keep the receipt",
+   "pt": "Guarde o recibo",
+   "note": "O “p” de “receipt” é mudo."
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "beatriz",
+   "en": "Do we need it, or do we just want it?",
+   "pt": "Nós precisamos disso ou só queremos?"
+  },
+  {
+   "id": "s2",
+   "who": "jose",
+   "en": "It's too expensive. Let's try another store.",
+   "pt": "É caro demais. Vamos tentar outra loja."
+  },
+  {
+   "id": "s3",
+   "who": "arthur",
+   "en": "This helmet is on sale.",
+   "pt": "Este capacete está em promoção."
+  },
+  {
+   "id": "s4",
+   "who": "beatriz",
+   "en": "No, thank you. I'm just looking.",
+   "pt": "Não, obrigada. Estou só olhando."
+  },
+  {
+   "id": "s5",
+   "who": "jose",
+   "en": "We already have one at home.",
+   "pt": "Nós já temos um em casa."
+  },
+  {
+   "id": "s6",
+   "who": "cecilia",
+   "en": "This doll is pretty, but my old one is nicer.",
+   "pt": "Esta boneca é bonita, mas a minha antiga é mais legal."
+  },
+  {
+   "id": "s7",
+   "who": "arthur",
+   "en": "A used one is good enough for me.",
+   "pt": "Um usado é bom o bastante para mim."
+  },
+  {
+   "id": "s8",
+   "who": "beatriz",
+   "en": "Keep the receipt in your wallet.",
+   "pt": "Guarde o recibo na carteira."
+  },
+  {
+   "id": "s9",
+   "who": "jose",
+   "en": "I'll think about it and come back tomorrow.",
+   "pt": "Vou pensar no assunto e volto amanhã."
+  },
+  {
+   "id": "s10",
+   "who": "beatriz",
+   "en": "That's a good price for a winter coat.",
+   "pt": "É um bom preço para um casaco de inverno."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "A bicicleta da vitrine",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "arthur",
+     "en": "Dad, look! It's on sale!",
+     "pt": "Papai, olhe! Está em promoção!"
+    },
+    {
+     "who": "jose",
+     "en": "One hundred and fifty dollars. Do you need it?",
+     "pt": "Cento e cinquenta dólares. Você precisa dela?"
+    },
+    {
+     "who": "arthur",
+     "en": "Well, my old one still works.",
+     "pt": "Bem, a minha antiga ainda funciona."
+    },
+    {
+     "who": "jose",
+     "en": "So, do you need it today, or do you want it today?",
+     "pt": "Então, você precisa dela hoje ou quer hoje?"
+    },
+    {
+     "who": "arthur",
+     "en": "I want it. A lot!",
+     "pt": "Eu quero. Muito!"
+    },
+    {
+     "who": "jose",
+     "en": "Then think about it, and tell me tomorrow.",
+     "pt": "Então pense no assunto e me diga amanhã."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O abajur solitário",
+  "lines": [
+   {
+    "who": "beatriz",
+    "en": "Good. We have the notebooks and the pencils.",
+    "pt": "Ótimo. Já temos os cadernos e os lápis."
+   },
+   {
+    "who": "cecilia",
+    "en": "Mom, can we buy this pink lamp?",
+    "pt": "Mamãe, podemos comprar este abajur cor-de-rosa?"
+   },
+   {
+    "who": "beatriz",
+    "en": "Is it on our list?",
+    "pt": "Está na nossa lista?"
+   },
+   {
+    "who": "cecilia",
+    "en": "No, but it looks so lonely.",
+    "pt": "Não, mas ele parece tão sozinho."
+   },
+   {
+    "who": "beatriz",
+    "en": "We already have one in your bedroom.",
+    "pt": "Nós já temos um no seu quarto."
+   },
+   {
+    "who": "cecilia",
+    "en": "You are right. Goodbye, little lamp!",
+    "pt": "A senhora tem razão. Tchau, abajurzinho!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "O que Cecília quer comprar?",
+    "options": [
+     "Um abajur",
+     "Um caderno",
+     "Uma mochila"
+    ],
+    "answer": "Um abajur",
+    "lang": "pt"
+   },
+   {
+    "q": "Por que Beatriz diz não?",
+    "options": [
+     "Porque já têm um em casa",
+     "Porque a loja fechou",
+     "Porque está quebrado"
+    ],
+    "answer": "Porque já têm um em casa",
+    "lang": "pt"
+   },
+   {
+    "q": "Como Cecília reage?",
+    "options": [
+     "Concorda e se despede do abajur",
+     "Chora e grita",
+     "Esconde o abajur"
+    ],
+    "answer": "Concorda e se despede do abajur",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Tênis da Vitrine",
+  "icon": "👟",
+  "cast": [
+   "arthur",
+   "beatriz"
+  ],
+  "intro": "Arthur juntou quarenta dólares para um tênis novo. Na porta da loja, um menino olha a mesma vitrine.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "arthur",
+      "en": "Mom, these are the ones! They make you run faster!",
+      "pt": "Mamãe, são estes! Eles fazem a gente correr mais rápido!"
+     },
+     {
+      "who": "beatriz",
+      "en": "Eighty dollars? That's too expensive, Arthur.",
+      "pt": "Oitenta dólares? É caro demais, Arthur."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete a pergunta de Beatriz: “Do you ___ them, or do you want them?”",
+     "options": [
+      "need",
+      "keep",
+      "sell"
+     ],
+     "answer": "need",
+     "lang": "en",
+     "why": "“Need” = precisar; “want” = querer."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "arthur",
+      "en": "Mom, look at that boy's shoes. I can see his toes.",
+      "pt": "Mamãe, olhe os sapatos daquele menino. Dá para ver os dedos dele."
+     },
+     {
+      "who": "beatriz",
+      "en": "Yes. I saw him too.",
+      "pt": "É. Eu também o vi."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que Arthur percebeu?",
+     "options": [
+      "Que o menino precisa mais do que ele",
+      "Que o menino corre muito",
+      "Que a loja vai fechar"
+     ],
+     "answer": "Que o menino precisa mais do que ele",
+     "lang": "pt",
+     "why": "Olhar em volta muda o que a gente acha que precisa."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "arthur",
+      "en": "Are these on sale? They are thirty-five dollars.",
+      "pt": "Estes estão em promoção? Custam trinta e cinco dólares."
+     },
+     {
+      "who": "beatriz",
+      "en": "That's a good price. Are they for you?",
+      "pt": "É um bom preço. São para você?"
+     },
+     {
+      "who": "arthur",
+      "en": "No, Mom. My old ones are good enough.",
+      "pt": "Não, mamãe. Os meus antigos são bons o bastante."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Para quem é o tênis?",
+     "options": [
+      "Para o menino da vitrine",
+      "Para o Arthur",
+      "Para a Cecília"
+     ],
+     "answer": "Para o menino da vitrine",
+     "lang": "pt",
+     "why": "Arthur vai continuar com o antigo."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "arthur",
+      "en": "Hi! I'm Arthur. These are for you, if you like them.",
+      "pt": "Oi! Eu sou o Arthur. Estes são para você, se você gostar."
+     },
+     {
+      "who": "beatriz",
+      "en": "Come, son. Let's not make him feel ashamed.",
+      "pt": "Venha, filho. Não vamos deixá-lo com vergonha."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Por que saíram logo em seguida?",
+     "options": [
+      "Porque quem dá de coração não faz plateia",
+      "Porque estavam atrasados",
+      "Porque se arrependeram"
+     ],
+     "answer": "Porque quem dá de coração não faz plateia",
+     "lang": "pt",
+     "why": "Generosidade de verdade protege a dignidade de quem recebe."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "jose",
+  "ask": "That coat is nice. Are you going to buy it?",
+  "askPt": "Esse casaco é bonito. Você vai comprar?",
+  "model": "No, it's too expensive.",
+  "modelPt": "Não, é caro demais.",
+  "accept": [
+   "No, it's too expensive.",
+   "I'm just looking.",
+   "I already have one.",
+   "I'll think about it."
+  ],
+  "turns": [
+   {
+    "ask": "Look, this one is on sale.",
+    "askPt": "Olhe, este está em promoção.",
+    "model": "That's a good price, but I don't need it.",
+    "modelPt": "É um bom preço, mas eu não preciso.",
+    "accept": [
+     "That's a good price, but I don't need it.",
+     "It's good enough. I'll take it.",
+     "I'll think about it.",
+     "We already have one."
+    ]
+   },
+   {
+    "ask": "You know how to shop!",
+    "askPt": "Você sabe comprar!",
+    "model": "Thank you. We buy what we need.",
+    "modelPt": "Obrigado. Nós compramos o que precisamos.",
+    "accept": [
+     "Thank you. We buy what we need.",
+     "Thank you, sir.",
+     "I learned from my father."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w71",
+ "tips": [
+  "silent",
+  "schwa",
+  "z_between"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que decide a compra com a cabeça, e não com a vitrine.",
+  "presupposition": "Quando uma promoção piscar na sua frente, você vai sorrir e pensar: “Do we need it?”",
+  "futurePacing": [
+   "Imagine a sua casa só com o que serve e é querido.",
+   "Veja o dinheiro que sobrou virar passeio, livro, ajuda.",
+   "Perceba como ter o bastante é mais leve do que ter demais."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Preciso ou quero?",
+   "objective": "Decidir antes de comprar.",
+   "intro": "Quando você perguntar “Do we need it?”, a vitrine perde metade da força.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "O vendedor se aproxima, mas você não vai comprar nada. O que diz?",
+     "options": [
+      "I'm just looking, thank you.",
+      "I'm just sleeping, thank you.",
+      "Look at me, please."
+     ],
+     "answer": "I'm just looking, thank you.",
+     "explain": "“Just looking” = só olhando.",
+     "speak": "I'm just looking, thank you."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "O preço passou do que você pode pagar. O que diz?",
+     "options": [
+      "It's too expensive.",
+      "It's expensive enough.",
+      "It's too cheap."
+     ],
+     "answer": "It's too expensive.",
+     "explain": "“Too” = demais.",
+     "speak": "It's too expensive."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Bom o bastante",
+   "objective": "Usar “too” e “enough”.",
+   "intro": "Quando você concluir estes 3 minutos, vai saber dizer “caro demais” com elegância.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Too e enough",
+     "body": "too + adjetivo = demais: too expensive (caro demais).\nadjetivo + enough = o bastante: good enough, big enough.\none / ones evitam repetir a palavra: a used one (um usado), the red ones (os vermelhos).",
+     "examples": [
+      "s2",
+      "s7",
+      "s6"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "too",
+     "options": [
+      "too",
+      "enough",
+      "many"
+     ],
+     "explain": "“Too expensive” = caro demais."
+    },
+    {
+     "kind": "fill",
+     "ref": "s7",
+     "blank": "enough",
+     "options": [
+      "enough",
+      "too",
+      "very"
+     ],
+     "explain": "Depois do adjetivo: “good enough”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "one",
+     "options": [
+      "one",
+      "ones",
+      "it"
+     ],
+     "explain": "“My old one” = a minha antiga (a boneca)."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O abajur solitário",
+   "objective": "Captar quem fala, o que acontece e por quê.",
+   "intro": "Quando você relaxar e só escutar, vai notar que o sentido chega antes da tradução.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "A bicicleta da vitrine",
+   "objective": "Prever a próxima fala, como numa conversa de verdade.",
+   "intro": "Quando você adivinhar a resposta antes de ela aparecer, vai saber que já pensa em inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Ganhar firmeza na dicção e responder de viva voz.",
+   "intro": "Quando você falar devagar e com calma, vai notar que a clareza vem sozinha.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "Em “receipt” o P é mudo: “rissít”. Em “expensive”, a sílaba forte é a do meio: “eks-PÉN-siv”.",
+     "tip": "silent"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Tênis da Vitrine",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Você não quer decidir agora. O que diz?",
+     "options": [
+      "I'll think about it.",
+      "We already have one.",
+      "Keep the receipt."
+     ],
+     "answer": "I'll think about it.",
+     "explain": "“I'll think about it” = vou pensar no assunto.",
+     "speak": "I'll think about it."
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "about",
+     "options": [
+      "about",
+      "on",
+      "of"
+     ],
+     "explain": "“Think about it” = pensar no assunto."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

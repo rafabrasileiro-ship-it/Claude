@@ -81,6 +81,7 @@ export function newProfile(id: string, name: string, isChild: boolean, sex: 'M' 
     bestStreak: 0, league: { tier: 0, week: weekKey() },
     daily: { day: '', picked: [], c: {}, claimed: [] }, chests: [],
     gold: 0, guards: 0, phon: {}, proverbs: {}, vault: '', goal: 2, asr: true,
+    placed: 0, days: {}, radio: {}, best: { flash: 0, ear: 0 },
   };
 }
 
@@ -97,6 +98,7 @@ export function migrateProfile(p: Profile): Profile {
     chests: (p.chests ?? []).filter((c) => /^L\d{3}-a\d$/.test(c)),
     gold: p.gold ?? 0, guards: p.guards ?? 0, phon: p.phon ?? {}, proverbs: p.proverbs ?? {},
     vault: p.vault ?? '', goal: p.goal ?? 2, asr: p.asr ?? true,
+    placed: p.placed ?? 0, days: p.days ?? {}, radio: p.radio ?? {}, best: p.best ?? { flash: 0, ear: 0 },
   };
 }
 
@@ -110,6 +112,13 @@ export const vaultAvailable = (p: Profile, today = dayKey()) => missionsAllDone(
 export function claimVault(p: Profile, today = dayKey()): Profile {
   if (!vaultAvailable(p, today)) return p;
   return { ...p, vault: today, talents: p.talents + VAULT_TALENTS, shields: { count: MAX_SHIELDS, updatedAt: Date.now() } };
+}
+/** Guarda a sessão de hoje no calendário da Constância (mantém os últimos 400 dias). */
+export function markDay(p: Profile, today = dayKey()): Profile {
+  const days = { ...(p.days ?? {}), [today]: (p.days?.[today] ?? 0) + 1 };
+  const keys = Object.keys(days).sort();
+  if (keys.length > 400) keys.slice(0, keys.length - 400).forEach((k) => delete days[k]);
+  return { ...p, days };
 }
 export const lessonsToday = (p: Profile, today = dayKey()) => (p.daily.day === today ? p.daily.c.lessons ?? 0 : 0);
 
@@ -125,6 +134,9 @@ export const MISSIONS: MissionDef[] = [
   { id: 'perfect', title: 'Faça uma lição sem nenhum erro', counter: 'perfect', goal: 1, reward: 25 },
   { id: 'practice', title: 'Faça o Treino de Revisão & Pronúncia', counter: 'practice', goal: 1, reward: 20 },
   { id: 'listen', title: 'Conclua uma Estação de Escuta', counter: 'listening', goal: 1, reward: 25 },
+  { id: 'radio', title: 'Ouça um episódio da Rádio True Lingo', counter: 'radio', goal: 1, reward: 25 },
+  { id: 'flash', title: 'Acerte 15 no Desafio Relâmpago', counter: 'flashHits', goal: 15, reward: 25 },
+  { id: 'ear', title: 'Acerte 8 sons no Ouvido Afiado', counter: 'earHits', goal: 8, reward: 20 },
 ];
 export const missionById = (id: string) => MISSIONS.find((m) => m.id === id)!;
 
@@ -139,7 +151,7 @@ export function ensureDaily(p: Profile, ctx: { chronicleAvailable: boolean; hasD
   const ranked = [...feasible].sort((a, b) => hash(today + a.id) - hash(today + b.id));
   // 1 missão de fala/lição, 1 de rotina e 1 de conteúdo especial, quando possível
   const picked: string[] = [];
-  for (const group of [['speak', 'perfect'], ['lessons', 'early', 'practice'], ['chron', 'listen']]) {
+  for (const group of [['speak', 'perfect', 'ear'], ['lessons', 'early', 'practice', 'flash'], ['chron', 'listen', 'radio']]) {
     const m = ranked.find((x) => group.includes(x.id) && !picked.includes(x.id));
     if (m) picked.push(m.id);
   }

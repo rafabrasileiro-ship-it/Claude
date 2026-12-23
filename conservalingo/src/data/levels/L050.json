@@ -1,0 +1,769 @@
+{
+ "id": "L050",
+ "number": 50,
+ "origin": "autoral",
+ "title": "Preposições de Lugar",
+ "grammar": "Preposições de lugar: on, in, under, above, behind, between, in front of, inside.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Under the bed",
+   "pt": "Embaixo da cama"
+  },
+  {
+   "id": "c2",
+   "en": "Behind the door",
+   "pt": "Atrás da porta"
+  },
+  {
+   "id": "c3",
+   "en": "On the top shelf",
+   "pt": "Na prateleira de cima"
+  },
+  {
+   "id": "c4",
+   "en": "In front of the house",
+   "pt": "Em frente à casa"
+  },
+  {
+   "id": "c5",
+   "en": "In the middle of the room",
+   "pt": "No meio da sala"
+  },
+  {
+   "id": "c6",
+   "en": "Inside the box",
+   "pt": "Dentro da caixa"
+  },
+  {
+   "id": "c7",
+   "en": "I looked everywhere",
+   "pt": "Procurei em todo lugar"
+  },
+  {
+   "id": "c8",
+   "en": "It's right here",
+   "pt": "Está bem aqui"
+  },
+  {
+   "id": "c9",
+   "en": "Above the stove",
+   "pt": "Acima do fogão"
+  },
+  {
+   "id": "c10",
+   "en": "Between the two chairs",
+   "pt": "Entre as duas cadeiras"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "maria",
+   "en": "The flour is on the top shelf.",
+   "pt": "A farinha está na prateleira de cima."
+  },
+  {
+   "id": "s2",
+   "who": "theo",
+   "en": "There is a monster under the bed!",
+   "pt": "Há um monstro embaixo da cama!"
+  },
+  {
+   "id": "s3",
+   "who": "lucas",
+   "en": "Your boots are behind the door.",
+   "pt": "As suas botas estão atrás da porta."
+  },
+  {
+   "id": "s4",
+   "who": "alice",
+   "en": "The children are playing in front of the house.",
+   "pt": "As crianças estão brincando em frente à casa."
+  },
+  {
+   "id": "s5",
+   "who": "gabriel",
+   "en": "The table is in the middle of the room.",
+   "pt": "A mesa está no meio da sala."
+  },
+  {
+   "id": "s6",
+   "who": "liz",
+   "en": "I am sitting between the two chairs.",
+   "pt": "Eu estou sentada entre as duas cadeiras."
+  },
+  {
+   "id": "s7",
+   "who": "gabriel",
+   "en": "The spices are above the stove.",
+   "pt": "Os temperos estão acima do fogão."
+  },
+  {
+   "id": "s8",
+   "who": "maria",
+   "en": "I looked everywhere, and it was inside the box.",
+   "pt": "Procurei em todo lugar, e estava dentro da caixa."
+  },
+  {
+   "id": "s9",
+   "who": "lucas",
+   "en": "Don't worry. It's right here.",
+   "pt": "Não se preocupe. Está bem aqui."
+  },
+  {
+   "id": "s10",
+   "who": "davi",
+   "en": "The cat jumped from the chair to the table.",
+   "pt": "O gato pulou da cadeira para a mesa."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "A cortina que fala",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "lucas",
+     "en": "Ninety-nine, one hundred! Here I come!",
+     "pt": "Noventa e nove, cem! Lá vou eu!"
+    },
+    {
+     "who": "alice",
+     "en": "Look under the table. Look behind the door.",
+     "pt": "Olhe embaixo da mesa. Olhe atrás da porta."
+    },
+    {
+     "who": "lucas",
+     "en": "Nobody. There is only a closed curtain here.",
+     "pt": "Ninguém. Só há uma cortina fechada aqui."
+    },
+    {
+     "who": "alice",
+     "en": "Interesting. This curtain has two feet.",
+     "pt": "Interessante. Esta cortina tem dois pés."
+    },
+    {
+     "who": "theo",
+     "en": "No, it doesn't!",
+     "pt": "Não tem, não!"
+    },
+    {
+     "who": "lucas",
+     "en": "What a smart curtain! It talks!",
+     "pt": "Que cortina esperta! Ela fala!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O livro da vovó",
+  "lines": [
+   {
+    "who": "gabriel",
+    "en": "Maria, where is my grandmother's recipe book?",
+    "pt": "Maria, onde está o livro de receitas da minha avó?"
+   },
+   {
+    "who": "maria",
+    "en": "On the top shelf, between the rice and the salt.",
+    "pt": "Na prateleira de cima, entre o arroz e o sal."
+   },
+   {
+    "who": "gabriel",
+    "en": "No, it isn't. I looked everywhere.",
+    "pt": "Não está, não. Procurei em todo lugar."
+   },
+   {
+    "who": "maria",
+    "en": "Did you look above the stove?",
+    "pt": "Você olhou acima do fogão?"
+   },
+   {
+    "who": "gabriel",
+    "en": "Yes. Liz, what are you sitting on?",
+    "pt": "Olhei. Liz, em cima de que você está sentada?"
+   },
+   {
+    "who": "liz",
+    "en": "On a very comfortable book!",
+    "pt": "Em cima de um livro muito confortável!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "O que Gabriel procura?",
+    "options": [
+     "O livro de receitas da avó",
+     "O sal",
+     "Uma panela"
+    ],
+    "answer": "O livro de receitas da avó",
+    "lang": "pt"
+   },
+   {
+    "q": "Onde Maria achava que ele estava?",
+    "options": [
+     "Na prateleira de cima",
+     "Embaixo da cama",
+     "No carro"
+    ],
+    "answer": "Na prateleira de cima",
+    "lang": "pt"
+   },
+   {
+    "q": "Onde o livro estava de verdade?",
+    "options": [
+     "Embaixo de Liz",
+     "Dentro do forno",
+     "Atrás da porta"
+    ],
+    "answer": "Embaixo de Liz",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Aliança de Maria",
+  "icon": "💍",
+  "cast": [
+   "maria",
+   "gabriel",
+   "davi",
+   "liz",
+   "alice",
+   "theo"
+  ],
+  "intro": "Maria olha para a mão esquerda e gela: a aliança não está lá. São dez anos de casamento, e o dedo vazio.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "maria",
+      "en": "My ring is gone! I looked everywhere!",
+      "pt": "A minha aliança sumiu! Procurei em todo lugar!"
+     },
+     {
+      "who": "gabriel",
+      "en": "Don't worry. We will find it together.",
+      "pt": "Não se preocupe. Nós vamos achar juntos."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que há de bom na resposta de Gabriel?",
+     "options": [
+      "Ele a acalma e procura junto com ela",
+      "Ele manda comprar outra",
+      "Ele culpa as crianças"
+     ],
+     "answer": "Ele a acalma e procura junto com ela",
+     "lang": "pt",
+     "why": "Primeiro a pessoa, depois o objeto."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "davi",
+      "en": "It's not under the bed or behind the stove.",
+      "pt": "Não está embaixo da cama nem atrás do fogão."
+     },
+     {
+      "who": "liz",
+      "en": "Mom, you made bread this morning.",
+      "pt": "Mamãe, a senhora fez pão hoje de manhã."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Onde a aliança pode estar?",
+     "options": [
+      "Dentro do pão",
+      "Em cima do telhado",
+      "Na mochila de Davi"
+     ],
+     "answer": "Dentro do pão",
+     "lang": "pt",
+     "why": "Mãos na massa, anel no dedo... e depois, não mais."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "maria",
+      "en": "The bread! I gave it to Alice an hour ago!",
+      "pt": "O pão! Eu o dei para a Alice há uma hora!"
+     },
+     {
+      "who": "gabriel",
+      "en": "Call her now. Tell her not to cut it!",
+      "pt": "Ligue para ela agora. Diga para ela não cortar!"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete o que Maria grita ao telefone: “Alice, my ring is ___ the bread!”",
+     "options": [
+      "inside",
+      "above",
+      "behind"
+     ],
+     "answer": "inside",
+     "lang": "en",
+     "why": "“Inside” = dentro de."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "We are at your door, and Theo has a surprise.",
+      "pt": "Nós estamos na sua porta, e o Theo tem uma surpresa."
+     },
+     {
+      "who": "theo",
+      "en": "Miss Maria, your bread has a prize! It's right here!",
+      "pt": "Tia Maria, o seu pão vem com prêmio! Está bem aqui!"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que Theo fez de melhor?",
+     "options": [
+      "Devolveu o que não era dele",
+      "Comeu o pão depressa",
+      "Guardou o prêmio"
+     ],
+     "answer": "Devolveu o que não era dele",
+     "lang": "pt",
+     "why": "Honestidade não tem idade: ele tem seis anos."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "gabriel",
+  "ask": "I lost my recipe book. Can you help me?",
+  "askPt": "Perdi o meu livro de receitas. Você pode me ajudar?",
+  "model": "Of course. Did you look on the top shelf?",
+  "modelPt": "Claro. O senhor olhou na prateleira de cima?",
+  "accept": [
+   "Of course. Did you look on the top shelf?",
+   "Is it under the table?",
+   "Did you look behind the stove?",
+   "Yes, sir. Where was it?"
+  ],
+  "turns": [
+   {
+    "ask": "Yes. I looked everywhere.",
+    "askPt": "Olhei. Procurei em todo lugar.",
+    "model": "Look! It's right here, inside the box.",
+    "modelPt": "Olhe! Está bem aqui, dentro da caixa.",
+    "accept": [
+     "Look! It's right here, inside the box.",
+     "It's behind the door!",
+     "It's between the two chairs.",
+     "It's right here!"
+    ]
+   },
+   {
+    "ask": "Thank you! You have good eyes.",
+    "askPt": "Obrigado! Você tem bons olhos.",
+    "model": "You're welcome. I'm glad I could help.",
+    "modelPt": "De nada. Fico feliz em ajudar.",
+    "accept": [
+     "You're welcome. I'm glad I could help.",
+     "No problem.",
+     "You're welcome, sir."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w92",
+ "tips": [
+  "h_aspirated",
+  "short_i",
+  "final_nasal"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que ajuda a procurar antes de perguntar de quem foi a culpa.",
+  "presupposition": "Quando você achar o que procurava, vai ouvir a própria voz: “It's right here!”",
+  "futurePacing": [
+   "Imagine a sua casa com os olhos fechados.",
+   "Passeie por ela dizendo em inglês onde está cada coisa.",
+   "Perceba como o lugar mais conhecido virou a sua melhor sala de aula."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Embaixo, atrás, em cima",
+   "objective": "Dizer onde as coisas estão.",
+   "intro": "Quando você concluir esta lição, vai achar qualquer coisa da casa, em inglês.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "O gato entrou na caixa e dormiu. Onde ele está?",
+     "options": [
+      "Inside the box",
+      "Above the box",
+      "Behind the box"
+     ],
+     "answer": "Inside the box",
+     "explain": "“Inside” = dentro de.",
+     "speak": "Inside the box"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Alguém procura os óculos, e eles estão com você. O que diz?",
+     "options": [
+      "They're right here.",
+      "They're everywhere.",
+      "They're above here."
+     ],
+     "answer": "They're right here.",
+     "explain": "“Right here” = bem aqui.",
+     "speak": "They're right here."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Procurei em todo lugar",
+   "objective": "Descrever uma busca.",
+   "intro": "Quando algo sumir, a sua frase vai aparecer antes: “I looked everywhere!”",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Onde está?",
+     "body": "on = em cima, encostado: on the table.\nin / inside = dentro: inside the box.\nunder = embaixo; above = acima, sem encostar.\nin front of = em frente; behind = atrás; between = entre dois.",
+     "examples": [
+      "s1",
+      "s5",
+      "s4"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "on",
+     "options": [
+      "on",
+      "in",
+      "at"
+     ],
+     "explain": "Apoiado em cima: “on the shelf”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "middle",
+     "options": [
+      "middle",
+      "between",
+      "front"
+     ],
+     "explain": "“In the middle of” = no meio de."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "front",
+     "options": [
+      "front",
+      "behind",
+      "middle"
+     ],
+     "explain": "“In front of” = em frente a."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O livro da vovó",
+   "objective": "Reconhecer no ouvido as expressões que você já viu.",
+   "intro": "Quando a primeira frase conhecida aparecer, o resto da conversa vai se abrir para você.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s9"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s7"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "A cortina que fala",
+   "objective": "Entrar na conversa e montar as falas principais.",
+   "intro": "Quando as palavras surgirem uma a uma, deixe a melodia da frase guiar você.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Treinar os sons difíceis e manter uma conversa curta.",
+   "intro": "Quando a boca aprender o caminho, a frase vai sair inteira, sem esforço.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Behind” tem H soprado e D no fim: “bi-RRÁIND”.",
+     "tip": "h_aspirated"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Aliança de Maria",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Como se diz “entre as duas casas”?",
+     "options": [
+      "between the two houses",
+      "in front the two houses",
+      "inside the two houses"
+     ],
+     "answer": "between the two houses",
+     "explain": "“Between” = entre dois.",
+     "speak": "between the two houses"
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "behind",
+     "options": [
+      "behind",
+      "between",
+      "above"
+     ],
+     "explain": "“Behind the door” = atrás da porta."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s8"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

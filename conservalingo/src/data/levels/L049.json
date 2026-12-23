@@ -1,0 +1,773 @@
+{
+ "id": "L049",
+ "number": 49,
+ "origin": "autoral",
+ "title": "Superlativos",
+ "grammar": "Superlativos: the -est, the most …; best, worst; at least; in × of.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "The best cook in town",
+   "pt": "A melhor cozinheira da cidade"
+  },
+  {
+   "id": "c2",
+   "en": "The oldest house",
+   "pt": "A casa mais antiga"
+  },
+  {
+   "id": "c3",
+   "en": "The most beautiful song",
+   "pt": "A música mais bonita"
+  },
+  {
+   "id": "c4",
+   "en": "One of the biggest trees",
+   "pt": "Uma das maiores árvores"
+  },
+  {
+   "id": "c5",
+   "en": "The happiest day of my life",
+   "pt": "O dia mais feliz da minha vida"
+  },
+  {
+   "id": "c6",
+   "en": "At least",
+   "pt": "Pelo menos",
+   "note": "Não confunda com “at last” (finalmente)."
+  },
+  {
+   "id": "c7",
+   "en": "The youngest child",
+   "pt": "O filho mais novo"
+  },
+  {
+   "id": "c8",
+   "en": "The worst part",
+   "pt": "A pior parte"
+  },
+  {
+   "id": "c9",
+   "en": "The most difficult part",
+   "pt": "A parte mais difícil"
+  },
+  {
+   "id": "c10",
+   "en": "The smallest gift",
+   "pt": "O menor presente"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "davi",
+   "en": "My mom is the best cook in town.",
+   "pt": "A minha mãe é a melhor cozinheira da cidade."
+  },
+  {
+   "id": "s2",
+   "who": "maria",
+   "en": "This is the oldest house on the street.",
+   "pt": "Esta é a casa mais antiga da rua."
+  },
+  {
+   "id": "s3",
+   "who": "alice",
+   "en": "That was the most beautiful song of the night.",
+   "pt": "Essa foi a música mais bonita da noite."
+  },
+  {
+   "id": "s4",
+   "who": "lucas",
+   "en": "Theo climbed one of the biggest trees in the park.",
+   "pt": "Theo subiu em uma das maiores árvores do parque."
+  },
+  {
+   "id": "s5",
+   "who": "gabriel",
+   "en": "It was the happiest day of my life.",
+   "pt": "Foi o dia mais feliz da minha vida."
+  },
+  {
+   "id": "s6",
+   "who": "liz",
+   "en": "I am the youngest child in my family.",
+   "pt": "Eu sou a filha mais nova da minha família."
+  },
+  {
+   "id": "s7",
+   "who": "lucas",
+   "en": "We need at least two more volunteers.",
+   "pt": "Precisamos de pelo menos mais dois voluntários."
+  },
+  {
+   "id": "s8",
+   "who": "gabriel",
+   "en": "The first step is the most difficult part.",
+   "pt": "O primeiro passo é a parte mais difícil."
+  },
+  {
+   "id": "s9",
+   "who": "alice",
+   "en": "Waiting was the worst part.",
+   "pt": "Esperar foi a pior parte."
+  },
+  {
+   "id": "s10",
+   "who": "maria",
+   "en": "She gave me the smallest gift, and I cried.",
+   "pt": "Ela me deu o menor presente, e eu chorei."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O melhor escalador",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "theo",
+     "en": "Mom, this is the tallest tree in the world!",
+     "pt": "Mamãe, esta é a árvore mais alta do mundo!"
+    },
+    {
+     "who": "alice",
+     "en": "It's one of the biggest trees in the park, at least.",
+     "pt": "É uma das maiores árvores do parque, pelo menos."
+    },
+    {
+     "who": "theo",
+     "en": "And I am the best climber!",
+     "pt": "E eu sou o melhor escalador!"
+    },
+    {
+     "who": "lucas",
+     "en": "The best climber knows how to come down, son.",
+     "pt": "O melhor escalador sabe descer, filho."
+    },
+    {
+     "who": "theo",
+     "en": "Dad, that is the most difficult part.",
+     "pt": "Papai, essa é a parte mais difícil."
+    },
+    {
+     "who": "lucas",
+     "en": "Don't move. I'm coming up.",
+     "pt": "Não se mexa. Estou subindo."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Descansando no chão",
+  "lines": [
+   {
+    "who": "davi",
+    "en": "Mom, what was the happiest day of your life?",
+    "pt": "Mamãe, qual foi o dia mais feliz da sua vida?"
+   },
+   {
+    "who": "maria",
+    "en": "That's easy. The day you were born.",
+    "pt": "Essa é fácil. O dia em que você nasceu."
+   },
+   {
+    "who": "davi",
+    "en": "And what was the worst part?",
+    "pt": "E qual foi a pior parte?"
+   },
+   {
+    "who": "maria",
+    "en": "Your father fainted at the hospital!",
+    "pt": "O seu pai desmaiou no hospital!"
+   },
+   {
+    "who": "gabriel",
+    "en": "I was only resting on the floor.",
+    "pt": "Eu só estava descansando no chão."
+   },
+   {
+    "who": "maria",
+    "en": "For at least ten minutes, dear.",
+    "pt": "Por pelo menos dez minutos, querido."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Qual foi o dia mais feliz de Maria?",
+    "options": [
+     "O dia em que Davi nasceu",
+     "O dia do casamento",
+     "O dia da mudança"
+    ],
+    "answer": "O dia em que Davi nasceu",
+    "lang": "pt"
+   },
+   {
+    "q": "O que aconteceu com Gabriel?",
+    "options": [
+     "Desmaiou",
+     "Chorou",
+     "Dormiu em casa"
+    ],
+    "answer": "Desmaiou",
+    "lang": "pt"
+   },
+   {
+    "q": "Quanto tempo ele “descansou”?",
+    "options": [
+     "Pelo menos dez minutos",
+     "Dois minutos",
+     "Uma hora"
+    ],
+    "answer": "Pelo menos dez minutos",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Melhor Cozinheira da Cidade",
+  "icon": "🏆",
+  "cast": [
+   "gabriel",
+   "maria",
+   "davi"
+  ],
+  "intro": "O jornal pediu a Maria uma coluna especial: escolher quem cozinha melhor na cidade. Em casa, todos já têm um candidato.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "gabriel",
+      "en": "So, the newspaper wants the best cook in town?",
+      "pt": "Então o jornal quer quem cozinha melhor na cidade?"
+     },
+     {
+      "who": "maria",
+      "en": "Yes, and I have to choose by Friday.",
+      "pt": "Quer, e eu tenho que escolher até sexta."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Qual é a tarefa de Maria?",
+     "options": [
+      "Escolher quem cozinha melhor na cidade",
+      "Abrir um restaurante",
+      "Cozinhar para o jornal"
+     ],
+     "answer": "Escolher quem cozinha melhor na cidade",
+     "lang": "pt",
+     "why": "Ela é escritora: vai escolher e contar por quê."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "davi",
+      "en": "It's easy, Mom. Dad is the greatest!",
+      "pt": "É fácil, mamãe. O papai é o maior!"
+     },
+     {
+      "who": "gabriel",
+      "en": "I agree with the smartest boy in the world.",
+      "pt": "Eu concordo com o menino mais inteligente do mundo."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete o que Maria anota: “The most ___ restaurant is not always the best.”",
+     "options": [
+      "expensive",
+      "expensiver",
+      "expensivest"
+     ],
+     "answer": "expensive",
+     "lang": "en",
+     "why": "Palavra longa: “the most expensive”."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "maria",
+      "en": "Today I met Dona Marta. She cooks for sixty children every day.",
+      "pt": "Hoje eu conheci a dona Marta. Ela cozinha para sessenta crianças todo dia."
+     },
+     {
+      "who": "davi",
+      "en": "Sixty? What is her best dish?",
+      "pt": "Sessenta? Qual é o melhor prato dela?"
+     },
+     {
+      "who": "maria",
+      "en": "Rice and beans. But she knows every child's name.",
+      "pt": "Arroz e feijão. Mas ela sabe o nome de cada criança."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Quem Maria vai escolher?",
+     "options": [
+      "Dona Marta",
+      "Gabriel",
+      "O dono do restaurante mais caro"
+     ],
+     "answer": "Dona Marta",
+     "lang": "pt",
+     "why": "Ela reparou nos nomes, e não nos pratos."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gabriel",
+      "en": "You are right. The best cook in town is not me.",
+      "pt": "Você tem razão. Quem cozinha melhor na cidade não sou eu."
+     },
+     {
+      "who": "maria",
+      "en": "And the kindest chef in town is sitting at my table.",
+      "pt": "E o chef mais bondoso da cidade está sentado à minha mesa."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que faz alguém ser “o melhor” nesta história?",
+     "options": [
+      "Servir com amor",
+      "Ganhar prêmios",
+      "Cobrar mais caro"
+     ],
+     "answer": "Servir com amor",
+     "lang": "pt",
+     "why": "O maior é quem serve melhor."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "maria",
+  "ask": "What was the happiest day of your life?",
+  "askPt": "Qual foi o dia mais feliz da sua vida?",
+  "model": "The day my son was born.",
+  "modelPt": "O dia em que o meu filho nasceu.",
+  "accept": [
+   "The day my son was born.",
+   "It was my wedding day.",
+   "The day I got married.",
+   "The day my daughter was born."
+  ],
+  "turns": [
+   {
+    "ask": "How beautiful! And who is the best cook in your family?",
+    "askPt": "Que lindo! E quem cozinha melhor na sua família?",
+    "model": "My mother is the best cook in the world.",
+    "modelPt": "A minha mãe é a melhor cozinheira do mundo.",
+    "accept": [
+     "My mother is the best cook in the world.",
+     "My wife is.",
+     "My grandmother, of course.",
+     "I am the best cook!"
+    ]
+   },
+   {
+    "ask": "I believe you. I want at least one recipe!",
+    "askPt": "Eu acredito. Quero pelo menos uma receita!",
+    "model": "Of course. It's easier than it looks.",
+    "modelPt": "Claro. É mais fácil do que parece.",
+    "accept": [
+     "Of course. It's easier than it looks.",
+     "Of course, ma'am.",
+     "It's a family secret!",
+     "Stop by anytime."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w32",
+ "tips": [
+  "final_consonant",
+  "r_sound",
+  "th_voiced"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que enxerga o melhor em quem ninguém reparou.",
+  "presupposition": "Quando você elogiar alguém hoje, a palavra certa vai vir à boca: “You're the best!”",
+  "futurePacing": [
+   "Pense em alguém que serve sem aparecer.",
+   "Imagine você dizendo a essa pessoa: “You are the best.”",
+   "Veja o rosto dela mudar."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "O melhor de todos",
+   "objective": "Usar “the best” e “the -est”.",
+   "intro": "Quando você concluir esta lição, vai poder dizer a alguém que ele é o melhor, e com gramática certa.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "De todos os dias da sua vida, um foi o maior. Como dizer?",
+     "options": [
+      "It was the happiest day of my life.",
+      "It was the happier day of my life.",
+      "It was the most happy than my life."
+     ],
+     "answer": "It was the happiest day of my life.",
+     "explain": "Superlativo: “the happiest”.",
+     "speak": "It was the happiest day of my life."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Você provou a melhor sopa que existe. O que diz?",
+     "options": [
+      "This is the best soup in the world!",
+      "This is the better soup in the world!",
+      "This is the goodest soup in the world!"
+     ],
+     "answer": "This is the best soup in the world!",
+     "explain": "“Good” vira “the best”.",
+     "speak": "This is the best soup in the world!"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Pelo menos dois",
+   "objective": "Falar de extremos e de mínimos.",
+   "intro": "Quando você contar o dia mais feliz da sua vida, vai poder contar em inglês.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "O maior de todos",
+     "body": "Palavra curta: the + -est: the oldest, the biggest.\nPalavra longa: the most + palavra: the most beautiful.\nIrregulares: good → the best; bad → the worst.\nIN para lugares: the best cook in town. OF para grupos e tempo: the happiest day of my life.",
+     "examples": [
+      "s2",
+      "s3",
+      "s5"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "oldest",
+     "options": [
+      "oldest",
+      "older",
+      "most old"
+     ],
+     "explain": "Entre todas, a mais antiga: “the oldest”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "most",
+     "options": [
+      "most",
+      "more",
+      "best"
+     ],
+     "explain": "Palavra longa: “the most beautiful”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "happiest",
+     "options": [
+      "happiest",
+      "happier",
+      "most happy"
+     ],
+     "explain": "“Happy” vira “the happiest”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Descansando no chão",
+   "objective": "Captar quem fala, o que acontece e por quê.",
+   "intro": "Quando você relaxar e só escutar, vai notar que o sentido chega antes da tradução.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s9"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O melhor escalador",
+   "objective": "Prever a próxima fala, como numa conversa de verdade.",
+   "intro": "Quando você adivinhar a resposta antes de ela aparecer, vai saber que já pensa em inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Ganhar firmeza na dicção e responder de viva voz.",
+   "intro": "Quando você falar devagar e com calma, vai notar que a clareza vem sozinha.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Best”, “oldest” e “least” terminam em S + T: solte o T de leve, sem “i” no fim.",
+     "tip": "final_consonant"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Melhor Cozinheira da Cidade",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Faltam voluntários: dois é o mínimo. O que você diz?",
+     "options": [
+      "We need at least two.",
+      "We need at last two.",
+      "We need the least two."
+     ],
+     "answer": "We need at least two.",
+     "explain": "“At least” = pelo menos.",
+     "speak": "We need at least two."
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "worst",
+     "options": [
+      "worst",
+      "worse",
+      "baddest"
+     ],
+     "explain": "“Bad” vira “the worst”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    },
+    {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s10"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

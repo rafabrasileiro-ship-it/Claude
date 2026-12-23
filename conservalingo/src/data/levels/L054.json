@@ -1,0 +1,768 @@
+{
+ "id": "L054",
+ "number": 54,
+ "origin": "autoral",
+ "title": "Propriedade Privada",
+ "grammar": "Present perfect com for e since; belong to; how long.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Private property",
+   "pt": "Propriedade privada"
+  },
+  {
+   "id": "c2",
+   "en": "This land belongs to us",
+   "pt": "Esta terra nos pertence"
+  },
+  {
+   "id": "c3",
+   "en": "Ask permission first",
+   "pt": "Peça permissão primeiro"
+  },
+  {
+   "id": "c4",
+   "en": "For forty years",
+   "pt": "Há quarenta anos"
+  },
+  {
+   "id": "c5",
+   "en": "Since 1998",
+   "pt": "Desde 1998",
+   "note": "Diga “nineteen ninety-eight”."
+  },
+  {
+   "id": "c6",
+   "en": "The property line",
+   "pt": "A divisa do terreno"
+  },
+  {
+   "id": "c7",
+   "en": "Protect what is yours",
+   "pt": "Proteja o que é seu"
+  },
+  {
+   "id": "c8",
+   "en": "The deed to the house",
+   "pt": "A escritura da casa"
+  },
+  {
+   "id": "c9",
+   "en": "Build a fence",
+   "pt": "Construir uma cerca"
+  },
+  {
+   "id": "c10",
+   "en": "Respect what belongs to others",
+   "pt": "Respeite o que é dos outros"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "flavia",
+   "en": "This land belongs to us and to our children.",
+   "pt": "Esta terra pertence a nós e aos nossos filhos."
+  },
+  {
+   "id": "s2",
+   "who": "rafael",
+   "en": "We have lived on this farm for forty years.",
+   "pt": "Nós moramos nesta fazenda há quarenta anos."
+  },
+  {
+   "id": "s3",
+   "who": "jose",
+   "en": "I have had this workshop since 1998.",
+   "pt": "Eu tenho esta oficina desde 1998."
+  },
+  {
+   "id": "s4",
+   "who": "beatriz",
+   "en": "We can build a fence along the property line.",
+   "pt": "Nós podemos construir uma cerca ao longo da divisa do terreno."
+  },
+  {
+   "id": "s5",
+   "who": "noah",
+   "en": "Ask permission first, and then pick the fruit.",
+   "pt": "Peça permissão primeiro e depois colha a fruta."
+  },
+  {
+   "id": "s6",
+   "who": "beatriz",
+   "en": "We keep the deed to the house in a safe.",
+   "pt": "Nós guardamos a escritura da casa num cofre."
+  },
+  {
+   "id": "s7",
+   "who": "jose",
+   "en": "A man works harder when the field is his own.",
+   "pt": "Um homem trabalha com mais vontade quando o campo é dele."
+  },
+  {
+   "id": "s8",
+   "who": "flavia",
+   "en": "Our neighbors have never moved the fence.",
+   "pt": "Os nossos vizinhos nunca mexeram na cerca."
+  },
+  {
+   "id": "s9",
+   "who": "rafael",
+   "en": "Protect what is yours, and respect what belongs to others.",
+   "pt": "Proteja o que é seu e respeite o que é dos outros."
+  },
+  {
+   "id": "s10",
+   "who": "arthur",
+   "en": "How long have you had this hammer, Dad?",
+   "pt": "Há quanto tempo o senhor tem este martelo, papai?"
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O castelo na sala",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "cecilia",
+     "en": "Stop! This is private property!",
+     "pt": "Pare! Isto é propriedade privada!"
+    },
+    {
+     "who": "arthur",
+     "en": "It's the living room, Cecília.",
+     "pt": "É a sala, Cecília."
+    },
+    {
+     "who": "cecilia",
+     "en": "This pillow is my wall, and that one is my gate.",
+     "pt": "Esta almofada é o meu muro, e aquela é o meu portão."
+    },
+    {
+     "who": "arthur",
+     "en": "May I come in? I have brought cookies.",
+     "pt": "Posso entrar? Eu trouxe biscoitos."
+    },
+    {
+     "who": "cecilia",
+     "en": "You asked permission first. Come in, neighbor!",
+     "pt": "Você pediu permissão primeiro. Entre, vizinho!"
+    },
+    {
+     "who": "beatriz",
+     "en": "And at six o'clock, your castle goes back to the sofa.",
+     "pt": "E às seis horas, o seu castelo volta para o sofá."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O papel na moldura",
+  "lines": [
+   {
+    "who": "jose",
+    "en": "Beatriz, I have found the deed to our first house.",
+    "pt": "Beatriz, eu achei a escritura da nossa primeira casa."
+   },
+   {
+    "who": "beatriz",
+    "en": "The little blue house? We have kept that paper for years!",
+    "pt": "A casinha azul? Nós guardamos esse papel há anos!"
+   },
+   {
+    "who": "jose",
+    "en": "Look at the signature. My hand was shaking.",
+    "pt": "Olhe a assinatura. A minha mão estava tremendo."
+   },
+   {
+    "who": "beatriz",
+    "en": "Of course. We saved for six years to buy it.",
+    "pt": "Claro. Nós economizamos seis anos para comprá-la."
+   },
+   {
+    "who": "jose",
+    "en": "Nobody gave it to us, and nobody could take it away.",
+    "pt": "Ninguém nos deu, e ninguém poderia tirá-la de nós."
+   },
+   {
+    "who": "beatriz",
+    "en": "Let's put this paper in a frame.",
+    "pt": "Vamos pôr este papel numa moldura."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What has José found?",
+    "options": [
+     "The deed to their first house",
+     "An old photo",
+     "A new contract"
+    ],
+    "answer": "The deed to their first house",
+    "lang": "pt"
+   },
+   {
+    "q": "How long did they save?",
+    "options": [
+     "Six years",
+     "Sixteen years",
+     "Six months"
+    ],
+    "answer": "Six years",
+    "lang": "pt"
+   },
+   {
+    "q": "What will they do with the paper?",
+    "options": [
+     "Put it in a frame",
+     "Sell it",
+     "Give it to Arthur"
+    ],
+    "answer": "Put it in a frame",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Marco de Pedra",
+  "icon": "🪨",
+  "cast": [
+   "noah",
+   "rafael",
+   "flavia"
+  ],
+  "intro": "Depois da enchente, o velho marco de pedra amanheceu dez metros dentro do terreno do vizinho. A fazenda de Flávia parece maior.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "noah",
+      "en": "Dad, look! Our farm has grown!",
+      "pt": "Papai, olhe! A nossa fazenda cresceu!"
+     },
+     {
+      "who": "rafael",
+      "en": "No, son. The river has moved the stone.",
+      "pt": "Não, filho. O rio mudou a pedra de lugar."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why does the farm look bigger?",
+     "options": [
+      "The flood moved the stone",
+      "They bought more land",
+      "The neighbor gave them a field"
+     ],
+     "answer": "The flood moved the stone",
+     "lang": "en",
+     "why": "A pedra andou; a divisa, não."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "flavia",
+      "en": "The neighbor is away until Friday. Nobody has seen it.",
+      "pt": "O vizinho está fora até sexta. Ninguém viu."
+     },
+     {
+      "who": "noah",
+      "en": "Then we could keep the extra land!",
+      "pt": "Então nós poderíamos ficar com a terra a mais!"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que você diria a Noah?",
+     "options": [
+      "Que o que é do outro continua dele, mesmo sem ninguém ver",
+      "Que achado não é roubado",
+      "Que o vizinho tem terra demais"
+     ],
+     "answer": "Que o que é do outro continua dele, mesmo sem ninguém ver",
+     "lang": "pt",
+     "why": "Caráter é o que se faz quando ninguém está olhando."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "rafael",
+      "en": "The deed says one hundred steps from the old mango tree.",
+      "pt": "A escritura diz cem passos a partir da mangueira velha."
+     },
+     {
+      "who": "noah",
+      "en": "Ninety-eight, ninety-nine, one hundred. The line is right here!",
+      "pt": "Noventa e oito, noventa e nove, cem. A divisa é bem aqui!"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete o que Rafael lê na escritura: “This land has belonged to them ___ 1950.”",
+     "options": [
+      "since",
+      "for",
+      "during"
+     ],
+     "answer": "since",
+     "lang": "en",
+     "why": "“Since” + o ano em que começou."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "flavia",
+      "en": "Look, the neighbor has come back early.",
+      "pt": "Vejam, o vizinho voltou mais cedo."
+     },
+     {
+      "who": "rafael",
+      "en": "Good afternoon, sir! Your stone was lost, and we have brought it home.",
+      "pt": "Boa tarde, senhor! A sua pedra estava perdida, e nós a trouxemos para casa."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que Noah aprendeu naquele dia?",
+     "options": [
+      "Que respeitar a terra do outro protege a sua",
+      "Que pedra não tem dono",
+      "Que o rio decide a divisa"
+     ],
+     "answer": "Que respeitar a terra do outro protege a sua",
+     "lang": "pt",
+     "why": "Onde todos respeitam o marco, todos dormem em paz."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "jose",
+  "ask": "What a nice house! How long have you lived here?",
+  "askPt": "Que casa bonita! Há quanto tempo você mora aqui?",
+  "model": "I have lived here for ten years.",
+  "modelPt": "Eu moro aqui há dez anos.",
+  "accept": [
+   "I have lived here for ten years.",
+   "Since 2015.",
+   "For three years.",
+   "We have lived here since our wedding."
+  ],
+  "turns": [
+   {
+    "ask": "And does the land behind it belong to you?",
+    "askPt": "E a terra atrás dela pertence a você?",
+    "model": "No, it belongs to my neighbor.",
+    "modelPt": "Não, pertence ao meu vizinho.",
+    "accept": [
+     "No, it belongs to my neighbor.",
+     "Yes, it does.",
+     "Yes, up to the fence.",
+     "No, the property line is right there."
+    ]
+   },
+   {
+    "ask": "I see. May I pick one orange?",
+    "askPt": "Entendi. Posso colher uma laranja?",
+    "model": "Of course. Thank you for asking first.",
+    "modelPt": "Claro. Obrigado por pedir primeiro.",
+    "accept": [
+     "Of course. Thank you for asking first.",
+     "Of course, sir.",
+     "Yes, but ask my neighbor first.",
+     "Help yourself."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w96",
+ "tips": [
+  "final_consonant",
+  "schwa",
+  "th_voiced"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que respeita a cerca do outro como se fosse sua.",
+  "presupposition": "Quando você olhar para algo que conquistou, vai contar o tempo em inglês: “for years”.",
+  "futurePacing": [
+   "Imagine um pedaço de chão que é fruto do seu trabalho.",
+   "Veja a porta, a janela, a árvore que você plantou.",
+   "Perceba a tranquilidade de quem construiu sem tirar nada de ninguém."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "A cerca e o vizinho",
+   "objective": "Falar do que é seu e do que é dos outros.",
+   "intro": "Quando você concluir esta lição, vai poder contar em inglês a história do seu pedaço de chão.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Your family moved to this house in 2005 and still lives here. What do you say?",
+     "options": [
+      "We have lived here since 2005.",
+      "We live here since 2005.",
+      "We have lived here for 2005."
+     ],
+     "answer": "We have lived here since 2005.",
+     "explain": "“Since” pede o present perfect em inglês.",
+     "speak": "We have lived here since 2005."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "There is a mango tree on your neighbor's land. What do you do first?",
+     "options": [
+      "Ask permission",
+      "Climb the fence",
+      "Fill your bag"
+     ],
+     "answer": "Ask permission",
+     "explain": "“Ask permission first” = peça permissão primeiro.",
+     "speak": "Ask permission"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Há quarenta anos",
+   "objective": "Usar “for” e “since”.",
+   "intro": "Quando alguém perguntar “How long?”, a resposta vai sair com a data certa.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Há quanto tempo?",
+     "body": "have / has + particípio = começou antes e continua até hoje: We have lived here for forty years.\nfor + duração: for two hours, for years.\nsince + começo: since 1998, since Monday.\nEm português usamos o presente (“moro desde…”). Em inglês, o present perfect.",
+     "examples": [
+      "s2",
+      "s3",
+      "s10"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "for",
+     "options": [
+      "for",
+      "since",
+      "from"
+     ],
+     "explain": "Duração (quarenta anos): “for”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "since",
+     "options": [
+      "since",
+      "for",
+      "in"
+     ],
+     "explain": "Começo (1998): “since”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s10",
+     "blank": "have",
+     "options": [
+      "have",
+      "has",
+      "are"
+     ],
+     "explain": "Com “you”: “How long have you…?”"
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O papel na moldura",
+   "objective": "Reconhecer no ouvido as expressões que você já viu.",
+   "intro": "Quando a primeira frase conhecida aparecer, o resto da conversa vai se abrir para você.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O castelo na sala",
+   "objective": "Entrar na conversa e montar as falas principais.",
+   "intro": "Quando as palavras surgirem uma a uma, deixe a melodia da frase guiar você.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Treinar os sons difíceis e manter uma conversa curta.",
+   "intro": "Quando a boca aprender o caminho, a frase vai sair inteira, sem esforço.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Property” tem a força no começo: “PRÓ-pâr-ti”. O resto passa depressa.",
+     "tip": "schwa"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Marco de Pedra",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "You got your car three years ago, and you still have it. What do you say?",
+     "options": [
+      "I have had it for three years.",
+      "I have it since three years.",
+      "I had it for three years ago."
+     ],
+     "answer": "I have had it for three years.",
+     "explain": "“For” + duração.",
+     "speak": "I have had it for three years."
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "belongs",
+     "options": [
+      "belongs",
+      "belong",
+      "belonging"
+     ],
+     "explain": "“This land” = it: “belongs”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s7"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

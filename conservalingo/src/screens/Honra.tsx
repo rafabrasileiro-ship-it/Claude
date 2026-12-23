@@ -5,6 +5,12 @@ import { Btn, Card, H1, P, ProgressBar } from '../components/ui';
 import { useStore } from '../store';
 import { DEMOTE_LAST, GUARD_COST_GOLD, LEAGUE_SIZE, MAX_GUARDS, MILESTONES, PROMOTE_TOP, TIERS, VAULT_TALENTS, activeStreak, claimVault, missionById, missionsAllDone, standings, tierName, vaultAvailable, weekProgress, dayKey } from '../engine/game';
 import Bento from '../components/Bento';
+import Calendar from '../components/Calendar';
+import Portrait from '../art/Portrait';
+import { avatarOf } from '../art/looks';
+import { curriculum } from '../engine/content';
+import { LEVELS, levelDone } from '../engine/levels';
+import Diploma from './Diploma';
 import { ANCHORS } from '../engine/pnl';
 import { fx } from '../engine/fx';
 
@@ -12,6 +18,7 @@ export default function Honra({ onOpenCast }: { onOpenCast: () => void }) {
   const { profile, updateProfile } = useStore();
   const [editing, setEditing] = useState(false);
   const [custom, setCustom] = useState('');
+  const [diploma, setDiploma] = useState<number | null>(null);
   const rows = standings(profile, weekProgress());
   const me = rows.find((r) => r.me)!;
   const tier = profile.league.tier;
@@ -25,21 +32,24 @@ export default function Honra({ onOpenCast }: { onOpenCast: () => void }) {
     updateProfile((p) => ({ ...p, talents: p.talents + m.reward, daily: { ...p.daily, claimed: [...p.daily.claimed, id] } }));
   };
 
+  if (diploma) return <Diploma era={diploma} profile={profile} onClose={() => setDiploma(null)} />;
   return (
     <ScrollView contentContainerStyle={s.pad}>
-      <Btn kind="ghost" title="🦅 Elenco das famílias e Loja de Talentos" onPress={onOpenCast} />
-      <Card style={{ backgroundColor: colors.navy, gap: 6 }}>
-        <Text style={s.kickerGold}>MINHA FRASE-ÂNCORA</Text>
-        <Text style={s.anchor}>⚓ {profile.anchor || 'Ainda não escolhida'}</Text>
-        {editing ? (
-          <>
-            {ANCHORS.map((a) => <Btn key={a} kind="ghost" title={a} onPress={() => { updateProfile((p) => ({ ...p, anchor: a })); setEditing(false); }} />)}
-            <TextInput value={custom} onChangeText={setCustom} placeholder="Escreva a sua" style={s.input} maxLength={60} />
-            <Btn kind="gold" title="Salvar" disabled={!custom.trim()} onPress={() => { updateProfile((p) => ({ ...p, anchor: custom.trim() })); setCustom(''); setEditing(false); }} />
-          </>
-        ) : <Pressable onPress={() => setEditing(true)}><Text style={{ color: '#B8C4D8', fontFamily: fonts.sansMedium }}>Alterar frase</Text></Pressable>}
-      </Card>
+      <Pressable onPress={onOpenCast} style={s.card} accessibilityRole="button" accessibilityLabel="Retratos, trajes e personagens">
+        <Portrait who={avatarOf(profile)} size={78} outfit={profile.outfit} mood="happy" ring={colors.gold} />
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={s.cardN} numberOfLines={1}>{profile.name}</Text>
+          <Text style={s.cardS}>{TIERS[tier].icon} {tierName(tier, profile.sex)} · {profile.xp} XP</Text>
+          <Text style={s.cardL}>Retrato, trajes e personagens ›</Text>
+        </View>
+      </Pressable>
 
+      <H1>Constância</H1>
+      <Card style={{ gap: 10 }}>
+        <Text style={s.mTitle}>🧭 {activeStreak(profile)} dia{activeStreak(profile) === 1 ? '' : 's'} seguido{activeStreak(profile) === 1 ? '' : 's'} · recorde {best}</Text>
+        <Calendar days={profile.days ?? {}} goal={profile.goal ?? 2} />
+        <Text style={s.small}>Verde-claro: estudou. Verde-escuro: cumpriu a meta do dia.</Text>
+      </Card>
       <H1>Missões de Hoje</H1>
       {profile.daily.picked.length === 0 && <P style={{ color: colors.muted }}>As missões aparecem ao abrir o app a cada dia.</P>}
       {profile.daily.picked.map((id) => {
@@ -67,6 +77,18 @@ export default function Honra({ onOpenCast }: { onOpenCast: () => void }) {
           : <P style={{ textAlign: 'center', color: colors.muted }}>Conclua as 3 missões de hoje para abrir o cofre: +{VAULT_TALENTS} 🪙 e todos os Escudos de Atenção restaurados.</P>}
       </Card>
 
+      <Card style={{ backgroundColor: colors.navy, gap: 6 }}>
+        <Text style={s.kickerGold}>MINHA FRASE-ÂNCORA</Text>
+        <Text style={s.anchor}>⚓ {profile.anchor || 'Ainda não escolhida'}</Text>
+        {editing ? (
+          <>
+            {ANCHORS.map((a) => <Btn key={a} kind="ghost" title={a} onPress={() => { updateProfile((p) => ({ ...p, anchor: a })); setEditing(false); }} />)}
+            <TextInput value={custom} onChangeText={setCustom} placeholder="Escreva a sua" style={s.input} maxLength={60} />
+            <Btn kind="gold" title="Salvar" disabled={!custom.trim()} onPress={() => { updateProfile((p) => ({ ...p, anchor: custom.trim() })); setCustom(''); setEditing(false); }} />
+          </>
+        ) : <Pressable onPress={() => setEditing(true)}><Text style={{ color: '#B8C4D8', fontFamily: fonts.sansMedium }}>Alterar frase</Text></Pressable>}
+      </Card>
+
       <H1>Talentos de Ouro</H1>
       <Card style={{ gap: 8 }}>
         <P>🥇 Você tem <Text style={{ fontFamily: fonts.sansBold }}>{profile.gold ?? 0}</Text> Talento{(profile.gold ?? 0) === 1 ? '' : 's'} de Ouro. Eles são conquistados nos Checkpoints de Honra (1 por nível, +1 se for sem erros).</P>
@@ -91,6 +113,18 @@ export default function Honra({ onOpenCast }: { onOpenCast: () => void }) {
       </Card>
       <Text style={s.small}>Liga local: os 29 competidores são simulados, pois o app ainda não tem servidor de ranking.</Text>
 
+      <H1>Diplomas</H1>
+      {curriculum.eras.map((e) => {
+        const all = LEVELS.filter((l) => l.era === e.era); const ok = all.filter((l) => levelDone(profile, l.id)).length; const full = ok === all.length;
+        return (
+          <Card key={e.era} style={[{ gap: 8 }, full ? { borderColor: colors.gold, backgroundColor: colors.goldSoft } : null]}>
+            <Text style={s.mTitle}>{full ? '🎓' : '📜'} Era {['I', 'II', 'III', 'IV', 'V'][e.era - 1]} · {e.title}</Text>
+            {full ? <Btn kind="gold" title="Ver o diploma" onPress={() => { fx('level'); setDiploma(e.era); }} />
+              : <><ProgressBar value={ok / all.length} color={colors.gold} height={12} /><Text style={s.small}>{ok} de {all.length} níveis · patamar {e.cefr}</Text></>}
+          </Card>
+        );
+      })}
+
       <H1>Mural de Honra</H1>
       <P style={{ color: colors.muted }}>Maior ofensiva: 🧭 {best} dias{nextMs ? ` · próximo marco: ${nextMs.days} dias` : ''}</P>
       <View style={s.mural}>
@@ -111,6 +145,10 @@ export default function Honra({ onOpenCast }: { onOpenCast: () => void }) {
 
 const s = StyleSheet.create({
   pad: { padding: space.md, gap: space.md, paddingBottom: 80 },
+  card: { flexDirection: 'row', alignItems: 'center', gap: space.md, backgroundColor: colors.navy, borderRadius: 22, padding: space.md, borderBottomWidth: 6, borderBottomColor: '#0F2142' },
+  cardN: { color: '#fff', fontFamily: fonts.serif, fontSize: fs(20) },
+  cardS: { color: '#D5DEEC', fontFamily: fonts.sansMedium, fontSize: fs(13) },
+  cardL: { color: colors.gold, fontFamily: fonts.sansBold, fontSize: fs(12), marginTop: 4 },
   kickerGold: { color: colors.gold, fontFamily: fonts.sansBold, letterSpacing: 1, fontSize: fs(12) },
   anchor: { color: '#fff', fontFamily: fonts.serif, fontSize: fs(18) },
   input: { backgroundColor: '#fff', borderRadius: radius.md, padding: space.md, fontFamily: fonts.sansMedium, fontSize: fs(16) },

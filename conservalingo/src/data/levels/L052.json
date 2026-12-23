@@ -1,0 +1,770 @@
+{
+ "id": "L052",
+ "number": 52,
+ "origin": "autoral",
+ "title": "Regras de Convivência",
+ "grammar": "Imperativo educado, don't + verbo, have to e be allowed.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Please keep it down",
+   "pt": "Por favor, façam menos barulho"
+  },
+  {
+   "id": "c2",
+   "en": "Wait in line",
+   "pt": "Espere na fila"
+  },
+  {
+   "id": "c3",
+   "en": "Don't cut in line",
+   "pt": "Não fure a fila"
+  },
+  {
+   "id": "c4",
+   "en": "It's your turn",
+   "pt": "É a sua vez"
+  },
+  {
+   "id": "c5",
+   "en": "Take turns",
+   "pt": "Cada um na sua vez"
+  },
+  {
+   "id": "c6",
+   "en": "Put it back",
+   "pt": "Ponha de volta no lugar"
+  },
+  {
+   "id": "c7",
+   "en": "Clean up after yourself",
+   "pt": "Limpe o que você sujou"
+  },
+  {
+   "id": "c8",
+   "en": "Knock before you enter",
+   "pt": "Bata antes de entrar"
+  },
+  {
+   "id": "c9",
+   "en": "Mind your manners",
+   "pt": "Olhe os modos"
+  },
+  {
+   "id": "c10",
+   "en": "Dogs are not allowed",
+   "pt": "Não é permitido cachorro"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "alice",
+   "en": "Please keep it down. The baby is sleeping.",
+   "pt": "Por favor, façam menos barulho. A bebê está dormindo."
+  },
+  {
+   "id": "s2",
+   "who": "lucas",
+   "en": "We have to wait in line like everybody else.",
+   "pt": "Temos que esperar na fila como todo mundo."
+  },
+  {
+   "id": "s3",
+   "who": "theo",
+   "en": "Hey! Don't cut in line!",
+   "pt": "Ei! Não fure a fila!"
+  },
+  {
+   "id": "s4",
+   "who": "davi",
+   "en": "It's your turn, Liz. Roll the dice.",
+   "pt": "É a sua vez, Liz. Jogue os dados."
+  },
+  {
+   "id": "s5",
+   "who": "maria",
+   "en": "Take turns on the swing, please.",
+   "pt": "Cada um na sua vez no balanço, por favor."
+  },
+  {
+   "id": "s6",
+   "who": "gabriel",
+   "en": "Put it back when you finish.",
+   "pt": "Ponha de volta no lugar quando terminar."
+  },
+  {
+   "id": "s7",
+   "who": "maria",
+   "en": "Clean up after yourself in the kitchen.",
+   "pt": "Limpe o que você sujou na cozinha."
+  },
+  {
+   "id": "s8",
+   "who": "alice",
+   "en": "Knock before you enter your sister's room.",
+   "pt": "Bata antes de entrar no quarto da sua irmã."
+  },
+  {
+   "id": "s9",
+   "who": "lucas",
+   "en": "Dogs are not allowed in this store.",
+   "pt": "Não é permitido cachorro nesta loja."
+  },
+  {
+   "id": "s10",
+   "who": "gabriel",
+   "en": "Mind your manners at the table.",
+   "pt": "Olhe os modos à mesa."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "A fila do sorvete",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "theo",
+     "en": "Mom, that boy cut in line!",
+     "pt": "Mamãe, aquele menino furou a fila!"
+    },
+    {
+     "who": "alice",
+     "en": "Talk to him, but mind your manners.",
+     "pt": "Fale com ele, mas olhe os modos."
+    },
+    {
+     "who": "theo",
+     "en": "Excuse me. The line starts back there.",
+     "pt": "Com licença. A fila começa lá atrás."
+    },
+    {
+     "who": "lucas",
+     "en": "Look, he is sorry. He is all alone.",
+     "pt": "Olhe, ele está arrependido. Está sozinho."
+    },
+    {
+     "who": "theo",
+     "en": "Do you want to wait in line with us?",
+     "pt": "Você quer esperar na fila com a gente?"
+    },
+    {
+     "who": "lucas",
+     "en": "Well done, son. It's your turn now. What flavor?",
+     "pt": "Muito bem, filho. É a vez de vocês. Que sabor?"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "As regras da cozinha",
+  "lines": [
+   {
+    "who": "gabriel",
+    "en": "Welcome to my kitchen. Here are the rules.",
+    "pt": "Bem-vindos à minha cozinha. Aqui estão as regras."
+   },
+   {
+    "who": "davi",
+    "en": "Rule number one: wash your hands.",
+    "pt": "Regra número um: lave as mãos."
+   },
+   {
+    "who": "gabriel",
+    "en": "Rule number two: clean up after yourself.",
+    "pt": "Regra número dois: limpe o que você sujou."
+   },
+   {
+    "who": "liz",
+    "en": "Rule number three: eat the chocolate!",
+    "pt": "Regra número três: coma o chocolate!"
+   },
+   {
+    "who": "gabriel",
+    "en": "That is not on the list, Liz.",
+    "pt": "Isso não está na lista, Liz."
+   },
+   {
+    "who": "liz",
+    "en": "Yes, it is. I wrote it there!",
+    "pt": "Está, sim. Eu escrevi aí!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Qual é a regra número um?",
+    "options": [
+     "Lavar as mãos",
+     "Comer o chocolate",
+     "Falar baixo"
+    ],
+    "answer": "Lavar as mãos",
+    "lang": "pt"
+   },
+   {
+    "q": "Qual é a regra número dois?",
+    "options": [
+     "Limpar o que sujou",
+     "Bater antes de entrar",
+     "Esperar a vez"
+    ],
+    "answer": "Limpar o que sujou",
+    "lang": "pt"
+   },
+   {
+    "q": "Quem acrescentou a regra número três?",
+    "options": [
+     "Liz",
+     "Davi",
+     "Maria"
+    ],
+    "answer": "Liz",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Baterista das Dez",
+  "icon": "🥁",
+  "cast": [
+   "alice",
+   "lucas",
+   "gabriel",
+   "davi",
+   "maria",
+   "theo"
+  ],
+  "intro": "Davi ganhou uma bateria. Do outro lado da rua, Maitê, de dois anos, não dorme há três noites.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "It's ten at night, and the drums are starting again.",
+      "pt": "São dez da noite, e a bateria está começando de novo."
+     },
+     {
+      "who": "lucas",
+      "en": "I'll talk to them. Politely.",
+      "pt": "Eu vou falar com eles. Com educação."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Qual é mesmo o melhor primeiro passo?",
+     "options": [
+      "Conversar com o vizinho, com respeito",
+      "Chamar a polícia na hora",
+      "Bater panela de volta"
+     ],
+     "answer": "Conversar com o vizinho, com respeito",
+     "lang": "pt",
+     "why": "Muito conflito acaba na primeira conversa educada."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "lucas",
+      "en": "Good evening, Gabriel. Your son plays very well.",
+      "pt": "Boa noite, Gabriel. O seu filho toca muito bem."
+     },
+     {
+      "who": "gabriel",
+      "en": "Thank you! Wait. Can you hear it from your house?",
+      "pt": "Obrigado! Espere. Dá para ouvir da sua casa?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que Gabriel não sabia?",
+     "options": [
+      "Que o som atravessava a rua",
+      "Que Davi tocava bateria",
+      "Que Lucas era músico"
+     ],
+     "answer": "Que o som atravessava a rua",
+     "lang": "pt",
+     "why": "Quase todo incômodo começa sem intenção."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "davi",
+      "en": "I'm sorry, sir. Is the baby awake? I'll stop.",
+      "pt": "Desculpe, senhor. A bebê está acordada? Eu paro."
+     },
+     {
+      "who": "lucas",
+      "en": "Don't stop, Davi. Let's make a deal.",
+      "pt": "Não pare, Davi. Vamos fazer um trato."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete o trato de Lucas: “You can play ___ seven o'clock.”",
+     "options": [
+      "until",
+      "between",
+      "inside"
+     ],
+     "answer": "until",
+     "lang": "en",
+     "why": "“Until” = até."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "maria",
+      "en": "And on Saturday, play for the whole street!",
+      "pt": "E no sábado, toque para a rua inteira!"
+     },
+     {
+      "who": "theo",
+      "en": "Can I play too? We can take turns!",
+      "pt": "Posso tocar também? Cada um na sua vez!"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que salvou a boa vizinhança?",
+     "options": [
+      "Um falou com respeito, e o outro soube ouvir",
+      "Uma das famílias se mudou",
+      "Ninguém disse nada"
+     ],
+     "answer": "Um falou com respeito, e o outro soube ouvir",
+     "lang": "pt",
+     "why": "Cerca boa e coração aberto: os dois fazem bons vizinhos."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "alice",
+  "ask": "Excuse me. The baby is sleeping. Can you help me?",
+  "askPt": "Com licença. A bebê está dormindo. Você pode me ajudar?",
+  "model": "I'm sorry. I'll keep it down.",
+  "modelPt": "Desculpe. Vou fazer menos barulho.",
+  "accept": [
+   "I'm sorry. I'll keep it down.",
+   "Of course, ma'am.",
+   "I'm so sorry.",
+   "Yes, of course. I'll stop."
+  ],
+  "turns": [
+   {
+    "ask": "Thank you. Do your children take turns with the ball?",
+    "askPt": "Obrigada. Os seus filhos revezam a bola, cada um na sua vez?",
+    "model": "Yes, they take turns, and then they put it back.",
+    "modelPt": "Revezam, sim, cada um na sua vez, e depois guardam.",
+    "accept": [
+     "Yes, they take turns, and then they put it back.",
+     "Yes, they do.",
+     "Not always!",
+     "They are still learning."
+    ]
+   },
+   {
+    "ask": "You have a polite family.",
+    "askPt": "Você tem uma família educada.",
+    "model": "Thank you. We mind our manners.",
+    "modelPt": "Obrigado. Nós cuidamos dos modos.",
+    "accept": [
+     "Thank you. We mind our manners.",
+     "Thank you, ma'am.",
+     "My wife is a good teacher.",
+     "We do our best."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w94",
+ "tips": [
+  "r_sound",
+  "final_consonant",
+  "ed_ending"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que respeita a vez do outro sem precisar de placa.",
+  "presupposition": "Quando a paciência for testada numa fila, a sua resposta vai sair firme e gentil.",
+  "futurePacing": [
+   "Imagine um lugar cheio e barulhento.",
+   "Veja você falar baixo, dar a vez, sorrir.",
+   "Perceba como as pessoas em volta começam a fazer o mesmo."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "A fila começa lá atrás",
+   "objective": "Pedir respeito com educação.",
+   "intro": "Quando alguém furar a fila, você vai ter uma frase firme e gentil na ponta da língua.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "O barulho está alto, e um bebê dorme. O que você pede?",
+     "options": [
+      "Please keep it down.",
+      "Please turn it up.",
+      "Please put it on."
+     ],
+     "answer": "Please keep it down.",
+     "explain": "“Keep it down” = façam menos barulho.",
+     "speak": "Please keep it down."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Alguém passou na sua frente na fila. O que você diz, com educação?",
+     "options": [
+      "Excuse me, the line starts back there.",
+      "Go away! This is my line!",
+      "It's your turn, of course."
+     ],
+     "answer": "Excuse me, the line starts back there.",
+     "explain": "Firmeza e educação andam juntas.",
+     "speak": "Excuse me, the line starts back there."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Cada um na sua vez",
+   "objective": "Combinar regras em casa.",
+   "intro": "Quando você concluir esta lição, a sua casa vai poder ter regras bilíngues na geladeira.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Regras com educação",
+     "body": "Please + verbo = pedido gentil: Please keep it down.\nDon't + verbo = não faça: Don't cut in line.\nhave to = ter que: We have to wait.\nbe allowed = ser permitido: Dogs are not allowed. You are allowed to play here.",
+     "examples": [
+      "s3",
+      "s9",
+      "s2"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "cut",
+     "options": [
+      "cut",
+      "cuts",
+      "cutting"
+     ],
+     "explain": "Depois de “don't”: verbo na forma simples."
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "allowed",
+     "options": [
+      "allowed",
+      "allow",
+      "allowing"
+     ],
+     "explain": "“Not allowed” = não permitido."
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "wait",
+     "options": [
+      "wait",
+      "waits",
+      "waiting"
+     ],
+     "explain": "Depois de “have to”: verbo na forma simples."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s2",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "As regras da cozinha",
+   "objective": "Entender uma conversa inteira só pelo ouvido.",
+   "intro": "Quando você ouvir a conversa pela segunda vez, vai entender muito mais do que imagina.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s6"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "A fila do sorvete",
+   "objective": "Acompanhar o diálogo e responder no momento certo.",
+   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Falar com clareza, palavra por palavra, e conversar em inglês.",
+   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "Em “turn” e “manners”, enrole a língua para trás, sem tocar em nada: “târn”, “MÉ-nârz”.",
+     "tip": "r_sound"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Baterista das Dez",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "O jogo chegou ao seu amigo. O que você diz?",
+     "options": [
+      "It's your turn.",
+      "It's you turn.",
+      "Your turn it is you."
+     ],
+     "answer": "It's your turn.",
+     "explain": "“It's your turn” = é a sua vez.",
+     "speak": "It's your turn."
+    },
+    {
+     "kind": "fill",
+     "ref": "s7",
+     "blank": "after",
+     "options": [
+      "after",
+      "before",
+      "for"
+     ],
+     "explain": "“Clean up after yourself” = limpe o que você sujou."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    },
+    {
+     "kind": "bank",
+     "ref": "s2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

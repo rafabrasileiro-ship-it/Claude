@@ -1,0 +1,767 @@
+{
+ "id": "L057",
+ "number": 57,
+ "origin": "autoral",
+ "title": "Liderança Servidora",
+ "grammar": "Present perfect com just, already e yet; the first / the last to + verbo.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Lead by example",
+   "pt": "Liderar pelo exemplo"
+  },
+  {
+   "id": "c2",
+   "en": "Serve your team",
+   "pt": "Sirva a sua equipe"
+  },
+  {
+   "id": "c3",
+   "en": "I have just finished",
+   "pt": "Eu acabei de terminar"
+  },
+  {
+   "id": "c4",
+   "en": "Have you eaten yet?",
+   "pt": "Você já comeu?"
+  },
+  {
+   "id": "c5",
+   "en": "I have already called him",
+   "pt": "Eu já liguei para ele"
+  },
+  {
+   "id": "c6",
+   "en": "The first to arrive",
+   "pt": "O primeiro a chegar"
+  },
+  {
+   "id": "c7",
+   "en": "The last to leave",
+   "pt": "O último a sair"
+  },
+  {
+   "id": "c8",
+   "en": "Give credit to others",
+   "pt": "Dar o mérito aos outros"
+  },
+  {
+   "id": "c9",
+   "en": "Take the blame",
+   "pt": "Assumir a culpa"
+  },
+  {
+   "id": "c10",
+   "en": "Roll up your sleeves",
+   "pt": "Arregace as mangas"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "jose",
+   "en": "A good boss has to lead by example.",
+   "pt": "Um bom chefe tem que liderar pelo exemplo."
+  },
+  {
+   "id": "s2",
+   "who": "flavia",
+   "en": "Serve your team, and they will trust you.",
+   "pt": "Sirva a sua equipe, e ela vai confiar em você."
+  },
+  {
+   "id": "s3",
+   "who": "jose",
+   "en": "I have just finished the last chair.",
+   "pt": "Eu acabei de terminar a última cadeira."
+  },
+  {
+   "id": "s4",
+   "who": "beatriz",
+   "en": "Have you eaten yet?",
+   "pt": "Você já comeu?"
+  },
+  {
+   "id": "s5",
+   "who": "flavia",
+   "en": "I have already called him twice.",
+   "pt": "Eu já liguei para ele duas vezes."
+  },
+  {
+   "id": "s6",
+   "who": "arthur",
+   "en": "My dad is the first to arrive and the last to leave.",
+   "pt": "O meu pai é o primeiro a chegar e o último a sair."
+  },
+  {
+   "id": "s7",
+   "who": "beatriz",
+   "en": "Great leaders give credit to others and take the blame.",
+   "pt": "Grandes líderes dão o mérito aos outros e assumem a culpa."
+  },
+  {
+   "id": "s8",
+   "who": "jose",
+   "en": "Roll up your sleeves, and let's finish this.",
+   "pt": "Arregace as mangas, e vamos terminar isto."
+  },
+  {
+   "id": "s9",
+   "who": "rafael",
+   "en": "The rain has not stopped yet.",
+   "pt": "A chuva ainda não parou."
+  },
+  {
+   "id": "s10",
+   "who": "flavia",
+   "en": "The best question is, “How can I help?”",
+   "pt": "A melhor pergunta é: “Como posso ajudar?”"
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O caminhão errado",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "rafael",
+     "en": "The truck has left with the wrong boxes!",
+     "pt": "O caminhão saiu com as caixas erradas!"
+    },
+    {
+     "who": "flavia",
+     "en": "I have already called the driver. He is coming back.",
+     "pt": "Eu já liguei para o motorista. Ele está voltando."
+    },
+    {
+     "who": "rafael",
+     "en": "Who made the mistake?",
+     "pt": "Quem cometeu o erro?"
+    },
+    {
+     "who": "flavia",
+     "en": "I'm the manager, so I take the blame.",
+     "pt": "Eu sou a gerente, então eu assumo a culpa."
+    },
+    {
+     "who": "rafael",
+     "en": "But it was the new boy, wasn't it?",
+     "pt": "Mas foi o rapaz novo, não foi?"
+    },
+    {
+     "who": "flavia",
+     "en": "He has just started. We will teach him, not shame him.",
+     "pt": "Ele acabou de começar. Nós vamos ensiná-lo, não envergonhá-lo."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O último a sair",
+  "lines": [
+   {
+    "who": "beatriz",
+    "en": "Have you eaten yet? It's nine o'clock.",
+    "pt": "Você já comeu? São nove horas."
+   },
+   {
+    "who": "jose",
+    "en": "Not yet. We have just finished the last table.",
+    "pt": "Ainda não. Acabamos de terminar a última mesa."
+   },
+   {
+    "who": "beatriz",
+    "en": "Has everybody gone home?",
+    "pt": "Todo mundo já foi para casa?"
+   },
+   {
+    "who": "jose",
+    "en": "Yes. I'm the last to leave today.",
+    "pt": "Já. Eu sou o último a sair hoje."
+   },
+   {
+    "who": "beatriz",
+    "en": "And who did the best work?",
+    "pt": "E quem fez o melhor trabalho?"
+   },
+   {
+    "who": "jose",
+    "en": "The team. I only rolled up my sleeves.",
+    "pt": "A equipe. Eu só arregacei as mangas."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What time is it?",
+    "options": [
+     "Nine o'clock",
+     "Six o'clock",
+     "Noon"
+    ],
+    "answer": "Nine o'clock",
+    "lang": "pt"
+   },
+   {
+    "q": "What has the team just finished?",
+    "options": [
+     "The last table",
+     "Dinner",
+     "A meeting"
+    ],
+    "answer": "The last table",
+    "lang": "pt"
+   },
+   {
+    "q": "Who gets the credit?",
+    "options": [
+     "The team",
+     "José",
+     "Beatriz"
+    ],
+    "answer": "The team",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Homem da Vassoura",
+  "icon": "🧹",
+  "cast": [
+   "jose",
+   "arthur",
+   "beatriz"
+  ],
+  "intro": "Seis da manhã, primeiro dia de Daniel, o novo marceneiro. Um homem de avental varre a oficina e lhe oferece café.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "Good morning! You must be Daniel. Have you eaten yet?",
+      "pt": "Bom dia! Você deve ser o Daniel. Já comeu?"
+     },
+     {
+      "who": "arthur",
+      "en": "I have just made coffee, sir. Would you like some?",
+      "pt": "Acabei de fazer café, senhor. Aceita um pouco?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What is the man with the broom doing?",
+     "options": [
+      "Making the new worker feel welcome",
+      "Looking for a job",
+      "Selling coffee"
+     ],
+     "answer": "Making the new worker feel welcome",
+     "lang": "en",
+     "why": "Antes da ferramenta, o café: assim se recebe alguém."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "The boss? He is around here somewhere.",
+      "pt": "O chefe? Está por aqui em algum lugar."
+     },
+     {
+      "who": "arthur",
+      "en": "Dad… I mean, sir… why don't you tell him?",
+      "pt": "Papai… quer dizer, senhor… por que o senhor não conta para ele?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What did Arthur almost do?",
+     "options": [
+      "Tell the secret",
+      "Break a cup",
+      "Go back to bed"
+     ],
+     "answer": "Tell the secret",
+     "lang": "en",
+     "why": "Escapou um “Dad”, e o segredo quase foi junto."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beatriz",
+      "en": "José, the bank has already called twice. They want the owner.",
+      "pt": "José, o banco já ligou duas vezes. Querem falar com o dono."
+     },
+     {
+      "who": "jose",
+      "en": "I'm coming. Daniel, could you finish this corner, please?",
+      "pt": "Já vou. Daniel, você poderia terminar este canto, por favor?"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete o pensamento de Daniel: “The man with the broom is the ___!”",
+     "options": [
+      "owner",
+      "neighbor",
+      "driver"
+     ],
+     "answer": "owner",
+     "lang": "en",
+     "why": "“Owner” = dono."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "arthur",
+      "en": "Dad, you have thirty workers. Why do you sweep?",
+      "pt": "Papai, o senhor tem trinta funcionários. Por que o senhor varre?"
+     },
+     {
+      "who": "jose",
+      "en": "Because nobody here is too big for a broom.",
+      "pt": "Porque aqui ninguém é grande demais para uma vassoura."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que Daniel aprendeu no primeiro dia?",
+     "options": [
+      "Que ali o maior é quem serve",
+      "Que o chefe não tem o que fazer",
+      "Que varrer é castigo"
+     ],
+     "answer": "Que ali o maior é quem serve",
+     "lang": "pt",
+     "why": "“Whoever desires to become great among you shall be your servant.”"
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "jose",
+  "ask": "You are new here. Have you met the team yet?",
+  "askPt": "Você é novo aqui. Já conheceu a equipe?",
+  "model": "Yes, I have already met everybody.",
+  "modelPt": "Sim, eu já conheci todo mundo.",
+  "accept": [
+   "Yes, I have already met everybody.",
+   "Not yet, sir.",
+   "I have just arrived.",
+   "Yes, I have."
+  ],
+  "turns": [
+   {
+    "ask": "Good. We have a big order today.",
+    "askPt": "Que bom. Temos um pedido grande hoje.",
+    "model": "Then let's roll up our sleeves.",
+    "modelPt": "Então vamos arregaçar as mangas.",
+    "accept": [
+     "Then let's roll up our sleeves.",
+     "How can I help?",
+     "I have already started.",
+     "I'm ready, sir."
+    ]
+   },
+   {
+    "ask": "That's what I like to hear. What makes a good leader?",
+    "askPt": "É isso que eu gosto de ouvir. O que faz um bom líder?",
+    "model": "A good leader leads by example.",
+    "modelPt": "Um bom líder lidera pelo exemplo.",
+    "accept": [
+     "A good leader leads by example.",
+     "A good leader serves the team.",
+     "He gives credit to others.",
+     "He is the last to leave."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w98",
+ "tips": [
+  "final_consonant",
+  "r_sound",
+  "schwa"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que lidera com as mangas arregaçadas.",
+  "presupposition": "Quando algo der errado na sua equipe, a primeira palavra vai ser “we”, e não “they”.",
+  "futurePacing": [
+   "Imagine um grupo que depende de você.",
+   "Veja você chegando antes, ouvindo, servindo o café.",
+   "Perceba como as pessoas seguem quem caminha junto."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "O primeiro a chegar",
+   "objective": "Falar de liderança e de exemplo.",
+   "intro": "Quando você concluir esta lição, vai ter palavras para o tipo de líder que quer ser.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "You ended a phone call one minute ago. What do you say?",
+     "options": [
+      "I have just talked to him.",
+      "I have talk to him just.",
+      "I just am talk to him."
+     ],
+     "answer": "I have just talked to him.",
+     "explain": "“Have just” + particípio.",
+     "speak": "I have just talked to him."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Your friend looks hungry at three in the afternoon. What do you ask?",
+     "options": [
+      "Have you eaten yet?",
+      "Did you eaten yet?",
+      "Are you eat yet?"
+     ],
+     "answer": "Have you eaten yet?",
+     "explain": "“Have you” + particípio + yet?",
+     "speak": "Have you eaten yet?"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Já, ainda, acabei de",
+   "objective": "Usar “just”, “already” e “yet”.",
+   "intro": "Quando perguntarem do seu trabalho, você vai poder responder: “I have already finished.”",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Just, already e yet",
+     "body": "have just + particípio = acabei de: I have just finished.\nhave already + particípio = já: I have already called him.\nyet no fim da pergunta = já: Have you eaten yet?\nyet no fim da negativa = ainda: It has not stopped yet.",
+     "examples": [
+      "s3",
+      "s5",
+      "s9"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "just",
+     "options": [
+      "just",
+      "yet",
+      "ago"
+     ],
+     "explain": "“Have just” + particípio = acabar de."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "already",
+     "options": [
+      "already",
+      "yet",
+      "ago"
+     ],
+     "explain": "“Have already” = já."
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "stopped",
+     "options": [
+      "stopped",
+      "stop",
+      "stopping"
+     ],
+     "explain": "“Has not” + particípio: “stopped”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O último a sair",
+   "objective": "Captar quem fala, o que acontece e por quê.",
+   "intro": "Quando você relaxar e só escutar, vai notar que o sentido chega antes da tradução.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s9"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O caminhão errado",
+   "objective": "Prever a próxima fala, como numa conversa de verdade.",
+   "intro": "Quando você adivinhar a resposta antes de ela aparecer, vai saber que já pensa em inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.3"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.4",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Ganhar firmeza na dicção e responder de viva voz.",
+   "intro": "Quando você falar devagar e com calma, vai notar que a clareza vem sozinha.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "Em “yet” e “just”, termine com o T seco, sem “i”: “iét”, “djâst”.",
+     "tip": "final_consonant"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Homem da Vassoura",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Your team made a mistake, and you are the leader. What do you say?",
+     "options": [
+      "I take the blame.",
+      "It was the new boy.",
+      "I wasn't here."
+     ],
+     "answer": "I take the blame.",
+     "explain": "Líder de verdade assume a culpa.",
+     "speak": "I take the blame."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "eaten",
+     "options": [
+      "eaten",
+      "ate",
+      "eat"
+     ],
+     "explain": "Particípio de “eat”: “eaten”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s7"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

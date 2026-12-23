@@ -56,6 +56,17 @@ export function Stat({ icon, value, label, color }: { icon: string; value: strin
   );
 }
 
+/** Barra superior das telas cheias: sair, título e um espaço à direita. */
+export function TopBar({ title, onExit, right }: { title?: string; onExit: () => void; right?: React.ReactNode }) {
+  return (
+    <View style={s.topBar}>
+      <Pressable onPress={onExit} hitSlop={12} accessibilityRole="button" accessibilityLabel="Sair"><Text style={{ fontSize: fs(24), color: colors.muted }}>✕</Text></Pressable>
+      <Text style={s.topTitle} numberOfLines={2}>{title}</Text>
+      {right}
+    </View>
+  );
+}
+
 export function Avatar({ emoji, color, size = 52 }: { emoji: string; color: string; size?: number }) {
   return (
     <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: color, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#ffffff55' }}>
@@ -75,8 +86,10 @@ export function ProgressBar({ value, color = colors.olive, height = 16 }: { valu
 }
 
 const s = StyleSheet.create({
+  topBar: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: space.md, paddingVertical: 10 },
+  topTitle: { flex: 1, fontFamily: fonts.serif, fontSize: fs(16), lineHeight: fs(16) * 1.25, color: colors.navy },
   btn: { paddingVertical: 15, paddingHorizontal: space.lg, borderRadius: radius.lg, alignItems: 'center', borderWidth: 2, borderBottomWidth: 5 },
-  btnText: { fontFamily: fonts.sansBold, fontSize: fs(15), letterSpacing: 0.8, textTransform: 'uppercase' },
+  btnText: { fontFamily: fonts.sansBold, fontSize: fs(15), letterSpacing: 0.8, textTransform: 'uppercase', textAlign: 'center' },
   card: { backgroundColor: colors.card, borderRadius: radius.lg, padding: space.md, borderWidth: 2, borderColor: colors.line, borderBottomWidth: 4 },
   h1: { fontFamily: fonts.serif, fontSize: fs(22), color: colors.navy },
   p: { fontFamily: fonts.sans, fontSize: fs(15), color: colors.ink, lineHeight: fs(15) * 1.45 },

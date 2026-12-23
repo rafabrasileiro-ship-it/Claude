@@ -7,7 +7,8 @@ Uso:
   python scripts/generate-audio.py --index-only         # só refaz src/audio/packs/*
 
 Cada personagem tem voz própria (scripts/voices.json). Falas curtas são sintetizadas em grupo (o modelo rende melhor)
-e cortadas nos silêncios com os tempos reais de cada fonema, que também dão o instante exato de cada palavra.
+e cortadas nas pausas de verdade; palavras soltas são gravadas depois de uma frase de apoio, para não perderem a
+primeira consoante. Os tempos reais de cada fonema dão o instante exato em que cada palavra começa.
 Saída: src/audio/clips/*.ogg (Opus) e src/audio/packs/*.ts (um índice por nível, carregado só quando preciso).
 """
 import argparse, hashlib, json, os, re, subprocess, sys, unicodedata
@@ -27,12 +28,15 @@ BITRATE = "16k"
 MASTERS = os.environ.get("TL_MASTERS")          # pasta opcional para as matrizes em FLAC
 MAX_PS = 230                                     # fonemas por grupo
 TERMINAL = ".!?…"
+RECIPE = "3"                                     # mude ao alterar o corte ou o tratamento: refaz todos os clipes
+CARRIER = "Now repeat after me:"                 # frase de apoio das palavras soltas (cortada fora do clipe)
+LAG = 0.035                                      # o modelo marca cada palavra ~35 ms depois do som real
 
 def sig(voice):
     return json.dumps(CAST[voice], sort_keys=True)
 
 def clip_name(voice, text):
-    return hashlib.sha1(f"{voice}|{sig(voice)}|{text}".encode()).hexdigest()[:12] + ".ogg"
+    return hashlib.sha1(f"{RECIPE}|{voice}|{sig(voice)}|{text}".encode()).hexdigest()[:12] + ".ogg"
 
 def spoken(text):
     """Texto entregue ao sintetizador (aspas curvas e travessões viram pontuação simples)."""
@@ -87,6 +91,23 @@ def _synth(ps, voice, speed):
     r = _S["pipe"].model(ps, pack[min(len(ps), 510) - 1], speed, return_output=True)
     return r.audio.numpy(), r.pred_dur.numpy()
 
+def _pauses(audio, floor=-46.0, least=0.04):
+    """Trechos de silêncio [(início, fim)] em amostras. Realça os agudos antes de medir, para 's', 'f' e 'th' contarem como som."""
+    import numpy as np
+    n = SR // 200
+    pre = np.append(audio[0], audio[1:] - 0.95 * audio[:-1])
+    r = np.sqrt((pre[:len(pre) // n * n].reshape(-1, n) ** 2).mean(1))
+    quiet = np.append(20 * np.log10(r / (r.max() or 1) + 1e-9) < floor, False)
+    out = []; i = 0
+    while i < len(quiet):
+        if quiet[i]:
+            j = i
+            while quiet[j]: j += 1
+            if (j - i) * n >= least * SR: out.append((i * n, j * n))
+            i = j
+        else: i += 1
+    return out
+
 def _finish(voice, text, audio, marks, dest):
     """Corta silêncio, aplica o timbre, normaliza o volume e grava em Opus. Devolve (duração, marcas)."""
     import numpy as np
@@ -94,12 +115,9 @@ def _finish(voice, text, audio, marks, dest):
     s = CAST[voice]["shift"]
     if abs(s - 1) > 1e-3:
         audio = resample_poly(audio, 100, int(round(100 * s))); marks = [m / s for m in marks]
-    env = np.abs(audio); peak = env.max() or 1
-    k = SR // 200
-    smooth = np.convolve(env, np.ones(k) / k, "same")
-    on = np.nonzero(smooth > peak * 0.012)[0]
-    a = max(0, on[0] - int(0.025 * SR)) if len(on) else 0
-    b = min(len(audio), on[-1] + int(0.07 * SR)) if len(on) else len(audio)
+    gaps = _pauses(audio, -50.0, 0.01)
+    a = max(0, gaps[0][1] - int(0.03 * SR)) if gaps and gaps[0][0] == 0 else 0
+    b = min(len(audio), gaps[-1][0] + int(0.08 * SR)) if gaps and gaps[-1][1] >= len(audio) - SR // 100 else len(audio)
     audio = audio[a:b].astype(np.float64)
     voiced = np.abs(audio) > np.abs(audio).max() * 0.05
     rms = np.sqrt((audio[voiced] ** 2).mean()) if voiced.any() else 1
@@ -114,39 +132,58 @@ def _finish(voice, text, audio, marks, dest):
                     "-vbr", "on", "-application", "voip", "-frame_duration", "60", "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact", str(dest)],
                    input=audio.astype(np.float32).tobytes(), check=True)
     n = len(text.split())
-    ms = [int(max(0, round((m - a) / SR * 1000))) for m in marks][:n]
+    ms = [int(max(0, round(((m - a) / SR - LAG) * 1000))) for m in marks][:n]
     return [int(len(audio) / SR * 1000), ms]
 
-def run_group(args):
-    """Sintetiza um grupo de falas da mesma voz e corta uma a uma."""
-    voice, texts = args
+def _say(voice, texts, slower=1.0):
+    """Sintetiza os textos de uma vez. Devolve (áudio, itens [(texto, 1º fonema, fim, início das palavras)], instante de cada fonema)."""
     import numpy as np
-    c = CAST[voice]; speed = c["speed"] / c["shift"]
-    items = []; ps = ""
+    c = CAST[voice]; items = []; ps = ""
     for t in texts:
         p, st = phon(t)
         if ps: ps += " "
         items.append((t, len(ps), len(ps) + len(p), [len(ps) + x for x in st])); ps += p
-    audio, dur = _synth(ps, voice, speed)
+    audio, dur = _synth(ps, voice, c["speed"] / c["shift"] * slower)
     edge = np.concatenate([[0], np.cumsum(dur)]) * FRAME   # edge[i+1] = início do i-ésimo fonema
-    at = lambda i: int(min(edge[i + 1], len(audio)))
-    k = SR // 100
-    smooth = np.convolve(np.abs(audio), np.ones(k) / k, "same")
-    cuts = [0]
-    for (_, _, e0, _), (_, s1, _, _) in zip(items, items[1:]):
-        lo, hi = at(e0 - 1), max(at(e0 - 1) + 240, at(s1))   # do ponto final até o 1º fonema da próxima fala
-        cuts.append(lo + int(np.argmin(smooth[lo:hi])))
-    cuts.append(len(audio))
+    return audio, items, lambda i: int(min(edge[i + 1], len(audio)))
+
+def _cut(audio, lo, hi, least):
+    """Ponto de corte na maior pausa entre lo e hi (logo antes do som seguinte), ou None se não houver pausa clara."""
+    gaps = [(a, b) for a, b in _pauses(audio) if a < hi and b > lo and b - a >= least * SR]
+    if not gaps: return None
+    a, b = max(gaps, key=lambda g: g[1] - g[0])
+    return max((a + b) // 2, b - int(0.06 * SR))
+
+def run_solo(voice, text):
+    """Grava um texto sozinho; se for muito curto, depois da frase de apoio, que é cortada fora."""
+    if len(text.split()) > 3:
+        audio, items, at = _say(voice, [text])
+        return _finish(voice, text, audio, [at(x) for x in items[0][3]], CLIPS / clip_name(voice, text))
+    audio, items, at = _say(voice, [CARRIER, text], 0.93)
+    (_, _, e0, _), (_, s1, _, st) = items
+    # A frase de apoio termina em ponto: a pausa fica entre o último som dela e o 2º fonema do texto.
+    cut = _cut(audio, at(e0 - 2), at(min(s1 + 1, st[0] + 2)), 0.05)
+    if cut is None: cut = max(0, at(s1) - int(0.12 * SR)); print(f"  ! sem pausa antes de {voice}|{text}", flush=True)
+    return _finish(voice, text, audio[cut:], [at(x) - cut for x in st], CLIPS / clip_name(voice, text))
+
+def run_group(args):
+    """Sintetiza um grupo de falas da mesma voz e corta uma a uma. Onde não houver pausa clara, grava a fala sozinha."""
+    voice, texts = args
+    if len(texts) == 1: return {clip_name(voice, texts[0]): run_solo(voice, texts[0])}
+    audio, items, at = _say(voice, texts)
+    cuts = [0] + [_cut(audio, at(e0 - 2), at(s1 + 1), 0.09) for (_, _, e0, _), (_, s1, _, _) in zip(items, items[1:])] + [len(audio)]
     out = {}
     for (t, _, _, st), a, b in zip(items, cuts, cuts[1:]):
         name = clip_name(voice, t)
-        out[name] = _finish(voice, t, audio[a:b], [at(x) - a for x in st], CLIPS / name)
+        out[name] = run_solo(voice, t) if a is None or b is None else _finish(voice, t, audio[a:b], [at(x) - a for x in st], CLIPS / name)
     return out
 
 def group(voice, texts):
     """Agrupa falas curtas até ~MAX_PS fonemas (estimado pelas letras)."""
     cur = []; size = 0
     for t in texts:
+        if len(t.split()) < 3:                    # palavras e pares de palavras: uma gravação para cada
+            yield voice, [t]; continue
         n = len(t) + 3
         if cur and (size + n > MAX_PS or len(cur) >= 10):
             yield voice, cur; cur = []; size = 0
@@ -188,18 +225,23 @@ def main():
     want = {}
     for jobs in packs.values():
         for v, t, *_ in jobs: want[clip_name(v, t)] = (v, t)
-    todo = {}
-    solo = []
-    for n, (v, t) in want.items():
-        if n in a.redo: solo.append((v, [t]))
-        elif n not in cache or not (CLIPS / n).exists(): todo.setdefault(v, []).append(t)
-    if not a.index_only and (todo or solo):
+    redo = set(a.redo)
+    for attempt in range(1 if a.index_only else 4):  # se um processo cair, o que faltou é gravado na volta seguinte
+        todo = {}; solo = []
+        for n, (v, t) in want.items():
+            if n in redo: solo.append((v, [t]))
+            elif n not in cache or not (CLIPS / n).exists(): todo.setdefault(v, []).append(t)
+        redo = set()
         groups = solo + [g for v, ts in todo.items() for g in group(v, sorted(ts, key=lambda x: (-len(x) // 40, x)))]
+        if not groups: break
         print(f"{sum(len(g[1]) for g in groups)} falas em {len(groups)} grupos", flush=True)
         ctx = mp.get_context("spawn")
-        with ctx.Pool(a.workers, initializer=_init, initargs=(1,)) as pool:
-            for i, res in enumerate(pool.imap_unordered(run_group, groups), 1):
-                cache.update(res)
+        # maxtasksperchild: o PyTorch guarda memória para cada tamanho de frase; trocar o processo de tempos em tempos a devolve
+        with ctx.Pool(a.workers, initializer=_init, initargs=(1,), maxtasksperchild=90) as pool:
+            it = pool.imap_unordered(run_group, groups)
+            for i in range(1, len(groups) + 1):
+                try: cache.update(it.next(timeout=180))
+                except mp.TimeoutError: print("  ! um processo parou de responder; recomeçando com o que falta", flush=True); break
                 if i % 40 == 0 or i == len(groups):
                     CACHE.write_text(json.dumps(cache, separators=(",", ":"), sort_keys=True))
                     print(f"{i}/{len(groups)} grupos", flush=True)

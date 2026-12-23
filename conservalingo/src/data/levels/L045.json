@@ -1,0 +1,770 @@
+{
+ "id": "L045",
+ "number": 45,
+ "origin": "autoral",
+ "title": "A Vizinhança",
+ "grammar": "There is / there are; borrow × lend; across, next door, around the corner.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Across the street",
+   "pt": "Do outro lado da rua"
+  },
+  {
+   "id": "c2",
+   "en": "Next door",
+   "pt": "Na casa ao lado"
+  },
+  {
+   "id": "c3",
+   "en": "Can I borrow a ladder?",
+   "pt": "Posso pegar uma escada emprestada?",
+   "note": "“Borrow” é pegar emprestado."
+  },
+  {
+   "id": "c4",
+   "en": "I can lend you one",
+   "pt": "Eu posso lhe emprestar uma",
+   "note": "“Lend” é emprestar a alguém."
+  },
+  {
+   "id": "c5",
+   "en": "It's a quiet street",
+   "pt": "É uma rua tranquila"
+  },
+  {
+   "id": "c6",
+   "en": "Everybody knows everybody",
+   "pt": "Todo mundo conhece todo mundo"
+  },
+  {
+   "id": "c7",
+   "en": "Keep an eye on the house",
+   "pt": "Fique de olho na casa"
+  },
+  {
+   "id": "c8",
+   "en": "Stop by anytime",
+   "pt": "Passe aqui quando quiser"
+  },
+  {
+   "id": "c9",
+   "en": "Around the corner",
+   "pt": "Virando a esquina"
+  },
+  {
+   "id": "c10",
+   "en": "Do you need anything?",
+   "pt": "Você precisa de alguma coisa?"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "maria",
+   "en": "Our new neighbors live across the street.",
+   "pt": "Os nossos novos vizinhos moram do outro lado da rua."
+  },
+  {
+   "id": "s2",
+   "who": "lucas",
+   "en": "Can I borrow a ladder, please?",
+   "pt": "Posso pegar uma escada emprestada, por favor?"
+  },
+  {
+   "id": "s3",
+   "who": "gabriel",
+   "en": "I can lend you one this afternoon.",
+   "pt": "Eu posso lhe emprestar uma hoje à tarde."
+  },
+  {
+   "id": "s4",
+   "who": "alice",
+   "en": "It's a quiet street, and everybody knows everybody.",
+   "pt": "É uma rua tranquila, e todo mundo conhece todo mundo."
+  },
+  {
+   "id": "s5",
+   "who": "maria",
+   "en": "There is a bakery around the corner.",
+   "pt": "Há uma padaria virando a esquina."
+  },
+  {
+   "id": "s6",
+   "who": "alice",
+   "en": "Can you keep an eye on the house this weekend?",
+   "pt": "Você pode ficar de olho na casa neste fim de semana?"
+  },
+  {
+   "id": "s7",
+   "who": "gabriel",
+   "en": "Stop by anytime. The coffee is always hot.",
+   "pt": "Passe aqui quando quiser. O café está sempre quente."
+  },
+  {
+   "id": "s8",
+   "who": "davi",
+   "en": "The boy next door has two dogs.",
+   "pt": "O menino da casa ao lado tem dois cachorros."
+  },
+  {
+   "id": "s9",
+   "who": "lucas",
+   "en": "There are three families with children here.",
+   "pt": "Há três famílias com crianças aqui."
+  },
+  {
+   "id": "s10",
+   "who": "liz",
+   "en": "Our neighbor gave me a flower!",
+   "pt": "A nossa vizinha me deu uma flor!"
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "A escada e o sapato",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "lucas",
+     "en": "Good morning, neighbor! Can I borrow a ladder?",
+     "pt": "Bom dia, vizinho! Posso pegar uma escada emprestada?"
+    },
+    {
+     "who": "gabriel",
+     "en": "Sure. I can lend you one. What happened?",
+     "pt": "Claro. Eu posso lhe emprestar uma. O que aconteceu?"
+    },
+    {
+     "who": "lucas",
+     "en": "Theo's kite is on our roof.",
+     "pt": "A pipa do Theo está no nosso telhado."
+    },
+    {
+     "who": "theo",
+     "en": "And Dad's shoe is there too!",
+     "pt": "E o sapato do papai também está lá!"
+    },
+    {
+     "who": "gabriel",
+     "en": "Your shoe? How?",
+     "pt": "O seu sapato? Como?"
+    },
+    {
+     "who": "lucas",
+     "en": "I tried to hit the kite with it.",
+     "pt": "Eu tentei acertar a pipa com ele."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Fique de olho na casa",
+  "lines": [
+   {
+    "who": "alice",
+    "en": "Maria, we are going to visit my parents this weekend.",
+    "pt": "Maria, nós vamos visitar os meus pais neste fim de semana."
+   },
+   {
+    "who": "maria",
+    "en": "How nice! Do you need anything?",
+    "pt": "Que bom! Você precisa de alguma coisa?"
+   },
+   {
+    "who": "alice",
+    "en": "Can you keep an eye on the house, please?",
+    "pt": "Você pode ficar de olho na casa, por favor?"
+   },
+   {
+    "who": "maria",
+    "en": "Of course. I can water your plants too.",
+    "pt": "Claro. Também posso regar as suas plantas."
+   },
+   {
+    "who": "alice",
+    "en": "You are a blessing! I'll bring you the key tonight.",
+    "pt": "Você é uma bênção! Eu lhe levo a chave hoje à noite."
+   },
+   {
+    "who": "maria",
+    "en": "And I'll send you a photo of the plants every day!",
+    "pt": "E eu vou lhe mandar uma foto das plantas todo dia!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "O que Alice pede a Maria?",
+    "options": [
+     "Que fique de olho na casa",
+     "Que viaje com ela",
+     "Que compre plantas"
+    ],
+    "answer": "Que fique de olho na casa",
+    "lang": "pt"
+   },
+   {
+    "q": "O que mais Maria vai fazer?",
+    "options": [
+     "Regar as plantas",
+     "Pintar o portão",
+     "Levar os pais de Alice"
+    ],
+    "answer": "Regar as plantas",
+    "lang": "pt"
+   },
+   {
+    "q": "Quando Alice vai levar a chave?",
+    "options": [
+     "Hoje à noite",
+     "Amanhã cedo",
+     "No fim de semana"
+    ],
+    "answer": "Hoje à noite",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Homem do Número Doze",
+  "icon": "🍂",
+  "cast": [
+   "maria",
+   "gabriel",
+   "davi",
+   "liz"
+  ],
+  "intro": "O homem do número doze nunca responde a um “hello”. E alguém, toda manhã, varre a rua inteira antes de o sol nascer.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "maria",
+      "en": "Somebody cleaned our street again!",
+      "pt": "Alguém limpou a nossa rua de novo!"
+     },
+     {
+      "who": "gabriel",
+      "en": "There isn't one leaf on the ground. Who does this?",
+      "pt": "Não há uma folha no chão. Quem faz isso?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que está acontecendo na rua?",
+     "options": [
+      "Alguém varre tudo enquanto os outros dormem",
+      "O vento leva as folhas embora",
+      "As árvores não perdem folhas"
+     ],
+     "answer": "Alguém varre tudo enquanto os outros dormem",
+     "lang": "pt",
+     "why": "Rua limpa não se limpa sozinha."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "davi",
+      "en": "I saw him! The man from number twelve has a broom!",
+      "pt": "Eu vi! O homem do número doze tem uma vassoura!"
+     },
+     {
+      "who": "gabriel",
+      "en": "The man who never says hello?",
+      "pt": "O homem que nunca diz olá?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "O que Davi descobriu?",
+     "options": [
+      "Que o vizinho “antipático” cuida da rua de todos",
+      "Que o homem vende vassouras",
+      "Que o homem vai se mudar"
+     ],
+     "answer": "Que o vizinho “antipático” cuida da rua de todos",
+     "lang": "pt",
+     "why": "Às vezes, quem parece frio é quem mais serve."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "maria",
+      "en": "Good morning, sir! Good morning!",
+      "pt": "Bom dia, senhor! Bom dia!"
+     },
+     {
+      "who": "davi",
+      "en": "Mom, stand in front of him. He can't hear you!",
+      "pt": "Mamãe, fique na frente dele. Ele não consegue ouvir a senhora!"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que a família entendeu?",
+     "options": [
+      "Que julgou cedo demais um homem que não ouvia",
+      "Que é preciso gritar com os vizinhos",
+      "Que ele não gosta de crianças"
+     ],
+     "answer": "Que julgou cedo demais um homem que não ouvia",
+     "lang": "pt",
+     "why": "Antes de julgar o silêncio de alguém, chegue mais perto."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "maria",
+      "en": "Thank you for our street, sir. Do you need anything?",
+      "pt": "Obrigada pela nossa rua, senhor. O senhor precisa de alguma coisa?"
+     },
+     {
+      "who": "liz",
+      "en": "I drew my house for you. It's across the street!",
+      "pt": "Eu desenhei a minha casa para o senhor. Fica do outro lado da rua!"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete o convite que Liz escreveu no desenho: “Stop ___ anytime!”",
+     "options": [
+      "by",
+      "up",
+      "off"
+     ],
+     "answer": "by",
+     "lang": "en",
+     "why": "“Stop by” = dar uma passada, fazer uma visita rápida."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "gabriel",
+  "ask": "Good afternoon! Are you our new neighbor?",
+  "askPt": "Boa tarde! Você é o nosso novo vizinho?",
+  "model": "Yes, I am. I live across the street.",
+  "modelPt": "Sou, sim. Eu moro do outro lado da rua.",
+  "accept": [
+   "Yes, I am. I live across the street.",
+   "Yes, sir. I live next door.",
+   "Yes, I am.",
+   "I live around the corner."
+  ],
+  "turns": [
+   {
+    "ask": "Welcome! Do you need anything?",
+    "askPt": "Seja bem-vindo! Você precisa de alguma coisa?",
+    "model": "Yes, please. Can I borrow a ladder?",
+    "modelPt": "Preciso, por favor. Posso pegar uma escada emprestada?",
+    "accept": [
+     "Yes, please. Can I borrow a ladder?",
+     "No, thank you.",
+     "Can I borrow a hammer?",
+     "Not now, but thank you."
+    ]
+   },
+   {
+    "ask": "Of course. And stop by anytime.",
+    "askPt": "Claro. E passe aqui quando quiser.",
+    "model": "Thank you. It's a quiet street, and I like it.",
+    "modelPt": "Obrigado. É uma rua tranquila, e eu gosto dela.",
+    "accept": [
+     "Thank you. It's a quiet street, and I like it.",
+     "Thank you, neighbor.",
+     "You stop by too.",
+     "I like this street."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w18",
+ "tips": [
+  "silent",
+  "h_aspirated",
+  "final_consonant"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que todo mundo gostaria de ter na casa ao lado.",
+  "presupposition": "Quando você cruzar com um vizinho amanhã, o cumprimento vai vir em duas línguas.",
+  "futurePacing": [
+   "Imagine a sua rua num fim de tarde.",
+   "Veja os vizinhos pelo nome, um aceno em cada portão.",
+   "Perceba que essa rua começou com um “hello” seu."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "A rua onde eu moro",
+   "objective": "Falar dos vizinhos e da rua.",
+   "intro": "Quando você concluir esta lição, vai poder apresentar a sua rua inteira em inglês.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Você precisa de um martelo, e o vizinho tem um. O que diz?",
+     "options": [
+      "Can I borrow your hammer?",
+      "Can I lend your hammer?",
+      "Can you borrow me a hammer?"
+     ],
+     "answer": "Can I borrow your hammer?",
+     "explain": "“Borrow” é pegar emprestado.",
+     "speak": "Can I borrow your hammer?"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Chegou um vizinho novo, e você quer deixar a porta aberta. O que diz?",
+     "options": [
+      "Stop by anytime!",
+      "Stop right there!",
+      "Keep an eye on me!"
+     ],
+     "answer": "Stop by anytime!",
+     "explain": "“Stop by anytime” = passe aqui quando quiser.",
+     "speak": "Stop by anytime!"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Pegar e devolver",
+   "objective": "Usar “borrow” e “lend”.",
+   "intro": "Quando você pedir uma escada em inglês, o vizinho vai entender de primeira.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Borrow ou lend?",
+     "body": "borrow = pegar emprestado: Can I borrow a ladder?\nlend = emprestar: I can lend you one.\nThere is + um; there are + vários: There is a bakery. There are three families.\nnext door = na casa ao lado; across the street = do outro lado da rua.",
+     "examples": [
+      "s2",
+      "s3",
+      "s9"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "borrow",
+     "options": [
+      "borrow",
+      "lend",
+      "give"
+     ],
+     "explain": "Quem pede emprestado usa “borrow”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "lend",
+     "options": [
+      "lend",
+      "borrow",
+      "take"
+     ],
+     "explain": "Quem empresta usa “lend”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "are",
+     "options": [
+      "are",
+      "is",
+      "be"
+     ],
+     "explain": "Três famílias: “There are”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Fique de olho na casa",
+   "objective": "Captar quem fala, o que acontece e por quê.",
+   "intro": "Quando você relaxar e só escutar, vai notar que o sentido chega antes da tradução.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "A escada e o sapato",
+   "objective": "Prever a próxima fala, como numa conversa de verdade.",
+   "intro": "Quando você adivinhar a resposta antes de ela aparecer, vai saber que já pensa em inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Ganhar firmeza na dicção e responder de viva voz.",
+   "intro": "Quando você falar devagar e com calma, vai notar que a clareza vem sozinha.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "Em “neighbor”, o GH é mudo: “NÊI-bâr”.",
+     "tip": "silent"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Homem do Número Doze",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Você vai viajar e quer que cuidem da sua casa. O que pede?",
+     "options": [
+      "Can you keep an eye on the house?",
+      "Can you close your eyes?",
+      "Can you buy the house?"
+     ],
+     "answer": "Can you keep an eye on the house?",
+     "explain": "“Keep an eye on” = ficar de olho em.",
+     "speak": "Can you keep an eye on the house?"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "across",
+     "options": [
+      "across",
+      "between",
+      "inside"
+     ],
+     "explain": "“Across the street” = do outro lado da rua."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s7"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

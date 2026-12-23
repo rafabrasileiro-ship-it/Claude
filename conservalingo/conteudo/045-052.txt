@@ -1,0 +1,586 @@
+# Bloco 45–52: Vizinhança, hospitalidade, viagem, comparativos, superlativos e preposições (Maria, Gabriel, Alice, Lucas e filhos)
+
+=== 45 | w18 | silent h_aspirated final_consonant
+G There is / there are; borrow × lend; across, next door, around the corner.
+c Across the street | Do outro lado da rua
+c Next door | Na casa ao lado
+c Can I borrow a ladder? | Posso pegar uma escada emprestada? | “Borrow” é pegar emprestado.
+c I can lend you one | Eu posso lhe emprestar uma | “Lend” é emprestar a alguém.
+c It's a quiet street | É uma rua tranquila
+c Everybody knows everybody | Todo mundo conhece todo mundo
+c Keep an eye on the house | Fique de olho na casa
+c Stop by anytime | Passe aqui quando quiser
+c Around the corner | Virando a esquina
+c Do you need anything? | Você precisa de alguma coisa?
+s maria Our new neighbors live across the street. | Os nossos novos vizinhos moram do outro lado da rua.
+s lucas Can I borrow a ladder, please? | Posso pegar uma escada emprestada, por favor?
+s gabriel I can lend you one this afternoon. | Eu posso lhe emprestar uma hoje à tarde.
+s alice It's a quiet street, and everybody knows everybody. | É uma rua tranquila, e todo mundo conhece todo mundo.
+s maria There is a bakery around the corner. | Há uma padaria virando a esquina.
+s alice Can you keep an eye on the house this weekend? | Você pode ficar de olho na casa neste fim de semana?
+s gabriel Stop by anytime. The coffee is always hot. | Passe aqui quando quiser. O café está sempre quente.
+s davi The boy next door has two dogs. | O menino da casa ao lado tem dois cachorros.
+s lucas There are three families with children here. | Há três famílias com crianças aqui.
+s liz Our neighbor gave me a flower! | A nossa vizinha me deu uma flor!
+N Borrow ou lend? | borrow = pegar emprestado: Can I borrow a ladder? // lend = emprestar: I can lend you one. // There is + um; there are + vários: There is a bakery. There are three families. // next door = na casa ao lado; across the street = do outro lado da rua.
+f 2 borrow / lend / give | Quem pede emprestado usa “borrow”.
+f 3 lend / borrow / take | Quem empresta usa “lend”.
+f 9 are / is / be | Três famílias: “There are”.
+f 1 across / between / inside | “Across the street” = do outro lado da rua.
+x Você precisa de um martelo, e o vizinho tem um. O que diz? | *Can I borrow your hammer? | Can I lend your hammer? | Can you borrow me a hammer? | “Borrow” é pegar emprestado.
+x Chegou um vizinho novo, e você quer deixar a porta aberta. O que diz? | *Stop by anytime! | Stop right there! | Keep an eye on me! | “Stop by anytime” = passe aqui quando quiser.
+x Você vai viajar e quer que cuidem da sua casa. O que pede? | *Can you keep an eye on the house? | Can you close your eyes? | Can you buy the house? | “Keep an eye on” = ficar de olho em.
+P Em “neighbor”, o GH é mudo: “NÊI-bâr”. | silent
+T1 A rua onde eu moro | Falar dos vizinhos e da rua. | Quando você concluir esta lição, vai poder apresentar a sua rua inteira em inglês.
+T2 Pegar e devolver | Usar “borrow” e “lend”. | Quando você pedir uma escada em inglês, o vizinho vai entender de primeira.
+D A escada e o sapato
+lucas: Good morning, neighbor! Can I borrow a ladder? | Bom dia, vizinho! Posso pegar uma escada emprestada?
+gabriel: Sure. I can lend you one. What happened? | Claro. Eu posso lhe emprestar uma. O que aconteceu?
+lucas: Theo's kite is on our roof. | A pipa do Theo está no nosso telhado.
+theo: And Dad's shoe is there too! | E o sapato do papai também está lá!
+gabriel: Your shoe? How? | O seu sapato? Como?
+lucas: I tried to hit the kite with it. | Eu tentei acertar a pipa com ele.
+L Fique de olho na casa
+alice: Maria, we are going to visit my parents this weekend. | Maria, nós vamos visitar os meus pais neste fim de semana.
+maria: How nice! Do you need anything? | Que bom! Você precisa de alguma coisa?
+alice: Can you keep an eye on the house, please? | Você pode ficar de olho na casa, por favor?
+maria: Of course. I can water your plants too. | Claro. Também posso regar as suas plantas.
+alice: You are a blessing! I'll bring you the key tonight. | Você é uma bênção! Eu lhe levo a chave hoje à noite.
+maria: And I'll send you a photo of the plants every day! | E eu vou lhe mandar uma foto das plantas todo dia!
+? O que Alice pede a Maria? | *Que fique de olho na casa | Que viaje com ela | Que compre plantas
+? O que mais Maria vai fazer? | *Regar as plantas | Pintar o portão | Levar os pais de Alice
+? Quando Alice vai levar a chave? | *Hoje à noite | Amanhã cedo | No fim de semana
+H 🍂 O Homem do Número Doze | O homem do número doze nunca responde a um “hello”. E alguém, toda manhã, varre a rua inteira antes de o sol nascer.
+maria: Somebody cleaned our street again! | Alguém limpou a nossa rua de novo!
+gabriel: There isn't one leaf on the ground. Who does this? | Não há uma folha no chão. Quem faz isso?
+!d O que está acontecendo na rua? | *Alguém varre tudo enquanto os outros dormem | O vento leva as folhas embora | As árvores não perdem folhas | Rua limpa não se limpa sozinha.
+davi: I saw him! The man from number twelve has a broom! | Eu vi! O homem do número doze tem uma vassoura!
+gabriel: The man who never says hello? | O homem que nunca diz olá?
+!d O que Davi descobriu? | *Que o vizinho “antipático” cuida da rua de todos | Que o homem vende vassouras | Que o homem vai se mudar | Às vezes, quem parece frio é quem mais serve.
+maria: Good morning, sir! Good morning! | Bom dia, senhor! Bom dia!
+davi: Mom, stand in front of him. He can't hear you! | Mamãe, fique na frente dele. Ele não consegue ouvir a senhora!
+!m O que a família entendeu? | *Que julgou cedo demais um homem que não ouvia | Que é preciso gritar com os vizinhos | Que ele não gosta de crianças | Antes de julgar o silêncio de alguém, chegue mais perto.
+maria: Thank you for our street, sir. Do you need anything? | Obrigada pela nossa rua, senhor. O senhor precisa de alguma coisa?
+liz: I drew my house for you. It's across the street! | Eu desenhei a minha casa para o senhor. Fica do outro lado da rua!
+!ce Complete o convite que Liz escreveu no desenho: “Stop ___ anytime!” | *by | up | off | “Stop by” = dar uma passada, fazer uma visita rápida.
+R gabriel Good afternoon! Are you our new neighbor? | Boa tarde! Você é o nosso novo vizinho?
+> Yes, I am. I live across the street. | Sou, sim. Eu moro do outro lado da rua. | Yes, sir. I live next door. ; Yes, I am. ; I live around the corner.
++ Welcome! Do you need anything? | Seja bem-vindo! Você precisa de alguma coisa?
+> Yes, please. Can I borrow a ladder? | Preciso, por favor. Posso pegar uma escada emprestada? | No, thank you. ; Can I borrow a hammer? ; Not now, but thank you.
++ Of course. And stop by anytime. | Claro. E passe aqui quando quiser.
+> Thank you. It's a quiet street, and I like it. | Obrigado. É uma rua tranquila, e eu gosto dela. | Thank you, neighbor. ; You stop by too. ; I like this street.
+I Você é o tipo de pessoa que todo mundo gostaria de ter na casa ao lado.
+J Quando você cruzar com um vizinho amanhã, o cumprimento vai vir em duas línguas.
+F Imagine a sua rua num fim de tarde. | Veja os vizinhos pelo nome, um aceno em cada portão. | Perceba que essa rua começou com um “hello” seu.
+
+=== 46 | w90 | schwa final_consonant h_aspirated
+G Ofertas e convites: May I…?, Let me…; did + verbo; it's on the house.
+c Come on in | Pode entrar
+c We're glad you came | Que bom que vocês vieram
+c May I take your coat? | Posso guardar o seu casaco?
+c Set the table | Ponha a mesa
+c There is room for everyone | Há lugar para todos
+c You didn't have to | Não precisava | É o que se diz, sorrindo, ao ganhar um presente.
+c A second helping | Um segundo prato | Repetir a comida: “Would you like a second helping?”
+c It's on the house | É por conta da casa
+c Did you find it easily? | Você achou fácil?
+c Let me walk you out | Eu acompanho você até a porta
+s maria Come on in! We're glad you came. | Podem entrar! Que bom que vocês vieram.
+s gabriel May I take your coat, ma'am? | Posso guardar o seu casaco, senhora?
+s maria Davi, set the table for eight, please. | Davi, ponha a mesa para oito, por favor.
+s gabriel There is room for everyone at this table. | Há lugar para todos nesta mesa.
+s alice You brought dessert? You didn't have to! | Você trouxe sobremesa? Não precisava!
+s lucas Would you like a second helping? | Você gostaria de um segundo prato?
+s gabriel The coffee is on the house today. | O café é por conta da casa hoje.
+s alice Did you find it easily? | Você achou fácil?
+s lucas It's late. Let me walk you out. | Está tarde. Eu acompanho você até a porta.
+s davi The guests are here, and the cake is not ready! | Os convidados chegaram, e o bolo não está pronto!
+N Receber com elegância | May I…? = posso…? (bem educado): May I take your coat? // Let me + verbo = deixe que eu: Let me walk you out. // Did + pessoa + verbo simples: Did you find it easily? // on the house = por conta da casa, de graça.
+f 2 May / Must / Did | Oferta educada: “May I…?”
+f 8 find / found / finds | Depois de “did”: verbo na forma simples.
+f 9 walk / walking / walked | “Let me” + verbo simples.
+f 4 room / place / space | “There is room for everyone” = há lugar para todos.
+x Uma visita trouxe um presente. Como agradecer com modéstia? | *Thank you! You didn't have to! | Thank you! You have to! | You must bring two! | “You didn't have to” = não precisava.
+x O prato da visita está vazio, e ela gostou. O que você oferece? | *Would you like a second helping? | Would you like a second help? | Do you want my plate? | “A second helping” = repetir.
+x No restaurante, a sobremesa é presente do chef. O que ele diz? | *It's on the house. | It's in the house. | It's under the house. | “On the house” = por conta da casa.
+P Em “house” o H é um sopro, e o fim é S, sem vogal: “RRÁUS”. | h_aspirated
+T1 Pode entrar! | Receber visitas à porta. | Quando a campainha tocar, a sua primeira frase já vai estar pronta: “Come on in!”
+T2 Por conta da casa | Oferecer, servir e se despedir. | Quando você concluir estes 3 minutos, vai saber receber um convidado do começo ao fim.
+D A torta quase inteira
+gabriel: Come on in! Did you find it easily? | Podem entrar! Vocês acharam fácil?
+lucas: Yes. We followed the smell of your bread. | Achamos. Nós seguimos o cheiro do seu pão.
+alice: And we brought you a pie. | E trouxemos uma torta para vocês.
+maria: You didn't have to! Thank you, Alice. | Não precisava! Obrigada, Alice.
+theo: I ate one piece in the car. | Eu comi um pedaço no carro.
+alice: Theo! That was our secret! | Theo! Era o nosso segredo!
+L Cinquenta anos
+gabriel: Davi, set the table by the window, please. | Davi, ponha a mesa perto da janela, por favor.
+davi: For how many people, Dad? | Para quantas pessoas, papai?
+gabriel: For two. They got married fifty years ago today. | Para duas. Eles se casaram há cinquenta anos, neste mesmo dia.
+davi: Fifty years? Can I take them the dessert? | Cinquenta anos? Posso levar a sobremesa para eles?
+gabriel: Yes, and tell them it's on the house. | Pode, e diga a eles que é por conta da casa.
+davi: On the house? That's too high, Dad! | Em cima da casa? É alto demais, papai!
+? Para quantas pessoas é a mesa? | *Duas | Cinco | Cinquenta
+? O que o casal está comemorando? | *Cinquenta anos de casamento | Um emprego novo | O aniversário de Davi
+? O que Davi entendeu errado? | *Que a sobremesa ia para o telhado | Que o casal ia embora | Que o bolo queimou
+H 🌷 O Convidado que Ninguém Convidou | Um homem de terno chega com flores na hora do jantar. Maria pensa que é amigo de Gabriel. Gabriel pensa que é amigo de Maria.
+maria: Come on in, sir! We're glad you came. | Pode entrar, senhor! Que bom que o senhor veio.
+gabriel: May I take your coat? Dinner is almost ready. | Posso guardar o seu casaco? O jantar está quase pronto.
+!d Que detalhe ninguém percebeu ainda? | *Nenhum dos dois conhece o homem | O jantar queimou | O homem chegou atrasado | Cada um pensa que ele é amigo do outro.
+liz: Dad, who is he? | Papai, quem é ele?
+gabriel: He is Mom's friend. There is room for everyone. | É amigo da mamãe. Há lugar para todos.
+!ce O homem elogia a sopa. Complete a oferta de Maria: “Would you like a second ___?” | *helping | helper | help | “A second helping” = um segundo prato.
+davi: Mom, he says he is here for Julia's birthday. | Mamãe, ele disse que veio para o aniversário da Júlia.
+maria: Julia? But Julia lives at number fifty! | Júlia? Mas a Júlia mora no número cinquenta!
+!d O que aconteceu? | *O homem errou de casa | A Júlia se mudou | O aniversário é amanhã | O convite era para o número cinquenta.
+gabriel: Please, finish your soup, sir. Then I'll walk you there. | Por favor, termine a sua sopa, senhor. Depois eu acompanho o senhor até lá.
+maria: And take this cake to Julia. It's on the house! | E leve este bolo para a Júlia. É por conta da casa!
+!m Por que ninguém riu do convidado? | *Porque quem recebe bem não envergonha ninguém | Porque ele era importante | Porque queriam o bolo de volta | Hospitalidade é fazer o outro se sentir em casa, até quando ele errou de casa.
+R maria Good evening! Come on in. May I take your coat? | Boa noite! Pode entrar. Posso guardar o seu casaco?
+> Yes, please. Thank you. | Pode, por favor. Obrigado. | Thank you, ma'am. ; Yes, thank you very much.
++ Did you find the house easily? | Você achou a casa fácil?
+> Yes, I did. I brought you some flowers. | Achei, sim. Eu trouxe umas flores para vocês. | Yes, it was easy. ; Yes, I did. ; No, I got lost.
++ You didn't have to! Would you like some soup? | Não precisava! Você gostaria de um pouco de sopa?
+> Yes, please. It smells delicious. | Sim, por favor. O cheiro está delicioso. | Yes, please. ; No, thank you. ; Yes, and a second helping too!
+I Você é o tipo de pessoa em cuja casa ninguém se sente estranho.
+J Quando alguém bater à sua porta, o sorriso e o “Come on in!” vão chegar juntos.
+F Imagine a sua mesa com uma cadeira a mais. | Veja alguém que precisava de companhia sentado nela. | Perceba como a casa parece maior quando se reparte.
+
+=== 47 | w91 | schwa final_consonant short_i
+G Miss, take, get e arrive em viagem; what a + substantivo; advérbio safely.
+c Pack your bags | Faça as malas
+c Are we there yet? | Já chegamos?
+c Let's take a break | Vamos fazer uma pausa
+c We missed the exit | Passamos da saída | “Miss” = perder, deixar passar.
+c A road trip | Uma viagem de carro
+c Can you see the ocean? | Você consegue ver o mar?
+c What a view! | Que vista!
+c Fill up the tank | Encha o tanque
+c Stretch my legs | Esticar as pernas
+c Drive safely | Dirija com cuidado
+s maria Pack your bags. We leave at six. | Façam as malas. Saímos às seis.
+s davi Are we there yet, Dad? | Já chegamos, papai?
+s lucas We missed the exit, so we have to turn around. | Passamos da saída, então temos que voltar.
+s gabriel Let's take a break and eat something. | Vamos fazer uma pausa e comer alguma coisa.
+s alice A road trip is long, but it brings us together. | Uma viagem de carro é longa, mas nos une.
+s lucas I need to stretch my legs. | Eu preciso esticar as pernas.
+s gabriel Fill up the tank before the mountains. | Encha o tanque antes das montanhas.
+s liz Can you see the ocean from here? | Você consegue ver o mar daqui?
+s maria What a view! Take a picture! | Que vista! Tire uma foto!
+s alice Drive safely and call us tonight. | Dirija com cuidado e ligue para nós hoje à noite.
+N Miss, arrive e get | miss the exit = passar da saída; miss the bus = perder o ônibus; miss my family = sentir falta da família. // arrive IN a city; arrive AT a place: arrive in Recife, arrive at the hotel. // get home, get there = chegar (sem preposição). // What a + coisa! = que coisa!: What a view!
+f 3 missed / lost / forgot | “Miss the exit” = passar da saída.
+f 4 break / brake / broke | “Take a break” = fazer uma pausa. “Brake” é o freio.
+f 9 What / How / Which | “What a view!” = que vista!
+f 10 safely / safe / save | Dirigir como? Com segurança: “safely”.
+x As crianças perguntam isso a cada cinco minutos na estrada. O quê? | *Are we there yet? | Is there we yet? | Did we there yesterday? | “Are we there yet?” = já chegamos?
+x Você dirige há três horas e quer parar um pouco. O que diz? | *Let's take a break. | Let's take a brake. | Let's break it. | “Break” é pausa; “brake” é freio.
+x Um amigo vai pegar a estrada. Como você se despede? | *Drive safely! | Drive yet! | Miss the exit! | “Drive safely” = dirija com cuidado.
+P “Ocean” soa “ÔU-chân”: o C tem som de “ch”, e o fim é fraquinho. | schwa
+T1 Já chegamos? | Falar de malas e de estrada. | Quando a sua família pegar a estrada, você já vai ter as frases na bagagem.
+T2 Passamos da saída | Resolver imprevistos na estrada. | Quando você concluir esta lição, até o caminho errado vai render uma boa história.
+D A mala da Liz
+maria: Pack your bags, everyone! We leave at six. | Façam as malas, pessoal! Saímos às seis.
+liz: I packed my bear, my drum, and a rock. | Eu pus na mala o meu urso, o meu tambor e uma pedra.
+gabriel: A rock? We are going to the beach, Liz. | Uma pedra? Nós vamos à praia, Liz.
+liz: My rock wants to see the ocean too. | A minha pedra também quer ver o mar.
+davi: And where are your clothes? | E onde estão as suas roupas?
+liz: Oh. Can I borrow yours? | Ah. Posso pegar as suas emprestadas?
+L O celeiro vermelho
+theo: Are we there yet? | Já chegamos?
+lucas: Not yet, son. Ten more minutes. | Ainda não, filho. Mais dez minutos.
+alice: Lucas, I think we missed the exit. | Lucas, acho que passamos da saída.
+lucas: Impossible. I know this road very well. | Impossível. Eu conheço muito bem esta estrada.
+alice: That is the same red barn, for the third time. | Esse é o mesmo celeiro vermelho, pela terceira vez.
+lucas: Well, let's take a break and ask for help. | Bem, vamos fazer uma pausa e pedir ajuda.
+? O que Alice percebeu? | *Que passaram da saída | Que o carro quebrou | Que Theo dormiu
+? O que eles viram três vezes? | *O mesmo celeiro vermelho | A mesma praia | Um posto de gasolina
+? O que Lucas decide? | *Fazer uma pausa e pedir ajuda | Voltar para casa | Ir mais rápido
+H 🍑 A Praia dos Pêssegos | Faltam duas horas para a praia quando o carro começa a balançar. Davi olha pela janela e só vê árvores.
+davi: Are we there yet? I can't see the ocean. | Já chegamos? Não consigo ver o mar.
+gabriel: That noise was our tire. Everybody out, please. | Aquele barulho foi o nosso pneu. Todos para fora, por favor.
+!d O que aconteceu? | *O pneu estourou | Eles chegaram à praia | Acabou a gasolina | Carro balançando e barulho: foi o pneu.
+maria: We don't have another tire, Gabriel. | Nós não temos outro pneu, Gabriel.
+liz: Look! A lady with a basket! | Olhem! Uma senhora com um cesto!
+!ce Complete a ideia de Maria: “Let's take a ___ under that tree.” | *break | brake | broken | “Take a break” = fazer uma pausa.
+maria: Her son can fix it, but it will take three hours. | O filho dela pode consertar, mas vai levar três horas.
+gabriel: Three hours? And these peaches are for us? | Três horas? E estes pêssegos são para nós?
+!d O que a senhora ofereceu? | *Pêssegos e o conserto do pneu | Uma carona até a praia | Um quarto para dormir | Ela tinha um cesto cheio e um filho que sabia consertar.
+liz: I love this beach! | Eu amo esta praia!
+davi: This is a farm, Liz. But what a view! | Isto é uma fazenda, Liz. Mas que vista!
+!m O que a família aprendeu na estrada? | *Que um contratempo pode virar aventura | Que viajar não vale a pena | Que é melhor ir sozinho | A diferença está no jeito de olhar para o imprevisto.
+R lucas Good morning! Where are you going on this road trip? | Bom dia! Aonde você vai nesta viagem de carro?
+> We are going to the beach. | Nós vamos à praia. | To the mountains. ; I'm going to visit my family. ; We are going to the beach, sir.
++ Nice! Do you want to take a break? | Que bom! Você quer fazer uma pausa?
+> Yes, please. I need to stretch my legs. | Quero, por favor. Preciso esticar as pernas. | Yes, let's take a break. ; No, thank you. We are almost there. ; I need to fill up the tank.
++ The gas station is over there. Drive safely! | O posto fica ali. Dirija com cuidado!
+> Thank you, sir. God bless you. | Obrigado, senhor. Deus o abençoe. | Thank you very much. ; You too! ; Thanks. What a view!
+I Você é o tipo de pessoa que transforma pneu furado em história de família.
+J Quando alguém no banco de trás perguntar se falta muito, você vai responder em inglês e rir por dentro.
+F Imagine a próxima viagem com quem você ama. | Veja a janela aberta, o vento, alguém cantando desafinado. | Perceba que o melhor lugar da viagem é o carro cheio.
+
+=== 48 | w61 | r_sound final_consonant th_voiced
+G Comparativos: -er than, more … than, as … as; better, worse, less.
+c Taller than me | Mais alto do que eu
+c Better than yesterday | Melhor do que ontem
+c More important than money | Mais importante do que o dinheiro
+c Easier than it looks | Mais fácil do que parece
+c It's getting better | Está melhorando
+c A little older | Um pouco mais velho
+c As strong as an ox | Forte como um touro
+c Worse than before | Pior do que antes
+c Less salt | Menos sal
+c The same as yours | Igual ao seu
+s davi My friend is taller than me. | O meu amigo é mais alto do que eu.
+s maria Family is more important than money. | A família é mais importante do que o dinheiro.
+s lucas You are better than yesterday. | Você está melhor do que ontem.
+s gabriel This soup needs less salt. | Esta sopa precisa de menos sal.
+s alice Davi is a little older than Theo. | Davi é um pouco mais velho do que Theo.
+s lucas My grandfather was as strong as an ox. | O meu avô era forte como um touro.
+s davi Making bread is easier than it looks. | Fazer pão é mais fácil do que parece.
+s alice My English is slow, but it's getting better. | O meu inglês é lento, mas está melhorando.
+s liz My hat is the same as yours! | O meu chapéu é igual ao seu!
+s maria The traffic is worse than before. | O trânsito está pior do que antes.
+N Comparar duas coisas | Palavra curta + -er + than: taller than, older than. // Palavra longa: more + palavra + than: more important than. // Irregulares: good → better; bad → worse; far → farther. // Igualdade: as + palavra + as: as strong as an ox.
+f 1 taller / tall / more tall | Palavra curta: “taller than”.
+f 2 more / most / many | Palavra longa: “more important than”.
+f 10 worse / bad / badder | “Bad” é irregular: “worse”.
+f 3 better / good / gooder | “Good” é irregular: “better”.
+x O café de hoje ganhou do de ontem. O que você diz? | *It's better than yesterday. | It's gooder than yesterday. | It's best yesterday. | “Good” vira “better”.
+x Dois irmãos têm a mesma altura. O que você diz? | *He is as tall as his brother. | He is taller as his brother. | He is more tall his brother. | Igualdade: “as … as”.
+x Parecia difícil, mas não é. O que você diz? | *It's easier than it looks. | It's more easy it looks. | It looks than easier. | “Easy” vira “easier”.
+P “Than” é curtinho, com a língua entre os dentes: “dhân”. A força cai na palavra que compara: “TALLER than me”. | th_voiced
+T1 Mais alto, mais velho | Comparar pessoas e coisas. | Quando você concluir esta lição, vai comparar tudo à sua volta, até o café de hoje com o de ontem.
+T2 Melhor do que ontem | Usar “better”, “worse” e “as … as”. | Quando você disser “better than yesterday”, vai estar falando de você mesmo.
+D Duas sopas e um bolo
+gabriel: I made two soups. Which one is better? | Fiz duas sopas. Qual é melhor?
+maria: The red one is lighter than the green one. | A vermelha é mais leve do que a verde.
+davi: The green one has less salt. I like it more. | A verde tem menos sal. Gosto mais dela.
+gabriel: And you, Liz? Which one is your favorite? | E você, Liz? Qual é a sua favorita?
+liz: The cake! It's better than both soups! | O bolo! É melhor do que as duas sopas!
+gabriel: That cake was for Sunday, my dear! | Esse bolo era para domingo, minha querida!
+L Mais uma vez, soldado
+theo: Dad, this bike is bigger than me! | Papai, esta bicicleta é maior do que eu!
+lucas: It's easier than it looks. I'm right behind you. | É mais fácil do que parece. Estou bem atrás de você.
+theo: I fell! This is worse than before! | Eu caí! Está pior do que antes!
+lucas: Yesterday you fell five times. Today, only twice. | Ontem você caiu cinco vezes. Hoje, só duas.
+theo: So, it's getting better? | Então, está melhorando?
+lucas: Much better, soldier. One more time! | Muito melhor, soldado. Mais uma vez!
+? O que Theo está aprendendo? | *Andar de bicicleta | Nadar | Montar a cavalo
+? Quantas vezes ele caiu hoje? | *Duas | Cinco | Nenhuma
+? Como Lucas mostra que Theo melhorou? | *Comparando com ontem | Comparando com outro menino | Dando um prêmio
+H 📏 As Marcas na Porta | Na casa onde Gabriel cresceu, a porta da cozinha guarda riscos de lápis: a altura das crianças, ano após ano. O risco de Davi subiu demais em uma semana.
+gabriel: Davi, you are taller than last week. Much taller! | Davi, você está mais alto do que na semana passada. Muito mais alto!
+davi: Yes, sir. I am growing faster than the corn! | Sim, senhor. Estou crescendo mais rápido do que o milho!
+!d O que há de estranho? | *Ninguém cresce tanto em uma semana | A porta encolheu | O lápis é novo | A conta não fecha, e a pressa de Davi também não.
+liz: Why does Davi walk like a duck today? | Por que o Davi está andando como um pato hoje?
+gabriel: Take off your shoes, son. What is this? Paper? | Tire os sapatos, filho. O que é isto? Papel?
+!d Por que há papel nos sapatos? | *Davi queria parecer mais alto | Os sapatos estavam molhados | Era a lição de casa | Papel dobrado dá alguns centímetros... e muita vergonha.
+davi: All the boys in my class are taller than me. | Todos os meninos da minha turma são mais altos do que eu.
+gabriel: See this old mark? That was me, at eight. | Está vendo esta marca antiga? Era eu, com oito anos.
+!ce Davi encosta na marca e se espanta. Complete: “Dad, you were ___ than me!” | *shorter | short | shortest | Comparação de palavra curta: “shorter than”.
+maria: You don't have to be taller than them. Be better than yesterday. | Você não precisa ser mais alto do que eles. Seja melhor do que ontem.
+davi: Then measure me again, Dad. With no shoes. | Então me meça de novo, papai. Sem sapatos.
+!m Qual é a comparação que vale a pena? | *Com quem eu fui ontem | Com o menino mais alto | Com o que os outros têm | O risco verdadeiro ficou mais baixo na porta, e Davi ficou maior.
+R lucas How is your English today? | Como está o seu inglês hoje?
+> It's better than yesterday. | Está melhor do que ontem. | It's getting better. ; Better than last month! ; It's a little better, sir.
++ Good! Is English easier than it looks? | Que bom! O inglês é mais fácil do que parece?
+> Yes, it is, but I have to practice. | É, sim, mas eu tenho que praticar. | Yes, it is. ; No, but it's getting better. ; It's easier than before.
++ That's the spirit. Keep going! | É esse o espírito. Continue firme!
+> Thank you. I want to be better than yesterday. | Obrigado. Eu quero ser melhor do que ontem. | Thank you, sir. ; I will keep going.
+I Você é o tipo de pessoa que só compete com quem foi ontem.
+J Quando você olhar para trás daqui a um mês, vai dizer sem perceber: “It's getting better.”
+F Imagine um risco de lápis na porta para cada semana de estudo. | Veja o risco de hoje, um pouco acima do anterior. | Perceba quanto você cresceu sem fazer barulho.
+
+=== 49 | w32 | final_consonant r_sound th_voiced
+G Superlativos: the -est, the most …; best, worst; at least; in × of.
+c The best cook in town | A melhor cozinheira da cidade
+c The oldest house | A casa mais antiga
+c The most beautiful song | A música mais bonita
+c One of the biggest trees | Uma das maiores árvores
+c The happiest day of my life | O dia mais feliz da minha vida
+c At least | Pelo menos | Não confunda com “at last” (finalmente).
+c The youngest child | O filho mais novo
+c The worst part | A pior parte
+c The most difficult part | A parte mais difícil
+c The smallest gift | O menor presente
+s davi My mom is the best cook in town. | A minha mãe é a melhor cozinheira da cidade.
+s maria This is the oldest house on the street. | Esta é a casa mais antiga da rua.
+s alice That was the most beautiful song of the night. | Essa foi a música mais bonita da noite.
+s lucas Theo climbed one of the biggest trees in the park. | Theo subiu em uma das maiores árvores do parque.
+s gabriel It was the happiest day of my life. | Foi o dia mais feliz da minha vida.
+s liz I am the youngest child in my family. | Eu sou a filha mais nova da minha família.
+s lucas We need at least two more volunteers. | Precisamos de pelo menos mais dois voluntários.
+s gabriel The first step is the most difficult part. | O primeiro passo é a parte mais difícil.
+s alice Waiting was the worst part. | Esperar foi a pior parte.
+s maria She gave me the smallest gift, and I cried. | Ela me deu o menor presente, e eu chorei.
+N O maior de todos | Palavra curta: the + -est: the oldest, the biggest. // Palavra longa: the most + palavra: the most beautiful. // Irregulares: good → the best; bad → the worst. // IN para lugares: the best cook in town. OF para grupos e tempo: the happiest day of my life.
+f 2 oldest / older / most old | Entre todas, a mais antiga: “the oldest”.
+f 3 most / more / best | Palavra longa: “the most beautiful”.
+f 5 happiest / happier / most happy | “Happy” vira “the happiest”.
+f 9 worst / worse / baddest | “Bad” vira “the worst”.
+x De todos os dias da sua vida, um foi o maior. Como dizer? | *It was the happiest day of my life. | It was the happier day of my life. | It was the most happy than my life. | Superlativo: “the happiest”.
+x Você provou a melhor sopa que existe. O que diz? | *This is the best soup in the world! | This is the better soup in the world! | This is the goodest soup in the world! | “Good” vira “the best”.
+x Faltam voluntários: dois é o mínimo. O que você diz? | *We need at least two. | We need at last two. | We need the least two. | “At least” = pelo menos.
+P “Best”, “oldest” e “least” terminam em S + T: solte o T de leve, sem “i” no fim. | final_consonant
+T1 O melhor de todos | Usar “the best” e “the -est”. | Quando você concluir esta lição, vai poder dizer a alguém que ele é o melhor, e com gramática certa.
+T2 Pelo menos dois | Falar de extremos e de mínimos. | Quando você contar o dia mais feliz da sua vida, vai poder contar em inglês.
+D O melhor escalador
+theo: Mom, this is the tallest tree in the world! | Mamãe, esta é a árvore mais alta do mundo!
+alice: It's one of the biggest trees in the park, at least. | É uma das maiores árvores do parque, pelo menos.
+theo: And I am the best climber! | E eu sou o melhor escalador!
+lucas: The best climber knows how to come down, son. | O melhor escalador sabe descer, filho.
+theo: Dad, that is the most difficult part. | Papai, essa é a parte mais difícil.
+lucas: Don't move. I'm coming up. | Não se mexa. Estou subindo.
+L Descansando no chão
+davi: Mom, what was the happiest day of your life? | Mamãe, qual foi o dia mais feliz da sua vida?
+maria: That's easy. The day you were born. | Essa é fácil. O dia em que você nasceu.
+davi: And what was the worst part? | E qual foi a pior parte?
+maria: Your father fainted at the hospital! | O seu pai desmaiou no hospital!
+gabriel: I was only resting on the floor. | Eu só estava descansando no chão.
+maria: For at least ten minutes, dear. | Por pelo menos dez minutos, querido.
+? Qual foi o dia mais feliz de Maria? | *O dia em que Davi nasceu | O dia do casamento | O dia da mudança
+? O que aconteceu com Gabriel? | *Desmaiou | Chorou | Dormiu em casa
+? Quanto tempo ele “descansou”? | *Pelo menos dez minutos | Dois minutos | Uma hora
+H 🏆 A Melhor Cozinheira da Cidade | O jornal pediu a Maria uma coluna especial: escolher quem cozinha melhor na cidade. Em casa, todos já têm um candidato.
+gabriel: So, the newspaper wants the best cook in town? | Então o jornal quer quem cozinha melhor na cidade?
+maria: Yes, and I have to choose by Friday. | Quer, e eu tenho que escolher até sexta.
+!d Qual é a tarefa de Maria? | *Escolher quem cozinha melhor na cidade | Abrir um restaurante | Cozinhar para o jornal | Ela é escritora: vai escolher e contar por quê.
+davi: It's easy, Mom. Dad is the greatest! | É fácil, mamãe. O papai é o maior!
+gabriel: I agree with the smartest boy in the world. | Eu concordo com o menino mais inteligente do mundo.
+!ce Complete o que Maria anota: “The most ___ restaurant is not always the best.” | *expensive | expensiver | expensivest | Palavra longa: “the most expensive”.
+maria: Today I met Dona Marta. She cooks for sixty children every day. | Hoje eu conheci a dona Marta. Ela cozinha para sessenta crianças todo dia.
+davi: Sixty? What is her best dish? | Sessenta? Qual é o melhor prato dela?
+maria: Rice and beans. But she knows every child's name. | Arroz e feijão. Mas ela sabe o nome de cada criança.
+!d Quem Maria vai escolher? | *Dona Marta | Gabriel | O dono do restaurante mais caro | Ela reparou nos nomes, e não nos pratos.
+gabriel: You are right. The best cook in town is not me. | Você tem razão. Quem cozinha melhor na cidade não sou eu.
+maria: And the kindest chef in town is sitting at my table. | E o chef mais bondoso da cidade está sentado à minha mesa.
+!m O que faz alguém ser “o melhor” nesta história? | *Servir com amor | Ganhar prêmios | Cobrar mais caro | O maior é quem serve melhor.
+R maria What was the happiest day of your life? | Qual foi o dia mais feliz da sua vida?
+> The day my son was born. | O dia em que o meu filho nasceu. | It was my wedding day. ; The day I got married. ; The day my daughter was born.
++ How beautiful! And who is the best cook in your family? | Que lindo! E quem cozinha melhor na sua família?
+> My mother is the best cook in the world. | A minha mãe é a melhor cozinheira do mundo. | My wife is. ; My grandmother, of course. ; I am the best cook!
++ I believe you. I want at least one recipe! | Eu acredito. Quero pelo menos uma receita!
+> Of course. It's easier than it looks. | Claro. É mais fácil do que parece. | Of course, ma'am. ; It's a family secret! ; Stop by anytime.
+I Você é o tipo de pessoa que enxerga o melhor em quem ninguém reparou.
+J Quando você elogiar alguém hoje, a palavra certa vai vir à boca: “You're the best!”
+F Pense em alguém que serve sem aparecer. | Imagine você dizendo a essa pessoa: “You are the best.” | Veja o rosto dela mudar.
+
+=== 50 | w92 | h_aspirated short_i final_nasal
+G Preposições de lugar: on, in, under, above, behind, between, in front of, inside.
+c Under the bed | Embaixo da cama
+c Behind the door | Atrás da porta
+c On the top shelf | Na prateleira de cima
+c In front of the house | Em frente à casa
+c In the middle of the room | No meio da sala
+c Inside the box | Dentro da caixa
+c I looked everywhere | Procurei em todo lugar
+c It's right here | Está bem aqui
+c Above the stove | Acima do fogão
+c Between the two chairs | Entre as duas cadeiras
+s maria The flour is on the top shelf. | A farinha está na prateleira de cima.
+s theo There is a monster under the bed! | Há um monstro embaixo da cama!
+s lucas Your boots are behind the door. | As suas botas estão atrás da porta.
+s alice The children are playing in front of the house. | As crianças estão brincando em frente à casa.
+s gabriel The table is in the middle of the room. | A mesa está no meio da sala.
+s liz I am sitting between the two chairs. | Eu estou sentada entre as duas cadeiras.
+s gabriel The spices are above the stove. | Os temperos estão acima do fogão.
+s maria I looked everywhere, and it was inside the box. | Procurei em todo lugar, e estava dentro da caixa.
+s lucas Don't worry. It's right here. | Não se preocupe. Está bem aqui.
+s davi The cat jumped from the chair to the table. | O gato pulou da cadeira para a mesa.
+N Onde está? | on = em cima, encostado: on the table. // in / inside = dentro: inside the box. // under = embaixo; above = acima, sem encostar. // in front of = em frente; behind = atrás; between = entre dois.
+f 1 on / in / at | Apoiado em cima: “on the shelf”.
+f 5 middle / between / front | “In the middle of” = no meio de.
+f 4 front / behind / middle | “In front of” = em frente a.
+f 3 behind / between / above | “Behind the door” = atrás da porta.
+x O gato entrou na caixa e dormiu. Onde ele está? | *Inside the box | Above the box | Behind the box | “Inside” = dentro de.
+x Alguém procura os óculos, e eles estão com você. O que diz? | *They're right here. | They're everywhere. | They're above here. | “Right here” = bem aqui.
+x Como se diz “entre as duas casas”? | *between the two houses | in front the two houses | inside the two houses | “Between” = entre dois.
+P “Behind” tem H soprado e D no fim: “bi-RRÁIND”. | h_aspirated
+T1 Embaixo, atrás, em cima | Dizer onde as coisas estão. | Quando você concluir esta lição, vai achar qualquer coisa da casa, em inglês.
+T2 Procurei em todo lugar | Descrever uma busca. | Quando algo sumir, a sua frase vai aparecer antes: “I looked everywhere!”
+D A cortina que fala
+lucas: Ninety-nine, one hundred! Here I come! | Noventa e nove, cem! Lá vou eu!
+alice: Look under the table. Look behind the door. | Olhe embaixo da mesa. Olhe atrás da porta.
+lucas: Nobody. There is only a closed curtain here. | Ninguém. Só há uma cortina fechada aqui.
+alice: Interesting. This curtain has two feet. | Interessante. Esta cortina tem dois pés.
+theo: No, it doesn't! | Não tem, não!
+lucas: What a smart curtain! It talks! | Que cortina esperta! Ela fala!
+L O livro da vovó
+gabriel: Maria, where is my grandmother's recipe book? | Maria, onde está o livro de receitas da minha avó?
+maria: On the top shelf, between the rice and the salt. | Na prateleira de cima, entre o arroz e o sal.
+gabriel: No, it isn't. I looked everywhere. | Não está, não. Procurei em todo lugar.
+maria: Did you look above the stove? | Você olhou acima do fogão?
+gabriel: Yes. Liz, what are you sitting on? | Olhei. Liz, em cima de que você está sentada?
+liz: On a very comfortable book! | Em cima de um livro muito confortável!
+? O que Gabriel procura? | *O livro de receitas da avó | O sal | Uma panela
+? Onde Maria achava que ele estava? | *Na prateleira de cima | Embaixo da cama | No carro
+? Onde o livro estava de verdade? | *Embaixo de Liz | Dentro do forno | Atrás da porta
+H 💍 A Aliança de Maria | Maria olha para a mão esquerda e gela: a aliança não está lá. São dez anos de casamento, e o dedo vazio.
+maria: My ring is gone! I looked everywhere! | A minha aliança sumiu! Procurei em todo lugar!
+gabriel: Don't worry. We will find it together. | Não se preocupe. Nós vamos achar juntos.
+!m O que há de bom na resposta de Gabriel? | *Ele a acalma e procura junto com ela | Ele manda comprar outra | Ele culpa as crianças | Primeiro a pessoa, depois o objeto.
+davi: It's not under the bed or behind the stove. | Não está embaixo da cama nem atrás do fogão.
+liz: Mom, you made bread this morning. | Mamãe, a senhora fez pão hoje de manhã.
+!d Onde a aliança pode estar? | *Dentro do pão | Em cima do telhado | Na mochila de Davi | Mãos na massa, anel no dedo... e depois, não mais.
+maria: The bread! I gave it to Alice an hour ago! | O pão! Eu o dei para a Alice há uma hora!
+gabriel: Call her now. Tell her not to cut it! | Ligue para ela agora. Diga para ela não cortar!
+!ce Complete o que Maria grita ao telefone: “Alice, my ring is ___ the bread!” | *inside | above | behind | “Inside” = dentro de.
+alice: We are at your door, and Theo has a surprise. | Nós estamos na sua porta, e o Theo tem uma surpresa.
+theo: Miss Maria, your bread has a prize! It's right here! | Tia Maria, o seu pão vem com prêmio! Está bem aqui!
+!m O que Theo fez de melhor? | *Devolveu o que não era dele | Comeu o pão depressa | Guardou o prêmio | Honestidade não tem idade: ele tem seis anos.
+R gabriel I lost my recipe book. Can you help me? | Perdi o meu livro de receitas. Você pode me ajudar?
+> Of course. Did you look on the top shelf? | Claro. O senhor olhou na prateleira de cima? | Is it under the table? ; Did you look behind the stove? ; Yes, sir. Where was it?
++ Yes. I looked everywhere. | Olhei. Procurei em todo lugar.
+> Look! It's right here, inside the box. | Olhe! Está bem aqui, dentro da caixa. | It's behind the door! ; It's between the two chairs. ; It's right here!
++ Thank you! You have good eyes. | Obrigado! Você tem bons olhos.
+> You're welcome. I'm glad I could help. | De nada. Fico feliz em ajudar. | No problem. ; You're welcome, sir.
+I Você é o tipo de pessoa que ajuda a procurar antes de perguntar de quem foi a culpa.
+J Quando você achar o que procurava, vai ouvir a própria voz: “It's right here!”
+F Imagine a sua casa com os olhos fechados. | Passeie por ela dizendo em inglês onde está cada coisa. | Perceba como o lugar mais conhecido virou a sua melhor sala de aula.
+
+=== 51 | w93 | th_voiceless final_nasal schwa
+G Preposições de tempo: at, on, in; from … to, during, until, before.
+c At noon | Ao meio-dia
+c On Christmas Day | No dia de Natal
+c In May | Em maio
+c From nine to five | Das nove às cinco
+c Until midnight | Até meia-noite
+c Before sunrise | Antes do nascer do sol
+c Just in time | Bem na hora
+c During the week | Durante a semana
+c At the same time | Ao mesmo tempo
+c All day long | O dia inteiro
+s gabriel Lunch is at noon on Sundays. | O almoço é ao meio-dia aos domingos.
+s alice Lucas comes home on Christmas Day. | Lucas chega em casa no dia de Natal.
+s gabriel I work from nine to five. | Eu trabalho das nove às cinco.
+s maria I don't watch TV during the week. | Eu não vejo TV durante a semana.
+s lucas We waited at the station until midnight. | Nós esperamos na estação até meia-noite.
+s maria My birthday is in May. | O meu aniversário é em maio.
+s gabriel The baker gets up before sunrise. | O padeiro acorda antes do nascer do sol.
+s alice You arrived just in time. | Você chegou bem na hora.
+s davi I can sing and wash dishes at the same time. | Eu consigo cantar e lavar a louça ao mesmo tempo.
+s theo It rained all day long. | Choveu o dia inteiro.
+N At, on ou in? | AT + hora: at noon, at five o'clock. // ON + dia: on Sunday, on Christmas Day. // IN + mês, ano, estação ou parte do dia: in May, in 2020, in the winter, in the morning. // Exceção que vale decorar: at night.
+f 1 at / in / on | Hora: “at noon”.
+f 6 in / on / at | Mês: “in May”.
+f 2 on / in / at | Dia: “on Christmas Day”.
+f 3 to / for / in | “From nine to five” = das nove às cinco.
+x A reunião é na sexta. Como você diz? | *It's on Friday. | It's in Friday. | It's at Friday. | Dias pedem “on”.
+x Você nasceu em julho. Como você diz? | *I was born in July. | I was born on July. | I was born at July. | Meses pedem “in”.
+x O trem ia sair, e você entrou no último segundo. O que diz? | *Just in time! | All day long! | Until time! | “Just in time” = bem na hora.
+P “Month”, “birthday” e “fourth” têm TH soprado: língua entre os dentes, sem som de F nem de T. | th_voiceless
+T1 Ao meio-dia, em maio, no Natal | Escolher entre “at”, “in” e “on”. | Quando você concluir esta lição, o calendário inteiro vai caber em três palavrinhas.
+T2 Das nove às cinco | Falar de duração e de prazos. | Quando você marcar um compromisso em inglês, vai chegar “just in time”.
+D A agenda do chef
+maria: When do you work next week? | Quando você trabalha na semana que vem?
+gabriel: From nine to five during the week. | Das nove às cinco durante a semana.
+maria: And on Saturday? | E no sábado?
+gabriel: Until midnight. There is a wedding. | Até meia-noite. Há um casamento.
+maria: Then Sunday is ours. All day long! | Então o domingo é nosso. O dia inteiro!
+gabriel: After church, I am yours until Monday morning. | Depois da igreja, sou seu até segunda de manhã.
+L Dois minutos para o meio-dia
+gabriel: The bread comes out at noon. Don't forget, Davi. | O pão sai ao meio-dia. Não esqueça, Davi.
+davi: Yes, sir. At noon. | Sim, senhor. Ao meio-dia.
+gabriel: What time is it now? | Que horas são agora?
+davi: It's… Dad! It's two minutes to twelve! | São… Papai! Faltam dois minutos para o meio-dia!
+gabriel: Run, son, run! | Corra, filho, corra!
+davi: Just in time! It's golden, not black! | Bem na hora! Está dourado, não preto!
+? A que horas o pão deve sair do forno? | *Ao meio-dia | Às duas | À meia-noite
+? Quanto tempo faltava? | *Dois minutos | Doze minutos | Meia hora
+? Como ficou o pão? | *Dourado | Queimado | Cru
+H 📞 A Ligação do Meio-Dia | Lucas está em missão em outro país. Todo domingo, Theo some da cama antes do nascer do sol.
+alice: Theo, it's five in the morning. Why are you up? | Theo, são cinco da manhã. Por que você está de pé?
+theo: Quiet, Mom. It's noon there. | Silêncio, mamãe. Lá é meio-dia.
+!d O que Theo quer dizer com “there”? | *O país onde o pai está | A cozinha | A escola | Cinco horas aqui, meio-dia lá: o mundo gira em fusos.
+alice: Dad always calls at noon, his time. | O papai sempre liga ao meio-dia, no horário dele.
+theo: And here it's before sunrise. I never miss it. | E aqui é antes do nascer do sol. Eu nunca perco.
+!ce Complete a frase de Theo: “He calls us ___ Sundays.” | *on | in | at | Dias da semana pedem “on”.
+lucas: Good morning, soldier! Is the house safe? | Bom dia, soldado! A casa está segura?
+theo: Yes, sir! And Mom made coffee at four. | Sim, senhor! E a mamãe fez café às quatro.
+!d O que descobrimos sobre Alice? | *Ela também acordou cedo para esperar a ligação | Ela se esqueceu do marido | Ela não dormiu em casa | Café às quatro: ninguém ali queria perder o telefone tocar.
+lucas: I'll be home in December, on Christmas Day. | Eu vou estar em casa em dezembro, no dia de Natal.
+theo: At what time, Dad? I'll be at the gate! | A que horas, papai? Eu vou estar no portão!
+!m O que esta família ensina sobre o tempo? | *Que amor também é não perder a hora | Que acordar cedo faz mal | Que telefone é caro | Quem ama guarda a hora do outro como se fosse sua.
+R gabriel When can you come to our restaurant? | Quando você pode vir ao nosso restaurante?
+> I can come on Saturday, at noon. | Posso ir no sábado, ao meio-dia. | On Sunday, after church. ; On Friday, at eight. ; I am free on Saturday.
++ Perfect. When is your birthday? | Perfeito. Quando é o seu aniversário?
+> It's in May. | É em maio. | It's in July. ; It's in December. ; In May, on a Sunday.
++ Then we will make you a cake at the same time! | Então nós vamos fazer um bolo para você ao mesmo tempo!
+> Thank you! I won't be late. | Obrigado! Não vou me atrasar. | Thank you, sir. ; I'll be there just in time. ; That is very kind.
+I Você é o tipo de pessoa que honra a hora marcada, porque honra quem espera.
+J Quando você olhar a agenda, as palavrinhas “at”, “on” e “in” vão cair sozinhas no lugar certo.
+F Imagine alguém esperando por você num portão. | Veja o relógio: falta um minuto. | Perceba o sorriso dessa pessoa quando você chega na hora.
+
+=== 52 | w94 | r_sound final_consonant ed_ending
+G Imperativo educado, don't + verbo, have to e be allowed.
+c Please keep it down | Por favor, façam menos barulho
+c Wait in line | Espere na fila
+c Don't cut in line | Não fure a fila
+c It's your turn | É a sua vez
+c Take turns | Cada um na sua vez
+c Put it back | Ponha de volta no lugar
+c Clean up after yourself | Limpe o que você sujou
+c Knock before you enter | Bata antes de entrar
+c Mind your manners | Olhe os modos
+c Dogs are not allowed | Não é permitido cachorro
+s alice Please keep it down. The baby is sleeping. | Por favor, façam menos barulho. A bebê está dormindo.
+s lucas We have to wait in line like everybody else. | Temos que esperar na fila como todo mundo.
+s theo Hey! Don't cut in line! | Ei! Não fure a fila!
+s davi It's your turn, Liz. Roll the dice. | É a sua vez, Liz. Jogue os dados.
+s maria Take turns on the swing, please. | Cada um na sua vez no balanço, por favor.
+s gabriel Put it back when you finish. | Ponha de volta no lugar quando terminar.
+s maria Clean up after yourself in the kitchen. | Limpe o que você sujou na cozinha.
+s alice Knock before you enter your sister's room. | Bata antes de entrar no quarto da sua irmã.
+s lucas Dogs are not allowed in this store. | Não é permitido cachorro nesta loja.
+s gabriel Mind your manners at the table. | Olhe os modos à mesa.
+N Regras com educação | Please + verbo = pedido gentil: Please keep it down. // Don't + verbo = não faça: Don't cut in line. // have to = ter que: We have to wait. // be allowed = ser permitido: Dogs are not allowed. You are allowed to play here.
+f 3 cut / cuts / cutting | Depois de “don't”: verbo na forma simples.
+f 9 allowed / allow / allowing | “Not allowed” = não permitido.
+f 2 wait / waits / waiting | Depois de “have to”: verbo na forma simples.
+f 7 after / before / for | “Clean up after yourself” = limpe o que você sujou.
+x O barulho está alto, e um bebê dorme. O que você pede? | *Please keep it down. | Please turn it up. | Please put it on. | “Keep it down” = façam menos barulho.
+x Alguém passou na sua frente na fila. O que você diz, com educação? | *Excuse me, the line starts back there. | Go away! This is my line! | It's your turn, of course. | Firmeza e educação andam juntas.
+x O jogo chegou ao seu amigo. O que você diz? | *It's your turn. | It's you turn. | Your turn it is you. | “It's your turn” = é a sua vez.
+P Em “turn” e “manners”, enrole a língua para trás, sem tocar em nada: “târn”, “MÉ-nârz”. | r_sound
+T1 A fila começa lá atrás | Pedir respeito com educação. | Quando alguém furar a fila, você vai ter uma frase firme e gentil na ponta da língua.
+T2 Cada um na sua vez | Combinar regras em casa. | Quando você concluir esta lição, a sua casa vai poder ter regras bilíngues na geladeira.
+D A fila do sorvete
+theo: Mom, that boy cut in line! | Mamãe, aquele menino furou a fila!
+alice: Talk to him, but mind your manners. | Fale com ele, mas olhe os modos.
+theo: Excuse me. The line starts back there. | Com licença. A fila começa lá atrás.
+lucas: Look, he is sorry. He is all alone. | Olhe, ele está arrependido. Está sozinho.
+theo: Do you want to wait in line with us? | Você quer esperar na fila com a gente?
+lucas: Well done, son. It's your turn now. What flavor? | Muito bem, filho. É a vez de vocês. Que sabor?
+L As regras da cozinha
+gabriel: Welcome to my kitchen. Here are the rules. | Bem-vindos à minha cozinha. Aqui estão as regras.
+davi: Rule number one: wash your hands. | Regra número um: lave as mãos.
+gabriel: Rule number two: clean up after yourself. | Regra número dois: limpe o que você sujou.
+liz: Rule number three: eat the chocolate! | Regra número três: coma o chocolate!
+gabriel: That is not on the list, Liz. | Isso não está na lista, Liz.
+liz: Yes, it is. I wrote it there! | Está, sim. Eu escrevi aí!
+? Qual é a regra número um? | *Lavar as mãos | Comer o chocolate | Falar baixo
+? Qual é a regra número dois? | *Limpar o que sujou | Bater antes de entrar | Esperar a vez
+? Quem acrescentou a regra número três? | *Liz | Davi | Maria
+H 🥁 O Baterista das Dez | Davi ganhou uma bateria. Do outro lado da rua, Maitê, de dois anos, não dorme há três noites.
+alice: It's ten at night, and the drums are starting again. | São dez da noite, e a bateria está começando de novo.
+lucas: I'll talk to them. Politely. | Eu vou falar com eles. Com educação.
+!m Qual é mesmo o melhor primeiro passo? | *Conversar com o vizinho, com respeito | Chamar a polícia na hora | Bater panela de volta | Muito conflito acaba na primeira conversa educada.
+lucas: Good evening, Gabriel. Your son plays very well. | Boa noite, Gabriel. O seu filho toca muito bem.
+gabriel: Thank you! Wait. Can you hear it from your house? | Obrigado! Espere. Dá para ouvir da sua casa?
+!d O que Gabriel não sabia? | *Que o som atravessava a rua | Que Davi tocava bateria | Que Lucas era músico | Quase todo incômodo começa sem intenção.
+davi: I'm sorry, sir. Is the baby awake? I'll stop. | Desculpe, senhor. A bebê está acordada? Eu paro.
+lucas: Don't stop, Davi. Let's make a deal. | Não pare, Davi. Vamos fazer um trato.
+!ce Complete o trato de Lucas: “You can play ___ seven o'clock.” | *until | between | inside | “Until” = até.
+maria: And on Saturday, play for the whole street! | E no sábado, toque para a rua inteira!
+theo: Can I play too? We can take turns! | Posso tocar também? Cada um na sua vez!
+!m O que salvou a boa vizinhança? | *Um falou com respeito, e o outro soube ouvir | Uma das famílias se mudou | Ninguém disse nada | Cerca boa e coração aberto: os dois fazem bons vizinhos.
+R alice Excuse me. The baby is sleeping. Can you help me? | Com licença. A bebê está dormindo. Você pode me ajudar?
+> I'm sorry. I'll keep it down. | Desculpe. Vou fazer menos barulho. | Of course, ma'am. ; I'm so sorry. ; Yes, of course. I'll stop.
++ Thank you. Do your children take turns with the ball? | Obrigada. Os seus filhos revezam a bola, cada um na sua vez?
+> Yes, they take turns, and then they put it back. | Revezam, sim, cada um na sua vez, e depois guardam. | Yes, they do. ; Not always! ; They are still learning.
++ You have a polite family. | Você tem uma família educada.
+> Thank you. We mind our manners. | Obrigado. Nós cuidamos dos modos. | Thank you, ma'am. ; My wife is a good teacher. ; We do our best.
+I Você é o tipo de pessoa que respeita a vez do outro sem precisar de placa.
+J Quando a paciência for testada numa fila, a sua resposta vai sair firme e gentil.
+F Imagine um lugar cheio e barulhento. | Veja você falar baixo, dar a vez, sorrir. | Perceba como as pessoas em volta começam a fazer o mesmo.

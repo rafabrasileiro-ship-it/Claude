@@ -13,6 +13,17 @@ export const SLOW_RATE = 0.7;
 let player: AudioPlayer | null = null;
 let modeSet = false;
 
+// ─────────────── Quem está falando agora (o retrato mexe a boca em sincronia) ───────────────
+let speaking: Voice | null = null;
+let hush: ReturnType<typeof setTimeout> | null = null;
+const watchers = new Set<(v: Voice | null) => void>();
+function setSpeaking(v: Voice | null, ms = 0) {
+  if (hush) { clearTimeout(hush); hush = null; }
+  if (speaking !== v) { speaking = v; watchers.forEach((f) => f(v)); }
+  if (v && ms) hush = setTimeout(() => setSpeaking(null), ms);
+}
+export function onSpeaking(f: (v: Voice | null) => void): () => void { watchers.add(f); f(speaking); return () => { watchers.delete(f); }; }
+
 // ─────────────── Clipes: um pacote por nível, carregado só quando preciso ───────────────
 const loaded = new Map<string, Pack>();
 export function loadPack(id: string): Pack | undefined {
@@ -24,7 +35,7 @@ export function loadPack(id: string): Pack | undefined {
 }
 /** Prepara os clipes de um nível (e de itens de outros níveis, pela chave do Caderno: "L003:c2"). */
 export function preload(...ids: (string | undefined)[]) {
-  ids.forEach((k) => { const m = k && /^([LR]\d{2,3}|words|wisdom)/.exec(k); if (m) loadPack(m[1]); });
+  ids.forEach((k) => { const m = k && /^([LR]\d{2,3}|words|wisdom|ear)/.exec(k); if (m) loadPack(m[1]); });
 }
 function clipFor(text: string, voice: Voice): Clip | undefined {
   const keys = [`${voice}|${text}`, `${narrator(text)}|${text}`, `nf|${text}`, `nm|${text}`];
@@ -55,6 +66,7 @@ let active: { stop: () => void } | null = null;
 
 function stopAll() {
   const a = active; active = null; a?.stop();
+  setSpeaking(null);
   try { Speech.stop(); } catch { /* noop */ }
   try { player?.pause(); } catch { /* noop */ }
 }
@@ -81,7 +93,7 @@ export function say(text: string, voice: Voice = narrator(text), slow = false) {
   try {
     stopAll();
     const clip = clipFor(text, voice);
-    if (clip) { playClip(clip[0], slow); return; }
+    if (clip) { playClip(clip[0], slow); setSpeaking(voice, clip[2] / (slow ? SLOW_RATE : 1) + 120); return; }
     const go = (id?: string) => speakDevice(text, 'en-US', slow, id);
     if (enVoice.id) go(enVoice.id);
     else bestVoice('en-US').then((id) => { enVoice.id = id; go(id); });
@@ -113,9 +125,11 @@ export function sayTimed(text: string, voice: Voice, slow: boolean, onWord: (i: 
     if (done) return; done = true;
     if (timer) clearInterval(timer);
     if (active === handle) active = null;
+    setSpeaking(null);
     onEnd(ok);
   };
   active = handle;
+  setSpeaking(voice);
   const advance = (ms: number, ts: number[]) => {
     let i = -1;
     for (let j = 0; j < ts.length; j++) { if (ts[j] <= ms) i = j; else break; }

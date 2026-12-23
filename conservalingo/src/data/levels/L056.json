@@ -1,0 +1,768 @@
+{
+ "id": "L056",
+ "number": 56,
+ "origin": "autoral",
+ "title": "Negociação",
+ "grammar": "Could e would na negociação; if + presente, could/will.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Make an offer",
+   "pt": "Fazer uma oferta"
+  },
+  {
+   "id": "c2",
+   "en": "Could you lower the price?",
+   "pt": "Você poderia baixar o preço?"
+  },
+  {
+   "id": "c3",
+   "en": "Meet in the middle",
+   "pt": "Chegar a um meio-termo"
+  },
+  {
+   "id": "c4",
+   "en": "What do you have in mind?",
+   "pt": "O que você tem em mente?"
+  },
+  {
+   "id": "c5",
+   "en": "Let me think it over",
+   "pt": "Deixe-me pensar com calma"
+  },
+  {
+   "id": "c6",
+   "en": "That's my final offer",
+   "pt": "É a minha última oferta"
+  },
+  {
+   "id": "c7",
+   "en": "It's a deal",
+   "pt": "Negócio fechado"
+  },
+  {
+   "id": "c8",
+   "en": "If you order more",
+   "pt": "Se o senhor encomendar mais"
+  },
+  {
+   "id": "c9",
+   "en": "We would need more time",
+   "pt": "Nós precisaríamos de mais tempo"
+  },
+  {
+   "id": "c10",
+   "en": "Walk away",
+   "pt": "Desistir do negócio",
+   "note": "Ao pé da letra, “ir embora andando”."
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "jose",
+   "en": "I would like to make an offer.",
+   "pt": "Eu gostaria de fazer uma oferta."
+  },
+  {
+   "id": "s2",
+   "who": "flavia",
+   "en": "Could you lower the price a little?",
+   "pt": "Você poderia baixar um pouco o preço?"
+  },
+  {
+   "id": "s3",
+   "who": "beatriz",
+   "en": "If you order more, we could give you a discount.",
+   "pt": "Se o senhor encomendar mais, poderíamos lhe dar um desconto."
+  },
+  {
+   "id": "s4",
+   "who": "jose",
+   "en": "That's my final offer, sir.",
+   "pt": "É a minha última oferta, senhor."
+  },
+  {
+   "id": "s5",
+   "who": "flavia",
+   "en": "Let's meet in the middle and finish this today.",
+   "pt": "Vamos chegar a um meio-termo e terminar isto hoje."
+  },
+  {
+   "id": "s6",
+   "who": "beatriz",
+   "en": "What do you have in mind for the library?",
+   "pt": "O que você tem em mente para a biblioteca?"
+  },
+  {
+   "id": "s7",
+   "who": "jose",
+   "en": "Let me think it over until Monday.",
+   "pt": "Deixe-me pensar com calma até segunda."
+  },
+  {
+   "id": "s8",
+   "who": "flavia",
+   "en": "A good negotiator knows when to walk away.",
+   "pt": "Um bom negociador sabe a hora de desistir do negócio."
+  },
+  {
+   "id": "s9",
+   "who": "beatriz",
+   "en": "We would need more time for a project like this.",
+   "pt": "Nós precisaríamos de mais tempo para um projeto como este."
+  },
+  {
+   "id": "s10",
+   "who": "rafael",
+   "en": "He listened for an hour, and then he said, “It's a deal.”",
+   "pt": "Ele ouviu por uma hora e depois disse: “Negócio fechado.”"
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "A hora de dormir",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "cecilia",
+     "en": "Dad, I would like to make an offer.",
+     "pt": "Papai, eu gostaria de fazer uma oferta."
+    },
+    {
+     "who": "jose",
+     "en": "I'm listening. What do you have in mind?",
+     "pt": "Estou ouvindo. O que você tem em mente?"
+    },
+    {
+     "who": "cecilia",
+     "en": "I could go to bed at ten o'clock.",
+     "pt": "Eu poderia ir para a cama às dez horas."
+    },
+    {
+     "who": "jose",
+     "en": "At eight, with one story. That's my final offer.",
+     "pt": "Às oito, com uma história. É a minha última oferta."
+    },
+    {
+     "who": "cecilia",
+     "en": "Could we meet in the middle? Eight, with two stories!",
+     "pt": "Podemos chegar a um meio-termo? Às oito, com duas histórias!"
+    },
+    {
+     "who": "jose",
+     "en": "It's a deal. You negotiate better than my suppliers.",
+     "pt": "Negócio fechado. Você negocia melhor do que os meus fornecedores."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Metade em março",
+  "lines": [
+   {
+    "who": "beatriz",
+    "en": "José, the school wants thirty shelves by March.",
+    "pt": "José, a escola quer trinta estantes até março."
+   },
+   {
+    "who": "jose",
+    "en": "We would need more time. April is possible.",
+    "pt": "Nós precisaríamos de mais tempo. Abril é possível."
+   },
+   {
+    "who": "beatriz",
+    "en": "Could you deliver half in March and half in April?",
+    "pt": "Você poderia entregar metade em março e metade em abril?"
+   },
+   {
+    "who": "jose",
+    "en": "Yes, if they order the chairs from us too.",
+    "pt": "Sim, se eles encomendarem as cadeiras conosco também."
+   },
+   {
+    "who": "beatriz",
+    "en": "I'll talk to them. And who is making dinner tonight?",
+    "pt": "Vou falar com eles. E quem vai fazer o jantar hoje?"
+   },
+   {
+    "who": "jose",
+    "en": "You never stop negotiating. I am.",
+    "pt": "Você nunca para de negociar. Eu vou."
+   }
+  ],
+  "questions": [
+   {
+    "q": "When does the school want the shelves?",
+    "options": [
+     "By March",
+     "By April",
+     "By May"
+    ],
+    "answer": "By March",
+    "lang": "pt"
+   },
+   {
+    "q": "How do they meet in the middle?",
+    "options": [
+     "Half in March and half in April",
+     "All of them in March",
+     "All of them in May"
+    ],
+    "answer": "Half in March and half in April",
+    "lang": "pt"
+   },
+   {
+    "q": "Who is making dinner?",
+    "options": [
+     "José",
+     "Beatriz",
+     "Nobody"
+    ],
+    "answer": "José",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "Dez Segundos de Silêncio",
+  "icon": "🤫",
+  "cast": [
+   "flavia",
+   "noah",
+   "rafael"
+  ],
+  "intro": "Um comprador quer todo o café da fazenda. Flávia negocia por telefone. Noah, com o relógio do pai na mão, acha tudo muito estranho.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "flavia",
+      "en": "Eight hundred a bag? I see.",
+      "pt": "Oitocentos por saca? Entendo."
+     },
+     {
+      "who": "noah",
+      "en": "Dad, why has Mom stopped talking?",
+      "pt": "Papai, por que a mamãe parou de falar?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why is Flávia silent?",
+     "options": [
+      "She is giving the buyer time to think",
+      "The phone is broken",
+      "She has fallen asleep"
+     ],
+     "answer": "She is giving the buyer time to think",
+     "lang": "en",
+     "why": "O silêncio também faz parte da conversa."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "rafael",
+      "en": "Watch and count, son. Seven, eight, nine, ten.",
+      "pt": "Observe e conte, filho. Sete, oito, nove, dez."
+     },
+     {
+      "who": "flavia",
+      "en": "Nine hundred? Thank you, sir. Let me think it over.",
+      "pt": "Novecentos? Obrigada, senhor. Deixe-me pensar com calma."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What happened during the silence?",
+     "options": [
+      "The buyer made a better offer",
+      "The buyer hung up",
+      "The price fell"
+     ],
+     "answer": "The buyer made a better offer",
+     "lang": "en",
+     "why": "De oitocentos para novecentos, sem uma palavra."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "flavia",
+      "en": "We could close at nine fifty, if you pay in thirty days.",
+      "pt": "Poderíamos fechar em novecentos e cinquenta, se o senhor pagar em trinta dias."
+     },
+     {
+      "who": "noah",
+      "en": "Nine, ten, eleven… Mom is so good at this!",
+      "pt": "Nove, dez, onze… A mamãe é muito boa nisto!"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete a resposta do comprador: “All right, ma'am. It's a ___.”",
+     "options": [
+      "deal",
+      "duel",
+      "meal"
+     ],
+     "answer": "deal",
+     "lang": "en",
+     "why": "“It's a deal” = negócio fechado."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "noah",
+      "en": "You won, Mom! And you didn't even fight!",
+      "pt": "A senhora ganhou, mamãe! E nem precisou brigar!"
+     },
+     {
+      "who": "flavia",
+      "en": "Nobody lost, son. He has good coffee, and we have a fair price.",
+      "pt": "Ninguém perdeu, filho. Ele tem um bom café, e nós temos um preço justo."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Qual foi o segredo de Flávia?",
+     "options": [
+      "Ouvir mais do que falar",
+      "Falar mais alto",
+      "Fingir que ia desligar"
+     ],
+     "answer": "Ouvir mais do que falar",
+     "lang": "pt",
+     "why": "“Swift to hear, slow to speak”: pronta para ouvir, tardia para falar."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "jose",
+  "ask": "Good morning. I would like to sell you this table for nine hundred.",
+  "askPt": "Bom dia. Eu gostaria de lhe vender esta mesa por novecentos.",
+  "model": "Could you lower the price a little?",
+  "modelPt": "O senhor poderia baixar um pouco o preço?",
+  "accept": [
+   "Could you lower the price a little?",
+   "It's too expensive for me.",
+   "I could pay eight hundred.",
+   "Could we meet in the middle?"
+  ],
+  "turns": [
+   {
+    "ask": "If you order the chairs too, I could give you a discount.",
+    "askPt": "Se você encomendar as cadeiras também, eu poderia lhe dar um desconto.",
+    "model": "Let me think it over. How much are the chairs?",
+    "modelPt": "Deixe-me pensar com calma. Quanto custam as cadeiras?",
+    "accept": [
+     "Let me think it over. How much are the chairs?",
+     "What do you have in mind?",
+     "How much is the discount?",
+     "That sounds good."
+    ]
+   },
+   {
+    "ask": "One thousand for everything. That's my final offer.",
+    "askPt": "Mil por tudo. É a minha última oferta.",
+    "model": "It's a deal. Let's shake on it.",
+    "modelPt": "Negócio fechado. Vamos apertar as mãos.",
+    "accept": [
+     "It's a deal. Let's shake on it.",
+     "It's a deal!",
+     "I'm sorry, I can't.",
+     "Let me ask my wife first."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w55",
+ "tips": [
+  "schwa",
+  "final_l",
+  "r_sound"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que ouve até o fim e, por isso, fecha bons acordos.",
+  "presupposition": "Quando a conversa esquentar, dez segundos de silêncio vão trabalhar por você.",
+  "futurePacing": [
+   "Imagine você diante de alguém, com uma decisão importante na mesa.",
+   "Respire, ouça, espere.",
+   "Perceba como a sua voz sai mais firme depois do silêncio."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "O que você tem em mente?",
+   "objective": "Abrir uma negociação.",
+   "intro": "Quando você concluir esta lição, vai saber pedir desconto com a cabeça erguida.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "The seller asks for 100, and you offered 80. How do you suggest 90?",
+     "options": [
+      "Let's meet in the middle.",
+      "Let's walk in the middle.",
+      "That's my final offer."
+     ],
+     "answer": "Let's meet in the middle.",
+     "explain": "“Meet in the middle” = meio-termo.",
+     "speak": "Let's meet in the middle."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "You need a few days before you answer. What do you say?",
+     "options": [
+      "Let me think it over.",
+      "Let me think it under.",
+      "Let me walk it over."
+     ],
+     "answer": "Let me think it over.",
+     "explain": "“Think it over” = pensar com calma.",
+     "speak": "Let me think it over."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Meio-termo",
+   "objective": "Ceder, esperar e fechar.",
+   "intro": "Quando você disser “Let me think it over”, vai ganhar tempo e respeito.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Negociar com could e would",
+     "body": "Could you…? = pedido: Could you lower the price?\nWe could… = possibilidade: We could give you a discount.\nWe would… = condição: We would need more time.\nIf + presente: If you order more, we could lower the price.",
+     "examples": [
+      "s2",
+      "s3",
+      "s5"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "Could",
+     "options": [
+      "Could",
+      "Are",
+      "Has"
+     ],
+     "explain": "Pedido educado: “Could you…?”"
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "give",
+     "options": [
+      "give",
+      "gives",
+      "giving"
+     ],
+     "explain": "Depois de “could”: verbo na forma simples."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "middle",
+     "options": [
+      "middle",
+      "center",
+      "half"
+     ],
+     "explain": "“Meet in the middle” = chegar a um meio-termo."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Metade em março",
+   "objective": "Entender uma conversa inteira só pelo ouvido.",
+   "intro": "Quando você ouvir a conversa pela segunda vez, vai entender muito mais do que imagina.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "A hora de dormir",
+   "objective": "Acompanhar o diálogo e responder no momento certo.",
+   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Falar com clareza, palavra por palavra, e conversar em inglês.",
+   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Deal” tem i longo e L escuro no fim: “DIÍ-ol”. Não diga “díu”.",
+     "tip": "final_l"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "Dez Segundos de Silêncio",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Both of you agree on everything. What do you say?",
+     "options": [
+      "It's a deal!",
+      "It's a duel!",
+      "It's a dial!"
+     ],
+     "answer": "It's a deal!",
+     "explain": "“Deal” = acordo, negócio.",
+     "speak": "It's a deal!"
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "need",
+     "options": [
+      "need",
+      "needed",
+      "needing"
+     ],
+     "explain": "Depois de “would”: verbo na forma simples."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s8"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s9"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}
