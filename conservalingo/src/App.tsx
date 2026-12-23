@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { BackHandler, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { AppState, BackHandler, KeyboardAvoidingView, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
@@ -30,6 +30,9 @@ import { avatarOf } from './art/looks';
 import { ensureDaily, settleLeague, dayKey } from './engine/game';
 import { AVAILABLE, isDone, lessonUnlocked } from './engine/levels';
 import { dueKeys } from './engine/srs';
+import { remindersFor } from './engine/reminder';
+import { syncReminders } from './engine/notify';
+import { useTyping } from './components/useTyping';
 import type { LessonRef } from './nav';
 
 type Tab = 'trilha' | 'praticar' | 'caderno' | 'honra' | 'familia';
@@ -41,12 +44,20 @@ const TABS: { id: Tab; icon: string; label: string }[] = [
   { id: 'familia', icon: '🏡', label: 'Família' },
 ];
 
+/** Tela cheia: fundo claro, com o relógio e os ícones do celular em escuro. */
+const Page = ({ children }: { children: React.ReactNode }) => <SafeAreaView style={s.root}><StatusBar style="dark" />{children}</SafeAreaView>;
+
 function Shell() {
   const [tab, setTab] = useState<Tab>('trilha');
   const [levelId, setLevelId] = useState<string | null>(null);
   const [lesson, setLesson] = useState<LessonRef | null>(null);
   const [cast, setCast] = useState(false);
   const { profile, state, setState } = useStore();
+  const typing = useTyping(); // com o teclado aberto, as abas dão lugar ao conteúdo
+
+  // De volta ao app depois de um tempo em segundo plano: o dia pode ter virado (missões, ofensiva, lembrete).
+  const [, wake] = useState(0);
+  useEffect(() => { const sub = AppState.addEventListener('change', (st) => { if (st === 'active') wake((n) => n + 1); }); return () => sub.remove(); }, []);
 
   // Ao abrir o app (ou virar o dia): fecha a liga da semana anterior e sorteia as 3 missões do dia.
   useEffect(() => {
@@ -59,6 +70,10 @@ function Shell() {
       }),
     }));
   }, [dayKey(), state.activeProfileId]);
+
+  // Lembrete diário: refeito ao abrir o app, ao estudar (o aviso de hoje some) e ao trocar a hora ou o perfil.
+  const studied = (profile.days?.[dayKey()] ?? 0) > 0;
+  useEffect(() => { if (state.reminder !== undefined) syncReminders(remindersFor(state)); }, [state.reminder, state.activeProfileId, studied, dayKey()]);
 
   // Botão "voltar" do Android: fecha a camada aberta antes de sair do app.
   useEffect(() => {
@@ -73,25 +88,26 @@ function Shell() {
   }, [lesson, cast, levelId, tab]);
 
   if (profile.anchor === undefined) {
-    return <SafeAreaView style={s.root}><Onboarding onPlacement={() => setLesson({ kind: 'placement' })} /></SafeAreaView>;
+    return <Page><Onboarding onPlacement={() => setLesson({ kind: 'placement' })} /></Page>;
   }
   if (lesson) {
     const exit = () => setLesson(null);
     return (
-      <SafeAreaView style={s.root}>
+      <Page>
         {lesson.kind === 'radio' ? <Radio id={lesson.id} onExit={exit} />
           : lesson.kind === 'flash' ? <Flash onExit={exit} />
           : lesson.kind === 'ear' ? <Ear onExit={exit} />
           : lesson.kind === 'placement' ? <Placement onExit={exit} />
           : lesson.kind === 'reading' ? <Reading onExit={exit} />
           : <LessonScreen key={JSON.stringify(lesson)} target={lesson} onExit={exit} />}
-      </SafeAreaView>
+      </Page>
     );
   }
-  if (cast) return <SafeAreaView style={s.root}><Characters onClose={() => setCast(false)} /></SafeAreaView>;
+  if (cast) return <Page><Characters onClose={() => setCast(false)} /></Page>;
 
   return (
-    <SafeAreaView style={s.root}>
+    <SafeAreaView edges={['top', 'left', 'right']} style={[s.root, { backgroundColor: colors.navy }]}>
+      <StatusBar style="light" />
       <View style={s.header}>
         <Text style={s.brand}>TRUE LINGO</Text>
         <Pressable onPress={() => setCast(true)} hitSlop={8} style={s.me} accessibilityRole="button" accessibilityLabel={`${profile.name}: retrato, trajes e personagens`}>
@@ -99,7 +115,7 @@ function Shell() {
           <Portrait who={avatarOf(profile)} size={40} live={false} outfit={profile.outfit} ring={colors.gold} />
         </Pressable>
       </View>
-      <View style={{ flex: 1 }}>
+      <View style={s.root}>
         {tab === 'trilha' && (levelId
           ? <LevelScreen key={levelId} levelId={levelId} onStart={setLesson} onBack={() => setLevelId(null)} onOpenLevel={setLevelId} />
           : <Home onOpenLevel={setLevelId} onStart={setLesson} />)}
@@ -108,7 +124,7 @@ function Shell() {
         {tab === 'honra' && <Honra onOpenCast={() => setCast(true)} />}
         {tab === 'familia' && <Family />}
       </View>
-      <View style={s.tabs}>
+      {!typing && <SafeAreaView edges={['bottom']} style={s.tabs}>
         {TABS.map((t) => (
           <Pressable key={t.id} style={s.tab} onPress={() => { setTab(t.id); if (t.id === 'trilha' && tab === 'trilha') setLevelId(null); }}
             accessibilityRole="tab" accessibilityState={{ selected: tab === t.id }}>
@@ -116,7 +132,7 @@ function Shell() {
             <Text style={[s.tabLabel, tab === t.id && { color: colors.navy, fontFamily: fonts.sansBold }]}>{t.label}</Text>
           </Pressable>
         ))}
-      </View>
+      </SafeAreaView>}
     </SafeAreaView>
   );
 }
@@ -128,12 +144,13 @@ export default function App() {
   const [loaded] = useFonts({ Merriweather_400Regular, Merriweather_700Bold, Inter_400Regular, Inter_500Medium, Inter_700Bold });
   if (!loaded) return null;
   return (
+    <KeyboardAvoidingView behavior="padding" style={s.root}>
     <SafeAreaProvider>
     <StoreProvider>
-      <StatusBar style="light" />
       <Shell />
     </StoreProvider>
     </SafeAreaProvider>
+    </KeyboardAvoidingView>
   );
 }
 

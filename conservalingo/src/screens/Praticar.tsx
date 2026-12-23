@@ -33,7 +33,7 @@ export default function Praticar({ onStart }: { onStart: (r: LessonRef) => void 
   const tiles: { icon: string; title: string; sub: string; bg: string; edge: string; go: LessonRef }[] = [
     { icon: '⚡', title: 'Desafio Relâmpago', sub: profile.best?.flash ? `Recorde: ${profile.best.flash}` : '60 segundos', bg: '#C98A12', edge: '#8A5E08', go: { kind: 'flash' } },
     { icon: '👂', title: 'Ouvido Afiado', sub: profile.best?.ear ? `Recorde: ${profile.best.ear}/12` : 'Ship ou sheep?', bg: '#2F7F8C', edge: '#1D5660', go: { kind: 'ear' } },
-    { icon: '🔗', title: 'Ligue os Pares', sub: 'Inglês e português', bg: '#7A4E8C', edge: '#533062', go: { kind: 'pairs' } },
+    { icon: '🔗', title: 'Ligue os Pares', sub: 'Junte as duplas', bg: '#7A4E8C', edge: '#533062', go: { kind: 'pairs' } },
     { icon: '🧠', title: 'Revisão', sub: due ? `${due} para hoje` : studied ? 'Em dia ✔' : 'Comece a trilha', bg: colors.cobalt, edge: '#142C52', go: { kind: 'practice' } },
     { icon: '🗣️', title: 'Pronúncia', sub: weak ? `${weak} palavra${weak > 1 ? 's' : ''}` : 'Sons difíceis', bg: '#B24A3A', edge: '#7C2F23', go: { kind: 'phon' } },
     { icon: '📖', title: 'Biblioteca Clássica', sub: `${Object.keys(profile.books ?? {}).length} de ${readings.length} lidos`, bg: colors.olive, edge: '#134226', go: { kind: 'reading' } },
@@ -57,7 +57,7 @@ export default function Praticar({ onStart }: { onStart: (r: LessonRef) => void 
         {tiles.map((t) => (
           <Pressable key={t.title} onPress={() => onStart(t.go)} accessibilityRole="button" accessibilityLabel={`${t.title}. ${t.sub}`} style={{ width: '48.4%' }}>
             {({ pressed }) => (
-              <View style={[s.tile, { backgroundColor: t.bg, borderBottomColor: t.edge }, pressed && { borderBottomWidth: 2, marginTop: 4 }]}>
+              <View style={[s.tile, { flexGrow: 1, backgroundColor: t.bg, borderBottomColor: t.edge }, pressed && { borderBottomWidth: 2, marginTop: 4 }]}>
                 <Text style={{ fontSize: fs(30) }}>{t.icon}</Text>
                 <Text style={s.tileT} numberOfLines={2}>{t.title}</Text>
                 <Text style={s.tileS} numberOfLines={1} adjustsFontSizeToFit>{t.sub}</Text>

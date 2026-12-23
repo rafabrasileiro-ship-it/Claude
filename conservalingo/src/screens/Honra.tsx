@@ -6,6 +6,7 @@ import { useStore } from '../store';
 import { DEMOTE_LAST, GUARD_COST_GOLD, LEAGUE_SIZE, MAX_GUARDS, MILESTONES, PROMOTE_TOP, TIERS, VAULT_TALENTS, activeStreak, claimVault, missionById, missionsAllDone, standings, tierName, vaultAvailable, weekProgress, dayKey } from '../engine/game';
 import Bento from '../components/Bento';
 import Calendar from '../components/Calendar';
+import ReminderCard from '../components/Reminder';
 import Portrait from '../art/Portrait';
 import { avatarOf } from '../art/looks';
 import { curriculum } from '../engine/content';
@@ -46,10 +47,12 @@ export default function Honra({ onOpenCast }: { onOpenCast: () => void }) {
 
       <H1>Constância</H1>
       <Card style={{ gap: 10 }}>
-        <Text style={s.mTitle}>🧭 {activeStreak(profile)} dia{activeStreak(profile) === 1 ? '' : 's'} seguido{activeStreak(profile) === 1 ? '' : 's'} · recorde {best}</Text>
+        <Text style={s.mTitle}>🧭 {activeStreak(profile)} dia{activeStreak(profile) === 1 ? '' : 's'} seguido{activeStreak(profile) === 1 ? '' : 's'}</Text>
+        {best > 0 && <Text style={s.small}>Seu recorde: {best} dia{best === 1 ? '' : 's'}</Text>}
         <Calendar days={profile.days ?? {}} goal={profile.goal ?? 2} />
         <Text style={s.small}>Verde-claro: estudou. Verde-escuro: cumpriu a meta do dia.</Text>
       </Card>
+      <ReminderCard />
       <H1>Missões de Hoje</H1>
       {profile.daily.picked.length === 0 && <P style={{ color: colors.muted }}>As missões aparecem ao abrir o app a cada dia.</P>}
       {profile.daily.picked.map((id) => {

@@ -127,4 +127,5 @@ export interface AppState {
   activeProfileId: string;
   profiles: Profile[];
   parentPin: string | null;
+  reminder?: number | null;          // hora do lembrete diário (null = não quer; ausente = ainda não foi perguntado)
 }

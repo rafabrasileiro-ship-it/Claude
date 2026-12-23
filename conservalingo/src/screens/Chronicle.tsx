@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { colors, fonts, radius, space, fs } from '../theme';
 import { Btn, Card, H1, P, ProgressBar } from '../components/ui';
-import { Bubbles, speakerOf, useDialogue } from '../components/Dialogue';
+import { Bubbles, speakerOf, useDialogue, useFollow } from '../components/Dialogue';
 import { SlowToggle } from '../components/SlowToggle';
 import Bento from '../components/Bento';
 import Portrait from '../art/Portrait';
@@ -28,10 +28,10 @@ function ScenePage({ seg, scene, slow, answered, seed, outfit, onAnswer, footer 
   seg: Seg; scene: SceneId; slow: boolean; answered: string | null; seed: number; outfit?: string; onAnswer: (ok: boolean, pick: string) => void; footer: React.ReactNode;
 }) {
   const [heard, setHeard] = useState(false);
-  const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const follow = useFollow(12); const { scroll } = follow;
   const pop = useRef(new Animated.Value(0)).current;
   const reveal = () => { setHeard(true); Animated.spring(pop, { toValue: 1, useNativeDriver: true, speed: 14, bounciness: 6 }).start(); setTimeout(() => scroll.current?.scrollToEnd({ animated: true }), 180); };
-  const { play, stop, playLine, playAll } = useDialogue(seg.lines, slow, undefined, () => { if (!heard) reveal(); });
+  const { play, stop, playLine, playAll } = useDialogue(seg.lines, slow, follow.focus, () => { if (!heard) reveal(); });
   useEffect(() => { const t = setTimeout(playAll, 450); return () => clearTimeout(t); }, []);
   const st = seg.stop;
   const options = useMemo(() => shuffle(st.options, mulberry32(seed)), [seed]);
@@ -44,7 +44,7 @@ function ScenePage({ seg, scene, slow, answered, seed, outfit, onAnswer, footer 
         <Stage scene={scene} cast={cast} speaking={speakerOf(seg.lines, play)} outfit={outfit} moods={mood && Object.fromEntries(cast.map((c) => [c, mood]))} ratio={1.95} />
       </View>
       <ScrollView ref={scroll} contentContainerStyle={s.pad}>
-        <Bubbles lines={seg.lines} play={play} onTap={(i) => playLine(i, false)} />
+        <Bubbles lines={seg.lines} play={play} onTap={(i) => playLine(i, false)} onLayoutLine={follow.layout} />
         {!heard ? <Btn kind="ghost" title="Pular para a pergunta" onPress={() => { stop(); reveal(); }} />
           : play ? <Btn kind="ghost" title="⏹ Parar" onPress={stop} /> : <Btn kind="ghost" title="🔁 Ouvir a cena de novo" onPress={playAll} />}
         {heard && (

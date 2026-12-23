@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Animated, Keyboard, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import type { Exercise } from '../types';
 import { colors, fonts, radius, space, fs } from '../theme';
 import { Btn, P } from './ui';
@@ -7,6 +7,7 @@ import WordFeedback from './WordFeedback';
 import MatchView from './MatchView';
 import Speaker from './Speaker';
 import { Karaoke, useKaraoke } from './voice';
+import { useTyping } from './useTyping';
 import Bento from './Bento';
 import Portrait, { type Mood } from '../art/Portrait';
 import { say, stopSpeaking } from '../engine/audio';
@@ -49,6 +50,7 @@ export default function ExerciseView({ ex, onDone, onSpeakScore, onPairs, asrAll
   const stopRef = useRef<() => void>(() => {});
   const slide = useRef(new Animated.Value(0)).current;
   const { now, speak } = useKaraoke();
+  const typing = useTyping();
   const voice = ex.voice;
   const asr = useMemo(() => asrAllowed && asrAvailable(), [asrAllowed]);
   const cheer = useMemo(() => CHEER[Math.floor(Math.random() * CHEER.length)], [ex.id]);
@@ -65,6 +67,8 @@ export default function ExerciseView({ ex, onDone, onSpeakScore, onPairs, asrAll
   const isBank = ex.kind === 'bank_en' || ex.kind === 'bank_pt';
   const answerText = isBank ? built.map((i) => ex.bank![i]).join(' ') : ex.kind === 'dictation' || ex.kind === 'write' ? typed : chosen ?? '';
   const check = () => {
+    if (!answerText.trim() || checked !== null) return;
+    Keyboard.dismiss(); // libera a tela para a correção
     const ok = checkAnswer(ex, answerText);
     setChecked(ok);
     fx(ok ? 'ok' : 'bad');
@@ -208,7 +212,7 @@ export default function ExerciseView({ ex, onDone, onSpeakScore, onPairs, asrAll
           {sp.status === 'error' && asr && <P style={{ textAlign: 'center', color: colors.crimson }}>{sp.err === 'not-allowed' ? 'Permita o microfone para treinar a pronúncia.' : 'Não consegui ouvir. Fale mais perto do microfone e tente de novo.'}</P>}
           {!asr && <P style={{ textAlign: 'center', color: colors.muted }}>{asrAllowed ? 'Reconhecimento de fala indisponível neste aparelho.' : 'Microfone desligado no Painel Familiar.'} {talk ? 'Digite a resposta.' : 'Repita em voz alta e avalie você mesmo.'}</P>}
           {canType && checked === null && (
-            <TextInput value={typed} onChangeText={setTyped} placeholder="Digite sua resposta em inglês" placeholderTextColor={colors.muted} autoCapitalize="none" autoCorrect={false} style={s.input} />
+            <TextInput value={typed} onChangeText={setTyped} placeholder="Digite sua resposta em inglês" placeholderTextColor={colors.muted} autoCapitalize="none" autoCorrect={false} returnKeyType="done" style={s.input} />
           )}
           {talk && verdict && (
             <>
@@ -223,11 +227,11 @@ export default function ExerciseView({ ex, onDone, onSpeakScore, onPairs, asrAll
             <P style={{ textAlign: 'center', fontFamily: fonts.sansBold, color: result.ok ? colors.olive : colors.crimson }}>Precisão: {Math.round(result.accuracy * 100)}%{result.ok ? ' ✔' : ''}</P>
           )}
         </ScrollView>
-        <View style={s.bar}>
+        <View style={[s.bar, typing && s.barTyping]}>
           {asr && !listening && sp.status !== 'done' && checked === null && <Btn title="🎙️ Falar" onPress={startListening} />}
           {asr && listening && <Btn kind="danger" title="⏹ Parar" onPress={() => stopRef.current()} />}
           {spoken && <Btn kind="ghost" title="🎙️ Tentar de novo" onPress={startListening} />}
-          {canType && checked === null && <Btn title="Verificar" disabled={!typed.trim()} onPress={() => { setSp((x) => ({ ...x, text: typed })); setChecked(true); }} />}
+          {canType && checked === null && <Btn title="Verificar" disabled={!typed.trim()} onPress={() => { Keyboard.dismiss(); setSp((x) => ({ ...x, text: typed })); setChecked(true); }} />}
           {(spoken || checked !== null) && <Btn kind="success" title="Continuar" onPress={() => onDone(true)} />}
           {!asr && ex.kind === 'speak' && <Btn title="Falei!" onPress={() => onDone(true)} />}
           {asr && !spoken && !listening && checked === null && <Btn kind="ghost" title="Pular" onPress={() => onDone(true)} />}
@@ -267,7 +271,7 @@ export default function ExerciseView({ ex, onDone, onSpeakScore, onPairs, asrAll
 
         {ex.kind === 'dictation' || ex.kind === 'write' ? (
           <TextInput value={typed} onChangeText={setTyped} editable={checked === null} placeholder={ex.kind === 'write' ? 'Escreva em inglês' : 'Escreva o que você ouviu'} placeholderTextColor={colors.muted} autoCapitalize="none" autoCorrect={false}
-            multiline style={[s.input, checked !== null && { borderColor: checked ? colors.olive : colors.crimson }]} />
+            multiline returnKeyType="done" submitBehavior="blurAndSubmit" onSubmitEditing={check} style={[s.input, checked !== null && { borderColor: checked ? colors.olive : colors.crimson }]} />
         ) : isBank ? (
           <>
             <View style={s.answerBox}>
@@ -309,7 +313,7 @@ export default function ExerciseView({ ex, onDone, onSpeakScore, onPairs, asrAll
       </ScrollView>
 
       {checked === null ? (
-        <View style={s.bar}><Btn title="Verificar" disabled={!answerText.trim()} onPress={check} /></View>
+        <View style={[s.bar, typing && s.barTyping]}><Btn title="Verificar" disabled={!answerText.trim()} onPress={check} /></View>
       ) : (
         <Animated.View style={[s.bar, { backgroundColor: checked ? colors.oliveSoft : colors.crimsonSoft, borderTopColor: checked ? '#B7D3BF' : '#E3B9C0', opacity: slide, transform: [{ translateY: slide.interpolate({ inputRange: [0, 1], outputRange: [46, 0] }) }] }]}>
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -372,6 +376,7 @@ const s = StyleSheet.create({
   used: { backgroundColor: colors.line, borderColor: colors.line },
   chipText: { fontFamily: fonts.sansMedium, fontSize: fs(17), color: colors.ink },
   bar: { padding: space.md, paddingBottom: space.lg + 16, gap: space.sm, borderTopWidth: 2, borderTopColor: colors.line },
+  barTyping: { paddingBottom: 12, paddingTop: 12 },
   lost: { fontFamily: fonts.sansBold, fontSize: fs(14), color: colors.crimson },
   miss: { backgroundColor: colors.goldSoft, color: '#7A5A08', textDecorationLine: 'underline' },
   fbTitle: { fontFamily: fonts.serif, fontSize: fs(18) },

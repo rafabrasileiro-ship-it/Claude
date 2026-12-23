@@ -345,7 +345,7 @@ gabriel: Only if you sign it “Gabriel, the cook.” | Só se você assinar “
 ? What did the editor do? | *He cut part of her text | He lost her column | He added two pages
 ? What does Gabriel compare words to? | *Salt | Bread | Fire
 ? What does Maria want to steal? | *Gabriel's sentence | The salt | The editor's pen
-H 📚 O Aprendiz que Lia Escondido | Rio de Janeiro, por volta de 1856. Na tipografia, um rapaz pobre de uns dezessete anos some entre uma tarefa e outra. O chefe vai reclamar com o diretor. Beto conta a história.
+H 📚 O Aprendiz que Lia Escondido | Rio de Janeiro, por volta de 1856. Conta-se que, na tipografia, um rapaz pobre de uns dezessete anos sumia entre uma tarefa e outra. O chefe foi reclamar com o diretor. Beto conta a história.
 beto: “Sir, this boy hides behind the machines, and he reads!” | “Senhor, este rapaz se esconde atrás das máquinas, e lê!”
 clara: In other words, he wasn't sleeping. He was studying. | Em outras palavras, ele não estava dormindo. Estava estudando.
 !de What was the boy doing in secret? | *Reading | Sleeping | Printing money | O chefe achou que era preguiça.

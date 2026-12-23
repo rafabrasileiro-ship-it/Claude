@@ -84,7 +84,7 @@ export default function Home({ onOpenLevel, onStart }: { onOpenLevel: (levelId: 
       const ready = mine.some((l) => l.status === 'available');
       return (
         <View style={[s.era, { height: H.era - 16 }]}>
-          <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid slice"><Scene id={ERA_SCENE[e.era - 1]} /></Svg>
+          <View style={StyleSheet.absoluteFill}><Svg width="100%" height="100%" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid slice"><Scene id={ERA_SCENE[e.era - 1]} /></Svg></View>
           <View style={[StyleSheet.absoluteFill, { backgroundColor: '#142A4AB8' }]} />
           <Text style={s.eraK}>ERA {ROMAN[e.era - 1]} · {e.cefr} · NÍVEIS {e.from}–{e.to}</Text>
           <Text style={s.eraT} numberOfLines={2}>{e.title}</Text>

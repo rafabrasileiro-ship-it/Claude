@@ -12,6 +12,7 @@ import { avatarOf } from '../art/looks';
 import { exportProfile, importProfile } from '../engine/backup';
 import { pruneCards } from '../engine/exercises';
 import { version as VERSION } from '../../package.json';
+import { useTyping } from '../components/useTyping';
 import type { Profile } from '../types';
 
 const GOALS = [1, 2, 3, 5];
@@ -38,24 +39,27 @@ export default function Family() {
   const [msg, setMsg] = useState('');
   const [code, setCode] = useState('');
   const [note, setNote] = useState<[boolean, string] | null>(null);
+  const typing = useTyping();
 
   if (!unlocked) {
     const hasPin = !!state.parentPin;
+    const enter = () => {
+      if (pin.length !== 4) return;
+      if (!hasPin) { setState((x) => ({ ...x, parentPin: pin })); setUnlocked(true); setMsg(''); }
+      else if (pin === state.parentPin) { setUnlocked(true); setMsg(''); }
+      else setMsg('PIN incorreto.');
+      setPin('');
+    };
     return (
-      <View style={s.pad}>
-        <View style={{ alignItems: 'center' }}><Bento mood="saudacao" size={96} /></View>
+      <ScrollView contentContainerStyle={s.pad} keyboardShouldPersistTaps="handled">
+        {!typing && <View style={{ alignItems: 'center' }}><Bento mood="saudacao" size={96} /></View>}
         <H1>Painel Familiar</H1>
-        <P>Área dos pais: gerencie os perfis dos filhos, defina metas diárias e acompanhe o progresso. Ambiente blindado: sem chat com estranhos, sem anúncios e sem conteúdo ideológico.</P>
+        {!typing && <P>Área dos pais: gerencie os perfis dos filhos, defina metas diárias e acompanhe o progresso. Ambiente blindado: sem chat com estranhos, sem anúncios e sem conteúdo ideológico.</P>}
         <P style={{ fontFamily: fonts.sansBold }}>{hasPin ? 'Digite o PIN dos pais' : 'Crie um PIN de 4 dígitos'}</P>
-        <TextInput value={pin} onChangeText={(t) => setPin(t.replace(/\D/g, '').slice(0, 4))} keyboardType="number-pad" secureTextEntry style={s.input} placeholder="••••" maxLength={4} />
+        <TextInput value={pin} onChangeText={(t) => setPin(t.replace(/\D/g, '').slice(0, 4))} keyboardType="number-pad" secureTextEntry style={s.input} placeholder="••••" maxLength={4} returnKeyType="done" onSubmitEditing={enter} />
         {!!msg && <Text style={{ color: colors.crimson }}>{msg}</Text>}
-        <Btn title={hasPin ? 'Entrar' : 'Criar PIN'} disabled={pin.length !== 4} onPress={() => {
-          if (!hasPin) { setState((x) => ({ ...x, parentPin: pin })); setUnlocked(true); setMsg(''); }
-          else if (pin === state.parentPin) { setUnlocked(true); setMsg(''); }
-          else setMsg('PIN incorreto.');
-          setPin('');
-        }} />
-      </View>
+        <Btn title={hasPin ? 'Entrar' : 'Criar PIN'} disabled={pin.length !== 4} onPress={enter} />
+      </ScrollView>
     );
   }
 

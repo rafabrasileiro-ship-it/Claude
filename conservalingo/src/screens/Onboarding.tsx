@@ -8,6 +8,7 @@ import Bento, { type BentoMood } from '../components/Bento';
 import Portrait from '../art/Portrait';
 import { AVATARS, avatarOf } from '../art/looks';
 import { AVAILABLE } from '../engine/levels';
+import { useTyping } from '../components/useTyping';
 
 const GOALS: [number, string, string][] = [[1, 'Tranquila', '1 lição, uns 5 minutos'], [2, 'Constante', '2 lições, uns 10 minutos'], [3, 'Firme', '3 lições, uns 15 minutos'], [5, 'Intensa', '5 lições, uns 25 minutos']];
 const FAMILY = ['ayrton', 'maria', 'miguel', 'alice', 'jose', 'liz', 'flavia', 'beto'];
@@ -15,6 +16,7 @@ const FAMILY = ['ayrton', 'maria', 'miguel', 'alice', 'jose', 'liz', 'flavia', '
 /** Primeiros passos: quem estuda, o motivo (Frase-Âncora), a meta diária e o ponto de partida. */
 export default function Onboarding({ onPlacement }: { onPlacement: () => void }) {
   const { profile, updateProfile } = useStore();
+  const typing = useTyping();
   const known = Object.keys(profile.completed).length > 0; // já estudou em uma versão anterior: só confirma
   const [step, setStep] = useState(0);
   const [name, setName] = useState(profile.name === 'Aluno' ? '' : profile.name);
@@ -100,12 +102,12 @@ export default function Onboarding({ onPlacement }: { onPlacement: () => void })
           </>
         )}
       </ScrollView>
-      <View style={s.bar}>
+      <View style={[s.bar, typing && { paddingBottom: 12, paddingTop: 12 }]}>
         {step === 0 && <Btn title={known ? 'Continuar minha jornada' : 'Vamos começar'} onPress={() => setStep(1)} />}
         {step === 1 && <Btn title="Continuar" disabled={!who || !name.trim()} onPress={() => setStep(2)} />}
         {step === 2 && <Btn title={anchor ? 'Continuar' : 'Escolher depois'} kind={anchor ? 'primary' : 'ghost'} onPress={() => setStep(3)} />}
         {step === 3 && <Btn title="Continuar" onPress={() => (known ? finish(false) : setStep(4))} />}
-        {step > 0 && <Btn kind="ghost" title="Voltar" onPress={() => setStep(step - 1)} />}
+        {step > 0 && !typing && <Btn kind="ghost" title="Voltar" onPress={() => setStep(step - 1)} />}
       </View>
     </View>
   );

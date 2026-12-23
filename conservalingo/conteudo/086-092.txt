@@ -199,7 +199,7 @@ ayrton: No. He said, “A tower can wait. I can't replace a man.” | Não. Ele 
 ? Why did the work stop? | *The wind was too strong | The crane was broken | The workers were sick
 ? How late is the project? | *Two days | Two weeks | Two months
 ? What does the owner care about most? | *The workers | The money | The date
-H 🥚 O Ovo de Florença | Florença, 1418. A catedral começou a ser construída há mais de cem anos e tem um buraco imenso no teto. Ninguém sabe como fechá-lo. Ayrton conta a história do homem que levantou a mão.
+H 🥚 O Ovo de Florença | Florença, 1418. A catedral começou a ser construída há mais de cem anos e tem um buraco imenso no teto. Ninguém sabe como fechá-lo. Ayrton conta a história do homem que levantou a mão, do jeito que a lenda a guardou.
 ayrton: The hole was so wide that there wasn't enough wood to support a dome. | O buraco era tão largo que não havia madeira suficiente para sustentar uma cúpula.
 miguel: So they built a church, and they didn't know how to finish it? | Então eles construíram uma igreja sem saber como terminá-la?
 !de What was the problem with the church? | *Nobody knew how to close the roof | The walls were too short | The people didn't like it | Tinham começado confiando que, um dia, alguém saberia.

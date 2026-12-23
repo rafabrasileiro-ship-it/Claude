@@ -34,7 +34,8 @@
           "android": {
             "enableMinifyInReleaseBuild": true,
             "enableShrinkResourcesInReleaseBuild": true,
-            "useLegacyPackaging": true
+            "useLegacyPackaging": true,
+            "enableBundleCompression": true
           }
         }
       ],
@@ -65,7 +66,16 @@
           }
         }
       ],
-      "expo-asset"
+      "expo-asset",
+      "expo-sharing",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#D4A017",
+          "defaultChannel": "lembrete"
+        }
+      ]
     ],
     "icon": "./assets/icon.png"
   }

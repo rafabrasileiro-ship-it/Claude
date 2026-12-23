@@ -15,6 +15,7 @@ import {
   standings, settleLeague, TIERS, migrateProfile, claimVault, vaultAvailable, missionsAllDone, VAULT_TALENTS, markDay,
 } from '../src/engine/game';
 import { completeLesson } from '../src/engine/progress';
+import { REMINDER_HOURS, remindersFor } from '../src/engine/reminder';
 import { scoreWords, bestMatch, dictationOk, tipFor, writeOk, firstLetters, expand, recordPhon, weakWords } from '../src/engine/pron';
 import type { AppState, Exercise, Profile } from '../src/types';
 
@@ -281,12 +282,12 @@ const graduate: Profile = { ...rich, completed: Object.fromEntries(AVAILABLE.fla
     for (;;) { t = Math.max(x.due, t) + dice() * 5 * DAYMS; if (t > nowMs) return [k, x]; x = review(x, dice() > 0.12, t); }
   }))), days: Object.fromEntries(Array.from({ length: 400 }, (_, i) => [dayKey(new Date(nowMs - i * DAYMS)), 2])) };
 const long = exportProfile(graduate); assert.ok(long.length < 65_000, `código de ${long.length} letras não cabe em uma mensagem`); assert.deepEqual(importProfile(long)!.completed, graduate.completed);
-const state: AppState = { version: 1, activeProfileId: heavy.id, parentPin: '1234', profiles: [heavy, { ...heavy, id: 'p2' }, fresh()] };
+const state: AppState = { version: 1, activeProfileId: heavy.id, parentPin: '1234', reminder: 18, profiles: [heavy, { ...heavy, id: 'p2' }, fresh()] };
 async function storage() {
   for (const [st, size] of [[state, undefined], [state, 50_000], [{ ...state, profiles: [fresh()] }, undefined]] as [AppState, number | undefined][]) {
     const db = new Map(encodeState(st, size)); assert.ok([...db.values()].every((x) => x.length <= 400_000), 'nenhum registro passa do limite do Android');
     const r = (await decodeState(async (k) => db.get(k) ?? null))!;
-    assert.equal(r.profiles.length, st.profiles.length); assert.equal(r.parentPin, '1234'); assert.deepEqual(Object.keys(r.profiles[0].srs), Object.keys(st.profiles[0].srs));
+    assert.equal(r.profiles.length, st.profiles.length); assert.equal(r.parentPin, '1234'); assert.equal(r.reminder, 18); assert.deepEqual(Object.keys(r.profiles[0].srs), Object.keys(st.profiles[0].srs));
     if (db.size > 1) { db.delete(`${STATE_KEY}:0`); await assert.rejects(decodeState(async (k) => db.get(k) ?? null), /incompleto/); }
   }
   // Progresso gravado pela versão anterior do app (cartões por extenso, sem os campos novos)
@@ -299,6 +300,17 @@ const stale = pruneCards({ ...fresh(), srs: { 'L001:c4': c, 'L001:c99': c, 'L001
 assert.deepEqual(Object.keys(stale.srs), ['L001:c4', 'L001@q1']); assert.equal(stale.content, curriculum.version); assert.equal(pruneCards(stale), stale);
 for (const l of AVAILABLE) for (const sl of [1, 2, 4, 6, 10]) buildLesson(levelContent(l.id)!, sl, fresh(), mulberry32(l.n)).exercises.forEach((e) => { if (e.srsKey) assert.ok(cardExists(e.srsKey), `${l.id}-${sl}: cartão ${e.srsKey} não encontra o item`); });
 assert.ok(buildPractice({ ...fresh(), srs: { 'L001:c99': { ...c, due: 0 }, 'L001:c4': { ...c, due: 1 } } }, rnd).length === 1, 'cartão órfão não trava a revisão');
+
+// ── Lembrete diário: 7 avisos, só no futuro, nenhum no dia já estudado, e o último se despede ──
+const at = new Date(2026, 11, 23, 14, 30); const remind = (hour: number | null | undefined, p: Profile) => remindersFor({ version: 1, activeProfileId: p.id, profiles: [p], parentPin: null, reminder: hour }, at);
+assert.deepEqual(remind(undefined, q), []); assert.deepEqual(remind(null, q), []);
+for (const p of [fresh(), q, graduate, { ...q, streak: { count: 9, last: '2026-12-23' }, days: { '2026-12-23': 1 }, anchor: 'Honrar minha família' }]) for (const h of REMINDER_HOURS) {
+  const list = remind(h, p); const today = (p.days['2026-12-23'] ?? 0) > 0;
+  assert.equal(list.length, 7); assert.ok(list.every((r, i) => r.at > at && r.at.getHours() === h && (!i || dayKey(r.at) > dayKey(list[i - 1].at))));
+  assert.equal(dayKey(list[0].at), today || h <= 14 ? '2026-12-24' : '2026-12-23');
+  assert.ok(list.every((r) => r.title && r.body.length > 15 && r.body.length < 260 && !/undefined|null|NaN/.test(r.title + r.body)), JSON.stringify(list)); assert.match(list[6].body, /último aviso/);
+}
+assert.equal(remind(18, { ...q, streak: { count: 9, last: '2026-12-23' } })[0].title, '9 dias seguidos');
 
 // ── Vozes: cada fala está inteira no arquivo do pacote, com um tempo por palavra (karaokê e trechos da mesma gravação) ──
 let timed = 0;

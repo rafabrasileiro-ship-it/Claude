@@ -4,7 +4,7 @@ import { colors, fonts, radius, space, fs } from '../theme';
 import { Btn, Card, H1, P, ProgressBar } from '../components/ui';
 import ExerciseView from '../components/ExerciseView';
 import Bento, { type BentoMood } from '../components/Bento';
-import { Bubbles, speakerOf, useDialogue } from '../components/Dialogue';
+import { Bubbles, speakerOf, useDialogue, useFollow } from '../components/Dialogue';
 import { SlowToggle } from '../components/SlowToggle';
 import Portrait from '../art/Portrait';
 import Stage from '../art/Stage';
@@ -24,6 +24,7 @@ import { recordPhon } from '../engine/pron';
 import { preload, say, sayPt } from '../engine/audio';
 import { fx } from '../engine/fx';
 import { futurePacing, identityLine, praise, presupposition, seedOf } from '../engine/pnl';
+import ReminderCard from '../components/Reminder';
 import type { LessonRef } from '../nav';
 import type { Dialogue, Exercise, LevelContent, LessonSpec, Listening } from '../types';
 
@@ -39,7 +40,8 @@ export default function LessonScreen({ target, onExit }: { target: LessonRef; on
 }
 
 function Session({ target, onExit }: { target: LessonRef; onExit: () => void }) {
-  const { profile, updateProfile } = useStore();
+  const { state, profile, updateProfile } = useStore();
+  const [offer] = useState(state.reminder === undefined && !profile.isChild && Object.keys(profile.completed).length > 0); // convite do lembrete: uma vez, a partir da 2ª lição
   const rnd = useMemo(() => mulberry32(Date.now() & 0xffffff), []);
 
   const meta = useMemo(() => {
@@ -172,6 +174,7 @@ function Session({ target, onExit }: { target: LessonRef; onExit: () => void }) 
           <Portrait who={people[cast0] ? cast0 : 'bento'} size={76} mood="happy" />
           <P style={{ flex: 1 }}>{pr.text}</P>
         </Card>
+        {offer && <ReminderCard offer />}
         {meta.type === 'escuta' && lv && <Transcript listening={lv.listening} />}
         <Card style={{ backgroundColor: colors.navy, gap: space.sm }}>
           <Text style={{ color: colors.gold, fontFamily: fonts.sansBold, letterSpacing: 1 }}>SABEDORIA DO DIA</Text>
@@ -282,9 +285,8 @@ function Story({ lv, dialogue, onStart, onExit }: { lv: LevelContent; dialogue: 
   const { profile } = useStore();
   const [slow, setSlow] = useState(false);
   const [heard, setHeard] = useState(false);
-  const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
-  const ys = useRef<number[]>([]);
-  const { play, stop, playLine, playAll } = useDialogue(dialogue.lines, slow, (i) => scroll.current?.scrollTo({ y: Math.max(0, (ys.current[i] ?? 0) - 70), animated: true }), () => setHeard(true));
+  const follow = useFollow(70);
+  const { play, stop, playLine, playAll } = useDialogue(dialogue.lines, slow, follow.focus, () => setHeard(true));
   const vocab = (dialogue.vocab ?? []).map((r) => itemOf(lv, r)).filter(Boolean);
   const scene = useMemo(() => sceneFor(dialogue.lines.map((l) => l.en).join(' '), '', dialogue.title), []);
   return (
@@ -297,9 +299,9 @@ function Story({ lv, dialogue, onStart, onExit }: { lv: LevelContent; dialogue: 
       <View style={{ paddingHorizontal: space.md }}>
         <Stage scene={scene} cast={dialogue.lines.map((l) => l.who)} speaking={speakerOf(dialogue.lines, play)} outfit={profile.outfit} ratio={1.95} />
       </View>
-      <ScrollView ref={scroll} contentContainerStyle={s.pad}>
+      <ScrollView ref={follow.scroll} contentContainerStyle={s.pad}>
         {!play && !heard && <P style={{ color: colors.muted }}>Cada palavra aparece no instante em que é falada. Toque em um balão para ouvir só ele.</P>}
-        <Bubbles lines={dialogue.lines} play={play} onTap={(i) => playLine(i, false)} onLayoutLine={(i, y) => { ys.current[i] = y; }} />
+        <Bubbles lines={dialogue.lines} play={play} onTap={(i) => playLine(i, false)} onLayoutLine={follow.layout} />
         {vocab.length > 0 && !play && (
           <Card style={{ backgroundColor: colors.goldSoft }}>
             <Text style={s.kicker}>BLOCOS DE EXPRESSÃO</Text>

@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { colors, fonts, fs, space } from '../theme';
 import { Btn, Card, H1, P, ProgressBar, TopBar } from '../components/ui';
-import { Bubbles, speakerOf, useDialogue } from '../components/Dialogue';
+import { Bubbles, speakerOf, useDialogue, useFollow } from '../components/Dialogue';
 import { SlowToggle } from '../components/SlowToggle';
 import ExerciseView from '../components/ExerciseView';
 import Bento from '../components/Bento';
@@ -30,10 +30,9 @@ export default function Radio({ id, onExit }: { id: string; onExit: () => void }
   const [i, setI] = useState(0);
   const errors = useRef(0);
   const [result, setResult] = useState<LessonResult | null>(null);
-  const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
-  const ys = useRef<number[]>([]);
+  const follow = useFollow(60);
   useEffect(() => { preload(id); }, [id]);
-  const { play, stop, playLine, playAll } = useDialogue(ep.lines, slow, (n) => { if (text) scroll.current?.scrollTo({ y: Math.max(0, (ys.current[n] ?? 0) - 60), animated: true }); }, () => setHeard(true));
+  const { play, stop, playLine, playAll } = useDialogue(ep.lines, slow, (n) => { if (text) follow.focus(n); }, () => setHeard(true));
   const scene = useMemo(() => sceneFor(ep.lines.map((l) => l.en).join(' '), '', ep.intro), [id]);
   const quiz = useMemo<Exercise[]>(() => {
     const rnd = mulberry32(Date.now() & 0xffffff);
@@ -80,9 +79,9 @@ export default function Radio({ id, onExit }: { id: string; onExit: () => void }
         <Stage scene={scene} cast={ep.lines.map((l) => l.who)} speaking={who} outfit={profile.outfit} caption={play ? '● AO VIVO' : `${ep.icon} RÁDIO TRUE LINGO`} ratio={text ? 1.95 : 1.5} />
       </View>
       <View style={s.dots}>{ep.lines.map((_, k) => <View key={k} style={[s.dot, (play?.seq ? k <= play.line : heard) && { backgroundColor: colors.gold }]} />)}</View>
-      <ScrollView ref={scroll} contentContainerStyle={s.pad}>
+      <ScrollView ref={follow.scroll} contentContainerStyle={s.pad}>
         {text
-          ? <Bubbles lines={ep.lines} play={play} onTap={(n) => playLine(n, false)} onLayoutLine={(n, y) => { ys.current[n] = y; }} />
+          ? <Bubbles lines={ep.lines} play={play} onTap={(n) => playLine(n, false)} onLayoutLine={follow.layout} />
           : <P style={{ textAlign: 'center' }}>{ep.intro}</P>}
         <Pressable onPress={() => setText((v) => !v)} style={s.toggle} accessibilityRole="switch" accessibilityState={{ checked: text }}>
           <Text style={s.toggleT}>{text ? '🙈 Esconder o texto' : '👀 Acompanhar com o texto'}</Text>

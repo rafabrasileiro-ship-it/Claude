@@ -82,17 +82,10 @@ export default function LevelScreen({ levelId, onStart, onBack, onOpenLevel }: {
     <ScrollView contentContainerStyle={s.pad}>
       {diploma && <Diploma era={era.era} profile={profile} onClose={() => setDiploma(false)} />}
       <Pressable onPress={onBack} hitSlop={12} accessibilityRole="button"><Text style={s.back}>← Trilha</Text></Pressable>
-      <Stage scene={scene} cast={crew.slice(0, 3)} outfit={profile.outfit} caption={`NÍVEL ${def.n}`} ratio={1.9} />
+      <Stage scene={scene} cast={crew.slice(0, 3)} outfit={profile.outfit} caption={`NÍVEL ${def.n}`} ratio={2.1} />
       <Card style={{ gap: 6 }}>
         <Text style={s.kicker}>ERA {ROMAN[era.era - 1]} · CEFR {era.cefr} · NÍVEL {def.n} DE 130</Text>
         <H1>{def.title}</H1>
-        <P style={{ fontSize: fs(13), color: colors.muted }}>{block.theme}</P>
-        <P style={{ fontSize: fs(13) }}>📐 {lv.grammar}</P>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 4 }}>
-          {crew.slice(0, 6).map((c) => (
-            <View key={c} style={s.castChip}><Portrait who={c} size={34} live={false} /><Text style={s.castT}>{people[c]?.name}</Text></View>
-          ))}
-        </View>
         <View style={{ gap: 4, marginTop: 6 }}>
           <ProgressBar value={done / 10} color={colors.gold} height={12} />
           <Text style={s.small}>{done}/10 lições{lv.origin === 'adaptado' ? ' · conteúdo adaptado das versões anteriores' : ''}</Text>
@@ -108,6 +101,13 @@ export default function LevelScreen({ levelId, onStart, onBack, onOpenLevel }: {
             </View>
           );
         })()}
+        <P style={{ fontSize: fs(13), color: colors.muted, marginTop: 6 }}>{block.theme}</P>
+        <P style={{ fontSize: fs(13) }}>📐 {lv.grammar}</P>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 4 }}>
+          {crew.slice(0, 6).map((c) => (
+            <View key={c} style={s.castChip}><Portrait who={c} size={34} live={false} /><Text style={s.castT}>{people[c]?.name}</Text></View>
+          ))}
+        </View>
       </Card>
       {toast ? <View style={s.toast}><Text style={s.toastT}>{toast}</Text></View> : null}
       <View style={{ paddingTop: 6 }}>{rows}</View>

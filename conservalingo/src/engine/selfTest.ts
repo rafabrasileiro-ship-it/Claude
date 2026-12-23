@@ -22,7 +22,7 @@ async function packs() {
     try {
       const p = loadPack(id)!; await openPack(p);
       const own = Object.values(p.clips).filter((c) => typeof c !== 'string');
-      const size = new File(Asset.fromModule(p.file).localUri!).size ?? 0; bytes += size;
+      const size = new File((await Asset.fromModule(p.file).downloadAsync()).localUri!).size ?? 0; bytes += size;
       const end = own.reduce((m, c) => Math.max(m, c[0] + c[1]), 0);
       if (size !== end) { bad++; log('ERRO pacote', id, 'tem', size, 'bytes, esperado', end); continue; }
       for (const c of [own[0], own[own.length - 1]]) {
