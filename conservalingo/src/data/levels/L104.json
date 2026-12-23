@@ -1,0 +1,783 @@
+{
+ "id": "L104",
+ "number": 104,
+ "origin": "autoral",
+ "title": "Tradição Familiar",
+ "grammar": "O que a família fazia: would + verbo, used to; the way my father did.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Hand down",
+   "pt": "Transmitir de pai para filho"
+  },
+  {
+   "id": "c2",
+   "en": "The way my grandmother did",
+   "pt": "Do jeito que a minha avó fazia"
+  },
+  {
+   "id": "c3",
+   "en": "Keep the tradition alive",
+   "pt": "Manter viva a tradição"
+  },
+  {
+   "id": "c4",
+   "en": "It runs in the family",
+   "pt": "É de família"
+  },
+  {
+   "id": "c5",
+   "en": "A family heirloom",
+   "pt": "Uma relíquia de família"
+  },
+  {
+   "id": "c6",
+   "en": "We would gather around",
+   "pt": "Nós nos reuníamos em volta"
+  },
+  {
+   "id": "c7",
+   "en": "The secret ingredient",
+   "pt": "O ingrediente secreto"
+  },
+  {
+   "id": "c8",
+   "en": "Bring back memories",
+   "pt": "Trazer lembranças"
+  },
+  {
+   "id": "c9",
+   "en": "Where I come from",
+   "pt": "De onde eu venho"
+  },
+  {
+   "id": "c10",
+   "en": "Go back to your roots",
+   "pt": "Voltar às suas raízes"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "maria",
+   "en": "Some families hand down gold. We hand down recipes.",
+   "pt": "Algumas famílias transmitem ouro de pai para filho. Nós transmitimos receitas."
+  },
+  {
+   "id": "s2",
+   "who": "gabriel",
+   "en": "I make the bread the way my grandmother did.",
+   "pt": "Eu faço o pão do jeito que a minha avó fazia."
+  },
+  {
+   "id": "s3",
+   "who": "beto",
+   "en": "One old song can keep the tradition alive.",
+   "pt": "Uma velha canção pode manter viva a tradição."
+  },
+  {
+   "id": "s4",
+   "who": "clara",
+   "en": "He talks with his hands. It runs in the family.",
+   "pt": "Ele fala com as mãos. É de família."
+  },
+  {
+   "id": "s5",
+   "who": "beto",
+   "en": "This old watch is a family heirloom.",
+   "pt": "Este relógio velho é uma relíquia de família."
+  },
+  {
+   "id": "s6",
+   "who": "maria",
+   "en": "On Sundays, we would gather around my grandfather's chair.",
+   "pt": "Aos domingos, nós nos reuníamos em volta da cadeira do meu avô."
+  },
+  {
+   "id": "s7",
+   "who": "gabriel",
+   "en": "The secret ingredient is time.",
+   "pt": "O ingrediente secreto é o tempo."
+  },
+  {
+   "id": "s8",
+   "who": "clara",
+   "en": "The smell of coffee can bring back memories.",
+   "pt": "O cheiro de café pode trazer lembranças."
+  },
+  {
+   "id": "s9",
+   "who": "gabriel",
+   "en": "Where I come from, nobody eats alone.",
+   "pt": "De onde eu venho, ninguém come sozinho."
+  },
+  {
+   "id": "s10",
+   "who": "beto",
+   "en": "If you feel lost, go back to your roots.",
+   "pt": "Se você se sentir perdido, volte às suas raízes."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O molho da caixinha",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "liz",
+     "en": "Daddy, what is the secret ingredient?",
+     "pt": "Papai, qual é o ingrediente secreto?"
+    },
+    {
+     "who": "gabriel",
+     "en": "I can't tell you. My grandmother handed it down to me.",
+     "pt": "Não posso contar. A minha avó o transmitiu a mim."
+    },
+    {
+     "who": "davi",
+     "en": "I know! I saw the box in the trash!",
+     "pt": "Eu sei! Eu vi a caixinha no lixo!"
+    },
+    {
+     "who": "maria",
+     "en": "Gabriel! Is your grandmother's sauce from a box?",
+     "pt": "Gabriel! O molho da sua avó é de caixinha?"
+    },
+    {
+     "who": "gabriel",
+     "en": "She handed down the box, too.",
+     "pt": "Ela transmitiu a caixinha também."
+    },
+    {
+     "who": "liz",
+     "en": "It runs in the family!",
+     "pt": "É de família!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "A cadeira de Natal",
+  "lines": [
+   {
+    "who": "beto",
+    "en": "My father always left an empty chair at Christmas dinner.",
+    "pt": "O meu pai sempre deixava uma cadeira vazia na ceia de Natal."
+   },
+   {
+    "who": "clara",
+    "en": "Who was it for?",
+    "pt": "Para quem era?"
+   },
+   {
+    "who": "beto",
+    "en": "“For someone who has nowhere to go,” he would say.",
+    "pt": "“Para alguém que não tem aonde ir”, ele dizia."
+   },
+   {
+    "who": "clara",
+    "en": "Did anybody ever sit there?",
+    "pt": "Alguém chegou a se sentar ali?"
+   },
+   {
+    "who": "beto",
+    "en": "Once. It was the new teacher, far away from home.",
+    "pt": "Uma vez. Foi o professor novo, longe de casa."
+   },
+   {
+    "who": "clara",
+    "en": "And now he is Laura's godfather!",
+    "pt": "E agora ele é o padrinho da Laura!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What did Beto's father do every Christmas?",
+    "options": [
+     "He left an empty chair",
+     "He closed the door early",
+     "He cooked alone"
+    ],
+    "answer": "He left an empty chair",
+    "lang": "pt"
+   },
+   {
+    "q": "Who sat in the chair once?",
+    "options": [
+     "A new teacher",
+     "A famous singer",
+     "Beto's brother"
+    ],
+    "answer": "A new teacher",
+    "lang": "pt"
+   },
+   {
+    "q": "What is that man today?",
+    "options": [
+     "Laura's godfather",
+     "Clara's patient",
+     "Gael's uncle"
+    ],
+    "answer": "Laura's godfather",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Caderno Manchado",
+  "icon": "🥘",
+  "cast": [
+   "maria",
+   "gabriel",
+   "davi",
+   "liz"
+  ],
+  "intro": "Maria quer passar a limpo o caderno de receitas da bisavó. As páginas estão amareladas e cheias de manchas. Gabriel se aproxima com uma colher de pau na mão.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "maria",
+      "en": "Look at this page! There is a big brown stain, and I can hardly read it.",
+      "pt": "Olhe esta página! Tem uma mancha marrom enorme, e eu mal consigo ler."
+     },
+     {
+      "who": "gabriel",
+      "en": "Wait. Smell it.",
+      "pt": "Espere. Cheire."
+     },
+     {
+      "who": "maria",
+      "en": "Coffee! After all these years!",
+      "pt": "Café! Depois de todos estes anos!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What is the stain on the page?",
+     "options": [
+      "Coffee",
+      "Paint",
+      "Chocolate"
+     ],
+     "answer": "Coffee",
+     "lang": "en",
+     "why": "Maria para de escrever. Ela se lembra de uma história."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "maria",
+      "en": "She was writing this recipe when the telegram came.",
+      "pt": "Ela estava escrevendo esta receita quando o telegrama chegou."
+     },
+     {
+      "who": "davi",
+      "en": "What did it say, Mom?",
+      "pt": "O que ele dizia, mamãe?"
+     },
+     {
+      "who": "maria",
+      "en": "“The war is over. I'm coming home.” And she dropped her cup.",
+      "pt": "“A guerra acabou. Estou voltando para casa.” E ela deixou a xícara cair."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Por que ninguém nunca limpou aquela página?",
+     "options": [
+      "Porque a mancha guarda o dia mais feliz da casa",
+      "Porque faltou sabão",
+      "Porque a receita era ruim"
+     ],
+     "answer": "Porque a mancha guarda o dia mais feliz da casa",
+     "lang": "pt",
+     "why": "Certas manchas são assinaturas."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "davi",
+      "en": "And this one? It looks like a tiny hand.",
+      "pt": "E esta? Parece uma mãozinha."
+     },
+     {
+      "who": "maria",
+      "en": "Flour and butter. That hand is mine. I was two years old.",
+      "pt": "Farinha e manteiga. Essa mão é minha. Eu tinha dois anos."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete: “A clean copy can't ___ back memories.”",
+     "options": [
+      "bring",
+      "brings",
+      "brought"
+     ],
+     "answer": "bring",
+     "lang": "en",
+     "why": "“Can't” + verbo simples: “bring back” = trazer de volta."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "liz",
+      "en": "Mommy, my page is ready!",
+      "pt": "Mamãe, a minha página está pronta!"
+     },
+     {
+      "who": "gabriel",
+      "en": "Liz! That's tomato sauce!",
+      "pt": "Liz! Isso é molho de tomate!"
+     },
+     {
+      "who": "maria",
+      "en": "Leave it there, my love. It runs in the family.",
+      "pt": "Deixe aí, meu amor. É de família."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What does Maria decide to do with the old book?",
+     "options": [
+      "Keep it just as it is",
+      "Throw it away",
+      "Wash every page"
+     ],
+     "answer": "Keep it just as it is",
+     "lang": "en",
+     "why": "Ninguém passou nada a limpo. Fizeram mais café."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "gabriel",
+  "ask": "What did your family use to do on Sundays?",
+  "askPt": "O que a sua família costumava fazer aos domingos?",
+  "model": "We would gather around my grandmother's table.",
+  "modelPt": "Nós nos reuníamos em volta da mesa da minha avó.",
+  "accept": [
+   "We would gather around my grandmother's table.",
+   "We used to go to church together.",
+   "My father would tell stories.",
+   "We would cook all morning."
+  ],
+  "turns": [
+   {
+    "ask": "That brings back memories! And what was the best dish?",
+    "askPt": "Isso me traz lembranças! E qual era o melhor prato?",
+    "model": "Her chicken. Nobody knew the secret ingredient.",
+    "modelPt": "O frango dela. Ninguém sabia o ingrediente secreto.",
+    "accept": [
+     "Her chicken. Nobody knew the secret ingredient.",
+     "Rice and beans, the way my grandmother did.",
+     "Her bread. She handed down the recipe to me.",
+     "My mother's lasagna, sir."
+    ]
+   },
+   {
+    "ask": "And do you keep the tradition alive?",
+    "askPt": "E você mantém viva a tradição?",
+    "model": "Yes. Where I come from, nobody eats alone.",
+    "modelPt": "Sim. De onde eu venho, ninguém come sozinho.",
+    "accept": [
+     "Yes. Where I come from, nobody eats alone.",
+     "Every Sunday, sir.",
+     "I'm trying to go back to my roots.",
+     "Yes, and now my son sets the table."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w129",
+ "tips": [
+  "silent",
+  "th_voiced",
+  "final_l"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que guarda as manchas boas.",
+  "presupposition": "Quando sentir um cheiro conhecido, uma história da sua família vai pedir para ser contada.",
+  "futurePacing": [
+   "Imagine um caderno velho aberto na mesa da cozinha.",
+   "Passe o dedo por uma mancha antiga.",
+   "Perceba quem está do outro lado dela, sorrindo."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "De pai para filho",
+   "objective": "Contar o que a sua família guarda.",
+   "intro": "Quando você concluir esta lição, as histórias da sua casa vão poder ser contadas em inglês.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Your son sings just like your father. What do you say?",
+     "options": [
+      "It runs in the family.",
+      "It runs in the park.",
+      "It runs out of the family."
+     ],
+     "answer": "It runs in the family.",
+     "explain": "“It runs in the family” = é de família.",
+     "speak": "It runs in the family."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "A ring has been in your family for a hundred years. What is it?",
+     "options": [
+      "A family heirloom",
+      "A secret ingredient",
+      "A piece of raw material"
+     ],
+     "answer": "A family heirloom",
+     "explain": "“Heirloom” = relíquia de família.",
+     "speak": "A family heirloom"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "O jeito da minha avó",
+   "objective": "Falar de costumes com saudade boa.",
+   "intro": "Quando sentir um cheiro conhecido, vai lhe vir uma frase: “This brings back memories.”",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "O que a família fazia",
+     "body": "would + verbo = costume do passado, contado com carinho: On Sundays, we would sing.\nused to + verbo = costumava: We used to live there.\nbe used to + -ing = estar acostumado a: I'm used to waking up early.\nthe way + frase = do jeito que: the way my father did.",
+     "examples": [
+      "s4",
+      "s6",
+      "s2"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "runs",
+     "options": [
+      "runs",
+      "run",
+      "running"
+     ],
+     "explain": "“It” pede S: “it runs in the family” = é de família."
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "gather",
+     "options": [
+      "gather",
+      "father",
+      "rather"
+     ],
+     "explain": "“Gather” = reunir-se."
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "way",
+     "options": [
+      "way",
+      "day",
+      "say"
+     ],
+     "explain": "“The way my grandmother did” = do jeito que a minha avó fazia."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "A cadeira de Natal",
+   "objective": "Entender uma conversa inteira só pelo ouvido.",
+   "intro": "Quando você ouvir a conversa pela segunda vez, vai entender muito mais do que imagina.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s7"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s9"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O molho da caixinha",
+   "objective": "Acompanhar o diálogo e responder no momento certo.",
+   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Falar com clareza, palavra por palavra, e conversar em inglês.",
+   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "Em “heirloom”, o H é mudo, como em “hour”: “ÉR-lum”.",
+     "tip": "silent"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Caderno Manchado",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "How do you say “Aos domingos, nós cantávamos”, with love for the past?",
+     "options": [
+      "On Sundays, we would sing.",
+      "On Sundays, we will sing.",
+      "On Sundays, we are singing."
+     ],
+     "answer": "On Sundays, we would sing.",
+     "explain": "“Would” + verbo = costume lembrado com carinho.",
+     "speak": "On Sundays, we would sing."
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "come",
+     "options": [
+      "come",
+      "came",
+      "coming"
+     ],
+     "explain": "“Where I come from” = de onde eu venho."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s8"
+    },
+    {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s10"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

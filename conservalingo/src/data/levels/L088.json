@@ -1,0 +1,767 @@
+{
+ "id": "L088",
+ "number": 88,
+ "origin": "autoral",
+ "title": "Gestão de Projetos Complexos",
+ "grammar": "Projetos: by the time + presente, will have + particípio; ahead of, behind schedule.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Count the cost",
+   "pt": "Calcular o custo"
+  },
+  {
+   "id": "c2",
+   "en": "Behind schedule",
+   "pt": "Atrasado no cronograma"
+  },
+  {
+   "id": "c3",
+   "en": "Ahead of schedule",
+   "pt": "Adiantado no cronograma"
+  },
+  {
+   "id": "c4",
+   "en": "Be in charge of",
+   "pt": "Estar à frente de"
+  },
+  {
+   "id": "c5",
+   "en": "Run into a problem",
+   "pt": "Deparar-se com um problema"
+  },
+  {
+   "id": "c6",
+   "en": "Over budget",
+   "pt": "Acima do orçamento"
+  },
+  {
+   "id": "c7",
+   "en": "Break it down",
+   "pt": "Dividir em partes"
+  },
+  {
+   "id": "c8",
+   "en": "By the time",
+   "pt": "Quando, até a hora em que"
+  },
+  {
+   "id": "c9",
+   "en": "One thing at a time",
+   "pt": "Uma coisa de cada vez"
+  },
+  {
+   "id": "c10",
+   "en": "Keep everyone informed",
+   "pt": "Manter todos informados"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "ayrton",
+   "en": "Before you build a tower, count the cost.",
+   "pt": "Antes de construir uma torre, calcule o custo."
+  },
+  {
+   "id": "s2",
+   "who": "ayrton",
+   "en": "It has rained for two weeks, so we are behind schedule.",
+   "pt": "Choveu por duas semanas, então estamos atrasados no cronograma."
+  },
+  {
+   "id": "s3",
+   "who": "helena",
+   "en": "The choir is ahead of schedule for Christmas.",
+   "pt": "O coral está adiantado no cronograma para o Natal."
+  },
+  {
+   "id": "s4",
+   "who": "ayrton",
+   "en": "Who will be in charge of the second floor?",
+   "pt": "Quem vai estar à frente do segundo andar?"
+  },
+  {
+   "id": "s5",
+   "who": "ayrton",
+   "en": "If you run into a problem, call me right away.",
+   "pt": "Se você se deparar com um problema, ligue para mim na hora."
+  },
+  {
+   "id": "s6",
+   "who": "helena",
+   "en": "The kitchen is beautiful, but it's over budget.",
+   "pt": "A cozinha está linda, mas ficou acima do orçamento."
+  },
+  {
+   "id": "s7",
+   "who": "ayrton",
+   "en": "A big job looks smaller when you break it down.",
+   "pt": "Um trabalho grande parece menor quando você o divide em partes."
+  },
+  {
+   "id": "s8",
+   "who": "ayrton",
+   "en": "By the time you arrive, we will have finished.",
+   "pt": "Quando você chegar, nós já teremos terminado."
+  },
+  {
+   "id": "s9",
+   "who": "helena",
+   "en": "Breathe, my love. One thing at a time.",
+   "pt": "Respire, meu amor. Uma coisa de cada vez."
+  },
+  {
+   "id": "s10",
+   "who": "ayrton",
+   "en": "In a big project, keep everyone informed.",
+   "pt": "Num projeto grande, mantenha todos informados."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Projeto Aniversário",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "ayrton",
+     "en": "The cake is behind schedule, and the balloons are over budget.",
+     "pt": "O bolo está atrasado no cronograma, e os balões estão acima do orçamento."
+    },
+    {
+     "who": "helena",
+     "en": "It's a birthday party, my love, not a bridge.",
+     "pt": "É uma festa de aniversário, meu amor, não uma ponte."
+    },
+    {
+     "who": "miguel",
+     "en": "Who is in charge of the candles?",
+     "pt": "Quem está à frente das velas?"
+    },
+    {
+     "who": "heloisa",
+     "en": "Me! I ate one!",
+     "pt": "Eu! Eu comi uma!"
+    },
+    {
+     "who": "ayrton",
+     "en": "We have run into a problem.",
+     "pt": "Nós nos deparamos com um problema."
+    },
+    {
+     "who": "helena",
+     "en": "Break it down, engineer. One candle at a time.",
+     "pt": "Divida em partes, engenheiro. Uma vela de cada vez."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Vento na grua",
+  "lines": [
+   {
+    "who": "helena",
+    "en": "You're home early! Have you finished the tower?",
+    "pt": "Você chegou cedo! Terminaram a torre?"
+   },
+   {
+    "who": "ayrton",
+    "en": "No. The wind is too strong for the crane.",
+    "pt": "Não. O vento está forte demais para a grua."
+   },
+   {
+    "who": "helena",
+    "en": "So you are behind schedule again.",
+    "pt": "Então vocês estão atrasados de novo."
+   },
+   {
+    "who": "ayrton",
+    "en": "Two days. But I have kept the owner informed.",
+    "pt": "Dois dias. Mas eu mantive o dono informado."
+   },
+   {
+    "who": "helena",
+    "en": "Was he upset?",
+    "pt": "Ele ficou chateado?"
+   },
+   {
+    "who": "ayrton",
+    "en": "No. He said, “A tower can wait. I can't replace a man.”",
+    "pt": "Não. Ele disse: “Uma torre pode esperar. Um homem, eu não posso substituir.”"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Why did the work stop?",
+    "options": [
+     "The wind was too strong",
+     "The crane was broken",
+     "The workers were sick"
+    ],
+    "answer": "The wind was too strong",
+    "lang": "pt"
+   },
+   {
+    "q": "How late is the project?",
+    "options": [
+     "Two days",
+     "Two weeks",
+     "Two months"
+    ],
+    "answer": "Two days",
+    "lang": "pt"
+   },
+   {
+    "q": "What does the owner care about most?",
+    "options": [
+     "The workers",
+     "The money",
+     "The date"
+    ],
+    "answer": "The workers",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Ovo de Florença",
+  "icon": "🥚",
+  "cast": [
+   "ayrton",
+   "miguel",
+   "helena"
+  ],
+  "intro": "Florença, 1418. A catedral começou a ser construída há mais de cem anos e tem um buraco imenso no teto. Ninguém sabe como fechá-lo. Ayrton conta a história do homem que levantou a mão.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "ayrton",
+      "en": "The hole was so wide that there wasn't enough wood to support a dome.",
+      "pt": "O buraco era tão largo que não havia madeira suficiente para sustentar uma cúpula."
+     },
+     {
+      "who": "miguel",
+      "en": "So they built a church, and they didn't know how to finish it?",
+      "pt": "Então eles construíram uma igreja sem saber como terminá-la?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What was the problem with the church?",
+     "options": [
+      "Nobody knew how to close the roof",
+      "The walls were too short",
+      "The people didn't like it"
+     ],
+     "answer": "Nobody knew how to close the roof",
+     "lang": "en",
+     "why": "Tinham começado confiando que, um dia, alguém saberia."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "ayrton",
+      "en": "A man named Brunelleschi said, “I can do it, but I won't tell you how.”",
+      "pt": "Um homem chamado Brunelleschi disse: “Eu sei fazer, mas não vou contar como.”"
+     },
+     {
+      "who": "helena",
+      "en": "Instead, he gave them an egg. “Whoever makes it stand will build the dome.”",
+      "pt": "Em vez disso, deu-lhes um ovo. “Quem o fizer ficar em pé vai construir a cúpula.”"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Ninguém conseguiu. Ele então bateu o ovo de leve na mesa, e o ovo ficou em pé. Complete a reclamação dos outros: “We could ___ done that!”",
+     "options": [
+      "have",
+      "had",
+      "has"
+     ],
+     "answer": "have",
+     "lang": "en",
+     "why": "could have + particípio = poderíamos ter feito."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "ayrton",
+      "en": "He answered, “And you could build the dome, too, if you had seen my plan.”",
+      "pt": "Ele respondeu: “E também poderiam construir a cúpula, se tivessem visto o meu plano.”"
+     },
+     {
+      "who": "miguel",
+      "en": "Ha! So he got the job!",
+      "pt": "Rá! Então ele ganhou o trabalho!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What did the egg prove?",
+     "options": [
+      "An idea looks easy after someone shows it",
+      "Eggs are stronger than stone",
+      "The other men were hungry"
+     ],
+     "answer": "An idea looks easy after someone shows it",
+     "lang": "en",
+     "why": "Quem conta a história do ovo é o pintor Vasari."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "helena",
+      "en": "It took sixteen years and more than four million bricks.",
+      "pt": "Levou dezesseis anos e mais de quatro milhões de tijolos."
+     },
+     {
+      "who": "ayrton",
+      "en": "And it's still the largest brick dome in the world.",
+      "pt": "E ainda é a maior cúpula de tijolos do mundo."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Qual foi o segredo de uma obra tão grande?",
+     "options": [
+      "Uma ideia clara, dividida em milhões de passos pequenos",
+      "Sorte e tempo bom",
+      "Um ovo dentro de cada tijolo"
+     ],
+     "answer": "Uma ideia clara, dividida em milhões de passos pequenos",
+     "lang": "pt",
+     "why": "Ninguém assenta quatro milhões de tijolos. Assenta-se um, e depois outro."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "ayrton",
+  "ask": "You are in charge of the new school. How is it going?",
+  "askPt": "Você está à frente da nova escola. Como vai a obra?",
+  "model": "We are two weeks behind schedule, sir.",
+  "modelPt": "Estamos duas semanas atrasados, senhor.",
+  "accept": [
+   "We are two weeks behind schedule, sir.",
+   "We are ahead of schedule, sir.",
+   "It's over budget, but it's safe.",
+   "We ran into a problem with the roof."
+  ],
+  "turns": [
+   {
+    "ask": "I see. What is your plan?",
+    "askPt": "Entendo. Qual é o seu plano?",
+    "model": "I'm going to break it down into small steps.",
+    "modelPt": "Vou dividir em passos pequenos.",
+    "accept": [
+     "I'm going to break it down into small steps.",
+     "One thing at a time, sir. First, the roof.",
+     "We'll work on Saturdays.",
+     "We need two more men."
+    ]
+   },
+   {
+    "ask": "Good. And when will the classrooms be ready?",
+    "askPt": "Bom. E quando as salas vão estar prontas?",
+    "model": "By March, we will have finished all of them.",
+    "modelPt": "Até março, teremos terminado todas.",
+    "accept": [
+     "By March, we will have finished all of them.",
+     "By the time the children arrive, sir.",
+     "I'll keep everyone informed.",
+     "Let me count the days again."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w117",
+ "tips": [
+  "j_dg",
+  "final_consonant",
+  "schwa"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que termina a torre que começou.",
+  "presupposition": "Quando a tarefa parecer grande demais, as suas mãos já vão saber o que fazer: “Break it down.”",
+  "futurePacing": [
+   "Imagine uma cúpula imensa contra o céu da tarde.",
+   "Chegue mais perto, até ver um único tijolo.",
+   "Perceba que nunca ninguém assentou mais do que um de cada vez."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Calcular o custo",
+   "objective": "Falar de prazo, de verba e de quem responde por quê.",
+   "intro": "Quando você concluir esta lição, uma reunião de projeto em inglês vai parecer conversa de casa.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "You started late, and the work will take three extra days. How is the project?",
+     "options": [
+      "Behind schedule",
+      "Ahead of schedule",
+      "In the middle of the street"
+     ],
+     "answer": "Behind schedule",
+     "explain": "“Behind schedule” = atrasado.",
+     "speak": "Behind schedule"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "The job is too big, and your team is worried. What do you do?",
+     "options": [
+      "I break it down into small parts.",
+      "I break the big table.",
+      "I send everybody home."
+     ],
+     "answer": "I break it down into small parts.",
+     "explain": "“Break it down” = dividir em partes.",
+     "speak": "I break it down into small parts."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Uma coisa de cada vez",
+   "objective": "Dividir o grande em pequeno.",
+   "intro": "Quando a tarefa parecer uma montanha, você vai procurar a primeira pedra.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Antes que a hora chegue",
+     "body": "by the time + presente, will have + particípio: By the time you arrive, we will have finished.\nahead of schedule = adiantado; on schedule = em dia; behind schedule = atrasado.\nin charge of = à frente de, responsável por.\nbreak it down = dividir em partes.",
+     "examples": [
+      "s8",
+      "s2",
+      "s4"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "have finished",
+     "options": [
+      "have finished",
+      "finished",
+      "finish"
+     ],
+     "explain": "“We will” + have + particípio = já teremos terminado."
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "behind",
+     "options": [
+      "behind",
+      "below",
+      "after"
+     ],
+     "explain": "“Behind schedule” = atrasado."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "charge",
+     "options": [
+      "charge",
+      "change",
+      "chance"
+     ],
+     "explain": "“In charge of” = à frente de."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s2",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Vento na grua",
+   "objective": "Entender uma conversa inteira só pelo ouvido.",
+   "intro": "Quando você ouvir a conversa pela segunda vez, vai entender muito mais do que imagina.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s10"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Projeto Aniversário",
+   "objective": "Acompanhar o diálogo e responder no momento certo.",
+   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.3"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Falar com clareza, palavra por palavra, e conversar em inglês.",
+   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Schedule”, nos Estados Unidos, começa com K: “SKÉ-djul”.",
+     "tip": "j_dg"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Ovo de Florença",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Dinner is at eight, and you cook from six to seven. Which sentence is true?",
+     "options": [
+      "By eight, I will have cooked dinner.",
+      "By six, I will have cooked dinner.",
+      "At nine, I will start to cook dinner."
+     ],
+     "answer": "By eight, I will have cooked dinner.",
+     "explain": "“Will have cooked” = já terei cozinhado.",
+     "speak": "By eight, I will have cooked dinner."
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "budget",
+     "options": [
+      "budget",
+      "bucket",
+      "basket"
+     ],
+     "explain": "“Budget” = orçamento. “Bucket” é balde."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s9"
+    },
+    {
+     "kind": "bank",
+     "ref": "s2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s7"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

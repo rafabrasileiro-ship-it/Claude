@@ -1,0 +1,773 @@
+{
+ "id": "L094",
+ "number": 94,
+ "origin": "autoral",
+ "title": "Cadeias Produtivas",
+ "grammar": "Dedução: must be (só pode ser), can't be (não pode ser), might be (talvez seja).",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Supply chain",
+   "pt": "Cadeia de suprimentos"
+  },
+  {
+   "id": "c2",
+   "en": "Raw material",
+   "pt": "Matéria-prima"
+  },
+  {
+   "id": "c3",
+   "en": "It must be",
+   "pt": "Só pode ser"
+  },
+  {
+   "id": "c4",
+   "en": "It can't be",
+   "pt": "Não pode ser"
+  },
+  {
+   "id": "c5",
+   "en": "It might be",
+   "pt": "Talvez seja"
+  },
+  {
+   "id": "c6",
+   "en": "Out of stock",
+   "pt": "Em falta no estoque"
+  },
+  {
+   "id": "c7",
+   "en": "Run smoothly",
+   "pt": "Correr sem problemas"
+  },
+  {
+   "id": "c8",
+   "en": "The weakest link",
+   "pt": "O elo mais fraco"
+  },
+  {
+   "id": "c9",
+   "en": "Rely on",
+   "pt": "Contar com, depender de"
+  },
+  {
+   "id": "c10",
+   "en": "Along the way",
+   "pt": "Ao longo do caminho"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "flavia",
+   "en": "One late truck can stop the whole supply chain.",
+   "pt": "Um caminhão atrasado pode parar a cadeia de suprimentos inteira."
+  },
+  {
+   "id": "s2",
+   "who": "jose",
+   "en": "Good wood is our most important raw material.",
+   "pt": "Boa madeira é a nossa matéria-prima mais importante."
+  },
+  {
+   "id": "s3",
+   "who": "rafael",
+   "en": "The truck left at six, so it must be close.",
+   "pt": "O caminhão saiu às seis, então só pode estar perto."
+  },
+  {
+   "id": "s4",
+   "who": "jose",
+   "en": "Lost? It can't be! I put it here myself.",
+   "pt": "Perdido? Não pode ser! Eu mesmo pus aqui."
+  },
+  {
+   "id": "s5",
+   "who": "flavia",
+   "en": "Call the port again, because it might be there.",
+   "pt": "Ligue para o porto de novo, porque talvez esteja lá."
+  },
+  {
+   "id": "s6",
+   "who": "beatriz",
+   "en": "I'm sorry, but that fabric is out of stock.",
+   "pt": "Sinto muito, mas esse tecido está em falta no estoque."
+  },
+  {
+   "id": "s7",
+   "who": "flavia",
+   "en": "When everyone talks, things run smoothly.",
+   "pt": "Quando todos conversam, as coisas correm sem problemas."
+  },
+  {
+   "id": "s8",
+   "who": "rafael",
+   "en": "A chain is only as strong as the weakest link.",
+   "pt": "Uma corrente só é forte como o elo mais fraco."
+  },
+  {
+   "id": "s9",
+   "who": "jose",
+   "en": "We rely on people we have never met.",
+   "pt": "Nós contamos com pessoas que nunca vimos."
+  },
+  {
+   "id": "s10",
+   "who": "beatriz",
+   "en": "Many hands touch a chair along the way.",
+   "pt": "Muitas mãos tocam uma cadeira ao longo do caminho."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O rato de sapato",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "arthur",
+     "en": "Someone ate the cake! It must be a mouse.",
+     "pt": "Alguém comeu o bolo! Só pode ser um rato."
+    },
+    {
+     "who": "beatriz",
+     "en": "It can't be a mouse. The cake was on the top shelf.",
+     "pt": "Não pode ser um rato. O bolo estava na prateleira de cima."
+    },
+    {
+     "who": "cecilia",
+     "en": "It might be a very tall mouse.",
+     "pt": "Talvez seja um rato muito alto."
+    },
+    {
+     "who": "arthur",
+     "en": "And he wears shoes! Look at the floor!",
+     "pt": "E ele usa sapato! Olhe o chão!"
+    },
+    {
+     "who": "beatriz",
+     "en": "José, why are you hiding your feet?",
+     "pt": "José, por que você está escondendo os pés?"
+    },
+    {
+     "who": "jose",
+     "en": "I believe the mouse is very sorry.",
+     "pt": "Eu acredito que o rato está muito arrependido."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O motorista das quatro da manhã",
+  "lines": [
+   {
+    "who": "flavia",
+    "en": "The container hasn't arrived, and the ship leaves tonight.",
+    "pt": "O contêiner não chegou, e o navio sai hoje à noite."
+   },
+   {
+    "who": "rafael",
+    "en": "It left the farm yesterday, so it must be near the port.",
+    "pt": "Ele saiu da fazenda ontem, então só pode estar perto do porto."
+   },
+   {
+    "who": "flavia",
+    "en": "The driver isn't answering. He might be asleep.",
+    "pt": "O motorista não está atendendo. Talvez esteja dormindo."
+   },
+   {
+    "who": "rafael",
+    "en": "It can't be that. He never sleeps before a delivery.",
+    "pt": "Não pode ser isso. Ele nunca dorme antes de uma entrega."
+   },
+   {
+    "who": "flavia",
+    "en": "Wait! He has just sent me a picture.",
+    "pt": "Espere! Ele acabou de me mandar uma foto."
+   },
+   {
+    "who": "rafael",
+    "en": "Look! He has been first in line since four in the morning.",
+    "pt": "Olhe! Ele é o primeiro da fila desde as quatro da manhã."
+   }
+  ],
+  "questions": [
+   {
+    "q": "When does the ship leave?",
+    "options": [
+     "Tonight",
+     "Tomorrow",
+     "At four in the morning"
+    ],
+    "answer": "Tonight",
+    "lang": "pt"
+   },
+   {
+    "q": "What does Flávia think about the driver at first?",
+    "options": [
+     "He might be asleep",
+     "He must be a thief",
+     "He can't be alone"
+    ],
+    "answer": "He might be asleep",
+    "lang": "pt"
+   },
+   {
+    "q": "Where is the driver?",
+    "options": [
+     "At the port, first in line",
+     "At home, in bed",
+     "Still on the farm"
+    ],
+    "answer": "At the port, first in line",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "Ninguém Sabe Fazer um Lápis",
+  "icon": "✏️",
+  "cast": [
+   "cecilia",
+   "jose",
+   "arthur",
+   "beatriz"
+  ],
+  "intro": "Cecília quebrou a ponta do lápis e fez uma pergunta simples na hora do jantar: quem fez isto? José, que passou a vida fazendo móveis, achou que sabia a resposta.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "cecilia",
+      "en": "Daddy, can you make a pencil?",
+      "pt": "Papai, o senhor sabe fazer um lápis?"
+     },
+     {
+      "who": "jose",
+      "en": "Of course I can. It's just a little piece of wood.",
+      "pt": "Claro que sei. É só um pedacinho de madeira."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What does José think at first?",
+     "options": [
+      "Making a pencil is easy",
+      "Pencils grow on trees",
+      "Cecília should use a pen"
+     ],
+     "answer": "Making a pencil is easy",
+     "lang": "en",
+     "why": "Trinta anos de marcenaria, e um lápis pela frente."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "arthur",
+      "en": "And the black part, Dad?",
+      "pt": "E a parte preta, papai?"
+     },
+     {
+      "who": "jose",
+      "en": "It must be from a mine, maybe on the other side of the world.",
+      "pt": "Só pode vir de uma mina, talvez do outro lado do mundo."
+     },
+     {
+      "who": "beatriz",
+      "en": "The paint, the metal, the eraser: each one comes from a different place.",
+      "pt": "A tinta, o metal, a borracha: cada coisa vem de um lugar diferente."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "José para de mastigar. Complete: “I can't make a pencil? It ___ be true!”",
+     "options": [
+      "can't",
+      "must",
+      "might"
+     ],
+     "answer": "can't",
+     "lang": "en",
+     "why": "“It can't be true” = não pode ser verdade."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "arthur",
+      "en": "So who knows how to make the whole thing?",
+      "pt": "Então quem sabe fazer a coisa toda?"
+     },
+     {
+      "who": "jose",
+      "en": "Nobody. Thousands of people work together, and they have never met.",
+      "pt": "Ninguém. Milhares de pessoas trabalham juntas, e elas nunca se viram."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Who can make a pencil alone?",
+     "options": [
+      "Nobody",
+      "José",
+      "The owner of the store"
+     ],
+     "answer": "Nobody",
+     "lang": "en",
+     "why": "Em 1958, Leonard Read escreveu a “autobiografia” de um lápis para mostrar isso."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "cecilia",
+      "en": "Are they all friends?",
+      "pt": "Eles são todos amigos?"
+     },
+     {
+      "who": "beatriz",
+      "en": "They don't even speak the same language. But each one does his part well.",
+      "pt": "Eles nem falam a mesma língua. Mas cada um faz bem a sua parte."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Por que esse lápis é quase um milagre?",
+     "options": [
+      "Porque é feito por milhares de desconhecidos que confiam uns nos outros",
+      "Porque escreve sozinho",
+      "Porque custou muito caro"
+     ],
+     "answer": "Porque é feito por milhares de desconhecidos que confiam uns nos outros",
+     "lang": "pt",
+     "why": "Onde as pessoas são livres para trabalhar e trocar, até um lápis é obra de uma multidão."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "flavia",
+  "ask": "Good morning. Our seeds haven't arrived. What could be the problem?",
+  "askPt": "Bom dia. As nossas sementes não chegaram. Qual pode ser o problema?",
+  "model": "They must be on the road, ma'am.",
+  "modelPt": "Elas só podem estar na estrada, senhora.",
+  "accept": [
+   "They must be on the road, ma'am.",
+   "The truck might be late.",
+   "They can't be lost. I saw them leave.",
+   "Let me check with the driver."
+  ],
+  "turns": [
+   {
+    "ask": "We rely on you. Can you find out?",
+    "askPt": "Nós contamos com você. Pode descobrir?",
+    "model": "Of course. I'll call the driver right now.",
+    "modelPt": "Claro. Vou ligar para o motorista agora mesmo.",
+    "accept": [
+     "Of course. I'll call the driver right now.",
+     "I'll keep you informed.",
+     "Give me ten minutes, please.",
+     "I have already sent a message."
+    ]
+   },
+   {
+    "ask": "Thank you. And what if the product is out of stock?",
+    "askPt": "Obrigada. E se o produto estiver em falta no estoque?",
+    "model": "Then I'll find another farm along the way.",
+    "modelPt": "Então eu encontro outra fazenda ao longo do caminho.",
+    "accept": [
+     "Then I'll find another farm along the way.",
+     "We have a backup plan.",
+     "It can't be. I counted the bags.",
+     "Then we'll send you a better one."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w62",
+ "tips": [
+  "silent",
+  "final_consonant",
+  "s_cluster"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que agradece às mãos que nunca viu.",
+  "presupposition": "Ao pegar um objeto simples, vai lhe ocorrer uma pergunta: “How many people made this?”",
+  "futurePacing": [
+   "Segure um lápis na imaginação.",
+   "Siga a madeira até a floresta, e o grafite até a mina.",
+   "Perceba quanta gente está, agora, na sua mão."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Só pode ser",
+   "objective": "Deduzir com mais ou menos certeza.",
+   "intro": "Quando você concluir esta lição, vai pensar como detetive, e em inglês.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "The lights are on, and you can hear music inside. What do you think?",
+     "options": [
+      "Somebody must be at home.",
+      "Nobody can be at home.",
+      "Somebody can't be at home."
+     ],
+     "answer": "Somebody must be at home.",
+     "explain": "“Must be” = só pode estar.",
+     "speak": "Somebody must be at home."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Your package left a faraway city only an hour ago. Is it here already?",
+     "options": [
+      "It can't be here yet.",
+      "It must be here already.",
+      "It must not be small."
+     ],
+     "answer": "It can't be here yet.",
+     "explain": "“Can't be” = não pode estar.",
+     "speak": "It can't be here yet."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Do começo ao fim da corrente",
+   "objective": "Falar de estoque, de entrega e de confiança.",
+   "intro": "Quando algo atrasar, você vai saber perguntar em que elo da corrente parou.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "A escada da certeza",
+     "body": "must be = só pode ser (quase certeza): He must be tired.\ncan't be = não pode ser (certeza do contrário): It can't be true.\nmight be, could be = talvez seja: It might be at the port.\nCuidado: “must not” é proibição, e não dedução.",
+     "examples": [
+      "s3",
+      "s9",
+      "s8"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "must",
+     "options": [
+      "must",
+      "can't",
+      "would"
+     ],
+     "explain": "Quase certeza: “it must be close”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "on",
+     "options": [
+      "on",
+      "with",
+      "in"
+     ],
+     "explain": "“Rely on” = contar com. Em inglês, com “on”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "link",
+     "options": [
+      "link",
+      "ring",
+      "line"
+     ],
+     "explain": "“The weakest link” = o elo mais fraco."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O motorista das quatro da manhã",
+   "objective": "Reconhecer no ouvido as expressões que você já viu.",
+   "intro": "Quando a primeira frase conhecida aparecer, o resto da conversa vai se abrir para você.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s7"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s9"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O rato de sapato",
+   "objective": "Entrar na conversa e montar as falas principais.",
+   "intro": "Quando as palavras surgirem uma a uma, deixe a melodia da frase guiar você.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Treinar os sons difíceis e manter uma conversa curta.",
+   "intro": "Quando a boca aprender o caminho, a frase vai sair inteira, sem esforço.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Might” tem o “gh” mudo: “máit”. Rima com “right”, “light” e “night”.",
+     "tip": "silent"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "Ninguém Sabe Fazer um Lápis",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "You have no idea where the driver is. Which sentence is honest?",
+     "options": [
+      "He might be on the old road.",
+      "He must be on the old road.",
+      "He can't be on the old road."
+     ],
+     "answer": "He might be on the old road.",
+     "explain": "“Might” = talvez.",
+     "speak": "He might be on the old road."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "might",
+     "options": [
+      "might",
+      "must not",
+      "can't"
+     ],
+     "explain": "Talvez: “it might be there”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    },
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

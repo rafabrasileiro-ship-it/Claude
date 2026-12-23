@@ -1,0 +1,777 @@
+{
+ "id": "L090",
+ "number": 90,
+ "origin": "autoral",
+ "title": "Riscos e Decisões",
+ "grammar": "Medir o risco: in case, worth + substantivo ou -ing, had better; make up your mind.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Weigh the pros and cons",
+   "pt": "Pesar os prós e os contras"
+  },
+  {
+   "id": "c2",
+   "en": "Play it safe",
+   "pt": "Não se arriscar"
+  },
+  {
+   "id": "c3",
+   "en": "The worst-case scenario",
+   "pt": "O pior cenário"
+  },
+  {
+   "id": "c4",
+   "en": "See it coming",
+   "pt": "Ver o perigo chegando"
+  },
+  {
+   "id": "c5",
+   "en": "Better safe than sorry",
+   "pt": "É melhor prevenir do que remediar"
+  },
+  {
+   "id": "c6",
+   "en": "A backup plan",
+   "pt": "Um plano B"
+  },
+  {
+   "id": "c7",
+   "en": "Make up your mind",
+   "pt": "Decidir-se"
+  },
+  {
+   "id": "c8",
+   "en": "Think twice",
+   "pt": "Pensar duas vezes"
+  },
+  {
+   "id": "c9",
+   "en": "It's not worth the risk",
+   "pt": "Não vale o risco"
+  },
+  {
+   "id": "c10",
+   "en": "Act in time",
+   "pt": "Agir a tempo"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "ayrton",
+   "en": "Let's weigh the pros and cons before we sign.",
+   "pt": "Vamos pesar os prós e os contras antes de assinar."
+  },
+  {
+   "id": "s2",
+   "who": "helena",
+   "en": "With children in the car, play it safe.",
+   "pt": "Com crianças no carro, não se arrisque."
+  },
+  {
+   "id": "s3",
+   "who": "ayrton",
+   "en": "In the worst-case scenario, we lose one week.",
+   "pt": "No pior cenário, nós perdemos uma semana."
+  },
+  {
+   "id": "s4",
+   "who": "ayrton",
+   "en": "A storm like this one? You can see it coming.",
+   "pt": "Uma tempestade como esta? Dá para ver o perigo chegando."
+  },
+  {
+   "id": "s5",
+   "who": "helena",
+   "en": "Take your raincoat, son. Better safe than sorry.",
+   "pt": "Leve a sua capa de chuva, filho. É melhor prevenir do que remediar."
+  },
+  {
+   "id": "s6",
+   "who": "ayrton",
+   "en": "Every good project has a backup plan.",
+   "pt": "Todo bom projeto tem um plano B."
+  },
+  {
+   "id": "s7",
+   "who": "helena",
+   "en": "The store is closing, so make up your mind!",
+   "pt": "A loja está fechando, então decida-se!"
+  },
+  {
+   "id": "s8",
+   "who": "ayrton",
+   "en": "Think twice before you cross that bridge.",
+   "pt": "Pense duas vezes antes de atravessar aquela ponte."
+  },
+  {
+   "id": "s9",
+   "who": "helena",
+   "en": "It's faster at night, but it's not worth the risk.",
+   "pt": "À noite é mais rápido, mas não vale o risco."
+  },
+  {
+   "id": "s10",
+   "who": "ayrton",
+   "en": "We closed the road, and we were able to act in time.",
+   "pt": "Nós fechamos a estrada e conseguimos agir a tempo."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Peixe com banana",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "helena",
+     "en": "I tried a new recipe tonight: fish with bananas!",
+     "pt": "Eu fiz uma receita nova hoje: peixe com banana!"
+    },
+    {
+     "who": "ayrton",
+     "en": "Children, let's weigh the pros and cons.",
+     "pt": "Crianças, vamos pesar os prós e os contras."
+    },
+    {
+     "who": "miguel",
+     "en": "In the worst-case scenario, we have bread.",
+     "pt": "No pior cenário, nós temos pão."
+    },
+    {
+     "who": "heloisa",
+     "en": "I have a backup plan!",
+     "pt": "Eu tenho um plano B!"
+    },
+    {
+     "who": "helena",
+     "en": "Really? What is it, sweetheart?",
+     "pt": "É mesmo? Qual é, minha querida?"
+    },
+    {
+     "who": "heloisa",
+     "en": "Grandma's house!",
+     "pt": "A casa da vovó!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Cheiro de gás",
+  "lines": [
+   {
+    "who": "helena",
+    "en": "Ayrton, do you smell something strange?",
+    "pt": "Ayrton, você está sentindo um cheiro estranho?"
+   },
+   {
+    "who": "ayrton",
+    "en": "It's gas! Don't turn on the light.",
+    "pt": "É gás! Não acenda a luz."
+   },
+   {
+    "who": "helena",
+    "en": "Should I open the windows?",
+    "pt": "Devo abrir as janelas?"
+   },
+   {
+    "who": "ayrton",
+    "en": "Yes, and then take the children outside.",
+    "pt": "Sim, e depois leve as crianças para fora."
+   },
+   {
+    "who": "helena",
+    "en": "And you?",
+    "pt": "E você?"
+   },
+   {
+    "who": "ayrton",
+    "en": "I'll close the valve and call for help. Better safe than sorry.",
+    "pt": "Eu vou fechar o registro e pedir ajuda. É melhor prevenir do que remediar."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What does Helena notice?",
+    "options": [
+     "A strange smell",
+     "A strange noise",
+     "A strange light"
+    ],
+    "answer": "A strange smell",
+    "lang": "pt"
+   },
+   {
+    "q": "What must she not do?",
+    "options": [
+     "Turn on the light",
+     "Open the windows",
+     "Call the children"
+    ],
+    "answer": "Turn on the light",
+    "lang": "pt"
+   },
+   {
+    "q": "Where will the children go?",
+    "options": [
+     "Outside",
+     "To the kitchen",
+     "To their bedroom"
+    ],
+    "answer": "Outside",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Prédio que Podia Cair",
+  "icon": "🌀",
+  "cast": [
+   "ayrton",
+   "helena",
+   "miguel"
+  ],
+  "intro": "Nova York, 1978. Um arranha-céu de 59 andares acaba de ficar pronto. O engenheiro responsável recebe um telefonema de um estudante, com uma pergunta sobre o vento. Ayrton conta a história real.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "ayrton",
+      "en": "The engineer did the math again, and his hands went cold.",
+      "pt": "O engenheiro refez as contas, e as mãos dele gelaram."
+     },
+     {
+      "who": "helena",
+      "en": "What had he found?",
+      "pt": "O que ele tinha descoberto?"
+     },
+     {
+      "who": "ayrton",
+      "en": "A very strong storm could bring the building down.",
+      "pt": "Uma tempestade muito forte poderia derrubar o prédio."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What did the engineer discover?",
+     "options": [
+      "The building wasn't safe in a strong storm",
+      "The building was too expensive",
+      "The student was wrong"
+     ],
+     "answer": "The building wasn't safe in a strong storm",
+     "lang": "en",
+     "why": "Ninguém mais sabia. Ele podia ter ficado calado."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "miguel",
+      "en": "What would have happened to him if he had told everybody?",
+      "pt": "O que teria acontecido com ele se contasse a todos?"
+     },
+     {
+      "who": "ayrton",
+      "en": "He could have lost his name, his money, and his career.",
+      "pt": "Ele poderia ter perdido o nome, o dinheiro e a carreira."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que você acha que ele fez?",
+     "options": [
+      "Procurou os donos do prédio e contou tudo",
+      "Rasgou as contas",
+      "Esperou a tempestade passar"
+     ],
+     "answer": "Procurou os donos do prédio e contou tudo",
+     "lang": "pt",
+     "why": "Ele se chamava William LeMessurier, e deu o alarme contra si mesmo."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "ayrton",
+      "en": "Every night, workers made the steel stronger while the city was sleeping.",
+      "pt": "Toda noite, operários reforçavam o aço enquanto a cidade dormia."
+     },
+     {
+      "who": "helena",
+      "en": "And then a hurricane turned toward New York.",
+      "pt": "E então um furacão virou na direção de Nova York."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "O reforço ainda não tinha terminado. Complete a pergunta daquela noite: “What is the worst-case ___?”",
+     "options": [
+      "scenario",
+      "scenery",
+      "scene"
+     ],
+     "answer": "scenario",
+     "lang": "en",
+     "why": "“Worst-case scenario” = o pior cenário. “Scenery” é paisagem."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "ayrton",
+      "en": "The storm went back to the ocean, and the building is still standing.",
+      "pt": "A tempestade voltou para o oceano, e o prédio está de pé até hoje."
+     },
+     {
+      "who": "miguel",
+      "en": "Did they punish him, Dad?",
+      "pt": "Ele foi punido, papai?"
+     },
+     {
+      "who": "ayrton",
+      "en": "No. He had acted in time, and the owners thanked him.",
+      "pt": "Não. Ele tinha agido a tempo, e os donos lhe agradeceram."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why wasn't he punished?",
+     "options": [
+      "He told the truth and fixed the problem",
+      "Nobody ever found out",
+      "He left the country"
+     ],
+     "answer": "He told the truth and fixed the problem",
+     "lang": "en",
+     "why": "O prudente vê o perigo e age. O orgulhoso vê e se cala."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "ayrton",
+  "ask": "We can take the old bridge or the long road. What do you think?",
+  "askPt": "Podemos ir pela ponte velha ou pela estrada longa. O que você acha?",
+  "model": "Let's weigh the pros and cons.",
+  "modelPt": "Vamos pesar os prós e os contras.",
+  "accept": [
+   "Let's weigh the pros and cons.",
+   "The long road is safer, sir.",
+   "How old is the bridge?",
+   "I would play it safe."
+  ],
+  "turns": [
+   {
+    "ask": "The bridge saves an hour, but nobody has checked it since the flood.",
+    "askPt": "A ponte poupa uma hora, mas ninguém a verificou desde a enchente.",
+    "model": "Then it's not worth the risk.",
+    "modelPt": "Então não vale o risco.",
+    "accept": [
+     "Then it's not worth the risk.",
+     "Better safe than sorry, sir.",
+     "What is the worst-case scenario?",
+     "Let's think twice about that."
+    ]
+   },
+   {
+    "ask": "I agree. And what if the long road is closed?",
+    "askPt": "Concordo. E se a estrada longa estiver fechada?",
+    "model": "We need a backup plan.",
+    "modelPt": "Nós precisamos de um plano B.",
+    "accept": [
+     "We need a backup plan.",
+     "Then we'll sleep in the next town.",
+     "We can wait until morning.",
+     "Let's call before we go."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w119",
+ "tips": [
+  "th_voiceless",
+  "final_consonant",
+  "r_sound"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que vê o vento antes da tempestade.",
+  "presupposition": "Quando uma dúvida pequena bater à porta, você vai abrir e escutar.",
+  "futurePacing": [
+   "Imagine uma cidade dormindo, e pequenas luzes de solda lá no alto.",
+   "Ninguém sabe que está sendo protegido.",
+   "Perceba quantas vezes isso já deve ter acontecido com você."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Prós e contras",
+   "objective": "Pesar uma decisão em voz alta.",
+   "intro": "Quando você concluir esta lição, as suas decisões em inglês vão vir com motivo e com plano B.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "You can drive through a storm tonight or wait until morning. What does a prudent person do?",
+     "options": [
+      "She waits until morning.",
+      "She drives faster.",
+      "She drives with her eyes closed."
+     ],
+     "answer": "She waits until morning.",
+     "explain": "O prudente vê o perigo e se protege.",
+     "speak": "She waits until morning."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "An offer looks too good to be true. What do you do?",
+     "options": [
+      "I think twice and read everything.",
+      "I sign it right away.",
+      "I pay first and read later."
+     ],
+     "answer": "I think twice and read everything.",
+     "explain": "“Think twice” = pensar duas vezes.",
+     "speak": "I think twice and read everything."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Agir a tempo",
+   "objective": "Ver o perigo e não esperar por ele.",
+   "intro": "Quando algo parecer fácil demais, você vai ouvir por dentro: “Think twice.”",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Medir antes de saltar",
+     "body": "in case + frase = para o caso de: Take a coat in case it gets cold.\nworth + substantivo ou -ing = vale (a pena): worth the risk, worth trying.\nthe worst-case scenario = o pior cenário.\nmake up your mind = decidir-se; change your mind = mudar de ideia.",
+     "examples": [
+      "s1",
+      "s5",
+      "s7"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "weigh",
+     "options": [
+      "weigh",
+      "weight",
+      "wear"
+     ],
+     "explain": "“Weigh” = pesar, o verbo. “Weight” é o peso."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "sorry",
+     "options": [
+      "sorry",
+      "sad",
+      "story"
+     ],
+     "explain": "“Better safe than sorry” = é melhor prevenir do que remediar."
+    },
+    {
+     "kind": "fill",
+     "ref": "s7",
+     "blank": "mind",
+     "options": [
+      "mind",
+      "mine",
+      "mild"
+     ],
+     "explain": "“Make up your mind” = decidir-se."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Cheiro de gás",
+   "objective": "Reconhecer no ouvido as expressões que você já viu.",
+   "intro": "Quando a primeira frase conhecida aparecer, o resto da conversa vai se abrir para você.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s6"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Peixe com banana",
+   "objective": "Entrar na conversa e montar as falas principais.",
+   "intro": "Quando as palavras surgirem uma a uma, deixe a melodia da frase guiar você.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Treinar os sons difíceis e manter uma conversa curta.",
+   "intro": "Quando a boca aprender o caminho, a frase vai sair inteira, sem esforço.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Worth” junta duas dificuldades: o R enrolado e o TH soprado: “uârth”.",
+     "tip": "th_voiceless"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Prédio que Podia Cair",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "What is a backup plan for?",
+     "options": [
+      "For the day when the first plan fails",
+      "For carrying things on your back",
+      "For forgetting the first plan"
+     ],
+     "answer": "For the day when the first plan fails",
+     "explain": "“Backup plan” = plano B.",
+     "speak": "For the day when the first plan fails"
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "worth",
+     "options": [
+      "worth",
+      "word",
+      "worse"
+     ],
+     "explain": "“Worth the risk” = vale o risco."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s9"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

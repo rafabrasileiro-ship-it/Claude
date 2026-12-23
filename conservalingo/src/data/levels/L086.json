@@ -1,0 +1,772 @@
+{
+ "id": "L086",
+ "number": 86,
+ "origin": "autoral",
+ "title": "Engenharia",
+ "grammar": "Precisão técnica: designed to, able to, made of, twice as strong as.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Lay the foundation",
+   "pt": "Lançar os alicerces"
+  },
+  {
+   "id": "c2",
+   "en": "Hold the weight",
+   "pt": "Suportar o peso"
+  },
+  {
+   "id": "c3",
+   "en": "Solid rock",
+   "pt": "Rocha firme"
+  },
+  {
+   "id": "c4",
+   "en": "Designed to last",
+   "pt": "Projetado para durar"
+  },
+  {
+   "id": "c5",
+   "en": "Safety margin",
+   "pt": "Margem de segurança"
+  },
+  {
+   "id": "c6",
+   "en": "Follow the blueprint",
+   "pt": "Seguir a planta"
+  },
+  {
+   "id": "c7",
+   "en": "Double-check",
+   "pt": "Conferir duas vezes"
+  },
+  {
+   "id": "c8",
+   "en": "Load test",
+   "pt": "Teste de carga"
+  },
+  {
+   "id": "c9",
+   "en": "Cut corners",
+   "pt": "Fazer malfeito para economizar"
+  },
+  {
+   "id": "c10",
+   "en": "Meet the standard",
+   "pt": "Atender à norma"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "ayrton",
+   "en": "Before the walls, we have to lay the foundation.",
+   "pt": "Antes das paredes, temos que lançar os alicerces."
+  },
+  {
+   "id": "s2",
+   "who": "ayrton",
+   "en": "This column can hold the weight of forty trucks.",
+   "pt": "Esta coluna consegue suportar o peso de quarenta caminhões."
+  },
+  {
+   "id": "s3",
+   "who": "ayrton",
+   "en": "We dug for a month until we found solid rock.",
+   "pt": "Nós cavamos por um mês até encontrar rocha firme."
+  },
+  {
+   "id": "s4",
+   "who": "helena",
+   "en": "The bridge was designed to last a hundred years.",
+   "pt": "A ponte foi projetada para durar cem anos."
+  },
+  {
+   "id": "s5",
+   "who": "ayrton",
+   "en": "A good engineer never forgets the safety margin.",
+   "pt": "Um bom engenheiro nunca se esquece da margem de segurança."
+  },
+  {
+   "id": "s6",
+   "who": "miguel",
+   "en": "Did the workers follow the blueprint, Dad?",
+   "pt": "Os operários seguiram a planta, papai?"
+  },
+  {
+   "id": "s7",
+   "who": "ayrton",
+   "en": "Let's double-check every number before we build.",
+   "pt": "Vamos conferir duas vezes cada número antes de construir."
+  },
+  {
+   "id": "s8",
+   "who": "ayrton",
+   "en": "Tomorrow, the new bridge will go through a load test.",
+   "pt": "Amanhã, a ponte nova vai passar por um teste de carga."
+  },
+  {
+   "id": "s9",
+   "who": "helena",
+   "en": "If you cut corners, somebody will pay for it later.",
+   "pt": "Se você fizer malfeito para economizar, alguém vai pagar por isso depois."
+  },
+  {
+   "id": "s10",
+   "who": "ayrton",
+   "en": "If the steel doesn't meet the standard, send it back.",
+   "pt": "Se o aço não atender à norma, devolva-o."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Doze parafusos",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "helena",
+     "en": "My love, could you hang this picture on the wall?",
+     "pt": "Meu amor, você poderia pendurar este quadro na parede?"
+    },
+    {
+     "who": "ayrton",
+     "en": "Of course. First, I have to study the wall.",
+     "pt": "Claro. Primeiro, eu tenho que estudar a parede."
+    },
+    {
+     "who": "helena",
+     "en": "It only weighs two pounds, Ayrton.",
+     "pt": "Ele só pesa um quilo, Ayrton."
+    },
+    {
+     "who": "ayrton",
+     "en": "And what about the safety margin?",
+     "pt": "E a margem de segurança?"
+    },
+    {
+     "who": "miguel",
+     "en": "Mom, Dad has used twelve screws!",
+     "pt": "Mamãe, o papai usou doze parafusos!"
+    },
+    {
+     "who": "helena",
+     "en": "When the house falls down, the picture will still be there.",
+     "pt": "Quando a casa cair, o quadro ainda vai estar lá."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Chuva na ponte nova",
+  "lines": [
+   {
+    "who": "ayrton",
+    "en": "I can't sleep. It's raining hard on the new bridge.",
+    "pt": "Não consigo dormir. Está chovendo forte na ponte nova."
+   },
+   {
+    "who": "helena",
+    "en": "Did they follow the blueprint?",
+    "pt": "Eles seguiram a planta?"
+   },
+   {
+    "who": "ayrton",
+    "en": "Line by line.",
+    "pt": "Linha por linha."
+   },
+   {
+    "who": "helena",
+    "en": "And did you double-check the numbers?",
+    "pt": "E você conferiu os números duas vezes?"
+   },
+   {
+    "who": "ayrton",
+    "en": "Three times.",
+    "pt": "Três vezes."
+   },
+   {
+    "who": "helena",
+    "en": "Then it stands on solid rock. Come back to bed.",
+    "pt": "Então ela está sobre rocha firme. Volte para a cama."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Why can't Ayrton sleep?",
+    "options": [
+     "It's raining on the new bridge",
+     "The children are crying",
+     "He has lost the blueprint"
+    ],
+    "answer": "It's raining on the new bridge",
+    "lang": "pt"
+   },
+   {
+    "q": "How many times did he check the numbers?",
+    "options": [
+     "Three",
+     "Two",
+     "One"
+    ],
+    "answer": "Three",
+    "lang": "pt"
+   },
+   {
+    "q": "What does Helena think about the bridge?",
+    "options": [
+     "It's safe",
+     "It's ugly",
+     "It's too expensive"
+    ],
+    "answer": "It's safe",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "Ninguém Fotografa Alicerce",
+  "icon": "🏖️",
+  "cast": [
+   "ayrton",
+   "helena",
+   "miguel"
+  ],
+  "intro": "Um cliente rico quer uma casa na areia, de frente para o mar, pronta em quatro meses. Ayrton abriu o projeto na mesa dele. À noite, conta tudo em casa.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "ayrton",
+      "en": "I told him that the solid rock was twelve meters down. We would need three more months.",
+      "pt": "Eu disse a ele que a rocha firme estava doze metros abaixo. Precisaríamos de mais três meses."
+     },
+     {
+      "who": "helena",
+      "en": "And what was his answer?",
+      "pt": "E qual foi a resposta dele?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why did Ayrton ask for more time?",
+     "options": [
+      "To lay a good foundation",
+      "To build a swimming pool",
+      "To choose the windows"
+     ],
+     "answer": "To lay a good foundation",
+     "lang": "en",
+     "why": "Alicerce é a parte da casa que ninguém elogia."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "ayrton",
+      "en": "He said, “Nobody takes pictures of a foundation.” Then he hired someone else.",
+      "pt": "Ele disse: “Ninguém tira foto de alicerce.” E contratou outra pessoa."
+     },
+     {
+      "who": "miguel",
+      "en": "Did you get angry, Dad?",
+      "pt": "O senhor ficou bravo, papai?"
+     },
+     {
+      "who": "ayrton",
+      "en": "No. His neighbor hired me, and we dug for three months.",
+      "pt": "Não. O vizinho dele me contratou, e nós cavamos por três meses."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "As duas casas ficaram lindas e, de longe, eram iguais. Complete: “Only one of them stood on ___ rock.”",
+     "options": [
+      "solid",
+      "sold",
+      "salad"
+     ],
+     "answer": "solid",
+     "lang": "en",
+     "why": "“Solid rock” = rocha firme."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "helena",
+      "en": "In January, it rained for nine days. Do you remember?",
+      "pt": "Em janeiro, choveu por nove dias. Você se lembra?"
+     },
+     {
+      "who": "ayrton",
+      "en": "At five in the morning, the phone rang. The sand was moving.",
+      "pt": "Às cinco da manhã, o telefone tocou. A areia estava se mexendo."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Which house was in danger?",
+     "options": [
+      "The one on the sand",
+      "The one on the rock",
+      "Both of them"
+     ],
+     "answer": "The one on the sand",
+     "lang": "en",
+     "why": "A chuva, o vento e as ondas bateram nas duas."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "miguel",
+      "en": "What happened to the people?",
+      "pt": "O que aconteceu com as pessoas?"
+     },
+     {
+      "who": "ayrton",
+      "en": "They ran to the neighbor's house, and it didn't move an inch.",
+      "pt": "Eles correram para a casa do vizinho, e ela não se mexeu um centímetro."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que a tempestade mostrou?",
+     "options": [
+      "Que o que ninguém vê é o que sustenta tudo",
+      "Que casa cara nunca cai",
+      "Que o mar é mais bonito de longe"
+     ],
+     "answer": "Que o que ninguém vê é o que sustenta tudo",
+     "lang": "pt",
+     "why": "Na semana seguinte, o cliente pediu a Ayrton uma foto do alicerce."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "ayrton",
+  "ask": "Good morning! You are the new inspector, right?",
+  "askPt": "Bom dia! O senhor é o novo inspetor, certo?",
+  "model": "Yes. May I see the blueprint, please?",
+  "modelPt": "Sim. Posso ver a planta, por favor?",
+  "accept": [
+   "Yes. May I see the blueprint, please?",
+   "Good morning. How deep is the foundation?",
+   "Yes, sir. When is the load test?",
+   "Good morning, sir. Let's begin."
+  ],
+  "turns": [
+   {
+    "ask": "Here it is. The columns go down to solid rock.",
+    "askPt": "Aqui está. As colunas descem até a rocha firme.",
+    "model": "How much weight can they hold?",
+    "modelPt": "Quanto peso elas conseguem suportar?",
+    "accept": [
+     "How much weight can they hold?",
+     "What is the safety margin?",
+     "Did you double-check the numbers?",
+     "Very good. And the steel?"
+    ]
+   },
+   {
+    "ask": "Three times more than they need to. Is there anything else?",
+    "askPt": "Três vezes mais do que precisam. Mais alguma coisa?",
+    "model": "No. I can see that you don't cut corners.",
+    "modelPt": "Não. Vejo que o senhor não faz nada malfeito.",
+    "accept": [
+     "No. I can see that you don't cut corners.",
+     "Yes. Does the steel meet the standard?",
+     "It was designed to last. Congratulations!",
+     "I would like to check one number."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w116",
+ "tips": [
+  "silent",
+  "final_consonant",
+  "s_cluster"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que cuida do alicerce, mesmo que ninguém o fotografe.",
+  "presupposition": "Quando quiserem apressar você, uma imagem vai surgir: a casa sobre a rocha.",
+  "futurePacing": [
+   "Imagine uma casa numa noite de vento.",
+   "Lá embaixo, onde ninguém vê, a pedra segura tudo.",
+   "Perceba o que, na sua vida, faz esse papel."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Sobre a rocha",
+   "objective": "Falar de obra, de peso e de alicerce.",
+   "intro": "Quando você concluir esta lição, vai ter vocabulário firme para explicar como as coisas ficam de pé.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "A worker wants to use cheap steel to save money. What do you say?",
+     "options": [
+      "We don't cut corners here.",
+      "We don't cut bread here.",
+      "We can't turn the corner here."
+     ],
+     "answer": "We don't cut corners here.",
+     "explain": "“Cut corners” = fazer malfeito para economizar.",
+     "speak": "We don't cut corners here."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "The plan says one thing, and the wall says another. What went wrong?",
+     "options": [
+      "Nobody followed the blueprint.",
+      "Nobody closed the window.",
+      "Somebody double-checked the numbers."
+     ],
+     "answer": "Nobody followed the blueprint.",
+     "explain": "“Blueprint” = planta, projeto.",
+     "speak": "Nobody followed the blueprint."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Sem atalhos",
+   "objective": "Conferir, testar e atender à norma.",
+   "intro": "Quando alguém propuser um atalho, você vai responder com calma: “We don't cut corners here.”",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Falar com precisão",
+     "body": "designed to + verbo = projetado para: designed to last.\nable to = capaz de: able to hold forty tons.\nmade of + material = feito de: made of steel.\ntwice as strong as = duas vezes mais forte que.\ncut corners = fazer malfeito para poupar tempo ou dinheiro.",
+     "examples": [
+      "s1",
+      "s2",
+      "s4"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "lay",
+     "options": [
+      "lay",
+      "lie",
+      "late"
+     ],
+     "explain": "“Lay” = assentar, lançar. “Lie” é deitar-se ou mentir."
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "weight",
+     "options": [
+      "weight",
+      "height",
+      "width"
+     ],
+     "explain": "“Weight” = peso. “Height” é altura; “width”, largura."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "last",
+     "options": [
+      "last",
+      "lost",
+      "least"
+     ],
+     "explain": "“Last” também é verbo: durar."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Chuva na ponte nova",
+   "objective": "Reconhecer no ouvido as expressões que você já viu.",
+   "intro": "Quando a primeira frase conhecida aparecer, o resto da conversa vai se abrir para você.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s6"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Doze parafusos",
+   "objective": "Entrar na conversa e montar as falas principais.",
+   "intro": "Quando as palavras surgirem uma a uma, deixe a melodia da frase guiar você.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Treinar os sons difíceis e manter uma conversa curta.",
+   "intro": "Quando a boca aprender o caminho, a frase vai sair inteira, sem esforço.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Height” e “weight” se escrevem parecido e enganam: “height” é “ráit”, “weight” é “uêit”.",
+     "tip": "silent"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "Ninguém Fotografa Alicerce",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "How strong should a bridge be?",
+     "options": [
+      "Stronger than it needs to be",
+      "As weak as possible",
+      "Strong enough for one bicycle"
+     ],
+     "answer": "Stronger than it needs to be",
+     "explain": "Essa folga se chama “safety margin”.",
+     "speak": "Stronger than it needs to be"
+    },
+    {
+     "kind": "fill",
+     "ref": "s10",
+     "blank": "meet",
+     "options": [
+      "meet",
+      "meat",
+      "met"
+     ],
+     "explain": "“Doesn't” + verbo na forma simples: “meet the standard”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s9"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

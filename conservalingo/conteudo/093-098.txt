@@ -1,0 +1,443 @@
+# Bloco 93–98: Estratégia, cadeias, inovação, mediação, parcerias e crescimento; conectores formais e dedução (José, Beatriz, Arthur, Cecília, Flávia, Rafael) — B2
+
+=== 93 | w121 | th_voiced final_consonant r_sound
+G Conectores formais: however, therefore, in order to, rather than.
+c In order to grow | Para crescer
+c Focus on | Concentrar-se em
+c Rather than | Em vez de
+c A long-term view | Uma visão de longo prazo
+c Gain an advantage | Ganhar vantagem
+c Know your customer | Conhecer o cliente
+c Adapt to change | Adaptar-se às mudanças
+c However | No entanto
+c Therefore | Portanto
+c What sets us apart | O que nos diferencia
+s jose In order to grow, we have to choose well. | Para crescer, temos que escolher bem.
+s beatriz Focus on what you do best. | Concentre-se no que você faz de melhor.
+s jose We repair old chairs rather than replace them. | Nós consertamos cadeiras velhas em vez de trocá-las.
+s beatriz A family business needs a long-term view. | Uma empresa de família precisa de uma visão de longo prazo.
+s jose You won't gain an advantage by copying others. | Você não vai ganhar vantagem copiando os outros.
+s beatriz Know your customer before you design the chair. | Conheça o cliente antes de desenhar a cadeira.
+s jose We adapt to change, but we don't change our values. | Nós nos adaptamos às mudanças, mas não mudamos os nossos valores.
+s jose Sales are good. However, our costs are going up. | As vendas estão boas. No entanto, os nossos custos estão subindo.
+s beatriz The wood arrived late. Therefore, we will deliver on Monday. | A madeira chegou atrasada. Portanto, vamos entregar na segunda.
+s jose Many stores sell chairs. Quality is what sets us apart. | Muitas lojas vendem cadeiras. A qualidade é o que nos diferencia.
+N Conectores de peso | however = no entanto: It's expensive. However, it lasts. // therefore = portanto: It lasts. Therefore, it's a good deal. // in order to + verbo = para: in order to grow. // rather than = em vez de: repair rather than replace. // No começo da frase, “However” e “Therefore” pedem vírgula.
+f 8 However / Because / Unless | Contraste: “However” = no entanto.
+f 9 Therefore / Although / Unless | Conclusão: “Therefore” = portanto.
+f 3 rather / better / other | “Rather than” = em vez de.
+f 1 order / other / offer | “In order to” = para, a fim de.
+x “It's expensive.” “It lasts for thirty years.” Which word joins these two ideas as a contrast? | *However | Therefore | Because | O segundo fato surpreende o primeiro: “However”.
+x You are opening a business. What should you learn first? | *What your customers need | How to copy the neighbor | How to buy a bigger desk | “Know your customer” = conheça o seu cliente.
+x Which sentence shows a long-term view? | *We are planting trees for chairs in thirty years. | Let's sell everything today and leave tomorrow. | We never think about next month. | “A long-term view” = uma visão de longo prazo.
+P “Therefore” começa com a língua entre os dentes e a força na primeira parte: “DHÉR-fór”. | th_voiced
+T1 No entanto, portanto | Ligar ideias como quem conduz uma reunião. | Quando você concluir esta lição, as suas frases em inglês vão andar de mãos dadas.
+T2 O que nos diferencia | Falar de clientes, de mudança e de vantagem. | Quando perguntarem o que você tem de especial, a resposta vai estar na ponta da língua.
+D Restaurante Cecília
+cecilia: Welcome to my restaurant! Today we have soup. | Bem-vindos ao meu restaurante! Hoje nós temos sopa.
+jose: What kind of soup, sweetheart? | Sopa de quê, minha querida?
+cecilia: Water. | De água.
+arthur: Dad, what sets this restaurant apart? | Papai, o que diferencia este restaurante?
+beatriz: The price. One soup costs one hug. | O preço. Uma sopa custa um abraço.
+jose: Then I'll have three soups, please! | Então eu quero três sopas, por favor!
+L A cadeira do concorrente
+jose: The new store sells chairs for half our price. | A loja nova vende cadeiras pela metade do nosso preço.
+beatriz: Have you seen one of those chairs? | Você já viu uma dessas cadeiras?
+jose: I bought one and sat down on it. | Eu comprei uma e me sentei nela.
+beatriz: And how was it? | E como foi?
+jose: I'm calling you from the floor. | Eu estou ligando para você do chão.
+beatriz: Then we won't change our price, my love. | Então não vamos mudar o nosso preço, meu amor.
+? What does the new store sell? | *Cheap chairs | Expensive tables | Old wood
+? What happened to José? | *The chair broke under him | He lost his phone | He bought ten chairs
+? What will they do about their price? | *Keep it | Cut it in half | Double it
+H 🚣 Duzentas Cadeiras e um Rio | Sábado de casamento. Duzentas cadeiras têm que chegar à capela até as quatro da tarde. O plano de entrega tem doze páginas. Às nove da manhã, a chuva levou a estrada.
+jose: Page three says, “Take the main road.” There is no main road anymore! | A página três diz: “Siga pela estrada principal.” Não existe mais estrada principal!
+beatriz: Then the plan is worthless. Thank God we planned so much. | Então o plano não vale nada. Graças a Deus, nós planejamos tanto.
+!de What is the problem? | *The road is gone | The chairs are broken | The bride has changed her mind | Doze páginas, e nenhuma falava de dilúvio.
+arthur: But Mom, you just said that the plan is worthless! | Mas, mamãe, a senhora acabou de dizer que o plano não vale nada!
+beatriz: The paper is. But now we know every street, every driver, and every phone number. | O papel, sim. Mas agora nós conhecemos cada rua, cada motorista e cada telefone.
+!m O que Beatriz quer dizer? | *Que o plano passa, mas o preparo fica | Que planejar é perder tempo | Que o casamento não tem importância | Planos não valem nada, mas planejar é tudo.
+jose: On page nine, I wrote down the name of a fisherman. He has four boats! | Na página nove, eu anotei o nome de um pescador. Ele tem quatro barcos!
+!ce Complete a decisão de José: “Let's take the river ___ than the road.” | *rather | better | other | “Rather than” = em vez de.
+cecilia: Daddy, the chairs are swimming! | Papai, as cadeiras estão nadando!
+arthur: They're crossing the river, Cecília! Look, the bride is clapping! | Elas estão atravessando o rio, Cecília! Olhe, a noiva está batendo palmas!
+!de How did the chairs get to the wedding? | *By boat | By truck | By plane | Às três e quarenta, a última cadeira secava ao sol.
+R jose Good morning. Our sales are down. What do you suggest? | Bom dia. As nossas vendas caíram. O que você sugere?
+> I think we should focus on quality. | Eu acho que deveríamos nos concentrar na qualidade. | In order to grow, we need new customers. ; Let's talk to our customers first. ; We need a long-term view, sir.
++ But the new store sells for half our price. | Mas a loja nova vende pela metade do nosso preço.
+> Yes. However, their chairs don't last. | Sim. No entanto, as cadeiras deles não duram. | Quality is what sets us apart. ; We can repair rather than replace. ; Therefore, we have to show the difference.
++ I like that. Where do we start? | Gostei disso. Por onde começamos?
+> Let's visit ten customers this week. | Vamos visitar dez clientes esta semana. | Let's write a simple plan. ; Let's ask them what they need. ; We can start with the workers' ideas.
+I Você é o tipo de pessoa que prepara muito e se apega pouco ao papel.
+J Quando um plano falhar, a sua mente vai abrir sozinha na página nove.
+F Imagine duzentas cadeiras atravessando um rio, ao sol. | Cada uma amarrada por alguém que sabia dar nó. | Perceba que o preparo de ontem é o que chamam de sorte hoje.
+
+=== 94 | w62 | silent final_consonant s_cluster
+G Dedução: must be (só pode ser), can't be (não pode ser), might be (talvez seja).
+c Supply chain | Cadeia de suprimentos
+c Raw material | Matéria-prima
+c It must be | Só pode ser
+c It can't be | Não pode ser
+c It might be | Talvez seja
+c Out of stock | Em falta no estoque
+c Run smoothly | Correr sem problemas
+c The weakest link | O elo mais fraco
+c Rely on | Contar com, depender de
+c Along the way | Ao longo do caminho
+s flavia One late truck can stop the whole supply chain. | Um caminhão atrasado pode parar a cadeia de suprimentos inteira.
+s jose Good wood is our most important raw material. | Boa madeira é a nossa matéria-prima mais importante.
+s rafael The truck left at six, so it must be close. | O caminhão saiu às seis, então só pode estar perto.
+s jose Lost? It can't be! I put it here myself. | Perdido? Não pode ser! Eu mesmo pus aqui.
+s flavia Call the port again, because it might be there. | Ligue para o porto de novo, porque talvez esteja lá.
+s beatriz I'm sorry, but that fabric is out of stock. | Sinto muito, mas esse tecido está em falta no estoque.
+s flavia When everyone talks, things run smoothly. | Quando todos conversam, as coisas correm sem problemas.
+s rafael A chain is only as strong as the weakest link. | Uma corrente só é forte como o elo mais fraco.
+s jose We rely on people we have never met. | Nós contamos com pessoas que nunca vimos.
+s beatriz Many hands touch a chair along the way. | Muitas mãos tocam uma cadeira ao longo do caminho.
+N A escada da certeza | must be = só pode ser (quase certeza): He must be tired. // can't be = não pode ser (certeza do contrário): It can't be true. // might be, could be = talvez seja: It might be at the port. // Cuidado: “must not” é proibição, e não dedução.
+f 3 must / can't / would | Quase certeza: “it must be close”.
+f 9 on / with / in | “Rely on” = contar com. Em inglês, com “on”.
+f 8 link / ring / line | “The weakest link” = o elo mais fraco.
+f 5 might / must not / can't | Talvez: “it might be there”.
+x The lights are on, and you can hear music inside. What do you think? | *Somebody must be at home. | Nobody can be at home. | Somebody can't be at home. | “Must be” = só pode estar.
+x Your package left a faraway city only an hour ago. Is it here already? | *It can't be here yet. | It must be here already. | It must not be small. | “Can't be” = não pode estar.
+x You have no idea where the driver is. Which sentence is honest? | *He might be on the old road. | He must be on the old road. | He can't be on the old road. | “Might” = talvez.
+P “Might” tem o “gh” mudo: “máit”. Rima com “right”, “light” e “night”. | silent
+T1 Só pode ser | Deduzir com mais ou menos certeza. | Quando você concluir esta lição, vai pensar como detetive, e em inglês.
+T2 Do começo ao fim da corrente | Falar de estoque, de entrega e de confiança. | Quando algo atrasar, você vai saber perguntar em que elo da corrente parou.
+D O rato de sapato
+arthur: Someone ate the cake! It must be a mouse. | Alguém comeu o bolo! Só pode ser um rato.
+beatriz: It can't be a mouse. The cake was on the top shelf. | Não pode ser um rato. O bolo estava na prateleira de cima.
+cecilia: It might be a very tall mouse. | Talvez seja um rato muito alto.
+arthur: And he wears shoes! Look at the floor! | E ele usa sapato! Olhe o chão!
+beatriz: José, why are you hiding your feet? | José, por que você está escondendo os pés?
+jose: I believe the mouse is very sorry. | Eu acredito que o rato está muito arrependido.
+L O motorista das quatro da manhã
+flavia: The container hasn't arrived, and the ship leaves tonight. | O contêiner não chegou, e o navio sai hoje à noite.
+rafael: It left the farm yesterday, so it must be near the port. | Ele saiu da fazenda ontem, então só pode estar perto do porto.
+flavia: The driver isn't answering. He might be asleep. | O motorista não está atendendo. Talvez esteja dormindo.
+rafael: It can't be that. He never sleeps before a delivery. | Não pode ser isso. Ele nunca dorme antes de uma entrega.
+flavia: Wait! He has just sent me a picture. | Espere! Ele acabou de me mandar uma foto.
+rafael: Look! He has been first in line since four in the morning. | Olhe! Ele é o primeiro da fila desde as quatro da manhã.
+? When does the ship leave? | *Tonight | Tomorrow | At four in the morning
+? What does Flávia think about the driver at first? | *He might be asleep | He must be a thief | He can't be alone
+? Where is the driver? | *At the port, first in line | At home, in bed | Still on the farm
+H ✏️ Ninguém Sabe Fazer um Lápis | Cecília quebrou a ponta do lápis e fez uma pergunta simples na hora do jantar: quem fez isto? José, que passou a vida fazendo móveis, achou que sabia a resposta.
+cecilia: Daddy, can you make a pencil? | Papai, o senhor sabe fazer um lápis?
+jose: Of course I can. It's just a little piece of wood. | Claro que sei. É só um pedacinho de madeira.
+!de What does José think at first? | *Making a pencil is easy | Pencils grow on trees | Cecília should use a pen | Trinta anos de marcenaria, e um lápis pela frente.
+arthur: And the black part, Dad? | E a parte preta, papai?
+jose: It must be from a mine, maybe on the other side of the world. | Só pode vir de uma mina, talvez do outro lado do mundo.
+beatriz: The paint, the metal, the eraser: each one comes from a different place. | A tinta, o metal, a borracha: cada coisa vem de um lugar diferente.
+!ce José para de mastigar. Complete: “I can't make a pencil? It ___ be true!” | *can't | must | might | “It can't be true” = não pode ser verdade.
+arthur: So who knows how to make the whole thing? | Então quem sabe fazer a coisa toda?
+jose: Nobody. Thousands of people work together, and they have never met. | Ninguém. Milhares de pessoas trabalham juntas, e elas nunca se viram.
+!de Who can make a pencil alone? | *Nobody | José | The owner of the store | Em 1958, Leonard Read escreveu a “autobiografia” de um lápis para mostrar isso.
+cecilia: Are they all friends? | Eles são todos amigos?
+beatriz: They don't even speak the same language. But each one does his part well. | Eles nem falam a mesma língua. Mas cada um faz bem a sua parte.
+!m Por que esse lápis é quase um milagre? | *Porque é feito por milhares de desconhecidos que confiam uns nos outros | Porque escreve sozinho | Porque custou muito caro | Onde as pessoas são livres para trabalhar e trocar, até um lápis é obra de uma multidão.
+R flavia Good morning. Our seeds haven't arrived. What could be the problem? | Bom dia. As nossas sementes não chegaram. Qual pode ser o problema?
+> They must be on the road, ma'am. | Elas só podem estar na estrada, senhora. | The truck might be late. ; They can't be lost. I saw them leave. ; Let me check with the driver.
++ We rely on you. Can you find out? | Nós contamos com você. Pode descobrir?
+> Of course. I'll call the driver right now. | Claro. Vou ligar para o motorista agora mesmo. | I'll keep you informed. ; Give me ten minutes, please. ; I have already sent a message.
++ Thank you. And what if the product is out of stock? | Obrigada. E se o produto estiver em falta no estoque?
+> Then I'll find another farm along the way. | Então eu encontro outra fazenda ao longo do caminho. | We have a backup plan. ; It can't be. I counted the bags. ; Then we'll send you a better one.
+I Você é o tipo de pessoa que agradece às mãos que nunca viu.
+J Ao pegar um objeto simples, vai lhe ocorrer uma pergunta: “How many people made this?”
+F Segure um lápis na imaginação. | Siga a madeira até a floresta, e o grafite até a mina. | Perceba quanta gente está, agora, na sua mão.
+
+=== 95 | w122 | r_sound final_consonant ae_sound
+G Deduzir o passado: must have, can't have, might have + particípio.
+c Ahead of its time | À frente do seu tempo
+c He must have forgotten | Ele deve ter esquecido
+c They can't have seen it | Eles não podem ter visto
+c It might have worked | Talvez tivesse funcionado
+c Test it first | Testar primeiro
+c Unintended consequences | Consequências não intencionais
+c Replace people | Substituir pessoas
+c Serve a purpose | Servir a um propósito
+c Turn back | Dar meia-volta
+c Real progress | Progresso de verdade
+s beatriz The first bicycle was ahead of its time. | A primeira bicicleta estava à frente do seu tempo.
+s jose He isn't here. He must have forgotten the meeting. | Ele não está aqui. Deve ter esquecido a reunião.
+s beatriz The sign was very small. They can't have seen it. | A placa era muito pequena. Eles não podem ter visto.
+s rafael It might have worked with better weather. | Talvez tivesse funcionado com um tempo melhor.
+s flavia It looks wonderful, but test it first. | Parece maravilhoso, mas teste primeiro.
+s flavia Every new tool has unintended consequences. | Toda ferramenta nova tem consequências não intencionais.
+s jose A machine can help, but it shouldn't replace people. | Uma máquina pode ajudar, mas não deveria substituir pessoas.
+s beatriz Even a beautiful chair has to serve a purpose. | Até uma cadeira bonita tem que servir a um propósito.
+s rafael If you're on the wrong road, turn back. | Se você está na estrada errada, dê meia-volta.
+s jose Real progress makes families stronger. | Progresso de verdade deixa as famílias mais fortes.
+N Deduzir o que já passou | must have + particípio = deve ter: He must have forgotten. // can't have + particípio = não pode ter: She can't have said that. // might have + particípio = talvez tenha: They might have left. // Não confunda: should have = deveria ter (conselho atrasado); must have = deve ter (dedução).
+f 2 have forgotten / has forgotten / forgot | “Must” + have + particípio. Sempre “have”, mesmo com “he”.
+f 3 seen / saw / see | “Can't have” + particípio: “seen”.
+f 8 purpose / porpoise / propose | “Purpose” = propósito. “Porpoise” é um primo do golfinho!
+f 4 worked / work / working | “Might have” + particípio: “worked”.
+x The street is wet, but the sky is blue. What do you think? | *It must have rained. | It must rain tomorrow. | It can't have rained. | “Must have rained” = deve ter chovido.
+x Your partner always calls. Today he hasn't called. What do you think? | *He might have lost his phone. | He should lose his phone. | He loses his phone. | “Might have” = talvez tenha.
+x You took the wrong road an hour ago. What is real progress now? | *Turning back | Driving faster | Painting the car | Quem dá meia-volta primeiro é quem mais avança.
+P “Purpose” tem a força no começo: “PÂR-pâs”. Se a força for para o fim, vira “propose”. | r_sound
+T1 Deve ter sido | Deduzir o que aconteceu. | Quando você concluir esta lição, vai conseguir reconstruir uma cena só pelas pistas.
+T2 Para que serve? | Falar de invenções e do seu propósito. | Quando lhe mostrarem uma novidade, a sua primeira pergunta vai ser: “What is it for?”
+D A cadeira que fala
+jose: This chair is ahead of its time. It talks! | Esta cadeira está à frente do seu tempo. Ela fala!
+beatriz: Why does a chair need to talk? | Por que uma cadeira precisa falar?
+arthur: It says, “You have been sitting for ten minutes. Go back to work.” | Ela diz: “Você está sentado há dez minutos. Volte ao trabalho.”
+beatriz: José, who programmed this thing? | José, quem programou essa coisa?
+jose: It must have been my mother. | Só pode ter sido a minha mãe.
+cecilia: I like my old chair. It knows how to listen. | Eu gosto da minha cadeira velha. Ela sabe escutar.
+L O robô e as flores
+beatriz: The robot can paint a hundred chairs a day. | O robô consegue pintar cem cadeiras por dia.
+jose: And what will our five painters do? | E o que os nossos cinco pintores vão fazer?
+beatriz: I asked them, and their idea was better than mine. | Eu perguntei a eles, e a ideia deles era melhor do que a minha.
+jose: Really? What is it? | É mesmo? Qual é?
+beatriz: The robot does the white paint, and they paint flowers by hand. | O robô faz a pintura branca, e eles pintam flores à mão.
+jose: Then we will need a sixth painter! | Então vamos precisar de um sexto pintor!
+? How many chairs can the robot paint a day? | *One hundred | Five | One thousand
+? Who had the best idea? | *The painters | Beatriz | The robot
+? What will the painters do now? | *Paint flowers by hand | Look for another job | Clean the robot
+H 🚗 A Invenção que Ninguém Vendeu | Antes de ligar o carro, José confere os cintos. Cecília reclama que está apertado. Então ele conta de onde veio aquela faixa.
+jose: In 1959, a Swedish engineer named Nils Bohlin designed this belt. | Em 1959, um engenheiro sueco chamado Nils Bohlin projetou este cinto.
+arthur: What did people use before that? | O que as pessoas usavam antes disso?
+jose: Nothing, or a simple belt that could hurt them. | Nada, ou um cinto simples que podia machucá-las.
+!de Why was the new belt better? | *It protected people without hurting them | It was made of gold | It came in many colors | Antes disso, ele projetava assentos ejetáveis para aviões. Sabia o que um corpo aguenta.
+arthur: His company must have made a fortune! | A empresa dele deve ter ganhado uma fortuna!
+jose: It could have. Every car in the world needed that belt. | Poderia ter ganhado. Todos os carros do mundo precisavam daquele cinto.
+!m O que você acha que a empresa fez? | *Deixou que todos usassem a ideia | Guardou a ideia num cofre | Vendeu a ideia a um só cliente | A Volvo abriu a patente até para os concorrentes.
+beatriz: They decided that some ideas are too important to keep. | Eles decidiram que certas ideias são importantes demais para guardar.
+cecilia: Did they give it to our car, too? | Eles deram para o nosso carro também?
+!ce Complete: “Yes. That belt must ___ saved more than a million people.” | *have | had | has | “Must” + have + particípio = deve ter salvado.
+jose: Real progress isn't only what you invent. It's what you do with it. | Progresso de verdade não é só o que você inventa. É o que você faz com isso.
+cecilia: Daddy, make it tighter, please. | Papai, aperte mais, por favor.
+!de Why does Cecília want a tighter belt now? | *She understands what it is for | She is cold | She wants to sleep | Clique. Agora, sim, José liga o carro.
+R beatriz We want to buy a machine that does everything. What do you think? | Nós queremos comprar uma máquina que faz tudo. O que você acha?
+> It looks great, but let's test it first. | Parece ótima, mas vamos testar primeiro. | Does it serve a purpose? ; Will it replace people, ma'am? ; It must have cost a fortune.
++ Good point. The last one broke in a week. What do you think happened? | Bem lembrado. A última quebrou numa semana. O que você acha que aconteceu?
+> Someone must have used it the wrong way. | Alguém deve tê-la usado do jeito errado. | It might have been the electricity. ; It can't have been the workers. ; We should have tested it first.
++ And how will we know if this one is real progress? | E como vamos saber se esta é um progresso de verdade?
+> We will see if it helps our workers. | Vamos ver se ela ajuda os nossos funcionários. | Let's ask the workers. ; If it isn't, we turn back. ; We have to think about the consequences.
+I Você é o tipo de pessoa que pergunta para que serve antes de perguntar quanto custa.
+J Quando perceber que errou o caminho, dar meia-volta vai lhe parecer um avanço.
+F Ouça, na memória, o clique de um cinto de segurança. | Pense em alguém que podia ter ficado rico com esse som. | Perceba que ele preferiu que todos chegassem em casa.
+
+=== 96 | w38 | r_sound th_voiced final_consonant
+G Perguntas delicadas: Could you tell me what you need?; on behalf of; nevertheless.
+c On behalf of | Em nome de
+c Reach an agreement | Chegar a um acordo
+c Both parties | Ambas as partes
+c In the meantime | Enquanto isso
+c Give in | Ceder
+c Clear the air | Desfazer o mal-estar
+c What matters most | O que mais importa
+c A win-win solution | Uma solução boa para todos
+c Put yourself in his shoes | Pôr-se no lugar dele
+c Bury the hatchet | Fazer as pazes
+s beatriz I speak on behalf of the whole family. | Eu falo em nome da família inteira.
+s jose It took us all night to reach an agreement. | Nós levamos a noite toda para chegar a um acordo.
+s beatriz Both parties have to sign on this line. | Ambas as partes têm que assinar nesta linha.
+s flavia In the meantime, nobody should cut the trees. | Enquanto isso, ninguém deveria cortar as árvores.
+s rafael He won't give in, and neither will his brother. | Ele não vai ceder, nem o irmão dele.
+s beatriz Let's sit down together and clear the air. | Vamos nos sentar juntos e desfazer o mal-estar.
+s flavia Ask them what matters most to each one. | Pergunte a eles o que mais importa para cada um.
+s jose Be patient. There must be a win-win solution. | Tenha paciência. Deve haver uma solução boa para todos.
+s beatriz Before you judge him, put yourself in his shoes. | Antes de julgá-lo, ponha-se no lugar dele.
+s rafael After twenty years, they decided to bury the hatchet. | Depois de vinte anos, eles decidiram fazer as pazes.
+N Perguntas delicadas | Could you tell me + frase na ordem normal: Could you tell me what you need? (e não “what do you need”). // I wonder if = será que: I wonder if we could talk. // on behalf of = em nome de. // nevertheless = mesmo assim: He was angry. Nevertheless, he listened.
+f 1 behalf / belief / behave | “On behalf of” = em nome de.
+f 5 give / live / drive | “Give in” = ceder.
+f 9 shoes / shows / shirts | “In his shoes” = no lugar dele. Em inglês, calça-se o sapato do outro.
+f 2 reach / reached / reaching | “To” + verbo: “to reach an agreement”.
+x How do you ask politely? | *Could you tell me what you need? | Could you tell me what do you need? | Tell me what you need, now! | Depois de “tell me what”, a frase volta à ordem normal.
+x Two brothers haven't spoken for years. What does a peacemaker say? | *Let's clear the air. | Let's clean the car. | Let's clear the table. | “Clear the air” = desfazer o mal-estar.
+x Both sides are happy with the deal. What have they found? | *A win-win solution | The weakest link | A broken promise | “Win-win” = todos ganham.
+P “Bury” não é “biúri”: é “béri”, igual a “berry”. | r_sound
+T1 Em nome de | Falar por alguém e aproximar dois lados. | Quando você concluir esta lição, vai saber entrar numa briga pela porta da paz.
+T2 No sapato do outro | Perguntar com delicadeza o que cada um quer. | Quando dois amigos discutirem, a pergunta certa vai chegar até você.
+D O urso da fronteira
+arthur: She is on my side of the car! | Ela está do meu lado do carro!
+cecilia: His elbow is in my house! | O cotovelo dele está na minha casa!
+beatriz: On behalf of this family, I propose a border. | Em nome desta família, eu proponho uma fronteira.
+jose: The big bear will sit in the middle. | O urso grande vai se sentar no meio.
+arthur: Good. Both parties agree. | Ótimo. Ambas as partes concordam.
+cecilia: The bear is on my side! | O urso está do meu lado!
+L A cafeteira da discórdia
+beatriz: The night team and the day team aren't speaking. | A equipe da noite e a equipe do dia não estão se falando.
+jose: What are they fighting about? | Por que eles estão brigando?
+beatriz: The coffee machine. Each team says that the other one leaves it dirty. | Por causa da cafeteira. Cada equipe diz que a outra a deixa suja.
+jose: They are both right. I have seen it. | As duas têm razão. Eu já vi.
+beatriz: So what do we do? | Então o que nós fazemos?
+jose: Tomorrow, I'm going to wash it myself, in front of everyone. | Amanhã, eu mesmo vou lavá-la, na frente de todos.
+? What are the teams fighting about? | *A coffee machine | Their salaries | A parking space
+? Who is right, according to José? | *Both teams | The night team | Nobody
+? What is José going to do? | *Wash the machine himself | Buy a new machine | Fire the night team
+H 🍊 A Laranjeira da Cerca | Dois irmãos, duas fazendas e uma laranjeira enorme, bem na divisa. Faz vinte anos que eles não se falam por causa dela. Flávia foi chamada para mediar.
+rafael: The older brother says that the tree is his. The younger one says the same. | O irmão mais velho diz que a árvore é dele. O mais novo diz a mesma coisa.
+flavia: In twenty years, nobody has asked them the most important question. | Em vinte anos, ninguém fez a eles a pergunta mais importante.
+!m Qual você acha que é a pergunta? | *Para que cada um quer a árvore | Quantos anos tem a árvore | Qual dos dois é o mais forte | Quem briga pela coisa se esquece do motivo.
+flavia: So I asked, “Could you tell me what you need the tree for?” | Então eu perguntei: “Poderiam me dizer para que precisam da árvore?”
+rafael: The older one wants the oranges for his store. | O mais velho quer as laranjas para a venda dele.
+flavia: And the younger one keeps bees. He only wants the flowers! | E o mais novo cria abelhas. Ele só quer as flores!
+!de What does the younger brother want? | *The flowers | The oranges | The wood | Vinte anos de briga, e eles nem queriam a mesma coisa.
+rafael: The flowers come first, and the fruit comes later. | As flores vêm primeiro, e os frutos vêm depois.
+flavia: And the more bees there are, the more oranges they will have. | E quanto mais abelhas houver, mais laranjas eles vão ter.
+!ce Complete: “Gentlemen, this is a win-win ___.” | *solution | station | question | “A win-win solution” = uma solução boa para todos.
+rafael: They looked at each other for a long time, and then they shook hands. | Eles se olharam por um longo tempo, e então apertaram as mãos.
+flavia: This morning, someone left a jar on our porch: orange honey. | Hoje de manhã, alguém deixou um pote na nossa varanda: mel de laranjeira.
+!de Who must have left the jar? | *The two brothers | The bees | A lost driver | Bem-aventurados os pacificadores.
+R rafael My neighbor has built a fence on my land! | O meu vizinho construiu uma cerca na minha terra!
+> I understand. Could you tell me what happened? | Eu entendo. O senhor poderia me dizer o que aconteceu? | I'm sorry to hear that. ; Let's sit down and clear the air. ; What matters most to you, sir?
++ I just want my path to the river back. | Eu só quero de volta o meu caminho até o rio.
+> So the fence could stay, with a gate. | Então a cerca poderia ficar, com um portão. | Put yourself in his shoes for a moment. ; Have you told him that? ; In the meantime, let's talk to him.
++ A gate! I hadn't thought of that. And if he says no? | Um portão! Eu não tinha pensado nisso. E se ele disser não?
+> Then I'll speak to him on behalf of your family. | Então eu falo com ele em nome da sua família. | There must be a win-win solution. ; Both parties have to give in a little. ; He won't. He must miss you, too.
+I Você é o tipo de pessoa que faz a pergunta que ninguém fez.
+J Quando dois amigos brigarem, uma curiosidade boa vai surgir: “What matters most to each one?”
+F Imagine uma laranjeira no meio de uma cerca. | De um lado, abelhas. Do outro, cestos de frutas. | Perceba que a cerca já não separa ninguém.
+
+=== 97 | w123 | s_cluster silent final_consonant
+G Verbo com a preposição certa: count on, believe in, stand by, let down.
+c Count on me | Conte comigo
+c Stand by your word | Honrar a palavra dada
+c Build trust | Construir confiança
+c Behind my back | Pelas minhas costas
+c Through thick and thin | Nos bons e nos maus momentos
+c Your end of the deal | A sua parte do acordo
+c A track record | Um histórico
+c The benefit of the doubt | O benefício da dúvida
+c Let me down | Deixar-me na mão
+c Worth more than gold | Valer mais do que ouro
+s jose If you need a truck, count on me. | Se você precisar de um caminhão, conte comigo.
+s rafael Stand by your word, even when it costs you. | Honre a palavra dada, mesmo quando lhe custar.
+s beatriz It takes years to build trust and minutes to lose it. | Leva anos para construir confiança e minutos para perdê-la.
+s jose He never says anything behind my back. | Ele nunca diz nada pelas minhas costas.
+s flavia They have been partners through thick and thin. | Eles são sócios nos bons e nos maus momentos.
+s rafael You keep your end of the deal, and I'll keep mine. | Você cumpre a sua parte do acordo, e eu cumpro a minha.
+s flavia This company has a track record of thirty years. | Esta empresa tem um histórico de trinta anos.
+s beatriz He has always been honest, so give him the benefit of the doubt. | Ele sempre foi honesto, então dê a ele o benefício da dúvida.
+s jose In all these years, he has never let me down. | Em todos estes anos, ele nunca me deixou na mão.
+s flavia A good name is worth more than gold. | Um bom nome vale mais do que ouro.
+N Cada verbo com o seu par | count on, rely on, depend on = contar com, depender de. // believe in, trust in = acreditar em, confiar em. // stand by = ficar ao lado de, honrar: stand by a friend, stand by your word. // let + pessoa + down = deixar na mão: Don't let me down.
+f 1 on / with / in | “Count on” = contar com. Em inglês, nunca “count with”.
+f 4 back / bag / neck | “Behind my back” = pelas minhas costas.
+f 8 doubt / debt / duty | “The benefit of the doubt” = o benefício da dúvida.
+f 9 down / done / town | “Let me down” = me deixar na mão.
+x How do you say “Conte comigo”? | *Count on me. | Count with me. | Count to me. | “Count on” = contar com.
+x Your partner made one mistake in thirty years. What do you do? | *I give him the benefit of the doubt. | I talk about it behind his back. | I let him down, too. | Trinta anos pesam mais do que um dia.
+x You have to choose a company. Which one do you choose? | *The one with a good track record | The one with the loudest music | The one that never answers the phone | “A track record” = um histórico.
+P “Trust” não tem “i” em lugar nenhum: “trâst”. E o plural “trusts” é um bom exercício. | s_cluster
+T1 Conte comigo | Falar de confiança e de palavra dada. | Quando você concluir esta lição, um “count on me” seu vai valer como assinatura.
+T2 Nos bons e nos maus momentos | Falar de quem fica. | Quando perguntarem por alguém ausente, você vai saber o que dizer.
+D O teste da confiança
+arthur: Dad, close your eyes and fall back. I'll catch you! | Papai, feche os olhos e caia para trás. Eu seguro o senhor!
+jose: Son, I weigh two hundred pounds. | Filho, eu peso noventa quilos.
+arthur: Don't you trust me? Count on me! | O senhor não confia em mim? Conte comigo!
+beatriz: Give him the benefit of the doubt, José. | Dê a ele o benefício da dúvida, José.
+cecilia: I put all the pillows on the floor! | Eu pus todos os travesseiros no chão!
+jose: That girl will run the company one day. | Essa menina ainda vai dirigir a empresa um dia.
+L Madeira em dobro
+jose: The wood company sent us twice as much as we ordered. | A madeireira nos mandou o dobro do que nós pedimos.
+beatriz: Did they charge us for it? | Eles nos cobraram por isso?
+jose: No. Somebody must have made a mistake. | Não. Alguém deve ter se enganado.
+beatriz: Do you think they would ever find out? | Você acha que eles um dia descobririam?
+jose: Probably not. I have already called them. | Provavelmente não. Eu já liguei para eles.
+beatriz: That's why they have trusted you for thirty years. | É por isso que eles confiam em você há trinta anos.
+? What did the wood company do? | *It sent too much wood | It forgot to send the wood | It charged them twice
+? What did José do? | *He called the company | He sold the extra wood | He said nothing
+? How long has the company trusted José? | *Thirty years | Three years | Thirteen years
+H 🔑 As Chaves do Concorrente | Anos atrás, a fábrica de José pegou fogo numa noite de domingo. Na segunda de manhã, havia cinzas, trinta operários em silêncio e um cliente esperando quatrocentas cadeiras.
+jose: I was standing in front of the ashes when a car stopped next to me. | Eu estava em pé diante das cinzas quando um carro parou ao meu lado.
+beatriz: It was Mr. Keller, his biggest competitor. | Era o senhor Keller, o maior concorrente dele.
+!de Who came to see José that morning? | *His competitor | His brother | A firefighter | Alguém de quem não se esperava visita.
+arthur: Did he come to laugh at you, Dad? | Ele veio rir do senhor, papai?
+jose: He put his keys in my hand and said, “My machines sleep at night.” | Ele pôs as chaves dele na minha mão e disse: “As minhas máquinas dormem à noite.”
+!m O que o senhor Keller estava oferecendo? | *A fábrica dele, para José trabalhar à noite | Um lugar para José dormir | O carro dele | Seis meses, da meia-noite às seis da manhã.
+beatriz: Thirty men made our chairs there, and every order was delivered on time. | Trinta homens fizeram as nossas cadeiras lá, e todos os pedidos foram entregues no prazo.
+arthur: But why did he help you? You were competitors! | Mas por que ele ajudou o senhor? Vocês eram concorrentes!
+!ce Keller explicou: “A client asked you about me once, and you never spoke ___ my back.” | *behind | below | beside | “Behind my back” = pelas minhas costas.
+jose: I had only told him, “He is honest, and his tables are very good.” | Eu só tinha dito a ele: “O Keller é honesto, e as mesas dele são muito boas.”
+beatriz: And that day, the client bought from Mr. Keller! | E naquele dia o cliente comprou do senhor Keller!
+!de What did José lose by telling the truth? | *One sale | His factory | A good friend | Perdeu uma venda. Anos depois, ganhou uma fábrica emprestada.
+R jose We are looking for a partner. Why should we trust your company? | Nós estamos procurando um sócio. Por que deveríamos confiar na sua empresa?
+> We have a track record of twenty years. | Nós temos um histórico de vinte anos. | We stand by our word, sir. ; You can ask our customers. ; We have never let anyone down.
++ And what happens when something goes wrong? | E o que acontece quando algo dá errado?
+> We call you before you find out. | Nós ligamos antes que o senhor descubra. | We keep our end of the deal. ; We fix it, and we tell the truth. ; We don't hide it, sir.
++ That's what I wanted to hear. Is a handshake enough for you? | Era isso que eu queria ouvir. Um aperto de mão basta para você?
+> Your word is worth more than gold. | A sua palavra vale mais do que ouro. | Yes, sir. Count on me. ; A handshake and a contract, sir. ; Through thick and thin, partner.
+I Você é o tipo de pessoa que fala bem de quem não está na sala.
+J Quando alguém perguntar por um ausente, as suas palavras vão procurar o lado bom.
+F Imagine uma chave pesada na palma da mão. | Quem a entregou não lhe devia nada. | Perceba que uma frase justa, dita há anos, abriu essa porta.
+
+=== 98 | w124 | th_voiceless final_consonant r_sound
+G Somar, concluir, contrariar: moreover, consequently, nevertheless, despite.
+c Steady growth | Crescimento constante
+c Moreover | Além disso
+c Consequently | Consequentemente
+c Get rich quick | Enriquecer depressa
+c Pay off a debt | Quitar uma dívida
+c Reinvest the profit | Reinvestir o lucro
+c Live within your means | Viver de acordo com o que se ganha
+c Expand too fast | Expandir depressa demais
+c Stay grounded | Manter os pés no chão
+c One customer at a time | Um cliente de cada vez
+s jose Steady growth is better than sudden luck. | Crescimento constante é melhor do que sorte repentina.
+s beatriz The office is too small. Moreover, it's expensive. | O escritório é pequeno demais. Além disso, é caro.
+s flavia It didn't rain in March. Consequently, prices went up. | Não choveu em março. Consequentemente, os preços subiram.
+s rafael If a man promises that you will get rich quick, walk away. | Se um homem prometer que você vai enriquecer depressa, vá embora.
+s beatriz It feels good to pay off a debt. | É bom quitar uma dívida.
+s jose Every December, we reinvest the profit. | Todo dezembro, nós reinvestimos o lucro.
+s beatriz Live within your means, and you will sleep well. | Viva de acordo com o que você ganha, e vai dormir bem.
+s flavia Many companies fail because they expand too fast. | Muitas empresas quebram porque expandem depressa demais.
+s rafael After a great year, stay grounded. | Depois de um ano excelente, mantenha os pés no chão.
+s jose We have grown one customer at a time. | Nós crescemos um cliente de cada vez.
+N Somar, concluir, contrariar | moreover = além disso: It's small. Moreover, it's old. // consequently = consequentemente. // nevertheless = mesmo assim: It was hard. Nevertheless, we grew. // despite + substantivo = apesar de: despite the crisis. // grow by ten percent = crescer dez por cento.
+f 2 Moreover / Although / Unless | Mais um problema do mesmo lado: “Moreover” = além disso.
+f 3 Consequently / Although / Despite | Uma coisa levou à outra: “Consequently”.
+f 7 within / without / between | “Within your means” = dentro do que você ganha.
+f 9 grounded / ground / grounding | “Stay” + adjetivo: “stay grounded”.
+x A stranger promises to double your money in a week. What do you do? | *I walk away. | I give him everything. | I ask my friends for more money. | Quem promete pressa costuma esconder o risco.
+x Which company is growing in a healthy way? | *The one that grows a little every year | The one that borrows more every day | The one that opened fifty stores in a month | “Steady growth” = crescimento constante.
+x “The chair is strong. It's beautiful, too.” Which word joins two good points? | *Moreover | However | Unless | “Moreover” soma: além disso.
+P “Growth” termina com o TH soprado: “grôuth”. A língua aparece entre os dentes. | th_voiceless
+T1 Pés no chão | Falar de lucro, de dívida e de prudência. | Quando você concluir esta lição, vai saber recusar em inglês uma promessa fácil demais.
+T2 Além disso, consequentemente | Encadear razões. | Quando você explicar uma decisão, cada frase vai segurar a seguinte.
+D A moeda plantada
+cecilia: I planted my coin in the garden. | Eu plantei a minha moeda no jardim.
+arthur: Money doesn't grow in gardens, Cecília! | Dinheiro não cresce em jardim, Cecília!
+cecilia: Daddy said that money can grow. | O papai disse que o dinheiro pode crescer.
+jose: Yes, sweetheart, but slowly, and in the bank. | Sim, minha querida, mas devagar, e no banco.
+beatriz: José, how strange! Now there are two coins there. | José, que estranho! Agora há duas moedas ali.
+jose: What can I say? I believe in steady growth. | O que eu posso dizer? Eu acredito em crescimento constante.
+L Cinco lojas
+beatriz: The bank is offering us money for five new stores. | O banco está nos oferecendo dinheiro para cinco lojas novas.
+jose: Five? We have only learned how to run one. | Cinco? Nós só aprendemos a cuidar de uma.
+beatriz: They say that we could be rich in two years. | Eles dizem que nós poderíamos ficar ricos em dois anos.
+jose: Or we could lose in two years what took us thirty. | Ou poderíamos perder em dois anos o que levou trinta.
+beatriz: So what is your answer? | Então qual é a sua resposta?
+jose: One more store, and we pay for it with our own money. | Mais uma loja, e nós a pagamos com o nosso próprio dinheiro.
+? What is the bank offering? | *Money for five stores | A new office | Five trucks
+? How long did it take them to build what they have? | *Thirty years | Two years | Five years
+? How many new stores does José want? | *One | Five | None
+H 🌷 O Preço de uma Flor | Holanda, inverno de 1637. O bulbo de certa tulipa chega a custar tanto quanto uma casa. Beatriz conta a história, e Arthur não acredita no que ouve.
+beatriz: Some people sold their animals and their tools to buy tulips. | Algumas pessoas venderam os animais e as ferramentas para comprar tulipas.
+arthur: Just for a flower? Why? | Só por uma flor? Por quê?
+beatriz: Because tomorrow someone else would pay even more for it. | Porque amanhã outra pessoa pagaria ainda mais por ela.
+!de Why did they buy the flowers? | *To sell them for more money | To give them to their wives | To put them in a soup | Muitos nem chegavam a ver a flor.
+jose: They were buying with money that they didn't have. | Eles compravam com um dinheiro que não tinham.
+arthur: And did the price ever stop going up? | E o preço alguma vez parou de subir?
+!ce Numa manhã de fevereiro, ninguém apareceu para comprar. Complete: “___, the price fell in a few days.” | *Consequently | Although | Unless | “Consequently” = consequentemente.
+beatriz: On Monday, a man was rich. On Friday, he owned a box of flowers. | Na segunda, um homem era rico. Na sexta, era dono de uma caixa de flores.
+arthur: And who was all right after that, Mom? | E quem ficou bem depois disso, mamãe?
+beatriz: The ones who still had their animals and their tools. | Os que ainda tinham os animais e as ferramentas.
+!m O que protegeu essas pessoas? | *Não trocaram o trabalho por uma promessa | Compraram as flores mais caras | Tiveram mais sorte do que os outros | A riqueza feita depressa diminui; a que se ajunta com as mãos cresce.
+cecilia: Can I have a tulip, Daddy? | Eu posso ter uma tulipa, papai?
+jose: Of course, sweetheart. Flowers are for looking at. | Claro, minha querida. Flores são para olhar.
+!de What is a flower worth to José? | *The joy of looking at it | The price of a house | Nothing at all | Ele comprou três. Custaram o preço de três flores.
+R flavia I have a great offer for you. You can double your money in a month! | Eu tenho uma ótima oferta para você. Você pode dobrar o seu dinheiro em um mês!
+> No, thank you. I prefer steady growth. | Não, obrigado. Eu prefiro crescimento constante. | That sounds too good to be true. ; How is that possible, ma'am? ; I live within my means.
++ Good answer! It was only a test. What do you do with your profit? | Boa resposta! Era só um teste. O que você faz com o seu lucro?
+> I reinvest it in the company. | Eu o reinvisto na empresa. | I pay off my debts first. ; I save a part of it. ; I help my family and my church.
++ And what is your plan for next year? | E qual é o seu plano para o ano que vem?
+> I want to grow one customer at a time. | Eu quero crescer um cliente de cada vez. | We will open one more store. ; I'm going to stay grounded. ; We won't expand too fast.
+I Você é o tipo de pessoa que cresce como as árvores: também para baixo.
+J Quando ouvir uma promessa fácil demais, os seus pés vão procurar o chão.
+F Imagine um anel a mais no tronco de uma árvore. | Foi um ano inteiro, e quase ninguém notou. | Perceba quantos anéis você já tem.

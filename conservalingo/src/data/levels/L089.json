@@ -1,0 +1,772 @@
+{
+ "id": "L089",
+ "number": 89,
+ "origin": "autoral",
+ "title": "Third Conditional",
+ "grammar": "Third conditional: If + had + particípio, would have + particípio; should have, could have.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "If I had known",
+   "pt": "Se eu soubesse"
+  },
+  {
+   "id": "c2",
+   "en": "I would have called",
+   "pt": "Eu teria ligado"
+  },
+  {
+   "id": "c3",
+   "en": "If you hadn't helped me",
+   "pt": "Se você não tivesse me ajudado"
+  },
+  {
+   "id": "c4",
+   "en": "We would have missed it",
+   "pt": "Nós teríamos perdido"
+  },
+  {
+   "id": "c5",
+   "en": "I should have listened",
+   "pt": "Eu deveria ter ouvido"
+  },
+  {
+   "id": "c6",
+   "en": "It could have been worse",
+   "pt": "Poderia ter sido pior"
+  },
+  {
+   "id": "c7",
+   "en": "What would have happened?",
+   "pt": "O que teria acontecido?"
+  },
+  {
+   "id": "c8",
+   "en": "Looking back",
+   "pt": "Olhando para trás"
+  },
+  {
+   "id": "c9",
+   "en": "I wouldn't have met you",
+   "pt": "Eu não teria conhecido você"
+  },
+  {
+   "id": "c10",
+   "en": "It was meant to be",
+   "pt": "Era para ser"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "helena",
+   "en": "If I had known, I would have made more soup.",
+   "pt": "Se eu soubesse, teria feito mais sopa."
+  },
+  {
+   "id": "s2",
+   "who": "ayrton",
+   "en": "I would have called, but my phone was dead.",
+   "pt": "Eu teria ligado, mas o meu telefone estava sem bateria."
+  },
+  {
+   "id": "s3",
+   "who": "miguel",
+   "en": "If you hadn't helped me, I would have failed.",
+   "pt": "Se a senhora não tivesse me ajudado, eu teria sido reprovado."
+  },
+  {
+   "id": "s4",
+   "who": "helena",
+   "en": "What a sunrise! We would have missed it.",
+   "pt": "Que nascer do sol! Nós teríamos perdido."
+  },
+  {
+   "id": "s5",
+   "who": "ayrton",
+   "en": "I should have listened to my wife.",
+   "pt": "Eu deveria ter ouvido a minha esposa."
+  },
+  {
+   "id": "s6",
+   "who": "ayrton",
+   "en": "We lost the car, but it could have been worse.",
+   "pt": "Nós perdemos o carro, mas poderia ter sido pior."
+  },
+  {
+   "id": "s7",
+   "who": "helena",
+   "en": "What would have happened without that letter?",
+   "pt": "O que teria acontecido sem aquela carta?"
+  },
+  {
+   "id": "s8",
+   "who": "ayrton",
+   "en": "Looking back, I can see the hand of God.",
+   "pt": "Olhando para trás, eu vejo a mão de Deus."
+  },
+  {
+   "id": "s9",
+   "who": "ayrton",
+   "en": "If it hadn't rained that day, I wouldn't have met you.",
+   "pt": "Se não tivesse chovido naquele dia, eu não teria conhecido você."
+  },
+  {
+   "id": "s10",
+   "who": "helena",
+   "en": "I didn't plan it. It was meant to be.",
+   "pt": "Eu não planejei. Era para ser."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "As gravatas feias",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "miguel",
+     "en": "Dad, what if you hadn't met Mom?",
+     "pt": "Papai, e se o senhor não tivesse conhecido a mamãe?"
+    },
+    {
+     "who": "ayrton",
+     "en": "I would have been a sad man with ugly ties.",
+     "pt": "Eu teria sido um homem triste, de gravatas feias."
+    },
+    {
+     "who": "helena",
+     "en": "You had ugly ties when I met you.",
+     "pt": "Você tinha gravatas feias quando eu o conheci."
+    },
+    {
+     "who": "miguel",
+     "en": "And what would have happened to me?",
+     "pt": "E o que teria acontecido comigo?"
+    },
+    {
+     "who": "heloisa",
+     "en": "More cake for me!",
+     "pt": "Mais bolo para mim!"
+    },
+    {
+     "who": "ayrton",
+     "en": "See, son? You were meant to be.",
+     "pt": "Está vendo, filho? Era para você existir."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O professor de matemática",
+  "lines": [
+   {
+    "who": "ayrton",
+    "en": "I saw my old math teacher at the bank today.",
+    "pt": "Eu vi o meu antigo professor de matemática no banco hoje."
+   },
+   {
+    "who": "helena",
+    "en": "The one who made you repeat the year?",
+    "pt": "Aquele que fez você repetir o ano?"
+   },
+   {
+    "who": "ayrton",
+    "en": "Yes. I shook his hand and thanked him.",
+    "pt": "Sim. Eu apertei a mão dele e agradeci."
+   },
+   {
+    "who": "helena",
+    "en": "You thanked him? Why?",
+    "pt": "Agradeceu? Por quê?"
+   },
+   {
+    "who": "ayrton",
+    "en": "If he hadn't failed me, I would never have learned to study.",
+    "pt": "Se ele não tivesse me reprovado, eu nunca teria aprendido a estudar."
+   },
+   {
+    "who": "helena",
+    "en": "And somebody else would have built our house!",
+    "pt": "E outra pessoa teria construído a nossa casa!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Who did Ayrton see at the bank?",
+    "options": [
+     "His old math teacher",
+     "An old friend from work",
+     "His boss"
+    ],
+    "answer": "His old math teacher",
+    "lang": "pt"
+   },
+   {
+    "q": "What had the teacher done years before?",
+    "options": [
+     "He had made Ayrton repeat the year",
+     "He had lent him some money",
+     "He had built his house"
+    ],
+    "answer": "He had made Ayrton repeat the year",
+    "lang": "pt"
+   },
+   {
+    "q": "How does Ayrton feel about it now?",
+    "options": [
+     "Grateful",
+     "Angry",
+     "Ashamed"
+    ],
+    "answer": "Grateful",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Motorista que Fechou a Porta",
+  "icon": "🚌",
+  "cast": [
+   "ayrton",
+   "helena",
+   "miguel"
+  ],
+  "intro": "Treze anos atrás, chovia muito. Ayrton correu atrás do ônibus, e o motorista fechou a porta na cara dele. Hoje, Miguel quer saber como os pais se conheceram.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "ayrton",
+      "en": "If that driver had waited, I would have gone straight home.",
+      "pt": "Se aquele motorista tivesse esperado, eu teria ido direto para casa."
+     },
+     {
+      "who": "helena",
+      "en": "Instead, he ran into the first open door. It was the music school.",
+      "pt": "Em vez disso, ele entrou correndo na primeira porta aberta. Era a escola de música."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why did Ayrton go into the music school?",
+     "options": [
+      "To get out of the rain",
+      "To buy a piano",
+      "To look for the driver"
+     ],
+     "answer": "To get out of the rain",
+     "lang": "en",
+     "why": "Ele nunca tinha estudado música na vida."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "helena",
+      "en": "I was playing for an empty room, and a wet man sat down in the last row.",
+      "pt": "Eu estava tocando para uma sala vazia, e um homem molhado se sentou na última fila."
+     },
+     {
+      "who": "ayrton",
+      "en": "She played a wrong note, and then she laughed at herself.",
+      "pt": "Ela errou uma nota, e depois riu de si mesma."
+     },
+     {
+      "who": "miguel",
+      "en": "You fell in love with a mistake!",
+      "pt": "O senhor se apaixonou por um erro!"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete a resposta de Ayrton: “If she had played perfectly, I would ___ left after the song.”",
+     "options": [
+      "have",
+      "had",
+      "has"
+     ],
+     "answer": "have",
+     "lang": "en",
+     "why": "would have + particípio = teria ido embora."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "ayrton",
+      "en": "Last month, I found the driver. He is retired now.",
+      "pt": "No mês passado, eu achei o motorista. Ele está aposentado agora."
+     },
+     {
+      "who": "helena",
+      "en": "We took him a cake, and he didn't understand anything!",
+      "pt": "Nós levamos um bolo para ele, e ele não entendeu nada!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why did they take him a cake?",
+     "options": [
+      "To thank him for closing the door",
+      "To ask for their money back",
+      "Because it was his birthday"
+     ],
+     "answer": "To thank him for closing the door",
+     "lang": "en",
+     "why": "Um bolo, treze anos depois."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "miguel",
+      "en": "What did you say to him, Dad?",
+      "pt": "O que o senhor disse a ele, papai?"
+     },
+     {
+      "who": "ayrton",
+      "en": "“Sir, if you had opened that door, these two children wouldn't be here.”",
+      "pt": "“Senhor, se tivesse aberto aquela porta, estas duas crianças não estariam aqui.”"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que essa história diz sobre as portas que se fecham?",
+     "options": [
+      "Que algumas nos empurram para a porta certa",
+      "Que ônibus nunca espera ninguém",
+      "Que é melhor andar a pé"
+     ],
+     "answer": "Que algumas nos empurram para a porta certa",
+     "lang": "pt",
+     "why": "O motorista chorou. Fazia treze anos que ele se arrependia daquela porta."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "helena",
+  "ask": "You look thoughtful today. What are you thinking about?",
+  "askPt": "Você está pensativo hoje. Em que está pensando?",
+  "model": "I should have called my father yesterday.",
+  "modelPt": "Eu deveria ter ligado para o meu pai ontem.",
+  "accept": [
+   "I should have called my father yesterday.",
+   "I made a mistake at work.",
+   "I was looking back at my life.",
+   "If I had known, I would have stayed."
+  ],
+  "turns": [
+   {
+    "ask": "Why? What happened?",
+    "askPt": "Por quê? O que aconteceu?",
+    "model": "It was his birthday, and I forgot.",
+    "modelPt": "Era aniversário dele, e eu esqueci.",
+    "accept": [
+     "It was his birthday, and I forgot.",
+     "He had a small accident.",
+     "I was too busy to call.",
+     "He needed help, and I didn't know."
+    ]
+   },
+   {
+    "ask": "Well, it could have been worse. Can you still make it right?",
+    "askPt": "Bem, poderia ter sido pior. Ainda dá para consertar?",
+    "model": "Yes. I'm going to visit him tonight.",
+    "modelPt": "Sim. Eu vou visitá-lo hoje à noite.",
+    "accept": [
+     "Yes. I'm going to visit him tonight.",
+     "I'll call him right now.",
+     "Yes, ma'am. Thank you for listening.",
+     "I think so. He always forgives me."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w118",
+ "tips": [
+  "w_sound",
+  "ed_ending",
+  "final_consonant"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que agradece até pelas portas que se fecharam.",
+  "presupposition": "Quando um plano não der certo, uma curiosidade vai aparecer no lugar da raiva: “Where is the next door?”",
+  "futurePacing": [
+   "Pense numa porta que se fechou na sua vida.",
+   "Siga o caminho que se abriu depois dela.",
+   "Perceba quem você não teria conhecido."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Se eu soubesse",
+   "objective": "Imaginar um passado diferente.",
+   "intro": "Quando você concluir esta lição, vai conseguir contar em inglês as histórias que quase aconteceram.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Nobody told you about the party, so you didn't go. What do you say?",
+     "options": [
+      "If I had known, I would have gone.",
+      "If I knew, I will go.",
+      "If I have known, I go."
+     ],
+     "answer": "If I had known, I would have gone.",
+     "explain": "If + had + particípio, would have + particípio.",
+     "speak": "If I had known, I would have gone."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "You ignored some good advice, and everything went wrong. What do you say?",
+     "options": [
+      "I should have listened.",
+      "I should listen yesterday.",
+      "I will have listened."
+     ],
+     "answer": "I should have listened.",
+     "explain": "“Should have” = deveria ter.",
+     "speak": "I should have listened."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Era para ser",
+   "objective": "Olhar para trás com gratidão.",
+   "intro": "Quando se lembrar de um caminho que se fechou, você vai notar também o que se abriu.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "O passado que não aconteceu",
+     "body": "If + had + particípio, would have + particípio: If I had known, I would have come.\nshould have = deveria ter: I should have called.\ncould have = poderia ter: It could have been worse.\nNa fala, “would have” encurta para “would've”: “uúd-âv”.",
+     "examples": [
+      "s1",
+      "s5",
+      "s6"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "had known",
+     "options": [
+      "had known",
+      "knew",
+      "have known"
+     ],
+     "explain": "If + had + particípio."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "have listened",
+     "options": [
+      "have listened",
+      "listened",
+      "listen"
+     ],
+     "explain": "“Should” + have + particípio."
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "been",
+     "options": [
+      "been",
+      "be",
+      "was"
+     ],
+     "explain": "“Could have” + particípio: “been”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O professor de matemática",
+   "objective": "Captar quem fala, o que acontece e por quê.",
+   "intro": "Quando você relaxar e só escutar, vai notar que o sentido chega antes da tradução.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "As gravatas feias",
+   "objective": "Prever a próxima fala, como numa conversa de verdade.",
+   "intro": "Quando você adivinhar a resposta antes de ela aparecer, vai saber que já pensa em inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Ganhar firmeza na dicção e responder de viva voz.",
+   "intro": "Quando você falar devagar e com calma, vai notar que a clareza vem sozinha.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Would have” quase nunca se fala inteiro: vira “would've”, “uúd-âv”. Não é “would of”!",
+     "tip": "w_sound"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s1",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Motorista que Fechou a Porta",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "The tree fell next to the house, not on it. What do you say?",
+     "options": [
+      "It could have been worse.",
+      "It could be the worst.",
+      "It should have been worse."
+     ],
+     "answer": "It could have been worse.",
+     "explain": "“Could have been” = poderia ter sido.",
+     "speak": "It could have been worse."
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "met",
+     "options": [
+      "met",
+      "meet",
+      "meeting"
+     ],
+     "explain": "“Wouldn't have” + particípio: “met”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,445 @@
+# Bloco 99–104: O Peregrino, fábulas, Provérbios, Salmos, conectivos formais, tradição; linguagem figurada (Beto, Clara, Maria, Gabriel, Gael, Laura, Davi, Liz) — B2
+
+=== 99 | w125 | r_sound schwa final_consonant
+G Linguagem figurada: stand for, as if + passado; metaphor, simile, allegory.
+c A heavy burden | Um fardo pesado
+c Lose your way | Perder o caminho
+c The narrow path | O caminho estreito
+c Stand for | Representar, simbolizar
+c As if | Como se
+c Set out on a journey | Partir numa jornada
+c Give in to temptation | Ceder à tentação
+c A loyal companion | Um companheiro leal
+c The end of the road | O fim da estrada
+c Lay it down | Deixar no chão
+s beto The traveler had a heavy burden on his back. | O viajante tinha um fardo pesado nas costas.
+s clara It's easy to lose your way in the dark. | É fácil perder o caminho no escuro.
+s beto The narrow path is harder, but it leads home. | O caminho estreito é mais difícil, mas leva para casa.
+s beto In this story, the burden can stand for guilt. | Nesta história, o fardo pode representar a culpa.
+s clara He ran as if his life depended on it. | Ele correu como se a vida dele dependesse disso.
+s beto One morning, he set out on a journey. | Certa manhã, ele partiu numa jornada.
+s clara Don't give in to temptation just because you are tired. | Não ceda à tentação só porque está cansado.
+s beto Every traveler needs a loyal companion. | Todo viajante precisa de um companheiro leal.
+s clara At the end of the road, someone was waiting for him. | No fim da estrada, alguém esperava por ele.
+s beto Guilt is heavy. With God's help, you can lay it down. | A culpa é pesada. Com a ajuda de Deus, você pode deixá-la no chão.
+N Quando uma coisa fala de outra | stand for = representar: The burden stands for guilt. // as if + passado = como se: He acts as if he were a king. // metaphor = metáfora: life is a road. simile = comparação: life is like a road. // allegory = alegoria: uma história inteira em que cada coisa representa outra.
+f 1 burden / burger / border | “Burden” = fardo. “Burger” é hambúrguer!
+f 5 as if / what if / only if | “As if” = como se.
+f 3 narrow / arrow / sorrow | “Narrow” = estreito. “Arrow” é flecha.
+f 8 companion / company / campaign | “Companion” = companheiro. “Company” é empresa ou companhia.
+x In a poem, “winter” means a sad time. What is “winter” in that poem? | *A metaphor | A weather forecast | A spelling mistake | O inverno representa a tristeza: “it stands for sadness”.
+x He isn't a king, but he behaves like one. How do you say that? | *He acts as if he were a king. | He acts because he is a king. | He acts if a king. | “As if” + passado = como se.
+x A friend still feels guilty about something that was forgiven years ago. What do you tell him? | *You can lay it down now. | You can lie down now. | You can carry mine, too. | “Lay it down” = deixar no chão. “Lie down” é deitar-se.
+P “Burden” tem a língua enrolada no começo e quase nada no fim: “BÂR-dn”. | r_sound
+T1 O fardo e a estrada | Falar da vida como quem conta uma viagem. | Quando você concluir esta lição, vai entender em inglês o que as palavras dizem por baixo.
+T2 Como se | Usar imagens para dizer o que é difícil. | Quando faltar uma palavra exata, uma imagem vai chegar no lugar dela.
+D Onze pedras
+gael: Dad, my burden is very heavy today. | Papai, o meu fardo está muito pesado hoje.
+beto: What are you carrying, little traveler? | O que você está carregando, pequeno viajante?
+gael: Two books, one sandwich, and eleven rocks. | Dois livros, um sanduíche e onze pedras.
+clara: Eleven rocks? Why don't you lay them down? | Onze pedras? Por que você não as deixa no chão?
+gael: Because they have names, Mom! | Porque elas têm nome, mamãe!
+laura: This one is Bob! | Este aqui é o Bob!
+L O mundo inteiro nas costas
+clara: A young mother cried in my office today. | Uma jovem mãe chorou no meu consultório hoje.
+beto: Was her son very sick? | O filho dela estava muito doente?
+clara: No, he only had a cold. But she was carrying the whole world. | Não, ele só tinha um resfriado. Mas ela carregava o mundo inteiro.
+beto: So what did you give her? | Então o que você deu a ela?
+clara: A chair, a glass of water, and ten minutes. | Uma cadeira, um copo de água e dez minutos.
+beto: Some medicine doesn't come in a bottle. | Certos remédios não vêm em frasco.
+? What was wrong with the boy? | *He had a cold | He had broken his arm | He had lost his mother
+? What does “carrying the whole world” mean here? | *She was too worried | She was very strong | She had too many bags
+? What did Clara give the mother? | *Time and attention | A long list of pills | Some money
+H 📖 O Livro que Saiu da Prisão | Inglaterra, 1660. John Bunyan, um consertador de panelas que prega sem licença, é preso. Se prometer calar-se, volta para casa. Beto conta a história.
+beto: He had four children, and the oldest one was a blind girl named Mary. | Ele tinha quatro filhos, e a mais velha era uma menina cega chamada Mary.
+gael: So he promised to be quiet, right? | Então ele prometeu ficar calado, não foi?
+!m O que você acha que ele respondeu ao juiz? | *Se eu sair hoje, vou pregar de novo amanhã. | Prometo nunca mais falar de Deus. | Quero uma cela maior. | Passou doze anos preso.
+beto: In prison, he made shoelaces to feed his family. | Na prisão, ele fazia cadarços para sustentar a família.
+clara: And he wrote about a man with a heavy burden on his back. | E escrevia sobre um homem com um fardo pesado nas costas.
+!de What did Bunyan do in prison? | *He worked and wrote | He slept all day | He painted the walls | As mãos faziam cadarços. A cabeça fazia uma estrada.
+beto: The man leaves his city and looks for a small, narrow gate. | O homem deixa a sua cidade e procura uma porta pequena e estreita.
+gael: And what happens to his burden, Dad? | E o que acontece com o fardo dele, papai?
+!ce Ao pé de uma cruz, as cordas se soltam, e o fardo rola para longe. Complete: “He cried ___ if he were a child again.” | *as | so | but | “As if” = como se.
+clara: That book came out of a prison, and people have never stopped reading it. | Esse livro saiu de uma prisão, e as pessoas nunca pararam de lê-lo.
+beto: And the judge's name? Almost nobody remembers it. | E o nome do juiz? Quase ninguém se lembra.
+!de What traveled around the world? | *The prisoner's book | The judge's letter | The shoelaces | Prenderam o homem. “O Peregrino” foi parar em mais de duzentas línguas.
+R beto You look tired, my friend. What are you carrying? | Você parece cansado, meu amigo. O que está carregando?
+> A heavy burden, sir. I made a mistake years ago. | Um fardo pesado, senhor. Eu cometi um erro anos atrás. | I have lost my way. ; I'm worried about my son. ; Nothing, thank you. I'm just tired.
++ Have you talked to anybody about it? | Você já conversou com alguém sobre isso?
+> No. I acted as if everything were fine. | Não. Eu agi como se tudo estivesse bem. | Yes, with a loyal companion. ; Not yet, sir. ; Only with God.
++ That's a good beginning. What is your next step? | É um bom começo. Qual é o seu próximo passo?
+> I will ask for forgiveness and lay it down. | Eu vou pedir perdão e deixar isso no chão. | I'll go back to the narrow path. ; I'll call him tonight. ; I'm going to set out again tomorrow.
+I Você é o tipo de pessoa que segue pelo caminho estreito sem perder a alegria.
+J Quando algo pesar nas suas costas, uma pergunta vai aparecer: “Can I lay it down?”
+F Imagine uma mochila que você carrega há anos. | Um nó se solta, e depois o outro. | Perceba como as costas se lembram de ficar retas.
+
+=== 100 | w126 | short_i th_voiced final_consonant
+G Expressões que nasceram de fábulas: sour grapes, the lion's share, cry wolf.
+c Sour grapes | Uvas verdes, puro despeito
+c The lion's share | A parte do leão
+c Slow and steady wins the race | Devagar se vai ao longe
+c Cry wolf | Dar alarme falso
+c Look before you leap | Olhe antes de saltar
+c A wolf in sheep's clothing | Um lobo em pele de cordeiro
+c Don't count your chickens | Não conte com os pintinhos
+c The moral of the story | A moral da história
+c One good turn deserves another | Um bom gesto merece outro
+c Outsmart | Ser mais esperto que
+s maria He says that he didn't want the prize. That's just sour grapes. | Ele diz que não queria o prêmio. São só uvas verdes.
+s gabriel The oldest brother always takes the lion's share. | O irmão mais velho sempre fica com a parte do leão.
+s clara Read one page a day. Slow and steady wins the race. | Leia uma página por dia. Devagar se vai ao longe.
+s beto If you cry wolf every day, nobody will come. | Se você der alarme falso todo dia, ninguém virá.
+s clara Read the contract first. Look before you leap. | Leia o contrato primeiro. Olhe antes de saltar.
+s beto That kind offer was a wolf in sheep's clothing. | Aquela oferta gentil era um lobo em pele de cordeiro.
+s gabriel Don't count your chickens before they hatch. | Não conte com os pintinhos antes de saírem do ovo.
+s davi So what is the moral of the story? | Então qual é a moral da história?
+s maria I helped him, and he helped me. One good turn deserves another. | Eu o ajudei, e ele me ajudou. Um bom gesto merece outro.
+s beto A small animal can outsmart a big one. | Um bicho pequeno pode ser mais esperto que um grande.
+N Bichos que viraram expressões | sour grapes = desprezar o que não se alcançou (A Raposa e as Uvas). // the lion's share = a maior parte (O Leão que Reparte a Caça). // cry wolf = dar alarme falso (O Menino e o Lobo). // slow and steady wins the race (A Tartaruga e a Lebre). // turn, aqui, = gesto, favor.
+f 1 grapes / grades / gates | “Grapes” = uvas. “Grades” são notas.
+f 3 steady / study / story | “Steady” = constante. “Study” é estudar.
+f 5 leap / leaf / lip | “Leap” = saltar. “Leaf” é folha; “lip”, lábio.
+f 7 chickens / kitchens / children | “Chickens” = galinhas. “Kitchens” são cozinhas!
+x He didn't win the prize, and now he says that the prize is ugly. What is that? | *Sour grapes | The lion's share | A good turn | A raposa não alcançou as uvas e disse que estavam verdes.
+x A stranger is very friendly and asks for your bank password. What is he? | *A wolf in sheep's clothing | A loyal companion | A slow and steady worker | “A wolf in sheep's clothing” = um lobo em pele de cordeiro.
+x You are spending money that you haven't earned yet. What does your grandmother say? | *Don't count your chickens before they hatch. | Slow and steady wins the race. | One good turn deserves another. | O ovo ainda não abriu.
+P “Leap” tem o I longo: “líip”. Se o I for curto, vira “lip”, lábio. | short_i
+T1 Bichos que ensinam | Entender expressões que vieram das fábulas. | Quando você concluir esta lição, a raposa, o leão e a tartaruga vão falar inglês com você.
+T2 A moral da história | Tirar a lição e dizê-la numa frase. | Quando alguém contar um caso, a moral vai lhe vir pronta, com sotaque americano.
+D O bolo do leão
+davi: Dad, I ate the lion's share of the cake. | Papai, eu comi a parte do leão do bolo.
+gabriel: All of it? That cake was for tomorrow! | Tudo? Aquele bolo era para amanhã!
+davi: It wasn't very good anyway. | Nem estava muito bom mesmo.
+maria: That can't be sour grapes, Davi. It was a lemon cake. | Isso não pode ser uvas verdes, Davi. Era bolo de limão.
+liz: I'm a wolf in sheep's clothing! | Eu sou um lobo em pele de cordeiro!
+gabriel: Liz, that's my winter coat! | Liz, esse é o meu casaco de inverno!
+L O menino da sopa
+maria: Do you remember the boy who washed dishes here for free? | Você se lembra do menino que lavava louça aqui de graça?
+gabriel: The one who ate soup with us every night? | Aquele que tomava sopa conosco toda noite?
+maria: Yes. He came in today with a suit and a briefcase. | Sim. Ele entrou aqui hoje de terno e pasta.
+gabriel: Really? What did he want? | É mesmo? O que ele queria?
+maria: He is a lawyer now. He read our contract and didn't charge us anything. | Ele é advogado agora. Leu o nosso contrato e não nos cobrou nada.
+gabriel: Did you at least give him some soup? | Você deu pelo menos uma sopa para ele?
+? What did the boy use to do at the restaurant? | *Wash dishes | Sell soup | Sing for the guests
+? What is he now? | *A lawyer | A cook | A doctor
+? How much did he charge them? | *Nothing | A lot of money | Two soups a month
+H 🦁 O Espinho e o Leão | Roma antiga. Um escravo fugitivo entra numa caverna para dormir. Alguma coisa respira no escuro. Maria conta a história, e Davi segura a coberta.
+maria: There was a lion in the cave, but it didn't attack him. It held out its paw. | Havia um leão na caverna, mas ele não o atacou. Estendeu a pata.
+davi: Did it want to say hello? | Ele queria cumprimentar?
+maria: There was a long thorn in it, and it was bleeding. | Havia um espinho comprido nela, e estava sangrando.
+!de Why did the lion hold out its paw? | *It was hurt | It was hungry | It wanted to play | Até o mais forte precisa, um dia, de dedos pequenos.
+gabriel: Many people would have run away. | Muita gente teria corrido.
+maria: But the man looked at the pain, and he forgot the teeth. | Mas o homem olhou para a dor e se esqueceu dos dentes.
+!ce Ele tirou o espinho bem devagar. Complete: “One good ___ deserves another.” | *turn | tour | town | “Turn”, aqui, = gesto, favor.
+maria: Years later, the soldiers found him and took him to the arena. | Anos depois, os soldados o encontraram e o levaram para a arena.
+davi: With the lions? Oh, no! | Com os leões? Ah, não!
+maria: The biggest lion ran toward him, and the whole crowd stood up. | O maior leão correu na direção dele, e a multidão inteira se levantou.
+!m O que você acha que o leão fez? | *Deitou-se aos pés dele | Fugiu da arena | Atacou os soldados | Leões não se esquecem de espinhos.
+gabriel: The emperor wanted to know the secret, and the man told him everything. | O imperador quis saber o segredo, e o homem lhe contou tudo.
+maria: That night, two friends walked out of the city, and one of them was a lion. | Naquela noite, dois amigos saíram andando da cidade, e um deles era um leão.
+!de Who left the city that night? | *The man and the lion | The emperor and the man | Two soldiers | Nenhum ato de bondade, por menor que seja, é desperdiçado.
+R maria I'm writing about old stories. Which one did you love as a child? | Eu estou escrevendo sobre histórias antigas. Qual você amava quando era criança?
+> The one about the lion and the mouse. | A do leão e do rato. | The boy who cried wolf. ; The tortoise, ma'am. Slow and steady! ; My grandmother told me one about a fox.
++ Lovely! And what is the moral of the story? | Que linda! E qual é a moral da história?
+> No act of kindness is ever wasted. | Nenhum ato de bondade é desperdiçado. | Look before you leap. ; Slow and steady wins the race. ; A small friend can be a great friend.
++ Do children still need stories like that? | As crianças ainda precisam de histórias assim?
+> Yes. There are still wolves in sheep's clothing. | Sim. Ainda existem lobos em pele de cordeiro. | More than ever, ma'am. ; Yes, and adults need them, too. ; Of course. I read them to my son.
+I Você é o tipo de pessoa que olha para a dor antes de olhar para os dentes.
+J Quando ouvir um bicho falar numa história, você vai procurar a moral escondida.
+F Imagine uma pata enorme estendida para você. | Com dois dedos, você tira o espinho. | Perceba que força e delicadeza cabem na mesma mão.
+
+=== 101 | w31 | r_sound th_voiced final_consonant
+G A forma do provérbio: he who + verbo; better … than; whoever; duas metades que se respondem.
+c A word of advice | Um conselho
+c He who | Aquele que
+c Better is little | Melhor é o pouco
+c Hold your tongue | Segurar a língua
+c Choose your words | Escolher as palavras
+c Iron sharpens iron | O ferro afia o ferro
+c At the right time | Na hora certa
+c Pride goes before a fall | O orgulho vem antes da queda
+c A cheerful heart | Um coração alegre
+c Take it to heart | Guardar no coração
+s beto Let me give you a word of advice. | Deixe-me lhe dar um conselho.
+s maria He who finds a good friend finds a treasure. | Aquele que encontra um bom amigo encontra um tesouro.
+s clara Better is little with peace than a feast with anger. | Melhor é o pouco com paz do que um banquete com raiva.
+s beto If you have nothing kind to say, hold your tongue. | Se você não tem nada gentil a dizer, segure a língua.
+s maria Choose your words the way a cook chooses salt. | Escolha as palavras como um cozinheiro escolhe o sal.
+s gabriel Iron sharpens iron, and a friend sharpens a friend. | O ferro afia o ferro, e um amigo afia o outro.
+s clara The right word at the right time can heal. | A palavra certa na hora certa pode curar.
+s beto Be careful, son. Pride goes before a fall. | Cuidado, filho. O orgulho vem antes da queda.
+s clara A cheerful heart makes good medicine. | Um coração alegre é um bom remédio.
+s beto It's a short lesson, but take it to heart. | É uma lição curta, mas guarde-a no coração.
+N A música do provérbio | he who + verbo com S = aquele que: He who walks with wise men grows wise. // better … than = melhor … do que: Better late than never. // whoever = quem, a forma de todo dia: Whoever works hard sleeps well. // As duas metades se respondem, como passos: iron sharpens iron, and a friend sharpens a friend.
+f 3 than / then / that | “Better … than” = melhor … do que. “Then” é então.
+f 8 Pride / Proud / Price | “Pride” = orgulho, o substantivo. “Proud” é orgulhoso.
+f 9 cheerful / careful / cheerfully | “A cheerful heart” = um coração alegre. “Careful” é cuidadoso.
+f 4 tongue / tone / town | “Hold your tongue” = segurar a língua.
+x Your friend is angry and wants to send a message right now. What is your word of advice? | *Hold your tongue until tomorrow. | Hold your breath until tomorrow. | Hold the phone higher. | “Hold your tongue” = segure a língua.
+x Which sentence sounds like a proverb? | *He who plants kindness gathers friends. | I planted some tomatoes last week. | My friends are coming on Friday. | “He who…” e duas metades que se respondem.
+x What does “iron sharpens iron” teach us? | *Good friends make each other better | Iron is heavier than wood | Never lend your knife | O ferro afia o ferro, e um amigo afia o outro.
+P “Iron” engana no papel: diz-se “ÁI-ârn”, com o R depois da vogal. | r_sound
+T1 Um conselho | Aconselhar com frases que ficam na memória. | Quando você concluir esta lição, os seus conselhos em inglês vão caber numa linha.
+T2 Maçãs de ouro | Escolher a palavra e a hora. | Quando for dizer algo importante, a palavra certa vai esperar pela hora certa.
+D Vá ter com a formiga
+davi: Mom, “Go to the ant.” Is that in the Bible? | Mamãe, “Vá ter com a formiga.” Isso está na Bíblia?
+maria: Yes, my son. It's in Proverbs, chapter six. | Sim, meu filho. Está em Provérbios, capítulo seis.
+davi: I went. There are two hundred ants in my room. | Eu fui. Tem duzentas formigas no meu quarto.
+gabriel: In your room? Why? | No seu quarto? Por quê?
+davi: I gave them some cake, so that we could talk. | Eu dei um pouco de bolo para elas, para nós conversarmos.
+liz: They are all my friends! | Elas são todas minhas amigas!
+L Quatro de dez
+beto: I wrote only one sentence on his test. | Eu escrevi só uma frase na prova dele.
+clara: Did he do badly? | Ele foi mal?
+beto: Yes. He got four out of ten. | Foi. Ele tirou quatro de dez.
+clara: And what did you write? | E o que você escreveu?
+beto: “You are better than this number.” | “Você é melhor do que este número.”
+clara: Now I understand. His mother told me that the test is on the refrigerator. | Agora eu entendo. A mãe dele me contou que a prova está na geladeira.
+? What number did the student get? | *Four | Ten | Seven
+? What did Beto write on the test? | *Some kind words | All the right answers | A letter to his parents
+? Where is the test now? | *On the refrigerator | In the trash | In Clara's office
+H 👑 O Coração do Rei | Jerusalém, quase três mil anos atrás. Deus diz a um rei muito jovem que peça o que quiser. Beto conta a história, e Gael interrompe a cada frase.
+gael: I would ask for a castle and a dragon! | Eu pediria um castelo e um dragão!
+beto: Solomon asked for a heart that could tell right from wrong. | Salomão pediu um coração que soubesse distinguir o certo do errado.
+!de What did Solomon ask God for? | *Wisdom | Gold | A long life | Deus gostou tanto do pedido que lhe deu o resto também.
+clara: Then two women came to him with one baby. Each one said, “He's mine!” | Então duas mulheres foram até ele com um bebê. Cada uma dizia: “Ele é meu!”
+gael: Was there a witness? | Havia uma testemunha?
+beto: No. So the king asked for a sword. | Não. Então o rei pediu uma espada.
+!m Por que você acha que o rei pediu uma espada? | *Para descobrir quem amava a criança de verdade | Para assustar o bebê | Para ir à guerra | Ele não queria usar a espada. Queria ouvir os corações.
+clara: He said, “Give one half to each woman.” | Ele disse: “Deem a metade a cada mulher.”
+beto: One woman agreed. The other one cried, “No! Give her the baby! Let him live!” | Uma mulher concordou. A outra gritou: “Não! Deem o bebê a ela! Deixem-no viver!”
+!de Who was the real mother? | *The one who wanted him to live | The one who agreed with the king | Neither of them | Quem ama prefere perder a ferir.
+gael: Because a real mother would never hurt him! | Porque uma mãe de verdade nunca o machucaria!
+beto: And the whole country saw that God had given him wisdom. | E o país inteiro viu que Deus lhe tinha dado sabedoria.
+!ce Complete um provérbio de Salomão: “A word fitly ___ is like apples of gold in settings of silver.” | *spoken | speak | spoke | Particípio: “spoken” = dita.
+R gabriel I need a word of advice. A man wrote that my soup has no soul. | Eu preciso de um conselho. Um homem escreveu que a minha sopa não tem alma.
+> Hold your tongue and taste the soup first. | Segure a língua e prove a sopa primeiro. | A soft answer is always better. ; Take it to heart, but don't be sad. ; Was he right, sir?
++ I tasted it. He was right. There was no salt in it! | Eu provei. Ele tinha razão. Não tinha sal!
+> Then thank him. Iron sharpens iron. | Então agradeça a ele. O ferro afia o ferro. | Then write him a kind letter. ; Pride goes before a fall, sir. ; He who listens learns.
++ You're right. And what should I write to him? | Você tem razão. E o que eu deveria escrever para ele?
+> Choose your words well, and keep it short. | Escolha bem as palavras e seja breve. | Thank him and invite him back. ; Tell him that you fixed the soup. ; The truth, with a cheerful heart.
+I Você é o tipo de pessoa cujas palavras chegam na hora certa.
+J Antes de falar com pressa, você vai sentir na boca o peso de uma palavra bem escolhida.
+F Imagine maçãs de ouro numa bandeja de prata. | Agora se lembre de uma frase que alguém lhe disse e que mudou o seu dia. | Perceba que você também tem maçãs assim para dar.
+
+=== 102 | w127 | silent final_l th_voiced
+G A poesia dos Salmos: metáfora, paralelismo, will solene; even though.
+c Be still | Aquietar-se
+c Lift up my eyes | Erguer os meus olhos
+c In times of trouble | Em tempos de angústia
+c A refuge | Um refúgio
+c Joy comes in the morning | A alegria vem pela manhã
+c A lamp to my feet | Lâmpada para os meus pés
+c Pour out your heart | Derramar o coração
+c Even though I walk | Ainda que eu ande
+c My cup runs over | O meu cálice transborda
+c All the days of my life | Todos os dias da minha vida
+s clara When your mind won't stop, be still for a minute. | Quando a sua mente não quiser parar, aquiete-se por um minuto.
+s beto I will lift up my eyes to the hills. | Eu erguerei os meus olhos para os montes.
+s maria In times of trouble, we pray together. | Em tempos de angústia, nós oramos juntos.
+s beto David called God a refuge in the storm. | Davi chamava Deus de um refúgio na tempestade.
+s clara You can cry tonight. Joy comes in the morning. | Você pode chorar hoje à noite. A alegria vem pela manhã.
+s maria Your word is a lamp to my feet. | A tua palavra é lâmpada para os meus pés.
+s clara Pour out your heart, and don't worry about pretty words. | Derrame o coração, e não se preocupe com palavras bonitas.
+s beto Even though I walk in the dark, I am not alone. | Ainda que eu ande no escuro, não estou sozinho.
+s gabriel The table is full, and my cup runs over. | A mesa está cheia, e o meu cálice transborda.
+s maria I will thank him all the days of my life. | Eu lhe agradecerei todos os dias da minha vida.
+N A poesia dos Salmos | Metáfora: God is our refuge. Uma coisa é a outra. // Paralelismo: a segunda linha repete a primeira com outras palavras. // will solene = promessa: I will give thanks. // even though = ainda que. // A poesia hebraica rima ideias, e não sons. Por isso a tradução ainda canta.
+f 2 lift / left / live | “Lift up” = erguer. “Left” é esquerda, ou deixou.
+f 6 lamp / lamb / lump | “Lamp” = lâmpada. “Lamb” é cordeiro.
+f 7 Pour / Poor / Power | “Pour out” = derramar. “Poor” é pobre.
+f 5 comes / come / coming | “Joy” é singular: “joy comes”.
+x Your friend is worried, and she can't stop walking around the room. What do you tell her? | *Be still for a moment. | Be late for a moment. | Be loud for a moment. | “Be still” = aquiete-se.
+x “God is our refuge.” What kind of sentence is this? | *A metaphor | A weather forecast | A question | Uma coisa dita como se fosse a outra: metáfora.
+x What does “joy comes in the morning” promise? | *The pain will not last forever | Breakfast is at seven | It never rains in the morning | A noite passa. A alegria vem pela manhã.
+P “Psalm” esconde duas letras: o P e o L são mudos. Diz-se “sóm”. | silent
+T1 Erguerei os meus olhos | Ler poesia que consola. | Quando você concluir esta lição, vai ter palavras de três mil anos para os dias difíceis.
+T2 Ainda que eu ande | Falar de medo e de confiança. | Quando a noite parecer comprida, uma frase vai ficar acesa: “Joy comes in the morning.”
+D O cálice da Liz
+liz: Mommy, my cup runs over! | Mamãe, o meu copo está transbordando!
+maria: That's beautiful, Liz! Who taught you that? | Que lindo, Liz! Quem lhe ensinou isso?
+davi: She isn't praying, Mom. It's the juice! | Ela não está orando, mamãe. É o suco!
+gabriel: Stop pouring, sweetheart! | Pare de servir, minha querida!
+liz: The table runs over, too! | A mesa está transbordando também!
+gabriel: Be still, everyone. I'm getting a towel. | Aquietem-se todos. Eu vou pegar uma toalha.
+L Um salmo no hospital
+clara: A little girl at the hospital couldn't sleep last night. | Uma menininha do hospital não conseguia dormir ontem à noite.
+beto: Was she afraid of the operation? | Ela estava com medo da operação?
+clara: Yes. So I sat down next to her and read her a psalm. | Estava. Então eu me sentei ao lado dela e li um salmo.
+beto: And how is she this morning? | E como ela está hoje de manhã?
+clara: She is fine, and she has asked me for the book. | Ela está bem, e me pediu o livro.
+beto: Then we have to buy another one. | Então temos que comprar outro.
+? Why couldn't the girl sleep? | *She was afraid | She was hungry | The room was noisy
+? What did Clara do? | *She read to her | She turned on the TV | She called the girl's teacher
+? What did the girl ask for? | *The book | A glass of water | Another room
+H 🕰️ O Esconderijo | Holanda, 1944. Um velho relojoeiro e as filhas escondem em casa judeus perseguidos. Atrás de uma parede falsa, há um espaço onde só se cabe em pé. Beto conta a história real.
+beto: Every night, the old man opened his Bible and read a psalm to everyone. | Toda noite, o velho abria a Bíblia e lia um salmo para todos.
+clara: “You are my hiding place,” he read, and some of his guests were really hiding. | “Tu és o meu esconderijo”, ele lia, e alguns dos hóspedes estavam mesmo escondidos.
+!de Why were those words so real in that house? | *Jewish friends were hiding there | The old man had lost his glasses | The house was very small | Salmo 119:114. Era a casa da família ten Boom.
+gael: And where was the hiding place, Dad? | E onde ficava o esconderijo, papai?
+beto: Behind a false wall, in his daughter's bedroom. | Atrás de uma parede falsa, no quarto da filha dele.
+!ce Um dia, os soldados entraram. Seis pessoas correram para trás da parede. Complete o que cada uma dizia por dentro: “Be ___.” | *still | steel | stale | “Be still” = aquiete-se. “Steel” é aço.
+clara: The soldiers stayed there for two days, but they never found the wall. | Os soldados ficaram lá dois dias, mas nunca descobriram a parede.
+beto: They took the family away. The old man was eighty-four years old. | Eles levaram a família embora. O velho tinha oitenta e quatro anos.
+!m Ofereceram-lhe a liberdade em troca da promessa de não ajudar mais ninguém. O que ele respondeu? | *Se eu voltar para casa hoje, amanhã abro a porta a quem bater. | Prometo nunca mais ajudar ninguém. | Quero primeiro o meu relógio de volta. | Casper ten Boom morreu na prisão, dez dias depois.
+gael: And the people behind the wall? | E as pessoas atrás da parede?
+clara: All six of them walked out alive. | Todas as seis saíram vivas.
+!de How many people did that wall save? | *Six | Two | Eighty-four | Hoje a casa é um museu. O velho Salmo continua verdadeiro.
+R clara You haven't slept well, have you? What's wrong? | Você não tem dormido bem, não é? O que houve?
+> My mind won't stop, ma'am. | A minha mente não quer parar, senhora. | My father is very sick. ; I'm worried about my job. ; We are living in times of trouble.
++ I understand. What do you do when you can't sleep? | Eu entendo. O que você faz quando não consegue dormir?
+> I read a psalm and try to be still. | Eu leio um salmo e tento me aquietar. | I pour out my heart to God. ; I look at my phone, and it gets worse. ; I get up and drink some water.
++ That's good medicine. Is there someone you can call at night? | É um bom remédio. Há alguém para quem você possa ligar à noite?
+> Yes. My brother is a refuge to me. | Sim. O meu irmão é um refúgio para mim. | My wife is always by my side. ; Not yet. Could I call you? ; Yes, but I don't want to worry him.
+I Você é o tipo de pessoa que encontra silêncio no meio do barulho.
+J Quando o dia apertar, duas palavras vão abrir espaço: “Be still.”
+F Respire devagar, como quem chega em casa. | Ouça, bem longe, um relógio batendo. | Perceba que existe em você um lugar onde ninguém entra à força.
+
+=== 103 | w128 | th_voiced schwa r_sound
+G Conectivos formais: furthermore, whereas, nevertheless, on the contrary, despite the fact that.
+c Furthermore | Ademais
+c Whereas | Ao passo que
+c Nevertheless | Mesmo assim
+c On the contrary | Pelo contrário
+c In other words | Em outras palavras
+c For instance | Por exemplo
+c As far as I'm concerned | No que me diz respeito
+c To sum up | Em resumo
+c Not only | Não só
+c Despite the fact that | Apesar do fato de que
+s beto The book is old. Furthermore, the author signed it. | O livro é antigo. Ademais, o autor o assinou.
+s maria My husband loves salt, whereas I love sugar. | O meu marido ama sal, ao passo que eu amo açúcar.
+s clara She was tired. Nevertheless, she smiled at every child. | Ela estava cansada. Mesmo assim, sorriu para cada criança.
+s gabriel Boring? On the contrary! It was the best class of my life. | Chata? Pelo contrário! Foi a melhor aula da minha vida.
+s clara It's just a cold. In other words, he needs rest, not pills. | É só um resfriado. Em outras palavras, ele precisa de descanso, não de comprimidos.
+s gabriel Some flavors are strong. Garlic, for instance. | Alguns sabores são fortes. O alho, por exemplo.
+s maria As far as I'm concerned, this kitchen is closed. | No que me diz respeito, esta cozinha está fechada.
+s beto To sum up, read more and worry less. | Em resumo, leia mais e preocupe-se menos.
+s beto He not only wrote the book but also printed it. | Ele não só escreveu o livro, mas também o imprimiu.
+s clara Despite the fact that it was raining, they all came. | Apesar do fato de que estava chovendo, todos vieram.
+N A caixa de ferramentas do bom texto | Somar: furthermore, moreover, not only … but also. // Opor: nevertheless, whereas, despite the fact that. // Explicar: in other words, for instance. // Concluir: therefore, to sum up. // Cuidado: “on the contrary” nega o que foi dito; “on the other hand” mostra o outro lado.
+f 2 whereas / therefore / unless | Dois gostos opostos: “whereas” = ao passo que.
+f 3 Nevertheless / Therefore / Because | O sorriso contraria o cansaço: “Nevertheless”.
+f 4 contrary / country / century | “On the contrary” = pelo contrário.
+f 6 instance / instant / distance | “For instance” = por exemplo.
+x You want to give an example. Which words do you use? | *For instance | On the contrary | To sum up | “For instance” = por exemplo.
+x Someone says to Clara, “You must be tired of children!” She loves her work. What does she answer? | *On the contrary! I love them. | For instance! I love them. | To sum up! I love them. | “On the contrary” = pelo contrário.
+x You are finishing your speech. How do you begin the last sentence? | *To sum up | Once upon a time | For instance | “To sum up” = em resumo.
+P Em “nevertheless”, a força cai na última parte: “né-vâr-dhâ-LÉS”. | th_voiced
+T1 Uma palavra puxa outra | Ligar ideias num texto formal. | Quando você concluir esta lição, as suas frases em inglês vão se segurar pela mão.
+T2 Pelo contrário | Opor, explicar e resumir. | Quando for encerrar uma conversa importante, você vai saber dizer tudo numa frase só.
+D O discurso do brócolis
+gael: Dear parents, I ate the broccoli. Furthermore, I ate the carrots. | Queridos pais, eu comi o brócolis. Ademais, comi as cenouras.
+beto: Please go on, sir. | Por favor, prossiga, senhor.
+gael: Nevertheless, there is no cake on my plate. | Mesmo assim, não há bolo no meu prato.
+clara: On the contrary, sir. Look under your napkin. | Pelo contrário, senhor. Olhe embaixo do guardanapo.
+laura: I want cake, too! | Eu também quero bolo!
+beto: To sum up, everyone gets cake. | Em resumo, todos ganham bolo.
+L Duzentas palavras a menos
+maria: My editor cut two hundred words from my column. | O meu editor cortou duzentas palavras da minha coluna.
+gabriel: Were they bad words? | Eram palavras ruins?
+maria: On the contrary, they were beautiful. But nobody needed them. | Pelo contrário, eram lindas. Mas ninguém precisava delas.
+gabriel: It's like salt. A good cook knows when to stop. | É como o sal. Um bom cozinheiro sabe quando parar.
+maria: That's a great first sentence! Can I steal it? | Essa é uma ótima primeira frase! Posso roubar?
+gabriel: Only if you sign it “Gabriel, the cook.” | Só se você assinar “Gabriel, o cozinheiro”.
+? What did the editor do? | *He cut part of her text | He lost her column | He added two pages
+? What does Gabriel compare words to? | *Salt | Bread | Fire
+? What does Maria want to steal? | *Gabriel's sentence | The salt | The editor's pen
+H 📚 O Aprendiz que Lia Escondido | Rio de Janeiro, por volta de 1856. Na tipografia, um rapaz pobre de uns dezessete anos some entre uma tarefa e outra. O chefe vai reclamar com o diretor. Beto conta a história.
+beto: “Sir, this boy hides behind the machines, and he reads!” | “Senhor, este rapaz se esconde atrás das máquinas, e lê!”
+clara: In other words, he wasn't sleeping. He was studying. | Em outras palavras, ele não estava dormindo. Estava estudando.
+!de What was the boy doing in secret? | *Reading | Sleeping | Printing money | O chefe achou que era preguiça.
+beto: The director was a writer, too. He asked to see the boy alone. | O diretor também era escritor. Pediu para ver o rapaz a sós.
+gael: Did he send him away? | Ele mandou o rapaz embora?
+!ce Complete a resposta de Beto: “On the ___! They became friends.” | *contrary | country | century | “On the contrary” = pelo contrário.
+beto: The boy never went to a university. Nevertheless, he learned French and English. | O rapaz nunca foi à universidade. Mesmo assim, aprendeu francês e inglês.
+clara: One word pulled another, and one book pulled another. | Uma palavra puxou outra, e um livro puxou outro.
+!m O que o diretor viu que o chefe não viu? | *Um escritor onde parecia haver um preguiçoso | Um livro fora do lugar | Uma máquina quebrada | O diretor era Manuel Antônio de Almeida, de “Memórias de um Sargento de Milícias”.
+gael: What was the boy's name, Dad? | Como se chamava o rapaz, papai?
+beto: Go to the shelf, son. It's on the third book, the one with the old cover. | Vá até a estante, filho. Está no terceiro livro, o de capa gasta.
+!de Who was the boy? | *Machado de Assis, one of the greatest writers of Brazil | The director's son | The man who invented the printing machine | Palavra puxa palavra, uma ideia traz outra, e assim se faz um livro.
+R maria I need a short text about your city. How would you begin? | Eu preciso de um texto curto sobre a sua cidade. Como você começaria?
+> My city is small. Nevertheless, it has a big heart. | A minha cidade é pequena. Mesmo assim, tem um coração grande. | I would begin with the church bells. ; It's old. Furthermore, it's beautiful. ; As far as I'm concerned, it's the best one.
++ Good start! Can you give me an example? | Bom começo! Pode me dar um exemplo?
+> For instance, everybody knows the baker's name. | Por exemplo, todo mundo sabe o nome do padeiro. | Of course. Our market, for instance. ; We not only say hello but also stop to talk. ; On Sundays, for instance, we all eat together.
++ I can almost see it. And how would you end the text? | Eu quase consigo ver. E como você terminaria o texto?
+> To sum up, it's worth a visit. | Em resumo, vale uma visita. | In other words, come and see it. ; To sum up, I will never leave. ; With a question, maybe.
+I Você é o tipo de pessoa que liga uma ideia à outra como quem constrói uma ponte.
+J Quando uma palavra em inglês surgir, outra virá atrás, puxada pela mão.
+F Imagine um rapaz lendo atrás de uma máquina, com os dedos sujos de tinta. | Uma palavra puxa outra, e mais outra. | Perceba que foi assim, em silêncio, que uma grande obra começou.
+
+=== 104 | w129 | silent th_voiced final_l
+G O que a família fazia: would + verbo, used to; the way my father did.
+c Hand down | Transmitir de pai para filho
+c The way my grandmother did | Do jeito que a minha avó fazia
+c Keep the tradition alive | Manter viva a tradição
+c It runs in the family | É de família
+c A family heirloom | Uma relíquia de família
+c We would gather around | Nós nos reuníamos em volta
+c The secret ingredient | O ingrediente secreto
+c Bring back memories | Trazer lembranças
+c Where I come from | De onde eu venho
+c Go back to your roots | Voltar às suas raízes
+s maria Some families hand down gold. We hand down recipes. | Algumas famílias transmitem ouro de pai para filho. Nós transmitimos receitas.
+s gabriel I make the bread the way my grandmother did. | Eu faço o pão do jeito que a minha avó fazia.
+s beto One old song can keep the tradition alive. | Uma velha canção pode manter viva a tradição.
+s clara He talks with his hands. It runs in the family. | Ele fala com as mãos. É de família.
+s beto This old watch is a family heirloom. | Este relógio velho é uma relíquia de família.
+s maria On Sundays, we would gather around my grandfather's chair. | Aos domingos, nós nos reuníamos em volta da cadeira do meu avô.
+s gabriel The secret ingredient is time. | O ingrediente secreto é o tempo.
+s clara The smell of coffee can bring back memories. | O cheiro de café pode trazer lembranças.
+s gabriel Where I come from, nobody eats alone. | De onde eu venho, ninguém come sozinho.
+s beto If you feel lost, go back to your roots. | Se você se sentir perdido, volte às suas raízes.
+N O que a família fazia | would + verbo = costume do passado, contado com carinho: On Sundays, we would sing. // used to + verbo = costumava: We used to live there. // be used to + -ing = estar acostumado a: I'm used to waking up early. // the way + frase = do jeito que: the way my father did.
+f 4 runs / run / running | “It” pede S: “it runs in the family” = é de família.
+f 6 gather / father / rather | “Gather” = reunir-se.
+f 2 way / day / say | “The way my grandmother did” = do jeito que a minha avó fazia.
+f 9 come / came / coming | “Where I come from” = de onde eu venho.
+x Your son sings just like your father. What do you say? | *It runs in the family. | It runs in the park. | It runs out of the family. | “It runs in the family” = é de família.
+x A ring has been in your family for a hundred years. What is it? | *A family heirloom | A secret ingredient | A piece of raw material | “Heirloom” = relíquia de família.
+x How do you say “Aos domingos, nós cantávamos”, with love for the past? | *On Sundays, we would sing. | On Sundays, we will sing. | On Sundays, we are singing. | “Would” + verbo = costume lembrado com carinho.
+P Em “heirloom”, o H é mudo, como em “hour”: “ÉR-lum”. | silent
+T1 De pai para filho | Contar o que a sua família guarda. | Quando você concluir esta lição, as histórias da sua casa vão poder ser contadas em inglês.
+T2 O jeito da minha avó | Falar de costumes com saudade boa. | Quando sentir um cheiro conhecido, vai lhe vir uma frase: “This brings back memories.”
+D O molho da caixinha
+liz: Daddy, what is the secret ingredient? | Papai, qual é o ingrediente secreto?
+gabriel: I can't tell you. My grandmother handed it down to me. | Não posso contar. A minha avó o transmitiu a mim.
+davi: I know! I saw the box in the trash! | Eu sei! Eu vi a caixinha no lixo!
+maria: Gabriel! Is your grandmother's sauce from a box? | Gabriel! O molho da sua avó é de caixinha?
+gabriel: She handed down the box, too. | Ela transmitiu a caixinha também.
+liz: It runs in the family! | É de família!
+L A cadeira de Natal
+beto: My father always left an empty chair at Christmas dinner. | O meu pai sempre deixava uma cadeira vazia na ceia de Natal.
+clara: Who was it for? | Para quem era?
+beto: “For someone who has nowhere to go,” he would say. | “Para alguém que não tem aonde ir”, ele dizia.
+clara: Did anybody ever sit there? | Alguém chegou a se sentar ali?
+beto: Once. It was the new teacher, far away from home. | Uma vez. Foi o professor novo, longe de casa.
+clara: And now he is Laura's godfather! | E agora ele é o padrinho da Laura!
+? What did Beto's father do every Christmas? | *He left an empty chair | He closed the door early | He cooked alone
+? Who sat in the chair once? | *A new teacher | A famous singer | Beto's brother
+? What is that man today? | *Laura's godfather | Clara's patient | Gael's uncle
+H 🥘 O Caderno Manchado | Maria quer passar a limpo o caderno de receitas da bisavó. As páginas estão amareladas e cheias de manchas. Gabriel se aproxima com uma colher de pau na mão.
+maria: Look at this page! There is a big brown stain, and I can hardly read it. | Olhe esta página! Tem uma mancha marrom enorme, e eu mal consigo ler.
+gabriel: Wait. Smell it. | Espere. Cheire.
+maria: Coffee! After all these years! | Café! Depois de todos estes anos!
+!de What is the stain on the page? | *Coffee | Paint | Chocolate | Maria para de escrever. Ela se lembra de uma história.
+maria: She was writing this recipe when the telegram came. | Ela estava escrevendo esta receita quando o telegrama chegou.
+davi: What did it say, Mom? | O que ele dizia, mamãe?
+maria: “The war is over. I'm coming home.” And she dropped her cup. | “A guerra acabou. Estou voltando para casa.” E ela deixou a xícara cair.
+!m Por que ninguém nunca limpou aquela página? | *Porque a mancha guarda o dia mais feliz da casa | Porque faltou sabão | Porque a receita era ruim | Certas manchas são assinaturas.
+davi: And this one? It looks like a tiny hand. | E esta? Parece uma mãozinha.
+maria: Flour and butter. That hand is mine. I was two years old. | Farinha e manteiga. Essa mão é minha. Eu tinha dois anos.
+!ce Complete: “A clean copy can't ___ back memories.” | *bring | brings | brought | “Can't” + verbo simples: “bring back” = trazer de volta.
+liz: Mommy, my page is ready! | Mamãe, a minha página está pronta!
+gabriel: Liz! That's tomato sauce! | Liz! Isso é molho de tomate!
+maria: Leave it there, my love. It runs in the family. | Deixe aí, meu amor. É de família.
+!de What does Maria decide to do with the old book? | *Keep it just as it is | Throw it away | Wash every page | Ninguém passou nada a limpo. Fizeram mais café.
+R gabriel What did your family use to do on Sundays? | O que a sua família costumava fazer aos domingos?
+> We would gather around my grandmother's table. | Nós nos reuníamos em volta da mesa da minha avó. | We used to go to church together. ; My father would tell stories. ; We would cook all morning.
++ That brings back memories! And what was the best dish? | Isso me traz lembranças! E qual era o melhor prato?
+> Her chicken. Nobody knew the secret ingredient. | O frango dela. Ninguém sabia o ingrediente secreto. | Rice and beans, the way my grandmother did. ; Her bread. She handed down the recipe to me. ; My mother's lasagna, sir.
++ And do you keep the tradition alive? | E você mantém viva a tradição?
+> Yes. Where I come from, nobody eats alone. | Sim. De onde eu venho, ninguém come sozinho. | Every Sunday, sir. ; I'm trying to go back to my roots. ; Yes, and now my son sets the table.
+I Você é o tipo de pessoa que guarda as manchas boas.
+J Quando sentir um cheiro conhecido, uma história da sua família vai pedir para ser contada.
+F Imagine um caderno velho aberto na mesa da cozinha. | Passe o dedo por uma mancha antiga. | Perceba quem está do outro lado dela, sorrindo.

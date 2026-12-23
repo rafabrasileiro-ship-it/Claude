@@ -1,0 +1,778 @@
+{
+ "id": "L098",
+ "number": 98,
+ "origin": "autoral",
+ "title": "Crescimento Sólido",
+ "grammar": "Somar, concluir, contrariar: moreover, consequently, nevertheless, despite.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Steady growth",
+   "pt": "Crescimento constante"
+  },
+  {
+   "id": "c2",
+   "en": "Moreover",
+   "pt": "Além disso"
+  },
+  {
+   "id": "c3",
+   "en": "Consequently",
+   "pt": "Consequentemente"
+  },
+  {
+   "id": "c4",
+   "en": "Get rich quick",
+   "pt": "Enriquecer depressa"
+  },
+  {
+   "id": "c5",
+   "en": "Pay off a debt",
+   "pt": "Quitar uma dívida"
+  },
+  {
+   "id": "c6",
+   "en": "Reinvest the profit",
+   "pt": "Reinvestir o lucro"
+  },
+  {
+   "id": "c7",
+   "en": "Live within your means",
+   "pt": "Viver de acordo com o que se ganha"
+  },
+  {
+   "id": "c8",
+   "en": "Expand too fast",
+   "pt": "Expandir depressa demais"
+  },
+  {
+   "id": "c9",
+   "en": "Stay grounded",
+   "pt": "Manter os pés no chão"
+  },
+  {
+   "id": "c10",
+   "en": "One customer at a time",
+   "pt": "Um cliente de cada vez"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "jose",
+   "en": "Steady growth is better than sudden luck.",
+   "pt": "Crescimento constante é melhor do que sorte repentina."
+  },
+  {
+   "id": "s2",
+   "who": "beatriz",
+   "en": "The office is too small. Moreover, it's expensive.",
+   "pt": "O escritório é pequeno demais. Além disso, é caro."
+  },
+  {
+   "id": "s3",
+   "who": "flavia",
+   "en": "It didn't rain in March. Consequently, prices went up.",
+   "pt": "Não choveu em março. Consequentemente, os preços subiram."
+  },
+  {
+   "id": "s4",
+   "who": "rafael",
+   "en": "If a man promises that you will get rich quick, walk away.",
+   "pt": "Se um homem prometer que você vai enriquecer depressa, vá embora."
+  },
+  {
+   "id": "s5",
+   "who": "beatriz",
+   "en": "It feels good to pay off a debt.",
+   "pt": "É bom quitar uma dívida."
+  },
+  {
+   "id": "s6",
+   "who": "jose",
+   "en": "Every December, we reinvest the profit.",
+   "pt": "Todo dezembro, nós reinvestimos o lucro."
+  },
+  {
+   "id": "s7",
+   "who": "beatriz",
+   "en": "Live within your means, and you will sleep well.",
+   "pt": "Viva de acordo com o que você ganha, e vai dormir bem."
+  },
+  {
+   "id": "s8",
+   "who": "flavia",
+   "en": "Many companies fail because they expand too fast.",
+   "pt": "Muitas empresas quebram porque expandem depressa demais."
+  },
+  {
+   "id": "s9",
+   "who": "rafael",
+   "en": "After a great year, stay grounded.",
+   "pt": "Depois de um ano excelente, mantenha os pés no chão."
+  },
+  {
+   "id": "s10",
+   "who": "jose",
+   "en": "We have grown one customer at a time.",
+   "pt": "Nós crescemos um cliente de cada vez."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "A moeda plantada",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "cecilia",
+     "en": "I planted my coin in the garden.",
+     "pt": "Eu plantei a minha moeda no jardim."
+    },
+    {
+     "who": "arthur",
+     "en": "Money doesn't grow in gardens, Cecília!",
+     "pt": "Dinheiro não cresce em jardim, Cecília!"
+    },
+    {
+     "who": "cecilia",
+     "en": "Daddy said that money can grow.",
+     "pt": "O papai disse que o dinheiro pode crescer."
+    },
+    {
+     "who": "jose",
+     "en": "Yes, sweetheart, but slowly, and in the bank.",
+     "pt": "Sim, minha querida, mas devagar, e no banco."
+    },
+    {
+     "who": "beatriz",
+     "en": "José, how strange! Now there are two coins there.",
+     "pt": "José, que estranho! Agora há duas moedas ali."
+    },
+    {
+     "who": "jose",
+     "en": "What can I say? I believe in steady growth.",
+     "pt": "O que eu posso dizer? Eu acredito em crescimento constante."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Cinco lojas",
+  "lines": [
+   {
+    "who": "beatriz",
+    "en": "The bank is offering us money for five new stores.",
+    "pt": "O banco está nos oferecendo dinheiro para cinco lojas novas."
+   },
+   {
+    "who": "jose",
+    "en": "Five? We have only learned how to run one.",
+    "pt": "Cinco? Nós só aprendemos a cuidar de uma."
+   },
+   {
+    "who": "beatriz",
+    "en": "They say that we could be rich in two years.",
+    "pt": "Eles dizem que nós poderíamos ficar ricos em dois anos."
+   },
+   {
+    "who": "jose",
+    "en": "Or we could lose in two years what took us thirty.",
+    "pt": "Ou poderíamos perder em dois anos o que levou trinta."
+   },
+   {
+    "who": "beatriz",
+    "en": "So what is your answer?",
+    "pt": "Então qual é a sua resposta?"
+   },
+   {
+    "who": "jose",
+    "en": "One more store, and we pay for it with our own money.",
+    "pt": "Mais uma loja, e nós a pagamos com o nosso próprio dinheiro."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What is the bank offering?",
+    "options": [
+     "Money for five stores",
+     "A new office",
+     "Five trucks"
+    ],
+    "answer": "Money for five stores",
+    "lang": "pt"
+   },
+   {
+    "q": "How long did it take them to build what they have?",
+    "options": [
+     "Thirty years",
+     "Two years",
+     "Five years"
+    ],
+    "answer": "Thirty years",
+    "lang": "pt"
+   },
+   {
+    "q": "How many new stores does José want?",
+    "options": [
+     "One",
+     "Five",
+     "None"
+    ],
+    "answer": "One",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Preço de uma Flor",
+  "icon": "🌷",
+  "cast": [
+   "beatriz",
+   "arthur",
+   "jose",
+   "cecilia"
+  ],
+  "intro": "Holanda, inverno de 1637. O bulbo de certa tulipa chega a custar tanto quanto uma casa. Beatriz conta a história, e Arthur não acredita no que ouve.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "beatriz",
+      "en": "Some people sold their animals and their tools to buy tulips.",
+      "pt": "Algumas pessoas venderam os animais e as ferramentas para comprar tulipas."
+     },
+     {
+      "who": "arthur",
+      "en": "Just for a flower? Why?",
+      "pt": "Só por uma flor? Por quê?"
+     },
+     {
+      "who": "beatriz",
+      "en": "Because tomorrow someone else would pay even more for it.",
+      "pt": "Porque amanhã outra pessoa pagaria ainda mais por ela."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why did they buy the flowers?",
+     "options": [
+      "To sell them for more money",
+      "To give them to their wives",
+      "To put them in a soup"
+     ],
+     "answer": "To sell them for more money",
+     "lang": "en",
+     "why": "Muitos nem chegavam a ver a flor."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "They were buying with money that they didn't have.",
+      "pt": "Eles compravam com um dinheiro que não tinham."
+     },
+     {
+      "who": "arthur",
+      "en": "And did the price ever stop going up?",
+      "pt": "E o preço alguma vez parou de subir?"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Numa manhã de fevereiro, ninguém apareceu para comprar. Complete: “___, the price fell in a few days.”",
+     "options": [
+      "Consequently",
+      "Although",
+      "Unless"
+     ],
+     "answer": "Consequently",
+     "lang": "en",
+     "why": "“Consequently” = consequentemente."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beatriz",
+      "en": "On Monday, a man was rich. On Friday, he owned a box of flowers.",
+      "pt": "Na segunda, um homem era rico. Na sexta, era dono de uma caixa de flores."
+     },
+     {
+      "who": "arthur",
+      "en": "And who was all right after that, Mom?",
+      "pt": "E quem ficou bem depois disso, mamãe?"
+     },
+     {
+      "who": "beatriz",
+      "en": "The ones who still had their animals and their tools.",
+      "pt": "Os que ainda tinham os animais e as ferramentas."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que protegeu essas pessoas?",
+     "options": [
+      "Não trocaram o trabalho por uma promessa",
+      "Compraram as flores mais caras",
+      "Tiveram mais sorte do que os outros"
+     ],
+     "answer": "Não trocaram o trabalho por uma promessa",
+     "lang": "pt",
+     "why": "A riqueza feita depressa diminui; a que se ajunta com as mãos cresce."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "cecilia",
+      "en": "Can I have a tulip, Daddy?",
+      "pt": "Eu posso ter uma tulipa, papai?"
+     },
+     {
+      "who": "jose",
+      "en": "Of course, sweetheart. Flowers are for looking at.",
+      "pt": "Claro, minha querida. Flores são para olhar."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What is a flower worth to José?",
+     "options": [
+      "The joy of looking at it",
+      "The price of a house",
+      "Nothing at all"
+     ],
+     "answer": "The joy of looking at it",
+     "lang": "en",
+     "why": "Ele comprou três. Custaram o preço de três flores."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "flavia",
+  "ask": "I have a great offer for you. You can double your money in a month!",
+  "askPt": "Eu tenho uma ótima oferta para você. Você pode dobrar o seu dinheiro em um mês!",
+  "model": "No, thank you. I prefer steady growth.",
+  "modelPt": "Não, obrigado. Eu prefiro crescimento constante.",
+  "accept": [
+   "No, thank you. I prefer steady growth.",
+   "That sounds too good to be true.",
+   "How is that possible, ma'am?",
+   "I live within my means."
+  ],
+  "turns": [
+   {
+    "ask": "Good answer! It was only a test. What do you do with your profit?",
+    "askPt": "Boa resposta! Era só um teste. O que você faz com o seu lucro?",
+    "model": "I reinvest it in the company.",
+    "modelPt": "Eu o reinvisto na empresa.",
+    "accept": [
+     "I reinvest it in the company.",
+     "I pay off my debts first.",
+     "I save a part of it.",
+     "I help my family and my church."
+    ]
+   },
+   {
+    "ask": "And what is your plan for next year?",
+    "askPt": "E qual é o seu plano para o ano que vem?",
+    "model": "I want to grow one customer at a time.",
+    "modelPt": "Eu quero crescer um cliente de cada vez.",
+    "accept": [
+     "I want to grow one customer at a time.",
+     "We will open one more store.",
+     "I'm going to stay grounded.",
+     "We won't expand too fast."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w124",
+ "tips": [
+  "th_voiceless",
+  "final_consonant",
+  "r_sound"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que cresce como as árvores: também para baixo.",
+  "presupposition": "Quando ouvir uma promessa fácil demais, os seus pés vão procurar o chão.",
+  "futurePacing": [
+   "Imagine um anel a mais no tronco de uma árvore.",
+   "Foi um ano inteiro, e quase ninguém notou.",
+   "Perceba quantos anéis você já tem."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Pés no chão",
+   "objective": "Falar de lucro, de dívida e de prudência.",
+   "intro": "Quando você concluir esta lição, vai saber recusar em inglês uma promessa fácil demais.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "A stranger promises to double your money in a week. What do you do?",
+     "options": [
+      "I walk away.",
+      "I give him everything.",
+      "I ask my friends for more money."
+     ],
+     "answer": "I walk away.",
+     "explain": "Quem promete pressa costuma esconder o risco.",
+     "speak": "I walk away."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Which company is growing in a healthy way?",
+     "options": [
+      "The one that grows a little every year",
+      "The one that borrows more every day",
+      "The one that opened fifty stores in a month"
+     ],
+     "answer": "The one that grows a little every year",
+     "explain": "“Steady growth” = crescimento constante.",
+     "speak": "The one that grows a little every year"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Além disso, consequentemente",
+   "objective": "Encadear razões.",
+   "intro": "Quando você explicar uma decisão, cada frase vai segurar a seguinte.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Somar, concluir, contrariar",
+     "body": "moreover = além disso: It's small. Moreover, it's old.\nconsequently = consequentemente.\nnevertheless = mesmo assim: It was hard. Nevertheless, we grew.\ndespite + substantivo = apesar de: despite the crisis.\ngrow by ten percent = crescer dez por cento.",
+     "examples": [
+      "s2",
+      "s3",
+      "s7"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "Moreover",
+     "options": [
+      "Moreover",
+      "Although",
+      "Unless"
+     ],
+     "explain": "Mais um problema do mesmo lado: “Moreover” = além disso."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "Consequently",
+     "options": [
+      "Consequently",
+      "Although",
+      "Despite"
+     ],
+     "explain": "Uma coisa levou à outra: “Consequently”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s7",
+     "blank": "within",
+     "options": [
+      "within",
+      "without",
+      "between"
+     ],
+     "explain": "“Within your means” = dentro do que você ganha."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Cinco lojas",
+   "objective": "Reconhecer no ouvido as expressões que você já viu.",
+   "intro": "Quando a primeira frase conhecida aparecer, o resto da conversa vai se abrir para você.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s6"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "A moeda plantada",
+   "objective": "Entrar na conversa e montar as falas principais.",
+   "intro": "Quando as palavras surgirem uma a uma, deixe a melodia da frase guiar você.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Treinar os sons difíceis e manter uma conversa curta.",
+   "intro": "Quando a boca aprender o caminho, a frase vai sair inteira, sem esforço.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Growth” termina com o TH soprado: “grôuth”. A língua aparece entre os dentes.",
+     "tip": "th_voiceless"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Preço de uma Flor",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "“The chair is strong. It's beautiful, too.” Which word joins two good points?",
+     "options": [
+      "Moreover",
+      "However",
+      "Unless"
+     ],
+     "answer": "Moreover",
+     "explain": "“Moreover” soma: além disso.",
+     "speak": "Moreover"
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "grounded",
+     "options": [
+      "grounded",
+      "ground",
+      "grounding"
+     ],
+     "explain": "“Stay” + adjetivo: “stay grounded”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    },
+    {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s7"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

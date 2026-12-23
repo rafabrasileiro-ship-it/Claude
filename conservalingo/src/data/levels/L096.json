@@ -1,0 +1,771 @@
+{
+ "id": "L096",
+ "number": 96,
+ "origin": "autoral",
+ "title": "Mediação de Acordos",
+ "grammar": "Perguntas delicadas: Could you tell me what you need?; on behalf of; nevertheless.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "On behalf of",
+   "pt": "Em nome de"
+  },
+  {
+   "id": "c2",
+   "en": "Reach an agreement",
+   "pt": "Chegar a um acordo"
+  },
+  {
+   "id": "c3",
+   "en": "Both parties",
+   "pt": "Ambas as partes"
+  },
+  {
+   "id": "c4",
+   "en": "In the meantime",
+   "pt": "Enquanto isso"
+  },
+  {
+   "id": "c5",
+   "en": "Give in",
+   "pt": "Ceder"
+  },
+  {
+   "id": "c6",
+   "en": "Clear the air",
+   "pt": "Desfazer o mal-estar"
+  },
+  {
+   "id": "c7",
+   "en": "What matters most",
+   "pt": "O que mais importa"
+  },
+  {
+   "id": "c8",
+   "en": "A win-win solution",
+   "pt": "Uma solução boa para todos"
+  },
+  {
+   "id": "c9",
+   "en": "Put yourself in his shoes",
+   "pt": "Pôr-se no lugar dele"
+  },
+  {
+   "id": "c10",
+   "en": "Bury the hatchet",
+   "pt": "Fazer as pazes"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "beatriz",
+   "en": "I speak on behalf of the whole family.",
+   "pt": "Eu falo em nome da família inteira."
+  },
+  {
+   "id": "s2",
+   "who": "jose",
+   "en": "It took us all night to reach an agreement.",
+   "pt": "Nós levamos a noite toda para chegar a um acordo."
+  },
+  {
+   "id": "s3",
+   "who": "beatriz",
+   "en": "Both parties have to sign on this line.",
+   "pt": "Ambas as partes têm que assinar nesta linha."
+  },
+  {
+   "id": "s4",
+   "who": "flavia",
+   "en": "In the meantime, nobody should cut the trees.",
+   "pt": "Enquanto isso, ninguém deveria cortar as árvores."
+  },
+  {
+   "id": "s5",
+   "who": "rafael",
+   "en": "He won't give in, and neither will his brother.",
+   "pt": "Ele não vai ceder, nem o irmão dele."
+  },
+  {
+   "id": "s6",
+   "who": "beatriz",
+   "en": "Let's sit down together and clear the air.",
+   "pt": "Vamos nos sentar juntos e desfazer o mal-estar."
+  },
+  {
+   "id": "s7",
+   "who": "flavia",
+   "en": "Ask them what matters most to each one.",
+   "pt": "Pergunte a eles o que mais importa para cada um."
+  },
+  {
+   "id": "s8",
+   "who": "jose",
+   "en": "Be patient. There must be a win-win solution.",
+   "pt": "Tenha paciência. Deve haver uma solução boa para todos."
+  },
+  {
+   "id": "s9",
+   "who": "beatriz",
+   "en": "Before you judge him, put yourself in his shoes.",
+   "pt": "Antes de julgá-lo, ponha-se no lugar dele."
+  },
+  {
+   "id": "s10",
+   "who": "rafael",
+   "en": "After twenty years, they decided to bury the hatchet.",
+   "pt": "Depois de vinte anos, eles decidiram fazer as pazes."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O urso da fronteira",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "arthur",
+     "en": "She is on my side of the car!",
+     "pt": "Ela está do meu lado do carro!"
+    },
+    {
+     "who": "cecilia",
+     "en": "His elbow is in my house!",
+     "pt": "O cotovelo dele está na minha casa!"
+    },
+    {
+     "who": "beatriz",
+     "en": "On behalf of this family, I propose a border.",
+     "pt": "Em nome desta família, eu proponho uma fronteira."
+    },
+    {
+     "who": "jose",
+     "en": "The big bear will sit in the middle.",
+     "pt": "O urso grande vai se sentar no meio."
+    },
+    {
+     "who": "arthur",
+     "en": "Good. Both parties agree.",
+     "pt": "Ótimo. Ambas as partes concordam."
+    },
+    {
+     "who": "cecilia",
+     "en": "The bear is on my side!",
+     "pt": "O urso está do meu lado!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "A cafeteira da discórdia",
+  "lines": [
+   {
+    "who": "beatriz",
+    "en": "The night team and the day team aren't speaking.",
+    "pt": "A equipe da noite e a equipe do dia não estão se falando."
+   },
+   {
+    "who": "jose",
+    "en": "What are they fighting about?",
+    "pt": "Por que eles estão brigando?"
+   },
+   {
+    "who": "beatriz",
+    "en": "The coffee machine. Each team says that the other one leaves it dirty.",
+    "pt": "Por causa da cafeteira. Cada equipe diz que a outra a deixa suja."
+   },
+   {
+    "who": "jose",
+    "en": "They are both right. I have seen it.",
+    "pt": "As duas têm razão. Eu já vi."
+   },
+   {
+    "who": "beatriz",
+    "en": "So what do we do?",
+    "pt": "Então o que nós fazemos?"
+   },
+   {
+    "who": "jose",
+    "en": "Tomorrow, I'm going to wash it myself, in front of everyone.",
+    "pt": "Amanhã, eu mesmo vou lavá-la, na frente de todos."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What are the teams fighting about?",
+    "options": [
+     "A coffee machine",
+     "Their salaries",
+     "A parking space"
+    ],
+    "answer": "A coffee machine",
+    "lang": "pt"
+   },
+   {
+    "q": "Who is right, according to José?",
+    "options": [
+     "Both teams",
+     "The night team",
+     "Nobody"
+    ],
+    "answer": "Both teams",
+    "lang": "pt"
+   },
+   {
+    "q": "What is José going to do?",
+    "options": [
+     "Wash the machine himself",
+     "Buy a new machine",
+     "Fire the night team"
+    ],
+    "answer": "Wash the machine himself",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Laranjeira da Cerca",
+  "icon": "🍊",
+  "cast": [
+   "rafael",
+   "flavia"
+  ],
+  "intro": "Dois irmãos, duas fazendas e uma laranjeira enorme, bem na divisa. Faz vinte anos que eles não se falam por causa dela. Flávia foi chamada para mediar.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "rafael",
+      "en": "The older brother says that the tree is his. The younger one says the same.",
+      "pt": "O irmão mais velho diz que a árvore é dele. O mais novo diz a mesma coisa."
+     },
+     {
+      "who": "flavia",
+      "en": "In twenty years, nobody has asked them the most important question.",
+      "pt": "Em vinte anos, ninguém fez a eles a pergunta mais importante."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Qual você acha que é a pergunta?",
+     "options": [
+      "Para que cada um quer a árvore",
+      "Quantos anos tem a árvore",
+      "Qual dos dois é o mais forte"
+     ],
+     "answer": "Para que cada um quer a árvore",
+     "lang": "pt",
+     "why": "Quem briga pela coisa se esquece do motivo."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "flavia",
+      "en": "So I asked, “Could you tell me what you need the tree for?”",
+      "pt": "Então eu perguntei: “Poderiam me dizer para que precisam da árvore?”"
+     },
+     {
+      "who": "rafael",
+      "en": "The older one wants the oranges for his store.",
+      "pt": "O mais velho quer as laranjas para a venda dele."
+     },
+     {
+      "who": "flavia",
+      "en": "And the younger one keeps bees. He only wants the flowers!",
+      "pt": "E o mais novo cria abelhas. Ele só quer as flores!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What does the younger brother want?",
+     "options": [
+      "The flowers",
+      "The oranges",
+      "The wood"
+     ],
+     "answer": "The flowers",
+     "lang": "en",
+     "why": "Vinte anos de briga, e eles nem queriam a mesma coisa."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "rafael",
+      "en": "The flowers come first, and the fruit comes later.",
+      "pt": "As flores vêm primeiro, e os frutos vêm depois."
+     },
+     {
+      "who": "flavia",
+      "en": "And the more bees there are, the more oranges they will have.",
+      "pt": "E quanto mais abelhas houver, mais laranjas eles vão ter."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete: “Gentlemen, this is a win-win ___.”",
+     "options": [
+      "solution",
+      "station",
+      "question"
+     ],
+     "answer": "solution",
+     "lang": "en",
+     "why": "“A win-win solution” = uma solução boa para todos."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "rafael",
+      "en": "They looked at each other for a long time, and then they shook hands.",
+      "pt": "Eles se olharam por um longo tempo, e então apertaram as mãos."
+     },
+     {
+      "who": "flavia",
+      "en": "This morning, someone left a jar on our porch: orange honey.",
+      "pt": "Hoje de manhã, alguém deixou um pote na nossa varanda: mel de laranjeira."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Who must have left the jar?",
+     "options": [
+      "The two brothers",
+      "The bees",
+      "A lost driver"
+     ],
+     "answer": "The two brothers",
+     "lang": "en",
+     "why": "Bem-aventurados os pacificadores."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "rafael",
+  "ask": "My neighbor has built a fence on my land!",
+  "askPt": "O meu vizinho construiu uma cerca na minha terra!",
+  "model": "I understand. Could you tell me what happened?",
+  "modelPt": "Eu entendo. O senhor poderia me dizer o que aconteceu?",
+  "accept": [
+   "I understand. Could you tell me what happened?",
+   "I'm sorry to hear that.",
+   "Let's sit down and clear the air.",
+   "What matters most to you, sir?"
+  ],
+  "turns": [
+   {
+    "ask": "I just want my path to the river back.",
+    "askPt": "Eu só quero de volta o meu caminho até o rio.",
+    "model": "So the fence could stay, with a gate.",
+    "modelPt": "Então a cerca poderia ficar, com um portão.",
+    "accept": [
+     "So the fence could stay, with a gate.",
+     "Put yourself in his shoes for a moment.",
+     "Have you told him that?",
+     "In the meantime, let's talk to him."
+    ]
+   },
+   {
+    "ask": "A gate! I hadn't thought of that. And if he says no?",
+    "askPt": "Um portão! Eu não tinha pensado nisso. E se ele disser não?",
+    "model": "Then I'll speak to him on behalf of your family.",
+    "modelPt": "Então eu falo com ele em nome da sua família.",
+    "accept": [
+     "Then I'll speak to him on behalf of your family.",
+     "There must be a win-win solution.",
+     "Both parties have to give in a little.",
+     "He won't. He must miss you, too."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w38",
+ "tips": [
+  "r_sound",
+  "th_voiced",
+  "final_consonant"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que faz a pergunta que ninguém fez.",
+  "presupposition": "Quando dois amigos brigarem, uma curiosidade boa vai surgir: “What matters most to each one?”",
+  "futurePacing": [
+   "Imagine uma laranjeira no meio de uma cerca.",
+   "De um lado, abelhas. Do outro, cestos de frutas.",
+   "Perceba que a cerca já não separa ninguém."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Em nome de",
+   "objective": "Falar por alguém e aproximar dois lados.",
+   "intro": "Quando você concluir esta lição, vai saber entrar numa briga pela porta da paz.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "How do you ask politely?",
+     "options": [
+      "Could you tell me what you need?",
+      "Could you tell me what do you need?",
+      "Tell me what you need, now!"
+     ],
+     "answer": "Could you tell me what you need?",
+     "explain": "Depois de “tell me what”, a frase volta à ordem normal.",
+     "speak": "Could you tell me what you need?"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Two brothers haven't spoken for years. What does a peacemaker say?",
+     "options": [
+      "Let's clear the air.",
+      "Let's clean the car.",
+      "Let's clear the table."
+     ],
+     "answer": "Let's clear the air.",
+     "explain": "“Clear the air” = desfazer o mal-estar.",
+     "speak": "Let's clear the air."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "No sapato do outro",
+   "objective": "Perguntar com delicadeza o que cada um quer.",
+   "intro": "Quando dois amigos discutirem, a pergunta certa vai chegar até você.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Perguntas delicadas",
+     "body": "Could you tell me + frase na ordem normal: Could you tell me what you need? (e não “what do you need”).\nI wonder if = será que: I wonder if we could talk.\non behalf of = em nome de.\nnevertheless = mesmo assim: He was angry. Nevertheless, he listened.",
+     "examples": [
+      "s1",
+      "s5",
+      "s9"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "behalf",
+     "options": [
+      "behalf",
+      "belief",
+      "behave"
+     ],
+     "explain": "“On behalf of” = em nome de."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "give",
+     "options": [
+      "give",
+      "live",
+      "drive"
+     ],
+     "explain": "“Give in” = ceder."
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "shoes",
+     "options": [
+      "shoes",
+      "shows",
+      "shirts"
+     ],
+     "explain": "“In his shoes” = no lugar dele. Em inglês, calça-se o sapato do outro."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "A cafeteira da discórdia",
+   "objective": "Entender uma conversa inteira só pelo ouvido.",
+   "intro": "Quando você ouvir a conversa pela segunda vez, vai entender muito mais do que imagina.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O urso da fronteira",
+   "objective": "Acompanhar o diálogo e responder no momento certo.",
+   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Falar com clareza, palavra por palavra, e conversar em inglês.",
+   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Bury” não é “biúri”: é “béri”, igual a “berry”.",
+     "tip": "r_sound"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Laranjeira da Cerca",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Both sides are happy with the deal. What have they found?",
+     "options": [
+      "A win-win solution",
+      "The weakest link",
+      "A broken promise"
+     ],
+     "answer": "A win-win solution",
+     "explain": "“Win-win” = todos ganham.",
+     "speak": "A win-win solution"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "reach",
+     "options": [
+      "reach",
+      "reached",
+      "reaching"
+     ],
+     "explain": "“To” + verbo: “to reach an agreement”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s7"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s9"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

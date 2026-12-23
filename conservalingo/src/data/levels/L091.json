@@ -1,0 +1,772 @@
+{
+ "id": "L091",
+ "number": 91,
+ "origin": "autoral",
+ "title": "Música e Disciplina",
+ "grammar": "Verbo puxa verbo: enjoy playing, learn to play; stop playing × stop to play.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Play by ear",
+   "pt": "Tocar de ouvido"
+  },
+  {
+   "id": "c2",
+   "en": "Learn by heart",
+   "pt": "Aprender de cor"
+  },
+  {
+   "id": "c3",
+   "en": "Keep the beat",
+   "pt": "Manter o ritmo"
+  },
+  {
+   "id": "c4",
+   "en": "Sheet music",
+   "pt": "Partitura"
+  },
+  {
+   "id": "c5",
+   "en": "A wrong note",
+   "pt": "Uma nota errada"
+  },
+  {
+   "id": "c6",
+   "en": "Stay in tune",
+   "pt": "Manter a afinação"
+  },
+  {
+   "id": "c7",
+   "en": "Practice scales",
+   "pt": "Praticar escalas"
+  },
+  {
+   "id": "c8",
+   "en": "A standing ovation",
+   "pt": "Aplausos de pé"
+  },
+  {
+   "id": "c9",
+   "en": "Strike the right note",
+   "pt": "Acertar o tom"
+  },
+  {
+   "id": "c10",
+   "en": "With all your soul",
+   "pt": "Com toda a alma"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "helena",
+   "en": "My grandfather used to play by ear.",
+   "pt": "O meu avô tocava de ouvido."
+  },
+  {
+   "id": "s2",
+   "who": "helena",
+   "en": "The best songs are the ones we learn by heart.",
+   "pt": "As melhores canções são as que aprendemos de cor."
+  },
+  {
+   "id": "s3",
+   "who": "helena",
+   "en": "Tap your foot to keep the beat.",
+   "pt": "Bata o pé para manter o ritmo."
+  },
+  {
+   "id": "s4",
+   "who": "miguel",
+   "en": "I can read sheet music, but very slowly.",
+   "pt": "Eu sei ler partitura, mas bem devagar."
+  },
+  {
+   "id": "s5",
+   "who": "helena",
+   "en": "A wrong note won't ruin the whole song.",
+   "pt": "Uma nota errada não estraga a música inteira."
+  },
+  {
+   "id": "s6",
+   "who": "helena",
+   "en": "Listen to each other, and you will stay in tune.",
+   "pt": "Ouçam uns aos outros, e vocês vão manter a afinação."
+  },
+  {
+   "id": "s7",
+   "who": "miguel",
+   "en": "I practice scales before breakfast.",
+   "pt": "Eu pratico escalas antes do café da manhã."
+  },
+  {
+   "id": "s8",
+   "who": "ayrton",
+   "en": "Her students got a standing ovation.",
+   "pt": "Os alunos dela receberam aplausos de pé."
+  },
+  {
+   "id": "s9",
+   "who": "ayrton",
+   "en": "A good speech has to strike the right note.",
+   "pt": "Um bom discurso tem que acertar o tom."
+  },
+  {
+   "id": "s10",
+   "who": "helena",
+   "en": "Sing with all your soul, even if the room is empty.",
+   "pt": "Cante com toda a alma, mesmo que a sala esteja vazia."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O silêncio entre as notas",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "miguel",
+     "en": "Mom, I practiced for one hour!",
+     "pt": "Mamãe, eu pratiquei por uma hora!"
+    },
+    {
+     "who": "helena",
+     "en": "That's strange. I only heard ten minutes.",
+     "pt": "Que estranho. Eu só ouvi dez minutos."
+    },
+    {
+     "who": "miguel",
+     "en": "I was practicing the silence between the notes.",
+     "pt": "Eu estava praticando o silêncio entre as notas."
+    },
+    {
+     "who": "ayrton",
+     "en": "Very good, son. You play it skillfully.",
+     "pt": "Muito bem, filho. Você o toca com arte."
+    },
+    {
+     "who": "helena",
+     "en": "Then tonight you will enjoy the silence between the meals.",
+     "pt": "Então hoje à noite você vai apreciar o silêncio entre as refeições."
+    },
+    {
+     "who": "miguel",
+     "en": "I'm going back to my scales!",
+     "pt": "Eu vou voltar para as minhas escalas!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Uma nota só",
+  "lines": [
+   {
+    "who": "ayrton",
+    "en": "That man has been sitting there for forty minutes.",
+    "pt": "Aquele homem está sentado ali há quarenta minutos."
+   },
+   {
+    "who": "helena",
+    "en": "He plays the triangle. He has only one note tonight.",
+    "pt": "Ele toca triângulo. Ele só tem uma nota hoje."
+   },
+   {
+    "who": "ayrton",
+    "en": "Only one? And what if he misses it?",
+    "pt": "Só uma? E se ele errar?"
+   },
+   {
+    "who": "helena",
+    "en": "Then everyone will remember him.",
+    "pt": "Aí todos vão se lembrar dele."
+   },
+   {
+    "who": "ayrton",
+    "en": "Look! He's standing up!",
+    "pt": "Olhe! Ele está se levantando!"
+   },
+   {
+    "who": "helena",
+    "en": "Close your eyes and listen. That note was worth the wait.",
+    "pt": "Feche os olhos e escute. Essa nota valeu a espera."
+   }
+  ],
+  "questions": [
+   {
+    "q": "How long has the man been waiting?",
+    "options": [
+     "Forty minutes",
+     "Fourteen minutes",
+     "Four hours"
+    ],
+    "answer": "Forty minutes",
+    "lang": "pt"
+   },
+   {
+    "q": "What does he play?",
+    "options": [
+     "The triangle",
+     "The piano",
+     "The drums"
+    ],
+    "answer": "The triangle",
+    "lang": "pt"
+   },
+   {
+    "q": "How many notes does he have to play?",
+    "options": [
+     "One",
+     "Ten",
+     "Forty"
+    ],
+    "answer": "One",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "Seis Meses de Luar",
+  "icon": "🌕",
+  "cast": [
+   "helena",
+   "miguel",
+   "ayrton"
+  ],
+  "intro": "Alemanha, há mais de trezentos anos. Um menino órfão de dez anos mora com o irmão mais velho. No armário trancado, há um livro de música em que ele não tem permissão de tocar. Helena conta a história.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "helena",
+      "en": "The cabinet door was locked, but his small hands could reach the book.",
+      "pt": "A porta do armário ficava trancada, mas as mãos pequenas dele alcançavam o livro."
+     },
+     {
+      "who": "miguel",
+      "en": "Did he steal it, Mom?",
+      "pt": "Ele roubou o livro, mamãe?"
+     },
+     {
+      "who": "helena",
+      "en": "He took it out at night, copied it note by note, and put it back.",
+      "pt": "Ele o tirava à noite, copiava nota por nota e o punha de volta."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What did the boy do at night?",
+     "options": [
+      "He copied the music",
+      "He played the piano",
+      "He broke the lock"
+     ],
+     "answer": "He copied the music",
+     "lang": "en",
+     "why": "Devia ter pedido? Devia. Mas repare no tamanho da sede."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "miguel",
+      "en": "In the dark? Without a candle?",
+      "pt": "No escuro? Sem uma vela?"
+     },
+     {
+      "who": "helena",
+      "en": "He had no candle, so he worked by moonlight for six months.",
+      "pt": "Ele não tinha vela, então trabalhou à luz da lua durante seis meses."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete: “When he finished, he knew every song by ___.”",
+     "options": [
+      "heart",
+      "hurt",
+      "hard"
+     ],
+     "answer": "heart",
+     "lang": "en",
+     "why": "“By heart” = de cor."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "ayrton",
+      "en": "And then his brother found the copy.",
+      "pt": "E então o irmão encontrou a cópia."
+     },
+     {
+      "who": "helena",
+      "en": "He took it away. Six months of work were gone in one minute.",
+      "pt": "Ele a tomou. Seis meses de trabalho se foram num minuto."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que o irmão não conseguiu tomar?",
+     "options": [
+      "A música que já morava dentro do menino",
+      "O livro que estava no armário",
+      "A luz da lua"
+     ],
+     "answer": "A música que já morava dentro do menino",
+     "lang": "pt",
+     "why": "Papel se confisca. O que se aprendeu, não."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "miguel",
+      "en": "What was the boy's name?",
+      "pt": "Como se chamava o menino?"
+     },
+     {
+      "who": "helena",
+      "en": "Johann Sebastian Bach. When he grew up, he gave the glory of his music to God.",
+      "pt": "Johann Sebastian Bach. Quando cresceu, ele dava a Deus a glória da sua música."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "How did Bach sign many of his works?",
+     "options": [
+      "With words that gave the glory to God",
+      "With a drawing of the moon",
+      "With his brother's name"
+     ],
+     "answer": "With words that gave the glory to God",
+     "lang": "en",
+     "why": "Três letras no fim da página: S. D. G., “Soli Deo Gloria”."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "helena",
+  "ask": "Good afternoon! Is this your first piano lesson?",
+  "askPt": "Boa tarde! Esta é a sua primeira aula de piano?",
+  "model": "Yes, but I can play a little by ear.",
+  "modelPt": "Sim, mas eu toco um pouco de ouvido.",
+  "accept": [
+   "Yes, but I can play a little by ear.",
+   "Yes, ma'am. I can't read sheet music.",
+   "No, I used to play when I was a child.",
+   "Yes, and I'm a little nervous."
+  ],
+  "turns": [
+   {
+    "ask": "Wonderful. Why do you want to learn?",
+    "askPt": "Que maravilha. Por que você quer aprender?",
+    "model": "I want to play at my daughter's wedding.",
+    "modelPt": "Eu quero tocar no casamento da minha filha.",
+    "accept": [
+     "I want to play at my daughter's wedding.",
+     "I love old songs.",
+     "My grandmother used to play.",
+     "Music gives me peace."
+    ]
+   },
+   {
+    "ask": "That's a beautiful reason. How much can you practice every day?",
+    "askPt": "Que motivo bonito. Quanto você pode praticar por dia?",
+    "model": "Half an hour, before breakfast.",
+    "modelPt": "Meia hora, antes do café da manhã.",
+    "accept": [
+     "Half an hour, before breakfast.",
+     "As much as I can.",
+     "One hour, after work.",
+     "I will practice scales every day, ma'am."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w120",
+ "tips": [
+  "final_consonant",
+  "r_sound",
+  "th_voiced"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que pratica quando ninguém está ouvindo.",
+  "presupposition": "A próxima música que você ouvir vai trazer uma vontade mansa de praticar só mais um pouco.",
+  "futurePacing": [
+   "Imagine um menino, uma janela e a luz da lua sobre o papel.",
+   "Ele copia uma nota, e mais uma, sem pressa.",
+   "Perceba que o que entra assim ninguém toma."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "De ouvido, de cor",
+   "objective": "Falar de música e de memória.",
+   "intro": "Quando você concluir esta lição, vai ter palavras para o que a música faz com você.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "How do you say “Eu parei de tocar”?",
+     "options": [
+      "I stopped playing.",
+      "I stopped to play.",
+      "I stopped play."
+     ],
+     "answer": "I stopped playing.",
+     "explain": "“Stop” + -ing = parar de. “Stop to” = parar para.",
+     "speak": "I stopped playing."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "You can say the whole poem without looking at it. How do you know it?",
+     "options": [
+      "I know it by heart.",
+      "I know it by head.",
+      "I know it by hand."
+     ],
+     "answer": "I know it by heart.",
+     "explain": "“By heart” = de cor.",
+     "speak": "I know it by heart."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Com toda a alma",
+   "objective": "Falar de treino e de entrega.",
+   "intro": "Quando você errar uma nota, vai seguir tocando, porque “a wrong note won't ruin the whole song”.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Verbo puxa verbo",
+     "body": "Pedem -ing: enjoy playing, practice singing, keep trying.\nPedem to: learn to play, want to sing, decide to stop.\nstop playing = parar de tocar; stop to play = parar para tocar.\nComo se toca? Advérbio com -ly: skillfully, gently, softly.",
+     "examples": [
+      "s1",
+      "s2",
+      "s6"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "ear",
+     "options": [
+      "ear",
+      "eye",
+      "year"
+     ],
+     "explain": "“Play by ear” = tocar de ouvido."
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "heart",
+     "options": [
+      "heart",
+      "head",
+      "hand"
+     ],
+     "explain": "“By heart” = de cor. A palavra “cor”, em latim, é coração."
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "tune",
+     "options": [
+      "tune",
+      "tone",
+      "tuna"
+     ],
+     "explain": "“In tune” = afinado."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Uma nota só",
+   "objective": "Achar os detalhes importantes sem ler nada.",
+   "intro": "Quando você fechar os olhos e ouvir, vai perceber que já separa cada palavra.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s7"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O silêncio entre as notas",
+   "objective": "Usar as novas expressões dentro de um diálogo real.",
+   "intro": "Quando você chegar à última fala, estas pessoas já vão parecer vizinhas suas.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Dizer as frases do nível em voz alta, sem ler por letras.",
+   "intro": "Quando você imitar a música da frase, e não só as palavras, vai soar muito mais natural.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Note” tem o O que desliza: “nôut”. Se ficar parado em “nót”, você disse “not”.",
+     "tip": "final_consonant"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s2",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "Seis Meses de Luar",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "The audience stood up and clapped for five minutes. What did the pianist get?",
+     "options": [
+      "A standing ovation",
+      "A sitting invitation",
+      "A wrong note"
+     ],
+     "answer": "A standing ovation",
+     "explain": "“Standing ovation” = aplausos de pé.",
+     "speak": "A standing ovation"
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "note",
+     "options": [
+      "note",
+      "not",
+      "nut"
+     ],
+     "explain": "“A wrong note” = uma nota errada."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

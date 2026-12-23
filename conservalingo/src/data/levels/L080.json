@@ -1,0 +1,772 @@
+{
+ "id": "L080",
+ "number": 80,
+ "origin": "autoral",
+ "title": "Argumentação Cívica",
+ "grammar": "Montar um argumento: in my view, the evidence suggests, on the one hand, for this reason.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "In my view",
+   "pt": "A meu ver"
+  },
+  {
+   "id": "c2",
+   "en": "The evidence suggests",
+   "pt": "As evidências sugerem"
+  },
+  {
+   "id": "c3",
+   "en": "Make a strong case",
+   "pt": "Apresentar bons argumentos"
+  },
+  {
+   "id": "c4",
+   "en": "On the one hand",
+   "pt": "Por um lado"
+  },
+  {
+   "id": "c5",
+   "en": "On the other hand",
+   "pt": "Por outro lado"
+  },
+  {
+   "id": "c6",
+   "en": "I see your point",
+   "pt": "Entendo o seu ponto"
+  },
+  {
+   "id": "c7",
+   "en": "Stick to the facts",
+   "pt": "Ater-se aos fatos"
+  },
+  {
+   "id": "c8",
+   "en": "Jump to conclusions",
+   "pt": "Tirar conclusões precipitadas"
+  },
+  {
+   "id": "c9",
+   "en": "Back it up",
+   "pt": "Comprovar o que se diz"
+  },
+  {
+   "id": "c10",
+   "en": "For this reason",
+   "pt": "Por essa razão"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "alice",
+   "en": "In my view, this law protects nobody.",
+   "pt": "A meu ver, esta lei não protege ninguém."
+  },
+  {
+   "id": "s2",
+   "who": "lucas",
+   "en": "The evidence suggests that the road is dangerous.",
+   "pt": "As evidências sugerem que a estrada é perigosa."
+  },
+  {
+   "id": "s3",
+   "who": "alice",
+   "en": "If you want their votes, make a strong case.",
+   "pt": "Se você quer os votos deles, apresente bons argumentos."
+  },
+  {
+   "id": "s4",
+   "who": "alice",
+   "en": "On the one hand, the plan is cheap.",
+   "pt": "Por um lado, o plano é barato."
+  },
+  {
+   "id": "s5",
+   "who": "lucas",
+   "en": "On the other hand, it isn't safe.",
+   "pt": "Por outro lado, não é seguro."
+  },
+  {
+   "id": "s6",
+   "who": "lucas",
+   "en": "I see your point, but I disagree.",
+   "pt": "Entendo o seu ponto, mas discordo."
+  },
+  {
+   "id": "s7",
+   "who": "alice",
+   "en": "Let's stick to the facts.",
+   "pt": "Vamos nos ater aos fatos."
+  },
+  {
+   "id": "s8",
+   "who": "lucas",
+   "en": "A good officer doesn't jump to conclusions.",
+   "pt": "Um bom oficial não tira conclusões precipitadas."
+  },
+  {
+   "id": "s9",
+   "who": "alice",
+   "en": "That's a serious claim. Can you back it up?",
+   "pt": "Essa é uma afirmação séria. Você pode comprovar o que diz?"
+  },
+  {
+   "id": "s10",
+   "who": "lucas",
+   "en": "For this reason, I will vote against the project.",
+   "pt": "Por essa razão, eu vou votar contra o projeto."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Sorvete no café da manhã",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "theo",
+     "en": "In my view, ice cream should be served at breakfast.",
+     "pt": "A meu ver, sorvete deveria ser servido no café da manhã."
+    },
+    {
+     "who": "alice",
+     "en": "That's a serious claim. Can you back it up?",
+     "pt": "Essa é uma afirmação séria. Você pode comprovar?"
+    },
+    {
+     "who": "theo",
+     "en": "It's made of milk, and milk is healthy.",
+     "pt": "É feito de leite, e leite é saudável."
+    },
+    {
+     "who": "lucas",
+     "en": "He knows how to make a strong case.",
+     "pt": "Ele sabe apresentar bons argumentos."
+    },
+    {
+     "who": "alice",
+     "en": "On the other hand, it's also made of sugar.",
+     "pt": "Por outro lado, também é feito de açúcar."
+    },
+    {
+     "who": "maite",
+     "en": "I vote yes!",
+     "pt": "Eu voto sim!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Sete acidentes",
+  "lines": [
+   {
+    "who": "alice",
+    "en": "The neighbors want a stop sign on our corner.",
+    "pt": "Os vizinhos querem uma placa de pare na nossa esquina."
+   },
+   {
+    "who": "lucas",
+    "en": "Let's not jump to conclusions. When did the accidents happen?",
+    "pt": "Não vamos tirar conclusões precipitadas. Quando os acidentes aconteceram?"
+   },
+   {
+    "who": "alice",
+    "en": "There were seven this year, and all of them at night.",
+    "pt": "Foram sete este ano, e todos à noite."
+   },
+   {
+    "who": "lucas",
+    "en": "Then maybe the problem isn't speed. How many streetlights work there?",
+    "pt": "Então talvez o problema não seja a velocidade. Quantos postes de luz funcionam ali?"
+   },
+   {
+    "who": "alice",
+    "en": "None! They have been off since January.",
+    "pt": "Nenhum! Estão apagados desde janeiro."
+   },
+   {
+    "who": "lucas",
+    "en": "Now you can make a strong case.",
+    "pt": "Agora você tem um bom argumento."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What do the neighbors want?",
+    "options": [
+     "A stop sign",
+     "A wider street",
+     "A police car"
+    ],
+    "answer": "A stop sign",
+    "lang": "pt"
+   },
+   {
+    "q": "When did the accidents happen?",
+    "options": [
+     "At night",
+     "In the morning",
+     "On weekends"
+    ],
+    "answer": "At night",
+    "lang": "pt"
+   },
+   {
+    "q": "What is probably the real problem?",
+    "options": [
+     "There is no light on the corner",
+     "People drive too fast",
+     "The sign is too small"
+    ],
+    "answer": "There is no light on the corner",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Advogado dos Inimigos",
+  "icon": "⚖️",
+  "cast": [
+   "alice",
+   "lucas",
+   "theo"
+  ],
+  "intro": "Boston, 1770. Soldados ingleses atiraram contra uma multidão, e cinco homens morreram. A cidade quer vingança. Alice conta a história de quem aceitou defendê-los.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "Several lawyers were asked, and they all said no.",
+      "pt": "Vários advogados foram procurados, e todos disseram não."
+     },
+     {
+      "who": "lucas",
+      "en": "Then someone knocked on John Adams's door.",
+      "pt": "Então alguém bateu à porta de John Adams."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why did the other lawyers refuse?",
+     "options": [
+      "The whole city was against the soldiers",
+      "The soldiers spoke another language",
+      "The trial was too far away"
+     ],
+     "answer": "The whole city was against the soldiers",
+     "lang": "en",
+     "why": "Defender um inimigo pode custar os amigos."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "theo",
+      "en": "But he was against the English king! Why did he accept?",
+      "pt": "Mas ele era contra o rei inglês! Por que ele aceitou?"
+     },
+     {
+      "who": "alice",
+      "en": "Because even an enemy deserves a fair trial.",
+      "pt": "Porque até um inimigo merece um julgamento justo."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que Adams estava arriscando?",
+     "options": [
+      "O nome, os clientes e a amizade da cidade",
+      "A herança do rei",
+      "Nada, porque a multidão o apoiava"
+     ],
+     "answer": "O nome, os clientes e a amizade da cidade",
+     "lang": "pt",
+     "why": "Anos depois, ele contou que perdeu mais da metade dos clientes."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "lucas",
+      "en": "In court, he didn't shout. He talked only about what had been proven.",
+      "pt": "No tribunal, ele não gritou. Falou apenas do que tinha sido provado."
+     },
+     {
+      "who": "alice",
+      "en": "The crowd had been throwing ice and rocks at the soldiers.",
+      "pt": "A multidão tinha atirado gelo e pedras nos soldados."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete a frase que Adams disse aos jurados: “Facts are ___ things.”",
+     "options": [
+      "stubborn",
+      "student",
+      "stomach"
+     ],
+     "answer": "stubborn",
+     "lang": "en",
+     "why": "“Stubborn” = teimoso. Os fatos não mudam para nos agradar."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "The captain was released, and so were six of the eight soldiers.",
+      "pt": "O capitão foi solto, e também seis dos oito soldados."
+     },
+     {
+      "who": "theo",
+      "en": "Did the people hate him forever?",
+      "pt": "O povo o odiou para sempre?"
+     },
+     {
+      "who": "lucas",
+      "en": "No. Six years later, they trusted him with their independence.",
+      "pt": "Não. Seis anos depois, confiaram a ele a sua independência."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What had the people learned about Adams?",
+     "options": [
+      "He was fair even to his enemies",
+      "He was a friend of the king",
+      "He only worked for money"
+     ],
+     "answer": "He was fair even to his enemies",
+     "lang": "en",
+     "why": "Ele chamou aquela defesa de um dos melhores serviços que prestou ao seu país."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "alice",
+  "ask": "Good evening, sir. You have two minutes to speak.",
+  "askPt": "Boa noite. O senhor tem dois minutos para falar.",
+  "model": "Thank you. In my view, we need a new library.",
+  "modelPt": "Obrigado. A meu ver, nós precisamos de uma biblioteca nova.",
+  "accept": [
+   "Thank you. In my view, we need a new library.",
+   "In my view, our street is too dark.",
+   "I'm against this project, ma'am.",
+   "I would like to stick to the facts."
+  ],
+  "turns": [
+   {
+    "ask": "That's a serious claim. Can you back it up?",
+    "askPt": "Essa é uma afirmação séria. O senhor pode comprovar?",
+    "model": "Yes. The numbers are on this page.",
+    "modelPt": "Sim. Os números estão nesta página.",
+    "accept": [
+     "Yes. The numbers are on this page.",
+     "The evidence suggests that it works.",
+     "Two hundred neighbors have signed this letter.",
+     "Yes, ma'am. I brought photos."
+    ]
+   },
+   {
+    "ask": "But it costs a lot of money. What do you say to that?",
+    "askPt": "Mas isso custa muito dinheiro. O que o senhor diz?",
+    "model": "I see your point. On the other hand, it will last for generations.",
+    "modelPt": "Entendo o seu ponto. Por outro lado, vai durar gerações.",
+    "accept": [
+     "I see your point. On the other hand, it will last for generations.",
+     "I see your point, but it's worth it.",
+     "Then let's build a small one first.",
+     "For this reason, we are asking for help."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w73",
+ "tips": [
+  "schwa",
+  "final_consonant",
+  "s_cluster"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que muda de ideia diante dos fatos, e não dos gritos.",
+  "presupposition": "Quando ouvir uma acusação, a sua mente vai perguntar com calma: “Can you back it up?”",
+  "futurePacing": [
+   "Imagine um tribunal cheio e barulhento.",
+   "Um homem se levanta sozinho, com uma folha de papel na mão.",
+   "Perceba que a coragem, às vezes, fala baixo."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "A meu ver",
+   "objective": "Dar opinião e sustentá-la com provas.",
+   "intro": "Quando você concluir esta lição, as suas opiniões em inglês vão ter alicerce.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Someone says something shocking and shows no proof. What do you ask?",
+     "options": [
+      "Can you back it up?",
+      "Can you back up?",
+      "Can you give it back?"
+     ],
+     "answer": "Can you back it up?",
+     "explain": "“Back it up” = comprovar. “Back up” é dar ré.",
+     "speak": "Can you back it up?"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "You want to show both sides of a question. Which words help you?",
+     "options": [
+      "On the one hand, and on the other hand",
+      "Once upon a time, and in the end",
+      "On the right hand, and on the left foot"
+     ],
+     "answer": "On the one hand, and on the other hand",
+     "explain": "Um lado, e depois o outro.",
+     "speak": "On the one hand, and on the other hand"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Por outro lado",
+   "objective": "Pesar os dois lados antes de concluir.",
+   "intro": "Quando alguém tirar uma conclusão precipitada, você vai trazer a conversa de volta aos fatos.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Do ponto de vista à conclusão",
+     "body": "Opinião: In my view… A meu ver…\nProva: The evidence suggests that…\nOs dois lados: On the one hand… On the other hand…\nReconhecer o outro: I see your point, but…\nConclusão: For this reason… Por essa razão…",
+     "examples": [
+      "s4",
+      "s6",
+      "s8"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "hand",
+     "options": [
+      "hand",
+      "head",
+      "foot"
+     ],
+     "explain": "“On the one hand” = por um lado. Em inglês, o argumento tem mãos."
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "point",
+     "options": [
+      "point",
+      "dot",
+      "spot"
+     ],
+     "explain": "“I see your point” = entendo o seu ponto."
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "jump",
+     "options": [
+      "jump",
+      "jumps",
+      "jumping"
+     ],
+     "explain": "Depois de “doesn't”, o verbo vai sem S."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Sete acidentes",
+   "objective": "Entender uma conversa inteira só pelo ouvido.",
+   "intro": "Quando você ouvir a conversa pela segunda vez, vai entender muito mais do que imagina.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s7"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Sorvete no café da manhã",
+   "objective": "Acompanhar o diálogo e responder no momento certo.",
+   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Falar com clareza, palavra por palavra, e conversar em inglês.",
+   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Evidence” tem a força no começo: “É-vi-dâns”. As outras sílabas quase somem.",
+     "tip": "schwa"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Advogado dos Inimigos",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "You respect someone, but you don't agree. What do you say?",
+     "options": [
+      "I see your point, but I disagree.",
+      "You have no point at all.",
+      "I see your face, but I disagree."
+     ],
+     "answer": "I see your point, but I disagree.",
+     "explain": "Primeiro reconheça, depois discorde.",
+     "speak": "I see your point, but I disagree."
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "suggests",
+     "options": [
+      "suggests",
+      "suggest",
+      "suggesting"
+     ],
+     "explain": "“Evidence” é singular em inglês: “the evidence suggests”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s8"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s9"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

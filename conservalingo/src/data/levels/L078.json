@@ -1,0 +1,767 @@
+{
+ "id": "L078",
+ "number": 78,
+ "origin": "autoral",
+ "title": "Planejamento de Longo Prazo",
+ "grammar": "Conectores de plano: first of all, after that, finally; so that; from now.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "In the long term",
+   "pt": "A longo prazo"
+  },
+  {
+   "id": "c2",
+   "en": "Write down your goals",
+   "pt": "Anotar as suas metas"
+  },
+  {
+   "id": "c3",
+   "en": "First of all",
+   "pt": "Antes de mais nada"
+  },
+  {
+   "id": "c4",
+   "en": "So that",
+   "pt": "Para que"
+  },
+  {
+   "id": "c5",
+   "en": "Plan ahead",
+   "pt": "Planejar com antecedência"
+  },
+  {
+   "id": "c6",
+   "en": "Five years from now",
+   "pt": "Daqui a cinco anos"
+  },
+  {
+   "id": "c7",
+   "en": "Stay on course",
+   "pt": "Manter o rumo"
+  },
+  {
+   "id": "c8",
+   "en": "On schedule",
+   "pt": "Dentro do cronograma"
+  },
+  {
+   "id": "c9",
+   "en": "For generations",
+   "pt": "Por gerações"
+  },
+  {
+   "id": "c10",
+   "en": "It pays off",
+   "pt": "Vale a pena no fim"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "flavia",
+   "en": "In the long term, honesty is good business.",
+   "pt": "A longo prazo, a honestidade é bom negócio."
+  },
+  {
+   "id": "s2",
+   "who": "rafael",
+   "en": "Write down your goals and read them every month.",
+   "pt": "Anote as suas metas e leia-as todo mês."
+  },
+  {
+   "id": "s3",
+   "who": "flavia",
+   "en": "First of all, we need a good plan.",
+   "pt": "Antes de mais nada, precisamos de um bom plano."
+  },
+  {
+   "id": "s4",
+   "who": "rafael",
+   "en": "We plant trees so that our grandchildren can have shade.",
+   "pt": "Nós plantamos árvores para que os nossos netos tenham sombra."
+  },
+  {
+   "id": "s5",
+   "who": "flavia",
+   "en": "If you plan ahead, you sleep well.",
+   "pt": "Se você planeja com antecedência, dorme bem."
+  },
+  {
+   "id": "s6",
+   "who": "rafael",
+   "en": "Five years from now, we'll be picking apples here.",
+   "pt": "Daqui a cinco anos, vamos estar colhendo maçãs aqui."
+  },
+  {
+   "id": "s7",
+   "who": "flavia",
+   "en": "When the wind changes, stay on course.",
+   "pt": "Quando o vento mudar, mantenha o rumo."
+  },
+  {
+   "id": "s8",
+   "who": "flavia",
+   "en": "The new barn is on schedule.",
+   "pt": "O celeiro novo está dentro do cronograma."
+  },
+  {
+   "id": "s9",
+   "who": "rafael",
+   "en": "This land has fed our family for generations.",
+   "pt": "Esta terra alimenta a nossa família há gerações."
+  },
+  {
+   "id": "s10",
+   "who": "noah",
+   "en": "Studying isn't always fun, but it pays off.",
+   "pt": "Estudar nem sempre é divertido, mas vale a pena no fim."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O plano de cinco anos",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "noah",
+     "en": "I have a five-year plan.",
+     "pt": "Eu tenho um plano de cinco anos."
+    },
+    {
+     "who": "flavia",
+     "en": "Wonderful! What is step one?",
+     "pt": "Que maravilha! Qual é o primeiro passo?"
+    },
+    {
+     "who": "noah",
+     "en": "First of all, I stop taking baths.",
+     "pt": "Antes de mais nada, eu paro de tomar banho."
+    },
+    {
+     "who": "rafael",
+     "en": "And how does that help us in the long term?",
+     "pt": "E como isso nos ajuda a longo prazo?"
+    },
+    {
+     "who": "noah",
+     "en": "We save water, and I get the whole couch.",
+     "pt": "Nós economizamos água, e eu fico com o sofá inteiro."
+    },
+    {
+     "who": "antonella",
+     "en": "Noah smells already!",
+     "pt": "O Noah já está fedendo!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "A escola que ainda não existe",
+  "lines": [
+   {
+    "who": "flavia",
+    "en": "Let's look at the ten-year plan.",
+    "pt": "Vamos ver o plano de dez anos."
+   },
+   {
+    "who": "rafael",
+    "en": "First, the new well. After that, the apple trees.",
+    "pt": "Primeiro, o poço novo. Depois disso, as macieiras."
+   },
+   {
+    "who": "flavia",
+    "en": "And finally?",
+    "pt": "E por fim?"
+   },
+   {
+    "who": "rafael",
+    "en": "A small school for our workers' children.",
+    "pt": "Uma pequena escola para os filhos dos nossos funcionários."
+   },
+   {
+    "who": "flavia",
+    "en": "That isn't in the budget.",
+    "pt": "Isso não está no orçamento."
+   },
+   {
+    "who": "rafael",
+    "en": "I know. It's in my prayers.",
+    "pt": "Eu sei. Está nas minhas orações."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What comes first in the plan?",
+    "options": [
+     "The well",
+     "The trees",
+     "The school"
+    ],
+    "answer": "The well",
+    "lang": "pt"
+   },
+   {
+    "q": "Who is the school for?",
+    "options": [
+     "The workers' children",
+     "Noah and Antonella",
+     "The neighbors"
+    ],
+    "answer": "The workers' children",
+    "lang": "pt"
+   },
+   {
+    "q": "Where is the school now, according to Rafael?",
+    "options": [
+     "In his prayers",
+     "In the budget",
+     "Near the well"
+    ],
+    "answer": "In his prayers",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "Seus Navios Estão Prontos",
+  "icon": "🌳",
+  "cast": [
+   "rafael",
+   "noah",
+   "flavia"
+  ],
+  "intro": "Suécia, por volta de 1830. A marinha precisa de carvalho para os navios do futuro, e um carvalho leva mais de cem anos para crescer. Rafael conta, e Noah viaja junto.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "rafael",
+      "en": "So they planted three hundred thousand oak trees on an island.",
+      "pt": "Então eles plantaram trezentos mil carvalhos numa ilha."
+     },
+     {
+      "who": "noah",
+      "en": "But those men would never see the ships!",
+      "pt": "Mas aqueles homens nunca veriam os navios!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why would they never see the ships?",
+     "options": [
+      "Oak trees grow very slowly",
+      "The island was too far away",
+      "The king had no money"
+     ],
+     "answer": "Oak trees grow very slowly",
+     "lang": "en",
+     "why": "Quem planta carvalho tem bisnetos na cabeça."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "flavia",
+      "en": "People took care of the forest for generations.",
+      "pt": "As pessoas cuidaram da floresta por gerações."
+     },
+     {
+      "who": "rafael",
+      "en": "And then, in 1975, the navy got a message from the island.",
+      "pt": "E então, em 1975, a marinha recebeu um recado da ilha."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete o recado: “Good morning, sir. Your trees ___ ready.”",
+     "options": [
+      "are",
+      "is",
+      "be"
+     ],
+     "answer": "are",
+     "lang": "en",
+     "why": "“Trees” é plural: “are”. A história é verdadeira."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "noah",
+      "en": "But ships are made of steel now!",
+      "pt": "Mas hoje os navios são de aço!"
+     },
+     {
+      "who": "flavia",
+      "en": "Yes. The world changed, and nobody had told the trees.",
+      "pt": "É. O mundo mudou, e ninguém tinha avisado as árvores."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What was the problem?",
+     "options": [
+      "Nobody needed wooden ships anymore",
+      "The trees were sick",
+      "The message came too early"
+     ],
+     "answer": "Nobody needed wooden ships anymore",
+     "lang": "en",
+     "why": "O plano foi cumprido à risca. O mundo é que mudou de ideia."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "noah",
+      "en": "So they planted for nothing?",
+      "pt": "Então eles plantaram à toa?"
+     },
+     {
+      "who": "rafael",
+      "en": "Go there today, son, and listen to the birds.",
+      "pt": "Vá lá hoje, filho, e escute os passarinhos."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que essa história ensina sobre planejar?",
+     "options": [
+      "Que o que foi bem plantado serve, mesmo quando o plano muda",
+      "Que planejar é perda de tempo",
+      "Que navio de madeira é melhor"
+     ],
+     "answer": "Que o que foi bem plantado serve, mesmo quando o plano muda",
+     "lang": "pt",
+     "why": "Queriam uma frota. Deixaram uma floresta."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "flavia",
+  "ask": "So, you have a dream. Tell me your plan.",
+  "askPt": "Então você tem um sonho. Conte-me o seu plano.",
+  "model": "First of all, I want to finish my studies.",
+  "modelPt": "Antes de mais nada, eu quero terminar os meus estudos.",
+  "accept": [
+   "First of all, I want to finish my studies.",
+   "I want to start a business.",
+   "I want to buy some land.",
+   "First, I'll write down my goals."
+  ],
+  "turns": [
+   {
+    "ask": "Very good. And after that?",
+    "askPt": "Muito bom. E depois disso?",
+    "model": "After that, I'll save money every month.",
+    "modelPt": "Depois disso, vou guardar dinheiro todo mês.",
+    "accept": [
+     "After that, I'll save money every month.",
+     "I'll look for a good partner.",
+     "I'll build a house for my family.",
+     "I'll need your advice, ma'am."
+    ]
+   },
+   {
+    "ask": "And where will you be five years from now?",
+    "askPt": "E onde você vai estar daqui a cinco anos?",
+    "model": "I'll be working on my own farm.",
+    "modelPt": "Vou estar trabalhando na minha própria fazenda.",
+    "accept": [
+     "I'll be working on my own farm.",
+     "I'll be teaching my children.",
+     "I'll be running my own business.",
+     "I don't know, but I'll stay on course."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w26",
+ "tips": [
+  "final_nasal",
+  "final_consonant",
+  "th_voiced"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que planta árvores para sombras que não vai ver.",
+  "presupposition": "Quando o cansaço perguntar para quê, uma frase vai responder: “It pays off.”",
+  "futurePacing": [
+   "Imagine uma floresta antiga, cheia de passarinhos.",
+   "Pense em quem cavou o primeiro buraco, com o neto no colo.",
+   "Perceba que algo que você faz hoje também vai dar sombra a alguém."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Antes de mais nada",
+   "objective": "Pôr um plano em ordem.",
+   "intro": "Quando você concluir esta lição, vai conseguir apresentar um plano do primeiro ao último passo.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Someone asks why you are saving money. What do you answer?",
+     "options": [
+      "So that my children can study.",
+      "So much my children can study.",
+      "Such that study my children."
+     ],
+     "answer": "So that my children can study.",
+     "explain": "“So that” = para que.",
+     "speak": "So that my children can study."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Where do you want to be in the future?",
+     "options": [
+      "Five years from now, I'll be running my own business.",
+      "Five years ago, I'll be running my own business.",
+      "Since five years, I run my own business."
+     ],
+     "answer": "Five years from now, I'll be running my own business.",
+     "explain": "“From now” = a partir de agora.",
+     "speak": "Five years from now, I'll be running my own business."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Daqui a cinco anos",
+   "objective": "Falar do futuro que se constrói.",
+   "intro": "Quando perguntarem onde você quer chegar, a resposta vai sair em inglês, com data e tudo.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Conectores de plano",
+     "body": "first of all = antes de mais nada; after that = depois disso; finally = por fim.\nso that + frase = para que: I'm saving money so that we can travel.\nin the long term = a longo prazo.\nfive years from now = daqui a cinco anos.\npay off = valer a pena, dar resultado.",
+     "examples": [
+      "s4",
+      "s6",
+      "s1"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "so",
+     "options": [
+      "so",
+      "such",
+      "too"
+     ],
+     "explain": "“So that” = para que."
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "from",
+     "options": [
+      "from",
+      "for",
+      "since"
+     ],
+     "explain": "“Five years from now” = daqui a cinco anos."
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "term",
+     "options": [
+      "term",
+      "turn",
+      "time"
+     ],
+     "explain": "“In the long term” = a longo prazo."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "A escola que ainda não existe",
+   "objective": "Reconhecer no ouvido as expressões que você já viu.",
+   "intro": "Quando a primeira frase conhecida aparecer, o resto da conversa vai se abrir para você.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s8"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s7"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O plano de cinco anos",
+   "objective": "Entrar na conversa e montar as falas principais.",
+   "intro": "Quando as palavras surgirem uma a uma, deixe a melodia da frase guiar você.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.4",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Treinar os sons difíceis e manter uma conversa curta.",
+   "intro": "Quando a boca aprender o caminho, a frase vai sair inteira, sem esforço.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Long” termina com o fundo da língua no céu da boca, sem soltar um “g” no final: “lóng”.",
+     "tip": "final_nasal"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s2",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "Seus Navios Estão Prontos",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Which plan is for the distant future?",
+     "options": [
+      "In the long term, we want a bigger farm.",
+      "Right now, we need a cup of coffee.",
+      "Tonight, we'll have soup for dinner."
+     ],
+     "answer": "In the long term, we want a bigger farm.",
+     "explain": "“In the long term” = a longo prazo.",
+     "speak": "In the long term, we want a bigger farm."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "ahead",
+     "options": [
+      "ahead",
+      "behind",
+      "above"
+     ],
+     "explain": "“Plan ahead” = planejar com antecedência."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    },
+    {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,767 @@
+{
+ "id": "L092",
+ "number": 92,
+ "origin": "autoral",
+ "title": "Obras que Duram",
+ "grammar": "O que continua: has been standing for, still, no longer; worth + -ing; whose.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Stand the test of time",
+   "pt": "Resistir ao tempo"
+  },
+  {
+   "id": "c2",
+   "en": "Brick by brick",
+   "pt": "Tijolo por tijolo"
+  },
+  {
+   "id": "c3",
+   "en": "Carved in stone",
+   "pt": "Gravado na pedra"
+  },
+  {
+   "id": "c4",
+   "en": "No longer",
+   "pt": "Não mais"
+  },
+  {
+   "id": "c5",
+   "en": "It has been standing for",
+   "pt": "Está de pé há"
+  },
+  {
+   "id": "c6",
+   "en": "A labor of love",
+   "pt": "Um trabalho feito com amor"
+  },
+  {
+   "id": "c7",
+   "en": "Unfinished work",
+   "pt": "Uma obra inacabada"
+  },
+  {
+   "id": "c8",
+   "en": "Leave behind",
+   "pt": "Deixar de herança"
+  },
+  {
+   "id": "c9",
+   "en": "Worth preserving",
+   "pt": "Que vale a pena preservar"
+  },
+  {
+   "id": "c10",
+   "en": "In the eyes of God",
+   "pt": "Aos olhos de Deus"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "ayrton",
+   "en": "Good walls stand the test of time.",
+   "pt": "Boas paredes resistem ao tempo."
+  },
+  {
+   "id": "s2",
+   "who": "helena",
+   "en": "The whole town built the chapel, brick by brick.",
+   "pt": "A cidade inteira construiu a capela, tijolo por tijolo."
+  },
+  {
+   "id": "s3",
+   "who": "ayrton",
+   "en": "His name is carved in stone above the door.",
+   "pt": "O nome dele está gravado na pedra, acima da porta."
+  },
+  {
+   "id": "s4",
+   "who": "helena",
+   "en": "The architect is no longer with us.",
+   "pt": "O arquiteto não está mais entre nós."
+  },
+  {
+   "id": "s5",
+   "who": "ayrton",
+   "en": "Look at that old bridge. It has been standing for six hundred years.",
+   "pt": "Olhe aquela ponte antiga. Está de pé há seiscentos anos."
+  },
+  {
+   "id": "s6",
+   "who": "helena",
+   "en": "This garden is a labor of love.",
+   "pt": "Este jardim é um trabalho feito com amor."
+  },
+  {
+   "id": "s7",
+   "who": "ayrton",
+   "en": "Every father leaves some unfinished work to his children.",
+   "pt": "Todo pai deixa alguma obra inacabada para os filhos."
+  },
+  {
+   "id": "s8",
+   "who": "helena",
+   "en": "What will we leave behind for them?",
+   "pt": "O que nós vamos deixar de herança para eles?"
+  },
+  {
+   "id": "s9",
+   "who": "ayrton",
+   "en": "The old station is worth preserving.",
+   "pt": "A velha estação é uma obra que vale a pena preservar."
+  },
+  {
+   "id": "s10",
+   "who": "helena",
+   "en": "Small things are great in the eyes of God.",
+   "pt": "Coisas pequenas são grandes aos olhos de Deus."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "A obra-prima",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "heloisa",
+     "en": "Mommy, I made a picture that will last forever!",
+     "pt": "Mamãe, eu fiz um desenho que vai durar para sempre!"
+    },
+    {
+     "who": "helena",
+     "en": "How beautiful! Where is it?",
+     "pt": "Que lindo! Onde está?"
+    },
+    {
+     "who": "heloisa",
+     "en": "On Daddy's car!",
+     "pt": "No carro do papai!"
+    },
+    {
+     "who": "ayrton",
+     "en": "On my car? With what?",
+     "pt": "No meu carro? Com o quê?"
+    },
+    {
+     "who": "heloisa",
+     "en": "With a rock!",
+     "pt": "Com uma pedra!"
+    },
+    {
+     "who": "miguel",
+     "en": "It's carved in metal, Dad. It will stand the test of time.",
+     "pt": "Está gravado no metal, papai. Vai resistir ao tempo."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "A velha estação",
+  "lines": [
+   {
+    "who": "ayrton",
+    "en": "They want to take down the old station.",
+    "pt": "Eles querem derrubar a velha estação."
+   },
+   {
+    "who": "helena",
+    "en": "The one where my grandparents said goodbye?",
+    "pt": "Aquela onde os meus avós se despediram?"
+   },
+   {
+    "who": "ayrton",
+    "en": "Yes. They say that it's no longer useful.",
+    "pt": "Sim. Dizem que ela não serve mais."
+   },
+   {
+    "who": "helena",
+    "en": "And what does the engineer say?",
+    "pt": "E o que diz o engenheiro?"
+   },
+   {
+    "who": "ayrton",
+    "en": "The walls are good for another two hundred years.",
+    "pt": "As paredes aguentam mais duzentos anos."
+   },
+   {
+    "who": "helena",
+    "en": "Then go and tell them, my love. It's worth preserving.",
+    "pt": "Então vá dizer isso a eles, meu amor. Vale a pena preservá-la."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What do they want to do with the station?",
+    "options": [
+     "Take it down",
+     "Paint it",
+     "Sell tickets there"
+    ],
+    "answer": "Take it down",
+    "lang": "pt"
+   },
+   {
+    "q": "How long can the walls last?",
+    "options": [
+     "Two hundred more years",
+     "Twenty more years",
+     "Two more years"
+    ],
+    "answer": "Two hundred more years",
+    "lang": "pt"
+   },
+   {
+    "q": "Why is the station special to Helena?",
+    "options": [
+     "Her grandparents said goodbye there",
+     "She was born there",
+     "Her father built it"
+    ],
+    "answer": "Her grandparents said goodbye there",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Passarinho que Ninguém Vai Ver",
+  "icon": "🐦",
+  "cast": [
+   "ayrton",
+   "miguel",
+   "helena"
+  ],
+  "intro": "Uma catedral em construção, há oitocentos anos. O rei sobe os andaimes e encontra um escultor idoso, debruçado sobre uma viga, lá no alto. Ayrton conta a história.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "ayrton",
+      "en": "The old man was carving a little bird on the inside of a beam.",
+      "pt": "O velho estava esculpindo um passarinho na parte de dentro de uma viga."
+     },
+     {
+      "who": "miguel",
+      "en": "On the inside? But the roof was going to cover it!",
+      "pt": "Na parte de dentro? Mas o telhado ia cobrir!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What was the old man carving?",
+     "options": [
+      "A little bird",
+      "The king's face",
+      "His own name"
+     ],
+     "answer": "A little bird",
+     "lang": "en",
+     "why": "Em poucas semanas, o telhado o esconderia para sempre."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "ayrton",
+      "en": "The king said, “You are wasting your time. Nobody will ever see it.”",
+      "pt": "O rei disse: “Você está perdendo o seu tempo. Ninguém nunca vai ver isso.”"
+     },
+     {
+      "who": "helena",
+      "en": "The old man didn't stop. He was finishing one of the wings.",
+      "pt": "O velho não parou. Ele estava terminando uma das asas."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Depois, respondeu baixinho. Complete: “God ___ it, sir.”",
+     "options": [
+      "sees",
+      "see",
+      "seeing"
+     ],
+     "answer": "sees",
+     "lang": "en",
+     "why": "“God” = ele: o verbo leva S."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "miguel",
+      "en": "And what did the king do?",
+      "pt": "E o que o rei fez?"
+     },
+     {
+      "who": "ayrton",
+      "en": "He sat down next to him and stayed there until the bird was ready.",
+      "pt": "Sentou-se ao lado dele e ficou ali até o passarinho ficar pronto."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Por que o rei se sentou?",
+     "options": [
+      "Porque entendeu que estava diante de uma grande obra",
+      "Porque estava cansado da escada",
+      "Porque queria comprar a viga"
+     ],
+     "answer": "Porque entendeu que estava diante de uma grande obra",
+     "lang": "pt",
+     "why": "Rei que é rei reconhece grandeza."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "helena",
+      "en": "Miguel, yesterday I saw you painting the back of the bookshelf.",
+      "pt": "Miguel, ontem eu vi você pintando a parte de trás da estante."
+     },
+     {
+      "who": "miguel",
+      "en": "Yes. Nobody will ever see it, Mom. That's why I did it well.",
+      "pt": "Foi. Ninguém nunca vai ver, mamãe. Foi por isso que eu caprichei."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What did Miguel learn from the old man?",
+     "options": [
+      "To do good work even when nobody sees it",
+      "To hide mistakes behind the bookshelf",
+      "To carve birds for the king"
+     ],
+     "answer": "To do good work even when nobody sees it",
+     "lang": "en",
+     "why": "A história é antiga. A estante é de ontem."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "ayrton",
+  "ask": "Welcome to the old chapel. Is this your first visit?",
+  "askPt": "Bem-vindo à velha capela. É a sua primeira visita?",
+  "model": "Yes. How long has it been standing here?",
+  "modelPt": "Sim. Há quanto tempo ela está de pé aqui?",
+  "accept": [
+   "Yes. How long has it been standing here?",
+   "Yes, sir. It's beautiful.",
+   "No, I was married here.",
+   "Yes. Who built it?"
+  ],
+  "turns": [
+   {
+    "ask": "For three hundred years. The people of this town built it.",
+    "askPt": "Há trezentos anos. O povo desta cidade a construiu.",
+    "model": "Brick by brick! What a labor of love!",
+    "modelPt": "Tijolo por tijolo! Que trabalho feito com amor!",
+    "accept": [
+     "Brick by brick! What a labor of love!",
+     "Are their names carved in stone?",
+     "It stood the test of time.",
+     "They left something great behind."
+    ]
+   },
+   {
+    "ask": "Some people want to build a parking lot here. What would you say to them?",
+    "askPt": "Algumas pessoas querem construir um estacionamento aqui. O que você diria a elas?",
+    "model": "This place is worth preserving.",
+    "modelPt": "Este lugar vale a pena preservar.",
+    "accept": [
+     "This place is worth preserving.",
+     "We should protect it.",
+     "It belongs to our children, too.",
+     "With all due respect, that would be a mistake."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w78",
+ "tips": [
+  "s_cluster",
+  "final_consonant",
+  "silent"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que capricha na parte de trás da estante.",
+  "presupposition": "Ao terminar algo que ninguém vai ver, você vai sentir uma alegria quieta: “God sees it.”",
+  "futurePacing": [
+   "Imagine um passarinho de madeira no escuro, lá no alto.",
+   "Oitocentos anos de silêncio, e ele perfeito.",
+   "Perceba que a beleza não depende de plateia."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Resistir ao tempo",
+   "objective": "Falar do que dura e do que passou.",
+   "intro": "Quando você concluir esta lição, vai olhar para uma parede antiga e ter o que dizer.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Which building is the oldest?",
+     "options": [
+      "It has been standing for eight hundred years.",
+      "It was finished last week.",
+      "They are still building it."
+     ],
+     "answer": "It has been standing for eight hundred years.",
+     "explain": "“Has been standing for” = está de pé há.",
+     "speak": "It has been standing for eight hundred years."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "“He doesn't live here anymore.” Which one says the same thing?",
+     "options": [
+      "He no longer lives here.",
+      "He still lives here.",
+      "He has just moved here."
+     ],
+     "answer": "He no longer lives here.",
+     "explain": "“No longer” = não mais.",
+     "speak": "He no longer lives here."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Aos olhos de Deus",
+   "objective": "Falar do trabalho que ninguém vê.",
+   "intro": "Quando terminar algo escondido e bem-feito, você vai ter palavras para essa alegria.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "O que continua e o que passou",
+     "body": "has been standing for = está de pé há: a obra continua lá.\nstill = ainda: It still works.\nno longer = não mais: He no longer works here. Na conversa: He doesn't work here anymore.\nworth + -ing: worth preserving, worth seeing.\nwhose = cujo: the man whose hands built it.",
+     "examples": [
+      "s5",
+      "s9",
+      "s4"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "been standing",
+     "options": [
+      "been standing",
+      "standing",
+      "be standing"
+     ],
+     "explain": "has + been + -ing = começou e continua."
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "preserving",
+     "options": [
+      "preserving",
+      "preserve",
+      "to preserve"
+     ],
+     "explain": "“Worth” + verbo com -ing."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "longer",
+     "options": [
+      "longer",
+      "long",
+      "longest"
+     ],
+     "explain": "“No longer” = não mais."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "A velha estação",
+   "objective": "Entender uma conversa inteira só pelo ouvido.",
+   "intro": "Quando você ouvir a conversa pela segunda vez, vai entender muito mais do que imagina.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s9"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "A obra-prima",
+   "objective": "Acompanhar o diálogo e responder no momento certo.",
+   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Falar com clareza, palavra por palavra, e conversar em inglês.",
+   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Carved” tem uma sílaba só: “karvd”. O “ed” não vira “éd”.",
+     "tip": "ed_ending"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Passarinho que Ninguém Vai Ver",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "You want to tell visitors that a place is special. What do you say?",
+     "options": [
+      "It's worth seeing.",
+      "It's worth to see.",
+      "It's worthy see."
+     ],
+     "answer": "It's worth seeing.",
+     "explain": "“Worth” + verbo com -ing.",
+     "speak": "It's worth seeing."
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "test",
+     "options": [
+      "test",
+      "taste",
+      "text"
+     ],
+     "explain": "“Stand the test of time” = resistir ao tempo."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s8"
+    },
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s10"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

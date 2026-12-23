@@ -1,0 +1,767 @@
+{
+ "id": "L081",
+ "number": 81,
+ "origin": "autoral",
+ "title": "Voz Passiva",
+ "grammar": "Voz passiva em todos os tempos: is made, was written, is being built, has been sold, will be delivered.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Made by hand",
+   "pt": "Feito à mão"
+  },
+  {
+   "id": "c2",
+   "en": "It was written by",
+   "pt": "Foi escrito por"
+  },
+  {
+   "id": "c3",
+   "en": "It is being built",
+   "pt": "Está sendo construído"
+  },
+  {
+   "id": "c4",
+   "en": "It has been sold",
+   "pt": "Já foi vendido"
+  },
+  {
+   "id": "c5",
+   "en": "It will be delivered",
+   "pt": "Será entregue"
+  },
+  {
+   "id": "c6",
+   "en": "Created equal",
+   "pt": "Criados iguais"
+  },
+  {
+   "id": "c7",
+   "en": "It is known as",
+   "pt": "É conhecido como"
+  },
+  {
+   "id": "c8",
+   "en": "Mistakes were made",
+   "pt": "Erros foram cometidos"
+  },
+  {
+   "id": "c9",
+   "en": "It must be done",
+   "pt": "Tem que ser feito"
+  },
+  {
+   "id": "c10",
+   "en": "We were taught to",
+   "pt": "Nós fomos ensinados a"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "lucas",
+   "en": "My grandfather's boots were made by hand.",
+   "pt": "As botas do meu avô foram feitas à mão."
+  },
+  {
+   "id": "s2",
+   "who": "alice",
+   "en": "It was written by a group of brave men.",
+   "pt": "Foi escrito por um grupo de homens corajosos."
+  },
+  {
+   "id": "s3",
+   "who": "lucas",
+   "en": "The new bridge? It is being built right now.",
+   "pt": "A ponte nova? Está sendo construída agora mesmo."
+  },
+  {
+   "id": "s4",
+   "who": "alice",
+   "en": "I'm sorry, but it has been sold.",
+   "pt": "Sinto muito, mas já foi vendido."
+  },
+  {
+   "id": "s5",
+   "who": "lucas",
+   "en": "Your package is small, so it will be delivered today.",
+   "pt": "O seu pacote é pequeno, então será entregue hoje."
+  },
+  {
+   "id": "s6",
+   "who": "alice",
+   "en": "All of us were created equal.",
+   "pt": "Todos nós fomos criados iguais."
+  },
+  {
+   "id": "s7",
+   "who": "lucas",
+   "en": "Our town is small. It is known as the city of bells.",
+   "pt": "A nossa cidade é pequena. É conhecida como a cidade dos sinos."
+  },
+  {
+   "id": "s8",
+   "who": "alice",
+   "en": "“Mistakes were made” is not an apology.",
+   "pt": "“Erros foram cometidos” não é um pedido de desculpas."
+  },
+  {
+   "id": "s9",
+   "who": "lucas",
+   "en": "Nobody likes this job, but it must be done.",
+   "pt": "Ninguém gosta deste trabalho, mas ele tem que ser feito."
+  },
+  {
+   "id": "s10",
+   "who": "theo",
+   "en": "We were taught to say “please” and “thank you.”",
+   "pt": "Nós fomos ensinados a dizer “por favor” e “obrigado”."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O pé misterioso",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "theo",
+     "en": "Mom, the window was broken by a ball.",
+     "pt": "Mamãe, a janela foi quebrada por uma bola."
+    },
+    {
+     "who": "alice",
+     "en": "And who was the ball kicked by?",
+     "pt": "E por quem a bola foi chutada?"
+    },
+    {
+     "who": "theo",
+     "en": "It was kicked by a foot.",
+     "pt": "Ela foi chutada por um pé."
+    },
+    {
+     "who": "lucas",
+     "en": "And where is that foot now?",
+     "pt": "E onde está esse pé agora?"
+    },
+    {
+     "who": "theo",
+     "en": "In my shoe.",
+     "pt": "No meu sapato."
+    },
+    {
+     "who": "alice",
+     "en": "Thank you, Theo. The truth has been found.",
+     "pt": "Obrigada, Theo. A verdade foi encontrada."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "A colcha da bisavó",
+  "lines": [
+   {
+    "who": "lucas",
+    "en": "Who made this beautiful quilt?",
+    "pt": "Quem fez esta colcha tão bonita?"
+   },
+   {
+    "who": "alice",
+    "en": "It was made by my great-grandmother, by candlelight.",
+    "pt": "Ela foi feita pela minha bisavó, à luz de velas."
+   },
+   {
+    "who": "lucas",
+    "en": "It has been repaired here, and here, too.",
+    "pt": "Ela foi remendada aqui, e aqui também."
+   },
+   {
+    "who": "alice",
+    "en": "First by my grandmother, and then by my mother.",
+    "pt": "Primeiro pela minha avó, e depois pela minha mãe."
+   },
+   {
+    "who": "lucas",
+    "en": "And there is a new hole in this corner.",
+    "pt": "E há um buraco novo neste canto."
+   },
+   {
+    "who": "alice",
+    "en": "I know. That one was left for me.",
+    "pt": "Eu sei. Esse foi deixado para mim."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Who made the quilt?",
+    "options": [
+     "Alice's great-grandmother",
+     "Alice's mother",
+     "Lucas's aunt"
+    ],
+    "answer": "Alice's great-grandmother",
+    "lang": "pt"
+   },
+   {
+    "q": "What has happened to it over the years?",
+    "options": [
+     "It has been repaired",
+     "It has been sold",
+     "It has been forgotten"
+    ],
+    "answer": "It has been repaired",
+    "lang": "pt"
+   },
+   {
+    "q": "Who is going to fix the new hole?",
+    "options": [
+     "Alice",
+     "Her mother",
+     "A store in town"
+    ],
+    "answer": "Alice",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Homem dos Sacos de Linho",
+  "icon": "📜",
+  "cast": [
+   "lucas",
+   "theo",
+   "alice"
+  ],
+  "intro": "Washington, agosto de 1814. O exército inimigo está a um dia da capital. Num escritório do governo, um funcionário olha para uma parede cheia de papéis. Lucas conta a história.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "lucas",
+      "en": "The Declaration of Independence was kept in that office.",
+      "pt": "A Declaração de Independência era guardada naquele escritório."
+     },
+     {
+      "who": "theo",
+      "en": "The real one? With the signatures?",
+      "pt": "A de verdade? Com as assinaturas?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What was kept in the office?",
+     "options": [
+      "A famous document",
+      "A bag of gold",
+      "The enemy's flag"
+     ],
+     "answer": "A famous document",
+     "lang": "en",
+     "why": "O papel dizia que todos são criados iguais."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "lucas",
+      "en": "A clerk had linen bags made, and the papers were put inside.",
+      "pt": "Um funcionário encomendou sacos de linho, e os papéis foram guardados neles."
+     },
+     {
+      "who": "alice",
+      "en": "A powerful man told him, “Don't worry. The enemy isn't coming here.”",
+      "pt": "Um homem poderoso lhe disse: “Não se preocupe. O inimigo não vem para cá.”"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que o funcionário fez com esse conselho?",
+     "options": [
+      "Agradeceu e continuou enchendo os sacos",
+      "Foi para casa dormir",
+      "Rasgou os papéis"
+     ],
+     "answer": "Agradeceu e continuou enchendo os sacos",
+     "lang": "pt",
+     "why": "Chamava-se Stephen Pleasonton. Respondeu que a prudência mandava salvar os documentos."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "lucas",
+      "en": "The bags were taken by cart to an empty stone house, far away.",
+      "pt": "Os sacos foram levados de carroça para uma casa de pedra vazia, bem longe."
+     },
+     {
+      "who": "theo",
+      "en": "And what happened to the city?",
+      "pt": "E o que aconteceu com a cidade?"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete: “That night, the White House ___ burned.”",
+     "options": [
+      "was",
+      "were",
+      "has"
+     ],
+     "answer": "was",
+     "lang": "en",
+     "why": "Singular no passado: “was burned” = foi incendiada."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "From far away, people saw a red sky over Washington.",
+      "pt": "De longe, as pessoas viram um céu vermelho sobre Washington."
+     },
+     {
+      "who": "lucas",
+      "en": "But the document had been saved, and it can still be seen today.",
+      "pt": "Mas o documento tinha sido salvo, e ainda pode ser visto hoje."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Who saved the Declaration?",
+     "options": [
+      "An office clerk",
+      "A famous general",
+      "The president"
+     ],
+     "answer": "An office clerk",
+     "lang": "en",
+     "why": "Quase ninguém sabe o nome dele. O papel que ele salvou, o mundo inteiro conhece."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "lucas",
+  "ask": "What a beautiful table! Was it made in a factory?",
+  "askPt": "Que mesa bonita! Ela foi feita numa fábrica?",
+  "model": "No, sir. It was made by hand.",
+  "modelPt": "Não, senhor. Ela foi feita à mão.",
+  "accept": [
+   "No, sir. It was made by hand.",
+   "It was made by my grandfather.",
+   "It was made in this room, sir.",
+   "No. It took three months."
+  ],
+  "turns": [
+   {
+    "ask": "By hand! And what are these letters under it?",
+    "askPt": "À mão! E que letras são estas embaixo dela?",
+    "model": "They were carved by my father.",
+    "modelPt": "Elas foram entalhadas pelo meu pai.",
+    "accept": [
+     "They were carved by my father.",
+     "It was signed by the maker.",
+     "That's the name of my family.",
+     "They were left there for my children."
+    ]
+   },
+   {
+    "ask": "I would love to buy it. How much is it?",
+    "askPt": "Eu adoraria comprá-la. Quanto custa?",
+    "model": "I'm sorry, but it has been sold.",
+    "modelPt": "Sinto muito, mas já foi vendida.",
+    "accept": [
+     "I'm sorry, but it has been sold.",
+     "It isn't for sale, sir.",
+     "Another one is being built right now.",
+     "Five hundred dollars. It will be delivered tomorrow."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w114",
+ "tips": [
+  "final_consonant",
+  "ed_ending",
+  "silent"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que diz “fui eu” quando seria mais fácil dizer “foi feito”.",
+  "presupposition": "Quando ouvir “Mistakes were made”, uma perguntinha vai surgir: “By whom?”",
+  "futurePacing": [
+   "Imagine um homem comum enchendo sacos de linho à luz de uma vela.",
+   "Ninguém o aplaude, e a cidade dorme.",
+   "Perceba que a história também é escrita por quem cumpre o dever em silêncio."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Foi feito, será feito",
+   "objective": "Usar a passiva em qualquer tempo.",
+   "intro": "Quando você concluir esta lição, as notícias em inglês vão ficar mais claras para você.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "A politician says, “Mistakes were made.” What is missing?",
+     "options": [
+      "Who made them",
+      "How to say it in English",
+      "The word “sorry” in Portuguese"
+     ],
+     "answer": "Who made them",
+     "explain": "Sem o “by”, ninguém sabe quem errou.",
+     "speak": "Who made them"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Your pizza is on its way. What do they tell you?",
+     "options": [
+      "It will be delivered soon.",
+      "It will deliver soon.",
+      "It will been delivered soon."
+     ],
+     "answer": "It will be delivered soon.",
+     "explain": "will + be + particípio.",
+     "speak": "It will be delivered soon."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Por quem?",
+   "objective": "Descobrir quem está por trás da frase.",
+   "intro": "Quando alguém disser “mistakes were made”, você vai perguntar, sorrindo: “By whom?”",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Passiva em todos os tempos",
+     "body": "is made = é feito; was made = foi feito.\nis being built = está sendo construído; has been sold = já foi vendido.\nwill be delivered = será entregue; must be done = tem que ser feito.\nQuem fez entra com “by”. Sem o “by”, a passiva pode esconder o culpado!",
+     "examples": [
+      "s3",
+      "s4",
+      "s5"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "being",
+     "options": [
+      "being",
+      "been",
+      "be"
+     ],
+     "explain": "is + being + particípio = está sendo."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "been",
+     "options": [
+      "been",
+      "being",
+      "be"
+     ],
+     "explain": "has + been + particípio = já foi."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "be",
+     "options": [
+      "be",
+      "been",
+      "being"
+     ],
+     "explain": "will + be + particípio = será."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "A colcha da bisavó",
+   "objective": "Captar quem fala, o que acontece e por quê.",
+   "intro": "Quando você relaxar e só escutar, vai notar que o sentido chega antes da tradução.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s6"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O pé misterioso",
+   "objective": "Prever a próxima fala, como numa conversa de verdade.",
+   "intro": "Quando você adivinhar a resposta antes de ela aparecer, vai saber que já pensa em inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Ganhar firmeza na dicção e responder de viva voz.",
+   "intro": "Quando você falar devagar e com calma, vai notar que a clareza vem sozinha.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Built”, “sold” e “taught” fecham a porta no fim: T ou D secos, sem “i” depois. “Bilt”, “sôuld”, “tót”.",
+     "tip": "final_consonant"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Homem dos Sacos de Linho",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "The house is not for sale anymore. What does the sign say?",
+     "options": [
+      "It has been sold.",
+      "It has been selling.",
+      "It has sold been."
+     ],
+     "answer": "It has been sold.",
+     "explain": "has + been + particípio.",
+     "speak": "It has been sold."
+    },
+    {
+     "kind": "fill",
+     "ref": "s10",
+     "blank": "taught",
+     "options": [
+      "taught",
+      "teach",
+      "teaching"
+     ],
+     "explain": "were + particípio: “were taught”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    },
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

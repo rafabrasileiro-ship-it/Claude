@@ -1,368 +1,405 @@
 {
  "id": "L079",
  "number": 79,
- "origin": "adaptado",
+ "origin": "autoral",
  "title": "Liberdades Individuais",
- "grammar": "Voz passiva, discurso indireto, terceiro condicional, argumentação sobre liberdade e ordem.",
+ "grammar": "Voz passiva com direitos: are protected, was won, can never be taken away.",
  "chunks": [
   {
    "id": "c1",
-   "en": "were protected",
-   "pt": "foram protegidas"
+   "en": "Be protected by law",
+   "pt": "Ser protegido por lei"
   },
   {
    "id": "c2",
-   "en": "defended",
-   "pt": "defendida"
+   "en": "Take freedom for granted",
+   "pt": "Achar que a liberdade é garantida"
   },
   {
    "id": "c3",
-   "en": "freedom",
-   "pt": "liberdade"
+   "en": "Freedom of worship",
+   "pt": "Liberdade de culto"
   },
   {
    "id": "c4",
-   "en": "obeyed",
-   "pt": "obedecida"
+   "en": "Equal before the law",
+   "pt": "Iguais perante a lei"
   },
   {
    "id": "c5",
-   "en": "justice",
-   "pt": "justiça"
+   "en": "Innocent until proven guilty",
+   "pt": "Inocente até prova em contrário"
   },
   {
    "id": "c6",
-   "en": "generation",
-   "pt": "geração"
+   "en": "A fair trial",
+   "pt": "Um julgamento justo"
   },
   {
    "id": "c7",
-   "en": "the judge said",
-   "pt": "a juíza disse"
+   "en": "Be taken away",
+   "pt": "Ser tirado"
   },
   {
    "id": "c8",
-   "en": "would be respected",
-   "pt": "seria respeitada"
+   "en": "At any cost",
+   "pt": "A qualquer preço"
   },
   {
    "id": "c9",
-   "en": "she told us",
-   "pt": "ela nos disse"
+   "en": "The price of freedom",
+   "pt": "O preço da liberdade"
   },
   {
    "id": "c10",
-   "en": "had the right",
-   "pt": "tinha o direito"
-  },
-  {
-   "id": "c11",
-   "en": "had not defended",
-   "pt": "não tivessem defendido"
-  },
-  {
-   "id": "c12",
-   "en": "would have lost",
-   "pt": "teriam perdido"
+   "en": "Be held without a reason",
+   "pt": "Ser detido sem motivo"
   }
  ],
- "sentences": [],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "alice",
+   "en": "Every home should be protected by law.",
+   "pt": "Todo lar deveria ser protegido por lei."
+  },
+  {
+   "id": "s2",
+   "who": "lucas",
+   "en": "We shouldn't take freedom for granted.",
+   "pt": "Nós não deveríamos achar que a liberdade é garantida."
+  },
+  {
+   "id": "s3",
+   "who": "alice",
+   "en": "Freedom of worship was won at a high price.",
+   "pt": "A liberdade de culto foi conquistada a um alto preço."
+  },
+  {
+   "id": "s4",
+   "who": "alice",
+   "en": "Rich or poor, we are all equal before the law.",
+   "pt": "Ricos ou pobres, somos todos iguais perante a lei."
+  },
+  {
+   "id": "s5",
+   "who": "alice",
+   "en": "Every person is innocent until proven guilty.",
+   "pt": "Toda pessoa é inocente até prova em contrário."
+  },
+  {
+   "id": "s6",
+   "who": "lucas",
+   "en": "Even my enemy deserves a fair trial.",
+   "pt": "Até o meu inimigo merece um julgamento justo."
+  },
+  {
+   "id": "s7",
+   "who": "alice",
+   "en": "Some rights can never be taken away.",
+   "pt": "Certos direitos nunca podem ser tirados."
+  },
+  {
+   "id": "s8",
+   "who": "lucas",
+   "en": "He told the truth at any cost.",
+   "pt": "Ele disse a verdade a qualquer preço."
+  },
+  {
+   "id": "s9",
+   "who": "lucas",
+   "en": "The price of freedom was paid by people we never met.",
+   "pt": "O preço da liberdade foi pago por pessoas que nunca conhecemos."
+  },
+  {
+   "id": "s10",
+   "who": "alice",
+   "en": "In a free country, nobody can be held without a reason.",
+   "pt": "Num país livre, ninguém pode ser detido sem motivo."
+  }
+ ],
  "dialogues": [
   {
    "id": "d1",
-   "title": "Freedoms were protected",
+   "title": "A defesa não tem mais perguntas",
    "vocab": [
-    "c1",
-    "c2",
-    "c3",
-    "c4",
-    "c5",
-    "c6"
-   ],
-   "lines": [
-    {
-     "who": "alice",
-     "en": "Our freedoms were protected by brave citizens.",
-     "pt": "Nossas liberdades foram protegidas por cidadãos corajosos."
-    },
-    {
-     "who": "lucas",
-     "en": "And they must be defended by every generation.",
-     "pt": "E devem ser defendidas por cada geração."
-    },
-    {
-     "who": "alice",
-     "en": "The law is obeyed here, and justice is served.",
-     "pt": "A lei é obedecida aqui, e a justiça é feita."
-    },
-    {
-     "who": "lucas",
-     "en": "Order and liberty are not enemies. They are partners.",
-     "pt": "Ordem e liberdade não são inimigas. São parceiras."
-    }
-   ]
-  },
-  {
-   "id": "d2",
-   "title": "The judge said",
-   "vocab": [
-    "c7",
     "c8",
     "c9",
-    "c10",
-    "c11",
-    "c12"
+    "c10"
    ],
    "lines": [
     {
-     "who": "lucas",
-     "en": "The judge said the law would be respected.",
-     "pt": "A juíza disse que a lei seria respeitada."
+     "who": "theo",
+     "en": "Somebody drew on the wall, and it wasn't me!",
+     "pt": "Alguém desenhou na parede, e não fui eu!"
     },
     {
      "who": "alice",
-     "en": "She told us that every citizen had the right to speak.",
-     "pt": "Ela nos disse que todo cidadão tinha o direito de falar."
+     "en": "Relax, son. You are innocent until proven guilty.",
+     "pt": "Calma, filho. Você é inocente até prova em contrário."
+    },
+    {
+     "who": "theo",
+     "en": "And what about Maitê?",
+     "pt": "E a Maitê?"
     },
     {
      "who": "lucas",
-     "en": "If people had not defended their rights, they would have lost them.",
-     "pt": "Se as pessoas não tivessem defendido seus direitos, os teriam perdido."
+     "en": "She is innocent, too. Everybody is equal before the law.",
+     "pt": "Ela também é inocente. Todos são iguais perante a lei."
+    },
+    {
+     "who": "maite",
+     "en": "Look, Mommy! I made a cow!",
+     "pt": "Olhe, mamãe! Eu fiz uma vaca!"
     },
     {
      "who": "alice",
-     "en": "Freedom is protected by those who are willing to defend it.",
-     "pt": "A liberdade é protegida por aqueles que estão dispostos a defendê-la."
+     "en": "The defense has no more questions.",
+     "pt": "A defesa não tem mais perguntas."
     }
    ]
   }
  ],
  "listening": {
-  "title": "Liberdade e Justiça",
+  "title": "O nome certo, o homem errado",
   "lines": [
    {
     "who": "alice",
-    "en": "Our liberties were won by courageous citizens.",
-    "pt": "Nossas liberdades foram conquistadas por cidadãos corajosos."
+    "en": "My client was arrested by mistake last night.",
+    "pt": "O meu cliente foi preso por engano ontem à noite."
    },
    {
     "who": "lucas",
-    "en": "And they must be defended by every generation.",
-    "pt": "E devem ser defendidas por cada geração."
+    "en": "By mistake? How is that possible?",
+    "pt": "Por engano? Como isso é possível?"
    },
    {
     "who": "alice",
-    "en": "The judge said the trial would begin on Monday.",
-    "pt": "A juíza disse que o julgamento começaria na segunda-feira."
+    "en": "He has the same name as another man.",
+    "pt": "Ele tem o mesmo nome de outro homem."
    },
    {
     "who": "lucas",
-    "en": "I told her that I would be there as a witness.",
-    "pt": "Eu disse a ela que estaria lá como testemunha."
+    "en": "And has he been released?",
+    "pt": "E ele já foi solto?"
    },
    {
     "who": "alice",
-    "en": "If we had stayed silent, justice would have been delayed.",
-    "pt": "Se tivéssemos ficado em silêncio, a justiça teria sido adiada."
+    "en": "Yes, this morning. Nobody had asked for his date of birth.",
+    "pt": "Sim, hoje de manhã. Ninguém tinha perguntado a data de nascimento dele."
    },
    {
     "who": "lucas",
-    "en": "Truth must be spoken, even when it costs us.",
-    "pt": "A verdade precisa ser dita, mesmo quando nos custa."
+    "en": "One simple question, and he would have slept at home.",
+    "pt": "Uma pergunta simples, e ele teria dormido em casa."
    }
   ],
   "questions": [
    {
-    "q": "Quem conquistou as liberdades?",
+    "q": "Why was the man arrested?",
     "options": [
-     "Courageous citizens",
-     "Foreign kings",
-     "Nobody"
+     "He has the same name as another man",
+     "He had stolen a car",
+     "He had lost his documents"
     ],
-    "answer": "Courageous citizens",
-    "lang": "en"
+    "answer": "He has the same name as another man",
+    "lang": "pt"
    },
    {
-    "q": "Quando começa o julgamento?",
+    "q": "When was he released?",
     "options": [
-     "On Monday",
-     "On Friday",
-     "On Sunday"
+     "This morning",
+     "Last night",
+     "After three days"
     ],
-    "answer": "On Monday",
-    "lang": "en"
+    "answer": "This morning",
+    "lang": "pt"
    },
    {
-    "q": "Como Lucas estará no julgamento?",
+    "q": "What had nobody asked him?",
     "options": [
-     "As a witness",
-     "As a judge",
-     "As a lawyer"
+     "His date of birth",
+     "His address",
+     "The name of his lawyer"
     ],
-    "answer": "As a witness",
-    "lang": "en"
+    "answer": "His date of birth",
+    "lang": "pt"
    }
   ]
  },
  "chronicle": {
-  "title": "Situação Real: Liberdades Individuais",
-  "icon": "🎭",
-  "intro": "Acompanhe cada cena e escolha a fala certa em cada ponto de parada.",
+  "title": "A Janela Aberta",
+  "icon": "🪟",
   "cast": [
+   "theo",
    "alice",
    "lucas"
   ],
+  "intro": "A família nova da rua os convidou para jantar. Antes da oração, dona Nadia, a avó, levantou-se e fechou todas as janelas.",
   "segments": [
    {
     "lines": [
      {
-      "who": "alice",
-      "en": "Our freedoms were protected by brave citizens.",
-      "pt": "Nossas liberdades foram protegidas por cidadãos corajosos."
-     },
-     {
-      "who": "lucas",
-      "en": "And they must be defended by every generation.",
-      "pt": "E devem ser defendidas por cada geração."
+      "who": "theo",
+      "en": "Mom, why did she close the windows? It was so hot!",
+      "pt": "Mamãe, por que ela fechou as janelas? Estava tão quente!"
      },
      {
       "who": "alice",
-      "en": "The law is obeyed here, and justice is served.",
-      "pt": "A lei é obedecida aqui, e a justiça é feita."
+      "en": "And then she prayed so quietly that I could hardly hear her.",
+      "pt": "E depois ela orou tão baixinho que eu mal conseguia ouvir."
      }
     ],
     "stop": {
      "kind": "deduce",
-     "q": "Qual é a próxima fala de Lucas?",
+     "q": "What did the grandmother do before praying?",
      "options": [
-      "Order and liberty are not enemies. They are partners.",
-      "Freedom is protected by those who are willing to defend it.",
-      "The judge said the trial would begin on Monday."
+      "She closed the windows",
+      "She turned on the radio",
+      "She locked the dog outside"
      ],
-     "answer": "Order and liberty are not enemies. They are partners.",
+     "answer": "She closed the windows",
      "lang": "en",
-     "why": "Lucas diz: “Order and liberty are not enemies. They are partners.” — Ordem e liberdade não são inimigas. São parceiras."
+     "why": "Certos hábitos nascem do medo."
     }
    },
    {
     "lines": [
      {
       "who": "lucas",
-      "en": "The judge said the law would be respected.",
-      "pt": "A juíza disse que a lei seria respeitada."
+      "en": "In her country, prayer was forbidden. Her father was arrested for owning a Bible.",
+      "pt": "No país dela, a oração era proibida. O pai dela foi preso por ter uma Bíblia."
      },
      {
-      "who": "alice",
-      "en": "She told us that every citizen had the right to speak.",
-      "pt": "Ela nos disse que todo cidadão tinha o direito de falar."
-     },
-     {
-      "who": "lucas",
-      "en": "If people had not defended their rights, they would have lost them.",
-      "pt": "Se as pessoas não tivessem defendido seus direitos, os teriam perdido."
+      "who": "theo",
+      "en": "Arrested? For a book?",
+      "pt": "Preso? Por um livro?"
      }
     ],
     "stop": {
      "kind": "deduce",
-     "q": "Qual é a próxima fala de Alice?",
+     "q": "Why was her father arrested?",
      "options": [
-      "Order and liberty are not enemies. They are partners.",
-      "The judge said the trial would begin on Monday.",
-      "Freedom is protected by those who are willing to defend it."
+      "He owned a Bible",
+      "He had stolen a book",
+      "He had broken a window"
      ],
-     "answer": "Freedom is protected by those who are willing to defend it.",
+     "answer": "He owned a Bible",
      "lang": "en",
-     "why": "Alice diz: “Freedom is protected by those who are willing to defend it.” — A liberdade é protegida por aqueles que estão dispostos a defendê-la."
+     "why": "Ela tinha oito anos. Aprendeu a cantar sem fazer som."
     }
    },
    {
     "lines": [
      {
       "who": "alice",
-      "en": "Our liberties were won by courageous citizens.",
-      "pt": "Nossas liberdades foram conquistadas por cidadãos corajosos."
-     },
-     {
-      "who": "lucas",
-      "en": "And they must be defended by every generation.",
-      "pt": "E devem ser defendidas por cada geração."
+      "en": "So I held her hands and told her, “Here, your faith is protected by law.”",
+      "pt": "Então eu segurei as mãos dela e lhe disse: “Aqui, a sua fé é protegida por lei.”"
      }
     ],
     "stop": {
-     "kind": "deduce",
-     "q": "Qual é a próxima fala de Alice?",
+     "kind": "complete",
+     "q": "Complete o que Alice disse depois: “Here, it can't be ___ away from you.”",
      "options": [
-      "Freedom is protected by those who are willing to defend it.",
-      "The judge said the trial would begin on Monday.",
-      "Order and liberty are not enemies. They are partners."
+      "taken",
+      "take",
+      "took"
      ],
-     "answer": "The judge said the trial would begin on Monday.",
+     "answer": "taken",
      "lang": "en",
-     "why": "Alice diz: “The judge said the trial would begin on Monday.” — A juíza disse que o julgamento começaria na segunda-feira."
+     "why": "can't + be + particípio: “be taken away” = ser tirado."
     }
    },
    {
     "lines": [
      {
-      "who": "lucas",
-      "en": "I told her that I would be there as a witness.",
-      "pt": "Eu disse a ela que estaria lá como testemunha."
+      "who": "theo",
+      "en": "Then you stood up and opened the window!",
+      "pt": "Então a senhora se levantou e abriu a janela!"
      },
      {
-      "who": "alice",
-      "en": "If we had stayed silent, justice would have been delayed.",
-      "pt": "Se tivéssemos ficado em silêncio, a justiça teria sido adiada."
+      "who": "lucas",
+      "en": "And she started to sing, louder and louder, until the whole street could hear.",
+      "pt": "E ela começou a cantar, cada vez mais alto, até a rua inteira ouvir."
      }
     ],
     "stop": {
-     "kind": "deduce",
-     "q": "Qual é a próxima fala de Lucas?",
+     "kind": "moral",
+     "q": "Por que ela chorava enquanto cantava?",
      "options": [
-      "Truth must be spoken, even when it costs us.",
-      "Order and liberty are not enemies. They are partners.",
-      "Freedom is protected by those who are willing to defend it."
+      "Porque nunca tinha cantado de janela aberta",
+      "Porque tinha esquecido a letra",
+      "Porque a sopa esfriou"
      ],
-     "answer": "Truth must be spoken, even when it costs us.",
-     "lang": "en",
-     "why": "Lucas diz: “Truth must be spoken, even when it costs us.” — A verdade precisa ser dita, mesmo quando nos custa."
+     "answer": "Porque nunca tinha cantado de janela aberta",
+     "lang": "pt",
+     "why": "Setenta anos de silêncio saíram por aquela janela."
     }
    }
   ]
  },
  "roleplay": {
   "who": "alice",
-  "ask": "What must every generation do?",
-  "askPt": "O que cada geração deve fazer?",
-  "model": "Every generation must defend freedom.",
-  "modelPt": "Cada geração deve defender a liberdade.",
+  "ask": "Thank you for coming. What does freedom mean to you?",
+  "askPt": "Obrigada por ter vindo. O que a liberdade significa para você?",
+  "model": "It means I can pray with the windows open.",
+  "modelPt": "Significa que eu posso orar de janelas abertas.",
   "accept": [
-   "Every generation must defend freedom.",
-   "Every generation must defend our freedom."
+   "It means I can pray with the windows open.",
+   "It means a fair trial for everyone.",
+   "It means my home is protected by law.",
+   "It's something we shouldn't take for granted."
+  ],
+  "turns": [
+   {
+    "ask": "That's beautiful. Who paid for that freedom?",
+    "askPt": "Que bonito. Quem pagou por essa liberdade?",
+    "model": "It was paid by people we never met.",
+    "modelPt": "Ela foi paga por pessoas que nunca conhecemos.",
+    "accept": [
+     "It was paid by people we never met.",
+     "My grandparents did.",
+     "Brave soldiers did, ma'am.",
+     "Many good people, at a high price."
+    ]
+   },
+   {
+    "ask": "And how can we protect it today?",
+    "askPt": "E como podemos protegê-la hoje?",
+    "model": "We can teach it to our children.",
+    "modelPt": "Podemos ensiná-la aos nossos filhos.",
+    "accept": [
+     "We can teach it to our children.",
+     "We can respect the law.",
+     "We can speak up with respect.",
+     "We can defend other people's rights, too."
+    ]
+   }
   ]
  },
- "wisdom": "w17",
+ "wisdom": "w113",
  "tips": [
+  "w_sound",
   "final_consonant",
-  "th_voiced",
-  "j_dg"
+  "th_voiced"
  ],
  "pnl": {
-  "identity": "Você é o tipo de pessoa que aprende com paciência e serve aos outros com o que aprende.",
-  "presupposition": "Quando você concluir o Checkpoint de Honra deste nível, “Liberdades Individuais” vai fazer parte do seu inglês de todos os dias.",
+  "identity": "Você é o tipo de pessoa que defende a liberdade do outro como se fosse a sua.",
+  "presupposition": "Ao abrir a janela de manhã, um pensamento vai entrar com a luz: “I don't take this for granted.”",
   "futurePacing": [
-   "Feche os olhos por um instante e respire fundo.",
-   "Imagine-se usando o que aprendeu em “Liberdades Individuais” numa conversa real, com calma e segurança.",
-   "Ouça a sua própria voz, firme e clara, e veja o respeito no olhar de quem escuta.",
-   "Sinta a satisfação de quem constrói o próprio legado, um nível de cada vez."
+   "Imagine uma casa com todas as janelas fechadas.",
+   "Uma delas se abre, e uma voz sai por ela.",
+   "Perceba que essa voz livre também é a sua."
   ]
  },
  "lessons": [
   {
    "slot": 1,
    "type": "fundamento",
-   "title": "Vocabulário: Freedoms were protected",
-   "objective": "Conhecer os novos blocos de expressão do nível, com áudio normal e devagar.",
-   "intro": "Quando você concluir estes 3 minutos, estes novos blocos de expressão já vão soar familiares.",
+   "title": "Protegidos por lei",
+   "objective": "Falar de direitos usando a voz passiva.",
+   "intro": "Quando você concluir esta lição, vai saber defender em inglês aquilo que ninguém pode tirar de você.",
    "steps": [
     {
      "kind": "learn",
@@ -377,6 +414,23 @@
      "ref": "c3"
     },
     {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "How do you say “A porta foi fechada”?",
+     "options": [
+      "The door was closed.",
+      "The door closed was.",
+      "The door was close."
+     ],
+     "answer": "The door was closed.",
+     "explain": "be + particípio: “was closed”.",
+     "speak": "The door was closed."
+    },
+    {
      "kind": "learn",
      "ref": "c4"
     },
@@ -385,50 +439,125 @@
      "ref": "c5"
     },
     {
-     "kind": "learn",
-     "ref": "c6"
-    },
-    {
-     "kind": "choose",
-     "ref": "c1",
-     "dir": "en-pt"
-    },
-    {
      "kind": "listen",
-     "ref": "c2"
+     "ref": "c4"
     },
     {
      "kind": "choose",
-     "ref": "c3",
-     "dir": "pt-en"
-    },
-    {
-     "kind": "choose",
-     "ref": "c4",
+     "ref": "c5",
      "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "A man was arrested this morning. What does the law say about him today?",
+     "options": [
+      "He is innocent until proven guilty.",
+      "He is guilty until proven innocent.",
+      "He has to pay first and talk later."
+     ],
+     "answer": "He is innocent until proven guilty.",
+     "explain": "Primeiro as provas, depois a sentença.",
+     "speak": "He is innocent until proven guilty."
     }
    ]
   },
   {
    "slot": 2,
    "type": "construcao",
-   "title": "Gramática em ação",
-   "objective": "Montar frases do nível e aplicar a gramática em contexto.",
-   "intro": "Quando você montar a última frase, vai perceber como a gramática fica simples na prática.",
+   "title": "O preço da liberdade",
+   "objective": "Falar do que outros conquistaram por nós.",
+   "intro": "Quando você disser “we shouldn't take freedom for granted”, vai dizer com gratidão.",
    "steps": [
     {
      "kind": "note",
-     "title": "Gramática do nível",
-     "body": "Voz passiva, discurso indireto, terceiro condicional, argumentação sobre liberdade e ordem.\nObserve como as frases abaixo aplicam isso:",
+     "title": "Voz passiva",
+     "body": "be + particípio: a ação importa mais do que quem a fez. The door was closed.\nby + quem fez: protected by law, paid by our grandparents.\nCom “can”, “must” e “should”: can be taken, must be respected.\nEm português: é protegido, foi pago, pode ser tirado.",
      "examples": [
-      "d1.0",
-      "d2.0"
+      "s1",
+      "s9",
+      "s5"
      ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
     },
     {
      "kind": "learn",
      "ref": "c7"
     },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "protected",
+     "options": [
+      "protected",
+      "protect",
+      "protecting"
+     ],
+     "explain": "be + particípio: “be protected”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "paid",
+     "options": [
+      "paid",
+      "pay",
+      "paying"
+     ],
+     "explain": "“Was paid by” = foi pago por."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "until",
+     "options": [
+      "until",
+      "since",
+      "during"
+     ],
+     "explain": "“Innocent until proven guilty”: inocente até prova em contrário."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O nome certo, o homem errado",
+   "objective": "Achar os detalhes importantes sem ler nada.",
+   "intro": "Quando você fechar os olhos e ouvir, vai perceber que já separa cada palavra.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "A defesa não tem mais perguntas",
+   "objective": "Usar as novas expressões dentro de um diálogo real.",
+   "intro": "Quando você chegar à última fala, estas pessoas já vão parecer vizinhas suas.",
+   "dialogue": "d1",
+   "steps": [
     {
      "kind": "learn",
      "ref": "c8"
@@ -442,115 +571,57 @@
      "ref": "c10"
     },
     {
-     "kind": "learn",
-     "ref": "c11"
-    },
-    {
-     "kind": "learn",
-     "ref": "c12"
-    },
-    {
-     "kind": "bank",
-     "ref": "d1.0",
-     "dir": "pt-en"
+     "kind": "next",
+     "ref": "d1.3"
     },
     {
      "kind": "bank",
      "ref": "d1.1",
-     "dir": "en-pt"
-    },
-    {
-     "kind": "bank",
-     "ref": "d2.0",
-     "dir": "pt-en"
-    }
-   ]
-  },
-  {
-   "slot": 3,
-   "type": "escuta",
-   "title": "Estação de Escuta: Liberdade e Justiça",
-   "objective": "Entender a conversa só pelo ouvido e captar os detalhes.",
-   "intro": "Quando você ouvir o diálogo pela segunda vez, vai entender muito mais do que imagina.",
-   "steps": [
-    {
-     "kind": "questions"
-    },
-    {
-     "kind": "dictation",
-     "ref": "l.0"
-    },
-    {
-     "kind": "dictation",
-     "ref": "l.1"
-    }
-   ]
-  },
-  {
-   "slot": 4,
-   "type": "dialogo",
-   "title": "Diálogo: The judge said",
-   "objective": "Acompanhar a conversa da família e prever a próxima fala.",
-   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
-   "steps": [
-    {
-     "kind": "next",
-     "ref": "d2.1"
-    },
-    {
-     "kind": "next",
-     "ref": "d2.3"
-    },
-    {
-     "kind": "bank",
-     "ref": "d2.2",
      "dir": "pt-en"
     },
     {
      "kind": "listen",
-     "ref": "d2.0"
-    },
-    {
-     "kind": "choose",
-     "ref": "c7",
-     "dir": "en-pt"
+     "ref": "d1.0"
     },
     {
      "kind": "choose",
      "ref": "c8",
      "dir": "pt-en"
     }
-   ],
-   "dialogue": "d2"
+   ]
   },
   {
    "slot": 5,
    "type": "fala",
    "title": "Fale com clareza",
-   "objective": "Falar com precisão, palavra por palavra.",
-   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "objective": "Dizer as frases do nível em voz alta, sem ler por letras.",
+   "intro": "Quando você imitar a música da frase, e não só as palavras, vai soar muito mais natural.",
    "steps": [
     {
      "kind": "note",
-     "title": "Micro-dica: Consoante final seca",
-     "body": "Ouça cada frase devagar (🐢) antes de falar. Toque nas palavras douradas ou vermelhas do resultado para ver a dica certa para você.",
-     "tip": "final_consonant"
+     "title": "Micro-dica de pronúncia",
+     "body": "“Worship” começa como “work” e “word”: “UÂR-xip”, com os lábios em bico e a língua enrolada.",
+     "tip": "w_sound"
     },
     {
      "kind": "speak",
-     "ref": "c4"
+     "ref": "c1"
     },
     {
      "kind": "speak",
-     "ref": "d1.2"
+     "ref": "s1"
     },
     {
      "kind": "speak",
-     "ref": "d2.0"
+     "ref": "s3"
     },
     {
      "kind": "speak",
-     "ref": "l.2"
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
     },
     {
      "kind": "roleplay"
@@ -560,33 +631,38 @@
   {
    "slot": 6,
    "type": "escrita",
-   "title": "Escrita e tradução",
-   "objective": "Traduzir com cada vez menos dicas.",
-   "intro": "Quando você escrever a última frase sem dicas, vai saber que este conteúdo já é seu.",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
    "steps": [
     {
      "kind": "bank",
-     "ref": "d1.2",
+     "ref": "s9",
      "dir": "pt-en"
     },
     {
      "kind": "bank",
-     "ref": "d2.1",
+     "ref": "s4",
      "dir": "en-pt"
     },
     {
      "kind": "write",
-     "ref": "d1.3",
+     "ref": "s7",
      "hint": "first"
     },
     {
      "kind": "write",
-     "ref": "l.5",
+     "ref": "s8",
      "hint": "first"
     },
     {
      "kind": "write",
-     "ref": "l.4",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
      "hint": "none"
     }
    ]
@@ -595,8 +671,8 @@
    "slot": 7,
    "type": "intercalacao",
    "title": "Tudo junto",
-   "objective": "Misturar o tema atual com conteúdos de níveis anteriores.",
-   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
    "steps": [
     {
      "kind": "interleave",
@@ -607,17 +683,17 @@
   {
    "slot": 8,
    "type": "cronica",
-   "title": "Situação Real: Liberdades Individuais",
-   "objective": "Viver a cena e escolher a fala ou a atitude certa em cada parada.",
-   "intro": "Quando chegar cada ponto de parada, você vai escolher como alguém que pensa antes de agir.",
+   "title": "A Janela Aberta",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
    "steps": []
   },
   {
    "slot": 9,
    "type": "revisao",
    "title": "Revisão cirúrgica",
-   "objective": "Reforçar o que está mais perto de ser esquecido.",
-   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
    "steps": [
     {
      "kind": "review",
@@ -629,42 +705,56 @@
    "slot": 10,
    "type": "checkpoint",
    "title": "Checkpoint de Honra",
-   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
-   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
    "steps": [
     {
      "kind": "listen",
      "ref": "c3"
     },
     {
-     "kind": "question",
-     "index": 1
+     "kind": "context",
+     "q": "Which sentence is about religion?",
+     "options": [
+      "Freedom of worship was won at a high price.",
+      "The bridge was built last year.",
+      "The store is closed on Sundays."
+     ],
+     "answer": "Freedom of worship was won at a high price.",
+     "explain": "“Worship” = culto, adoração.",
+     "speak": "Freedom of worship was won at a high price."
+    },
+    {
+     "kind": "fill",
+     "ref": "s10",
+     "blank": "held",
+     "options": [
+      "held",
+      "hold",
+      "holding"
+     ],
+     "explain": "can + be + particípio: “be held”."
     },
     {
      "kind": "dictation",
-     "ref": "l.3"
+     "ref": "s7"
     },
     {
      "kind": "bank",
-     "ref": "d1.0",
+     "ref": "s10",
      "dir": "pt-en"
     },
     {
      "kind": "write",
-     "ref": "d1.0",
+     "ref": "s5",
      "hint": "none"
     },
     {
      "kind": "speak",
-     "ref": "d1.0"
+     "ref": "s9"
     },
     {
      "kind": "roleplay"
-    },
-    {
-     "kind": "choose",
-     "ref": "c11",
-     "dir": "en-pt"
     }
    ]
   }

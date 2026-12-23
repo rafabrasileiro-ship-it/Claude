@@ -1,0 +1,772 @@
+{
+ "id": "L101",
+ "number": 101,
+ "origin": "autoral",
+ "title": "O Livro de Provérbios",
+ "grammar": "A forma do provérbio: he who + verbo; better … than; whoever; duas metades que se respondem.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "A word of advice",
+   "pt": "Um conselho"
+  },
+  {
+   "id": "c2",
+   "en": "He who",
+   "pt": "Aquele que"
+  },
+  {
+   "id": "c3",
+   "en": "Better is little",
+   "pt": "Melhor é o pouco"
+  },
+  {
+   "id": "c4",
+   "en": "Hold your tongue",
+   "pt": "Segurar a língua"
+  },
+  {
+   "id": "c5",
+   "en": "Choose your words",
+   "pt": "Escolher as palavras"
+  },
+  {
+   "id": "c6",
+   "en": "Iron sharpens iron",
+   "pt": "O ferro afia o ferro"
+  },
+  {
+   "id": "c7",
+   "en": "At the right time",
+   "pt": "Na hora certa"
+  },
+  {
+   "id": "c8",
+   "en": "Pride goes before a fall",
+   "pt": "O orgulho vem antes da queda"
+  },
+  {
+   "id": "c9",
+   "en": "A cheerful heart",
+   "pt": "Um coração alegre"
+  },
+  {
+   "id": "c10",
+   "en": "Take it to heart",
+   "pt": "Guardar no coração"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "beto",
+   "en": "Let me give you a word of advice.",
+   "pt": "Deixe-me lhe dar um conselho."
+  },
+  {
+   "id": "s2",
+   "who": "maria",
+   "en": "He who finds a good friend finds a treasure.",
+   "pt": "Aquele que encontra um bom amigo encontra um tesouro."
+  },
+  {
+   "id": "s3",
+   "who": "clara",
+   "en": "Better is little with peace than a feast with anger.",
+   "pt": "Melhor é o pouco com paz do que um banquete com raiva."
+  },
+  {
+   "id": "s4",
+   "who": "beto",
+   "en": "If you have nothing kind to say, hold your tongue.",
+   "pt": "Se você não tem nada gentil a dizer, segure a língua."
+  },
+  {
+   "id": "s5",
+   "who": "maria",
+   "en": "Choose your words the way a cook chooses salt.",
+   "pt": "Escolha as palavras como um cozinheiro escolhe o sal."
+  },
+  {
+   "id": "s6",
+   "who": "gabriel",
+   "en": "Iron sharpens iron, and a friend sharpens a friend.",
+   "pt": "O ferro afia o ferro, e um amigo afia o outro."
+  },
+  {
+   "id": "s7",
+   "who": "clara",
+   "en": "The right word at the right time can heal.",
+   "pt": "A palavra certa na hora certa pode curar."
+  },
+  {
+   "id": "s8",
+   "who": "beto",
+   "en": "Be careful, son. Pride goes before a fall.",
+   "pt": "Cuidado, filho. O orgulho vem antes da queda."
+  },
+  {
+   "id": "s9",
+   "who": "clara",
+   "en": "A cheerful heart makes good medicine.",
+   "pt": "Um coração alegre é um bom remédio."
+  },
+  {
+   "id": "s10",
+   "who": "beto",
+   "en": "It's a short lesson, but take it to heart.",
+   "pt": "É uma lição curta, mas guarde-a no coração."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Vá ter com a formiga",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "davi",
+     "en": "Mom, “Go to the ant.” Is that in the Bible?",
+     "pt": "Mamãe, “Vá ter com a formiga.” Isso está na Bíblia?"
+    },
+    {
+     "who": "maria",
+     "en": "Yes, my son. It's in Proverbs, chapter six.",
+     "pt": "Sim, meu filho. Está em Provérbios, capítulo seis."
+    },
+    {
+     "who": "davi",
+     "en": "I went. There are two hundred ants in my room.",
+     "pt": "Eu fui. Tem duzentas formigas no meu quarto."
+    },
+    {
+     "who": "gabriel",
+     "en": "In your room? Why?",
+     "pt": "No seu quarto? Por quê?"
+    },
+    {
+     "who": "davi",
+     "en": "I gave them some cake, so that we could talk.",
+     "pt": "Eu dei um pouco de bolo para elas, para nós conversarmos."
+    },
+    {
+     "who": "liz",
+     "en": "They are all my friends!",
+     "pt": "Elas são todas minhas amigas!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Quatro de dez",
+  "lines": [
+   {
+    "who": "beto",
+    "en": "I wrote only one sentence on his test.",
+    "pt": "Eu escrevi só uma frase na prova dele."
+   },
+   {
+    "who": "clara",
+    "en": "Did he do badly?",
+    "pt": "Ele foi mal?"
+   },
+   {
+    "who": "beto",
+    "en": "Yes. He got four out of ten.",
+    "pt": "Foi. Ele tirou quatro de dez."
+   },
+   {
+    "who": "clara",
+    "en": "And what did you write?",
+    "pt": "E o que você escreveu?"
+   },
+   {
+    "who": "beto",
+    "en": "“You are better than this number.”",
+    "pt": "“Você é melhor do que este número.”"
+   },
+   {
+    "who": "clara",
+    "en": "Now I understand. His mother told me that the test is on the refrigerator.",
+    "pt": "Agora eu entendo. A mãe dele me contou que a prova está na geladeira."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What number did the student get?",
+    "options": [
+     "Four",
+     "Ten",
+     "Seven"
+    ],
+    "answer": "Four",
+    "lang": "pt"
+   },
+   {
+    "q": "What did Beto write on the test?",
+    "options": [
+     "Some kind words",
+     "All the right answers",
+     "A letter to his parents"
+    ],
+    "answer": "Some kind words",
+    "lang": "pt"
+   },
+   {
+    "q": "Where is the test now?",
+    "options": [
+     "On the refrigerator",
+     "In the trash",
+     "In Clara's office"
+    ],
+    "answer": "On the refrigerator",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Coração do Rei",
+  "icon": "👑",
+  "cast": [
+   "gael",
+   "beto",
+   "clara"
+  ],
+  "intro": "Jerusalém, quase três mil anos atrás. Deus diz a um rei muito jovem que peça o que quiser. Beto conta a história, e Gael interrompe a cada frase.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "gael",
+      "en": "I would ask for a castle and a dragon!",
+      "pt": "Eu pediria um castelo e um dragão!"
+     },
+     {
+      "who": "beto",
+      "en": "Solomon asked for a heart that could tell right from wrong.",
+      "pt": "Salomão pediu um coração que soubesse distinguir o certo do errado."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What did Solomon ask God for?",
+     "options": [
+      "Wisdom",
+      "Gold",
+      "A long life"
+     ],
+     "answer": "Wisdom",
+     "lang": "en",
+     "why": "Deus gostou tanto do pedido que lhe deu o resto também."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "clara",
+      "en": "Then two women came to him with one baby. Each one said, “He's mine!”",
+      "pt": "Então duas mulheres foram até ele com um bebê. Cada uma dizia: “Ele é meu!”"
+     },
+     {
+      "who": "gael",
+      "en": "Was there a witness?",
+      "pt": "Havia uma testemunha?"
+     },
+     {
+      "who": "beto",
+      "en": "No. So the king asked for a sword.",
+      "pt": "Não. Então o rei pediu uma espada."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Por que você acha que o rei pediu uma espada?",
+     "options": [
+      "Para descobrir quem amava a criança de verdade",
+      "Para assustar o bebê",
+      "Para ir à guerra"
+     ],
+     "answer": "Para descobrir quem amava a criança de verdade",
+     "lang": "pt",
+     "why": "Ele não queria usar a espada. Queria ouvir os corações."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "clara",
+      "en": "He said, “Give one half to each woman.”",
+      "pt": "Ele disse: “Deem a metade a cada mulher.”"
+     },
+     {
+      "who": "beto",
+      "en": "One woman agreed. The other one cried, “No! Give her the baby! Let him live!”",
+      "pt": "Uma mulher concordou. A outra gritou: “Não! Deem o bebê a ela! Deixem-no viver!”"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Who was the real mother?",
+     "options": [
+      "The one who wanted him to live",
+      "The one who agreed with the king",
+      "Neither of them"
+     ],
+     "answer": "The one who wanted him to live",
+     "lang": "en",
+     "why": "Quem ama prefere perder a ferir."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gael",
+      "en": "Because a real mother would never hurt him!",
+      "pt": "Porque uma mãe de verdade nunca o machucaria!"
+     },
+     {
+      "who": "beto",
+      "en": "And the whole country saw that God had given him wisdom.",
+      "pt": "E o país inteiro viu que Deus lhe tinha dado sabedoria."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete um provérbio de Salomão: “A word fitly ___ is like apples of gold in settings of silver.”",
+     "options": [
+      "spoken",
+      "speak",
+      "spoke"
+     ],
+     "answer": "spoken",
+     "lang": "en",
+     "why": "Particípio: “spoken” = dita."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "gabriel",
+  "ask": "I need a word of advice. A man wrote that my soup has no soul.",
+  "askPt": "Eu preciso de um conselho. Um homem escreveu que a minha sopa não tem alma.",
+  "model": "Hold your tongue and taste the soup first.",
+  "modelPt": "Segure a língua e prove a sopa primeiro.",
+  "accept": [
+   "Hold your tongue and taste the soup first.",
+   "A soft answer is always better.",
+   "Take it to heart, but don't be sad.",
+   "Was he right, sir?"
+  ],
+  "turns": [
+   {
+    "ask": "I tasted it. He was right. There was no salt in it!",
+    "askPt": "Eu provei. Ele tinha razão. Não tinha sal!",
+    "model": "Then thank him. Iron sharpens iron.",
+    "modelPt": "Então agradeça a ele. O ferro afia o ferro.",
+    "accept": [
+     "Then thank him. Iron sharpens iron.",
+     "Then write him a kind letter.",
+     "Pride goes before a fall, sir.",
+     "He who listens learns."
+    ]
+   },
+   {
+    "ask": "You're right. And what should I write to him?",
+    "askPt": "Você tem razão. E o que eu deveria escrever para ele?",
+    "model": "Choose your words well, and keep it short.",
+    "modelPt": "Escolha bem as palavras e seja breve.",
+    "accept": [
+     "Choose your words well, and keep it short.",
+     "Thank him and invite him back.",
+     "Tell him that you fixed the soup.",
+     "The truth, with a cheerful heart."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w31",
+ "tips": [
+  "r_sound",
+  "th_voiced",
+  "final_consonant"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa cujas palavras chegam na hora certa.",
+  "presupposition": "Antes de falar com pressa, você vai sentir na boca o peso de uma palavra bem escolhida.",
+  "futurePacing": [
+   "Imagine maçãs de ouro numa bandeja de prata.",
+   "Agora se lembre de uma frase que alguém lhe disse e que mudou o seu dia.",
+   "Perceba que você também tem maçãs assim para dar."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Um conselho",
+   "objective": "Aconselhar com frases que ficam na memória.",
+   "intro": "Quando você concluir esta lição, os seus conselhos em inglês vão caber numa linha.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Your friend is angry and wants to send a message right now. What is your word of advice?",
+     "options": [
+      "Hold your tongue until tomorrow.",
+      "Hold your breath until tomorrow.",
+      "Hold the phone higher."
+     ],
+     "answer": "Hold your tongue until tomorrow.",
+     "explain": "“Hold your tongue” = segure a língua.",
+     "speak": "Hold your tongue until tomorrow."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Which sentence sounds like a proverb?",
+     "options": [
+      "He who plants kindness gathers friends.",
+      "I planted some tomatoes last week.",
+      "My friends are coming on Friday."
+     ],
+     "answer": "He who plants kindness gathers friends.",
+     "explain": "“He who…” e duas metades que se respondem.",
+     "speak": "He who plants kindness gathers friends."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Maçãs de ouro",
+   "objective": "Escolher a palavra e a hora.",
+   "intro": "Quando for dizer algo importante, a palavra certa vai esperar pela hora certa.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "A música do provérbio",
+     "body": "he who + verbo com S = aquele que: He who walks with wise men grows wise.\nbetter … than = melhor … do que: Better late than never.\nwhoever = quem, a forma de todo dia: Whoever works hard sleeps well.\nAs duas metades se respondem, como passos: iron sharpens iron, and a friend sharpens a friend.",
+     "examples": [
+      "s3",
+      "s8",
+      "s9"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "than",
+     "options": [
+      "than",
+      "then",
+      "that"
+     ],
+     "explain": "“Better … than” = melhor … do que. “Then” é então."
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "Pride",
+     "options": [
+      "Pride",
+      "Proud",
+      "Price"
+     ],
+     "explain": "“Pride” = orgulho, o substantivo. “Proud” é orgulhoso."
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "cheerful",
+     "options": [
+      "cheerful",
+      "careful",
+      "cheerfully"
+     ],
+     "explain": "“A cheerful heart” = um coração alegre. “Careful” é cuidadoso."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Quatro de dez",
+   "objective": "Captar quem fala, o que acontece e por quê.",
+   "intro": "Quando você relaxar e só escutar, vai notar que o sentido chega antes da tradução.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s9"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s8"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Vá ter com a formiga",
+   "objective": "Prever a próxima fala, como numa conversa de verdade.",
+   "intro": "Quando você adivinhar a resposta antes de ela aparecer, vai saber que já pensa em inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Ganhar firmeza na dicção e responder de viva voz.",
+   "intro": "Quando você falar devagar e com calma, vai notar que a clareza vem sozinha.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Iron” engana no papel: diz-se “ÁI-ârn”, com o R depois da vogal.",
+     "tip": "r_sound"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Coração do Rei",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "What does “iron sharpens iron” teach us?",
+     "options": [
+      "Good friends make each other better",
+      "Iron is heavier than wood",
+      "Never lend your knife"
+     ],
+     "answer": "Good friends make each other better",
+     "explain": "O ferro afia o ferro, e um amigo afia o outro.",
+     "speak": "Good friends make each other better"
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "tongue",
+     "options": [
+      "tongue",
+      "tone",
+      "town"
+     ],
+     "explain": "“Hold your tongue” = segurar a língua."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    },
+    {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

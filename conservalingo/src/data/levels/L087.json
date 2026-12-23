@@ -1,0 +1,777 @@
+{
+ "id": "L087",
+ "number": 87,
+ "origin": "autoral",
+ "title": "Padrões de Excelência",
+ "grammar": "Quanto mais, melhor: the more you practice, the better you get; take pride in.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Set the bar high",
+   "pt": "Estabelecer um padrão alto"
+  },
+  {
+   "id": "c2",
+   "en": "Pay attention to detail",
+   "pt": "Prestar atenção aos detalhes"
+  },
+  {
+   "id": "c3",
+   "en": "The more you practice",
+   "pt": "Quanto mais você pratica"
+  },
+  {
+   "id": "c4",
+   "en": "Go the extra mile",
+   "pt": "Fazer mais do que o esperado"
+  },
+  {
+   "id": "c5",
+   "en": "Do it right the first time",
+   "pt": "Fazer certo da primeira vez"
+  },
+  {
+   "id": "c6",
+   "en": "Practice makes perfect",
+   "pt": "A prática leva à perfeição"
+  },
+  {
+   "id": "c7",
+   "en": "Settle for less",
+   "pt": "Contentar-se com menos"
+  },
+  {
+   "id": "c8",
+   "en": "Take pride in",
+   "pt": "Orgulhar-se de"
+  },
+  {
+   "id": "c9",
+   "en": "From scratch",
+   "pt": "Do zero"
+  },
+  {
+   "id": "c10",
+   "en": "Second nature",
+   "pt": "Uma segunda natureza"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "helena",
+   "en": "Set the bar high, and then practice every day.",
+   "pt": "Estabeleça um padrão alto e depois pratique todos os dias."
+  },
+  {
+   "id": "s2",
+   "who": "ayrton",
+   "en": "Great builders pay attention to detail.",
+   "pt": "Grandes construtores prestam atenção aos detalhes."
+  },
+  {
+   "id": "s3",
+   "who": "helena",
+   "en": "The more you practice, the easier it gets.",
+   "pt": "Quanto mais você pratica, mais fácil fica."
+  },
+  {
+   "id": "s4",
+   "who": "ayrton",
+   "en": "Good workers go the extra mile when nobody asks.",
+   "pt": "Bons profissionais fazem mais do que o esperado sem que ninguém peça."
+  },
+  {
+   "id": "s5",
+   "who": "ayrton",
+   "en": "It's cheaper to do it right the first time.",
+   "pt": "Sai mais barato fazer certo da primeira vez."
+  },
+  {
+   "id": "s6",
+   "who": "miguel",
+   "en": "Practice makes perfect, but my sister is sleeping.",
+   "pt": "A prática leva à perfeição, mas a minha irmã está dormindo."
+  },
+  {
+   "id": "s7",
+   "who": "helena",
+   "en": "You can do better than this. Never settle for less.",
+   "pt": "Você pode fazer melhor do que isto. Nunca se contente com menos."
+  },
+  {
+   "id": "s8",
+   "who": "ayrton",
+   "en": "I take pride in every wall I build.",
+   "pt": "Eu me orgulho de cada parede que construo."
+  },
+  {
+   "id": "s9",
+   "who": "helena",
+   "en": "She had never seen a piano. She learned everything from scratch.",
+   "pt": "Ela nunca tinha visto um piano. Aprendeu tudo do zero."
+  },
+  {
+   "id": "s10",
+   "who": "helena",
+   "en": "After a thousand scales, playing becomes second nature.",
+   "pt": "Depois de mil escalas, tocar se torna uma segunda natureza."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Queijo no prato",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "helena",
+     "en": "Who washed these dishes?",
+     "pt": "Quem lavou esta louça?"
+    },
+    {
+     "who": "miguel",
+     "en": "I did! And I take pride in it.",
+     "pt": "Fui eu! E me orgulho disso."
+    },
+    {
+     "who": "helena",
+     "en": "There is still some cheese on this plate.",
+     "pt": "Ainda tem um pouco de queijo neste prato."
+    },
+    {
+     "who": "miguel",
+     "en": "That's a surprise for Dad.",
+     "pt": "Isso é uma surpresa para o papai."
+    },
+    {
+     "who": "ayrton",
+     "en": "Thank you, son. You went the extra mile.",
+     "pt": "Obrigado, filho. Você fez mais do que o esperado."
+    },
+    {
+     "who": "heloisa",
+     "en": "And I washed the cat!",
+     "pt": "E eu lavei o gato!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O corrimão",
+  "lines": [
+   {
+    "who": "ayrton",
+    "en": "I sent the whole handrail back today.",
+    "pt": "Eu devolvi o corrimão inteiro hoje."
+   },
+   {
+    "who": "helena",
+    "en": "All of it? What was wrong?",
+    "pt": "Inteiro? O que havia de errado?"
+   },
+   {
+    "who": "ayrton",
+    "en": "There was a rough edge, down near the floor.",
+    "pt": "Havia uma ponta áspera, lá embaixo, perto do chão."
+   },
+   {
+    "who": "helena",
+    "en": "But nobody puts a hand down there.",
+    "pt": "Mas ninguém põe a mão lá embaixo."
+   },
+   {
+    "who": "ayrton",
+    "en": "A four-year-old does.",
+    "pt": "Uma criança de quatro anos põe."
+   },
+   {
+    "who": "helena",
+    "en": "Now I remember why I married you.",
+    "pt": "Agora eu me lembro de por que me casei com você."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What did Ayrton send back?",
+    "options": [
+     "The handrail",
+     "The stairs",
+     "The paint"
+    ],
+    "answer": "The handrail",
+    "lang": "pt"
+   },
+   {
+    "q": "What was wrong with it?",
+    "options": [
+     "It had a rough edge",
+     "It was the wrong color",
+     "It was too short"
+    ],
+    "answer": "It had a rough edge",
+    "lang": "pt"
+   },
+   {
+    "q": "Who was Ayrton thinking of?",
+    "options": [
+     "Small children",
+     "Tall workers",
+     "His boss"
+    ],
+    "answer": "Small children",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "Trinta Melodias Feias",
+  "icon": "🎼",
+  "cast": [
+   "helena",
+   "miguel",
+   "ayrton"
+  ],
+  "intro": "Primeiro dia do curso de composição. Helena divide a turma em dois grupos e dá um mês de prazo.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "helena",
+      "en": "Group one will write one perfect melody. Group two will write one melody every day.",
+      "pt": "O grupo um vai escrever uma melodia perfeita. O grupo dois vai escrever uma melodia por dia."
+     },
+     {
+      "who": "miguel",
+      "en": "Every day, Mom? But most of them will be ugly!",
+      "pt": "Todo dia, mamãe? Mas a maioria vai ficar feia!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What must group two do?",
+     "options": [
+      "Write a melody every day",
+      "Write one perfect melody",
+      "Listen to group one"
+     ],
+     "answer": "Write a melody every day",
+     "lang": "en",
+     "why": "Trinta dias, trinta tentativas."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "helena",
+      "en": "After a week, group one was still looking for the perfect idea.",
+      "pt": "Depois de uma semana, o grupo um ainda procurava a ideia perfeita."
+     },
+     {
+      "who": "ayrton",
+      "en": "And group two?",
+      "pt": "E o grupo dois?"
+     },
+     {
+      "who": "helena",
+      "en": "They had already made seven mistakes and learned from every one.",
+      "pt": "Eles já tinham cometido sete erros e aprendido com cada um."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete: “The more you practice, the ___ you get.”",
+     "options": [
+      "better",
+      "best",
+      "good"
+     ],
+     "answer": "better",
+     "lang": "en",
+     "why": "“The more…, the better…” = quanto mais…, melhor…."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "helena",
+      "en": "On the last day, we listened to everything with our eyes closed.",
+      "pt": "No último dia, nós ouvimos tudo de olhos fechados."
+     },
+     {
+      "who": "miguel",
+      "en": "And which melody was the best?",
+      "pt": "E qual melodia era a melhor?"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "De onde você acha que ela veio?",
+     "options": [
+      "Do grupo que escreveu todos os dias",
+      "Do grupo que esperou a ideia perfeita",
+      "De um disco antigo"
+     ],
+     "answer": "Do grupo que escreveu todos os dias",
+     "lang": "pt",
+     "why": "As cinco melhores vieram todas do grupo dois."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "helena",
+      "en": "It was number twenty-nine, written by a very shy girl.",
+      "pt": "Foi a número vinte e nove, escrita por uma menina muito tímida."
+     },
+     {
+      "who": "ayrton",
+      "en": "And what was her number one like?",
+      "pt": "E como era a número um dela?"
+     },
+     {
+      "who": "helena",
+      "en": "Awful! She keeps it on the wall, next to number twenty-nine.",
+      "pt": "Horrorosa! Ela a deixa na parede, ao lado da vinte e nove."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why does she keep the ugly melody?",
+     "options": [
+      "To remember where she started",
+      "To sell it one day",
+      "To make group one laugh"
+     ],
+     "answer": "To remember where she started",
+     "lang": "en",
+     "why": "A excelência não é um ato. É um hábito."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "helena",
+  "ask": "I heard you want to work at our music school. Why?",
+  "askPt": "Soube que você quer trabalhar na nossa escola de música. Por quê?",
+  "model": "Because you set the bar high.",
+  "modelPt": "Porque vocês estabelecem um padrão alto.",
+  "accept": [
+   "Because you set the bar high.",
+   "I take pride in teaching well.",
+   "I love working with children, ma'am.",
+   "I learned everything from scratch, too."
+  ],
+  "turns": [
+   {
+    "ask": "What do you do when a student makes the same mistake again?",
+    "askPt": "O que você faz quando um aluno comete o mesmo erro de novo?",
+    "model": "We play it slowly, one more time.",
+    "modelPt": "Nós tocamos devagar, mais uma vez.",
+    "accept": [
+     "We play it slowly, one more time.",
+     "The more we practice, the easier it gets.",
+     "I stay calm and listen.",
+     "I tell him about my own mistakes."
+    ]
+   },
+   {
+    "ask": "And when nobody is watching?",
+    "askPt": "E quando ninguém está olhando?",
+    "model": "I pay attention to detail anyway.",
+    "modelPt": "Eu presto atenção aos detalhes mesmo assim.",
+    "accept": [
+     "I pay attention to detail anyway.",
+     "I do the same work, ma'am.",
+     "I never settle for less.",
+     "I go the extra mile."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w75",
+ "tips": [
+  "r_sound",
+  "final_consonant",
+  "schwa"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que não tem medo da primeira melodia feia.",
+  "presupposition": "Quando algo sair torto, um sorriso vai chegar antes do desânimo: “That was number one.”",
+  "futurePacing": [
+   "Imagine a sua milésima tentativa, leve e natural.",
+   "Agora volte à primeira, torta e corajosa.",
+   "Perceba que as duas são suas, e que uma precisava da outra."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "A barra lá em cima",
+   "objective": "Falar de capricho e de padrão alto.",
+   "intro": "Quando você concluir esta lição, vai ter em inglês as palavras que os bons artesãos usam.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "The painter finished the room, but one corner looks bad. What does a good painter do?",
+     "options": [
+      "He paints that corner again.",
+      "He turns off the light.",
+      "He puts a chair in front of it."
+     ],
+     "answer": "He paints that corner again.",
+     "explain": "“Pay attention to detail” = prestar atenção aos detalhes.",
+     "speak": "He paints that corner again."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "How do you say “quanto mais, melhor”?",
+     "options": [
+      "The more, the better",
+      "More and better",
+      "How much more, better"
+     ],
+     "answer": "The more, the better",
+     "explain": "“The more, the better”.",
+     "speak": "The more, the better"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Segunda natureza",
+   "objective": "Falar do que a repetição constrói.",
+   "intro": "Quando algo parecer difícil, uma frase vai lhe dar fôlego: “The more you practice, the easier it gets.”",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Quanto mais, melhor",
+     "body": "the more…, the better…: The more you read, the more you know.\ntake pride in = orgulhar-se de; be proud of = ter orgulho de.\nsettle for = contentar-se com.\nfrom scratch = do zero.\ndo it right = fazer certo; do it well = fazer bem.",
+     "examples": [
+      "s3",
+      "s8",
+      "s1"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "easier",
+     "options": [
+      "easier",
+      "easy",
+      "easiest"
+     ],
+     "explain": "“The more…, the” + comparativo."
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "pride",
+     "options": [
+      "pride",
+      "proud",
+      "price"
+     ],
+     "explain": "“Take pride in” pede o substantivo. “Proud” é adjetivo."
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "bar",
+     "options": [
+      "bar",
+      "bear",
+      "bird"
+     ],
+     "explain": "“Set the bar high”: a barra é a do salto em altura."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O corrimão",
+   "objective": "Achar os detalhes importantes sem ler nada.",
+   "intro": "Quando você fechar os olhos e ouvir, vai perceber que já separa cada palavra.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s6"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Queijo no prato",
+   "objective": "Usar as novas expressões dentro de um diálogo real.",
+   "intro": "Quando você chegar à última fala, estas pessoas já vão parecer vizinhas suas.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Dizer as frases do nível em voz alta, sem ler por letras.",
+   "intro": "Quando você imitar a música da frase, e não só as palavras, vai soar muito mais natural.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Perfect” tem a força no começo: “PÂR-fekt”. E termina em K e T, sem “i”.",
+     "tip": "r_sound"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "Trinta Melodias Feias",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "You started with nothing, and now you have a bakery. How do you say that?",
+     "options": [
+      "I built it from scratch.",
+      "I scratched it.",
+      "I bought it from a scratch."
+     ],
+     "answer": "I built it from scratch.",
+     "explain": "“From scratch” = do zero.",
+     "speak": "I built it from scratch."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "extra",
+     "options": [
+      "extra",
+      "exact",
+      "exit"
+     ],
+     "explain": "“Go the extra mile” = andar uma milha a mais."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s10"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s7"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

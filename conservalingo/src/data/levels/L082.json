@@ -1,0 +1,762 @@
+{
+ "id": "L082",
+ "number": 82,
+ "origin": "autoral",
+ "title": "Reported Speech",
+ "grammar": "Discurso indireto: said (that), told me, asked if, told us to; am → was, will → would.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "He told me that",
+   "pt": "Ele me disse que"
+  },
+  {
+   "id": "c2",
+   "en": "She asked if",
+   "pt": "Ela perguntou se"
+  },
+  {
+   "id": "c3",
+   "en": "He told us to wait",
+   "pt": "Ele nos disse para esperar"
+  },
+  {
+   "id": "c4",
+   "en": "What did she say?",
+   "pt": "O que ela disse?"
+  },
+  {
+   "id": "c5",
+   "en": "Word for word",
+   "pt": "Palavra por palavra"
+  },
+  {
+   "id": "c6",
+   "en": "Get it wrong",
+   "pt": "Entender errado"
+  },
+  {
+   "id": "c7",
+   "en": "Take a message",
+   "pt": "Anotar um recado"
+  },
+  {
+   "id": "c8",
+   "en": "I was told that",
+   "pt": "Disseram-me que"
+  },
+  {
+   "id": "c9",
+   "en": "As far as I know",
+   "pt": "Até onde eu sei"
+  },
+  {
+   "id": "c10",
+   "en": "Hear him out",
+   "pt": "Ouvi-lo até o fim"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "lucas",
+   "en": "He told me that the road was closed.",
+   "pt": "Ele me disse que a estrada estava fechada."
+  },
+  {
+   "id": "s2",
+   "who": "alice",
+   "en": "She asked if we needed help.",
+   "pt": "Ela perguntou se nós precisávamos de ajuda."
+  },
+  {
+   "id": "s3",
+   "who": "lucas",
+   "en": "He told us to wait by the gate.",
+   "pt": "Ele nos disse para esperar ao lado do portão."
+  },
+  {
+   "id": "s4",
+   "who": "theo",
+   "en": "What did she say about my drawing?",
+   "pt": "O que ela disse sobre o meu desenho?"
+  },
+  {
+   "id": "s5",
+   "who": "alice",
+   "en": "Please repeat the message word for word.",
+   "pt": "Por favor, repita o recado palavra por palavra."
+  },
+  {
+   "id": "s6",
+   "who": "lucas",
+   "en": "Ask again, so that you don't get it wrong.",
+   "pt": "Pergunte de novo, para não entender errado."
+  },
+  {
+   "id": "s7",
+   "who": "alice",
+   "en": "He isn't here right now. Can I take a message?",
+   "pt": "Ele não está aqui agora. Posso anotar um recado?"
+  },
+  {
+   "id": "s8",
+   "who": "alice",
+   "en": "I was told that the meeting had been canceled.",
+   "pt": "Disseram-me que a reunião tinha sido cancelada."
+  },
+  {
+   "id": "s9",
+   "who": "lucas",
+   "en": "As far as I know, nobody was hurt.",
+   "pt": "Até onde eu sei, ninguém se machucou."
+  },
+  {
+   "id": "s10",
+   "who": "alice",
+   "en": "Before you answer him, hear him out.",
+   "pt": "Antes de responder a ele, ouça-o até o fim."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Telefone sem fio",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "alice",
+     "en": "Grandma said that she was bringing eight pies. Tell your father.",
+     "pt": "A vovó disse que ia trazer oito tortas. Conte ao seu pai."
+    },
+    {
+     "who": "theo",
+     "en": "Dad, Mom told me that Grandma had eight eyes.",
+     "pt": "Papai, a mamãe me disse que a vovó tinha oito olhos."
+    },
+    {
+     "who": "lucas",
+     "en": "Eight eyes? Maitê, I was told that Grandma was a spider.",
+     "pt": "Oito olhos? Maitê, disseram-me que a vovó era uma aranha."
+    },
+    {
+     "who": "maite",
+     "en": "Grandma is a spider! Run!",
+     "pt": "A vovó é uma aranha! Corram!"
+    },
+    {
+     "who": "alice",
+     "en": "What did she say?",
+     "pt": "O que ela disse?"
+    },
+    {
+     "who": "lucas",
+     "en": "Word for word? I have no idea.",
+     "pt": "Palavra por palavra? Eu não faço ideia."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "A surpresa do coronel",
+  "lines": [
+   {
+    "who": "alice",
+    "en": "The colonel called. He asked if you could come in on Friday.",
+    "pt": "O coronel ligou. Ele perguntou se você podia ir lá na sexta."
+   },
+   {
+    "who": "lucas",
+    "en": "Did he say why?",
+    "pt": "Ele disse por quê?"
+   },
+   {
+    "who": "alice",
+    "en": "He said that it was a surprise.",
+    "pt": "Ele disse que era uma surpresa."
+   },
+   {
+    "who": "lucas",
+    "en": "A good one or a bad one?",
+    "pt": "Boa ou ruim?"
+   },
+   {
+    "who": "alice",
+    "en": "He told me not to tell you.",
+    "pt": "Ele me disse para não lhe contar."
+   },
+   {
+    "who": "lucas",
+    "en": "So you know!",
+    "pt": "Então você sabe!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Who called?",
+    "options": [
+     "The colonel",
+     "Alice's mother",
+     "One of Alice's clients"
+    ],
+    "answer": "The colonel",
+    "lang": "pt"
+   },
+   {
+    "q": "When does he want to see Lucas?",
+    "options": [
+     "On Friday",
+     "On Monday",
+     "Tonight"
+    ],
+    "answer": "On Friday",
+    "lang": "pt"
+   },
+   {
+    "q": "What did the colonel ask Alice to do?",
+    "options": [
+     "To keep a secret",
+     "To come on Friday, too",
+     "To bake a cake"
+    ],
+    "answer": "To keep a secret",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Metade do Recado",
+  "icon": "📞",
+  "cast": [
+   "lucas",
+   "alice",
+   "theo"
+  ],
+  "intro": "Duas da tarde. O telefone de Lucas toca no quartel. É da escola, a ligação está péssima, e ele só ouve pedaços: Theo, árvore, caiu, venha.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "lucas",
+      "en": "The teacher said that Theo had climbed a tree! Then the line went dead.",
+      "pt": "A professora disse que o Theo tinha subido numa árvore! Aí a ligação caiu."
+     },
+     {
+      "who": "alice",
+      "en": "Slow down, my love. What did she say, word for word?",
+      "pt": "Calma, meu amor. O que ela disse, palavra por palavra?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "How much of the message did Lucas hear?",
+     "options": [
+      "Only a part of it",
+      "All of it",
+      "Nothing at all"
+     ],
+     "answer": "Only a part of it",
+     "lang": "en",
+     "why": "Quem ouve só a metade completa o resto com o medo."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "lucas",
+      "en": "She said “fell.” I'm sure of it. I'm on my way to the school!",
+      "pt": "Ela disse “caiu”. Tenho certeza. Estou indo para a escola!"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Lucas entra correndo e fala com a secretária. Complete: “I was ___ that my son had fallen!”",
+     "options": [
+      "told",
+      "said",
+      "tell"
+     ],
+     "answer": "told",
+     "lang": "en",
+     "why": "“I was told that” = disseram-me que."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "theo",
+      "en": "Dad, why are you running? Look! A baby bird fell out of the tree!",
+      "pt": "Papai, por que o senhor está correndo? Olhe! Um filhote de passarinho caiu da árvore!"
+     },
+     {
+      "who": "lucas",
+      "en": "A bird? The bird fell, and not you?",
+      "pt": "Um passarinho? Foi o passarinho que caiu, e não você?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What really happened?",
+     "options": [
+      "A baby bird fell",
+      "Theo broke his arm",
+      "The tree fell"
+     ],
+     "answer": "A baby bird fell",
+     "lang": "en",
+     "why": "Theo tinha subido na árvore para pôr o filhote de volta no ninho."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "The teacher was asking if you could come and see your brave boy.",
+      "pt": "A professora estava perguntando se você podia vir ver o seu menino corajoso."
+     },
+     {
+      "who": "lucas",
+      "en": "I heard three words, and I wrote the rest myself.",
+      "pt": "Eu ouvi três palavras e escrevi o resto sozinho."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que Lucas aprendeu com a metade do recado?",
+     "options": [
+      "A ouvir até o fim antes de concluir",
+      "A não atender o telefone no trabalho",
+      "A mandar cortar a árvore"
+     ],
+     "answer": "A ouvir até o fim antes de concluir",
+     "lang": "pt",
+     "why": "Responder antes de ouvir é tolice, diz o provérbio."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "alice",
+  "ask": "Hello, this is Alice. Is my husband there?",
+  "askPt": "Alô, aqui é a Alice. O meu marido está aí?",
+  "model": "No, ma'am. Can I take a message?",
+  "modelPt": "Não, senhora. Posso anotar um recado?",
+  "accept": [
+   "No, ma'am. Can I take a message?",
+   "He told me that he was in a meeting.",
+   "As far as I know, he went home.",
+   "He asked if you could call later."
+  ],
+  "turns": [
+   {
+    "ask": "Yes, please. Tell him that his soup is getting cold.",
+    "askPt": "Sim, por favor. Diga a ele que a sopa dele está esfriando.",
+    "model": "I'll tell him word for word.",
+    "modelPt": "Vou dizer a ele palavra por palavra.",
+    "accept": [
+     "I'll tell him word for word.",
+     "Could you repeat that, please?",
+     "I don't want to get it wrong.",
+     "Of course, ma'am. Anything else?"
+    ]
+   },
+   {
+    "ask": "Did he say anything about dinner?",
+    "askPt": "Ele disse alguma coisa sobre o jantar?",
+    "model": "He said he would be home by seven.",
+    "modelPt": "Ele disse que estaria em casa até as sete.",
+    "accept": [
+     "He said he would be home by seven.",
+     "He said he was very hungry.",
+     "He told us to finish first.",
+     "He said he had already bought the bread."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w27",
+ "tips": [
+  "ed_ending",
+  "final_l",
+  "h_aspirated"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que ouve até a última palavra.",
+  "presupposition": "Quando a resposta quiser correr na frente, uma frase vai segurar você: “Hear him out.”",
+  "futurePacing": [
+   "Imagine alguém lhe contando uma coisa difícil.",
+   "Você não interrompe. Só ouve, até o silêncio.",
+   "Perceba que ouvir assim já é uma resposta."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Ele disse que",
+   "objective": "Contar o que outra pessoa disse.",
+   "intro": "Quando você concluir esta lição, vai conseguir levar um recado sem deixar cair nenhuma palavra.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "“I am hungry,” said Theo. How do you report it?",
+     "options": [
+      "Theo said he was hungry.",
+      "Theo said he am hungry.",
+      "Theo told he was hungry."
+     ],
+     "answer": "Theo said he was hungry.",
+     "explain": "O tempo dá um passo para trás: “am” vira “was”.",
+     "speak": "Theo said he was hungry."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "“Will you come?” she asked me. How do you report it?",
+     "options": [
+      "She asked if I would come.",
+      "She asked will I come.",
+      "She told if I would come."
+     ],
+     "answer": "She asked if I would come.",
+     "explain": "“Will” vira “would”, e a pergunta ganha “if”.",
+     "speak": "She asked if I would come."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Ouvir até o fim",
+   "objective": "Perguntar, conferir e só então responder.",
+   "intro": "Quando a resposta quiser sair depressa, você vai se lembrar: “Hear him out.”",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Contar o que o outro disse",
+     "body": "“I am tired.” → He said (that) he was tired. O tempo dá um passo para trás.\n“I will call.” → She said she would call. “I saw it.” → He said he had seen it.\nsay + frase; tell + pessoa + frase: He told me that…\nPergunta: She asked if I was ready. Ordem: He told us to wait.",
+     "examples": [
+      "s2",
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "if",
+     "options": [
+      "if",
+      "that",
+      "what"
+     ],
+     "explain": "Pergunta de sim ou não vira “asked if” = perguntou se."
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "told",
+     "options": [
+      "told",
+      "said",
+      "spoke"
+     ],
+     "explain": "Com a pessoa logo depois, use “told”: “told me”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "to wait",
+     "options": [
+      "to wait",
+      "wait",
+      "waiting"
+     ],
+     "explain": "Ordem contada: told + pessoa + to + verbo."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "A surpresa do coronel",
+   "objective": "Reconhecer no ouvido as expressões que você já viu.",
+   "intro": "Quando a primeira frase conhecida aparecer, o resto da conversa vai se abrir para você.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Telefone sem fio",
+   "objective": "Entrar na conversa e montar as falas principais.",
+   "intro": "Quando as palavras surgirem uma a uma, deixe a melodia da frase guiar você.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Treinar os sons difíceis e manter uma conversa curta.",
+   "intro": "Quando a boca aprender o caminho, a frase vai sair inteira, sem esforço.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Asked” parece ter duas sílabas, mas tem uma só: “éskt”. O mesmo vale para “asked if”: “éskt-if”.",
+     "tip": "ed_ending"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Metade do Recado",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Your brother is explaining, and you already want to argue. What should you do?",
+     "options": [
+      "Hear him out.",
+      "Throw him out.",
+      "Leave him out."
+     ],
+     "answer": "Hear him out.",
+     "explain": "“Hear him out” = ouvi-lo até o fim.",
+     "speak": "Hear him out."
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "told",
+     "options": [
+      "told",
+      "said",
+      "spoken"
+     ],
+     "explain": "“I was told that” = disseram-me que."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    },
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s8"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

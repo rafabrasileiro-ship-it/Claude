@@ -1,0 +1,519 @@
+# Bloco 86–92: Engenharia, excelência, projetos, third conditional, riscos, música e obras que duram (Ayrton, Helena, Miguel, Heloísa) — B2
+
+=== 86 | w116 | silent final_consonant s_cluster
+G Precisão técnica: designed to, able to, made of, twice as strong as.
+c Lay the foundation | Lançar os alicerces
+c Hold the weight | Suportar o peso
+c Solid rock | Rocha firme
+c Designed to last | Projetado para durar
+c Safety margin | Margem de segurança
+c Follow the blueprint | Seguir a planta
+c Double-check | Conferir duas vezes
+c Load test | Teste de carga
+c Cut corners | Fazer malfeito para economizar
+c Meet the standard | Atender à norma
+s ayrton Before the walls, we have to lay the foundation. | Antes das paredes, temos que lançar os alicerces.
+s ayrton This column can hold the weight of forty trucks. | Esta coluna consegue suportar o peso de quarenta caminhões.
+s ayrton We dug for a month until we found solid rock. | Nós cavamos por um mês até encontrar rocha firme.
+s helena The bridge was designed to last a hundred years. | A ponte foi projetada para durar cem anos.
+s ayrton A good engineer never forgets the safety margin. | Um bom engenheiro nunca se esquece da margem de segurança.
+s miguel Did the workers follow the blueprint, Dad? | Os operários seguiram a planta, papai?
+s ayrton Let's double-check every number before we build. | Vamos conferir duas vezes cada número antes de construir.
+s ayrton Tomorrow, the new bridge will go through a load test. | Amanhã, a ponte nova vai passar por um teste de carga.
+s helena If you cut corners, somebody will pay for it later. | Se você fizer malfeito para economizar, alguém vai pagar por isso depois.
+s ayrton If the steel doesn't meet the standard, send it back. | Se o aço não atender à norma, devolva-o.
+N Falar com precisão | designed to + verbo = projetado para: designed to last. // able to = capaz de: able to hold forty tons. // made of + material = feito de: made of steel. // twice as strong as = duas vezes mais forte que. // cut corners = fazer malfeito para poupar tempo ou dinheiro.
+f 1 lay / lie / late | “Lay” = assentar, lançar. “Lie” é deitar-se ou mentir.
+f 2 weight / height / width | “Weight” = peso. “Height” é altura; “width”, largura.
+f 4 last / lost / least | “Last” também é verbo: durar.
+f 10 meet / meat / met | “Doesn't” + verbo na forma simples: “meet the standard”.
+x A worker wants to use cheap steel to save money. What do you say? | *We don't cut corners here. | We don't cut bread here. | We can't turn the corner here. | “Cut corners” = fazer malfeito para economizar.
+x The plan says one thing, and the wall says another. What went wrong? | *Nobody followed the blueprint. | Nobody closed the window. | Somebody double-checked the numbers. | “Blueprint” = planta, projeto.
+x How strong should a bridge be? | *Stronger than it needs to be | As weak as possible | Strong enough for one bicycle | Essa folga se chama “safety margin”.
+P “Height” e “weight” se escrevem parecido e enganam: “height” é “ráit”, “weight” é “uêit”. | silent
+T1 Sobre a rocha | Falar de obra, de peso e de alicerce. | Quando você concluir esta lição, vai ter vocabulário firme para explicar como as coisas ficam de pé.
+T2 Sem atalhos | Conferir, testar e atender à norma. | Quando alguém propuser um atalho, você vai responder com calma: “We don't cut corners here.”
+D Doze parafusos
+helena: My love, could you hang this picture on the wall? | Meu amor, você poderia pendurar este quadro na parede?
+ayrton: Of course. First, I have to study the wall. | Claro. Primeiro, eu tenho que estudar a parede.
+helena: It only weighs two pounds, Ayrton. | Ele só pesa um quilo, Ayrton.
+ayrton: And what about the safety margin? | E a margem de segurança?
+miguel: Mom, Dad has used twelve screws! | Mamãe, o papai usou doze parafusos!
+helena: When the house falls down, the picture will still be there. | Quando a casa cair, o quadro ainda vai estar lá.
+L Chuva na ponte nova
+ayrton: I can't sleep. It's raining hard on the new bridge. | Não consigo dormir. Está chovendo forte na ponte nova.
+helena: Did they follow the blueprint? | Eles seguiram a planta?
+ayrton: Line by line. | Linha por linha.
+helena: And did you double-check the numbers? | E você conferiu os números duas vezes?
+ayrton: Three times. | Três vezes.
+helena: Then it stands on solid rock. Come back to bed. | Então ela está sobre rocha firme. Volte para a cama.
+? Why can't Ayrton sleep? | *It's raining on the new bridge | The children are crying | He has lost the blueprint
+? How many times did he check the numbers? | *Three | Two | One
+? What does Helena think about the bridge? | *It's safe | It's ugly | It's too expensive
+H 🏖️ Ninguém Fotografa Alicerce | Um cliente rico quer uma casa na areia, de frente para o mar, pronta em quatro meses. Ayrton abriu o projeto na mesa dele. À noite, conta tudo em casa.
+ayrton: I told him that the solid rock was twelve meters down. We would need three more months. | Eu disse a ele que a rocha firme estava doze metros abaixo. Precisaríamos de mais três meses.
+helena: And what was his answer? | E qual foi a resposta dele?
+!de Why did Ayrton ask for more time? | *To lay a good foundation | To build a swimming pool | To choose the windows | Alicerce é a parte da casa que ninguém elogia.
+ayrton: He said, “Nobody takes pictures of a foundation.” Then he hired someone else. | Ele disse: “Ninguém tira foto de alicerce.” E contratou outra pessoa.
+miguel: Did you get angry, Dad? | O senhor ficou bravo, papai?
+ayrton: No. His neighbor hired me, and we dug for three months. | Não. O vizinho dele me contratou, e nós cavamos por três meses.
+!ce As duas casas ficaram lindas e, de longe, eram iguais. Complete: “Only one of them stood on ___ rock.” | *solid | sold | salad | “Solid rock” = rocha firme.
+helena: In January, it rained for nine days. Do you remember? | Em janeiro, choveu por nove dias. Você se lembra?
+ayrton: At five in the morning, the phone rang. The sand was moving. | Às cinco da manhã, o telefone tocou. A areia estava se mexendo.
+!de Which house was in danger? | *The one on the sand | The one on the rock | Both of them | A chuva, o vento e as ondas bateram nas duas.
+miguel: What happened to the people? | O que aconteceu com as pessoas?
+ayrton: They ran to the neighbor's house, and it didn't move an inch. | Eles correram para a casa do vizinho, e ela não se mexeu um centímetro.
+!m O que a tempestade mostrou? | *Que o que ninguém vê é o que sustenta tudo | Que casa cara nunca cai | Que o mar é mais bonito de longe | Na semana seguinte, o cliente pediu a Ayrton uma foto do alicerce.
+R ayrton Good morning! You are the new inspector, right? | Bom dia! O senhor é o novo inspetor, certo?
+> Yes. May I see the blueprint, please? | Sim. Posso ver a planta, por favor? | Good morning. How deep is the foundation? ; Yes, sir. When is the load test? ; Good morning, sir. Let's begin.
++ Here it is. The columns go down to solid rock. | Aqui está. As colunas descem até a rocha firme.
+> How much weight can they hold? | Quanto peso elas conseguem suportar? | What is the safety margin? ; Did you double-check the numbers? ; Very good. And the steel?
++ Three times more than they need to. Is there anything else? | Três vezes mais do que precisam. Mais alguma coisa?
+> No. I can see that you don't cut corners. | Não. Vejo que o senhor não faz nada malfeito. | Yes. Does the steel meet the standard? ; It was designed to last. Congratulations! ; I would like to check one number.
+I Você é o tipo de pessoa que cuida do alicerce, mesmo que ninguém o fotografe.
+J Quando quiserem apressar você, uma imagem vai surgir: a casa sobre a rocha.
+F Imagine uma casa numa noite de vento. | Lá embaixo, onde ninguém vê, a pedra segura tudo. | Perceba o que, na sua vida, faz esse papel.
+
+=== 87 | w75 | r_sound final_consonant schwa
+G Quanto mais, melhor: the more you practice, the better you get; take pride in.
+c Set the bar high | Estabelecer um padrão alto
+c Pay attention to detail | Prestar atenção aos detalhes
+c The more you practice | Quanto mais você pratica
+c Go the extra mile | Fazer mais do que o esperado
+c Do it right the first time | Fazer certo da primeira vez
+c Practice makes perfect | A prática leva à perfeição
+c Settle for less | Contentar-se com menos
+c Take pride in | Orgulhar-se de
+c From scratch | Do zero
+c Second nature | Uma segunda natureza
+s helena Set the bar high, and then practice every day. | Estabeleça um padrão alto e depois pratique todos os dias.
+s ayrton Great builders pay attention to detail. | Grandes construtores prestam atenção aos detalhes.
+s helena The more you practice, the easier it gets. | Quanto mais você pratica, mais fácil fica.
+s ayrton Good workers go the extra mile when nobody asks. | Bons profissionais fazem mais do que o esperado sem que ninguém peça.
+s ayrton It's cheaper to do it right the first time. | Sai mais barato fazer certo da primeira vez.
+s miguel Practice makes perfect, but my sister is sleeping. | A prática leva à perfeição, mas a minha irmã está dormindo.
+s helena You can do better than this. Never settle for less. | Você pode fazer melhor do que isto. Nunca se contente com menos.
+s ayrton I take pride in every wall I build. | Eu me orgulho de cada parede que construo.
+s helena She had never seen a piano. She learned everything from scratch. | Ela nunca tinha visto um piano. Aprendeu tudo do zero.
+s helena After a thousand scales, playing becomes second nature. | Depois de mil escalas, tocar se torna uma segunda natureza.
+N Quanto mais, melhor | the more…, the better…: The more you read, the more you know. // take pride in = orgulhar-se de; be proud of = ter orgulho de. // settle for = contentar-se com. // from scratch = do zero. // do it right = fazer certo; do it well = fazer bem.
+f 3 easier / easy / easiest | “The more…, the” + comparativo.
+f 8 pride / proud / price | “Take pride in” pede o substantivo. “Proud” é adjetivo.
+f 1 bar / bear / bird | “Set the bar high”: a barra é a do salto em altura.
+f 4 extra / exact / exit | “Go the extra mile” = andar uma milha a mais.
+x The painter finished the room, but one corner looks bad. What does a good painter do? | *He paints that corner again. | He turns off the light. | He puts a chair in front of it. | “Pay attention to detail” = prestar atenção aos detalhes.
+x How do you say “quanto mais, melhor”? | *The more, the better | More and better | How much more, better | “The more, the better”.
+x You started with nothing, and now you have a bakery. How do you say that? | *I built it from scratch. | I scratched it. | I bought it from a scratch. | “From scratch” = do zero.
+P “Perfect” tem a força no começo: “PÂR-fekt”. E termina em K e T, sem “i”. | r_sound
+T1 A barra lá em cima | Falar de capricho e de padrão alto. | Quando você concluir esta lição, vai ter em inglês as palavras que os bons artesãos usam.
+T2 Segunda natureza | Falar do que a repetição constrói. | Quando algo parecer difícil, uma frase vai lhe dar fôlego: “The more you practice, the easier it gets.”
+D Queijo no prato
+helena: Who washed these dishes? | Quem lavou esta louça?
+miguel: I did! And I take pride in it. | Fui eu! E me orgulho disso.
+helena: There is still some cheese on this plate. | Ainda tem um pouco de queijo neste prato.
+miguel: That's a surprise for Dad. | Isso é uma surpresa para o papai.
+ayrton: Thank you, son. You went the extra mile. | Obrigado, filho. Você fez mais do que o esperado.
+heloisa: And I washed the cat! | E eu lavei o gato!
+L O corrimão
+ayrton: I sent the whole handrail back today. | Eu devolvi o corrimão inteiro hoje.
+helena: All of it? What was wrong? | Inteiro? O que havia de errado?
+ayrton: There was a rough edge, down near the floor. | Havia uma ponta áspera, lá embaixo, perto do chão.
+helena: But nobody puts a hand down there. | Mas ninguém põe a mão lá embaixo.
+ayrton: A four-year-old does. | Uma criança de quatro anos põe.
+helena: Now I remember why I married you. | Agora eu me lembro de por que me casei com você.
+? What did Ayrton send back? | *The handrail | The stairs | The paint
+? What was wrong with it? | *It had a rough edge | It was the wrong color | It was too short
+? Who was Ayrton thinking of? | *Small children | Tall workers | His boss
+H 🎼 Trinta Melodias Feias | Primeiro dia do curso de composição. Helena divide a turma em dois grupos e dá um mês de prazo.
+helena: Group one will write one perfect melody. Group two will write one melody every day. | O grupo um vai escrever uma melodia perfeita. O grupo dois vai escrever uma melodia por dia.
+miguel: Every day, Mom? But most of them will be ugly! | Todo dia, mamãe? Mas a maioria vai ficar feia!
+!de What must group two do? | *Write a melody every day | Write one perfect melody | Listen to group one | Trinta dias, trinta tentativas.
+helena: After a week, group one was still looking for the perfect idea. | Depois de uma semana, o grupo um ainda procurava a ideia perfeita.
+ayrton: And group two? | E o grupo dois?
+helena: They had already made seven mistakes and learned from every one. | Eles já tinham cometido sete erros e aprendido com cada um.
+!ce Complete: “The more you practice, the ___ you get.” | *better | best | good | “The more…, the better…” = quanto mais…, melhor….
+helena: On the last day, we listened to everything with our eyes closed. | No último dia, nós ouvimos tudo de olhos fechados.
+miguel: And which melody was the best? | E qual melodia era a melhor?
+!m De onde você acha que ela veio? | *Do grupo que escreveu todos os dias | Do grupo que esperou a ideia perfeita | De um disco antigo | As cinco melhores vieram todas do grupo dois.
+helena: It was number twenty-nine, written by a very shy girl. | Foi a número vinte e nove, escrita por uma menina muito tímida.
+ayrton: And what was her number one like? | E como era a número um dela?
+helena: Awful! She keeps it on the wall, next to number twenty-nine. | Horrorosa! Ela a deixa na parede, ao lado da vinte e nove.
+!de Why does she keep the ugly melody? | *To remember where she started | To sell it one day | To make group one laugh | A excelência não é um ato. É um hábito.
+R helena I heard you want to work at our music school. Why? | Soube que você quer trabalhar na nossa escola de música. Por quê?
+> Because you set the bar high. | Porque vocês estabelecem um padrão alto. | I take pride in teaching well. ; I love working with children, ma'am. ; I learned everything from scratch, too.
++ What do you do when a student makes the same mistake again? | O que você faz quando um aluno comete o mesmo erro de novo?
+> We play it slowly, one more time. | Nós tocamos devagar, mais uma vez. | The more we practice, the easier it gets. ; I stay calm and listen. ; I tell him about my own mistakes.
++ And when nobody is watching? | E quando ninguém está olhando?
+> I pay attention to detail anyway. | Eu presto atenção aos detalhes mesmo assim. | I do the same work, ma'am. ; I never settle for less. ; I go the extra mile.
+I Você é o tipo de pessoa que não tem medo da primeira melodia feia.
+J Quando algo sair torto, um sorriso vai chegar antes do desânimo: “That was number one.”
+F Imagine a sua milésima tentativa, leve e natural. | Agora volte à primeira, torta e corajosa. | Perceba que as duas são suas, e que uma precisava da outra.
+
+=== 88 | w117 | j_dg final_consonant schwa
+G Projetos: by the time + presente, will have + particípio; ahead of, behind schedule.
+c Count the cost | Calcular o custo
+c Behind schedule | Atrasado no cronograma
+c Ahead of schedule | Adiantado no cronograma
+c Be in charge of | Estar à frente de
+c Run into a problem | Deparar-se com um problema
+c Over budget | Acima do orçamento
+c Break it down | Dividir em partes
+c By the time | Quando, até a hora em que
+c One thing at a time | Uma coisa de cada vez
+c Keep everyone informed | Manter todos informados
+s ayrton Before you build a tower, count the cost. | Antes de construir uma torre, calcule o custo.
+s ayrton It has rained for two weeks, so we are behind schedule. | Choveu por duas semanas, então estamos atrasados no cronograma.
+s helena The choir is ahead of schedule for Christmas. | O coral está adiantado no cronograma para o Natal.
+s ayrton Who will be in charge of the second floor? | Quem vai estar à frente do segundo andar?
+s ayrton If you run into a problem, call me right away. | Se você se deparar com um problema, ligue para mim na hora.
+s helena The kitchen is beautiful, but it's over budget. | A cozinha está linda, mas ficou acima do orçamento.
+s ayrton A big job looks smaller when you break it down. | Um trabalho grande parece menor quando você o divide em partes.
+s ayrton By the time you arrive, we will have finished. | Quando você chegar, nós já teremos terminado.
+s helena Breathe, my love. One thing at a time. | Respire, meu amor. Uma coisa de cada vez.
+s ayrton In a big project, keep everyone informed. | Num projeto grande, mantenha todos informados.
+N Antes que a hora chegue | by the time + presente, will have + particípio: By the time you arrive, we will have finished. // ahead of schedule = adiantado; on schedule = em dia; behind schedule = atrasado. // in charge of = à frente de, responsável por. // break it down = dividir em partes.
+f 8 have finished / finished / finish | “We will” + have + particípio = já teremos terminado.
+f 2 behind / below / after | “Behind schedule” = atrasado.
+f 4 charge / change / chance | “In charge of” = à frente de.
+f 6 budget / bucket / basket | “Budget” = orçamento. “Bucket” é balde.
+x You started late, and the work will take three extra days. How is the project? | *Behind schedule | Ahead of schedule | In the middle of the street | “Behind schedule” = atrasado.
+x The job is too big, and your team is worried. What do you do? | *I break it down into small parts. | I break the big table. | I send everybody home. | “Break it down” = dividir em partes.
+x Dinner is at eight, and you cook from six to seven. Which sentence is true? | *By eight, I will have cooked dinner. | By six, I will have cooked dinner. | At nine, I will start to cook dinner. | “Will have cooked” = já terei cozinhado.
+P “Schedule”, nos Estados Unidos, começa com K: “SKÉ-djul”. | j_dg
+T1 Calcular o custo | Falar de prazo, de verba e de quem responde por quê. | Quando você concluir esta lição, uma reunião de projeto em inglês vai parecer conversa de casa.
+T2 Uma coisa de cada vez | Dividir o grande em pequeno. | Quando a tarefa parecer uma montanha, você vai procurar a primeira pedra.
+D Projeto Aniversário
+ayrton: The cake is behind schedule, and the balloons are over budget. | O bolo está atrasado no cronograma, e os balões estão acima do orçamento.
+helena: It's a birthday party, my love, not a bridge. | É uma festa de aniversário, meu amor, não uma ponte.
+miguel: Who is in charge of the candles? | Quem está à frente das velas?
+heloisa: Me! I ate one! | Eu! Eu comi uma!
+ayrton: We have run into a problem. | Nós nos deparamos com um problema.
+helena: Break it down, engineer. One candle at a time. | Divida em partes, engenheiro. Uma vela de cada vez.
+L Vento na grua
+helena: You're home early! Have you finished the tower? | Você chegou cedo! Terminaram a torre?
+ayrton: No. The wind is too strong for the crane. | Não. O vento está forte demais para a grua.
+helena: So you are behind schedule again. | Então vocês estão atrasados de novo.
+ayrton: Two days. But I have kept the owner informed. | Dois dias. Mas eu mantive o dono informado.
+helena: Was he upset? | Ele ficou chateado?
+ayrton: No. He said, “A tower can wait. I can't replace a man.” | Não. Ele disse: “Uma torre pode esperar. Um homem, eu não posso substituir.”
+? Why did the work stop? | *The wind was too strong | The crane was broken | The workers were sick
+? How late is the project? | *Two days | Two weeks | Two months
+? What does the owner care about most? | *The workers | The money | The date
+H 🥚 O Ovo de Florença | Florença, 1418. A catedral começou a ser construída há mais de cem anos e tem um buraco imenso no teto. Ninguém sabe como fechá-lo. Ayrton conta a história do homem que levantou a mão.
+ayrton: The hole was so wide that there wasn't enough wood to support a dome. | O buraco era tão largo que não havia madeira suficiente para sustentar uma cúpula.
+miguel: So they built a church, and they didn't know how to finish it? | Então eles construíram uma igreja sem saber como terminá-la?
+!de What was the problem with the church? | *Nobody knew how to close the roof | The walls were too short | The people didn't like it | Tinham começado confiando que, um dia, alguém saberia.
+ayrton: A man named Brunelleschi said, “I can do it, but I won't tell you how.” | Um homem chamado Brunelleschi disse: “Eu sei fazer, mas não vou contar como.”
+helena: Instead, he gave them an egg. “Whoever makes it stand will build the dome.” | Em vez disso, deu-lhes um ovo. “Quem o fizer ficar em pé vai construir a cúpula.”
+!ce Ninguém conseguiu. Ele então bateu o ovo de leve na mesa, e o ovo ficou em pé. Complete a reclamação dos outros: “We could ___ done that!” | *have | had | has | could have + particípio = poderíamos ter feito.
+ayrton: He answered, “And you could build the dome, too, if you had seen my plan.” | Ele respondeu: “E também poderiam construir a cúpula, se tivessem visto o meu plano.”
+miguel: Ha! So he got the job! | Rá! Então ele ganhou o trabalho!
+!de What did the egg prove? | *An idea looks easy after someone shows it | Eggs are stronger than stone | The other men were hungry | Quem conta a história do ovo é o pintor Vasari.
+helena: It took sixteen years and more than four million bricks. | Levou dezesseis anos e mais de quatro milhões de tijolos.
+ayrton: And it's still the largest brick dome in the world. | E ainda é a maior cúpula de tijolos do mundo.
+!m Qual foi o segredo de uma obra tão grande? | *Uma ideia clara, dividida em milhões de passos pequenos | Sorte e tempo bom | Um ovo dentro de cada tijolo | Ninguém assenta quatro milhões de tijolos. Assenta-se um, e depois outro.
+R ayrton You are in charge of the new school. How is it going? | Você está à frente da nova escola. Como vai a obra?
+> We are two weeks behind schedule, sir. | Estamos duas semanas atrasados, senhor. | We are ahead of schedule, sir. ; It's over budget, but it's safe. ; We ran into a problem with the roof.
++ I see. What is your plan? | Entendo. Qual é o seu plano?
+> I'm going to break it down into small steps. | Vou dividir em passos pequenos. | One thing at a time, sir. First, the roof. ; We'll work on Saturdays. ; We need two more men.
++ Good. And when will the classrooms be ready? | Bom. E quando as salas vão estar prontas?
+> By March, we will have finished all of them. | Até março, teremos terminado todas. | By the time the children arrive, sir. ; I'll keep everyone informed. ; Let me count the days again.
+I Você é o tipo de pessoa que termina a torre que começou.
+J Quando a tarefa parecer grande demais, as suas mãos já vão saber o que fazer: “Break it down.”
+F Imagine uma cúpula imensa contra o céu da tarde. | Chegue mais perto, até ver um único tijolo. | Perceba que nunca ninguém assentou mais do que um de cada vez.
+
+=== 89 | w118 | w_sound ed_ending final_consonant
+G Third conditional: If + had + particípio, would have + particípio; should have, could have.
+c If I had known | Se eu soubesse
+c I would have called | Eu teria ligado
+c If you hadn't helped me | Se você não tivesse me ajudado
+c We would have missed it | Nós teríamos perdido
+c I should have listened | Eu deveria ter ouvido
+c It could have been worse | Poderia ter sido pior
+c What would have happened? | O que teria acontecido?
+c Looking back | Olhando para trás
+c I wouldn't have met you | Eu não teria conhecido você
+c It was meant to be | Era para ser
+s helena If I had known, I would have made more soup. | Se eu soubesse, teria feito mais sopa.
+s ayrton I would have called, but my phone was dead. | Eu teria ligado, mas o meu telefone estava sem bateria.
+s miguel If you hadn't helped me, I would have failed. | Se a senhora não tivesse me ajudado, eu teria sido reprovado.
+s helena What a sunrise! We would have missed it. | Que nascer do sol! Nós teríamos perdido.
+s ayrton I should have listened to my wife. | Eu deveria ter ouvido a minha esposa.
+s ayrton We lost the car, but it could have been worse. | Nós perdemos o carro, mas poderia ter sido pior.
+s helena What would have happened without that letter? | O que teria acontecido sem aquela carta?
+s ayrton Looking back, I can see the hand of God. | Olhando para trás, eu vejo a mão de Deus.
+s ayrton If it hadn't rained that day, I wouldn't have met you. | Se não tivesse chovido naquele dia, eu não teria conhecido você.
+s helena I didn't plan it. It was meant to be. | Eu não planejei. Era para ser.
+N O passado que não aconteceu | If + had + particípio, would have + particípio: If I had known, I would have come. // should have = deveria ter: I should have called. // could have = poderia ter: It could have been worse. // Na fala, “would have” encurta para “would've”: “uúd-âv”.
+f 1 had known / knew / have known | If + had + particípio.
+f 5 have listened / listened / listen | “Should” + have + particípio.
+f 6 been / be / was | “Could have” + particípio: “been”.
+f 9 met / meet / meeting | “Wouldn't have” + particípio: “met”.
+x Nobody told you about the party, so you didn't go. What do you say? | *If I had known, I would have gone. | If I knew, I will go. | If I have known, I go. | If + had + particípio, would have + particípio.
+x You ignored some good advice, and everything went wrong. What do you say? | *I should have listened. | I should listen yesterday. | I will have listened. | “Should have” = deveria ter.
+x The tree fell next to the house, not on it. What do you say? | *It could have been worse. | It could be the worst. | It should have been worse. | “Could have been” = poderia ter sido.
+P “Would have” quase nunca se fala inteiro: vira “would've”, “uúd-âv”. Não é “would of”! | w_sound
+T1 Se eu soubesse | Imaginar um passado diferente. | Quando você concluir esta lição, vai conseguir contar em inglês as histórias que quase aconteceram.
+T2 Era para ser | Olhar para trás com gratidão. | Quando se lembrar de um caminho que se fechou, você vai notar também o que se abriu.
+D As gravatas feias
+miguel: Dad, what if you hadn't met Mom? | Papai, e se o senhor não tivesse conhecido a mamãe?
+ayrton: I would have been a sad man with ugly ties. | Eu teria sido um homem triste, de gravatas feias.
+helena: You had ugly ties when I met you. | Você tinha gravatas feias quando eu o conheci.
+miguel: And what would have happened to me? | E o que teria acontecido comigo?
+heloisa: More cake for me! | Mais bolo para mim!
+ayrton: See, son? You were meant to be. | Está vendo, filho? Era para você existir.
+L O professor de matemática
+ayrton: I saw my old math teacher at the bank today. | Eu vi o meu antigo professor de matemática no banco hoje.
+helena: The one who made you repeat the year? | Aquele que fez você repetir o ano?
+ayrton: Yes. I shook his hand and thanked him. | Sim. Eu apertei a mão dele e agradeci.
+helena: You thanked him? Why? | Agradeceu? Por quê?
+ayrton: If he hadn't failed me, I would never have learned to study. | Se ele não tivesse me reprovado, eu nunca teria aprendido a estudar.
+helena: And somebody else would have built our house! | E outra pessoa teria construído a nossa casa!
+? Who did Ayrton see at the bank? | *His old math teacher | An old friend from work | His boss
+? What had the teacher done years before? | *He had made Ayrton repeat the year | He had lent him some money | He had built his house
+? How does Ayrton feel about it now? | *Grateful | Angry | Ashamed
+H 🚌 O Motorista que Fechou a Porta | Treze anos atrás, chovia muito. Ayrton correu atrás do ônibus, e o motorista fechou a porta na cara dele. Hoje, Miguel quer saber como os pais se conheceram.
+ayrton: If that driver had waited, I would have gone straight home. | Se aquele motorista tivesse esperado, eu teria ido direto para casa.
+helena: Instead, he ran into the first open door. It was the music school. | Em vez disso, ele entrou correndo na primeira porta aberta. Era a escola de música.
+!de Why did Ayrton go into the music school? | *To get out of the rain | To buy a piano | To look for the driver | Ele nunca tinha estudado música na vida.
+helena: I was playing for an empty room, and a wet man sat down in the last row. | Eu estava tocando para uma sala vazia, e um homem molhado se sentou na última fila.
+ayrton: She played a wrong note, and then she laughed at herself. | Ela errou uma nota, e depois riu de si mesma.
+miguel: You fell in love with a mistake! | O senhor se apaixonou por um erro!
+!ce Complete a resposta de Ayrton: “If she had played perfectly, I would ___ left after the song.” | *have | had | has | would have + particípio = teria ido embora.
+ayrton: Last month, I found the driver. He is retired now. | No mês passado, eu achei o motorista. Ele está aposentado agora.
+helena: We took him a cake, and he didn't understand anything! | Nós levamos um bolo para ele, e ele não entendeu nada!
+!de Why did they take him a cake? | *To thank him for closing the door | To ask for their money back | Because it was his birthday | Um bolo, treze anos depois.
+miguel: What did you say to him, Dad? | O que o senhor disse a ele, papai?
+ayrton: “Sir, if you had opened that door, these two children wouldn't be here.” | “Senhor, se tivesse aberto aquela porta, estas duas crianças não estariam aqui.”
+!m O que essa história diz sobre as portas que se fecham? | *Que algumas nos empurram para a porta certa | Que ônibus nunca espera ninguém | Que é melhor andar a pé | O motorista chorou. Fazia treze anos que ele se arrependia daquela porta.
+R helena You look thoughtful today. What are you thinking about? | Você está pensativo hoje. Em que está pensando?
+> I should have called my father yesterday. | Eu deveria ter ligado para o meu pai ontem. | I made a mistake at work. ; I was looking back at my life. ; If I had known, I would have stayed.
++ Why? What happened? | Por quê? O que aconteceu?
+> It was his birthday, and I forgot. | Era aniversário dele, e eu esqueci. | He had a small accident. ; I was too busy to call. ; He needed help, and I didn't know.
++ Well, it could have been worse. Can you still make it right? | Bem, poderia ter sido pior. Ainda dá para consertar?
+> Yes. I'm going to visit him tonight. | Sim. Eu vou visitá-lo hoje à noite. | I'll call him right now. ; Yes, ma'am. Thank you for listening. ; I think so. He always forgives me.
+I Você é o tipo de pessoa que agradece até pelas portas que se fecharam.
+J Quando um plano não der certo, uma curiosidade vai aparecer no lugar da raiva: “Where is the next door?”
+F Pense numa porta que se fechou na sua vida. | Siga o caminho que se abriu depois dela. | Perceba quem você não teria conhecido.
+
+=== 90 | w119 | th_voiceless final_consonant r_sound
+G Medir o risco: in case, worth + substantivo ou -ing, had better; make up your mind.
+c Weigh the pros and cons | Pesar os prós e os contras
+c Play it safe | Não se arriscar
+c The worst-case scenario | O pior cenário
+c See it coming | Ver o perigo chegando
+c Better safe than sorry | É melhor prevenir do que remediar
+c A backup plan | Um plano B
+c Make up your mind | Decidir-se
+c Think twice | Pensar duas vezes
+c It's not worth the risk | Não vale o risco
+c Act in time | Agir a tempo
+s ayrton Let's weigh the pros and cons before we sign. | Vamos pesar os prós e os contras antes de assinar.
+s helena With children in the car, play it safe. | Com crianças no carro, não se arrisque.
+s ayrton In the worst-case scenario, we lose one week. | No pior cenário, nós perdemos uma semana.
+s ayrton A storm like this one? You can see it coming. | Uma tempestade como esta? Dá para ver o perigo chegando.
+s helena Take your raincoat, son. Better safe than sorry. | Leve a sua capa de chuva, filho. É melhor prevenir do que remediar.
+s ayrton Every good project has a backup plan. | Todo bom projeto tem um plano B.
+s helena The store is closing, so make up your mind! | A loja está fechando, então decida-se!
+s ayrton Think twice before you cross that bridge. | Pense duas vezes antes de atravessar aquela ponte.
+s helena It's faster at night, but it's not worth the risk. | À noite é mais rápido, mas não vale o risco.
+s ayrton We closed the road, and we were able to act in time. | Nós fechamos a estrada e conseguimos agir a tempo.
+N Medir antes de saltar | in case + frase = para o caso de: Take a coat in case it gets cold. // worth + substantivo ou -ing = vale (a pena): worth the risk, worth trying. // the worst-case scenario = o pior cenário. // make up your mind = decidir-se; change your mind = mudar de ideia.
+f 1 weigh / weight / wear | “Weigh” = pesar, o verbo. “Weight” é o peso.
+f 5 sorry / sad / story | “Better safe than sorry” = é melhor prevenir do que remediar.
+f 7 mind / mine / mild | “Make up your mind” = decidir-se.
+f 9 worth / word / worse | “Worth the risk” = vale o risco.
+x You can drive through a storm tonight or wait until morning. What does a prudent person do? | *She waits until morning. | She drives faster. | She drives with her eyes closed. | O prudente vê o perigo e se protege.
+x An offer looks too good to be true. What do you do? | *I think twice and read everything. | I sign it right away. | I pay first and read later. | “Think twice” = pensar duas vezes.
+x What is a backup plan for? | *For the day when the first plan fails | For carrying things on your back | For forgetting the first plan | “Backup plan” = plano B.
+P “Worth” junta duas dificuldades: o R enrolado e o TH soprado: “uârth”. | th_voiceless
+T1 Prós e contras | Pesar uma decisão em voz alta. | Quando você concluir esta lição, as suas decisões em inglês vão vir com motivo e com plano B.
+T2 Agir a tempo | Ver o perigo e não esperar por ele. | Quando algo parecer fácil demais, você vai ouvir por dentro: “Think twice.”
+D Peixe com banana
+helena: I tried a new recipe tonight: fish with bananas! | Eu fiz uma receita nova hoje: peixe com banana!
+ayrton: Children, let's weigh the pros and cons. | Crianças, vamos pesar os prós e os contras.
+miguel: In the worst-case scenario, we have bread. | No pior cenário, nós temos pão.
+heloisa: I have a backup plan! | Eu tenho um plano B!
+helena: Really? What is it, sweetheart? | É mesmo? Qual é, minha querida?
+heloisa: Grandma's house! | A casa da vovó!
+L Cheiro de gás
+helena: Ayrton, do you smell something strange? | Ayrton, você está sentindo um cheiro estranho?
+ayrton: It's gas! Don't turn on the light. | É gás! Não acenda a luz.
+helena: Should I open the windows? | Devo abrir as janelas?
+ayrton: Yes, and then take the children outside. | Sim, e depois leve as crianças para fora.
+helena: And you? | E você?
+ayrton: I'll close the valve and call for help. Better safe than sorry. | Eu vou fechar o registro e pedir ajuda. É melhor prevenir do que remediar.
+? What does Helena notice? | *A strange smell | A strange noise | A strange light
+? What must she not do? | *Turn on the light | Open the windows | Call the children
+? Where will the children go? | *Outside | To the kitchen | To their bedroom
+H 🌀 O Prédio que Podia Cair | Nova York, 1978. Um arranha-céu de 59 andares acaba de ficar pronto. O engenheiro responsável recebe um telefonema de um estudante, com uma pergunta sobre o vento. Ayrton conta a história real.
+ayrton: The engineer did the math again, and his hands went cold. | O engenheiro refez as contas, e as mãos dele gelaram.
+helena: What had he found? | O que ele tinha descoberto?
+ayrton: A very strong storm could bring the building down. | Uma tempestade muito forte poderia derrubar o prédio.
+!de What did the engineer discover? | *The building wasn't safe in a strong storm | The building was too expensive | The student was wrong | Ninguém mais sabia. Ele podia ter ficado calado.
+miguel: What would have happened to him if he had told everybody? | O que teria acontecido com ele se contasse a todos?
+ayrton: He could have lost his name, his money, and his career. | Ele poderia ter perdido o nome, o dinheiro e a carreira.
+!m O que você acha que ele fez? | *Procurou os donos do prédio e contou tudo | Rasgou as contas | Esperou a tempestade passar | Ele se chamava William LeMessurier, e deu o alarme contra si mesmo.
+ayrton: Every night, workers made the steel stronger while the city was sleeping. | Toda noite, operários reforçavam o aço enquanto a cidade dormia.
+helena: And then a hurricane turned toward New York. | E então um furacão virou na direção de Nova York.
+!ce O reforço ainda não tinha terminado. Complete a pergunta daquela noite: “What is the worst-case ___?” | *scenario | scenery | scene | “Worst-case scenario” = o pior cenário. “Scenery” é paisagem.
+ayrton: The storm went back to the ocean, and the building is still standing. | A tempestade voltou para o oceano, e o prédio está de pé até hoje.
+miguel: Did they punish him, Dad? | Ele foi punido, papai?
+ayrton: No. He had acted in time, and the owners thanked him. | Não. Ele tinha agido a tempo, e os donos lhe agradeceram.
+!de Why wasn't he punished? | *He told the truth and fixed the problem | Nobody ever found out | He left the country | O prudente vê o perigo e age. O orgulhoso vê e se cala.
+R ayrton We can take the old bridge or the long road. What do you think? | Podemos ir pela ponte velha ou pela estrada longa. O que você acha?
+> Let's weigh the pros and cons. | Vamos pesar os prós e os contras. | The long road is safer, sir. ; How old is the bridge? ; I would play it safe.
++ The bridge saves an hour, but nobody has checked it since the flood. | A ponte poupa uma hora, mas ninguém a verificou desde a enchente.
+> Then it's not worth the risk. | Então não vale o risco. | Better safe than sorry, sir. ; What is the worst-case scenario? ; Let's think twice about that.
++ I agree. And what if the long road is closed? | Concordo. E se a estrada longa estiver fechada?
+> We need a backup plan. | Nós precisamos de um plano B. | Then we'll sleep in the next town. ; We can wait until morning. ; Let's call before we go.
+I Você é o tipo de pessoa que vê o vento antes da tempestade.
+J Quando uma dúvida pequena bater à porta, você vai abrir e escutar.
+F Imagine uma cidade dormindo, e pequenas luzes de solda lá no alto. | Ninguém sabe que está sendo protegido. | Perceba quantas vezes isso já deve ter acontecido com você.
+
+=== 91 | w120 | final_consonant r_sound th_voiced
+G Verbo puxa verbo: enjoy playing, learn to play; stop playing × stop to play.
+c Play by ear | Tocar de ouvido
+c Learn by heart | Aprender de cor
+c Keep the beat | Manter o ritmo
+c Sheet music | Partitura
+c A wrong note | Uma nota errada
+c Stay in tune | Manter a afinação
+c Practice scales | Praticar escalas
+c A standing ovation | Aplausos de pé
+c Strike the right note | Acertar o tom
+c With all your soul | Com toda a alma
+s helena My grandfather used to play by ear. | O meu avô tocava de ouvido.
+s helena The best songs are the ones we learn by heart. | As melhores canções são as que aprendemos de cor.
+s helena Tap your foot to keep the beat. | Bata o pé para manter o ritmo.
+s miguel I can read sheet music, but very slowly. | Eu sei ler partitura, mas bem devagar.
+s helena A wrong note won't ruin the whole song. | Uma nota errada não estraga a música inteira.
+s helena Listen to each other, and you will stay in tune. | Ouçam uns aos outros, e vocês vão manter a afinação.
+s miguel I practice scales before breakfast. | Eu pratico escalas antes do café da manhã.
+s ayrton Her students got a standing ovation. | Os alunos dela receberam aplausos de pé.
+s ayrton A good speech has to strike the right note. | Um bom discurso tem que acertar o tom.
+s helena Sing with all your soul, even if the room is empty. | Cante com toda a alma, mesmo que a sala esteja vazia.
+N Verbo puxa verbo | Pedem -ing: enjoy playing, practice singing, keep trying. // Pedem to: learn to play, want to sing, decide to stop. // stop playing = parar de tocar; stop to play = parar para tocar. // Como se toca? Advérbio com -ly: skillfully, gently, softly.
+f 1 ear / eye / year | “Play by ear” = tocar de ouvido.
+f 2 heart / head / hand | “By heart” = de cor. A palavra “cor”, em latim, é coração.
+f 6 tune / tone / tuna | “In tune” = afinado.
+f 5 note / not / nut | “A wrong note” = uma nota errada.
+x How do you say “Eu parei de tocar”? | *I stopped playing. | I stopped to play. | I stopped play. | “Stop” + -ing = parar de. “Stop to” = parar para.
+x You can say the whole poem without looking at it. How do you know it? | *I know it by heart. | I know it by head. | I know it by hand. | “By heart” = de cor.
+x The audience stood up and clapped for five minutes. What did the pianist get? | *A standing ovation | A sitting invitation | A wrong note | “Standing ovation” = aplausos de pé.
+P “Note” tem o O que desliza: “nôut”. Se ficar parado em “nót”, você disse “not”. | final_consonant
+T1 De ouvido, de cor | Falar de música e de memória. | Quando você concluir esta lição, vai ter palavras para o que a música faz com você.
+T2 Com toda a alma | Falar de treino e de entrega. | Quando você errar uma nota, vai seguir tocando, porque “a wrong note won't ruin the whole song”.
+D O silêncio entre as notas
+miguel: Mom, I practiced for one hour! | Mamãe, eu pratiquei por uma hora!
+helena: That's strange. I only heard ten minutes. | Que estranho. Eu só ouvi dez minutos.
+miguel: I was practicing the silence between the notes. | Eu estava praticando o silêncio entre as notas.
+ayrton: Very good, son. You play it skillfully. | Muito bem, filho. Você o toca com arte.
+helena: Then tonight you will enjoy the silence between the meals. | Então hoje à noite você vai apreciar o silêncio entre as refeições.
+miguel: I'm going back to my scales! | Eu vou voltar para as minhas escalas!
+L Uma nota só
+ayrton: That man has been sitting there for forty minutes. | Aquele homem está sentado ali há quarenta minutos.
+helena: He plays the triangle. He has only one note tonight. | Ele toca triângulo. Ele só tem uma nota hoje.
+ayrton: Only one? And what if he misses it? | Só uma? E se ele errar?
+helena: Then everyone will remember him. | Aí todos vão se lembrar dele.
+ayrton: Look! He's standing up! | Olhe! Ele está se levantando!
+helena: Close your eyes and listen. That note was worth the wait. | Feche os olhos e escute. Essa nota valeu a espera.
+? How long has the man been waiting? | *Forty minutes | Fourteen minutes | Four hours
+? What does he play? | *The triangle | The piano | The drums
+? How many notes does he have to play? | *One | Ten | Forty
+H 🌕 Seis Meses de Luar | Alemanha, há mais de trezentos anos. Um menino órfão de dez anos mora com o irmão mais velho. No armário trancado, há um livro de música em que ele não tem permissão de tocar. Helena conta a história.
+helena: The cabinet door was locked, but his small hands could reach the book. | A porta do armário ficava trancada, mas as mãos pequenas dele alcançavam o livro.
+miguel: Did he steal it, Mom? | Ele roubou o livro, mamãe?
+helena: He took it out at night, copied it note by note, and put it back. | Ele o tirava à noite, copiava nota por nota e o punha de volta.
+!de What did the boy do at night? | *He copied the music | He played the piano | He broke the lock | Devia ter pedido? Devia. Mas repare no tamanho da sede.
+miguel: In the dark? Without a candle? | No escuro? Sem uma vela?
+helena: He had no candle, so he worked by moonlight for six months. | Ele não tinha vela, então trabalhou à luz da lua durante seis meses.
+!ce Complete: “When he finished, he knew every song by ___.” | *heart | hurt | hard | “By heart” = de cor.
+ayrton: And then his brother found the copy. | E então o irmão encontrou a cópia.
+helena: He took it away. Six months of work were gone in one minute. | Ele a tomou. Seis meses de trabalho se foram num minuto.
+!m O que o irmão não conseguiu tomar? | *A música que já morava dentro do menino | O livro que estava no armário | A luz da lua | Papel se confisca. O que se aprendeu, não.
+miguel: What was the boy's name? | Como se chamava o menino?
+helena: Johann Sebastian Bach. When he grew up, he gave the glory of his music to God. | Johann Sebastian Bach. Quando cresceu, ele dava a Deus a glória da sua música.
+!de How did Bach sign many of his works? | *With words that gave the glory to God | With a drawing of the moon | With his brother's name | Três letras no fim da página: S. D. G., “Soli Deo Gloria”.
+R helena Good afternoon! Is this your first piano lesson? | Boa tarde! Esta é a sua primeira aula de piano?
+> Yes, but I can play a little by ear. | Sim, mas eu toco um pouco de ouvido. | Yes, ma'am. I can't read sheet music. ; No, I used to play when I was a child. ; Yes, and I'm a little nervous.
++ Wonderful. Why do you want to learn? | Que maravilha. Por que você quer aprender?
+> I want to play at my daughter's wedding. | Eu quero tocar no casamento da minha filha. | I love old songs. ; My grandmother used to play. ; Music gives me peace.
++ That's a beautiful reason. How much can you practice every day? | Que motivo bonito. Quanto você pode praticar por dia?
+> Half an hour, before breakfast. | Meia hora, antes do café da manhã. | As much as I can. ; One hour, after work. ; I will practice scales every day, ma'am.
+I Você é o tipo de pessoa que pratica quando ninguém está ouvindo.
+J A próxima música que você ouvir vai trazer uma vontade mansa de praticar só mais um pouco.
+F Imagine um menino, uma janela e a luz da lua sobre o papel. | Ele copia uma nota, e mais uma, sem pressa. | Perceba que o que entra assim ninguém toma.
+
+=== 92 | w78 | s_cluster final_consonant silent
+G O que continua: has been standing for, still, no longer; worth + -ing; whose.
+c Stand the test of time | Resistir ao tempo
+c Brick by brick | Tijolo por tijolo
+c Carved in stone | Gravado na pedra
+c No longer | Não mais
+c It has been standing for | Está de pé há
+c A labor of love | Um trabalho feito com amor
+c Unfinished work | Uma obra inacabada
+c Leave behind | Deixar de herança
+c Worth preserving | Que vale a pena preservar
+c In the eyes of God | Aos olhos de Deus
+s ayrton Good walls stand the test of time. | Boas paredes resistem ao tempo.
+s helena The whole town built the chapel, brick by brick. | A cidade inteira construiu a capela, tijolo por tijolo.
+s ayrton His name is carved in stone above the door. | O nome dele está gravado na pedra, acima da porta.
+s helena The architect is no longer with us. | O arquiteto não está mais entre nós.
+s ayrton Look at that old bridge. It has been standing for six hundred years. | Olhe aquela ponte antiga. Está de pé há seiscentos anos.
+s helena This garden is a labor of love. | Este jardim é um trabalho feito com amor.
+s ayrton Every father leaves some unfinished work to his children. | Todo pai deixa alguma obra inacabada para os filhos.
+s helena What will we leave behind for them? | O que nós vamos deixar de herança para eles?
+s ayrton The old station is worth preserving. | A velha estação é uma obra que vale a pena preservar.
+s helena Small things are great in the eyes of God. | Coisas pequenas são grandes aos olhos de Deus.
+N O que continua e o que passou | has been standing for = está de pé há: a obra continua lá. // still = ainda: It still works. // no longer = não mais: He no longer works here. Na conversa: He doesn't work here anymore. // worth + -ing: worth preserving, worth seeing. // whose = cujo: the man whose hands built it.
+f 5 been standing / standing / be standing | has + been + -ing = começou e continua.
+f 9 preserving / preserve / to preserve | “Worth” + verbo com -ing.
+f 4 longer / long / longest | “No longer” = não mais.
+f 1 test / taste / text | “Stand the test of time” = resistir ao tempo.
+x Which building is the oldest? | *It has been standing for eight hundred years. | It was finished last week. | They are still building it. | “Has been standing for” = está de pé há.
+x “He doesn't live here anymore.” Which one says the same thing? | *He no longer lives here. | He still lives here. | He has just moved here. | “No longer” = não mais.
+x You want to tell visitors that a place is special. What do you say? | *It's worth seeing. | It's worth to see. | It's worthy see. | “Worth” + verbo com -ing.
+P “Carved” tem uma sílaba só: “karvd”. O “ed” não vira “éd”. | ed_ending
+T1 Resistir ao tempo | Falar do que dura e do que passou. | Quando você concluir esta lição, vai olhar para uma parede antiga e ter o que dizer.
+T2 Aos olhos de Deus | Falar do trabalho que ninguém vê. | Quando terminar algo escondido e bem-feito, você vai ter palavras para essa alegria.
+D A obra-prima
+heloisa: Mommy, I made a picture that will last forever! | Mamãe, eu fiz um desenho que vai durar para sempre!
+helena: How beautiful! Where is it? | Que lindo! Onde está?
+heloisa: On Daddy's car! | No carro do papai!
+ayrton: On my car? With what? | No meu carro? Com o quê?
+heloisa: With a rock! | Com uma pedra!
+miguel: It's carved in metal, Dad. It will stand the test of time. | Está gravado no metal, papai. Vai resistir ao tempo.
+L A velha estação
+ayrton: They want to take down the old station. | Eles querem derrubar a velha estação.
+helena: The one where my grandparents said goodbye? | Aquela onde os meus avós se despediram?
+ayrton: Yes. They say that it's no longer useful. | Sim. Dizem que ela não serve mais.
+helena: And what does the engineer say? | E o que diz o engenheiro?
+ayrton: The walls are good for another two hundred years. | As paredes aguentam mais duzentos anos.
+helena: Then go and tell them, my love. It's worth preserving. | Então vá dizer isso a eles, meu amor. Vale a pena preservá-la.
+? What do they want to do with the station? | *Take it down | Paint it | Sell tickets there
+? How long can the walls last? | *Two hundred more years | Twenty more years | Two more years
+? Why is the station special to Helena? | *Her grandparents said goodbye there | She was born there | Her father built it
+H 🐦 O Passarinho que Ninguém Vai Ver | Uma catedral em construção, há oitocentos anos. O rei sobe os andaimes e encontra um escultor idoso, debruçado sobre uma viga, lá no alto. Ayrton conta a história.
+ayrton: The old man was carving a little bird on the inside of a beam. | O velho estava esculpindo um passarinho na parte de dentro de uma viga.
+miguel: On the inside? But the roof was going to cover it! | Na parte de dentro? Mas o telhado ia cobrir!
+!de What was the old man carving? | *A little bird | The king's face | His own name | Em poucas semanas, o telhado o esconderia para sempre.
+ayrton: The king said, “You are wasting your time. Nobody will ever see it.” | O rei disse: “Você está perdendo o seu tempo. Ninguém nunca vai ver isso.”
+helena: The old man didn't stop. He was finishing one of the wings. | O velho não parou. Ele estava terminando uma das asas.
+!ce Depois, respondeu baixinho. Complete: “God ___ it, sir.” | *sees | see | seeing | “God” = ele: o verbo leva S.
+miguel: And what did the king do? | E o que o rei fez?
+ayrton: He sat down next to him and stayed there until the bird was ready. | Sentou-se ao lado dele e ficou ali até o passarinho ficar pronto.
+!m Por que o rei se sentou? | *Porque entendeu que estava diante de uma grande obra | Porque estava cansado da escada | Porque queria comprar a viga | Rei que é rei reconhece grandeza.
+helena: Miguel, yesterday I saw you painting the back of the bookshelf. | Miguel, ontem eu vi você pintando a parte de trás da estante.
+miguel: Yes. Nobody will ever see it, Mom. That's why I did it well. | Foi. Ninguém nunca vai ver, mamãe. Foi por isso que eu caprichei.
+!de What did Miguel learn from the old man? | *To do good work even when nobody sees it | To hide mistakes behind the bookshelf | To carve birds for the king | A história é antiga. A estante é de ontem.
+R ayrton Welcome to the old chapel. Is this your first visit? | Bem-vindo à velha capela. É a sua primeira visita?
+> Yes. How long has it been standing here? | Sim. Há quanto tempo ela está de pé aqui? | Yes, sir. It's beautiful. ; No, I was married here. ; Yes. Who built it?
++ For three hundred years. The people of this town built it. | Há trezentos anos. O povo desta cidade a construiu.
+> Brick by brick! What a labor of love! | Tijolo por tijolo! Que trabalho feito com amor! | Are their names carved in stone? ; It stood the test of time. ; They left something great behind.
++ Some people want to build a parking lot here. What would you say to them? | Algumas pessoas querem construir um estacionamento aqui. O que você diria a elas?
+> This place is worth preserving. | Este lugar vale a pena preservar. | We should protect it. ; It belongs to our children, too. ; With all due respect, that would be a mistake.
+I Você é o tipo de pessoa que capricha na parte de trás da estante.
+J Ao terminar algo que ninguém vai ver, você vai sentir uma alegria quieta: “God sees it.”
+F Imagine um passarinho de madeira no escuro, lá no alto. | Oitocentos anos de silêncio, e ele perfeito. | Perceba que a beleza não depende de plateia.

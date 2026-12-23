@@ -1,0 +1,767 @@
+{
+ "id": "L074",
+ "number": 74,
+ "origin": "autoral",
+ "title": "Agronegócio",
+ "grammar": "Future continuous: will be + verbo com -ing; this time tomorrow; by the ton.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "We'll be harvesting",
+   "pt": "Nós vamos estar colhendo"
+  },
+  {
+   "id": "c2",
+   "en": "This time tomorrow",
+   "pt": "Amanhã a esta hora"
+  },
+  {
+   "id": "c3",
+   "en": "From field to table",
+   "pt": "Do campo à mesa"
+  },
+  {
+   "id": "c4",
+   "en": "A good crop",
+   "pt": "Uma boa safra"
+  },
+  {
+   "id": "c5",
+   "en": "Feed the world",
+   "pt": "Alimentar o mundo"
+  },
+  {
+   "id": "c6",
+   "en": "Market price",
+   "pt": "Preço de mercado"
+  },
+  {
+   "id": "c7",
+   "en": "By the ton",
+   "pt": "Por tonelada"
+  },
+  {
+   "id": "c8",
+   "en": "A family farm",
+   "pt": "Uma fazenda de família"
+  },
+  {
+   "id": "c9",
+   "en": "Meet the deadline",
+   "pt": "Cumprir o prazo"
+  },
+  {
+   "id": "c10",
+   "en": "Get your hands dirty",
+   "pt": "Pôr a mão na massa"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "rafael",
+   "en": "This time tomorrow, we'll be harvesting corn.",
+   "pt": "Amanhã a esta hora, nós vamos estar colhendo milho."
+  },
+  {
+   "id": "s2",
+   "who": "flavia",
+   "en": "From field to table, bread is a long story.",
+   "pt": "Do campo à mesa, o pão é uma longa história."
+  },
+  {
+   "id": "s3",
+   "who": "rafael",
+   "en": "Thank God, we had a good crop this year.",
+   "pt": "Graças a Deus, tivemos uma boa safra este ano."
+  },
+  {
+   "id": "s4",
+   "who": "flavia",
+   "en": "Farmers feed the world before sunrise.",
+   "pt": "Os agricultores alimentam o mundo antes de o sol nascer."
+  },
+  {
+   "id": "s5",
+   "who": "flavia",
+   "en": "I check the market price every morning.",
+   "pt": "Eu confiro o preço de mercado toda manhã."
+  },
+  {
+   "id": "s6",
+   "who": "rafael",
+   "en": "We sell soybeans by the ton.",
+   "pt": "Nós vendemos soja por tonelada."
+  },
+  {
+   "id": "s7",
+   "who": "flavia",
+   "en": "At noon, the trucks will be leaving.",
+   "pt": "Ao meio-dia, os caminhões vão estar saindo."
+  },
+  {
+   "id": "s8",
+   "who": "noah",
+   "en": "Will you be working on Saturday, Dad?",
+   "pt": "O senhor vai estar trabalhando no sábado, papai?"
+  },
+  {
+   "id": "s9",
+   "who": "rafael",
+   "en": "This has been a family farm for a hundred years.",
+   "pt": "Esta é uma fazenda de família há cem anos."
+  },
+  {
+   "id": "s10",
+   "who": "rafael",
+   "en": "If you want to learn, get your hands dirty.",
+   "pt": "Se você quer aprender, ponha a mão na massa."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Vende-se um irmão",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "noah",
+     "en": "Mom, what will you be doing this time tomorrow?",
+     "pt": "Mamãe, o que a senhora vai estar fazendo amanhã a esta hora?"
+    },
+    {
+     "who": "flavia",
+     "en": "I'll be selling corn by the ton. Why?",
+     "pt": "Vou estar vendendo milho por tonelada. Por quê?"
+    },
+    {
+     "who": "noah",
+     "en": "I want to sell Antonella's toys by the ton.",
+     "pt": "Eu quero vender os brinquedos da Antonella por tonelada."
+    },
+    {
+     "who": "antonella",
+     "en": "And I want to sell Noah!",
+     "pt": "E eu quero vender o Noah!"
+    },
+    {
+     "who": "rafael",
+     "en": "What is the market price for a brother?",
+     "pt": "Qual é o preço de mercado de um irmão?"
+    },
+    {
+     "who": "antonella",
+     "en": "One chocolate!",
+     "pt": "Um chocolate!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O navio de sexta",
+  "lines": [
+   {
+    "who": "flavia",
+    "en": "The ship leaves on Friday night.",
+    "pt": "O navio sai na sexta à noite."
+   },
+   {
+    "who": "rafael",
+    "en": "Then our last truck has to leave here on Thursday.",
+    "pt": "Então o nosso último caminhão tem que sair daqui na quinta."
+   },
+   {
+    "who": "flavia",
+    "en": "Can we meet the deadline?",
+    "pt": "Nós conseguimos cumprir o prazo?"
+   },
+   {
+    "who": "rafael",
+    "en": "If the weather is good, we'll be harvesting until midnight.",
+    "pt": "Se o tempo ajudar, vamos estar colhendo até a meia-noite."
+   },
+   {
+    "who": "flavia",
+    "en": "I'll bring coffee and sandwiches to the field.",
+    "pt": "Eu levo café e sanduíches para a lavoura."
+   },
+   {
+    "who": "rafael",
+    "en": "And I'll bring the stars. They're free.",
+    "pt": "E eu levo as estrelas. São de graça."
+   }
+  ],
+  "questions": [
+   {
+    "q": "When does the ship leave?",
+    "options": [
+     "On Friday night",
+     "On Thursday night",
+     "On Friday morning"
+    ],
+    "answer": "On Friday night",
+    "lang": "pt"
+   },
+   {
+    "q": "How late will they be working?",
+    "options": [
+     "Until midnight",
+     "Until noon",
+     "Until sunrise"
+    ],
+    "answer": "Until midnight",
+    "lang": "pt"
+   },
+   {
+    "q": "What will Flávia bring?",
+    "options": [
+     "Coffee and sandwiches",
+     "Water and stars",
+     "One more truck"
+    ],
+    "answer": "Coffee and sandwiches",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Mesa Vazia",
+  "icon": "🥾",
+  "cast": [
+   "noah",
+   "rafael",
+   "flavia"
+  ],
+  "intro": "Dia das Profissões na escola de Noah. Já falaram um piloto e um dentista. Então entra Rafael, direto da lavoura, com barro nas botas.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "noah",
+      "en": "Dad, your boots are dirty, and everybody is laughing.",
+      "pt": "Papai, as suas botas estão sujas, e está todo mundo rindo."
+     },
+     {
+      "who": "rafael",
+      "en": "That's all right, son. May I use your lunch table?",
+      "pt": "Não faz mal, filho. Posso usar a mesa do lanche de vocês?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why are the children laughing?",
+     "options": [
+      "Rafael has dirty boots",
+      "Rafael told a joke",
+      "The table is broken"
+     ],
+     "answer": "Rafael has dirty boots",
+     "lang": "en",
+     "why": "Eles viram o barro. Ainda não viram de onde ele veio."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "rafael",
+      "en": "Here we have bread, milk, and fruit. Now, take away the farmer.",
+      "pt": "Aqui nós temos pão, leite e frutas. Agora, tirem o agricultor."
+     },
+     {
+      "who": "noah",
+      "en": "He is taking away the bread. Now the milk, too!",
+      "pt": "Ele está tirando o pão. Agora o leite também!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What is Rafael showing them?",
+     "options": [
+      "All food comes from somebody's work",
+      "Bread is bad for children",
+      "Lunch is over"
+     ],
+     "answer": "All food comes from somebody's work",
+     "lang": "en",
+     "why": "Ele tirava uma coisa de cada vez, sem pressa nenhuma."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "rafael",
+      "en": "Even your shirts were white flowers in a field last year.",
+      "pt": "Até as camisas de vocês eram flores brancas num campo no ano passado."
+     },
+     {
+      "who": "noah",
+      "en": "Cotton! So nobody here would have a shirt!",
+      "pt": "Algodão! Então ninguém aqui teria camisa!"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "A mesa está vazia, e a sala, em silêncio. Complete: “From ___ to table, somebody works for you.”",
+     "options": [
+      "field",
+      "filled",
+      "feel"
+     ],
+     "answer": "field",
+     "lang": "en",
+     "why": "“From field to table” = do campo à mesa."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "flavia",
+      "en": "So, my love, how was it? Did they like you?",
+      "pt": "E então, meu amor, como foi? Gostaram de você?"
+     },
+     {
+      "who": "rafael",
+      "en": "One boy asked if he could touch my boots.",
+      "pt": "Um menino perguntou se podia tocar nas minhas botas."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que mudou o olhar das crianças?",
+     "options": [
+      "Ver o trabalho que existe por trás da comida",
+      "Ver um trator de perto",
+      "Ganhar um lanche a mais"
+     ],
+     "answer": "Ver o trabalho que existe por trás da comida",
+     "lang": "pt",
+     "why": "O barro era o mesmo. Os olhos é que eram outros."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "rafael",
+  "ask": "Welcome to the farm! What would you like to know?",
+  "askPt": "Bem-vindo à fazenda! O que você gostaria de saber?",
+  "model": "What will you be doing tomorrow?",
+  "modelPt": "O que o senhor vai estar fazendo amanhã?",
+  "accept": [
+   "What will you be doing tomorrow?",
+   "What do you grow here?",
+   "How big is the farm?",
+   "Do you sell corn by the ton?"
+  ],
+  "turns": [
+   {
+    "ask": "We'll be harvesting soybeans all day. Do you want to join us?",
+    "askPt": "Vamos estar colhendo soja o dia todo. Quer se juntar a nós?",
+    "model": "Of course! I want to get my hands dirty.",
+    "modelPt": "Claro! Eu quero pôr a mão na massa.",
+    "accept": [
+     "Of course! I want to get my hands dirty.",
+     "Yes, sir!",
+     "What time do you start?",
+     "I'd love to, but I'll be working."
+    ]
+   },
+   {
+    "ask": "We start at five in the morning. Is that all right?",
+    "askPt": "Nós começamos às cinco da manhã. Tudo bem?",
+    "model": "No problem. I'll be waiting at the gate.",
+    "modelPt": "Sem problema. Vou estar esperando no portão.",
+    "accept": [
+     "No problem. I'll be waiting at the gate.",
+     "That's early! But yes.",
+     "I'll bring the coffee.",
+     "Yes, sir. See you tomorrow."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w110",
+ "tips": [
+  "r_sound",
+  "final_l",
+  "final_consonant"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que enxerga as mãos por trás do prato.",
+  "presupposition": "Na próxima refeição, um pensamento vai chegar antes do garfo: “From field to table.”",
+  "futurePacing": [
+   "Imagine uma mesa farta.",
+   "Siga o pão de volta: a padaria, o caminhão, o trigo, o campo.",
+   "Perceba quantas mãos trabalharam por você."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Amanhã a esta hora",
+   "objective": "Falar do que vai estar acontecendo.",
+   "intro": "Quando você concluir esta lição, vai enxergar o amanhã em movimento, e em inglês.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "A friend asks, “Can we talk at six?” You have a class at that time. What do you say?",
+     "options": [
+      "At six, I'll be studying.",
+      "At six, I'll studying.",
+      "At six, I be studying."
+     ],
+     "answer": "At six, I'll be studying.",
+     "explain": "will + be + verbo com -ing.",
+     "speak": "At six, I'll be studying."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Which sentence is about a farm?",
+     "options": [
+      "We had a good crop this year.",
+      "We had a good cup this year.",
+      "We had a good cap this year."
+     ],
+     "answer": "We had a good crop this year.",
+     "explain": "“Crop” = safra, lavoura.",
+     "speak": "We had a good crop this year."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Do campo à mesa",
+   "objective": "Falar de safra, de preço e de prazo.",
+   "intro": "Quando você se sentar à mesa, vai saber contar de onde veio o pão.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Vai estar acontecendo",
+     "body": "will be + verbo com -ing = ação em andamento num momento futuro: At six, I'll be driving.\nThis time tomorrow = amanhã a esta hora.\nPergunta educada sobre planos: Will you be staying for dinner?\nby the ton, by the hour = por tonelada, por hora.",
+     "examples": [
+      "s1",
+      "s6",
+      "s5"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "be harvesting",
+     "options": [
+      "be harvesting",
+      "harvesting",
+      "be harvest"
+     ],
+     "explain": "will + be + verbo com -ing."
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "by",
+     "options": [
+      "by",
+      "for",
+      "at"
+     ],
+     "explain": "“By the ton” = por tonelada."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "price",
+     "options": [
+      "price",
+      "prize",
+      "press"
+     ],
+     "explain": "“Price” = preço. “Prize” é prêmio."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O navio de sexta",
+   "objective": "Reconhecer no ouvido as expressões que você já viu.",
+   "intro": "Quando a primeira frase conhecida aparecer, o resto da conversa vai se abrir para você.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Vende-se um irmão",
+   "objective": "Entrar na conversa e montar as falas principais.",
+   "intro": "Quando as palavras surgirem uma a uma, deixe a melodia da frase guiar você.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Treinar os sons difíceis e manter uma conversa curta.",
+   "intro": "Quando a boca aprender o caminho, a frase vai sair inteira, sem esforço.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“World” pede calma: enrole a língua no R e só depois faça o L. “Uârld.”",
+     "tip": "r_sound"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Mesa Vazia",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "You want to learn how to bake bread. What does the baker say?",
+     "options": [
+      "Get your hands dirty!",
+      "Keep your hands in your pockets!",
+      "Watch from outside!"
+     ],
+     "answer": "Get your hands dirty!",
+     "explain": "“Get your hands dirty” = pôr a mão na massa.",
+     "speak": "Get your hands dirty!"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "field",
+     "options": [
+      "field",
+      "filled",
+      "feel"
+     ],
+     "explain": "“Field” = campo. “Filled” é preenchido."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s7"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s10"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,767 @@
+{
+ "id": "L102",
+ "number": 102,
+ "origin": "autoral",
+ "title": "Os Salmos",
+ "grammar": "A poesia dos Salmos: metáfora, paralelismo, will solene; even though.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Be still",
+   "pt": "Aquietar-se"
+  },
+  {
+   "id": "c2",
+   "en": "Lift up my eyes",
+   "pt": "Erguer os meus olhos"
+  },
+  {
+   "id": "c3",
+   "en": "In times of trouble",
+   "pt": "Em tempos de angústia"
+  },
+  {
+   "id": "c4",
+   "en": "A refuge",
+   "pt": "Um refúgio"
+  },
+  {
+   "id": "c5",
+   "en": "Joy comes in the morning",
+   "pt": "A alegria vem pela manhã"
+  },
+  {
+   "id": "c6",
+   "en": "A lamp to my feet",
+   "pt": "Lâmpada para os meus pés"
+  },
+  {
+   "id": "c7",
+   "en": "Pour out your heart",
+   "pt": "Derramar o coração"
+  },
+  {
+   "id": "c8",
+   "en": "Even though I walk",
+   "pt": "Ainda que eu ande"
+  },
+  {
+   "id": "c9",
+   "en": "My cup runs over",
+   "pt": "O meu cálice transborda"
+  },
+  {
+   "id": "c10",
+   "en": "All the days of my life",
+   "pt": "Todos os dias da minha vida"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "clara",
+   "en": "When your mind won't stop, be still for a minute.",
+   "pt": "Quando a sua mente não quiser parar, aquiete-se por um minuto."
+  },
+  {
+   "id": "s2",
+   "who": "beto",
+   "en": "I will lift up my eyes to the hills.",
+   "pt": "Eu erguerei os meus olhos para os montes."
+  },
+  {
+   "id": "s3",
+   "who": "maria",
+   "en": "In times of trouble, we pray together.",
+   "pt": "Em tempos de angústia, nós oramos juntos."
+  },
+  {
+   "id": "s4",
+   "who": "beto",
+   "en": "David called God a refuge in the storm.",
+   "pt": "Davi chamava Deus de um refúgio na tempestade."
+  },
+  {
+   "id": "s5",
+   "who": "clara",
+   "en": "You can cry tonight. Joy comes in the morning.",
+   "pt": "Você pode chorar hoje à noite. A alegria vem pela manhã."
+  },
+  {
+   "id": "s6",
+   "who": "maria",
+   "en": "Your word is a lamp to my feet.",
+   "pt": "A tua palavra é lâmpada para os meus pés."
+  },
+  {
+   "id": "s7",
+   "who": "clara",
+   "en": "Pour out your heart, and don't worry about pretty words.",
+   "pt": "Derrame o coração, e não se preocupe com palavras bonitas."
+  },
+  {
+   "id": "s8",
+   "who": "beto",
+   "en": "Even though I walk in the dark, I am not alone.",
+   "pt": "Ainda que eu ande no escuro, não estou sozinho."
+  },
+  {
+   "id": "s9",
+   "who": "gabriel",
+   "en": "The table is full, and my cup runs over.",
+   "pt": "A mesa está cheia, e o meu cálice transborda."
+  },
+  {
+   "id": "s10",
+   "who": "maria",
+   "en": "I will thank him all the days of my life.",
+   "pt": "Eu lhe agradecerei todos os dias da minha vida."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O cálice da Liz",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "liz",
+     "en": "Mommy, my cup runs over!",
+     "pt": "Mamãe, o meu copo está transbordando!"
+    },
+    {
+     "who": "maria",
+     "en": "That's beautiful, Liz! Who taught you that?",
+     "pt": "Que lindo, Liz! Quem lhe ensinou isso?"
+    },
+    {
+     "who": "davi",
+     "en": "She isn't praying, Mom. It's the juice!",
+     "pt": "Ela não está orando, mamãe. É o suco!"
+    },
+    {
+     "who": "gabriel",
+     "en": "Stop pouring, sweetheart!",
+     "pt": "Pare de servir, minha querida!"
+    },
+    {
+     "who": "liz",
+     "en": "The table runs over, too!",
+     "pt": "A mesa está transbordando também!"
+    },
+    {
+     "who": "gabriel",
+     "en": "Be still, everyone. I'm getting a towel.",
+     "pt": "Aquietem-se todos. Eu vou pegar uma toalha."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Um salmo no hospital",
+  "lines": [
+   {
+    "who": "clara",
+    "en": "A little girl at the hospital couldn't sleep last night.",
+    "pt": "Uma menininha do hospital não conseguia dormir ontem à noite."
+   },
+   {
+    "who": "beto",
+    "en": "Was she afraid of the operation?",
+    "pt": "Ela estava com medo da operação?"
+   },
+   {
+    "who": "clara",
+    "en": "Yes. So I sat down next to her and read her a psalm.",
+    "pt": "Estava. Então eu me sentei ao lado dela e li um salmo."
+   },
+   {
+    "who": "beto",
+    "en": "And how is she this morning?",
+    "pt": "E como ela está hoje de manhã?"
+   },
+   {
+    "who": "clara",
+    "en": "She is fine, and she has asked me for the book.",
+    "pt": "Ela está bem, e me pediu o livro."
+   },
+   {
+    "who": "beto",
+    "en": "Then we have to buy another one.",
+    "pt": "Então temos que comprar outro."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Why couldn't the girl sleep?",
+    "options": [
+     "She was afraid",
+     "She was hungry",
+     "The room was noisy"
+    ],
+    "answer": "She was afraid",
+    "lang": "pt"
+   },
+   {
+    "q": "What did Clara do?",
+    "options": [
+     "She read to her",
+     "She turned on the TV",
+     "She called the girl's teacher"
+    ],
+    "answer": "She read to her",
+    "lang": "pt"
+   },
+   {
+    "q": "What did the girl ask for?",
+    "options": [
+     "The book",
+     "A glass of water",
+     "Another room"
+    ],
+    "answer": "The book",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Esconderijo",
+  "icon": "🕰️",
+  "cast": [
+   "beto",
+   "clara",
+   "gael"
+  ],
+  "intro": "Holanda, 1944. Um velho relojoeiro e as filhas escondem em casa judeus perseguidos. Atrás de uma parede falsa, há um espaço onde só se cabe em pé. Beto conta a história real.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "Every night, the old man opened his Bible and read a psalm to everyone.",
+      "pt": "Toda noite, o velho abria a Bíblia e lia um salmo para todos."
+     },
+     {
+      "who": "clara",
+      "en": "“You are my hiding place,” he read, and some of his guests were really hiding.",
+      "pt": "“Tu és o meu esconderijo”, ele lia, e alguns dos hóspedes estavam mesmo escondidos."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why were those words so real in that house?",
+     "options": [
+      "Jewish friends were hiding there",
+      "The old man had lost his glasses",
+      "The house was very small"
+     ],
+     "answer": "Jewish friends were hiding there",
+     "lang": "en",
+     "why": "Salmo 119:114. Era a casa da família ten Boom."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gael",
+      "en": "And where was the hiding place, Dad?",
+      "pt": "E onde ficava o esconderijo, papai?"
+     },
+     {
+      "who": "beto",
+      "en": "Behind a false wall, in his daughter's bedroom.",
+      "pt": "Atrás de uma parede falsa, no quarto da filha dele."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Um dia, os soldados entraram. Seis pessoas correram para trás da parede. Complete o que cada uma dizia por dentro: “Be ___.”",
+     "options": [
+      "still",
+      "steel",
+      "stale"
+     ],
+     "answer": "still",
+     "lang": "en",
+     "why": "“Be still” = aquiete-se. “Steel” é aço."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "clara",
+      "en": "The soldiers stayed there for two days, but they never found the wall.",
+      "pt": "Os soldados ficaram lá dois dias, mas nunca descobriram a parede."
+     },
+     {
+      "who": "beto",
+      "en": "They took the family away. The old man was eighty-four years old.",
+      "pt": "Eles levaram a família embora. O velho tinha oitenta e quatro anos."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Ofereceram-lhe a liberdade em troca da promessa de não ajudar mais ninguém. O que ele respondeu?",
+     "options": [
+      "Se eu voltar para casa hoje, amanhã abro a porta a quem bater.",
+      "Prometo nunca mais ajudar ninguém.",
+      "Quero primeiro o meu relógio de volta."
+     ],
+     "answer": "Se eu voltar para casa hoje, amanhã abro a porta a quem bater.",
+     "lang": "pt",
+     "why": "Casper ten Boom morreu na prisão, dez dias depois."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gael",
+      "en": "And the people behind the wall?",
+      "pt": "E as pessoas atrás da parede?"
+     },
+     {
+      "who": "clara",
+      "en": "All six of them walked out alive.",
+      "pt": "Todas as seis saíram vivas."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "How many people did that wall save?",
+     "options": [
+      "Six",
+      "Two",
+      "Eighty-four"
+     ],
+     "answer": "Six",
+     "lang": "en",
+     "why": "Hoje a casa é um museu. O velho Salmo continua verdadeiro."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "clara",
+  "ask": "You haven't slept well, have you? What's wrong?",
+  "askPt": "Você não tem dormido bem, não é? O que houve?",
+  "model": "My mind won't stop, ma'am.",
+  "modelPt": "A minha mente não quer parar, senhora.",
+  "accept": [
+   "My mind won't stop, ma'am.",
+   "My father is very sick.",
+   "I'm worried about my job.",
+   "We are living in times of trouble."
+  ],
+  "turns": [
+   {
+    "ask": "I understand. What do you do when you can't sleep?",
+    "askPt": "Eu entendo. O que você faz quando não consegue dormir?",
+    "model": "I read a psalm and try to be still.",
+    "modelPt": "Eu leio um salmo e tento me aquietar.",
+    "accept": [
+     "I read a psalm and try to be still.",
+     "I pour out my heart to God.",
+     "I look at my phone, and it gets worse.",
+     "I get up and drink some water."
+    ]
+   },
+   {
+    "ask": "That's good medicine. Is there someone you can call at night?",
+    "askPt": "É um bom remédio. Há alguém para quem você possa ligar à noite?",
+    "model": "Yes. My brother is a refuge to me.",
+    "modelPt": "Sim. O meu irmão é um refúgio para mim.",
+    "accept": [
+     "Yes. My brother is a refuge to me.",
+     "My wife is always by my side.",
+     "Not yet. Could I call you?",
+     "Yes, but I don't want to worry him."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w127",
+ "tips": [
+  "silent",
+  "final_l",
+  "th_voiced"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que encontra silêncio no meio do barulho.",
+  "presupposition": "Quando o dia apertar, duas palavras vão abrir espaço: “Be still.”",
+  "futurePacing": [
+   "Respire devagar, como quem chega em casa.",
+   "Ouça, bem longe, um relógio batendo.",
+   "Perceba que existe em você um lugar onde ninguém entra à força."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Erguerei os meus olhos",
+   "objective": "Ler poesia que consola.",
+   "intro": "Quando você concluir esta lição, vai ter palavras de três mil anos para os dias difíceis.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Your friend is worried, and she can't stop walking around the room. What do you tell her?",
+     "options": [
+      "Be still for a moment.",
+      "Be late for a moment.",
+      "Be loud for a moment."
+     ],
+     "answer": "Be still for a moment.",
+     "explain": "“Be still” = aquiete-se.",
+     "speak": "Be still for a moment."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "“God is our refuge.” What kind of sentence is this?",
+     "options": [
+      "A metaphor",
+      "A weather forecast",
+      "A question"
+     ],
+     "answer": "A metaphor",
+     "explain": "Uma coisa dita como se fosse a outra: metáfora.",
+     "speak": "A metaphor"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Ainda que eu ande",
+   "objective": "Falar de medo e de confiança.",
+   "intro": "Quando a noite parecer comprida, uma frase vai ficar acesa: “Joy comes in the morning.”",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "A poesia dos Salmos",
+     "body": "Metáfora: God is our refuge. Uma coisa é a outra.\nParalelismo: a segunda linha repete a primeira com outras palavras.\nwill solene = promessa: I will give thanks.\neven though = ainda que.\nA poesia hebraica rima ideias, e não sons. Por isso a tradução ainda canta.",
+     "examples": [
+      "s2",
+      "s6",
+      "s7"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "lift",
+     "options": [
+      "lift",
+      "left",
+      "live"
+     ],
+     "explain": "“Lift up” = erguer. “Left” é esquerda, ou deixou."
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "lamp",
+     "options": [
+      "lamp",
+      "lamb",
+      "lump"
+     ],
+     "explain": "“Lamp” = lâmpada. “Lamb” é cordeiro."
+    },
+    {
+     "kind": "fill",
+     "ref": "s7",
+     "blank": "Pour",
+     "options": [
+      "Pour",
+      "Poor",
+      "Power"
+     ],
+     "explain": "“Pour out” = derramar. “Poor” é pobre."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Um salmo no hospital",
+   "objective": "Reconhecer no ouvido as expressões que você já viu.",
+   "intro": "Quando a primeira frase conhecida aparecer, o resto da conversa vai se abrir para você.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s6"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O cálice da Liz",
+   "objective": "Entrar na conversa e montar as falas principais.",
+   "intro": "Quando as palavras surgirem uma a uma, deixe a melodia da frase guiar você.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Treinar os sons difíceis e manter uma conversa curta.",
+   "intro": "Quando a boca aprender o caminho, a frase vai sair inteira, sem esforço.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Psalm” esconde duas letras: o P e o L são mudos. Diz-se “sóm”.",
+     "tip": "silent"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Esconderijo",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "What does “joy comes in the morning” promise?",
+     "options": [
+      "The pain will not last forever",
+      "Breakfast is at seven",
+      "It never rains in the morning"
+     ],
+     "answer": "The pain will not last forever",
+     "explain": "A noite passa. A alegria vem pela manhã.",
+     "speak": "The pain will not last forever"
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "comes",
+     "options": [
+      "comes",
+      "come",
+      "coming"
+     ],
+     "explain": "“Joy” é singular: “joy comes”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    },
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s10"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

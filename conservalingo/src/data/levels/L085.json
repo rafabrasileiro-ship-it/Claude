@@ -1,0 +1,761 @@
+{
+ "id": "L085",
+ "number": 85,
+ "origin": "autoral",
+ "title": "Debate Respeitoso",
+ "grammar": "Discordar com respeito: I'm afraid I disagree, with all due respect; Wouldn't you agree?",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "With all due respect",
+   "pt": "Com todo o respeito"
+  },
+  {
+   "id": "c2",
+   "en": "I'm afraid I disagree",
+   "pt": "Receio que eu discorde"
+  },
+  {
+   "id": "c3",
+   "en": "Find common ground",
+   "pt": "Encontrar pontos em comum"
+  },
+  {
+   "id": "c4",
+   "en": "Agree to disagree",
+   "pt": "Concordar em discordar"
+  },
+  {
+   "id": "c5",
+   "en": "If I understand you correctly",
+   "pt": "Se eu entendi bem"
+  },
+  {
+   "id": "c6",
+   "en": "Don't take it personally",
+   "pt": "Não leve para o lado pessoal"
+  },
+  {
+   "id": "c7",
+   "en": "A soft answer",
+   "pt": "Uma resposta branda"
+  },
+  {
+   "id": "c8",
+   "en": "Let me finish, please",
+   "pt": "Deixe-me terminar, por favor"
+  },
+  {
+   "id": "c9",
+   "en": "You have a point there",
+   "pt": "Nisso você tem razão"
+  },
+  {
+   "id": "c10",
+   "en": "Lower your voice",
+   "pt": "Baixar a voz"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "alice",
+   "en": "With all due respect, I see it another way.",
+   "pt": "Com todo o respeito, eu vejo de outra maneira."
+  },
+  {
+   "id": "s2",
+   "who": "lucas",
+   "en": "I'm afraid I disagree with the plan.",
+   "pt": "Receio que eu discorde do plano."
+  },
+  {
+   "id": "s3",
+   "who": "alice",
+   "en": "Good neighbors try to find common ground.",
+   "pt": "Bons vizinhos tentam encontrar pontos em comum."
+  },
+  {
+   "id": "s4",
+   "who": "lucas",
+   "en": "We can agree to disagree and still be friends.",
+   "pt": "Nós podemos concordar em discordar e continuar amigos."
+  },
+  {
+   "id": "s5",
+   "who": "alice",
+   "en": "If I understand you correctly, you want a smaller park.",
+   "pt": "Se eu entendi bem, o senhor quer um parque menor."
+  },
+  {
+   "id": "s6",
+   "who": "lucas",
+   "en": "It's only an idea, so don't take it personally.",
+   "pt": "É só uma ideia, então não leve para o lado pessoal."
+  },
+  {
+   "id": "s7",
+   "who": "alice",
+   "en": "A soft answer can end a loud argument.",
+   "pt": "Uma resposta branda pode encerrar uma discussão barulhenta."
+  },
+  {
+   "id": "s8",
+   "who": "alice",
+   "en": "Let me finish, please, and then I will listen to you.",
+   "pt": "Deixe-me terminar, por favor, e depois eu ouço você."
+  },
+  {
+   "id": "s9",
+   "who": "lucas",
+   "en": "You have a point there. I hadn't thought of that.",
+   "pt": "Nisso você tem razão. Eu não tinha pensado nisso."
+  },
+  {
+   "id": "s10",
+   "who": "alice",
+   "en": "Lower your voice, and they will hear you better.",
+   "pt": "Baixe a voz, e eles vão ouvir você melhor."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Diplomacia no tapete",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "theo",
+     "en": "With all due respect, that's my toy car.",
+     "pt": "Com todo o respeito, esse carrinho é meu."
+    },
+    {
+     "who": "maite",
+     "en": "No!",
+     "pt": "Não!"
+    },
+    {
+     "who": "alice",
+     "en": "Very good, Theo. Now try to find common ground.",
+     "pt": "Muito bem, Theo. Agora tente encontrar um ponto em comum."
+    },
+    {
+     "who": "theo",
+     "en": "If I understand you correctly, you want the car.",
+     "pt": "Se eu entendi bem, você quer o carrinho."
+    },
+    {
+     "who": "maite",
+     "en": "And the ball!",
+     "pt": "E a bola!"
+    },
+    {
+     "who": "lucas",
+     "en": "Don't take it personally, son. She does that to me, too.",
+     "pt": "Não leve para o lado pessoal, filho. Ela faz isso comigo também."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O homem da pá",
+  "lines": [
+   {
+    "who": "alice",
+    "en": "Mr. Grant shouted at me about the park for ten minutes.",
+    "pt": "O senhor Grant gritou comigo por causa do parque durante dez minutos."
+   },
+   {
+    "who": "lucas",
+    "en": "Did you shout back?",
+    "pt": "Você gritou de volta?"
+   },
+   {
+    "who": "alice",
+    "en": "No. I repeated his idea until he said, “Yes, that's it!”",
+    "pt": "Não. Eu repeti a ideia dele até ele dizer: “Sim, é isso!”"
+   },
+   {
+    "who": "lucas",
+    "en": "And then he listened to yours?",
+    "pt": "E aí ele ouviu a sua?"
+   },
+   {
+    "who": "alice",
+    "en": "Every word. Now he wants to plant the trees himself.",
+    "pt": "Cada palavra. Agora ele mesmo quer plantar as árvores."
+   },
+   {
+    "who": "lucas",
+    "en": "You gave him a soft answer, and he picked up a shovel!",
+    "pt": "Você lhe deu uma resposta branda, e ele pegou uma pá!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "How long did Mr. Grant shout?",
+    "options": [
+     "Ten minutes",
+     "Two hours",
+     "One minute"
+    ],
+    "answer": "Ten minutes",
+    "lang": "pt"
+   },
+   {
+    "q": "What did Alice do first?",
+    "options": [
+     "She repeated his idea",
+     "She left the room",
+     "She shouted back"
+    ],
+    "answer": "She repeated his idea",
+    "lang": "pt"
+   },
+   {
+    "q": "What does Mr. Grant want to do now?",
+    "options": [
+     "Plant trees",
+     "Close the park",
+     "Sell his house"
+    ],
+    "answer": "Plant trees",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Carta na Gaveta",
+  "icon": "✉️",
+  "cast": [
+   "lucas",
+   "alice"
+  ],
+  "intro": "Dez da noite. Lucas acaba de saber que foi transferido de posto por ordem do coronel, sem uma palavra de explicação. Ele está escrevendo uma carta. Dá para ouvir a caneta no papel.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "lucas",
+      "en": "“Sir, this decision is unfair, and you know it.”",
+      "pt": "“Senhor, esta decisão é injusta, e o senhor sabe disso.”"
+     },
+     {
+      "who": "alice",
+      "en": "That's a strong letter, my love. Did you ask him why?",
+      "pt": "É uma carta forte, meu amor. Você perguntou a ele por quê?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why is Lucas angry?",
+     "options": [
+      "He was moved without an explanation",
+      "He has lost his pen",
+      "Alice has read his letter"
+     ],
+     "answer": "He was moved without an explanation",
+     "lang": "en",
+     "why": "Ninguém lhe disse o motivo, e o silêncio virou certeza."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "Put it in the drawer. If it's still right tomorrow, send it.",
+      "pt": "Ponha na gaveta. Se ela ainda estiver certa amanhã, envie."
+     },
+     {
+      "who": "lucas",
+      "en": "With all due respect, my dear lawyer, I want to send it now!",
+      "pt": "Com todo o respeito, minha querida advogada, eu quero enviá-la agora!"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que Alice sabe sobre cartas escritas com raiva?",
+     "options": [
+      "Que elas envelhecem mal numa noite só",
+      "Que elas gastam muito papel",
+      "Que o correio fecha cedo"
+     ],
+     "answer": "Que elas envelhecem mal numa noite só",
+     "lang": "pt",
+     "why": "Lincoln escreveu uma carta dura a um general, guardou-a e nunca a enviou."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "lucas",
+      "en": "This morning, I just asked him, “Sir, could you help me understand?”",
+      "pt": "Hoje de manhã, eu só lhe perguntei: “O senhor poderia me ajudar a entender?”"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "A voz de Lucas estava baixa. Complete o provérbio: “A ___ answer turns away wrath.”",
+     "options": [
+      "soft",
+      "sold",
+      "sort"
+     ],
+     "answer": "soft",
+     "lang": "en",
+     "why": "“Soft” = brando, macio. “Wrath” = ira, furor."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "And what did he say?",
+      "pt": "E o que ele disse?"
+     },
+     {
+      "who": "lucas",
+      "en": "He had chosen the new post himself, so that I could be home at night.",
+      "pt": "Ele mesmo tinha escolhido o novo posto, para que eu pudesse estar em casa à noite."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why had Lucas been moved?",
+     "options": [
+      "To be closer to his family",
+      "To work more hours",
+      "To leave the army"
+     ],
+     "answer": "To be closer to his family",
+     "lang": "en",
+     "why": "A carta continua na gaveta. Lucas a guarda para nunca se esquecer."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "alice",
+  "ask": "Welcome to our debate. Should children have phones at school?",
+  "askPt": "Bem-vindo ao nosso debate. As crianças deveriam ter celular na escola?",
+  "model": "No. In my view, they learn better without them.",
+  "modelPt": "Não. A meu ver, elas aprendem melhor sem eles.",
+  "accept": [
+   "No. In my view, they learn better without them.",
+   "Yes, but only after class.",
+   "I'm not sure. There are two sides.",
+   "I'm afraid I disagree with that idea."
+  ],
+  "turns": [
+   {
+    "ask": "Some parents feel safer that way. What would you tell them?",
+    "askPt": "Alguns pais se sentem mais seguros assim. O que o senhor diria a eles?",
+    "model": "You have a point there.",
+    "modelPt": "Nisso vocês têm razão.",
+    "accept": [
+     "You have a point there.",
+     "With all due respect, the school has a phone.",
+     "If I understand you correctly, you are worried.",
+     "I see your point, but I disagree."
+    ]
+   },
+   {
+    "ask": "Can we find common ground?",
+    "askPt": "Podemos encontrar um ponto em comum?",
+    "model": "Yes. The phones could stay in a box until noon.",
+    "modelPt": "Sim. Os celulares poderiam ficar numa caixa até o meio-dia.",
+    "accept": [
+     "Yes. The phones could stay in a box until noon.",
+     "We can agree to disagree.",
+     "Of course. We all love our children.",
+     "Let's try it for one month."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w02",
+ "tips": [
+  "final_consonant",
+  "schwa",
+  "th_voiced"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que discorda de pé e com a mão estendida.",
+  "presupposition": "Quando alguém levantar a voz, a sua vai descer, quase sozinha.",
+  "futurePacing": [
+   "Imagine duas pessoas que pensam diferente, na mesma mesa.",
+   "Uma serve o café da outra.",
+   "Perceba que o respeito não precisou esperar o acordo."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Com todo o respeito",
+   "objective": "Discordar sem perder o amigo.",
+   "intro": "Quando você concluir esta lição, a sua firmeza em inglês vai vir com luvas.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "You don't agree with your boss. How do you begin?",
+     "options": [
+      "With all due respect, I see it another way.",
+      "You're wrong again, sir!",
+      "I never listen to you."
+     ],
+     "answer": "With all due respect, I see it another way.",
+     "explain": "O respeito vem primeiro na frase.",
+     "speak": "With all due respect, I see it another way."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Someone interrupts you in a debate. What do you say?",
+     "options": [
+      "Let me finish, please.",
+      "Finish me, please.",
+      "Be quiet, all of you!"
+     ],
+     "answer": "Let me finish, please.",
+     "explain": "“Let me finish” = deixe-me terminar.",
+     "speak": "Let me finish, please."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "A resposta branda",
+   "objective": "Baixar o tom e subir o argumento.",
+   "intro": "Quando a conversa esquentar, a sua voz vai descer, e as pessoas vão se aproximar para ouvir.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Discordar sem ferir",
+     "body": "I'm afraid + frase = receio que: I'm afraid I can't agree.\nwith all due respect = com todo o respeito.\nRepita antes de responder: If I understand you correctly…\nPergunta que convida: Wouldn't you agree? Couldn't we meet in the middle?\nYou have a point = você tem razão nisso.",
+     "examples": [
+      "s1",
+      "s3",
+      "s5"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "due",
+     "options": [
+      "due",
+      "do",
+      "done"
+     ],
+     "explain": "“With all due respect” = com todo o respeito. “Due” = devido."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "ground",
+     "options": [
+      "ground",
+      "grand",
+      "round"
+     ],
+     "explain": "“Common ground” = terreno comum."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "correctly",
+     "options": [
+      "correctly",
+      "correct",
+      "correction"
+     ],
+     "explain": "Advérbio, com -ly: “understand correctly”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O homem da pá",
+   "objective": "Captar quem fala, o que acontece e por quê.",
+   "intro": "Quando você relaxar e só escutar, vai notar que o sentido chega antes da tradução.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s7"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Diplomacia no tapete",
+   "objective": "Prever a próxima fala, como numa conversa de verdade.",
+   "intro": "Quando você adivinhar a resposta antes de ela aparecer, vai saber que já pensa em inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Ganhar firmeza na dicção e responder de viva voz.",
+   "intro": "Quando você falar devagar e com calma, vai notar que a clareza vem sozinha.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "Em “due”, o americano diz “dú”, sem “i” no meio. E “respect” fecha em K e T: “ris-PÉKT”.",
+     "tip": "final_consonant"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Carta na Gaveta",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "You and a friend will never agree about this, and that's fine. What do you say?",
+     "options": [
+      "Let's agree to disagree.",
+      "Let's disagree to agree.",
+      "Let's never talk again."
+     ],
+     "answer": "Let's agree to disagree.",
+     "explain": "“Agree to disagree” = concordar em discordar.",
+     "speak": "Let's agree to disagree."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "disagree",
+     "options": [
+      "disagree",
+      "disagreeing",
+      "disagreed"
+     ],
+     "explain": "“Agree to” + verbo: “agree to disagree”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    },
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s9"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

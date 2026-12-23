@@ -1,0 +1,767 @@
+{
+ "id": "L083",
+ "number": 83,
+ "origin": "autoral",
+ "title": "No Tribunal",
+ "grammar": "Palavras do tribunal: under oath, plead not guilty, find + pessoa + guilty.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Raise your right hand",
+   "pt": "Levante a mão direita"
+  },
+  {
+   "id": "c2",
+   "en": "Swear to tell the truth",
+   "pt": "Jurar dizer a verdade"
+  },
+  {
+   "id": "c3",
+   "en": "Under oath",
+   "pt": "Sob juramento"
+  },
+  {
+   "id": "c4",
+   "en": "The defense rests",
+   "pt": "A defesa encerra"
+  },
+  {
+   "id": "c5",
+   "en": "Reach a verdict",
+   "pt": "Chegar a um veredito"
+  },
+  {
+   "id": "c6",
+   "en": "Beyond a reasonable doubt",
+   "pt": "Além de uma dúvida razoável"
+  },
+  {
+   "id": "c7",
+   "en": "Call a witness",
+   "pt": "Chamar uma testemunha"
+  },
+  {
+   "id": "c8",
+   "en": "Find him guilty",
+   "pt": "Considerá-lo culpado"
+  },
+  {
+   "id": "c9",
+   "en": "Plead not guilty",
+   "pt": "Declarar-se inocente"
+  },
+  {
+   "id": "c10",
+   "en": "The burden of proof",
+   "pt": "O ônus da prova"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "alice",
+   "en": "Please stand and raise your right hand.",
+   "pt": "Por favor, fique em pé e levante a mão direita."
+  },
+  {
+   "id": "s2",
+   "who": "alice",
+   "en": "Do you swear to tell the truth?",
+   "pt": "O senhor jura dizer a verdade?"
+  },
+  {
+   "id": "s3",
+   "who": "lucas",
+   "en": "You are under oath, so choose your words well.",
+   "pt": "O senhor está sob juramento, então escolha bem as palavras."
+  },
+  {
+   "id": "s4",
+   "who": "alice",
+   "en": "Your Honor, the defense rests.",
+   "pt": "Excelência, a defesa encerra."
+  },
+  {
+   "id": "s5",
+   "who": "lucas",
+   "en": "The jury needed two days to reach a verdict.",
+   "pt": "O júri precisou de dois dias para chegar a um veredito."
+  },
+  {
+   "id": "s6",
+   "who": "alice",
+   "en": "Guilt must be proven beyond a reasonable doubt.",
+   "pt": "A culpa deve ser provada além de uma dúvida razoável."
+  },
+  {
+   "id": "s7",
+   "who": "alice",
+   "en": "Your Honor, I would like to call a witness.",
+   "pt": "Excelência, eu gostaria de chamar uma testemunha."
+  },
+  {
+   "id": "s8",
+   "who": "lucas",
+   "en": "Without proof, they could not find him guilty.",
+   "pt": "Sem provas, não puderam considerá-lo culpado."
+  },
+  {
+   "id": "s9",
+   "who": "alice",
+   "en": "My client will plead not guilty.",
+   "pt": "O meu cliente vai se declarar inocente."
+  },
+  {
+   "id": "s10",
+   "who": "alice",
+   "en": "The burden of proof is not on my client.",
+   "pt": "O ônus da prova não é do meu cliente."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "A testemunha voadora",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "theo",
+     "en": "Raise your right hand, Dad!",
+     "pt": "Levante a mão direita, papai!"
+    },
+    {
+     "who": "lucas",
+     "en": "I can't. I'm holding your sister.",
+     "pt": "Eu não posso. Estou segurando a sua irmã."
+    },
+    {
+     "who": "theo",
+     "en": "Then raise my sister!",
+     "pt": "Então levante a minha irmã!"
+    },
+    {
+     "who": "alice",
+     "en": "Do you swear to tell the truth, little lady?",
+     "pt": "A senhorita jura dizer a verdade?"
+    },
+    {
+     "who": "maite",
+     "en": "Yes! Higher, Daddy!",
+     "pt": "Sim! Mais alto, papai!"
+    },
+    {
+     "who": "lucas",
+     "en": "The witness is under oath and over my head.",
+     "pt": "A testemunha está sob juramento e sobre a minha cabeça."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Os óculos da testemunha",
+  "lines": [
+   {
+    "who": "lucas",
+    "en": "You look worried. How is the trial going?",
+    "pt": "Você parece preocupada. Como vai o julgamento?"
+   },
+   {
+    "who": "alice",
+    "en": "The other lawyer spoke first, and everybody believed him.",
+    "pt": "O outro advogado falou primeiro, e todos acreditaram nele."
+   },
+   {
+    "who": "lucas",
+    "en": "Of course. They have only heard one side.",
+    "pt": "Claro. Eles só ouviram um lado."
+   },
+   {
+    "who": "alice",
+    "en": "I'll be speaking in fifteen minutes.",
+    "pt": "Eu vou estar falando daqui a quinze minutos."
+   },
+   {
+    "who": "lucas",
+    "en": "What is your first question going to be?",
+    "pt": "Qual vai ser a sua primeira pergunta?"
+   },
+   {
+    "who": "alice",
+    "en": "“Sir, were you wearing your glasses that night?”",
+    "pt": "“O senhor estava usando os seus óculos naquela noite?”"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Who spoke first?",
+    "options": [
+     "The other lawyer",
+     "Alice",
+     "The judge"
+    ],
+    "answer": "The other lawyer",
+    "lang": "pt"
+   },
+   {
+    "q": "When will Alice speak?",
+    "options": [
+     "In fifteen minutes",
+     "In fifty minutes",
+     "Tomorrow morning"
+    ],
+    "answer": "In fifteen minutes",
+    "lang": "pt"
+   },
+   {
+    "q": "What does Alice want to know about the witness?",
+    "options": [
+     "If he could see well",
+     "If he was at home",
+     "If he knows the judge"
+    ],
+    "answer": "If he could see well",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Lua no Banco dos Réus",
+  "icon": "🌙",
+  "cast": [
+   "alice",
+   "lucas",
+   "theo"
+  ],
+  "intro": "Illinois, 1858. Um rapaz é acusado de ter matado um homem à noite. A mãe dele, viúva e pobre, pede ajuda a um advogado alto e magro. Alice conta a história.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "The lawyer's name was Abraham Lincoln, and he didn't charge her a cent.",
+      "pt": "O advogado se chamava Abraham Lincoln, e não cobrou dela um centavo."
+     },
+     {
+      "who": "lucas",
+      "en": "But there was a witness who said that he had seen everything.",
+      "pt": "Mas havia uma testemunha que dizia ter visto tudo."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What did the witness say?",
+     "options": [
+      "He had seen the crime",
+      "He had been asleep",
+      "He had helped the widow"
+     ],
+     "answer": "He had seen the crime",
+     "lang": "en",
+     "why": "A testemunha falou primeiro, e quase todos acreditaram."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "theo",
+      "en": "At night? How could he see?",
+      "pt": "De noite? Como ele conseguia enxergar?"
+     },
+     {
+      "who": "alice",
+      "en": "That was Lincoln's question. The man said that the moon was high and bright.",
+      "pt": "Foi essa a pergunta de Lincoln. O homem disse que a lua estava alta e brilhante."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "A testemunha está sob juramento. Complete a pergunta: “Do you ___ that the moon was high?”",
+     "options": [
+      "swear",
+      "sweat",
+      "sweet"
+     ],
+     "answer": "swear",
+     "lang": "en",
+     "why": "“Swear” = jurar. “Sweat” é suar."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "lucas",
+      "en": "Then Lincoln opened a little book: an almanac.",
+      "pt": "Então Lincoln abriu um livrinho: um almanaque."
+     },
+     {
+      "who": "alice",
+      "en": "At that hour, the moon was already low and almost gone.",
+      "pt": "Àquela hora, a lua já estava baixa, quase se pondo."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What did the almanac show?",
+     "options": [
+      "There wasn't enough light to see so well",
+      "The book was too old",
+      "It was raining that night"
+     ],
+     "answer": "There wasn't enough light to see so well",
+     "lang": "en",
+     "why": "Um livrinho de bolso falou mais alto do que a testemunha."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "theo",
+      "en": "So the first story wasn't true!",
+      "pt": "Então a primeira história não era verdade!"
+     },
+     {
+      "who": "alice",
+      "en": "The jury found him not guilty, and his mother was waiting outside.",
+      "pt": "O júri o considerou inocente, e a mãe estava esperando lá fora."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Por que é preciso ouvir os dois lados?",
+     "options": [
+      "Porque o primeiro a falar sempre parece ter razão",
+      "Porque o segundo lado sempre mente",
+      "Porque assim o julgamento demora mais"
+     ],
+     "answer": "Porque o primeiro a falar sempre parece ter razão",
+     "lang": "pt",
+     "why": "O primeiro parece ter razão, até que venha outro e o questione."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "alice",
+  "ask": "Good morning, sir. Please raise your right hand.",
+  "askPt": "Bom dia. Por favor, levante a mão direita.",
+  "model": "I swear to tell the truth.",
+  "modelPt": "Eu juro dizer a verdade.",
+  "accept": [
+   "I swear to tell the truth.",
+   "Good morning, Your Honor.",
+   "Yes, ma'am.",
+   "Am I under oath now?"
+  ],
+  "turns": [
+   {
+    "ask": "Where were you on the night of the storm?",
+    "askPt": "Onde o senhor estava na noite da tempestade?",
+    "model": "I was at home with my family.",
+    "modelPt": "Eu estava em casa com a minha família.",
+    "accept": [
+     "I was at home with my family.",
+     "I was driving home.",
+     "I was working late, ma'am.",
+     "I was at church until nine."
+    ]
+   },
+   {
+    "ask": "And did you see the accident with your own eyes?",
+    "askPt": "E o senhor viu o acidente com os próprios olhos?",
+    "model": "No. I was told about it the next day.",
+    "modelPt": "Não. Contaram-me no dia seguinte.",
+    "accept": [
+     "No. I was told about it the next day.",
+     "Yes, I saw it from my window.",
+     "I heard it, but I didn't see it.",
+     "It was too dark to be sure."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w115",
+ "tips": [
+  "silent",
+  "th_voiceless",
+  "final_consonant"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que espera o segundo lado falar.",
+  "presupposition": "Quando uma história parecer perfeita demais, uma pergunta vai acender dentro de você: “How high was the moon?”",
+  "futurePacing": [
+   "Imagine uma sala cheia, todos já convencidos.",
+   "Alguém abre um livrinho, sem pressa, na página certa.",
+   "Perceba o silêncio de quando a verdade entra."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "A verdade, sob juramento",
+   "objective": "Entender o que se diz num tribunal.",
+   "intro": "Quando você concluir esta lição, os filmes de tribunal vão falar a sua língua.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "A witness lied after promising to tell the truth. What did he break?",
+     "options": [
+      "His oath",
+      "His chair",
+      "The burden of proof"
+     ],
+     "answer": "His oath",
+     "explain": "“Oath” = juramento.",
+     "speak": "His oath"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "The lawyer has nothing more to show. What does she say?",
+     "options": [
+      "The defense rests, Your Honor.",
+      "The defense is sleeping, Your Honor.",
+      "The defense is broken, Your Honor."
+     ],
+     "answer": "The defense rests, Your Honor.",
+     "explain": "“The defense rests” = a defesa encerra.",
+     "speak": "The defense rests, Your Honor."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Além de uma dúvida razoável",
+   "objective": "Falar de prova, de júri e de veredito.",
+   "intro": "Quando alguém contar só um lado, você vai esperar o segundo.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Palavras do tribunal",
+     "body": "judge = juiz; jury = júri; lawyer = advogado; witness = testemunha.\nAo juiz se diz “Your Honor” = Excelência.\nplead guilty / not guilty = declarar-se culpado / inocente.\nfind + pessoa + guilty = considerar culpado: They found him guilty.\nunder oath = sob juramento.",
+     "examples": [
+      "s3",
+      "s5",
+      "s6"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "oath",
+     "options": [
+      "oath",
+      "oak",
+      "both"
+     ],
+     "explain": "“Under oath” = sob juramento. “Oak” é carvalho."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "reach",
+     "options": [
+      "reach",
+      "arrive",
+      "go"
+     ],
+     "explain": "“Reach” dispensa o “a”: “reach a verdict” = chegar a um veredito."
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "doubt",
+     "options": [
+      "doubt",
+      "debt",
+      "date"
+     ],
+     "explain": "“Doubt” = dúvida, com o B mudo. “Debt” é dívida."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Os óculos da testemunha",
+   "objective": "Achar os detalhes importantes sem ler nada.",
+   "intro": "Quando você fechar os olhos e ouvir, vai perceber que já separa cada palavra.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "A testemunha voadora",
+   "objective": "Usar as novas expressões dentro de um diálogo real.",
+   "intro": "Quando você chegar à última fala, estas pessoas já vão parecer vizinhas suas.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Dizer as frases do nível em voz alta, sem ler por letras.",
+   "intro": "Quando você imitar a música da frase, e não só as palavras, vai soar muito mais natural.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Doubt” tem um B que ninguém pronuncia: “dáut”. E “oath” termina com a língua entre os dentes: “ôuth”.",
+     "tip": "silent"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Lua no Banco dos Réus",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "There is no proof against him. What should the jury do?",
+     "options": [
+      "Find him not guilty",
+      "Find him a chair",
+      "Find him guilty anyway"
+     ],
+     "answer": "Find him not guilty",
+     "explain": "“Find him not guilty” = considerá-lo inocente.",
+     "speak": "Find him not guilty"
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "plead",
+     "options": [
+      "plead",
+      "please",
+      "play"
+     ],
+     "explain": "“Plead not guilty” = declarar-se inocente."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s7"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

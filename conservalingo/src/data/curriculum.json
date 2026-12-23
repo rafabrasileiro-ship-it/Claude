@@ -1056,7 +1056,7 @@
    "cefr": "B1",
    "block": 12,
    "title": "Gestão de Recursos",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 74,
@@ -1065,7 +1065,7 @@
    "cefr": "B1",
    "block": 12,
    "title": "Agronegócio",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 75,
@@ -1074,7 +1074,7 @@
    "cefr": "B1",
    "block": 12,
    "title": "Tecnologia no Campo",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 76,
@@ -1083,7 +1083,7 @@
    "cefr": "B1",
    "block": 12,
    "title": "Clima e Safra",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 77,
@@ -1092,7 +1092,7 @@
    "cefr": "B1",
    "block": 12,
    "title": "Resiliência",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 78,
@@ -1101,7 +1101,7 @@
    "cefr": "B1",
    "block": 12,
    "title": "Planejamento de Longo Prazo",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 79,
@@ -1119,7 +1119,7 @@
    "cefr": "B2",
    "block": 13,
    "title": "Argumentação Cívica",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 81,
@@ -1128,7 +1128,7 @@
    "cefr": "B2",
    "block": 13,
    "title": "Voz Passiva",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 82,
@@ -1137,7 +1137,7 @@
    "cefr": "B2",
    "block": 13,
    "title": "Reported Speech",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 83,
@@ -1146,7 +1146,7 @@
    "cefr": "B2",
    "block": 13,
    "title": "No Tribunal",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 84,
@@ -1155,7 +1155,7 @@
    "cefr": "B2",
    "block": 13,
    "title": "Em Defesa da Verdade",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 85,
@@ -1164,7 +1164,7 @@
    "cefr": "B2",
    "block": 13,
    "title": "Debate Respeitoso",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 86,
@@ -1173,7 +1173,7 @@
    "cefr": "B2",
    "block": 14,
    "title": "Engenharia",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 87,
@@ -1182,7 +1182,7 @@
    "cefr": "B2",
    "block": 14,
    "title": "Padrões de Excelência",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 88,
@@ -1191,7 +1191,7 @@
    "cefr": "B2",
    "block": 14,
    "title": "Gestão de Projetos Complexos",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 89,
@@ -1200,7 +1200,7 @@
    "cefr": "B2",
    "block": 14,
    "title": "Third Conditional",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 90,
@@ -1209,7 +1209,7 @@
    "cefr": "B2",
    "block": 14,
    "title": "Riscos e Decisões",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 91,
@@ -1218,7 +1218,7 @@
    "cefr": "B2",
    "block": 14,
    "title": "Música e Disciplina",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 92,
@@ -1227,7 +1227,7 @@
    "cefr": "B2",
    "block": 14,
    "title": "Obras que Duram",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 93,
@@ -1236,7 +1236,7 @@
    "cefr": "B2",
    "block": 15,
    "title": "Estratégia Empresarial",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 94,
@@ -1245,7 +1245,7 @@
    "cefr": "B2",
    "block": 15,
    "title": "Cadeias Produtivas",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 95,
@@ -1254,7 +1254,7 @@
    "cefr": "B2",
    "block": 15,
    "title": "Inovação Responsável",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 96,
@@ -1263,7 +1263,7 @@
    "cefr": "B2",
    "block": 15,
    "title": "Mediação de Acordos",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 97,
@@ -1272,7 +1272,7 @@
    "cefr": "B2",
    "block": 15,
    "title": "Parcerias de Confiança",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 98,
@@ -1281,7 +1281,7 @@
    "cefr": "B2",
    "block": 15,
    "title": "Crescimento Sólido",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 99,
@@ -1290,7 +1290,7 @@
    "cefr": "B2",
    "block": 16,
    "title": "O Peregrino",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 100,
@@ -1299,7 +1299,7 @@
    "cefr": "B2",
    "block": 16,
    "title": "Fábulas Clássicas",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 101,
@@ -1308,7 +1308,7 @@
    "cefr": "B2",
    "block": 16,
    "title": "O Livro de Provérbios",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 102,
@@ -1317,7 +1317,7 @@
    "cefr": "B2",
    "block": 16,
    "title": "Os Salmos",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 103,
@@ -1326,7 +1326,7 @@
    "cefr": "B2",
    "block": 16,
    "title": "Conectivos Formais",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 104,
@@ -1335,7 +1335,7 @@
    "cefr": "B2",
    "block": 16,
    "title": "Tradição Familiar",
-   "status": "planned"
+   "status": "available"
   },
   {
    "n": 105,

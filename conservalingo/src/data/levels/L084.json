@@ -1,0 +1,772 @@
+{
+ "id": "L084",
+ "number": 84,
+ "origin": "autoral",
+ "title": "Em Defesa da Verdade",
+ "grammar": "Firmeza: no matter what, even if, sooner or later; admit + -ing.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "No matter what",
+   "pt": "Aconteça o que acontecer"
+  },
+  {
+   "id": "c2",
+   "en": "Stand by the truth",
+   "pt": "Ficar do lado da verdade"
+  },
+  {
+   "id": "c3",
+   "en": "Set the record straight",
+   "pt": "Esclarecer os fatos"
+  },
+  {
+   "id": "c4",
+   "en": "A half-truth",
+   "pt": "Uma meia verdade"
+  },
+  {
+   "id": "c5",
+   "en": "Come to light",
+   "pt": "Vir à tona"
+  },
+  {
+   "id": "c6",
+   "en": "Cover it up",
+   "pt": "Encobrir"
+  },
+  {
+   "id": "c7",
+   "en": "Admit a mistake",
+   "pt": "Admitir um erro"
+  },
+  {
+   "id": "c8",
+   "en": "A clear conscience",
+   "pt": "Uma consciência tranquila"
+  },
+  {
+   "id": "c9",
+   "en": "Spread a rumor",
+   "pt": "Espalhar um boato"
+  },
+  {
+   "id": "c10",
+   "en": "Even if it hurts",
+   "pt": "Mesmo que doa"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "lucas",
+   "en": "Tell the truth, no matter what.",
+   "pt": "Diga a verdade, aconteça o que acontecer."
+  },
+  {
+   "id": "s2",
+   "who": "alice",
+   "en": "It takes courage to stand by the truth.",
+   "pt": "É preciso coragem para ficar do lado da verdade."
+  },
+  {
+   "id": "s3",
+   "who": "lucas",
+   "en": "I called the newspaper to set the record straight.",
+   "pt": "Eu liguei para o jornal para esclarecer os fatos."
+  },
+  {
+   "id": "s4",
+   "who": "alice",
+   "en": "A half-truth is often a whole lie.",
+   "pt": "Uma meia verdade costuma ser uma mentira inteira."
+  },
+  {
+   "id": "s5",
+   "who": "alice",
+   "en": "Sooner or later, the facts will come to light.",
+   "pt": "Mais cedo ou mais tarde, os fatos virão à tona."
+  },
+  {
+   "id": "s6",
+   "who": "lucas",
+   "en": "He broke it, and then he tried to cover it up.",
+   "pt": "Ele quebrou e depois tentou encobrir."
+  },
+  {
+   "id": "s7",
+   "who": "lucas",
+   "en": "Strong people admit a mistake quickly.",
+   "pt": "Pessoas fortes admitem um erro depressa."
+  },
+  {
+   "id": "s8",
+   "who": "alice",
+   "en": "There is no softer pillow than a clear conscience.",
+   "pt": "Não há travesseiro mais macio do que uma consciência tranquila."
+  },
+  {
+   "id": "s9",
+   "who": "alice",
+   "en": "Check the story before you spread a rumor.",
+   "pt": "Confira a história antes de espalhar um boato."
+  },
+  {
+   "id": "s10",
+   "who": "theo",
+   "en": "I'll tell you the truth, even if it hurts.",
+   "pt": "Eu vou lhe dizer a verdade, mesmo que doa."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O chapéu da verdade",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "alice",
+     "en": "Theo, what do you think of my new hat?",
+     "pt": "Theo, o que você acha do meu chapéu novo?"
+    },
+    {
+     "who": "theo",
+     "en": "You told me to tell the truth, no matter what.",
+     "pt": "A senhora me disse para dizer a verdade, aconteça o que acontecer."
+    },
+    {
+     "who": "lucas",
+     "en": "Careful, son. Very careful.",
+     "pt": "Cuidado, filho. Muito cuidado."
+    },
+    {
+     "who": "theo",
+     "en": "It looks like a sleeping chicken.",
+     "pt": "Parece uma galinha dormindo."
+    },
+    {
+     "who": "maite",
+     "en": "I want the chicken!",
+     "pt": "Eu quero a galinha!"
+    },
+    {
+     "who": "alice",
+     "en": "Interesting. Your father told me that it was elegant.",
+     "pt": "Interessante. O seu pai me disse que era elegante."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "A farinha velha",
+  "lines": [
+   {
+    "who": "alice",
+    "en": "People are saying that the bakery uses old flour.",
+    "pt": "Estão dizendo que a padaria usa farinha velha."
+   },
+   {
+    "who": "lucas",
+    "en": "Who told you that?",
+    "pt": "Quem lhe disse isso?"
+   },
+   {
+    "who": "alice",
+    "en": "A neighbor. She had heard it from her cousin.",
+    "pt": "Uma vizinha. Ela tinha ouvido da prima."
+   },
+   {
+    "who": "lucas",
+    "en": "And who told the cousin?",
+    "pt": "E quem contou para a prima?"
+   },
+   {
+    "who": "alice",
+    "en": "I called her and asked. It was the owner of the other bakery.",
+    "pt": "Eu liguei para ela e perguntei. Foi o dono da outra padaria."
+   },
+   {
+    "who": "lucas",
+    "en": "Then let's buy double today and set the record straight.",
+    "pt": "Então hoje vamos comprar em dobro e esclarecer os fatos."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What is the rumor about?",
+    "options": [
+     "Old flour",
+     "High prices",
+     "A dirty kitchen"
+    ],
+    "answer": "Old flour",
+    "lang": "pt"
+   },
+   {
+    "q": "Who started the rumor?",
+    "options": [
+     "The owner of the other bakery",
+     "The neighbor",
+     "The cousin"
+    ],
+    "answer": "The owner of the other bakery",
+    "lang": "pt"
+   },
+   {
+    "q": "What does Lucas want to do?",
+    "options": [
+     "Buy more bread and tell people the truth",
+     "Go to the other bakery",
+     "Call the police"
+    ],
+    "answer": "Buy more bread and tell people the truth",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Ordem Foi Minha",
+  "icon": "🚛",
+  "cast": [
+   "lucas",
+   "alice",
+   "theo"
+  ],
+  "intro": "Dez anos atrás, exercício militar, noite de chuva. Um caminhão caiu num barranco. Ninguém se feriu. Lucas, jovem oficial, tem até as oito da manhã para entregar o relatório, e uma promoção à vista.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "lucas",
+      "en": "I gave the order to cross. The driver only obeyed.",
+      "pt": "Eu dei a ordem de atravessar. O motorista só obedeceu."
+     },
+     {
+      "who": "alice",
+      "en": "And what does your report say?",
+      "pt": "E o que diz o seu relatório?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Who gave the order?",
+     "options": [
+      "Lucas did",
+      "The driver did",
+      "The colonel did"
+     ],
+     "answer": "Lucas did",
+     "lang": "en",
+     "why": "Só ele e o motorista sabem disso."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "lucas",
+      "en": "A friend told me to write, “The driver lost control.”",
+      "pt": "Um amigo me disse para escrever: “O motorista perdeu o controle.”"
+     },
+     {
+      "who": "alice",
+      "en": "Is it true?",
+      "pt": "É verdade?"
+     },
+     {
+      "who": "lucas",
+      "en": "It's a half-truth. He lost control because of my order.",
+      "pt": "É uma meia verdade. Ele perdeu o controle por causa da minha ordem."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que está em jogo naquela noite?",
+     "options": [
+      "A promoção de Lucas contra o nome do motorista",
+      "O caminhão contra a chuva",
+      "O sono contra o relatório"
+     ],
+     "answer": "A promoção de Lucas contra o nome do motorista",
+     "lang": "pt",
+     "why": "A meia verdade cairia inteira nas costas de outro homem."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "lucas",
+      "en": "At six in the morning, I wrote: “The order was mine.”",
+      "pt": "Às seis da manhã, eu escrevi: “A ordem foi minha.”"
+     },
+     {
+      "who": "alice",
+      "en": "You lost the promotion. I remember your face that night.",
+      "pt": "Você perdeu a promoção. Eu me lembro do seu rosto naquela noite."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Lembra-se do que ele disse em casa? Complete: “I lost the promotion, but I have a ___ conscience.”",
+     "options": [
+      "clear",
+      "close",
+      "cloud"
+     ],
+     "answer": "clear",
+     "lang": "en",
+     "why": "“A clear conscience” = uma consciência tranquila."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "theo",
+      "en": "Dad, there is a captain at the door! He says he used to drive a truck!",
+      "pt": "Papai, tem um capitão na porta! Ele diz que dirigia um caminhão!"
+     },
+     {
+      "who": "lucas",
+      "en": "Come in, my friend! Theo, this man asked to serve with me again.",
+      "pt": "Entre, meu amigo! Theo, este homem pediu para servir comigo de novo."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why does the captain trust Lucas?",
+     "options": [
+      "Lucas told the truth when it cost him",
+      "Lucas gave him a new truck",
+      "Lucas is his brother"
+     ],
+     "answer": "Lucas told the truth when it cost him",
+     "lang": "en",
+     "why": "A verdade lhe custou uma promoção e lhe deu um amigo para a vida toda."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "lucas",
+  "ask": "I read a story about your company. Is it true?",
+  "askPt": "Eu li uma história sobre a sua empresa. É verdade?",
+  "model": "No, sir. I want to set the record straight.",
+  "modelPt": "Não, senhor. Eu quero esclarecer os fatos.",
+  "accept": [
+   "No, sir. I want to set the record straight.",
+   "It's only a half-truth.",
+   "Somebody spread a rumor.",
+   "Part of it is true, and I can explain."
+  ],
+  "turns": [
+   {
+    "ask": "I'm listening. What really happened?",
+    "askPt": "Estou ouvindo. O que aconteceu de verdade?",
+    "model": "We made a mistake, and we told everyone.",
+    "modelPt": "Nós cometemos um erro e contamos a todos.",
+    "accept": [
+     "We made a mistake, and we told everyone.",
+     "We never tried to cover it up.",
+     "A machine broke, and we fixed it for free.",
+     "We were told that it was safe, but it wasn't."
+    ]
+   },
+   {
+    "ask": "That was brave. Why didn't you stay silent?",
+    "askPt": "Isso foi corajoso. Por que vocês não ficaram calados?",
+    "model": "Because I want a clear conscience.",
+    "modelPt": "Porque eu quero uma consciência tranquila.",
+    "accept": [
+     "Because I want a clear conscience.",
+     "Because the facts always come to light.",
+     "Because we stand by the truth.",
+     "I tell the truth, even if it hurts."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w48",
+ "tips": [
+  "th_voiceless",
+  "final_consonant",
+  "r_sound"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que assina embaixo do próprio erro.",
+  "presupposition": "Quando uma meia verdade se oferecer, algo em você vai completar a outra metade.",
+  "futurePacing": [
+   "Imagine uma folha em branco às seis da manhã.",
+   "Você escreve uma frase curta e verdadeira, e assina.",
+   "Perceba como o ombro desce, e como a respiração volta."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Aconteça o que acontecer",
+   "objective": "Falar da verdade com firmeza.",
+   "intro": "Quando você concluir esta lição, dizer a verdade em inglês vai ficar mais fácil do que escondê-la.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "A man tells only the part of the story that helps him. What is that?",
+     "options": [
+      "A half-truth",
+      "A clear conscience",
+      "A fair trial"
+     ],
+     "answer": "A half-truth",
+     "explain": "“A half-truth” = uma meia verdade.",
+     "speak": "A half-truth"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "A newspaper printed something false about your company. What do you do?",
+     "options": [
+      "I set the record straight.",
+      "I set the table.",
+      "I break the record."
+     ],
+     "answer": "I set the record straight.",
+     "explain": "“Set the record straight” = esclarecer os fatos.",
+     "speak": "I set the record straight."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Mesmo que doa",
+   "objective": "Admitir erros e desfazer boatos.",
+   "intro": "Quando um boato chegar até você, vai parar em você.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Firmeza em palavras",
+     "body": "no matter what = aconteça o que acontecer; no matter who = não importa quem.\neven if = mesmo que (talvez aconteça); even though = embora (já aconteceu).\nadmit + verbo com -ing: He admitted breaking it.\nsooner or later = mais cedo ou mais tarde.",
+     "examples": [
+      "s1",
+      "s5",
+      "s6"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "matter",
+     "options": [
+      "matter",
+      "master",
+      "mother"
+     ],
+     "explain": "“No matter what” = aconteça o que acontecer."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "light",
+     "options": [
+      "light",
+      "right",
+      "night"
+     ],
+     "explain": "“Come to light” = vir à tona, vir à luz."
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "cover",
+     "options": [
+      "cover",
+      "recover",
+      "discover"
+     ],
+     "explain": "“Cover it up” = encobrir."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "A farinha velha",
+   "objective": "Entender uma conversa inteira só pelo ouvido.",
+   "intro": "Quando você ouvir a conversa pela segunda vez, vai entender muito mais do que imagina.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O chapéu da verdade",
+   "objective": "Acompanhar o diálogo e responder no momento certo.",
+   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Falar com clareza, palavra por palavra, e conversar em inglês.",
+   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Truth” termina com a língua entre os dentes, soprando: “trúth”. Se a língua ficar atrás, vira “truf” ou “trut”.",
+     "tip": "th_voiceless"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Ordem Foi Minha",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Which sentence shows the most courage?",
+     "options": [
+      "I'll say it, even if it costs me.",
+      "I'll say it if nobody gets angry.",
+      "I'll say it when it's safe."
+     ],
+     "answer": "I'll say it, even if it costs me.",
+     "explain": "“Even if” = mesmo que.",
+     "speak": "I'll say it, even if it costs me."
+    },
+    {
+     "kind": "fill",
+     "ref": "s10",
+     "blank": "hurts",
+     "options": [
+      "hurts",
+      "hurt",
+      "hurting"
+     ],
+     "explain": "“It” pede S: “it hurts”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s9"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s10"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

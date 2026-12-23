@@ -1,0 +1,767 @@
+{
+ "id": "L103",
+ "number": 103,
+ "origin": "autoral",
+ "title": "Conectivos Formais",
+ "grammar": "Conectivos formais: furthermore, whereas, nevertheless, on the contrary, despite the fact that.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Furthermore",
+   "pt": "Ademais"
+  },
+  {
+   "id": "c2",
+   "en": "Whereas",
+   "pt": "Ao passo que"
+  },
+  {
+   "id": "c3",
+   "en": "Nevertheless",
+   "pt": "Mesmo assim"
+  },
+  {
+   "id": "c4",
+   "en": "On the contrary",
+   "pt": "Pelo contrário"
+  },
+  {
+   "id": "c5",
+   "en": "In other words",
+   "pt": "Em outras palavras"
+  },
+  {
+   "id": "c6",
+   "en": "For instance",
+   "pt": "Por exemplo"
+  },
+  {
+   "id": "c7",
+   "en": "As far as I'm concerned",
+   "pt": "No que me diz respeito"
+  },
+  {
+   "id": "c8",
+   "en": "To sum up",
+   "pt": "Em resumo"
+  },
+  {
+   "id": "c9",
+   "en": "Not only",
+   "pt": "Não só"
+  },
+  {
+   "id": "c10",
+   "en": "Despite the fact that",
+   "pt": "Apesar do fato de que"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "beto",
+   "en": "The book is old. Furthermore, the author signed it.",
+   "pt": "O livro é antigo. Ademais, o autor o assinou."
+  },
+  {
+   "id": "s2",
+   "who": "maria",
+   "en": "My husband loves salt, whereas I love sugar.",
+   "pt": "O meu marido ama sal, ao passo que eu amo açúcar."
+  },
+  {
+   "id": "s3",
+   "who": "clara",
+   "en": "She was tired. Nevertheless, she smiled at every child.",
+   "pt": "Ela estava cansada. Mesmo assim, sorriu para cada criança."
+  },
+  {
+   "id": "s4",
+   "who": "gabriel",
+   "en": "Boring? On the contrary! It was the best class of my life.",
+   "pt": "Chata? Pelo contrário! Foi a melhor aula da minha vida."
+  },
+  {
+   "id": "s5",
+   "who": "clara",
+   "en": "It's just a cold. In other words, he needs rest, not pills.",
+   "pt": "É só um resfriado. Em outras palavras, ele precisa de descanso, não de comprimidos."
+  },
+  {
+   "id": "s6",
+   "who": "gabriel",
+   "en": "Some flavors are strong. Garlic, for instance.",
+   "pt": "Alguns sabores são fortes. O alho, por exemplo."
+  },
+  {
+   "id": "s7",
+   "who": "maria",
+   "en": "As far as I'm concerned, this kitchen is closed.",
+   "pt": "No que me diz respeito, esta cozinha está fechada."
+  },
+  {
+   "id": "s8",
+   "who": "beto",
+   "en": "To sum up, read more and worry less.",
+   "pt": "Em resumo, leia mais e preocupe-se menos."
+  },
+  {
+   "id": "s9",
+   "who": "beto",
+   "en": "He not only wrote the book but also printed it.",
+   "pt": "Ele não só escreveu o livro, mas também o imprimiu."
+  },
+  {
+   "id": "s10",
+   "who": "clara",
+   "en": "Despite the fact that it was raining, they all came.",
+   "pt": "Apesar do fato de que estava chovendo, todos vieram."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O discurso do brócolis",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "gael",
+     "en": "Dear parents, I ate the broccoli. Furthermore, I ate the carrots.",
+     "pt": "Queridos pais, eu comi o brócolis. Ademais, comi as cenouras."
+    },
+    {
+     "who": "beto",
+     "en": "Please go on, sir.",
+     "pt": "Por favor, prossiga, senhor."
+    },
+    {
+     "who": "gael",
+     "en": "Nevertheless, there is no cake on my plate.",
+     "pt": "Mesmo assim, não há bolo no meu prato."
+    },
+    {
+     "who": "clara",
+     "en": "On the contrary, sir. Look under your napkin.",
+     "pt": "Pelo contrário, senhor. Olhe embaixo do guardanapo."
+    },
+    {
+     "who": "laura",
+     "en": "I want cake, too!",
+     "pt": "Eu também quero bolo!"
+    },
+    {
+     "who": "beto",
+     "en": "To sum up, everyone gets cake.",
+     "pt": "Em resumo, todos ganham bolo."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Duzentas palavras a menos",
+  "lines": [
+   {
+    "who": "maria",
+    "en": "My editor cut two hundred words from my column.",
+    "pt": "O meu editor cortou duzentas palavras da minha coluna."
+   },
+   {
+    "who": "gabriel",
+    "en": "Were they bad words?",
+    "pt": "Eram palavras ruins?"
+   },
+   {
+    "who": "maria",
+    "en": "On the contrary, they were beautiful. But nobody needed them.",
+    "pt": "Pelo contrário, eram lindas. Mas ninguém precisava delas."
+   },
+   {
+    "who": "gabriel",
+    "en": "It's like salt. A good cook knows when to stop.",
+    "pt": "É como o sal. Um bom cozinheiro sabe quando parar."
+   },
+   {
+    "who": "maria",
+    "en": "That's a great first sentence! Can I steal it?",
+    "pt": "Essa é uma ótima primeira frase! Posso roubar?"
+   },
+   {
+    "who": "gabriel",
+    "en": "Only if you sign it “Gabriel, the cook.”",
+    "pt": "Só se você assinar “Gabriel, o cozinheiro”."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What did the editor do?",
+    "options": [
+     "He cut part of her text",
+     "He lost her column",
+     "He added two pages"
+    ],
+    "answer": "He cut part of her text",
+    "lang": "pt"
+   },
+   {
+    "q": "What does Gabriel compare words to?",
+    "options": [
+     "Salt",
+     "Bread",
+     "Fire"
+    ],
+    "answer": "Salt",
+    "lang": "pt"
+   },
+   {
+    "q": "What does Maria want to steal?",
+    "options": [
+     "Gabriel's sentence",
+     "The salt",
+     "The editor's pen"
+    ],
+    "answer": "Gabriel's sentence",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Aprendiz que Lia Escondido",
+  "icon": "📚",
+  "cast": [
+   "beto",
+   "clara",
+   "gael"
+  ],
+  "intro": "Rio de Janeiro, por volta de 1856. Na tipografia, um rapaz pobre de uns dezessete anos some entre uma tarefa e outra. O chefe vai reclamar com o diretor. Beto conta a história.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "“Sir, this boy hides behind the machines, and he reads!”",
+      "pt": "“Senhor, este rapaz se esconde atrás das máquinas, e lê!”"
+     },
+     {
+      "who": "clara",
+      "en": "In other words, he wasn't sleeping. He was studying.",
+      "pt": "Em outras palavras, ele não estava dormindo. Estava estudando."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What was the boy doing in secret?",
+     "options": [
+      "Reading",
+      "Sleeping",
+      "Printing money"
+     ],
+     "answer": "Reading",
+     "lang": "en",
+     "why": "O chefe achou que era preguiça."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "The director was a writer, too. He asked to see the boy alone.",
+      "pt": "O diretor também era escritor. Pediu para ver o rapaz a sós."
+     },
+     {
+      "who": "gael",
+      "en": "Did he send him away?",
+      "pt": "Ele mandou o rapaz embora?"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete a resposta de Beto: “On the ___! They became friends.”",
+     "options": [
+      "contrary",
+      "country",
+      "century"
+     ],
+     "answer": "contrary",
+     "lang": "en",
+     "why": "“On the contrary” = pelo contrário."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "The boy never went to a university. Nevertheless, he learned French and English.",
+      "pt": "O rapaz nunca foi à universidade. Mesmo assim, aprendeu francês e inglês."
+     },
+     {
+      "who": "clara",
+      "en": "One word pulled another, and one book pulled another.",
+      "pt": "Uma palavra puxou outra, e um livro puxou outro."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que o diretor viu que o chefe não viu?",
+     "options": [
+      "Um escritor onde parecia haver um preguiçoso",
+      "Um livro fora do lugar",
+      "Uma máquina quebrada"
+     ],
+     "answer": "Um escritor onde parecia haver um preguiçoso",
+     "lang": "pt",
+     "why": "O diretor era Manuel Antônio de Almeida, de “Memórias de um Sargento de Milícias”."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gael",
+      "en": "What was the boy's name, Dad?",
+      "pt": "Como se chamava o rapaz, papai?"
+     },
+     {
+      "who": "beto",
+      "en": "Go to the shelf, son. It's on the third book, the one with the old cover.",
+      "pt": "Vá até a estante, filho. Está no terceiro livro, o de capa gasta."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Who was the boy?",
+     "options": [
+      "Machado de Assis, one of the greatest writers of Brazil",
+      "The director's son",
+      "The man who invented the printing machine"
+     ],
+     "answer": "Machado de Assis, one of the greatest writers of Brazil",
+     "lang": "en",
+     "why": "Palavra puxa palavra, uma ideia traz outra, e assim se faz um livro."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "maria",
+  "ask": "I need a short text about your city. How would you begin?",
+  "askPt": "Eu preciso de um texto curto sobre a sua cidade. Como você começaria?",
+  "model": "My city is small. Nevertheless, it has a big heart.",
+  "modelPt": "A minha cidade é pequena. Mesmo assim, tem um coração grande.",
+  "accept": [
+   "My city is small. Nevertheless, it has a big heart.",
+   "I would begin with the church bells.",
+   "It's old. Furthermore, it's beautiful.",
+   "As far as I'm concerned, it's the best one."
+  ],
+  "turns": [
+   {
+    "ask": "Good start! Can you give me an example?",
+    "askPt": "Bom começo! Pode me dar um exemplo?",
+    "model": "For instance, everybody knows the baker's name.",
+    "modelPt": "Por exemplo, todo mundo sabe o nome do padeiro.",
+    "accept": [
+     "For instance, everybody knows the baker's name.",
+     "Of course. Our market, for instance.",
+     "We not only say hello but also stop to talk.",
+     "On Sundays, for instance, we all eat together."
+    ]
+   },
+   {
+    "ask": "I can almost see it. And how would you end the text?",
+    "askPt": "Eu quase consigo ver. E como você terminaria o texto?",
+    "model": "To sum up, it's worth a visit.",
+    "modelPt": "Em resumo, vale uma visita.",
+    "accept": [
+     "To sum up, it's worth a visit.",
+     "In other words, come and see it.",
+     "To sum up, I will never leave.",
+     "With a question, maybe."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w128",
+ "tips": [
+  "th_voiced",
+  "schwa",
+  "r_sound"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que liga uma ideia à outra como quem constrói uma ponte.",
+  "presupposition": "Quando uma palavra em inglês surgir, outra virá atrás, puxada pela mão.",
+  "futurePacing": [
+   "Imagine um rapaz lendo atrás de uma máquina, com os dedos sujos de tinta.",
+   "Uma palavra puxa outra, e mais outra.",
+   "Perceba que foi assim, em silêncio, que uma grande obra começou."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Uma palavra puxa outra",
+   "objective": "Ligar ideias num texto formal.",
+   "intro": "Quando você concluir esta lição, as suas frases em inglês vão se segurar pela mão.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "You want to give an example. Which words do you use?",
+     "options": [
+      "For instance",
+      "On the contrary",
+      "To sum up"
+     ],
+     "answer": "For instance",
+     "explain": "“For instance” = por exemplo.",
+     "speak": "For instance"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Someone says to Clara, “You must be tired of children!” She loves her work. What does she answer?",
+     "options": [
+      "On the contrary! I love them.",
+      "For instance! I love them.",
+      "To sum up! I love them."
+     ],
+     "answer": "On the contrary! I love them.",
+     "explain": "“On the contrary” = pelo contrário.",
+     "speak": "On the contrary! I love them."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Pelo contrário",
+   "objective": "Opor, explicar e resumir.",
+   "intro": "Quando for encerrar uma conversa importante, você vai saber dizer tudo numa frase só.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "A caixa de ferramentas do bom texto",
+     "body": "Somar: furthermore, moreover, not only … but also.\nOpor: nevertheless, whereas, despite the fact that.\nExplicar: in other words, for instance.\nConcluir: therefore, to sum up.\nCuidado: “on the contrary” nega o que foi dito; “on the other hand” mostra o outro lado.",
+     "examples": [
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "whereas",
+     "options": [
+      "whereas",
+      "therefore",
+      "unless"
+     ],
+     "explain": "Dois gostos opostos: “whereas” = ao passo que."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "Nevertheless",
+     "options": [
+      "Nevertheless",
+      "Therefore",
+      "Because"
+     ],
+     "explain": "O sorriso contraria o cansaço: “Nevertheless”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "contrary",
+     "options": [
+      "contrary",
+      "country",
+      "century"
+     ],
+     "explain": "“On the contrary” = pelo contrário."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Duzentas palavras a menos",
+   "objective": "Achar os detalhes importantes sem ler nada.",
+   "intro": "Quando você fechar os olhos e ouvir, vai perceber que já separa cada palavra.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s6"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s8"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O discurso do brócolis",
+   "objective": "Usar as novas expressões dentro de um diálogo real.",
+   "intro": "Quando você chegar à última fala, estas pessoas já vão parecer vizinhas suas.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Dizer as frases do nível em voz alta, sem ler por letras.",
+   "intro": "Quando você imitar a música da frase, e não só as palavras, vai soar muito mais natural.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "Em “nevertheless”, a força cai na última parte: “né-vâr-dhâ-LÉS”.",
+     "tip": "th_voiced"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Aprendiz que Lia Escondido",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "You are finishing your speech. How do you begin the last sentence?",
+     "options": [
+      "To sum up",
+      "Once upon a time",
+      "For instance"
+     ],
+     "answer": "To sum up",
+     "explain": "“To sum up” = em resumo.",
+     "speak": "To sum up"
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "instance",
+     "options": [
+      "instance",
+      "instant",
+      "distance"
+     ],
+     "explain": "“For instance” = por exemplo."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    },
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

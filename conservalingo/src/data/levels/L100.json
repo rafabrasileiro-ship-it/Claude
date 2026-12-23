@@ -1,0 +1,777 @@
+{
+ "id": "L100",
+ "number": 100,
+ "origin": "autoral",
+ "title": "Fábulas Clássicas",
+ "grammar": "Expressões que nasceram de fábulas: sour grapes, the lion's share, cry wolf.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Sour grapes",
+   "pt": "Uvas verdes, puro despeito"
+  },
+  {
+   "id": "c2",
+   "en": "The lion's share",
+   "pt": "A parte do leão"
+  },
+  {
+   "id": "c3",
+   "en": "Slow and steady wins the race",
+   "pt": "Devagar se vai ao longe"
+  },
+  {
+   "id": "c4",
+   "en": "Cry wolf",
+   "pt": "Dar alarme falso"
+  },
+  {
+   "id": "c5",
+   "en": "Look before you leap",
+   "pt": "Olhe antes de saltar"
+  },
+  {
+   "id": "c6",
+   "en": "A wolf in sheep's clothing",
+   "pt": "Um lobo em pele de cordeiro"
+  },
+  {
+   "id": "c7",
+   "en": "Don't count your chickens",
+   "pt": "Não conte com os pintinhos"
+  },
+  {
+   "id": "c8",
+   "en": "The moral of the story",
+   "pt": "A moral da história"
+  },
+  {
+   "id": "c9",
+   "en": "One good turn deserves another",
+   "pt": "Um bom gesto merece outro"
+  },
+  {
+   "id": "c10",
+   "en": "Outsmart",
+   "pt": "Ser mais esperto que"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "maria",
+   "en": "He says that he didn't want the prize. That's just sour grapes.",
+   "pt": "Ele diz que não queria o prêmio. São só uvas verdes."
+  },
+  {
+   "id": "s2",
+   "who": "gabriel",
+   "en": "The oldest brother always takes the lion's share.",
+   "pt": "O irmão mais velho sempre fica com a parte do leão."
+  },
+  {
+   "id": "s3",
+   "who": "clara",
+   "en": "Read one page a day. Slow and steady wins the race.",
+   "pt": "Leia uma página por dia. Devagar se vai ao longe."
+  },
+  {
+   "id": "s4",
+   "who": "beto",
+   "en": "If you cry wolf every day, nobody will come.",
+   "pt": "Se você der alarme falso todo dia, ninguém virá."
+  },
+  {
+   "id": "s5",
+   "who": "clara",
+   "en": "Read the contract first. Look before you leap.",
+   "pt": "Leia o contrato primeiro. Olhe antes de saltar."
+  },
+  {
+   "id": "s6",
+   "who": "beto",
+   "en": "That kind offer was a wolf in sheep's clothing.",
+   "pt": "Aquela oferta gentil era um lobo em pele de cordeiro."
+  },
+  {
+   "id": "s7",
+   "who": "gabriel",
+   "en": "Don't count your chickens before they hatch.",
+   "pt": "Não conte com os pintinhos antes de saírem do ovo."
+  },
+  {
+   "id": "s8",
+   "who": "davi",
+   "en": "So what is the moral of the story?",
+   "pt": "Então qual é a moral da história?"
+  },
+  {
+   "id": "s9",
+   "who": "maria",
+   "en": "I helped him, and he helped me. One good turn deserves another.",
+   "pt": "Eu o ajudei, e ele me ajudou. Um bom gesto merece outro."
+  },
+  {
+   "id": "s10",
+   "who": "beto",
+   "en": "A small animal can outsmart a big one.",
+   "pt": "Um bicho pequeno pode ser mais esperto que um grande."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O bolo do leão",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "davi",
+     "en": "Dad, I ate the lion's share of the cake.",
+     "pt": "Papai, eu comi a parte do leão do bolo."
+    },
+    {
+     "who": "gabriel",
+     "en": "All of it? That cake was for tomorrow!",
+     "pt": "Tudo? Aquele bolo era para amanhã!"
+    },
+    {
+     "who": "davi",
+     "en": "It wasn't very good anyway.",
+     "pt": "Nem estava muito bom mesmo."
+    },
+    {
+     "who": "maria",
+     "en": "That can't be sour grapes, Davi. It was a lemon cake.",
+     "pt": "Isso não pode ser uvas verdes, Davi. Era bolo de limão."
+    },
+    {
+     "who": "liz",
+     "en": "I'm a wolf in sheep's clothing!",
+     "pt": "Eu sou um lobo em pele de cordeiro!"
+    },
+    {
+     "who": "gabriel",
+     "en": "Liz, that's my winter coat!",
+     "pt": "Liz, esse é o meu casaco de inverno!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O menino da sopa",
+  "lines": [
+   {
+    "who": "maria",
+    "en": "Do you remember the boy who washed dishes here for free?",
+    "pt": "Você se lembra do menino que lavava louça aqui de graça?"
+   },
+   {
+    "who": "gabriel",
+    "en": "The one who ate soup with us every night?",
+    "pt": "Aquele que tomava sopa conosco toda noite?"
+   },
+   {
+    "who": "maria",
+    "en": "Yes. He came in today with a suit and a briefcase.",
+    "pt": "Sim. Ele entrou aqui hoje de terno e pasta."
+   },
+   {
+    "who": "gabriel",
+    "en": "Really? What did he want?",
+    "pt": "É mesmo? O que ele queria?"
+   },
+   {
+    "who": "maria",
+    "en": "He is a lawyer now. He read our contract and didn't charge us anything.",
+    "pt": "Ele é advogado agora. Leu o nosso contrato e não nos cobrou nada."
+   },
+   {
+    "who": "gabriel",
+    "en": "Did you at least give him some soup?",
+    "pt": "Você deu pelo menos uma sopa para ele?"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What did the boy use to do at the restaurant?",
+    "options": [
+     "Wash dishes",
+     "Sell soup",
+     "Sing for the guests"
+    ],
+    "answer": "Wash dishes",
+    "lang": "pt"
+   },
+   {
+    "q": "What is he now?",
+    "options": [
+     "A lawyer",
+     "A cook",
+     "A doctor"
+    ],
+    "answer": "A lawyer",
+    "lang": "pt"
+   },
+   {
+    "q": "How much did he charge them?",
+    "options": [
+     "Nothing",
+     "A lot of money",
+     "Two soups a month"
+    ],
+    "answer": "Nothing",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Espinho e o Leão",
+  "icon": "🦁",
+  "cast": [
+   "maria",
+   "davi",
+   "gabriel"
+  ],
+  "intro": "Roma antiga. Um escravo fugitivo entra numa caverna para dormir. Alguma coisa respira no escuro. Maria conta a história, e Davi segura a coberta.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "maria",
+      "en": "There was a lion in the cave, but it didn't attack him. It held out its paw.",
+      "pt": "Havia um leão na caverna, mas ele não o atacou. Estendeu a pata."
+     },
+     {
+      "who": "davi",
+      "en": "Did it want to say hello?",
+      "pt": "Ele queria cumprimentar?"
+     },
+     {
+      "who": "maria",
+      "en": "There was a long thorn in it, and it was bleeding.",
+      "pt": "Havia um espinho comprido nela, e estava sangrando."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why did the lion hold out its paw?",
+     "options": [
+      "It was hurt",
+      "It was hungry",
+      "It wanted to play"
+     ],
+     "answer": "It was hurt",
+     "lang": "en",
+     "why": "Até o mais forte precisa, um dia, de dedos pequenos."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gabriel",
+      "en": "Many people would have run away.",
+      "pt": "Muita gente teria corrido."
+     },
+     {
+      "who": "maria",
+      "en": "But the man looked at the pain, and he forgot the teeth.",
+      "pt": "Mas o homem olhou para a dor e se esqueceu dos dentes."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Ele tirou o espinho bem devagar. Complete: “One good ___ deserves another.”",
+     "options": [
+      "turn",
+      "tour",
+      "town"
+     ],
+     "answer": "turn",
+     "lang": "en",
+     "why": "“Turn”, aqui, = gesto, favor."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "maria",
+      "en": "Years later, the soldiers found him and took him to the arena.",
+      "pt": "Anos depois, os soldados o encontraram e o levaram para a arena."
+     },
+     {
+      "who": "davi",
+      "en": "With the lions? Oh, no!",
+      "pt": "Com os leões? Ah, não!"
+     },
+     {
+      "who": "maria",
+      "en": "The biggest lion ran toward him, and the whole crowd stood up.",
+      "pt": "O maior leão correu na direção dele, e a multidão inteira se levantou."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que você acha que o leão fez?",
+     "options": [
+      "Deitou-se aos pés dele",
+      "Fugiu da arena",
+      "Atacou os soldados"
+     ],
+     "answer": "Deitou-se aos pés dele",
+     "lang": "pt",
+     "why": "Leões não se esquecem de espinhos."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gabriel",
+      "en": "The emperor wanted to know the secret, and the man told him everything.",
+      "pt": "O imperador quis saber o segredo, e o homem lhe contou tudo."
+     },
+     {
+      "who": "maria",
+      "en": "That night, two friends walked out of the city, and one of them was a lion.",
+      "pt": "Naquela noite, dois amigos saíram andando da cidade, e um deles era um leão."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Who left the city that night?",
+     "options": [
+      "The man and the lion",
+      "The emperor and the man",
+      "Two soldiers"
+     ],
+     "answer": "The man and the lion",
+     "lang": "en",
+     "why": "Nenhum ato de bondade, por menor que seja, é desperdiçado."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "maria",
+  "ask": "I'm writing about old stories. Which one did you love as a child?",
+  "askPt": "Eu estou escrevendo sobre histórias antigas. Qual você amava quando era criança?",
+  "model": "The one about the lion and the mouse.",
+  "modelPt": "A do leão e do rato.",
+  "accept": [
+   "The one about the lion and the mouse.",
+   "The boy who cried wolf.",
+   "The tortoise, ma'am. Slow and steady!",
+   "My grandmother told me one about a fox."
+  ],
+  "turns": [
+   {
+    "ask": "Lovely! And what is the moral of the story?",
+    "askPt": "Que linda! E qual é a moral da história?",
+    "model": "No act of kindness is ever wasted.",
+    "modelPt": "Nenhum ato de bondade é desperdiçado.",
+    "accept": [
+     "No act of kindness is ever wasted.",
+     "Look before you leap.",
+     "Slow and steady wins the race.",
+     "A small friend can be a great friend."
+    ]
+   },
+   {
+    "ask": "Do children still need stories like that?",
+    "askPt": "As crianças ainda precisam de histórias assim?",
+    "model": "Yes. There are still wolves in sheep's clothing.",
+    "modelPt": "Sim. Ainda existem lobos em pele de cordeiro.",
+    "accept": [
+     "Yes. There are still wolves in sheep's clothing.",
+     "More than ever, ma'am.",
+     "Yes, and adults need them, too.",
+     "Of course. I read them to my son."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w126",
+ "tips": [
+  "short_i",
+  "th_voiced",
+  "final_consonant"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que olha para a dor antes de olhar para os dentes.",
+  "presupposition": "Quando ouvir um bicho falar numa história, você vai procurar a moral escondida.",
+  "futurePacing": [
+   "Imagine uma pata enorme estendida para você.",
+   "Com dois dedos, você tira o espinho.",
+   "Perceba que força e delicadeza cabem na mesma mão."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Bichos que ensinam",
+   "objective": "Entender expressões que vieram das fábulas.",
+   "intro": "Quando você concluir esta lição, a raposa, o leão e a tartaruga vão falar inglês com você.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "He didn't win the prize, and now he says that the prize is ugly. What is that?",
+     "options": [
+      "Sour grapes",
+      "The lion's share",
+      "A good turn"
+     ],
+     "answer": "Sour grapes",
+     "explain": "A raposa não alcançou as uvas e disse que estavam verdes.",
+     "speak": "Sour grapes"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "A stranger is very friendly and asks for your bank password. What is he?",
+     "options": [
+      "A wolf in sheep's clothing",
+      "A loyal companion",
+      "A slow and steady worker"
+     ],
+     "answer": "A wolf in sheep's clothing",
+     "explain": "“A wolf in sheep's clothing” = um lobo em pele de cordeiro.",
+     "speak": "A wolf in sheep's clothing"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "A moral da história",
+   "objective": "Tirar a lição e dizê-la numa frase.",
+   "intro": "Quando alguém contar um caso, a moral vai lhe vir pronta, com sotaque americano.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Bichos que viraram expressões",
+     "body": "sour grapes = desprezar o que não se alcançou (A Raposa e as Uvas).\nthe lion's share = a maior parte (O Leão que Reparte a Caça).\ncry wolf = dar alarme falso (O Menino e o Lobo).\nslow and steady wins the race (A Tartaruga e a Lebre).\nturn, aqui, = gesto, favor.",
+     "examples": [
+      "s1",
+      "s3",
+      "s5"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "grapes",
+     "options": [
+      "grapes",
+      "grades",
+      "gates"
+     ],
+     "explain": "“Grapes” = uvas. “Grades” são notas."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "steady",
+     "options": [
+      "steady",
+      "study",
+      "story"
+     ],
+     "explain": "“Steady” = constante. “Study” é estudar."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "leap",
+     "options": [
+      "leap",
+      "leaf",
+      "lip"
+     ],
+     "explain": "“Leap” = saltar. “Leaf” é folha; “lip”, lábio."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O menino da sopa",
+   "objective": "Entender uma conversa inteira só pelo ouvido.",
+   "intro": "Quando você ouvir a conversa pela segunda vez, vai entender muito mais do que imagina.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s7"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O bolo do leão",
+   "objective": "Acompanhar o diálogo e responder no momento certo.",
+   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Falar com clareza, palavra por palavra, e conversar em inglês.",
+   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Leap” tem o I longo: “líip”. Se o I for curto, vira “lip”, lábio.",
+     "tip": "short_i"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Espinho e o Leão",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "You are spending money that you haven't earned yet. What does your grandmother say?",
+     "options": [
+      "Don't count your chickens before they hatch.",
+      "Slow and steady wins the race.",
+      "One good turn deserves another."
+     ],
+     "answer": "Don't count your chickens before they hatch.",
+     "explain": "O ovo ainda não abriu.",
+     "speak": "Don't count your chickens before they hatch."
+    },
+    {
+     "kind": "fill",
+     "ref": "s7",
+     "blank": "chickens",
+     "options": [
+      "chickens",
+      "kitchens",
+      "children"
+     ],
+     "explain": "“Chickens” = galinhas. “Kitchens” são cozinhas!"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s10"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

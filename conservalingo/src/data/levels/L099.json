@@ -1,0 +1,767 @@
+{
+ "id": "L099",
+ "number": 99,
+ "origin": "autoral",
+ "title": "O Peregrino",
+ "grammar": "Linguagem figurada: stand for, as if + passado; metaphor, simile, allegory.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "A heavy burden",
+   "pt": "Um fardo pesado"
+  },
+  {
+   "id": "c2",
+   "en": "Lose your way",
+   "pt": "Perder o caminho"
+  },
+  {
+   "id": "c3",
+   "en": "The narrow path",
+   "pt": "O caminho estreito"
+  },
+  {
+   "id": "c4",
+   "en": "Stand for",
+   "pt": "Representar, simbolizar"
+  },
+  {
+   "id": "c5",
+   "en": "As if",
+   "pt": "Como se"
+  },
+  {
+   "id": "c6",
+   "en": "Set out on a journey",
+   "pt": "Partir numa jornada"
+  },
+  {
+   "id": "c7",
+   "en": "Give in to temptation",
+   "pt": "Ceder à tentação"
+  },
+  {
+   "id": "c8",
+   "en": "A loyal companion",
+   "pt": "Um companheiro leal"
+  },
+  {
+   "id": "c9",
+   "en": "The end of the road",
+   "pt": "O fim da estrada"
+  },
+  {
+   "id": "c10",
+   "en": "Lay it down",
+   "pt": "Deixar no chão"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "beto",
+   "en": "The traveler had a heavy burden on his back.",
+   "pt": "O viajante tinha um fardo pesado nas costas."
+  },
+  {
+   "id": "s2",
+   "who": "clara",
+   "en": "It's easy to lose your way in the dark.",
+   "pt": "É fácil perder o caminho no escuro."
+  },
+  {
+   "id": "s3",
+   "who": "beto",
+   "en": "The narrow path is harder, but it leads home.",
+   "pt": "O caminho estreito é mais difícil, mas leva para casa."
+  },
+  {
+   "id": "s4",
+   "who": "beto",
+   "en": "In this story, the burden can stand for guilt.",
+   "pt": "Nesta história, o fardo pode representar a culpa."
+  },
+  {
+   "id": "s5",
+   "who": "clara",
+   "en": "He ran as if his life depended on it.",
+   "pt": "Ele correu como se a vida dele dependesse disso."
+  },
+  {
+   "id": "s6",
+   "who": "beto",
+   "en": "One morning, he set out on a journey.",
+   "pt": "Certa manhã, ele partiu numa jornada."
+  },
+  {
+   "id": "s7",
+   "who": "clara",
+   "en": "Don't give in to temptation just because you are tired.",
+   "pt": "Não ceda à tentação só porque está cansado."
+  },
+  {
+   "id": "s8",
+   "who": "beto",
+   "en": "Every traveler needs a loyal companion.",
+   "pt": "Todo viajante precisa de um companheiro leal."
+  },
+  {
+   "id": "s9",
+   "who": "clara",
+   "en": "At the end of the road, someone was waiting for him.",
+   "pt": "No fim da estrada, alguém esperava por ele."
+  },
+  {
+   "id": "s10",
+   "who": "beto",
+   "en": "Guilt is heavy. With God's help, you can lay it down.",
+   "pt": "A culpa é pesada. Com a ajuda de Deus, você pode deixá-la no chão."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Onze pedras",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "gael",
+     "en": "Dad, my burden is very heavy today.",
+     "pt": "Papai, o meu fardo está muito pesado hoje."
+    },
+    {
+     "who": "beto",
+     "en": "What are you carrying, little traveler?",
+     "pt": "O que você está carregando, pequeno viajante?"
+    },
+    {
+     "who": "gael",
+     "en": "Two books, one sandwich, and eleven rocks.",
+     "pt": "Dois livros, um sanduíche e onze pedras."
+    },
+    {
+     "who": "clara",
+     "en": "Eleven rocks? Why don't you lay them down?",
+     "pt": "Onze pedras? Por que você não as deixa no chão?"
+    },
+    {
+     "who": "gael",
+     "en": "Because they have names, Mom!",
+     "pt": "Porque elas têm nome, mamãe!"
+    },
+    {
+     "who": "laura",
+     "en": "This one is Bob!",
+     "pt": "Este aqui é o Bob!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O mundo inteiro nas costas",
+  "lines": [
+   {
+    "who": "clara",
+    "en": "A young mother cried in my office today.",
+    "pt": "Uma jovem mãe chorou no meu consultório hoje."
+   },
+   {
+    "who": "beto",
+    "en": "Was her son very sick?",
+    "pt": "O filho dela estava muito doente?"
+   },
+   {
+    "who": "clara",
+    "en": "No, he only had a cold. But she was carrying the whole world.",
+    "pt": "Não, ele só tinha um resfriado. Mas ela carregava o mundo inteiro."
+   },
+   {
+    "who": "beto",
+    "en": "So what did you give her?",
+    "pt": "Então o que você deu a ela?"
+   },
+   {
+    "who": "clara",
+    "en": "A chair, a glass of water, and ten minutes.",
+    "pt": "Uma cadeira, um copo de água e dez minutos."
+   },
+   {
+    "who": "beto",
+    "en": "Some medicine doesn't come in a bottle.",
+    "pt": "Certos remédios não vêm em frasco."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What was wrong with the boy?",
+    "options": [
+     "He had a cold",
+     "He had broken his arm",
+     "He had lost his mother"
+    ],
+    "answer": "He had a cold",
+    "lang": "pt"
+   },
+   {
+    "q": "What does “carrying the whole world” mean here?",
+    "options": [
+     "She was too worried",
+     "She was very strong",
+     "She had too many bags"
+    ],
+    "answer": "She was too worried",
+    "lang": "pt"
+   },
+   {
+    "q": "What did Clara give the mother?",
+    "options": [
+     "Time and attention",
+     "A long list of pills",
+     "Some money"
+    ],
+    "answer": "Time and attention",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Livro que Saiu da Prisão",
+  "icon": "📖",
+  "cast": [
+   "beto",
+   "gael",
+   "clara"
+  ],
+  "intro": "Inglaterra, 1660. John Bunyan, um consertador de panelas que prega sem licença, é preso. Se prometer calar-se, volta para casa. Beto conta a história.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "He had four children, and the oldest one was a blind girl named Mary.",
+      "pt": "Ele tinha quatro filhos, e a mais velha era uma menina cega chamada Mary."
+     },
+     {
+      "who": "gael",
+      "en": "So he promised to be quiet, right?",
+      "pt": "Então ele prometeu ficar calado, não foi?"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que você acha que ele respondeu ao juiz?",
+     "options": [
+      "Se eu sair hoje, vou pregar de novo amanhã.",
+      "Prometo nunca mais falar de Deus.",
+      "Quero uma cela maior."
+     ],
+     "answer": "Se eu sair hoje, vou pregar de novo amanhã.",
+     "lang": "pt",
+     "why": "Passou doze anos preso."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "In prison, he made shoelaces to feed his family.",
+      "pt": "Na prisão, ele fazia cadarços para sustentar a família."
+     },
+     {
+      "who": "clara",
+      "en": "And he wrote about a man with a heavy burden on his back.",
+      "pt": "E escrevia sobre um homem com um fardo pesado nas costas."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What did Bunyan do in prison?",
+     "options": [
+      "He worked and wrote",
+      "He slept all day",
+      "He painted the walls"
+     ],
+     "answer": "He worked and wrote",
+     "lang": "en",
+     "why": "As mãos faziam cadarços. A cabeça fazia uma estrada."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "The man leaves his city and looks for a small, narrow gate.",
+      "pt": "O homem deixa a sua cidade e procura uma porta pequena e estreita."
+     },
+     {
+      "who": "gael",
+      "en": "And what happens to his burden, Dad?",
+      "pt": "E o que acontece com o fardo dele, papai?"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Ao pé de uma cruz, as cordas se soltam, e o fardo rola para longe. Complete: “He cried ___ if he were a child again.”",
+     "options": [
+      "as",
+      "so",
+      "but"
+     ],
+     "answer": "as",
+     "lang": "en",
+     "why": "“As if” = como se."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "clara",
+      "en": "That book came out of a prison, and people have never stopped reading it.",
+      "pt": "Esse livro saiu de uma prisão, e as pessoas nunca pararam de lê-lo."
+     },
+     {
+      "who": "beto",
+      "en": "And the judge's name? Almost nobody remembers it.",
+      "pt": "E o nome do juiz? Quase ninguém se lembra."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What traveled around the world?",
+     "options": [
+      "The prisoner's book",
+      "The judge's letter",
+      "The shoelaces"
+     ],
+     "answer": "The prisoner's book",
+     "lang": "en",
+     "why": "Prenderam o homem. “O Peregrino” foi parar em mais de duzentas línguas."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "beto",
+  "ask": "You look tired, my friend. What are you carrying?",
+  "askPt": "Você parece cansado, meu amigo. O que está carregando?",
+  "model": "A heavy burden, sir. I made a mistake years ago.",
+  "modelPt": "Um fardo pesado, senhor. Eu cometi um erro anos atrás.",
+  "accept": [
+   "A heavy burden, sir. I made a mistake years ago.",
+   "I have lost my way.",
+   "I'm worried about my son.",
+   "Nothing, thank you. I'm just tired."
+  ],
+  "turns": [
+   {
+    "ask": "Have you talked to anybody about it?",
+    "askPt": "Você já conversou com alguém sobre isso?",
+    "model": "No. I acted as if everything were fine.",
+    "modelPt": "Não. Eu agi como se tudo estivesse bem.",
+    "accept": [
+     "No. I acted as if everything were fine.",
+     "Yes, with a loyal companion.",
+     "Not yet, sir.",
+     "Only with God."
+    ]
+   },
+   {
+    "ask": "That's a good beginning. What is your next step?",
+    "askPt": "É um bom começo. Qual é o seu próximo passo?",
+    "model": "I will ask for forgiveness and lay it down.",
+    "modelPt": "Eu vou pedir perdão e deixar isso no chão.",
+    "accept": [
+     "I will ask for forgiveness and lay it down.",
+     "I'll go back to the narrow path.",
+     "I'll call him tonight.",
+     "I'm going to set out again tomorrow."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w125",
+ "tips": [
+  "r_sound",
+  "schwa",
+  "final_consonant"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que segue pelo caminho estreito sem perder a alegria.",
+  "presupposition": "Quando algo pesar nas suas costas, uma pergunta vai aparecer: “Can I lay it down?”",
+  "futurePacing": [
+   "Imagine uma mochila que você carrega há anos.",
+   "Um nó se solta, e depois o outro.",
+   "Perceba como as costas se lembram de ficar retas."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "O fardo e a estrada",
+   "objective": "Falar da vida como quem conta uma viagem.",
+   "intro": "Quando você concluir esta lição, vai entender em inglês o que as palavras dizem por baixo.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "In a poem, “winter” means a sad time. What is “winter” in that poem?",
+     "options": [
+      "A metaphor",
+      "A weather forecast",
+      "A spelling mistake"
+     ],
+     "answer": "A metaphor",
+     "explain": "O inverno representa a tristeza: “it stands for sadness”.",
+     "speak": "A metaphor"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "He isn't a king, but he behaves like one. How do you say that?",
+     "options": [
+      "He acts as if he were a king.",
+      "He acts because he is a king.",
+      "He acts if a king."
+     ],
+     "answer": "He acts as if he were a king.",
+     "explain": "“As if” + passado = como se.",
+     "speak": "He acts as if he were a king."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Como se",
+   "objective": "Usar imagens para dizer o que é difícil.",
+   "intro": "Quando faltar uma palavra exata, uma imagem vai chegar no lugar dela.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Quando uma coisa fala de outra",
+     "body": "stand for = representar: The burden stands for guilt.\nas if + passado = como se: He acts as if he were a king.\nmetaphor = metáfora: life is a road. simile = comparação: life is like a road.\nallegory = alegoria: uma história inteira em que cada coisa representa outra.",
+     "examples": [
+      "s1",
+      "s5",
+      "s3"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "burden",
+     "options": [
+      "burden",
+      "burger",
+      "border"
+     ],
+     "explain": "“Burden” = fardo. “Burger” é hambúrguer!"
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "as if",
+     "options": [
+      "as if",
+      "what if",
+      "only if"
+     ],
+     "explain": "“As if” = como se."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "narrow",
+     "options": [
+      "narrow",
+      "arrow",
+      "sorrow"
+     ],
+     "explain": "“Narrow” = estreito. “Arrow” é flecha."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O mundo inteiro nas costas",
+   "objective": "Achar os detalhes importantes sem ler nada.",
+   "intro": "Quando você fechar os olhos e ouvir, vai perceber que já separa cada palavra.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s8"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Onze pedras",
+   "objective": "Usar as novas expressões dentro de um diálogo real.",
+   "intro": "Quando você chegar à última fala, estas pessoas já vão parecer vizinhas suas.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Dizer as frases do nível em voz alta, sem ler por letras.",
+   "intro": "Quando você imitar a música da frase, e não só as palavras, vai soar muito mais natural.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Burden” tem a língua enrolada no começo e quase nada no fim: “BÂR-dn”.",
+     "tip": "r_sound"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Livro que Saiu da Prisão",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "A friend still feels guilty about something that was forgiven years ago. What do you tell him?",
+     "options": [
+      "You can lay it down now.",
+      "You can lie down now.",
+      "You can carry mine, too."
+     ],
+     "answer": "You can lay it down now.",
+     "explain": "“Lay it down” = deixar no chão. “Lie down” é deitar-se.",
+     "speak": "You can lay it down now."
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "companion",
+     "options": [
+      "companion",
+      "company",
+      "campaign"
+     ],
+     "explain": "“Companion” = companheiro. “Company” é empresa ou companhia."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s9"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

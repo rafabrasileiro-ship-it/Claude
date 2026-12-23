@@ -1,0 +1,767 @@
+{
+ "id": "L073",
+ "number": 73,
+ "origin": "autoral",
+ "title": "Gestão de Recursos",
+ "grammar": "Recursos: run out of, how much is left, can't afford; too much × too many.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Run out of",
+   "pt": "Ficar sem"
+  },
+  {
+   "id": "c2",
+   "en": "Save water",
+   "pt": "Economizar água"
+  },
+  {
+   "id": "c3",
+   "en": "Keep track of",
+   "pt": "Acompanhar de perto"
+  },
+  {
+   "id": "c4",
+   "en": "Make the most of",
+   "pt": "Aproveitar ao máximo"
+  },
+  {
+   "id": "c5",
+   "en": "How much is left?",
+   "pt": "Quanto resta?"
+  },
+  {
+   "id": "c6",
+   "en": "Cut costs",
+   "pt": "Cortar custos"
+  },
+  {
+   "id": "c7",
+   "en": "We can't afford it",
+   "pt": "Não temos como pagar"
+  },
+  {
+   "id": "c8",
+   "en": "On average",
+   "pt": "Em média"
+  },
+  {
+   "id": "c9",
+   "en": "Put aside",
+   "pt": "Separar, reservar"
+  },
+  {
+   "id": "c10",
+   "en": "Waste nothing",
+   "pt": "Não desperdiçar nada"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "flavia",
+   "en": "We will run out of feed by Friday.",
+   "pt": "Nós vamos ficar sem ração até sexta."
+  },
+  {
+   "id": "s2",
+   "who": "rafael",
+   "en": "Every farm has to save water.",
+   "pt": "Toda fazenda tem que economizar água."
+  },
+  {
+   "id": "s3",
+   "who": "flavia",
+   "en": "I keep track of every bag of seed.",
+   "pt": "Eu acompanho de perto cada saco de sementes."
+  },
+  {
+   "id": "s4",
+   "who": "rafael",
+   "en": "Let's make the most of this rain.",
+   "pt": "Vamos aproveitar ao máximo esta chuva."
+  },
+  {
+   "id": "s5",
+   "who": "noah",
+   "en": "How much is left in the tank?",
+   "pt": "Quanto resta no tanque?"
+  },
+  {
+   "id": "s6",
+   "who": "flavia",
+   "en": "We need to cut costs, but not quality.",
+   "pt": "Precisamos cortar custos, mas não qualidade."
+  },
+  {
+   "id": "s7",
+   "who": "rafael",
+   "en": "The red tractor is beautiful, but we can't afford it.",
+   "pt": "O trator vermelho é lindo, mas não temos como pagar."
+  },
+  {
+   "id": "s8",
+   "who": "flavia",
+   "en": "On average, each cow gives twenty liters a day.",
+   "pt": "Em média, cada vaca dá vinte litros por dia."
+  },
+  {
+   "id": "s9",
+   "who": "rafael",
+   "en": "We put aside the best seeds for next year.",
+   "pt": "Nós separamos as melhores sementes para o ano que vem."
+  },
+  {
+   "id": "s10",
+   "who": "flavia",
+   "en": "On our farm, we waste nothing.",
+   "pt": "Na nossa fazenda, não desperdiçamos nada."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "A trigésima primeira galinha",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "noah",
+     "en": "Mom, I counted the chickens. There are thirty-one.",
+     "pt": "Mamãe, eu contei as galinhas. São trinta e uma."
+    },
+    {
+     "who": "flavia",
+     "en": "That's strange. We only have thirty.",
+     "pt": "Que estranho. Nós só temos trinta."
+    },
+    {
+     "who": "noah",
+     "en": "Then I counted Antonella, too.",
+     "pt": "Então eu contei a Antonella também."
+    },
+    {
+     "who": "antonella",
+     "en": "I am a chicken!",
+     "pt": "Eu sou uma galinha!"
+    },
+    {
+     "who": "rafael",
+     "en": "On average, how many eggs does she lay a day?",
+     "pt": "Em média, quantos ovos ela bota por dia?"
+    },
+    {
+     "who": "flavia",
+     "en": "None. But she eats for three!",
+     "pt": "Nenhum. Mas come por três!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "A grama mais verde",
+  "lines": [
+   {
+    "who": "flavia",
+    "en": "The tank was full yesterday. Now it's half empty.",
+    "pt": "O tanque estava cheio ontem. Agora está pela metade."
+   },
+   {
+    "who": "rafael",
+    "en": "Cows don't drink that much at night.",
+    "pt": "Vacas não bebem tanto assim à noite."
+   },
+   {
+    "who": "flavia",
+    "en": "Then the water is going somewhere else.",
+    "pt": "Então a água está indo para outro lugar."
+   },
+   {
+    "who": "rafael",
+    "en": "Look over there. The grass is green in only one place.",
+    "pt": "Olhe ali. A grama está verde num lugar só."
+   },
+   {
+    "who": "flavia",
+    "en": "The pipe is broken, right under that grass!",
+    "pt": "O cano está quebrado, bem embaixo daquela grama!"
+   },
+   {
+    "who": "rafael",
+    "en": "The grass knew before we did.",
+    "pt": "A grama soube antes de nós."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What is the problem with the tank?",
+    "options": [
+     "It is losing water",
+     "It is too small",
+     "It is too full"
+    ],
+    "answer": "It is losing water",
+    "lang": "pt"
+   },
+   {
+    "q": "How did Rafael find the broken pipe?",
+    "options": [
+     "He noticed the green grass",
+     "He heard the water",
+     "He asked a neighbor"
+    ],
+    "answer": "He noticed the green grass",
+    "lang": "pt"
+   },
+   {
+    "q": "When did the water disappear?",
+    "options": [
+     "During the night",
+     "At lunchtime",
+     "Last week"
+    ],
+    "answer": "During the night",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Vaca Número Doze",
+  "icon": "🐄",
+  "cast": [
+   "flavia",
+   "rafael",
+   "noah"
+  ],
+  "intro": "O relatório do mês chegou. Uma vaca está dando a metade do leite, e vaca que não produz costuma ser vendida.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "flavia",
+      "en": "Look at this report. Number twelve gives half the milk now.",
+      "pt": "Olhe este relatório. A número doze está dando metade do leite agora."
+     },
+     {
+      "who": "rafael",
+      "en": "Star? She was our best cow!",
+      "pt": "A Estrela? Ela era a nossa melhor vaca!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What does the report say?",
+     "options": [
+      "One cow gives less milk",
+      "The cows are hungry",
+      "The farm has been sold"
+     ],
+     "answer": "One cow gives less milk",
+     "lang": "en",
+     "why": "Um número diz o que aconteceu. Ainda não diz por quê."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "noah",
+      "en": "Dad, please don't sell her!",
+      "pt": "Papai, por favor, não venda a Estrela!"
+     },
+     {
+      "who": "rafael",
+      "en": "Paper doesn't tell the whole story. Let's go and see her.",
+      "pt": "O papel não conta a história toda. Vamos lá ver a vaca."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Rafael conhece cada animal pelo nome. Complete: “A good farmer keeps ___ of his animals.”",
+     "options": [
+      "track",
+      "trick",
+      "truck"
+     ],
+     "answer": "track",
+     "lang": "en",
+     "why": "“Keep track of” = acompanhar de perto. “Truck” é caminhão; “trick”, truque."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "flavia",
+      "en": "It's midnight, and she isn't sleeping. Who is that next to her?",
+      "pt": "É meia-noite, e ela não está dormindo. Quem é aquele ao lado dela?"
+     },
+     {
+      "who": "noah",
+      "en": "It's the little calf that lost his mother!",
+      "pt": "É o bezerrinho que perdeu a mãe!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Where was the milk going?",
+     "options": [
+      "To a calf with no mother",
+      "To the neighbor's house",
+      "Into the river"
+     ],
+     "answer": "To a calf with no mother",
+     "lang": "en",
+     "why": "Estrela tinha adotado o órfão. Ninguém tinha mandado."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "rafael",
+      "en": "She was feeding him in secret, and we almost sold her.",
+      "pt": "Ela o alimentava em segredo, e nós quase a vendemos."
+     },
+     {
+      "who": "flavia",
+      "en": "I'll write it in the report: “Number twelve is a mother.”",
+      "pt": "Vou escrever no relatório: “A número doze é mãe.”"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que a família aprendeu com a número doze?",
+     "options": [
+      "Que é preciso ver de perto antes de decidir",
+      "Que relatório não serve para nada",
+      "Que vaca dorme pouco"
+     ],
+     "answer": "Que é preciso ver de perto antes de decidir",
+     "lang": "pt",
+     "why": "O número abre a pergunta. Os olhos trazem a resposta."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "flavia",
+  "ask": "Good morning! I need a report on the farm. How is the water?",
+  "askPt": "Bom dia! Eu preciso de um relatório da fazenda. Como está a água?",
+  "model": "We have water for ten more days.",
+  "modelPt": "Temos água para mais dez dias.",
+  "accept": [
+   "We have water for ten more days.",
+   "The tank is half full.",
+   "We're running out of water.",
+   "There's a lot left, ma'am."
+  ],
+  "turns": [
+   {
+    "ask": "And what can we do to save it?",
+    "askPt": "E o que podemos fazer para economizá-la?",
+    "model": "We can fix the pipe today.",
+    "modelPt": "Podemos consertar o cano hoje.",
+    "accept": [
+     "We can fix the pipe today.",
+     "We can use rain water.",
+     "We can water the plants at night.",
+     "We have to waste nothing."
+    ]
+   },
+   {
+    "ask": "Good thinking. Can we buy a new tank?",
+    "askPt": "Bem pensado. Podemos comprar um tanque novo?",
+    "model": "Not now. We can't afford it yet.",
+    "modelPt": "Agora não. Ainda não temos como pagar.",
+    "accept": [
+     "Not now. We can't afford it yet.",
+     "Let's put some money aside first.",
+     "Yes, if we cut costs.",
+     "Let's make the most of the old one."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w109",
+ "tips": [
+  "final_consonant",
+  "s_cluster",
+  "schwa"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que vai ver de perto antes de decidir.",
+  "presupposition": "Quando um número chegar às suas mãos, uma pergunta vai surgir: “What is the whole story?”",
+  "futurePacing": [
+   "Imagine um lugar seu em que nada se perde.",
+   "Veja cada coisa guardada, cada coisa com o seu uso.",
+   "Perceba a calma de quem sabe o que tem."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Quanto resta?",
+   "objective": "Falar de água, de estoque e de dinheiro.",
+   "intro": "Quando você concluir esta lição, vai conseguir avisar que algo está acabando antes que acabe.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "The tank is almost empty. What do you say?",
+     "options": [
+      "We're running out of water.",
+      "We're running away from water.",
+      "We're running into the water."
+     ],
+     "answer": "We're running out of water.",
+     "explain": "“Run out of” = ficar sem.",
+     "speak": "We're running out of water."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Your partner wants a very expensive tractor. What do you say?",
+     "options": [
+      "We can't afford it.",
+      "We can't avoid it.",
+      "We can't offer it."
+     ],
+     "answer": "We can't afford it.",
+     "explain": "“Afford” = ter como pagar. “Avoid” é evitar.",
+     "speak": "We can't afford it."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Nada se perde",
+   "objective": "Economizar e separar para depois.",
+   "intro": "Quando você disser “we waste nothing”, vai soar como alguém que cuida.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Quanto temos, quanto falta",
+     "body": "run out of = ficar sem: We ran out of milk.\n… left = o que restou: There are two bags left.\ntoo much + o que não se conta; too many + o que se conta: too much water, too many cows.\ncan't afford = não ter como pagar: We can't afford a new truck.",
+     "examples": [
+      "s1",
+      "s5",
+      "s9"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "out",
+     "options": [
+      "out",
+      "off",
+      "away"
+     ],
+     "explain": "“Run out of” = ficar sem."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "left",
+     "options": [
+      "left",
+      "right",
+      "last"
+     ],
+     "explain": "Aqui “left” não é esquerda: é “o que restou”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "aside",
+     "options": [
+      "aside",
+      "beside",
+      "behind"
+     ],
+     "explain": "“Put aside” = separar, reservar."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "A grama mais verde",
+   "objective": "Captar quem fala, o que acontece e por quê.",
+   "intro": "Quando você relaxar e só escutar, vai notar que o sentido chega antes da tradução.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "A trigésima primeira galinha",
+   "objective": "Prever a próxima fala, como numa conversa de verdade.",
+   "intro": "Quando você adivinhar a resposta antes de ela aparecer, vai saber que já pensa em inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Ganhar firmeza na dicção e responder de viva voz.",
+   "intro": "Quando você falar devagar e com calma, vai notar que a clareza vem sozinha.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Costs” termina em três consoantes: “cósts”. Não coloque um “i” no meio nem engula o final.",
+     "tip": "final_consonant"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Vaca Número Doze",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "How do you say “em média”?",
+     "options": [
+      "On average",
+      "At average",
+      "In average"
+     ],
+     "answer": "On average",
+     "explain": "Em inglês, a média pede “on”: “on average”.",
+     "speak": "On average"
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "most",
+     "options": [
+      "most",
+      "many",
+      "must"
+     ],
+     "explain": "“Make the most of” = aproveitar ao máximo."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    },
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s9"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,439 @@
+# Bloco 73–78: Campo, tecnologia e planejamento; future continuous, relatórios, conectores de plano (Flávia, Rafael, Noah, Antonella) — B1
+
+=== 73 | w109 | final_consonant s_cluster schwa
+G Recursos: run out of, how much is left, can't afford; too much × too many.
+c Run out of | Ficar sem
+c Save water | Economizar água
+c Keep track of | Acompanhar de perto
+c Make the most of | Aproveitar ao máximo
+c How much is left? | Quanto resta?
+c Cut costs | Cortar custos
+c We can't afford it | Não temos como pagar
+c On average | Em média
+c Put aside | Separar, reservar
+c Waste nothing | Não desperdiçar nada
+s flavia We will run out of feed by Friday. | Nós vamos ficar sem ração até sexta.
+s rafael Every farm has to save water. | Toda fazenda tem que economizar água.
+s flavia I keep track of every bag of seed. | Eu acompanho de perto cada saco de sementes.
+s rafael Let's make the most of this rain. | Vamos aproveitar ao máximo esta chuva.
+s noah How much is left in the tank? | Quanto resta no tanque?
+s flavia We need to cut costs, but not quality. | Precisamos cortar custos, mas não qualidade.
+s rafael The red tractor is beautiful, but we can't afford it. | O trator vermelho é lindo, mas não temos como pagar.
+s flavia On average, each cow gives twenty liters a day. | Em média, cada vaca dá vinte litros por dia.
+s rafael We put aside the best seeds for next year. | Nós separamos as melhores sementes para o ano que vem.
+s flavia On our farm, we waste nothing. | Na nossa fazenda, não desperdiçamos nada.
+N Quanto temos, quanto falta | run out of = ficar sem: We ran out of milk. // … left = o que restou: There are two bags left. // too much + o que não se conta; too many + o que se conta: too much water, too many cows. // can't afford = não ter como pagar: We can't afford a new truck.
+f 1 out / off / away | “Run out of” = ficar sem.
+f 5 left / right / last | Aqui “left” não é esquerda: é “o que restou”.
+f 9 aside / beside / behind | “Put aside” = separar, reservar.
+f 4 most / many / must | “Make the most of” = aproveitar ao máximo.
+x The tank is almost empty. What do you say? | *We're running out of water. | We're running away from water. | We're running into the water. | “Run out of” = ficar sem.
+x Your partner wants a very expensive tractor. What do you say? | *We can't afford it. | We can't avoid it. | We can't offer it. | “Afford” = ter como pagar. “Avoid” é evitar.
+x How do you say “em média”? | *On average | At average | In average | Em inglês, a média pede “on”: “on average”.
+P “Costs” termina em três consoantes: “cósts”. Não coloque um “i” no meio nem engula o final. | final_consonant
+T1 Quanto resta? | Falar de água, de estoque e de dinheiro. | Quando você concluir esta lição, vai conseguir avisar que algo está acabando antes que acabe.
+T2 Nada se perde | Economizar e separar para depois. | Quando você disser “we waste nothing”, vai soar como alguém que cuida.
+D A trigésima primeira galinha
+noah: Mom, I counted the chickens. There are thirty-one. | Mamãe, eu contei as galinhas. São trinta e uma.
+flavia: That's strange. We only have thirty. | Que estranho. Nós só temos trinta.
+noah: Then I counted Antonella, too. | Então eu contei a Antonella também.
+antonella: I am a chicken! | Eu sou uma galinha!
+rafael: On average, how many eggs does she lay a day? | Em média, quantos ovos ela bota por dia?
+flavia: None. But she eats for three! | Nenhum. Mas come por três!
+L A grama mais verde
+flavia: The tank was full yesterday. Now it's half empty. | O tanque estava cheio ontem. Agora está pela metade.
+rafael: Cows don't drink that much at night. | Vacas não bebem tanto assim à noite.
+flavia: Then the water is going somewhere else. | Então a água está indo para outro lugar.
+rafael: Look over there. The grass is green in only one place. | Olhe ali. A grama está verde num lugar só.
+flavia: The pipe is broken, right under that grass! | O cano está quebrado, bem embaixo daquela grama!
+rafael: The grass knew before we did. | A grama soube antes de nós.
+? What is the problem with the tank? | *It is losing water | It is too small | It is too full
+? How did Rafael find the broken pipe? | *He noticed the green grass | He heard the water | He asked a neighbor
+? When did the water disappear? | *During the night | At lunchtime | Last week
+H 🐄 A Vaca Número Doze | O relatório do mês chegou. Uma vaca está dando a metade do leite, e vaca que não produz costuma ser vendida.
+flavia: Look at this report. Number twelve gives half the milk now. | Olhe este relatório. A número doze está dando metade do leite agora.
+rafael: Star? She was our best cow! | A Estrela? Ela era a nossa melhor vaca!
+!de What does the report say? | *One cow gives less milk | The cows are hungry | The farm has been sold | Um número diz o que aconteceu. Ainda não diz por quê.
+noah: Dad, please don't sell her! | Papai, por favor, não venda a Estrela!
+rafael: Paper doesn't tell the whole story. Let's go and see her. | O papel não conta a história toda. Vamos lá ver a vaca.
+!ce Rafael conhece cada animal pelo nome. Complete: “A good farmer keeps ___ of his animals.” | *track | trick | truck | “Keep track of” = acompanhar de perto. “Truck” é caminhão; “trick”, truque.
+flavia: It's midnight, and she isn't sleeping. Who is that next to her? | É meia-noite, e ela não está dormindo. Quem é aquele ao lado dela?
+noah: It's the little calf that lost his mother! | É o bezerrinho que perdeu a mãe!
+!de Where was the milk going? | *To a calf with no mother | To the neighbor's house | Into the river | Estrela tinha adotado o órfão. Ninguém tinha mandado.
+rafael: She was feeding him in secret, and we almost sold her. | Ela o alimentava em segredo, e nós quase a vendemos.
+flavia: I'll write it in the report: “Number twelve is a mother.” | Vou escrever no relatório: “A número doze é mãe.”
+!m O que a família aprendeu com a número doze? | *Que é preciso ver de perto antes de decidir | Que relatório não serve para nada | Que vaca dorme pouco | O número abre a pergunta. Os olhos trazem a resposta.
+R flavia Good morning! I need a report on the farm. How is the water? | Bom dia! Eu preciso de um relatório da fazenda. Como está a água?
+> We have water for ten more days. | Temos água para mais dez dias. | The tank is half full. ; We're running out of water. ; There's a lot left, ma'am.
++ And what can we do to save it? | E o que podemos fazer para economizá-la?
+> We can fix the pipe today. | Podemos consertar o cano hoje. | We can use rain water. ; We can water the plants at night. ; We have to waste nothing.
++ Good thinking. Can we buy a new tank? | Bem pensado. Podemos comprar um tanque novo?
+> Not now. We can't afford it yet. | Agora não. Ainda não temos como pagar. | Let's put some money aside first. ; Yes, if we cut costs. ; Let's make the most of the old one.
+I Você é o tipo de pessoa que vai ver de perto antes de decidir.
+J Quando um número chegar às suas mãos, uma pergunta vai surgir: “What is the whole story?”
+F Imagine um lugar seu em que nada se perde. | Veja cada coisa guardada, cada coisa com o seu uso. | Perceba a calma de quem sabe o que tem.
+
+=== 74 | w110 | r_sound final_l final_consonant
+G Future continuous: will be + verbo com -ing; this time tomorrow; by the ton.
+c We'll be harvesting | Nós vamos estar colhendo
+c This time tomorrow | Amanhã a esta hora
+c From field to table | Do campo à mesa
+c A good crop | Uma boa safra
+c Feed the world | Alimentar o mundo
+c Market price | Preço de mercado
+c By the ton | Por tonelada
+c A family farm | Uma fazenda de família
+c Meet the deadline | Cumprir o prazo
+c Get your hands dirty | Pôr a mão na massa
+s rafael This time tomorrow, we'll be harvesting corn. | Amanhã a esta hora, nós vamos estar colhendo milho.
+s flavia From field to table, bread is a long story. | Do campo à mesa, o pão é uma longa história.
+s rafael Thank God, we had a good crop this year. | Graças a Deus, tivemos uma boa safra este ano.
+s flavia Farmers feed the world before sunrise. | Os agricultores alimentam o mundo antes de o sol nascer.
+s flavia I check the market price every morning. | Eu confiro o preço de mercado toda manhã.
+s rafael We sell soybeans by the ton. | Nós vendemos soja por tonelada.
+s flavia At noon, the trucks will be leaving. | Ao meio-dia, os caminhões vão estar saindo.
+s noah Will you be working on Saturday, Dad? | O senhor vai estar trabalhando no sábado, papai?
+s rafael This has been a family farm for a hundred years. | Esta é uma fazenda de família há cem anos.
+s rafael If you want to learn, get your hands dirty. | Se você quer aprender, ponha a mão na massa.
+N Vai estar acontecendo | will be + verbo com -ing = ação em andamento num momento futuro: At six, I'll be driving. // This time tomorrow = amanhã a esta hora. // Pergunta educada sobre planos: Will you be staying for dinner? // by the ton, by the hour = por tonelada, por hora.
+f 1 be harvesting / harvesting / be harvest | will + be + verbo com -ing.
+f 6 by / for / at | “By the ton” = por tonelada.
+f 5 price / prize / press | “Price” = preço. “Prize” é prêmio.
+f 2 field / filled / feel | “Field” = campo. “Filled” é preenchido.
+x A friend asks, “Can we talk at six?” You have a class at that time. What do you say? | *At six, I'll be studying. | At six, I'll studying. | At six, I be studying. | will + be + verbo com -ing.
+x Which sentence is about a farm? | *We had a good crop this year. | We had a good cup this year. | We had a good cap this year. | “Crop” = safra, lavoura.
+x You want to learn how to bake bread. What does the baker say? | *Get your hands dirty! | Keep your hands in your pockets! | Watch from outside! | “Get your hands dirty” = pôr a mão na massa.
+P “World” pede calma: enrole a língua no R e só depois faça o L. “Uârld.” | r_sound
+T1 Amanhã a esta hora | Falar do que vai estar acontecendo. | Quando você concluir esta lição, vai enxergar o amanhã em movimento, e em inglês.
+T2 Do campo à mesa | Falar de safra, de preço e de prazo. | Quando você se sentar à mesa, vai saber contar de onde veio o pão.
+D Vende-se um irmão
+noah: Mom, what will you be doing this time tomorrow? | Mamãe, o que a senhora vai estar fazendo amanhã a esta hora?
+flavia: I'll be selling corn by the ton. Why? | Vou estar vendendo milho por tonelada. Por quê?
+noah: I want to sell Antonella's toys by the ton. | Eu quero vender os brinquedos da Antonella por tonelada.
+antonella: And I want to sell Noah! | E eu quero vender o Noah!
+rafael: What is the market price for a brother? | Qual é o preço de mercado de um irmão?
+antonella: One chocolate! | Um chocolate!
+L O navio de sexta
+flavia: The ship leaves on Friday night. | O navio sai na sexta à noite.
+rafael: Then our last truck has to leave here on Thursday. | Então o nosso último caminhão tem que sair daqui na quinta.
+flavia: Can we meet the deadline? | Nós conseguimos cumprir o prazo?
+rafael: If the weather is good, we'll be harvesting until midnight. | Se o tempo ajudar, vamos estar colhendo até a meia-noite.
+flavia: I'll bring coffee and sandwiches to the field. | Eu levo café e sanduíches para a lavoura.
+rafael: And I'll bring the stars. They're free. | E eu levo as estrelas. São de graça.
+? When does the ship leave? | *On Friday night | On Thursday night | On Friday morning
+? How late will they be working? | *Until midnight | Until noon | Until sunrise
+? What will Flávia bring? | *Coffee and sandwiches | Water and stars | One more truck
+H 🥾 A Mesa Vazia | Dia das Profissões na escola de Noah. Já falaram um piloto e um dentista. Então entra Rafael, direto da lavoura, com barro nas botas.
+noah: Dad, your boots are dirty, and everybody is laughing. | Papai, as suas botas estão sujas, e está todo mundo rindo.
+rafael: That's all right, son. May I use your lunch table? | Não faz mal, filho. Posso usar a mesa do lanche de vocês?
+!de Why are the children laughing? | *Rafael has dirty boots | Rafael told a joke | The table is broken | Eles viram o barro. Ainda não viram de onde ele veio.
+rafael: Here we have bread, milk, and fruit. Now, take away the farmer. | Aqui nós temos pão, leite e frutas. Agora, tirem o agricultor.
+noah: He is taking away the bread. Now the milk, too! | Ele está tirando o pão. Agora o leite também!
+!de What is Rafael showing them? | *All food comes from somebody's work | Bread is bad for children | Lunch is over | Ele tirava uma coisa de cada vez, sem pressa nenhuma.
+rafael: Even your shirts were white flowers in a field last year. | Até as camisas de vocês eram flores brancas num campo no ano passado.
+noah: Cotton! So nobody here would have a shirt! | Algodão! Então ninguém aqui teria camisa!
+!ce A mesa está vazia, e a sala, em silêncio. Complete: “From ___ to table, somebody works for you.” | *field | filled | feel | “From field to table” = do campo à mesa.
+flavia: So, my love, how was it? Did they like you? | E então, meu amor, como foi? Gostaram de você?
+rafael: One boy asked if he could touch my boots. | Um menino perguntou se podia tocar nas minhas botas.
+!m O que mudou o olhar das crianças? | *Ver o trabalho que existe por trás da comida | Ver um trator de perto | Ganhar um lanche a mais | O barro era o mesmo. Os olhos é que eram outros.
+R rafael Welcome to the farm! What would you like to know? | Bem-vindo à fazenda! O que você gostaria de saber?
+> What will you be doing tomorrow? | O que o senhor vai estar fazendo amanhã? | What do you grow here? ; How big is the farm? ; Do you sell corn by the ton?
++ We'll be harvesting soybeans all day. Do you want to join us? | Vamos estar colhendo soja o dia todo. Quer se juntar a nós?
+> Of course! I want to get my hands dirty. | Claro! Eu quero pôr a mão na massa. | Yes, sir! ; What time do you start? ; I'd love to, but I'll be working.
++ We start at five in the morning. Is that all right? | Nós começamos às cinco da manhã. Tudo bem?
+> No problem. I'll be waiting at the gate. | Sem problema. Vou estar esperando no portão. | That's early! But yes. ; I'll bring the coffee. ; Yes, sir. See you tomorrow.
+I Você é o tipo de pessoa que enxerga as mãos por trás do prato.
+J Na próxima refeição, um pensamento vai chegar antes do garfo: “From field to table.”
+F Imagine uma mesa farta. | Siga o pão de volta: a padaria, o caminhão, o trigo, o campo. | Perceba quantas mãos trabalharam por você.
+
+=== 75 | w30 | j_dg schwa final_consonant
+G Relatórios: according to, up by, down by, the data shows; figure out.
+c According to the report | De acordo com o relatório
+c Take a closer look | Olhar mais de perto
+c Up by ten percent | Dez por cento a mais
+c Solve the problem | Resolver o problema
+c It works like this | Funciona assim
+c Set it up | Instalar, montar
+c Figure out | Descobrir, entender
+c The data shows | Os dados mostram
+c In real time | Em tempo real
+c Use it wisely | Usar com sabedoria
+s flavia According to the report, the soil is dry. | De acordo com o relatório, o solo está seco.
+s rafael The drone saw something. Let's take a closer look. | O drone viu alguma coisa. Vamos olhar mais de perto.
+s flavia Our crop is up by ten percent this year. | A nossa safra está dez por cento maior este ano.
+s rafael A new machine won't solve the problem alone. | Uma máquina nova não vai resolver o problema sozinha.
+s rafael It works like this: the sensor talks to my phone. | Funciona assim: o sensor fala com o meu telefone.
+s flavia We can set it up in one morning. | Nós podemos instalar isso numa manhã.
+s rafael It took me a week to figure out this map. | Eu levei uma semana para entender este mapa.
+s flavia The data shows less rain in the north. | Os dados mostram menos chuva no norte.
+s flavia We can see every field in real time. | Nós podemos ver cada talhão em tempo real.
+s rafael Technology is a tool. Use it wisely. | A tecnologia é uma ferramenta. Use-a com sabedoria.
+N Ler um relatório | according to = de acordo com, segundo: According to the map, we're close. // up by ten percent = 10% a mais; down by ten percent = 10% a menos. // rise (rose) = subir; fall (fell) = cair. // the data shows = os dados mostram. // figure out = descobrir pensando: I can't figure it out.
+f 1 According / Because / Agreed | “According to” = de acordo com.
+f 3 by / with / for | “Up by ten percent” = dez por cento a mais.
+f 9 in / on / by | “In real time” = em tempo real.
+f 7 figure / finger / feature | “Figure out” = descobrir, entender.
+x The numbers are better than last year. What do you say? | *We're up by ten percent. | We're down by ten percent. | We're out by ten percent. | “Up by” = a mais. “Down by” = a menos.
+x You have a new phone, and you don't understand it. What do you say? | *I can't figure it out. | I can't finger it out. | I can't feature it out. | “Figure out” = descobrir, entender.
+x Which sentence tells you where the information comes from? | *According to the report, it will rain. | I'm sure it will rain. | Maybe it will rain. | “According to” cita a fonte.
+P “Technology” tem a força no “nó”: “tek-NÓ-lâ-dji”. O G soa “dj”. | j_dg
+T1 De acordo com o relatório | Dar números e dizer de onde eles vieram. | Quando você concluir esta lição, os seus argumentos em inglês vão ter números por baixo.
+T2 Em tempo real | Explicar como uma coisa funciona. | Quando você disser “It works like this”, as pessoas vão se inclinar para ouvir.
+D A praga do chapéu vermelho
+noah: Dad, the drone found something red in the corn! | Papai, o drone achou uma coisa vermelha no milharal!
+rafael: Is it a sick plant? Let's take a closer look. | É uma planta doente? Vamos olhar mais de perto.
+noah: It's moving! It has two legs! | Está se mexendo! Tem duas pernas!
+flavia: Rafael, that's my red hat. | Rafael, aquele é o meu chapéu vermelho.
+antonella: I'm hiding! Go away, bird! | Eu estou escondida! Vá embora, passarinho!
+rafael: According to the report, this field is growing children. | De acordo com o relatório, este talhão está dando crianças.
+L O sensor e a lama
+flavia: According to the sensor, field three is too dry. | De acordo com o sensor, o talhão três está seco demais.
+rafael: That's strange. My boots are full of mud. | Que estranho. As minhas botas estão cheias de lama.
+flavia: Then the sensor is wrong. | Então o sensor está errado.
+rafael: No, it's hanging on the fence. Somebody pulled it out. | Não, ele está pendurado na cerca. Alguém o arrancou.
+flavia: A thief? | Um ladrão?
+rafael: A pig. He is eating the cable right now. | Um porco. Ele está comendo o cabo agora mesmo.
+? What does the sensor say? | *The field is dry | The field is wet | The field is cold
+? How does Rafael know it isn't true? | *His boots are muddy | He asked a neighbor | It is raining now
+? Who pulled out the sensor? | *A pig | A thief | Noah
+H 🚁 O Ponto Laranja | Onze da noite. Seu Costa, o vizinho de 82 anos, saiu para caminhar e não voltou. São quarenta hectares de milho, e nenhuma luz.
+flavia: Thirty neighbors are here, but the corn is taller than we are. | Trinta vizinhos estão aqui, mas o milho é mais alto do que nós.
+rafael: My drone can see heat. I'll set it up right now. | O meu drone enxerga calor. Vou prepará-lo agora mesmo.
+!de Why is it so hard to find Mr. Costa? | *The corn is very tall | The neighbors are asleep | The river is deep | De noite, um milharal é um labirinto.
+noah: Dad, the screen is all blue. What are we looking for? | Papai, a tela está toda azul. O que nós estamos procurando?
+rafael: Cold things are blue. A person will be orange. | As coisas frias são azuis. Uma pessoa vai ser laranja.
+!ce A imagem chega ao vivo. Complete: “We can see the field in ___ time.” | *real | really | reality | “In real time” = em tempo real.
+noah: There! A little orange dot, near the river! | Ali! Um pontinho laranja, perto do rio!
+flavia: Let's take a closer look. He's sitting down. He's alive! | Vamos olhar mais de perto. Ele está sentado. Está vivo!
+!de What is the orange dot? | *The lost neighbor | A fire in the corn | The moon on the water | Um pontinho de calor num mar azul.
+noah: The drone saved him! | O drone o salvou!
+rafael: The drone showed the way, son. Thirty people walked. | O drone mostrou o caminho, filho. Trinta pessoas caminharam.
+!m O que Rafael quis ensinar? | *Que a máquina ajuda, mas quem salva são as pessoas | Que drone é perigoso | Que não se procura ninguém à noite | Seu Costa só fez uma pergunta: “Is there any coffee?”
+R flavia Welcome to our control room. Do you have any questions? | Bem-vindo à nossa sala de controle. Alguma pergunta?
+> How does it work? | Como funciona? | What does the data show? ; Can you see every field? ; Who set it up, ma'am?
++ It works like this: each sensor sends a report every hour. | Funciona assim: cada sensor manda um relatório a cada hora.
+> So you can see everything in real time! | Então a senhora vê tudo em tempo real! | And what does the report say today? ; Can I take a closer look? ; That's wonderful.
++ Yes. But somebody still has to walk in the fields. Do you know why? | Sim. Mas alguém ainda tem que caminhar pela lavoura. Você sabe por quê?
+> Because a machine can't solve the problem alone. | Porque uma máquina não resolve o problema sozinha. | To see things with his own eyes. ; Because it's only a tool. ; To figure out the problem.
+I Você é o tipo de pessoa que usa a ferramenta sem deixar que ela use você.
+J Quando a tela mostrar um número, os seus pés vão querer ir até lá: “Let's take a closer look.”
+F Imagine um campo à noite, visto de muito alto. | Um ponto de calor brilha no meio do azul. | Perceba que, para alguém, esse ponto é o mundo inteiro.
+
+=== 76 | w111 | r_sound w_sound final_consonant
+G Previsões: be likely to, it looks like, might, be supposed to; in case of.
+c The weather forecast | A previsão do tempo
+c It's likely to rain | É provável que chova
+c It looks like rain | Parece que vai chover
+c The dry season | A estação seca
+c A light frost | Uma geada fraca
+c In case of a storm | Em caso de tempestade
+c Wait for the right moment | Esperar o momento certo
+c Take a chance | Arriscar
+c Rain or shine | Faça chuva ou faça sol
+c Cover the plants | Cobrir as plantas
+s rafael The weather forecast says rain on Thursday. | A previsão do tempo diz chuva na quinta.
+s flavia It's likely to rain before dinner. | É provável que chova antes do jantar.
+s noah Look at that cloud! It looks like rain. | Olhe aquela nuvem! Parece que vai chover.
+s rafael The dry season starts in May. | A estação seca começa em maio.
+s flavia A light frost can burn the coffee plants. | Uma geada fraca pode queimar os pés de café.
+s rafael In case of a storm, bring the animals in. | Em caso de tempestade, recolha os animais.
+s flavia A farmer knows how to wait for the right moment. | Um agricultor sabe esperar o momento certo.
+s rafael Every year, a farmer has to take a chance. | Todo ano, um agricultor tem que arriscar.
+s flavia The cows need us every day, rain or shine. | As vacas precisam de nós todos os dias, faça chuva ou faça sol.
+s rafael It's supposed to be cold tonight, so cover the plants. | Deve fazer frio hoje à noite, então cubra as plantas.
+N O que pode acontecer | be likely to = é provável que: It's likely to rain. // might = talvez: It might snow. // be supposed to = deve, está previsto: It's supposed to be sunny today. // it looks like rain = parece que vai chover. // in case of + substantivo = em caso de.
+f 2 likely / like / liking | “Likely to” = é provável que.
+f 6 case / cause / chase | “In case of” = em caso de. “Cause” é causa.
+f 9 shine / sun / shiny | A expressão é “rain or shine” = faça chuva ou faça sol.
+f 8 chance / change / channel | “Take a chance” = arriscar. “Change” é mudança.
+x Dark clouds are over the farm. What do you say? | *It looks like rain. | It likes the rain. | It looks at the rain. | “It looks like rain” = parece que vai chover.
+x Nothing will cancel the soccer game. What does the coach say? | *We'll play, rain or shine. | We'll play if it doesn't rain. | We'll play some other day. | “Rain or shine” = faça chuva ou faça sol.
+x There is an eighty percent chance of snow. What do you say? | *It's likely to snow. | It's alike to snow. | It likes to snow. | “Likely to” = é provável que.
+P O R de “rain” não raspa a garganta: a língua se enrola sem encostar em nada. Se raspar, vira “hein”. | r_sound
+T1 Parece que vai chover | Ler o céu e falar do que é provável. | Quando você concluir esta lição, a conversa sobre o tempo vai ser a sua porta de entrada para qualquer conversa.
+T2 Faça chuva ou faça sol | Decidir mesmo sem ter certeza. | Quando você disser “rain or shine”, vai ser promessa, e não previsão.
+D A moça do tempo
+antonella: Put on your hat, Daddy! It's going to rain! | Ponha o chapéu, papai! Vai chover!
+rafael: The weather forecast says no rain until Monday. | A previsão do tempo diz que não chove até segunda.
+antonella: Rain now! | Chuva agora!
+rafael: Sweetheart, look at that blue sky. | Minha querida, olhe esse céu azul.
+noah: Run, Dad! She has the garden hose! | Corra, papai! Ela está com a mangueira do jardim!
+flavia: Never argue with the weather girl. | Nunca discuta com a moça do tempo.
+L Metade coragem, metade cuidado
+rafael: The soil is warm, but there is no rain in the forecast. | O solo está quente, mas não há chuva na previsão.
+flavia: Our neighbor planted yesterday. | O nosso vizinho plantou ontem.
+rafael: My grandfather always waited for the first big rain. | O meu avô sempre esperava a primeira chuva forte.
+flavia: And if it comes late this year? | E se ela vier tarde este ano?
+rafael: Let's plant the small field now and the big one later. | Vamos plantar o talhão pequeno agora e o grande depois.
+flavia: Half brave, half careful. I like it. | Metade coragem, metade cuidado. Gostei.
+? What did the neighbor do? | *He planted already | He sold his farm | He waited for the rain
+? What did Rafael's grandfather always do? | *He waited for the first big rain | He planted in the dry season | He asked his neighbor
+? What will they plant now? | *Only the small field | Both fields | Nothing
+H ❄️ O Cobertor de Gelo | Três da manhã, céu limpo, nenhum vento. O termômetro do pomar cai depressa, e a florada inteira está em risco.
+flavia: Rafael, wake up. It's almost zero, and it's still falling. | Rafael, acorde. Está quase zero, e continua caindo.
+rafael: If the flowers freeze, there will be no apples this year. | Se as flores congelarem, não vai haver maçãs este ano.
+!de What are they afraid of? | *The frost | The wind | The rain | A geada gosta de noite bonita: céu limpo e ar parado.
+rafael: Turn on the water! All of it! | Ligue a água! Toda ela!
+noah: Water? But it will turn into ice, Dad! | Água? Mas vai virar gelo, papai!
+!de Why is Noah surprised? | *Water will freeze in the cold | There is no water left | It is raining already | Parecia loucura. Era ciência.
+rafael: Exactly! When water freezes, it gives off a little heat. | Exatamente! Quando a água congela, ela solta um pouco de calor.
+flavia: So the ice will be their blanket. | Então o gelo vai ser o cobertor delas.
+!ce Eles não podem desligar a água antes da hora. Complete: “It's ___ to freeze until sunrise.” | *likely | like | alike | “Likely to” = é provável que.
+noah: The sun is up, and the trees look like glass! | O sol nasceu, e as árvores parecem de vidro!
+rafael: Look inside the ice, son. The flower is alive. | Olhe dentro do gelo, filho. A flor está viva.
+!m O que salvou o pomar? | *Saber o que fazer e agir na hora | Esperar o tempo melhorar | Cobrir as árvores com lã | Quem só fica olhando as nuvens não colhe.
+R rafael Good morning! Do you think it will rain today? | Bom dia! Você acha que vai chover hoje?
+> Yes, it looks like rain. | Sim, parece que vai chover. | It's likely to rain, sir. ; The weather forecast says so. ; I don't think so.
++ Should we plant today, or should we wait? | Devemos plantar hoje ou devemos esperar?
+> I think we should take a chance. | Eu acho que deveríamos arriscar. | Let's wait for the right moment. ; Let's plant the small field. ; What did your grandfather do?
++ All right. And if the storm comes? | Muito bem. E se a tempestade vier?
+> We'll be here, rain or shine. | Estaremos aqui, faça chuva ou faça sol. | In case of a storm, we'll bring the animals in. ; We'll cover the plants. ; Then we'll plant again.
+I Você é o tipo de pessoa que planta sem esperar o dia perfeito.
+J Quando você se pegar olhando as nuvens, vai ouvir por dentro: “Rain or shine.”
+F Imagine um pomar coberto de gelo, brilhando ao sol. | Dentro de cada pedra de vidro, uma flor. | Perceba que certas coisas frágeis sobrevivem porque alguém ficou acordado.
+
+=== 77 | w112 | th_voiceless th_voiced final_consonant
+G Apesar de: in spite of + substantivo; even though + frase; keep + -ing.
+c Start over | Recomeçar
+c Bounce back | Dar a volta por cima
+c Even though it was late | Embora fosse tarde
+c In spite of the storm | Apesar da tempestade
+c Don't lose heart | Não desanime
+c Pull through | Superar uma fase difícil
+c Help is coming | A ajuda está chegando
+c One day at a time | Um dia de cada vez
+c Get back up | Levantar-se de novo
+c Stronger than before | Mais forte do que antes
+s rafael The fire took the barn, so we had to start over. | O fogo levou o celeiro, então tivemos que recomeçar.
+s flavia After a bad year, good farmers bounce back. | Depois de um ano ruim, bons agricultores dão a volta por cima.
+s rafael Even though it was late, we kept working. | Embora fosse tarde, nós continuamos trabalhando.
+s flavia In spite of the storm, nobody gave up. | Apesar da tempestade, ninguém desistiu.
+s rafael Don't lose heart, son. The rain will come. | Não desanime, filho. A chuva vai vir.
+s flavia We will pull through together. | Nós vamos superar isso juntos.
+s rafael Stay calm. Help is coming. | Fique calmo. A ajuda está chegando.
+s flavia We rebuilt the house one day at a time. | Nós reconstruímos a casa um dia de cada vez.
+s noah When I fall, I get back up. | Quando eu caio, eu me levanto de novo.
+s rafael The old tree is stronger than before. | A velha árvore está mais forte do que antes.
+N Apesar de tudo | in spite of + substantivo = apesar de: in spite of the rain. // even though + frase completa = embora: even though it was raining. // keep + verbo com -ing = continuar: We kept working. // bounce back = dar a volta por cima; pull through = superar.
+f 3 though / thought / through | “Even though” = embora.
+f 4 spite / split / spot | “In spite of” = apesar de.
+f 8 time / once / turn | “One day at a time” = um dia de cada vez.
+f 5 heart / hat / hard | “Lose heart” = desanimar, perder o ânimo.
+x Your friend lost his job. What do you tell him? | *Don't lose heart. You'll pull through. | You should lose heart now. | It's too late for you. | “Don't lose heart” = não desanime.
+x “It was raining, but they played outside.” Which one says the same thing? | *Even though it was raining, they played outside. | Because it was raining, they played outside. | They stayed inside in spite of the rain. | “Even though” = embora.
+x The flood took everything. What does this family do? | *They start over. | They turn over. | They sleep over. | “Start over” = recomeçar.
+P “Though”, “through” e “thought” só são parecidos no papel. Na boca, são “dhôu”, “thrú” e “thót”. | th_voiceless
+T1 Recomeçar | Falar de queda e de recomeço. | Quando você concluir esta lição, vai ter palavras para levantar alguém.
+T2 Apesar da tempestade | Ligar a dificuldade à coragem. | Quando a vida apertar, vai lhe vir uma frase curta: “One day at a time.”
+D O castelo de cartas
+noah: Nobody breathe! This is the last card. | Ninguém respira! Esta é a última carta.
+antonella: I have a cold. | Eu estou resfriada.
+noah: No, Antonella! Hold it! | Não, Antonella! Segure o espirro!
+antonella: Too late! | Tarde demais!
+rafael: Don't lose heart, son. You can start over. | Não desanime, filho. Você pode recomeçar.
+noah: I will start over in another house! | Eu vou recomeçar em outra casa!
+L O primeiro ano
+flavia: Do you remember our first year on this farm? | Você se lembra do nosso primeiro ano nesta fazenda?
+rafael: First the drought, then the bugs, and then the hail. | Primeiro a seca, depois os insetos, e depois o granizo.
+flavia: We ate eggs for three months. | Nós comemos ovos por três meses.
+rafael: Even though it was hard, you sang every morning. | Embora fosse difícil, você cantava toda manhã.
+flavia: I was singing to the chickens. They needed courage. | Eu cantava para as galinhas. Elas precisavam de coragem.
+rafael: So did I. | Eu também.
+? What came after the bugs? | *The hail | The drought | A flood
+? What did they eat for three months? | *Eggs | Corn | Beans
+? Who else needed courage? | *Rafael | The bank | The neighbors
+H 🐴 Sete Quedas | Madrugada no estábulo. Acaba de nascer um cavalinho. Ontem, Noah perdeu o concurso de leitura e jurou nunca mais tentar. Rafael o acordou para ver uma coisa.
+noah: He's so wet and so thin. Can he walk, Dad? | Ele está tão molhado e tão magro. Ele sabe andar, papai?
+rafael: Not yet. But this time tomorrow, he'll be running. | Ainda não. Mas amanhã a esta hora ele vai estar correndo.
+!de What can't the little horse do yet? | *Walk | See | Breathe | Na natureza, cavalo que não levanta logo vira presa.
+noah: He fell again! That's three times. Let me help him! | Ele caiu de novo! Já são três vezes. Deixe-me ajudá-lo!
+rafael: Wait, son. Every fall is making his legs stronger. | Espere, filho. Cada queda está deixando as pernas dele mais fortes.
+!de Why does Rafael tell him to wait? | *The little horse is getting stronger | The mother is angry | Noah is too tired | Às vezes, ajudar é ficar por perto e não atrapalhar.
+noah: Five! Six! Oh, no, seven! | Cinco! Seis! Ah, não, sete!
+flavia: Look at his ears. He is going to try again. | Olhe as orelhas dele. Ele vai tentar de novo.
+!ce Ele treme, mas não desiste. Complete: “In ___ of the falls, he gets back up.” | *spite | side | sight | “In spite of” = apesar de.
+noah: He's standing! He's walking to his mother! | Ele está em pé! Está andando até a mãe!
+rafael: Seven falls, and eight tries. | Sete quedas, e oito tentativas.
+!m Noah fica quieto e depois pergunta quando é o próximo concurso. Por quê? | *Porque percebeu que só tinha caído uma vez | Porque quer ganhar um cavalo | Porque está com sono | O justo cai sete vezes e torna a levantar-se.
+R flavia You look tired. What's wrong? | Você parece cansado. O que houve?
+> I lost my job last week. | Eu perdi o emprego na semana passada. | I failed a test. ; Everything went wrong today. ; We had a very bad year.
++ I'm sorry to hear that. What are you going to do? | Sinto muito. O que você vai fazer?
+> I'm going to start over. | Eu vou recomeçar. | I'll take it one day at a time. ; I'll get back up. ; I don't know yet, but I won't give up.
++ That's the spirit. How can we help? | É assim que se fala. Como podemos ajudar?
+> Just pray for me. We will pull through. | Só orem por mim. Nós vamos superar isso. | A cup of coffee would be great. ; You are already helping. ; Thank you, ma'am. That means a lot.
+I Você é o tipo de pessoa que tenta uma vez a mais do que cai.
+J Quando algo não der certo, o seu corpo já vai saber o caminho: “Get back up.”
+F Imagine um cavalinho de pernas finas, tentando ficar em pé. | Conte as quedas junto com ele, até sete. | Perceba que a oitava tentativa também mora em você.
+
+=== 78 | w26 | final_nasal final_consonant th_voiced
+G Conectores de plano: first of all, after that, finally; so that; from now.
+c In the long term | A longo prazo
+c Write down your goals | Anotar as suas metas
+c First of all | Antes de mais nada
+c So that | Para que
+c Plan ahead | Planejar com antecedência
+c Five years from now | Daqui a cinco anos
+c Stay on course | Manter o rumo
+c On schedule | Dentro do cronograma
+c For generations | Por gerações
+c It pays off | Vale a pena no fim
+s flavia In the long term, honesty is good business. | A longo prazo, a honestidade é bom negócio.
+s rafael Write down your goals and read them every month. | Anote as suas metas e leia-as todo mês.
+s flavia First of all, we need a good plan. | Antes de mais nada, precisamos de um bom plano.
+s rafael We plant trees so that our grandchildren can have shade. | Nós plantamos árvores para que os nossos netos tenham sombra.
+s flavia If you plan ahead, you sleep well. | Se você planeja com antecedência, dorme bem.
+s rafael Five years from now, we'll be picking apples here. | Daqui a cinco anos, vamos estar colhendo maçãs aqui.
+s flavia When the wind changes, stay on course. | Quando o vento mudar, mantenha o rumo.
+s flavia The new barn is on schedule. | O celeiro novo está dentro do cronograma.
+s rafael This land has fed our family for generations. | Esta terra alimenta a nossa família há gerações.
+s noah Studying isn't always fun, but it pays off. | Estudar nem sempre é divertido, mas vale a pena no fim.
+N Conectores de plano | first of all = antes de mais nada; after that = depois disso; finally = por fim. // so that + frase = para que: I'm saving money so that we can travel. // in the long term = a longo prazo. // five years from now = daqui a cinco anos. // pay off = valer a pena, dar resultado.
+f 4 so / such / too | “So that” = para que.
+f 6 from / for / since | “Five years from now” = daqui a cinco anos.
+f 1 term / turn / time | “In the long term” = a longo prazo.
+f 5 ahead / behind / above | “Plan ahead” = planejar com antecedência.
+x Someone asks why you are saving money. What do you answer? | *So that my children can study. | So much my children can study. | Such that study my children. | “So that” = para que.
+x Where do you want to be in the future? | *Five years from now, I'll be running my own business. | Five years ago, I'll be running my own business. | Since five years, I run my own business. | “From now” = a partir de agora.
+x Which plan is for the distant future? | *In the long term, we want a bigger farm. | Right now, we need a cup of coffee. | Tonight, we'll have soup for dinner. | “In the long term” = a longo prazo.
+P “Long” termina com o fundo da língua no céu da boca, sem soltar um “g” no final: “lóng”. | final_nasal
+T1 Antes de mais nada | Pôr um plano em ordem. | Quando você concluir esta lição, vai conseguir apresentar um plano do primeiro ao último passo.
+T2 Daqui a cinco anos | Falar do futuro que se constrói. | Quando perguntarem onde você quer chegar, a resposta vai sair em inglês, com data e tudo.
+D O plano de cinco anos
+noah: I have a five-year plan. | Eu tenho um plano de cinco anos.
+flavia: Wonderful! What is step one? | Que maravilha! Qual é o primeiro passo?
+noah: First of all, I stop taking baths. | Antes de mais nada, eu paro de tomar banho.
+rafael: And how does that help us in the long term? | E como isso nos ajuda a longo prazo?
+noah: We save water, and I get the whole couch. | Nós economizamos água, e eu fico com o sofá inteiro.
+antonella: Noah smells already! | O Noah já está fedendo!
+L A escola que ainda não existe
+flavia: Let's look at the ten-year plan. | Vamos ver o plano de dez anos.
+rafael: First, the new well. After that, the apple trees. | Primeiro, o poço novo. Depois disso, as macieiras.
+flavia: And finally? | E por fim?
+rafael: A small school for our workers' children. | Uma pequena escola para os filhos dos nossos funcionários.
+flavia: That isn't in the budget. | Isso não está no orçamento.
+rafael: I know. It's in my prayers. | Eu sei. Está nas minhas orações.
+? What comes first in the plan? | *The well | The trees | The school
+? Who is the school for? | *The workers' children | Noah and Antonella | The neighbors
+? Where is the school now, according to Rafael? | *In his prayers | In the budget | Near the well
+H 🌳 Seus Navios Estão Prontos | Suécia, por volta de 1830. A marinha precisa de carvalho para os navios do futuro, e um carvalho leva mais de cem anos para crescer. Rafael conta, e Noah viaja junto.
+rafael: So they planted three hundred thousand oak trees on an island. | Então eles plantaram trezentos mil carvalhos numa ilha.
+noah: But those men would never see the ships! | Mas aqueles homens nunca veriam os navios!
+!de Why would they never see the ships? | *Oak trees grow very slowly | The island was too far away | The king had no money | Quem planta carvalho tem bisnetos na cabeça.
+flavia: People took care of the forest for generations. | As pessoas cuidaram da floresta por gerações.
+rafael: And then, in 1975, the navy got a message from the island. | E então, em 1975, a marinha recebeu um recado da ilha.
+!ce Complete o recado: “Good morning, sir. Your trees ___ ready.” | *are | is | be | “Trees” é plural: “are”. A história é verdadeira.
+noah: But ships are made of steel now! | Mas hoje os navios são de aço!
+flavia: Yes. The world changed, and nobody had told the trees. | É. O mundo mudou, e ninguém tinha avisado as árvores.
+!de What was the problem? | *Nobody needed wooden ships anymore | The trees were sick | The message came too early | O plano foi cumprido à risca. O mundo é que mudou de ideia.
+noah: So they planted for nothing? | Então eles plantaram à toa?
+rafael: Go there today, son, and listen to the birds. | Vá lá hoje, filho, e escute os passarinhos.
+!m O que essa história ensina sobre planejar? | *Que o que foi bem plantado serve, mesmo quando o plano muda | Que planejar é perda de tempo | Que navio de madeira é melhor | Queriam uma frota. Deixaram uma floresta.
+R flavia So, you have a dream. Tell me your plan. | Então você tem um sonho. Conte-me o seu plano.
+> First of all, I want to finish my studies. | Antes de mais nada, eu quero terminar os meus estudos. | I want to start a business. ; I want to buy some land. ; First, I'll write down my goals.
++ Very good. And after that? | Muito bom. E depois disso?
+> After that, I'll save money every month. | Depois disso, vou guardar dinheiro todo mês. | I'll look for a good partner. ; I'll build a house for my family. ; I'll need your advice, ma'am.
++ And where will you be five years from now? | E onde você vai estar daqui a cinco anos?
+> I'll be working on my own farm. | Vou estar trabalhando na minha própria fazenda. | I'll be teaching my children. ; I'll be running my own business. ; I don't know, but I'll stay on course.
+I Você é o tipo de pessoa que planta árvores para sombras que não vai ver.
+J Quando o cansaço perguntar para quê, uma frase vai responder: “It pays off.”
+F Imagine uma floresta antiga, cheia de passarinhos. | Pense em quem cavou o primeiro buraco, com o neto no colo. | Perceba que algo que você faz hoje também vai dar sombra a alguém.

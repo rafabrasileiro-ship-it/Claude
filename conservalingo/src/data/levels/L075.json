@@ -1,0 +1,767 @@
+{
+ "id": "L075",
+ "number": 75,
+ "origin": "autoral",
+ "title": "Tecnologia no Campo",
+ "grammar": "Relatórios: according to, up by, down by, the data shows; figure out.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "According to the report",
+   "pt": "De acordo com o relatório"
+  },
+  {
+   "id": "c2",
+   "en": "Take a closer look",
+   "pt": "Olhar mais de perto"
+  },
+  {
+   "id": "c3",
+   "en": "Up by ten percent",
+   "pt": "Dez por cento a mais"
+  },
+  {
+   "id": "c4",
+   "en": "Solve the problem",
+   "pt": "Resolver o problema"
+  },
+  {
+   "id": "c5",
+   "en": "It works like this",
+   "pt": "Funciona assim"
+  },
+  {
+   "id": "c6",
+   "en": "Set it up",
+   "pt": "Instalar, montar"
+  },
+  {
+   "id": "c7",
+   "en": "Figure out",
+   "pt": "Descobrir, entender"
+  },
+  {
+   "id": "c8",
+   "en": "The data shows",
+   "pt": "Os dados mostram"
+  },
+  {
+   "id": "c9",
+   "en": "In real time",
+   "pt": "Em tempo real"
+  },
+  {
+   "id": "c10",
+   "en": "Use it wisely",
+   "pt": "Usar com sabedoria"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "flavia",
+   "en": "According to the report, the soil is dry.",
+   "pt": "De acordo com o relatório, o solo está seco."
+  },
+  {
+   "id": "s2",
+   "who": "rafael",
+   "en": "The drone saw something. Let's take a closer look.",
+   "pt": "O drone viu alguma coisa. Vamos olhar mais de perto."
+  },
+  {
+   "id": "s3",
+   "who": "flavia",
+   "en": "Our crop is up by ten percent this year.",
+   "pt": "A nossa safra está dez por cento maior este ano."
+  },
+  {
+   "id": "s4",
+   "who": "rafael",
+   "en": "A new machine won't solve the problem alone.",
+   "pt": "Uma máquina nova não vai resolver o problema sozinha."
+  },
+  {
+   "id": "s5",
+   "who": "rafael",
+   "en": "It works like this: the sensor talks to my phone.",
+   "pt": "Funciona assim: o sensor fala com o meu telefone."
+  },
+  {
+   "id": "s6",
+   "who": "flavia",
+   "en": "We can set it up in one morning.",
+   "pt": "Nós podemos instalar isso numa manhã."
+  },
+  {
+   "id": "s7",
+   "who": "rafael",
+   "en": "It took me a week to figure out this map.",
+   "pt": "Eu levei uma semana para entender este mapa."
+  },
+  {
+   "id": "s8",
+   "who": "flavia",
+   "en": "The data shows less rain in the north.",
+   "pt": "Os dados mostram menos chuva no norte."
+  },
+  {
+   "id": "s9",
+   "who": "flavia",
+   "en": "We can see every field in real time.",
+   "pt": "Nós podemos ver cada talhão em tempo real."
+  },
+  {
+   "id": "s10",
+   "who": "rafael",
+   "en": "Technology is a tool. Use it wisely.",
+   "pt": "A tecnologia é uma ferramenta. Use-a com sabedoria."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "A praga do chapéu vermelho",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "noah",
+     "en": "Dad, the drone found something red in the corn!",
+     "pt": "Papai, o drone achou uma coisa vermelha no milharal!"
+    },
+    {
+     "who": "rafael",
+     "en": "Is it a sick plant? Let's take a closer look.",
+     "pt": "É uma planta doente? Vamos olhar mais de perto."
+    },
+    {
+     "who": "noah",
+     "en": "It's moving! It has two legs!",
+     "pt": "Está se mexendo! Tem duas pernas!"
+    },
+    {
+     "who": "flavia",
+     "en": "Rafael, that's my red hat.",
+     "pt": "Rafael, aquele é o meu chapéu vermelho."
+    },
+    {
+     "who": "antonella",
+     "en": "I'm hiding! Go away, bird!",
+     "pt": "Eu estou escondida! Vá embora, passarinho!"
+    },
+    {
+     "who": "rafael",
+     "en": "According to the report, this field is growing children.",
+     "pt": "De acordo com o relatório, este talhão está dando crianças."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O sensor e a lama",
+  "lines": [
+   {
+    "who": "flavia",
+    "en": "According to the sensor, field three is too dry.",
+    "pt": "De acordo com o sensor, o talhão três está seco demais."
+   },
+   {
+    "who": "rafael",
+    "en": "That's strange. My boots are full of mud.",
+    "pt": "Que estranho. As minhas botas estão cheias de lama."
+   },
+   {
+    "who": "flavia",
+    "en": "Then the sensor is wrong.",
+    "pt": "Então o sensor está errado."
+   },
+   {
+    "who": "rafael",
+    "en": "No, it's hanging on the fence. Somebody pulled it out.",
+    "pt": "Não, ele está pendurado na cerca. Alguém o arrancou."
+   },
+   {
+    "who": "flavia",
+    "en": "A thief?",
+    "pt": "Um ladrão?"
+   },
+   {
+    "who": "rafael",
+    "en": "A pig. He is eating the cable right now.",
+    "pt": "Um porco. Ele está comendo o cabo agora mesmo."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What does the sensor say?",
+    "options": [
+     "The field is dry",
+     "The field is wet",
+     "The field is cold"
+    ],
+    "answer": "The field is dry",
+    "lang": "pt"
+   },
+   {
+    "q": "How does Rafael know it isn't true?",
+    "options": [
+     "His boots are muddy",
+     "He asked a neighbor",
+     "It is raining now"
+    ],
+    "answer": "His boots are muddy",
+    "lang": "pt"
+   },
+   {
+    "q": "Who pulled out the sensor?",
+    "options": [
+     "A pig",
+     "A thief",
+     "Noah"
+    ],
+    "answer": "A pig",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Ponto Laranja",
+  "icon": "🚁",
+  "cast": [
+   "flavia",
+   "rafael",
+   "noah"
+  ],
+  "intro": "Onze da noite. Seu Costa, o vizinho de 82 anos, saiu para caminhar e não voltou. São quarenta hectares de milho, e nenhuma luz.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "flavia",
+      "en": "Thirty neighbors are here, but the corn is taller than we are.",
+      "pt": "Trinta vizinhos estão aqui, mas o milho é mais alto do que nós."
+     },
+     {
+      "who": "rafael",
+      "en": "My drone can see heat. I'll set it up right now.",
+      "pt": "O meu drone enxerga calor. Vou prepará-lo agora mesmo."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why is it so hard to find Mr. Costa?",
+     "options": [
+      "The corn is very tall",
+      "The neighbors are asleep",
+      "The river is deep"
+     ],
+     "answer": "The corn is very tall",
+     "lang": "en",
+     "why": "De noite, um milharal é um labirinto."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "noah",
+      "en": "Dad, the screen is all blue. What are we looking for?",
+      "pt": "Papai, a tela está toda azul. O que nós estamos procurando?"
+     },
+     {
+      "who": "rafael",
+      "en": "Cold things are blue. A person will be orange.",
+      "pt": "As coisas frias são azuis. Uma pessoa vai ser laranja."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "A imagem chega ao vivo. Complete: “We can see the field in ___ time.”",
+     "options": [
+      "real",
+      "really",
+      "reality"
+     ],
+     "answer": "real",
+     "lang": "en",
+     "why": "“In real time” = em tempo real."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "noah",
+      "en": "There! A little orange dot, near the river!",
+      "pt": "Ali! Um pontinho laranja, perto do rio!"
+     },
+     {
+      "who": "flavia",
+      "en": "Let's take a closer look. He's sitting down. He's alive!",
+      "pt": "Vamos olhar mais de perto. Ele está sentado. Está vivo!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What is the orange dot?",
+     "options": [
+      "The lost neighbor",
+      "A fire in the corn",
+      "The moon on the water"
+     ],
+     "answer": "The lost neighbor",
+     "lang": "en",
+     "why": "Um pontinho de calor num mar azul."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "noah",
+      "en": "The drone saved him!",
+      "pt": "O drone o salvou!"
+     },
+     {
+      "who": "rafael",
+      "en": "The drone showed the way, son. Thirty people walked.",
+      "pt": "O drone mostrou o caminho, filho. Trinta pessoas caminharam."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que Rafael quis ensinar?",
+     "options": [
+      "Que a máquina ajuda, mas quem salva são as pessoas",
+      "Que drone é perigoso",
+      "Que não se procura ninguém à noite"
+     ],
+     "answer": "Que a máquina ajuda, mas quem salva são as pessoas",
+     "lang": "pt",
+     "why": "Seu Costa só fez uma pergunta: “Is there any coffee?”"
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "flavia",
+  "ask": "Welcome to our control room. Do you have any questions?",
+  "askPt": "Bem-vindo à nossa sala de controle. Alguma pergunta?",
+  "model": "How does it work?",
+  "modelPt": "Como funciona?",
+  "accept": [
+   "How does it work?",
+   "What does the data show?",
+   "Can you see every field?",
+   "Who set it up, ma'am?"
+  ],
+  "turns": [
+   {
+    "ask": "It works like this: each sensor sends a report every hour.",
+    "askPt": "Funciona assim: cada sensor manda um relatório a cada hora.",
+    "model": "So you can see everything in real time!",
+    "modelPt": "Então a senhora vê tudo em tempo real!",
+    "accept": [
+     "So you can see everything in real time!",
+     "And what does the report say today?",
+     "Can I take a closer look?",
+     "That's wonderful."
+    ]
+   },
+   {
+    "ask": "Yes. But somebody still has to walk in the fields. Do you know why?",
+    "askPt": "Sim. Mas alguém ainda tem que caminhar pela lavoura. Você sabe por quê?",
+    "model": "Because a machine can't solve the problem alone.",
+    "modelPt": "Porque uma máquina não resolve o problema sozinha.",
+    "accept": [
+     "Because a machine can't solve the problem alone.",
+     "To see things with his own eyes.",
+     "Because it's only a tool.",
+     "To figure out the problem."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w30",
+ "tips": [
+  "j_dg",
+  "schwa",
+  "final_consonant"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que usa a ferramenta sem deixar que ela use você.",
+  "presupposition": "Quando a tela mostrar um número, os seus pés vão querer ir até lá: “Let's take a closer look.”",
+  "futurePacing": [
+   "Imagine um campo à noite, visto de muito alto.",
+   "Um ponto de calor brilha no meio do azul.",
+   "Perceba que, para alguém, esse ponto é o mundo inteiro."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "De acordo com o relatório",
+   "objective": "Dar números e dizer de onde eles vieram.",
+   "intro": "Quando você concluir esta lição, os seus argumentos em inglês vão ter números por baixo.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "The numbers are better than last year. What do you say?",
+     "options": [
+      "We're up by ten percent.",
+      "We're down by ten percent.",
+      "We're out by ten percent."
+     ],
+     "answer": "We're up by ten percent.",
+     "explain": "“Up by” = a mais. “Down by” = a menos.",
+     "speak": "We're up by ten percent."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "You have a new phone, and you don't understand it. What do you say?",
+     "options": [
+      "I can't figure it out.",
+      "I can't finger it out.",
+      "I can't feature it out."
+     ],
+     "answer": "I can't figure it out.",
+     "explain": "“Figure out” = descobrir, entender.",
+     "speak": "I can't figure it out."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Em tempo real",
+   "objective": "Explicar como uma coisa funciona.",
+   "intro": "Quando você disser “It works like this”, as pessoas vão se inclinar para ouvir.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Ler um relatório",
+     "body": "according to = de acordo com, segundo: According to the map, we're close.\nup by ten percent = 10% a mais; down by ten percent = 10% a menos.\nrise (rose) = subir; fall (fell) = cair.\nthe data shows = os dados mostram.\nfigure out = descobrir pensando: I can't figure it out.",
+     "examples": [
+      "s1",
+      "s3",
+      "s9"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "According",
+     "options": [
+      "According",
+      "Because",
+      "Agreed"
+     ],
+     "explain": "“According to” = de acordo com."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "by",
+     "options": [
+      "by",
+      "with",
+      "for"
+     ],
+     "explain": "“Up by ten percent” = dez por cento a mais."
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "in",
+     "options": [
+      "in",
+      "on",
+      "by"
+     ],
+     "explain": "“In real time” = em tempo real."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O sensor e a lama",
+   "objective": "Achar os detalhes importantes sem ler nada.",
+   "intro": "Quando você fechar os olhos e ouvir, vai perceber que já separa cada palavra.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s10"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "A praga do chapéu vermelho",
+   "objective": "Usar as novas expressões dentro de um diálogo real.",
+   "intro": "Quando você chegar à última fala, estas pessoas já vão parecer vizinhas suas.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Dizer as frases do nível em voz alta, sem ler por letras.",
+   "intro": "Quando você imitar a música da frase, e não só as palavras, vai soar muito mais natural.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Technology” tem a força no “nó”: “tek-NÓ-lâ-dji”. O G soa “dj”.",
+     "tip": "j_dg"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Ponto Laranja",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Which sentence tells you where the information comes from?",
+     "options": [
+      "According to the report, it will rain.",
+      "I'm sure it will rain.",
+      "Maybe it will rain."
+     ],
+     "answer": "According to the report, it will rain.",
+     "explain": "“According to” cita a fonte.",
+     "speak": "According to the report, it will rain."
+    },
+    {
+     "kind": "fill",
+     "ref": "s7",
+     "blank": "figure",
+     "options": [
+      "figure",
+      "finger",
+      "feature"
+     ],
+     "explain": "“Figure out” = descobrir, entender."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s8"
+    },
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

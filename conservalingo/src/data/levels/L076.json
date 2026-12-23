@@ -1,0 +1,767 @@
+{
+ "id": "L076",
+ "number": 76,
+ "origin": "autoral",
+ "title": "Clima e Safra",
+ "grammar": "Previsões: be likely to, it looks like, might, be supposed to; in case of.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "The weather forecast",
+   "pt": "A previsão do tempo"
+  },
+  {
+   "id": "c2",
+   "en": "It's likely to rain",
+   "pt": "É provável que chova"
+  },
+  {
+   "id": "c3",
+   "en": "It looks like rain",
+   "pt": "Parece que vai chover"
+  },
+  {
+   "id": "c4",
+   "en": "The dry season",
+   "pt": "A estação seca"
+  },
+  {
+   "id": "c5",
+   "en": "A light frost",
+   "pt": "Uma geada fraca"
+  },
+  {
+   "id": "c6",
+   "en": "In case of a storm",
+   "pt": "Em caso de tempestade"
+  },
+  {
+   "id": "c7",
+   "en": "Wait for the right moment",
+   "pt": "Esperar o momento certo"
+  },
+  {
+   "id": "c8",
+   "en": "Take a chance",
+   "pt": "Arriscar"
+  },
+  {
+   "id": "c9",
+   "en": "Rain or shine",
+   "pt": "Faça chuva ou faça sol"
+  },
+  {
+   "id": "c10",
+   "en": "Cover the plants",
+   "pt": "Cobrir as plantas"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "rafael",
+   "en": "The weather forecast says rain on Thursday.",
+   "pt": "A previsão do tempo diz chuva na quinta."
+  },
+  {
+   "id": "s2",
+   "who": "flavia",
+   "en": "It's likely to rain before dinner.",
+   "pt": "É provável que chova antes do jantar."
+  },
+  {
+   "id": "s3",
+   "who": "noah",
+   "en": "Look at that cloud! It looks like rain.",
+   "pt": "Olhe aquela nuvem! Parece que vai chover."
+  },
+  {
+   "id": "s4",
+   "who": "rafael",
+   "en": "The dry season starts in May.",
+   "pt": "A estação seca começa em maio."
+  },
+  {
+   "id": "s5",
+   "who": "flavia",
+   "en": "A light frost can burn the coffee plants.",
+   "pt": "Uma geada fraca pode queimar os pés de café."
+  },
+  {
+   "id": "s6",
+   "who": "rafael",
+   "en": "In case of a storm, bring the animals in.",
+   "pt": "Em caso de tempestade, recolha os animais."
+  },
+  {
+   "id": "s7",
+   "who": "flavia",
+   "en": "A farmer knows how to wait for the right moment.",
+   "pt": "Um agricultor sabe esperar o momento certo."
+  },
+  {
+   "id": "s8",
+   "who": "rafael",
+   "en": "Every year, a farmer has to take a chance.",
+   "pt": "Todo ano, um agricultor tem que arriscar."
+  },
+  {
+   "id": "s9",
+   "who": "flavia",
+   "en": "The cows need us every day, rain or shine.",
+   "pt": "As vacas precisam de nós todos os dias, faça chuva ou faça sol."
+  },
+  {
+   "id": "s10",
+   "who": "rafael",
+   "en": "It's supposed to be cold tonight, so cover the plants.",
+   "pt": "Deve fazer frio hoje à noite, então cubra as plantas."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "A moça do tempo",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "antonella",
+     "en": "Put on your hat, Daddy! It's going to rain!",
+     "pt": "Ponha o chapéu, papai! Vai chover!"
+    },
+    {
+     "who": "rafael",
+     "en": "The weather forecast says no rain until Monday.",
+     "pt": "A previsão do tempo diz que não chove até segunda."
+    },
+    {
+     "who": "antonella",
+     "en": "Rain now!",
+     "pt": "Chuva agora!"
+    },
+    {
+     "who": "rafael",
+     "en": "Sweetheart, look at that blue sky.",
+     "pt": "Minha querida, olhe esse céu azul."
+    },
+    {
+     "who": "noah",
+     "en": "Run, Dad! She has the garden hose!",
+     "pt": "Corra, papai! Ela está com a mangueira do jardim!"
+    },
+    {
+     "who": "flavia",
+     "en": "Never argue with the weather girl.",
+     "pt": "Nunca discuta com a moça do tempo."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Metade coragem, metade cuidado",
+  "lines": [
+   {
+    "who": "rafael",
+    "en": "The soil is warm, but there is no rain in the forecast.",
+    "pt": "O solo está quente, mas não há chuva na previsão."
+   },
+   {
+    "who": "flavia",
+    "en": "Our neighbor planted yesterday.",
+    "pt": "O nosso vizinho plantou ontem."
+   },
+   {
+    "who": "rafael",
+    "en": "My grandfather always waited for the first big rain.",
+    "pt": "O meu avô sempre esperava a primeira chuva forte."
+   },
+   {
+    "who": "flavia",
+    "en": "And if it comes late this year?",
+    "pt": "E se ela vier tarde este ano?"
+   },
+   {
+    "who": "rafael",
+    "en": "Let's plant the small field now and the big one later.",
+    "pt": "Vamos plantar o talhão pequeno agora e o grande depois."
+   },
+   {
+    "who": "flavia",
+    "en": "Half brave, half careful. I like it.",
+    "pt": "Metade coragem, metade cuidado. Gostei."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What did the neighbor do?",
+    "options": [
+     "He planted already",
+     "He sold his farm",
+     "He waited for the rain"
+    ],
+    "answer": "He planted already",
+    "lang": "pt"
+   },
+   {
+    "q": "What did Rafael's grandfather always do?",
+    "options": [
+     "He waited for the first big rain",
+     "He planted in the dry season",
+     "He asked his neighbor"
+    ],
+    "answer": "He waited for the first big rain",
+    "lang": "pt"
+   },
+   {
+    "q": "What will they plant now?",
+    "options": [
+     "Only the small field",
+     "Both fields",
+     "Nothing"
+    ],
+    "answer": "Only the small field",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Cobertor de Gelo",
+  "icon": "❄️",
+  "cast": [
+   "flavia",
+   "rafael",
+   "noah"
+  ],
+  "intro": "Três da manhã, céu limpo, nenhum vento. O termômetro do pomar cai depressa, e a florada inteira está em risco.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "flavia",
+      "en": "Rafael, wake up. It's almost zero, and it's still falling.",
+      "pt": "Rafael, acorde. Está quase zero, e continua caindo."
+     },
+     {
+      "who": "rafael",
+      "en": "If the flowers freeze, there will be no apples this year.",
+      "pt": "Se as flores congelarem, não vai haver maçãs este ano."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What are they afraid of?",
+     "options": [
+      "The frost",
+      "The wind",
+      "The rain"
+     ],
+     "answer": "The frost",
+     "lang": "en",
+     "why": "A geada gosta de noite bonita: céu limpo e ar parado."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "rafael",
+      "en": "Turn on the water! All of it!",
+      "pt": "Ligue a água! Toda ela!"
+     },
+     {
+      "who": "noah",
+      "en": "Water? But it will turn into ice, Dad!",
+      "pt": "Água? Mas vai virar gelo, papai!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why is Noah surprised?",
+     "options": [
+      "Water will freeze in the cold",
+      "There is no water left",
+      "It is raining already"
+     ],
+     "answer": "Water will freeze in the cold",
+     "lang": "en",
+     "why": "Parecia loucura. Era ciência."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "rafael",
+      "en": "Exactly! When water freezes, it gives off a little heat.",
+      "pt": "Exatamente! Quando a água congela, ela solta um pouco de calor."
+     },
+     {
+      "who": "flavia",
+      "en": "So the ice will be their blanket.",
+      "pt": "Então o gelo vai ser o cobertor delas."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Eles não podem desligar a água antes da hora. Complete: “It's ___ to freeze until sunrise.”",
+     "options": [
+      "likely",
+      "like",
+      "alike"
+     ],
+     "answer": "likely",
+     "lang": "en",
+     "why": "“Likely to” = é provável que."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "noah",
+      "en": "The sun is up, and the trees look like glass!",
+      "pt": "O sol nasceu, e as árvores parecem de vidro!"
+     },
+     {
+      "who": "rafael",
+      "en": "Look inside the ice, son. The flower is alive.",
+      "pt": "Olhe dentro do gelo, filho. A flor está viva."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que salvou o pomar?",
+     "options": [
+      "Saber o que fazer e agir na hora",
+      "Esperar o tempo melhorar",
+      "Cobrir as árvores com lã"
+     ],
+     "answer": "Saber o que fazer e agir na hora",
+     "lang": "pt",
+     "why": "Quem só fica olhando as nuvens não colhe."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "rafael",
+  "ask": "Good morning! Do you think it will rain today?",
+  "askPt": "Bom dia! Você acha que vai chover hoje?",
+  "model": "Yes, it looks like rain.",
+  "modelPt": "Sim, parece que vai chover.",
+  "accept": [
+   "Yes, it looks like rain.",
+   "It's likely to rain, sir.",
+   "The weather forecast says so.",
+   "I don't think so."
+  ],
+  "turns": [
+   {
+    "ask": "Should we plant today, or should we wait?",
+    "askPt": "Devemos plantar hoje ou devemos esperar?",
+    "model": "I think we should take a chance.",
+    "modelPt": "Eu acho que deveríamos arriscar.",
+    "accept": [
+     "I think we should take a chance.",
+     "Let's wait for the right moment.",
+     "Let's plant the small field.",
+     "What did your grandfather do?"
+    ]
+   },
+   {
+    "ask": "All right. And if the storm comes?",
+    "askPt": "Muito bem. E se a tempestade vier?",
+    "model": "We'll be here, rain or shine.",
+    "modelPt": "Estaremos aqui, faça chuva ou faça sol.",
+    "accept": [
+     "We'll be here, rain or shine.",
+     "In case of a storm, we'll bring the animals in.",
+     "We'll cover the plants.",
+     "Then we'll plant again."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w111",
+ "tips": [
+  "r_sound",
+  "w_sound",
+  "final_consonant"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que planta sem esperar o dia perfeito.",
+  "presupposition": "Quando você se pegar olhando as nuvens, vai ouvir por dentro: “Rain or shine.”",
+  "futurePacing": [
+   "Imagine um pomar coberto de gelo, brilhando ao sol.",
+   "Dentro de cada pedra de vidro, uma flor.",
+   "Perceba que certas coisas frágeis sobrevivem porque alguém ficou acordado."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Parece que vai chover",
+   "objective": "Ler o céu e falar do que é provável.",
+   "intro": "Quando você concluir esta lição, a conversa sobre o tempo vai ser a sua porta de entrada para qualquer conversa.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Dark clouds are over the farm. What do you say?",
+     "options": [
+      "It looks like rain.",
+      "It likes the rain.",
+      "It looks at the rain."
+     ],
+     "answer": "It looks like rain.",
+     "explain": "“It looks like rain” = parece que vai chover.",
+     "speak": "It looks like rain."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Nothing will cancel the soccer game. What does the coach say?",
+     "options": [
+      "We'll play, rain or shine.",
+      "We'll play if it doesn't rain.",
+      "We'll play some other day."
+     ],
+     "answer": "We'll play, rain or shine.",
+     "explain": "“Rain or shine” = faça chuva ou faça sol.",
+     "speak": "We'll play, rain or shine."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Faça chuva ou faça sol",
+   "objective": "Decidir mesmo sem ter certeza.",
+   "intro": "Quando você disser “rain or shine”, vai ser promessa, e não previsão.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "O que pode acontecer",
+     "body": "be likely to = é provável que: It's likely to rain.\nmight = talvez: It might snow.\nbe supposed to = deve, está previsto: It's supposed to be sunny today.\nit looks like rain = parece que vai chover.\nin case of + substantivo = em caso de.",
+     "examples": [
+      "s2",
+      "s6",
+      "s9"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "likely",
+     "options": [
+      "likely",
+      "like",
+      "liking"
+     ],
+     "explain": "“Likely to” = é provável que."
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "case",
+     "options": [
+      "case",
+      "cause",
+      "chase"
+     ],
+     "explain": "“In case of” = em caso de. “Cause” é causa."
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "shine",
+     "options": [
+      "shine",
+      "sun",
+      "shiny"
+     ],
+     "explain": "A expressão é “rain or shine” = faça chuva ou faça sol."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Metade coragem, metade cuidado",
+   "objective": "Entender uma conversa inteira só pelo ouvido.",
+   "intro": "Quando você ouvir a conversa pela segunda vez, vai entender muito mais do que imagina.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "A moça do tempo",
+   "objective": "Acompanhar o diálogo e responder no momento certo.",
+   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Falar com clareza, palavra por palavra, e conversar em inglês.",
+   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "O R de “rain” não raspa a garganta: a língua se enrola sem encostar em nada. Se raspar, vira “hein”.",
+     "tip": "r_sound"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Cobertor de Gelo",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "There is an eighty percent chance of snow. What do you say?",
+     "options": [
+      "It's likely to snow.",
+      "It's alike to snow.",
+      "It likes to snow."
+     ],
+     "answer": "It's likely to snow.",
+     "explain": "“Likely to” = é provável que.",
+     "speak": "It's likely to snow."
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "chance",
+     "options": [
+      "chance",
+      "change",
+      "channel"
+     ],
+     "explain": "“Take a chance” = arriscar. “Change” é mudança."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s7"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

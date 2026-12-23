@@ -348,7 +348,7 @@ theo: Poor teacher! What would you do, Mom? | Coitado do professor! O que a senh
 !de Why were the judges leaving? | *They were hot and tired | They had no tickets | They didn't like teachers | O professor se chamava Alexander Graham Bell.
 alice: Then a man with a beard said, “Mr. Bell! How are your students?” | Então um homem de barba disse: “Senhor Bell! Como vão os seus alunos?”
 lucas: It was Dom Pedro the Second, the emperor of Brazil! | Era Dom Pedro II, o imperador do Brasil!
-!de How did the emperor know Bell? | *He had visited his class | He had read his letters | He had bought his house | Dias antes, em Boston, Dom Pedro tinha visitado a classe em que Bell ensinava alunos surdos.
+!de How did the emperor know Bell? | *He had visited his class | He had read his letters | He had bought his house | Pouco antes, em Boston, Dom Pedro tinha visitado a classe em que Bell ensinava alunos surdos.
 alice: The emperor put the strange machine to his ear and jumped. | O imperador pôs a estranha máquina no ouvido e deu um salto.
 theo: What did he hear? | O que ele ouviu?
 !ce Complete a frase que correu o mundo: “My God, it ___!” | *talks | talk | talking | “It” pede S: “it talks”. Era a primeira vez que ele ouvia um telefone.

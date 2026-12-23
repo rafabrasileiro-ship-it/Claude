@@ -1,0 +1,767 @@
+{
+ "id": "L077",
+ "number": 77,
+ "origin": "autoral",
+ "title": "Resiliência",
+ "grammar": "Apesar de: in spite of + substantivo; even though + frase; keep + -ing.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Start over",
+   "pt": "Recomeçar"
+  },
+  {
+   "id": "c2",
+   "en": "Bounce back",
+   "pt": "Dar a volta por cima"
+  },
+  {
+   "id": "c3",
+   "en": "Even though it was late",
+   "pt": "Embora fosse tarde"
+  },
+  {
+   "id": "c4",
+   "en": "In spite of the storm",
+   "pt": "Apesar da tempestade"
+  },
+  {
+   "id": "c5",
+   "en": "Don't lose heart",
+   "pt": "Não desanime"
+  },
+  {
+   "id": "c6",
+   "en": "Pull through",
+   "pt": "Superar uma fase difícil"
+  },
+  {
+   "id": "c7",
+   "en": "Help is coming",
+   "pt": "A ajuda está chegando"
+  },
+  {
+   "id": "c8",
+   "en": "One day at a time",
+   "pt": "Um dia de cada vez"
+  },
+  {
+   "id": "c9",
+   "en": "Get back up",
+   "pt": "Levantar-se de novo"
+  },
+  {
+   "id": "c10",
+   "en": "Stronger than before",
+   "pt": "Mais forte do que antes"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "rafael",
+   "en": "The fire took the barn, so we had to start over.",
+   "pt": "O fogo levou o celeiro, então tivemos que recomeçar."
+  },
+  {
+   "id": "s2",
+   "who": "flavia",
+   "en": "After a bad year, good farmers bounce back.",
+   "pt": "Depois de um ano ruim, bons agricultores dão a volta por cima."
+  },
+  {
+   "id": "s3",
+   "who": "rafael",
+   "en": "Even though it was late, we kept working.",
+   "pt": "Embora fosse tarde, nós continuamos trabalhando."
+  },
+  {
+   "id": "s4",
+   "who": "flavia",
+   "en": "In spite of the storm, nobody gave up.",
+   "pt": "Apesar da tempestade, ninguém desistiu."
+  },
+  {
+   "id": "s5",
+   "who": "rafael",
+   "en": "Don't lose heart, son. The rain will come.",
+   "pt": "Não desanime, filho. A chuva vai vir."
+  },
+  {
+   "id": "s6",
+   "who": "flavia",
+   "en": "We will pull through together.",
+   "pt": "Nós vamos superar isso juntos."
+  },
+  {
+   "id": "s7",
+   "who": "rafael",
+   "en": "Stay calm. Help is coming.",
+   "pt": "Fique calmo. A ajuda está chegando."
+  },
+  {
+   "id": "s8",
+   "who": "flavia",
+   "en": "We rebuilt the house one day at a time.",
+   "pt": "Nós reconstruímos a casa um dia de cada vez."
+  },
+  {
+   "id": "s9",
+   "who": "noah",
+   "en": "When I fall, I get back up.",
+   "pt": "Quando eu caio, eu me levanto de novo."
+  },
+  {
+   "id": "s10",
+   "who": "rafael",
+   "en": "The old tree is stronger than before.",
+   "pt": "A velha árvore está mais forte do que antes."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O castelo de cartas",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "noah",
+     "en": "Nobody breathe! This is the last card.",
+     "pt": "Ninguém respira! Esta é a última carta."
+    },
+    {
+     "who": "antonella",
+     "en": "I have a cold.",
+     "pt": "Eu estou resfriada."
+    },
+    {
+     "who": "noah",
+     "en": "No, Antonella! Hold it!",
+     "pt": "Não, Antonella! Segure o espirro!"
+    },
+    {
+     "who": "antonella",
+     "en": "Too late!",
+     "pt": "Tarde demais!"
+    },
+    {
+     "who": "rafael",
+     "en": "Don't lose heart, son. You can start over.",
+     "pt": "Não desanime, filho. Você pode recomeçar."
+    },
+    {
+     "who": "noah",
+     "en": "I will start over in another house!",
+     "pt": "Eu vou recomeçar em outra casa!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O primeiro ano",
+  "lines": [
+   {
+    "who": "flavia",
+    "en": "Do you remember our first year on this farm?",
+    "pt": "Você se lembra do nosso primeiro ano nesta fazenda?"
+   },
+   {
+    "who": "rafael",
+    "en": "First the drought, then the bugs, and then the hail.",
+    "pt": "Primeiro a seca, depois os insetos, e depois o granizo."
+   },
+   {
+    "who": "flavia",
+    "en": "We ate eggs for three months.",
+    "pt": "Nós comemos ovos por três meses."
+   },
+   {
+    "who": "rafael",
+    "en": "Even though it was hard, you sang every morning.",
+    "pt": "Embora fosse difícil, você cantava toda manhã."
+   },
+   {
+    "who": "flavia",
+    "en": "I was singing to the chickens. They needed courage.",
+    "pt": "Eu cantava para as galinhas. Elas precisavam de coragem."
+   },
+   {
+    "who": "rafael",
+    "en": "So did I.",
+    "pt": "Eu também."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What came after the bugs?",
+    "options": [
+     "The hail",
+     "The drought",
+     "A flood"
+    ],
+    "answer": "The hail",
+    "lang": "pt"
+   },
+   {
+    "q": "What did they eat for three months?",
+    "options": [
+     "Eggs",
+     "Corn",
+     "Beans"
+    ],
+    "answer": "Eggs",
+    "lang": "pt"
+   },
+   {
+    "q": "Who else needed courage?",
+    "options": [
+     "Rafael",
+     "The bank",
+     "The neighbors"
+    ],
+    "answer": "Rafael",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "Sete Quedas",
+  "icon": "🐴",
+  "cast": [
+   "noah",
+   "rafael",
+   "flavia"
+  ],
+  "intro": "Madrugada no estábulo. Acaba de nascer um cavalinho. Ontem, Noah perdeu o concurso de leitura e jurou nunca mais tentar. Rafael o acordou para ver uma coisa.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "noah",
+      "en": "He's so wet and so thin. Can he walk, Dad?",
+      "pt": "Ele está tão molhado e tão magro. Ele sabe andar, papai?"
+     },
+     {
+      "who": "rafael",
+      "en": "Not yet. But this time tomorrow, he'll be running.",
+      "pt": "Ainda não. Mas amanhã a esta hora ele vai estar correndo."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What can't the little horse do yet?",
+     "options": [
+      "Walk",
+      "See",
+      "Breathe"
+     ],
+     "answer": "Walk",
+     "lang": "en",
+     "why": "Na natureza, cavalo que não levanta logo vira presa."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "noah",
+      "en": "He fell again! That's three times. Let me help him!",
+      "pt": "Ele caiu de novo! Já são três vezes. Deixe-me ajudá-lo!"
+     },
+     {
+      "who": "rafael",
+      "en": "Wait, son. Every fall is making his legs stronger.",
+      "pt": "Espere, filho. Cada queda está deixando as pernas dele mais fortes."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why does Rafael tell him to wait?",
+     "options": [
+      "The little horse is getting stronger",
+      "The mother is angry",
+      "Noah is too tired"
+     ],
+     "answer": "The little horse is getting stronger",
+     "lang": "en",
+     "why": "Às vezes, ajudar é ficar por perto e não atrapalhar."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "noah",
+      "en": "Five! Six! Oh, no, seven!",
+      "pt": "Cinco! Seis! Ah, não, sete!"
+     },
+     {
+      "who": "flavia",
+      "en": "Look at his ears. He is going to try again.",
+      "pt": "Olhe as orelhas dele. Ele vai tentar de novo."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Ele treme, mas não desiste. Complete: “In ___ of the falls, he gets back up.”",
+     "options": [
+      "spite",
+      "side",
+      "sight"
+     ],
+     "answer": "spite",
+     "lang": "en",
+     "why": "“In spite of” = apesar de."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "noah",
+      "en": "He's standing! He's walking to his mother!",
+      "pt": "Ele está em pé! Está andando até a mãe!"
+     },
+     {
+      "who": "rafael",
+      "en": "Seven falls, and eight tries.",
+      "pt": "Sete quedas, e oito tentativas."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Noah fica quieto e depois pergunta quando é o próximo concurso. Por quê?",
+     "options": [
+      "Porque percebeu que só tinha caído uma vez",
+      "Porque quer ganhar um cavalo",
+      "Porque está com sono"
+     ],
+     "answer": "Porque percebeu que só tinha caído uma vez",
+     "lang": "pt",
+     "why": "O justo cai sete vezes e torna a levantar-se."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "flavia",
+  "ask": "You look tired. What's wrong?",
+  "askPt": "Você parece cansado. O que houve?",
+  "model": "I lost my job last week.",
+  "modelPt": "Eu perdi o emprego na semana passada.",
+  "accept": [
+   "I lost my job last week.",
+   "I failed a test.",
+   "Everything went wrong today.",
+   "We had a very bad year."
+  ],
+  "turns": [
+   {
+    "ask": "I'm sorry to hear that. What are you going to do?",
+    "askPt": "Sinto muito. O que você vai fazer?",
+    "model": "I'm going to start over.",
+    "modelPt": "Eu vou recomeçar.",
+    "accept": [
+     "I'm going to start over.",
+     "I'll take it one day at a time.",
+     "I'll get back up.",
+     "I don't know yet, but I won't give up."
+    ]
+   },
+   {
+    "ask": "That's the spirit. How can we help?",
+    "askPt": "É assim que se fala. Como podemos ajudar?",
+    "model": "Just pray for me. We will pull through.",
+    "modelPt": "Só orem por mim. Nós vamos superar isso.",
+    "accept": [
+     "Just pray for me. We will pull through.",
+     "A cup of coffee would be great.",
+     "You are already helping.",
+     "Thank you, ma'am. That means a lot."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w112",
+ "tips": [
+  "th_voiceless",
+  "th_voiced",
+  "final_consonant"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que tenta uma vez a mais do que cai.",
+  "presupposition": "Quando algo não der certo, o seu corpo já vai saber o caminho: “Get back up.”",
+  "futurePacing": [
+   "Imagine um cavalinho de pernas finas, tentando ficar em pé.",
+   "Conte as quedas junto com ele, até sete.",
+   "Perceba que a oitava tentativa também mora em você."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Recomeçar",
+   "objective": "Falar de queda e de recomeço.",
+   "intro": "Quando você concluir esta lição, vai ter palavras para levantar alguém.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Your friend lost his job. What do you tell him?",
+     "options": [
+      "Don't lose heart. You'll pull through.",
+      "You should lose heart now.",
+      "It's too late for you."
+     ],
+     "answer": "Don't lose heart. You'll pull through.",
+     "explain": "“Don't lose heart” = não desanime.",
+     "speak": "Don't lose heart. You'll pull through."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "“It was raining, but they played outside.” Which one says the same thing?",
+     "options": [
+      "Even though it was raining, they played outside.",
+      "Because it was raining, they played outside.",
+      "They stayed inside in spite of the rain."
+     ],
+     "answer": "Even though it was raining, they played outside.",
+     "explain": "“Even though” = embora.",
+     "speak": "Even though it was raining, they played outside."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Apesar da tempestade",
+   "objective": "Ligar a dificuldade à coragem.",
+   "intro": "Quando a vida apertar, vai lhe vir uma frase curta: “One day at a time.”",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Apesar de tudo",
+     "body": "in spite of + substantivo = apesar de: in spite of the rain.\neven though + frase completa = embora: even though it was raining.\nkeep + verbo com -ing = continuar: We kept working.\nbounce back = dar a volta por cima; pull through = superar.",
+     "examples": [
+      "s3",
+      "s4",
+      "s8"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "though",
+     "options": [
+      "though",
+      "thought",
+      "through"
+     ],
+     "explain": "“Even though” = embora."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "spite",
+     "options": [
+      "spite",
+      "split",
+      "spot"
+     ],
+     "explain": "“In spite of” = apesar de."
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "time",
+     "options": [
+      "time",
+      "once",
+      "turn"
+     ],
+     "explain": "“One day at a time” = um dia de cada vez."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s1",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O primeiro ano",
+   "objective": "Captar quem fala, o que acontece e por quê.",
+   "intro": "Quando você relaxar e só escutar, vai notar que o sentido chega antes da tradução.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s6"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s9"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O castelo de cartas",
+   "objective": "Prever a próxima fala, como numa conversa de verdade.",
+   "intro": "Quando você adivinhar a resposta antes de ela aparecer, vai saber que já pensa em inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.4",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Ganhar firmeza na dicção e responder de viva voz.",
+   "intro": "Quando você falar devagar e com calma, vai notar que a clareza vem sozinha.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Though”, “through” e “thought” só são parecidos no papel. Na boca, são “dhôu”, “thrú” e “thót”.",
+     "tip": "th_voiceless"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "Sete Quedas",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "The flood took everything. What does this family do?",
+     "options": [
+      "They start over.",
+      "They turn over.",
+      "They sleep over."
+     ],
+     "answer": "They start over.",
+     "explain": "“Start over” = recomeçar.",
+     "speak": "They start over."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "heart",
+     "options": [
+      "heart",
+      "hat",
+      "hard"
+     ],
+     "explain": "“Lose heart” = desanimar, perder o ânimo."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    },
+    {
+     "kind": "bank",
+     "ref": "s1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s8"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,511 @@
+# Bloco 79–85: Liberdades, argumento, voz passiva, discurso indireto, tribunal, verdade, debate (Alice, Lucas, Theo, Maitê) — B2
+
+=== 79 | w113 | w_sound final_consonant th_voiced
+G Voz passiva com direitos: are protected, was won, can never be taken away.
+c Be protected by law | Ser protegido por lei
+c Take freedom for granted | Achar que a liberdade é garantida
+c Freedom of worship | Liberdade de culto
+c Equal before the law | Iguais perante a lei
+c Innocent until proven guilty | Inocente até prova em contrário
+c A fair trial | Um julgamento justo
+c Be taken away | Ser tirado
+c At any cost | A qualquer preço
+c The price of freedom | O preço da liberdade
+c Be held without a reason | Ser detido sem motivo
+s alice Every home should be protected by law. | Todo lar deveria ser protegido por lei.
+s lucas We shouldn't take freedom for granted. | Nós não deveríamos achar que a liberdade é garantida.
+s alice Freedom of worship was won at a high price. | A liberdade de culto foi conquistada a um alto preço.
+s alice Rich or poor, we are all equal before the law. | Ricos ou pobres, somos todos iguais perante a lei.
+s alice Every person is innocent until proven guilty. | Toda pessoa é inocente até prova em contrário.
+s lucas Even my enemy deserves a fair trial. | Até o meu inimigo merece um julgamento justo.
+s alice Some rights can never be taken away. | Certos direitos nunca podem ser tirados.
+s lucas He told the truth at any cost. | Ele disse a verdade a qualquer preço.
+s lucas The price of freedom was paid by people we never met. | O preço da liberdade foi pago por pessoas que nunca conhecemos.
+s alice In a free country, nobody can be held without a reason. | Num país livre, ninguém pode ser detido sem motivo.
+N Voz passiva | be + particípio: a ação importa mais do que quem a fez. The door was closed. // by + quem fez: protected by law, paid by our grandparents. // Com “can”, “must” e “should”: can be taken, must be respected. // Em português: é protegido, foi pago, pode ser tirado.
+f 1 protected / protect / protecting | be + particípio: “be protected”.
+f 9 paid / pay / paying | “Was paid by” = foi pago por.
+f 5 until / since / during | “Innocent until proven guilty”: inocente até prova em contrário.
+f 10 held / hold / holding | can + be + particípio: “be held”.
+x How do you say “A porta foi fechada”? | *The door was closed. | The door closed was. | The door was close. | be + particípio: “was closed”.
+x A man was arrested this morning. What does the law say about him today? | *He is innocent until proven guilty. | He is guilty until proven innocent. | He has to pay first and talk later. | Primeiro as provas, depois a sentença.
+x Which sentence is about religion? | *Freedom of worship was won at a high price. | The bridge was built last year. | The store is closed on Sundays. | “Worship” = culto, adoração.
+P “Worship” começa como “work” e “word”: “UÂR-xip”, com os lábios em bico e a língua enrolada. | w_sound
+T1 Protegidos por lei | Falar de direitos usando a voz passiva. | Quando você concluir esta lição, vai saber defender em inglês aquilo que ninguém pode tirar de você.
+T2 O preço da liberdade | Falar do que outros conquistaram por nós. | Quando você disser “we shouldn't take freedom for granted”, vai dizer com gratidão.
+D A defesa não tem mais perguntas
+theo: Somebody drew on the wall, and it wasn't me! | Alguém desenhou na parede, e não fui eu!
+alice: Relax, son. You are innocent until proven guilty. | Calma, filho. Você é inocente até prova em contrário.
+theo: And what about Maitê? | E a Maitê?
+lucas: She is innocent, too. Everybody is equal before the law. | Ela também é inocente. Todos são iguais perante a lei.
+maite: Look, Mommy! I made a cow! | Olhe, mamãe! Eu fiz uma vaca!
+alice: The defense has no more questions. | A defesa não tem mais perguntas.
+L O nome certo, o homem errado
+alice: My client was arrested by mistake last night. | O meu cliente foi preso por engano ontem à noite.
+lucas: By mistake? How is that possible? | Por engano? Como isso é possível?
+alice: He has the same name as another man. | Ele tem o mesmo nome de outro homem.
+lucas: And has he been released? | E ele já foi solto?
+alice: Yes, this morning. Nobody had asked for his date of birth. | Sim, hoje de manhã. Ninguém tinha perguntado a data de nascimento dele.
+lucas: One simple question, and he would have slept at home. | Uma pergunta simples, e ele teria dormido em casa.
+? Why was the man arrested? | *He has the same name as another man | He had stolen a car | He had lost his documents
+? When was he released? | *This morning | Last night | After three days
+? What had nobody asked him? | *His date of birth | His address | The name of his lawyer
+H 🪟 A Janela Aberta | A família nova da rua os convidou para jantar. Antes da oração, dona Nadia, a avó, levantou-se e fechou todas as janelas.
+theo: Mom, why did she close the windows? It was so hot! | Mamãe, por que ela fechou as janelas? Estava tão quente!
+alice: And then she prayed so quietly that I could hardly hear her. | E depois ela orou tão baixinho que eu mal conseguia ouvir.
+!de What did the grandmother do before praying? | *She closed the windows | She turned on the radio | She locked the dog outside | Certos hábitos nascem do medo.
+lucas: In her country, prayer was forbidden. Her father was arrested for owning a Bible. | No país dela, a oração era proibida. O pai dela foi preso por ter uma Bíblia.
+theo: Arrested? For a book? | Preso? Por um livro?
+!de Why was her father arrested? | *He owned a Bible | He had stolen a book | He had broken a window | Ela tinha oito anos. Aprendeu a cantar sem fazer som.
+alice: So I held her hands and told her, “Here, your faith is protected by law.” | Então eu segurei as mãos dela e lhe disse: “Aqui, a sua fé é protegida por lei.”
+!ce Complete o que Alice disse depois: “Here, it can't be ___ away from you.” | *taken | take | took | can't + be + particípio: “be taken away” = ser tirado.
+theo: Then you stood up and opened the window! | Então a senhora se levantou e abriu a janela!
+lucas: And she started to sing, louder and louder, until the whole street could hear. | E ela começou a cantar, cada vez mais alto, até a rua inteira ouvir.
+!m Por que ela chorava enquanto cantava? | *Porque nunca tinha cantado de janela aberta | Porque tinha esquecido a letra | Porque a sopa esfriou | Setenta anos de silêncio saíram por aquela janela.
+R alice Thank you for coming. What does freedom mean to you? | Obrigada por ter vindo. O que a liberdade significa para você?
+> It means I can pray with the windows open. | Significa que eu posso orar de janelas abertas. | It means a fair trial for everyone. ; It means my home is protected by law. ; It's something we shouldn't take for granted.
++ That's beautiful. Who paid for that freedom? | Que bonito. Quem pagou por essa liberdade?
+> It was paid by people we never met. | Ela foi paga por pessoas que nunca conhecemos. | My grandparents did. ; Brave soldiers did, ma'am. ; Many good people, at a high price.
++ And how can we protect it today? | E como podemos protegê-la hoje?
+> We can teach it to our children. | Podemos ensiná-la aos nossos filhos. | We can respect the law. ; We can speak up with respect. ; We can defend other people's rights, too.
+I Você é o tipo de pessoa que defende a liberdade do outro como se fosse a sua.
+J Ao abrir a janela de manhã, um pensamento vai entrar com a luz: “I don't take this for granted.”
+F Imagine uma casa com todas as janelas fechadas. | Uma delas se abre, e uma voz sai por ela. | Perceba que essa voz livre também é a sua.
+
+=== 80 | w73 | schwa final_consonant s_cluster
+G Montar um argumento: in my view, the evidence suggests, on the one hand, for this reason.
+c In my view | A meu ver
+c The evidence suggests | As evidências sugerem
+c Make a strong case | Apresentar bons argumentos
+c On the one hand | Por um lado
+c On the other hand | Por outro lado
+c I see your point | Entendo o seu ponto
+c Stick to the facts | Ater-se aos fatos
+c Jump to conclusions | Tirar conclusões precipitadas
+c Back it up | Comprovar o que se diz
+c For this reason | Por essa razão
+s alice In my view, this law protects nobody. | A meu ver, esta lei não protege ninguém.
+s lucas The evidence suggests that the road is dangerous. | As evidências sugerem que a estrada é perigosa.
+s alice If you want their votes, make a strong case. | Se você quer os votos deles, apresente bons argumentos.
+s alice On the one hand, the plan is cheap. | Por um lado, o plano é barato.
+s lucas On the other hand, it isn't safe. | Por outro lado, não é seguro.
+s lucas I see your point, but I disagree. | Entendo o seu ponto, mas discordo.
+s alice Let's stick to the facts. | Vamos nos ater aos fatos.
+s lucas A good officer doesn't jump to conclusions. | Um bom oficial não tira conclusões precipitadas.
+s alice That's a serious claim. Can you back it up? | Essa é uma afirmação séria. Você pode comprovar o que diz?
+s lucas For this reason, I will vote against the project. | Por essa razão, eu vou votar contra o projeto.
+N Do ponto de vista à conclusão | Opinião: In my view… A meu ver… // Prova: The evidence suggests that… // Os dois lados: On the one hand… On the other hand… // Reconhecer o outro: I see your point, but… // Conclusão: For this reason… Por essa razão…
+f 4 hand / head / foot | “On the one hand” = por um lado. Em inglês, o argumento tem mãos.
+f 6 point / dot / spot | “I see your point” = entendo o seu ponto.
+f 8 jump / jumps / jumping | Depois de “doesn't”, o verbo vai sem S.
+f 2 suggests / suggest / suggesting | “Evidence” é singular em inglês: “the evidence suggests”.
+x Someone says something shocking and shows no proof. What do you ask? | *Can you back it up? | Can you back up? | Can you give it back? | “Back it up” = comprovar. “Back up” é dar ré.
+x You want to show both sides of a question. Which words help you? | *On the one hand, and on the other hand | Once upon a time, and in the end | On the right hand, and on the left foot | Um lado, e depois o outro.
+x You respect someone, but you don't agree. What do you say? | *I see your point, but I disagree. | You have no point at all. | I see your face, but I disagree. | Primeiro reconheça, depois discorde.
+P “Evidence” tem a força no começo: “É-vi-dâns”. As outras sílabas quase somem. | schwa
+T1 A meu ver | Dar opinião e sustentá-la com provas. | Quando você concluir esta lição, as suas opiniões em inglês vão ter alicerce.
+T2 Por outro lado | Pesar os dois lados antes de concluir. | Quando alguém tirar uma conclusão precipitada, você vai trazer a conversa de volta aos fatos.
+D Sorvete no café da manhã
+theo: In my view, ice cream should be served at breakfast. | A meu ver, sorvete deveria ser servido no café da manhã.
+alice: That's a serious claim. Can you back it up? | Essa é uma afirmação séria. Você pode comprovar?
+theo: It's made of milk, and milk is healthy. | É feito de leite, e leite é saudável.
+lucas: He knows how to make a strong case. | Ele sabe apresentar bons argumentos.
+alice: On the other hand, it's also made of sugar. | Por outro lado, também é feito de açúcar.
+maite: I vote yes! | Eu voto sim!
+L Sete acidentes
+alice: The neighbors want a stop sign on our corner. | Os vizinhos querem uma placa de pare na nossa esquina.
+lucas: Let's not jump to conclusions. When did the accidents happen? | Não vamos tirar conclusões precipitadas. Quando os acidentes aconteceram?
+alice: There were seven this year, and all of them at night. | Foram sete este ano, e todos à noite.
+lucas: Then maybe the problem isn't speed. How many streetlights work there? | Então talvez o problema não seja a velocidade. Quantos postes de luz funcionam ali?
+alice: None! They have been off since January. | Nenhum! Estão apagados desde janeiro.
+lucas: Now you can make a strong case. | Agora você tem um bom argumento.
+? What do the neighbors want? | *A stop sign | A wider street | A police car
+? When did the accidents happen? | *At night | In the morning | On weekends
+? What is probably the real problem? | *There is no light on the corner | People drive too fast | The sign is too small
+H ⚖️ O Advogado dos Inimigos | Boston, 1770. Soldados ingleses atiraram contra uma multidão, e cinco homens morreram. A cidade quer vingança. Alice conta a história de quem aceitou defendê-los.
+alice: Several lawyers were asked, and they all said no. | Vários advogados foram procurados, e todos disseram não.
+lucas: Then someone knocked on John Adams's door. | Então alguém bateu à porta de John Adams.
+!de Why did the other lawyers refuse? | *The whole city was against the soldiers | The soldiers spoke another language | The trial was too far away | Defender um inimigo pode custar os amigos.
+theo: But he was against the English king! Why did he accept? | Mas ele era contra o rei inglês! Por que ele aceitou?
+alice: Because even an enemy deserves a fair trial. | Porque até um inimigo merece um julgamento justo.
+!m O que Adams estava arriscando? | *O nome, os clientes e a amizade da cidade | A herança do rei | Nada, porque a multidão o apoiava | Anos depois, ele contou que perdeu mais da metade dos clientes.
+lucas: In court, he didn't shout. He talked only about what had been proven. | No tribunal, ele não gritou. Falou apenas do que tinha sido provado.
+alice: The crowd had been throwing ice and rocks at the soldiers. | A multidão tinha atirado gelo e pedras nos soldados.
+!ce Complete a frase que Adams disse aos jurados: “Facts are ___ things.” | *stubborn | student | stomach | “Stubborn” = teimoso. Os fatos não mudam para nos agradar.
+alice: The captain was released, and so were six of the eight soldiers. | O capitão foi solto, e também seis dos oito soldados.
+theo: Did the people hate him forever? | O povo o odiou para sempre?
+lucas: No. Six years later, they trusted him with their independence. | Não. Seis anos depois, confiaram a ele a sua independência.
+!de What had the people learned about Adams? | *He was fair even to his enemies | He was a friend of the king | He only worked for money | Ele chamou aquela defesa de um dos melhores serviços que prestou ao seu país.
+R alice Good evening, sir. You have two minutes to speak. | Boa noite. O senhor tem dois minutos para falar.
+> Thank you. In my view, we need a new library. | Obrigado. A meu ver, nós precisamos de uma biblioteca nova. | In my view, our street is too dark. ; I'm against this project, ma'am. ; I would like to stick to the facts.
++ That's a serious claim. Can you back it up? | Essa é uma afirmação séria. O senhor pode comprovar?
+> Yes. The numbers are on this page. | Sim. Os números estão nesta página. | The evidence suggests that it works. ; Two hundred neighbors have signed this letter. ; Yes, ma'am. I brought photos.
++ But it costs a lot of money. What do you say to that? | Mas isso custa muito dinheiro. O que o senhor diz?
+> I see your point. On the other hand, it will last for generations. | Entendo o seu ponto. Por outro lado, vai durar gerações. | I see your point, but it's worth it. ; Then let's build a small one first. ; For this reason, we are asking for help.
+I Você é o tipo de pessoa que muda de ideia diante dos fatos, e não dos gritos.
+J Quando ouvir uma acusação, a sua mente vai perguntar com calma: “Can you back it up?”
+F Imagine um tribunal cheio e barulhento. | Um homem se levanta sozinho, com uma folha de papel na mão. | Perceba que a coragem, às vezes, fala baixo.
+
+=== 81 | w114 | final_consonant ed_ending silent
+G Voz passiva em todos os tempos: is made, was written, is being built, has been sold, will be delivered.
+c Made by hand | Feito à mão
+c It was written by | Foi escrito por
+c It is being built | Está sendo construído
+c It has been sold | Já foi vendido
+c It will be delivered | Será entregue
+c Created equal | Criados iguais
+c It is known as | É conhecido como
+c Mistakes were made | Erros foram cometidos
+c It must be done | Tem que ser feito
+c We were taught to | Nós fomos ensinados a
+s lucas My grandfather's boots were made by hand. | As botas do meu avô foram feitas à mão.
+s alice It was written by a group of brave men. | Foi escrito por um grupo de homens corajosos.
+s lucas The new bridge? It is being built right now. | A ponte nova? Está sendo construída agora mesmo.
+s alice I'm sorry, but it has been sold. | Sinto muito, mas já foi vendido.
+s lucas Your package is small, so it will be delivered today. | O seu pacote é pequeno, então será entregue hoje.
+s alice All of us were created equal. | Todos nós fomos criados iguais.
+s lucas Our town is small. It is known as the city of bells. | A nossa cidade é pequena. É conhecida como a cidade dos sinos.
+s alice “Mistakes were made” is not an apology. | “Erros foram cometidos” não é um pedido de desculpas.
+s lucas Nobody likes this job, but it must be done. | Ninguém gosta deste trabalho, mas ele tem que ser feito.
+s theo We were taught to say “please” and “thank you.” | Nós fomos ensinados a dizer “por favor” e “obrigado”.
+N Passiva em todos os tempos | is made = é feito; was made = foi feito. // is being built = está sendo construído; has been sold = já foi vendido. // will be delivered = será entregue; must be done = tem que ser feito. // Quem fez entra com “by”. Sem o “by”, a passiva pode esconder o culpado!
+f 3 being / been / be | is + being + particípio = está sendo.
+f 4 been / being / be | has + been + particípio = já foi.
+f 5 be / been / being | will + be + particípio = será.
+f 10 taught / teach / teaching | were + particípio: “were taught”.
+x A politician says, “Mistakes were made.” What is missing? | *Who made them | How to say it in English | The word “sorry” in Portuguese | Sem o “by”, ninguém sabe quem errou.
+x Your pizza is on its way. What do they tell you? | *It will be delivered soon. | It will deliver soon. | It will been delivered soon. | will + be + particípio.
+x The house is not for sale anymore. What does the sign say? | *It has been sold. | It has been selling. | It has sold been. | has + been + particípio.
+P “Built”, “sold” e “taught” fecham a porta no fim: T ou D secos, sem “i” depois. “Bilt”, “sôuld”, “tót”. | final_consonant
+T1 Foi feito, será feito | Usar a passiva em qualquer tempo. | Quando você concluir esta lição, as notícias em inglês vão ficar mais claras para você.
+T2 Por quem? | Descobrir quem está por trás da frase. | Quando alguém disser “mistakes were made”, você vai perguntar, sorrindo: “By whom?”
+D O pé misterioso
+theo: Mom, the window was broken by a ball. | Mamãe, a janela foi quebrada por uma bola.
+alice: And who was the ball kicked by? | E por quem a bola foi chutada?
+theo: It was kicked by a foot. | Ela foi chutada por um pé.
+lucas: And where is that foot now? | E onde está esse pé agora?
+theo: In my shoe. | No meu sapato.
+alice: Thank you, Theo. The truth has been found. | Obrigada, Theo. A verdade foi encontrada.
+L A colcha da bisavó
+lucas: Who made this beautiful quilt? | Quem fez esta colcha tão bonita?
+alice: It was made by my great-grandmother, by candlelight. | Ela foi feita pela minha bisavó, à luz de velas.
+lucas: It has been repaired here, and here, too. | Ela foi remendada aqui, e aqui também.
+alice: First by my grandmother, and then by my mother. | Primeiro pela minha avó, e depois pela minha mãe.
+lucas: And there is a new hole in this corner. | E há um buraco novo neste canto.
+alice: I know. That one was left for me. | Eu sei. Esse foi deixado para mim.
+? Who made the quilt? | *Alice's great-grandmother | Alice's mother | Lucas's aunt
+? What has happened to it over the years? | *It has been repaired | It has been sold | It has been forgotten
+? Who is going to fix the new hole? | *Alice | Her mother | A store in town
+H 📜 O Homem dos Sacos de Linho | Washington, agosto de 1814. O exército inimigo está a um dia da capital. Num escritório do governo, um funcionário olha para uma parede cheia de papéis. Lucas conta a história.
+lucas: The Declaration of Independence was kept in that office. | A Declaração de Independência era guardada naquele escritório.
+theo: The real one? With the signatures? | A de verdade? Com as assinaturas?
+!de What was kept in the office? | *A famous document | A bag of gold | The enemy's flag | O papel dizia que todos são criados iguais.
+lucas: A clerk had linen bags made, and the papers were put inside. | Um funcionário encomendou sacos de linho, e os papéis foram guardados neles.
+alice: A powerful man told him, “Don't worry. The enemy isn't coming here.” | Um homem poderoso lhe disse: “Não se preocupe. O inimigo não vem para cá.”
+!m O que o funcionário fez com esse conselho? | *Agradeceu e continuou enchendo os sacos | Foi para casa dormir | Rasgou os papéis | Chamava-se Stephen Pleasonton. Respondeu que a prudência mandava salvar os documentos.
+lucas: The bags were taken by cart to an empty stone house, far away. | Os sacos foram levados de carroça para uma casa de pedra vazia, bem longe.
+theo: And what happened to the city? | E o que aconteceu com a cidade?
+!ce Complete: “That night, the White House ___ burned.” | *was | were | has | Singular no passado: “was burned” = foi incendiada.
+alice: From far away, people saw a red sky over Washington. | De longe, as pessoas viram um céu vermelho sobre Washington.
+lucas: But the document had been saved, and it can still be seen today. | Mas o documento tinha sido salvo, e ainda pode ser visto hoje.
+!de Who saved the Declaration? | *An office clerk | A famous general | The president | Quase ninguém sabe o nome dele. O papel que ele salvou, o mundo inteiro conhece.
+R lucas What a beautiful table! Was it made in a factory? | Que mesa bonita! Ela foi feita numa fábrica?
+> No, sir. It was made by hand. | Não, senhor. Ela foi feita à mão. | It was made by my grandfather. ; It was made in this room, sir. ; No. It took three months.
++ By hand! And what are these letters under it? | À mão! E que letras são estas embaixo dela?
+> They were carved by my father. | Elas foram entalhadas pelo meu pai. | It was signed by the maker. ; That's the name of my family. ; They were left there for my children.
++ I would love to buy it. How much is it? | Eu adoraria comprá-la. Quanto custa?
+> I'm sorry, but it has been sold. | Sinto muito, mas já foi vendida. | It isn't for sale, sir. ; Another one is being built right now. ; Five hundred dollars. It will be delivered tomorrow.
+I Você é o tipo de pessoa que diz “fui eu” quando seria mais fácil dizer “foi feito”.
+J Quando ouvir “Mistakes were made”, uma perguntinha vai surgir: “By whom?”
+F Imagine um homem comum enchendo sacos de linho à luz de uma vela. | Ninguém o aplaude, e a cidade dorme. | Perceba que a história também é escrita por quem cumpre o dever em silêncio.
+
+=== 82 | w27 | ed_ending final_l h_aspirated
+G Discurso indireto: said (that), told me, asked if, told us to; am → was, will → would.
+c He told me that | Ele me disse que
+c She asked if | Ela perguntou se
+c He told us to wait | Ele nos disse para esperar
+c What did she say? | O que ela disse?
+c Word for word | Palavra por palavra
+c Get it wrong | Entender errado
+c Take a message | Anotar um recado
+c I was told that | Disseram-me que
+c As far as I know | Até onde eu sei
+c Hear him out | Ouvi-lo até o fim
+s lucas He told me that the road was closed. | Ele me disse que a estrada estava fechada.
+s alice She asked if we needed help. | Ela perguntou se nós precisávamos de ajuda.
+s lucas He told us to wait by the gate. | Ele nos disse para esperar ao lado do portão.
+s theo What did she say about my drawing? | O que ela disse sobre o meu desenho?
+s alice Please repeat the message word for word. | Por favor, repita o recado palavra por palavra.
+s lucas Ask again, so that you don't get it wrong. | Pergunte de novo, para não entender errado.
+s alice He isn't here right now. Can I take a message? | Ele não está aqui agora. Posso anotar um recado?
+s alice I was told that the meeting had been canceled. | Disseram-me que a reunião tinha sido cancelada.
+s lucas As far as I know, nobody was hurt. | Até onde eu sei, ninguém se machucou.
+s alice Before you answer him, hear him out. | Antes de responder a ele, ouça-o até o fim.
+N Contar o que o outro disse | “I am tired.” → He said (that) he was tired. O tempo dá um passo para trás. // “I will call.” → She said she would call. “I saw it.” → He said he had seen it. // say + frase; tell + pessoa + frase: He told me that… // Pergunta: She asked if I was ready. Ordem: He told us to wait.
+f 2 if / that / what | Pergunta de sim ou não vira “asked if” = perguntou se.
+f 1 told / said / spoke | Com a pessoa logo depois, use “told”: “told me”.
+f 3 to wait / wait / waiting | Ordem contada: told + pessoa + to + verbo.
+f 8 told / said / spoken | “I was told that” = disseram-me que.
+x “I am hungry,” said Theo. How do you report it? | *Theo said he was hungry. | Theo said he am hungry. | Theo told he was hungry. | O tempo dá um passo para trás: “am” vira “was”.
+x “Will you come?” she asked me. How do you report it? | *She asked if I would come. | She asked will I come. | She told if I would come. | “Will” vira “would”, e a pergunta ganha “if”.
+x Your brother is explaining, and you already want to argue. What should you do? | *Hear him out. | Throw him out. | Leave him out. | “Hear him out” = ouvi-lo até o fim.
+P “Asked” parece ter duas sílabas, mas tem uma só: “éskt”. O mesmo vale para “asked if”: “éskt-if”. | ed_ending
+T1 Ele disse que | Contar o que outra pessoa disse. | Quando você concluir esta lição, vai conseguir levar um recado sem deixar cair nenhuma palavra.
+T2 Ouvir até o fim | Perguntar, conferir e só então responder. | Quando a resposta quiser sair depressa, você vai se lembrar: “Hear him out.”
+D Telefone sem fio
+alice: Grandma said that she was bringing eight pies. Tell your father. | A vovó disse que ia trazer oito tortas. Conte ao seu pai.
+theo: Dad, Mom told me that Grandma had eight eyes. | Papai, a mamãe me disse que a vovó tinha oito olhos.
+lucas: Eight eyes? Maitê, I was told that Grandma was a spider. | Oito olhos? Maitê, disseram-me que a vovó era uma aranha.
+maite: Grandma is a spider! Run! | A vovó é uma aranha! Corram!
+alice: What did she say? | O que ela disse?
+lucas: Word for word? I have no idea. | Palavra por palavra? Eu não faço ideia.
+L A surpresa do coronel
+alice: The colonel called. He asked if you could come in on Friday. | O coronel ligou. Ele perguntou se você podia ir lá na sexta.
+lucas: Did he say why? | Ele disse por quê?
+alice: He said that it was a surprise. | Ele disse que era uma surpresa.
+lucas: A good one or a bad one? | Boa ou ruim?
+alice: He told me not to tell you. | Ele me disse para não lhe contar.
+lucas: So you know! | Então você sabe!
+? Who called? | *The colonel | Alice's mother | One of Alice's clients
+? When does he want to see Lucas? | *On Friday | On Monday | Tonight
+? What did the colonel ask Alice to do? | *To keep a secret | To come on Friday, too | To bake a cake
+H 📞 A Metade do Recado | Duas da tarde. O telefone de Lucas toca no quartel. É da escola, a ligação está péssima, e ele só ouve pedaços: Theo, árvore, caiu, venha.
+lucas: The teacher said that Theo had climbed a tree! Then the line went dead. | A professora disse que o Theo tinha subido numa árvore! Aí a ligação caiu.
+alice: Slow down, my love. What did she say, word for word? | Calma, meu amor. O que ela disse, palavra por palavra?
+!de How much of the message did Lucas hear? | *Only a part of it | All of it | Nothing at all | Quem ouve só a metade completa o resto com o medo.
+lucas: She said “fell.” I'm sure of it. I'm on my way to the school! | Ela disse “caiu”. Tenho certeza. Estou indo para a escola!
+!ce Lucas entra correndo e fala com a secretária. Complete: “I was ___ that my son had fallen!” | *told | said | tell | “I was told that” = disseram-me que.
+theo: Dad, why are you running? Look! A baby bird fell out of the tree! | Papai, por que o senhor está correndo? Olhe! Um filhote de passarinho caiu da árvore!
+lucas: A bird? The bird fell, and not you? | Um passarinho? Foi o passarinho que caiu, e não você?
+!de What really happened? | *A baby bird fell | Theo broke his arm | The tree fell | Theo tinha subido na árvore para pôr o filhote de volta no ninho.
+alice: The teacher was asking if you could come and see your brave boy. | A professora estava perguntando se você podia vir ver o seu menino corajoso.
+lucas: I heard three words, and I wrote the rest myself. | Eu ouvi três palavras e escrevi o resto sozinho.
+!m O que Lucas aprendeu com a metade do recado? | *A ouvir até o fim antes de concluir | A não atender o telefone no trabalho | A mandar cortar a árvore | Responder antes de ouvir é tolice, diz o provérbio.
+R alice Hello, this is Alice. Is my husband there? | Alô, aqui é a Alice. O meu marido está aí?
+> No, ma'am. Can I take a message? | Não, senhora. Posso anotar um recado? | He told me that he was in a meeting. ; As far as I know, he went home. ; He asked if you could call later.
++ Yes, please. Tell him that his soup is getting cold. | Sim, por favor. Diga a ele que a sopa dele está esfriando.
+> I'll tell him word for word. | Vou dizer a ele palavra por palavra. | Could you repeat that, please? ; I don't want to get it wrong. ; Of course, ma'am. Anything else?
++ Did he say anything about dinner? | Ele disse alguma coisa sobre o jantar?
+> He said he would be home by seven. | Ele disse que estaria em casa até as sete. | He said he was very hungry. ; He told us to finish first. ; He said he had already bought the bread.
+I Você é o tipo de pessoa que ouve até a última palavra.
+J Quando a resposta quiser correr na frente, uma frase vai segurar você: “Hear him out.”
+F Imagine alguém lhe contando uma coisa difícil. | Você não interrompe. Só ouve, até o silêncio. | Perceba que ouvir assim já é uma resposta.
+
+=== 83 | w115 | silent th_voiceless final_consonant
+G Palavras do tribunal: under oath, plead not guilty, find + pessoa + guilty.
+c Raise your right hand | Levante a mão direita
+c Swear to tell the truth | Jurar dizer a verdade
+c Under oath | Sob juramento
+c The defense rests | A defesa encerra
+c Reach a verdict | Chegar a um veredito
+c Beyond a reasonable doubt | Além de uma dúvida razoável
+c Call a witness | Chamar uma testemunha
+c Find him guilty | Considerá-lo culpado
+c Plead not guilty | Declarar-se inocente
+c The burden of proof | O ônus da prova
+s alice Please stand and raise your right hand. | Por favor, fique em pé e levante a mão direita.
+s alice Do you swear to tell the truth? | O senhor jura dizer a verdade?
+s lucas You are under oath, so choose your words well. | O senhor está sob juramento, então escolha bem as palavras.
+s alice Your Honor, the defense rests. | Excelência, a defesa encerra.
+s lucas The jury needed two days to reach a verdict. | O júri precisou de dois dias para chegar a um veredito.
+s alice Guilt must be proven beyond a reasonable doubt. | A culpa deve ser provada além de uma dúvida razoável.
+s alice Your Honor, I would like to call a witness. | Excelência, eu gostaria de chamar uma testemunha.
+s lucas Without proof, they could not find him guilty. | Sem provas, não puderam considerá-lo culpado.
+s alice My client will plead not guilty. | O meu cliente vai se declarar inocente.
+s alice The burden of proof is not on my client. | O ônus da prova não é do meu cliente.
+N Palavras do tribunal | judge = juiz; jury = júri; lawyer = advogado; witness = testemunha. // Ao juiz se diz “Your Honor” = Excelência. // plead guilty / not guilty = declarar-se culpado / inocente. // find + pessoa + guilty = considerar culpado: They found him guilty. // under oath = sob juramento.
+f 3 oath / oak / both | “Under oath” = sob juramento. “Oak” é carvalho.
+f 5 reach / arrive / go | “Reach” dispensa o “a”: “reach a verdict” = chegar a um veredito.
+f 6 doubt / debt / date | “Doubt” = dúvida, com o B mudo. “Debt” é dívida.
+f 9 plead / please / play | “Plead not guilty” = declarar-se inocente.
+x A witness lied after promising to tell the truth. What did he break? | *His oath | His chair | The burden of proof | “Oath” = juramento.
+x The lawyer has nothing more to show. What does she say? | *The defense rests, Your Honor. | The defense is sleeping, Your Honor. | The defense is broken, Your Honor. | “The defense rests” = a defesa encerra.
+x There is no proof against him. What should the jury do? | *Find him not guilty | Find him a chair | Find him guilty anyway | “Find him not guilty” = considerá-lo inocente.
+P “Doubt” tem um B que ninguém pronuncia: “dáut”. E “oath” termina com a língua entre os dentes: “ôuth”. | silent
+T1 A verdade, sob juramento | Entender o que se diz num tribunal. | Quando você concluir esta lição, os filmes de tribunal vão falar a sua língua.
+T2 Além de uma dúvida razoável | Falar de prova, de júri e de veredito. | Quando alguém contar só um lado, você vai esperar o segundo.
+D A testemunha voadora
+theo: Raise your right hand, Dad! | Levante a mão direita, papai!
+lucas: I can't. I'm holding your sister. | Eu não posso. Estou segurando a sua irmã.
+theo: Then raise my sister! | Então levante a minha irmã!
+alice: Do you swear to tell the truth, little lady? | A senhorita jura dizer a verdade?
+maite: Yes! Higher, Daddy! | Sim! Mais alto, papai!
+lucas: The witness is under oath and over my head. | A testemunha está sob juramento e sobre a minha cabeça.
+L Os óculos da testemunha
+lucas: You look worried. How is the trial going? | Você parece preocupada. Como vai o julgamento?
+alice: The other lawyer spoke first, and everybody believed him. | O outro advogado falou primeiro, e todos acreditaram nele.
+lucas: Of course. They have only heard one side. | Claro. Eles só ouviram um lado.
+alice: I'll be speaking in fifteen minutes. | Eu vou estar falando daqui a quinze minutos.
+lucas: What is your first question going to be? | Qual vai ser a sua primeira pergunta?
+alice: “Sir, were you wearing your glasses that night?” | “O senhor estava usando os seus óculos naquela noite?”
+? Who spoke first? | *The other lawyer | Alice | The judge
+? When will Alice speak? | *In fifteen minutes | In fifty minutes | Tomorrow morning
+? What does Alice want to know about the witness? | *If he could see well | If he was at home | If he knows the judge
+H 🌙 A Lua no Banco dos Réus | Illinois, 1858. Um rapaz é acusado de ter matado um homem à noite. A mãe dele, viúva e pobre, pede ajuda a um advogado alto e magro. Alice conta a história.
+alice: The lawyer's name was Abraham Lincoln, and he didn't charge her a cent. | O advogado se chamava Abraham Lincoln, e não cobrou dela um centavo.
+lucas: But there was a witness who said that he had seen everything. | Mas havia uma testemunha que dizia ter visto tudo.
+!de What did the witness say? | *He had seen the crime | He had been asleep | He had helped the widow | A testemunha falou primeiro, e quase todos acreditaram.
+theo: At night? How could he see? | De noite? Como ele conseguia enxergar?
+alice: That was Lincoln's question. The man said that the moon was high and bright. | Foi essa a pergunta de Lincoln. O homem disse que a lua estava alta e brilhante.
+!ce A testemunha está sob juramento. Complete a pergunta: “Do you ___ that the moon was high?” | *swear | sweat | sweet | “Swear” = jurar. “Sweat” é suar.
+lucas: Then Lincoln opened a little book: an almanac. | Então Lincoln abriu um livrinho: um almanaque.
+alice: At that hour, the moon was already low and almost gone. | Àquela hora, a lua já estava baixa, quase se pondo.
+!de What did the almanac show? | *There wasn't enough light to see so well | The book was too old | It was raining that night | Um livrinho de bolso falou mais alto do que a testemunha.
+theo: So the first story wasn't true! | Então a primeira história não era verdade!
+alice: The jury found him not guilty, and his mother was waiting outside. | O júri o considerou inocente, e a mãe estava esperando lá fora.
+!m Por que é preciso ouvir os dois lados? | *Porque o primeiro a falar sempre parece ter razão | Porque o segundo lado sempre mente | Porque assim o julgamento demora mais | O primeiro parece ter razão, até que venha outro e o questione.
+R alice Good morning, sir. Please raise your right hand. | Bom dia. Por favor, levante a mão direita.
+> I swear to tell the truth. | Eu juro dizer a verdade. | Good morning, Your Honor. ; Yes, ma'am. ; Am I under oath now?
++ Where were you on the night of the storm? | Onde o senhor estava na noite da tempestade?
+> I was at home with my family. | Eu estava em casa com a minha família. | I was driving home. ; I was working late, ma'am. ; I was at church until nine.
++ And did you see the accident with your own eyes? | E o senhor viu o acidente com os próprios olhos?
+> No. I was told about it the next day. | Não. Contaram-me no dia seguinte. | Yes, I saw it from my window. ; I heard it, but I didn't see it. ; It was too dark to be sure.
+I Você é o tipo de pessoa que espera o segundo lado falar.
+J Quando uma história parecer perfeita demais, uma pergunta vai acender dentro de você: “How high was the moon?”
+F Imagine uma sala cheia, todos já convencidos. | Alguém abre um livrinho, sem pressa, na página certa. | Perceba o silêncio de quando a verdade entra.
+
+=== 84 | w48 | th_voiceless final_consonant r_sound
+G Firmeza: no matter what, even if, sooner or later; admit + -ing.
+c No matter what | Aconteça o que acontecer
+c Stand by the truth | Ficar do lado da verdade
+c Set the record straight | Esclarecer os fatos
+c A half-truth | Uma meia verdade
+c Come to light | Vir à tona
+c Cover it up | Encobrir
+c Admit a mistake | Admitir um erro
+c A clear conscience | Uma consciência tranquila
+c Spread a rumor | Espalhar um boato
+c Even if it hurts | Mesmo que doa
+s lucas Tell the truth, no matter what. | Diga a verdade, aconteça o que acontecer.
+s alice It takes courage to stand by the truth. | É preciso coragem para ficar do lado da verdade.
+s lucas I called the newspaper to set the record straight. | Eu liguei para o jornal para esclarecer os fatos.
+s alice A half-truth is often a whole lie. | Uma meia verdade costuma ser uma mentira inteira.
+s alice Sooner or later, the facts will come to light. | Mais cedo ou mais tarde, os fatos virão à tona.
+s lucas He broke it, and then he tried to cover it up. | Ele quebrou e depois tentou encobrir.
+s lucas Strong people admit a mistake quickly. | Pessoas fortes admitem um erro depressa.
+s alice There is no softer pillow than a clear conscience. | Não há travesseiro mais macio do que uma consciência tranquila.
+s alice Check the story before you spread a rumor. | Confira a história antes de espalhar um boato.
+s theo I'll tell you the truth, even if it hurts. | Eu vou lhe dizer a verdade, mesmo que doa.
+N Firmeza em palavras | no matter what = aconteça o que acontecer; no matter who = não importa quem. // even if = mesmo que (talvez aconteça); even though = embora (já aconteceu). // admit + verbo com -ing: He admitted breaking it. // sooner or later = mais cedo ou mais tarde.
+f 1 matter / master / mother | “No matter what” = aconteça o que acontecer.
+f 5 light / right / night | “Come to light” = vir à tona, vir à luz.
+f 6 cover / recover / discover | “Cover it up” = encobrir.
+f 10 hurts / hurt / hurting | “It” pede S: “it hurts”.
+x A man tells only the part of the story that helps him. What is that? | *A half-truth | A clear conscience | A fair trial | “A half-truth” = uma meia verdade.
+x A newspaper printed something false about your company. What do you do? | *I set the record straight. | I set the table. | I break the record. | “Set the record straight” = esclarecer os fatos.
+x Which sentence shows the most courage? | *I'll say it, even if it costs me. | I'll say it if nobody gets angry. | I'll say it when it's safe. | “Even if” = mesmo que.
+P “Truth” termina com a língua entre os dentes, soprando: “trúth”. Se a língua ficar atrás, vira “truf” ou “trut”. | th_voiceless
+T1 Aconteça o que acontecer | Falar da verdade com firmeza. | Quando você concluir esta lição, dizer a verdade em inglês vai ficar mais fácil do que escondê-la.
+T2 Mesmo que doa | Admitir erros e desfazer boatos. | Quando um boato chegar até você, vai parar em você.
+D O chapéu da verdade
+alice: Theo, what do you think of my new hat? | Theo, o que você acha do meu chapéu novo?
+theo: You told me to tell the truth, no matter what. | A senhora me disse para dizer a verdade, aconteça o que acontecer.
+lucas: Careful, son. Very careful. | Cuidado, filho. Muito cuidado.
+theo: It looks like a sleeping chicken. | Parece uma galinha dormindo.
+maite: I want the chicken! | Eu quero a galinha!
+alice: Interesting. Your father told me that it was elegant. | Interessante. O seu pai me disse que era elegante.
+L A farinha velha
+alice: People are saying that the bakery uses old flour. | Estão dizendo que a padaria usa farinha velha.
+lucas: Who told you that? | Quem lhe disse isso?
+alice: A neighbor. She had heard it from her cousin. | Uma vizinha. Ela tinha ouvido da prima.
+lucas: And who told the cousin? | E quem contou para a prima?
+alice: I called her and asked. It was the owner of the other bakery. | Eu liguei para ela e perguntei. Foi o dono da outra padaria.
+lucas: Then let's buy double today and set the record straight. | Então hoje vamos comprar em dobro e esclarecer os fatos.
+? What is the rumor about? | *Old flour | High prices | A dirty kitchen
+? Who started the rumor? | *The owner of the other bakery | The neighbor | The cousin
+? What does Lucas want to do? | *Buy more bread and tell people the truth | Go to the other bakery | Call the police
+H 🚛 A Ordem Foi Minha | Dez anos atrás, exercício militar, noite de chuva. Um caminhão caiu num barranco. Ninguém se feriu. Lucas, jovem oficial, tem até as oito da manhã para entregar o relatório, e uma promoção à vista.
+lucas: I gave the order to cross. The driver only obeyed. | Eu dei a ordem de atravessar. O motorista só obedeceu.
+alice: And what does your report say? | E o que diz o seu relatório?
+!de Who gave the order? | *Lucas did | The driver did | The colonel did | Só ele e o motorista sabem disso.
+lucas: A friend told me to write, “The driver lost control.” | Um amigo me disse para escrever: “O motorista perdeu o controle.”
+alice: Is it true? | É verdade?
+lucas: It's a half-truth. He lost control because of my order. | É uma meia verdade. Ele perdeu o controle por causa da minha ordem.
+!m O que está em jogo naquela noite? | *A promoção de Lucas contra o nome do motorista | O caminhão contra a chuva | O sono contra o relatório | A meia verdade cairia inteira nas costas de outro homem.
+lucas: At six in the morning, I wrote: “The order was mine.” | Às seis da manhã, eu escrevi: “A ordem foi minha.”
+alice: You lost the promotion. I remember your face that night. | Você perdeu a promoção. Eu me lembro do seu rosto naquela noite.
+!ce Lembra-se do que ele disse em casa? Complete: “I lost the promotion, but I have a ___ conscience.” | *clear | close | cloud | “A clear conscience” = uma consciência tranquila.
+theo: Dad, there is a captain at the door! He says he used to drive a truck! | Papai, tem um capitão na porta! Ele diz que dirigia um caminhão!
+lucas: Come in, my friend! Theo, this man asked to serve with me again. | Entre, meu amigo! Theo, este homem pediu para servir comigo de novo.
+!de Why does the captain trust Lucas? | *Lucas told the truth when it cost him | Lucas gave him a new truck | Lucas is his brother | A verdade lhe custou uma promoção e lhe deu um amigo para a vida toda.
+R lucas I read a story about your company. Is it true? | Eu li uma história sobre a sua empresa. É verdade?
+> No, sir. I want to set the record straight. | Não, senhor. Eu quero esclarecer os fatos. | It's only a half-truth. ; Somebody spread a rumor. ; Part of it is true, and I can explain.
++ I'm listening. What really happened? | Estou ouvindo. O que aconteceu de verdade?
+> We made a mistake, and we told everyone. | Nós cometemos um erro e contamos a todos. | We never tried to cover it up. ; A machine broke, and we fixed it for free. ; We were told that it was safe, but it wasn't.
++ That was brave. Why didn't you stay silent? | Isso foi corajoso. Por que vocês não ficaram calados?
+> Because I want a clear conscience. | Porque eu quero uma consciência tranquila. | Because the facts always come to light. ; Because we stand by the truth. ; I tell the truth, even if it hurts.
+I Você é o tipo de pessoa que assina embaixo do próprio erro.
+J Quando uma meia verdade se oferecer, algo em você vai completar a outra metade.
+F Imagine uma folha em branco às seis da manhã. | Você escreve uma frase curta e verdadeira, e assina. | Perceba como o ombro desce, e como a respiração volta.
+
+=== 85 | w02 | final_consonant schwa th_voiced
+G Discordar com respeito: I'm afraid I disagree, with all due respect; Wouldn't you agree?
+c With all due respect | Com todo o respeito
+c I'm afraid I disagree | Receio que eu discorde
+c Find common ground | Encontrar pontos em comum
+c Agree to disagree | Concordar em discordar
+c If I understand you correctly | Se eu entendi bem
+c Don't take it personally | Não leve para o lado pessoal
+c A soft answer | Uma resposta branda
+c Let me finish, please | Deixe-me terminar, por favor
+c You have a point there | Nisso você tem razão
+c Lower your voice | Baixar a voz
+s alice With all due respect, I see it another way. | Com todo o respeito, eu vejo de outra maneira.
+s lucas I'm afraid I disagree with the plan. | Receio que eu discorde do plano.
+s alice Good neighbors try to find common ground. | Bons vizinhos tentam encontrar pontos em comum.
+s lucas We can agree to disagree and still be friends. | Nós podemos concordar em discordar e continuar amigos.
+s alice If I understand you correctly, you want a smaller park. | Se eu entendi bem, o senhor quer um parque menor.
+s lucas It's only an idea, so don't take it personally. | É só uma ideia, então não leve para o lado pessoal.
+s alice A soft answer can end a loud argument. | Uma resposta branda pode encerrar uma discussão barulhenta.
+s alice Let me finish, please, and then I will listen to you. | Deixe-me terminar, por favor, e depois eu ouço você.
+s lucas You have a point there. I hadn't thought of that. | Nisso você tem razão. Eu não tinha pensado nisso.
+s alice Lower your voice, and they will hear you better. | Baixe a voz, e eles vão ouvir você melhor.
+N Discordar sem ferir | I'm afraid + frase = receio que: I'm afraid I can't agree. // with all due respect = com todo o respeito. // Repita antes de responder: If I understand you correctly… // Pergunta que convida: Wouldn't you agree? Couldn't we meet in the middle? // You have a point = você tem razão nisso.
+f 1 due / do / done | “With all due respect” = com todo o respeito. “Due” = devido.
+f 3 ground / grand / round | “Common ground” = terreno comum.
+f 5 correctly / correct / correction | Advérbio, com -ly: “understand correctly”.
+f 4 disagree / disagreeing / disagreed | “Agree to” + verbo: “agree to disagree”.
+x You don't agree with your boss. How do you begin? | *With all due respect, I see it another way. | You're wrong again, sir! | I never listen to you. | O respeito vem primeiro na frase.
+x Someone interrupts you in a debate. What do you say? | *Let me finish, please. | Finish me, please. | Be quiet, all of you! | “Let me finish” = deixe-me terminar.
+x You and a friend will never agree about this, and that's fine. What do you say? | *Let's agree to disagree. | Let's disagree to agree. | Let's never talk again. | “Agree to disagree” = concordar em discordar.
+P Em “due”, o americano diz “dú”, sem “i” no meio. E “respect” fecha em K e T: “ris-PÉKT”. | final_consonant
+T1 Com todo o respeito | Discordar sem perder o amigo. | Quando você concluir esta lição, a sua firmeza em inglês vai vir com luvas.
+T2 A resposta branda | Baixar o tom e subir o argumento. | Quando a conversa esquentar, a sua voz vai descer, e as pessoas vão se aproximar para ouvir.
+D Diplomacia no tapete
+theo: With all due respect, that's my toy car. | Com todo o respeito, esse carrinho é meu.
+maite: No! | Não!
+alice: Very good, Theo. Now try to find common ground. | Muito bem, Theo. Agora tente encontrar um ponto em comum.
+theo: If I understand you correctly, you want the car. | Se eu entendi bem, você quer o carrinho.
+maite: And the ball! | E a bola!
+lucas: Don't take it personally, son. She does that to me, too. | Não leve para o lado pessoal, filho. Ela faz isso comigo também.
+L O homem da pá
+alice: Mr. Grant shouted at me about the park for ten minutes. | O senhor Grant gritou comigo por causa do parque durante dez minutos.
+lucas: Did you shout back? | Você gritou de volta?
+alice: No. I repeated his idea until he said, “Yes, that's it!” | Não. Eu repeti a ideia dele até ele dizer: “Sim, é isso!”
+lucas: And then he listened to yours? | E aí ele ouviu a sua?
+alice: Every word. Now he wants to plant the trees himself. | Cada palavra. Agora ele mesmo quer plantar as árvores.
+lucas: You gave him a soft answer, and he picked up a shovel! | Você lhe deu uma resposta branda, e ele pegou uma pá!
+? How long did Mr. Grant shout? | *Ten minutes | Two hours | One minute
+? What did Alice do first? | *She repeated his idea | She left the room | She shouted back
+? What does Mr. Grant want to do now? | *Plant trees | Close the park | Sell his house
+H ✉️ A Carta na Gaveta | Dez da noite. Lucas acaba de saber que foi transferido de posto por ordem do coronel, sem uma palavra de explicação. Ele está escrevendo uma carta. Dá para ouvir a caneta no papel.
+lucas: “Sir, this decision is unfair, and you know it.” | “Senhor, esta decisão é injusta, e o senhor sabe disso.”
+alice: That's a strong letter, my love. Did you ask him why? | É uma carta forte, meu amor. Você perguntou a ele por quê?
+!de Why is Lucas angry? | *He was moved without an explanation | He has lost his pen | Alice has read his letter | Ninguém lhe disse o motivo, e o silêncio virou certeza.
+alice: Put it in the drawer. If it's still right tomorrow, send it. | Ponha na gaveta. Se ela ainda estiver certa amanhã, envie.
+lucas: With all due respect, my dear lawyer, I want to send it now! | Com todo o respeito, minha querida advogada, eu quero enviá-la agora!
+!m O que Alice sabe sobre cartas escritas com raiva? | *Que elas envelhecem mal numa noite só | Que elas gastam muito papel | Que o correio fecha cedo | Lincoln escreveu uma carta dura a um general, guardou-a e nunca a enviou.
+lucas: This morning, I just asked him, “Sir, could you help me understand?” | Hoje de manhã, eu só lhe perguntei: “O senhor poderia me ajudar a entender?”
+!ce A voz de Lucas estava baixa. Complete o provérbio: “A ___ answer turns away wrath.” | *soft | sold | sort | “Soft” = brando, macio. “Wrath” = ira, furor.
+alice: And what did he say? | E o que ele disse?
+lucas: He had chosen the new post himself, so that I could be home at night. | Ele mesmo tinha escolhido o novo posto, para que eu pudesse estar em casa à noite.
+!de Why had Lucas been moved? | *To be closer to his family | To work more hours | To leave the army | A carta continua na gaveta. Lucas a guarda para nunca se esquecer.
+R alice Welcome to our debate. Should children have phones at school? | Bem-vindo ao nosso debate. As crianças deveriam ter celular na escola?
+> No. In my view, they learn better without them. | Não. A meu ver, elas aprendem melhor sem eles. | Yes, but only after class. ; I'm not sure. There are two sides. ; I'm afraid I disagree with that idea.
++ Some parents feel safer that way. What would you tell them? | Alguns pais se sentem mais seguros assim. O que o senhor diria a eles?
+> You have a point there. | Nisso vocês têm razão. | With all due respect, the school has a phone. ; If I understand you correctly, you are worried. ; I see your point, but I disagree.
++ Can we find common ground? | Podemos encontrar um ponto em comum?
+> Yes. The phones could stay in a box until noon. | Sim. Os celulares poderiam ficar numa caixa até o meio-dia. | We can agree to disagree. ; Of course. We all love our children. ; Let's try it for one month.
+I Você é o tipo de pessoa que discorda de pé e com a mão estendida.
+J Quando alguém levantar a voz, a sua vai descer, quase sozinha.
+F Imagine duas pessoas que pensam diferente, na mesma mesa. | Uma serve o café da outra. | Perceba que o respeito não precisou esperar o acordo.

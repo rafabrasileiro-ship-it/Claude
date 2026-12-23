@@ -170,7 +170,7 @@ export function sayTimed(text: string, voice: Voice, slow: boolean, onWord: (i: 
       const go = (id?: string) => {
         if (done) return;
         const t0 = Date.now();
-        timer = setInterval(() => advance(Date.now() - t0, ts), 40);
+        timer = setInterval(() => { const ms = Date.now() - t0; advance(ms, ts); if (ms > acc * unit * 2 + 5000) finish(true); }, 40); // idem: sem aviso de término, segue adiante
         Speech.speak(text, { language: 'en-US', voice: id, rate: slow ? 0.7 : 0.95, onDone: () => finish(true), onStopped: () => finish(false), onError: () => finish(false) });
       };
       if (enVoice.id) go(enVoice.id); else bestVoice('en-US').then((id) => { enVoice.id = id; go(id); });

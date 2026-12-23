@@ -1,0 +1,773 @@
+{
+ "id": "L095",
+ "number": 95,
+ "origin": "autoral",
+ "title": "Inovação Responsável",
+ "grammar": "Deduzir o passado: must have, can't have, might have + particípio.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Ahead of its time",
+   "pt": "À frente do seu tempo"
+  },
+  {
+   "id": "c2",
+   "en": "He must have forgotten",
+   "pt": "Ele deve ter esquecido"
+  },
+  {
+   "id": "c3",
+   "en": "They can't have seen it",
+   "pt": "Eles não podem ter visto"
+  },
+  {
+   "id": "c4",
+   "en": "It might have worked",
+   "pt": "Talvez tivesse funcionado"
+  },
+  {
+   "id": "c5",
+   "en": "Test it first",
+   "pt": "Testar primeiro"
+  },
+  {
+   "id": "c6",
+   "en": "Unintended consequences",
+   "pt": "Consequências não intencionais"
+  },
+  {
+   "id": "c7",
+   "en": "Replace people",
+   "pt": "Substituir pessoas"
+  },
+  {
+   "id": "c8",
+   "en": "Serve a purpose",
+   "pt": "Servir a um propósito"
+  },
+  {
+   "id": "c9",
+   "en": "Turn back",
+   "pt": "Dar meia-volta"
+  },
+  {
+   "id": "c10",
+   "en": "Real progress",
+   "pt": "Progresso de verdade"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "beatriz",
+   "en": "The first bicycle was ahead of its time.",
+   "pt": "A primeira bicicleta estava à frente do seu tempo."
+  },
+  {
+   "id": "s2",
+   "who": "jose",
+   "en": "He isn't here. He must have forgotten the meeting.",
+   "pt": "Ele não está aqui. Deve ter esquecido a reunião."
+  },
+  {
+   "id": "s3",
+   "who": "beatriz",
+   "en": "The sign was very small. They can't have seen it.",
+   "pt": "A placa era muito pequena. Eles não podem ter visto."
+  },
+  {
+   "id": "s4",
+   "who": "rafael",
+   "en": "It might have worked with better weather.",
+   "pt": "Talvez tivesse funcionado com um tempo melhor."
+  },
+  {
+   "id": "s5",
+   "who": "flavia",
+   "en": "It looks wonderful, but test it first.",
+   "pt": "Parece maravilhoso, mas teste primeiro."
+  },
+  {
+   "id": "s6",
+   "who": "flavia",
+   "en": "Every new tool has unintended consequences.",
+   "pt": "Toda ferramenta nova tem consequências não intencionais."
+  },
+  {
+   "id": "s7",
+   "who": "jose",
+   "en": "A machine can help, but it shouldn't replace people.",
+   "pt": "Uma máquina pode ajudar, mas não deveria substituir pessoas."
+  },
+  {
+   "id": "s8",
+   "who": "beatriz",
+   "en": "Even a beautiful chair has to serve a purpose.",
+   "pt": "Até uma cadeira bonita tem que servir a um propósito."
+  },
+  {
+   "id": "s9",
+   "who": "rafael",
+   "en": "If you're on the wrong road, turn back.",
+   "pt": "Se você está na estrada errada, dê meia-volta."
+  },
+  {
+   "id": "s10",
+   "who": "jose",
+   "en": "Real progress makes families stronger.",
+   "pt": "Progresso de verdade deixa as famílias mais fortes."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "A cadeira que fala",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "jose",
+     "en": "This chair is ahead of its time. It talks!",
+     "pt": "Esta cadeira está à frente do seu tempo. Ela fala!"
+    },
+    {
+     "who": "beatriz",
+     "en": "Why does a chair need to talk?",
+     "pt": "Por que uma cadeira precisa falar?"
+    },
+    {
+     "who": "arthur",
+     "en": "It says, “You have been sitting for ten minutes. Go back to work.”",
+     "pt": "Ela diz: “Você está sentado há dez minutos. Volte ao trabalho.”"
+    },
+    {
+     "who": "beatriz",
+     "en": "José, who programmed this thing?",
+     "pt": "José, quem programou essa coisa?"
+    },
+    {
+     "who": "jose",
+     "en": "It must have been my mother.",
+     "pt": "Só pode ter sido a minha mãe."
+    },
+    {
+     "who": "cecilia",
+     "en": "I like my old chair. It knows how to listen.",
+     "pt": "Eu gosto da minha cadeira velha. Ela sabe escutar."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O robô e as flores",
+  "lines": [
+   {
+    "who": "beatriz",
+    "en": "The robot can paint a hundred chairs a day.",
+    "pt": "O robô consegue pintar cem cadeiras por dia."
+   },
+   {
+    "who": "jose",
+    "en": "And what will our five painters do?",
+    "pt": "E o que os nossos cinco pintores vão fazer?"
+   },
+   {
+    "who": "beatriz",
+    "en": "I asked them, and their idea was better than mine.",
+    "pt": "Eu perguntei a eles, e a ideia deles era melhor do que a minha."
+   },
+   {
+    "who": "jose",
+    "en": "Really? What is it?",
+    "pt": "É mesmo? Qual é?"
+   },
+   {
+    "who": "beatriz",
+    "en": "The robot does the white paint, and they paint flowers by hand.",
+    "pt": "O robô faz a pintura branca, e eles pintam flores à mão."
+   },
+   {
+    "who": "jose",
+    "en": "Then we will need a sixth painter!",
+    "pt": "Então vamos precisar de um sexto pintor!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "How many chairs can the robot paint a day?",
+    "options": [
+     "One hundred",
+     "Five",
+     "One thousand"
+    ],
+    "answer": "One hundred",
+    "lang": "pt"
+   },
+   {
+    "q": "Who had the best idea?",
+    "options": [
+     "The painters",
+     "Beatriz",
+     "The robot"
+    ],
+    "answer": "The painters",
+    "lang": "pt"
+   },
+   {
+    "q": "What will the painters do now?",
+    "options": [
+     "Paint flowers by hand",
+     "Look for another job",
+     "Clean the robot"
+    ],
+    "answer": "Paint flowers by hand",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Invenção que Ninguém Vendeu",
+  "icon": "🚗",
+  "cast": [
+   "jose",
+   "arthur",
+   "beatriz",
+   "cecilia"
+  ],
+  "intro": "Antes de ligar o carro, José confere os cintos. Cecília reclama que está apertado. Então ele conta de onde veio aquela faixa.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "In 1959, a Swedish engineer named Nils Bohlin designed this belt.",
+      "pt": "Em 1959, um engenheiro sueco chamado Nils Bohlin projetou este cinto."
+     },
+     {
+      "who": "arthur",
+      "en": "What did people use before that?",
+      "pt": "O que as pessoas usavam antes disso?"
+     },
+     {
+      "who": "jose",
+      "en": "Nothing, or a simple belt that could hurt them.",
+      "pt": "Nada, ou um cinto simples que podia machucá-las."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why was the new belt better?",
+     "options": [
+      "It protected people without hurting them",
+      "It was made of gold",
+      "It came in many colors"
+     ],
+     "answer": "It protected people without hurting them",
+     "lang": "en",
+     "why": "Antes disso, ele projetava assentos ejetáveis para aviões. Sabia o que um corpo aguenta."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "arthur",
+      "en": "His company must have made a fortune!",
+      "pt": "A empresa dele deve ter ganhado uma fortuna!"
+     },
+     {
+      "who": "jose",
+      "en": "It could have. Every car in the world needed that belt.",
+      "pt": "Poderia ter ganhado. Todos os carros do mundo precisavam daquele cinto."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que você acha que a empresa fez?",
+     "options": [
+      "Deixou que todos usassem a ideia",
+      "Guardou a ideia num cofre",
+      "Vendeu a ideia a um só cliente"
+     ],
+     "answer": "Deixou que todos usassem a ideia",
+     "lang": "pt",
+     "why": "A Volvo abriu a patente até para os concorrentes."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beatriz",
+      "en": "They decided that some ideas are too important to keep.",
+      "pt": "Eles decidiram que certas ideias são importantes demais para guardar."
+     },
+     {
+      "who": "cecilia",
+      "en": "Did they give it to our car, too?",
+      "pt": "Eles deram para o nosso carro também?"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete: “Yes. That belt must ___ saved more than a million people.”",
+     "options": [
+      "have",
+      "had",
+      "has"
+     ],
+     "answer": "have",
+     "lang": "en",
+     "why": "“Must” + have + particípio = deve ter salvado."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "Real progress isn't only what you invent. It's what you do with it.",
+      "pt": "Progresso de verdade não é só o que você inventa. É o que você faz com isso."
+     },
+     {
+      "who": "cecilia",
+      "en": "Daddy, make it tighter, please.",
+      "pt": "Papai, aperte mais, por favor."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why does Cecília want a tighter belt now?",
+     "options": [
+      "She understands what it is for",
+      "She is cold",
+      "She wants to sleep"
+     ],
+     "answer": "She understands what it is for",
+     "lang": "en",
+     "why": "Clique. Agora, sim, José liga o carro."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "beatriz",
+  "ask": "We want to buy a machine that does everything. What do you think?",
+  "askPt": "Nós queremos comprar uma máquina que faz tudo. O que você acha?",
+  "model": "It looks great, but let's test it first.",
+  "modelPt": "Parece ótima, mas vamos testar primeiro.",
+  "accept": [
+   "It looks great, but let's test it first.",
+   "Does it serve a purpose?",
+   "Will it replace people, ma'am?",
+   "It must have cost a fortune."
+  ],
+  "turns": [
+   {
+    "ask": "Good point. The last one broke in a week. What do you think happened?",
+    "askPt": "Bem lembrado. A última quebrou numa semana. O que você acha que aconteceu?",
+    "model": "Someone must have used it the wrong way.",
+    "modelPt": "Alguém deve tê-la usado do jeito errado.",
+    "accept": [
+     "Someone must have used it the wrong way.",
+     "It might have been the electricity.",
+     "It can't have been the workers.",
+     "We should have tested it first."
+    ]
+   },
+   {
+    "ask": "And how will we know if this one is real progress?",
+    "askPt": "E como vamos saber se esta é um progresso de verdade?",
+    "model": "We will see if it helps our workers.",
+    "modelPt": "Vamos ver se ela ajuda os nossos funcionários.",
+    "accept": [
+     "We will see if it helps our workers.",
+     "Let's ask the workers.",
+     "If it isn't, we turn back.",
+     "We have to think about the consequences."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w122",
+ "tips": [
+  "r_sound",
+  "final_consonant",
+  "ae_sound"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que pergunta para que serve antes de perguntar quanto custa.",
+  "presupposition": "Quando perceber que errou o caminho, dar meia-volta vai lhe parecer um avanço.",
+  "futurePacing": [
+   "Ouça, na memória, o clique de um cinto de segurança.",
+   "Pense em alguém que podia ter ficado rico com esse som.",
+   "Perceba que ele preferiu que todos chegassem em casa."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Deve ter sido",
+   "objective": "Deduzir o que aconteceu.",
+   "intro": "Quando você concluir esta lição, vai conseguir reconstruir uma cena só pelas pistas.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "The street is wet, but the sky is blue. What do you think?",
+     "options": [
+      "It must have rained.",
+      "It must rain tomorrow.",
+      "It can't have rained."
+     ],
+     "answer": "It must have rained.",
+     "explain": "“Must have rained” = deve ter chovido.",
+     "speak": "It must have rained."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Your partner always calls. Today he hasn't called. What do you think?",
+     "options": [
+      "He might have lost his phone.",
+      "He should lose his phone.",
+      "He loses his phone."
+     ],
+     "answer": "He might have lost his phone.",
+     "explain": "“Might have” = talvez tenha.",
+     "speak": "He might have lost his phone."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Para que serve?",
+   "objective": "Falar de invenções e do seu propósito.",
+   "intro": "Quando lhe mostrarem uma novidade, a sua primeira pergunta vai ser: “What is it for?”",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Deduzir o que já passou",
+     "body": "must have + particípio = deve ter: He must have forgotten.\ncan't have + particípio = não pode ter: She can't have said that.\nmight have + particípio = talvez tenha: They might have left.\nNão confunda: should have = deveria ter (conselho atrasado); must have = deve ter (dedução).",
+     "examples": [
+      "s2",
+      "s3",
+      "s8"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "have forgotten",
+     "options": [
+      "have forgotten",
+      "has forgotten",
+      "forgot"
+     ],
+     "explain": "“Must” + have + particípio. Sempre “have”, mesmo com “he”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "seen",
+     "options": [
+      "seen",
+      "saw",
+      "see"
+     ],
+     "explain": "“Can't have” + particípio: “seen”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "purpose",
+     "options": [
+      "purpose",
+      "porpoise",
+      "propose"
+     ],
+     "explain": "“Purpose” = propósito. “Porpoise” é um primo do golfinho!"
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O robô e as flores",
+   "objective": "Achar os detalhes importantes sem ler nada.",
+   "intro": "Quando você fechar os olhos e ouvir, vai perceber que já separa cada palavra.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s10"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "A cadeira que fala",
+   "objective": "Usar as novas expressões dentro de um diálogo real.",
+   "intro": "Quando você chegar à última fala, estas pessoas já vão parecer vizinhas suas.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Dizer as frases do nível em voz alta, sem ler por letras.",
+   "intro": "Quando você imitar a música da frase, e não só as palavras, vai soar muito mais natural.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Purpose” tem a força no começo: “PÂR-pâs”. Se a força for para o fim, vira “propose”.",
+     "tip": "r_sound"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Invenção que Ninguém Vendeu",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "You took the wrong road an hour ago. What is real progress now?",
+     "options": [
+      "Turning back",
+      "Driving faster",
+      "Painting the car"
+     ],
+     "answer": "Turning back",
+     "explain": "Quem dá meia-volta primeiro é quem mais avança.",
+     "speak": "Turning back"
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "worked",
+     "options": [
+      "worked",
+      "work",
+      "working"
+     ],
+     "explain": "“Might have” + particípio: “worked”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    },
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s8"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

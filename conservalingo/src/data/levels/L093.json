@@ -1,0 +1,763 @@
+{
+ "id": "L093",
+ "number": 93,
+ "origin": "autoral",
+ "title": "Estratégia Empresarial",
+ "grammar": "Conectores formais: however, therefore, in order to, rather than.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "In order to grow",
+   "pt": "Para crescer"
+  },
+  {
+   "id": "c2",
+   "en": "Focus on",
+   "pt": "Concentrar-se em"
+  },
+  {
+   "id": "c3",
+   "en": "Rather than",
+   "pt": "Em vez de"
+  },
+  {
+   "id": "c4",
+   "en": "A long-term view",
+   "pt": "Uma visão de longo prazo"
+  },
+  {
+   "id": "c5",
+   "en": "Gain an advantage",
+   "pt": "Ganhar vantagem"
+  },
+  {
+   "id": "c6",
+   "en": "Know your customer",
+   "pt": "Conhecer o cliente"
+  },
+  {
+   "id": "c7",
+   "en": "Adapt to change",
+   "pt": "Adaptar-se às mudanças"
+  },
+  {
+   "id": "c8",
+   "en": "However",
+   "pt": "No entanto"
+  },
+  {
+   "id": "c9",
+   "en": "Therefore",
+   "pt": "Portanto"
+  },
+  {
+   "id": "c10",
+   "en": "What sets us apart",
+   "pt": "O que nos diferencia"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "jose",
+   "en": "In order to grow, we have to choose well.",
+   "pt": "Para crescer, temos que escolher bem."
+  },
+  {
+   "id": "s2",
+   "who": "beatriz",
+   "en": "Focus on what you do best.",
+   "pt": "Concentre-se no que você faz de melhor."
+  },
+  {
+   "id": "s3",
+   "who": "jose",
+   "en": "We repair old chairs rather than replace them.",
+   "pt": "Nós consertamos cadeiras velhas em vez de trocá-las."
+  },
+  {
+   "id": "s4",
+   "who": "beatriz",
+   "en": "A family business needs a long-term view.",
+   "pt": "Uma empresa de família precisa de uma visão de longo prazo."
+  },
+  {
+   "id": "s5",
+   "who": "jose",
+   "en": "You won't gain an advantage by copying others.",
+   "pt": "Você não vai ganhar vantagem copiando os outros."
+  },
+  {
+   "id": "s6",
+   "who": "beatriz",
+   "en": "Know your customer before you design the chair.",
+   "pt": "Conheça o cliente antes de desenhar a cadeira."
+  },
+  {
+   "id": "s7",
+   "who": "jose",
+   "en": "We adapt to change, but we don't change our values.",
+   "pt": "Nós nos adaptamos às mudanças, mas não mudamos os nossos valores."
+  },
+  {
+   "id": "s8",
+   "who": "jose",
+   "en": "Sales are good. However, our costs are going up.",
+   "pt": "As vendas estão boas. No entanto, os nossos custos estão subindo."
+  },
+  {
+   "id": "s9",
+   "who": "beatriz",
+   "en": "The wood arrived late. Therefore, we will deliver on Monday.",
+   "pt": "A madeira chegou atrasada. Portanto, vamos entregar na segunda."
+  },
+  {
+   "id": "s10",
+   "who": "jose",
+   "en": "Many stores sell chairs. Quality is what sets us apart.",
+   "pt": "Muitas lojas vendem cadeiras. A qualidade é o que nos diferencia."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Restaurante Cecília",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "cecilia",
+     "en": "Welcome to my restaurant! Today we have soup.",
+     "pt": "Bem-vindos ao meu restaurante! Hoje nós temos sopa."
+    },
+    {
+     "who": "jose",
+     "en": "What kind of soup, sweetheart?",
+     "pt": "Sopa de quê, minha querida?"
+    },
+    {
+     "who": "cecilia",
+     "en": "Water.",
+     "pt": "De água."
+    },
+    {
+     "who": "arthur",
+     "en": "Dad, what sets this restaurant apart?",
+     "pt": "Papai, o que diferencia este restaurante?"
+    },
+    {
+     "who": "beatriz",
+     "en": "The price. One soup costs one hug.",
+     "pt": "O preço. Uma sopa custa um abraço."
+    },
+    {
+     "who": "jose",
+     "en": "Then I'll have three soups, please!",
+     "pt": "Então eu quero três sopas, por favor!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "A cadeira do concorrente",
+  "lines": [
+   {
+    "who": "jose",
+    "en": "The new store sells chairs for half our price.",
+    "pt": "A loja nova vende cadeiras pela metade do nosso preço."
+   },
+   {
+    "who": "beatriz",
+    "en": "Have you seen one of those chairs?",
+    "pt": "Você já viu uma dessas cadeiras?"
+   },
+   {
+    "who": "jose",
+    "en": "I bought one and sat down on it.",
+    "pt": "Eu comprei uma e me sentei nela."
+   },
+   {
+    "who": "beatriz",
+    "en": "And how was it?",
+    "pt": "E como foi?"
+   },
+   {
+    "who": "jose",
+    "en": "I'm calling you from the floor.",
+    "pt": "Eu estou ligando para você do chão."
+   },
+   {
+    "who": "beatriz",
+    "en": "Then we won't change our price, my love.",
+    "pt": "Então não vamos mudar o nosso preço, meu amor."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What does the new store sell?",
+    "options": [
+     "Cheap chairs",
+     "Expensive tables",
+     "Old wood"
+    ],
+    "answer": "Cheap chairs",
+    "lang": "pt"
+   },
+   {
+    "q": "What happened to José?",
+    "options": [
+     "The chair broke under him",
+     "He lost his phone",
+     "He bought ten chairs"
+    ],
+    "answer": "The chair broke under him",
+    "lang": "pt"
+   },
+   {
+    "q": "What will they do about their price?",
+    "options": [
+     "Keep it",
+     "Cut it in half",
+     "Double it"
+    ],
+    "answer": "Keep it",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "Duzentas Cadeiras e um Rio",
+  "icon": "🚣",
+  "cast": [
+   "jose",
+   "beatriz",
+   "arthur",
+   "cecilia"
+  ],
+  "intro": "Sábado de casamento. Duzentas cadeiras têm que chegar à capela até as quatro da tarde. O plano de entrega tem doze páginas. Às nove da manhã, a chuva levou a estrada.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "Page three says, “Take the main road.” There is no main road anymore!",
+      "pt": "A página três diz: “Siga pela estrada principal.” Não existe mais estrada principal!"
+     },
+     {
+      "who": "beatriz",
+      "en": "Then the plan is worthless. Thank God we planned so much.",
+      "pt": "Então o plano não vale nada. Graças a Deus, nós planejamos tanto."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What is the problem?",
+     "options": [
+      "The road is gone",
+      "The chairs are broken",
+      "The bride has changed her mind"
+     ],
+     "answer": "The road is gone",
+     "lang": "en",
+     "why": "Doze páginas, e nenhuma falava de dilúvio."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "arthur",
+      "en": "But Mom, you just said that the plan is worthless!",
+      "pt": "Mas, mamãe, a senhora acabou de dizer que o plano não vale nada!"
+     },
+     {
+      "who": "beatriz",
+      "en": "The paper is. But now we know every street, every driver, and every phone number.",
+      "pt": "O papel, sim. Mas agora nós conhecemos cada rua, cada motorista e cada telefone."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que Beatriz quer dizer?",
+     "options": [
+      "Que o plano passa, mas o preparo fica",
+      "Que planejar é perder tempo",
+      "Que o casamento não tem importância"
+     ],
+     "answer": "Que o plano passa, mas o preparo fica",
+     "lang": "pt",
+     "why": "Planos não valem nada, mas planejar é tudo."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "On page nine, I wrote down the name of a fisherman. He has four boats!",
+      "pt": "Na página nove, eu anotei o nome de um pescador. Ele tem quatro barcos!"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete a decisão de José: “Let's take the river ___ than the road.”",
+     "options": [
+      "rather",
+      "better",
+      "other"
+     ],
+     "answer": "rather",
+     "lang": "en",
+     "why": "“Rather than” = em vez de."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "cecilia",
+      "en": "Daddy, the chairs are swimming!",
+      "pt": "Papai, as cadeiras estão nadando!"
+     },
+     {
+      "who": "arthur",
+      "en": "They're crossing the river, Cecília! Look, the bride is clapping!",
+      "pt": "Elas estão atravessando o rio, Cecília! Olhe, a noiva está batendo palmas!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "How did the chairs get to the wedding?",
+     "options": [
+      "By boat",
+      "By truck",
+      "By plane"
+     ],
+     "answer": "By boat",
+     "lang": "en",
+     "why": "Às três e quarenta, a última cadeira secava ao sol."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "jose",
+  "ask": "Good morning. Our sales are down. What do you suggest?",
+  "askPt": "Bom dia. As nossas vendas caíram. O que você sugere?",
+  "model": "I think we should focus on quality.",
+  "modelPt": "Eu acho que deveríamos nos concentrar na qualidade.",
+  "accept": [
+   "I think we should focus on quality.",
+   "In order to grow, we need new customers.",
+   "Let's talk to our customers first.",
+   "We need a long-term view, sir."
+  ],
+  "turns": [
+   {
+    "ask": "But the new store sells for half our price.",
+    "askPt": "Mas a loja nova vende pela metade do nosso preço.",
+    "model": "Yes. However, their chairs don't last.",
+    "modelPt": "Sim. No entanto, as cadeiras deles não duram.",
+    "accept": [
+     "Yes. However, their chairs don't last.",
+     "Quality is what sets us apart.",
+     "We can repair rather than replace.",
+     "Therefore, we have to show the difference."
+    ]
+   },
+   {
+    "ask": "I like that. Where do we start?",
+    "askPt": "Gostei disso. Por onde começamos?",
+    "model": "Let's visit ten customers this week.",
+    "modelPt": "Vamos visitar dez clientes esta semana.",
+    "accept": [
+     "Let's visit ten customers this week.",
+     "Let's write a simple plan.",
+     "Let's ask them what they need.",
+     "We can start with the workers' ideas."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w121",
+ "tips": [
+  "th_voiced",
+  "final_consonant",
+  "r_sound"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que prepara muito e se apega pouco ao papel.",
+  "presupposition": "Quando um plano falhar, a sua mente vai abrir sozinha na página nove.",
+  "futurePacing": [
+   "Imagine duzentas cadeiras atravessando um rio, ao sol.",
+   "Cada uma amarrada por alguém que sabia dar nó.",
+   "Perceba que o preparo de ontem é o que chamam de sorte hoje."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "No entanto, portanto",
+   "objective": "Ligar ideias como quem conduz uma reunião.",
+   "intro": "Quando você concluir esta lição, as suas frases em inglês vão andar de mãos dadas.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "“It's expensive.” “It lasts for thirty years.” Which word joins these two ideas as a contrast?",
+     "options": [
+      "However",
+      "Therefore",
+      "Because"
+     ],
+     "answer": "However",
+     "explain": "O segundo fato surpreende o primeiro: “However”.",
+     "speak": "However"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "You are opening a business. What should you learn first?",
+     "options": [
+      "What your customers need",
+      "How to copy the neighbor",
+      "How to buy a bigger desk"
+     ],
+     "answer": "What your customers need",
+     "explain": "“Know your customer” = conheça o seu cliente.",
+     "speak": "What your customers need"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "O que nos diferencia",
+   "objective": "Falar de clientes, de mudança e de vantagem.",
+   "intro": "Quando perguntarem o que você tem de especial, a resposta vai estar na ponta da língua.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Conectores de peso",
+     "body": "however = no entanto: It's expensive. However, it lasts.\ntherefore = portanto: It lasts. Therefore, it's a good deal.\nin order to + verbo = para: in order to grow.\nrather than = em vez de: repair rather than replace.\nNo começo da frase, “However” e “Therefore” pedem vírgula.",
+     "examples": [
+      "s8",
+      "s9",
+      "s3"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "However",
+     "options": [
+      "However",
+      "Because",
+      "Unless"
+     ],
+     "explain": "Contraste: “However” = no entanto."
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "Therefore",
+     "options": [
+      "Therefore",
+      "Although",
+      "Unless"
+     ],
+     "explain": "Conclusão: “Therefore” = portanto."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "rather",
+     "options": [
+      "rather",
+      "better",
+      "other"
+     ],
+     "explain": "“Rather than” = em vez de."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "A cadeira do concorrente",
+   "objective": "Captar quem fala, o que acontece e por quê.",
+   "intro": "Quando você relaxar e só escutar, vai notar que o sentido chega antes da tradução.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Restaurante Cecília",
+   "objective": "Prever a próxima fala, como numa conversa de verdade.",
+   "intro": "Quando você adivinhar a resposta antes de ela aparecer, vai saber que já pensa em inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.4",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Ganhar firmeza na dicção e responder de viva voz.",
+   "intro": "Quando você falar devagar e com calma, vai notar que a clareza vem sozinha.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Therefore” começa com a língua entre os dentes e a força na primeira parte: “DHÉR-fór”.",
+     "tip": "th_voiced"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "Duzentas Cadeiras e um Rio",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Which sentence shows a long-term view?",
+     "options": [
+      "We are planting trees for chairs in thirty years.",
+      "Let's sell everything today and leave tomorrow.",
+      "We never think about next month."
+     ],
+     "answer": "We are planting trees for chairs in thirty years.",
+     "explain": "“A long-term view” = uma visão de longo prazo.",
+     "speak": "We are planting trees for chairs in thirty years."
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "order",
+     "options": [
+      "order",
+      "other",
+      "offer"
+     ],
+     "explain": "“In order to” = para, a fim de."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s9"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

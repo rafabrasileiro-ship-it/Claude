@@ -1,0 +1,767 @@
+{
+ "id": "L097",
+ "number": 97,
+ "origin": "autoral",
+ "title": "Parcerias de Confiança",
+ "grammar": "Verbo com a preposição certa: count on, believe in, stand by, let down.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Count on me",
+   "pt": "Conte comigo"
+  },
+  {
+   "id": "c2",
+   "en": "Stand by your word",
+   "pt": "Honrar a palavra dada"
+  },
+  {
+   "id": "c3",
+   "en": "Build trust",
+   "pt": "Construir confiança"
+  },
+  {
+   "id": "c4",
+   "en": "Behind my back",
+   "pt": "Pelas minhas costas"
+  },
+  {
+   "id": "c5",
+   "en": "Through thick and thin",
+   "pt": "Nos bons e nos maus momentos"
+  },
+  {
+   "id": "c6",
+   "en": "Your end of the deal",
+   "pt": "A sua parte do acordo"
+  },
+  {
+   "id": "c7",
+   "en": "A track record",
+   "pt": "Um histórico"
+  },
+  {
+   "id": "c8",
+   "en": "The benefit of the doubt",
+   "pt": "O benefício da dúvida"
+  },
+  {
+   "id": "c9",
+   "en": "Let me down",
+   "pt": "Deixar-me na mão"
+  },
+  {
+   "id": "c10",
+   "en": "Worth more than gold",
+   "pt": "Valer mais do que ouro"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "jose",
+   "en": "If you need a truck, count on me.",
+   "pt": "Se você precisar de um caminhão, conte comigo."
+  },
+  {
+   "id": "s2",
+   "who": "rafael",
+   "en": "Stand by your word, even when it costs you.",
+   "pt": "Honre a palavra dada, mesmo quando lhe custar."
+  },
+  {
+   "id": "s3",
+   "who": "beatriz",
+   "en": "It takes years to build trust and minutes to lose it.",
+   "pt": "Leva anos para construir confiança e minutos para perdê-la."
+  },
+  {
+   "id": "s4",
+   "who": "jose",
+   "en": "He never says anything behind my back.",
+   "pt": "Ele nunca diz nada pelas minhas costas."
+  },
+  {
+   "id": "s5",
+   "who": "flavia",
+   "en": "They have been partners through thick and thin.",
+   "pt": "Eles são sócios nos bons e nos maus momentos."
+  },
+  {
+   "id": "s6",
+   "who": "rafael",
+   "en": "You keep your end of the deal, and I'll keep mine.",
+   "pt": "Você cumpre a sua parte do acordo, e eu cumpro a minha."
+  },
+  {
+   "id": "s7",
+   "who": "flavia",
+   "en": "This company has a track record of thirty years.",
+   "pt": "Esta empresa tem um histórico de trinta anos."
+  },
+  {
+   "id": "s8",
+   "who": "beatriz",
+   "en": "He has always been honest, so give him the benefit of the doubt.",
+   "pt": "Ele sempre foi honesto, então dê a ele o benefício da dúvida."
+  },
+  {
+   "id": "s9",
+   "who": "jose",
+   "en": "In all these years, he has never let me down.",
+   "pt": "Em todos estes anos, ele nunca me deixou na mão."
+  },
+  {
+   "id": "s10",
+   "who": "flavia",
+   "en": "A good name is worth more than gold.",
+   "pt": "Um bom nome vale mais do que ouro."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O teste da confiança",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "arthur",
+     "en": "Dad, close your eyes and fall back. I'll catch you!",
+     "pt": "Papai, feche os olhos e caia para trás. Eu seguro o senhor!"
+    },
+    {
+     "who": "jose",
+     "en": "Son, I weigh two hundred pounds.",
+     "pt": "Filho, eu peso noventa quilos."
+    },
+    {
+     "who": "arthur",
+     "en": "Don't you trust me? Count on me!",
+     "pt": "O senhor não confia em mim? Conte comigo!"
+    },
+    {
+     "who": "beatriz",
+     "en": "Give him the benefit of the doubt, José.",
+     "pt": "Dê a ele o benefício da dúvida, José."
+    },
+    {
+     "who": "cecilia",
+     "en": "I put all the pillows on the floor!",
+     "pt": "Eu pus todos os travesseiros no chão!"
+    },
+    {
+     "who": "jose",
+     "en": "That girl will run the company one day.",
+     "pt": "Essa menina ainda vai dirigir a empresa um dia."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Madeira em dobro",
+  "lines": [
+   {
+    "who": "jose",
+    "en": "The wood company sent us twice as much as we ordered.",
+    "pt": "A madeireira nos mandou o dobro do que nós pedimos."
+   },
+   {
+    "who": "beatriz",
+    "en": "Did they charge us for it?",
+    "pt": "Eles nos cobraram por isso?"
+   },
+   {
+    "who": "jose",
+    "en": "No. Somebody must have made a mistake.",
+    "pt": "Não. Alguém deve ter se enganado."
+   },
+   {
+    "who": "beatriz",
+    "en": "Do you think they would ever find out?",
+    "pt": "Você acha que eles um dia descobririam?"
+   },
+   {
+    "who": "jose",
+    "en": "Probably not. I have already called them.",
+    "pt": "Provavelmente não. Eu já liguei para eles."
+   },
+   {
+    "who": "beatriz",
+    "en": "That's why they have trusted you for thirty years.",
+    "pt": "É por isso que eles confiam em você há trinta anos."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What did the wood company do?",
+    "options": [
+     "It sent too much wood",
+     "It forgot to send the wood",
+     "It charged them twice"
+    ],
+    "answer": "It sent too much wood",
+    "lang": "pt"
+   },
+   {
+    "q": "What did José do?",
+    "options": [
+     "He called the company",
+     "He sold the extra wood",
+     "He said nothing"
+    ],
+    "answer": "He called the company",
+    "lang": "pt"
+   },
+   {
+    "q": "How long has the company trusted José?",
+    "options": [
+     "Thirty years",
+     "Three years",
+     "Thirteen years"
+    ],
+    "answer": "Thirty years",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "As Chaves do Concorrente",
+  "icon": "🔑",
+  "cast": [
+   "jose",
+   "beatriz",
+   "arthur"
+  ],
+  "intro": "Anos atrás, a fábrica de José pegou fogo numa noite de domingo. Na segunda de manhã, havia cinzas, trinta operários em silêncio e um cliente esperando quatrocentas cadeiras.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "I was standing in front of the ashes when a car stopped next to me.",
+      "pt": "Eu estava em pé diante das cinzas quando um carro parou ao meu lado."
+     },
+     {
+      "who": "beatriz",
+      "en": "It was Mr. Keller, his biggest competitor.",
+      "pt": "Era o senhor Keller, o maior concorrente dele."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Who came to see José that morning?",
+     "options": [
+      "His competitor",
+      "His brother",
+      "A firefighter"
+     ],
+     "answer": "His competitor",
+     "lang": "en",
+     "why": "Alguém de quem não se esperava visita."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "arthur",
+      "en": "Did he come to laugh at you, Dad?",
+      "pt": "Ele veio rir do senhor, papai?"
+     },
+     {
+      "who": "jose",
+      "en": "He put his keys in my hand and said, “My machines sleep at night.”",
+      "pt": "Ele pôs as chaves dele na minha mão e disse: “As minhas máquinas dormem à noite.”"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que o senhor Keller estava oferecendo?",
+     "options": [
+      "A fábrica dele, para José trabalhar à noite",
+      "Um lugar para José dormir",
+      "O carro dele"
+     ],
+     "answer": "A fábrica dele, para José trabalhar à noite",
+     "lang": "pt",
+     "why": "Seis meses, da meia-noite às seis da manhã."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beatriz",
+      "en": "Thirty men made our chairs there, and every order was delivered on time.",
+      "pt": "Trinta homens fizeram as nossas cadeiras lá, e todos os pedidos foram entregues no prazo."
+     },
+     {
+      "who": "arthur",
+      "en": "But why did he help you? You were competitors!",
+      "pt": "Mas por que ele ajudou o senhor? Vocês eram concorrentes!"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Keller explicou: “A client asked you about me once, and you never spoke ___ my back.”",
+     "options": [
+      "behind",
+      "below",
+      "beside"
+     ],
+     "answer": "behind",
+     "lang": "en",
+     "why": "“Behind my back” = pelas minhas costas."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "I had only told him, “He is honest, and his tables are very good.”",
+      "pt": "Eu só tinha dito a ele: “O Keller é honesto, e as mesas dele são muito boas.”"
+     },
+     {
+      "who": "beatriz",
+      "en": "And that day, the client bought from Mr. Keller!",
+      "pt": "E naquele dia o cliente comprou do senhor Keller!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What did José lose by telling the truth?",
+     "options": [
+      "One sale",
+      "His factory",
+      "A good friend"
+     ],
+     "answer": "One sale",
+     "lang": "en",
+     "why": "Perdeu uma venda. Anos depois, ganhou uma fábrica emprestada."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "jose",
+  "ask": "We are looking for a partner. Why should we trust your company?",
+  "askPt": "Nós estamos procurando um sócio. Por que deveríamos confiar na sua empresa?",
+  "model": "We have a track record of twenty years.",
+  "modelPt": "Nós temos um histórico de vinte anos.",
+  "accept": [
+   "We have a track record of twenty years.",
+   "We stand by our word, sir.",
+   "You can ask our customers.",
+   "We have never let anyone down."
+  ],
+  "turns": [
+   {
+    "ask": "And what happens when something goes wrong?",
+    "askPt": "E o que acontece quando algo dá errado?",
+    "model": "We call you before you find out.",
+    "modelPt": "Nós ligamos antes que o senhor descubra.",
+    "accept": [
+     "We call you before you find out.",
+     "We keep our end of the deal.",
+     "We fix it, and we tell the truth.",
+     "We don't hide it, sir."
+    ]
+   },
+   {
+    "ask": "That's what I wanted to hear. Is a handshake enough for you?",
+    "askPt": "Era isso que eu queria ouvir. Um aperto de mão basta para você?",
+    "model": "Your word is worth more than gold.",
+    "modelPt": "A sua palavra vale mais do que ouro.",
+    "accept": [
+     "Your word is worth more than gold.",
+     "Yes, sir. Count on me.",
+     "A handshake and a contract, sir.",
+     "Through thick and thin, partner."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w123",
+ "tips": [
+  "s_cluster",
+  "silent",
+  "final_consonant"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que fala bem de quem não está na sala.",
+  "presupposition": "Quando alguém perguntar por um ausente, as suas palavras vão procurar o lado bom.",
+  "futurePacing": [
+   "Imagine uma chave pesada na palma da mão.",
+   "Quem a entregou não lhe devia nada.",
+   "Perceba que uma frase justa, dita há anos, abriu essa porta."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Conte comigo",
+   "objective": "Falar de confiança e de palavra dada.",
+   "intro": "Quando você concluir esta lição, um “count on me” seu vai valer como assinatura.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "How do you say “Conte comigo”?",
+     "options": [
+      "Count on me.",
+      "Count with me.",
+      "Count to me."
+     ],
+     "answer": "Count on me.",
+     "explain": "“Count on” = contar com.",
+     "speak": "Count on me."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Your partner made one mistake in thirty years. What do you do?",
+     "options": [
+      "I give him the benefit of the doubt.",
+      "I talk about it behind his back.",
+      "I let him down, too."
+     ],
+     "answer": "I give him the benefit of the doubt.",
+     "explain": "Trinta anos pesam mais do que um dia.",
+     "speak": "I give him the benefit of the doubt."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Nos bons e nos maus momentos",
+   "objective": "Falar de quem fica.",
+   "intro": "Quando perguntarem por alguém ausente, você vai saber o que dizer.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Cada verbo com o seu par",
+     "body": "count on, rely on, depend on = contar com, depender de.\nbelieve in, trust in = acreditar em, confiar em.\nstand by = ficar ao lado de, honrar: stand by a friend, stand by your word.\nlet + pessoa + down = deixar na mão: Don't let me down.",
+     "examples": [
+      "s1",
+      "s4",
+      "s8"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "on",
+     "options": [
+      "on",
+      "with",
+      "in"
+     ],
+     "explain": "“Count on” = contar com. Em inglês, nunca “count with”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "back",
+     "options": [
+      "back",
+      "bag",
+      "neck"
+     ],
+     "explain": "“Behind my back” = pelas minhas costas."
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "doubt",
+     "options": [
+      "doubt",
+      "debt",
+      "duty"
+     ],
+     "explain": "“The benefit of the doubt” = o benefício da dúvida."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Madeira em dobro",
+   "objective": "Captar quem fala, o que acontece e por quê.",
+   "intro": "Quando você relaxar e só escutar, vai notar que o sentido chega antes da tradução.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O teste da confiança",
+   "objective": "Prever a próxima fala, como numa conversa de verdade.",
+   "intro": "Quando você adivinhar a resposta antes de ela aparecer, vai saber que já pensa em inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Ganhar firmeza na dicção e responder de viva voz.",
+   "intro": "Quando você falar devagar e com calma, vai notar que a clareza vem sozinha.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Trust” não tem “i” em lugar nenhum: “trâst”. E o plural “trusts” é um bom exercício.",
+     "tip": "s_cluster"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "As Chaves do Concorrente",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "You have to choose a company. Which one do you choose?",
+     "options": [
+      "The one with a good track record",
+      "The one with the loudest music",
+      "The one that never answers the phone"
+     ],
+     "answer": "The one with a good track record",
+     "explain": "“A track record” = um histórico.",
+     "speak": "The one with a good track record"
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "down",
+     "options": [
+      "down",
+      "done",
+      "town"
+     ],
+     "explain": "“Let me down” = me deixar na mão."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    },
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}
