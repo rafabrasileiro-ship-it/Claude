@@ -17,7 +17,8 @@ npm run typecheck
 O APK é compilado no GitHub Actions (`.github/workflows/build-conservalingo-apk.yml`) a cada push que mexe nesta pasta.
 Em seguida um robô (`.github/android/robo.py`) instala uma versão de teste em dois emuladores (Android 11 e 16), usa o app com
 toques reais e guarda as telas, o log e o som. A compilação só fica verde se o app não fechar, se as 155 coletâneas de voz abrirem,
-se a 🐢 sair mais lenta **e no mesmo tom** desde o primeiro toque, se o teclado não cobrir os botões e se o lembrete chegar.
+se a 🐢 sair mais lenta **e no mesmo tom** desde o primeiro toque, se o teclado não cobrir os botões,
+se nenhuma palavra de botão ou de nome aparecer partida ao meio e se o lembrete chegar.
 
 ## O que o app tem
 
@@ -31,6 +32,7 @@ se a 🐢 sair mais lenta **e no mesmo tom** desde o primeiro toque, se o teclad
 | Rádio True Lingo (21 programas), Biblioteca Clássica (16 leituras), Ouvido Afiado (pares mínimos), Desafio Relâmpago, Ligue os Pares | `src/screens/Radio.tsx`, `Reading.tsx`, `Ear.tsx`, `Flash.tsx`, `Praticar.tsx` |
 | Teste de nivelamento adaptativo | `src/screens/Placement.tsx` |
 | Caderno de Campo: blocos com a força da memória, fonemas e provérbios | `src/screens/Caderno.tsx` |
+| No meio de uma lição, ✕ e o botão voltar do celular perguntam antes de sair | `src/components/Leave.tsx` |
 | Repetição espaçada FSRS v4.5 | `src/engine/srs.ts` |
 | Ofensiva, missões, Cofre Diário, Ligas, Talentos de Ouro, Escudos (sem eles, a lição oferece um treino curto que devolve um), Diploma por Era | `src/engine/game.ts`, `Honra.tsx`, `Diploma.tsx` |
 | Lembrete diário opcional (avisa só nos dias sem estudo) | `src/components/Reminder.tsx`, `src/engine/reminder.ts`, `notify.ts` |
@@ -74,7 +76,8 @@ caractere inédito, rode `python scripts/subset-fonts.py` (precisa de `fonttools
 
 A letra já nasce 30% maior que o padrão e segue o ajuste do celular até mais 15%; em telas com menos de 360 pontos de largura
 ela acompanha a largura (`src/theme.ts`). Por isso todo texto usa `src/components/Text.tsx`, nunca o `Text`
-nativo, com tamanho em `fs()`; em lugares de espaço fixo (botões, abas, trilha), `fixed()`.
+nativo, com tamanho em `fs()`; em lugares de espaço fixo (botões, abas, trilha), `fixed()`. O Android parte ao meio a palavra que não
+cabe na linha; em balões, cartões e capas, `fit()` diminui a letra só quando a palavra mais comprida não caberia.
 
 ## Respostas digitadas
 

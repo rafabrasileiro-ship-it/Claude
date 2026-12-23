@@ -252,7 +252,7 @@
     "lines": [
      {
       "who": "maria",
-      "en": "There is only one bread today, Gabriel.",
+      "en": "There is only one loaf of bread today, Gabriel.",
       "pt": "Só há um pão hoje, Gabriel."
      },
      {
@@ -271,7 +271,7 @@
      ],
      "answer": "Simples, com um só pão",
      "lang": "pt",
-     "why": "“Only one bread”: só um pão."
+     "why": "“Bread” não se conta sozinho: “one loaf of bread”."
     }
    },
    {

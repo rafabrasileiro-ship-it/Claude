@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Keyboard, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text, TextInput } from './Text';
 import type { Exercise } from '../types';
-import { colors, fonts, radius, space, fs, HIDDEN } from '../theme';
+import { colors, fitted, fonts, radius, space, fs, HIDDEN, SCREEN } from '../theme';
 import { Btn, P } from './ui';
 import WordFeedback from './WordFeedback';
 import MatchView from './MatchView';
@@ -35,8 +35,8 @@ const CHEER = ['✔ Muito bem!', '✔ Isso mesmo!', '✔ Excelente!', '✔ Perfe
 function Listen({ onNormal, onSlow }: { onNormal: () => void; onSlow: () => void }) {
   return (
     <View style={{ flexDirection: 'row', gap: space.sm }}>
-      <View style={{ flex: 1 }}><Btn kind="ghost" style={{ paddingHorizontal: 6 }} title="🔊 Ouvir" onPress={onNormal} /></View>
-      <View style={{ flex: 1 }}><Btn kind="ghost" style={{ paddingHorizontal: 6 }} title="🐢 Devagar" onPress={onSlow} /></View>
+      <View style={{ flex: 1 }}><Btn kind="ghost" title="🔊 Ouvir" onPress={onNormal} /></View>
+      <View style={{ flex: 1 }}><Btn kind="ghost" title="🐢 Devagar" onPress={onSlow} /></View>
     </View>
   );
 }
@@ -122,7 +122,7 @@ export default function ExerciseView({ ex, onDone, onSpeakScore, onPairs, asrAll
         <ScrollView contentContainerStyle={s.body}>
           <Text style={s.prompt}>✨ {ex.prompt}</Text>
           <Pressable onPress={() => speak(ex.speak!, voice)} style={s.learnCard} accessibilityRole="button" accessibilityLabel={`Ouvir: ${ex.question}`}>
-            <Karaoke text={ex.question} now={now} style={s.hero} />
+            <Karaoke text={ex.question} now={now} style={[s.hero, fitted(ex.question, fs(26), SCREEN - 70, 1.25)]} />
             <Text style={s.learnPt}>{ex.answer}</Text>
             {ex.hint ? <Text style={s.learnNote}>💡 {ex.hint}</Text> : null}
           </Pressable>
@@ -189,18 +189,18 @@ export default function ExerciseView({ ex, onDone, onSpeakScore, onPairs, asrAll
                 </View>
               ))}
               <Speaker who={ex.who ?? 'bento'} mood={mood} onPress={() => speak(ex.speak!, voice)} label="Ouvir a pergunta">
-                <Karaoke text={ex.speak!} now={now} style={s.said} after="  🔊" />
-                <Text style={s.saidPt}>{ex.question}</Text>
+                <Karaoke text={ex.speak!} now={now} style={said(ex.speak!)} after="  🔊" />
+                <Text style={saidPt(ex.question)}>{ex.question}</Text>
               </Speaker>
             </>
           ) : result ? <WordFeedback words={result.words} uri={sp.uri} /> : ex.who ? (
             <Speaker who={ex.who} onPress={() => speak(ex.speak!, voice)} label="Ouvir o modelo">
-              <Karaoke text={ex.question} now={now} style={s.said} />
-              {ex.hint ? <Text style={s.saidPt}>{ex.hint}</Text> : null}
+              <Karaoke text={ex.question} now={now} style={said(ex.question)} />
+              {ex.hint ? <Text style={saidPt(ex.hint)}>{ex.hint}</Text> : null}
             </Speaker>
           ) : (
             <View style={{ gap: 6 }}>
-              <Karaoke text={ex.question} now={now} style={s.big} />
+              <Karaoke text={ex.question} now={now} style={big(ex.question)} />
               {ex.hint ? <Text style={s.hintLine}>{ex.word ? `Dica: ${ex.hint}` : ex.hint}</Text> : null}
             </View>
           )}
@@ -219,7 +219,7 @@ export default function ExerciseView({ ex, onDone, onSpeakScore, onPairs, asrAll
           {talk && verdict && (
             <>
               <Speaker who={me} right name="Você">
-                <Text style={s.said}>{sp.text || '…'}</Text>
+                <Text style={said(sp.text)}>{sp.text || '…'}</Text>
               </Speaker>
               <P style={{ textAlign: 'center', fontFamily: fonts.sansBold, color: result?.ok ? colors.olive : colors.crimson }}>{result?.ok ? '✔ Resposta adequada!' : '🧭 Ajuste de Rota. Compare com o modelo:'}</P>
               <View style={s.noteCard}><Text style={s.exampleEn}>{ex.answer}</Text><Text style={s.examplePt}>{ex.hint}</Text></View>
@@ -255,11 +255,11 @@ export default function ExerciseView({ ex, onDone, onSpeakScore, onPairs, asrAll
   const tapQuestion = checked !== null && ex.speak ? hear : ex.cue ? () => speak(ex.cue!.en, ex.cue!.voice) : reads ? hear : undefined;
   const english = reads || !!ex.cue;
   const heard = ex.kind === 'listen' || ex.kind === 'dictation';
-  const body = heard ? (checked === null ? ears : <Karaoke text={ex.speak!} now={now} style={s.said} after="  🔊" />) : (
+  const body = heard ? (checked === null ? ears : <Karaoke text={ex.speak!} now={now} style={said(ex.speak!)} after="  🔊" />) : (
     <>
-      {ex.cue && checked !== null ? <Karaoke text={ex.answer} now={now} style={s.said} after="  🔊" />
-        : english ? <Karaoke text={ex.question} now={now} style={face ? s.said : s.big} after="  🔊" /> : <Text style={face ? s.said : s.big}>{ex.question}</Text>}
-      {ex.hint ? <Text style={face ? s.saidPt : s.hintLine} accessibilityLabel={ex.kind === 'write' ? 'Dica com as primeiras letras' : undefined}>{ex.hint}</Text> : null}
+      {ex.cue && checked !== null ? <Karaoke text={ex.answer} now={now} style={said(ex.answer)} after="  🔊" />
+        : english ? <Karaoke text={ex.question} now={now} style={(face ? said : big)(ex.question)} after="  🔊" /> : <Text style={(face ? said : big)(ex.question)}>{ex.question}</Text>}
+      {ex.hint ? <Text style={face ? saidPt(ex.hint) : s.hintLine} accessibilityLabel={ex.kind === 'write' ? 'Dica com as primeiras letras' : undefined}>{ex.hint}</Text> : null}
     </>
   );
 
@@ -345,6 +345,10 @@ function Marked({ words }: { words: { w: string; ok: boolean }[] }) {
   return <Text style={{ fontFamily: fonts.sansBold }}>{words.map((x, i) => <Text key={i}>{i ? ' ' : ''}{x.ok ? x.w : <Text style={s.miss}>{x.w}</Text>}</Text>)}</Text>;
 }
 
+/** Texto do balão, ao lado do retrato, e da frase solta: a letra só diminui se houver palavra que não caiba na linha. */
+const said = (t: string) => [s.said, fitted(t, fs(17), SCREEN - 176, 1.4)];
+const saidPt = (t: string) => [s.saidPt, fitted(t, fs(14), SCREEN - 176, 1.4)];
+const big = (t: string) => [s.big, fitted(t, fs(22), SCREEN - 34, 1.35)];
 const s = StyleSheet.create({
   root: { flex: 1 },
   body: { padding: space.md, gap: 20, paddingBottom: space.xl },

@@ -162,7 +162,7 @@ s helena A glass of water, please. | Um copo de água, por favor.
 s lucas Thank you very much, Ma'am. | Muito obrigado, senhora. | Thanks a lot, Ma'am.
 s helena You're welcome, Lucas. | De nada, Lucas.
 s miguel I am sorry, Dad. | Desculpe, papai. | Sorry, Dad.
-s ayrton No problem, my son. | Sem problema, meu filho.
+s ayrton No problem, son. | Sem problema, filho.
 s lucas After you, Ma'am. | Depois da senhora.
 s alice I am sorry. Can you repeat, please? | Desculpe. Você pode repetir, por favor?
 s ayrton Excuse me. Is this your book? | Com licença. Este livro é seu?
@@ -199,12 +199,12 @@ theo: Mom, the elevator is here! | Mamãe, o elevador chegou!
 alice: Wait, Theo! He is in front of you. | Espere, Theo! Ele está na sua frente.
 !d O que Theo quer fazer? | *Entrar depressa no elevador | Subir pela escada | Falar com o vizinho | Ele vê o elevador e corre, sem olhar quem está na frente.
 theo: Oh! I am sorry, Sir. | Ah! Desculpe, senhor.
-ayrton: No problem, my boy. Are you fine? | Sem problema, meu menino. Você está bem?
+ayrton: No problem, my boy. Are you okay? | Sem problema, meu menino. Você está bem?
 !m Theo esbarrou sem querer. Por que é certo pedir desculpas mesmo assim? | *Porque o cuidado com o outro vale mais que a intenção | Porque a mãe está olhando | Porque ele vai perder o elevador | Quem pede desculpas de coração conserta o que quebrou.
 theo: Yes, Sir. After you, please. | Estou, sim, senhor. Depois do senhor, por favor.
 ayrton: Thank you very much, Theo. | Muito obrigado, Theo.
 !ce O que Theo responde a “Thank you very much”? | *You're welcome, Sir. | I am sorry, Sir. | Good night, Sir. | Para “thank you”, a resposta é “you're welcome”.
-alice: I am proud of you, my son. | Estou orgulhosa de você, meu filho.
+alice: I am proud of you, son. | Estou orgulhosa de você, filho.
 theo: “After you” is easy, Mom! | “After you” é fácil, mamãe!
 !d O que Theo aprendeu? | *Que ceder a vez é fácil e faz bem | Que é preciso chegar primeiro | Que elevadores são perigosos | Gentileza pequena, dita na hora certa, vira hábito.
 R helena Hello! Please, come in. | Olá! Por favor, entre.

@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { Text } from '../components/Text';
-import { colors, fonts, radius, space, fs } from '../theme';
+import { colors, fit, fonts, radius, space, fs } from '../theme';
 import { Btn, Card, H1, P, TopBar } from '../components/ui';
 import { families, levelContent, mascot, people } from '../engine/content';
 import { AVAILABLE, allItems } from '../engine/levels';
@@ -31,12 +31,12 @@ function sampleOf(who: string): { en: string; pt: string; level: string } | unde
 
 function Member({ id, on, onPress, size }: { id: string; on: boolean; onPress: () => void; size: number }) {
   const talking = useSpeaking(id);
-  const p = people[id]; const long = Math.max(...p.name.split(' ').map((w) => w.length));
+  const p = people[id];
   return (
     <Pressable onPress={onPress} style={{ alignItems: 'center', gap: 2 }} accessibilityRole="button" accessibilityLabel={`Ouvir ${p.name}`}>
       <Portrait who={id} size={size} talking={talking} live={talking} mood={on && !talking ? 'happy' : 'calm'} ring={on ? colors.gold : '#fff'} />
       <View style={{ width: size + 24, marginHorizontal: -12 }}>
-        <Text style={[s.nm, { fontSize: Math.min(fs(12), (size + 20) / (long * 0.56)) }]}>{p.name}</Text>
+        <Text style={[s.nm, { fontSize: fit(p.name, fs(12), size + 22) }]}>{p.name}</Text>
         {/anos$/.test(p.label) && <Text style={s.age}>{p.label}</Text>}
       </View>
     </Pressable>

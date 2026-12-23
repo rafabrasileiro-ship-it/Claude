@@ -1,10 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { Text } from '../components/Text';
-import { colors, fixed, fonts, fs, radius, space } from '../theme';
+import { colors, fit, fitted, fixed, fonts, fs, radius, space } from '../theme';
 import { Btn, Card, H1, P, ProgressBar, TopBar } from '../components/ui';
 import { useDialogue } from '../components/Dialogue';
 import { SlowToggle } from '../components/SlowToggle';
+import { useBack } from '../components/Leave';
 import { useSpeaking } from '../components/voice';
 import ExerciseView from '../components/ExerciseView';
 import Bento from '../components/Bento';
@@ -21,16 +22,15 @@ import { fx } from '../engine/fx';
 import type { Exercise, ReadingText } from '../types';
 
 const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1'];
-/** Letra da capa conforme a palavra mais longa do título e a largura livre da capa, para nenhuma palavra quebrar no meio. */
-const titleSize = (t: string, room: number) => { const n = Math.max(...t.split(/\s+/).map((w) => w.length)); return Math.min(n >= 10 ? 17 : n >= 8 ? 18 : fixed(15), room / (n * 0.6)); };
 const COVERS = [['#1F3F77', '#132A52'], ['#8E2A33', '#611820'], ['#2B6B43', '#184329'], ['#6B4380', '#482A58'], ['#8A5A1C', '#5F3C0E'], ['#1F6B75', '#11464D']];
 
 /** Biblioteca Clássica: textos curtos que atravessaram os séculos, lidos em voz alta por um personagem, frase a frase. */
 export default function Reading({ onExit }: { onExit: () => void }) {
   const { profile, updateProfile } = useStore();
-  const [openId, setOpenId] = useState<string | null>(null); const room = (useWindowDimensions().width - 60) / 2 - 42;
+  const [openId, setOpenId] = useState<string | null>(null); const room = ((useWindowDimensions().width - 60) / 2 - 42) * 0.93; // a letra com serifa é um pouco mais larga
   const [buy, setBuy] = useState<ReadingText | null>(null);
   useEffect(() => { preload('library'); }, []);
+  useBack(() => { if (buy) setBuy(null); return !!buy; });
   const open = readings.find((r) => r.id === openId);
   if (open) return <Book key={open.id} r={open} onExit={() => setOpenId(null)} />;
 
@@ -58,8 +58,8 @@ export default function Reading({ onExit }: { onExit: () => void }) {
                       <View style={[s.cover, { backgroundColor: bg, borderLeftColor: edge }, pressed && { transform: [{ translateY: -4 }] }]}>
                         <View style={s.frame}>
                           <View style={s.coverTop}><Text style={{ fontSize: fs(24) }}>{r.icon}</Text><Text style={s.cefr}>{CEFR[r.level - 1]}</Text></View>
-                          <Text style={[s.coverT, { fontSize: titleSize(r.title, room), lineHeight: titleSize(r.title, room) * 1.2 }]} numberOfLines={4}>{r.title}</Text>
-                          <Text style={s.coverA} numberOfLines={2}>{r.author}</Text>
+                          <Text style={[s.coverT, fitted(r.title, fixed(15), room, 1.2)]} numberOfLines={4}>{r.title}</Text>
+                          <Text style={[s.coverA, { fontSize: fit(r.author, fixed(11), room) }]} numberOfLines={2}>{r.author}</Text>
                           <Text style={s.coverS}>{st ? '⭐'.repeat(st) : ok ? 'Abrir ›' : `🔒 ${r.cost} 🪙`}</Text>
                         </View>
                       </View>
@@ -103,6 +103,7 @@ function Book({ r, onExit }: { r: ReadingText; onExit: () => void }) {
   const talking = useSpeaking(r.reader);
   const lines = useMemo(() => r.lines.map((l) => ({ who: r.reader, en: lineText(l), pt: l.map((p) => p[1]).join(' ') })), [r]);
   const { play, stop, playLine, playAll } = useDialogue(lines, slow, (n) => scroll.current?.scrollTo({ y: Math.max(0, (ys.current[n] ?? 0) - 90), animated: true }), () => setHeard(true));
+  useBack(() => { stop(); onExit(); return true; }); // do livro para a estante
   const quiz = useMemo<Exercise[]>(() => {
     const rnd = mulberry32(Date.now() & 0xffffff);
     return r.questions.map((q, k) => ({ id: `${r.id}-q${k}`, kind: 'choose', prompt: 'O que você entendeu?', question: q.q, options: shuffle(q.options, rnd), answer: q.answer }));

@@ -44,7 +44,7 @@
   },
   {
    "id": "c8",
-   "en": "hand on your heart",
+   "en": "hand over your heart",
    "pt": "a mão no coração"
   },
   {
@@ -116,10 +116,11 @@
   {
    "id": "s9",
    "who": "lucas",
-   "en": "Put your hand on your heart.",
+   "en": "Put your hand over your heart.",
    "pt": "Ponha a mão no coração.",
    "alt": [
-    "Place your hand on your heart."
+    "Place your hand over your heart.",
+    "Put your hand on your heart."
    ]
   },
   {
@@ -187,7 +188,7 @@
    },
    {
     "who": "lucas",
-    "en": "Yes. Hand on your heart, Theo.",
+    "en": "Yes. Hand over your heart, Theo.",
     "pt": "É. A mão no coração, Theo."
    },
    {
@@ -259,8 +260,8 @@
      },
      {
       "who": "lucas",
-      "en": "Then we must raise it again, my son.",
-      "pt": "Então devemos erguê-la de novo, meu filho."
+      "en": "Then we must raise it again, son.",
+      "pt": "Então devemos erguê-la de novo, filho."
      }
     ],
     "stop": {
@@ -332,7 +333,7 @@
     "lines": [
      {
       "who": "gael",
-      "en": "The anthem, everybody! Hand on your heart!",
+      "en": "The anthem, everybody! Hand over your heart!",
       "pt": "O hino, pessoal! A mão no coração!"
      },
      {

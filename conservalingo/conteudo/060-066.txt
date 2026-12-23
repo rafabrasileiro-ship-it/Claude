@@ -181,8 +181,8 @@ T1 O porquê das coisas | Explicar causas com “because” e “because of”. 
 T2 É por isso | Mostrar a consequência com “so”, “that's why” e “as a result”. | Quando você disser “That's why”, todos vão entender aonde você queria chegar.
 D O gato molhado
 clara: Why is the cat wet? | Por que o gato está molhado?
-gael: Because the milk fell. | Porque o leite caiu.
-clara: And why did the milk fall? | E por que o leite caiu?
+gael: Because the milk spilled. | Porque o leite derramou.
+clara: And why did the milk spill? | E por que o leite derramou?
 gael: Because of the ball. | Por causa da bola.
 clara: A ball? In my kitchen? What happened next? | Uma bola? Na minha cozinha? O que aconteceu depois?
 gael: One thing led to another, Mom. The important thing is that the cat is fine. | Uma coisa levou à outra, mamãe. O importante é que o gato está bem.

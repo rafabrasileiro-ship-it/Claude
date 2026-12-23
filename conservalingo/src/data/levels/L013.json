@@ -163,7 +163,7 @@
     },
     {
      "who": "jose",
-     "en": "On Saturday I am free. The family is first.",
+     "en": "On Saturday I am free. Family comes first.",
      "pt": "No sábado estou livre. A família vem primeiro."
     }
    ]
@@ -302,8 +302,8 @@
     "lines": [
      {
       "who": "beatriz",
-      "en": "José, read this paper. It is from Cecília.",
-      "pt": "José, leia este papel. É da Cecília."
+      "en": "José, read this note. It is from Cecília.",
+      "pt": "José, leia este bilhete. É da Cecília."
      },
      {
       "who": "jose",
@@ -587,7 +587,7 @@
     },
     {
      "kind": "bank",
-     "ref": "d1.1",
+     "ref": "d1.5",
      "dir": "pt-en"
     },
     {

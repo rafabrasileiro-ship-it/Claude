@@ -113,8 +113,8 @@
   {
    "id": "s9",
    "who": "ayrton",
-   "en": "Faith and hope walk together.",
-   "pt": "A fé e a esperança caminham juntas."
+   "en": "Faith and hope go together.",
+   "pt": "A fé e a esperança andam juntas."
   },
   {
    "id": "s10",
@@ -196,8 +196,8 @@
    },
    {
     "who": "lucas",
-    "en": "That is faith, my son. It is never quiet.",
-    "pt": "Isso é fé, meu filho. Ela nunca fica calada."
+    "en": "That is faith, son. It is never quiet.",
+    "pt": "Isso é fé, filho. Ela nunca fica calada."
    }
   ],
   "questions": [

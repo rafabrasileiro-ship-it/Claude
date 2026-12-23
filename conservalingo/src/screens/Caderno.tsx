@@ -110,8 +110,8 @@ export default function Caderno({ onStart }: { onStart: (r: LessonRef) => void }
                       <>
                         <P>{tip.tip}</P>
                         <View style={{ flexDirection: 'row', gap: space.sm }}>
-                          <View style={{ flex: 1 }}><Btn kind="ghost" style={{ paddingHorizontal: 6 }} title="🔊 Ouvir" onPress={() => say(e.w)} /></View>
-                          <View style={{ flex: 1 }}><Btn kind="ghost" style={{ paddingHorizontal: 6 }} title="🐢 Devagar" onPress={() => say(e.w, undefined, true)} /></View>
+                          <View style={{ flex: 1 }}><Btn kind="ghost" title="🔊 Ouvir" onPress={() => say(e.w)} /></View>
+                          <View style={{ flex: 1 }}><Btn kind="ghost" title="🐢 Devagar" onPress={() => say(e.w, undefined, true)} /></View>
                         </View>
                       </>
                     )}
@@ -138,7 +138,7 @@ export default function Caderno({ onStart }: { onStart: (r: LessonRef) => void }
                     <Pressable onPress={() => { preload('wisdom'); say(w.en); }} style={s.icon} accessibilityLabel="Ouvir"><Text style={s.iconT}>🔊</Text></Pressable>
                     <Pressable onPress={() => { preload('wisdom'); say(w.en, undefined, true); }} style={s.icon} accessibilityLabel="Ouvir devagar"><Text style={s.iconT}>🐢</Text></Pressable>
                     <View style={{ flex: 1 }}>
-                      <Btn kind={mem ? 'success' : 'ghost'} title={mem ? '✔ Memorizado' : 'Memorizei'}
+                      <Btn kind={mem ? 'success' : 'ghost'} title={mem ? '✔ Já sei' : 'Memorizei'}
                         onPress={() => updateProfile((p) => ({ ...p, proverbs: { ...p.proverbs, [w.id]: { ...p.proverbs[w.id], memorized: !mem } } }))} />
                     </View>
                   </View>

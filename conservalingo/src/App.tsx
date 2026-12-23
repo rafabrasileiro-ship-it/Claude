@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { AppState, BackHandler, KeyboardAvoidingView, Linking, Pressable, StyleSheet, View } from 'react-native';
+import { AppState, KeyboardAvoidingView, Linking, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from './components/Text';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
@@ -30,6 +30,7 @@ import { dueKeys } from './engine/srs';
 import { remindersFor } from './engine/reminder';
 import { syncReminders } from './engine/notify';
 import { useTyping } from './components/useTyping';
+import { useBack } from './components/Leave';
 import type { LessonRef } from './nav';
 
 type Tab = 'trilha' | 'praticar' | 'caderno' | 'honra' | 'familia';
@@ -73,16 +74,13 @@ function Shell() {
   useEffect(() => { if (state.reminder !== undefined) syncReminders(remindersFor(state)); }, [state.reminder, state.activeProfileId, studied, dayKey()]);
 
   // Botão "voltar" do Android: fecha a camada aberta antes de sair do app.
-  useEffect(() => {
-    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
-      if (lesson) { setLesson(null); return true; }
-      if (cast) { setCast(false); return true; }
-      if (levelId && tab === 'trilha') { setLevelId(null); return true; }
-      if (tab !== 'trilha') { setTab('trilha'); return true; }
-      return false;
-    });
-    return () => sub.remove();
-  }, [lesson, cast, levelId, tab]);
+  useBack(() => {
+    if (lesson) { setLesson(null); return true; }
+    if (cast) { setCast(false); return true; }
+    if (levelId && tab === 'trilha') { setLevelId(null); return true; }
+    if (tab !== 'trilha') { setTab('trilha'); return true; }
+    return false;
+  });
 
   if (profile.anchor === undefined) {
     return <Page><Onboarding onPlacement={() => setLesson({ kind: 'placement' })} /></Page>;

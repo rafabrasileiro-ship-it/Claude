@@ -21,7 +21,7 @@ def shot(name, wait=0.8):
     time.sleep(wait); (OUT / f"{name}.png").write_bytes(adb("exec-out", "screencap", "-p", raw=True))
 fold = lambda s: "".join(c for c in unicodedata.normalize("NFD", s.lower()) if unicodedata.category(c) != "Mn").strip()
 
-def nodes():
+def nodes(of=("text", "content-desc", "hint")):
     """Tudo o que está na tela: [(texto, (x1, y1, x2, y2))]"""
     for _ in range(4):
         sh("rm -f /sdcard/tela.xml"); msg = sh("uiautomator dump /sdcard/tela.xml")
@@ -33,7 +33,7 @@ def nodes():
     for n in ET.fromstring(x[x.index("<hierarchy"):]).iter("node"):
         b = [int(v) for v in re.findall(r"-?\d+", n.get("bounds", ""))]
         if len(b) == 4 and b[2] > b[0] and b[3] > b[1]:
-            for t in {n.get("text", ""), n.get("content-desc", ""), n.get("hint", "")}:
+            for t in {n.get(k, "") for k in of}:
                 if t: out.append((t, tuple(b)))
     return out
 def find(what, wait=14, last=False):
@@ -58,26 +58,37 @@ def reach(what, pages=9):
             scroll(650)
         if again: [sh("input swipe 540 700 540 1700 150") for _ in range(6)]; time.sleep(1)   # volta ao topo e procura de novo
     return find(what, wait=2)
+def whole(name, wait=0.8):
+    """Fotografa e confere: palavra que está sozinha (botão, nome) não pode aparecer partida em duas linhas, isto é, alta e estreita demais."""
+    shot(name, wait); span = lambda t: sum(0.3 if c in "ijlIí" else 0.42 if c in "frt" else 0.93 if c in "mwMW" else 0.72 if c.isupper() else 0.6 for c in t)
+    cut = [t for t, (x1, y1, x2, y2) in nodes(("text",)) if re.fullmatch(r"[^\W\d_]{5,}", t) and x2 - x1 < 0.5 * span(t) * (y2 - y1)]
+    if cut: raise RuntimeError(f"palavra partida em {name}: {cut}")
 def keyboard():
     """Altura da tela (px) em que começa o teclado aberto; None se estiver fechado."""
     if not re.search("nputShown=true", sh("dumpsys input_method")): return None
     d = sh("dumpsys window InputMethod"); f = re.search(r"[ m][fF]rame=\[-?\d+,(-?\d+)\]", d); g = re.search(r"mGivenContentInsets=\[\d+,(\d+)\]", d)
     return int(f[1]) + int(g[1]) if f and g else 0
-def press(word, gap=0.06, erase=False):
-    """Escreve tocando nas teclas do teclado da tela, como uma pessoa, e devolve o que apareceu no campo. Com `erase`, apaga depois pela tecla ⌫."""
+def touch(keys, gap=0.06):
+    """Toca nas teclas do teclado da tela (⌫ apaga), como uma pessoa. Devolve a altura em que o teclado começa."""
     for _ in range(20):
         if keyboard() is not None: break
         time.sleep(0.5)
-    time.sleep(0.8); top = keyboard(); row = lambda k: top + (2016 - top) * k // 1000
-    keys = {c: (x + 108 * i, row(y)) for line, x, y in (("qwertyuiop", 54, 284), ("asdfghjkl", 108, 483), ("zxcvbnm", 216, 685)) for i, c in enumerate(line)}
-    touch = lambda points: sh(f"; sleep {gap}; ".join(f"input tap {x} {y}" for x, y in points))
-    touch([keys[c] for c in word.lower()]); time.sleep(0.8)
-    got = [t for t, b in nodes() if fold(t).startswith(word[0].lower()) and b[3] <= top and len(t) < 3 * len(word) and " " not in t]
-    if erase and got: touch([(993, row(685))] * len(got[0])); time.sleep(0.4)
-    return got[0] if got else ""
+    time.sleep(0.8); top = keyboard(); row = lambda k: top + (2016 - top) * k // 1000; at = {"⌫": (993, row(685))}
+    for line, x, y in (("qwertyuiop", 54, 284), ("asdfghjkl", 108, 483), ("zxcvbnm", 216, 685)): at.update({c: (x + 108 * i, row(y)) for i, c in enumerate(line)})
+    sh(f"; sleep {gap}; ".join("input tap %d %d" % at[k] for k in keys)); time.sleep(0.7); return top
 def typing(word, times=4):
-    """Uma vez devagar e as outras depressa: nenhuma letra pode sumir, dobrar ou trocar de lugar."""
-    got = [press(word, 0.5 if i == 0 else 0.06, erase=i < times - 1) for i in range(times)]; say("  escrito tocando nas teclas:", got)
+    """Escreve a palavra várias vezes, a primeira devagar e as outras depressa: nenhuma letra pode sumir, dobrar ou trocar de lugar.
+    Num celular recém-ligado, o teclado do Google se recarrega uma vez e perde os toques daquele instante. O registro dele mostra
+    quando foi; essa vez não conta, porque o app escreveu o que o teclado mandou."""
+    got, void = [], []; clock = lambda: sh("date '+%m-%d %H:%M:%S.000'").strip(); since = clock()
+    while len(got) < times:
+        top = touch(word.lower(), 0.06 if got else 0.5)
+        text = next((t for t, b in nodes() if fold(t).startswith(word[0].lower()) and b[3] <= top and len(t) < 3 * len(word) and " " not in t), "")
+        if text.lower() != word.lower() and len(void) < 2 and "SET_KEYBOARD_LAYOUT" in sh(f"logcat -d -T '{since}' -s ProactiveUndoTriggerExtension"): void.append(text)
+        else: got.append(text)
+        since = clock()
+        if len(got) < times: touch("⌫" * (len(text) + 3))
+    say("  escrito tocando nas teclas:", got, *(["| com o teclado se recarregando:", void] if void else []))
     if any(g.lower() != word.lower() for g in got): raise RuntimeError(f"toquei {'-'.join(word)} e o campo mostrou {got}")
 def above_keyboard(name, what):
     """O teclado abriu? O botão ficou acima dele?"""
@@ -111,6 +122,10 @@ def guess():
     b = max(words, key=lambda b: b[1]); sh(f"input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}"); time.sleep(0.4)
     tap(re.compile("^Verificar$", re.I)); tap(re.compile("^Continuar$", re.I)); time.sleep(0.8); return True
 def back(): sh("input keyevent 4"); time.sleep(0.9)
+def leave():
+    """Botão voltar no meio de uma lição. Se o app perguntar antes de sair, a resposta é sair."""
+    back()
+    if any(fold(t).startswith("quer mesmo sair") for t, _ in nodes()): tap(re.compile("^Sair$", re.I)); time.sleep(0.5)
 def alive(): return bool(sh(f"pidof {PKG}").strip())
 def launch(*extra):
     sh(f"am force-stop {PKG}"); time.sleep(0.6)
@@ -175,7 +190,7 @@ adb("logcat", "-G", "8M"); adb("logcat", "-c")
 def _():
     launch(); find("Vamos começar", wait=60); shot("01-ola")
     tap("Vamos começar"); tap("Seu primeiro nome"); above_keyboard("02-teclado", re.compile("^Continuar$", re.I)); wrong = None
-    try: typing("Rafael", 12)   # campo com sugestões: é onde o teclado mais tropeça
+    try: typing("Rafael", 6)   # campo com sugestões: é onde o teclado mais mexe no texto
     except RuntimeError as e: wrong = e   # segue até o fim das boas-vindas e só então acusa
     shot("02-nome"); back(); tap("Homem"); shot("02-quem")
     tap("Continuar"); reach(re.compile("Honrar minha família")); tap(re.compile("Honrar minha família")); shot("03-ancora"); tap("Continuar"); shot("04-meta"); tap("Continuar"); shot("05-inicio")
@@ -195,10 +210,10 @@ def _():
 
 @step("botão voltar do celular")
 def _():
-    back(); back()
-    try: find(re.compile("^Nível 1:"), wait=6)
-    except LookupError: back(); find(re.compile("^Nível 1:"), wait=6)
-    shot("10-volta")
+    tap(re.compile("^Continuar$", re.I)); back(); find("Quer mesmo sair?", wait=6); whole("10-sair", 0.6)   # no meio da lição, pergunta antes
+    back(); find("Sair da lição", wait=6)   # voltar de novo só fecha a pergunta
+    if any(fold(t).startswith("quer mesmo sair") for t, _ in nodes()): raise RuntimeError("a pergunta não fechou com o botão voltar")
+    leave(); find("Começar o nível", wait=6); back(); find(re.compile("^Nível 1:"), wait=6); shot("10-volta")
 
 @step("autoteste das vozes")
 def _():
@@ -224,7 +239,7 @@ def _():
     tap(re.compile("^Continuar: lição 8", re.I), wait=5); shot("22-cronica"); reach("Começar a crônica"); tap("Começar a crônica")
     for i in range(6): shot(f"23-cronica-{i}", 0.5)
     time.sleep(6); shot("24-cronica")
-    back()
+    leave()
 
 @step("diálogo do nível 45")
 def _():
@@ -233,7 +248,7 @@ def _():
     for i in range(6): early.append(future_text()); shot(f"26-dialogo-{i}", 0.9)
     say("  texto das próximas falas à vista (pontos):", early)
     if max(early) > 400: raise RuntimeError(f"as próximas falas aparecem antes de serem ditas {early}")
-    back()
+    leave()
 
 @step("exercício de escrita com o teclado aberto")
 def _():
@@ -246,7 +261,7 @@ def _():
     shot("27-escrita"); tap(field); above_keyboard("27-escrita-teclado", re.compile("^Verificar$", re.I)); say("  tipo do teclado:", ", ".join(sorted(set(re.findall(r"inputType=0x\w+", sh("dumpsys input_method"))))))
     typing("neighbor"); shot("27-escrita-digitada"); tap(re.compile("^Verificar$", re.I)); shot("27-escrita-corrigida", 1.5)
     if keyboard() is not None: raise RuntimeError("o teclado ficou aberto sobre a correção")
-    back()
+    leave()
 
 @step("abas")
 def _():
@@ -255,6 +270,13 @@ def _():
     tap(re.compile("^PIN dos pais$")); above_keyboard("32-pin", re.compile("^Criar PIN$", re.I)); sh("input text 1234"); tap(re.compile("^Criar PIN$", re.I)); shot("32-familia", 1.5)
     if keyboard() is not None: raise RuntimeError("o teclado continuou aberto depois de criar o PIN")
     tap(re.compile("^Praticar$")); tap(re.compile("Ouvido Afiado")); shot("31-ouvido"); back()
+
+@step("rádio, biblioteca, retratos e novo perfil: palavras inteiras")
+def _():
+    launch(); find("Praticar", wait=60); tap(re.compile("^Praticar$")); reach("Programa 1:"); tap("Programa 1:"); whole("50-radio", 1.5); back()
+    reach("Biblioteca Clássica"); tap("Biblioteca Clássica"); whole("51-estante", 1.2); reach(re.compile("Abrir$")); tap(re.compile("Abrir$")); whole("52-leitura", 1.2); back(); back()
+    tap("Rafael: retrato"); reach("As famílias"); scroll(400); whole("53-retratos", 1.2); back()
+    tap(re.compile("^Família$")); tap(re.compile("^PIN dos pais$")); time.sleep(1); sh("input text 1234"); tap(re.compile("^Entrar$", re.I)); reach(re.compile("^Menina$", re.I), 16); whole("54-novo-perfil")
 
 @step("diploma: compartilhar a imagem")
 def _():
@@ -290,8 +312,9 @@ def _():
     try:
         launch(); find(re.compile("^Nível 45:"), wait=60); shot("60-grande-trilha", 1.5); tap(re.compile("^Nível 45:")); shot("61-grande-nivel"); scroll(1000); shot("62-grande-licoes")
         for t in ("Praticar", "Caderno", "Honra"): tap(re.compile(f"^{t}$")); shot(f"63-grande-{fold(t)}", 1.2)
-        tap(re.compile("^Trilha$")); reach(re.compile("^Diálogo Familiar:"), 14); tap(re.compile("^Diálogo Familiar:")); reach(re.compile("^Começar$", re.I)); tap("Começar"); shot("64-grande-dialogo", 1.2)
-        tap(re.compile("^Praticar$", re.I)); shot("65-grande-exercicio", 1.2); back(); back()
+        tap(re.compile("^Trilha$")); reach(re.compile("^Diálogo Familiar:"), 14); tap(re.compile("^Diálogo Familiar:")); reach(re.compile("^Começar$", re.I)); tap("Começar"); whole("64-grande-dialogo", 1.2)
+        tap(re.compile("^Praticar$", re.I)); whole("65-grande-exercicio", 1.2)
+        launch(); find("Praticar", wait=60); tap(re.compile("^Praticar$")); reach("Programa 1:", 14); tap("Programa 1:"); whole("66-grande-radio", 1.5); back()
     finally:
         sh("settings put system font_scale 1.0"); sh(f"wm density {before or 'reset'}")
 

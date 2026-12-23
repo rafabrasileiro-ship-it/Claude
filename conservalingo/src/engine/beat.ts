@@ -1,3 +1,10 @@
+/** Palavra que está sendo dita no milissegundo `ms` da gravação (−1 antes da primeira). Num trecho [a, b), só as dele contam. */
+export function wordAt(ms: number, ts: number[], [a, b] = [0, ts.length]) {
+  let i = -1;
+  for (let j = a; j < b && ts[j] <= ms; j++) i = j;
+  return i;
+}
+
 /**
  * Em que milissegundo da gravação a voz está agora.
  *

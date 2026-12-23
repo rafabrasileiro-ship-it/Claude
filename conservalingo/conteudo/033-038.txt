@@ -32,7 +32,7 @@ P No -ing, não pronuncie o G: “dráivin(g)”, com o som indo para o nariz. E
 T1 Pense duas vezes | Falar de cuidado e boas decisões. | Quando você concluir estes 3 minutos, vai ter palavras para a virtude que evita metade dos problemas.
 T2 Eu estava dirigindo quando… | Contar o que acontecia e o que interrompeu. | Quando você juntar “was driving” e “when”, vai sentir a cena ganhar movimento.
 D O atalho
-miguel: Dad, why are we taking the long road? | Papai, por que estamos indo pelo caminho mais longo?
+miguel: Dad, why are we taking the long way? | Papai, por que estamos indo pelo caminho mais longo?
 ayrton: The shortcut has an old bridge. | O atalho tem uma ponte velha.
 miguel: But it is faster, and we are in a hurry! | Mas é mais rápido, e estamos com pressa!
 ayrton: It was raining all night, so the river is high. | Choveu a noite toda, por isso o rio está cheio.
@@ -64,7 +64,7 @@ miguel: Next month, my friends are going to cross it, thanks to you! | No mês q
 R ayrton Good evening! You are late. What happened? | Boa noite! Você está atrasado. O que aconteceu?
 > I was driving when the rain started. | Eu estava dirigindo quando a chuva começou. | It was raining, so I slowed down. ; I was working. ; I am sorry. It was raining.
 + Did you take the shortcut? | Você pegou o atalho?
-> No, it was not safe. | Não, não era seguro. | No, I didn't. ; No, it was dark, so I took the long road.
+> No, it was not safe. | Não, não era seguro. | No, I didn't. ; No, it was dark, so I took the long way.
 + That was a wise decision. | Foi uma decisão sábia.
 > Thank you. I think before I act. | Obrigado. Eu penso antes de agir. | Thank you, Sir. ; I was careful, just in case.
 I Você é o tipo de pessoa que prefere chegar dez minutos depois a não chegar.
@@ -89,9 +89,9 @@ s miguel I deserve it because I helped. | Eu mereço porque ajudei.
 s ayrton Each of you gets an equal part. | Cada um de vocês recebe uma parte igual.
 s helena Who started it, Miguel? | Quem começou, Miguel?
 s miguel I took her toy, so she cried. | Peguei o brinquedo dela, por isso ela chorou.
-s ayrton Do the right thing, my son. | Faça a coisa certa, meu filho.
+s ayrton Do the right thing, son. | Faça a coisa certa, filho.
 s helena Give it back and apologize. | Devolva e peça desculpas.
-s ayrton The workers did a good job, so they deserve a good pay. | Os operários fizeram um bom trabalho, por isso merecem um bom pagamento.
+s ayrton The workers did a good job, so they deserve good pay. | Os operários fizeram um bom trabalho, por isso merecem um bom pagamento.
 s helena He kept his promise. | Ele cumpriu a promessa.
 N Because ou so? | Because = porque (dá o motivo): She cried because I took her toy. // So = por isso (dá a consequência): I took her toy, so she cried. // As duas frases contam o mesmo fato, em ordem trocada.
 f 3 because / so / but | O motivo vem com “because”.
@@ -182,8 +182,8 @@ helena: Miguel, the audience is waiting. | Miguel, a plateia está esperando.
 miguel: Mom, my hands are shaking. I am afraid. | Mamãe, minhas mãos estão tremendo. Estou com medo.
 helena: I was shaking at my first concert too. | Eu também tremia no meu primeiro concerto.
 miguel: And what did you do? | E o que a senhora fez?
-helena: I prayed, and I played anyway. Face your fears, my son. | Orei e toquei mesmo assim. Enfrente os seus medos, meu filho.
-miguel: Then hold my hand until the stage, please. | Então segure a minha mão até o palco, por favor.
+helena: I prayed, and I played anyway. Face your fears, son. | Orei e toquei mesmo assim. Enfrente os seus medos, filho.
+miguel: Then hold my hand all the way to the stage, please. | Então segure a minha mão até o palco, por favor.
 L A noite da tempestade
 heloisa: Dad! The windows are shaking! | Papai! As janelas estão tremendo!
 ayrton: It is only the storm. Come here. | É só a tempestade. Venha cá.
@@ -199,7 +199,7 @@ miguel: Dad, three big boys were laughing at Tiago. | Papai, três meninos grand
 ayrton: And what were you doing? | E o que você estava fazendo?
 !d O que Ayrton quer saber? | *Qual foi a atitude do filho | Quanto custou o lanche | O nome da escola | “What were you doing?”: o que você estava fazendo?
 miguel: I was watching. My legs were heavy. | Eu estava olhando. Minhas pernas estavam pesadas.
-ayrton: That is fear, my son. It is not a crime. | Isso é medo, meu filho. Não é crime.
+ayrton: That is fear, son. It is not a crime. | Isso é medo, filho. Não é crime.
 !m Sentir medo é errado? | *Não; o que conta é o que se faz com ele | É, sempre | Só para meninos | Coragem é agir certo com o medo ao lado.
 miguel: Then I stood next to Tiago, and I said: “Give it back.” | Então fiquei ao lado do Tiago e disse: “Devolvam.”
 helena: Were you alone, Miguel? | Você estava sozinho, Miguel?
@@ -227,7 +227,7 @@ c Slow down | Vá mais devagar
 c a healthy meal | uma refeição saudável
 c I was full | Eu estava satisfeito (de comida)
 c turn it off | desligar
-c in the right measure | na medida certa
+c in moderation | com moderação | Na medida certa, sem exagero.
 c feel better | sentir-se melhor
 s helena There is too much sugar in this juice. | Há açúcar demais neste suco.
 s heloisa I ate too many cookies, Mom. | Comi biscoitos demais, mamãe.
@@ -236,7 +236,7 @@ s miguel Only one more game, please! | Só mais um jogo, por favor!
 s helena Turn it off and go outside. | Desligue isso e vá lá para fora.
 s ayrton I was full, but the pie was delicious. | Eu estava satisfeito, mas a torta estava deliciosa.
 s helena We cooked a healthy meal. | Preparamos uma refeição saudável.
-s ayrton Work is good in the right measure. | O trabalho é bom na medida certa.
+s ayrton Work is good in moderation. | O trabalho é bom com moderação.
 s heloisa I feel better now, Dad. | Eu me sinto melhor agora, papai.
 s helena He was working too much, so he got sick. | Ele estava trabalhando demais, por isso ficou doente.
 N Demais, bastante, na medida | too much + o que não se conta: too much sugar, too much work // too many + o que se conta: too many cookies // enough = suficiente: enough food // Verbo + too much: He works too much.
@@ -351,7 +351,7 @@ miguel: What did he say to the neighbors? | O que ele disse aos vizinhos?
 ayrton: He said: “My grandson is going to need some shade.” | Ele disse: “O meu neto vai precisar de uma sombra.”
 !ce Complete: “He was patient, ___ now we have shade.” | *so | but | while | Consequência: “so”.
 miguel: Dad, where is the shovel? | Papai, onde está a pá?
-ayrton: What are you going to do, my son? | O que você vai fazer, meu filho?
+ayrton: What are you going to do, son? | O que você vai fazer, filho?
 !d O que Miguel provavelmente vai fazer? | *Plantar uma árvore também | Cortar a árvore | Procurar um tesouro | Ele entendeu a lição do bisavô.
 R ayrton You are learning English. How long does it take? | Você está aprendendo inglês. Quanto tempo leva?
 > It takes time, but I practice every day. | Leva tempo, mas eu pratico todos os dias. | It takes time. ; It takes two years. ; I practice every day.
@@ -402,7 +402,7 @@ heloisa: I was dancing, and it fell. I am sorry. | Eu estava dançando, e ela ca
 miguel: You always break my things! | Você sempre quebra as minhas coisas!
 helena: Miguel, take a deep breath. Count to ten. | Miguel, respire fundo. Conte até dez.
 miguel: One, two, three… I am still angry at ten, Mom. | Um, dois, três… Ainda estou com raiva no dez, mamãe.
-helena: Then count to twenty, my son. | Então conte até vinte, meu filho.
+helena: Then count to twenty, son. | Então conte até vinte, filho.
 L O homem no trânsito
 helena: You look tired. What happened? | Você parece cansado. O que aconteceu?
 ayrton: I was driving home when a man shouted at me. | Eu estava dirigindo para casa quando um homem gritou comigo.

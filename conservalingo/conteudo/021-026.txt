@@ -126,7 +126,7 @@ noah: Seven, eight, nine. Arthur, one sheep is not here! | Sete, oito, nove. Art
 arthur: Nine is a good number, Noah. Dinner is ready! | Nove é um bom número, Noah. O jantar está pronto!
 !d Qual é o problema? | *Falta uma ovelha | O jantar queimou | O galo fugiu | Eram dez e agora são nove.
 noah: No. She is small, and it is dark. | Não. Ela é pequena, e está escuro.
-arthur: Then I go with you. Where is the flashlight? | Então eu vou com você. Onde está a lanterna?
+arthur: Then let's go together. Where is the flashlight? | Então vamos juntos. Onde está a lanterna?
 !m Por que Noah não se contenta com nove ovelhas? | *Porque cada uma é importante | Porque ele gosta do número dez | Porque não quer jantar | O bom pastor procura a que se perdeu.
 cecilia: Listen! She is near the gate! | Escutem! Ela está perto da porteira!
 noah: Come here, little one. We are your friends. | Venha cá, pequenina. Nós somos seus amigos.
@@ -185,7 +185,7 @@ liz: The trees are dancing! | As árvores estão dançando!
 davi: Dad says the rain feeds the farm. | O papai diz que a chuva alimenta a fazenda.
 liz: Then thank you, rain! | Então obrigada, chuva!
 L Quatro estações
-miguel: Teacher Tio Bento, what is your favorite season? | Professor Tio Bento, qual é a sua estação favorita?
+miguel: Tio Bento, what is your favorite season? | Tio Bento, qual é a sua estação favorita?
 bento: Every season has a gift, my friends. | Cada estação tem um presente, meus amigos.
 laura: Spring has flowers! | A primavera tem flores!
 gael: And the summer has the river! | E o verão tem o rio!
@@ -254,7 +254,7 @@ D O banco do ônibus
 theo: Dad, that man has gray hair, and he is standing. | Papai, aquele homem tem cabelo branco e está de pé.
 lucas: Then what do we do, Theo? | Então o que nós fazemos, Theo?
 theo: Excuse me, Sir. Take my seat, please. | Com licença, senhor. Sente-se no meu lugar, por favor.
-lucas: Good job, my son. Now hold my hand. | Muito bem, meu filho. Agora segure a minha mão.
+lucas: Good job, son. Now hold my hand. | Muito bem, filho. Agora segure a minha mão.
 theo: Dad, he is smiling! | Papai, ele está sorrindo!
 lucas: A kind boy is good medicine. | Um menino gentil é um bom remédio.
 L A história da vovó
@@ -348,7 +348,7 @@ theo: I can say it was the cat. | Eu posso dizer que foi o gato.
 maite: But we don't have a cat, Theo! | Mas nós não temos gato, Theo!
 !m O que Theo deveria fazer? | *Contar a verdade à mãe | Esconder o vaso | Culpar a irmã | A mentira quebra algo mais difícil de colar que um vaso.
 theo: Mom, I am sorry. It was my fault. | Mamãe, desculpe. A culpa foi minha.
-alice: Thank you for the truth, my son. | Obrigada pela verdade, meu filho.
+alice: Thank you for the truth, son. | Obrigada pela verdade, filho.
 !ce Complete o que Alice diz: “You have ___ clean it, and then we fix it.” | *to | for | of | “Have to”: ter que.
 theo: Are you angry, Mom? | A senhora está brava, mamãe?
 alice: The vase is broken, but my trust is not. | O vaso está quebrado, mas a minha confiança não.
@@ -404,12 +404,12 @@ gael: I am sorry. I don't understand this word. | Desculpe. Não entendo esta pa
 beto: Good question! How do you spell it, class? | Boa pergunta! Como se soletra, turma?
 miguel: H-O-N-O-R. Honor! | H-O-N-O-R. Honor!
 L O recreio
-cecilia: Hi! Are you new in our school? | Oi! Você é nova na nossa escola?
+cecilia: Hi! Are you new at our school? | Oi! Você é nova na nossa escola?
 heloisa: Yes. I don't know my classmates. | Sou. Eu não conheço os meus colegas.
 cecilia: Now you know me! I am Cecília. | Agora você me conhece! Eu sou a Cecília.
 heloisa: What is your favorite subject? | Qual é a sua matéria favorita?
 cecilia: Recess! | O recreio!
-heloisa: Me too! | A minha também!
+heloisa: Mine too! | A minha também!
 ? Quem é nova na escola? | *Heloísa | Cecília | A professora
 ? Qual é a “matéria” favorita de Cecília? | *O recreio | História | Matemática
 ? Como termina a conversa? | *As duas ficam amigas | Elas brigam | Heloísa vai embora

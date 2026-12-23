@@ -66,7 +66,7 @@ flavia: I'll write it in the report: “Number twelve is a mother.” | Vou escr
 R flavia Good morning! I need a report on the farm. How is the water? | Bom dia! Eu preciso de um relatório da fazenda. Como está a água?
 > We have water for ten more days. | Temos água para mais dez dias. | The tank is half full. ; We're running out of water. ; There's a lot left, ma'am.
 + And what can we do to save it? | E o que podemos fazer para economizá-la?
-> We can fix the pipe today. | Podemos consertar o cano hoje. | We can use rain water. ; We can water the plants at night. ; We have to waste nothing.
+> We can fix the pipe today. | Podemos consertar o cano hoje. | We can use rainwater. ; We can water the plants at night. ; We have to waste nothing.
 + Good thinking. Can we buy a new tank? | Bem pensado. Podemos comprar um tanque novo?
 > Not now. We can't afford it yet. | Agora não. Ainda não temos como pagar. | Let's put some money aside first. ; Yes, if we cut costs. ; Let's make the most of the old one.
 I Você é o tipo de pessoa que vai ver de perto antes de decidir.

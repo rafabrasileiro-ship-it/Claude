@@ -152,12 +152,12 @@
     },
     {
      "who": "helena",
-     "en": "I prayed, and I played anyway. Face your fears, my son.",
-     "pt": "Orei e toquei mesmo assim. Enfrente os seus medos, meu filho."
+     "en": "I prayed, and I played anyway. Face your fears, son.",
+     "pt": "Orei e toquei mesmo assim. Enfrente os seus medos, filho."
     },
     {
      "who": "miguel",
-     "en": "Then hold my hand until the stage, please.",
+     "en": "Then hold my hand all the way to the stage, please.",
      "pt": "Então segure a minha mão até o palco, por favor."
     }
    ]
@@ -275,8 +275,8 @@
      },
      {
       "who": "ayrton",
-      "en": "That is fear, my son. It is not a crime.",
-      "pt": "Isso é medo, meu filho. Não é crime."
+      "en": "That is fear, son. It is not a crime.",
+      "pt": "Isso é medo, filho. Não é crime."
      }
     ],
     "stop": {

@@ -33,7 +33,7 @@ T1 O que você fez ontem? | Contar o que aconteceu ontem e o que vem amanhã. | 
 T2 Passado e planos | Usar “found, gave, did” e “going to”. | Quando você perguntar “What did you do?”, vai abrir a porta para mil histórias.
 D A carteira na escola
 gael: Dad, I found a wallet yesterday. | Papai, eu achei uma carteira ontem.
-beto: What did you do, my son? | O que você fez, meu filho?
+beto: What did you do, son? | O que você fez, filho?
 gael: I opened it, and there was money. I asked my teacher for help. | Eu a abri, e havia dinheiro. Pedi ajuda à minha professora.
 beto: And then? | E então?
 gael: We gave it to the principal. It wasn't mine. | Nós a entregamos ao diretor. Não era minha.
@@ -202,7 +202,7 @@ gael: First it was strange. Then we found the old board game. | Primeiro foi est
 laura: I won! I won two times! | Eu ganhei! Ganhei duas vezes!
 !ce Complete: “After that, Grandpa ___ a story.” | *told | tell | telled | Passado de “tell”: “told”.
 clara: We talked until nine o'clock. | Conversamos até as nove horas.
-beto: Clara, I forgot the phone in the basket! | Clara, esqueci o telefone na cesta!
+beto: Clara, I left my phone in the basket! | Clara, deixei o meu telefone na cesta!
 !m O que a família ganhou naquele dia? | *Tempo de verdade uns com os outros | Um telefone novo | Uma dor de cabeça | Presença é o presente que não cabe na tela.
 gael: Mom, can we do it again next Sunday? | Mamãe, podemos fazer isso de novo no próximo domingo?
 beto: I am going to buy a bigger basket! | Eu vou comprar uma cesta maior!
@@ -263,7 +263,7 @@ gael: We won, Mom! I scored the last goal! | Ganhamos, mamãe! Eu fiz o último 
 clara: Wonderful! Who gave you the ball? | Que maravilha! Quem lhe passou a bola?
 gael: Theo. He ran, and then he passed it to me. | O Theo. Ele correu e depois passou para mim.
 clara: Did you thank him? | Você agradeceu a ele?
-gael: Yes. He made the goal too. | Agradeci. O gol foi dele também.
+gael: Yes. It was his goal too. | Agradeci. O gol foi dele também.
 ? Quem fez o último gol? | *Gael | Theo | Beto
 ? O que Theo fez? | *Correu e passou a bola | Perdeu a bola | Dormiu no banco
 ? O que Gael reconhece? | *Que o gol foi dos dois | Que jogou sozinho | Que o time perdeu

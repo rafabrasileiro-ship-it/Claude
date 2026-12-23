@@ -5,6 +5,7 @@ import { colors, fonts, radius, space, fs } from '../theme';
 import { Btn, Card, H1, P, ProgressBar } from '../components/ui';
 import { Bubbles, speakerOf, useDialogue, useFollow } from '../components/Dialogue';
 import { SlowToggle } from '../components/SlowToggle';
+import { useLeave } from '../components/Leave';
 import Bento from '../components/Bento';
 import Portrait from '../art/Portrait';
 import Stage from '../art/Stage';
@@ -89,6 +90,10 @@ export default function ChronicleScreen({ levelId, onExit }: { levelId: string; 
   useEffect(() => { preload(levelId); }, []);
   const scenes = useMemo(() => chroniclePlaces(def.n, c), []);
 
+  const rest = c.segments.length - seg - (answers[seg] ? 1 : 0);
+  const { leave, sheet } = useLeave(!result && (seg > 0 || !!answers[0]) ? `${rest > 1 ? `Faltam ${rest} cenas` : rest === 1 ? 'Falta só 1 cena' : 'Falta só tocar em “Concluir a crônica”'}. Se sair agora, a crônica recomeça do início.` : null,
+    'Continuar a crônica', onExit);
+
   const finish = () => {
     fx('level');
     const wid = wisdom[(hash(id + dayKey()) >>> 0) % wisdom.length].id;
@@ -143,13 +148,14 @@ export default function ChronicleScreen({ levelId, onExit }: { levelId: string; 
   return (
     <View style={{ flex: 1 }}>
       <View style={s.top}>
-        <Pressable onPress={onExit} hitSlop={12} accessibilityRole="button" accessibilityLabel="Sair da crônica"><Text style={{ fontSize: fs(24), color: colors.muted }}>✕</Text></Pressable>
+        <Pressable onPress={leave} hitSlop={12} accessibilityRole="button" accessibilityLabel="Sair da crônica"><Text style={{ fontSize: fs(24), color: colors.muted }}>✕</Text></Pressable>
         <View style={{ flex: 1 }}><ProgressBar value={(seg + (answers[seg] !== null ? 1 : 0)) / c.segments.length} color={colors.gold} /></View>
         <SlowToggle on={slow} onPress={() => setSlow((v) => !v)} />
       </View>
       <ScenePage key={seg} seg={c.segments[seg]} scene={scenes[seg]} slow={slow} answered={answers[seg]} seed={baseSeed + seg} outfit={profile.outfit}
         onAnswer={(ok, pick) => { setAnswers((a) => a.map((x, k) => (k === seg ? pick : x))); fx(ok ? 'ok' : 'bad'); if (!ok) setErrors((e) => e + 1); }}
         footer={last ? <Btn kind="success" title="Concluir a crônica" onPress={finish} /> : <Btn title="Próxima cena" onPress={() => setSeg(seg + 1)} />} />
+      {sheet}
     </View>
   );
 }

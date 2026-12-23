@@ -11,8 +11,8 @@ const clips: Pack['clips'] = {
   "clara|His most famous book was the Bible.": [45599, 4068, [45,270,570,945,1145,1295,1395], 1940],
   "gael|Have you ever seen one of those Bibles, Dad?": [49667, 5107, [67,225,343,619,855,953,1032,1268,1721], 2395],
   "beto|Yes, I have. I saw one in a museum, and I almost forgot to breathe.": [54774, 8127, [45,320,470,945,1120,1345,1470,1545,1595,2145,2245,2395,2745,3095,3195], 3770],
-  "clara|Because of that press, ordinary families have learned to read.": [62901, 7050, [10,335,435,660,1285,1810,2335,2510,2785,2910], 3400],
-  "gael|So every book on my shelf is a small miracle.": [69951, 5826, [72,269,604,781,879,1076,1411,1529,1647,2021], 2745],
-  "beto|It is, son. Turn off the radio and open one.": [75777, 6858, [20,245,595,1195,1395,1620,1745,2295,2420,2745], 3155],
+  "clara|Because of that press, ordinary families learned to read.": [62901, 6280, [10,335,435,660,1210,1710,2160,2410,2535], 3000],
+  "gael|So every book on my shelf is a small miracle.": [69181, 5826, [72,269,604,781,879,1076,1411,1529,1647,2021], 2745],
+  "beto|It is, son. Turn off the radio and open one.": [75007, 6858, [20,245,595,1195,1395,1620,1745,2295,2420,2745], 3155],
 };
 export default { file: require('./R11.bin'), ext: 'ogg', clips } as Pack;

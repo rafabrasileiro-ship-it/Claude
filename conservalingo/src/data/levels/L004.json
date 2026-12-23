@@ -115,8 +115,8 @@
   {
    "id": "s7",
    "who": "ayrton",
-   "en": "No problem, my son.",
-   "pt": "Sem problema, meu filho."
+   "en": "No problem, son.",
+   "pt": "Sem problema, filho."
   },
   {
    "id": "s8",
@@ -292,7 +292,7 @@
      },
      {
       "who": "ayrton",
-      "en": "No problem, my boy. Are you fine?",
+      "en": "No problem, my boy. Are you okay?",
       "pt": "Sem problema, meu menino. Você está bem?"
      }
     ],
@@ -339,8 +339,8 @@
     "lines": [
      {
       "who": "alice",
-      "en": "I am proud of you, my son.",
-      "pt": "Estou orgulhosa de você, meu filho."
+      "en": "I am proud of you, son.",
+      "pt": "Estou orgulhosa de você, filho."
      },
      {
       "who": "theo",
@@ -567,7 +567,7 @@
     },
     {
      "kind": "dictation",
-     "ref": "s8"
+     "ref": "s7"
     }
    ]
   },
@@ -668,7 +668,7 @@
     },
     {
      "kind": "write",
-     "ref": "s7",
+     "ref": "s6",
      "hint": "first"
     },
     {
@@ -683,7 +683,7 @@
     },
     {
      "kind": "write",
-     "ref": "s6",
+     "ref": "s8",
      "hint": "none"
     }
    ]
@@ -758,7 +758,7 @@
     },
     {
      "kind": "dictation",
-     "ref": "s7"
+     "ref": "s6"
     },
     {
      "kind": "bank",
@@ -767,7 +767,7 @@
     },
     {
      "kind": "write",
-     "ref": "s8",
+     "ref": "s7",
      "hint": "none"
     },
     {

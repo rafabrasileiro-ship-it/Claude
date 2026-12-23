@@ -97,8 +97,8 @@
   {
    "id": "s7",
    "who": "ayrton",
-   "en": "Do the right thing, my son.",
-   "pt": "Faça a coisa certa, meu filho."
+   "en": "Do the right thing, son.",
+   "pt": "Faça a coisa certa, filho."
   },
   {
    "id": "s8",
@@ -109,7 +109,7 @@
   {
    "id": "s9",
    "who": "ayrton",
-   "en": "The workers did a good job, so they deserve a good pay.",
+   "en": "The workers did a good job, so they deserve good pay.",
    "pt": "Os operários fizeram um bom trabalho, por isso merecem um bom pagamento."
   },
   {
@@ -653,12 +653,12 @@
     },
     {
      "kind": "write",
-     "ref": "s3",
+     "ref": "s8",
      "hint": "first"
     },
     {
      "kind": "write",
-     "ref": "s7",
+     "ref": "s3",
      "hint": "first"
     },
     {
@@ -668,7 +668,7 @@
     },
     {
      "kind": "write",
-     "ref": "s8",
+     "ref": "s7",
      "hint": "none"
     }
    ]
@@ -743,7 +743,7 @@
     },
     {
      "kind": "dictation",
-     "ref": "s3"
+     "ref": "s8"
     },
     {
      "kind": "bank",

@@ -3,7 +3,7 @@
  "number": 16,
  "origin": "autoral",
  "title": "Direções, Cidade e Dever Cívico",
- "grammar": "Imperativo para dar direções: go straight, turn left; lugares com next to, across from, on the corner.",
+ "grammar": "Imperativo para dar direções: go straight, turn left; lugares com next to, across from, at the corner.",
  "chunks": [
   {
    "id": "c1",
@@ -33,7 +33,7 @@
   },
   {
    "id": "c6",
-   "en": "on the corner",
+   "en": "at the corner",
    "pt": "na esquina"
   },
   {
@@ -86,7 +86,7 @@
   {
    "id": "s5",
    "who": "lucas",
-   "en": "Turn right on the corner.",
+   "en": "Turn right at the corner.",
    "pt": "Vire à direita na esquina."
   },
   {
@@ -98,8 +98,8 @@
   {
    "id": "s7",
    "who": "lucas",
-   "en": "Follow me, Ma'am. It is near.",
-   "pt": "Siga-me, senhora. É perto."
+   "en": "Follow me, Ma'am. It is not far.",
+   "pt": "Siga-me, senhora. Não é longe."
   },
   {
    "id": "s8",
@@ -140,7 +140,7 @@
     },
     {
      "who": "lucas",
-     "en": "Go straight and turn left on the corner.",
+     "en": "Go straight and turn left at the corner.",
      "pt": "Siga em frente e vire à esquerda na esquina."
     },
     {
@@ -277,7 +277,7 @@
      },
      {
       "who": "ayrton",
-      "en": "Go straight, and turn right on the corner.",
+      "en": "Go straight, and turn right at the corner.",
       "pt": "Siga em frente e vire à direita na esquina."
      }
     ],
@@ -477,7 +477,7 @@
     {
      "kind": "note",
      "title": "Dar direções",
-     "body": "Use o verbo puro: Go straight. Turn left. Turn right.\nOnde fica?\nnext to = ao lado de · across from = em frente a\nbehind = atrás de · between = entre\non the corner = na esquina",
+     "body": "Use o verbo puro: Go straight. Turn left. Turn right.\nOnde fica?\nnext to = ao lado de · across from = em frente a\nbehind = atrás de · between = entre\nat the corner = na esquina",
      "examples": [
       "s3",
       "s5",
@@ -506,13 +506,13 @@
     {
      "kind": "fill",
      "ref": "s5",
-     "blank": "on",
+     "blank": "at",
      "options": [
-      "on",
+      "at",
       "in",
-      "at"
+      "to"
      ],
-     "explain": "Na esquina: “on the corner”."
+     "explain": "Virar na esquina: “at the corner”."
     },
     {
      "kind": "fill",
@@ -648,17 +648,17 @@
     },
     {
      "kind": "bank",
-     "ref": "s4",
+     "ref": "s7",
      "dir": "en-pt"
     },
     {
      "kind": "write",
-     "ref": "s9",
+     "ref": "s2",
      "hint": "first"
     },
     {
      "kind": "write",
-     "ref": "s2",
+     "ref": "s3",
      "hint": "first"
     },
     {
@@ -668,7 +668,7 @@
     },
     {
      "kind": "write",
-     "ref": "s7",
+     "ref": "s9",
      "hint": "none"
     }
    ]
@@ -743,7 +743,7 @@
     },
     {
      "kind": "dictation",
-     "ref": "s9"
+     "ref": "s2"
     },
     {
      "kind": "bank",

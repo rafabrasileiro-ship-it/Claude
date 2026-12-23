@@ -7,6 +7,7 @@ import ExerciseView from '../components/ExerciseView';
 import Bento, { type BentoMood } from '../components/Bento';
 import { Bubbles, speakerOf, useDialogue, useFollow } from '../components/Dialogue';
 import { SlowToggle } from '../components/SlowToggle';
+import { useLeave } from '../components/Leave';
 import Portrait from '../art/Portrait';
 import Stage from '../art/Stage';
 import Confetti from '../art/Confetti';
@@ -71,6 +72,10 @@ function Session({ target, onExit, onStart }: Props) {
   const [combo, setCombo] = useState(0);
   const [bestCombo, setBestCombo] = useState(0);
   const [comboTalents, setComboTalents] = useState(0);
+
+  const rest = queue.length - idx;
+  const { leave, sheet } = useLeave(phase === 'quiz' && idx > 0 ? `${rest > 1 ? `Faltam ${rest} exercícios` : 'Falta só 1 exercício'}. Se sair agora, ${recovery ? 'este treino' : 'esta lição'} recomeça do início.` : null,
+    recovery ? 'Continuar o treino' : 'Continuar a lição', onExit);
 
   if (!queue.length) return <Empty onExit={onExit} phon={meta.type === 'phon'} />;
   if (!recovery && profile.shields.count === 0 && (phase === 'quiz' || phase === 'intro')) {
@@ -184,7 +189,7 @@ function Session({ target, onExit, onStart }: Props) {
   return (
     <View style={{ flex: 1 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.md }}>
-        <Pressable onPress={onExit} accessibilityLabel="Sair da lição" hitSlop={12}><Text style={{ fontSize: fs(24), color: colors.muted }}>✕</Text></Pressable>
+        <Pressable onPress={leave} accessibilityRole="button" accessibilityLabel="Sair da lição" hitSlop={12}><Text style={{ fontSize: fs(24), color: colors.muted }}>✕</Text></Pressable>
         <View style={{ flex: 1 }}><ProgressBar value={idx / queue.length} color={colors.gold} /></View>
         <Text style={{ fontFamily: fonts.sansBold, fontSize: fs(16), color: shieldsLeft ? colors.olive : colors.crimson }}>{recovery ? '🛡️ ∞' : `🛡️ ${Math.max(0, shieldsLeft)}`}</Text>
       </View>
@@ -196,6 +201,7 @@ function Session({ target, onExit, onStart }: Props) {
       <ExerciseView key={`${cur.id}-${idx}`} ex={cur} onDone={(ok) => onAnswer(cur, ok)} asrAllowed={profile.asr !== false} me={avatarOf(profile)} shields={!recovery}
         onPairs={(r) => updateProfile((p) => ({ ...p, srs: r.reduce((m, x) => ({ ...m, [x.key]: review(p.srs[x.key], x.ok) }), p.srs) }))}
         onSpeakScore={(acc, words) => updateProfile((p) => { const q = recordPhon(p, words); return acc >= 0.9 ? bump(q, 'speakGood') : q; })} />
+      {sheet}
     </View>
   );
 }
@@ -297,7 +303,7 @@ function Story({ lv, dialogue, onStart, onExit }: { lv: LevelContent; dialogue: 
     <View style={{ flex: 1 }}>
       <View style={s.top}>
         <Pressable onPress={() => { stop(); onExit(); }} hitSlop={12} accessibilityRole="button" accessibilityLabel="Sair da história"><Text style={{ fontSize: fs(24), color: colors.muted }}>✕</Text></Pressable>
-        <Text style={s.topT} numberOfLines={2}>{dialogue.title}</Text>
+        <Text style={s.topT} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>{dialogue.title}</Text>
         <SlowToggle on={slow} onPress={() => setSlow((v) => !v)} />
       </View>
       <View style={{ paddingHorizontal: space.md }}>
@@ -335,7 +341,7 @@ function Station({ listening, onStart, onExit }: { listening: Listening; onStart
     <View style={{ flex: 1 }}>
       <View style={s.top}>
         <Pressable onPress={() => { stop(); onExit(); }} hitSlop={12} accessibilityRole="button" accessibilityLabel="Sair da escuta"><Text style={{ fontSize: fs(24), color: colors.muted }}>✕</Text></Pressable>
-        <Text style={s.topT} numberOfLines={2}>{listening.title}</Text>
+        <Text style={s.topT} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>{listening.title}</Text>
         <SlowToggle on={slow} onPress={() => setSlow((v) => !v)} />
       </View>
       <ScrollView contentContainerStyle={s.pad}>

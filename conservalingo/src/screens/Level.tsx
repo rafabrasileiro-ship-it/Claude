@@ -73,7 +73,7 @@ export default function LevelScreen({ levelId, onStart, onBack, onOpenLevel }: {
         </View>
         <View pointerEvents="none" style={[s.label, { top: NODE_TOP - 2, width: labelW }, leftLabel ? { right: '50%', marginRight: -x + NODE / 2 + 10, alignItems: 'flex-end' } : { left: '50%', marginLeft: x + NODE / 2 + 10 }]}>
           <Text style={[s.nT, leftLabel && { textAlign: 'right' }]} numberOfLines={3}>{title}</Text>
-          <Text style={[s.nS, leftLabel && { textAlign: 'right' }]} numberOfLines={2}>{sub}</Text>
+          <Text style={[s.nS, leftLabel && { textAlign: 'right' }]} numberOfLines={3}>{sub}</Text>
         </View>
       </View>
     );

@@ -132,11 +132,11 @@ export default function Family() {
               <View style={s.warn}>
                 <P style={{ fontSize: fs(13) }}>Remover {p.name}? Todo o progresso deste perfil será apagado do aparelho. Se quiser guardá-lo, faça antes uma cópia.</P>
                 <View style={{ flexDirection: 'row', gap: space.sm }}>
-                  <Btn style={{ flex: 1 }} title="Manter" onPress={() => setLeaving(null)} />
-                  <Btn style={{ flex: 1 }} kind="danger" title="Apagar" onPress={() => { setLeaving(null); setState((x) => {
+                  <View style={{ flex: 1 }}><Btn title="Manter" onPress={() => setLeaving(null)} /></View>
+                  <View style={{ flex: 1 }}><Btn kind="danger" title="Apagar" onPress={() => { setLeaving(null); setState((x) => {
                     const rest = x.profiles.filter((q) => q.id !== p.id);
                     return { ...x, profiles: rest, activeProfileId: x.activeProfileId === p.id ? rest[0].id : x.activeProfileId };
-                  }); }} />
+                  }); }} /></View>
                 </View>
               </View>
             )}
@@ -147,7 +147,7 @@ export default function Family() {
       <TextInput value={name} onChangeText={setName} placeholder="Nome" placeholderTextColor={colors.muted} autoCapitalize="words" autoCorrect={false} style={s.inputText} />
       <TextInput value={age} onChangeText={(t) => setAge(t.replace(/\D/g, '').slice(0, 2))} placeholder="Idade" placeholderTextColor={colors.muted} keyboardType="number-pad" style={s.inputText} />
       <View style={s.grid}>
-        {WHO.map((w, i) => <Btn key={w.label} style={{ width: '48%' }} kind={who === i ? 'primary' : 'ghost'} title={w.label} onPress={() => setWho(i)} />)}
+        {WHO.map((w, i) => <View key={w.label} style={{ width: '48%' }}><Btn kind={who === i ? 'primary' : 'ghost'} title={w.label} onPress={() => setWho(i)} /></View>)}
       </View>
       <Btn kind="gold" title="Adicionar perfil" disabled={!name.trim()} onPress={add} />
       <H1 style={{ fontSize: fs(18) }}>Restaurar uma cópia</H1>

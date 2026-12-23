@@ -17,7 +17,7 @@ s lucas Small actions make a difference. | Pequenas ações fazem a diferença.
 s alice The town meeting starts at seven. | A reunião da comunidade começa às sete.
 s lucas Nobody will fix this street for us. It's up to us. | Ninguém vai consertar esta rua por nós. Depende de nós.
 s alice Every citizen has the right to vote. | Todo cidadão tem o direito de votar.
-s lucas Rights and duties walk together. | Direitos e deveres andam juntos.
+s lucas Rights and duties go hand in hand. | Direitos e deveres andam juntos.
 s theo Where do I sign up to help? | Onde eu me inscrevo para ajudar?
 s alice We volunteer on Saturdays at the food bank. | Nós somos voluntários aos sábados no banco de alimentos.
 s lucas If something is wrong, speak up with respect. | Se algo está errado, fale com firmeza e com respeito.
@@ -46,7 +46,7 @@ alice: I called City Hall. They need fifty signatures. | Eu liguei para a prefei
 lucas: How many do we have so far? | Quantas nós temos até agora?
 alice: Forty-eight, with yours. | Quarenta e oito, com a sua.
 theo: Can I sign, too? I know all my letters! | Eu posso assinar também? Eu sei todas as letras!
-alice: Not yet, my son. But you can knock on two doors with me. | Ainda não, meu filho. Mas você pode bater em duas portas comigo.
+alice: Not yet, son. But you can knock on two doors with me. | Ainda não, filho. Mas você pode bater em duas portas comigo.
 ? What is broken? | *The lights in the park | The door of City Hall | Theo's bike
 ? How many signatures do they need? | *Fifty | Fifteen | Forty-eight
 ? What will Theo do? | *Knock on two doors | Sign his name | Call City Hall
@@ -68,7 +68,7 @@ R alice Good evening! Welcome to the town meeting. Would you like to help? | Boa
 + Right here. What can you do? | Aqui mesmo. O que você sabe fazer?
 > I can teach children on Saturdays. | Eu posso ensinar crianças aos sábados. | I can cook. ; I can fix things. ; I can volunteer on Saturdays.
 + That will make a difference. Why do you want to help? | Isso vai fazer a diferença. Por que você quer ajudar?
-> Because I love this town. | Porque eu amo esta cidade. | For the good of all. ; My neighbors have helped me, too. ; Rights and duties walk together.
+> Because I love this town. | Porque eu amo esta cidade. | For the good of all. ; My neighbors have helped me, too. ; Rights and duties go hand in hand.
 I Você é o tipo de pessoa que entra na fila dos baldes.
 J Quando vir algo quebrado na sua rua, você vai ouvir por dentro: “It's up to us.”
 F Imagine a sua rua daqui a um ano, um pouco melhor. | Veja as pessoas que se conheceram por causa disso. | Perceba que tudo começou com alguém perguntando: “Where do I sign up?”
@@ -204,7 +204,7 @@ theo: If I cut it, the kite will be free! | Se eu cortar, a pipa vai ser livre!
 lucas: It's your kite. You are free to choose. | A pipa é sua. Você é livre para escolher.
 !ce Alice dá um conselho. Complete: “Don't cut it ___ thinking first.” | *without | within | with | “Without” + verbo com -ing: “without thinking” = sem pensar.
 theo: It's falling! Why is it falling? It's free now! | Ela está caindo! Por que está caindo? Agora ela é livre!
-alice: The string wasn't holding it down, my son. It was holding it up. | A linha não a prendia embaixo, meu filho. Ela a mantinha no alto.
+alice: The string wasn't holding it down, son. It was holding it up. | A linha não a prendia embaixo, filho. Ela a mantinha no alto.
 !m O que a pipa ensinou? | *Que certos limites nos mantêm no alto | Que o vento não presta | Que pipa é coisa perigosa | Corte a linha, e a pipa não sobe: despenca.
 lucas: We found it in a tree. It's broken, but we can fix it. | Nós a achamos numa árvore. Está quebrada, mas podemos consertar.
 theo: And this time, I want a stronger string! | E desta vez eu quero uma linha mais forte!

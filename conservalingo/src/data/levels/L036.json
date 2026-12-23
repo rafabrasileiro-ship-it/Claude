@@ -49,8 +49,9 @@
   },
   {
    "id": "c9",
-   "en": "in the right measure",
-   "pt": "na medida certa"
+   "en": "in moderation",
+   "pt": "com moderação",
+   "note": "Na medida certa, sem exagero."
   },
   {
    "id": "c10",
@@ -104,8 +105,8 @@
   {
    "id": "s8",
    "who": "ayrton",
-   "en": "Work is good in the right measure.",
-   "pt": "O trabalho é bom na medida certa."
+   "en": "Work is good in moderation.",
+   "pt": "O trabalho é bom com moderação."
   },
   {
    "id": "s9",
@@ -654,12 +655,12 @@
     },
     {
      "kind": "write",
-     "ref": "s2",
+     "ref": "s9",
      "hint": "first"
     },
     {
      "kind": "write",
-     "ref": "s5",
+     "ref": "s2",
      "hint": "first"
     },
     {
@@ -669,7 +670,7 @@
     },
     {
      "kind": "write",
-     "ref": "s9",
+     "ref": "s8",
      "hint": "none"
     }
    ]
@@ -744,7 +745,7 @@
     },
     {
      "kind": "dictation",
-     "ref": "s2"
+     "ref": "s9"
     },
     {
      "kind": "bank",

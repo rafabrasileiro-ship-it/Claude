@@ -203,8 +203,8 @@
    },
    {
     "who": "jose",
-    "en": "Sometimes, my son. Then I start again.",
-    "pt": "Às vezes, meu filho. Então eu recomeço."
+    "en": "Sometimes, son. Then I start again.",
+    "pt": "Às vezes, filho. Então eu recomeço."
    }
   ],
   "questions": [
@@ -280,8 +280,8 @@
     "lines": [
      {
       "who": "rafael",
-      "en": "Look at this ant, my son. Does she stop?",
-      "pt": "Olhe esta formiga, meu filho. Ela para?"
+      "en": "Look at this ant, son. Does she stop?",
+      "pt": "Olhe esta formiga, filho. Ela para?"
      },
      {
       "who": "noah",

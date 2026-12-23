@@ -4,6 +4,7 @@ import { colors, space } from '../theme';
 import { Btn, Card, Center, H1, P, ProgressBar, TopBar } from '../components/ui';
 import ExerciseView from '../components/ExerciseView';
 import Bento from '../components/Bento';
+import { useLeave } from '../components/Leave';
 import { useStore } from '../store';
 import { placementBlock, placementNext, placementProbe, placementStart, placementSteps } from '../engine/exercises';
 import { levelDef } from '../engine/levels';
@@ -45,6 +46,8 @@ export default function Placement({ onExit }: { onExit: () => void }) {
     probe(round + 1);
   };
 
+  const { leave, sheet } = useLeave(phase === 'run' && asked > 0 ? 'O teste ainda não terminou. Se sair agora, ele recomeça do início.' : null, 'Continuar o teste', onExit);
+
   if (phase === 'intro') {
     return (
       <Center>
@@ -75,8 +78,9 @@ export default function Placement({ onExit }: { onExit: () => void }) {
   const ex = queue[i];
   return (
     <View style={{ flex: 1 }}>
-      <TopBar onExit={onExit} title="Nivelamento" right={<View style={{ width: Math.min(130, width * 0.3) }}><ProgressBar value={Math.min(0.97, asked / expected)} color={colors.gold} /></View>} />
+      <TopBar onExit={leave} title="Nivelamento" right={<View style={{ width: Math.min(130, width * 0.3) }}><ProgressBar value={Math.min(0.97, asked / expected)} color={colors.gold} /></View>} />
       {ex && <ExerciseView key={ex.id} ex={ex} onDone={answer} asrAllowed={false} me={avatarOf(profile)} shields={false} />}
+      {sheet}
     </View>
   );
 }

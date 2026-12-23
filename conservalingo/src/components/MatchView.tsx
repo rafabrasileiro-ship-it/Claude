@@ -2,7 +2,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import { Animated, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from './Text';
 import type { Exercise } from '../types';
-import { colors, fonts, fs, space } from '../theme';
+import { colors, fit, fonts, fs, SCREEN, space } from '../theme';
 import { Btn } from './ui';
 import { say } from '../engine/audio';
 import { fx } from '../engine/fx';
@@ -38,13 +38,14 @@ export default function MatchView({ ex, onDone, onPairs }: { ex: Exercise; onDon
   };
   const finished = done.length === pairs.length;
   const tile = (side: Side, i: number) => {
+    const text = side === 'en' ? pairs[i].en : pairs[i].pt;
     const ok = done.includes(i); const on = sel[side] === i; const wrong = !!bad && bad[side === 'en' ? 0 : 1] === i;
     return (
       <Animated.View key={i} style={{ flex: 1, transform: [{ translateX: wrong ? shake : 0 }] }}>
         <Pressable onPress={() => tap(side, i)} disabled={ok} accessibilityRole="button" accessibilityState={{ selected: on, disabled: ok }}
           style={[s.tile, on && s.on, ok && s.ok, wrong && s.bad]}>
-          <Text style={[s.txt, side === 'pt' && { fontFamily: fonts.sansMedium }, ok && { color: colors.olive }, wrong && { color: colors.crimson }]} numberOfLines={3} adjustsFontSizeToFit>
-            {side === 'en' ? pairs[i].en : pairs[i].pt}
+          <Text style={[s.txt, { fontSize: fit(text, fs(14), (SCREEN - 42) / 2 - 22) }, side === 'pt' && { fontFamily: fonts.sansMedium }, ok && { color: colors.olive }, wrong && { color: colors.crimson }]} numberOfLines={3} adjustsFontSizeToFit>
+            {text}
           </Text>
         </Pressable>
       </Animated.View>

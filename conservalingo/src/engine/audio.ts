@@ -2,7 +2,7 @@ import { Platform } from 'react-native';
 import * as Speech from 'expo-speech';
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 import { PACKS, type Clip, type Pack } from '../audio/packs';
-import { beat } from './beat';
+import { beat, wordAt } from './beat';
 import { clipUri, openPack } from './clips';
 import { narrator, wordKey } from './voice';
 import type { Voice } from '../types';
@@ -162,9 +162,8 @@ export function sayTimed(text: string, voice: Voice, slow: boolean, onWord: (i: 
   active = handle;
   setSpeaking(voice);
   const advance = (ms: number, ts: number[]) => {
-    let i = -1;
-    for (let j = 0; j < ts.length; j++) { if (ts[j] <= ms) i = j; else break; }
-    if (i > last && i >= (range?.[0] ?? 0)) { last = i; onWord(i); }
+    const i = wordAt(ms, ts, range);
+    if (i > last) { last = i; onWord(i); }
   };
   const recorded = (uri: string, [, , ts, dur]: Clip) => {
     const from = range ? Math.max(0, ts[range[0]] - 40) : 0;

@@ -117,7 +117,7 @@ L Bom dia, às oito da noite
 helena: How was your speech at city hall? | Como foi o seu discurso na prefeitura?
 ayrton: I said “Good morning,” and it was eight o'clock at night. | Eu disse “Bom dia”, e eram oito horas da noite.
 helena: Oh, no! And what did you do? | Ah, não! E o que você fez?
-ayrton: I made a dramatic pause, looked at my watch, and said, “Engineers start early.” | Eu fiz uma pausa dramática, olhei o relógio e disse: “Engenheiro começa cedo.”
+ayrton: I took a dramatic pause, looked at my watch, and said, “Engineers start early.” | Eu fiz uma pausa dramática, olhei o relógio e disse: “Engenheiro começa cedo.”
 helena: Did they laugh? | Eles riram?
 ayrton: Yes, and after that, nobody looked at their phones. | Riram, e depois disso ninguém olhou para o celular.
 ? What mistake did Ayrton make? | *He said “Good morning” at night | He forgot his papers | He went to the wrong city
@@ -362,7 +362,7 @@ R helena My student is moving to another country. What should I write on her car
 + That's perfect! Should I give her some advice, too? | Perfeito! Eu deveria dar um conselho a ela também?
 > I suggest that she call her mother every week. | Eu sugiro que ela ligue para a mãe toda semana. | It is important that she rest. ; Far be it from me to say, ma'am. ; Only one: practice every day.
 + She leaves at five in the morning! | Ela parte às cinco da manhã!
-> I can drive her to the airport, if need be. | Eu posso levá-la ao aeroporto, se for preciso. | Then let's pray for her tonight. ; So be it. We'll be there. ; Then I suggest that we sleep early.
+> I can drive her to the airport, if need be. | Eu posso levá-la ao aeroporto, se for preciso. | Then let's pray for her tonight. ; So be it. We'll be there. ; Then I suggest that we go to bed early.
 I Você é o tipo de pessoa que abençoa antes de se despedir.
 J Quando alguém que você ama sair pela porta, uma frase antiga vai acompanhá-lo.
 F Imagine um rolinho de prata, menor do que um dedo, na palma da mão. | Alguém riscou nele uma bênção e a levou consigo. | Perceba que ela atravessou a terra e os séculos e chegou até você.

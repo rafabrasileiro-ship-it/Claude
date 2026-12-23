@@ -1,11 +1,11 @@
 === 16 | w08 | r_sound s_cluster final_consonant
-G Imperativo para dar direções: go straight, turn left; lugares com next to, across from, on the corner.
+G Imperativo para dar direções: go straight, turn left; lugares com next to, across from, at the corner.
 c Go straight | Siga em frente
 c Turn left | Vire à esquerda
 c Turn right | Vire à direita
 c next to the church | ao lado da igreja
 c across from the park | em frente ao parque | Do outro lado da rua.
-c on the corner | na esquina
+c at the corner | na esquina
 c How do I get to…? | Como eu chego a…? | Pergunta clássica de quem está perdido.
 c City Hall | a prefeitura
 c Follow me | Siga-me
@@ -14,15 +14,15 @@ s lucas Go straight and turn left. | Siga em frente e vire à esquerda.
 s clara How do I get to City Hall? | Como eu chego à prefeitura?
 s beto The school is next to the church. | A escola fica ao lado da igreja.
 s ayrton The bank is across from the park. | O banco fica em frente ao parque.
-s lucas Turn right on the corner. | Vire à direita na esquina.
+s lucas Turn right at the corner. | Vire à direita na esquina.
 s gael Dad, where is the museum? | Papai, onde fica o museu?
-s lucas Follow me, Ma'am. It is near. | Siga-me, senhora. É perto.
+s lucas Follow me, Ma'am. It is not far. | Siga-me, senhora. Não é longe.
 s ayrton The new bridge is behind City Hall. | A ponte nova fica atrás da prefeitura.
 s lucas It is my duty to help. | É meu dever ajudar. | Helping is my duty.
 s clara The hospital is between the bank and the school. | O hospital fica entre o banco e a escola.
-N Dar direções | Use o verbo puro: Go straight. Turn left. Turn right. // Onde fica? // next to = ao lado de · across from = em frente a // behind = atrás de · between = entre // on the corner = na esquina
+N Dar direções | Use o verbo puro: Go straight. Turn left. Turn right. // Onde fica? // next to = ao lado de · across from = em frente a // behind = atrás de · between = entre // at the corner = na esquina
 f 3 to / of / at | “Next to”: ao lado de.
-f 5 on / in / at | Na esquina: “on the corner”.
+f 5 at / in / to | Virar na esquina: “at the corner”.
 f 1 left / late / lost | Direções: “left” é esquerda.
 f 10 between / behind / next | Entre duas coisas: “between… and…”.
 x Um turista quer chegar à igreja. O que ele pergunta? | *How do I get to the church? | How do I do the church? | What time is the church? | “How do I get to…?” pede o caminho.
@@ -33,7 +33,7 @@ T1 À esquerda ou à direita? | Pedir e dar direções na cidade. | Quando você
 T2 Onde fica? | Localizar lugares com “next to”, “across from” e “between”. | Quando você pensar no seu bairro, vai começar a vê-lo com placas em inglês.
 D Clara está perdida
 clara: Excuse me, Sir. How do I get to City Hall? | Com licença, senhor. Como eu chego à prefeitura?
-lucas: Go straight and turn left on the corner. | Siga em frente e vire à esquerda na esquina.
+lucas: Go straight and turn left at the corner. | Siga em frente e vire à esquerda na esquina.
 clara: Is it next to the church? | Fica ao lado da igreja?
 lucas: No, Ma'am. It is across from the park. | Não, senhora. Fica em frente ao parque.
 clara: Thank you very much, Officer. | Muito obrigada, oficial.
@@ -53,7 +53,7 @@ ayrton: Lucas, this man is lost. His phone is dead. | Lucas, este homem está pe
 lucas: No problem. I always have a map. | Não tem problema. Eu sempre tenho um mapa.
 !d Por que o turista precisa de ajuda? | *O celular dele descarregou | Ele perdeu o ônibus | Ele está doente | “His phone is dead”: o celular descarregou.
 lucas: You are here, Sir, next to the church. | O senhor está aqui, ao lado da igreja.
-ayrton: Go straight, and turn right on the corner. | Siga em frente e vire à direita na esquina.
+ayrton: Go straight, and turn right at the corner. | Siga em frente e vire à direita na esquina.
 !ce Complete: “The hotel is ___ from the park.” | *across | between | next | “Across from”: do outro lado da rua.
 lucas: It is late, Sir. Follow me, please. | Está tarde, senhor. Siga-me, por favor.
 ayrton: Lucas, it is your day off. | Lucas, hoje é a sua folga.
@@ -91,7 +91,7 @@ s gael Dad, tell us a story, please! | Papai, conte uma história para nós, por
 s laura Read it to me, Mom! | Leia para mim, mamãe!
 s beto My grandfather is a wise man. | Meu avô é um homem sábio.
 s clara The church bells ring on Sunday. | Os sinos da igreja tocam no domingo.
-s ayrton Faith and hope walk together. | A fé e a esperança caminham juntas.
+s ayrton Faith and hope go together. | A fé e a esperança andam juntas.
 s beto This old tradition is a gift to us. | Esta antiga tradição é um presente para nós.
 N Para mim, para nós, por eles | me = mim, me · him = ele · her = ela · us = nós · them = eles/elas // Listen to me. = Ouça-me. // Tell us a story. = Conte-nos uma história. // Pray for them. = Ore por eles. // Alguns verbos pedem preposição fixa: listen TO, believe IN, pray FOR.
 f 1 in / on / at | Crer em: “believe in”.
@@ -117,7 +117,7 @@ lucas: The church bells. They call us every Sunday. | Os sinos da igreja. Eles n
 theo: Is Grandpa at the church? | O vovô está na igreja?
 lucas: Yes. He sings, and we listen to him. | Está. Ele canta, e nós o ouvimos.
 theo: He sings very loud, Dad! | Ele canta muito alto, papai!
-lucas: That is faith, my son. It is never quiet. | Isso é fé, meu filho. Ela nunca fica calada.
+lucas: That is faith, son. It is never quiet. | Isso é fé, filho. Ela nunca fica calada.
 ? O que Theo ouve? | *Os sinos da igreja | Uma buzina | O telefone
 ? O que o avô faz na igreja? | *Canta bem alto | Dorme | Toca piano
 ? O que Lucas acha do canto do avô? | *Que mostra a fé dele | Que está errado | Que é muito baixo
@@ -179,7 +179,7 @@ T1 Pode ou não pode? | Dizer o que é permitido, proibido e obrigatório. | Qua
 T2 Must, can e a lei | Usar “must” e “can” com o verbo puro. | Quando você ler “You must stop”, vai entender antes de traduzir.
 D Sinal vermelho
 gael: Dad, the street is empty. Can we cross? | Papai, a rua está vazia. Podemos atravessar?
-beto: No, my son. The light is red. We must wait. | Não, meu filho. O sinal está vermelho. Devemos esperar.
+beto: No, son. The light is red. We must wait. | Não, filho. O sinal está vermelho. Devemos esperar.
 gael: But there are no cars! | Mas não há carros!
 beto: The law is the law, with cars or without cars. | Lei é lei, com carros ou sem carros.
 gael: Green! Now we can cross! | Verde! Agora podemos atravessar!
@@ -226,7 +226,7 @@ c green and yellow | verde e amarelo
 c Raise the flag | Hasteie a bandeira
 c twenty-seven stars | vinte e sete estrelas | Uma para cada estado e o Distrito Federal.
 c Order and Progress | Ordem e Progresso
-c hand on your heart | a mão no coração
+c hand over your heart | a mão no coração
 c my homeland | minha pátria
 c with respect | com respeito
 s beto Our flag is green, yellow, blue, and white. | Nossa bandeira é verde, amarela, azul e branca.
@@ -237,7 +237,7 @@ s lucas We raise the flag at eight in the morning. | Hasteamos a bandeira às oi
 s theo I know the anthem, Dad! | Eu sei o hino, papai!
 s ayrton Fold the flag with respect. | Dobre a bandeira com respeito.
 s clara Brazil is my homeland. | O Brasil é minha pátria. | My homeland is Brazil.
-s lucas Put your hand on your heart. | Ponha a mão no coração. | Place your hand on your heart.
+s lucas Put your hand over your heart. | Ponha a mão no coração. | Place your hand over your heart. ; Put your hand on your heart.
 s beto The blue circle is the sky. | O círculo azul é o céu.
 N Um país em poucas palavras | Our flag is green. = Nossa bandeira é verde. (a cor não muda no plural: green flags) // The flag has 27 stars. = A bandeira tem 27 estrelas. // Stand up. Sit down. Raise the flag. = verbos puros para comandos.
 f 3 on / in / to | As estrelas estão sobre o tecido: “on the flag”.
@@ -260,7 +260,7 @@ beto: Yes, and one star is your state. | É, e uma estrela é o seu estado.
 L Na cerimônia
 lucas: Good morning, students. Stand up, please. | Bom dia, alunos. Levantem-se, por favor.
 theo: Is it time for the anthem, Dad? | É hora do hino, papai?
-lucas: Yes. Hand on your heart, Theo. | É. A mão no coração, Theo.
+lucas: Yes. Hand over your heart, Theo. | É. A mão no coração, Theo.
 gael: The flag is so big! | A bandeira é tão grande!
 lucas: Raise it slowly, Gael. With respect. | Hasteie devagar, Gael. Com respeito.
 theo: Look! It is dancing in the wind! | Olhem! Ela está dançando no vento!
@@ -269,7 +269,7 @@ theo: Look! It is dancing in the wind! | Olhem! Ela está dançando no vento!
 ? O que Theo diz no fim? | *Que ela dança no vento | Que ela é pequena | Que está cansado
 H 🇧🇷 A Bandeira no Chão | Na festa da escola, o vento derruba a bandeira. Todo mundo passa. Theo para.
 theo: Dad, our flag is on the ground! | Papai, a nossa bandeira está no chão!
-lucas: Then we must raise it again, my son. | Então devemos erguê-la de novo, meu filho.
+lucas: Then we must raise it again, son. | Então devemos erguê-la de novo, filho.
 !d O que Theo encontrou? | *A bandeira caída no chão | Uma moeda | O chapéu do pai | “On the ground”: no chão.
 theo: It is dirty. Is it garbage now? | Está suja. Agora é lixo?
 lucas: Never. We clean it with respect. | Nunca. Nós a limpamos com respeito.
@@ -277,7 +277,7 @@ lucas: Never. We clean it with respect. | Nunca. Nós a limpamos com respeito.
 beto: Class, stand up, please. Theo has something for us. | Turma, levantem-se, por favor. O Theo tem algo para nós.
 theo: Our flag is clean! | Nossa bandeira está limpa!
 !ce Complete o que Beto pede: “___ the flag, Theo.” | *Raise | Raises | Rising | Comando pede o verbo puro: “Raise”.
-gael: The anthem, everybody! Hand on your heart! | O hino, pessoal! A mão no coração!
+gael: The anthem, everybody! Hand over your heart! | O hino, pessoal! A mão no coração!
 lucas: One small boy, and one hundred people stand up. | Um menino pequeno, e cem pessoas se levantam.
 !d O que o gesto de Theo provocou? | *Todos se levantaram com respeito | A festa acabou | O professor ficou bravo | Quem respeita primeiro convida os outros a respeitar.
 R lucas Good morning! Is this your flag? | Bom dia! Esta é a sua bandeira?

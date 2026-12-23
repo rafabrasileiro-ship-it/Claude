@@ -43,11 +43,11 @@ const clips: Pack['clips'] = {
   "nf|but": "words",
   "nf|while": "L035",
   "miguel|Dad, where is the shovel?": [140508, 3272, [83,466,668,829,990], 1515],
-  "ayrton|What are you going to do, my son?": [143780, 3969, [45,220,320,420,645,795,1120,1370], 1830],
-  "ayrton|You are learning English. How long does it take?": [147749, 5629, [30,155,305,680,1405,1580,1780,1955,2105], 2640],
-  "ayrton|Good! Do you sometimes make mistakes?": [153378, 4580, [20,245,345,445,970,1195], 2125],
-  "ayrton|That is the secret. Step by step.": [157958, 4684, [55,280,430,605,1180,1480,1705], 2215],
-  "nm|Not yet": [162642, 1955, [80,380], 885],
-  "nf|Be patient and try again.": [164597, 3612, [17,192,668,792,1042], 1715],
+  "ayrton|What are you going to do, son?": [143780, 3179, [22,148,247,348,548,672,997], 1430],
+  "ayrton|You are learning English. How long does it take?": [146959, 5629, [30,155,305,680,1405,1580,1780,1955,2105], 2640],
+  "ayrton|Good! Do you sometimes make mistakes?": [152588, 4580, [20,245,345,445,970,1195], 2125],
+  "ayrton|That is the secret. Step by step.": [157168, 4684, [55,280,430,605,1180,1480,1705], 2215],
+  "nm|Not yet": [161852, 1955, [80,380], 885],
+  "nf|Be patient and try again.": [163807, 3612, [17,192,668,792,1042], 1715],
 };
 export default { file: require('./L037.bin'), ext: 'ogg', clips } as Pack;

@@ -186,7 +186,7 @@ beto: Before him, monks copied books by hand, so books were rare. | Antes dele, 
 clara: His most famous book was the Bible. | O livro mais famoso dele foi a Bíblia.
 gael: Have you ever seen one of those Bibles, Dad? | Você já viu uma dessas Bíblias, pai?
 beto: Yes, I have. I saw one in a museum, and I almost forgot to breathe. | Já, sim. Eu vi uma em um museu e quase esqueci de respirar.
-clara: Because of that press, ordinary families have learned to read. | Por causa daquela prensa, famílias comuns aprenderam a ler.
+clara: Because of that press, ordinary families learned to read. | Por causa daquela prensa, famílias comuns aprenderam a ler.
 gael: So every book on my shelf is a small miracle. | Então todo livro na minha estante é um pequeno milagre.
 beto: It is, son. Turn off the radio and open one. | É, sim, filho. Desligue o rádio e abra um.
 ? When did the craftsman build his press? | *In the fifteenth century | In the tenth century | In the nineteenth century

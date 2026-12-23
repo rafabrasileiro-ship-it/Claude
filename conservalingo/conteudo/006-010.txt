@@ -44,7 +44,7 @@ maria: Good! Who are they? | Que bom! Quem são eles?
 davi: These are my parents, and this is my sister. | Estes são meus pais, e esta é minha irmã.
 maria: And who is he, with the big hat? | E quem é ele, com o chapéu grande?
 davi: He is Dad! He is a chef. | É o papai! Ele é chef.
-maria: I love it, my son. | Adorei, meu filho.
+maria: I love it, son. | Adorei, filho.
 ? Qual é a lição de casa de Davi? | *Falar da família | Fazer um bolo | Desenhar a escola
 ? Quem usa o chapéu grande no desenho? | *O pai | O avô | Davi
 ? O que Maria acha do trabalho? | *Ela adora | Ela pede para refazer | Ela não entende
@@ -109,7 +109,7 @@ gabriel: Maria, where is the car key? | Maria, onde está a chave do carro?
 maria: Is it in the kitchen? | Está na cozinha?
 gabriel: No. There is only bread on the table. | Não. Só há pão em cima da mesa.
 davi: Dad, there is a key in the bathroom! | Papai, há uma chave no banheiro!
-gabriel: In the bathroom? Thank you, my son! | No banheiro? Obrigado, meu filho!
+gabriel: In the bathroom? Thank you, son! | No banheiro? Obrigado, filho!
 maria: Every key has a home, Gabriel. | Toda chave tem o seu lugar, Gabriel.
 L A visita à casa nova
 maria: Welcome to our house! This is the living room. | Bem-vindos à nossa casa! Esta é a sala.
@@ -188,7 +188,7 @@ L Arroz, feijão e segredo
 maria: Gabriel, the beans are delicious! | Gabriel, o feijão está delicioso!
 gabriel: Thank you, my dear. There is a secret. | Obrigado, querida. Há um segredo.
 davi: Is it garlic, Dad? | É alho, papai?
-gabriel: No, my son. It is time. Good food is slow. | Não, meu filho. É tempo. Comida boa é lenta.
+gabriel: No, son. It is time. Good food is slow. | Não, filho. É tempo. Comida boa é lenta.
 liz: I like it! I like slow beans! | Eu gosto! Eu gosto de feijão lento!
 maria: Pass the rice, please. I am hungry! | Passe o arroz, por favor. Estou com fome!
 ? Qual é o segredo do feijão? | *O tempo | O alho | O sal
@@ -268,9 +268,9 @@ davi: Dad, that is four! | Papai, foram quatro!
 ? Quem agradece pelo cachorro? | *Liz | Maria | Davi
 ? O que Davi percebe no fim? | *Que eles passaram de três | Que esqueceram a Liz | Que a comida esfriou
 H 🍞 O Pão do Vizinho | Falta pouco para o jantar quando alguém bate à porta. A mesa é simples, mas o coração é grande.
-maria: There is only one bread today, Gabriel. | Só há um pão hoje, Gabriel.
+maria: There is only one loaf of bread today, Gabriel. | Só há um pão hoje, Gabriel.
 gabriel: It is good bread, and we are grateful. | É um bom pão, e somos gratos.
-!d Como está a mesa hoje? | *Simples, com um só pão | Cheia de doces | Vazia | “Only one bread”: só um pão.
+!d Como está a mesa hoje? | *Simples, com um só pão | Cheia de doces | Vazia | “Bread” não se conta sozinho: “one loaf of bread”.
 davi: Dad, Mr. Lima is at the door. He is alone. | Papai, o senhor Lima está na porta. Ele está sozinho.
 gabriel: Good evening, neighbor! Please, come in. | Boa noite, vizinho! Por favor, entre.
 !m Com pouco pão, Gabriel convida mesmo assim. O que isso mostra? | *Que dividir vale mais que sobrar | Que ele não gosta de pão | Que ele não pensou bem | O pão partido alimenta duas vezes: quem recebe e quem dá.

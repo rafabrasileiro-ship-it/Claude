@@ -4,6 +4,7 @@ import { Text } from '../components/Text';
 import { colors, fonts, fs, radius, space } from '../theme';
 import { Btn, Card, Center, H1, P, ProgressBar } from '../components/ui';
 import Bento from '../components/Bento';
+import { useLeave } from '../components/Leave';
 import Confetti from '../art/Confetti';
 import { useStore } from '../store';
 import { earRounds } from '../engine/exercises';
@@ -27,6 +28,8 @@ export default function Ear({ onExit }: { onExit: () => void }) {
   useEffect(() => { preload('ear'); return () => stopSpeaking(); }, []);
   const r = rounds[Math.max(0, Math.min(i, rounds.length - 1))];
   useEffect(() => { if (i < 0 || i >= rounds.length) return; const t = setTimeout(() => say(r.heard, r.voice), 350); return () => clearTimeout(t); }, [i, run]);
+  const rest = rounds.length - i;
+  const { leave, sheet } = useLeave(i > 0 && rest > 0 ? `${rest > 1 ? `Faltam ${rest} palavras` : 'Falta só 1 palavra'}. Se sair agora, este treino recomeça do início.` : null, 'Continuar o treino', onExit);
 
   if (i < 0) {
     return (
@@ -78,7 +81,7 @@ export default function Ear({ onExit }: { onExit: () => void }) {
   return (
     <View style={{ flex: 1 }}>
       <View style={s.top}>
-        <Pressable onPress={onExit} hitSlop={12} accessibilityRole="button" accessibilityLabel="Sair"><Text style={{ fontSize: fs(24), color: colors.muted }}>✕</Text></Pressable>
+        <Pressable onPress={leave} hitSlop={12} accessibilityRole="button" accessibilityLabel="Sair"><Text style={{ fontSize: fs(24), color: colors.muted }}>✕</Text></Pressable>
         <View style={{ flex: 1 }}><ProgressBar value={i / rounds.length} color={colors.gold} /></View>
         <Text style={s.count}>👂 {hits}</Text>
       </View>
@@ -108,6 +111,7 @@ export default function Ear({ onExit }: { onExit: () => void }) {
         </Card>}
       </ScrollView>
       <View style={s.bar}><Btn kind={pick && ok ? 'success' : 'primary'} title="Continuar" disabled={pick === null} onPress={next} /></View>
+      {sheet}
     </View>
   );
 }

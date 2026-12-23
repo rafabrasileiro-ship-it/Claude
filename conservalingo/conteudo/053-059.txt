@@ -191,7 +191,7 @@ arthur: Dad, I have made twenty dollars! | Papai, eu ganhei vinte dólares!
 jose: Very good. And how much have you spent? | Muito bem. E quanto você gastou?
 arthur: Six on sugar and two on cups. | Seis com açúcar e dois com copos.
 jose: So you have made a profit of twelve, not twenty. | Então você teve um lucro de doze, não de vinte.
-arthur: And Cecília has drunk four dollars of lemonade. | E a Cecília bebeu quatro dólares de limonada.
+arthur: And Cecília has drunk four dollars' worth of lemonade. | E a Cecília bebeu quatro dólares de limonada.
 jose: Now you know the real cost of a sister. | Agora você sabe o custo real de uma irmã.
 ? How much has Arthur spent? | *Eight dollars | Six dollars | Twelve dollars
 ? What did he buy? | *Sugar and cups | Lemons and ice | Cookies and juice
@@ -208,7 +208,7 @@ jose: Good morning, ma'am. We sold you a bad chair, and I would like to fix it. 
 arthur: That was call number forty. My finger hurts! | Essa foi a ligação número quarenta. O meu dedo está doendo!
 !ce Complete a frase que José repete: “Honesty is cheaper in the long ___.” | *run | walk | road | “In the long run” = no longo prazo.
 beatriz: José, the phone hasn't stopped. Thirty new orders! | José, o telefone não parou. Trinta pedidos novos!
-jose: But we haven't paid for any ad! | Mas nós não pagamos nenhum anúncio!
+jose: But we haven't paid for a single ad! | Mas nós não pagamos nenhum anúncio!
 !de Why did the orders come? | *People trust an honest company | The price was lower | It was almost Christmas | Quem conserta o que ninguém viu vira assunto na cidade.
 R flavia Why should I buy from your company? | Por que eu deveria comprar da sua empresa?
 > We have earned our customers' trust. | Nós conquistamos a confiança dos nossos clientes. | We charge a fair price. ; We have never cheated anyone. ; Our work is worth every penny.
@@ -457,7 +457,7 @@ s flavia Two of our workers will get a raise this month. | Dois dos nossos funci
 s rafael After the harvest, we took a well-deserved rest. | Depois da colheita, nós tiramos um descanso merecido.
 s flavia Everybody has the same opportunity here. | Todos têm a mesma oportunidade aqui.
 s jose We choose our leaders based on merit. | Nós escolhemos os nossos líderes com base no mérito.
-s beatriz Shortcuts don't last, my son. | Atalhos não duram, meu filho.
+s beatriz Shortcuts don't last, son. | Atalhos não duram, filho.
 s jose She has never missed a day of work. | Ela nunca faltou um dia de trabalho.
 s flavia People should be rewarded for their effort. | As pessoas devem ser recompensadas pelo seu esforço.
 s rafael Effort comes first, and the medal comes later. | O esforço vem primeiro, e a medalha vem depois.

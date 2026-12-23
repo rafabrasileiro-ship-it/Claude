@@ -7,9 +7,9 @@ export const Text = (p: TextProps) => <NativeText allowFontScaling={false} {...p
 export const TextInput = (p: TextInputProps) => { const Field = Platform.OS === 'android' ? AndroidInput : NativeInput; return <Field allowFontScaling={false} autoComplete="off" importantForAutofill="no" {...p} />; };
 
 /**
- * No Android, quem guarda o texto é o próprio campo. Com `value`, o React Native regrava o texto inteiro a cada tecla e, se a pessoa
- * digita rápido, o teclado perde a palavra que estava montando e a repete ("Rafael" virava "Rafrafael"). Aqui o app só escreve no
- * campo quando quer um texto diferente do que está lá: apagar depois de salvar, tirar o que não é número.
+ * No Android, quem guarda o texto é o próprio campo. Com `value`, o React Native regrava o texto inteiro a cada tecla, enquanto o
+ * teclado ainda monta a palavra: num celular lento, isso pode atrapalhar quem digita rápido. Aqui o app só escreve no campo quando
+ * quer um texto diferente do que está lá: apagar depois de salvar, tirar o que não é número.
  */
 function AndroidInput({ value = '', onChangeText, ...p }: TextInputProps) {
   const typed = useRef(value); const written = useRef(value); const [, check] = useReducer((n: number) => n + 1, 0);

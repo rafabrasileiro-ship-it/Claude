@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '../components/Text';
-import { colors, fonts, fs, radius, space } from '../theme';
+import { colors, fit, fonts, fs, radius, SCREEN, space } from '../theme';
 import { Btn, H1, P } from '../components/ui';
 import Bento from '../components/Bento';
 import Portrait from '../art/Portrait';
@@ -12,6 +12,7 @@ import { dueKeys } from '../engine/srs';
 import { weakWords } from '../engine/pron';
 import type { LessonRef } from '../nav';
 
+const FACES = SCREEN < 350 ? 2 : 3; // rostos no cartão da rádio
 const lid = (n: number) => `L${String(n).padStart(3, '0')}`;
 
 /** Aba Praticar: treinos curtos que não gastam escudos. O destaque muda conforme o que o aluno mais precisa. */
@@ -71,13 +72,13 @@ export default function Praticar({ onStart }: { onStart: (r: LessonRef) => void 
       <P style={{ color: colors.muted, marginTop: -8 }}>Um programa de um minuto para cada etapa da trilha.</P>
       {eps.map(({ e, from, state }) => {
         const st = profile.radio?.[e.id] ?? 0; const open = state === 'open';
-        const cast = [...new Set(e.lines.map((l) => l.who))].slice(0, 3);
+        const cast = [...new Set(e.lines.map((l) => l.who))].slice(0, FACES);
         return (
           <Pressable key={e.id} disabled={!open} onPress={() => onStart({ kind: 'radio', id: e.id })} accessibilityRole="button" accessibilityState={{ disabled: !open }} accessibilityLabel={`Programa ${e.block + 1}: ${e.title}`}
             style={[s.ep, !open && { opacity: 0.55 }]}>
             <Text style={{ fontSize: fs(26) }}>{open ? e.icon : '🔒'}</Text>
             <View style={{ flex: 1 }}>
-              <Text style={s.epT} numberOfLines={2}>{e.title}</Text>
+              <Text style={[s.epT, { fontSize: fit(e.title, fs(15), SCREEN - 104 - 26 * FACES - 1.3 * fs(26)) }]} numberOfLines={3}>{e.title}</Text>
               <Text style={s.epS}>{state === 'soon' ? 'Em preparação' : state === 'locked' ? `Abre no Nível ${from}` : st ? '⭐'.repeat(st) : 'Novo programa'}</Text>
             </View>
             {open && <View style={{ flexDirection: 'row' }}>{cast.map((w, k) => <View key={w} style={{ marginLeft: k ? -16 : 0 }}><Portrait who={w} size={42} live={false} ring="#fff" /></View>)}</View>}

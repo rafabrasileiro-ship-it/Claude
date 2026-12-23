@@ -42,3 +42,11 @@ const ZOOM = Math.min(1.15, Math.max(1, PixelRatio.getFontScale() || 1));
 export const fixed = (n: number) => Math.max(14 * FIT, Math.round(n * 1.3 * FIT));
 /** Tamanho normal de letra do app. */
 export const fs = (n: number) => Math.round(fixed(n) * ZOOM);
+/** Largura da tela em pontos. */
+export const SCREEN = width || 360;
+/** Largura aproximada de uma palavra em negrito, medida em alturas de letra. */
+const span = (w: string) => [...w].reduce((n, c) => n + (/[ijlíI’'.,:;!]/.test(c) ? 0.35 : /[frt()1-]/.test(c) ? 0.44 : /[mwMW—…]/.test(c) ? 0.97 : /[A-ZÀ-Ý]/.test(c) ? 0.75 : 0.62), 0);
+/** Letra de tamanho `size`; menor só quando a palavra mais comprida não caberia em `room` pontos (o Android a partiria no meio). */
+export const fit = (text: string, size: number, room: number) => Math.min(size, Math.floor((room * 0.98) / Math.max(...text.split(/\s+/).map(span), 1)));
+/** O mesmo, já com a altura da linha. */
+export const fitted = (text: string, size: number, room: number, line: number) => { const fontSize = fit(text, size, room); return { fontSize, lineHeight: fontSize * line }; };

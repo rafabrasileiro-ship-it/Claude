@@ -90,7 +90,7 @@
   {
    "id": "s6",
    "who": "lucas",
-   "en": "Rights and duties walk together.",
+   "en": "Rights and duties go hand in hand.",
    "pt": "Direitos e deveres andam juntos."
   },
   {
@@ -191,8 +191,8 @@
    },
    {
     "who": "alice",
-    "en": "Not yet, my son. But you can knock on two doors with me.",
-    "pt": "Ainda não, meu filho. Mas você pode bater em duas portas comigo."
+    "en": "Not yet, son. But you can knock on two doors with me.",
+    "pt": "Ainda não, filho. Mas você pode bater em duas portas comigo."
    }
   ],
   "questions": [
@@ -378,7 +378,7 @@
      "Because I love this town.",
      "For the good of all.",
      "My neighbors have helped me, too.",
-     "Rights and duties walk together."
+     "Rights and duties go hand in hand."
     ]
    }
   ]
@@ -551,7 +551,7 @@
     },
     {
      "kind": "dictation",
-     "ref": "s3"
+     "ref": "s1"
     }
    ]
   },
@@ -614,7 +614,7 @@
     },
     {
      "kind": "speak",
-     "ref": "s1"
+     "ref": "s3"
     },
     {
      "kind": "speak",
@@ -652,7 +652,7 @@
     },
     {
      "kind": "write",
-     "ref": "s5",
+     "ref": "s6",
      "hint": "first"
     },
     {
@@ -662,12 +662,12 @@
     },
     {
      "kind": "write",
-     "ref": "s6",
+     "ref": "s3",
      "hint": "none"
     },
     {
      "kind": "write",
-     "ref": "s1",
+     "ref": "s5",
      "hint": "none"
     }
    ]
@@ -742,7 +742,7 @@
     },
     {
      "kind": "dictation",
-     "ref": "s5"
+     "ref": "s6"
     },
     {
      "kind": "bank",
@@ -751,7 +751,7 @@
     },
     {
      "kind": "write",
-     "ref": "s3",
+     "ref": "s1",
      "hint": "none"
     },
     {

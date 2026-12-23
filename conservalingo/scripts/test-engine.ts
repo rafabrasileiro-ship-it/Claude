@@ -17,7 +17,7 @@ import {
 import { completeLesson } from '../src/engine/progress';
 import { REMINDER_HOURS, remindersFor } from '../src/engine/reminder';
 import { scoreWords, bestMatch, dictationOk, slipped, tipFor, writeOk, firstLetters, expand, recordPhon, weakWords } from '../src/engine/pron';
-import { beat } from '../src/engine/beat';
+import { beat, wordAt } from '../src/engine/beat';
 import type { AppState, Exercise, Profile } from '../src/types';
 
 const rnd = mulberry32(42);
@@ -362,6 +362,8 @@ for (const [id, { bytes, clips }] of packs) {
     const text = key.split('|').slice(1).join('|'); timed++;
     assert.equal(c.ts.length, text.split(/\s+/).length, `${id}: uma marca por palavra em "${text}"`);
     assert.ok(c.ts.every((x, i) => i === 0 || x >= c.ts[i - 1]) && c.ts[c.ts.length - 1] < c.dur, `${id}: marcas fora de ordem em "${text}"`);
+    const n = c.ts.length;   // tocando só um trecho, nem a palavra anterior nem a seguinte acendem
+    if (n > 2) assert.deepEqual([wordAt(c.ts[0], c.ts, [1, n - 1]) > n - 2, wordAt(c.dur, c.ts, [1, n - 1]), wordAt(c.dur, c.ts)], [false, n - 2, n - 1], `${id}: trecho de "${text}"`);
   }
   let end = 0; for (const [at, size] of [...cuts].sort((x, y) => x[0] - y[0])) { assert.equal(at, end, `${id}: sobra ou falta no arquivo`); end = at + size; }
   assert.equal(end, bytes.length, `${id}: o arquivo tem ${bytes.length} bytes, o índice vai até ${end}`);

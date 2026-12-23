@@ -67,7 +67,7 @@ export function TopBar({ title, onExit, right }: { title?: string; onExit: () =>
   return (
     <View style={s.topBar}>
       <Pressable onPress={onExit} hitSlop={12} accessibilityRole="button" accessibilityLabel="Sair"><Text style={{ fontSize: fs(24), color: colors.muted }}>✕</Text></Pressable>
-      <Text style={s.topTitle} numberOfLines={2}>{title}</Text>
+      <Text style={s.topTitle} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>{title}</Text>
       {right}
     </View>
   );
@@ -95,7 +95,7 @@ const s = StyleSheet.create({
   topBar: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: space.md, paddingVertical: 10 },
   topTitle: { flex: 1, fontFamily: fonts.serif, fontSize: fs(16), lineHeight: fs(16) * 1.25, color: colors.navy },
   center: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', padding: space.lg, paddingBottom: space.lg + 16, gap: space.md },
-  btn: { paddingVertical: 15, paddingHorizontal: space.lg, borderRadius: radius.lg, alignItems: 'center', borderWidth: 2, borderBottomWidth: 5 },
+  btn: { paddingVertical: 15, paddingHorizontal: 8, borderRadius: radius.lg, alignItems: 'center', borderWidth: 2, borderBottomWidth: 5 },
   btnText: { fontFamily: fonts.sansBold, fontSize: fixed(15), letterSpacing: 0.8, textTransform: 'uppercase', textAlign: 'center' },
   card: { backgroundColor: colors.card, borderRadius: radius.lg, padding: space.md, borderWidth: 2, borderColor: colors.line, borderBottomWidth: 4 },
   h1: { fontFamily: fonts.serif, fontSize: fs(22), color: colors.navy },

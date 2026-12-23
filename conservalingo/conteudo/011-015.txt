@@ -128,7 +128,7 @@ arthur: It is forty dollars, Mom. | Custa quarenta dólares, mamãe.
 beatriz: Here is fifty dollars. | Aqui estão cinquenta dólares.
 arthur: Thank you. And here is twenty for you. | Obrigado. E aqui estão vinte para você.
 !ce Cinquenta menos quarenta. Quanto é o troco certo? | *ten dollars | twenty dollars | thirty dollars | Fifty minus forty is ten.
-beatriz: Twenty? Count again, my son. | Vinte? Conte de novo, meu filho.
+beatriz: Twenty? Count again, son. | Vinte? Conte de novo, filho.
 arthur: Oh! I am sorry. It is ten dollars! | Ah! Desculpe. São dez dólares!
 !m Beatriz podia ficar calada. Por que ela avisou? | *Porque o que não é seu se devolve | Porque queria outra cadeira | Porque não sabe contar | Honestidade é fazer o certo até quando o erro favorece você.
 jose: Good job! Ten dollars and one honest family. | Bom trabalho! Dez dólares e uma família honesta.
@@ -183,7 +183,7 @@ jose: I am sorry. I have a meeting on Tuesday. | Desculpe. Tenho uma reunião na
 beatriz: And on Wednesday? | E na quarta?
 jose: I am busy on Wednesday too. | Também estou ocupado na quarta.
 beatriz: And on Saturday? It is Arthur's birthday. | E no sábado? É o aniversário do Arthur.
-jose: On Saturday I am free. The family is first. | No sábado estou livre. A família vem primeiro.
+jose: On Saturday I am free. Family comes first. | No sábado estou livre. A família vem primeiro.
 L Duas famílias, uma data
 flavia: Beatriz, are you free on Friday? | Beatriz, você está livre na sexta?
 beatriz: In the morning I am busy. In the afternoon I am free. | De manhã estou ocupada. À tarde estou livre.
@@ -201,7 +201,7 @@ beatriz: And Thursday, José? | E quinta, José?
 cecilia: Dad, are you free on Saturday? | Papai, você está livre no sábado?
 jose: On Saturday I have a meeting too, my dear. | No sábado também tenho uma reunião, querida.
 !m Cecília fica calada e olha para o chão. O que José deveria perceber? | *Que a filha precisa do tempo dele | Que ela não gosta de sábados | Que ela está com sono | Presença também é compromisso.
-beatriz: José, read this paper. It is from Cecília. | José, leia este papel. É da Cecília.
+beatriz: José, read this note. It is from Cecília. | José, leia este bilhete. É da Cecília.
 jose: “A meeting with Dad. Saturday at ten.” | “Uma reunião com o papai. Sábado às dez.”
 !ce Complete o recado: “A meeting with Dad ___ Saturday.” | *on | in | at | Dias da semana pedem “on”.
 jose: Cecília, on Saturday I am busy. | Cecília, no sábado estou ocupado.
@@ -263,7 +263,7 @@ jose: Yes, I usually read after dinner. | Leio, geralmente depois do jantar.
 arthur: Does Mom exercise? | A mamãe faz exercício?
 jose: Yes, she walks in the morning. | Faz, ela caminha de manhã.
 arthur: And do you waste time, Dad? | E você perde tempo, papai?
-jose: Sometimes, my son. Then I start again. | Às vezes, meu filho. Então eu recomeço.
+jose: Sometimes, son. Then I start again. | Às vezes, filho. Então eu recomeço.
 ? Quando José costuma ler? | *Depois do jantar | De manhã cedo | Nunca
 ? O que Beatriz faz de manhã? | *Caminha | Lê | Dorme
 ? O que José faz quando perde tempo? | *Recomeça | Desiste | Reclama
@@ -271,7 +271,7 @@ H 🐜 A Formiga e o Celular | Noah prometeu cuidar das galinhas antes da escola
 flavia: Noah, do you feed the hens every morning? | Noah, você alimenta as galinhas toda manhã?
 noah: Yes, Mom! Always! Well, sometimes. | Sim, mamãe! Sempre! Bem, às vezes.
 !d O que Noah acaba confessando? | *Que nem sempre cumpre a tarefa | Que não gosta de galinhas | Que acorda às cinco | De “always” ele passou para “sometimes”.
-rafael: Look at this ant, my son. Does she stop? | Olhe esta formiga, meu filho. Ela para?
+rafael: Look at this ant, son. Does she stop? | Olhe esta formiga, filho. Ela para?
 noah: No, Dad. She doesn't stop. | Não, papai. Ela não para.
 !ce Complete: “The ant ___ waste time.” | *doesn't | don't | isn't | The ant = she / it: “doesn't”.
 rafael: She doesn't have a boss, but she works. | Ela não tem chefe, mas trabalha.
@@ -325,7 +325,7 @@ T1 Trabalho bem feito | Encorajar alguém a caprichar e não desistir. | Quando 
 T2 Faça, não faça | Dar conselhos curtos e firmes. | Quando você disser “Don't give up” a alguém, vai sentir que serve para você também.
 D O móvel torto
 arthur: Dad, this table is not good. I give up. | Papai, esta mesa não está boa. Eu desisto.
-jose: Don't give up, my son. What is the problem? | Não desista, meu filho. Qual é o problema?
+jose: Don't give up, son. What is the problem? | Não desista, filho. Qual é o problema?
 arthur: One leg is short. | Uma perna está curta.
 jose: Then we fix it. Measure twice, cut once. | Então nós consertamos. Meça duas vezes, corte uma.
 arthur: It is perfect now! Hard work pays off. | Agora está perfeita! O trabalho duro compensa.
@@ -335,7 +335,7 @@ flavia: Rafael, it is six o'clock. Let's go home. | Rafael, são seis horas. Vam
 rafael: One minute. I always finish the job. | Um minuto. Eu sempre termino o serviço.
 noah: I can help you, Dad! | Eu posso ajudar, papai!
 rafael: Good! Clean the tools, please. | Ótimo! Limpe as ferramentas, por favor.
-noah: Ready! Now we rest? | Pronto! Agora descansamos?
+noah: Done! Now we rest? | Pronto! Agora descansamos?
 rafael: Now we rest. Tomorrow is Sunday. | Agora descansamos. Amanhã é domingo.
 ? Por que Rafael não sai logo? | *Porque quer terminar o serviço | Porque está atrasado | Porque perdeu a chave
 ? O que Noah faz para ajudar? | *Limpa as ferramentas | Alimenta as vacas | Fecha a porteira
@@ -353,7 +353,7 @@ jose: One more chair. Don't give up, team! | Mais uma cadeira. Não desista, tim
 jose: Good morning, Ma'am. Here are your twelve chairs. | Bom dia, senhora. Aqui estão suas doze cadeiras.
 arthur: Hard work pays off, Dad. Now I want my bed! | O trabalho duro compensa, papai. Agora eu quero a minha cama!
 !d Como termina a história? | *Com a promessa cumprida e um menino com sono | Com a cliente indo embora | Com três cadeiras faltando | As doze cadeiras chegaram na sexta, como prometido.
-R jose Hello! How is your work today? | Olá! Como está o seu trabalho hoje?
+R jose Hello! How is work today? | Olá! Como está o seu trabalho hoje?
 > It is hard, but I don't give up. | Está difícil, mas eu não desisto. | It is good, thank you. ; It is hard today.
 + Good! And do you finish the job? | Ótimo! E você termina o serviço?
 > Yes, I always finish the job. | Sim, sempre termino o serviço. | Yes, I do. ; Always, Sir.
