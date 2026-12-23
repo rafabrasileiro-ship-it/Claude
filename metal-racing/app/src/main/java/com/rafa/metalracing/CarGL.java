@@ -104,7 +104,7 @@ final class CarGL {
     static void color(float[] o, int c) { o[0] = lin(c >> 16); o[1] = lin(c >> 8); o[2] = lin(c); }
 
     // aparência do carro a montar (preenchida por quem chama)
-    float steer, dist, spinA, heat, soot, wear, dirt, nitro, brake, head, recoil, time; int slotColor; boolean blink, emp, hi, shadow = true;
+    float steer, dist, spinA, heat, soot, wear, dirt, nitro, brake, head, recoil, time; int slotColor, pin; boolean blink, emp, hi, shadow = true;
 
     /** Acrescenta ao quadro todas as peças do veículo na pose (O, T, N, U). v = suspensão (null = parado). */
     void add(Loadout lo, Vis v) {
@@ -147,7 +147,7 @@ final class CarGL {
 
     private Stage.Item item(Gfx.Mesh m, Catalog.Chassis ch, float[] at) {
         Stage.Item t = s.add(m);
-        color(t.paint, ch.color); color(t.slot, slotColor); t.paint2[0] = t.paint2[1] = t.paint2[2] = .5f;
+        color(t.paint, pin != 0 ? pin : ch.color); color(t.slot, slotColor); t.paint2[0] = t.paint2[1] = t.paint2[2] = .5f;
         t.cast = shadow; t.heat = heat; t.dirt = dirt * .35f; t.hgt = .01f; t.wear = wear; t.soot = soot * .8f;
         float pul = .5f + .5f * (float) Math.sin(time * 5f);
         t.lit[1] = head; t.lit[2] = brake; int bk = (int) (time * 5f) & 3; t.lit[3] = bk < 2 ? 1.6f : .12f; t.lit[4] = bk < 2 ? .12f : 1.6f; t.lit[5] = nitro; t.lit[7] = .75f + .25f * pul;

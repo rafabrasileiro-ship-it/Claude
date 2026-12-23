@@ -19,10 +19,17 @@ final class RaceGL implements Stage.Extra {
 
     /** O que o desenho precisa lembrar de cada carro. */
     private static final class St {
-        final CarGL.Vis v = new CarGL.Vis(); float pit, rol, gz, ax, ay, az, bx, by, bz, la, wet, emp; boolean mark, floor, init;
+        final CarGL.Vis v = new CarGL.Vis(); float pit, rol, gz, ax, ay, az, bx, by, bz, la, wet, emp; boolean mark, floor, init; int pin, faixa;
     }
     private final IdentityHashMap<Car, St> st = new IdentityHashMap<>();
-    private St of(Car c) { St q = st.get(c); if (q == null) st.put(c, q = new St()); return q; }
+    private St of(Car c) { St q = st.get(c); if (q == null) { st.put(c, q = new St()); pintura(c, q); } return q; }
+
+    /** Modelo repetido na pista: o primeiro fica com a cor de fábrica e os outros correm pintados na cor do piloto, com a faixa clara. */
+    private void pintura(Car c, St q) {
+        q.faixa = c.color; boolean rep = false; for (Car o : r.cars) rep |= o.id < c.id && o.lo.chassis == c.lo.chassis; if (!rep) return;
+        int a = c.ch.color, b = c.color, dr = (a >> 16 & 255) - (b >> 16 & 255), dg = (a >> 8 & 255) - (b >> 8 & 255), db = (a & 255) - (b & 255);
+        if (dr * dr + dg * dg + db * db < 90 * 90) q.pin = 0xFFE4E0D8; else { q.pin = b; q.faixa = 0xFFF2EFE8; }   // cor de fábrica parecida com a do piloto: carro branco, faixa na cor dele
+    }
 
     RaceGL(Stage s, Race r, WorldGL w, CarGL cg, Fx fx) {
         this.s = s; this.r = r; this.w = w; this.cg = cg; this.fx = fx; t = r.track;
@@ -284,9 +291,9 @@ final class RaceGL implements Stage.Extra {
         pose(c, q, dt); if (open && inside(c)) { q.mark = false; return; }
         CarGL.Vis v = q.v; int sh = c.ch.shape; boolean n2 = c.nitroT > 0 && c.nitroLvl >= 2, nit = c.nitroT > 0 || c.boostT > 0;
         float dirty = Math.min(.8f, .10f + dustK * .75f + (c.surface == Track.MUD && c.grounded ? .8f : 0f)); v.dirt += (dirty - v.dirt) * Math.min(1f, dt * (c.surface == Track.MUD ? 1.2f : .04f));
-        cg.steer = v.steer; cg.dist = v.dist; cg.spinA = c.spinA; cg.heat = c.barrelHeat; cg.soot = v.soot; cg.wear = .22f + .5f * v.soot; cg.dirt = v.dirt; cg.time = time; cg.slotColor = c.color; cg.hi = hi; cg.shadow = true;
+        cg.steer = v.steer; cg.dist = v.dist; cg.spinA = c.spinA; cg.heat = c.barrelHeat; cg.soot = v.soot; cg.wear = .22f + .5f * v.soot; cg.dirt = v.dirt; cg.time = time; cg.slotColor = q.faixa; cg.pin = q.pin; cg.hi = hi; cg.shadow = true;
         cg.nitro = nit ? 1f : 0f; cg.brake = c.brake > .1f ? 1.7f : .30f + .4f * w.look.dark; cg.head = .12f + .88f * w.look.dark; cg.recoil = Math.max(0f, .055f * (1f - c.sinceShot / .075f)); cg.blink = c.invuln > 0 && ((int) (time * 12f) & 1) == 0; cg.emp = c.empT > 0;
-        cg.add(c.lo, v);
+        cg.add(c.lo, v); cg.pin = 0;
         ground(c, q);
         effects(c, q, sh, nit, n2);
     }
@@ -549,14 +556,14 @@ final class RaceGL implements Stage.Extra {
     }
 
     private void wreck(float x, float y, float z, Car c) {
-        int col = c != null ? c.ch.color : 0xFF6E6A66;
+        int pin = c != null ? of(c).pin : 0, col = c == null ? 0xFF6E6A66 : pin != 0 ? pin : c.ch.color;
         for (int i = 0; i < 17; i++) {
             Deb d = dPool.isEmpty() ? new Deb() : dPool.remove(dPool.size() - 1); int k = i < 4 ? 0 : i == 4 ? 1 : i == 5 ? 2 : i < 9 ? 3 : i < 12 ? 4 : 5; d.m = deb[k]; d.col = col;
             double a = fx.r() * 6.2832; float v = 8f + 17f * fx.r(); d.x = x + (float) Math.cos(a) * .8f; d.y = y + (float) Math.sin(a) * .8f; d.z = z + 1f; d.vx = (float) Math.cos(a) * v; d.vy = (float) Math.sin(a) * v; d.vz = 8f + 14f * fx.r();
             float ax = fx.rr(), ay = fx.rr(), az = fx.rr(), l = (float) Math.sqrt(ax * ax + ay * ay + az * az) + 1e-3f; d.ax = ax / l; d.ay = ay / l; d.az = az / l; d.an = fx.r() * 6f; d.sp = 5f + 11f * fx.r(); d.life = 3.4f + 1.8f * fx.r(); d.k = k == 0 ? 1.0f : k < 3 ? 1.25f : 1.35f; d.gz = t.kind == 3 ? z : 0f; d.fire = i % 3 == 0; debs.add(d);
         }
         while (debs.size() > 60) dPool.add(debs.remove(0));
-        if (c != null && !t.globe && !c.fell && !c.loopCrash && !c.inLoop) { Wreck q = new Wreck(); q.lo = c.lo; q.col = c.color; q.x = x; q.y = y; q.z = z; q.yaw = c.iyaw; q.rol = fx.rr() * .10f; q.life = 9f; wrecks.add(q); if (wrecks.size() > 5) wrecks.remove(0); }
+        if (c != null && !t.globe && !c.fell && !c.loopCrash && !c.inLoop) { Wreck q = new Wreck(); q.lo = c.lo; q.col = pin; q.x = x; q.y = y; q.z = z; q.yaw = c.iyaw; q.rol = fx.rr() * .10f; q.life = 9f; wrecks.add(q); if (wrecks.size() > 5) wrecks.remove(0); }
     }
 
     private void debris(float dt) {
@@ -574,7 +581,7 @@ final class RaceGL implements Stage.Extra {
             Wreck q = wrecks.get(i); q.life -= dt; if (q.life <= 0f) { wrecks.remove(i--); continue; }
             if (!s.visible(q.x, q.y, q.z + 1f, 9f)) continue;
             float sink = Math.max(0f, 1.6f - q.life) * 1.5f, cy = (float) Math.cos(q.yaw), sy = (float) Math.sin(q.yaw); cg.T[0] = cy; cg.T[1] = sy; cg.T[2] = 0f; cg.U[0] = sy * q.rol; cg.U[1] = -cy * q.rol; cg.U[2] = 1f; cg.ortho(); cg.O[0] = q.x; cg.O[1] = q.y; cg.O[2] = q.z - .36f - sink;
-            cg.steer = 0f; cg.dist = 0f; cg.spinA = 0f; cg.heat = 0f; cg.soot = 1.15f; cg.wear = .85f; cg.dirt = 0f; cg.nitro = 0f; cg.brake = 0f; cg.head = 0f; cg.recoil = 0f; cg.blink = cg.emp = cg.hi = false; cg.slotColor = 0xFF2A2624; int i0 = s.nItems; cg.add(q.lo, null);
+            cg.steer = 0f; cg.dist = 0f; cg.spinA = 0f; cg.heat = 0f; cg.soot = 1.15f; cg.wear = .85f; cg.dirt = 0f; cg.nitro = 0f; cg.brake = 0f; cg.head = 0f; cg.recoil = 0f; cg.blink = cg.emp = cg.hi = false; cg.slotColor = 0xFF2A2624; int i0 = s.nItems; cg.pin = q.col; cg.add(q.lo, null); cg.pin = 0;
             Stage.Item it = s.pool.get(i0); for (int n = 0; n < it.m.nNodes; n++) if (it.m.nType[n] == Gfx.N_WHEEL) java.util.Arrays.fill(it.node, n * 12, n * 12 + 12, 0f);   // as rodas voaram
             float a = Math.min(1f, q.life / 2.2f), hz = q.z + .7f;
             for (int k = 0; k < ticks; k++) {

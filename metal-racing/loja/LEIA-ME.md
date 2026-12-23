@@ -5,6 +5,7 @@
 | `icone-512.png` | Ícone da ficha (512×512) |
 | `destaque-1024x500.png` | Imagem de destaque |
 | `telas/` | Oito capturas de tela (1920×1080), na ordem sugerida |
+| `video.mp4` | Cenas da corrida (1280×720, sem som). A ficha da loja pede o vídeo publicado no YouTube |
 | `descricao-pt.md`, `descricao-en.md` | Título, descrições e novidades |
 | `privacidade.md` | Minuta da política. Precisa estar numa página pública |
 

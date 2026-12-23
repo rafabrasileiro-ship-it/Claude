@@ -93,18 +93,22 @@ final class Hud {
     private float first = -1f; private Race firstOf; private float orbit(Race r) { if (firstOf != r) { firstOf = r; first = r.countdown; } return first - r.countdown; }
     /** Semáforo da largada com o número; f = fração que falta do segundo atual (1 → 0). */
     private void lamps(String s, int on, boolean go, float f) {
-        float w = 196f, h = 58f, x = u.W * .5f - w * .5f, y = hintY - h; if (show < .5f && u.W < 700f) x = u.W - w - 6f; u.c.drawPath(u.cut(x, y, w, h, 13f), u.fill(0xD8090B0E)); u.c.drawPath(u.cut(x, y, w, h, 13f), u.line(go ? 0xB353E07A : 0x59FFFFFF, 1.3f)); float k = 1f + .45f * Math.max(0f, f - .72f) / .28f; if (go) k = 1f; float cx = x + 40f, cy = y + h * .5f;
+        float w = 196f, h = 58f, x = u.W * .5f - w * .5f, y = hintY - h; if (show < .5f && u.W < 700f) x = u.W - w - 6f; float e = show < .5f ? 1f : Math.max(.55f, Math.min(1f, gap() / w)); u.c.save(); u.c.scale(e, e, u.W * .5f, hintY); u.c.drawPath(u.cut(x, y, w, h, 13f), u.fill(0xD8090B0E)); u.c.drawPath(u.cut(x, y, w, h, 13f), u.line(go ? 0xB353E07A : 0x59FFFFFF, 1.3f)); float k = 1f + .45f * Math.max(0f, f - .72f) / .28f; if (go) k = 1f; float cx = x + 40f, cy = y + h * .5f;
         for (int i = 0; i < 3; i++) { float lx = x + (go ? 108f : 88f) + i * (go ? 32f : 38f), r = go ? 12f : 14f; boolean l = i < on; int c = go ? 0xFF53E07A : 0xFFFF3B30; if (l) u.glow(lx, cy, r * 2.1f, Ui.alpha(c, .55f)); u.c.drawCircle(lx, cy, r, u.fill(l ? c : 0xFF24282F)); if (l) u.c.drawCircle(lx - r * .28f, cy - r * .3f, r * .34f, u.fill(0x99FFFFFF)); u.c.drawCircle(lx, cy, r, u.line(0x66000000, 1.4f)); }
-        u.c.save(); u.c.scale(k, k, cx, cy); u.mid(s, go ? cx + 9f : cx, cy, go ? 42f : 54f, go ? 0xFF9BF5B4 : 0xFFFFD36A, C, u.big, 90f); u.c.restore(); hintY = y - 4f;
+        u.c.save(); u.c.scale(k, k, cx, cy); u.mid(s, go ? cx + 9f : cx, cy, go ? 42f : 54f, go ? 0xFF9BF5B4 : 0xFFFFD36A, C, u.big, 90f); u.c.restore(); u.c.restore(); hintY -= h * e + 4f;
     }
 
     // ------------------------------------------------------------------ mensagens
     private float hintY;
+    /** Largura livre no rodapé, em torno do centro da tela, entre os botões da esquerda e os da direita. */
+    private float gap() {
+        float cx = u.W * .5f, l = 0f, r = u.W; for (int i = 0; i < GameView.C_PAUSE; i++) { RectF q = g.ctlR[i]; if (!g.shown(i) || q.bottom < g.H * .5f) continue; if (q.centerX() < cx * u.dp) l = Math.max(l, q.right / u.dp); else r = Math.min(r, q.left / u.dp); }
+        return 2f * (Math.min(cx - l, r - cx) - 8f);
+    }
     /** Mensagem na parte de baixo, centralizada entre os botões da esquerda e os da direita (as seguintes empilham para cima). */
     private void hint(String s, int color, int icon, float big) {
         s = s.replace("R$ ", "R$\u00A0");   // o valor não se separa do cifrão
-        float cx = u.W * .5f, l = 0f, r = u.W; for (int i = 0; i < GameView.C_PAUSE; i++) { RectF q = g.ctlR[i]; if (!g.shown(i) || q.bottom < g.H * .5f) continue; if (q.centerX() < cx * u.dp) l = Math.max(l, q.right / u.dp); else r = Math.min(r, q.left / u.dp); }
-        android.graphics.Typeface f = big > 0f ? u.head : u.semi; float sz = big > 0f ? big : 14f, ex = icon >= 0 ? sz * 1.35f + 4f : 0f, gap = 2f * (Math.min(cx - l, r - cx) - 8f); u.tp.setTypeface(f); u.tp.setTextSize(sz); float need = u.tp.measureText(s) + ex + 27f, hw = Math.min(gap, 460f); boolean up = false;
+        android.graphics.Typeface f = big > 0f ? u.head : u.semi; float sz = big > 0f ? big : 14f, ex = icon >= 0 ? sz * 1.35f + 4f : 0f, cx = u.W * .5f, gap = gap(); u.tp.setTypeface(f); u.tp.setTextSize(sz); float need = u.tp.measureText(s) + ex + 27f, hw = Math.min(gap, 460f); boolean up = false;
         if (need > gap) { if (big > 0f && need * .70f <= gap) { sz *= (gap - 31f) / (need - 31f) * .97f; ex = icon >= 0 ? sz * 1.35f + 4f : 0f; } else if (gap < 200f && need - 27f - ex > 2.1f * (gap - 26f - ex)) { up = true; hw = Math.min(u.W - 16f, 420f); } }
         int n = u.wrap(s, hw - 26f - ex, sz, f, 3); float mx = 0f; for (int i = 0; i < n; i++) mx = Math.max(mx, u.tp.measureText(u.lines.get(i)));
         float w = mx + ex + 24f, lh = sz * (big > 0f ? 1.02f : 1.24f), h = n * lh + 9f, x = cx - w * .5f; if (up) for (int i = 0; i < GameView.C_PAUSE; i++) { RectF q = g.ctlR[i]; if (g.shown(i) && q.bottom > g.H * .5f && q.right / u.dp > x - 4f && q.left / u.dp < x + w + 4f) hintY = Math.min(hintY, q.top / u.dp - 5f); }   // não cabe entre os botões: sobe para logo acima dos que estão no caminho
