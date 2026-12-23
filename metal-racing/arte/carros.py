@@ -69,7 +69,7 @@ def flare(M, k, x, z, r, a0, a1, w=.055, t=.03, mat='plastic', seg=16, yo=None, 
 def lamp(M, p, r, d=(1, 0, 0), ring='chrome', lens='lamp', depth=.05, seg=20, bulb=True, w=.012):
     """Farol redondo: aro, fundo e lente abaulada."""
     B = frame_to(d); p = np.array(p, float)
-    M.lathe([(-depth, r * 1.02), (.004, r * 1.10), (.014, r * 1.06), (.010, r * .96), (-.004, r * .93)], p, B, ring, seg, ang=40, wear=.2)
+    M.lathe([(-depth * 1.5, .001), (-depth * 1.5, r * .62), (-depth, r * 1.02), (.004, r * 1.10), (.014, r * 1.06), (.010, r * .96), (-.004, r * .93)], p, B, ring, seg, ang=40, wear=.2)
     M.lathe([(-.006, r * .95), (.010, r * .72), (.018, r * .40), (.021, .001)], p, B, lens, seg, ang=60, wear=0)
 
 def plan(k, side, z, ys):
@@ -109,7 +109,7 @@ def plate(M, k, side, y, z, w=.40, h=.13):
 def tip(M, x, y, z, r, d=(-1, 0, 0), L=.16, mat='chrome'):
     """Ponteira de escapamento com fundo escuro; marca o ponto da chama (encaixe 5)."""
     d = np.array(d, float); d /= np.linalg.norm(d); p = np.array([x, y, z], float); B = frame_to(d); M.anchor(5, p, d, r / .045)
-    M.lathe([(-L, r * .9), (0, r), (.004, r * .96), (0, r * .84), (-L * .4, r * .80)], p, B, mat, 14, ang=35); M.lathe([(-L * .4, r * .82), (-L * .4, .001)], p, B, 'gasket', 12)
+    M.lathe([(-L, .001), (-L, r * .9), (0, r), (.004, r * .96), (0, r * .84), (-L * .4, r * .80)], p, B, mat, 14, ang=35); M.lathe([(-L * .4, r * .82), (-L * .4, .001)], p, B, 'gasket', 12)
 
 def handle(M, k, x, z, mat='chrome', w=.13):
     q = k.hit('+y', x, z)

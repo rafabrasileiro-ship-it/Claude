@@ -9,7 +9,7 @@ def ironwheel(M, x, y, z, r, w, ns, mat, crank=0., phase=0.):
     for sg in (1, -1):
         with M.node(1, x, sg * y, z, r, 0, sg, 1, 1):
             with M.at(x, sg * y, z, 0, 0, 0 if sg > 0 else pi):
-                M.lathe([(-w / 2 - .03, r * .84), (-w / 2 - .03, r * 1.045), (-w / 2 + .01, r * 1.045), (-w / 2 + .015, r), (w / 2 - .01, r * .985), (w / 2, r * .96), (w / 2, r * .90), (w / 2 - .02, r * .86), (-w / 2, r * .84)], (0, 0, 0), AXY, 'steel', 36, ang=32, wear=.8, mats=['steel', 'steel', 'steel', 'steel', 'steel', mat, mat, mat])
+                M.lathe([(-w / 2 - .03, r * .84), (-w / 2 - .03, r * 1.045), (-w / 2 + .01, r * 1.045), (-w / 2 + .015, r), (w / 2 - .01, r * .985), (w / 2, r * .96), (w / 2, r * .90), (w / 2 - .02, r * .86), (-w / 2, r * .84), (-w / 2 - .03, r * .84)], (0, 0, 0), AXY, 'steel', 36, ang=32, wear=.8, mats=['steel', 'steel', 'steel', 'steel', 'steel', mat, mat, mat, mat])
                 M.lathe([(-w / 2 - .02, .001), (-w / 2 - .02, r * .20), (w / 2 + .02, r * .20), (w / 2 + .03, r * .17), (w / 2 + .072, r * .10), (w / 2 + .072, .001)], (0, 0, 0), AXY, mat, 18, ang=32, mats=[mat, mat, mat, 'brass', 'brass'])
                 for i in range(ns):
                     a = 2 * pi * i / ns + .2
@@ -76,7 +76,7 @@ def baron(M):
     M.loft(R, 'red', ang=34, wear=.5); M.box(((X0 + X1) / 2, 0, zt + .42), (.80, .56, .10), 'red', .02); [M.box((X0 + .07 * 0 + x, s * 1.345, zt - .01), (X1 - X0 + .56 if False else 2.62, .03, .06), 'brass', .008) for x in ((X1 - X0) / 2 + .07,) for s in (1, -1)]
     with M.mirror():
         M.box((-2.0, 1.16, .74), (.34, .24, .035), 'checker', .006); M.box((-2.0, 1.16, .98), (.34, .24, .035), 'checker', .006); [M.box((-2.0 + d, 1.10, .92), (.03, .05, .46), 'iron', .006) for d in (-.17, .17)]; M.tube([(-1.84, 1.17, 1.4), (-1.84, 1.20, 1.5), (-1.84, 1.20, 2.5), (-1.84, 1.17, 2.6)], .018, 'brass', 7)
-        M.cyl((-3.94, .78, 1.02), (-4.12, .78, 1.02), .05, 'iron', seg=10); M.lathe([(0, .15), (.05, .16), (.06, .001)], (-4.12, .78, 1.02), (-1, 0, 0), 'iron', 16); lamp(M, (-3.90, .92, 2.52), .07, (-1, 0, 0), 'brass', 'tail')
+        M.cyl((-3.94, .78, 1.02), (-4.12, .78, 1.02), .05, 'iron', seg=10); M.lathe([(0, .001), (0, .15), (.05, .16), (.06, .001)], (-4.12, .78, 1.02), (-1, 0, 0), 'iron', 16); lamp(M, (-3.90, .92, 2.52), .07, (-1, 0, 0), 'brass', 'tail')
     M.box((-3.88, 0, 1.02), (.14, 2.2, .30), 'red', .02); M.box((-3.98, 0, 1.0), (.18, .20, .16), 'iron', .02)
     # testeira e limpa-trilhos triangular a 45°
     M.box((3.36, 0, .98), (.22, 2.16, .30), 'red', .025, 2); [M.cyl((3.47, s * .80, 1.0), (3.50, s * .80, 1.0), .035, 'brass', seg=10) for s in (1, -1)]; M.box((3.30, 0, 1.15), (.44, 1.9, .04), 'checker', .006)
@@ -85,7 +85,7 @@ def baron(M):
         for i in range(n):
             t = (i + .5) / n; y = s * 1.02 * t; xb_ = tipx - (tipx - 3.50) * t; xt = xb_ - (zt_ - zb_); xt = max(xt, 3.40); a = np.array([xt, y * .98, zt_]); b = np.array([xb_, y, zb_]); M.tube([a, b], .036, 'red', 6, smooth=False)
         M.tube([(tipx + .02, 0, zb_ - .01), (3.50, s * 1.06, zb_ - .01)], .042, 'iron', 7, smooth=False); M.tube([(3.50, s * 1.06, zb_), (3.40, s * 1.02, zt_)], .040, 'red', 6, smooth=False)
-        M.mesh(np.array([(tipx - .06, 0, zb_ + .01), (3.47, s * 1.02, zb_ + .01), (3.39, s * 1.0, zt_), (3.52, 0, zt_)]), [(0, 1, 2, 3) if s > 0 else (3, 2, 1, 0)], 'gasket', 20)
+        for f in ((0, 1, 2, 3), (3, 2, 1, 0)): M.mesh(np.array([(tipx - .06, 0, zb_ + .01), (3.47, s * 1.02, zb_ + .01), (3.39, s * 1.0, zt_), (3.52, 0, zt_)]), [f], 'gasket', 20)      # chapa vista pelos dois lados
     M.box((3.45, 0, zt_ + .01), (.16, 2.10, .06), 'iron', .01)
     M.box((-.4, 0, .74), (5.4, .70, .30), 'iron', .03)
 
@@ -97,9 +97,9 @@ def trike(M):
         o = M.free
         with M.at(xf, 0, rf):
             from rodas import tyre, rim
-            tyre(M, rf, .30, rf * .62, 28, 'rua'); M.lathe([(-.13, rf * .64), (-.13, rf * .56), (.13, rf * .56), (.13, rf * .64)], (0, 0, 0), AXY, 'chrome', 28, ang=30); M.lathe([(-.10, .001), (-.10, .07), (.10, .07), (.10, .001)], (0, 0, 0), AXY, 'chrome', 12, ang=30)
+            tyre(M, rf, .30, rf * .62, 28, 'rua'); M.lathe([(-.135, rf * .575), (-.135, rf * .66), (.135, rf * .66), (.135, rf * .575), (.06, rf * .545), (-.06, rf * .545), (-.135, rf * .575)], (0, 0, 0), AXY, 'chrome', 28, ang=30); M.lathe([(-.10, .001), (-.10, .07), (.10, .07), (.10, .001)], (0, 0, 0), AXY, 'chrome', 12, ang=30)
             for i in range(24): a = 2 * pi * i / 24; s = 1 if i % 2 else -1; M.cyl((math.cos(a + .25 * s) * .065, s * .08, math.sin(a + .25 * s) * .065), (math.cos(a) * rf * .57, s * .03, math.sin(a) * rf * .57), .007, 'chrome', seg=4, cap=(0, 0))
-            for s in (1, -1): M.lathe([(s * .115, .07), (s * .115, .17), (s * .108, .17)], (0, 0, 0), AXY, 'steel', 22, ang=30)
+            for s in (1, -1): M.lathe([(s * .1115 - .0035, .068), (s * .1115 - .0035, .17), (s * .1115 + .0035, .17), (s * .1115 + .0035, .068)], (0, 0, 0), AXY, 'steel', 22, ang=30)
     # quadro tubular
     with M.mirror():
         M.tube([(1.12, .05, 1.30), (.60, .22, .62), (.10, .30, .42), (-.62, .34, .46), (-1.50, .34, .66)], .045, 'black', 9, 4); M.tube([(1.10, .04, 1.36), (.45, .17, 1.22), (-.15, .26, .86), (-.55, .33, .82), (-1.50, .34, .84)], .042, 'black', 9, 4); M.tube([(-1.5, .34, .62), (-1.5, .34, .90)], .04, 'black', 8, smooth=False)
@@ -167,7 +167,7 @@ def havoc(M):
     # quatro turbinas de sustentação
     for x, y, r in ((1.18, .74, .36), (-1.30, .92, .42)):
         with M.mirror():
-            M.lathe([(-.20, r * .80), (-.16, r * .98), (.0, r * 1.06), (.14, r * 1.02), (.20, r * .92), (.17, r * .84), (.0, r * .80), (-.20, r * .80)], (x, y, up + .50), (0, 0, 1), 'paint', 30, ang=40, wear=.7, mats=['iron', 'paint', 'paint', 'black', 'black', 'gasket', 'gasket']); M.lathe([(-.21, r * .97), (-.235, r * .90), (-.21, r * .82)], (x, y, up + .50), (0, 0, 1), 'jetglow', 30, ang=60, wear=0); M.lathe([(-.17, r * .82), (-.17, .001)], (x, y, up + .50), (0, 0, -1) if False else (0, 0, 1), 'jetglow', 24)
+            M.lathe([(-.20, r * .80), (-.16, r * .98), (.0, r * 1.06), (.14, r * 1.02), (.20, r * .92), (.17, r * .84), (.0, r * .80), (-.20, r * .80)], (x, y, up + .50), (0, 0, 1), 'paint', 30, ang=40, wear=.7, mats=['iron', 'paint', 'paint', 'black', 'black', 'gasket', 'gasket']); M.lathe([(-.19, r * .80), (-.235, r * .87), (-.228, r * .94), (-.15, r * .975)], (x, y, up + .50), (0, 0, 1), 'jetglow', 30, ang=60, wear=0); M.lathe([(-.17, .001), (-.17, r * .82)], (x, y, up + .50), (0, 0, 1), 'jetglow', 24)
             M.lathe([(.05, r * .82), (.05, .001)], (x, y, up + .50), (0, 0, 1), 'gasket', 20); [M.cyl((x + math.cos(a) * r * .95, y + math.sin(a) * r * .95, up + .66), (x, y, up + .66), .018, 'iron', seg=6) for a in (pi / 4, 3 * pi / 4, 5 * pi / 4, 7 * pi / 4)]; M.lathe([(.0, r * .24), (.10, r * .18), (.13, .001)], (x, y, up + .62), (0, 0, 1), 'chrome', 14)
         for s in (1, -1):
             with M.node(2, x, s * y, up + .60, r, 3):

@@ -61,7 +61,7 @@ final class RaceGL implements Stage.Extra {
         if (cine != null) { peek = false; s.radial = 0f; view(cine, false); return; }
         float q = shake * shake * .030f, sx = fx.rr() * q, sy = fx.rr() * q;
         A[0] = s.eye[0]; A[1] = s.eye[1]; A[2] = s.eye[2]; A[3] = camX; A[4] = camY; A[5] = camZ; A[6] = 26f; A[7] = .5f; A[8] = .60f; boolean low = false;
-        if (mode == 1 && !t.globe) { chase(me, dt); low = true; peek = me.inLoop && me.alive; }
+        if (mode == 1 && !t.globe) { chase(me, dt); low = true; peek = me.inLoop && me.alive && rideW < .5f; }
         if (podium) {   // volta lenta em torno do carro, com o mundo parado
             if (orbit == 0f) { System.arraycopy(last, 0, B, 0, 9); a0 = (float) Math.atan2(B[1] - B[4], B[0] - B[3]); } orbit += real; Car c = star(me); float k = ease(orbit / 2.2f), a = a0 + .16f * orbit + 1.1f * k, d = 5.6f + 1.05f * len(c);
             shot(A, c, a, d, 1.5f + .13f * d, 40f, .56f, .62f); blend(B, A, k, 0f); peek = false; view(A, true); return;
@@ -104,15 +104,55 @@ final class RaceGL implements Stage.Extra {
     }
     /** Câmera de perseguição: atrás e acima do carro; no looping e no parafuso ela gira junto com a pista. */
     private void chase(Car me, float dt) {
-        St q = of(me); boolean dead = !me.alive; if (!dead) pose(me, q, 0f); float[] T = cg.T, U = cg.U, O = cg.O; boolean ride = me.inLoop && !dead; if (dead) { at[2] = Math.max(at[2], .4f); }
+        St q = of(me); boolean dead = !me.alive; if (!dead) pose(me, q, 0f); float[] T = cg.T, U = cg.U, O = cg.O; boolean ride = me.inLoop && !dead, fresh = snap; if (dead) { at[2] = Math.max(at[2], .4f); }
         if (!dead) {
-            if (snap || Math.abs(O[0] - at[0]) + Math.abs(O[1] - at[1]) > 40f) { snap = false; for (int i = 0; i < 3; i++) { F[i] = T[i]; V[i] = ride ? U[i] : i == 2 ? 1f : 0f; } }
+            if (snap || Math.abs(O[0] - at[0]) + Math.abs(O[1] - at[1]) > 40f) { snap = false; fresh = true; for (int i = 0; i < 3; i++) { F[i] = T[i]; V[i] = ride ? U[i] : i == 2 ? 1f : 0f; } }
             at[0] = O[0]; at[1] = O[1]; at[2] = O[2]; float kf = Math.min(1f, dt * (ride ? 15f : 6.5f)), ku = Math.min(1f, dt * (ride ? 12f : 4f)); boolean fly = me.loopFail;
             for (int i = 0; i < 3; i++) { if (!fly) F[i] += ((i == 2 && !ride ? T[2] * .75f : T[i]) - F[i]) * kf; V[i] += ((ride ? U[i] : i == 2 ? 1f : 0f) - V[i]) * ku; }
         }
         float l = (float) Math.sqrt(F[0] * F[0] + F[1] * F[1] + F[2] * F[2]); if (l < 1e-3f) { F[0] = 1f; l = 1f; } for (int i = 0; i < 3; i++) F[i] /= l; l = F[0] * V[0] + F[1] * V[1] + F[2] * V[2]; for (int i = 0; i < 3; i++) V[i] -= F[i] * l; l = (float) Math.sqrt(V[0] * V[0] + V[1] * V[1] + V[2] * V[2]); if (l < 1e-3f) { V[2] = 1f; l = 1f; } for (int i = 0; i < 3; i++) V[i] /= l;
         float v = Math.min(1f, me.speed() / 62f), H = Encaixes.P[me.lo.chassis][Encaixes.H] * CarGL.K, want = 58f + 11f * v + (me.nitroT > 0 && !dead ? me.nitroLvl >= 2 ? 9f : 6f : 0f), d = (4.3f + .72f * len(me)) * (1f + .10f * v), h = 1.7f + .52f * H; fovS += (want - fovS) * Math.min(1f, dt * 3.5f); if (dt == 0f && fovS == 58f) fovS = want;
-        for (int i = 0; i < 3; i++) { A[i] = at[i] - F[i] * d + V[i] * h; A[i + 3] = at[i] + F[i] * 9f + V[i] * (.9f + .28f * H); } if (!ride && t.kind != 3) A[2] = Math.max(A[2], at[2] * .5f + 1.2f); A[6] = fovS; A[7] = .5f; A[8] = .52f;
+        for (int i = 0; i < 3; i++) { A[i] = at[i] - F[i] * d + V[i] * h; A[i + 3] = at[i] + F[i] * 9f + V[i] * (.9f + .28f * H); } if (!ride && t.kind != 3) A[2] = Math.max(A[2], at[2] * .5f + 1.2f);
+        // na fita (looping, parafuso, dois níveis) o olho vai pela trilha do carro, por dentro da curva: nada fica entre a câmera e ele
+        if (!dead) trail(O, U, fresh); if (ride) out = way; float dr = d + 1.5f; boolean on = !dead && !me.loopFail && (ride || way - out < dr + 2f) && back(dr);
+        rideW += ((on ? 1f : 0f) - rideW) * (fresh ? 1f : Math.min(1f, dt * 7f)); if (rideW < .002f) rideW = 0f;
+        if (rideW > 0f && back(dr)) for (int i = 0; i < 3; i++) { A[i] += (pt[i] + pt[3 + i] * h - A[i]) * rideW; A[i + 3] += (at[i] + F[i] * 2.4f + V[i] * (.5f + .28f * H) - A[i + 3]) * rideW; }
+        float n = dead ? 0f : over(me, H, ride ? 3f : 5.5f); lift += (n - lift) * (fresh ? 1f : Math.min(1f, dt * (n > lift ? 8f : 2.2f))); for (int i = 0; i < 3; i++) A[i] += V[i] * lift; A[6] = fovS; A[7] = .5f; A[8] = .52f;
+    }
+    private float lift, rideW, way, out = -99f; private final float[] tr = new float[160 * 7], pt = new float[6]; private int trN, trH;
+    /** Guarda o caminho do carro a cada 25 cm: posição, teto e distância percorrida (way). */
+    private void trail(float[] O, float[] U, boolean clear) {
+        if (clear) { trN = 0; way = 0f; out = -99f; }
+        int k = trH * 7; float dx = O[0] - tr[k], dy = O[1] - tr[k + 1], dz = O[2] - tr[k + 2], l = trN == 0 ? 0f : (float) Math.sqrt(dx * dx + dy * dy + dz * dz); if (trN > 0) { way = tr[k + 6] + l; if (l < .25f) return; }
+        trH = (trH + 1) % 160; if (trN < 160) trN++; k = trH * 7; for (int i = 0; i < 3; i++) { tr[k + i] = O[i]; tr[k + 3 + i] = U[i]; } tr[k + 6] = way;
+    }
+    /** Ponto da trilha d metros atrás do carro (posição e teto em pt); falso se a trilha ainda é curta. */
+    private boolean back(float d) {
+        float g = way - d; int b = -1; for (int j = 0; j < trN; j++) {
+            int a = (trH - j + 160) % 160 * 7; if (tr[a + 6] > g) { b = a; continue; }
+            float k = b < 0 ? 0f : (g - tr[a + 6]) / Math.max(1e-3f, tr[b + 6] - tr[a + 6]); for (int i = 0; i < 6; i++) pt[i] = b < 0 ? tr[a + i] : tr[a + i] + (tr[b + i] - tr[a + i]) * k; return true;
+        }
+        return false;
+    }
+    /** Quanto a câmera precisa subir para não entrar em outro carro nem perder o do jogador atrás dele (H = altura do carro do jogador). */
+    private float over(Car me, float H, float max) {
+        float need = 0f, k = CarGL.K; float[] T = cg.T, U = cg.U, O = cg.O;
+        for (int i = 0; i < r.cars.size(); i++) {
+            Car c = r.cars.get(i); if (c == me || !c.alive || Math.abs(A[0] - c.ix) + Math.abs(A[1] - c.iy) + Math.abs(A[2] - c.iz) > 28f) continue;
+            pose(c, of(c), 0f); float[] P = Encaixes.P[c.lo.chassis]; float up = V[0] * U[0] + V[1] * U[1] + V[2] * U[2]; if (up < .3f) continue; float top = P[Encaixes.H] * k + .9f;
+            float sx = T[1] * U[2] - T[2] * U[1], sy = T[2] * U[0] - T[0] * U[2], sz = T[0] * U[1] - T[1] * U[0];
+            for (int j = 0; j < 7; j++) {   // pontos da linha de visão, do olho até perto do carro do jogador
+                float f = j * .11f, x = A[0] + (at[0] + V[0] * .6f * H - A[0]) * f - O[0], y = A[1] + (at[1] + V[1] * .6f * H - A[1]) * f - O[1], z = A[2] + (at[2] + V[2] * .6f * H - A[2]) * f - O[2];
+                float u = x * T[0] + y * T[1] + z * T[2], v = Math.max(0f, Math.abs(x * sx + y * sy + z * sz) - P[Encaixes.HW] * k), h = x * U[0] + y * U[1] + z * U[2]; u = Math.max(0f, Math.max(P[Encaixes.X0] * k - u, u - P[Encaixes.X1] * k));
+                float w = 1f - Math.min(1f, (float) Math.sqrt(u * u + v * v) / 1.7f); if (w <= 0f || h < -2f) continue; need = Math.max(need, w * w * (3f - 2f * w) * (top - h) / ((1f - f) * up));
+            }
+        }
+        return Math.max(0f, Math.min(max, need));
+    }
+    /** O olho está dentro deste carro? (último recurso: melhor não desenhá-lo do que mostrar o avesso dele) */
+    private boolean inside(Car c) {
+        float[] P = Encaixes.P[c.lo.chassis], T = cg.T, N = cg.N, U = cg.U, O = cg.O; float k = CarGL.K, x = s.eye[0] - O[0], y = s.eye[1] - O[1], z = s.eye[2] - O[2], u = x * T[0] + y * T[1] + z * T[2], v = x * N[0] + y * N[1] + z * N[2], h = x * U[0] + y * U[1] + z * U[2];
+        return u > P[Encaixes.X0] * k - .35f && u < P[Encaixes.X1] * k + .35f && Math.abs(v) < P[Encaixes.HW] * k + .35f && h > -.4f && h < P[Encaixes.H] * k + .5f;
     }
     /** Câmera clássica, do alto: aproxima no looping, no parafuso e na pista de dois níveis. */
     private void classic(Car me, float dt) {
@@ -217,7 +257,7 @@ final class RaceGL implements Stage.Extra {
         if (c.inLoop && c.onTL) { Track.tlFrame(c.tlB, c.screwX, 0f, f12); for (int i = 0; i < 3; i++) { T[i] = f12[3 + i]; U[i] = f12[6 + i]; } cg.ortho(); return; }
         if (c.inLoop && c.onScrew) {
             int i = t.screwIdx; Track.screwFrame(c.screwX, 0f, t.screwDir, t.screwTurns, sc);
-            T[0] = t.tx[i] * sc[3] + t.nx[i] * sc[4]; T[1] = t.ty[i] * sc[3] + t.ny[i] * sc[4]; T[2] = sc[5]; U[0] = t.nx[i] * sc[7]; U[1] = t.ny[i] * sc[7]; U[2] = sc[8]; cg.ortho(); return;
+            T[0] = t.tx[i] * sc[3] + t.nx[i] * sc[4]; T[1] = t.ty[i] * sc[3] + t.ny[i] * sc[4]; T[2] = sc[5]; U[0] = t.tx[i] * sc[6] + t.nx[i] * sc[7]; U[1] = t.ty[i] * sc[6] + t.ny[i] * sc[7]; U[2] = sc[8]; cg.ortho(); return;
         }
         if (c.inLoop || c.loopFail || Math.abs(c.ipitch) > .02f) {
             float cp = (float) Math.cos(c.ipitch), sp = (float) Math.sin(c.ipitch), ld = Track.loopLatD(c.ipitch) * t.loopDir, R = Track.LOOP_R, k = 1f / (float) Math.sqrt(R * R + ld * ld), fT = R * cp * k, fN = ld * k;
@@ -241,7 +281,7 @@ final class RaceGL implements Stage.Extra {
         float rough = c.grounded && c.surface == Track.MUD ? 2.2f : dustK > .4f && c.grounded ? .7f : 0f;
         cg.tick(q.v, c, dt, ticks > 0 ? rough * Math.min(1f, c.speed() / 30f) : 0f);
         if (!seen) { q.mark = false; return; }
-        pose(c, q, dt);
+        pose(c, q, dt); if (open && inside(c)) { q.mark = false; return; }
         CarGL.Vis v = q.v; int sh = c.ch.shape; boolean n2 = c.nitroT > 0 && c.nitroLvl >= 2, nit = c.nitroT > 0 || c.boostT > 0;
         float dirty = Math.min(.8f, .10f + dustK * .75f + (c.surface == Track.MUD && c.grounded ? .8f : 0f)); v.dirt += (dirty - v.dirt) * Math.min(1f, dt * (c.surface == Track.MUD ? 1.2f : .04f));
         cg.steer = v.steer; cg.dist = v.dist; cg.spinA = c.spinA; cg.heat = c.barrelHeat; cg.soot = v.soot; cg.wear = .22f + .5f * v.soot; cg.dirt = v.dirt; cg.time = time; cg.slotColor = c.color; cg.hi = hi; cg.shadow = true;

@@ -78,13 +78,15 @@ final class Track {
      * Centro da trajetória: (x, R·senφ, R·(1−cosφ)); teto = normal da fita (−senφ, cosφ); largura w = teto × frente.
      */
     static void screwFrame(float x, float u, int dir, int turns, float[] out) {
-        float phi = screwPhi(x, turns), pd = screwPhiD(x, turns), R = SCREW_R;
-        float sn = (float) Math.sin(phi), cs = (float) Math.cos(phi), lh = (float) Math.sqrt(1f + R * R * pd * pd);
-        float up = dir * u;
-        out[0] = x + up * (-R * pd / lh); out[1] = dir * (R * sn + up * cs / lh); out[2] = R * (1f - cs) + up * sn / lh;
-        out[3] = 1f / lh; out[4] = dir * R * cs * pd / lh; out[5] = R * sn * pd / lh;
-        out[6] = 0f; out[7] = -dir * sn; out[8] = cs;
+        float phi = screwPhi(x, turns), pd = screwPhiD(x, turns), R = SCREW_R, len = screwLen(turns);
+        float sn = (float) Math.sin(phi), cs = (float) Math.cos(phi), q = Math.max(0f, Math.min(1f, Math.min(x, len - x) / SCREW_UL));
+        float ty = dir * R * cs * pd, tz = R * sn * pd + (x < len / 2 ? 6f : -6f) * q * (1f - q) * SCREW_UP / SCREW_UL, l = (float) Math.sqrt(1f + ty * ty + tz * tz), tx = 1f / l; ty /= l; tz /= l;
+        float d = tz * cs - ty * dir * sn, ux = -tx * d, uy = -dir * sn - ty * d, uz = cs - tz * d; l = (float) Math.sqrt(ux * ux + uy * uy + uz * uz); ux /= l; uy /= l; uz /= l;   // teto perpendicular à frente
+        out[0] = x + u * (uy * tz - uz * ty); out[1] = dir * R * sn + u * (uz * tx - ux * tz); out[2] = R * (1f - cs) + SCREW_UP * q * q * (3f - 2f * q) + u * (ux * ty - uy * tx);
+        out[3] = tx; out[4] = ty; out[5] = tz; out[6] = ux; out[7] = uy; out[8] = uz;
     }
+    /** A fita do parafuso sobe SCREW_UP m nos primeiros SCREW_UL m (e desce nos últimos): sem isso a borda de baixo entraria no chão enquanto ela vira. */
+    static final float SCREW_UP = 4.5f, SCREW_UL = 13f;
     /** Velocidade mínima de entrada (m/s): em todo ponto, v² ≥ 2·g·h e v²·κ ≥ −g·cosφ (κ = R·φ'²/(1+R²φ'²)). */
     static float screwVmin(float g, int turns) {
         float need = 0f;

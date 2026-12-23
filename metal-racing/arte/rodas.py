@@ -34,10 +34,10 @@ def rim(M, r, w, style, mat='steel', seg=28, out=0.):
     """Aro de raio r e largura w; face para +y."""
     h = w / 2; lip = min(.03, r * .09)
     dish = {'esporte': .05, 'aco': .10, 'classico': .07, 'cal': .03, 'cruz': .09, 'caminhao': .16, 'mil': .10, 'cinco': .05, 'beadlock': .10, 'disco': .02, 'jato': .02, 'raiado': .05}[style] * (r / .25)
-    fy = h * .80 - dish; mb = 'gasket' if style in ('esporte', 'cinco', 'classico', 'cruz') else mat
+    fy = h * .80 - dish; yb = min(-h * .55, fy - .035); mb = 'gasket' if style in ('esporte', 'cinco', 'classico', 'cruz') else mat
     # borda e tambor
-    M.lathe([(h * .78, r * 1.03), (h * .84, r * .985), (h * .80, r * .93), (h * .62, r * .895), (min(fy, h * .5) - .03, r * .86), (-h * .55, r * .86)], (0, 0, 0), AX, mat, seg, ang=35, wear=.5, mats=[mat, mat, mat, mat, 'iron'])
-    M.lathe([(-h * .55, .001), (-h * .55, r * .87), (-h * .80, r * .90), (-h * .78, r * 1.03)], (0, 0, 0), AX, 'iron', max(16, seg - 8), ang=35, wear=0)
+    M.lathe([(h * .78, r * 1.03), (h * .84, r * .985), (h * .80, r * .93), (h * .62, r * .895), (min(fy, h * .5) - .03, r * .86), (yb, r * .86)], (0, 0, 0), AX, mat, seg, ang=35, wear=.5, mats=[mat, mat, mat, mat, 'iron'])
+    M.lathe([(yb, .001), (yb, r * .87), (min(-h * .80, yb - .01), r * .90), (-h * .78, r * 1.03)], (0, 0, 0), AX, 'iron', max(16, seg - 8), ang=35, wear=0)
     def disc(y, r0, r1, m, th=0): M.lathe([(y + th, r0), (y, r1)], (0, 0, 0), AX, m, seg, ang=30)
     def hub(y, rh, m, bolts=5, rb=.55, cap=True):
         M.lathe([(y - .01, rh), (y + .018, rh * .92), (y + .03, rh * .55), (y + .034, .001)] if cap else [(y - .01, rh), (y + .01, rh * .95), (y + .01, .001)], (0, 0, 0), AX, m, 16, ang=35, wear=.3)
@@ -73,7 +73,7 @@ def rim(M, r, w, style, mat='steel', seg=28, out=0.):
             M.lathe([(h * .80, r * 1.03), (h * .92, r * 1.02), (h * .92, r * .90), (h * .82, r * .88)], (0, 0, 0), AX, 'steel', seg, ang=30, wear=.6)
             for i in range(16 if Q > .8 else 0): a = 2 * pi * i / 16; M.cyl((math.cos(a) * r * .96, h * .91, math.sin(a) * r * .96), (math.cos(a) * r * .96, h * .95, math.sin(a) * r * .96), r * .03, 'iron', seg=6, cap=(0, 1))
     elif style == 'cal':       # calota lisa cromada (clássicos)
-        M.lathe([(fy - .01, r * .84), (fy + .02, r * .70), (fy + .012, r * .60), (fy + .035, r * .52), (fy + .06, r * .30), (fy + .066, .001)], (0, 0, 0), AX, 'chrome', seg, ang=35, wear=0)
+        M.lathe([(fy - .025, r * .89), (fy - .01, r * .84), (fy + .02, r * .70), (fy + .012, r * .60), (fy + .035, r * .52), (fy + .06, r * .30), (fy + .066, .001)], (0, 0, 0), AX, 'chrome', seg, ang=35, wear=0)
         for i in range(14): a = 2 * pi * i / 14; M.box((math.cos(a) * r * .72, fy + .012, math.sin(a) * r * .72), (.05 * r / .25, .012, .012), 'gasket', 0, r=(0, -a, 0))
     elif style in ('disco', 'jato'):
         M.lathe([(fy, r * .86), (fy + .012, r * .5), (fy + .03, r * .3), (fy + .034, .001)], (0, 0, 0), AX, mat, seg, ang=35)
@@ -90,5 +90,5 @@ def wheel(M, x, y, z, r, w, style='esporte', tread='rua', rr=None, steer=False, 
             with M.at(x, sg * y, z, 0, 0, 0 if sg > 0 else pi):
                 tyre(M, r, w, rr, seg, tread); rim(M, rr, w * .96, style, mrim, seg)
                 if dual:
-                    with M.at(0, -w * 1.12, 0): tyre(M, r, w, rr, max(18, seg - 8), tread if tread == 'rua' else 'liso')
+                    with M.at(0, -w * 1.12, 0): tyre(M, r, w, rr, max(18, seg - 8), tread if tread == 'rua' else 'liso'); M.lathe([(-w * .36, .001), (-w * .36, rr * .90), (-w * .43, rr * 1.03), (w * .43, rr * 1.03), (w * .36, rr * .90), (w * .36, .001)], (0, 0, 0), AX, 'iron', 16, ang=35, wear=0)      # pneu de dentro com o seu aro
             M.free = o

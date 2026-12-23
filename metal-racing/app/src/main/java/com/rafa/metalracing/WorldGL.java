@@ -106,7 +106,7 @@ final class WorldGL implements Stage.Extra {
         props.place(1f);
         for (Fixed x : fixed) {
             if (!s.visible(x.cx, x.cy, x.cz, x.r + 6f)) continue;
-            Stage.Item it = s.add(x.m);
+            Stage.Item it = s.add(x.m); it.two = false;
             if (x.spin != 0f || x.swing != 0f) {   // gira em torno do próprio eixo x (cata-vento) ou balança em torno do eixo y (bomba de petróleo)
                 float c = (float) Math.cos(x.yaw), q = (float) Math.sin(x.yaw), a = x.swing != 0f ? x.swing * (float) Math.sin(s.time * 1.3f + x.x) : s.time * x.spin, ca = (float) Math.cos(a), sa = (float) Math.sin(a);
                 if (x.swing != 0f) it.node(0, c * ca, -q, c * sa, x.x, q * ca, c, q * sa, x.y, -sa, 0f, ca, x.z); else it.node(0, c, -q * ca, q * sa, x.x, q, c * ca, -c * sa, x.y, 0f, sa, ca, x.z);
@@ -153,9 +153,9 @@ final class WorldGL implements Stage.Extra {
         k.aoMin = .5f; k.aoH = .55f;
         switch (planet) {
             case 0: {   // defensa metálica dupla sobre base de concreto
-                k.prism(-h + .02f, h - .02f, new float[]{.02f, 0f, .02f, .30f, .08f, .36f, .40f, .36f, .46f, .30f, .46f, 0f}, Kit.STONE, false);
+                k.prism(-h + .02f, h - .02f, new float[]{.02f, 0f, .02f, .30f, .08f, .36f, .40f, .36f, .46f, .30f, .46f, 0f}, Kit.STONE, true);
                 k.box(-h - .06f, .20f, .30f, -h + .06f, .34f, 1.30f, Kit.IRON);
-                for (int e = 0; e < 2; e++) { float zc = .60f + e * .42f; k.prism(-h, h, new float[]{.18f, zc - .17f, .05f, zc - .13f, .04f, zc - .06f, .13f, zc, .04f, zc + .06f, .05f, zc + .13f, .18f, zc + .17f, .22f, zc + .16f, .19f, zc, .22f, zc - .16f, .18f, zc - .17f}, curve ? (((i & 1) == 0) ? Kit.RED : Kit.WHITE) : Kit.STEEL, false); }
+                for (int e = 0; e < 2; e++) { float zc = .60f + e * .42f; k.prism(-h, h, new float[]{.18f, zc - .17f, .05f, zc - .13f, .04f, zc - .06f, .13f, zc, .04f, zc + .06f, .05f, zc + .13f, .18f, zc + .17f, .22f, zc + .16f, .19f, zc, .22f, zc - .16f, .18f, zc - .17f}, curve ? (((i & 1) == 0) ? Kit.RED : Kit.WHITE) : Kit.STEEL, !wall(t.wrap(i - 1)) || !wall(t.wrap(i + 1))); }
                 if ((i & 3) == 0) k.box(-h - .05f, .0f, .76f, -h + .05f, .05f, .86f, Kit.N_ORA);
                 break; }
             case 1: {   // blocos de basalto com fita de luz
@@ -187,6 +187,7 @@ final class WorldGL implements Stage.Extra {
         if (ad && planet != 3) {   // faixa de patrocinador de 6 m (dois trechos)
             int pair = i / 2, cell = (pair * 7 + (sd > 0 ? 5 : 0)) % 24, half = i & 1; float u0 = (cell % 2) * 8f, v0 = (cell / 2) * (16f / 12f), v1 = v0 + 16f / 12f;
             float ua = u0 + (sd < 0 ? half : 1 - half) * 4f, ub = ua + 4f, y0 = planet == 1 ? -.01f : planet == 2 ? .095f : planet == 5 ? .10f : planet == 4 ? .17f : -.01f, z0 = planet == 5 ? .34f : planet == 1 ? .10f : planet == 0 ? .42f : planet == 2 ? .36f : .36f, z1 = z0 + (planet == 1 ? .50f : planet == 0 ? .76f : .60f); if (planet == 1) y0 = -.025f;
+            k.aoH = 0f; k.box(-h, y0 + .004f, z0, h, y0 + .03f, z1, Kit.BLACK, 1 | 2 | 8 | 16 | 32);
             // visto de dentro da pista: à direita do observador fica +x quando sd < 0
             if (sd < 0) k.plate(Kit.p(-h, y0, z0), Kit.p(h, y0, z0), Kit.p(h, y0, z1), Kit.p(-h, y0, z1), ua, v0, ub, v1, Kit.BANNER); else k.plate(Kit.p(-h, y0, z0), Kit.p(h, y0, z0), Kit.p(h, y0, z1), Kit.p(-h, y0, z1), ub, v0, ua, v1, Kit.BANNER);
         }
@@ -212,14 +213,14 @@ final class WorldGL implements Stage.Extra {
             k.frame(0, 0, 0, 1, 0, 0, 0, 1, 0, false); k.u0 = i * step;
             for (int j = 0; j <= 8; j++) {   // longarinas sob a grade
                 float u = -hw + j * 3f, w = j == 0 || j == 8 ? .30f : .13f, d = -.20f;
-                rail(k, a, b, u, d, w, j == 0 || j == 8 ? .34f : .20f, j == 0 || j == 8 ? Kit.INDUST : Kit.IRON);
+                rail(k, a, b, u, d, w, j == 0 || j == 8 ? .34f : .20f, j == 0 || j == 8 ? Kit.INDUST : Kit.IRON, i == 0 ? 1 : i == n - 1 ? 2 : 0);
             }
             for (int e = 0; e < 2; e++) {   // travessas (o piso)
                 r.at(q0 + (e + .5f) * step / 2f, c); k.frame(c[0], c[1], c[2], c[3], c[4], c[5], c[9], c[10], c[11], side(c));
                 k.box(-.10f, -hw, -.10f, .10f, hw, .0f, (i % 4 == 0 && e == 0) ? Kit.INDUST : Kit.STEEL, 63);
             }
             k.frame(0, 0, 0, 1, 0, 0, 0, 1, 0, false);
-            for (int sd = -1; sd <= 1; sd += 2) rail(k, a, b, sd * hw, .42f, .16f, .12f, (i / 2) % 2 == 0 ? Kit.RED : Kit.WHITE);
+            for (int sd = -1; sd <= 1; sd += 2) rail(k, a, b, sd * hw, .42f, .16f, .12f, (i / 2) % 2 == 0 ? Kit.RED : Kit.WHITE, i == 0 ? 1 : i == n - 1 ? 2 : 0);
             r.at(q0, c); k.frame(c[0], c[1], c[2], c[3], c[4], c[5], c[9], c[10], c[11], side(c));
             for (int sd = -1; sd <= 1; sd += 2) { k.box(-.05f, sd * hw - .05f, 0f, .05f, sd * hw + .05f, .42f, Kit.IRON); if (i % 3 == 0) k.box(-.09f, sd * hw - .09f + sd * .10f, .30f, .09f, sd * hw + .09f + sd * .10f, .48f, planet == 5 ? (sd > 0 ? Kit.N_MAG : Kit.N_CYAN) : Kit.N_ORA); }
             if (legs > 0f && i > 0 && Math.floor(q0 / legs) != Math.floor((q0 - step) / legs)) {
@@ -231,12 +232,13 @@ final class WorldGL implements Stage.Extra {
     }
     /** true quando (frente, lateral, teto) forma base espelhada em relação à regra da mão direita. */
     private static boolean side(float[] c) { float x = c[4] * c[11] - c[5] * c[10], y = c[5] * c[9] - c[3] * c[11], z = c[3] * c[10] - c[4] * c[9]; return x * c[6] + y * c[7] + z * c[8] < 0f; }
-    private static void rail(Kit k, float[] a, float[] b, float u, float up, float w, float h, int mat) {
+    private static void rail(Kit k, float[] a, float[] b, float u, float up, float w, float h, int mat, int cap) {
         // barra que segue a fita: seção retangular orientada pelo teto local
         float[][] p = new float[8][];
         for (int e = 0; e < 2; e++) { float[] c = e == 0 ? a : b; for (int q = 0; q < 4; q++) { float du = u + (q == 1 || q == 2 ? w / 2 : -w / 2), dz = up + (q > 1 ? h / 2 : -h / 2); p[e * 4 + q] = new float[]{c[0] + c[9] * du + c[6] * dz, c[1] + c[10] * du + c[7] * dz, c[2] + c[11] * du + c[8] * dz}; } }
         boolean m = side(a);
-        for (int q = 0; q < 4; q++) { int n = (q + 1) % 4; float[] A = p[q], B = p[4 + q], C = p[4 + n], D = p[n]; if (m) k.quad(A[0], A[1], A[2], D[0], D[1], D[2], C[0], C[1], C[2], B[0], B[1], B[2], mat); else k.quad(A[0], A[1], A[2], B[0], B[1], B[2], C[0], C[1], C[2], D[0], D[1], D[2], mat); }
+        for (int e = 0; e < 2; e++) if ((cap & 1 << e) != 0) { float[] A = p[e * 4], B = p[e * 4 + 1], C = p[e * 4 + 2], D = p[e * 4 + 3]; if (m == (e == 0)) k.quad(A[0], A[1], A[2], B[0], B[1], B[2], C[0], C[1], C[2], D[0], D[1], D[2], mat); else k.quad(A[0], A[1], A[2], D[0], D[1], D[2], C[0], C[1], C[2], B[0], B[1], B[2], mat); }
+        for (int q = 0; q < 4; q++) { int n = (q + 1) % 4; float[] A = p[q], B = p[4 + q], C = p[4 + n], D = p[n]; if (m) k.quad(A[0], A[1], A[2], B[0], B[1], B[2], C[0], C[1], C[2], D[0], D[1], D[2], mat); else k.quad(A[0], A[1], A[2], D[0], D[1], D[2], C[0], C[1], C[2], B[0], B[1], B[2], mat); }
     }
 
     private void structures() {
@@ -269,7 +271,7 @@ final class WorldGL implements Stage.Extra {
             Kit k = new Kit(t.px[i] + t.tx[i] * len / 2, t.py[i] + t.ty[i] * len / 2, 0, 90f); stripes(k, t.px[i], t.py[i], .02f, t.tx[i], t.ty[i], -11f, Kit.INDUST); stripes(k, t.px[i] + t.tx[i] * len, t.py[i] + t.ty[i] * len, .02f, t.tx[i], t.ty[i], 3f, Kit.N_GRE);
             k.frame(t.px[i], t.py[i], 0, t.tx[i], t.ty[i], 0, t.nx[i], t.ny[i], 0, false);
             for (float x = 12f; x < len - 6f; x += 15f) {   // anéis de sustentação (octógonos) em volta do parafuso
-                float R = 20.6f, zc = 7f; float[] px = new float[9], pz = new float[9]; for (int e = 0; e <= 8; e++) { double an = Math.PI / 8 + e * Math.PI / 4; px[e] = (float) Math.cos(an) * R; pz[e] = zc + (float) Math.sin(an) * R; }
+                float R = 20.6f, zc = 7f + Track.SCREW_UP; float[] px = new float[9], pz = new float[9]; for (int e = 0; e <= 8; e++) { double an = Math.PI / 8 + e * Math.PI / 4; px[e] = (float) Math.cos(an) * R; pz[e] = zc + (float) Math.sin(an) * R; }
                 for (int e = 0; e < 8; e++) { if (pz[e] < 0f && pz[e + 1] < 0f) continue; float y0 = px[e], z0 = pz[e], y1 = px[e + 1], z1 = pz[e + 1]; if (z0 < 0f) { float q = -z0 / (z1 - z0); y0 += (y1 - y0) * q; z0 = -.5f; } if (z1 < 0f) { float q = -z1 / (z0 - z1); y1 += (y0 - y1) * q; z1 = -.5f; } k.beam(x, y0, z0, x, y1, z1, .5f, .5f, Kit.INDUST); }
             }
             done(k, true);
@@ -325,7 +327,7 @@ final class WorldGL implements Stage.Extra {
             }
             for (int e = 0; e < 2; e++) if (e == 0 ? g0 : g1) {   // cabeceira: face vertical até o fundo do cânion
                 float[] c = e == 0 ? a : b; float z = ter.edgeZ(i, e == 1, 0f), q = e == 0 ? -1f : 1f; k.frame(c[0], c[1], z, t.tx[i] * q, t.ty[i] * q, 0, -t.ty[i] * q, t.tx[i] * q, 0, false); k.aoH = 0f;
-                k.box(-.35f, -w, -.62f, .05f, w, .02f, Kit.HAZARD); k.box(-.9f, -w - 1.2f, -z - 13f, -.02f, w + 1.2f, -.62f, Kit.CONCRETE, 2 | 4 | 8);
+                k.box(-.35f, -w, -.62f, .05f, w, .02f, Kit.HAZARD); k.box(-.9f, -w - 1.2f, -z - 13f, -.02f, w + 1.2f, -.62f, Kit.CONCRETE, 1 | 2 | 4 | 8 | 32);
                 for (float y = -10f; y <= 10.1f; y += 4f) k.box(-.3f, y - .35f, -z - 13f, .28f, y + .35f, -.62f, ramp ? Kit.INDUST : Kit.CONCRETE, 2 | 4 | 8);
                 for (float y = -9f; y <= 9.1f; y += 6f) k.box(.04f, y - .28f, -.46f, .10f, y + .28f, -.18f, planet == 5 ? Kit.N_CYAN : Kit.N_ORA);
             }
@@ -349,7 +351,7 @@ final class WorldGL implements Stage.Extra {
         for (int e = 0; e < 4; e++) { float a = (e & 1) == 0 ? -.55f : .55f, h = (e & 2) == 0 ? H : H + 1.5f; k.beam(a, -Y, h, a, Y, h, .16f, .16f, Kit.INDUST); }
         int m = 0; for (float y = -Y + .55f; y < Y - .6f; y += 1.5f, m++) for (int e = -1; e <= 1; e += 2) { float a = e * .55f, u = (m & 1) == 0 ? H : H + 1.5f, w = (m & 1) == 0 ? H + 1.5f : H; k.beam(a, y, u, a, Math.min(Y - .55f, y + 1.5f), w, .07f, .07f, Kit.IRON); if (e > 0) k.beam(-a, y, H + 1.5f, a, y, H + 1.5f, .06f, .06f, Kit.IRON); }
         for (int e = -1; e <= 1; e += 2) {   // painel de LED dos dois lados: legível de quem chega e de quem olha de frente
-            float x = e * .72f; k.box(Math.min(x, x - e * .14f), -8.2f, H - .28f, Math.max(x, x - e * .14f), 8.2f, H + 1.78f, Kit.BLACK); float q = x + e * .02f;
+            float x = e * .72f; k.box(Math.min(x, x - e * .14f), -8.2f, H - .28f, Math.max(x, x - e * .14f), 8.2f, H + 1.78f, Kit.BLACK); for (int sd = -1; sd <= 1; sd += 2) k.box(Math.min(x, x - e * .10f), sd > 0 ? 8.2f : -12.68f, H - .23f, Math.max(x, x - e * .10f), sd > 0 ? 12.68f : -8.2f, H + 1.73f, Kit.BLACK); float q = x + e * .02f;
             if (e < 0) k.plate(Kit.p(q, 8f, H - .15f), Kit.p(q, -8f, H - .15f), Kit.p(q, -8f, H + 1.65f), Kit.p(q, 8f, H + 1.65f), 16f, 12f, 0f, 14f, Kit.SIGN_E); else k.plate(Kit.p(q, -8f, H - .15f), Kit.p(q, 8f, H - .15f), Kit.p(q, 8f, H + 1.65f), Kit.p(q, -8f, H + 1.65f), 16f, 12f, 0f, 14f, Kit.SIGN_E);
             for (int sd = -1; sd <= 1; sd += 2) { float y0 = sd > 0 ? 8.4f : -12.6f, y1 = y0 + 4.2f; if (e < 0) k.plate(Kit.p(q, y1, H - .15f), Kit.p(q, y0, H - .15f), Kit.p(q, y0, H + 1.65f), Kit.p(q, y1, H + 1.65f), 12f, 8f, 16f, 9.8f, Kit.SIGN); else k.plate(Kit.p(q, y0, H - .15f), Kit.p(q, y1, H - .15f), Kit.p(q, y1, H + 1.65f), Kit.p(q, y0, H + 1.65f), 12f, 8f, 16f, 9.8f, Kit.SIGN); }
         }

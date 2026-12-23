@@ -1244,7 +1244,7 @@ final class Renderer {
         int i = t.screwIdx;
         Track.screwFrame(c.screwX, 0f, t.screwDir, t.screwTurns, scf);
         aT[0] = t.tx[i] * scf[3] + t.nx[i] * scf[4]; aT[1] = t.ty[i] * scf[3] + t.ny[i] * scf[4]; aT[2] = scf[5];
-        aU[0] = t.nx[i] * scf[7]; aU[1] = t.ny[i] * scf[7]; aU[2] = scf[8];
+        aU[0] = t.tx[i] * scf[6] + t.nx[i] * scf[7]; aU[1] = t.ty[i] * scf[6] + t.ny[i] * scf[7]; aU[2] = scf[8];
         aN[0] = aU[1] * aT[2] - aU[2] * aT[1]; aN[1] = aU[2] * aT[0] - aU[0] * aT[2]; aN[2] = aU[0] * aT[1] - aU[1] * aT[0];
         tiltedBody(cv, x, y, z, yaw, c, now);
     }

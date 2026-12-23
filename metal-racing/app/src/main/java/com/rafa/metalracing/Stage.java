@@ -19,7 +19,7 @@ final class Stage {
         Gfx.Mesh m; final float[] node = new float[192]; int nNode; boolean inst;
         int first, count;                                      // trecho dos índices (count 0 = malha toda)
         final float[] paint = new float[3], paint2 = new float[3], slot = new float[3], flash = new float[3], lit = new float[8];
-        float wear, soot, heat, hgt, dirt, roll; boolean peek, cast, props, flip, fol; int matO;   // flip: peça espelhada (inverte o lado visível das faces)
+        float wear, soot, heat, hgt, dirt, roll; boolean peek, cast, props, flip, fol, two; int matO;   // flip: peça espelhada (inverte o lado visível das faces); two: desenha os dois lados de cada superfície
         float bx, by, bz, br;                                  // esfera envolvente (para descartar o que está fora da tela)
         /** Matriz do nó k: linhas (r0, r1, r2) com a translação na 4ª coluna. */
         void node(int k, float a, float b, float c, float x, float d, float e, float f, float y, float g, float h, float i, float z) {
@@ -32,7 +32,7 @@ final class Stage {
             node(k, c, -q, 0f, x, q, c, 0f, y, 0f, 0f, s, z);
         }
         Item reset(Gfx.Mesh mesh) {
-            m = mesh; nNode = 0; inst = false; first = count = 0; wear = soot = heat = 0f; hgt = 1f; dirt = roll = 0f; peek = props = flip = fol = false; matO = 0; cast = true; br = 0f;
+            m = mesh; nNode = 0; inst = false; first = count = 0; wear = soot = heat = 0f; hgt = 1f; dirt = roll = 0f; peek = props = flip = fol = false; matO = 0; cast = two = true; br = 0f;
             for (int i = 0; i < 3; i++) { paint[i] = paint2[i] = slot[i] = .5f; flash[i] = 0f; }
             for (int i = 0; i < 8; i++) lit[i] = 1f;
             return this;
@@ -311,7 +311,7 @@ final class Stage {
         boolean any = false;
         for (int i = 0; i < nItems && !any; i++) any = pool.get(i).peek;
         if (hasFol()) { frame(objFol); GLES30.glDisable(GLES30.GL_CULL_FACE); drawItems(objFol, false); GLES30.glEnable(GLES30.GL_CULL_FACE); }
-        if (any) { frame(objPeek); objPeek.f("uPeek", peek[0] * rw / W, rh - peek[1] * rh / H, peek[2] * rh / H, peek[3]); drawItems(objPeek, false); }
+        if (any) { frame(objPeek); objPeek.f("uPeek", peek[0] * rw / W, rh - peek[1] * rh / H, peek[2] * rh / H, peek[3]); GLES30.glDisable(GLES30.GL_CULL_FACE); drawItems(objPeek, false); GLES30.glEnable(GLES30.GL_CULL_FACE); }
     }
 
     private boolean mir; private final float[] vp0 = new float[16];
@@ -328,12 +328,13 @@ final class Stage {
 
     private void drawItems(Gfx.Prog p, boolean shadow) {
         int uN = p.u("uNode"), uS = p.u("uScale"), uI = p.u("uInst"), uP = p.u("uPaint"), uP2 = p.u("uPaint2"), uSl = p.u("uSlot"), uL = p.u("uLit"), uD = p.u("uDirt"), uC = p.u("uCond"), uF = p.u("uFlash"), uR = p.u("uRoll"), uM = p.u("uMatO");
-        boolean pk = p == objPeek, props = false, flip = false, fo = p == objFol || p == depthFol; int lastM = -1; if (!shadow) p.f("uCover", cover[0], cover[1], cover[2]);
+        boolean pk = p == objPeek, props = false, flip = false, fo = p == objFol || p == depthFol, cull = true, auto = !shadow && !pk && !fo; int lastM = -1; if (!shadow) p.f("uCover", cover[0], cover[1], cover[2]);
         for (int i = 0; i < nItems; i++) {
             Item t = pool.get(i);
             if (t.fol != fo || (shadow ? !t.cast || t.br > 0f && !shaded(t.bx, t.by, t.bz, t.br) : t.peek != pk && !fo)) continue;
             if (!shadow && t.br > 0f && !visible(t.bx, t.by, t.bz, t.br)) continue;
             if (t.flip != flip) { flip = t.flip; GLES30.glFrontFace(flip != mir ? GLES30.GL_CW : GLES30.GL_CCW); }
+            if (auto && t.two == cull) { cull = !cull; if (cull) GLES30.glEnable(GLES30.GL_CULL_FACE); else GLES30.glDisable(GLES30.GL_CULL_FACE); }
             GLES30.glBindVertexArray(t.m.vao);
             GLES30.glUniform4fv(uN, t.nNode * 3, t.node, 0);
             GLES30.glUniform1f(uS, t.m.scale); GLES30.glUniform1i(uI, t.inst ? 1 : 0);
@@ -351,6 +352,7 @@ final class Stage {
             else GLES30.glDrawElements(GLES30.GL_TRIANGLES, c, GLES30.GL_UNSIGNED_SHORT, t.first * 2);
         }
         if (flip) GLES30.glFrontFace(mir ? GLES30.GL_CW : GLES30.GL_CCW);
+        if (!cull) GLES30.glEnable(GLES30.GL_CULL_FACE);
         if (props) { bind(0, GLES30.GL_TEXTURE_2D_ARRAY, matA); bind(1, GLES30.GL_TEXTURE_2D_ARRAY, matN); bind(8, GLES30.GL_TEXTURE_2D, matM); }
     }
 

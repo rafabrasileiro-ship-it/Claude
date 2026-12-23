@@ -11,9 +11,9 @@ import java.util.Random;
 final class Props {
     /** Um tipo de adereço: malha, materiais e regra de distribuição. */
     static final class Kind {
-        final String name; final float s0, s1, dens, d0, d1, rad, h; int flags; int tint = 0xFFFFFF; float bright = 1f, met = 0f, cover = 0f; Gfx.Mesh m; int mat; float[] pos = new float[0]; int n;
+        final String name; final float s0, s1, dens, d0, d1, rad, h; int flags; int tint = 0xFFFFFF; float bright = 1f, met = 0f, cover = 0f; Gfx.Mesh m; int mat; float[] pos = new float[0]; int n; final boolean two;   // two: digitalização com partes abertas
         /** dens = tentativas por 100 m de pista; d0..d1 = distância ao eixo; rad, h = tamanho com escala 1. */
-        Kind(String name, float s0, float s1, float dens, float d0, float d1, float rad, float h, int flags) { this.name = name; this.s0 = s0; this.s1 = s1; this.dens = dens; this.d0 = d0; this.d1 = d1; this.rad = rad; this.h = h; this.flags = flags; }
+        Kind(String name, float s0, float s1, float dens, float d0, float d1, float rad, float h, int flags) { this.name = name; this.s0 = s0; this.s1 = s1; this.dens = dens; this.d0 = d0; this.d1 = d1; this.rad = rad; this.h = h; this.flags = flags; two = !(name.contains("boulder") || name.contains("cliff") || name.startsWith("rock") || name.contains("arrel") || name.startsWith("concrete") || name.equals("old_tyre")); }
         Kind c(int tint, float bright, float met, float cover) { this.tint = tint; this.bright = bright; this.met = met; this.cover = cover; return this; }
     }
     static final int UPRIGHT = 1, WET = 2, ANYWET = 4, CLUSTER = 8, FOL = 16, TILT = 32, FLATOK = 64;
@@ -33,7 +33,7 @@ final class Props {
                 k("pinheiro1", .8f, 1.35f, 13f, 20f, 105f, 1.8f, 9.5f, FOL | UPRIGHT).c(0xB4C8BC, .8f, 0f, .52f), k("pinheiro2", .7f, 1.3f, 13f, 18f, 105f, 1.5f, 7.2f, FOL | UPRIGHT).c(0xB4C8BC, .8f, 0f, .52f), k("boulder_01", 1.0f, 3.2f, 6f, 17f, 80f, .9f, 1f, ANYWET).c(0x8A94A4, .9f, 0f, 1f), k("rock_09", 9f, 20f, 7f, 16f, 60f, .07f, .035f, 0).c(0x9AA4B4, .9f, 0f, .8f),
                 k("namaqualand_cliff_02", .55f, .9f, 1.2f, 46f, 100f, 9f, 7f, 0).c(0x7A88A0, .55f, 0f, 1f), k("tree_stump_01", 1f, 1.6f, 2f, 17f, 50f, .8f, .57f, 0).c(0xC0C0C8, .9f, 0f, .8f), k("wooden_military_crate", 2.0f, 2.5f, 1.8f, 16.4f, 30f, .6f, .42f, UPRIGHT | CLUSTER).c(0xFFFFFF, 1f, 0f, .8f), k("Barrel_01", 1.5f, 1.6f, 2f, 16.2f, 30f, .4f, .9f, UPRIGHT | CLUSTER).c(0xFFFFFF, 1f, .4f, .8f)};
             case 3: return new Kind[]{
-                k("cipreste1", .85f, 1.3f, 8f, 19f, 100f, 1.6f, 9.5f, UPRIGHT | FOL | ANYWET).c(0x9A9080, .75f, 0f, .45f), k("cipreste2", .8f, 1.35f, 8f, 18f, 100f, 1.4f, 7.6f, UPRIGHT | FOL | ANYWET).c(0x9A9080, .75f, 0f, .45f), k("capim", .8f, 1.4f, 60f, 15.4f, 70f, .5f, 1.7f, FOL | UPRIGHT | ANYWET | CLUSTER).c(0xC8D0A0, .8f, 0f, 0f), k("root_cluster_01", 1.0f, 1.6f, 4f, 18f, 70f, 1.8f, 1.5f, ANYWET).c(0xB0A890, .8f, 0f, .5f),
+                k("cipreste1", .85f, 1.3f, 8f, 19f, 100f, 1.6f, 9.5f, UPRIGHT | FOL | ANYWET).c(0x9A9080, .75f, 0f, .45f), k("cipreste2", .8f, 1.35f, 8f, 18f, 100f, 1.4f, 7.6f, UPRIGHT | FOL | ANYWET).c(0x9A9080, .75f, 0f, .45f), k("capim", .8f, 1.4f, 60f, 15.4f, 70f, .5f, 1.7f, FOL | UPRIGHT | ANYWET | CLUSTER).c(0xC8D0A0, .8f, 0f, 0f), k("root_cluster_01", 1.0f, 1.6f, 4f, 18f, 70f, 1.6f, .7f, 0).c(0xB0A890, .8f, 0f, .5f),
                 k("rock_moss_set_01", .55f, .9f, 2.5f, 24f, 80f, 3.6f, 1.7f, 0).c(0xD0D0C0, .8f, 0f, .4f), k("tree_stump_01", 1.1f, 1.8f, 4f, 16.6f, 60f, .8f, .57f, 0).c(0xB0A890, .8f, 0f, .6f), k("dead_tree_trunk_02", 1.0f, 1.5f, 4f, 17.5f, 70f, 1.5f, 1f, ANYWET).c(0xA89C88, .8f, 0f, .6f), k("barrel_03", 1.5f, 1.6f, 3f, 16.2f, 40f, .4f, .9f, TILT | CLUSTER | ANYWET).c(0xD8E0A0, .9f, .3f, .2f), k("ocean_buoy", 1.3f, 1.5f, .8f, 20f, 60f, .6f, 2.6f, WET | UPRIGHT).c(0xFFFFFF, .9f, .1f, .2f)};
             case 4: return new Kind[]{
                 k("namaqualand_boulder_03", .8f, 2.0f, 6f, 17f, 90f, 1.4f, 1.45f, 0).c(0xFFE2C4, .95f, 0f, .35f), k("namaqualand_boulder_06", 1.2f, 3.4f, 7f, 16.6f, 80f, .6f, .64f, 0).c(0xFFE2C4, .95f, 0f, .35f), k("namaqualand_cliff_01", .9f, 1.9f, 2.0f, 30f, 100f, 4f, 4.8f, 0).c(0xFFD4B0, .9f, 0f, .3f), k("namaqualand_cliff_02", .6f, 1.0f, .8f, 46f, 105f, 9f, 7f, 0).c(0xFFD4B0, .9f, 0f, .3f),
@@ -55,12 +55,12 @@ final class Props {
     private void load() {
         ArrayList<String> tex = new ArrayList<>(); ByteBuffer u = Gfx.direct(Shaders.NMAT * 64); int m = 0;
         for (Kind q : ks) {
-            q.m = new Gfx.Mesh(s.fs, "p_" + q.name + ".bin"); q.mat = m; boolean fl = q.m.gStart != null && q.m.gStart.length > 1; boolean two = q.name.equals("quiver_tree_01") || q.name.equals("covered_car");
+            q.m = new Gfx.Mesh(s.fs, "p_" + q.name + ".bin"); q.mat = m; boolean fl = q.m.gStart != null && q.m.gStart.length > 1; boolean wall = q.name.startsWith("namaqualand_cliff"), two = wall || q.name.equals("quiver_tree_01") || q.name.equals("covered_car");
             for (int j = 0; j < (fl || two ? 2 : 1); j++) {
-                String n = fl ? (j == 0 ? "p_casca" : "p_folhas") : "p_" + q.name + (j == 0 ? "" : "2"); int l = tex.indexOf(n); if (l < 0) { l = tex.size(); tex.add(n); }
+                String n = fl ? (j == 0 ? "p_casca" : "p_folhas") : wall && j == 1 ? "p_rocha" : "p_" + q.name + (j == 0 ? "" : "2"); int l = tex.indexOf(n); if (l < 0) { l = tex.size(); tex.add(n); }
                 float b = q.bright; float[] c = {CarGL.lin(q.tint >> 16) / .62f * b, CarGL.lin(q.tint >> 8) / .62f * b, CarGL.lin(q.tint) / .62f * b};
                 // {cor, modo}, {camada, uv, relevo, rugosidade}, {metal, verniz, emissão, canal}, {+rugosidade, sujeira, cobertura, efeito 3}
-                float[] v = {c[0], c[1], c[2], 0, l, 1f / 64f, fl && j == 1 ? 0f : 1f, 1f, q.met, 0, 0, 0, 0, fl ? 0f : .8f, q.cover, 3};
+                float[] v = {c[0], c[1], c[2], 0, l, wall && j == 1 ? 1f / 8f : 1f / 64f, fl && j == 1 ? 0f : 1f, 1f, q.met, 0, 0, 0, 0, fl ? 0f : .8f, q.cover, 3};
                 u.position(m * 64); for (float x : v) u.putFloat(x); m++;
             }
         }
@@ -125,7 +125,7 @@ final class Props {
         }
     }
     private Stage.Item item(Kind q) {
-        Stage.Item a = s.add(q.m); a.inst = true; a.props = true; a.matO = q.mat; a.dirt = .30f; a.hgt = .5f / Math.max(.3f, q.s1); a.wear = 0f; float[] c = w.look.cover; a.paint2[0] = c[0]; a.paint2[1] = c[1]; a.paint2[2] = c[2]; return a;
+        Stage.Item a = s.add(q.m); a.inst = true; a.props = true; a.two = q.two; a.matO = q.mat; a.dirt = .30f; a.hgt = .5f / Math.max(.3f, q.s1); a.wear = 0f; float[] c = w.look.cover; a.paint2[0] = c[0]; a.paint2[1] = c[1]; a.paint2[2] = c[2]; return a;
     }
     float rnd() { return r.nextFloat(); }
 }
