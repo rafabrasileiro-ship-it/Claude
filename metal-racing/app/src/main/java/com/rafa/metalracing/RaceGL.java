@@ -203,7 +203,7 @@ final class RaceGL implements Stage.Extra {
     private final float[] li = new float[40 * 8]; private int nl;
     private void light(float x, float y, float z, float rad, float cr, float cg_, float cb, float pri) {
         if (nl >= 40 || !s.visible(x, y, z, rad)) return;
-        float lk = r.planet == 2 ? .42f : r.planet == 4 ? .62f : 1f; cr *= lk; cg_ *= lk; cb *= lk;   // neve e areia refletem demais
+        float lk = r.planet == 2 ? .30f : r.planet == 4 ? .62f : 1f; cr *= lk; cg_ *= lk; cb *= lk;   // neve e areia refletem demais
         int o = nl++ * 8; li[o] = x; li[o + 1] = y; li[o + 2] = z; li[o + 3] = rad; li[o + 4] = cr; li[o + 5] = cg_; li[o + 6] = cb;
         float dx = x - s.fx, dy = y - s.fy; li[o + 7] = pri / (1f + (dx * dx + dy * dy) * .0016f);
     }
@@ -355,6 +355,7 @@ final class RaceGL implements Stage.Extra {
     }
     private static int exhausts(Gfx.Mesh m) { int n = 0; for (int i = 0; i < m.nAnch; i++) if (m.aType[i] == 5) n++; return n; }
 
+    static final int FL = 0x90FFFF;   // na chama, o vermelho da cor é a força do brilho em volta
     /** Chama do nitro na ponta do escapamento em a3/d3; nas chaminés ela sobe e o vento a deita para trás conforme a velocidade. */
     private void flame(Car c, int i, float sz, float ups, boolean n2, float v, boolean loco) {
         float len = (2.6f + 1.6f * (float) Math.abs(Math.sin(time * 47f + i * 2.1f))) * (n2 ? 1.35f : 1f) * (ups > .5f ? 1f : 1f), wd = (.36f + .10f * sz) * (n2 ? 1.25f : 1f) * (loco ? 1.5f : 1f), seed = (i * .37f) % 1f, k = n2 ? 1f : 0f;
@@ -364,16 +365,16 @@ final class RaceGL implements Stage.Extra {
                 cv[j * 3] = px; cv[j * 3 + 1] = py; cv[j * 3 + 2] = pz; float ph = bend * (float) Math.pow((j + .5f) / M, .9f), a = (float) Math.sin(ph), b = (float) Math.cos(ph);
                 px += (cg.U[0] * b - cs * a) * d; py += (cg.U[1] * b - sn * a) * d; pz += (cg.U[2] * b - tz * a) * d;
             }
-            fx.curve(Fx.R_NITRO, cv, M, wd, 0xFFFFFF, 1f, seed, k, .5f);
-        } else fx.beam(Fx.R_NITRO, a3[0], a3[1], a3[2], d3[0], d3[1], d3[2], len, wd, 0xFFFFFF, 1f, seed, k, .5f);
+            fx.curve(Fx.R_NITRO, cv, M, wd, FL, 1f, seed, k, .5f);
+        } else fx.beam(Fx.R_NITRO, a3[0], a3[1], a3[2], d3[0], d3[1], d3[2], len, wd, FL, 1f, seed, k, .5f);
         for (int j = 0; j < ticks; j++) if (fx.r() < .5f) spark(a3[0], a3[1], a3[2], d3[0] * 14f + c.vx * .4f, d3[1] * 14f + c.vy * .4f, d3[2] * 14f + fx.rr() * 2f, .22f, .035f, n2 ? 0xFFB040 : 0x8FD0FF, 3f);
         float g = .75f + .25f * (float) Math.sin(time * 61f + i); if (n2) light(a3[0] + d3[0] * 1.6f, a3[1] + d3[1] * 1.6f, a3[2] + d3[2] * 1.6f + .4f, 10f, 5.2f * g, 2.3f * g, .5f * g, 16f); else light(a3[0] + d3[0] * 1.6f, a3[1] + d3[1] * 1.6f, a3[2] + d3[2] * 1.6f + .4f, 9f, .7f * g, 1.9f * g, 5f * g, 15f);
     }
     /** Pós-combustão do caça: sempre acesa, enorme com nitro. */
     private void burner(Car c, int i, float sz, boolean nit, boolean n2, float v) {
         float len = (nit ? n2 ? 12f : 9f : 1.6f + Math.min(2f, .04f * v)) * (.85f + .3f * (float) Math.abs(Math.sin(time * 40f + i))), wd = nit ? .95f * (n2 ? 1.15f : 1f) : .62f;
-        if (nit && !n2) { fx.beam(Fx.R_FLAME, a3[0], a3[1], a3[2], d3[0], d3[1], d3[2], len, wd, 0xFFFFFF, 1f, i * .3f, 0f, .4f); fx.beam(Fx.R_NITRO, a3[0], a3[1], a3[2], d3[0], d3[1], d3[2], len * .6f, wd * .6f, 0xFFFFFF, .8f, i * .3f, 0f, .4f); }
-        else fx.beam(Fx.R_NITRO, a3[0], a3[1], a3[2], d3[0], d3[1], d3[2], len, wd, 0xFFFFFF, nit ? 1f : .85f, i * .3f, n2 ? 1f : 0f, .4f);
+        if (mode == 1) len *= nit ? .5f : .8f;   // visto por trás, um jato comprido taparia a pista
+        fx.beam(Fx.R_NITRO, a3[0], a3[1], a3[2], d3[0], d3[1], d3[2], len, wd, nit ? 0x48FFFF : FL, nit ? 1f : .85f, i * .3f, nit ? n2 ? 1f : .5f : 0f, .4f);
         float g = (nit ? 1f : .22f) * (.8f + .2f * (float) Math.sin(time * 50f + i)); light(a3[0] + d3[0] * 2f, a3[1] + d3[1] * 2f, a3[2] + .5f, nit ? 13f : 7f, nit ? 6f * g : 1.4f * g, nit ? 2.9f * g : 2.6f * g, nit ? .8f * g : 6f * g, nit ? 17f : 5f);
         if (nit) for (int j = 0; j < ticks; j++) if (fx.r() < .6f) spark(a3[0] + d3[0] * len * .5f, a3[1] + d3[1] * len * .5f, a3[2], d3[0] * 18f + c.vx * .3f + fx.rr() * 2f, d3[1] * 18f + c.vy * .3f + fx.rr() * 2f, fx.rr() * 2f, .35f, .05f, 0xFFA030, 2f);
     }
@@ -440,7 +441,7 @@ final class RaceGL implements Stage.Extra {
             int k = t.pkIdx[i], ty = t.pkType[i]; float x = t.px[k] + t.nx[k] * t.pkOff[i], y = t.py[k] + t.ny[k] * t.pkOff[i], z = t.kind == 3 ? t.rampZ[k] : Math.max(0f, t.groundZ(at(k, t.pkOff[i])));
             if (!s.visible(x, y, z + 1f, 3f)) continue;
             float bob = .55f + .22f * (float) Math.sin(time * 3f + i), sz = 2.35f; Stage.Item it = s.add(cg.mesh(ty == 0 ? "w_grana" : ty == 1 ? "w_reparo" : "w_municao"));
-            it.place(0, x, y, z + bob, time * 1.5f + i, sz); it.bx = x; it.by = y; it.bz = z + 1.5f; it.br = 3f; it.dirt = 0f; it.wear = .05f; float g = .10f + .05f * (float) Math.sin(time * 4f + i); int c = PICK[ty]; it.flash[0] = (c >> 16 & 255) / 255f * g; it.flash[1] = (c >> 8 & 255) / 255f * g; it.flash[2] = (c & 255) / 255f * g;
+            it.place(0, x, y, z + bob, time * 1.5f + i, sz); it.bx = x; it.by = y; it.bz = z + 1.5f; it.br = 3f; it.dirt = 0f; it.wear = .05f; float g = .22f + .10f * (float) Math.sin(time * 4f + i); int c = PICK[ty]; it.flash[0] = (c >> 16 & 255) / 255f * g; it.flash[1] = (c >> 8 & 255) / 255f * g; it.flash[2] = (c & 255) / 255f * g;
             float p = (time * .8f + i * .37f) % 1f; fx.now(Fx.RING, x, y, z + .06f, 1.9f, 0f, c, .85f, .6f); fx.now(Fx.RING, x, y, z + .07f, .8f + 1.6f * p, 0f, c, .7f * (1f - p), .5f); fx.now(Fx.GLOW, x, y, z + bob + .8f, 2.6f, 0f, c, .16f, 1f);
         }
     }

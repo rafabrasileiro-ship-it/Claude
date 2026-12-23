@@ -146,7 +146,7 @@ final class Fx {
         float fx = s.Fw[0], fy = s.Fw[1], fz = s.Fw[2], o = s.fx * fx + s.fy * fy + s.fz * fz;
         java.util.Arrays.fill(head, 0);
         for (int i = 0; i < n; i++) {   // fumaça: do mais longe ao mais perto (ordenação por faixas de profundidade)
-            if (wait[i] > 0f || type[i] != SMOKE && type[i] != BOOM && type[i] != CHIP) continue;
+            if (wait[i] > 0f || type[i] != SMOKE && type[i] != BOOM && type[i] != CHIP && type[i] != FIRE) continue;
             if (!s.visible(x[i], y[i], z[i], Math.max(s0[i], s1[i]) * 1.5f)) continue;
             int k = Math.max(0, Math.min(255, (int) (128f - (x[i] * fx + y[i] * fy + z[i] * fz - o) * 2.2f))); key[m] = i; idx[m++] = k; head[k + 1]++;
         }

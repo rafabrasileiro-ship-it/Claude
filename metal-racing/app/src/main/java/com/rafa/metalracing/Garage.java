@@ -108,7 +108,7 @@ final class Garage implements Stage.Extra {
                 float ex = s.eye[0] - a3[0], ey = s.eye[1] - a3[1], ez = s.eye[2] - a3[2], l = (float) Math.sqrt(ex * ex + ey * ey + ez * ez), f = (d3[0] * ex + d3[1] * ey + d3[2] * ez) / l;
                 if (f > .2f) { f = (f - .2f) / .8f; fx.now(Fx.GLOW, a3[0] + d3[0] * .12f, a3[1] + d3[1] * .12f, a3[2], .55f + .5f * f, 0f, 0xFFF0D8, .75f * f * f, 1f); }
             } else if (sh == Catalog.SH_LOCO && t == 7) for (int k = 0; k < ticks; k++) if (fx.r() < .16f) { int j = fx.emit(Fx.SMOKE, a3[0], a3[1], a3[2], .25f + fx.rr() * .15f, fx.rr() * .15f, 1.3f + fx.r() * .4f, 2.6f + fx.r(), .28f, 1.25f, 0x4A1C1917); fx.vr[j] = fx.rr() * .5f; }
-            else if (sh == Catalog.SH_JET && t == 5) fx.beam(Fx.R_NITRO, a3[0], a3[1], a3[2], d3[0], d3[1], d3[2], 1.1f + .15f * (float) Math.sin(time * 37f + i), .50f, 0xFFFFFF, .55f, i * .3f, 0f, .4f);
+            else if (sh == Catalog.SH_JET && t == 5) fx.beam(Fx.R_NITRO, a3[0], a3[1], a3[2], d3[0], d3[1], d3[2], 1.1f + .15f * (float) Math.sin(time * 37f + i), .50f, 0x60FFFF, .55f, i * .3f, 0f, .4f);
         }
     }
 

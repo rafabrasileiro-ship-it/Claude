@@ -151,8 +151,8 @@ final class CarGL {
         t.cast = shadow; t.heat = heat; t.dirt = dirt * .35f; t.hgt = .01f; t.wear = wear; t.soot = soot * .8f;
         float pul = .5f + .5f * (float) Math.sin(time * 5f);
         t.lit[1] = head; t.lit[2] = brake; int bk = (int) (time * 5f) & 3; t.lit[3] = bk < 2 ? 1.6f : .12f; t.lit[4] = bk < 2 ? .12f : 1.6f; t.lit[5] = nitro; t.lit[7] = .75f + .25f * pul;
-        if (blink) t.flash[0] = t.flash[1] = t.flash[2] = .55f;
-        if (emp) { float f = Math.random() < .5 ? .9f : .15f; t.flash[0] = .03f * f; t.flash[1] = .11f * f; t.flash[2] = .28f * f; }
+        if (blink) { t.flash[0] = .16f; t.flash[1] = .62f; t.flash[2] = 1.5f; }   // contorno de energia: o carro continua sólido
+        if (emp) { float f = Math.random() < .5 ? .9f : .15f; t.flash[0] = .05f * f; t.flash[1] = .22f * f; t.flash[2] = .60f * f; }
         t.bx = O[0] + U[0] * 2f; t.by = O[1] + U[1] * 2f; t.bz = O[2] + U[2] * 2f; t.br = 9.5f;
         return t;
     }
