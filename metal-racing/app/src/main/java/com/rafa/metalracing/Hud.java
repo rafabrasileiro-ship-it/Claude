@@ -35,7 +35,20 @@ final class Hud {
         // dano: as bordas da tela ficam vermelhas
         float v = Math.max(hurt * .75f, me.alive && hp < .25f && hp > 0f ? .22f + .14f * (float) Math.sin(g.now * 7) : 0f); if (v > .02f) { final int k = 0xFFFF1810, z = 0x00FF1810; float b = 58f; u.a = v * .62f; u.shade(u.L0, u.T0, b, u.B0 - u.T0, true, k, z); u.shade(u.R0 - b, u.T0, b, u.B0 - u.T0, true, z, k); u.shade(u.L0, u.T0, u.R0 - u.L0, b * .7f, false, k, z); u.shade(u.L0, u.B0 - b * .7f, u.R0 - u.L0, b * .7f, false, z, k); u.a = 1f; }
         u.a = show; if (show > .01f) panel(race, me, hp, kmh, dt);
-        u.a = 1f; messages(race, me, kmh);
+        u.a = 1f; messages(race, me, kmh); lesson(race, me, dt);
+    }
+    // primeira corrida: uma dica por vez, embaixo; passa quando o jogador faz o que ela pede ou depois de alguns segundos
+    private float learnT, learnK; private int learnCam;
+    private void lesson(Race race, Car me, float dt) {
+        if (save.learn >= Save.LESSONS || g.mode == 2 || race.phase != 1 || !me.alive || me.finished || me.inLoop || g.paused || race.track.globe) return;
+        if (learnT == 0f) { learnK = 0f; learnCam = save.cam; } learnT += dt; if (learnT < .8f) return;
+        String s; int ic; boolean ok, skip = false; switch (save.learn) {
+            case 0: s = (save.control == 1 ? "Arraste o direcional para virar" : save.control == 2 ? "Incline o aparelho para virar" : "Segure as setas para virar") + (g.gasAuto() ? ". O carro acelera sozinho." : " e o pedal para acelerar."); ic = Icon.STEER; if (Math.abs(me.steer) > .3f) learnK += dt; ok = learnK > 1f && learnT > 4f; break;
+            case 1: s = "Segure o gatilho para atirar em quem está à frente"; ic = Icon.GUN; skip = me.lo.weapon[Catalog.PRIMARY] < 0; if (me.sinceShot < .2f) learnK += dt; ok = learnK > .5f && learnT > 3f; break;
+            case 2: s = "Toque em NITRO para um impulso. Dois seguidos se somam."; ic = Icon.BOLT; skip = me.lo.weapon[3] != 0 || me.util < 1f && me.nitroT <= 0f; ok = me.nitroT > 0f; break;
+            default: s = "Toque na câmera, no alto à direita, para trocar a visão"; ic = Icon.CAMERA; skip = !g.shown(GameView.C_CAM); ok = save.cam != learnCam;
+        }
+        if (!skip) hint(s, 0xFFFFD36A, ic, 0f); if (skip || ok || learnT > 10f) { save.learn++; learnT = 0f; g.save.save(); }
     }
     private float show = 1f;
 
@@ -91,7 +104,7 @@ final class Hud {
     private void hint(String s, int color, int icon, float big) {
         float cx = u.W * .5f, l = 0f, r = u.W; for (int i = 0; i < GameView.C_PAUSE; i++) { RectF q = g.ctlR[i]; if (!g.shown(i) || q.bottom < g.H * .5f) continue; if (q.centerX() < cx * u.dp) l = Math.max(l, q.right / u.dp); else r = Math.min(r, q.left / u.dp); }
         android.graphics.Typeface f = big > 0f ? u.head : u.semi; float sz = big > 0f ? big : 14f, ex = icon >= 0 ? sz * 1.35f + 4f : 0f, gap = 2f * (Math.min(cx - l, r - cx) - 8f); u.tp.setTypeface(f); u.tp.setTextSize(sz); float need = u.tp.measureText(s) + ex + 27f, hw = Math.min(gap, 460f); boolean up = false;
-        if (need > gap) { if (big > 0f && need * .70f <= gap) { sz *= gap / need * .98f; ex = icon >= 0 ? sz * 1.35f + 4f : 0f; } else if (gap < 200f) { up = true; hw = Math.min(u.W - 16f, 420f); } }
+        if (need > gap) { if (big > 0f && need * .70f <= gap) { sz *= (gap - 31f) / (need - 31f) * .97f; ex = icon >= 0 ? sz * 1.35f + 4f : 0f; } else if (gap < 200f) { up = true; hw = Math.min(u.W - 16f, 420f); } }
         int n = u.wrap(s, hw - 26f - ex, sz, f, 3); float mx = 0f; for (int i = 0; i < n; i++) mx = Math.max(mx, u.tp.measureText(u.lines.get(i)));
         float w = mx + ex + 24f, lh = sz * (big > 0f ? 1.02f : 1.24f), h = n * lh + 9f, x = cx - w * .5f; if (up) for (int i = 0; i < GameView.C_PAUSE; i++) { RectF q = g.ctlR[i]; if (g.shown(i) && q.bottom > g.H * .5f && q.right / u.dp > x - 4f && q.left / u.dp < x + w + 4f) hintY = Math.min(hintY, q.top / u.dp - 5f); }   // não cabe entre os botões: sobe para logo acima dos que estão no caminho
         float y = hintY - h; u.c.drawPath(u.cut(x, y, w, h, 7f), u.fill(0xC4080A0D)); u.rect(x, y + 7f, 2.6f, h - 7f, color); if (icon >= 0) u.icon(icon, x + 11f + sz * .62f, y + h * .5f, sz * 1.25f, color);

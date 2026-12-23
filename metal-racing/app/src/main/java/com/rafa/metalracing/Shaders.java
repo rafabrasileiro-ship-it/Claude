@@ -24,7 +24,7 @@ final class Shaders {
       + " float a0=3.-2.*s,a1=1.+2.*s,u0=(2.-s)/a0-1.,u1=s/a1+1.,b0=3.-2.*t,b1=1.+2.*t,v0=(2.-t)/b0-1.,v1=t/b1+1.;\n"
       + " return (b0*(a0*shT(b,u0,v0,z)+a1*shT(b,u1,v0,z))+b1*(a0*shT(b,u0,v1,z)+a1*shT(b,u1,v1,z)))/16.;\n"
       + "#endif\n}\n"
-      + "float gEv=99.; vec3 lim(vec3 e){ return e*min(1.,gEv/max(max(e.r,e.g),max(e.b,1e-3))); }\n"   // teto do brilho refletido (as poças não devem estourar)
+      + "float gEv=99., gSp=1.25; vec3 lim(vec3 e){ return e*min(1.,gEv/max(max(e.r,e.g),max(e.b,1e-3))); }\n"   // teto do brilho refletido (as poças não devem estourar)
       + "float ggx(float nh,float a2){ float d=nh*nh*(a2-1.)+1.; return a2/(3.14159*d*d); }\n"
       // alb, rug = rugosidade, met = metal, ao, n = normal com relevo, g = normal da malha, coat = verniz, emi = emissão
       + "vec3 shade(vec3 alb,float rug,float met,float ao,vec3 n,vec3 g,float coat,vec3 emi,vec3 P,vec3 V,float sh){\n"
@@ -32,9 +32,9 @@ final class Shaders {
       + " vec3 f0=mix(vec3(.04),alb,met), df=alb*(1.-met); vec3 R=reflect(-V,n); float so=clamp(pow(nv+ao,exp2(-16.*rug-1.))-1.+ao,0.,1.)*mix(1.,smoothstep(-.35,.25,R.z),.7);\n"
       + " vec3 c=df*irr(n)*ao*uEnvK; vec3 ev=lim(textureLod(uEnv,R,max(rug*4.,log2(sqrt(qn)*es+1e-6))).rgb*uEnvK); c+=ev*envF(f0,rug,nv)*so;\n"
       + " float nl=max(dot(n,uSun),0.)*step(0.,dot(g,uSun)+.15); vec3 H=normalize(uSun+V); float nh=max(dot(n,H),0.), vh=max(dot(V,H),0.); float k=a*.5+.0001; float vis=.25/((nl*(1.-k)+k)*(nv*(1.-k)+k)); vec3 F=f0+(1.-f0)*pow(1.-vh,5.);\n"
-      + " vec3 sun=uSunC*(sh*nl); c+=sun*(df*.31831*3.14159+F*(ggx(nh,a2)*vis*3.14159));\n"
-      + " if(coat>.001){ float gv=max(dot(g,V),.02); float fc=(.04+.96*pow(1.-gv,5.))*coat; vec3 Rg=reflect(-V,g); float gs=mix(1.,smoothstep(-.35,.25,Rg.z),.6)*min(1.,ao*1.3); c=c*(1.-fc)+lim(textureLod(uEnv,Rg,max(.35,log2(sqrt(qg)*es+1e-6))).rgb*uEnvK)*fc*gs; float gh=max(dot(g,H),0.); c+=sun*(fc*min(ggx(gh,.0045+min(.1,.4*qg)),42.)*.8); }\n"
-      + " for(int i=0;i<uNL;i++){ vec3 l=uLp[i].xyz-P; float d2=dot(l,l); float q=1.-d2*uLp[i].w; if(q>0.){ l*=inversesqrt(d2+.01); float w=max(dot(n,l),0.)*q*q; vec3 h=normalize(l+V); c+=uLc[i].rgb*w*(df+F*ggx(max(dot(n,h),0.),max(a2,.004))*.25*(1.+coat)); } }\n"
+      + " vec3 sun=uSunC*(sh*nl); c+=sun*(df+min(F*(ggx(nh,a2)*vis*3.14159),vec3(gSp)));\n"
+      + " if(coat>.001){ float gv=max(dot(g,V),.02); float fc=(.04+.96*pow(1.-gv,5.))*coat; vec3 Rg=reflect(-V,g); float gs=mix(1.,smoothstep(-.35,.25,Rg.z),.6)*min(1.,ao*1.3); c=c*(1.-fc)+lim(textureLod(uEnv,Rg,max(.35,log2(sqrt(qg)*es+1e-6))).rgb*uEnvK)*fc*gs; float gh=max(dot(g,H),0.); c+=sun*min(fc*min(ggx(gh,.0045+min(.1,.4*qg)),42.)*.8,gSp); }\n"
+      + " for(int i=0;i<uNL;i++){ vec3 l=uLp[i].xyz-P; float d2=dot(l,l); float q=1.-d2*uLp[i].w; if(q>0.){ l*=inversesqrt(d2+.01); float w=max(dot(n,l),0.)*q*q; vec3 h=normalize(l+V); c+=uLc[i].rgb*w*(df/(1.+2.2*df.g)+F*ggx(max(dot(n,h),0.),max(a2,.004))*.25*(1.+coat)); } }\n"
       + " return c+emi; }\n"
       + "vec3 fog(vec3 c,vec3 P){ float d=length(uCam-P); float f=1.-exp(-max(0.,d-uFogP.x)*uFog.a); float h=exp(-max(0.,P.z-uFogP.y)*uFogP.z)*uFogP.w; if(h>.003) h*=.55+.9*texture(uNoise,P.xy*.011+vec2(uTime*.006,uTime*.003)).r; return mix(c,uFog.rgb,clamp(max(f,h),0.,.92)); }\n"
       + "vec4 tone(vec3 c){ c*=uExp; float m=max(c.r,max(c.g,c.b)); float b=clamp((m-1.15)*.30,0.,1.); c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14); return vec4(pow(clamp(c,0.,1.),vec3(.4545)),b); }\n"
@@ -98,8 +98,8 @@ final class Shaders {
         + "void lava(vec2 w,vec4 nl,vec4 nm,inout Sf f,float k){ vec2 q=w*.052+(N(w*.021+uTime*.004).rg-.5)*.3; float v=N(q).b, v2=N(w*.16+nl.rg*.15-uTime*.003).b; float cr=max((1.-smoothstep(0.,.30,v))*.95,(1.-smoothstep(0.,.20,v2))*.62); float h=cr*(.82+.25*sin(uTime*1.4+nl.r*24.))+smoothstep(.60,.86,nl.g)*.34; h=clamp(h,0.,1.10);\n"
         + " f.alb=mix(f.alb,vec3(.026,.019,.017)+nm.g*.022,k); f.rug=mix(f.rug,.78,k); f.met=0.; f.coat*=1.-k; f.emi+=k*(vec3(4.6,.62,.045)*h*h+vec3(3.4,2.3,.55)*pow(h,6.)); f.tn*=1.-k; }\n"
         + "void ice(vec2 w,vec4 nl,vec4 nm,vec4 nf,inout Sf f,float k){ vec3 V=normalize(uCam-vP); vec2 par=V.xy/max(V.z,.3), ww=vec2(dot(w,vec2(.92,.39)),dot(w,vec2(-.39,.92))); vec2 j=(Ns(w*.05).rg-.5)*1.6; float c1=N((w+j)*.034).b, c2=N((w+j*1.6)*.090+.3).b, c3=N((w-par*.7+j)*.050+.61).b, c4=N((w-par*1.3)*.150+.17).b; float cr=(1.-smoothstep(.01,.085,c1))+(1.-smoothstep(0.,.11,c2))*.42; float dp=(1.-smoothstep(.02,.20,c3))*.55+(1.-smoothstep(0.,.22,c4))*.24;\n"
-        + " float sm=Ns(vec2(ww.x*.016,ww.y*.045)).g*.62+Ns(ww*.045+.4).r*.30+nf.a*.08; float sn=smoothstep(.565,.615,sm); vec3 c=mix(vec3(.050,.115,.150),vec3(.115,.215,.260),clamp(nl.r*.9+nm.g*.5-.2,0.,1.))+vec3(.17,.23,.27)*dp; c=mix(c,vec3(.62,.72,.79),clamp(cr*.70,0.,1.)); c=mix(c,vec3(.80,.85,.91)*(.90+.2*nf.r),sn);\n"
-        + " f.alb=mix(f.alb,c,k); f.rug=mix(f.rug,mix(.10+.12*nf.g,.72,sn)+cr*.22,k); f.met=0.; f.coat=mix(f.coat,(1.-sn)*.55,k); f.tn*=1.-k; f.gr+=rel(normalize(vN),vP,sn*.05*k); f.ao=mix(f.ao,1.,k); }\n"
+        + " float sm=Ns(vec2(ww.x*.016,ww.y*.045)).g*.62+Ns(ww*.045+.4).r*.30+nf.a*.08; float sn=smoothstep(.565,.615,sm); vec3 c=mix(vec3(.050,.115,.150),vec3(.115,.215,.260),clamp(nl.r*.9+nm.g*.5-.2,0.,1.))+vec3(.17,.23,.27)*dp; c=mix(c,vec3(.62,.72,.79),clamp(cr*.70,0.,1.)); c=mix(c,vec3(.55,.60,.66)*(.62+.42*nf.r+.34*nm.g),sn);\n"
+        + " f.alb=mix(f.alb,c,k); f.rug=mix(f.rug,mix(.10+.12*nf.g,.72,sn)+cr*.22,k); f.met=0.; f.coat=mix(f.coat,(1.-sn)*.55,k); f.tn*=1.-k; f.gr+=rel(normalize(vN),vP,sn*(.045+.05*nf.a+.09*nm.r)*k); f.ao=mix(f.ao,mix(1.,.72+.35*nf.g,sn),k); }\n"
         + "void acid(vec2 w,vec4 nl,vec4 nm,inout Sf f,float k,float ed){ float a=Ns(w*.075+vec2(uTime*.018,-uTime*.012)).g, b=Ns(w*.16+vec2(-uTime*.02,uTime*.016)+a*.1).r; float v=N(w*.13+a*.07+uTime*.004).b; float bb=smoothstep(.60,.90,v)*(.5+.5*sin(uTime*2.6+nl.r*40.+nm.r*20.)); float h=a*.6+b*.5, q=smoothstep(.40,.80,h); vec3 c=mix(vec3(.010,.055,.002),vec3(.13,.36,.012),q); c+=vec3(.30,.42,.10)*(ed*.55+bb*.40);\n"
         + " f.alb=mix(f.alb,c,k); f.rug=mix(f.rug,.08+.5*ed,k); f.met=0.; f.coat=mix(f.coat,1.,k); f.tn*=1.-k; f.gr+=(wave(w*.075+vec2(uTime*.018,-uTime*.012),w*.16+vec2(-uTime*.02,uTime*.016))*.55+rel(normalize(vN),vP,bb*.05))*k; f.emi+=k*c*(.22+.55*q*q+bb*.6); }\n"
         + "void oil(vec2 w,vec4 nl,vec4 nm,inout Sf f,float k,float nv){ float th=nl.r*2.2+nm.g*.7+nv*1.1+uTime*.008; vec3 c=film(th); float ed=1.-abs(k*2.-1.); float ir=smoothstep(.52,.74,nm.r*.6+nl.g*.4)*.5+ed*.8; f.alb=mix(f.alb,vec3(.0065,.006,.0075)+c*c*.045*ir,k); f.rug=mix(f.rug,.05,k); f.met=mix(f.met,.0,k); f.coat=mix(f.coat,1.,k); f.tn*=1.-k*.96; f.ao=mix(f.ao,1.,k); }\n"
@@ -116,7 +116,7 @@ final class Shaders {
         + "void neon(vec2 w,vec4 nl,vec4 nm,inout Sf f,float k){ vec3 wv=wave(w*.09+uTime*.016,w.yx*.15-uTime*.019); vec2 q=abs(fract(w/6.)-.5); float gl=smoothstep(.485,.5,max(q.x,q.y)); f.alb=mix(f.alb,vec3(.008,.006,.016),k); f.rug=mix(f.rug,.24,k); f.met=0.; f.coat=mix(f.coat,.25,k); f.tn*=1.-k; f.gr+=wv*.22*k; f.emi+=k*gl*vec3(.10,.55,1.2)*(.4+.6*sin(uTime*.9+nl.r*18.+w.x*.05)); }\n"
         + "float hz(float x){ return smoothstep(.47,.53,abs(fract(x)*2.-1.)); }\n";
     static final String ROAD_F = GND
-        + "void main(){ gEv=1.5; vec3 g=normalize(vN), V=normalize(uCam-vP); vec2 w=vP.xy, wx=dFdx(w), wy=dFdy(w); float s=vS.x,d=vS.y,ed=abs(d); if(s>uLen*.5) s-=uLen;\n"
+        + "void main(){ gEv=1.5; gSp=.8; vec3 g=normalize(vN), V=normalize(uCam-vP); vec2 w=vP.xy, wx=dFdx(w), wy=dFdy(w); float s=vS.x,d=vS.y,ed=abs(d); if(s>uLen*.5) s-=uLen;\n"
         + " vec4 nl=N(w*.0137), nm=N(w*.071+vec2(.31,.77)), nf=N(w*.37); vec2 uv=w*uG[0].x; vec4 a=texture(uAlb,vec3(uv,0.)), t=texture(uNrm,vec3(uv,0.)); vec3 m=texture(uAlb,vec3(uv.yx*.23+.37,0.)).rgb;\n"
         + " Sf f; f.alb=a.rgb*uG[1].rgb*mix(vec3(1.),m*uG[1].a,.65)*(.80+.40*nl.g); f.rug=t.r; f.met=0.; f.ao=t.b; f.coat=0.; f.tn=vec2(t.a,t.g)*2.-1.; f.emi=vec3(0.); f.gr=vec3(0.);\n"
         // faixas de rodagem emborrachadas, remendos e juntas

@@ -67,7 +67,7 @@ final class AI {
 
         // armas
         c.aiThink -= dt;
-        if (c.aiThink > 0) return;
+        if (c.aiThink > 0 || r.time < 3f) return;   // trégua nos três primeiros segundos: todos saem do lugar antes do tiroteio
         c.aiThink = 0.12f;
         float fx = (float) Math.cos(c.yaw), fy = (float) Math.sin(c.yaw);
         Car front = null, back = null; float fd = 1e9f, bd = 1e9f;

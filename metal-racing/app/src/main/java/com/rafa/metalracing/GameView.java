@@ -456,7 +456,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     }
 
     /** Aceleração automática: opção das configurações, sempre ligada no multiplayer (sem botão de gás na tela). */
-    private boolean gasAuto() { return save.autoGas || mode == 2; }
+    boolean gasAuto() { return save.autoGas || mode == 2; }
 
     /** Tipo do som de derrapagem do carro do jogador: piso solto (lama, gelo, óleo), pneu pesado (diesel) ou asfalto. */
     private int skidKind() {
