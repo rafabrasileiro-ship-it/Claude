@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import { ExpoSpeechRecognitionModule } from 'expo-speech-recognition';
 
 export interface ListenHandlers {
@@ -11,12 +12,18 @@ export function asrAvailable(): boolean {
   try { return !!ExpoSpeechRecognitionModule.isRecognitionAvailable(); } catch { return false; }
 }
 
+/** No iPhone, ouvir o aluno deixa o som do aparelho em modo de medição, mais baixo. Terminou de ouvir, volta ao modo de tocar. */
+function backToPlayback() {
+  if (Platform.OS !== 'ios') return;
+  try { ExpoSpeechRecognitionModule.setCategoryIOS({ category: 'playback', categoryOptions: [], mode: 'default' }); } catch { /* fica como estava */ }
+}
+
 /** Reconhecimento de fala em inglês dos EUA (microfone). Retorna função para parar. */
 export async function listen(h: ListenHandlers, contextual: string[] = []): Promise<() => void> {
   const M = ExpoSpeechRecognitionModule;
   const subs: Sub[] = [];
   let uri: string | null = null; let finished = false;
-  const clean = () => subs.forEach((s) => { try { s.remove(); } catch { /* noop */ } });
+  const clean = () => { subs.forEach((s) => { try { s.remove(); } catch { /* noop */ } }); backToPlayback(); };
   const end = () => { if (finished) return; finished = true; clean(); h.onEnd(uri); };
   try {
     const perm = await M.requestPermissionsAsync();
