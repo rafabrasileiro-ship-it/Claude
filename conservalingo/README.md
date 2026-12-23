@@ -68,6 +68,13 @@ O português usa a voz pt-BR do aparelho.
 `assets/fonts/` traz Merriweather e Inter só com os caracteres usados (3,2 MB viraram 0,6 MB). Se um texto novo trouxer um
 caractere inédito, rode `python scripts/subset-fonts.py` (precisa de `fonttools`); `npm test` avisa quando faltar algum.
 
+## Respostas digitadas
+
+Escrita e ditado não cobram maiúscula, pontuação nem acento. Apóstrofo esquecido ("dont") e uma letra trocada
+("neighxor") passam, com um aviso que mostra a grafia certa. Trocar a palavra, o plural ou a pessoa do verbo
+("she work") conta como erro: o app sabe a diferença pela lista de palavras do curso, `src/data/vocab.json`.
+Depois de mudar textos em inglês, rode `npx tsx scripts/build-vocab.ts`; `npm test` avisa quando a lista envelhece.
+
 ## Dialeto do inglês
 
 Inglês padrão dos Estados Unidos (grafia e pronúncia). O validador barra grafia britânica e inglês arcaico, salvo em textos

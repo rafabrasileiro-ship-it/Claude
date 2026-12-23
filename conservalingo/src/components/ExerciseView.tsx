@@ -318,15 +318,15 @@ export default function ExerciseView({ ex, onDone, onSpeakScore, onPairs, asrAll
       ) : (
         <Animated.View style={[s.bar, { backgroundColor: checked ? colors.oliveSoft : colors.crimsonSoft, borderTopColor: checked ? '#B7D3BF' : '#E3B9C0', opacity: slide, transform: [{ translateY: slide.interpolate({ inputRange: [0, 1], outputRange: [46, 0] }) }] }]}>
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-            <Text style={[s.fbTitle, { flex: 1, color: checked ? colors.olive : colors.crimson }]}>{checked ? cheer : '🧭 Ajuste de Rota'}</Text>
+            <Text style={[s.fbTitle, { flex: 1, color: checked ? colors.olive : colors.crimson }]}>{checked ? (slip ? '✔ Isso mesmo!' : cheer) : '🧭 Ajuste de Rota'}</Text>
             {!checked && shields && <Text style={s.lost} accessibilityLabel="Menos um escudo">−1 🛡️</Text>}
           </View>
-          {slip && <P style={{ color: colors.ink }}>✍️ Só um detalhe de grafia: {slip.map((x, i) => <Text key={i} style={[{ fontFamily: fonts.sansBold }, !x.ok && s.miss]}>{x.w}{i < slip.length - 1 ? ' ' : ''}</Text>)}</P>}
+          {slip && <P style={{ color: colors.ink }}>✍️ Só um detalhe de grafia: <Marked words={slip} /></P>}
           {checked && ex.meaning ? <P style={{ color: colors.olive }}>{ex.meaning}</P> : null}
           {!checked && (
             <>
               <P style={{ color: colors.ink }}>{fix
-                ? fix.map((x, i) => <Text key={i} style={[{ fontFamily: fonts.sansBold }, !x.ok && s.miss]}>{x.w}{i < fix.length - 1 ? ' ' : ''}</Text>)
+                ? <Marked words={fix} />
                 : <Text style={{ fontFamily: fonts.sansBold }}>{ex.answer}</Text>}</P>
               {ex.explain ? <P style={{ color: colors.ink, fontSize: fs(13) }}>{ex.explain}</P> : null}
               <P style={{ color: colors.muted, fontSize: fs(12) }}>{fix?.some((x) => !x.ok) ? 'Em destaque, o que faltou. ' : ''}{reframe(ex.id)}</P>
@@ -337,6 +337,11 @@ export default function ExerciseView({ ex, onDone, onSpeakScore, onPairs, asrAll
       )}
     </View>
   );
+}
+
+/** Frase em negrito com as palavras de atenção sublinhadas. */
+function Marked({ words }: { words: { w: string; ok: boolean }[] }) {
+  return <Text style={{ fontFamily: fonts.sansBold }}>{words.map((x, i) => <Text key={i}>{i ? ' ' : ''}{x.ok ? x.w : <Text style={s.miss}>{x.w}</Text>}</Text>)}</Text>;
 }
 
 const s = StyleSheet.create({
