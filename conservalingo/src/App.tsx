@@ -96,7 +96,7 @@ function Shell() {
           : lesson.kind === 'ear' ? <Ear onExit={exit} />
           : lesson.kind === 'placement' ? <Placement onExit={exit} />
           : lesson.kind === 'reading' ? <Reading onExit={exit} />
-          : <LessonScreen key={JSON.stringify(lesson)} target={lesson} onExit={exit} />}
+          : <LessonScreen key={JSON.stringify(lesson)} target={lesson} onExit={exit} onStart={setLesson} />}
       </Page>
     );
   }

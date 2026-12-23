@@ -32,7 +32,7 @@ se a 🐢 sair mais lenta **e no mesmo tom** desde o primeiro toque, se o teclad
 | Teste de nivelamento adaptativo | `src/screens/Placement.tsx` |
 | Caderno de Campo: blocos com a força da memória, fonemas e provérbios | `src/screens/Caderno.tsx` |
 | Repetição espaçada FSRS v4.5 | `src/engine/srs.ts` |
-| Ofensiva, missões, Cofre Diário, Ligas, Talentos de Ouro, Escudos, Diploma por Era | `src/engine/game.ts`, `Honra.tsx`, `Diploma.tsx` |
+| Ofensiva, missões, Cofre Diário, Ligas, Talentos de Ouro, Escudos (sem eles, a lição oferece um treino curto que devolve um), Diploma por Era | `src/engine/game.ts`, `Honra.tsx`, `Diploma.tsx` |
 | Lembrete diário opcional (avisa só nos dias sem estudo) | `src/components/Reminder.tsx`, `src/engine/reminder.ts`, `notify.ts` |
 | Diploma como imagem para compartilhar (em perfil infantil, só com o PIN da família) | `src/screens/Diploma.tsx` |
 | Painel Familiar: PIN, perfis, metas, microfone por perfil, cópia do progresso em texto | `src/screens/Family.tsx`, `src/engine/backup.ts` |

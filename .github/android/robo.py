@@ -63,6 +63,22 @@ def keyboard():
     if not re.search("nputShown=true", sh("dumpsys input_method")): return None
     d = sh("dumpsys window InputMethod"); f = re.search(r"[ m][fF]rame=\[-?\d+,(-?\d+)\]", d); g = re.search(r"mGivenContentInsets=\[\d+,(\d+)\]", d)
     return int(f[1]) + int(g[1]) if f and g else 0
+def press(word, gap=0.06, erase=False):
+    """Escreve tocando nas teclas do teclado da tela, como uma pessoa, e devolve o que apareceu no campo. Com `erase`, apaga depois pela tecla ⌫."""
+    for _ in range(20):
+        if keyboard() is not None: break
+        time.sleep(0.5)
+    time.sleep(0.8); top = keyboard(); row = lambda k: top + (2016 - top) * k // 1000
+    keys = {c: (x + 108 * i, row(y)) for line, x, y in (("qwertyuiop", 54, 284), ("asdfghjkl", 108, 483), ("zxcvbnm", 216, 685)) for i, c in enumerate(line)}
+    touch = lambda points: sh(f"; sleep {gap}; ".join(f"input tap {x} {y}" for x, y in points))
+    touch([keys[c] for c in word.lower()]); time.sleep(0.8)
+    got = [t for t, b in nodes() if fold(t).startswith(word[0].lower()) and b[3] <= top and len(t) < 3 * len(word) and " " not in t]
+    if erase and got: touch([(993, row(685))] * len(got[0])); time.sleep(0.4)
+    return got[0] if got else ""
+def typing(word):
+    """Quatro vezes, uma devagar e três depressa: nenhuma letra pode sumir, dobrar ou trocar de lugar."""
+    got = [press(word, 0.5 if i == 0 else 0.06, erase=i < 3) for i in range(4)]; say("  escrito tocando nas teclas:", got)
+    if any(g.lower() != word.lower() for g in got): raise RuntimeError(f"toquei {'-'.join(word)} e o campo mostrou {got}")
 def above_keyboard(name, what):
     """O teclado abriu? O botão ficou acima dele?"""
     for _ in range(12):
@@ -158,9 +174,13 @@ adb("logcat", "-G", "8M"); adb("logcat", "-c")
 @step("primeira abertura e boas-vindas")
 def _():
     launch(); find("Vamos começar", wait=60); shot("01-ola")
-    tap("Vamos começar"); tap("Seu primeiro nome"); sh("input text Rafael"); above_keyboard("02-teclado", re.compile("^Continuar$", re.I)); back(); tap("Homem"); shot("02-quem")
+    tap("Vamos começar"); tap("Seu primeiro nome"); above_keyboard("02-teclado", re.compile("^Continuar$", re.I)); wrong = None
+    try: typing("Rafael")
+    except RuntimeError as e: wrong = e   # segue até o fim das boas-vindas e só então acusa
+    shot("02-nome"); back(); tap("Homem"); shot("02-quem")
     tap("Continuar"); reach(re.compile("Honrar minha família")); tap(re.compile("Honrar minha família")); shot("03-ancora"); tap("Continuar"); shot("04-meta"); tap("Continuar"); shot("05-inicio")
     tap(re.compile("Começar do zero")); find(re.compile("^Nível 1:")); shot("06-trilha")
+    if wrong: raise wrong
 
 @step("primeira lição com 🔊 e 🐢")
 def _():
@@ -221,12 +241,7 @@ def _():
         if any(field.search(t) for t, _ in seen): break
         if not guess(): scroll(500)
     shot("27-escrita"); tap(field); above_keyboard("27-escrita-teclado", re.compile("^Verificar$", re.I)); say("  tipo do teclado:", ", ".join(sorted(set(re.findall(r"inputType=0x\w+", sh("dumpsys input_method"))))))
-    top = keyboard(); row = top + (2016 - top) * 29 // 100   # fileira do "q": tocar nas teclas tem de escrever no campo
-    for x in (57, 273, 489, 705): sh(f"input tap {x} {row}"); time.sleep(0.3)
-    typed = next((t for t, _ in nodes() if re.fullmatch(r"[a-z]{2,6}", t)), ""); say("  escrito tocando nas teclas:", typed or "nada")
-    if len(typed) < 3: raise RuntimeError("tocar nas teclas não escreve no campo")
-    for _ in typed: sh("input keyevent 67")
-    sh("input text hello%sthere"); shot("27-escrita-digitada"); tap(re.compile("^Verificar$", re.I)); shot("27-escrita-corrigida", 1.5)
+    typing("neighbor"); shot("27-escrita-digitada"); tap(re.compile("^Verificar$", re.I)); shot("27-escrita-corrigida", 1.5)
     if keyboard() is not None: raise RuntimeError("o teclado ficou aberto sobre a correção")
     back()
 

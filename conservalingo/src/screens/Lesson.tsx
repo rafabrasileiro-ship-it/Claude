@@ -33,14 +33,15 @@ type Phase = 'intro' | 'story' | 'station' | 'quiz' | 'done' | 'future' | 'faile
 const MOOD: Record<string, BentoMood> = { fundamento: 'orgulhoso', construcao: 'pensativo', escuta: 'pensativo', dialogo: 'incentivador', fala: 'incentivador',
   escrita: 'pensativo', intercalacao: 'alerta', cronica: 'saudacao', revisao: 'alerta', checkpoint: 'saudacao' };
 
-export default function LessonScreen({ target, onExit }: { target: LessonRef; onExit: () => void }) {
+type Props = { target: LessonRef; onExit: () => void; onStart: (r: LessonRef) => void };
+export default function LessonScreen({ target, onExit, onStart }: Props) {
   if (target.kind === 'lesson' && levelContent(target.levelId)?.lessons[target.slot - 1]?.type === 'cronica') {
     return <ChronicleScreen levelId={target.levelId} onExit={onExit} />;
   }
-  return <Session target={target} onExit={onExit} />;
+  return <Session target={target} onExit={onExit} onStart={onStart} />;
 }
 
-function Session({ target, onExit }: { target: LessonRef; onExit: () => void }) {
+function Session({ target, onExit, onStart }: Props) {
   const { state, profile, updateProfile } = useStore();
   const [offer] = useState(state.reminder === undefined && !profile.isChild && Object.keys(profile.completed).length > 0); // convite do lembrete: uma vez, a partir da 2ª lição
   const rnd = useMemo(() => mulberry32(Date.now() & 0xffffff), []);
@@ -73,14 +74,7 @@ function Session({ target, onExit }: { target: LessonRef; onExit: () => void }) 
 
   if (!queue.length) return <Empty onExit={onExit} phon={meta.type === 'phon'} />;
   if (!recovery && profile.shields.count === 0 && (phase === 'quiz' || phase === 'intro')) {
-    return (
-      <Center>
-        <Bento mood="alerta" size={110} />
-        <H1 style={{ textAlign: 'center' }}>Sem Escudos de Atenção</H1>
-        <P style={{ textAlign: 'center' }}>Os escudos se recuperam com o tempo (1 a cada 30 min) ou com o Treino de Revisão & Pronúncia na Trilha.</P>
-        <Btn title="Voltar" onPress={onExit} />
-      </Center>
-    );
+    return <NoShields title="Sem Escudos de Atenção" text="Eles voltam sozinhos: 1 a cada 30 minutos. Ou faça agora um treino curto e ganhe um na hora." onStart={onStart} onExit={onExit} />;
   }
 
   const onAnswer = (ex: Exercise, correct: boolean) => {
@@ -131,14 +125,7 @@ function Session({ target, onExit }: { target: LessonRef; onExit: () => void }) 
   if (phase === 'station' && lv) return <Station listening={lv.listening} onStart={() => setPhase('quiz')} onExit={onExit} />;
 
   if (phase === 'failed') {
-    return (
-      <Center>
-        <Bento mood="alerta" size={110} />
-        <H1 style={{ textAlign: 'center' }}>Escudos esgotados</H1>
-        <P style={{ textAlign: 'center' }}>Ajuste de Rota: estude com calma e atenção. Volte quando os escudos se recuperarem, ou faça o Treino de Revisão & Pronúncia.</P>
-        <Btn title="Voltar" onPress={onExit} />
-      </Center>
-    );
+    return <NoShields title="Escudos esgotados" text="Ajuste de Rota: respire e estude com calma. Os escudos voltam 1 a cada 30 minutos, ou agora mesmo, com um treino curto." onStart={onStart} onExit={onExit} />;
   }
 
   if (phase === 'future' && lv) {
@@ -236,6 +223,22 @@ function WaxSeal() {
       <View style={s.seal}><Text style={s.sealT}>✦</Text><Text style={s.sealS}>100%</Text></View>
       <Text style={{ fontFamily: fonts.sansBold, color: colors.gold, fontSize: fs(13), letterSpacing: 1 }}>SELO DE CERA DOURADO</Text>
     </View>
+  );
+}
+
+/** Acabaram os escudos: em vez de só mandar esperar, oferece ali mesmo o treino que devolve um (revisão, se algo venceu; senão, os pares). */
+function NoShields({ title, text, onStart, onExit }: { title: string; text: string; onStart: (r: LessonRef) => void; onExit: () => void }) {
+  const { profile } = useStore();
+  return (
+    <Center>
+      <Bento mood="alerta" size={110} />
+      <H1 style={{ textAlign: 'center' }}>{title}</H1>
+      <P style={{ textAlign: 'center' }}>{text}</P>
+      <View style={{ alignSelf: 'stretch', gap: space.sm }}>
+        <Btn kind="gold" title="Treinar e ganhar 1 🛡️" onPress={() => onStart({ kind: buildPractice(profile, Math.random).length ? 'practice' : 'pairs' })} />
+        <Btn kind="ghost" title="Voltar" onPress={onExit} />
+      </View>
+    </Center>
   );
 }
 
