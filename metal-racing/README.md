@@ -103,6 +103,7 @@ pneus, freios, aerodinâmica, blindagem, 4 compartimentos de arma e **Pista de t
 - **Estatísticas recalculadas**: cinco características de 0 a 100 (velocidade, aceleração, controle, blindagem e terreno) e exatamente 200 pontos iniciais por veículo. A física da corrida passou a ser calculada a partir desses pontos, e as peças os aumentam.
 - **Duas câmeras** na corrida: a clássica e a de perseguição.
 - **Interface nova** em todas as telas: abertura, menu, campanha, garagem, oficina, sala, corrida, pausa, pódio e créditos, com ícones, letras e logotipo próprios.
+- **Rivais fáceis de reconhecer**: a primeira corrida já tem três modelos diferentes e, quando dois carros iguais se encontram na pista, o repetido corre pintado na cor do piloto.
 - **Corrida mais justa**: dicas na primeira corrida, trégua de 3 s antes do primeiro tiro dos adversários, impulso na faixa amarela até o pé do looping e do parafuso (os pesados não caem mais por falta de embalo) e F-14 com leme no ar para não voar por cima do muro.
 - **Tela inteira de verdade**: a interface não reserva mais o espaço das barras do Android quando elas estão escondidas.
 - **Pronto para a Play Store**: Android 16 (API 36) como alvo, ícone adaptativo, gesto de voltar do Android 13+, vibração, qualidade gráfica automática e pasta `loja/` com textos, imagens e guia de publicação.

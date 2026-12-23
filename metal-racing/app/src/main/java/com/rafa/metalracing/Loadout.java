@@ -44,7 +44,7 @@ final class Loadout {
         Loadout l = new Loadout();
         int lvl = Math.min(3, (planet + div + (seed % 2)) / 2);
         int[] pool = Catalog.BOT_POOL[Math.max(0, Math.min(5, planet))];
-        l.chassis = pool[Math.abs(seed * 3 + div * 2 + planet) % pool.length];
+        l.chassis = pool[(Math.abs(seed * 3 + div * 2 + planet) + (seed == 3 && pool.length == 6 ? 1 : 0)) % pool.length];   // com 6 modelos, os rivais 1 e 3 sairiam iguais
         if (Catalog.CHASSIS[l.chassis].unlock > planet) l.chassis = 0;
         for (int i = 0; i < 6; i++) l.part[i] = i == 2 ? (planet == 2 ? 2 : planet == 3 ? 3 : 0) : lvl;
         l.part[Catalog.ENGINE] = Math.min(Catalog.PARTS[Catalog.ENGINE].length - 1, (planet * 2 + div + seed % 2) / 2);
