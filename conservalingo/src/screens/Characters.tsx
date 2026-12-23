@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { Text } from '../components/Text';
 import { colors, fonts, radius, space, fs } from '../theme';
 import { Btn, Card, H1, P, TopBar } from '../components/ui';
@@ -31,12 +31,14 @@ function sampleOf(who: string): { en: string; pt: string; level: string } | unde
 
 function Member({ id, on, onPress, size }: { id: string; on: boolean; onPress: () => void; size: number }) {
   const talking = useSpeaking(id);
-  const p = people[id];
+  const p = people[id]; const long = Math.max(...p.name.split(' ').map((w) => w.length));
   return (
     <Pressable onPress={onPress} style={{ alignItems: 'center', gap: 2 }} accessibilityRole="button" accessibilityLabel={`Ouvir ${p.name}`}>
       <Portrait who={id} size={size} talking={talking} live={talking} mood={on && !talking ? 'happy' : 'calm'} ring={on ? colors.gold : '#fff'} />
-      <Text style={s.nm}>{p.name}</Text>
-      <Text style={s.age}>{/anos$/.test(p.label) ? p.label : ' '}</Text>
+      <View style={{ width: size + 24, marginHorizontal: -12 }}>
+        <Text style={[s.nm, { fontSize: Math.min(fs(12), (size + 20) / (long * 0.56)) }]}>{p.name}</Text>
+        {/anos$/.test(p.label) && <Text style={s.age}>{p.label}</Text>}
+      </View>
     </Pressable>
   );
 }
@@ -48,6 +50,7 @@ export default function Characters({ onClose }: { onClose: () => void }) {
   const { now, speak } = useKaraoke();
   const [who, setWho] = useState<string | null>(null);
   const [mood, setMood] = useState(5);
+  const k = Math.min(1, (useWindowDimensions().width - 80) / 280); // telas estreitas: rostos menores, todos dentro do cartão
   const me = avatarOf(profile);
   const faces = AVATARS[profile.isChild ? 'child' : 'adult'][profile.sex];
   const sample = useMemo(() => (who ? sampleOf(who) : undefined), [who]);
@@ -62,7 +65,7 @@ export default function Characters({ onClose }: { onClose: () => void }) {
           <Portrait who={me} size={150} mood="happy" outfit={profile.outfit} ring={colors.gold} />
           <Text style={s.big}>{profile.name}</Text>
           <View style={{ flexDirection: 'row', gap: 10 }}>
-            {faces.map((f) => <Pressable key={f} onPress={() => updateProfile((p) => ({ ...p, avatar: f }))} accessibilityRole="button" accessibilityLabel="Escolher este retrato" accessibilityState={{ selected: me === f }}><Portrait who={f} size={62} live={false} ring={me === f ? colors.gold : '#fff'} /></Pressable>)}
+            {faces.map((f) => <Pressable key={f} onPress={() => updateProfile((p) => ({ ...p, avatar: f }))} accessibilityRole="button" accessibilityLabel="Escolher este retrato" accessibilityState={{ selected: me === f }}><Portrait who={f} size={62 * k} live={false} ring={me === f ? colors.gold : '#fff'} /></Pressable>)}
           </View>
         </Card>
 
@@ -91,7 +94,7 @@ export default function Characters({ onClose }: { onClose: () => void }) {
           const ids = [f.id, f.spouse.id, ...f.children.map((c) => c.id)]; const mine = !!who && ids.includes(who);
           return (
             <Card key={f.id} style={{ gap: space.sm }}>
-              <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>{ids.map((id, i) => <Member key={id} id={id} on={who === id} onPress={() => hear(id)} size={i < 2 ? 76 : 64} />)}</View>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>{ids.map((id, i) => <Member key={id} id={id} on={who === id} onPress={() => hear(id)} size={(i < 2 ? 76 : 64) * k} />)}</View>
               {mine && sample && <View style={s.say}><Karaoke text={sample.en} now={now} style={s.sayT} /><Text style={s.sayP}>{sample.pt}</Text></View>}
               <Text style={s.prof}><Text style={s.b}>{f.name}</Text>, {low(f.profession)}, e <Text style={s.b}>{f.spouse.name}</Text>, {low(f.spouse.profession)}.</Text>
               <P style={{ fontSize: fs(13), color: colors.muted }}>{f.archetype}</P>
@@ -122,8 +125,8 @@ const s = StyleSheet.create({
   suitT: { fontFamily: fonts.sansBold, fontSize: fs(13), color: colors.navy, textAlign: 'center' },
   mini: { paddingVertical: 9, paddingHorizontal: 8 },
   using: { textAlign: 'center', paddingVertical: 11, fontFamily: fonts.sansBold, fontSize: fs(14), color: colors.olive },
-  nm: { fontFamily: fonts.sansBold, fontSize: fs(12), color: colors.navy },
-  age: { fontFamily: fonts.sans, fontSize: fs(10), color: colors.muted },
+  nm: { fontFamily: fonts.sansBold, color: colors.navy, textAlign: 'center' },
+  age: { fontFamily: fonts.sans, fontSize: fs(10), color: colors.muted, textAlign: 'center' },
   say: { backgroundColor: colors.navySoft, borderRadius: radius.md, padding: 12, gap: 2 },
   sayT: { fontFamily: fonts.sansBold, fontSize: fs(15), color: colors.navy },
   sayP: { fontFamily: fonts.sans, fontSize: fs(13), color: colors.muted },

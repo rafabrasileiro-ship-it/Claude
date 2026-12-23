@@ -57,7 +57,7 @@ export default function Family() {
         <H1>Painel Familiar</H1>
         {!typing && <P>Área dos pais: gerencie os perfis dos filhos, defina metas diárias e acompanhe o progresso. Ambiente blindado: sem chat com estranhos, sem anúncios e sem conteúdo ideológico.</P>}
         <P style={{ fontFamily: fonts.sansBold }}>{hasPin ? 'Digite o PIN dos pais' : 'Crie um PIN de 4 dígitos'}</P>
-        <TextInput value={pin} onChangeText={(t) => setPin(t.replace(/\D/g, '').slice(0, 4))} keyboardType="number-pad" secureTextEntry style={s.input} placeholder="••••" maxLength={4} returnKeyType="done" onSubmitEditing={enter} />
+        <TextInput value={pin} onChangeText={(t) => setPin(t.replace(/\D/g, '').slice(0, 4))} keyboardType="number-pad" secureTextEntry style={s.input} placeholder="____" placeholderTextColor={colors.muted} accessibilityLabel="PIN dos pais" maxLength={4} returnKeyType="done" onSubmitEditing={enter} />
         {!!msg && <Text style={{ color: colors.crimson }}>{msg}</Text>}
         <Btn title={hasPin ? 'Entrar' : 'Criar PIN'} disabled={pin.length !== 4} onPress={enter} />
       </ScrollView>

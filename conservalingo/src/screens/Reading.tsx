@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { Text } from '../components/Text';
 import { colors, fixed, fonts, fs, radius, space } from '../theme';
 import { Btn, Card, H1, P, ProgressBar, TopBar } from '../components/ui';
@@ -21,14 +21,14 @@ import { fx } from '../engine/fx';
 import type { Exercise, ReadingText } from '../types';
 
 const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1'];
-/** Letra da capa conforme a palavra mais longa do título, para nenhuma palavra quebrar no meio. */
-const titleSize = (t: string) => { const n = Math.max(...t.split(/\s+/).map((w) => w.length)); return n >= 10 ? 17 : n >= 8 ? 18 : fixed(15); };
+/** Letra da capa conforme a palavra mais longa do título e a largura livre da capa, para nenhuma palavra quebrar no meio. */
+const titleSize = (t: string, room: number) => { const n = Math.max(...t.split(/\s+/).map((w) => w.length)); return Math.min(n >= 10 ? 17 : n >= 8 ? 18 : fixed(15), room / (n * 0.6)); };
 const COVERS = [['#1F3F77', '#132A52'], ['#8E2A33', '#611820'], ['#2B6B43', '#184329'], ['#6B4380', '#482A58'], ['#8A5A1C', '#5F3C0E'], ['#1F6B75', '#11464D']];
 
 /** Biblioteca Clássica: textos curtos que atravessaram os séculos, lidos em voz alta por um personagem, frase a frase. */
 export default function Reading({ onExit }: { onExit: () => void }) {
   const { profile, updateProfile } = useStore();
-  const [openId, setOpenId] = useState<string | null>(null);
+  const [openId, setOpenId] = useState<string | null>(null); const room = (useWindowDimensions().width - 60) / 2 - 42;
   const [buy, setBuy] = useState<ReadingText | null>(null);
   useEffect(() => { preload('library'); }, []);
   const open = readings.find((r) => r.id === openId);
@@ -58,7 +58,7 @@ export default function Reading({ onExit }: { onExit: () => void }) {
                       <View style={[s.cover, { backgroundColor: bg, borderLeftColor: edge }, pressed && { transform: [{ translateY: -4 }] }]}>
                         <View style={s.frame}>
                           <View style={s.coverTop}><Text style={{ fontSize: fs(24) }}>{r.icon}</Text><Text style={s.cefr}>{CEFR[r.level - 1]}</Text></View>
-                          <Text style={[s.coverT, { fontSize: titleSize(r.title), lineHeight: titleSize(r.title) * 1.2 }]} numberOfLines={4}>{r.title}</Text>
+                          <Text style={[s.coverT, { fontSize: titleSize(r.title, room), lineHeight: titleSize(r.title, room) * 1.2 }]} numberOfLines={4}>{r.title}</Text>
                           <Text style={s.coverA} numberOfLines={2}>{r.author}</Text>
                           <Text style={s.coverS}>{st ? '⭐'.repeat(st) : ok ? 'Abrir ›' : `🔒 ${r.cost} 🪙`}</Text>
                         </View>

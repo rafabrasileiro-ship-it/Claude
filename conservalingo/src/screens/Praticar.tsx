@@ -61,7 +61,7 @@ export default function Praticar({ onStart }: { onStart: (r: LessonRef) => void 
               <View style={[s.tile, { flexGrow: 1, backgroundColor: t.bg, borderBottomColor: t.edge }, pressed && { borderBottomWidth: 2, marginTop: 4 }]}>
                 <Text style={{ fontSize: fs(30) }}>{t.icon}</Text>
                 <Text style={s.tileT} numberOfLines={2}>{t.title}</Text>
-                <Text style={s.tileS} numberOfLines={1} adjustsFontSizeToFit>{t.sub}</Text>
+                <Text style={s.tileS} numberOfLines={2}>{t.sub}</Text>
               </View>
             )}
           </Pressable>

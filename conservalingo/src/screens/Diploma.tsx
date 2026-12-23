@@ -51,7 +51,7 @@ export default function Diploma({ era, profile, onClose }: { era: number; profil
         {ask && (/* no alto da tela, onde o teclado nunca cobre */
           <View style={{ gap: space.sm }}>
             <Text style={s.tip}>Chame um responsável: para enviar, é preciso o PIN da família.</Text>
-            <TextInput value={pin} onChangeText={typePin} keyboardType="number-pad" secureTextEntry autoFocus maxLength={4} placeholder="••••" placeholderTextColor={colors.muted} style={s.pin} accessibilityLabel="PIN da família" />
+            <TextInput value={pin} onChangeText={typePin} keyboardType="number-pad" secureTextEntry autoFocus maxLength={4} placeholder="____" placeholderTextColor={colors.muted} style={s.pin} accessibilityLabel="PIN da família" />
             {wrong && <Text style={[s.tip, { color: colors.crimson }]}>PIN incorreto.</Text>}
           </View>
         )}

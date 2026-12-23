@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { View } from 'react-native';
+import { View, useWindowDimensions } from 'react-native';
 import { colors, space } from '../theme';
 import { Btn, Card, Center, H1, P, ProgressBar, TopBar } from '../components/ui';
 import ExerciseView from '../components/ExerciseView';
@@ -19,7 +19,7 @@ import type { Exercise } from '../types';
  * para que um chute de sorte não leve ninguém longe demais (cerca de 12 perguntas).
  */
 export default function Placement({ onExit }: { onExit: () => void }) {
-  const { profile, updateProfile } = useStore();
+  const { profile, updateProfile } = useStore(); const { width } = useWindowDimensions();
   const rnd = useMemo(() => mulberry32(Date.now() & 0xffffff), []);
   const steps = useMemo(placementSteps, []);
   const range = useRef(placementStart(steps.length));
@@ -75,7 +75,7 @@ export default function Placement({ onExit }: { onExit: () => void }) {
   const ex = queue[i];
   return (
     <View style={{ flex: 1 }}>
-      <TopBar onExit={onExit} title="Nivelamento" right={<View style={{ width: 130 }}><ProgressBar value={Math.min(0.97, asked / expected)} color={colors.gold} /></View>} />
+      <TopBar onExit={onExit} title="Nivelamento" right={<View style={{ width: Math.min(130, width * 0.3) }}><ProgressBar value={Math.min(0.97, asked / expected)} color={colors.gold} /></View>} />
       {ex && <ExerciseView key={ex.id} ex={ex} onDone={answer} asrAllowed={false} me={avatarOf(profile)} shields={false} />}
     </View>
   );

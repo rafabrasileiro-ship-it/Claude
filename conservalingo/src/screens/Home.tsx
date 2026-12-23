@@ -44,6 +44,11 @@ function buildRows(): Row[] {
 }
 const ROWS = buildRows();
 const OFFS = ROWS.reduce<number[]>((acc, r, i) => { acc.push(i === 0 ? 0 : acc[i - 1] + H[ROWS[i - 1].type]); return acc; }, []);
+/** Linha que fica no alto para o nível atual aparecer inteiro: até duas acima dele, conforme a altura livre da tela (letra e zoom grandes deixam pouca). */
+export function topRow(cur: number, height: number): number {
+  const end = OFFS[cur] + H.level;
+  return [cur - 2, cur - 1].find((i) => i >= 0 && end - OFFS[i] <= height) ?? cur;
+}
 const names = (ids: string[]) => ids.slice(0, 4).map((c) => people[c]?.name).join(', ').replace(/, ([^,]*)$/, ' e $1') + (ids.length > 4 ? ' e todos os núcleos' : '');
 
 /** Mapa Vertical Interativo (Caminho da Virtude): 5 Eras, 130 níveis. */
@@ -57,7 +62,8 @@ export default function Home({ onOpenLevel, onStart }: { onOpenLevel: (levelId: 
   const today = lessonsToday(profile);
   const goal = profile.goal ?? 2;
   const vault = vaultAvailable(profile);
-  const initial = useMemo(() => Math.max(0, curIndex - 2), []);
+  const [viewH, setViewH] = useState(0); // altura livre da trilha, medida antes de montar a lista
+  const initial = useMemo(() => topRow(curIndex, viewH), [viewH > 0]);
   const { width } = useWindowDimensions();
   const half = (width - space.md * 2) / 2; // centro da trilha
   const [scrollY, setScrollY] = useState(0);
@@ -157,7 +163,8 @@ export default function Home({ onOpenLevel, onStart }: { onOpenLevel: (levelId: 
         )}
       </View>
       {vault && <Text style={s.vault}>🔐 Cofre Diário do Tio Bento liberado! Abra na aba Honra.</Text>}
-      <FlatList
+      <View style={{ flex: 1 }} onLayout={(e) => setViewH(e.nativeEvent.layout.height)}>
+      {viewH > 0 && <FlatList
         ref={list}
         data={ROWS}
         keyExtractor={(r, i) => (r.type === 'level' ? r.level.id : `${r.type}${i}`)}
@@ -170,8 +177,9 @@ export default function Home({ onOpenLevel, onStart }: { onOpenLevel: (levelId: 
         onScroll={(e) => setScrollY(e.nativeEvent.contentOffset.y)}
         scrollEventThrottle={200}
         contentContainerStyle={{ paddingHorizontal: space.md, paddingBottom: 90 }}
-      />
-      {farFromCurrent && <Pressable style={s.fab} onPress={() => list.current?.scrollToIndex({ index: Math.max(0, curIndex - 1), animated: true })} accessibilityRole="button" accessibilityLabel="Ir para o nível atual">
+      />}
+      </View>
+      {farFromCurrent && <Pressable style={s.fab} onPress={() => list.current?.scrollToIndex({ index: topRow(curIndex, viewH), animated: true })} accessibilityRole="button" accessibilityLabel="Ir para o nível atual">
         <Text style={s.fabT}>📍 Nível {cur.n}</Text>
       </Pressable>}
     </View>

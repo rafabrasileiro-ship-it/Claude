@@ -371,7 +371,7 @@ const s = StyleSheet.create({
   hear: { alignSelf: 'center', backgroundColor: colors.navySoft, borderRadius: 20, paddingVertical: 10, paddingHorizontal: 18 },
   hearT: { fontFamily: fonts.sansBold, fontSize: fs(15), color: colors.cobalt, textAlign: 'center' },
   input: { borderWidth: 2, borderColor: colors.line, borderRadius: radius.lg, padding: space.md, minHeight: 90, fontFamily: fonts.sansMedium, fontSize: fs(18), color: colors.ink, backgroundColor: '#fff', textAlignVertical: 'top' },
-  speaker: { width: 88, height: 78, borderRadius: radius.lg, backgroundColor: colors.navySoft, borderWidth: 2, borderColor: colors.navy, borderBottomWidth: 5, alignItems: 'center', justifyContent: 'center' },
+  speaker: { width: 88, flexShrink: 1, height: 78, borderRadius: radius.lg, backgroundColor: colors.navySoft, borderWidth: 2, borderColor: colors.navy, borderBottomWidth: 5, alignItems: 'center', justifyContent: 'center' },
   turtle: { backgroundColor: colors.goldSoft, borderColor: colors.gold },
   opt: { padding: space.md, borderRadius: radius.lg, borderWidth: 2, borderBottomWidth: 5, borderColor: colors.line, backgroundColor: '#fff' },
   optSel: { borderColor: colors.cobalt, backgroundColor: colors.navySoft },
