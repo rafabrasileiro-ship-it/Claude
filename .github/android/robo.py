@@ -69,10 +69,9 @@ def keyboard():
     d = sh("dumpsys window InputMethod"); f = re.search(r"[ m][fF]rame=\[-?\d+,(-?\d+)\]", d); g = re.search(r"mGivenContentInsets=\[\d+,(\d+)\]", d)
     return int(f[1]) + int(g[1]) if f and g else 0
 def bar_height():
-    """Altura (px) da barra de botões do sistema; 0 se o Android não informar."""
-    w = re.search(r"Window\{[^}]*NavigationBar\d*\}:(.*?)(?=\n\s*Window #|\Z)", sh("dumpsys window windows"), re.S)
-    f = w and re.search(r"[ m][fF]rame=\[-?\d+,(-?\d+)\]\[-?\d+,(-?\d+)\]", w[1])
-    return int(f[2]) - int(f[1]) if f else 0
+    """Altura (px) da barra de botões que o sistema informa aos apps; 0 se não informar."""
+    seen = re.findall(r"type=(?:navigationBars|ITYPE_NAVIGATION_BAR)\b[^\n]*? frame=\[-?\d+, ?(-?\d+)\]\[-?\d+, ?(-?\d+)\]", sh("dumpsys window"))
+    return max((int(b) - int(a) for a, b in seen), default=0)
 def touch(keys, gap=0.06):
     """Toca nas teclas do teclado da tela (⌫ apaga), como uma pessoa. Devolve a altura em que o teclado começa."""
     for _ in range(20):
@@ -186,10 +185,9 @@ sh("wm size 1080x2160"); sh("wm density 480")            # 360 × 720 dp: o celu
 sh("cmd overlay enable com.android.internal.systemui.navbar.threebutton")  # barra com os três botões do sistema
 for k in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"): sh(f"settings put global {k} 0")
 sh("settings put system system_locales pt-BR"); sh("settings put secure show_ime_with_hard_keyboard 1"); time.sleep(3)
-for retry in range(4):   # às vezes a barra troca de botões e continua com a altura antiga (metade): mudar o zoom faz o sistema montá-la de novo
-    if retry: sh("wm density 470"); time.sleep(2); sh("wm density 480"); time.sleep(3)
-    bar = bar_height(); say("barra do sistema:", bar, "px")
-    if bar in (0, 144): break   # 48 dp
+for _ in range(4):   # às vezes a barra troca de botões e continua com a altura antiga (metade): mudar o zoom depois da troca faz o sistema montá-la de novo
+    sh("wm density 470"); time.sleep(2); sh("wm density 480"); time.sleep(3); bar = bar_height(); say("barra do sistema:", bar, "px")
+    if bar == 144: break   # 48 dp
 say("Android", sh("getprop ro.build.version.release").strip(), "API", sh("getprop ro.build.version.sdk").strip(), sh("getprop ro.product.cpu.abilist").strip())
 say("instalação:", adb("install", "-r", "-g", APK, timeout=300).strip()[-60:])
 for p in ("RECORD_AUDIO", "POST_NOTIFICATIONS"): sh(f"pm revoke {PKG} android.permission.{p}")   # o robô responde aos pedidos como uma pessoa
