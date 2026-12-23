@@ -81,7 +81,7 @@ export function newProfile(id: string, name: string, isChild: boolean, sex: 'M' 
     bestStreak: 0, league: { tier: 0, week: weekKey() },
     daily: { day: '', picked: [], c: {}, claimed: [] }, chests: [],
     gold: 0, guards: 0, phon: {}, proverbs: {}, vault: '', goal: 2, asr: true,
-    placed: 0, days: {}, radio: {}, best: { flash: 0, ear: 0 },
+    placed: 0, days: {}, radio: {}, books: {}, best: { flash: 0, ear: 0 },
   };
 }
 
@@ -98,7 +98,7 @@ export function migrateProfile(p: Profile): Profile {
     chests: (p.chests ?? []).filter((c) => /^L\d{3}-a\d$/.test(c)),
     gold: p.gold ?? 0, guards: p.guards ?? 0, phon: p.phon ?? {}, proverbs: p.proverbs ?? {},
     vault: p.vault ?? '', goal: p.goal ?? 2, asr: p.asr ?? true,
-    placed: p.placed ?? 0, days: p.days ?? {}, radio: p.radio ?? {}, best: p.best ?? { flash: 0, ear: 0 },
+    placed: p.placed ?? 0, days: p.days ?? {}, radio: p.radio ?? {}, books: p.books ?? {}, best: p.best ?? { flash: 0, ear: 0 },
   };
 }
 
@@ -135,6 +135,7 @@ export const MISSIONS: MissionDef[] = [
   { id: 'practice', title: 'Faça o Treino de Revisão & Pronúncia', counter: 'practice', goal: 1, reward: 20 },
   { id: 'listen', title: 'Conclua uma Estação de Escuta', counter: 'listening', goal: 1, reward: 25 },
   { id: 'radio', title: 'Ouça um episódio da Rádio True Lingo', counter: 'radio', goal: 1, reward: 25 },
+  { id: 'reading', title: 'Leia um texto da Biblioteca Clássica', counter: 'reading', goal: 1, reward: 25 },
   { id: 'flash', title: 'Acerte 15 no Desafio Relâmpago', counter: 'flashHits', goal: 15, reward: 25 },
   { id: 'ear', title: 'Acerte 8 sons no Ouvido Afiado', counter: 'earHits', goal: 8, reward: 20 },
 ];
@@ -151,7 +152,7 @@ export function ensureDaily(p: Profile, ctx: { chronicleAvailable: boolean; hasD
   const ranked = [...feasible].sort((a, b) => hash(today + a.id) - hash(today + b.id));
   // 1 missão de fala/lição, 1 de rotina e 1 de conteúdo especial, quando possível
   const picked: string[] = [];
-  for (const group of [['speak', 'perfect', 'ear'], ['lessons', 'early', 'practice', 'flash'], ['chron', 'listen', 'radio']]) {
+  for (const group of [['speak', 'perfect', 'ear'], ['lessons', 'early', 'practice', 'flash'], ['chron', 'listen', 'radio', 'reading']]) {
     const m = ranked.find((x) => group.includes(x.id) && !picked.includes(x.id));
     if (m) picked.push(m.id);
   }

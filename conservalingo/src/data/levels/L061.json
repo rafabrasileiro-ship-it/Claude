@@ -1,0 +1,766 @@
+{
+ "id": "L061",
+ "number": 61,
+ "origin": "autoral",
+ "title": "Grandes Biografias",
+ "grammar": "Biografia no passado simples: was born, grew up, became; at the age of; even though.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "He was born in a small town",
+   "pt": "Ele nasceu numa cidade pequena"
+  },
+  {
+   "id": "c2",
+   "en": "He grew up on a farm",
+   "pt": "Ele cresceu numa fazenda"
+  },
+  {
+   "id": "c3",
+   "en": "She became a doctor",
+   "pt": "Ela se tornou médica"
+  },
+  {
+   "id": "c4",
+   "en": "At the age of nine",
+   "pt": "Aos nove anos"
+  },
+  {
+   "id": "c5",
+   "en": "Even though he was poor",
+   "pt": "Embora ele fosse pobre"
+  },
+  {
+   "id": "c6",
+   "en": "Overcome an obstacle",
+   "pt": "Superar um obstáculo"
+  },
+  {
+   "id": "c7",
+   "en": "Against all odds",
+   "pt": "Contra todas as probabilidades"
+  },
+  {
+   "id": "c8",
+   "en": "A man of his word",
+   "pt": "Um homem de palavra"
+  },
+  {
+   "id": "c9",
+   "en": "He changed his mind",
+   "pt": "Ele mudou de ideia"
+  },
+  {
+   "id": "c10",
+   "en": "Leave a mark",
+   "pt": "Deixar uma marca"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "beto",
+   "en": "Booker T. Washington was born in a small cabin in Virginia.",
+   "pt": "Booker T. Washington nasceu numa pequena cabana na Virgínia."
+  },
+  {
+   "id": "s2",
+   "who": "beto",
+   "en": "He grew up on a farm and dreamed of books.",
+   "pt": "Ele cresceu numa fazenda e sonhava com livros."
+  },
+  {
+   "id": "s3",
+   "who": "clara",
+   "en": "At the age of nine, he already worked before sunrise.",
+   "pt": "Aos nove anos, ele já trabalhava antes do sol nascer."
+  },
+  {
+   "id": "s4",
+   "who": "beto",
+   "en": "Even though he was poor, he never stopped learning.",
+   "pt": "Embora ele fosse pobre, nunca parou de aprender."
+  },
+  {
+   "id": "s5",
+   "who": "clara",
+   "en": "My grandmother became a doctor against all odds.",
+   "pt": "A minha avó se tornou médica contra todas as probabilidades."
+  },
+  {
+   "id": "s6",
+   "who": "clara",
+   "en": "Florence Nightingale became a nurse and saved many lives.",
+   "pt": "Florence Nightingale se tornou enfermeira e salvou muitas vidas."
+  },
+  {
+   "id": "s7",
+   "who": "beto",
+   "en": "He wanted to give up, but he changed his mind.",
+   "pt": "Ele queria desistir, mas mudou de ideia."
+  },
+  {
+   "id": "s8",
+   "who": "gael",
+   "en": "Was your grandfather a man of his word?",
+   "pt": "O seu avô era um homem de palavra?"
+  },
+  {
+   "id": "s9",
+   "who": "clara",
+   "en": "Everybody has to overcome an obstacle someday.",
+   "pt": "Todo mundo tem que superar um obstáculo algum dia."
+  },
+  {
+   "id": "s10",
+   "who": "gael",
+   "en": "I want to leave a mark in this world.",
+   "pt": "Eu quero deixar uma marca neste mundo."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Biografia de uma grande pessoa",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "gael",
+     "en": "I'm writing a biography of a great person.",
+     "pt": "Estou escrevendo a biografia de uma grande pessoa."
+    },
+    {
+     "who": "clara",
+     "en": "Wonderful! Who is it?",
+     "pt": "Que maravilha! Quem é?"
+    },
+    {
+     "who": "gael",
+     "en": "Laura. She was born small and bald.",
+     "pt": "A Laura. Ela nasceu pequena e careca."
+    },
+    {
+     "who": "laura",
+     "en": "I'm not bald!",
+     "pt": "Eu não sou careca!"
+    },
+    {
+     "who": "gael",
+     "en": "At the age of two, she overcame an obstacle: the stairs.",
+     "pt": "Aos dois anos, ela superou um obstáculo: a escada."
+    },
+    {
+     "who": "clara",
+     "en": "And at the age of three, she left a mark on my wall.",
+     "pt": "E aos três anos, ela deixou uma marca na minha parede."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O homem do bigode",
+  "lines": [
+   {
+    "who": "gael",
+    "en": "Dad, who is this man with the big mustache?",
+    "pt": "Papai, quem é este homem de bigode grande?"
+   },
+   {
+    "who": "beto",
+    "en": "That's my great-grandfather. He was born in Italy.",
+    "pt": "É o meu bisavô. Ele nasceu na Itália."
+   },
+   {
+    "who": "gael",
+    "en": "Why did he come to Brazil?",
+    "pt": "Por que ele veio para o Brasil?"
+   },
+   {
+    "who": "beto",
+    "en": "There was no work there. He came by ship with one suitcase.",
+    "pt": "Não havia trabalho lá. Ele veio de navio com uma mala."
+   },
+   {
+    "who": "gael",
+    "en": "And what did he become?",
+    "pt": "E o que ele se tornou?"
+   },
+   {
+    "who": "beto",
+    "en": "A baker. And at the age of forty, he learned to read.",
+    "pt": "Padeiro. E aos quarenta anos, ele aprendeu a ler."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Where was he born?",
+    "options": [
+     "In Italy",
+     "In Brazil",
+     "On a ship"
+    ],
+    "answer": "In Italy",
+    "lang": "pt"
+   },
+   {
+    "q": "What was his job?",
+    "options": [
+     "A baker",
+     "A sailor",
+     "A teacher"
+    ],
+    "answer": "A baker",
+    "lang": "pt"
+   },
+   {
+    "q": "When did he learn to read?",
+    "options": [
+     "At the age of forty",
+     "At the age of fourteen",
+     "At the age of four"
+    ],
+    "answer": "At the age of forty",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "Os Pontinhos do Elevador",
+  "icon": "🔵",
+  "cast": [
+   "gael",
+   "clara"
+  ],
+  "intro": "No elevador do hospital, Gael passa o dedo ao lado dos botões e descobre umas bolinhas em relevo. Quem as pôs ali, e por quê?",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "gael",
+      "en": "Mom, there are little dots next to the number four.",
+      "pt": "Mamãe, há uns pontinhos ao lado do número quatro."
+     },
+     {
+      "who": "clara",
+      "en": "Close your eyes and touch them. They are a number, too.",
+      "pt": "Feche os olhos e toque neles. Eles também são um número."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Who are the dots for?",
+     "options": [
+      "People who can't see",
+      "People who can't count",
+      "Children under five"
+     ],
+     "answer": "People who can't see",
+     "lang": "en",
+     "why": "Quem não vê com os olhos lê com a ponta dos dedos."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "clara",
+      "en": "A French boy, Louis Braille, lost his sight at the age of three.",
+      "pt": "Um menino francês, Louis Braille, perdeu a visão aos três anos."
+     },
+     {
+      "who": "clara",
+      "en": "He loved books, but books didn't talk to his fingers.",
+      "pt": "Ele amava os livros, mas os livros não falavam com os seus dedos."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete: “Even ___ he was blind, he wanted to read.”",
+     "options": [
+      "though",
+      "through",
+      "thought"
+     ],
+     "answer": "though",
+     "lang": "en",
+     "why": "“Even though” = embora. As três se parecem; só uma serve."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gael",
+      "en": "So what did he do?",
+      "pt": "E o que ele fez?"
+     },
+     {
+      "who": "clara",
+      "en": "At the age of fifteen, he made an alphabet with only six dots.",
+      "pt": "Aos quinze anos, ele criou um alfabeto com apenas seis pontos."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que Louis Braille fez com o obstáculo?",
+     "options": [
+      "Abriu um caminho para milhões de pessoas",
+      "Esperou que alguém resolvesse",
+      "Desistiu dos livros"
+     ],
+     "answer": "Abriu um caminho para milhões de pessoas",
+     "lang": "pt",
+     "why": "Há quem tropece na pedra, e há quem faça dela um degrau."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gael",
+      "en": "My eyes are closed, Mom. One, two, three… four! I read it!",
+      "pt": "Os meus olhos estão fechados, mamãe. Um, dois, três… quatro! Eu li!"
+     },
+     {
+      "who": "clara",
+      "en": "You see? He left a mark that we can still touch.",
+      "pt": "Viu? Ele deixou uma marca que ainda podemos tocar."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What mark did Louis Braille leave?",
+     "options": [
+      "An alphabet for the fingers",
+      "A hole in the wall",
+      "A very tall building"
+     ],
+     "answer": "An alphabet for the fingers",
+     "lang": "en",
+     "why": "Uma marca de verdade continua servindo aos outros."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "clara",
+  "ask": "Tell me about your grandfather. Where was he born?",
+  "askPt": "Conte-me sobre o seu avô. Onde ele nasceu?",
+  "model": "He was born in a small town.",
+  "modelPt": "Ele nasceu numa cidade pequena.",
+  "accept": [
+   "He was born in a small town.",
+   "He was born in Portugal.",
+   "He was born on a farm.",
+   "I don't know, but I will ask him."
+  ],
+  "turns": [
+   {
+    "ask": "What did he do for a living?",
+    "askPt": "Com o que ele trabalhava?",
+    "model": "He was a farmer, and he worked very hard.",
+    "modelPt": "Ele era agricultor e trabalhava muito.",
+    "accept": [
+     "He was a farmer, and he worked very hard.",
+     "He became a teacher.",
+     "He had a small store.",
+     "He built houses."
+    ]
+   },
+   {
+    "ask": "What did you learn from him?",
+    "askPt": "O que você aprendeu com ele?",
+    "model": "I learned to keep my word.",
+    "modelPt": "Eu aprendi a cumprir a minha palavra.",
+    "accept": [
+     "I learned to keep my word.",
+     "I learned to work.",
+     "He taught me to pray.",
+     "He taught me patience."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w81",
+ "tips": [
+  "silent",
+  "th_voiced",
+  "final_consonant"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que faz do obstáculo um degrau.",
+  "presupposition": "Quando você ouvir um grande nome, vai querer saber onde essa pessoa nasceu e o que precisou vencer.",
+  "futurePacing": [
+   "Imagine que alguém, daqui a cem anos, vai contar a sua vida em cinco frases.",
+   "Qual seria a frase do meio, a do obstáculo?",
+   "E qual seria a última?"
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "De onde ele veio?",
+   "objective": "Contar o começo de uma vida.",
+   "intro": "Quando você concluir esta lição, vai poder contar em inglês a história de alguém que admira.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "You want to know the year of someone's birth. What do you ask?",
+     "options": [
+      "When were you born?",
+      "When did you born?",
+      "When have you born?"
+     ],
+     "answer": "When were you born?",
+     "explain": "“Born” anda com o verbo “be”: “were you born”.",
+     "speak": "When were you born?"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "She was poor, but she finished school. Which sentence says the same?",
+     "options": [
+      "Even though she was poor, she finished school.",
+      "Because she was poor, she finished school.",
+      "She was poor, so she left school."
+     ],
+     "answer": "Even though she was poor, she finished school.",
+     "explain": "“Even though” = embora.",
+     "speak": "Even though she was poor, she finished school."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Contra todas as probabilidades",
+   "objective": "Contar obstáculos e vitórias.",
+   "intro": "Quando você disser “even though”, a história vai ganhar um herói.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Contar uma vida",
+     "body": "was born = nasceu: He was born in 1809.\ngrow up → grew up = crescer; become → became = tornar-se.\nat the age of nine = aos nove anos.\neven though = embora: Even though he was poor, he studied.\nVida que já terminou: passado simples, sem “have”.",
+     "examples": [
+      "s1",
+      "s2",
+      "s6"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "was",
+     "options": [
+      "was",
+      "is",
+      "has"
+     ],
+     "explain": "“Was born” = nasceu."
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "grew",
+     "options": [
+      "grew",
+      "grow",
+      "grown"
+     ],
+     "explain": "Passado de “grow”: “grew”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "became",
+     "options": [
+      "became",
+      "become",
+      "becoming"
+     ],
+     "explain": "Passado de “become”: “became”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s1",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O homem do bigode",
+   "objective": "Captar quem fala, o que acontece e por quê.",
+   "intro": "Quando você relaxar e só escutar, vai notar que o sentido chega antes da tradução.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s9"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s8"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Biografia de uma grande pessoa",
+   "objective": "Prever a próxima fala, como numa conversa de verdade.",
+   "intro": "Quando você adivinhar a resposta antes de ela aparecer, vai saber que já pensa em inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.4",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Ganhar firmeza na dicção e responder de viva voz.",
+   "intro": "Quando você falar devagar e com calma, vai notar que a clareza vem sozinha.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "Em “though”, o “gh” é mudo: “dhôu”. “Even though” = “ÍÍ-ven DHÔU”.",
+     "tip": "silent"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "Os Pontinhos do Elevador",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Your uncle always does what he promises. How do you describe him?",
+     "options": [
+      "He is a man of his word.",
+      "He is a man of his world.",
+      "He is a man of many words."
+     ],
+     "answer": "He is a man of his word.",
+     "explain": "“A man of his word” = um homem de palavra.",
+     "speak": "He is a man of his word."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "At",
+     "options": [
+      "At",
+      "In",
+      "On"
+     ],
+     "explain": "“At the age of” = aos … anos."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s7"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

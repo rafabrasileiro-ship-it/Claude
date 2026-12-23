@@ -25,6 +25,8 @@ export interface Turn { ask: string; askPt: string; model: string; modelPt: stri
 /** Conversa guiada: a primeira pergunta e, nos níveis novos, mais duas falas que continuam o assunto. */
 export interface Roleplay extends Turn { who: string; turns?: Turn[] }
 /** Rádio True Lingo: um episódio por bloco de níveis (diálogo de ~1 minuto e 3 perguntas). */
+/** Biblioteca Clássica: cada linha é uma gravação, dividida em trechos [inglês, português]. */
+export interface ReadingText { id: string; icon: string; title: string; author: string; reader: Voice; level: number; cost: number; note: string; intro: string; lines: [string, string][][]; questions: { q: string; options: string[]; answer: string }[] }
 export interface RadioEpisode { id: string; block: number; title: string; icon: string; intro: string; lines: DialogueLine[]; questions: Question[] }
 
 export type Step =
@@ -113,6 +115,7 @@ export interface Profile {
   placed: number;                    // nível liberado pelo Teste de Nivelamento (0 = não fez)
   days: Record<string, number>;      // sessões concluídas por dia (calendário da Constância)
   radio: Record<string, number>;     // episódios ouvidos -> estrelas
+  books: Record<string, number>;     // textos lidos na Biblioteca -> estrelas
   best: { flash: number; ear: number }; // recordes do Desafio Relâmpago e do Ouvido Afiado
   avatar?: string;                   // retrato escolhido (id de personagem)
   outfit?: string;                   // traje da Loja em uso

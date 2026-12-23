@@ -1,0 +1,772 @@
+{
+ "id": "L063",
+ "number": 63,
+ "origin": "autoral",
+ "title": "Present Perfect: Experiências",
+ "grammar": "Present perfect de experiência: Have you ever…?; been × went; since I was…",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Have you ever been to Italy?",
+   "pt": "Você já foi à Itália?"
+  },
+  {
+   "id": "c2",
+   "en": "I have been there twice",
+   "pt": "Eu já estive lá duas vezes"
+  },
+  {
+   "id": "c3",
+   "en": "I have never tried it",
+   "pt": "Eu nunca experimentei"
+  },
+  {
+   "id": "c4",
+   "en": "Once or twice",
+   "pt": "Uma ou duas vezes"
+  },
+  {
+   "id": "c5",
+   "en": "What was it like?",
+   "pt": "Como foi?"
+  },
+  {
+   "id": "c6",
+   "en": "Several times",
+   "pt": "Várias vezes"
+  },
+  {
+   "id": "c7",
+   "en": "It was my first time",
+   "pt": "Foi a minha primeira vez"
+  },
+  {
+   "id": "c8",
+   "en": "Since I was a child",
+   "pt": "Desde criança"
+  },
+  {
+   "id": "c9",
+   "en": "I have always wanted to",
+   "pt": "Eu sempre quis"
+  },
+  {
+   "id": "c10",
+   "en": "The best meal I have ever had",
+   "pt": "A melhor refeição que eu já tive"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "beto",
+   "en": "Have you ever been to Italy?",
+   "pt": "Você já foi à Itália?"
+  },
+  {
+   "id": "s2",
+   "who": "clara",
+   "en": "I have been there twice with my parents.",
+   "pt": "Eu já estive lá duas vezes com os meus pais."
+  },
+  {
+   "id": "s3",
+   "who": "gael",
+   "en": "Fish ice cream? I have never tried it!",
+   "pt": "Sorvete de peixe? Eu nunca experimentei!"
+  },
+  {
+   "id": "s4",
+   "who": "clara",
+   "en": "I have always wanted to learn the violin.",
+   "pt": "Eu sempre quis aprender violino."
+  },
+  {
+   "id": "s5",
+   "who": "beto",
+   "en": "This is the best meal I have ever had!",
+   "pt": "Esta é a melhor refeição que eu já tive!"
+  },
+  {
+   "id": "s6",
+   "who": "clara",
+   "en": "We have visited that museum several times.",
+   "pt": "Nós já visitamos aquele museu várias vezes."
+  },
+  {
+   "id": "s7",
+   "who": "beto",
+   "en": "I have loved books since I was a child.",
+   "pt": "Eu amo livros desde criança."
+  },
+  {
+   "id": "s8",
+   "who": "laura",
+   "en": "I have eaten sand once or twice.",
+   "pt": "Eu já comi areia uma ou duas vezes."
+  },
+  {
+   "id": "s9",
+   "who": "gael",
+   "en": "You rode an elephant? What was it like?",
+   "pt": "A senhora andou de elefante? Como foi?"
+  },
+  {
+   "id": "s10",
+   "who": "clara",
+   "en": "It was my first time on a plane, and I cried.",
+   "pt": "Foi a minha primeira vez num avião, e eu chorei."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "A exploradora famosa",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "gael",
+     "en": "Good evening! Today I'm talking to a famous explorer.",
+     "pt": "Boa noite! Hoje eu converso com uma exploradora famosa."
+    },
+    {
+     "who": "laura",
+     "en": "That's me!",
+     "pt": "Sou eu!"
+    },
+    {
+     "who": "gael",
+     "en": "Have you ever been to the moon?",
+     "pt": "A senhora já foi à Lua?"
+    },
+    {
+     "who": "laura",
+     "en": "Yes. Once or twice.",
+     "pt": "Já. Uma ou duas vezes."
+    },
+    {
+     "who": "gael",
+     "en": "Really? What was it like?",
+     "pt": "Verdade? Como foi?"
+    },
+    {
+     "who": "laura",
+     "en": "Dark. I closed my eyes, and I was there.",
+     "pt": "Escuro. Eu fechei os olhos e estava lá."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Aniversário em maio",
+  "lines": [
+   {
+    "who": "clara",
+    "en": "Our anniversary is in May. Where should we go?",
+    "pt": "O nosso aniversário é em maio. Aonde devemos ir?"
+   },
+   {
+    "who": "beto",
+    "en": "Rome! I have always wanted to see it with you.",
+    "pt": "Roma! Eu sempre quis vê-la com você."
+   },
+   {
+    "who": "clara",
+    "en": "Beto, we have been there twice.",
+    "pt": "Beto, nós já estivemos lá duas vezes."
+   },
+   {
+    "who": "beto",
+    "en": "Twice? With the children?",
+    "pt": "Duas vezes? Com as crianças?"
+   },
+   {
+    "who": "clara",
+    "en": "The first time was our honeymoon!",
+    "pt": "A primeira vez foi a nossa lua de mel!"
+   },
+   {
+    "who": "beto",
+    "en": "Of course! I was only looking at you.",
+    "pt": "Claro! Eu só olhava para você."
+   }
+  ],
+  "questions": [
+   {
+    "q": "When is their anniversary?",
+    "options": [
+     "In May",
+     "In March",
+     "In June"
+    ],
+    "answer": "In May",
+    "lang": "pt"
+   },
+   {
+    "q": "How many times have they been to Rome?",
+    "options": [
+     "Twice",
+     "Once",
+     "Never"
+    ],
+    "answer": "Twice",
+    "lang": "pt"
+   },
+   {
+    "q": "When did they go for the first time?",
+    "options": [
+     "On their honeymoon",
+     "With the children",
+     "Last year"
+    ],
+    "answer": "On their honeymoon",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "Procura-se Alguém que Já",
+  "icon": "🔎",
+  "cast": [
+   "gael",
+   "beto",
+   "clara"
+  ],
+  "intro": "Tarefa da escola: achar uma pessoa para cada linha da lista. Gael já completou quase tudo. Falta só uma linha, a mais difícil.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "gael",
+      "en": "“Find someone who has flown a plane.” Dad, have you ever flown a plane?",
+      "pt": "“Encontre alguém que já pilotou um avião.” Papai, o senhor já pilotou um avião?"
+     },
+     {
+      "who": "beto",
+      "en": "Only paper planes, son.",
+      "pt": "Só de papel, filho."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What does Gael need?",
+     "options": [
+      "A person who has flown a plane",
+      "A ticket for a plane",
+      "A bigger piece of paper"
+     ],
+     "answer": "A person who has flown a plane",
+     "lang": "en",
+     "why": "“Has flown” = já pilotou."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "clara",
+      "en": "Have you asked the man who sells popcorn?",
+      "pt": "Você já perguntou ao homem que vende pipoca?"
+     },
+     {
+      "who": "gael",
+      "en": "Him? He has only sold popcorn, Mom!",
+      "pt": "Ele? Ele só vendeu pipoca, mamãe!"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que há de errado na resposta de Gael?",
+     "options": [
+      "Ele julgou sem perguntar",
+      "Ele falou alto demais",
+      "Ele não gosta de pipoca"
+     ],
+     "answer": "Ele julgou sem perguntar",
+     "lang": "pt",
+     "why": "Toda pessoa calada guarda uma história. É só perguntar."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gael",
+      "en": "Excuse me, sir. What did you do before the popcorn?",
+      "pt": "Com licença, senhor. O que o senhor fazia antes da pipoca?"
+     },
+     {
+      "who": "beto",
+      "en": "Look at his hands, Gael. They are flying!",
+      "pt": "Olhe as mãos dele, Gael. Estão voando!"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "O pipoqueiro sorri. Complete: “I have ___ over the whole country, my boy.”",
+     "options": [
+      "flown",
+      "flew",
+      "fly"
+     ],
+     "answer": "flown",
+     "lang": "en",
+     "why": "Particípio de “fly”: “flown”."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gael",
+      "en": "Mom, he was a rescue pilot! He has saved forty people!",
+      "pt": "Mamãe, ele era piloto de resgate! Ele já salvou quarenta pessoas!"
+     },
+     {
+      "who": "clara",
+      "en": "And how many times have you bought popcorn from him?",
+      "pt": "E quantas vezes você já comprou pipoca dele?"
+     },
+     {
+      "who": "gael",
+      "en": "Every day. And I have never asked his name.",
+      "pt": "Todo dia. E eu nunca perguntei o nome dele."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What will Gael probably do tomorrow?",
+     "options": [
+      "Ask the man his name",
+      "Look for another pilot",
+      "Stop eating popcorn"
+     ],
+     "answer": "Ask the man his name",
+     "lang": "en",
+     "why": "A melhor pergunta da lista não estava na lista."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "beto",
+  "ask": "Let's play a game. Have you ever won a prize?",
+  "askPt": "Vamos brincar. Você já ganhou um prêmio?",
+  "model": "Yes, I won a medal at school.",
+  "modelPt": "Sim, eu ganhei uma medalha na escola.",
+  "accept": [
+   "Yes, I won a medal at school.",
+   "No, I never have.",
+   "Yes, once or twice.",
+   "Not yet!"
+  ],
+  "turns": [
+   {
+    "ask": "What was it like?",
+    "askPt": "Como foi?",
+    "model": "It was my first time, and I was very nervous.",
+    "modelPt": "Foi a minha primeira vez, e eu estava muito nervoso.",
+    "accept": [
+     "It was my first time, and I was very nervous.",
+     "It was wonderful.",
+     "I cried a little.",
+     "My parents were there."
+    ]
+   },
+   {
+    "ask": "And what have you always wanted to do?",
+    "askPt": "E o que você sempre quis fazer?",
+    "model": "I have always wanted to learn the piano.",
+    "modelPt": "Eu sempre quis aprender piano.",
+    "accept": [
+     "I have always wanted to learn the piano.",
+     "I have always wanted to travel.",
+     "I have always wanted to write a book.",
+     "I want to speak English well."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w103",
+ "tips": [
+  "short_i",
+  "final_consonant",
+  "th_voiced"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que pergunta, porque sabe que todo mundo tem uma história.",
+  "presupposition": "Quando você sentar ao lado de um desconhecido, vai lhe ocorrer uma pergunta: “Have you ever…?”",
+  "futurePacing": [
+   "Imagine a lista de tudo o que você já viveu.",
+   "Escolha uma linha que quase ninguém conhece.",
+   "Conte essa história em inglês, só para você, com calma."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Você já…?",
+   "objective": "Perguntar por experiências.",
+   "intro": "Quando você concluir esta lição, vai ter assunto para uma viagem inteira.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "A friend has just come back from a trip. What do you ask?",
+     "options": [
+      "What was it like?",
+      "What is like it?",
+      "How was like?"
+     ],
+     "answer": "What was it like?",
+     "explain": "“What was it like?” = como foi?",
+     "speak": "What was it like?"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Someone offers you a food that is new to you. What do you say?",
+     "options": [
+      "I have never tried it.",
+      "I never have try it.",
+      "I didn't never try it."
+     ],
+     "answer": "I have never tried it.",
+     "explain": "“Have never” + particípio.",
+     "speak": "I have never tried it."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Como foi?",
+   "objective": "Contar a experiência com e sem data.",
+   "intro": "Quando alguém disser “I have been there”, você vai perguntar na hora: “What was it like?”",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Você já…?",
+     "body": "Have you ever + particípio? = você já…?\nYes, I have. / No, I haven't.\nSem data: I have been there. Com data: I went there in 2019.\nsince I was a child = desde criança: em inglês, a frase leva present perfect: I have loved books since I was a child.",
+     "examples": [
+      "s1",
+      "s2",
+      "s7"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "ever",
+     "options": [
+      "ever",
+      "yet",
+      "ago"
+     ],
+     "explain": "“Have you ever…?” = você já…?"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "been",
+     "options": [
+      "been",
+      "be",
+      "being"
+     ],
+     "explain": "“Have” + particípio: “been”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s7",
+     "blank": "since",
+     "options": [
+      "since",
+      "for",
+      "from"
+     ],
+     "explain": "“Since I was a child” = desde criança."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Aniversário em maio",
+   "objective": "Achar os detalhes importantes sem ler nada.",
+   "intro": "Quando você fechar os olhos e ouvir, vai perceber que já separa cada palavra.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s8"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "A exploradora famosa",
+   "objective": "Usar as novas expressões dentro de um diálogo real.",
+   "intro": "Quando você chegar à última fala, estas pessoas já vão parecer vizinhas suas.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.3"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Dizer as frases do nível em voz alta, sem ler por letras.",
+   "intro": "Quando você imitar a música da frase, e não só as palavras, vai soar muito mais natural.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Been” é curto, igual a “bin”: “I've bin there”. Não estique o som.",
+     "tip": "short_i"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "Procura-se Alguém que Já",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "“Have you ever been to Rome?” You went in 2019. What do you answer?",
+     "options": [
+      "Yes, I went there in 2019.",
+      "Yes, I have been there in 2019.",
+      "Yes, I have gone there in 2019."
+     ],
+     "answer": "Yes, I went there in 2019.",
+     "explain": "Com data, passado simples: “I went”.",
+     "speak": "Yes, I went there in 2019."
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "eaten",
+     "options": [
+      "eaten",
+      "ate",
+      "eat"
+     ],
+     "explain": "Particípio de “eat”: “eaten”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s7"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,767 @@
+{
+ "id": "L064",
+ "number": 64,
+ "origin": "autoral",
+ "title": "Present Perfect: Conquistas",
+ "grammar": "Present perfect com período aberto: so far, this year; How many… have you…?",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "I have written twenty pages",
+   "pt": "Eu escrevi vinte páginas"
+  },
+  {
+   "id": "c2",
+   "en": "So far",
+   "pt": "Até agora"
+  },
+  {
+   "id": "c3",
+   "en": "Three books this year",
+   "pt": "Três livros este ano"
+  },
+  {
+   "id": "c4",
+   "en": "You have improved a lot",
+   "pt": "Você melhorou muito"
+  },
+  {
+   "id": "c5",
+   "en": "Halfway there",
+   "pt": "Na metade do caminho"
+  },
+  {
+   "id": "c6",
+   "en": "Reach your goal",
+   "pt": "Alcançar o seu objetivo"
+  },
+  {
+   "id": "c7",
+   "en": "With the help of others",
+   "pt": "Com a ajuda dos outros"
+  },
+  {
+   "id": "c8",
+   "en": "A big achievement",
+   "pt": "Uma grande conquista"
+  },
+  {
+   "id": "c9",
+   "en": "We have come a long way",
+   "pt": "Nós já percorremos um longo caminho"
+  },
+  {
+   "id": "c10",
+   "en": "Let's celebrate",
+   "pt": "Vamos comemorar"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "beto",
+   "en": "I have written twenty pages so far.",
+   "pt": "Eu escrevi vinte páginas até agora."
+  },
+  {
+   "id": "s2",
+   "who": "gael",
+   "en": "I have read three books this year.",
+   "pt": "Eu li três livros este ano."
+  },
+  {
+   "id": "s3",
+   "who": "clara",
+   "en": "You have improved a lot since January.",
+   "pt": "Você melhorou muito desde janeiro."
+  },
+  {
+   "id": "s4",
+   "who": "beto",
+   "en": "We are halfway there, so don't stop now.",
+   "pt": "Nós estamos na metade do caminho, então não pare agora."
+  },
+  {
+   "id": "s5",
+   "who": "clara",
+   "en": "You will reach your goal with the help of others.",
+   "pt": "Você vai alcançar o seu objetivo com a ajuda dos outros."
+  },
+  {
+   "id": "s6",
+   "who": "beto",
+   "en": "Finishing a book is a big achievement.",
+   "pt": "Terminar um livro é uma grande conquista."
+  },
+  {
+   "id": "s7",
+   "who": "laura",
+   "en": "I have tied my shoes! Let's celebrate!",
+   "pt": "Eu amarrei os meus sapatos! Vamos comemorar!"
+  },
+  {
+   "id": "s8",
+   "who": "clara",
+   "en": "Look at the old photos. We have come a long way.",
+   "pt": "Olhe as fotos antigas. Nós já percorremos um longo caminho."
+  },
+  {
+   "id": "s9",
+   "who": "gael",
+   "en": "Dad, how many books have you written?",
+   "pt": "Papai, quantos livros o senhor já escreveu?"
+  },
+  {
+   "id": "s10",
+   "who": "clara",
+   "en": "She has not missed a class this month.",
+   "pt": "Ela não faltou a nenhuma aula este mês."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O livro de Beto",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "clara",
+     "en": "How is your new book going?",
+     "pt": "Como vai o seu livro novo?"
+    },
+    {
+     "who": "beto",
+     "en": "Very well! I have worked on it all week.",
+     "pt": "Muito bem! Trabalhei nele a semana toda."
+    },
+    {
+     "who": "clara",
+     "en": "How many pages have you written so far?",
+     "pt": "Quantas páginas você escreveu até agora?"
+    },
+    {
+     "who": "beto",
+     "en": "Well, so far I have chosen the title.",
+     "pt": "Bem, até agora eu escolhi o título."
+    },
+    {
+     "who": "gael",
+     "en": "Dad, that's a big achievement. Let's celebrate!",
+     "pt": "Papai, é uma grande conquista. Vamos comemorar!"
+    },
+    {
+     "who": "clara",
+     "en": "Three hundred pages to go, Professor. No cake yet!",
+     "pt": "Faltam trezentas páginas, professor. Nada de bolo ainda!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "A parede das fotos",
+  "lines": [
+   {
+    "who": "gael",
+    "en": "Mom, who are all these children on the wall?",
+    "pt": "Mamãe, quem são todas estas crianças na parede?"
+   },
+   {
+    "who": "clara",
+    "en": "My patients. I have cared for two thousand so far.",
+    "pt": "Os meus pacientes. Eu já cuidei de dois mil até agora."
+   },
+   {
+    "who": "gael",
+    "en": "Who is this one, with no teeth?",
+    "pt": "Quem é este aqui, sem dentes?"
+   },
+   {
+    "who": "clara",
+    "en": "That's Daniel. He has just become a father!",
+    "pt": "É o Daniel. Ele acabou de ser pai!"
+   },
+   {
+    "who": "gael",
+    "en": "And who is this chubby baby?",
+    "pt": "E quem é este bebê gordinho?"
+   },
+   {
+    "who": "clara",
+    "en": "That's you, my love. You have come a long way!",
+    "pt": "É você, meu amor. Você já percorreu um longo caminho!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "How many children has Clara cared for?",
+    "options": [
+     "Two thousand",
+     "Two hundred",
+     "Twelve"
+    ],
+    "answer": "Two thousand",
+    "lang": "pt"
+   },
+   {
+    "q": "What has Daniel just become?",
+    "options": [
+     "A father",
+     "A doctor",
+     "A teacher"
+    ],
+    "answer": "A father",
+    "lang": "pt"
+   },
+   {
+    "q": "Who is the chubby baby?",
+    "options": [
+     "Gael",
+     "Daniel",
+     "Laura"
+    ],
+    "answer": "Gael",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "Nos Ombros de um Gigante",
+  "icon": "🥁",
+  "cast": [
+   "gael",
+   "beto",
+   "clara"
+  ],
+  "intro": "Desfile de Sete de Setembro. A rua está cheia, a banda se aproxima, e Gael só consegue ver as costas das pessoas.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "gael",
+      "en": "Dad, I have waited all morning, and I can't see anything!",
+      "pt": "Papai, eu esperei a manhã inteira e não consigo ver nada!"
+     },
+     {
+      "who": "beto",
+      "en": "Come up here, on my shoulders. What do you see now?",
+      "pt": "Suba aqui, nos meus ombros. O que você vê agora?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why can Gael see now?",
+     "options": [
+      "He is on his father's shoulders",
+      "The people have gone home",
+      "He has found a chair"
+     ],
+     "answer": "He is on his father's shoulders",
+     "lang": "en",
+     "why": "Um pouco mais alto, e o mundo inteiro aparece."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gael",
+      "en": "I see the flag, the drums, and the horses!",
+      "pt": "Eu vejo a bandeira, os tambores e os cavalos!"
+     },
+     {
+      "who": "clara",
+      "en": "Beto, look behind us. It's Mr. Otto, your first history teacher!",
+      "pt": "Beto, olhe atrás de nós. É o senhor Otto, o seu primeiro professor de história!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Who is behind them?",
+     "options": [
+      "Beto's old teacher",
+      "A police officer",
+      "The leader of the band"
+     ],
+     "answer": "Beto's old teacher",
+     "lang": "en",
+     "why": "O professor continua ali, atrás do aluno que ele formou."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "Mr. Otto! Everything I have written, I owe to you.",
+      "pt": "Senhor Otto! Tudo o que eu escrevi, devo ao senhor."
+     },
+     {
+      "who": "clara",
+      "en": "He is in a wheelchair, Gael. He can't see the parade.",
+      "pt": "Ele está numa cadeira de rodas, Gael. Não consegue ver o desfile."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que Gael pode fazer lá de cima?",
+     "options": [
+      "Contar ao professor tudo o que vê",
+      "Pedir outro lugar ao pai",
+      "Fechar os olhos também"
+     ],
+     "answer": "Contar ao professor tudo o que vê",
+     "lang": "pt",
+     "why": "Quem foi erguido por alguém pode emprestar os olhos a outro."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gael",
+      "en": "Mr. Otto, the horses are coming! And now the band has stopped right here!",
+      "pt": "Senhor Otto, os cavalos estão chegando! E agora a banda parou bem aqui!"
+     },
+     {
+      "who": "beto",
+      "en": "You see far, son, because someone carried me first.",
+      "pt": "Você vê longe, filho, porque alguém me carregou primeiro."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Beto se lembra de uma frase de Newton. Complete: “If I have ___ further, it is by standing on the shoulders of giants.”",
+     "options": [
+      "seen",
+      "saw",
+      "see"
+     ],
+     "answer": "seen",
+     "lang": "en",
+     "why": "Particípio de “see”: “seen”."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "clara",
+  "ask": "Hello! How is your English going?",
+  "askPt": "Olá! Como vai o seu inglês?",
+  "model": "I have improved a lot this year.",
+  "modelPt": "Eu melhorei muito este ano.",
+  "accept": [
+   "I have improved a lot this year.",
+   "Very well, thank you.",
+   "I have finished sixty levels so far.",
+   "It's getting better every day."
+  ],
+  "turns": [
+   {
+    "ask": "That's a big achievement! Who has helped you?",
+    "askPt": "É uma grande conquista! Quem ajudou você?",
+    "model": "My wife has helped me a lot.",
+    "modelPt": "A minha esposa me ajudou muito.",
+    "accept": [
+     "My wife has helped me a lot.",
+     "My family has helped me.",
+     "Uncle Bento, of course!",
+     "My friends at work."
+    ]
+   },
+   {
+    "ask": "I'm happy for you. What is your next goal?",
+    "askPt": "Fico feliz por você. Qual é o seu próximo objetivo?",
+    "model": "I would like to read a whole book in English.",
+    "modelPt": "Eu gostaria de ler um livro inteiro em inglês.",
+    "accept": [
+     "I would like to read a whole book in English.",
+     "I want to travel.",
+     "I'm going to talk without fear.",
+     "I want to teach my children."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w79",
+ "tips": [
+  "silent",
+  "final_consonant",
+  "r_sound"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que olha para trás para agradecer, e para a frente para continuar.",
+  "presupposition": "Quando alguém perguntar como vai o seu inglês, a resposta vai sair firme: “I have come a long way.”",
+  "futurePacing": [
+   "Imagine o Nível 1, lá embaixo, na trilha.",
+   "Veja cada lição como uma pedra que você pôs no caminho.",
+   "Perceba a altura de onde você enxerga agora."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Até agora",
+   "objective": "Contar o que já foi feito.",
+   "intro": "Quando você concluir esta lição, vai saber dizer em inglês o quanto já caminhou.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "It's September. How do you talk about your reading this year?",
+     "options": [
+      "I have read six books so far.",
+      "I have readed six books so far.",
+      "I am read six books so far."
+     ],
+     "answer": "I have read six books so far.",
+     "explain": "O particípio de “read” é “read”, com som de “réd”.",
+     "speak": "I have read six books so far."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "You have finished fifty percent of the job. What do you say?",
+     "options": [
+      "We're halfway there.",
+      "We're all the way there.",
+      "We're on our way out."
+     ],
+     "answer": "We're halfway there.",
+     "explain": "“Halfway there” = na metade do caminho.",
+     "speak": "We're halfway there."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Quantos você já…?",
+   "objective": "Perguntar pelas conquistas dos outros.",
+   "intro": "Quando você disser “You have improved a lot”, vai fazer o dia de alguém.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "O período ainda está aberto",
+     "body": "this year, this month, so far = ainda não acabou: I have read three books this year.\nPeríodo fechado (last year, in 2020): I read five books last year.\n“Read” se escreve igual nos três tempos; no passado e no particípio soa “réd”.\nHow many + coisa + have you + particípio?",
+     "examples": [
+      "s1",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "written",
+     "options": [
+      "written",
+      "wrote",
+      "write"
+     ],
+     "explain": "“Have” + particípio: “written”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "improved",
+     "options": [
+      "improved",
+      "improve",
+      "improving"
+     ],
+     "explain": "“Have” + particípio: “improved”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "halfway",
+     "options": [
+      "halfway",
+      "half",
+      "middle"
+     ],
+     "explain": "“Halfway there” = na metade do caminho."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "A parede das fotos",
+   "objective": "Entender uma conversa inteira só pelo ouvido.",
+   "intro": "Quando você ouvir a conversa pela segunda vez, vai entender muito mais do que imagina.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O livro de Beto",
+   "objective": "Acompanhar o diálogo e responder no momento certo.",
+   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.3"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Falar com clareza, palavra por palavra, e conversar em inglês.",
+   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "O W de “write” e “written” é mudo: “ráit”, “RÍ-tn”.",
+     "tip": "silent"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "Nos Ombros de um Gigante",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Your friend has just finished a long course. What do you say?",
+     "options": [
+      "That's a big achievement. Let's celebrate!",
+      "That's a small shoe. Let's go!",
+      "That's a pity. Let's cry!"
+     ],
+     "answer": "That's a big achievement. Let's celebrate!",
+     "explain": "“Achievement” = conquista.",
+     "speak": "That's a big achievement. Let's celebrate!"
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "have",
+     "options": [
+      "have",
+      "are",
+      "do"
+     ],
+     "explain": "“Written” pede “have”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s7"
+    },
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

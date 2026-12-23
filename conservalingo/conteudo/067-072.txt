@@ -1,0 +1,439 @@
+# Bloco 67–72: Cidadania, lei, liberdade e ordem; condicionais 1 e 2; must, should e ought to (Alice, Lucas, Theo, Maitê) — B1
+
+=== 67 | w105 | silent final_consonant r_sound
+G Direitos e deveres: have the right to, it's up to us; sign up to + verbo.
+c Get involved | Participar
+c Make a difference | Fazer a diferença
+c The town meeting | A reunião da comunidade
+c It's up to us | Depende de nós
+c Sign up | Inscrever-se
+c The right to vote | O direito de votar
+c Rights and duties | Direitos e deveres
+c Volunteer on Saturdays | Ser voluntário aos sábados
+c Speak up | Falar com firmeza
+c For the good of all | Para o bem de todos
+s alice If you love your town, get involved. | Se você ama a sua cidade, participe.
+s lucas Small actions make a difference. | Pequenas ações fazem a diferença.
+s alice The town meeting starts at seven. | A reunião da comunidade começa às sete.
+s lucas Nobody will fix this street for us. It's up to us. | Ninguém vai consertar esta rua por nós. Depende de nós.
+s alice Every citizen has the right to vote. | Todo cidadão tem o direito de votar.
+s lucas Rights and duties walk together. | Direitos e deveres andam juntos.
+s theo Where do I sign up to help? | Onde eu me inscrevo para ajudar?
+s alice We volunteer on Saturdays at the food bank. | Nós somos voluntários aos sábados no banco de alimentos.
+s lucas If something is wrong, speak up with respect. | Se algo está errado, fale com firmeza e com respeito.
+s theo I picked up the trash for the good of all. | Eu recolhi o lixo para o bem de todos.
+N Direitos e deveres | have the right to + verbo: You have the right to speak. // have a duty to + verbo: We have a duty to help. // It's up to + pessoa = depende de, cabe a: It's up to you. // sign up to + verbo; sign up for + coisa: sign up for a class.
+f 5 right / write / light | “Right” = direito. “Write” é escrever; “light”, luz.
+f 4 up / on / down | “It's up to us” = depende de nós.
+f 7 sign / sing / sit | “Sign up” = inscrever-se. “Sing” é cantar.
+f 2 make / do / take | “Make a difference”: em inglês, a diferença se “faz” com “make”.
+x The park is dirty, and nobody does anything. What do you say? | *It's up to us. | It's up the tree. | It's not my park. | “It's up to us” = depende de nós.
+x You want to help at the food bank. What do you ask? | *Where do I sign up? | Where do I sing up? | Where do I sit up? | “Sign up” = inscrever-se.
+x Someone is treated unfairly at a meeting. What should you do? | *Speak up with respect. | Shout at everybody. | Go home and say nothing. | “Speak up” = falar com firmeza.
+P Em “right”, o “gh” é mudo: “ráit”. | silent
+T1 Depende de nós | Falar de participação e de comunidade. | Quando você concluir esta lição, vai ter palavras para mudar a sua rua.
+T2 Direitos e deveres | Usar “have the right to” e “it's up to”. | Quando alguém disser “ninguém faz nada”, você vai responder: “It's up to us.”
+D O presidente do quintal
+theo: Mom, I want to be president of the backyard. | Mamãe, eu quero ser presidente do quintal.
+alice: Wonderful! What will you do for the people? | Que maravilha! O que você vai fazer pelo povo?
+theo: Free ice cream for everybody! | Sorvete de graça para todos!
+lucas: And who will pay for it, Mr. President? | E quem vai pagar por isso, senhor presidente?
+theo: You will, Dad. Rights for me, duties for you! | O senhor, papai. Direitos para mim, deveres para o senhor!
+maite: I vote no! | Eu voto não!
+L Cinquenta assinaturas
+lucas: The lights in the park have been broken for a month. | As luzes do parque estão quebradas há um mês.
+alice: I called City Hall. They need fifty signatures. | Eu liguei para a prefeitura. Eles precisam de cinquenta assinaturas.
+lucas: How many do we have so far? | Quantas nós temos até agora?
+alice: Forty-eight, with yours. | Quarenta e oito, com a sua.
+theo: Can I sign, too? I know all my letters! | Eu posso assinar também? Eu sei todas as letras!
+alice: Not yet, my son. But you can knock on two doors with me. | Ainda não, meu filho. Mas você pode bater em duas portas comigo.
+? What is broken? | *The lights in the park | The door of City Hall | Theo's bike
+? How many signatures do they need? | *Fifty | Fifteen | Forty-eight
+? What will Theo do? | *Knock on two doors | Sign his name | Call City Hall
+H 🪣 A Fila dos Baldes | Sábado à noite, fumaça no depósito da padaria. O caminhão dos bombeiros está a vinte minutos dali. O poço fica do outro lado da rua.
+alice: The fire truck will be here in twenty minutes! | O caminhão dos bombeiros vai chegar em vinte minutos!
+lucas: The bakery doesn't have twenty minutes. It's up to us! | A padaria não tem vinte minutos. Depende de nós!
+!de Why can't they just wait? | *The fire is faster than the truck | The bakery is closed today | The well has no water | Quando não dá para esperar, o vizinho é o primeiro socorro.
+lucas: Make a line from the well to the door! Pass the buckets! | Façam uma fila do poço até a porta! Passem os baldes!
+alice: The butcher, the teacher, the priest: everybody has come! | O açougueiro, a professora, o padre: todos vieram!
+!ce Os baldes passam de mão em mão. Complete: “Together, we can ___ a difference!” | *make | do | give | “Make a difference” = fazer a diferença.
+theo: Dad, I only have a small cup. Can I get in line? | Papai, eu só tenho um copo pequeno. Posso entrar na fila?
+lucas: Every drop counts, soldier. Stay behind your mother, far from the fire. | Cada gota conta, soldado. Fique atrás da sua mãe, longe do fogo.
+!m O que Lucas ensina a Theo? | *Que todo serviço conta, por menor que seja | Que criança só atrapalha | Que o fogo se apaga sozinho | Na fila dos baldes não há lugar sem importância.
+alice: Here comes the truck! And the fire is already out! | Lá vem o caminhão! E o fogo já se apagou!
+theo: The baker says tomorrow's bread is free for the whole line! | O padeiro diz que o pão de amanhã é de graça para a fila inteira!
+!de What put out the fire? | *Many neighbors together | The fire truck | The rain | O pequeno pelotão da rua chegou antes de todos.
+R alice Good evening! Welcome to the town meeting. Would you like to help? | Boa noite! Bem-vindo à reunião da comunidade. Você gostaria de ajudar?
+> Yes, I want to get involved. Where do I sign up? | Sim, eu quero participar. Onde eu me inscrevo? | Yes, ma'am. ; I would love to. ; Of course. It's up to us.
++ Right here. What can you do? | Aqui mesmo. O que você sabe fazer?
+> I can teach children on Saturdays. | Eu posso ensinar crianças aos sábados. | I can cook. ; I can fix things. ; I can volunteer on Saturdays.
++ That will make a difference. Why do you want to help? | Isso vai fazer a diferença. Por que você quer ajudar?
+> Because I love this town. | Porque eu amo esta cidade. | For the good of all. ; My neighbors have helped me, too. ; Rights and duties walk together.
+I Você é o tipo de pessoa que entra na fila dos baldes.
+J Quando vir algo quebrado na sua rua, você vai ouvir por dentro: “It's up to us.”
+F Imagine a sua rua daqui a um ano, um pouco melhor. | Veja as pessoas que se conheceram por causa disso. | Perceba que tudo começou com alguém perguntando: “Where do I sign up?”
+
+=== 68 | w39 | final_consonant r_sound th_voiced
+G Have to × don't have to × must not; responsible for; by law.
+c Break the law | Violar a lei
+c Pay a fine | Pagar uma multa
+c By law | Por lei
+c Be responsible for | Ser responsável por
+c Follow the rules | Seguir as regras
+c Ignorance is no excuse | Ignorância não é desculpa
+c I was a witness | Eu fui testemunha
+c Tell the whole truth | Dizer toda a verdade
+c Make it right | Consertar o erro
+c Take responsibility | Assumir a responsabilidade
+s alice If you break the law, you pay a fine. | Se você viola a lei, paga uma multa.
+s lucas By law, every driver has to stop here. | Por lei, todo motorista tem que parar aqui.
+s alice In court, ignorance is no excuse. | No tribunal, ignorância não é desculpa.
+s lucas An officer has to be responsible for his soldiers. | Um oficial tem que ser responsável pelos seus soldados.
+s theo I was a witness. I saw everything! | Eu fui testemunha. Eu vi tudo!
+s alice A witness has to tell the whole truth. | Uma testemunha tem que dizer toda a verdade.
+s lucas I broke it, so I will make it right. | Eu quebrei, então vou consertar o erro.
+s alice Good people follow the rules when nobody is watching. | Pessoas de bem seguem as regras quando ninguém está olhando.
+s theo Do I have to pay a fine for the cookie? | Eu tenho que pagar uma multa pelo biscoito?
+s lucas Take responsibility before anybody asks. | Assuma a responsabilidade antes que alguém pergunte.
+N Obrigação, escolha, proibição | have to = tem que: You have to stop. // don't have to = não precisa: You don't have to pay today. // must not = é proibido: You must not enter. // responsible for = responsável por. // by law = por lei.
+f 1 break / brake / bake | “Break” = quebrar, violar. “Brake” é o freio; “bake”, assar.
+f 4 for / of / by | “Responsible for” = responsável por.
+f 7 make / do / get | “Make it right” = consertar o erro.
+f 2 has / have / having | “Every driver” = he/she: “has to”.
+x The museum is free today. What does the guard say? | *You don't have to pay. | You must not pay. | You have to pay. | “Don't have to” = não precisa.
+x You scratched a car, and nobody saw you. What do you do? | *I leave a note and make it right. | I leave quickly. | I wait for a witness. | “Make it right” = consertar o erro.
+x “I didn't know the law!” What does the judge answer? | *Ignorance is no excuse. | Ignorance is a reward. | Ignorance is the law. | “Ignorance is no excuse” = ignorância não é desculpa.
+P “Law” tem um “ó” aberto e longo: “lóó”. Não confunda com “low”, que soa “lôu”. | final_l
+T1 Por lei | Falar de regras e de responsabilidade. | Quando você concluir esta lição, vai saber dizer em inglês o que é obrigação e o que é escolha.
+T2 Consertar o erro | Assumir e reparar. | Quando você disser “I will make it right”, as pessoas vão confiar mais em você, e não menos.
+D O julgamento do biscoito
+alice: Order in the court! Who ate the last cookie? | Ordem no tribunal! Quem comeu o último biscoito?
+theo: I want a lawyer! | Eu quero um advogado!
+alice: I am the only lawyer in this house. | Eu sou a única advogada desta casa.
+lucas: Is there a witness? | Há alguma testemunha?
+maite: Theo ate it. Me too! | O Theo comeu. Eu também!
+theo: That witness is only two years old! | Essa testemunha só tem dois anos!
+L O carro azul
+lucas: I scratched a blue car in the parking lot today. | Eu arranhei um carro azul no estacionamento hoje.
+alice: Did the owner see you? | O dono viu você?
+lucas: No, but I left a note with my phone number. | Não, mas eu deixei um bilhete com o meu telefone.
+alice: Has he called yet? | Ele já ligou?
+lucas: Yes. The repair costs two hundred dollars, but he only wants one hundred. | Já. O conserto custa duzentos dólares, mas ele só quer cem.
+alice: So honesty gave you a discount! | Então a honestidade lhe deu um desconto!
+? What did Lucas leave on the car? | *A note | Some money | His keys
+? How much does the repair cost? | *Two hundred dollars | One hundred dollars | Nothing
+? Why does the owner ask for less? | *Lucas was honest | Lucas is his cousin | The car is very old
+H 📱 O Celular do Juiz | Tribunal da cidade, dez da manhã. Um cartaz avisa: quem deixar o celular tocar paga multa. Alice está no meio da defesa quando começa uma música.
+alice: Your Honor, my client is telling the truth. | Excelência, o meu cliente está dizendo a verdade.
+theo: Dad, somebody's phone is singing! | Papai, o celular de alguém está cantando!
+!de What has just happened? | *A phone has broken the rule | The judge has left the room | The lawyer has lost her voice | Há uma regra na parede, e alguém acaba de quebrá-la.
+lucas: Everybody is checking their pockets. | Todo mundo está conferindo os bolsos.
+alice: Look at the judge. He is opening his own pocket! | Olhem o juiz. Ele está abrindo o próprio bolso!
+!ce O juiz olha para o cartaz que ele mesmo escreveu. Complete: “I ___ the rule, so I will pay the fine.” | *broke | break | broken | Passado de “break”: “broke”.
+theo: But he is the judge! He doesn't have to pay! | Mas ele é o juiz! Ele não precisa pagar!
+lucas: He wrote the rule, son. He has to follow it first. | Ele escreveu a regra, filho. Ele tem que segui-la primeiro.
+!m Por que o juiz multou a si mesmo? | *Porque a lei vale também para quem a escreve | Porque tinha dinheiro sobrando | Porque Alice mandou | Aconteceu de verdade em 2013, no estado de Michigan, nos Estados Unidos.
+alice: He paid in front of everybody, and nobody laughed. | Ele pagou na frente de todos, e ninguém riu.
+theo: Mom, I have to tell you something about the lamp. | Mamãe, eu tenho que lhe contar uma coisa sobre o abajur.
+!de What is Theo going to do? | *Tell the truth | Buy a phone | Become a judge | O exemplo do juiz valeu por dez sermões.
+R alice Good morning. How can I help you? | Bom dia. Como posso ajudá-lo?
+> I broke a window, and I want to make it right. | Eu quebrei uma janela e quero consertar o erro. | I have to pay a fine. ; I was a witness. ; I don't understand this law.
++ Did anybody see what happened? | Alguém viu o que aconteceu?
+> Yes, there was a witness. | Sim, havia uma testemunha. | No, but I left a note. ; My neighbor saw everything. ; No, ma'am, but it was me.
++ I see. What are you going to do now? | Entendi. O que você vai fazer agora?
+> I'm going to take responsibility. | Eu vou assumir a responsabilidade. | I'm going to tell the whole truth. ; I will pay for the window. ; I will talk to the owner.
+I Você é o tipo de pessoa que deixa o bilhete no para-brisa.
+J Quando você errar, uma frase vai sair antes de qualquer desculpa: “I will make it right.”
+F Imagine que ninguém viu. | Imagine que ninguém nunca vai saber. | Perceba que você sabe, e que isso basta para fazer o certo.
+
+=== 69 | w106 | th_voiced final_consonant schwa
+G Let + pessoa + verbo; allow + pessoa + to; as long as; without + -ing.
+c Freedom and order | Liberdade e ordem
+c Without the law | Sem a lei
+c Let him speak | Deixe-o falar
+c Allow people to choose | Permitir que as pessoas escolham
+c As long as | Desde que
+c Within the rules | Dentro das regras
+c Freedom of speech | Liberdade de expressão
+c Stand guard | Montar guarda
+c Keep the peace | Manter a paz
+c Free to choose | Livre para escolher
+s alice Freedom and order need each other. | A liberdade e a ordem precisam uma da outra.
+s lucas Without the law, the strong do what they want. | Sem a lei, os fortes fazem o que querem.
+s alice I don't agree with him, but let him speak. | Eu não concordo com ele, mas deixe-o falar.
+s lucas Good laws allow people to choose. | Boas leis permitem que as pessoas escolham.
+s alice You can play outside as long as you stay in the yard. | Você pode brincar lá fora, desde que fique no quintal.
+s lucas A game is more fun within the rules. | Um jogo é mais divertido dentro das regras.
+s alice Freedom of speech is for everybody. | A liberdade de expressão é para todos.
+s lucas My soldiers stand guard while the city sleeps. | Os meus soldados montam guarda enquanto a cidade dorme.
+s theo Am I free to choose my shoes? | Eu sou livre para escolher os meus sapatos?
+s lucas A good officer knows how to keep the peace. | Um bom oficial sabe manter a paz.
+N Let × allow | let + pessoa + verbo (sem “to”): Let him speak. // allow + pessoa + to + verbo: The law allows us to vote. // as long as = desde que: You can go as long as you call me. // without + verbo com -ing = sem fazer algo: without asking.
+f 3 speak / to speak / speaking | Depois de “let him”: verbo sem “to”.
+f 4 to / for / of | “Allow people to choose”: com “allow”, o “to” aparece.
+f 5 long / far / much | “As long as” = desde que.
+f 7 of / for / in | “Freedom of speech” = liberdade de expressão.
+x Your brother has a different opinion. What do you tell the family? | *Let him speak. | Let him to speak. | Let he speaks. | “Let” + him + verbo sem “to”.
+x Your daughter wants to visit a friend. What do you say? | *You can go as long as you come back by six. | You can go as far as you come back by six. | You can go as well you come back by six. | “As long as” = desde que.
+x Which one is about freedom of speech? | *I disagree, but he can say it. | He is wrong, so close his mouth. | Only my friends can talk. | Liberdade de expressão vale também para quem discorda de nós.
+P Em “the law” e “the order”, o “the” muda: “dhâ lóó”, mas “dhi ÓR-dâr” antes de vogal. | th_voiced
+T1 Liberdade e ordem | Falar de limites que protegem. | Quando você concluir esta lição, vai poder defender a liberdade em inglês com calma e com firmeza.
+T2 Desde que | Dar permissão com condição. | Quando você disser “as long as”, o seu “sim” vai vir com direção.
+D As cenouras de Maitê
+alice: Maitê, eat your carrots. | Maitê, coma as cenouras.
+maite: No! | Não!
+theo: Mom, let her speak. It's freedom of speech! | Mamãe, deixe-a falar. É liberdade de expressão!
+alice: She is free to speak, as long as she eats. | Ela é livre para falar, desde que coma.
+maite: No, please! | Não, por favor!
+lucas: She said “please”! Freedom and order at the same table. | Ela disse “por favor”! Liberdade e ordem na mesma mesa.
+L De guarda até as seis
+lucas: Hello, my love. I'm on guard tonight until six. | Alô, meu amor. Eu estou de guarda hoje até as seis.
+alice: Is it cold there? | Está frio aí?
+lucas: Very cold. But the stars are beautiful. | Muito frio. Mas as estrelas estão lindas.
+alice: Theo wants to know what you are guarding. | O Theo quer saber o que você está guardando.
+lucas: Tell him I'm guarding his sleep. | Diga a ele que eu estou guardando o sono dele.
+alice: He is already asleep, with your old hat on. | Ele já está dormindo, com o seu quepe velho na cabeça.
+? Until what time is Lucas on guard? | *Six o'clock | Ten o'clock | Midnight
+? What is he guarding, in his own words? | *Theo's sleep | The stars | The gate
+? What is Theo wearing? | *His father's old hat | A new coat | His school shirt
+H 🪁 A Linha da Pipa | Vento bom, céu limpo. A pipa de Theo já é um pontinho lá no alto. Mas ele acha que ela poderia ir mais longe.
+theo: Dad, look how high it is! But the string is holding it back. | Papai, olhe como ela está alta! Mas a linha a está segurando.
+lucas: Is that what you think? | É isso que você acha?
+!de What does Theo think about the string? | *It doesn't let the kite go higher | It is a beautiful color | It is too expensive | Visto daqui de baixo, todo limite parece uma prisão.
+theo: If I cut it, the kite will be free! | Se eu cortar, a pipa vai ser livre!
+lucas: It's your kite. You are free to choose. | A pipa é sua. Você é livre para escolher.
+!ce Alice dá um conselho. Complete: “Don't cut it ___ thinking first.” | *without | within | with | “Without” + verbo com -ing: “without thinking” = sem pensar.
+theo: It's falling! Why is it falling? It's free now! | Ela está caindo! Por que está caindo? Agora ela é livre!
+alice: The string wasn't holding it down, my son. It was holding it up. | A linha não a prendia embaixo, meu filho. Ela a mantinha no alto.
+!m O que a pipa ensinou? | *Que certos limites nos mantêm no alto | Que o vento não presta | Que pipa é coisa perigosa | Corte a linha, e a pipa não sobe: despenca.
+lucas: We found it in a tree. It's broken, but we can fix it. | Nós a achamos numa árvore. Está quebrada, mas podemos consertar.
+theo: And this time, I want a stronger string! | E desta vez eu quero uma linha mais forte!
+!de What has changed in Theo? | *Now he understands the string | Now he hates the wind | Now he wants a boat | Quem entende a linha voa mais alto.
+R lucas Good evening. What is freedom for you? | Boa noite. O que é a liberdade para você?
+> Freedom is choosing the right thing. | Liberdade é escolher a coisa certa. | Freedom needs order. ; It's living in peace. ; I'm free to choose.
++ And do we need rules? | E nós precisamos de regras?
+> Yes. Without the law, nobody is safe. | Sim. Sem a lei, ninguém está seguro. | Of course, sir. ; Yes, as long as they are fair. ; Every game needs rules.
++ What do you do when someone disagrees with you? | O que você faz quando alguém discorda de você?
+> I let him speak, and then I answer. | Eu o deixo falar e depois respondo. | I listen first. ; I speak with respect. ; Freedom of speech is for everybody.
+I Você é o tipo de pessoa livre o bastante para escolher o que é certo.
+J Quando um limite justo incomodar, você vai se lembrar da pipa.
+F Imagine uma pipa bem alta, num dia de vento. | Sinta a linha firme na sua mão. | Perceba que é ela que lhe dá a altura.
+
+=== 70 | w70 | final_l final_consonant w_sound
+G First conditional: If + presente, will; unless; otherwise; as soon as.
+c If it rains | Se chover
+c I'll call you if I'm late | Eu ligo se me atrasar
+c We'll miss the bus | Nós vamos perder o ônibus
+c Unless you hurry | A menos que você se apresse
+c If you study hard | Se você estudar bastante
+c You'll be fine | Você vai ficar bem
+c As soon as I can | Assim que eu puder
+c Otherwise | Do contrário
+c What will you do if it breaks? | O que você vai fazer se quebrar?
+c I'll be there if you need me | Eu estarei lá se você precisar
+s theo If it rains, we will play inside. | Se chover, nós vamos brincar dentro de casa.
+s lucas I'll call you if I'm late. | Eu ligo para você se me atrasar.
+s alice We'll miss the bus unless you hurry. | Nós vamos perder o ônibus, a menos que você se apresse.
+s alice If you study hard, you will pass the test. | Se você estudar bastante, vai passar na prova.
+s lucas I'll come home as soon as I can. | Eu venho para casa assim que eu puder.
+s alice Wear your coat. Otherwise, you'll catch a cold. | Vista o casaco. Do contrário, você vai pegar um resfriado.
+s theo What will you do if it breaks? | O que o senhor vai fazer se quebrar?
+s lucas Breathe slowly, and you'll be fine. | Respire devagar, e você vai ficar bem.
+s lucas I'll be there if you need me. | Eu estarei lá se você precisar de mim.
+s alice If we leave now, we will arrive early. | Se sairmos agora, vamos chegar cedo.
+N If + presente, will | If it rains, we will stay home. Depois de “if”, nada de “will”. // A ordem pode inverter, e a vírgula some: We will stay home if it rains. // unless = a menos que. // otherwise = do contrário. // as soon as I can = assim que eu puder.
+f 1 rains / will rain / rained | Depois de “if”: presente. “If it rains”.
+f 3 unless / because / if | “Unless” = a menos que.
+f 4 will / would / did | If + presente, will.
+f 6 Otherwise / Because / Unless | “Otherwise” = do contrário.
+x Dark clouds before a picnic. What do you say? | *If it rains, we'll eat inside. | If it will rain, we eat inside. | If it rained, we'll eat inside. | Depois de “if”, presente; na outra parte, “will”.
+x Your son is slow this morning. What do you say? | *We'll be late unless you hurry. | We'll be late if you hurry. | We'll be late because you hurry. | “Unless” = a menos que.
+x Your friend is nervous before a test. What do you say? | *I'll be there if you need me. | I'm there if you will need me. | I was there if you need me. | Depois de “if”: presente.
+P “I'll” e “you'll” terminam com o L escuro: “ÁI-ol”, “IÚ-ol”. | final_l
+T1 Se chover | Fazer planos com “if” e “will”. | Quando você concluir esta lição, nenhum “e se” vai pegar você de surpresa.
+T2 A menos que | Avisar com “unless” e “otherwise”. | Quando você disser “I'll be there if you need me”, vai ser uma promessa.
+D A onça e a cantora
+theo: Dad, what will we do if a jaguar comes? | Papai, o que nós vamos fazer se vier uma onça?
+lucas: If a jaguar comes, we will sing. | Se vier uma onça, nós vamos cantar.
+theo: Sing? Why? | Cantar? Por quê?
+lucas: If your mother sings with us, the jaguar will run away. | Se a sua mãe cantar conosco, a onça vai fugir.
+alice: I heard that! | Eu ouvi isso!
+lucas: And now I will sleep outside with the jaguar. | E agora eu vou dormir lá fora com a onça.
+L O plano B
+alice: The picnic is tomorrow. What if it rains? | O piquenique é amanhã. E se chover?
+lucas: If it rains, we'll eat in the living room. | Se chover, nós comemos na sala.
+alice: And if your parents come, too? | E se os seus pais vierem também?
+lucas: Then we'll need two more chairs and another pie. | Então vamos precisar de mais duas cadeiras e de outra torta.
+alice: I'll make the pie if you wash the car. | Eu faço a torta se você lavar o carro.
+lucas: If it rains, the car will wash itself! | Se chover, o carro vai se lavar sozinho!
+? Where will they eat if it rains? | *In the living room | In the car | At a restaurant
+? What will they need if the parents come? | *Two chairs and a pie | Two pies and a chair | A bigger car
+? What does Alice want Lucas to do? | *Wash the car | Make the pie | Call his parents
+H 🐕 A Luz da Varanda | Theo esqueceu o portão aberto, e Major, o cachorro da família, sumiu. Já é noite, e começou a ventar.
+theo: It's my fault. He will never come back! | A culpa é minha. Ele nunca vai voltar!
+lucas: If we think like that, we won't find him. Get your flashlight. | Se pensarmos assim, não vamos achá-lo. Pegue a sua lanterna.
+!de How did Major get out? | *Theo left the gate open | The wind broke the door | Lucas let him out | A culpa já foi confessada. Agora é procurar.
+alice: If he is lost, he will follow a smell he knows. | Se ele estiver perdido, vai seguir um cheiro que conhece.
+maite: My blanket! He loves my blanket! | O meu cobertor! Ele ama o meu cobertor!
+!de Why is the blanket a good idea? | *Major knows its smell | Major is cold | It is very light | A menor da casa teve a melhor ideia da noite.
+lucas: We'll put it by the gate, and we'll leave the light on. | Vamos pôr o cobertor ao lado do portão e deixar a luz acesa.
+theo: And if he doesn't come tonight? | E se ele não vier hoje?
+!ce Complete a resposta de Lucas: “If he doesn't come tonight, the light ___ be on tomorrow, too.” | *will | would | is | If + presente, will.
+alice: Theo, wake up. Look at the porch. | Theo, acorde. Olhe a varanda.
+theo: Major! You saw the light! | Major! Você viu a luz!
+!m O que a luz acesa dizia? | *Que ninguém tinha desistido dele | Que a conta estava paga | Que era hora de dormir | Quem ama deixa a luz acesa.
+R lucas The trip is on Saturday. What will you do if it rains? | A viagem é no sábado. O que você vai fazer se chover?
+> If it rains, I'll stay home with my family. | Se chover, vou ficar em casa com a minha família. | We'll go on Sunday. ; I'll take my raincoat. ; If it rains, we'll play cards.
++ And if the car doesn't start? | E se o carro não pegar?
+> I'll call you as soon as I can. | Eu ligo para o senhor assim que eu puder. | We'll take the bus. ; I'll ask my neighbor for help. ; We'll walk, sir.
++ Good plan. Will you call me if you need help? | Bom plano. Você me liga se precisar de ajuda?
+> Of course. And I'll be there if you need me. | Claro. E eu estarei lá se o senhor precisar de mim. | Yes, I will. ; I promise. ; Yes, sir. Thank you.
+I Você é o tipo de pessoa que tem um plano e deixa uma luz acesa.
+J Quando pensar “e se der errado?”, a sua mente vai responder: “If it does, I'll be ready.”
+F Imagine alguém voltando para casa numa noite escura. | Veja, de longe, uma janela acesa. | Perceba que essa luz pode ser a sua.
+
+=== 71 | w107 | r_sound silent final_consonant
+G Second conditional: If + passado, would; If I were you; I wish + passado.
+c If I were you | Se eu fosse você
+c I would tell the truth | Eu diria a verdade
+c What would you do? | O que você faria?
+c If I had more time | Se eu tivesse mais tempo
+c In his place | No lugar dele
+c I wish I knew | Quem me dera saber
+c If money were no problem | Se dinheiro não fosse problema
+c I wouldn't worry | Eu não me preocuparia
+c It would be a pity | Seria uma pena
+c That would be wonderful | Isso seria maravilhoso
+s alice If I were you, I would tell the truth. | Se eu fosse você, eu diria a verdade.
+s theo What would you do with a million dollars? | O que você faria com um milhão de dólares?
+s lucas If I had more time, I would learn to paint. | Se eu tivesse mais tempo, aprenderia a pintar.
+s alice If money were no problem, would you still work? | Se dinheiro não fosse problema, você ainda trabalharia?
+s lucas In his place, I would call my father. | No lugar dele, eu ligaria para o meu pai.
+s theo If I could fly, I would visit the moon. | Se eu pudesse voar, visitaria a Lua.
+s alice It would be a pity to stop now. | Seria uma pena parar agora.
+s lucas If I were you, I wouldn't worry. | Se eu fosse você, eu não me preocuparia.
+s alice I wish I knew her name. | Quem me dera saber o nome dela.
+s theo If I were a cat, I would sleep all day. | Se eu fosse um gato, dormiria o dia todo.
+N If + passado, would | Para imaginar (não é passado!): If I had time, I would help. // If I were: no inglês cuidado, “were” vale para todos: If he were here. // I wish + passado = quem me dera: I wish I knew. // Possível: If it rains, I will… Imaginado: If I could fly, I would…
+f 1 were / am / be | “If I were you” = se eu fosse você.
+f 3 had / have / will have | If + passado: “had”.
+f 6 would / will / did | “If I could” é imaginação: “would”.
+f 9 knew / know / known | “I wish” + passado: “knew”.
+x Your friend asks you for advice. What do you say? | *If I were you, I would tell the truth. | If I am you, I tell the truth. | If I were you, I told the truth. | If + passado, would.
+x You don't have a garden, but you dream about one. What do you say? | *If I had a garden, I would plant roses. | If I have a garden, I would plant roses. | If I had a garden, I will plant roses. | If + passado, would.
+x Which one is pure imagination? | *If I could fly, I would visit the moon. | If it rains, I will stay home. | When I get home, I will call you. | “Could… would” = imaginação.
+P “Were” não é “uér”: é “uâr”, com a língua enrolada, como em “her” e “bird”. | r_sound
+T1 Se eu fosse você | Dar conselhos com delicadeza. | Quando você concluir esta lição, os seus conselhos vão soar como convite, não como ordem.
+T2 O que você faria? | Imaginar com “if” e “would”. | Quando alguém perguntar “What would you do?”, a sua imaginação vai responder em inglês.
+D O homem invisível
+theo: Dad, if you were invisible, what would you do? | Papai, se o senhor fosse invisível, o que faria?
+lucas: I would take a nap, and nobody would find me. | Eu tiraria uma soneca, e ninguém me acharia.
+theo: And you, Mom? | E a senhora, mamãe?
+alice: I would eat chocolate in the bathroom. | Eu comeria chocolate no banheiro.
+lucas: But you already do that! | Mas você já faz isso!
+alice: Yes. And if I were invisible, you wouldn't know. | É. E se eu fosse invisível, você não saberia.
+L Um milhão de dólares
+lucas: What would you do if you won a million dollars? | O que você faria se ganhasse um milhão de dólares?
+alice: First, I would pay for my mother's house. | Primeiro, eu pagaria a casa da minha mãe.
+lucas: And then? | E depois?
+alice: I would build a library for the children on our street. | Eu construiria uma biblioteca para as crianças da nossa rua.
+lucas: Would you stop working? | Você pararia de trabalhar?
+alice: Never! Who would defend the widows? | Nunca! Quem defenderia as viúvas?
+? What would Alice do first? | *Pay for her mother's house | Build a library | Travel around the world
+? Who would the library be for? | *The children on their street | Her clients | The soldiers
+? Would she stop working? | *No, never | Yes, right away | Only on Fridays
+H ☎️ O Imperador e o Professor | Filadélfia, 1876. Faz calor, os juízes da exposição estão cansados, e ninguém quer ver a invenção de um jovem professor. Alice conta a história, e Theo imagina.
+alice: The judges said, “If it were not so hot, we would stay.” | Os juízes disseram: “Se não estivesse tão quente, nós ficaríamos.”
+theo: Poor teacher! What would you do, Mom? | Coitado do professor! O que a senhora faria, mamãe?
+!de Why were the judges leaving? | *They were hot and tired | They had no tickets | They didn't like teachers | O professor se chamava Alexander Graham Bell.
+alice: Then a man with a beard said, “Mr. Bell! How are your students?” | Então um homem de barba disse: “Senhor Bell! Como vão os seus alunos?”
+lucas: It was Dom Pedro the Second, the emperor of Brazil! | Era Dom Pedro II, o imperador do Brasil!
+!de How did the emperor know Bell? | *He had visited his class | He had read his letters | He had bought his house | Dias antes, em Boston, Dom Pedro tinha visitado a classe em que Bell ensinava alunos surdos.
+alice: The emperor put the strange machine to his ear and jumped. | O imperador pôs a estranha máquina no ouvido e deu um salto.
+theo: What did he hear? | O que ele ouviu?
+!ce Complete a frase que correu o mundo: “My God, it ___!” | *talks | talk | talking | “It” pede S: “it talks”. Era a primeira vez que ele ouvia um telefone.
+lucas: The judges came back, and the telephone became famous. | Os juízes voltaram, e o telefone ficou famoso.
+theo: If he were here, I would call him right now! | Se ele estivesse aqui, eu ligaria para ele agora mesmo!
+!m O que mudou a sorte daquela invenção? | *Um imperador que respeitava professores | O calor da Filadélfia | A pressa dos juízes | Conta-se que ele dizia: se não fosse imperador, gostaria de ser professor.
+R alice A friend found a wallet full of money. What would you do? | Um amigo achou uma carteira cheia de dinheiro. O que você faria?
+> I would look for the owner. | Eu procuraria o dono. | I would call the owner. ; If I were him, I would give it back. ; I would take it to the police.
++ And if the owner were very rich? | E se o dono fosse muito rico?
+> It would be the same. It isn't mine. | Seria a mesma coisa. Não é minha. | I would still give it back. ; It wouldn't matter. ; The truth is the same for everybody.
++ Good. And if you had one more hour every day? | Bom. E se você tivesse uma hora a mais todo dia?
+> I would read to my children. That would be wonderful. | Eu leria para os meus filhos. Isso seria maravilhoso. | I would sleep! ; I would learn the piano. ; I would visit my parents.
+I Você é o tipo de pessoa que se põe no lugar do outro antes de aconselhar.
+J Quando um amigo pedir conselho, a sua frase vai começar com gentileza: “If I were you, I would listen first.”
+F Imagine a pessoa que você seria se já falasse inglês sem medo. | Veja como ela entra numa sala, como ela cumprimenta. | Perceba que ela já mora em você, e só está treinando.
+
+=== 72 | w108 | silent final_consonant th_voiced
+G Graus de dever: must, should, ought to, had better.
+c You should apologize | Você deveria pedir desculpas
+c You ought to know | Você deveria saber
+c We must be careful | Nós temos que tomar cuidado
+c You shouldn't worry | Você não deveria se preocupar
+c You had better go | É melhor você ir
+c Out of respect | Por respeito
+c Good manners | Boas maneiras
+c It's the least we can do | É o mínimo que podemos fazer
+c Keep a secret | Guardar um segredo
+c I have no choice | Eu não tenho escolha
+s alice You should apologize to your sister. | Você deveria pedir desculpas à sua irmã.
+s lucas We must be careful on this road. | Nós temos que tomar cuidado nesta estrada.
+s alice You ought to know the truth. | Você deveria saber a verdade.
+s lucas You shouldn't worry so much. | Você não deveria se preocupar tanto.
+s alice You had better go now, or you'll be late. | É melhor você ir agora, ou vai se atrasar.
+s theo Should I knock before I open the door? | Eu deveria bater antes de abrir a porta?
+s lucas We take off our hats out of respect. | Nós tiramos o chapéu por respeito.
+s alice Good manners cost nothing. | Boas maneiras não custam nada.
+s theo I can keep a secret, but Maitê can't. | Eu sei guardar um segredo, mas a Maitê não sabe.
+s lucas Let's carry her bags. It's the least we can do. | Vamos carregar as sacolas dela. É o mínimo que podemos fazer.
+N Quatro graus de dever | must = obrigação forte: You must stop. // should = conselho: You should rest. // ought to = dever moral, um pouco mais formal: We ought to help. // had better = é melhor, senão…: You had better hurry. // Só “ought” leva “to”: should go, must go, ought to go.
+f 1 should / should to / shoulds | “Should” + verbo sem “to”.
+f 3 ought / must / should | O “to” entrega a resposta: “ought to know”.
+f 5 better / best / good | “You had better go” = é melhor você ir.
+f 7 out / off / away | “Out of respect” = por respeito.
+x A friend has had a bad cough for two weeks. What do you say? | *You should see a doctor. | You should to see a doctor. | You must seeing a doctor. | “Should” + verbo sem “to”.
+x The sign says “Danger!” What do you tell a child? | *You must not touch it. | You ought to touch it. | You should touch it once. | “Must not” = é proibido.
+x Which one is a moral duty? | *We ought to visit the widow. | We might watch a movie. | We could buy a boat. | “Ought to” = dever moral.
+P Em “ought”, o “gh” é mudo: “ót”. E em “should” o L também: “xúd”. | silent
+T1 O que se deve fazer | Dar conselho, aviso e ordem na medida certa. | Quando você concluir esta lição, vai saber quando um “should” vale mais do que um “must”.
+T2 Por respeito | Falar de deveres que não estão na lei. | Quando você disser “We ought to help”, alguém vai se levantar junto com você.
+D Que dia é hoje?
+theo: Dad, you should buy flowers for Mom. | Papai, o senhor deveria comprar flores para a mamãe.
+lucas: Why? What day is it today? | Por quê? Que dia é hoje?
+theo: I can't tell you. I must keep a secret. | Não posso contar. Eu tenho que guardar um segredo.
+lucas: Oh, no! Is it our anniversary? | Ah, não! É o nosso aniversário de casamento?
+theo: You had better run, Dad. The store closes at six! | É melhor o senhor correr, papai. A loja fecha às seis!
+alice: Good evening, my love. Why are you wearing two different shoes? | Boa noite, meu amor. Por que você está usando dois sapatos diferentes?
+L Dois bons ouvidos
+alice: Mrs. Lima lives alone now. We ought to visit her. | A dona Lima mora sozinha agora. Nós deveríamos visitá-la.
+lucas: Should we call first? | Deveríamos ligar antes?
+alice: Yes. And we shouldn't stay too long. | Sim. E não deveríamos ficar tempo demais.
+lucas: What should we take? | O que deveríamos levar?
+alice: Soup, bread, and two good ears. | Sopa, pão e dois bons ouvidos.
+lucas: Then I have no choice. I must turn off my phone. | Então eu não tenho escolha. Tenho que desligar o celular.
+? Who lives alone now? | *Mrs. Lima | Alice's mother | Lucas's aunt
+? What should they do before the visit? | *Call her | Bake a cake | Buy flowers
+? What does “two good ears” mean? | *They should listen to her | They should wash their ears | They should play music
+H 🎩 O Cortejo de um Carro Só | Numa rua tranquila, passa um carro fúnebre. Atrás dele vem um carro só. Lucas encosta, desce e tira o quepe.
+theo: Dad, why have we stopped? Did you know him? | Papai, por que nós paramos? O senhor o conhecia?
+lucas: No, son. We stop out of respect. | Não, filho. Nós paramos por respeito.
+!de Why does Lucas take off his hat? | *To show respect | Because it is hot | To call a friend | Não era preciso conhecer o homem. Bastava ser homem também.
+alice: There is only one car behind him. An old lady, all alone. | Há só um carro atrás dele. Uma senhora idosa, sozinha.
+theo: Where is everybody else? | Onde estão todos os outros?
+!de What does Alice notice? | *The lady is alone | The street is noisy | The car is new | Quem repara nos outros vê o que ninguém vê.
+lucas: I think we ought to go with her. | Eu acho que nós deveríamos ir com ela.
+theo: But my soccer game starts at three! | Mas o meu jogo de futebol começa às três!
+!m Theo fica em silêncio por um momento. O que ele deveria perceber? | *Que uma pessoa vale mais do que um jogo | Que três horas é tarde | Que o carro anda devagar | Theo olhou para o banco da frente e disse baixinho: “Let's go, Dad.”
+alice: She held your hand the whole time, Theo. | Ela segurou a sua mão o tempo todo, Theo.
+theo: She said he loved soccer, too. | Ela disse que ele também amava futebol.
+!ce Complete o que Lucas diz no caminho de casa: “It's the ___ we can do, son.” | *least | last | less | “The least we can do” = o mínimo que podemos fazer.
+R lucas You look worried. What happened? | Você parece preocupado. O que aconteceu?
+> I said something unkind to my brother. | Eu disse uma coisa rude ao meu irmão. | I forgot my wife's birthday. ; I broke a promise. ; I lost my neighbor's ladder.
++ Then you should apologize today. | Então você deveria pedir desculpas hoje.
+> You're right. I ought to call him. | O senhor tem razão. Eu deveria ligar para ele. | Should I write to him? ; I know. I have no choice. ; What should I say, sir?
++ Be simple and honest. You had better go now, before dinner. | Seja simples e honesto. É melhor você ir agora, antes do jantar.
+> I will. Thank you for the advice. | Eu vou. Obrigado pelo conselho. | Yes, sir. ; It's the least I can do. ; I will, and I won't be late.
+I Você é o tipo de pessoa que faz o que deve sem esperar que lhe peçam.
+J Quando surgir a dúvida, a sua consciência vai falar em inglês: “We ought to help.”
+F Imagine alguém sozinho numa tarde difícil. | Veja a porta se abrir e você entrar, sem pressa. | Perceba que estar presente é o mínimo, e às vezes é tudo.

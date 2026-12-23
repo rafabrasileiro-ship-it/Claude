@@ -6,7 +6,7 @@ import curriculumData from '../data/curriculum.json';
 import radioData from '../data/radio.json';
 import earData from '../data/ear.json';
 import { LEVEL_FILES } from '../data/levels';
-import type { Curriculum, LevelContent, RadioEpisode } from '../types';
+import type { Curriculum, LevelContent, RadioEpisode, ReadingText } from '../types';
 
 export const curriculum = curriculumData as Curriculum;
 /** Conteúdo de um nível (o arquivo só é lido quando alguém pede). */
@@ -17,7 +17,9 @@ export interface EarGroup { id: string; title: string; tip: string; pairs: [stri
 export const earGroups = earData as unknown as EarGroup[];
 export const wisdom = wisdomData as { id: string; en: string; pt: string; source: string; kind: string }[];
 export const wisdomById = (id: string) => wisdom.find((w) => w.id === id);
-export const readings = readingData as { id: string; title: string; author: string; level: number; cost: number; words: [string, string][]; sourceNote: string }[];
+export const readings = readingData as unknown as ReadingText[];
+/** Texto corrido de uma linha da Biblioteca (é também a chave da gravação). */
+export const lineText = (pairs: [string, string][]) => pairs.map((p) => p[0]).join(' ');
 export interface PronTip { id: string; title: string; words: string[]; rx: string; tip: string }
 export const pronTips = pronData as PronTip[];
 export const mascot = characters.mascot;

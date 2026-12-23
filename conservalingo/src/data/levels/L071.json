@@ -1,0 +1,767 @@
+{
+ "id": "L071",
+ "number": 71,
+ "origin": "autoral",
+ "title": "Second Conditional",
+ "grammar": "Second conditional: If + passado, would; If I were you; I wish + passado.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "If I were you",
+   "pt": "Se eu fosse você"
+  },
+  {
+   "id": "c2",
+   "en": "I would tell the truth",
+   "pt": "Eu diria a verdade"
+  },
+  {
+   "id": "c3",
+   "en": "What would you do?",
+   "pt": "O que você faria?"
+  },
+  {
+   "id": "c4",
+   "en": "If I had more time",
+   "pt": "Se eu tivesse mais tempo"
+  },
+  {
+   "id": "c5",
+   "en": "In his place",
+   "pt": "No lugar dele"
+  },
+  {
+   "id": "c6",
+   "en": "I wish I knew",
+   "pt": "Quem me dera saber"
+  },
+  {
+   "id": "c7",
+   "en": "If money were no problem",
+   "pt": "Se dinheiro não fosse problema"
+  },
+  {
+   "id": "c8",
+   "en": "I wouldn't worry",
+   "pt": "Eu não me preocuparia"
+  },
+  {
+   "id": "c9",
+   "en": "It would be a pity",
+   "pt": "Seria uma pena"
+  },
+  {
+   "id": "c10",
+   "en": "That would be wonderful",
+   "pt": "Isso seria maravilhoso"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "alice",
+   "en": "If I were you, I would tell the truth.",
+   "pt": "Se eu fosse você, eu diria a verdade."
+  },
+  {
+   "id": "s2",
+   "who": "theo",
+   "en": "What would you do with a million dollars?",
+   "pt": "O que você faria com um milhão de dólares?"
+  },
+  {
+   "id": "s3",
+   "who": "lucas",
+   "en": "If I had more time, I would learn to paint.",
+   "pt": "Se eu tivesse mais tempo, aprenderia a pintar."
+  },
+  {
+   "id": "s4",
+   "who": "alice",
+   "en": "If money were no problem, would you still work?",
+   "pt": "Se dinheiro não fosse problema, você ainda trabalharia?"
+  },
+  {
+   "id": "s5",
+   "who": "lucas",
+   "en": "In his place, I would call my father.",
+   "pt": "No lugar dele, eu ligaria para o meu pai."
+  },
+  {
+   "id": "s6",
+   "who": "theo",
+   "en": "If I could fly, I would visit the moon.",
+   "pt": "Se eu pudesse voar, visitaria a Lua."
+  },
+  {
+   "id": "s7",
+   "who": "alice",
+   "en": "It would be a pity to stop now.",
+   "pt": "Seria uma pena parar agora."
+  },
+  {
+   "id": "s8",
+   "who": "lucas",
+   "en": "If I were you, I wouldn't worry.",
+   "pt": "Se eu fosse você, eu não me preocuparia."
+  },
+  {
+   "id": "s9",
+   "who": "alice",
+   "en": "I wish I knew her name.",
+   "pt": "Quem me dera saber o nome dela."
+  },
+  {
+   "id": "s10",
+   "who": "theo",
+   "en": "If I were a cat, I would sleep all day.",
+   "pt": "Se eu fosse um gato, dormiria o dia todo."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O homem invisível",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "theo",
+     "en": "Dad, if you were invisible, what would you do?",
+     "pt": "Papai, se o senhor fosse invisível, o que faria?"
+    },
+    {
+     "who": "lucas",
+     "en": "I would take a nap, and nobody would find me.",
+     "pt": "Eu tiraria uma soneca, e ninguém me acharia."
+    },
+    {
+     "who": "theo",
+     "en": "And you, Mom?",
+     "pt": "E a senhora, mamãe?"
+    },
+    {
+     "who": "alice",
+     "en": "I would eat chocolate in the bathroom.",
+     "pt": "Eu comeria chocolate no banheiro."
+    },
+    {
+     "who": "lucas",
+     "en": "But you already do that!",
+     "pt": "Mas você já faz isso!"
+    },
+    {
+     "who": "alice",
+     "en": "Yes. And if I were invisible, you wouldn't know.",
+     "pt": "É. E se eu fosse invisível, você não saberia."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Um milhão de dólares",
+  "lines": [
+   {
+    "who": "lucas",
+    "en": "What would you do if you won a million dollars?",
+    "pt": "O que você faria se ganhasse um milhão de dólares?"
+   },
+   {
+    "who": "alice",
+    "en": "First, I would pay for my mother's house.",
+    "pt": "Primeiro, eu pagaria a casa da minha mãe."
+   },
+   {
+    "who": "lucas",
+    "en": "And then?",
+    "pt": "E depois?"
+   },
+   {
+    "who": "alice",
+    "en": "I would build a library for the children on our street.",
+    "pt": "Eu construiria uma biblioteca para as crianças da nossa rua."
+   },
+   {
+    "who": "lucas",
+    "en": "Would you stop working?",
+    "pt": "Você pararia de trabalhar?"
+   },
+   {
+    "who": "alice",
+    "en": "Never! Who would defend the widows?",
+    "pt": "Nunca! Quem defenderia as viúvas?"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What would Alice do first?",
+    "options": [
+     "Pay for her mother's house",
+     "Build a library",
+     "Travel around the world"
+    ],
+    "answer": "Pay for her mother's house",
+    "lang": "pt"
+   },
+   {
+    "q": "Who would the library be for?",
+    "options": [
+     "The children on their street",
+     "Her clients",
+     "The soldiers"
+    ],
+    "answer": "The children on their street",
+    "lang": "pt"
+   },
+   {
+    "q": "Would she stop working?",
+    "options": [
+     "No, never",
+     "Yes, right away",
+     "Only on Fridays"
+    ],
+    "answer": "No, never",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Imperador e o Professor",
+  "icon": "☎️",
+  "cast": [
+   "alice",
+   "theo",
+   "lucas"
+  ],
+  "intro": "Filadélfia, 1876. Faz calor, os juízes da exposição estão cansados, e ninguém quer ver a invenção de um jovem professor. Alice conta a história, e Theo imagina.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "The judges said, “If it were not so hot, we would stay.”",
+      "pt": "Os juízes disseram: “Se não estivesse tão quente, nós ficaríamos.”"
+     },
+     {
+      "who": "theo",
+      "en": "Poor teacher! What would you do, Mom?",
+      "pt": "Coitado do professor! O que a senhora faria, mamãe?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why were the judges leaving?",
+     "options": [
+      "They were hot and tired",
+      "They had no tickets",
+      "They didn't like teachers"
+     ],
+     "answer": "They were hot and tired",
+     "lang": "en",
+     "why": "O professor se chamava Alexander Graham Bell."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "Then a man with a beard said, “Mr. Bell! How are your students?”",
+      "pt": "Então um homem de barba disse: “Senhor Bell! Como vão os seus alunos?”"
+     },
+     {
+      "who": "lucas",
+      "en": "It was Dom Pedro the Second, the emperor of Brazil!",
+      "pt": "Era Dom Pedro II, o imperador do Brasil!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "How did the emperor know Bell?",
+     "options": [
+      "He had visited his class",
+      "He had read his letters",
+      "He had bought his house"
+     ],
+     "answer": "He had visited his class",
+     "lang": "en",
+     "why": "Dias antes, em Boston, Dom Pedro tinha visitado a classe em que Bell ensinava alunos surdos."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "The emperor put the strange machine to his ear and jumped.",
+      "pt": "O imperador pôs a estranha máquina no ouvido e deu um salto."
+     },
+     {
+      "who": "theo",
+      "en": "What did he hear?",
+      "pt": "O que ele ouviu?"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete a frase que correu o mundo: “My God, it ___!”",
+     "options": [
+      "talks",
+      "talk",
+      "talking"
+     ],
+     "answer": "talks",
+     "lang": "en",
+     "why": "“It” pede S: “it talks”. Era a primeira vez que ele ouvia um telefone."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "lucas",
+      "en": "The judges came back, and the telephone became famous.",
+      "pt": "Os juízes voltaram, e o telefone ficou famoso."
+     },
+     {
+      "who": "theo",
+      "en": "If he were here, I would call him right now!",
+      "pt": "Se ele estivesse aqui, eu ligaria para ele agora mesmo!"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que mudou a sorte daquela invenção?",
+     "options": [
+      "Um imperador que respeitava professores",
+      "O calor da Filadélfia",
+      "A pressa dos juízes"
+     ],
+     "answer": "Um imperador que respeitava professores",
+     "lang": "pt",
+     "why": "Conta-se que ele dizia: se não fosse imperador, gostaria de ser professor."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "alice",
+  "ask": "A friend found a wallet full of money. What would you do?",
+  "askPt": "Um amigo achou uma carteira cheia de dinheiro. O que você faria?",
+  "model": "I would look for the owner.",
+  "modelPt": "Eu procuraria o dono.",
+  "accept": [
+   "I would look for the owner.",
+   "I would call the owner.",
+   "If I were him, I would give it back.",
+   "I would take it to the police."
+  ],
+  "turns": [
+   {
+    "ask": "And if the owner were very rich?",
+    "askPt": "E se o dono fosse muito rico?",
+    "model": "It would be the same. It isn't mine.",
+    "modelPt": "Seria a mesma coisa. Não é minha.",
+    "accept": [
+     "It would be the same. It isn't mine.",
+     "I would still give it back.",
+     "It wouldn't matter.",
+     "The truth is the same for everybody."
+    ]
+   },
+   {
+    "ask": "Good. And if you had one more hour every day?",
+    "askPt": "Bom. E se você tivesse uma hora a mais todo dia?",
+    "model": "I would read to my children. That would be wonderful.",
+    "modelPt": "Eu leria para os meus filhos. Isso seria maravilhoso.",
+    "accept": [
+     "I would read to my children. That would be wonderful.",
+     "I would sleep!",
+     "I would learn the piano.",
+     "I would visit my parents."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w107",
+ "tips": [
+  "r_sound",
+  "silent",
+  "final_consonant"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que se põe no lugar do outro antes de aconselhar.",
+  "presupposition": "Quando um amigo pedir conselho, a sua frase vai começar com gentileza: “If I were you, I would listen first.”",
+  "futurePacing": [
+   "Imagine a pessoa que você seria se já falasse inglês sem medo.",
+   "Veja como ela entra numa sala, como ela cumprimenta.",
+   "Perceba que ela já mora em você, e só está treinando."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Se eu fosse você",
+   "objective": "Dar conselhos com delicadeza.",
+   "intro": "Quando você concluir esta lição, os seus conselhos vão soar como convite, não como ordem.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Your friend asks you for advice. What do you say?",
+     "options": [
+      "If I were you, I would tell the truth.",
+      "If I am you, I tell the truth.",
+      "If I were you, I told the truth."
+     ],
+     "answer": "If I were you, I would tell the truth.",
+     "explain": "If + passado, would.",
+     "speak": "If I were you, I would tell the truth."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "You don't have a garden, but you dream about one. What do you say?",
+     "options": [
+      "If I had a garden, I would plant roses.",
+      "If I have a garden, I would plant roses.",
+      "If I had a garden, I will plant roses."
+     ],
+     "answer": "If I had a garden, I would plant roses.",
+     "explain": "If + passado, would.",
+     "speak": "If I had a garden, I would plant roses."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "O que você faria?",
+   "objective": "Imaginar com “if” e “would”.",
+   "intro": "Quando alguém perguntar “What would you do?”, a sua imaginação vai responder em inglês.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "If + passado, would",
+     "body": "Para imaginar (não é passado!): If I had time, I would help.\nIf I were: no inglês cuidado, “were” vale para todos: If he were here.\nI wish + passado = quem me dera: I wish I knew.\nPossível: If it rains, I will… Imaginado: If I could fly, I would…",
+     "examples": [
+      "s1",
+      "s3",
+      "s6"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "were",
+     "options": [
+      "were",
+      "am",
+      "be"
+     ],
+     "explain": "“If I were you” = se eu fosse você."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "had",
+     "options": [
+      "had",
+      "have",
+      "will have"
+     ],
+     "explain": "If + passado: “had”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "would",
+     "options": [
+      "would",
+      "will",
+      "did"
+     ],
+     "explain": "“If I could” é imaginação: “would”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Um milhão de dólares",
+   "objective": "Achar os detalhes importantes sem ler nada.",
+   "intro": "Quando você fechar os olhos e ouvir, vai perceber que já separa cada palavra.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s9"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O homem invisível",
+   "objective": "Usar as novas expressões dentro de um diálogo real.",
+   "intro": "Quando você chegar à última fala, estas pessoas já vão parecer vizinhas suas.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.3"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Dizer as frases do nível em voz alta, sem ler por letras.",
+   "intro": "Quando você imitar a música da frase, e não só as palavras, vai soar muito mais natural.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Were” não é “uér”: é “uâr”, com a língua enrolada, como em “her” e “bird”.",
+     "tip": "r_sound"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Imperador e o Professor",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Which one is pure imagination?",
+     "options": [
+      "If I could fly, I would visit the moon.",
+      "If it rains, I will stay home.",
+      "When I get home, I will call you."
+     ],
+     "answer": "If I could fly, I would visit the moon.",
+     "explain": "“Could… would” = imaginação.",
+     "speak": "If I could fly, I would visit the moon."
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "knew",
+     "options": [
+      "knew",
+      "know",
+      "known"
+     ],
+     "explain": "“I wish” + passado: “knew”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s7"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

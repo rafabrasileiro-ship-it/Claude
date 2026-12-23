@@ -5,7 +5,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import characters from '../src/data/characters.json';
-import { curriculum, levelContent, people, pronTips, readings, wisdom } from '../src/engine/content';
+import { curriculum, levelContent, lineText, people, pronTips, readings, wisdom } from '../src/engine/content';
 import { AVAILABLE, LEVELS, allowedSpeakers, itemOf } from '../src/engine/levels';
 import { buildLesson } from '../src/engine/exercises';
 import { newProfile } from '../src/engine/game';
@@ -149,8 +149,7 @@ for (const def of LEVELS.filter((l) => l.status === 'available')) {
 // ── Sabedoria, leitura e áudio ──
 if (wisdom.length < 10) err('banco de sabedoria pequeno');
 wisdom.forEach((w) => { if (!w.en || !w.pt || !w.source) err(`sabedoria ${w.id} incompleta`); checkUS(w.id, w.en); });
-const ARCH_OK = new Set(['r3']); // O Peregrino (1678) mantém o texto original
-readings.forEach((r) => { if (!r.words.length || r.words.some((w) => w.length !== 2)) err(`leitura ${r.id} inválida`); if (!ARCH_OK.has(r.id)) r.words.forEach((x) => checkUS(r.id, x[0])); });
+readings.forEach((r) => r.lines.forEach((l) => { if (!l.length || l.some((w) => w.length !== 2)) err(`leitura ${r.id} inválida`); checkUS(r.id, lineText(l)); }));
 const missing: string[] = [];
 for (const [pack, jobs] of Object.entries(audioJobs())) {
   const file = join(__dirname, `../src/audio/packs/${pack}.ts`);

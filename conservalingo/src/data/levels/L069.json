@@ -1,0 +1,767 @@
+{
+ "id": "L069",
+ "number": 69,
+ "origin": "autoral",
+ "title": "Liberdade e Ordem",
+ "grammar": "Let + pessoa + verbo; allow + pessoa + to; as long as; without + -ing.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Freedom and order",
+   "pt": "Liberdade e ordem"
+  },
+  {
+   "id": "c2",
+   "en": "Without the law",
+   "pt": "Sem a lei"
+  },
+  {
+   "id": "c3",
+   "en": "Let him speak",
+   "pt": "Deixe-o falar"
+  },
+  {
+   "id": "c4",
+   "en": "Allow people to choose",
+   "pt": "Permitir que as pessoas escolham"
+  },
+  {
+   "id": "c5",
+   "en": "As long as",
+   "pt": "Desde que"
+  },
+  {
+   "id": "c6",
+   "en": "Within the rules",
+   "pt": "Dentro das regras"
+  },
+  {
+   "id": "c7",
+   "en": "Freedom of speech",
+   "pt": "Liberdade de expressão"
+  },
+  {
+   "id": "c8",
+   "en": "Stand guard",
+   "pt": "Montar guarda"
+  },
+  {
+   "id": "c9",
+   "en": "Keep the peace",
+   "pt": "Manter a paz"
+  },
+  {
+   "id": "c10",
+   "en": "Free to choose",
+   "pt": "Livre para escolher"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "alice",
+   "en": "Freedom and order need each other.",
+   "pt": "A liberdade e a ordem precisam uma da outra."
+  },
+  {
+   "id": "s2",
+   "who": "lucas",
+   "en": "Without the law, the strong do what they want.",
+   "pt": "Sem a lei, os fortes fazem o que querem."
+  },
+  {
+   "id": "s3",
+   "who": "alice",
+   "en": "I don't agree with him, but let him speak.",
+   "pt": "Eu não concordo com ele, mas deixe-o falar."
+  },
+  {
+   "id": "s4",
+   "who": "lucas",
+   "en": "Good laws allow people to choose.",
+   "pt": "Boas leis permitem que as pessoas escolham."
+  },
+  {
+   "id": "s5",
+   "who": "alice",
+   "en": "You can play outside as long as you stay in the yard.",
+   "pt": "Você pode brincar lá fora, desde que fique no quintal."
+  },
+  {
+   "id": "s6",
+   "who": "lucas",
+   "en": "A game is more fun within the rules.",
+   "pt": "Um jogo é mais divertido dentro das regras."
+  },
+  {
+   "id": "s7",
+   "who": "alice",
+   "en": "Freedom of speech is for everybody.",
+   "pt": "A liberdade de expressão é para todos."
+  },
+  {
+   "id": "s8",
+   "who": "lucas",
+   "en": "My soldiers stand guard while the city sleeps.",
+   "pt": "Os meus soldados montam guarda enquanto a cidade dorme."
+  },
+  {
+   "id": "s9",
+   "who": "theo",
+   "en": "Am I free to choose my shoes?",
+   "pt": "Eu sou livre para escolher os meus sapatos?"
+  },
+  {
+   "id": "s10",
+   "who": "lucas",
+   "en": "A good officer knows how to keep the peace.",
+   "pt": "Um bom oficial sabe manter a paz."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "As cenouras de Maitê",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "alice",
+     "en": "Maitê, eat your carrots.",
+     "pt": "Maitê, coma as cenouras."
+    },
+    {
+     "who": "maite",
+     "en": "No!",
+     "pt": "Não!"
+    },
+    {
+     "who": "theo",
+     "en": "Mom, let her speak. It's freedom of speech!",
+     "pt": "Mamãe, deixe-a falar. É liberdade de expressão!"
+    },
+    {
+     "who": "alice",
+     "en": "She is free to speak, as long as she eats.",
+     "pt": "Ela é livre para falar, desde que coma."
+    },
+    {
+     "who": "maite",
+     "en": "No, please!",
+     "pt": "Não, por favor!"
+    },
+    {
+     "who": "lucas",
+     "en": "She said “please”! Freedom and order at the same table.",
+     "pt": "Ela disse “por favor”! Liberdade e ordem na mesma mesa."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "De guarda até as seis",
+  "lines": [
+   {
+    "who": "lucas",
+    "en": "Hello, my love. I'm on guard tonight until six.",
+    "pt": "Alô, meu amor. Eu estou de guarda hoje até as seis."
+   },
+   {
+    "who": "alice",
+    "en": "Is it cold there?",
+    "pt": "Está frio aí?"
+   },
+   {
+    "who": "lucas",
+    "en": "Very cold. But the stars are beautiful.",
+    "pt": "Muito frio. Mas as estrelas estão lindas."
+   },
+   {
+    "who": "alice",
+    "en": "Theo wants to know what you are guarding.",
+    "pt": "O Theo quer saber o que você está guardando."
+   },
+   {
+    "who": "lucas",
+    "en": "Tell him I'm guarding his sleep.",
+    "pt": "Diga a ele que eu estou guardando o sono dele."
+   },
+   {
+    "who": "alice",
+    "en": "He is already asleep, with your old hat on.",
+    "pt": "Ele já está dormindo, com o seu quepe velho na cabeça."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Until what time is Lucas on guard?",
+    "options": [
+     "Six o'clock",
+     "Ten o'clock",
+     "Midnight"
+    ],
+    "answer": "Six o'clock",
+    "lang": "pt"
+   },
+   {
+    "q": "What is he guarding, in his own words?",
+    "options": [
+     "Theo's sleep",
+     "The stars",
+     "The gate"
+    ],
+    "answer": "Theo's sleep",
+    "lang": "pt"
+   },
+   {
+    "q": "What is Theo wearing?",
+    "options": [
+     "His father's old hat",
+     "A new coat",
+     "His school shirt"
+    ],
+    "answer": "His father's old hat",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Linha da Pipa",
+  "icon": "🪁",
+  "cast": [
+   "theo",
+   "lucas",
+   "alice"
+  ],
+  "intro": "Vento bom, céu limpo. A pipa de Theo já é um pontinho lá no alto. Mas ele acha que ela poderia ir mais longe.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "theo",
+      "en": "Dad, look how high it is! But the string is holding it back.",
+      "pt": "Papai, olhe como ela está alta! Mas a linha a está segurando."
+     },
+     {
+      "who": "lucas",
+      "en": "Is that what you think?",
+      "pt": "É isso que você acha?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What does Theo think about the string?",
+     "options": [
+      "It doesn't let the kite go higher",
+      "It is a beautiful color",
+      "It is too expensive"
+     ],
+     "answer": "It doesn't let the kite go higher",
+     "lang": "en",
+     "why": "Visto daqui de baixo, todo limite parece uma prisão."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "theo",
+      "en": "If I cut it, the kite will be free!",
+      "pt": "Se eu cortar, a pipa vai ser livre!"
+     },
+     {
+      "who": "lucas",
+      "en": "It's your kite. You are free to choose.",
+      "pt": "A pipa é sua. Você é livre para escolher."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Alice dá um conselho. Complete: “Don't cut it ___ thinking first.”",
+     "options": [
+      "without",
+      "within",
+      "with"
+     ],
+     "answer": "without",
+     "lang": "en",
+     "why": "“Without” + verbo com -ing: “without thinking” = sem pensar."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "theo",
+      "en": "It's falling! Why is it falling? It's free now!",
+      "pt": "Ela está caindo! Por que está caindo? Agora ela é livre!"
+     },
+     {
+      "who": "alice",
+      "en": "The string wasn't holding it down, my son. It was holding it up.",
+      "pt": "A linha não a prendia embaixo, meu filho. Ela a mantinha no alto."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que a pipa ensinou?",
+     "options": [
+      "Que certos limites nos mantêm no alto",
+      "Que o vento não presta",
+      "Que pipa é coisa perigosa"
+     ],
+     "answer": "Que certos limites nos mantêm no alto",
+     "lang": "pt",
+     "why": "Corte a linha, e a pipa não sobe: despenca."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "lucas",
+      "en": "We found it in a tree. It's broken, but we can fix it.",
+      "pt": "Nós a achamos numa árvore. Está quebrada, mas podemos consertar."
+     },
+     {
+      "who": "theo",
+      "en": "And this time, I want a stronger string!",
+      "pt": "E desta vez eu quero uma linha mais forte!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What has changed in Theo?",
+     "options": [
+      "Now he understands the string",
+      "Now he hates the wind",
+      "Now he wants a boat"
+     ],
+     "answer": "Now he understands the string",
+     "lang": "en",
+     "why": "Quem entende a linha voa mais alto."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "lucas",
+  "ask": "Good evening. What is freedom for you?",
+  "askPt": "Boa noite. O que é a liberdade para você?",
+  "model": "Freedom is choosing the right thing.",
+  "modelPt": "Liberdade é escolher a coisa certa.",
+  "accept": [
+   "Freedom is choosing the right thing.",
+   "Freedom needs order.",
+   "It's living in peace.",
+   "I'm free to choose."
+  ],
+  "turns": [
+   {
+    "ask": "And do we need rules?",
+    "askPt": "E nós precisamos de regras?",
+    "model": "Yes. Without the law, nobody is safe.",
+    "modelPt": "Sim. Sem a lei, ninguém está seguro.",
+    "accept": [
+     "Yes. Without the law, nobody is safe.",
+     "Of course, sir.",
+     "Yes, as long as they are fair.",
+     "Every game needs rules."
+    ]
+   },
+   {
+    "ask": "What do you do when someone disagrees with you?",
+    "askPt": "O que você faz quando alguém discorda de você?",
+    "model": "I let him speak, and then I answer.",
+    "modelPt": "Eu o deixo falar e depois respondo.",
+    "accept": [
+     "I let him speak, and then I answer.",
+     "I listen first.",
+     "I speak with respect.",
+     "Freedom of speech is for everybody."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w106",
+ "tips": [
+  "th_voiced",
+  "final_consonant",
+  "schwa"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa livre o bastante para escolher o que é certo.",
+  "presupposition": "Quando um limite justo incomodar, você vai se lembrar da pipa.",
+  "futurePacing": [
+   "Imagine uma pipa bem alta, num dia de vento.",
+   "Sinta a linha firme na sua mão.",
+   "Perceba que é ela que lhe dá a altura."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Liberdade e ordem",
+   "objective": "Falar de limites que protegem.",
+   "intro": "Quando você concluir esta lição, vai poder defender a liberdade em inglês com calma e com firmeza.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Your brother has a different opinion. What do you tell the family?",
+     "options": [
+      "Let him speak.",
+      "Let him to speak.",
+      "Let he speaks."
+     ],
+     "answer": "Let him speak.",
+     "explain": "“Let” + him + verbo sem “to”.",
+     "speak": "Let him speak."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Your daughter wants to visit a friend. What do you say?",
+     "options": [
+      "You can go as long as you come back by six.",
+      "You can go as far as you come back by six.",
+      "You can go as well you come back by six."
+     ],
+     "answer": "You can go as long as you come back by six.",
+     "explain": "“As long as” = desde que.",
+     "speak": "You can go as long as you come back by six."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Desde que",
+   "objective": "Dar permissão com condição.",
+   "intro": "Quando você disser “as long as”, o seu “sim” vai vir com direção.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Let × allow",
+     "body": "let + pessoa + verbo (sem “to”): Let him speak.\nallow + pessoa + to + verbo: The law allows us to vote.\nas long as = desde que: You can go as long as you call me.\nwithout + verbo com -ing = sem fazer algo: without asking.",
+     "examples": [
+      "s3",
+      "s4",
+      "s5"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "speak",
+     "options": [
+      "speak",
+      "to speak",
+      "speaking"
+     ],
+     "explain": "Depois de “let him”: verbo sem “to”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "to",
+     "options": [
+      "to",
+      "for",
+      "of"
+     ],
+     "explain": "“Allow people to choose”: com “allow”, o “to” aparece."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "long",
+     "options": [
+      "long",
+      "far",
+      "much"
+     ],
+     "explain": "“As long as” = desde que."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "De guarda até as seis",
+   "objective": "Captar quem fala, o que acontece e por quê.",
+   "intro": "Quando você relaxar e só escutar, vai notar que o sentido chega antes da tradução.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s7"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "As cenouras de Maitê",
+   "objective": "Prever a próxima fala, como numa conversa de verdade.",
+   "intro": "Quando você adivinhar a resposta antes de ela aparecer, vai saber que já pensa em inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Ganhar firmeza na dicção e responder de viva voz.",
+   "intro": "Quando você falar devagar e com calma, vai notar que a clareza vem sozinha.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "Em “the law” e “the order”, o “the” muda: “dhâ lóó”, mas “dhi ÓR-dâr” antes de vogal.",
+     "tip": "th_voiced"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Linha da Pipa",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Which one is about freedom of speech?",
+     "options": [
+      "I disagree, but he can say it.",
+      "He is wrong, so close his mouth.",
+      "Only my friends can talk."
+     ],
+     "answer": "I disagree, but he can say it.",
+     "explain": "Liberdade de expressão vale também para quem discorda de nós.",
+     "speak": "I disagree, but he can say it."
+    },
+    {
+     "kind": "fill",
+     "ref": "s7",
+     "blank": "of",
+     "options": [
+      "of",
+      "for",
+      "in"
+     ],
+     "explain": "“Freedom of speech” = liberdade de expressão."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s10"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,767 @@
+{
+ "id": "L067",
+ "number": 67,
+ "origin": "autoral",
+ "title": "Cidadania Ativa",
+ "grammar": "Direitos e deveres: have the right to, it's up to us; sign up to + verbo.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Get involved",
+   "pt": "Participar"
+  },
+  {
+   "id": "c2",
+   "en": "Make a difference",
+   "pt": "Fazer a diferença"
+  },
+  {
+   "id": "c3",
+   "en": "The town meeting",
+   "pt": "A reunião da comunidade"
+  },
+  {
+   "id": "c4",
+   "en": "It's up to us",
+   "pt": "Depende de nós"
+  },
+  {
+   "id": "c5",
+   "en": "Sign up",
+   "pt": "Inscrever-se"
+  },
+  {
+   "id": "c6",
+   "en": "The right to vote",
+   "pt": "O direito de votar"
+  },
+  {
+   "id": "c7",
+   "en": "Rights and duties",
+   "pt": "Direitos e deveres"
+  },
+  {
+   "id": "c8",
+   "en": "Volunteer on Saturdays",
+   "pt": "Ser voluntário aos sábados"
+  },
+  {
+   "id": "c9",
+   "en": "Speak up",
+   "pt": "Falar com firmeza"
+  },
+  {
+   "id": "c10",
+   "en": "For the good of all",
+   "pt": "Para o bem de todos"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "alice",
+   "en": "If you love your town, get involved.",
+   "pt": "Se você ama a sua cidade, participe."
+  },
+  {
+   "id": "s2",
+   "who": "lucas",
+   "en": "Small actions make a difference.",
+   "pt": "Pequenas ações fazem a diferença."
+  },
+  {
+   "id": "s3",
+   "who": "alice",
+   "en": "The town meeting starts at seven.",
+   "pt": "A reunião da comunidade começa às sete."
+  },
+  {
+   "id": "s4",
+   "who": "lucas",
+   "en": "Nobody will fix this street for us. It's up to us.",
+   "pt": "Ninguém vai consertar esta rua por nós. Depende de nós."
+  },
+  {
+   "id": "s5",
+   "who": "alice",
+   "en": "Every citizen has the right to vote.",
+   "pt": "Todo cidadão tem o direito de votar."
+  },
+  {
+   "id": "s6",
+   "who": "lucas",
+   "en": "Rights and duties walk together.",
+   "pt": "Direitos e deveres andam juntos."
+  },
+  {
+   "id": "s7",
+   "who": "theo",
+   "en": "Where do I sign up to help?",
+   "pt": "Onde eu me inscrevo para ajudar?"
+  },
+  {
+   "id": "s8",
+   "who": "alice",
+   "en": "We volunteer on Saturdays at the food bank.",
+   "pt": "Nós somos voluntários aos sábados no banco de alimentos."
+  },
+  {
+   "id": "s9",
+   "who": "lucas",
+   "en": "If something is wrong, speak up with respect.",
+   "pt": "Se algo está errado, fale com firmeza e com respeito."
+  },
+  {
+   "id": "s10",
+   "who": "theo",
+   "en": "I picked up the trash for the good of all.",
+   "pt": "Eu recolhi o lixo para o bem de todos."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O presidente do quintal",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "theo",
+     "en": "Mom, I want to be president of the backyard.",
+     "pt": "Mamãe, eu quero ser presidente do quintal."
+    },
+    {
+     "who": "alice",
+     "en": "Wonderful! What will you do for the people?",
+     "pt": "Que maravilha! O que você vai fazer pelo povo?"
+    },
+    {
+     "who": "theo",
+     "en": "Free ice cream for everybody!",
+     "pt": "Sorvete de graça para todos!"
+    },
+    {
+     "who": "lucas",
+     "en": "And who will pay for it, Mr. President?",
+     "pt": "E quem vai pagar por isso, senhor presidente?"
+    },
+    {
+     "who": "theo",
+     "en": "You will, Dad. Rights for me, duties for you!",
+     "pt": "O senhor, papai. Direitos para mim, deveres para o senhor!"
+    },
+    {
+     "who": "maite",
+     "en": "I vote no!",
+     "pt": "Eu voto não!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Cinquenta assinaturas",
+  "lines": [
+   {
+    "who": "lucas",
+    "en": "The lights in the park have been broken for a month.",
+    "pt": "As luzes do parque estão quebradas há um mês."
+   },
+   {
+    "who": "alice",
+    "en": "I called City Hall. They need fifty signatures.",
+    "pt": "Eu liguei para a prefeitura. Eles precisam de cinquenta assinaturas."
+   },
+   {
+    "who": "lucas",
+    "en": "How many do we have so far?",
+    "pt": "Quantas nós temos até agora?"
+   },
+   {
+    "who": "alice",
+    "en": "Forty-eight, with yours.",
+    "pt": "Quarenta e oito, com a sua."
+   },
+   {
+    "who": "theo",
+    "en": "Can I sign, too? I know all my letters!",
+    "pt": "Eu posso assinar também? Eu sei todas as letras!"
+   },
+   {
+    "who": "alice",
+    "en": "Not yet, my son. But you can knock on two doors with me.",
+    "pt": "Ainda não, meu filho. Mas você pode bater em duas portas comigo."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What is broken?",
+    "options": [
+     "The lights in the park",
+     "The door of City Hall",
+     "Theo's bike"
+    ],
+    "answer": "The lights in the park",
+    "lang": "pt"
+   },
+   {
+    "q": "How many signatures do they need?",
+    "options": [
+     "Fifty",
+     "Fifteen",
+     "Forty-eight"
+    ],
+    "answer": "Fifty",
+    "lang": "pt"
+   },
+   {
+    "q": "What will Theo do?",
+    "options": [
+     "Knock on two doors",
+     "Sign his name",
+     "Call City Hall"
+    ],
+    "answer": "Knock on two doors",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Fila dos Baldes",
+  "icon": "🪣",
+  "cast": [
+   "alice",
+   "lucas",
+   "theo"
+  ],
+  "intro": "Sábado à noite, fumaça no depósito da padaria. O caminhão dos bombeiros está a vinte minutos dali. O poço fica do outro lado da rua.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "The fire truck will be here in twenty minutes!",
+      "pt": "O caminhão dos bombeiros vai chegar em vinte minutos!"
+     },
+     {
+      "who": "lucas",
+      "en": "The bakery doesn't have twenty minutes. It's up to us!",
+      "pt": "A padaria não tem vinte minutos. Depende de nós!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why can't they just wait?",
+     "options": [
+      "The fire is faster than the truck",
+      "The bakery is closed today",
+      "The well has no water"
+     ],
+     "answer": "The fire is faster than the truck",
+     "lang": "en",
+     "why": "Quando não dá para esperar, o vizinho é o primeiro socorro."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "lucas",
+      "en": "Make a line from the well to the door! Pass the buckets!",
+      "pt": "Façam uma fila do poço até a porta! Passem os baldes!"
+     },
+     {
+      "who": "alice",
+      "en": "The butcher, the teacher, the priest: everybody has come!",
+      "pt": "O açougueiro, a professora, o padre: todos vieram!"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Os baldes passam de mão em mão. Complete: “Together, we can ___ a difference!”",
+     "options": [
+      "make",
+      "do",
+      "give"
+     ],
+     "answer": "make",
+     "lang": "en",
+     "why": "“Make a difference” = fazer a diferença."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "theo",
+      "en": "Dad, I only have a small cup. Can I get in line?",
+      "pt": "Papai, eu só tenho um copo pequeno. Posso entrar na fila?"
+     },
+     {
+      "who": "lucas",
+      "en": "Every drop counts, soldier. Stay behind your mother, far from the fire.",
+      "pt": "Cada gota conta, soldado. Fique atrás da sua mãe, longe do fogo."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que Lucas ensina a Theo?",
+     "options": [
+      "Que todo serviço conta, por menor que seja",
+      "Que criança só atrapalha",
+      "Que o fogo se apaga sozinho"
+     ],
+     "answer": "Que todo serviço conta, por menor que seja",
+     "lang": "pt",
+     "why": "Na fila dos baldes não há lugar sem importância."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "Here comes the truck! And the fire is already out!",
+      "pt": "Lá vem o caminhão! E o fogo já se apagou!"
+     },
+     {
+      "who": "theo",
+      "en": "The baker says tomorrow's bread is free for the whole line!",
+      "pt": "O padeiro diz que o pão de amanhã é de graça para a fila inteira!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What put out the fire?",
+     "options": [
+      "Many neighbors together",
+      "The fire truck",
+      "The rain"
+     ],
+     "answer": "Many neighbors together",
+     "lang": "en",
+     "why": "O pequeno pelotão da rua chegou antes de todos."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "alice",
+  "ask": "Good evening! Welcome to the town meeting. Would you like to help?",
+  "askPt": "Boa noite! Bem-vindo à reunião da comunidade. Você gostaria de ajudar?",
+  "model": "Yes, I want to get involved. Where do I sign up?",
+  "modelPt": "Sim, eu quero participar. Onde eu me inscrevo?",
+  "accept": [
+   "Yes, I want to get involved. Where do I sign up?",
+   "Yes, ma'am.",
+   "I would love to.",
+   "Of course. It's up to us."
+  ],
+  "turns": [
+   {
+    "ask": "Right here. What can you do?",
+    "askPt": "Aqui mesmo. O que você sabe fazer?",
+    "model": "I can teach children on Saturdays.",
+    "modelPt": "Eu posso ensinar crianças aos sábados.",
+    "accept": [
+     "I can teach children on Saturdays.",
+     "I can cook.",
+     "I can fix things.",
+     "I can volunteer on Saturdays."
+    ]
+   },
+   {
+    "ask": "That will make a difference. Why do you want to help?",
+    "askPt": "Isso vai fazer a diferença. Por que você quer ajudar?",
+    "model": "Because I love this town.",
+    "modelPt": "Porque eu amo esta cidade.",
+    "accept": [
+     "Because I love this town.",
+     "For the good of all.",
+     "My neighbors have helped me, too.",
+     "Rights and duties walk together."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w105",
+ "tips": [
+  "silent",
+  "final_consonant",
+  "r_sound"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que entra na fila dos baldes.",
+  "presupposition": "Quando vir algo quebrado na sua rua, você vai ouvir por dentro: “It's up to us.”",
+  "futurePacing": [
+   "Imagine a sua rua daqui a um ano, um pouco melhor.",
+   "Veja as pessoas que se conheceram por causa disso.",
+   "Perceba que tudo começou com alguém perguntando: “Where do I sign up?”"
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Depende de nós",
+   "objective": "Falar de participação e de comunidade.",
+   "intro": "Quando você concluir esta lição, vai ter palavras para mudar a sua rua.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "The park is dirty, and nobody does anything. What do you say?",
+     "options": [
+      "It's up to us.",
+      "It's up the tree.",
+      "It's not my park."
+     ],
+     "answer": "It's up to us.",
+     "explain": "“It's up to us” = depende de nós.",
+     "speak": "It's up to us."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "You want to help at the food bank. What do you ask?",
+     "options": [
+      "Where do I sign up?",
+      "Where do I sing up?",
+      "Where do I sit up?"
+     ],
+     "answer": "Where do I sign up?",
+     "explain": "“Sign up” = inscrever-se.",
+     "speak": "Where do I sign up?"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Direitos e deveres",
+   "objective": "Usar “have the right to” e “it's up to”.",
+   "intro": "Quando alguém disser “ninguém faz nada”, você vai responder: “It's up to us.”",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Direitos e deveres",
+     "body": "have the right to + verbo: You have the right to speak.\nhave a duty to + verbo: We have a duty to help.\nIt's up to + pessoa = depende de, cabe a: It's up to you.\nsign up to + verbo; sign up for + coisa: sign up for a class.",
+     "examples": [
+      "s5",
+      "s4",
+      "s7"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "right",
+     "options": [
+      "right",
+      "write",
+      "light"
+     ],
+     "explain": "“Right” = direito. “Write” é escrever; “light”, luz."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "up",
+     "options": [
+      "up",
+      "on",
+      "down"
+     ],
+     "explain": "“It's up to us” = depende de nós."
+    },
+    {
+     "kind": "fill",
+     "ref": "s7",
+     "blank": "sign",
+     "options": [
+      "sign",
+      "sing",
+      "sit"
+     ],
+     "explain": "“Sign up” = inscrever-se. “Sing” é cantar."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Cinquenta assinaturas",
+   "objective": "Achar os detalhes importantes sem ler nada.",
+   "intro": "Quando você fechar os olhos e ouvir, vai perceber que já separa cada palavra.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O presidente do quintal",
+   "objective": "Usar as novas expressões dentro de um diálogo real.",
+   "intro": "Quando você chegar à última fala, estas pessoas já vão parecer vizinhas suas.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Dizer as frases do nível em voz alta, sem ler por letras.",
+   "intro": "Quando você imitar a música da frase, e não só as palavras, vai soar muito mais natural.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "Em “right”, o “gh” é mudo: “ráit”.",
+     "tip": "silent"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Fila dos Baldes",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Someone is treated unfairly at a meeting. What should you do?",
+     "options": [
+      "Speak up with respect.",
+      "Shout at everybody.",
+      "Go home and say nothing."
+     ],
+     "answer": "Speak up with respect.",
+     "explain": "“Speak up” = falar com firmeza.",
+     "speak": "Speak up with respect."
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "make",
+     "options": [
+      "make",
+      "do",
+      "take"
+     ],
+     "explain": "“Make a difference”: em inglês, a diferença se “faz” com “make”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    },
+    {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s10"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

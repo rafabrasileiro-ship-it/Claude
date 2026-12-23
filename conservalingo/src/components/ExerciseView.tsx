@@ -251,7 +251,8 @@ export default function ExerciseView({ ex, onDone, onSpeakScore, onPairs, asrAll
   const heard = ex.kind === 'listen' || ex.kind === 'dictation';
   const body = heard ? (checked === null ? ears : <Karaoke text={ex.speak!} now={now} style={s.said} after="  🔊" />) : (
     <>
-      {english ? <Karaoke text={ex.question} now={now} style={face ? s.said : s.big} after="  🔊" /> : <Text style={face ? s.said : s.big}>{ex.question}</Text>}
+      {ex.cue && checked !== null ? <Karaoke text={ex.answer} now={now} style={s.said} after="  🔊" />
+        : english ? <Karaoke text={ex.question} now={now} style={face ? s.said : s.big} after="  🔊" /> : <Text style={face ? s.said : s.big}>{ex.question}</Text>}
       {ex.hint ? <Text style={face ? s.saidPt : s.hintLine} accessibilityLabel={ex.kind === 'write' ? 'Dica com as primeiras letras' : undefined}>{ex.hint}</Text> : null}
     </>
   );

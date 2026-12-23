@@ -1,0 +1,768 @@
+{
+ "id": "L070",
+ "number": 70,
+ "origin": "autoral",
+ "title": "First Conditional",
+ "grammar": "First conditional: If + presente, will; unless; otherwise; as soon as.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "If it rains",
+   "pt": "Se chover"
+  },
+  {
+   "id": "c2",
+   "en": "I'll call you if I'm late",
+   "pt": "Eu ligo se me atrasar"
+  },
+  {
+   "id": "c3",
+   "en": "We'll miss the bus",
+   "pt": "Nós vamos perder o ônibus"
+  },
+  {
+   "id": "c4",
+   "en": "Unless you hurry",
+   "pt": "A menos que você se apresse"
+  },
+  {
+   "id": "c5",
+   "en": "If you study hard",
+   "pt": "Se você estudar bastante"
+  },
+  {
+   "id": "c6",
+   "en": "You'll be fine",
+   "pt": "Você vai ficar bem"
+  },
+  {
+   "id": "c7",
+   "en": "As soon as I can",
+   "pt": "Assim que eu puder"
+  },
+  {
+   "id": "c8",
+   "en": "Otherwise",
+   "pt": "Do contrário"
+  },
+  {
+   "id": "c9",
+   "en": "What will you do if it breaks?",
+   "pt": "O que você vai fazer se quebrar?"
+  },
+  {
+   "id": "c10",
+   "en": "I'll be there if you need me",
+   "pt": "Eu estarei lá se você precisar"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "theo",
+   "en": "If it rains, we will play inside.",
+   "pt": "Se chover, nós vamos brincar dentro de casa."
+  },
+  {
+   "id": "s2",
+   "who": "lucas",
+   "en": "I'll call you if I'm late.",
+   "pt": "Eu ligo para você se me atrasar."
+  },
+  {
+   "id": "s3",
+   "who": "alice",
+   "en": "We'll miss the bus unless you hurry.",
+   "pt": "Nós vamos perder o ônibus, a menos que você se apresse."
+  },
+  {
+   "id": "s4",
+   "who": "alice",
+   "en": "If you study hard, you will pass the test.",
+   "pt": "Se você estudar bastante, vai passar na prova."
+  },
+  {
+   "id": "s5",
+   "who": "lucas",
+   "en": "I'll come home as soon as I can.",
+   "pt": "Eu venho para casa assim que eu puder."
+  },
+  {
+   "id": "s6",
+   "who": "alice",
+   "en": "Wear your coat. Otherwise, you'll catch a cold.",
+   "pt": "Vista o casaco. Do contrário, você vai pegar um resfriado."
+  },
+  {
+   "id": "s7",
+   "who": "theo",
+   "en": "What will you do if it breaks?",
+   "pt": "O que o senhor vai fazer se quebrar?"
+  },
+  {
+   "id": "s8",
+   "who": "lucas",
+   "en": "Breathe slowly, and you'll be fine.",
+   "pt": "Respire devagar, e você vai ficar bem."
+  },
+  {
+   "id": "s9",
+   "who": "lucas",
+   "en": "I'll be there if you need me.",
+   "pt": "Eu estarei lá se você precisar de mim."
+  },
+  {
+   "id": "s10",
+   "who": "alice",
+   "en": "If we leave now, we will arrive early.",
+   "pt": "Se sairmos agora, vamos chegar cedo."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "A onça e a cantora",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "theo",
+     "en": "Dad, what will we do if a jaguar comes?",
+     "pt": "Papai, o que nós vamos fazer se vier uma onça?"
+    },
+    {
+     "who": "lucas",
+     "en": "If a jaguar comes, we will sing.",
+     "pt": "Se vier uma onça, nós vamos cantar."
+    },
+    {
+     "who": "theo",
+     "en": "Sing? Why?",
+     "pt": "Cantar? Por quê?"
+    },
+    {
+     "who": "lucas",
+     "en": "If your mother sings with us, the jaguar will run away.",
+     "pt": "Se a sua mãe cantar conosco, a onça vai fugir."
+    },
+    {
+     "who": "alice",
+     "en": "I heard that!",
+     "pt": "Eu ouvi isso!"
+    },
+    {
+     "who": "lucas",
+     "en": "And now I will sleep outside with the jaguar.",
+     "pt": "E agora eu vou dormir lá fora com a onça."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O plano B",
+  "lines": [
+   {
+    "who": "alice",
+    "en": "The picnic is tomorrow. What if it rains?",
+    "pt": "O piquenique é amanhã. E se chover?"
+   },
+   {
+    "who": "lucas",
+    "en": "If it rains, we'll eat in the living room.",
+    "pt": "Se chover, nós comemos na sala."
+   },
+   {
+    "who": "alice",
+    "en": "And if your parents come, too?",
+    "pt": "E se os seus pais vierem também?"
+   },
+   {
+    "who": "lucas",
+    "en": "Then we'll need two more chairs and another pie.",
+    "pt": "Então vamos precisar de mais duas cadeiras e de outra torta."
+   },
+   {
+    "who": "alice",
+    "en": "I'll make the pie if you wash the car.",
+    "pt": "Eu faço a torta se você lavar o carro."
+   },
+   {
+    "who": "lucas",
+    "en": "If it rains, the car will wash itself!",
+    "pt": "Se chover, o carro vai se lavar sozinho!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Where will they eat if it rains?",
+    "options": [
+     "In the living room",
+     "In the car",
+     "At a restaurant"
+    ],
+    "answer": "In the living room",
+    "lang": "pt"
+   },
+   {
+    "q": "What will they need if the parents come?",
+    "options": [
+     "Two chairs and a pie",
+     "Two pies and a chair",
+     "A bigger car"
+    ],
+    "answer": "Two chairs and a pie",
+    "lang": "pt"
+   },
+   {
+    "q": "What does Alice want Lucas to do?",
+    "options": [
+     "Wash the car",
+     "Make the pie",
+     "Call his parents"
+    ],
+    "answer": "Wash the car",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Luz da Varanda",
+  "icon": "🐕",
+  "cast": [
+   "theo",
+   "lucas",
+   "alice",
+   "maite"
+  ],
+  "intro": "Theo esqueceu o portão aberto, e Major, o cachorro da família, sumiu. Já é noite, e começou a ventar.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "theo",
+      "en": "It's my fault. He will never come back!",
+      "pt": "A culpa é minha. Ele nunca vai voltar!"
+     },
+     {
+      "who": "lucas",
+      "en": "If we think like that, we won't find him. Get your flashlight.",
+      "pt": "Se pensarmos assim, não vamos achá-lo. Pegue a sua lanterna."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "How did Major get out?",
+     "options": [
+      "Theo left the gate open",
+      "The wind broke the door",
+      "Lucas let him out"
+     ],
+     "answer": "Theo left the gate open",
+     "lang": "en",
+     "why": "A culpa já foi confessada. Agora é procurar."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "If he is lost, he will follow a smell he knows.",
+      "pt": "Se ele estiver perdido, vai seguir um cheiro que conhece."
+     },
+     {
+      "who": "maite",
+      "en": "My blanket! He loves my blanket!",
+      "pt": "O meu cobertor! Ele ama o meu cobertor!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why is the blanket a good idea?",
+     "options": [
+      "Major knows its smell",
+      "Major is cold",
+      "It is very light"
+     ],
+     "answer": "Major knows its smell",
+     "lang": "en",
+     "why": "A menor da casa teve a melhor ideia da noite."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "lucas",
+      "en": "We'll put it by the gate, and we'll leave the light on.",
+      "pt": "Vamos pôr o cobertor ao lado do portão e deixar a luz acesa."
+     },
+     {
+      "who": "theo",
+      "en": "And if he doesn't come tonight?",
+      "pt": "E se ele não vier hoje?"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete a resposta de Lucas: “If he doesn't come tonight, the light ___ be on tomorrow, too.”",
+     "options": [
+      "will",
+      "would",
+      "is"
+     ],
+     "answer": "will",
+     "lang": "en",
+     "why": "If + presente, will."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "Theo, wake up. Look at the porch.",
+      "pt": "Theo, acorde. Olhe a varanda."
+     },
+     {
+      "who": "theo",
+      "en": "Major! You saw the light!",
+      "pt": "Major! Você viu a luz!"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que a luz acesa dizia?",
+     "options": [
+      "Que ninguém tinha desistido dele",
+      "Que a conta estava paga",
+      "Que era hora de dormir"
+     ],
+     "answer": "Que ninguém tinha desistido dele",
+     "lang": "pt",
+     "why": "Quem ama deixa a luz acesa."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "lucas",
+  "ask": "The trip is on Saturday. What will you do if it rains?",
+  "askPt": "A viagem é no sábado. O que você vai fazer se chover?",
+  "model": "If it rains, I'll stay home with my family.",
+  "modelPt": "Se chover, vou ficar em casa com a minha família.",
+  "accept": [
+   "If it rains, I'll stay home with my family.",
+   "We'll go on Sunday.",
+   "I'll take my raincoat.",
+   "If it rains, we'll play cards."
+  ],
+  "turns": [
+   {
+    "ask": "And if the car doesn't start?",
+    "askPt": "E se o carro não pegar?",
+    "model": "I'll call you as soon as I can.",
+    "modelPt": "Eu ligo para o senhor assim que eu puder.",
+    "accept": [
+     "I'll call you as soon as I can.",
+     "We'll take the bus.",
+     "I'll ask my neighbor for help.",
+     "We'll walk, sir."
+    ]
+   },
+   {
+    "ask": "Good plan. Will you call me if you need help?",
+    "askPt": "Bom plano. Você me liga se precisar de ajuda?",
+    "model": "Of course. And I'll be there if you need me.",
+    "modelPt": "Claro. E eu estarei lá se o senhor precisar de mim.",
+    "accept": [
+     "Of course. And I'll be there if you need me.",
+     "Yes, I will.",
+     "I promise.",
+     "Yes, sir. Thank you."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w70",
+ "tips": [
+  "final_l",
+  "final_consonant",
+  "w_sound"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que tem um plano e deixa uma luz acesa.",
+  "presupposition": "Quando pensar “e se der errado?”, a sua mente vai responder: “If it does, I'll be ready.”",
+  "futurePacing": [
+   "Imagine alguém voltando para casa numa noite escura.",
+   "Veja, de longe, uma janela acesa.",
+   "Perceba que essa luz pode ser a sua."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Se chover",
+   "objective": "Fazer planos com “if” e “will”.",
+   "intro": "Quando você concluir esta lição, nenhum “e se” vai pegar você de surpresa.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Dark clouds before a picnic. What do you say?",
+     "options": [
+      "If it rains, we'll eat inside.",
+      "If it will rain, we eat inside.",
+      "If it rained, we'll eat inside."
+     ],
+     "answer": "If it rains, we'll eat inside.",
+     "explain": "Depois de “if”, presente; na outra parte, “will”.",
+     "speak": "If it rains, we'll eat inside."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Your son is slow this morning. What do you say?",
+     "options": [
+      "We'll be late unless you hurry.",
+      "We'll be late if you hurry.",
+      "We'll be late because you hurry."
+     ],
+     "answer": "We'll be late unless you hurry.",
+     "explain": "“Unless” = a menos que.",
+     "speak": "We'll be late unless you hurry."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "A menos que",
+   "objective": "Avisar com “unless” e “otherwise”.",
+   "intro": "Quando você disser “I'll be there if you need me”, vai ser uma promessa.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "If + presente, will",
+     "body": "If it rains, we will stay home. Depois de “if”, nada de “will”.\nA ordem pode inverter, e a vírgula some: We will stay home if it rains.\nunless = a menos que.\notherwise = do contrário.\nas soon as I can = assim que eu puder.",
+     "examples": [
+      "s1",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "rains",
+     "options": [
+      "rains",
+      "will rain",
+      "rained"
+     ],
+     "explain": "Depois de “if”: presente. “If it rains”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "unless",
+     "options": [
+      "unless",
+      "because",
+      "if"
+     ],
+     "explain": "“Unless” = a menos que."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "will",
+     "options": [
+      "will",
+      "would",
+      "did"
+     ],
+     "explain": "If + presente, will."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O plano B",
+   "objective": "Reconhecer no ouvido as expressões que você já viu.",
+   "intro": "Quando a primeira frase conhecida aparecer, o resto da conversa vai se abrir para você.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "A onça e a cantora",
+   "objective": "Entrar na conversa e montar as falas principais.",
+   "intro": "Quando as palavras surgirem uma a uma, deixe a melodia da frase guiar você.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.3"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Treinar os sons difíceis e manter uma conversa curta.",
+   "intro": "Quando a boca aprender o caminho, a frase vai sair inteira, sem esforço.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“I'll” e “you'll” terminam com o L escuro: “ÁI-ol”, “IÚ-ol”.",
+     "tip": "final_l"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Luz da Varanda",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Your friend is nervous before a test. What do you say?",
+     "options": [
+      "I'll be there if you need me.",
+      "I'm there if you will need me.",
+      "I was there if you need me."
+     ],
+     "answer": "I'll be there if you need me.",
+     "explain": "Depois de “if”: presente.",
+     "speak": "I'll be there if you need me."
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "Otherwise",
+     "options": [
+      "Otherwise",
+      "Because",
+      "Unless"
+     ],
+     "explain": "“Otherwise” = do contrário."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s7"
+    },
+    {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s10"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

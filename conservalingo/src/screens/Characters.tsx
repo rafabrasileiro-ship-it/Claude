@@ -39,6 +39,8 @@ function Member({ id, on, onPress, size }: { id: string; on: boolean; onPress: (
     </Pressable>
   );
 }
+/** Profissão no meio da frase: minúsculas, menos a sigla CEO. */
+const low = (t: string) => t.toLowerCase().replace(/\bceo\b/, 'CEO');
 
 export default function Characters({ onClose }: { onClose: () => void }) {
   const { profile, updateProfile } = useStore();
@@ -90,7 +92,7 @@ export default function Characters({ onClose }: { onClose: () => void }) {
             <Card key={f.id} style={{ gap: space.sm }}>
               <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>{ids.map((id, i) => <Member key={id} id={id} on={who === id} onPress={() => hear(id)} size={i < 2 ? 76 : 64} />)}</View>
               {mine && sample && <View style={s.say}><Karaoke text={sample.en} now={now} style={s.sayT} /><Text style={s.sayP}>{sample.pt}</Text></View>}
-              <Text style={s.prof}><Text style={s.b}>{f.name}</Text>, {f.profession.toLowerCase()}, e <Text style={s.b}>{f.spouse.name}</Text>, {f.spouse.profession.toLowerCase()}.</Text>
+              <Text style={s.prof}><Text style={s.b}>{f.name}</Text>, {low(f.profession)}, e <Text style={s.b}>{f.spouse.name}</Text>, {low(f.spouse.profession)}.</Text>
               <P style={{ fontSize: fs(13), color: colors.muted }}>{f.archetype}</P>
             </Card>
           );

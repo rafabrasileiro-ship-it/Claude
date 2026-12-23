@@ -1,0 +1,767 @@
+{
+ "id": "L068",
+ "number": 68,
+ "origin": "autoral",
+ "title": "Responsabilidade Legal",
+ "grammar": "Have to × don't have to × must not; responsible for; by law.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Break the law",
+   "pt": "Violar a lei"
+  },
+  {
+   "id": "c2",
+   "en": "Pay a fine",
+   "pt": "Pagar uma multa"
+  },
+  {
+   "id": "c3",
+   "en": "By law",
+   "pt": "Por lei"
+  },
+  {
+   "id": "c4",
+   "en": "Be responsible for",
+   "pt": "Ser responsável por"
+  },
+  {
+   "id": "c5",
+   "en": "Follow the rules",
+   "pt": "Seguir as regras"
+  },
+  {
+   "id": "c6",
+   "en": "Ignorance is no excuse",
+   "pt": "Ignorância não é desculpa"
+  },
+  {
+   "id": "c7",
+   "en": "I was a witness",
+   "pt": "Eu fui testemunha"
+  },
+  {
+   "id": "c8",
+   "en": "Tell the whole truth",
+   "pt": "Dizer toda a verdade"
+  },
+  {
+   "id": "c9",
+   "en": "Make it right",
+   "pt": "Consertar o erro"
+  },
+  {
+   "id": "c10",
+   "en": "Take responsibility",
+   "pt": "Assumir a responsabilidade"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "alice",
+   "en": "If you break the law, you pay a fine.",
+   "pt": "Se você viola a lei, paga uma multa."
+  },
+  {
+   "id": "s2",
+   "who": "lucas",
+   "en": "By law, every driver has to stop here.",
+   "pt": "Por lei, todo motorista tem que parar aqui."
+  },
+  {
+   "id": "s3",
+   "who": "alice",
+   "en": "In court, ignorance is no excuse.",
+   "pt": "No tribunal, ignorância não é desculpa."
+  },
+  {
+   "id": "s4",
+   "who": "lucas",
+   "en": "An officer has to be responsible for his soldiers.",
+   "pt": "Um oficial tem que ser responsável pelos seus soldados."
+  },
+  {
+   "id": "s5",
+   "who": "theo",
+   "en": "I was a witness. I saw everything!",
+   "pt": "Eu fui testemunha. Eu vi tudo!"
+  },
+  {
+   "id": "s6",
+   "who": "alice",
+   "en": "A witness has to tell the whole truth.",
+   "pt": "Uma testemunha tem que dizer toda a verdade."
+  },
+  {
+   "id": "s7",
+   "who": "lucas",
+   "en": "I broke it, so I will make it right.",
+   "pt": "Eu quebrei, então vou consertar o erro."
+  },
+  {
+   "id": "s8",
+   "who": "alice",
+   "en": "Good people follow the rules when nobody is watching.",
+   "pt": "Pessoas de bem seguem as regras quando ninguém está olhando."
+  },
+  {
+   "id": "s9",
+   "who": "theo",
+   "en": "Do I have to pay a fine for the cookie?",
+   "pt": "Eu tenho que pagar uma multa pelo biscoito?"
+  },
+  {
+   "id": "s10",
+   "who": "lucas",
+   "en": "Take responsibility before anybody asks.",
+   "pt": "Assuma a responsabilidade antes que alguém pergunte."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O julgamento do biscoito",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "alice",
+     "en": "Order in the court! Who ate the last cookie?",
+     "pt": "Ordem no tribunal! Quem comeu o último biscoito?"
+    },
+    {
+     "who": "theo",
+     "en": "I want a lawyer!",
+     "pt": "Eu quero um advogado!"
+    },
+    {
+     "who": "alice",
+     "en": "I am the only lawyer in this house.",
+     "pt": "Eu sou a única advogada desta casa."
+    },
+    {
+     "who": "lucas",
+     "en": "Is there a witness?",
+     "pt": "Há alguma testemunha?"
+    },
+    {
+     "who": "maite",
+     "en": "Theo ate it. Me too!",
+     "pt": "O Theo comeu. Eu também!"
+    },
+    {
+     "who": "theo",
+     "en": "That witness is only two years old!",
+     "pt": "Essa testemunha só tem dois anos!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O carro azul",
+  "lines": [
+   {
+    "who": "lucas",
+    "en": "I scratched a blue car in the parking lot today.",
+    "pt": "Eu arranhei um carro azul no estacionamento hoje."
+   },
+   {
+    "who": "alice",
+    "en": "Did the owner see you?",
+    "pt": "O dono viu você?"
+   },
+   {
+    "who": "lucas",
+    "en": "No, but I left a note with my phone number.",
+    "pt": "Não, mas eu deixei um bilhete com o meu telefone."
+   },
+   {
+    "who": "alice",
+    "en": "Has he called yet?",
+    "pt": "Ele já ligou?"
+   },
+   {
+    "who": "lucas",
+    "en": "Yes. The repair costs two hundred dollars, but he only wants one hundred.",
+    "pt": "Já. O conserto custa duzentos dólares, mas ele só quer cem."
+   },
+   {
+    "who": "alice",
+    "en": "So honesty gave you a discount!",
+    "pt": "Então a honestidade lhe deu um desconto!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What did Lucas leave on the car?",
+    "options": [
+     "A note",
+     "Some money",
+     "His keys"
+    ],
+    "answer": "A note",
+    "lang": "pt"
+   },
+   {
+    "q": "How much does the repair cost?",
+    "options": [
+     "Two hundred dollars",
+     "One hundred dollars",
+     "Nothing"
+    ],
+    "answer": "Two hundred dollars",
+    "lang": "pt"
+   },
+   {
+    "q": "Why does the owner ask for less?",
+    "options": [
+     "Lucas was honest",
+     "Lucas is his cousin",
+     "The car is very old"
+    ],
+    "answer": "Lucas was honest",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Celular do Juiz",
+  "icon": "📱",
+  "cast": [
+   "alice",
+   "theo",
+   "lucas"
+  ],
+  "intro": "Tribunal da cidade, dez da manhã. Um cartaz avisa: quem deixar o celular tocar paga multa. Alice está no meio da defesa quando começa uma música.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "Your Honor, my client is telling the truth.",
+      "pt": "Excelência, o meu cliente está dizendo a verdade."
+     },
+     {
+      "who": "theo",
+      "en": "Dad, somebody's phone is singing!",
+      "pt": "Papai, o celular de alguém está cantando!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What has just happened?",
+     "options": [
+      "A phone has broken the rule",
+      "The judge has left the room",
+      "The lawyer has lost her voice"
+     ],
+     "answer": "A phone has broken the rule",
+     "lang": "en",
+     "why": "Há uma regra na parede, e alguém acaba de quebrá-la."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "lucas",
+      "en": "Everybody is checking their pockets.",
+      "pt": "Todo mundo está conferindo os bolsos."
+     },
+     {
+      "who": "alice",
+      "en": "Look at the judge. He is opening his own pocket!",
+      "pt": "Olhem o juiz. Ele está abrindo o próprio bolso!"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "O juiz olha para o cartaz que ele mesmo escreveu. Complete: “I ___ the rule, so I will pay the fine.”",
+     "options": [
+      "broke",
+      "break",
+      "broken"
+     ],
+     "answer": "broke",
+     "lang": "en",
+     "why": "Passado de “break”: “broke”."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "theo",
+      "en": "But he is the judge! He doesn't have to pay!",
+      "pt": "Mas ele é o juiz! Ele não precisa pagar!"
+     },
+     {
+      "who": "lucas",
+      "en": "He wrote the rule, son. He has to follow it first.",
+      "pt": "Ele escreveu a regra, filho. Ele tem que segui-la primeiro."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Por que o juiz multou a si mesmo?",
+     "options": [
+      "Porque a lei vale também para quem a escreve",
+      "Porque tinha dinheiro sobrando",
+      "Porque Alice mandou"
+     ],
+     "answer": "Porque a lei vale também para quem a escreve",
+     "lang": "pt",
+     "why": "Aconteceu de verdade em 2013, no estado de Michigan, nos Estados Unidos."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "He paid in front of everybody, and nobody laughed.",
+      "pt": "Ele pagou na frente de todos, e ninguém riu."
+     },
+     {
+      "who": "theo",
+      "en": "Mom, I have to tell you something about the lamp.",
+      "pt": "Mamãe, eu tenho que lhe contar uma coisa sobre o abajur."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What is Theo going to do?",
+     "options": [
+      "Tell the truth",
+      "Buy a phone",
+      "Become a judge"
+     ],
+     "answer": "Tell the truth",
+     "lang": "en",
+     "why": "O exemplo do juiz valeu por dez sermões."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "alice",
+  "ask": "Good morning. How can I help you?",
+  "askPt": "Bom dia. Como posso ajudá-lo?",
+  "model": "I broke a window, and I want to make it right.",
+  "modelPt": "Eu quebrei uma janela e quero consertar o erro.",
+  "accept": [
+   "I broke a window, and I want to make it right.",
+   "I have to pay a fine.",
+   "I was a witness.",
+   "I don't understand this law."
+  ],
+  "turns": [
+   {
+    "ask": "Did anybody see what happened?",
+    "askPt": "Alguém viu o que aconteceu?",
+    "model": "Yes, there was a witness.",
+    "modelPt": "Sim, havia uma testemunha.",
+    "accept": [
+     "Yes, there was a witness.",
+     "No, but I left a note.",
+     "My neighbor saw everything.",
+     "No, ma'am, but it was me."
+    ]
+   },
+   {
+    "ask": "I see. What are you going to do now?",
+    "askPt": "Entendi. O que você vai fazer agora?",
+    "model": "I'm going to take responsibility.",
+    "modelPt": "Eu vou assumir a responsabilidade.",
+    "accept": [
+     "I'm going to take responsibility.",
+     "I'm going to tell the whole truth.",
+     "I will pay for the window.",
+     "I will talk to the owner."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w39",
+ "tips": [
+  "final_consonant",
+  "r_sound",
+  "th_voiced"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que deixa o bilhete no para-brisa.",
+  "presupposition": "Quando você errar, uma frase vai sair antes de qualquer desculpa: “I will make it right.”",
+  "futurePacing": [
+   "Imagine que ninguém viu.",
+   "Imagine que ninguém nunca vai saber.",
+   "Perceba que você sabe, e que isso basta para fazer o certo."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Por lei",
+   "objective": "Falar de regras e de responsabilidade.",
+   "intro": "Quando você concluir esta lição, vai saber dizer em inglês o que é obrigação e o que é escolha.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "The museum is free today. What does the guard say?",
+     "options": [
+      "You don't have to pay.",
+      "You must not pay.",
+      "You have to pay."
+     ],
+     "answer": "You don't have to pay.",
+     "explain": "“Don't have to” = não precisa.",
+     "speak": "You don't have to pay."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "You scratched a car, and nobody saw you. What do you do?",
+     "options": [
+      "I leave a note and make it right.",
+      "I leave quickly.",
+      "I wait for a witness."
+     ],
+     "answer": "I leave a note and make it right.",
+     "explain": "“Make it right” = consertar o erro.",
+     "speak": "I leave a note and make it right."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Consertar o erro",
+   "objective": "Assumir e reparar.",
+   "intro": "Quando você disser “I will make it right”, as pessoas vão confiar mais em você, e não menos.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Obrigação, escolha, proibição",
+     "body": "have to = tem que: You have to stop.\ndon't have to = não precisa: You don't have to pay today.\nmust not = é proibido: You must not enter.\nresponsible for = responsável por.\nby law = por lei.",
+     "examples": [
+      "s1",
+      "s4",
+      "s7"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "break",
+     "options": [
+      "break",
+      "brake",
+      "bake"
+     ],
+     "explain": "“Break” = quebrar, violar. “Brake” é o freio; “bake”, assar."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "for",
+     "options": [
+      "for",
+      "of",
+      "by"
+     ],
+     "explain": "“Responsible for” = responsável por."
+    },
+    {
+     "kind": "fill",
+     "ref": "s7",
+     "blank": "make",
+     "options": [
+      "make",
+      "do",
+      "get"
+     ],
+     "explain": "“Make it right” = consertar o erro."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O carro azul",
+   "objective": "Entender uma conversa inteira só pelo ouvido.",
+   "intro": "Quando você ouvir a conversa pela segunda vez, vai entender muito mais do que imagina.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s10"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O julgamento do biscoito",
+   "objective": "Acompanhar o diálogo e responder no momento certo.",
+   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Falar com clareza, palavra por palavra, e conversar em inglês.",
+   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Law” tem um “ó” aberto e longo: “lóó”. Não confunda com “low”, que soa “lôu”.",
+     "tip": "final_l"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Celular do Juiz",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "“I didn't know the law!” What does the judge answer?",
+     "options": [
+      "Ignorance is no excuse.",
+      "Ignorance is a reward.",
+      "Ignorance is the law."
+     ],
+     "answer": "Ignorance is no excuse.",
+     "explain": "“Ignorance is no excuse” = ignorância não é desculpa.",
+     "speak": "Ignorance is no excuse."
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "has",
+     "options": [
+      "has",
+      "have",
+      "having"
+     ],
+     "explain": "“Every driver” = he/she: “has to”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s8"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

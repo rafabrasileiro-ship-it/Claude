@@ -1,0 +1,514 @@
+# Bloco 60–66: História, biografias, causa e efeito, present perfect × passado simples (Beto, Clara, Gael, Laura) — B1
+
+=== 60 | w101 | r_sound final_consonant silent
+G Passado simples (com data) × present perfect (efeito até hoje); since then.
+c The ancient world | O mundo antigo
+c A turning point | Um ponto de virada
+c It changed the world | Isso mudou o mundo
+c Centuries ago | Séculos atrás
+c The first universities | As primeiras universidades
+c The rule of law | O império da lei
+c It has survived for centuries | Sobreviveu por séculos
+c We owe them a lot | Nós devemos muito a eles
+c Pass it on | Passe adiante
+c It still matters today | Ainda importa hoje
+s beto The ancient world gave us philosophy, law, and theater. | O mundo antigo nos deu a filosofia, o direito e o teatro.
+s beto King John put his seal on the Magna Carta in 1215. | O rei João pôs o seu selo na Magna Carta em 1215.
+s clara Centuries ago, monks copied books by hand. | Séculos atrás, os monges copiavam livros à mão.
+s gael Which invention changed the world? | Que invenção mudou o mundo? | Which invention has changed the world? ; What invention changed the world?
+s clara The first universities opened about nine hundred years ago. | As primeiras universidades abriram há cerca de novecentos anos.
+s beto This old book has survived for centuries. | Este livro antigo sobreviveu por séculos.
+s beto Under the rule of law, the king obeys too. | No império da lei, o rei também obedece.
+s laura What has changed since then? | O que mudou desde então?
+s clara We owe them a lot, so let's pass it on. | Nós devemos muito a eles, então vamos passar adiante.
+s beto It happened long ago, but it still matters today. | Aconteceu há muito tempo, mas ainda importa hoje.
+N Quando? × Até hoje | Com data ou época, passado simples: It happened in 1215. // Sem data e com efeito até hoje, present perfect: It has changed our lives. // “When did…?” pede passado simples. // since then = desde então: What has changed since then?
+f 5 opened / have opened / open | “Nine hundred years ago” marca a época: passado simples.
+f 6 survived / survive / surviving | “Has” + particípio: “survived”.
+f 8 changed / change / changing | “What has changed?” = o que mudou?
+f 2 put / has put / putting | “In 1215” é data: passado simples.
+x You want to know the date of an event. What do you ask? | *When did it happen? | When has it happened? | When it happened? | “When” pede passado simples: “When did…?”
+x An old law still protects your family. What do you say about it? | *It still matters today. | It mattered only once. | It never mattered. | “Still” = ainda.
+x You visit a very old church. What do you say about it? | *It has survived for centuries. | It survives since centuries. | It has survive for centuries. | “Has” + particípio + for + duração.
+P “World” é uma sílaba só, com a vogal enrolada: “uârld”. Não diga “uôrdi”. | r_sound
+T1 Séculos atrás | Falar do que mudou o mundo. | Quando você concluir esta lição, vai contar a história do Ocidente em frases curtas.
+T2 Desde então | Separar “quando foi” de “até hoje”. | Quando você ouvir uma data, a sua mente vai escolher o passado simples sozinha.
+D A invenção do nariz
+beto: Gael, which invention helps me read every night? | Gael, que invenção me ajuda a ler toda noite?
+gael: The pillow? | O travesseiro?
+beto: No! It came from Italy more than seven hundred years ago. | Não! Veio da Itália há mais de setecentos anos.
+clara: And people have worn it on their noses since then. | E, desde então, as pessoas a usam no nariz.
+gael: Glasses! That was a turning point for your eyes, Dad. | Os óculos! Foi um ponto de virada para os seus olhos, papai.
+beto: Exactly. Now, have you seen mine? | Exatamente. Agora, você viu os meus?
+L Sábado às dez
+clara: The museum has a new exhibit about the ancient world. | O museu tem uma exposição nova sobre o mundo antigo.
+beto: I have already bought the tickets! | Eu já comprei os ingressos!
+clara: When did you buy them? | Quando você os comprou?
+beto: Last night. Four tickets for Saturday at ten. | Ontem à noite. Quatro ingressos para sábado às dez.
+clara: Laura is three. Children under five don't pay. | A Laura tem três anos. Crianças com menos de cinco não pagam.
+beto: Then I have bought a ticket for her doll. | Então eu comprei um ingresso para a boneca dela.
+? When did Beto buy the tickets? | *Last night | On Saturday | This morning
+? What time is the visit? | *Ten o'clock | Five o'clock | Three o'clock
+? Who doesn't need a ticket? | *Laura | Gael | Clara
+H 👑 O Rei que Não Queria Obedecer | Peça da escola: Gael é o rei João da Inglaterra, em 1215. Diante dos barões, ele deve pôr o selo na Magna Carta. Mas gostou demais da coroa.
+gael: I am King John, and I have never obeyed anybody! | Eu sou o rei João, e nunca obedeci a ninguém!
+clara: Beto, that is not his line. | Beto, essa não é a fala dele.
+!de What is happening on the stage? | *Gael has changed the play | The lights have gone out | The king has left | “Has changed”: ele mudou a peça. E agora?
+beto: Gael! Put the seal on the paper! | Gael! Ponha o selo no papel!
+gael: Never! If I do that, I will have to obey the law! | Nunca! Se eu fizer isso, vou ter que obedecer à lei!
+!m Sem querer, Gael explicou a Magna Carta. O que ela mudou? | *Até o rei ficou debaixo da lei | O rei passou a mandar na lei | O rei perdeu a coroa | É isso o império da lei: ninguém está acima dela.
+laura: Gael! Bad kings don't get dessert! | Gael! Rei malvado não ganha sobremesa!
+clara: I have never said that. But I like it! | Eu nunca disse isso. Mas gostei!
+!ce O rei olha para a irmã e suspira. Complete: “All right. Even the king ___ obey.” | *must | musts | must to | “Must” não muda nem leva “to”.
+gael: Bring me the seal. The law is above the king! | Tragam-me o selo. A lei está acima do rei!
+beto: You were better than the real one. He was furious! | Você foi melhor do que o verdadeiro. Ele ficou furioso!
+!de What did the real King John do in 1215? | *He put his seal on the Magna Carta | He gave away his crown | He wrote a play | Tem data: passado simples. E o mundo nunca mais foi o mesmo.
+R beto Welcome to the history club! Have you ever read about Rome? | Bem-vindo ao clube de história! Você já leu sobre Roma?
+> Yes, I read a book about it last year. | Sim, eu li um livro sobre isso no ano passado. | Not yet, but I would like to. ; Yes, I have. ; Only a little, at school.
++ Good! What did the Romans give us? | Que bom! O que os romanos nos deram?
+> They gave us roads, laws, and beautiful buildings. | Eles nos deram estradas, leis e belas construções. | We owe them a lot. ; They gave us good roads. ; Laws, for example.
++ Well said. Why should children learn about them? | Disse bem. Por que as crianças deveriam aprender sobre eles?
+> Because it still matters today. | Porque ainda importa hoje. | So they can pass it on. ; Because the past teaches us. ; Because it is our story.
+I Você é o tipo de pessoa que conhece as raízes da árvore que lhe dá sombra.
+J Quando você passar por um prédio antigo, vai se perguntar em inglês: “What has this place seen?”
+F Imagine uma longa fila de avós, bisavós e trisavós. | Cada um segura uma vela e a passa ao próximo. | Perceba que agora a vela está na sua mão.
+
+=== 61 | w81 | silent th_voiced final_consonant
+G Biografia no passado simples: was born, grew up, became; at the age of; even though.
+c He was born in a small town | Ele nasceu numa cidade pequena
+c He grew up on a farm | Ele cresceu numa fazenda
+c She became a doctor | Ela se tornou médica
+c At the age of nine | Aos nove anos
+c Even though he was poor | Embora ele fosse pobre
+c Overcome an obstacle | Superar um obstáculo
+c Against all odds | Contra todas as probabilidades
+c A man of his word | Um homem de palavra
+c He changed his mind | Ele mudou de ideia
+c Leave a mark | Deixar uma marca
+s beto Booker T. Washington was born in a small cabin in Virginia. | Booker T. Washington nasceu numa pequena cabana na Virgínia.
+s beto He grew up on a farm and dreamed of books. | Ele cresceu numa fazenda e sonhava com livros.
+s clara At the age of nine, he already worked before sunrise. | Aos nove anos, ele já trabalhava antes do sol nascer.
+s beto Even though he was poor, he never stopped learning. | Embora ele fosse pobre, nunca parou de aprender.
+s clara My grandmother became a doctor against all odds. | A minha avó se tornou médica contra todas as probabilidades.
+s clara Florence Nightingale became a nurse and saved many lives. | Florence Nightingale se tornou enfermeira e salvou muitas vidas.
+s beto He wanted to give up, but he changed his mind. | Ele queria desistir, mas mudou de ideia.
+s gael Was your grandfather a man of his word? | O seu avô era um homem de palavra?
+s clara Everybody has to overcome an obstacle someday. | Todo mundo tem que superar um obstáculo algum dia.
+s gael I want to leave a mark in this world. | Eu quero deixar uma marca neste mundo.
+N Contar uma vida | was born = nasceu: He was born in 1809. // grow up → grew up = crescer; become → became = tornar-se. // at the age of nine = aos nove anos. // even though = embora: Even though he was poor, he studied. // Vida que já terminou: passado simples, sem “have”.
+f 1 was / is / has | “Was born” = nasceu.
+f 2 grew / grow / grown | Passado de “grow”: “grew”.
+f 6 became / become / becoming | Passado de “become”: “became”.
+f 3 At / In / On | “At the age of” = aos … anos.
+x You want to know the year of someone's birth. What do you ask? | *When were you born? | When did you born? | When have you born? | “Born” anda com o verbo “be”: “were you born”.
+x She was poor, but she finished school. Which sentence says the same? | *Even though she was poor, she finished school. | Because she was poor, she finished school. | She was poor, so she left school. | “Even though” = embora.
+x Your uncle always does what he promises. How do you describe him? | *He is a man of his word. | He is a man of his world. | He is a man of many words. | “A man of his word” = um homem de palavra.
+P Em “though”, o “gh” é mudo: “dhôu”. “Even though” = “ÍÍ-ven DHÔU”. | silent
+T1 De onde ele veio? | Contar o começo de uma vida. | Quando você concluir esta lição, vai poder contar em inglês a história de alguém que admira.
+T2 Contra todas as probabilidades | Contar obstáculos e vitórias. | Quando você disser “even though”, a história vai ganhar um herói.
+D Biografia de uma grande pessoa
+gael: I'm writing a biography of a great person. | Estou escrevendo a biografia de uma grande pessoa.
+clara: Wonderful! Who is it? | Que maravilha! Quem é?
+gael: Laura. She was born small and bald. | A Laura. Ela nasceu pequena e careca.
+laura: I'm not bald! | Eu não sou careca!
+gael: At the age of two, she overcame an obstacle: the stairs. | Aos dois anos, ela superou um obstáculo: a escada.
+clara: And at the age of three, she left a mark on my wall. | E aos três anos, ela deixou uma marca na minha parede.
+L O homem do bigode
+gael: Dad, who is this man with the big mustache? | Papai, quem é este homem de bigode grande?
+beto: That's my great-grandfather. He was born in Italy. | É o meu bisavô. Ele nasceu na Itália.
+gael: Why did he come to Brazil? | Por que ele veio para o Brasil?
+beto: There was no work there. He came by ship with one suitcase. | Não havia trabalho lá. Ele veio de navio com uma mala.
+gael: And what did he become? | E o que ele se tornou?
+beto: A baker. And at the age of forty, he learned to read. | Padeiro. E aos quarenta anos, ele aprendeu a ler.
+? Where was he born? | *In Italy | In Brazil | On a ship
+? What was his job? | *A baker | A sailor | A teacher
+? When did he learn to read? | *At the age of forty | At the age of fourteen | At the age of four
+H 🔵 Os Pontinhos do Elevador | No elevador do hospital, Gael passa o dedo ao lado dos botões e descobre umas bolinhas em relevo. Quem as pôs ali, e por quê?
+gael: Mom, there are little dots next to the number four. | Mamãe, há uns pontinhos ao lado do número quatro.
+clara: Close your eyes and touch them. They are a number, too. | Feche os olhos e toque neles. Eles também são um número.
+!de Who are the dots for? | *People who can't see | People who can't count | Children under five | Quem não vê com os olhos lê com a ponta dos dedos.
+clara: A French boy, Louis Braille, lost his sight at the age of three. | Um menino francês, Louis Braille, perdeu a visão aos três anos.
+clara: He loved books, but books didn't talk to his fingers. | Ele amava os livros, mas os livros não falavam com os seus dedos.
+!ce Complete: “Even ___ he was blind, he wanted to read.” | *though | through | thought | “Even though” = embora. As três se parecem; só uma serve.
+gael: So what did he do? | E o que ele fez?
+clara: At the age of fifteen, he made an alphabet with only six dots. | Aos quinze anos, ele criou um alfabeto com apenas seis pontos.
+!m O que Louis Braille fez com o obstáculo? | *Abriu um caminho para milhões de pessoas | Esperou que alguém resolvesse | Desistiu dos livros | Há quem tropece na pedra, e há quem faça dela um degrau.
+gael: My eyes are closed, Mom. One, two, three… four! I read it! | Os meus olhos estão fechados, mamãe. Um, dois, três… quatro! Eu li!
+clara: You see? He left a mark that we can still touch. | Viu? Ele deixou uma marca que ainda podemos tocar.
+!de What mark did Louis Braille leave? | *An alphabet for the fingers | A hole in the wall | A very tall building | Uma marca de verdade continua servindo aos outros.
+R clara Tell me about your grandfather. Where was he born? | Conte-me sobre o seu avô. Onde ele nasceu?
+> He was born in a small town. | Ele nasceu numa cidade pequena. | He was born in Portugal. ; He was born on a farm. ; I don't know, but I will ask him.
++ What did he do for a living? | Com o que ele trabalhava?
+> He was a farmer, and he worked very hard. | Ele era agricultor e trabalhava muito. | He became a teacher. ; He had a small store. ; He built houses.
++ What did you learn from him? | O que você aprendeu com ele?
+> I learned to keep my word. | Eu aprendi a cumprir a minha palavra. | I learned to work. ; He taught me to pray. ; He taught me patience.
+I Você é o tipo de pessoa que faz do obstáculo um degrau.
+J Quando você ouvir um grande nome, vai querer saber onde essa pessoa nasceu e o que precisou vencer.
+F Imagine que alguém, daqui a cem anos, vai contar a sua vida em cinco frases. | Qual seria a frase do meio, a do obstáculo? | E qual seria a última?
+
+=== 62 | w102 | final_consonant z_between th_voiceless
+G Causa e consequência: because × because of; so; that's why; as a result.
+c Because of the rain | Por causa da chuva
+c That's why | É por isso que
+c As a result | Como resultado
+c One thing led to another | Uma coisa levou à outra
+c The cause of the problem | A causa do problema
+c Face the consequences | Arcar com as consequências
+c Thanks to you | Graças a você
+c Learn the hard way | Aprender do jeito difícil
+c What happened next? | O que aconteceu depois?
+c You reap what you sow | Você colhe o que planta
+s clara The game stopped because of the rain. | O jogo parou por causa da chuva.
+s gael I didn't study. As a result, I failed the test. | Eu não estudei. Como resultado, fui mal na prova.
+s clara You washed your hands. That's why you didn't get sick. | Você lavou as mãos. É por isso que não ficou doente.
+s beto One thing led to another, and the war began. | Uma coisa levou à outra, e a guerra começou.
+s clara First, a doctor finds the cause of the problem. | Primeiro, o médico encontra a causa do problema.
+s beto We make our choices, and we face the consequences. | Nós fazemos as nossas escolhas e arcamos com as consequências.
+s laura The cake fell because I was helping. | O bolo caiu porque eu estava ajudando.
+s clara Thanks to you, the baby is healthy again. | Graças a você, o bebê está saudável de novo.
+s beto Some people learn the hard way. | Algumas pessoas aprendem do jeito difícil.
+s beto You reap what you sow, in the garden and in life. | Você colhe o que planta, na horta e na vida.
+N Por quê? E daí? | because + frase: because it rained. // because of + coisa: because of the rain. // so = então: It rained, so we stayed home. // that's why = é por isso que: That's why we stayed home. // as a result = como resultado (abre a frase, com vírgula).
+f 1 because / so / why | “Because of” + coisa = por causa de.
+f 4 led / lead / leading | Passado de “lead”: “led”.
+f 8 Thanks / Thank / Thankful | “Thanks to you” = graças a você.
+f 10 reap / rip / ripe | “Reap” = colher. “Rip” é rasgar; “ripe”, maduro.
+x It rained, and nobody came to the party. How do you say it? | *Nobody came because of the rain. | Nobody came because the rain. | Nobody came so the rain. | “Because of” + coisa.
+x Your son broke a window and told you the truth. What do you say? | *Let's face the consequences together. | Let's hide the glass. | Let's blame the wind. | “Face the consequences” = arcar com as consequências.
+x Which sentence shows a result? | *It was late, so we went home. | It was late because we went home. | We went home because late. | “So” apresenta a consequência.
+P “Cause” e “because” terminam com som de Z: “cóóz”, “bi-CÓZ”. | final_consonant
+T1 O porquê das coisas | Explicar causas com “because” e “because of”. | Quando você concluir esta lição, os seus “porquês” vão sair inteiros em inglês.
+T2 É por isso | Mostrar a consequência com “so”, “that's why” e “as a result”. | Quando você disser “That's why”, todos vão entender aonde você queria chegar.
+D O gato molhado
+clara: Why is the cat wet? | Por que o gato está molhado?
+gael: Because the milk fell. | Porque o leite caiu.
+clara: And why did the milk fall? | E por que o leite caiu?
+gael: Because of the ball. | Por causa da bola.
+clara: A ball? In my kitchen? What happened next? | Uma bola? Na minha cozinha? O que aconteceu depois?
+gael: One thing led to another, Mom. The important thing is that the cat is fine. | Uma coisa levou à outra, mamãe. O importante é que o gato está bem.
+L Cinco pedaços pequenos
+gael: Mom, my stomach hurts. | Mamãe, a minha barriga está doendo.
+clara: What did you eat at the party? | O que você comeu na festa?
+gael: Two hot dogs, popcorn, and some cake. | Dois cachorros-quentes, pipoca e um pouco de bolo.
+clara: Some cake? How many pieces? | Um pouco de bolo? Quantos pedaços?
+gael: Five. But they were small! | Cinco. Mas eram pequenos!
+clara: That's why it hurts. Drink some water and lie down. | É por isso que está doendo. Beba água e deite-se.
+? What hurts? | *His stomach | His head | His foot
+? How many pieces of cake did he eat? | *Five | Two | Four
+? What does Clara tell him to do? | *Drink water and lie down | Eat some soup | Go back to the party
+H 👟 Por Falta de um Prego | A corrida da escola começa em cinco minutos. O cadarço de Gael está desamarrado, e ele não quer “perder tempo” com isso.
+beto: Gael, your shoe is untied. | Gael, o seu tênis está desamarrado.
+gael: It's only a shoelace, Dad. It doesn't matter! | É só um cadarço, papai. Não tem importância!
+!de Why is Beto worried? | *A small thing can cause a big problem | The shoes are too expensive | The race is too long | Quase todo tombo grande começa num detalhe pequeno.
+beto: An old story says a king lost his kingdom because of a nail. | Uma história antiga diz que um rei perdeu o reino por causa de um prego.
+gael: A nail? How? | Um prego? Como?
+beto: No nail, no horseshoe. No horseshoe, no horse. | Sem prego, sem ferradura. Sem ferradura, sem cavalo.
+!ce Complete o fim da história: “___ a result, the king lost the battle.” | *As | At | In | “As a result” = como resultado.
+clara: The race starts in one minute! | A corrida começa em um minuto!
+gael: Wait! I have a nail to fix! | Esperem! Eu tenho um prego para consertar!
+!m O que Gael entendeu? | *Que o detalhe pequeno segura o grande | Que reis usam tênis | Que correr é perigoso | Um laço bem dado vale um reino.
+beto: Oh, no! The boy in front of him has fallen. | Ah, não! O menino na frente dele caiu.
+clara: Look! Gael has stopped. He is helping him up! | Olhe! O Gael parou. Está ajudando o menino a se levantar!
+!de Why didn't Gael win the race? | *He stopped to help | His shoe came off | He started too late | Perdeu a corrida e ganhou um amigo. Essa conta fecha.
+R clara Good morning. What seems to be the problem? | Bom dia. Qual parece ser o problema?
+> I have a headache because I didn't sleep well. | Estou com dor de cabeça porque não dormi bem. | My back hurts, doctor. ; My stomach hurts. ; I'm always tired.
++ What did you do last night? | O que você fez ontem à noite?
+> I worked until midnight. | Eu trabalhei até meia-noite. | I watched a movie until late. ; I took care of my baby. ; I drank too much coffee.
++ That's why. Rest, and come back on Friday. | É por isso. Descanse e volte na sexta.
+> Thank you, doctor. I always learn the hard way. | Obrigado, doutora. Eu sempre aprendo do jeito difícil. | I will rest, doctor. ; Thanks to you, I feel better. ; See you on Friday.
+I Você é o tipo de pessoa que pensa na colheita antes de escolher a semente.
+J Quando algo der certo na sua vida, você vai saber explicar em inglês: “That's why.”
+F Imagine uma semente pequena na palma da sua mão. | Veja o que ela vai ser daqui a um ano, daqui a dez anos. | Perceba que cada lição de hoje é uma semente dessas.
+
+=== 63 | w103 | short_i final_consonant th_voiced
+G Present perfect de experiência: Have you ever…?; been × went; since I was…
+c Have you ever been to Italy? | Você já foi à Itália?
+c I have been there twice | Eu já estive lá duas vezes
+c I have never tried it | Eu nunca experimentei
+c Once or twice | Uma ou duas vezes
+c What was it like? | Como foi?
+c Several times | Várias vezes
+c It was my first time | Foi a minha primeira vez
+c Since I was a child | Desde criança
+c I have always wanted to | Eu sempre quis
+c The best meal I have ever had | A melhor refeição que eu já tive
+s beto Have you ever been to Italy? | Você já foi à Itália?
+s clara I have been there twice with my parents. | Eu já estive lá duas vezes com os meus pais.
+s gael Fish ice cream? I have never tried it! | Sorvete de peixe? Eu nunca experimentei!
+s clara I have always wanted to learn the violin. | Eu sempre quis aprender violino.
+s beto This is the best meal I have ever had! | Esta é a melhor refeição que eu já tive!
+s clara We have visited that museum several times. | Nós já visitamos aquele museu várias vezes.
+s beto I have loved books since I was a child. | Eu amo livros desde criança.
+s laura I have eaten sand once or twice. | Eu já comi areia uma ou duas vezes.
+s gael You rode an elephant? What was it like? | A senhora andou de elefante? Como foi?
+s clara It was my first time on a plane, and I cried. | Foi a minha primeira vez num avião, e eu chorei.
+N Você já…? | Have you ever + particípio? = você já…? // Yes, I have. / No, I haven't. // Sem data: I have been there. Com data: I went there in 2019. // since I was a child = desde criança: em inglês, a frase leva present perfect: I have loved books since I was a child.
+f 1 ever / yet / ago | “Have you ever…?” = você já…?
+f 2 been / be / being | “Have” + particípio: “been”.
+f 7 since / for / from | “Since I was a child” = desde criança.
+f 8 eaten / ate / eat | Particípio de “eat”: “eaten”.
+x A friend has just come back from a trip. What do you ask? | *What was it like? | What is like it? | How was like? | “What was it like?” = como foi?
+x Someone offers you a food that is new to you. What do you say? | *I have never tried it. | I never have try it. | I didn't never try it. | “Have never” + particípio.
+x “Have you ever been to Rome?” You went in 2019. What do you answer? | *Yes, I went there in 2019. | Yes, I have been there in 2019. | Yes, I have gone there in 2019. | Com data, passado simples: “I went”.
+P “Been” é curto, igual a “bin”: “I've bin there”. Não estique o som. | short_i
+T1 Você já…? | Perguntar por experiências. | Quando você concluir esta lição, vai ter assunto para uma viagem inteira.
+T2 Como foi? | Contar a experiência com e sem data. | Quando alguém disser “I have been there”, você vai perguntar na hora: “What was it like?”
+D A exploradora famosa
+gael: Good evening! Today I'm talking to a famous explorer. | Boa noite! Hoje eu converso com uma exploradora famosa.
+laura: That's me! | Sou eu!
+gael: Have you ever been to the moon? | A senhora já foi à Lua?
+laura: Yes. Once or twice. | Já. Uma ou duas vezes.
+gael: Really? What was it like? | Verdade? Como foi?
+laura: Dark. I closed my eyes, and I was there. | Escuro. Eu fechei os olhos e estava lá.
+L Aniversário em maio
+clara: Our anniversary is in May. Where should we go? | O nosso aniversário é em maio. Aonde devemos ir?
+beto: Rome! I have always wanted to see it with you. | Roma! Eu sempre quis vê-la com você.
+clara: Beto, we have been there twice. | Beto, nós já estivemos lá duas vezes.
+beto: Twice? With the children? | Duas vezes? Com as crianças?
+clara: The first time was our honeymoon! | A primeira vez foi a nossa lua de mel!
+beto: Of course! I was only looking at you. | Claro! Eu só olhava para você.
+? When is their anniversary? | *In May | In March | In June
+? How many times have they been to Rome? | *Twice | Once | Never
+? When did they go for the first time? | *On their honeymoon | With the children | Last year
+H 🔎 Procura-se Alguém que Já | Tarefa da escola: achar uma pessoa para cada linha da lista. Gael já completou quase tudo. Falta só uma linha, a mais difícil.
+gael: “Find someone who has flown a plane.” Dad, have you ever flown a plane? | “Encontre alguém que já pilotou um avião.” Papai, o senhor já pilotou um avião?
+beto: Only paper planes, son. | Só de papel, filho.
+!de What does Gael need? | *A person who has flown a plane | A ticket for a plane | A bigger piece of paper | “Has flown” = já pilotou.
+clara: Have you asked the man who sells popcorn? | Você já perguntou ao homem que vende pipoca?
+gael: Him? He has only sold popcorn, Mom! | Ele? Ele só vendeu pipoca, mamãe!
+!m O que há de errado na resposta de Gael? | *Ele julgou sem perguntar | Ele falou alto demais | Ele não gosta de pipoca | Toda pessoa calada guarda uma história. É só perguntar.
+gael: Excuse me, sir. What did you do before the popcorn? | Com licença, senhor. O que o senhor fazia antes da pipoca?
+beto: Look at his hands, Gael. They are flying! | Olhe as mãos dele, Gael. Estão voando!
+!ce O pipoqueiro sorri. Complete: “I have ___ over the whole country, my boy.” | *flown | flew | fly | Particípio de “fly”: “flown”.
+gael: Mom, he was a rescue pilot! He has saved forty people! | Mamãe, ele era piloto de resgate! Ele já salvou quarenta pessoas!
+clara: And how many times have you bought popcorn from him? | E quantas vezes você já comprou pipoca dele?
+gael: Every day. And I have never asked his name. | Todo dia. E eu nunca perguntei o nome dele.
+!de What will Gael probably do tomorrow? | *Ask the man his name | Look for another pilot | Stop eating popcorn | A melhor pergunta da lista não estava na lista.
+R beto Let's play a game. Have you ever won a prize? | Vamos brincar. Você já ganhou um prêmio?
+> Yes, I won a medal at school. | Sim, eu ganhei uma medalha na escola. | No, I never have. ; Yes, once or twice. ; Not yet!
++ What was it like? | Como foi?
+> It was my first time, and I was very nervous. | Foi a minha primeira vez, e eu estava muito nervoso. | It was wonderful. ; I cried a little. ; My parents were there.
++ And what have you always wanted to do? | E o que você sempre quis fazer?
+> I have always wanted to learn the piano. | Eu sempre quis aprender piano. | I have always wanted to travel. ; I have always wanted to write a book. ; I want to speak English well.
+I Você é o tipo de pessoa que pergunta, porque sabe que todo mundo tem uma história.
+J Quando você sentar ao lado de um desconhecido, vai lhe ocorrer uma pergunta: “Have you ever…?”
+F Imagine a lista de tudo o que você já viveu. | Escolha uma linha que quase ninguém conhece. | Conte essa história em inglês, só para você, com calma.
+
+=== 64 | w79 | silent final_consonant r_sound
+G Present perfect com período aberto: so far, this year; How many… have you…?
+c I have written twenty pages | Eu escrevi vinte páginas
+c So far | Até agora
+c Three books this year | Três livros este ano
+c You have improved a lot | Você melhorou muito
+c Halfway there | Na metade do caminho
+c Reach your goal | Alcançar o seu objetivo
+c With the help of others | Com a ajuda dos outros
+c A big achievement | Uma grande conquista
+c We have come a long way | Nós já percorremos um longo caminho
+c Let's celebrate | Vamos comemorar
+s beto I have written twenty pages so far. | Eu escrevi vinte páginas até agora.
+s gael I have read three books this year. | Eu li três livros este ano.
+s clara You have improved a lot since January. | Você melhorou muito desde janeiro.
+s beto We are halfway there, so don't stop now. | Nós estamos na metade do caminho, então não pare agora.
+s clara You will reach your goal with the help of others. | Você vai alcançar o seu objetivo com a ajuda dos outros.
+s beto Finishing a book is a big achievement. | Terminar um livro é uma grande conquista.
+s laura I have tied my shoes! Let's celebrate! | Eu amarrei os meus sapatos! Vamos comemorar!
+s clara Look at the old photos. We have come a long way. | Olhe as fotos antigas. Nós já percorremos um longo caminho.
+s gael Dad, how many books have you written? | Papai, quantos livros o senhor já escreveu?
+s clara She has not missed a class this month. | Ela não faltou a nenhuma aula este mês.
+N O período ainda está aberto | this year, this month, so far = ainda não acabou: I have read three books this year. // Período fechado (last year, in 2020): I read five books last year. // “Read” se escreve igual nos três tempos; no passado e no particípio soa “réd”. // How many + coisa + have you + particípio?
+f 1 written / wrote / write | “Have” + particípio: “written”.
+f 3 improved / improve / improving | “Have” + particípio: “improved”.
+f 4 halfway / half / middle | “Halfway there” = na metade do caminho.
+f 9 have / are / do | “Written” pede “have”.
+x It's September. How do you talk about your reading this year? | *I have read six books so far. | I have readed six books so far. | I am read six books so far. | O particípio de “read” é “read”, com som de “réd”.
+x You have finished fifty percent of the job. What do you say? | *We're halfway there. | We're all the way there. | We're on our way out. | “Halfway there” = na metade do caminho.
+x Your friend has just finished a long course. What do you say? | *That's a big achievement. Let's celebrate! | That's a small shoe. Let's go! | That's a pity. Let's cry! | “Achievement” = conquista.
+P O W de “write” e “written” é mudo: “ráit”, “RÍ-tn”. | silent
+T1 Até agora | Contar o que já foi feito. | Quando você concluir esta lição, vai saber dizer em inglês o quanto já caminhou.
+T2 Quantos você já…? | Perguntar pelas conquistas dos outros. | Quando você disser “You have improved a lot”, vai fazer o dia de alguém.
+D O livro de Beto
+clara: How is your new book going? | Como vai o seu livro novo?
+beto: Very well! I have worked on it all week. | Muito bem! Trabalhei nele a semana toda.
+clara: How many pages have you written so far? | Quantas páginas você escreveu até agora?
+beto: Well, so far I have chosen the title. | Bem, até agora eu escolhi o título.
+gael: Dad, that's a big achievement. Let's celebrate! | Papai, é uma grande conquista. Vamos comemorar!
+clara: Three hundred pages to go, Professor. No cake yet! | Faltam trezentas páginas, professor. Nada de bolo ainda!
+L A parede das fotos
+gael: Mom, who are all these children on the wall? | Mamãe, quem são todas estas crianças na parede?
+clara: My patients. I have cared for two thousand so far. | Os meus pacientes. Eu já cuidei de dois mil até agora.
+gael: Who is this one, with no teeth? | Quem é este aqui, sem dentes?
+clara: That's Daniel. He has just become a father! | É o Daniel. Ele acabou de ser pai!
+gael: And who is this chubby baby? | E quem é este bebê gordinho?
+clara: That's you, my love. You have come a long way! | É você, meu amor. Você já percorreu um longo caminho!
+? How many children has Clara cared for? | *Two thousand | Two hundred | Twelve
+? What has Daniel just become? | *A father | A doctor | A teacher
+? Who is the chubby baby? | *Gael | Daniel | Laura
+H 🥁 Nos Ombros de um Gigante | Desfile de Sete de Setembro. A rua está cheia, a banda se aproxima, e Gael só consegue ver as costas das pessoas.
+gael: Dad, I have waited all morning, and I can't see anything! | Papai, eu esperei a manhã inteira e não consigo ver nada!
+beto: Come up here, on my shoulders. What do you see now? | Suba aqui, nos meus ombros. O que você vê agora?
+!de Why can Gael see now? | *He is on his father's shoulders | The people have gone home | He has found a chair | Um pouco mais alto, e o mundo inteiro aparece.
+gael: I see the flag, the drums, and the horses! | Eu vejo a bandeira, os tambores e os cavalos!
+clara: Beto, look behind us. It's Mr. Otto, your first history teacher! | Beto, olhe atrás de nós. É o senhor Otto, o seu primeiro professor de história!
+!de Who is behind them? | *Beto's old teacher | A police officer | The leader of the band | O professor continua ali, atrás do aluno que ele formou.
+beto: Mr. Otto! Everything I have written, I owe to you. | Senhor Otto! Tudo o que eu escrevi, devo ao senhor.
+clara: He is in a wheelchair, Gael. He can't see the parade. | Ele está numa cadeira de rodas, Gael. Não consegue ver o desfile.
+!m O que Gael pode fazer lá de cima? | *Contar ao professor tudo o que vê | Pedir outro lugar ao pai | Fechar os olhos também | Quem foi erguido por alguém pode emprestar os olhos a outro.
+gael: Mr. Otto, the horses are coming! And now the band has stopped right here! | Senhor Otto, os cavalos estão chegando! E agora a banda parou bem aqui!
+beto: You see far, son, because someone carried me first. | Você vê longe, filho, porque alguém me carregou primeiro.
+!ce Beto se lembra de uma frase de Newton. Complete: “If I have ___ further, it is by standing on the shoulders of giants.” | *seen | saw | see | Particípio de “see”: “seen”.
+R clara Hello! How is your English going? | Olá! Como vai o seu inglês?
+> I have improved a lot this year. | Eu melhorei muito este ano. | Very well, thank you. ; I have finished sixty levels so far. ; It's getting better every day.
++ That's a big achievement! Who has helped you? | É uma grande conquista! Quem ajudou você?
+> My wife has helped me a lot. | A minha esposa me ajudou muito. | My family has helped me. ; Uncle Bento, of course! ; My friends at work.
++ I'm happy for you. What is your next goal? | Fico feliz por você. Qual é o seu próximo objetivo?
+> I would like to read a whole book in English. | Eu gostaria de ler um livro inteiro em inglês. | I want to travel. ; I'm going to talk without fear. ; I want to teach my children.
+I Você é o tipo de pessoa que olha para trás para agradecer, e para a frente para continuar.
+J Quando alguém perguntar como vai o seu inglês, a resposta vai sair firme: “I have come a long way.”
+F Imagine o Nível 1, lá embaixo, na trilha. | Veja cada lição como uma pedra que você pôs no caminho. | Perceba a altura de onde você enxerga agora.
+
+=== 65 | w104 | silent th_voiceless s_cluster
+G Who e that para ligar frases; the poor, the sick; present perfect: has inspired.
+c In the image of God | À imagem de Deus
+c Care for the sick | Cuidar dos doentes
+c The poor and the weak | Os pobres e os fracos
+c A house of prayer | Uma casa de oração
+c Love your neighbor | Ame o seu próximo
+c Set the captives free | Libertar os cativos
+c A day of rest | Um dia de descanso
+c Built by faith | Construído pela fé
+c From parents to children | De pais para filhos
+c A light in the dark | Uma luz na escuridão
+s clara Christians built some of the first hospitals to care for the sick. | Os cristãos construíram alguns dos primeiros hospitais para cuidar dos doentes.
+s beto Monks who loved books saved them from the fire. | Monges que amavam os livros os salvaram do fogo.
+s beto Faith has inspired music, art, and science. | A fé inspirou a música, a arte e a ciência.
+s clara Every person was made in the image of God. | Toda pessoa foi feita à imagem de Deus.
+s beto Wilberforce fought his whole life to set the captives free. | Wilberforce lutou a vida inteira para libertar os cativos.
+s clara “Love your neighbor” has changed more lives than any army. | “Ame o seu próximo” mudou mais vidas do que qualquer exército.
+s gael Why is Sunday a day of rest? | Por que o domingo é um dia de descanso?
+s beto This is a song that passed from parents to children. | Esta é uma canção que passou de pais para filhos.
+s laura The candle is a light in the dark. | A vela é uma luz na escuridão.
+s clara We sing, we pray, and we help the poor and the weak. | Nós cantamos, oramos e ajudamos os pobres e os fracos.
+N Quem e que | who liga pessoas: the monks who copied books = os monges que copiavam livros. // that liga coisas (e pessoas): the song that my mother taught me. // the + adjetivo = um grupo de pessoas, sem S: the poor = os pobres; the sick = os doentes.
+f 2 who / which / what | “Monks” são pessoas: “who”.
+f 4 made / make / making | “Was made” = foi feita.
+f 10 poor / poors / poorer | “The poor” = os pobres, sem S.
+f 3 inspired / inspire / inspiring | “Has” + particípio: “inspired”.
+x A family has no food tonight. Which words guide you? | *Love your neighbor. | Mind your own business. | Walk away. | “Love your neighbor” = ame o seu próximo.
+x Which one talks about people? | *The nuns who opened the school | The book that is on the table | The house that is quiet | “Who” = pessoas.
+x Why do many families stop working on Sunday? | *It is a day of rest. | It is a day of exams. | It is a day of rain. | “A day of rest” = um dia de descanso.
+P Em “neighbor”, o “gh” é mudo: “NÉI-bâr”. | silent
+T1 Uma casa de oração | Falar do que a fé construiu. | Quando você concluir esta lição, vai olhar uma catedral e ter palavras para ela.
+T2 A canção que ela me ensinou | Ligar ideias com “who” e “that”. | Quando você unir duas frases com “who”, o seu inglês vai soar mais adulto.
+D Deus está em casa?
+laura: Mom, who lives in this big house? | Mamãe, quem mora nesta casa grande?
+clara: It's a house of prayer, my love. | É uma casa de oração, meu amor.
+laura: Is God home? The door is open. | Deus está em casa? A porta está aberta.
+clara: He is always home. | Ele está sempre em casa.
+laura: Then we must wipe our feet! | Então nós temos que limpar os pés!
+beto: I have read twenty books about churches, and nobody said it better. | Eu li vinte livros sobre igrejas, e ninguém disse isso melhor.
+L Quatro camas
+gael: Mom, why does your hospital have a saint's name? | Mamãe, por que o seu hospital tem nome de santo?
+clara: Because a group of nuns started it in 1920. | Porque um grupo de freiras o começou em 1920.
+gael: Did they have a lot of money? | Elas tinham muito dinheiro?
+clara: No. They had four beds and a lot of faith. | Não. Elas tinham quatro camas e muita fé.
+gael: And how many beds are there now? | E quantas camas há agora?
+clara: Three hundred. And the kitchen still makes their soup. | Trezentas. E a cozinha ainda faz a sopa delas.
+? Who started the hospital? | *A group of nuns | A group of doctors | A rich man
+? How many beds did they have at first? | *Four | Forty | Three hundred
+? What does the kitchen still make? | *Their soup | Their bread | Their coffee
+H ⛪ Três Respostas | A catedral da cidade está em restauração. Gael, repórter por um dia, faz a mesma pergunta a três trabalhadores: “What are you doing?”
+gael: The first man said, “I'm cutting stone. Can't you see?” | O primeiro homem disse: “Estou cortando pedra. Não está vendo?”
+beto: He is tired. Ask the second one. | Ele está cansado. Pergunte ao segundo.
+!de What did the first man see in his work? | *Only the stone | A gift for the city | A game | Quem só vê a pedra só sente o peso.
+gael: The second man said, “I'm making a living for my family.” | O segundo homem disse: “Estou ganhando o sustento da minha família.”
+clara: That is honest and good. | Isso é honesto e bom.
+!ce Complete a anotação de Gael: “He works hard for the people ___ he loves.” | *that | what | which | “That” também liga pessoas. “What” não liga; “which” é só para coisas.
+gael: The third one is a boy who carries water. He said, “I'm building a cathedral!” | O terceiro é um rapaz que carrega água. Ele disse: “Estou construindo uma catedral!”
+!de What is different about the boy? | *He sees the whole work | He works alone | He earns more money | O mais simples dos três era o que enxergava mais longe.
+laura: Gael, I put a little stone by the wall. I'm building it, too! | Gael, eu pus uma pedrinha ao lado do muro. Eu também estou construindo!
+beto: That's how it was built, Laura: by faith, one little stone at a time. | Foi assim que ela foi construída, Laura: pela fé, uma pedrinha de cada vez.
+!m O que a fé muda no trabalho? | *A mesma pedra ganha sentido | A pedra fica mais leve na balança | O salário dobra | O serviço é o mesmo. Quem serve é que enxerga mais.
+R beto Good morning! Is this your first time in our church? | Bom dia! É a sua primeira vez na nossa igreja?
+> Yes, it is. It's a beautiful house of prayer. | É, sim. É uma bela casa de oração. | Yes, sir. ; No, I came last year. ; Yes, my neighbor invited me.
++ Thank you. Would you like to see the old Bible? | Obrigado. Você gostaria de ver a Bíblia antiga?
+> Yes, please. How old is it? | Sim, por favor. Quantos anos ela tem? | I would love to. ; Yes, please. ; Of course!
++ Two hundred years. It has passed from parents to children. What did your parents teach you? | Duzentos anos. Ela passou de pais para filhos. O que os seus pais ensinaram a você?
+> My mother taught me to pray. | A minha mãe me ensinou a orar. | They taught me to work. ; To love my neighbor. ; They taught me to tell the truth.
+I Você é o tipo de pessoa que vê a catedral dentro da pedra.
+J Quando você entrar num lugar construído pela fé, a sua voz vai baixar sozinha, com respeito.
+F Imagine uma vela acesa numa sala escura. | Veja outra vela sendo acesa nela, e mais outra. | Perceba que a primeira não perdeu nada da sua luz.
+
+=== 66 | w69 | ae_sound ed_ending final_consonant
+G Revisão: passado simples × present perfect; used to; at that time; according to.
+c Learn from the past | Aprender com o passado
+c Repeat the same mistakes | Repetir os mesmos erros
+c History repeats itself | A história se repete
+c At that time | Naquela época
+c Before the war | Antes da guerra
+c According to the book | De acordo com o livro
+c A price was paid | Um preço foi pago
+c Both good and evil | Tanto o bem quanto o mal
+c Never forget | Nunca se esqueça
+c Look back | Olhar para trás
+s beto We study history to learn from the past. | Nós estudamos história para aprender com o passado.
+s beto People who forget often repeat the same mistakes. | Pessoas que esquecem muitas vezes repetem os mesmos erros.
+s clara At that time, many children didn't go to school. | Naquela época, muitas crianças não iam à escola.
+s beto My grandfather left his village before the war. | O meu avô deixou a sua aldeia antes da guerra.
+s clara History shows both good and evil. | A história mostra tanto o bem quanto o mal.
+s gael According to the book, the wall fell in 1989. | De acordo com o livro, o muro caiu em 1989.
+s beto Freedom is not free. A price was paid. | A liberdade não é de graça. Um preço foi pago.
+s clara Look back, say thank you, and keep walking. | Olhe para trás, agradeça e continue andando.
+s gael What have we learned from all these stories? | O que nós aprendemos com todas estas histórias?
+s laura I never forget where the cookies are. | Eu nunca esqueço onde estão os biscoitos.
+N Os três passados | Data ou época fechada: The wall fell in 1989. // Ligação com hoje: What have we learned? // Hábito que acabou: They used to write letters. // at that time = naquela época. // according to = de acordo com: abre a frase e mostra de onde veio a informação.
+f 6 fell / has fallen / falls | “In 1989” é data: passado simples.
+f 9 learned / learn / learning | “Have” + particípio: “learned”.
+f 3 didn't / don't / haven't | “At that time” pede passado.
+f 7 paid / pay / paying | “Was paid” = foi pago.
+x Someone asks where you found that information. What do you say? | *According to this book, it's true. | Instead of this book, it's true. | Under this book, it's true. | “According to” = de acordo com.
+x Your son has made the same mistake three times. What do you say? | *Let's learn from the past. | Let's repeat the same mistakes. | Let's forget everything. | “Learn from the past” = aprender com o passado.
+x Which sentence connects the past to today? | *We have learned a lot. | We learned a lot in 2010. | We left in 1998. | O present perfect liga o passado ao presente.
+P “Past” e “last” têm o “a” aberto de “cat”: “pést”, “lést”, com a boca bem aberta. | ae_sound
+T1 Olhar para trás | Falar das lições do passado. | Quando você concluir esta lição, vai poder contar a um filho por que a história importa.
+T2 O que nós aprendemos? | Revisar os três passados. | Quando você contar uma história, cada verbo vai cair no tempo certo.
+D O último biscoito
+clara: Who ate the last cookie? | Quem comeu o último biscoito?
+gael: History repeats itself, Mom. | A história se repete, mamãe.
+clara: What do you mean? | Como assim?
+gael: According to Grandma, Dad used to eat the last cookie. | De acordo com a vovó, o papai comia o último biscoito.
+beto: That was thirty years ago! | Isso foi há trinta anos!
+clara: Then why do you have chocolate on your shirt, Professor? | Então por que há chocolate na sua camisa, professor?
+L Um pedaço de pedra feia
+gael: Dad, why do you keep this ugly piece of stone? | Papai, por que o senhor guarda este pedaço de pedra feia?
+beto: It's from the Berlin Wall. A friend gave it to me. | É do Muro de Berlim. Um amigo me deu.
+gael: What was the wall for? | Para que servia o muro?
+beto: To keep people in. They couldn't leave their own country. | Para prender as pessoas. Elas não podiam sair do próprio país.
+gael: And what happened? | E o que aconteceu?
+beto: One night in 1989, the gates opened, and families hugged in the street. | Numa noite de 1989, os portões se abriram, e as famílias se abraçaram na rua.
+? Where is the stone from? | *Berlin | Rome | Lisbon
+? What couldn't people do? | *Leave their country | Build houses | Go to work
+? When did the gates open? | *In 1989 | In 1998 | In 1890
+H 🌹 O Nome na Pedra | A bola de Gael bate no monumento da praça. Uma senhora muito idosa está ali, com uma rosa na mão, diante de uma lista de nomes.
+gael: Sorry, ma'am! Dad, who are all these people? | Desculpe, senhora! Papai, quem são todas estas pessoas?
+beto: Soldiers, Gael. They left this town in 1944 and fought in Italy. | Soldados, Gael. Eles deixaram esta cidade em 1944 e lutaram na Itália.
+!de What is on the stone? | *The names of soldiers | The rules of the park | The names of the streets | Cada nome era um rapaz que jogava bola nesta mesma praça.
+clara: She says the third name is her brother's. She was five at that time. | Ela diz que o terceiro nome é o do irmão. Ela tinha cinco anos naquela época.
+gael: Did he come back? | Ele voltou?
+!ce A senhora responde baixinho. Complete: “No, dear. He never ___ back.” | *came | come | coming | Passado de “come”: “came”.
+clara: She has brought him a rose every year since the war. | Ela traz uma rosa para ele todo ano desde a guerra.
+gael: Every year? And nobody comes with her? | Todo ano? E ninguém vem com ela?
+!m O que fazer numa hora dessas? | *Ficar um momento ao lado dela | Continuar o jogo mais longe | Fingir que não viu | Às vezes, honrar é só isto: parar e ficar perto.
+gael: Dad, can we read the names out loud? All of them? | Papai, podemos ler os nomes em voz alta? Todos?
+beto: Yes, son. A name that we read is a name we never forget. | Sim, filho. Um nome que lemos é um nome que nunca esquecemos.
+laura: And I have brought a flower, too! | E eu também trouxe uma flor!
+!de What will probably happen next year? | *The family will come with her | The stone will disappear | The lady will sell her roses | O exemplo de uma senhora ensinou mais do que uma aula inteira.
+R beto We have studied many stories. Which one do you remember best? | Nós estudamos muitas histórias. De qual você se lembra melhor?
+> I remember the boy who made an alphabet with six dots. | Eu me lembro do menino que criou um alfabeto com seis pontos. | The soldiers in Italy. ; The king who didn't want to obey. ; The man who freed the captives.
++ Good choice. What can we learn from it? | Boa escolha. O que podemos aprender com isso?
+> One person can change the world. | Uma pessoa pode mudar o mundo. | Never give up. ; A price was paid for our freedom. ; Good and evil are real.
++ And what will you tell your children? | E o que você vai dizer aos seus filhos?
+> I will tell them to learn from the past. | Vou dizer a eles para aprenderem com o passado. | Never forget. ; Look back and say thank you. ; I will tell them the truth.
+I Você é o tipo de pessoa que aprende com o passado e não se envergonha de honrá-lo.
+J Quando você passar por um monumento, vai parar um segundo e ler um dos nomes.
+F Imagine um nome da sua família gravado numa pedra. | Leia esse nome devagar, em voz alta. | Perceba quanto de você começou ali.

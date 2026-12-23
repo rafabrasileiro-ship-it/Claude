@@ -3,9 +3,9 @@ import { MAX_SHIELDS, bump, markDay, stars, touchStreak, weekKey } from './game'
 
 export interface LessonResult { talents: number; xp: number; gold: number; stars: number }
 /** Treinos do hub Praticar (não gastam escudos nem destravam a trilha). */
-export type DrillType = 'practice' | 'phon' | 'pairs' | 'radio' | 'flash' | 'ear';
+export type DrillType = 'practice' | 'phon' | 'pairs' | 'radio' | 'reading' | 'flash' | 'ear';
 export type SessionType = SlotType | DrillType;
-export const DRILLS: SessionType[] = ['practice', 'phon', 'pairs', 'radio', 'flash', 'ear'];
+export const DRILLS: SessionType[] = ['practice', 'phon', 'pairs', 'radio', 'reading', 'flash', 'ear'];
 
 /** Aplica o resultado de uma sessão: talentos, XP, Talentos de Ouro, ofensiva, missões e Provérbios colecionados. */
 export function completeLesson(p0: Profile, o: { lessonId?: string; type: SessionType; errors: number; bonusTalents?: number; wisdomId?: string }, now = new Date()): { p: Profile; r: LessonResult } {
@@ -27,7 +27,7 @@ export function completeLesson(p0: Profile, o: { lessonId?: string; type: Sessio
     p = { ...p, proverbs: { ...(p.proverbs ?? {}), [o.wisdomId]: { ...prev, seen: (prev?.seen ?? 0) + 1 } } };
   }
   if (o.type === 'practice' || o.type === 'phon' || o.type === 'pairs') p = bump(p, 'practice');
-  else if (o.type === 'radio') p = bump(p, 'radio');
+  else if (o.type === 'radio' || o.type === 'reading') p = bump(p, o.type);
   else if (o.type === 'flash' || o.type === 'ear') { /* contam os próprios acertos */ }
   else {
     p = bump(p, 'lessons');

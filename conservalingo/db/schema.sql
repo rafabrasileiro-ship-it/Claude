@@ -133,8 +133,8 @@ create table roleplays (
 );
 create table level_tips (level_id text references levels(id) on delete cascade, tip_id text references pronunciation_tips(id), primary key (level_id, tip_id));
 create table readings (
-  id text primary key, title text not null, author text, level smallint, cost_talents integer not null default 0,
-  words jsonb not null, source_note text
+  id text primary key, title text not null, author text, reader text not null, level smallint, cost_talents integer not null default 0,
+  intro text not null, lines jsonb not null, questions jsonb not null, source_note text
 );
 
 -- Progresso e repetição espaçada (FSRS) -----------------------------------------

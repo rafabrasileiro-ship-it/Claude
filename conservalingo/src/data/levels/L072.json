@@ -1,0 +1,767 @@
+{
+ "id": "L072",
+ "number": 72,
+ "origin": "autoral",
+ "title": "Must, Should e Ought to",
+ "grammar": "Graus de dever: must, should, ought to, had better.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "You should apologize",
+   "pt": "Você deveria pedir desculpas"
+  },
+  {
+   "id": "c2",
+   "en": "You ought to know",
+   "pt": "Você deveria saber"
+  },
+  {
+   "id": "c3",
+   "en": "We must be careful",
+   "pt": "Nós temos que tomar cuidado"
+  },
+  {
+   "id": "c4",
+   "en": "You shouldn't worry",
+   "pt": "Você não deveria se preocupar"
+  },
+  {
+   "id": "c5",
+   "en": "You had better go",
+   "pt": "É melhor você ir"
+  },
+  {
+   "id": "c6",
+   "en": "Out of respect",
+   "pt": "Por respeito"
+  },
+  {
+   "id": "c7",
+   "en": "Good manners",
+   "pt": "Boas maneiras"
+  },
+  {
+   "id": "c8",
+   "en": "It's the least we can do",
+   "pt": "É o mínimo que podemos fazer"
+  },
+  {
+   "id": "c9",
+   "en": "Keep a secret",
+   "pt": "Guardar um segredo"
+  },
+  {
+   "id": "c10",
+   "en": "I have no choice",
+   "pt": "Eu não tenho escolha"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "alice",
+   "en": "You should apologize to your sister.",
+   "pt": "Você deveria pedir desculpas à sua irmã."
+  },
+  {
+   "id": "s2",
+   "who": "lucas",
+   "en": "We must be careful on this road.",
+   "pt": "Nós temos que tomar cuidado nesta estrada."
+  },
+  {
+   "id": "s3",
+   "who": "alice",
+   "en": "You ought to know the truth.",
+   "pt": "Você deveria saber a verdade."
+  },
+  {
+   "id": "s4",
+   "who": "lucas",
+   "en": "You shouldn't worry so much.",
+   "pt": "Você não deveria se preocupar tanto."
+  },
+  {
+   "id": "s5",
+   "who": "alice",
+   "en": "You had better go now, or you'll be late.",
+   "pt": "É melhor você ir agora, ou vai se atrasar."
+  },
+  {
+   "id": "s6",
+   "who": "theo",
+   "en": "Should I knock before I open the door?",
+   "pt": "Eu deveria bater antes de abrir a porta?"
+  },
+  {
+   "id": "s7",
+   "who": "lucas",
+   "en": "We take off our hats out of respect.",
+   "pt": "Nós tiramos o chapéu por respeito."
+  },
+  {
+   "id": "s8",
+   "who": "alice",
+   "en": "Good manners cost nothing.",
+   "pt": "Boas maneiras não custam nada."
+  },
+  {
+   "id": "s9",
+   "who": "theo",
+   "en": "I can keep a secret, but Maitê can't.",
+   "pt": "Eu sei guardar um segredo, mas a Maitê não sabe."
+  },
+  {
+   "id": "s10",
+   "who": "lucas",
+   "en": "Let's carry her bags. It's the least we can do.",
+   "pt": "Vamos carregar as sacolas dela. É o mínimo que podemos fazer."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Que dia é hoje?",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "theo",
+     "en": "Dad, you should buy flowers for Mom.",
+     "pt": "Papai, o senhor deveria comprar flores para a mamãe."
+    },
+    {
+     "who": "lucas",
+     "en": "Why? What day is it today?",
+     "pt": "Por quê? Que dia é hoje?"
+    },
+    {
+     "who": "theo",
+     "en": "I can't tell you. I must keep a secret.",
+     "pt": "Não posso contar. Eu tenho que guardar um segredo."
+    },
+    {
+     "who": "lucas",
+     "en": "Oh, no! Is it our anniversary?",
+     "pt": "Ah, não! É o nosso aniversário de casamento?"
+    },
+    {
+     "who": "theo",
+     "en": "You had better run, Dad. The store closes at six!",
+     "pt": "É melhor o senhor correr, papai. A loja fecha às seis!"
+    },
+    {
+     "who": "alice",
+     "en": "Good evening, my love. Why are you wearing two different shoes?",
+     "pt": "Boa noite, meu amor. Por que você está usando dois sapatos diferentes?"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Dois bons ouvidos",
+  "lines": [
+   {
+    "who": "alice",
+    "en": "Mrs. Lima lives alone now. We ought to visit her.",
+    "pt": "A dona Lima mora sozinha agora. Nós deveríamos visitá-la."
+   },
+   {
+    "who": "lucas",
+    "en": "Should we call first?",
+    "pt": "Deveríamos ligar antes?"
+   },
+   {
+    "who": "alice",
+    "en": "Yes. And we shouldn't stay too long.",
+    "pt": "Sim. E não deveríamos ficar tempo demais."
+   },
+   {
+    "who": "lucas",
+    "en": "What should we take?",
+    "pt": "O que deveríamos levar?"
+   },
+   {
+    "who": "alice",
+    "en": "Soup, bread, and two good ears.",
+    "pt": "Sopa, pão e dois bons ouvidos."
+   },
+   {
+    "who": "lucas",
+    "en": "Then I have no choice. I must turn off my phone.",
+    "pt": "Então eu não tenho escolha. Tenho que desligar o celular."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Who lives alone now?",
+    "options": [
+     "Mrs. Lima",
+     "Alice's mother",
+     "Lucas's aunt"
+    ],
+    "answer": "Mrs. Lima",
+    "lang": "pt"
+   },
+   {
+    "q": "What should they do before the visit?",
+    "options": [
+     "Call her",
+     "Bake a cake",
+     "Buy flowers"
+    ],
+    "answer": "Call her",
+    "lang": "pt"
+   },
+   {
+    "q": "What does “two good ears” mean?",
+    "options": [
+     "They should listen to her",
+     "They should wash their ears",
+     "They should play music"
+    ],
+    "answer": "They should listen to her",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Cortejo de um Carro Só",
+  "icon": "🎩",
+  "cast": [
+   "theo",
+   "lucas",
+   "alice"
+  ],
+  "intro": "Numa rua tranquila, passa um carro fúnebre. Atrás dele vem um carro só. Lucas encosta, desce e tira o quepe.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "theo",
+      "en": "Dad, why have we stopped? Did you know him?",
+      "pt": "Papai, por que nós paramos? O senhor o conhecia?"
+     },
+     {
+      "who": "lucas",
+      "en": "No, son. We stop out of respect.",
+      "pt": "Não, filho. Nós paramos por respeito."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why does Lucas take off his hat?",
+     "options": [
+      "To show respect",
+      "Because it is hot",
+      "To call a friend"
+     ],
+     "answer": "To show respect",
+     "lang": "en",
+     "why": "Não era preciso conhecer o homem. Bastava ser homem também."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "There is only one car behind him. An old lady, all alone.",
+      "pt": "Há só um carro atrás dele. Uma senhora idosa, sozinha."
+     },
+     {
+      "who": "theo",
+      "en": "Where is everybody else?",
+      "pt": "Onde estão todos os outros?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What does Alice notice?",
+     "options": [
+      "The lady is alone",
+      "The street is noisy",
+      "The car is new"
+     ],
+     "answer": "The lady is alone",
+     "lang": "en",
+     "why": "Quem repara nos outros vê o que ninguém vê."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "lucas",
+      "en": "I think we ought to go with her.",
+      "pt": "Eu acho que nós deveríamos ir com ela."
+     },
+     {
+      "who": "theo",
+      "en": "But my soccer game starts at three!",
+      "pt": "Mas o meu jogo de futebol começa às três!"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Theo fica em silêncio por um momento. O que ele deveria perceber?",
+     "options": [
+      "Que uma pessoa vale mais do que um jogo",
+      "Que três horas é tarde",
+      "Que o carro anda devagar"
+     ],
+     "answer": "Que uma pessoa vale mais do que um jogo",
+     "lang": "pt",
+     "why": "Theo olhou para o banco da frente e disse baixinho: “Let's go, Dad.”"
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "She held your hand the whole time, Theo.",
+      "pt": "Ela segurou a sua mão o tempo todo, Theo."
+     },
+     {
+      "who": "theo",
+      "en": "She said he loved soccer, too.",
+      "pt": "Ela disse que ele também amava futebol."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete o que Lucas diz no caminho de casa: “It's the ___ we can do, son.”",
+     "options": [
+      "least",
+      "last",
+      "less"
+     ],
+     "answer": "least",
+     "lang": "en",
+     "why": "“The least we can do” = o mínimo que podemos fazer."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "lucas",
+  "ask": "You look worried. What happened?",
+  "askPt": "Você parece preocupado. O que aconteceu?",
+  "model": "I said something unkind to my brother.",
+  "modelPt": "Eu disse uma coisa rude ao meu irmão.",
+  "accept": [
+   "I said something unkind to my brother.",
+   "I forgot my wife's birthday.",
+   "I broke a promise.",
+   "I lost my neighbor's ladder."
+  ],
+  "turns": [
+   {
+    "ask": "Then you should apologize today.",
+    "askPt": "Então você deveria pedir desculpas hoje.",
+    "model": "You're right. I ought to call him.",
+    "modelPt": "O senhor tem razão. Eu deveria ligar para ele.",
+    "accept": [
+     "You're right. I ought to call him.",
+     "Should I write to him?",
+     "I know. I have no choice.",
+     "What should I say, sir?"
+    ]
+   },
+   {
+    "ask": "Be simple and honest. You had better go now, before dinner.",
+    "askPt": "Seja simples e honesto. É melhor você ir agora, antes do jantar.",
+    "model": "I will. Thank you for the advice.",
+    "modelPt": "Eu vou. Obrigado pelo conselho.",
+    "accept": [
+     "I will. Thank you for the advice.",
+     "Yes, sir.",
+     "It's the least I can do.",
+     "I will, and I won't be late."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w108",
+ "tips": [
+  "silent",
+  "final_consonant",
+  "th_voiced"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que faz o que deve sem esperar que lhe peçam.",
+  "presupposition": "Quando surgir a dúvida, a sua consciência vai falar em inglês: “We ought to help.”",
+  "futurePacing": [
+   "Imagine alguém sozinho numa tarde difícil.",
+   "Veja a porta se abrir e você entrar, sem pressa.",
+   "Perceba que estar presente é o mínimo, e às vezes é tudo."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "O que se deve fazer",
+   "objective": "Dar conselho, aviso e ordem na medida certa.",
+   "intro": "Quando você concluir esta lição, vai saber quando um “should” vale mais do que um “must”.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "A friend has had a bad cough for two weeks. What do you say?",
+     "options": [
+      "You should see a doctor.",
+      "You should to see a doctor.",
+      "You must seeing a doctor."
+     ],
+     "answer": "You should see a doctor.",
+     "explain": "“Should” + verbo sem “to”.",
+     "speak": "You should see a doctor."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "The sign says “Danger!” What do you tell a child?",
+     "options": [
+      "You must not touch it.",
+      "You ought to touch it.",
+      "You should touch it once."
+     ],
+     "answer": "You must not touch it.",
+     "explain": "“Must not” = é proibido.",
+     "speak": "You must not touch it."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Por respeito",
+   "objective": "Falar de deveres que não estão na lei.",
+   "intro": "Quando você disser “We ought to help”, alguém vai se levantar junto com você.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Quatro graus de dever",
+     "body": "must = obrigação forte: You must stop.\nshould = conselho: You should rest.\nought to = dever moral, um pouco mais formal: We ought to help.\nhad better = é melhor, senão…: You had better hurry.\nSó “ought” leva “to”: should go, must go, ought to go.",
+     "examples": [
+      "s1",
+      "s3",
+      "s5"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "should",
+     "options": [
+      "should",
+      "should to",
+      "shoulds"
+     ],
+     "explain": "“Should” + verbo sem “to”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "ought",
+     "options": [
+      "ought",
+      "must",
+      "should"
+     ],
+     "explain": "O “to” entrega a resposta: “ought to know”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "better",
+     "options": [
+      "better",
+      "best",
+      "good"
+     ],
+     "explain": "“You had better go” = é melhor você ir."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Dois bons ouvidos",
+   "objective": "Entender uma conversa inteira só pelo ouvido.",
+   "intro": "Quando você ouvir a conversa pela segunda vez, vai entender muito mais do que imagina.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s8"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Que dia é hoje?",
+   "objective": "Acompanhar o diálogo e responder no momento certo.",
+   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Falar com clareza, palavra por palavra, e conversar em inglês.",
+   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "Em “ought”, o “gh” é mudo: “ót”. E em “should” o L também: “xúd”.",
+     "tip": "silent"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Cortejo de um Carro Só",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Which one is a moral duty?",
+     "options": [
+      "We ought to visit the widow.",
+      "We might watch a movie.",
+      "We could buy a boat."
+     ],
+     "answer": "We ought to visit the widow.",
+     "explain": "“Ought to” = dever moral.",
+     "speak": "We ought to visit the widow."
+    },
+    {
+     "kind": "fill",
+     "ref": "s7",
+     "blank": "out",
+     "options": [
+      "out",
+      "off",
+      "away"
+     ],
+     "explain": "“Out of respect” = por respeito."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

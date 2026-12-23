@@ -1,0 +1,772 @@
+{
+ "id": "L062",
+ "number": 62,
+ "origin": "autoral",
+ "title": "Causas e Consequências",
+ "grammar": "Causa e consequência: because × because of; so; that's why; as a result.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Because of the rain",
+   "pt": "Por causa da chuva"
+  },
+  {
+   "id": "c2",
+   "en": "That's why",
+   "pt": "É por isso que"
+  },
+  {
+   "id": "c3",
+   "en": "As a result",
+   "pt": "Como resultado"
+  },
+  {
+   "id": "c4",
+   "en": "One thing led to another",
+   "pt": "Uma coisa levou à outra"
+  },
+  {
+   "id": "c5",
+   "en": "The cause of the problem",
+   "pt": "A causa do problema"
+  },
+  {
+   "id": "c6",
+   "en": "Face the consequences",
+   "pt": "Arcar com as consequências"
+  },
+  {
+   "id": "c7",
+   "en": "Thanks to you",
+   "pt": "Graças a você"
+  },
+  {
+   "id": "c8",
+   "en": "Learn the hard way",
+   "pt": "Aprender do jeito difícil"
+  },
+  {
+   "id": "c9",
+   "en": "What happened next?",
+   "pt": "O que aconteceu depois?"
+  },
+  {
+   "id": "c10",
+   "en": "You reap what you sow",
+   "pt": "Você colhe o que planta"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "clara",
+   "en": "The game stopped because of the rain.",
+   "pt": "O jogo parou por causa da chuva."
+  },
+  {
+   "id": "s2",
+   "who": "gael",
+   "en": "I didn't study. As a result, I failed the test.",
+   "pt": "Eu não estudei. Como resultado, fui mal na prova."
+  },
+  {
+   "id": "s3",
+   "who": "clara",
+   "en": "You washed your hands. That's why you didn't get sick.",
+   "pt": "Você lavou as mãos. É por isso que não ficou doente."
+  },
+  {
+   "id": "s4",
+   "who": "beto",
+   "en": "One thing led to another, and the war began.",
+   "pt": "Uma coisa levou à outra, e a guerra começou."
+  },
+  {
+   "id": "s5",
+   "who": "clara",
+   "en": "First, a doctor finds the cause of the problem.",
+   "pt": "Primeiro, o médico encontra a causa do problema."
+  },
+  {
+   "id": "s6",
+   "who": "beto",
+   "en": "We make our choices, and we face the consequences.",
+   "pt": "Nós fazemos as nossas escolhas e arcamos com as consequências."
+  },
+  {
+   "id": "s7",
+   "who": "laura",
+   "en": "The cake fell because I was helping.",
+   "pt": "O bolo caiu porque eu estava ajudando."
+  },
+  {
+   "id": "s8",
+   "who": "clara",
+   "en": "Thanks to you, the baby is healthy again.",
+   "pt": "Graças a você, o bebê está saudável de novo."
+  },
+  {
+   "id": "s9",
+   "who": "beto",
+   "en": "Some people learn the hard way.",
+   "pt": "Algumas pessoas aprendem do jeito difícil."
+  },
+  {
+   "id": "s10",
+   "who": "beto",
+   "en": "You reap what you sow, in the garden and in life.",
+   "pt": "Você colhe o que planta, na horta e na vida."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O gato molhado",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "clara",
+     "en": "Why is the cat wet?",
+     "pt": "Por que o gato está molhado?"
+    },
+    {
+     "who": "gael",
+     "en": "Because the milk fell.",
+     "pt": "Porque o leite caiu."
+    },
+    {
+     "who": "clara",
+     "en": "And why did the milk fall?",
+     "pt": "E por que o leite caiu?"
+    },
+    {
+     "who": "gael",
+     "en": "Because of the ball.",
+     "pt": "Por causa da bola."
+    },
+    {
+     "who": "clara",
+     "en": "A ball? In my kitchen? What happened next?",
+     "pt": "Uma bola? Na minha cozinha? O que aconteceu depois?"
+    },
+    {
+     "who": "gael",
+     "en": "One thing led to another, Mom. The important thing is that the cat is fine.",
+     "pt": "Uma coisa levou à outra, mamãe. O importante é que o gato está bem."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Cinco pedaços pequenos",
+  "lines": [
+   {
+    "who": "gael",
+    "en": "Mom, my stomach hurts.",
+    "pt": "Mamãe, a minha barriga está doendo."
+   },
+   {
+    "who": "clara",
+    "en": "What did you eat at the party?",
+    "pt": "O que você comeu na festa?"
+   },
+   {
+    "who": "gael",
+    "en": "Two hot dogs, popcorn, and some cake.",
+    "pt": "Dois cachorros-quentes, pipoca e um pouco de bolo."
+   },
+   {
+    "who": "clara",
+    "en": "Some cake? How many pieces?",
+    "pt": "Um pouco de bolo? Quantos pedaços?"
+   },
+   {
+    "who": "gael",
+    "en": "Five. But they were small!",
+    "pt": "Cinco. Mas eram pequenos!"
+   },
+   {
+    "who": "clara",
+    "en": "That's why it hurts. Drink some water and lie down.",
+    "pt": "É por isso que está doendo. Beba água e deite-se."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What hurts?",
+    "options": [
+     "His stomach",
+     "His head",
+     "His foot"
+    ],
+    "answer": "His stomach",
+    "lang": "pt"
+   },
+   {
+    "q": "How many pieces of cake did he eat?",
+    "options": [
+     "Five",
+     "Two",
+     "Four"
+    ],
+    "answer": "Five",
+    "lang": "pt"
+   },
+   {
+    "q": "What does Clara tell him to do?",
+    "options": [
+     "Drink water and lie down",
+     "Eat some soup",
+     "Go back to the party"
+    ],
+    "answer": "Drink water and lie down",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "Por Falta de um Prego",
+  "icon": "👟",
+  "cast": [
+   "beto",
+   "gael",
+   "clara"
+  ],
+  "intro": "A corrida da escola começa em cinco minutos. O cadarço de Gael está desamarrado, e ele não quer “perder tempo” com isso.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "Gael, your shoe is untied.",
+      "pt": "Gael, o seu tênis está desamarrado."
+     },
+     {
+      "who": "gael",
+      "en": "It's only a shoelace, Dad. It doesn't matter!",
+      "pt": "É só um cadarço, papai. Não tem importância!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why is Beto worried?",
+     "options": [
+      "A small thing can cause a big problem",
+      "The shoes are too expensive",
+      "The race is too long"
+     ],
+     "answer": "A small thing can cause a big problem",
+     "lang": "en",
+     "why": "Quase todo tombo grande começa num detalhe pequeno."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "An old story says a king lost his kingdom because of a nail.",
+      "pt": "Uma história antiga diz que um rei perdeu o reino por causa de um prego."
+     },
+     {
+      "who": "gael",
+      "en": "A nail? How?",
+      "pt": "Um prego? Como?"
+     },
+     {
+      "who": "beto",
+      "en": "No nail, no horseshoe. No horseshoe, no horse.",
+      "pt": "Sem prego, sem ferradura. Sem ferradura, sem cavalo."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete o fim da história: “___ a result, the king lost the battle.”",
+     "options": [
+      "As",
+      "At",
+      "In"
+     ],
+     "answer": "As",
+     "lang": "en",
+     "why": "“As a result” = como resultado."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "clara",
+      "en": "The race starts in one minute!",
+      "pt": "A corrida começa em um minuto!"
+     },
+     {
+      "who": "gael",
+      "en": "Wait! I have a nail to fix!",
+      "pt": "Esperem! Eu tenho um prego para consertar!"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que Gael entendeu?",
+     "options": [
+      "Que o detalhe pequeno segura o grande",
+      "Que reis usam tênis",
+      "Que correr é perigoso"
+     ],
+     "answer": "Que o detalhe pequeno segura o grande",
+     "lang": "pt",
+     "why": "Um laço bem dado vale um reino."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "Oh, no! The boy in front of him has fallen.",
+      "pt": "Ah, não! O menino na frente dele caiu."
+     },
+     {
+      "who": "clara",
+      "en": "Look! Gael has stopped. He is helping him up!",
+      "pt": "Olhe! O Gael parou. Está ajudando o menino a se levantar!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why didn't Gael win the race?",
+     "options": [
+      "He stopped to help",
+      "His shoe came off",
+      "He started too late"
+     ],
+     "answer": "He stopped to help",
+     "lang": "en",
+     "why": "Perdeu a corrida e ganhou um amigo. Essa conta fecha."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "clara",
+  "ask": "Good morning. What seems to be the problem?",
+  "askPt": "Bom dia. Qual parece ser o problema?",
+  "model": "I have a headache because I didn't sleep well.",
+  "modelPt": "Estou com dor de cabeça porque não dormi bem.",
+  "accept": [
+   "I have a headache because I didn't sleep well.",
+   "My back hurts, doctor.",
+   "My stomach hurts.",
+   "I'm always tired."
+  ],
+  "turns": [
+   {
+    "ask": "What did you do last night?",
+    "askPt": "O que você fez ontem à noite?",
+    "model": "I worked until midnight.",
+    "modelPt": "Eu trabalhei até meia-noite.",
+    "accept": [
+     "I worked until midnight.",
+     "I watched a movie until late.",
+     "I took care of my baby.",
+     "I drank too much coffee."
+    ]
+   },
+   {
+    "ask": "That's why. Rest, and come back on Friday.",
+    "askPt": "É por isso. Descanse e volte na sexta.",
+    "model": "Thank you, doctor. I always learn the hard way.",
+    "modelPt": "Obrigado, doutora. Eu sempre aprendo do jeito difícil.",
+    "accept": [
+     "Thank you, doctor. I always learn the hard way.",
+     "I will rest, doctor.",
+     "Thanks to you, I feel better.",
+     "See you on Friday."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w102",
+ "tips": [
+  "final_consonant",
+  "z_between",
+  "th_voiceless"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que pensa na colheita antes de escolher a semente.",
+  "presupposition": "Quando algo der certo na sua vida, você vai saber explicar em inglês: “That's why.”",
+  "futurePacing": [
+   "Imagine uma semente pequena na palma da sua mão.",
+   "Veja o que ela vai ser daqui a um ano, daqui a dez anos.",
+   "Perceba que cada lição de hoje é uma semente dessas."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "O porquê das coisas",
+   "objective": "Explicar causas com “because” e “because of”.",
+   "intro": "Quando você concluir esta lição, os seus “porquês” vão sair inteiros em inglês.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "It rained, and nobody came to the party. How do you say it?",
+     "options": [
+      "Nobody came because of the rain.",
+      "Nobody came because the rain.",
+      "Nobody came so the rain."
+     ],
+     "answer": "Nobody came because of the rain.",
+     "explain": "“Because of” + coisa.",
+     "speak": "Nobody came because of the rain."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Your son broke a window and told you the truth. What do you say?",
+     "options": [
+      "Let's face the consequences together.",
+      "Let's hide the glass.",
+      "Let's blame the wind."
+     ],
+     "answer": "Let's face the consequences together.",
+     "explain": "“Face the consequences” = arcar com as consequências.",
+     "speak": "Let's face the consequences together."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "É por isso",
+   "objective": "Mostrar a consequência com “so”, “that's why” e “as a result”.",
+   "intro": "Quando você disser “That's why”, todos vão entender aonde você queria chegar.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Por quê? E daí?",
+     "body": "because + frase: because it rained.\nbecause of + coisa: because of the rain.\nso = então: It rained, so we stayed home.\nthat's why = é por isso que: That's why we stayed home.\nas a result = como resultado (abre a frase, com vírgula).",
+     "examples": [
+      "s1",
+      "s4",
+      "s8"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "because",
+     "options": [
+      "because",
+      "so",
+      "why"
+     ],
+     "explain": "“Because of” + coisa = por causa de."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "led",
+     "options": [
+      "led",
+      "lead",
+      "leading"
+     ],
+     "explain": "Passado de “lead”: “led”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "Thanks",
+     "options": [
+      "Thanks",
+      "Thank",
+      "Thankful"
+     ],
+     "explain": "“Thanks to you” = graças a você."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Cinco pedaços pequenos",
+   "objective": "Reconhecer no ouvido as expressões que você já viu.",
+   "intro": "Quando a primeira frase conhecida aparecer, o resto da conversa vai se abrir para você.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s9"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s7"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O gato molhado",
+   "objective": "Entrar na conversa e montar as falas principais.",
+   "intro": "Quando as palavras surgirem uma a uma, deixe a melodia da frase guiar você.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.3"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.4",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Treinar os sons difíceis e manter uma conversa curta.",
+   "intro": "Quando a boca aprender o caminho, a frase vai sair inteira, sem esforço.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Cause” e “because” terminam com som de Z: “cóóz”, “bi-CÓZ”.",
+     "tip": "final_consonant"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s2",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "Por Falta de um Prego",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Which sentence shows a result?",
+     "options": [
+      "It was late, so we went home.",
+      "It was late because we went home.",
+      "We went home because late."
+     ],
+     "answer": "It was late, so we went home.",
+     "explain": "“So” apresenta a consequência.",
+     "speak": "It was late, so we went home."
+    },
+    {
+     "kind": "fill",
+     "ref": "s10",
+     "blank": "reap",
+     "options": [
+      "reap",
+      "rip",
+      "ripe"
+     ],
+     "explain": "“Reap” = colher. “Rip” é rasgar; “ripe”, maduro."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

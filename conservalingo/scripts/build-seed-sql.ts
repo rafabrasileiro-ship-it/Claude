@@ -32,7 +32,7 @@ ins('level_blocks', ['id', 'era', 'level_from', 'level_to', 'theme', 'grammar'],
 ins('level_block_cast', ['block_id', 'character_id'], curriculum.blocks.flatMap((b, i) => b.cast.map((c) => [i, q(c)])));
 ins('pronunciation_tips', ['id', 'title', 'words', 'pattern', 'tip_pt'], pronTips.map((t) => [q(t.id), q(t.title), j(t.words), q(t.rx), q(t.tip)]));
 ins('wisdom_quotes', ['id', 'kind', 'en', 'pt', 'source'], wisdom.map((w) => [q(w.id), q(w.kind), q(w.en), q(w.pt), q(w.source)]));
-ins('readings', ['id', 'title', 'author', 'level', 'cost_talents', 'words', 'source_note'], readings.map((r) => [q(r.id), q(r.title), q(r.author), r.level, r.cost, j(r.words), q(r.sourceNote)]));
+ins('readings', ['id', 'title', 'author', 'reader', 'level', 'cost_talents', 'intro', 'lines', 'questions', 'source_note'], readings.map((r) => [q(r.id), q(r.title), q(r.author), q(r.reader), r.level, r.cost, q(r.intro), j(r.lines), j(r.questions), q(r.note)]));
 
 const levels: (string | number)[][] = []; const lessons: (string | number)[][] = [];
 const chunks: (string | number)[][] = []; const sentences: (string | number)[][] = []; const dialogues: (string | number)[][] = [];

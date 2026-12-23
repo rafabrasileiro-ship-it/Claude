@@ -4,7 +4,7 @@
  */
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { earGroups, levelContent, pronTips, radio, readings, wisdom } from '../src/engine/content';
+import { earGroups, levelContent, lineText, pronTips, radio, readings, wisdom } from '../src/engine/content';
 import { AVAILABLE, itemOf, voiceOf } from '../src/engine/levels';
 import { cleanWord, tipById } from '../src/engine/pron';
 import { earVoice, narrator, wordKey } from '../src/engine/voice';
@@ -46,7 +46,7 @@ export function audioJobs(): Record<string, Job[]> {
   earGroups.forEach((g) => g.pairs.forEach((p, i) => { const v = earVoice(g.id, i); add('ear', v, p[0]); add('ear', v, p[2]); }));
   radio.forEach((e) => e.lines.forEach((ln) => add(e.id, voiceOf(ln.who), ln.en)));
   wisdom.forEach((w) => add('wisdom', narrator(w.en), w.en));
-  readings.forEach((r) => { const t = r.words.map((w) => w[0]).join(' '); add('wisdom', narrator(t), t); r.words.forEach((w) => (/\s/.test(w[0]) ? add('wisdom', narrator(w[0]), w[0]) : words(w[0]))); });
+  readings.forEach((r) => r.lines.forEach((l) => add('library', r.reader, lineText(l))));
   const out: Record<string, Job[]> = {};
   for (const [k, m] of Object.entries(packs)) out[k] = [...m.values()];
   out.words = [...word].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([k, w]) => [narrator(k), w, k]);

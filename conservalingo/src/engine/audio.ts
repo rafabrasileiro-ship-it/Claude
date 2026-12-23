@@ -35,7 +35,7 @@ export function loadPack(id: string): Pack | undefined {
 }
 /** Prepara os clipes de um nível (e de itens de outros níveis, pela chave do Caderno: "L003:c2"). */
 export function preload(...ids: (string | undefined)[]) {
-  ids.forEach((k) => { const m = k && /^([LR]\d{2,3}|words|wisdom|ear)/.exec(k); if (m) loadPack(m[1]); });
+  ids.forEach((k) => { const m = k && /^([LR]\d{2,3}|words|wisdom|ear|library)/.exec(k); if (m) loadPack(m[1]); });
 }
 function clipFor(text: string, voice: Voice): Clip | undefined {
   const keys = [`${voice}|${text}`, `${narrator(text)}|${text}`, `nf|${text}`, `nm|${text}`];
@@ -76,7 +76,7 @@ function speakDevice(text: string, language: 'en-US' | 'pt-BR', slow: boolean, v
 }
 
 /** Toca um clipe. A velocidade é definida ANTES de carregar e tocar: o 🐢 já sai devagar no primeiro toque. */
-function playClip(src: number, slow: boolean) {
+function playClip(src: number, slow: boolean, fromMs = 0) {
   if (!modeSet) { modeSet = true; setAudioModeAsync({ playsInSilentMode: true }).catch(() => {}); }
   const rate = slow ? SLOW_RATE : 1;
   if (!player) player = createAudioPlayer(null);
@@ -84,6 +84,7 @@ function playClip(src: number, slow: boolean) {
   player.setPlaybackRate(rate, 'high');
   player.replace(src);
   player.setPlaybackRate(rate, 'high');
+  if (fromMs > 0) player.seekTo(fromMs / 1000).catch(() => {});
   player.play();
   return player;
 }
@@ -115,9 +116,9 @@ export function stopSpeaking() { stopAll(); }
 /**
  * Fala em inglês e avisa, palavra por palavra, qual está sendo pronunciada AGORA (tempos reais da gravação).
  * onWord(i): índice da palavra (texto.split(/\s+/)); onEnd(completed): true se terminou, false se foi interrompida.
- * Retorna uma função para cancelar.
+ * range [a, b): toca só as palavras de a até b−1, recortadas da mesma gravação. Retorna uma função para cancelar.
  */
-export function sayTimed(text: string, voice: Voice, slow: boolean, onWord: (i: number) => void, onEnd: (completed: boolean) => void): () => void {
+export function sayTimed(text: string, voice: Voice, slow: boolean, onWord: (i: number) => void, onEnd: (completed: boolean) => void, range?: [number, number]): () => void {
   stopAll();
   let done = false; let timer: ReturnType<typeof setInterval> | null = null; let last = -1;
   const handle = { stop: () => { try { Speech.stop(); player?.pause(); } catch { /* noop */ } finish(false); } };
@@ -139,7 +140,9 @@ export function sayTimed(text: string, voice: Voice, slow: boolean, onWord: (i: 
     const clip = clipFor(text, voice);
     if (clip) {
       const [src, ts, dur] = clip;
-      const p = playClip(src, slow);
+      const from = range ? Math.max(0, ts[range[0]] - 40) : 0;
+      const to = range && range[1] < ts.length ? ts[range[1]] - 50 : dur - 20;
+      const p = playClip(src, slow, from);
       const rate = slow ? SLOW_RATE : 1;
       const t0 = Date.now();
       // Relógio local, corrigido pela posição real do player a cada 200 ms (menos chamadas nativas, animação lisa).
@@ -149,14 +152,14 @@ export function sayTimed(text: string, voice: Voice, slow: boolean, onWord: (i: 
         if (base < 0 || now - sync > 200) {
           sync = now;
           const pos = (p.currentTime || 0) * 1000;
-          if (pos > 0) { base = pos; at = now; }
+          if (pos > 0 && pos >= from - 150) { base = pos; at = now; } // antes do salto, o player ainda informa a posição antiga
         }
         if (base >= 0) {
           const est = base + (now - at) * rate;
           advance(est + 40, ts);
-          if (est >= dur - 20) { finish(true); return; }
+          if (est >= to) { if (to < dur - 20) p.pause(); finish(true); return; }
         }
-        if (now - t0 > dur / rate + 6000) finish(true); // nunca trava a tela se o aparelho não informar a posição
+        if (now - t0 > (to - from) / rate + 6000) finish(true); // nunca trava a tela se o aparelho não informar a posição
       }, 33);
     } else {
       // sem clipe: voz do aparelho, tempos estimados pelas letras

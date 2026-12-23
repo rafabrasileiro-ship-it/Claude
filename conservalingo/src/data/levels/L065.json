@@ -1,0 +1,763 @@
+{
+ "id": "L065",
+ "number": 65,
+ "origin": "autoral",
+ "title": "Fé e Civilização",
+ "grammar": "Who e that para ligar frases; the poor, the sick; present perfect: has inspired.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "In the image of God",
+   "pt": "À imagem de Deus"
+  },
+  {
+   "id": "c2",
+   "en": "Care for the sick",
+   "pt": "Cuidar dos doentes"
+  },
+  {
+   "id": "c3",
+   "en": "The poor and the weak",
+   "pt": "Os pobres e os fracos"
+  },
+  {
+   "id": "c4",
+   "en": "A house of prayer",
+   "pt": "Uma casa de oração"
+  },
+  {
+   "id": "c5",
+   "en": "Love your neighbor",
+   "pt": "Ame o seu próximo"
+  },
+  {
+   "id": "c6",
+   "en": "Set the captives free",
+   "pt": "Libertar os cativos"
+  },
+  {
+   "id": "c7",
+   "en": "A day of rest",
+   "pt": "Um dia de descanso"
+  },
+  {
+   "id": "c8",
+   "en": "Built by faith",
+   "pt": "Construído pela fé"
+  },
+  {
+   "id": "c9",
+   "en": "From parents to children",
+   "pt": "De pais para filhos"
+  },
+  {
+   "id": "c10",
+   "en": "A light in the dark",
+   "pt": "Uma luz na escuridão"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "clara",
+   "en": "Christians built some of the first hospitals to care for the sick.",
+   "pt": "Os cristãos construíram alguns dos primeiros hospitais para cuidar dos doentes."
+  },
+  {
+   "id": "s2",
+   "who": "beto",
+   "en": "Monks who loved books saved them from the fire.",
+   "pt": "Monges que amavam os livros os salvaram do fogo."
+  },
+  {
+   "id": "s3",
+   "who": "beto",
+   "en": "Faith has inspired music, art, and science.",
+   "pt": "A fé inspirou a música, a arte e a ciência."
+  },
+  {
+   "id": "s4",
+   "who": "clara",
+   "en": "Every person was made in the image of God.",
+   "pt": "Toda pessoa foi feita à imagem de Deus."
+  },
+  {
+   "id": "s5",
+   "who": "beto",
+   "en": "Wilberforce fought his whole life to set the captives free.",
+   "pt": "Wilberforce lutou a vida inteira para libertar os cativos."
+  },
+  {
+   "id": "s6",
+   "who": "clara",
+   "en": "“Love your neighbor” has changed more lives than any army.",
+   "pt": "“Ame o seu próximo” mudou mais vidas do que qualquer exército."
+  },
+  {
+   "id": "s7",
+   "who": "gael",
+   "en": "Why is Sunday a day of rest?",
+   "pt": "Por que o domingo é um dia de descanso?"
+  },
+  {
+   "id": "s8",
+   "who": "beto",
+   "en": "This is a song that passed from parents to children.",
+   "pt": "Esta é uma canção que passou de pais para filhos."
+  },
+  {
+   "id": "s9",
+   "who": "laura",
+   "en": "The candle is a light in the dark.",
+   "pt": "A vela é uma luz na escuridão."
+  },
+  {
+   "id": "s10",
+   "who": "clara",
+   "en": "We sing, we pray, and we help the poor and the weak.",
+   "pt": "Nós cantamos, oramos e ajudamos os pobres e os fracos."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Deus está em casa?",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "laura",
+     "en": "Mom, who lives in this big house?",
+     "pt": "Mamãe, quem mora nesta casa grande?"
+    },
+    {
+     "who": "clara",
+     "en": "It's a house of prayer, my love.",
+     "pt": "É uma casa de oração, meu amor."
+    },
+    {
+     "who": "laura",
+     "en": "Is God home? The door is open.",
+     "pt": "Deus está em casa? A porta está aberta."
+    },
+    {
+     "who": "clara",
+     "en": "He is always home.",
+     "pt": "Ele está sempre em casa."
+    },
+    {
+     "who": "laura",
+     "en": "Then we must wipe our feet!",
+     "pt": "Então nós temos que limpar os pés!"
+    },
+    {
+     "who": "beto",
+     "en": "I have read twenty books about churches, and nobody said it better.",
+     "pt": "Eu li vinte livros sobre igrejas, e ninguém disse isso melhor."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Quatro camas",
+  "lines": [
+   {
+    "who": "gael",
+    "en": "Mom, why does your hospital have a saint's name?",
+    "pt": "Mamãe, por que o seu hospital tem nome de santo?"
+   },
+   {
+    "who": "clara",
+    "en": "Because a group of nuns started it in 1920.",
+    "pt": "Porque um grupo de freiras o começou em 1920."
+   },
+   {
+    "who": "gael",
+    "en": "Did they have a lot of money?",
+    "pt": "Elas tinham muito dinheiro?"
+   },
+   {
+    "who": "clara",
+    "en": "No. They had four beds and a lot of faith.",
+    "pt": "Não. Elas tinham quatro camas e muita fé."
+   },
+   {
+    "who": "gael",
+    "en": "And how many beds are there now?",
+    "pt": "E quantas camas há agora?"
+   },
+   {
+    "who": "clara",
+    "en": "Three hundred. And the kitchen still makes their soup.",
+    "pt": "Trezentas. E a cozinha ainda faz a sopa delas."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Who started the hospital?",
+    "options": [
+     "A group of nuns",
+     "A group of doctors",
+     "A rich man"
+    ],
+    "answer": "A group of nuns",
+    "lang": "pt"
+   },
+   {
+    "q": "How many beds did they have at first?",
+    "options": [
+     "Four",
+     "Forty",
+     "Three hundred"
+    ],
+    "answer": "Four",
+    "lang": "pt"
+   },
+   {
+    "q": "What does the kitchen still make?",
+    "options": [
+     "Their soup",
+     "Their bread",
+     "Their coffee"
+    ],
+    "answer": "Their soup",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "Três Respostas",
+  "icon": "⛪",
+  "cast": [
+   "gael",
+   "beto",
+   "clara",
+   "laura"
+  ],
+  "intro": "A catedral da cidade está em restauração. Gael, repórter por um dia, faz a mesma pergunta a três trabalhadores: “What are you doing?”",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "gael",
+      "en": "The first man said, “I'm cutting stone. Can't you see?”",
+      "pt": "O primeiro homem disse: “Estou cortando pedra. Não está vendo?”"
+     },
+     {
+      "who": "beto",
+      "en": "He is tired. Ask the second one.",
+      "pt": "Ele está cansado. Pergunte ao segundo."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What did the first man see in his work?",
+     "options": [
+      "Only the stone",
+      "A gift for the city",
+      "A game"
+     ],
+     "answer": "Only the stone",
+     "lang": "en",
+     "why": "Quem só vê a pedra só sente o peso."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gael",
+      "en": "The second man said, “I'm making a living for my family.”",
+      "pt": "O segundo homem disse: “Estou ganhando o sustento da minha família.”"
+     },
+     {
+      "who": "clara",
+      "en": "That is honest and good.",
+      "pt": "Isso é honesto e bom."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete a anotação de Gael: “He works hard for the people ___ he loves.”",
+     "options": [
+      "that",
+      "what",
+      "which"
+     ],
+     "answer": "that",
+     "lang": "en",
+     "why": "“That” também liga pessoas. “What” não liga; “which” é só para coisas."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gael",
+      "en": "The third one is a boy who carries water. He said, “I'm building a cathedral!”",
+      "pt": "O terceiro é um rapaz que carrega água. Ele disse: “Estou construindo uma catedral!”"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What is different about the boy?",
+     "options": [
+      "He sees the whole work",
+      "He works alone",
+      "He earns more money"
+     ],
+     "answer": "He sees the whole work",
+     "lang": "en",
+     "why": "O mais simples dos três era o que enxergava mais longe."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "laura",
+      "en": "Gael, I put a little stone by the wall. I'm building it, too!",
+      "pt": "Gael, eu pus uma pedrinha ao lado do muro. Eu também estou construindo!"
+     },
+     {
+      "who": "beto",
+      "en": "That's how it was built, Laura: by faith, one little stone at a time.",
+      "pt": "Foi assim que ela foi construída, Laura: pela fé, uma pedrinha de cada vez."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que a fé muda no trabalho?",
+     "options": [
+      "A mesma pedra ganha sentido",
+      "A pedra fica mais leve na balança",
+      "O salário dobra"
+     ],
+     "answer": "A mesma pedra ganha sentido",
+     "lang": "pt",
+     "why": "O serviço é o mesmo. Quem serve é que enxerga mais."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "beto",
+  "ask": "Good morning! Is this your first time in our church?",
+  "askPt": "Bom dia! É a sua primeira vez na nossa igreja?",
+  "model": "Yes, it is. It's a beautiful house of prayer.",
+  "modelPt": "É, sim. É uma bela casa de oração.",
+  "accept": [
+   "Yes, it is. It's a beautiful house of prayer.",
+   "Yes, sir.",
+   "No, I came last year.",
+   "Yes, my neighbor invited me."
+  ],
+  "turns": [
+   {
+    "ask": "Thank you. Would you like to see the old Bible?",
+    "askPt": "Obrigado. Você gostaria de ver a Bíblia antiga?",
+    "model": "Yes, please. How old is it?",
+    "modelPt": "Sim, por favor. Quantos anos ela tem?",
+    "accept": [
+     "Yes, please. How old is it?",
+     "I would love to.",
+     "Yes, please.",
+     "Of course!"
+    ]
+   },
+   {
+    "ask": "Two hundred years. It has passed from parents to children. What did your parents teach you?",
+    "askPt": "Duzentos anos. Ela passou de pais para filhos. O que os seus pais ensinaram a você?",
+    "model": "My mother taught me to pray.",
+    "modelPt": "A minha mãe me ensinou a orar.",
+    "accept": [
+     "My mother taught me to pray.",
+     "They taught me to work.",
+     "To love my neighbor.",
+     "They taught me to tell the truth."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w104",
+ "tips": [
+  "silent",
+  "th_voiceless",
+  "s_cluster"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que vê a catedral dentro da pedra.",
+  "presupposition": "Quando você entrar num lugar construído pela fé, a sua voz vai baixar sozinha, com respeito.",
+  "futurePacing": [
+   "Imagine uma vela acesa numa sala escura.",
+   "Veja outra vela sendo acesa nela, e mais outra.",
+   "Perceba que a primeira não perdeu nada da sua luz."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Uma casa de oração",
+   "objective": "Falar do que a fé construiu.",
+   "intro": "Quando você concluir esta lição, vai olhar uma catedral e ter palavras para ela.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "A family has no food tonight. Which words guide you?",
+     "options": [
+      "Love your neighbor.",
+      "Mind your own business.",
+      "Walk away."
+     ],
+     "answer": "Love your neighbor.",
+     "explain": "“Love your neighbor” = ame o seu próximo.",
+     "speak": "Love your neighbor."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Which one talks about people?",
+     "options": [
+      "The nuns who opened the school",
+      "The book that is on the table",
+      "The house that is quiet"
+     ],
+     "answer": "The nuns who opened the school",
+     "explain": "“Who” = pessoas.",
+     "speak": "The nuns who opened the school"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "A canção que ela me ensinou",
+   "objective": "Ligar ideias com “who” e “that”.",
+   "intro": "Quando você unir duas frases com “who”, o seu inglês vai soar mais adulto.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Quem e que",
+     "body": "who liga pessoas: the monks who copied books = os monges que copiavam livros.\nthat liga coisas (e pessoas): the song that my mother taught me.\nthe + adjetivo = um grupo de pessoas, sem S: the poor = os pobres; the sick = os doentes.",
+     "examples": [
+      "s2",
+      "s4",
+      "s10"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "who",
+     "options": [
+      "who",
+      "which",
+      "what"
+     ],
+     "explain": "“Monks” são pessoas: “who”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "made",
+     "options": [
+      "made",
+      "make",
+      "making"
+     ],
+     "explain": "“Was made” = foi feita."
+    },
+    {
+     "kind": "fill",
+     "ref": "s10",
+     "blank": "poor",
+     "options": [
+      "poor",
+      "poors",
+      "poorer"
+     ],
+     "explain": "“The poor” = os pobres, sem S."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Quatro camas",
+   "objective": "Captar quem fala, o que acontece e por quê.",
+   "intro": "Quando você relaxar e só escutar, vai notar que o sentido chega antes da tradução.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s9"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Deus está em casa?",
+   "objective": "Prever a próxima fala, como numa conversa de verdade.",
+   "intro": "Quando você adivinhar a resposta antes de ela aparecer, vai saber que já pensa em inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Ganhar firmeza na dicção e responder de viva voz.",
+   "intro": "Quando você falar devagar e com calma, vai notar que a clareza vem sozinha.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "Em “neighbor”, o “gh” é mudo: “NÉI-bâr”.",
+     "tip": "silent"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "Três Respostas",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Why do many families stop working on Sunday?",
+     "options": [
+      "It is a day of rest.",
+      "It is a day of exams.",
+      "It is a day of rain."
+     ],
+     "answer": "It is a day of rest.",
+     "explain": "“A day of rest” = um dia de descanso.",
+     "speak": "It is a day of rest."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "inspired",
+     "options": [
+      "inspired",
+      "inspire",
+      "inspiring"
+     ],
+     "explain": "“Has” + particípio: “inspired”."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

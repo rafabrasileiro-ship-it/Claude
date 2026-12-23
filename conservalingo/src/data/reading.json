@@ -1,184 +1,2722 @@
 [
  {
   "id": "r1",
-  "title": "Salmo 23 (trecho)",
-  "author": "King James Version",
-  "level": 1,
+  "icon": "🐑",
+  "title": "Salmo 23",
+  "author": "Rei Davi",
+  "reader": "helena",
+  "level": 2,
   "cost": 0,
-  "words": [
+  "note": "Texto da World English Bible (domínio público), com “the Lord” no lugar de “Yahweh”.",
+  "intro": "Davi foi pastor de ovelhas antes de ser rei. Quando escreveu que Deus é o seu pastor, ele sabia bem do que estava falando.",
+  "lines": [
    [
-    "The Lord",
-    "O Senhor"
+    [
+     "The Lord",
+     "O Senhor"
+    ],
+    [
+     "is my shepherd:",
+     "é o meu pastor:"
+    ],
+    [
+     "I shall lack",
+     "não me faltará"
+    ],
+    [
+     "nothing.",
+     "nada."
+    ]
    ],
    [
-    "is",
-    "é"
+    [
+     "He makes me",
+     "Ele me faz"
+    ],
+    [
+     "lie down",
+     "deitar"
+    ],
+    [
+     "in green pastures.",
+     "em verdes pastos."
+    ]
    ],
    [
-    "my",
-    "meu"
+    [
+     "He leads me",
+     "Ele me conduz"
+    ],
+    [
+     "beside",
+     "para junto de"
+    ],
+    [
+     "still waters.",
+     "águas tranquilas."
+    ]
    ],
    [
-    "shepherd",
-    "pastor"
+    [
+     "He restores",
+     "Ele restaura"
+    ],
+    [
+     "my soul.",
+     "a minha alma."
+    ]
    ],
    [
-    "I shall not want",
-    "nada me faltará"
+    [
+     "He guides me",
+     "Ele me guia"
+    ],
+    [
+     "in the paths",
+     "pelos caminhos"
+    ],
+    [
+     "of righteousness",
+     "da justiça"
+    ],
+    [
+     "for his name's sake.",
+     "por amor do seu nome."
+    ]
    ],
    [
-    "He makes me",
-    "Ele me faz"
+    [
+     "Even though",
+     "Ainda que"
+    ],
+    [
+     "I walk",
+     "eu ande"
+    ],
+    [
+     "through the valley",
+     "pelo vale"
+    ],
+    [
+     "of the shadow of death,",
+     "da sombra da morte,"
+    ]
    ],
    [
-    "lie down",
-    "deitar"
+    [
+     "I will fear",
+     "eu não temerei"
+    ],
+    [
+     "no evil,",
+     "mal nenhum,"
+    ],
+    [
+     "for you are with me.",
+     "porque tu estás comigo."
+    ]
    ],
    [
-    "in green pastures",
-    "em verdes pastos"
+    [
+     "Your rod",
+     "A tua vara"
+    ],
+    [
+     "and your staff,",
+     "e o teu cajado"
+    ],
+    [
+     "they comfort me.",
+     "me consolam."
+    ]
    ],
    [
-    "He leads me",
-    "Ele me conduz"
+    [
+     "You prepare",
+     "Tu preparas"
+    ],
+    [
+     "a table",
+     "uma mesa"
+    ],
+    [
+     "before me",
+     "diante de mim"
+    ],
+    [
+     "in the presence",
+     "na presença"
+    ],
+    [
+     "of my enemies.",
+     "dos meus inimigos."
+    ]
    ],
    [
-    "beside",
-    "ao lado de"
+    [
+     "You anoint",
+     "Tu unges"
+    ],
+    [
+     "my head",
+     "a minha cabeça"
+    ],
+    [
+     "with oil.",
+     "com óleo."
+    ],
+    [
+     "My cup",
+     "O meu cálice"
+    ],
+    [
+     "runs over.",
+     "transborda."
+    ]
    ],
    [
-    "still waters",
-    "águas tranquilas"
+    [
+     "Surely",
+     "Certamente"
+    ],
+    [
+     "goodness",
+     "a bondade"
+    ],
+    [
+     "and loving kindness",
+     "e a misericórdia"
+    ],
+    [
+     "shall follow me",
+     "me seguirão"
+    ],
+    [
+     "all the days",
+     "todos os dias"
+    ],
+    [
+     "of my life,",
+     "da minha vida,"
+    ]
+   ],
+   [
+    [
+     "and I will dwell",
+     "e eu habitarei"
+    ],
+    [
+     "in the Lord's house",
+     "na casa do Senhor"
+    ],
+    [
+     "forever.",
+     "para sempre."
+    ]
    ]
   ],
-  "sourceNote": "Salmo 23:1-2, em inglês americano atual."
+  "questions": [
+   {
+    "q": "O que o pastor faz pelas ovelhas?",
+    "options": [
+     "Conduz para águas tranquilas",
+     "Vende a lã",
+     "Fecha o portão"
+    ],
+    "answer": "Conduz para águas tranquilas"
+   },
+   {
+    "q": "Por que Davi não tem medo no vale?",
+    "options": [
+     "Porque Deus está com ele",
+     "Porque leva uma espada",
+     "Porque conhece o caminho"
+    ],
+    "answer": "Porque Deus está com ele"
+   },
+   {
+    "q": "O que quer dizer “runs over”?",
+    "options": [
+     "Transborda",
+     "Corre depressa",
+     "Cai no chão"
+    ],
+    "answer": "Transborda"
+   }
+  ]
  },
  {
   "id": "r2",
-  "title": "A Formiga Diligente",
-  "author": "Provérbios 6 e fábula clássica (adaptação)",
+  "icon": "🐜",
+  "title": "A Formiga e o Gafanhoto",
+  "author": "Esopo",
+  "reader": "maria",
   "level": 1,
-  "cost": 20,
-  "words": [
+  "cost": 0,
+  "note": "Adaptação didática de fábula de Esopo; ver também Provérbios 6:6-8.",
+  "intro": "Esopo viveu na Grécia há mais de dois mil e quinhentos anos. As suas fábulas sobreviveram porque cabem no bolso de qualquer criança.",
+  "lines": [
    [
-    "In summer,",
-    "No verão,"
+    [
+     "In summer,",
+     "No verão,"
+    ],
+    [
+     "the ant",
+     "a formiga"
+    ],
+    [
+     "works",
+     "trabalha"
+    ],
+    [
+     "every day.",
+     "todos os dias."
+    ]
    ],
    [
-    "the ant",
-    "a formiga"
+    [
+     "She gathers",
+     "Ela junta"
+    ],
+    [
+     "food",
+     "comida"
+    ],
+    [
+     "for the winter.",
+     "para o inverno."
+    ]
    ],
    [
-    "works",
-    "trabalha"
+    [
+     "The grasshopper",
+     "O gafanhoto"
+    ],
+    [
+     "only",
+     "só"
+    ],
+    [
+     "sings",
+     "canta"
+    ],
+    [
+     "and plays.",
+     "e brinca."
+    ]
    ],
    [
-    "every day.",
-    "todos os dias."
+    [
+     "“Come and sing",
+     "“Venha cantar"
+    ],
+    [
+     "with me!”",
+     "comigo!”,"
+    ],
+    [
+     "he says.",
+     "ele diz."
+    ]
    ],
    [
-    "She",
-    "Ela"
+    [
+     "“I can't,”",
+     "“Não posso”,"
+    ],
+    [
+     "says the ant.",
+     "diz a formiga."
+    ],
+    [
+     "“Winter",
+     "“O inverno"
+    ],
+    [
+     "is coming.”",
+     "está chegando.”"
+    ]
    ],
    [
-    "gathers",
-    "recolhe"
+    [
+     "When winter comes,",
+     "Quando o inverno chega,"
+    ],
+    [
+     "the ant has bread,",
+     "a formiga tem pão,"
+    ],
+    [
+     "but he has none.",
+     "mas ele não tem nenhum."
+    ]
    ],
    [
-    "food",
-    "comida"
+    [
+     "He knocks",
+     "Ele bate"
+    ],
+    [
+     "on her door.",
+     "à porta dela."
+    ],
+    [
+     "“I am hungry,”",
+     "“Estou com fome”,"
+    ],
+    [
+     "he says.",
+     "ele diz."
+    ]
    ],
    [
-    "for the winter.",
-    "para o inverno."
+    [
+     "“Come in,",
+     "“Entre,"
+    ],
+    [
+     "and eat with us,”",
+     "e coma conosco”,"
+    ],
+    [
+     "says the ant.",
+     "diz a formiga."
+    ]
    ],
    [
-    "The grasshopper",
-    "O gafanhoto"
-   ],
-   [
-    "only",
-    "apenas"
-   ],
-   [
-    "sings",
-    "canta"
-   ],
-   [
-    "and plays.",
-    "e brinca."
-   ],
-   [
-    "When winter comes,",
-    "Quando o inverno chega,"
-   ],
-   [
-    "the ant",
-    "a formiga"
-   ],
-   [
-    "has bread,",
-    "tem pão,"
-   ],
-   [
-    "but he has none.",
-    "mas ele não tem nenhum."
+    [
+     "“But next summer,",
+     "“Mas, no próximo verão,"
+    ],
+    [
+     "you will work",
+     "você vai trabalhar"
+    ],
+    [
+     "with me!”",
+     "comigo!”"
+    ]
    ]
   ],
-  "sourceNote": "Adaptação didática de fábula de Esopo; ver Provérbios 6:6-8."
+  "questions": [
+   {
+    "q": "O que a formiga faz no verão?",
+    "options": [
+     "Junta comida",
+     "Canta e brinca",
+     "Dorme até tarde"
+    ],
+    "answer": "Junta comida"
+   },
+   {
+    "q": "O que o gafanhoto faz no inverno?",
+    "options": [
+     "Bate à porta da formiga",
+     "Planta uma horta",
+     "Vai embora voando"
+    ],
+    "answer": "Bate à porta da formiga"
+   },
+   {
+    "q": "O que a formiga quer no próximo verão?",
+    "options": [
+     "Que ele trabalhe com ela",
+     "Que ele cante mais baixo",
+     "Que ele pague o pão"
+    ],
+    "answer": "Que ele trabalhe com ela"
+   }
+  ]
+ },
+ {
+  "id": "r5",
+  "icon": "🐢",
+  "title": "A Tartaruga e a Lebre",
+  "author": "Esopo",
+  "reader": "gabriel",
+  "level": 1,
+  "cost": 15,
+  "note": "Adaptação didática de fábula de Esopo.",
+  "intro": "Uma das corridas mais famosas do mundo tem só dois corredores. E um deles está com sono.",
+  "lines": [
+   [
+    [
+     "A fast hare",
+     "Uma lebre veloz"
+    ],
+    [
+     "laughed",
+     "riu"
+    ],
+    [
+     "at a slow tortoise.",
+     "de uma tartaruga lenta."
+    ]
+   ],
+   [
+    [
+     "“Let's race,”",
+     "“Vamos apostar corrida”,"
+    ],
+    [
+     "said the tortoise.",
+     "disse a tartaruga."
+    ]
+   ],
+   [
+    [
+     "The hare",
+     "A lebre"
+    ],
+    [
+     "ran fast.",
+     "correu depressa."
+    ],
+    [
+     "Soon",
+     "Logo"
+    ],
+    [
+     "he was far ahead.",
+     "ele estava bem na frente."
+    ]
+   ],
+   [
+    [
+     "“I have",
+     "“Eu tenho"
+    ],
+    [
+     "a lot of time,”",
+     "muito tempo”,"
+    ],
+    [
+     "he said,",
+     "ele disse,"
+    ],
+    [
+     "and he fell asleep",
+     "e pegou no sono"
+    ],
+    [
+     "under a tree.",
+     "embaixo de uma árvore."
+    ]
+   ],
+   [
+    [
+     "The tortoise",
+     "A tartaruga"
+    ],
+    [
+     "walked and walked.",
+     "andou e andou."
+    ],
+    [
+     "She did not stop.",
+     "Ela não parou."
+    ]
+   ],
+   [
+    [
+     "The hare",
+     "A lebre"
+    ],
+    [
+     "woke up",
+     "acordou"
+    ],
+    [
+     "and ran",
+     "e correu"
+    ],
+    [
+     "like the wind.",
+     "como o vento."
+    ]
+   ],
+   [
+    [
+     "Too late!",
+     "Tarde demais!"
+    ],
+    [
+     "The tortoise",
+     "A tartaruga"
+    ],
+    [
+     "was at the finish line.",
+     "estava na linha de chegada."
+    ]
+   ],
+   [
+    [
+     "Slow and steady",
+     "Devagar e sempre"
+    ],
+    [
+     "wins the race.",
+     "se vence a corrida."
+    ]
+   ]
+  ],
+  "questions": [
+   {
+    "q": "Por que a lebre parou?",
+    "options": [
+     "Achou que tinha muito tempo",
+     "Machucou a pata",
+     "Errou o caminho"
+    ],
+    "answer": "Achou que tinha muito tempo"
+   },
+   {
+    "q": "O que a tartaruga fez?",
+    "options": [
+     "Andou sem parar",
+     "Pegou um atalho",
+     "Pediu carona"
+    ],
+    "answer": "Andou sem parar"
+   },
+   {
+    "q": "O que quer dizer “slow and steady”?",
+    "options": [
+     "Devagar e sempre",
+     "Rápido e alto",
+     "Tarde e longe"
+    ],
+    "answer": "Devagar e sempre"
+   }
+  ]
+ },
+ {
+  "id": "r4",
+  "icon": "🙏",
+  "title": "O Pai-Nosso",
+  "author": "Mateus 6",
+  "reader": "ayrton",
+  "level": 2,
+  "cost": 0,
+  "note": "Texto da World English Bible (domínio público), Mateus 6:9-13.",
+  "intro": "Jesus ensinou esta oração no Sermão da Montanha. Há dois mil anos, pais e mães a ensinam aos filhos em todas as línguas.",
+  "lines": [
+   [
+    [
+     "Our Father",
+     "Pai nosso"
+    ],
+    [
+     "in heaven,",
+     "que estás no céu,"
+    ],
+    [
+     "may your name",
+     "que o teu nome"
+    ],
+    [
+     "be kept holy.",
+     "seja santificado."
+    ]
+   ],
+   [
+    [
+     "Let your Kingdom",
+     "Que o teu Reino"
+    ],
+    [
+     "come.",
+     "venha."
+    ]
+   ],
+   [
+    [
+     "Let your will",
+     "Que a tua vontade"
+    ],
+    [
+     "be done,",
+     "seja feita,"
+    ],
+    [
+     "as in heaven,",
+     "como no céu,"
+    ],
+    [
+     "so on earth.",
+     "assim na terra."
+    ]
+   ],
+   [
+    [
+     "Give us today",
+     "Dá-nos hoje"
+    ],
+    [
+     "our daily bread.",
+     "o nosso pão de cada dia."
+    ]
+   ],
+   [
+    [
+     "Forgive us",
+     "Perdoa-nos"
+    ],
+    [
+     "our debts,",
+     "as nossas dívidas,"
+    ],
+    [
+     "as we also forgive",
+     "assim como nós também perdoamos"
+    ],
+    [
+     "our debtors.",
+     "os nossos devedores."
+    ]
+   ],
+   [
+    [
+     "Bring us not",
+     "Não nos leves"
+    ],
+    [
+     "into temptation,",
+     "à tentação,"
+    ],
+    [
+     "but deliver us",
+     "mas livra-nos"
+    ],
+    [
+     "from the evil one.",
+     "do Maligno."
+    ]
+   ],
+   [
+    [
+     "For yours",
+     "Porque teu"
+    ],
+    [
+     "is the Kingdom,",
+     "é o Reino,"
+    ],
+    [
+     "the power,",
+     "o poder"
+    ],
+    [
+     "and the glory",
+     "e a glória"
+    ],
+    [
+     "forever.",
+     "para sempre."
+    ],
+    [
+     "Amen.",
+     "Amém."
+    ]
+   ]
+  ],
+  "questions": [
+   {
+    "q": "O que se pede para hoje?",
+    "options": [
+     "O pão de cada dia",
+     "Uma casa grande",
+     "Um dia de sol"
+    ],
+    "answer": "O pão de cada dia"
+   },
+   {
+    "q": "A quem devemos perdoar?",
+    "options": [
+     "Aos nossos devedores",
+     "Só aos amigos",
+     "A ninguém"
+    ],
+    "answer": "Aos nossos devedores"
+   },
+   {
+    "q": "O que quer dizer “deliver us”?",
+    "options": [
+     "Livra-nos",
+     "Entrega-nos uma carta",
+     "Espera por nós"
+    ],
+    "answer": "Livra-nos"
+   }
+  ]
+ },
+ {
+  "id": "r7",
+  "icon": "🎄",
+  "title": "O Primeiro Natal",
+  "author": "Lucas 2",
+  "reader": "clara",
+  "level": 2,
+  "cost": 0,
+  "note": "Texto da World English Bible (domínio público), Lucas 2:8-14.",
+  "intro": "A notícia mais importante da história não foi dada primeiro aos reis. Foi dada a trabalhadores do turno da noite.",
+  "lines": [
+   [
+    [
+     "There were shepherds",
+     "Havia pastores"
+    ],
+    [
+     "in the same country",
+     "naquela mesma região"
+    ],
+    [
+     "staying in the field,",
+     "que ficavam no campo"
+    ],
+    [
+     "and keeping watch",
+     "e vigiavam"
+    ],
+    [
+     "by night",
+     "durante a noite"
+    ],
+    [
+     "over their flock.",
+     "o seu rebanho."
+    ]
+   ],
+   [
+    [
+     "Behold,",
+     "Eis que"
+    ],
+    [
+     "an angel of the Lord",
+     "um anjo do Senhor"
+    ],
+    [
+     "stood by them,",
+     "parou junto deles,"
+    ],
+    [
+     "and the glory of the Lord",
+     "e a glória do Senhor"
+    ],
+    [
+     "shone around them,",
+     "brilhou ao redor deles,"
+    ],
+    [
+     "and they were terrified.",
+     "e eles ficaram apavorados."
+    ]
+   ],
+   [
+    [
+     "The angel",
+     "O anjo"
+    ],
+    [
+     "said to them,",
+     "lhes disse:"
+    ],
+    [
+     "“Don't be afraid,",
+     "“Não tenham medo,"
+    ],
+    [
+     "for behold,",
+     "pois vejam:"
+    ],
+    [
+     "I bring you",
+     "eu lhes trago"
+    ],
+    [
+     "good news",
+     "boas notícias"
+    ],
+    [
+     "of great joy",
+     "de grande alegria"
+    ],
+    [
+     "which will be",
+     "que será"
+    ],
+    [
+     "to all the people.",
+     "para todo o povo."
+    ]
+   ],
+   [
+    [
+     "For there is born to you today,",
+     "Pois hoje nasceu para vocês,"
+    ],
+    [
+     "in David's city,",
+     "na cidade de Davi,"
+    ],
+    [
+     "a Savior,",
+     "um Salvador,"
+    ],
+    [
+     "who is Christ the Lord.",
+     "que é Cristo, o Senhor."
+    ]
+   ],
+   [
+    [
+     "This is the sign to you:",
+     "Este é o sinal para vocês:"
+    ],
+    [
+     "you will find",
+     "vocês encontrarão"
+    ],
+    [
+     "a baby",
+     "um bebê"
+    ],
+    [
+     "wrapped in strips of cloth,",
+     "envolto em faixas de pano,"
+    ],
+    [
+     "lying in a feeding trough.”",
+     "deitado numa manjedoura.”"
+    ]
+   ],
+   [
+    [
+     "Suddenly,",
+     "De repente,"
+    ],
+    [
+     "there was with the angel",
+     "apareceu com o anjo"
+    ],
+    [
+     "a multitude",
+     "uma multidão"
+    ],
+    [
+     "of the heavenly army",
+     "do exército do céu"
+    ],
+    [
+     "praising God, and saying,",
+     "louvando a Deus e dizendo:"
+    ]
+   ],
+   [
+    [
+     "“Glory to God",
+     "“Glória a Deus"
+    ],
+    [
+     "in the highest,",
+     "nas alturas,"
+    ],
+    [
+     "on earth peace,",
+     "paz na terra,"
+    ],
+    [
+     "good will toward men.”",
+     "boa vontade para com os homens.”"
+    ]
+   ]
+  ],
+  "questions": [
+   {
+    "q": "Quem recebeu a notícia primeiro?",
+    "options": [
+     "Pastores no campo",
+     "Reis no palácio",
+     "Soldados na estrada"
+    ],
+    "answer": "Pastores no campo"
+   },
+   {
+    "q": "O que o anjo disse logo no começo?",
+    "options": [
+     "Não tenham medo",
+     "Façam silêncio",
+     "Voltem para casa"
+    ],
+    "answer": "Não tenham medo"
+   },
+   {
+    "q": "Onde estaria o bebê?",
+    "options": [
+     "Numa manjedoura",
+     "Num berço de ouro",
+     "Num barco"
+    ],
+    "answer": "Numa manjedoura"
+   }
+  ]
+ },
+ {
+  "id": "r6",
+  "icon": "🦁",
+  "title": "O Leão e o Rato",
+  "author": "Esopo",
+  "reader": "rafael",
+  "level": 2,
+  "cost": 15,
+  "note": "Adaptação didática de fábula de Esopo.",
+  "intro": "O rei da floresta e o menor dos seus súditos. Um deles vai precisar do outro.",
+  "lines": [
+   [
+    [
+     "A lion",
+     "Um leão"
+    ],
+    [
+     "was sleeping",
+     "estava dormindo"
+    ],
+    [
+     "when a mouse",
+     "quando um rato"
+    ],
+    [
+     "ran over his nose.",
+     "correu por cima do seu nariz."
+    ]
+   ],
+   [
+    [
+     "The lion",
+     "O leão"
+    ],
+    [
+     "caught him",
+     "o agarrou"
+    ],
+    [
+     "with one paw.",
+     "com uma pata só."
+    ]
+   ],
+   [
+    [
+     "“Please, let me go,”",
+     "“Por favor, solte-me”,"
+    ],
+    [
+     "said the mouse.",
+     "disse o rato."
+    ],
+    [
+     "“One day",
+     "“Um dia"
+    ],
+    [
+     "I will help you.”",
+     "eu vou ajudá-lo.”"
+    ]
+   ],
+   [
+    [
+     "The lion laughed,",
+     "O leão riu,"
+    ],
+    [
+     "but he let him go.",
+     "mas o soltou."
+    ]
+   ],
+   [
+    [
+     "Weeks later,",
+     "Semanas depois,"
+    ],
+    [
+     "hunters",
+     "caçadores"
+    ],
+    [
+     "caught the lion",
+     "pegaram o leão"
+    ],
+    [
+     "in a strong net.",
+     "numa rede forte."
+    ]
+   ],
+   [
+    [
+     "He roared,",
+     "Ele rugiu,"
+    ],
+    [
+     "and the little mouse",
+     "e o ratinho"
+    ],
+    [
+     "heard him.",
+     "o ouviu."
+    ]
+   ],
+   [
+    [
+     "The mouse",
+     "O rato"
+    ],
+    [
+     "bit the ropes,",
+     "roeu as cordas,"
+    ],
+    [
+     "one by one,",
+     "uma por uma,"
+    ],
+    [
+     "until the lion",
+     "até o leão"
+    ],
+    [
+     "was free.",
+     "ficar livre."
+    ]
+   ],
+   [
+    [
+     "No act of kindness,",
+     "Nenhum gesto de bondade,"
+    ],
+    [
+     "no matter how small,",
+     "por menor que seja,"
+    ],
+    [
+     "is ever wasted.",
+     "é desperdiçado."
+    ]
+   ]
+  ],
+  "questions": [
+   {
+    "q": "O que o rato prometeu?",
+    "options": [
+     "Ajudar o leão um dia",
+     "Trazer comida",
+     "Nunca mais voltar"
+    ],
+    "answer": "Ajudar o leão um dia"
+   },
+   {
+    "q": "Como o rato salvou o leão?",
+    "options": [
+     "Roeu as cordas",
+     "Chamou os caçadores",
+     "Abriu o portão"
+    ],
+    "answer": "Roeu as cordas"
+   },
+   {
+    "q": "O que ensina a fábula?",
+    "options": [
+     "Nenhuma bondade é pequena demais",
+     "Rato não faz amigos",
+     "Leão nunca precisa de ajuda"
+    ],
+    "answer": "Nenhuma bondade é pequena demais"
+   }
+  ]
+ },
+ {
+  "id": "r8",
+  "icon": "⏳",
+  "title": "Tempo para Tudo",
+  "author": "Eclesiastes 3",
+  "reader": "beatriz",
+  "level": 2,
+  "cost": 20,
+  "note": "Trechos da World English Bible (domínio público), Eclesiastes 3:1-8.",
+  "intro": "Tradicionalmente atribuído ao rei Salomão, este é um dos poemas mais citados do mundo. Leia devagar: ele foi escrito para isso.",
+  "lines": [
+   [
+    [
+     "For everything",
+     "Para tudo"
+    ],
+    [
+     "there is a season,",
+     "há uma estação"
+    ],
+    [
+     "and a time",
+     "e um tempo"
+    ],
+    [
+     "for every purpose",
+     "para cada propósito"
+    ],
+    [
+     "under heaven:",
+     "debaixo do céu:"
+    ]
+   ],
+   [
+    [
+     "a time to be born,",
+     "tempo de nascer,"
+    ],
+    [
+     "and a time to die;",
+     "e tempo de morrer;"
+    ]
+   ],
+   [
+    [
+     "a time to plant,",
+     "tempo de plantar,"
+    ],
+    [
+     "and a time to pluck up",
+     "e tempo de arrancar"
+    ],
+    [
+     "that which is planted;",
+     "o que se plantou;"
+    ]
+   ],
+   [
+    [
+     "a time to break down,",
+     "tempo de derrubar,"
+    ],
+    [
+     "and a time to build up;",
+     "e tempo de construir;"
+    ]
+   ],
+   [
+    [
+     "a time to weep,",
+     "tempo de chorar,"
+    ],
+    [
+     "and a time to laugh;",
+     "e tempo de rir;"
+    ]
+   ],
+   [
+    [
+     "a time to mourn,",
+     "tempo de prantear,"
+    ],
+    [
+     "and a time to dance;",
+     "e tempo de dançar;"
+    ]
+   ],
+   [
+    [
+     "a time to keep silence,",
+     "tempo de calar,"
+    ],
+    [
+     "and a time to speak;",
+     "e tempo de falar;"
+    ]
+   ],
+   [
+    [
+     "a time to love,",
+     "tempo de amar,"
+    ],
+    [
+     "and a time to hate;",
+     "e tempo de odiar;"
+    ]
+   ],
+   [
+    [
+     "a time for war,",
+     "tempo de guerra,"
+    ],
+    [
+     "and a time for peace.",
+     "e tempo de paz."
+    ]
+   ]
+  ],
+  "questions": [
+   {
+    "q": "What is there for every purpose?",
+    "options": [
+     "A time",
+     "A price",
+     "A song"
+    ],
+    "answer": "A time"
+   },
+   {
+    "q": "Which one is the opposite of “to weep”?",
+    "options": [
+     "To laugh",
+     "To mourn",
+     "To plant"
+    ],
+    "answer": "To laugh"
+   },
+   {
+    "q": "What does “to keep silence” mean?",
+    "options": [
+     "Not to speak",
+     "To sing softly",
+     "To close the door"
+    ],
+    "answer": "Not to speak"
+   }
+  ]
+ },
+ {
+  "id": "r9",
+  "icon": "❤️",
+  "title": "O Amor É Paciente",
+  "author": "1 Coríntios 13",
+  "reader": "flavia",
+  "level": 3,
+  "cost": 25,
+  "note": "Trechos da World English Bible (domínio público), 1 Coríntios 13:4-8 e 13.",
+  "intro": "É o texto mais lido em casamentos. Paulo o escreveu para uma igreja que brigava muito.",
+  "lines": [
+   [
+    [
+     "Love is patient",
+     "O amor é paciente"
+    ],
+    [
+     "and is kind;",
+     "e é bondoso;"
+    ],
+    [
+     "love doesn't envy.",
+     "o amor não inveja."
+    ]
+   ],
+   [
+    [
+     "Love doesn't brag,",
+     "O amor não se vangloria,"
+    ],
+    [
+     "is not proud,",
+     "não é orgulhoso,"
+    ]
+   ],
+   [
+    [
+     "doesn't behave itself inappropriately,",
+     "não se porta mal,"
+    ],
+    [
+     "doesn't seek its own way,",
+     "não busca só o que é seu,"
+    ]
+   ],
+   [
+    [
+     "is not provoked,",
+     "não se irrita,"
+    ],
+    [
+     "takes no account of evil;",
+     "não guarda rancor;"
+    ]
+   ],
+   [
+    [
+     "doesn't rejoice",
+     "não se alegra"
+    ],
+    [
+     "in unrighteousness,",
+     "com a injustiça,"
+    ],
+    [
+     "but rejoices",
+     "mas se alegra"
+    ],
+    [
+     "with the truth;",
+     "com a verdade;"
+    ]
+   ],
+   [
+    [
+     "bears all things,",
+     "tudo sofre,"
+    ],
+    [
+     "believes all things,",
+     "tudo crê,"
+    ],
+    [
+     "hopes all things,",
+     "tudo espera,"
+    ],
+    [
+     "endures all things.",
+     "tudo suporta."
+    ]
+   ],
+   [
+    [
+     "Love never fails.",
+     "O amor nunca falha."
+    ]
+   ],
+   [
+    [
+     "But now",
+     "Mas agora"
+    ],
+    [
+     "faith, hope, and love",
+     "a fé, a esperança e o amor"
+    ],
+    [
+     "remain,",
+     "permanecem,"
+    ],
+    [
+     "these three.",
+     "estes três."
+    ]
+   ],
+   [
+    [
+     "The greatest of these",
+     "O maior deles"
+    ],
+    [
+     "is love.",
+     "é o amor."
+    ]
+   ]
+  ],
+  "questions": [
+   {
+    "q": "What does love rejoice with?",
+    "options": [
+     "The truth",
+     "A good price",
+     "An easy life"
+    ],
+    "answer": "The truth"
+   },
+   {
+    "q": "Which three things remain?",
+    "options": [
+     "Faith, hope, and love",
+     "Gold, silver, and bread",
+     "Yesterday, today, and tomorrow"
+    ],
+    "answer": "Faith, hope, and love"
+   },
+   {
+    "q": "What does “love doesn't brag” mean?",
+    "options": [
+     "It doesn't show off",
+     "It doesn't run",
+     "It doesn't sleep"
+    ],
+    "answer": "It doesn't show off"
+   }
+  ]
+ },
+ {
+  "id": "r10",
+  "icon": "🕊️",
+  "title": "O Sermão da Montanha",
+  "author": "Mateus 5",
+  "reader": "gabriel",
+  "level": 3,
+  "cost": 25,
+  "note": "Texto da World English Bible (domínio público), Mateus 5:3-10.",
+  "intro": "No alto de um monte, Jesus vira o mundo de cabeça para baixo: os felizes não são os que todos imaginavam.",
+  "lines": [
+   [
+    [
+     "Blessed are",
+     "Bem-aventurados são"
+    ],
+    [
+     "the poor in spirit,",
+     "os pobres de espírito,"
+    ],
+    [
+     "for theirs is",
+     "pois deles é"
+    ],
+    [
+     "the Kingdom of Heaven.",
+     "o Reino dos Céus."
+    ]
+   ],
+   [
+    [
+     "Blessed are",
+     "Bem-aventurados são"
+    ],
+    [
+     "those who mourn,",
+     "os que choram,"
+    ],
+    [
+     "for they shall be comforted.",
+     "pois serão consolados."
+    ]
+   ],
+   [
+    [
+     "Blessed are the gentle,",
+     "Bem-aventurados os mansos,"
+    ],
+    [
+     "for they shall inherit",
+     "pois herdarão"
+    ],
+    [
+     "the earth.",
+     "a terra."
+    ]
+   ],
+   [
+    [
+     "Blessed are those",
+     "Bem-aventurados os que"
+    ],
+    [
+     "who hunger and thirst",
+     "têm fome e sede"
+    ],
+    [
+     "after righteousness,",
+     "de justiça,"
+    ],
+    [
+     "for they shall be filled.",
+     "pois serão saciados."
+    ]
+   ],
+   [
+    [
+     "Blessed are the merciful,",
+     "Bem-aventurados os misericordiosos,"
+    ],
+    [
+     "for they shall obtain mercy.",
+     "pois alcançarão misericórdia."
+    ]
+   ],
+   [
+    [
+     "Blessed are the pure in heart,",
+     "Bem-aventurados os puros de coração,"
+    ],
+    [
+     "for they shall see God.",
+     "pois verão a Deus."
+    ]
+   ],
+   [
+    [
+     "Blessed are the peacemakers,",
+     "Bem-aventurados os pacificadores,"
+    ],
+    [
+     "for they shall be called",
+     "pois serão chamados"
+    ],
+    [
+     "children of God.",
+     "filhos de Deus."
+    ]
+   ],
+   [
+    [
+     "Blessed are those",
+     "Bem-aventurados os que"
+    ],
+    [
+     "who have been persecuted",
+     "foram perseguidos"
+    ],
+    [
+     "for righteousness' sake,",
+     "por causa da justiça,"
+    ],
+    [
+     "for theirs is",
+     "pois deles é"
+    ],
+    [
+     "the Kingdom of Heaven.",
+     "o Reino dos Céus."
+    ]
+   ]
+  ],
+  "questions": [
+   {
+    "q": "Who shall inherit the earth?",
+    "options": [
+     "The gentle",
+     "The loud",
+     "The rich"
+    ],
+    "answer": "The gentle"
+   },
+   {
+    "q": "What does a peacemaker do?",
+    "options": [
+     "Brings people together",
+     "Sells weapons",
+     "Wins every fight"
+    ],
+    "answer": "Brings people together"
+   },
+   {
+    "q": "What does “those who mourn” mean?",
+    "options": [
+     "People who are sad",
+     "People who are lost",
+     "People who are early"
+    ],
+    "answer": "People who are sad"
+   }
+  ]
  },
  {
   "id": "r3",
+  "icon": "🎒",
   "title": "O Peregrino (abertura)",
-  "author": "John Bunyan, The Pilgrim's Progress",
-  "level": 2,
-  "cost": 40,
-  "words": [
+  "author": "John Bunyan",
+  "reader": "beto",
+  "level": 4,
+  "cost": 30,
+  "note": "The Pilgrim's Progress (1678), domínio público. Texto original, com a grafia atual.",
+  "intro": "John Bunyan, um consertador de panelas, começou este livro na prisão. Tornou-se um dos livros mais lidos da língua inglesa.",
+  "lines": [
    [
-    "As I walked",
-    "Enquanto eu caminhava"
+    [
+     "As I walked",
+     "Enquanto eu caminhava"
+    ],
+    [
+     "through the wilderness",
+     "pelo deserto"
+    ],
+    [
+     "of this world,",
+     "deste mundo,"
+    ]
    ],
    [
-    "through the wilderness",
-    "pelo deserto"
+    [
+     "I lighted on",
+     "cheguei a"
+    ],
+    [
+     "a certain place",
+     "certo lugar"
+    ],
+    [
+     "where was a den,",
+     "onde havia uma cova,"
+    ]
    ],
    [
-    "of this world,",
-    "deste mundo,"
+    [
+     "and I laid me down",
+     "e me deitei"
+    ],
+    [
+     "in that place",
+     "naquele lugar"
+    ],
+    [
+     "to sleep;",
+     "para dormir;"
+    ]
    ],
    [
-    "I lighted on",
-    "deparei-me com"
+    [
+     "and, as I slept,",
+     "e, enquanto dormia,"
+    ],
+    [
+     "I dreamed a dream.",
+     "tive um sonho."
+    ]
    ],
    [
-    "a certain place",
-    "um certo lugar"
+    [
+     "I dreamed, and behold,",
+     "Sonhei, e eis que"
+    ],
+    [
+     "I saw a man",
+     "vi um homem"
+    ],
+    [
+     "clothed with rags,",
+     "vestido de trapos,"
+    ]
    ],
    [
-    "where was a den,",
-    "onde havia uma cova,"
+    [
+     "standing in a certain place,",
+     "de pé em certo lugar,"
+    ],
+    [
+     "with his face",
+     "com o rosto voltado"
+    ],
+    [
+     "from his own house,",
+     "para longe da própria casa,"
+    ]
    ],
    [
-    "and I laid me down",
-    "e me deitei"
-   ],
-   [
-    "in that place",
-    "naquele lugar"
-   ],
-   [
-    "to sleep;",
-    "para dormir;"
-   ],
-   [
-    "and, as I slept,",
-    "e, enquanto dormia,"
-   ],
-   [
-    "I dreamed a dream.",
-    "tive um sonho."
+    [
+     "a book in his hand,",
+     "um livro na mão"
+    ],
+    [
+     "and a great burden",
+     "e um grande fardo"
+    ],
+    [
+     "upon his back.",
+     "nas costas."
+    ]
    ]
   ],
-  "sourceNote": "Domínio público (1678). Texto original, grafia modernizada."
+  "questions": [
+   {
+    "q": "What did the writer do in that place?",
+    "options": [
+     "He slept and dreamed",
+     "He built a house",
+     "He bought a book"
+    ],
+    "answer": "He slept and dreamed"
+   },
+   {
+    "q": "What did the man have in his hand?",
+    "options": [
+     "A book",
+     "A sword",
+     "A lamp"
+    ],
+    "answer": "A book"
+   },
+   {
+    "q": "What is a “burden”?",
+    "options": [
+     "Something heavy to carry",
+     "A kind of hat",
+     "A small house"
+    ],
+    "answer": "Something heavy to carry"
+   }
+  ]
+ },
+ {
+  "id": "r11",
+  "icon": "👑",
+  "title": "A Mulher de Valor",
+  "author": "Provérbios 31",
+  "reader": "jose",
+  "level": 3,
+  "cost": 30,
+  "note": "Trechos da World English Bible (domínio público), Provérbios 31:10-30, com “the Lord” no lugar de “Yahweh”.",
+  "intro": "Em muitos lares judeus, o marido recita estes versos para a esposa toda sexta-feira à noite. José fez questão de ler este.",
+  "lines": [
+   [
+    [
+     "Who can find",
+     "Quem encontrará"
+    ],
+    [
+     "a worthy woman?",
+     "uma mulher de valor?"
+    ],
+    [
+     "For her price",
+     "Pois o seu preço"
+    ],
+    [
+     "is far above rubies.",
+     "está muito acima dos rubis."
+    ]
+   ],
+   [
+    [
+     "The heart of her husband",
+     "O coração do seu marido"
+    ],
+    [
+     "trusts in her.",
+     "confia nela."
+    ]
+   ],
+   [
+    [
+     "She does him good,",
+     "Ela lhe faz o bem,"
+    ],
+    [
+     "and not harm,",
+     "e não o mal,"
+    ],
+    [
+     "all the days of her life.",
+     "todos os dias da sua vida."
+    ]
+   ],
+   [
+    [
+     "She considers a field,",
+     "Ela avalia um campo"
+    ],
+    [
+     "and buys it.",
+     "e o compra."
+    ],
+    [
+     "With the fruit of her hands,",
+     "Com o fruto das suas mãos,"
+    ],
+    [
+     "she plants a vineyard.",
+     "planta uma vinha."
+    ]
+   ],
+   [
+    [
+     "She opens her arms",
+     "Ela abre os braços"
+    ],
+    [
+     "to the poor;",
+     "aos pobres;"
+    ],
+    [
+     "yes,",
+     "sim,"
+    ],
+    [
+     "she extends her hands",
+     "ela estende as mãos"
+    ],
+    [
+     "to the needy.",
+     "aos necessitados."
+    ]
+   ],
+   [
+    [
+     "Strength and dignity",
+     "Força e dignidade"
+    ],
+    [
+     "are her clothing.",
+     "são as suas vestes."
+    ],
+    [
+     "She laughs",
+     "Ela sorri"
+    ],
+    [
+     "at the time to come.",
+     "diante do futuro."
+    ]
+   ],
+   [
+    [
+     "She opens her mouth",
+     "Ela abre a boca"
+    ],
+    [
+     "with wisdom.",
+     "com sabedoria."
+    ],
+    [
+     "Faithful instruction",
+     "O ensino fiel"
+    ],
+    [
+     "is on her tongue.",
+     "está na sua língua."
+    ]
+   ],
+   [
+    [
+     "Her children rise up",
+     "Os seus filhos se levantam"
+    ],
+    [
+     "and call her blessed.",
+     "e a chamam bem-aventurada."
+    ]
+   ],
+   [
+    [
+     "Charm is deceitful,",
+     "O encanto engana,"
+    ],
+    [
+     "and beauty is vain;",
+     "e a beleza é vã;"
+    ],
+    [
+     "but a woman",
+     "mas a mulher"
+    ],
+    [
+     "who fears the Lord,",
+     "que teme o Senhor,"
+    ],
+    [
+     "she shall be praised.",
+     "essa será louvada."
+    ]
+   ]
+  ],
+  "questions": [
+   {
+    "q": "What does she do with the field?",
+    "options": [
+     "She buys it and plants a vineyard",
+     "She sells it to her husband",
+     "She builds a school there"
+    ],
+    "answer": "She buys it and plants a vineyard"
+   },
+   {
+    "q": "What are her clothes made of, in the poem?",
+    "options": [
+     "Strength and dignity",
+     "Silk and gold",
+     "Wool and leather"
+    ],
+    "answer": "Strength and dignity"
+   },
+   {
+    "q": "How does she look at the future?",
+    "options": [
+     "She laughs",
+     "She cries",
+     "She hides"
+    ],
+    "answer": "She laughs"
+   }
+  ]
+ },
+ {
+  "id": "r12",
+  "icon": "🎩",
+  "title": "Regras de Civilidade",
+  "author": "George Washington",
+  "reader": "bento",
+  "level": 4,
+  "cost": 35,
+  "note": "Rules of Civility (c. 1745), domínio público. Seleção, com a grafia atual.",
+  "intro": "Ainda menino, George Washington copiou à mão cento e dez regras de boas maneiras. Escolhi as minhas preferidas.",
+  "lines": [
+   [
+    [
+     "Every action",
+     "Toda ação"
+    ],
+    [
+     "done in company",
+     "feita em companhia"
+    ],
+    [
+     "ought to be",
+     "deve ser feita"
+    ],
+    [
+     "with some sign of respect",
+     "com algum sinal de respeito"
+    ],
+    [
+     "to those that are present.",
+     "aos presentes."
+    ]
+   ],
+   [
+    [
+     "Sleep not",
+     "Não durma"
+    ],
+    [
+     "when others speak,",
+     "quando outros falam,"
+    ],
+    [
+     "sit not",
+     "não se sente"
+    ],
+    [
+     "when others stand.",
+     "quando outros estão de pé."
+    ]
+   ],
+   [
+    [
+     "Speak not",
+     "Não fale"
+    ],
+    [
+     "when you should hold your peace.",
+     "quando deveria calar."
+    ]
+   ],
+   [
+    [
+     "Show not yourself glad",
+     "Não se mostre contente"
+    ],
+    [
+     "at the misfortune of another,",
+     "com a desgraça de outro,"
+    ],
+    [
+     "though he were your enemy.",
+     "ainda que fosse seu inimigo."
+    ]
+   ],
+   [
+    [
+     "Think before you speak.",
+     "Pense antes de falar."
+    ]
+   ],
+   [
+    [
+     "It is better",
+     "É melhor"
+    ],
+    [
+     "to be alone",
+     "estar só"
+    ],
+    [
+     "than in bad company.",
+     "do que mal acompanhado."
+    ]
+   ],
+   [
+    [
+     "Labor to keep alive",
+     "Esforce-se para manter viva"
+    ],
+    [
+     "in your breast",
+     "no seu peito"
+    ],
+    [
+     "that little spark",
+     "aquela pequena centelha"
+    ],
+    [
+     "of celestial fire",
+     "de fogo celeste"
+    ],
+    [
+     "called conscience.",
+     "chamada consciência."
+    ]
+   ]
+  ],
+  "questions": [
+   {
+    "q": "What should you do when others are speaking?",
+    "options": [
+     "Stay awake and listen",
+     "Go to sleep",
+     "Speak louder"
+    ],
+    "answer": "Stay awake and listen"
+   },
+   {
+    "q": "How should you act when an enemy suffers?",
+    "options": [
+     "Never show joy",
+     "Laugh out loud",
+     "Tell everybody"
+    ],
+    "answer": "Never show joy"
+   },
+   {
+    "q": "What is the “spark of celestial fire”?",
+    "options": [
+     "Conscience",
+     "Anger",
+     "Lightning"
+    ],
+    "answer": "Conscience"
+   }
+  ]
+ },
+ {
+  "id": "r13",
+  "icon": "🧹",
+  "title": "A Prova da Vassoura",
+  "author": "Booker T. Washington",
+  "reader": "beto",
+  "level": 4,
+  "cost": 35,
+  "note": "Up from Slavery (1901), domínio público. Trecho abreviado do original.",
+  "intro": "Nascido escravo, Booker T. Washington viajou centenas de quilômetros, boa parte a pé, para chegar a uma escola. Lá, ninguém sabia se devia aceitá-lo.",
+  "lines": [
+   [
+    [
+     "After some hours had passed,",
+     "Depois de algumas horas,"
+    ],
+    [
+     "the head teacher",
+     "a professora responsável"
+    ],
+    [
+     "said to me:",
+     "me disse:"
+    ]
+   ],
+   [
+    [
+     "“The adjoining recitation room",
+     "“A sala de aula ao lado"
+    ],
+    [
+     "needs sweeping.",
+     "precisa ser varrida."
+    ],
+    [
+     "Take the broom",
+     "Pegue a vassoura"
+    ],
+    [
+     "and sweep it.”",
+     "e varra-a.”"
+    ]
+   ],
+   [
+    [
+     "It occurred to me at once",
+     "Percebi na mesma hora"
+    ],
+    [
+     "that here was my chance.",
+     "que ali estava a minha chance."
+    ]
+   ],
+   [
+    [
+     "Never did I receive",
+     "Nunca recebi"
+    ],
+    [
+     "an order",
+     "uma ordem"
+    ],
+    [
+     "with more delight.",
+     "com mais alegria."
+    ]
+   ],
+   [
+    [
+     "I swept",
+     "Varri"
+    ],
+    [
+     "the recitation room",
+     "a sala de aula"
+    ],
+    [
+     "three times.",
+     "três vezes."
+    ]
+   ],
+   [
+    [
+     "Then I got",
+     "Depois peguei"
+    ],
+    [
+     "a dusting cloth",
+     "um pano de pó"
+    ],
+    [
+     "and dusted it",
+     "e tirei o pó"
+    ],
+    [
+     "four times.",
+     "quatro vezes."
+    ]
+   ],
+   [
+    [
+     "When she was unable to find",
+     "Como não conseguiu encontrar"
+    ],
+    [
+     "one bit of dirt",
+     "um só sinal de sujeira"
+    ],
+    [
+     "on the floor,",
+     "no chão,"
+    ],
+    [
+     "she quietly remarked,",
+     "ela comentou em voz baixa:"
+    ]
+   ],
+   [
+    [
+     "“I guess you will do",
+     "“Acho que você serve"
+    ],
+    [
+     "to enter this institution.”",
+     "para entrar nesta instituição.”"
+    ]
+   ],
+   [
+    [
+     "I was one of the happiest souls",
+     "Eu era uma das almas mais felizes"
+    ],
+    [
+     "on earth.",
+     "da terra."
+    ]
+   ],
+   [
+    [
+     "The sweeping of that room",
+     "Varrer aquela sala"
+    ],
+    [
+     "was my college examination.",
+     "foi a minha prova de admissão."
+    ]
+   ]
+  ],
+  "questions": [
+   {
+    "q": "How many times did he sweep the room?",
+    "options": [
+     "Three",
+     "Four",
+     "Once"
+    ],
+    "answer": "Three"
+   },
+   {
+    "q": "What was the head teacher looking for?",
+    "options": [
+     "Dirt",
+     "A book",
+     "Her handkerchief"
+    ],
+    "answer": "Dirt"
+   },
+   {
+    "q": "What was the real examination?",
+    "options": [
+     "Sweeping the room",
+     "Writing a letter",
+     "Reading aloud"
+    ],
+    "answer": "Sweeping the room"
+   }
+  ]
+ },
+ {
+  "id": "r15",
+  "icon": "🎖️",
+  "title": "O Discurso de Gettysburg",
+  "author": "Abraham Lincoln",
+  "reader": "lucas",
+  "level": 5,
+  "cost": 45,
+  "note": "Discurso de 19 de novembro de 1863 (trechos), domínio público.",
+  "intro": "O orador principal falou por duas horas. Lincoln falou por dois minutos, e são as palavras dele que o mundo repete.",
+  "lines": [
+   [
+    [
+     "Four score and seven years ago",
+     "Há oitenta e sete anos,"
+    ],
+    [
+     "our fathers brought forth",
+     "os nossos pais fizeram nascer"
+    ],
+    [
+     "on this continent",
+     "neste continente"
+    ],
+    [
+     "a new nation,",
+     "uma nova nação,"
+    ]
+   ],
+   [
+    [
+     "conceived in liberty,",
+     "concebida na liberdade"
+    ],
+    [
+     "and dedicated to the proposition",
+     "e dedicada ao princípio"
+    ],
+    [
+     "that all men are created equal.",
+     "de que todos os homens são criados iguais."
+    ]
+   ],
+   [
+    [
+     "Now we are engaged",
+     "Agora estamos envolvidos"
+    ],
+    [
+     "in a great civil war,",
+     "numa grande guerra civil,"
+    ],
+    [
+     "testing whether that nation",
+     "que põe à prova se essa nação"
+    ],
+    [
+     "can long endure.",
+     "pode durar."
+    ]
+   ],
+   [
+    [
+     "The world will little note,",
+     "O mundo pouco notará,"
+    ],
+    [
+     "nor long remember,",
+     "nem lembrará por muito tempo,"
+    ],
+    [
+     "what we say here,",
+     "o que dizemos aqui,"
+    ],
+    [
+     "but it can never forget",
+     "mas jamais poderá esquecer"
+    ],
+    [
+     "what they did here.",
+     "o que eles fizeram aqui."
+    ]
+   ],
+   [
+    [
+     "We here highly resolve",
+     "Nós aqui decidimos com firmeza"
+    ],
+    [
+     "that these dead",
+     "que estes mortos"
+    ],
+    [
+     "shall not have died in vain,",
+     "não terão morrido em vão,"
+    ]
+   ],
+   [
+    [
+     "that this nation,",
+     "que esta nação,"
+    ],
+    [
+     "under God,",
+     "sob a proteção de Deus,"
+    ],
+    [
+     "shall have a new birth of freedom,",
+     "terá um novo nascimento da liberdade,"
+    ]
+   ],
+   [
+    [
+     "and that government of the people,",
+     "e que o governo do povo,"
+    ],
+    [
+     "by the people,",
+     "pelo povo"
+    ],
+    [
+     "for the people,",
+     "e para o povo"
+    ],
+    [
+     "shall not perish",
+     "não desaparecerá"
+    ],
+    [
+     "from the earth.",
+     "da face da terra."
+    ]
+   ]
+  ],
+  "questions": [
+   {
+    "q": "What will the world never forget?",
+    "options": [
+     "What the soldiers did",
+     "What Lincoln wore",
+     "What the weather was like"
+    ],
+    "answer": "What the soldiers did"
+   },
+   {
+    "q": "What does “in vain” mean?",
+    "options": [
+     "For nothing",
+     "In a hurry",
+     "With pride"
+    ],
+    "answer": "For nothing"
+   },
+   {
+    "q": "Whose government is it, according to Lincoln?",
+    "options": [
+     "The people's",
+     "The king's",
+     "The army's"
+    ],
+    "answer": "The people's"
+   }
+  ]
+ },
+ {
+  "id": "r16",
+  "icon": "📜",
+  "title": "Verdades Evidentes",
+  "author": "Declaração de Independência dos EUA",
+  "reader": "alice",
+  "level": 5,
+  "cost": 45,
+  "note": "Declaração de Independência dos Estados Unidos (4 de julho de 1776), domínio público.",
+  "intro": "Cinquenta e seis homens assinaram este documento sabendo que, se perdessem a guerra, ele seria a sua sentença de morte.",
+  "lines": [
+   [
+    [
+     "We hold these truths",
+     "Consideramos estas verdades"
+    ],
+    [
+     "to be self-evident,",
+     "evidentes por si mesmas:"
+    ]
+   ],
+   [
+    [
+     "that all men",
+     "que todos os homens"
+    ],
+    [
+     "are created equal,",
+     "são criados iguais,"
+    ]
+   ],
+   [
+    [
+     "that they are endowed",
+     "que são dotados"
+    ],
+    [
+     "by their Creator",
+     "pelo seu Criador"
+    ],
+    [
+     "with certain unalienable rights,",
+     "de certos direitos inalienáveis,"
+    ]
+   ],
+   [
+    [
+     "that among these are",
+     "que entre eles estão"
+    ],
+    [
+     "life,",
+     "a vida,"
+    ],
+    [
+     "liberty,",
+     "a liberdade"
+    ],
+    [
+     "and the pursuit of happiness.",
+     "e a busca da felicidade."
+    ]
+   ],
+   [
+    [
+     "That to secure these rights,",
+     "Que, para garantir esses direitos,"
+    ],
+    [
+     "governments are instituted",
+     "os governos são instituídos"
+    ],
+    [
+     "among men,",
+     "entre os homens,"
+    ]
+   ],
+   [
+    [
+     "deriving their just powers",
+     "derivando os seus justos poderes"
+    ],
+    [
+     "from the consent",
+     "do consentimento"
+    ],
+    [
+     "of the governed.",
+     "dos governados."
+    ]
+   ]
+  ],
+  "questions": [
+   {
+    "q": "Where do the rights come from?",
+    "options": [
+     "The Creator",
+     "The king",
+     "The neighbors"
+    ],
+    "answer": "The Creator"
+   },
+   {
+    "q": "What are governments for, in this text?",
+    "options": [
+     "To secure rights",
+     "To give titles",
+     "To collect stamps"
+    ],
+    "answer": "To secure rights"
+   },
+   {
+    "q": "What does “self-evident” mean?",
+    "options": [
+     "It needs no proof",
+     "It is hidden",
+     "It is very old"
+    ],
+    "answer": "It needs no proof"
+   }
+  ]
+ },
+ {
+  "id": "r14",
+  "icon": "🧭",
+  "title": "Se (If)",
+  "author": "Rudyard Kipling",
+  "reader": "ayrton",
+  "level": 5,
+  "cost": 50,
+  "note": "“If—”, de Rewards and Fairies (1910), domínio público. Trechos.",
+  "intro": "Kipling escreveu este poema como um conselho de pai para filho. Ayrton o lê para Miguel todo ano, no aniversário dele.",
+  "lines": [
+   [
+    [
+     "If you can keep your head",
+     "Se você consegue manter a cabeça no lugar"
+    ],
+    [
+     "when all about you",
+     "quando todos ao seu redor"
+    ],
+    [
+     "are losing theirs",
+     "estão perdendo a deles"
+    ],
+    [
+     "and blaming it on you,",
+     "e pondo a culpa em você,"
+    ]
+   ],
+   [
+    [
+     "if you can trust yourself",
+     "se consegue confiar em si mesmo"
+    ],
+    [
+     "when all men doubt you,",
+     "quando todos duvidam de você,"
+    ],
+    [
+     "but make allowance",
+     "mas ainda leva em conta"
+    ],
+    [
+     "for their doubting too;",
+     "as dúvidas deles;"
+    ]
+   ],
+   [
+    [
+     "if you can wait",
+     "se consegue esperar"
+    ],
+    [
+     "and not be tired by waiting,",
+     "sem se cansar da espera,"
+    ]
+   ],
+   [
+    [
+     "or being lied about,",
+     "ou, quando mentem sobre você,"
+    ],
+    [
+     "don't deal in lies;",
+     "não responde com mentiras;"
+    ]
+   ],
+   [
+    [
+     "if you can dream,",
+     "se consegue sonhar"
+    ],
+    [
+     "and not make dreams your master;",
+     "sem fazer dos sonhos o seu senhor;"
+    ]
+   ],
+   [
+    [
+     "if you can meet",
+     "se consegue encontrar"
+    ],
+    [
+     "with Triumph and Disaster",
+     "o Triunfo e o Desastre"
+    ],
+    [
+     "and treat those two impostors",
+     "e tratar esses dois impostores"
+    ],
+    [
+     "just the same;",
+     "do mesmo modo;"
+    ]
+   ],
+   [
+    [
+     "if you can talk with crowds",
+     "se consegue falar às multidões"
+    ],
+    [
+     "and keep your virtue,",
+     "e conservar a virtude,"
+    ],
+    [
+     "or walk with kings,",
+     "ou andar com reis"
+    ],
+    [
+     "nor lose the common touch;",
+     "sem perder a simplicidade;"
+    ]
+   ],
+   [
+    [
+     "if you can fill",
+     "se consegue preencher"
+    ],
+    [
+     "the unforgiving minute",
+     "o minuto implacável"
+    ],
+    [
+     "with sixty seconds' worth",
+     "com o valor de sessenta segundos"
+    ],
+    [
+     "of distance run,",
+     "de caminho percorrido,"
+    ]
+   ],
+   [
+    [
+     "yours is the Earth",
+     "sua é a Terra"
+    ],
+    [
+     "and everything that's in it,",
+     "e tudo o que nela existe,"
+    ],
+    [
+     "and, which is more,",
+     "e, o que é mais,"
+    ],
+    [
+     "you'll be a Man, my son!",
+     "você será um homem, meu filho!"
+    ]
+   ]
+  ],
+  "questions": [
+   {
+    "q": "What should you do when everyone panics?",
+    "options": [
+     "Keep your head",
+     "Run faster",
+     "Blame someone"
+    ],
+    "answer": "Keep your head"
+   },
+   {
+    "q": "What are the “two impostors”?",
+    "options": [
+     "Triumph and Disaster",
+     "Two kings",
+     "Two liars"
+    ],
+    "answer": "Triumph and Disaster"
+   },
+   {
+    "q": "What does the “unforgiving minute” teach?",
+    "options": [
+     "To use time well",
+     "To arrive late",
+     "To forget the past"
+    ],
+    "answer": "To use time well"
+   }
+  ]
  }
 ]

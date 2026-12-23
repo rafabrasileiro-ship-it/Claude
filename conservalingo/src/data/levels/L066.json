@@ -1,0 +1,773 @@
+{
+ "id": "L066",
+ "number": 66,
+ "origin": "autoral",
+ "title": "Lições da História",
+ "grammar": "Revisão: passado simples × present perfect; used to; at that time; according to.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Learn from the past",
+   "pt": "Aprender com o passado"
+  },
+  {
+   "id": "c2",
+   "en": "Repeat the same mistakes",
+   "pt": "Repetir os mesmos erros"
+  },
+  {
+   "id": "c3",
+   "en": "History repeats itself",
+   "pt": "A história se repete"
+  },
+  {
+   "id": "c4",
+   "en": "At that time",
+   "pt": "Naquela época"
+  },
+  {
+   "id": "c5",
+   "en": "Before the war",
+   "pt": "Antes da guerra"
+  },
+  {
+   "id": "c6",
+   "en": "According to the book",
+   "pt": "De acordo com o livro"
+  },
+  {
+   "id": "c7",
+   "en": "A price was paid",
+   "pt": "Um preço foi pago"
+  },
+  {
+   "id": "c8",
+   "en": "Both good and evil",
+   "pt": "Tanto o bem quanto o mal"
+  },
+  {
+   "id": "c9",
+   "en": "Never forget",
+   "pt": "Nunca se esqueça"
+  },
+  {
+   "id": "c10",
+   "en": "Look back",
+   "pt": "Olhar para trás"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "beto",
+   "en": "We study history to learn from the past.",
+   "pt": "Nós estudamos história para aprender com o passado."
+  },
+  {
+   "id": "s2",
+   "who": "beto",
+   "en": "People who forget often repeat the same mistakes.",
+   "pt": "Pessoas que esquecem muitas vezes repetem os mesmos erros."
+  },
+  {
+   "id": "s3",
+   "who": "clara",
+   "en": "At that time, many children didn't go to school.",
+   "pt": "Naquela época, muitas crianças não iam à escola."
+  },
+  {
+   "id": "s4",
+   "who": "beto",
+   "en": "My grandfather left his village before the war.",
+   "pt": "O meu avô deixou a sua aldeia antes da guerra."
+  },
+  {
+   "id": "s5",
+   "who": "clara",
+   "en": "History shows both good and evil.",
+   "pt": "A história mostra tanto o bem quanto o mal."
+  },
+  {
+   "id": "s6",
+   "who": "gael",
+   "en": "According to the book, the wall fell in 1989.",
+   "pt": "De acordo com o livro, o muro caiu em 1989."
+  },
+  {
+   "id": "s7",
+   "who": "beto",
+   "en": "Freedom is not free. A price was paid.",
+   "pt": "A liberdade não é de graça. Um preço foi pago."
+  },
+  {
+   "id": "s8",
+   "who": "clara",
+   "en": "Look back, say thank you, and keep walking.",
+   "pt": "Olhe para trás, agradeça e continue andando."
+  },
+  {
+   "id": "s9",
+   "who": "gael",
+   "en": "What have we learned from all these stories?",
+   "pt": "O que nós aprendemos com todas estas histórias?"
+  },
+  {
+   "id": "s10",
+   "who": "laura",
+   "en": "I never forget where the cookies are.",
+   "pt": "Eu nunca esqueço onde estão os biscoitos."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O último biscoito",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "clara",
+     "en": "Who ate the last cookie?",
+     "pt": "Quem comeu o último biscoito?"
+    },
+    {
+     "who": "gael",
+     "en": "History repeats itself, Mom.",
+     "pt": "A história se repete, mamãe."
+    },
+    {
+     "who": "clara",
+     "en": "What do you mean?",
+     "pt": "Como assim?"
+    },
+    {
+     "who": "gael",
+     "en": "According to Grandma, Dad used to eat the last cookie.",
+     "pt": "De acordo com a vovó, o papai comia o último biscoito."
+    },
+    {
+     "who": "beto",
+     "en": "That was thirty years ago!",
+     "pt": "Isso foi há trinta anos!"
+    },
+    {
+     "who": "clara",
+     "en": "Then why do you have chocolate on your shirt, Professor?",
+     "pt": "Então por que há chocolate na sua camisa, professor?"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Um pedaço de pedra feia",
+  "lines": [
+   {
+    "who": "gael",
+    "en": "Dad, why do you keep this ugly piece of stone?",
+    "pt": "Papai, por que o senhor guarda este pedaço de pedra feia?"
+   },
+   {
+    "who": "beto",
+    "en": "It's from the Berlin Wall. A friend gave it to me.",
+    "pt": "É do Muro de Berlim. Um amigo me deu."
+   },
+   {
+    "who": "gael",
+    "en": "What was the wall for?",
+    "pt": "Para que servia o muro?"
+   },
+   {
+    "who": "beto",
+    "en": "To keep people in. They couldn't leave their own country.",
+    "pt": "Para prender as pessoas. Elas não podiam sair do próprio país."
+   },
+   {
+    "who": "gael",
+    "en": "And what happened?",
+    "pt": "E o que aconteceu?"
+   },
+   {
+    "who": "beto",
+    "en": "One night in 1989, the gates opened, and families hugged in the street.",
+    "pt": "Numa noite de 1989, os portões se abriram, e as famílias se abraçaram na rua."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Where is the stone from?",
+    "options": [
+     "Berlin",
+     "Rome",
+     "Lisbon"
+    ],
+    "answer": "Berlin",
+    "lang": "pt"
+   },
+   {
+    "q": "What couldn't people do?",
+    "options": [
+     "Leave their country",
+     "Build houses",
+     "Go to work"
+    ],
+    "answer": "Leave their country",
+    "lang": "pt"
+   },
+   {
+    "q": "When did the gates open?",
+    "options": [
+     "In 1989",
+     "In 1998",
+     "In 1890"
+    ],
+    "answer": "In 1989",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Nome na Pedra",
+  "icon": "🌹",
+  "cast": [
+   "gael",
+   "beto",
+   "clara",
+   "laura"
+  ],
+  "intro": "A bola de Gael bate no monumento da praça. Uma senhora muito idosa está ali, com uma rosa na mão, diante de uma lista de nomes.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "gael",
+      "en": "Sorry, ma'am! Dad, who are all these people?",
+      "pt": "Desculpe, senhora! Papai, quem são todas estas pessoas?"
+     },
+     {
+      "who": "beto",
+      "en": "Soldiers, Gael. They left this town in 1944 and fought in Italy.",
+      "pt": "Soldados, Gael. Eles deixaram esta cidade em 1944 e lutaram na Itália."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What is on the stone?",
+     "options": [
+      "The names of soldiers",
+      "The rules of the park",
+      "The names of the streets"
+     ],
+     "answer": "The names of soldiers",
+     "lang": "en",
+     "why": "Cada nome era um rapaz que jogava bola nesta mesma praça."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "clara",
+      "en": "She says the third name is her brother's. She was five at that time.",
+      "pt": "Ela diz que o terceiro nome é o do irmão. Ela tinha cinco anos naquela época."
+     },
+     {
+      "who": "gael",
+      "en": "Did he come back?",
+      "pt": "Ele voltou?"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "A senhora responde baixinho. Complete: “No, dear. He never ___ back.”",
+     "options": [
+      "came",
+      "come",
+      "coming"
+     ],
+     "answer": "came",
+     "lang": "en",
+     "why": "Passado de “come”: “came”."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "clara",
+      "en": "She has brought him a rose every year since the war.",
+      "pt": "Ela traz uma rosa para ele todo ano desde a guerra."
+     },
+     {
+      "who": "gael",
+      "en": "Every year? And nobody comes with her?",
+      "pt": "Todo ano? E ninguém vem com ela?"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que fazer numa hora dessas?",
+     "options": [
+      "Ficar um momento ao lado dela",
+      "Continuar o jogo mais longe",
+      "Fingir que não viu"
+     ],
+     "answer": "Ficar um momento ao lado dela",
+     "lang": "pt",
+     "why": "Às vezes, honrar é só isto: parar e ficar perto."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gael",
+      "en": "Dad, can we read the names out loud? All of them?",
+      "pt": "Papai, podemos ler os nomes em voz alta? Todos?"
+     },
+     {
+      "who": "beto",
+      "en": "Yes, son. A name that we read is a name we never forget.",
+      "pt": "Sim, filho. Um nome que lemos é um nome que nunca esquecemos."
+     },
+     {
+      "who": "laura",
+      "en": "And I have brought a flower, too!",
+      "pt": "E eu também trouxe uma flor!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What will probably happen next year?",
+     "options": [
+      "The family will come with her",
+      "The stone will disappear",
+      "The lady will sell her roses"
+     ],
+     "answer": "The family will come with her",
+     "lang": "en",
+     "why": "O exemplo de uma senhora ensinou mais do que uma aula inteira."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "beto",
+  "ask": "We have studied many stories. Which one do you remember best?",
+  "askPt": "Nós estudamos muitas histórias. De qual você se lembra melhor?",
+  "model": "I remember the boy who made an alphabet with six dots.",
+  "modelPt": "Eu me lembro do menino que criou um alfabeto com seis pontos.",
+  "accept": [
+   "I remember the boy who made an alphabet with six dots.",
+   "The soldiers in Italy.",
+   "The king who didn't want to obey.",
+   "The man who freed the captives."
+  ],
+  "turns": [
+   {
+    "ask": "Good choice. What can we learn from it?",
+    "askPt": "Boa escolha. O que podemos aprender com isso?",
+    "model": "One person can change the world.",
+    "modelPt": "Uma pessoa pode mudar o mundo.",
+    "accept": [
+     "One person can change the world.",
+     "Never give up.",
+     "A price was paid for our freedom.",
+     "Good and evil are real."
+    ]
+   },
+   {
+    "ask": "And what will you tell your children?",
+    "askPt": "E o que você vai dizer aos seus filhos?",
+    "model": "I will tell them to learn from the past.",
+    "modelPt": "Vou dizer a eles para aprenderem com o passado.",
+    "accept": [
+     "I will tell them to learn from the past.",
+     "Never forget.",
+     "Look back and say thank you.",
+     "I will tell them the truth."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w69",
+ "tips": [
+  "ae_sound",
+  "ed_ending",
+  "final_consonant"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que aprende com o passado e não se envergonha de honrá-lo.",
+  "presupposition": "Quando você passar por um monumento, vai parar um segundo e ler um dos nomes.",
+  "futurePacing": [
+   "Imagine um nome da sua família gravado numa pedra.",
+   "Leia esse nome devagar, em voz alta.",
+   "Perceba quanto de você começou ali."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Olhar para trás",
+   "objective": "Falar das lições do passado.",
+   "intro": "Quando você concluir esta lição, vai poder contar a um filho por que a história importa.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Someone asks where you found that information. What do you say?",
+     "options": [
+      "According to this book, it's true.",
+      "Instead of this book, it's true.",
+      "Under this book, it's true."
+     ],
+     "answer": "According to this book, it's true.",
+     "explain": "“According to” = de acordo com.",
+     "speak": "According to this book, it's true."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Your son has made the same mistake three times. What do you say?",
+     "options": [
+      "Let's learn from the past.",
+      "Let's repeat the same mistakes.",
+      "Let's forget everything."
+     ],
+     "answer": "Let's learn from the past.",
+     "explain": "“Learn from the past” = aprender com o passado.",
+     "speak": "Let's learn from the past."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "O que nós aprendemos?",
+   "objective": "Revisar os três passados.",
+   "intro": "Quando você contar uma história, cada verbo vai cair no tempo certo.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Os três passados",
+     "body": "Data ou época fechada: The wall fell in 1989.\nLigação com hoje: What have we learned?\nHábito que acabou: They used to write letters.\nat that time = naquela época.\naccording to = de acordo com: abre a frase e mostra de onde veio a informação.",
+     "examples": [
+      "s6",
+      "s9",
+      "s3"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "fell",
+     "options": [
+      "fell",
+      "has fallen",
+      "falls"
+     ],
+     "explain": "“In 1989” é data: passado simples."
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "learned",
+     "options": [
+      "learned",
+      "learn",
+      "learning"
+     ],
+     "explain": "“Have” + particípio: “learned”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "didn't",
+     "options": [
+      "didn't",
+      "don't",
+      "haven't"
+     ],
+     "explain": "“At that time” pede passado."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Um pedaço de pedra feia",
+   "objective": "Reconhecer no ouvido as expressões que você já viu.",
+   "intro": "Quando a primeira frase conhecida aparecer, o resto da conversa vai se abrir para você.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O último biscoito",
+   "objective": "Entrar na conversa e montar as falas principais.",
+   "intro": "Quando as palavras surgirem uma a uma, deixe a melodia da frase guiar você.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.3"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Treinar os sons difíceis e manter uma conversa curta.",
+   "intro": "Quando a boca aprender o caminho, a frase vai sair inteira, sem esforço.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Past” e “last” têm o “a” aberto de “cat”: “pést”, “lést”, com a boca bem aberta.",
+     "tip": "ae_sound"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Nome na Pedra",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Which sentence connects the past to today?",
+     "options": [
+      "We have learned a lot.",
+      "We learned a lot in 2010.",
+      "We left in 1998."
+     ],
+     "answer": "We have learned a lot.",
+     "explain": "O present perfect liga o passado ao presente.",
+     "speak": "We have learned a lot."
+    },
+    {
+     "kind": "fill",
+     "ref": "s7",
+     "blank": "paid",
+     "options": [
+      "paid",
+      "pay",
+      "paying"
+     ],
+     "explain": "“Was paid” = foi pago."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

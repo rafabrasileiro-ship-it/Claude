@@ -5,7 +5,7 @@ import { Btn, H1, P } from '../components/ui';
 import Bento from '../components/Bento';
 import Portrait from '../art/Portrait';
 import { useStore } from '../store';
-import { curriculum, radio } from '../engine/content';
+import { curriculum, radio, readings } from '../engine/content';
 import { AVAILABLE, levelUnlocked } from '../engine/levels';
 import { dueKeys } from '../engine/srs';
 import { weakWords } from '../engine/pron';
@@ -36,7 +36,7 @@ export default function Praticar({ onStart }: { onStart: (r: LessonRef) => void 
     { icon: '🔗', title: 'Ligue os Pares', sub: 'Inglês e português', bg: '#7A4E8C', edge: '#533062', go: { kind: 'pairs' } },
     { icon: '🧠', title: 'Revisão', sub: due ? `${due} para hoje` : studied ? 'Em dia ✔' : 'Comece a trilha', bg: colors.cobalt, edge: '#142C52', go: { kind: 'practice' } },
     { icon: '🗣️', title: 'Pronúncia', sub: weak ? `${weak} palavra${weak > 1 ? 's' : ''}` : 'Sons difíceis', bg: '#B24A3A', edge: '#7C2F23', go: { kind: 'phon' } },
-    { icon: '📖', title: 'Leitura Clássica', sub: 'Textos com áudio', bg: colors.olive, edge: '#134226', go: { kind: 'reading' } },
+    { icon: '📖', title: 'Biblioteca Clássica', sub: `${Object.keys(profile.books ?? {}).length} de ${readings.length} lidos`, bg: colors.olive, edge: '#134226', go: { kind: 'reading' } },
   ];
 
   return (
