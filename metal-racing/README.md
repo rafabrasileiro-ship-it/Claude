@@ -1,11 +1,11 @@
 # Metal Racing 🤘🏎️
 
-Jogo de corrida e combate **isométrico 2.5D** para Android, inspirado em *Rock n' Roll Racing*:
-6 planetas, 7 sistemas de customização do carro, armas de verdade, trilha de heavy metal
-sintetizada em código e multiplayer de **1 a 4 aparelhos** (Wi-Fi local ou online por código de sala).
+Jogo de corrida e combate **em 3D** para Android, inspirado em *Rock n' Roll Racing*: 6 planetas, 24 veículos,
+peças e armas para melhorar, trilha de rock pesado e multiplayer de **1 a 4 aparelhos** (Wi-Fi local ou online por
+código de sala).
 
-> Implementado em **Java nativo Android** (Canvas, sem engine e sem bibliotecas externas) para
-> compilar direto com o Gradle — o APK final tem menos de 100 KB. Todo o áudio é gerado por código.
+> Feito em **Java nativo Android**, com motor gráfico próprio em **OpenGL ES 3.0** e sem bibliotecas externas.
+> Precisa do Android 7.0 ou mais novo. O APK tem cerca de 80 MB (modelos, texturas, músicas e falas).
 
 ## Como instalar
 1. Aba **Actions** do GitHub → última execução de **Metal Racing APK** → baixe o artefato `metal-racing-apk`
@@ -16,6 +16,8 @@ Compilar localmente (Android SDK instalado): `cd metal-racing && ./gradlew assem
 → `app/build/outputs/apk/release/app-release.apk`.
 
 ## Como jogar
+**Câmera**: o botão da filmadora, na corrida, alterna entre a vista clássica (de cima, inclinada) e a de perseguição.
+
 **Controles** (Configurações / Pausa → trocar): botões ◀ ▶ (padrão), joystick flutuante ou inclinação do aparelho.
 Acelerador automático (pode desligar → pedal GÁS). Lado direito: **FOGO** (arma frontal, com barra de calor),
 **PESADA** (míssil/morteiro/EMP), **TRASEIRA** (mina/óleo/napalm/flak), **NITRO / JATO**, e o pedal **FREIO**
@@ -26,26 +28,23 @@ Acelerador automático (pode desligar → pedal GÁS). Lado direito: **FOGO** (a
 *Lap Bonus*, notas de $1.000 e chaves-inglesas (+50% HP) pela pista. Bata a meta de pontos da divisão
 (240 × nº de corridas) para avançar; ao concluir a Divisão A você vai ao próximo planeta e libera novos chassis.
 
-**Veículos**: 24 chassis, incluindo carrocerias de rua com modelo 3D próprio — 3 hatchbacks (Pocket Rocket, Street GTI,
-Turbo Hornet), 4 sedãs (Road Sentinel, Highway Patrol, Maverick, Opala), 3 SUVs (Trailblazer, Rhino, Sahara Hunter)
-e 3 picapes (Rustbucket, Hauler 4x4, Thunder Titan). Cada um tem teto/para-brisa inclinados, rodas, faróis/lanternas e
-extras (santantônio, rack, placas de blindagem, suspensão elevada, estepe, sirene, aerofólio). A loja ordena por planeta e preço,
-e os bots usam uma mistura de carrocerias adequada a cada planeta.
+**Veículos**: 24 veículos na loja (hatches, sedãs, cupês, utilitários, picapes, caminhões, blindados, locomotiva, caça a jato,
+triciclo, hover e outros) e 5 guardados no APK. Cada um tem cinco características, de 0 a 100: **velocidade, aceleração,
+controle, blindagem e terreno**. Todo veículo de fábrica soma exatamente **200 pontos**, distribuídos conforme o tipo; as peças
+da oficina aumentam esses números (até 100 em cada um) e a física da corrida é calculada a partir deles.
 
-**Início e oficina**: a campanha começa com a escolha de um carro (hatch, sedã, picape ou SUV) e de uma arma
-(Vulcan, Plasma, Railgun, mísseis, morteiro ou minas), ambos grátis. Antes de cada corrida abre a **oficina**:
+**Início e oficina**: a campanha começa com a escolha do piloto, de um veículo (Pocket Rocket, Road Sentinel,
+Steam Baron ou Jet F-14) e de uma arma, todos grátis. Antes de cada corrida abre a **oficina**:
 upgrades do carro escolhido (motor, suspensão, freios, aero, blindagem e pneus — os upgrades ficam com cada carro)
 e da arma (5 níveis: mais dano, recarga menor e mais munição). Acrescentar uma segunda ou terceira arma é pago;
 trocar de carro na concessionária também.
 
-**Modelos 3D**: todos os 24 chassis têm carroceria própria (buggy com gaiola e piloto, muscle com blower, aero em cunha,
-caminhão 6x6 com baú, half-track com esteiras, hover com propulsores), com portas, caixas de roda, aros, retrovisores,
-faróis, grade, placas e escapamentos. As armas aparecem montadas no carro: Vulcan (gatling dupla no capô), Plasma
-(canhão com bobinas brilhantes), Railgun (trilhos longos), mísseis/morteiro/EMP no teto, minas/óleo/napalm/flak no
-engate traseiro e garrafas de nitro ou propulsores de salto nas laterais.
+**Gráficos**: veículos, armas e cenários são modelos 3D sólidos, com materiais fisicamente corretos (pintura com verniz, metal,
+borracha, vidro, ferrugem, sujeira), reflexos do ambiente, sombras em tempo real, luzes de explosões e disparos, névoa, brilho,
+fumaça e fogo animados. Cada planeta tem terreno, céu, vegetação, construções, piso e clima próprios.
 
-**Garagem**: chassi, motor, suspensão, pneus, freios, aerodinâmica, blindagem + 4 compartimentos de arma,
-gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
+**Garagem**: plataforma giratória com o veículo em tempo real (arrastar gira, a barra lateral aproxima), veículo, motor, suspensão,
+pneus, freios, aerodinâmica, blindagem, 4 compartimentos de arma e **Pista de testes** (6 pistas).
 
 | Planeta | Física | Perigos |
 |---|---|---|
@@ -72,8 +71,10 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 - Se a média de tempo por quadro ficar 30% acima do período alvo em duas janelas seguidas (aparelho que não sustenta 120), o jogo cai para 60 fps e tenta voltar a 120 após 20 s (até 3 vezes).
 - A física continua em passos fixos de 1/60 s (o comportamento dos carros não muda). A pose dos carros é interpolada entre passos, então cada quadro de 8,3 ms mostra movimento novo. O tremor do vsync conta como quadro exato.
 - Partículas e rastros são emitidos a 60 por segundo, independentemente da taxa de quadros.
-- Nada é alocado por quadro no desenho da corrida: polígonos sem varargs, RectF, partículas e ordenação por profundidade reaproveitados.
-- Carros, poças, projéteis e partículas fora da tela não são desenhados.
+- **Qualidade gráfica automática**: na primeira abertura o jogo mede o aparelho e escolhe entre 5 níveis (resolução interna de 100% a 50%, suavização de bordas, sombras e brilho); se a corrida ficar lenta, desce um nível. Em Configurações dá para fixar Máxima, Alta, Média ou Baixa.
+- Nada é alocado por quadro no desenho da corrida.
+- O que está fora da câmera não é enviado ao processador gráfico. Um quadro típico tem de 17 a 36 chamadas de desenho.
+- Se o aparelho não conseguir iniciar o OpenGL ES 3.0, o jogo volta ao desenho antigo em Canvas.
 - O buffer de desenho tem no máximo 1080 px de altura (720 px no Android 7, que desenha por software). O compositor amplia a imagem para a tela.
 
 ## Arquitetura (`app/src/main/java/com/rafa/metalracing`)
@@ -85,8 +86,24 @@ gráfico radar de 6 eixos, plataforma giratória e **Pista de teste** (1 toque).
 | `Catalog`, `Loadout`, `Save` | chassis/peças/armas/planetas, equipamento, progresso em JSON |
 | `Net`, `NetSession`, `relay/relay.js` | UDP LAN + relay, lobby, snapshots 20 Hz, eventos confiáveis |
 | `MusicPlayer`, `AudioEngine`, `Announcer` | trilha em `res/raw` (MediaPlayer), mixer de efeitos, locutor com fila de prioridade (TTS + legenda) |
-| `Renderer`, `GameView`, `MainActivity` | desenho isométrico, HUD multitoque, telas, loop |
+| `GameView`, `MainActivity` | laço do jogo, toques, campanha, ciclo de vida |
+| `Motor`, `GlHost`, `Gfx`, `Stage`, `Shaders` | motor 3D: contexto, carga em segundo plano, qualidade automática, sombras, materiais, brilho e tom |
+| `CarGL`, `Encaixes`, `Garage` | veículos e armas (encaixes, rodas, peças móveis) e a garagem |
+| `RaceGL`, `WorldGL`, `Terrain`, `Build`, `Kit`, `Props`, `Fx` | a corrida em 3D: câmeras, pista, terreno, estruturas, cenário, partículas e clima |
+| `Ui`, `Screens`, `Hud`, `Icon`, `PilotArt` | interface: componentes, telas, painel da corrida |
+| `Renderer`, `CarArt` | desenho antigo em Canvas (só para aparelhos onde o motor 3D não inicia) |
+| `arte/` (fora do APK) | roteiros de Blender e Python que geram modelos, texturas, céus, logotipo e ícone |
+| `loja/` (fora do APK) | textos, ícone, imagens e guia para publicar na Play Store |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
+
+### v110
+- **Motor gráfico novo em 3D** (OpenGL ES 3.0) no lugar do desenho em Canvas. Cada superfície é sólida e o processador gráfico decide, pixel a pixel, o que está na frente: não há mais partes transparentes, peças sumindo nem carro piscando.
+- **29 veículos e todas as armas refeitos em 3D**, com pintura com verniz, metal, borracha, vidro, ferrugem, desgaste e sujeira; rodas, suspensão, direção, broca, bielas da locomotiva e torres se movem de verdade; na explosão, as peças voam.
+- **Cenários realistas nos 6 planetas**: terreno em relevo, céu próprio, pista e zebras texturizadas, árvores, construções, arquibancadas com público, água, lava, ácido, gelo, neve, chuva e cinzas; sombras, reflexos, névoa e luz das explosões.
+- **Estatísticas recalculadas**: cinco características de 0 a 100 (velocidade, aceleração, controle, blindagem e terreno) e exatamente 200 pontos iniciais por veículo. A física da corrida passou a ser calculada a partir desses pontos, e as peças os aumentam.
+- **Duas câmeras** na corrida: a clássica e a de perseguição.
+- **Interface nova** em todas as telas: abertura, menu, campanha, garagem, oficina, sala, corrida, pausa, pódio e créditos, com ícones, letras e logotipo próprios.
+- **Pronto para a Play Store**: Android 16 (API 36) como alvo, ícone adaptativo, gesto de voltar do Android 13+, vibração, qualidade gráfica automática e pasta `loja/` com textos, imagens e guia de publicação.
 
 ### v109
 - Revertido o desenho dos veículos para o da v107: a ordenação automática de peças da v108 causava peças sumindo e o carro piscando.

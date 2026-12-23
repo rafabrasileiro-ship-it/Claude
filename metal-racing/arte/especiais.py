@@ -10,7 +10,7 @@ def ironwheel(M, x, y, z, r, w, ns, mat, crank=0., phase=0.):
         with M.node(1, x, sg * y, z, r, 0, sg, 1, 1):
             with M.at(x, sg * y, z, 0, 0, 0 if sg > 0 else pi):
                 M.lathe([(-w / 2 - .03, r * .84), (-w / 2 - .03, r * 1.045), (-w / 2 + .01, r * 1.045), (-w / 2 + .015, r), (w / 2 - .01, r * .985), (w / 2, r * .96), (w / 2, r * .90), (w / 2 - .02, r * .86), (-w / 2, r * .84)], (0, 0, 0), AXY, 'steel', 36, ang=32, wear=.8, mats=['steel', 'steel', 'steel', 'steel', 'steel', mat, mat, mat])
-                M.lathe([(-w / 2 - .02, .001), (-w / 2 - .02, r * .20), (w / 2 + .02, r * .20), (w / 2 + .03, r * .17), (w / 2 + .05, r * .10), (w / 2 + .05, .001)], (0, 0, 0), AXY, mat, 18, ang=32, mats=[mat, mat, mat, 'brass', 'brass'])
+                M.lathe([(-w / 2 - .02, .001), (-w / 2 - .02, r * .20), (w / 2 + .02, r * .20), (w / 2 + .03, r * .17), (w / 2 + .072, r * .10), (w / 2 + .072, .001)], (0, 0, 0), AXY, mat, 18, ang=32, mats=[mat, mat, mat, 'brass', 'brass'])
                 for i in range(ns):
                     a = 2 * pi * i / ns + .2
                     with M.at(ry=-a): M.loft([[(q, b * wd, c * th) for b, c in ((-.5, -.5), (.5, -.5), (.5, .5), (-.5, .5))] for q, wd, th in ((r * .15, w * .62, r * .10), (r * .5, w * .5, r * .066), (r * .87, w * .55, r * .085))], mat, cap=(0, 0), ang=30, wear=.8)
@@ -233,7 +233,7 @@ def f14(M):
         with M.at(-2.40, .74, 1.70, -.09, 0, 0):
             G = []
             for q in np.linspace(0, 1, 4): xl = .70 - 1.02 * q; xt = -.86 - .20 * q; z = 1.24 * q; t = .07 - .035 * q; c = xl - xt; G.append([(xl, 0, z), (xl - c * .12, t * .5, z), (xl - c * .5, t * .5, z), (xt, .004, z), (xt, -.004, z), (xl - c * .5, -t * .5, z), (xl - c * .12, -t * .5, z)])
-            M.loft(G, 'paint', ang=30, wear=.7); G2 = [[(x, y * 1.12, z) for x, y, z in g] for g in (G[2], G[3])]; G2 = [[(xl + .004, 0, z) if False else (a, b, z) for (a, b, z) in g] for g in G2]; M.loft(G2, 'red', ang=30); M.box((-.90, 0, .60), (.012, .10, 1.0), 'gasket', 0, r=(0, -.16, 0)); M.box((-.27, .0, .72), (.56, .060, .15), 'slot', .0)
+            M.loft(G, 'paint', ang=30, wear=.7); G2 = [[(x + (.010 if i == 0 else -.008 if i in (3, 4) else 0), y + (.006 if y > 0 else -.006 if y < 0 else 0), z + (.006 if j else 0)) for i, (x, y, z) in enumerate(g)] for j, g in enumerate((G[2], G[3]))]; M.loft(G2, 'red', ang=30); M.box((-.90, 0, .60), (.012, .10, 1.0), 'gasket', 0, r=(0, -.16, 0)); M.box((-.27, .0, .72), (.56, .060, .15), 'slot', .0)
         wing([(-1.9, .92, -2.7), (-2.25, 1.02, -2.72)], .98, .05, .03, dz=-.22) if False else None
         # trem de pouso principal
         M.cyl((-.72, .98, .30), (-.62, .92, 1.10), .045, 'chrome', seg=12); M.cyl((-.66, .945, .72), (-.60, .91, 1.16), .070, 'white', seg=12); M.tube([(-.70, .96, .55), (-.20, .80, 1.10)], .028, 'white', 7, smooth=False); M.box((-.30, 1.02, .86), (.46, .02, .34), 'white', .004, r=(.10, 0, 0)); M.box((-.30, 1.028, .72), (.46, .012, .04), 'red', 0, r=(.10, 0, 0))

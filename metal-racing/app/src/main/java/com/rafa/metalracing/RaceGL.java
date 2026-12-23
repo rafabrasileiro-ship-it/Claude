@@ -560,12 +560,12 @@ final class RaceGL implements Stage.Extra {
     void popup(float x, float y, String text, int color) { Pop q = new Pop(); q.x = x; q.y = y; q.text = text; q.color = color; q.life = 1.4f; if (t.kind == 3) for (Car c : r.cars) if (Math.abs(c.x - x) + Math.abs(c.y - y) < 1f) q.z = c.z; pops.add(q); if (pops.size() > 12) pops.remove(0); }
 
     /** Nomes e vida dos rivais e avisos que sobem (bônus, itens). */
-    void labels(Canvas cv, Paint tp, Paint bar, float dp, float dt) {
+    void labels(Canvas cv, Paint tp, Paint bar, float dp, float dt, GameView g) {
         boolean quiet = r.phase == 0 && !t.globe && r.countdown > 1.2f;
         tp.setTextAlign(Paint.Align.CENTER);
         for (int i = 0; i < r.cars.size(); i++) {
             Car c = r.cars.get(i); if (c.local || !c.alive || quiet) continue;
-            s.project(c.ix, c.iy, Math.max(c.iz, t.kind == 3 ? -1e9f : 0f) + Encaixes.P[c.lo.chassis][Encaixes.H] * CarGL.K + 1.35f, a3); if (a3[0] < -90 * dp || a3[0] > s.W + 90 * dp || a3[1] < -10 * dp || a3[1] > s.H + 20 * dp) continue; float al = Math.min(1f, (a3[2] / s.H * 34f - .28f) * 9f); if (al <= 0f) continue; int A1 = (int) (255f * al), A2 = (int) (150f * al);   // os muito distantes não têm nome
+            s.project(c.ix, c.iy, Math.max(c.iz, t.kind == 3 ? -1e9f : 0f) + Encaixes.P[c.lo.chassis][Encaixes.H] * CarGL.K + 1.35f, a3); if (a3[0] < -90 * dp || a3[0] > s.W + 90 * dp || a3[1] < -10 * dp || a3[1] > s.H + 20 * dp) continue; float al = Math.min(1f, (a3[2] / s.H * 34f - .28f) * 9f) * g.clear(a3[0], a3[1]); if (al <= .02f) continue; int A1 = (int) (255f * al), A2 = (int) (150f * al);   // os muito distantes não têm nome
             tp.setTextSize(10.5f * dp); float x = a3[0], y = a3[1], h = 17f * dp, f = Math.max(0f, Math.min(1f, c.hp / Math.max(1f, c.maxHp)));
             tp.setColor(0xB0000000); tp.setAlpha(A2); cv.drawText(c.name, x + dp, y + dp, tp); tp.setColor(0xFF000000 | mix(c.color, 0xFFFFFF, .35f)); tp.setAlpha(A1); cv.drawText(c.name, x, y, tp);
             bar.setStyle(Paint.Style.FILL); bar.setColor(0x90000000); bar.setAlpha(A2); cv.drawRect(x - h - dp, y + 2.6f * dp, x + h + dp, y + 6.4f * dp, bar); bar.setColor(f > .5f ? 0xFF5BD068 : f > .25f ? 0xFFFFC23D : 0xFFFF4B3A); bar.setAlpha(A1); cv.drawRect(x - h, y + 3.6f * dp, x - h + 2f * h * f, y + 5.4f * dp, bar);

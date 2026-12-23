@@ -409,8 +409,27 @@ class Skin:
         if p is None: return None
         n = np.array(n); return np.array(p), n if np.dot(n, d) < 0 else -n
 
+    AX = {'y': (0, 2), 'x': (1, 2), 'z': (0, 1)}
+    def arestas(k, side):
+        """Arestas da pele visíveis do lado dado que formam dobra, no plano de projeção: (n, 2, 2). As chapas são cortadas nelas para assentar sem
+        afundar na lataria. Dobras muito suaves ficam de fora na versão de corrida (a malha interna da chapa já as acompanha)."""
+        c = getattr(k, '_ar', None)
+        if c is None or c[0] is not k.B: c = k._ar = (k.B, {})
+        if side in c[1]: return c[1][side]
+        d = np.array(k.DIR[side], float); ax = k.AX[side[1]]; E = {}
+        for f in k.F:
+            P = k.V[f]; n = np.zeros(3)
+            for a in range(1, len(f) - 1): n += np.cross(P[a] - P[0], P[a + 1] - P[0])
+            l = np.linalg.norm(n)
+            if l < 1e-12 or np.dot(n / l, d) > -.02: continue
+            m = P.mean(0); h = k.B.ray_cast(Vector(m - d * 20), Vector(d))[0]
+            if h is None or np.dot(np.array(h) - m, d) < -.012: continue      # encoberta por outra parte
+            for a, b in zip(f, f[1:] + f[:1]): E.setdefault((min(a, b), max(a, b)), []).append(n / l)
+        lim = math.cos(math.radians(.7 if Q > .8 else 3.2)); E = np.array(sorted(e for e, n in E.items() if len(n) != 2 or np.dot(*n) < lim)).reshape(-1, 2); r = c[1][side] = k.V[E][:, :, ax] if len(E) else np.zeros((0, 2, 2)); return r
+
     def patch(k, M, side, poly, mat, off=.006, bev=.008, step=.07, r=0., rim=None, both=False, smooth=True, holes=None):
-        """Chapa moldada sobre a pele: polígono no plano de projeção, com borda arredondada. both = repete do outro lado (só ±y)."""
+        """Chapa moldada sobre a pele: polígono no plano de projeção, com borda arredondada, dividida nas arestas da pele e com folga constante
+        (off) em relação a ela. both = repete do outro lado (só ±y)."""
         P = np.array(poly, float); step = step / (Q if Q > .6 else .6)
         if r: P = fillet(P, r, 4)
         pg = Polygon(P).buffer(0)
@@ -418,43 +437,65 @@ class Skin:
         if holes:
             for h in holes: pg = pg.difference(Polygon(h))
         if pg.is_empty: return
-        geoms = list(pg.geoms) if hasattr(pg, 'geoms') else [pg]
+        geoms = list(pg.geoms) if hasattr(pg, 'geoms') else [pg]; E = k.arestas(side); lo, hi = E.min(1) if len(E) else E, E.max(1) if len(E) else E
         for g in geoms:
             ins = g.buffer(-bev) if bev > 0 else None
             if ins is not None and (ins.is_empty or hasattr(ins, 'geoms')): ins = None
-            ring0 = LineString(g.exterior.coords).segmentize(step); pts = list(ring0.coords)[:-1]; edges = [(i, (i + 1) % len(pts)) for i in range(len(pts))]; h = [0.] * len(pts)
+            ring0 = LineString(g.exterior.coords).segmentize(step); pts = list(ring0.coords)[:-1]; edges = [(i, (i + 1) % len(pts)) for i in range(len(pts))]
+            for q in g.interiors: rr = list(LineString(q.coords).segmentize(step).coords)[:-1]; b = len(pts); pts += rr; edges += [(b + i, b + (i + 1) % len(rr)) for i in range(len(rr))]
+            core = (ins if ins is not None else g)
             if ins is not None:
-                r1 = list(LineString(ins.exterior.coords).segmentize(step).coords)[:-1]; b = len(pts); pts += r1; edges += [(b + i, b + (i + 1) % len(r1)) for i in range(len(r1))]; h += [1.] * len(r1)
-            core = (ins if ins is not None else g); x0, y0, x1, y1 = core.bounds; inn = core.buffer(-step * .45)
+                r1 = list(LineString(ins.exterior.coords).segmentize(step).coords)[:-1]; b = len(pts); pts += r1; edges += [(b + i, b + (i + 1) % len(r1)) for i in range(len(r1))]
+            x0, y0, x1, y1 = g.bounds
+            if len(E):
+                for a, b in E[(lo[:, 0] < x1) & (hi[:, 0] > x0) & (lo[:, 1] < y1) & (hi[:, 1] > y0)]:
+                    if abs(a - b).max() < 1e-5: continue
+                    c = LineString([a, b]).intersection(g)
+                    for q in (c.geoms if hasattr(c, 'geoms') else [c]):
+                        if q.geom_type == 'LineString' and q.length > 1e-4: w = list(q.coords); pts += w; edges += [(len(pts) - len(w) + i, len(pts) - len(w) + i + 1) for i in range(len(w) - 1)]
+            x0, y0, x1, y1 = core.bounds; inn = core.buffer(-step * .45)
             if not inn.is_empty:
                 nx, ny = int((x1 - x0) / step) + 1, int((y1 - y0) / step) + 1
                 for i in range(1, nx):
                     for j in range(1, ny):
                         q = (x0 + (x1 - x0) * i / nx, y0 + (y1 - y0) * j / ny)
-                        if inn.contains(Point(q)): pts.append(q); h.append(1.)
-            v2, _, fc, ov, _, _ = delaunay_2d_cdt([Vector(p[:2]) for p in pts], edges, [], 1, 1e-6)
-            H = [max(h[o] for o in ov[i]) if ov[i] else 1. for i in range(len(v2))]; V = []; Nn = []; ok = []
-            for i, p in enumerate(v2):
-                q = k.hit(side, p.x, p.y)
-                if q is None: V.append((0, 0, 0)); Nn.append((0, 0, 1)); ok.append(False)
-                else: V.append(q[0] + q[1] * (off * H[i] + (.0012 if H[i] < .5 and ins is not None else 0 if ins is not None else 0))); Nn.append(q[1]); ok.append(True)
-            V = np.array(V); F = []
+                        if inn.contains(Point(q)): pts.append(q)
+            v2, _, fc, ov, _, _ = delaunay_2d_cdt([Vector(p[:2]) for p in pts], edges, [], 1, 1e-5)
+            C2 = np.array([p[:2] for p in v2]); H = np.ones(len(v2)) if ins is None else np.array([1. if core.distance(Point(p)) < 1e-4 else 0. for p in C2]); S0 = np.zeros((len(v2), 3)); ok = np.zeros(len(v2), bool)
+            for i, p in enumerate(C2):
+                q = k.hit(side, p[0], p[1])
+                if q is not None: S0[i] = q[0]; ok[i] = True
+            d = np.array(k.DIR[side], float); gb = g.buffer(1e-5); F = []; FN = []; N = np.zeros((len(v2), 3))
             for f in fc:
-                c = Point(np.mean([v2[i][:2] for i in f], axis=0))
-                if g.buffer(1e-5).contains(c) and all(ok[i] for i in f):
-                    f = list(f); n = np.cross(V[f[1]] - V[f[0]], V[f[2]] - V[f[0]])
-                    F.append(f if np.dot(n, Nn[f[0]]) > 0 else f[::-1])
+                f = list(f)
+                if not all(ok[i] for i in f) or not gb.contains(Point(C2[f].mean(0))): continue
+                n = np.cross(S0[f[1]] - S0[f[0]], S0[f[2]] - S0[f[0]]); l = np.linalg.norm(n)
+                if l < 1e-11: continue
+                if np.dot(n, d) > 0: f = f[::-1]; n = -n
+                F.append(f); FN.append(n / l)
+                for a in range(3): u, w = S0[f[(a + 1) % 3]] - S0[f[a]], S0[f[(a + 2) % 3]] - S0[f[a]]; N[f[a]] += n / l * math.acos(max(-1, min(1, np.dot(u, w) / max(1e-12, np.linalg.norm(u) * np.linalg.norm(w)))))
             if not F: continue
+            N /= np.maximum(np.linalg.norm(N, axis=1), 1e-9)[:, None]; c = np.ones(len(v2))
+            for f, n in zip(F, FN):
+                for a in f: c[a] = min(c[a], np.dot(N[a], n))
+            V = S0 + N * ((off * H + (1 - H) * min(off, .0016)) / np.maximum(c, .55))[:, None]
             used = sorted({i for f in F for i in f}); mp = {o: n for n, o in enumerate(used)}
             V = V[used]; F = [[mp[i] for i in f] for f in F]
             sy = M.sym; M.sym = sy or both; M.mesh(V, F, mat, 60 if smooth else 30, wear=.3); M.sym = sy
 
     def line(k, M, side, pts, w=.014, mat='gasket', off=.002, step=.06, closed=False, both=False, smooth=0):
-        """Friso/vinco: fita estreita sobre a pele ao longo de uma poligonal do plano de projeção."""
+        """Friso/vinco: fita estreita sobre a pele ao longo de uma poligonal do plano de projeção, com um ponto em cada aresta que ela cruza."""
         P = [tuple(p) for p in pts]
         if smooth: P = [tuple(p[:2]) for p in crom([(*p, 0) for p in P], smooth, closed)]
         if closed: P.append(P[0])
-        L = LineString(P).segmentize(step); C = np.array(L.coords); run = []
+        L = LineString(P); T = list(np.r_[0, np.cumsum(np.linalg.norm(np.diff(np.array(L.coords), axis=0), axis=1))]); E = k.arestas(side); x0, y0, x1, y1 = L.bounds; X = set()
+        for a, b in (E[(E.min(1)[:, 0] <= x1) & (E.max(1)[:, 0] >= x0) & (E.min(1)[:, 1] <= y1) & (E.max(1)[:, 1] >= y0)] if len(E) else ()):
+            c = L.intersection(LineString([a, b]))
+            for q in (c.geoms if hasattr(c, 'geoms') else [c]):
+                if q.geom_type == 'Point': X.add(round(L.project(q), 5))
+        T = sorted(set(round(t, 5) for t in T) | X); T = [t for i, t in enumerate(T) if i == 0 or t - T[i - 1] > 1e-4]; W = []
+        for a, b in zip(T, T[1:]): m = max(1, math.ceil((b - a) / step - 1e-6)); W += [a + (b - a) * i / m for i in range(m)]
+        W.append(T[-1]); run = []
         def flush():
             if len(run) < 2: run.clear(); return
             V = []; F = []
@@ -463,8 +504,11 @@ class Skin:
                 V += [p + n * off - l * w / 2, p + n * off + l * w / 2]
             for i in range(len(run) - 1): F.append([2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1])
             sy = M.sym; M.sym = sy or both; M.mesh(np.array(V), F, mat, 60, wear=0); M.sym = sy; run.clear()
-        for c in C:
-            q = k.hit(side, *c)
+        for t in W:
+            c = L.interpolate(t); q = k.hit(side, c.x, c.y)
+            if q is not None and any(abs(t - x) < 2e-4 for x in X):      # sobre uma aresta: normal média das duas faces
+                n = [z[1] for z in (k.hit(side, u.x, u.y) for u in (L.interpolate(max(0, t - .003)), L.interpolate(min(L.length, t + .003)))) if z is not None]
+                if len(n) == 2: m = n[0] + n[1]; m /= max(1e-9, np.linalg.norm(m)); q = (q[0], m / max(.6, min(np.dot(m, n[0]), np.dot(m, n[1]))))
             if q is None or (run and np.linalg.norm(q[0] - run[-1][0]) > .35): flush()
             if q is not None: run.append(q)
         flush()

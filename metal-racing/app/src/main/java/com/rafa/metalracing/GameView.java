@@ -43,7 +43,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     /** Pixels do buffer por pixel da tela (o buffer pode ser menor que a tela, ver surfaceChanged). */
     float ts = 1f;
     final android.graphics.Matrix touchM = new android.graphics.Matrix();
-    Thread thread; volatile boolean running; SurfaceHolder holder;
+    volatile Thread thread; volatile boolean running; SurfaceHolder holder;
     /**
      * Área útil da interface: W×H px do buffer, com origem em (ox, oy). Menus e HUD são desenhados e tocados nesse
      * espaço (veja ScreenInfo); o mundo da corrida e o fundo usam o buffer inteiro (bufW×bufH).
@@ -109,10 +109,16 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     }
     static void cap(SurfaceHolder h, int vw, int vh) {
         int cap = Build.VERSION.SDK_INT >= 26 ? 1080 : 720, sh = Math.min(vw, vh);
-        if (vw > 0 && sh > cap) { float k = cap / (float) sh; h.setFixedSize(Math.round(vw * k), Math.round(vh * k)); }
+        if (vw > 0 && sh > cap) { float k = cap / (float) sh; h.setFixedSize(Math.round(vw * k), Math.round(vh * k)); } else h.setSizeFromLayout();
+    }
+    /** Tela dividida, janela redimensionada ou aparelho dobrável: refaz o limite do buffer e a escala da interface. */
+    @Override protected void onSizeChanged(int w, int h, int ow, int oh) {
+        super.onSizeChanged(w, h, ow, oh); if (ow <= 0 || oh <= 0) return;
+        post(() -> { cap(getHolder(), getWidth(), getHeight()); if (bufW > 0) applyScreen(getWidth(), getHeight()); });
     }
     /** Superfície do motor 3D, embaixo desta. */
     void glSurface(android.view.SurfaceView v) {
+        v.addOnLayoutChangeListener((x, l, t, r, b, l0, t0, r0, b0) -> { if (r0 > l0 && (r - l != r0 - l0 || b - t != b0 - t0)) v.post(() -> cap(v.getHolder(), v.getWidth(), v.getHeight())); });
         v.getHolder().addCallback(new SurfaceHolder.Callback() {
             @Override public void surfaceCreated(SurfaceHolder h) { cap(h, v.getWidth(), v.getHeight()); }
             @Override public void surfaceChanged(SurfaceHolder h, int f, int w, int hh) { motor.host.window(h.getSurface(), w, hh); }
@@ -272,7 +278,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         try { android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_DISPLAY); } catch (Exception ignored) {}
         long last = System.nanoTime(), deadline = last;
         motor.host.thread(true); pickRate();
-        while (running) {
+        while (running && Thread.currentThread() == thread) {   // uma thread antiga que demorou a parar não convive com a nova
             long t = System.nanoTime();
             if (holder == null || !holder.getSurface().isValid()) { try { Thread.sleep(20); } catch (Exception ignored) {} last = System.nanoTime(); continue; }
             float dt = (t - last) / 1e9f; last = t;
@@ -306,7 +312,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             long wait = deadline - 1_000_000L - t2;
             if (wait > 500_000L) try { Thread.sleep(wait / 1_000_000L, (int) (wait % 1_000_000L)); } catch (Exception ignored) {}
         }
-        motor.host.thread(false);
+        if (thread == null || Thread.currentThread() == thread) motor.host.thread(false); else motor.host.detach();
     }
     private boolean gl; private float veil = 1f;   // gl: há imagem 3D neste quadro; veil: véu preto que se abre quando a imagem aparece
 
@@ -622,6 +628,11 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     boolean joyWasOn;
 
     /** O botão k da corrida aparece na tela (depende do tipo de controle e do acelerador automático). */
+    /** 0 = ponto sobre um botão da corrida, 1 = longe deles (os nomes dos rivais somem atrás dos botões). */
+    float clear(float x, float y) {
+        float m = 1f; for (int i = 0; i < C_COUNT; i++) { RectF q = ctlR[i]; if (q.width() <= 0f || !shown(i)) continue; float ox = Math.max(0f, Math.abs(x - q.centerX()) - q.width() * .5f), oy = Math.max(0f, Math.abs(y - q.centerY()) - q.height() * .5f); m = Math.min(m, ((float) Math.sqrt(ox * ox + oy * oy) / dp - 9f) / 16f); }
+        return Math.max(0f, m);
+    }
     boolean shown(int k) { return !(k == C_CAM && (motor.dead || race != null && race.track.globe)) && !(k == C_GAS && gasAuto()) && !((k == C_L || k == C_R) && save.control != 0); }
 
     float ck = 1f;   // escala do conjunto de botões da corrida (diminui em telas baixas para não passar do topo)
@@ -690,7 +701,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         boolean run = st == St.RACE && race != null;
         if (run) {   // o mundo usa o buffer inteiro; se algo falhar nele, o painel (botões) continua sendo desenhado
             if (motor.dead) try { rd.drawRace(c, race, me, paused ? 0f : dt, now); } catch (RuntimeException e) { rd.fault("corrida", e); }
-            else if (motor.race != null && !paused) motor.race.labels(c, tp, p, dp, dt);
+            else if (motor.race != null && !paused) motor.race.labels(c, tp, p, dp, dt, this);
         } else if (motor.dead) drawBackdrop(c);
         ui.begin(c, dt); int depth = c.save();
         try { if (!run) screens.draw(st); else if (paused) hud.paused(); else hud.draw(dt); } catch (RuntimeException e) { rd.fault("tela " + st, e); }

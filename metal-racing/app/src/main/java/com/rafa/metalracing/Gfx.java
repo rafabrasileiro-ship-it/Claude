@@ -125,16 +125,15 @@ final class Gfx {
         int fmt = b.getInt(), w = b.getInt(), h = b.getInt(), layers = b.getInt(), levels = b.getInt();
         int t = genTex(GLES30.GL_TEXTURE_2D_ARRAY, GLES30.GL_LINEAR_MIPMAP_LINEAR, GLES30.GL_LINEAR, repeat ? GLES30.GL_REPEAT : GLES30.GL_CLAMP_TO_EDGE);
         if (aniso() > 1f) GLES30.glTexParameterf(GLES30.GL_TEXTURE_2D_ARRAY, 0x84FE, aniso());
-        GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D_ARRAY, GLES30.GL_TEXTURE_BASE_LEVEL, 0);
+        GLES30.glTexStorage3D(GLES30.GL_TEXTURE_2D_ARRAY, levels - skip, fmt, Math.max(1, w >> skip), Math.max(1, h >> skip), layers);
         GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D_ARRAY, GLES30.GL_TEXTURE_MAX_LEVEL, levels - 1 - skip);
-        for (int l = 0; l < levels; l++) {
-            int size = b.getInt();
-            if (l >= skip) {
-                b.limit(b.position() + size);
-                GLES30.glCompressedTexImage3D(GLES30.GL_TEXTURE_2D_ARRAY, l - skip, fmt, Math.max(1, w >> l), Math.max(1, h >> l), layers, 0, size, b);
-                b.limit(b.capacity() < b.position() + size ? b.position() + size : b.capacity());
+        for (int l = 0; l < levels; l++) {      // uma camada por vez: é o caminho mais usado (e mais bem testado) nos aparelhos
+            int size = b.getInt(), at = b.position(), one = size / layers;
+            for (int k = 0; k < layers && l >= skip; k++) {
+                b.limit(at + (k + 1) * one).position(at + k * one);
+                GLES30.glCompressedTexSubImage3D(GLES30.GL_TEXTURE_2D_ARRAY, l - skip, 0, 0, k, Math.max(1, w >> l), Math.max(1, h >> l), 1, fmt, one, b);
             }
-            b.position(b.position() + size);
+            b.limit(b.capacity()).position(at + size);
         }
         check(name);
         return t;
