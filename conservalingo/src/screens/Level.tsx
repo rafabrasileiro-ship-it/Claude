@@ -54,7 +54,7 @@ export default function LevelScreen({ levelId, onStart, onBack, onOpenLevel }: {
       st = stars > 0 ? 'done' : lessonUnlocked(profile, levelId, it.slot) ? 'current' : 'locked';
       if (st === 'current' && next !== it.slot) st = 'done';
       icon = sd.icon; gold = it.slot === 10 || it.slot === 8;
-      title = sd.title; sub = `${it.slot}/10 · ${spec.title}${stars > 0 ? `  ${'⭐'.repeat(stars)}` : ''}`;
+      title = sd.title; sub = stars > 0 ? `${spec.title}  ${'⭐'.repeat(stars)}` : `${it.slot}/10 · ${spec.title}`;
       onPress = () => onStart({ kind: 'lesson', levelId, slot: it.slot });
     } else {
       const id = `${levelId}-a${it.k}`;

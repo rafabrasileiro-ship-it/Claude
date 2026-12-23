@@ -50,7 +50,7 @@ export function TrailNode({ icon, state, gold, onPress, label, startText = 'COME
   return (
     <View style={{ alignItems: 'center' }}>
       {state === 'current' && (
-        <View style={s.startWrap} pointerEvents="none">
+        <View style={[s.startWrap, { bottom: NODE + (progress === undefined ? 3 : 12) }]} pointerEvents="none">
           <Bounce>
             <View style={s.start}><Text style={s.startText}>{startText}</Text></View>
             <View style={s.startArrow} />
@@ -79,7 +79,7 @@ const s = StyleSheet.create({
   node: { width: NODE, height: NODE, borderRadius: NODE / 2, alignItems: 'center', justifyContent: 'center', borderBottomWidth: 6 },
   planned: { borderWidth: 2, borderStyle: 'dashed', borderColor: '#BDB8A6', backgroundColor: '#EEEAE0' },
   ring: { position: 'absolute', top: -8, left: -8 },
-  startWrap: { position: 'absolute', bottom: NODE + 12, alignItems: 'center', zIndex: 5, width: 200 },
+  startWrap: { position: 'absolute', alignItems: 'center', zIndex: 5, width: 200 },
   start: { backgroundColor: '#fff', borderWidth: 2, borderColor: colors.line, borderBottomWidth: 4, borderRadius: 12, paddingVertical: 5, paddingHorizontal: 12 },
   startText: { color: colors.navy, fontFamily: fonts.sansBold, fontSize: fixed(12), letterSpacing: 1 },
   startArrow: { alignSelf: 'center', width: 0, height: 0, borderLeftWidth: 8, borderRightWidth: 8, borderTopWidth: 9, borderLeftColor: 'transparent', borderRightColor: 'transparent', borderTopColor: colors.line },

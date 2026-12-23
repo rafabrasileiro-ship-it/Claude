@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, View, ViewStyle, TextStyle, StyleProp } from 'react-native';
 import { Text } from './Text';
-import { colors, fixed, fonts, radius, space, fs } from '../theme';
+import { colors, fit, fixed, fonts, radius, SCREEN, space, fs } from '../theme';
 
 type Kind = 'primary' | 'gold' | 'ghost' | 'danger' | 'success';
 const SHADES: Record<Kind, { bg: string; edge: string; fg: string }> = {
@@ -37,7 +37,8 @@ export function Card({ children, style }: { children: React.ReactNode; style?: S
   return <View style={[s.card, style]}>{children}</View>;
 }
 export function H1({ children, style }: { children: React.ReactNode; style?: StyleProp<TextStyle> }) {
-  return <Text style={[s.h1, style]}>{children}</Text>;
+  const text = React.Children.toArray(children).filter((c) => typeof c === 'string').join('');
+  return <Text style={[s.h1, { fontSize: fit(text, fs(22), SCREEN - 70) }, style]}>{children}</Text>;
 }
 export function P({ children, style }: { children: React.ReactNode; style?: StyleProp<TextStyle> }) {
   return <Text style={[s.p, style]}>{children}</Text>;
