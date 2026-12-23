@@ -69,13 +69,15 @@ O português usa a voz pt-BR do aparelho.
 caractere inédito, rode `python scripts/subset-fonts.py` (precisa de `fonttools`); `npm test` avisa quando faltar algum.
 
 A letra já nasce 30% maior que o padrão e segue o ajuste do celular até mais 15%; em telas com menos de 360 pontos de largura
-ela acompanha a largura (`src/theme.ts`). Por isso todo texto usa `src/components/Text.tsx`, nunca o `Text` nativo.
+ela acompanha a largura (`src/theme.ts`). Por isso todo texto usa `src/components/Text.tsx`, nunca o `Text`
+nativo, com tamanho em `fs()`; em lugares de espaço fixo (botões, abas, trilha), `fixed()`.
 
 ## Respostas digitadas
 
 Escrita e ditado não cobram maiúscula, pontuação nem acento. Apóstrofo esquecido ("dont") e uma letra trocada
 ("neighxor") passam, com um aviso que mostra a grafia certa. Trocar a palavra, o plural ou a pessoa do verbo
-("she work") conta como erro: o app sabe a diferença pela lista de palavras do curso, `src/data/vocab.json`.
+("she work", "my wine" por "my wife") conta como erro: o app sabe a diferença pela lista `src/data/vocab.json`, que junta as
+palavras do curso e as palavras comuns do inglês parecidas com elas.
 Depois de mudar textos em inglês, rode `npx tsx scripts/build-vocab.ts`; `npm test` avisa quando a lista envelhece.
 
 ## Dialeto do inglês
@@ -96,4 +98,5 @@ históricos. O inglês britânico terá um capítulo próprio (`courses.dialect 
 ## Licenças de terceiros
 
 Kokoro-82M (Apache 2.0) · fontes Inter e Merriweather (SIL OFL 1.1) · World English Bible (domínio público) ·
+lista de palavras comuns tirada do vocabulário do Whisper (MIT) e do dicionário misaki (Apache 2.0) ·
 textos clássicos da Biblioteca em domínio público (a origem de cada um está no próprio app).

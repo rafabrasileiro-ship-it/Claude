@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { AppState, BackHandler, KeyboardAvoidingView, Linking, Pressable, StyleSheet, View } from 'react-native';
-import { FIXED, Text } from './components/Text';
+import { Text } from './components/Text';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
 // Importa só as variações usadas (o índice do pacote embute todas e infla o APK).
-import { colors, fonts, fs } from './theme';
+import { colors, fixed, fonts, fs } from './theme';
 import { fontFiles } from './fonts';
 import { StoreProvider, useStore } from './store';
 import Home from './screens/Home';
@@ -126,7 +126,7 @@ function Shell() {
           <Pressable key={t.id} style={s.tab} onPress={() => { setTab(t.id); if (t.id === 'trilha' && tab === 'trilha') setLevelId(null); }}
             accessibilityRole="tab" accessibilityState={{ selected: tab === t.id }}>
             <Text style={{ fontSize: fs(20) }}>{t.icon}</Text>
-            <Text {...FIXED} style={[s.tabLabel, tab === t.id && { color: colors.navy, fontFamily: fonts.sansBold }]}>{t.label}</Text>
+            <Text style={[s.tabLabel, tab === t.id && { color: colors.navy, fontFamily: fonts.sansBold }]}>{t.label}</Text>
           </Pressable>
         ))}
       </SafeAreaView>}
@@ -159,5 +159,5 @@ const s = StyleSheet.create({
   who: { color: '#fff', fontFamily: fonts.sansMedium, fontSize: fs(12), flexShrink: 1 },
   tabs: { flexDirection: 'row', borderTopWidth: 2, borderTopColor: colors.line, backgroundColor: colors.card },
   tab: { flex: 1, alignItems: 'center', paddingVertical: 8 },
-  tabLabel: { fontFamily: fonts.sans, fontSize: fs(11), color: colors.muted },
+  tabLabel: { fontFamily: fonts.sans, fontSize: fixed(11), color: colors.muted },
 });

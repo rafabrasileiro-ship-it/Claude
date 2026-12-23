@@ -1,7 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
-import { FIXED, Text } from '../components/Text';
-import { colors, fonts, radius, space, fs } from '../theme';
+import { Text } from '../components/Text';
+import { colors, fixed, fonts, radius, space, fs } from '../theme';
 import { useStore } from '../store';
 import { curriculum, dailyWisdom, people } from '../engine/content';
 import { LEVELS, blockOf, currentLevel, eraOf, lessonsDone, levelDone, levelUnlocked } from '../engine/levels';
@@ -74,8 +74,8 @@ export default function Home({ onOpenLevel, onStart }: { onOpenLevel: (levelId: 
     if (item.type === 'tip') {
       return (
         <Pressable onPress={() => { preload('wisdom'); say(tip.en); setTipPt((v) => !v); }} style={[s.tip, { height: H.tip - 14 }]} accessibilityRole="button" accessibilityLabel={`Sabedoria do dia: ${tip.en}. Toque para ouvir e ver em português`}>
-          <Text {...FIXED} style={{ fontSize: fs(24) }}>{tipPt ? '🔊' : '📜'}</Text>
-          <Text {...FIXED} style={s.tipText} numberOfLines={4} adjustsFontSizeToFit minimumFontScale={0.8}>“{tipPt ? tip.pt : tip.en}”{'\n'}<Text {...FIXED} style={s.tipSrc}>{tip.source}</Text></Text>
+          <Text style={{ fontSize: fixed(24) }}>{tipPt ? '🔊' : '📜'}</Text>
+          <Text style={s.tipText} numberOfLines={4} adjustsFontSizeToFit minimumFontScale={0.8}>“{tipPt ? tip.pt : tip.en}”{'\n'}<Text style={s.tipSrc}>{tip.source}</Text></Text>
         </Pressable>
       );
     }
@@ -87,10 +87,10 @@ export default function Home({ onOpenLevel, onStart }: { onOpenLevel: (levelId: 
         <View style={[s.era, { height: H.era - 16 }]}>
           <View style={StyleSheet.absoluteFill}><Svg width="100%" height="100%" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid slice"><Scene id={ERA_SCENE[e.era - 1]} /></Svg></View>
           <View style={[StyleSheet.absoluteFill, { backgroundColor: '#142A4AB8' }]} />
-          <Text {...FIXED} style={s.eraK}>ERA {ROMAN[e.era - 1]} · {e.cefr} · NÍVEIS {e.from}–{e.to}</Text>
-          <Text {...FIXED} style={s.eraT} numberOfLines={2}>{e.title}</Text>
-          {ready ? <View style={{ gap: 4, marginTop: 6 }}><ProgressBar value={ok / mine.length} color={colors.gold} height={10} /><Text {...FIXED} style={s.eraS}>{ok === mine.length ? '🎓 Era concluída!' : `${ok} de ${mine.length} níveis concluídos`}</Text></View>
-            : <Text {...FIXED} style={s.eraS}>Em preparação</Text>}
+          <Text style={s.eraK}>ERA {ROMAN[e.era - 1]} · {e.cefr} · NÍVEIS {e.from}–{e.to}</Text>
+          <Text style={s.eraT} numberOfLines={2}>{e.title}</Text>
+          {ready ? <View style={{ gap: 4, marginTop: 6 }}><ProgressBar value={ok / mine.length} color={colors.gold} height={10} /><Text style={s.eraS}>{ok === mine.length ? '🎓 Era concluída!' : `${ok} de ${mine.length} níveis concluídos`}</Text></View>
+            : <Text style={s.eraS}>Em preparação</Text>}
         </View>
       );
     }
@@ -99,8 +99,8 @@ export default function Home({ onOpenLevel, onStart }: { onOpenLevel: (levelId: 
       return (
         <View style={[s.block, { height: H.block - 14 }]}>
           <View style={{ flex: 1 }}>
-            <Text {...FIXED} style={s.blockK}>NÍVEIS {b.label}</Text>
-            <Text {...FIXED} style={s.blockT} numberOfLines={3}>{b.theme}</Text>
+            <Text style={s.blockK}>NÍVEIS {b.label}</Text>
+            <Text style={s.blockT} numberOfLines={3}>{b.theme}</Text>
           </View>
           <View style={s.crew} accessibilityLabel={`Com ${names(b.cast)}`}>
             {b.cast.slice(0, 4).map((c, i) => <View key={c} style={{ marginLeft: i % 2 ? -8 : 0, marginTop: i > 1 ? -8 : 0 }}><Portrait who={c} size={50} live={false} ring="#FFFFFF" /></View>)}
@@ -127,9 +127,9 @@ export default function Home({ onOpenLevel, onStart }: { onOpenLevel: (levelId: 
         </View>
         <Pressable onPress={() => (st === 'done' || st === 'current') && onOpenLevel(l.id)} accessibilityElementsHidden
           style={[s.label, { top: NODE_TOP - 6, width: labelW }, leftLabel ? { right: '50%', marginRight: -item.x + NODE / 2 + 10, alignItems: 'flex-end' } : { left: '50%', marginLeft: item.x + NODE / 2 + 10 }]}>
-          <Text {...FIXED} style={[s.lvN, st === 'planned' && { color: colors.muted }]}>NÍVEL {l.n}</Text>
-          <Text {...FIXED} style={[s.lvT, st === 'planned' && { color: colors.muted }, leftLabel && { textAlign: 'right' }]} numberOfLines={3}>{l.title}</Text>
-          <Text {...FIXED} style={[s.lvS, st === 'done' && { color: colors.olive }]}>
+          <Text style={[s.lvN, st === 'planned' && { color: colors.muted }]}>NÍVEL {l.n}</Text>
+          <Text style={[s.lvT, st === 'planned' && { color: colors.muted }, leftLabel && { textAlign: 'right' }]} numberOfLines={3}>{l.title}</Text>
+          <Text style={[s.lvS, st === 'done' && { color: colors.olive }]}>
             {st === 'planned' ? 'Em preparação' : st === 'done' ? '✔ Concluído' : st === 'locked' ? '🔒 Bloqueado' : `${done}/10 lições`}
           </Text>
         </Pressable>
@@ -190,20 +190,20 @@ const s = StyleSheet.create({
   practiceT: { color: '#fff', fontFamily: fonts.sansBold, fontSize: fs(13) },
   vault: { backgroundColor: colors.olive, color: '#fff', fontFamily: fonts.sansBold, fontSize: fs(13), paddingVertical: 8, paddingHorizontal: space.md, textAlign: 'center' },
   tip: { marginTop: 14, flexDirection: 'row', gap: space.md, alignItems: 'center', backgroundColor: colors.goldSoft, borderRadius: radius.lg, padding: space.md, overflow: 'hidden' },
-  tipText: { flex: 1, fontFamily: fonts.serif, fontSize: fs(13), color: colors.navy },
-  tipSrc: { fontFamily: fonts.sans, color: colors.muted, fontSize: fs(11) },
+  tipText: { flex: 1, fontFamily: fonts.serif, fontSize: fixed(13), color: colors.navy },
+  tipSrc: { fontFamily: fonts.sans, color: colors.muted, fontSize: fixed(11) },
   era: { marginTop: 16, backgroundColor: colors.navy, borderRadius: 22, padding: space.md, overflow: 'hidden', justifyContent: 'flex-end' },
-  eraK: { color: '#F2C94C', fontFamily: fonts.sansBold, fontSize: fs(11), letterSpacing: 1.2 },
-  eraT: { color: '#fff', fontFamily: fonts.serif, fontSize: fs(18) },
-  eraS: { color: '#FFF6DA', fontFamily: fonts.sansMedium, fontSize: fs(11) },
+  eraK: { color: '#F2C94C', fontFamily: fonts.sansBold, fontSize: fixed(11), letterSpacing: 1.2 },
+  eraT: { color: '#fff', fontFamily: fonts.serif, fontSize: fixed(18) },
+  eraS: { color: '#FFF6DA', fontFamily: fonts.sansMedium, fontSize: fixed(11) },
   block: { marginTop: 14, flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: colors.navy, borderRadius: radius.lg, paddingHorizontal: space.md, paddingVertical: 8, borderBottomWidth: 4, borderBottomColor: '#0F2142', overflow: 'hidden' },
   crew: { width: 92, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' },
-  blockK: { color: colors.gold, fontFamily: fonts.sansBold, fontSize: fs(11), letterSpacing: 1.2 },
-  blockT: { color: '#fff', fontFamily: fonts.sansBold, fontSize: fs(13) },
+  blockK: { color: colors.gold, fontFamily: fonts.sansBold, fontSize: fixed(11), letterSpacing: 1.2 },
+  blockT: { color: '#fff', fontFamily: fonts.sansBold, fontSize: fixed(13) },
   label: { position: 'absolute' },
-  lvN: { fontFamily: fonts.sansBold, fontSize: fs(11), color: colors.gold, letterSpacing: 1 },
-  lvT: { fontFamily: fonts.sansBold, fontSize: fs(12), color: colors.navy },
-  lvS: { fontFamily: fonts.sans, fontSize: fs(11), color: colors.muted },
+  lvN: { fontFamily: fonts.sansBold, fontSize: fixed(11), color: colors.gold, letterSpacing: 1 },
+  lvT: { fontFamily: fonts.sansBold, fontSize: fixed(12), color: colors.navy },
+  lvS: { fontFamily: fonts.sans, fontSize: fixed(11), color: colors.muted },
   fab: { position: 'absolute', right: space.md, bottom: space.md, backgroundColor: colors.cobalt, borderRadius: 24, paddingVertical: 10, paddingHorizontal: 16, borderBottomWidth: 4, borderBottomColor: '#142C52' },
   fabT: { color: '#fff', fontFamily: fonts.sansBold, fontSize: fs(13) },
 });

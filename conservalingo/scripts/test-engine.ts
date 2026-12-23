@@ -193,7 +193,8 @@ assert.ok(writeOk(['Hello, I am Alice.'], "hello, i'm alice") && writeOk(['Good 
 assert.ok(writeOk(['Thank you, Ma\'am. Punctuality is respect.'], 'thank you maam punctuality is respct'));
 // Digitação × inglês: letra trocada que não forma outra palavra passa; trocar a palavra, o plural ou a pessoa do verbo, não.
 const wrong: [string, string][] = [['She is my sister, Sir.', 'He is my sister, Sir'], ['She works at the hospital.', 'She work at the hospital'], ['I like the books.', 'I like the book'], ['He bought a house.', 'He brought a house'],
-  ['The book is on the table.', 'The book is in the table'], ['I have an apple.', 'I have a apple'], ["I don't know him.", 'I know him'], ['This is my son, Sir.', 'This is my sun, Sir'], ['We live in the city.', 'We lived in the city']];
+  ['The book is on the table.', 'The book is in the table'], ['I have an apple.', 'I have a apple'], ["I don't know him.", 'I know him'], ['This is my son, Sir.', 'This is my sun, Sir'], ['We live in the city.', 'We lived in the city'],
+  ['My wife is a doctor.', 'My wine is a doctor'], ['Nice to meet you, Sir.', 'Nice to meat you, Sir'], ['Nice to meet you, Sir.', 'Mice to meet you, Sir']];
 wrong.forEach(([a, t]) => { assert.ok(!writeOk([a], t), `escrita aceitou ${t}`); assert.ok(!dictationOk(a, t), `ditado aceitou ${t}`); });
 const fine: [string, string, boolean][] = [["I don't know.", 'i dont know', true], ["I don't know.", 'I don’t know', false], ["I don't know.", 'I do not know', false], ["It's raining, isn't it?", 'its raining isnt it', true],
   ["We'll be there at eight o'clock.", 'well be there at eight oclock', true], ['Good morning, my friend.', 'Good mornin my friend', true], ['Good morning, my friend.', 'goodmorning my friend', true], ["My father's house is old.", 'my fathers house is old', true]];

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, View, ViewStyle, TextStyle, StyleProp } from 'react-native';
-import { FIXED, Text } from './Text';
-import { colors, fonts, radius, space, fs } from '../theme';
+import { Text } from './Text';
+import { colors, fixed, fonts, radius, space, fs } from '../theme';
 
 type Kind = 'primary' | 'gold' | 'ghost' | 'danger' | 'success';
 const SHADES: Record<Kind, { bg: string; edge: string; fg: string }> = {
@@ -21,7 +21,7 @@ export function Btn({ title, onPress, kind = 'primary', disabled, style }: {
     <Pressable accessibilityRole="button" onPress={onPress} disabled={disabled}>
       {({ pressed }) => (
         <View style={[s.btn, { backgroundColor: c.bg, borderBottomColor: c.edge, borderColor: kind === 'ghost' ? colors.line : c.bg }, pressed && { borderBottomWidth: 2, marginTop: 3, marginBottom: -3 }, style]}>
-          <Text {...FIXED} style={[s.btnText, { color: c.fg }]}>{title}</Text>
+          <Text style={[s.btnText, { color: c.fg }]}>{title}</Text>
         </View>
       )}
     </Pressable>
@@ -90,7 +90,7 @@ const s = StyleSheet.create({
   topBar: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: space.md, paddingVertical: 10 },
   topTitle: { flex: 1, fontFamily: fonts.serif, fontSize: fs(16), lineHeight: fs(16) * 1.25, color: colors.navy },
   btn: { paddingVertical: 15, paddingHorizontal: space.lg, borderRadius: radius.lg, alignItems: 'center', borderWidth: 2, borderBottomWidth: 5 },
-  btnText: { fontFamily: fonts.sansBold, fontSize: fs(15), letterSpacing: 0.8, textTransform: 'uppercase', textAlign: 'center' },
+  btnText: { fontFamily: fonts.sansBold, fontSize: fixed(15), letterSpacing: 0.8, textTransform: 'uppercase', textAlign: 'center' },
   card: { backgroundColor: colors.card, borderRadius: radius.lg, padding: space.md, borderWidth: 2, borderColor: colors.line, borderBottomWidth: 4 },
   h1: { fontFamily: fonts.serif, fontSize: fs(22), color: colors.navy },
   p: { fontFamily: fonts.sans, fontSize: fs(15), color: colors.ink, lineHeight: fs(15) * 1.45 },

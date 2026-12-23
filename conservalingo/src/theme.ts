@@ -1,4 +1,4 @@
-import { Dimensions } from 'react-native';
+import { Dimensions, PixelRatio } from 'react-native';
 
 // Heritage & Classic UI — paleta oficial do handoff.
 export const colors = {
@@ -32,9 +32,13 @@ export const fonts = {
 export const radius = { sm: 8, md: 12, lg: 18 } as const;
 export const space = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32 } as const;
 
-// Escala tipográfica para leitura confortável em telas de ~6" (+30%, mínimo 14). Com menos de 360 pontos de largura (aparelho
-// pequeno ou "zoom da tela" do Android no máximo), a letra acompanha a largura e a página mantém a mesma forma.
+// Letras: 30% maiores que o padrão (mínimo 14), para ler com conforto em telas de ~6".
+// - Com menos de 360 pontos de largura (aparelho pequeno ou "zoom da tela" no máximo), a letra acompanha a largura e a página mantém a forma.
+// - O aumento de letra do celular vale até 15%: daí em diante palavras se partiam e rótulos ficavam cortados.
 const { width, height } = Dimensions.get('window');
 const FIT = Math.min(1, (Math.min(width, height) || 360) / 360);
-export const FONT_SCALE = 1.3 * FIT;
-export const fs = (n: number) => Math.max(14 * FIT, Math.round(n * FONT_SCALE));
+const ZOOM = Math.min(1.15, Math.max(1, PixelRatio.getFontScale() || 1));
+/** Para lugares de tamanho fixo (botões, abas, trilha, capas): não cresce com a letra do celular. */
+export const fixed = (n: number) => Math.max(14 * FIT, Math.round(n * 1.3 * FIT));
+/** Tamanho normal de letra do app. */
+export const fs = (n: number) => Math.round(fixed(n) * ZOOM);

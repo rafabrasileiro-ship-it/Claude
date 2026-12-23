@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
-import { FIXED, Text } from '../components/Text';
-import { colors, fonts, radius, space, fs } from '../theme';
+import { Text } from '../components/Text';
+import { colors, fixed, fonts, radius, space, fs } from '../theme';
 import { Btn, Card, H1, P, ProgressBar } from '../components/ui';
 import Portrait from '../art/Portrait';
 import Stage from '../art/Stage';
@@ -72,8 +72,8 @@ export default function LevelScreen({ levelId, onStart, onBack, onOpenLevel }: {
           <TrailNode icon={icon} state={st} gold={gold} onPress={onPress} label={`${title}: ${sub}`} startText={it.kind === 'chest' ? 'ABRIR' : 'COMEÇAR'} />
         </View>
         <View pointerEvents="none" style={[s.label, { top: NODE_TOP - 2, width: labelW }, leftLabel ? { right: '50%', marginRight: -x + NODE / 2 + 10, alignItems: 'flex-end' } : { left: '50%', marginLeft: x + NODE / 2 + 10 }]}>
-          <Text {...FIXED} style={[s.nT, leftLabel && { textAlign: 'right' }]} numberOfLines={3}>{title}</Text>
-          <Text {...FIXED} style={[s.nS, leftLabel && { textAlign: 'right' }]} numberOfLines={2}>{sub}</Text>
+          <Text style={[s.nT, leftLabel && { textAlign: 'right' }]} numberOfLines={3}>{title}</Text>
+          <Text style={[s.nS, leftLabel && { textAlign: 'right' }]} numberOfLines={2}>{sub}</Text>
         </View>
       </View>
     );
@@ -124,8 +124,8 @@ const s = StyleSheet.create({
   castChip: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: colors.navySoft, borderRadius: 20, paddingRight: 10 },
   castT: { fontFamily: fonts.sansMedium, fontSize: fs(12), color: colors.navy },
   label: { position: 'absolute' },
-  nT: { fontFamily: fonts.sansBold, fontSize: fs(13), color: colors.navy },
-  nS: { fontFamily: fonts.sans, fontSize: fs(11), color: colors.muted },
+  nT: { fontFamily: fonts.sansBold, fontSize: fixed(13), color: colors.navy },
+  nS: { fontFamily: fonts.sans, fontSize: fixed(11), color: colors.muted },
   doneT: { fontFamily: fonts.sansBold, fontSize: fs(15), color: colors.olive, textAlign: 'center' },
   toast: { backgroundColor: colors.olive, borderRadius: radius.md, padding: space.md },
   toastT: { color: '#fff', fontFamily: fonts.sansBold, fontSize: fs(15) },

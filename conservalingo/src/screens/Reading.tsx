@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { FIXED, Text } from '../components/Text';
-import { colors, fonts, fs, radius, space } from '../theme';
+import { Text } from '../components/Text';
+import { colors, fixed, fonts, fs, radius, space } from '../theme';
 import { Btn, Card, H1, P, ProgressBar, TopBar } from '../components/ui';
 import { useDialogue } from '../components/Dialogue';
 import { SlowToggle } from '../components/SlowToggle';
@@ -22,7 +22,7 @@ import type { Exercise, ReadingText } from '../types';
 
 const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1'];
 /** Letra da capa conforme a palavra mais longa do título, para nenhuma palavra quebrar no meio. */
-const titleSize = (t: string) => { const n = Math.max(...t.split(/\s+/).map((w) => w.length)); return n >= 10 ? 17 : n >= 8 ? 18 : fs(15); };
+const titleSize = (t: string) => { const n = Math.max(...t.split(/\s+/).map((w) => w.length)); return n >= 10 ? 17 : n >= 8 ? 18 : fixed(15); };
 const COVERS = [['#1F3F77', '#132A52'], ['#8E2A33', '#611820'], ['#2B6B43', '#184329'], ['#6B4380', '#482A58'], ['#8A5A1C', '#5F3C0E'], ['#1F6B75', '#11464D']];
 
 /** Biblioteca Clássica: textos curtos que atravessaram os séculos, lidos em voz alta por um personagem, frase a frase. */
@@ -58,8 +58,8 @@ export default function Reading({ onExit }: { onExit: () => void }) {
                       <View style={[s.cover, { backgroundColor: bg, borderLeftColor: edge }, pressed && { transform: [{ translateY: -4 }] }]}>
                         <View style={s.frame}>
                           <View style={s.coverTop}><Text style={{ fontSize: fs(24) }}>{r.icon}</Text><Text style={s.cefr}>{CEFR[r.level - 1]}</Text></View>
-                          <Text {...FIXED} style={[s.coverT, { fontSize: titleSize(r.title), lineHeight: titleSize(r.title) * 1.2 }]} numberOfLines={4}>{r.title}</Text>
-                          <Text {...FIXED} style={s.coverA} numberOfLines={2}>{r.author}</Text>
+                          <Text style={[s.coverT, { fontSize: titleSize(r.title), lineHeight: titleSize(r.title) * 1.2 }]} numberOfLines={4}>{r.title}</Text>
+                          <Text style={s.coverA} numberOfLines={2}>{r.author}</Text>
                           <Text style={s.coverS}>{st ? '⭐'.repeat(st) : ok ? 'Abrir ›' : `🔒 ${r.cost} 🪙`}</Text>
                         </View>
                       </View>
@@ -195,8 +195,8 @@ const s = StyleSheet.create({
   frame: { flex: 1, borderWidth: 1.5, borderColor: '#E8C766AA', borderRadius: 4, padding: 9, gap: 3 },
   coverTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
   cefr: { fontFamily: fonts.sansBold, fontSize: fs(11), color: '#F3DDA0' },
-  coverT: { fontFamily: fonts.serif, fontSize: fs(15), lineHeight: fs(15) * 1.2, color: '#FBEFCB' },
-  coverA: { fontFamily: fonts.sans, fontSize: fs(11), color: '#FFFFFFCC', flex: 1 },
+  coverT: { fontFamily: fonts.serif, fontSize: fixed(15), lineHeight: fixed(15) * 1.2, color: '#FBEFCB' },
+  coverA: { fontFamily: fonts.sans, fontSize: fixed(11), color: '#FFFFFFCC', flex: 1 },
   coverS: { fontFamily: fonts.sansBold, fontSize: fs(12), color: '#F3DDA0' },
   shelf: { height: 12, backgroundColor: '#A8743C', borderTopLeftRadius: 3, borderTopRightRadius: 3 },
   shelfEdge: { height: 6, backgroundColor: '#7A4F22', borderBottomLeftRadius: 4, borderBottomRightRadius: 4 },

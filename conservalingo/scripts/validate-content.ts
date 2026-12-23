@@ -168,7 +168,7 @@ const scan = (dir: string) => readdirSync(dir, { withFileTypes: true }).forEach(
   }
 });
 scan(join(__dirname, '../src'));
-if (nativeText.length) err(`use o Text/TextInput de src/components/Text.tsx (limita a letra ampliada do celular): ${nativeText.join(', ')}`);
+if (nativeText.length) err(`use o Text/TextInput de src/components/Text.tsx (a letra ampliada do celular é calculada em theme.ts): ${nativeText.join(', ')}`);
 if (fresh.size) err(`caractere(s) novo(s) fora das letras do app: ${[...fresh].join(' ')} — rode scripts/subset-fonts.py`);
 
 if (readFileSync(join(__dirname, '../src/data/vocab.json'), 'utf8') !== vocabulary()) err('src/data/vocab.json desatualizado — rode npx tsx scripts/build-vocab.ts');
