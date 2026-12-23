@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as Sharing from 'expo-sharing';
 import { captureRef } from 'react-native-view-shot';
-import { Modal, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Modal, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { colors, fonts, fs, space } from '../theme';
 import { Btn } from '../components/ui';
@@ -10,6 +10,8 @@ import Portrait from '../art/Portrait';
 import Confetti from '../art/Confetti';
 import { avatarOf } from '../art/looks';
 import { curriculum } from '../engine/content';
+import { useStore } from '../store';
+import { leaveField } from '../components/useTyping';
 import type { Profile } from '../types';
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V'];
@@ -31,10 +33,27 @@ export default function Diploma({ era, profile, onClose }: { era: number; profil
       await Sharing.shareAsync(uri, { mimeType: 'image/png', dialogTitle: 'Compartilhar o diploma' });
     } catch { setCanShare(false); } // volta a sugerir a captura de tela
   };
+  // Perfil infantil: a janela de enviar (WhatsApp, e-mail…) só abre com o PIN da família.
+  const { state } = useStore(); const locked = profile.isChild; const [ask, setAsk] = useState(false); const [pin, setPin] = useState(''); const [wrong, setWrong] = useState(false);
+  const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const askPin = () => { setAsk(true); scroll.current?.scrollTo({ y: 0, animated: false }); };
+  const typePin = (t: string) => {
+    const v = t.replace(/\D/g, '').slice(0, 4); setWrong(false); setPin(v.length < 4 ? v : '');
+    if (v.length < 4) return;
+    if (v !== state.parentPin) return setWrong(true);
+    leaveField(() => { setAsk(false); share(); });
+  };
   return (
     <Modal visible animationType="slide" onRequestClose={onClose} statusBarTranslucent navigationBarTranslucent>
       <SafeAreaProvider><SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: colors.navy }}>
-      <ScrollView style={{ backgroundColor: colors.ivory }} contentContainerStyle={s.pad}>
+      <ScrollView ref={scroll} style={{ backgroundColor: colors.ivory }} contentContainerStyle={s.pad} keyboardShouldPersistTaps="handled">
+        {ask && (/* no alto da tela, onde o teclado nunca cobre */
+          <View style={{ gap: space.sm }}>
+            <Text style={s.tip}>Chame um responsável: para enviar, é preciso o PIN da família.</Text>
+            <TextInput value={pin} onChangeText={typePin} keyboardType="number-pad" secureTextEntry autoFocus maxLength={4} placeholder="••••" placeholderTextColor={colors.muted} style={s.pin} accessibilityLabel="PIN da família" />
+            {wrong && <Text style={[s.tip, { color: colors.crimson }]}>PIN incorreto.</Text>}
+          </View>
+        )}
         <View ref={paper} collapsable={false} style={s.outer}>
           <View style={s.inner}>
             <Text style={s.brand}>TRUE LINGO</Text>
@@ -51,7 +70,8 @@ export default function Diploma({ era, profile, onClose }: { era: number; profil
           </View>
         </View>
         {last && <Text style={s.end}>Da primeira saudação ao último discurso: 130 níveis e 1.300 lições. A jornada está só começando.</Text>}
-        {canShare ? <Btn kind="gold" title="Compartilhar o diploma" onPress={share} /> : <Text style={s.tip}>Faça uma captura de tela para guardar ou enviar à família.</Text>}
+        {!ask && (canShare && (!locked || state.parentPin) ? <Btn kind="gold" title="Compartilhar o diploma" onPress={() => (locked ? askPin() : share())} />
+          : <Text style={s.tip}>{locked ? 'Mostre este diploma à sua família!' : 'Faça uma captura de tela para guardar ou enviar à família.'}</Text>)}
         <Btn title="Fechar" onPress={onClose} />
       </ScrollView>
       <Confetti />
@@ -72,5 +92,6 @@ const s = StyleSheet.create({
   sign: { fontFamily: fonts.serif, fontSize: fs(18), color: colors.navy },
   motto: { fontFamily: fonts.serifRegular, fontSize: fs(12), color: colors.gold },
   end: { fontFamily: fonts.serif, fontSize: fs(15), lineHeight: fs(15) * 1.5, color: colors.navy, textAlign: 'center' },
+  pin: { fontFamily: fonts.sansBold, fontSize: fs(22), letterSpacing: 12, textAlign: 'center', color: colors.navy, backgroundColor: colors.card, borderWidth: 2, borderColor: colors.line, borderRadius: 14, paddingVertical: 12 },
   tip: { fontFamily: fonts.sans, fontSize: fs(13), color: colors.muted, textAlign: 'center' },
 });

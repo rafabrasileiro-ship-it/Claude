@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ScrollView, Share, StyleSheet, Text, TextInput, View, Pressable } from 'react-native';
+import { Keyboard, ScrollView, Share, StyleSheet, Text, TextInput, View, Pressable } from 'react-native';
 import { colors, fonts, radius, space, fs } from '../theme';
 import { Btn, Card, H1, P } from '../components/ui';
 import { useStore } from '../store';
@@ -12,7 +12,7 @@ import { avatarOf } from '../art/looks';
 import { exportProfile, importProfile } from '../engine/backup';
 import { pruneCards } from '../engine/exercises';
 import { version as VERSION } from '../../package.json';
-import { useTyping } from '../components/useTyping';
+import { leaveField, useTyping } from '../components/useTyping';
 import type { Profile } from '../types';
 
 const GOALS = [1, 2, 3, 5];
@@ -45,10 +45,10 @@ export default function Family() {
     const hasPin = !!state.parentPin;
     const enter = () => {
       if (pin.length !== 4) return;
-      if (!hasPin) { setState((x) => ({ ...x, parentPin: pin })); setUnlocked(true); setMsg(''); }
-      else if (pin === state.parentPin) { setUnlocked(true); setMsg(''); }
-      else setMsg('PIN incorreto.');
-      setPin('');
+      const open = () => leaveField(() => { setUnlocked(true); setMsg(''); setPin(''); });
+      if (!hasPin) { setState((x) => ({ ...x, parentPin: pin })); open(); }
+      else if (pin === state.parentPin) open();
+      else { setMsg('PIN incorreto.'); setPin(''); }
     };
     return (
       <ScrollView contentContainerStyle={s.pad} keyboardShouldPersistTaps="handled">
@@ -66,6 +66,7 @@ export default function Family() {
   const add = () => {
     const n = name.trim();
     if (!n) return;
+    Keyboard.dismiss();
     const id = `p${Date.now()}`;
     setState((x) => ({ ...x, profiles: [...x.profiles, newProfile(id, n, WHO[who].child, WHO[who].sex, Number(age) || undefined)] }));
     setName(''); setAge('');
@@ -75,6 +76,7 @@ export default function Family() {
     Share.share({ title: `True Lingo: progresso de ${p.name}`, message: exportProfile(p) }).catch(() => setNote([false, 'Não foi possível abrir o compartilhamento.']));
   };
   const restore = () => {
+    Keyboard.dismiss();
     const read = importProfile(code); const p = read && pruneCards(read);
     if (!p) { setNote([false, 'Código incompleto ou alterado. Copie a mensagem inteira, começando por TL1.']); return; }
     setState((x) => {
@@ -141,7 +143,7 @@ export default function Family() {
         );
       })}
       <H1 style={{ fontSize: fs(18) }}>Adicionar alguém da família</H1>
-      <TextInput value={name} onChangeText={setName} placeholder="Nome" placeholderTextColor={colors.muted} style={s.inputText} />
+      <TextInput value={name} onChangeText={setName} placeholder="Nome" placeholderTextColor={colors.muted} autoCapitalize="words" autoCorrect={false} style={s.inputText} />
       <TextInput value={age} onChangeText={(t) => setAge(t.replace(/\D/g, '').slice(0, 2))} placeholder="Idade" placeholderTextColor={colors.muted} keyboardType="number-pad" style={s.inputText} />
       <View style={s.grid}>
         {WHO.map((w, i) => <Btn key={w.label} style={{ width: '48%' }} kind={who === i ? 'primary' : 'ghost'} title={w.label} onPress={() => setWho(i)} />)}

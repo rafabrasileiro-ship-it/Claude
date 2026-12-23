@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { colors, fonts, space, fs } from '../theme';
+import { colors, fonts, space, fs, HIDDEN } from '../theme';
 import Portrait from '../art/Portrait';
 import { people } from '../engine/content';
 import { voiceOf } from '../engine/levels';
@@ -63,7 +63,7 @@ export function Bubbles({ lines, play, onTap, onLayoutLine, hideText, me }: {
           <View key={i} onLayout={(e) => onLayoutLine?.(i, e.nativeEvent.layout.y)} style={[s.row, right && { flexDirection: 'row-reverse' }, upcoming && { opacity: 0.3 }]}>
             <View style={{ alignItems: 'center', width: 64 }}>
               <Portrait who={d.who === 'me' ? me ?? 'me-m1' : d.who} size={54} talking={speaking} live={speaking} ring={speaking ? colors.gold : '#fff'} />
-              <Text style={s.who} numberOfLines={1}>{people[d.who]?.name}</Text>
+              <Text style={s.who} numberOfLines={2}>{people[d.who]?.name}</Text>
             </View>
             <View style={[s.bubble, right && { backgroundColor: colors.navySoft }, speaking && { borderColor: colors.gold }]}>
               <Pressable onPress={() => onTap(i)} accessibilityRole="button" accessibilityLabel="Ouvir em inglês">
@@ -71,7 +71,7 @@ export function Bubbles({ lines, play, onTap, onLayoutLine, hideText, me }: {
                   {words.map((w, k) => {
                     const shown = !hideText && !upcoming && (cur === null || k <= cur);
                     const now = cur !== null && k === cur;
-                    return <Text key={k} style={[now && s.now, !shown && { color: 'transparent' }]}>{w}{k < words.length - 1 ? ' ' : ''}</Text>;
+                    return <Text key={k} style={[now && s.now, !shown && { color: HIDDEN }]}>{w}{k < words.length - 1 ? ' ' : ''}</Text>;
                   })}
                   {cur === null && !hideText && !upcoming ? ' 🔊' : ''}
                 </Text>

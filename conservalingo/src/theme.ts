@@ -16,12 +16,15 @@ export const colors = {
   goldSoft: '#F6EDD3',
 } as const;
 
+/** Texto presente, mas invisível. Não use 'transparent': no Android essa cor vale zero, é ignorada dentro de outro texto e a palavra aparece. */
+export const HIDDEN = '#FFFFFF01';
+
 export const fonts = {
-  serif: 'Merriweather_700Bold',
-  serifRegular: 'Merriweather_400Regular',
-  sans: 'Inter_400Regular',
-  sansMedium: 'Inter_500Medium',
-  sansBold: 'Inter_700Bold',
+  serif: 'TLSerifBold',
+  serifRegular: 'TLSerif',
+  sans: 'TLSans',
+  sansMedium: 'TLSansMedium',
+  sansBold: 'TLSansBold',
 } as const;
 
 export const radius = { sm: 8, md: 12, lg: 18 } as const;

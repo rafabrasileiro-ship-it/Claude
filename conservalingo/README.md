@@ -15,6 +15,9 @@ npm run typecheck
 ```
 
 O APK é compilado no GitHub Actions (`.github/workflows/build-conservalingo-apk.yml`) a cada push que mexe nesta pasta.
+Em seguida um robô (`.github/android/robo.py`) instala uma versão de teste em dois emuladores (Android 11 e 16), usa o app com
+toques reais e guarda as telas, o log e o som. A compilação só fica verde se o app não fechar, se as 155 coletâneas de voz abrirem,
+se a 🐢 sair mais lenta **e no mesmo tom** desde o primeiro toque, se o teclado não cobrir os botões e se o lembrete chegar.
 
 ## O que o app tem
 
@@ -30,6 +33,8 @@ O APK é compilado no GitHub Actions (`.github/workflows/build-conservalingo-apk
 | Caderno de Campo: blocos com a força da memória, fonemas e provérbios | `src/screens/Caderno.tsx` |
 | Repetição espaçada FSRS v4.5 | `src/engine/srs.ts` |
 | Ofensiva, missões, Cofre Diário, Ligas, Talentos de Ouro, Escudos, Diploma por Era | `src/engine/game.ts`, `Honra.tsx`, `Diploma.tsx` |
+| Lembrete diário opcional (avisa só nos dias sem estudo) | `src/components/Reminder.tsx`, `src/engine/reminder.ts`, `notify.ts` |
+| Diploma como imagem para compartilhar (em perfil infantil, só com o PIN da família) | `src/screens/Diploma.tsx` |
 | Painel Familiar: PIN, perfis, metas, microfone por perfil, cópia do progresso em texto | `src/screens/Family.tsx`, `src/engine/backup.ts` |
 | 24 personagens e o Tio Bento em vetor, com boca que acompanha a fala, trajes e 17 cenários | `src/art/` |
 | Esquema PostgreSQL/Supabase com RLS e carga inicial (opcional, o app funciona sem servidor) | `db/schema.sql`, `npm run seed:sql` |
@@ -57,6 +62,11 @@ O português usa a voz pt-BR do aparelho.
 - Conferir por reconhecimento de fala: `python scripts/verify-audio.py --new` (faster-whisper).
 - **iPhone**: o iOS não toca Ogg/Opus. Antes de compilar para iOS rode `npm run audio:ios`, que converte as vozes para AAC
   (no EAS Build isso é automático). Sem esse passo o app usa a voz em inglês do próprio iPhone.
+
+## Letras
+
+`assets/fonts/` traz Merriweather e Inter só com os caracteres usados (3,2 MB viraram 0,6 MB). Se um texto novo trouxer um
+caractere inédito, rode `python scripts/subset-fonts.py` (precisa de `fonttools`); `npm test` avisa quando faltar algum.
 
 ## Dialeto do inglês
 

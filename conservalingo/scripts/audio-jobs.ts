@@ -43,7 +43,7 @@ export function audioJobs(): Record<string, Job[]> {
     }
   }
   pronTips.forEach((t) => t.words.forEach(words));
-  earGroups.forEach((g) => g.pairs.forEach((p, i) => { const v = earVoice(g.id, i); add('ear', v, p[0]); add('ear', v, p[2]); }));
+  earGroups.forEach((g) => g.pairs.forEach((p, i) => { const v = earVoice(g.id, i, p[0], p[2]); add('ear', v, p[0]); add('ear', v, p[2]); }));
   radio.forEach((e) => e.lines.forEach((ln) => add(e.id, voiceOf(ln.who), ln.en)));
   wisdom.forEach((w) => add('wisdom', narrator(w.en), w.en));
   readings.forEach((r) => r.lines.forEach((l) => add('library', r.reader, lineText(l))));

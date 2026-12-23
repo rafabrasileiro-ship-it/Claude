@@ -1,18 +1,18 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Keyboard, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import type { Exercise } from '../types';
-import { colors, fonts, radius, space, fs } from '../theme';
+import { colors, fonts, radius, space, fs, HIDDEN } from '../theme';
 import { Btn, P } from './ui';
 import WordFeedback from './WordFeedback';
 import MatchView from './MatchView';
 import Speaker from './Speaker';
 import { Karaoke, useKaraoke } from './voice';
-import { useTyping } from './useTyping';
+import { ENGLISH_INPUT, useTyping } from './useTyping';
 import Bento from './Bento';
 import Portrait, { type Mood } from '../art/Portrait';
 import { say, stopSpeaking } from '../engine/audio';
 import { people } from '../engine/content';
-import { checkAnswer, compare } from '../engine/exercises';
+import { checkAnswer, compare, spelling } from '../engine/exercises';
 import { asrAvailable, listen } from '../engine/speech';
 import { bestMatch, cleanWord, scoreWords, tipById, type ScoredWord } from '../engine/pron';
 import { fx } from '../engine/fx';
@@ -76,6 +76,7 @@ export default function ExerciseView({ ex, onDone, onSpeakScore, onPairs, asrAll
   };
 
   const fix = useMemo(() => (checked === false && (isBank || ex.kind === 'write' || ex.kind === 'dictation') ? compare(ex, answerText) : null), [checked]);
+  const slip = useMemo(() => (checked ? spelling(ex, answerText) : null), [checked]);
   const speakable = ex.kind === 'speak' || ex.kind === 'roleplay';
   const target = ex.kind === 'roleplay' ? ex.answer : ex.speak ?? ex.answer;
 
@@ -212,7 +213,7 @@ export default function ExerciseView({ ex, onDone, onSpeakScore, onPairs, asrAll
           {sp.status === 'error' && asr && <P style={{ textAlign: 'center', color: colors.crimson }}>{sp.err === 'not-allowed' ? 'Permita o microfone para treinar a pronúncia.' : 'Não consegui ouvir. Fale mais perto do microfone e tente de novo.'}</P>}
           {!asr && <P style={{ textAlign: 'center', color: colors.muted }}>{asrAllowed ? 'Reconhecimento de fala indisponível neste aparelho.' : 'Microfone desligado no Painel Familiar.'} {talk ? 'Digite a resposta.' : 'Repita em voz alta e avalie você mesmo.'}</P>}
           {canType && checked === null && (
-            <TextInput value={typed} onChangeText={setTyped} placeholder="Digite sua resposta em inglês" placeholderTextColor={colors.muted} autoCapitalize="none" autoCorrect={false} returnKeyType="done" style={s.input} />
+            <TextInput value={typed} onChangeText={setTyped} placeholder="Digite sua resposta em inglês" placeholderTextColor={colors.muted} {...ENGLISH_INPUT} returnKeyType="done" style={s.input} />
           )}
           {talk && verdict && (
             <>
@@ -270,7 +271,7 @@ export default function ExerciseView({ ex, onDone, onSpeakScore, onPairs, asrAll
           : <Pressable onPress={tapQuestion} disabled={!tapQuestion} accessibilityRole="button" accessibilityLabel="Enunciado" style={{ gap: 6 }}>{body}</Pressable>}
 
         {ex.kind === 'dictation' || ex.kind === 'write' ? (
-          <TextInput value={typed} onChangeText={setTyped} editable={checked === null} placeholder={ex.kind === 'write' ? 'Escreva em inglês' : 'Escreva o que você ouviu'} placeholderTextColor={colors.muted} autoCapitalize="none" autoCorrect={false}
+          <TextInput value={typed} onChangeText={setTyped} editable={checked === null} placeholder={ex.kind === 'write' ? 'Escreva em inglês' : 'Escreva o que você ouviu'} placeholderTextColor={colors.muted} {...ENGLISH_INPUT}
             multiline returnKeyType="done" submitBehavior="blurAndSubmit" onSubmitEditing={check} style={[s.input, checked !== null && { borderColor: checked ? colors.olive : colors.crimson }]} />
         ) : isBank ? (
           <>
@@ -288,7 +289,7 @@ export default function ExerciseView({ ex, onDone, onSpeakScore, onPairs, asrAll
                 return (
                   <Pressable key={i} disabled={used || checked !== null} onPress={() => setBuilt([...built, i])}
                     accessibilityRole="button" accessibilityState={{ disabled: used || checked !== null }} style={[s.chip, used && s.used]}>
-                    <Text style={[s.chipText, used && { color: 'transparent' }]}>{w}</Text>
+                    <Text style={[s.chipText, used && { color: HIDDEN }]}>{w}</Text>
                   </Pressable>
                 );
               })}
@@ -320,6 +321,7 @@ export default function ExerciseView({ ex, onDone, onSpeakScore, onPairs, asrAll
             <Text style={[s.fbTitle, { flex: 1, color: checked ? colors.olive : colors.crimson }]}>{checked ? cheer : '🧭 Ajuste de Rota'}</Text>
             {!checked && shields && <Text style={s.lost} accessibilityLabel="Menos um escudo">−1 🛡️</Text>}
           </View>
+          {slip && <P style={{ color: colors.ink }}>✍️ Só um detalhe de grafia: {slip.map((x, i) => <Text key={i} style={[{ fontFamily: fonts.sansBold }, !x.ok && s.miss]}>{x.w}{i < slip.length - 1 ? ' ' : ''}</Text>)}</P>}
           {checked && ex.meaning ? <P style={{ color: colors.olive }}>{ex.meaning}</P> : null}
           {!checked && (
             <>

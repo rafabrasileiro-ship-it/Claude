@@ -14,6 +14,7 @@ import { LEVELS, levelDone } from '../engine/levels';
 import Diploma from './Diploma';
 import { ANCHORS } from '../engine/pnl';
 import { fx } from '../engine/fx';
+import { leaveField } from '../components/useTyping';
 
 export default function Honra({ onOpenCast }: { onOpenCast: () => void }) {
   const { profile, updateProfile } = useStore();
@@ -85,9 +86,9 @@ export default function Honra({ onOpenCast }: { onOpenCast: () => void }) {
         <Text style={s.anchor}>⚓ {profile.anchor || 'Ainda não escolhida'}</Text>
         {editing ? (
           <>
-            {ANCHORS.map((a) => <Btn key={a} kind="ghost" title={a} onPress={() => { updateProfile((p) => ({ ...p, anchor: a })); setEditing(false); }} />)}
+            {ANCHORS.map((a) => <Btn key={a} kind="ghost" title={a} onPress={() => { updateProfile((p) => ({ ...p, anchor: a })); leaveField(() => setEditing(false)); }} />)}
             <TextInput value={custom} onChangeText={setCustom} placeholder="Escreva a sua" style={s.input} maxLength={60} />
-            <Btn kind="gold" title="Salvar" disabled={!custom.trim()} onPress={() => { updateProfile((p) => ({ ...p, anchor: custom.trim() })); setCustom(''); setEditing(false); }} />
+            <Btn kind="gold" title="Salvar" disabled={!custom.trim()} onPress={() => { updateProfile((p) => ({ ...p, anchor: custom.trim() })); leaveField(() => { setCustom(''); setEditing(false); }); }} />
           </>
         ) : <Pressable onPress={() => setEditing(true)}><Text style={{ color: '#B8C4D8', fontFamily: fonts.sansMedium }}>Alterar frase</Text></Pressable>}
       </Card>

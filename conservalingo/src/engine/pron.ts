@@ -1,3 +1,4 @@
+import vocab from '../data/vocab.json';
 import { people, pronTips, type PronTip } from './content';
 import type { PhonEntry, Profile } from '../types';
 
@@ -142,18 +143,39 @@ export function bestMatch(heard: string, accept: string[]) {
   return best;
 }
 
-/** Ditado: não cobra acento, maiúscula nem pontuação; aceita algarismos e 1 erro de digitação em frases longas. */
+/** Texto digitado sem acento, maiúscula nem pontuação (só o apóstrofo fica). */
+const plain = (t: string) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘`´]/g, "'").replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim();
+const bare = (t: string) => plain(t).replace(/'/g, '');
+let vocabulary: Set<string> | null = null;
+const isWord = (w: string) => (vocabulary ??= new Set(vocab.words.split(' '))).has(w);
+/**
+ * Um único erro de digitação: uma letra trocada, a mais ou a menos, que não forma outra palavra ("mornin", "respct").
+ * "He" por "She" ou "work" por "works" não é digitação, é inglês: conta como erro.
+ */
+function typo(model: string, given: string, least = 10) {
+  if (model.length < least || lev(model, given) !== 1) return false;
+  const a = model.split(' '); const b = given.split(' ');
+  if (a.length !== b.length) return a.join('') === b.join(''); // só um espaço a mais ou a menos
+  const i = a.findIndex((w, k) => w !== b[k]); const m = a[i].replace(/'/g, ''); const w = b[i].replace(/'/g, '');
+  return m.length > 2 && !isWord(w) && ![`${m}s`, `${m}d`, m.replace(/[sd]$/, '')].includes(w);
+}
+
+/** Ditado: não cobra acento, maiúscula nem pontuação; aceita algarismos, apóstrofo esquecido e 1 erro de digitação em frases longas. */
 export function dictationOk(answer: string, given: string) {
-  const plain = (t: string) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘`´]/g, "'").replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim();
   const a = plain(answer); const g = plain(given);
-  return a === g || (a.length >= 12 && lev(a, g) <= 1) || (/\d/.test(g) && expand(answer) === expand(given));
+  return a === g || bare(answer) === bare(given) || typo(a, g, 12) || (/\d/.test(g) && expand(answer) === expand(given));
 }
 
 // ─────────────── Escrita / tradução livre ───────────────
-/** Tradução escrita: aceita qualquer resposta da lista, contrações, maiúsculas e 1 erro de digitação em frases longas. */
+/** Tradução escrita: aceita qualquer resposta da lista, contrações, maiúsculas, apóstrofo esquecido e 1 erro de digitação em frases longas. */
 export function writeOk(accept: string[], given: string) {
   const g = expand(given);
-  return accept.some((a) => { const t = expand(a); return t === g || (t.length >= 10 && lev(t, g) <= 1); });
+  return accept.some((a) => { const t = expand(a); return t === g || bare(a) === bare(given) || typo(t, g); });
+}
+/** Resposta aceita, mas com um deslize de grafia (apóstrofo ou uma letra)? Então vale mostrar a forma certa. */
+export function slipped(accept: string[], given: string) {
+  if (accept.some((a) => plain(a) === plain(given))) return false;
+  return accept.some((a) => bare(a) === bare(given)) || !accept.some((a) => expand(a) === expand(given));
 }
 /** Dica com as primeiras letras: "Hello, I am Alice." → "H____, I a_ A____." */
 export function firstLetters(en: string) {

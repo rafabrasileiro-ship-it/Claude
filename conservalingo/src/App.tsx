@@ -4,12 +4,8 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
 // Importa só as variações usadas (o índice do pacote embute todas e infla o APK).
-import { Merriweather_400Regular } from '@expo-google-fonts/merriweather/400Regular';
-import { Merriweather_700Bold } from '@expo-google-fonts/merriweather/700Bold';
-import { Inter_400Regular } from '@expo-google-fonts/inter/400Regular';
-import { Inter_500Medium } from '@expo-google-fonts/inter/500Medium';
-import { Inter_700Bold } from '@expo-google-fonts/inter/700Bold';
 import { colors, fonts, fs } from './theme';
+import { fontFiles } from './fonts';
 import { StoreProvider, useStore } from './store';
 import Home from './screens/Home';
 import LevelScreen from './screens/Level';
@@ -141,7 +137,7 @@ function Shell() {
 if (process.env.EXPO_PUBLIC_SELFTEST === '1') Linking.getInitialURL().then((u) => { if (u?.includes('autoteste')) require('./engine/selfTest').run(); });
 
 export default function App() {
-  const [loaded] = useFonts({ Merriweather_400Regular, Merriweather_700Bold, Inter_400Regular, Inter_500Medium, Inter_700Bold });
+  const [loaded] = useFonts(fontFiles);
   if (!loaded) return null;
   return (
     <KeyboardAvoidingView behavior="padding" style={s.root}>

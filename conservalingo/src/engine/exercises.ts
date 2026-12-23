@@ -3,10 +3,10 @@ import { shuffle, pick } from './rng';
 import { curriculum, people, levelContent, pronTips, earGroups, type EarGroup } from './content';
 import { earVoice, narrator } from './voice';
 import { AVAILABLE, allItems, itemOf, lessonsDone, levelNumber, voiceOf, type Item } from './levels';
-import { dictationOk, firstLetters, weakWords, writeOk, tipFor } from './pron';
+import { dictationOk, firstLetters, slipped, weakWords, writeOk, tipFor } from './pron';
 import { dueKeys, weakestKeys } from './srs';
 
-const norm = (s: string) => s.toLowerCase().replace(/[.,!?;:"“”]/g, '').replace(/\s+/g, ' ').trim();
+const norm = (s: string) => s.toLowerCase().replace(/[’‘`´]/g, "'").replace(/[.,!?;:"“”]/g, '').replace(/\s+/g, ' ').trim();
 export const normalize = norm;
 export const tokens = (s: string) => s.replace(/([.,!?;:"“”])/g, '').split(/\s+/).filter(Boolean);
 const name = (who?: string) => (who ? people[who]?.name ?? '' : '');
@@ -316,7 +316,7 @@ export function flashDeck(p: Profile, rnd: () => number, size = 60): Flash[] {
 export interface EarRound { group: EarGroup; a: [string, string]; b: [string, string]; voice: string; heard: string }
 export function earRounds(rnd: () => number, count = 12, groupId?: string): EarRound[] {
   const pool = earGroups.filter((g) => !groupId || g.id === groupId).flatMap((g) => g.pairs.map((p, i) => ({ g, p, i })));
-  return pick(pool, count, rnd).map(({ g, p, i }) => ({ group: g, a: [p[0], p[1]], b: [p[2], p[3]], voice: earVoice(g.id, i), heard: rnd() < 0.5 ? p[0] : p[2] }));
+  return pick(pool, count, rnd).map(({ g, p, i }) => ({ group: g, a: [p[0], p[1]], b: [p[2], p[3]], voice: earVoice(g.id, i, p[0], p[2]), heard: rnd() < 0.5 ? p[0] : p[2] }));
 }
 
 // ─────────────── Teste de Nivelamento (busca adaptativa pelos blocos de níveis) ───────────────
@@ -358,6 +358,12 @@ export function checkAnswer(ex: Exercise, given: string): boolean {
   if (ex.kind === 'dictation') return dictationOk(ex.answer, given);
   if (ex.kind === 'write') return writeOk(ex.accept ?? [ex.answer], given);
   return norm(given) === norm(ex.answer);
+}
+/** Acertou, mas escorregou na grafia ("dont", "mornin")? Devolve a frase certa com o ponto de atenção marcado. */
+export function spelling(ex: Exercise, given: string): { w: string; ok: boolean }[] | null {
+  if (ex.kind !== 'write' && ex.kind !== 'dictation') return null;
+  if (!slipped(ex.accept ?? [ex.answer], given)) return null;
+  const words = compare(ex, given); return words.some((x) => !x.ok) ? words : null;
 }
 /** Compara a resposta do aluno com o modelo mais próximo e marca as palavras que faltaram (maior subsequência comum). */
 export function compare(ex: Exercise, given: string): { w: string; ok: boolean }[] {

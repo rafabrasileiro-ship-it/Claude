@@ -8,7 +8,7 @@ import Bento, { type BentoMood } from '../components/Bento';
 import Portrait from '../art/Portrait';
 import { AVATARS, avatarOf } from '../art/looks';
 import { AVAILABLE } from '../engine/levels';
-import { useTyping } from '../components/useTyping';
+import { leaveField, useTyping } from '../components/useTyping';
 
 const GOALS: [number, string, string][] = [[1, 'Tranquila', '1 lição, uns 5 minutos'], [2, 'Constante', '2 lições, uns 10 minutos'], [3, 'Firme', '3 lições, uns 15 minutos'], [5, 'Intensa', '5 lições, uns 25 minutos']];
 const FAMILY = ['ayrton', 'maria', 'miguel', 'alice', 'jose', 'liz', 'flavia', 'beto'];
@@ -65,7 +65,7 @@ export default function Onboarding({ onPlacement }: { onPlacement: () => void })
         {step === 1 && (
           <>
             {head('incentivador', 'Quem vai estudar?', 'Assim eu falo com você do jeito certo.')}
-            <TextInput value={name} onChangeText={setName} placeholder="Seu primeiro nome" placeholderTextColor={colors.muted} style={s.input} maxLength={20} autoCapitalize="words" />
+            <TextInput value={name} onChangeText={setName} placeholder="Seu primeiro nome" placeholderTextColor={colors.muted} style={s.input} maxLength={20} autoCapitalize="words" autoCorrect={false} />
             <View style={s.grid}>{WHO.map((w) => { const on = who?.sex === w.sex && who.child === w.child; return (
               <Pressable key={w.label} onPress={() => { setWho(w); setFace(null); }} style={[s.opt, { width: '48.4%', alignItems: 'center' }, on && s.optSel]} accessibilityRole="button" accessibilityState={{ selected: on }}>
                 <Text style={s.optT}>{w.label}</Text>
@@ -104,8 +104,8 @@ export default function Onboarding({ onPlacement }: { onPlacement: () => void })
       </ScrollView>
       <View style={[s.bar, typing && { paddingBottom: 12, paddingTop: 12 }]}>
         {step === 0 && <Btn title={known ? 'Continuar minha jornada' : 'Vamos começar'} onPress={() => setStep(1)} />}
-        {step === 1 && <Btn title="Continuar" disabled={!who || !name.trim()} onPress={() => setStep(2)} />}
-        {step === 2 && <Btn title={anchor ? 'Continuar' : 'Escolher depois'} kind={anchor ? 'primary' : 'ghost'} onPress={() => setStep(3)} />}
+        {step === 1 && <Btn title="Continuar" disabled={!who || !name.trim()} onPress={() => leaveField(() => setStep(2))} />}
+        {step === 2 && <Btn title={anchor ? 'Continuar' : 'Escolher depois'} kind={anchor ? 'primary' : 'ghost'} onPress={() => leaveField(() => setStep(3))} />}
         {step === 3 && <Btn title="Continuar" onPress={() => (known ? finish(false) : setStep(4))} />}
         {step > 0 && !typing && <Btn kind="ghost" title="Voltar" onPress={() => setStep(step - 1)} />}
       </View>

@@ -81,6 +81,8 @@ export async function run() {
   for (let l = 1; l <= 45; l++) for (let i = 1; i <= (l < 45 ? 10 : 7); i++) completed[`L${String(l).padStart(3, '0')}-${String(i).padStart(2, '0')}`] = 3;
   const srs: Profile['srs'] = {}; for (let l = 42; l <= 45; l++) for (let i = 1; i <= 6; i++) srs[`L${String(l).padStart(3, '0')}:c${i}`] = { s: 5, d: 5, last: now - 6 * 86400000, due: now - 86400000, reps: 3, lapses: 0 } as Profile['srs'][string];
   const p: Profile = { ...s.profiles[0], name: 'Rafael', sex: 'M', anchor: 'Honrar minha família', completed, srs, talents: 380, gold: 3, xp: 4200, asr: true };
-  await saveState({ ...s, profiles: [p], activeProfileId: p.id });
+  const era1 = Object.fromEntries(Object.entries(completed).filter(([k]) => Number(k.slice(1, 4)) <= 26));
+  const kid: Profile = { ...s.profiles[0], id: 'p2', name: 'Miguel', isChild: true, sex: 'M', age: 8, completed: era1, talents: 120, xp: 2600 };   // para testar o PIN no diploma do filho
+  await saveState({ ...s, profiles: [p, kid], activeProfileId: p.id });
   log('FIM');
 }

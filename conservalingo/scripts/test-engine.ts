@@ -4,7 +4,7 @@ import { PACK_DIR, readPack } from './pack-reader';
 import { curriculum, earGroups, levelContent, lineText, radio, readings, wisdom } from '../src/engine/content';
 import { AVAILABLE, LEVELS, allItems, currentLevel, isDone, lessonId, lessonUnlocked, levelDone, levelUnlocked, nextSlot } from '../src/engine/levels';
 import {
-  buildLesson, buildPairs, buildPhonPractice, buildPractice, cardExists, checkAnswer, compare, earRounds, exerciseForKey, flashDeck, interleave, knownChunks,
+  buildLesson, buildPairs, buildPhonPractice, buildPractice, cardExists, checkAnswer, compare, earRounds, exerciseForKey, flashDeck, interleave, knownChunks, spelling,
   placementBlock, placementNext, placementProbe, placementStart, placementSteps, pruneCards, roleplay, surgicalReview,
 } from '../src/engine/exercises';
 import { STATE_KEY, decodeState, encodeState, exportProfile, importProfile } from '../src/engine/backup';
@@ -16,7 +16,7 @@ import {
 } from '../src/engine/game';
 import { completeLesson } from '../src/engine/progress';
 import { REMINDER_HOURS, remindersFor } from '../src/engine/reminder';
-import { scoreWords, bestMatch, dictationOk, tipFor, writeOk, firstLetters, expand, recordPhon, weakWords } from '../src/engine/pron';
+import { scoreWords, bestMatch, dictationOk, slipped, tipFor, writeOk, firstLetters, expand, recordPhon, weakWords } from '../src/engine/pron';
 import type { AppState, Exercise, Profile } from '../src/types';
 
 const rnd = mulberry32(42);
@@ -191,6 +191,15 @@ assert.ok(dictationOk('Good morning, Sir.', 'good morning sir') && !dictationOk(
 assert.ok(dictationOk("I don't.", 'i don’t') && dictationOk('Hi, José!', 'hi jose') && dictationOk('I have two sons.', 'I have 2 sons') && !dictationOk('It is his.', 'it is this'));
 assert.ok(writeOk(['Hello, I am Alice.'], "hello, i'm alice") && writeOk(['Good morning, Ma\'am.'], 'good morning maam') && !writeOk(['Goodbye, Sir.'], 'good night sir'));
 assert.ok(writeOk(['Thank you, Ma\'am. Punctuality is respect.'], 'thank you maam punctuality is respct'));
+// Digitação × inglês: letra trocada que não forma outra palavra passa; trocar a palavra, o plural ou a pessoa do verbo, não.
+const wrong: [string, string][] = [['She is my sister, Sir.', 'He is my sister, Sir'], ['She works at the hospital.', 'She work at the hospital'], ['I like the books.', 'I like the book'], ['He bought a house.', 'He brought a house'],
+  ['The book is on the table.', 'The book is in the table'], ['I have an apple.', 'I have a apple'], ["I don't know him.", 'I know him'], ['This is my son, Sir.', 'This is my sun, Sir'], ['We live in the city.', 'We lived in the city']];
+wrong.forEach(([a, t]) => { assert.ok(!writeOk([a], t), `escrita aceitou ${t}`); assert.ok(!dictationOk(a, t), `ditado aceitou ${t}`); });
+const fine: [string, string, boolean][] = [["I don't know.", 'i dont know', true], ["I don't know.", 'I don’t know', false], ["I don't know.", 'I do not know', false], ["It's raining, isn't it?", 'its raining isnt it', true],
+  ["We'll be there at eight o'clock.", 'well be there at eight oclock', true], ['Good morning, my friend.', 'Good mornin my friend', true], ['Good morning, my friend.', 'goodmorning my friend', true], ["My father's house is old.", 'my fathers house is old', true]];
+fine.forEach(([a, t, slip]) => { assert.ok(writeOk([a], t), `escrita recusou ${t}`); assert.equal(slipped([a], t), slip, `deslize em ${t}`); });
+const dont = { kind: 'write', answer: "I don't know.", accept: ["I don't know."], question: '' } as unknown as Parameters<typeof spelling>[0];
+assert.deepEqual(spelling(dont, 'i dont know')?.filter((x) => !x.ok).map((x) => x.w), ["don't"]); assert.equal(spelling(dont, 'I don’t know.'), null);
 assert.equal(firstLetters('Hello, I am Alice.'), 'H____, I a_ A____.');
 assert.equal(tipFor('truth').id, 'th_voiceless'); assert.equal(tipFor('school').id, 's_cluster'); assert.equal(tipFor("Ma'am").id, 'ae_sound'); assert.equal(tipFor('you').id, 'generic');
 

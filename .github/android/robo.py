@@ -74,6 +74,24 @@ def allow(wait=5):
     """Responde "sim" ao pedido de permissão do Android."""
     try: tap(re.compile("^(While using the app|Durante o uso do app|Allow|Permitir)$", re.I), wait=wait)
     except LookupError: say("  (sem pedido de permissão)")
+def chooser():
+    """A janela de compartilhar do Android está aberta?"""
+    return bool(re.search("Chooser|Resolver|intentresolver", sh("dumpsys activity activities | grep -E 'topResumedActivity|mResumedActivity'")))
+def future_text():
+    """Quantos pontos da tela têm a cor do texto das falas que ainda não foram ditas. Tem de ser quase zero: as palavras surgem com a voz."""
+    raw = adb("exec-out", "screencap", raw=True); w, h = struct.unpack("<II", raw[:8]); at = len(raw) - w * h * 4; n = 0
+    for y in range(h * 39 // 100, h * 79 // 100, 2):
+        row = raw[at + (y * w + 290) * 4:at + (y * w + 790) * 4]
+        for r, g, b in zip(row[0::4], row[1::4], row[2::4]):
+            if (177 <= r <= 181 and 186 <= g <= 190 and 197 <= b <= 201) or (182 <= r <= 186 and 190 <= g <= 194 and 200 <= b <= 204): n += 1
+    return n
+def guess():
+    """Responde qualquer coisa: toca na opção (ou palavra) mais próxima do VERIFICAR. Falso se não houver o que tocar."""
+    seen = nodes(); y = next((b[1] for t, b in seen if fold(t) == "verificar"), 0)
+    words = [b for t, b in seen if re.fullmatch(r"[A-Za-zÀ-ÿ'’ ,.!?]+", t) and fold(t) not in ("verificar", "enunciado", "ouvir", "ouvir devagar") and 500 < b[1] < y - 60]
+    if not words: return False
+    b = max(words, key=lambda b: b[1]); sh(f"input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}"); time.sleep(0.4)
+    tap(re.compile("^Verificar$", re.I)); tap(re.compile("^Continuar$", re.I)); time.sleep(0.8); return True
 def back(): sh("input keyevent 4"); time.sleep(0.9)
 def alive(): return bool(sh(f"pidof {PKG}").strip())
 def launch(*extra):
@@ -132,7 +150,7 @@ for k in ("window_animation_scale", "transition_animation_scale", "animator_dura
 sh("settings put system system_locales pt-BR"); sh("settings put secure show_ime_with_hard_keyboard 1"); time.sleep(3)
 say("Android", sh("getprop ro.build.version.release").strip(), "API", sh("getprop ro.build.version.sdk").strip(), sh("getprop ro.product.cpu.abilist").strip())
 say("instalação:", adb("install", "-r", "-g", APK, timeout=300).strip()[-60:])
-sh(f"pm revoke {PKG} android.permission.RECORD_AUDIO")
+for p in ("RECORD_AUDIO", "POST_NOTIFICATIONS"): sh(f"pm revoke {PKG} android.permission.{p}")   # o robô responde aos pedidos como uma pessoa
 adb("logcat", "-G", "8M"); adb("logcat", "-c")
 
 @step("primeira abertura e boas-vindas")
@@ -145,12 +163,13 @@ def _():
 @step("primeira lição com 🔊 e 🐢")
 def _():
     tap(re.compile("^Nível 1:")); shot("07-nivel"); tap(re.compile("Começar o nível", re.I), wait=5); shot("08-licao"); reach(re.compile("^Começar$", re.I)); tap("Começar")
-    for i in range(4):
-        s = [t for t, _ in nodes()]
-        if any(fold(t).startswith("devagar") for t in s): break
-        tap(re.compile("^(Entendi|Continuar)$", re.I))
-    tap("Devagar"); time.sleep(1.5); tap("Ouvir"); shot("09-exercicio")
-    b = find(re.compile("^Continuar$", re.I)); say("  botão CONTINUAR em y =", b[1], "a", b[3], "de 2160")
+    for i in range(12):
+        s = [fold(t) for t, _ in nodes()]
+        if any("devagar" in t for t in s): break
+        if "verificar" in s: guess()
+        else: tap(re.compile("^(Entendi|Continuar)$", re.I)); time.sleep(0.6)
+    tap(re.compile("devagar", re.I)); time.sleep(1.5); tap(re.compile("^(🔊 )?Ouvir$", re.I)); shot("09-exercicio"); guess_ok = guess(); say("  respondeu:", guess_ok); shot("09-depois")
+    b = find(re.compile("^(Continuar|Verificar)$", re.I)); say("  botão de baixo em y =", b[1], "a", b[3], "de 2160")
 
 @step("botão voltar do celular")
 def _():
@@ -185,7 +204,10 @@ def _():
 @step("diálogo do nível 45")
 def _():
     reach(re.compile("^Diálogo Familiar:")); tap(re.compile("^Diálogo Familiar:")); shot("25-dialogo"); reach(re.compile("^Começar$", re.I)); tap("Começar"); tap(re.compile("OUVIR$", re.I))
-    for i in range(6): shot(f"26-dialogo-{i}", 1.2)
+    early = []
+    for i in range(6): early.append(future_text()); shot(f"26-dialogo-{i}", 0.9)
+    say("  texto das próximas falas à vista (pontos):", early)
+    if max(early) > 400: raise RuntimeError(f"as próximas falas aparecem antes de serem ditas {early}")
     back()
 
 @step("exercício de escrita com o teclado aberto")
@@ -195,11 +217,8 @@ def _():
     for _ in range(6):   # passa pelos exercícios de montar a frase até chegar ao de escrever
         seen = nodes()
         if any(field.search(t) for t, _ in seen): break
-        y = next((b[1] for t, b in seen if fold(t) == "verificar"), 1500)
-        words = [b for t, b in seen if re.fullmatch(r"[A-Za-zÀ-ÿ'’]+[.,!?]?", t) and 500 < b[1] < y - 60]
-        if not words: scroll(500); continue
-        b = words[-1]; sh(f"input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}"); tap(re.compile("^Verificar$", re.I)); tap(re.compile("^Continuar$", re.I)); time.sleep(0.8)
-    shot("27-escrita"); tap(field); above_keyboard("27-escrita-teclado", re.compile("^Verificar$", re.I))
+        if not guess(): scroll(500)
+    shot("27-escrita"); tap(field); above_keyboard("27-escrita-teclado", re.compile("^Verificar$", re.I)); say("  tipo do teclado:", ", ".join(sorted(set(re.findall(r"inputType=0x\w+", sh("dumpsys input_method"))))))
     sh("input text hello%sthere"); shot("27-escrita-digitada"); tap(re.compile("^Verificar$", re.I)); shot("27-escrita-corrigida", 1.5)
     if keyboard() is not None: raise RuntimeError("o teclado ficou aberto sobre a correção")
     back()
@@ -209,15 +228,30 @@ def _():
     launch(); find("Praticar", wait=60)
     for t in ("Praticar", "Caderno", "Honra", "Família"): tap(re.compile(f"^{t}$")); shot(f"30-{fold(t)}", 1.5)
     tap(re.compile("^••••$")); above_keyboard("32-pin", re.compile("^Criar PIN$", re.I)); sh("input text 1234"); tap(re.compile("^Criar PIN$", re.I)); shot("32-familia", 1.5)
+    if keyboard() is not None: raise RuntimeError("o teclado continuou aberto depois de criar o PIN")
     tap(re.compile("^Praticar$")); tap(re.compile("Ouvido Afiado")); shot("31-ouvido"); back()
 
 @step("diploma: compartilhar a imagem")
 def _():
     tap(re.compile("^Honra$")); reach(re.compile("^Ver o diploma$", re.I), 14); tap(re.compile("^Ver o diploma$", re.I)); shot("33-diploma", 3)
     reach(re.compile("^Compartilhar o diploma$", re.I)); tap(re.compile("^Compartilhar o diploma$", re.I)); time.sleep(4); shot("34-compartilhar")
-    top = sh("dumpsys activity activities | grep -E 'topResumedActivity|mResumedActivity'"); say("  janela aberta:", " ".join(top.split())[:160])
-    if not re.search("Chooser|Resolver|intentresolver", top): raise RuntimeError("a janela de compartilhar não abriu")
+    if not chooser(): raise RuntimeError("a janela de compartilhar não abriu")
     back(); time.sleep(1); back()
+
+def family():
+    """Entra no Painel Familiar com o PIN criado antes e troca para o outro perfil."""
+    tap(re.compile("^Família$")); tap(re.compile("^••••$")); time.sleep(1); sh("input text 1234"); tap(re.compile("^Entrar$", re.I)); time.sleep(1)
+    reach(re.compile("^Usar este perfil$", re.I), 14); tap(re.compile("^Usar este perfil$", re.I)); time.sleep(1)
+
+@step("diploma do filho: só com o PIN da família")
+def _():
+    family(); find(re.compile("^Miguel: retrato")); tap(re.compile("^Honra$")); reach(re.compile("^Ver o diploma$", re.I), 14); tap(re.compile("^Ver o diploma$", re.I)); time.sleep(3)
+    reach(re.compile("^Compartilhar o diploma$", re.I)); tap(re.compile("^Compartilhar o diploma$", re.I)); find("Chame um responsável"); above_keyboard("35-pin-diploma", "PIN da família")
+    sh("input text 1111"); find("PIN incorreto"); shot("35-pin-errado")
+    if chooser(): raise RuntimeError("compartilhou com o PIN errado")
+    sh("input text 1234"); time.sleep(4); shot("35-pin-certo")
+    if not chooser(): raise RuntimeError("a janela de compartilhar não abriu com o PIN certo")
+    back(); time.sleep(1); back(); family(); find(re.compile("^Rafael: retrato"))
 
 @step("lembrete diário: o aviso chega na hora")
 def _():

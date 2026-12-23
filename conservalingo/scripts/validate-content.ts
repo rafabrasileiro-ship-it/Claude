@@ -2,6 +2,8 @@
  * Valida o seed contra o Handoff v4: elenco e famílias, 5 Eras × 26 níveis, cadência das 10 lições,
  * referências de cada passo, inglês americano e cobertura de áudio.  Uso: npx tsx scripts/validate-content.ts
  */
+import { readFileSync, readdirSync } from 'fs';
+import { join } from 'path';
 import characters from '../src/data/characters.json';
 import { curriculum, levelContent, lineText, people, pronTips, readings, wisdom } from '../src/engine/content';
 import { AVAILABLE, LEVELS, allowedSpeakers, itemOf } from '../src/engine/levels';
@@ -10,6 +12,7 @@ import { newProfile } from '../src/engine/game';
 import { mulberry32 } from '../src/engine/rng';
 import { audioJobs } from './audio-jobs';
 import { readPack } from './pack-reader';
+import { vocabulary } from './build-vocab';
 import type { LevelContent, Step } from '../src/types';
 
 const errs: string[] = [];
@@ -155,6 +158,16 @@ for (const [pack, jobs] of Object.entries(audioJobs())) {
   jobs.forEach(([v, t, k]) => { if (!have?.has(`${v}|${k ?? t}`)) missing.push(`${pack}: ${v}|${k ?? t}`); });
 }
 if (missing.length) err(`${missing.length} áudio(s) ausente(s), ex.: ${missing.slice(0, 3).join(' · ')} — rode scripts/generate-audio.py`);
+
+// ── Letras: as fontes do app só têm os caracteres usados quando foram recortadas (scripts/subset-fonts.py) ──
+const known = new Set(readFileSync(join(__dirname, 'font-chars.txt'), 'utf8')); const fresh = new Set<string>();
+const scan = (dir: string) => readdirSync(dir, { withFileTypes: true }).forEach((f) => {
+  if (f.isDirectory()) { if (f.name !== 'packs') scan(join(dir, f.name)); } else if (/\.(tsx?|json)$/.test(f.name)) for (const c of readFileSync(join(dir, f.name), 'utf8')) if (c >= ' ' && !known.has(c)) fresh.add(c);
+});
+scan(join(__dirname, '../src'));
+if (fresh.size) err(`caractere(s) novo(s) fora das letras do app: ${[...fresh].join(' ')} — rode scripts/subset-fonts.py`);
+
+if (readFileSync(join(__dirname, '../src/data/vocab.json'), 'utf8') !== vocabulary()) err('src/data/vocab.json desatualizado — rode npx tsx scripts/build-vocab.ts');
 
 if (errs.length) { console.error('✖ Falhas:\n - ' + errs.join('\n - ')); process.exit(1); }
 const avail = AVAILABLE.length;
