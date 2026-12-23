@@ -417,7 +417,7 @@ jose: One more store, and we pay for it with our own money. | Mais uma loja, e n
 ? What is the bank offering? | *Money for five stores | A new office | Five trucks
 ? How long did it take them to build what they have? | *Thirty years | Two years | Five years
 ? How many new stores does José want? | *One | Five | None
-H 🌷 O Preço de uma Flor | Holanda, inverno de 1637. O bulbo de certa tulipa chega a custar tanto quanto uma casa. Beatriz conta a história, e Arthur não acredita no que ouve.
+H 🌷 O Preço de uma Flor | Holanda, inverno de 1637. O bulbo de certa tulipa chega a custar tanto quanto uma casa. Beatriz conta a história como os panfletos da época contaram, e Arthur não acredita no que ouve.
 beatriz: Some people sold their animals and their tools to buy tulips. | Algumas pessoas venderam os animais e as ferramentas para comprar tulipas.
 arthur: Just for a flower? Why? | Só por uma flor? Por quê?
 beatriz: Because tomorrow someone else would pay even more for it. | Porque amanhã outra pessoa pagaria ainda mais por ela.

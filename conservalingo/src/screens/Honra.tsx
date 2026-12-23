@@ -32,9 +32,9 @@ export default function Honra({ onOpenCast }: { onOpenCast: () => void }) {
     updateProfile((p) => ({ ...p, talents: p.talents + m.reward, daily: { ...p.daily, claimed: [...p.daily.claimed, id] } }));
   };
 
-  if (diploma) return <Diploma era={diploma} profile={profile} onClose={() => setDiploma(null)} />;
   return (
     <ScrollView contentContainerStyle={s.pad}>
+      {diploma && <Diploma era={diploma} profile={profile} onClose={() => setDiploma(null)} />}
       <Pressable onPress={onOpenCast} style={s.card} accessibilityRole="button" accessibilityLabel="Retratos, trajes e personagens">
         <Portrait who={avatarOf(profile)} size={78} outfit={profile.outfit} mood="happy" ring={colors.gold} />
         <View style={{ flex: 1, gap: 2 }}>

@@ -4,3 +4,6 @@ dist/
 web-build/
 *.log
 __pycache__/
+# vozes para iOS: geradas por npm run audio:ios
+src/audio/clips-ios/
+src/audio/packs/*.ios.ts

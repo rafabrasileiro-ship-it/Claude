@@ -1,3 +1,4 @@
+import { Image, Platform } from 'react-native';
 import * as Speech from 'expo-speech';
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 import { PACKS, type Clip, type Pack } from '../audio/packs';
@@ -45,6 +46,8 @@ function clipFor(text: string, voice: Voice): Clip | undefined {
   for (const id of Object.keys(PACKS)) if (!loaded.has(id)) { const p = loadPack(id); const k = p && keys.find((x) => p[x]); if (k) return p![k]; }
   return undefined;
 }
+/** O iPhone não toca Ogg. Se o app foi compilado sem `npm run audio:ios`, lê a voz em inglês do aparelho em vez de ficar mudo. */
+const playable = (c?: Clip) => (c && Platform.OS === 'ios' && /\.ogg/.test(Image.resolveAssetSource(c[0])?.uri ?? '') ? undefined : c);
 /** Existe clipe pré-gravado para este texto em inglês? (evita ler português com voz inglesa) */
 export const hasClip = (text: string, voice: Voice = 'nf') => clipFor(text, voice) !== undefined;
 
@@ -93,7 +96,7 @@ function playClip(src: number, slow: boolean, fromMs = 0) {
 export function say(text: string, voice: Voice = narrator(text), slow = false) {
   try {
     stopAll();
-    const clip = clipFor(text, voice);
+    const clip = playable(clipFor(text, voice));
     if (clip) { playClip(clip[0], slow); setSpeaking(voice, clip[2] / (slow ? SLOW_RATE : 1) + 120); return; }
     const go = (id?: string) => speakDevice(text, 'en-US', slow, id);
     if (enVoice.id) go(enVoice.id);
@@ -137,7 +140,7 @@ export function sayTimed(text: string, voice: Voice, slow: boolean, onWord: (i: 
     if (i > last) { last = i; onWord(i); }
   };
   try {
-    const clip = clipFor(text, voice);
+    const clip = playable(clipFor(text, voice));
     if (clip) {
       const [src, ts, dur] = clip;
       const from = range ? Math.max(0, ts[range[0]] - 40) : 0;

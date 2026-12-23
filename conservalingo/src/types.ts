@@ -112,6 +112,7 @@ export interface Profile {
   vault: string;                     // dia do último Cofre Diário resgatado
   goal: number;                      // meta diária de lições (definida pelos pais)
   asr: boolean;                      // microfone / reconhecimento de fala liberado
+  content?: number;                  // versão do conteúdo a que os cartões correspondem (ver pruneCards)
   placed: number;                    // nível liberado pelo Teste de Nivelamento (0 = não fez)
   days: Record<string, number>;      // sessões concluídas por dia (calendário da Constância)
   radio: Record<string, number>;     // episódios ouvidos -> estrelas

@@ -1,8 +1,8 @@
 import type { Exercise, LevelContent, LessonSpec, PairItem, Profile, Step, Turn } from '../types';
 import { shuffle, pick } from './rng';
-import { people, levelContent, pronTips, earGroups, type EarGroup } from './content';
+import { curriculum, people, levelContent, pronTips, earGroups, type EarGroup } from './content';
 import { earVoice, narrator } from './voice';
-import { AVAILABLE, allItems, itemOf, lessonsDone, levelNumber, levelUnlocked, voiceOf, type Item } from './levels';
+import { AVAILABLE, allItems, itemOf, lessonsDone, levelNumber, voiceOf, type Item } from './levels';
 import { dictationOk, firstLetters, weakWords, writeOk, tipFor } from './pron';
 import { dueKeys, weakestKeys } from './srs';
 
@@ -183,14 +183,36 @@ export function exerciseForKey(key: string, rnd: () => number, id: string): Exer
 
 const graded = (e: Exercise) => e.kind !== 'learn' && e.kind !== 'note' && e.kind !== 'speak' && e.kind !== 'roleplay' && e.kind !== 'match';
 
-/** Intercalação: mistura o nível atual com itens de níveis anteriores já iniciados. */
+/** Este cartão ainda aponta para algo que existe no conteúdo atual? (só lacunas e perguntas de contexto têm chave de passo) */
+export function cardExists(key: string): boolean {
+  const m = /^(L\d{3})(?::(.+)|@q(\d+)|@(\d+)\.(\d+))$/.exec(key);
+  const lv = m && levelContent(m[1]);
+  if (!m || !lv) return false;
+  if (m[2]) return !!itemOf(lv, m[2]);
+  if (m[3]) return !!lv.listening.questions[Number(m[3])];
+  const kind = lv.lessons[Number(m[4]) - 1]?.steps[Number(m[5])]?.kind;
+  return kind === 'fill' || kind === 'context';
+}
+/** Depois de uma atualização do conteúdo, descarta os cartões que ficaram sem item correspondente. */
+export function pruneCards(p: Profile): Profile {
+  if (p.content === curriculum.version) return p;
+  return { ...p, content: curriculum.version, srs: Object.fromEntries(Object.entries(p.srs).filter(([k]) => cardExists(k))) };
+}
+
+/** Intercalação: mistura o nível atual com itens de níveis anteriores já iniciados (abre só os níveis sorteados). */
 export function interleave(lv: LevelContent, p: Profile, count: number, rnd: () => number): Exercise[] {
   const n = levelNumber(lv.id);
-  const prevLevels = AVAILABLE.filter((l) => l.n < n && lessonsDone(p, l.id) > 0).map((l) => levelContent(l.id)!).filter(Boolean);
-  const prevKeys = prevLevels.flatMap((x) => allItems(x).map((it) => itemKey(x.id, it.ref)));
-  const seenPrev = prevKeys.filter((k) => p.srs[k]);
-  const nPrev = prevKeys.length ? Math.floor(count / 2) : 0;
-  const fromPrev = pick(seenPrev.length >= nPrev ? seenPrev : prevKeys, nPrev, rnd);
+  const prev = AVAILABLE.filter((l) => l.n < n && lessonsDone(p, l.id) > 0);
+  const nPrev = prev.length ? Math.floor(count / 2) : 0;
+  const fromPrev: string[] = [];
+  for (const k of shuffle(Object.keys(p.srs).filter((x) => /^L\d{3}:/.test(x) && levelNumber(x.slice(0, 4)) < n), rnd)) {
+    if (fromPrev.length >= nPrev) break;
+    if (cardExists(k)) fromPrev.push(k);
+  }
+  if (fromPrev.length < nPrev) { // poucos cartões: completa com itens de alguns níveis já feitos
+    const more = pick(prev, 4, rnd).flatMap((l) => allItems(levelContent(l.id)!).map((it) => itemKey(l.id, it.ref))).filter((k) => !fromPrev.includes(k));
+    fromPrev.push(...pick(more, nPrev - fromPrev.length, rnd));
+  }
   const cur = allItems(lv).map((it) => itemKey(lv.id, it.ref));
   const seenCur = cur.filter((k) => p.srs[k]);
   const fromCur = pick(seenCur.length >= count - fromPrev.length ? seenCur : cur, count - fromPrev.length, rnd);
@@ -211,10 +233,12 @@ export function surgicalReview(lv: LevelContent, p: Profile, count: number, rnd:
   return shuffle(out, rnd);
 }
 
-/** Blocos já vistos (níveis começados), para os treinos livres. */
-export function knownChunks(p: Profile): { levelId: string; it: Item }[] {
-  const out = AVAILABLE.filter((l) => lessonsDone(p, l.id) > 0 || l.n < (p.placed ?? 0)).flatMap((l) => chunkPool(levelContent(l.id)!).map((it) => ({ levelId: l.id, it })));
-  return out.length >= 10 ? out : [...out, ...chunkPool(levelContent(AVAILABLE[0].id)!).filter((it) => !out.some((o) => o.it.ref === it.ref && o.levelId === AVAILABLE[0].id)).map((it) => ({ levelId: AVAILABLE[0].id, it }))];
+/** Blocos já vistos (níveis começados), para os treinos livres. Com muitos níveis feitos, sorteia alguns em vez de abrir todos. */
+export function knownChunks(p: Profile, rnd: () => number, max = 14): { levelId: string; it: Item }[] {
+  const known = AVAILABLE.filter((l) => lessonsDone(p, l.id) > 0 || l.n < (p.placed ?? 0));
+  const levels = known.length > max ? pick(known, max, rnd) : known;
+  if (!levels.length) levels.push(AVAILABLE[0]);
+  return levels.flatMap((l) => chunkPool(levelContent(l.id)!).map((it) => ({ levelId: l.id, it })));
 }
 const compact = (x: { it: Item }) => x.it.en.length <= 26 && x.it.pt.length <= 30;
 /** Os pares aparecem no fim do fundamento (blocos novos), no começo do diálogo e no começo da intercalação (com níveis anteriores). */
@@ -224,7 +248,7 @@ function lessonMatch(lv: LevelContent, slot: number, p: Profile, rnd: () => numb
   const taught = new Set((lv.lessons[0]?.steps ?? []).flatMap((s) => (s.kind === 'learn' ? [s.ref] : [])));
   let items = slot === 1 ? own.filter((x) => taught.has(x.it.ref)) : slot === 4 ? own.filter((x) => Number(x.it.ref.slice(1)) <= 7) : own;
   if (slot === 7) {
-    const prev = knownChunks(p).filter((x) => x.levelId < lv.id).filter(compact);
+    const prev = knownChunks(p, rnd, 4).filter((x) => x.levelId < lv.id).filter(compact);
     items = [...pick(items.filter(compact), 3, rnd), ...pick(prev, 2, rnd), ...pick(items, 5, rnd)];
   } else if (slot === 4) items = shuffle([...items.filter(compact)], rnd).concat(items);
   const ex = matchPairs(items, `${lv.id}@${slot}.pares`);
@@ -248,7 +272,7 @@ export function buildLesson(lv: LevelContent, slot: number, p: Profile, rnd: () 
 
 /** Treino de Revisão & Pronúncia: itens vencidos (FSRS) + palavras do Registro de Fonemas. Restaura 1 escudo. */
 export function buildPractice(p: Profile, rnd: () => number, now = Date.now()): Exercise[] {
-  const keys = dueKeys(p.srs, now, 8);
+  const keys = dueKeys(p.srs, now, 40).filter(cardExists).slice(0, 8);
   const out = keys.map((k, i) => exerciseForKey(k, rnd, `prc.${i}`)).filter(Boolean) as Exercise[];
   weakWords(p, 3).forEach((w, i) => out.push(wordSpeak(w.w, `prc.w${i}`)));
   return shuffle(out, rnd);
@@ -260,10 +284,10 @@ export function buildPhonPractice(p: Profile): Exercise[] {
 
 /** Pares: 4 rodadas com os blocos que você já viu (os mais esquecidos primeiro). */
 export function buildPairs(p: Profile, rnd: () => number, rounds = 4): Exercise[] {
-  const all = knownChunks(p).filter(compact);
-  const weak = weakestKeys(p.srs, (k) => /^L\d{3}:c\d+$/.test(k), rounds * 3);
-  const first = weak.map((k) => all.find((x) => `${x.levelId}:${x.it.ref}` === k)).filter(Boolean) as typeof all;
-  const pool = [...first, ...shuffle(all.filter((x) => !first.includes(x)), rnd)];
+  const all = knownChunks(p, rnd).filter(compact);
+  const weak = weakestKeys(p.srs, (k) => /^L\d{3}:c\d+$/.test(k), rounds * 3).filter(cardExists);
+  const first = weak.map((k) => ({ levelId: k.slice(0, 4), it: itemOf(levelContent(k.slice(0, 4))!, k.slice(5))! })).filter(compact);
+  const pool = [...first, ...shuffle(all.filter((x) => !first.some((f) => f.levelId === x.levelId && f.it.ref === x.it.ref)), rnd)];
   const out: Exercise[] = [];
   for (let r = 0; r < rounds && pool.length >= 4; r++) {
     const ex = matchPairs(shuffle(pool.splice(0, 5), rnd), `pares.${r}`);
@@ -275,7 +299,7 @@ export function buildPairs(p: Profile, rnd: () => number, rounds = 4): Exercise[
 /** Desafio Relâmpago: perguntas curtas em série (inglês → português e português → inglês), sem repetir até esgotar. */
 export interface Flash { en: string; pt: string; voice: string; toPt: boolean; options: string[]; answer: string; key: string }
 export function flashDeck(p: Profile, rnd: () => number, size = 60): Flash[] {
-  const all = knownChunks(p).filter((x) => x.it.en.length <= 34 && x.it.pt.length <= 40);
+  const all = knownChunks(p, rnd).filter((x) => x.it.en.length <= 34 && x.it.pt.length <= 40);
   const deck: Flash[] = [];
   while (deck.length < size && all.length >= 4) {
     for (const x of shuffle(all, rnd)) {
@@ -315,7 +339,19 @@ export function placementProbe(levels: number[], rnd: () => number, round: numbe
   out.push(listen(at(2), lineOf(at(2)), rnd, `nv${round}.2`));
   return out.map((e) => ({ ...e, srsKey: undefined }));
 }
-export const nextToTry = (p: Profile) => AVAILABLE.filter((l) => levelUnlocked(p, l.id)).length;
+/**
+ * Busca adaptativa: blocos < lo já dominados, bloco hi ainda difícil. Quando a busca fecha, uma rodada extra confirma
+ * o último bloco vencido, para que um chute de sorte não leve ninguém longe demais.
+ */
+export interface PlacementState { lo: number; hi: number; confirming: boolean; done: boolean }
+export const placementStart = (blocks: number): PlacementState => ({ lo: 0, hi: blocks, confirming: false, done: blocks === 0 });
+/** Bloco testado na rodada atual. */
+export const placementBlock = (s: PlacementState) => (s.confirming ? s.lo - 1 : Math.floor((s.lo + s.hi) / 2));
+export function placementNext(s: PlacementState, pass: boolean): PlacementState {
+  if (s.confirming) { const at = pass ? s.lo : s.lo - 1; return { lo: at, hi: at, confirming: false, done: true }; }
+  const mid = placementBlock(s); const lo = pass ? mid + 1 : s.lo; const hi = pass ? s.hi : mid;
+  return { lo, hi, confirming: lo >= hi && lo > 0, done: lo >= hi && lo === 0 };
+}
 
 export const isGraded = graded;
 export function checkAnswer(ex: Exercise, given: string): boolean {

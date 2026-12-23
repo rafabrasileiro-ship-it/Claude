@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import type { AppState, Profile } from './types';
 import { initialState, loadState, saveState } from './engine/storage';
+import { pruneCards } from './engine/exercises';
 import { regenShields, weekKey } from './engine/game';
 
 interface Store {
@@ -20,7 +21,7 @@ function live(p: Profile): Profile {
 export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [state, setStateRaw] = useState<AppState | null>(null);
 
-  useEffect(() => { loadState().then(setStateRaw); }, []);
+  useEffect(() => { loadState().then((s) => setStateRaw({ ...s, profiles: s.profiles.map(pruneCards) })); }, []);
 
   const setState = useCallback((fn: (s: AppState) => AppState) => {
     setStateRaw((prev) => {

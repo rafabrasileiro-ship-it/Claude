@@ -5,7 +5,7 @@ import { Btn, Card, H1, P, ProgressBar, TopBar } from '../components/ui';
 import ExerciseView from '../components/ExerciseView';
 import Bento from '../components/Bento';
 import { useStore } from '../store';
-import { placementProbe, placementSteps } from '../engine/exercises';
+import { placementBlock, placementNext, placementProbe, placementStart, placementSteps } from '../engine/exercises';
 import { levelDef } from '../engine/levels';
 import { mulberry32 } from '../engine/rng';
 import { stopSpeaking } from '../engine/audio';
@@ -22,30 +22,26 @@ export default function Placement({ onExit }: { onExit: () => void }) {
   const { profile, updateProfile } = useStore();
   const rnd = useMemo(() => mulberry32(Date.now() & 0xffffff), []);
   const steps = useMemo(placementSteps, []);
-  const range = useRef({ lo: 0, hi: steps.length }); // blocos < lo dominados; bloco hi ainda é difícil
+  const range = useRef(placementStart(steps.length));
   const [phase, setPhase] = useState<'intro' | 'run' | 'end'>('intro');
   const [round, setRound] = useState(0);
   const [queue, setQueue] = useState<Exercise[]>([]);
   const [i, setI] = useState(0);
   const tally = useRef({ ok: 0, no: 0 });
-  const confirming = useRef(false);
   const [asked, setAsked] = useState(0);
   const expected = (Math.ceil(Math.log2(steps.length + 1)) + 1) * 2.4;
   useEffect(() => () => stopSpeaking(), []);
 
   const probe = (n: number) => {
-    const { lo, hi } = range.current;
-    if (lo >= hi && (lo === 0 || confirming.current)) { setPhase('end'); fx('level'); return; }
-    confirming.current = lo >= hi;
+    if (range.current.done) { setPhase('end'); fx('level'); return; }
     tally.current = { ok: 0, no: 0 };
-    setQueue(placementProbe(steps[confirming.current ? lo - 1 : Math.floor((lo + hi) / 2)].levels, rnd, n)); setI(0); setRound(n);
+    setQueue(placementProbe(steps[placementBlock(range.current)].levels, rnd, n)); setI(0); setRound(n);
   };
   const answer = (ok: boolean) => {
     const t = tally.current; if (ok) t.ok++; else t.no++;
     setAsked((n) => n + 1);
     if (t.ok < 2 && t.no < 2 && i + 1 < queue.length) { setI(i + 1); return; }
-    const { lo, hi } = range.current; const mid = Math.floor((lo + hi) / 2); const pass = t.ok >= 2;
-    range.current = confirming.current ? (pass ? { lo, hi } : { lo: lo - 1, hi: lo - 1 }) : pass ? { lo: mid + 1, hi } : { lo, hi: mid };
+    range.current = placementNext(range.current, t.ok >= 2);
     probe(round + 1);
   };
 

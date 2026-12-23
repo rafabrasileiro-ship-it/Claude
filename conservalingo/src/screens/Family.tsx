@@ -10,6 +10,7 @@ import Bento from '../components/Bento';
 import Portrait from '../art/Portrait';
 import { avatarOf } from '../art/looks';
 import { exportProfile, importProfile } from '../engine/backup';
+import { pruneCards } from '../engine/exercises';
 import type { Profile } from '../types';
 
 const GOALS = [1, 2, 3, 5];
@@ -64,7 +65,7 @@ export default function Family() {
     Share.share({ title: `True Lingo: progresso de ${p.name}`, message: exportProfile(p) }).catch(() => setNote([false, 'Não foi possível abrir o compartilhamento.']));
   };
   const restore = () => {
-    const p = importProfile(code);
+    const read = importProfile(code); const p = read && pruneCards(read);
     if (!p) { setNote([false, 'Código incompleto ou alterado. Copie a mensagem inteira, começando por TL1.']); return; }
     setState((x) => {
       const same = x.profiles.some((q) => q.id === p.id && q.name === p.name);

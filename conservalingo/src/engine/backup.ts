@@ -1,4 +1,4 @@
-import type { Profile, SrsCard } from '../types';
+import type { AppState, Profile, SrsCard } from '../types';
 import { hash, migrateProfile } from './game';
 
 /**
@@ -49,11 +49,18 @@ export function unsqueeze(data: string): string {
 }
 
 const n2 = (x: number) => Math.round(x * 100) / 100;
-type Slim = Omit<Profile, 'srs'> & { srs: Record<string, number[]> };
+/** Cartões FSRS em forma curta ([estabilidade, dificuldade, último, vencimento, revisões, lapsos]): ocupa menos da metade. */
+export type Slim = Omit<Profile, 'srs'> & { srs: Record<string, number[]> };
+export const slim = (p: Profile): Slim => ({
+  ...p, srs: Object.fromEntries(Object.entries(p.srs).map(([k, c]) => [k, [n2(c.s), n2(c.d), Math.round(c.last / 6e4), Math.round(c.due / 6e4), c.reps, c.lapses]])),
+});
+/** Desfaz a forma curta (aceita também os cartões por extenso das versões anteriores). */
+export const unslim = (q: Slim | Profile): Profile => ({
+  ...q, srs: Object.fromEntries(Object.entries(q.srs ?? {}).map(([k, a]): [string, SrsCard] => [k, Array.isArray(a) ? { s: a[0], d: a[1], last: a[2] * 6e4, due: a[3] * 6e4, reps: a[4], lapses: a[5] } : a])),
+});
 
 export function exportProfile(p: Profile): string {
-  const srs = Object.fromEntries(Object.entries(p.srs).map(([k, c]) => [k, [n2(c.s), n2(c.d), Math.round(c.last / 6e4), Math.round(c.due / 6e4), c.reps, c.lapses]]));
-  const json = JSON.stringify({ ...p, srs }).replace(/[\u0080-\uffff]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
+  const json = JSON.stringify(slim(p)).replace(/[\u0080-\uffff]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
   const body = squeeze(json);
   return `TL1.${body.length.toString(36)}.${hash(body).toString(36)}.${body}`;
 }
@@ -66,7 +73,31 @@ export function importProfile(code: string): Profile | null {
     if (!m || hash(body).toString(36) !== m[2]) return null;
     const q = JSON.parse(unsqueeze(body)) as Slim;
     if (!q || typeof q.name !== 'string' || typeof q.completed !== 'object') return null;
-    const srs = Object.fromEntries(Object.entries(q.srs ?? {}).map(([k, a]): [string, SrsCard] => [k, { s: a[0], d: a[1], last: a[2] * 6e4, due: a[3] * 6e4, reps: a[4], lapses: a[5] }]));
-    return migrateProfile({ ...q, srs } as Profile);
+    return migrateProfile(unslim(q));
   } catch { return null; }
+}
+
+// ─────────────── Gravação no aparelho ───────────────
+export const STATE_KEY = 'conservalingo:state:v1';
+/** O Android recusa registros acima de ~2 MB: um progresso grande é gravado em partes. */
+const PART = 400_000;
+const partKey = (i: number) => `${STATE_KEY}:${i}`;
+
+/** Estado → texto(s) a gravar. O primeiro registro diz em quantas partes o progresso foi dividido. */
+export function encodeState(s: AppState, size = PART): [string, string][] {
+  const json = JSON.stringify({ ...s, profiles: s.profiles.map(slim) });
+  if (json.length <= size) return [[STATE_KEY, json]];
+  const n = Math.ceil(json.length / size);
+  return [[STATE_KEY, JSON.stringify({ parts: n, length: json.length })], ...Array.from({ length: n }, (_, i): [string, string] => [partKey(i), json.slice(i * size, (i + 1) * size)])];
+}
+export async function decodeState(get: (key: string) => Promise<string | null>): Promise<AppState | null> {
+  const raw = await get(STATE_KEY);
+  if (!raw) return null;
+  let s = JSON.parse(raw) as AppState & { parts?: number; length?: number };
+  if (s.parts) {
+    const all = (await Promise.all(Array.from({ length: s.parts }, (_, i) => get(partKey(i))))).join('');
+    if (all.length !== s.length) throw new Error('progresso incompleto');
+    s = JSON.parse(all);
+  }
+  return s.version === 1 && s.profiles?.length ? { ...s, profiles: s.profiles.map((p) => migrateProfile(unslim(p))) } : null;
 }

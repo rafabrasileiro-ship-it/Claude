@@ -12,7 +12,10 @@
     "validate": "tsx scripts/validate-content.ts",
     "seed:sql": "tsx scripts/build-seed-sql.ts",
     "test": "tsx scripts/validate-content.ts && tsx scripts/test-engine.ts",
-    "audio:jobs": "tsx scripts/audio-jobs.ts"
+    "lint:content": "tsx scripts/lint-content.ts",
+    "audio:jobs": "tsx scripts/audio-jobs.ts",
+    "audio:ios": "node scripts/ios-audio.mjs",
+    "eas-build-post-install": "node scripts/ios-audio.mjs --eas"
   },
   "dependencies": {
     "@expo-google-fonts/inter": "^0.4.2",

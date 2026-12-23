@@ -281,7 +281,7 @@ beto: Behind a false wall, in his daughter's bedroom. | Atrás de uma parede fal
 !ce Um dia, os soldados entraram. Seis pessoas correram para trás da parede. Complete o que cada uma dizia por dentro: “Be ___.” | *still | steel | stale | “Be still” = aquiete-se. “Steel” é aço.
 clara: The soldiers stayed there for two days, but they never found the wall. | Os soldados ficaram lá dois dias, mas nunca descobriram a parede.
 beto: They took the family away. The old man was eighty-four years old. | Eles levaram a família embora. O velho tinha oitenta e quatro anos.
-!m Ofereceram-lhe a liberdade em troca da promessa de não ajudar mais ninguém. O que ele respondeu? | *Se eu voltar para casa hoje, amanhã abro a porta a quem bater. | Prometo nunca mais ajudar ninguém. | Quero primeiro o meu relógio de volta. | Casper ten Boom morreu na prisão, dez dias depois.
+!m Ofereceram-lhe a liberdade em troca da promessa de não ajudar mais ninguém. O que ele respondeu? | *Se eu voltar para casa hoje, amanhã abro a porta a quem bater. | Prometo nunca mais ajudar ninguém. | Quero primeiro o meu relógio de volta. | Casper ten Boom morreu na prisão, dez dias depois. Quem conta é a filha dele, Corrie.
 gael: And the people behind the wall? | E as pessoas atrás da parede?
 clara: All six of them walked out alive. | Todas as seis saíram vivas.
 !de How many people did that wall save? | *Six | Two | Eighty-four | Hoje a casa é um museu. O velho Salmo continua verdadeiro.

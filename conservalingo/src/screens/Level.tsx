@@ -8,9 +8,10 @@ import { sceneFor } from '../art/Scene';
 import { Connector, NODE, OFFSETS, TrailNode, type NodeState } from '../components/Trail';
 import { useStore } from '../store';
 import { curriculum, levelContent, people } from '../engine/content';
-import { AVAILABLE, blockOf, eraOf, isDone, lessonId, lessonUnlocked, lessonsDone, levelDef, levelUnlocked, nextSlot } from '../engine/levels';
+import { AVAILABLE, LEVELS, blockOf, eraOf, isDone, lessonId, lessonUnlocked, lessonsDone, levelDef, levelDone, levelUnlocked, nextSlot } from '../engine/levels';
 import { hash } from '../engine/game';
 import { fx } from '../engine/fx';
+import Diploma from './Diploma';
 import type { LessonRef } from '../nav';
 
 const ROW = 124; const NODE_TOP = 44;
@@ -24,6 +25,7 @@ export const chestReward = (id: string) => 15 + (hash(id) % 26);
 export default function LevelScreen({ levelId, onStart, onBack, onOpenLevel }: { levelId: string; onStart: (r: LessonRef) => void; onBack: () => void; onOpenLevel: (id: string) => void }) {
   const { profile, updateProfile } = useStore();
   const [toast, setToast] = useState('');
+  const [diploma, setDiploma] = useState(false);
   const def = levelDef(levelId)!; const lv = levelContent(levelId)!;
   const era = eraOf(def); const block = blockOf(def);
   const done = lessonsDone(profile, levelId);
@@ -78,6 +80,7 @@ export default function LevelScreen({ levelId, onStart, onBack, onOpenLevel }: {
 
   return (
     <ScrollView contentContainerStyle={s.pad}>
+      {diploma && <Diploma era={era.era} profile={profile} onClose={() => setDiploma(false)} />}
       <Pressable onPress={onBack} hitSlop={12} accessibilityRole="button"><Text style={s.back}>← Trilha</Text></Pressable>
       <Stage scene={scene} cast={crew.slice(0, 3)} outfit={profile.outfit} caption={`NÍVEL ${def.n}`} ratio={1.9} />
       <Card style={{ gap: 6 }}>
@@ -100,6 +103,7 @@ export default function LevelScreen({ levelId, onStart, onBack, onOpenLevel }: {
           return (
             <View style={{ gap: space.sm }}>
               <Text style={s.doneT}>🏅 Nível concluído! Checkpoint de Honra superado.</Text>
+              {def.n === era.to && LEVELS.filter((l) => l.era === era.era).every((l) => levelDone(profile, l.id)) && <Btn kind="gold" title="🎓 Receber o Diploma de Honra" onPress={() => { fx('level'); setDiploma(true); }} />}
               {nx && levelUnlocked(profile, nx.id) && <Btn kind="success" title={`Ir para o Nível ${nx.n}`} onPress={() => onOpenLevel(nx.id)} />}
             </View>
           );

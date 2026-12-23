@@ -1,5 +1,6 @@
 import React from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Modal, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { colors, fonts, fs, space } from '../theme';
 import { Btn } from '../components/ui';
 import Bento from '../components/Bento';
@@ -19,9 +20,10 @@ const CAN = [
 ];
 /** Diploma de Honra: um por Era concluída (26 níveis, 260 lições). */
 export default function Diploma({ era, profile, onClose }: { era: number; profile: Profile; onClose: () => void }) {
-  const e = curriculum.eras[era - 1];
+  const e = curriculum.eras[era - 1]; const last = era === curriculum.eras.length;
   return (
-    <View style={{ flex: 1 }}>
+    <Modal visible animationType="slide" onRequestClose={onClose} statusBarTranslucent navigationBarTranslucent>
+      <SafeAreaProvider><SafeAreaView style={{ flex: 1, backgroundColor: colors.ivory }}>
       <ScrollView contentContainerStyle={s.pad}>
         <View style={s.outer}>
           <View style={s.inner}>
@@ -38,11 +40,13 @@ export default function Diploma({ era, profile, onClose }: { era: number; profil
             <Text style={s.motto}>“Soli Deo gloria”</Text>
           </View>
         </View>
+        {last && <Text style={s.end}>Da primeira saudação ao último discurso: 130 níveis e 1.300 lições. A jornada está só começando.</Text>}
         <Text style={s.tip}>Faça uma captura de tela para guardar ou enviar à família.</Text>
         <Btn title="Fechar" onPress={onClose} />
       </ScrollView>
       <Confetti />
-    </View>
+      </SafeAreaView></SafeAreaProvider>
+    </Modal>
   );
 }
 const s = StyleSheet.create({
@@ -57,5 +61,6 @@ const s = StyleSheet.create({
   body: { fontFamily: fonts.serifRegular, fontSize: fs(13), lineHeight: fs(13) * 1.6, color: colors.ink, textAlign: 'center' },
   sign: { fontFamily: fonts.serif, fontSize: fs(18), color: colors.navy },
   motto: { fontFamily: fonts.serifRegular, fontSize: fs(12), color: colors.gold },
+  end: { fontFamily: fonts.serif, fontSize: fs(15), lineHeight: fs(15) * 1.5, color: colors.navy, textAlign: 'center' },
   tip: { fontFamily: fonts.sans, fontSize: fs(13), color: colors.muted, textAlign: 'center' },
 });

@@ -7,6 +7,7 @@ import { LEVELS, blockOf, currentLevel, eraOf, lessonsDone, levelDone, levelUnlo
 import { activeStreak, dayKey, lessonsToday, vaultAvailable } from '../engine/game';
 import { dueKeys } from '../engine/srs';
 import { weakWords } from '../engine/pron';
+import { preload, say } from '../engine/audio';
 import { Connector, NODE, OFFSETS, TrailNode, type NodeState } from '../components/Trail';
 import { ProgressBar } from '../components/ui';
 import Bento from '../components/Bento';
@@ -18,7 +19,7 @@ import type { BlockDef, EraDef, LevelDef } from '../types';
 import type { LessonRef } from '../nav';
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V'];
-const H = { tip: 104, era: 164, block: 128, level: 142 };
+const H = { tip: 116, era: 164, block: 128, level: 142 };
 const ERA_SCENE: SceneId[] = ['rua', 'fazenda', 'escritorio', 'biblioteca', 'palco'];
 const NODE_TOP = 60; // espaço para o balão "COMEÇAR" acima do nó
 type Row =
@@ -58,6 +59,7 @@ export default function Home({ onOpenLevel, onStart }: { onOpenLevel: (levelId: 
   const { width } = useWindowDimensions();
   const half = (width - space.md * 2) / 2; // centro da trilha
   const [scrollY, setScrollY] = useState(0);
+  const [tipPt, setTipPt] = useState(false); // toque na Sabedoria do Dia: ouve em inglês e alterna a tradução
   const farFromCurrent = Math.abs(scrollY - (OFFS[curIndex] ?? 0)) > 500;
 
   const stateOf = (l: LevelDef): NodeState => {
@@ -69,10 +71,10 @@ export default function Home({ onOpenLevel, onStart }: { onOpenLevel: (levelId: 
   const render = ({ item }: { item: Row }) => {
     if (item.type === 'tip') {
       return (
-        <View style={[s.tip, { height: H.tip - 14 }]}>
-          <Text style={{ fontSize: fs(24) }}>📜</Text>
-          <Text style={s.tipText} numberOfLines={3}>“{tip.en}”{'\n'}<Text style={s.tipSrc}>{tip.source}</Text></Text>
-        </View>
+        <Pressable onPress={() => { preload('wisdom'); say(tip.en); setTipPt((v) => !v); }} style={[s.tip, { height: H.tip - 14 }]} accessibilityRole="button" accessibilityLabel={`Sabedoria do dia: ${tip.en}. Toque para ouvir e ver em português`}>
+          <Text style={{ fontSize: fs(24) }}>{tipPt ? '🔊' : '📜'}</Text>
+          <Text style={s.tipText} numberOfLines={4} adjustsFontSizeToFit minimumFontScale={0.8}>“{tipPt ? tip.pt : tip.en}”{'\n'}<Text style={s.tipSrc}>{tip.source}</Text></Text>
+        </Pressable>
       );
     }
     if (item.type === 'era') {

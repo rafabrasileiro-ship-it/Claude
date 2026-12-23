@@ -1,16 +1,22 @@
 import assert from 'node:assert/strict';
-import { levelContent, wisdom } from '../src/engine/content';
-import { AVAILABLE, LEVELS, currentLevel, isDone, lessonId, lessonUnlocked, levelDone, levelUnlocked, nextSlot } from '../src/engine/levels';
-import { buildLesson, buildPhonPractice, buildPractice, checkAnswer, exerciseForKey, interleave, surgicalReview } from '../src/engine/exercises';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { curriculum, earGroups, levelContent, lineText, radio, readings, wisdom } from '../src/engine/content';
+import { AVAILABLE, LEVELS, allItems, currentLevel, isDone, lessonId, lessonUnlocked, levelDone, levelUnlocked, nextSlot } from '../src/engine/levels';
+import {
+  buildLesson, buildPairs, buildPhonPractice, buildPractice, cardExists, checkAnswer, compare, earRounds, exerciseForKey, flashDeck, interleave, knownChunks,
+  placementBlock, placementNext, placementProbe, placementStart, placementSteps, pruneCards, roleplay, surgicalReview,
+} from '../src/engine/exercises';
+import { STATE_KEY, decodeState, encodeState, exportProfile, importProfile } from '../src/engine/backup';
 import { RETENTION, dueKeys, retrievability, review, weakestKeys, W } from '../src/engine/srs';
 import { mulberry32 } from '../src/engine/rng';
 import {
   newProfile, tierName, regenShields, touchStreak, activeStreak, dayKey, MAX_SHIELDS, SHIELD_REGEN_MS, stars, ensureDaily, bump, MISSIONS,
-  standings, settleLeague, TIERS, migrateProfile, claimVault, vaultAvailable, missionsAllDone, VAULT_TALENTS,
+  standings, settleLeague, TIERS, migrateProfile, claimVault, vaultAvailable, missionsAllDone, VAULT_TALENTS, markDay,
 } from '../src/engine/game';
 import { completeLesson } from '../src/engine/progress';
 import { scoreWords, bestMatch, dictationOk, tipFor, writeOk, firstLetters, expand, recordPhon, weakWords } from '../src/engine/pron';
-import type { Exercise, Profile } from '../src/types';
+import type { AppState, Exercise, Profile } from '../src/types';
 
 const rnd = mulberry32(42);
 const DAY = 86400000;
@@ -30,12 +36,16 @@ function checkExercise(e: Exercise, where: string) {
   if (e.kind === 'write') assert.ok(checkAnswer(e, e.answer) && writeOk(e.accept!, e.answer.toLowerCase()), `${where}: tradução correta recusada`);
   if (e.kind === 'dictation') assert.ok(checkAnswer(e, e.answer), `${where}: ditado correto recusado`);
   if (e.kind === 'choose' && e.question.includes('___')) assert.ok(!e.question.includes(` ${e.answer} `) || e.question.split('___').length === 2, `${where}: lacuna`);
+  if (e.kind === 'match') {
+    const ps = e.pairs!; assert.ok(ps.length >= 4 && ps.length <= 5, `${where}: ${ps.length} pares`);
+    assert.equal(new Set(ps.map((x) => x.en.toLowerCase())).size, ps.length, `${where}: inglês repetido nos pares`); assert.equal(new Set(ps.map((x) => x.pt.toLowerCase())).size, ps.length, `${where}: português repetido nos pares`);
+  }
   if (e.kind !== 'note') assert.ok(e.question, `${where}: sem enunciado`);
 }
 
 // ── Currículo e lições de todos os níveis disponíveis ──
 assert.equal(LEVELS.length, 130);
-assert.ok(AVAILABLE.length >= 1 && AVAILABLE[0].id === 'L001');
+assert.equal(AVAILABLE.length, 130, 'os 130 níveis têm conteúdo');
 let count = 0;
 for (const l of AVAILABLE) {
   const lv = levelContent(l.id)!;
@@ -57,7 +67,7 @@ assert.equal(L1.origin, 'autoral');
 let p = fresh();
 assert.ok(levelUnlocked(p, 'L001') && !levelUnlocked(p, AVAILABLE[1].id));
 assert.ok(lessonUnlocked(p, 'L001', 1) && !lessonUnlocked(p, 'L001', 2));
-assert.ok(!levelUnlocked(p, 'L003'), 'nível em preparação nunca é liberado');
+assert.ok(!levelUnlocked(p, 'L003') && !levelUnlocked(p, 'L999'), 'nível futuro ou inexistente fica trancado');
 p = complete(p, 'L001', 4);
 assert.ok(lessonUnlocked(p, 'L001', 5) && !lessonUnlocked(p, 'L001', 6));
 assert.equal(nextSlot(p, 'L001'), 5);
@@ -161,15 +171,23 @@ const mig = migrateProfile(old);
 assert.deepEqual(mig.srs, {}); assert.equal(mig.gold, 0); assert.equal(mig.goal, 2); assert.deepEqual(mig.phon, {}); assert.deepEqual(mig.chests, []); assert.equal(mig.asr, true);
 
 // ── Fala, escrita e ditado ──
-assert.equal(expand("I'm fine, it's 6"), 'i am fine, it is six');
+assert.equal(expand("I'm fine, it's 6"), 'i am fine it is six');
+assert.equal(expand('$20 at 7:00, 10% off on the 21st in 1822 and 2015'), 'twenty dollars at seven oclock ten percent off on the twenty first in eighteen twenty two and twenty fifteen');
+assert.equal(expand("Paulo's worst-case plan costs $2 million, ma'am"), 'paulos worst case plan costs two million dollars maam');
 const sc = scoreWords('Good morning, Sir.', 'good morning sir', 0.9);
 assert.deepEqual(sc.words.map((w) => w.status), ['good', 'good', 'good']); assert.equal(sc.accuracy, 1);
 assert.deepEqual(scoreWords('I am fine, thank you.', "I'm fine thank you", 0.9).words.map((w) => w.status), ['good', 'good', 'good', 'good', 'good']);
 const sc2 = scoreWords('The truth is simple', 'the true is', 0.9);
 assert.equal(sc2.words[1].status, 'near'); assert.equal(sc2.words[3].status, 'bad');
-assert.equal(scoreWords('hello', 'hello', 0.3).words[0].status, 'near');
+assert.equal(scoreWords('hello', 'hello', 0.3).words[0].status, 'near'); assert.equal(scoreWords('hello', 'hello', 0).words[0].status, 'good', 'confiança zero = não informada');
+const says = (want: string, got: string) => scoreWords(want, got, 0.9).words.map((w) => w.status[0]).join('');
+for (const [want, got] of [["I don't know, ma'am.", "I don't know ma'am"], ["I don't know, ma'am.", 'i do not know mam'], ["It's ten o'clock.", "it's 10:00"], ["It's late.", 'its late'], ["We're ready.", 'were ready'], ["We'll wait here.", 'well weight hear'],
+  ['It costs twenty dollars.', 'it costs $20'], ['I am twenty-seven years old.', "I'm 27 years old"], ["We can't stay.", 'we cannot stay'], ['She is going to sing.', "she's gonna sing"], ['Hello, José!', 'hello jose'], ['Heloísa and Davi are here.', 'eloisa and davy are here'],
+  ['Brazil became independent in 1822.', 'brazil became independent in 1822'], ["That's my mother's book.", "that's my mothers book"], ['Good morning, Mr. Keller.', 'good morning mister keller']]) assert.match(says(want, got), /^g+$/, `“${want}” dito certo (“${got}”) recebeu ${says(want, got)}`);
+assert.equal(says('I like bread.', 'i like red'), 'ggn'); assert.equal(says('He works here.', 'he here'), 'gbg'); assert.equal(says("I don't know.", 'i know'), 'gbg'); assert.equal(says('The sheep is big.', 'the ship is big')[1], 'n'); assert.equal(says('I think so.', 'i sink so')[1], 'n');
 assert.ok(bestMatch('yes please thank you very much', ['Yes, please. Thank you very much.']).f1 > 0.9);
 assert.ok(dictationOk('Good morning, Sir.', 'good morning sir') && !dictationOk('Good morning, Sir.', 'good evening sir'));
+assert.ok(dictationOk("I don't.", 'i don’t') && dictationOk('Hi, José!', 'hi jose') && dictationOk('I have two sons.', 'I have 2 sons') && !dictationOk('It is his.', 'it is this'));
 assert.ok(writeOk(['Hello, I am Alice.'], "hello, i'm alice") && writeOk(['Good morning, Ma\'am.'], 'good morning maam') && !writeOk(['Goodbye, Sir.'], 'good night sir'));
 assert.ok(writeOk(['Thank you, Ma\'am. Punctuality is respect.'], 'thank you maam punctuality is respct'));
 assert.equal(firstLetters('Hello, I am Alice.'), 'H____, I a_ A____.');
@@ -182,4 +200,108 @@ assert.equal(regenShields(sh, SHIELD_REGEN_MS).shields.count, 3);
 assert.deepEqual([stars(0), stars(2), stars(5)], [3, 2, 1]);
 assert.ok(!isDone(fresh(), 'L001', 1));
 
-console.log(`✔ Motor OK (${count} exercícios gerados e verificados em ${AVAILABLE.length} níveis)`);
+// ── Ligue os Pares, Desafio Relâmpago e Ouvido Afiado ──
+const L30 = Array.from({ length: 30 }, (_, i) => AVAILABLE[i].id).reduce((a, id) => complete(a, id), fresh());
+for (const who of [fresh(), q, L30]) {
+  const rounds = buildPairs(who, mulberry32(3));
+  assert.ok(rounds.length >= 1 && rounds.length <= 4); rounds.forEach((e) => checkExercise(e, 'pares'));
+  const deck = flashDeck(who, mulberry32(4));
+  assert.equal(deck.length, 60, 'o baralho do Desafio Relâmpago dura o minuto inteiro');
+  deck.forEach((d) => { assert.ok(d.options.includes(d.answer) && new Set(d.options).size === d.options.length && d.options.length === 3, `relâmpago: ${d.en}`); assert.ok(cardExists(d.key)); });
+}
+assert.equal(buildPairs(L30, mulberry32(5)).length, 4);
+assert.ok(new Set(knownChunks(L30, rnd, 5).map((x) => x.levelId)).size <= 5, 'com muitos níveis feitos, só alguns são abertos');
+assert.ok(buildPairs({ ...L30, srs: { 'L007:c1': review(undefined, true, 0) } }, mulberry32(6)).some((e) => e.pairs!.some((x) => x.key === 'L007:c1')), 'o bloco mais esquecido entra nos pares');
+const lesson = (slot: number) => buildLesson(L1, slot, L30, mulberry32(8)).exercises;
+assert.equal(lesson(1).at(-1)!.kind, 'match'); assert.equal(lesson(4)[0].kind, 'match'); assert.ok(!lesson(2).some((e) => e.kind === 'match'));
+assert.ok(buildLesson(levelContent('L020')!, 7, L30, mulberry32(9)).exercises[0].pairs!.some((x) => !x.key.startsWith('L020')), 'a intercalação junta pares de níveis anteriores');
+earGroups.forEach((g) => earRounds(mulberry32(1), 12, g.id).forEach((r) => { assert.ok(r.group.id === g.id && [r.a[0], r.b[0]].includes(r.heard) && r.a[0] !== r.b[0], `ouvido ${g.id}`); }));
+assert.equal(earRounds(rnd).length, 12);
+
+// ── Conversa guiada: três turnos que se lembram do que já foi dito ──
+let talks = 0;
+for (const l of AVAILABLE) {
+  const lv = levelContent(l.id)!; const t = roleplay(lv, 'x'); const total = 1 + (lv.roleplay.turns?.length ?? 0);
+  assert.equal(t.length, total, `${l.id}: turnos`);
+  t.forEach((e, i) => {
+    assert.deepEqual(e.turn, [i + 1, total]); assert.equal(e.history!.length, i * 2); assert.ok(e.accept!.includes(e.answer), `${l.id}: modelo aceito`);
+    assert.ok(e.accept!.every((a) => bestMatch(a, e.accept!).f1 > 0.99), `${l.id}: resposta aceita não é reconhecida`);
+  });
+  if (total === 3) talks++;
+  assert.equal(roleplay(lv, 'x', 0).length, 1, 'no checkpoint, só a primeira pergunta');
+}
+assert.equal(talks, 130, 'todo nível tem conversa de três turnos');
+
+// ── Teste de Nivelamento ──
+const steps = placementSteps();
+assert.equal(steps.length, 21); assert.equal(steps[0].first, 1); assert.equal(steps[20].first, 126);
+/** Aluno simulado: passa em todo bloco < sabe; "sorte" = blocos em que chuta certo uma vez. */
+const place = (sabe: number, sorte: number[] = []) => {
+  let st = placementStart(steps.length); let rounds = 0; const luck = new Set(sorte);
+  while (!st.done) { const b = placementBlock(st); st = placementNext(st, b < sabe || luck.delete(b)); assert.ok(++rounds <= 7, 'o teste não se alonga'); }
+  return st.lo;
+};
+for (let k = 0; k <= steps.length; k++) assert.equal(place(k), k, `quem domina ${k} blocos começa no bloco ${k}`);
+assert.ok(place(10, [10]) <= 10, 'um chute de sorte não leva o aluno adiante');
+steps.forEach((b, i) => { const pr = placementProbe(b.levels, mulberry32(i + 1), i); assert.equal(pr.length, 3, `nivelamento do bloco ${i}`); pr.forEach((e) => { checkExercise(e, `nivelamento ${i}`); assert.equal(e.srsKey, undefined); }); });
+const placed = { ...fresh(), placed: 39 };
+assert.ok(levelUnlocked(placed, 'L039') && levelUnlocked(placed, 'L010') && !levelUnlocked(placed, 'L040'), 'o nivelamento abre os níveis até o ponto de partida');
+assert.equal(currentLevel(placed).id, 'L039');
+assert.equal(currentLevel(complete(placed, 'L039')).id, 'L040');
+
+// ── Calendário da Constância, Rádio, Biblioteca e recordes ──
+let cal = markDay(markDay(fresh(), '2026-03-01'), '2026-03-01'); assert.equal(cal.days['2026-03-01'], 2);
+for (let i = 0; i < 420; i++) cal = markDay(cal, dayKey(new Date(2027, 0, 1 + i)));
+assert.equal(Object.keys(cal.days).length, 400); assert.ok(!cal.days['2026-03-01'], 'guarda só os últimos 400 dias');
+assert.equal(radio.length, curriculum.blocks.length);
+radio.forEach((e, i) => { assert.equal(e.block, i); assert.ok(e.lines.length >= 8, `${e.id}: curto`); assert.equal(e.questions.length, 3); e.questions.forEach((x) => assert.ok(x.options.includes(x.answer) && new Set(x.options).size === x.options.length, `${e.id}: ${x.q}`)); });
+readings.forEach((x) => { assert.ok(x.lines.length >= 4 && x.level >= 1 && x.level <= 130, x.id); x.questions.forEach((y) => assert.ok(y.options.includes(y.answer), `${x.id}: ${y.q}`)); x.lines.forEach((l) => assert.ok(lineText(l).length > 0)); });
+assert.equal(completeLesson(fresh(), { type: 'radio', errors: 0 }).p.daily.c.radio, 1); assert.equal(completeLesson(fresh(), { type: 'reading', errors: 0 }).p.daily.c.reading, 1);
+assert.deepEqual(completeLesson(fresh(), { type: 'flash', errors: 0 }).p.completed, {}, 'treino não destrava a trilha');
+
+// ── Comparação da resposta com o modelo (o que faltou fica marcado) ──
+const cmp = (accept: string[], given: string) => compare({ id: 'x', kind: 'write', prompt: '', question: '', answer: accept[0], accept }, given).map((x) => (x.ok ? x.w : `[${x.w}]`)).join(' ');
+assert.equal(cmp(['I have two brothers.'], 'I have to brothers'), 'I have [two] brothers.');
+assert.equal(cmp(['Good morning, Sir.', 'Good evening, Sir.'], 'good evening'), 'Good evening, [Sir.]');
+assert.equal(cmp(['The bread is fresh.'], 'xyz'), 'The bread is fresh.');
+
+// ── Cópia de segurança e gravação no aparelho ──
+const rich: Profile = { ...q, name: 'Heloísa “Lôla” 🦅', talents: 321, proverbs: { w19: { seen: 2, memorized: true } }, placed: 27, radio: { R01: 3 }, books: { salmo23: 2 }, outfit: 'outfit-field' };
+const code = exportProfile(rich); const back = importProfile(`Meu progresso:\n${code.slice(0, 90)}\n${code.slice(90)}\nAté logo!`)!;
+assert.ok(back, 'código com texto em volta e quebras de linha'); assert.equal(back.name, rich.name); assert.deepEqual(back.completed, rich.completed); assert.deepEqual(back.phon, rich.phon); assert.equal(back.outfit, 'outfit-field');
+assert.ok(Math.abs(back.srs['L001:c4'].s - rich.srs['L001:c4'].s) < 0.01 && Math.abs(back.srs['L001:c4'].due - rich.srs['L001:c4'].due) <= 3e4);
+assert.equal(importProfile(code.slice(0, -3)), null); assert.equal(importProfile(code.replace(/.$/, (x) => (x === 'A' ? 'B' : 'A'))), null); assert.equal(importProfile('olá'), null);
+const heavy: Profile = { ...rich, srs: Object.fromEntries(AVAILABLE.flatMap((l) => allItems(levelContent(l.id)!).map((it) => [`${l.id}:${it.ref}`, review(undefined, true, Date.now())]))) };
+const state: AppState = { version: 1, activeProfileId: heavy.id, parentPin: '1234', profiles: [heavy, { ...heavy, id: 'p2' }, fresh()] };
+async function storage() {
+  for (const [st, size] of [[state, undefined], [state, 50_000], [{ ...state, profiles: [fresh()] }, undefined]] as [AppState, number | undefined][]) {
+    const db = new Map(encodeState(st, size)); assert.ok([...db.values()].every((x) => x.length <= 400_000), 'nenhum registro passa do limite do Android');
+    const r = (await decodeState(async (k) => db.get(k) ?? null))!;
+    assert.equal(r.profiles.length, st.profiles.length); assert.equal(r.parentPin, '1234'); assert.deepEqual(Object.keys(r.profiles[0].srs), Object.keys(st.profiles[0].srs));
+    if (db.size > 1) { db.delete(`${STATE_KEY}:0`); await assert.rejects(decodeState(async (k) => db.get(k) ?? null), /incompleto/); }
+  }
+  // Progresso gravado pela versão anterior do app (cartões por extenso, sem os campos novos)
+  const { days: _d, radio: _r, books: _b, best: _x, placed: _p, ...v1 } = q;
+  const old1 = (await decodeState(async (k) => (k === STATE_KEY ? JSON.stringify({ version: 1, activeProfileId: 't', parentPin: null, profiles: [v1] }) : null)))!;
+  assert.deepEqual(old1.profiles[0].srs, q.srs); assert.deepEqual(old1.profiles[0].completed, q.completed); assert.deepEqual(old1.profiles[0].days, {});
+}
+// Cartões de itens que saíram do conteúdo somem uma única vez; os válidos ficam
+const stale = pruneCards({ ...fresh(), srs: { 'L001:c4': c, 'L001:c99': c, 'L001:s98': c, 'L001@1.99': c, 'L001@q1': c, 'L001@q9': c, 'L777:c1': c } });
+assert.deepEqual(Object.keys(stale.srs), ['L001:c4', 'L001@q1']); assert.equal(stale.content, curriculum.version); assert.equal(pruneCards(stale), stale);
+for (const l of AVAILABLE) for (const sl of [1, 2, 4, 6, 10]) buildLesson(levelContent(l.id)!, sl, fresh(), mulberry32(l.n)).exercises.forEach((e) => { if (e.srsKey) assert.ok(cardExists(e.srsKey), `${l.id}-${sl}: cartão ${e.srsKey} não encontra o item`); });
+assert.ok(buildPractice({ ...fresh(), srs: { 'L001:c99': { ...c, due: 0 }, 'L001:c4': { ...c, due: 1 } } }, rnd).length === 1, 'cartão órfão não trava a revisão');
+
+// ── Tempos de cada palavra (karaokê e trechos tocados da mesma gravação) ──
+let timed = 0;
+const PACKS = join(__dirname, '../src/audio/packs');
+for (const f of readdirSync(PACKS).filter((x) => /^(L\d{3}|R\d{2}|wisdom|library)\.ts$/.test(x))) {
+  for (const m of readFileSync(join(PACKS, f), 'utf8').matchAll(/^ {2}("(?:[^"\\]|\\.)*"): \[require\('[^']+'\), (\[[\d,]*\]), (\d+)\],$/gm)) {
+    const text = (JSON.parse(m[1]) as string).split('|').slice(1).join('|'); const ts = JSON.parse(m[2]) as number[]; const dur = Number(m[3]); timed++;
+    assert.equal(ts.length, text.split(/\s+/).length, `${f}: uma marca por palavra em "${text}"`);
+    assert.ok(ts.every((x, i) => i === 0 || x >= ts[i - 1]) && ts[ts.length - 1] < dur, `${f}: marcas fora de ordem em "${text}"`);
+  }
+}
+
+storage().then(() => {
+  console.log(`✔ Motor OK (${count} exercícios gerados e verificados em ${AVAILABLE.length} níveis, ${timed} falas com tempo por palavra)`);
+}).catch((e) => { console.error(e); process.exit(1); });

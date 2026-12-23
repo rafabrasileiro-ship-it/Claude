@@ -55,7 +55,7 @@ function Session({ target, onExit }: { target: LessonRef; onExit: () => void }) 
   const lv = 'lv' in meta ? meta.lv : undefined;
   const spec = 'spec' in meta ? meta.spec : undefined;
   const recovery = DRILLS.includes(meta.type); // os treinos não gastam escudos
-  useEffect(() => { preload(lv?.id, 'words', ...meta.exercises.map((e) => e.srsKey), ...meta.exercises.flatMap((e) => (e.pairs ?? []).map((x) => x.key))); }, []);
+  useEffect(() => { preload(lv?.id, 'words', 'wisdom', ...meta.exercises.map((e) => e.srsKey), ...meta.exercises.flatMap((e) => (e.pairs ?? []).map((x) => x.key))); }, []);
 
   const [phase, setPhase] = useState<Phase>(spec ? 'intro' : 'quiz');
   const [queue, setQueue] = useState<Exercise[]>(meta.exercises);
