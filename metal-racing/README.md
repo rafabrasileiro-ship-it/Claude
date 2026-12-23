@@ -96,6 +96,9 @@ pneus, freios, aerodinâmica, blindagem, 4 compartimentos de arma e **Pista de t
 | `loja/` (fora do APK) | textos, ícone, imagens e guia para publicar na Play Store |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v111
+- **Pintura mais sólida**: o clarão do sol e o reflexo do céu nas chapas foram dosados. Tetos, capôs e laterais não ficam mais esbranquiçados (pareciam vidro) na câmera de perseguição, no looping e no parafuso. As cores e a camuflagem aparecem por inteiro, e o brilho forte ficou só nas curvas e nos cromados.
+
 ### v110
 - **Motor gráfico novo em 3D** (OpenGL ES 3.0) no lugar do desenho em Canvas. Cada superfície é sólida e o processador gráfico decide, pixel a pixel, o que está na frente: não há mais partes transparentes, peças sumindo nem carro piscando.
 - **29 veículos e todas as armas refeitos em 3D**, com pintura com verniz, metal, borracha, vidro, ferrugem, desgaste e sujeira; rodas, suspensão, direção, broca, bielas da locomotiva e torres se movem de verdade; na explosão, as peças voam.

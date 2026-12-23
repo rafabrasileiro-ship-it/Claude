@@ -13,7 +13,8 @@ final class Shaders {
       + "uniform samplerCube uEnv; uniform sampler2DShadow uShadow; uniform sampler2D uNoise; uniform mat4 uShM; uniform vec3 uShS;\n"
       + "uniform vec4 uLp[6], uLc[6]; uniform int uNL;\n"
       + "vec3 irr(vec3 n){ return max(vec3(0.), uSH[0]*.282095+uSH[1]*(.488603*n.y)+uSH[2]*(.488603*n.z)+uSH[3]*(.488603*n.x)+uSH[4]*(1.092548*n.x*n.y)+uSH[5]*(1.092548*n.y*n.z)+uSH[6]*(.315392*(3.*n.z*n.z-1.))+uSH[7]*(1.092548*n.x*n.z)+uSH[8]*(.546274*(n.x*n.x-n.y*n.y))); }\n"
-      + "vec3 envF(vec3 f0,float r,float nv){ vec4 t=r*vec4(-1.,-.0275,-.572,.022)+vec4(1.,.0425,1.04,-.04); float a=min(t.x*t.x,exp2(-9.28*nv))*t.x+t.y; vec2 ab=vec2(-1.04,1.04)*a+t.zw; return f0*ab.x+ab.y; }\n"
+      + "float gR=1.;\n"   // força do reflexo em ângulo rasante (1 = física; os objetos usam menos, para a chapa não parecer vidro)
+      + "vec3 envF(vec3 f0,float r,float nv){ vec4 t=r*vec4(-1.,-.0275,-.572,.022)+vec4(1.,.0425,1.04,-.04); float a=min(t.x*t.x,exp2(-9.28*nv))*t.x+t.y; vec2 ab=vec2(-1.04,1.04)*a+t.zw; return f0*ab.x+ab.y*gR; }\n"
       + "float shT(vec2 b,float x,float y,float z){ return texture(uShadow,vec3(b+vec2(x,y)*uShS.y,z)); }\n"
       + "float shadow(vec3 P,vec3 n){ if(uShS.x<1.) return 1.; float nl=dot(n,uSun); vec3 p=(uShM*vec4(P+n*(uShS.z*(1.6-nl)),1.)).xyz; if(any(lessThan(p,vec3(.004)))||any(greaterThan(p,vec3(.996)))) return 1.;\n"
       + " vec2 uv=p.xy*uShS.x; vec2 b=floor(uv+.5); float s=uv.x+.5-b.x, t=uv.y+.5-b.y; b=(b-.5)*uShS.y; float z=p.z;\n"
@@ -30,10 +31,10 @@ final class Shaders {
       + "vec3 shade(vec3 alb,float rug,float met,float ao,vec3 n,vec3 g,float coat,vec3 emi,vec3 P,vec3 V,float sh){\n"
       + " float nv=max(dot(n,V),.02); vec3 dn=dFdx(n),dm=dFdy(n),dg=dFdx(g),dh=dFdy(g); float qn=dot(dn,dn)+dot(dm,dm), qg=dot(dg,dg)+dot(dh,dh), es=float(textureSize(uEnv,0).x)*1.27; float a=max(rug*rug,.002); float a2=min(1.,a*a+min(.18,.35*qn)); rug=sqrt(sqrt(a2)); \n"
       + " vec3 f0=mix(vec3(.04),alb,met), df=alb*(1.-met); vec3 R=reflect(-V,n); float so=clamp(pow(nv+ao,exp2(-16.*rug-1.))-1.+ao,0.,1.)*mix(1.,smoothstep(-.35,.25,R.z),.7);\n"
-      + " vec3 c=df*irr(n)*ao*uEnvK; vec3 ev=lim(textureLod(uEnv,R,max(rug*4.,log2(sqrt(qn)*es+1e-6))).rgb*uEnvK); c+=ev*envF(f0,rug,nv)*so;\n"
-      + " float nl=max(dot(n,uSun),0.)*step(0.,dot(g,uSun)+.15); vec3 H=normalize(uSun+V); float nh=max(dot(n,H),0.), vh=max(dot(V,H),0.); float k=a*.5+.0001; float vis=.25/((nl*(1.-k)+k)*(nv*(1.-k)+k)); vec3 F=f0+(1.-f0)*pow(1.-vh,5.);\n"
-      + " vec3 sun=uSunC*(sh*nl); c+=sun*(df+min(F*(ggx(nh,a2)*vis*3.14159),vec3(gSp)));\n"
-      + " if(coat>.001){ float gv=max(dot(g,V),.02); float fc=(.04+.96*pow(1.-gv,5.))*coat; vec3 Rg=reflect(-V,g); float gs=mix(1.,smoothstep(-.35,.25,Rg.z),.6)*min(1.,ao*1.3); c=c*(1.-fc)+lim(textureLod(uEnv,Rg,max(.35,log2(sqrt(qg)*es+1e-6))).rgb*uEnvK)*fc*gs; float gh=max(dot(g,H),0.); c+=sun*min(fc*min(ggx(gh,.0045+min(.1,.4*qg)),42.)*.8,gSp); }\n"
+      + " vec3 c=df*irr(n)*ao*uEnvK; vec3 ev=lim(textureLod(uEnv,R,max(rug*4.,log2(sqrt(qn)*es+1e-6))).rgb*uEnvK); float cb=gR<1.?1.-.75*coat*(1.-met):1.; c+=ev*envF(f0,rug,nv)*so*cb;\n"   // sob o verniz a base reflete pouco (senão o céu entra duas vezes e lava a cor)
+      + " float nl=max(dot(n,uSun),0.)*step(0.,dot(g,uSun)+.15); vec3 H=normalize(uSun+V); float nh=max(dot(n,H),0.), vh=max(dot(V,H),0.); float k=a*.5+.0001; float vis=.25/((nl*(1.-k)+k)*(nv*(1.-k)+k)); vec3 F=f0+(1.-f0)*gR*pow(1.-vh,5.);\n"
+      + " float sp=gR<1.?min(gSp,.02+qg*6e3):gSp; vec3 sun=uSunC*(sh*nl); c+=sun*(df+min(F*(ggx(nh,a2)*vis*3.14159),vec3(sp))*cb);\n"   // chapa plana: clarão contido; curva: brilho pequeno e forte
+      + " if(coat>.001){ float gv=max(dot(g,V),.02); float fc=(.04+.96*gR*pow(1.-gv,5.))*coat; vec3 Rg=reflect(-V,g); float gs=mix(1.,smoothstep(-.35,.25,Rg.z),.6)*min(1.,ao*1.3); c=c*(1.-fc)+lim(textureLod(uEnv,Rg,max(.35,log2(sqrt(qg)*es+1e-6))).rgb*uEnvK)*fc*gs; float gh=max(dot(g,H),0.); c+=sun*min(fc*min(ggx(gh,.0045+min(.1,.4*qg)),42.)*.8,sp); }\n"
       + " for(int i=0;i<uNL;i++){ vec3 l=uLp[i].xyz-P; float d2=dot(l,l); float q=1.-d2*uLp[i].w; if(q>0.){ l*=inversesqrt(d2+.01); float w=max(dot(n,l),0.)*q*q; vec3 h=normalize(l+V); c+=uLc[i].rgb*w*(df/(1.+2.2*df.g)+F*ggx(max(dot(n,h),0.),max(a2,.004))*.25*(1.+coat)); } }\n"
       + " return c+emi; }\n"
       + "vec3 fog(vec3 c,vec3 P){ float d=length(uCam-P); float f=1.-exp(-max(0.,d-uFogP.x)*uFog.a); float h=exp(-max(0.,P.z-uFogP.y)*uFogP.z)*uFogP.w; if(h>.003) h*=.55+.9*texture(uNoise,P.xy*.011+vec2(uTime*.006,uTime*.003)).r; return mix(c,uFog.rgb,clamp(max(f,h),0.,.92)); }\n"
@@ -61,7 +62,7 @@ final class Shaders {
         + "#endif\n"
         + " vec4 a=texture(uAlb,vec3(vUv,vL)), t=texture(uNrm,vec3(vUv,vL)); vec3 g=normalize(vN); vec3 V=normalize(uCam-vP);\n"
         + "#ifdef FOL\n if(a.a<.45) discard;\n#else\n if(!gl_FrontFacing) g=-g;\n#endif\n"
-        + " vec3 n=vA.x>.01?bump(g,vP,vUv,vec2(t.a,t.g)*2.-1.,vA.x):g; float ao=vO.x*t.b, rug=clamp(t.r*vA.y+vB.y,.04,1.), met=vA.z, coat=vA.w;\n"
+        + " gR=.2; gEv=5.; vec3 n=vA.x>.01?bump(g,vP,vUv,vec2(t.a,t.g)*2.-1.,vA.x):g; float ao=vO.x*t.b, rug=clamp(t.r*vA.y+vB.y,.04,1.), met=vA.z, coat=vA.w;\n"
         + " vec3 alb=vC.a>.5?mix(a.rgb,vC.rgb*(a.r*.35+.72),a.a):a.rgb*vC.rgb; if(vC.a>.5&&a.a<.5){ coat=0.; met=.25; }\n"
         + " if(vO.w>1.5&&vO.w<2.5){ float q=fract(vUv.x*6.9444+uRoll), h=smoothstep(0.,.09,q)*(1.-smoothstep(.56,.66,q)); alb*=mix(.22,1.1,h); ao*=mix(.3,1.,h); rug=mix(1.,rug,h); met*=h; }\n"
         + " vec4 z=texture(uNoise,vUv*.19+vec2(.37,.11)*vL); if(vO.w>2.5&&vB.w>.01){ float c=smoothstep(.62,.18,(1.-max(0.,n.z))+(z.r-.5)*.55+(1.-vB.w)*.45); alb=mix(alb,uCover*(.82+.36*z.g),c); rug=mix(rug,.85,c); met*=1.-c; ao=mix(ao,1.,c*.4); n=normalize(mix(n,g,c*.5)); }\n"
