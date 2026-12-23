@@ -4,6 +4,15 @@ package com.rafa.metalracing;
 final class AI {
     private AI() {}
 
+    /** Rampa ou morro logo à frente: com esta velocidade e esta direção o carro pousaria fora da pista? */
+    private static boolean overshoots(Car c, Track t, float g, float sp) {
+        int top = -1; float h = 0f; boolean up = false;
+        for (int k = 0; k < 16; k++) { int i = t.wrap(c.idx + k), z = t.zone[i]; if (z != Track.RAMP && z != Track.HILL) { if (up) break; if (Math.abs(t.curv[i]) > .012f) return false; continue; } up = true; if (t.rampZ[i] >= h) { h = t.rampZ[i]; top = k; } }
+        if (!up || h < 1f) return false;
+        float vz = t.zone[t.wrap(c.idx + top)] == Track.RAMP ? sp / 3f : 0f, T = (vz + (float) Math.sqrt(vz * vz + 2f * g * h)) / g, run = top * 3f + sp * T * .9f; int il = t.wrap(c.idx + (int) (run / 3f));
+        float x = c.x + c.vx / sp * run, y = c.y + c.vy / sp * run; return Math.abs((x - t.px[il]) * t.nx[il] + (y - t.py[il]) * t.ny[il]) > t.halfW - 2.5f;
+    }
+
     static void drive(Car c, Race r, float dt) {
         Track t = r.track;
         if (r.phase == 0) { c.throttle = 0; c.brake = 1; return; }
@@ -41,13 +50,14 @@ final class AI {
         float want = (float) Math.atan2(ty - c.y, tx - c.x);
         float err = Car.wrapAngle(want - c.yaw);
         c.steer = Math.max(-1f, Math.min(1f, err * 2.4f));
-        if (inGapOrAir) c.steer = 0;
+        if (inGapOrAir) c.steer = !c.grounded && c.ch.shape == Catalog.SH_JET ? Math.max(-1f, Math.min(1f, Car.wrapAngle(want - (float) Math.atan2(c.vy, c.vx)) * 3f)) : 0;   // só o caça curva no ar
 
         float skill = c.aiSpeedScale;
         float cornerV = maxK < 1e-4f ? 999f : (float) Math.sqrt(52f * Math.max(0.3f, c.latGrip * (c.surface == Track.ICE ? 0.5f : 1f)) / maxK);
         float target = Math.min(c.maxSpd * 1.1f, cornerV);
         if (ramp) target = c.maxSpd * 1.1f;
         if (Math.abs(err) > 0.7f) target = Math.min(target, 22f);
+        if (c.grounded && sp > 22f && overshoots(c, t, 26f * r.pl.gravity, sp)) target = Math.min(target, sp - 9f);
         c.throttle = sp < target ? 1f : 0f;
         c.brake = sp > target + 3f ? Math.min(1f, (sp - target) / 12f) : 0f;
 

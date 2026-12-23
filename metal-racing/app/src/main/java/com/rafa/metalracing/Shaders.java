@@ -163,15 +163,15 @@ final class Shaders {
         + "void main(){ vec2 q=vec2(float(gl_VertexID&1),float(gl_VertexID>>1))*2.-1.; vec4 k=aK*255.; int t=int(k.x+.5); vec3 P; float b=.8, L=dot(aX.xyz,aX.xyz);\n"
         + " if(t==5){ P=aP.xyz+vec3(q*aP.w,0.); b=.06; } else if(L>1e-6){ float l=sqrt(L); vec3 d=aX.xyz/l, s=cross(d,normalize(uCam-aP.xyz)); s/=max(length(s),.05); P=aP.xyz+d*(q.y*(l+aP.w))+s*(q.x*aP.w); b=1.; }\n"
         + " else { float c=cos(aX.w),n=sin(aX.w); P=aP.xyz+(uR*(q.x*c-q.y*n)+uU*(q.x*n+q.y*c))*aP.w; }\n"
-        + " if(t==7){ P=mix(aP.xyz,P,1.35); q*=1.35; } vP=P; vQ=q; vC=aC; vK=vec4(float(t),k.y,aK.z,aK.w); vec2 u=vec2(q.x*.5+.5,.5-q.y*.5); vec2 g=t==1?vec2(8.,6.):vec2(8.); float nf=t==1?47.:15., f=aK.z*nf, i0=floor(f), i1=min(i0+1.,nf), o=t==1?0.:floor(k.y+.5)*16.; vM=f-i0; i0+=o; i1+=o;\n"
+        + " if(t==7){ P=mix(aP.xyz,P,1.35); q*=1.35; } vP=P; vQ=q; vC=aC; vK=vec4(float(t),k.y,aK.z,aK.w); vec2 u=vec2(q.x*.5+.5,.5-q.y*.5); bool ex=t==1||t==4; vec2 g=ex?vec2(8.,6.):vec2(8.); float nf=ex?47.:15., f=t==4?2.+k.y*1.3+aK.z*13.:aK.z*nf, i0=floor(f), i1=min(i0+1.,nf), o=ex?0.:floor(k.y+.5)*16.; vM=f-i0; i0+=o; i1+=o;\n"
         + " vT=vec4((vec2(mod(i0,8.),floor(i0/8.))+u)/g,(vec2(mod(i1,8.),floor(i1/8.))+u)/g); float mx=6.; if(t==7){ vT=aP; b=1.6; mx=11.; }\n"
         // puxa só a profundidade para perto da câmera: o disco de fumaça não é cortado pelo chão
         + " gl_Position=uVP*vec4(P,1.); vec4 e=uVP*vec4(P+normalize(uCam-P)*min(aP.w*b,mx),1.); gl_Position.z=e.z/e.w*gl_Position.w; }\n";
     static final String PART_F = F + LIGHT
         + "in vec3 vP; in vec2 vQ; in vec4 vT, vC; flat in vec4 vK; flat in float vM; uniform sampler2D uSm, uFa, uFb; out vec4 o;\n"
         // fogo pela temperatura h (0..1), já na cor da tela: brasa, laranja, amarelo, quase branco só no miolo; cobre o fundo em vez de somar
-        + "vec3 ramp(float h){ return h<.34?mix(vec3(.34,.04,.01),vec3(.90,.25,.025),h/.34):h<.70?mix(vec3(.90,.25,.025),vec3(1.,.58,.09),(h-.34)/.36):mix(vec3(1.,.58,.09),vec3(1.,.93,.66),clamp((h-.70)/.30,0.,1.)); }\n"
-        + "float heat(int t){ if(t==1){ vec2 m=mix(texture(uFb,vT.xy).rg,texture(uFb,vT.zw).rg,vM); return clamp(m.x*(.35+.65*m.x)*1.12,0.,1.)*vC.a; } vec2 m=mix(texture(uSm,vT.xy).rg,texture(uSm,vT.zw).rg,vM); float d=m.y*(.35+.75*m.x); return smoothstep(vK.w*.7,vK.w*.7+.62,d)*(.62+.42*m.x); }\n"
+        + "vec3 ramp(float h){ return h<.30?mix(vec3(.36,.05,.01),vec3(.95,.34,.035),h/.30):h<.62?mix(vec3(.95,.34,.035),vec3(1.,.66,.13),(h-.30)/.32):mix(vec3(1.,.66,.13),vec3(1.,.95,.72),clamp((h-.62)/.36,0.,1.)); }\n"
+        + "float heat(int t){ if(t==1){ vec2 m=mix(texture(uFb,vT.xy).rg,texture(uFb,vT.zw).rg,vM); return clamp(m.x*(.35+.65*m.x)*1.12,0.,1.)*vC.a; } vec2 m=mix(texture(uFb,vT.xy).rg,texture(uFb,vT.zw).rg,vM); float a=vK.z; return clamp(m.x*(.55+.60*m.x)*1.75,0.,1.)*(1.-a*a*.8); }\n"
         + "float hexl(vec2 p){ vec2 r=vec2(1.,1.7320508),h=r*.5,a=mod(p,r)-h,b=mod(p-h,r)-h,g=dot(a,a)<dot(b,b)?a:b; return smoothstep(.40,.49,max(dot(abs(g),vec2(.5,.8660254)),abs(g.x))); }\n"
         + "void main(){ int t=int(vK.x+.5); vec3 c=vec3(0.); float a=0.;\n"
         + "#ifdef ADD\n"
@@ -184,7 +184,7 @@ final class Shaders {
         + "#else\n"
         + " vec3 al=vC.rgb*vC.rgb; if(t==4){ float h=heat(4); a=smoothstep(.02,.30,h)*vC.a; if(a<.004) discard; o=vec4(ramp(h)*a,a); return; }\n"
         + " if(t<2){ vec2 m=t==0?mix(texture(uSm,vT.xy).rg,texture(uSm,vT.zw).rg,vM):mix(texture(uFa,vT.xy).rg,texture(uFa,vT.zw).rg,vM); float l=m.x*1.2; a=m.y*vC.a; c=al*(uSunC*(l*l*.80+l*.20)+irr(vec3(0.,0.,1.))*uEnvK*(.35+.65*l)); }\n"
-        + " else { float r=dot(vQ,vQ); a=vC.a*(1.-smoothstep(.45,1.,r)); c=al*(uSunC*(.55+.45*vQ.y)+irr(vec3(0.,0.,1.))*uEnvK)*(1.+vK.w*2.*smoothstep(.35,0.,abs(vQ.x-.2))); }\n"
+        + " else { float r=dot(vQ,vQ); if(vK.w<.5) r+=(texture(uNoise,vQ*.09+vK.y*.37).r-.35)*1.5; a=vC.a*(1.-smoothstep(.45,1.,r)); c=al*(uSunC*(.55+.45*vQ.y)+irr(vec3(0.,0.,1.))*uEnvK)*(1.+vK.w*2.*smoothstep(.35,0.,abs(vQ.x-.2))); }\n"
         + " if(a<.004&&t!=1) discard; c=tone(fog(c,vP)).rgb*a; if(t==1){ float h=heat(1), b=smoothstep(.02,.32,h); c=mix(c,ramp(h),b); a=mix(a,1.,b); if(a<.004) discard; } o=vec4(c,a);\n"
         + "#endif\n}\n";
     /** Fitas: posição, (de lado −1..1, ao longo 0..1), cor, (tipo, semente, força, puxada para a câmera em 1/50 m). */

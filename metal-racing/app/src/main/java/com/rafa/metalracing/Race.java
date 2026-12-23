@@ -523,7 +523,7 @@ final class Race {
                 int t = track.pkType[i];
                 sfx(SFX_PICK);
                 if (t == 0) { c.cashRace += 1000; popup(c.x, c.y, "+R$ 1.000", 0xFF69F0AE); }
-                else if (t == 1) { c.hp = Math.min(c.maxHp, c.hp + c.maxHp * 0.5f); popup(c.x, c.y, "+50% de blindagem", 0xFFFF5252); }
+                else if (t == 1) { c.hp = Math.min(c.maxHp, c.hp + c.maxHp * 0.5f); popup(c.x, c.y, "+50% de blindagem", 0xFF69F0AE); }
                 else {
                     for (int s = 0; s <= 2; s++) if (c.lo.weapon[s] >= 0) c.ammo[s] += Math.max(1, c.lapAmmo(s) / 2);
                     c.util = Math.min(c.utilMax, c.util + 1f); c.heat = 0; c.overheated = false;

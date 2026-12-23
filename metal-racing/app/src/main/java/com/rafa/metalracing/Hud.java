@@ -40,13 +40,13 @@ final class Hud {
     // primeira corrida: uma dica por vez, embaixo; passa quando o jogador faz o que ela pede ou depois de alguns segundos
     private float learnT, learnK; private int learnCam;
     private void lesson(Race race, Car me, float dt) {
-        if (save.learn >= Save.LESSONS || g.mode == 2 || race.phase != 1 || !me.alive || me.finished || me.inLoop || g.paused || race.track.globe) return;
+        if (save.learn >= Save.LESSONS || g.mode == 2 || race.phase != 1 || !me.alive || me.finished || me.inLoop || g.paused || race.track.globe || hintY < u.H - 60f) return;
         if (learnT == 0f) { learnK = 0f; learnCam = save.cam; } learnT += dt; if (learnT < .8f) return;
         String s; int ic; boolean ok, skip = false; switch (save.learn) {
-            case 0: s = (save.control == 1 ? "Arraste o direcional para virar" : save.control == 2 ? "Incline o aparelho para virar" : "Segure as setas para virar") + (g.gasAuto() ? ". O carro acelera sozinho." : " e o pedal para acelerar."); ic = Icon.STEER; if (Math.abs(me.steer) > .3f) learnK += dt; ok = learnK > 1f && learnT > 4f; break;
-            case 1: s = "Segure o gatilho para atirar em quem está à frente"; ic = Icon.GUN; skip = me.lo.weapon[Catalog.PRIMARY] < 0; if (me.sinceShot < .2f) learnK += dt; ok = learnK > .5f && learnT > 3f; break;
-            case 2: s = "Toque em NITRO para um impulso. Dois seguidos se somam."; ic = Icon.BOLT; skip = me.lo.weapon[3] != 0 || me.util < 1f && me.nitroT <= 0f; ok = me.nitroT > 0f; break;
-            default: s = "Toque na câmera, no alto à direita, para trocar a visão"; ic = Icon.CAMERA; skip = !g.shown(GameView.C_CAM); ok = save.cam != learnCam;
+            case 0: s = save.control == 1 ? "Arraste o direcional para virar" : save.control == 2 ? "Incline o aparelho para virar" : g.gasAuto() ? "Segure as setas para virar" : "Setas para virar, pedal para acelerar"; ic = Icon.STEER; if (Math.abs(me.steer) > .3f) learnK += dt; ok = learnK > 1f && learnT > 4f; break;
+            case 1: s = "Segure o gatilho para atirar"; ic = Icon.GUN; skip = me.lo.weapon[Catalog.PRIMARY] < 0; if (me.sinceShot < .2f) learnK += dt; ok = learnK > .5f && learnT > 3f; break;
+            case 2: s = "NITRO dá impulso. Dois se somam!"; ic = Icon.BOLT; skip = me.lo.weapon[3] != 0 || me.util < 1f && me.nitroT <= 0f; ok = me.nitroT > 0f; break;
+            default: s = "Toque na câmera para trocar a visão"; ic = Icon.CAMERA; skip = !g.shown(GameView.C_CAM); ok = save.cam != learnCam;
         }
         if (!skip) hint(s, 0xFFFFD36A, ic, 0f); if (skip || ok || learnT > 10f) { save.learn++; learnT = 0f; g.save.save(); }
     }
@@ -102,9 +102,10 @@ final class Hud {
     private float hintY;
     /** Mensagem na parte de baixo, centralizada entre os botões da esquerda e os da direita (as seguintes empilham para cima). */
     private void hint(String s, int color, int icon, float big) {
+        s = s.replace("R$ ", "R$\u00A0");   // o valor não se separa do cifrão
         float cx = u.W * .5f, l = 0f, r = u.W; for (int i = 0; i < GameView.C_PAUSE; i++) { RectF q = g.ctlR[i]; if (!g.shown(i) || q.bottom < g.H * .5f) continue; if (q.centerX() < cx * u.dp) l = Math.max(l, q.right / u.dp); else r = Math.min(r, q.left / u.dp); }
         android.graphics.Typeface f = big > 0f ? u.head : u.semi; float sz = big > 0f ? big : 14f, ex = icon >= 0 ? sz * 1.35f + 4f : 0f, gap = 2f * (Math.min(cx - l, r - cx) - 8f); u.tp.setTypeface(f); u.tp.setTextSize(sz); float need = u.tp.measureText(s) + ex + 27f, hw = Math.min(gap, 460f); boolean up = false;
-        if (need > gap) { if (big > 0f && need * .70f <= gap) { sz *= (gap - 31f) / (need - 31f) * .97f; ex = icon >= 0 ? sz * 1.35f + 4f : 0f; } else if (gap < 200f) { up = true; hw = Math.min(u.W - 16f, 420f); } }
+        if (need > gap) { if (big > 0f && need * .70f <= gap) { sz *= (gap - 31f) / (need - 31f) * .97f; ex = icon >= 0 ? sz * 1.35f + 4f : 0f; } else if (gap < 200f && need - 27f - ex > 2.1f * (gap - 26f - ex)) { up = true; hw = Math.min(u.W - 16f, 420f); } }
         int n = u.wrap(s, hw - 26f - ex, sz, f, 3); float mx = 0f; for (int i = 0; i < n; i++) mx = Math.max(mx, u.tp.measureText(u.lines.get(i)));
         float w = mx + ex + 24f, lh = sz * (big > 0f ? 1.02f : 1.24f), h = n * lh + 9f, x = cx - w * .5f; if (up) for (int i = 0; i < GameView.C_PAUSE; i++) { RectF q = g.ctlR[i]; if (g.shown(i) && q.bottom > g.H * .5f && q.right / u.dp > x - 4f && q.left / u.dp < x + w + 4f) hintY = Math.min(hintY, q.top / u.dp - 5f); }   // não cabe entre os botões: sobe para logo acima dos que estão no caminho
         float y = hintY - h; u.c.drawPath(u.cut(x, y, w, h, 7f), u.fill(0xC4080A0D)); u.rect(x, y + 7f, 2.6f, h - 7f, color); if (icon >= 0) u.icon(icon, x + 11f + sz * .62f, y + h * .5f, sz * 1.25f, color);

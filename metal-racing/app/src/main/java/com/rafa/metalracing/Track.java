@@ -919,6 +919,12 @@ final class Track {
     }
 
     int zoneAt(int idx) { return zone[wrap(idx)]; }
+
+    /** Pé do looping ou do parafuso logo à frente (até 30 m) do trecho idx, ou -1. */
+    int ribbonAhead(int idx) {
+        for (int f : new int[]{loopIdx, screwIdx}) if (f >= 0) { int d = wrap(f - idx + n); if (d >= 0 && d <= 10) return f; }
+        return -1;
+    }
     static final float WALL_H = 1.3f;
     /** Altura do topo da mureta no índice i (acompanha a rampa/morro). */
     float wallTop(int idx) { int i = wrap(idx); return (zone[i] == RAMP || zone[i] == HILL ? rampZ[i] : 0f) + WALL_H; }

@@ -212,6 +212,7 @@ final class Car {
             default: break;
         }
         if (hover && slick) slick = false;
+        launched = grounded && launch(tr, g, dt);
         if (pl.gravity < 1f) { /* deserto: areia leve */ }
 
         float top = maxSpd;
@@ -288,12 +289,15 @@ final class Car {
             if (lateralSlip > 6f && speed() > 14f) util = Math.min(utilMax, util + 0.16f * dt);
             // limite
             float sp = speed();
-            if (sp > top * 1.04f) { float s = Math.max(top * 1.04f, sp - 40f * dt) / sp; vx *= s; vy *= s; }
+            if (sp > top * 1.04f && !launched) { float s = Math.max(top * 1.04f, sp - 40f * dt) / sp; vx *= s; vy *= s; }
         } else {
             // no ar não há tração nem motor que empurre: rodas soltas e carroceria contra o vento freiam o carro rápido
             float s = (float) Math.exp(-AIR_DRAG * dt);
             vx *= s; vy *= s;
             lateralSlip = 0;
+            if (ch.shape == Catalog.SH_JET && canDrive) {   // caça: as superfícies de controle funcionam no ar e o volante curva o voo
+                float w = steer * .45f * dt, cw = (float) Math.cos(w), sw = (float) Math.sin(w), ox = vx; vx = ox * cw - vy * sw; vy = ox * sw + vy * cw; yaw += w;
+            }
         }
 
         if (wantJet) { wantJet = false; useJets(); }
@@ -446,6 +450,15 @@ final class Car {
         yaw = (float) Math.atan2(ghy, ghx);
         grounded = gOn;
         globeWorld(tr);
+    }
+
+    /** Faixa de impulso antes do looping e do parafuso: quem chega embalado, mesmo num carro pesado, ganha a velocidade que a fita pede. */
+    private boolean launched;
+    private boolean launch(Track tr, float g, float dt) {
+        int i = tr.kind == 0 || tr.kind == 1 ? tr.ribbonAhead(idx) : -1; if (i < 0 || throttle <= 0f) return false;
+        float dist = -((x - tr.px[i]) * tr.tx[i] + (y - tr.py[i]) * tr.ty[i]), v = vx * tr.tx[i] + vy * tr.ty[i], need = 1.05f * (i == tr.loopIdx ? Track.loopVmin(g) : Track.screwVmin(g, tr.screwTurns));
+        if (dist <= 0f || v < 14f || v >= need) return false;
+        float a = Math.min(45f, (need * need - v * v) / (2f * Math.max(1.5f, dist - 1f))) * dt; vx += tr.tx[i] * a; vy += tr.ty[i] * a; return true;
     }
 
     // ---------------------------------------------------------------- looping

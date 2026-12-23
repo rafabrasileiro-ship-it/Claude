@@ -346,7 +346,7 @@ final class RaceGL implements Stage.Extra {
         }
         for (int k = 0; k < ticks; k++) {
             float hx = P[Encaixes.X1] * .45f * K, px = O[0] + T[0] * hx, py = O[1] + T[1] * hx, pz = O[2] + T[2] * hx + P[Encaixes.H] * .45f * K;
-            if (c.burnT > 0 && fx.r() < .75f) fire(O[0] + fx.rr() * 1.4f, O[1] + fx.rr() * 1.4f, O[2] + .5f + fx.r(), .55f, c.vx * .55f, c.vy * .55f);
+            if (c.burnT > 0 && fx.r() < .72f) fire(O[0] + fx.rr() * 1.6f, O[1] + fx.rr() * 1.6f, O[2] + .3f + .9f * fx.r(), .34f + .30f * fx.r(), c.vx * .70f, c.vy * .70f);
             float hp = c.hp / Math.max(1f, c.maxHp);
             if (hp < .32f && fx.r() < .42f) { int j = fx.emit(Fx.SMOKE, px + fx.rr() * .4f, py + fx.rr() * .4f, pz, c.vx * .45f + fx.rr() * .6f, c.vy * .45f + fx.rr() * .6f, 1.8f + fx.r(), 1.1f + fx.r() * .7f, .35f, 1.5f, al(0x1C1917, .62f)); fx.drag[j] = 1.2f; fx.vr[j] = fx.rr(); }
             if (hp < .18f && fx.r() < .4f) fire(px + fx.rr() * .4f, py + fx.rr() * .4f, pz, .42f, c.vx * .6f, c.vy * .6f);
@@ -406,7 +406,7 @@ final class RaceGL implements Stage.Extra {
                 continue;
             }
             cg.ground(x, sd * y, .12f, a3); float px = a3[0], py = a3[1], pz = a3[2];
-            if (zone == Track.MUD && v > 5f && !hover) { for (int k = 0; k < 2; k++) if (fx.r() < .6f) { int j = fx.emit(Fx.CHIP, px, py, pz, c.vx * .35f + fx.rr() * 3f, c.vy * .35f + fx.rr() * 3f, 2.5f + fx.r() * 4.5f, .5f + fx.r() * .4f, .05f + .06f * fx.r(), .05f, al(r.planet == 4 ? 0xA9825A : 0x3B2A1A, .95f)); fx.grav[j] = 16f; fx.vr[j] = fx.rr() * 9f; } if (fx.r() < .25f) puff(px, py, pz, c, .4f, r.planet == 4 ? 1.9f : 1.3f, .8f, r.planet == 4 ? dustC : 0x4A3826, .4f); continue; }
+            if (zone == Track.MUD && v > 5f && !hover) { for (int k = 0; k < 3; k++) if (fx.r() < .6f) { int j = fx.emit(Fx.CHIP, px, py, pz, c.vx * .35f + fx.rr() * 3f, c.vy * .35f + fx.rr() * 3f, 2.5f + fx.r() * 4.5f, .5f + fx.r() * .4f, r.planet == 4 ? .014f + .026f * fx.r() : .025f + .05f * fx.r(), r.planet == 4 ? .024f : .045f, al(r.planet == 4 ? 0xC09A6C : 0x3B2A1A, .95f)); fx.grav[j] = 16f; fx.vr[j] = fx.rr() * 9f; fx.str[j] = 0f; } if (fx.r() < .25f) puff(px, py, pz, c, .4f, r.planet == 4 ? 1.9f : 1.3f, .8f, r.planet == 4 ? dustC : 0x4A3826, .4f); continue; }
             if (zone == Track.ACID && v > 5f && !hover) { if (fx.r() < .6f) { int j = fx.emit(Fx.STREAK, px, py, pz, c.vx * .4f + fx.rr() * 3f, c.vy * .4f + fx.rr() * 3f, 2f + fx.r() * 3.5f, .4f + fx.r() * .3f, .035f, .035f, 0xE070C020); fx.grav[j] = 14f; } if (fx.r() < .25f) puff(px, py, pz, c, .35f, 1.2f, .8f, 0xA8C878, .34f); continue; }
             if (zone == Track.LAVA && !hover) { if (fx.r() < .7f) fire(px, py, pz + .1f, .42f, c.vx * .4f, c.vy * .4f); if (fx.r() < .5f) spark(px, py, pz, c.vx * .4f + fx.rr() * 4f, c.vy * .4f + fx.rr() * 4f, 2f + fx.r() * 5f, .7f, .035f, 0xFF7A20, 1f); continue; }
             if (zone == Track.ICE && v > 6f) { if (fx.r() < .30f + .06f * c.lateralSlip) puff(px, py, pz, c, .30f, 1.2f, .7f, 0xF2F8FF, .42f); continue; }
