@@ -171,7 +171,8 @@ final class RaceGL implements Stage.Extra {
         }
         if (t.screwIdx >= 0) {
             int rel = t.wrap(me.idx - t.screwIdx + t.n / 2) - t.n / 2;
-            if ((me.inLoop && me.onScrew) || (me.alive && rel >= -14 && rel <= 30)) zt = Math.min(zt, .55f);
+            if (me.inLoop && me.onScrew) { tx = me.ix + me.vx * .2f; ty = me.iy + me.vy * .2f; tz = me.iz * .85f; }
+            if (me.inLoop && me.onScrew ? me.screwX < Track.screwLen(t.screwTurns) - 32f : me.alive && !me.inLoop && rel >= -14 && rel <= 2) zt = Math.min(zt, .60f);   // abre de novo antes da saída: a próxima curva precisa aparecer
         }
         if (t.kind == 3) {
             boolean near = me.loopFail || (me.inLoop && me.onTL);
@@ -263,11 +264,7 @@ final class RaceGL implements Stage.Extra {
         float cy = (float) Math.cos(c.iyaw), sy = (float) Math.sin(c.iyaw); float[] T = cg.T, U = cg.U, O = cg.O;
         O[0] = c.ix; O[1] = c.iy; O[2] = c.iz; q.floor = false;
         if (t.globe) { final float R = Car.GLOBE_R; U[0] = -c.gpx / R; U[1] = -c.gpy / R; U[2] = -c.gpz / R; T[0] = c.ghx; T[1] = c.ghy; T[2] = c.ghz; cg.ortho(); return; }
-        if (c.inLoop && c.onTL) { Track.tlFrame(c.tlB, c.screwX, 0f, f12); for (int i = 0; i < 3; i++) { T[i] = f12[3 + i]; U[i] = f12[6 + i]; } cg.ortho(); return; }
-        if (c.inLoop && c.onScrew) {
-            int i = t.screwIdx; Track.screwFrame(c.screwX, 0f, t.screwDir, t.screwTurns, sc);
-            T[0] = t.tx[i] * sc[3] + t.nx[i] * sc[4]; T[1] = t.ty[i] * sc[3] + t.ny[i] * sc[4]; T[2] = sc[5]; U[0] = t.tx[i] * sc[6] + t.nx[i] * sc[7]; U[1] = t.ty[i] * sc[6] + t.ny[i] * sc[7]; U[2] = sc[8]; cg.ortho(); return;
-        }
+        if (c.inLoop && (c.onTL || c.onScrew)) { ride(c, c.onTL ? c.tlB ? 2 : 1 : 0); return; }
         if (c.inLoop || c.loopFail || Math.abs(c.ipitch) > .02f) {
             float cp = (float) Math.cos(c.ipitch), sp = (float) Math.sin(c.ipitch), ld = Track.loopLatD(c.ipitch) * t.loopDir, R = Track.LOOP_R, k = 1f / (float) Math.sqrt(R * R + ld * ld), fT = R * cp * k, fN = ld * k;
             T[0] = cy * fT - sy * fN; T[1] = sy * fT + cy * fN; T[2] = R * sp * k; U[0] = -cy * sp; U[1] = -sy * sp; U[2] = cp; cg.ortho(); return;
@@ -283,6 +280,16 @@ final class RaceGL implements Stage.Extra {
         if (!q.init || dt <= 0f && q.pit == 0f) { q.init = true; q.pit = tp; q.rol = tr; } else { float m = Math.min(1f, dt * k); q.pit += (tp - q.pit) * m; q.rol += (tr - q.rol) * m; }
         T[0] = cy; T[1] = sy; T[2] = q.pit; U[0] = -cy * q.pit + sy * q.rol; U[1] = -sy * q.pit - cy * q.rol; U[2] = 1f;
         float l = (float) Math.sqrt(U[0] * U[0] + U[1] * U[1] + U[2] * U[2]); U[0] /= l; U[1] /= l; U[2] /= l; cg.ortho();
+    }
+
+    /** Pose na fita, tirada da posição desenhada (já suavizada entre passos): as rodas seguem a trajetória da faixa em que o carro está, e não a do centro da pista. */
+    private void ride(Car c, int f) {
+        float s = c.screwX, u = 0f; float[] T = cg.T, U = cg.U;
+        for (int it = 0; it < 4; it++) {
+            t.ride(f, s, 0f, f12); float x = c.ix - f12[0], y = c.iy - f12[1], z = c.iz - f12[2], d = Math.max(-4f, Math.min(4f, x * f12[3] + y * f12[4] + z * f12[5])); s += d; u = x * f12[9] + y * f12[10] + z * f12[11]; if (Math.abs(d) < .01f) break;
+        }
+        for (int i = 0; i < 3; i++) U[i] = f12[6 + i]; u = Math.max(-12f, Math.min(12f, u * t.halfW / t.rideHalf(f, s)));
+        t.ride(f, s + .5f, u, f12); for (int i = 0; i < 3; i++) T[i] = f12[i]; t.ride(f, s - .5f, u, f12); for (int i = 0; i < 3; i++) T[i] -= f12[i]; cg.ortho();
     }
 
     private void car(Car c, float dt) {

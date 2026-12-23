@@ -24,9 +24,9 @@ import java.util.Random;
 
 /** Loop do jogo, máquina de estados, telas (menu/garagem/lobby/…), HUD e controles multitoque. */
 final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runnable, Race.Listener {
-    enum St { TESTS, PILOT, MENU, CAMPAIGN, PICK_CAR, PICK_WEAPON, WORKSHOP, LOBBY, SETTINGS, RACE, PODIUM, CREDITS }
+    enum St { TESTS, PILOT, MENU, CAMPAIGN, PICK_CAR, PICK_WEAPON, WORKSHOP, LOBBY, SETTINGS, RACE, PODIUM, PRIZE, CREDITS }
     // controles
-    static final int C_L = 0, C_R = 1, C_GAS = 2, C_BRK = 3, C_FIRE = 4, C_ORD = 5, C_REAR = 6, C_UTIL = 7, C_PAUSE = 8, C_CAM = 9, C_COUNT = 10;
+    static final int C_L = 0, C_R = 1, C_GAS = 2, C_BRK = 3, C_FIRE = 4, C_ORD = 5, C_REAR = 6, C_UTIL = 7, C_PAUSE = 8, C_COUNT = 9;
 
     final Activity act;
     final Save save;
@@ -192,18 +192,26 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             case WORKSHOP: if (save.sandbox) { save.sync(); if (net != null) net.setLoadout(save.lo.copy()); go(St.LOBBY); } else go(preRace ? St.CAMPAIGN : St.MENU); return true;
             case TESTS: go(St.MENU); return true;
             case CREDITS: go(St.SETTINGS); return true;
+            case PRIZE: prizeDone(false); return true;
             case PILOT: pilotView = -1; pilotPre = false; if (pilotNew) { pilotNew = false; go(St.MENU); } else go(St.CAMPAIGN); return true;
             default: go(st == St.PODIUM && mode == 0 ? St.CAMPAIGN : St.MENU); return true;
         }
     }
 
     void go(St s) {
+        if (save.award != 0 && !save.sandbox && (s == St.CAMPAIGN || s == St.WORKSHOP)) { afterPrize = s; s = St.PRIZE; audio.play(Race.SFX_GO); }   // há um veículo ganho que o jogador ainda não viu
+        if (s != st) carZoom = 1f;
         st = s; scroll = maxScroll = scrollV = 0; tapX = -1; pressed = false; ui.enter();
         updateGestureExclusion();
         music.setList(musicList());
         if (s == St.LOBBY && lobbyMode == 0 && disc == null) disc = new Net.Discovery();
         if (s != St.LOBBY && disc != null) { disc.close(); disc = null; }
     }
+
+    // ---- entrega do veículo-prêmio: uma vez por planeta terminado, antes da campanha ou da oficina
+    private St afterPrize = St.CAMPAIGN;
+    int prizePlanet() { return Math.min(5, Integer.numberOfTrailingZeros(save.award)); }
+    void prizeDone(boolean use) { int p = prizePlanet(); save.award &= save.award - 1; if (use) save.lo.chassis = Catalog.PRIZE_CAR[p]; save.sync(); save.save(); go(afterPrize); }
 
     // ---- convite por link
     volatile String inviteCode, inviteRelay;
@@ -505,8 +513,11 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             if (save.race >= Catalog.racesIn(save.div)) {
                 if (save.points >= Catalog.pointsNeeded(save.div)) {
                     if (save.div == 0) { save.div = 1; podiumMsg = "Divisão A desbloqueada em " + Catalog.PLANETS[save.planet].name + "!"; }
-                    else if (save.planet < 5) { save.planet++; save.div = 0; save.maxPlanet = Math.max(save.maxPlanet, save.planet); podiumMsg = "Novo planeta: " + Catalog.PLANETS[save.planet].name + "! Novos chassis na loja."; }
-                    else podiumMsg = "CAMPEÃO DA GALÁXIA! Você venceu o Metal Racing!";
+                    else {
+                        boolean novo = save.planet == save.maxPlanet; int had = save.award; save.finish(save.planet); String prize = save.award != had ? " Veículo-prêmio: " + Catalog.CHASSIS[Catalog.PRIZE_CAR[save.planet]].name + "." : "";
+                        if (save.planet < 5) { save.planet++; save.div = 0; save.maxPlanet = Math.max(save.maxPlanet, save.planet); podiumMsg = "Próximo planeta: " + Catalog.PLANETS[save.planet].name + "!" + prize + (novo ? " Há veículos novos à venda." : ""); }
+                        else podiumMsg = "CAMPEÃO DA GALÁXIA! Você venceu o Metal Racing!" + prize;
+                    }
                 } else podiumMsg = "Pontos insuficientes (" + save.points + "/" + Catalog.pointsNeeded(save.div) + "). A divisão recomeça.";
                 save.race = 0; save.points = 0;
             }
@@ -556,23 +567,18 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         if (st == St.RACE && paused && editLayout && dlg == null) { layoutTouch(e); return true; }
         float x = e.getX() - ox, y = e.getY() - oy;   // toque no espaço da interface (área útil)
         pressX = x; pressY = y; long t = e.getEventTime(); float el = Math.max(.001f, (t - lastEv) / 1000f); Garage gar = motor.dead ? null : motor.gar;
-        if (st == St.PICK_CAR && dlg == null) {   // zoom da prévia: barra na borda esquerda ou pinça com dois dedos
-            float[] zb = zoomBar();
+        if ((st == St.PICK_CAR || st == St.PICK_WEAPON || st == St.WORKSHOP || st == St.PRIZE) && dlg == null) {   // garagem: a pinça com dois dedos aproxima o veículo (até 3x)
             if (e.getPointerCount() > 1) {
                 float d = (float) Math.hypot(e.getX(1) - e.getX(0), e.getY(1) - e.getY(0)); if (a == MotionEvent.ACTION_POINTER_DOWN || pinch <= 0f) { pinch = Math.max(20f, d); pinchZ = carZoom; }
-                else if (a == MotionEvent.ACTION_MOVE) carZoom = Math.max(1f, Math.min(3f, pinchZ * d / pinch)); dragging = true; pressed = false; if (a == MotionEvent.ACTION_POINTER_UP) pinch = 0f; return true;
+                else if (a == MotionEvent.ACTION_MOVE) carZoom = Math.max(1f, Math.min(3f, pinchZ * d / pinch));
+                dragging = turnCar = pinched = true; pressed = false; if (a == MotionEvent.ACTION_POINTER_UP) pinch = 0f; return true;
             }
-            pinch = 0f; if (a == MotionEvent.ACTION_DOWN && x >= zb[0] && x <= zb[2] && y >= zb[1] && y <= zb[3]) { zoomDrag = true; setZoomFromY(y); return true; }
-            if (zoomDrag) {
-                if (a == MotionEvent.ACTION_MOVE) setZoomFromY(y);
-                else if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) zoomDrag = false;
-                return true;
-            }
+            pinch = 0f; if (pinched) { pinched = false; lastX = x; lastY = y; lastEv = t; flickX = flickY = 0f; }   // o dedo que ficou continua girando o carro, sem salto
         }
         if (a == MotionEvent.ACTION_DOWN) { downX = lastX = x; downY = lastY = y; dragging = false; turnCar = false; pressed = true; scrollV = flickX = flickY = 0f; lastEv = t; }
         else if (a == MotionEvent.ACTION_MOVE) {
             if (!dragging && dlg == null && st != St.SETTINGS) {   // para o lado gira o carro da garagem; para cima ou para baixo rola a lista
-                if (gar != null && (st == St.PICK_CAR || st == St.PICK_WEAPON || st == St.WORKSHOP || st == St.MENU) && Math.abs(x - downX) > 12 * dp) { dragging = turnCar = true; lastX = x; }
+                if (gar != null && (st == St.PICK_CAR || st == St.PICK_WEAPON || st == St.WORKSHOP || st == St.PRIZE || st == St.MENU) && Math.abs(x - downX) > 12 * dp) { dragging = turnCar = true; lastX = x; }
                 else if (Math.abs(y - downY) > 12 * dp && (maxScroll > 0f || st != St.PICK_CAR)) { dragging = true; lastY = y; }
             }
             if (t > lastEv) { flickX += ((x - lastX) / el - flickX) * .5f; flickY += ((y - lastY) / el - flickY) * .5f; lastEv = t; }
@@ -613,7 +619,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         joyOn = false;
         int up = e.getActionMasked() == MotionEvent.ACTION_UP || e.getActionMasked() == MotionEvent.ACTION_CANCEL ? 0 : -1;
         int skip = e.getActionMasked() == MotionEvent.ACTION_POINTER_UP ? e.getActionIndex() : -1;
-        boolean tapPause = false, tapCam = false; int act = e.getActionMasked(), fresh = act == MotionEvent.ACTION_DOWN ? 0 : act == MotionEvent.ACTION_POINTER_DOWN ? e.getActionIndex() : -1;
+        boolean tapPause = false; int act = e.getActionMasked(), fresh = act == MotionEvent.ACTION_DOWN ? 0 : act == MotionEvent.ACTION_POINTER_DOWN ? e.getActionIndex() : -1;
         for (int i = 0; i < e.getPointerCount(); i++) {
             if (up == 0 || i == skip) continue;
             float x = e.getX(i) - ox, y = e.getY(i) - oy;
@@ -621,7 +627,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             for (int k = 0; k < C_COUNT; k++) {
                 if (!shown(k)) continue;
                 RectF r = ctlR[k]; float m = 8 * dp;
-                if (x >= r.left - m && x <= r.right + m && y >= r.top - m && y <= r.bottom + m) { ctl[k] = true; hit = true; if (i == fresh) { if (k == C_PAUSE) tapPause = true; if (k == C_CAM) tapCam = true; } break; }
+                if (x >= r.left - m && x <= r.right + m && y >= r.top - m && y <= r.bottom + m) { ctl[k] = true; hit = true; if (i == fresh && k == C_PAUSE) tapPause = true; break; }
             }
             if (!hit && save.control == 1 && x < W * 0.45f) {
                 if (!joyOn) { if (!joyWasOn || e.getActionMasked() == MotionEvent.ACTION_DOWN || e.getActionMasked() == MotionEvent.ACTION_POINTER_DOWN) { joyOx = x; joyOy = y; } joyOn = true; }
@@ -630,7 +636,6 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         }
         joyWasOn = joyOn;
         if (ctl[C_PAUSE]) { ctl[C_PAUSE] = false; if (tapPause) paused = true; }
-        if (tapCam) { save.cam ^= 1; save.save(); audio.play(Race.SFX_PICK); }
     }
     boolean joyWasOn;
 
@@ -640,7 +645,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         float m = 1f; for (int i = 0; i < C_COUNT; i++) { RectF q = ctlR[i]; if (q.width() <= 0f || !shown(i)) continue; float ox = Math.max(0f, Math.abs(x - q.centerX()) - q.width() * .5f), oy = Math.max(0f, Math.abs(y - q.centerY()) - q.height() * .5f); m = Math.min(m, ((float) Math.sqrt(ox * ox + oy * oy) / dp - 9f) / 16f); }
         return Math.max(0f, m);
     }
-    boolean shown(int k) { return !(k == C_CAM && (motor.dead || race != null && race.track.globe)) && !(k == C_GAS && gasAuto()) && !((k == C_L || k == C_R) && save.control != 0); }
+    boolean shown(int k) { return !(k == C_GAS && gasAuto()) && !((k == C_L || k == C_R) && save.control != 0); }
 
     float ck = 1f;   // escala do conjunto de botões da corrida (diminui em telas baixas para não passar do topo)
 
@@ -658,7 +663,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         setCircle(C_UTIL, fx + 2 * d, fy - 82 * d, sr);
         setCircle(C_BRK, fx - 156 * d, fy + 22 * d, 34 * d);
         setCircle(C_GAS, fx - 156 * d, fy - 46 * d, 34 * d);
-        ctlR[C_PAUSE].set(W - 36 * dp, 0, W, 34 * dp); ctlR[C_CAM].set(W - 36 * dp, 40 * dp, W, 74 * dp);
+        ctlR[C_PAUSE].set(W - 36 * dp, 0, W, 34 * dp);
         for (int k = 0; k < C_PAUSE; k++) {   // posições personalizadas (fração da tela), mantidas dentro da tela
             ctlDef[k].set(ctlR[k]);
             float ox_ = save.ctlOff[k * 2] * W, oy_ = save.ctlOff[k * 2 + 1] * H;
@@ -775,7 +780,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     String money(int v) { String s = moneyS.get(v); if (s == null) { if (moneyS.size() > 400) moneyS.clear(); moneyS.put(v, s = String.format(BR, "R$ %,d", v)); } return s; }
 
     // ---------------------------------------------------------------- estado das telas
-    static final String[] CAM = {"CLÁSSICA", "PERSEGUIÇÃO"};
+    static final String[] CAM = {"POR CIMA", "POR TRÁS"};
     boolean pilotPre;   // escolha de piloto antes da corrida
     boolean pilotNew;   // escolha de piloto no início de uma campanha nova (passo 1 de 3)
     int pilotView = -1;
@@ -817,20 +822,13 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     void startNewGame() { pickMode = 0; pickIdx = 0; pilotNew = true; pilotPre = false; pilotView = -1; go(St.PILOT); }   // 1º passo: o piloto
 
     /** Carro que a garagem mostra ao abrir o jogo. */
-    int previewCar() { return save.started ? save.lo.chassis : Catalog.STARTER_CARS[0]; }
+    int previewCar() { return save.started ? save.lo.chassis : Catalog.COVER_CAR; }
 
     void openWorkshop(boolean before) { preRace = before; go(St.WORKSHOP); }
 
     int[] carList() { return pickMode == 0 ? Catalog.STARTER_CARS : Catalog.ORDER; }
 
-    float carZoom = 1f;          // zoom da prévia na escolha de veículo (1x a 3x)
-    boolean zoomDrag; private float pinch, pinchZ;
-    /** Área da barra de zoom (lado esquerdo): {x0, y0, x1, y1} em px da interface. */
-    float[] zoomBar() { return new float[]{0, 62 * dp, 26 * dp, H - 40 * dp}; }
-    void setZoomFromY(float y) {
-        float[] z = zoomBar(); float t = (y - (z[1] + 10 * dp)) / (z[3] - z[1] - 20 * dp);
-        carZoom = 3f - 2f * Math.max(0f, Math.min(1f, t));
-    }
+    float carZoom = 1f; private float pinch, pinchZ; private boolean pinched;   // zoom do veículo na garagem (1x a 3x), pela pinça
 
     /** Opções da tela de arma: {categoria, arma}. */
     int[][] weaponList() {

@@ -81,7 +81,7 @@ final class Garage implements Stage.Extra {
         tick += dt; ticks = 0; while (tick >= 1f / 60f - .0005f && ticks < 4) { tick -= 1f / 60f; ticks++; } if (ticks == 4 || tick < 0f) tick = 0f;
         pick();
         float k = first ? 1f : Math.min(1f, dt * 6.5f); first = false;
-        ax += (wantX - ax) * k; ay += (wantY - ay) * k; zoom += (wantZ - zoom) * Math.min(1f, k * 1.6f); dim += (wantDim - dim) * k;
+        ax += (wantX - ax) * k; ay += (wantY - ay) * k; zoom += (wantZ - zoom) * Math.min(1f, k * 2.4f); dim += (wantDim - dim) * k;
         pulse = Math.min(1f, pulse + dt * 3.2f); boost = Math.max(0f, boost - dt * 1.7f); idle += dt;
         vel *= (float) Math.exp(-2.2f * dt); yaw += vel * dt;
         if (idle > 2.6f || boost > 0f) { float a = Math.min(1f, (idle - 2.6f) * .8f); if (sway) { float w = 2.15f + .42f * (float) Math.sin(time * .22f), d = w - yaw; d -= (float) Math.floor(d / 6.2831853f + .5f) * 6.2831853f; yaw += d * Math.min(1f, dt * 1.3f) * Math.max(0f, a); } else yaw += dt * (.38f * Math.max(0f, a) + 5.5f * boost * boost); }

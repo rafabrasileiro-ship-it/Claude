@@ -690,7 +690,7 @@ final class Renderer {
         }
         if (t.screwIdx >= 0) {
             int rel = t.wrap(focus.idx - t.screwIdx + t.n / 2) - t.n / 2;
-            if ((focus.inLoop && focus.onScrew) || (focus.alive && rel >= -14 && rel <= 30)) zt = Math.min(zt, 0.55f);
+            if (focus.inLoop && focus.onScrew ? focus.screwX < Track.screwLen(t.screwTurns) - 32f : focus.alive && !focus.inLoop && rel >= -14 && rel <= 2) zt = Math.min(zt, 0.66f);
         }
         if (t.kind == 3) {   // transições (meio-parafuso + meio-looping): câmera afastada e sem adiantar o foco, antes, durante e logo depois
             boolean near = focus.loopFail || (focus.inLoop && focus.onTL);
@@ -1188,9 +1188,9 @@ final class Renderer {
     /** Fita do parafuso: mesma tela de metal do looping, mas girando em torno do eixo da reta. */
     private void drawScrew(Canvas cv, Track t) {
         int i = t.screwIdx;
-        float hw = t.halfW, L = Track.screwLen(t.screwTurns);
-        float mx = t.px[i] + t.tx[i] * L * 0.5f, my = t.py[i] + t.ty[i] * L * 0.5f;
-        float cx = sx(mx, my), cy = sy(mx, my, Track.SCREW_R);
+        float hw = t.halfW, L = Track.screwLen(t.screwTurns), A = Track.screwAdv(t.screwTurns);
+        float mx = t.px[i] + t.tx[i] * A * 0.5f, my = t.py[i] + t.ty[i] * A * 0.5f;
+        float cx = sx(mx, my), cy = sy(mx, my, 9f);
         if (cx < -60 * S || cx > W + 60 * S || cy < -50 * S || cy > H + 50 * S) return;
         final int N = SCREW_N;
         float wx = t.nx[i] * hw, wy = t.ny[i] * hw;
@@ -1198,7 +1198,7 @@ final class Renderer {
             float d0 = -11f + k * 2.4f, bx = t.tx[i] * 1.2f, by = t.ty[i] * 1.2f;
             float ax = t.px[i] + t.tx[i] * d0, ay = t.py[i] + t.ty[i] * d0;
             poly(cv, 0xCCFFC107, sx(ax - wx, ay - wy), sy(ax - wx, ay - wy, 0), sx(ax + wx, ay + wy), sy(ax + wx, ay + wy, 0), sx(ax + wx + bx, ay + wy + by), sy(ax + wx + bx, ay + wy + by, 0), sx(ax - wx + bx, ay - wy + by), sy(ax - wx + bx, ay - wy + by, 0));
-            ax = t.px[i] + t.tx[i] * (L + 3f + k * 2.4f); ay = t.py[i] + t.ty[i] * (L + 3f + k * 2.4f);
+            ax = t.px[i] + t.tx[i] * (A + 3f + k * 2.4f); ay = t.py[i] + t.ty[i] * (A + 3f + k * 2.4f);
             poly(cv, 0xCC69F0AE, sx(ax - wx, ay - wy), sy(ax - wx, ay - wy, 0), sx(ax + wx, ay + wy), sy(ax + wx, ay + wy, 0), sx(ax + wx + bx, ay + wy + by), sy(ax + wx + bx, ay + wy + by, 0), sx(ax - wx + bx, ay - wy + by), sy(ax - wx + bx, ay - wy + by, 0));
         }
         int cnt = 0;

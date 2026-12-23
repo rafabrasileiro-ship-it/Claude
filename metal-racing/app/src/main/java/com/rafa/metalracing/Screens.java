@@ -22,6 +22,7 @@ final class Screens {
             case LOBBY: lobby(); break;
             case SETTINGS: settings(); break;
             case PODIUM: podium(); break;
+            case PRIZE: prize(); break;
             case CREDITS: credits(); break;
             default: break;
         }
@@ -73,7 +74,7 @@ final class Screens {
         float q = Math.max(0f, Math.min(1f, (t - .15f) / .6f)); q = 1f - (1f - q) * (1f - q) * (1f - q); u.a = q; logo(u.W * .5f, u.H * .17f, Math.min(u.W * .70f, 440f) * (1.12f - .12f * q)); u.a = 1f; progress(k, u.H - 14f);
     }
     private float openT = -1f;
-    private static final String[] TIP = {"Dois nitros seguidos se somam: a chama fica amarela, e o impulso é maior e dura mais.", "No looping e no parafuso, entre rápido. Devagar demais, o carro cai.", "O metralhar contínuo aquece a arma. Solte o gatilho antes do superaquecimento.", "Cada carro tem 200 pontos divididos entre cinco características. Escolha conforme a pista.", "Pneu Spike é o melhor no gelo; Lama, na lama; Slick, no asfalto seco.", "Quanto pior a sua última colocação, mais à frente você larga.", "Destruir um adversário rende dinheiro e tira tempo dele.", "Terreno alto nas estatísticas significa menos perda de velocidade na lama e na água.", "Largue minas nas curvas: quem vem atrás tem menos espaço para desviar.", "Em Bogmire o ácido corrói. Prefira a linha seca da pista.", "Nas Configurações há uma câmera de perseguição, atrás do carro.", "Os botões da corrida podem ser arrastados: pausa, Reposicionar botões."};
+    private static final String[] TIP = {"Dois nitros seguidos se somam: a chama fica amarela, e o impulso é maior e dura mais.", "No looping e no parafuso, entre rápido. Devagar demais, o carro cai.", "O metralhar contínuo aquece a arma. Solte o gatilho antes do superaquecimento.", "Cada carro tem 200 pontos divididos entre cinco características. Escolha conforme a pista.", "Pneu Spike é o melhor no gelo; Lama, na lama; Slick, no asfalto seco.", "Quanto pior a sua última colocação, mais à frente você larga.", "Destruir um adversário rende dinheiro e tira tempo dele.", "Terreno alto nas estatísticas significa menos perda de velocidade na lama e na água.", "Largue minas nas curvas: quem vem atrás tem menos espaço para desviar.", "Em Bogmire o ácido corrói. Prefira a linha seca da pista.", "Prefere correr vendo o carro por trás? Troque a câmera nas Configurações.", "Terminar um planeta dá um veículo que nenhuma loja vende.", "Na garagem, afaste dois dedos sobre o veículo para vê-lo de perto.", "Os botões da corrida podem ser arrastados: pausa, Reposicionar botões."};
     /** Carga da corrida: o planeta de destino, uma dica e o progresso. */
     void loading(Race r, float t, float k) {
         u.rect(u.L0, u.T0, u.R0 - u.L0, u.B0 - u.T0, 0xFF07080A); u.a = Math.min(1f, t * 3.5f); u.image(u.art("planeta" + r.planet + ".jpg"), u.L0, u.T0, u.R0 - u.L0, u.B0 - u.T0, 1.04f + .12f * (1f - (float) Math.exp(-t / 6f)), .5f, .5f, 1f);
@@ -138,12 +139,12 @@ final class Screens {
             if (k) switch (i) { case 0: g.lobbyMode = 0; g.closeNet(); g.go(GameView.St.LOBBY); break; case 1: if (save.started) g.openWorkshop(false); else g.startNewGame(); break; case 2: g.go(GameView.St.TESTS); break; default: g.go(GameView.St.SETTINGS); }
         }
         // carro e música
-        Catalog.Chassis ch = save.started ? save.lo.ch() : Catalog.CHASSIS[Catalog.STARTER_CARS[0]]; u.push(24f, 0f, .12f);
+        Catalog.Chassis ch = save.lo.ch(); u.push(24f, 0f, .12f);
         if (save.started) { u.text(ch.name.toUpperCase(), W, H - 40f, 30f, Ui.TXT, R, u.head); u.body(ch.kind, W, H - 27f, 12.5f, Ui.AMBER, R); }
         String t = "♪ " + g.music.title() + " ▶▶"; float tw = Math.min(W - cw - 20f, u.width(g.music.title(), 11.5f, u.semi) + 34f), tx = W - tw; if (u.hit(t, tx, H - 24f, tw, 24f)) g.music.next();
         u.icon(Icon.NOTE, tx + 7f, H - 6f, 12f, Ui.DIM); u.fit(g.music.title(), tx + 15f, H - 2f, 11.5f, Ui.DIM, L, u.semi, tw - 32f); u.icon(Icon.NEXT, W - 6f, H - 6f, 14f, Ui.TXT); u.pop();
     }
-    private Loadout first; private Loadout first() { if (first == null) { first = new Loadout(); first.chassis = Catalog.STARTER_CARS[0]; } return first; }
+    private Loadout first; private Loadout first() { if (first == null) { first = new Loadout(); first.chassis = Catalog.COVER_CAR; } return first; }
 
     // ------------------------------------------------------------------ campanha
     private void campaign() {
@@ -170,7 +171,9 @@ final class Screens {
             final int id = i; boolean open = i <= save.maxPlanet, cur = i == save.planet; float yy = py + i * (ph + 5f); u.push(30f, 0f, .06f + .03f * i); boolean dn = open && !cur && u.down(px, yy, sw, ph);
             u.c.save(); u.c.clipPath(u.cut(px, yy, sw, ph, 7f)); if (!u.image(u.art("mini" + i + ".jpg"), px, yy, sw, ph, 1f, .5f, .5f, open ? 1f : .30f)) u.rect(px, yy, sw, ph, 0xFF1C2026); u.shade(px, yy, sw, ph, true, 0xC0000000, 0x20000000); u.c.restore();
             u.c.drawPath(u.cut(px, yy, sw, ph, 7f), u.line(cur ? Ui.ORANGE : dn ? Ui.AMBER : 0x40FFFFFF, cur ? 2f : 1f));
-            if (open) u.mid(Catalog.PLANETS[i].name, px + 9f, yy + ph * .5f, Math.min(20f, ph * .52f), cur ? 0xFFFFD9A8 : Ui.TXT, L, u.head, sw - 14f); else { u.icon(Icon.LOCK, px + 16f, yy + ph * .5f, 15f, Ui.DIM); u.mid("PLANETA " + (i + 1), px + 27f, yy + ph * .5f, Math.min(16f, ph * .45f), Ui.MUTE, L, u.head, sw - 32f); }
+            boolean won = (save.done & 1 << i) != 0; float n1 = yy + ph * .34f, n2 = yy + ph * .74f, s2 = Math.min(12f, ph * .27f);
+            if (open) u.mid(Catalog.PLANETS[i].name, px + 9f, n1, Math.min(20f, ph * .46f), cur ? 0xFFFFD9A8 : Ui.TXT, L, u.head, sw - 14f); else { u.icon(Icon.LOCK, px + 15f, n1, Math.min(13f, ph * .32f), Ui.DIM); u.mid("PLANETA " + (i + 1), px + 25f, n1, Math.min(17f, ph * .40f), Ui.DIM, L, u.head, sw - 30f); }
+            u.icon(won ? Icon.CHECK : Icon.TROPHY, px + 14f, n2, s2 * 1.1f, won ? Ui.GREEN : 0xFFFFD36A); u.mid(Catalog.CHASSIS[Catalog.PRIZE_CAR[i]].name, px + 24f, n2, s2, won ? 0xFFB6F7C8 : 0xFFE3D3A8, L, u.semi, sw - 29f);   // veículo-prêmio do planeta
             u.pop();
             if (open && !cur && u.hit(Catalog.PLANETS[i].name, px, yy, sw, ph)) g.ask("CORRER EM " + Catalog.PLANETS[i].name.toUpperCase() + "?", "A divisão recomeça na primeira corrida desse planeta. Seu dinheiro e seus carros continuam com você.", "IR", () -> { save.planet = id; save.div = 0; save.race = 0; save.points = 0; save.save(); u.enter(); });
         }
@@ -223,34 +226,48 @@ final class Screens {
     // ------------------------------------------------------------------ escolha do carro
     private final int[] near = new int[2];
     private void pickCar() {
-        final int[] ls = g.carList(); g.pickIdx = Math.max(0, Math.min(ls.length - 1, g.pickIdx)); final int ci = ls[g.pickIdx]; final Catalog.Chassis ch = Catalog.CHASSIS[ci]; boolean starter = g.pickMode == 0, locked = !starter && !save.ownChassis[ci] && ch.unlock > save.maxPlanet;
+        final int[] ls = g.carList(); g.pickIdx = Math.max(0, Math.min(ls.length - 1, g.pickIdx)); final int ci = ls[g.pickIdx]; final Catalog.Chassis ch = Catalog.CHASSIS[ci]; boolean starter = g.pickMode == 0, locked = !starter && save.locked(ci); final int won = Catalog.prizeOf(ci);
         float W = u.W, H = u.H, pw = Math.max(218f, Math.min(268f, W * .355f)), px = W - pw, bh = Math.max(40f, Math.min(48f, H * .14f));
         Loadout l = new Loadout(); l.chassis = ci; if (starter) { l.weapon[0] = -1; l.weapon[3] = -1; } else { for (int i = 0; i < 4; i++) { l.weapon[i] = save.lo.weapon[i]; l.wlvl[i] = save.lo.wlvl[i]; } System.arraycopy(save.partLvl[ci], 0, l.part, 0, 6); }
         near[0] = ls[(g.pickIdx + 1) % ls.length]; near[1] = ls[(g.pickIdx + ls.length - 1) % ls.length]; float mid = (px + u.L0) * .5f + 10f;
         car(l, (mid - u.L0) / (u.R0 - u.L0), .63f, 1.12f * g.carZoom, locked ? .35f : .9f, false, near);
         u.shade(px - 70f, u.T0, u.R0 - px + 70f, u.B0 - u.T0, true, 0x00060709, 0xD8060709);
         if (u.top(starter ? "ESCOLHA SEU CARRO" : "CONCESSIONÁRIA", starter ? "Passo 2 de 3" : null, !starter)) { if (starter) { g.pilotNew = true; g.pilotView = -1; g.go(GameView.St.PILOT); } else g.go(GameView.St.WORKSHOP); return; }
-        // zoom na borda esquerda
-        float[] z = g.zoomBar(); float zx = 13f, z0 = z[1] / u.dp + 10f, z1 = z[3] / u.dp - 10f, kn = z0 + (3f - g.carZoom) / 2f * (z1 - z0); u.round(zx - 1.5f, z0, 3f, z1 - z0, 1.5f, 0x40FFFFFF); u.round(zx - 1.5f, kn, 3f, z1 - kn, 1.5f, 0x99FF8A3C); u.c.drawCircle(zx, kn, g.zoomDrag ? 9f : 7f, u.fill(g.zoomDrag ? Ui.AMBER : 0xE6FFFFFF)); u.icon(Icon.PLUS, zx, z0 - 11f, 11f, Ui.DIM); u.rect(zx - 4f, z1 + 10f, 8f, 1.6f, Ui.DIM);
-        float ay = H * .54f; if (u.chip("◀", Icon.LEFT, 48f, ay, 19f)) { g.pickIdx = (g.pickIdx + ls.length - 1) % ls.length; u.t = Math.min(u.t, .1f); } if (u.chip("▶", Icon.RIGHT, px - 24f, ay, 19f)) { g.pickIdx = (g.pickIdx + 1) % ls.length; u.t = Math.min(u.t, .1f); }
+        float ay = H * .54f; if (u.chip("◀", Icon.LEFT, 24f, ay, 19f)) { g.pickIdx = (g.pickIdx + ls.length - 1) % ls.length; u.t = Math.min(u.t, .1f); } if (u.chip("▶", Icon.RIGHT, px - 24f, ay, 19f)) { g.pickIdx = (g.pickIdx + 1) % ls.length; u.t = Math.min(u.t, .1f); }
         // posição na lista
-        float dw = Math.min(9f, (px - 120f) / ls.length), dx = mid - ls.length * dw * .5f; for (int i = 0; i < ls.length; i++) u.round(dx + i * dw + 1f, H - 8f, dw - 2f, 3f, 1.5f, i == g.pickIdx ? Ui.ORANGE : Catalog.CHASSIS[ls[i]].unlock > save.maxPlanet && !starter ? 0x26FFFFFF : 0x66FFFFFF); u.body((g.pickIdx + 1) + " de " + ls.length, mid, H - 13f, 12f, Ui.DIM, C);
+        float dw = Math.min(9f, (px - 120f) / ls.length), dx = mid - ls.length * dw * .5f; for (int i = 0; i < ls.length; i++) u.round(dx + i * dw + 1f, H - 8f, dw - 2f, 3f, 1.5f, i == g.pickIdx ? Ui.ORANGE : !starter && save.locked(ls[i]) ? 0x26FFFFFF : 0x66FFFFFF); u.body((g.pickIdx + 1) + " de " + ls.length, mid, H - 13f, 12f, Ui.DIM, C);
         // dados
         float py = 40f, ph = H - py - bh - 7f, x = px + 12f, iw = pw - 24f, sh = Math.max(15.5f, Math.min(21f, (ph - 88f) / 7.4f)); u.push(30f, 0f, .02f); u.panel(px, py, pw, ph); float y = py + 26f; u.fit(ch.name.toUpperCase(), x, y, 29f, locked ? Ui.DIM : Ui.TXT, L, u.big, iw); y += 14f;
-        u.fit(ch.kind.toUpperCase(), x, y, 11.5f, Ui.AMBER, L, u.bold, iw); y += 15f; int ml = Math.max(1, Math.min(5, (int) ((py + ph - 5 * sh - 26f - y) / 14f) + 1)); u.para(GameView.classDesc(ch), x, y, iw, 11.3f, 0xFFC9D0D9, ml);
+        u.fit(ch.kind.toUpperCase() + (won >= 0 ? "  •  PRÊMIO DO PLANETA " + (won + 1) : ""), x, y, 11.5f, Ui.AMBER, L, u.bold, iw); y += 15f; int ml = Math.max(1, Math.min(5, (int) ((py + ph - 5 * sh - 26f - y) / 14f) + 1)); u.para(GameView.classDesc(ch), x, y, iw, 11.3f, 0xFFC9D0D9, ml);
         int[] pt = Catalog.points(l); float ys = py + ph - 5 * sh - 21f; u.stats(ch.pts, pt, x, ys, iw, sh); int tot = 0; for (int k : pt) tot += k; float yt = py + ph - 11f; u.rect(x, yt - 9f, iw, .8f, 0x33FFFFFF);
-        u.mid("TOTAL " + tot, x, yt, 15f, 0xFFFFD08A, L, u.head, iw * .5f); u.mid("MUNIÇÃO ×" + (ch.tier == 1 ? "1" : ch.tier == 2 ? "1,5" : "2") + "   HP " + (int) Catalog.bliOf(pt[Catalog.BLI]), x + iw, yt, 11f, Ui.DIM, R, u.bold, iw * .62f); u.pop();
+        u.mid("TOTAL " + tot, x, yt, 15f, 0xFFFFD08A, L, u.head, iw * .5f); u.mid("RESISTÊNCIA " + (int) Catalog.bliOf(pt[Catalog.BLI]), x + iw, yt, 11f, Ui.DIM, R, u.bold, iw * .62f); u.pop();
         // ação
         float by = H - bh; u.push(30f, 0f, .08f); boolean owned = save.ownChassis[ci], using = save.lo.chassis == ci;
         if (starter) { if (u.btn("ESCOLHER ▶", px, by, pw, bh, Ui.PRIMARY)) { g.pickCar = ci; g.pickIdx = 0; g.go(GameView.St.PICK_WEAPON); } }
         else if (using) u.btn("EM USO ✓", px, by, pw, bh, Ui.DARK);
         else if (owned) { if (u.btn("USAR ESTE", Icon.CAR, px, by, pw, bh, Ui.PRIMARY)) { save.lo.chassis = ci; save.sync(); save.save(); g.toast(ch.name + " pronto na oficina"); } }
-        else if (locked) u.btn("🔒 PLANETA " + (ch.unlock + 1), px, by, pw, bh, Ui.LOCKED);
+        else if (locked) u.btn(won >= 0 ? "🔒 TERMINE O PLANETA " + (won + 1) : "🔒 PLANETA " + (ch.unlock + 1), px, by, pw, bh, Ui.LOCKED);
         else if (u.btn("COMPRAR " + g.money(ch.price), Icon.CASH, px, by, pw, bh, save.cash >= ch.price ? Ui.BUY : Ui.LOCKED)) {
             if (save.cash < ch.price) g.toast("Faltam " + g.money(ch.price - save.cash));
             else g.ask("COMPRAR " + ch.name.toUpperCase() + "?", "O preço é " + g.money(ch.price) + ". Restam " + g.money(save.cash - ch.price) + " depois da compra.", "COMPRAR", () -> { if (save.cash < ch.price || save.ownChassis[ci]) return; save.cash -= ch.price; save.ownChassis[ci] = true; save.lo.chassis = ci; save.sync(); save.save(); g.toast(ch.name + " comprado!"); });
         }
         u.pop();
+    }
+
+    // ------------------------------------------------------------------ veículo-prêmio
+    private void prize() {
+        final int p = g.prizePlanet(), ci = Catalog.PRIZE_CAR[p]; final Catalog.Chassis ch = Catalog.CHASSIS[ci]; float W = u.W, H = u.H, pw = Math.max(218f, Math.min(268f, W * .355f)), px = W - pw, bh = Math.max(40f, Math.min(48f, H * .14f)), mid = (px + u.L0) * .5f + 6f;
+        Loadout l = new Loadout(); l.chassis = ci; for (int i = 0; i < 4; i++) { l.weapon[i] = save.lo.weapon[i]; l.wlvl[i] = save.lo.wlvl[i]; } System.arraycopy(save.partLvl[ci], 0, l.part, 0, 6);
+        float[] e = Encaixes.P[ci]; float room = 9f * (px - u.L0) / (u.B0 - u.T0), fit = Math.min(1.12f, Math.min(.86f * room / ((e[Encaixes.X1] - e[Encaixes.X0]) * CarGL.K), 4.35f / (e[Encaixes.H] * CarGL.K)));   // o veículo inteiro cabe entre o título e a ficha
+        car(l, (mid - u.L0) / (u.R0 - u.L0), .68f, fit * g.carZoom, 1f, false, NONE);
+        u.shade(px - 70f, u.T0, u.R0 - px + 70f, u.B0 - u.T0, true, 0x00060709, 0xD8060709); u.shade(u.L0, u.T0, u.R0 - u.L0, H * .46f - u.T0, false, 0xD0060709, 0x00060709); u.glow(mid, H * .98f, 230f, 0x40FFB020);
+        if (!Ui.still && u.t < 9f) {   // papel picado
+            u.c.save(); for (int i = 0; i < 46; i++) { float a = (i * .618034f) % 1f, b = (i * .414214f) % 1f, q = u.t * (.16f + .13f * b) - .25f * a; if (q < 0f || q > 1f) continue; float x = u.L0 + (u.R0 - u.L0) * a + 16f * (float) Math.sin(u.t * (1.4f + b) + i), y = u.T0 + (u.B0 - u.T0) * q, w = 2.2f + 5.2f * Math.abs((float) Math.sin(u.t * (3f + 2f * a) + i * 2f)); u.rect(x - w * .5f, y, w, 4.2f, Ui.alpha(i % 4 == 0 ? Ui.ORANGE : i % 4 == 1 ? Ui.AMBER : i % 4 == 2 ? Ui.CYAN : 0xFFFFFF, Math.min(1f, (1f - q) * 4f))); } u.c.restore();
+        }
+        u.push(-26f, 0f, .05f); u.icon(Icon.TROPHY, 9f, 12f, 19f, 0xFFFFD36A); u.fit(Catalog.PLANETS[p].name.toUpperCase() + " CONCLUÍDO", 23f, 17f, 15f, Ui.AMBER, L, u.bold, px - 40f); u.fit("VOCÊ GANHOU O " + ch.name.toUpperCase(), 0f, 55f, 44f, 0xFFFFE3B0, L, u.big, px - 14f); u.para("Prêmio do planeta " + (p + 1) + ". Nenhuma loja vende este veículo.", 1f, 72f, px - 20f, 13f, Ui.TXT, 2); u.pop();
+        float py = 0f, bb = 2f * bh + 6f, ph = H - py - bb - 7f, x = px + 12f, iw = pw - 24f, sh = Math.max(15.5f, Math.min(22f, (ph - 88f) / 7.4f)); u.push(30f, 0f, .12f); u.panel(px, py, pw, ph); float y = py + 26f; u.fit(ch.name.toUpperCase(), x, y, 29f, Ui.TXT, L, u.big, iw); y += 14f; u.fit(ch.kind.toUpperCase(), x, y, 11.5f, Ui.AMBER, L, u.bold, iw); y += 15f;
+        float ys = py + ph - 5 * sh - 7f; int ml = Math.max(1, Math.min(6, (int) ((ys - 6f - y) / 14f) + 1)); u.para(GameView.classDesc(ch), x, y, iw, 11.3f, 0xFFC9D0D9, ml); u.stats(ch.pts, Catalog.points(l), x, ys, iw, sh); u.pop();
+        u.push(30f, 0f, .2f); boolean use = u.btn("CORRER COM ELE ▶", px, H - bb, pw, bh, Ui.PRIMARY), keep = u.btn("GUARDAR NA GARAGEM", px, H - bh, pw, bh, Ui.DARK); u.pop(); if (use || keep) g.prizeDone(use);
     }
 
     // ------------------------------------------------------------------ escolha da arma
@@ -259,7 +276,7 @@ final class Screens {
         int[][] ls = g.weaponList(); g.pickIdx = Math.max(0, Math.min(ls.length - 1, g.pickIdx)); final int cat = ls[g.pickIdx][0], wi = ls[g.pickIdx][1]; final Catalog.Weapon wd = Catalog.WEAPONS[cat][wi]; boolean starter = g.pickMode == 0, empty = !starter && save.lo.weapon[cat] < 0; int lvl = starter ? 0 : save.wLvl[cat][wi];
         float W = u.W, H = u.H, pw = Math.max(218f, Math.min(268f, W * .355f)), px = W - pw, bh = Math.max(40f, Math.min(48f, H * .14f)), lw = Math.min(176f, W * .27f);
         Loadout l = new Loadout(); if (starter) { l.chassis = g.pickCar; l.weapon[0] = -1; l.weapon[3] = -1; l.weapon[cat] = wi; } else { l = save.lo.copy(); l.weapon[cat] = wi; l.wlvl[cat] = lvl; }
-        car(l, ((lw + px) * .5f - u.L0) / (u.R0 - u.L0), .62f, .98f, .75f, true, NONE); u.shade(px - 70f, u.T0, u.R0 - px + 70f, u.B0 - u.T0, true, 0x00060709, 0xD8060709); u.shade(u.L0, u.T0, lw + 50f - u.L0, u.B0 - u.T0, true, 0xD0060709, 0x00060709);
+        car(l, ((lw + px) * .5f - u.L0) / (u.R0 - u.L0), .62f, .98f * g.carZoom, .75f, true, NONE); u.shade(px - 70f, u.T0, u.R0 - px + 70f, u.B0 - u.T0, true, 0x00060709, 0xD8060709); u.shade(u.L0, u.T0, lw + 50f - u.L0, u.B0 - u.T0, true, 0xD0060709, 0x00060709);
         if (u.top(starter ? "ESCOLHA SUA ARMA" : (empty ? "ACRESCENTAR ARMA" : "TROCAR ARMA"), starter ? "Passo 3 de 3" : GameView.slotName(cat), !starter)) { if (starter) { g.pickIdx = 0; g.go(GameView.St.PICK_CAR); } else g.go(GameView.St.WORKSHOP); return; }
         // lista
         float ih = Math.min(62f, (H - 42f - (ls.length - 1) * 6f) / Math.max(4, ls.length));
@@ -288,7 +305,7 @@ final class Screens {
     private static final float RW = 58f, RP = 52f, RT = 92f, RG = 6f, RH = 24f;
     private void workshop() {
         save.sync(); Catalog.Chassis ch = save.lo.ch(); float W = u.W, H = u.H, lw = Math.max(232f, Math.min(330f, W * .40f)), bh = Math.max(38f, Math.min(46f, H * .135f)), sh = Math.max(15f, Math.min(20f, H * .053f)), ys = H - bh - 9f - 5 * sh;
-        car(save.lo, (lw * .5f + 4f - u.L0) / (u.R0 - u.L0), Math.max(.36f, Math.min(.56f, ((ys + 10f) * .5f - u.T0) / (u.B0 - u.T0))), Math.min(1.05f, .52f + (ys - 40f) / 330f) * fits(save.lo, 8.6f), .85f, true, NONE);
+        car(save.lo, (lw * .5f + 4f - u.L0) / (u.R0 - u.L0), Math.max(.36f, Math.min(.56f, ((ys + 10f) * .5f - u.T0) / (u.B0 - u.T0))), Math.min(1.05f, .52f + (ys - 40f) / 330f) * fits(save.lo, 8.6f) * g.carZoom, .85f, true, NONE);
         u.shade(u.L0, ys - 60f, lw + 60f - u.L0, u.B0 - ys + 60f, false, 0x00060709, 0xF0060709); u.shade(lw - 30f, u.T0, u.R0 - lw + 30f, u.B0 - u.T0, true, 0x00060709, 0xE0060709);
         if (u.top(save.sandbox ? "ORÇAMENTO" : "OFICINA", g.preRace && !save.sandbox ? Catalog.PLANETS[save.planet].name + ", corrida " + (save.race + 1) + " de " + Catalog.racesIn(save.div) : null, true)) {
             if (save.sandbox) { if (g.net != null) g.net.setLoadout(save.lo.copy()); g.go(GameView.St.LOBBY); } else { save.save(); g.go(g.preRace ? GameView.St.CAMPAIGN : GameView.St.MENU); } return;

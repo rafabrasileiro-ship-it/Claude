@@ -38,15 +38,14 @@ final class Hud {
         u.a = 1f; messages(race, me, kmh); lesson(race, me, dt);
     }
     // primeira corrida: uma dica por vez, embaixo; passa quando o jogador faz o que ela pede ou depois de alguns segundos
-    private float learnT, learnK; private int learnCam;
+    private float learnT, learnK;
     private void lesson(Race race, Car me, float dt) {
         if (save.learn >= Save.LESSONS || g.mode == 2 || race.phase != 1 || !me.alive || me.finished || me.inLoop || g.paused || race.track.globe || hintY < u.H - 60f) return;
-        if (learnT == 0f) { learnK = 0f; learnCam = save.cam; } learnT += dt; if (learnT < .8f) return;
+        if (learnT == 0f) learnK = 0f; learnT += dt; if (learnT < .8f) return;
         String s; int ic; boolean ok, skip = false; switch (save.learn) {
             case 0: s = save.control == 1 ? "Arraste o direcional para virar" : save.control == 2 ? "Incline o aparelho para virar" : g.gasAuto() ? "Segure as setas para virar" : "Setas para virar, pedal para acelerar"; ic = Icon.STEER; if (Math.abs(me.steer) > .3f) learnK += dt; ok = learnK > 1f && learnT > 4f; break;
             case 1: s = "Segure o gatilho para atirar"; ic = Icon.GUN; skip = me.lo.weapon[Catalog.PRIMARY] < 0; if (me.sinceShot < .2f) learnK += dt; ok = learnK > .5f && learnT > 3f; break;
-            case 2: s = "NITRO dá impulso. Dois se somam!"; ic = Icon.BOLT; skip = me.lo.weapon[3] != 0 || me.util < 1f && me.nitroT <= 0f; ok = me.nitroT > 0f; break;
-            default: s = "Toque na câmera para trocar a visão"; ic = Icon.CAMERA; skip = !g.shown(GameView.C_CAM); ok = save.cam != learnCam;
+            default: s = "NITRO dá impulso. Dois se somam!"; ic = Icon.BOLT; skip = me.lo.weapon[3] != 0 || me.util < 1f && me.nitroT <= 0f; ok = me.nitroT > 0f;
         }
         if (!skip) hint(s, 0xFFFFD36A, ic, 0f); if (skip || ok || learnT > 10f) { save.learn++; learnT = 0f; g.save.save(); }
     }
@@ -117,8 +116,7 @@ final class Hud {
     }
 
     // ------------------------------------------------------------------ botões
-    private void pause(RectF r) { float k = 1f / u.dp, cx = r.centerX() * k, cy = r.centerY() * k; u.c.drawCircle(cx, cy, 16f, u.fill(0x99101419)); u.c.drawCircle(cx, cy, 16f, u.line(0x59FFFFFF, 1.2f)); u.icon(Icon.PAUSE, cx, cy, 21f, Ui.TXT); if (g.probe != null) g.probe.button("PAUSA", r.left, r.top, r.width(), r.height(), false, false);
-        if (!g.shown(GameView.C_CAM)) return; r = g.ctlR[GameView.C_CAM]; cx = r.centerX() * k; cy = r.centerY() * k; boolean on = save.cam == 1; u.c.drawCircle(cx, cy, 16f, u.fill(0x99101419)); u.c.drawCircle(cx, cy, 16f, u.line(on ? 0xCCFF8A3C : 0x59FFFFFF, 1.2f)); u.icon(Icon.CAMERA, cx, cy, 19f, on ? Ui.AMBER : Ui.TXT); if (g.probe != null) g.probe.button("CÂMERA", r.left, r.top, r.width(), r.height(), false, false); }
+    private void pause(RectF r) { float k = 1f / u.dp, cx = r.centerX() * k, cy = r.centerY() * k; u.c.drawCircle(cx, cy, 16f, u.fill(0x99101419)); u.c.drawCircle(cx, cy, 16f, u.line(0x59FFFFFF, 1.2f)); u.icon(Icon.PAUSE, cx, cy, 21f, Ui.TXT); if (g.probe != null) g.probe.button("PAUSA", r.left, r.top, r.width(), r.height(), false, false); }
     private void disc(float cx, float cy, float r, boolean dn, int ac, boolean ok) {
         u.c.drawCircle(cx, cy, r, u.fill(dn ? Ui.alpha(ac, .62f) : ok ? 0x73101419 : 0x4D101419)); u.c.drawCircle(cx, cy, r - .8f, u.line(ok ? Ui.alpha(ac, dn ? 1f : .75f) : 0x33FFFFFF, 1.6f)); rf.set(cx - r * .80f, cy - r * .80f, cx + r * .80f, cy + r * .80f); u.c.drawArc(rf, 205f, 90f, false, u.line(0x33FFFFFF, r * .06f));
     }

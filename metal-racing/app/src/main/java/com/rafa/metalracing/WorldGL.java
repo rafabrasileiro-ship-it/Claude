@@ -203,39 +203,71 @@ final class WorldGL implements Stage.Extra {
     /** Quadro da fita: ponto do eixo, frente, teto e lateral (12 valores) na posição q. */
     interface Ribbon { void at(float q, float[] o); }
 
-    /** Fita vazada de aço: longarinas, travessas, guarda-rodas nas bordas e (opcional) pés até o chão. */
-    private void ribbon(Ribbon r, float len, float step, float legs, float ground) {
+    /** Fita vazada de aço: longarinas, travessas e guarda-rodas nas bordas. w = forma que dá a largura em cada ponto (nulo = largura da pista). */
+    private void ribbon(Ribbon r, Fita w, float len, float step) {
         int n = Math.round(len / step); step = len / n; float[] a = new float[12], b = new float[12], c = new float[12]; r.at(len / 2, a); Kit k = new Kit(a[0], a[1], a[2], 80f); k.aoH = 0f;
-        r.at(0, a);
         for (int i = 0; i < n; i++) {
-            float q0 = i * step, q1 = q0 + step; r.at(q0, a); r.at(q1, b); r.at(q0 + step / 2, c);
+            float q0 = i * step, q1 = q0 + step, h0 = w == null ? hw : w.half(q0), h1 = w == null ? hw : w.half(q1); r.at(q0, a); r.at(q1, b); r.at(q0 + step / 2, c);
             if (i % 14 == 0 && i > 0) k.flush(c[0], c[1], c[2]);
             k.frame(0, 0, 0, 1, 0, 0, 0, 1, 0, false); k.u0 = i * step;
             for (int j = 0; j <= 8; j++) {   // longarinas sob a grade
-                float u = -hw + j * 3f, w = j == 0 || j == 8 ? .30f : .13f, d = -.20f;
-                rail(k, a, b, u, d, w, j == 0 || j == 8 ? .34f : .20f, j == 0 || j == 8 ? Kit.INDUST : Kit.IRON, i == 0 ? 1 : i == n - 1 ? 2 : 0);
+                float f = -1f + j * .25f; boolean e = j == 0 || j == 8; rail(k, a, b, f * h0, f * h1, -.20f, e ? .30f : .13f, e ? .34f : .20f, e ? Kit.INDUST : Kit.IRON, i == 0 ? 1 : i == n - 1 ? 2 : 0);
             }
             for (int e = 0; e < 2; e++) {   // travessas (o piso)
-                r.at(q0 + (e + .5f) * step / 2f, c); k.frame(c[0], c[1], c[2], c[3], c[4], c[5], c[9], c[10], c[11], side(c));
-                k.box(-.10f, -hw, -.10f, .10f, hw, .0f, (i % 4 == 0 && e == 0) ? Kit.INDUST : Kit.STEEL, 63);
+                float q = q0 + (e + .5f) * step / 2f, h = w == null ? hw : w.half(q); r.at(q, c); k.frame(c[0], c[1], c[2], c[3], c[4], c[5], c[9], c[10], c[11], side(c));
+                k.box(-.095f * step, -h, -.10f, .095f * step, h, .0f, (i % 4 == 0 && e == 0) ? Kit.INDUST : Kit.STEEL, 63);
             }
             k.frame(0, 0, 0, 1, 0, 0, 0, 1, 0, false);
-            for (int sd = -1; sd <= 1; sd += 2) rail(k, a, b, sd * hw, .42f, .16f, .12f, (i / 2) % 2 == 0 ? Kit.RED : Kit.WHITE, i == 0 ? 1 : i == n - 1 ? 2 : 0);
-            r.at(q0, c); k.frame(c[0], c[1], c[2], c[3], c[4], c[5], c[9], c[10], c[11], side(c));
-            for (int sd = -1; sd <= 1; sd += 2) { k.box(-.05f, sd * hw - .05f, 0f, .05f, sd * hw + .05f, .42f, Kit.IRON); if (i % 3 == 0) k.box(-.09f, sd * hw - .09f + sd * .10f, .30f, .09f, sd * hw + .09f + sd * .10f, .48f, planet == 5 ? (sd > 0 ? Kit.N_MAG : Kit.N_CYAN) : Kit.N_ORA); }
-            if (legs > 0f && i > 0 && Math.floor(q0 / legs) != Math.floor((q0 - step) / legs)) {
-                k.frame(0, 0, 0, 1, 0, 0, 0, 1, 0, false);
-                for (int sd = -1; sd <= 1; sd += 2) { float x = c[0] + c[9] * sd * hw, y = c[1] + c[10] * sd * hw, z = c[2] + c[11] * sd * hw - .3f; if (z > ground + 1.2f && c[8] > -.2f) { k.tube(x, y, ground - 1f, x, y, z, .24f, 8, Kit.IRON); k.flat(x, y, ground, 0f); k.box(-.6f, -.6f, -1f, .6f, .6f, .22f, Kit.STONE); k.frame(0, 0, 0, 1, 0, 0, 0, 1, 0, false); } }
+            for (int sd = -1; sd <= 1; sd += 2) rail(k, a, b, sd * h0, sd * h1, .42f, .16f, .12f, (i / 2) % 2 == 0 ? Kit.RED : Kit.WHITE, i == 0 ? 1 : i == n - 1 ? 2 : 0);
+            k.frame(a[0], a[1], a[2], a[3], a[4], a[5], a[9], a[10], a[11], side(a));
+            for (int sd = -1; sd <= 1; sd += 2) { k.box(-.05f, sd * h0 - .05f, 0f, .05f, sd * h0 + .05f, .42f, Kit.IRON); if (i % 3 == 0) k.box(-.09f, sd * h0 - .09f + sd * .10f, .30f, .09f, sd * h0 + .09f + sd * .10f, .48f, planet == 5 ? (sd > 0 ? Kit.N_MAG : Kit.N_CYAN) : Kit.N_ORA); }
+        }
+        done(k, true, STEEL_C[planet], 0, 0);
+    }
+    private static final int[] STEEL_C = {0xFFD9A514, 0xFFB5482A, 0xFFC62828, 0xFF9A9A4A, 0xFFB5452B, 0xFF5E35B1};
+
+    /**
+     * Sustentação de uma fita: a cada passo um anel de oito lados que gira junto com o piso, como a rosca de um parafuso, preso a ele por escoras e
+     * apoiado em dois pés até o chão; por baixo do piso corre um tubo mestre. Onde a curva é fechada (o meio-looping) os anéis dão lugar só ao tubo.
+     */
+    private void cage(Ribbon r, Fita w, boolean rev, float len, float pass, float ground) {
+        float[] a = new float[12], b = new float[12]; r.at(len / 2, a); Kit k = new Kit(a[0], a[1], a[2], 80f); k.aoH = 0f; final float D = 1.55f;
+        int m = Math.round(len / 3f); float st = len / m, lx = 0, ly = 0, lz = 0; boolean on = false;
+        for (int i = 0; i <= m; i++) {   // tubo mestre e escoras em V
+            float q = i * st, h = .55f * (w == null ? hw : w.half(rev ? len - q : q)); r.at(q, a); float x = a[0] - a[6] * D, y = a[1] - a[7] * D, z = a[2] - a[8] * D; boolean now = z > ground + .5f;
+            if (i % 10 == 0) k.flush(a[0], a[1], a[2]); k.frame(0, 0, 0, 1, 0, 0, 0, 1, 0, false);
+            if (now && on) k.tube(lx, ly, lz, x, y, z, .34f, 8, Kit.INDUST);
+            if (now) for (int sd = -1; sd <= 1; sd += 2) k.tube(x, y, z, a[0] + a[9] * h * sd - a[6] * .3f, a[1] + a[10] * h * sd - a[7] * .3f, a[2] + a[11] * h * sd - a[8] * .3f, .12f, 6, Kit.IRON);
+            on = now; lx = x; ly = y; lz = z;
+        }
+        int g = Math.round(len / pass); pass = len / g; float[] px = new float[9], py = new float[9], pz = new float[9];
+        for (int i = 1; i < g; i++) {
+            float q = i * pass; r.at(q, a); if (w != null && w.bend(rev ? len - q : q) > .045f || a[2] - ground < 1.2f && a[8] > .97f) continue;
+            float h = w == null ? hw : w.half(rev ? len - q : q), R = 1.082f * (h + .7f), c = .33f * R; k.flush(a[0], a[1], a[2]); k.frame(0, 0, 0, 1, 0, 0, 0, 1, 0, false);
+            for (int e = 0; e <= 8; e++) { double an = Math.PI / 8 + e * Math.PI / 4; float u = (float) Math.cos(an) * R, v = c + (float) Math.sin(an) * R; px[e] = a[0] + a[9] * u + a[6] * v; py[e] = a[1] + a[10] * u + a[7] * v; pz[e] = a[2] + a[11] * u + a[8] * v; }
+            for (int e = 0; e < 8; e++) bar(k, px[e], py[e], pz[e], px[e + 1], py[e + 1], pz[e + 1], .36f, ground, Kit.INDUST);
+            for (int sd = -1; sd <= 1; sd += 2) {
+                float u0 = sd * h, u1 = sd * R * .924f, up = -.2f; bar(k, a[0] + a[9] * u0 + a[6] * up, a[1] + a[10] * u0 + a[7] * up, a[2] + a[11] * u0 + a[8] * up, a[0] + a[9] * u1 + a[6] * up, a[1] + a[10] * u1 + a[7] * up, a[2] + a[11] * u1 + a[8] * up, .3f, ground, Kit.IRON);
+                float u = sd * R * .383f, v = c - R * .924f; bar(k, a[0] + a[9] * u + a[6] * v, a[1] + a[10] * u + a[7] * v, a[2] + a[11] * u + a[8] * v, a[0] + a[9] * u - a[6] * .3f, a[1] + a[10] * u - a[7] * .3f, a[2] + a[11] * u - a[8] * .3f, .26f, ground, Kit.IRON);
+                int far = 0; for (int e = 1; e < 8; e++) if (sd * (nxy(px[e], py[e], a) - nxy(px[far], py[far], a)) > .05f) far = e;   // pé: do canto mais aberto do anel até o chão
+                if (pz[far] > ground + 1.5f) { k.tube(px[far], py[far], ground - 1f, px[far], py[far], pz[far], .30f, 8, Kit.INDUST); k.flat(px[far], py[far], ground, 0f); k.box(-.8f, -.8f, -1f, .8f, .8f, .3f, Kit.CONCRETE); k.frame(0, 0, 0, 1, 0, 0, 0, 1, 0, false); }
             }
         }
-        done(k, true, new int[]{0xFFD9A514, 0xFFB5482A, 0xFFC62828, 0xFF9A9A4A, 0xFFB5452B, 0xFF5E35B1}[planet], 0, 0);
+        done(k, true, STEEL_C[planet], 0, 0);
+    }
+    /** Distância lateral (em planta) de um ponto ao eixo da fita em a. */
+    private static float nxy(float x, float y, float[] a) { float l = Math.max(1e-3f, (float) Math.hypot(a[3], a[4])); return ((y - a[1]) * a[3] - (x - a[0]) * a[4]) / l; }
+    /** Viga entre dois pontos, cortada no nível do chão. */
+    private static void bar(Kit k, float x0, float y0, float z0, float x1, float y1, float z1, float w, float g, int mat) {
+        g -= .4f; if (z0 < g && z1 < g) return; if (z0 < g) { float f = (g - z0) / (z1 - z0); x0 += (x1 - x0) * f; y0 += (y1 - y0) * f; z0 = g; } else if (z1 < g) { float f = (g - z1) / (z0 - z1); x1 += (x0 - x1) * f; y1 += (y0 - y1) * f; z1 = g; }
+        k.beam(x0, y0, z0, x1, y1, z1, w, w, mat);
     }
     /** true quando (frente, lateral, teto) forma base espelhada em relação à regra da mão direita. */
     private static boolean side(float[] c) { float x = c[4] * c[11] - c[5] * c[10], y = c[5] * c[9] - c[3] * c[11], z = c[3] * c[10] - c[4] * c[9]; return x * c[6] + y * c[7] + z * c[8] < 0f; }
-    private static void rail(Kit k, float[] a, float[] b, float u, float up, float w, float h, int mat, int cap) {
+    private static void rail(Kit k, float[] a, float[] b, float ua, float ub, float up, float w, float h, int mat, int cap) {
         // barra que segue a fita: seção retangular orientada pelo teto local
         float[][] p = new float[8][];
-        for (int e = 0; e < 2; e++) { float[] c = e == 0 ? a : b; for (int q = 0; q < 4; q++) { float du = u + (q == 1 || q == 2 ? w / 2 : -w / 2), dz = up + (q > 1 ? h / 2 : -h / 2); p[e * 4 + q] = new float[]{c[0] + c[9] * du + c[6] * dz, c[1] + c[10] * du + c[7] * dz, c[2] + c[11] * du + c[8] * dz}; } }
+        for (int e = 0; e < 2; e++) { float[] c = e == 0 ? a : b; for (int q = 0; q < 4; q++) { float du = (e == 0 ? ua : ub) + (q == 1 || q == 2 ? w / 2 : -w / 2), dz = up + (q > 1 ? h / 2 : -h / 2); p[e * 4 + q] = new float[]{c[0] + c[9] * du + c[6] * dz, c[1] + c[10] * du + c[7] * dz, c[2] + c[11] * du + c[8] * dz}; } }
         boolean m = side(a);
         for (int e = 0; e < 2; e++) if ((cap & 1 << e) != 0) { float[] A = p[e * 4], B = p[e * 4 + 1], C = p[e * 4 + 2], D = p[e * 4 + 3]; if (m == (e == 0)) k.quad(A[0], A[1], A[2], B[0], B[1], B[2], C[0], C[1], C[2], D[0], D[1], D[2], mat); else k.quad(A[0], A[1], A[2], D[0], D[1], D[2], C[0], C[1], C[2], B[0], B[1], B[2], mat); }
         for (int q = 0; q < 4; q++) { int n = (q + 1) % 4; float[] A = p[q], B = p[4 + q], C = p[4 + n], D = p[n]; if (m) k.quad(A[0], A[1], A[2], B[0], B[1], B[2], C[0], C[1], C[2], D[0], D[1], D[2], mat); else k.quad(A[0], A[1], A[2], D[0], D[1], D[2], C[0], C[1], C[2], B[0], B[1], B[2], mat); }
@@ -252,7 +284,7 @@ final class WorldGL implements Stage.Extra {
                 o[0] = t.px[i] + t.tx[i] * R * sn + t.nx[i] * la; o[1] = t.py[i] + t.ty[i] * R * sn + t.ny[i] * la; o[2] = R * (1f - cs) + .02f;
                 o[3] = t.tx[i] * f + t.nx[i] * l; o[4] = t.ty[i] * f + t.ny[i] * l; o[5] = u; o[6] = -t.tx[i] * sn; o[7] = -t.ty[i] * sn; o[8] = cs;
                 o[9] = t.nx[i]; o[10] = t.ny[i]; o[11] = 0f;
-            }, 2f * (float) Math.PI * R, 1.05f, 0f, 0f);
+            }, null, 2f * (float) Math.PI * R, 1.05f);
             Kit k = new Kit(t.px[i] + t.nx[i] * dir * 12f, t.py[i] + t.ny[i] * dir * 12f, 0, 80f); stripes(k, t.px[i], t.py[i], .02f, t.tx[i], t.ty[i], -11f, Kit.INDUST);
             stripes(k, t.px[i] + t.nx[i] * dir * Track.LOOP_SHIFT, t.py[i] + t.ny[i] * dir * Track.LOOP_SHIFT, .02f, t.tx[i], t.ty[i], 3f, Kit.N_GRE);
             // arcos de sustentação dos dois lados
@@ -262,22 +294,14 @@ final class WorldGL implements Stage.Extra {
             done(k, true);
         }
         if (t.screwIdx >= 0) {
-            final int i = t.screwIdx; final float len = Track.screwLen(t.screwTurns);
-            ribbon((q, o) -> {
-                Track.screwFrame(q, 0f, t.screwDir, t.screwTurns, fr); float X = t.tx[i], Y = t.ty[i], P = t.nx[i], Q = t.ny[i];
-                o[0] = t.px[i] + X * fr[0] + P * fr[1]; o[1] = t.py[i] + Y * fr[0] + Q * fr[1]; o[2] = fr[2] + .03f; o[3] = X * fr[3] + P * fr[4]; o[4] = Y * fr[3] + Q * fr[4]; o[5] = fr[5]; o[6] = X * fr[6] + P * fr[7]; o[7] = Y * fr[6] + Q * fr[7]; o[8] = fr[8];
-                o[9] = o[7] * o[5] - o[8] * o[4]; o[10] = o[8] * o[3] - o[6] * o[5]; o[11] = o[6] * o[4] - o[7] * o[3];
-            }, len, 1.05f, 0f, 0f);
-            Kit k = new Kit(t.px[i] + t.tx[i] * len / 2, t.py[i] + t.ty[i] * len / 2, 0, 90f); stripes(k, t.px[i], t.py[i], .02f, t.tx[i], t.ty[i], -11f, Kit.INDUST); stripes(k, t.px[i] + t.tx[i] * len, t.py[i] + t.ty[i] * len, .02f, t.tx[i], t.ty[i], 3f, Kit.N_GRE);
-            k.frame(t.px[i], t.py[i], 0, t.tx[i], t.ty[i], 0, t.nx[i], t.ny[i], 0, false);
-            for (float x = 12f; x < len - 6f; x += 15f) {   // anéis de sustentação (octógonos) em volta do parafuso
-                float R = 20.6f, zc = 7f + Track.SCREW_UP; float[] px = new float[9], pz = new float[9]; for (int e = 0; e <= 8; e++) { double an = Math.PI / 8 + e * Math.PI / 4; px[e] = (float) Math.cos(an) * R; pz[e] = zc + (float) Math.sin(an) * R; }
-                for (int e = 0; e < 8; e++) { if (pz[e] < 0f && pz[e + 1] < 0f) continue; float y0 = px[e], z0 = pz[e], y1 = px[e + 1], z1 = pz[e + 1]; if (z0 < 0f) { float q = -z0 / (z1 - z0); y0 += (y1 - y0) * q; z0 = -.5f; } if (z1 < 0f) { float q = -z1 / (z0 - z1); y1 += (y0 - y1) * q; z1 = -.5f; } k.beam(x, y0, z0, x, y1, z1, .5f, .5f, Kit.INDUST); }
-            }
+            final int i = t.screwIdx; final Fita w = Track.screw(t.screwTurns);
+            Ribbon r = (q, o) -> { t.ride(0, q, 0f, o); o[2] += .03f; };
+            ribbon(r, w, w.len, 1.35f); cage(r, w, false, w.len, 16f, 0f);
+            Kit k = new Kit(t.px[i] + t.tx[i] * w.adv / 2, t.py[i] + t.ty[i] * w.adv / 2, 0, 110f); stripes(k, t.px[i], t.py[i], .02f, t.tx[i], t.ty[i], -11f, Kit.INDUST); stripes(k, t.px[i] + t.tx[i] * w.adv, t.py[i] + t.ty[i] * w.adv, .02f, t.tx[i], t.ty[i], 3f, Kit.N_GRE);
             done(k, true);
         }
         if (t.kind == 3) {
-            for (int b = 0; b < 2; b++) { final boolean B = b == 1; ribbon((q, o) -> Track.tlFrame(B, q, 0f, o), Track.TL_Q, 1.05f, 0f, ter.base); }
+            for (int b = 0; b < 2; b++) { final boolean B = b == 1; Ribbon r = (q, o) -> t.ride(B ? 2 : 1, q, 0f, o); ribbon(r, null, Track.TL_Q, 1.2f); cage(r, Fitas.NIVEIS, B, Track.TL_Q, 16f, ter.base); }
             Kit k = new Kit(350f, 0, -15f, 60f);   // pilares da reta de cima
             for (float x = 12f; x < Track.TL_X0 - 5f; x += 36f) {
                 k.flush(x, 0, -15f); k.frame(x, 0, 0, 1, 0, 0, 0, 1, 0, false); k.aoH = 0f;

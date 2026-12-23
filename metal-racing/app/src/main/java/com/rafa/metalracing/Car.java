@@ -55,7 +55,7 @@ final class Car {
     float pitch, ppitch;                // inclinação no looping (0 = rodas no chão, π = de cabeça para baixo)
     boolean onScrew; float screwX;      // onScrew: o "looping" em curso é o parafuso (screwX = avanço em metros)
     boolean onTL, tlB;                  // onTL: a fita em curso é uma transição da pista de dois níveis (tlB: false = A, cima → baixo; true = B, baixo → cima); screwX = q (m)
-    boolean inLoop, loopFail, loopDone, loopCrash; float loopTh, loopV, loopLat;   // loopLat: posição lateral do carro na fita (igual à da entrada)
+    boolean inLoop, loopFail, loopDone, rodeScrew, loopCrash; float loopTh, loopV, loopLat;   // loopLat: posição lateral do carro na fita (igual à da entrada)
 
     /** Guarda a pose antes de um passo de física. */
     void savePrev() { px = x; py = y; pz = z; pyaw = yaw; ppitch = pitch; }
@@ -315,7 +315,7 @@ final class Car {
         }
 
         if (tr.kind == 3 && grounded && alive && !loopFail && canDrive) {   // pista de dois níveis: o fim de cada reta é a entrada de uma transição
-            tryEnterTL(tr, dt);
+            tryEnterTL(tr, dt, g);
             if (inLoop) return;
         }
 
@@ -455,8 +455,8 @@ final class Car {
     /** Faixa de impulso antes do looping e do parafuso: quem chega embalado, mesmo num carro pesado, ganha a velocidade que a fita pede. */
     private boolean launched;
     private boolean launch(Track tr, float g, float dt) {
-        int i = tr.kind == 0 || tr.kind == 1 ? tr.ribbonAhead(idx) : -1; if (i < 0 || throttle <= 0f) return false;
-        float dist = -((x - tr.px[i]) * tr.tx[i] + (y - tr.py[i]) * tr.ty[i]), v = vx * tr.tx[i] + vy * tr.ty[i], need = 1.05f * (i == tr.loopIdx ? Track.loopVmin(g) : Track.screwVmin(g, tr.screwTurns));
+        int i = tr.kind == 0 || tr.kind == 1 || tr.kind == 3 ? tr.ribbonAhead(idx) : -1; if (i < 0 || throttle <= 0f) return false;
+        float dist = -((x - tr.px[i]) * tr.tx[i] + (y - tr.py[i]) * tr.ty[i]), v = vx * tr.tx[i] + vy * tr.ty[i], need = 1.05f * (tr.kind == 3 ? Track.tlVmin(g) : i == tr.loopIdx ? Track.loopVmin(g) : Track.screwVmin(g, tr.screwTurns));
         if (dist <= 0f || v < 14f || v >= need) return false;
         float a = Math.min(45f, (need * need - v * v) / (2f * Math.max(1.5f, dist - 1f))) * dt; vx += tr.tx[i] * a; vy += tr.ty[i] * a; return true;
     }
@@ -508,7 +508,7 @@ final class Car {
             float lat = loopLat + tr.loopDir * Track.LOOP_SHIFT;
             x = tr.px[i] + tr.nx[i] * lat; y = tr.py[i] + tr.ny[i] * lat;
             yaw = (float) Math.atan2(tr.ty[i], tr.tx[i]);
-            inLoop = false; loopDone = true; loopTh = 0f;
+            inLoop = false; loopDone = true; rodeScrew = false; loopTh = 0f;
             z = 0f; pitch = 0f; grounded = true; vz = 0f; climb = 0f;
             vx = tr.tx[i] * v; vy = tr.ty[i] * v;
             return;
@@ -557,26 +557,27 @@ final class Car {
         vz = 0f; grounded = false;
     }
 
+    /** Velocidade² na posição s do parafuso: sobe perdendo um pouco e recupera na descida (o motor segue puxando). */
+    private float screwV2(Fita f, float s, float g) { return loopV * loopV - 2f * g * Track.SCREW_CLIMB * f.height(s); }
+
     private void stepScrew(float dt, Track tr, float g) {
-        final float R = Track.SCREW_R;
         wantNitro = wantJet = false;
-        float sx_ = screwX, phi = Track.screwPhi(sx_, tr.screwTurns), pd = Track.screwPhiD(sx_, tr.screwTurns), cs = (float) Math.cos(phi);
-        float lh = (float) Math.sqrt(1f + R * R * pd * pd), kap = R * pd * pd / (1f + R * R * pd * pd);
-        float v2 = loopV * loopV - 2f * g * R * (1f - cs);
-        if (v2 <= 4f || v2 * kap + g * cs < 0f) { detachScrew(tr, Math.max(0f, v2)); return; }
+        Fita f = Track.screw(tr.screwTurns); float s = screwX, v2 = screwV2(f, s, g);
+        if (v2 <= 16f || f.press(s, v2, g) < 0f) { detachScrew(tr, Math.max(0f, v2)); return; }
         float v = (float) Math.sqrt(v2);
-        sx_ += v / lh * dt;
+        s += v * dt;
         int i = tr.screwIdx;
-        if (sx_ >= Track.screwLen(tr.screwTurns)) {   // completou: segue na mesma reta, na mesma posição lateral
-            x = tr.px[i] + tr.tx[i] * Track.screwLen(tr.screwTurns) + tr.nx[i] * loopLat; y = tr.py[i] + tr.ty[i] * Track.screwLen(tr.screwTurns) + tr.ny[i] * loopLat;
+        if (s >= f.len) {   // completou: segue na mesma reta, na mesma posição lateral
+            float o = f.adv + s - f.len;
+            x = tr.px[i] + tr.tx[i] * o + tr.nx[i] * loopLat; y = tr.py[i] + tr.ty[i] * o + tr.ny[i] * loopLat;
             yaw = (float) Math.atan2(tr.ty[i], tr.tx[i]);
-            inLoop = false; onScrew = false; loopDone = true; screwX = 0f;
+            inLoop = false; onScrew = false; loopDone = rodeScrew = true; screwX = 0f;
             z = 0f; pitch = 0f; grounded = true; vz = 0f; climb = 0f;
             vx = tr.tx[i] * v; vy = tr.ty[i] * v;
             return;
         }
-        screwX = sx_;
-        screwPos(tr, sx_);
+        screwX = s;
+        screwPos(tr, s);
         vx = tr.tx[i] * v; vy = tr.ty[i] * v;
     }
 
@@ -601,7 +602,7 @@ final class Car {
     }
 
     /** Entra na transição ao cruzar o último ponto de uma das duas retas, em qualquer ponto da largura da pista. */
-    private void tryEnterTL(Track tr, float dt) {
+    private void tryEnterTL(Track tr, float dt, float g) {
         for (int b = 0; b < 2; b++) {
             int i = tr.tlEntry[b];
             if (i < 0) continue;
@@ -611,7 +612,7 @@ final class Car {
             if (fwd < 3f || Math.abs(lat) > tr.halfW || Math.abs(z - tr.rampZ[i]) > 2f) continue;
             if (rel > 1.5f || rel < -fwd * dt - 0.5f) continue;
             loopLat = Math.max(-10f, Math.min(10f, lat));
-            inLoop = true; onTL = true; tlB = b == 1; screwX = 0f; loopV = speed();
+            inLoop = true; onTL = true; tlB = b == 1; screwX = 0f; loopV = grip(speed(), Track.tlVmin(g));
             tlPlace(tr, 0f);
             vz = 0f; grounded = false;
             return;
@@ -620,24 +621,13 @@ final class Car {
 
     /**
      * Um passo na transição: a velocidade de entrada é mantida (os trilhos seguram o carro; as retas são o teste de velocidade máxima e as
-     * transições não somam nem tiram nada). Só o contato conta: de ponta-cabeça o carro precisa de v²·κ + g·cos ≥ 0 (no topo do looping, v² ≥ g·R).
+     * transições não somam nem tiram nada). Só o contato conta: a curva da fita precisa apertar o carro contra o piso (Track.tlPress ≥ 0).
      */
     private void stepTL(float dt, Track tr, float g) {
         wantNitro = wantJet = false;
-        final float R = Track.TL_RS;
         float q = screwX, v = loopV;
-        boolean screw = tlB ? q >= Track.TL_ARC : q <= Track.TL_LS;
-        Track.tlFrame(tlB, q, 0f, tf);
-        float lh = 1f, nrm;
-        if (screw) {
-            float xs = Math.max(0f, Math.min(Track.TL_LS, tlB ? q - Track.TL_ARC : q)), pd = Track.tlPhiD(xs);
-            float phi = Track.tlPhi(xs) + (tlB ? Track.TL_PI : 0f), kap = R * pd * pd / (1f + R * R * pd * pd);
-            lh = (float) Math.sqrt(1f + R * R * pd * pd);
-            boolean topSlack = Math.abs(phi - Track.TL_PI) < 0.4f;   // junto do topo a fita acaba de girar e o looping começa: contato garantido pelo trecho vizinho
-            nrm = topSlack ? 1f : v * v * kap + g * tf[8];
-        } else nrm = v * v / Track.TL_RL + g * tf[8];
-        if (nrm < 0f) { detachTL(tr, q, v); return; }
-        q += (screw ? v / lh : v) * dt;
+        if (Track.tlPress(tlB, q, v, g) < 0f) { detachTL(tr, q, v); return; }
+        q += v * dt;
         wheelA += v * dt / 0.55f;
         int e = tr.tlEntry[tlB ? 1 : 0];
         float f = e + Math.min(q, Track.TL_Q) / Track.SPACING, d = f - lastF;   // progresso: uma amostra a cada 3 m de q
