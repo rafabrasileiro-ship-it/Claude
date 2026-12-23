@@ -96,8 +96,8 @@ históricos. O inglês britânico terá um capítulo próprio (`courses.dialect 
   de cada palavra vem da comparação com o que foi entendido. Sem reconhecedor, o app oferece autoavaliação ou digitação.
 - **Ligas**: os competidores são simulados no aparelho (não há servidor de ranking).
 - **Progresso**: fica só no aparelho; a cópia em texto do Painel Familiar serve para trocar de celular.
-- **Conteúdo**: escrito e revisado com apoio de IA. Fatos históricos foram conferidos em fontes públicas na maior parte, e as
-  anedotas sem documento aparecem como "conta-se". Uma leitura final por um editor humano continua recomendada.
+- **Conteúdo**: escrito e revisado com apoio de IA. Os episódios históricos das crônicas foram conferidos em fontes públicas
+  ([FONTES.md](FONTES.md) lista cada um); as anedotas sem documento aparecem como "conta-se". Uma leitura final por um editor humano continua recomendada.
 
 ## Licenças de terceiros
 
