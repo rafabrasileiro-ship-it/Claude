@@ -114,6 +114,7 @@
   {
    "from": 1,
    "to": 5,
+   "title": "Saudações, respeito e pontualidade",
    "theme": "Saudações, títulos Sir/Ma'am, verbo to be, apresentações, cortesia e pontualidade",
    "grammar": "Verbo to be (presente), cumprimentos, pronomes pessoais",
    "cast": [
@@ -127,6 +128,7 @@
   {
    "from": 6,
    "to": 10,
+   "title": "O lar, a família e a mesa",
    "theme": "O lar, cômodos, parentesco, refeições em família, gratidão à mesa e hospitalidade",
    "grammar": "This is / these are, possessivos, there is / there are",
    "cast": [
@@ -140,6 +142,7 @@
   {
    "from": 11,
    "to": 15,
+   "title": "Profissões, horas e rotina",
    "theme": "Profissões, números, horas, rotina produtiva, Simple Present e ética do trabalho",
    "grammar": "Simple Present, números e horas, advérbios de frequência",
    "cast": [
@@ -153,6 +156,7 @@
   {
    "from": 16,
    "to": 20,
+   "title": "Cidade, leis e dever cívico",
    "theme": "Direções, cidade, instituições, leis, símbolos nacionais, dever cívico e história básica",
    "grammar": "Imperativo, preposições de lugar, can / must",
    "cast": [
@@ -166,6 +170,7 @@
   {
    "from": 21,
    "to": 26,
+   "title": "Cores, animais e escola",
    "theme": "Cores, animais, natureza, infância respeitosa, obediência aos pais e rotina escolar",
    "grammar": "Adjetivos, there is / there are, can, imperativo gentil",
    "cast": [
@@ -187,6 +192,7 @@
   {
    "from": 27,
    "to": 32,
+   "title": "Memórias de família",
    "theme": "Passado simples, memórias de família, domingos em casa e relatos de esforço",
    "grammar": "Simple Past (regulares e irregulares), going to",
    "cast": [
@@ -200,6 +206,7 @@
   {
    "from": 33,
    "to": 38,
+   "title": "Virtudes e autodomínio",
    "theme": "Virtudes cardeais (prudence, justice, fortitude, temperance), paciência e autodomínio",
    "grammar": "Simple Past contínuo, conjunções because / so / but",
    "cast": [
@@ -213,6 +220,7 @@
   {
    "from": 39,
    "to": 44,
+   "title": "Orçamento, poupança e futuro",
    "theme": "Orçamento doméstico, poupança, compra consciente, planejamento e futuro",
    "grammar": "Futuro com going to e will, quantificadores (much, many)",
    "cast": [
@@ -226,6 +234,7 @@
   {
    "from": 45,
    "to": 52,
+   "title": "Vizinhança, viagens e convivência",
    "theme": "Vizinhança, hospitalidade, viagens em família, comparativos e superlativos, preposições de tempo e lugar, regras de convivência",
    "grammar": "Comparativos, superlativos, preposições de tempo e lugar",
    "cast": [
@@ -239,6 +248,7 @@
   {
    "from": 53,
    "to": 59,
+   "title": "Negócios honestos e liderança",
    "theme": "Livre iniciativa, contratos, propriedade privada, lucro honesto, negociação e liderança servidora",
    "grammar": "Present Perfect, modais de negociação (could, would)",
    "cast": [
@@ -251,6 +261,7 @@
   {
    "from": 60,
    "to": 66,
+   "title": "Marcos da civilização ocidental",
    "theme": "Marcos da civilização ocidental, biografias, causas e consequências",
    "grammar": "Present Perfect vs. Simple Past, conectivos de causa e consequência",
    "cast": [
@@ -262,6 +273,7 @@
   {
    "from": 67,
    "to": 72,
+   "title": "Cidadania, liberdade e ordem",
    "theme": "Cidadania ativa, responsabilidade legal, liberdade e ordem",
    "grammar": "First & Second Conditionals, modais de dever (must, should, ought to)",
    "cast": [
@@ -273,6 +285,7 @@
   {
    "from": 73,
    "to": 78,
+   "title": "Campo, tecnologia e longo prazo",
    "theme": "Gestão de recursos, agronegócio e tecnologia no campo, resiliência e planejamento de longo prazo",
    "grammar": "Futuro contínuo, voz ativa em relatórios, conectivos de planejamento",
    "cast": [
@@ -284,6 +297,7 @@
   {
    "from": 79,
    "to": 85,
+   "title": "Defesa das liberdades",
    "theme": "Argumentação jurídica e cívica, defesa das liberdades individuais",
    "grammar": "Voz passiva, Reported Speech",
    "cast": [
@@ -295,6 +309,7 @@
   {
    "from": 86,
    "to": 92,
+   "title": "Engenharia e grandes projetos",
    "theme": "Engenharia, padrões de excelência e gestão de projetos complexos",
    "grammar": "Third Conditional, linguagem técnica de precisão",
    "cast": [
@@ -306,6 +321,7 @@
   {
    "from": 93,
    "to": 98,
+   "title": "Estratégia, inovação e acordos",
    "theme": "Estratégia empresarial, cadeias produtivas, inovação responsável e mediação de acordos",
    "grammar": "Conectivos formais, modais de possibilidade e dedução",
    "cast": [
@@ -319,6 +335,7 @@
   {
    "from": 99,
    "to": 104,
+   "title": "Clássicos e tradição familiar",
    "theme": "Leitura crítica de textos clássicos (O Peregrino, fábulas, Provérbios e Salmos), conectivos formais e tradição familiar",
    "grammar": "Conectivos formais, linguagem literária e figurada",
    "cast": [
@@ -332,6 +349,7 @@
   {
    "from": 105,
    "to": 111,
+   "title": "Lewis, Chesterton e Burke",
    "theme": "Leitura e análise de ideias clássicas (C. S. Lewis, G. K. Chesterton, Edmund Burke) e textos sapienciais",
    "grammar": "Estruturas complexas de argumentação, nominalização",
    "cast": [
@@ -343,6 +361,7 @@
   {
    "from": 112,
    "to": 118,
+   "title": "Oratória e persuasão",
    "theme": "Oratória pública, retórica persuasiva, tom formal vs. diplomático",
    "grammar": "Subjuntivo formal, inversões enfáticas",
    "cast": [
@@ -355,6 +374,7 @@
   {
    "from": 119,
    "to": 125,
+   "title": "Negociações de alto nível",
    "theme": "Negociações internacionais de alto nível, governança, expressões idiomáticas cultas e análise de cenários",
    "grammar": "Expressões idiomáticas cultas, hedging, condicionais mistas",
    "cast": [
@@ -368,6 +388,7 @@
   {
    "from": 126,
    "to": 130,
+   "title": "Síntese e legado familiar",
    "theme": "Síntese geral do currículo, apresentações sem suporte, domínio fonético avançado e legado familiar",
    "grammar": "Revisão integrada de todo o currículo",
    "cast": [

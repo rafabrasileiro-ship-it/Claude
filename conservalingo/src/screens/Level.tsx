@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { Text } from '../components/Text';
-import { colors, fixed, fonts, radius, space, fs } from '../theme';
+import { colors, fit, fixed, fonts, radius, space, fs } from '../theme';
 import { Btn, Card, H1, P, ProgressBar } from '../components/ui';
 import Portrait from '../art/Portrait';
 import Stage from '../art/Stage';
@@ -72,8 +72,8 @@ export default function LevelScreen({ levelId, onStart, onBack, onOpenLevel }: {
           <TrailNode icon={icon} state={st} gold={gold} onPress={onPress} label={`${title}: ${sub}`} startText={it.kind === 'chest' ? 'ABRIR' : 'COMEÇAR'} />
         </View>
         <View pointerEvents="none" style={[s.label, { top: NODE_TOP - 2, width: labelW }, leftLabel ? { right: '50%', marginRight: -x + NODE / 2 + 10, alignItems: 'flex-end' } : { left: '50%', marginLeft: x + NODE / 2 + 10 }]}>
-          <Text style={[s.nT, leftLabel && { textAlign: 'right' }]} numberOfLines={3}>{title}</Text>
-          <Text style={[s.nS, leftLabel && { textAlign: 'right' }]} numberOfLines={3}>{sub}</Text>
+          <Text style={[s.nT, { fontSize: fit(title, fixed(13), labelW) }, leftLabel && { textAlign: 'right' }]} numberOfLines={3}>{title}</Text>
+          <Text style={[s.nS, { fontSize: fit(sub, fixed(11), labelW) }, leftLabel && { textAlign: 'right' }]}>{sub}</Text>
         </View>
       </View>
     );

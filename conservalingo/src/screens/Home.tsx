@@ -1,7 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { Text } from '../components/Text';
-import { colors, fixed, fonts, radius, space, fs } from '../theme';
+import { colors, fit, fixed, fonts, radius, space, fs } from '../theme';
 import { useStore } from '../store';
 import { curriculum, dailyWisdom, people } from '../engine/content';
 import { LEVELS, blockOf, currentLevel, eraOf, lessonsDone, levelDone, levelUnlocked } from '../engine/levels';
@@ -106,7 +106,7 @@ export default function Home({ onOpenLevel, onStart }: { onOpenLevel: (levelId: 
         <View style={[s.block, { height: H.block - 14 }]}>
           <View style={{ flex: 1 }}>
             <Text style={s.blockK}>NÍVEIS {b.label}</Text>
-            <Text style={s.blockT} numberOfLines={3}>{b.theme}</Text>
+            <Text style={s.blockT} numberOfLines={3}>{b.title}</Text>
           </View>
           <View style={s.crew} accessibilityLabel={`Com ${names(b.cast)}`}>
             {b.cast.slice(0, 4).map((c, i) => <View key={c} style={{ marginLeft: i % 2 ? -8 : 0, marginTop: i > 1 ? -8 : 0 }}><Portrait who={c} size={50} live={false} ring="#FFFFFF" /></View>)}
@@ -134,7 +134,7 @@ export default function Home({ onOpenLevel, onStart }: { onOpenLevel: (levelId: 
         <Pressable onPress={() => (st === 'done' || st === 'current') && onOpenLevel(l.id)} accessibilityElementsHidden
           style={[s.label, { top: NODE_TOP - 6, width: labelW }, leftLabel ? { right: '50%', marginRight: -item.x + NODE / 2 + 10, alignItems: 'flex-end' } : { left: '50%', marginLeft: item.x + NODE / 2 + 10 }]}>
           <Text style={[s.lvN, st === 'planned' && { color: colors.muted }]}>NÍVEL {l.n}</Text>
-          <Text style={[s.lvT, st === 'planned' && { color: colors.muted }, leftLabel && { textAlign: 'right' }]} numberOfLines={3}>{l.title}</Text>
+          <Text style={[s.lvT, { fontSize: fit(l.title, fixed(12), labelW) }, st === 'planned' && { color: colors.muted }, leftLabel && { textAlign: 'right' }]} numberOfLines={3}>{l.title}</Text>
           <Text style={[s.lvS, st === 'done' && { color: colors.olive }]}>
             {st === 'planned' ? 'Em preparação' : st === 'done' ? '✔ Concluído' : st === 'locked' ? '🔒 Bloqueado' : `${done}/10 lições`}
           </Text>
@@ -207,7 +207,7 @@ const s = StyleSheet.create({
   block: { marginTop: 14, flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: colors.navy, borderRadius: radius.lg, paddingHorizontal: space.md, paddingVertical: 8, borderBottomWidth: 4, borderBottomColor: '#0F2142', overflow: 'hidden' },
   crew: { width: 92, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' },
   blockK: { color: colors.gold, fontFamily: fonts.sansBold, fontSize: fixed(11), letterSpacing: 1.2 },
-  blockT: { color: '#fff', fontFamily: fonts.sansBold, fontSize: fixed(13) },
+  blockT: { color: '#fff', fontFamily: fonts.sansBold, fontSize: fixed(16), lineHeight: fixed(16) * 1.22 },
   label: { position: 'absolute' },
   lvN: { fontFamily: fonts.sansBold, fontSize: fixed(11), color: colors.gold, letterSpacing: 1 },
   lvT: { fontFamily: fonts.sansBold, fontSize: fixed(12), color: colors.navy },

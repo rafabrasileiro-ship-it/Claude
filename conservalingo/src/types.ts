@@ -8,7 +8,7 @@ export interface DialogueLine { who: string; en: string; pt: string }
 export type SlotType = 'fundamento' | 'construcao' | 'escuta' | 'dialogo' | 'fala' | 'escrita' | 'intercalacao' | 'cronica' | 'revisao' | 'checkpoint';
 export interface EraDef { era: number; cefr: string; title: string; from: number; to: number }
 export interface SlotDef { slot: number; type: SlotType; title: string; icon: string; desc: string }
-export interface BlockDef { from: number; to: number; label: string; theme: string; grammar: string; cast: string[] }
+export interface BlockDef { from: number; to: number; label: string; title: string; theme: string; grammar: string; cast: string[] }
 export interface LevelDef { n: number; id: string; era: number; cefr: string; block: number; title: string; status: 'available' | 'planned' }
 export interface Curriculum { version: number; lessonsPerLevel: number; eras: EraDef[]; slots: SlotDef[]; blocks: BlockDef[]; levels: LevelDef[] }
 

@@ -67,6 +67,7 @@ if (JSON.stringify(curriculum.slots.map((s) => s.type)) !== JSON.stringify(TYPES
 if (curriculum.blocks.length !== BLOCKS.length) err('blocos de níveis divergem do handoff');
 BLOCKS.forEach(([from, to, cast], i) => {
   const b = curriculum.blocks[i];
+  if (!b?.title || b.title.length > 36) err(`bloco ${i + 1}: o título curto da trilha falta ou passa de 36 letras`);
   if (!b || b.from !== from || b.to !== to) err(`bloco ${from}–${to}: faixa`);
   else if (cast.length && JSON.stringify(b.cast) !== JSON.stringify(cast)) err(`bloco ${from}–${to}: elenco diverge do handoff`);
   LEVELS.filter((l) => l.n >= from && l.n <= to).forEach((l) => { if (l.block !== i) err(`${l.id}: bloco errado`); });
