@@ -2,17 +2,19 @@
   "expo": {
     "name": "True Lingo",
     "slug": "conservalingo",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "backgroundColor": "#F9F7F2",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "br.com.conservalingo.app",
+      "buildNumber": "10",
       "icon": "./assets/icon.png"
     },
     "android": {
       "package": "br.com.conservalingo.app",
+      "versionCode": 10,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-foreground.png",
         "backgroundImage": "./assets/adaptive-background.png",
@@ -62,7 +64,8 @@
             "image": "./assets/splash-icon.png"
           }
         }
-      ]
+      ],
+      "expo-asset"
     ],
     "icon": "./assets/icon.png"
   }

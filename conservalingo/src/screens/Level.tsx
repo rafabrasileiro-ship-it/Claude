@@ -4,7 +4,7 @@ import { colors, fonts, radius, space, fs } from '../theme';
 import { Btn, Card, H1, P, ProgressBar } from '../components/ui';
 import Portrait from '../art/Portrait';
 import Stage from '../art/Stage';
-import { sceneFor } from '../art/Scene';
+import { sceneFor } from '../art/place';
 import { Connector, NODE, OFFSETS, TrailNode, type NodeState } from '../components/Trail';
 import { useStore } from '../store';
 import { curriculum, levelContent, people } from '../engine/content';
@@ -30,7 +30,7 @@ export default function LevelScreen({ levelId, onStart, onBack, onOpenLevel }: {
   const era = eraOf(def); const block = blockOf(def);
   const done = lessonsDone(profile, levelId);
   const next = nextSlot(profile, levelId);
-  const scene = useMemo(() => sceneFor(lv.dialogues.flatMap((d) => d.lines).map((l) => l.en).join(' ')), [levelId]);
+  const scene = useMemo(() => sceneFor(lv.dialogues.flatMap((d) => d.lines).map((l) => l.en).join(' '), '', lv.dialogues.map((d) => d.title).join('. ')), [levelId]);
   const crew = [...new Set([...lv.dialogues.flatMap((d) => d.lines), ...lv.listening.lines].map((l) => l.who).concat(block.cast))];
   const { width } = useWindowDimensions();
   const half = (width - space.md * 2) / 2;

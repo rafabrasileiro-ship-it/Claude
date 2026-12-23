@@ -166,9 +166,9 @@
   "title": "O pagamento dos operários",
   "lines": [
    {
-    "who": "lucas",
-    "en": "The project cost more than the plan, Ayrton.",
-    "pt": "O projeto custou mais do que o previsto, Ayrton."
+    "who": "helena",
+    "en": "Did the project cost more than the plan?",
+    "pt": "O projeto custou mais do que o previsto?"
    },
    {
     "who": "ayrton",
@@ -176,9 +176,9 @@
     "pt": "Custou, mas a equipe terminou no prazo porque trabalhou muito."
    },
    {
-    "who": "lucas",
-    "en": "Some people want to pay them less.",
-    "pt": "Algumas pessoas querem pagar menos a eles."
+    "who": "helena",
+    "en": "And now some people want to pay them less.",
+    "pt": "E agora algumas pessoas querem pagar menos a eles."
    },
    {
     "who": "ayrton",
@@ -186,7 +186,7 @@
     "pt": "Não é justo. Nós fizemos uma promessa."
    },
    {
-    "who": "lucas",
+    "who": "helena",
     "en": "So what are you going to do?",
     "pt": "Então o que você vai fazer?"
    },

@@ -3,6 +3,7 @@ import { Animated, Easing, StyleSheet, View } from 'react-native';
 import Svg from 'react-native-svg';
 import { BentoBack, BentoBody, BentoBow, BentoHead, BentoWing, type BentoMood } from '../art/BentoArt';
 import { useFace } from '../art/face';
+import { useStill } from '../art/motion';
 
 export type { BentoMood };
 const LABEL: Record<BentoMood, string> = {
@@ -23,9 +24,10 @@ const deg = (v: Animated.Value, [a, b]: [number, number]) => v.interpolate({ inp
 /** Tio Bento em camadas (cauda, asas, colete, cabeça e gravata), com 6 estados emocionais animados. */
 export default function Bento({ mood = 'orgulhoso', size = 96, talking = false }: { mood?: BentoMood; size?: number; talking?: boolean }) {
   const v = useRef(new Animated.Value(0)).current;
-  const { blink, mouth } = useFace(talking);
+  const { blink, mouth } = useFace(talking); const still = useStill();
   useEffect(() => {
     v.setValue(0);
+    if (still) { v.setValue(mood === 'saudacao' ? 1 : 0); return; }
     const t = (to: number, duration: number, easing = Easing.inOut(Easing.quad)) => Animated.timing(v, { toValue: to, duration, easing, useNativeDriver: true });
     const anims: Record<BentoMood, () => Animated.CompositeAnimation> = {
       orgulhoso: () => Animated.loop(Animated.sequence([t(1, 1300), t(0, 1300)])),
@@ -38,7 +40,7 @@ export default function Bento({ mood = 'orgulhoso', size = 96, talking = false }
     const a = anims[mood]();
     a.start();
     return () => a.stop();
-  }, [mood]);
+  }, [mood, still]);
 
   const p = POSE[mood];
   const wing = (side: 'l' | 'r') => (

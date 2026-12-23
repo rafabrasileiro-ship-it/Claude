@@ -48,18 +48,18 @@ ayrton: A small number, but a very big bridge. | Um número pequeno, mas uma pon
 ? O que Ayrton estava fazendo à noite? | *Conferindo os números | Dormindo | Tocando piano
 ? O que ele encontrou? | *Um erro | Um atalho | Uma chave
 ? Por que o erro era importante? | *Porque a ponte é grande | Porque Helena reclamou | Porque era segunda-feira
-H 🌉 A Ponte Interditada | Falta um dia para a festa de inauguração. Ayrton vê uma rachadura fina, e todos querem que ele assine o papel.
+H 🌉 A Ponte Interditada | Faltava um dia para a festa de inauguração. Ayrton viu uma rachadura fina, e todos queriam que ele assinasse o papel. À noite, ele conta tudo em casa.
 ayrton: I was walking on the bridge when I saw a small crack. | Eu estava andando na ponte quando vi uma pequena rachadura.
-lucas: The mayor is waiting for your signature, Ayrton. | O prefeito está esperando a sua assinatura, Ayrton.
+helena: And the mayor was waiting for your signature! | E o prefeito estava esperando a sua assinatura!
 !d O que Ayrton viu? | *Uma pequena rachadura | Um carro parado | O prefeito | “A small crack”: uma pequena rachadura.
-lucas: The band is ready, and the food is ready. | A banda está pronta, e a comida está pronta.
-ayrton: I know. But the bridge is not ready. | Eu sei. Mas a ponte não está pronta.
+miguel: Dad, the band was ready, and the food was ready! | Papai, a banda estava pronta, e a comida estava pronta!
+ayrton: I know. But the bridge was not ready. | Eu sei. Mas a ponte não estava pronta.
 !m Assinar agradaria a todos. Por que Ayrton não assinou? | *Porque vidas valem mais que uma festa | Porque não gosta do prefeito | Porque perdeu a caneta | Prudência é ter coragem de dizer “ainda não”.
 helena: Were they angry with you? | Eles ficaram bravos com você?
 ayrton: Yes. They were shouting, so I waited, and I explained. | Ficaram. Estavam gritando, por isso esperei e expliquei.
 !ce Complete: “It was dangerous, ___ I said no.” | *so | because | but | Perigo → consequência: “so”.
-lucas: My friend, we tested the bridge today. The crack was deep. | Meu amigo, testamos a ponte hoje. A rachadura era profunda.
-lucas: Next month, my children are going to cross it, thanks to you. | No mês que vem, meus filhos vão atravessá-la, graças a você.
+ayrton: We tested the bridge today. The crack was deep. | Testamos a ponte hoje. A rachadura era profunda.
+miguel: Next month, my friends are going to cross it, thanks to you! | No mês que vem, meus amigos vão atravessá-la, graças ao senhor!
 !d Como a história terminou? | *A cautela dele evitou um desastre | A festa aconteceu no mesmo dia | Ayrton perdeu o emprego | O teste mostrou que a rachadura era grave.
 R ayrton Good evening! You are late. What happened? | Boa noite! Você está atrasado. O que aconteceu?
 > I was driving when the rain started. | Eu estava dirigindo quando a chuva começou. | It was raining, so I slowed down. ; I was working. ; I am sorry. It was raining.
@@ -112,11 +112,11 @@ miguel: It was hers. I am sorry, Heloísa. | Era dela. Desculpe, Heloísa.
 helena: Good. So what is the right thing now? | Muito bem. Então, qual é a coisa certa agora?
 miguel: She gets my dessert tomorrow, because I ate hers today. | Ela fica com a minha sobremesa amanhã, porque comi a dela hoje.
 L O pagamento dos operários
-lucas: The project cost more than the plan, Ayrton. | O projeto custou mais do que o previsto, Ayrton.
+helena: Did the project cost more than the plan? | O projeto custou mais do que o previsto?
 ayrton: Yes, but the team finished on time because they worked hard. | Custou, mas a equipe terminou no prazo porque trabalhou muito.
-lucas: Some people want to pay them less. | Algumas pessoas querem pagar menos a eles.
+helena: And now some people want to pay them less. | E agora algumas pessoas querem pagar menos a eles.
 ayrton: It isn't fair. We made a promise. | Não é justo. Nós fizemos uma promessa.
-lucas: So what are you going to do? | Então o que você vai fazer?
+helena: So what are you going to do? | Então o que você vai fazer?
 ayrton: I am going to keep it. They deserve every cent. | Vou cumpri-la. Eles merecem cada centavo.
 ? Qual é o problema? | *O projeto custou mais que o previsto | Os operários atrasaram | A ponte caiu
 ? O que algumas pessoas querem fazer? | *Pagar menos | Pagar mais | Contratar mais gente
@@ -160,12 +160,12 @@ s heloisa I was afraid of the storm. | Eu estava com medo da tempestade.
 s ayrton Be brave, Miguel. I am here. | Seja corajoso, Miguel. Eu estou aqui.
 s helena While I was playing, my hands were shaking. | Enquanto eu tocava, minhas mãos tremiam.
 s miguel I was afraid, but I did it anyway. | Eu estava com medo, mas fiz mesmo assim.
-s lucas He stood up for the younger boy. | Ele defendeu o menino mais novo.
+s helena He stood up for the younger boy. | Ele defendeu o menino mais novo.
 s ayrton Hold on tight while we cross the bridge. | Segure firme enquanto atravessamos a ponte.
 s helena A brave person faces her fears. | Uma pessoa corajosa enfrenta os seus medos.
 s miguel She didn't run away. | Ela não fugiu.
 s ayrton While everyone was sleeping, he was working. | Enquanto todos dormiam, ele trabalhava.
-s lucas Courage is not the absence of fear. | Coragem não é a ausência de medo.
+s ayrton Courage is not the absence of fear. | Coragem não é a ausência de medo.
 N While e when | While = enquanto (ação longa): While I was playing, my hands were shaking. // When = quando (ação curta): I was playing when the lights went out. // Afraid pede “of”: afraid of the dark. // Coragem: be brave (adjetivo), courage (substantivo).
 f 1 of / from / with | “Afraid of”: com medo de.
 f 3 While / Because / So | Duas ações ao mesmo tempo: “while”.
@@ -207,7 +207,7 @@ helena: Were you alone, Miguel? | Você estava sozinho, Miguel?
 miguel: For a minute, yes. Then Theo came, and then Arthur. | Por um minuto, estava. Depois o Theo veio, e depois o Arthur.
 ayrton: One brave boy makes two more. | Um menino corajoso faz surgir mais dois.
 !d O que aconteceu depois que Miguel deu o primeiro passo? | *Outros amigos ficaram ao lado dele | Todos fugiram | Ele perdeu o lanche | A coragem de um acorda a dos outros.
-R lucas Tell me, were you afraid when you were a child? | Conte-me, você tinha medo quando era criança?
+R ayrton Tell me, were you afraid when you were a child? | Conte-me, você tinha medo quando era criança?
 > Yes, I was afraid of the dark. | Tinha, eu tinha medo do escuro. | Yes, I was. ; I was afraid of storms. ; Yes, I was afraid of dogs.
 + And what did you do? | E o que você fazia?
 > I called my father. | Eu chamava meu pai. | I prayed. ; I held my mother's hand. ; I was brave.

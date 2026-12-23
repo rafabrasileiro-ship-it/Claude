@@ -8,7 +8,7 @@ import Bento from '../components/Bento';
 import Portrait from '../art/Portrait';
 import Stage from '../art/Stage';
 import Confetti from '../art/Confetti';
-import { sceneFor, type SceneId } from '../art/Scene';
+import { chroniclePlaces, type SceneId } from '../art/place';
 import { useStore } from '../store';
 import { levelContent, people, wisdom } from '../engine/content';
 import { lessonId, levelDef } from '../engine/levels';
@@ -86,11 +86,7 @@ export default function ChronicleScreen({ levelId, onExit }: { levelId: string; 
   const [result, setResult] = useState<LessonResult | null>(null);
   const baseSeed = useMemo(() => Date.now() & 0xffff, []);
   useEffect(() => { preload(levelId); }, []);
-  // O cenário acompanha a história: a cena manda; se ela não der pistas, vale o assunto da crônica inteira.
-  const scenes = useMemo(() => {
-    const all = c.segments.map((g) => g.lines.map((l) => l.en).join(' ')).join(' ');
-    return c.segments.map((g) => sceneFor(g.lines.map((l) => l.en).join(' '), all));
-  }, []);
+  const scenes = useMemo(() => chroniclePlaces(def.n, c), []);
 
   const finish = () => {
     fx('level');

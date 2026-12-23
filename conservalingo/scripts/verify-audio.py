@@ -5,7 +5,7 @@ Uso: python scripts/verify-audio.py [--root .] [--pack L001 L002 …] [--new]   
 Junta vários clipes por janela de 30 s (rápido), compara por texto e por som, e reconfere os suspeitos sozinhos.
 Grava scripts/audio-verified.json (aprovados) e imprime os reprovados.
 """
-import argparse, json, re, subprocess, sys, difflib
+import argparse, importlib.util, json, re, subprocess, sys, difflib
 from pathlib import Path
 import multiprocessing as mp
 import numpy as np
@@ -54,11 +54,13 @@ def main():
     ok_file = root / "scripts/audio-verified.json"
     ok = set(json.loads(ok_file.read_text())) if ok_file.exists() else set()
     clips = {}
-    for p in sorted((root / "src/audio/packs").glob("*.ts")):
-        if p.stem == "index" or (a.pack and p.stem not in a.pack): continue
-        for m in re.finditer(r'^  ("(?:[^"\\]|\\.)*"): \[require\(\'\.\./clips/([^\']+)\'\)', p.read_text(), re.M):
-            v, t = json.loads(m[1]).split("|", 1)
-            if not (a.new and m[2] in ok): clips[m[2]] = (v, t)
+    spec = importlib.util.spec_from_file_location("gravador", root / "scripts/generate-audio.py"); rec = importlib.util.module_from_spec(spec); spec.loader.exec_module(rec)
+    jobs = json.loads((root / "scripts/audio-jobs.json").read_text()); rec.CLIPS.mkdir(parents=True, exist_ok=True); rec.restore(jobs)
+    for pack, rows in jobs.items():
+        if a.pack and pack not in a.pack: continue
+        for v, t, *_ in rows:
+            n = rec.clip_name(v, t)
+            if (rec.CLIPS / n).exists() and not (a.new and n in ok): clips[n] = (v, t)
     dur = {k: v[0] / 1000 for k, v in json.loads((root / "scripts/audio-cache.json").read_text()).items()}
     wins = []; cur = []; size = 0.7
     for f, (v, t) in sorted(clips.items(), key=lambda x: (len(x[1][1].split()) < 2, x[1][0], x[1][1])):

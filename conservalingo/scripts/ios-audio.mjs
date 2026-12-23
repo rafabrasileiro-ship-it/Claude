@@ -1,47 +1,51 @@
 #!/usr/bin/env node
 /**
- * Vozes para iPhone/iPad. O iOS não toca Ogg/Opus: este script converte os clipes para AAC (.m4a) e cria os índices
- * src/audio/packs/*.ios.ts, que o Metro escolhe sozinho ao compilar para iOS. Nada disso vai para o Git nem para o APK.
+ * Vozes para iPhone/iPad. O iOS não toca Ogg/Opus: este script converte cada fala para AAC e cria, ao lado dos pacotes
+ * de src/audio/packs, as versões *.ios.bin e *.ios.ts, que o Metro escolhe sozinho ao compilar para iOS.
+ * Nada disso vai para o Git nem para o APK.
  *
- *   npm run audio:ios            converte o que falta (precisa do ffmpeg)
+ *   npm run audio:ios                  converte o que mudou (precisa do ffmpeg)
  *   node scripts/ios-audio.mjs --eas   usado pelo EAS Build: só age quando a compilação é para iOS
  */
-import { execFile, execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';
-import { cpus } from 'node:os';
+import { execFileSync, spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
+import { cpus, tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 if (process.argv.includes('--eas') && process.env.EAS_BUILD_PLATFORM !== 'ios') process.exit(0);
-const root = join(dirname(fileURLToPath(import.meta.url)), '../src/audio');
-const [from, to, packs] = ['clips', 'clips-ios', 'packs'].map((d) => join(root, d));
+const dir = process.env.PACKS ?? join(dirname(fileURLToPath(import.meta.url)), '../src/audio/packs');
 const has = (cmd) => { try { execFileSync(cmd, ['-version'], { stdio: 'ignore' }); return true; } catch { return false; } };
 if (!has('ffmpeg')) {
   if (process.argv.includes('--eas')) execFileSync('brew', ['install', 'ffmpeg'], { stdio: 'inherit' });
   else { console.error('Instale o ffmpeg (no Mac: brew install ffmpeg) e rode de novo.'); process.exit(1); }
 }
-mkdirSync(to, { recursive: true });
-const names = readdirSync(from).filter((f) => f.endsWith('.ogg')).map((f) => f.slice(0, -4));
-const keep = new Set(names.map((n) => `${n}.m4a`));
-readdirSync(to).filter((f) => !keep.has(f)).forEach((f) => unlinkSync(join(to, f)));
-const todo = names.filter((n) => !existsSync(join(to, `${n}.m4a`)));
-let done = 0;
-const convert = () => new Promise((ok, fail) => {
-  const n = todo.pop(); if (!n) { ok(); return; }
-  const tmp = join(to, `.${n}.m4a`);
-  execFile('ffmpeg', ['-y', '-loglevel', 'error', '-i', join(from, `${n}.ogg`), '-ar', '24000', '-ac', '1', '-c:a', 'aac', '-b:a', '40k', '-movflags', '+faststart', tmp], (e) => {
-    if (e) { fail(e); return; }
-    renameSync(tmp, join(to, `${n}.m4a`));
-    if (++done % 1000 === 0) console.log(`${done} clipes convertidos`);
-    convert().then(ok, fail);
-  });
+let serial = 0;
+/** Uma fala Ogg/Opus → AAC em MP4 (o índice do MP4 só pode ser gravado em arquivo, não em pipe). */
+const convert = (ogg) => new Promise((ok, fail) => {
+  const tmp = join(tmpdir(), `falas-${process.pid}-${serial++}.m4a`);
+  const p = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-i', 'pipe:0', '-ar', '24000', '-ac', '1', '-c:a', 'aac', '-b:a', '40k', '-map_metadata', '-1', '-fflags', '+bitexact', '-movflags', '+faststart', tmp], { stdio: ['pipe', 'inherit', 'inherit'] });
+  p.on('error', fail); p.stdin.on('error', () => {});
+  p.on('close', (code) => { if (code) { fail(new Error(`ffmpeg saiu com ${code}`)); return; } const out = readFileSync(tmp); unlinkSync(tmp); ok(out); });
+  p.stdin.end(ogg);
 });
-await Promise.all(Array.from({ length: cpus().length }, convert));
-for (const f of readdirSync(packs)) {
-  if (f.endsWith('.ios.ts')) unlinkSync(join(packs, f));
+const ids = readdirSync(dir).filter((f) => /^\w+\.bin$/.test(f)).map((f) => f.slice(0, -4));
+readdirSync(dir).filter((f) => /\.ios\.(bin|ts)$/.test(f) && !ids.includes(f.split('.')[0])).forEach((f) => unlinkSync(join(dir, f)));
+let clips = 0; let made = 0;
+for (const id of ids) {
+  const [ts, bin] = [readFileSync(join(dir, `${id}.ts`), 'utf8'), readFileSync(join(dir, `${id}.bin`))];
+  const stamp = createHash('sha1').update(ts).update(bin).digest('hex').slice(0, 16);
+  const out = join(dir, `${id}.ios.ts`);
+  const rows = [...ts.matchAll(/^( {2}"(?:[^"\\]|\\.)*": \[)(\d+), (\d+), /gm)]; clips += rows.length;
+  if (existsSync(out) && existsSync(join(dir, `${id}.ios.bin`)) && readFileSync(out, 'utf8').includes(stamp)) continue;
+  const want = [...new Map(rows.map((m) => [m[2], Number(m[3])]))]; const done = new Map();
+  await Promise.all(Array.from({ length: cpus().length }, async () => { for (let x = want.pop(); x; x = want.pop()) done.set(x[0], await convert(bin.subarray(Number(x[0]), Number(x[0]) + x[1]))); }));
+  let at = 0; const pos = new Map(); const parts = [];
+  for (const [k, b] of [...done].sort((a, b) => a[0] - b[0])) { pos.set(k, [at, b.length]); parts.push(b); at += b.length; }
+  writeFileSync(join(dir, `${id}.ios.bin`), Buffer.concat(parts));
+  writeFileSync(out, `// ${stamp} · gerado por scripts/ios-audio.mjs\n` + ts.replace(/^( {2}"(?:[^"\\]|\\.)*": \[)(\d+), (\d+), /gm, (_, head, k) => `${head}${pos.get(k).join(', ')}, `).replace(`./${id}.bin`, `./${id}.ios.bin`).replace("ext: 'ogg'", "ext: 'm4a'"));
+  made++;
+  if (made % 20 === 0) console.log(`${made} pacotes convertidos`);
 }
-for (const f of readdirSync(packs)) {
-  if (f === 'index.ts') continue;
-  writeFileSync(join(packs, f.replace(/\.ts$/, '.ios.ts')), readFileSync(join(packs, f), 'utf8').replace(/\.\.\/clips\/([0-9a-f]+)\.ogg/g, '../clips-ios/$1.m4a'));
-}
-console.log(`✔ vozes prontas para iOS: ${names.length} clipes (${done} novos)`);
+console.log(`✔ vozes prontas para iOS: ${clips} falas em ${ids.length} pacotes (${made} convertidos agora)`);

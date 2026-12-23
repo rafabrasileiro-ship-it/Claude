@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { BackHandler, Pressable, StyleSheet, Text, View } from 'react-native';
+import { BackHandler, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
@@ -120,6 +120,9 @@ function Shell() {
     </SafeAreaView>
   );
 }
+
+// Só no APK de teste do CI; no app normal a condição é falsa na compilação e o autoteste fica de fora.
+if (process.env.EXPO_PUBLIC_SELFTEST === '1') Linking.getInitialURL().then((u) => { if (u?.includes('autoteste')) require('./engine/selfTest').run(); });
 
 export default function App() {
   const [loaded] = useFonts({ Merriweather_400Regular, Merriweather_700Bold, Inter_400Regular, Inter_500Medium, Inter_700Bold });

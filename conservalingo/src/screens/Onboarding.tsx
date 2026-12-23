@@ -18,7 +18,7 @@ export default function Onboarding({ onPlacement }: { onPlacement: () => void })
   const known = Object.keys(profile.completed).length > 0; // já estudou em uma versão anterior: só confirma
   const [step, setStep] = useState(0);
   const [name, setName] = useState(profile.name === 'Aluno' ? '' : profile.name);
-  const [who, setWho] = useState<{ sex: 'M' | 'F'; child: boolean } | null>(null);
+  const [who, setWho] = useState<{ sex: 'M' | 'F'; child: boolean } | null>(profile.name === 'Aluno' ? null : { sex: profile.sex, child: profile.isChild });
   const [face, setFace] = useState<string | null>(null);
   const [sel, setSel] = useState<string | null>(null);
   const [custom, setCustom] = useState('');

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { readdirSync } from 'node:fs';
+import { PACK_DIR, readPack } from './pack-reader';
 import { curriculum, earGroups, levelContent, lineText, radio, readings, wisdom } from '../src/engine/content';
 import { AVAILABLE, LEVELS, allItems, currentLevel, isDone, lessonId, lessonUnlocked, levelDone, levelUnlocked, nextSlot } from '../src/engine/levels';
 import {
@@ -268,10 +268,19 @@ assert.equal(cmp(['The bread is fresh.'], 'xyz'), 'The bread is fresh.');
 // ── Cópia de segurança e gravação no aparelho ──
 const rich: Profile = { ...q, name: 'Heloísa “Lôla” 🦅', talents: 321, proverbs: { w19: { seen: 2, memorized: true } }, placed: 27, radio: { R01: 3 }, books: { salmo23: 2 }, outfit: 'outfit-field' };
 const code = exportProfile(rich); const back = importProfile(`Meu progresso:\n${code.slice(0, 90)}\n${code.slice(90)}\nAté logo!`)!;
-assert.ok(back, 'código com texto em volta e quebras de linha'); assert.equal(back.name, rich.name); assert.deepEqual(back.completed, rich.completed); assert.deepEqual(back.phon, rich.phon); assert.equal(back.outfit, 'outfit-field');
-assert.ok(Math.abs(back.srs['L001:c4'].s - rich.srs['L001:c4'].s) < 0.01 && Math.abs(back.srs['L001:c4'].due - rich.srs['L001:c4'].due) <= 3e4);
+assert.ok(back, 'código com texto em volta e quebras de linha'); assert.equal(back.name, rich.name); assert.deepEqual(back.completed, rich.completed); const hourly = (ph: Profile['phon']) => Object.fromEntries(Object.entries(ph).map(([k, e]) => [k, { ...e, at: Math.round(e.at / 36e5) }]));
+assert.deepEqual(hourly(back.phon), hourly(rich.phon)); assert.equal(back.outfit, 'outfit-field'); assert.deepEqual(back.radio, rich.radio);
+assert.deepEqual(Object.keys(back.srs), Object.keys(rich.srs)); assert.ok(Math.abs(back.srs['L001:c4'].s / rich.srs['L001:c4'].s - 1) < 0.06 && Math.abs(back.srs['L001:c4'].due - rich.srs['L001:c4'].due) <= 36e5);
 assert.equal(importProfile(code.slice(0, -3)), null); assert.equal(importProfile(code.replace(/.$/, (x) => (x === 'A' ? 'B' : 'A'))), null); assert.equal(importProfile('olá'), null);
 const heavy: Profile = { ...rich, srs: Object.fromEntries(AVAILABLE.flatMap((l) => allItems(levelContent(l.id)!).map((it) => [`${l.id}:${it.ref}`, review(undefined, true, Date.now())]))) };
+// Curso inteiro concluído, com histórico realista de revisões: o código ainda cabe em uma mensagem do WhatsApp (65.536 letras)
+const DAYMS = 864e5; const nowMs = Date.now(); const dice = mulberry32(7);
+const graduate: Profile = { ...rich, completed: Object.fromEntries(AVAILABLE.flatMap((l) => Array.from({ length: 10 }, (_, i) => [lessonId(l.id, i + 1), 3]))),
+  srs: Object.fromEntries(AVAILABLE.flatMap((l) => [...allItems(levelContent(l.id)!).map((it) => `${l.id}:${it.ref}`), ...Array.from({ length: 8 }, (_, i) => `${l.id}@${i + 1}.${i}`)].map((k, i) => {
+    let t = nowMs - (130 - l.n) * 5 * DAYMS - (i % 10) * DAYMS; let x = review(undefined, dice() > 0.1, t);
+    for (;;) { t = Math.max(x.due, t) + dice() * 5 * DAYMS; if (t > nowMs) return [k, x]; x = review(x, dice() > 0.12, t); }
+  }))), days: Object.fromEntries(Array.from({ length: 400 }, (_, i) => [dayKey(new Date(nowMs - i * DAYMS)), 2])) };
+const long = exportProfile(graduate); assert.ok(long.length < 65_000, `código de ${long.length} letras não cabe em uma mensagem`); assert.deepEqual(importProfile(long)!.completed, graduate.completed);
 const state: AppState = { version: 1, activeProfileId: heavy.id, parentPin: '1234', profiles: [heavy, { ...heavy, id: 'p2' }, fresh()] };
 async function storage() {
   for (const [st, size] of [[state, undefined], [state, 50_000], [{ ...state, profiles: [fresh()] }, undefined]] as [AppState, number | undefined][]) {
@@ -291,15 +300,22 @@ assert.deepEqual(Object.keys(stale.srs), ['L001:c4', 'L001@q1']); assert.equal(s
 for (const l of AVAILABLE) for (const sl of [1, 2, 4, 6, 10]) buildLesson(levelContent(l.id)!, sl, fresh(), mulberry32(l.n)).exercises.forEach((e) => { if (e.srsKey) assert.ok(cardExists(e.srsKey), `${l.id}-${sl}: cartão ${e.srsKey} não encontra o item`); });
 assert.ok(buildPractice({ ...fresh(), srs: { 'L001:c99': { ...c, due: 0 }, 'L001:c4': { ...c, due: 1 } } }, rnd).length === 1, 'cartão órfão não trava a revisão');
 
-// ── Tempos de cada palavra (karaokê e trechos tocados da mesma gravação) ──
+// ── Vozes: cada fala está inteira no arquivo do pacote, com um tempo por palavra (karaokê e trechos da mesma gravação) ──
 let timed = 0;
-const PACKS = join(__dirname, '../src/audio/packs');
-for (const f of readdirSync(PACKS).filter((x) => /^(L\d{3}|R\d{2}|wisdom|library)\.ts$/.test(x))) {
-  for (const m of readFileSync(join(PACKS, f), 'utf8').matchAll(/^ {2}("(?:[^"\\]|\\.)*"): \[require\('[^']+'\), (\[[\d,]*\]), (\d+)\],$/gm)) {
-    const text = (JSON.parse(m[1]) as string).split('|').slice(1).join('|'); const ts = JSON.parse(m[2]) as number[]; const dur = Number(m[3]); timed++;
-    assert.equal(ts.length, text.split(/\s+/).length, `${f}: uma marca por palavra em "${text}"`);
-    assert.ok(ts.every((x, i) => i === 0 || x >= ts[i - 1]) && ts[ts.length - 1] < dur, `${f}: marcas fora de ordem em "${text}"`);
+const packIds = readdirSync(PACK_DIR).filter((x) => /^\w+\.bin$/.test(x)).map((x) => x.slice(0, -4));
+const packs = new Map(packIds.map((id) => [id, readPack(id)!]));
+for (const [id, { bytes, clips }] of packs) {
+  const cuts = new Map<number, number>();
+  for (const [key, c] of clips) {
+    if (typeof c === 'string') { assert.equal(typeof packs.get(c)?.clips.get(key), 'object', `${id}: "${key}" aponta para ${c}, que não tem essa fala`); continue; }
+    assert.equal(bytes.toString('latin1', c.at, c.at + 4), 'OggS', `${id}: "${key}" não começa em um clipe`); cuts.set(c.at, c.size);
+    if (id === 'words') continue; // palavras soltas: a chave é a palavra, não o texto falado
+    const text = key.split('|').slice(1).join('|'); timed++;
+    assert.equal(c.ts.length, text.split(/\s+/).length, `${id}: uma marca por palavra em "${text}"`);
+    assert.ok(c.ts.every((x, i) => i === 0 || x >= c.ts[i - 1]) && c.ts[c.ts.length - 1] < c.dur, `${id}: marcas fora de ordem em "${text}"`);
   }
+  let end = 0; for (const [at, size] of [...cuts].sort((x, y) => x[0] - y[0])) { assert.equal(at, end, `${id}: sobra ou falta no arquivo`); end = at + size; }
+  assert.equal(end, bytes.length, `${id}: o arquivo tem ${bytes.length} bytes, o índice vai até ${end}`);
 }
 
 storage().then(() => {

@@ -3,11 +3,13 @@
 Os níveis são escritos à mão em roteiros curtos (`conteudo/*.txt`) e compilados para o JSON oficial, já na cadência das 10 lições.
 
 ```
-npx tsx scripts/build-levels.ts   # roteiros → src/data/levels/L*.json (aponta erros com arquivo e linha)
-npx tsx scripts/build-index.ts    # atualiza o índice e o status no currículo
-npx tsx scripts/lint-content.ts   # revisão: pontuação, tamanho por CEFR, repetição, reciclagem dos blocos
-npm test                          # validador + testes do motor
-npx tsx scripts/audio-jobs.ts && python scripts/generate-audio.py   # grava só as vozes que faltam
+npx tsx scripts/build-levels.ts    # roteiros → src/data/levels/L*.json (aponta erros com arquivo e linha)
+npx tsx scripts/build-index.ts     # atualiza o índice e o status no currículo
+npx tsx scripts/build-radio.ts     # conteudo/radio.txt → programas da Rádio
+npx tsx scripts/build-library.ts   # conteudo/biblioteca.txt → leituras da Biblioteca
+npm run lint:content               # revisão: pontuação, tamanho por CEFR, repetição, reciclagem dos blocos
+scripts/record.sh                  # grava só as vozes que faltam (ver "Vozes" no README)
+npm test                           # validador + testes do motor
 ```
 
 ## Regras editoriais
@@ -37,3 +39,7 @@ npx tsx scripts/audio-jobs.ts && python scripts/generate-audio.py   # grava só 
 | `H 🕰️ título \| introdução` + 4 × (falas + parada) | crônica; paradas `!d` deduzir, `!m` moral, `!c` completar (`e` no fim = opções em inglês): `pergunta \| *certa \| b \| c \| por quê` |
 | `R quem EN \| PT`, `> resposta \| PT \| alt ; alt`, `+ EN \| PT` | conversa guiada em 2–3 turnos |
 | `I` / `J` / `F a \| b \| c` | identidade, pressuposição, ponte ao futuro |
+
+## Ao mudar um nível que já foi publicado
+Os cartões de revisão do aluno apontam para blocos e frases pela posição (`L012:c3`). Se itens forem trocados ou removidos,
+aumente `version` em `src/data/curriculum.json`: na próxima abertura o app descarta só os cartões que não existem mais.

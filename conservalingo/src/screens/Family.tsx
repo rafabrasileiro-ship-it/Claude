@@ -11,9 +11,14 @@ import Portrait from '../art/Portrait';
 import { avatarOf } from '../art/looks';
 import { exportProfile, importProfile } from '../engine/backup';
 import { pruneCards } from '../engine/exercises';
+import { version as VERSION } from '../../package.json';
 import type { Profile } from '../types';
 
 const GOALS = [1, 2, 3, 5];
+const NB = '\u00A0'; // espaço que não quebra a linha entre o ícone e o número
+const WHO: { sex: 'M' | 'F'; child: boolean; label: string }[] = [
+  { sex: 'M', child: false, label: 'Homem' }, { sex: 'F', child: false, label: 'Mulher' }, { sex: 'M', child: true, label: 'Menino' }, { sex: 'F', child: true, label: 'Menina' },
+];
 const SHIELD_ITEMS = [
   'Sem chat aberto e sem contato com estranhos',
   'Sem anúncios e sem links para fora do app',
@@ -28,7 +33,8 @@ export default function Family() {
   const [unlocked, setUnlocked] = useState(false);
   const [name, setName] = useState('');
   const [age, setAge] = useState('');
-  const [sex, setSex] = useState<'M' | 'F'>('M');
+  const [who, setWho] = useState(2);
+  const [leaving, setLeaving] = useState<string | null>(null); // perfil à espera do segundo toque em "Remover"
   const [msg, setMsg] = useState('');
   const [code, setCode] = useState('');
   const [note, setNote] = useState<[boolean, string] | null>(null);
@@ -57,7 +63,7 @@ export default function Family() {
     const n = name.trim();
     if (!n) return;
     const id = `p${Date.now()}`;
-    setState((x) => ({ ...x, profiles: [...x.profiles, newProfile(id, n, true, sex, Number(age) || undefined)] }));
+    setState((x) => ({ ...x, profiles: [...x.profiles, newProfile(id, n, WHO[who].child, WHO[who].sex, Number(age) || undefined)] }));
     setName(''); setAge('');
   };
 
@@ -96,9 +102,9 @@ export default function Family() {
               <Text style={[s.name, { flex: 1 }]}>{p.name}{p.age ? `, ${p.age} anos` : ''}{active ? '\nem uso' : ''}</Text>
             </View>
             <P style={{ fontSize: fs(13) }}>📍 Nível {cur.n}: {cur.title}</P>
-            <P style={{ fontSize: fs(13) }}>🏅 {levelsCompleted(p)} de {AVAILABLE.length} níveis disponíveis concluídos (130 no total)</P>
+            <P style={{ fontSize: fs(13) }}>🏅 {levelsCompleted(p)} de {AVAILABLE.length} níveis concluídos</P>
             <P style={{ fontSize: fs(13) }}>📅 Hoje: {today}/{goal} {goal === 1 ? 'lição' : 'lições'}{today >= goal ? ' ✔ meta cumprida' : ''} · 🧭 {activeStreak(p)} dias</P>
-            <P style={{ fontSize: fs(13) }}>🎖️ {r.name} · {p.xp} XP · 🪙 {p.talents} · 🥇 {p.gold ?? 0}</P>
+            <P style={{ fontSize: fs(13) }}>🎖️ {r.name} · {p.xp}{NB}XP · 🪙{NB}{p.talents} · 🥇{NB}{p.gold ?? 0}</P>
             <P style={{ fontSize: fs(13) }}>🗣️ {weak ? `${weak} palavra${weak > 1 ? 's' : ''} para treinar a pronúncia` : 'Pronúncia sem pendências'}</P>
             <Text style={s.label}>Meta diária de lições</Text>
             <View style={{ flexDirection: 'row', gap: space.sm }}>
@@ -111,24 +117,30 @@ export default function Family() {
             <Btn kind={p.asr !== false ? 'ghost' : 'danger'} title={p.asr !== false ? '🎙️ Microfone: liberado' : '🎙️ Microfone: desligado'}
               onPress={() => edit(p.id, (q) => ({ ...q, asr: q.asr === false }))} />
             <Btn kind="ghost" title="💾 Guardar cópia do progresso" onPress={() => backup(p)} />
-            <View style={{ flexDirection: 'row', gap: space.sm }}>
-              {!active && <Btn style={{ flex: 1 }} title="Usar este perfil" onPress={() => setState((x) => ({ ...x, activeProfileId: p.id }))} />}
-              {state.profiles.length > 1 && (
-                <Btn style={{ flex: 1 }} kind="ghost" title="Remover" onPress={() => setState((x) => {
-                  const rest = x.profiles.filter((q) => q.id !== p.id);
-                  return { ...x, profiles: rest, activeProfileId: x.activeProfileId === p.id ? rest[0].id : x.activeProfileId };
-                })} />
-              )}
-            </View>
+            {!active && <Btn title="Usar este perfil" onPress={() => setState((x) => ({ ...x, activeProfileId: p.id }))} />}
+            {state.profiles.length > 1 && leaving !== p.id && (
+              <Pressable onPress={() => setLeaving(p.id)} style={s.remove} accessibilityRole="button" accessibilityLabel={`Remover o perfil de ${p.name}`}><Text style={s.removeT}>Remover este perfil</Text></Pressable>
+            )}
+            {leaving === p.id && state.profiles.length > 1 && (
+              <View style={s.warn}>
+                <P style={{ fontSize: fs(13) }}>Remover {p.name}? Todo o progresso deste perfil será apagado do aparelho. Se quiser guardá-lo, faça antes uma cópia.</P>
+                <View style={{ flexDirection: 'row', gap: space.sm }}>
+                  <Btn style={{ flex: 1 }} title="Manter" onPress={() => setLeaving(null)} />
+                  <Btn style={{ flex: 1 }} kind="danger" title="Apagar" onPress={() => { setLeaving(null); setState((x) => {
+                    const rest = x.profiles.filter((q) => q.id !== p.id);
+                    return { ...x, profiles: rest, activeProfileId: x.activeProfileId === p.id ? rest[0].id : x.activeProfileId };
+                  }); }} />
+                </View>
+              </View>
+            )}
           </Card>
         );
       })}
-      <H1 style={{ fontSize: fs(18) }}>Adicionar filho(a)</H1>
-      <TextInput value={name} onChangeText={setName} placeholder="Nome" style={s.inputText} />
-      <TextInput value={age} onChangeText={(t) => setAge(t.replace(/\D/g, '').slice(0, 2))} placeholder="Idade" keyboardType="number-pad" style={s.inputText} />
-      <View style={{ flexDirection: 'row', gap: space.sm }}>
-        <Btn style={{ flex: 1 }} kind={sex === 'M' ? 'primary' : 'ghost'} title="Menino" onPress={() => setSex('M')} />
-        <Btn style={{ flex: 1 }} kind={sex === 'F' ? 'primary' : 'ghost'} title="Menina" onPress={() => setSex('F')} />
+      <H1 style={{ fontSize: fs(18) }}>Adicionar alguém da família</H1>
+      <TextInput value={name} onChangeText={setName} placeholder="Nome" placeholderTextColor={colors.muted} style={s.inputText} />
+      <TextInput value={age} onChangeText={(t) => setAge(t.replace(/\D/g, '').slice(0, 2))} placeholder="Idade" placeholderTextColor={colors.muted} keyboardType="number-pad" style={s.inputText} />
+      <View style={s.grid}>
+        {WHO.map((w, i) => <Btn key={w.label} style={{ width: '48%' }} kind={who === i ? 'primary' : 'ghost'} title={w.label} onPress={() => setWho(i)} />)}
       </View>
       <Btn kind="gold" title="Adicionar perfil" disabled={!name.trim()} onPress={add} />
       <H1 style={{ fontSize: fs(18) }}>Restaurar uma cópia</H1>
@@ -137,6 +149,12 @@ export default function Family() {
       {note && <P style={{ color: note[0] ? colors.olive : colors.crimson, fontFamily: fonts.sansBold }}>{note[1]}</P>}
       <Btn kind="gold" title="Restaurar" disabled={!code.trim()} onPress={restore} />
       <Btn kind="ghost" title="Trancar área dos pais" onPress={() => setUnlocked(false)} />
+      <Card style={{ gap: 6 }}>
+        <Text style={s.name}>Sobre o True Lingo {VERSION}</Text>
+        <P style={{ fontSize: fs(13) }}>130 níveis e 1.300 lições de inglês dos Estados Unidos para quem fala português, com vozes gravadas que funcionam sem internet.</P>
+        <P style={{ fontSize: fs(13), color: colors.muted }}>As vozes em inglês são sintéticas, geradas com o modelo Kokoro-82M (licença Apache 2.0). Fontes Inter e Merriweather (licença SIL OFL). A Bíblia Sagrada e os clássicos da Biblioteca vêm de textos em domínio público; as traduções para o português são próprias.</P>
+        <P style={{ fontSize: fs(13), color: colors.muted }}>Para avaliar a pronúncia, o app usa o reconhecimento de voz do próprio celular.</P>
+      </Card>
     </ScrollView>
   );
 }
@@ -146,6 +164,10 @@ const s = StyleSheet.create({
   name: { fontFamily: fonts.serif, fontSize: fs(16), color: colors.navy },
   input: { fontFamily: fonts.sansBold, fontSize: fs(28), letterSpacing: 12, textAlign: 'center', borderWidth: 1.5, borderColor: colors.line, borderRadius: radius.md, padding: space.md, backgroundColor: colors.card },
   label: { fontFamily: fonts.sansBold, fontSize: fs(13), color: colors.navy, marginTop: 4 },
+  remove: { alignSelf: 'center', paddingVertical: 10, paddingHorizontal: space.md },
+  removeT: { fontFamily: fonts.sansBold, fontSize: fs(13), color: colors.crimson },
+  warn: { gap: space.sm, padding: space.md, borderRadius: radius.md, borderWidth: 2, borderColor: colors.crimson, backgroundColor: '#FDF1F2' },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   goal: { flex: 1, paddingVertical: 10, borderRadius: radius.md, borderWidth: 2, borderBottomWidth: 4, borderColor: colors.line, alignItems: 'center', backgroundColor: '#fff' },
   goalOn: { backgroundColor: colors.cobalt, borderColor: colors.cobalt },
   goalT: { fontFamily: fonts.sansBold, fontSize: fs(16), color: colors.navy },

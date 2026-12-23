@@ -10,7 +10,7 @@ import Portrait from '../art/Portrait';
 import Stage from '../art/Stage';
 import Confetti from '../art/Confetti';
 import { avatarOf } from '../art/looks';
-import { sceneFor } from '../art/Scene';
+import { sceneFor } from '../art/place';
 import ChronicleScreen from './Chronicle';
 import { useStore } from '../store';
 import { levelContent, people, wisdom, wisdomById } from '../engine/content';
@@ -286,7 +286,7 @@ function Story({ lv, dialogue, onStart, onExit }: { lv: LevelContent; dialogue: 
   const ys = useRef<number[]>([]);
   const { play, stop, playLine, playAll } = useDialogue(dialogue.lines, slow, (i) => scroll.current?.scrollTo({ y: Math.max(0, (ys.current[i] ?? 0) - 70), animated: true }), () => setHeard(true));
   const vocab = (dialogue.vocab ?? []).map((r) => itemOf(lv, r)).filter(Boolean);
-  const scene = useMemo(() => sceneFor(dialogue.lines.map((l) => l.en).join(' ')), []);
+  const scene = useMemo(() => sceneFor(dialogue.lines.map((l) => l.en).join(' '), '', dialogue.title), []);
   return (
     <View style={{ flex: 1 }}>
       <View style={s.top}>
@@ -324,7 +324,7 @@ function Station({ listening, onStart, onExit }: { listening: Listening; onStart
   const [heard, setHeard] = useState(0);
   const { play, stop, playAll } = useDialogue(listening.lines, slow, undefined, () => setHeard((n) => n + 1));
   const who = speakerOf(listening.lines, play);
-  const scene = useMemo(() => sceneFor(listening.lines.map((l) => l.en).join(' ')), []);
+  const scene = useMemo(() => sceneFor(listening.lines.map((l) => l.en).join(' '), '', listening.title), []);
   return (
     <View style={{ flex: 1 }}>
       <View style={s.top}>

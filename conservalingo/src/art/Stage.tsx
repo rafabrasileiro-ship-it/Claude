@@ -5,7 +5,8 @@ import { BentoBody, BentoBow, BentoHead } from './BentoArt';
 import { useFace } from './face';
 import { LOOKS } from './looks';
 import { Bust, type Mood } from './Portrait';
-import { Scene, type SceneId } from './Scene';
+import { Scene } from './Scene';
+import type { SceneId } from './place';
 import { colors, fonts, fs } from '../theme';
 import { people } from '../engine/content';
 

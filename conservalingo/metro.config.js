@@ -1,7 +1,7 @@
-// As falas gravadas são Ogg/Opus (Android e web): o Metro precisa conhecer a extensão. No iPhone são .m4a (npm run audio:ios).
+// As falas de cada nível são um arquivo .bin (vários clipes juntos, ver scripts/generate-audio.py): o Metro precisa conhecer a extensão.
 const { getDefaultConfig } = require('expo/metro-config');
 
 const config = getDefaultConfig(__dirname);
-if (!config.resolver.assetExts.includes('ogg')) config.resolver.assetExts.push('ogg');
+if (!config.resolver.assetExts.includes('bin')) config.resolver.assetExts.push('bin');
 
 module.exports = config;

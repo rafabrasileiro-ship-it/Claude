@@ -85,7 +85,7 @@
   },
   {
    "id": "s5",
-   "who": "lucas",
+   "who": "helena",
    "en": "He stood up for the younger boy.",
    "pt": "Ele defendeu o menino mais novo."
   },
@@ -115,7 +115,7 @@
   },
   {
    "id": "s10",
-   "who": "lucas",
+   "who": "ayrton",
    "en": "Courage is not the absence of fear.",
    "pt": "Coragem não é a ausência de medo."
   }
@@ -347,7 +347,7 @@
   ]
  },
  "roleplay": {
-  "who": "lucas",
+  "who": "ayrton",
   "ask": "Tell me, were you afraid when you were a child?",
   "askPt": "Conte-me, você tinha medo quando era criança?",
   "model": "Yes, I was afraid of the dark.",

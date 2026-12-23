@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "conservalingo/level.schema.json",
-  "title": "CONSERVALINGO — conteúdo de um nível (molde v4)",
-  "description": "Formato de src/data/levels/LXXX.json. O Nível 01 (L001.json) é o exemplo completo. Referências: c<n> (bloco lexical), s<n> (frase), d<n>.<i> (fala de diálogo), l.<i> (fala da escuta).",
+  "$id": "true-lingo/level.schema.json",
+  "title": "True Lingo — conteúdo de um nível",
+  "description": "Formato de src/data/levels/LXXX.json (compilado de conteudo/*.txt por scripts/build-levels.ts; o Nível 01 é escrito direto em JSON). Referências: c<n> (bloco lexical), s<n> (frase), d<n>.<i> (fala de diálogo), l.<i> (fala da escuta).",
   "type": "object",
   "required": ["id", "number", "title", "grammar", "origin", "chunks", "sentences", "dialogues", "listening", "chronicle", "roleplay", "wisdom", "tips", "pnl", "lessons"],
   "properties": {
@@ -31,7 +31,9 @@
           "kind": { "enum": ["deduce", "moral", "complete"] }, "why": { "type": "string" } } }] } } } } } },
     "roleplay": { "type": "object", "required": ["who", "ask", "askPt", "model", "modelPt", "accept"], "properties": {
       "who": { "type": "string" }, "ask": { "type": "string" }, "askPt": { "type": "string" }, "model": { "type": "string" }, "modelPt": { "type": "string" },
-      "accept": { "type": "array", "items": { "type": "string" } } } },
+      "accept": { "type": "array", "items": { "type": "string" } },
+      "turns": { "type": "array", "description": "Turnos seguintes da conversa guiada", "items": { "type": "object", "required": ["ask", "askPt", "model", "modelPt", "accept"], "properties": {
+        "ask": { "type": "string" }, "askPt": { "type": "string" }, "model": { "type": "string" }, "modelPt": { "type": "string" }, "accept": { "type": "array", "items": { "type": "string" } } } } } } },
     "wisdom": { "type": "string", "description": "id em src/data/wisdom.json" },
     "tips": { "type": "array", "items": { "type": "string" }, "description": "ids em src/data/pronunciation.json" },
     "pnl": { "type": "object", "required": ["identity", "presupposition", "futurePacing"], "properties": {
@@ -52,7 +54,8 @@
       "q": { "type": "string" }, "options": { "type": "array", "items": { "type": "string" } }, "answer": { "type": "string" },
       "lang": { "enum": ["en", "pt"], "description": "Idioma das opções (pt = não falar as opções em inglês)" } } },
     "step": { "type": "object", "required": ["kind"], "properties": {
-      "kind": { "enum": ["learn", "note", "choose", "context", "listen", "fill", "bank", "next", "dictation", "speak", "write", "roleplay", "questions", "question", "interleave", "review"] },
+      "kind": { "enum": ["learn", "note", "choose", "context", "listen", "fill", "bank", "next", "dictation", "speak", "write", "roleplay", "match", "questions", "question", "interleave", "review"] },
+      "refs": { "type": "array", "items": { "type": "string" }, "description": "match: blocos que formam os pares" },
       "ref": { "type": "string", "pattern": "^(c[0-9]+|s[0-9]+|d[0-9]+\\.[0-9]+|l\\.[0-9]+)$" },
       "dir": { "enum": ["en-pt", "pt-en"] },
       "hint": { "enum": ["first", "none"] },

@@ -1,76 +1,79 @@
 # True Lingo
 
-App móvel gamificado de ensino de inglês para falantes de português (React Native + Expo),
-com estilo próprio *Vector Heritage Flat* e valores conservadores, patrióticos e judaico-cristãos,
-conforme os documentos de handoff (versão atual: **v4 — 130 níveis / 1.300 lições**).
+App móvel gamificado que ensina o inglês dos Estados Unidos a quem fala português (React Native + Expo),
+com personagens próprios, histórias curtas e valores de família, fé, trabalho e pátria.
+Segue os documentos de handoff (versão atual: **v4, 130 níveis / 1.300 lições**).
 
 ## Rodar
 
 ```bash
 cd conservalingo
 npm install
-npm start          # Expo (dev build para microfone) ou `npm run web`
-npm test           # valida o conteúdo contra o handoff v4 + testa o motor pedagógico
+npm start          # Expo (dev build para usar o microfone) ou `npm run web`
+npm test           # valida o conteúdo contra o handoff e testa o motor pedagógico
 npm run typecheck
 ```
 
-## Arquitetura do currículo (handoff v4)
+O APK é compilado no GitHub Actions (`.github/workflows/build-conservalingo-apk.yml`) a cada push que mexe nesta pasta.
 
-- **5 Eras × 26 níveis = 130 níveis**, cada um com **10 lições na cadência oficial**:
+## O que o app tem
+
+| Recurso | Onde |
+|---|---|
+| Trilha vertical com 5 Eras, 130 níveis e cenários por Era | `src/screens/Home.tsx`, `src/components/Trail.tsx` |
+| Nível com 10 lições na cadência oficial e Arcas de Talentos | `src/screens/Level.tsx` |
+| Exercícios: aprender, escolher, ouvir, montar a frase, ditado, escrever, falar, ligar os pares, conversa guiada em 3 turnos | `src/components/ExerciseView.tsx`, `src/engine/exercises.ts` |
+| Diálogos e crônicas em que cada palavra aparece no instante em que é falada | `src/components/Dialogue.tsx`, `src/screens/Chronicle.tsx` |
+| Fala com correção por cores e micro-dicas de brasileiro para inglês | `src/engine/pron.ts`, `WordFeedback.tsx` |
+| Rádio True Lingo (21 programas), Biblioteca Clássica (16 leituras), Ouvido Afiado (pares mínimos), Desafio Relâmpago, Ligue os Pares | `src/screens/Radio.tsx`, `Reading.tsx`, `Ear.tsx`, `Flash.tsx`, `Praticar.tsx` |
+| Teste de nivelamento adaptativo | `src/screens/Placement.tsx` |
+| Caderno de Campo: blocos com a força da memória, fonemas e provérbios | `src/screens/Caderno.tsx` |
+| Repetição espaçada FSRS v4.5 | `src/engine/srs.ts` |
+| Ofensiva, missões, Cofre Diário, Ligas, Talentos de Ouro, Escudos, Diploma por Era | `src/engine/game.ts`, `Honra.tsx`, `Diploma.tsx` |
+| Painel Familiar: PIN, perfis, metas, microfone por perfil, cópia do progresso em texto | `src/screens/Family.tsx`, `src/engine/backup.ts` |
+| 24 personagens e o Tio Bento em vetor, com boca que acompanha a fala, trajes e 17 cenários | `src/art/` |
+| Esquema PostgreSQL/Supabase com RLS e carga inicial (opcional, o app funciona sem servidor) | `db/schema.sql`, `npm run seed:sql` |
+
+## Currículo
+
+- **5 Eras × 26 níveis**, do A1 ao C1. Cada nível tem 10 lições:
   1 Fundamento & Vocabulário · 2 Construção & Gramática · 3 Escuta Ativa · 4 Diálogo Familiar ·
   5 Fala & Precisão Fonética · 6 Produção Escrita & Tradução · 7 Intercalação · 8 Crônica Interativa ·
   9 Revisão Cirúrgica (FSRS) · 10 Checkpoint de Honra.
-- `src/data/curriculum.json` — configuração estrutural dos 130 níveis (Eras, CEFR, blocos de níveis com tema,
-  gramática e elenco do handoff, títulos, status `available` / `planned`).
-- `src/data/levels/LXXX.json` — conteúdo de cada nível no formato-molde (blocos lexicais, frases, diálogos,
-  escuta, crônica com 4 paradas, roleplay, dicas fonéticas, Sabedoria do Dia, microcopy de PNL e os passos das 10 lições).
-  Formato documentado em `docs/level.schema.json`; guia de geração em lote em `docs/GERACAO_EM_LOTE.md`.
-- **Nível 01** ("Saudações e Títulos de Respeito", Ayrton, Helena, Alice e Lucas) é **autoral e completo**: é o molde.
-- Níveis **02, 06, 11, 16, 17, 21, 27, 53, 79 e 112** têm conteúdo **adaptado** das versões anteriores, encaixado no
-  bloco certo e com o elenco do handoff. Os demais **119 níveis** aparecem no mapa como "Em preparação" e não bloqueiam a trilha.
-- Motor: `src/engine/levels.ts` (níveis, desbloqueio, itens), `src/engine/exercises.ts` (passos → exercícios,
-  intercalação, revisão cirúrgica, treinos), `src/engine/srs.ts` (FSRS v4.5), `src/engine/progress.ts` (recompensas).
+- Os níveis são escritos à mão em roteiros curtos (`conteudo/*.txt`) e compilados para `src/data/levels/LXXX.json`.
+  Regras editoriais e formato: `docs/GUIA_DE_CONTEUDO.md`. Formato do JSON: `docs/level.schema.json`.
+- `npm test` falha se nomes, profissões, famílias, elenco dos blocos, cadência das lições, referências, grafia americana
+  ou cobertura de áudio divergirem do handoff.
 
-## O que está implementado
+## Vozes
 
-| Handoff v4 | Onde |
-|---|---|
-| Mapa Vertical da Trilha (130 níveis por Era, nós de 64dp, trilha dourada) | `src/screens/Home.tsx`, `src/components/Trail.tsx` |
-| Tela do nível: 10 lições + Arcas de Talentos a cada 3 lições | `src/screens/Level.tsx` |
-| Player de Crônicas Interativas (4 pontos de parada) | `src/screens/Chronicle.tsx` |
-| Escuta Ativa (áudio sem texto, 1.0x / devagar), ditado, roleplay falado | `src/screens/Lesson.tsx`, `ExerciseView.tsx` |
-| Fala com correção por cores (verde/dourado/carmesim) + micro-dicas PT-BR → EN + gravação do aluno | `ExerciseView.tsx`, `WordFeedback.tsx`, `src/engine/pron.ts` |
-| Caderno de Campo: Blocos de Expressão, Registro de Fonemas, Provérbios Memorizados | `src/screens/Caderno.tsx` |
-| Painel Familiar: PIN, perfis, metas diárias, microfone por perfil, ambiente blindado | `src/screens/Family.tsx` |
-| Combos (Foco Firme, 2× Talentos), selo de cera, Mural de Honra, Ligas (6 patentes), 3 missões + Cofre Diário | `src/engine/game.ts`, `Honra.tsx` |
-| Talentos de Ouro (Checkpoints) e Escudos de Guarda (protegem a ofensiva) | `progress.ts`, `game.ts`, `Honra.tsx` |
-| Escudos de Atenção (5) + Treino de Revisão & Pronúncia (restaura 1) | `game.ts`, `exercises.ts` |
-| PNL: Frase-Âncora, acorde + vibração no acerto, identidade, pressuposições, Ajuste de Rota, Future Pacing | `pnl.ts`, `fx.ts`, `Lesson.tsx` |
-| Tio Bento com 6 estados animados | `src/components/Bento.tsx` |
-| Leitura Clássica (áudio normal/lento, tradução palavra por palavra) | `src/screens/Reading.tsx` |
-| Schema PostgreSQL/Supabase com RLS + seed (5 Eras, 130 níveis, 1.300 lições) | `db/schema.sql`, `npm run seed:sql` |
+As falas em inglês são sintéticas, gravadas com o modelo **Kokoro-82M** (licença Apache 2.0, uso comercial permitido),
+uma voz por personagem (`scripts/voices.json`). Tocam sem internet. O 🐢 estica a mesma gravação sem mudar o tom.
+O português usa a voz pt-BR do aparelho.
 
-`npm test` falha se nomes, profissões, cônjuges, filhos, faixas e elenco dos blocos de níveis, cadência das 10 lições,
-referências dos passos, inglês americano ou a cobertura de áudio divergirem do handoff.
-
-## Áudio
-
-Vozes neurais en-US pré-gravadas (Piper: `en_US-ryan-high` masculina, `en_US-amy-medium` feminina), normal e devagar,
-com o tempo de cada palavra para as histórias palavra a palavra. `npx tsx scripts/audio-jobs.ts` lista todo texto que o
-app pode falar; `python scripts/generate-audio.py <modelos>` grava os clipes que faltam. Português usa a voz pt-BR do aparelho.
+- `src/audio/packs/LXXX.bin` reúne as falas de cada nível (Ogg/Opus, 16 kbps) e `LXXX.ts` é o índice: posição de cada
+  fala e o instante em que cada palavra começa. O app copia o pacote uma vez e recorta a fala pedida (`src/engine/clips.ts`).
+- Gravar só o que falta: `scripts/record.sh` (precisa de Python com `kokoro`, `soundfile`, `scipy` e do ffmpeg).
+- Conferir por reconhecimento de fala: `python scripts/verify-audio.py --new` (faster-whisper).
+- **iPhone**: o iOS não toca Ogg/Opus. Antes de compilar para iOS rode `npm run audio:ios`, que converte as vozes para AAC
+  (no EAS Build isso é automático). Sem esse passo o app usa a voz em inglês do próprio iPhone.
 
 ## Dialeto do inglês
 
-Inglês padrão dos Estados Unidos (grafia americana, vozes `en_US`). O validador barra grafia britânica e inglês arcaico
-(exceto O Peregrino, texto histórico). O inglês britânico terá curso próprio (`courses.dialect = 'en-GB'`).
+Inglês padrão dos Estados Unidos (grafia e pronúncia). O validador barra grafia britânica e inglês arcaico, salvo em textos
+históricos. O inglês britânico terá um capítulo próprio (`courses.dialect = 'en-GB'`).
 
 ## Limitações conhecidas
 
-- **Conteúdo**: 11 de 130 níveis estão prontos (Nível 01 autoral + 10 adaptados). Os outros 119 seguem o molde do Nível 01
-  e precisam de geração em lote com revisão editorial (`docs/GERACAO_EM_LOTE.md`).
-- **Reconhecimento de fala**: o Android avalia a frase inteira; a cor por palavra vem do alinhamento do texto reconhecido
-  (não há nota por fonema). Sem reconhecedor no aparelho, o app volta para autoavaliação.
-- **Ligas**: competidores simulados localmente (não há servidor de ranking).
-- **Tio Bento**: animações nativas (sem Lottie) sobre a arte do ícone; colete e gravata ainda não desenhados.
-- **Persistência**: local (AsyncStorage); o schema está pronto para sincronizar com o Supabase.
-- **Citações bíblicas e clássicas**: revisar atribuições e traduções com um editor antes do lançamento.
+- **iPhone**: o código e a conversão das vozes estão prontos, mas o app ainda não foi testado em um iPhone de verdade.
+- **Reconhecimento de fala**: usa o do aparelho. O Android informa a confiança da frase inteira, não de cada palavra; a cor
+  de cada palavra vem da comparação com o que foi entendido. Sem reconhecedor, o app oferece autoavaliação ou digitação.
+- **Ligas**: os competidores são simulados no aparelho (não há servidor de ranking).
+- **Progresso**: fica só no aparelho; a cópia em texto do Painel Familiar serve para trocar de celular.
+- **Conteúdo**: escrito e revisado com apoio de IA. Fatos históricos foram conferidos em fontes públicas na maior parte, e as
+  anedotas sem documento aparecem como "conta-se". Uma leitura final por um editor humano continua recomendada.
+
+## Licenças de terceiros
+
+Kokoro-82M (Apache 2.0) · fontes Inter e Merriweather (SIL OFL 1.1) · World English Bible (domínio público) ·
+textos clássicos da Biblioteca em domínio público (a origem de cada um está no próprio app).

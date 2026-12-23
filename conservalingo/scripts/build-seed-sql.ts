@@ -2,6 +2,8 @@
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import characters from '../src/data/characters.json';
+import ear from '../src/data/ear.json';
+import radio from '../src/data/radio.json';
 import { curriculum, levelContent, pronTips, readings, wisdom } from '../src/engine/content';
 import { LEVELS, lessonId } from '../src/engine/levels';
 
@@ -54,7 +56,7 @@ for (const l of LEVELS) {
   lv.chronicle.cast.forEach((c) => chronCast.push([q(l.id), q(c)]));
   lv.chronicle.segments.forEach((sg, i) => segs.push([q(`${l.id}:${i + 1}`), q(l.id), i + 1, j(sg.lines), q(sg.stop.kind), q(sg.stop.q), j(sg.stop.options), q(sg.stop.answer), q(sg.stop.why), q(sg.stop.lang ?? 'en')]));
   const r = lv.roleplay;
-  roles.push([q(l.id), q(r.who), q(r.ask), q(r.askPt), q(r.model), q(r.modelPt), j(r.accept)]);
+  roles.push([q(l.id), q(r.who), q(r.ask), q(r.askPt), q(r.model), q(r.modelPt), j(r.accept), j(r.turns ?? [])]);
   lv.tips.forEach((t) => tips.push([q(l.id), q(t)]));
 }
 ins('levels', ['id', 'number', 'era', 'block_id', 'title', 'status', 'origin', 'grammar', 'wisdom_id', 'pnl'], levels);
@@ -66,7 +68,9 @@ ins('listening_stations', ['level_id', 'title', 'lines', 'questions'], stations)
 ins('chronicles', ['level_id', 'title', 'icon', 'intro'], chron);
 ins('chronicle_cast', ['level_id', 'character_id'], chronCast);
 ins('chronicle_segments', ['id', 'level_id', 'position', 'lines', 'stop_kind', 'stop_question', 'stop_options', 'stop_answer', 'stop_why', 'stop_lang'], segs);
-ins('roleplays', ['level_id', 'character_id', 'ask', 'ask_pt', 'model', 'model_pt', 'accept'], roles);
+ins('roleplays', ['level_id', 'character_id', 'ask', 'ask_pt', 'model', 'model_pt', 'accept', 'turns'], roles);
+ins('radio_episodes', ['id', 'block_id', 'title', 'icon', 'intro', 'lines', 'questions'], radio.map((e) => [q(e.id), e.block, q(e.title), q(e.icon), q(e.intro), j(e.lines), j(e.questions)]));
+ins('ear_groups', ['id', 'title', 'tip_pt', 'pairs'], ear.map((g) => [q(g.id), q(g.title), q(g.tip), j(g.pairs)]));
 ins('level_tips', ['level_id', 'tip_id'], tips);
 out.push('commit;');
 writeFileSync(join(__dirname, '../db/seed.sql'), out.join('\n') + '\n');

@@ -14,7 +14,8 @@ import Bento from '../components/Bento';
 import Svg from 'react-native-svg';
 import Portrait from '../art/Portrait';
 import TrailProp from '../art/Props';
-import { Scene, type SceneId } from '../art/Scene';
+import { Scene } from '../art/Scene';
+import type { SceneId } from '../art/place';
 import type { BlockDef, EraDef, LevelDef } from '../types';
 import type { LessonRef } from '../nav';
 

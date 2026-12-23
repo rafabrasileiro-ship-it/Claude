@@ -2,8 +2,6 @@
  * Valida o seed contra o Handoff v4: elenco e famílias, 5 Eras × 26 níveis, cadência das 10 lições,
  * referências de cada passo, inglês americano e cobertura de áudio.  Uso: npx tsx scripts/validate-content.ts
  */
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import characters from '../src/data/characters.json';
 import { curriculum, levelContent, lineText, people, pronTips, readings, wisdom } from '../src/engine/content';
 import { AVAILABLE, LEVELS, allowedSpeakers, itemOf } from '../src/engine/levels';
@@ -11,6 +9,7 @@ import { buildLesson } from '../src/engine/exercises';
 import { newProfile } from '../src/engine/game';
 import { mulberry32 } from '../src/engine/rng';
 import { audioJobs } from './audio-jobs';
+import { readPack } from './pack-reader';
 import type { LevelContent, Step } from '../src/types';
 
 const errs: string[] = [];
@@ -73,7 +72,7 @@ if (LEVELS[0].status !== 'available' || !levelContent('L001')) err('o Nível 01 
 
 // ── Conteúdo de cada nível disponível ──
 const BRIT = /\b(honour|neighbour|favour|colour|labour|harbour|behaviour|centre|theatre|defence|licence|grey|programme|whilst|lorry|autumn|holiday|flat|mum|biscuit|petrol|organis\w*|realis\w*|recognis\w*)\b/i;
-const ARCH = /\b(thy|thou|thee|thine|doth|hath|\w+eth)\b/i;
+const ARCH = /\b(thy|thou|thee|thine|doth|hath|(?!teeth|seth|beth|kenneth|nazareth|elizabeth|macbeth)\w+eth)\b/i;
 const checkUS = (where: string, t: string) => { if (BRIT.test(t)) err(`${where}: grafia britânica em "${t}"`); if (ARCH.test(t)) err(`${where}: inglês arcaico em "${t}"`); };
 const tipIds = new Set(pronTips.map((t) => t.id));
 const SKILL = { escuta: ['listen', 'dictation', 'questions', 'question'], fala: ['speak', 'roleplay'], gramatica: ['fill', 'bank', 'choose', 'context', 'next'], traducao: ['write', 'bank'] };
@@ -152,9 +151,8 @@ wisdom.forEach((w) => { if (!w.en || !w.pt || !w.source) err(`sabedoria ${w.id} 
 readings.forEach((r) => r.lines.forEach((l) => { if (!l.length || l.some((w) => w.length !== 2)) err(`leitura ${r.id} inválida`); checkUS(r.id, lineText(l)); }));
 const missing: string[] = [];
 for (const [pack, jobs] of Object.entries(audioJobs())) {
-  const file = join(__dirname, `../src/audio/packs/${pack}.ts`);
-  const have = new Set(existsSync(file) ? [...readFileSync(file, 'utf8').matchAll(/^ {2}("(?:[^"\\]|\\.)*"): \[require/gm)].map((m) => JSON.parse(m[1]) as string) : []);
-  jobs.forEach(([v, t, k]) => { if (!have.has(`${v}|${k ?? t}`)) missing.push(`${pack}: ${v}|${k ?? t}`); });
+  const have = readPack(pack)?.clips;
+  jobs.forEach(([v, t, k]) => { if (!have?.has(`${v}|${k ?? t}`)) missing.push(`${pack}: ${v}|${k ?? t}`); });
 }
 if (missing.length) err(`${missing.length} áudio(s) ausente(s), ex.: ${missing.slice(0, 3).join(' · ')} — rode scripts/generate-audio.py`);
 

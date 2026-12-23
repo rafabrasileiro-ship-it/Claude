@@ -235,10 +235,10 @@
   "icon": "🌉",
   "cast": [
    "ayrton",
-   "lucas",
-   "helena"
+   "helena",
+   "miguel"
   ],
-  "intro": "Falta um dia para a festa de inauguração. Ayrton vê uma rachadura fina, e todos querem que ele assine o papel.",
+  "intro": "Faltava um dia para a festa de inauguração. Ayrton viu uma rachadura fina, e todos queriam que ele assinasse o papel. À noite, ele conta tudo em casa.",
   "segments": [
    {
     "lines": [
@@ -248,9 +248,9 @@
       "pt": "Eu estava andando na ponte quando vi uma pequena rachadura."
      },
      {
-      "who": "lucas",
-      "en": "The mayor is waiting for your signature, Ayrton.",
-      "pt": "O prefeito está esperando a sua assinatura, Ayrton."
+      "who": "helena",
+      "en": "And the mayor was waiting for your signature!",
+      "pt": "E o prefeito estava esperando a sua assinatura!"
      }
     ],
     "stop": {
@@ -269,14 +269,14 @@
    {
     "lines": [
      {
-      "who": "lucas",
-      "en": "The band is ready, and the food is ready.",
-      "pt": "A banda está pronta, e a comida está pronta."
+      "who": "miguel",
+      "en": "Dad, the band was ready, and the food was ready!",
+      "pt": "Papai, a banda estava pronta, e a comida estava pronta!"
      },
      {
       "who": "ayrton",
-      "en": "I know. But the bridge is not ready.",
-      "pt": "Eu sei. Mas a ponte não está pronta."
+      "en": "I know. But the bridge was not ready.",
+      "pt": "Eu sei. Mas a ponte não estava pronta."
      }
     ],
     "stop": {
@@ -321,14 +321,14 @@
    {
     "lines": [
      {
-      "who": "lucas",
-      "en": "My friend, we tested the bridge today. The crack was deep.",
-      "pt": "Meu amigo, testamos a ponte hoje. A rachadura era profunda."
+      "who": "ayrton",
+      "en": "We tested the bridge today. The crack was deep.",
+      "pt": "Testamos a ponte hoje. A rachadura era profunda."
      },
      {
-      "who": "lucas",
-      "en": "Next month, my children are going to cross it, thanks to you.",
-      "pt": "No mês que vem, meus filhos vão atravessá-la, graças a você."
+      "who": "miguel",
+      "en": "Next month, my friends are going to cross it, thanks to you!",
+      "pt": "No mês que vem, meus amigos vão atravessá-la, graças ao senhor!"
      }
     ],
     "stop": {

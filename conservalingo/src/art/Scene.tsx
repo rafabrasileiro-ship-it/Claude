@@ -1,8 +1,9 @@
 import React, { memo } from 'react';
 import { Circle, Ellipse, G, Path, Rect } from 'react-native-svg';
 
-/** Cenários das histórias (caixa 360×200). Cada crônica e cada diálogo ganha o lugar em que acontece. */
-export type SceneId = 'sala' | 'cozinha' | 'escola' | 'rua' | 'estrada' | 'fazenda' | 'igreja' | 'escritorio' | 'hospital' | 'mercado' | 'noite' | 'parque' | 'biblioteca' | 'palco' | 'tribunal' | 'obra' | 'mar';
+import type { SceneId } from './place';
+
+/** Cenários das histórias (caixa 360×200). Cada crônica e cada diálogo ganha o lugar em que acontece (ver place.ts). */
 
 const R = (x: number, y: number, w: number, h: number, f: string, r = 0, o = 1) => <Rect key={`r${x}.${y}.${w}.${h}${f}`} x={x} y={y} width={w} height={h} fill={f} rx={r} opacity={o} />;
 const P = (d: string, f: string, o = 1) => <Path key={`p${d.slice(0, 24)}${f}`} d={d} fill={f} opacity={o} />;
@@ -52,39 +53,3 @@ const SCENES: Record<SceneId, React.ReactNode> = {
 };
 
 export const Scene = memo(function Scene({ id }: { id: SceneId }) { return <G>{SCENES[id] ?? SCENES.sala}</G>; });
-
-/** Palavras que denunciam o lugar da cena (em ordem de prioridade para desempate). */
-const CLUES: [SceneId, RegExp][] = [
-  ['tribunal', /\b(court|judge|trial|jury|witness|verdict|lawsuit|testimony|courtroom|council|town hall|hearing|senate|parliament)\b/g],
-  ['palco', /\b(piano|concert|stage|audience|music|orchestra|recital|podium|microphone|speech)\b/g],
-  ['hospital', /\b(hospital|patient|nurse|clinic|fever|medicine|doctor|surgery|emergency room)\b/g],
-  ['igreja', /\b(church|psalm|prayer|pray|chapel|choir|pilgrim|worship|sermon|bells?)\b/g],
-  ['obra', /\b(crane|concrete|construction|beam|steel|foundation|blueprint|builders?|bricks?|scaffold|structure)\b/g],
-  ['fazenda', /\b(farm|barn|crops?|harvest|sheep|hens?|cows?|horses?|field|fields|tractor|seeds?|soil|drought|corn|soy|rooster|cattle)\b/g],
-  ['mar', /\b(ship|sea|ocean|harbor|port|sail|sailed|sailors?|lighthouse|island|cargo|voyage)\b/g],
-  ['escola', /\b(school|class|classroom|teacher|students?|homework|lesson|professor|exam)\b/g],
-  ['biblioteca', /\b(library|book|books|novel|author|essay|chapter|page|pages|poem|archive|manuscript|fable)\b/g],
-  ['cozinha', /\b(kitchen|soup|cake|bread|cook|cooked|cooking|dinner|lunch|breakfast|recipe|oven|pie|sauce|restaurant|chef|dish|table)\b/g],
-  ['mercado', /\b(market|store|shop|price|buy|bought|cashier|sale|customer|customers|groceries)\b/g],
-  ['escritorio', /\b(office|contract|company|meeting|client|clients|partner|partners|investors?|board|deal|budget|profit|business|merger|negotiat\w+|signature|proposal|employees?)\b/g],
-  ['noite', /\b(night|dark|moon|stars|bed|asleep|sleep|midnight|storm|candle)\b/g],
-  ['estrada', /\b(road|bridge|car|drive|driving|drove|trip|bus|train|traffic|shortcut|map|travel)\b/g],
-  ['parque', /\b(park|garden|trees?|flowers?|ball|bird|birds|river|lake|bench|bicycle|soccer|picnic|shade)\b/g],
-  ['rua', /\b(street|neighbors?|neighborhood|sidewalk|door|gate|fence|town|city)\b/g],
-  ['sala', /\b(home|house|living room|sofa|family|photo|album|toy|toys|grandma|grandpa)\b/g],
-];
-const memo1 = new Map<string, SceneId>();
-function guess(text: string): [SceneId | null, number] {
-  const t = text.toLowerCase();
-  let best: SceneId | null = null; let top = 0;
-  CLUES.forEach(([id, rx], i) => { const n = (t.match(rx) ?? []).length; const score = n ? n + (CLUES.length - i) * 0.03 : 0; if (score > top) { top = score; best = id; } });
-  return [best, top];
-}
-/** Escolhe o cenário pelo próprio texto em inglês da cena; sem pistas nela, usa o assunto da história inteira. */
-export function sceneFor(text: string, whole = ''): SceneId {
-  const key = `${text}|${whole.length}`;
-  const have = memo1.get(key); if (have) return have;
-  const id = guess(text)[0] ?? guess(whole)[0] ?? 'sala';
-  memo1.set(key, id);
-  return id;
-}

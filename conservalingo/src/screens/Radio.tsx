@@ -8,7 +8,7 @@ import ExerciseView from '../components/ExerciseView';
 import Bento from '../components/Bento';
 import Stage from '../art/Stage';
 import Confetti from '../art/Confetti';
-import { sceneFor } from '../art/Scene';
+import { sceneFor } from '../art/place';
 import { avatarOf } from '../art/looks';
 import { useStore } from '../store';
 import { radio } from '../engine/content';
@@ -34,7 +34,7 @@ export default function Radio({ id, onExit }: { id: string; onExit: () => void }
   const ys = useRef<number[]>([]);
   useEffect(() => { preload(id); }, [id]);
   const { play, stop, playLine, playAll } = useDialogue(ep.lines, slow, (n) => { if (text) scroll.current?.scrollTo({ y: Math.max(0, (ys.current[n] ?? 0) - 60), animated: true }); }, () => setHeard(true));
-  const scene = useMemo(() => sceneFor(ep.lines.map((l) => l.en).join(' ')), [id]);
+  const scene = useMemo(() => sceneFor(ep.lines.map((l) => l.en).join(' '), '', ep.intro), [id]);
   const quiz = useMemo<Exercise[]>(() => {
     const rnd = mulberry32(Date.now() & 0xffffff);
     return ep.questions.map((q, k) => ({ id: `${id}-q${k}`, kind: 'choose', prompt: 'O que você entendeu?', question: q.q, options: shuffle(q.options, rnd), answer: q.answer }));

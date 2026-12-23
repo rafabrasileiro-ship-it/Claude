@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   build:
@@ -26,6 +27,7 @@ jobs:
           distribution: temurin
           java-version: '17'
       - run: npm ci
+      - run: npm run typecheck
       - run: npm test
       - name: Gerar projeto Android nativo
         run: npx expo prebuild --platform android --no-install
@@ -34,11 +36,31 @@ jobs:
       - name: Compilar APK (release)
         working-directory: conservalingo/android
         run: ./gradlew assembleRelease --no-daemon
-      - name: Copiar APK
+      - name: Copiar APK (o autoteste das vozes não pode estar nele)
         run: |
           mkdir -p ../dist
           cp android/app/build/outputs/apk/release/app-release.apk ../dist/conservalingo.apk
+          if unzip -p ../dist/conservalingo.apk assets/index.android.bundle | grep -qa "autoteste"; then echo "autoteste no APK final"; exit 1; fi
+          ls -l ../dist/conservalingo.apk
       - uses: actions/upload-artifact@v4
         with:
           name: conservalingo-apk
           path: dist/conservalingo.apk
+      - name: Compilar APK de teste para o emulador (x86_64, com autoteste das vozes)
+        working-directory: conservalingo/android
+        env:
+          EXPO_PUBLIC_SELFTEST: '1'
+        run: |
+          sed -i 's/^reactNativeArchitectures=.*/reactNativeArchitectures=x86_64/' gradle.properties
+          ./gradlew :app:createBundleReleaseJsAndAssets --rerun assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk ../../dist/conservalingo-teste.apk
+          unzip -p ../../dist/conservalingo-teste.apk assets/index.android.bundle | grep -qa "autoteste"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: conservalingo-apk-teste
+          path: dist/conservalingo-teste.apk
+          retention-days: 7
+
+  android:
+    needs: build
+    uses: ./.github/workflows/test-conservalingo-android.yml

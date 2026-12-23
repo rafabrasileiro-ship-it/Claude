@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
+import { useStill } from '../art/motion';
 import { colors, fonts, fs } from '../theme';
 
 export const NODE = 64; // nós circulares de 64dp (handoff v4)
@@ -25,15 +26,16 @@ export function Connector({ fromX, toX, gap, centerY, faded }: { fromX: number; 
 }
 
 function Bounce({ children }: { children: React.ReactNode }) {
-  const v = useRef(new Animated.Value(0)).current;
+  const v = useRef(new Animated.Value(0)).current; const still = useStill();
   useEffect(() => {
+    if (still) { v.setValue(0); return; }
     const a = Animated.loop(Animated.sequence([
       Animated.timing(v, { toValue: -6, duration: 600, useNativeDriver: true }),
       Animated.timing(v, { toValue: 0, duration: 600, useNativeDriver: true }),
     ]));
     a.start();
     return () => a.stop();
-  }, [v]);
+  }, [v, still]);
   return <Animated.View style={{ transform: [{ translateY: v }] }}>{children}</Animated.View>;
 }
 

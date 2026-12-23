@@ -9,7 +9,8 @@ Uso:
 Cada personagem tem voz própria (scripts/voices.json). Falas curtas são sintetizadas em grupo (o modelo rende melhor)
 e cortadas nas pausas de verdade; palavras soltas são gravadas depois de uma frase de apoio, para não perderem a
 primeira consoante. Os tempos reais de cada fonema dão o instante exato em que cada palavra começa.
-Saída: src/audio/clips/*.ogg (Opus) e src/audio/packs/*.ts (um índice por nível, carregado só quando preciso).
+Saída: src/audio/packs/*.bin (as falas de cada nível em um arquivo, Ogg/Opus) e *.ts (o índice, carregado só quando preciso).
+A pasta src/audio/clips/ é só de trabalho (um .ogg por fala) e é recriada a partir dos pacotes.
 """
 import argparse, hashlib, json, os, re, subprocess, sys, unicodedata
 from pathlib import Path
@@ -190,28 +191,49 @@ def group(voice, texts):
         cur.append(t); size += n
     if cur: yield voice, cur
 
+HEAD = "// GERADO por scripts/generate-audio.py — não editar à mão.\n"
+ROW = re.compile(r'^  ("(?:[^"\\]|\\.)*"): \[(\d+), (\d+), ', re.M)
+
 def write_packs(packs, cache):
+    """Junta as falas de cada pacote em um arquivo só (packs/L001.bin) e grava o índice (packs/L001.ts).
+    Dez mil arquivinhos deixariam o app maior e a compilação lenta. Fala repetida em dois pacotes é gravada uma vez."""
     PACKS.mkdir(parents=True, exist_ok=True)
-    keep = {"index.ts"}
+    keep = {"index.ts"}; total = 0; home = {}
     q = lambda s: json.dumps(s, ensure_ascii=False)
-    total = 0
-    for pack, jobs in packs.items():
-        rows = []
-        for v, t, *key in jobs:
-            n = clip_name(v, t)
-            if n not in cache: continue
-            rows.append(f"  {q(v + '|' + (key[0] if key else t))}: [require('../clips/{n}'), {json.dumps(cache[n][1], separators=(',', ':'))}, {cache[n][0]}],")
-        total += len(rows); keep.add(f"{pack}.ts")
-        (PACKS / f"{pack}.ts").write_text("// GERADO por scripts/generate-audio.py — não editar à mão.\nimport type { Pack } from './index';\nconst pack: Pack = {\n" + "\n".join(rows) + "\n};\nexport default pack;\n")
     names = sorted(packs)
-    (PACKS / "index.ts").write_text(
-        "// GERADO por scripts/generate-audio.py — não editar à mão.\n"
-        "/** [clipe, início (ms) de cada palavra, duração (ms)] */\nexport type Clip = [number, number[], number];\n"
-        "/** 'voz|texto' → clipe. Cada pacote só é carregado quando o app precisa dele. */\nexport type Pack = Record<string, Clip>;\n"
+    for pack in sorted(packs, key=lambda n: (n != "words", n)):
+        rows = []; blob = bytearray(); here = {}
+        for v, t, *key in packs[pack]:
+            n = clip_name(v, t); k = v + "|" + (key[0] if key else t)
+            if n not in cache or not (CLIPS / n).exists(): continue
+            if home.get((n, k)): rows.append(f"  {q(k)}: {q(home[(n, k)])},"); continue
+            if n not in here:
+                data = (CLIPS / n).read_bytes(); here[n] = (len(blob), len(data)); blob += data
+            home[(n, k)] = pack
+            rows.append(f"  {q(k)}: [{here[n][0]}, {here[n][1]}, {json.dumps(cache[n][1], separators=(',', ':'))}, {cache[n][0]}],")
+        total += len(rows); keep |= {f"{pack}.ts", f"{pack}.bin"}
+        (PACKS / f"{pack}.bin").write_bytes(blob)
+        (PACKS / f"{pack}.ts").write_text(HEAD + "import type { Pack } from './index';\nconst clips: Pack['clips'] = {\n" + "\n".join(rows) + f"\n}};\nexport default {{ file: require('./{pack}.bin'), ext: 'ogg', clips }} as Pack;\n")
+    (PACKS / "index.ts").write_text(HEAD +
+        "/** [posição e tamanho no arquivo do pacote (bytes), início (ms) de cada palavra, duração (ms)] */\nexport type Clip = [number, number, number[], number];\n"
+        "/** 'voz|texto' → clipe (ou o nome do pacote que já tem essa fala). Cada pacote só é carregado quando o app precisa dele. */\n"
+        "export interface Pack { file: number; ext: 'ogg' | 'm4a'; clips: Record<string, Clip | string> }\n"
         "export const PACKS: Record<string, () => Pack> = {\n" + "\n".join(f"  {q(n)}: () => require('./{n}').default," for n in names) + "\n};\n")
-    for f in PACKS.glob("*.ts"):
-        if f.name not in keep: f.unlink()
+    for f in PACKS.iterdir():
+        if f.name not in keep and not f.name.endswith((".ios.ts", ".ios.bin")): f.unlink()
     return total
+
+def restore(packs):
+    """A pasta clips/ não vai para o Git: recria os clipes soltos a partir dos pacotes, para só gravar o que falta."""
+    n = 0
+    for pack, jobs in packs.items():
+        ts, blob = PACKS / f"{pack}.ts", PACKS / f"{pack}.bin"
+        if not ts.exists() or not blob.exists(): continue
+        data = blob.read_bytes(); at = {json.loads(m[1]): (int(m[2]), int(m[3])) for m in ROW.finditer(ts.read_text())}
+        for v, t, *key in jobs:
+            f = CLIPS / clip_name(v, t); pos = at.get(v + "|" + (key[0] if key else t))
+            if pos and not f.exists(): f.write_bytes(data[pos[0]:sum(pos)]); n += 1
+    if n: print(f"{n} clipes recuperados dos pacotes", flush=True)
 
 def main():
     ap = argparse.ArgumentParser()
@@ -222,11 +244,12 @@ def main():
     packs = json.loads(JOBS.read_text())
     cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
     CLIPS.mkdir(parents=True, exist_ok=True)
+    restore(packs)
     want = {}
     for jobs in packs.values():
         for v, t, *_ in jobs: want[clip_name(v, t)] = (v, t)
     redo = set(a.redo)
-    for attempt in range(1 if a.index_only else 4):  # se um processo cair, o que faltou é gravado na volta seguinte
+    for attempt in range(0 if a.index_only else 4):  # se um processo cair, o que faltou é gravado na volta seguinte
         todo = {}; solo = []
         for n, (v, t) in want.items():
             if n in redo: solo.append((v, [t]))
@@ -246,12 +269,13 @@ def main():
                     CACHE.write_text(json.dumps(cache, separators=(",", ":"), sort_keys=True))
                     print(f"{i}/{len(groups)} grupos", flush=True)
     # remove clipes que ninguém mais usa
-    for f in CLIPS.glob("*"):
-        if f.name not in want: f.unlink()
     cache = {n: cache[n] for n in sorted(want) if n in cache}
-    CACHE.write_text(json.dumps(cache, separators=(",", ":"), sort_keys=True))
+    if not a.index_only:
+        for f in CLIPS.glob("*"):
+            if f.name not in want: f.unlink()
+        CACHE.write_text(json.dumps(cache, separators=(",", ":"), sort_keys=True))
     total = write_packs(packs, cache)
-    size = sum(f.stat().st_size for f in CLIPS.glob("*.ogg"))
+    size = sum(f.stat().st_size for f in PACKS.glob("*.bin") if not f.name.endswith(".ios.bin"))
     print(f"✔ {len(cache)} clipes · {sum(c[0] for c in cache.values())/3.6e6:.2f} h · {size/1e6:.1f} MB · {total} entradas em {len(packs)} pacotes")
 
 if __name__ == "__main__":

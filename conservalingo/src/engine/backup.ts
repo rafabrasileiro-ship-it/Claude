@@ -59,8 +59,43 @@ export const unslim = (q: Slim | Profile): Profile => ({
   ...q, srs: Object.fromEntries(Object.entries(q.srs ?? {}).map(([k, a]): [string, SrsCard] => [k, Array.isArray(a) ? { s: a[0], d: a[1], last: a[2] * 6e4, due: a[3] * 6e4, reps: a[4], lapses: a[5] } : a])),
 });
 
+/**
+ * Forma do código de texto: cartões e estrelas por nível, em colunas (números parecidos ficam juntos e compactam melhor),
+ * com horas em vez de milissegundos e o vencimento como diferença em relação à estabilidade. O curso inteiro concluído cabe em uma mensagem do WhatsApp (65 mil letras).
+ */
+const T0 = Date.UTC(2025, 0, 1); const HOUR = 36e5; const DAY = 24 * HOUR;
+const LAST = ['good', 'near', 'bad'] as const;
+type Packed = Omit<Profile, 'srs' | 'phon' | 'completed'> & { cards: Record<string, string[]>; sounds: Record<string, (number | string)[]>; stars: Record<string, string> };
+function pack({ srs, phon, completed, ...rest }: Profile): Packed {
+  const rows: Record<string, (string | number)[][]> = {}; const stars: Packed['stars'] = {};
+  const hours = (t: number) => Math.round((t - T0) / HOUR);
+  for (const [k, c] of Object.entries(srs)) {
+    const st = c.s < 10 ? Math.round(c.s * 10) / 10 || 0.1 : Math.round(c.s);
+    (rows[k.slice(0, 5)] ??= []).push([k.slice(5), st, Math.round(c.d * 10) / 10, hours(c.last), n2((c.due - c.last) / DAY - Math.round(st)), c.reps, c.lapses]);
+  }
+  const cards = Object.fromEntries(Object.entries(rows).map(([lv, list]) => [lv, list[0].map((_, col) => list.map((x) => x[col]).join(' '))]));
+  for (const [k, n] of Object.entries(completed)) {
+    const [lv, slot] = k.split('-'); const row = (stars[lv] ?? '0000000000').split('');
+    row[Number(slot) - 1] = String(n); stars[lv] = row.join('');
+  }
+  return { ...rest, cards, stars, sounds: Object.fromEntries(Object.entries(phon).map(([k, e]) => [k, [e.g, e.n, e.b, LAST.indexOf(e.last), hours(e.at), ...(e.w === k ? [] : [e.w])]])) };
+}
+function unpack({ cards, stars, sounds, ...rest }: Packed): Profile {
+  const srs: Profile['srs'] = {}; const completed: Profile['completed'] = {}; const phon: Profile['phon'] = {};
+  for (const [lv, cols] of Object.entries(cards)) {
+    const [refs, ...nums] = cols.map((c) => c.split(' '));
+    refs.forEach((ref, i) => {
+      const [st, d, h, more, reps, lapses] = nums.map((c) => Number(c[i]));
+      srs[lv + ref] = { s: st, d, last: T0 + h * HOUR, due: T0 + h * HOUR + (Math.round(st) + more) * DAY, reps, lapses };
+    });
+  }
+  for (const [lv, row] of Object.entries(stars)) [...row].forEach((n, i) => { if (n !== '0') completed[`${lv}-${String(i + 1).padStart(2, '0')}`] = Number(n); });
+  for (const [k, [g, n, b, last, h, w]] of Object.entries(sounds)) phon[k] = { w: String(w ?? k), g: Number(g), n: Number(n), b: Number(b), last: LAST[Number(last)] ?? 'near', at: T0 + Number(h) * HOUR };
+  return { ...rest, srs, completed, phon };
+}
+
 export function exportProfile(p: Profile): string {
-  const json = JSON.stringify(slim(p)).replace(/[\u0080-\uffff]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
+  const json = JSON.stringify(pack(p)).replace(/[\u0080-\uffff]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
   const body = squeeze(json);
   return `TL1.${body.length.toString(36)}.${hash(body).toString(36)}.${body}`;
 }
@@ -71,9 +106,10 @@ export function importProfile(code: string): Profile | null {
     const m = /TL1\.([0-9a-z]+)\.([0-9a-z]+)\.([A-Za-z0-9_-]+)/.exec(code.replace(/\s+/g, ''));
     const body = m?.[3].slice(0, parseInt(m[1], 36)) ?? '';
     if (!m || hash(body).toString(36) !== m[2]) return null;
-    const q = JSON.parse(unsqueeze(body)) as Slim;
-    if (!q || typeof q.name !== 'string' || typeof q.completed !== 'object') return null;
-    return migrateProfile(unslim(q));
+    const q = JSON.parse(unsqueeze(body)) as Slim | Packed;
+    if (!q || typeof q.name !== 'string') return null;
+    const p = 'cards' in q ? unpack(q) : unslim(q);
+    return typeof p.completed === 'object' ? migrateProfile(p) : null;
   } catch { return null; }
 }
 

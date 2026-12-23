@@ -1,4 +1,4 @@
--- CONSERVALINGO v4 — schema relacional (PostgreSQL / Supabase)
+-- True Lingo — schema relacional (PostgreSQL / Supabase)
 -- 5 Eras × 26 níveis × 10 lições = 1.300 lições padronizadas na cadência oficial.
 create extension if not exists "pgcrypto";
 
@@ -27,6 +27,9 @@ create table profiles (
   best_streak integer not null default 0,
   anchor_phrase text,                     -- Frase-Âncora de PNL escolhida no onboarding
   league_tier smallint not null default 0 check (league_tier between 0 and 5),
+  placed_level smallint not null default 0 check (placed_level between 0 and 130), -- Teste de Nivelamento
+  avatar_id text, outfit_id text,         -- retrato e traje em uso
+  best_flash integer not null default 0, best_ear integer not null default 0,      -- recordes do Relâmpago e do Ouvido Afiado
   created_at timestamptz not null default now()
 );
 create table parental_settings (           -- Painel Familiar: metas e permissões por perfil
@@ -83,7 +86,7 @@ create table levels (
   block_id smallint not null references level_blocks(id),
   title text not null,
   status text not null check (status in ('available','planned')),
-  origin text check (origin in ('autoral','adaptado')),
+  origin text check (origin in ('autoral','adaptado')),  -- hoje os 130 níveis são autorais
   grammar text,
   wisdom_id text references wisdom_quotes(id),
   pnl jsonb                                -- identidade, pressuposição e ensaio mental (future pacing)
@@ -129,12 +132,20 @@ create table chronicle_segments (
 create table roleplays (
   level_id text primary key references levels(id) on delete cascade,
   character_id text not null references characters(id),
-  ask text not null, ask_pt text not null, model text not null, model_pt text not null, accept jsonb not null
+  ask text not null, ask_pt text not null, model text not null, model_pt text not null, accept jsonb not null,
+  turns jsonb not null default '[]'       -- turnos seguintes da conversa guiada: {ask, askPt, model, modelPt, accept}
 );
 create table level_tips (level_id text references levels(id) on delete cascade, tip_id text references pronunciation_tips(id), primary key (level_id, tip_id));
 create table readings (
   id text primary key, title text not null, author text, reader text not null, level smallint, cost_talents integer not null default 0,
-  intro text not null, lines jsonb not null, questions jsonb not null, source_note text
+  intro text not null, lines jsonb not null, questions jsonb not null, source_note text  -- lines = parágrafos de [en, pt]
+);
+create table radio_episodes (              -- Rádio True Lingo: um episódio por bloco de níveis
+  id text primary key check (id ~ '^R[0-9]{2}$'), block_id smallint not null references level_blocks(id),
+  title text not null, icon text, intro text not null, lines jsonb not null, questions jsonb not null
+);
+create table ear_groups (                  -- Ouvido Afiado: pares mínimos (ship × sheep)
+  id text primary key, title text not null, tip_pt text not null, pairs jsonb not null
 );
 
 -- Progresso e repetição espaçada (FSRS) -----------------------------------------
@@ -154,6 +165,15 @@ create table srs_cards (                   -- FSRS v4.5: estabilidade, dificulda
   primary key (profile_id, item_key)
 );
 create index srs_due_idx on srs_cards (profile_id, due_at);
+create table media_progress (              -- episódios ouvidos (R01…) e leituras concluídas
+  profile_id uuid references profiles(id) on delete cascade,
+  media_id text not null, stars smallint not null check (stars between 1 and 3), completed_at timestamptz not null default now(),
+  primary key (profile_id, media_id)
+);
+create table study_days (                  -- calendário da Constância
+  profile_id uuid references profiles(id) on delete cascade,
+  day date not null, sessions smallint not null default 1, primary key (profile_id, day)
+);
 
 -- Caderno de Campo & Acervo de Legado ------------------------------------------
 create view notebook_expression_blocks as  -- aba "Blocos de Expressão"
@@ -218,6 +238,8 @@ alter table profiles enable row level security;
 alter table parental_settings enable row level security;
 alter table lesson_progress enable row level security;
 alter table srs_cards enable row level security;
+alter table media_progress enable row level security;
+alter table study_days enable row level security;
 alter table pronunciation_history enable row level security;
 alter table proverbs_collected enable row level security;
 alter table talent_ledger enable row level security;
@@ -232,6 +254,8 @@ create policy prof_own on profiles using (family_id in (select id from family_ac
 create policy par_own on parental_settings using (profile_id in (select id from profiles));
 create policy prog_own on lesson_progress using (profile_id in (select id from profiles));
 create policy srs_own on srs_cards using (profile_id in (select id from profiles));
+create policy media_own on media_progress using (profile_id in (select id from profiles));
+create policy days_own on study_days using (profile_id in (select id from profiles));
 create policy pron_own on pronunciation_history using (profile_id in (select id from profiles));
 create policy prov_own on proverbs_collected using (profile_id in (select id from profiles));
 create policy ledger_own on talent_ledger using (profile_id in (select id from profiles));

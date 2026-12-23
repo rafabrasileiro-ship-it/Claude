@@ -4,6 +4,6 @@ dist/
 web-build/
 *.log
 __pycache__/
-# vozes para iOS: geradas por npm run audio:ios
-src/audio/clips-ios/
-src/audio/packs/*.ios.ts
+# vozes: só os pacotes (src/audio/packs) vão para o Git; os clipes soltos e a versão para iOS são recriados pelos scripts
+src/audio/clips/
+src/audio/packs/*.ios.*
