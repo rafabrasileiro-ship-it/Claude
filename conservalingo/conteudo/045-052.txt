@@ -95,7 +95,7 @@ s gabriel The coffee is on the house today. | O café é por conta da casa hoje.
 s alice Did you find it easily? | Você achou fácil?
 s lucas It's late. Let me walk you out. | Está tarde. Eu acompanho você até a porta.
 s davi The guests are here, and the cake is not ready! | Os convidados chegaram, e o bolo não está pronto!
-N Receber com elegância | May I…? = posso…? (bem educado): May I take your coat? // Let me + verbo = deixe que eu: Let me walk you out. // Did + pessoa + verbo simples: Did you find it easily? // on the house = por conta da casa, de graça.
+N Receber com elegância | May I…? = posso…? (bem-educado): May I take your coat? // Let me + verbo = deixe que eu: Let me walk you out. // Did + pessoa + verbo simples: Did you find it easily? // on the house = por conta da casa, de graça.
 f 2 May / Must / Did | Oferta educada: “May I…?”
 f 8 find / found / finds | Depois de “did”: verbo na forma simples.
 f 9 walk / walking / walked | “Let me” + verbo simples.

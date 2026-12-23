@@ -86,7 +86,7 @@ c Upside down | De cabeça para baixo
 c The other way around | O contrário
 c Opponents, not enemies | Adversários, não inimigos
 s beto He laughed not because life was easy but because he was grateful. | Ele ria não porque a vida fosse fácil, mas porque era grato.
-s clara I'm not so much tired as hungry. | Eu não estou tanto cansada; estou é com fome.
+s clara I'm not so much tired as hungry. | Eu não estou tão cansada; estou é com fome.
 s beto Common sense would solve half of our problems. | O bom senso resolveria metade dos nossos problemas.
 s clara He told that silly joke with a straight face. | Ele contou aquela piada boba com a cara séria.
 s clara Never make fun of someone who is trying. | Nunca zombe de alguém que está tentando.
