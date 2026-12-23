@@ -67,7 +67,13 @@ def frame_to(d):
 class Model:
     def __init__(s, name):
         s.name = name; s.V = []; s.N = []; s.UV = []; s.MAT = []; s.NODE = []; s.WEAR = []; s.GRP = []; s.FREE = []
-        s.nodes = [(0, [0] * 8)]; s.anch = []; s.cur = 0; s.grp = 0; s.sym = False; s.xf = None; s.free = 0
+        s.nodes = [(0, [0] * 8)]; s.anch = []; s.cur = 0; s.grp = 0; s.sym = False; s.xf = None; s.free = 0; s.uz = 0.; s.uy = False      # uz, uy: ver textura()
+    @contextlib.contextmanager
+    def textura(s, uz=0., uy=False):
+        """Desloca a textura na altura (metros) e, com uy, espelha as faces de cima no eixo do carro: escolhe a faixa da textura gasta com mais ou menos tinta."""
+        o = s.uz, s.uy; s.uz, s.uy = uz, uy
+        try: yield
+        finally: s.uz, s.uy = o
     # -- contexto
     @contextlib.contextmanager
     def mirror(s):
@@ -124,8 +130,8 @@ class Model:
             s.NODE.append(np.full(k, s.cur)); s.GRP.append(np.full(k, s.grp)); s.FREE.append(np.full(k, s.free))
 
     # -- malha indexada → cantos com normais por ângulo, uv por projeção e desgaste nas quinas
-    def mesh(s, verts, faces, mat, ang=38, uvs=None, wear=1.0, uvscale=1.0, fm=None, area=True):
-        """faces: listas de índices (qualquer nº de lados, anti-horário visto de fora). mat: nome ou lista por face."""
+    def mesh(s, verts, faces, mat, ang=38, uvs=None, wear=1.0, uvscale=1.0, fm=None, area=True, cn=None):
+        """faces: listas de índices (qualquer nº de lados, anti-horário visto de fora). mat: nome ou lista por face. cn = normais prontas por canto (faces triangulares; NaN = calcular)."""
         P = np.asarray(verts, float); T = []; FM = []; FU = []
         for i, f in enumerate(faces):
             f = list(f)
@@ -164,11 +170,12 @@ class Model:
             nn = m @ (n * w[:, None]); CN[f, idx % 3] = nn
             # convexidade: outras faces "caem" em relação à minha
             p = P[T[f[0], idx[0] % 3]]; d = cen[f] - p; h = (n @ d.T); q = np.where(D < .93, -h / np.maximum(1e-6, np.linalg.norm(d, axis=1))[None, :], 0); WR[f, idx % 3] = np.clip(q.max(1) * 1.6, 0, 1)
+        if cn is not None: q = cn[FM]; m = ~np.isnan(q[:, 0, 0]); CN[m] = q[m]
         V = P[T]
         if uvs is None:
             ax = np.abs(fn).argmax(1); UV = np.zeros((len(T), 3, 2))
             for a, (i, j) in enumerate(((1, 2), (0, 2), (0, 1))):
-                k = ax == a; UV[k, :, 0] = V[k][:, :, i]; UV[k, :, 1] = V[k][:, :, j]
+                k = ax == a; UV[k, :, 0] = V[k][:, :, i]; UV[k, :, 1] = V[k][:, :, j] - s.uz if j == 2 else np.abs(V[k][:, :, j]) if s.uy else V[k][:, :, j]
             UV *= uvscale
         else: UV = FU
         mm = mat if isinstance(mat, str) else np.array([IDX[mat[i]] if isinstance(mat[i], str) else mat[i] for i in FM])
@@ -409,6 +416,28 @@ class Skin:
         if p is None: return None
         n = np.array(n); return np.array(p), n if np.dot(n, d) < 0 else -n
 
+    def suave(k, ang=34):
+        """Normais por canto da pele (todas as faces triangulares), com a mesma quebra por ângulo usada ao desenhar o casco. None se houver face com mais lados."""
+        c = getattr(k, '_sv', None)
+        if c is not None and c[0] is k.B: return c[1]
+        r = None
+        if all(len(f) == 3 for f in k.F):
+            T = np.array(k.F); P = k.V; A = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]); l = np.linalg.norm(A, axis=1); fn = A / np.maximum(l, 1e-12)[:, None]; W = np.zeros((len(T), 3))
+            for a in range(3):
+                u, w = P[T[:, (a + 1) % 3]] - P[T[:, a]], P[T[:, (a + 2) % 3]] - P[T[:, a]]; W[:, a] = np.arccos(np.clip((u * w).sum(1) / np.maximum(1e-12, np.linalg.norm(u, axis=1) * np.linalg.norm(w, axis=1)), -1, 1)) * l
+            _, inv = np.unique(np.round(P * 20000).astype(np.int64), axis=0, return_inverse=True); TI = inv.reshape(-1)[T].reshape(-1); o = np.argsort(TI, kind='stable'); q = TI[o]; st = np.flatnonzero(np.r_[True, q[1:] != q[:-1]]); en = np.r_[st[1:], len(q)]; r = np.zeros((len(T), 3, 3)); ca = math.cos(math.radians(ang)); wf = W.reshape(-1)
+            for a, b in zip(st, en): i = o[a:b]; f = i // 3; n = fn[f]; r[f, i % 3] = ((n @ n.T) > ca) @ (n * wf[i][:, None])
+            r /= np.maximum(np.linalg.norm(r, axis=2, keepdims=True), 1e-9); r = (T, r)
+        k._sv = (k.B, r); return r
+    def normal(k, side, u, v, sv, far=20.):
+        """Normal suave interpolada no ponto da pele visto do lado dado."""
+        d = np.array(k.DIR[side], float); o = np.array((u, 0, v) if side[1] == 'y' else (0, u, v) if side[1] == 'x' else (u, v, 0), float) - d * far; p, _, i, _ = k.B.ray_cast(Vector(o), Vector(d))
+        if p is None: return None
+        a, b, c = k.V[sv[0][i]]; e, g, h = b - a, c - a, np.array(p) - a; x, y, z = e @ e, e @ g, g @ g; w = x * z - y * y
+        if abs(w) < 1e-14: return None
+        s, t = (z * (h @ e) - y * (h @ g)) / w, (x * (h @ g) - y * (h @ e)) / w; n = sv[1][i][0] * (1 - s - t) + sv[1][i][1] * s + sv[1][i][2] * t; l = np.linalg.norm(n)
+        return None if l < 1e-6 else (n / l if n @ d < 0 else -n / l)
+
     AX = {'y': (0, 2), 'x': (1, 2), 'z': (0, 1)}
     def arestas(k, side):
         """Arestas da pele visíveis do lado dado que formam dobra, no plano de projeção: (n, 2, 2). As chapas são cortadas nelas para assentar sem
@@ -479,9 +508,16 @@ class Skin:
             for f, n in zip(F, FN):
                 for a in f: c[a] = min(c[a], np.dot(N[a], n))
             V = S0 + N * ((off * H + (1 - H) * min(off, .0016)) / np.maximum(c, .55))[:, None]
+            sv = k.suave() if smooth else None; cn = None
+            if sv is not None:      # o miolo da chapa reflete como a lataria embaixo dela, sem mostrar as facetas
+                cn = np.full((len(F), 3, 3), np.nan)
+                for j, f in enumerate(F):
+                    if min(H[i] for i in f) < 1: continue
+                    m = C2[f].mean(0); q = [k.normal(side, *(C2[i] + (m - C2[i]) * .03), sv) for i in f]
+                    if all(a is not None for a in q): cn[j] = q
             used = sorted({i for f in F for i in f}); mp = {o: n for n, o in enumerate(used)}
             V = V[used]; F = [[mp[i] for i in f] for f in F]
-            sy = M.sym; M.sym = sy or both; M.mesh(V, F, mat, 60 if smooth else 30, wear=.3); M.sym = sy
+            sy = M.sym; M.sym = sy or both; M.mesh(V, F, mat, 30, wear=.3, cn=cn); M.sym = sy
 
     def line(k, M, side, pts, w=.014, mat='gasket', off=.002, step=.06, closed=False, both=False, smooth=0):
         """Friso/vinco: fita estreita sobre a pele ao longo de uma poligonal do plano de projeção, com um ponto em cada aresta que ela cruza."""

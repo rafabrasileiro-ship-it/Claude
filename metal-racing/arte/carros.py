@@ -91,7 +91,7 @@ def bumper(M, k, front, z, h, w, t=.06, mat='plastic', wrap=.55, n=19, gap=.012,
     for y in np.linspace(ym * .90, 0, 7):
         q = k.hit('+x' if front else '-x', y, zq)
         if q is not None: F.append(q[0] + np.array([s * (gap + t * .3), 0, 0]))
-    L = np.array(P + F); L[:, 2] = z; L = np.concatenate([L, (L * [1, -1, 1])[::-1][1:]]); L = crom(L, 2)
+    L = np.array(P + F); L[:, 2] = z; L = np.concatenate([L, (L * [1, -1, 1])[::-1][1:]]); L = crom(L, 2); L = np.array([(*p[:2], z) for p in LineString(L[:, :2]).simplify(.0016).coords])      # sem pontos sobrando nos trechos retos
     sec = fillet([(-t * .7, -h / 2), (t * .5, -h / 2 * taper), (t * .5, h / 2 * taper), (-t * .7, h / 2)], r, 3)
     M.sweep(L if front else L[::-1], sec if not front else sec, mat, up=(0, 0, 1), wear=.8, ang=38)
 
@@ -129,6 +129,12 @@ def stripes(M, sk, y0, w, xr, mat='slot', side='+z', extra=None):
             else:
                 for s in (1, -1): sk_.patch(M, side, [(a, s * y0 - w / 2), (b, s * y0 - w / 2), (b, s * y0 + w / 2), (a, s * y0 + w / 2)], mat, .0035, .003, .09)
 
+def porta(xc, zc, R, xb, zb, x1, zs, x2=None, n=5):
+    """Contorno da porta traseira: desce da cintura (xb, zb), acompanha a caixa de roda (centro xc, zc e raio R) até a soleira zs e sobe na coluna B em x1."""
+    a0 = math.acos(min(1, max(-1, (xb - xc) / R))); a1 = max(0., math.asin(min(1, max(-1, (zs - zc) / R))))
+    arc = [(xc + math.cos(a) * R, zc + math.sin(a) * R) for a in np.linspace(a0, a1, n)]
+    return [(xb, zb)] + [(x, z) for x, z in arc if z > zs + .02] + [(xc + math.cos(a1) * R, zs), (x1, zs), (x1 if x2 is None else x2, zb)]
+
 def hatch(M, kit=False, rally=False, lift=0., mirrorc='paint'):
     """Hatch compacto de duas portas. kit = saias, alargadores e aerofólio; rally = faróis auxiliares e barra; lift = suspensão elevada."""
     dz = lift; ax = (-1.17, 1.20); rw = .36 + lift * .28; zw = rw; ra = rw + .065
@@ -146,7 +152,7 @@ def hatch(M, kit=False, rally=False, lift=0., mirrorc='paint'):
     # vidros
     g = lambda P, sk=c, side='+y', both=True, **q: sk.patch(M, side, [(a, zz(b)) for a, b in P], 'gasket', .005, .004, .08, r=.045, both=both, **q)
     v = lambda P, sk=c, side='+y', both=True, **q: sk.patch(M, side, [(a, zz(b)) for a, b in P], 'glass', .010, .008, .08, r=.04, both=both, **q)
-    A = [(-.30, .925), (.42, .925), (-.02, 1.33), (-.30, 1.345)]; B = [(-1.42, .955), (-.40, .925), (-.40, 1.35), (-1.22, 1.33)]
+    A = [(-.555, .925), (.42, .925), (-.02, 1.33), (-.535, 1.35)]; B = [(-1.42, .955), (-.655, .928), (-.635, 1.35), (-1.22, 1.33)]
     for P in (A, B):
         c_ = np.mean(P, 0); g([tuple(c_ + (np.array(q) - c_) * np.array([1.05, 1.10])) for q in P]); v(P)
     W = [(-.60, .915), (.60, .915), (.50, 1.36), (-.50, 1.36)]; g([(a * 1.05, .905 if b < 1 else 1.375) for a, b in W], side='+x', both=False); v(W, side='+x', both=False)
@@ -171,11 +177,11 @@ def hatch(M, kit=False, rally=False, lift=0., mirrorc='paint'):
         k.patch(M, '-x', [(s * .50, zz(.62)), (s * .755, zz(.62)), (s * .755, zz(.77)), (s * .50, zz(.77))], 'tail', .014, .012, .06, r=.02); k.patch(M, '-x', [(s * .50, zz(.62)), (s * .57, zz(.62)), (s * .57, zz(.77)), (s * .50, zz(.77))], 'white', .021, .006, .06, r=.01)
     k.line(M, '-x', [(-.62, zz(.57)), (.62, zz(.57)), (.70, zz(.80)), (-.70, zz(.80))], .012, closed=True)
     # laterais
-    k.line(M, '+y', [(.58, zz(.85)), (.60, zz(.40)), (.52, zz(.29)), (-.36, zz(.29)), (-.38, zz(.86))], .012, both=True)
+    k.line(M, '+y', [(.60, zz(.85)), (.63, zz(.44)), (.56, zz(.29)), (-.58, zz(.29)), (-.605, zz(.40)), (-.605, zz(.86))], .012, both=True)
     k.line(M, '+y', [(-1.6, zz(.60)), (1.55, zz(.56))], .035, 'plastic' if not kit else 'red', .006, both=True) if not rally else None
     k.line(M, '+z', [(1.62, -.60), (.86, -.66), (.86, .66), (1.62, .60)], .011)
-    handle(M, k, -.22, zz(.755), 'plastic'); mirror_(M, .50, .76, zz(.99), mirrorc)
-    k.patch(M, '+y', [(-1.30, zz(.70)), (-1.18, zz(.70)), (-1.18, zz(.80)), (-1.30, zz(.80))], 'paint', .005, .004, .06, r=.02)
+    handle(M, k, -.46, zz(.765), 'plastic'); mirror_(M, .50, .76, zz(.99), mirrorc)
+    k.line(M, '+y', [(-1.70, zz(.665)), (-1.58, zz(.665)), (-1.58, zz(.775)), (-1.70, zz(.775))], .009, closed=True)
     if kit or rally:
         with M.mirror(): M.box((.02, .86, zz(.235)), (1.62, .10, .07), 'paint' if kit and not rally else 'plastic', .02)
         with M.at(-1.44, 0, zz(1.405)):      # aerofólio de teto
@@ -197,7 +203,12 @@ def hatch(M, kit=False, rally=False, lift=0., mirrorc='paint'):
 def glass(M, k, side, P, both=False, r=.045, frame='gasket', grow=.022, off=.010, mat='glass'):
     """Vidro com guarnição preta em volta."""
     pg = Polygon(fillet(P, r)); fr = pg.buffer(grow, join_style=2)
-    k.patch(M, side, list(fr.exterior.coords)[:-1], frame, off * .5, .004, .08, both=both); k.patch(M, side, list(pg.exterior.coords)[:-1], mat, off, .008, .08, both=both)
+    k.patch(M, side, list(fr.exterior.coords)[:-1], frame, off * .5, .004, .08, both=both, holes=[list(pg.buffer(-.016).exterior.coords)[:-1]]);      # só a moldura: embaixo do vidro não aparece
+    k.patch(M, side, list(pg.exterior.coords)[:-1], mat, off, .008, .08, both=both)
+
+def arco(y, zq, zc, n=7):
+    """Base curva do para-brisa: cantos em zq (linha das janelas laterais) e centro em zc (acima do capô abaulado)."""
+    return [(a, zc + (zq - zc) * (a / y) ** 2) for a in np.linspace(-y, y, n)]
 
 def wipers(M, c, z, ys=((-.05, .42), (-.52, -.05)), dz=.035):
     for a, b in ys:
@@ -219,12 +230,12 @@ def sedan(M, police=False):
     c = cabin(.90, 1.43, [(.90, -1.42), (1.43, -.98)], [(.90, 1.02), (1.43, .42)], [(.90, .83), (1.15, .80), (1.43, .69)], rc=.12, bow=(.06, .11), crown=.03, re=.07, barrel=.025)
     for x in ax: well(k, x, rw, ra, .75, .56)
     if police:   # portas e teto brancos
-        k.add(M); c.mt = ['white'] * len(c.F); c.add(M); k.patch(M, '+y', [(-.98, .31), (.95, .31), (.98, .875), (-.86, .875)], 'white', .003, .002, .10, both=True)
+        k.add(M); c.mt = ['white'] * len(c.F); c.add(M); k.patch(M, '+y', porta(ax[0], rw, .50, -1.03, .875, .92, .31, .94, 7), 'white', .003, .002, .10, both=True)
     else: k.add(M); c.add(M)
     for x in ax: flare(M, k, x, rw, ra, -.12, pi + .12, .012, .014, 'chrome' if not police else 'black')
     for i, x in enumerate(ax): wheel(M, x, .80, rw, rw, .25, 'cal' if not police else 'aco', steer=i == 1, mrim='steel' if not police else 'black')
-    for P in ([(.0, .945), (.63, .945), (.20, 1.335), (.0, 1.345)], [(-.86, .945), (-.07, .945), (-.07, 1.345), (-.82, 1.335)], [(-1.12, .965), (-.93, .955), (-.89, 1.32), (-.96, 1.30)]): glass(M, c, '+y', P, True, .035, 'chrome' if not police else 'gasket', .014)
-    glass(M, c, '+x', [(-.64, .985), (.64, .985), (.54, 1.375), (-.54, 1.375)], grow=.024); glass(M, c, '-x', [(-.64, .985), (.64, .985), (.54, 1.37), (-.54, 1.37)], grow=.024); wipers(M, c, .985)
+    for P in ([(-.275, .945), (.63, .945), (.20, 1.335), (-.265, 1.35)], [(-.945, .955), (-.365, .945), (-.355, 1.35), (-.865, 1.335)], [(-1.185, .97), (-1.015, .958), (-.935, 1.315), (-.965, 1.30)]): glass(M, c, '+y', P, True, .035, 'chrome' if not police else 'gasket', .014)
+    glass(M, c, '+x', arco(.64, .952, .985) + [(.54, 1.375), (-.54, 1.375)], grow=.024); glass(M, c, '-x', [(-.64, .985), (.64, .985), (.54, 1.37), (-.54, 1.37)], grow=.024); wipers(M, c, .985)
     # frente: grade, faróis duplos retangulares e piscas
     k.patch(M, '+x', rrect_at(0, .665, .80, .20), 'gasket', .008, .006, .05, r=.02); slats(M, k, '+x', -.38, .38, .575, .755, 7, 'chrome', 13); k.line(M, '+x', [(-.41, .56), (.41, .56), (.41, .77), (-.41, .77)], .022, 'chrome', .016, closed=True)
     for s in (1, -1):
@@ -233,8 +244,8 @@ def sedan(M, police=False):
     bumper(M, k, True, .44, .17, .95, .11, 'chrome' if not police else 'black', wrap=.36); bumper(M, k, False, .45, .17, .95, .11, 'chrome' if not police else 'black', wrap=.36)
     bumper(M, k, True, .44, .045, .95, .135, 'gasket', wrap=.34); bumper(M, k, False, .45, .045, .95, .135, 'gasket', wrap=.34)
     plate(M, k, '-x', 0, .67); k.line(M, '+y', [(-2.30, .53), (2.30, .53)], .04, 'chrome' if not police else 'gasket', .008, both=True)
-    for x0, x1 in ((-.93, .01), (.01, .94)): k.line(M, '+y', [(x0, .87), (x0 + (.0 if x0 > -.5 else -.06), .33), (x1, .33), (x1, .87)], .011, both=True)
-    for x in (-.80, .14): handle(M, k, x, .78, 'chrome' if not police else 'black')
+    k.line(M, '+y', porta(ax[0], rw, .50, -1.03, .87, -.32, .33, n=8), .011, both=True); k.line(M, '+y', [(-.32, .33), (.90, .33), (.94, .87)], .011, both=True)
+    for x in (-.89, -.17): handle(M, k, x, .78, 'chrome' if not police else 'black')
     k.line(M, '+z', [(2.22, -.74), (1.12, -.76), (1.12, .76), (2.22, .74)], .011); k.line(M, '+z', [(-2.28, -.72), (-1.52, -.72), (-1.52, .72), (-2.28, .72)], .011)
     k.line(M, '+z', [(1.14, 0), (2.36, 0)], .02, 'chrome' if not police else 'black', .006); mirror_(M, .74, .84, 1.0, 'chrome' if not police else 'black')
     tip(M, -2.50, -.58, .27, .038); tip(M, -2.50, .58, .27, .038); M.tube([(1.0, .72, .95), (.90, .74, 1.75)], .006, 'black', 5, smooth=False)
@@ -269,7 +280,7 @@ def musc(M, kind):
     elif mv: W = [[(-.52, zb), (.44, zb), (.02, zq), (-.42, zq)], [(-1.04, zb + .04), (-.60, zb + .01), (-.50, zq), (-.70, zq - .03)]]
     else: W = [[(-.48, zb), (.52, zb), (.08, zq), (-.44, zq)], [(-1.10, zb + .01), (-.56, zb), (-.52, zq), (-.84, zq - .01)]]
     for P in W: glass(M, c, '+y', P, True, .035, trim, .013)
-    glass(M, c, '+x', [(-.60, .955), (.60, .955), (.49, H - .055), (-.49, H - .055)], grow=.022, frame=trim if op else 'gasket'); wipers(M, c, .96)
+    glass(M, c, '+x', arco(.60, zb + .003, .957 if not op else .975) + [(.49, H - .055), (-.49, H - .055)], grow=.022, frame=trim if op else 'gasket'); wipers(M, c, .96)
     # vidro traseiro: visto de cima, porque é muito inclinado
     if op: glass(M, c, '-x', [(-.58, 1.0), (.58, 1.0), (.48, H - .06), (-.48, H - .06)], grow=.022, frame='chrome')
     else: glass(M, c, '+z', [(-1.66 if mr else -1.58, -.50), (-1.66 if mr else -1.58, .50), (-.88 if mr else -.94, .43), (-.88 if mr else -.94, -.43)], grow=.022, r=.05)

@@ -194,62 +194,110 @@ def havoc(M):
 
 # ================================================================ Jet F-14
 def f14(M):
-    z0 = .0
-    def ring(x, w, zb, zt, e=2.4, n=24, drop=0.):
+    """Caça de ferro-velho adaptado para correr no chão: fuselagem enferrujada, asas e estabilizadores serrados (raízes fechadas com chapa rebitada), chassi de caminhão e pneus de terra."""
+    rg = np.random.default_rng(14); nn = qs(24, 16)
+    def ring(x, w, zb, zt, e=2.5, n=nn):
         zc = (zb + zt) / 2; h = (zt - zb) / 2; P = []
         for i in range(n): a = 2 * pi * i / n; c, s = math.cos(a), math.sin(a); P.append((x, w * abs(c) ** (2 / e) * (1 if c >= 0 else -1), zc + h * abs(s) ** (2 / e) * (1 if s >= 0 else -1)))
         return P
-    nn = qs(24, 14)
-    # radome e fuselagem dianteira
-    N = [(3.80, .012, 1.50, 1.524), (3.72, .055, 1.455, 1.57), (3.50, .125, 1.39, 1.65), (3.20, .195, 1.32, 1.73), (2.86, .262, 1.25, 1.805)]
-    F = [(2.86, .262, 1.25, 1.805), (2.50, .315, 1.19, 1.86), (2.0, .365, 1.13, 1.92), (1.40, .40, 1.09, 1.97), (.70, .42, 1.08, 1.99), (.0, .42, 1.10, 1.97), (-.70, .40, 1.16, 1.93), (-1.5, .37, 1.27, 1.86), (-2.3, .33, 1.38, 1.76), (-3.0, .27, 1.47, 1.66), (-3.42, .20, 1.53, 1.61)]
-    M.loft([ring(*r, n=nn) for r in N], 'black', ang=60, wear=.2); M.loft([ring(r[0], *r[1:], e=2.5, n=nn) for r in F], 'paint', ang=60, wear=.3); M.lathe([(0, .016), (.30, .010), (.42, .003)], (3.79, 0, 1.512), (1, 0, 0), 'steel', 8)
-    f = grid_skin([ring(r[0], *r[1:], e=2.5, n=24) for r in F])
-    # canopy em bolha com arcos
-    cz = 1.90
-    C = [(2.36, .05, .02), (2.22, .17, .14), (2.02, .26, .275), (1.74, .315, .40), (1.42, .335, .47), (1.06, .335, .485), (.70, .31, .435), (.36, .26, .32), (.08, .18, .17), (-.14, .06, .03)]
+    def solda(P, r=.011): M.tube([np.array(p) + rg.uniform(-.004, .004, 3) for p in P], r, 'steel', 5, smooth=False, wear=0)      # cordão de solda irregular
+    # radome remendado com ponteira de aço e fuselagem
+    M.loft([ring(*r) for r in ((3.80, .020, 1.488, 1.536), (3.72, .058, 1.452, 1.573), (3.50, .125, 1.39, 1.65), (3.20, .195, 1.32, 1.73))], 'rust', ang=60, wear=.4)
+    M.lathe([(0, .030), (.02, .036), (.10, .030), (.34, .002)], (3.76, 0, 1.512), (1, 0, 0), 'steel', 10, (1, 0)); M.lathe([(-.03, .200), (-.03, .212), (.03, .204), (.03, .190)], (3.20, 0, 1.525), (1, 0, 0), 'iron', nn, ang=30)
+    F = [(3.20, .195, 1.32, 1.73), (2.86, .262, 1.25, 1.805), (2.50, .315, 1.19, 1.86), (2.0, .365, 1.13, 1.92), (1.40, .40, 1.09, 1.97), (.70, .42, 1.08, 1.99), (.0, .42, 1.10, 1.97), (-.70, .40, 1.16, 1.93), (-1.5, .37, 1.27, 1.86), (-2.3, .33, 1.38, 1.80), (-3.0, .27, 1.47, 1.72), (-3.42, .20, 1.53, 1.66)]
+    f = grid_skin([ring(*r) for r in F], 'worn')
+    with M.textura(1.02, True): f.add(M, 40, .5)
     fz = lambda x: float(np.interp(-x, [-c[0] for c in F], [c[3] for c in F]))
+    # boca de tubarão, olho, faixa do jogador e chapas trocadas
+    f.patch(M, '+y', [(3.17, 1.40), (2.95, 1.33), (2.62, 1.265), (2.28, 1.245), (1.98, 1.29), (1.80, 1.39), (1.74, 1.50), (1.98, 1.455), (2.30, 1.43), (2.65, 1.45), (2.95, 1.49), (3.17, 1.535)], 'red', .004, .003, .06, both=True)
+    f.patch(M, '+y', [(3.16, 1.435), (2.95, 1.375), (2.62, 1.315), (2.28, 1.295), (2.02, 1.335), (1.90, 1.40), (2.0, 1.405), (2.30, 1.38), (2.65, 1.40), (2.95, 1.44), (3.16, 1.50)], 'black', .007, 0, .06, both=True)
+    up = lambda x: float(np.interp(x, [1.74, 1.98, 2.30, 2.65, 2.95, 3.17], [1.50, 1.455, 1.43, 1.45, 1.49, 1.535])); lo = lambda x: float(np.interp(x, [1.80, 1.98, 2.28, 2.62, 2.95, 3.17], [1.39, 1.29, 1.245, 1.265, 1.33, 1.40]))
+    for i in range(8):
+        x = 2.0 + i * .145
+        f.patch(M, '+y', [(x, up(x) - .004), (x + .064, up(x + .064) - .075), (x + .128, up(x + .128) - .004)], 'white', .010, 0, .05, both=True)
+        if i < 7: f.patch(M, '+y', [(x + .066, lo(x + .066) + .006), (x + .130, lo(x + .13) + .065), (x + .194, lo(x + .194) + .006)], 'white', .010, 0, .05, both=True)
+    f.patch(M, '+y', [(2.62, 1.63), (2.46, 1.60), (2.26, 1.62), (2.22, 1.685), (2.42, 1.70)], 'white', .006, .002, .05, both=True); f.patch(M, '+y', [(2.44 + math.cos(a) * .042, 1.65 + math.sin(a) * .042) for a in np.arange(10) * pi / 5], 'black', .011, .002, .05, both=True)
+    for sd, L in (('+y', [((1.28, 1.70), (.72, 1.72), 'rust'), ((1.62, 1.18), (1.02, 1.34), 'zinc')]), ('-y', [((1.60, 1.66), (1.08, 1.71), 'zinc'), ((1.24, 1.16), (.86, 1.40), 'rust'), ((2.12, 1.70), (1.80, 1.80), 'brownC')])):
+        for (x0, z0), (x1, z1), m in L: f.patch(M, sd, [(x0, z0), (x1, z0 + .01), (x1 + .02, z1 + (.12 if z1 - z0 < .06 else 0)), (x0 - .02, z1 + (.13 if z1 - z0 < .06 else 0))], m, .008, .004, .07)
+    for x in (2.80, 1.70, .98): f.line(M, '+y', [(x, 1.16 if x < 2 else 1.27), (x, 1.88 if x < 2 else 1.78)], .012, both=True)
+    f.line(M, '+y', [(3.1, 1.60), (1.0, 1.60)], .010, both=True); f.patch(M, '+z', [(2.96, -.16), (3.12, -.13), (3.12, .13), (2.96, .16)], 'slot', .004, .002, .06)
+    # canopy em bolha com arcos enferrujados
+    C = [(2.36, .05, .02), (2.22, .17, .14), (2.02, .26, .275), (1.74, .315, .40), (1.42, .335, .47), (1.06, .335, .485), (.70, .31, .435), (.36, .26, .32), (.08, .18, .17), (-.14, .06, .03)]
     M.loft([[(x, w * math.cos(a), fz(x) - .10 + (h + .06) * math.sin(a) ** .82) for a in np.linspace(0, pi, qs(15, 9))] + [(x, -w * .5, fz(x) - .14), (x, w * .5, fz(x) - .14)] for x, w, h in C], 'glass', ang=75, wear=0)
-    for x, w, h in ((1.98, .272, .29), (1.20, .342, .485), (.42, .275, .345)): M.tube([(x, w * math.cos(a), fz(x) - .095 + (h + .06) * math.sin(a) ** .82) for a in np.linspace(.0, pi, 11)], .020, 'paint', 7, 2)
-    with M.mirror(): M.tube([(2.34, .05, fz(2.3) - .02), (2.02, .275, fz(2) - .035), (1.42, .35, fz(1.42) - .045), (.70, .325, fz(.7) - .045), (.08, .19, fz(.1) - .02), (-.14, .05, fz(-.1))], .020, 'paint', 7, 3)
-    # naceles com tomadas de ar inclinadas
+    for x, w, h in ((1.98, .272, .29), (1.20, .342, .485), (.42, .275, .345)): M.tube([(x, w * math.cos(a), fz(x) - .095 + (h + .06) * math.sin(a) ** .82) for a in np.linspace(.0, pi, 11)], .022, 'rust', 7, 2)
+    with M.mirror(): M.tube([(2.34, .05, fz(2.3) - .02), (2.02, .275, fz(2) - .035), (1.42, .35, fz(1.42) - .045), (.70, .325, fz(.7) - .045), (.08, .19, fz(.1) - .02), (-.14, .05, fz(-.1))], .022, 'rust', 7, 3)
+    # convés das turbinas: a raiz das asas, serrada rente às naceles
+    top = [(1.62, .28), (1.30, .56), (.66, 1.06), (-1.96, 1.06), (-2.55, 1.00), (-3.02, .84), (-3.16, .30)]; d = pskin(top + [(x, -y) for x, y in top[::-1]], 'xy', 1.655, 1.768, .022, 1, mat='worn')
+    with M.textura(1.02, True): d.add(M, 30)
+    d.patch(M, '+z', [(-.62, .50), (-.62, 1.02), (-.26, 1.02), (-.26, .50)], 'slot', .004, .002, .08); d.patch(M, '+z', [(-.62, -1.02), (-.62, -.50), (-.26, -.50), (-.26, -1.02)], 'slot', .004, .002, .08)      # cor do jogador, visível de cima
+    for q, m in (([(.42, .52), (.05, .52), (.02, .96), (.50, .98)], 'rust'), ([(-1.30, .56), (-1.88, .54), (-1.90, .92), (-1.34, .98)], 'zinc'), ([(.98, -.50), (.52, -.50), (.44, -.98), (.60, -.98)], 'brownC'), ([(-.82, -.48), (-1.40, -.50), (-1.44, -.99), (-.84, -.96)], 'rust')):
+        d.patch(M, '+z', q, m, .008, .004, .10); [M.bolt((x, y, 1.774), (0, 0, 1), .014, .010) for x, y in q]
+    for x in (.30, -.98, -2.0): d.line(M, '+z', [(x, .44), (x, 1.02)], .010); d.line(M, '+z', [(x, -1.02), (x, -.44)], .010)
+    # naceles: entrada de ar funda com compressor, portinhola faltando e tubulação à mostra
+    def box_ring(x, y0, y1, zb, zt, r, sh=0., s=1): return [(x + (z - zb) / (zt - zb) * sh, s * y, z) for y, z in [(a + (y0 + y1) / 2, b + (zb + zt) / 2) for a, b in rrect(y1 - y0, zt - zb, r, 4)]]
+    def round_ring(x, y, z, r, s=1):
+        b = np.array(rrect(1, 1, .45, 4)); a = np.arctan2(b[:, 1], b[:, 0]); return [(x, s * (y + math.cos(q) * r), z + math.sin(q) * r) for q in a]
+    for s, sd in ((1, '+y'), (-1, '-y')):
+        k = grid_skin([box_ring(.86, .50, 1.03, 1.04, 1.70, .05, .34, s), box_ring(.40, .49, 1.05, 1.02, 1.72, .07, .22, s), box_ring(-.4, .46, 1.06, 1.0, 1.72, .12, .05, s), box_ring(-1.3, .40, 1.05, 1.0, 1.70, .20, 0, s), round_ring(-2.1, .70, 1.34, .345, s), round_ring(-2.72, .70, 1.36, .325, s)], 'worn')
+        t = grid_skin([box_ring(1.40, .545, .985, 1.085, 1.655, .04, 0, s), box_ring(.24, .545, .985, 1.085, 1.655, .04, 0, s)]); k.cut(t.V, t.F, 'gasket'); k.cut_box((-1.72, s * 1.02, 1.36), (.46, .30, .24), 'gasket')
+        with M.textura(1.02, True): k.add(M, 40)
+        M.tube([(x + .004, y, z) for x, y, z in box_ring(.86, .50, 1.03, 1.04, 1.70, .05, .34, s)], .020, 'rust', 6, smooth=False, closed=True)
+        with M.at(.27, s * .765, 1.37):
+            M.lathe([(0, .215), (.012, .21), (.012, .07), (.10, .05), (.15, .001)], (0, 0, 0), (1, 0, 0), 'gun', 20, ang=35)
+            for i in range(11 if Q > .8 else 7): a = 2 * pi * i / (11 if Q > .8 else 7); M.box((.035, math.cos(a) * .135, math.sin(a) * .135), (.045, .15, .012), 'steel', 0, r=(a, .5, 0))
+        for i, m in enumerate(('copper', 'steel', 'rust')): M.tube([(-1.98, s * .955, 1.28 + i * .07), (-1.75, s * (.965 + .012 * i), 1.29 + i * .07), (-1.46, s * .955, 1.27 + i * .075)], .022, m, 7)
+        P = [((.10, 1.10), (-.42, 1.36), 'rust'), ((-.96, 1.12), (-1.30, 1.40), 'zinc')] if s > 0 else [((.34, 1.12), (.02, 1.42), 'brownC'), ((-.58, 1.10), (-1.18, 1.30), 'rust')]
+        for (x0, z0), (x1, z1), m in P: k.patch(M, sd, [(x0, z0), (x1, z0 + .01), (x1 + .02, z1), (x0 - .01, z1 - .01)], m, .008, .004, .08); [M.bolt((x, s * 1.066, z), (0, s, 0), .014, .010) for x in (x0 - .03, x1 + .04) for z in (z0 + .03, z1 - .03)]
+        k.line(M, sd, [(.55, 1.12), (.55, 1.66)], .010); k.patch(M, '-z' if False else '+x', rrect_at(0, 0, .01, .01), 'worn') if False else None
+        # raiz da asa serrada: chapa de fechamento, longarinas cortadas e tubos hidráulicos tampados
+        M.box((-.62, s * 1.075, 1.625), (2.36, .030, .250), 'iron', .006); solda([(.56, s * 1.092, 1.752), (-.10, s * 1.092, 1.755), (-.90, s * 1.092, 1.752), (-1.80, s * 1.092, 1.754)]); solda([(.56, s * 1.092, 1.497), (-.62, s * 1.092, 1.494), (-1.80, s * 1.092, 1.498)])
+        rivets(M, [(x, s * 1.090, z) for x in np.linspace(.50, -1.74, 15) for z in (1.535, 1.715)], (0, s, 0), .015, .012)
+        for x, L in ((-.70, .17), (-1.22, .12)):
+            y = s * (1.09 + L / 2)
+            for q in (-.065, .065): M.box((x, y, 1.625 + q), (.13, L, .020), 'rust', .003); M.box((x, s * (1.092 + L), 1.625 + q), (.126, .004, .018), 'steel', 0)
+            M.box((x, y, 1.625), (.022, L, .13), 'rust', .002); M.box((x, s * (1.092 + L), 1.625), (.020, .004, .124), 'steel', 0)
+        for x, z in ((-.94, 1.66), (-.99, 1.60), (-1.45, 1.63)): M.cyl((x, s * 1.08, z), (x, s * 1.16, z), .018, 'copper', seg=7); M.cyl((x, s * 1.155, z), (x, s * 1.185, z), .026, 'brass', seg=6)
+        # suporte das metralhadoras, soldado na longarina da frente
+        M.box((.08, s * 1.25, 1.575), (.56, .34, .060), 'iron', .010); [M.tube([(.08 + dx, s * 1.08, 1.30), (.08 + dx, s * 1.36, 1.55)], .020, 'rust', 6, smooth=False) for dx in (-.20, .20)]; rivets(M, [(.08 + a, s * (1.25 + b), 1.606) for a in (-.22, .22) for b in (-.11, .11)], (0, 0, 1), .018, .012)
+        # estabilizador removido: sobrou o eixo de pivô tampado
+        M.cyl((-2.55, s * .99, 1.42), (-2.55, s * 1.075, 1.42), .135, 'iron', seg=16, bev=.012); M.cyl((-2.55, s * 1.07, 1.42), (-2.55, s * 1.13, 1.42), .060, 'steel', seg=12, bev=.01); rivets(M, [(-2.55 + math.cos(a) * .102, s * 1.075, 1.42 + math.sin(a) * .102) for a in np.arange(6) * pi / 3], (0, s, 0), .014, .010)
+        # bocais queimados com pétalas e brilho do pós-combustor
+        M.lathe([(0, .325), (.05, .338), (.14, .335), (.52, .262), (.53, .245), (.30, .25), (.02, .22)], (-2.70, s * .70, 1.36), (-1, 0, 0), 'gun', 28, ang=30, wear=.7, mats=['rust', 'copper', 'gun', 'gun', 'gasket', 'gasket']); M.lathe([(.05, .225), (.05, .001)], (-2.70, s * .70, 1.36), (-1, 0, 0), 'jetglow', 22)
+        for i in range(14 if Q > .8 else 0): a = 2 * pi * i / 14; M.box((-3.05, s * .70 + math.cos(a) * .303, 1.36 + math.sin(a) * .303), (.36, .012, .012), 'rust', 0, r=(a, 0, 0))
+        M.anchor(5, (-3.24, s * .70, 1.36), (-1, 0, 0), 1.5)
+        # derivas: a da direita inteira, a da esquerda quebrada e remendada
+        with M.at(-2.40, s * .74, 1.74, -.09 * s, 0, 0):
+            H = 1.24 if s > 0 else .92; G = []
+            for q in np.linspace(0, 1, 4):
+                z = H * q; u = z / 1.24; xl = .70 - 1.02 * u; xt = -.86 - .20 * u; t = .075 - .035 * u; c = xl - xt; jg = (0, .03, .09, -.05, -.05, .09, .03) if s < 0 and q == 1 else (0,) * 7
+                G.append([(xl, 0, z + jg[0]), (xl - c * .12, t * .5, z + jg[1]), (xl - c * .5, t * .5, z + jg[2]), (xt, .004, z + jg[3]), (xt, -.004, z + jg[4]), (xl - c * .5, -t * .5, z + jg[5]), (xl - c * .12, -t * .5, z + jg[6])])
+            M.loft(G, 'worn', ang=30, wear=.9)
+            if s > 0:
+                M.loft([[(x + (.010 if i == 0 else -.008 if i in (3, 4) else 0), y + (.006 if y > 0 else -.006 if y < 0 else 0), z + (.006 if j else 0)) for i, (x, y, z) in enumerate(g)] for j, g in enumerate((G[2], G[3]))], 'red', ang=30, wear=1)
+                for y in (-1, 1): M.box((-.30, y * .036, .34), (.46, .010, .30), 'rust', .003, r=(-y * .02, .12, 0)); rivets(M, [(-.30 + a, y * .041, .34 + b) for a in (-.19, .19) for b in (-.11, .11)], (0, y, 0), .014, .010)
+            else:
+                for x, h in ((-.05, .16), (-.38, .24), (-.62, .12)): M.box((x, 0, H + h * .3), (.035, .012, h), 'rust', 0, r=(0, -.25, 0))          # nervuras à mostra
+                for y in (-1, 1): M.box((-.12, y * .037, .52), (.50, .012, .34), 'zinc', .003, r=(-y * .02, .30, 0)); rivets(M, [(-.12 + a, y * .043, .52 + b) for a in (-.2, 0, .2) for b in (-.12, .12)], (0, y, 0), .014, .010)
+            M.box((-.905, 0, .46), (.012, .085, .74), 'gasket', 0, r=(0, -.16, 0)); [M.box((-.52, y * .034, .14 if s > 0 else .20), (.50, .012, .13), 'slot', 0) for y in (-1, 1)]
+    # dorso: espinha com chapas, freio aerodinâmico e paraquedas de frenagem entre as derivas
+    M.box((-1.0, 0, 1.918), (2.3, .22, .060), 'rust', .020, 2); rivets(M, [(x, y, 1.948) for x in np.linspace(-2.0, 0, 9) for y in (-.085, .085)], (0, 0, 1), .012, .009); M.prism([(-.30, 1.94), (-.44, 2.12), (-.56, 2.12), (-.58, 1.94)], 'xz', -.008, .008, 'iron', 0)
+    M.box((-2.62, 0, 1.80), (.80, .40, .05), 'iron', .01); tank(M, (-2.66, 0, 1.955), .62, .135, 'red', 2, 16); M.cyl((-2.98, 0, 1.955), (-3.03, 0, 1.955), .10, 'canvas', .07, seg=12); M.tube([(-3.02, 0, 1.95), (-3.18, 0, 1.86), (-3.30, 0, 1.70)], .014, 'steel', 5)
+    # chassi de caminhão sob a barriga
+    zr = .90; xr, rr, wr, yr = -1.70, .56, .42, 1.25; xf, rf, wf, yf = 1.74, .44, .30, .84
     with M.mirror():
-        def box_ring(x, y0, y1, zb, zt, r, sh=0.): return [(x + (z - zb) / (zt - zb) * sh, y, z) for y, z in [(a + (y0 + y1) / 2, b + (zb + zt) / 2) for a, b in rrect(y1 - y0, zt - zb, r, 4)]]
-        def round_ring(x, y, z, r):
-            n = len(rrect(1, 1, .2, 4)); base = np.array(rrect(1, 1, .45, 4)); a = np.arctan2(base[:, 1], base[:, 0]); return [(x, y + math.cos(q) * r, z + math.sin(q) * r) for q in a]
-        R = [box_ring(.86, .50, 1.03, 1.04, 1.70, .05, .34), box_ring(.40, .49, 1.05, 1.02, 1.72, .07, .22), box_ring(-.4, .46, 1.06, 1.0, 1.72, .12, .05), box_ring(-1.3, .40, 1.05, 1.0, 1.70, .20), round_ring(-2.1, .70, 1.34, .345), round_ring(-2.72, .70, 1.36, .325)]
-        M.loft(R, 'paint', ang=45, wear=.6); M.loft([[(x + .003, y * .0 + (y - .765) * .86 + .765, (z - 1.37) * .88 + 1.37) for x, y, z in R[0]], [(x - .35, (y - .765) * .8 + .765, (z - 1.37) * .8 + 1.37) for x, y, z in R[0]]], 'gasket', cap=(1, 0), ang=40)
-        # bocais com pétalas e brilho do pós-combustor
-        M.lathe([(0, .325), (.05, .335), (.14, .33), (.52, .262), (.53, .245), (.30, .25), (.02, .22)], (-2.70, .70, 1.36), (-1, 0, 0), 'gun', 28, ang=30, wear=.7, mats=['paint', 'gun', 'gun', 'gun', 'gasket', 'gasket']); M.lathe([(.05, .225), (.05, .001)], (-2.70, .70, 1.36), (-1, 0, 0), 'jetglow', 22)
-        for i in range(14 if Q > .8 else 0): a = 2 * pi * i / 14; M.box((-3.05, .70 + math.cos(a) * .303, 1.36 + math.sin(a) * .303), (.36, .012, .012), 'gasket', 0, r=(a, 0, 0))
-        # luva da asa, asa enflechada, estabilizador, deriva dupla
-        def wing(P, z, t0, t1, mat='paint', dz=0., bev=.012):
-            """Chapa com perfil afinado: P = [(x_ba, y, x_bf)...] da raiz à ponta."""
-            G = []
-            for i, (xl, y, xt) in enumerate(P):
-                q = i / (len(P) - 1); t = t0 + (t1 - t0) * q; zz = z + dz * q; c = xl - xt; G.append([(xl, y, zz), (xl - c * .10, y, zz + t * .42), (xl - c * .40, y, zz + t * .5), (xt, y, zz + .004), (xt, y, zz - .004), (xl - c * .40, y, zz - t * .4), (xl - c * .10, y, zz - t * .34)])
-            M.loft(G, mat, ang=30, wear=.7)
-        wing([(1.62, .36, -2.3), (.86, .80, -2.2), (.22, 1.18, -2.0)], 1.74, .20, .15); wing([(.26, 1.10, -1.70), (-1.02, 1.62, -2.18), (-2.05, 2.06, -2.62)], 1.75, .13, .045, dz=.03)
-        wing([(-2.02, 1.02, -3.42), (-2.74, 1.42, -3.60), (-3.22, 1.80, -3.72)], 1.40, .09, .03)
-        M.box((-2.34, 2.075, 1.785), (.62, .03, .035), 'red', .006); lamp(M, (-2.04, 2.08, 1.79), .02, (.6, .6, 0), 'black', 'beaconR') if False else None
-        with M.at(-2.40, .74, 1.70, -.09, 0, 0):
-            G = []
-            for q in np.linspace(0, 1, 4): xl = .70 - 1.02 * q; xt = -.86 - .20 * q; z = 1.24 * q; t = .07 - .035 * q; c = xl - xt; G.append([(xl, 0, z), (xl - c * .12, t * .5, z), (xl - c * .5, t * .5, z), (xt, .004, z), (xt, -.004, z), (xl - c * .5, -t * .5, z), (xl - c * .12, -t * .5, z)])
-            M.loft(G, 'paint', ang=30, wear=.7); G2 = [[(x + (.010 if i == 0 else -.008 if i in (3, 4) else 0), y + (.006 if y > 0 else -.006 if y < 0 else 0), z + (.006 if j else 0)) for i, (x, y, z) in enumerate(g)] for j, g in enumerate((G[2], G[3]))]; M.loft(G2, 'red', ang=30); M.box((-.90, 0, .60), (.012, .10, 1.0), 'gasket', 0, r=(0, -.16, 0)); M.box((-.27, .0, .72), (.56, .060, .15), 'slot', .0)
-        wing([(-1.9, .92, -2.7), (-2.25, 1.02, -2.72)], .98, .05, .03, dz=-.22) if False else None
-        # trem de pouso principal
-        M.cyl((-.72, .98, .30), (-.62, .92, 1.10), .045, 'chrome', seg=12); M.cyl((-.66, .945, .72), (-.60, .91, 1.16), .070, 'white', seg=12); M.tube([(-.70, .96, .55), (-.20, .80, 1.10)], .028, 'white', 7, smooth=False); M.box((-.30, 1.02, .86), (.46, .02, .34), 'white', .004, r=(.10, 0, 0)); M.box((-.30, 1.028, .72), (.46, .012, .04), 'red', 0, r=(.10, 0, 0))
-        # pilones e canhões
-        M.box((.02, 1.12, 1.60), (.70, .07, .16), 'paint', .015)
-    for i, s in enumerate((1, -1)): pass
-    wheel(M, -.74, 1.05, .30, .30, .19, 'jato', 'rua', .17, mrim='white', seg=22, well=0)
-    wheel(M, 1.92, .12, .22, .22, .12, 'jato', 'rua', .12, steer=True, mrim='white', seg=18, well=0)
-    M.cyl((1.92, 0, .22), (1.98, 0, 1.18), .042, 'chrome', seg=10); M.cyl((1.945, 0, .62), (1.98, 0, 1.18), .062, 'white', seg=12); M.cyl((1.92, -.12, .22), (1.92, .12, .22), .035, 'steel', seg=8); M.tube([(1.94, 0, .56), (1.50, 0, 1.12)], .028, 'white', 7, smooth=False); lamp(M, (2.03, 0, .74), .06, (1, 0, 0), 'black')
-    with M.mirror(): M.box((2.02, .17, 1.0), (.50, .016, .30), 'paint', .003, r=(.15, 0, 0))
-    # costas: espinha, freio, antenas, faixas do jogador, emblema próprio
-    M.box((-1.0, 0, 1.915), (2.4, .20, .06), 'paint', .025, 2); M.prism([(-.30, 1.92), (-.44, 2.10), (-.56, 2.10), (-.58, 1.92)], 'xz', -.008, .008, 'black', 0)
-    f.patch(M, '+y', [(2.80, 1.22), (2.62, 1.20), (2.62, 1.84), (2.80, 1.80)], 'slot', .004, .002, .06, both=True); f.patch(M, '-y', rrect_at(0, 0, .01, .01), 'slot', .004, 0) if False else None
-    f.patch(M, '+z', [(-.30, -.10), (.02, -.10), (.02, .10), (-.30, .10)], 'slot', .004, .002, .08)
-    with M.mirror():
-        for a, m in ((.20, 'white'), (.155, 'slot'), (.07, 'white')): M.lathe([(0, a), (.004 * (1 + (a < .2) + (a < .1)), a - .002), (.004 * (1 + (a < .2) + (a < .1)), .001)], (-1.02, 1.30, 1.826), (0, .02, 1), m, 24, ang=60)
-    for s in (1, -1): M.anchor(5, (-3.24, s * .70, 1.36), (-1, 0, 0), 1.5)
+        M.box((-.58, .50, zr), (4.10, .10, .15), 'rust', .012)
+        for x in (-2.42, -1.25, -.20, 1.05): M.box((x, .50, 1.02), (.16, .12, .12), 'iron', .010); rivets(M, [(x + a, .553, zr + b) for a in (-.05, .05) for b in (-.04, .04)], (0, 1, 0), .014, .012)
+        M.tube([(xr, .78, rr - .06), (-.62, .54, zr - .06)], .034, 'hazard', 8, smooth=False); shock(M, (xr + .10, .84, rr + .06), (xr + .30, .60, 1.05), .044, 'red')
+        M.tube([(-1.28, .56, .98), (-1.10, 1.02, 1.02), (-.98, 1.02, 1.05)], .028, 'rust', 7)
+        # suspensão dianteira de braços soldados
+        for x, z in ((xf - .30, .86), (xf + .28, .86)): M.tube([(x, .30, z), (xf, yf - .15, rf - .09)], .027, 'rust', 7, smooth=False)
+        for x, z in ((xf - .22, 1.13), (xf + .20, 1.13)): M.tube([(x, .34, z), (xf, yf - .15, rf + .15)], .022, 'steel', 7, smooth=False)
+        shock(M, (xf + .02, yf - .22, rf), (xf - .06, .40, 1.34), .042, 'red'); M.cyl((xf, yf - .20, rf), (xf, yf - .08, rf), .10, 'iron', seg=12); M.box((xf - .06, .40, 1.34), (.14, .08, .12), 'iron', .01); M.cyl((xf + .26, 0, rf + .05), (xf + .20, yf - .16, rf + .02), .018, 'steel', seg=6)
+        M.tube([(2.00, .24, .88), (2.40, .30, .68)], .034, 'rust', 7, smooth=False); lamp(M, (2.50, .33, .86), .105, (1, 0, .03), 'iron'); M.lathe([(-.13, .03), (-.08, .09), (0, .11)], (2.49, .33, .86), (1, 0, .03), 'iron', 14); M.tube([(2.44, .33, .68), (2.44, .33, .80)], .020, 'iron', 6, smooth=False)
+        flap(M, xr - .66, yr, .86, .40, .44); M.tube([(xr - .10, .55, .96), (xr - .64, .60, .90), (xr - .66, yr - .1, .88)], .022, 'iron', 6)
+    for x in (-2.52, -1.02, 1.40): M.box((x, 0, zr), (.10, 1.0, .12), 'rust', .010)
+    M.box((.46, 0, .925), (1.04, 1.12, .034), 'iron', .008); [M.bolt((x, y, .906), (0, 0, -1), .020, .014) for x in (.0, .46, .92) for y in (-.50, .50)]      # berço do lança-mísseis, por baixo das longarinas
+    M.box((xf, 0, .90), (.92, .62, .12), 'iron', .015); M.box((xf + .05, 0, 1.03), (.70, .44, .20), 'rust', .02); axle(M, xr, rr, yr - .22, .19, .085)
+    M.tube([(2.16, -.86, .62), (2.42, -.58, .64), (2.42, .58, .64), (2.16, .86, .62)], .055, 'hazard', 10); [M.cyl((2.45, y, .64), (2.58, y, .64), .030, 'steel', .004, seg=6) for y in (-.46, -.23, 0, .23, .46)]
+    M.tube([(2.44, -.12, .60), (2.50, -.05, .50), (2.50, .06, .49), (2.44, .13, .60)], .016, 'steel', 6)
+    wheel(M, xr, yr, rr, rr, wr, 'beadlock', 'cravo', rr * .58, mrim='rust', seg=26, well=0); wheel(M, xf, yf, rf, rf, wf, 'aco', 'cravo', rf * .60, steer=True, mrim='rust', seg=24, well=0)

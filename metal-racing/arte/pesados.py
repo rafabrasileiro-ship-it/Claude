@@ -3,9 +3,9 @@ from carros import *
 
 def spring(M, p0, p1, r=.055, t=.012, turns=6, mat='red'):
     if Q < .8: M.cyl(p0, p1, r + t * .5, mat, seg=8); return
-    p0, p1 = np.array(p0, float), np.array(p1, float); B = frame_to(p1 - p0); L = np.linalg.norm(p1 - p0); n = turns * 10
+    p0, p1 = np.array(p0, float), np.array(p1, float); B = frame_to(p1 - p0); L = np.linalg.norm(p1 - p0); n = turns * 8
     P = [p0 + B @ np.array([math.cos(2 * pi * turns * i / n) * r, math.sin(2 * pi * turns * i / n) * r, L * i / n]) for i in range(n + 1)]
-    M.tube(P, t, mat, 5, smooth=False, cap=False, wear=.2)
+    M.tube(P, t, mat, 4, smooth=False, cap=False, wear=.2, ang=100)
 
 def shock(M, p0, p1, r=.032, mat='red', coil=True):
     p0, p1 = np.array(p0, float), np.array(p1, float); m = p0 + (p1 - p0) * .55
@@ -64,13 +64,14 @@ def suv(M, drill=False):
     tr = 'cravo'; wheel(M, ax[0], yw + .02, rw, rw, ww, 'beadlock', tr, mrim='steel' if not drill else 'iron', seg=26, rr=rw * .56); wheel(M, ax[1], yw + .02, rw, rw, ww, 'beadlock', tr, steer=True, mrim='steel' if not drill else 'iron', seg=26, rr=rw * .56)
     susp(M, ax, yw - .1, rw, S0 + .06, mat='red' if not drill else 'hazard')
     b, t = SH + .035, RF - .10
-    if not drill: W = [[(.02, b), (.82, b), (.50, t), (.02, t)], [(-.88, b), (-.06, b), (-.06, t), (-.88, t)], [(-2.05, b), (-.98, b), (-.98, t), (-1.98, t)]]
-    else: W = [[(-.02, b + .10), (.74, b + .10), (.50, t - .04), (-.02, t - .04)], [(-.86, b + .12), (-.12, b + .12), (-.12, t - .05), (-.86, t - .05)]]
+    w0 = b + (.03 if not drill else .10); ta = t if not drill else t - .045      # linha de base única: para-brisa, laterais e traseiro
+    if not drill: W = [[(-.14, w0), (.80, w0), (.50, t), (-.14, t)], [(-.94, w0), (-.24, w0), (-.24, t), (-.94, t)], [(-2.05, w0), (-1.05, w0), (-1.05, t), (-1.98, t)]]
+    else: W = [[(-.17, w0), (.74, w0), (.50, ta), (-.17, ta)], [(-.90, w0), (-.27, w0), (-.27, ta), (-.90, ta)]]
     for P in W: glass(M, c, '+y', P, True, .035)
-    glass(M, c, '+x', [(-.66, b + (.03 if not drill else .10)), (.66, b + (.03 if not drill else .10)), (.60, t), (-.60, t)]); wipers(M, c, b + .04); glass(M, c, '-x', [(-.56, b + .02), (.56, b + .02), (.54, t), (-.54, t)])
+    glass(M, c, '+x', [(-.66, w0), (.66, w0), (.60, t), (-.60, t)]); wipers(M, c, b + .04); glass(M, c, '-x', [(-.56, w0), (.56, w0), (.54, t), (-.54, t)])
     zf = SH - .27; k.line(M, '+z', [(X1 - .10, -.68), (1.08, -.70), (1.08, .70), (X1 - .10, .68)], .012)
-    for x0, x1 in ((-.95, .0), (.0, .92)): k.line(M, '+y', [(x0, SH - .02), (x0, S0 + .06), (x1, S0 + .06), (x1, SH - .02)], .012, both=True)
-    for x in (-.82, .12): handle(M, k, x, SH - .13, 'black')
+    xb = -.19 if not drill else -.22; k.line(M, '+y', porta(ax[0], rw, ra + .085, -.99, SH - .02, xb, S0 + .06, n=8), .012, both=True); k.line(M, '+y', [(xb, S0 + .06), (.70, S0 + .06), (.92, S0 + .30), (.92, SH - .02)], .012, both=True)
+    for x in (-.86, xb + .15): handle(M, k, x, SH - .10, 'black')
     mirror_(M, .80, .84, SH + .15, 'plastic', .14, 1.1)
     if not drill:
         k.patch(M, '+x', rrect_at(0, zf, .92, .25), 'gasket', .008, .008, .05, r=.04); slats(M, k, '+x', -.44, .44, zf - .11, zf + .11, 3, 'black', 0, .02, .035)
@@ -147,7 +148,7 @@ def pickup(M, big=False, lift=.0, tools=False, bar=False, bull=False):
     for x in ax: flare(M, k, x, rw, ra, .06 if big else -.12, pi - .06 if big else pi + .12, .12 if big else .03, .03 if big else .016, 'plastic' if big or lift else 'paint')
     st, tr = ('beadlock', 'trator') if big else ('beadlock', 'cravo') if lift else ('aco', 'rua'); wheel(M, ax[0], yw, rw, rw, ww, st, tr, mrim='chrome' if big else 'steel', seg=26, rr=rw * (.50 if big else .60)); wheel(M, ax[1], yw, rw, rw, ww, st, tr, steer=True, mrim='chrome' if big else 'steel', seg=26, rr=rw * (.50 if big else .60))
     if big or lift: susp(M, ax, yw - .12, rw, S0 + .05, mat='hazard' if big else 'red')
-    b, t = SH + .035, RF - .10; glass(M, c, '+y', [(-.40, b), (.86, b), (.44, t), (-.38, t)], True, .035); c.line(M, '+y', [(.52, b), (.40, t)], .022, 'black', .014, both=True); glass(M, c, '+x', [(-.68, b + .03), (.68, b + .03), (.58, t), (-.58, t)]); glass(M, c, '-x', [(-.60, b + .06), (.60, b + .06), (.54, t), (-.54, t)]); wipers(M, c, b + .04)
+    b, t = SH + .035, RF - .10; glass(M, c, '+y', [(-.40, b), (.86, b), (.44, t), (-.38, t)], True, .035); c.line(M, '+y', [(.52, b), (.40, t)], .022, 'black', .014, both=True); glass(M, c, '+x', arco(.68, b + .004, b + .03) + [(.58, t), (-.58, t)]); glass(M, c, '-x', [(-.60, b + .06), (.60, b + .06), (.54, t), (-.54, t)]); wipers(M, c, b + .04)
     zf = SH - .30; chrome = 'chrome' if not lift else 'black'
     k.patch(M, '+x', rrect_at(0, zf, 1.56, .28), 'gasket', .008, .008, .06, r=.04); slats(M, k, '+x', -.42, .42, zf - .12, zf + .12, 4, chrome, 0, .02, .022); k.line(M, '+x', [(-.79, zf - .15), (.79, zf - .15), (.79, zf + .15), (-.79, zf + .15)], .026, chrome, .014, closed=True)
     for s in (1, -1):
