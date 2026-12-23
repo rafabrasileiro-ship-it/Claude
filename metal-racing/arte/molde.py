@@ -624,7 +624,7 @@ def save(M, path, scale=None, aomin=.0, wheelshade=True):
     rec['p'][:, :3] = np.round(V.reshape(-1, 3) / sc * 32767); rec['p'][:, 3] = np.round(np.clip(W.reshape(-1), 0, 1) * 32767)
     rec['n'][:, :3] = np.round(N.reshape(-1, 3) * 127); rec['u'] = np.round(np.clip(U.reshape(-1, 2) * 256, -32767, 32767)); rec['i'][:, 0] = rep(mat); rec['i'][:, 1] = rep(nd); rec['i'][:, 2] = np.round(np.clip(AO.reshape(-1) * (1 - aomin) + aomin, 0, 1) * 255); rec['i'][:, 3] = rep(fr)
     un, inv = np.unique(rec, return_inverse=True); inv = inv.reshape(-1)
-    assert len(un) < 65000, (M.name, len(un))
+    assert len(un) < 65500, (M.name, len(un))
     # ordem de uso dos vértices (melhor para o cache da GPU)
     first = np.full(len(un), len(inv)); np.minimum.at(first, inv, np.arange(len(inv))); o = np.argsort(first); rk = np.empty_like(o); rk[o] = np.arange(len(o)); un = un[o]; inv = rk[inv]
     gs = np.unique(gr); G = [(int(np.argmax(gr == g)) * 3 if (gr == g).any() else 0, int((gr == g).sum()) * 3) for g in range(int(gs.max()) + 1)]

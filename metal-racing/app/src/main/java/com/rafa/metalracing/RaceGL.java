@@ -320,7 +320,7 @@ final class RaceGL implements Stage.Extra {
             float f = P[Encaixes.X1] * K, len = 9.5f; float m = f + len;
             fx.decal2(Fx.POOL, Fx.R_POOL, .06f, 0xFFF1D8, .62f * dk, O[0] + T[0] * f, O[1] + T[1] * f, q.gz + .05f + T[2] * f, T[0] * len * 2f, T[1] * len * 2f, T[2] * len * 2f, N[0] * 4.6f, N[1] * 4.6f, N[2] * 4.6f);
         }
-        int sh = c.ch.shape; boolean rubber = sh != Catalog.SH_JET && sh != Catalog.SH_HOVER && sh != Catalog.SH_LOCO;
+        int sh = c.ch.shape; boolean rubber = sh != Catalog.SH_HOVER && sh != Catalog.SH_LOCO;
         float slip = Math.max(c.lateralSlip - 4.5f, c.spinT > 0 ? 8f : 0f); if (c.brake > .6f && c.speed() > 11f && c.surface != Track.ICE) slip = Math.max(slip, 3.2f);
         float a = plain && c.grounded && rubber && c.speed() > 5f ? Math.max(0f, Math.min(.78f, slip * .11f)) : 0f;
         if (a > .02f) {
@@ -426,7 +426,7 @@ final class RaceGL implements Stage.Extra {
             if (zone == Track.ACID && v > 5f && !hover) { if (fx.r() < .6f) { int j = fx.emit(Fx.STREAK, px, py, pz, c.vx * .4f + fx.rr() * 3f, c.vy * .4f + fx.rr() * 3f, 2f + fx.r() * 3.5f, .4f + fx.r() * .3f, .035f, .035f, 0xE070C020); fx.grav[j] = 14f; } if (fx.r() < .25f) puff(px, py, pz, c, .35f, 1.2f, .8f, 0xA8C878, .34f); continue; }
             if (zone == Track.LAVA && !hover) { if (fx.r() < .7f) fire(px, py, pz + .1f, .42f, c.vx * .4f, c.vy * .4f); if (fx.r() < .5f) spark(px, py, pz, c.vx * .4f + fx.rr() * 4f, c.vy * .4f + fx.rr() * 4f, 2f + fx.r() * 5f, .7f, .035f, 0xFF7A20, 1f); continue; }
             if (zone == Track.ICE && v > 6f) { if (fx.r() < .30f + .06f * c.lateralSlip) puff(px, py, pz, c, .30f, 1.2f, .7f, 0xF2F8FF, .42f); continue; }
-            if (jet || hover) { if (dustK > .4f && v > 10f && fx.r() < .3f) puff(px, py, pz, c, .4f, 1.6f, .8f, dustC, .25f); continue; }
+            if (hover) { if (dustK > .4f && v > 10f && fx.r() < .3f) puff(px, py, pz, c, .4f, 1.6f, .8f, dustC, .25f); continue; }
             float slip = Math.min(1.6f, (c.lateralSlip - 5f) / 6f); if (c.spinT > 0) slip = 1.2f; if (c.brake > .6f && v > 14f) slip = Math.max(slip, .45f);
             if (slip > .05f && v > 9f && zone != Track.OIL && fx.r() < .62f * slip) puff(px, py, pz, c, .42f, 2.1f, .9f + fx.r() * .8f, dustK > .4f ? dustC : 0xE4E2DE, .40f + .12f * slip);
             float dk = dustK * Math.min(1.2f, v / 32f); if (off > 8.6f) dk = Math.max(dk * 1.35f, .16f * Math.min(1f, v / 25f));

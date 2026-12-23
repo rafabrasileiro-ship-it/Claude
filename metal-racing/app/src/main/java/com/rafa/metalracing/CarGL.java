@@ -129,7 +129,7 @@ final class CarGL {
                     set(loc, cs * c1, -ss, cs * s1, x, ss * c1, cs, ss * s1, y, -s1, 0f, c1, z);
                     mul(base, loc, tmp); break; }
                 case Gfx.N_SPIN: {
-                    float ph = a == 2f ? spinA : a == 3f ? time * 26f : time * 7f, c1 = (float) Math.cos(ph), s1 = (float) Math.sin(ph);
+                    float ph = a == 2f ? spinA : a == 3f ? time * 26f : a == 4f ? time * 22f : time * 7f, c1 = (float) Math.cos(ph), s1 = (float) Math.sin(ph);
                     if (a == 3f) set(loc, c1, -s1, 0f, x, s1, c1, 0f, y, 0f, 0f, 1f, z); else set(loc, 1f, 0f, 0f, x, 0f, c1, -s1, y, 0f, s1, c1, z);
                     mul(body, loc, tmp); break; }
                 case Gfx.N_ROD: {

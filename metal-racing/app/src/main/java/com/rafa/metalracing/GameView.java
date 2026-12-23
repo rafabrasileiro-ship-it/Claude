@@ -792,6 +792,13 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     static final String[] TIRE_SHORT = {"Slick", "Off-Road", "Spike", "Lama", "Mag"};
 
     static String classDesc(Catalog.Chassis ch) {
+        switch (ch.name) {   // veículos com história própria
+            case "Frostbite": return "Rali de neve com tração nas quatro: correntes nos pneus, faróis de milha e esquis no teto. Ágil e seguro onde os outros escorregam.";
+            case "Swamp Rat": return "Barco de fundo chato sobre pneus de trator, com hélice de aerobarco. Passa por lama e pântano como se fossem asfalto.";
+            case "Sandcrawler": return "Blindado de expedição do deserto, 6x6, com casulos laterais, torre no teto e tudo para sobreviver às dunas. Lento e quase indestrutível.";
+            case "Rustbucket": return "Picape de fazenda remendada com o que apareceu: V8 à mostra, caçamba de tábuas e uma galinha de mascote. Vai bem em qualquer lugar.";
+            case "Hauler 4x4": return "Guincho de resgate elevado, com lança telescópica e gancho. Resistente e bom fora de estrada, mas sem pressa.";
+        }
         switch (ch.shape) {
             case Catalog.SH_HATCH: return "Hatch leve e ágil: acelera rápido e faz curvas fechadas, mas aguenta pouco dano.";
             case Catalog.SH_SEDAN: return "Sedã equilibrado: boa velocidade, estável nas curvas, blindagem média.";
@@ -799,7 +806,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             case Catalog.SH_SUV: return "SUV alto e resistente: mais blindagem e tração fora do asfalto, menos ágil.";
             case Catalog.SH_OPALA: return "Opala cupê de duas portas dos anos 80: capô longo, motor 6 cilindros forte e blindagem reforçada.";
             case Catalog.SH_MAVERICK: return "Maverick cupê dos anos 70: compacto, V8 nervoso e fácil de guiar.";
-            case Catalog.SH_JET: return "Caça F-14 sem asas: duas turbinas e velocidade absurda; o nitro acende o pós-combustão. Rodas de trem de pouso e centro de gravidade alto: péssimo nas curvas.";
+            case Catalog.SH_JET: return "Caça F-14 de ferro-velho, sem asas, sobre chassi de caminhão. Duas turbinas e velocidade absurda; o nitro acende o pós-combustão. Alto e leve na frente: péssimo nas curvas.";
             case Catalog.SH_BUGGY: return "Buggy de gaiola: leve, ótimo na terra e nos saltos, porém frágil.";
             case Catalog.SH_MUSCLE: return "Muscle car: V8 enorme e muita velocidade nas retas.";
             case Catalog.SH_WEDGE: return "Aero em cunha: muito rápido e colado ao chão, sofre no terreno ruim.";

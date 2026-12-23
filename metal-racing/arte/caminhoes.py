@@ -69,7 +69,7 @@ def blob(cx, cy, w, h, seed, n=9):
 def brutus(M, sand=False):
     r, w = .60, .44; ax = (-2.36, -1.0, 1.96); yw = .98
     rails(M, -3.05, 2.95, .84); [axle(M, x, r, yw - .2) for x in ax]
-    for i, x in enumerate(ax): wheel(M, x, yw, r, r, w, 'mil', 'mil', r * .56, steer=i == 2, mrim='iron' if not sand else 'steel', seg=26, well=.6)
+    for i, x in enumerate(ax): wheel(M, x, yw, r, r, w, 'mil', 'mil', r * .56, steer=i == 2, mrim='iron' if not sand else 'matte', seg=26 if not sand else 22, well=.6)
     # cabine e capô blindados
     P = [(.30, .92), (2.92, .92), (3.10, 1.14), (3.04, 1.62), (1.86, 1.86), (1.46, 2.58), (.44, 2.62), (.30, 2.46)]
     k = pskin(P, 'xz', -1.14, 1.14, .045, 2, taper=[(.9, .97), (1.15, 1.0), (1.72, 1.0), (2.62, .80)])
@@ -106,23 +106,15 @@ def brutus(M, sand=False):
         with M.mirror():
             M.box((x, 1.212, 1.81), (.07, .035, .76), 'paint', .01); M.box((x, 1.035, 2.445), (.07, .035, .57), 'paint', .01, r=(.62, 0, 0))
     with M.mirror():
-        rivets(M, jrow((-2.92, 1.205, 1.50), (.06, 1.205, 1.50), 22) + jrow((-2.92, 1.205, 2.13), (.06, 1.205, 2.13), 22), (0, 1, 0), .018, .012)
+        rivets(M, jrow((-2.92, 1.205, 1.50), (.06, 1.205, 1.50), 14 if sand else 22) + jrow((-2.92, 1.205, 2.13), (.06, 1.205, 2.13), 14 if sand else 22), (0, 1, 0), .018, .012)
         for x in (-2.03, -1.37, -.71):      # seteiras com tampa
             M.box((x, 1.205, 1.90), (.40, .03, .20), 'iron', .01); M.box((x, 1.222, 1.90), (.28, .02, .07), 'gasket', 0); M.box((x, 1.235, 2.02), (.34, .02, .05), 'steel', .006, r=(.5, 0, 0))
         M.box((-1.70, 1.215, 1.30), (2.5, .03, .22), 'worn', .008)
         M.box((-1.68, .92, .98), (.42, .50, .34), 'iron', .02); M.box((.0, 1.0, .98), (.62, .34, .38), 'paint' if not sand else 'iron', .02); [M.box((x, 1.175, 1.02), (.05, .02, .08), 'steel', .005) for x in (-.16, .16)]
-    if sand:
-        with M.mirror():
-            for i in range(3): jerry(M, (-2.62 + i * .22, 1.31, 1.62), (0, 0, pi / 2) if False else (0, 0, 0), ('red', 'olive', 'olive')[i])
-            M.box((-2.40, 1.30, 1.36), (.80, .22, .03), 'iron', .006)
-        zr2 = 2.80
-        for y in (-.74, .74): M.tube([(-2.95, y, zr2), (.05, y, zr2)], .026, 'black', 7, smooth=False); M.tube([(-2.95, y, zr2 + .16), (.05, y, zr2 + .16)], .026, 'black', 7, smooth=False); [M.tube([(x, y, 2.66), (x, y, zr2 + .16)], .02, 'black', 6, smooth=False) for x in (-2.95, -1.95, -.95, .05)]
-        for x in np.linspace(-2.95, .05, 8): M.tube([(x, -.74, zr2), (x, .74, zr2)], .02, 'black', 6, smooth=False)
-        lightbar(M, .16, 3.02, 1.35, 5, .095); M.cyl((-2.6, .30, 2.98), (-1.6, .30, 2.98), .14, 'canvas', seg=14, bev=.02); M.box((-2.2, -.30, 2.95), (.9, .5, .26), 'olive', .02)
-    else:
+    if not sand:
         hatchlid(M, -.42, .0, 2.68, .30); M.box((-1.90, 0, 2.70), (1.05, 1.10, .05), 'worn', .012); rivets(M, [(x, y, 2.725) for x in np.linspace(-2.35, -1.45, 4) for y in (-.48, .48)], (0, 0, 1), .02, .014)
     # traseira: portas, estepe, escada, lanternas
-    b.line(M, '-x', [(0, 1.24), (0, 2.60)], .022); b.line(M, '-x', [(-.78, 1.28), (.78, 1.28), (.78, 2.42), (-.78, 2.42)], .016, closed=True); tyre_spare(M, (-3.22, -.36, 1.92), .56, .30, pi / 2, style='mil'); ladder(M, -3.12, .52, 1.10, 2.62, .34, 6)
+    b.line(M, '-x', [(0, 1.24), (0, 2.60)], .022); b.line(M, '-x', [(-.78, 1.28), (.78, 1.28), (.78, 2.42), (-.78, 2.42)], .016, closed=True); tyre_spare(M, (-3.22, -.36, 1.92), .56, .30, pi / 2, style='mil', tread='rua' if sand else 'cravo'); ladder(M, -3.12, .52, 1.10, 2.62, .34, 6)
     M.box((-3.12, 0, .92), (.16, 2.30, .20), 'iron', .025, 2)
     for s in (1, -1): M.box((-3.215, s * .96, .94), (.05, .28, .13), 'black', .012); M.box((-3.245, s * 1.02, .94), (.02, .12, .09), 'tail', .006); M.box((-3.245, s * .89, .94), (.02, .09, .09), 'amber', .006)
     with M.mirror():
@@ -130,7 +122,8 @@ def brutus(M, sand=False):
         flap(M, -2.98 + .02, .98, .92, .44, .46)
     for s in (1, -1): M.anchor(5, (.14, s * 1.0, 2.90), (-.45, 0, 1), 1)
     mirror_(M, 1.40, 1.0, 2.16, 'black', .22, 1.5); lightbar(M, 1.42, 2.70, 1.3, 4 if sand else 3, .085) if sand else None
-    b.patch(M, '+z', [(-1.30, -.17), (-.86, -.17), (-.86, .17), (-1.30, .17)], 'slot', .004, .004, .1); k.patch(M, '+z', [(.52, -.18), (1.38, -.18), (1.38, .18), (.52, .18)], 'slot', .004, .004, .1); b.patch(M, '+y', [(-2.98, 1.66), (.12, 1.66), (.12, 1.74), (-2.98, 1.74)], 'slot', .003, .003, .1, both=True); k.patch(M, '+z', [(1.96, -.18), (2.94, -.18), (2.94, .18), (1.96, .18)], 'slot', .004, .004, .1)
+    b.patch(M, '+z', [(-1.30, -.17), (-.86, -.17), (-.86, .17), (-1.30, .17)], 'slot', .009, .004, .1); k.patch(M, '+z', [(.52, -.18), (1.38, -.18), (1.38, .18), (.52, .18)], 'slot', .009, .004, .1); b.patch(M, '+y', [(-2.98, 1.66), (.12, 1.66), (.12, 1.74), (-2.98, 1.74)], 'slot', .009, .003, .1, both=True); k.patch(M, '+z', [(1.96, -.18), (2.94, -.18), (2.94, .18), (1.96, .18)], 'slot', .009, .004, .1)
+    return k, b
 
 # ================================================================ Avalanche (meia-lagarta com lâmina)
 def tracks(M, x0, x1, y, w, zs=.50, rs=.34, rb=.19, nb=4):

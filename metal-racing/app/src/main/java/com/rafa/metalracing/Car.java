@@ -109,7 +109,7 @@ final class Car {
         downforce = ae.v[0]; drag = ae.v[1];
         kinRes = ar.v[1]; explRes = ar.v[2]; recharge = ar.v[3];
         maxSpd = baseSpeed;
-        if (ch.shape == Catalog.SH_JET) { latGrip *= 0.5f; tireSurf[0] *= 0.7f; }   // rodas de trem de pouso: pouquíssima aderência
+        if (ch.shape == Catalog.SH_JET) { latGrip *= 0.5f; tireSurf[0] *= 0.7f; }   // alto, com a frente leve: pouquíssima aderência
         maxHp *= pilotArmor; maxSpd *= pilotSpeed;   // atributos do piloto
     }
 

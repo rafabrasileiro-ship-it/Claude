@@ -39,9 +39,9 @@ def jerry(M, c, r=(0, 0, 0), mat='red'):
         M.box((0, 0, 0), (.16, .34, .46), mat, .035, 2); M.tube([(0, -.11, .22), (0, -.10, .28), (0, .02, .28), (0, .03, .22)], .014, mat, 6); M.cyl((0, .11, .20), (0, .13, .28), .035, 'black', seg=10)
         for s in (1, -1): M.box((s * .078, 0, -.02), (.012, .24, .30), mat, .006)
 
-def tyre_spare(M, c, r, w, rz=0, rx=0, style='aco'):
+def tyre_spare(M, c, r, w, rz=0, rx=0, style='aco', tread='cravo'):
     from rodas import tyre, rim
-    with M.at(*c, rx, 0, rz): tyre(M, r, w, r * .6, 24, 'cravo'); rim(M, r * .6, w * .9, style, 'steel', 22)
+    with M.at(*c, rx, 0, rz): tyre(M, r, w, r * .6, 24, tread); rim(M, r * .6, w * .9, style, 'steel', 22)
 
 def snorkel(M, x, y, z0, z1):
     M.tube([(x + .55, y - .06, z0), (x + .35, y + .03, z0 + .02), (x + .08, y + .03, z0 + .10), (x - .22, y - .04, z1 - .10), (x - .24, y - .05, z1)], .045, 'plastic', 10); M.box((x - .20, y - .05, z1 + .04), (.15, .13, .13), 'plastic', .03, 2); M.box((x - .121, y - .05, z1 + .04), (.012, .10, .09), 'gasket', 0)
@@ -137,9 +137,9 @@ def penetrator(M, k, c, X0, X1, S0, SH, RF):
     for s in (1, -1): M.anchor(5, (-1.16, s * .86, RF + .32), (-.3, 0, 1), .8)
     k.patch(M, '+y', [(-2.1, SH - .16), (-.98, SH - .16), (-.98, SH - .06), (-2.1, SH - .06)], 'slot', .004, .003, .1, both=True); c.patch(M, '+z', [(-.92, -.16), (.36, -.16), (.36, .16), (-.92, .16)], 'slot', .004, .004, .1)
 
-def pickup(M, big=False, lift=.0, tools=False, bar=False, bull=False):
+def pickup(M, big=False, lift=.0, tools=False, bar=False, bull=False, roda=None):
     """Picape com caçamba aberta de verdade. big = Thunder Titan (pneus gigantes)."""
-    rw, ww = (.74, .58) if big else (.40 + lift * .5, .28 + lift * .25); up = .62 if big else lift; S0, SH, RF = .30 + up, .92 + up, 1.56 + up; X0, X1 = -2.76, 2.62; ax = (-1.70, 1.66); yw = .92 if big else .84
+    rw, ww = (.74, .58) if big else (roda or .40 + lift * .5, .28 + lift * .25); up = .62 if big else lift; S0, SH, RF = .30 + up, .92 + up, 1.56 + up; X0, X1 = -2.76, 2.62; ax = (-1.70, 1.66); yw = .92 if big else .84
     k = body(X0, X1, [(X0, SH), (-.6, SH), (.8, SH + .03), (1.1, SH + .02), (X1, SH - .10)], [(X0, SH - .03), (.8, SH - .02), (X1, SH - .13)], [(X0, .90), (X1, .86)], [(X0, S0 + .32), (X1, S0 + .30)], [(X0, .94), (X1, .90)], [(X0, S0 + .08), (1.6, S0), (X1, S0 + .10)], .90, rn=(.14, .26), p=(8, 5), rs=.04, crown=.84, hw=.93, rc=.05, n=48, bulge=[(ax[0], .05 if big else .02, .5), (ax[1], .05 if big else .02, .5)])
     c = cabin(SH - .03, RF, [(SH - .03, -.62), (RF, -.52)], [(SH - .03, 1.02), (RF, .50)], [(SH, .82), (RF, .70)], rc=.10, bow=(.03, .08), crown=.03, re=.06, barrel=.015); ra = rw + (.10 if big else .075)
     k.cut_box((-1.70, 0, SH + .10), (1.92, 1.56, 1.04), 'matte'); 
@@ -158,7 +158,8 @@ def pickup(M, big=False, lift=.0, tools=False, bar=False, bull=False):
     k.line(M, '+y', [(-.56, SH - .02), (-.56, S0 + .06), (.98, S0 + .06), (.98, SH)], .012, both=True); k.line(M, '+y', [(-.68, SH), (-.68, S0 + .04)], .02, both=True); handle(M, k, -.40, SH - .13, chrome); mirror_(M, .86, .86, SH + .17, chrome if not big else 'black', .15, 1.15)
     k.line(M, '+z', [(X1 - .16, -.74), (1.12, -.76), (1.12, .76), (X1 - .16, .74)], .012); k.line(M, '+y', [(X0 + .1, S0 + .36), (X1 - .1, S0 + .33)], .035, chrome if not big else 'white', .006, both=True)
     for i in range(9): M.box((-1.70, -.70 + i * .175, SH - .405), (1.86, .05, .022), 'matte', .004)                                   # assoalho da caçamba
-    with M.mirror(): M.box((-1.70, .845, SH + .012), (1.98, .10, .03), 'plastic', .008); M.cyl((ax[0], .54 if big else .60, rw), (ax[0], .80, rw), rw + .05, 'matte', seg=26, bev=.02)
+    a0 = math.asin(min(.9, max(-.2, (S0 + .12 - rw) / (rw + .05)))); arco_ = [(ax[0] + math.cos(a) * (rw + .05), rw + math.sin(a) * (rw + .05)) for a in np.linspace(a0, pi - a0, qs(18, 9))]
+    with M.mirror(): M.box((-1.70, .845, SH + .012), (1.98, .10, .03), 'plastic', .008); M.prism(arco_, 'xz', .54 if big else .60, .80, 'matte', .015)      # caixa de roda dentro da caçamba
     if tools: M.box((-.98, 0, SH + .02), (.42, 1.62, .30), 'checker', .015); M.box((-.98, 0, SH + .18), (.44, 1.66, .03), 'checker', .008); [M.box((-.76, s * .5, SH + .08), (.02, .10, .06), 'chrome', .006) for s in (1, -1)]
     if bar or big:
         xb = -.92; M.tube([(xb, -.80, SH - .35), (xb, -.78, RF - .02), (xb, -.66, RF + .13), (xb, .66, RF + .13), (xb, .78, RF - .02), (xb, .80, SH - .35)], .05, 'black' if not big else 'chrome', 10)

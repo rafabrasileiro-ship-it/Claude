@@ -1,6 +1,6 @@
 # Metal Racing 🤘🏎️
 
-Jogo de corrida e combate **em 3D** para Android, inspirado em *Rock n' Roll Racing*: 6 planetas, 24 veículos,
+Jogo de corrida e combate **em 3D** para Android, inspirado em *Rock n' Roll Racing*: 6 planetas, 29 veículos,
 peças e armas para melhorar, trilha de rock pesado e multiplayer de **1 a 4 aparelhos** (Wi-Fi local ou online por
 código de sala).
 
@@ -16,7 +16,8 @@ Compilar localmente (Android SDK instalado): `cd metal-racing && ./gradlew assem
 → `app/build/outputs/apk/release/app-release.apk`.
 
 ## Como jogar
-**Câmera**: o botão da filmadora, na corrida, alterna entre a vista clássica (de cima, inclinada) e a de perseguição.
+**Câmera**: a corrida é vista de cima, inclinada, como nos clássicos do gênero. Quem preferir a vista por trás do carro escolhe
+*Por trás* em **Configurações → Câmera** (ou no menu de pausa).
 
 **Controles** (Configurações / Pausa → trocar): botões ◀ ▶ (padrão), joystick flutuante ou inclinação do aparelho.
 Acelerador automático (pode desligar → pedal GÁS). Lado direito: **FOGO** (arma frontal, com barra de calor),
@@ -26,15 +27,27 @@ Acelerador automático (pode desligar → pedal GÁS). Lado direito: **FOGO** (a
 **Campanha**: 6 planetas × (Divisão B: 4 corridas, Divisão A: 5 corridas), 4 voltas, 4 carros.
 1º/2º/3º/4º = 400/300/200/100 pontos + prêmio em dinheiro; *Attack Bonus* ($1.000 por abate),
 *Lap Bonus*, notas de $1.000 e chaves-inglesas (+50% HP) pela pista. Bata a meta de pontos da divisão
-(240 × nº de corridas) para avançar; ao concluir a Divisão A você vai ao próximo planeta e libera novos chassis.
+(240 × nº de corridas) para avançar; ao concluir a Divisão A você **ganha o veículo-prêmio do planeta**, vai ao próximo e
+novos veículos chegam à loja.
 
-**Veículos**: 24 veículos na loja (hatches, sedãs, cupês, utilitários, picapes, caminhões, blindados, locomotiva, caça a jato,
-triciclo, hover e outros) e 5 guardados no APK. Cada um tem cinco características, de 0 a 100: **velocidade, aceleração,
+| Planeta | Chegam à loja | Prêmio por concluir |
+|---|---|---|
+| 1. Chem VI | Scrapper, Pocket Rocket, Road Sentinel, Street GTI e Marauder (os 5 iniciais) | **Thunder Titan** |
+| 2. Drakonis | Rustbucket, Dirt Devil, Highway Patrol, Vulcan Interceptor | **Steam Baron** |
+| 3. Nho | Turbo Hornet, Frostbite, Opala, Avalanche | **Jet F-14** |
+| 4. Bogmire | Hauler 4x4, Swamp Rat, Ratrod Trike, Brutus 6x6 | **Guarani 6x6** |
+| 5. New Mojave | Sahara Hunter, Dune Wraith, Sandcrawler | **Penetrator** |
+| 6. Inferno Prime | Maverick, Jacaré, Havoc X-1 | **Tatra 8x8** |
+
+Os veículos-prêmio não são vendidos na campanha. No multiplayer, com orçamento fixo, os 29 continuam à disposição.
+
+**Veículos**: 29 veículos (hatches, sedãs, cupês, utilitários, picapes, guincho, caminhões, blindados, locomotiva, caça a jato,
+triciclo, barco com rodas, hover e outros). Cada um tem cinco características, de 0 a 100: **velocidade, aceleração,
 controle, blindagem e terreno**. Todo veículo de fábrica soma exatamente **200 pontos**, distribuídos conforme o tipo; as peças
 da oficina aumentam esses números (até 100 em cada um) e a física da corrida é calculada a partir deles.
 
-**Início e oficina**: a campanha começa com a escolha do piloto, de um veículo (Pocket Rocket, Road Sentinel,
-Steam Baron ou Jet F-14) e de uma arma, todos grátis. Antes de cada corrida abre a **oficina**:
+**Início e oficina**: a campanha começa com a escolha do piloto, de um veículo (Scrapper, Pocket Rocket,
+Road Sentinel, Street GTI ou Marauder) e de uma arma, todos grátis. Antes de cada corrida abre a **oficina**:
 upgrades do carro escolhido (motor, suspensão, freios, aero, blindagem e pneus — os upgrades ficam com cada carro)
 e da arma (5 níveis: mais dano, recarga menor e mais munição). Acrescentar uma segunda ou terceira arma é pago;
 trocar de carro na concessionária também.
@@ -43,7 +56,7 @@ trocar de carro na concessionária também.
 borracha, vidro, ferrugem, sujeira), reflexos do ambiente, sombras em tempo real, luzes de explosões e disparos, névoa, brilho,
 fumaça e fogo animados. Cada planeta tem terreno, céu, vegetação, construções, piso e clima próprios.
 
-**Garagem**: plataforma giratória com o veículo em tempo real (arrastar gira, a barra lateral aproxima), veículo, motor, suspensão,
+**Garagem**: plataforma giratória com o veículo em tempo real (arrastar gira, pinça com dois dedos aproxima até 3x), veículo, motor, suspensão,
 pneus, freios, aerodinâmica, blindagem, 4 compartimentos de arma e **Pista de testes** (6 pistas).
 
 | Planeta | Física | Perigos |
@@ -81,6 +94,7 @@ pneus, freios, aerodinâmica, blindagem, 4 compartimentos de arma e **Pista de t
 | Arquivo | Papel |
 |---|---|
 | `Track` | pista = circuito de retas e curvas (6 a 13 curvas por pista, de até 90°, raio mínimo ≈ 32 m, mais 1 ou 2 retornos de 180° de raio longo ≥ 50 m, sinalizados por placas de aviso e setas), reamostrado, com a largada na maior reta + zonas de piso/altura Z (rampas, abismos, gelo, lama, óleo, ácido, lava, boost, magnético, bordas abertas) |
+| `Fita`, `Fitas` | parafusos: fitas calculadas pela força que o carro sente (`arte/fitas.py`), guardadas como tabelas |
 | `Car` | física arcade 2.5D (motor, aero ∝ v², suspensão no pouso, pneus por superfície, freios com trail-braking, paredes em ângulo) |
 | `Race`, `AI` | simulação da corrida, armas/projéteis/hazards, pickups, voltas, bots com freada em curva e mira |
 | `Catalog`, `Loadout`, `Save` | chassis/peças/armas/planetas, equipamento, progresso em JSON |
@@ -95,6 +109,15 @@ pneus, freios, aerodinâmica, blindagem, 4 compartimentos de arma e **Pista de t
 | `arte/` (fora do APK) | roteiros de Blender e Python que geram modelos, texturas, céus, logotipo e ícone |
 | `loja/` (fora do APK) | textos, ícone, imagens e guia para publicar na Play Store |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
+
+### v112
+- **Câmera por cima** é o padrão da corrida, como em *Rock n' Roll Racing*. A vista por trás do carro continua disponível em Configurações e na pausa.
+- **Campanha com veículos-prêmio**: Thunder Titan, Steam Baron, Jet F-14, Guarani, Penetrator e Tatra não são mais vendidos: cada um é o prêmio por concluir um planeta, nessa ordem, com tela de entrega. A campanha começa com 5 veículos (Scrapper, Pocket Rocket, Road Sentinel, Street GTI e Marauder), e os outros 18 chegam à loja nos planetas 2 a 6 (tabela acima). Quem já tinha um veículo continua com ele.
+- **Cinco veículos recuperados e refeitos do zero**: **Frostbite** (rali de neve com correntes nos pneus, esquis e faróis de milha), **Swamp Rat** (barco de fundo chato sobre pneus de trator, com hélice de aerobarco girando e crânio de jacaré na proa), **Sandcrawler** (blindado do deserto com casulos de metralhadora, anel de torre, pranchas de desatolar e camuflagem), **Rustbucket** (picape de fazenda remendada, V8 à mostra, caçamba de tábuas e galinha mascote) e **Hauler 4x4** (guincho com lança telescópica, gancho e giroflex).
+- **Jet F-14 de ferro-velho**: sem asas nem estabilizadores, pintura gasta e enferrujada, remendos rebitados, bicos de turbina queimados e chassi de caminhão com pneus de trator, eixo e suspensão à mostra: um caça adaptado para correr no chão.
+- **Parafusos refeitos**: a pista sobe, gira devagar e por igual em volta do carro e volta alinhada à reta. O traçado foi calculado pela força que o carro sente, então ele fica apoiado no piso do começo ao fim, sem curvatura brusca na saída. Vale para os parafusos de 1 e de 2 voltas e para a pista de dois níveis.
+- **Coluna B no lugar**: nos carros de 4 portas (Road Sentinel, Highway Patrol, Sahara Hunter e Penetrator) e no Pocket Rocket, Street GTI e Turbo Hornet, a coluna central foi para trás, com portas que acompanham a caixa de roda. No Sahara Hunter, a base das janelas laterais segue a linha do para-brisa. Vidros sem facetas nem serrilhado.
+- **Garagem**: a barra de zoom saiu; o movimento de pinça aproxima o veículo de 1x a 3x, sem nada na tela.
 
 ### v111
 - **Pintura mais sólida**: o clarão do sol e o reflexo do céu nas chapas foram dosados. Tetos, capôs e laterais não ficam mais esbranquiçados (pareciam vidro) na câmera de perseguição, no looping e no parafuso. As cores e a camuflagem aparecem por inteiro, e o brilho forte ficou só nas curvas e nos cromados.

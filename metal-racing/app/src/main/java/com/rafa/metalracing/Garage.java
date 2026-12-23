@@ -126,7 +126,7 @@ final class Garage implements Stage.Extra {
             GLES30.glBlendFuncSeparate(GLES30.GL_DST_COLOR, GLES30.GL_ZERO, GLES30.GL_ZERO, GLES30.GL_ONE);
             st.frame(pShad); pShad.f("uZ", Z0, 7.4f); pShad.i("uShadow", 3);
             pShad.f("uBox", (float) Math.cos(yaw), (float) Math.sin(yaw), (P[Encaixes.X1] - P[Encaixes.X0]) * .5f * K, P[Encaixes.HW] * K);
-            pShad.f("uK", sh == Catalog.SH_JET ? .35f : sh == Catalog.SH_HOVER ? .65f : .82f, .42f, .42f, (P[Encaixes.X0] + P[Encaixes.X1]) * .5f * K);
+            pShad.f("uK", sh == Catalog.SH_JET ? .62f : sh == Catalog.SH_HOVER ? .65f : .82f, .42f, .42f, (P[Encaixes.X0] + P[Encaixes.X1]) * .5f * K);
             GLES30.glDrawArrays(GLES30.GL_TRIANGLE_STRIP, 0, 4);
         }
         GLES30.glDisable(GLES30.GL_BLEND); GLES30.glEnable(GLES30.GL_DEPTH_TEST); GLES30.glDepthMask(true); GLES30.glEnable(GLES30.GL_CULL_FACE);
