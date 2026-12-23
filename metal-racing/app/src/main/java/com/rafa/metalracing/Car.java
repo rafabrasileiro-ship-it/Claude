@@ -305,12 +305,12 @@ final class Car {
 
         // looping: qualquer carro que cruze o pé da fita é levado por ela
         if (tr.loopIdx >= 0 && grounded && alive && !loopFail && canDrive) {
-            tryEnterLoop(tr, dt);
+            tryEnterLoop(tr, dt, g);
             if (inLoop) return;
         }
 
         if (tr.screwIdx >= 0 && grounded && alive && !loopFail && canDrive) {
-            tryEnterScrew(tr, dt);
+            tryEnterScrew(tr, dt, g);
             if (inLoop) return;
         }
 
@@ -478,7 +478,7 @@ final class Car {
     }
 
     /** Entra na fita ao cruzar o pé do looping, em qualquer ponto da largura da pista. */
-    private void tryEnterLoop(Track tr, float dt) {
+    private void tryEnterLoop(Track tr, float dt, float g) {
         int i = tr.loopIdx;
         float dx = x - tr.px[i], dy = y - tr.py[i];
         float rel = dx * tr.tx[i] + dy * tr.ty[i], lat = dx * tr.nx[i] + dy * tr.ny[i];
@@ -486,11 +486,13 @@ final class Car {
         if (fwd < 3f || Math.abs(lat) > tr.halfW) return;
         if (rel > 1.5f || rel < -fwd * dt - 0.5f) return;   // cruza o pé do looping neste passo
         loopLat = Math.max(-10f, Math.min(10f, lat));
-        inLoop = true; loopTh = 0f; loopV = speed();
+        inLoop = true; loopTh = 0f; loopV = grip(speed(), Track.loopVmin(g));
         loopPos(tr, 0f);
         vz = 0f; grounded = false;
     }
 
+    /** Quem chega ao pé da fita a menos de 15% da velocidade mínima passa raspando; abaixo disso, cai. */
+    private static float grip(float v, float min) { return v < min && v >= .85f * min ? min * 1.005f : v; }
     private void stepLoop(float dt, Track tr, float g) {
         final float R = Track.LOOP_R;
         wantNitro = wantJet = false;
@@ -542,7 +544,7 @@ final class Car {
         yaw = (float) Math.atan2(tr.ty[i], tr.tx[i]);
     }
 
-    private void tryEnterScrew(Track tr, float dt) {
+    private void tryEnterScrew(Track tr, float dt, float g) {
         int i = tr.screwIdx;
         float dx = x - tr.px[i], dy = y - tr.py[i];
         float rel = dx * tr.tx[i] + dy * tr.ty[i], lat = dx * tr.nx[i] + dy * tr.ny[i];
@@ -550,7 +552,7 @@ final class Car {
         if (fwd < 3f || Math.abs(lat) > tr.halfW) return;
         if (rel > 1.5f || rel < -fwd * dt - 0.5f) return;
         loopLat = Math.max(-10f, Math.min(10f, lat));
-        inLoop = true; onScrew = true; screwX = 0f; loopV = speed();
+        inLoop = true; onScrew = true; screwX = 0f; loopV = grip(speed(), Track.screwVmin(g, tr.screwTurns));
         screwPos(tr, 0f);
         vz = 0f; grounded = false;
     }

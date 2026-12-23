@@ -4,7 +4,7 @@
 |---|---|
 | `icone-512.png` | Ícone da ficha (512×512) |
 | `destaque-1024x500.png` | Imagem de destaque |
-| `telas/` | Capturas de tela (1920×1080) |
+| `telas/` | Oito capturas de tela (1920×1080), na ordem sugerida |
 | `descricao-pt.md`, `descricao-en.md` | Título, descrições e novidades |
 | `privacidade.md` | Minuta da política. Precisa estar numa página pública |
 
