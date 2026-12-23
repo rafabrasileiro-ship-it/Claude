@@ -85,7 +85,9 @@ def baron(M):
         for i in range(n):
             t = (i + .5) / n; y = s * 1.02 * t; xb_ = tipx - (tipx - 3.50) * t; xt = xb_ - (zt_ - zb_); xt = max(xt, 3.40); a = np.array([xt, y * .98, zt_]); b = np.array([xb_, y, zb_]); M.tube([a, b], .036, 'red', 6, smooth=False)
         M.tube([(tipx + .02, 0, zb_ - .01), (3.50, s * 1.06, zb_ - .01)], .042, 'iron', 7, smooth=False); M.tube([(3.50, s * 1.06, zb_), (3.40, s * 1.02, zt_)], .040, 'red', 6, smooth=False)
-        for f in ((0, 1, 2, 3), (3, 2, 1, 0)): M.mesh(np.array([(tipx - .06, 0, zb_ + .01), (3.47, s * 1.02, zb_ + .01), (3.39, s * 1.0, zt_), (3.52, 0, zt_)]), [f], 'gasket', 20)      # chapa vista pelos dois lados
+        q = np.array([(tipx - .06, 0, zb_ + .01), (3.47, s * 1.02, zb_ + .01), (3.39, s * 1.0, zt_), (3.52, 0, zt_)]); V = np.vstack([q, q - (.05, 0, 0)]); F = []      # chapa de fundo, com espessura
+        for f in ((0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)): c = V[list(f)]; F.append(f if np.dot(np.cross(c[1] - c[0], c[2] - c[0]), c.mean(0) - V.mean(0)) > 0 else f[::-1])
+        M.mesh(V, F, 'gasket', 20)
     M.box((3.45, 0, zt_ + .01), (.16, 2.10, .06), 'iron', .01)
     M.box((-.4, 0, .74), (5.4, .70, .30), 'iron', .03)
 
