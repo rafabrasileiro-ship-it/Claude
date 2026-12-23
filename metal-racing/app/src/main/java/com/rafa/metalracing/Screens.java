@@ -36,6 +36,8 @@ final class Screens {
     }
     private static final int[] NONE = {};
     /** Carro da garagem com o centro em (x, y), em fração da tela inteira, com zoom e claridade do fundo. */
+    /** Fora da tela de escolha (lá a escala é a real), os gigantes recuam até caber; ref = comprimento que ainda cabe, em metros. */
+    private static float fits(Loadout l, float ref) { float[] p = Encaixes.P[l.chassis]; return Math.min(1f, ref / ((p[Encaixes.X1] - p[Encaixes.X0]) * CarGL.K)); }
     private void car(Loadout l, float x, float y, float zoom, float dim, boolean sway, int[] near) {
         if (g.motor.dead) {
             u.c.save(); u.c.scale(1f / u.dp, 1f / u.dp); g.carAt(u.c, x * g.bufW - g.ox, y * g.bufH - g.oy, Math.min(g.H / 10f, g.W / 15f) * Math.min(1.8f, zoom), g.turn, l); u.c.restore(); return;
@@ -81,9 +83,9 @@ final class Screens {
         float w = u.R0 - u.L0; u.rect(u.L0, u.B0 - 4f, w, 4f, 0x33FFFFFF); u.rect(u.L0, u.B0 - 4f, w * k, 4f, Ui.ORANGE); u.a = 1f;
     }
     private Race tipOf; private int tip;
-    /** Aviso curto que sobe na parte de baixo da tela; t = tempo que ainda falta. */
+    /** Aviso curto que sobe na parte de baixo da tela, acima dos botões principais; t = tempo que ainda falta. */
     void toast(String s, float t) {
-        float k = Ui.still ? 1f : Math.max(0f, Math.min(1f, Math.min(t / .22f, (2.5f - t) / .18f))), w = Math.min(u.W - 16f, u.width(s, 15f, u.semi) + 34f), x = (u.W - w) * .5f, y = u.H - 38f + 16f * (1f - k); u.a = k; u.c.drawPath(u.cut(x, y, w, 32f, 8f), u.fill(0xF2141920)); u.c.drawPath(u.path, u.line(0xB3FF8A3C, 1.2f)); u.mid(s, u.W * .5f, y + 16f, 15f, Ui.TXT, C, u.semi, w - 22f); u.a = 1f;
+        float k = Ui.still ? 1f : Math.max(0f, Math.min(1f, Math.min(t / .22f, (2.5f - t) / .18f))), w = Math.min(u.W - 16f, u.width(s, 15f, u.semi) + 34f), x = (u.W - w) * .5f, y = u.H - (g.st == GameView.St.RACE ? 38f : 90f) + 16f * (1f - k); u.a = k; u.c.drawPath(u.cut(x, y, w, 32f, 8f), u.fill(0xF2141920)); u.c.drawPath(u.path, u.line(0xB3FF8A3C, 1.2f)); u.mid(s, u.W * .5f, y + 16f, 15f, Ui.TXT, C, u.semi, w - 22f); u.a = 1f;
     }
     /** Pergunta por cima da tela. */
     void dialog(GameView.Dlg d, float dt) {
@@ -107,7 +109,7 @@ final class Screens {
     // ------------------------------------------------------------------ principal
     private void menu() {
         float W = u.W, H = u.H, cw = Math.max(232f, Math.min(290f, W * .40f)), gap = 6f, bh = Math.max(33f, Math.min(42f, (H - 157f) / 4f)), y = Math.max(0f, (H - (133f + 4 * (bh + gap))) * .5f);
-        car(save.started ? save.lo : first(), .685f, .60f, 1f, 1f, true, NONE);
+        Loadout mine = save.started ? save.lo : first(); car(mine, .685f, .60f, fits(mine, 10.4f), 1f, true, NONE);
         u.shade(u.L0, u.T0, cw * 1.95f - u.L0, u.B0 - u.T0, true, 0xF4060709, 0x00060709);
         Pilots.Pilot pi = Pilots.ALL[save.pilot];
         u.push(-24f, 0f, 0f);
@@ -123,7 +125,7 @@ final class Screens {
         u.shade(0, y1, cw, h1, true, 0xE60B0604, 0x260B0604); u.c.restore(); u.c.drawPath(u.cut(0, y1, cw, h1, 12f), u.line(dn ? Ui.ORANGE : 0x99FF8A3C, 1.4f)); u.rect(0, y1 + 12f, 3.2f, h1 - 12f, Ui.ORANGE);
         u.fit(lab, 14f, y1 + 31f, 33f, Ui.TXT, L, u.big, cw - 26f);
         if (save.started) {
-            u.fit(pl.name + "  •  " + Catalog.DIV_NAME[save.div] + "  •  Corrida " + (save.race + 1) + " de " + Catalog.racesIn(save.div), 14f, y1 + 48f, 12.5f, 0xFFFFDDBB, L, u.semi, cw - 24f);
+            u.fit(pl.name + "  •  " + Catalog.DIV_NAME[save.div] + "  •  Corrida " + (save.race + 1) + "/" + Catalog.racesIn(save.div), 14f, y1 + 48f, 12.5f, 0xFFFFDDBB, L, u.semi, cw - 64f);
             float bw = cw - 74f, k = Math.min(1f, save.points / (float) Catalog.pointsNeeded(save.div)); u.round(14f, y1 + 58f, bw, 5f, 2.5f, 0x59FFFFFF); u.round(14f, y1 + 58f, Math.max(5f, bw * k * u.in(.25f)), 5f, 2.5f, Ui.AMBER);
             u.body(save.points + " de " + Catalog.pointsNeeded(save.div) + " pontos para avançar", 14f, y1 + 76f, 11f, Ui.DIM, L);
         } else u.para("Escolha piloto, carro e arma. Seis planetas esperam por você.", 14f, y1 + 49f, cw - 74f, 12.5f, 0xFFFFDDBB, 2);
@@ -147,13 +149,13 @@ final class Screens {
     private void campaign() {
         final Catalog.Planet pl = Catalog.PLANETS[save.planet]; float W = u.W, H = u.H, sw = Math.min(150f, W * .19f), aw = W - sw - 14f, bh = Math.max(40f, Math.min(48f, H * .14f)); int n = Catalog.racesIn(save.div), need = Catalog.pointsNeeded(save.div), ac = Ui.mix(pl.accent | 0xFF000000, 0xFFFFFFFF, .15f);
         if (g.motor.gar != null) g.motor.gar.show = same(save.lo);
-        backdrop("planeta" + save.planet + ".jpg", 1.05f + .03f * (float) Math.sin(g.now * .15)); u.shade(u.L0, u.T0, W * .74f, u.B0 - u.T0, true, 0xEE07080A, 0x0007080A); u.shade(u.L0, H * .5f, u.R0 - u.L0, u.B0 - H * .5f, false, 0x0007080A, 0xD807080A);
+        backdrop("planeta" + save.planet + ".jpg", 1.05f + .03f * (float) Math.sin(g.now * .15)); u.shade(u.L0, u.T0, W * .84f, u.B0 - u.T0, true, 0xF207080A, 0x0007080A); u.shade(u.L0, H * .5f, u.R0 - u.L0, u.B0 - H * .5f, false, 0x0007080A, 0xD807080A);
         if (u.top("CAMPANHA", null, true)) { g.go(GameView.St.MENU); return; }
         float y = 48f + Math.max(0f, (H - 296f) * .22f); u.push(-26f, 0f, .03f);
         u.text("PLANETA " + (save.planet + 1) + " DE 6", 1f, y + 9f, 12f, Ui.AMBER, L, u.bold); u.fit(pl.name.toUpperCase(), 0, y + 47f, 52f, ac, L, u.big, aw); u.fit(pl.theme, 1f, y + 64f, 13.5f, Ui.TXT, L, u.semi, aw); u.pop(); y += 5f;
         float x = 0; u.push(-26f, 0f, .08f); x += u.tag(Catalog.DIV_NAME[save.div].toUpperCase(), Icon.MEDAL, x, y + 68f, 19f, Ui.AMBER) + 6f; if (pl.gravity < 1f) x += u.tag("GRAVIDADE " + String.format(java.util.Locale.US, "%.2f", pl.gravity).replace('.', ',') + " g", Icon.INFO, x, y + 68f, 19f, Ui.CYAN) + 6f;
         // corridas da divisão e pontos
-        float y2 = y + 100f, bw = Math.min(300f, aw * .72f), q = (bw - (n - 1) * 5f) / n; u.text("CORRIDA " + (save.race + 1) + " DE " + n, 1f, y2, 12.5f, Ui.TXT, L, u.bold); u.text(save.points + " / " + need + " PONTOS", bw, y2, 12.5f, save.points >= need ? Ui.GREEN : Ui.DIM, R, u.bold);
+        float y2 = y + 100f, bw = Math.min(300f, aw * .72f), q = (bw - (n - 1) * 5f) / n; u.text("CORRIDA " + (save.race + 1) + " DE " + n, 1f, y2, 12.5f, Ui.TXT, L, u.bold); u.text(save.points + " / " + need + " PONTOS", bw, y2, 12.5f, save.points >= need ? Ui.GREEN : 0xFFE3E7ED, R, u.bold);
         for (int i = 0; i < n; i++) u.c.drawPath(u.cut(i * (q + 5f), y2 + 5f, q, 7f, 2.4f), u.fill(i < save.race ? Ui.ORANGE : i == save.race ? Ui.alpha(Ui.AMBER, .55f + .45f * (float) Math.sin(g.now * 4)) : 0x33FFFFFF));
         float k = Math.min(1f, save.points / (float) need); u.round(0, y2 + 17f, bw, 4f, 2f, 0x33FFFFFF); if (k > 0f) u.round(0, y2 + 17f, Math.max(4f, bw * k * u.in(.2f)), 4f, 2f, save.points >= need ? Ui.GREEN : Ui.AMBER); u.pop();
         // dados da próxima corrida
@@ -273,7 +275,7 @@ final class Screens {
         meter("Recarga", String.format(java.util.Locale.US, "%.2f s", wd.cooldown * Catalog.wCdMul(lvl)).replace('.', ','), 1f - wd.cooldown * Catalog.wCdMul(lvl) / (cat == 0 ? .2f : 2.4f), x, ym + 24f, iw, Ui.CYAN); meter(cat == 3 ? "Carga por corrida" : "Munição por volta", String.valueOf(am), am / (cat == 0 ? 160f : 8f), x, ym + 48f, iw, Ui.GREEN);
         if (!starter) { u.body("Nível " + (lvl + 1) + " de " + (Catalog.WEAPON_MAX_LVL + 1), x, py + ph - 10f, 11.5f, Ui.DIM, L); u.pips(x + iw - 5 * 17f + 3f, py + ph - 16f, lvl + 1, Catalog.WEAPON_MAX_LVL + 1, 14f); } u.pop();
         float by = H - bh; u.push(30f, 0f, .08f); int price = Catalog.weaponBuyPrice(cat, wi);
-        if (starter) { if (u.btn("COMEÇAR ▶", px, by, pw, bh, Ui.PRIMARY)) { save.choose(g.pickCar, cat, wi); g.toast("Carro e arma prontos. Boa sorte, " + Pilots.ALL[save.pilot].shortName + "!"); g.openWorkshop(true); } }
+        if (starter) { if (u.btn("COMEÇAR ▶", px, by, pw, bh, Ui.PRIMARY)) { save.choose(g.pickCar, cat, wi); g.openWorkshop(true); } }
         else if (save.lo.weapon[cat] == wi) u.btn("EQUIPADA ✓", px, by, pw, bh, Ui.DARK);
         else if (save.ownWeapon[cat][wi]) { if (u.btn("EQUIPAR", weaponIcon(cat, wi), px, by, pw, bh, Ui.PRIMARY)) { save.lo.weapon[cat] = wi; save.sync(); save.save(); g.go(GameView.St.WORKSHOP); } }
         else if (u.btn((empty ? "ACRESCENTAR " : "COMPRAR ") + g.money(price), Icon.CASH, px, by, pw, bh, save.cash >= price ? Ui.BUY : Ui.LOCKED)) {
@@ -286,7 +288,7 @@ final class Screens {
     private static final float RW = 58f, RP = 52f, RT = 92f, RG = 6f, RH = 24f;
     private void workshop() {
         save.sync(); Catalog.Chassis ch = save.lo.ch(); float W = u.W, H = u.H, lw = Math.max(232f, Math.min(330f, W * .40f)), bh = Math.max(38f, Math.min(46f, H * .135f)), sh = Math.max(15f, Math.min(20f, H * .053f)), ys = H - bh - 9f - 5 * sh;
-        car(save.lo, (lw * .5f + 4f - u.L0) / (u.R0 - u.L0), Math.max(.44f, .56f - (ys - 40f < 130f ? .08f : 0f)), Math.min(1.05f, .52f + (ys - 40f) / 330f), .85f, true, NONE);
+        car(save.lo, (lw * .5f + 4f - u.L0) / (u.R0 - u.L0), Math.max(.36f, Math.min(.56f, ((ys + 10f) * .5f - u.T0) / (u.B0 - u.T0))), Math.min(1.05f, .52f + (ys - 40f) / 330f) * fits(save.lo, 8.6f), .85f, true, NONE);
         u.shade(u.L0, ys - 60f, lw + 60f - u.L0, u.B0 - ys + 60f, false, 0x00060709, 0xF0060709); u.shade(lw - 30f, u.T0, u.R0 - lw + 30f, u.B0 - u.T0, true, 0x00060709, 0xE0060709);
         if (u.top(save.sandbox ? "ORÇAMENTO" : "OFICINA", g.preRace && !save.sandbox ? Catalog.PLANETS[save.planet].name + ", corrida " + (save.race + 1) + " de " + Catalog.racesIn(save.div) : null, true)) {
             if (save.sandbox) { if (g.net != null) g.net.setLoadout(save.lo.copy()); g.go(GameView.St.LOBBY); } else { save.save(); g.go(g.preRace ? GameView.St.CAMPAIGN : GameView.St.MENU); } return;

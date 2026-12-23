@@ -248,7 +248,7 @@ final class Ui {
 
     /** Barra do alto: voltar, título, legenda e dinheiro. Devolve true se tocaram em voltar. */
     boolean top(String title, String sub, boolean cash) {
-        shade(L0, T0, R0 - L0, 44f - T0, false, 0xD0000000, 0x00000000); push(0f, -14f, 0f);
+        shade(L0, T0, R0 - L0, 44f - T0, false, 0xC8000000, 0x00000000); shade(L0, T0, R0 - L0, 96f - T0, false, 0xB0000000, 0x00000000); push(0f, -14f, 0f);   // dois degraus: apaga o letreiro da garagem atrás do título
         boolean k = hit("VOLTAR", 0, 0, 44f, 34f), dn = down(0, 0, 44f, 34f); c.drawPath(cut(0, 1f, 38f, 30f, 7f), fill(dn ? 0xE0FF6A1A : 0xC8161A21)); c.drawPath(path, line(0x40FFFFFF, 1f)); icon(Icon.BACK, 19f, 16f, 20f, dn ? INK : TXT);
         float room = W - 48f; if (cash) { cash(g.save.cash, W, 16f, 24f); room -= width(g.money(g.save.cash), 24f, head) + 34f; }
         float w = Math.min(room, width(title, 28f, head)); mid(title, 48f, 16.5f, 28f, TXT, L, head, room); if (sub != null && room - w > 60f) mid(sub, 48f + w + 10f, 17.5f, 13f, AMBER, L, semi, room - w - 12f);

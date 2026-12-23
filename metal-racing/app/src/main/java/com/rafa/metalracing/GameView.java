@@ -141,7 +141,9 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     @SuppressWarnings("deprecation")
     private boolean readInsets(android.view.WindowInsets in) {
         if (in == null) return false;
-        int l = in.getSystemWindowInsetLeft(), t = in.getSystemWindowInsetTop(), r = in.getSystemWindowInsetRight(), b = in.getSystemWindowInsetBottom();
+        int l, t, r, b;
+        if (Build.VERSION.SDK_INT >= 30) { int[] q = Api30.insets(in); l = q[0]; t = q[1]; r = q[2]; b = q[3]; }   // só o que está à vista
+        else { l = in.getSystemWindowInsetLeft(); t = in.getSystemWindowInsetTop(); r = in.getSystemWindowInsetRight(); b = in.getSystemWindowInsetBottom(); }
         if (Build.VERSION.SDK_INT >= 28) {
             android.view.DisplayCutout dc = in.getDisplayCutout();
             if (dc != null) { l = Math.max(l, dc.getSafeInsetLeft()); t = Math.max(t, dc.getSafeInsetTop()); r = Math.max(r, dc.getSafeInsetRight()); b = Math.max(b, dc.getSafeInsetBottom()); }
@@ -149,6 +151,11 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         boolean ch = l != insL || t != insT || r != insR || b != insB;
         insL = l; insT = t; insR = r; insB = b;
         return ch;
+    }
+
+    /** Separada para o Android antigo nem precisar conhecer estas classes. */
+    private static final class Api30 {
+        static int[] insets(android.view.WindowInsets in) { android.graphics.Insets q = in.getInsets(android.view.WindowInsets.Type.systemBars() | android.view.WindowInsets.Type.displayCutout()); return new int[]{q.left, q.top, q.right, q.bottom}; }
     }
 
     /** Lê a densidade do aparelho e recalcula a área útil, a escala (dp) e os controles. */
