@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View, Pressable } from 'react-native';
 import { Text } from '../components/Text';
 import { colors, fonts, radius, space, fs } from '../theme';
-import { Btn, Card, H1, P, ProgressBar } from '../components/ui';
+import { Btn, Card, Center, H1, P, ProgressBar } from '../components/ui';
 import ExerciseView from '../components/ExerciseView';
 import Bento, { type BentoMood } from '../components/Bento';
 import { Bubbles, speakerOf, useDialogue, useFollow } from '../components/Dialogue';
@@ -74,12 +74,12 @@ function Session({ target, onExit }: { target: LessonRef; onExit: () => void }) 
   if (!queue.length) return <Empty onExit={onExit} phon={meta.type === 'phon'} />;
   if (!recovery && profile.shields.count === 0 && (phase === 'quiz' || phase === 'intro')) {
     return (
-      <View style={s.center}>
+      <Center>
         <Bento mood="alerta" size={110} />
         <H1 style={{ textAlign: 'center' }}>Sem Escudos de Atenção</H1>
         <P style={{ textAlign: 'center' }}>Os escudos se recuperam com o tempo (1 a cada 30 min) ou com o Treino de Revisão & Pronúncia na Trilha.</P>
         <Btn title="Voltar" onPress={onExit} />
-      </View>
+      </Center>
     );
   }
 
@@ -132,12 +132,12 @@ function Session({ target, onExit }: { target: LessonRef; onExit: () => void }) 
 
   if (phase === 'failed') {
     return (
-      <View style={s.center}>
+      <Center>
         <Bento mood="alerta" size={110} />
         <H1 style={{ textAlign: 'center' }}>Escudos esgotados</H1>
         <P style={{ textAlign: 'center' }}>Ajuste de Rota: estude com calma e atenção. Volte quando os escudos se recuperarem, ou faça o Treino de Revisão & Pronúncia.</P>
         <Btn title="Voltar" onPress={onExit} />
-      </View>
+      </Center>
     );
   }
 
@@ -241,12 +241,12 @@ function WaxSeal() {
 
 function Empty({ onExit, phon }: { onExit: () => void; phon: boolean }) {
   return (
-    <View style={s.center}>
+    <Center>
       <Bento mood="orgulhoso" size={110} />
       <H1 style={{ textAlign: 'center' }}>{phon ? 'Nenhuma palavra para treinar' : 'Tudo em dia!'}</H1>
       <P style={{ textAlign: 'center' }}>{phon ? 'Quando o reconhecimento de fala marcar uma palavra em dourado ou vermelho, ela aparece aqui.' : 'Nenhum item precisa de revisão agora. Continue a trilha.'}</P>
       <Btn title="Voltar" onPress={onExit} />
-    </View>
+    </Center>
   );
 }
 
@@ -258,14 +258,14 @@ function FuturePacing({ lines, title, onExit }: { lines: string[]; title: string
     return () => clearTimeout(t);
   }, [i]);
   return (
-    <View style={s.center}>
+    <Center>
       <Bento mood="saudacao" size={110} />
       <H1 style={{ textAlign: 'center' }}>Ensaio Mental</H1>
       <Text style={s.kickerC}>{title.toUpperCase()}</Text>
       <Text style={{ fontFamily: fonts.serif, fontSize: fs(19), color: colors.navy, textAlign: 'center', lineHeight: fs(19) * 1.5, minHeight: 150 }}>{lines[Math.min(i, lines.length - 1)]}</Text>
       <View style={{ alignSelf: 'stretch' }}><ProgressBar value={Math.min(1, i / lines.length)} color={colors.gold} /></View>
       <Btn title={i >= lines.length ? 'Concluir' : 'Pular'} kind={i >= lines.length ? 'success' : 'ghost'} onPress={onExit} />
-    </View>
+    </Center>
   );
 }
 
@@ -351,7 +351,6 @@ function Station({ listening, onStart, onExit }: { listening: Listening; onStart
 
 const s = StyleSheet.create({
   pad: { padding: space.md, gap: space.md, paddingBottom: 60 },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: space.lg, gap: space.md },
   kicker: { fontFamily: fonts.sansBold, fontSize: fs(11), color: colors.muted, letterSpacing: 1 },
   kickerC: { fontFamily: fonts.sansBold, fontSize: fs(12), color: colors.muted, letterSpacing: 1.2, textAlign: 'center' },
   slotT: { fontFamily: fonts.sansBold, fontSize: fs(16), color: colors.cobalt, textAlign: 'center' },

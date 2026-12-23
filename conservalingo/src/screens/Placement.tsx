@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { colors, space } from '../theme';
-import { Btn, Card, H1, P, ProgressBar, TopBar } from '../components/ui';
+import { Btn, Card, Center, H1, P, ProgressBar, TopBar } from '../components/ui';
 import ExerciseView from '../components/ExerciseView';
 import Bento from '../components/Bento';
 import { useStore } from '../store';
@@ -47,19 +47,19 @@ export default function Placement({ onExit }: { onExit: () => void }) {
 
   if (phase === 'intro') {
     return (
-      <View style={s.center}>
+      <Center>
         <Bento mood="pensativo" size={150} />
         <H1 style={{ textAlign: 'center' }}>Teste de Nivelamento</H1>
         <P style={{ textAlign: 'center' }}>Já sabe um pouco de inglês? Em cerca de 12 perguntas eu descubro onde você deve começar. Errar aqui não custa escudos: se não souber, chute ou passe adiante.</P>
         <View style={{ alignSelf: 'stretch', gap: space.sm }}><Btn title="Começar o teste" onPress={() => { setPhase('run'); probe(0); }} /><Btn kind="ghost" title="Voltar" onPress={onExit} /></View>
-      </View>
+      </Center>
     );
   }
   if (phase === 'end') {
     const at = steps[Math.min(range.current.lo, steps.length - 1)].first; const def = levelDef(`L${String(at).padStart(3, '0')}`)!;
     const start = (placed: number) => { updateProfile((p) => ({ ...p, placed: Math.max(p.placed ?? 0, placed) })); onExit(); };
     return (
-      <View style={s.center}>
+      <Center>
         <Bento mood={at > 1 ? 'celebracao' : 'incentivador'} size={150} />
         <H1 style={{ textAlign: 'center' }}>{at > 1 ? `Seu ponto de partida: Nível ${at}` : 'Vamos começar pelo Nível 1'}</H1>
         <Card style={{ alignSelf: 'stretch', gap: 6, backgroundColor: colors.goldSoft }}>
@@ -69,7 +69,7 @@ export default function Placement({ onExit }: { onExit: () => void }) {
           <Btn title={at > 1 ? `Começar no Nível ${at}` : 'Começar'} onPress={() => start(at > 1 ? at : 0)} />
           {at > 1 && <Btn kind="ghost" title="Prefiro começar do Nível 1" onPress={onExit} />}
         </View>
-      </View>
+      </Center>
     );
   }
   const ex = queue[i];
@@ -80,4 +80,3 @@ export default function Placement({ onExit }: { onExit: () => void }) {
     </View>
   );
 }
-const s = StyleSheet.create({ center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: space.lg, gap: space.md } });

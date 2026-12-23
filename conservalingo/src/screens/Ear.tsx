@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '../components/Text';
 import { colors, fonts, fs, radius, space } from '../theme';
-import { Btn, Card, H1, P, ProgressBar } from '../components/ui';
+import { Btn, Card, Center, H1, P, ProgressBar } from '../components/ui';
 import Bento from '../components/Bento';
 import Confetti from '../art/Confetti';
 import { useStore } from '../store';
@@ -30,13 +30,13 @@ export default function Ear({ onExit }: { onExit: () => void }) {
 
   if (i < 0) {
     return (
-      <View style={s.center}>
+      <Center>
         <Bento mood="pensativo" size={150} />
         <H1 style={{ textAlign: 'center' }}>👂 Ouvido Afiado</H1>
         <P style={{ textAlign: 'center' }}>“Ship” ou “sheep”? “Three” ou “tree”? Ouça e diga qual palavra foi dita. São os sons que mais confundem o ouvido brasileiro.</P>
         <P style={{ textAlign: 'center', color: colors.gold, fontFamily: fonts.sansBold }}>Seu recorde: {record}/12</P>
         <View style={{ alignSelf: 'stretch', gap: space.sm }}><Btn kind="gold" title="Começar" onPress={() => setI(0)} /><Btn kind="ghost" title="Voltar" onPress={onExit} /></View>
-      </View>
+      </Center>
     );
   }
   if (i >= rounds.length) {
@@ -113,7 +113,6 @@ export default function Ear({ onExit }: { onExit: () => void }) {
 }
 
 const s = StyleSheet.create({
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: space.lg, gap: space.md },
   pad: { padding: space.md, gap: 20 },
   top: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.md },
   count: { fontFamily: fonts.sansBold, fontSize: fs(16), color: colors.navy },

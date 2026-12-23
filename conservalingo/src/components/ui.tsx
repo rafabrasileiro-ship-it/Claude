@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable, StyleSheet, View, ViewStyle, TextStyle, StyleProp } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View, ViewStyle, TextStyle, StyleProp } from 'react-native';
 import { Text } from './Text';
 import { colors, fixed, fonts, radius, space, fs } from '../theme';
 
@@ -26,6 +26,11 @@ export function Btn({ title, onPress, kind = 'primary', disabled, style }: {
       )}
     </Pressable>
   );
+}
+
+/** Tela curta e centralizada. Se a letra for grande ou a tela pequena, rola em vez de cortar os botões. */
+export function Center({ children }: { children: React.ReactNode }) {
+  return <ScrollView contentContainerStyle={s.center}>{children}</ScrollView>;
 }
 
 export function Card({ children, style }: { children: React.ReactNode; style?: StyleProp<ViewStyle> }) {
@@ -89,6 +94,7 @@ export function ProgressBar({ value, color = colors.olive, height = 16 }: { valu
 const s = StyleSheet.create({
   topBar: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: space.md, paddingVertical: 10 },
   topTitle: { flex: 1, fontFamily: fonts.serif, fontSize: fs(16), lineHeight: fs(16) * 1.25, color: colors.navy },
+  center: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', padding: space.lg, paddingBottom: space.lg + 16, gap: space.md },
   btn: { paddingVertical: 15, paddingHorizontal: space.lg, borderRadius: radius.lg, alignItems: 'center', borderWidth: 2, borderBottomWidth: 5 },
   btnText: { fontFamily: fonts.sansBold, fontSize: fixed(15), letterSpacing: 0.8, textTransform: 'uppercase', textAlign: 'center' },
   card: { backgroundColor: colors.card, borderRadius: radius.lg, padding: space.md, borderWidth: 2, borderColor: colors.line, borderBottomWidth: 4 },

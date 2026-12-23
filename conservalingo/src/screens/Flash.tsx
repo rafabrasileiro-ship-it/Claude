@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '../components/Text';
 import { colors, fonts, fs, radius, space } from '../theme';
-import { Btn, H1, P, TopBar } from '../components/ui';
+import { Btn, Center, H1, P, TopBar } from '../components/ui';
 import Bento from '../components/Bento';
 import Confetti from '../art/Confetti';
 import { useStore } from '../store';
@@ -60,26 +60,26 @@ export default function Flash({ onExit }: { onExit: () => void }) {
 
   if (phase === 'intro') {
     return (
-      <View style={s.center}>
+      <Center>
         <Bento mood="alerta" size={150} />
         <H1 style={{ textAlign: 'center' }}>⚡ Desafio Relâmpago</H1>
         <P style={{ textAlign: 'center' }}>Você tem 60 segundos. Escolha a tradução certa o mais rápido que puder. Cada erro custa 3 segundos.</P>
         <P style={{ textAlign: 'center', color: colors.gold, fontFamily: fonts.sansBold }}>Seu recorde: {record}</P>
         <View style={{ alignSelf: 'stretch', gap: space.sm }}><Btn kind="gold" title="Valendo!" onPress={start} /><Btn kind="ghost" title="Voltar" onPress={onExit} /></View>
-      </View>
+      </Center>
     );
   }
   if (phase === 'end') {
     const best = hits > record;
     return (
       <View style={{ flex: 1 }}>
-        <View style={s.center}>
+        <Center>
           <Bento mood={best || hits >= 15 ? 'celebracao' : 'incentivador'} size={150} />
           <Text style={s.score}>{hits}</Text>
           <H1 style={{ textAlign: 'center' }}>{best ? '🏆 Novo recorde!' : hits >= 15 ? 'Que rapidez!' : 'Boa largada!'}</H1>
           <P style={{ textAlign: 'center' }}>{hits} acerto{hits === 1 ? '' : 's'} e {miss} erro{miss === 1 ? '' : 's'} em 60 segundos.{'\n'}Recorde: {Math.max(record, hits)}</P>
           <View style={{ alignSelf: 'stretch' }}><Btn title="Continuar" onPress={onExit} /></View>
-        </View>
+        </Center>
         {best && <Confetti />}
       </View>
     );
@@ -109,7 +109,6 @@ export default function Flash({ onExit }: { onExit: () => void }) {
 }
 
 const s = StyleSheet.create({
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: space.lg, gap: space.md },
   score: { fontFamily: fonts.serif, fontSize: 72, lineHeight: 84, color: colors.gold },
   time: { fontFamily: fonts.sansBold, fontSize: fs(20), color: colors.navy },
   track: { height: 14, marginHorizontal: space.md, borderRadius: 7, backgroundColor: colors.line, overflow: 'hidden' },

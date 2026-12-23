@@ -46,15 +46,17 @@ def find(what, wait=14, last=False):
         time.sleep(0.6)
 def tap(what, **k):
     b = find(what, **k); sh(f"input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}"); say("  toque:", what if isinstance(what, str) else what.pattern); time.sleep(0.5); return b
-def scroll(dy=900): sh(f"input swipe 540 1400 540 {1400 - dy} 400"); time.sleep(0.8)
+def scroll(dy=900): sh(f"input swipe 540 1400 540 {1400 - dy} {dy * 3 // 2}"); time.sleep(0.6)   # devagar, para a tela não seguir deslizando
 def reach(what, pages=9):
     """Rola a tela para baixo até o texto aparecer inteiro (acima da barra de abas)."""
-    for _ in range(pages):
-        try:
-            b = find(what, wait=0)
-            if b[3] < 1780: return b
-        except LookupError: pass
-        scroll(650)
+    for again in (True, False):
+        for _ in range(pages):
+            try:
+                b = find(what, wait=0)
+                if b[3] < 1780: return b
+            except LookupError: pass
+            scroll(650)
+        if again: [sh("input swipe 540 700 540 1700 150") for _ in range(6)]; time.sleep(1)   # volta ao topo e procura de novo
     return find(what, wait=2)
 def keyboard():
     """Altura da tela (px) em que começa o teclado aberto; None se estiver fechado."""
@@ -219,6 +221,11 @@ def _():
         if any(field.search(t) for t, _ in seen): break
         if not guess(): scroll(500)
     shot("27-escrita"); tap(field); above_keyboard("27-escrita-teclado", re.compile("^Verificar$", re.I)); say("  tipo do teclado:", ", ".join(sorted(set(re.findall(r"inputType=0x\w+", sh("dumpsys input_method"))))))
+    top = keyboard(); row = top + (2016 - top) * 29 // 100   # fileira do "q": tocar nas teclas tem de escrever no campo
+    for x in (57, 273, 489, 705): sh(f"input tap {x} {row}"); time.sleep(0.3)
+    typed = next((t for t, _ in nodes() if re.fullmatch(r"[a-z]{2,6}", t)), ""); say("  escrito tocando nas teclas:", typed or "nada")
+    if len(typed) < 3: raise RuntimeError("tocar nas teclas não escreve no campo")
+    for _ in typed: sh("input keyevent 67")
     sh("input text hello%sthere"); shot("27-escrita-digitada"); tap(re.compile("^Verificar$", re.I)); shot("27-escrita-corrigida", 1.5)
     if keyboard() is not None: raise RuntimeError("o teclado ficou aberto sobre a correção")
     back()
