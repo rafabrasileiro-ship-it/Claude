@@ -1,0 +1,767 @@
+{
+ "id": "L126",
+ "number": 126,
+ "origin": "autoral",
+ "title": "Síntese do Currículo",
+ "grammar": "A linha do tempo inteira: I studied, I have studied, I had studied, I will have studied.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "From the very beginning",
+   "pt": "Desde o comecinho"
+  },
+  {
+   "id": "c2",
+   "en": "Put it all together",
+   "pt": "Juntar tudo"
+  },
+  {
+   "id": "c3",
+   "en": "I will have finished",
+   "pt": "Eu terei terminado"
+  },
+  {
+   "id": "c4",
+   "en": "Look how far you've come",
+   "pt": "Veja até onde você chegou"
+  },
+  {
+   "id": "c5",
+   "en": "It has become a habit",
+   "pt": "Virou um hábito"
+  },
+  {
+   "id": "c6",
+   "en": "Know it inside out",
+   "pt": "Conhecer por dentro e por fora"
+  },
+  {
+   "id": "c7",
+   "en": "Come full circle",
+   "pt": "Fechar o ciclo"
+  },
+  {
+   "id": "c8",
+   "en": "Pick up where we left off",
+   "pt": "Continuar de onde paramos"
+  },
+  {
+   "id": "c9",
+   "en": "Brush up on",
+   "pt": "Relembrar, refrescar"
+  },
+  {
+   "id": "c10",
+   "en": "Once and for all",
+   "pt": "De uma vez por todas"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "helena",
+   "en": "You have had a good ear from the very beginning.",
+   "pt": "Você tem um bom ouvido desde o comecinho."
+  },
+  {
+   "id": "s2",
+   "who": "gabriel",
+   "en": "Now put it all together, and you will have a feast.",
+   "pt": "Agora junte tudo, e você vai ter um banquete."
+  },
+  {
+   "id": "s3",
+   "who": "maria",
+   "en": "By Friday, I will have finished my book.",
+   "pt": "Até sexta, eu terei terminado o meu livro."
+  },
+  {
+   "id": "s4",
+   "who": "beto",
+   "en": "Open your first notebook and look how far you've come.",
+   "pt": "Abra o seu primeiro caderno e veja até onde você chegou."
+  },
+  {
+   "id": "s5",
+   "who": "clara",
+   "en": "You no longer count the days, because it has become a habit.",
+   "pt": "Você já não conta os dias, porque virou um hábito."
+  },
+  {
+   "id": "s6",
+   "who": "ayrton",
+   "en": "If you build it yourself, you know it inside out.",
+   "pt": "Se você mesmo constrói, conhece por dentro e por fora."
+  },
+  {
+   "id": "s7",
+   "who": "alice",
+   "en": "My first client is a judge now. We have come full circle.",
+   "pt": "O meu primeiro cliente agora é juiz. Nós fechamos o ciclo."
+  },
+  {
+   "id": "s8",
+   "who": "rafael",
+   "en": "Good morning! Let's pick up where we left off.",
+   "pt": "Bom dia! Vamos continuar de onde paramos."
+  },
+  {
+   "id": "s9",
+   "who": "flavia",
+   "en": "Before the trip, I need to brush up on my English.",
+   "pt": "Antes da viagem, eu preciso refrescar o meu inglês."
+  },
+  {
+   "id": "s10",
+   "who": "lucas",
+   "en": "Let's solve this problem once and for all.",
+   "pt": "Vamos resolver este problema de uma vez por todas."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "A foto das seis famílias",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "helena",
+     "en": "Everybody, look at the camera!",
+     "pt": "Pessoal, olhem para a câmera!"
+    },
+    {
+     "who": "gabriel",
+     "en": "Wait! The soup is going to burn!",
+     "pt": "Esperem! A sopa vai queimar!"
+    },
+    {
+     "who": "miguel",
+     "en": "Dad, your eyes were closed again.",
+     "pt": "Papai, o senhor estava de olhos fechados de novo."
+    },
+    {
+     "who": "beto",
+     "en": "Let's do it once and for all!",
+     "pt": "Vamos fazer isso de uma vez por todas!"
+    },
+    {
+     "who": "theo",
+     "en": "Major is eating the chicken!",
+     "pt": "O Major está comendo o frango!"
+    },
+    {
+     "who": "maria",
+     "en": "Perfect! That's the picture I want.",
+     "pt": "Perfeito! É essa foto que eu quero."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O primeiro caderno",
+  "lines": [
+   {
+    "who": "miguel",
+    "en": "Dad, what is this old notebook?",
+    "pt": "Papai, que caderno velho é este?"
+   },
+   {
+    "who": "ayrton",
+    "en": "It's my first English notebook. I was thirty years old.",
+    "pt": "É o meu primeiro caderno de inglês. Eu tinha trinta anos."
+   },
+   {
+    "who": "miguel",
+    "en": "There is a mistake on every line!",
+    "pt": "Tem um erro em cada linha!"
+   },
+   {
+    "who": "ayrton",
+    "en": "I know. I have kept it on purpose.",
+    "pt": "Eu sei. Eu o guardei de propósito."
+   },
+   {
+    "who": "miguel",
+    "en": "Why didn't you throw it away?",
+    "pt": "Por que o senhor não jogou fora?"
+   },
+   {
+    "who": "ayrton",
+    "en": "Because on hard days, it tells me, “Look how far you've come.”",
+    "pt": "Porque nos dias difíceis ele me diz: “Veja até onde você chegou.”"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What has Miguel found?",
+    "options": [
+     "His father's first English notebook",
+     "A new book",
+     "A letter from his grandmother"
+    ],
+    "answer": "His father's first English notebook",
+    "lang": "pt"
+   },
+   {
+    "q": "What is there on every line?",
+    "options": [
+     "A mistake",
+     "A drawing",
+     "A gold star"
+    ],
+    "answer": "A mistake",
+    "lang": "pt"
+   },
+   {
+    "q": "Why does Ayrton keep the notebook?",
+    "options": [
+     "It shows him how much he has learned",
+     "He wants to sell it",
+     "He needs the paper"
+    ],
+    "answer": "It shows him how much he has learned",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Homem que Não Correu no Domingo",
+  "icon": "🏃",
+  "cast": [
+   "maria",
+   "davi",
+   "gabriel"
+  ],
+  "intro": "Paris, 1924. O escocês Eric Liddell é um dos homens mais rápidos do mundo e favorito nos cem metros. Então sai o programa dos Jogos: a primeira prova será num domingo. Maria conta a história.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "maria",
+      "en": "For him, Sunday belonged to God. So he said no.",
+      "pt": "Para ele, o domingo pertencia a Deus. Então ele disse não."
+     },
+     {
+      "who": "davi",
+      "en": "He didn't run? But he could have won!",
+      "pt": "Ele não correu? Mas ele podia ter ganhado!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why didn't he run the one hundred meters?",
+     "options": [
+      "The first race was on a Sunday",
+      "His leg was hurt",
+      "He missed the train"
+     ],
+     "answer": "The first race was on a Sunday",
+     "lang": "en",
+     "why": "Os jornais o criticaram. Ele foi treinar para outra prova."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gabriel",
+      "en": "He changed to the four hundred meters, and nobody expected him to win.",
+      "pt": "Ele mudou para os quatrocentos metros, e ninguém esperava que ele ganhasse."
+     },
+     {
+      "who": "maria",
+      "en": "On the morning of the final, a man from the team put a note in his hand.",
+      "pt": "Na manhã da final, um homem da equipe pôs um bilhete na mão dele."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que você acha que dizia o bilhete?",
+     "options": [
+      "Que Deus honra quem o honra",
+      "Que ele corresse devagar",
+      "Que ainda dava tempo de desistir"
+     ],
+     "answer": "Que Deus honra quem o honra",
+     "lang": "pt",
+     "why": "Palavras antigas, do livro de Samuel, num papel dobrado."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "davi",
+      "en": "And how did he run, Mom?",
+      "pt": "E como ele correu, mamãe?"
+     },
+     {
+      "who": "maria",
+      "en": "Like the wind, with his head back and his mouth open.",
+      "pt": "Como o vento, de cabeça para trás e boca aberta."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete: “He ran as fast as he could from the very ___.”",
+     "options": [
+      "beginning",
+      "begin",
+      "began"
+     ],
+     "answer": "beginning",
+     "lang": "en",
+     "why": "“From the very beginning” = desde o comecinho."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gabriel",
+      "en": "He won the gold medal with a new record.",
+      "pt": "Ele ganhou a medalha de ouro com um novo recorde."
+     },
+     {
+      "who": "maria",
+      "en": "And the next year, he left everything behind and went to China to teach children.",
+      "pt": "E, no ano seguinte, ele deixou tudo para trás e foi para a China ensinar crianças."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What was more important to him than a medal?",
+     "options": [
+      "What he believed",
+      "The weather in Paris",
+      "His running shoes"
+     ],
+     "answer": "What he believed",
+     "lang": "en",
+     "why": "Tudo posso naquele que me fortalece."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "beto",
+  "ask": "Do you remember your first day in this course?",
+  "askPt": "Você se lembra do seu primeiro dia neste curso?",
+  "model": "Yes. I could only say “hello.”",
+  "modelPt": "Lembro. Eu só sabia dizer “hello”.",
+  "accept": [
+   "Yes. I could only say “hello.”",
+   "I was afraid of making mistakes.",
+   "I had tried twice before.",
+   "Like yesterday, sir!"
+  ],
+  "turns": [
+   {
+    "ask": "And now, look how far you've come! What helped you the most?",
+    "askPt": "E agora, veja até onde você chegou! O que mais ajudou você?",
+    "model": "A little every day. It has become a habit.",
+    "modelPt": "Um pouco todo dia. Virou um hábito.",
+    "accept": [
+     "A little every day. It has become a habit.",
+     "My daughter studied with me.",
+     "The stories, sir. I know them inside out.",
+     "I didn't stop on the hard days."
+    ]
+   },
+   {
+    "ask": "Wonderful. Where will you be a year from now?",
+    "askPt": "Que maravilha. Onde você vai estar daqui a um ano?",
+    "model": "I will have read three books in English.",
+    "modelPt": "Eu terei lido três livros em inglês.",
+    "accept": [
+     "I will have read three books in English.",
+     "I will have visited my cousin in Texas.",
+     "Still here, learning something new.",
+     "I will be helping a beginner."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w42",
+ "tips": [
+  "th_voiceless",
+  "r_sound",
+  "final_consonant"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que olha para trás com gratidão e para a frente com coragem.",
+  "presupposition": "Quando abrir um caderno antigo, você vai sorrir para os seus primeiros erros.",
+  "futurePacing": [
+   "Imagine um caderno velho, com a sua letra de antes.",
+   "Vire as páginas devagar.",
+   "Perceba que a mão foi ficando firme sem que você notasse."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Veja até onde você chegou",
+   "objective": "Rever os tempos do verbo numa linha só.",
+   "intro": "Quando você concluir esta lição, vai olhar para o ontem e para o amanhã com a mesma calma.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Today is January first, and your course ends in June. What can you say?",
+     "options": [
+      "By July, I will have finished the course.",
+      "By July, I finished the course.",
+      "By July, I have finish the course."
+     ],
+     "answer": "By July, I will have finished the course.",
+     "explain": "“By” + data + “will have” + particípio.",
+     "speak": "By July, I will have finished the course."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "You meet an old friend after ten years, and you start to laugh as you used to. What have you done?",
+     "options": [
+      "We have picked up where we left off.",
+      "We have brushed our teeth.",
+      "We have run in a circle."
+     ],
+     "answer": "We have picked up where we left off.",
+     "explain": "“Pick up where we left off” = continuar de onde paramos.",
+     "speak": "We have picked up where we left off."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "De onde paramos",
+   "objective": "Juntar tudo e seguir.",
+   "intro": "Quando voltar a estudar depois de uma pausa, tudo vai estar ali, à sua espera.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "A linha do tempo inteira",
+     "body": "I studied = estudei, e passou.\nI have studied = estudei, e isso chega até hoje.\nI had studied = eu já tinha estudado, antes de outra coisa.\nI will have studied = terei estudado, até certo dia: By June, I will have studied for a year.\nUm verbo só, quatro lugares de onde olhar.",
+     "examples": [
+      "s3",
+      "s5",
+      "s7"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "have",
+     "options": [
+      "have",
+      "has",
+      "had"
+     ],
+     "explain": "“I will have” + particípio = eu terei."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "become",
+     "options": [
+      "become",
+      "became",
+      "becoming"
+     ],
+     "explain": "“It has” + particípio: “become”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s7",
+     "blank": "circle",
+     "options": [
+      "circle",
+      "circus",
+      "cycle"
+     ],
+     "explain": "“Come full circle” = fechar o ciclo. “Circus” é circo!"
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O primeiro caderno",
+   "objective": "Reconhecer no ouvido as expressões que você já viu.",
+   "intro": "Quando a primeira frase conhecida aparecer, o resto da conversa vai se abrir para você.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s8"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "A foto das seis famílias",
+   "objective": "Entrar na conversa e montar as falas principais.",
+   "intro": "Quando as palavras surgirem uma a uma, deixe a melodia da frase guiar você.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Treinar os sons difíceis e manter uma conversa curta.",
+   "intro": "Quando a boca aprender o caminho, a frase vai sair inteira, sem esforço.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Through” junta o TH soprado com o R: “thruu”. A língua sai entre os dentes e, logo depois, se recolhe.",
+     "tip": "th_voiceless"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Homem que Não Correu no Domingo",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "What is the secret of those who learn a language?",
+     "options": [
+      "It has become a habit.",
+      "They were born knowing it.",
+      "They studied everything in one night."
+     ],
+     "answer": "It has become a habit.",
+     "explain": "Um pouco por dia, e virou hábito.",
+     "speak": "It has become a habit."
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "up",
+     "options": [
+      "up",
+      "out",
+      "over"
+     ],
+     "explain": "“Brush up on” = refrescar a memória."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    },
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

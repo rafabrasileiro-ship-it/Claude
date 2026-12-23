@@ -1,0 +1,771 @@
+{
+ "id": "L110",
+ "number": 110,
+ "origin": "autoral",
+ "title": "O Ensaio e o Argumento",
+ "grammar": "Tese, concessão e resposta: Granted, …; While it is true that …; It could be argued that …; by no means.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "The main claim",
+   "pt": "A afirmação principal"
+  },
+  {
+   "id": "c2",
+   "en": "Support a claim",
+   "pt": "Sustentar uma afirmação"
+  },
+  {
+   "id": "c3",
+   "en": "It could be argued that",
+   "pt": "Pode-se argumentar que"
+  },
+  {
+   "id": "c4",
+   "en": "Granted",
+   "pt": "É verdade, admito"
+  },
+  {
+   "id": "c5",
+   "en": "While it is true that",
+   "pt": "Embora seja verdade que"
+  },
+  {
+   "id": "c6",
+   "en": "By no means",
+   "pt": "De modo algum"
+  },
+  {
+   "id": "c7",
+   "en": "A counterargument",
+   "pt": "Um contra-argumento"
+  },
+  {
+   "id": "c8",
+   "en": "Hold water",
+   "pt": "Sustentar-se, fazer sentido"
+  },
+  {
+   "id": "c9",
+   "en": "Go against the stream",
+   "pt": "Ir contra a corrente"
+  },
+  {
+   "id": "c10",
+   "en": "In conclusion",
+   "pt": "Em conclusão"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "beto",
+   "en": "The main claim should fit in one sentence.",
+   "pt": "A afirmação principal deveria caber em uma frase."
+  },
+  {
+   "id": "s2",
+   "who": "beto",
+   "en": "Use facts, not shouting, to support a claim.",
+   "pt": "Use fatos, e não gritos, para sustentar uma afirmação."
+  },
+  {
+   "id": "s3",
+   "who": "clara",
+   "en": "It could be argued that children learn more by playing.",
+   "pt": "Pode-se argumentar que as crianças aprendem mais brincando."
+  },
+  {
+   "id": "s4",
+   "who": "clara",
+   "en": "Granted, the test was hard. But you didn't study.",
+   "pt": "É verdade, a prova foi difícil. Mas você não estudou."
+  },
+  {
+   "id": "s5",
+   "who": "beto",
+   "en": "While it is true that he is young, he thinks clearly.",
+   "pt": "Embora seja verdade que ele é jovem, ele pensa com clareza."
+  },
+  {
+   "id": "s6",
+   "who": "clara",
+   "en": "It's a serious problem, but it's by no means the end.",
+   "pt": "É um problema sério, mas de modo algum é o fim."
+  },
+  {
+   "id": "s7",
+   "who": "beto",
+   "en": "A good essay always faces a counterargument.",
+   "pt": "Um bom ensaio sempre enfrenta um contra-argumento."
+  },
+  {
+   "id": "s8",
+   "who": "beto",
+   "en": "It sounds nice, but that argument doesn't hold water.",
+   "pt": "Soa bonito, mas esse argumento não se sustenta."
+  },
+  {
+   "id": "s9",
+   "who": "clara",
+   "en": "Only a living fish can go against the stream.",
+   "pt": "Só um peixe vivo consegue ir contra a corrente."
+  },
+  {
+   "id": "s10",
+   "who": "beto",
+   "en": "In conclusion, reading makes us free.",
+   "pt": "Em conclusão, a leitura nos torna livres."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Tese em defesa de um cachorro",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "gael",
+     "en": "My main claim is simple: we need another dog.",
+     "pt": "A minha tese é simples: nós precisamos de outro cachorro."
+    },
+    {
+     "who": "clara",
+     "en": "And can you support that claim?",
+     "pt": "E você consegue sustentar essa afirmação?"
+    },
+    {
+     "who": "gael",
+     "en": "Yes. First, dogs are great. Second, look at my face.",
+     "pt": "Sim. Primeiro, cachorros são ótimos. Segundo, olhe para a minha carinha."
+    },
+    {
+     "who": "beto",
+     "en": "Granted, it's a strong argument. But who will walk two dogs?",
+     "pt": "É verdade, é um argumento forte. Mas quem vai passear com dois cachorros?"
+    },
+    {
+     "who": "gael",
+     "en": "You will, Dad. The doctor says that you need exercise.",
+     "pt": "O senhor, papai. A médica diz que o senhor precisa de exercício."
+    },
+    {
+     "who": "clara",
+     "en": "I'm the doctor, and he is right!",
+     "pt": "A médica sou eu, e ele tem razão!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Catorze páginas lindas",
+  "lines": [
+   {
+    "who": "beto",
+    "en": "This essay has fourteen pages and no main claim.",
+    "pt": "Este ensaio tem catorze páginas e nenhuma tese."
+   },
+   {
+    "who": "clara",
+    "en": "Is it badly written?",
+    "pt": "Está mal escrito?"
+   },
+   {
+    "who": "beto",
+    "en": "By no means. It's beautiful, but it goes nowhere.",
+    "pt": "De modo algum. É lindo, mas não vai a lugar nenhum."
+   },
+   {
+    "who": "clara",
+    "en": "So what are you going to tell her?",
+    "pt": "Então o que você vai dizer a ela?"
+   },
+   {
+    "who": "beto",
+    "en": "I'll ask her to explain it to a child in one sentence.",
+    "pt": "Vou pedir que ela explique a uma criança, em uma frase."
+   },
+   {
+    "who": "clara",
+    "en": "Send her to Gael. He falls asleep on page two.",
+    "pt": "Mande-a falar com o Gael. Ele dorme na página dois."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What is wrong with the essay?",
+    "options": [
+     "It has no main claim",
+     "It's too short",
+     "It's badly written"
+    ],
+    "answer": "It has no main claim",
+    "lang": "pt"
+   },
+   {
+    "q": "What will Beto ask the student to do?",
+    "options": [
+     "Explain it in one sentence",
+     "Write ten more pages",
+     "Read it to the class"
+    ],
+    "answer": "Explain it in one sentence",
+    "lang": "pt"
+   },
+   {
+    "q": "What does Gael do on page two?",
+    "options": [
+     "He falls asleep",
+     "He starts to cry",
+     "He asks for more"
+    ],
+    "answer": "He falls asleep",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Nota Mais Alta",
+  "icon": "📝",
+  "cast": [
+   "beto",
+   "clara"
+  ],
+  "intro": "Sexta-feira, onze da noite. Restam três ensaios na pilha. Beto pega o de cima, lê o título e ajeita os óculos: “O Meu Professor Está Errado”.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "Clara, listen to this! A student says that I'm wrong.",
+      "pt": "Clara, ouça isto! Um aluno diz que eu estou errado."
+     },
+     {
+      "who": "clara",
+      "en": "Is he being rude?",
+      "pt": "Ele está sendo grosseiro?"
+     },
+     {
+      "who": "beto",
+      "en": "By no means. He is polite from the first line to the last.",
+      "pt": "De modo algum. Ele é educado da primeira à última linha."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What is the essay about?",
+     "options": [
+      "Why the teacher is wrong",
+      "Why school is boring",
+      "The teacher's glasses"
+     ],
+     "answer": "Why the teacher is wrong",
+     "lang": "en",
+     "why": "Café frio, casa em silêncio, e um rapaz de dezesseis anos discordando."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "clara",
+      "en": "And does his argument hold water?",
+      "pt": "E o argumento dele se sustenta?"
+     },
+     {
+      "who": "beto",
+      "en": "Unfortunately, yes. He found three old letters that I had never read.",
+      "pt": "Infelizmente, sim. Ele achou três cartas antigas que eu nunca tinha lido."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Que nota você acha que Beto vai dar?",
+     "options": [
+      "A mais alta da turma",
+      "Zero",
+      "Nenhuma, para não se irritar"
+     ],
+     "answer": "A mais alta da turma",
+     "lang": "pt",
+     "why": "Só um peixe vivo nada contra a corrente."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "clara",
+      "en": "While it is true that he disagrees with you, he learned that from you.",
+      "pt": "Embora seja verdade que ele discorda de você, ele aprendeu isso com você."
+     },
+     {
+      "who": "beto",
+      "en": "I always say, “Show me the evidence.” And he did!",
+      "pt": "Eu sempre digo: “Mostre-me as provas.” E ele mostrou!"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Beto escreve no alto da página. Complete: “___, I was wrong. Highest grade.”",
+     "options": [
+      "Granted",
+      "Grants",
+      "Granting"
+     ],
+     "answer": "Granted",
+     "lang": "en",
+     "why": "“Granted” = é verdade, admito."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "On Monday, I'm going to read it to the whole class.",
+      "pt": "Na segunda, eu vou ler o ensaio para a turma inteira."
+     },
+     {
+      "who": "clara",
+      "en": "Even the part where you are wrong?",
+      "pt": "Até a parte em que você está errado?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why will Beto read that part, too?",
+     "options": [
+      "To show that the truth comes first",
+      "To make fun of the student",
+      "To fill the time"
+     ],
+     "answer": "To show that the truth comes first",
+     "lang": "en",
+     "why": "“Especially that part”, ele respondeu."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "beto",
+  "ask": "You have two minutes to convince me. What is your main claim?",
+  "askPt": "Você tem dois minutos para me convencer. Qual é a sua tese?",
+  "model": "Every child should learn to cook.",
+  "modelPt": "Toda criança deveria aprender a cozinhar.",
+  "accept": [
+   "Every child should learn to cook.",
+   "Reading makes us free.",
+   "We should talk more and type less.",
+   "It could be argued that we need more silence."
+  ],
+  "turns": [
+   {
+    "ask": "Interesting! But isn't there a counterargument?",
+    "askPt": "Interessante! Mas não há um contra-argumento?",
+    "model": "Granted, it takes time. But it's worth it.",
+    "modelPt": "É verdade, leva tempo. Mas vale a pena.",
+    "accept": [
+     "Granted, it takes time. But it's worth it.",
+     "Yes, and I'm ready for it.",
+     "While it is true that it's hard, it works.",
+     "There is, but it doesn't hold water."
+    ]
+   },
+   {
+    "ask": "Then support your claim. Give me one fact.",
+    "askPt": "Então sustente a sua afirmação. Dê-me um fato.",
+    "model": "In my house, it worked in a month.",
+    "modelPt": "Na minha casa, funcionou em um mês.",
+    "accept": [
+     "In my house, it worked in a month.",
+     "I can show you the numbers, sir.",
+     "Three teachers have tried it.",
+     "Here is the evidence."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w72",
+ "tips": [
+  "ed_ending",
+  "th_voiced",
+  "final_consonant"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que muda de ideia diante de uma boa prova.",
+  "presupposition": "Quando ouvir um argumento, você vai perguntar por dentro: “Does it hold water?”",
+  "futurePacing": [
+   "Imagine um rio forte, descendo a montanha.",
+   "Galhos secos passam, levados pela corrente.",
+   "Perceba aquele brilho prateado que sobe."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "A minha tese",
+   "objective": "Defender uma ideia com calma.",
+   "intro": "Quando você concluir esta lição, as suas ideias em inglês vão ficar em pé sozinhas.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Your opponent has just said something true. What does a fair person answer?",
+     "options": [
+      "Granted, you are right about that.",
+      "By no means! You are always wrong.",
+      "I didn't hear you, and I don't care."
+     ],
+     "answer": "Granted, you are right about that.",
+     "explain": "“Granted” = é verdade, admito.",
+     "speak": "Granted, you are right about that."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Someone says, “All tall people sing well.” What do you think?",
+     "options": [
+      "That argument doesn't hold water.",
+      "That argument is full of water.",
+      "That argument is too tall."
+     ],
+     "answer": "That argument doesn't hold water.",
+     "explain": "“It doesn't hold water” = não se sustenta.",
+     "speak": "That argument doesn't hold water."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "É verdade, mas",
+   "objective": "Conceder com honestidade e responder com firmeza.",
+   "intro": "Quando alguém discordar, você vai encontrar primeiro o que há de certo no que foi dito.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "O esqueleto de um ensaio",
+     "body": "Tese: uma frase só.\nProvas: fatos, exemplos e números.\nConcessão: Granted, … ou While it is true that …: você reconhece o que o outro tem de certo.\nResposta: however; by no means.\nFecho: in conclusion.\nQuem concede com honestidade convence mais.",
+     "examples": [
+      "s4",
+      "s5",
+      "s6"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "Granted",
+     "options": [
+      "Granted",
+      "Grants",
+      "Granting"
+     ],
+     "explain": "“Granted” = é verdade, admito."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "While",
+     "options": [
+      "While",
+      "Despite",
+      "During"
+     ],
+     "explain": "“While” + frase = embora. “Despite” pede substantivo."
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "means",
+     "options": [
+      "means",
+      "mean",
+      "meaning"
+     ],
+     "explain": "“By no means” = de modo algum."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Catorze páginas lindas",
+   "objective": "Reconhecer no ouvido as expressões que você já viu.",
+   "intro": "Quando a primeira frase conhecida aparecer, o resto da conversa vai se abrir para você.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s10"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Tese em defesa de um cachorro",
+   "objective": "Entrar na conversa e montar as falas principais.",
+   "intro": "Quando as palavras surgirem uma a uma, deixe a melodia da frase guiar você.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Treinar os sons difíceis e manter uma conversa curta.",
+   "intro": "Quando a boca aprender o caminho, a frase vai sair inteira, sem esforço.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Argued” tem só duas sílabas: “ÁR-guiud”. O “-ed”, aqui, é um D rápido, sem vogal.",
+     "tip": "ed_ending"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Nota Mais Alta",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Where does the main claim of a good essay go?",
+     "options": [
+      "At the beginning, in one clear sentence",
+      "Nowhere, so that nobody finds it",
+      "In a letter to your cousin"
+     ],
+     "answer": "At the beginning, in one clear sentence",
+     "explain": "Uma tese clara cabe em uma frase.",
+     "speak": "At the beginning, in one clear sentence"
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "water",
+     "options": [
+      "water",
+      "wonder",
+      "winter"
+     ],
+     "explain": "“Hold water” = sustentar-se. Um balde furado não segura água."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

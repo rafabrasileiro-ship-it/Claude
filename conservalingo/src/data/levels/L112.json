@@ -1,369 +1,410 @@
 {
  "id": "L112",
  "number": 112,
- "origin": "adaptado",
+ "origin": "autoral",
  "title": "Oratória: Inversões e Subjuntivo",
- "grammar": "Inversões enfáticas, subjuntivo formal, expressões idiomáticas cultas e retórica persuasiva.",
+ "grammar": "Inversão enfática: Never have I …; Not only did he …; Only then did I …; It is essential that he …",
  "chunks": [
   {
    "id": "c1",
-   "en": "rarely does",
-   "pt": "raramente"
+   "en": "Never have I seen",
+   "pt": "Nunca eu vi"
   },
   {
    "id": "c2",
-   "en": "not only … but also",
-   "pt": "não apenas … mas também"
+   "en": "Not only did he",
+   "pt": "Não só ele"
   },
   {
    "id": "c3",
-   "en": "never have I",
-   "pt": "nunca eu"
+   "en": "Little did they know",
+   "pt": "Mal sabiam eles"
   },
   {
    "id": "c4",
-   "en": "seldom",
-   "pt": "raramente (formal)"
+   "en": "Only then did I",
+   "pt": "Só então eu"
   },
   {
    "id": "c5",
-   "en": "moving",
-   "pt": "comovente"
+   "en": "Rarely do we",
+   "pt": "Raramente nós"
   },
   {
    "id": "c6",
-   "en": "worth defending",
-   "pt": "digno de ser defendido"
+   "en": "Under no circumstances",
+   "pt": "Em nenhuma circunstância"
   },
   {
    "id": "c7",
-   "en": "I propose that",
-   "pt": "eu proponho que"
+   "en": "No sooner had he",
+   "pt": "Mal ele tinha"
   },
   {
    "id": "c8",
-   "en": "be held",
-   "pt": "seja realizada"
+   "en": "At no time did she",
+   "pt": "Em momento algum ela"
   },
   {
    "id": "c9",
-   "en": "essential",
-   "pt": "essencial"
+   "en": "It is essential that",
+   "pt": "É essencial que"
   },
   {
    "id": "c10",
-   "en": "be heard",
-   "pt": "seja ouvida"
-  },
-  {
-   "id": "c11",
-   "en": "put the cart before the horse",
-   "pt": "colocar a carroça na frente dos bois"
-  },
-  {
-   "id": "c12",
-   "en": "proceed",
-   "pt": "prosseguir"
+   "en": "So great was",
+   "pt": "Tão grande foi"
   }
  ],
- "sentences": [],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "alice",
+   "en": "Never have I seen such a brave child.",
+   "pt": "Nunca eu vi uma criança tão corajosa."
+  },
+  {
+   "id": "s2",
+   "who": "ayrton",
+   "en": "Not only did he design the bridge, but he was also the first to cross it.",
+   "pt": "Não só ele projetou a ponte, como também foi o primeiro a atravessá-la."
+  },
+  {
+   "id": "s3",
+   "who": "jose",
+   "en": "Little did they know that one phone call would change everything.",
+   "pt": "Mal sabiam eles que um telefonema mudaria tudo."
+  },
+  {
+   "id": "s4",
+   "who": "alice",
+   "en": "Only then did I understand my mother's silence.",
+   "pt": "Só então eu entendi o silêncio da minha mãe."
+  },
+  {
+   "id": "s5",
+   "who": "helena",
+   "en": "Rarely do we thank the people who open doors for us.",
+   "pt": "Raramente nós agradecemos às pessoas que nos abrem portas."
+  },
+  {
+   "id": "s6",
+   "who": "lucas",
+   "en": "Under no circumstances should you leave a man behind.",
+   "pt": "Em nenhuma circunstância você deve deixar um homem para trás."
+  },
+  {
+   "id": "s7",
+   "who": "jose",
+   "en": "No sooner had he sat down than the phone rang.",
+   "pt": "Mal ele tinha se sentado, o telefone tocou."
+  },
+  {
+   "id": "s8",
+   "who": "alice",
+   "en": "At no time did she raise her voice.",
+   "pt": "Em momento algum ela levantou a voz."
+  },
+  {
+   "id": "s9",
+   "who": "ayrton",
+   "en": "It is essential that every worker wear a helmet.",
+   "pt": "É essencial que todo operário use capacete."
+  },
+  {
+   "id": "s10",
+   "who": "beatriz",
+   "en": "So great was the silence that we could hear the clock.",
+   "pt": "Tão grande foi o silêncio que podíamos ouvir o relógio."
+  }
+ ],
  "dialogues": [
   {
    "id": "d1",
-   "title": "Rarely does a nation",
+   "title": "O manifesto das ervilhas",
    "vocab": [
-    "c1",
-    "c2",
-    "c3",
-    "c4",
-    "c5",
-    "c6"
-   ],
-   "lines": [
-    {
-     "who": "ayrton",
-     "en": "Rarely does a nation produce such courage.",
-     "pt": "Raramente uma nação produz tanta coragem."
-    },
-    {
-     "who": "alice",
-     "en": "Not only did they fight bravely, but they also governed wisely.",
-     "pt": "Eles não apenas lutaram com bravura, mas também governaram com sabedoria."
-    },
-    {
-     "who": "ayrton",
-     "en": "Never have I read a speech so moving.",
-     "pt": "Nunca li um discurso tão comovente."
-    },
-    {
-     "who": "alice",
-     "en": "Seldom is truth easy, yet it is always worth defending.",
-     "pt": "Raramente a verdade é fácil, mas ela sempre vale ser defendida."
-    }
-   ]
-  },
-  {
-   "id": "d2",
-   "title": "Let us not rush",
-   "vocab": [
-    "c7",
     "c8",
     "c9",
-    "c10",
-    "c11",
-    "c12"
+    "c10"
    ],
    "lines": [
     {
-     "who": "jose",
-     "en": "I propose that the meeting be held on Monday.",
-     "pt": "Proponho que a reunião seja realizada na segunda-feira."
+     "who": "theo",
+     "en": "Never have I seen so many peas on one plate!",
+     "pt": "Nunca eu vi tantas ervilhas num prato só!"
     },
     {
-     "who": "ayrton",
-     "en": "It is essential that every party be heard.",
-     "pt": "É essencial que cada parte seja ouvida."
+     "who": "alice",
+     "en": "What a beautiful sentence! Who taught you that?",
+     "pt": "Que frase linda! Quem lhe ensinou isso?"
     },
     {
-     "who": "jose",
-     "en": "Let us not put the cart before the horse. First, the facts.",
-     "pt": "Não coloquemos a carroça na frente dos bois. Primeiro, os fatos."
+     "who": "theo",
+     "en": "You did, Mom. Under no circumstances will I eat them.",
+     "pt": "A senhora, mamãe. Em nenhuma circunstância eu vou comê-las."
     },
     {
-     "who": "ayrton",
-     "en": "Wisely said. We will proceed with prudence.",
-     "pt": "Bem dito. Prosseguiremos com prudência."
+     "who": "lucas",
+     "en": "Not only will you eat them, but you will also thank the cook.",
+     "pt": "Não só você vai comê-las, como também vai agradecer à cozinheira."
+    },
+    {
+     "who": "maite",
+     "en": "I ate Theo's peas!",
+     "pt": "Eu comi as ervilhas do Theo!"
+    },
+    {
+     "who": "theo",
+     "en": "Rarely do I say this, but thank you, Maitê!",
+     "pt": "Raramente eu digo isto, mas obrigado, Maitê!"
     }
    ]
   }
  ],
  "listening": {
-  "title": "Oratória",
+  "title": "Medo de criança",
   "lines": [
    {
-    "who": "ayrton",
-    "en": "Rarely does a nation produce such courage.",
-    "pt": "Raramente uma nação produz tanta coragem."
+    "who": "jose",
+    "en": "I have to speak at Arthur's school tomorrow, and my hands are shaking.",
+    "pt": "Eu tenho que falar na escola do Arthur amanhã, e as minhas mãos estão tremendo."
    },
    {
     "who": "alice",
-    "en": "Not only did they fight bravely, but they also governed wisely.",
-    "pt": "Eles não apenas lutaram com bravura, mas também governaram com sabedoria."
+    "en": "You speak to a hundred workers every week!",
+    "pt": "Você fala com cem funcionários toda semana!"
    },
    {
     "who": "jose",
-    "en": "I propose that the next meeting be held on Monday.",
-    "pt": "Proponho que a próxima reunião seja realizada na segunda-feira."
-   },
-   {
-    "who": "ayrton",
-    "en": "It is essential that every party be heard.",
-    "pt": "É essencial que cada parte seja ouvida."
-   },
-   {
-    "who": "jose",
-    "en": "Let us not put the cart before the horse.",
-    "pt": "Não coloquemos a carroça na frente dos bois."
+    "en": "Workers don't ask why my hair is falling out.",
+    "pt": "Funcionários não perguntam por que o meu cabelo está caindo."
    },
    {
     "who": "alice",
-    "en": "Wisely said. First the facts, then the decision.",
-    "pt": "Bem dito. Primeiro os fatos, depois a decisão."
+    "en": "Then begin like this: “Never have I been so afraid of children.”",
+    "pt": "Então comece assim: “Nunca eu tive tanto medo de crianças.”"
+   },
+   {
+    "who": "jose",
+    "en": "They are going to laugh at me!",
+    "pt": "Eles vão rir de mim!"
+   },
+   {
+    "who": "alice",
+    "en": "Exactly. And only then will they listen.",
+    "pt": "Exatamente. E só então vão escutar."
    }
   ],
   "questions": [
    {
-    "q": "Quando será a próxima reunião?",
+    "q": "Where does José have to speak?",
     "options": [
-     "On Monday",
-     "On Friday",
-     "On Sunday"
+     "At a school",
+     "At the factory",
+     "At a wedding"
     ],
-    "answer": "On Monday",
-    "lang": "en"
+    "answer": "At a school",
+    "lang": "pt"
    },
    {
-    "q": "O que é essencial, segundo Ayrton?",
+    "q": "What is he afraid of?",
     "options": [
-     "Every party be heard",
-     "Everyone agree",
-     "Nobody speak"
+     "The children's questions",
+     "The microphone",
+     "The workers"
     ],
-    "answer": "Every party be heard",
-    "lang": "en"
+    "answer": "The children's questions",
+    "lang": "pt"
    },
    {
-    "q": "Qual expressão José usa?",
+    "q": "Why is it good if the children laugh?",
     "options": [
-     "Put the cart before the horse",
-     "Break the ice",
-     "Hit the road"
+     "Because then they will listen",
+     "Because the school is boring",
+     "Because José will go home"
     ],
-    "answer": "Put the cart before the horse",
-    "lang": "en"
+    "answer": "Because then they will listen",
+    "lang": "pt"
    }
   ]
  },
  "chronicle": {
-  "title": "Situação Real: Oratória: Inversões e Subjuntivo",
-  "icon": "🎭",
-  "intro": "Acompanhe cada cena e escolha a fala certa em cada ponto de parada.",
+  "title": "A Palavra que Ele Trocou",
+  "icon": "🎼",
   "cast": [
-   "ayrton",
    "alice",
-   "jose"
+   "theo",
+   "lucas"
   ],
+  "intro": "Harrow, Inglaterra, 29 de outubro de 1941. O país está em guerra há dois anos. Winston Churchill volta à escola onde estudou para ouvir os alunos cantarem. Alice conta a história.",
   "segments": [
    {
     "lines": [
      {
-      "who": "ayrton",
-      "en": "Rarely does a nation produce such courage.",
-      "pt": "Raramente uma nação produz tanta coragem."
+      "who": "alice",
+      "en": "One of the songs had a new verse in his honor. It spoke of “darker days.”",
+      "pt": "Uma das canções tinha um verso novo em homenagem a ele. Falava de “dias mais escuros”."
      },
+     {
+      "who": "theo",
+      "en": "Because of the war, Mom?",
+      "pt": "Por causa da guerra, mamãe?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What did the new verse talk about?",
+     "options": [
+      "Darker days",
+      "The sea",
+      "The final exams"
+     ],
+     "answer": "Darker days",
+     "lang": "en",
+     "why": "Havia bombas, sirenes e janelas cobertas de preto."
+    }
+   },
+   {
+    "lines": [
      {
       "who": "alice",
-      "en": "Not only did they fight bravely, but they also governed wisely.",
-      "pt": "Eles não apenas lutaram com bravura, mas também governaram com sabedoria."
+      "en": "He was grateful, but one word bothered him. He asked permission to change it.",
+      "pt": "Ele ficou grato, mas uma palavra o incomodava. Pediu licença para trocá-la."
      },
      {
-      "who": "ayrton",
-      "en": "Never have I read a speech so moving.",
-      "pt": "Nunca li um discurso tão comovente."
+      "who": "lucas",
+      "en": "The most powerful man in the country asked a school principal for permission!",
+      "pt": "O homem mais poderoso do país pediu licença a um diretor de escola!"
      }
     ],
     "stop": {
-     "kind": "deduce",
-     "q": "Qual é a próxima fala de Alice?",
+     "kind": "moral",
+     "q": "Que palavra você acha que ele pôs no lugar de “darker”?",
      "options": [
-      "Seldom is truth easy, yet it is always worth defending.",
-      "Wisely said. We will proceed with prudence.",
-      "I propose that the next meeting be held on Monday."
+      "“Sterner”: mais severos",
+      "“Shorter”: mais curtos",
+      "“Sadder”: mais tristes"
      ],
-     "answer": "Seldom is truth easy, yet it is always worth defending.",
-     "lang": "en",
-     "why": "Alice diz: “Seldom is truth easy, yet it is always worth defending.” — Raramente a verdade é fácil, mas ela sempre vale ser defendida."
+     "answer": "“Sterner”: mais severos",
+     "lang": "pt",
+     "why": "“Estes não são dias escuros”, disse ele. “São grandes dias.”"
     }
    },
    {
     "lines": [
      {
-      "who": "jose",
-      "en": "I propose that the meeting be held on Monday.",
-      "pt": "Proponho que a reunião seja realizada na segunda-feira."
+      "who": "theo",
+      "en": "What's the difference between a dark day and a stern day?",
+      "pt": "Qual é a diferença entre um dia escuro e um dia severo?"
      },
      {
-      "who": "ayrton",
-      "en": "It is essential that every party be heard.",
-      "pt": "É essencial que cada parte seja ouvida."
-     },
-     {
-      "who": "jose",
-      "en": "Let us not put the cart before the horse. First, the facts.",
-      "pt": "Não coloquemos a carroça na frente dos bois. Primeiro, os fatos."
+      "who": "lucas",
+      "en": "A dark day makes you sit down. A stern day makes you stand up.",
+      "pt": "Um dia escuro faz você se sentar. Um dia severo faz você ficar de pé."
      }
     ],
     "stop": {
-     "kind": "deduce",
-     "q": "Qual é a próxima fala de Ayrton?",
+     "kind": "complete",
+     "q": "Complete, com força de discurso: “Never ___ one word weighed so much.”",
      "options": [
-      "Seldom is truth easy, yet it is always worth defending.",
-      "I propose that the next meeting be held on Monday.",
-      "Wisely said. We will proceed with prudence."
+      "has",
+      "have",
+      "did"
      ],
-     "answer": "Wisely said. We will proceed with prudence.",
+     "answer": "has",
      "lang": "en",
-     "why": "Ayrton diz: “Wisely said. We will proceed with prudence.” — Bem dito. Prosseguiremos com prudência."
+     "why": "“One word” é singular: “never has one word weighed” = nunca uma palavra pesou."
     }
    },
    {
     "lines": [
-     {
-      "who": "ayrton",
-      "en": "Rarely does a nation produce such courage.",
-      "pt": "Raramente uma nação produz tanta coragem."
-     },
      {
       "who": "alice",
-      "en": "Not only did they fight bravely, but they also governed wisely.",
-      "pt": "Eles não apenas lutaram com bravura, mas também governaram com sabedoria."
-     }
-    ],
-    "stop": {
-     "kind": "deduce",
-     "q": "Qual é a próxima fala de José?",
-     "options": [
-      "Wisely said. We will proceed with prudence.",
-      "I propose that the next meeting be held on Monday.",
-      "Seldom is truth easy, yet it is always worth defending."
-     ],
-     "answer": "I propose that the next meeting be held on Monday.",
-     "lang": "en",
-     "why": "José diz: “I propose that the next meeting be held on Monday.” — Proponho que a próxima reunião seja realizada na segunda-feira."
-    }
-   },
-   {
-    "lines": [
-     {
-      "who": "ayrton",
-      "en": "It is essential that every party be heard.",
-      "pt": "É essencial que cada parte seja ouvida."
+      "en": "And then he told the boys, “Never give in, except to convictions of honor and good sense.”",
+      "pt": "E então ele disse aos meninos: “Nunca cedam, a não ser às convicções da honra e do bom senso.”"
      },
      {
-      "who": "jose",
-      "en": "Let us not put the cart before the horse.",
-      "pt": "Não coloquemos a carroça na frente dos bois."
+      "who": "theo",
+      "en": "Then today wasn't a dark day. It was a stern day!",
+      "pt": "Então hoje não foi um dia escuro. Foi um dia severo!"
      }
     ],
     "stop": {
      "kind": "deduce",
-     "q": "Qual é a próxima fala de Alice?",
+     "q": "What has Theo learned?",
      "options": [
-      "Wisely said. First the facts, then the decision.",
-      "Seldom is truth easy, yet it is always worth defending.",
-      "Wisely said. We will proceed with prudence."
+      "One word can change how we see a day",
+      "Bad days never happen",
+      "Songs should be very long"
      ],
-     "answer": "Wisely said. First the facts, then the decision.",
+     "answer": "One word can change how we see a day",
      "lang": "en",
-     "why": "Alice diz: “Wisely said. First the facts, then the decision.” — Bem dito. Primeiro os fatos, depois a decisão."
+     "why": "Ele tinha ido mal em matemática. Estudou até as oito."
     }
    }
   ]
  },
  "roleplay": {
-  "who": "jose",
-  "ask": "When shall we hold the meeting?",
-  "askPt": "Quando devemos realizar a reunião?",
-  "model": "I suggest that we hold it on Monday.",
-  "modelPt": "Sugiro que a realizemos na segunda-feira.",
+  "who": "alice",
+  "ask": "You are the first speaker tonight. How will you begin?",
+  "askPt": "Você é o primeiro a falar hoje à noite. Como vai começar?",
+  "model": "Never have I seen so many friends in one room.",
+  "modelPt": "Nunca eu vi tantos amigos numa sala só.",
   "accept": [
-   "I suggest that we hold it on Monday.",
-   "I propose that we hold it on Monday."
+   "Never have I seen so many friends in one room.",
+   "I will thank the parents first.",
+   "With a short story, ma'am.",
+   "Rarely do we have a night like this."
+  ],
+  "turns": [
+   {
+    "ask": "Excellent! And if you forget your speech?",
+    "askPt": "Excelente! E se você esquecer o discurso?",
+    "model": "Then I'll smile and tell them the truth.",
+    "modelPt": "Então eu sorrio e digo a verdade a eles.",
+    "accept": [
+     "Then I'll smile and tell them the truth.",
+     "Under no circumstances will I read it.",
+     "I will take a deep breath.",
+     "Only then will they really listen!"
+    ]
+   },
+   {
+    "ask": "Very good. And how will you finish?",
+    "askPt": "Muito bem. E como você vai terminar?",
+    "model": "With one sentence that they can take home.",
+    "modelPt": "Com uma frase que eles possam levar para casa.",
+    "accept": [
+     "With one sentence that they can take home.",
+     "I'll say, “Never give in.”",
+     "With a blessing, ma'am.",
+     "Not only will I thank them, but I'll also sing."
+    ]
+   }
   ]
  },
- "wisdom": "w14",
+ "wisdom": "w132",
  "tips": [
+  "schwa",
   "final_consonant",
-  "w_sound",
   "th_voiced"
  ],
  "pnl": {
-  "identity": "Você é alguém que termina o que começa. É assim que se forma o caráter.",
-  "presupposition": "Quando você concluir o Checkpoint de Honra deste nível, “Oratória: Inversões e Subjuntivo” vai fazer parte do seu inglês de todos os dias.",
+  "identity": "Você é o tipo de pessoa que troca uma palavra e com ela muda o dia.",
+  "presupposition": "Quando um dia pesar, você vai chamá-lo de “stern”, e não de “dark”, e ficar de pé.",
   "futurePacing": [
-   "Feche os olhos por um instante e respire fundo.",
-   "Imagine-se usando o que aprendeu em “Oratória: Inversões e Subjuntivo” numa conversa real, com calma e segurança.",
-   "Ouça a sua própria voz, firme e clara, e veja o respeito no olhar de quem escuta.",
-   "Sinta a satisfação de quem constrói o próprio legado, um nível de cada vez."
+   "Imagine um salão cheio de vozes jovens.",
+   "Um homem idoso escuta de olhos fechados.",
+   "Perceba que uma só palavra, trocada a tempo, acende a luz da sala."
   ]
  },
  "lessons": [
   {
    "slot": 1,
    "type": "fundamento",
-   "title": "Vocabulário: Rarely does a nation",
-   "objective": "Conhecer os novos blocos de expressão do nível, com áudio normal e devagar.",
-   "intro": "Quando você concluir estes 3 minutos, estes novos blocos de expressão já vão soar familiares.",
+   "title": "Nunca eu vi",
+   "objective": "Virar a frase para dar força.",
+   "intro": "Quando você concluir esta lição, uma frase sua vai fazer a sala levantar os olhos.",
    "steps": [
     {
      "kind": "learn",
@@ -378,6 +419,23 @@
      "ref": "c3"
     },
     {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "How do you say “Nunca eu vi tanta coragem” with the force of a speech?",
+     "options": [
+      "Never have I seen such courage.",
+      "Never I have seen such courage.",
+      "Never I saw have such courage."
+     ],
+     "answer": "Never have I seen such courage.",
+     "explain": "Negativo na frente, ordem de pergunta.",
+     "speak": "Never have I seen such courage."
+    },
+    {
      "kind": "learn",
      "ref": "c4"
     },
@@ -386,50 +444,125 @@
      "ref": "c5"
     },
     {
-     "kind": "learn",
-     "ref": "c6"
-    },
-    {
-     "kind": "choose",
-     "ref": "c1",
-     "dir": "en-pt"
-    },
-    {
      "kind": "listen",
-     "ref": "c2"
+     "ref": "c4"
     },
     {
      "kind": "choose",
-     "ref": "c3",
-     "dir": "pt-en"
-    },
-    {
-     "kind": "choose",
-     "ref": "c4",
+     "ref": "c5",
      "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "“I understood only then.” How does a speaker say this on a stage?",
+     "options": [
+      "Only then did I understand.",
+      "Only then I did understood.",
+      "Only then understood I."
+     ],
+     "answer": "Only then did I understand.",
+     "explain": "“Only then did I” + verbo simples.",
+     "speak": "Only then did I understand."
     }
    ]
   },
   {
    "slot": 2,
    "type": "construcao",
-   "title": "Gramática em ação",
-   "objective": "Montar frases do nível e aplicar a gramática em contexto.",
-   "intro": "Quando você montar a última frase, vai perceber como a gramática fica simples na prática.",
+   "title": "Só então eu entendi",
+   "objective": "Contar uma virada com peso.",
+   "intro": "Quando for contar o momento decisivo, a frase vai virar junto com a história.",
    "steps": [
     {
      "kind": "note",
-     "title": "Gramática do nível",
-     "body": "Inversões enfáticas, subjuntivo formal, expressões idiomáticas cultas e retórica persuasiva.\nObserve como as frases abaixo aplicam isso:",
+     "title": "Virar a frase para dar força",
+     "body": "Ponha o negativo na frente, e a frase toma a ordem de pergunta: Never have I seen…\nCom “did”, o verbo volta à forma simples: Only then did I understand.\nFunciona com never, rarely, little, only then, not only, at no time.\nIt is essential that + verbo simples, até com he: that he wear a helmet.",
      "examples": [
-      "d1.0",
-      "d2.0"
+      "s1",
+      "s4",
+      "s5"
      ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
     },
     {
      "kind": "learn",
      "ref": "c7"
     },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "have",
+     "options": [
+      "have",
+      "has",
+      "am"
+     ],
+     "explain": "“Never have I seen” = nunca eu vi. A ordem é de pergunta."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "did",
+     "options": [
+      "did",
+      "was",
+      "had"
+     ],
+     "explain": "“Only then did I” + verbo simples."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "do",
+     "options": [
+      "do",
+      "does",
+      "are"
+     ],
+     "explain": "“Rarely do we” + verbo simples."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s2",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Medo de criança",
+   "objective": "Entender uma conversa inteira só pelo ouvido.",
+   "intro": "Quando você ouvir a conversa pela segunda vez, vai entender muito mais do que imagina.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s8"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O manifesto das ervilhas",
+   "objective": "Acompanhar o diálogo e responder no momento certo.",
+   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
+   "dialogue": "d1",
+   "steps": [
     {
      "kind": "learn",
      "ref": "c8"
@@ -443,115 +576,57 @@
      "ref": "c10"
     },
     {
-     "kind": "learn",
-     "ref": "c11"
-    },
-    {
-     "kind": "learn",
-     "ref": "c12"
-    },
-    {
-     "kind": "bank",
-     "ref": "d1.0",
-     "dir": "pt-en"
+     "kind": "next",
+     "ref": "d1.2"
     },
     {
      "kind": "bank",
      "ref": "d1.1",
-     "dir": "en-pt"
-    },
-    {
-     "kind": "bank",
-     "ref": "d2.0",
-     "dir": "pt-en"
-    }
-   ]
-  },
-  {
-   "slot": 3,
-   "type": "escuta",
-   "title": "Estação de Escuta: Oratória",
-   "objective": "Entender a conversa só pelo ouvido e captar os detalhes.",
-   "intro": "Quando você ouvir o diálogo pela segunda vez, vai entender muito mais do que imagina.",
-   "steps": [
-    {
-     "kind": "questions"
-    },
-    {
-     "kind": "dictation",
-     "ref": "l.0"
-    },
-    {
-     "kind": "dictation",
-     "ref": "l.3"
-    }
-   ]
-  },
-  {
-   "slot": 4,
-   "type": "dialogo",
-   "title": "Diálogo: Let us not rush",
-   "objective": "Acompanhar a conversa da família e prever a próxima fala.",
-   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
-   "steps": [
-    {
-     "kind": "next",
-     "ref": "d2.1"
-    },
-    {
-     "kind": "next",
-     "ref": "d2.3"
-    },
-    {
-     "kind": "bank",
-     "ref": "d2.2",
      "dir": "pt-en"
     },
     {
      "kind": "listen",
-     "ref": "d2.0"
-    },
-    {
-     "kind": "choose",
-     "ref": "c7",
-     "dir": "en-pt"
+     "ref": "d1.0"
     },
     {
      "kind": "choose",
      "ref": "c8",
      "dir": "pt-en"
     }
-   ],
-   "dialogue": "d2"
+   ]
   },
   {
    "slot": 5,
    "type": "fala",
    "title": "Fale com clareza",
-   "objective": "Falar com precisão, palavra por palavra.",
+   "objective": "Falar com clareza, palavra por palavra, e conversar em inglês.",
    "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
    "steps": [
     {
      "kind": "note",
-     "title": "Micro-dica: Consoante final seca",
-     "body": "Ouça cada frase devagar (🐢) antes de falar. Toque nas palavras douradas ou vermelhas do resultado para ver a dica certa para você.",
-     "tip": "final_consonant"
+     "title": "Micro-dica de pronúncia",
+     "body": "Em “Never have I seen”, só duas palavras carregam a força: NEVER e SEEN. O “have I” passa leve, quase sem vogal.",
+     "tip": "schwa"
     },
     {
      "kind": "speak",
-     "ref": "c4"
+     "ref": "c1"
     },
     {
      "kind": "speak",
-     "ref": "d1.2"
+     "ref": "s3"
     },
     {
      "kind": "speak",
-     "ref": "d2.3"
+     "ref": "s4"
     },
     {
      "kind": "speak",
-     "ref": "l.5"
+     "ref": "s5"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
     },
     {
      "kind": "roleplay"
@@ -561,33 +636,38 @@
   {
    "slot": 6,
    "type": "escrita",
-   "title": "Escrita e tradução",
-   "objective": "Traduzir com cada vez menos dicas.",
-   "intro": "Quando você escrever a última frase sem dicas, vai saber que este conteúdo já é seu.",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
    "steps": [
     {
      "kind": "bank",
-     "ref": "d1.2",
+     "ref": "s10",
      "dir": "pt-en"
     },
     {
      "kind": "bank",
-     "ref": "d2.1",
+     "ref": "s5",
      "dir": "en-pt"
     },
     {
      "kind": "write",
-     "ref": "l.4",
+     "ref": "s9",
      "hint": "first"
     },
     {
      "kind": "write",
-     "ref": "d1.3",
+     "ref": "s7",
      "hint": "first"
     },
     {
      "kind": "write",
-     "ref": "l.2",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
      "hint": "none"
     }
    ]
@@ -596,8 +676,8 @@
    "slot": 7,
    "type": "intercalacao",
    "title": "Tudo junto",
-   "objective": "Misturar o tema atual com conteúdos de níveis anteriores.",
-   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
    "steps": [
     {
      "kind": "interleave",
@@ -608,16 +688,16 @@
   {
    "slot": 8,
    "type": "cronica",
-   "title": "Situação Real: Oratória: Inversões e Subjuntivo",
-   "objective": "Viver a cena e escolher a fala ou a atitude certa em cada parada.",
-   "intro": "Quando chegar cada ponto de parada, você vai escolher como alguém que pensa antes de agir.",
+   "title": "A Palavra que Ele Trocou",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
    "steps": []
   },
   {
    "slot": 9,
    "type": "revisao",
    "title": "Revisão cirúrgica",
-   "objective": "Reforçar o que está mais perto de ser esquecido.",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
    "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
    "steps": [
     {
@@ -638,34 +718,48 @@
      "ref": "c3"
     },
     {
-     "kind": "question",
-     "index": 1
+     "kind": "context",
+     "q": "When is the best time to use this inversion?",
+     "options": [
+      "In a speech, to give force to an idea",
+      "When you order a pizza",
+      "When you call your dog"
+     ],
+     "answer": "In a speech, to give force to an idea",
+     "explain": "Inversão é sal grosso: pouco, e na hora certa.",
+     "speak": "In a speech, to give force to an idea"
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "circumstances",
+     "options": [
+      "circumstances",
+      "circles",
+      "consequences"
+     ],
+     "explain": "“Under no circumstances” = em nenhuma circunstância."
     },
     {
      "kind": "dictation",
-     "ref": "l.1"
+     "ref": "s9"
     },
     {
      "kind": "bank",
-     "ref": "d1.0",
+     "ref": "s2",
      "dir": "pt-en"
     },
     {
      "kind": "write",
-     "ref": "d1.0",
+     "ref": "s8",
      "hint": "none"
     },
     {
      "kind": "speak",
-     "ref": "d1.0"
+     "ref": "s10"
     },
     {
      "kind": "roleplay"
-    },
-    {
-     "kind": "choose",
-     "ref": "c11",
-     "dir": "en-pt"
     }
    ]
   }

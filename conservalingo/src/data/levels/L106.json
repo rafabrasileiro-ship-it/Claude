@@ -1,0 +1,767 @@
+{
+ "id": "L106",
+ "number": 106,
+ "origin": "autoral",
+ "title": "G. K. Chesterton",
+ "grammar": "Paradoxo e contraste: not because … but because; not so much A as B; the other way around.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Not because",
+   "pt": "Não porque"
+  },
+  {
+   "id": "c2",
+   "en": "Not so much",
+   "pt": "Não tanto"
+  },
+  {
+   "id": "c3",
+   "en": "Common sense",
+   "pt": "O bom senso"
+  },
+  {
+   "id": "c4",
+   "en": "With a straight face",
+   "pt": "Com a cara séria"
+  },
+  {
+   "id": "c5",
+   "en": "Make fun of",
+   "pt": "Zombar de"
+  },
+  {
+   "id": "c6",
+   "en": "A sense of wonder",
+   "pt": "A capacidade de se maravilhar"
+  },
+  {
+   "id": "c7",
+   "en": "Get lost in thought",
+   "pt": "Perder-se em pensamentos"
+  },
+  {
+   "id": "c8",
+   "en": "Upside down",
+   "pt": "De cabeça para baixo"
+  },
+  {
+   "id": "c9",
+   "en": "The other way around",
+   "pt": "O contrário"
+  },
+  {
+   "id": "c10",
+   "en": "Opponents, not enemies",
+   "pt": "Adversários, não inimigos"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "beto",
+   "en": "He laughed not because life was easy but because he was grateful.",
+   "pt": "Ele ria não porque a vida fosse fácil, mas porque era grato."
+  },
+  {
+   "id": "s2",
+   "who": "clara",
+   "en": "I'm not so much tired as hungry.",
+   "pt": "Eu não estou tanto cansada; estou é com fome."
+  },
+  {
+   "id": "s3",
+   "who": "beto",
+   "en": "Common sense would solve half of our problems.",
+   "pt": "O bom senso resolveria metade dos nossos problemas."
+  },
+  {
+   "id": "s4",
+   "who": "clara",
+   "en": "He told that silly joke with a straight face.",
+   "pt": "Ele contou aquela piada boba com a cara séria."
+  },
+  {
+   "id": "s5",
+   "who": "clara",
+   "en": "Never make fun of someone who is trying.",
+   "pt": "Nunca zombe de alguém que está tentando."
+  },
+  {
+   "id": "s6",
+   "who": "beto",
+   "en": "Children look at a puddle with a sense of wonder.",
+   "pt": "As crianças olham para uma poça maravilhadas."
+  },
+  {
+   "id": "s7",
+   "who": "beto",
+   "en": "I often get lost in thought and miss my stop.",
+   "pt": "Eu vivo me perdendo em pensamentos e passo do meu ponto."
+  },
+  {
+   "id": "s8",
+   "who": "beto",
+   "en": "Look at the world upside down, and it becomes new again.",
+   "pt": "Olhe o mundo de cabeça para baixo, e ele volta a ser novo."
+  },
+  {
+   "id": "s9",
+   "who": "gael",
+   "en": "You don't own the cat. It's the other way around!",
+   "pt": "Você não é dono do gato. É o contrário!"
+  },
+  {
+   "id": "s10",
+   "who": "beto",
+   "en": "We argue every week, but we are opponents, not enemies.",
+   "pt": "Nós discutimos toda semana, mas somos adversários, não inimigos."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O dono da poltrona",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "gael",
+     "en": "Dad, the neighbor's cat is in your chair again!",
+     "pt": "Papai, o gato do vizinho está na sua poltrona de novo!"
+    },
+    {
+     "who": "beto",
+     "en": "Don't worry. I let him use it now and then.",
+     "pt": "Não se preocupe. Eu deixo que ele use de vez em quando."
+    },
+    {
+     "who": "clara",
+     "en": "I believe it's the other way around, my love.",
+     "pt": "Eu acho que é o contrário, meu amor."
+    },
+    {
+     "who": "beto",
+     "en": "Excuse me, sir. May I have my seat back?",
+     "pt": "Com licença, senhor. Posso ter o meu lugar de volta?"
+    },
+    {
+     "who": "laura",
+     "en": "He said no!",
+     "pt": "Ele disse não!"
+    },
+    {
+     "who": "beto",
+     "en": "Very well. I'll read standing up.",
+     "pt": "Muito bem. Eu leio em pé."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O magro e o gordo",
+  "lines": [
+   {
+    "who": "beto",
+    "en": "Chesterton was huge, and his friend Shaw was as thin as a pencil.",
+    "pt": "Chesterton era enorme, e o amigo dele, Shaw, era fino como um lápis."
+   },
+   {
+    "who": "clara",
+    "en": "And they disagreed about everything, didn't they?",
+    "pt": "E eles discordavam de tudo, não é?"
+   },
+   {
+    "who": "beto",
+    "en": "Everything. They say that Chesterton told him, “People will think there is no food in England.”",
+    "pt": "De tudo. Conta-se que Chesterton lhe disse: “Vão pensar que não há comida na Inglaterra.”"
+   },
+   {
+    "who": "clara",
+    "en": "And what did Shaw answer?",
+    "pt": "E o que Shaw respondeu?"
+   },
+   {
+    "who": "beto",
+    "en": "“And when they see you, they will know why!”",
+    "pt": "“E, quando virem você, vão saber por quê!”"
+   },
+   {
+    "who": "clara",
+    "en": "Opponents, not enemies. I'm sure they had dinner together after that.",
+    "pt": "Adversários, não inimigos. Aposto que eles jantaram juntos depois disso."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What did Shaw look like?",
+    "options": [
+     "He was very thin",
+     "He was huge",
+     "He was very short"
+    ],
+    "answer": "He was very thin",
+    "lang": "pt"
+   },
+   {
+    "q": "What did the two friends disagree about?",
+    "options": [
+     "Everything",
+     "Only food",
+     "Nothing"
+    ],
+    "answer": "Everything",
+    "lang": "pt"
+   },
+   {
+    "q": "What does Shaw's answer mean?",
+    "options": [
+     "Chesterton has eaten it all",
+     "England is a poor country",
+     "Dinner is late"
+    ],
+    "answer": "Chesterton has eaten it all",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "Onde Eu Deveria Estar?",
+  "icon": "📨",
+  "cast": [
+   "beto",
+   "gael",
+   "clara"
+  ],
+  "intro": "Conta-se que Chesterton, o escritor mais distraído da Inglaterra, vivia perdendo trens, chapéus e compromissos. A esposa, Frances, já não se espantava com nada.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "One day, he got off a train, lost in thought, and forgot why he was there.",
+      "pt": "Um dia, ele desceu de um trem, perdido em pensamentos, e esqueceu por que estava ali."
+     },
+     {
+      "who": "gael",
+      "en": "He didn't know where he was going?",
+      "pt": "Ele não sabia para onde estava indo?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What had Chesterton forgotten?",
+     "options": [
+      "Where he had to be",
+      "His wife's name",
+      "How to write"
+     ],
+     "answer": "Where he had to be",
+     "lang": "en",
+     "why": "Uma plataforma, um chapéu torto e nenhuma ideia do compromisso."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "So he sent a telegram to his wife.",
+      "pt": "Então ele mandou um telegrama para a esposa."
+     },
+     {
+      "who": "clara",
+      "en": "“Am in Market Harborough. Where ought I to be?”",
+      "pt": "“Estou em Market Harborough. Onde eu deveria estar?”"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que você acha que ela respondeu?",
+     "options": [
+      "Uma palavra só: “Casa.”",
+      "Um mapa de três páginas",
+      "Que ele comprasse um relógio"
+     ],
+     "answer": "Uma palavra só: “Casa.”",
+     "lang": "pt",
+     "why": "“Home.” Uma palavra, e o mundo voltou ao lugar."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gael",
+      "en": "But that wasn't the right answer, was it?",
+      "pt": "Mas essa não era a resposta certa, era?"
+     },
+     {
+      "who": "beto",
+      "en": "It was the best one. It was easier to bring him home and start all over again.",
+      "pt": "Era a melhor. Era mais fácil trazê-lo para casa e começar tudo de novo."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete: “She smiled not because he was silly ___ because she loved him.”",
+     "options": [
+      "but",
+      "and",
+      "or"
+     ],
+     "answer": "but",
+     "lang": "en",
+     "why": "“Not because … but because” = não porque …, mas porque."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "clara",
+      "en": "When you get lost, first go back to the place where you are loved.",
+      "pt": "Quando você se perder, volte primeiro ao lugar onde é amado."
+     },
+     {
+      "who": "beto",
+      "en": "By the way, where ought I to be right now?",
+      "pt": "A propósito, onde eu deveria estar agora?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Clara laughs. What does she answer?",
+     "options": [
+      "Right here, at home",
+      "In Market Harborough",
+      "At the train station"
+     ],
+     "answer": "Right here, at home",
+     "lang": "en",
+     "why": "A reunião de Beto tinha sido ontem."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "beto",
+  "ask": "I believe that the old ways were always better. Do you agree?",
+  "askPt": "Eu acredito que os costumes antigos eram sempre melhores. Você concorda?",
+  "model": "Not always, sir. But they deserve a vote.",
+  "modelPt": "Nem sempre, senhor. Mas eles merecem um voto.",
+  "accept": [
+   "Not always, sir. But they deserve a vote.",
+   "I'm afraid I disagree.",
+   "Some of them, yes.",
+   "It isn't so much age as wisdom that matters."
+  ],
+  "turns": [
+   {
+    "ask": "Well said! And does it bother you that we disagree?",
+    "askPt": "Bem dito! E incomoda você que nós discordemos?",
+    "model": "Not at all. We are opponents, not enemies.",
+    "modelPt": "De jeito nenhum. Nós somos adversários, não inimigos.",
+    "accept": [
+     "Not at all. We are opponents, not enemies.",
+     "It's the other way around. I enjoy it!",
+     "Not so much, sir.",
+     "It makes dinner more interesting."
+    ]
+   },
+   {
+    "ask": "Then stay for dinner! What should we argue about next?",
+    "askPt": "Então fique para o jantar! Sobre o que vamos discutir agora?",
+    "model": "About who washes the dishes, sir.",
+    "modelPt": "Sobre quem lava a louça, senhor.",
+    "accept": [
+     "About who washes the dishes, sir.",
+     "About common sense.",
+     "Anything, as long as we laugh.",
+     "About books. I brought three."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w16",
+ "tips": [
+  "w_sound",
+  "th_voiceless",
+  "s_cluster"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que discorda sorrindo e fica para o jantar.",
+  "presupposition": "Quando se sentir perdido, uma palavra curta vai lhe mostrar a direção: “Home.”",
+  "futurePacing": [
+   "Imagine uma estação de trem vazia, no fim da tarde.",
+   "Alguém lhe entrega um papel dobrado.",
+   "Perceba o que acontece no seu peito ao ler uma palavra só."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "O mundo de cabeça para baixo",
+   "objective": "Dizer o óbvio de um jeito novo.",
+   "intro": "Quando você concluir esta lição, as suas opiniões em inglês vão chegar com um sorriso.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Today your son is teaching you math. Isn't it usually different? What do you say?",
+     "options": [
+      "Usually, it's the other way around.",
+      "Usually, it's around the corner.",
+      "Usually, it's made of math."
+     ],
+     "answer": "Usually, it's the other way around.",
+     "explain": "“The other way around” = o contrário.",
+     "speak": "Usually, it's the other way around."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "A friend tells a silly story and doesn't laugh at all. How does he tell it?",
+     "options": [
+      "With a straight face",
+      "With a heavy burden",
+      "With a loud laugh"
+     ],
+     "answer": "With a straight face",
+     "explain": "“With a straight face” = com a cara séria.",
+     "speak": "With a straight face"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Adversários, não inimigos",
+   "objective": "Discordar sem perder o amigo.",
+   "intro": "Quando alguém pensar o contrário de você, a conversa vai render mais.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Pensar às avessas",
+     "body": "not because … but because = não porque …, mas porque.\nnot so much A as B = menos A do que B: He isn't so much rude as shy.\nthe other way around = o contrário.\nChesterton amava o paradoxo: uma frase que parece errada até você olhar de novo.",
+     "examples": [
+      "s1",
+      "s4",
+      "s6"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "not",
+     "options": [
+      "not",
+      "no",
+      "nor"
+     ],
+     "explain": "“Not because … but because” = não porque …, mas porque."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "straight",
+     "options": [
+      "straight",
+      "street",
+      "strength"
+     ],
+     "explain": "“With a straight face” = com a cara séria, sem rir."
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "wonder",
+     "options": [
+      "wonder",
+      "wander",
+      "winter"
+     ],
+     "explain": "“A sense of wonder” = capacidade de se maravilhar. “Wander” é andar sem rumo."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s1",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O magro e o gordo",
+   "objective": "Reconhecer no ouvido as expressões que você já viu.",
+   "intro": "Quando a primeira frase conhecida aparecer, o resto da conversa vai se abrir para você.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O dono da poltrona",
+   "objective": "Entrar na conversa e montar as falas principais.",
+   "intro": "Quando as palavras surgirem uma a uma, deixe a melodia da frase guiar você.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Treinar os sons difíceis e manter uma conversa curta.",
+   "intro": "Quando a boca aprender o caminho, a frase vai sair inteira, sem esforço.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Wonder” começa com os lábios em bico: “UÂN-dâr”. Se a vogal abrir para “ó”, vira “wander”, vagar.",
+     "tip": "w_sound"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "Onde Eu Deveria Estar?",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Two men argue every Monday and have dinner together every Friday. What are they?",
+     "options": [
+      "Opponents, not enemies",
+      "Enemies, not opponents",
+      "Two strangers"
+     ],
+     "answer": "Opponents, not enemies",
+     "explain": "“Opponents, not enemies” = adversários, não inimigos.",
+     "speak": "Opponents, not enemies"
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "around",
+     "options": [
+      "around",
+      "along",
+      "away"
+     ],
+     "explain": "“The other way around” = o contrário."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s8"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

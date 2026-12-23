@@ -1,0 +1,767 @@
+{
+ "id": "L123",
+ "number": 123,
+ "origin": "autoral",
+ "title": "Diplomacia Comercial",
+ "grammar": "Preferência com elegância: I would rather wait; I would rather you called me (passado que é cortesia).",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "I would rather you",
+   "pt": "Eu preferiria que você"
+  },
+  {
+   "id": "c2",
+   "en": "Bridge the gap",
+   "pt": "Diminuir a distância"
+  },
+  {
+   "id": "c3",
+   "en": "A trade agreement",
+   "pt": "Um acordo comercial"
+  },
+  {
+   "id": "c4",
+   "en": "Open new markets",
+   "pt": "Abrir novos mercados"
+  },
+  {
+   "id": "c5",
+   "en": "A warm welcome",
+   "pt": "Uma calorosa recepção"
+  },
+  {
+   "id": "c6",
+   "en": "Cultural differences",
+   "pt": "Diferenças culturais"
+  },
+  {
+   "id": "c7",
+   "en": "When in Rome",
+   "pt": "Em Roma, como os romanos"
+  },
+  {
+   "id": "c8",
+   "en": "On equal terms",
+   "pt": "Em pé de igualdade"
+  },
+  {
+   "id": "c9",
+   "en": "Smooth things over",
+   "pt": "Apaziguar os ânimos"
+  },
+  {
+   "id": "c10",
+   "en": "Go out of your way",
+   "pt": "Fazer um esforço especial"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "flavia",
+   "en": "I would rather you told me the truth now.",
+   "pt": "Eu preferiria que você me dissesse a verdade agora."
+  },
+  {
+   "id": "s2",
+   "who": "beatriz",
+   "en": "A shared meal can bridge the gap between two cultures.",
+   "pt": "Uma refeição partilhada pode diminuir a distância entre duas culturas."
+  },
+  {
+   "id": "s3",
+   "who": "rafael",
+   "en": "The two countries have signed a trade agreement about corn.",
+   "pt": "Os dois países assinaram um acordo comercial sobre milho."
+  },
+  {
+   "id": "s4",
+   "who": "jose",
+   "en": "Our chairs helped us open new markets in Asia.",
+   "pt": "As nossas cadeiras nos ajudaram a abrir novos mercados na Ásia."
+  },
+  {
+   "id": "s5",
+   "who": "flavia",
+   "en": "They gave us a warm welcome at the airport.",
+   "pt": "Eles nos deram uma calorosa recepção no aeroporto."
+  },
+  {
+   "id": "s6",
+   "who": "beatriz",
+   "en": "Respect cultural differences, but keep your values.",
+   "pt": "Respeite as diferenças culturais, mas conserve os seus valores."
+  },
+  {
+   "id": "s7",
+   "who": "jose",
+   "en": "I ate with my hands. When in Rome, do as the Romans do.",
+   "pt": "Eu comi com as mãos. Em Roma, faça como os romanos."
+  },
+  {
+   "id": "s8",
+   "who": "rafael",
+   "en": "Small farmers want to trade on equal terms.",
+   "pt": "Os pequenos agricultores querem negociar em pé de igualdade."
+  },
+  {
+   "id": "s9",
+   "who": "beatriz",
+   "en": "Your flowers helped to smooth things over.",
+   "pt": "As suas flores ajudaram a apaziguar os ânimos."
+  },
+  {
+   "id": "s10",
+   "who": "flavia",
+   "en": "Go out of your way to learn their names.",
+   "pt": "Faça um esforço especial para aprender o nome deles."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "A meia do papai",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "jose",
+     "en": "In their country, guests take off their shoes at the door.",
+     "pt": "No país deles, as visitas tiram os sapatos na porta."
+    },
+    {
+     "who": "beatriz",
+     "en": "When in Rome, my love! What did you do?",
+     "pt": "Em Roma, como os romanos, meu amor! O que você fez?"
+    },
+    {
+     "who": "jose",
+     "en": "I took them off, and everybody saw my big toe.",
+     "pt": "Eu tirei, e todo mundo viu o meu dedão."
+    },
+    {
+     "who": "cecilia",
+     "en": "Daddy's sock has a window!",
+     "pt": "A meia do papai tem uma janela!"
+    },
+    {
+     "who": "arthur",
+     "en": "Did you lose the contract, Dad?",
+     "pt": "O senhor perdeu o contrato, papai?"
+    },
+    {
+     "who": "jose",
+     "en": "No. They gave me new socks, and then they signed it!",
+     "pt": "Não. Eles me deram meias novas e depois assinaram!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Mangas do outro lado do mundo",
+  "lines": [
+   {
+    "who": "rafael",
+    "en": "Your phone rang at four in the morning.",
+    "pt": "O seu telefone tocou às quatro da manhã."
+   },
+   {
+    "who": "flavia",
+    "en": "I know. It was good news from a faraway country.",
+    "pt": "Eu sei. Era uma boa notícia de um país distante."
+   },
+   {
+    "who": "rafael",
+    "en": "Did the mangoes arrive?",
+    "pt": "As mangas chegaram?"
+   },
+   {
+    "who": "flavia",
+    "en": "Yes! They sent me a picture of a school full of children eating them.",
+    "pt": "Chegaram! Eles me mandaram a foto de uma escola cheia de crianças comendo."
+   },
+   {
+    "who": "rafael",
+    "en": "Our mangoes, from our trees!",
+    "pt": "As nossas mangas, das nossas árvores!"
+   },
+   {
+    "who": "flavia",
+    "en": "Wake up Noah. He watered those trees all summer.",
+    "pt": "Acorde o Noah. Ele regou aquelas árvores o verão inteiro."
+   }
+  ],
+  "questions": [
+   {
+    "q": "When did the phone ring?",
+    "options": [
+     "At four in the morning",
+     "At noon",
+     "During dinner"
+    ],
+    "answer": "At four in the morning",
+    "lang": "pt"
+   },
+   {
+    "q": "What arrived safely?",
+    "options": [
+     "The mangoes",
+     "The chairs",
+     "The children"
+    ],
+    "answer": "The mangoes",
+    "lang": "pt"
+   },
+   {
+    "q": "Why does Flávia want to wake up Noah?",
+    "options": [
+     "He helped to grow the mangoes",
+     "He is late for school",
+     "He has a phone call"
+    ],
+    "answer": "He helped to grow the mangoes",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Homem que Vendeu Gelo no Calor",
+  "icon": "🧊",
+  "cast": [
+   "flavia",
+   "noah",
+   "rafael"
+  ],
+  "intro": "Boston, 1806. Frederic Tudor tem vinte e dois anos e uma ideia: cortar o gelo dos lagos e vendê-lo em países onde nunca se viu inverno. Os jornais riem dele. Flávia conta a história.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "flavia",
+      "en": "The first ship arrived with ice, but nobody there knew what to do with it.",
+      "pt": "O primeiro navio chegou com gelo, mas ninguém lá sabia o que fazer com ele."
+     },
+     {
+      "who": "noah",
+      "en": "You put it in your juice!",
+      "pt": "A gente põe no suco!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What was the problem with the first trip?",
+     "options": [
+      "People didn't know how to use ice",
+      "The ship got lost",
+      "The juice was too sweet"
+     ],
+     "answer": "People didn't know how to use ice",
+     "lang": "en",
+     "why": "O gelo derreteu no porto. Ele voltou quase sem nada, e não desistiu."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "rafael",
+      "en": "So he taught them to make cold drinks and to keep food fresh.",
+      "pt": "Então ele ensinou a fazer bebidas geladas e a conservar a comida fresca."
+     },
+     {
+      "who": "flavia",
+      "en": "And he learned to cover the ice with sawdust, so that it wouldn't melt.",
+      "pt": "E aprendeu a cobrir o gelo com serragem, para que não derretesse."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Em 1833, ele mandou um navio para a Índia: quatro meses de mar, cruzando duas vezes o calor do equador. O que você acha que chegou lá?",
+     "options": [
+      "Boa parte do gelo, ainda congelada",
+      "Só água",
+      "Um navio cheio de peixes"
+     ],
+     "answer": "Boa parte do gelo, ainda congelada",
+     "lang": "pt",
+     "why": "A Índia bebeu água gelada de um lago de Boston."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "noah",
+      "en": "Ice from a lake, on the other side of the world!",
+      "pt": "Gelo de um lago, do outro lado do mundo!"
+     },
+     {
+      "who": "rafael",
+      "en": "A lake, a ship, and some sawdust can bridge the gap between two worlds.",
+      "pt": "Um lago, um navio e um pouco de serragem podem diminuir a distância entre dois mundos."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete, como um bom vendedor diria ao primeiro cliente: “I would rather you ___ it before you buy it.”",
+     "options": [
+      "tasted",
+      "taste",
+      "tasting"
+     ],
+     "answer": "tasted",
+     "lang": "en",
+     "why": "“I would rather you” + passado = eu preferiria que você provasse."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "flavia",
+      "en": "In 1834, one of his ships came to Rio de Janeiro, full of ice and apples.",
+      "pt": "Em 1834, um dos navios dele chegou ao Rio de Janeiro, cheio de gelo e de maçãs."
+     },
+     {
+      "who": "noah",
+      "en": "So he sent winter to Brazil!",
+      "pt": "Então ele mandou o inverno para o Brasil!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What did the ship bring to Rio?",
+     "options": [
+      "Ice and apples",
+      "Snow boots",
+      "Cold soup"
+     ],
+     "answer": "Ice and apples",
+     "lang": "en",
+     "why": "Como água fresca para quem tem sede, assim é a boa notícia que vem de terra distante."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "flavia",
+  "ask": "Welcome to our farm! How was your trip?",
+  "askPt": "Bem-vindo à nossa fazenda! Como foi a viagem?",
+  "model": "Long, but you have given us a warm welcome.",
+  "modelPt": "Longa, mas vocês nos deram uma calorosa recepção.",
+  "accept": [
+   "Long, but you have given us a warm welcome.",
+   "Very good, thank you. What a beautiful place!",
+   "We slept on the plane, ma'am.",
+   "I brought you some tea from my country."
+  ],
+  "turns": [
+   {
+    "ask": "Thank you! Would you like to see the numbers first or have lunch?",
+    "askPt": "Obrigada! Você gostaria de ver os números primeiro ou de almoçar?",
+    "model": "Lunch first. When in Rome!",
+    "modelPt": "Almoçar primeiro. Em Roma, como os romanos!",
+    "accept": [
+     "Lunch first. When in Rome!",
+     "I would rather you showed me the trees.",
+     "A shared meal can bridge the gap.",
+     "As you wish. I'm your guest."
+    ]
+   },
+   {
+    "ask": "Wonderful. And what are you hoping to take home?",
+    "askPt": "Que maravilha. E o que você espera levar para casa?",
+    "model": "A trade agreement on equal terms.",
+    "modelPt": "Um acordo comercial em pé de igualdade.",
+    "accept": [
+     "A trade agreement on equal terms.",
+     "Good news for my company, ma'am.",
+     "A new friendship and some mangoes.",
+     "New markets for both of us."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w139",
+ "tips": [
+  "ae_sound",
+  "th_voiced",
+  "r_sound"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que entra na casa dos outros com os sapatos na mão.",
+  "presupposition": "Quando estiver em terra estranha, você vai olhar primeiro como os outros fazem.",
+  "futurePacing": [
+   "Imagine um copo de água gelada numa tarde de quarenta graus.",
+   "O gelo veio de um lago, do outro lado do mundo.",
+   "Perceba até onde uma boa ideia consegue viajar sem derreter."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Eu preferiria que você",
+   "objective": "Pedir com elegância.",
+   "intro": "Quando você concluir esta lição, um pedido seu vai soar como um convite.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Your partner calls you at midnight. You prefer mornings. What do you say?",
+     "options": [
+      "I would rather you called me in the morning.",
+      "I would rather you will call in the morning.",
+      "I rather you calling in the morning."
+     ],
+     "answer": "I would rather you called me in the morning.",
+     "explain": "“I would rather you” + passado = eu preferiria que você.",
+     "speak": "I would rather you called me in the morning."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "You are a guest in a country where people take off their shoes at the door. What do you do?",
+     "options": [
+      "I take off my shoes. When in Rome!",
+      "I keep my boots on.",
+      "I ask them to wear boots, too."
+     ],
+     "answer": "I take off my shoes. When in Rome!",
+     "explain": "“When in Rome, do as the Romans do.”",
+     "speak": "I take off my shoes. When in Rome!"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Em Roma, como os romanos",
+   "objective": "Entrar na casa dos outros com respeito.",
+   "intro": "Quando estiver longe de casa, você vai saber onde deixar os sapatos.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Preferir com elegância",
+     "body": "I would rather + verbo: I would rather wait = eu preferiria esperar.\nI would rather you + passado: I would rather you called me = eu preferiria que você me ligasse.\nO passado, aqui, não fala de ontem: é distância, e distância é cortesia.\nrather than = em vez de.",
+     "examples": [
+      "s1",
+      "s2",
+      "s5"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "told",
+     "options": [
+      "told",
+      "tell",
+      "telling"
+     ],
+     "explain": "“I would rather you” + verbo no passado."
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "bridge",
+     "options": [
+      "bridge",
+      "bride",
+      "bright"
+     ],
+     "explain": "“Bridge the gap” = diminuir a distância. “Bride” é noiva!"
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "welcome",
+     "options": [
+      "welcome",
+      "income",
+      "outcome"
+     ],
+     "explain": "“A warm welcome” = uma calorosa recepção."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Mangas do outro lado do mundo",
+   "objective": "Achar os detalhes importantes sem ler nada.",
+   "intro": "Quando você fechar os olhos e ouvir, vai perceber que já separa cada palavra.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s6"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s8"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "A meia do papai",
+   "objective": "Usar as novas expressões dentro de um diálogo real.",
+   "intro": "Quando você chegar à última fala, estas pessoas já vão parecer vizinhas suas.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Dizer as frases do nível em voz alta, sem ler por letras.",
+   "intro": "Quando você imitar a música da frase, e não só as palavras, vai soar muito mais natural.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "Nos Estados Unidos, “rather” tem a boca bem aberta: “RÆ-dhâr”. No meio, a língua passa entre os dentes.",
+     "tip": "ae_sound"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s2",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Homem que Vendeu Gelo no Calor",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Two partners had an argument. Someone brings coffee and asks about their children. What is this person doing?",
+     "options": [
+      "Smoothing things over",
+      "Opening new markets",
+      "Signing a trade agreement"
+     ],
+     "answer": "Smoothing things over",
+     "explain": "“Smooth things over” = apaziguar os ânimos.",
+     "speak": "Smoothing things over"
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "terms",
+     "options": [
+      "terms",
+      "turns",
+      "teams"
+     ],
+     "explain": "“On equal terms” = em pé de igualdade."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    },
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

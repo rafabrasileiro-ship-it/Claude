@@ -1,0 +1,767 @@
+{
+ "id": "L122",
+ "number": 122,
+ "origin": "autoral",
+ "title": "Análise de Cenários",
+ "grammar": "Condicionais mistas: If we had bought it, we would be in debt now. If I were more patient, I would have waited.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "What if",
+   "pt": "E se"
+  },
+  {
+   "id": "c2",
+   "en": "In the best case",
+   "pt": "Na melhor das hipóteses"
+  },
+  {
+   "id": "c3",
+   "en": "Assuming that",
+   "pt": "Supondo que"
+  },
+  {
+   "id": "c4",
+   "en": "A calculated risk",
+   "pt": "Um risco calculado"
+  },
+  {
+   "id": "c5",
+   "en": "Think it through",
+   "pt": "Pensar até o fim"
+  },
+  {
+   "id": "c6",
+   "en": "If we had bought it",
+   "pt": "Se nós tivéssemos comprado"
+  },
+  {
+   "id": "c7",
+   "en": "We would be in debt now",
+   "pt": "Nós estaríamos endividados agora"
+  },
+  {
+   "id": "c8",
+   "en": "Keep a cool head",
+   "pt": "Manter a cabeça fria"
+  },
+  {
+   "id": "c9",
+   "en": "In hindsight",
+   "pt": "Olhando agora para trás"
+  },
+  {
+   "id": "c10",
+   "en": "Weather the storm",
+   "pt": "Atravessar a tempestade"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "beatriz",
+   "en": "What if the wood doesn't arrive on time?",
+   "pt": "E se a madeira não chegar a tempo?"
+  },
+  {
+   "id": "s2",
+   "who": "jose",
+   "en": "In the best case, we will sell a thousand chairs.",
+   "pt": "Na melhor das hipóteses, vamos vender mil cadeiras."
+  },
+  {
+   "id": "s3",
+   "who": "flavia",
+   "en": "Assuming that it rains in May, we will plant corn.",
+   "pt": "Supondo que chova em maio, vamos plantar milho."
+  },
+  {
+   "id": "s4",
+   "who": "jose",
+   "en": "Every new store is a calculated risk.",
+   "pt": "Toda loja nova é um risco calculado."
+  },
+  {
+   "id": "s5",
+   "who": "beatriz",
+   "en": "Don't answer today. Go home and think it through.",
+   "pt": "Não responda hoje. Vá para casa e pense até o fim."
+  },
+  {
+   "id": "s6",
+   "who": "jose",
+   "en": "That old factory? If we had bought it, we would have no money left.",
+   "pt": "Aquela fábrica velha? Se nós tivéssemos comprado, não teríamos mais dinheiro."
+  },
+  {
+   "id": "s7",
+   "who": "beatriz",
+   "en": "If you had signed that contract, we would be in debt now.",
+   "pt": "Se você tivesse assinado aquele contrato, nós estaríamos endividados agora."
+  },
+  {
+   "id": "s8",
+   "who": "rafael",
+   "en": "When everyone runs, keep a cool head.",
+   "pt": "Quando todos correrem, mantenha a cabeça fria."
+  },
+  {
+   "id": "s9",
+   "who": "flavia",
+   "en": "In hindsight, it was the right decision.",
+   "pt": "Olhando agora para trás, foi a decisão certa."
+  },
+  {
+   "id": "s10",
+   "who": "rafael",
+   "en": "A farm with no debt can weather the storm.",
+   "pt": "Uma fazenda sem dívidas consegue atravessar a tempestade."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "A vaca genial",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "noah",
+     "en": "Dad, what if a cow learns how to open the gate?",
+     "pt": "Papai, e se uma vaca aprender a abrir a porteira?"
+    },
+    {
+     "who": "rafael",
+     "en": "Then we'll put a lock on it.",
+     "pt": "Então nós pomos um cadeado."
+    },
+    {
+     "who": "noah",
+     "en": "And what if she steals the key?",
+     "pt": "E se ela roubar a chave?"
+    },
+    {
+     "who": "flavia",
+     "en": "Assuming that the cow is a genius, we will send her to school.",
+     "pt": "Supondo que a vaca seja um gênio, vamos mandá-la para a escola."
+    },
+    {
+     "who": "antonella",
+     "en": "She can sleep in my bed!",
+     "pt": "Ela pode dormir na minha cama!"
+    },
+    {
+     "who": "rafael",
+     "en": "And that is the worst-case scenario.",
+     "pt": "E esse é o pior cenário."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "A fábrica que eles não compraram",
+  "lines": [
+   {
+    "who": "jose",
+    "en": "Do you remember the factory that we almost bought?",
+    "pt": "Você se lembra da fábrica que nós quase compramos?"
+   },
+   {
+    "who": "beatriz",
+    "en": "Of course. You didn't sleep for a week.",
+    "pt": "Claro. Você não dormiu por uma semana."
+   },
+   {
+    "who": "jose",
+    "en": "It closed yesterday. If we had bought it, we would be in debt now.",
+    "pt": "Ela fechou ontem. Se nós tivéssemos comprado, estaríamos endividados agora."
+   },
+   {
+    "who": "beatriz",
+    "en": "And what about its workers?",
+    "pt": "E os funcionários dela?"
+   },
+   {
+    "who": "jose",
+    "en": "I was thinking the same thing. We need four people.",
+    "pt": "Eu estava pensando a mesma coisa. Nós precisamos de quatro pessoas."
+   },
+   {
+    "who": "beatriz",
+    "en": "Then call them before lunch.",
+    "pt": "Então ligue para eles antes do almoço."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What happened to the factory?",
+    "options": [
+     "It closed",
+     "It caught fire",
+     "It moved to another city"
+    ],
+    "answer": "It closed",
+    "lang": "pt"
+   },
+   {
+    "q": "What would have happened if they had bought it?",
+    "options": [
+     "They would be in debt",
+     "They would be rich",
+     "They would live there"
+    ],
+    "answer": "They would be in debt",
+    "lang": "pt"
+   },
+   {
+    "q": "What is Beatriz worried about?",
+    "options": [
+     "The workers",
+     "The machines",
+     "The price"
+    ],
+    "answer": "The workers",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "Devagar, por Favor",
+  "icon": "🏦",
+  "cast": [
+   "jose",
+   "arthur",
+   "beatriz"
+  ],
+  "intro": "Ogden, Estados Unidos, 1931. Um boato corre pela cidade: os bancos vão quebrar. De manhã, há uma multidão na porta do banco de Marriner Eccles, e todos querem o seu dinheiro ao mesmo tempo. José conta a história.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "If everyone takes out their money on the same day, any bank in the world will close.",
+      "pt": "Se todos tirarem o dinheiro no mesmo dia, qualquer banco do mundo vai fechar."
+     },
+     {
+      "who": "arthur",
+      "en": "So what did the owner do, Dad?",
+      "pt": "Então o que o dono fez, papai?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What did the people want?",
+     "options": [
+      "All their money at once",
+      "A free coffee",
+      "A new bank"
+     ],
+     "answer": "All their money at once",
+     "lang": "en",
+     "why": "O medo é assim: um corre, e os outros correm atrás."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "He told his workers, “Smile, and count every bill slowly.”",
+      "pt": "Ele disse aos funcionários: “Sorriam e contem cada nota devagar.”"
+     },
+     {
+      "who": "beatriz",
+      "en": "And the line hardly moved all day.",
+      "pt": "E a fila mal andou o dia todo."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Por que você acha que ele pediu isso?",
+     "options": [
+      "Para dar tempo de o medo passar",
+      "Porque os funcionários eram preguiçosos",
+      "Para fechar mais cedo"
+     ],
+     "answer": "Para dar tempo de o medo passar",
+     "lang": "pt",
+     "why": "Enquanto isso, um carro-forte vinha pela estrada."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "In the afternoon, more money arrived. He climbed onto the counter and spoke to the crowd.",
+      "pt": "À tarde, chegou mais dinheiro. Ele subiu no balcão e falou à multidão."
+     },
+     {
+      "who": "beatriz",
+      "en": "He said that the bank would stay open as long as they needed.",
+      "pt": "Ele disse que o banco ficaria aberto pelo tempo que eles precisassem."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete: “If he hadn't kept a cool head, this story ___ have a sad ending.”",
+     "options": [
+      "would",
+      "will",
+      "did"
+     ],
+     "answer": "would",
+     "lang": "en",
+     "why": "Condicional mista: o passado (“hadn't kept”) muda o presente (“would have”)."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "arthur",
+      "en": "And did the people take their money?",
+      "pt": "E as pessoas tiraram o dinheiro?"
+     },
+     {
+      "who": "jose",
+      "en": "Many of them went home. When they saw that they could, they no longer needed to.",
+      "pt": "Muitas foram para casa. Quando viram que podiam, já não precisavam."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What did the calm banker save?",
+     "options": [
+      "The bank and the town's savings",
+      "Only his hat",
+      "A bag of coins"
+     ],
+     "answer": "The bank and the town's savings",
+     "lang": "en",
+     "why": "A fúria derruba em meia hora o que a prudência constrói em cem anos. Naquele dia, a prudência chegou a tempo."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "flavia",
+  "ask": "The price of corn is falling, and everybody is selling. Should we sell, too?",
+  "askPt": "O preço do milho está caindo, e todo mundo está vendendo. Devemos vender também?",
+  "model": "Let's keep a cool head and think it through.",
+  "modelPt": "Vamos manter a cabeça fria e pensar até o fim.",
+  "accept": [
+   "Let's keep a cool head and think it through.",
+   "What if the price goes up in June?",
+   "Assuming that we have no debt, we can wait.",
+   "How much could we lose, ma'am?"
+  ],
+  "turns": [
+   {
+    "ask": "If the price falls again, we lose ten percent.",
+    "askPt": "Se o preço cair de novo, perdemos dez por cento.",
+    "model": "Then it's a calculated risk.",
+    "modelPt": "Então é um risco calculado.",
+    "accept": [
+     "Then it's a calculated risk.",
+     "We can weather the storm.",
+     "And in the best case?",
+     "If we had sold last year, we would regret it now."
+    ]
+   },
+   {
+    "ask": "All right, we'll wait. What do we do in the meantime?",
+    "askPt": "Está bem, vamos esperar. O que fazemos enquanto isso?",
+    "model": "We take good care of the corn.",
+    "modelPt": "Nós cuidamos bem do milho.",
+    "accept": [
+     "We take good care of the corn.",
+     "We call our best customers.",
+     "We pray, and we work.",
+     "We sell a small part, just in case."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w68",
+ "tips": [
+  "h_aspirated",
+  "silent",
+  "th_voiced"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que anda devagar quando todos correm.",
+  "presupposition": "Quando o medo correr pela sala, você vai sentir vontade de contar as notas duas vezes.",
+  "futurePacing": [
+   "Imagine uma fila comprida, inquieta, numa manhã quente.",
+   "No balcão, alguém sorri e conta devagar.",
+   "Perceba como a calma de uma pessoa passa para a seguinte."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "E se?",
+   "objective": "Imaginar caminhos antes de escolher.",
+   "intro": "Quando você concluir esta lição, vai conseguir caminhar em inglês por três futuros diferentes.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "You didn't study last year, and today you don't understand the class. Which sentence is right?",
+     "options": [
+      "If I had studied, I would understand it now.",
+      "If I study, I understood it now.",
+      "If I would study, I had understood it."
+     ],
+     "answer": "If I had studied, I would understand it now.",
+     "explain": "Condicional mista: o passado muda o presente.",
+     "speak": "If I had studied, I would understand it now."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "The news is bad, and people are shouting. What does a wise leader do first?",
+     "options": [
+      "She keeps a cool head.",
+      "She shouts louder.",
+      "She sells everything in an hour."
+     ],
+     "answer": "She keeps a cool head.",
+     "explain": "“Keep a cool head” = manter a cabeça fria.",
+     "speak": "She keeps a cool head."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Cabeça fria",
+   "objective": "Falar do que teria sido e do que seria hoje.",
+   "intro": "Quando todos correrem, vai haver em você um lugar calmo.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Quando o ontem muda o hoje",
+     "body": "Passado → presente: If we had bought it, we would be in debt now.\nPresente → passado: If I were more patient, I would have waited.\nDe um lado, had + particípio; do outro, would + verbo (agora) ou would have + particípio (antes).\nPergunte sempre: em que tempo está cada metade?",
+     "examples": [
+      "s3",
+      "s7",
+      "s8"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "Assuming",
+     "options": [
+      "Assuming",
+      "Assume",
+      "Assumed"
+     ],
+     "explain": "“Assuming that” = supondo que."
+    },
+    {
+     "kind": "fill",
+     "ref": "s7",
+     "blank": "be",
+     "options": [
+      "be",
+      "been",
+      "being"
+     ],
+     "explain": "“We would be” + situação de agora."
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "cool",
+     "options": [
+      "cool",
+      "cold",
+      "cook"
+     ],
+     "explain": "“Keep a cool head” = manter a cabeça fria. Em inglês, ela é “cool”, e não “cold”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "A fábrica que eles não compraram",
+   "objective": "Reconhecer no ouvido as expressões que você já viu.",
+   "intro": "Quando a primeira frase conhecida aparecer, o resto da conversa vai se abrir para você.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s9"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "A vaca genial",
+   "objective": "Entrar na conversa e montar as falas principais.",
+   "intro": "Quando as palavras surgirem uma a uma, deixe a melodia da frase guiar você.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.3"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Treinar os sons difíceis e manter uma conversa curta.",
+   "intro": "Quando a boca aprender o caminho, a frase vai sair inteira, sem esforço.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Hindsight” começa com o H soprado e esconde o GH: “HÁIND-sait”.",
+     "tip": "h_aspirated"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "Devagar, por Favor",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "What is “a calculated risk”?",
+     "options": [
+      "A risk that you have studied before taking",
+      "A mistake in a math test",
+      "A risk that you take with your eyes closed"
+     ],
+     "answer": "A risk that you have studied before taking",
+     "explain": "“A calculated risk” = um risco calculado.",
+     "speak": "A risk that you have studied before taking"
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "hindsight",
+     "options": [
+      "hindsight",
+      "daylight",
+      "highlight"
+     ],
+     "explain": "“In hindsight” = olhando agora para trás."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s7"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

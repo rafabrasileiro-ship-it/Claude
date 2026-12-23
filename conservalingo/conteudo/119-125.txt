@@ -1,0 +1,512 @@
+# Bloco 119–125: Negociação internacional, governança, expressões cultas, cenários, comércio, contratos e decisões (José, Beatriz, Arthur, Cecília, Flávia, Rafael, Noah, Antonella) — C1
+
+=== 119 | w137 | th_voiceless tion final_consonant
+G Atenuação: it would appear that; we might be able to; we are inclined to; that might be difficult.
+c In good faith | De boa-fé
+c Break the ice | Quebrar o gelo
+c Read the room | Sentir o ambiente
+c Lost in translation | Perdido na tradução
+c Drive a hard bargain | Negociar duro
+c A goodwill gesture | Um gesto de boa vontade
+c Keep your options open | Manter as opções em aberto
+c A deal breaker | Um ponto inegociável
+c Save face | Preservar a dignidade
+c Put it in writing | Pôr por escrito
+s flavia We came here to negotiate in good faith. | Nós viemos aqui para negociar de boa-fé.
+s jose A photo of your children can break the ice. | Uma foto dos seus filhos pode quebrar o gelo.
+s beatriz Before you speak, read the room. | Antes de falar, sinta o ambiente.
+s flavia The joke was good, but it got lost in translation. | A piada era boa, mas ficou perdida na tradução.
+s rafael They drive a hard bargain, but they always pay on time. | Eles negociam duro, mas sempre pagam em dia.
+s jose As a goodwill gesture, we will pay for the shipping. | Como gesto de boa vontade, nós vamos pagar o frete.
+s beatriz Don't say no yet. Keep your options open. | Não diga não ainda. Mantenha as opções em aberto.
+s flavia We can talk about the price, but dishonesty is a deal breaker. | Podemos conversar sobre o preço, mas honestidade é um ponto inegociável.
+s rafael Give him a quiet way out, so that he can save face. | Dê a ele uma saída discreta, para que ele preserve a dignidade.
+s beatriz A handshake is good, but put it in writing, too. | Um aperto de mão é bom, mas ponha por escrito também.
+N Dizer não sem fechar a porta | it would appear that = ao que parece. // we might be able to = talvez possamos. // we are inclined to = estamos inclinados a; we would be willing to = estaríamos dispostos a. // Um “no” seco soa duro em muitas culturas. Prefira: That might be difficult. // Firme no ponto, suave na forma.
+f 1 faith / face / fate | “In good faith” = de boa-fé. “Fate” é destino.
+f 9 face / faith / fact | “Save face” = preservar a dignidade, não passar vergonha.
+f 4 translation / transportation / transition | “Lost in translation” = perdido na tradução.
+f 8 breaker / broken / breaking | “A deal breaker” = aquilo que acaba com o negócio.
+x They offer you half the price, and you don't want to be rude. What do you say? | *That might be difficult for us. | Are you joking? Goodbye! | Fine. Take everything. | “That might be difficult” é um não com cadeira para sentar.
+x Everybody at the table looks tired and nervous, and Flávia notices it. What has she done? | *She has read the room. | She has painted the room. | She has left the room. | “Read the room” = sentir o ambiente.
+x Your partner made a mistake in front of everyone. How do you help him save face? | *I talk to him later, in private. | I laugh out loud. | I write it on the board. | Quem preserva a dignidade do outro ganha um aliado.
+P “Faith” e “face” só se separam no fim. Em “faith”, a ponta da língua aparece entre os dentes; em “face”, fica escondida. | th_voiceless
+T1 De boa-fé | Abrir uma conversa entre dois países. | Quando você concluir esta lição, vai saber quebrar o gelo em qualquer fuso horário.
+T2 Firme no ponto, suave na forma | Recusar sem fechar a porta. | Quando for preciso dizer não, vai sair um “that might be difficult” com um sorriso.
+D O senhor Sanduíche
+jose: I learned how to say “welcome” in Japanese for our guests. | Eu aprendi a dizer “bem-vindos” em japonês para os nossos convidados.
+beatriz: And did it break the ice? | E quebrou o gelo?
+jose: It did. I told them, “I am a sandwich.” | Quebrou. Eu disse a eles: “Eu sou um sanduíche.”
+arthur: Dad! And what did they answer? | Papai! E o que eles responderam?
+jose: They bowed and said, “Nice to meet you, Mr. Sandwich.” | Eles se curvaram e disseram: “Muito prazer, senhor Sanduíche.”
+cecilia: Good night, Mr. Sandwich! | Boa noite, senhor Sanduíche!
+L As botas vermelhas
+flavia: They drove a hard bargain all morning. | Eles negociaram duro a manhã toda.
+rafael: Did you agree on the price? | Vocês concordaram no preço?
+flavia: No. But at lunch, the old man showed me a picture of his granddaughter. | Não. Mas no almoço o senhor idoso me mostrou uma foto da neta.
+rafael: And you showed him Antonella! | E você mostrou a Antonella para ele!
+flavia: The two girls have the same red boots! After that, nobody said no. | As duas meninas têm as mesmas botas vermelhas! Depois disso, ninguém disse não.
+rafael: So a pair of boots closed the deal. | Então um par de botas fechou o negócio.
+? What did they do all morning? | *They negotiated hard | They visited a farm | They looked at pictures
+? What did the old man show Flávia? | *A picture of his granddaughter | A new contract | A map of the city
+? What do the two little girls have in common? | *Red boots | The same name | A pony
+H 🏝️ O Negócio sem Palavras | Costa da África, quase dois mil e quinhentos anos atrás. Mercadores de Cartago chegam a uma praia onde ninguém fala a língua deles. Rafael conta o que o historiador Heródoto escreveu.
+rafael: They put their goods on the sand, made a fire, and went back to the ship. | Eles punham as mercadorias na areia, acendiam um fogo e voltavam para o navio.
+noah: They left everything there? Someone could steal it! | Eles deixavam tudo lá? Alguém podia roubar!
+!de What did the merchants do with their goods? | *They left them on the beach | They sold them on the ship | They burned them | A fumaça dizia: “Estamos aqui.”
+flavia: The people of the land saw the smoke, came to the beach, and left some gold. | O povo da terra via a fumaça, vinha à praia e deixava um pouco de ouro.
+rafael: And then they walked away, too. Nobody touched anything. | E então se afastavam também. Ninguém tocava em nada.
+!m E se o ouro fosse pouco? O que você acha que os mercadores faziam? | *Esperavam no navio, sem tocar no ouro | Pegavam o ouro e fugiam | Faziam um discurso | E o outro lado voltava e punha um pouco mais.
+noah: And when it was enough? | E quando era o bastante?
+flavia: The merchants took the gold, and the people took the goods. | Os mercadores levavam o ouro, e o povo levava as mercadorias.
+!ce Complete: “They never said a word, but they traded in good ___.” | *faith | face | fate | “In good faith” = de boa-fé.
+rafael: He writes that neither side ever cheated the other. | Ele escreve que nenhum dos lados jamais enganou o outro.
+noah: And they didn't even know each other's names! | E eles nem sabiam o nome um do outro!
+!de What made that business possible? | *Trust | A common language | A very thick contract | Boa-fé: a única língua que não se perde na tradução.
+R flavia Welcome! I hope the trip wasn't too long. Shall we begin? | Bem-vindo! Espero que a viagem não tenha sido longa demais. Vamos começar?
+> Thank you. We are here in good faith. | Obrigado. Nós estamos aqui de boa-fé. | First, I brought you some coffee from my city. ; It was long, but the view was beautiful. ; Of course. This is a picture of my family.
++ How kind! Now, about the price: could you give us ten percent off? | Que gentileza! Agora, sobre o preço: vocês poderiam nos dar dez por cento de desconto?
+> That might be difficult, but we could pay for the shipping. | Isso talvez seja difícil, mas poderíamos pagar o frete. | You drive a hard bargain, ma'am! ; We would be willing to talk about five. ; As a goodwill gesture, yes.
++ I like the way you negotiate. Is there anything else? | Gosto do jeito como você negocia. Mais alguma coisa?
+> Only one thing: let's put it in writing. | Só uma coisa: vamos pôr por escrito. | Yes. For us, quality is everything. ; Let's keep our options open for next year. ; Yes. Stay for dinner with us.
+I Você é o tipo de pessoa com quem se pode fazer negócio sem trocar palavra.
+J Quando uma conversa esfriar, uma foto ou um sorriso vai lhe ocorrer primeiro.
+F Imagine uma praia vazia, um fio de fumaça e um punhado de ouro na areia. | Ninguém vigia. | Perceba como brilha uma coisa que ninguém rouba.
+
+=== 120 | w67 | z_between final_consonant schwa
+G Modais na passiva: must be held; should have been told; should never have been written.
+c Checks and balances | Freios e contrapesos
+c Be held accountable | Prestar contas
+c A conflict of interest | Um conflito de interesses
+c Behind closed doors | A portas fechadas
+c Set a precedent | Abrir um precedente
+c Red tape | Burocracia
+c The board of directors | O conselho de administração
+c Turn a blind eye | Fazer vista grossa
+c Abuse of power | Abuso de poder
+c By the book | Conforme as regras
+s jose Even a family company needs checks and balances. | Até uma empresa de família precisa de freios e contrapesos.
+s beatriz Everyone here must be held accountable, including me. | Todos aqui têm que prestar contas, inclusive eu.
+s jose I can't choose my own cousin. It's a conflict of interest. | Eu não posso escolher o meu próprio primo. É um conflito de interesses.
+s flavia Nothing good is decided behind closed doors. | Nada de bom se decide a portas fechadas.
+s beatriz If we accept this gift, we will set a precedent. | Se aceitarmos este presente, vamos abrir um precedente.
+s rafael Because of the red tape, we needed nine signatures to paint a door. | Por causa da burocracia, nós precisamos de nove assinaturas para pintar uma porta.
+s jose The board of directors meets on the first Monday of the month. | O conselho de administração se reúne na primeira segunda-feira do mês.
+s flavia A good leader doesn't turn a blind eye to small thefts. | Um bom líder não faz vista grossa para pequenos furtos.
+s rafael Where nobody asks questions, abuse of power begins. | Onde ninguém faz perguntas, começa o abuso de poder.
+s jose My accountant does everything by the book. | O meu contador faz tudo conforme as regras.
+N O dever na voz passiva | must be + particípio: The money must be counted twice. // should have been = deveria ter sido: You should have been told. // should never have been = nunca deveria ter sido: It should never have been written. // “Mistakes were made” esconde quem errou. “I made a mistake” presta contas.
+f 2 accountable / countable / accounting | “Be held accountable” = prestar contas.
+f 5 precedent / president / present | “Set a precedent” = abrir um precedente. “President” é presidente!
+f 6 tape / tip / type | “Red tape” = burocracia: a fita vermelha que amarrava os processos.
+f 8 eye / ear / arm | “Turn a blind eye” = fazer vista grossa.
+x The boss wants the company to buy land from his own brother. What should the board talk about first? | *The conflict of interest | The color of the grass | The brother's birthday | “A conflict of interest” = um conflito de interesses.
+x A worker sees money disappear every week and says nothing. What is he doing? | *He is turning a blind eye. | He is doing it by the book. | He is cutting the red tape. | “Turn a blind eye” = fazer vista grossa.
+x Which company is safer? | *The one where even the owner answers questions | The one where nobody asks anything | The one with the tallest building | Freios e contrapesos protegem também quem manda.
+P “Precedent” tem som de S no meio; “president” tem som de Z. Ponha a mão na garganta: só o Z vibra. | z_between
+T1 Prestar contas | Falar de poder com limites. | Quando você concluir esta lição, vai saber fazer em inglês a pergunta que protege uma empresa.
+T2 A portas abertas | Falar de regras claras e de exceções. | Quando alguém pedir uma exceção, você vai enxergar o precedente.
+D O conselho e o chocolate
+arthur: The board of directors has found a problem. | O conselho de administração encontrou um problema.
+jose: What problem, Mr. President? | Que problema, senhor presidente?
+arthur: Someone is eating chocolate behind closed doors. | Alguém está comendo chocolate a portas fechadas.
+beatriz: That person must be held accountable! | Essa pessoa tem que prestar contas!
+cecilia: Mommy, there is chocolate on your nose. | Mamãe, tem chocolate no seu nariz.
+beatriz: I can explain. It was a quality test. | Eu posso explicar. Foi um teste de qualidade.
+L O relógio de ouro
+jose: A supplier has sent me a gold watch. | Um fornecedor me mandou um relógio de ouro.
+beatriz: It's beautiful. And what does he want? | É lindo. E o que ele quer?
+jose: Nothing, he says. But his contract ends next month. | Nada, diz ele. Mas o contrato dele termina no mês que vem.
+beatriz: Then it would set a precedent, my love. | Então isso abriria um precedente, meu amor.
+jose: I know. I sent it back with a chair and a thank-you note. | Eu sei. Eu devolvi com uma cadeira e um bilhete de agradecimento.
+beatriz: I have always liked your old watch better anyway. | De qualquer forma, eu sempre gostei mais do seu relógio velho.
+? What did the supplier send? | *A gold watch | A chair | A new contract
+? Why doesn't José keep it? | *It would set a precedent | It's too small | It doesn't work
+? What did José send back with the watch? | *A chair and a note | An angry letter | Some money
+H 🪟 O Imposto sobre a Luz | Inglaterra, 1696. O governo precisa de dinheiro e tem uma ideia: cobrar por janela. Quanto mais janelas, maior o imposto. Parece justo: rico mora em casa grande. Flávia conta a história.
+flavia: What would you do if every window cost you money? | O que você faria se cada janela lhe custasse dinheiro?
+noah: I would have only one window! | Eu teria uma janela só!
+!m O que você acha que as pessoas fizeram? | *Fecharam as janelas com tijolos | Compraram mais janelas | Mudaram de planeta | Ainda hoje se veem, em velhas casas inglesas, janelas de tijolo.
+rafael: In some cities, poor families lived in dark rooms with no fresh air. | Em algumas cidades, famílias pobres moravam em quartos escuros, sem ar fresco.
+flavia: And without light and air, people got sick. | E, sem luz e sem ar, as pessoas adoeciam.
+!de What was the unexpected result of the law? | *People lived in the dark and got sick | Everybody got rich | Houses became bigger | Ninguém quis adoecer os pobres. A lei fez isso sozinha.
+noah: Did nobody tell the king? | Ninguém contou ao rei?
+rafael: Doctors did, and writers did. It took more than a hundred and fifty years. | Os médicos contaram, os escritores contaram. Levou mais de cento e cinquenta anos.
+!ce Complete: “That law should never have ___ written.” | *been | be | being | “Should never have been” + particípio = nunca deveria ter sido.
+flavia: In 1851, the tax ended, and people began to open their walls. | Em 1851, o imposto acabou, e as pessoas começaram a abrir as paredes.
+noah: And the sun came in for free! | E o sol entrou de graça!
+!de What does this story teach us about laws? | *Good intentions are not enough | Windows are dangerous | Taxes make houses beautiful | Leis ruins são o pior tipo de tirania: quem as sofre nem sempre sabe de onde vem o escuro.
+R jose My cousin wants a job here, and I'm the boss. What should I do? | O meu primo quer um emprego aqui, e eu sou o chefe. O que eu deveria fazer?
+> It could be a conflict of interest, sir. | Pode ser um conflito de interesses, senhor. | Let the board decide, not you. ; Do everything by the book. ; Treat him like everyone else.
++ But nobody would say anything to me! | Mas ninguém me diria nada!
+> That's exactly the problem. | É exatamente esse o problema. | They would turn a blind eye, sir. ; It would set a precedent. ; Even the boss must be held accountable.
++ You are right. So what is the first step? | Você tem razão. Então qual é o primeiro passo?
+> Announce the job to everyone. | Anuncie a vaga a todos. | Tell the board of directors. ; Ask someone else to interview him. ; Put the rules on the wall.
+I Você é o tipo de pessoa que presta contas mesmo quando ninguém pergunta.
+J Quando alguém propuser uma regra nova, você vai pensar em quem ficaria no escuro.
+F Imagine um quarto escuro, com uma janela de tijolos. | Alguém tira o primeiro tijolo. | Perceba a forma exata da luz.
+
+=== 121 | w138 | final_consonant short_i s_cluster
+G Expressões fixas: a ordem não muda, as palavras não se trocam e o sentido não é literal.
+c An ounce of prevention | Um grama de prevenção
+c A blessing in disguise | Uma bênção disfarçada
+c The tip of the iceberg | A ponta do iceberg
+c Bite off more than you can chew | Dar o passo maior que a perna
+c Cross that bridge when we come to it | Pensar nisso quando chegar a hora
+c Burn the midnight oil | Virar a noite trabalhando
+c Kill two birds with one stone | Matar dois coelhos com uma cajadada só
+c Let sleeping dogs lie | Não mexer no que está quieto
+c Once in a blue moon | Uma vez na vida, outra na morte
+c Leave no stone unturned | Procurar por toda parte
+s flavia We check the truck every Friday. It's an ounce of prevention. | Nós revisamos o caminhão toda sexta. É um grama de prevenção.
+s beatriz Losing that client was a blessing in disguise. | Perder aquele cliente foi uma bênção disfarçada.
+s jose The broken window is only the tip of the iceberg. | A janela quebrada é só a ponta do iceberg.
+s rafael Start with one field. Don't bite off more than you can chew. | Comece com um campo só. Não dê o passo maior que a perna.
+s flavia What if it snows in June? We'll cross that bridge when we come to it. | E se nevar em junho? Vamos pensar nisso quando chegar a hora.
+s beatriz I had to burn the midnight oil to finish the drawings. | Eu tive que virar a noite trabalhando para terminar os desenhos.
+s jose If we walk to the store, we kill two birds with one stone. | Se formos a pé até a loja, matamos dois coelhos com uma cajadada só.
+s rafael The brothers are friends again, so let sleeping dogs lie. | Os irmãos voltaram a ser amigos, então não mexa no que está quieto.
+s beatriz My husband cooks once in a blue moon. | O meu marido cozinha uma vez na vida, outra na morte.
+s flavia We will leave no stone unturned until we find the problem. | Nós vamos procurar por toda parte até achar o problema.
+N Não traduza, reconheça | A expressão é um bloco só: a ordem não muda. // Em inglês são dois pássaros; em português, dois coelhos. // “Blue moon” é uma lua rara, a segunda cheia no mesmo mês. // “Let sleeping dogs lie”: lie, aqui, = ficar deitado. // Uma expressão por conversa tempera. Três juntas cansam.
+f 2 disguise / surprise / disease | “In disguise” = disfarçada. “Disease” é doença.
+f 4 chew / choose / shoe | “More than you can chew” = mais do que você consegue mastigar.
+f 6 oil / owl / all | “Burn the midnight oil”: queimar o óleo da lamparina à meia-noite.
+f 9 moon / month / mood | “Once in a blue moon” = bem raramente.
+x You missed the bus, and that's how you met your wife. What was the late bus? | *A blessing in disguise | The tip of the iceberg | A deal breaker | “A blessing in disguise” = uma bênção disfarçada.
+x You visit your grandmother and buy bread on the way. What have you done? | *I have killed two birds with one stone. | I have let sleeping dogs lie. | I have burned the midnight oil. | Um caminho, duas tarefas.
+x A friend is worried today about a problem that may never come. What do you say? | *Let's cross that bridge when we come to it. | Let's burn that bridge tonight. | Let's build a bridge over the sofa. | Cada ponte na sua hora.
+P “Ounce” termina num S seco: “áuns”. Se aparecer um “i” no fim, a palavra ganha uma sílaba que não existe. | final_consonant
+T1 A ponta do iceberg | Reconhecer imagens que todo americano usa. | Quando você concluir esta lição, vai entender o que a frase quer dizer, e não só o que ela diz.
+T2 Uma bênção disfarçada | Usar a expressão certa na hora certa. | Quando algo der errado, uma pergunta curiosa vai aparecer: “Is this a blessing in disguise?”
+D O cachorro no sofá
+noah: Mom, why did you and Dad argue about the sofa? | Mamãe, por que a senhora e o papai discutiram por causa do sofá?
+flavia: Let sleeping dogs lie, Noah. | Não mexa no que está quieto, Noah.
+noah: But the dog is the one who is sleeping, right there, on the sofa! | Mas quem está quieto é o cachorro, dormindo bem ali, no sofá!
+rafael: That's exactly why we argued, son. | Foi exatamente por isso que nós discutimos, filho.
+antonella: Be quiet! The dog is sleeping! | Silêncio! O cachorro está dormindo!
+flavia: Once in a blue moon, she is right. | Uma vez na vida, outra na morte, ela tem razão.
+L O táxi atrasado
+jose: The taxi was late, and I missed my flight. I was furious. | O táxi atrasou, e eu perdi o voo. Fiquei furioso.
+beatriz: And then what happened? | E depois, o que aconteceu?
+jose: I sat down next to a man who was drawing chairs on a napkin. | Eu me sentei ao lado de um homem que desenhava cadeiras num guardanapo.
+beatriz: Don't tell me that you talked about chairs for four hours! | Não me diga que vocês falaram de cadeiras por quatro horas!
+jose: Five. He is coming to work with us in March. | Cinco. Ele vem trabalhar conosco em março.
+beatriz: So that late taxi was a blessing in disguise! | Então aquele táxi atrasado foi uma bênção disfarçada!
+? What did José miss? | *His flight | His own wedding | His train stop
+? What was the man drawing? | *Chairs | Airplanes | His family
+? How long did they talk? | *Five hours | Four hours | Ten minutes
+H 🐞 A Estátua do Besouro | Enterprise, Alabama, começo do século vinte. A cidade vive de uma coisa só: algodão. Então chega um besouro menor do que uma unha, e chega com fome. Rafael conta a história.
+rafael: Year after year, the insect ate the cotton before the farmers could pick it. | Ano após ano, o inseto comia o algodão antes que os agricultores pudessem colher.
+noah: What did the farmers do, Dad? | O que os agricultores fizeram, papai?
+!de What was the problem in that town? | *An insect was eating the cotton | A river took the houses | The farmers were lazy | Sem algodão, não havia dinheiro nem para a semente.
+flavia: Some of them wanted to leave. But others planted something new: peanuts. | Alguns queriam ir embora. Mas outros plantaram algo novo: amendoim.
+rafael: And the insect didn't like peanuts. | E o besouro não gostava de amendoim.
+!m O que você acha que aconteceu depois? | *A cidade ganhou mais dinheiro do que nunca | O besouro aprendeu a gostar | Todos voltaram ao algodão | Quem tinha perdido tudo com uma planta prosperou com outra.
+noah: So the insect helped them! | Então o besouro ajudou!
+flavia: Yes. It was a blessing in disguise, with six legs. | Ajudou. Foi uma bênção disfarçada, com seis patas.
+!ce Complete: “They had put all their ___ in one basket.” | *eggs | legs | bags | “Put all your eggs in one basket” = pôr todos os ovos na mesma cesta.
+rafael: In 1919, the town built a monument to say thank you. | Em 1919, a cidade ergueu um monumento para agradecer.
+noah: To the man with the peanuts? | Ao homem do amendoim?
+!de Who was the monument for? | *The insect | The mayor | The peanut | Hoje, no meio da praça, uma dama de vestido branco ergue bem alto um besouro gigante.
+R beatriz Our biggest client has just left us. What do we do now? | O nosso maior cliente acabou de nos deixar. O que fazemos agora?
+> Maybe it's a blessing in disguise. | Talvez seja uma bênção disfarçada. | We leave no stone unturned, ma'am. ; We had all our eggs in one basket. ; Let's call the smaller clients today.
++ I hope so! And if the others leave, too? | Tomara! E se os outros saírem também?
+> We'll cross that bridge when we come to it. | Vamos pensar nisso quando chegar a hora. | Then we'll plant something new. ; An ounce of prevention: let's visit them all. ; They won't. They trust us.
++ Good. When do we start? | Muito bem. Quando começamos?
+> Tonight. I'm ready to burn the midnight oil. | Hoje à noite. Eu estou pronto para virar a noite. | Tomorrow. Let's not bite off more than we can chew. ; Right now, with two phone calls. ; First, coffee. Then the list.
+I Você é o tipo de pessoa que procura o presente dentro do problema.
+J Quando um plano cair por terra, você vai se perguntar que semente nova cabe ali.
+F Imagine uma praça, uma fonte e uma estátua estranha. | As pessoas passam e sorriem para ela. | Lembre-se do seu besouro, e do que você plantou depois.
+
+=== 122 | w68 | h_aspirated silent th_voiced
+G Condicionais mistas: If we had bought it, we would be in debt now. If I were more patient, I would have waited.
+c What if | E se
+c In the best case | Na melhor das hipóteses
+c Assuming that | Supondo que
+c A calculated risk | Um risco calculado
+c Think it through | Pensar até o fim
+c If we had bought it | Se nós tivéssemos comprado
+c We would be in debt now | Nós estaríamos endividados agora
+c Keep a cool head | Manter a cabeça fria
+c In hindsight | Olhando agora para trás
+c Weather the storm | Atravessar a tempestade
+s beatriz What if the wood doesn't arrive on time? | E se a madeira não chegar a tempo?
+s jose In the best case, we will sell a thousand chairs. | Na melhor das hipóteses, vamos vender mil cadeiras.
+s flavia Assuming that it rains in May, we will plant corn. | Supondo que chova em maio, vamos plantar milho.
+s jose Every new store is a calculated risk. | Toda loja nova é um risco calculado.
+s beatriz Don't answer today. Go home and think it through. | Não responda hoje. Vá para casa e pense até o fim.
+s jose That old factory? If we had bought it, we would have no money left. | Aquela fábrica velha? Se nós tivéssemos comprado, não teríamos mais dinheiro.
+s beatriz If you had signed that contract, we would be in debt now. | Se você tivesse assinado aquele contrato, nós estaríamos endividados agora.
+s rafael When everyone runs, keep a cool head. | Quando todos correrem, mantenha a cabeça fria.
+s flavia In hindsight, it was the right decision. | Olhando agora para trás, foi a decisão certa.
+s rafael A farm with no debt can weather the storm. | Uma fazenda sem dívidas consegue atravessar a tempestade.
+N Quando o ontem muda o hoje | Passado → presente: If we had bought it, we would be in debt now. // Presente → passado: If I were more patient, I would have waited. // De um lado, had + particípio; do outro, would + verbo (agora) ou would have + particípio (antes). // Pergunte sempre: em que tempo está cada metade?
+f 3 Assuming / Assume / Assumed | “Assuming that” = supondo que.
+f 7 be / been / being | “We would be” + situação de agora.
+f 8 cool / cold / cook | “Keep a cool head” = manter a cabeça fria. Em inglês, ela é “cool”, e não “cold”.
+f 9 hindsight / daylight / highlight | “In hindsight” = olhando agora para trás.
+x You didn't study last year, and today you don't understand the class. Which sentence is right? | *If I had studied, I would understand it now. | If I study, I understood it now. | If I would study, I had understood it. | Condicional mista: o passado muda o presente.
+x The news is bad, and people are shouting. What does a wise leader do first? | *She keeps a cool head. | She shouts louder. | She sells everything in an hour. | “Keep a cool head” = manter a cabeça fria.
+x What is “a calculated risk”? | *A risk that you have studied before taking | A mistake in a math test | A risk that you take with your eyes closed | “A calculated risk” = um risco calculado.
+P “Hindsight” começa com o H soprado e esconde o GH: “HÁIND-sait”. | h_aspirated
+T1 E se? | Imaginar caminhos antes de escolher. | Quando você concluir esta lição, vai conseguir caminhar em inglês por três futuros diferentes.
+T2 Cabeça fria | Falar do que teria sido e do que seria hoje. | Quando todos correrem, vai haver em você um lugar calmo.
+D A vaca genial
+noah: Dad, what if a cow learns how to open the gate? | Papai, e se uma vaca aprender a abrir a porteira?
+rafael: Then we'll put a lock on it. | Então nós pomos um cadeado.
+noah: And what if she steals the key? | E se ela roubar a chave?
+flavia: Assuming that the cow is a genius, we will send her to school. | Supondo que a vaca seja um gênio, vamos mandá-la para a escola.
+antonella: She can sleep in my bed! | Ela pode dormir na minha cama!
+rafael: And that is the worst-case scenario. | E esse é o pior cenário.
+L A fábrica que eles não compraram
+jose: Do you remember the factory that we almost bought? | Você se lembra da fábrica que nós quase compramos?
+beatriz: Of course. You didn't sleep for a week. | Claro. Você não dormiu por uma semana.
+jose: It closed yesterday. If we had bought it, we would be in debt now. | Ela fechou ontem. Se nós tivéssemos comprado, estaríamos endividados agora.
+beatriz: And what about its workers? | E os funcionários dela?
+jose: I was thinking the same thing. We need four people. | Eu estava pensando a mesma coisa. Nós precisamos de quatro pessoas.
+beatriz: Then call them before lunch. | Então ligue para eles antes do almoço.
+? What happened to the factory? | *It closed | It caught fire | It moved to another city
+? What would have happened if they had bought it? | *They would be in debt | They would be rich | They would live there
+? What is Beatriz worried about? | *The workers | The machines | The price
+H 🏦 Devagar, por Favor | Ogden, Estados Unidos, 1931. Um boato corre pela cidade: os bancos vão quebrar. De manhã, há uma multidão na porta do banco de Marriner Eccles, e todos querem o seu dinheiro ao mesmo tempo. José conta a história.
+jose: If everyone takes out their money on the same day, any bank in the world will close. | Se todos tirarem o dinheiro no mesmo dia, qualquer banco do mundo vai fechar.
+arthur: So what did the owner do, Dad? | Então o que o dono fez, papai?
+!de What did the people want? | *All their money at once | A free coffee | A new bank | O medo é assim: um corre, e os outros correm atrás.
+jose: He told his workers, “Smile, and count every bill slowly.” | Ele disse aos funcionários: “Sorriam e contem cada nota devagar.”
+beatriz: And the line hardly moved all day. | E a fila mal andou o dia todo.
+!m Por que você acha que ele pediu isso? | *Para dar tempo de o medo passar | Porque os funcionários eram preguiçosos | Para fechar mais cedo | Enquanto isso, um carro-forte vinha pela estrada.
+jose: In the afternoon, more money arrived. He climbed onto the counter and spoke to the crowd. | À tarde, chegou mais dinheiro. Ele subiu no balcão e falou à multidão.
+beatriz: He said that the bank would stay open as long as they needed. | Ele disse que o banco ficaria aberto pelo tempo que eles precisassem.
+!ce Complete: “If he hadn't kept a cool head, this story ___ have a sad ending.” | *would | will | did | Condicional mista: o passado (“hadn't kept”) muda o presente (“would have”).
+arthur: And did the people take their money? | E as pessoas tiraram o dinheiro?
+jose: Many of them went home. When they saw that they could, they no longer needed to. | Muitas foram para casa. Quando viram que podiam, já não precisavam.
+!de What did the calm banker save? | *The bank and the town's savings | Only his hat | A bag of coins | A fúria derruba em meia hora o que a prudência constrói em cem anos. Naquele dia, a prudência chegou a tempo.
+R flavia The price of corn is falling, and everybody is selling. Should we sell, too? | O preço do milho está caindo, e todo mundo está vendendo. Devemos vender também?
+> Let's keep a cool head and think it through. | Vamos manter a cabeça fria e pensar até o fim. | What if the price goes up in June? ; Assuming that we have no debt, we can wait. ; How much could we lose, ma'am?
++ If the price falls again, we lose ten percent. | Se o preço cair de novo, perdemos dez por cento.
+> Then it's a calculated risk. | Então é um risco calculado. | We can weather the storm. ; And in the best case? ; If we had sold last year, we would regret it now.
++ All right, we'll wait. What do we do in the meantime? | Está bem, vamos esperar. O que fazemos enquanto isso?
+> We take good care of the corn. | Nós cuidamos bem do milho. | We call our best customers. ; We pray, and we work. ; We sell a small part, just in case.
+I Você é o tipo de pessoa que anda devagar quando todos correm.
+J Quando o medo correr pela sala, você vai sentir vontade de contar as notas duas vezes.
+F Imagine uma fila comprida, inquieta, numa manhã quente. | No balcão, alguém sorri e conta devagar. | Perceba como a calma de uma pessoa passa para a seguinte.
+
+=== 123 | w139 | ae_sound th_voiced r_sound
+G Preferência com elegância: I would rather wait; I would rather you called me (passado que é cortesia).
+c I would rather you | Eu preferiria que você
+c Bridge the gap | Diminuir a distância
+c A trade agreement | Um acordo comercial
+c Open new markets | Abrir novos mercados
+c A warm welcome | Uma calorosa recepção
+c Cultural differences | Diferenças culturais
+c When in Rome | Em Roma, como os romanos
+c On equal terms | Em pé de igualdade
+c Smooth things over | Apaziguar os ânimos
+c Go out of your way | Fazer um esforço especial
+s flavia I would rather you told me the truth now. | Eu preferiria que você me dissesse a verdade agora.
+s beatriz A shared meal can bridge the gap between two cultures. | Uma refeição partilhada pode diminuir a distância entre duas culturas.
+s rafael The two countries have signed a trade agreement about corn. | Os dois países assinaram um acordo comercial sobre milho.
+s jose Our chairs helped us open new markets in Asia. | As nossas cadeiras nos ajudaram a abrir novos mercados na Ásia.
+s flavia They gave us a warm welcome at the airport. | Eles nos deram uma calorosa recepção no aeroporto.
+s beatriz Respect cultural differences, but keep your values. | Respeite as diferenças culturais, mas conserve os seus valores.
+s jose I ate with my hands. When in Rome, do as the Romans do. | Eu comi com as mãos. Em Roma, faça como os romanos.
+s rafael Small farmers want to trade on equal terms. | Os pequenos agricultores querem negociar em pé de igualdade.
+s beatriz Your flowers helped to smooth things over. | As suas flores ajudaram a apaziguar os ânimos.
+s flavia Go out of your way to learn their names. | Faça um esforço especial para aprender o nome deles.
+N Preferir com elegância | I would rather + verbo: I would rather wait = eu preferiria esperar. // I would rather you + passado: I would rather you called me = eu preferiria que você me ligasse. // O passado, aqui, não fala de ontem: é distância, e distância é cortesia. // rather than = em vez de.
+f 1 told / tell / telling | “I would rather you” + verbo no passado.
+f 2 bridge / bride / bright | “Bridge the gap” = diminuir a distância. “Bride” é noiva!
+f 5 welcome / income / outcome | “A warm welcome” = uma calorosa recepção.
+f 8 terms / turns / teams | “On equal terms” = em pé de igualdade.
+x Your partner calls you at midnight. You prefer mornings. What do you say? | *I would rather you called me in the morning. | I would rather you will call in the morning. | I rather you calling in the morning. | “I would rather you” + passado = eu preferiria que você.
+x You are a guest in a country where people take off their shoes at the door. What do you do? | *I take off my shoes. When in Rome! | I keep my boots on. | I ask them to wear boots, too. | “When in Rome, do as the Romans do.”
+x Two partners had an argument. Someone brings coffee and asks about their children. What is this person doing? | *Smoothing things over | Opening new markets | Signing a trade agreement | “Smooth things over” = apaziguar os ânimos.
+P Nos Estados Unidos, “rather” tem a boca bem aberta: “RÆ-dhâr”. No meio, a língua passa entre os dentes. | ae_sound
+T1 Eu preferiria que você | Pedir com elegância. | Quando você concluir esta lição, um pedido seu vai soar como um convite.
+T2 Em Roma, como os romanos | Entrar na casa dos outros com respeito. | Quando estiver longe de casa, você vai saber onde deixar os sapatos.
+D A meia do papai
+jose: In their country, guests take off their shoes at the door. | No país deles, as visitas tiram os sapatos na porta.
+beatriz: When in Rome, my love! What did you do? | Em Roma, como os romanos, meu amor! O que você fez?
+jose: I took them off, and everybody saw my big toe. | Eu tirei, e todo mundo viu o meu dedão.
+cecilia: Daddy's sock has a window! | A meia do papai tem uma janela!
+arthur: Did you lose the contract, Dad? | O senhor perdeu o contrato, papai?
+jose: No. They gave me new socks, and then they signed it! | Não. Eles me deram meias novas e depois assinaram!
+L Mangas do outro lado do mundo
+rafael: Your phone rang at four in the morning. | O seu telefone tocou às quatro da manhã.
+flavia: I know. It was good news from a faraway country. | Eu sei. Era uma boa notícia de um país distante.
+rafael: Did the mangoes arrive? | As mangas chegaram?
+flavia: Yes! They sent me a picture of a school full of children eating them. | Chegaram! Eles me mandaram a foto de uma escola cheia de crianças comendo.
+rafael: Our mangoes, from our trees! | As nossas mangas, das nossas árvores!
+flavia: Wake up Noah. He watered those trees all summer. | Acorde o Noah. Ele regou aquelas árvores o verão inteiro.
+? When did the phone ring? | *At four in the morning | At noon | During dinner
+? What arrived safely? | *The mangoes | The chairs | The children
+? Why does Flávia want to wake up Noah? | *He helped to grow the mangoes | He is late for school | He has a phone call
+H 🧊 O Homem que Vendeu Gelo no Calor | Boston, 1806. Frederic Tudor tem vinte e dois anos e uma ideia: cortar o gelo dos lagos e vendê-lo em países onde nunca se viu inverno. Os jornais riem dele. Flávia conta a história.
+flavia: The first ship arrived with ice, but nobody there knew what to do with it. | O primeiro navio chegou com gelo, mas ninguém lá sabia o que fazer com ele.
+noah: You put it in your juice! | A gente põe no suco!
+!de What was the problem with the first trip? | *People didn't know how to use ice | The ship got lost | The juice was too sweet | O gelo derreteu no porto. Ele voltou quase sem nada, e não desistiu.
+rafael: So he taught them to make cold drinks and to keep food fresh. | Então ele ensinou a fazer bebidas geladas e a conservar a comida fresca.
+flavia: And he learned to cover the ice with sawdust, so that it wouldn't melt. | E aprendeu a cobrir o gelo com serragem, para que não derretesse.
+!m Em 1833, ele mandou um navio para a Índia: quatro meses de mar, cruzando duas vezes o calor do equador. O que você acha que chegou lá? | *Boa parte do gelo, ainda congelada | Só água | Um navio cheio de peixes | A Índia bebeu água gelada de um lago de Boston.
+noah: Ice from a lake, on the other side of the world! | Gelo de um lago, do outro lado do mundo!
+rafael: A lake, a ship, and some sawdust can bridge the gap between two worlds. | Um lago, um navio e um pouco de serragem podem diminuir a distância entre dois mundos.
+!ce Complete, como um bom vendedor diria ao primeiro cliente: “I would rather you ___ it before you buy it.” | *tasted | taste | tasting | “I would rather you” + passado = eu preferiria que você provasse.
+flavia: In 1834, one of his ships came to Rio de Janeiro, full of ice and apples. | Em 1834, um dos navios dele chegou ao Rio de Janeiro, cheio de gelo e de maçãs.
+noah: So he sent winter to Brazil! | Então ele mandou o inverno para o Brasil!
+!de What did the ship bring to Rio? | *Ice and apples | Snow boots | Cold soup | Como água fresca para quem tem sede, assim é a boa notícia que vem de terra distante.
+R flavia Welcome to our farm! How was your trip? | Bem-vindo à nossa fazenda! Como foi a viagem?
+> Long, but you have given us a warm welcome. | Longa, mas vocês nos deram uma calorosa recepção. | Very good, thank you. What a beautiful place! ; We slept on the plane, ma'am. ; I brought you some tea from my country.
++ Thank you! Would you like to see the numbers first or have lunch? | Obrigada! Você gostaria de ver os números primeiro ou de almoçar?
+> Lunch first. When in Rome! | Almoçar primeiro. Em Roma, como os romanos! | I would rather you showed me the trees. ; A shared meal can bridge the gap. ; As you wish. I'm your guest.
++ Wonderful. And what are you hoping to take home? | Que maravilha. E o que você espera levar para casa?
+> A trade agreement on equal terms. | Um acordo comercial em pé de igualdade. | Good news for my company, ma'am. ; A new friendship and some mangoes. ; New markets for both of us.
+I Você é o tipo de pessoa que entra na casa dos outros com os sapatos na mão.
+J Quando estiver em terra estranha, você vai olhar primeiro como os outros fazem.
+F Imagine um copo de água gelada numa tarde de quarenta graus. | O gelo veio de um lago, do outro lado do mundo. | Perceba até onde uma boa ideia consegue viajar sem derreter.
+
+=== 124 | w140 | r_sound short_i final_consonant
+G Língua de contrato: shall (obrigação), may not (proibição), provided that, in the event of, hereby.
+c The terms and conditions | Os termos e condições
+c Provided that | Contanto que
+c In the event of | Em caso de
+c Legally binding | Com força de lei
+c A breach of contract | Uma quebra de contrato
+c Terminate the contract | Rescindir o contrato
+c Within thirty days | No prazo de trinta dias
+c Fulfill an obligation | Cumprir uma obrigação
+c Hereby | Por meio deste
+c To the letter | À risca
+s jose Read the terms and conditions before you sign. | Leia os termos e condições antes de assinar.
+s beatriz You may use our name, provided that you ask first. | Você pode usar o nosso nome, contanto que peça antes.
+s flavia In the event of a storm, the delivery will wait. | Em caso de tempestade, a entrega vai esperar.
+s beatriz An email can be legally binding, so be careful. | Um e-mail pode ter força de lei, então tenha cuidado.
+s jose For us, a late delivery is a breach of contract. | Para nós, uma entrega atrasada é uma quebra de contrato.
+s rafael Either company may terminate the contract in writing. | Qualquer das empresas pode rescindir o contrato por escrito.
+s flavia The payment is due within thirty days. | O pagamento vence no prazo de trinta dias.
+s jose My father taught me to fulfill an obligation before the deadline. | O meu pai me ensinou a cumprir uma obrigação antes do prazo.
+s beatriz We hereby agree to the following terms. | Por meio deste, nós concordamos com os seguintes termos.
+s rafael He followed the contract to the letter. | Ele seguiu o contrato à risca.
+N A língua dos contratos | shall = obrigação: The seller shall deliver the goods. // may = permissão; may not = proibição. // provided that = contanto que; in the event of + substantivo = em caso de. // hereby = por este ato: quem diz “I hereby promise” já está cumprindo o que diz. // Leia “shall” devagar: é ali que mora o dever.
+f 2 provided / prevented / protected | “Provided that” = contanto que.
+f 3 event / even / evening | “In the event of” = em caso de.
+f 5 breach / beach / bridge | “Breach” = quebra. “Beach” é praia!
+f 10 letter / ladder / later | “To the letter” = à risca, letra por letra.
+x The contract says, “The buyer may not sell the product before June.” Can he sell it in May? | *No, he can't. | Yes, if he smiles. | Only at night. | Em contrato, “may not” = não pode.
+x A storm closes the port. Which words should be in the contract? | *In the event of a storm | In the middle of a song | In front of the port | “In the event of” = em caso de.
+x What does “legally binding” mean? | *You must do what you signed. | You can forget it tomorrow. | It's only a suggestion. | “Legally binding” = com força de lei.
+P “Breach” tem o R logo depois do B, com a língua recolhida: “briitch”. Sem o R, vira praia. | r_sound
+T1 Contanto que | Ler um contrato sem medo. | Quando você concluir esta lição, a letra miúda vai ficar do tamanho da letra grande.
+T2 À risca | Cumprir o que se assinou. | Quando for assinar, a sua mão vai esperar os seus olhos terminarem.
+D O contrato das histórias
+arthur: Dad, we have written a contract for you. | Papai, nós escrevemos um contrato para o senhor.
+jose: “The father shall read two stories every night.” | “O pai deverá ler duas histórias toda noite.”
+cecilia: Three! | Três!
+jose: “In the event of sleep, the children may wake him up.” | “Em caso de sono, os filhos poderão acordá-lo.”
+beatriz: Now read the last line, my love. | Agora leia a última linha, meu amor.
+jose: “This contract ends when we are taller than you.” | “Este contrato termina quando nós formos mais altos do que o senhor.”
+L O papel do avô
+jose: A young man came in today with an old chair and an even older paper. | Um rapaz entrou aqui hoje com uma cadeira velha e um papel mais velho ainda.
+beatriz: What did the paper say? | O que o papel dizia?
+jose: “If this chair breaks, I will fix it.” It was signed by my grandfather. | “Se esta cadeira quebrar, eu a conserto.” Estava assinado pelo meu avô.
+beatriz: That can't be legally binding anymore, can it? | Isso não pode mais ter força de lei, pode?
+jose: Maybe not. I fixed it this afternoon. | Talvez não. Eu consertei hoje à tarde.
+beatriz: To the letter, as always. | À risca, como sempre.
+? What did the young man bring? | *An old chair and a paper | A new contract | A picture of his grandfather
+? Who had signed the paper? | *José's grandfather | Beatriz | The young man
+? What did José do? | *He fixed the chair | He called a lawyer | He bought the chair
+H 🖋️ Cem Centavos por Dólar | Estados Unidos, 1894. Mark Twain, um dos escritores mais queridos do país, perde tudo com uma editora e uma máquina que não funciona. Aos cinquenta e oito anos, ele deve uma fortuna. José conta a história.
+jose: The law didn't ask him to pay everything. The people he owed would accept half. | A lei não exigia que ele pagasse tudo. As pessoas a quem ele devia aceitariam a metade.
+arthur: So he paid half, and that was the end? | Então ele pagou a metade, e pronto?
+!m O que você acha que ele decidiu? | *Pagar tudo, até o último centavo | Mudar de nome | Nunca mais escrever | “A honra”, disse ele, “é um patrão mais duro do que a lei.”
+beatriz: He wasn't young, he wasn't well, and he was tired of traveling. | Ele não era jovem, não estava bem de saúde e estava cansado de viajar.
+jose: But he went around the world, giving talks every night to pay his debt. | Mas deu a volta ao mundo, fazendo palestras toda noite para pagar a dívida.
+!de How did he earn the money? | *By giving talks around the world | By selling the machine | By winning a prize | Austrália, Índia, África do Sul. Toda noite, uma plateia nova, e a mesma dívida.
+arthur: How long did it take him? | Quanto tempo ele levou?
+jose: About four years. In 1898, he paid the last dollar. | Uns quatro anos. Em 1898, ele pagou o último dólar.
+!ce Complete: “He kept his promise to the ___.” | *letter | ladder | later | “To the letter” = à risca.
+beatriz: People all over the country called him a hero. | Gente do país inteiro o chamou de herói.
+arthur: For paying a bill? | Por pagar uma conta?
+!de Why was it more than paying a bill? | *He paid what no law asked him to pay | He paid with old coins | He wanted a new hat | É melhor não prometer do que prometer e não cumprir. Ele prometeu. E cumpriu.
+R beatriz We are almost ready to sign. Is there anything you would like to change? | Nós estamos quase prontos para assinar. Há algo que você gostaria de mudar?
+> Yes. What happens in the event of a storm? | Sim. O que acontece em caso de tempestade? | I agree, provided that we can deliver in May. ; May I read the terms and conditions again? ; Page four isn't clear to me, ma'am.
++ Good question. The delivery waits, and nobody pays a fine. | Boa pergunta. A entrega espera, e ninguém paga multa.
+> Perfect. And when is the payment due? | Perfeito. E quando vence o pagamento? | Then I have no more questions. ; Is the email legally binding, too? ; Could we put that in writing?
++ Within thirty days. Would you like to use my pen? | No prazo de trinta dias. Quer usar a minha caneta?
+> Thank you. I'll follow it to the letter. | Obrigado. Eu vou segui-lo à risca. | Yes, and here is my hand, too. ; With pleasure, ma'am. ; Thank you. A promise is a promise.
+I Você é o tipo de pessoa cuja assinatura não precisa de testemunha.
+J Quando for prometer, a sua língua vai esperar o seu coração fazer as contas.
+F Imagine uma folha branca e uma caneta pesada. | Embaixo, só o seu nome. | Perceba quanta gente vai dormir tranquila por causa dele.
+
+=== 125 | w66 | tion silent schwa
+G Decidir em inglês: previsão com might e is likely to; promessa com will; revisão das condicionais.
+c The bottom line | No fim das contas
+c A tough call | Uma decisão difícil
+c At stake | Em jogo
+c Stand to lose | Arriscar-se a perder
+c Sleep on it | Consultar o travesseiro
+c See the big picture | Ver o todo
+c All things considered | Levando tudo em conta
+c Follow your conscience | Seguir a sua consciência
+c There is no turning back | Não há volta
+c Take the high road | Agir com nobreza
+s jose The bottom line is simple: people come first. | No fim das contas, é simples: as pessoas vêm primeiro.
+s beatriz Closing the old store was a tough call. | Fechar a loja antiga foi uma decisão difícil.
+s flavia Think carefully, because our good name is at stake. | Pense bem, porque o nosso bom nome está em jogo.
+s rafael If it doesn't rain, we stand to lose the whole harvest. | Se não chover, nós nos arriscamos a perder a colheita inteira.
+s jose It's a big decision, so let me sleep on it. | É uma decisão grande, então deixe-me consultar o travesseiro.
+s beatriz Step back from the drawing to see the big picture. | Afaste-se do desenho para ver o todo.
+s flavia All things considered, this is the best offer. | Levando tudo em conta, esta é a melhor proposta.
+s jose When the numbers disagree, follow your conscience. | Quando os números discordarem, siga a sua consciência.
+s rafael Once we cut these trees, there is no turning back. | Depois que cortarmos estas árvores, não há volta.
+s beatriz They insulted us, but we will take the high road. | Eles nos insultaram, mas nós vamos agir com nobreza.
+N A frase de quem decide | Pesar: all things considered; what is at stake? // Prever com modéstia: it might rain; it is likely to rain. // Prometer com firmeza: we will not lie. // Previsão pede “might”. Promessa pede “will”. // Quem troca um pelo outro promete a chuva e duvida da honra.
+f 3 stake / steak / stick | “At stake” = em jogo. “Steak” é bife, com o mesmo som!
+f 5 on / at / under | “Sleep on it” = consultar o travesseiro.
+f 8 conscience / conscious / science | “Conscience” = consciência moral. “Conscious” é acordado, ciente.
+f 10 road / rod / load | “Take the high road” = agir com nobreza.
+x You have to decide something big, and it's eleven o'clock at night. What do you say? | *Let me sleep on it. | Let me sleep under it. | Let me sleep in the meeting. | “Sleep on it” = consultar o travesseiro.
+x A competitor is telling lies about your company. How do you take the high road? | *I answer with the truth, without insults. | I move to the mountains. | I tell bigger lies. | “Take the high road” = agir com nobreza.
+x Which sentence comes from someone who sees the big picture? | *It costs more today, but it protects our children. | I don't like the color of this pen. | I only care about Friday. | “See the big picture” = ver o todo.
+P “Conscience” engana o olho: “KÓN-shâns”. O “sci” vira “sh”. Já “conscious” termina em S, sem o N: “KÓN-shâs”. | tion
+T1 O que está em jogo | Pesar uma decisão grande. | Quando você concluir esta lição, vai saber pôr em inglês cada coisa no seu prato da balança.
+T2 A centelha | Decidir com a consciência. | Quando os números discordarem, uma voz pequena vai falar claro.
+D O trampolim
+noah: Dad, I'm going to jump into the pool! | Papai, eu vou pular na piscina!
+rafael: It's a big decision, son. Would you like to sleep on it? | É uma decisão grande, filho. Quer consultar o travesseiro?
+noah: No! There is no turning back! | Não! Não há volta!
+flavia: He has been standing there for twenty minutes. | Ele está parado ali há vinte minutos.
+antonella: Mommy, the dog jumped! | Mamãe, o cachorro pulou!
+noah: Then I'm going, too! | Então eu também vou!
+L Três da manhã
+beatriz: You got up at three in the morning again. | Você se levantou às três da manhã de novo.
+jose: The offer is excellent. We would double our sales. | A proposta é excelente. Nós dobraríamos as vendas.
+beatriz: But something is bothering you. | Mas alguma coisa está incomodando você.
+jose: They want us to write “made by hand” on chairs made by machines. | Eles querem que nós escrevamos “feito à mão” em cadeiras feitas por máquinas.
+beatriz: Then you already know the answer. | Então você já sabe a resposta.
+jose: I do. I only needed to hear it in your voice. | Sei. Eu só precisava ouvi-la na sua voz.
+? Why is the offer tempting? | *They would sell twice as much | They would work less | They would move to the beach
+? What is wrong with the offer? | *They would have to lie | The price is too low | The chairs are ugly
+? What has José decided? | *To say no | To say yes | To ask for more money
+H 🌊 O Bilhete na Carteira | Inglaterra, 5 de junho de 1944, antes do amanhecer. Chove e venta. Mais de cento e cinquenta mil homens esperam uma única palavra. O general Eisenhower tem que decidir se eles atravessam o mar. José conta a história.
+jose: The weather expert said that the storm might stop for one day. | O meteorologista disse que a tempestade talvez parasse por um dia.
+arthur: Only “might”? | Só “talvez”?
+!de What did the weather expert promise? | *Nothing certain | Two weeks of sun | More rain | Um “might”, e a liberdade de um continente em jogo.
+jose: Eisenhower thought in silence. Then he said that they would go. | Eisenhower pensou em silêncio. Depois disse que eles iriam.
+beatriz: That same day, he wrote a short note and put it in his wallet. | Naquele mesmo dia, ele escreveu um bilhete curto e o guardou na carteira.
+!m O que você acha que dizia o bilhete? | *Se tudo der errado, a culpa é só minha. | Se tudo der certo, quero uma medalha. | Comprar pão e café. | Ele o escreveu para o caso de a invasão fracassar.
+jose: He wrote that the soldiers had done all that courage could do, and that the blame was his alone. | Ele escreveu que os soldados tinham feito tudo o que a coragem podia fazer, e que a culpa era só dele.
+arthur: But they won, Dad! | Mas eles venceram, papai!
+!ce Complete: “If they had lost, he would have ___ the blame.” | *taken | took | take | “Would have” + particípio: “taken” = ele teria assumido a culpa.
+beatriz: Weeks later, the note was still in his wallet. | Semanas depois, o bilhete ainda estava na carteira dele.
+jose: One of his officers asked to keep it. That's why we can read it today. | Um dos oficiais dele pediu para guardá-lo. É por isso que nós podemos lê-lo hoje.
+!de What does the note tell us about him? | *He took responsibility before he knew the result | He loved writing letters | He was sure that he would win | A consciência assina antes de saber o resultado.
+R jose The other company wants an answer today. What do you think? | A outra empresa quer uma resposta hoje. O que você acha?
+> It's a tough call. What is at stake? | É uma decisão difícil. O que está em jogo? | I would rather sleep on it, sir. ; All things considered, I would say yes. ; What does your conscience say?
++ Our name, and the jobs of two hundred families. | O nosso nome e o emprego de duzentas famílias.
+> Then the bottom line isn't the price. | Então, no fim das contas, não se trata do preço. | We stand to lose more than money. ; Let's step back and see the big picture. ; Then there is no turning back.
++ And if I say no, they may speak badly of us. | E, se eu disser não, eles podem falar mal de nós.
+> Let them talk. We'll take the high road. | Deixe que falem. Nós vamos agir com nobreza. | Follow your conscience, sir. ; If you say no, say it kindly. ; I'll be by your side.
+I Você é o tipo de pessoa que assina a decisão antes de saber o resultado.
+J Quando muita coisa estiver em jogo, uma centelha pequena vai lhe mostrar o caminho.
+F Imagine uma sala silenciosa, com a chuva batendo na janela. | Alguém anda de um lado para o outro e para. | Perceba que existe, antes de toda palavra grande, um instante em que só a consciência fala.

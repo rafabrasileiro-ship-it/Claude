@@ -1,0 +1,767 @@
+{
+ "id": "L105",
+ "number": 105,
+ "origin": "autoral",
+ "title": "C. S. Lewis",
+ "grammar": "Frases de destaque: What … is …; It was … that …; All he wanted was …",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "What strikes me is",
+   "pt": "O que me impressiona é"
+  },
+  {
+   "id": "c2",
+   "en": "It was then that",
+   "pt": "Foi então que"
+  },
+  {
+   "id": "c3",
+   "en": "At the testing point",
+   "pt": "No momento da prova"
+  },
+  {
+   "id": "c4",
+   "en": "Stand firm",
+   "pt": "Permanecer firme"
+  },
+  {
+   "id": "c5",
+   "en": "Come to believe",
+   "pt": "Passar a acreditar"
+  },
+  {
+   "id": "c6",
+   "en": "Against his will",
+   "pt": "Contra a própria vontade"
+  },
+  {
+   "id": "c7",
+   "en": "A glimpse of",
+   "pt": "Um vislumbre de"
+  },
+  {
+   "id": "c8",
+   "en": "Make sense of",
+   "pt": "Dar sentido a"
+  },
+  {
+   "id": "c9",
+   "en": "Let alone",
+   "pt": "Muito menos"
+  },
+  {
+   "id": "c10",
+   "en": "All he wanted was",
+   "pt": "Tudo o que ele queria era"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "beto",
+   "en": "What strikes me is how simple his words are.",
+   "pt": "O que me impressiona é como as palavras dele são simples."
+  },
+  {
+   "id": "s2",
+   "who": "clara",
+   "en": "It was then that I understood my father.",
+   "pt": "Foi então que eu entendi o meu pai."
+  },
+  {
+   "id": "s3",
+   "who": "beto",
+   "en": "You find out what a man believes at the testing point.",
+   "pt": "Você descobre no que um homem acredita no momento da prova."
+  },
+  {
+   "id": "s4",
+   "who": "clara",
+   "en": "It takes courage to stand firm when everyone else runs.",
+   "pt": "É preciso coragem para permanecer firme quando todos os outros correm."
+  },
+  {
+   "id": "s5",
+   "who": "beto",
+   "en": "How did such a skeptical man come to believe in God?",
+   "pt": "Como um homem tão cético passou a acreditar em Deus?"
+  },
+  {
+   "id": "s6",
+   "who": "clara",
+   "en": "My patient stayed in bed against his will.",
+   "pt": "O meu paciente ficou na cama contra a própria vontade."
+  },
+  {
+   "id": "s7",
+   "who": "beto",
+   "en": "A good story can give us a glimpse of heaven.",
+   "pt": "Uma boa história pode nos dar um vislumbre do céu."
+  },
+  {
+   "id": "s8",
+   "who": "clara",
+   "en": "She was trying to make sense of her pain.",
+   "pt": "Ela tentava dar sentido à sua dor."
+  },
+  {
+   "id": "s9",
+   "who": "gael",
+   "en": "I can't lift this box, let alone carry it.",
+   "pt": "Eu não consigo erguer esta caixa, muito menos carregá-la."
+  },
+  {
+   "id": "s10",
+   "who": "beto",
+   "en": "All he wanted was a quiet room and a good book.",
+   "pt": "Tudo o que ele queria era um quarto silencioso e um bom livro."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Sem neve no armário",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "gael",
+     "en": "Mom, I'm inside the closet, and there is no snow here!",
+     "pt": "Mamãe, eu estou dentro do armário, e não tem neve nenhuma aqui!"
+    },
+    {
+     "who": "clara",
+     "en": "What strikes me is how many socks are in there.",
+     "pt": "O que me impressiona é quantas meias tem aí."
+    },
+    {
+     "who": "gael",
+     "en": "All I wanted was to find a lion.",
+     "pt": "Tudo o que eu queria era achar um leão."
+    },
+    {
+     "who": "laura",
+     "en": "I'm a lion!",
+     "pt": "Eu sou um leão!"
+    },
+    {
+     "who": "beto",
+     "en": "And who is knocking on the door from the inside?",
+     "pt": "E quem está batendo na porta por dentro?"
+    },
+    {
+     "who": "gael",
+     "en": "Dad, the closet won't open!",
+     "pt": "Papai, o armário não quer abrir!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O professor que respondia cartas",
+  "lines": [
+   {
+    "who": "beto",
+    "en": "Children from all over the world wrote to Lewis.",
+    "pt": "Crianças do mundo inteiro escreviam para Lewis."
+   },
+   {
+    "who": "clara",
+    "en": "Surely he couldn't read all those letters, let alone answer them.",
+    "pt": "Com certeza ele não conseguia ler todas aquelas cartas, muito menos responder."
+   },
+   {
+    "who": "beto",
+    "en": "He answered them by hand, almost every morning.",
+    "pt": "Ele as respondia à mão, quase toda manhã."
+   },
+   {
+    "who": "clara",
+    "en": "And his own books had to wait?",
+    "pt": "E os livros dele tinham que esperar?"
+   },
+   {
+    "who": "beto",
+    "en": "Yes. Somewhere, a boy was looking inside the mailbox.",
+    "pt": "Tinham. Em algum lugar, um menino estava olhando dentro da caixa de correio."
+   },
+   {
+    "who": "clara",
+    "en": "That reminds me: Gael's teacher is still waiting for your answer.",
+    "pt": "Isso me lembra: a professora do Gael ainda está esperando a sua resposta."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Who wrote to Lewis?",
+    "options": [
+     "Children",
+     "Soldiers",
+     "Kings"
+    ],
+    "answer": "Children",
+    "lang": "pt"
+   },
+   {
+    "q": "How did he answer the letters?",
+    "options": [
+     "By hand",
+     "By phone",
+     "With a machine"
+    ],
+    "answer": "By hand",
+    "lang": "pt"
+   },
+   {
+    "q": "Who is waiting for Beto's answer?",
+    "options": [
+     "Gael's teacher",
+     "A boy in England",
+     "Clara's patient"
+    ],
+    "answer": "Gael's teacher",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "Tem Alguma Coisa Aí Atrás?",
+  "icon": "🚪",
+  "cast": [
+   "beto",
+   "gael",
+   "clara"
+  ],
+  "intro": "Inglaterra, setembro de 1939. Por causa das bombas, milhares de crianças deixam Londres. Algumas meninas vão morar na casa de um professor solteirão, em Oxford. Ele se chama C. S. Lewis.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "They say that one of the girls was looking at an old wardrobe.",
+      "pt": "Conta-se que uma das meninas estava olhando para um velho guarda-roupa."
+     },
+     {
+      "who": "gael",
+      "en": "And she asked, “Is there anything behind it?”",
+      "pt": "E ela perguntou: “Tem alguma coisa aí atrás?”"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What did the girl want to know?",
+     "options": [
+      "What was behind the wardrobe",
+      "What was for dinner",
+      "Where the professor kept his money"
+     ],
+     "answer": "What was behind the wardrobe",
+     "lang": "en",
+     "why": "Uma pergunta de criança, no meio de uma guerra."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "clara",
+      "en": "At that time, he hardly knew how to talk to children, let alone write for them.",
+      "pt": "Naquela época, ele mal sabia conversar com crianças, muito menos escrever para elas."
+     },
+     {
+      "who": "beto",
+      "en": "But he had had a picture in his mind for years: snow, a lamp, and an umbrella.",
+      "pt": "Mas ele tinha uma imagem na cabeça havia anos: neve, um lampião e um guarda-chuva."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que você acha que ele pôs atrás da porta?",
+     "options": [
+      "Um país inteiro, coberto de neve",
+      "Uma parede branca",
+      "Uma caixa de meias"
+     ],
+     "answer": "Um país inteiro, coberto de neve",
+     "lang": "pt",
+     "why": "Em 1950, saiu “O Leão, a Feiticeira e o Guarda-Roupa”."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gael",
+      "en": "Four children go in, and there is a war on the other side, too!",
+      "pt": "Quatro crianças entram, e do outro lado também tem uma guerra!"
+     },
+     {
+      "who": "beto",
+      "en": "One of them betrays the others. And the great lion takes his place.",
+      "pt": "Um deles trai os outros. E o grande leão toma o lugar dele."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete: “It was then ___ the children found out how brave they were.”",
+     "options": [
+      "that",
+      "what",
+      "than"
+     ],
+     "answer": "that",
+     "lang": "en",
+     "why": "“It was then that” = foi então que."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "clara",
+      "en": "They were afraid, and they went anyway. Courage is every virtue at the testing point.",
+      "pt": "Eles tinham medo, e foram assim mesmo. Coragem é toda virtude no momento da prova."
+     },
+     {
+      "who": "gael",
+      "en": "Mom, may I look behind my closet one more time?",
+      "pt": "Mamãe, eu posso olhar atrás do meu armário mais uma vez?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What is courage, according to Clara?",
+     "options": [
+      "Doing right at the hardest moment",
+      "Never feeling any fear",
+      "Having a lion for a friend"
+     ],
+     "answer": "Doing right at the hardest moment",
+     "lang": "en",
+     "why": "Naquela noite, ficou uma luz acesa dentro do armário."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "beto",
+  "ask": "You look thoughtful. What are you reading?",
+  "askPt": "Você parece pensativo. O que está lendo?",
+  "model": "A book about courage. What strikes me is its honesty.",
+  "modelPt": "Um livro sobre coragem. O que me impressiona é a honestidade dele.",
+  "accept": [
+   "A book about courage. What strikes me is its honesty.",
+   "A story about four children and a lion.",
+   "An old book by C. S. Lewis.",
+   "I'm trying to make sense of it."
+  ],
+  "turns": [
+   {
+    "ask": "And do you think that you are brave?",
+    "askPt": "E você acha que é corajoso?",
+    "model": "I will find out at the testing point.",
+    "modelPt": "Eu vou descobrir no momento da prova.",
+    "accept": [
+     "I will find out at the testing point.",
+     "Not always, sir. But I try to stand firm.",
+     "I can't say that, let alone prove it.",
+     "With God's help, yes."
+    ]
+   },
+   {
+    "ask": "That's an honest answer. What would you tell a frightened child?",
+    "askPt": "É uma resposta honesta. O que você diria a uma criança assustada?",
+    "model": "All she needs is someone by her side.",
+    "modelPt": "Tudo de que ela precisa é alguém ao lado dela.",
+    "accept": [
+     "All she needs is someone by her side.",
+     "I would stay and hold her hand.",
+     "I would read her a story.",
+     "It's all right to be afraid."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w14",
+ "tips": [
+  "s_cluster",
+  "final_consonant",
+  "th_voiced"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que permanece firme quando os outros olham para os lados.",
+  "presupposition": "Quando vir uma porta velha, uma pergunta de criança vai lhe ocorrer: “Is there anything behind it?”",
+  "futurePacing": [
+   "Imagine a sua mão na maçaneta de um guarda-roupa antigo.",
+   "Um ar frio passa pelos seus dedos.",
+   "Perceba que a coragem começa assim: com uma porta entreaberta."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "O que me impressiona",
+   "objective": "Pôr a luz na parte certa da frase.",
+   "intro": "Quando você concluir esta lição, vai saber em que palavra acender a luz.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Clara helped you, and nobody else did. How do you put the light on her?",
+     "options": [
+      "It was Clara who helped me.",
+      "Clara was it who help me.",
+      "Was Clara helped me."
+     ],
+     "answer": "It was Clara who helped me.",
+     "explain": "“It was … who” = foi … quem.",
+     "speak": "It was Clara who helped me."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "He can't cook an egg. And a whole dinner?",
+     "options": [
+      "He can't cook an egg, let alone a dinner.",
+      "He can cook a dinner, let alone an egg.",
+      "He can't cook an egg, so he cooks dinner."
+     ],
+     "answer": "He can't cook an egg, let alone a dinner.",
+     "explain": "“Let alone” = muito menos.",
+     "speak": "He can't cook an egg, let alone a dinner."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "No momento da prova",
+   "objective": "Falar de fé, de dúvida e de coragem.",
+   "intro": "Quando chegar a hora difícil, uma frase firme vai estar com você.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Acender a luz na palavra certa",
+     "body": "What + frase + is = o que … é: What strikes me is his patience.\nIt was … that = foi … que: It was then that I understood.\nPara pessoas, who: It was Clara who helped me.\nAll + frase + was = tudo o que … era: All he wanted was peace.\nEm português nós fazemos igual: “Foi ela que me ajudou.”",
+     "examples": [
+      "s1",
+      "s2",
+      "s7"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "strikes",
+     "options": [
+      "strikes",
+      "strike",
+      "striking"
+     ],
+     "explain": "“What” pede verbo no singular: “what strikes me is”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "that",
+     "options": [
+      "that",
+      "what",
+      "than"
+     ],
+     "explain": "“It was then that” = foi então que."
+    },
+    {
+     "kind": "fill",
+     "ref": "s7",
+     "blank": "glimpse",
+     "options": [
+      "glimpse",
+      "glance",
+      "glove"
+     ],
+     "explain": "“A glimpse of” = um vislumbre de. “Glance” é olhadela e pede “at”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O professor que respondia cartas",
+   "objective": "Captar quem fala, o que acontece e por quê.",
+   "intro": "Quando você relaxar e só escutar, vai notar que o sentido chega antes da tradução.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Sem neve no armário",
+   "objective": "Prever a próxima fala, como numa conversa de verdade.",
+   "intro": "Quando você adivinhar a resposta antes de ela aparecer, vai saber que já pensa em inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Ganhar firmeza na dicção e responder de viva voz.",
+   "intro": "Quando você falar devagar e com calma, vai notar que a clareza vem sozinha.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Strikes” começa com três consoantes seguidas e nenhuma vogal antes: “straiks”, e nunca “istraiks”.",
+     "tip": "s_cluster"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "Tem Alguma Coisa Aí Atrás?",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "When do we find out who is really brave?",
+     "options": [
+      "At the testing point",
+      "On the best day of the year",
+      "Before anything happens"
+     ],
+     "answer": "At the testing point",
+     "explain": "“At the testing point” = no momento da prova.",
+     "speak": "At the testing point"
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "alone",
+     "options": [
+      "alone",
+      "along",
+      "aloud"
+     ],
+     "explain": "“Let alone” = muito menos."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s9"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

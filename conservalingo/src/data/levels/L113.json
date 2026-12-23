@@ -1,0 +1,767 @@
+{
+ "id": "L113",
+ "number": 113,
+ "origin": "autoral",
+ "title": "Oratória Pública",
+ "grammar": "Ritmo de discurso: trios, repetição e let us; perguntas que não esperam resposta.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Speak in public",
+   "pt": "Falar em público"
+  },
+  {
+   "id": "c2",
+   "en": "Make eye contact",
+   "pt": "Olhar nos olhos"
+  },
+  {
+   "id": "c3",
+   "en": "Project your voice",
+   "pt": "Projetar a voz"
+  },
+  {
+   "id": "c4",
+   "en": "A dramatic pause",
+   "pt": "Uma pausa dramática"
+  },
+  {
+   "id": "c5",
+   "en": "Stage fright",
+   "pt": "Medo de palco"
+  },
+  {
+   "id": "c6",
+   "en": "Capture their attention",
+   "pt": "Prender a atenção deles"
+  },
+  {
+   "id": "c7",
+   "en": "Ladies and gentlemen",
+   "pt": "Senhoras e senhores"
+  },
+  {
+   "id": "c8",
+   "en": "Get to the point",
+   "pt": "Ir direto ao ponto"
+  },
+  {
+   "id": "c9",
+   "en": "Stumble over a word",
+   "pt": "Tropeçar numa palavra"
+  },
+  {
+   "id": "c10",
+   "en": "From the bottom of my heart",
+   "pt": "Do fundo do meu coração"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "alice",
+   "en": "Some people would rather swim with sharks than speak in public.",
+   "pt": "Certas pessoas preferem nadar com tubarões a falar em público."
+  },
+  {
+   "id": "s2",
+   "who": "helena",
+   "en": "Make eye contact with the person in the last row.",
+   "pt": "Olhe nos olhos da pessoa da última fila."
+  },
+  {
+   "id": "s3",
+   "who": "lucas",
+   "en": "Project your voice, but don't shout.",
+   "pt": "Projete a voz, mas não grite."
+  },
+  {
+   "id": "s4",
+   "who": "alice",
+   "en": "A dramatic pause is worth ten adjectives.",
+   "pt": "Uma pausa dramática vale dez adjetivos."
+  },
+  {
+   "id": "s5",
+   "who": "helena",
+   "en": "Even great pianists have stage fright.",
+   "pt": "Até grandes pianistas têm medo de palco."
+  },
+  {
+   "id": "s6",
+   "who": "jose",
+   "en": "A good question can capture their attention.",
+   "pt": "Uma boa pergunta pode prender a atenção deles."
+  },
+  {
+   "id": "s7",
+   "who": "ayrton",
+   "en": "Ladies and gentlemen, the bridge is open!",
+   "pt": "Senhoras e senhores, a ponte está aberta!"
+  },
+  {
+   "id": "s8",
+   "who": "beatriz",
+   "en": "You have three minutes, so get to the point.",
+   "pt": "Você tem três minutos, então vá direto ao ponto."
+  },
+  {
+   "id": "s9",
+   "who": "alice",
+   "en": "If you stumble over a word, smile and go on.",
+   "pt": "Se você tropeçar numa palavra, sorria e siga em frente."
+  },
+  {
+   "id": "s10",
+   "who": "jose",
+   "en": "Thank you, from the bottom of my heart.",
+   "pt": "Obrigado, do fundo do meu coração."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O discurso da colher",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "heloisa",
+     "en": "Ladies and gentlemen!",
+     "pt": "Senhoras e senhores!"
+    },
+    {
+     "who": "miguel",
+     "en": "Mom, she is standing on the piano bench with a spoon!",
+     "pt": "Mamãe, ela está em pé no banco do piano com uma colher!"
+    },
+    {
+     "who": "helena",
+     "en": "Look, she is making eye contact with everybody.",
+     "pt": "Olhe, ela está olhando nos olhos de todo mundo."
+    },
+    {
+     "who": "heloisa",
+     "en": "I want more ice cream. Thank you.",
+     "pt": "Eu quero mais sorvete. Obrigada."
+    },
+    {
+     "who": "ayrton",
+     "en": "That was the best speech I have heard this year.",
+     "pt": "Esse foi o melhor discurso que eu ouvi este ano."
+    },
+    {
+     "who": "miguel",
+     "en": "She did get to the point, Dad!",
+     "pt": "Ela foi mesmo direto ao ponto, papai!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Bom dia, às oito da noite",
+  "lines": [
+   {
+    "who": "helena",
+    "en": "How was your speech at city hall?",
+    "pt": "Como foi o seu discurso na prefeitura?"
+   },
+   {
+    "who": "ayrton",
+    "en": "I said “Good morning,” and it was eight o'clock at night.",
+    "pt": "Eu disse “Bom dia”, e eram oito horas da noite."
+   },
+   {
+    "who": "helena",
+    "en": "Oh, no! And what did you do?",
+    "pt": "Ah, não! E o que você fez?"
+   },
+   {
+    "who": "ayrton",
+    "en": "I made a dramatic pause, looked at my watch, and said, “Engineers start early.”",
+    "pt": "Eu fiz uma pausa dramática, olhei o relógio e disse: “Engenheiro começa cedo.”"
+   },
+   {
+    "who": "helena",
+    "en": "Did they laugh?",
+    "pt": "Eles riram?"
+   },
+   {
+    "who": "ayrton",
+    "en": "Yes, and after that, nobody looked at their phones.",
+    "pt": "Riram, e depois disso ninguém olhou para o celular."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What mistake did Ayrton make?",
+    "options": [
+     "He said “Good morning” at night",
+     "He forgot his papers",
+     "He went to the wrong city"
+    ],
+    "answer": "He said “Good morning” at night",
+    "lang": "pt"
+   },
+   {
+    "q": "How did he save the moment?",
+    "options": [
+     "With a joke",
+     "With a song",
+     "With an apology letter"
+    ],
+    "answer": "With a joke",
+    "lang": "pt"
+   },
+   {
+    "q": "What happened after that?",
+    "options": [
+     "Everyone paid attention",
+     "Everyone went home",
+     "The lights went out"
+    ],
+    "answer": "Everyone paid attention",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "Pedrinhas na Boca",
+  "icon": "🪨",
+  "cast": [
+   "alice",
+   "theo",
+   "lucas"
+  ],
+  "intro": "Atenas, quatro séculos antes de Cristo. Um rapaz magro, de voz fraca, sobe para falar diante da assembleia. Antes que ele termine, a multidão já está rindo. Alice conta a história.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "His name was Demosthenes. He ran out of breath, and some words got stuck in his mouth.",
+      "pt": "O nome dele era Demóstenes. Ele perdia o fôlego, e certas palavras ficavam presas na boca."
+     },
+     {
+      "who": "theo",
+      "en": "Like me, without my front teeth?",
+      "pt": "Como eu, sem os dentes da frente?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why did the crowd laugh at him?",
+     "options": [
+      "He had trouble speaking",
+      "He wore a funny hat",
+      "He told a great joke"
+     ],
+     "answer": "He had trouble speaking",
+     "lang": "en",
+     "why": "Ele foi para casa com o rosto escondido no manto."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "So he went to the beach, put small stones in his mouth, and spoke to the sea.",
+      "pt": "Então ele foi à praia, pôs pedrinhas na boca e falou com o mar."
+     },
+     {
+      "who": "lucas",
+      "en": "The waves were louder than any crowd.",
+      "pt": "As ondas faziam mais barulho do que qualquer multidão."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Para que serviam as pedrinhas e as ondas?",
+     "options": [
+      "Para treinar em condições mais duras do que as reais",
+      "Para assustar os peixes",
+      "Para construir uma casa"
+     ],
+     "answer": "Para treinar em condições mais duras do que as reais",
+     "lang": "pt",
+     "why": "Contam que ele também recitava versos subindo morro correndo."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "theo",
+      "en": "Mom, did he swallow a stone?",
+      "pt": "Mamãe, ele engoliu alguma pedra?"
+     },
+     {
+      "who": "alice",
+      "en": "History doesn't say, my love. It only says that he practiced for years.",
+      "pt": "A história não conta, meu amor. Só conta que ele treinou durante anos."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete, com ritmo de discurso: “He spoke, he failed, and he ___ again.”",
+     "options": [
+      "tried",
+      "tries",
+      "trying"
+     ],
+     "answer": "tried",
+     "lang": "en",
+     "why": "Três verbos no passado, três passos: spoke, failed, tried."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "People still study his speeches today, more than two thousand years later.",
+      "pt": "Ainda hoje se estudam os discursos dele, mais de dois mil anos depois."
+     },
+     {
+      "who": "theo",
+      "en": "And the people who laughed at him?",
+      "pt": "E as pessoas que riram dele?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Who remembers their names?",
+     "options": [
+      "Nobody",
+      "Everybody",
+      "Only the king"
+     ],
+     "answer": "Nobody",
+     "lang": "en",
+     "why": "Não é o crítico que importa. O mérito é do homem que está na arena."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "lucas",
+  "ask": "You are going to speak to two hundred people. How do you feel?",
+  "askPt": "Você vai falar para duzentas pessoas. Como está se sentindo?",
+  "model": "I have stage fright, but I'm ready.",
+  "modelPt": "Estou com medo de palco, mas estou pronto.",
+  "accept": [
+   "I have stage fright, but I'm ready.",
+   "A little nervous, sir.",
+   "I have practiced for a week.",
+   "My heart is beating like a drum."
+  ],
+  "turns": [
+   {
+    "ask": "That's normal. What are you going to do first?",
+    "askPt": "É normal. O que você vai fazer primeiro?",
+    "model": "I'm going to breathe and make eye contact.",
+    "modelPt": "Eu vou respirar e olhar nos olhos.",
+    "accept": [
+     "I'm going to breathe and make eye contact.",
+     "I'll look at the last row.",
+     "I'll begin with a question.",
+     "I'll wait until they are quiet."
+    ]
+   },
+   {
+    "ask": "Good soldier! And at the end?",
+    "askPt": "Bom soldado! E no fim?",
+    "model": "I'll thank them from the bottom of my heart.",
+    "modelPt": "Vou agradecer do fundo do meu coração.",
+    "accept": [
+     "I'll thank them from the bottom of my heart.",
+     "One strong sentence and a dramatic pause.",
+     "I'll get to the point and sit down.",
+     "I'll invite them to join us."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w133",
+ "tips": [
+  "j_dg",
+  "s_cluster",
+  "final_consonant"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que entra na arena mesmo com o coração batendo forte.",
+  "presupposition": "Quando as suas mãos tremerem, você vai se lembrar de um rapaz falando com o mar.",
+  "futurePacing": [
+   "Imagine uma praia vazia ao amanhecer.",
+   "Uma voz fraca começa uma frase, e a onda a engole.",
+   "Perceba: ele já está começando de novo."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Olhe para a última fila",
+   "objective": "Falar em público com calma.",
+   "intro": "Quando você concluir esta lição, as suas mãos vão saber onde ficar.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "You are on the stage, and suddenly you forget everything. What do you do?",
+     "options": [
+      "I breathe, smile, and go on.",
+      "I run out the back door.",
+      "I blame the microphone."
+     ],
+     "answer": "I breathe, smile, and go on.",
+     "explain": "A pausa parece longa só para quem fala.",
+     "speak": "I breathe, smile, and go on."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Which sentence has the rhythm of a speech?",
+     "options": [
+      "We listened, we learned, and we built.",
+      "We did some things last year, I think.",
+      "There were things that were done by us."
+     ],
+     "answer": "We listened, we learned, and we built.",
+     "explain": "Três verbos curtos, três passos firmes.",
+     "speak": "We listened, we learned, and we built."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Direto ao ponto",
+   "objective": "Prender a atenção e terminar bem.",
+   "intro": "Quando lhe derem a palavra, três frases curtas vão estar esperando.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Ritmo de palanque",
+     "body": "Três é o número da fala: we came, we worked, we won.\nRepita o começo: We will listen. We will learn. We will build.\nPergunte sem esperar resposta: What if we tried?\nNo discurso, “let us” é mais solene do que “let's”.\nDepois da frase mais importante, silêncio.",
+     "examples": [
+      "s2",
+      "s4",
+      "s5"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "contact",
+     "options": [
+      "contact",
+      "contract",
+      "concert"
+     ],
+     "explain": "“Make eye contact” = olhar nos olhos."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "pause",
+     "options": [
+      "pause",
+      "paused",
+      "pausing"
+     ],
+     "explain": "“A” + adjetivo + substantivo: “a dramatic pause”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "fright",
+     "options": [
+      "fright",
+      "fight",
+      "freight"
+     ],
+     "explain": "“Stage fright” = medo de palco. “Fight” é briga."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s1",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Bom dia, às oito da noite",
+   "objective": "Captar quem fala, o que acontece e por quê.",
+   "intro": "Quando você relaxar e só escutar, vai notar que o sentido chega antes da tradução.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O discurso da colher",
+   "objective": "Prever a próxima fala, como numa conversa de verdade.",
+   "intro": "Quando você adivinhar a resposta antes de ela aparecer, vai saber que já pensa em inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Ganhar firmeza na dicção e responder de viva voz.",
+   "intro": "Quando você falar devagar e com calma, vai notar que a clareza vem sozinha.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Stage” começa direto no S, sem “i” antes, e termina em “dj”: “stêidj”.",
+     "tip": "j_dg"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s2",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "Pedrinhas na Boca",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "How do you capture their attention at the beginning?",
+     "options": [
+      "With a good question",
+      "With a list of fifty names",
+      "With your back to the people"
+     ],
+     "answer": "With a good question",
+     "explain": "“Capture their attention” = prender a atenção deles.",
+     "speak": "With a good question"
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "over",
+     "options": [
+      "over",
+      "under",
+      "about"
+     ],
+     "explain": "“Stumble over a word” = tropeçar numa palavra."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s7"
+    },
+    {
+     "kind": "bank",
+     "ref": "s1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s9"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

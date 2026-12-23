@@ -1,0 +1,514 @@
+# Bloco 105–111: C. S. Lewis, Chesterton, Burke, sabedoria, ideias do Ocidente, ensaio e leitura crítica (Beto, Clara, Gael, Laura) — C1
+
+=== 105 | w14 | s_cluster final_consonant th_voiced
+G Frases de destaque: What … is …; It was … that …; All he wanted was …
+c What strikes me is | O que me impressiona é
+c It was then that | Foi então que
+c At the testing point | No momento da prova
+c Stand firm | Permanecer firme
+c Come to believe | Passar a acreditar
+c Against his will | Contra a própria vontade
+c A glimpse of | Um vislumbre de
+c Make sense of | Dar sentido a
+c Let alone | Muito menos
+c All he wanted was | Tudo o que ele queria era
+s beto What strikes me is how simple his words are. | O que me impressiona é como as palavras dele são simples.
+s clara It was then that I understood my father. | Foi então que eu entendi o meu pai.
+s beto You find out what a man believes at the testing point. | Você descobre no que um homem acredita no momento da prova.
+s clara It takes courage to stand firm when everyone else runs. | É preciso coragem para permanecer firme quando todos os outros correm.
+s beto How did such a skeptical man come to believe in God? | Como um homem tão cético passou a acreditar em Deus?
+s clara My patient stayed in bed against his will. | O meu paciente ficou na cama contra a própria vontade.
+s beto A good story can give us a glimpse of heaven. | Uma boa história pode nos dar um vislumbre do céu.
+s clara She was trying to make sense of her pain. | Ela tentava dar sentido à sua dor.
+s gael I can't lift this box, let alone carry it. | Eu não consigo erguer esta caixa, muito menos carregá-la.
+s beto All he wanted was a quiet room and a good book. | Tudo o que ele queria era um quarto silencioso e um bom livro.
+N Acender a luz na palavra certa | What + frase + is = o que … é: What strikes me is his patience. // It was … that = foi … que: It was then that I understood. // Para pessoas, who: It was Clara who helped me. // All + frase + was = tudo o que … era: All he wanted was peace. // Em português nós fazemos igual: “Foi ela que me ajudou.”
+f 1 strikes / strike / striking | “What” pede verbo no singular: “what strikes me is”.
+f 2 that / what / than | “It was then that” = foi então que.
+f 7 glimpse / glance / glove | “A glimpse of” = um vislumbre de. “Glance” é olhadela e pede “at”.
+f 9 alone / along / aloud | “Let alone” = muito menos.
+x Clara helped you, and nobody else did. How do you put the light on her? | *It was Clara who helped me. | Clara was it who help me. | Was Clara helped me. | “It was … who” = foi … quem.
+x He can't cook an egg. And a whole dinner? | *He can't cook an egg, let alone a dinner. | He can cook a dinner, let alone an egg. | He can't cook an egg, so he cooks dinner. | “Let alone” = muito menos.
+x When do we find out who is really brave? | *At the testing point | On the best day of the year | Before anything happens | “At the testing point” = no momento da prova.
+P “Strikes” começa com três consoantes seguidas e nenhuma vogal antes: “straiks”, e nunca “istraiks”. | s_cluster
+T1 O que me impressiona | Pôr a luz na parte certa da frase. | Quando você concluir esta lição, vai saber em que palavra acender a luz.
+T2 No momento da prova | Falar de fé, de dúvida e de coragem. | Quando chegar a hora difícil, uma frase firme vai estar com você.
+D Sem neve no armário
+gael: Mom, I'm inside the closet, and there is no snow here! | Mamãe, eu estou dentro do armário, e não tem neve nenhuma aqui!
+clara: What strikes me is how many socks are in there. | O que me impressiona é quantas meias tem aí.
+gael: All I wanted was to find a lion. | Tudo o que eu queria era achar um leão.
+laura: I'm a lion! | Eu sou um leão!
+beto: And who is knocking on the door from the inside? | E quem está batendo na porta por dentro?
+gael: Dad, the closet won't open! | Papai, o armário não quer abrir!
+L O professor que respondia cartas
+beto: Children from all over the world wrote to Lewis. | Crianças do mundo inteiro escreviam para Lewis.
+clara: Surely he couldn't read all those letters, let alone answer them. | Com certeza ele não conseguia ler todas aquelas cartas, muito menos responder.
+beto: He answered them by hand, almost every morning. | Ele as respondia à mão, quase toda manhã.
+clara: And his own books had to wait? | E os livros dele tinham que esperar?
+beto: Yes. Somewhere, a boy was looking inside the mailbox. | Tinham. Em algum lugar, um menino estava olhando dentro da caixa de correio.
+clara: That reminds me: Gael's teacher is still waiting for your answer. | Isso me lembra: a professora do Gael ainda está esperando a sua resposta.
+? Who wrote to Lewis? | *Children | Soldiers | Kings
+? How did he answer the letters? | *By hand | By phone | With a machine
+? Who is waiting for Beto's answer? | *Gael's teacher | A boy in England | Clara's patient
+H 🚪 Tem Alguma Coisa Aí Atrás? | Inglaterra, setembro de 1939. Por causa das bombas, milhares de crianças deixam Londres. Algumas meninas vão morar na casa de um professor solteirão, em Oxford. Ele se chama C. S. Lewis.
+beto: They say that one of the girls was looking at an old wardrobe. | Conta-se que uma das meninas estava olhando para um velho guarda-roupa.
+gael: And she asked, “Is there anything behind it?” | E ela perguntou: “Tem alguma coisa aí atrás?”
+!de What did the girl want to know? | *What was behind the wardrobe | What was for dinner | Where the professor kept his money | Uma pergunta de criança, no meio de uma guerra.
+clara: At that time, he hardly knew how to talk to children, let alone write for them. | Naquela época, ele mal sabia conversar com crianças, muito menos escrever para elas.
+beto: But he had had a picture in his mind for years: snow, a lamp, and an umbrella. | Mas ele tinha uma imagem na cabeça havia anos: neve, um lampião e um guarda-chuva.
+!m O que você acha que ele pôs atrás da porta? | *Um país inteiro, coberto de neve | Uma parede branca | Uma caixa de meias | Em 1950, saiu “O Leão, a Feiticeira e o Guarda-Roupa”.
+gael: Four children go in, and there is a war on the other side, too! | Quatro crianças entram, e do outro lado também tem uma guerra!
+beto: One of them betrays the others. And the great lion takes his place. | Um deles trai os outros. E o grande leão toma o lugar dele.
+!ce Complete: “It was then ___ the children found out how brave they were.” | *that | what | than | “It was then that” = foi então que.
+clara: They were afraid, and they went anyway. Courage is every virtue at the testing point. | Eles tinham medo, e foram assim mesmo. Coragem é toda virtude no momento da prova.
+gael: Mom, may I look behind my closet one more time? | Mamãe, eu posso olhar atrás do meu armário mais uma vez?
+!de What is courage, according to Clara? | *Doing right at the hardest moment | Never feeling any fear | Having a lion for a friend | Naquela noite, ficou uma luz acesa dentro do armário.
+R beto You look thoughtful. What are you reading? | Você parece pensativo. O que está lendo?
+> A book about courage. What strikes me is its honesty. | Um livro sobre coragem. O que me impressiona é a honestidade dele. | A story about four children and a lion. ; An old book by C. S. Lewis. ; I'm trying to make sense of it.
++ And do you think that you are brave? | E você acha que é corajoso?
+> I will find out at the testing point. | Eu vou descobrir no momento da prova. | Not always, sir. But I try to stand firm. ; I can't say that, let alone prove it. ; With God's help, yes.
++ That's an honest answer. What would you tell a frightened child? | É uma resposta honesta. O que você diria a uma criança assustada?
+> All she needs is someone by her side. | Tudo de que ela precisa é alguém ao lado dela. | I would stay and hold her hand. ; I would read her a story. ; It's all right to be afraid.
+I Você é o tipo de pessoa que permanece firme quando os outros olham para os lados.
+J Quando vir uma porta velha, uma pergunta de criança vai lhe ocorrer: “Is there anything behind it?”
+F Imagine a sua mão na maçaneta de um guarda-roupa antigo. | Um ar frio passa pelos seus dedos. | Perceba que a coragem começa assim: com uma porta entreaberta.
+
+=== 106 | w16 | w_sound th_voiceless s_cluster
+G Paradoxo e contraste: not because … but because; not so much A as B; the other way around.
+c Not because | Não porque
+c Not so much | Não tanto
+c Common sense | O bom senso
+c With a straight face | Com a cara séria
+c Make fun of | Zombar de
+c A sense of wonder | A capacidade de se maravilhar
+c Get lost in thought | Perder-se em pensamentos
+c Upside down | De cabeça para baixo
+c The other way around | O contrário
+c Opponents, not enemies | Adversários, não inimigos
+s beto He laughed not because life was easy but because he was grateful. | Ele ria não porque a vida fosse fácil, mas porque era grato.
+s clara I'm not so much tired as hungry. | Eu não estou tanto cansada; estou é com fome.
+s beto Common sense would solve half of our problems. | O bom senso resolveria metade dos nossos problemas.
+s clara He told that silly joke with a straight face. | Ele contou aquela piada boba com a cara séria.
+s clara Never make fun of someone who is trying. | Nunca zombe de alguém que está tentando.
+s beto Children look at a puddle with a sense of wonder. | As crianças olham para uma poça maravilhadas.
+s beto I often get lost in thought and miss my stop. | Eu vivo me perdendo em pensamentos e passo do meu ponto.
+s beto Look at the world upside down, and it becomes new again. | Olhe o mundo de cabeça para baixo, e ele volta a ser novo.
+s gael You don't own the cat. It's the other way around! | Você não é dono do gato. É o contrário!
+s beto We argue every week, but we are opponents, not enemies. | Nós discutimos toda semana, mas somos adversários, não inimigos.
+N Pensar às avessas | not because … but because = não porque …, mas porque. // not so much A as B = menos A do que B: He isn't so much rude as shy. // the other way around = o contrário. // Chesterton amava o paradoxo: uma frase que parece errada até você olhar de novo.
+f 1 not / no / nor | “Not because … but because” = não porque …, mas porque.
+f 4 straight / street / strength | “With a straight face” = com a cara séria, sem rir.
+f 6 wonder / wander / winter | “A sense of wonder” = capacidade de se maravilhar. “Wander” é andar sem rumo.
+f 9 around / along / away | “The other way around” = o contrário.
+x Today your son is teaching you math. Isn't it usually different? What do you say? | *Usually, it's the other way around. | Usually, it's around the corner. | Usually, it's made of math. | “The other way around” = o contrário.
+x A friend tells a silly story and doesn't laugh at all. How does he tell it? | *With a straight face | With a heavy burden | With a loud laugh | “With a straight face” = com a cara séria.
+x Two men argue every Monday and have dinner together every Friday. What are they? | *Opponents, not enemies | Enemies, not opponents | Two strangers | “Opponents, not enemies” = adversários, não inimigos.
+P “Wonder” começa com os lábios em bico: “UÂN-dâr”. Se a vogal abrir para “ó”, vira “wander”, vagar. | w_sound
+T1 O mundo de cabeça para baixo | Dizer o óbvio de um jeito novo. | Quando você concluir esta lição, as suas opiniões em inglês vão chegar com um sorriso.
+T2 Adversários, não inimigos | Discordar sem perder o amigo. | Quando alguém pensar o contrário de você, a conversa vai render mais.
+D O dono da poltrona
+gael: Dad, the neighbor's cat is in your chair again! | Papai, o gato do vizinho está na sua poltrona de novo!
+beto: Don't worry. I let him use it now and then. | Não se preocupe. Eu deixo que ele use de vez em quando.
+clara: I believe it's the other way around, my love. | Eu acho que é o contrário, meu amor.
+beto: Excuse me, sir. May I have my seat back? | Com licença, senhor. Posso ter o meu lugar de volta?
+laura: He said no! | Ele disse não!
+beto: Very well. I'll read standing up. | Muito bem. Eu leio em pé.
+L O magro e o gordo
+beto: Chesterton was huge, and his friend Shaw was as thin as a pencil. | Chesterton era enorme, e o amigo dele, Shaw, era fino como um lápis.
+clara: And they disagreed about everything, didn't they? | E eles discordavam de tudo, não é?
+beto: Everything. They say that Chesterton told him, “People will think there is no food in England.” | De tudo. Conta-se que Chesterton lhe disse: “Vão pensar que não há comida na Inglaterra.”
+clara: And what did Shaw answer? | E o que Shaw respondeu?
+beto: “And when they see you, they will know why!” | “E, quando virem você, vão saber por quê!”
+clara: Opponents, not enemies. I'm sure they had dinner together after that. | Adversários, não inimigos. Aposto que eles jantaram juntos depois disso.
+? What did Shaw look like? | *He was very thin | He was huge | He was very short
+? What did the two friends disagree about? | *Everything | Only food | Nothing
+? What does Shaw's answer mean? | *Chesterton has eaten it all | England is a poor country | Dinner is late
+H 📨 Onde Eu Deveria Estar? | Conta-se que Chesterton, o escritor mais distraído da Inglaterra, vivia perdendo trens, chapéus e compromissos. A esposa, Frances, já não se espantava com nada.
+beto: One day, he got off a train, lost in thought, and forgot why he was there. | Um dia, ele desceu de um trem, perdido em pensamentos, e esqueceu por que estava ali.
+gael: He didn't know where he was going? | Ele não sabia para onde estava indo?
+!de What had Chesterton forgotten? | *Where he had to be | His wife's name | How to write | Uma plataforma, um chapéu torto e nenhuma ideia do compromisso.
+beto: So he sent a telegram to his wife. | Então ele mandou um telegrama para a esposa.
+clara: “Am in Market Harborough. Where ought I to be?” | “Estou em Market Harborough. Onde eu deveria estar?”
+!m O que você acha que ela respondeu? | *Uma palavra só: “Casa.” | Um mapa de três páginas | Que ele comprasse um relógio | “Home.” Uma palavra, e o mundo voltou ao lugar.
+gael: But that wasn't the right answer, was it? | Mas essa não era a resposta certa, era?
+beto: It was the best one. It was easier to bring him home and start all over again. | Era a melhor. Era mais fácil trazê-lo para casa e começar tudo de novo.
+!ce Complete: “She smiled not because he was silly ___ because she loved him.” | *but | and | or | “Not because … but because” = não porque …, mas porque.
+clara: When you get lost, first go back to the place where you are loved. | Quando você se perder, volte primeiro ao lugar onde é amado.
+beto: By the way, where ought I to be right now? | A propósito, onde eu deveria estar agora?
+!de Clara laughs. What does she answer? | *Right here, at home | In Market Harborough | At the train station | A reunião de Beto tinha sido ontem.
+R beto I believe that the old ways were always better. Do you agree? | Eu acredito que os costumes antigos eram sempre melhores. Você concorda?
+> Not always, sir. But they deserve a vote. | Nem sempre, senhor. Mas eles merecem um voto. | I'm afraid I disagree. ; Some of them, yes. ; It isn't so much age as wisdom that matters.
++ Well said! And does it bother you that we disagree? | Bem dito! E incomoda você que nós discordemos?
+> Not at all. We are opponents, not enemies. | De jeito nenhum. Nós somos adversários, não inimigos. | It's the other way around. I enjoy it! ; Not so much, sir. ; It makes dinner more interesting.
++ Then stay for dinner! What should we argue about next? | Então fique para o jantar! Sobre o que vamos discutir agora?
+> About who washes the dishes, sir. | Sobre quem lava a louça, senhor. | About common sense. ; Anything, as long as we laugh. ; About books. I brought three.
+I Você é o tipo de pessoa que discorda sorrindo e fica para o jantar.
+J Quando se sentir perdido, uma palavra curta vai lhe mostrar a direção: “Home.”
+F Imagine uma estação de trem vazia, no fim da tarde. | Alguém lhe entrega um papel dobrado. | Perceba o que acontece no seu peito ao ler uma palavra só.
+
+=== 107 | w17 | j_dg th_voiced final_consonant
+G Nominalização: decide → decision, judge → judgment, lose → loss, refuse → refusal.
+c A matter of principle | Uma questão de princípio
+c In the heat of the moment | No calor do momento
+c Tear down | Derrubar
+c Bring about change | Promover mudanças
+c What they want to hear | O que eles querem ouvir
+c Lose an election | Perder uma eleição
+c His own judgment | O próprio discernimento
+c From one generation to the next | De uma geração para a outra
+c Those who came before us | Os que vieram antes de nós
+c The loss of | A perda de
+s beto He refused to sign as a matter of principle. | Ele se recusou a assinar por uma questão de princípio.
+s clara Don't decide anything in the heat of the moment. | Não decida nada no calor do momento.
+s beto It takes a day to tear down what took a century to build. | Leva um dia para derrubar o que levou um século para construir.
+s beto Patience can bring about change without breaking anything. | A paciência pode promover mudanças sem quebrar nada.
+s clara Don't just tell your patients what they want to hear. | Não diga aos seus pacientes só o que eles querem ouvir.
+s beto Sometimes an honest man has to lose an election. | Às vezes, um homem honesto tem que perder uma eleição.
+s beto A wise leader listens, but he uses his own judgment. | Um líder sábio escuta, mas usa o próprio discernimento.
+s clara Good manners pass from one generation to the next. | As boas maneiras passam de uma geração para a outra.
+s gael We have this park thanks to those who came before us. | Nós temos este parque graças aos que vieram antes de nós.
+s beto The loss of trust hurts more than an empty wallet. | A perda da confiança dói mais do que uma carteira vazia.
+N Do verbo ao substantivo | decide → decision; judge → judgment; lose → loss; refuse → refusal; agree → agreement. // He refused to sign → His refusal to sign: o texto fica mais formal. // Depois do substantivo, “of”: the loss of trust. // No jantar, prefira o verbo. No discurso, o substantivo.
+f 10 loss / lose / lost | “The” + substantivo: “the loss of” = a perda de.
+f 3 tear / wear / fear | “Tear down” = derrubar. “Tear”, aqui, rima com “bear”.
+f 7 judgment / judge / judging | “His own” + substantivo: “judgment”.
+f 8 next / nest / text | “From one generation to the next” = de uma geração para a outra.
+x You are very angry, and you want to quit your job today. What does a wise friend say? | *Don't decide in the heat of the moment. | Decide first, and think later. | Tear down the office. | “In the heat of the moment” = no calor do momento.
+x A leader knows that the crowd is wrong. What does he owe them? | *The truth | What they want to hear | A bigger party | Burke perdeu o cargo, mas não a palavra.
+x How do you say “They lost trust, and it hurt the company” in a formal way? | *The loss of trust hurt the company. | The lose of trust hurt the company. | The trust of loss hurt the company. | Nominalização: “lose” vira “loss”.
+P “Judgment” tem dois sons de “dj”, um no começo e outro no meio: “DJÂDJ-mant”. | j_dg
+T1 Uma questão de princípio | Explicar por que você não cede. | Quando você concluir esta lição, vai saber dizer “não” com serenidade.
+T2 De uma geração para a outra | Falar do que recebemos e do que deixamos. | Quando olhar para algo antigo, vai se perguntar quem o guardou para você.
+D O casaco de três gerações
+clara: Gael, this coat belonged to your grandfather. | Gael, este casaco foi do seu avô.
+beto: Then it was mine, and now it's yours. | Depois foi meu, e agora é seu.
+gael: Dad, there is a piece of candy in the pocket! | Papai, tem uma bala no bolso!
+beto: Don't eat it, son! It's older than you are. | Não coma, filho! Ela é mais velha do que você.
+laura: Too late! | Tarde demais!
+clara: From one generation to the next, literally. | De uma geração para a outra, literalmente.
+L O pai que queria ouvir outra coisa
+clara: A father got very angry with me today. | Um pai ficou muito bravo comigo hoje.
+beto: Why? What did he want? | Por quê? O que ele queria?
+clara: Strong medicine for a simple cold. | Um remédio forte para um simples resfriado.
+beto: And you said no, as a matter of principle. | E você disse não, por uma questão de princípio.
+clara: I told him the truth, and he left without saying goodbye. | Eu disse a verdade, e ele foi embora sem se despedir.
+beto: He'll be back. In the end, people look for a doctor they can believe. | Ele vai voltar. No fim, as pessoas procuram um médico em quem possam acreditar.
+? What did the father want? | *Strong medicine | An apology | A bed in the hospital
+? How did Clara answer him? | *She told him the truth | She gave him what he wanted | She called the police
+? What does Beto believe? | *The man will come back | The man is right | The boy will get worse
+H 🗳️ O Homem que Não Bajulou | Bristol, Inglaterra, novembro de 1774. Edmund Burke acaba de ser eleito. A cidade espera que ele prometa obedecer a cada desejo dos eleitores. Ele sobe para discursar.
+beto: The other man had just promised to obey the voters in everything. | O outro homem tinha acabado de prometer obedecer aos eleitores em tudo.
+clara: And then it was Burke's turn to speak. | E então foi a vez de Burke falar.
+!m O que você acha que ele disse? | *Que lhes devia o próprio discernimento, e não só obediência | Que faria tudo o que pedissem | Que estava com dor de garganta | Um representante que troca o seu juízo pelo aplauso, disse ele, trai em vez de servir.
+gael: Did they clap, Dad? | Eles bateram palmas, papai?
+beto: Some did. But then he defended causes that nobody liked, and the city turned against him. | Alguns, sim. Mas depois ele defendeu causas de que ninguém gostava, e a cidade se voltou contra ele.
+!de Why did the city turn against him? | *He defended unpopular causes | He stole the money | He forgot his speech | O comércio livre com a Irlanda, por exemplo, e o fim de leis cruéis contra os católicos.
+clara: He could have told them what they wanted to hear. | Ele poderia ter dito a eles o que queriam ouvir.
+beto: Instead, he told them the truth, and in 1780 he lost his seat. | Em vez disso, ele lhes disse a verdade, e em 1780 perdeu o cargo.
+!ce Complete, em tom formal: “The ___ of his seat didn't change his mind.” | *loss | lose | lost | Nominalização: “lose” vira “loss” = perda.
+beto: Today, almost nobody remembers who won that year. But there is a statue of Burke in Bristol. | Hoje, quase ninguém se lembra de quem ganhou naquele ano. Mas há uma estátua de Burke em Bristol.
+gael: So he won in the end! | Então ele ganhou no fim!
+!de Why does the city have a statue of him? | *Because he told them the truth | Because he won every election | Because he was very tall | Os que vieram depois também votaram. Com bronze.
+R beto You are a candidate, and a voter wants you to promise the impossible. What do you say? | Você é candidato, e um eleitor quer que você prometa o impossível. O que você diz?
+> I'm sorry, sir, but I can't promise that. | Sinto muito, senhor, mas não posso prometer isso. | I'd rather lose the election. ; As a matter of principle, I won't lie to you. ; I'll tell you the truth, not what you want to hear.
++ Then he won't vote for you! | Então ele não vai votar em você!
+> I know. But I will sleep well tonight. | Eu sei. Mas vou dormir bem hoje à noite. | The loss of one vote is not the end. ; That's his right. ; I'll use my own judgment, sir.
++ I respect that. And what would you like to change first? | Eu respeito isso. E o que você gostaria de mudar primeiro?
+> Only what is broken. I would keep the rest. | Só o que está quebrado. O resto, eu conservaria. | I would bring about change little by little. ; I would listen to those who came before us. ; Nothing in the heat of the moment, sir.
+I Você é o tipo de pessoa que prefere perder um voto a perder a palavra.
+J Quando lhe pedirem uma promessa fácil, você vai sentir o conforto de dizer a verdade.
+F Imagine uma mesa com três cadeiras. | Numa, está quem veio antes de você. Na outra, quem ainda vai nascer. | Perceba que a cadeira do meio é a sua.
+
+=== 108 | w130 | silent w_sound th_voiced
+G Palavras sem fronteira: whatever, whoever, wherever, however + adjetivo.
+c Whatever happens | Aconteça o que acontecer
+c Whoever you are | Seja você quem for
+c Wherever you go | Aonde quer que você vá
+c However hard it may be | Por mais difícil que seja
+c With all your might | Com toda a sua força
+c Two are better than one | Melhor é serem dois do que um
+c Expect nothing in return | Não esperar nada em troca
+c Paid in full | Pago por completo
+c Nothing new under the sun | Nada de novo debaixo do sol
+c Chase after the wind | Correr atrás do vento
+s clara Whatever happens, we'll be here for you. | Aconteça o que acontecer, nós estaremos aqui para você.
+s beto Whoever you are, there is a chair for you at this table. | Seja você quem for, há uma cadeira para você nesta mesa.
+s clara Take your good manners with you wherever you go. | Leve as suas boas maneiras aonde quer que você vá.
+s beto However hard it may be, tell your father the truth. | Por mais difícil que seja, diga a verdade ao seu pai.
+s beto Whatever you do, do it with all your might. | O que quer que você faça, faça com toda a sua força.
+s clara Two are better than one, especially when one of them falls. | Melhor é serem dois do que um, principalmente quando um deles cai.
+s clara Give with joy, and expect nothing in return. | Dê com alegria e não espere nada em troca.
+s beto The bill came back with three words on it: “paid in full.” | A conta voltou com três palavras escritas: “pago por completo”.
+s beto Phones change, but there is nothing new under the sun. | Os telefones mudam, mas não há nada de novo debaixo do sol.
+s beto If you live for applause, you chase after the wind. | Se você vive para o aplauso, corre atrás do vento.
+N Palavras sem fronteira | whatever = o que quer que; whoever = quem quer que; wherever = aonde quer que; whenever = sempre que. // however + adjetivo = por mais que: however hard it may be. // Na poesia sapiencial: a time to weep, a time to laugh. “To” + verbo diz para que serve cada hora.
+f 4 However / Whoever / Whatever | “However” + adjetivo: “however hard” = por mais difícil.
+f 7 return / retire / report | “In return” = em troca.
+f 3 wherever / whoever / whatever | Lugar: “wherever” = aonde quer que.
+f 10 after / before / under | “Chase after the wind” = correr atrás do vento.
+x Your friend is going through a hard time. Which sentence gives him strength? | *Whatever happens, I'm by your side. | Whoever happens, I'm very busy. | However you are, goodbye. | “Whatever happens” = aconteça o que acontecer.
+x You helped a stranger and didn't want anything back. What did you do? | *I gave and expected nothing in return. | I chased after the wind. | I sent him a very big bill. | “Expect nothing in return” = não esperar nada em troca.
+x Why are two better than one, according to the old book? | *If one falls, the other helps him up. | Two people eat less than one. | It's impossible to work alone. | Eclesiastes 4: se um cair, o outro levanta o companheiro.
+P “Whoever” tem o W mudo: “ru-É-vâr”. Em “wherever” é o contrário: ouve-se o W, e o H desaparece. | silent
+T1 Aconteça o que acontecer | Prometer presença em qualquer circunstância. | Quando você concluir esta lição, vai saber dizer em inglês: “Estou aqui, haja o que houver.”
+T2 Nada em troca | Falar de generosidade e de tempo. | Quando fizer um favor, uma paz antiga vai fazer companhia a você.
+D Pão sobre as águas
+gael: Dad, the Bible says, “Cast your bread on the waters.” | Papai, a Bíblia diz: “Lance o seu pão sobre as águas.”
+beto: Yes, and after many days, you will find it again. | Sim, e depois de muitos dias você o encontrará de novo.
+gael: It took one minute, and it came back with fifteen ducks! | Levou um minuto, e ele voltou com quinze patos!
+laura: No, ducks! This sandwich is mine! | Não, patos! Este sanduíche é meu!
+clara: Run, Laura! | Corra, Laura!
+beto: Ducks love bread. There is nothing new under the sun. | Patos adoram pão. Não há nada de novo debaixo do sol.
+L Doze assinaturas
+beto: A package came today, and there was no name on it. | Chegou um pacote hoje, e não havia nome nenhum nele.
+clara: What was inside? | O que tinha dentro?
+beto: A book that I lent to a student twenty years ago. | Um livro que eu emprestei a um aluno vinte anos atrás.
+clara: He has finally returned it! | Ele finalmente devolveu!
+beto: Not only that. Twelve people have signed the last page. | Não só isso. Doze pessoas assinaram a última página.
+clara: So your book has been working all these years. | Então o seu livro trabalhou todos esses anos.
+? What was in the package? | *A book | A bill | Twelve letters
+? How long ago did Beto lend it? | *Twenty years ago | Twelve years ago | Two years ago
+? What was on the last page? | *Twelve names | A map | Some money
+H 🥛 Um Copo de Leite | Estados Unidos, fim do século dezenove. Um estudante de medicina atravessa o campo a pé. Clara conta uma história verdadeira que foi ganhando enfeites de hospital em hospital.
+clara: He knocked on the door of a farmhouse and asked for a glass of water. | Ele bateu à porta de uma casa de fazenda e pediu um copo de água.
+gael: Only water? He must have been hungry, too! | Só água? Ele devia estar com fome também!
+clara: The girl at the door saw that. So she brought him a big glass of milk. | A moça da porta percebeu. Então ela trouxe para ele um copo enorme de leite.
+!de Why did she bring him milk? | *She saw that he was hungry | There was no water in the house | She wanted to sell it | Ele quis pagar. Ela não aceitou.
+beto: Years later, that girl got sick, and she went to a big hospital. | Anos depois, aquela moça ficou doente e foi para um grande hospital.
+clara: The doctor who came in was already famous. His name was Howard Kelly. | O médico que entrou já era famoso. O nome dele era Howard Kelly.
+!m Quem você acha que era o doutor Kelly? | *O rapaz do copo de leite | O irmão dela | O dono da fazenda | Ele a reconheceu. Ela, a ele, não.
+clara: He took care of her with all his might, and she got well. | Ele cuidou dela com toda a sua força, e ela ficou boa.
+gael: Oh, no! And then came the bill! | Ah, não! E aí veio a conta!
+!ce Ela abriu o envelope com medo. No pé da página, dizem, estava escrito: “Paid in ___ with one glass of milk.” | *full | fall | fool | “Paid in full” = pago por completo.
+beto: She had expected nothing in return. That's why it was so beautiful. | Ela não tinha esperado nada em troca. Por isso foi tão bonito.
+gael: Mom, the mailman looks thirsty! | Mamãe, o carteiro parece estar com sede!
+!de What is Gael going to do? | *Offer the mailman something to drink | Ask the mailman for money | Hide behind the door | Lance o seu pão sobre as águas. Ou o seu leite.
+R clara You helped us all day yesterday, and you didn't let me pay! | Você nos ajudou o dia todo ontem e não me deixou pagar!
+> That's all right. I expect nothing in return. | Tudo bem. Eu não espero nada em troca. | Two are better than one, ma'am. ; You would do the same for me. ; It was a pleasure, doctor.
++ At least let me bring you some soup. How is your family? | Deixe-me ao menos lhe levar uma sopa. Como vai a sua família?
+> My mother is sick, but we have hope. | A minha mãe está doente, mas temos esperança. | Everyone is fine, thank God. ; It has been a hard month. ; We are praying for a new job.
++ Whatever happens, call me. Will you promise? | Aconteça o que acontecer, ligue para mim. Você promete?
+> I promise. However hard it may be, I'll call you. | Prometo. Por mais difícil que seja, eu ligo. | Thank you, doctor. I will. ; Wherever you go, kindness goes with you. ; I promise, whatever happens.
+I Você é o tipo de pessoa que dá e segue o seu caminho, sem olhar para trás.
+J Quando fizer um bem em segredo, você vai se lembrar de um copo de leite.
+F Imagine um pedaço de pão boiando num rio largo. | Ele faz a curva e some. | Perceba que o rio também sabe o caminho de volta.
+
+=== 109 | w80 | silent th_voiced final_consonant
+G Relatar com cautela: is said to, is believed to, is thought to have + particípio.
+c Date back to | Remontar a
+c Is said to | Dizem que
+c The cradle of | O berço de
+c Shape the way we live | Moldar o nosso modo de viver
+c A common heritage | Uma herança comum
+c Deep roots | Raízes profundas
+c Regardless of | Independentemente de
+c The dignity of every person | A dignidade de cada pessoa
+c Owe a debt to | Ter uma dívida com
+c A day off | Um dia de folga
+s beto Some of our laws date back to ancient Rome. | Algumas das nossas leis remontam à Roma antiga.
+s clara An apple a day is said to keep the doctor away. | Dizem que uma maçã por dia mantém o médico longe.
+s beto Athens is known as the cradle of democracy. | Atenas é conhecida como o berço da democracia.
+s beto Very old ideas still shape the way we live. | Ideias muito antigas ainda moldam o nosso modo de viver.
+s clara These songs are part of a common heritage. | Estas canções fazem parte de uma herança comum.
+s beto A tree with deep roots doesn't fear the wind. | Uma árvore com raízes profundas não teme o vento.
+s clara I see every child, regardless of the parents' salary. | Eu atendo todas as crianças, independentemente do salário dos pais.
+s beto This law protects the dignity of every person. | Esta lei protege a dignidade de cada pessoa.
+s beto We all owe a debt to teachers we have forgotten. | Todos nós temos uma dívida com professores que esquecemos.
+s clara Even a doctor needs a day off. | Até uma médica precisa de um dia de folga.
+N Contar sem afirmar demais | is said to + verbo = dizem que: He is said to be wise. // is believed to = acredita-se que; is thought to = supõe-se que. // Para o passado, to have + particípio: He is said to have written it in one night. // Quem estuda história mostra o tamanho da certeza.
+f 1 date / dates / dating | “Laws” é plural: “they date back to” = remontam a.
+f 2 said / say / saying | “Is said to” = dizem que.
+f 7 regardless / regarding / regards | “Regardless of” = independentemente de.
+f 9 debt / doubt / date | “Owe a debt to” = ter uma dívida com.
+x You aren't sure that a story is true. How do you tell it? | *He is said to have walked for three days. | He walked for three days, and I was there. | He says to walk for three days. | “Is said to have” + particípio = dizem que ele fez.
+x “The king and the servant have the same worth.” Which idea is this? | *The dignity of every person | The cradle of democracy | A day off for the king | A dignidade não depende do cargo.
+x Which of these has deep roots? | *A family that has sung the same hymn for a hundred years | A hat that everybody wore last week | A tent in the desert | “Deep roots” = raízes profundas.
+P “Debt” não tem som de B: “dét”. A letra está ali só para lembrar o latim “debitum”. | silent
+T1 De onde vêm as ideias | Contar a origem das coisas com cuidado. | Quando você concluir esta lição, vai saber dizer o que é certo e o que “dizem que”.
+T2 Raízes profundas | Falar de dignidade, de herança e de gratidão. | Quando descansar no domingo, vai saber a quem agradecer.
+D O filósofo do café da manhã
+gael: Dad, I'm a Greek philosopher. I ask questions. | Papai, eu sou um filósofo grego. Eu faço perguntas.
+beto: Very well. Ask me anything. | Muito bem. Pergunte o que quiser.
+gael: If I put milk on my cereal, is it a soup? | Se eu puser leite no meu cereal, ele é uma sopa?
+beto: That's a deep question. I need to sit down. | É uma pergunta profunda. Eu preciso me sentar.
+clara: Socrates, finish your soup and brush your teeth. | Sócrates, termine a sua sopa e escove os dentes.
+laura: I want soup with bananas! | Eu quero sopa com banana!
+L A bênção escondida
+beto: Do you know where the word “goodbye” comes from? | Você sabe de onde vem a palavra “goodbye”?
+clara: From “good,” I suppose. | De “good”, eu suponho.
+beto: It is believed to date back to an old blessing: “God be with you.” | Acredita-se que ela remonte a uma bênção antiga: “Deus esteja com você.”
+clara: So we bless people every day without knowing it! | Então nós abençoamos as pessoas todos os dias sem saber!
+beto: Yes, even on the phone, and even when we are in a hurry. | Sim, até no telefone, e até quando estamos com pressa.
+clara: Then from now on, I'm going to say it slowly. | Então, de agora em diante, eu vou dizer devagar.
+? What does “goodbye” come from? | *A blessing | A song | The name of a king
+? What does the old blessing say? | *God be with you | Good night to you | Go in a hurry
+? What is Clara going to do? | *Say the word slowly | Stop using the phone | Say it only on Sundays
+H 🗓️ Quem Inventou a Folga? | Domingo à tarde. Gael está deitado na rede, olhando para o teto da varanda, quando faz uma pergunta que põe Beto em pé.
+gael: Dad, who invented the day off? | Papai, quem inventou o dia de folga?
+beto: Not the Romans, son. Their slaves had no weekly rest. | Os romanos é que não foram, filho. Os escravos deles não tinham descanso semanal.
+!m De onde você acha que veio a ideia? | *De um mandamento, no deserto | De um rei preguiçoso | De uma fábrica inglesa | Mais de três mil anos atrás, ao pé de uma montanha.
+beto: On the seventh day, everyone rested: the children, the servants, and even the ox. | No sétimo dia, todos descansavam: os filhos, os servos e até o boi.
+gael: Even the ox? I like this law! | Até o boi? Eu gosto dessa lei!
+!de Who could rest on the seventh day? | *Everyone, even the servants | Only the king | Only the ox | O descanso já não dependia do humor do patrão.
+clara: A famous Roman is said to have laughed at it. | Dizem que um romano famoso riu daquilo.
+beto: He said that they were wasting almost a seventh of their lives. | Ele disse que eles desperdiçavam quase um sétimo da vida.
+!ce Menos de três séculos depois, em 321, um imperador de Roma fez do domingo um dia de descanso. Complete: “That old idea still ___ the way we live.” | *shapes | shape | shaping | “Idea” é singular: “shapes” = molda.
+gael: So I'm not being lazy. I'm protecting a common heritage! | Então eu não estou com preguiça. Estou protegendo uma herança comum!
+clara: Very good, Moses. Now make some room in the hammock for your parents. | Muito bem, Moisés. Agora abra espaço na rede para os seus pais.
+!de What does Clara want? | *To rest in the hammock, too | To send Gael to school | To wash the dishes | A rede aguentou os quatro. Por seis minutos.
+R beto If you could thank someone from the past, who would it be? | Se você pudesse agradecer a alguém do passado, quem seria?
+> The man who printed the first books. | O homem que imprimiu os primeiros livros. | Whoever invented the day off! ; My great-grandparents, sir. ; We owe a debt to many people.
++ Good choice! And which old idea still shapes your life? | Boa escolha! E que ideia antiga ainda molda a sua vida?
+> The dignity of every person. | A dignidade de cada pessoa. | A day of rest with my family. ; “Love your neighbor,” sir. ; The idea that no one is above the law.
++ That idea has deep roots. How do you teach it to your children? | Essa ideia tem raízes profundas. Como você a ensina aos seus filhos?
+> By example, regardless of who is watching. | Pelo exemplo, independentemente de quem esteja olhando. | We talk about it at dinner. ; I say “thank you” to everyone. ; With stories, like you do.
+I Você é o tipo de pessoa que sabe de onde vieram as coisas boas que tem.
+J Quando disser “goodbye”, você vai ouvir, lá no fundo, uma bênção.
+F Imagine uma rede balançando num domingo à tarde. | O boi, o servo e o rei também estão descansando. | Perceba que esse silêncio tem mais de três mil anos.
+
+=== 110 | w72 | ed_ending th_voiced final_consonant
+G Tese, concessão e resposta: Granted, …; While it is true that …; It could be argued that …; by no means.
+c The main claim | A afirmação principal
+c Support a claim | Sustentar uma afirmação
+c It could be argued that | Pode-se argumentar que
+c Granted | É verdade, admito
+c While it is true that | Embora seja verdade que
+c By no means | De modo algum
+c A counterargument | Um contra-argumento
+c Hold water | Sustentar-se, fazer sentido
+c Go against the stream | Ir contra a corrente
+c In conclusion | Em conclusão
+s beto The main claim should fit in one sentence. | A afirmação principal deveria caber em uma frase.
+s beto Use facts, not shouting, to support a claim. | Use fatos, e não gritos, para sustentar uma afirmação.
+s clara It could be argued that children learn more by playing. | Pode-se argumentar que as crianças aprendem mais brincando.
+s clara Granted, the test was hard. But you didn't study. | É verdade, a prova foi difícil. Mas você não estudou.
+s beto While it is true that he is young, he thinks clearly. | Embora seja verdade que ele é jovem, ele pensa com clareza.
+s clara It's a serious problem, but it's by no means the end. | É um problema sério, mas de modo algum é o fim.
+s beto A good essay always faces a counterargument. | Um bom ensaio sempre enfrenta um contra-argumento.
+s beto It sounds nice, but that argument doesn't hold water. | Soa bonito, mas esse argumento não se sustenta.
+s clara Only a living fish can go against the stream. | Só um peixe vivo consegue ir contra a corrente.
+s beto In conclusion, reading makes us free. | Em conclusão, a leitura nos torna livres.
+N O esqueleto de um ensaio | Tese: uma frase só. // Provas: fatos, exemplos e números. // Concessão: Granted, … ou While it is true that …: você reconhece o que o outro tem de certo. // Resposta: however; by no means. // Fecho: in conclusion. // Quem concede com honestidade convence mais.
+f 4 Granted / Grants / Granting | “Granted” = é verdade, admito.
+f 5 While / Despite / During | “While” + frase = embora. “Despite” pede substantivo.
+f 6 means / mean / meaning | “By no means” = de modo algum.
+f 8 water / wonder / winter | “Hold water” = sustentar-se. Um balde furado não segura água.
+x Your opponent has just said something true. What does a fair person answer? | *Granted, you are right about that. | By no means! You are always wrong. | I didn't hear you, and I don't care. | “Granted” = é verdade, admito.
+x Someone says, “All tall people sing well.” What do you think? | *That argument doesn't hold water. | That argument is full of water. | That argument is too tall. | “It doesn't hold water” = não se sustenta.
+x Where does the main claim of a good essay go? | *At the beginning, in one clear sentence | Nowhere, so that nobody finds it | In a letter to your cousin | Uma tese clara cabe em uma frase.
+P “Argued” tem só duas sílabas: “ÁR-guiud”. O “-ed”, aqui, é um D rápido, sem vogal. | ed_ending
+T1 A minha tese | Defender uma ideia com calma. | Quando você concluir esta lição, as suas ideias em inglês vão ficar em pé sozinhas.
+T2 É verdade, mas | Conceder com honestidade e responder com firmeza. | Quando alguém discordar, você vai encontrar primeiro o que há de certo no que foi dito.
+D Tese em defesa de um cachorro
+gael: My main claim is simple: we need another dog. | A minha tese é simples: nós precisamos de outro cachorro.
+clara: And can you support that claim? | E você consegue sustentar essa afirmação?
+gael: Yes. First, dogs are great. Second, look at my face. | Sim. Primeiro, cachorros são ótimos. Segundo, olhe para a minha carinha.
+beto: Granted, it's a strong argument. But who will walk two dogs? | É verdade, é um argumento forte. Mas quem vai passear com dois cachorros?
+gael: You will, Dad. The doctor says that you need exercise. | O senhor, papai. A médica diz que o senhor precisa de exercício.
+clara: I'm the doctor, and he is right! | A médica sou eu, e ele tem razão!
+L Catorze páginas lindas
+beto: This essay has fourteen pages and no main claim. | Este ensaio tem catorze páginas e nenhuma tese.
+clara: Is it badly written? | Está mal escrito?
+beto: By no means. It's beautiful, but it goes nowhere. | De modo algum. É lindo, mas não vai a lugar nenhum.
+clara: So what are you going to tell her? | Então o que você vai dizer a ela?
+beto: I'll ask her to explain it to a child in one sentence. | Vou pedir que ela explique a uma criança, em uma frase.
+clara: Send her to Gael. He falls asleep on page two. | Mande-a falar com o Gael. Ele dorme na página dois.
+? What is wrong with the essay? | *It has no main claim | It's too short | It's badly written
+? What will Beto ask the student to do? | *Explain it in one sentence | Write ten more pages | Read it to the class
+? What does Gael do on page two? | *He falls asleep | He starts to cry | He asks for more
+H 📝 A Nota Mais Alta | Sexta-feira, onze da noite. Restam três ensaios na pilha. Beto pega o de cima, lê o título e ajeita os óculos: “O Meu Professor Está Errado”.
+beto: Clara, listen to this! A student says that I'm wrong. | Clara, ouça isto! Um aluno diz que eu estou errado.
+clara: Is he being rude? | Ele está sendo grosseiro?
+beto: By no means. He is polite from the first line to the last. | De modo algum. Ele é educado da primeira à última linha.
+!de What is the essay about? | *Why the teacher is wrong | Why school is boring | The teacher's glasses | Café frio, casa em silêncio, e um rapaz de dezesseis anos discordando.
+clara: And does his argument hold water? | E o argumento dele se sustenta?
+beto: Unfortunately, yes. He found three old letters that I had never read. | Infelizmente, sim. Ele achou três cartas antigas que eu nunca tinha lido.
+!m Que nota você acha que Beto vai dar? | *A mais alta da turma | Zero | Nenhuma, para não se irritar | Só um peixe vivo nada contra a corrente.
+clara: While it is true that he disagrees with you, he learned that from you. | Embora seja verdade que ele discorda de você, ele aprendeu isso com você.
+beto: I always say, “Show me the evidence.” And he did! | Eu sempre digo: “Mostre-me as provas.” E ele mostrou!
+!ce Beto escreve no alto da página. Complete: “___, I was wrong. Highest grade.” | *Granted | Grants | Granting | “Granted” = é verdade, admito.
+beto: On Monday, I'm going to read it to the whole class. | Na segunda, eu vou ler o ensaio para a turma inteira.
+clara: Even the part where you are wrong? | Até a parte em que você está errado?
+!de Why will Beto read that part, too? | *To show that the truth comes first | To make fun of the student | To fill the time | “Especially that part”, ele respondeu.
+R beto You have two minutes to convince me. What is your main claim? | Você tem dois minutos para me convencer. Qual é a sua tese?
+> Every child should learn to cook. | Toda criança deveria aprender a cozinhar. | Reading makes us free. ; We should talk more and type less. ; It could be argued that we need more silence.
++ Interesting! But isn't there a counterargument? | Interessante! Mas não há um contra-argumento?
+> Granted, it takes time. But it's worth it. | É verdade, leva tempo. Mas vale a pena. | Yes, and I'm ready for it. ; While it is true that it's hard, it works. ; There is, but it doesn't hold water.
++ Then support your claim. Give me one fact. | Então sustente a sua afirmação. Dê-me um fato.
+> In my house, it worked in a month. | Na minha casa, funcionou em um mês. | I can show you the numbers, sir. ; Three teachers have tried it. ; Here is the evidence.
+I Você é o tipo de pessoa que muda de ideia diante de uma boa prova.
+J Quando ouvir um argumento, você vai perguntar por dentro: “Does it hold water?”
+F Imagine um rio forte, descendo a montanha. | Galhos secos passam, levados pela corrente. | Perceba aquele brilho prateado que sobe.
+
+=== 111 | w131 | r_sound final_consonant th_voiceless
+G Distância crítica: supposedly, apparently, claim to, seem to; perguntar pela fonte.
+c At first glance | À primeira vista
+c Supposedly | Supostamente
+c Check the source | Verificar a fonte
+c Out of context | Fora de contexto
+c Read between the lines | Ler nas entrelinhas
+c Facts and opinions | Fatos e opiniões
+c Take it with a grain of salt | Não levar tão ao pé da letra
+c On closer inspection | Olhando mais de perto
+c Fall for | Cair em
+c Wishful thinking | Vontade de acreditar
+s beto At first glance, the photo looks real. | À primeira vista, a foto parece verdadeira.
+s clara This tea supposedly cures everything. | Este chá supostamente cura tudo.
+s beto Before you share the news, check the source. | Antes de compartilhar a notícia, verifique a fonte.
+s beto One sentence out of context can change everything. | Uma frase fora de contexto pode mudar tudo.
+s clara He said that he was fine, but I can read between the lines. | Ele disse que estava bem, mas eu sei ler nas entrelinhas.
+s beto A good reader doesn't confuse facts and opinions. | Um bom leitor não confunde fatos e opiniões.
+s clara It's a funny story, but take it with a grain of salt. | É uma história engraçada, mas não a leve tão ao pé da letra.
+s beto On closer inspection, the signature was false. | Olhando mais de perto, a assinatura era falsa.
+s clara Even smart people fall for simple tricks. | Até pessoas inteligentes caem em truques simples.
+s beto That isn't evidence. It's wishful thinking. | Isso não é prova. É vontade de acreditar.
+N Ler com os dois olhos | supposedly = supostamente; apparently = pelo visto; it seems that = parece que. // claim = afirmar, sem provar: He claims that he saw it. // know pede prova; think e believe mostram opinião. // Três perguntas: Who wrote it? How do they know? What is missing?
+f 1 glance / glass / glove | “At first glance” = à primeira vista.
+f 3 source / sauce / course | “Source” = fonte. “Sauce” é molho!
+f 9 for / at / with | “Fall for” = cair em (um truque).
+f 10 thinking / thinks / thinker | “Wishful thinking” = vontade de acreditar.
+x A message says, “Doctors don't want you to know this!” What do you do first? | *I check the source. | I send it to everyone I know. | I drink the whole bottle. | “Check the source” = verifique a fonte.
+x Which sentence is a fact, and not an opinion? | *The bridge was built in 1932. | The bridge is too ugly. | Everyone should love this bridge. | Fato se verifica. Opinião se discute.
+x Your uncle says that he caught a fish as big as a car. How do you take it? | *With a grain of salt | With my car | With both hands and a truck | “With a grain of salt” = sem levar tão ao pé da letra.
+P “Source” tem o R enrolado antes do S: “sôrs”. Sem o R, vira “sauce”: molho. | r_sound
+T1 À primeira vista | Olhar duas vezes antes de acreditar. | Quando você concluir esta lição, vai ler em inglês com os dois olhos abertos.
+T2 Nas entrelinhas | Perceber o que o texto não diz. | Quando chegar uma notícia boa demais, uma pergunta tranquila vai chegar junto.
+D Um bilhete da professora
+gael: Mom, my teacher sent you a note. | Mamãe, a minha professora mandou um bilhete para a senhora.
+clara: “Gael can eat candy before dinner.” Interesting! | “O Gael pode comer doce antes do jantar.” Interessante!
+beto: At first glance, it looks real. | À primeira vista, parece verdadeiro.
+clara: On closer inspection, it's written in crayon. | Olhando mais de perto, está escrito com giz de cera.
+gael: She supposedly lost her pen. | Supostamente, ela perdeu a caneta.
+laura: That's my crayon! | Esse giz é meu!
+L A cidade sem água
+clara: Your uncle sent us a message: “Tomorrow, the city will have no water!” | O seu tio nos mandou uma mensagem: “Amanhã, a cidade vai ficar sem água!”
+beto: Where did he read that? | Onde ele leu isso?
+clara: Supposedly, a friend of a friend works there. | Supostamente, um amigo de um amigo trabalha lá.
+beto: Let's check the source. I'm calling the water company. | Vamos verificar a fonte. Estou ligando para a companhia de água.
+clara: Well? What did they say? | E então? O que eles disseram?
+beto: There is water for everyone, except for my uncle. He forgot to pay the bill! | Há água para todos, menos para o meu tio. Ele se esqueceu de pagar a conta!
+? What did the message say? | *The city would have no water | The city was on fire | The river was too high
+? What did Beto do? | *He called the water company | He bought a hundred bottles | He sent it to everyone
+? Why won't the uncle have water? | *He didn't pay the bill | The river is dry | His friend works there
+H 🧚 As Fadas de Papel | Cottingley, Inglaterra, 1917. Duas primas, de dezesseis e nove anos, pegam emprestada uma câmera. Voltam com uma foto: a menor delas, junto ao riacho, cercada de fadas dançantes.
+beto: An expert looked at the pictures and said that they were real. | Um especialista olhou as fotos e disse que eram verdadeiras.
+gael: Real fairies? With wings? | Fadas de verdade? Com asas?
+!de What did the expert say? | *The pictures were real | The pictures were ugly | The camera was broken | À primeira vista, ele até tinha razão: ninguém tinha mexido no filme.
+clara: Even the writer who created Sherlock Holmes fell for it. | Até o escritor que criou Sherlock Holmes caiu nessa.
+beto: He wrote a whole book about those fairies! | Ele escreveu um livro inteiro sobre aquelas fadas!
+!m Por que você acha que um homem tão inteligente acreditou? | *Porque queria muito que fosse verdade | Porque nunca tinha visto uma foto | Porque as fadas falaram com ele | “Wishful thinking”: às vezes, quem engana a gente é a vontade.
+clara: On closer inspection, the fairies had very modern hair. | Olhando mais de perto, as fadas tinham penteados muito modernos.
+beto: But almost nobody asked the girls the most important question. | Mas quase ninguém fez às meninas a pergunta mais importante.
+!ce Que pergunta um bom leitor faria? Complete: “How do you ___ that they are real?” | *know | knew | known | “How do you know?” = como você sabe? Uma chave que abre muitas portas.
+beto: More than sixty years later, they told the truth. | Mais de sessenta anos depois, elas contaram a verdade.
+gael: So what were the fairies made of, Dad? | Então de que eram feitas as fadas, papai?
+!de On closer inspection, what were the fairies? | *Paper drawings | Small birds | Girls from the village | Copiadas de um livro infantil e presas na grama com alfinetes de chapéu. O bom leitor não perde o encanto: só acende a luz.
+R beto Look at this: “Chocolate makes you smarter!” What do you think? | Veja isto: “O chocolate deixa você mais inteligente!” O que você acha?
+> I would take it with a grain of salt. | Eu não levaria tão ao pé da letra. | At first glance, I love it! ; Let's check the source first. ; It sounds like wishful thinking.
++ Good. What would you like to know before you believe it? | Bom. O que você gostaria de saber antes de acreditar?
+> Who paid for the study? | Quem pagou pelo estudo? | How do they know that? ; Who wrote it, and why? ; I would like to see the numbers.
++ Look! Supposedly, a chocolate company paid for it. | Veja! Supostamente, uma fábrica de chocolate pagou por ele.
+> Now I can read between the lines. | Agora eu consigo ler nas entrelinhas. | That explains everything! ; I almost fell for it. ; I'll eat the chocolate anyway.
+I Você é o tipo de pessoa que lê devagar e não perde o encanto.
+J Quando uma notícia tiver pressa, você vai sentir vontade de perguntar: “How do they know?”
+F Imagine um riacho numa tarde de 1917. | Entre as folhas, alguma coisa branca parece dançar. | Perceba como é bom chegar mais perto e ver com os próprios olhos.

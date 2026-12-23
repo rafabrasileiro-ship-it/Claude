@@ -1,0 +1,772 @@
+{
+ "id": "L116",
+ "number": 116,
+ "origin": "autoral",
+ "title": "Subjuntivo Formal",
+ "grammar": "Subjuntivo formal: I suggest that he rest; It is important that she know; May you always …; lest we forget.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "May you always",
+   "pt": "Que você sempre"
+  },
+  {
+   "id": "c2",
+   "en": "God bless you",
+   "pt": "Deus abençoe você"
+  },
+  {
+   "id": "c3",
+   "en": "I suggest that he rest",
+   "pt": "Sugiro que ele descanse"
+  },
+  {
+   "id": "c4",
+   "en": "It is important that she know",
+   "pt": "É importante que ela saiba"
+  },
+  {
+   "id": "c5",
+   "en": "If need be",
+   "pt": "Se for preciso"
+  },
+  {
+   "id": "c6",
+   "en": "Come what may",
+   "pt": "Venha o que vier"
+  },
+  {
+   "id": "c7",
+   "en": "Far be it from me",
+   "pt": "Longe de mim"
+  },
+  {
+   "id": "c8",
+   "en": "Long live",
+   "pt": "Viva"
+  },
+  {
+   "id": "c9",
+   "en": "So be it",
+   "pt": "Que assim seja"
+  },
+  {
+   "id": "c10",
+   "en": "Lest we forget",
+   "pt": "Para que não esqueçamos"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "helena",
+   "en": "May you always find a song in your heart.",
+   "pt": "Que você sempre encontre uma canção no coração."
+  },
+  {
+   "id": "s2",
+   "who": "jose",
+   "en": "God bless you, my friend, and your whole family.",
+   "pt": "Deus abençoe você, meu amigo, e toda a sua família."
+  },
+  {
+   "id": "s3",
+   "who": "alice",
+   "en": "He has worked all night, so I suggest that he rest.",
+   "pt": "Ele trabalhou a noite toda, então sugiro que ele descanse."
+  },
+  {
+   "id": "s4",
+   "who": "beatriz",
+   "en": "It is important that she know the truth.",
+   "pt": "É importante que ela saiba a verdade."
+  },
+  {
+   "id": "s5",
+   "who": "lucas",
+   "en": "I will stay awake until sunrise, if need be.",
+   "pt": "Eu ficarei acordado até o sol nascer, se for preciso."
+  },
+  {
+   "id": "s6",
+   "who": "ayrton",
+   "en": "Come what may, this family stays together.",
+   "pt": "Venha o que vier, esta família fica unida."
+  },
+  {
+   "id": "s7",
+   "who": "jose",
+   "en": "Far be it from me to judge another man's house.",
+   "pt": "Longe de mim julgar a casa de outro homem."
+  },
+  {
+   "id": "s8",
+   "who": "theo",
+   "en": "Long live the king of pancakes!",
+   "pt": "Viva o rei das panquecas!"
+  },
+  {
+   "id": "s9",
+   "who": "lucas",
+   "en": "If they want an honest contest, so be it.",
+   "pt": "Se eles querem uma disputa honesta, que assim seja."
+  },
+  {
+   "id": "s10",
+   "who": "ayrton",
+   "en": "Their names are written in stone, lest we forget.",
+   "pt": "Os nomes deles estão escritos na pedra, para que não esqueçamos."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Viva o rei das panquecas",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "miguel",
+     "en": "Long live Dad, the king of pancakes!",
+     "pt": "Viva o papai, o rei das panquecas!"
+    },
+    {
+     "who": "helena",
+     "en": "I suggest that the king look at the ceiling.",
+     "pt": "Eu sugiro que o rei olhe para o teto."
+    },
+    {
+     "who": "ayrton",
+     "en": "Why? What's on the ceiling?",
+     "pt": "Por quê? O que tem no teto?"
+    },
+    {
+     "who": "heloisa",
+     "en": "A pancake!",
+     "pt": "Uma panqueca!"
+    },
+    {
+     "who": "ayrton",
+     "en": "It is important that nobody move.",
+     "pt": "É importante que ninguém se mexa."
+    },
+    {
+     "who": "miguel",
+     "en": "Too late, Dad! It's your crown now.",
+     "pt": "Tarde demais, papai! Agora ela é a sua coroa."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O brinde de José",
+  "lines": [
+   {
+    "who": "jose",
+    "en": "I have to make a toast at my niece's wedding. May I read it to you?",
+    "pt": "Eu tenho que fazer um brinde no casamento da minha sobrinha. Posso ler para você?"
+   },
+   {
+    "who": "beatriz",
+    "en": "Of course, my love.",
+    "pt": "Claro, meu amor."
+   },
+   {
+    "who": "jose",
+    "en": "“May your table always be full, and may your door always be open.”",
+    "pt": "“Que a sua mesa esteja sempre cheia, e que a sua porta esteja sempre aberta.”"
+   },
+   {
+    "who": "beatriz",
+    "en": "That's beautiful. And how does it end?",
+    "pt": "Que lindo. E como termina?"
+   },
+   {
+    "who": "jose",
+    "en": "“Come what may, never go to bed angry.”",
+    "pt": "“Venha o que vier, nunca vão dormir com raiva.”"
+   },
+   {
+    "who": "beatriz",
+    "en": "So you do remember our first year!",
+    "pt": "Então você se lembra, sim, do nosso primeiro ano!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What is José going to do at the wedding?",
+    "options": [
+     "Make a toast",
+     "Play the piano",
+     "Bake the cake"
+    ],
+    "answer": "Make a toast",
+    "lang": "pt"
+   },
+   {
+    "q": "What does he wish for their table?",
+    "options": [
+     "That it be always full",
+     "That it be made of gold",
+     "That it be very small"
+    ],
+    "answer": "That it be always full",
+    "lang": "pt"
+   },
+   {
+    "q": "What is his last piece of advice?",
+    "options": [
+     "Never go to bed angry",
+     "Never buy a big house",
+     "Always wake up early"
+    ],
+    "answer": "Never go to bed angry",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Rolinho de Prata",
+  "icon": "📜",
+  "cast": [
+   "alice",
+   "theo",
+   "lucas"
+  ],
+  "intro": "Jerusalém, 1979. O arqueólogo Gabriel Barkay escava túmulos antigos com a ajuda de um grupo de crianças. Conta ele que um dos meninos não parava quieto, e por isso foi mandado limpar um canto sem importância.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "The boy was bored, so he hit the stone floor with a hammer.",
+      "pt": "O menino estava entediado, então bateu no chão de pedra com um martelo."
+     },
+     {
+      "who": "theo",
+      "en": "I would do that, too!",
+      "pt": "Eu também faria isso!"
+     },
+     {
+      "who": "lucas",
+      "en": "The floor broke. Under it, there was a room that nobody had entered for centuries.",
+      "pt": "O chão se quebrou. Embaixo dele, havia uma câmara em que ninguém entrava havia séculos."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What was under the floor?",
+     "options": [
+      "A hidden room",
+      "A dinosaur",
+      "A broken chair"
+     ],
+     "answer": "A hidden room",
+     "lang": "en",
+     "why": "Entre joias e vasos, havia dois rolinhos de prata menores do que um dedo."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "It took years to open them without breaking the silver.",
+      "pt": "Levou anos para abri-los sem quebrar a prata."
+     },
+     {
+      "who": "theo",
+      "en": "Was it a treasure map?",
+      "pt": "Era um mapa do tesouro?"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que você acha que estava escrito ali?",
+     "options": [
+      "Uma bênção",
+      "Uma conta a pagar",
+      "Um mapa do tesouro"
+     ],
+     "answer": "Uma bênção",
+     "lang": "pt",
+     "why": "Letras finas como fios de cabelo, riscadas uns seiscentos anos antes de Cristo."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "lucas",
+      "en": "“The Lord bless you, and keep you.”",
+      "pt": "“O Senhor te abençoe e te guarde.”"
+     },
+     {
+      "who": "alice",
+      "en": "No older words of the Bible have ever been found.",
+      "pt": "Nunca se encontraram palavras da Bíblia mais antigas do que essas."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Theo ouve essa bênção toda noite, na hora de dormir. Complete: “May the Lord ___ you.”",
+     "options": [
+      "keep",
+      "keeps",
+      "keeping"
+     ],
+     "answer": "keep",
+     "lang": "en",
+     "why": "Depois de “may”, verbo simples: “keep” = guarde."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "theo",
+      "en": "Mom! You say that to me every night!",
+      "pt": "Mamãe! A senhora me diz isso toda noite!"
+     },
+     {
+      "who": "alice",
+      "en": "My mother said it to me, and her mother said it to her.",
+      "pt": "A minha mãe dizia isso para mim, e a mãe dela dizia para ela."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "How old is Theo's bedtime blessing?",
+     "options": [
+      "More than two thousand years old",
+      "Two years old",
+      "As old as his grandmother"
+     ],
+     "answer": "More than two thousand years old",
+     "lang": "en",
+     "why": "Naquela noite, Theo pediu que ela dissesse bem devagar."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "helena",
+  "ask": "My student is moving to another country. What should I write on her card?",
+  "askPt": "A minha aluna está se mudando para outro país. O que eu deveria escrever no cartão dela?",
+  "model": "“May you always play from the heart.”",
+  "modelPt": "“Que você sempre toque com o coração.”",
+  "accept": [
+   "“May you always play from the heart.”",
+   "“God bless you and your music.”",
+   "“May the road be kind to you.”",
+   "“Come what may, keep playing.”"
+  ],
+  "turns": [
+   {
+    "ask": "That's perfect! Should I give her some advice, too?",
+    "askPt": "Perfeito! Eu deveria dar um conselho a ela também?",
+    "model": "I suggest that she call her mother every week.",
+    "modelPt": "Eu sugiro que ela ligue para a mãe toda semana.",
+    "accept": [
+     "I suggest that she call her mother every week.",
+     "It is important that she rest.",
+     "Far be it from me to say, ma'am.",
+     "Only one: practice every day."
+    ]
+   },
+   {
+    "ask": "She leaves at five in the morning!",
+    "askPt": "Ela parte às cinco da manhã!",
+    "model": "I can drive her to the airport, if need be.",
+    "modelPt": "Eu posso levá-la ao aeroporto, se for preciso.",
+    "accept": [
+     "I can drive her to the airport, if need be.",
+     "Then let's pray for her tonight.",
+     "So be it. We'll be there.",
+     "Then I suggest that we sleep early."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w85",
+ "tips": [
+  "final_consonant",
+  "th_voiced",
+  "schwa"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que abençoa antes de se despedir.",
+  "presupposition": "Quando alguém que você ama sair pela porta, uma frase antiga vai acompanhá-lo.",
+  "futurePacing": [
+   "Imagine um rolinho de prata, menor do que um dedo, na palma da mão.",
+   "Alguém riscou nele uma bênção e a levou consigo.",
+   "Perceba que ela atravessou a terra e os séculos e chegou até você."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Que você sempre",
+   "objective": "Desejar, abençoar e pedir com solenidade.",
+   "intro": "Quando você concluir esta lição, a sua bênção vai soar em inglês como numa cerimônia.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "A friend is leaving on a long journey. How do you bless her?",
+     "options": [
+      "May God go with you.",
+      "God maybe goes with you.",
+      "Go with God you may."
+     ],
+     "answer": "May God go with you.",
+     "explain": "“May God go with you” = que Deus vá com você.",
+     "speak": "May God go with you."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "The judge comes in, and everyone must sit down. What does the officer say?",
+     "options": [
+      "I ask that everyone be seated.",
+      "I ask that everyone is seat.",
+      "I ask everyone sitting be."
+     ],
+     "answer": "I ask that everyone be seated.",
+     "explain": "Subjuntivo: “be” para todas as pessoas.",
+     "speak": "I ask that everyone be seated."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Venha o que vier",
+   "objective": "Prometer firmeza.",
+   "intro": "Quando for preciso prometer, três palavras vão bastar: “Come what may.”",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "O modo do desejo",
+     "body": "Depois de suggest, ask, insist e it is important that: verbo simples, sem S: I suggest that he rest.\n“Be” continua “be”: I ask that everyone be seated.\nDesejo solene: May you always be happy. Long live the king!\nSão joias antigas da língua, e por isso soam bem em cerimônias.",
+     "examples": [
+      "s3",
+      "s1",
+      "s6"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "rest",
+     "options": [
+      "rest",
+      "rests",
+      "resting"
+     ],
+     "explain": "Subjuntivo: “I suggest that he” + verbo simples."
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "May",
+     "options": [
+      "May",
+      "Do",
+      "Are"
+     ],
+     "explain": "“May you always” = que você sempre."
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "Come",
+     "options": [
+      "Come",
+      "Comes",
+      "Came"
+     ],
+     "explain": "“Come what may” = venha o que vier."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O brinde de José",
+   "objective": "Entender uma conversa inteira só pelo ouvido.",
+   "intro": "Quando você ouvir a conversa pela segunda vez, vai entender muito mais do que imagina.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s8"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Viva o rei das panquecas",
+   "objective": "Acompanhar o diálogo e responder no momento certo.",
+   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.3"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Falar com clareza, palavra por palavra, e conversar em inglês.",
+   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "Em “God bless you”, o D de “God” é só um toque da língua: “gód”, e nunca “gódi”.",
+     "tip": "final_consonant"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Rolinho de Prata",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "What does “lest we forget” ask us to do?",
+     "options": [
+      "To remember",
+      "To forget quickly",
+      "To arrive late"
+     ],
+     "answer": "To remember",
+     "explain": "“Lest we forget” = para que não esqueçamos.",
+     "speak": "To remember"
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "live",
+     "options": [
+      "live",
+      "lives",
+      "living"
+     ],
+     "explain": "“Long live the king!” = viva o rei!"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    },
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s7"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

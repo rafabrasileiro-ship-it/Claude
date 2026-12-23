@@ -1,0 +1,767 @@
+{
+ "id": "L124",
+ "number": 124,
+ "origin": "autoral",
+ "title": "Contratos Internacionais",
+ "grammar": "Língua de contrato: shall (obrigação), may not (proibição), provided that, in the event of, hereby.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "The terms and conditions",
+   "pt": "Os termos e condições"
+  },
+  {
+   "id": "c2",
+   "en": "Provided that",
+   "pt": "Contanto que"
+  },
+  {
+   "id": "c3",
+   "en": "In the event of",
+   "pt": "Em caso de"
+  },
+  {
+   "id": "c4",
+   "en": "Legally binding",
+   "pt": "Com força de lei"
+  },
+  {
+   "id": "c5",
+   "en": "A breach of contract",
+   "pt": "Uma quebra de contrato"
+  },
+  {
+   "id": "c6",
+   "en": "Terminate the contract",
+   "pt": "Rescindir o contrato"
+  },
+  {
+   "id": "c7",
+   "en": "Within thirty days",
+   "pt": "No prazo de trinta dias"
+  },
+  {
+   "id": "c8",
+   "en": "Fulfill an obligation",
+   "pt": "Cumprir uma obrigação"
+  },
+  {
+   "id": "c9",
+   "en": "Hereby",
+   "pt": "Por meio deste"
+  },
+  {
+   "id": "c10",
+   "en": "To the letter",
+   "pt": "À risca"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "jose",
+   "en": "Read the terms and conditions before you sign.",
+   "pt": "Leia os termos e condições antes de assinar."
+  },
+  {
+   "id": "s2",
+   "who": "beatriz",
+   "en": "You may use our name, provided that you ask first.",
+   "pt": "Você pode usar o nosso nome, contanto que peça antes."
+  },
+  {
+   "id": "s3",
+   "who": "flavia",
+   "en": "In the event of a storm, the delivery will wait.",
+   "pt": "Em caso de tempestade, a entrega vai esperar."
+  },
+  {
+   "id": "s4",
+   "who": "beatriz",
+   "en": "An email can be legally binding, so be careful.",
+   "pt": "Um e-mail pode ter força de lei, então tenha cuidado."
+  },
+  {
+   "id": "s5",
+   "who": "jose",
+   "en": "For us, a late delivery is a breach of contract.",
+   "pt": "Para nós, uma entrega atrasada é uma quebra de contrato."
+  },
+  {
+   "id": "s6",
+   "who": "rafael",
+   "en": "Either company may terminate the contract in writing.",
+   "pt": "Qualquer das empresas pode rescindir o contrato por escrito."
+  },
+  {
+   "id": "s7",
+   "who": "flavia",
+   "en": "The payment is due within thirty days.",
+   "pt": "O pagamento vence no prazo de trinta dias."
+  },
+  {
+   "id": "s8",
+   "who": "jose",
+   "en": "My father taught me to fulfill an obligation before the deadline.",
+   "pt": "O meu pai me ensinou a cumprir uma obrigação antes do prazo."
+  },
+  {
+   "id": "s9",
+   "who": "beatriz",
+   "en": "We hereby agree to the following terms.",
+   "pt": "Por meio deste, nós concordamos com os seguintes termos."
+  },
+  {
+   "id": "s10",
+   "who": "rafael",
+   "en": "He followed the contract to the letter.",
+   "pt": "Ele seguiu o contrato à risca."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O contrato das histórias",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "arthur",
+     "en": "Dad, we have written a contract for you.",
+     "pt": "Papai, nós escrevemos um contrato para o senhor."
+    },
+    {
+     "who": "jose",
+     "en": "“The father shall read two stories every night.”",
+     "pt": "“O pai deverá ler duas histórias toda noite.”"
+    },
+    {
+     "who": "cecilia",
+     "en": "Three!",
+     "pt": "Três!"
+    },
+    {
+     "who": "jose",
+     "en": "“In the event of sleep, the children may wake him up.”",
+     "pt": "“Em caso de sono, os filhos poderão acordá-lo.”"
+    },
+    {
+     "who": "beatriz",
+     "en": "Now read the last line, my love.",
+     "pt": "Agora leia a última linha, meu amor."
+    },
+    {
+     "who": "jose",
+     "en": "“This contract ends when we are taller than you.”",
+     "pt": "“Este contrato termina quando nós formos mais altos do que o senhor.”"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O papel do avô",
+  "lines": [
+   {
+    "who": "jose",
+    "en": "A young man came in today with an old chair and an even older paper.",
+    "pt": "Um rapaz entrou aqui hoje com uma cadeira velha e um papel mais velho ainda."
+   },
+   {
+    "who": "beatriz",
+    "en": "What did the paper say?",
+    "pt": "O que o papel dizia?"
+   },
+   {
+    "who": "jose",
+    "en": "“If this chair breaks, I will fix it.” It was signed by my grandfather.",
+    "pt": "“Se esta cadeira quebrar, eu a conserto.” Estava assinado pelo meu avô."
+   },
+   {
+    "who": "beatriz",
+    "en": "That can't be legally binding anymore, can it?",
+    "pt": "Isso não pode mais ter força de lei, pode?"
+   },
+   {
+    "who": "jose",
+    "en": "Maybe not. I fixed it this afternoon.",
+    "pt": "Talvez não. Eu consertei hoje à tarde."
+   },
+   {
+    "who": "beatriz",
+    "en": "To the letter, as always.",
+    "pt": "À risca, como sempre."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What did the young man bring?",
+    "options": [
+     "An old chair and a paper",
+     "A new contract",
+     "A picture of his grandfather"
+    ],
+    "answer": "An old chair and a paper",
+    "lang": "pt"
+   },
+   {
+    "q": "Who had signed the paper?",
+    "options": [
+     "José's grandfather",
+     "Beatriz",
+     "The young man"
+    ],
+    "answer": "José's grandfather",
+    "lang": "pt"
+   },
+   {
+    "q": "What did José do?",
+    "options": [
+     "He fixed the chair",
+     "He called a lawyer",
+     "He bought the chair"
+    ],
+    "answer": "He fixed the chair",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "Cem Centavos por Dólar",
+  "icon": "🖋️",
+  "cast": [
+   "jose",
+   "arthur",
+   "beatriz"
+  ],
+  "intro": "Estados Unidos, 1894. Mark Twain, um dos escritores mais queridos do país, perde tudo com uma editora e uma máquina que não funciona. Aos cinquenta e oito anos, ele deve uma fortuna. José conta a história.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "The law didn't ask him to pay everything. The people he owed would accept half.",
+      "pt": "A lei não exigia que ele pagasse tudo. As pessoas a quem ele devia aceitariam a metade."
+     },
+     {
+      "who": "arthur",
+      "en": "So he paid half, and that was the end?",
+      "pt": "Então ele pagou a metade, e pronto?"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que você acha que ele decidiu?",
+     "options": [
+      "Pagar tudo, até o último centavo",
+      "Mudar de nome",
+      "Nunca mais escrever"
+     ],
+     "answer": "Pagar tudo, até o último centavo",
+     "lang": "pt",
+     "why": "“A honra”, disse ele, “é um patrão mais duro do que a lei.”"
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beatriz",
+      "en": "He wasn't young, he wasn't well, and he was tired of traveling.",
+      "pt": "Ele não era jovem, não estava bem de saúde e estava cansado de viajar."
+     },
+     {
+      "who": "jose",
+      "en": "But he went around the world, giving talks every night to pay his debt.",
+      "pt": "Mas deu a volta ao mundo, fazendo palestras toda noite para pagar a dívida."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "How did he earn the money?",
+     "options": [
+      "By giving talks around the world",
+      "By selling the machine",
+      "By winning a prize"
+     ],
+     "answer": "By giving talks around the world",
+     "lang": "en",
+     "why": "Austrália, Índia, África do Sul. Toda noite, uma plateia nova, e a mesma dívida."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "arthur",
+      "en": "How long did it take him?",
+      "pt": "Quanto tempo ele levou?"
+     },
+     {
+      "who": "jose",
+      "en": "About four years. In 1898, he paid the last dollar.",
+      "pt": "Uns quatro anos. Em 1898, ele pagou o último dólar."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete: “He kept his promise to the ___.”",
+     "options": [
+      "letter",
+      "ladder",
+      "later"
+     ],
+     "answer": "letter",
+     "lang": "en",
+     "why": "“To the letter” = à risca."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beatriz",
+      "en": "People all over the country called him a hero.",
+      "pt": "Gente do país inteiro o chamou de herói."
+     },
+     {
+      "who": "arthur",
+      "en": "For paying a bill?",
+      "pt": "Por pagar uma conta?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why was it more than paying a bill?",
+     "options": [
+      "He paid what no law asked him to pay",
+      "He paid with old coins",
+      "He wanted a new hat"
+     ],
+     "answer": "He paid what no law asked him to pay",
+     "lang": "en",
+     "why": "É melhor não prometer do que prometer e não cumprir. Ele prometeu. E cumpriu."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "beatriz",
+  "ask": "We are almost ready to sign. Is there anything you would like to change?",
+  "askPt": "Nós estamos quase prontos para assinar. Há algo que você gostaria de mudar?",
+  "model": "Yes. What happens in the event of a storm?",
+  "modelPt": "Sim. O que acontece em caso de tempestade?",
+  "accept": [
+   "Yes. What happens in the event of a storm?",
+   "I agree, provided that we can deliver in May.",
+   "May I read the terms and conditions again?",
+   "Page four isn't clear to me, ma'am."
+  ],
+  "turns": [
+   {
+    "ask": "Good question. The delivery waits, and nobody pays a fine.",
+    "askPt": "Boa pergunta. A entrega espera, e ninguém paga multa.",
+    "model": "Perfect. And when is the payment due?",
+    "modelPt": "Perfeito. E quando vence o pagamento?",
+    "accept": [
+     "Perfect. And when is the payment due?",
+     "Then I have no more questions.",
+     "Is the email legally binding, too?",
+     "Could we put that in writing?"
+    ]
+   },
+   {
+    "ask": "Within thirty days. Would you like to use my pen?",
+    "askPt": "No prazo de trinta dias. Quer usar a minha caneta?",
+    "model": "Thank you. I'll follow it to the letter.",
+    "modelPt": "Obrigado. Eu vou segui-lo à risca.",
+    "accept": [
+     "Thank you. I'll follow it to the letter.",
+     "Yes, and here is my hand, too.",
+     "With pleasure, ma'am.",
+     "Thank you. A promise is a promise."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w140",
+ "tips": [
+  "r_sound",
+  "short_i",
+  "final_consonant"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa cuja assinatura não precisa de testemunha.",
+  "presupposition": "Quando for prometer, a sua língua vai esperar o seu coração fazer as contas.",
+  "futurePacing": [
+   "Imagine uma folha branca e uma caneta pesada.",
+   "Embaixo, só o seu nome.",
+   "Perceba quanta gente vai dormir tranquila por causa dele."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Contanto que",
+   "objective": "Ler um contrato sem medo.",
+   "intro": "Quando você concluir esta lição, a letra miúda vai ficar do tamanho da letra grande.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "The contract says, “The buyer may not sell the product before June.” Can he sell it in May?",
+     "options": [
+      "No, he can't.",
+      "Yes, if he smiles.",
+      "Only at night."
+     ],
+     "answer": "No, he can't.",
+     "explain": "Em contrato, “may not” = não pode.",
+     "speak": "No, he can't."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "A storm closes the port. Which words should be in the contract?",
+     "options": [
+      "In the event of a storm",
+      "In the middle of a song",
+      "In front of the port"
+     ],
+     "answer": "In the event of a storm",
+     "explain": "“In the event of” = em caso de.",
+     "speak": "In the event of a storm"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "À risca",
+   "objective": "Cumprir o que se assinou.",
+   "intro": "Quando for assinar, a sua mão vai esperar os seus olhos terminarem.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "A língua dos contratos",
+     "body": "shall = obrigação: The seller shall deliver the goods.\nmay = permissão; may not = proibição.\nprovided that = contanto que; in the event of + substantivo = em caso de.\nhereby = por este ato: quem diz “I hereby promise” já está cumprindo o que diz.\nLeia “shall” devagar: é ali que mora o dever.",
+     "examples": [
+      "s2",
+      "s3",
+      "s5"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "provided",
+     "options": [
+      "provided",
+      "prevented",
+      "protected"
+     ],
+     "explain": "“Provided that” = contanto que."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "event",
+     "options": [
+      "event",
+      "even",
+      "evening"
+     ],
+     "explain": "“In the event of” = em caso de."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "breach",
+     "options": [
+      "breach",
+      "beach",
+      "bridge"
+     ],
+     "explain": "“Breach” = quebra. “Beach” é praia!"
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O papel do avô",
+   "objective": "Entender uma conversa inteira só pelo ouvido.",
+   "intro": "Quando você ouvir a conversa pela segunda vez, vai entender muito mais do que imagina.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s7"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s10"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O contrato das histórias",
+   "objective": "Acompanhar o diálogo e responder no momento certo.",
+   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Falar com clareza, palavra por palavra, e conversar em inglês.",
+   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Breach” tem o R logo depois do B, com a língua recolhida: “briitch”. Sem o R, vira praia.",
+     "tip": "r_sound"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "Cem Centavos por Dólar",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "What does “legally binding” mean?",
+     "options": [
+      "You must do what you signed.",
+      "You can forget it tomorrow.",
+      "It's only a suggestion."
+     ],
+     "answer": "You must do what you signed.",
+     "explain": "“Legally binding” = com força de lei.",
+     "speak": "You must do what you signed."
+    },
+    {
+     "kind": "fill",
+     "ref": "s10",
+     "blank": "letter",
+     "options": [
+      "letter",
+      "ladder",
+      "later"
+     ],
+     "explain": "“To the letter” = à risca, letra por letra."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

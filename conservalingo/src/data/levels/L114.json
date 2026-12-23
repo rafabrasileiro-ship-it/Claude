@@ -1,0 +1,772 @@
+{
+ "id": "L114",
+ "number": 114,
+ "origin": "autoral",
+ "title": "Retórica Persuasiva",
+ "grammar": "Antítese e quiasmo: not by force but by trust; live to learn, and learn to live.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Win them over",
+   "pt": "Conquistá-los"
+  },
+  {
+   "id": "c2",
+   "en": "Appeal to reason",
+   "pt": "Apelar à razão"
+  },
+  {
+   "id": "c3",
+   "en": "Touch their hearts",
+   "pt": "Tocar o coração deles"
+  },
+  {
+   "id": "c4",
+   "en": "Let me put it this way",
+   "pt": "Deixe-me dizer assim"
+  },
+  {
+   "id": "c5",
+   "en": "Picture this",
+   "pt": "Imagine isto"
+  },
+  {
+   "id": "c6",
+   "en": "Above all",
+   "pt": "Acima de tudo"
+  },
+  {
+   "id": "c7",
+   "en": "Actions speak louder than words",
+   "pt": "Ações falam mais alto que palavras"
+  },
+  {
+   "id": "c8",
+   "en": "Not by force",
+   "pt": "Não pela força"
+  },
+  {
+   "id": "c9",
+   "en": "Beat around the bush",
+   "pt": "Fazer rodeios"
+  },
+  {
+   "id": "c10",
+   "en": "The tone of your voice",
+   "pt": "O tom da sua voz"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "jose",
+   "en": "You can't win them over by shouting.",
+   "pt": "Você não vai conquistá-los aos gritos."
+  },
+  {
+   "id": "s2",
+   "who": "beatriz",
+   "en": "Good numbers appeal to reason.",
+   "pt": "Bons números apelam à razão."
+  },
+  {
+   "id": "s3",
+   "who": "alice",
+   "en": "One true story can touch their hearts.",
+   "pt": "Uma história verdadeira pode tocar o coração deles."
+  },
+  {
+   "id": "s4",
+   "who": "ayrton",
+   "en": "Let me put it this way: the bridge is tired.",
+   "pt": "Deixe-me dizer assim: a ponte está cansada."
+  },
+  {
+   "id": "s5",
+   "who": "alice",
+   "en": "Picture this: a park full of children at sunset.",
+   "pt": "Imagine isto: um parque cheio de crianças ao pôr do sol."
+  },
+  {
+   "id": "s6",
+   "who": "helena",
+   "en": "Above all, play as if you loved the listener.",
+   "pt": "Acima de tudo, toque como se amasse quem escuta."
+  },
+  {
+   "id": "s7",
+   "who": "lucas",
+   "en": "My father never gave speeches. Actions speak louder than words.",
+   "pt": "O meu pai nunca fez discursos. Ações falam mais alto que palavras."
+  },
+  {
+   "id": "s8",
+   "who": "jose",
+   "en": "We keep our customers not by force but by trust.",
+   "pt": "Nós mantemos os clientes não pela força, mas pela confiança."
+  },
+  {
+   "id": "s9",
+   "who": "beatriz",
+   "en": "Please don't beat around the bush. How much does it cost?",
+   "pt": "Por favor, não faça rodeios. Quanto custa?"
+  },
+  {
+   "id": "s10",
+   "who": "helena",
+   "en": "The tone of your voice arrives before your words do.",
+   "pt": "O tom da sua voz chega antes das suas palavras."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Em favor da pizza",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "arthur",
+     "en": "Dad, picture this: a hot pizza, a happy family, and no dishes to wash.",
+     "pt": "Papai, imagine isto: uma pizza quente, uma família feliz e nenhuma louça para lavar."
+    },
+    {
+     "who": "jose",
+     "en": "You are trying to win me over, son.",
+     "pt": "Você está tentando me conquistar, filho."
+    },
+    {
+     "who": "arthur",
+     "en": "Let me put it this way: Mom is tired, and you are a good husband.",
+     "pt": "Deixe-me dizer assim: a mamãe está cansada, e o senhor é um bom marido."
+    },
+    {
+     "who": "beatriz",
+     "en": "First he appeals to reason, and then he touches my heart!",
+     "pt": "Primeiro ele apela à razão, e depois toca o meu coração!"
+    },
+    {
+     "who": "cecilia",
+     "en": "And I'm hungry!",
+     "pt": "E eu estou com fome!"
+    },
+    {
+     "who": "jose",
+     "en": "Not another word. What's the phone number?",
+     "pt": "Nem mais uma palavra. Qual é o número do telefone?"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Os capacetes",
+  "lines": [
+   {
+    "who": "ayrton",
+    "en": "The men weren't wearing their helmets, so I told them about my uncle.",
+    "pt": "Os homens não estavam usando o capacete, então eu lhes contei sobre o meu tio."
+   },
+   {
+    "who": "helena",
+    "en": "You never talk about that day.",
+    "pt": "Você nunca fala daquele dia."
+   },
+   {
+    "who": "ayrton",
+    "en": "I know. But numbers didn't win them over.",
+    "pt": "Eu sei. Mas os números não os convenceram."
+   },
+   {
+    "who": "helena",
+    "en": "And what did they say?",
+    "pt": "E o que eles disseram?"
+   },
+   {
+    "who": "ayrton",
+    "en": "Nothing. One by one, they went to get their helmets.",
+    "pt": "Nada. Um por um, eles foram buscar os capacetes."
+   },
+   {
+    "who": "helena",
+    "en": "A true story opens doors that numbers can't.",
+    "pt": "Uma história verdadeira abre portas que os números não abrem."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What weren't the men wearing?",
+    "options": [
+     "Helmets",
+     "Boots",
+     "Gloves"
+    ],
+    "answer": "Helmets",
+    "lang": "pt"
+   },
+   {
+    "q": "What changed their minds?",
+    "options": [
+     "A true story",
+     "A new law",
+     "A loud order"
+    ],
+    "answer": "A true story",
+    "lang": "pt"
+   },
+   {
+    "q": "What did the men do?",
+    "options": [
+     "They went to get their helmets",
+     "They went home",
+     "They laughed at Ayrton"
+    ],
+    "answer": "They went to get their helmets",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A História que Acusou um Rei",
+  "icon": "🐑",
+  "cast": [
+   "alice",
+   "lucas",
+   "theo"
+  ],
+  "intro": "Jerusalém, três mil anos atrás. O rei Davi fez uma coisa terrível e a escondeu. No palácio, todos sabem, e ninguém tem coragem de falar. Então entra um profeta chamado Natã.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "Nathan didn't shout at the king. He told him a story.",
+      "pt": "Natã não gritou com o rei. Contou-lhe uma história."
+     },
+     {
+      "who": "lucas",
+      "en": "“A rich man had a thousand sheep, and a poor man had only one little lamb.”",
+      "pt": "“Um homem rico tinha mil ovelhas, e um homem pobre tinha só uma ovelhinha.”"
+     },
+     {
+      "who": "theo",
+      "en": "Did the lamb sleep in his house?",
+      "pt": "A ovelhinha dormia na casa dele?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What did the poor man have?",
+     "options": [
+      "One little lamb",
+      "A thousand sheep",
+      "A golden cup"
+     ],
+     "answer": "One little lamb",
+     "lang": "en",
+     "why": "Ela comia do pão dele e dormia no seu colo, como uma filha."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "One day, a guest came. And the rich man took the poor man's lamb for dinner.",
+      "pt": "Um dia, chegou uma visita. E o rico tomou a ovelhinha do pobre para o jantar."
+     },
+     {
+      "who": "theo",
+      "en": "That isn't fair!",
+      "pt": "Isso não é justo!"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O rei Davi se levantou, furioso. O que você acha que ele disse?",
+     "options": [
+      "Esse homem vai pagar pelo que fez!",
+      "Que boa ideia para o jantar!",
+      "Conte outra história!"
+     ],
+     "answer": "Esse homem vai pagar pelo que fez!",
+     "lang": "pt",
+     "why": "Ele ainda não sabia de quem estava falando."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "Then Nathan looked at the king and said only four words.",
+      "pt": "Então Natã olhou para o rei e disse só quatro palavras."
+     },
+     {
+      "who": "lucas",
+      "en": "“You are that man.”",
+      "pt": "“Você é esse homem.”"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete: “Nathan won him over not by force ___ by a story.”",
+     "options": [
+      "but",
+      "and",
+      "or"
+     ],
+     "answer": "but",
+     "lang": "en",
+     "why": "Antítese: “not by force but by” = não pela força, mas por."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "The king came down from his throne and cried, “I have done wrong!”",
+      "pt": "O rei desceu do trono e chorou: “Eu errei!”"
+     },
+     {
+      "who": "theo",
+      "en": "So the story was a mirror!",
+      "pt": "Então a história era um espelho!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why did the story work?",
+     "options": [
+      "The king judged the man before he saw himself in him",
+      "The king loved dinner",
+      "Nathan had a very loud voice"
+     ],
+     "answer": "The king judged the man before he saw himself in him",
+     "lang": "en",
+     "why": "Há verdades que só entram quando vêm vestidas de história."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "jose",
+  "ask": "My workers are afraid of the new machine. How can I win them over?",
+  "askPt": "Os meus funcionários têm medo da máquina nova. Como posso conquistá-los?",
+  "model": "Don't beat around the bush. Tell them the truth.",
+  "modelPt": "Não faça rodeios. Diga a verdade a eles.",
+  "accept": [
+   "Don't beat around the bush. Tell them the truth.",
+   "Let them try it first.",
+   "Above all, listen to them.",
+   "Show them the numbers, sir."
+  ],
+  "turns": [
+   {
+    "ask": "And what if the numbers aren't enough?",
+    "askPt": "E se os números não bastarem?",
+    "model": "Then tell them a true story.",
+    "modelPt": "Então conte a eles uma história verdadeira.",
+    "accept": [
+     "Then tell them a true story.",
+     "Picture this: you work next to them for a week.",
+     "Actions speak louder than words.",
+     "Then touch their hearts, sir."
+    ]
+   },
+   {
+    "ask": "Tomorrow, I'm going to use the machine myself. What do you think?",
+    "askPt": "Amanhã, eu mesmo vou usar a máquina. O que você acha?",
+    "model": "Let me put it this way: they will follow you.",
+    "modelPt": "Deixe-me dizer assim: eles vão seguir o senhor.",
+    "accept": [
+     "Let me put it this way: they will follow you.",
+     "That's better than any speech!",
+     "Perfect. Not by force but by example.",
+     "Wear your helmet, sir!"
+    ]
+   }
+  ]
+ },
+ "wisdom": "w134",
+ "tips": [
+  "final_consonant",
+  "schwa",
+  "th_voiced"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que convence sem empurrar.",
+  "presupposition": "Quando quiser mudar uma opinião, uma história vai pedir para ser contada.",
+  "futurePacing": [
+   "Imagine um favo de mel numa mesa de madeira.",
+   "Uma palavra boa pinga devagar, dourada.",
+   "Perceba como ela desce até onde a pressa não chega."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Três portas",
+   "objective": "Falar à razão e ao coração.",
+   "intro": "Quando você concluir esta lição, vai saber por que porta entrar.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "You want your neighbors to help clean the park. Which sentence touches their hearts?",
+     "options": [
+      "Picture this: our children playing here on Sunday.",
+      "Do it now, or I'll be angry.",
+      "Article five, line two, page nine."
+     ],
+     "answer": "Picture this: our children playing here on Sunday.",
+     "explain": "“Picture this” abre a porta do coração.",
+     "speak": "Picture this: our children playing here on Sunday."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "What does “actions speak louder than words” mean?",
+     "options": [
+      "What you do says more than what you say.",
+      "You should always shout.",
+      "Quiet people never work."
+     ],
+     "answer": "What you do says more than what you say.",
+     "explain": "Ações falam mais alto que palavras.",
+     "speak": "What you do says more than what you say."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Sem rodeios",
+   "objective": "Pedir com clareza e com doçura.",
+   "intro": "Quando precisar convencer, o tom certo vai chegar antes das palavras.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Três portas de entrada",
+     "body": "Razão: numbers, facts, examples.\nCoração: picture this, a true story.\nCaráter: quem você é antes de abrir a boca.\nAntítese: not by force but by trust.\nQuiasmo, a frase em X: Live to learn, and learn to live.\nQuem usa as três portas não precisa arrombar nenhuma.",
+     "examples": [
+      "s1",
+      "s7",
+      "s9"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "over",
+     "options": [
+      "over",
+      "under",
+      "off"
+     ],
+     "explain": "“Win them over” = conquistá-los."
+    },
+    {
+     "kind": "fill",
+     "ref": "s7",
+     "blank": "louder",
+     "options": [
+      "louder",
+      "loud",
+      "loudly"
+     ],
+     "explain": "Comparação: “louder than” = mais alto que."
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "bush",
+     "options": [
+      "bush",
+      "bus",
+      "brush"
+     ],
+     "explain": "“Beat around the bush” = fazer rodeios. “Bus” é ônibus!"
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Os capacetes",
+   "objective": "Reconhecer no ouvido as expressões que você já viu.",
+   "intro": "Quando a primeira frase conhecida aparecer, o resto da conversa vai se abrir para você.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Em favor da pizza",
+   "objective": "Entrar na conversa e montar as falas principais.",
+   "intro": "Quando as palavras surgirem uma a uma, deixe a melodia da frase guiar você.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Treinar os sons difíceis e manter uma conversa curta.",
+   "intro": "Quando a boca aprender o caminho, a frase vai sair inteira, sem esforço.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Above” termina em V, com os dentes tocando o lábio: “â-BÂV”. Nada de “i” no fim.",
+     "tip": "final_consonant"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A História que Acusou um Rei",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "He has been talking for ten minutes, and he still hasn't said what he wants. What is he doing?",
+     "options": [
+      "He is beating around the bush.",
+      "He is planting a bush.",
+      "He is winning them over."
+     ],
+     "answer": "He is beating around the bush.",
+     "explain": "“Beat around the bush” = fazer rodeios.",
+     "speak": "He is beating around the bush."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "Picture",
+     "options": [
+      "Picture",
+      "Pitcher",
+      "Pillow"
+     ],
+     "explain": "“Picture this” = imagine isto. “Pitcher” é jarra."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s10"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

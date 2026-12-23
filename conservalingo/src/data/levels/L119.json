@@ -1,0 +1,767 @@
+{
+ "id": "L119",
+ "number": 119,
+ "origin": "autoral",
+ "title": "Negociações Internacionais",
+ "grammar": "Atenuação: it would appear that; we might be able to; we are inclined to; that might be difficult.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "In good faith",
+   "pt": "De boa-fé"
+  },
+  {
+   "id": "c2",
+   "en": "Break the ice",
+   "pt": "Quebrar o gelo"
+  },
+  {
+   "id": "c3",
+   "en": "Read the room",
+   "pt": "Sentir o ambiente"
+  },
+  {
+   "id": "c4",
+   "en": "Lost in translation",
+   "pt": "Perdido na tradução"
+  },
+  {
+   "id": "c5",
+   "en": "Drive a hard bargain",
+   "pt": "Negociar duro"
+  },
+  {
+   "id": "c6",
+   "en": "A goodwill gesture",
+   "pt": "Um gesto de boa vontade"
+  },
+  {
+   "id": "c7",
+   "en": "Keep your options open",
+   "pt": "Manter as opções em aberto"
+  },
+  {
+   "id": "c8",
+   "en": "A deal breaker",
+   "pt": "Um ponto inegociável"
+  },
+  {
+   "id": "c9",
+   "en": "Save face",
+   "pt": "Preservar a dignidade"
+  },
+  {
+   "id": "c10",
+   "en": "Put it in writing",
+   "pt": "Pôr por escrito"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "flavia",
+   "en": "We came here to negotiate in good faith.",
+   "pt": "Nós viemos aqui para negociar de boa-fé."
+  },
+  {
+   "id": "s2",
+   "who": "jose",
+   "en": "A photo of your children can break the ice.",
+   "pt": "Uma foto dos seus filhos pode quebrar o gelo."
+  },
+  {
+   "id": "s3",
+   "who": "beatriz",
+   "en": "Before you speak, read the room.",
+   "pt": "Antes de falar, sinta o ambiente."
+  },
+  {
+   "id": "s4",
+   "who": "flavia",
+   "en": "The joke was good, but it got lost in translation.",
+   "pt": "A piada era boa, mas ficou perdida na tradução."
+  },
+  {
+   "id": "s5",
+   "who": "rafael",
+   "en": "They drive a hard bargain, but they always pay on time.",
+   "pt": "Eles negociam duro, mas sempre pagam em dia."
+  },
+  {
+   "id": "s6",
+   "who": "jose",
+   "en": "As a goodwill gesture, we will pay for the shipping.",
+   "pt": "Como gesto de boa vontade, nós vamos pagar o frete."
+  },
+  {
+   "id": "s7",
+   "who": "beatriz",
+   "en": "Don't say no yet. Keep your options open.",
+   "pt": "Não diga não ainda. Mantenha as opções em aberto."
+  },
+  {
+   "id": "s8",
+   "who": "flavia",
+   "en": "We can talk about the price, but dishonesty is a deal breaker.",
+   "pt": "Podemos conversar sobre o preço, mas honestidade é um ponto inegociável."
+  },
+  {
+   "id": "s9",
+   "who": "rafael",
+   "en": "Give him a quiet way out, so that he can save face.",
+   "pt": "Dê a ele uma saída discreta, para que ele preserve a dignidade."
+  },
+  {
+   "id": "s10",
+   "who": "beatriz",
+   "en": "A handshake is good, but put it in writing, too.",
+   "pt": "Um aperto de mão é bom, mas ponha por escrito também."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O senhor Sanduíche",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "jose",
+     "en": "I learned how to say “welcome” in Japanese for our guests.",
+     "pt": "Eu aprendi a dizer “bem-vindos” em japonês para os nossos convidados."
+    },
+    {
+     "who": "beatriz",
+     "en": "And did it break the ice?",
+     "pt": "E quebrou o gelo?"
+    },
+    {
+     "who": "jose",
+     "en": "It did. I told them, “I am a sandwich.”",
+     "pt": "Quebrou. Eu disse a eles: “Eu sou um sanduíche.”"
+    },
+    {
+     "who": "arthur",
+     "en": "Dad! And what did they answer?",
+     "pt": "Papai! E o que eles responderam?"
+    },
+    {
+     "who": "jose",
+     "en": "They bowed and said, “Nice to meet you, Mr. Sandwich.”",
+     "pt": "Eles se curvaram e disseram: “Muito prazer, senhor Sanduíche.”"
+    },
+    {
+     "who": "cecilia",
+     "en": "Good night, Mr. Sandwich!",
+     "pt": "Boa noite, senhor Sanduíche!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "As botas vermelhas",
+  "lines": [
+   {
+    "who": "flavia",
+    "en": "They drove a hard bargain all morning.",
+    "pt": "Eles negociaram duro a manhã toda."
+   },
+   {
+    "who": "rafael",
+    "en": "Did you agree on the price?",
+    "pt": "Vocês concordaram no preço?"
+   },
+   {
+    "who": "flavia",
+    "en": "No. But at lunch, the old man showed me a picture of his granddaughter.",
+    "pt": "Não. Mas no almoço o senhor idoso me mostrou uma foto da neta."
+   },
+   {
+    "who": "rafael",
+    "en": "And you showed him Antonella!",
+    "pt": "E você mostrou a Antonella para ele!"
+   },
+   {
+    "who": "flavia",
+    "en": "The two girls have the same red boots! After that, nobody said no.",
+    "pt": "As duas meninas têm as mesmas botas vermelhas! Depois disso, ninguém disse não."
+   },
+   {
+    "who": "rafael",
+    "en": "So a pair of boots closed the deal.",
+    "pt": "Então um par de botas fechou o negócio."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What did they do all morning?",
+    "options": [
+     "They negotiated hard",
+     "They visited a farm",
+     "They looked at pictures"
+    ],
+    "answer": "They negotiated hard",
+    "lang": "pt"
+   },
+   {
+    "q": "What did the old man show Flávia?",
+    "options": [
+     "A picture of his granddaughter",
+     "A new contract",
+     "A map of the city"
+    ],
+    "answer": "A picture of his granddaughter",
+    "lang": "pt"
+   },
+   {
+    "q": "What do the two little girls have in common?",
+    "options": [
+     "Red boots",
+     "The same name",
+     "A pony"
+    ],
+    "answer": "Red boots",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Negócio sem Palavras",
+  "icon": "🏝️",
+  "cast": [
+   "rafael",
+   "noah",
+   "flavia"
+  ],
+  "intro": "Costa da África, quase dois mil e quinhentos anos atrás. Mercadores de Cartago chegam a uma praia onde ninguém fala a língua deles. Rafael conta o que o historiador Heródoto escreveu.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "rafael",
+      "en": "They put their goods on the sand, made a fire, and went back to the ship.",
+      "pt": "Eles punham as mercadorias na areia, acendiam um fogo e voltavam para o navio."
+     },
+     {
+      "who": "noah",
+      "en": "They left everything there? Someone could steal it!",
+      "pt": "Eles deixavam tudo lá? Alguém podia roubar!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What did the merchants do with their goods?",
+     "options": [
+      "They left them on the beach",
+      "They sold them on the ship",
+      "They burned them"
+     ],
+     "answer": "They left them on the beach",
+     "lang": "en",
+     "why": "A fumaça dizia: “Estamos aqui.”"
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "flavia",
+      "en": "The people of the land saw the smoke, came to the beach, and left some gold.",
+      "pt": "O povo da terra via a fumaça, vinha à praia e deixava um pouco de ouro."
+     },
+     {
+      "who": "rafael",
+      "en": "And then they walked away, too. Nobody touched anything.",
+      "pt": "E então se afastavam também. Ninguém tocava em nada."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "E se o ouro fosse pouco? O que você acha que os mercadores faziam?",
+     "options": [
+      "Esperavam no navio, sem tocar no ouro",
+      "Pegavam o ouro e fugiam",
+      "Faziam um discurso"
+     ],
+     "answer": "Esperavam no navio, sem tocar no ouro",
+     "lang": "pt",
+     "why": "E o outro lado voltava e punha um pouco mais."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "noah",
+      "en": "And when it was enough?",
+      "pt": "E quando era o bastante?"
+     },
+     {
+      "who": "flavia",
+      "en": "The merchants took the gold, and the people took the goods.",
+      "pt": "Os mercadores levavam o ouro, e o povo levava as mercadorias."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete: “They never said a word, but they traded in good ___.”",
+     "options": [
+      "faith",
+      "face",
+      "fate"
+     ],
+     "answer": "faith",
+     "lang": "en",
+     "why": "“In good faith” = de boa-fé."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "rafael",
+      "en": "He writes that neither side ever cheated the other.",
+      "pt": "Ele escreve que nenhum dos lados jamais enganou o outro."
+     },
+     {
+      "who": "noah",
+      "en": "And they didn't even know each other's names!",
+      "pt": "E eles nem sabiam o nome um do outro!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What made that business possible?",
+     "options": [
+      "Trust",
+      "A common language",
+      "A very thick contract"
+     ],
+     "answer": "Trust",
+     "lang": "en",
+     "why": "Boa-fé: a única língua que não se perde na tradução."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "flavia",
+  "ask": "Welcome! I hope the trip wasn't too long. Shall we begin?",
+  "askPt": "Bem-vindo! Espero que a viagem não tenha sido longa demais. Vamos começar?",
+  "model": "Thank you. We are here in good faith.",
+  "modelPt": "Obrigado. Nós estamos aqui de boa-fé.",
+  "accept": [
+   "Thank you. We are here in good faith.",
+   "First, I brought you some coffee from my city.",
+   "It was long, but the view was beautiful.",
+   "Of course. This is a picture of my family."
+  ],
+  "turns": [
+   {
+    "ask": "How kind! Now, about the price: could you give us ten percent off?",
+    "askPt": "Que gentileza! Agora, sobre o preço: vocês poderiam nos dar dez por cento de desconto?",
+    "model": "That might be difficult, but we could pay for the shipping.",
+    "modelPt": "Isso talvez seja difícil, mas poderíamos pagar o frete.",
+    "accept": [
+     "That might be difficult, but we could pay for the shipping.",
+     "You drive a hard bargain, ma'am!",
+     "We would be willing to talk about five.",
+     "As a goodwill gesture, yes."
+    ]
+   },
+   {
+    "ask": "I like the way you negotiate. Is there anything else?",
+    "askPt": "Gosto do jeito como você negocia. Mais alguma coisa?",
+    "model": "Only one thing: let's put it in writing.",
+    "modelPt": "Só uma coisa: vamos pôr por escrito.",
+    "accept": [
+     "Only one thing: let's put it in writing.",
+     "Yes. For us, quality is everything.",
+     "Let's keep our options open for next year.",
+     "Yes. Stay for dinner with us."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w137",
+ "tips": [
+  "th_voiceless",
+  "tion",
+  "final_consonant"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa com quem se pode fazer negócio sem trocar palavra.",
+  "presupposition": "Quando uma conversa esfriar, uma foto ou um sorriso vai lhe ocorrer primeiro.",
+  "futurePacing": [
+   "Imagine uma praia vazia, um fio de fumaça e um punhado de ouro na areia.",
+   "Ninguém vigia.",
+   "Perceba como brilha uma coisa que ninguém rouba."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "De boa-fé",
+   "objective": "Abrir uma conversa entre dois países.",
+   "intro": "Quando você concluir esta lição, vai saber quebrar o gelo em qualquer fuso horário.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "They offer you half the price, and you don't want to be rude. What do you say?",
+     "options": [
+      "That might be difficult for us.",
+      "Are you joking? Goodbye!",
+      "Fine. Take everything."
+     ],
+     "answer": "That might be difficult for us.",
+     "explain": "“That might be difficult” é um não com cadeira para sentar.",
+     "speak": "That might be difficult for us."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Everybody at the table looks tired and nervous, and Flávia notices it. What has she done?",
+     "options": [
+      "She has read the room.",
+      "She has painted the room.",
+      "She has left the room."
+     ],
+     "answer": "She has read the room.",
+     "explain": "“Read the room” = sentir o ambiente.",
+     "speak": "She has read the room."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Firme no ponto, suave na forma",
+   "objective": "Recusar sem fechar a porta.",
+   "intro": "Quando for preciso dizer não, vai sair um “that might be difficult” com um sorriso.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Dizer não sem fechar a porta",
+     "body": "it would appear that = ao que parece.\nwe might be able to = talvez possamos.\nwe are inclined to = estamos inclinados a; we would be willing to = estaríamos dispostos a.\nUm “no” seco soa duro em muitas culturas. Prefira: That might be difficult.\nFirme no ponto, suave na forma.",
+     "examples": [
+      "s1",
+      "s9",
+      "s4"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "faith",
+     "options": [
+      "faith",
+      "face",
+      "fate"
+     ],
+     "explain": "“In good faith” = de boa-fé. “Fate” é destino."
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "face",
+     "options": [
+      "face",
+      "faith",
+      "fact"
+     ],
+     "explain": "“Save face” = preservar a dignidade, não passar vergonha."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "translation",
+     "options": [
+      "translation",
+      "transportation",
+      "transition"
+     ],
+     "explain": "“Lost in translation” = perdido na tradução."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "As botas vermelhas",
+   "objective": "Achar os detalhes importantes sem ler nada.",
+   "intro": "Quando você fechar os olhos e ouvir, vai perceber que já separa cada palavra.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s7"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O senhor Sanduíche",
+   "objective": "Usar as novas expressões dentro de um diálogo real.",
+   "intro": "Quando você chegar à última fala, estas pessoas já vão parecer vizinhas suas.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Dizer as frases do nível em voz alta, sem ler por letras.",
+   "intro": "Quando você imitar a música da frase, e não só as palavras, vai soar muito mais natural.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Faith” e “face” só se separam no fim. Em “faith”, a ponta da língua aparece entre os dentes; em “face”, fica escondida.",
+     "tip": "th_voiceless"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Negócio sem Palavras",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Your partner made a mistake in front of everyone. How do you help him save face?",
+     "options": [
+      "I talk to him later, in private.",
+      "I laugh out loud.",
+      "I write it on the board."
+     ],
+     "answer": "I talk to him later, in private.",
+     "explain": "Quem preserva a dignidade do outro ganha um aliado.",
+     "speak": "I talk to him later, in private."
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "breaker",
+     "options": [
+      "breaker",
+      "broken",
+      "breaking"
+     ],
+     "explain": "“A deal breaker” = aquilo que acaba com o negócio."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s8"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

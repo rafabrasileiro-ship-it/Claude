@@ -1,0 +1,767 @@
+{
+ "id": "L118",
+ "number": 118,
+ "origin": "autoral",
+ "title": "A Palavra que Convence",
+ "grammar": "Ênfase com do, does, did: I do believe you; he did win. Revisão de inversão e subjuntivo.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "The power of words",
+   "pt": "O poder das palavras"
+  },
+  {
+   "id": "c2",
+   "en": "Say what you mean",
+   "pt": "Dizer o que se pensa"
+  },
+  {
+   "id": "c3",
+   "en": "Practice what you preach",
+   "pt": "Praticar o que se prega"
+  },
+  {
+   "id": "c4",
+   "en": "Speak from experience",
+   "pt": "Falar por experiência"
+  },
+  {
+   "id": "c5",
+   "en": "Without a shadow of a doubt",
+   "pt": "Sem sombra de dúvida"
+  },
+  {
+   "id": "c6",
+   "en": "Have the courage to",
+   "pt": "Ter a coragem de"
+  },
+  {
+   "id": "c7",
+   "en": "Hit home",
+   "pt": "Acertar em cheio, tocar fundo"
+  },
+  {
+   "id": "c8",
+   "en": "Give your word",
+   "pt": "Dar a sua palavra"
+  },
+  {
+   "id": "c9",
+   "en": "Open a closed mind",
+   "pt": "Abrir uma mente fechada"
+  },
+  {
+   "id": "c10",
+   "en": "On that note",
+   "pt": "Com essas palavras"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "alice",
+   "en": "Never underestimate the power of words.",
+   "pt": "Nunca subestime o poder das palavras."
+  },
+  {
+   "id": "s2",
+   "who": "jose",
+   "en": "Say what you mean, and you will sleep well.",
+   "pt": "Diga o que pensa, e você vai dormir bem."
+  },
+  {
+   "id": "s3",
+   "who": "lucas",
+   "en": "Soldiers know whether you practice what you preach.",
+   "pt": "Os soldados sabem se você pratica o que prega."
+  },
+  {
+   "id": "s4",
+   "who": "helena",
+   "en": "I speak from experience: nobody learns a song in one day.",
+   "pt": "Eu falo por experiência: ninguém aprende uma música num dia só."
+  },
+  {
+   "id": "s5",
+   "who": "ayrton",
+   "en": "Without a shadow of a doubt, this bridge is safe.",
+   "pt": "Sem sombra de dúvida, esta ponte é segura."
+  },
+  {
+   "id": "s6",
+   "who": "alice",
+   "en": "Few people have the courage to say “I was wrong.”",
+   "pt": "Poucas pessoas têm a coragem de dizer “eu errei”."
+  },
+  {
+   "id": "s7",
+   "who": "beatriz",
+   "en": "Your simple words really hit home last night.",
+   "pt": "As suas palavras simples me tocaram fundo ontem à noite."
+  },
+  {
+   "id": "s8",
+   "who": "jose",
+   "en": "When you give your word, the contract is only paper.",
+   "pt": "Quando você dá a sua palavra, o contrato é só papel."
+  },
+  {
+   "id": "s9",
+   "who": "helena",
+   "en": "Kindness can open a closed mind.",
+   "pt": "A gentileza pode abrir uma mente fechada."
+  },
+  {
+   "id": "s10",
+   "who": "alice",
+   "en": "On that note, ladies and gentlemen, good night.",
+   "pt": "Com essas palavras, senhoras e senhores, boa noite."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O brócolis do oficial",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "lucas",
+     "en": "Vegetables make you strong, Theo.",
+     "pt": "Verduras deixam você forte, Theo."
+    },
+    {
+     "who": "theo",
+     "en": "Dad, where are your vegetables?",
+     "pt": "Papai, onde estão as suas verduras?"
+    },
+    {
+     "who": "lucas",
+     "en": "I did eat them, son!",
+     "pt": "Eu comi, sim, filho!"
+    },
+    {
+     "who": "maite",
+     "en": "I have Daddy's broccoli!",
+     "pt": "Eu estou com o brócolis do papai!"
+    },
+    {
+     "who": "alice",
+     "en": "Officer, practice what you preach.",
+     "pt": "Oficial, pratique o que prega."
+    },
+    {
+     "who": "lucas",
+     "en": "Yes, ma'am. Pass the broccoli, please.",
+     "pt": "Sim, senhora. Passe o brócolis, por favor."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O vendedor que mandou não comprar",
+  "lines": [
+   {
+    "who": "beatriz",
+    "en": "The new salesman told a customer not to buy our sofa.",
+    "pt": "O novo vendedor disse a um cliente que não comprasse o nosso sofá."
+   },
+   {
+    "who": "jose",
+    "en": "He did what?",
+    "pt": "Ele fez o quê?"
+   },
+   {
+    "who": "beatriz",
+    "en": "The sofa wouldn't go through the man's front door.",
+    "pt": "O sofá não passaria pela porta da casa do homem."
+   },
+   {
+    "who": "jose",
+    "en": "So we lost a sale, but he said what he meant.",
+    "pt": "Então perdemos uma venda, mas ele disse o que pensava."
+   },
+   {
+    "who": "beatriz",
+    "en": "The man came back this morning. He bought everything for his new hotel.",
+    "pt": "O homem voltou hoje de manhã. Comprou tudo para o novo hotel dele."
+   },
+   {
+    "who": "jose",
+    "en": "Without a shadow of a doubt, that is our best salesman!",
+    "pt": "Sem sombra de dúvida, esse é o nosso melhor vendedor!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "Why did the salesman say “don't buy it”?",
+    "options": [
+     "The sofa was too big for the door",
+     "The sofa was very ugly",
+     "The sofa was broken"
+    ],
+    "answer": "The sofa was too big for the door",
+    "lang": "pt"
+   },
+   {
+    "q": "What did the customer do later?",
+    "options": [
+     "He bought furniture for a hotel",
+     "He called the police",
+     "He bought a bigger door"
+    ],
+    "answer": "He bought furniture for a hotel",
+    "lang": "pt"
+   },
+   {
+    "q": "What does José think of the salesman?",
+    "options": [
+     "He is the best one",
+     "He must leave",
+     "He talks too much"
+    ],
+    "answer": "He is the best one",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Pergunta de Porcelana",
+  "icon": "🏺",
+  "cast": [
+   "jose",
+   "arthur",
+   "beatriz"
+  ],
+  "intro": "Inglaterra, 1787. Os navios do país levam milhares de pessoas acorrentadas através do oceano. Quase ninguém quer falar disso. Um fabricante de xícaras decide fazer uma pergunta. José conta a história.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "His name was Josiah Wedgwood, and he made cups for the queen.",
+      "pt": "O nome dele era Josiah Wedgwood, e ele fazia xícaras para a rainha."
+     },
+     {
+      "who": "arthur",
+      "en": "Dad, what can a cup do against a ship?",
+      "pt": "Papai, o que uma xícara pode fazer contra um navio?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Who was Josiah Wedgwood?",
+     "options": [
+      "A maker of cups",
+      "The captain of a ship",
+      "A king"
+     ],
+     "answer": "A maker of cups",
+     "lang": "en",
+     "why": "Um empresário que sabia fazer coisas que todos queriam ter em casa."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "He made a small medal with a man in chains, and around it, one question.",
+      "pt": "Ele fez uma pequena medalha com um homem acorrentado e, em volta, uma pergunta."
+     },
+     {
+      "who": "beatriz",
+      "en": "“Am I not a man and a brother?”",
+      "pt": "“Não sou eu um homem e um irmão?”"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Por que essa pergunta era tão forte?",
+     "options": [
+      "Porque só havia uma resposta honesta",
+      "Porque era muito comprida",
+      "Porque estava escrita em ouro"
+     ],
+     "answer": "Porque só havia uma resposta honesta",
+     "lang": "pt",
+     "why": "Quem lia respondia por dentro antes de poder se defender."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "Ladies wore it as jewelry, and people talked about it at dinner.",
+      "pt": "As senhoras a usavam como joia, e as pessoas falavam dela no jantar."
+     },
+     {
+      "who": "beatriz",
+      "en": "And in Parliament, William Wilberforce tried for twenty years, and lost again and again.",
+      "pt": "E no Parlamento, William Wilberforce tentou por vinte anos, e perdeu muitas e muitas vezes."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete, com ênfase: “But he ___ win in the end.”",
+     "options": [
+      "did",
+      "does",
+      "has"
+     ],
+     "answer": "did",
+     "lang": "en",
+     "why": "Ênfase no passado: “he did win” = ele venceu, sim."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "In 1807, the law closed that terrible trade.",
+      "pt": "Em 1807, a lei fechou aquele comércio terrível."
+     },
+     {
+      "who": "arthur",
+      "en": "So one little question stopped a thousand ships!",
+      "pt": "Então uma perguntinha parou mil navios!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What was stronger than the ships?",
+     "options": [
+      "A true question, asked without fear",
+      "A bigger ship",
+      "A storm"
+     ],
+     "answer": "A true question, asked without fear",
+     "lang": "en",
+     "why": "Tenhamos fé em que o direito faz a força."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "jose",
+  "ask": "Tomorrow, I have to admit a mistake in front of everyone. What should I say?",
+  "askPt": "Amanhã, eu tenho que admitir um erro na frente de todos. O que eu deveria dizer?",
+  "model": "Say what you mean, sir: “I was wrong.”",
+  "modelPt": "Diga o que pensa, senhor: “Eu errei.”",
+  "accept": [
+   "Say what you mean, sir: “I was wrong.”",
+   "Have the courage to begin with the truth.",
+   "Keep it short and honest.",
+   "Don't blame anybody else."
+  ],
+  "turns": [
+   {
+    "ask": "And will they still trust me?",
+    "askPt": "E eles ainda vão confiar em mim?",
+    "model": "They will trust you more. I speak from experience.",
+    "modelPt": "Vão confiar mais. Eu falo por experiência.",
+    "accept": [
+     "They will trust you more. I speak from experience.",
+     "Without a shadow of a doubt.",
+     "Yes, if you practice what you preach.",
+     "They do respect you, sir."
+    ]
+   },
+   {
+    "ask": "Thank you. That really hit home. How do I finish?",
+    "askPt": "Obrigado. Isso me tocou fundo. Como eu termino?",
+    "model": "Give your word, and then keep it.",
+    "modelPt": "Dê a sua palavra e depois cumpra.",
+    "accept": [
+     "Give your word, and then keep it.",
+     "“On that note, let's get back to work.”",
+     "Thank them for listening.",
+     "Tell them how you will fix it."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w64",
+ "tips": [
+  "w_sound",
+  "r_sound",
+  "final_consonant"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa cuja palavra pesa porque a vida a sustenta.",
+  "presupposition": "Quando precisar convencer, uma pergunta honesta vai lhe ocorrer antes de qualquer discurso.",
+  "futurePacing": [
+   "Imagine uma pequena medalha na palma da mão.",
+   "Nela há uma pergunta com uma única resposta honesta.",
+   "Perceba que a verdade, quando é simples, cabe no bolso."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Eu acredito, sim",
+   "objective": "Dar força à verdade com do, does e did.",
+   "intro": "Quando você concluir esta lição, um “I do believe” seu vai mudar o ar da sala.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Your friend thinks that you didn't call her. But you called! What do you say?",
+     "options": [
+      "I did call you!",
+      "I did called you!",
+      "I do called you!"
+     ],
+     "answer": "I did call you!",
+     "explain": "“Did” + verbo simples: ênfase.",
+     "speak": "I did call you!"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "A man says, “Exercise every day!” He never leaves his sofa. What is his problem?",
+     "options": [
+      "He doesn't practice what he preaches.",
+      "He speaks from experience.",
+      "He has the courage to run."
+     ],
+     "answer": "He doesn't practice what he preaches.",
+     "explain": "“Practice what you preach” = praticar o que se prega.",
+     "speak": "He doesn't practice what he preaches."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Pratique o que prega",
+   "objective": "Falar com a vida por trás da palavra.",
+   "intro": "Quando você falar, vão olhar primeiro para o que você faz.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "O verbo que bate o pé",
+     "body": "do, does e did dão força à afirmação: I do believe you. She does care. He did call!\nCompare: I believe you (neutro) e I do believe you (acredito, sim!).\nO verbo principal fica na forma simples: he did call, e nunca “did called”.\nNa fala, a força cai no do.",
+     "examples": [
+      "s3",
+      "s5",
+      "s8"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "preach",
+     "options": [
+      "preach",
+      "peach",
+      "reach"
+     ],
+     "explain": "“Practice what you preach” = praticar o que se prega. “Peach” é pêssego!"
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "shadow",
+     "options": [
+      "shadow",
+      "shallow",
+      "shower"
+     ],
+     "explain": "“Without a shadow of a doubt” = sem sombra de dúvida."
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "give",
+     "options": [
+      "give",
+      "gives",
+      "gave"
+     ],
+     "explain": "“When you” + presente: “give your word”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O vendedor que mandou não comprar",
+   "objective": "Reconhecer no ouvido as expressões que você já viu.",
+   "intro": "Quando a primeira frase conhecida aparecer, o resto da conversa vai se abrir para você.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O brócolis do oficial",
+   "objective": "Entrar na conversa e montar as falas principais.",
+   "intro": "Quando as palavras surgirem uma a uma, deixe a melodia da frase guiar você.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Treinar os sons difíceis e manter uma conversa curta.",
+   "intro": "Quando a boca aprender o caminho, a frase vai sair inteira, sem esforço.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Words” começa com os lábios em bico e termina em “dz”: “uârdz”. A língua se enrola no meio, sem tocar em nada.",
+     "tip": "w_sound"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Pergunta de Porcelana",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Which sentence can open a closed mind?",
+     "options": [
+      "I understand you. May I tell you a story?",
+      "You are wrong, and everyone knows it.",
+      "Be quiet and listen to me!"
+     ],
+     "answer": "I understand you. May I tell you a story?",
+     "explain": "A porta se abre por dentro.",
+     "speak": "I understand you. May I tell you a story?"
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "courage",
+     "options": [
+      "courage",
+      "encourage",
+      "courageous"
+     ],
+     "explain": "“Have the” + substantivo: “courage” = coragem."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s10"
+    },
+    {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s8"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,767 @@
+{
+ "id": "L117",
+ "number": 117,
+ "origin": "autoral",
+ "title": "Discursos Históricos",
+ "grammar": "Shall solene e preposições em trio: we shall not forget; of the people, by the people, for the people.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Four score and seven years ago",
+   "pt": "Oitenta e sete anos atrás"
+  },
+  {
+   "id": "c2",
+   "en": "We shall not",
+   "pt": "Nós não haveremos de"
+  },
+  {
+   "id": "c3",
+   "en": "Dedicated to",
+   "pt": "Dedicado a"
+  },
+  {
+   "id": "c4",
+   "en": "In vain",
+   "pt": "Em vão"
+  },
+  {
+   "id": "c5",
+   "en": "Give their lives",
+   "pt": "Dar a vida"
+  },
+  {
+   "id": "c6",
+   "en": "A house divided",
+   "pt": "Uma casa dividida"
+  },
+  {
+   "id": "c7",
+   "en": "A new birth of freedom",
+   "pt": "Um novo nascimento da liberdade"
+  },
+  {
+   "id": "c8",
+   "en": "Rise to the occasion",
+   "pt": "Estar à altura do momento"
+  },
+  {
+   "id": "c9",
+   "en": "Go down in history",
+   "pt": "Entrar para a história"
+  },
+  {
+   "id": "c10",
+   "en": "Say a few words",
+   "pt": "Dizer algumas palavras"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "alice",
+   "en": "Four score and seven years ago, our fathers brought forth a new nation.",
+   "pt": "Oitenta e sete anos atrás, os nossos pais deram origem a uma nova nação."
+  },
+  {
+   "id": "s2",
+   "who": "lucas",
+   "en": "We shall not forget the men who fell here.",
+   "pt": "Nós não haveremos de esquecer os homens que caíram aqui."
+  },
+  {
+   "id": "s3",
+   "who": "ayrton",
+   "en": "This bridge is dedicated to the workers who built it.",
+   "pt": "Esta ponte é dedicada aos operários que a construíram."
+  },
+  {
+   "id": "s4",
+   "who": "alice",
+   "en": "Their sacrifice was not in vain.",
+   "pt": "O sacrifício deles não foi em vão."
+  },
+  {
+   "id": "s5",
+   "who": "lucas",
+   "en": "Some soldiers give their lives so that others may live.",
+   "pt": "Alguns soldados dão a vida para que outros possam viver."
+  },
+  {
+   "id": "s6",
+   "who": "jose",
+   "en": "Even a rich company can be a house divided.",
+   "pt": "Até uma empresa rica pode ser uma casa dividida."
+  },
+  {
+   "id": "s7",
+   "who": "alice",
+   "en": "After years of war, the country needed a new birth of freedom.",
+   "pt": "Depois de anos de guerra, o país precisava de um novo nascimento da liberdade."
+  },
+  {
+   "id": "s8",
+   "who": "ayrton",
+   "en": "When the river rose, the whole town had to rise to the occasion.",
+   "pt": "Quando o rio subiu, a cidade inteira teve que estar à altura do momento."
+  },
+  {
+   "id": "s9",
+   "who": "beatriz",
+   "en": "The kindest acts don't always go down in history.",
+   "pt": "Os atos mais bondosos nem sempre entram para a história."
+  },
+  {
+   "id": "s10",
+   "who": "jose",
+   "en": "I would like to say a few words about my father.",
+   "pt": "Eu gostaria de dizer algumas palavras sobre o meu pai."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Discurso curto demais",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "arthur",
+     "en": "“Four score and seven years ago, our fathers brought forth a new nation.”",
+     "pt": "“Oitenta e sete anos atrás, os nossos pais deram origem a uma nova nação.”"
+    },
+    {
+     "who": "cecilia",
+     "en": "Daddy, are you eighty-seven years old?",
+     "pt": "Papai, você tem oitenta e sete anos?"
+    },
+    {
+     "who": "jose",
+     "en": "Not yet, sweetheart!",
+     "pt": "Ainda não, minha querida!"
+    },
+    {
+     "who": "beatriz",
+     "en": "Go on, Arthur. What comes next?",
+     "pt": "Continue, Arthur. O que vem depois?"
+    },
+    {
+     "who": "arthur",
+     "en": "I forgot. But the teacher said that short speeches are better!",
+     "pt": "Eu esqueci. Mas a professora disse que discursos curtos são melhores!"
+    },
+    {
+     "who": "jose",
+     "en": "Not that short, son!",
+     "pt": "Não tão curtos, filho!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O sargento que comia por último",
+  "lines": [
+   {
+    "who": "lucas",
+    "en": "They want me to say a few words about our old sergeant on Friday.",
+    "pt": "Eles querem que eu diga algumas palavras sobre o nosso velho sargento na sexta."
+   },
+   {
+    "who": "alice",
+    "en": "You served with him for ten years. What will you say?",
+    "pt": "Você serviu com ele por dez anos. O que vai dizer?"
+   },
+   {
+    "who": "lucas",
+    "en": "That he always ate last, after all his soldiers.",
+    "pt": "Que ele sempre comia por último, depois de todos os soldados."
+   },
+   {
+    "who": "alice",
+    "en": "And then?",
+    "pt": "E depois?"
+   },
+   {
+    "who": "lucas",
+    "en": "Then I'll sit down. Nothing I say could be better than that.",
+    "pt": "Depois eu me sento. Nada do que eu dissesse seria melhor do que isso."
+   },
+   {
+    "who": "alice",
+    "en": "His children will remember it all their lives.",
+    "pt": "Os filhos dele vão se lembrar disso a vida inteira."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Who is the speech about?",
+    "options": [
+     "An old sergeant",
+     "A teacher",
+     "A president"
+    ],
+    "answer": "An old sergeant",
+    "lang": "pt"
+   },
+   {
+    "q": "What did that man always do?",
+    "options": [
+     "He ate after his soldiers",
+     "He ate alone in his room",
+     "He woke up late"
+    ],
+    "answer": "He ate after his soldiers",
+    "lang": "pt"
+   },
+   {
+    "q": "How long will the speech be?",
+    "options": [
+     "Very short",
+     "Two hours",
+     "A whole day"
+    ],
+    "answer": "Very short",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "Dois Minutos",
+  "icon": "⏱️",
+  "cast": [
+   "lucas",
+   "theo",
+   "alice"
+  ],
+  "intro": "Gettysburg, Estados Unidos, 19 de novembro de 1863. Quatro meses antes, uma batalha terrível cobriu aqueles campos. Milhares de pessoas vieram para a inauguração do cemitério. Lucas conta a história.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "lucas",
+      "en": "The main speaker that day was Edward Everett, and he spoke for two hours.",
+      "pt": "O orador principal daquele dia era Edward Everett, e ele falou por duas horas."
+     },
+     {
+      "who": "theo",
+      "en": "Two hours? Without going to the bathroom?",
+      "pt": "Duas horas? Sem ir ao banheiro?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "How long did the main speaker talk?",
+     "options": [
+      "Two hours",
+      "Two minutes",
+      "Two days"
+     ],
+     "answer": "Two hours",
+     "lang": "en",
+     "why": "Quase tudo de cor. Dizem que foi um belo discurso."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "Then the president stood up with a piece of paper in his hand.",
+      "pt": "Depois, o presidente se levantou com um papel na mão."
+     },
+     {
+      "who": "lucas",
+      "en": "He was tall, tired, and dressed in black, and he said, “Four score and seven years ago.”",
+      "pt": "Ele era alto, estava cansado, vestido de preto, e disse: “Oitenta e sete anos atrás.”"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Quanto tempo você acha que ele falou?",
+     "options": [
+      "Uns dois minutos",
+      "Três horas",
+      "A tarde inteira"
+     ],
+     "answer": "Uns dois minutos",
+     "lang": "pt",
+     "why": "Conta-se que o fotógrafo nem teve tempo de se preparar."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "He said, “The world will little note, nor long remember, what we say here.”",
+      "pt": "Ele disse: “O mundo pouco notará, nem por muito tempo se lembrará, do que dizemos aqui.”"
+     },
+     {
+      "who": "theo",
+      "en": "But we do remember it!",
+      "pt": "Mas nós nos lembramos, sim!"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete o fim do discurso: “Government of the people, ___ the people, for the people, shall not perish from the earth.”",
+     "options": [
+      "by",
+      "to",
+      "in"
+     ],
+     "answer": "by",
+     "lang": "en",
+     "why": "“Of, by, for” = do povo, pelo povo, para o povo."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "lucas",
+      "en": "The next day, the man of the two hours wrote him a letter.",
+      "pt": "No dia seguinte, o homem das duas horas lhe escreveu uma carta."
+     },
+     {
+      "who": "alice",
+      "en": "He said that Lincoln had done more in two minutes than he had in two hours.",
+      "pt": "Ele disse que Lincoln tinha feito mais em dois minutos do que ele em duas horas."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What did Everett admire?",
+     "options": [
+      "So much said in so few words",
+      "Lincoln's tall hat",
+      "The weather that day"
+     ],
+     "answer": "So much said in so few words",
+     "lang": "en",
+     "why": "Grandeza também é saber a hora de se sentar."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "alice",
+  "ask": "You have one minute to honor someone. Who would you like to talk about?",
+  "askPt": "Você tem um minuto para homenagear alguém. De quem gostaria de falar?",
+  "model": "I would like to say a few words about my grandfather.",
+  "modelPt": "Eu gostaria de dizer algumas palavras sobre o meu avô.",
+  "accept": [
+   "I would like to say a few words about my grandfather.",
+   "About my first teacher, ma'am.",
+   "A firefighter from my street.",
+   "My mother, who raised four children."
+  ],
+  "turns": [
+   {
+    "ask": "And what did this person do that we shall not forget?",
+    "askPt": "E o que essa pessoa fez que nós não haveremos de esquecer?",
+    "model": "He shared his bread when he had very little.",
+    "modelPt": "Ele dividia o pão quando tinha muito pouco.",
+    "accept": [
+     "He shared his bread when he had very little.",
+     "She dedicated her life to her students.",
+     "He rose to the occasion in the great flood.",
+     "She never complained, not once."
+    ]
+   },
+   {
+    "ask": "How would you like to finish?",
+    "askPt": "Como você gostaria de terminar?",
+    "model": "“Your work was not in vain.”",
+    "modelPt": "“O seu trabalho não foi em vão.”",
+    "accept": [
+     "“Your work was not in vain.”",
+     "“We shall follow your example.”",
+     "“Thank you. Rest in peace.”",
+     "“You may not go down in history, but you made ours.”"
+    ]
+   }
+  ]
+ },
+ "wisdom": "w136",
+ "tips": [
+  "ae_sound",
+  "final_l",
+  "s_cluster"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que diz pouco e diz o que importa.",
+  "presupposition": "Quando lhe derem a palavra, você vai se lembrar de dois minutos que valeram um século.",
+  "futurePacing": [
+   "Imagine um campo silencioso, coberto de fileiras brancas.",
+   "Um homem alto dobra um papel e se senta.",
+   "Perceba que o silêncio depois das palavras também faz parte delas."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Algumas palavras",
+   "objective": "Ler de perto um discurso de dois minutos.",
+   "intro": "Quando você concluir esta lição, vai entender como tão poucas palavras mudaram um país.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "How many years are “four score and seven”?",
+     "options": [
+      "Eighty-seven",
+      "Forty-seven",
+      "Four hundred and seven"
+     ],
+     "answer": "Eighty-seven",
+     "explain": "“Score” = vinte. Quatro vezes vinte, mais sete.",
+     "speak": "Eighty-seven"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "“Of the people, by the people, for the people.” What was Lincoln talking about?",
+     "options": [
+      "Government",
+      "Dinner",
+      "The weather"
+     ],
+     "answer": "Government",
+     "explain": "Do povo, pelo povo, para o povo.",
+     "speak": "Government"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Não foi em vão",
+   "objective": "Falar de sacrifício e de memória.",
+   "intro": "Quando estiver diante de um nome gravado na pedra, vai saber o que dizer.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "A língua dos grandes discursos",
+     "body": "shall = will solene: We shall not forget.\nscore = vinte: four score and seven = 4 × 20 + 7.\nTrês preposições, uma ideia: of the people, by the people, for the people.\nO discurso de Gettysburg tem menos de trezentas palavras, quase todas curtas.\nO que é grande cabe em pouco.",
+     "examples": [
+      "s2",
+      "s4",
+      "s6"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "shall",
+     "options": [
+      "shall",
+      "shell",
+      "shine"
+     ],
+     "explain": "“We shall not” = nós não haveremos de. “Shell” é concha."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "vain",
+     "options": [
+      "vain",
+      "vein",
+      "van"
+     ],
+     "explain": "“In vain” = em vão. “Vein” é veia."
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "divided",
+     "options": [
+      "divided",
+      "divide",
+      "dividing"
+     ],
+     "explain": "Particípio: “a house divided” = uma casa dividida."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O sargento que comia por último",
+   "objective": "Captar quem fala, o que acontece e por quê.",
+   "intro": "Quando você relaxar e só escutar, vai notar que o sentido chega antes da tradução.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s6"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Discurso curto demais",
+   "objective": "Prever a próxima fala, como numa conversa de verdade.",
+   "intro": "Quando você adivinhar a resposta antes de ela aparecer, vai saber que já pensa em inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Ganhar firmeza na dicção e responder de viva voz.",
+   "intro": "Quando você falar devagar e com calma, vai notar que a clareza vem sozinha.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "Em “shall”, a boca abre bem, entre “a” e “é”: “shæl”. Com a boca fechada, vira “shell”, concha.",
+     "tip": "ae_sound"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "Dois Minutos",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Which kind of speech do people remember?",
+     "options": [
+      "A short one with one clear idea",
+      "A long one with fifty ideas",
+      "One that nobody could hear"
+     ],
+     "answer": "A short one with one clear idea",
+     "explain": "Duzentas e poucas palavras bastaram.",
+     "speak": "A short one with one clear idea"
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "occasion",
+     "options": [
+      "occasion",
+      "vacation",
+      "location"
+     ],
+     "explain": "“Rise to the occasion” = estar à altura do momento."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    },
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

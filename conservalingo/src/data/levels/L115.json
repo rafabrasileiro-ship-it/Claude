@@ -1,0 +1,767 @@
+{
+ "id": "L115",
+ "number": 115,
+ "origin": "autoral",
+ "title": "Tom Formal e Diplomático",
+ "grammar": "Distância que suaviza: I would be grateful if you could …; Should you have …; There seems to be …",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "I am writing to",
+   "pt": "Escrevo para"
+  },
+  {
+   "id": "c2",
+   "en": "I would be grateful if",
+   "pt": "Eu ficaria grato se"
+  },
+  {
+   "id": "c3",
+   "en": "Should you have any questions",
+   "pt": "Caso tenha alguma dúvida"
+  },
+  {
+   "id": "c4",
+   "en": "We regret to inform you",
+   "pt": "Lamentamos informar"
+  },
+  {
+   "id": "c5",
+   "en": "I look forward to hearing from you",
+   "pt": "Aguardo a sua resposta"
+  },
+  {
+   "id": "c6",
+   "en": "To whom it may concern",
+   "pt": "A quem possa interessar"
+  },
+  {
+   "id": "c7",
+   "en": "With your permission",
+   "pt": "Com a sua permissão"
+  },
+  {
+   "id": "c8",
+   "en": "It has come to our attention",
+   "pt": "Chegou ao nosso conhecimento"
+  },
+  {
+   "id": "c9",
+   "en": "There seems to be a misunderstanding",
+   "pt": "Parece haver um mal-entendido"
+  },
+  {
+   "id": "c10",
+   "en": "Be that as it may",
+   "pt": "Seja como for"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "alice",
+   "en": "I am writing to ask for your help.",
+   "pt": "Escrevo para pedir a sua ajuda."
+  },
+  {
+   "id": "s2",
+   "who": "beatriz",
+   "en": "I would be grateful if you could reply by Friday.",
+   "pt": "Eu ficaria grata se o senhor pudesse responder até sexta."
+  },
+  {
+   "id": "s3",
+   "who": "alice",
+   "en": "Should you have any questions, please call my office.",
+   "pt": "Caso tenha alguma dúvida, por favor, ligue para o meu escritório."
+  },
+  {
+   "id": "s4",
+   "who": "jose",
+   "en": "We regret to inform you that the blue chairs are sold out.",
+   "pt": "Lamentamos informar que as cadeiras azuis se esgotaram."
+  },
+  {
+   "id": "s5",
+   "who": "beatriz",
+   "en": "Thank you for your time. I look forward to hearing from you.",
+   "pt": "Obrigada pelo seu tempo. Aguardo a sua resposta."
+  },
+  {
+   "id": "s6",
+   "who": "lucas",
+   "en": "The letter began with “To whom it may concern.”",
+   "pt": "A carta começava com “A quem possa interessar”."
+  },
+  {
+   "id": "s7",
+   "who": "ayrton",
+   "en": "With your permission, I would like to close the road for two hours.",
+   "pt": "Com a sua permissão, eu gostaria de fechar a estrada por duas horas."
+  },
+  {
+   "id": "s8",
+   "who": "alice",
+   "en": "It has come to our attention that the pool gate is always open.",
+   "pt": "Chegou ao nosso conhecimento que o portão da piscina vive aberto."
+  },
+  {
+   "id": "s9",
+   "who": "helena",
+   "en": "There seems to be a misunderstanding about the time.",
+   "pt": "Parece haver um mal-entendido sobre o horário."
+  },
+  {
+   "id": "s10",
+   "who": "lucas",
+   "en": "Be that as it may, an order is an order.",
+   "pt": "Seja como for, ordem é ordem."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Prezada Fada do Dente",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "theo",
+     "en": "“Dear Tooth Fairy, there seems to be a misunderstanding.”",
+     "pt": "“Prezada Fada do Dente, parece haver um mal-entendido.”"
+    },
+    {
+     "who": "alice",
+     "en": "A misunderstanding? What happened?",
+     "pt": "Um mal-entendido? O que aconteceu?"
+    },
+    {
+     "who": "theo",
+     "en": "“I left two teeth, and I found only one coin.”",
+     "pt": "“Eu deixei dois dentes e só encontrei uma moeda.”"
+    },
+    {
+     "who": "lucas",
+     "en": "He writes just like his mother.",
+     "pt": "Ele escreve igualzinho à mãe."
+    },
+    {
+     "who": "theo",
+     "en": "“I look forward to hearing from you.”",
+     "pt": "“Aguardo a sua resposta.”"
+    },
+    {
+     "who": "maite",
+     "en": "I want a coin, too!",
+     "pt": "Eu também quero uma moeda!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "A cadeira que grasna",
+  "lines": [
+   {
+    "who": "beatriz",
+    "en": "Listen to this letter: “It has come to my attention that your chair makes a noise.”",
+    "pt": "Ouça esta carta: “Chegou ao meu conhecimento que a sua cadeira faz um barulho.”"
+   },
+   {
+    "who": "jose",
+    "en": "What kind of noise?",
+    "pt": "Que tipo de barulho?"
+   },
+   {
+    "who": "beatriz",
+    "en": "“It sounds like a sad duck. I would be grateful if you could help the duck.”",
+    "pt": "“Parece um pato triste. Eu ficaria grato se o senhor pudesse ajudar o pato.”"
+   },
+   {
+    "who": "jose",
+    "en": "I love this man! Let's answer him right now.",
+    "pt": "Eu adoro esse homem! Vamos responder agora mesmo."
+   },
+   {
+    "who": "beatriz",
+    "en": "“Dear sir, with your permission, the duck is coming home with us.”",
+    "pt": "“Prezado senhor, com a sua permissão, o pato virá para casa conosco.”"
+   },
+   {
+    "who": "jose",
+    "en": "And send him a new chair, a quiet one.",
+    "pt": "E mande para ele uma cadeira nova, silenciosa."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What is wrong with the chair?",
+    "options": [
+     "It makes a noise",
+     "It is too small",
+     "It is the wrong color"
+    ],
+    "answer": "It makes a noise",
+    "lang": "pt"
+   },
+   {
+    "q": "What does the noise sound like?",
+    "options": [
+     "A sad duck",
+     "A train",
+     "A crying baby"
+    ],
+    "answer": "A sad duck",
+    "lang": "pt"
+   },
+   {
+    "q": "What does José decide to do?",
+    "options": [
+     "Send a new chair",
+     "Write an angry letter",
+     "Buy a real duck"
+    ],
+    "answer": "Send a new chair",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Carta que Ele Escolheu Responder",
+  "icon": "✉️",
+  "cast": [
+   "lucas",
+   "alice",
+   "theo"
+  ],
+  "intro": "Washington, sábado, 27 de outubro de 1962. Há mísseis soviéticos em Cuba, e o mundo prende a respiração. Na mesa do presidente Kennedy, há duas mensagens de Moscou. Lucas conta a história.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "lucas",
+      "en": "The first letter was long and private. It sounded like a tired father.",
+      "pt": "A primeira carta era longa e particular. Parecia escrita por um pai cansado."
+     },
+     {
+      "who": "alice",
+      "en": "The second one came the next morning, and it was hard and public.",
+      "pt": "A segunda chegou na manhã seguinte, e era dura e pública."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "How was the second message?",
+     "options": [
+      "Hard and public",
+      "Long and private",
+      "Full of jokes"
+     ],
+     "answer": "Hard and public",
+     "lang": "en",
+     "why": "Uma estendia a mão. A outra fechava o punho."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "theo",
+      "en": "Which one did he answer, Dad?",
+      "pt": "Qual delas ele respondeu, papai?"
+     },
+     {
+      "who": "lucas",
+      "en": "Some of his advisers wanted to answer with bombs.",
+      "pt": "Alguns dos conselheiros dele queriam responder com bombas."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que você acha que ele fez?",
+     "options": [
+      "Respondeu à primeira carta, a que abria uma porta",
+      "Rasgou as duas",
+      "Respondeu à mais dura, no mesmo tom"
+     ],
+     "answer": "Respondeu à primeira carta, a que abria uma porta",
+     "lang": "pt",
+     "why": "Ele escolheu com qual dos dois homens queria conversar."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "His answer was short and polite.",
+      "pt": "A resposta dele foi curta e cortês."
+     },
+     {
+      "who": "lucas",
+      "en": "That evening, his brother took a private promise to the Soviet ambassador, too.",
+      "pt": "Naquela noite, o irmão dele também levou uma promessa reservada ao embaixador soviético."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Num tom assim, até um pedido difícil soa calmo. Complete: “I would be ___ if your ships turned back.”",
+     "options": [
+      "grateful",
+      "great",
+      "gratitude"
+     ],
+     "answer": "grateful",
+     "lang": "en",
+     "why": "“I would be” + adjetivo: “grateful” = grato."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "On Sunday morning, the radio said that the missiles were going home.",
+      "pt": "No domingo de manhã, o rádio disse que os mísseis voltariam para casa."
+     },
+     {
+      "who": "theo",
+      "en": "So a letter stopped a war!",
+      "pt": "Então uma carta parou uma guerra!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What can we learn from this story?",
+     "options": [
+      "We can choose which words to answer",
+      "We should never open letters",
+      "Ambassadors work only at night"
+     ],
+     "answer": "We can choose which words to answer",
+     "lang": "en",
+     "why": "Com paciência se convence o governante. A língua branda quebra os ossos."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "beatriz",
+  "ask": "Good morning. I ordered six chairs, and I received five chairs and a lamp.",
+  "askPt": "Bom dia. Eu pedi seis cadeiras e recebi cinco cadeiras e um abajur.",
+  "model": "I'm very sorry, ma'am. There seems to be a misunderstanding.",
+  "modelPt": "Sinto muito, senhora. Parece haver um mal-entendido.",
+  "accept": [
+   "I'm very sorry, ma'am. There seems to be a misunderstanding.",
+   "With your permission, I'll check the order.",
+   "Thank you for telling us.",
+   "We regret the mistake, ma'am."
+  ],
+  "turns": [
+   {
+    "ask": "I need the sixth chair by Saturday. It's my mother's birthday.",
+    "askPt": "Eu preciso da sexta cadeira até sábado. É aniversário da minha mãe.",
+    "model": "I will take it to your house myself.",
+    "modelPt": "Eu mesmo vou levá-la à sua casa.",
+    "accept": [
+     "I will take it to your house myself.",
+     "I would be grateful if you gave us two days.",
+     "It will be there on Friday.",
+     "Should you need anything else, call me."
+    ]
+   },
+   {
+    "ask": "Thank you. And what about the lamp?",
+    "askPt": "Obrigada. E o abajur?",
+    "model": "Please keep it. It's a gift for your mother.",
+    "modelPt": "Por favor, fique com ele. É um presente para a sua mãe.",
+    "accept": [
+     "Please keep it. It's a gift for your mother.",
+     "Be that as it may, it's yours now.",
+     "Happy birthday to her!",
+     "We'd be happy if you kept it."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w135",
+ "tips": [
+  "final_l",
+  "schwa",
+  "r_sound"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que sabe ser firme sem levantar a voz.",
+  "presupposition": "Quando chegar uma mensagem dura, você vai escolher com calma a que parte dela responder.",
+  "futurePacing": [
+   "Imagine duas cartas sobre uma mesa.",
+   "Uma queima os dedos. A outra tem a letra cansada de alguém que quer paz.",
+   "Perceba qual delas a sua mão procura."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Com a sua permissão",
+   "objective": "Escrever e falar com cortesia firme.",
+   "intro": "Quando você concluir esta lição, uma carta sua vai ser lida até o fim.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Your neighbor's music is too loud. Which sentence is firm and kind?",
+     "options": [
+      "I would be grateful if you could turn it down.",
+      "Turn that thing off right now!",
+      "Your music is terrible, and so are you."
+     ],
+     "answer": "I would be grateful if you could turn it down.",
+     "explain": "Firme no pedido, gentil na forma.",
+     "speak": "I would be grateful if you could turn it down."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "You need an answer to your formal letter. How do you finish it?",
+     "options": [
+      "I look forward to hearing from you.",
+      "Bye-bye! See you!",
+      "Answer me right now."
+     ],
+     "answer": "I look forward to hearing from you.",
+     "explain": "“I look forward to hearing from you” = aguardo a sua resposta.",
+     "speak": "I look forward to hearing from you."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Parece haver um engano",
+   "objective": "Reclamar sem ferir.",
+   "intro": "Quando algo sair errado, a sua calma vai resolver antes da raiva.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Suavizar sem enfraquecer",
+     "body": "You are wrong → There seems to be a misunderstanding.\nI want an answer → I would be grateful if you could reply.\nIf you need help → Should you need help.\nDepois de “look forward to”, use -ing: hearing, meeting, seeing.\nQuanto mais séria a queixa, mais calma a frase.",
+     "examples": [
+      "s2",
+      "s5",
+      "s3"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "grateful",
+     "options": [
+      "grateful",
+      "great",
+      "gratefully"
+     ],
+     "explain": "“I would be” + adjetivo: “grateful” = grato."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "hearing",
+     "options": [
+      "hearing",
+      "hear",
+      "heard"
+     ],
+     "explain": "“Look forward to” + -ing: “hearing”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "Should",
+     "options": [
+      "Should",
+      "Shall",
+      "Did"
+     ],
+     "explain": "“Should you have…” = caso tenha."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "A cadeira que grasna",
+   "objective": "Achar os detalhes importantes sem ler nada.",
+   "intro": "Quando você fechar os olhos e ouvir, vai perceber que já separa cada palavra.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s6"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Prezada Fada do Dente",
+   "objective": "Usar as novas expressões dentro de um diálogo real.",
+   "intro": "Quando você chegar à última fala, estas pessoas já vão parecer vizinhas suas.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.4",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Dizer as frases do nível em voz alta, sem ler por letras.",
+   "intro": "Quando você imitar a música da frase, e não só as palavras, vai soar muito mais natural.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Grateful” termina com a ponta da língua atrás dos dentes: “GRÊIT-fâl”, e não “grêitfu”.",
+     "tip": "final_l"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Carta que Ele Escolheu Responder",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "You receive a bill for something that you didn't buy. How do you begin your letter?",
+     "options": [
+      "There seems to be a misunderstanding.",
+      "You are all thieves.",
+      "Thank you for the lovely gift!"
+     ],
+     "answer": "There seems to be a misunderstanding.",
+     "explain": "“A misunderstanding” = um mal-entendido.",
+     "speak": "There seems to be a misunderstanding."
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "seems",
+     "options": [
+      "seems",
+      "seem",
+      "seam"
+     ],
+     "explain": "“There seems to be a” + singular = parece haver um."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    },
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s7"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,765 @@
+{
+ "id": "L128",
+ "number": 128,
+ "origin": "autoral",
+ "title": "Domínio Fonético Avançado",
+ "grammar": "Fala ligada: an apple = “a-napple”; o T americano de water e better; palavras fracas (to, for, and, of).",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Loud and clear",
+   "pt": "Alto e claro"
+  },
+  {
+   "id": "c2",
+   "en": "A slip of the tongue",
+   "pt": "Um lapso"
+  },
+  {
+   "id": "c3",
+   "en": "On the tip of my tongue",
+   "pt": "Na ponta da língua"
+  },
+  {
+   "id": "c4",
+   "en": "A tongue twister",
+   "pt": "Um trava-língua"
+  },
+  {
+   "id": "c5",
+   "en": "In one breath",
+   "pt": "De um fôlego só"
+  },
+  {
+   "id": "c6",
+   "en": "Rhyme with",
+   "pt": "Rimar com"
+  },
+  {
+   "id": "c7",
+   "en": "Put the stress on",
+   "pt": "Pôr a força em"
+  },
+  {
+   "id": "c8",
+   "en": "Catch every word",
+   "pt": "Entender cada palavra"
+  },
+  {
+   "id": "c9",
+   "en": "Sound like",
+   "pt": "Soar como"
+  },
+  {
+   "id": "c10",
+   "en": "A little bottle of water",
+   "pt": "Uma garrafinha de água"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "helena",
+   "en": "I can hear you loud and clear.",
+   "pt": "Eu ouço você alto e claro."
+  },
+  {
+   "id": "s2",
+   "who": "rafael",
+   "en": "I called my boss “Dad.” It was a slip of the tongue.",
+   "pt": "Eu chamei o meu chefe de “papai”. Foi um lapso."
+  },
+  {
+   "id": "s3",
+   "who": "beto",
+   "en": "His name is on the tip of my tongue.",
+   "pt": "O nome dele está na ponta da minha língua."
+  },
+  {
+   "id": "s4",
+   "who": "miguel",
+   "en": "“Three free throws” is a great tongue twister.",
+   "pt": "“Three free throws” é um ótimo trava-língua."
+  },
+  {
+   "id": "s5",
+   "who": "gabriel",
+   "en": "He read the whole menu in one breath.",
+   "pt": "Ele leu o cardápio inteiro de um fôlego só."
+  },
+  {
+   "id": "s6",
+   "who": "maria",
+   "en": "“Though” doesn't rhyme with “enough.”",
+   "pt": "“Though” não rima com “enough”."
+  },
+  {
+   "id": "s7",
+   "who": "helena",
+   "en": "In “computer,” put the stress on the second part.",
+   "pt": "Em “computer”, ponha a força na segunda parte."
+  },
+  {
+   "id": "s8",
+   "who": "flavia",
+   "en": "Relax! You don't have to catch every word.",
+   "pt": "Calma! Você não precisa entender cada palavra."
+  },
+  {
+   "id": "s9",
+   "who": "clara",
+   "en": "Link the words, and they will sound like a song.",
+   "pt": "Ligue as palavras, e elas vão soar como uma canção."
+  },
+  {
+   "id": "s10",
+   "who": "ayrton",
+   "en": "Bring me a little bottle of water, please.",
+   "pt": "Traga-me uma garrafinha de água, por favor."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Campeonato de trava-línguas",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "miguel",
+     "en": "“Three free throws!” Your turn, Davi!",
+     "pt": "“Three free throws!” Sua vez, Davi!"
+    },
+    {
+     "who": "davi",
+     "en": "“Free three froze!” Oh, no!",
+     "pt": "“Free three froze!” Ah, não!"
+    },
+    {
+     "who": "helena",
+     "en": "It was a slip of the tongue. Try again, in one breath!",
+     "pt": "Foi um lapso. Tente de novo, de um fôlego só!"
+    },
+    {
+     "who": "theo",
+     "en": "I don't have my front teeth. That isn't fair!",
+     "pt": "Eu estou sem os dentes da frente. Isso não é justo!"
+    },
+    {
+     "who": "liz",
+     "en": "“Three free throws!”",
+     "pt": "“Three free throws!”"
+    },
+    {
+     "who": "miguel",
+     "en": "The smallest one has won!",
+     "pt": "A menor de todos ganhou!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O copo de água mais difícil do mundo",
+  "lines": [
+   {
+    "who": "rafael",
+    "en": "In Texas, I asked for water five times, and nobody understood me.",
+    "pt": "No Texas, eu pedi água cinco vezes, e ninguém me entendeu."
+   },
+   {
+    "who": "flavia",
+    "en": "How did you say it?",
+    "pt": "Como você disse?"
+   },
+   {
+    "who": "rafael",
+    "en": "With a very strong T, like in “teacher.”",
+    "pt": "Com um T bem forte, como em “teacher”."
+   },
+   {
+    "who": "flavia",
+    "en": "And how did you solve the problem?",
+    "pt": "E como você resolveu o problema?"
+   },
+   {
+    "who": "rafael",
+    "en": "A little girl told me, “Say it softly, mister, like in ‘ladder.’”",
+    "pt": "Uma menininha me disse: “Diga de leve, moço, como em ‘ladder’.”"
+   },
+   {
+    "who": "flavia",
+    "en": "A little teacher for a little bottle of water!",
+    "pt": "Uma pequena professora para uma garrafinha de água!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What did Rafael want?",
+    "options": [
+     "Water",
+     "A ladder",
+     "A teacher"
+    ],
+    "answer": "Water",
+    "lang": "pt"
+   },
+   {
+    "q": "Why did nobody understand him?",
+    "options": [
+     "His T was too strong",
+     "He was whispering",
+     "He was speaking Portuguese"
+    ],
+    "answer": "His T was too strong",
+    "lang": "pt"
+   },
+   {
+    "q": "Who helped him?",
+    "options": [
+     "A little girl",
+     "A police officer",
+     "A cook"
+    ],
+    "answer": "A little girl",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Palavra na Palma da Mão",
+  "icon": "💧",
+  "cast": [
+   "helena",
+   "miguel"
+  ],
+  "intro": "Alabama, 5 de abril de 1887. Helen Keller tem quase sete anos. Desde bebê, não vê e não ouve. Nunca soube que as coisas têm nome. A professora, Anne Sullivan, chegou há um mês. Helena conta a história.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "helena",
+      "en": "Anne spelled words with her fingers into the girl's hand, again and again.",
+      "pt": "Anne soletrava palavras com os dedos na mão da menina, muitas e muitas vezes."
+     },
+     {
+      "who": "miguel",
+      "en": "And did Helen understand them?",
+      "pt": "E a Helen entendia?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "How did Anne teach the words?",
+     "options": [
+      "With her fingers, in Helen's hand",
+      "With a loud bell",
+      "With big letters on the wall"
+     ],
+     "answer": "With her fingers, in Helen's hand",
+     "lang": "en",
+     "why": "Para Helen, era só uma brincadeira de dedos."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "helena",
+      "en": "One day, Anne took her to the water pump and put her hand under the cold water.",
+      "pt": "Um dia, Anne a levou à bomba de água e pôs a mão dela embaixo da água fria."
+     },
+     {
+      "who": "helena",
+      "en": "And in the other hand, she spelled that word: “water.”",
+      "pt": "E, na outra mão, soletrou esta palavra: “water”."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que você acha que aconteceu com a menina?",
+     "options": [
+      "Ficou imóvel: tinha entendido",
+      "Saiu correndo para casa",
+      "Adormeceu"
+     ],
+     "answer": "Ficou imóvel: tinha entendido",
+     "lang": "pt",
+     "why": "De repente, aquilo frio que corria tinha um nome."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "miguel",
+      "en": "She understood that everything has a name!",
+      "pt": "Ela entendeu que tudo tem um nome!"
+     },
+     {
+      "who": "helena",
+      "en": "Yes! She touched the ground, the pump, and the door, and asked for their names.",
+      "pt": "Sim! Ela tocou o chão, a bomba e a porta, e pediu o nome deles."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete: “By that night, she had ___ thirty new words.”",
+     "options": [
+      "learned",
+      "learn",
+      "learning"
+     ],
+     "answer": "learned",
+     "lang": "en",
+     "why": "“Had” + particípio: “had learned” = tinha aprendido."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "miguel",
+      "en": "And did she ask for Anne's name, too?",
+      "pt": "E ela pediu o nome da Anne também?"
+     },
+     {
+      "who": "helena",
+      "en": "She did, and Anne spelled it into her hand: “teacher.”",
+      "pt": "Pediu, e Anne soletrou na mão dela: “teacher”."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What did Helen really discover that day?",
+     "options": [
+      "That words open the world",
+      "That water is cold",
+      "That she could swim"
+     ],
+     "answer": "That words open the world",
+     "lang": "en",
+     "why": "Que as palavras da minha boca e a meditação do meu coração sejam agradáveis aos teus olhos."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "helena",
+  "ask": "Your English sounds beautiful! What was the hardest sound for you?",
+  "askPt": "O seu inglês soa lindo! Qual foi o som mais difícil para você?",
+  "model": "The “th” in “three.” My tongue got tired!",
+  "modelPt": "O “th” de “three”. A minha língua ficou cansada!",
+  "accept": [
+   "The “th” in “three.” My tongue got tired!",
+   "The R in “world,” ma'am.",
+   "The last letter of every word.",
+   "“Little,” but it's better now."
+  ],
+  "turns": [
+   {
+    "ask": "And how did you learn it?",
+    "askPt": "E como você aprendeu?",
+    "model": "I listened, I repeated, and I laughed at myself.",
+    "modelPt": "Eu ouvi, repeti e ri de mim mesmo.",
+    "accept": [
+     "I listened, I repeated, and I laughed at myself.",
+     "With tongue twisters, in one breath!",
+     "I put the stress on the right part.",
+     "I sang in the car every day."
+    ]
+   },
+   {
+    "ask": "What would you tell someone who is just beginning?",
+    "askPt": "O que você diria a quem está começando?",
+    "model": "You don't have to catch every word.",
+    "modelPt": "Você não precisa entender cada palavra.",
+    "accept": [
+     "You don't have to catch every word.",
+     "Speak loud and clear, and smile.",
+     "Link the words, like a song.",
+     "A mistake is only a slip of the tongue."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w141",
+ "tips": [
+  "final_l",
+  "th_voiceless",
+  "short_i"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que escuta antes de falar, e por isso fala bem.",
+  "presupposition": "Quando ouvir água correndo, uma palavra vai se desenhar na palma da sua mão.",
+  "futurePacing": [
+   "Imagine água fria correndo sobre os seus dedos.",
+   "Alguém escreve devagar, na outra mão, uma palavra.",
+   "Perceba o instante em que uma coisa ganha nome."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "A fala que corre",
+   "objective": "Ligar as palavras como num rio.",
+   "intro": "Quando você concluir esta lição, as suas palavras em inglês vão se dar as mãos.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Nos Estados Unidos, como soa o T de “water” e “better”?",
+     "options": [
+      "Como o R leve de “caro”",
+      "Como o T de “teto”",
+      "Não soa"
+     ],
+     "answer": "Como o R leve de “caro”",
+     "explain": "Nos Estados Unidos, o T entre vogais amolece: “uó-râr”, “bé-râr”."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "You know the word, but it doesn't come out. What do you say?",
+     "options": [
+      "It's on the tip of my tongue.",
+      "It's on top of my tongue.",
+      "It's under my tongue."
+     ],
+     "answer": "It's on the tip of my tongue.",
+     "explain": "“On the tip of my tongue” = na ponta da língua.",
+     "speak": "It's on the tip of my tongue."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Alto e claro",
+   "objective": "Achar a força certa em cada frase.",
+   "intro": "Quando você falar, a palavra importante vai brilhar sozinha.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "A fala que corre",
+     "body": "Consoante e vogal se dão as mãos: an apple = “a-napple”; turn it off = “tur-ni-toff”.\nNos Estados Unidos, o T entre vogais vira um R leve, como o de “caro”: water, better, little.\nto, for, and, of perdem a força: bread and butter = “bread'n butter”.\nQuem diz tudo com força não deixa nada brilhar.",
+     "examples": [
+      "s3",
+      "s4",
+      "s5"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "tip",
+     "options": [
+      "tip",
+      "top",
+      "tape"
+     ],
+     "explain": "“On the tip of my tongue” = na ponta da língua."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "twister",
+     "options": [
+      "twister",
+      "sister",
+      "twisted"
+     ],
+     "explain": "“A tongue twister” = um trava-língua."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "breath",
+     "options": [
+      "breath",
+      "breathe",
+      "bread"
+     ],
+     "explain": "“In one breath” = de um fôlego só. “Breathe” é o verbo respirar."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s2",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O copo de água mais difícil do mundo",
+   "objective": "Entender uma conversa inteira só pelo ouvido.",
+   "intro": "Quando você ouvir a conversa pela segunda vez, vai entender muito mais do que imagina.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s6"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Campeonato de trava-línguas",
+   "objective": "Acompanhar o diálogo e responder no momento certo.",
+   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Falar com clareza, palavra por palavra, e conversar em inglês.",
+   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Little” tem o T americano no meio e um L que fica no fim: “lí-rl”. A ponta da língua sobe e não desce.",
+     "tip": "final_l"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Palavra na Palma da Mão",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Which two words rhyme?",
+     "options": [
+      "“Right” and “night”",
+      "“Though” and “enough”",
+      "“Heart” and “hurt”"
+     ],
+     "answer": "“Right” and “night”",
+     "explain": "Em inglês, a rima mora no ouvido, e não no papel.",
+     "speak": "“Right” and “night”"
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "rhyme",
+     "options": [
+      "rhyme",
+      "time",
+      "rhythm"
+     ],
+     "explain": "“Rhyme with” = rimar com."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s8"
+    },
+    {
+     "kind": "bank",
+     "ref": "s2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s9"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

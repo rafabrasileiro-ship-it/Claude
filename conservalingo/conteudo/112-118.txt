@@ -1,0 +1,514 @@
+# Bloco 112–118: Oratória, persuasão, tom diplomático, subjuntivo e grandes discursos (Alice, Lucas, Theo, Maitê, Ayrton, Helena, Miguel, Heloísa, José, Beatriz, Arthur, Cecília) — C1
+
+=== 112 | w132 | schwa final_consonant th_voiced
+G Inversão enfática: Never have I …; Not only did he …; Only then did I …; It is essential that he …
+c Never have I seen | Nunca eu vi
+c Not only did he | Não só ele
+c Little did they know | Mal sabiam eles
+c Only then did I | Só então eu
+c Rarely do we | Raramente nós
+c Under no circumstances | Em nenhuma circunstância
+c No sooner had he | Mal ele tinha
+c At no time did she | Em momento algum ela
+c It is essential that | É essencial que
+c So great was | Tão grande foi
+s alice Never have I seen such a brave child. | Nunca eu vi uma criança tão corajosa.
+s ayrton Not only did he design the bridge, but he was also the first to cross it. | Não só ele projetou a ponte, como também foi o primeiro a atravessá-la.
+s jose Little did they know that one phone call would change everything. | Mal sabiam eles que um telefonema mudaria tudo.
+s alice Only then did I understand my mother's silence. | Só então eu entendi o silêncio da minha mãe.
+s helena Rarely do we thank the people who open doors for us. | Raramente nós agradecemos às pessoas que nos abrem portas.
+s lucas Under no circumstances should you leave a man behind. | Em nenhuma circunstância você deve deixar um homem para trás.
+s jose No sooner had he sat down than the phone rang. | Mal ele tinha se sentado, o telefone tocou.
+s alice At no time did she raise her voice. | Em momento algum ela levantou a voz.
+s ayrton It is essential that every worker wear a helmet. | É essencial que todo operário use capacete.
+s beatriz So great was the silence that we could hear the clock. | Tão grande foi o silêncio que podíamos ouvir o relógio.
+N Virar a frase para dar força | Ponha o negativo na frente, e a frase toma a ordem de pergunta: Never have I seen… // Com “did”, o verbo volta à forma simples: Only then did I understand. // Funciona com never, rarely, little, only then, not only, at no time. // It is essential that + verbo simples, até com he: that he wear a helmet.
+f 1 have / has / am | “Never have I seen” = nunca eu vi. A ordem é de pergunta.
+f 4 did / was / had | “Only then did I” + verbo simples.
+f 5 do / does / are | “Rarely do we” + verbo simples.
+f 6 circumstances / circles / consequences | “Under no circumstances” = em nenhuma circunstância.
+x How do you say “Nunca eu vi tanta coragem” with the force of a speech? | *Never have I seen such courage. | Never I have seen such courage. | Never I saw have such courage. | Negativo na frente, ordem de pergunta.
+x “I understood only then.” How does a speaker say this on a stage? | *Only then did I understand. | Only then I did understood. | Only then understood I. | “Only then did I” + verbo simples.
+x When is the best time to use this inversion? | *In a speech, to give force to an idea | When you order a pizza | When you call your dog | Inversão é sal grosso: pouco, e na hora certa.
+P Em “Never have I seen”, só duas palavras carregam a força: NEVER e SEEN. O “have I” passa leve, quase sem vogal. | schwa
+T1 Nunca eu vi | Virar a frase para dar força. | Quando você concluir esta lição, uma frase sua vai fazer a sala levantar os olhos.
+T2 Só então eu entendi | Contar uma virada com peso. | Quando for contar o momento decisivo, a frase vai virar junto com a história.
+D O manifesto das ervilhas
+theo: Never have I seen so many peas on one plate! | Nunca eu vi tantas ervilhas num prato só!
+alice: What a beautiful sentence! Who taught you that? | Que frase linda! Quem lhe ensinou isso?
+theo: You did, Mom. Under no circumstances will I eat them. | A senhora, mamãe. Em nenhuma circunstância eu vou comê-las.
+lucas: Not only will you eat them, but you will also thank the cook. | Não só você vai comê-las, como também vai agradecer à cozinheira.
+maite: I ate Theo's peas! | Eu comi as ervilhas do Theo!
+theo: Rarely do I say this, but thank you, Maitê! | Raramente eu digo isto, mas obrigado, Maitê!
+L Medo de criança
+jose: I have to speak at Arthur's school tomorrow, and my hands are shaking. | Eu tenho que falar na escola do Arthur amanhã, e as minhas mãos estão tremendo.
+alice: You speak to a hundred workers every week! | Você fala com cem funcionários toda semana!
+jose: Workers don't ask why my hair is falling out. | Funcionários não perguntam por que o meu cabelo está caindo.
+alice: Then begin like this: “Never have I been so afraid of children.” | Então comece assim: “Nunca eu tive tanto medo de crianças.”
+jose: They are going to laugh at me! | Eles vão rir de mim!
+alice: Exactly. And only then will they listen. | Exatamente. E só então vão escutar.
+? Where does José have to speak? | *At a school | At the factory | At a wedding
+? What is he afraid of? | *The children's questions | The microphone | The workers
+? Why is it good if the children laugh? | *Because then they will listen | Because the school is boring | Because José will go home
+H 🎼 A Palavra que Ele Trocou | Harrow, Inglaterra, 29 de outubro de 1941. O país está em guerra há dois anos. Winston Churchill volta à escola onde estudou para ouvir os alunos cantarem. Alice conta a história.
+alice: One of the songs had a new verse in his honor. It spoke of “darker days.” | Uma das canções tinha um verso novo em homenagem a ele. Falava de “dias mais escuros”.
+theo: Because of the war, Mom? | Por causa da guerra, mamãe?
+!de What did the new verse talk about? | *Darker days | The sea | The final exams | Havia bombas, sirenes e janelas cobertas de preto.
+alice: He was grateful, but one word bothered him. He asked permission to change it. | Ele ficou grato, mas uma palavra o incomodava. Pediu licença para trocá-la.
+lucas: The most powerful man in the country asked a school principal for permission! | O homem mais poderoso do país pediu licença a um diretor de escola!
+!m Que palavra você acha que ele pôs no lugar de “darker”? | *“Sterner”: mais severos | “Shorter”: mais curtos | “Sadder”: mais tristes | “Estes não são dias escuros”, disse ele. “São grandes dias.”
+theo: What's the difference between a dark day and a stern day? | Qual é a diferença entre um dia escuro e um dia severo?
+lucas: A dark day makes you sit down. A stern day makes you stand up. | Um dia escuro faz você se sentar. Um dia severo faz você ficar de pé.
+!ce Complete, com força de discurso: “Never ___ one word weighed so much.” | *has | have | did | “One word” é singular: “never has one word weighed” = nunca uma palavra pesou.
+alice: And then he told the boys, “Never give in, except to convictions of honor and good sense.” | E então ele disse aos meninos: “Nunca cedam, a não ser às convicções da honra e do bom senso.”
+theo: Then today wasn't a dark day. It was a stern day! | Então hoje não foi um dia escuro. Foi um dia severo!
+!de What has Theo learned? | *One word can change how we see a day | Bad days never happen | Songs should be very long | Ele tinha ido mal em matemática. Estudou até as oito.
+R alice You are the first speaker tonight. How will you begin? | Você é o primeiro a falar hoje à noite. Como vai começar?
+> Never have I seen so many friends in one room. | Nunca eu vi tantos amigos numa sala só. | I will thank the parents first. ; With a short story, ma'am. ; Rarely do we have a night like this.
++ Excellent! And if you forget your speech? | Excelente! E se você esquecer o discurso?
+> Then I'll smile and tell them the truth. | Então eu sorrio e digo a verdade a eles. | Under no circumstances will I read it. ; I will take a deep breath. ; Only then will they really listen!
++ Very good. And how will you finish? | Muito bem. E como você vai terminar?
+> With one sentence that they can take home. | Com uma frase que eles possam levar para casa. | I'll say, “Never give in.” ; With a blessing, ma'am. ; Not only will I thank them, but I'll also sing.
+I Você é o tipo de pessoa que troca uma palavra e com ela muda o dia.
+J Quando um dia pesar, você vai chamá-lo de “stern”, e não de “dark”, e ficar de pé.
+F Imagine um salão cheio de vozes jovens. | Um homem idoso escuta de olhos fechados. | Perceba que uma só palavra, trocada a tempo, acende a luz da sala.
+
+=== 113 | w133 | j_dg s_cluster final_consonant
+G Ritmo de discurso: trios, repetição e let us; perguntas que não esperam resposta.
+c Speak in public | Falar em público
+c Make eye contact | Olhar nos olhos
+c Project your voice | Projetar a voz
+c A dramatic pause | Uma pausa dramática
+c Stage fright | Medo de palco
+c Capture their attention | Prender a atenção deles
+c Ladies and gentlemen | Senhoras e senhores
+c Get to the point | Ir direto ao ponto
+c Stumble over a word | Tropeçar numa palavra
+c From the bottom of my heart | Do fundo do meu coração
+s alice Some people would rather swim with sharks than speak in public. | Certas pessoas preferem nadar com tubarões a falar em público.
+s helena Make eye contact with the person in the last row. | Olhe nos olhos da pessoa da última fila.
+s lucas Project your voice, but don't shout. | Projete a voz, mas não grite.
+s alice A dramatic pause is worth ten adjectives. | Uma pausa dramática vale dez adjetivos.
+s helena Even great pianists have stage fright. | Até grandes pianistas têm medo de palco.
+s jose A good question can capture their attention. | Uma boa pergunta pode prender a atenção deles.
+s ayrton Ladies and gentlemen, the bridge is open! | Senhoras e senhores, a ponte está aberta!
+s beatriz You have three minutes, so get to the point. | Você tem três minutos, então vá direto ao ponto.
+s alice If you stumble over a word, smile and go on. | Se você tropeçar numa palavra, sorria e siga em frente.
+s jose Thank you, from the bottom of my heart. | Obrigado, do fundo do meu coração.
+N Ritmo de palanque | Três é o número da fala: we came, we worked, we won. // Repita o começo: We will listen. We will learn. We will build. // Pergunte sem esperar resposta: What if we tried? // No discurso, “let us” é mais solene do que “let's”. // Depois da frase mais importante, silêncio.
+f 2 contact / contract / concert | “Make eye contact” = olhar nos olhos.
+f 4 pause / paused / pausing | “A” + adjetivo + substantivo: “a dramatic pause”.
+f 5 fright / fight / freight | “Stage fright” = medo de palco. “Fight” é briga.
+f 9 over / under / about | “Stumble over a word” = tropeçar numa palavra.
+x You are on the stage, and suddenly you forget everything. What do you do? | *I breathe, smile, and go on. | I run out the back door. | I blame the microphone. | A pausa parece longa só para quem fala.
+x Which sentence has the rhythm of a speech? | *We listened, we learned, and we built. | We did some things last year, I think. | There were things that were done by us. | Três verbos curtos, três passos firmes.
+x How do you capture their attention at the beginning? | *With a good question | With a list of fifty names | With your back to the people | “Capture their attention” = prender a atenção deles.
+P “Stage” começa direto no S, sem “i” antes, e termina em “dj”: “stêidj”. | j_dg
+T1 Olhe para a última fila | Falar em público com calma. | Quando você concluir esta lição, as suas mãos vão saber onde ficar.
+T2 Direto ao ponto | Prender a atenção e terminar bem. | Quando lhe derem a palavra, três frases curtas vão estar esperando.
+D O discurso da colher
+heloisa: Ladies and gentlemen! | Senhoras e senhores!
+miguel: Mom, she is standing on the piano bench with a spoon! | Mamãe, ela está em pé no banco do piano com uma colher!
+helena: Look, she is making eye contact with everybody. | Olhe, ela está olhando nos olhos de todo mundo.
+heloisa: I want more ice cream. Thank you. | Eu quero mais sorvete. Obrigada.
+ayrton: That was the best speech I have heard this year. | Esse foi o melhor discurso que eu ouvi este ano.
+miguel: She did get to the point, Dad! | Ela foi mesmo direto ao ponto, papai!
+L Bom dia, às oito da noite
+helena: How was your speech at city hall? | Como foi o seu discurso na prefeitura?
+ayrton: I said “Good morning,” and it was eight o'clock at night. | Eu disse “Bom dia”, e eram oito horas da noite.
+helena: Oh, no! And what did you do? | Ah, não! E o que você fez?
+ayrton: I made a dramatic pause, looked at my watch, and said, “Engineers start early.” | Eu fiz uma pausa dramática, olhei o relógio e disse: “Engenheiro começa cedo.”
+helena: Did they laugh? | Eles riram?
+ayrton: Yes, and after that, nobody looked at their phones. | Riram, e depois disso ninguém olhou para o celular.
+? What mistake did Ayrton make? | *He said “Good morning” at night | He forgot his papers | He went to the wrong city
+? How did he save the moment? | *With a joke | With a song | With an apology letter
+? What happened after that? | *Everyone paid attention | Everyone went home | The lights went out
+H 🪨 Pedrinhas na Boca | Atenas, quatro séculos antes de Cristo. Um rapaz magro, de voz fraca, sobe para falar diante da assembleia. Antes que ele termine, a multidão já está rindo. Alice conta a história.
+alice: His name was Demosthenes. He ran out of breath, and some words got stuck in his mouth. | O nome dele era Demóstenes. Ele perdia o fôlego, e certas palavras ficavam presas na boca.
+theo: Like me, without my front teeth? | Como eu, sem os dentes da frente?
+!de Why did the crowd laugh at him? | *He had trouble speaking | He wore a funny hat | He told a great joke | Ele foi para casa com o rosto escondido no manto.
+alice: So he went to the beach, put small stones in his mouth, and spoke to the sea. | Então ele foi à praia, pôs pedrinhas na boca e falou com o mar.
+lucas: The waves were louder than any crowd. | As ondas faziam mais barulho do que qualquer multidão.
+!m Para que serviam as pedrinhas e as ondas? | *Para treinar em condições mais duras do que as reais | Para assustar os peixes | Para construir uma casa | Contam que ele também recitava versos subindo morro correndo.
+theo: Mom, did he swallow a stone? | Mamãe, ele engoliu alguma pedra?
+alice: History doesn't say, my love. It only says that he practiced for years. | A história não conta, meu amor. Só conta que ele treinou durante anos.
+!ce Complete, com ritmo de discurso: “He spoke, he failed, and he ___ again.” | *tried | tries | trying | Três verbos no passado, três passos: spoke, failed, tried.
+alice: People still study his speeches today, more than two thousand years later. | Ainda hoje se estudam os discursos dele, mais de dois mil anos depois.
+theo: And the people who laughed at him? | E as pessoas que riram dele?
+!de Who remembers their names? | *Nobody | Everybody | Only the king | Não é o crítico que importa. O mérito é do homem que está na arena.
+R lucas You are going to speak to two hundred people. How do you feel? | Você vai falar para duzentas pessoas. Como está se sentindo?
+> I have stage fright, but I'm ready. | Estou com medo de palco, mas estou pronto. | A little nervous, sir. ; I have practiced for a week. ; My heart is beating like a drum.
++ That's normal. What are you going to do first? | É normal. O que você vai fazer primeiro?
+> I'm going to breathe and make eye contact. | Eu vou respirar e olhar nos olhos. | I'll look at the last row. ; I'll begin with a question. ; I'll wait until they are quiet.
++ Good soldier! And at the end? | Bom soldado! E no fim?
+> I'll thank them from the bottom of my heart. | Vou agradecer do fundo do meu coração. | One strong sentence and a dramatic pause. ; I'll get to the point and sit down. ; I'll invite them to join us.
+I Você é o tipo de pessoa que entra na arena mesmo com o coração batendo forte.
+J Quando as suas mãos tremerem, você vai se lembrar de um rapaz falando com o mar.
+F Imagine uma praia vazia ao amanhecer. | Uma voz fraca começa uma frase, e a onda a engole. | Perceba: ele já está começando de novo.
+
+=== 114 | w134 | final_consonant schwa th_voiced
+G Antítese e quiasmo: not by force but by trust; live to learn, and learn to live.
+c Win them over | Conquistá-los
+c Appeal to reason | Apelar à razão
+c Touch their hearts | Tocar o coração deles
+c Let me put it this way | Deixe-me dizer assim
+c Picture this | Imagine isto
+c Above all | Acima de tudo
+c Actions speak louder than words | Ações falam mais alto que palavras
+c Not by force | Não pela força
+c Beat around the bush | Fazer rodeios
+c The tone of your voice | O tom da sua voz
+s jose You can't win them over by shouting. | Você não vai conquistá-los aos gritos.
+s beatriz Good numbers appeal to reason. | Bons números apelam à razão.
+s alice One true story can touch their hearts. | Uma história verdadeira pode tocar o coração deles.
+s ayrton Let me put it this way: the bridge is tired. | Deixe-me dizer assim: a ponte está cansada.
+s alice Picture this: a park full of children at sunset. | Imagine isto: um parque cheio de crianças ao pôr do sol.
+s helena Above all, play as if you loved the listener. | Acima de tudo, toque como se amasse quem escuta.
+s lucas My father never gave speeches. Actions speak louder than words. | O meu pai nunca fez discursos. Ações falam mais alto que palavras.
+s jose We keep our customers not by force but by trust. | Nós mantemos os clientes não pela força, mas pela confiança.
+s beatriz Please don't beat around the bush. How much does it cost? | Por favor, não faça rodeios. Quanto custa?
+s helena The tone of your voice arrives before your words do. | O tom da sua voz chega antes das suas palavras.
+N Três portas de entrada | Razão: numbers, facts, examples. // Coração: picture this, a true story. // Caráter: quem você é antes de abrir a boca. // Antítese: not by force but by trust. // Quiasmo, a frase em X: Live to learn, and learn to live. // Quem usa as três portas não precisa arrombar nenhuma.
+f 1 over / under / off | “Win them over” = conquistá-los.
+f 7 louder / loud / loudly | Comparação: “louder than” = mais alto que.
+f 9 bush / bus / brush | “Beat around the bush” = fazer rodeios. “Bus” é ônibus!
+f 5 Picture / Pitcher / Pillow | “Picture this” = imagine isto. “Pitcher” é jarra.
+x You want your neighbors to help clean the park. Which sentence touches their hearts? | *Picture this: our children playing here on Sunday. | Do it now, or I'll be angry. | Article five, line two, page nine. | “Picture this” abre a porta do coração.
+x What does “actions speak louder than words” mean? | *What you do says more than what you say. | You should always shout. | Quiet people never work. | Ações falam mais alto que palavras.
+x He has been talking for ten minutes, and he still hasn't said what he wants. What is he doing? | *He is beating around the bush. | He is planting a bush. | He is winning them over. | “Beat around the bush” = fazer rodeios.
+P “Above” termina em V, com os dentes tocando o lábio: “â-BÂV”. Nada de “i” no fim. | final_consonant
+T1 Três portas | Falar à razão e ao coração. | Quando você concluir esta lição, vai saber por que porta entrar.
+T2 Sem rodeios | Pedir com clareza e com doçura. | Quando precisar convencer, o tom certo vai chegar antes das palavras.
+D Em favor da pizza
+arthur: Dad, picture this: a hot pizza, a happy family, and no dishes to wash. | Papai, imagine isto: uma pizza quente, uma família feliz e nenhuma louça para lavar.
+jose: You are trying to win me over, son. | Você está tentando me conquistar, filho.
+arthur: Let me put it this way: Mom is tired, and you are a good husband. | Deixe-me dizer assim: a mamãe está cansada, e o senhor é um bom marido.
+beatriz: First he appeals to reason, and then he touches my heart! | Primeiro ele apela à razão, e depois toca o meu coração!
+cecilia: And I'm hungry! | E eu estou com fome!
+jose: Not another word. What's the phone number? | Nem mais uma palavra. Qual é o número do telefone?
+L Os capacetes
+ayrton: The men weren't wearing their helmets, so I told them about my uncle. | Os homens não estavam usando o capacete, então eu lhes contei sobre o meu tio.
+helena: You never talk about that day. | Você nunca fala daquele dia.
+ayrton: I know. But numbers didn't win them over. | Eu sei. Mas os números não os convenceram.
+helena: And what did they say? | E o que eles disseram?
+ayrton: Nothing. One by one, they went to get their helmets. | Nada. Um por um, eles foram buscar os capacetes.
+helena: A true story opens doors that numbers can't. | Uma história verdadeira abre portas que os números não abrem.
+? What weren't the men wearing? | *Helmets | Boots | Gloves
+? What changed their minds? | *A true story | A new law | A loud order
+? What did the men do? | *They went to get their helmets | They went home | They laughed at Ayrton
+H 🐑 A História que Acusou um Rei | Jerusalém, três mil anos atrás. O rei Davi fez uma coisa terrível e a escondeu. No palácio, todos sabem, e ninguém tem coragem de falar. Então entra um profeta chamado Natã.
+alice: Nathan didn't shout at the king. He told him a story. | Natã não gritou com o rei. Contou-lhe uma história.
+lucas: “A rich man had a thousand sheep, and a poor man had only one little lamb.” | “Um homem rico tinha mil ovelhas, e um homem pobre tinha só uma ovelhinha.”
+theo: Did the lamb sleep in his house? | A ovelhinha dormia na casa dele?
+!de What did the poor man have? | *One little lamb | A thousand sheep | A golden cup | Ela comia do pão dele e dormia no seu colo, como uma filha.
+alice: One day, a guest came. And the rich man took the poor man's lamb for dinner. | Um dia, chegou uma visita. E o rico tomou a ovelhinha do pobre para o jantar.
+theo: That isn't fair! | Isso não é justo!
+!m O rei Davi se levantou, furioso. O que você acha que ele disse? | *Esse homem vai pagar pelo que fez! | Que boa ideia para o jantar! | Conte outra história! | Ele ainda não sabia de quem estava falando.
+alice: Then Nathan looked at the king and said only four words. | Então Natã olhou para o rei e disse só quatro palavras.
+lucas: “You are that man.” | “Você é esse homem.”
+!ce Complete: “Nathan won him over not by force ___ by a story.” | *but | and | or | Antítese: “not by force but by” = não pela força, mas por.
+alice: The king came down from his throne and cried, “I have done wrong!” | O rei desceu do trono e chorou: “Eu errei!”
+theo: So the story was a mirror! | Então a história era um espelho!
+!de Why did the story work? | *The king judged the man before he saw himself in him | The king loved dinner | Nathan had a very loud voice | Há verdades que só entram quando vêm vestidas de história.
+R jose My workers are afraid of the new machine. How can I win them over? | Os meus funcionários têm medo da máquina nova. Como posso conquistá-los?
+> Don't beat around the bush. Tell them the truth. | Não faça rodeios. Diga a verdade a eles. | Let them try it first. ; Above all, listen to them. ; Show them the numbers, sir.
++ And what if the numbers aren't enough? | E se os números não bastarem?
+> Then tell them a true story. | Então conte a eles uma história verdadeira. | Picture this: you work next to them for a week. ; Actions speak louder than words. ; Then touch their hearts, sir.
++ Tomorrow, I'm going to use the machine myself. What do you think? | Amanhã, eu mesmo vou usar a máquina. O que você acha?
+> Let me put it this way: they will follow you. | Deixe-me dizer assim: eles vão seguir o senhor. | That's better than any speech! ; Perfect. Not by force but by example. ; Wear your helmet, sir!
+I Você é o tipo de pessoa que convence sem empurrar.
+J Quando quiser mudar uma opinião, uma história vai pedir para ser contada.
+F Imagine um favo de mel numa mesa de madeira. | Uma palavra boa pinga devagar, dourada. | Perceba como ela desce até onde a pressa não chega.
+
+=== 115 | w135 | final_l schwa r_sound
+G Distância que suaviza: I would be grateful if you could …; Should you have …; There seems to be …
+c I am writing to | Escrevo para
+c I would be grateful if | Eu ficaria grato se
+c Should you have any questions | Caso tenha alguma dúvida
+c We regret to inform you | Lamentamos informar
+c I look forward to hearing from you | Aguardo a sua resposta
+c To whom it may concern | A quem possa interessar
+c With your permission | Com a sua permissão
+c It has come to our attention | Chegou ao nosso conhecimento
+c There seems to be a misunderstanding | Parece haver um mal-entendido
+c Be that as it may | Seja como for
+s alice I am writing to ask for your help. | Escrevo para pedir a sua ajuda.
+s beatriz I would be grateful if you could reply by Friday. | Eu ficaria grata se o senhor pudesse responder até sexta.
+s alice Should you have any questions, please call my office. | Caso tenha alguma dúvida, por favor, ligue para o meu escritório.
+s jose We regret to inform you that the blue chairs are sold out. | Lamentamos informar que as cadeiras azuis se esgotaram.
+s beatriz Thank you for your time. I look forward to hearing from you. | Obrigada pelo seu tempo. Aguardo a sua resposta.
+s lucas The letter began with “To whom it may concern.” | A carta começava com “A quem possa interessar”.
+s ayrton With your permission, I would like to close the road for two hours. | Com a sua permissão, eu gostaria de fechar a estrada por duas horas.
+s alice It has come to our attention that the pool gate is always open. | Chegou ao nosso conhecimento que o portão da piscina vive aberto.
+s helena There seems to be a misunderstanding about the time. | Parece haver um mal-entendido sobre o horário.
+s lucas Be that as it may, an order is an order. | Seja como for, ordem é ordem.
+N Suavizar sem enfraquecer | You are wrong → There seems to be a misunderstanding. // I want an answer → I would be grateful if you could reply. // If you need help → Should you need help. // Depois de “look forward to”, use -ing: hearing, meeting, seeing. // Quanto mais séria a queixa, mais calma a frase.
+f 2 grateful / great / gratefully | “I would be” + adjetivo: “grateful” = grato.
+f 5 hearing / hear / heard | “Look forward to” + -ing: “hearing”.
+f 3 Should / Shall / Did | “Should you have…” = caso tenha.
+f 9 seems / seem / seam | “There seems to be a” + singular = parece haver um.
+x Your neighbor's music is too loud. Which sentence is firm and kind? | *I would be grateful if you could turn it down. | Turn that thing off right now! | Your music is terrible, and so are you. | Firme no pedido, gentil na forma.
+x You need an answer to your formal letter. How do you finish it? | *I look forward to hearing from you. | Bye-bye! See you! | Answer me right now. | “I look forward to hearing from you” = aguardo a sua resposta.
+x You receive a bill for something that you didn't buy. How do you begin your letter? | *There seems to be a misunderstanding. | You are all thieves. | Thank you for the lovely gift! | “A misunderstanding” = um mal-entendido.
+P “Grateful” termina com a ponta da língua atrás dos dentes: “GRÊIT-fâl”, e não “grêitfu”. | final_l
+T1 Com a sua permissão | Escrever e falar com cortesia firme. | Quando você concluir esta lição, uma carta sua vai ser lida até o fim.
+T2 Parece haver um engano | Reclamar sem ferir. | Quando algo sair errado, a sua calma vai resolver antes da raiva.
+D Prezada Fada do Dente
+theo: “Dear Tooth Fairy, there seems to be a misunderstanding.” | “Prezada Fada do Dente, parece haver um mal-entendido.”
+alice: A misunderstanding? What happened? | Um mal-entendido? O que aconteceu?
+theo: “I left two teeth, and I found only one coin.” | “Eu deixei dois dentes e só encontrei uma moeda.”
+lucas: He writes just like his mother. | Ele escreve igualzinho à mãe.
+theo: “I look forward to hearing from you.” | “Aguardo a sua resposta.”
+maite: I want a coin, too! | Eu também quero uma moeda!
+L A cadeira que grasna
+beatriz: Listen to this letter: “It has come to my attention that your chair makes a noise.” | Ouça esta carta: “Chegou ao meu conhecimento que a sua cadeira faz um barulho.”
+jose: What kind of noise? | Que tipo de barulho?
+beatriz: “It sounds like a sad duck. I would be grateful if you could help the duck.” | “Parece um pato triste. Eu ficaria grato se o senhor pudesse ajudar o pato.”
+jose: I love this man! Let's answer him right now. | Eu adoro esse homem! Vamos responder agora mesmo.
+beatriz: “Dear sir, with your permission, the duck is coming home with us.” | “Prezado senhor, com a sua permissão, o pato virá para casa conosco.”
+jose: And send him a new chair, a quiet one. | E mande para ele uma cadeira nova, silenciosa.
+? What is wrong with the chair? | *It makes a noise | It is too small | It is the wrong color
+? What does the noise sound like? | *A sad duck | A train | A crying baby
+? What does José decide to do? | *Send a new chair | Write an angry letter | Buy a real duck
+H ✉️ A Carta que Ele Escolheu Responder | Washington, sábado, 27 de outubro de 1962. Há mísseis soviéticos em Cuba, e o mundo prende a respiração. Na mesa do presidente Kennedy, há duas mensagens de Moscou. Lucas conta a história.
+lucas: The first letter was long and private. It sounded like a tired father. | A primeira carta era longa e particular. Parecia escrita por um pai cansado.
+alice: The second one came the next morning, and it was hard and public. | A segunda chegou na manhã seguinte, e era dura e pública.
+!de How was the second message? | *Hard and public | Long and private | Full of jokes | Uma estendia a mão. A outra fechava o punho.
+theo: Which one did he answer, Dad? | Qual delas ele respondeu, papai?
+lucas: Some of his advisers wanted to answer with bombs. | Alguns dos conselheiros dele queriam responder com bombas.
+!m O que você acha que ele fez? | *Respondeu à primeira carta, a que abria uma porta | Rasgou as duas | Respondeu à mais dura, no mesmo tom | Ele escolheu com qual dos dois homens queria conversar.
+alice: His answer was short and polite. | A resposta dele foi curta e cortês.
+lucas: That evening, his brother took a private promise to the Soviet ambassador, too. | Naquela noite, o irmão dele também levou uma promessa reservada ao embaixador soviético.
+!ce Num tom assim, até um pedido difícil soa calmo. Complete: “I would be ___ if your ships turned back.” | *grateful | great | gratitude | “I would be” + adjetivo: “grateful” = grato.
+alice: On Sunday morning, the radio said that the missiles were going home. | No domingo de manhã, o rádio disse que os mísseis voltariam para casa.
+theo: So a letter stopped a war! | Então uma carta parou uma guerra!
+!de What can we learn from this story? | *We can choose which words to answer | We should never open letters | Ambassadors work only at night | Com paciência se convence o governante. A língua branda quebra os ossos.
+R beatriz Good morning. I ordered six chairs, and I received five chairs and a lamp. | Bom dia. Eu pedi seis cadeiras e recebi cinco cadeiras e um abajur.
+> I'm very sorry, ma'am. There seems to be a misunderstanding. | Sinto muito, senhora. Parece haver um mal-entendido. | With your permission, I'll check the order. ; Thank you for telling us. ; We regret the mistake, ma'am.
++ I need the sixth chair by Saturday. It's my mother's birthday. | Eu preciso da sexta cadeira até sábado. É aniversário da minha mãe.
+> I will take it to your house myself. | Eu mesmo vou levá-la à sua casa. | I would be grateful if you gave us two days. ; It will be there on Friday. ; Should you need anything else, call me.
++ Thank you. And what about the lamp? | Obrigada. E o abajur?
+> Please keep it. It's a gift for your mother. | Por favor, fique com ele. É um presente para a sua mãe. | Be that as it may, it's yours now. ; Happy birthday to her! ; We'd be happy if you kept it.
+I Você é o tipo de pessoa que sabe ser firme sem levantar a voz.
+J Quando chegar uma mensagem dura, você vai escolher com calma a que parte dela responder.
+F Imagine duas cartas sobre uma mesa. | Uma queima os dedos. A outra tem a letra cansada de alguém que quer paz. | Perceba qual delas a sua mão procura.
+
+=== 116 | w85 | final_consonant th_voiced schwa
+G Subjuntivo formal: I suggest that he rest; It is important that she know; May you always …; lest we forget.
+c May you always | Que você sempre
+c God bless you | Deus abençoe você
+c I suggest that he rest | Sugiro que ele descanse
+c It is important that she know | É importante que ela saiba
+c If need be | Se for preciso
+c Come what may | Venha o que vier
+c Far be it from me | Longe de mim
+c Long live | Viva
+c So be it | Que assim seja
+c Lest we forget | Para que não esqueçamos
+s helena May you always find a song in your heart. | Que você sempre encontre uma canção no coração.
+s jose God bless you, my friend, and your whole family. | Deus abençoe você, meu amigo, e toda a sua família.
+s alice He has worked all night, so I suggest that he rest. | Ele trabalhou a noite toda, então sugiro que ele descanse.
+s beatriz It is important that she know the truth. | É importante que ela saiba a verdade.
+s lucas I will stay awake until sunrise, if need be. | Eu ficarei acordado até o sol nascer, se for preciso.
+s ayrton Come what may, this family stays together. | Venha o que vier, esta família fica unida.
+s jose Far be it from me to judge another man's house. | Longe de mim julgar a casa de outro homem.
+s theo Long live the king of pancakes! | Viva o rei das panquecas!
+s lucas If they want an honest contest, so be it. | Se eles querem uma disputa honesta, que assim seja.
+s ayrton Their names are written in stone, lest we forget. | Os nomes deles estão escritos na pedra, para que não esqueçamos.
+N O modo do desejo | Depois de suggest, ask, insist e it is important that: verbo simples, sem S: I suggest that he rest. // “Be” continua “be”: I ask that everyone be seated. // Desejo solene: May you always be happy. Long live the king! // São joias antigas da língua, e por isso soam bem em cerimônias.
+f 3 rest / rests / resting | Subjuntivo: “I suggest that he” + verbo simples.
+f 1 May / Do / Are | “May you always” = que você sempre.
+f 6 Come / Comes / Came | “Come what may” = venha o que vier.
+f 8 live / lives / living | “Long live the king!” = viva o rei!
+x A friend is leaving on a long journey. How do you bless her? | *May God go with you. | God maybe goes with you. | Go with God you may. | “May God go with you” = que Deus vá com você.
+x The judge comes in, and everyone must sit down. What does the officer say? | *I ask that everyone be seated. | I ask that everyone is seat. | I ask everyone sitting be. | Subjuntivo: “be” para todas as pessoas.
+x What does “lest we forget” ask us to do? | *To remember | To forget quickly | To arrive late | “Lest we forget” = para que não esqueçamos.
+P Em “God bless you”, o D de “God” é só um toque da língua: “gód”, e nunca “gódi”. | final_consonant
+T1 Que você sempre | Desejar, abençoar e pedir com solenidade. | Quando você concluir esta lição, a sua bênção vai soar em inglês como numa cerimônia.
+T2 Venha o que vier | Prometer firmeza. | Quando for preciso prometer, três palavras vão bastar: “Come what may.”
+D Viva o rei das panquecas
+miguel: Long live Dad, the king of pancakes! | Viva o papai, o rei das panquecas!
+helena: I suggest that the king look at the ceiling. | Eu sugiro que o rei olhe para o teto.
+ayrton: Why? What's on the ceiling? | Por quê? O que tem no teto?
+heloisa: A pancake! | Uma panqueca!
+ayrton: It is important that nobody move. | É importante que ninguém se mexa.
+miguel: Too late, Dad! It's your crown now. | Tarde demais, papai! Agora ela é a sua coroa.
+L O brinde de José
+jose: I have to make a toast at my niece's wedding. May I read it to you? | Eu tenho que fazer um brinde no casamento da minha sobrinha. Posso ler para você?
+beatriz: Of course, my love. | Claro, meu amor.
+jose: “May your table always be full, and may your door always be open.” | “Que a sua mesa esteja sempre cheia, e que a sua porta esteja sempre aberta.”
+beatriz: That's beautiful. And how does it end? | Que lindo. E como termina?
+jose: “Come what may, never go to bed angry.” | “Venha o que vier, nunca vão dormir com raiva.”
+beatriz: So you do remember our first year! | Então você se lembra, sim, do nosso primeiro ano!
+? What is José going to do at the wedding? | *Make a toast | Play the piano | Bake the cake
+? What does he wish for their table? | *That it be always full | That it be made of gold | That it be very small
+? What is his last piece of advice? | *Never go to bed angry | Never buy a big house | Always wake up early
+H 📜 O Rolinho de Prata | Jerusalém, 1979. O arqueólogo Gabriel Barkay escava túmulos antigos com a ajuda de um grupo de crianças. Conta ele que um dos meninos não parava quieto, e por isso foi mandado limpar um canto sem importância.
+alice: The boy was bored, so he hit the stone floor with a hammer. | O menino estava entediado, então bateu no chão de pedra com um martelo.
+theo: I would do that, too! | Eu também faria isso!
+lucas: The floor broke. Under it, there was a room that nobody had entered for centuries. | O chão se quebrou. Embaixo dele, havia uma câmara em que ninguém entrava havia séculos.
+!de What was under the floor? | *A hidden room | A dinosaur | A broken chair | Entre joias e vasos, havia dois rolinhos de prata menores do que um dedo.
+alice: It took years to open them without breaking the silver. | Levou anos para abri-los sem quebrar a prata.
+theo: Was it a treasure map? | Era um mapa do tesouro?
+!m O que você acha que estava escrito ali? | *Uma bênção | Uma conta a pagar | Um mapa do tesouro | Letras finas como fios de cabelo, riscadas uns seiscentos anos antes de Cristo.
+lucas: “The Lord bless you, and keep you.” | “O Senhor te abençoe e te guarde.”
+alice: No older words of the Bible have ever been found. | Nunca se encontraram palavras da Bíblia mais antigas do que essas.
+!ce Theo ouve essa bênção toda noite, na hora de dormir. Complete: “May the Lord ___ you.” | *keep | keeps | keeping | Depois de “may”, verbo simples: “keep” = guarde.
+theo: Mom! You say that to me every night! | Mamãe! A senhora me diz isso toda noite!
+alice: My mother said it to me, and her mother said it to her. | A minha mãe dizia isso para mim, e a mãe dela dizia para ela.
+!de How old is Theo's bedtime blessing? | *More than two thousand years old | Two years old | As old as his grandmother | Naquela noite, Theo pediu que ela dissesse bem devagar.
+R helena My student is moving to another country. What should I write on her card? | A minha aluna está se mudando para outro país. O que eu deveria escrever no cartão dela?
+> “May you always play from the heart.” | “Que você sempre toque com o coração.” | “God bless you and your music.” ; “May the road be kind to you.” ; “Come what may, keep playing.”
++ That's perfect! Should I give her some advice, too? | Perfeito! Eu deveria dar um conselho a ela também?
+> I suggest that she call her mother every week. | Eu sugiro que ela ligue para a mãe toda semana. | It is important that she rest. ; Far be it from me to say, ma'am. ; Only one: practice every day.
++ She leaves at five in the morning! | Ela parte às cinco da manhã!
+> I can drive her to the airport, if need be. | Eu posso levá-la ao aeroporto, se for preciso. | Then let's pray for her tonight. ; So be it. We'll be there. ; Then I suggest that we sleep early.
+I Você é o tipo de pessoa que abençoa antes de se despedir.
+J Quando alguém que você ama sair pela porta, uma frase antiga vai acompanhá-lo.
+F Imagine um rolinho de prata, menor do que um dedo, na palma da mão. | Alguém riscou nele uma bênção e a levou consigo. | Perceba que ela atravessou a terra e os séculos e chegou até você.
+
+=== 117 | w136 | ae_sound final_l s_cluster
+G Shall solene e preposições em trio: we shall not forget; of the people, by the people, for the people.
+c Four score and seven years ago | Oitenta e sete anos atrás
+c We shall not | Nós não haveremos de
+c Dedicated to | Dedicado a
+c In vain | Em vão
+c Give their lives | Dar a vida
+c A house divided | Uma casa dividida
+c A new birth of freedom | Um novo nascimento da liberdade
+c Rise to the occasion | Estar à altura do momento
+c Go down in history | Entrar para a história
+c Say a few words | Dizer algumas palavras
+s alice Four score and seven years ago, our fathers brought forth a new nation. | Oitenta e sete anos atrás, os nossos pais deram origem a uma nova nação.
+s lucas We shall not forget the men who fell here. | Nós não haveremos de esquecer os homens que caíram aqui.
+s ayrton This bridge is dedicated to the workers who built it. | Esta ponte é dedicada aos operários que a construíram.
+s alice Their sacrifice was not in vain. | O sacrifício deles não foi em vão.
+s lucas Some soldiers give their lives so that others may live. | Alguns soldados dão a vida para que outros possam viver.
+s jose Even a rich company can be a house divided. | Até uma empresa rica pode ser uma casa dividida.
+s alice After years of war, the country needed a new birth of freedom. | Depois de anos de guerra, o país precisava de um novo nascimento da liberdade.
+s ayrton When the river rose, the whole town had to rise to the occasion. | Quando o rio subiu, a cidade inteira teve que estar à altura do momento.
+s beatriz The kindest acts don't always go down in history. | Os atos mais bondosos nem sempre entram para a história.
+s jose I would like to say a few words about my father. | Eu gostaria de dizer algumas palavras sobre o meu pai.
+N A língua dos grandes discursos | shall = will solene: We shall not forget. // score = vinte: four score and seven = 4 × 20 + 7. // Três preposições, uma ideia: of the people, by the people, for the people. // O discurso de Gettysburg tem menos de trezentas palavras, quase todas curtas. // O que é grande cabe em pouco.
+f 2 shall / shell / shine | “We shall not” = nós não haveremos de. “Shell” é concha.
+f 4 vain / vein / van | “In vain” = em vão. “Vein” é veia.
+f 6 divided / divide / dividing | Particípio: “a house divided” = uma casa dividida.
+f 8 occasion / vacation / location | “Rise to the occasion” = estar à altura do momento.
+x How many years are “four score and seven”? | *Eighty-seven | Forty-seven | Four hundred and seven | “Score” = vinte. Quatro vezes vinte, mais sete.
+x “Of the people, by the people, for the people.” What was Lincoln talking about? | *Government | Dinner | The weather | Do povo, pelo povo, para o povo.
+x Which kind of speech do people remember? | *A short one with one clear idea | A long one with fifty ideas | One that nobody could hear | Duzentas e poucas palavras bastaram.
+P Em “shall”, a boca abre bem, entre “a” e “é”: “shæl”. Com a boca fechada, vira “shell”, concha. | ae_sound
+T1 Algumas palavras | Ler de perto um discurso de dois minutos. | Quando você concluir esta lição, vai entender como tão poucas palavras mudaram um país.
+T2 Não foi em vão | Falar de sacrifício e de memória. | Quando estiver diante de um nome gravado na pedra, vai saber o que dizer.
+D Discurso curto demais
+arthur: “Four score and seven years ago, our fathers brought forth a new nation.” | “Oitenta e sete anos atrás, os nossos pais deram origem a uma nova nação.”
+cecilia: Daddy, are you eighty-seven years old? | Papai, você tem oitenta e sete anos?
+jose: Not yet, sweetheart! | Ainda não, minha querida!
+beatriz: Go on, Arthur. What comes next? | Continue, Arthur. O que vem depois?
+arthur: I forgot. But the teacher said that short speeches are better! | Eu esqueci. Mas a professora disse que discursos curtos são melhores!
+jose: Not that short, son! | Não tão curtos, filho!
+L O sargento que comia por último
+lucas: They want me to say a few words about our old sergeant on Friday. | Eles querem que eu diga algumas palavras sobre o nosso velho sargento na sexta.
+alice: You served with him for ten years. What will you say? | Você serviu com ele por dez anos. O que vai dizer?
+lucas: That he always ate last, after all his soldiers. | Que ele sempre comia por último, depois de todos os soldados.
+alice: And then? | E depois?
+lucas: Then I'll sit down. Nothing I say could be better than that. | Depois eu me sento. Nada do que eu dissesse seria melhor do que isso.
+alice: His children will remember it all their lives. | Os filhos dele vão se lembrar disso a vida inteira.
+? Who is the speech about? | *An old sergeant | A teacher | A president
+? What did that man always do? | *He ate after his soldiers | He ate alone in his room | He woke up late
+? How long will the speech be? | *Very short | Two hours | A whole day
+H ⏱️ Dois Minutos | Gettysburg, Estados Unidos, 19 de novembro de 1863. Quatro meses antes, uma batalha terrível cobriu aqueles campos. Milhares de pessoas vieram para a inauguração do cemitério. Lucas conta a história.
+lucas: The main speaker that day was Edward Everett, and he spoke for two hours. | O orador principal daquele dia era Edward Everett, e ele falou por duas horas.
+theo: Two hours? Without going to the bathroom? | Duas horas? Sem ir ao banheiro?
+!de How long did the main speaker talk? | *Two hours | Two minutes | Two days | Quase tudo de cor. Dizem que foi um belo discurso.
+alice: Then the president stood up with a piece of paper in his hand. | Depois, o presidente se levantou com um papel na mão.
+lucas: He was tall, tired, and dressed in black, and he said, “Four score and seven years ago.” | Ele era alto, estava cansado, vestido de preto, e disse: “Oitenta e sete anos atrás.”
+!m Quanto tempo você acha que ele falou? | *Uns dois minutos | Três horas | A tarde inteira | Conta-se que o fotógrafo nem teve tempo de se preparar.
+alice: He said, “The world will little note, nor long remember, what we say here.” | Ele disse: “O mundo pouco notará, nem por muito tempo se lembrará, do que dizemos aqui.”
+theo: But we do remember it! | Mas nós nos lembramos, sim!
+!ce Complete o fim do discurso: “Government of the people, ___ the people, for the people, shall not perish from the earth.” | *by | to | in | “Of, by, for” = do povo, pelo povo, para o povo.
+lucas: The next day, the man of the two hours wrote him a letter. | No dia seguinte, o homem das duas horas lhe escreveu uma carta.
+alice: He said that Lincoln had done more in two minutes than he had in two hours. | Ele disse que Lincoln tinha feito mais em dois minutos do que ele em duas horas.
+!de What did Everett admire? | *So much said in so few words | Lincoln's tall hat | The weather that day | Grandeza também é saber a hora de se sentar.
+R alice You have one minute to honor someone. Who would you like to talk about? | Você tem um minuto para homenagear alguém. De quem gostaria de falar?
+> I would like to say a few words about my grandfather. | Eu gostaria de dizer algumas palavras sobre o meu avô. | About my first teacher, ma'am. ; A firefighter from my street. ; My mother, who raised four children.
++ And what did this person do that we shall not forget? | E o que essa pessoa fez que nós não haveremos de esquecer?
+> He shared his bread when he had very little. | Ele dividia o pão quando tinha muito pouco. | She dedicated her life to her students. ; He rose to the occasion in the great flood. ; She never complained, not once.
++ How would you like to finish? | Como você gostaria de terminar?
+> “Your work was not in vain.” | “O seu trabalho não foi em vão.” | “We shall follow your example.” ; “Thank you. Rest in peace.” ; “You may not go down in history, but you made ours.”
+I Você é o tipo de pessoa que diz pouco e diz o que importa.
+J Quando lhe derem a palavra, você vai se lembrar de dois minutos que valeram um século.
+F Imagine um campo silencioso, coberto de fileiras brancas. | Um homem alto dobra um papel e se senta. | Perceba que o silêncio depois das palavras também faz parte delas.
+
+=== 118 | w64 | w_sound r_sound final_consonant
+G Ênfase com do, does, did: I do believe you; he did win. Revisão de inversão e subjuntivo.
+c The power of words | O poder das palavras
+c Say what you mean | Dizer o que se pensa
+c Practice what you preach | Praticar o que se prega
+c Speak from experience | Falar por experiência
+c Without a shadow of a doubt | Sem sombra de dúvida
+c Have the courage to | Ter a coragem de
+c Hit home | Acertar em cheio, tocar fundo
+c Give your word | Dar a sua palavra
+c Open a closed mind | Abrir uma mente fechada
+c On that note | Com essas palavras
+s alice Never underestimate the power of words. | Nunca subestime o poder das palavras.
+s jose Say what you mean, and you will sleep well. | Diga o que pensa, e você vai dormir bem.
+s lucas Soldiers know whether you practice what you preach. | Os soldados sabem se você pratica o que prega.
+s helena I speak from experience: nobody learns a song in one day. | Eu falo por experiência: ninguém aprende uma música num dia só.
+s ayrton Without a shadow of a doubt, this bridge is safe. | Sem sombra de dúvida, esta ponte é segura.
+s alice Few people have the courage to say “I was wrong.” | Poucas pessoas têm a coragem de dizer “eu errei”.
+s beatriz Your simple words really hit home last night. | As suas palavras simples me tocaram fundo ontem à noite.
+s jose When you give your word, the contract is only paper. | Quando você dá a sua palavra, o contrato é só papel.
+s helena Kindness can open a closed mind. | A gentileza pode abrir uma mente fechada.
+s alice On that note, ladies and gentlemen, good night. | Com essas palavras, senhoras e senhores, boa noite.
+N O verbo que bate o pé | do, does e did dão força à afirmação: I do believe you. She does care. He did call! // Compare: I believe you (neutro) e I do believe you (acredito, sim!). // O verbo principal fica na forma simples: he did call, e nunca “did called”. // Na fala, a força cai no do.
+f 3 preach / peach / reach | “Practice what you preach” = praticar o que se prega. “Peach” é pêssego!
+f 5 shadow / shallow / shower | “Without a shadow of a doubt” = sem sombra de dúvida.
+f 8 give / gives / gave | “When you” + presente: “give your word”.
+f 6 courage / encourage / courageous | “Have the” + substantivo: “courage” = coragem.
+x Your friend thinks that you didn't call her. But you called! What do you say? | *I did call you! | I did called you! | I do called you! | “Did” + verbo simples: ênfase.
+x A man says, “Exercise every day!” He never leaves his sofa. What is his problem? | *He doesn't practice what he preaches. | He speaks from experience. | He has the courage to run. | “Practice what you preach” = praticar o que se prega.
+x Which sentence can open a closed mind? | *I understand you. May I tell you a story? | You are wrong, and everyone knows it. | Be quiet and listen to me! | A porta se abre por dentro.
+P “Words” começa com os lábios em bico e termina em “dz”: “uârdz”. A língua se enrola no meio, sem tocar em nada. | w_sound
+T1 Eu acredito, sim | Dar força à verdade com do, does e did. | Quando você concluir esta lição, um “I do believe” seu vai mudar o ar da sala.
+T2 Pratique o que prega | Falar com a vida por trás da palavra. | Quando você falar, vão olhar primeiro para o que você faz.
+D O brócolis do oficial
+lucas: Vegetables make you strong, Theo. | Verduras deixam você forte, Theo.
+theo: Dad, where are your vegetables? | Papai, onde estão as suas verduras?
+lucas: I did eat them, son! | Eu comi, sim, filho!
+maite: I have Daddy's broccoli! | Eu estou com o brócolis do papai!
+alice: Officer, practice what you preach. | Oficial, pratique o que prega.
+lucas: Yes, ma'am. Pass the broccoli, please. | Sim, senhora. Passe o brócolis, por favor.
+L O vendedor que mandou não comprar
+beatriz: The new salesman told a customer not to buy our sofa. | O novo vendedor disse a um cliente que não comprasse o nosso sofá.
+jose: He did what? | Ele fez o quê?
+beatriz: The sofa wouldn't go through the man's front door. | O sofá não passaria pela porta da casa do homem.
+jose: So we lost a sale, but he said what he meant. | Então perdemos uma venda, mas ele disse o que pensava.
+beatriz: The man came back this morning. He bought everything for his new hotel. | O homem voltou hoje de manhã. Comprou tudo para o novo hotel dele.
+jose: Without a shadow of a doubt, that is our best salesman! | Sem sombra de dúvida, esse é o nosso melhor vendedor!
+? Why did the salesman say “don't buy it”? | *The sofa was too big for the door | The sofa was very ugly | The sofa was broken
+? What did the customer do later? | *He bought furniture for a hotel | He called the police | He bought a bigger door
+? What does José think of the salesman? | *He is the best one | He must leave | He talks too much
+H 🏺 A Pergunta de Porcelana | Inglaterra, 1787. Os navios do país levam milhares de pessoas acorrentadas através do oceano. Quase ninguém quer falar disso. Um fabricante de xícaras decide fazer uma pergunta. José conta a história.
+jose: His name was Josiah Wedgwood, and he made cups for the queen. | O nome dele era Josiah Wedgwood, e ele fazia xícaras para a rainha.
+arthur: Dad, what can a cup do against a ship? | Papai, o que uma xícara pode fazer contra um navio?
+!de Who was Josiah Wedgwood? | *A maker of cups | The captain of a ship | A king | Um empresário que sabia fazer coisas que todos queriam ter em casa.
+jose: He made a small medal with a man in chains, and around it, one question. | Ele fez uma pequena medalha com um homem acorrentado e, em volta, uma pergunta.
+beatriz: “Am I not a man and a brother?” | “Não sou eu um homem e um irmão?”
+!m Por que essa pergunta era tão forte? | *Porque só havia uma resposta honesta | Porque era muito comprida | Porque estava escrita em ouro | Quem lia respondia por dentro antes de poder se defender.
+jose: Ladies wore it as jewelry, and people talked about it at dinner. | As senhoras a usavam como joia, e as pessoas falavam dela no jantar.
+beatriz: And in Parliament, William Wilberforce tried for twenty years, and lost again and again. | E no Parlamento, William Wilberforce tentou por vinte anos, e perdeu muitas e muitas vezes.
+!ce Complete, com ênfase: “But he ___ win in the end.” | *did | does | has | Ênfase no passado: “he did win” = ele venceu, sim.
+jose: In 1807, the law closed that terrible trade. | Em 1807, a lei fechou aquele comércio terrível.
+arthur: So one little question stopped a thousand ships! | Então uma perguntinha parou mil navios!
+!de What was stronger than the ships? | *A true question, asked without fear | A bigger ship | A storm | Tenhamos fé em que o direito faz a força.
+R jose Tomorrow, I have to admit a mistake in front of everyone. What should I say? | Amanhã, eu tenho que admitir um erro na frente de todos. O que eu deveria dizer?
+> Say what you mean, sir: “I was wrong.” | Diga o que pensa, senhor: “Eu errei.” | Have the courage to begin with the truth. ; Keep it short and honest. ; Don't blame anybody else.
++ And will they still trust me? | E eles ainda vão confiar em mim?
+> They will trust you more. I speak from experience. | Vão confiar mais. Eu falo por experiência. | Without a shadow of a doubt. ; Yes, if you practice what you preach. ; They do respect you, sir.
++ Thank you. That really hit home. How do I finish? | Obrigado. Isso me tocou fundo. Como eu termino?
+> Give your word, and then keep it. | Dê a sua palavra e depois cumpra. | “On that note, let's get back to work.” ; Thank them for listening. ; Tell them how you will fix it.
+I Você é o tipo de pessoa cuja palavra pesa porque a vida a sustenta.
+J Quando precisar convencer, uma pergunta honesta vai lhe ocorrer antes de qualquer discurso.
+F Imagine uma pequena medalha na palma da mão. | Nela há uma pergunta com uma única resposta honesta. | Perceba que a verdade, quando é simples, cabe no bolso.

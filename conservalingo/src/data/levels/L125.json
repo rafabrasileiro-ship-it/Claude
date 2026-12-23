@@ -1,0 +1,767 @@
+{
+ "id": "L125",
+ "number": 125,
+ "origin": "autoral",
+ "title": "Decisões de Alto Nível",
+ "grammar": "Decidir em inglês: previsão com might e is likely to; promessa com will; revisão das condicionais.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "The bottom line",
+   "pt": "No fim das contas"
+  },
+  {
+   "id": "c2",
+   "en": "A tough call",
+   "pt": "Uma decisão difícil"
+  },
+  {
+   "id": "c3",
+   "en": "At stake",
+   "pt": "Em jogo"
+  },
+  {
+   "id": "c4",
+   "en": "Stand to lose",
+   "pt": "Arriscar-se a perder"
+  },
+  {
+   "id": "c5",
+   "en": "Sleep on it",
+   "pt": "Consultar o travesseiro"
+  },
+  {
+   "id": "c6",
+   "en": "See the big picture",
+   "pt": "Ver o todo"
+  },
+  {
+   "id": "c7",
+   "en": "All things considered",
+   "pt": "Levando tudo em conta"
+  },
+  {
+   "id": "c8",
+   "en": "Follow your conscience",
+   "pt": "Seguir a sua consciência"
+  },
+  {
+   "id": "c9",
+   "en": "There is no turning back",
+   "pt": "Não há volta"
+  },
+  {
+   "id": "c10",
+   "en": "Take the high road",
+   "pt": "Agir com nobreza"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "jose",
+   "en": "The bottom line is simple: people come first.",
+   "pt": "No fim das contas, é simples: as pessoas vêm primeiro."
+  },
+  {
+   "id": "s2",
+   "who": "beatriz",
+   "en": "Closing the old store was a tough call.",
+   "pt": "Fechar a loja antiga foi uma decisão difícil."
+  },
+  {
+   "id": "s3",
+   "who": "flavia",
+   "en": "Think carefully, because our good name is at stake.",
+   "pt": "Pense bem, porque o nosso bom nome está em jogo."
+  },
+  {
+   "id": "s4",
+   "who": "rafael",
+   "en": "If it doesn't rain, we stand to lose the whole harvest.",
+   "pt": "Se não chover, nós nos arriscamos a perder a colheita inteira."
+  },
+  {
+   "id": "s5",
+   "who": "jose",
+   "en": "It's a big decision, so let me sleep on it.",
+   "pt": "É uma decisão grande, então deixe-me consultar o travesseiro."
+  },
+  {
+   "id": "s6",
+   "who": "beatriz",
+   "en": "Step back from the drawing to see the big picture.",
+   "pt": "Afaste-se do desenho para ver o todo."
+  },
+  {
+   "id": "s7",
+   "who": "flavia",
+   "en": "All things considered, this is the best offer.",
+   "pt": "Levando tudo em conta, esta é a melhor proposta."
+  },
+  {
+   "id": "s8",
+   "who": "jose",
+   "en": "When the numbers disagree, follow your conscience.",
+   "pt": "Quando os números discordarem, siga a sua consciência."
+  },
+  {
+   "id": "s9",
+   "who": "rafael",
+   "en": "Once we cut these trees, there is no turning back.",
+   "pt": "Depois que cortarmos estas árvores, não há volta."
+  },
+  {
+   "id": "s10",
+   "who": "beatriz",
+   "en": "They insulted us, but we will take the high road.",
+   "pt": "Eles nos insultaram, mas nós vamos agir com nobreza."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O trampolim",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "noah",
+     "en": "Dad, I'm going to jump into the pool!",
+     "pt": "Papai, eu vou pular na piscina!"
+    },
+    {
+     "who": "rafael",
+     "en": "It's a big decision, son. Would you like to sleep on it?",
+     "pt": "É uma decisão grande, filho. Quer consultar o travesseiro?"
+    },
+    {
+     "who": "noah",
+     "en": "No! There is no turning back!",
+     "pt": "Não! Não há volta!"
+    },
+    {
+     "who": "flavia",
+     "en": "He has been standing there for twenty minutes.",
+     "pt": "Ele está parado ali há vinte minutos."
+    },
+    {
+     "who": "antonella",
+     "en": "Mommy, the dog jumped!",
+     "pt": "Mamãe, o cachorro pulou!"
+    },
+    {
+     "who": "noah",
+     "en": "Then I'm going, too!",
+     "pt": "Então eu também vou!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Três da manhã",
+  "lines": [
+   {
+    "who": "beatriz",
+    "en": "You got up at three in the morning again.",
+    "pt": "Você se levantou às três da manhã de novo."
+   },
+   {
+    "who": "jose",
+    "en": "The offer is excellent. We would double our sales.",
+    "pt": "A proposta é excelente. Nós dobraríamos as vendas."
+   },
+   {
+    "who": "beatriz",
+    "en": "But something is bothering you.",
+    "pt": "Mas alguma coisa está incomodando você."
+   },
+   {
+    "who": "jose",
+    "en": "They want us to write “made by hand” on chairs made by machines.",
+    "pt": "Eles querem que nós escrevamos “feito à mão” em cadeiras feitas por máquinas."
+   },
+   {
+    "who": "beatriz",
+    "en": "Then you already know the answer.",
+    "pt": "Então você já sabe a resposta."
+   },
+   {
+    "who": "jose",
+    "en": "I do. I only needed to hear it in your voice.",
+    "pt": "Sei. Eu só precisava ouvi-la na sua voz."
+   }
+  ],
+  "questions": [
+   {
+    "q": "Why is the offer tempting?",
+    "options": [
+     "They would sell twice as much",
+     "They would work less",
+     "They would move to the beach"
+    ],
+    "answer": "They would sell twice as much",
+    "lang": "pt"
+   },
+   {
+    "q": "What is wrong with the offer?",
+    "options": [
+     "They would have to lie",
+     "The price is too low",
+     "The chairs are ugly"
+    ],
+    "answer": "They would have to lie",
+    "lang": "pt"
+   },
+   {
+    "q": "What has José decided?",
+    "options": [
+     "To say no",
+     "To say yes",
+     "To ask for more money"
+    ],
+    "answer": "To say no",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Bilhete na Carteira",
+  "icon": "🌊",
+  "cast": [
+   "jose",
+   "arthur",
+   "beatriz"
+  ],
+  "intro": "Inglaterra, 5 de junho de 1944, antes do amanhecer. Chove e venta. Mais de cento e cinquenta mil homens esperam uma única palavra. O general Eisenhower tem que decidir se eles atravessam o mar. José conta a história.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "The weather expert said that the storm might stop for one day.",
+      "pt": "O meteorologista disse que a tempestade talvez parasse por um dia."
+     },
+     {
+      "who": "arthur",
+      "en": "Only “might”?",
+      "pt": "Só “talvez”?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What did the weather expert promise?",
+     "options": [
+      "Nothing certain",
+      "Two weeks of sun",
+      "More rain"
+     ],
+     "answer": "Nothing certain",
+     "lang": "en",
+     "why": "Um “might”, e a liberdade de um continente em jogo."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "Eisenhower thought in silence. Then he said that they would go.",
+      "pt": "Eisenhower pensou em silêncio. Depois disse que eles iriam."
+     },
+     {
+      "who": "beatriz",
+      "en": "That same day, he wrote a short note and put it in his wallet.",
+      "pt": "Naquele mesmo dia, ele escreveu um bilhete curto e o guardou na carteira."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que você acha que dizia o bilhete?",
+     "options": [
+      "Se tudo der errado, a culpa é só minha.",
+      "Se tudo der certo, quero uma medalha.",
+      "Comprar pão e café."
+     ],
+     "answer": "Se tudo der errado, a culpa é só minha.",
+     "lang": "pt",
+     "why": "Ele o escreveu para o caso de a invasão fracassar."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "He wrote that the soldiers had done all that courage could do, and that the blame was his alone.",
+      "pt": "Ele escreveu que os soldados tinham feito tudo o que a coragem podia fazer, e que a culpa era só dele."
+     },
+     {
+      "who": "arthur",
+      "en": "But they won, Dad!",
+      "pt": "Mas eles venceram, papai!"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete: “If they had lost, he would have ___ the blame.”",
+     "options": [
+      "taken",
+      "took",
+      "take"
+     ],
+     "answer": "taken",
+     "lang": "en",
+     "why": "“Would have” + particípio: “taken” = ele teria assumido a culpa."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beatriz",
+      "en": "Weeks later, the note was still in his wallet.",
+      "pt": "Semanas depois, o bilhete ainda estava na carteira dele."
+     },
+     {
+      "who": "jose",
+      "en": "One of his officers asked to keep it. That's why we can read it today.",
+      "pt": "Um dos oficiais dele pediu para guardá-lo. É por isso que nós podemos lê-lo hoje."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What does the note tell us about him?",
+     "options": [
+      "He took responsibility before he knew the result",
+      "He loved writing letters",
+      "He was sure that he would win"
+     ],
+     "answer": "He took responsibility before he knew the result",
+     "lang": "en",
+     "why": "A consciência assina antes de saber o resultado."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "jose",
+  "ask": "The other company wants an answer today. What do you think?",
+  "askPt": "A outra empresa quer uma resposta hoje. O que você acha?",
+  "model": "It's a tough call. What is at stake?",
+  "modelPt": "É uma decisão difícil. O que está em jogo?",
+  "accept": [
+   "It's a tough call. What is at stake?",
+   "I would rather sleep on it, sir.",
+   "All things considered, I would say yes.",
+   "What does your conscience say?"
+  ],
+  "turns": [
+   {
+    "ask": "Our name, and the jobs of two hundred families.",
+    "askPt": "O nosso nome e o emprego de duzentas famílias.",
+    "model": "Then the bottom line isn't the price.",
+    "modelPt": "Então, no fim das contas, não se trata do preço.",
+    "accept": [
+     "Then the bottom line isn't the price.",
+     "We stand to lose more than money.",
+     "Let's step back and see the big picture.",
+     "Then there is no turning back."
+    ]
+   },
+   {
+    "ask": "And if I say no, they may speak badly of us.",
+    "askPt": "E, se eu disser não, eles podem falar mal de nós.",
+    "model": "Let them talk. We'll take the high road.",
+    "modelPt": "Deixe que falem. Nós vamos agir com nobreza.",
+    "accept": [
+     "Let them talk. We'll take the high road.",
+     "Follow your conscience, sir.",
+     "If you say no, say it kindly.",
+     "I'll be by your side."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w66",
+ "tips": [
+  "tion",
+  "silent",
+  "schwa"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que assina a decisão antes de saber o resultado.",
+  "presupposition": "Quando muita coisa estiver em jogo, uma centelha pequena vai lhe mostrar o caminho.",
+  "futurePacing": [
+   "Imagine uma sala silenciosa, com a chuva batendo na janela.",
+   "Alguém anda de um lado para o outro e para.",
+   "Perceba que existe, antes de toda palavra grande, um instante em que só a consciência fala."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "O que está em jogo",
+   "objective": "Pesar uma decisão grande.",
+   "intro": "Quando você concluir esta lição, vai saber pôr em inglês cada coisa no seu prato da balança.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "You have to decide something big, and it's eleven o'clock at night. What do you say?",
+     "options": [
+      "Let me sleep on it.",
+      "Let me sleep under it.",
+      "Let me sleep in the meeting."
+     ],
+     "answer": "Let me sleep on it.",
+     "explain": "“Sleep on it” = consultar o travesseiro.",
+     "speak": "Let me sleep on it."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "A competitor is telling lies about your company. How do you take the high road?",
+     "options": [
+      "I answer with the truth, without insults.",
+      "I move to the mountains.",
+      "I tell bigger lies."
+     ],
+     "answer": "I answer with the truth, without insults.",
+     "explain": "“Take the high road” = agir com nobreza.",
+     "speak": "I answer with the truth, without insults."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "A centelha",
+   "objective": "Decidir com a consciência.",
+   "intro": "Quando os números discordarem, uma voz pequena vai falar claro.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "A frase de quem decide",
+     "body": "Pesar: all things considered; what is at stake?\nPrever com modéstia: it might rain; it is likely to rain.\nPrometer com firmeza: we will not lie.\nPrevisão pede “might”. Promessa pede “will”.\nQuem troca um pelo outro promete a chuva e duvida da honra.",
+     "examples": [
+      "s3",
+      "s5",
+      "s8"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "stake",
+     "options": [
+      "stake",
+      "steak",
+      "stick"
+     ],
+     "explain": "“At stake” = em jogo. “Steak” é bife, com o mesmo som!"
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "on",
+     "options": [
+      "on",
+      "at",
+      "under"
+     ],
+     "explain": "“Sleep on it” = consultar o travesseiro."
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "conscience",
+     "options": [
+      "conscience",
+      "conscious",
+      "science"
+     ],
+     "explain": "“Conscience” = consciência moral. “Conscious” é acordado, ciente."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Três da manhã",
+   "objective": "Captar quem fala, o que acontece e por quê.",
+   "intro": "Quando você relaxar e só escutar, vai notar que o sentido chega antes da tradução.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s8"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O trampolim",
+   "objective": "Prever a próxima fala, como numa conversa de verdade.",
+   "intro": "Quando você adivinhar a resposta antes de ela aparecer, vai saber que já pensa em inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Ganhar firmeza na dicção e responder de viva voz.",
+   "intro": "Quando você falar devagar e com calma, vai notar que a clareza vem sozinha.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Conscience” engana o olho: “KÓN-shâns”. O “sci” vira “sh”. Já “conscious” termina em S, sem o N: “KÓN-shâs”.",
+     "tip": "tion"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Bilhete na Carteira",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Which sentence comes from someone who sees the big picture?",
+     "options": [
+      "It costs more today, but it protects our children.",
+      "I don't like the color of this pen.",
+      "I only care about Friday."
+     ],
+     "answer": "It costs more today, but it protects our children.",
+     "explain": "“See the big picture” = ver o todo.",
+     "speak": "It costs more today, but it protects our children."
+    },
+    {
+     "kind": "fill",
+     "ref": "s10",
+     "blank": "road",
+     "options": [
+      "road",
+      "rod",
+      "load"
+     ],
+     "explain": "“Take the high road” = agir com nobreza."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    },
+    {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s10"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

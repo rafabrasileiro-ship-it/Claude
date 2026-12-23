@@ -1,0 +1,767 @@
+{
+ "id": "L120",
+ "number": 120,
+ "origin": "autoral",
+ "title": "Governança",
+ "grammar": "Modais na passiva: must be held; should have been told; should never have been written.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Checks and balances",
+   "pt": "Freios e contrapesos"
+  },
+  {
+   "id": "c2",
+   "en": "Be held accountable",
+   "pt": "Prestar contas"
+  },
+  {
+   "id": "c3",
+   "en": "A conflict of interest",
+   "pt": "Um conflito de interesses"
+  },
+  {
+   "id": "c4",
+   "en": "Behind closed doors",
+   "pt": "A portas fechadas"
+  },
+  {
+   "id": "c5",
+   "en": "Set a precedent",
+   "pt": "Abrir um precedente"
+  },
+  {
+   "id": "c6",
+   "en": "Red tape",
+   "pt": "Burocracia"
+  },
+  {
+   "id": "c7",
+   "en": "The board of directors",
+   "pt": "O conselho de administração"
+  },
+  {
+   "id": "c8",
+   "en": "Turn a blind eye",
+   "pt": "Fazer vista grossa"
+  },
+  {
+   "id": "c9",
+   "en": "Abuse of power",
+   "pt": "Abuso de poder"
+  },
+  {
+   "id": "c10",
+   "en": "By the book",
+   "pt": "Conforme as regras"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "jose",
+   "en": "Even a family company needs checks and balances.",
+   "pt": "Até uma empresa de família precisa de freios e contrapesos."
+  },
+  {
+   "id": "s2",
+   "who": "beatriz",
+   "en": "Everyone here must be held accountable, including me.",
+   "pt": "Todos aqui têm que prestar contas, inclusive eu."
+  },
+  {
+   "id": "s3",
+   "who": "jose",
+   "en": "I can't choose my own cousin. It's a conflict of interest.",
+   "pt": "Eu não posso escolher o meu próprio primo. É um conflito de interesses."
+  },
+  {
+   "id": "s4",
+   "who": "flavia",
+   "en": "Nothing good is decided behind closed doors.",
+   "pt": "Nada de bom se decide a portas fechadas."
+  },
+  {
+   "id": "s5",
+   "who": "beatriz",
+   "en": "If we accept this gift, we will set a precedent.",
+   "pt": "Se aceitarmos este presente, vamos abrir um precedente."
+  },
+  {
+   "id": "s6",
+   "who": "rafael",
+   "en": "Because of the red tape, we needed nine signatures to paint a door.",
+   "pt": "Por causa da burocracia, nós precisamos de nove assinaturas para pintar uma porta."
+  },
+  {
+   "id": "s7",
+   "who": "jose",
+   "en": "The board of directors meets on the first Monday of the month.",
+   "pt": "O conselho de administração se reúne na primeira segunda-feira do mês."
+  },
+  {
+   "id": "s8",
+   "who": "flavia",
+   "en": "A good leader doesn't turn a blind eye to small thefts.",
+   "pt": "Um bom líder não faz vista grossa para pequenos furtos."
+  },
+  {
+   "id": "s9",
+   "who": "rafael",
+   "en": "Where nobody asks questions, abuse of power begins.",
+   "pt": "Onde ninguém faz perguntas, começa o abuso de poder."
+  },
+  {
+   "id": "s10",
+   "who": "jose",
+   "en": "My accountant does everything by the book.",
+   "pt": "O meu contador faz tudo conforme as regras."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O conselho e o chocolate",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "arthur",
+     "en": "The board of directors has found a problem.",
+     "pt": "O conselho de administração encontrou um problema."
+    },
+    {
+     "who": "jose",
+     "en": "What problem, Mr. President?",
+     "pt": "Que problema, senhor presidente?"
+    },
+    {
+     "who": "arthur",
+     "en": "Someone is eating chocolate behind closed doors.",
+     "pt": "Alguém está comendo chocolate a portas fechadas."
+    },
+    {
+     "who": "beatriz",
+     "en": "That person must be held accountable!",
+     "pt": "Essa pessoa tem que prestar contas!"
+    },
+    {
+     "who": "cecilia",
+     "en": "Mommy, there is chocolate on your nose.",
+     "pt": "Mamãe, tem chocolate no seu nariz."
+    },
+    {
+     "who": "beatriz",
+     "en": "I can explain. It was a quality test.",
+     "pt": "Eu posso explicar. Foi um teste de qualidade."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O relógio de ouro",
+  "lines": [
+   {
+    "who": "jose",
+    "en": "A supplier has sent me a gold watch.",
+    "pt": "Um fornecedor me mandou um relógio de ouro."
+   },
+   {
+    "who": "beatriz",
+    "en": "It's beautiful. And what does he want?",
+    "pt": "É lindo. E o que ele quer?"
+   },
+   {
+    "who": "jose",
+    "en": "Nothing, he says. But his contract ends next month.",
+    "pt": "Nada, diz ele. Mas o contrato dele termina no mês que vem."
+   },
+   {
+    "who": "beatriz",
+    "en": "Then it would set a precedent, my love.",
+    "pt": "Então isso abriria um precedente, meu amor."
+   },
+   {
+    "who": "jose",
+    "en": "I know. I sent it back with a chair and a thank-you note.",
+    "pt": "Eu sei. Eu devolvi com uma cadeira e um bilhete de agradecimento."
+   },
+   {
+    "who": "beatriz",
+    "en": "I have always liked your old watch better anyway.",
+    "pt": "De qualquer forma, eu sempre gostei mais do seu relógio velho."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What did the supplier send?",
+    "options": [
+     "A gold watch",
+     "A chair",
+     "A new contract"
+    ],
+    "answer": "A gold watch",
+    "lang": "pt"
+   },
+   {
+    "q": "Why doesn't José keep it?",
+    "options": [
+     "It would set a precedent",
+     "It's too small",
+     "It doesn't work"
+    ],
+    "answer": "It would set a precedent",
+    "lang": "pt"
+   },
+   {
+    "q": "What did José send back with the watch?",
+    "options": [
+     "A chair and a note",
+     "An angry letter",
+     "Some money"
+    ],
+    "answer": "A chair and a note",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Imposto sobre a Luz",
+  "icon": "🪟",
+  "cast": [
+   "flavia",
+   "noah",
+   "rafael"
+  ],
+  "intro": "Inglaterra, 1696. O governo precisa de dinheiro e tem uma ideia: cobrar por janela. Quanto mais janelas, maior o imposto. Parece justo: rico mora em casa grande. Flávia conta a história.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "flavia",
+      "en": "What would you do if every window cost you money?",
+      "pt": "O que você faria se cada janela lhe custasse dinheiro?"
+     },
+     {
+      "who": "noah",
+      "en": "I would have only one window!",
+      "pt": "Eu teria uma janela só!"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que você acha que as pessoas fizeram?",
+     "options": [
+      "Fecharam as janelas com tijolos",
+      "Compraram mais janelas",
+      "Mudaram de planeta"
+     ],
+     "answer": "Fecharam as janelas com tijolos",
+     "lang": "pt",
+     "why": "Ainda hoje se veem, em velhas casas inglesas, janelas de tijolo."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "rafael",
+      "en": "In some cities, poor families lived in dark rooms with no fresh air.",
+      "pt": "Em algumas cidades, famílias pobres moravam em quartos escuros, sem ar fresco."
+     },
+     {
+      "who": "flavia",
+      "en": "And without light and air, people got sick.",
+      "pt": "E, sem luz e sem ar, as pessoas adoeciam."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What was the unexpected result of the law?",
+     "options": [
+      "People lived in the dark and got sick",
+      "Everybody got rich",
+      "Houses became bigger"
+     ],
+     "answer": "People lived in the dark and got sick",
+     "lang": "en",
+     "why": "Ninguém quis adoecer os pobres. A lei fez isso sozinha."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "noah",
+      "en": "Did nobody tell the king?",
+      "pt": "Ninguém contou ao rei?"
+     },
+     {
+      "who": "rafael",
+      "en": "Doctors did, and writers did. It took more than a hundred and fifty years.",
+      "pt": "Os médicos contaram, os escritores contaram. Levou mais de cento e cinquenta anos."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete: “That law should never have ___ written.”",
+     "options": [
+      "been",
+      "be",
+      "being"
+     ],
+     "answer": "been",
+     "lang": "en",
+     "why": "“Should never have been” + particípio = nunca deveria ter sido."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "flavia",
+      "en": "In 1851, the tax ended, and people began to open their walls.",
+      "pt": "Em 1851, o imposto acabou, e as pessoas começaram a abrir as paredes."
+     },
+     {
+      "who": "noah",
+      "en": "And the sun came in for free!",
+      "pt": "E o sol entrou de graça!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What does this story teach us about laws?",
+     "options": [
+      "Good intentions are not enough",
+      "Windows are dangerous",
+      "Taxes make houses beautiful"
+     ],
+     "answer": "Good intentions are not enough",
+     "lang": "en",
+     "why": "Leis ruins são o pior tipo de tirania: quem as sofre nem sempre sabe de onde vem o escuro."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "jose",
+  "ask": "My cousin wants a job here, and I'm the boss. What should I do?",
+  "askPt": "O meu primo quer um emprego aqui, e eu sou o chefe. O que eu deveria fazer?",
+  "model": "It could be a conflict of interest, sir.",
+  "modelPt": "Pode ser um conflito de interesses, senhor.",
+  "accept": [
+   "It could be a conflict of interest, sir.",
+   "Let the board decide, not you.",
+   "Do everything by the book.",
+   "Treat him like everyone else."
+  ],
+  "turns": [
+   {
+    "ask": "But nobody would say anything to me!",
+    "askPt": "Mas ninguém me diria nada!",
+    "model": "That's exactly the problem.",
+    "modelPt": "É exatamente esse o problema.",
+    "accept": [
+     "That's exactly the problem.",
+     "They would turn a blind eye, sir.",
+     "It would set a precedent.",
+     "Even the boss must be held accountable."
+    ]
+   },
+   {
+    "ask": "You are right. So what is the first step?",
+    "askPt": "Você tem razão. Então qual é o primeiro passo?",
+    "model": "Announce the job to everyone.",
+    "modelPt": "Anuncie a vaga a todos.",
+    "accept": [
+     "Announce the job to everyone.",
+     "Tell the board of directors.",
+     "Ask someone else to interview him.",
+     "Put the rules on the wall."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w67",
+ "tips": [
+  "z_between",
+  "final_consonant",
+  "schwa"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que presta contas mesmo quando ninguém pergunta.",
+  "presupposition": "Quando alguém propuser uma regra nova, você vai pensar em quem ficaria no escuro.",
+  "futurePacing": [
+   "Imagine um quarto escuro, com uma janela de tijolos.",
+   "Alguém tira o primeiro tijolo.",
+   "Perceba a forma exata da luz."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Prestar contas",
+   "objective": "Falar de poder com limites.",
+   "intro": "Quando você concluir esta lição, vai saber fazer em inglês a pergunta que protege uma empresa.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "The boss wants the company to buy land from his own brother. What should the board talk about first?",
+     "options": [
+      "The conflict of interest",
+      "The color of the grass",
+      "The brother's birthday"
+     ],
+     "answer": "The conflict of interest",
+     "explain": "“A conflict of interest” = um conflito de interesses.",
+     "speak": "The conflict of interest"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "A worker sees money disappear every week and says nothing. What is he doing?",
+     "options": [
+      "He is turning a blind eye.",
+      "He is doing it by the book.",
+      "He is cutting the red tape."
+     ],
+     "answer": "He is turning a blind eye.",
+     "explain": "“Turn a blind eye” = fazer vista grossa.",
+     "speak": "He is turning a blind eye."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "A portas abertas",
+   "objective": "Falar de regras claras e de exceções.",
+   "intro": "Quando alguém pedir uma exceção, você vai enxergar o precedente.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "O dever na voz passiva",
+     "body": "must be + particípio: The money must be counted twice.\nshould have been = deveria ter sido: You should have been told.\nshould never have been = nunca deveria ter sido: It should never have been written.\n“Mistakes were made” esconde quem errou. “I made a mistake” presta contas.",
+     "examples": [
+      "s2",
+      "s5",
+      "s6"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "accountable",
+     "options": [
+      "accountable",
+      "countable",
+      "accounting"
+     ],
+     "explain": "“Be held accountable” = prestar contas."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "precedent",
+     "options": [
+      "precedent",
+      "president",
+      "present"
+     ],
+     "explain": "“Set a precedent” = abrir um precedente. “President” é presidente!"
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "tape",
+     "options": [
+      "tape",
+      "tip",
+      "type"
+     ],
+     "explain": "“Red tape” = burocracia: a fita vermelha que amarrava os processos."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O relógio de ouro",
+   "objective": "Entender uma conversa inteira só pelo ouvido.",
+   "intro": "Quando você ouvir a conversa pela segunda vez, vai entender muito mais do que imagina.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O conselho e o chocolate",
+   "objective": "Acompanhar o diálogo e responder no momento certo.",
+   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Falar com clareza, palavra por palavra, e conversar em inglês.",
+   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Precedent” tem som de S no meio; “president” tem som de Z. Ponha a mão na garganta: só o Z vibra.",
+     "tip": "z_between"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Imposto sobre a Luz",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Which company is safer?",
+     "options": [
+      "The one where even the owner answers questions",
+      "The one where nobody asks anything",
+      "The one with the tallest building"
+     ],
+     "answer": "The one where even the owner answers questions",
+     "explain": "Freios e contrapesos protegem também quem manda.",
+     "speak": "The one where even the owner answers questions"
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "eye",
+     "options": [
+      "eye",
+      "ear",
+      "arm"
+     ],
+     "explain": "“Turn a blind eye” = fazer vista grossa."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s9"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s7"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

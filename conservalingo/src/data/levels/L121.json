@@ -1,0 +1,767 @@
+{
+ "id": "L121",
+ "number": 121,
+ "origin": "autoral",
+ "title": "Expressões Idiomáticas Cultas",
+ "grammar": "Expressões fixas: a ordem não muda, as palavras não se trocam e o sentido não é literal.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "An ounce of prevention",
+   "pt": "Um grama de prevenção"
+  },
+  {
+   "id": "c2",
+   "en": "A blessing in disguise",
+   "pt": "Uma bênção disfarçada"
+  },
+  {
+   "id": "c3",
+   "en": "The tip of the iceberg",
+   "pt": "A ponta do iceberg"
+  },
+  {
+   "id": "c4",
+   "en": "Bite off more than you can chew",
+   "pt": "Dar o passo maior que a perna"
+  },
+  {
+   "id": "c5",
+   "en": "Cross that bridge when we come to it",
+   "pt": "Pensar nisso quando chegar a hora"
+  },
+  {
+   "id": "c6",
+   "en": "Burn the midnight oil",
+   "pt": "Virar a noite trabalhando"
+  },
+  {
+   "id": "c7",
+   "en": "Kill two birds with one stone",
+   "pt": "Matar dois coelhos com uma cajadada só"
+  },
+  {
+   "id": "c8",
+   "en": "Let sleeping dogs lie",
+   "pt": "Não mexer no que está quieto"
+  },
+  {
+   "id": "c9",
+   "en": "Once in a blue moon",
+   "pt": "Uma vez na vida, outra na morte"
+  },
+  {
+   "id": "c10",
+   "en": "Leave no stone unturned",
+   "pt": "Procurar por toda parte"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "flavia",
+   "en": "We check the truck every Friday. It's an ounce of prevention.",
+   "pt": "Nós revisamos o caminhão toda sexta. É um grama de prevenção."
+  },
+  {
+   "id": "s2",
+   "who": "beatriz",
+   "en": "Losing that client was a blessing in disguise.",
+   "pt": "Perder aquele cliente foi uma bênção disfarçada."
+  },
+  {
+   "id": "s3",
+   "who": "jose",
+   "en": "The broken window is only the tip of the iceberg.",
+   "pt": "A janela quebrada é só a ponta do iceberg."
+  },
+  {
+   "id": "s4",
+   "who": "rafael",
+   "en": "Start with one field. Don't bite off more than you can chew.",
+   "pt": "Comece com um campo só. Não dê o passo maior que a perna."
+  },
+  {
+   "id": "s5",
+   "who": "flavia",
+   "en": "What if it snows in June? We'll cross that bridge when we come to it.",
+   "pt": "E se nevar em junho? Vamos pensar nisso quando chegar a hora."
+  },
+  {
+   "id": "s6",
+   "who": "beatriz",
+   "en": "I had to burn the midnight oil to finish the drawings.",
+   "pt": "Eu tive que virar a noite trabalhando para terminar os desenhos."
+  },
+  {
+   "id": "s7",
+   "who": "jose",
+   "en": "If we walk to the store, we kill two birds with one stone.",
+   "pt": "Se formos a pé até a loja, matamos dois coelhos com uma cajadada só."
+  },
+  {
+   "id": "s8",
+   "who": "rafael",
+   "en": "The brothers are friends again, so let sleeping dogs lie.",
+   "pt": "Os irmãos voltaram a ser amigos, então não mexa no que está quieto."
+  },
+  {
+   "id": "s9",
+   "who": "beatriz",
+   "en": "My husband cooks once in a blue moon.",
+   "pt": "O meu marido cozinha uma vez na vida, outra na morte."
+  },
+  {
+   "id": "s10",
+   "who": "flavia",
+   "en": "We will leave no stone unturned until we find the problem.",
+   "pt": "Nós vamos procurar por toda parte até achar o problema."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O cachorro no sofá",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "noah",
+     "en": "Mom, why did you and Dad argue about the sofa?",
+     "pt": "Mamãe, por que a senhora e o papai discutiram por causa do sofá?"
+    },
+    {
+     "who": "flavia",
+     "en": "Let sleeping dogs lie, Noah.",
+     "pt": "Não mexa no que está quieto, Noah."
+    },
+    {
+     "who": "noah",
+     "en": "But the dog is the one who is sleeping, right there, on the sofa!",
+     "pt": "Mas quem está quieto é o cachorro, dormindo bem ali, no sofá!"
+    },
+    {
+     "who": "rafael",
+     "en": "That's exactly why we argued, son.",
+     "pt": "Foi exatamente por isso que nós discutimos, filho."
+    },
+    {
+     "who": "antonella",
+     "en": "Be quiet! The dog is sleeping!",
+     "pt": "Silêncio! O cachorro está dormindo!"
+    },
+    {
+     "who": "flavia",
+     "en": "Once in a blue moon, she is right.",
+     "pt": "Uma vez na vida, outra na morte, ela tem razão."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O táxi atrasado",
+  "lines": [
+   {
+    "who": "jose",
+    "en": "The taxi was late, and I missed my flight. I was furious.",
+    "pt": "O táxi atrasou, e eu perdi o voo. Fiquei furioso."
+   },
+   {
+    "who": "beatriz",
+    "en": "And then what happened?",
+    "pt": "E depois, o que aconteceu?"
+   },
+   {
+    "who": "jose",
+    "en": "I sat down next to a man who was drawing chairs on a napkin.",
+    "pt": "Eu me sentei ao lado de um homem que desenhava cadeiras num guardanapo."
+   },
+   {
+    "who": "beatriz",
+    "en": "Don't tell me that you talked about chairs for four hours!",
+    "pt": "Não me diga que vocês falaram de cadeiras por quatro horas!"
+   },
+   {
+    "who": "jose",
+    "en": "Five. He is coming to work with us in March.",
+    "pt": "Cinco. Ele vem trabalhar conosco em março."
+   },
+   {
+    "who": "beatriz",
+    "en": "So that late taxi was a blessing in disguise!",
+    "pt": "Então aquele táxi atrasado foi uma bênção disfarçada!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What did José miss?",
+    "options": [
+     "His flight",
+     "His own wedding",
+     "His train stop"
+    ],
+    "answer": "His flight",
+    "lang": "pt"
+   },
+   {
+    "q": "What was the man drawing?",
+    "options": [
+     "Chairs",
+     "Airplanes",
+     "His family"
+    ],
+    "answer": "Chairs",
+    "lang": "pt"
+   },
+   {
+    "q": "How long did they talk?",
+    "options": [
+     "Five hours",
+     "Four hours",
+     "Ten minutes"
+    ],
+    "answer": "Five hours",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "A Estátua do Besouro",
+  "icon": "🐞",
+  "cast": [
+   "rafael",
+   "noah",
+   "flavia"
+  ],
+  "intro": "Enterprise, Alabama, começo do século vinte. A cidade vive de uma coisa só: algodão. Então chega um besouro menor do que uma unha, e chega com fome. Rafael conta a história.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "rafael",
+      "en": "Year after year, the insect ate the cotton before the farmers could pick it.",
+      "pt": "Ano após ano, o inseto comia o algodão antes que os agricultores pudessem colher."
+     },
+     {
+      "who": "noah",
+      "en": "What did the farmers do, Dad?",
+      "pt": "O que os agricultores fizeram, papai?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What was the problem in that town?",
+     "options": [
+      "An insect was eating the cotton",
+      "A river took the houses",
+      "The farmers were lazy"
+     ],
+     "answer": "An insect was eating the cotton",
+     "lang": "en",
+     "why": "Sem algodão, não havia dinheiro nem para a semente."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "flavia",
+      "en": "Some of them wanted to leave. But others planted something new: peanuts.",
+      "pt": "Alguns queriam ir embora. Mas outros plantaram algo novo: amendoim."
+     },
+     {
+      "who": "rafael",
+      "en": "And the insect didn't like peanuts.",
+      "pt": "E o besouro não gostava de amendoim."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que você acha que aconteceu depois?",
+     "options": [
+      "A cidade ganhou mais dinheiro do que nunca",
+      "O besouro aprendeu a gostar",
+      "Todos voltaram ao algodão"
+     ],
+     "answer": "A cidade ganhou mais dinheiro do que nunca",
+     "lang": "pt",
+     "why": "Quem tinha perdido tudo com uma planta prosperou com outra."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "noah",
+      "en": "So the insect helped them!",
+      "pt": "Então o besouro ajudou!"
+     },
+     {
+      "who": "flavia",
+      "en": "Yes. It was a blessing in disguise, with six legs.",
+      "pt": "Ajudou. Foi uma bênção disfarçada, com seis patas."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete: “They had put all their ___ in one basket.”",
+     "options": [
+      "eggs",
+      "legs",
+      "bags"
+     ],
+     "answer": "eggs",
+     "lang": "en",
+     "why": "“Put all your eggs in one basket” = pôr todos os ovos na mesma cesta."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "rafael",
+      "en": "In 1919, the town built a monument to say thank you.",
+      "pt": "Em 1919, a cidade ergueu um monumento para agradecer."
+     },
+     {
+      "who": "noah",
+      "en": "To the man with the peanuts?",
+      "pt": "Ao homem do amendoim?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Who was the monument for?",
+     "options": [
+      "The insect",
+      "The mayor",
+      "The peanut"
+     ],
+     "answer": "The insect",
+     "lang": "en",
+     "why": "Hoje, no meio da praça, uma dama de vestido branco ergue bem alto um besouro gigante."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "beatriz",
+  "ask": "Our biggest client has just left us. What do we do now?",
+  "askPt": "O nosso maior cliente acabou de nos deixar. O que fazemos agora?",
+  "model": "Maybe it's a blessing in disguise.",
+  "modelPt": "Talvez seja uma bênção disfarçada.",
+  "accept": [
+   "Maybe it's a blessing in disguise.",
+   "We leave no stone unturned, ma'am.",
+   "We had all our eggs in one basket.",
+   "Let's call the smaller clients today."
+  ],
+  "turns": [
+   {
+    "ask": "I hope so! And if the others leave, too?",
+    "askPt": "Tomara! E se os outros saírem também?",
+    "model": "We'll cross that bridge when we come to it.",
+    "modelPt": "Vamos pensar nisso quando chegar a hora.",
+    "accept": [
+     "We'll cross that bridge when we come to it.",
+     "Then we'll plant something new.",
+     "An ounce of prevention: let's visit them all.",
+     "They won't. They trust us."
+    ]
+   },
+   {
+    "ask": "Good. When do we start?",
+    "askPt": "Muito bem. Quando começamos?",
+    "model": "Tonight. I'm ready to burn the midnight oil.",
+    "modelPt": "Hoje à noite. Eu estou pronto para virar a noite.",
+    "accept": [
+     "Tonight. I'm ready to burn the midnight oil.",
+     "Tomorrow. Let's not bite off more than we can chew.",
+     "Right now, with two phone calls.",
+     "First, coffee. Then the list."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w138",
+ "tips": [
+  "final_consonant",
+  "short_i",
+  "s_cluster"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que procura o presente dentro do problema.",
+  "presupposition": "Quando um plano cair por terra, você vai se perguntar que semente nova cabe ali.",
+  "futurePacing": [
+   "Imagine uma praça, uma fonte e uma estátua estranha.",
+   "As pessoas passam e sorriem para ela.",
+   "Lembre-se do seu besouro, e do que você plantou depois."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "A ponta do iceberg",
+   "objective": "Reconhecer imagens que todo americano usa.",
+   "intro": "Quando você concluir esta lição, vai entender o que a frase quer dizer, e não só o que ela diz.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "You missed the bus, and that's how you met your wife. What was the late bus?",
+     "options": [
+      "A blessing in disguise",
+      "The tip of the iceberg",
+      "A deal breaker"
+     ],
+     "answer": "A blessing in disguise",
+     "explain": "“A blessing in disguise” = uma bênção disfarçada.",
+     "speak": "A blessing in disguise"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "You visit your grandmother and buy bread on the way. What have you done?",
+     "options": [
+      "I have killed two birds with one stone.",
+      "I have let sleeping dogs lie.",
+      "I have burned the midnight oil."
+     ],
+     "answer": "I have killed two birds with one stone.",
+     "explain": "Um caminho, duas tarefas.",
+     "speak": "I have killed two birds with one stone."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Uma bênção disfarçada",
+   "objective": "Usar a expressão certa na hora certa.",
+   "intro": "Quando algo der errado, uma pergunta curiosa vai aparecer: “Is this a blessing in disguise?”",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Não traduza, reconheça",
+     "body": "A expressão é um bloco só: a ordem não muda.\nEm inglês são dois pássaros; em português, dois coelhos.\n“Blue moon” é uma lua rara, a segunda cheia no mesmo mês.\n“Let sleeping dogs lie”: lie, aqui, = ficar deitado.\nUma expressão por conversa tempera. Três juntas cansam.",
+     "examples": [
+      "s2",
+      "s4",
+      "s6"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "disguise",
+     "options": [
+      "disguise",
+      "surprise",
+      "disease"
+     ],
+     "explain": "“In disguise” = disfarçada. “Disease” é doença."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "chew",
+     "options": [
+      "chew",
+      "choose",
+      "shoe"
+     ],
+     "explain": "“More than you can chew” = mais do que você consegue mastigar."
+    },
+    {
+     "kind": "fill",
+     "ref": "s6",
+     "blank": "oil",
+     "options": [
+      "oil",
+      "owl",
+      "all"
+     ],
+     "explain": "“Burn the midnight oil”: queimar o óleo da lamparina à meia-noite."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O táxi atrasado",
+   "objective": "Captar quem fala, o que acontece e por quê.",
+   "intro": "Quando você relaxar e só escutar, vai notar que o sentido chega antes da tradução.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O cachorro no sofá",
+   "objective": "Prever a próxima fala, como numa conversa de verdade.",
+   "intro": "Quando você adivinhar a resposta antes de ela aparecer, vai saber que já pensa em inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Ganhar firmeza na dicção e responder de viva voz.",
+   "intro": "Quando você falar devagar e com calma, vai notar que a clareza vem sozinha.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Ounce” termina num S seco: “áuns”. Se aparecer um “i” no fim, a palavra ganha uma sílaba que não existe.",
+     "tip": "final_consonant"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "speak",
+     "ref": "s7"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "A Estátua do Besouro",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "A friend is worried today about a problem that may never come. What do you say?",
+     "options": [
+      "Let's cross that bridge when we come to it.",
+      "Let's burn that bridge tonight.",
+      "Let's build a bridge over the sofa."
+     ],
+     "answer": "Let's cross that bridge when we come to it.",
+     "explain": "Cada ponte na sua hora.",
+     "speak": "Let's cross that bridge when we come to it."
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "moon",
+     "options": [
+      "moon",
+      "month",
+      "mood"
+     ],
+     "explain": "“Once in a blue moon” = bem raramente."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    },
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s7"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,772 @@
+{
+ "id": "L108",
+ "number": 108,
+ "origin": "autoral",
+ "title": "Textos Sapienciais",
+ "grammar": "Palavras sem fronteira: whatever, whoever, wherever, however + adjetivo.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Whatever happens",
+   "pt": "Aconteça o que acontecer"
+  },
+  {
+   "id": "c2",
+   "en": "Whoever you are",
+   "pt": "Seja você quem for"
+  },
+  {
+   "id": "c3",
+   "en": "Wherever you go",
+   "pt": "Aonde quer que você vá"
+  },
+  {
+   "id": "c4",
+   "en": "However hard it may be",
+   "pt": "Por mais difícil que seja"
+  },
+  {
+   "id": "c5",
+   "en": "With all your might",
+   "pt": "Com toda a sua força"
+  },
+  {
+   "id": "c6",
+   "en": "Two are better than one",
+   "pt": "Melhor é serem dois do que um"
+  },
+  {
+   "id": "c7",
+   "en": "Expect nothing in return",
+   "pt": "Não esperar nada em troca"
+  },
+  {
+   "id": "c8",
+   "en": "Paid in full",
+   "pt": "Pago por completo"
+  },
+  {
+   "id": "c9",
+   "en": "Nothing new under the sun",
+   "pt": "Nada de novo debaixo do sol"
+  },
+  {
+   "id": "c10",
+   "en": "Chase after the wind",
+   "pt": "Correr atrás do vento"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "clara",
+   "en": "Whatever happens, we'll be here for you.",
+   "pt": "Aconteça o que acontecer, nós estaremos aqui para você."
+  },
+  {
+   "id": "s2",
+   "who": "beto",
+   "en": "Whoever you are, there is a chair for you at this table.",
+   "pt": "Seja você quem for, há uma cadeira para você nesta mesa."
+  },
+  {
+   "id": "s3",
+   "who": "clara",
+   "en": "Take your good manners with you wherever you go.",
+   "pt": "Leve as suas boas maneiras aonde quer que você vá."
+  },
+  {
+   "id": "s4",
+   "who": "beto",
+   "en": "However hard it may be, tell your father the truth.",
+   "pt": "Por mais difícil que seja, diga a verdade ao seu pai."
+  },
+  {
+   "id": "s5",
+   "who": "beto",
+   "en": "Whatever you do, do it with all your might.",
+   "pt": "O que quer que você faça, faça com toda a sua força."
+  },
+  {
+   "id": "s6",
+   "who": "clara",
+   "en": "Two are better than one, especially when one of them falls.",
+   "pt": "Melhor é serem dois do que um, principalmente quando um deles cai."
+  },
+  {
+   "id": "s7",
+   "who": "clara",
+   "en": "Give with joy, and expect nothing in return.",
+   "pt": "Dê com alegria e não espere nada em troca."
+  },
+  {
+   "id": "s8",
+   "who": "beto",
+   "en": "The bill came back with three words on it: “paid in full.”",
+   "pt": "A conta voltou com três palavras escritas: “pago por completo”."
+  },
+  {
+   "id": "s9",
+   "who": "beto",
+   "en": "Phones change, but there is nothing new under the sun.",
+   "pt": "Os telefones mudam, mas não há nada de novo debaixo do sol."
+  },
+  {
+   "id": "s10",
+   "who": "beto",
+   "en": "If you live for applause, you chase after the wind.",
+   "pt": "Se você vive para o aplauso, corre atrás do vento."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Pão sobre as águas",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "gael",
+     "en": "Dad, the Bible says, “Cast your bread on the waters.”",
+     "pt": "Papai, a Bíblia diz: “Lance o seu pão sobre as águas.”"
+    },
+    {
+     "who": "beto",
+     "en": "Yes, and after many days, you will find it again.",
+     "pt": "Sim, e depois de muitos dias você o encontrará de novo."
+    },
+    {
+     "who": "gael",
+     "en": "It took one minute, and it came back with fifteen ducks!",
+     "pt": "Levou um minuto, e ele voltou com quinze patos!"
+    },
+    {
+     "who": "laura",
+     "en": "No, ducks! This sandwich is mine!",
+     "pt": "Não, patos! Este sanduíche é meu!"
+    },
+    {
+     "who": "clara",
+     "en": "Run, Laura!",
+     "pt": "Corra, Laura!"
+    },
+    {
+     "who": "beto",
+     "en": "Ducks love bread. There is nothing new under the sun.",
+     "pt": "Patos adoram pão. Não há nada de novo debaixo do sol."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "Doze assinaturas",
+  "lines": [
+   {
+    "who": "beto",
+    "en": "A package came today, and there was no name on it.",
+    "pt": "Chegou um pacote hoje, e não havia nome nenhum nele."
+   },
+   {
+    "who": "clara",
+    "en": "What was inside?",
+    "pt": "O que tinha dentro?"
+   },
+   {
+    "who": "beto",
+    "en": "A book that I lent to a student twenty years ago.",
+    "pt": "Um livro que eu emprestei a um aluno vinte anos atrás."
+   },
+   {
+    "who": "clara",
+    "en": "He has finally returned it!",
+    "pt": "Ele finalmente devolveu!"
+   },
+   {
+    "who": "beto",
+    "en": "Not only that. Twelve people have signed the last page.",
+    "pt": "Não só isso. Doze pessoas assinaram a última página."
+   },
+   {
+    "who": "clara",
+    "en": "So your book has been working all these years.",
+    "pt": "Então o seu livro trabalhou todos esses anos."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What was in the package?",
+    "options": [
+     "A book",
+     "A bill",
+     "Twelve letters"
+    ],
+    "answer": "A book",
+    "lang": "pt"
+   },
+   {
+    "q": "How long ago did Beto lend it?",
+    "options": [
+     "Twenty years ago",
+     "Twelve years ago",
+     "Two years ago"
+    ],
+    "answer": "Twenty years ago",
+    "lang": "pt"
+   },
+   {
+    "q": "What was on the last page?",
+    "options": [
+     "Twelve names",
+     "A map",
+     "Some money"
+    ],
+    "answer": "Twelve names",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "Um Copo de Leite",
+  "icon": "🥛",
+  "cast": [
+   "clara",
+   "gael",
+   "beto"
+  ],
+  "intro": "Estados Unidos, fim do século dezenove. Um estudante de medicina atravessa o campo a pé. Clara conta uma história verdadeira que foi ganhando enfeites de hospital em hospital.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "clara",
+      "en": "He knocked on the door of a farmhouse and asked for a glass of water.",
+      "pt": "Ele bateu à porta de uma casa de fazenda e pediu um copo de água."
+     },
+     {
+      "who": "gael",
+      "en": "Only water? He must have been hungry, too!",
+      "pt": "Só água? Ele devia estar com fome também!"
+     },
+     {
+      "who": "clara",
+      "en": "The girl at the door saw that. So she brought him a big glass of milk.",
+      "pt": "A moça da porta percebeu. Então ela trouxe para ele um copo enorme de leite."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why did she bring him milk?",
+     "options": [
+      "She saw that he was hungry",
+      "There was no water in the house",
+      "She wanted to sell it"
+     ],
+     "answer": "She saw that he was hungry",
+     "lang": "en",
+     "why": "Ele quis pagar. Ela não aceitou."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "Years later, that girl got sick, and she went to a big hospital.",
+      "pt": "Anos depois, aquela moça ficou doente e foi para um grande hospital."
+     },
+     {
+      "who": "clara",
+      "en": "The doctor who came in was already famous. His name was Howard Kelly.",
+      "pt": "O médico que entrou já era famoso. O nome dele era Howard Kelly."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Quem você acha que era o doutor Kelly?",
+     "options": [
+      "O rapaz do copo de leite",
+      "O irmão dela",
+      "O dono da fazenda"
+     ],
+     "answer": "O rapaz do copo de leite",
+     "lang": "pt",
+     "why": "Ele a reconheceu. Ela, a ele, não."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "clara",
+      "en": "He took care of her with all his might, and she got well.",
+      "pt": "Ele cuidou dela com toda a sua força, e ela ficou boa."
+     },
+     {
+      "who": "gael",
+      "en": "Oh, no! And then came the bill!",
+      "pt": "Ah, não! E aí veio a conta!"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Ela abriu o envelope com medo. No pé da página, dizem, estava escrito: “Paid in ___ with one glass of milk.”",
+     "options": [
+      "full",
+      "fall",
+      "fool"
+     ],
+     "answer": "full",
+     "lang": "en",
+     "why": "“Paid in full” = pago por completo."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "She had expected nothing in return. That's why it was so beautiful.",
+      "pt": "Ela não tinha esperado nada em troca. Por isso foi tão bonito."
+     },
+     {
+      "who": "gael",
+      "en": "Mom, the mailman looks thirsty!",
+      "pt": "Mamãe, o carteiro parece estar com sede!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What is Gael going to do?",
+     "options": [
+      "Offer the mailman something to drink",
+      "Ask the mailman for money",
+      "Hide behind the door"
+     ],
+     "answer": "Offer the mailman something to drink",
+     "lang": "en",
+     "why": "Lance o seu pão sobre as águas. Ou o seu leite."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "clara",
+  "ask": "You helped us all day yesterday, and you didn't let me pay!",
+  "askPt": "Você nos ajudou o dia todo ontem e não me deixou pagar!",
+  "model": "That's all right. I expect nothing in return.",
+  "modelPt": "Tudo bem. Eu não espero nada em troca.",
+  "accept": [
+   "That's all right. I expect nothing in return.",
+   "Two are better than one, ma'am.",
+   "You would do the same for me.",
+   "It was a pleasure, doctor."
+  ],
+  "turns": [
+   {
+    "ask": "At least let me bring you some soup. How is your family?",
+    "askPt": "Deixe-me ao menos lhe levar uma sopa. Como vai a sua família?",
+    "model": "My mother is sick, but we have hope.",
+    "modelPt": "A minha mãe está doente, mas temos esperança.",
+    "accept": [
+     "My mother is sick, but we have hope.",
+     "Everyone is fine, thank God.",
+     "It has been a hard month.",
+     "We are praying for a new job."
+    ]
+   },
+   {
+    "ask": "Whatever happens, call me. Will you promise?",
+    "askPt": "Aconteça o que acontecer, ligue para mim. Você promete?",
+    "model": "I promise. However hard it may be, I'll call you.",
+    "modelPt": "Prometo. Por mais difícil que seja, eu ligo.",
+    "accept": [
+     "I promise. However hard it may be, I'll call you.",
+     "Thank you, doctor. I will.",
+     "Wherever you go, kindness goes with you.",
+     "I promise, whatever happens."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w130",
+ "tips": [
+  "silent",
+  "w_sound",
+  "th_voiced"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que dá e segue o seu caminho, sem olhar para trás.",
+  "presupposition": "Quando fizer um bem em segredo, você vai se lembrar de um copo de leite.",
+  "futurePacing": [
+   "Imagine um pedaço de pão boiando num rio largo.",
+   "Ele faz a curva e some.",
+   "Perceba que o rio também sabe o caminho de volta."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Aconteça o que acontecer",
+   "objective": "Prometer presença em qualquer circunstância.",
+   "intro": "Quando você concluir esta lição, vai saber dizer em inglês: “Estou aqui, haja o que houver.”",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Your friend is going through a hard time. Which sentence gives him strength?",
+     "options": [
+      "Whatever happens, I'm by your side.",
+      "Whoever happens, I'm very busy.",
+      "However you are, goodbye."
+     ],
+     "answer": "Whatever happens, I'm by your side.",
+     "explain": "“Whatever happens” = aconteça o que acontecer.",
+     "speak": "Whatever happens, I'm by your side."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "You helped a stranger and didn't want anything back. What did you do?",
+     "options": [
+      "I gave and expected nothing in return.",
+      "I chased after the wind.",
+      "I sent him a very big bill."
+     ],
+     "answer": "I gave and expected nothing in return.",
+     "explain": "“Expect nothing in return” = não esperar nada em troca.",
+     "speak": "I gave and expected nothing in return."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Nada em troca",
+   "objective": "Falar de generosidade e de tempo.",
+   "intro": "Quando fizer um favor, uma paz antiga vai fazer companhia a você.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Palavras sem fronteira",
+     "body": "whatever = o que quer que; whoever = quem quer que; wherever = aonde quer que; whenever = sempre que.\nhowever + adjetivo = por mais que: however hard it may be.\nNa poesia sapiencial: a time to weep, a time to laugh. “To” + verbo diz para que serve cada hora.",
+     "examples": [
+      "s4",
+      "s7",
+      "s3"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "However",
+     "options": [
+      "However",
+      "Whoever",
+      "Whatever"
+     ],
+     "explain": "“However” + adjetivo: “however hard” = por mais difícil."
+    },
+    {
+     "kind": "fill",
+     "ref": "s7",
+     "blank": "return",
+     "options": [
+      "return",
+      "retire",
+      "report"
+     ],
+     "explain": "“In return” = em troca."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "wherever",
+     "options": [
+      "wherever",
+      "whoever",
+      "whatever"
+     ],
+     "explain": "Lugar: “wherever” = aonde quer que."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "Doze assinaturas",
+   "objective": "Entender uma conversa inteira só pelo ouvido.",
+   "intro": "Quando você ouvir a conversa pela segunda vez, vai entender muito mais do que imagina.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s3"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Pão sobre as águas",
+   "objective": "Acompanhar o diálogo e responder no momento certo.",
+   "intro": "Quando você acompanhar a conversa palavra por palavra, vai sentir o ritmo natural do inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Falar com clareza, palavra por palavra, e conversar em inglês.",
+   "intro": "Quando você ouvir a sua própria voz, vai perceber o quanto a sua pronúncia já melhorou.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Whoever” tem o W mudo: “ru-É-vâr”. Em “wherever” é o contrário: ouve-se o W, e o H desaparece.",
+     "tip": "silent"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "Um Copo de Leite",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Why are two better than one, according to the old book?",
+     "options": [
+      "If one falls, the other helps him up.",
+      "Two people eat less than one.",
+      "It's impossible to work alone."
+     ],
+     "answer": "If one falls, the other helps him up.",
+     "explain": "Eclesiastes 4: se um cair, o outro levanta o companheiro.",
+     "speak": "If one falls, the other helps him up."
+    },
+    {
+     "kind": "fill",
+     "ref": "s10",
+     "blank": "after",
+     "options": [
+      "after",
+      "before",
+      "under"
+     ],
+     "explain": "“Chase after the wind” = correr atrás do vento."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    },
+    {
+     "kind": "bank",
+     "ref": "s8",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

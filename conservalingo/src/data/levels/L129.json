@@ -1,0 +1,772 @@
+{
+ "id": "L129",
+ "number": 129,
+ "origin": "autoral",
+ "title": "O Legado da Família",
+ "grammar": "Falar do que fica: will be remembered; so that they may live; revisão dos verbos de duas partes.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Leave a legacy",
+   "pt": "Deixar um legado"
+  },
+  {
+   "id": "c2",
+   "en": "Follow in his footsteps",
+   "pt": "Seguir os passos dele"
+  },
+  {
+   "id": "c3",
+   "en": "Pass the torch",
+   "pt": "Passar a tocha"
+  },
+  {
+   "id": "c4",
+   "en": "Take after",
+   "pt": "Puxar a, parecer-se com"
+  },
+  {
+   "id": "c5",
+   "en": "Live up to",
+   "pt": "Estar à altura de"
+  },
+  {
+   "id": "c6",
+   "en": "In memory of",
+   "pt": "Em memória de"
+  },
+  {
+   "id": "c7",
+   "en": "Cherish",
+   "pt": "Guardar com carinho"
+  },
+  {
+   "id": "c8",
+   "en": "Long after I'm gone",
+   "pt": "Muito depois de eu partir"
+  },
+  {
+   "id": "c9",
+   "en": "Our children's children",
+   "pt": "Os filhos dos nossos filhos"
+  },
+  {
+   "id": "c10",
+   "en": "The apple doesn't fall far from the tree",
+   "pt": "Filho de peixe, peixinho é"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "jose",
+   "en": "You don't need money to leave a legacy.",
+   "pt": "Você não precisa de dinheiro para deixar um legado."
+  },
+  {
+   "id": "s2",
+   "who": "lucas",
+   "en": "My father served his country, and I decided to follow in his footsteps.",
+   "pt": "O meu pai serviu ao país, e eu decidi seguir os passos dele."
+  },
+  {
+   "id": "s3",
+   "who": "beto",
+   "en": "A teacher's job is to pass the torch.",
+   "pt": "O trabalho de um professor é passar a tocha."
+  },
+  {
+   "id": "s4",
+   "who": "clara",
+   "en": "Our children take after their father. They never stop talking.",
+   "pt": "Os nossos filhos puxaram ao pai. Eles nunca param de falar."
+  },
+  {
+   "id": "s5",
+   "who": "ayrton",
+   "en": "I try to live up to my grandfather's name.",
+   "pt": "Eu tento estar à altura do nome do meu avô."
+  },
+  {
+   "id": "s6",
+   "who": "helena",
+   "en": "I play this song in memory of my first teacher.",
+   "pt": "Eu toco esta música em memória da minha primeira professora."
+  },
+  {
+   "id": "s7",
+   "who": "maria",
+   "en": "Cherish the small moments, because they are the big ones.",
+   "pt": "Guarde com carinho os pequenos momentos, porque eles são os grandes."
+  },
+  {
+   "id": "s8",
+   "who": "rafael",
+   "en": "These trees will give shade long after I'm gone.",
+   "pt": "Estas árvores vão dar sombra muito depois de eu partir."
+  },
+  {
+   "id": "s9",
+   "who": "flavia",
+   "en": "We take care of this land for our children's children.",
+   "pt": "Nós cuidamos desta terra para os filhos dos nossos filhos."
+  },
+  {
+   "id": "s10",
+   "who": "maria",
+   "en": "Davi puts salt in everything, too. The apple doesn't fall far from the tree!",
+   "pt": "O Davi também põe sal em tudo. Filho de peixe, peixinho é!"
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "A ponte de pão",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "helena",
+     "en": "Ayrton, come and look at this!",
+     "pt": "Ayrton, venha ver isto!"
+    },
+    {
+     "who": "miguel",
+     "en": "Heloísa has built a bridge with her bread!",
+     "pt": "A Heloísa construiu uma ponte com o pão dela!"
+    },
+    {
+     "who": "ayrton",
+     "en": "Is it safe? Who approved the design?",
+     "pt": "É segura? Quem aprovou o projeto?"
+    },
+    {
+     "who": "heloisa",
+     "en": "Me! The ant can cross now.",
+     "pt": "Eu! A formiga já pode atravessar."
+    },
+    {
+     "who": "helena",
+     "en": "The apple doesn't fall far from the tree.",
+     "pt": "Filho de peixe, peixinho é."
+    },
+    {
+     "who": "ayrton",
+     "en": "I'm not crying. There is bread in my eye.",
+     "pt": "Eu não estou chorando. Entrou pão no meu olho."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O filho que não quer ser chef",
+  "lines": [
+   {
+    "who": "gabriel",
+    "en": "Davi told me that he doesn't want to be a chef.",
+    "pt": "O Davi me disse que não quer ser chef."
+   },
+   {
+    "who": "maria",
+    "en": "And did it hurt a little?",
+    "pt": "E doeu um pouco?"
+   },
+   {
+    "who": "gabriel",
+    "en": "A little. He wants to fix airplanes.",
+    "pt": "Um pouco. Ele quer consertar aviões."
+   },
+   {
+    "who": "maria",
+    "en": "Have you seen how he cleans his tools before he puts them away?",
+    "pt": "Você já viu como ele limpa as ferramentas antes de guardar?"
+   },
+   {
+    "who": "gabriel",
+    "en": "The same way I clean my knives.",
+    "pt": "Do mesmo jeito que eu limpo as minhas facas."
+   },
+   {
+    "who": "maria",
+    "en": "So you have already passed the torch, my love.",
+    "pt": "Então você já passou a tocha, meu amor."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What does Davi want to do?",
+    "options": [
+     "Fix airplanes",
+     "Be a chef",
+     "Sell knives"
+    ],
+    "answer": "Fix airplanes",
+    "lang": "pt"
+   },
+   {
+    "q": "What does he do just like his father?",
+    "options": [
+     "He takes care of his tools",
+     "He makes soup",
+     "He sings in the kitchen"
+    ],
+    "answer": "He takes care of his tools",
+    "lang": "pt"
+   },
+   {
+    "q": "What has Gabriel really given his son?",
+    "options": [
+     "A way of working",
+     "A restaurant",
+     "A set of knives"
+    ],
+    "answer": "A way of working",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Mesmo Nome na Porta",
+  "icon": "🏯",
+  "cast": [
+   "jose",
+   "arthur",
+   "beatriz"
+  ],
+  "intro": "Japão, ano de 718. Conta a tradição que um monge achou uma fonte de água quente e pediu a um rapaz que recebesse ali os viajantes. O rapaz abriu uma pousada. José conta o que veio depois.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "When he got old, he passed the inn to his son, and the son took his father's name.",
+      "pt": "Quando ficou velho, ele passou a pousada ao filho, e o filho tomou o nome do pai."
+     },
+     {
+      "who": "arthur",
+      "en": "The same name?",
+      "pt": "O mesmo nome?"
+     },
+     {
+      "who": "jose",
+      "en": "Yes, Zengoro. And then the grandson became Zengoro, too.",
+      "pt": "Sim, Zengoro. E depois o neto também se tornou Zengoro."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What did each son receive with the inn?",
+     "options": [
+      "His father's name",
+      "A new hat",
+      "A boat"
+     ],
+     "answer": "His father's name",
+     "lang": "en",
+     "why": "O nome não era enfeite. Era responsabilidade."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beatriz",
+      "en": "There were wars, fires, and earthquakes. Every time, they opened the door again.",
+      "pt": "Houve guerras, incêndios e terremotos. Toda vez, eles abriram a porta de novo."
+     },
+     {
+      "who": "arthur",
+      "en": "And when did the inn close?",
+      "pt": "E quando a pousada fechou?"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que você acha que José respondeu?",
+     "options": [
+      "Mil e trezentos anos depois, ela ainda recebia hóspedes",
+      "Cem anos depois",
+      "Na primeira tempestade"
+     ],
+     "answer": "Mil e trezentos anos depois, ela ainda recebia hóspedes",
+     "lang": "pt",
+     "why": "A mesma família, a mesma fonte, a mesma porta."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "More than forty generations have said “welcome” at that door.",
+      "pt": "Mais de quarenta gerações disseram “bem-vindo” naquela porta."
+     },
+     {
+      "who": "arthur",
+      "en": "Forty! How did they do it, Dad?",
+      "pt": "Quarenta! Como eles conseguiram, papai?"
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete: “Each one took care of it so that the next one ___ open the door.”",
+     "options": [
+      "could",
+      "does",
+      "has"
+     ],
+     "answer": "could",
+     "lang": "en",
+     "why": "“So that” + could = para que pudesse."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beatriz",
+      "en": "Each one knew that the inn wasn't only his.",
+      "pt": "Cada um sabia que a pousada não era só dele."
+     },
+     {
+      "who": "arthur",
+      "en": "Then whose was it?",
+      "pt": "Então de quem era?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What is the best answer to Arthur's question?",
+     "options": [
+      "It belonged to the next generation, too",
+      "It belonged to the bank",
+      "It belonged to nobody"
+     ],
+     "answer": "It belonged to the next generation, too",
+     "lang": "en",
+     "why": "Uma geração louvará as tuas obras à outra."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "rafael",
+  "ask": "You have worked all your life. What would you like to leave behind?",
+  "askPt": "Você trabalhou a vida inteira. O que gostaria de deixar?",
+  "model": "A good name and a family that stays together.",
+  "modelPt": "Um bom nome e uma família que fica unida.",
+  "accept": [
+   "A good name and a family that stays together.",
+   "Trees for our children's children.",
+   "My father's watch and his advice.",
+   "I'd like to pass the torch to my daughter."
+  ],
+  "turns": [
+   {
+    "ask": "And does anybody want to follow in your footsteps?",
+    "askPt": "E alguém quer seguir os seus passos?",
+    "model": "My son takes after me. He never gives up.",
+    "modelPt": "O meu filho puxou a mim. Ele nunca desiste.",
+    "accept": [
+     "My son takes after me. He never gives up.",
+     "My granddaughter, sir. She is only six!",
+     "Maybe. I let them choose.",
+     "Not in my job, but in my faith."
+    ]
+   },
+   {
+    "ask": "That's a beautiful legacy. What will they remember?",
+    "askPt": "É um lindo legado. Do que eles vão se lembrar?",
+    "model": "The songs, the bread, and the open door.",
+    "modelPt": "Das canções, do pão e da porta aberta.",
+    "accept": [
+     "The songs, the bread, and the open door.",
+     "That I always came home.",
+     "The stories I told at dinner.",
+     "That I loved their mother."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w142",
+ "tips": [
+  "schwa",
+  "th_voiced",
+  "final_consonant"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que planta o nome da família em terra boa.",
+  "presupposition": "Quando alguém disser que você se parece com os seus avós, vai sorrir por dentro.",
+  "futurePacing": [
+   "Imagine uma porta antiga, gasta pela mão de quarenta gerações.",
+   "A maçaneta brilha onde todos seguraram.",
+   "Perceba a sua mão chegando."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Os filhos dos nossos filhos",
+   "objective": "Falar do que continua.",
+   "intro": "Quando você concluir esta lição, vai saber dizer em inglês o que quer deixar.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Your daughter sings just like your mother. What do you say?",
+     "options": [
+      "She takes after her grandmother.",
+      "She takes her grandmother away.",
+      "She takes off her grandmother."
+     ],
+     "answer": "She takes after her grandmother.",
+     "explain": "“Take after” = puxar a.",
+     "speak": "She takes after her grandmother."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "What is the best thing to leave to your children?",
+     "options": [
+      "A good name and a full table",
+      "A statue of yourself",
+      "A secret bank account"
+     ],
+     "answer": "A good name and a full table",
+     "explain": "O melhor legado se deixa em vida.",
+     "speak": "A good name and a full table"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Passar a tocha",
+   "objective": "Agradecer a quem veio antes e preparar quem vem depois.",
+   "intro": "Quando olhar para as crianças da casa, vai reconhecer um gesto antigo.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Falar do que fica",
+     "body": "will be + particípio: His work will be remembered.\nso that + may = para que possam: We plant so that they may eat.\ntake after = puxar a; look after = cuidar de; look up to = admirar. Uma palavrinha muda tudo.\n“Legacy” não é só dinheiro: é o que continua na sala depois que a gente sai.",
+     "examples": [
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "footsteps",
+     "options": [
+      "footsteps",
+      "footnotes",
+      "football"
+     ],
+     "explain": "“Follow in his footsteps” = seguir os passos dele."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "torch",
+     "options": [
+      "torch",
+      "touch",
+      "porch"
+     ],
+     "explain": "“Pass the torch” = passar a tocha."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "after",
+     "options": [
+      "after",
+      "along",
+      "under"
+     ],
+     "explain": "“Take after” = puxar a, parecer-se com."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O filho que não quer ser chef",
+   "objective": "Captar quem fala, o que acontece e por quê.",
+   "intro": "Quando você relaxar e só escutar, vai notar que o sentido chega antes da tradução.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "A ponte de pão",
+   "objective": "Prever a próxima fala, como numa conversa de verdade.",
+   "intro": "Quando você adivinhar a resposta antes de ela aparecer, vai saber que já pensa em inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.3"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Ganhar firmeza na dicção e responder de viva voz.",
+   "intro": "Quando você falar devagar e com calma, vai notar que a clareza vem sozinha.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Legacy” tem a força no começo: “LÉ-gâ-si”. O meio quase desaparece.",
+     "tip": "schwa"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Mesmo Nome na Porta",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Someone says, “It's time to pass the torch.” What does this person want?",
+     "options": [
+      "To let the next generation continue the work",
+      "To buy a flashlight",
+      "To run away from a fire"
+     ],
+     "answer": "To let the next generation continue the work",
+     "explain": "“Pass the torch” = passar a tocha.",
+     "speak": "To let the next generation continue the work"
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "live",
+     "options": [
+      "live",
+      "leave",
+      "life"
+     ],
+     "explain": "“Live up to” = estar à altura de. “Leave” é partir ou deixar."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

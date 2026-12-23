@@ -1,0 +1,767 @@
+{
+ "id": "L107",
+ "number": 107,
+ "origin": "autoral",
+ "title": "Edmund Burke",
+ "grammar": "Nominalização: decide → decision, judge → judgment, lose → loss, refuse → refusal.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "A matter of principle",
+   "pt": "Uma questão de princípio"
+  },
+  {
+   "id": "c2",
+   "en": "In the heat of the moment",
+   "pt": "No calor do momento"
+  },
+  {
+   "id": "c3",
+   "en": "Tear down",
+   "pt": "Derrubar"
+  },
+  {
+   "id": "c4",
+   "en": "Bring about change",
+   "pt": "Promover mudanças"
+  },
+  {
+   "id": "c5",
+   "en": "What they want to hear",
+   "pt": "O que eles querem ouvir"
+  },
+  {
+   "id": "c6",
+   "en": "Lose an election",
+   "pt": "Perder uma eleição"
+  },
+  {
+   "id": "c7",
+   "en": "His own judgment",
+   "pt": "O próprio discernimento"
+  },
+  {
+   "id": "c8",
+   "en": "From one generation to the next",
+   "pt": "De uma geração para a outra"
+  },
+  {
+   "id": "c9",
+   "en": "Those who came before us",
+   "pt": "Os que vieram antes de nós"
+  },
+  {
+   "id": "c10",
+   "en": "The loss of",
+   "pt": "A perda de"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "beto",
+   "en": "He refused to sign as a matter of principle.",
+   "pt": "Ele se recusou a assinar por uma questão de princípio."
+  },
+  {
+   "id": "s2",
+   "who": "clara",
+   "en": "Don't decide anything in the heat of the moment.",
+   "pt": "Não decida nada no calor do momento."
+  },
+  {
+   "id": "s3",
+   "who": "beto",
+   "en": "It takes a day to tear down what took a century to build.",
+   "pt": "Leva um dia para derrubar o que levou um século para construir."
+  },
+  {
+   "id": "s4",
+   "who": "beto",
+   "en": "Patience can bring about change without breaking anything.",
+   "pt": "A paciência pode promover mudanças sem quebrar nada."
+  },
+  {
+   "id": "s5",
+   "who": "clara",
+   "en": "Don't just tell your patients what they want to hear.",
+   "pt": "Não diga aos seus pacientes só o que eles querem ouvir."
+  },
+  {
+   "id": "s6",
+   "who": "beto",
+   "en": "Sometimes an honest man has to lose an election.",
+   "pt": "Às vezes, um homem honesto tem que perder uma eleição."
+  },
+  {
+   "id": "s7",
+   "who": "beto",
+   "en": "A wise leader listens, but he uses his own judgment.",
+   "pt": "Um líder sábio escuta, mas usa o próprio discernimento."
+  },
+  {
+   "id": "s8",
+   "who": "clara",
+   "en": "Good manners pass from one generation to the next.",
+   "pt": "As boas maneiras passam de uma geração para a outra."
+  },
+  {
+   "id": "s9",
+   "who": "gael",
+   "en": "We have this park thanks to those who came before us.",
+   "pt": "Nós temos este parque graças aos que vieram antes de nós."
+  },
+  {
+   "id": "s10",
+   "who": "beto",
+   "en": "The loss of trust hurts more than an empty wallet.",
+   "pt": "A perda da confiança dói mais do que uma carteira vazia."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O casaco de três gerações",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "clara",
+     "en": "Gael, this coat belonged to your grandfather.",
+     "pt": "Gael, este casaco foi do seu avô."
+    },
+    {
+     "who": "beto",
+     "en": "Then it was mine, and now it's yours.",
+     "pt": "Depois foi meu, e agora é seu."
+    },
+    {
+     "who": "gael",
+     "en": "Dad, there is a piece of candy in the pocket!",
+     "pt": "Papai, tem uma bala no bolso!"
+    },
+    {
+     "who": "beto",
+     "en": "Don't eat it, son! It's older than you are.",
+     "pt": "Não coma, filho! Ela é mais velha do que você."
+    },
+    {
+     "who": "laura",
+     "en": "Too late!",
+     "pt": "Tarde demais!"
+    },
+    {
+     "who": "clara",
+     "en": "From one generation to the next, literally.",
+     "pt": "De uma geração para a outra, literalmente."
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O pai que queria ouvir outra coisa",
+  "lines": [
+   {
+    "who": "clara",
+    "en": "A father got very angry with me today.",
+    "pt": "Um pai ficou muito bravo comigo hoje."
+   },
+   {
+    "who": "beto",
+    "en": "Why? What did he want?",
+    "pt": "Por quê? O que ele queria?"
+   },
+   {
+    "who": "clara",
+    "en": "Strong medicine for a simple cold.",
+    "pt": "Um remédio forte para um simples resfriado."
+   },
+   {
+    "who": "beto",
+    "en": "And you said no, as a matter of principle.",
+    "pt": "E você disse não, por uma questão de princípio."
+   },
+   {
+    "who": "clara",
+    "en": "I told him the truth, and he left without saying goodbye.",
+    "pt": "Eu disse a verdade, e ele foi embora sem se despedir."
+   },
+   {
+    "who": "beto",
+    "en": "He'll be back. In the end, people look for a doctor they can believe.",
+    "pt": "Ele vai voltar. No fim, as pessoas procuram um médico em quem possam acreditar."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What did the father want?",
+    "options": [
+     "Strong medicine",
+     "An apology",
+     "A bed in the hospital"
+    ],
+    "answer": "Strong medicine",
+    "lang": "pt"
+   },
+   {
+    "q": "How did Clara answer him?",
+    "options": [
+     "She told him the truth",
+     "She gave him what he wanted",
+     "She called the police"
+    ],
+    "answer": "She told him the truth",
+    "lang": "pt"
+   },
+   {
+    "q": "What does Beto believe?",
+    "options": [
+     "The man will come back",
+     "The man is right",
+     "The boy will get worse"
+    ],
+    "answer": "The man will come back",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Homem que Não Bajulou",
+  "icon": "🗳️",
+  "cast": [
+   "beto",
+   "clara",
+   "gael"
+  ],
+  "intro": "Bristol, Inglaterra, novembro de 1774. Edmund Burke acaba de ser eleito. A cidade espera que ele prometa obedecer a cada desejo dos eleitores. Ele sobe para discursar.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "The other man had just promised to obey the voters in everything.",
+      "pt": "O outro homem tinha acabado de prometer obedecer aos eleitores em tudo."
+     },
+     {
+      "who": "clara",
+      "en": "And then it was Burke's turn to speak.",
+      "pt": "E então foi a vez de Burke falar."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que você acha que ele disse?",
+     "options": [
+      "Que lhes devia o próprio discernimento, e não só obediência",
+      "Que faria tudo o que pedissem",
+      "Que estava com dor de garganta"
+     ],
+     "answer": "Que lhes devia o próprio discernimento, e não só obediência",
+     "lang": "pt",
+     "why": "Um representante que troca o seu juízo pelo aplauso, disse ele, trai em vez de servir."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gael",
+      "en": "Did they clap, Dad?",
+      "pt": "Eles bateram palmas, papai?"
+     },
+     {
+      "who": "beto",
+      "en": "Some did. But then he defended causes that nobody liked, and the city turned against him.",
+      "pt": "Alguns, sim. Mas depois ele defendeu causas de que ninguém gostava, e a cidade se voltou contra ele."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why did the city turn against him?",
+     "options": [
+      "He defended unpopular causes",
+      "He stole the money",
+      "He forgot his speech"
+     ],
+     "answer": "He defended unpopular causes",
+     "lang": "en",
+     "why": "O comércio livre com a Irlanda, por exemplo, e o fim de leis cruéis contra os católicos."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "clara",
+      "en": "He could have told them what they wanted to hear.",
+      "pt": "Ele poderia ter dito a eles o que queriam ouvir."
+     },
+     {
+      "who": "beto",
+      "en": "Instead, he told them the truth, and in 1780 he lost his seat.",
+      "pt": "Em vez disso, ele lhes disse a verdade, e em 1780 perdeu o cargo."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete, em tom formal: “The ___ of his seat didn't change his mind.”",
+     "options": [
+      "loss",
+      "lose",
+      "lost"
+     ],
+     "answer": "loss",
+     "lang": "en",
+     "why": "Nominalização: “lose” vira “loss” = perda."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "Today, almost nobody remembers who won that year. But there is a statue of Burke in Bristol.",
+      "pt": "Hoje, quase ninguém se lembra de quem ganhou naquele ano. Mas há uma estátua de Burke em Bristol."
+     },
+     {
+      "who": "gael",
+      "en": "So he won in the end!",
+      "pt": "Então ele ganhou no fim!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why does the city have a statue of him?",
+     "options": [
+      "Because he told them the truth",
+      "Because he won every election",
+      "Because he was very tall"
+     ],
+     "answer": "Because he told them the truth",
+     "lang": "en",
+     "why": "Os que vieram depois também votaram. Com bronze."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "beto",
+  "ask": "You are a candidate, and a voter wants you to promise the impossible. What do you say?",
+  "askPt": "Você é candidato, e um eleitor quer que você prometa o impossível. O que você diz?",
+  "model": "I'm sorry, sir, but I can't promise that.",
+  "modelPt": "Sinto muito, senhor, mas não posso prometer isso.",
+  "accept": [
+   "I'm sorry, sir, but I can't promise that.",
+   "I'd rather lose the election.",
+   "As a matter of principle, I won't lie to you.",
+   "I'll tell you the truth, not what you want to hear."
+  ],
+  "turns": [
+   {
+    "ask": "Then he won't vote for you!",
+    "askPt": "Então ele não vai votar em você!",
+    "model": "I know. But I will sleep well tonight.",
+    "modelPt": "Eu sei. Mas vou dormir bem hoje à noite.",
+    "accept": [
+     "I know. But I will sleep well tonight.",
+     "The loss of one vote is not the end.",
+     "That's his right.",
+     "I'll use my own judgment, sir."
+    ]
+   },
+   {
+    "ask": "I respect that. And what would you like to change first?",
+    "askPt": "Eu respeito isso. E o que você gostaria de mudar primeiro?",
+    "model": "Only what is broken. I would keep the rest.",
+    "modelPt": "Só o que está quebrado. O resto, eu conservaria.",
+    "accept": [
+     "Only what is broken. I would keep the rest.",
+     "I would bring about change little by little.",
+     "I would listen to those who came before us.",
+     "Nothing in the heat of the moment, sir."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w17",
+ "tips": [
+  "j_dg",
+  "th_voiced",
+  "final_consonant"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que prefere perder um voto a perder a palavra.",
+  "presupposition": "Quando lhe pedirem uma promessa fácil, você vai sentir o conforto de dizer a verdade.",
+  "futurePacing": [
+   "Imagine uma mesa com três cadeiras.",
+   "Numa, está quem veio antes de você. Na outra, quem ainda vai nascer.",
+   "Perceba que a cadeira do meio é a sua."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Uma questão de princípio",
+   "objective": "Explicar por que você não cede.",
+   "intro": "Quando você concluir esta lição, vai saber dizer “não” com serenidade.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "You are very angry, and you want to quit your job today. What does a wise friend say?",
+     "options": [
+      "Don't decide in the heat of the moment.",
+      "Decide first, and think later.",
+      "Tear down the office."
+     ],
+     "answer": "Don't decide in the heat of the moment.",
+     "explain": "“In the heat of the moment” = no calor do momento.",
+     "speak": "Don't decide in the heat of the moment."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "A leader knows that the crowd is wrong. What does he owe them?",
+     "options": [
+      "The truth",
+      "What they want to hear",
+      "A bigger party"
+     ],
+     "answer": "The truth",
+     "explain": "Burke perdeu o cargo, mas não a palavra.",
+     "speak": "The truth"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "De uma geração para a outra",
+   "objective": "Falar do que recebemos e do que deixamos.",
+   "intro": "Quando olhar para algo antigo, vai se perguntar quem o guardou para você.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Do verbo ao substantivo",
+     "body": "decide → decision; judge → judgment; lose → loss; refuse → refusal; agree → agreement.\nHe refused to sign → His refusal to sign: o texto fica mais formal.\nDepois do substantivo, “of”: the loss of trust.\nNo jantar, prefira o verbo. No discurso, o substantivo.",
+     "examples": [
+      "s10",
+      "s3",
+      "s7"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s10",
+     "blank": "loss",
+     "options": [
+      "loss",
+      "lose",
+      "lost"
+     ],
+     "explain": "“The” + substantivo: “the loss of” = a perda de."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "tear",
+     "options": [
+      "tear",
+      "wear",
+      "fear"
+     ],
+     "explain": "“Tear down” = derrubar. “Tear”, aqui, rima com “bear”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s7",
+     "blank": "judgment",
+     "options": [
+      "judgment",
+      "judge",
+      "judging"
+     ],
+     "explain": "“His own” + substantivo: “judgment”."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O pai que queria ouvir outra coisa",
+   "objective": "Achar os detalhes importantes sem ler nada.",
+   "intro": "Quando você fechar os olhos e ouvir, vai perceber que já separa cada palavra.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s4"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O casaco de três gerações",
+   "objective": "Usar as novas expressões dentro de um diálogo real.",
+   "intro": "Quando você chegar à última fala, estas pessoas já vão parecer vizinhas suas.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Dizer as frases do nível em voz alta, sem ler por letras.",
+   "intro": "Quando você imitar a música da frase, e não só as palavras, vai soar muito mais natural.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Judgment” tem dois sons de “dj”, um no começo e outro no meio: “DJÂDJ-mant”.",
+     "tip": "j_dg"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Escrever frases completas de memória.",
+   "intro": "Quando você tirar as rodinhas da bicicleta, vai descobrir que já sabe pedalar.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s10",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Resgatar o que você já sabe, em ordem imprevisível.",
+   "intro": "Quando a mente trocar de assunto sem se perder, a memória estará trabalhando a seu favor.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Homem que Não Bajulou",
+   "objective": "Entender uma história inteira em inglês e tirar dela uma lição.",
+   "intro": "Quando você chegar ao fim, vai lembrar das frases porque vai lembrar da história.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "How do you say “They lost trust, and it hurt the company” in a formal way?",
+     "options": [
+      "The loss of trust hurt the company.",
+      "The lose of trust hurt the company.",
+      "The trust of loss hurt the company."
+     ],
+     "answer": "The loss of trust hurt the company.",
+     "explain": "Nominalização: “lose” vira “loss”.",
+     "speak": "The loss of trust hurt the company."
+    },
+    {
+     "kind": "fill",
+     "ref": "s8",
+     "blank": "next",
+     "options": [
+      "next",
+      "nest",
+      "text"
+     ],
+     "explain": "“From one generation to the next” = de uma geração para a outra."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s8"
+    },
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s2",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s9"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

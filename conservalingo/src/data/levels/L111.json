@@ -1,0 +1,767 @@
+{
+ "id": "L111",
+ "number": 111,
+ "origin": "autoral",
+ "title": "Leitura Crítica",
+ "grammar": "Distância crítica: supposedly, apparently, claim to, seem to; perguntar pela fonte.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "At first glance",
+   "pt": "À primeira vista"
+  },
+  {
+   "id": "c2",
+   "en": "Supposedly",
+   "pt": "Supostamente"
+  },
+  {
+   "id": "c3",
+   "en": "Check the source",
+   "pt": "Verificar a fonte"
+  },
+  {
+   "id": "c4",
+   "en": "Out of context",
+   "pt": "Fora de contexto"
+  },
+  {
+   "id": "c5",
+   "en": "Read between the lines",
+   "pt": "Ler nas entrelinhas"
+  },
+  {
+   "id": "c6",
+   "en": "Facts and opinions",
+   "pt": "Fatos e opiniões"
+  },
+  {
+   "id": "c7",
+   "en": "Take it with a grain of salt",
+   "pt": "Não levar tão ao pé da letra"
+  },
+  {
+   "id": "c8",
+   "en": "On closer inspection",
+   "pt": "Olhando mais de perto"
+  },
+  {
+   "id": "c9",
+   "en": "Fall for",
+   "pt": "Cair em"
+  },
+  {
+   "id": "c10",
+   "en": "Wishful thinking",
+   "pt": "Vontade de acreditar"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "beto",
+   "en": "At first glance, the photo looks real.",
+   "pt": "À primeira vista, a foto parece verdadeira."
+  },
+  {
+   "id": "s2",
+   "who": "clara",
+   "en": "This tea supposedly cures everything.",
+   "pt": "Este chá supostamente cura tudo."
+  },
+  {
+   "id": "s3",
+   "who": "beto",
+   "en": "Before you share the news, check the source.",
+   "pt": "Antes de compartilhar a notícia, verifique a fonte."
+  },
+  {
+   "id": "s4",
+   "who": "beto",
+   "en": "One sentence out of context can change everything.",
+   "pt": "Uma frase fora de contexto pode mudar tudo."
+  },
+  {
+   "id": "s5",
+   "who": "clara",
+   "en": "He said that he was fine, but I can read between the lines.",
+   "pt": "Ele disse que estava bem, mas eu sei ler nas entrelinhas."
+  },
+  {
+   "id": "s6",
+   "who": "beto",
+   "en": "A good reader doesn't confuse facts and opinions.",
+   "pt": "Um bom leitor não confunde fatos e opiniões."
+  },
+  {
+   "id": "s7",
+   "who": "clara",
+   "en": "It's a funny story, but take it with a grain of salt.",
+   "pt": "É uma história engraçada, mas não a leve tão ao pé da letra."
+  },
+  {
+   "id": "s8",
+   "who": "beto",
+   "en": "On closer inspection, the signature was false.",
+   "pt": "Olhando mais de perto, a assinatura era falsa."
+  },
+  {
+   "id": "s9",
+   "who": "clara",
+   "en": "Even smart people fall for simple tricks.",
+   "pt": "Até pessoas inteligentes caem em truques simples."
+  },
+  {
+   "id": "s10",
+   "who": "beto",
+   "en": "That isn't evidence. It's wishful thinking.",
+   "pt": "Isso não é prova. É vontade de acreditar."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Um bilhete da professora",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "gael",
+     "en": "Mom, my teacher sent you a note.",
+     "pt": "Mamãe, a minha professora mandou um bilhete para a senhora."
+    },
+    {
+     "who": "clara",
+     "en": "“Gael can eat candy before dinner.” Interesting!",
+     "pt": "“O Gael pode comer doce antes do jantar.” Interessante!"
+    },
+    {
+     "who": "beto",
+     "en": "At first glance, it looks real.",
+     "pt": "À primeira vista, parece verdadeiro."
+    },
+    {
+     "who": "clara",
+     "en": "On closer inspection, it's written in crayon.",
+     "pt": "Olhando mais de perto, está escrito com giz de cera."
+    },
+    {
+     "who": "gael",
+     "en": "She supposedly lost her pen.",
+     "pt": "Supostamente, ela perdeu a caneta."
+    },
+    {
+     "who": "laura",
+     "en": "That's my crayon!",
+     "pt": "Esse giz é meu!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "A cidade sem água",
+  "lines": [
+   {
+    "who": "clara",
+    "en": "Your uncle sent us a message: “Tomorrow, the city will have no water!”",
+    "pt": "O seu tio nos mandou uma mensagem: “Amanhã, a cidade vai ficar sem água!”"
+   },
+   {
+    "who": "beto",
+    "en": "Where did he read that?",
+    "pt": "Onde ele leu isso?"
+   },
+   {
+    "who": "clara",
+    "en": "Supposedly, a friend of a friend works there.",
+    "pt": "Supostamente, um amigo de um amigo trabalha lá."
+   },
+   {
+    "who": "beto",
+    "en": "Let's check the source. I'm calling the water company.",
+    "pt": "Vamos verificar a fonte. Estou ligando para a companhia de água."
+   },
+   {
+    "who": "clara",
+    "en": "Well? What did they say?",
+    "pt": "E então? O que eles disseram?"
+   },
+   {
+    "who": "beto",
+    "en": "There is water for everyone, except for my uncle. He forgot to pay the bill!",
+    "pt": "Há água para todos, menos para o meu tio. Ele se esqueceu de pagar a conta!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What did the message say?",
+    "options": [
+     "The city would have no water",
+     "The city was on fire",
+     "The river was too high"
+    ],
+    "answer": "The city would have no water",
+    "lang": "pt"
+   },
+   {
+    "q": "What did Beto do?",
+    "options": [
+     "He called the water company",
+     "He bought a hundred bottles",
+     "He sent it to everyone"
+    ],
+    "answer": "He called the water company",
+    "lang": "pt"
+   },
+   {
+    "q": "Why won't the uncle have water?",
+    "options": [
+     "He didn't pay the bill",
+     "The river is dry",
+     "His friend works there"
+    ],
+    "answer": "He didn't pay the bill",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "As Fadas de Papel",
+  "icon": "🧚",
+  "cast": [
+   "beto",
+   "gael",
+   "clara"
+  ],
+  "intro": "Cottingley, Inglaterra, 1917. Duas primas, de dezesseis e nove anos, pegam emprestada uma câmera. Voltam com uma foto: a menor delas, junto ao riacho, cercada de fadas dançantes.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "An expert looked at the pictures and said that they were real.",
+      "pt": "Um especialista olhou as fotos e disse que eram verdadeiras."
+     },
+     {
+      "who": "gael",
+      "en": "Real fairies? With wings?",
+      "pt": "Fadas de verdade? Com asas?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What did the expert say?",
+     "options": [
+      "The pictures were real",
+      "The pictures were ugly",
+      "The camera was broken"
+     ],
+     "answer": "The pictures were real",
+     "lang": "en",
+     "why": "À primeira vista, ele até tinha razão: ninguém tinha mexido no filme."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "clara",
+      "en": "Even the writer who created Sherlock Holmes fell for it.",
+      "pt": "Até o escritor que criou Sherlock Holmes caiu nessa."
+     },
+     {
+      "who": "beto",
+      "en": "He wrote a whole book about those fairies!",
+      "pt": "Ele escreveu um livro inteiro sobre aquelas fadas!"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "Por que você acha que um homem tão inteligente acreditou?",
+     "options": [
+      "Porque queria muito que fosse verdade",
+      "Porque nunca tinha visto uma foto",
+      "Porque as fadas falaram com ele"
+     ],
+     "answer": "Porque queria muito que fosse verdade",
+     "lang": "pt",
+     "why": "“Wishful thinking”: às vezes, quem engana a gente é a vontade."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "clara",
+      "en": "On closer inspection, the fairies had very modern hair.",
+      "pt": "Olhando mais de perto, as fadas tinham penteados muito modernos."
+     },
+     {
+      "who": "beto",
+      "en": "But almost nobody asked the girls the most important question.",
+      "pt": "Mas quase ninguém fez às meninas a pergunta mais importante."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Que pergunta um bom leitor faria? Complete: “How do you ___ that they are real?”",
+     "options": [
+      "know",
+      "knew",
+      "known"
+     ],
+     "answer": "know",
+     "lang": "en",
+     "why": "“How do you know?” = como você sabe? Uma chave que abre muitas portas."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "More than sixty years later, they told the truth.",
+      "pt": "Mais de sessenta anos depois, elas contaram a verdade."
+     },
+     {
+      "who": "gael",
+      "en": "So what were the fairies made of, Dad?",
+      "pt": "Então de que eram feitas as fadas, papai?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "On closer inspection, what were the fairies?",
+     "options": [
+      "Paper drawings",
+      "Small birds",
+      "Girls from the village"
+     ],
+     "answer": "Paper drawings",
+     "lang": "en",
+     "why": "Copiadas de um livro infantil e presas na grama com alfinetes de chapéu. O bom leitor não perde o encanto: só acende a luz."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "beto",
+  "ask": "Look at this: “Chocolate makes you smarter!” What do you think?",
+  "askPt": "Veja isto: “O chocolate deixa você mais inteligente!” O que você acha?",
+  "model": "I would take it with a grain of salt.",
+  "modelPt": "Eu não levaria tão ao pé da letra.",
+  "accept": [
+   "I would take it with a grain of salt.",
+   "At first glance, I love it!",
+   "Let's check the source first.",
+   "It sounds like wishful thinking."
+  ],
+  "turns": [
+   {
+    "ask": "Good. What would you like to know before you believe it?",
+    "askPt": "Bom. O que você gostaria de saber antes de acreditar?",
+    "model": "Who paid for the study?",
+    "modelPt": "Quem pagou pelo estudo?",
+    "accept": [
+     "Who paid for the study?",
+     "How do they know that?",
+     "Who wrote it, and why?",
+     "I would like to see the numbers."
+    ]
+   },
+   {
+    "ask": "Look! Supposedly, a chocolate company paid for it.",
+    "askPt": "Veja! Supostamente, uma fábrica de chocolate pagou por ele.",
+    "model": "Now I can read between the lines.",
+    "modelPt": "Agora eu consigo ler nas entrelinhas.",
+    "accept": [
+     "Now I can read between the lines.",
+     "That explains everything!",
+     "I almost fell for it.",
+     "I'll eat the chocolate anyway."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w131",
+ "tips": [
+  "r_sound",
+  "final_consonant",
+  "th_voiceless"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que lê devagar e não perde o encanto.",
+  "presupposition": "Quando uma notícia tiver pressa, você vai sentir vontade de perguntar: “How do they know?”",
+  "futurePacing": [
+   "Imagine um riacho numa tarde de 1917.",
+   "Entre as folhas, alguma coisa branca parece dançar.",
+   "Perceba como é bom chegar mais perto e ver com os próprios olhos."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "À primeira vista",
+   "objective": "Olhar duas vezes antes de acreditar.",
+   "intro": "Quando você concluir esta lição, vai ler em inglês com os dois olhos abertos.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "A message says, “Doctors don't want you to know this!” What do you do first?",
+     "options": [
+      "I check the source.",
+      "I send it to everyone I know.",
+      "I drink the whole bottle."
+     ],
+     "answer": "I check the source.",
+     "explain": "“Check the source” = verifique a fonte.",
+     "speak": "I check the source."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Which sentence is a fact, and not an opinion?",
+     "options": [
+      "The bridge was built in 1932.",
+      "The bridge is too ugly.",
+      "Everyone should love this bridge."
+     ],
+     "answer": "The bridge was built in 1932.",
+     "explain": "Fato se verifica. Opinião se discute.",
+     "speak": "The bridge was built in 1932."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Nas entrelinhas",
+   "objective": "Perceber o que o texto não diz.",
+   "intro": "Quando chegar uma notícia boa demais, uma pergunta tranquila vai chegar junto.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Ler com os dois olhos",
+     "body": "supposedly = supostamente; apparently = pelo visto; it seems that = parece que.\nclaim = afirmar, sem provar: He claims that he saw it.\nknow pede prova; think e believe mostram opinião.\nTrês perguntas: Who wrote it? How do they know? What is missing?",
+     "examples": [
+      "s1",
+      "s3",
+      "s9"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "glance",
+     "options": [
+      "glance",
+      "glass",
+      "glove"
+     ],
+     "explain": "“At first glance” = à primeira vista."
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "source",
+     "options": [
+      "source",
+      "sauce",
+      "course"
+     ],
+     "explain": "“Source” = fonte. “Sauce” é molho!"
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "for",
+     "options": [
+      "for",
+      "at",
+      "with"
+     ],
+     "explain": "“Fall for” = cair em (um truque)."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "A cidade sem água",
+   "objective": "Achar os detalhes importantes sem ler nada.",
+   "intro": "Quando você fechar os olhos e ouvir, vai perceber que já separa cada palavra.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s2"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Um bilhete da professora",
+   "objective": "Usar as novas expressões dentro de um diálogo real.",
+   "intro": "Quando você chegar à última fala, estas pessoas já vão parecer vizinhas suas.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Dizer as frases do nível em voz alta, sem ler por letras.",
+   "intro": "Quando você imitar a música da frase, e não só as palavras, vai soar muito mais natural.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Source” tem o R enrolado antes do S: “sôrs”. Sem o R, vira “sauce”: molho.",
+     "tip": "r_sound"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "speak",
+     "ref": "s5"
+    },
+    {
+     "kind": "speak",
+     "ref": "s6"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Traduzir do português para o inglês com cada vez menos dicas.",
+   "intro": "Quando você escrever a última frase sem nenhuma dica, vai saber que este inglês já é seu.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s6",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Misturar o tema de hoje com o de níveis anteriores.",
+   "intro": "Quando as perguntas vierem misturadas, seu cérebro vai aprender a reconhecer cada situação num piscar de olhos.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "As Fadas de Papel",
+   "objective": "Viver a história e escolher a atitude certa em cada ponto de parada.",
+   "intro": "Quando chegar cada ponto de parada, você vai escolher com calma, como quem já esteve lá.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Your uncle says that he caught a fish as big as a car. How do you take it?",
+     "options": [
+      "With a grain of salt",
+      "With my car",
+      "With both hands and a truck"
+     ],
+     "answer": "With a grain of salt",
+     "explain": "“With a grain of salt” = sem levar tão ao pé da letra.",
+     "speak": "With a grain of salt"
+    },
+    {
+     "kind": "fill",
+     "ref": "s10",
+     "blank": "thinking",
+     "options": [
+      "thinking",
+      "thinks",
+      "thinker"
+     ],
+     "explain": "“Wishful thinking” = vontade de acreditar."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s9"
+    },
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s7"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

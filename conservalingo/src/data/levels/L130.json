@@ -1,0 +1,778 @@
+{
+ "id": "L130",
+ "number": 130,
+ "origin": "autoral",
+ "title": "Formatura de Honra",
+ "grammar": "Revisão final: passado, presente e futuro numa história só, a sua.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Congratulations",
+   "pt": "Parabéns"
+  },
+  {
+   "id": "c2",
+   "en": "A dream come true",
+   "pt": "Um sonho realizado"
+  },
+  {
+   "id": "c3",
+   "en": "I couldn't have done it without you",
+   "pt": "Eu não teria conseguido sem você"
+  },
+  {
+   "id": "c4",
+   "en": "Cross the finish line",
+   "pt": "Cruzar a linha de chegada"
+  },
+  {
+   "id": "c5",
+   "en": "From this day forward",
+   "pt": "De hoje em diante"
+  },
+  {
+   "id": "c6",
+   "en": "The journey has just begun",
+   "pt": "A jornada está só começando"
+  },
+  {
+   "id": "c7",
+   "en": "Keep the faith",
+   "pt": "Guardar a fé"
+  },
+  {
+   "id": "c8",
+   "en": "We made it",
+   "pt": "Nós conseguimos"
+  },
+  {
+   "id": "c9",
+   "en": "With flying colors",
+   "pt": "Com louvor"
+  },
+  {
+   "id": "c10",
+   "en": "Stand tall",
+   "pt": "Ficar de cabeça erguida"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "ayrton",
+   "en": "Congratulations! You have built a bridge between two languages.",
+   "pt": "Parabéns! Você construiu uma ponte entre duas línguas."
+  },
+  {
+   "id": "s2",
+   "who": "maria",
+   "en": "Talking to my grandson in English is a dream come true.",
+   "pt": "Conversar com o meu neto em inglês é um sonho realizado."
+  },
+  {
+   "id": "s3",
+   "who": "gabriel",
+   "en": "Thank you, my love. I couldn't have done it without you.",
+   "pt": "Obrigado, meu amor. Eu não teria conseguido sem você."
+  },
+  {
+   "id": "s4",
+   "who": "lucas",
+   "en": "Walk or run, but cross the finish line.",
+   "pt": "Ande ou corra, mas cruze a linha de chegada."
+  },
+  {
+   "id": "s5",
+   "who": "beto",
+   "en": "From this day forward, every book in English is open to you.",
+   "pt": "De hoje em diante, todo livro em inglês está aberto para você."
+  },
+  {
+   "id": "s6",
+   "who": "helena",
+   "en": "You know the notes now. The journey has just begun.",
+   "pt": "Agora você conhece as notas. A jornada está só começando."
+  },
+  {
+   "id": "s7",
+   "who": "jose",
+   "en": "When the road is long, keep the faith.",
+   "pt": "Quando a estrada for longa, guarde a fé."
+  },
+  {
+   "id": "s8",
+   "who": "beatriz",
+   "en": "We made it, and we did it together!",
+   "pt": "Nós conseguimos, e conseguimos juntos!"
+  },
+  {
+   "id": "s9",
+   "who": "clara",
+   "en": "She passed the test with flying colors.",
+   "pt": "Ela passou na prova com louvor."
+  },
+  {
+   "id": "s10",
+   "who": "alice",
+   "en": "Stand tall, look up, and say your name.",
+   "pt": "Fique de cabeça erguida, olhe para cima e diga o seu nome."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O ensaio da formatura",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "theo",
+     "en": "Do we throw our hats now?",
+     "pt": "A gente joga o chapéu agora?"
+    },
+    {
+     "who": "miguel",
+     "en": "Not yet! First, we get the diploma.",
+     "pt": "Ainda não! Primeiro, a gente recebe o diploma."
+    },
+    {
+     "who": "laura",
+     "en": "I threw my shoe!",
+     "pt": "Eu joguei o meu sapato!"
+    },
+    {
+     "who": "cecilia",
+     "en": "Me, too!",
+     "pt": "Eu também!"
+    },
+    {
+     "who": "noah",
+     "en": "It hit the mayor!",
+     "pt": "Acertou o prefeito!"
+    },
+    {
+     "who": "davi",
+     "en": "The journey has just begun, and we are already in trouble!",
+     "pt": "A jornada está só começando, e nós já estamos encrencados!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "O pai na pista",
+  "lines": [
+   {
+    "who": "lucas",
+    "en": "In the middle of the race, the runner fell. His leg was hurt, and his dream was over.",
+    "pt": "No meio da corrida, o corredor caiu. A perna estava machucada, e o sonho tinha acabado."
+   },
+   {
+    "who": "theo",
+    "en": "Did he give up, Dad?",
+    "pt": "Ele desistiu, papai?"
+   },
+   {
+    "who": "lucas",
+    "en": "No. He got up and began to jump on one leg. Then a man ran onto the track.",
+    "pt": "Não. Ele se levantou e começou a pular numa perna só. Então um homem entrou correndo na pista."
+   },
+   {
+    "who": "theo",
+    "en": "A police officer?",
+    "pt": "Um policial?"
+   },
+   {
+    "who": "lucas",
+    "en": "His father. He told his son that they would finish the race together.",
+    "pt": "O pai dele. Ele disse ao filho que eles terminariam a corrida juntos."
+   },
+   {
+    "who": "theo",
+    "en": "And they did cross the finish line!",
+    "pt": "E eles cruzaram, sim, a linha de chegada!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What happened to the runner?",
+    "options": [
+     "He hurt his leg",
+     "He won the race",
+     "He lost his shoes"
+    ],
+    "answer": "He hurt his leg",
+    "lang": "pt"
+   },
+   {
+    "q": "Who ran onto the track?",
+    "options": [
+     "His father",
+     "A police officer",
+     "Another runner"
+    ],
+    "answer": "His father",
+    "lang": "pt"
+   },
+   {
+    "q": "How did the race end?",
+    "options": [
+     "Father and son finished it together",
+     "The runner went home",
+     "Nobody finished it"
+    ],
+    "answer": "Father and son finished it together",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "O Último Nome da Lista",
+  "icon": "🎓",
+  "cast": [
+   "beto",
+   "clara",
+   "jose",
+   "maria",
+   "lucas",
+   "helena",
+   "ayrton",
+   "miguel",
+   "bento"
+  ],
+  "intro": "Praça da cidade, fim de tarde. Bandeirinhas, um piano debaixo da figueira, seis famílias de roupa nova. Na mesa, um diploma. Na primeira fila, uma cadeira vazia. Tio Bento ajeita a gravata.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "Good evening, everyone! Tonight, we are going to honor a student who never gave up.",
+      "pt": "Boa noite a todos! Hoje à noite, vamos homenagear um aluno que nunca desistiu."
+     },
+     {
+      "who": "clara",
+      "en": "This student studied before breakfast, after work, and even on rainy days.",
+      "pt": "Esse aluno estudou antes do café, depois do trabalho e até em dias de chuva."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Who are they going to honor tonight?",
+     "options": [
+      "A student who never gave up",
+      "The mayor",
+      "The best cook in town"
+     ],
+     "answer": "A student who never gave up",
+     "lang": "en",
+     "why": "Ninguém diz o nome. As crianças riem baixinho."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "jose",
+      "en": "I remember the first day. This student could only say “hello.”",
+      "pt": "Eu me lembro do primeiro dia. Esse aluno só sabia dizer “hello”."
+     },
+     {
+      "who": "maria",
+      "en": "And now, this student understands every word I am saying.",
+      "pt": "E agora esse aluno entende cada palavra que eu estou dizendo."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "De quem você acha que eles estão falando?",
+     "options": [
+      "De mim",
+      "Do Tio Bento",
+      "Do Gabriel"
+     ],
+     "answer": "De mim",
+     "lang": "pt",
+     "why": "A cadeira da primeira fila é sua. Sempre foi."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "lucas",
+      "en": "You have fought the good fight.",
+      "pt": "Você combateu o bom combate."
+     },
+     {
+      "who": "helena",
+      "en": "You have finished the course.",
+      "pt": "Você completou a carreira."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Rafael termina a frase. Complete: “And you have ___ the faith.”",
+     "options": [
+      "kept",
+      "keep",
+      "keeping"
+     ],
+     "answer": "kept",
+     "lang": "en",
+     "why": "“Have” + particípio: “kept” = guardou."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "ayrton",
+      "en": "Miguel, what is the last name on the list?",
+      "pt": "Miguel, qual é o último nome da lista?"
+     },
+     {
+      "who": "miguel",
+      "en": "It's the person who is listening to us right now!",
+      "pt": "É a pessoa que está nos ouvindo agora mesmo!"
+     },
+     {
+      "who": "bento",
+      "en": "Stand tall, my friend. The journey has just begun.",
+      "pt": "Cabeça erguida, meu amigo. A jornada está só começando."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Whose name is the last one on the list?",
+     "options": [
+      "Mine",
+      "The mayor's",
+      "Uncle Bento's"
+     ],
+     "answer": "Mine",
+     "lang": "en",
+     "why": "A praça inteira fica de pé. Alguém joga um sapato para o alto."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "bento",
+  "ask": "Congratulations! You have finished the course. How do you feel?",
+  "askPt": "Parabéns! Você terminou o curso. Como está se sentindo?",
+  "model": "Grateful. I couldn't have done it without my family.",
+  "modelPt": "Grato. Eu não teria conseguido sem a minha família.",
+  "accept": [
+   "Grateful. I couldn't have done it without my family.",
+   "I can't believe it. We made it!",
+   "Happy, sir. It's a dream come true.",
+   "Tired, proud, and ready for more."
+  ],
+  "turns": [
+   {
+    "ask": "And what will you do with your English from this day forward?",
+    "askPt": "E o que você vai fazer com o seu inglês de hoje em diante?",
+    "model": "I'm going to help someone who is just beginning.",
+    "modelPt": "Eu vou ajudar alguém que está começando.",
+    "accept": [
+     "I'm going to help someone who is just beginning.",
+     "I'm going to read great books, sir.",
+     "I want to travel with my children.",
+     "I will talk to my grandson every Sunday."
+    ]
+   },
+   {
+    "ask": "That makes this old eagle very happy. What would you like to tell your friends?",
+    "askPt": "Isso deixa esta velha águia muito feliz. O que você gostaria de dizer aos seus amigos?",
+    "model": "Stand tall, and keep the faith!",
+    "modelPt": "Cabeça erguida, e guardem a fé!",
+    "accept": [
+     "Stand tall, and keep the faith!",
+     "The journey has just begun.",
+     "God bless you all.",
+     "I'll never stop learning."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w57",
+ "tips": [
+  "tion",
+  "r_sound",
+  "final_consonant"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que termina o que começa.",
+  "presupposition": "Quando ouvir inglês, em qualquer lugar do mundo, você vai se sentir em casa.",
+  "futurePacing": [
+   "Imagine uma praça ao entardecer, cheia de rostos que você conhece.",
+   "Alguém diz o seu nome, com sotaque de casa.",
+   "Perceba que a porta que se abre agora é a sua voz."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Nós conseguimos",
+   "objective": "Receber o que é seu e agradecer.",
+   "intro": "Quando você concluir esta lição, vai olhar para trás e ver uma estrada inteira.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "Someone asks, “Do you speak English?” What do you answer now?",
+     "options": [
+      "Yes, I do. How can I help you?",
+      "No, sorry. Goodbye.",
+      "Only on Tuesdays."
+     ],
+     "answer": "Yes, I do. How can I help you?",
+     "explain": "“Yes, I do.” Três palavras, e uma estrada inteira por trás delas.",
+     "speak": "Yes, I do. How can I help you?"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "You get your diploma and see the people who helped you. What do you tell them?",
+     "options": [
+      "I couldn't have done it without you.",
+      "I did it all alone.",
+      "Who are you?"
+     ],
+     "answer": "I couldn't have done it without you.",
+     "explain": "“I couldn't have done it without you” = eu não teria conseguido sem você.",
+     "speak": "I couldn't have done it without you."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "De hoje em diante",
+   "objective": "Fazer da língua uma casa.",
+   "intro": "Quando alguém falar inglês perto de você, uma porta vai se abrir por dentro.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Tudo o que você já tem",
+     "body": "I was, I am, I will be: três tempos, uma pessoa só.\nI have learned = aprendi, e isso continua comigo.\nIf I had given up, I wouldn't be here = se eu tivesse desistido, não estaria aqui.\nMay you never stop learning = que você nunca pare de aprender.\nEsta é a última nota do curso. As próximas são suas.",
+     "examples": [
+      "s3",
+      "s5",
+      "s9"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "without",
+     "options": [
+      "without",
+      "within",
+      "with"
+     ],
+     "explain": "“Without you” = sem você."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "forward",
+     "options": [
+      "forward",
+      "backward",
+      "afterward"
+     ],
+     "explain": "“From this day forward” = de hoje em diante."
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "colors",
+     "options": [
+      "colors",
+      "flowers",
+      "collars"
+     ],
+     "explain": "“With flying colors” = com louvor, de bandeiras ao vento."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "O pai na pista",
+   "objective": "Reconhecer no ouvido as expressões que você já viu.",
+   "intro": "Quando a primeira frase conhecida aparecer, o resto da conversa vai se abrir para você.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s9"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s7"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O ensaio da formatura",
+   "objective": "Entrar na conversa e montar as falas principais.",
+   "intro": "Quando as palavras surgirem uma a uma, deixe a melodia da frase guiar você.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.1",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Treinar os sons difíceis e manter uma conversa curta.",
+   "intro": "Quando a boca aprender o caminho, a frase vai sair inteira, sem esforço.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Congratulations” tem cinco partes, e a mais forte é a quarta: “kân-grâ-tchu-LÊI-shâns”. Diga de um fôlego só.",
+     "tip": "tion"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s2",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "O Último Nome da Lista",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Reforçar o que está mais perto de ser esquecido e as palavras de pronúncia mais difícil.",
+   "intro": "Quando você revisar agora o que estava fraco, essas palavras vão ficar firmes por muito mais tempo.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Provar o domínio do nível: escuta, fala, gramática e tradução.",
+   "intro": "Quando você concluir este checkpoint, terá dado mais um passo firme na construção do seu legado.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "What comes after the last lesson?",
+     "options": [
+      "The journey has just begun.",
+      "Nothing. Throw away the books.",
+      "The same lesson, forever."
+     ],
+     "answer": "The journey has just begun.",
+     "explain": "“The journey has just begun” = a jornada está só começando.",
+     "speak": "The journey has just begun."
+    },
+    {
+     "kind": "fill",
+     "ref": "s10",
+     "blank": "tall",
+     "options": [
+      "tall",
+      "tell",
+      "toll"
+     ],
+     "explain": "“Stand tall” = ficar de cabeça erguida."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s10"
+    },
+    {
+     "kind": "bank",
+     "ref": "s5",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s7",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

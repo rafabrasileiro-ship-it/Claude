@@ -1,0 +1,368 @@
+# Bloco 126–130: Síntese, fala sem apoio, som, legado e formatura (as seis famílias e o Tio Bento) — C1
+
+=== 126 | w42 | th_voiceless r_sound final_consonant
+G A linha do tempo inteira: I studied, I have studied, I had studied, I will have studied.
+c From the very beginning | Desde o comecinho
+c Put it all together | Juntar tudo
+c I will have finished | Eu terei terminado
+c Look how far you've come | Veja até onde você chegou
+c It has become a habit | Virou um hábito
+c Know it inside out | Conhecer por dentro e por fora
+c Come full circle | Fechar o ciclo
+c Pick up where we left off | Continuar de onde paramos
+c Brush up on | Relembrar, refrescar
+c Once and for all | De uma vez por todas
+s helena You have had a good ear from the very beginning. | Você tem um bom ouvido desde o comecinho.
+s gabriel Now put it all together, and you will have a feast. | Agora junte tudo, e você vai ter um banquete.
+s maria By Friday, I will have finished my book. | Até sexta, eu terei terminado o meu livro.
+s beto Open your first notebook and look how far you've come. | Abra o seu primeiro caderno e veja até onde você chegou.
+s clara You no longer count the days, because it has become a habit. | Você já não conta os dias, porque virou um hábito.
+s ayrton If you build it yourself, you know it inside out. | Se você mesmo constrói, conhece por dentro e por fora.
+s alice My first client is a judge now. We have come full circle. | O meu primeiro cliente agora é juiz. Nós fechamos o ciclo.
+s rafael Good morning! Let's pick up where we left off. | Bom dia! Vamos continuar de onde paramos.
+s flavia Before the trip, I need to brush up on my English. | Antes da viagem, eu preciso refrescar o meu inglês.
+s lucas Let's solve this problem once and for all. | Vamos resolver este problema de uma vez por todas.
+N A linha do tempo inteira | I studied = estudei, e passou. // I have studied = estudei, e isso chega até hoje. // I had studied = eu já tinha estudado, antes de outra coisa. // I will have studied = terei estudado, até certo dia: By June, I will have studied for a year. // Um verbo só, quatro lugares de onde olhar.
+f 3 have / has / had | “I will have” + particípio = eu terei.
+f 5 become / became / becoming | “It has” + particípio: “become”.
+f 7 circle / circus / cycle | “Come full circle” = fechar o ciclo. “Circus” é circo!
+f 9 up / out / over | “Brush up on” = refrescar a memória.
+x Today is January first, and your course ends in June. What can you say? | *By July, I will have finished the course. | By July, I finished the course. | By July, I have finish the course. | “By” + data + “will have” + particípio.
+x You meet an old friend after ten years, and you start to laugh as you used to. What have you done? | *We have picked up where we left off. | We have brushed our teeth. | We have run in a circle. | “Pick up where we left off” = continuar de onde paramos.
+x What is the secret of those who learn a language? | *It has become a habit. | They were born knowing it. | They studied everything in one night. | Um pouco por dia, e virou hábito.
+P “Through” junta o TH soprado com o R: “thruu”. A língua sai entre os dentes e, logo depois, se recolhe. | th_voiceless
+T1 Veja até onde você chegou | Rever os tempos do verbo numa linha só. | Quando você concluir esta lição, vai olhar para o ontem e para o amanhã com a mesma calma.
+T2 De onde paramos | Juntar tudo e seguir. | Quando voltar a estudar depois de uma pausa, tudo vai estar ali, à sua espera.
+D A foto das seis famílias
+helena: Everybody, look at the camera! | Pessoal, olhem para a câmera!
+gabriel: Wait! The soup is going to burn! | Esperem! A sopa vai queimar!
+miguel: Dad, your eyes were closed again. | Papai, o senhor estava de olhos fechados de novo.
+beto: Let's do it once and for all! | Vamos fazer isso de uma vez por todas!
+theo: Major is eating the chicken! | O Major está comendo o frango!
+maria: Perfect! That's the picture I want. | Perfeito! É essa foto que eu quero.
+L O primeiro caderno
+miguel: Dad, what is this old notebook? | Papai, que caderno velho é este?
+ayrton: It's my first English notebook. I was thirty years old. | É o meu primeiro caderno de inglês. Eu tinha trinta anos.
+miguel: There is a mistake on every line! | Tem um erro em cada linha!
+ayrton: I know. I have kept it on purpose. | Eu sei. Eu o guardei de propósito.
+miguel: Why didn't you throw it away? | Por que o senhor não jogou fora?
+ayrton: Because on hard days, it tells me, “Look how far you've come.” | Porque nos dias difíceis ele me diz: “Veja até onde você chegou.”
+? What has Miguel found? | *His father's first English notebook | A new book | A letter from his grandmother
+? What is there on every line? | *A mistake | A drawing | A gold star
+? Why does Ayrton keep the notebook? | *It shows him how much he has learned | He wants to sell it | He needs the paper
+H 🏃 O Homem que Não Correu no Domingo | Paris, 1924. O escocês Eric Liddell é um dos homens mais rápidos do mundo e favorito nos cem metros. Então sai o programa dos Jogos: a primeira prova será num domingo. Maria conta a história.
+maria: For him, Sunday belonged to God. So he said no. | Para ele, o domingo pertencia a Deus. Então ele disse não.
+davi: He didn't run? But he could have won! | Ele não correu? Mas ele podia ter ganhado!
+!de Why didn't he run the one hundred meters? | *The first race was on a Sunday | His leg was hurt | He missed the train | Os jornais o criticaram. Ele foi treinar para outra prova.
+gabriel: He changed to the four hundred meters, and nobody expected him to win. | Ele mudou para os quatrocentos metros, e ninguém esperava que ele ganhasse.
+maria: On the morning of the final, a man from the team put a note in his hand. | Na manhã da final, um homem da equipe pôs um bilhete na mão dele.
+!m O que você acha que dizia o bilhete? | *Que Deus honra quem o honra | Que ele corresse devagar | Que ainda dava tempo de desistir | Palavras antigas, do livro de Samuel, num papel dobrado.
+davi: And how did he run, Mom? | E como ele correu, mamãe?
+maria: Like the wind, with his head back and his mouth open. | Como o vento, de cabeça para trás e boca aberta.
+!ce Complete: “He ran as fast as he could from the very ___.” | *beginning | begin | began | “From the very beginning” = desde o comecinho.
+gabriel: He won the gold medal with a new record. | Ele ganhou a medalha de ouro com um novo recorde.
+maria: And the next year, he left everything behind and went to China to teach children. | E, no ano seguinte, ele deixou tudo para trás e foi para a China ensinar crianças.
+!de What was more important to him than a medal? | *What he believed | The weather in Paris | His running shoes | Tudo posso naquele que me fortalece.
+R beto Do you remember your first day in this course? | Você se lembra do seu primeiro dia neste curso?
+> Yes. I could only say “hello.” | Lembro. Eu só sabia dizer “hello”. | I was afraid of making mistakes. ; I had tried twice before. ; Like yesterday, sir!
++ And now, look how far you've come! What helped you the most? | E agora, veja até onde você chegou! O que mais ajudou você?
+> A little every day. It has become a habit. | Um pouco todo dia. Virou um hábito. | My daughter studied with me. ; The stories, sir. I know them inside out. ; I didn't stop on the hard days.
++ Wonderful. Where will you be a year from now? | Que maravilha. Onde você vai estar daqui a um ano?
+> I will have read three books in English. | Eu terei lido três livros em inglês. | I will have visited my cousin in Texas. ; Still here, learning something new. ; I will be helping a beginner.
+I Você é o tipo de pessoa que olha para trás com gratidão e para a frente com coragem.
+J Quando abrir um caderno antigo, você vai sorrir para os seus primeiros erros.
+F Imagine um caderno velho, com a sua letra de antes. | Vire as páginas devagar. | Perceba que a mão foi ficando firme sem que você notasse.
+
+=== 127 | w56 | r_sound h_aspirated th_voiced
+G Placas na estrada da fala: as I was saying; that brings me to; to make a long story short.
+c Off the top of my head | Assim, de cabeça
+c As I was saying | Como eu ia dizendo
+c That brings me to | Isso me leva a
+c To make a long story short | Resumindo a história
+c Speak from the heart | Falar com o coração
+c Without notes | Sem anotações
+c Think on your feet | Pensar rápido
+c Where was I? | Onde eu estava?
+c If there is one thing | Se há uma coisa
+c Thank you for having me | Obrigado por me receber
+s gabriel Off the top of my head, I know forty recipes. | Assim, de cabeça, eu sei quarenta receitas.
+s beto As I was saying before the bell, kings are people, too. | Como eu ia dizendo antes do sinal, reis também são gente.
+s clara That brings me to my last question: do you sleep well? | Isso me leva à minha última pergunta: você dorme bem?
+s maria To make a long story short, we got married in May. | Resumindo a história, nós nos casamos em maio.
+s helena Forget the paper and speak from the heart. | Esqueça o papel e fale com o coração.
+s jose My grandfather could speak for an hour without notes. | O meu avô conseguia falar por uma hora sem anotações.
+s lucas When the plan fails, you have to think on your feet. | Quando o plano falha, você tem que pensar rápido.
+s ayrton Sorry, the phone rang. Where was I? | Desculpe, o telefone tocou. Onde eu estava?
+s flavia If there is one thing I know, it's corn. | Se há uma coisa que eu conheço, é milho.
+s alice Good evening, and thank you for having me. | Boa noite, e obrigada por me receber.
+N Placas na estrada da fala | Abrir: thank you for having me. // Ligar: that brings me to; speaking of that. // Voltar: as I was saying; where was I? // Resumir: to make a long story short. // Ganhar três segundos com elegância: well; let me see; that's a good question. // Com placas assim, quem ouve não se perde, e quem fala também não.
+f 3 brings / bring / bringing | “That” é singular: “that brings me to”.
+f 4 short / shore / shirt | “To make a long story short” = resumindo a história.
+f 5 heart / hurt / hard | “Speak from the heart” = falar com o coração. “Hurt” é ferir.
+f 7 feet / foot / fit | “Think on your feet” = pensar rápido, ali mesmo, de pé.
+x You were telling a story, and the doorbell rang. How do you go back to it? | *As I was saying | Once and for all | In the event of a story | “As I was saying” = como eu ia dizendo.
+x Someone asks you a hard question, and you need three seconds to think. What do you say? | *That's a good question. Let me see. | I don't know you. | Next, please! | Três segundos ganhos com elegância.
+x Your story has taken ten minutes, and people are looking at their watches. What do you say? | *To make a long story short, we won. | And now, the second hour! | Where is my watch? | “To make a long story short” = resumindo a história.
+P “Heart” tem a boca aberta: “hart”. “Hurt” tem a boca quase fechada e a língua recolhida: “hârt”. Um é coração; o outro, ferir. | r_sound
+T1 Sem papel na mão | Falar com naturalidade e ligar as ideias. | Quando você concluir esta lição, as suas mãos vão estar livres.
+T2 Onde eu estava? | Perder-se e voltar com elegância. | Quando a ideia fugir no meio da fala, você vai saber chamá-la de volta.
+D Resumindo a história
+gabriel: To make a long story short, that's how I met your mother. | Resumindo a história, foi assim que eu conheci a mãe de vocês.
+davi: Dad, that was forty minutes! | Papai, foram quarenta minutos!
+maria: And he forgot the most important part. | E ele se esqueceu da parte mais importante.
+gabriel: As I was saying, there was a fire in the kitchen. | Como eu ia dizendo, havia um incêndio na cozinha.
+liz: A fire? Tell it again, Daddy! | Um incêndio? Conta de novo, papai!
+davi: Oh, no! | Ah, não!
+L A tela preta
+beatriz: The screen went black in the middle of my presentation. | A tela ficou preta no meio da minha apresentação.
+jose: In front of all those clients? | Na frente de todos aqueles clientes?
+beatriz: Yes. So I closed the computer and picked up a chair. | Sim. Então eu fechei o computador e peguei uma cadeira.
+jose: A chair? | Uma cadeira?
+beatriz: I said, “Thirty pictures can't show you this. Please, sit down.” | Eu disse: “Trinta imagens não conseguem mostrar isto. Por favor, sente-se.”
+jose: And the chair spoke for itself! | E a cadeira falou por si!
+? What went wrong? | *The screen stopped working | The chair broke | The clients didn't come
+? What did Beatriz do? | *She used a real chair | She went home | She called an electrician
+? What does José mean? | *The chair convinced them | The chair can really talk | The chair was noisy
+H 🎤 Conte-lhes o Sonho | Washington, 28 de agosto de 1963. Duzentas e cinquenta mil pessoas, um calor imenso. O último orador é um pastor de trinta e quatro anos, Martin Luther King. Ele traz o discurso escrito. Alice conta a história.
+alice: He had been reading for several minutes. It was a good speech, but something was missing. | Ele lia já havia alguns minutos. Era um bom discurso, mas faltava alguma coisa.
+theo: Was he nervous, Mom? | Ele estava nervoso, mamãe?
+!de What was he doing at first? | *Reading his speech | Singing a song | Waiting for the rain | Todas as palavras no lugar. E um papel entre ele e o povo.
+alice: A friend of his, the singer Mahalia Jackson, was standing nearby. | Uma amiga dele, a cantora Mahalia Jackson, estava em pé ali perto.
+lucas: They say that she called out, “Tell them about the dream, Martin!” | Contam que ela gritou: “Conte a eles sobre o sonho, Martin!”
+!m O que você acha que ele fez? | *Deixou o papel de lado e falou com o coração | Pediu silêncio a ela | Leu mais depressa | O professor saiu de cena, e o pastor começou a pregar.
+alice: He looked up, and he didn't need his notes anymore. | Ele ergueu os olhos, e já não precisou das anotações.
+lucas: He spoke of a day when his children would be judged by their character. | Ele falou de um dia em que os filhos dele seriam julgados pelo caráter.
+!ce Complete: “He put the paper aside and spoke from the ___.” | *heart | hurt | hard | “Speak from the heart” = falar com o coração.
+theo: So the most famous part wasn't on the paper? | Então a parte mais famosa não estava no papel?
+alice: No. It was already in him. He had carried it for years. | Não. Já estava nele. Ele a carregava havia anos.
+!de Why could he speak without notes? | *He was saying what he believed | He was good at math | Someone was whispering to him | Deus não nos deu espírito de covardia, mas de poder, de amor e de moderação.
+R helena Tonight, you are going to speak without notes. Are you ready? | Hoje à noite, você vai falar sem anotações. Está pronto?
+> Yes. I'm going to speak from the heart. | Sim. Eu vou falar com o coração. | I'm nervous, but I know my story. ; I have practiced in front of the mirror. ; If there is one thing I know, it's this.
++ And if you get lost in the middle? | E se você se perder no meio?
+> I'll smile and ask, “Where was I?” | Eu sorrio e pergunto: “Onde eu estava?” | I'll think on my feet. ; I'll take a deep breath. ; I'll go back to the last idea.
++ Perfect. How will you begin? | Perfeito. Como você vai começar?
+> “Good evening, and thank you for having me.” | “Boa noite, e obrigado por me receber.” | With a question for everyone. ; With a short story about my father. ; I'll wait for silence, and then I'll smile.
+I Você é o tipo de pessoa que pode largar o papel, porque vive o que diz.
+J Quando faltar uma palavra, uma calma antiga vai trazer outra no lugar.
+F Imagine uma multidão em silêncio. | Um papel dobrado volta para o bolso. | Perceba que o que você sabe de verdade já está em você.
+
+=== 128 | w141 | final_l th_voiceless short_i
+G Fala ligada: an apple = “a-napple”; o T americano de water e better; palavras fracas (to, for, and, of).
+c Loud and clear | Alto e claro
+c A slip of the tongue | Um lapso
+c On the tip of my tongue | Na ponta da língua
+c A tongue twister | Um trava-língua
+c In one breath | De um fôlego só
+c Rhyme with | Rimar com
+c Put the stress on | Pôr a força em
+c Catch every word | Entender cada palavra
+c Sound like | Soar como
+c A little bottle of water | Uma garrafinha de água
+s helena I can hear you loud and clear. | Eu ouço você alto e claro.
+s rafael I called my boss “Dad.” It was a slip of the tongue. | Eu chamei o meu chefe de “papai”. Foi um lapso.
+s beto His name is on the tip of my tongue. | O nome dele está na ponta da minha língua.
+s miguel “Three free throws” is a great tongue twister. | “Three free throws” é um ótimo trava-língua.
+s gabriel He read the whole menu in one breath. | Ele leu o cardápio inteiro de um fôlego só.
+s maria “Though” doesn't rhyme with “enough.” | “Though” não rima com “enough”.
+s helena In “computer,” put the stress on the second part. | Em “computer”, ponha a força na segunda parte.
+s flavia Relax! You don't have to catch every word. | Calma! Você não precisa entender cada palavra.
+s clara Link the words, and they will sound like a song. | Ligue as palavras, e elas vão soar como uma canção.
+s ayrton Bring me a little bottle of water, please. | Traga-me uma garrafinha de água, por favor.
+N A fala que corre | Consoante e vogal se dão as mãos: an apple = “a-napple”; turn it off = “tur-ni-toff”. // Nos Estados Unidos, o T entre vogais vira um R leve, como o de “caro”: water, better, little. // to, for, and, of perdem a força: bread and butter = “bread'n butter”. // Quem diz tudo com força não deixa nada brilhar.
+f 3 tip / top / tape | “On the tip of my tongue” = na ponta da língua.
+f 4 twister / sister / twisted | “A tongue twister” = um trava-língua.
+f 5 breath / breathe / bread | “In one breath” = de um fôlego só. “Breathe” é o verbo respirar.
+f 6 rhyme / time / rhythm | “Rhyme with” = rimar com.
+X Nos Estados Unidos, como soa o T de “water” e “better”? | *Como o R leve de “caro” | Como o T de “teto” | Não soa | Nos Estados Unidos, o T entre vogais amolece: “uó-râr”, “bé-râr”. | A little bottle of water.
+x You know the word, but it doesn't come out. What do you say? | *It's on the tip of my tongue. | It's on top of my tongue. | It's under my tongue. | “On the tip of my tongue” = na ponta da língua.
+x Which two words rhyme? | *“Right” and “night” | “Though” and “enough” | “Heart” and “hurt” | Em inglês, a rima mora no ouvido, e não no papel.
+P “Little” tem o T americano no meio e um L que fica no fim: “lí-rl”. A ponta da língua sobe e não desce. | final_l
+T1 A fala que corre | Ligar as palavras como num rio. | Quando você concluir esta lição, as suas palavras em inglês vão se dar as mãos.
+T2 Alto e claro | Achar a força certa em cada frase. | Quando você falar, a palavra importante vai brilhar sozinha.
+D Campeonato de trava-línguas
+miguel: “Three free throws!” Your turn, Davi! | “Three free throws!” Sua vez, Davi!
+davi: “Free three froze!” Oh, no! | “Free three froze!” Ah, não!
+helena: It was a slip of the tongue. Try again, in one breath! | Foi um lapso. Tente de novo, de um fôlego só!
+theo: I don't have my front teeth. That isn't fair! | Eu estou sem os dentes da frente. Isso não é justo!
+liz: “Three free throws!” | “Three free throws!”
+miguel: The smallest one has won! | A menor de todos ganhou!
+L O copo de água mais difícil do mundo
+rafael: In Texas, I asked for water five times, and nobody understood me. | No Texas, eu pedi água cinco vezes, e ninguém me entendeu.
+flavia: How did you say it? | Como você disse?
+rafael: With a very strong T, like in “teacher.” | Com um T bem forte, como em “teacher”.
+flavia: And how did you solve the problem? | E como você resolveu o problema?
+rafael: A little girl told me, “Say it softly, mister, like in ‘ladder.’” | Uma menininha me disse: “Diga de leve, moço, como em ‘ladder’.”
+flavia: A little teacher for a little bottle of water! | Uma pequena professora para uma garrafinha de água!
+? What did Rafael want? | *Water | A ladder | A teacher
+? Why did nobody understand him? | *His T was too strong | He was whispering | He was speaking Portuguese
+? Who helped him? | *A little girl | A police officer | A cook
+H 💧 A Palavra na Palma da Mão | Alabama, 5 de abril de 1887. Helen Keller tem quase sete anos. Desde bebê, não vê e não ouve. Nunca soube que as coisas têm nome. A professora, Anne Sullivan, chegou há um mês. Helena conta a história.
+helena: Anne spelled words with her fingers into the girl's hand, again and again. | Anne soletrava palavras com os dedos na mão da menina, muitas e muitas vezes.
+miguel: And did Helen understand them? | E a Helen entendia?
+!de How did Anne teach the words? | *With her fingers, in Helen's hand | With a loud bell | With big letters on the wall | Para Helen, era só uma brincadeira de dedos.
+helena: One day, Anne took her to the water pump and put her hand under the cold water. | Um dia, Anne a levou à bomba de água e pôs a mão dela embaixo da água fria.
+helena: And in the other hand, she spelled that word: “water.” | E, na outra mão, soletrou esta palavra: “water”.
+!m O que você acha que aconteceu com a menina? | *Ficou imóvel: tinha entendido | Saiu correndo para casa | Adormeceu | De repente, aquilo frio que corria tinha um nome.
+miguel: She understood that everything has a name! | Ela entendeu que tudo tem um nome!
+helena: Yes! She touched the ground, the pump, and the door, and asked for their names. | Sim! Ela tocou o chão, a bomba e a porta, e pediu o nome deles.
+!ce Complete: “By that night, she had ___ thirty new words.” | *learned | learn | learning | “Had” + particípio: “had learned” = tinha aprendido.
+miguel: And did she ask for Anne's name, too? | E ela pediu o nome da Anne também?
+helena: She did, and Anne spelled it into her hand: “teacher.” | Pediu, e Anne soletrou na mão dela: “teacher”.
+!de What did Helen really discover that day? | *That words open the world | That water is cold | That she could swim | Que as palavras da minha boca e a meditação do meu coração sejam agradáveis aos teus olhos.
+R helena Your English sounds beautiful! What was the hardest sound for you? | O seu inglês soa lindo! Qual foi o som mais difícil para você?
+> The “th” in “three.” My tongue got tired! | O “th” de “three”. A minha língua ficou cansada! | The R in “world,” ma'am. ; The last letter of every word. ; “Little,” but it's better now.
++ And how did you learn it? | E como você aprendeu?
+> I listened, I repeated, and I laughed at myself. | Eu ouvi, repeti e ri de mim mesmo. | With tongue twisters, in one breath! ; I put the stress on the right part. ; I sang in the car every day.
++ What would you tell someone who is just beginning? | O que você diria a quem está começando?
+> You don't have to catch every word. | Você não precisa entender cada palavra. | Speak loud and clear, and smile. ; Link the words, like a song. ; A mistake is only a slip of the tongue.
+I Você é o tipo de pessoa que escuta antes de falar, e por isso fala bem.
+J Quando ouvir água correndo, uma palavra vai se desenhar na palma da sua mão.
+F Imagine água fria correndo sobre os seus dedos. | Alguém escreve devagar, na outra mão, uma palavra. | Perceba o instante em que uma coisa ganha nome.
+
+=== 129 | w142 | schwa th_voiced final_consonant
+G Falar do que fica: will be remembered; so that they may live; revisão dos verbos de duas partes.
+c Leave a legacy | Deixar um legado
+c Follow in his footsteps | Seguir os passos dele
+c Pass the torch | Passar a tocha
+c Take after | Puxar a, parecer-se com
+c Live up to | Estar à altura de
+c In memory of | Em memória de
+c Cherish | Guardar com carinho
+c Long after I'm gone | Muito depois de eu partir
+c Our children's children | Os filhos dos nossos filhos
+c The apple doesn't fall far from the tree | Filho de peixe, peixinho é
+s jose You don't need money to leave a legacy. | Você não precisa de dinheiro para deixar um legado.
+s lucas My father served his country, and I decided to follow in his footsteps. | O meu pai serviu ao país, e eu decidi seguir os passos dele.
+s beto A teacher's job is to pass the torch. | O trabalho de um professor é passar a tocha.
+s clara Our children take after their father. They never stop talking. | Os nossos filhos puxaram ao pai. Eles nunca param de falar.
+s ayrton I try to live up to my grandfather's name. | Eu tento estar à altura do nome do meu avô.
+s helena I play this song in memory of my first teacher. | Eu toco esta música em memória da minha primeira professora.
+s maria Cherish the small moments, because they are the big ones. | Guarde com carinho os pequenos momentos, porque eles são os grandes.
+s rafael These trees will give shade long after I'm gone. | Estas árvores vão dar sombra muito depois de eu partir.
+s flavia We take care of this land for our children's children. | Nós cuidamos desta terra para os filhos dos nossos filhos.
+s maria Davi puts salt in everything, too. The apple doesn't fall far from the tree! | O Davi também põe sal em tudo. Filho de peixe, peixinho é!
+N Falar do que fica | will be + particípio: His work will be remembered. // so that + may = para que possam: We plant so that they may eat. // take after = puxar a; look after = cuidar de; look up to = admirar. Uma palavrinha muda tudo. // “Legacy” não é só dinheiro: é o que continua na sala depois que a gente sai.
+f 2 footsteps / footnotes / football | “Follow in his footsteps” = seguir os passos dele.
+f 3 torch / touch / porch | “Pass the torch” = passar a tocha.
+f 4 after / along / under | “Take after” = puxar a, parecer-se com.
+f 5 live / leave / life | “Live up to” = estar à altura de. “Leave” é partir ou deixar.
+x Your daughter sings just like your mother. What do you say? | *She takes after her grandmother. | She takes her grandmother away. | She takes off her grandmother. | “Take after” = puxar a.
+x What is the best thing to leave to your children? | *A good name and a full table | A statue of yourself | A secret bank account | O melhor legado se deixa em vida.
+x Someone says, “It's time to pass the torch.” What does this person want? | *To let the next generation continue the work | To buy a flashlight | To run away from a fire | “Pass the torch” = passar a tocha.
+P “Legacy” tem a força no começo: “LÉ-gâ-si”. O meio quase desaparece. | schwa
+T1 Os filhos dos nossos filhos | Falar do que continua. | Quando você concluir esta lição, vai saber dizer em inglês o que quer deixar.
+T2 Passar a tocha | Agradecer a quem veio antes e preparar quem vem depois. | Quando olhar para as crianças da casa, vai reconhecer um gesto antigo.
+D A ponte de pão
+helena: Ayrton, come and look at this! | Ayrton, venha ver isto!
+miguel: Heloísa has built a bridge with her bread! | A Heloísa construiu uma ponte com o pão dela!
+ayrton: Is it safe? Who approved the design? | É segura? Quem aprovou o projeto?
+heloisa: Me! The ant can cross now. | Eu! A formiga já pode atravessar.
+helena: The apple doesn't fall far from the tree. | Filho de peixe, peixinho é.
+ayrton: I'm not crying. There is bread in my eye. | Eu não estou chorando. Entrou pão no meu olho.
+L O filho que não quer ser chef
+gabriel: Davi told me that he doesn't want to be a chef. | O Davi me disse que não quer ser chef.
+maria: And did it hurt a little? | E doeu um pouco?
+gabriel: A little. He wants to fix airplanes. | Um pouco. Ele quer consertar aviões.
+maria: Have you seen how he cleans his tools before he puts them away? | Você já viu como ele limpa as ferramentas antes de guardar?
+gabriel: The same way I clean my knives. | Do mesmo jeito que eu limpo as minhas facas.
+maria: So you have already passed the torch, my love. | Então você já passou a tocha, meu amor.
+? What does Davi want to do? | *Fix airplanes | Be a chef | Sell knives
+? What does he do just like his father? | *He takes care of his tools | He makes soup | He sings in the kitchen
+? What has Gabriel really given his son? | *A way of working | A restaurant | A set of knives
+H 🏯 O Mesmo Nome na Porta | Japão, ano de 718. Conta a tradição que um monge achou uma fonte de água quente e pediu a um rapaz que recebesse ali os viajantes. O rapaz abriu uma pousada. José conta o que veio depois.
+jose: When he got old, he passed the inn to his son, and the son took his father's name. | Quando ficou velho, ele passou a pousada ao filho, e o filho tomou o nome do pai.
+arthur: The same name? | O mesmo nome?
+jose: Yes, Zengoro. And then the grandson became Zengoro, too. | Sim, Zengoro. E depois o neto também se tornou Zengoro.
+!de What did each son receive with the inn? | *His father's name | A new hat | A boat | O nome não era enfeite. Era responsabilidade.
+beatriz: There were wars, fires, and earthquakes. Every time, they opened the door again. | Houve guerras, incêndios e terremotos. Toda vez, eles abriram a porta de novo.
+arthur: And when did the inn close? | E quando a pousada fechou?
+!m O que você acha que José respondeu? | *Mil e trezentos anos depois, ela ainda recebia hóspedes | Cem anos depois | Na primeira tempestade | A mesma família, a mesma fonte, a mesma porta.
+jose: More than forty generations have said “welcome” at that door. | Mais de quarenta gerações disseram “bem-vindo” naquela porta.
+arthur: Forty! How did they do it, Dad? | Quarenta! Como eles conseguiram, papai?
+!ce Complete: “Each one took care of it so that the next one ___ open the door.” | *could | does | has | “So that” + could = para que pudesse.
+beatriz: Each one knew that the inn wasn't only his. | Cada um sabia que a pousada não era só dele.
+arthur: Then whose was it? | Então de quem era?
+!de What is the best answer to Arthur's question? | *It belonged to the next generation, too | It belonged to the bank | It belonged to nobody | Uma geração louvará as tuas obras à outra.
+R rafael You have worked all your life. What would you like to leave behind? | Você trabalhou a vida inteira. O que gostaria de deixar?
+> A good name and a family that stays together. | Um bom nome e uma família que fica unida. | Trees for our children's children. ; My father's watch and his advice. ; I'd like to pass the torch to my daughter.
++ And does anybody want to follow in your footsteps? | E alguém quer seguir os seus passos?
+> My son takes after me. He never gives up. | O meu filho puxou a mim. Ele nunca desiste. | My granddaughter, sir. She is only six! ; Maybe. I let them choose. ; Not in my job, but in my faith.
++ That's a beautiful legacy. What will they remember? | É um lindo legado. Do que eles vão se lembrar?
+> The songs, the bread, and the open door. | Das canções, do pão e da porta aberta. | That I always came home. ; The stories I told at dinner. ; That I loved their mother.
+I Você é o tipo de pessoa que planta o nome da família em terra boa.
+J Quando alguém disser que você se parece com os seus avós, vai sorrir por dentro.
+F Imagine uma porta antiga, gasta pela mão de quarenta gerações. | A maçaneta brilha onde todos seguraram. | Perceba a sua mão chegando.
+
+=== 130 | w57 | tion r_sound final_consonant
+G Revisão final: passado, presente e futuro numa história só, a sua.
+c Congratulations | Parabéns
+c A dream come true | Um sonho realizado
+c I couldn't have done it without you | Eu não teria conseguido sem você
+c Cross the finish line | Cruzar a linha de chegada
+c From this day forward | De hoje em diante
+c The journey has just begun | A jornada está só começando
+c Keep the faith | Guardar a fé
+c We made it | Nós conseguimos
+c With flying colors | Com louvor
+c Stand tall | Ficar de cabeça erguida
+s ayrton Congratulations! You have built a bridge between two languages. | Parabéns! Você construiu uma ponte entre duas línguas.
+s maria Talking to my grandson in English is a dream come true. | Conversar com o meu neto em inglês é um sonho realizado.
+s gabriel Thank you, my love. I couldn't have done it without you. | Obrigado, meu amor. Eu não teria conseguido sem você.
+s lucas Walk or run, but cross the finish line. | Ande ou corra, mas cruze a linha de chegada.
+s beto From this day forward, every book in English is open to you. | De hoje em diante, todo livro em inglês está aberto para você.
+s helena You know the notes now. The journey has just begun. | Agora você conhece as notas. A jornada está só começando.
+s jose When the road is long, keep the faith. | Quando a estrada for longa, guarde a fé.
+s beatriz We made it, and we did it together! | Nós conseguimos, e conseguimos juntos!
+s clara She passed the test with flying colors. | Ela passou na prova com louvor.
+s alice Stand tall, look up, and say your name. | Fique de cabeça erguida, olhe para cima e diga o seu nome.
+N Tudo o que você já tem | I was, I am, I will be: três tempos, uma pessoa só. // I have learned = aprendi, e isso continua comigo. // If I had given up, I wouldn't be here = se eu tivesse desistido, não estaria aqui. // May you never stop learning = que você nunca pare de aprender. // Esta é a última nota do curso. As próximas são suas.
+f 3 without / within / with | “Without you” = sem você.
+f 5 forward / backward / afterward | “From this day forward” = de hoje em diante.
+f 9 colors / flowers / collars | “With flying colors” = com louvor, de bandeiras ao vento.
+f 10 tall / tell / toll | “Stand tall” = ficar de cabeça erguida.
+x Someone asks, “Do you speak English?” What do you answer now? | *Yes, I do. How can I help you? | No, sorry. Goodbye. | Only on Tuesdays. | “Yes, I do.” Três palavras, e uma estrada inteira por trás delas.
+x You get your diploma and see the people who helped you. What do you tell them? | *I couldn't have done it without you. | I did it all alone. | Who are you? | “I couldn't have done it without you” = eu não teria conseguido sem você.
+x What comes after the last lesson? | *The journey has just begun. | Nothing. Throw away the books. | The same lesson, forever. | “The journey has just begun” = a jornada está só começando.
+P “Congratulations” tem cinco partes, e a mais forte é a quarta: “kân-grâ-tchu-LÊI-shâns”. Diga de um fôlego só. | tion
+T1 Nós conseguimos | Receber o que é seu e agradecer. | Quando você concluir esta lição, vai olhar para trás e ver uma estrada inteira.
+T2 De hoje em diante | Fazer da língua uma casa. | Quando alguém falar inglês perto de você, uma porta vai se abrir por dentro.
+D O ensaio da formatura
+theo: Do we throw our hats now? | A gente joga o chapéu agora?
+miguel: Not yet! First, we get the diploma. | Ainda não! Primeiro, a gente recebe o diploma.
+laura: I threw my shoe! | Eu joguei o meu sapato!
+cecilia: Me, too! | Eu também!
+noah: It hit the mayor! | Acertou o prefeito!
+davi: The journey has just begun, and we are already in trouble! | A jornada está só começando, e nós já estamos encrencados!
+L O pai na pista
+lucas: In the middle of the race, the runner fell. His leg was hurt, and his dream was over. | No meio da corrida, o corredor caiu. A perna estava machucada, e o sonho tinha acabado.
+theo: Did he give up, Dad? | Ele desistiu, papai?
+lucas: No. He got up and began to jump on one leg. Then a man ran onto the track. | Não. Ele se levantou e começou a pular numa perna só. Então um homem entrou correndo na pista.
+theo: A police officer? | Um policial?
+lucas: His father. He told his son that they would finish the race together. | O pai dele. Ele disse ao filho que eles terminariam a corrida juntos.
+theo: And they did cross the finish line! | E eles cruzaram, sim, a linha de chegada!
+? What happened to the runner? | *He hurt his leg | He won the race | He lost his shoes
+? Who ran onto the track? | *His father | A police officer | Another runner
+? How did the race end? | *Father and son finished it together | The runner went home | Nobody finished it
+H 🎓 O Último Nome da Lista | Praça da cidade, fim de tarde. Bandeirinhas, um piano debaixo da figueira, seis famílias de roupa nova. Na mesa, um diploma. Na primeira fila, uma cadeira vazia. Tio Bento ajeita a gravata.
+beto: Good evening, everyone! Tonight, we are going to honor a student who never gave up. | Boa noite a todos! Hoje à noite, vamos homenagear um aluno que nunca desistiu.
+clara: This student studied before breakfast, after work, and even on rainy days. | Esse aluno estudou antes do café, depois do trabalho e até em dias de chuva.
+!de Who are they going to honor tonight? | *A student who never gave up | The mayor | The best cook in town | Ninguém diz o nome. As crianças riem baixinho.
+jose: I remember the first day. This student could only say “hello.” | Eu me lembro do primeiro dia. Esse aluno só sabia dizer “hello”.
+maria: And now, this student understands every word I am saying. | E agora esse aluno entende cada palavra que eu estou dizendo.
+!m De quem você acha que eles estão falando? | *De mim | Do Tio Bento | Do Gabriel | A cadeira da primeira fila é sua. Sempre foi.
+lucas: You have fought the good fight. | Você combateu o bom combate.
+helena: You have finished the course. | Você completou a carreira.
+!ce Rafael termina a frase. Complete: “And you have ___ the faith.” | *kept | keep | keeping | “Have” + particípio: “kept” = guardou.
+ayrton: Miguel, what is the last name on the list? | Miguel, qual é o último nome da lista?
+miguel: It's the person who is listening to us right now! | É a pessoa que está nos ouvindo agora mesmo!
+bento: Stand tall, my friend. The journey has just begun. | Cabeça erguida, meu amigo. A jornada está só começando.
+!de Whose name is the last one on the list? | *Mine | The mayor's | Uncle Bento's | A praça inteira fica de pé. Alguém joga um sapato para o alto.
+R bento Congratulations! You have finished the course. How do you feel? | Parabéns! Você terminou o curso. Como está se sentindo?
+> Grateful. I couldn't have done it without my family. | Grato. Eu não teria conseguido sem a minha família. | I can't believe it. We made it! ; Happy, sir. It's a dream come true. ; Tired, proud, and ready for more.
++ And what will you do with your English from this day forward? | E o que você vai fazer com o seu inglês de hoje em diante?
+> I'm going to help someone who is just beginning. | Eu vou ajudar alguém que está começando. | I'm going to read great books, sir. ; I want to travel with my children. ; I will talk to my grandson every Sunday.
++ That makes this old eagle very happy. What would you like to tell your friends? | Isso deixa esta velha águia muito feliz. O que você gostaria de dizer aos seus amigos?
+> Stand tall, and keep the faith! | Cabeça erguida, e guardem a fé! | The journey has just begun. ; God bless you all. ; I'll never stop learning.
+I Você é o tipo de pessoa que termina o que começa.
+J Quando ouvir inglês, em qualquer lugar do mundo, você vai se sentir em casa.
+F Imagine uma praça ao entardecer, cheia de rostos que você conhece. | Alguém diz o seu nome, com sotaque de casa. | Perceba que a porta que se abre agora é a sua voz.

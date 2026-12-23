@@ -1,0 +1,767 @@
+{
+ "id": "L109",
+ "number": 109,
+ "origin": "autoral",
+ "title": "Ideias que Formaram o Ocidente",
+ "grammar": "Relatar com cautela: is said to, is believed to, is thought to have + particípio.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Date back to",
+   "pt": "Remontar a"
+  },
+  {
+   "id": "c2",
+   "en": "Is said to",
+   "pt": "Dizem que"
+  },
+  {
+   "id": "c3",
+   "en": "The cradle of",
+   "pt": "O berço de"
+  },
+  {
+   "id": "c4",
+   "en": "Shape the way we live",
+   "pt": "Moldar o nosso modo de viver"
+  },
+  {
+   "id": "c5",
+   "en": "A common heritage",
+   "pt": "Uma herança comum"
+  },
+  {
+   "id": "c6",
+   "en": "Deep roots",
+   "pt": "Raízes profundas"
+  },
+  {
+   "id": "c7",
+   "en": "Regardless of",
+   "pt": "Independentemente de"
+  },
+  {
+   "id": "c8",
+   "en": "The dignity of every person",
+   "pt": "A dignidade de cada pessoa"
+  },
+  {
+   "id": "c9",
+   "en": "Owe a debt to",
+   "pt": "Ter uma dívida com"
+  },
+  {
+   "id": "c10",
+   "en": "A day off",
+   "pt": "Um dia de folga"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "beto",
+   "en": "Some of our laws date back to ancient Rome.",
+   "pt": "Algumas das nossas leis remontam à Roma antiga."
+  },
+  {
+   "id": "s2",
+   "who": "clara",
+   "en": "An apple a day is said to keep the doctor away.",
+   "pt": "Dizem que uma maçã por dia mantém o médico longe."
+  },
+  {
+   "id": "s3",
+   "who": "beto",
+   "en": "Athens is known as the cradle of democracy.",
+   "pt": "Atenas é conhecida como o berço da democracia."
+  },
+  {
+   "id": "s4",
+   "who": "beto",
+   "en": "Very old ideas still shape the way we live.",
+   "pt": "Ideias muito antigas ainda moldam o nosso modo de viver."
+  },
+  {
+   "id": "s5",
+   "who": "clara",
+   "en": "These songs are part of a common heritage.",
+   "pt": "Estas canções fazem parte de uma herança comum."
+  },
+  {
+   "id": "s6",
+   "who": "beto",
+   "en": "A tree with deep roots doesn't fear the wind.",
+   "pt": "Uma árvore com raízes profundas não teme o vento."
+  },
+  {
+   "id": "s7",
+   "who": "clara",
+   "en": "I see every child, regardless of the parents' salary.",
+   "pt": "Eu atendo todas as crianças, independentemente do salário dos pais."
+  },
+  {
+   "id": "s8",
+   "who": "beto",
+   "en": "This law protects the dignity of every person.",
+   "pt": "Esta lei protege a dignidade de cada pessoa."
+  },
+  {
+   "id": "s9",
+   "who": "beto",
+   "en": "We all owe a debt to teachers we have forgotten.",
+   "pt": "Todos nós temos uma dívida com professores que esquecemos."
+  },
+  {
+   "id": "s10",
+   "who": "clara",
+   "en": "Even a doctor needs a day off.",
+   "pt": "Até uma médica precisa de um dia de folga."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "O filósofo do café da manhã",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "gael",
+     "en": "Dad, I'm a Greek philosopher. I ask questions.",
+     "pt": "Papai, eu sou um filósofo grego. Eu faço perguntas."
+    },
+    {
+     "who": "beto",
+     "en": "Very well. Ask me anything.",
+     "pt": "Muito bem. Pergunte o que quiser."
+    },
+    {
+     "who": "gael",
+     "en": "If I put milk on my cereal, is it a soup?",
+     "pt": "Se eu puser leite no meu cereal, ele é uma sopa?"
+    },
+    {
+     "who": "beto",
+     "en": "That's a deep question. I need to sit down.",
+     "pt": "É uma pergunta profunda. Eu preciso me sentar."
+    },
+    {
+     "who": "clara",
+     "en": "Socrates, finish your soup and brush your teeth.",
+     "pt": "Sócrates, termine a sua sopa e escove os dentes."
+    },
+    {
+     "who": "laura",
+     "en": "I want soup with bananas!",
+     "pt": "Eu quero sopa com banana!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "A bênção escondida",
+  "lines": [
+   {
+    "who": "beto",
+    "en": "Do you know where the word “goodbye” comes from?",
+    "pt": "Você sabe de onde vem a palavra “goodbye”?"
+   },
+   {
+    "who": "clara",
+    "en": "From “good,” I suppose.",
+    "pt": "De “good”, eu suponho."
+   },
+   {
+    "who": "beto",
+    "en": "It is believed to date back to an old blessing: “God be with you.”",
+    "pt": "Acredita-se que ela remonte a uma bênção antiga: “Deus esteja com você.”"
+   },
+   {
+    "who": "clara",
+    "en": "So we bless people every day without knowing it!",
+    "pt": "Então nós abençoamos as pessoas todos os dias sem saber!"
+   },
+   {
+    "who": "beto",
+    "en": "Yes, even on the phone, and even when we are in a hurry.",
+    "pt": "Sim, até no telefone, e até quando estamos com pressa."
+   },
+   {
+    "who": "clara",
+    "en": "Then from now on, I'm going to say it slowly.",
+    "pt": "Então, de agora em diante, eu vou dizer devagar."
+   }
+  ],
+  "questions": [
+   {
+    "q": "What does “goodbye” come from?",
+    "options": [
+     "A blessing",
+     "A song",
+     "The name of a king"
+    ],
+    "answer": "A blessing",
+    "lang": "pt"
+   },
+   {
+    "q": "What does the old blessing say?",
+    "options": [
+     "God be with you",
+     "Good night to you",
+     "Go in a hurry"
+    ],
+    "answer": "God be with you",
+    "lang": "pt"
+   },
+   {
+    "q": "What is Clara going to do?",
+    "options": [
+     "Say the word slowly",
+     "Stop using the phone",
+     "Say it only on Sundays"
+    ],
+    "answer": "Say the word slowly",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "Quem Inventou a Folga?",
+  "icon": "🗓️",
+  "cast": [
+   "gael",
+   "beto",
+   "clara"
+  ],
+  "intro": "Domingo à tarde. Gael está deitado na rede, olhando para o teto da varanda, quando faz uma pergunta que põe Beto em pé.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "gael",
+      "en": "Dad, who invented the day off?",
+      "pt": "Papai, quem inventou o dia de folga?"
+     },
+     {
+      "who": "beto",
+      "en": "Not the Romans, son. Their slaves had no weekly rest.",
+      "pt": "Os romanos é que não foram, filho. Os escravos deles não tinham descanso semanal."
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "De onde você acha que veio a ideia?",
+     "options": [
+      "De um mandamento, no deserto",
+      "De um rei preguiçoso",
+      "De uma fábrica inglesa"
+     ],
+     "answer": "De um mandamento, no deserto",
+     "lang": "pt",
+     "why": "Mais de três mil anos atrás, ao pé de uma montanha."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "beto",
+      "en": "On the seventh day, everyone rested: the children, the servants, and even the ox.",
+      "pt": "No sétimo dia, todos descansavam: os filhos, os servos e até o boi."
+     },
+     {
+      "who": "gael",
+      "en": "Even the ox? I like this law!",
+      "pt": "Até o boi? Eu gosto dessa lei!"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Who could rest on the seventh day?",
+     "options": [
+      "Everyone, even the servants",
+      "Only the king",
+      "Only the ox"
+     ],
+     "answer": "Everyone, even the servants",
+     "lang": "en",
+     "why": "O descanso já não dependia do humor do patrão."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "clara",
+      "en": "A famous Roman is said to have laughed at it.",
+      "pt": "Dizem que um romano famoso riu daquilo."
+     },
+     {
+      "who": "beto",
+      "en": "He said that they were wasting almost a seventh of their lives.",
+      "pt": "Ele disse que eles desperdiçavam quase um sétimo da vida."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Menos de três séculos depois, em 321, um imperador de Roma fez do domingo um dia de descanso. Complete: “That old idea still ___ the way we live.”",
+     "options": [
+      "shapes",
+      "shape",
+      "shaping"
+     ],
+     "answer": "shapes",
+     "lang": "en",
+     "why": "“Idea” é singular: “shapes” = molda."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "gael",
+      "en": "So I'm not being lazy. I'm protecting a common heritage!",
+      "pt": "Então eu não estou com preguiça. Estou protegendo uma herança comum!"
+     },
+     {
+      "who": "clara",
+      "en": "Very good, Moses. Now make some room in the hammock for your parents.",
+      "pt": "Muito bem, Moisés. Agora abra espaço na rede para os seus pais."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What does Clara want?",
+     "options": [
+      "To rest in the hammock, too",
+      "To send Gael to school",
+      "To wash the dishes"
+     ],
+     "answer": "To rest in the hammock, too",
+     "lang": "en",
+     "why": "A rede aguentou os quatro. Por seis minutos."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "beto",
+  "ask": "If you could thank someone from the past, who would it be?",
+  "askPt": "Se você pudesse agradecer a alguém do passado, quem seria?",
+  "model": "The man who printed the first books.",
+  "modelPt": "O homem que imprimiu os primeiros livros.",
+  "accept": [
+   "The man who printed the first books.",
+   "Whoever invented the day off!",
+   "My great-grandparents, sir.",
+   "We owe a debt to many people."
+  ],
+  "turns": [
+   {
+    "ask": "Good choice! And which old idea still shapes your life?",
+    "askPt": "Boa escolha! E que ideia antiga ainda molda a sua vida?",
+    "model": "The dignity of every person.",
+    "modelPt": "A dignidade de cada pessoa.",
+    "accept": [
+     "The dignity of every person.",
+     "A day of rest with my family.",
+     "“Love your neighbor,” sir.",
+     "The idea that no one is above the law."
+    ]
+   },
+   {
+    "ask": "That idea has deep roots. How do you teach it to your children?",
+    "askPt": "Essa ideia tem raízes profundas. Como você a ensina aos seus filhos?",
+    "model": "By example, regardless of who is watching.",
+    "modelPt": "Pelo exemplo, independentemente de quem esteja olhando.",
+    "accept": [
+     "By example, regardless of who is watching.",
+     "We talk about it at dinner.",
+     "I say “thank you” to everyone.",
+     "With stories, like you do."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w80",
+ "tips": [
+  "silent",
+  "th_voiced",
+  "final_consonant"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que sabe de onde vieram as coisas boas que tem.",
+  "presupposition": "Quando disser “goodbye”, você vai ouvir, lá no fundo, uma bênção.",
+  "futurePacing": [
+   "Imagine uma rede balançando num domingo à tarde.",
+   "O boi, o servo e o rei também estão descansando.",
+   "Perceba que esse silêncio tem mais de três mil anos."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "De onde vêm as ideias",
+   "objective": "Contar a origem das coisas com cuidado.",
+   "intro": "Quando você concluir esta lição, vai saber dizer o que é certo e o que “dizem que”.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "You aren't sure that a story is true. How do you tell it?",
+     "options": [
+      "He is said to have walked for three days.",
+      "He walked for three days, and I was there.",
+      "He says to walk for three days."
+     ],
+     "answer": "He is said to have walked for three days.",
+     "explain": "“Is said to have” + particípio = dizem que ele fez.",
+     "speak": "He is said to have walked for three days."
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "“The king and the servant have the same worth.” Which idea is this?",
+     "options": [
+      "The dignity of every person",
+      "The cradle of democracy",
+      "A day off for the king"
+     ],
+     "answer": "The dignity of every person",
+     "explain": "A dignidade não depende do cargo.",
+     "speak": "The dignity of every person"
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Raízes profundas",
+   "objective": "Falar de dignidade, de herança e de gratidão.",
+   "intro": "Quando descansar no domingo, vai saber a quem agradecer.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Contar sem afirmar demais",
+     "body": "is said to + verbo = dizem que: He is said to be wise.\nis believed to = acredita-se que; is thought to = supõe-se que.\nPara o passado, to have + particípio: He is said to have written it in one night.\nQuem estuda história mostra o tamanho da certeza.",
+     "examples": [
+      "s1",
+      "s2",
+      "s7"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s1",
+     "blank": "date",
+     "options": [
+      "date",
+      "dates",
+      "dating"
+     ],
+     "explain": "“Laws” é plural: “they date back to” = remontam a."
+    },
+    {
+     "kind": "fill",
+     "ref": "s2",
+     "blank": "said",
+     "options": [
+      "said",
+      "say",
+      "saying"
+     ],
+     "explain": "“Is said to” = dizem que."
+    },
+    {
+     "kind": "fill",
+     "ref": "s7",
+     "blank": "regardless",
+     "options": [
+      "regardless",
+      "regarding",
+      "regards"
+     ],
+     "explain": "“Regardless of” = independentemente de."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s2",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "A bênção escondida",
+   "objective": "Captar quem fala, o que acontece e por quê.",
+   "intro": "Quando você relaxar e só escutar, vai notar que o sentido chega antes da tradução.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s10"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s5"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "O filósofo do café da manhã",
+   "objective": "Prever a próxima fala, como numa conversa de verdade.",
+   "intro": "Quando você adivinhar a resposta antes de ela aparecer, vai saber que já pensa em inglês.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.3"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.4",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Ganhar firmeza na dicção e responder de viva voz.",
+   "intro": "Quando você falar devagar e com calma, vai notar que a clareza vem sozinha.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Debt” não tem som de B: “dét”. A letra está ali só para lembrar o latim “debitum”.",
+     "tip": "silent"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s9",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s4",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s3",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s8",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "Quem Inventou a Folga?",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Which of these has deep roots?",
+     "options": [
+      "A family that has sung the same hymn for a hundred years",
+      "A hat that everybody wore last week",
+      "A tent in the desert"
+     ],
+     "answer": "A family that has sung the same hymn for a hundred years",
+     "explain": "“Deep roots” = raízes profundas.",
+     "speak": "A family that has sung the same hymn for a hundred years"
+    },
+    {
+     "kind": "fill",
+     "ref": "s9",
+     "blank": "debt",
+     "options": [
+      "debt",
+      "doubt",
+      "date"
+     ],
+     "explain": "“Owe a debt to” = ter uma dívida com."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s1"
+    },
+    {
+     "kind": "bank",
+     "ref": "s2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s9"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}

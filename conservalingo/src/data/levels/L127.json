@@ -1,0 +1,767 @@
+{
+ "id": "L127",
+ "number": 127,
+ "origin": "autoral",
+ "title": "Apresentações sem Apoio",
+ "grammar": "Placas na estrada da fala: as I was saying; that brings me to; to make a long story short.",
+ "chunks": [
+  {
+   "id": "c1",
+   "en": "Off the top of my head",
+   "pt": "Assim, de cabeça"
+  },
+  {
+   "id": "c2",
+   "en": "As I was saying",
+   "pt": "Como eu ia dizendo"
+  },
+  {
+   "id": "c3",
+   "en": "That brings me to",
+   "pt": "Isso me leva a"
+  },
+  {
+   "id": "c4",
+   "en": "To make a long story short",
+   "pt": "Resumindo a história"
+  },
+  {
+   "id": "c5",
+   "en": "Speak from the heart",
+   "pt": "Falar com o coração"
+  },
+  {
+   "id": "c6",
+   "en": "Without notes",
+   "pt": "Sem anotações"
+  },
+  {
+   "id": "c7",
+   "en": "Think on your feet",
+   "pt": "Pensar rápido"
+  },
+  {
+   "id": "c8",
+   "en": "Where was I?",
+   "pt": "Onde eu estava?"
+  },
+  {
+   "id": "c9",
+   "en": "If there is one thing",
+   "pt": "Se há uma coisa"
+  },
+  {
+   "id": "c10",
+   "en": "Thank you for having me",
+   "pt": "Obrigado por me receber"
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "who": "gabriel",
+   "en": "Off the top of my head, I know forty recipes.",
+   "pt": "Assim, de cabeça, eu sei quarenta receitas."
+  },
+  {
+   "id": "s2",
+   "who": "beto",
+   "en": "As I was saying before the bell, kings are people, too.",
+   "pt": "Como eu ia dizendo antes do sinal, reis também são gente."
+  },
+  {
+   "id": "s3",
+   "who": "clara",
+   "en": "That brings me to my last question: do you sleep well?",
+   "pt": "Isso me leva à minha última pergunta: você dorme bem?"
+  },
+  {
+   "id": "s4",
+   "who": "maria",
+   "en": "To make a long story short, we got married in May.",
+   "pt": "Resumindo a história, nós nos casamos em maio."
+  },
+  {
+   "id": "s5",
+   "who": "helena",
+   "en": "Forget the paper and speak from the heart.",
+   "pt": "Esqueça o papel e fale com o coração."
+  },
+  {
+   "id": "s6",
+   "who": "jose",
+   "en": "My grandfather could speak for an hour without notes.",
+   "pt": "O meu avô conseguia falar por uma hora sem anotações."
+  },
+  {
+   "id": "s7",
+   "who": "lucas",
+   "en": "When the plan fails, you have to think on your feet.",
+   "pt": "Quando o plano falha, você tem que pensar rápido."
+  },
+  {
+   "id": "s8",
+   "who": "ayrton",
+   "en": "Sorry, the phone rang. Where was I?",
+   "pt": "Desculpe, o telefone tocou. Onde eu estava?"
+  },
+  {
+   "id": "s9",
+   "who": "flavia",
+   "en": "If there is one thing I know, it's corn.",
+   "pt": "Se há uma coisa que eu conheço, é milho."
+  },
+  {
+   "id": "s10",
+   "who": "alice",
+   "en": "Good evening, and thank you for having me.",
+   "pt": "Boa noite, e obrigada por me receber."
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "title": "Resumindo a história",
+   "vocab": [
+    "c8",
+    "c9",
+    "c10"
+   ],
+   "lines": [
+    {
+     "who": "gabriel",
+     "en": "To make a long story short, that's how I met your mother.",
+     "pt": "Resumindo a história, foi assim que eu conheci a mãe de vocês."
+    },
+    {
+     "who": "davi",
+     "en": "Dad, that was forty minutes!",
+     "pt": "Papai, foram quarenta minutos!"
+    },
+    {
+     "who": "maria",
+     "en": "And he forgot the most important part.",
+     "pt": "E ele se esqueceu da parte mais importante."
+    },
+    {
+     "who": "gabriel",
+     "en": "As I was saying, there was a fire in the kitchen.",
+     "pt": "Como eu ia dizendo, havia um incêndio na cozinha."
+    },
+    {
+     "who": "liz",
+     "en": "A fire? Tell it again, Daddy!",
+     "pt": "Um incêndio? Conta de novo, papai!"
+    },
+    {
+     "who": "davi",
+     "en": "Oh, no!",
+     "pt": "Ah, não!"
+    }
+   ]
+  }
+ ],
+ "listening": {
+  "title": "A tela preta",
+  "lines": [
+   {
+    "who": "beatriz",
+    "en": "The screen went black in the middle of my presentation.",
+    "pt": "A tela ficou preta no meio da minha apresentação."
+   },
+   {
+    "who": "jose",
+    "en": "In front of all those clients?",
+    "pt": "Na frente de todos aqueles clientes?"
+   },
+   {
+    "who": "beatriz",
+    "en": "Yes. So I closed the computer and picked up a chair.",
+    "pt": "Sim. Então eu fechei o computador e peguei uma cadeira."
+   },
+   {
+    "who": "jose",
+    "en": "A chair?",
+    "pt": "Uma cadeira?"
+   },
+   {
+    "who": "beatriz",
+    "en": "I said, “Thirty pictures can't show you this. Please, sit down.”",
+    "pt": "Eu disse: “Trinta imagens não conseguem mostrar isto. Por favor, sente-se.”"
+   },
+   {
+    "who": "jose",
+    "en": "And the chair spoke for itself!",
+    "pt": "E a cadeira falou por si!"
+   }
+  ],
+  "questions": [
+   {
+    "q": "What went wrong?",
+    "options": [
+     "The screen stopped working",
+     "The chair broke",
+     "The clients didn't come"
+    ],
+    "answer": "The screen stopped working",
+    "lang": "pt"
+   },
+   {
+    "q": "What did Beatriz do?",
+    "options": [
+     "She used a real chair",
+     "She went home",
+     "She called an electrician"
+    ],
+    "answer": "She used a real chair",
+    "lang": "pt"
+   },
+   {
+    "q": "What does José mean?",
+    "options": [
+     "The chair convinced them",
+     "The chair can really talk",
+     "The chair was noisy"
+    ],
+    "answer": "The chair convinced them",
+    "lang": "pt"
+   }
+  ]
+ },
+ "chronicle": {
+  "title": "Conte-lhes o Sonho",
+  "icon": "🎤",
+  "cast": [
+   "alice",
+   "theo",
+   "lucas"
+  ],
+  "intro": "Washington, 28 de agosto de 1963. Duzentas e cinquenta mil pessoas, um calor imenso. O último orador é um pastor de trinta e quatro anos, Martin Luther King. Ele traz o discurso escrito. Alice conta a história.",
+  "segments": [
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "He had been reading for several minutes. It was a good speech, but something was missing.",
+      "pt": "Ele lia já havia alguns minutos. Era um bom discurso, mas faltava alguma coisa."
+     },
+     {
+      "who": "theo",
+      "en": "Was he nervous, Mom?",
+      "pt": "Ele estava nervoso, mamãe?"
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "What was he doing at first?",
+     "options": [
+      "Reading his speech",
+      "Singing a song",
+      "Waiting for the rain"
+     ],
+     "answer": "Reading his speech",
+     "lang": "en",
+     "why": "Todas as palavras no lugar. E um papel entre ele e o povo."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "A friend of his, the singer Mahalia Jackson, was standing nearby.",
+      "pt": "Uma amiga dele, a cantora Mahalia Jackson, estava em pé ali perto."
+     },
+     {
+      "who": "lucas",
+      "en": "They say that she called out, “Tell them about the dream, Martin!”",
+      "pt": "Contam que ela gritou: “Conte a eles sobre o sonho, Martin!”"
+     }
+    ],
+    "stop": {
+     "kind": "moral",
+     "q": "O que você acha que ele fez?",
+     "options": [
+      "Deixou o papel de lado e falou com o coração",
+      "Pediu silêncio a ela",
+      "Leu mais depressa"
+     ],
+     "answer": "Deixou o papel de lado e falou com o coração",
+     "lang": "pt",
+     "why": "O professor saiu de cena, e o pastor começou a pregar."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "alice",
+      "en": "He looked up, and he didn't need his notes anymore.",
+      "pt": "Ele ergueu os olhos, e já não precisou das anotações."
+     },
+     {
+      "who": "lucas",
+      "en": "He spoke of a day when his children would be judged by their character.",
+      "pt": "Ele falou de um dia em que os filhos dele seriam julgados pelo caráter."
+     }
+    ],
+    "stop": {
+     "kind": "complete",
+     "q": "Complete: “He put the paper aside and spoke from the ___.”",
+     "options": [
+      "heart",
+      "hurt",
+      "hard"
+     ],
+     "answer": "heart",
+     "lang": "en",
+     "why": "“Speak from the heart” = falar com o coração."
+    }
+   },
+   {
+    "lines": [
+     {
+      "who": "theo",
+      "en": "So the most famous part wasn't on the paper?",
+      "pt": "Então a parte mais famosa não estava no papel?"
+     },
+     {
+      "who": "alice",
+      "en": "No. It was already in him. He had carried it for years.",
+      "pt": "Não. Já estava nele. Ele a carregava havia anos."
+     }
+    ],
+    "stop": {
+     "kind": "deduce",
+     "q": "Why could he speak without notes?",
+     "options": [
+      "He was saying what he believed",
+      "He was good at math",
+      "Someone was whispering to him"
+     ],
+     "answer": "He was saying what he believed",
+     "lang": "en",
+     "why": "Deus não nos deu espírito de covardia, mas de poder, de amor e de moderação."
+    }
+   }
+  ]
+ },
+ "roleplay": {
+  "who": "helena",
+  "ask": "Tonight, you are going to speak without notes. Are you ready?",
+  "askPt": "Hoje à noite, você vai falar sem anotações. Está pronto?",
+  "model": "Yes. I'm going to speak from the heart.",
+  "modelPt": "Sim. Eu vou falar com o coração.",
+  "accept": [
+   "Yes. I'm going to speak from the heart.",
+   "I'm nervous, but I know my story.",
+   "I have practiced in front of the mirror.",
+   "If there is one thing I know, it's this."
+  ],
+  "turns": [
+   {
+    "ask": "And if you get lost in the middle?",
+    "askPt": "E se você se perder no meio?",
+    "model": "I'll smile and ask, “Where was I?”",
+    "modelPt": "Eu sorrio e pergunto: “Onde eu estava?”",
+    "accept": [
+     "I'll smile and ask, “Where was I?”",
+     "I'll think on my feet.",
+     "I'll take a deep breath.",
+     "I'll go back to the last idea."
+    ]
+   },
+   {
+    "ask": "Perfect. How will you begin?",
+    "askPt": "Perfeito. Como você vai começar?",
+    "model": "“Good evening, and thank you for having me.”",
+    "modelPt": "“Boa noite, e obrigado por me receber.”",
+    "accept": [
+     "“Good evening, and thank you for having me.”",
+     "With a question for everyone.",
+     "With a short story about my father.",
+     "I'll wait for silence, and then I'll smile."
+    ]
+   }
+  ]
+ },
+ "wisdom": "w56",
+ "tips": [
+  "r_sound",
+  "h_aspirated",
+  "th_voiced"
+ ],
+ "pnl": {
+  "identity": "Você é o tipo de pessoa que pode largar o papel, porque vive o que diz.",
+  "presupposition": "Quando faltar uma palavra, uma calma antiga vai trazer outra no lugar.",
+  "futurePacing": [
+   "Imagine uma multidão em silêncio.",
+   "Um papel dobrado volta para o bolso.",
+   "Perceba que o que você sabe de verdade já está em você."
+  ]
+ },
+ "lessons": [
+  {
+   "slot": 1,
+   "type": "fundamento",
+   "title": "Sem papel na mão",
+   "objective": "Falar com naturalidade e ligar as ideias.",
+   "intro": "Quando você concluir esta lição, as suas mãos vão estar livres.",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c1"
+    },
+    {
+     "kind": "learn",
+     "ref": "c2"
+    },
+    {
+     "kind": "learn",
+     "ref": "c3"
+    },
+    {
+     "kind": "choose",
+     "ref": "c2",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "context",
+     "q": "You were telling a story, and the doorbell rang. How do you go back to it?",
+     "options": [
+      "As I was saying",
+      "Once and for all",
+      "In the event of a story"
+     ],
+     "answer": "As I was saying",
+     "explain": "“As I was saying” = como eu ia dizendo.",
+     "speak": "As I was saying"
+    },
+    {
+     "kind": "learn",
+     "ref": "c4"
+    },
+    {
+     "kind": "learn",
+     "ref": "c5"
+    },
+    {
+     "kind": "listen",
+     "ref": "c4"
+    },
+    {
+     "kind": "choose",
+     "ref": "c5",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "context",
+     "q": "Someone asks you a hard question, and you need three seconds to think. What do you say?",
+     "options": [
+      "That's a good question. Let me see.",
+      "I don't know you.",
+      "Next, please!"
+     ],
+     "answer": "That's a good question. Let me see.",
+     "explain": "Três segundos ganhos com elegância.",
+     "speak": "That's a good question. Let me see."
+    }
+   ]
+  },
+  {
+   "slot": 2,
+   "type": "construcao",
+   "title": "Onde eu estava?",
+   "objective": "Perder-se e voltar com elegância.",
+   "intro": "Quando a ideia fugir no meio da fala, você vai saber chamá-la de volta.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Placas na estrada da fala",
+     "body": "Abrir: thank you for having me.\nLigar: that brings me to; speaking of that.\nVoltar: as I was saying; where was I?\nResumir: to make a long story short.\nGanhar três segundos com elegância: well; let me see; that's a good question.\nCom placas assim, quem ouve não se perde, e quem fala também não.",
+     "examples": [
+      "s3",
+      "s4",
+      "s5"
+     ]
+    },
+    {
+     "kind": "learn",
+     "ref": "c6"
+    },
+    {
+     "kind": "learn",
+     "ref": "c7"
+    },
+    {
+     "kind": "fill",
+     "ref": "s3",
+     "blank": "brings",
+     "options": [
+      "brings",
+      "bring",
+      "bringing"
+     ],
+     "explain": "“That” é singular: “that brings me to”."
+    },
+    {
+     "kind": "fill",
+     "ref": "s4",
+     "blank": "short",
+     "options": [
+      "short",
+      "shore",
+      "shirt"
+     ],
+     "explain": "“To make a long story short” = resumindo a história."
+    },
+    {
+     "kind": "fill",
+     "ref": "s5",
+     "blank": "heart",
+     "options": [
+      "heart",
+      "hurt",
+      "hard"
+     ],
+     "explain": "“Speak from the heart” = falar com o coração. “Hurt” é ferir."
+    },
+    {
+     "kind": "listen",
+     "ref": "c6"
+    },
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "type": "escuta",
+   "title": "A tela preta",
+   "objective": "Achar os detalhes importantes sem ler nada.",
+   "intro": "Quando você fechar os olhos e ouvir, vai perceber que já separa cada palavra.",
+   "steps": [
+    {
+     "kind": "questions"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s8"
+    },
+    {
+     "kind": "dictation",
+     "ref": "s10"
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "type": "dialogo",
+   "title": "Resumindo a história",
+   "objective": "Usar as novas expressões dentro de um diálogo real.",
+   "intro": "Quando você chegar à última fala, estas pessoas já vão parecer vizinhas suas.",
+   "dialogue": "d1",
+   "steps": [
+    {
+     "kind": "learn",
+     "ref": "c8"
+    },
+    {
+     "kind": "learn",
+     "ref": "c9"
+    },
+    {
+     "kind": "learn",
+     "ref": "c10"
+    },
+    {
+     "kind": "next",
+     "ref": "d1.2"
+    },
+    {
+     "kind": "bank",
+     "ref": "d1.4",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "listen",
+     "ref": "d1.0"
+    },
+    {
+     "kind": "choose",
+     "ref": "c8",
+     "dir": "pt-en"
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "type": "fala",
+   "title": "Fale com clareza",
+   "objective": "Dizer as frases do nível em voz alta, sem ler por letras.",
+   "intro": "Quando você imitar a música da frase, e não só as palavras, vai soar muito mais natural.",
+   "steps": [
+    {
+     "kind": "note",
+     "title": "Micro-dica de pronúncia",
+     "body": "“Heart” tem a boca aberta: “hart”. “Hurt” tem a boca quase fechada e a língua recolhida: “hârt”. Um é coração; o outro, ferir.",
+     "tip": "r_sound"
+    },
+    {
+     "kind": "speak",
+     "ref": "c1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s1"
+    },
+    {
+     "kind": "speak",
+     "ref": "s2"
+    },
+    {
+     "kind": "speak",
+     "ref": "s3"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "type": "escrita",
+   "title": "Escreva sem medo",
+   "objective": "Passar da ideia em português para a frase em inglês.",
+   "intro": "Quando você confiar na primeira resposta que vier à mente, vai se surpreender com os acertos.",
+   "steps": [
+    {
+     "kind": "bank",
+     "ref": "s4",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "bank",
+     "ref": "s3",
+     "dir": "en-pt"
+    },
+    {
+     "kind": "write",
+     "ref": "s9",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s1",
+     "hint": "first"
+    },
+    {
+     "kind": "write",
+     "ref": "s5",
+     "hint": "none"
+    },
+    {
+     "kind": "write",
+     "ref": "s6",
+     "hint": "none"
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "type": "intercalacao",
+   "title": "Tudo junto",
+   "objective": "Alternar assuntos para fixar de verdade.",
+   "intro": "Quando você acertar algo de semanas atrás, vai sentir o alicerce firme debaixo dos pés.",
+   "steps": [
+    {
+     "kind": "interleave",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "type": "cronica",
+   "title": "Conte-lhes o Sonho",
+   "objective": "Acompanhar a história e decidir o que vem a seguir.",
+   "intro": "Quando a história avançar, você vai entender primeiro o sentido e depois cada palavra.",
+   "steps": []
+  },
+  {
+   "slot": 9,
+   "type": "revisao",
+   "title": "Revisão cirúrgica",
+   "objective": "Consertar só o que precisa de conserto, sem perder tempo.",
+   "intro": "Quando você corrigir os pontos fracos hoje, amanhã eles serão os seus pontos fortes.",
+   "steps": [
+    {
+     "kind": "review",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "slot": 10,
+   "type": "checkpoint",
+   "title": "Checkpoint de Honra",
+   "objective": "Mostrar, sem pressa, que este nível é seu.",
+   "intro": "Quando você responder à última pergunta, vai olhar para trás e ver quanto caminho já andou.",
+   "steps": [
+    {
+     "kind": "listen",
+     "ref": "c3"
+    },
+    {
+     "kind": "context",
+     "q": "Your story has taken ten minutes, and people are looking at their watches. What do you say?",
+     "options": [
+      "To make a long story short, we won.",
+      "And now, the second hour!",
+      "Where is my watch?"
+     ],
+     "answer": "To make a long story short, we won.",
+     "explain": "“To make a long story short” = resumindo a história.",
+     "speak": "To make a long story short, we won."
+    },
+    {
+     "kind": "fill",
+     "ref": "s7",
+     "blank": "feet",
+     "options": [
+      "feet",
+      "foot",
+      "fit"
+     ],
+     "explain": "“Think on your feet” = pensar rápido, ali mesmo, de pé."
+    },
+    {
+     "kind": "dictation",
+     "ref": "s9"
+    },
+    {
+     "kind": "bank",
+     "ref": "s7",
+     "dir": "pt-en"
+    },
+    {
+     "kind": "write",
+     "ref": "s10",
+     "hint": "none"
+    },
+    {
+     "kind": "speak",
+     "ref": "s4"
+    },
+    {
+     "kind": "roleplay"
+    }
+   ]
+  }
+ ]
+}
