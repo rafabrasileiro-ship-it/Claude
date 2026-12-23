@@ -214,6 +214,7 @@ def _():
     (OUT / "autoteste.txt").write_text("\n".join(rows)); print("\n".join(rows), flush=True)
     voice_check(at)
     if any("ERRO" in r for r in rows): raise RuntimeError("; ".join(r for r in rows if "ERRO" in r)[:600])
+    if any(int(m[1]) != int(m[2]) for r in rows if (m := re.search(r"'(\d+) de (\d+)'", r))): raise RuntimeError("o autoteste mostrou palavras a mais ou a menos")
     late = [int(m[1]) for r in rows if (m := re.search(r"atraso máx (\d+) ms", r))]; say("  maior atraso entre a voz e as palavras (ms):", late)
     if max(late, default=0) > 220: raise RuntimeError(f"as palavras se afastam da voz: {late} ms")
 

@@ -164,7 +164,7 @@ export function sayTimed(text: string, voice: Voice, slow: boolean, onWord: (i: 
   const advance = (ms: number, ts: number[]) => {
     let i = -1;
     for (let j = 0; j < ts.length; j++) { if (ts[j] <= ms) i = j; else break; }
-    if (i > last) { last = i; onWord(i); }
+    if (i > last && i >= (range?.[0] ?? 0)) { last = i; onWord(i); }
   };
   const recorded = (uri: string, [, , ts, dur]: Clip) => {
     const from = range ? Math.max(0, ts[range[0]] - 40) : 0;
