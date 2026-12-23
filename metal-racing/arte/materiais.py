@@ -3,6 +3,7 @@
 import struct, sys, os
 # camadas do pacote mat: 0 pintura, 1 pintura gasta, 2 aço, 3 ferro escuro, 4 ferrugem, 5 borracha, 6 couro, 7 lona, 8 madeira, 9 xadrez, 10 zinco, 11 contêiner,
 #                        12 concreto, 13 pintura industrial, 14 tijolo, 15 plástico, 16 painéis, 17 sinais
+# modo: 0 cor × textura, 1 pintura do jogador, 2 segunda cor, 3 cor da vaga, 4 cor fixa só onde a textura tem tinta
 def m(cor=(1, 1, 1), modo=0, cam=0, uv=.5, rel=1, rug=1, met=0, ver=0, emi=0, canal=0, mais=0, suj=1, desg=0, ef=0):
     return (*cor, modo, cam, uv, rel, rug, met, ver, emi, canal, mais, suj, desg, ef)
 M = {
@@ -32,7 +33,7 @@ M = {
  'copper':  m((1.2, .72, .5), cam=2, uv=.8, rel=.5, rug=.8, met=1, suj=.7),
  'gun':     m((.72, .76, .84), cam=3, uv=1.2, met=1, rel=.6, rug=.75, desg=.6),
  'barrel':  m((.72, .76, .84), cam=3, uv=1.2, met=1, rel=.5, rug=.7, desg=.4, ef=1),
- 'hazard':  m((1.02, .62, .03), cam=0, ver=.5, mais=.2, desg=.8, uv=.7),
+ 'hazard':  m((1.12, .56, .03), modo=4, cam=13, uv=.45, rel=1, ver=.12, mais=.04, desg=1),
  'black':   m((.022, .022, .024), cam=0, ver=.9, mais=.1, desg=.35, uv=.7),
  'white':   m((1.0, 1.0, .97), cam=0, ver=.9, mais=.12, desg=.5, uv=.7),
  'red':     m((.60, .022, .018), cam=0, ver=1, mais=.1, desg=.5, uv=.7),

@@ -164,6 +164,25 @@ def tracks(M, x0, x1, y, w, zs=.50, rs=.34, rb=.19, nb=4):
                         M.lathe([(-w * .36, c * .9), (-w * .36, c), (w * .36, c), (w * .36, c * .74)], (0, 0, 0), np.array([[1., 0, 0], [0, 0, 1.], [0, 1., 0]]), 'tyre', 18, (1, 0), 32); M.lathe([(w * .36, c * .76), (w * .30, c * .70), (w * .30, c * .34), (w * .40, c * .28), (w * .42, .001)], (0, 0, 0), np.array([[1., 0, 0], [0, 0, 1.], [0, 1., 0]]), 'steel', 18, ang=32)
     with M.mirror(): M.box(((x0 + x1) / 2, y - w * .62, zs * .62), (x1 - x0 - rs * 2.2, .10, .16), 'iron', .02); [M.tube([(Ci[2 + i][0], y - w * .55, Ci[2 + i][1]), ((x0 + x1) / 2 + (i - 1.5) * .25, y - w * .62, zs * .74)], .035, 'iron', 7, smooth=False) for i in range(nb)]
 
+def lamina(M):
+    """Lâmina em V de limpar neve: chapa curva pintada, faixas pretas nas pontas, borda de corte aparafusada, nervuras atrás e balizas."""
+    nq = qs(11, 7)
+    for s in (1, -1):
+        def pt(t, q, d=0.):
+            p = lambda a, b: np.array([3.24 - .62 * a - .16 * math.sin(b * pi * .62) + .02 * b, s * 1.24 * a, .12 + .74 * b])
+            n = np.cross(p(t + .01, q) - p(t - .01, q), p(t, q + .01) - p(t, q - .01)) * s; return p(t, q) + n / np.linalg.norm(n) * d
+        M.loft([[pt(t, q) for q in np.linspace(0, 1, nq)] + [pt(t, q, -.035) for q in np.linspace(1, 0, nq)] for t in np.linspace(0, 1, 5)], 'hazard', ang=30, wear=.9)
+        for i in range(5):          # faixas inclinadas
+            t0 = .50 + i * .135; qq = np.linspace(.17, .965, nq); a = np.minimum(t0 + .20 * qq, .988); b = np.minimum(t0 + .20 * qq + .066, .988); V = [pt(x, q, .004) for x0, x1, q in zip(a, b, qq) for x in (x0, x1)]
+            F = [[2 * k, 2 * k + 1, 2 * k + 3, 2 * k + 2][::s] for k in range(nq - 1) if b[k + 1] - a[k + 1] > .003 or b[k] - a[k] > .003]; F and M.mesh(V, F, 'black', 40, wear=.9)
+        M.loft([[pt(t, -.03, .016), pt(t, .125, .016), pt(t, .125, -.02), pt(t, -.03, -.045)] for t in np.linspace(0, 1, 5)], 'steel', ang=30, wear=.9)
+        for t in np.linspace(.09, .93, 7): p = pt(t, .055, .015); M.bolt(p, pt(t, .055, 1.) - pt(t, .055), .022, .014, 'iron')
+        M.tube([pt(0, 1, -.017), pt(1, 1, -.017)], .026, 'hazard', 8, smooth=False)
+        for t in (.16, .42, .68, .95):          # nervuras
+            M.loft([[pt(t, q, -.02) + np.array([-d, e, 0]) for d, e in ((0, -.012), (0, .012), (.03 + .085 * math.sin(pi * q) ** .7, .012), (.03 + .085 * math.sin(pi * q) ** .7, -.012))] for q in np.linspace(.03, .97, qs(7, 4))], 'iron', ang=30)
+        e = pt(.97, 1, -.017); M.tube([e, e + np.array([0, 0, .30])], .009, 'black', 6, smooth=False); M.cyl(e + np.array([0, 0, .28]), e + np.array([0, 0, .38]), .017, 'orange', seg=8, bev=.004)
+        M.tube([(2.50, s * .34, .74), (2.84, s * .40, .46)], .045, 'iron', 8, smooth=False); M.cyl((2.46, s * .22, 1.0), (2.76, s * .24, .62), .035, 'chrome', seg=8)
+
 def avalanche(M):
     rails(M, -2.55, 2.55, .72, .36); tracks(M, -2.60, .34, .92, .46)
     wheel(M, 1.78, .92, .47, .47, .30, 'mil', 'mil', .27, steer=True, mrim='steel', seg=24, well=.3); axle(M, 1.78, .47, .75, .13, .06)
@@ -185,15 +204,7 @@ def avalanche(M):
     for s in (1, -1): tip(M, -.70, s * 1.22, .92, .055, (-1, s * .1, 0), .14, 'iron')
     for i in range(6): k.patch(M, '+x', rrect_at(0, 1.02 + i * .066, 1.04, .040), 'gasket', .014, 0, .1)
     k.line(M, '+z', [(2.30, -.46), (.80, -.52), (.80, .52), (2.30, .46)], .014)
-    # lâmina em V de limpar neve
-    for s in (1, -1):
-        A = [(2.62, 0), (3.02, 0)]; P = []
-        for t in np.linspace(0, 1, 5):
-            y = s * (1.24 * t); xb = 3.24 - .62 * t; ring = []
-            for q in np.linspace(0, 1, 7): ring.append((xb - .16 * math.sin(q * pi * .62) + .02 * q, y, .12 + .74 * q))
-            back = [(x - .035, y_, z) for x, y_, z in ring[::-1]]; P.append(ring + back)
-        M.loft(P, 'indust' if False else 'hazard', ang=30, wear=.9)
-        M.box((3.24 - .31, s * .62, .135), (.06, 1.42, .07), 'steel', .008, r=(0, 0, s * .465)); M.tube([(2.50, s * .34, .74), (2.84, s * .40, .46)], .045, 'iron', 8, smooth=False); M.cyl((2.46, s * .22, 1.0), (2.76, s * .24, .62), .035, 'chrome', seg=8)
+    lamina(M)
     M.box((2.52, 0, .74), (.12, 1.5, .18), 'iron', .02)
     # teto e traseira
     hatchlid(M, -.10, .42, 2.26, .24); b.line(M, '-x', [(-.52, 1.02), (.52, 1.02), (.46, 2.14), (-.46, 2.14)], .018, closed=True); M.box((-2.66, 0, .82), (.14, 2.0, .18), 'iron', .02); jerry(M, (-2.70, .78, 1.24), (0, 0, 0), 'olive'); jerry(M, (-2.70, -.78, 1.24), (0, 0, 0), 'olive')
