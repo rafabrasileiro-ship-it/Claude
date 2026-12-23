@@ -4,7 +4,7 @@
 Uso: robo.py <apk> <pasta-de-saída>. Precisa de um emulador ligado e do adb. Sai com erro se o app fechar sozinho,
 se o autoteste das vozes acusar falha ou se algum passo não encontrar o que deveria estar na tela.
 """
-import re, shutil, subprocess, sys, time, unicodedata
+import array, math, operator, re, struct, subprocess, sys, time, unicodedata, wave
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -79,6 +79,31 @@ def alive(): return bool(sh(f"pidof {PKG}").strip())
 def launch(*extra):
     sh(f"am force-stop {PKG}"); time.sleep(0.6)
     out = sh(f"am start -W {' '.join(extra)} -n {PKG}/.MainActivity"); m = re.search(r"TotalTime: (\d+)", out); say("abertura:", m[1] + " ms" if m else out.strip()[-200:])
+EMU = Path("/tmp/som-emulador.wav")      # o emulador grava aqui tudo o que o Android toca (QEMU_AUDIO_DRV=wav)
+def heard(raw, rate=44100, channels=2, gap=0.62):
+    """Separa o som em falas (silêncio de `gap` s entre elas) e mede cada uma: [(início s, duração s, tom Hz)]."""
+    a = array.array("h"); a.frombytes(raw[:len(raw) // 4 * 4]); k = max(1, round(rate / 8800)); hz = rate / k; a = a[::channels]
+    x = [sum(a[i:i + k]) / k for i in range(0, len(a) - k, k)]; w = int(hz / 50); e = [math.sqrt(sum(v * v for v in x[i:i + w]) / w) for i in range(0, len(x) - w, w)]
+    if not e or max(e) < 50: return []
+    loud = [i for i, v in enumerate(e) if v > max(e) * 0.03]; talk = []
+    for i in loud:
+        if talk and i - talk[-1][1] < gap * 50: talk[-1][1] = i
+        else: talk.append([i, i])
+    out = []; n = int(hz * 0.04); lo, hi = int(hz / 340), int(hz / 70)
+    for i, j in talk:
+        if j - i < 15: continue
+        f = []
+        for c in range(i * w, j * w - n - hi, w * 2):
+            y = x[c:c + n + hi]; m = sum(y) / len(y); y = [v - m for v in y]; e0 = sum(v * v for v in y[:n]) or 1
+            if math.sqrt(e0 / n) < max(e) * 0.25: continue
+            r = {}
+            for L in range(lo, hi):
+                z = y[L:L + n]; r[L] = sum(map(operator.mul, y, z)) / math.sqrt(e0 * (sum(v * v for v in z) or 1))
+            top = max(r.values())
+            if top > 0.6: f.append(hz / next(L for L in range(lo, hi) if r[L] > 0.92 * top and r[L] >= max(r.get(L - 1, -1), r.get(L + 1, -1))))
+        out.append((i / 50, (j - i + 1) / 50, sorted(f)[len(f) // 2] if f else 0))
+    return out
+
 def step(name):
     def deco(f):
         say("▶", name)
@@ -87,6 +112,19 @@ def step(name):
             problems.append(f"{name}: {e}"); say("  ✖", e); shot("falha-" + re.sub(r"\W+", "-", fold(name)), 0)
         if not alive(): problems.append(f"{name}: o app fechou"); say("  ✖ o app fechou"); launch(); time.sleep(4)
     return deco
+
+def voice_check(at):
+    """Compara, no som que saiu do aparelho, a mesma frase no 🐢 e no 🔊: mais devagar, mas no mesmo tom."""
+    raw = EMU.read_bytes() if EMU.exists() else b""
+    if len(raw) - at < 200000: say("  (o emulador não gravou som)"); return
+    channels, rate = struct.unpack("<HI", raw[22:28]); raw = raw[max(at, 44):]; raw = raw[:len(raw) // 4 * 4]
+    with wave.open(str(OUT / "som.wav"), "wb") as f: f.setnchannels(channels); f.setsampwidth(2); f.setframerate(rate); f.writeframes(raw)
+    talk = heard(raw, rate, channels)
+    for t, d, hz in talk: say(f"  som em {t:6.2f} s: dura {d:5.2f} s, tom {hz:4.0f} Hz")
+    if len(talk) < 3: say("  (falas de menos para comparar)"); return
+    (_, slow, a), (_, normal, b), (_, slow2, c) = talk[:3]; say(f"  🐢 {slow / normal:.2f}× mais longa que 🔊; tom {a:.0f} e {c:.0f} Hz contra {b:.0f} Hz")
+    if not 1.25 < slow / normal < 1.65: raise RuntimeError(f"o 🐢 do 1º toque dura {slow / normal:.2f}× a fala normal (esperado perto de 1,43×)")
+    if max(abs(a / b - 1), abs(c / b - 1)) > 0.07: raise RuntimeError(f"o 🐢 mudou o tom da voz: {a:.0f}/{c:.0f} Hz contra {b:.0f} Hz")
 
 sh("wm size 1080x2160"); sh("wm density 480")            # 360 × 720 dp: o celular de 6 polegadas mais apertado
 sh("cmd overlay enable com.android.internal.systemui.navbar.threebutton")  # barra com os três botões do sistema
@@ -123,7 +161,7 @@ def _():
 
 @step("autoteste das vozes")
 def _():
-    ear = subprocess.Popen(["parec", "-d", "fone.monitor", "--rate=24000", "--channels=1", "--format=s16le", "--file-format=wav", str(OUT / "som.wav")]) if shutil.which("parec") else None
+    at = EMU.stat().st_size if EMU.exists() else 0
     launch("-a android.intent.action.VIEW", "-d truelingo://autoteste"); end = time.time() + 420
     while time.time() < end:
         log = sh("logcat -d -s ReactNativeJS:*")
@@ -131,9 +169,9 @@ def _():
         if not alive(): raise RuntimeError("o app fechou durante o autoteste")
         time.sleep(4)
     else: raise TimeoutError("o autoteste não terminou")
-    if ear: ear.terminate()
     rows = [l.split("ReactNativeJS:", 1)[-1].strip() for l in log.splitlines() if "[teste]" in l]
     (OUT / "autoteste.txt").write_text("\n".join(rows)); print("\n".join(rows), flush=True)
+    voice_check(at)
     if any("ERRO" in r for r in rows): raise RuntimeError("; ".join(r for r in rows if "ERRO" in r)[:600])
 
 @step("crônica com palavras que aparecem com a voz")

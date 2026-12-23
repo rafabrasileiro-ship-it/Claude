@@ -36,15 +36,10 @@ jobs:
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-      - name: Placa de som virtual (para gravar o que o app toca)
-        run: |
-          sudo apt-get update -q && sudo apt-get install -yq pulseaudio pulseaudio-utils
-          pulseaudio --start --exit-idle-time=-1
-          pactl load-module module-null-sink sink_name=fone rate=48000 channels=2
-          pactl set-default-sink fone
       - uses: reactivecircus/android-emulator-runner@v2
-        env:
-          QEMU_AUDIO_DRV: pa
+        env:                       # o emulador grava em arquivo tudo o que o Android toca (para medir ritmo e tom da voz)
+          QEMU_AUDIO_DRV: wav
+          QEMU_WAV_PATH: /tmp/som-emulador.wav
         with:
           api-level: ${{ matrix.api }}
           target: google_apis
