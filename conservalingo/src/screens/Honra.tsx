@@ -11,7 +11,7 @@ import ReminderCard from '../components/Reminder';
 import Portrait from '../art/Portrait';
 import { avatarOf } from '../art/looks';
 import { curriculum } from '../engine/content';
-import { LEVELS, levelDone } from '../engine/levels';
+import { LEVELS, currentLevel, levelDone } from '../engine/levels';
 import Diploma from './Diploma';
 import { ANCHORS } from '../engine/pnl';
 import { fx } from '../engine/fx';
@@ -24,6 +24,10 @@ export default function Honra({ onOpenCast }: { onOpenCast: () => void }) {
   const [diploma, setDiploma] = useState<number | null>(null);
   const rows = standings(profile, weekProgress());
   const me = rows.find((r) => r.me)!;
+  const [whole, setWhole] = useState(false);
+  const shown = whole ? rows : rows.filter((r) => r.pos <= 3 || Math.abs(r.pos - me.pos) <= 1);   // o pódio e quem está perto de você
+  const era = currentLevel(profile).era;
+  const eras = curriculum.eras.map((e) => { const all = LEVELS.filter((l) => l.era === e.era); return { e, total: all.length, done: all.filter((l) => levelDone(profile, l.id)).length, now: e.era === era }; });
   const tier = profile.league.tier;
   const last = profile.league.last;
   const best = Math.max(profile.bestStreak ?? 0, activeStreak(profile));
@@ -82,6 +86,19 @@ export default function Honra({ onOpenCast }: { onOpenCast: () => void }) {
           : <P style={{ textAlign: 'center', color: colors.muted }}>Conclua as 3 missões de hoje para abrir o cofre: +{VAULT_TALENTS} 🪙 e todos os Escudos de Atenção restaurados.</P>}
       </Card>
 
+      <H1>Diplomas</H1>
+      {eras.filter((x) => x.done > 0 || x.now).map(({ e, done, total }) => {
+        const full = done === total;
+        return (
+          <Card key={e.era} style={[{ gap: 8 }, full ? { borderColor: colors.gold, backgroundColor: colors.goldSoft } : null]}>
+            <Text style={s.mTitle}>{full ? '🎓' : '📜'} Era {['I', 'II', 'III', 'IV', 'V'][e.era - 1]} · {e.title}</Text>
+            {full ? <Btn kind="gold" title="Ver o diploma" onPress={() => { fx('level'); setDiploma(e.era); }} />
+              : <><ProgressBar value={done / total} color={colors.gold} height={12} /><Text style={s.small}>{done} de {total} níveis · patamar {e.cefr}</Text></>}
+          </Card>
+        );
+      })}
+      {eras.some((x) => !x.done && !x.now) && <Text style={s.small}>Cada Era concluída vira um diploma. As próximas aparecem aqui quando você chegar a elas.</Text>}
+
       <Card style={{ backgroundColor: colors.navy, gap: 6 }}>
         <Text style={s.kickerGold}>MINHA FRASE-ÂNCORA</Text>
         <Text style={s.anchor}>⚓ {profile.anchor || 'Ainda não escolhida'}</Text>
@@ -108,27 +125,19 @@ export default function Honra({ onOpenCast }: { onOpenCast: () => void }) {
       </P>}
       <P style={{ color: colors.muted }}>Os {PROMOTE_TOP} primeiros sobem de patente e os {DEMOTE_LAST} últimos descem, ao virar a semana. Você está em {me.pos}º com {me.xp} XP.</P>
       <Card style={{ padding: 0, overflow: 'hidden' }}>
-        {rows.map((r) => (
-          <View key={r.name + r.pos} style={[s.row, r.me && { backgroundColor: colors.goldSoft }]}>
+        {shown.map((r, i) => (
+          <React.Fragment key={r.name + r.pos}>
+          {i > 0 && r.pos > shown[i - 1].pos + 1 && <Text style={s.gap}>…</Text>}
+          <View style={[s.row, r.me && { backgroundColor: colors.goldSoft }]}>
             <Text style={[s.pos, r.pos <= PROMOTE_TOP && { color: colors.olive }, r.pos > LEAGUE_SIZE - DEMOTE_LAST && { color: colors.crimson }]}>{r.pos <= PROMOTE_TOP ? '▲' : r.pos > LEAGUE_SIZE - DEMOTE_LAST ? '▼' : '•'} {r.pos}</Text>
             <Text style={[s.name, r.me && { fontFamily: fonts.sansBold }]} numberOfLines={1}>{r.name}{r.me ? ' (você)' : ''}</Text>
             <Text style={s.xp}>{r.xp} XP</Text>
           </View>
+          </React.Fragment>
         ))}
       </Card>
+      <Btn kind="ghost" title={whole ? 'Mostrar menos' : `Ver os ${LEAGUE_SIZE} da liga`} onPress={() => setWhole(!whole)} />
       <Text style={s.small}>Liga local: os 29 competidores são simulados, pois o app ainda não tem servidor de ranking.</Text>
-
-      <H1>Diplomas</H1>
-      {curriculum.eras.map((e) => {
-        const all = LEVELS.filter((l) => l.era === e.era); const ok = all.filter((l) => levelDone(profile, l.id)).length; const full = ok === all.length;
-        return (
-          <Card key={e.era} style={[{ gap: 8 }, full ? { borderColor: colors.gold, backgroundColor: colors.goldSoft } : null]}>
-            <Text style={s.mTitle}>{full ? '🎓' : '📜'} Era {['I', 'II', 'III', 'IV', 'V'][e.era - 1]} · {e.title}</Text>
-            {full ? <Btn kind="gold" title="Ver o diploma" onPress={() => { fx('level'); setDiploma(e.era); }} />
-              : <><ProgressBar value={ok / all.length} color={colors.gold} height={12} /><Text style={s.small}>{ok} de {all.length} níveis · patamar {e.cefr}</Text></>}
-          </Card>
-        );
-      })}
 
       <H1>Mural de Honra</H1>
       <P style={{ color: colors.muted }}>Maior ofensiva: 🧭 {best} dias{nextMs ? ` · próximo marco: ${nextMs.days} dias` : ''}</P>
@@ -160,6 +169,7 @@ const s = StyleSheet.create({
   mTitle: { fontFamily: fonts.sansBold, fontSize: fs(15), color: colors.navy },
   small: { fontFamily: fonts.sans, fontSize: fs(12), color: colors.muted },
   row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 10, paddingHorizontal: space.md, borderBottomWidth: 1, borderBottomColor: colors.line },
+  gap: { textAlign: 'center', color: colors.muted, fontFamily: fonts.sansBold, fontSize: fs(14), paddingVertical: 2, borderBottomWidth: 1, borderBottomColor: colors.line },
   pos: { width: 62, fontFamily: fonts.sansBold, fontSize: fs(14), color: colors.muted },
   name: { flex: 1, fontFamily: fonts.sansMedium, fontSize: fs(15), color: colors.ink },
   xp: { fontFamily: fonts.sansBold, fontSize: fs(14), color: colors.navy },

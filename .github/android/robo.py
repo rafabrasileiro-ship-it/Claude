@@ -257,7 +257,7 @@ def _():
 
 @step("diploma: compartilhar a imagem")
 def _():
-    tap(re.compile("^Honra$")); reach(re.compile("^Ver o diploma$", re.I), 14); tap(re.compile("^Ver o diploma$", re.I)); shot("33-diploma", 3)
+    tap(re.compile("^Honra$")); reach(re.compile("^Ver o diploma$", re.I)); shot("33-honra"); tap(re.compile("^Ver o diploma$", re.I)); shot("33-diploma", 3)
     reach(re.compile("^Compartilhar o diploma$", re.I)); tap(re.compile("^Compartilhar o diploma$", re.I)); time.sleep(4); shot("34-compartilhar")
     if not chooser(): raise RuntimeError("a janela de compartilhar não abriu")
     back(); time.sleep(1); back()
@@ -266,6 +266,10 @@ def family():
     """Entra no Painel Familiar com o PIN criado antes e troca para o outro perfil."""
     tap(re.compile("^Família$")); tap(re.compile("^••••$")); time.sleep(1); sh("input text 1234"); tap(re.compile("^Entrar$", re.I)); time.sleep(1)
     reach(re.compile("^Usar este perfil$", re.I), 14); tap(re.compile("^Usar este perfil$", re.I)); time.sleep(1)
+
+def father():
+    """Volta ao perfil do pai, se um passo anterior parou no do filho."""
+    if any(fold(t).startswith("miguel: retrato") for t, _ in nodes()): family(); find(re.compile("^Rafael: retrato"))
 
 @step("diploma do filho: só com o PIN da família")
 def _():
@@ -279,6 +283,7 @@ def _():
 
 @step("letra do sistema em 130% e zoom da tela no máximo")
 def _():
+    launch(); find("Praticar", wait=60); father()
     before = (re.search(r"Override density: (\d+)", sh("wm density")) or [None, None])[1]
     sh("settings put system font_scale 1.3"); sh("wm density 540")   # 1080 px viram 320 pontos de largura
     try:
@@ -293,7 +298,7 @@ def _():
 def _():
     adb("root"); adb("wait-for-device"); time.sleep(3); sh("settings put global auto_time 0"); day = sh("date +%m%d").strip(); year = sh("date +%Y").strip()
     clock = lambda hm: say("  relógio:", sh(f"date {day}{hm}{year}.00").strip()); clock("1740")
-    launch(); find("Praticar", wait=60); tap(re.compile("^Honra$")); reach(re.compile("^Lembrar às 18 horas$")); tap(re.compile("^Lembrar às 18 horas$")); shot("35-pedido", 2); allow()
+    launch(); find("Praticar", wait=60); father(); tap(re.compile("^Honra$")); reach(re.compile("^Lembrar às 18 horas$")); tap(re.compile("^Lembrar às 18 horas$")); shot("35-pedido", 2); allow()
     find(re.compile("^Combinado: por volta das 18h")); shot("36-lembrete"); time.sleep(3)
     n = len(re.findall(r"RTC_WAKEUP[^\n]*" + re.escape(PKG), sh("dumpsys alarm"))); say("  avisos marcados no Android:", n)
     sh("input keyevent 3"); clock("1905")
@@ -307,7 +312,7 @@ def _():
 
 @step("fala: permissão do microfone")
 def _():
-    tap(re.compile("^Trilha$")); tap(re.compile("^Nível 45:")); reach(re.compile("^Fala & Precisão")); tap(re.compile("^Fala & Precisão")); reach(re.compile("^Começar$", re.I)); tap("Começar")
+    father(); tap(re.compile("^Trilha$")); tap(re.compile("^Nível 45:")); reach(re.compile("^Fala & Precisão")); tap(re.compile("^Fala & Precisão")); reach(re.compile("^Começar$", re.I)); tap("Começar")
     for i in range(3):
         if any(fold(t) == "falar" or re.search(r"FALAR$", t) for t, _ in nodes()): break
         tap(re.compile("^(Entendi|Continuar)$", re.I))
