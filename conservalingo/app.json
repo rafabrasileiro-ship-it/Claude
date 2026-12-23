@@ -8,6 +8,7 @@
     "backgroundColor": "#F9F7F2",
     "ios": {
       "supportsTablet": true,
+      "requireFullScreen": true,
       "bundleIdentifier": "br.com.conservalingo.app",
       "buildNumber": "10",
       "icon": "./assets/icon.png"
@@ -15,6 +16,11 @@
     "android": {
       "package": "br.com.conservalingo.app",
       "versionCode": 10,
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ],
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-foreground.png",
         "backgroundImage": "./assets/adaptive-background.png",
@@ -42,7 +48,8 @@
       [
         "expo-audio",
         {
-          "microphonePermission": false
+          "microphonePermission": "O True Lingo usa o microfone para ouvir você repetir as frases em inglês e corrigir a pronúncia.",
+          "enableBackgroundPlayback": false
         }
       ],
       [

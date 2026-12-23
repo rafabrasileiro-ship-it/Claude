@@ -172,6 +172,12 @@ scan(join(__dirname, '../src'));
 if (nativeText.length) err(`use o Text/TextInput de src/components/Text.tsx (a letra ampliada do celular é calculada em theme.ts): ${nativeText.join(', ')}`);
 if (fresh.size) err(`caractere(s) novo(s) fora das letras do app: ${[...fresh].join(' ')} — rode scripts/subset-fonts.py`);
 
+// iPhone: sem o texto que explica o microfone, o iOS fecha o app no primeiro exercício de fala. `false` em qualquer um dos dois apaga o texto.
+const plugins = JSON.parse(readFileSync(join(__dirname, '../app.json'), 'utf8')).expo.plugins as (string | [string, { microphonePermission?: string | false }])[];
+for (const name of ['expo-audio', 'expo-speech-recognition']) {
+  const plugin = plugins.find((x) => x[0] === name);
+  if (typeof plugin?.[1] !== 'object' || !plugin[1].microphonePermission) err(`app.json: ${name} precisa do texto em microphonePermission (sem ele o app fecha no iPhone)`);
+}
 if (readFileSync(join(__dirname, '../src/data/vocab.json'), 'utf8') !== vocabulary()) err('src/data/vocab.json desatualizado — rode npx tsx scripts/build-vocab.ts');
 
 if (errs.length) { console.error('✖ Falhas:\n - ' + errs.join('\n - ')); process.exit(1); }
