@@ -47,6 +47,8 @@ se nenhuma palavra de botão ou de nome aparecer partida ao meio e se o lembrete
   1 Fundamento & Vocabulário · 2 Construção & Gramática · 3 Escuta Ativa · 4 Diálogo Familiar ·
   5 Fala & Precisão Fonética · 6 Produção Escrita & Tradução · 7 Intercalação · 8 Crônica Interativa ·
   9 Revisão Cirúrgica (FSRS) · 10 Checkpoint de Honra.
+- Os 21 blocos ficam em `src/data/curriculum.json`: `title` é o nome curto que aparece na trilha (até 36 letras) e `theme`, o tema
+  completo da página do nível.
 - Os níveis são escritos à mão em roteiros curtos (`conteudo/*.txt`) e compilados para `src/data/levels/LXXX.json`.
   Regras editoriais e formato: `docs/GUIA_DE_CONTEUDO.md`. Formato do JSON: `docs/level.schema.json`.
 - `npm test` falha se nomes, profissões, famílias, elenco dos blocos, cadência das lições, referências, grafia americana
@@ -68,6 +70,7 @@ porque em alguns aparelhos ela se atrasa em relação à voz.
 - Conferir por reconhecimento de fala: `python scripts/verify-audio.py --new` (faster-whisper).
 - **iPhone**: o iOS não toca Ogg/Opus. Antes de compilar para iOS rode `npm run audio:ios`, que converte as vozes para AAC
   (no EAS Build isso é automático). Sem esse passo o app usa a voz em inglês do próprio iPhone.
+  As 8.857 falas levam uns dois minutos para converter e ocupam 92 MB (34 MB no Android).
 
 ## Letras
 
