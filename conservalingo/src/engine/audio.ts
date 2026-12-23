@@ -2,6 +2,7 @@ import { Platform } from 'react-native';
 import * as Speech from 'expo-speech';
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 import { PACKS, type Clip, type Pack } from '../audio/packs';
+import { beat } from './beat';
 import { clipUri, openPack } from './clips';
 import { narrator, wordKey } from './voice';
 import type { Voice } from '../types';
@@ -171,17 +172,12 @@ export function sayTimed(text: string, voice: Voice, slow: boolean, onWord: (i: 
     const p = playClip(uri, slow, from);
     const rate = slow ? SLOW_RATE : 1;
     const t0 = Date.now();
-    // Relógio local, corrigido pela posição real do player a cada 200 ms (menos chamadas nativas, animação lisa).
-    let base = -1; let at = 0; let sync = 0;
+    const voiceAt = beat(rate, from);
     timer = setInterval(() => {
       const now = Date.now();
-      if (base < 0 || now - sync > 200) {
-        sync = now;
-        const pos = (p.currentTime || 0) * 1000;
-        if (pos > 0 && pos >= from - 150) { base = pos; at = now; } // antes do salto, o player ainda informa a posição antiga
-      }
-      if (base >= 0) {
-        const est = base + (now - at) * rate;
+      if (voiceAt.due(now)) voiceAt.hear((p.currentTime || 0) * 1000, now);
+      const est = voiceAt.now(now);
+      if (est >= 0) {
         advance(est + 40, ts);
         if (est >= to) { if (to < dur - 20) p.pause(); finish(true); return; }
       }

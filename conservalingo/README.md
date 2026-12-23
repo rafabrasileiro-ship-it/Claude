@@ -56,6 +56,10 @@ As falas em inglês são sintéticas, gravadas com o modelo **Kokoro-82M** (lice
 uma voz por personagem (`scripts/voices.json`). Tocam sem internet. O 🐢 estica a mesma gravação sem mudar o tom.
 O português usa a voz pt-BR do aparelho.
 
+As palavras surgem na tela no instante em que são ditas: cada gravação traz o tempo de cada palavra, e `src/engine/beat.ts` diz em que
+ponto a voz está. Quem marca o compasso é o relógio do celular; a posição informada pelo player só acerta a partida e denuncia paradas,
+porque em alguns aparelhos ela se atrasa em relação à voz.
+
 - `src/audio/packs/LXXX.bin` reúne as falas de cada nível (Ogg/Opus, 16 kbps) e `LXXX.ts` é o índice: posição de cada
   fala e o instante em que cada palavra começa. O app copia o pacote uma vez e recorta a fala pedida (`src/engine/clips.ts`).
 - Gravar só o que falta: `scripts/record.sh` (precisa de Python com `kokoro`, `soundfile`, `scipy` e do ffmpeg).

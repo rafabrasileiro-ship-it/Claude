@@ -17,6 +17,7 @@ import {
 import { completeLesson } from '../src/engine/progress';
 import { REMINDER_HOURS, remindersFor } from '../src/engine/reminder';
 import { scoreWords, bestMatch, dictationOk, slipped, tipFor, writeOk, firstLetters, expand, recordPhon, weakWords } from '../src/engine/pron';
+import { beat } from '../src/engine/beat';
 import type { AppState, Exercise, Profile } from '../src/types';
 
 const rnd = mulberry32(42);
@@ -321,6 +322,32 @@ for (const p of [fresh(), q, graduate, { ...q, streak: { count: 9, last: '2026-1
   assert.ok(list.every((r) => r.title && r.body.length > 15 && r.body.length < 260 && !/undefined|null|NaN/.test(r.title + r.body)), JSON.stringify(list)); assert.match(list[6].body, /último aviso/);
 }
 assert.equal(remind(18, { ...q, streak: { count: 9, last: '2026-12-23' } })[0].title, '9 dias seguidos');
+
+// ── Palavras no compasso da voz: o relógio acompanha a voz mesmo quando o player informa mal a posição ──
+{
+  /** Toca de mentira: `voice(t)` é onde a voz está de verdade; `told(t)`, o que o player informa. Devolve o maior erro (ms de voz) depois de `after`. */
+  const play = (rate: number, voice: (t: number) => number, told: (t: number) => number, from = 0, after = 0) => {
+    const b = beat(rate, from); let worst = 0;
+    for (let t = 0; t < 9000; t += 33) { if (b.due(t)) b.hear(told(t), t); const now = b.now(t); if (now >= 0 && t >= after) worst = Math.max(worst, Math.abs(now - voice(t))); }
+    return Math.round(worst);
+  };
+  const rnd = mulberry32(7);
+  for (const rate of [1, 0.7]) for (const from of [0, 1800]) {
+    const voice = (t: number) => (t < 150 ? 0 : from + (t - 150) * rate); const name = `${rate}× a partir de ${from} ms`;
+    const err = {
+      exata: play(rate, voice, voice, from),
+      tremida: play(rate, voice, (t) => voice(t) && voice(t) + (rnd() - 0.5) * 50, from),
+      atrasando: play(rate, voice, (t) => (t < 150 ? 0 : from + (t - 150) * rate * 0.9), from),            // Android 11 do emulador
+      adiantadaNoInicio: play(rate, voice, (t) => voice(t) && voice(t) + Math.max(0, 120 - t / 8), from, 1300),
+    };
+    assert.ok(err.exata <= 2 && err.tremida <= 90 && err.atrasando <= 130 && err.adiantadaNoInicio <= 40, `${name}: ${JSON.stringify(err)}`);
+    // A voz para meio segundo (celular ocupado) e volta: as palavras esperam por ela.
+    const stop = (t: number) => (t < 3000 ? voice(t) : t < 3500 ? voice(3000) : voice(t - 500));
+    assert.ok(play(rate, stop, stop, from, 3800) <= 60, `${name}: não esperou a voz (${play(rate, stop, stop, from, 3800)} ms)`);
+  }
+  // Antes do salto para o meio da frase, o player ainda informa a posição antiga: ela não vale.
+  const b = beat(1, 2000); b.hear(400, 0); assert.equal(b.now(50), -1); b.hear(2010, 100); assert.equal(b.now(150), 2060);
+}
 
 // ── Vozes: cada fala está inteira no arquivo do pacote, com um tempo por palavra (karaokê e trechos da mesma gravação) ──
 let timed = 0;
