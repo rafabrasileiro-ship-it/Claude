@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '../components/Text';
 import { colors, fonts, radius, space, fs } from '../theme';
 import { Btn, Card, H1, P, TopBar } from '../components/ui';
 import { families, levelContent, mascot, people } from '../engine/content';

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
-import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Pressable, StyleSheet, View } from 'react-native';
+import { FIXED, Text } from './Text';
 import Svg, { Circle } from 'react-native-svg';
 import { useStill } from '../art/motion';
 import { colors, fonts, fs } from '../theme';
@@ -51,7 +52,7 @@ export function TrailNode({ icon, state, gold, onPress, label, startText = 'COME
       {state === 'current' && (
         <View style={s.startWrap} pointerEvents="none">
           <Bounce>
-            <View style={s.start}><Text style={s.startText}>{startText}</Text></View>
+            <View style={s.start}><Text {...FIXED} style={s.startText}>{startText}</Text></View>
             <View style={s.startArrow} />
           </Bounce>
         </View>
@@ -66,7 +67,7 @@ export function TrailNode({ icon, state, gold, onPress, label, startText = 'COME
         accessibilityState={{ disabled: state === 'locked' || state === 'planned' }}>
         {({ pressed }) => (
           <View style={[s.node, { backgroundColor: bg, borderBottomColor: edge }, state === 'planned' && s.planned, pressed && { borderBottomWidth: 2, marginTop: 4 }]}>
-            <Text style={{ fontSize: fs(22), color: '#fff', fontFamily: fonts.sansBold }}>{state === 'locked' ? '🔒' : icon}</Text>
+            <Text {...FIXED} style={{ fontSize: fs(22), color: '#fff', fontFamily: fonts.sansBold }}>{state === 'locked' ? '🔒' : icon}</Text>
           </View>
         )}
       </Pressable>

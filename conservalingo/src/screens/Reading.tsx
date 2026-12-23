@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { FIXED, Text } from '../components/Text';
 import { colors, fonts, fs, radius, space } from '../theme';
 import { Btn, Card, H1, P, ProgressBar, TopBar } from '../components/ui';
 import { useDialogue } from '../components/Dialogue';
@@ -57,8 +58,8 @@ export default function Reading({ onExit }: { onExit: () => void }) {
                       <View style={[s.cover, { backgroundColor: bg, borderLeftColor: edge }, pressed && { transform: [{ translateY: -4 }] }]}>
                         <View style={s.frame}>
                           <View style={s.coverTop}><Text style={{ fontSize: fs(24) }}>{r.icon}</Text><Text style={s.cefr}>{CEFR[r.level - 1]}</Text></View>
-                          <Text style={[s.coverT, { fontSize: titleSize(r.title), lineHeight: titleSize(r.title) * 1.2 }]} numberOfLines={4}>{r.title}</Text>
-                          <Text style={s.coverA} numberOfLines={2}>{r.author}</Text>
+                          <Text {...FIXED} style={[s.coverT, { fontSize: titleSize(r.title), lineHeight: titleSize(r.title) * 1.2 }]} numberOfLines={4}>{r.title}</Text>
+                          <Text {...FIXED} style={s.coverA} numberOfLines={2}>{r.author}</Text>
                           <Text style={s.coverS}>{st ? '⭐'.repeat(st) : ok ? 'Abrir ›' : `🔒 ${r.cost} 🪙`}</Text>
                         </View>
                       </View>

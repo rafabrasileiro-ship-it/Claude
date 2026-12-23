@@ -1,5 +1,6 @@
 import React, { memo, useEffect, useRef } from 'react';
-import { Animated, StyleSheet, Text, View } from 'react-native';
+import { Animated, StyleSheet, View } from 'react-native';
+import { Text } from '../components/Text';
 import Svg from 'react-native-svg';
 import { BentoBody, BentoBow, BentoHead } from './BentoArt';
 import { useFace } from './face';

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Keyboard, ScrollView, Share, StyleSheet, Text, TextInput, View, Pressable } from 'react-native';
+import { Keyboard, ScrollView, Share, StyleSheet, View, Pressable } from 'react-native';
+import { Text, TextInput } from '../components/Text';
 import { colors, fonts, radius, space, fs } from '../theme';
 import { Btn, Card, H1, P } from '../components/ui';
 import { useStore } from '../store';

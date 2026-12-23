@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from './Text';
 import { colors, fonts, space, fs, HIDDEN } from '../theme';
 import Portrait from '../art/Portrait';
 import { people } from '../engine/content';

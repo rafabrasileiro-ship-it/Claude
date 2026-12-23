@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Linking, Pressable, StyleSheet, View } from 'react-native';
+import { Text } from './Text';
 import { colors, fonts, fs, radius, space } from '../theme';
 import { useStore } from '../store';
 import { allowReminders } from '../engine/notify';

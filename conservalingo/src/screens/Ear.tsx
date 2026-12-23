@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '../components/Text';
 import { colors, fonts, fs, radius, space } from '../theme';
 import { Btn, Card, H1, P, ProgressBar } from '../components/ui';
 import Bento from '../components/Bento';

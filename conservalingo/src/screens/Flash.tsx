@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '../components/Text';
 import { colors, fonts, fs, radius, space } from '../theme';
 import { Btn, H1, P, TopBar } from '../components/ui';
 import Bento from '../components/Bento';

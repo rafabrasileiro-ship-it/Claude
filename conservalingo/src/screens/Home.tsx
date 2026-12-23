@@ -1,5 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { FlatList, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { FlatList, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { FIXED, Text } from '../components/Text';
 import { colors, fonts, radius, space, fs } from '../theme';
 import { useStore } from '../store';
 import { curriculum, dailyWisdom, people } from '../engine/content';
@@ -73,8 +74,8 @@ export default function Home({ onOpenLevel, onStart }: { onOpenLevel: (levelId: 
     if (item.type === 'tip') {
       return (
         <Pressable onPress={() => { preload('wisdom'); say(tip.en); setTipPt((v) => !v); }} style={[s.tip, { height: H.tip - 14 }]} accessibilityRole="button" accessibilityLabel={`Sabedoria do dia: ${tip.en}. Toque para ouvir e ver em português`}>
-          <Text style={{ fontSize: fs(24) }}>{tipPt ? '🔊' : '📜'}</Text>
-          <Text style={s.tipText} numberOfLines={4} adjustsFontSizeToFit minimumFontScale={0.8}>“{tipPt ? tip.pt : tip.en}”{'\n'}<Text style={s.tipSrc}>{tip.source}</Text></Text>
+          <Text {...FIXED} style={{ fontSize: fs(24) }}>{tipPt ? '🔊' : '📜'}</Text>
+          <Text {...FIXED} style={s.tipText} numberOfLines={4} adjustsFontSizeToFit minimumFontScale={0.8}>“{tipPt ? tip.pt : tip.en}”{'\n'}<Text {...FIXED} style={s.tipSrc}>{tip.source}</Text></Text>
         </Pressable>
       );
     }
@@ -86,10 +87,10 @@ export default function Home({ onOpenLevel, onStart }: { onOpenLevel: (levelId: 
         <View style={[s.era, { height: H.era - 16 }]}>
           <View style={StyleSheet.absoluteFill}><Svg width="100%" height="100%" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid slice"><Scene id={ERA_SCENE[e.era - 1]} /></Svg></View>
           <View style={[StyleSheet.absoluteFill, { backgroundColor: '#142A4AB8' }]} />
-          <Text style={s.eraK}>ERA {ROMAN[e.era - 1]} · {e.cefr} · NÍVEIS {e.from}–{e.to}</Text>
-          <Text style={s.eraT} numberOfLines={2}>{e.title}</Text>
-          {ready ? <View style={{ gap: 4, marginTop: 6 }}><ProgressBar value={ok / mine.length} color={colors.gold} height={10} /><Text style={s.eraS}>{ok === mine.length ? '🎓 Era concluída!' : `${ok} de ${mine.length} níveis concluídos`}</Text></View>
-            : <Text style={s.eraS}>Em preparação</Text>}
+          <Text {...FIXED} style={s.eraK}>ERA {ROMAN[e.era - 1]} · {e.cefr} · NÍVEIS {e.from}–{e.to}</Text>
+          <Text {...FIXED} style={s.eraT} numberOfLines={2}>{e.title}</Text>
+          {ready ? <View style={{ gap: 4, marginTop: 6 }}><ProgressBar value={ok / mine.length} color={colors.gold} height={10} /><Text {...FIXED} style={s.eraS}>{ok === mine.length ? '🎓 Era concluída!' : `${ok} de ${mine.length} níveis concluídos`}</Text></View>
+            : <Text {...FIXED} style={s.eraS}>Em preparação</Text>}
         </View>
       );
     }
@@ -98,8 +99,8 @@ export default function Home({ onOpenLevel, onStart }: { onOpenLevel: (levelId: 
       return (
         <View style={[s.block, { height: H.block - 14 }]}>
           <View style={{ flex: 1 }}>
-            <Text style={s.blockK}>NÍVEIS {b.label}</Text>
-            <Text style={s.blockT} numberOfLines={3}>{b.theme}</Text>
+            <Text {...FIXED} style={s.blockK}>NÍVEIS {b.label}</Text>
+            <Text {...FIXED} style={s.blockT} numberOfLines={3}>{b.theme}</Text>
           </View>
           <View style={s.crew} accessibilityLabel={`Com ${names(b.cast)}`}>
             {b.cast.slice(0, 4).map((c, i) => <View key={c} style={{ marginLeft: i % 2 ? -8 : 0, marginTop: i > 1 ? -8 : 0 }}><Portrait who={c} size={50} live={false} ring="#FFFFFF" /></View>)}
@@ -126,9 +127,9 @@ export default function Home({ onOpenLevel, onStart }: { onOpenLevel: (levelId: 
         </View>
         <Pressable onPress={() => (st === 'done' || st === 'current') && onOpenLevel(l.id)} accessibilityElementsHidden
           style={[s.label, { top: NODE_TOP - 6, width: labelW }, leftLabel ? { right: '50%', marginRight: -item.x + NODE / 2 + 10, alignItems: 'flex-end' } : { left: '50%', marginLeft: item.x + NODE / 2 + 10 }]}>
-          <Text style={[s.lvN, st === 'planned' && { color: colors.muted }]}>NÍVEL {l.n}</Text>
-          <Text style={[s.lvT, st === 'planned' && { color: colors.muted }, leftLabel && { textAlign: 'right' }]} numberOfLines={3}>{l.title}</Text>
-          <Text style={[s.lvS, st === 'done' && { color: colors.olive }]}>
+          <Text {...FIXED} style={[s.lvN, st === 'planned' && { color: colors.muted }]}>NÍVEL {l.n}</Text>
+          <Text {...FIXED} style={[s.lvT, st === 'planned' && { color: colors.muted }, leftLabel && { textAlign: 'right' }]} numberOfLines={3}>{l.title}</Text>
+          <Text {...FIXED} style={[s.lvS, st === 'done' && { color: colors.olive }]}>
             {st === 'planned' ? 'Em preparação' : st === 'done' ? '✔ Concluído' : st === 'locked' ? '🔒 Bloqueado' : `${done}/10 lições`}
           </Text>
         </Pressable>

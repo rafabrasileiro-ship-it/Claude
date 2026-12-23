@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '../components/Text';
 import { colors, fonts, fs, space } from '../theme';
 import { Btn, Card, H1, P, ProgressBar, TopBar } from '../components/ui';
 import { Bubbles, speakerOf, useDialogue, useFollow } from '../components/Dialogue';

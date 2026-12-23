@@ -68,6 +68,9 @@ O português usa a voz pt-BR do aparelho.
 `assets/fonts/` traz Merriweather e Inter só com os caracteres usados (3,2 MB viraram 0,6 MB). Se um texto novo trouxer um
 caractere inédito, rode `python scripts/subset-fonts.py` (precisa de `fonttools`); `npm test` avisa quando faltar algum.
 
+A letra já nasce 30% maior que o padrão e segue o ajuste do celular até mais 15%; em telas com menos de 360 pontos de largura
+ela acompanha a largura (`src/theme.ts`). Por isso todo texto usa `src/components/Text.tsx`, nunca o `Text` nativo.
+
 ## Respostas digitadas
 
 Escrita e ditado não cobram maiúscula, pontuação nem acento. Apóstrofo esquecido ("dont") e uma letra trocada

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { StyleSheet, Text, type StyleProp, type TextStyle } from 'react-native';
+import { StyleSheet, type StyleProp, type TextStyle } from 'react-native';
+import { Text } from './Text';
 import { colors } from '../theme';
 import { onSpeaking, sayTimed, stopSpeaking } from '../engine/audio';
 import { narrator } from '../engine/voice';

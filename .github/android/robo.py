@@ -253,6 +253,18 @@ def _():
     if not chooser(): raise RuntimeError("a janela de compartilhar não abriu com o PIN certo")
     back(); time.sleep(1); back(); family(); find(re.compile("^Rafael: retrato"))
 
+@step("letra do sistema em 130% e zoom da tela no máximo")
+def _():
+    before = (re.search(r"Override density: (\d+)", sh("wm density")) or [None, None])[1]
+    sh("settings put system font_scale 1.3"); sh("wm density 540")   # 1080 px viram 320 pontos de largura
+    try:
+        launch(); find(re.compile("^Nível 45:"), wait=60); shot("60-grande-trilha", 1.5); tap(re.compile("^Nível 45:")); shot("61-grande-nivel"); scroll(1000); shot("62-grande-licoes")
+        for t in ("Praticar", "Caderno", "Honra"): tap(re.compile(f"^{t}$")); shot(f"63-grande-{fold(t)}", 1.2)
+        tap(re.compile("^Trilha$")); reach(re.compile("^Diálogo Familiar:"), 14); tap(re.compile("^Diálogo Familiar:")); reach(re.compile("^Começar$", re.I)); tap("Começar"); shot("64-grande-dialogo", 1.2)
+        tap(re.compile("^Praticar$", re.I)); shot("65-grande-exercicio", 1.2); back(); back()
+    finally:
+        sh("settings put system font_scale 1.0"); sh(f"wm density {before or 'reset'}")
+
 @step("lembrete diário: o aviso chega na hora")
 def _():
     adb("root"); adb("wait-for-device"); time.sleep(3); sh("settings put global auto_time 0"); day = sh("date +%m%d").strip(); year = sh("date +%Y").strip()

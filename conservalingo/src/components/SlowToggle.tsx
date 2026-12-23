@@ -1,5 +1,6 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
+import { Text } from './Text';
 import { colors, fonts, fs } from '../theme';
 
 /** Chave 🐢: deixa todas as falas da tela mais lentas, com a mesma altura de voz. */

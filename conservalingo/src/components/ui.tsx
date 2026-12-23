@@ -1,5 +1,6 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, View, ViewStyle, TextStyle, StyleProp } from 'react-native';
+import { Pressable, StyleSheet, View, ViewStyle, TextStyle, StyleProp } from 'react-native';
+import { FIXED, Text } from './Text';
 import { colors, fonts, radius, space, fs } from '../theme';
 
 type Kind = 'primary' | 'gold' | 'ghost' | 'danger' | 'success';
@@ -20,7 +21,7 @@ export function Btn({ title, onPress, kind = 'primary', disabled, style }: {
     <Pressable accessibilityRole="button" onPress={onPress} disabled={disabled}>
       {({ pressed }) => (
         <View style={[s.btn, { backgroundColor: c.bg, borderBottomColor: c.edge, borderColor: kind === 'ghost' ? colors.line : c.bg }, pressed && { borderBottomWidth: 2, marginTop: 3, marginBottom: -3 }, style]}>
-          <Text style={[s.btnText, { color: c.fg }]}>{title}</Text>
+          <Text {...FIXED} style={[s.btnText, { color: c.fg }]}>{title}</Text>
         </View>
       )}
     </Pressable>

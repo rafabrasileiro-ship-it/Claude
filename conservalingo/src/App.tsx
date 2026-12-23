@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { AppState, BackHandler, KeyboardAvoidingView, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { AppState, BackHandler, KeyboardAvoidingView, Linking, Pressable, StyleSheet, View } from 'react-native';
+import { FIXED, Text } from './components/Text';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
@@ -125,7 +126,7 @@ function Shell() {
           <Pressable key={t.id} style={s.tab} onPress={() => { setTab(t.id); if (t.id === 'trilha' && tab === 'trilha') setLevelId(null); }}
             accessibilityRole="tab" accessibilityState={{ selected: tab === t.id }}>
             <Text style={{ fontSize: fs(20) }}>{t.icon}</Text>
-            <Text style={[s.tabLabel, tab === t.id && { color: colors.navy, fontFamily: fonts.sansBold }]}>{t.label}</Text>
+            <Text {...FIXED} style={[s.tabLabel, tab === t.id && { color: colors.navy, fontFamily: fonts.sansBold }]}>{t.label}</Text>
           </Pressable>
         ))}
       </SafeAreaView>}

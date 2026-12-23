@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text } from './Text';
 import { colors, fonts, radius, space, fs } from '../theme';
 import { Btn, Card } from './ui';
 import { say, playUri } from '../engine/audio';

@@ -1,5 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { Animated, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Animated, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from './Text';
 import type { Exercise } from '../types';
 import { colors, fonts, fs, space } from '../theme';
 import { Btn } from './ui';
