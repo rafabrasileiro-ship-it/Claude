@@ -299,7 +299,7 @@ final class RaceGL implements Stage.Extra {
         float mx = 0f; for (int side = -1; side <= 1; side++) if (c.sinceShot < .05f) mx = Math.max(mx, muzzleFlash(c, side, jet));
         // estado do carro
         float L = (P[Encaixes.X1] - P[Encaixes.X0]) * .5f * K;
-        if (c.shieldT > 0) { float a = Math.min(1f, c.shieldT * 2.5f); fx.now(Fx.SHIELD, O[0] + U[0] * 1.2f, O[1] + U[1] * 1.2f, O[2] + U[2] * 1.2f, Math.max(3.4f, L * 1.12f), 0f, 0x55C8FF, a, 1f); light(O[0], O[1], O[2] + 2.5f, 9f, .25f * a, .75f * a, 1.6f * a, 12f); }
+        if (c.shieldT > 0) { float a = Math.min(1f, c.shieldT * 2.5f); fx.now(Fx.SHIELD, O[0] + U[0] * 1.2f, O[1] + U[1] * 1.2f, O[2] + U[2] * 1.2f, Math.max(3.4f, L * 1.12f), 0f, 0x55C8FF, a, U[2] > .93f && c.grounded ? 1f : 0f); light(O[0], O[1], O[2] + 2.5f, 9f, .25f * a, .75f * a, 1.6f * a, 12f); }
         if (c.empT > 0 && fx.r() < .8f) {
             for (int k = 0; k < 3; k++) arc(O[0] + fx.rr() * L, O[1] + fx.rr() * L, O[2] + .4f + fx.r() * 1.8f, O[0] + fx.rr() * L, O[1] + fx.rr() * L, O[2] + .3f + fx.r() * 2f, .4f, .05f, 0x9FDcFF);
             light(O[0], O[1], O[2] + 2f, 7f, .3f, .8f, 1.8f, 10f);

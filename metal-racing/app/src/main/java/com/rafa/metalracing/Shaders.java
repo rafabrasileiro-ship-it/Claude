@@ -41,16 +41,16 @@ final class Shaders {
       + "vec3 bump(vec3 g,vec3 P,vec2 uv,vec2 t,float k){ vec3 a=dFdx(P),b=dFdy(P); vec2 c=dFdx(uv),d=dFdy(uv); vec3 e=cross(b,g),f=cross(g,a); vec3 T=e*c.x+f*d.x, B=e*c.y+f*d.y; float m=max(dot(T,T),dot(B,B)); if(m<1e-12) return g; float i=inversesqrt(m)*sign(dot(a,e)); t*=k; return normalize(g*sqrt(max(.08,1.-dot(t,t)))+(T*t.x+B*t.y)*i); }\n";
 
     // ------------------------------------------------------------------ objetos: veículos, armas, estruturas, cenário
-    /** 64 materiais × 4 vec4: {cor, modo}, {camada, escala uv, relevo, rugosidade×}, {metal, verniz, emissão, canal}, {rugosidade+, sujeira, desgaste, efeito}. */
+    /** 64 materiais × 4 vec4, numa textura de 4×64 (como variáveis passariam do limite de 256 vetores de alguns aparelhos): {cor, modo}, {camada, escala uv, relevo, rugosidade×}, {metal, verniz, emissão, canal}, {rugosidade+, sujeira, desgaste, efeito}. */
     static final int NMAT = 64;
     static final String OBJ_V = V
         + "layout(location=0) in vec4 aPos; layout(location=1) in vec4 aNrm; layout(location=2) in vec2 aUv; layout(location=3) in uvec4 aIdx;\n"
-        + "layout(std140) uniform Mats { vec4 uM[256]; };\n"
+        + "uniform highp sampler2D uMt;\n"
         + "uniform mat4 uVP; uniform vec4 uNode[48]; uniform float uScale, uLit[8]; uniform vec3 uPaint, uPaint2, uSlot; uniform int uInst, uMatO;\n"
         + "out vec3 vP, vN; out vec4 vO; out vec2 vUv; flat out vec4 vC, vA, vB; flat out float vL;\n"
-        + "void main(){ int m=(int(aIdx.x)+uMatO)*4, n=(uInst>0?gl_InstanceID:int(aIdx.y))*3; vec4 p=vec4(aPos.xyz*uScale,1.);\n"
+        + "void main(){ int m=int(aIdx.x)+uMatO, n=(uInst>0?gl_InstanceID:int(aIdx.y))*3; vec4 p=vec4(aPos.xyz*uScale,1.);\n"
         + " vP=vec3(dot(uNode[n],p),dot(uNode[n+1],p),dot(uNode[n+2],p)); vN=normalize(vec3(dot(uNode[n].xyz,aNrm.xyz),dot(uNode[n+1].xyz,aNrm.xyz),dot(uNode[n+2].xyz,aNrm.xyz)));\n"
-        + " vec4 a=uM[m],b=uM[m+1],c=uM[m+2],d=uM[m+3]; vec3 col=a.rgb; int q=int(a.w+.5); if(q==1) col*=uPaint; else if(q==2) col*=uPaint2; else if(q==3) col*=uSlot;\n"
+        + " vec4 a=texelFetch(uMt,ivec2(0,m),0),b=texelFetch(uMt,ivec2(1,m),0),c=texelFetch(uMt,ivec2(2,m),0),d=texelFetch(uMt,ivec2(3,m),0); vec3 col=a.rgb; int q=int(a.w+.5); if(q==1) col*=uPaint; else if(q==2) col*=uPaint2; else if(q==3) col*=uSlot;\n"
         + " vC=vec4(col,q>0?1.:0.); vL=b.x; vUv=aUv*(b.y/256.); vA=vec4(b.z,b.w,c.x,c.y); vB=vec4(c.z*uLit[int(c.w+.5)],d.x,d.y,d.z); float wl=float(aIdx.w)/255.; vO=vec4(float(aIdx.z)/255.*(1.-.75*wl*max(0.,vN.z)),aPos.w,wl>0.?.55:p.z,d.w);\n"
         + " gl_Position=uVP*vec4(vP,1.); }\n";
     static final String OBJ_F = F + LIGHT
@@ -156,17 +156,17 @@ final class Shaders {
         + " vec3 n=normalize(g-f.gr); vec3 c=shade(f.alb,clamp(f.rug,.04,1.),f.met,1.,n,g,f.coat,f.emi,vP,V,shadow(vP,g)); o=tone(fog(c,vP)); }\n";
 
     // ------------------------------------------------------------------ partículas e fitas
-    /** Retângulo por partícula: aP = centro + meia-medida; aX = eixo (faíscas alongadas) + giro; aC = cor; aK = tipo, variante, idade (0..1), força. */
+    /** Retângulo por partícula (o escudo é uma esfera calculada raio a raio, cortada no chão): aP = centro + meia-medida; aX = eixo (faíscas alongadas) + giro; aC = cor; aK = tipo, variante, idade (0..1), força. */
     static final String PART_V = V
         + "layout(location=0) in vec4 aP; layout(location=1) in vec4 aX; layout(location=2) in vec4 aC; layout(location=3) in vec4 aK; uniform mat4 uVP; uniform vec3 uCam, uR, uU;\n"
         + "out vec3 vP; out vec2 vQ; out vec4 vT, vC; flat out vec4 vK; flat out float vM;\n"
         + "void main(){ vec2 q=vec2(float(gl_VertexID&1),float(gl_VertexID>>1))*2.-1.; vec4 k=aK*255.; int t=int(k.x+.5); vec3 P; float b=.8, L=dot(aX.xyz,aX.xyz);\n"
         + " if(t==5){ P=aP.xyz+vec3(q*aP.w,0.); b=.06; } else if(L>1e-6){ float l=sqrt(L); vec3 d=aX.xyz/l, s=cross(d,normalize(uCam-aP.xyz)); s/=max(length(s),.05); P=aP.xyz+d*(q.y*(l+aP.w))+s*(q.x*aP.w); b=1.; }\n"
         + " else { float c=cos(aX.w),n=sin(aX.w); P=aP.xyz+(uR*(q.x*c-q.y*n)+uU*(q.x*n+q.y*c))*aP.w; }\n"
-        + " vP=P; vQ=q; vC=aC; vK=vec4(float(t),k.y,aK.z,aK.w); vec2 u=vec2(q.x*.5+.5,.5-q.y*.5); vec2 g=t==1?vec2(8.,6.):vec2(8.); float nf=t==1?47.:15., f=aK.z*nf, i0=floor(f), i1=min(i0+1.,nf), o=t==1?0.:floor(k.y+.5)*16.; vM=f-i0; i0+=o; i1+=o;\n"
-        + " vT=vec4((vec2(mod(i0,8.),floor(i0/8.))+u)/g,(vec2(mod(i1,8.),floor(i1/8.))+u)/g);\n"
+        + " if(t==7){ P=mix(aP.xyz,P,1.35); q*=1.35; } vP=P; vQ=q; vC=aC; vK=vec4(float(t),k.y,aK.z,aK.w); vec2 u=vec2(q.x*.5+.5,.5-q.y*.5); vec2 g=t==1?vec2(8.,6.):vec2(8.); float nf=t==1?47.:15., f=aK.z*nf, i0=floor(f), i1=min(i0+1.,nf), o=t==1?0.:floor(k.y+.5)*16.; vM=f-i0; i0+=o; i1+=o;\n"
+        + " vT=vec4((vec2(mod(i0,8.),floor(i0/8.))+u)/g,(vec2(mod(i1,8.),floor(i1/8.))+u)/g); float mx=6.; if(t==7){ vT=aP; b=1.6; mx=11.; }\n"
         // puxa só a profundidade para perto da câmera: o disco de fumaça não é cortado pelo chão
-        + " gl_Position=uVP*vec4(P,1.); vec4 e=uVP*vec4(P+normalize(uCam-P)*min(aP.w*b,6.),1.); gl_Position.z=e.z/e.w*gl_Position.w; }\n";
+        + " gl_Position=uVP*vec4(P,1.); vec4 e=uVP*vec4(P+normalize(uCam-P)*min(aP.w*b,mx),1.); gl_Position.z=e.z/e.w*gl_Position.w; }\n";
     static final String PART_F = F + LIGHT
         + "in vec3 vP; in vec2 vQ; in vec4 vT, vC; flat in vec4 vK; flat in float vM; uniform sampler2D uSm, uFa, uFb; out vec4 o;\n"
         + "vec3 fire(float e){ e=clamp(e,0.,1.15); return vec3(1.,.20,.018)*e*1.55+vec3(.9,.52,.05)*e*e*1.35+vec3(.25,.55,.32)*e*e*e*e; }\n"
@@ -178,7 +178,7 @@ final class Shaders {
         + " else if(t==2){ float w=1.-vQ.x*vQ.x, l=vQ.y*.5+.5; float e=w*w*smoothstep(0.,.55,l)*(1.-smoothstep(.86,1.,l))*vC.a; c=mix(vC.rgb*vC.rgb,vec3(1.),smoothstep(.6,1.,w*l)*.75)*e*3.2; }\n"
         + " else if(t==3){ float r=1.-min(1.,length(vQ)); c=vC.rgb*vC.rgb*(r*r*(.35+.65*r*r))*vC.a*3.*vK.w; }\n"
         + " else if(t==5){ float r=length(vQ); float n=texture(uNoise,vP.xy*.09).r; float th=vK.y>.5?.90:.72; float e=smoothstep(th,.95,r+(n-.5)*.05)*(1.-smoothstep(.95,1.,r)); c=vC.rgb*vC.rgb*e*vC.a*vK.w*2.; }\n"
-        + " else if(t==7){ float r=length(vQ); if(r>1.) discard; float z=sqrt(1.-r*r); vec2 p=vQ/(.45+z)*3.4+vec2(0.,uTime*.25); float rim=pow(r,4.)*(1.-smoothstep(.95,1.,r)), sw=pow(.5+.5*sin(vQ.y*5.-uTime*7.),8.); c=vC.rgb*vC.rgb*vC.a*(rim*.85+hexl(p)*(.12+.55*rim+.38*sw)+.03); }\n"
+        + " else if(t==7){ vec3 D=normalize(vP-uCam), oc=uCam-vT.xyz; float bq=dot(oc,D), r2=(dot(oc,oc)-bq*bq)/(vT.w*vT.w); if(r2>1.) discard; float r=sqrt(r2), z=sqrt(1.-r2), ct=0.; if(vK.w>.5){ float s=-bq-z*vT.w; if(s<.5) s=-bq+z*vT.w; float h=oc.z+D.z*s+1.15; if(h<0.) discard; ct=exp(-h*4.5); } vec2 p=vQ/(.45+z)*3.4+vec2(0.,uTime*.25); float rim=pow(r,4.)*(1.-smoothstep(.95,1.,r)), sw=pow(.5+.5*sin(vQ.y*5.-uTime*7.),8.); c=vC.rgb*vC.rgb*vC.a*(rim*.85+hexl(p)*(.12+.55*rim+.38*sw)+.03+ct*.8); }\n"
         + " c=1.-exp(-c); float m=max(c.r,max(c.g,c.b)); if(m<.003) discard; o=vec4(c,smoothstep(.30,1.,m)*.75);\n"
         + "#else\n"
         + " vec3 al=vC.rgb*vC.rgb;\n"

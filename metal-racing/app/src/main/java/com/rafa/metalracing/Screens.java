@@ -121,7 +121,7 @@ final class Screens {
         boolean go = u.hit(lab, 0, y1, cw, h1), dn = u.down(0, y1, cw, h1);
         u.c.save(); u.c.clipPath(u.cut(0, y1, cw, h1, 12f)); if (!u.image(u.art("planeta" + save.planet + ".jpg"), 0, y1, cw, h1, 1.12f + .05f * (float) Math.sin(g.now * .25), .55f, .55f, dn ? .7f : .92f)) u.rect(0, y1, cw, h1, 0xFF3A1608);
         u.shade(0, y1, cw, h1, true, 0xE60B0604, 0x260B0604); u.c.restore(); u.c.drawPath(u.cut(0, y1, cw, h1, 12f), u.line(dn ? Ui.ORANGE : 0x99FF8A3C, 1.4f)); u.rect(0, y1 + 12f, 3.2f, h1 - 12f, Ui.ORANGE);
-        u.text(lab, 14f, y1 + 31f, 33f, Ui.TXT, L, u.big);
+        u.fit(lab, 14f, y1 + 31f, 33f, Ui.TXT, L, u.big, cw - 26f);
         if (save.started) {
             u.fit(pl.name + "  •  " + Catalog.DIV_NAME[save.div] + "  •  Corrida " + (save.race + 1) + " de " + Catalog.racesIn(save.div), 14f, y1 + 48f, 12.5f, 0xFFFFDDBB, L, u.semi, cw - 24f);
             float bw = cw - 74f, k = Math.min(1f, save.points / (float) Catalog.pointsNeeded(save.div)); u.round(14f, y1 + 58f, bw, 5f, 2.5f, 0x59FFFFFF); u.round(14f, y1 + 58f, Math.max(5f, bw * k * u.in(.25f)), 5f, 2.5f, Ui.AMBER);
@@ -137,8 +137,8 @@ final class Screens {
         }
         // carro e música
         Catalog.Chassis ch = save.started ? save.lo.ch() : Catalog.CHASSIS[Catalog.STARTER_CARS[0]]; u.push(24f, 0f, .12f);
-        if (save.started) { u.text(ch.name.toUpperCase(), W, H - 34f, 30f, Ui.TXT, R, u.head); u.body(ch.kind, W, H - 21f, 12.5f, Ui.AMBER, R); }
-        String t = "♪ " + g.music.title() + " ▶▶"; float tw = Math.min(W - cw - 20f, u.width(g.music.title(), 11.5f, u.semi) + 34f), tx = W - tw; if (u.hit(t, tx, H - 18f, tw, 20f)) g.music.next();
+        if (save.started) { u.text(ch.name.toUpperCase(), W, H - 40f, 30f, Ui.TXT, R, u.head); u.body(ch.kind, W, H - 27f, 12.5f, Ui.AMBER, R); }
+        String t = "♪ " + g.music.title() + " ▶▶"; float tw = Math.min(W - cw - 20f, u.width(g.music.title(), 11.5f, u.semi) + 34f), tx = W - tw; if (u.hit(t, tx, H - 24f, tw, 24f)) g.music.next();
         u.icon(Icon.NOTE, tx + 7f, H - 6f, 12f, Ui.DIM); u.fit(g.music.title(), tx + 15f, H - 2f, 11.5f, Ui.DIM, L, u.semi, tw - 32f); u.icon(Icon.NEXT, W - 6f, H - 6f, 14f, Ui.TXT); u.pop();
     }
     private Loadout first; private Loadout first() { if (first == null) { first = new Loadout(); first.chassis = Catalog.STARTER_CARS[0]; } return first; }
@@ -150,7 +150,7 @@ final class Screens {
         backdrop("planeta" + save.planet + ".jpg", 1.05f + .03f * (float) Math.sin(g.now * .15)); u.shade(u.L0, u.T0, W * .74f, u.B0 - u.T0, true, 0xEE07080A, 0x0007080A); u.shade(u.L0, H * .5f, u.R0 - u.L0, u.B0 - H * .5f, false, 0x0007080A, 0xD807080A);
         if (u.top("CAMPANHA", null, true)) { g.go(GameView.St.MENU); return; }
         float y = 48f + Math.max(0f, (H - 296f) * .22f); u.push(-26f, 0f, .03f);
-        u.text("PLANETA " + (save.planet + 1) + " DE 6", 1f, y + 9f, 12f, Ui.AMBER, L, u.bold); u.fit(pl.name.toUpperCase(), 0, y + 48f, 54f, ac, L, u.big, aw); u.fit(pl.theme, 1f, y + 63f, 13.5f, Ui.TXT, L, u.semi, aw); u.pop(); y += 3f;
+        u.text("PLANETA " + (save.planet + 1) + " DE 6", 1f, y + 9f, 12f, Ui.AMBER, L, u.bold); u.fit(pl.name.toUpperCase(), 0, y + 47f, 52f, ac, L, u.big, aw); u.fit(pl.theme, 1f, y + 64f, 13.5f, Ui.TXT, L, u.semi, aw); u.pop(); y += 5f;
         float x = 0; u.push(-26f, 0f, .08f); x += u.tag(Catalog.DIV_NAME[save.div].toUpperCase(), Icon.MEDAL, x, y + 68f, 19f, Ui.AMBER) + 6f; if (pl.gravity < 1f) x += u.tag("GRAVIDADE " + String.format(java.util.Locale.US, "%.2f", pl.gravity).replace('.', ',') + " g", Icon.INFO, x, y + 68f, 19f, Ui.CYAN) + 6f;
         // corridas da divisão e pontos
         float y2 = y + 100f, bw = Math.min(300f, aw * .72f), q = (bw - (n - 1) * 5f) / n; u.text("CORRIDA " + (save.race + 1) + " DE " + n, 1f, y2, 12.5f, Ui.TXT, L, u.bold); u.text(save.points + " / " + need + " PONTOS", bw, y2, 12.5f, save.points >= need ? Ui.GREEN : Ui.DIM, R, u.bold);

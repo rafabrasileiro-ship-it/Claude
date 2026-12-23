@@ -83,7 +83,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
 
     GameView(Activity a) {
         super(a);
-        act = a; save = new Save(a); motor = new Motor(n -> act.getAssets().open("gl/" + n, android.content.res.AssetManager.ACCESS_STREAMING), save); ann = new Announcer(a); skid = new SkidSound(a); pilotArt = new PilotArt(a);
+        act = a; save = new Save(a); motor = new Motor(n -> act.getAssets().open("gl/" + n, android.content.res.AssetManager.ACCESS_STREAMING), save); ann = new Announcer(a); skid = new SkidSound(); pilotArt = new PilotArt(a);
         density = dp = a.getResources().getDisplayMetrics().density;
         getHolder().addCallback(this);
         setZOrderMediaOverlay(true); getHolder().setFormat(android.graphics.PixelFormat.TRANSLUCENT);   // a imagem 3D fica na superfície de baixo
@@ -311,7 +311,9 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     private boolean gl; private float veil = 1f;   // gl: há imagem 3D neste quadro; veil: véu preto que se abre quando a imagem aparece
 
     // ================================================================ lógica
+    private boolean sounds;
     void update(float dt) {
+        if (!sounds && !motor.loading()) { sounds = true; act.runOnUiThread(() -> skid.load(act, ann::load)); }   // depois da carga gráfica
         ann.update(dt);
         skid.update(dt, me != null ? me.lateralSlip : 0f, me != null ? me.speed() : 0f, st == St.RACE && !paused && race != null && me != null && me.alive && me.grounded && race.phase == 1, save.sfxVol, skidKind());
         if (!paused) editLayout = false;

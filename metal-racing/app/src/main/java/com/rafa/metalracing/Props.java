@@ -45,13 +45,12 @@ final class Props {
     }
 
     final Stage s; final Terrain ter; final Track t; final WorldGL w; final int planet; final Kind[] ks; private final Random r; private final ArrayList<float[]> taken = new ArrayList<>();
-    private int ubo;
 
     Props(WorldGL w) {
         this.w = w; s = w.s; ter = w.ter; t = w.t; planet = w.planet; r = new Random(planet * 7919L + t.n); ks = kinds(planet);
         load(); new Build(this).all(); for (Kind q : ks) scatter(q);
     }
-    void free() { for (Kind q : ks) q.m.free(); Gfx.delTex(s.propA); Gfx.delTex(s.propN); s.propA = s.propN = 0; GLES30.glDeleteBuffers(1, new int[]{ubo}, 0); }
+    void free() { for (Kind q : ks) q.m.free(); Gfx.delTex(s.propA, s.propN, s.propM); s.propA = s.propN = s.propM = 0; }
 
     private void load() {
         ArrayList<String> tex = new ArrayList<>(); ByteBuffer u = Gfx.direct(Shaders.NMAT * 64); int m = 0;
@@ -65,8 +64,8 @@ final class Props {
                 u.position(m * 64); for (float x : v) u.putFloat(x); m++;
             }
         }
-        u.position(0); int[] id = new int[1]; GLES30.glGenBuffers(1, id, 0); ubo = id[0]; GLES30.glBindBuffer(GLES30.GL_UNIFORM_BUFFER, ubo); GLES30.glBufferData(GLES30.GL_UNIFORM_BUFFER, Shaders.NMAT * 64, u, GLES30.GL_STATIC_DRAW);
-        s.propUbo = ubo; s.folLayer = Math.max(0, tex.indexOf("p_folhas")); System.arraycopy(w.look.cover, 0, s.cover, 0, 3); s.propA = Gfx.texStack(s.fs, tex, "_a.tex"); s.propN = Gfx.texStack(s.fs, tex, "_n.tex");
+        u.position(0); s.propM = Stage.matTable(u);
+        s.folLayer = Math.max(0, tex.indexOf("p_folhas")); System.arraycopy(w.look.cover, 0, s.cover, 0, 3); s.propA = Gfx.texStack(s.fs, tex, "_a.tex"); s.propN = Gfx.texStack(s.fs, tex, "_n.tex");
     }
 
     /** O objeto taparia a pista? (linha de visão da câmera: o que está atrás dele, na direção −x −y) */

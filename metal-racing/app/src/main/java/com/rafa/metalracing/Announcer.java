@@ -18,18 +18,18 @@ final class Announcer {
 
     // vozes gravadas do Larry Huffman (res/raw/larry_*.ogg): cada fala do jogo, por contexto, usa o clipe correspondente em vez do TTS
     private SoundPool pool;
-    private final java.util.HashMap<String, Integer> clips = new java.util.HashMap<>();
+    private volatile ClipLoader clips; private final Context app;
     private final java.util.HashMap<String, Long> clipAt = new java.util.HashMap<>();
 
-    private void loadClips(Context ctx) {
+    /** Carrega as falas gravadas, uma de cada vez. */
+    void load() {
         try {
             pool = new SoundPool.Builder().setMaxStreams(2).setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()).build();
-            for (String k : KEYS) {
-                int id = ctx.getResources().getIdentifier("larry_" + k, "raw", ctx.getPackageName());
-                if (id != 0) clips.put(k, pool.load(ctx, id, 1));
-            }
-        } catch (Exception ignored) { pool = null; }
+            String[] n = new String[KEYS.length]; for (int i = 0; i < n.length; i++) n[i] = "larry_" + KEYS[i];
+            clips = new ClipLoader(pool, app, n, null); clips.start();
+        } catch (Exception ignored) { pool = null; clips = null; }
     }
+    private int clip(String k) { ClipLoader c = clips; if (c == null || k == null) return 0; for (int i = 0; i < KEYS.length; i++) if (KEYS[i].equals(k)) return c.get(i); return 0; }
 
     static final String[] KEYS = {"largada_carnage", "largada_carnage_alt", "pre_stage_set", "pre_about_to_blow", "lider_is_in_the_lead", "pos_finishes_second", "pos_takes_third",
         "morte_another_time_zone", "morte_road_kill", "kill_first_place_knockout", "arma_get_hammered", "arma_avoid_mines", "arma_light_them_up", "arma_jams_into_burst",
@@ -69,9 +69,9 @@ final class Announcer {
     }
 
     Announcer(Context ctx) {
-        loadClips(ctx);
+        app = ctx.getApplicationContext();
         try {
-            tts = new TextToSpeech(ctx.getApplicationContext(), st -> {
+            tts = new TextToSpeech(app, st -> {
                 if (st == TextToSpeech.SUCCESS) {
                     int r = tts.setLanguage(Locale.US);
                     ready = r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED;
@@ -88,20 +88,19 @@ final class Announcer {
         if (!text.contains("nails the")) { line = text; lineT = 3.2f; }   // sem legenda para looping/parafuso
         lastSpoken = now; curPrio = prio; lastEnd = now + 1800 + text.length() * 45L;
         String ck = clipFor(text);
-        Integer cid = ck != null ? clips.get(ck) : null;
+        final int cid = clip(ck);
         if (voiceOn && "reacao_whoa".equals(ck) && Math.random() >= 0.2) return;   // "Whoa!" só em 1 de cada 5 ocorrências
-        if (voiceOn && cid != null && pool != null) {
+        if (voiceOn && cid != 0) {
             long last = clipAt.containsKey(ck) ? clipAt.get(ck) : 0L;
             if (now - last > 4000 || prio >= 7) {
                 clipAt.put(ck, now);
                 int ni = -1;
                 if (NAMED.contains(ck)) for (int i = 0; i < NAMES.length; i++) if (text.startsWith(NAMES[i] + " ")) ni = i;
-                Integer nid = ni >= 0 ? clips.get("nome_" + Pilots.ALL[ni].key) : null;
+                int nid = ni >= 0 ? clip("nome_" + Pilots.ALL[ni].key) : 0;
                 try {
-                    if (nid != null) {   // "Olaf" … "is in another time zone!"
+                    if (nid != 0) {   // "Olaf" … "is in another time zone!"
                         pool.play(nid, 1f, 1f, 1, 0, 1f);
-                        final int fc = cid;
-                        handler.postDelayed(() -> { try { pool.play(fc, 1f, 1f, 1, 0, 1f); } catch (Exception ignored) {} }, NAME_MS[ni]);
+                        handler.postDelayed(() -> { try { pool.play(cid, 1f, 1f, 1, 0, 1f); } catch (Exception ignored) {} }, NAME_MS[ni]);
                     } else pool.play(cid, 1f, 1f, 1, 0, 1f);
                 } catch (Exception ignored) {}
             }
@@ -112,6 +111,6 @@ final class Announcer {
 
     void update(float dt) { if (lineT > 0) lineT -= dt; }
 
-    void shutdown() { try { if (pool != null) pool.release(); } catch (Exception ignored) {}
+    void shutdown() { if (clips != null) clips.stop = true; try { if (pool != null) pool.release(); } catch (Exception ignored) {}
         try { if (tts != null) { tts.stop(); tts.shutdown(); } } catch (Exception ignored) {} }
 }
