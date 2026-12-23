@@ -46,7 +46,7 @@ export default function Praticar({ onStart }: { onStart: (r: LessonRef) => void 
       <View style={s.hero}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm }}>
           <View style={{ flex: 1, gap: 4 }}>
-            <Text style={s.heroK}>{hero.icon} SUGESTÃO DO TIO BENTO</Text>
+            <Text style={s.heroK}>{hero.icon} DICA DO TIO BENTO</Text>
             <Text style={s.heroT}>{hero.title}</Text>
             <Text style={s.heroP}>{hero.text}</Text>
           </View>

@@ -47,7 +47,7 @@ export default function Honra({ onOpenCast }: { onOpenCast: () => void }) {
         <View style={{ flex: 1, gap: 2 }}>
           <Text style={s.cardN} numberOfLines={1}>{profile.name}</Text>
           <Text style={s.cardS}>{TIERS[tier].icon} {tierName(tier, profile.sex)} · {profile.xp} XP</Text>
-          <Text style={s.cardL}>Retrato, trajes e personagens ›</Text>
+          <Text style={s.cardL}>Retratos e trajes ›</Text>
         </View>
       </Pressable>
 

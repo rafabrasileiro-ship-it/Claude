@@ -18,7 +18,7 @@ export function Btn({ title, onPress, kind = 'primary', disabled, style }: {
 }) {
   const c = disabled ? { bg: '#D8D4C6', edge: '#BDB8A6', fg: '#8A8574' } : SHADES[kind];
   return (
-    <Pressable accessibilityRole="button" onPress={onPress} disabled={disabled}>
+    <Pressable accessibilityRole="button" onPress={onPress} disabled={disabled} style={{ alignSelf: 'stretch' }}>
       {({ pressed }) => (
         <View style={[s.btn, { backgroundColor: c.bg, borderBottomColor: c.edge, borderColor: kind === 'ghost' ? colors.line : c.bg }, pressed && { borderBottomWidth: 2, marginTop: 3, marginBottom: -3 }, style]}>
           <Text style={[s.btnText, { color: c.fg }]}>{title}</Text>

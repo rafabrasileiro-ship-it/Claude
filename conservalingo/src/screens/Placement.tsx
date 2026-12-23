@@ -70,7 +70,7 @@ export default function Placement({ onExit }: { onExit: () => void }) {
         </Card>
         <View style={{ alignSelf: 'stretch', gap: space.sm }}>
           <Btn title={at > 1 ? `Começar no Nível ${at}` : 'Começar'} onPress={() => start(at > 1 ? at : 0)} />
-          {at > 1 && <Btn kind="ghost" title="Prefiro começar do Nível 1" onPress={onExit} />}
+          {at > 1 && <Btn kind="ghost" title="Prefiro o Nível 1" onPress={onExit} />}
         </View>
       </Center>
     );
