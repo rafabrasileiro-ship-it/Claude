@@ -19,7 +19,7 @@ final class Stage {
         Gfx.Mesh m; final float[] node = new float[192]; int nNode; boolean inst;
         int first, count;                                      // trecho dos índices (count 0 = malha toda)
         final float[] paint = new float[3], paint2 = new float[3], slot = new float[3], flash = new float[3], lit = new float[8];
-        float wear, soot, heat, hgt, dirt, roll; boolean peek, cast, props, flip, fol, two; int matO;   // flip: peça espelhada (inverte o lado visível das faces); two: desenha os dois lados de cada superfície
+        float wear, soot, heat, hgt, dirt, roll, fade; boolean ghost, peek, cast, props, flip, fol, two; int matO;   // flip: peça espelhada (inverte o lado visível das faces); two: desenha os dois lados de cada superfície; fade: 0..1, some em retícula (só com peek); ghost: só faz sombra
         float bx, by, bz, br;                                  // esfera envolvente (para descartar o que está fora da tela)
         /** Matriz do nó k: linhas (r0, r1, r2) com a translação na 4ª coluna. */
         void node(int k, float a, float b, float c, float x, float d, float e, float f, float y, float g, float h, float i, float z) {
@@ -32,7 +32,7 @@ final class Stage {
             node(k, c, -q, 0f, x, q, c, 0f, y, 0f, 0f, s, z);
         }
         Item reset(Gfx.Mesh mesh) {
-            m = mesh; nNode = 0; inst = false; first = count = 0; wear = soot = heat = 0f; hgt = 1f; dirt = roll = 0f; peek = props = flip = fol = false; matO = 0; cast = two = true; br = 0f;
+            m = mesh; nNode = 0; inst = false; first = count = 0; wear = soot = heat = 0f; hgt = fade = 1f; dirt = roll = 0f; ghost = peek = props = flip = fol = false; matO = 0; cast = two = true; br = 0f;
             for (int i = 0; i < 3; i++) { paint[i] = paint2[i] = slot[i] = .5f; flash[i] = 0f; }
             for (int i = 0; i < 8; i++) lit[i] = 1f;
             return this;
@@ -302,7 +302,7 @@ final class Stage {
     }
 
     void fullscreen() { GLES30.glBindVertexArray(emptyVao); GLES30.glDrawArrays(GLES30.GL_TRIANGLES, 0, 3); }
-    final float[] peek = {0f, 0f, 0f, 0f};
+    final float[] peek = {0f, 0f, 0f, 0f}; boolean win;   // janela aberta em torno do carro
     private boolean hasFol() { for (int i = 0; i < nItems; i++) if (pool.get(i).fol) return true; return false; }
 
     private void objects() {
@@ -311,7 +311,7 @@ final class Stage {
         boolean any = false;
         for (int i = 0; i < nItems && !any; i++) any = pool.get(i).peek;
         if (hasFol()) { frame(objFol); GLES30.glDisable(GLES30.GL_CULL_FACE); drawItems(objFol, false); GLES30.glEnable(GLES30.GL_CULL_FACE); }
-        if (any) { frame(objPeek); objPeek.f("uPeek", peek[0] * rw / W, rh - peek[1] * rh / H, peek[2] * rh / H, peek[3]); GLES30.glDisable(GLES30.GL_CULL_FACE); drawItems(objPeek, false); GLES30.glEnable(GLES30.GL_CULL_FACE); }
+        if (any) { frame(objPeek); objPeek.f("uPeek", peek[0] * rw / W, rh - peek[1] * rh / H, win ? peek[2] * rh / H : 0f, peek[3]); GLES30.glDisable(GLES30.GL_CULL_FACE); drawItems(objPeek, false); GLES30.glEnable(GLES30.GL_CULL_FACE); }
     }
 
     private boolean mir; private final float[] vp0 = new float[16];
@@ -327,11 +327,11 @@ final class Stage {
     }
 
     private void drawItems(Gfx.Prog p, boolean shadow) {
-        int uN = p.u("uNode"), uS = p.u("uScale"), uI = p.u("uInst"), uP = p.u("uPaint"), uP2 = p.u("uPaint2"), uSl = p.u("uSlot"), uL = p.u("uLit"), uD = p.u("uDirt"), uC = p.u("uCond"), uF = p.u("uFlash"), uR = p.u("uRoll"), uM = p.u("uMatO");
+        int uN = p.u("uNode"), uS = p.u("uScale"), uI = p.u("uInst"), uP = p.u("uPaint"), uP2 = p.u("uPaint2"), uSl = p.u("uSlot"), uL = p.u("uLit"), uD = p.u("uDirt"), uC = p.u("uCond"), uF = p.u("uFlash"), uR = p.u("uRoll"), uM = p.u("uMatO"), uFd = p == objPeek ? p.u("uFade") : -1;
         boolean pk = p == objPeek, props = false, flip = false, fo = p == objFol || p == depthFol, cull = true, auto = !shadow && !pk && !fo; int lastM = -1; if (!shadow) p.f("uCover", cover[0], cover[1], cover[2]);
         for (int i = 0; i < nItems; i++) {
             Item t = pool.get(i);
-            if (t.fol != fo || (shadow ? !t.cast || t.br > 0f && !shaded(t.bx, t.by, t.bz, t.br) : t.peek != pk && !fo)) continue;
+            if (t.fol != fo || (shadow ? !t.cast || t.br > 0f && !shaded(t.bx, t.by, t.bz, t.br) : t.peek != pk && !fo || t.ghost)) continue;
             if (!shadow && t.br > 0f && !visible(t.bx, t.by, t.bz, t.br)) continue;
             if (t.flip != flip) { flip = t.flip; GLES30.glFrontFace(flip != mir ? GLES30.GL_CW : GLES30.GL_CCW); }
             if (auto && t.two == cull) { cull = !cull; if (cull) GLES30.glEnable(GLES30.GL_CULL_FACE); else GLES30.glDisable(GLES30.GL_CULL_FACE); }
@@ -345,7 +345,7 @@ final class Stage {
                 }
                 if (t.matO != lastM) { lastM = t.matO; GLES30.glUniform1i(uM, lastM); }
                 GLES30.glUniform3fv(uP, 1, t.paint, 0); GLES30.glUniform3fv(uP2, 1, t.paint2, 0); GLES30.glUniform3fv(uSl, 1, t.slot, 0); GLES30.glUniform1fv(uL, 8, t.lit, 0);
-                GLES30.glUniform4f(uD, dirtC[0], dirtC[1], dirtC[2], t.dirt); GLES30.glUniform4f(uC, t.wear, t.soot, t.heat, t.hgt); GLES30.glUniform3fv(uF, 1, t.flash, 0); GLES30.glUniform1f(uR, t.roll);
+                GLES30.glUniform4f(uD, dirtC[0], dirtC[1], dirtC[2], t.dirt); GLES30.glUniform4f(uC, t.wear, t.soot, t.heat, t.hgt); GLES30.glUniform3fv(uF, 1, t.flash, 0); GLES30.glUniform1f(uR, t.roll); if (pk) GLES30.glUniform1f(uFd, t.fade);
             }
             int c = t.count > 0 ? t.count : t.m.count;
             if (t.inst) GLES30.glDrawElementsInstanced(GLES30.GL_TRIANGLES, c, GLES30.GL_UNSIGNED_SHORT, t.first * 2, t.nNode);

@@ -43,7 +43,7 @@ final class WorldGL implements Stage.Extra {
     final Stage s; final Track t; final int planet; final Look look; final Terrain ter;
     private ArrayList<Gfx.Ground> terr, road, liq;
     /** Malha fixa do cenário: posição de origem, raio, e se é uma estrutura que pode ser vazada diante do carro. */
-    static final class Fixed { Gfx.Mesh m; float x, y, z, r, cx, cy, cz; boolean peek, cast = true; float dirt = .55f, hgt = 1.1f, soot, spin, swing, yaw; int c0, c1, c2; }
+    static final class Fixed { Gfx.Mesh m; float x, y, z, r, cx, cy, cz; boolean peek, cast = true, sign; float dirt = .55f, hgt = 1.1f, soot, spin, swing, yaw; int c0, c1, c2; }
     final ArrayList<Fixed> fixed = new ArrayList<>(); final ArrayList<float[]> smokes = new ArrayList<>();   // chaminés: x, y, z, tipo
     private Gfx.Prog pRoad, pTerr, pLiq, pDepth; int chA, chN;
     private final float[] o4 = new float[4];
@@ -113,7 +113,18 @@ final class WorldGL implements Stage.Extra {
             } else it.place(0, x.x, x.y, x.z, 0f, 1f); it.bx = x.cx; it.by = x.cy; it.bz = x.cz; it.br = x.r; it.dirt = x.dirt; it.hgt = x.hgt; it.cast = x.cast; it.wear = .55f; it.soot = x.soot;
             CarGL.color(it.paint, x.c0); CarGL.color(it.paint2, x.c1); CarGL.color(it.slot, x.c2); float pul = .5f + .5f * (float) Math.sin(s.time * 2.2f + x.x * .05f); it.lit[7] = .75f + .35f * pul; it.lit[1] = 1f;
             it.peek = peek && x.peek && (x.cx - px) + (x.cy - py) + (x.cz - pz) * 1.4f > -x.r * .6f;
+            if (x.sign && sign < 1f) { it.peek = true; it.fade = sign; it.ghost = sign <= 0f; }
         }
+    }
+    private float[] gate; private float sign = 1f;   // gate: posição e sentido do pórtico; sign: quanto o painel dele aparece
+    /** O painel do pórtico se apaga enquanto estiver entre a câmera (e) e o carro do jogador; a treliça, vazada, continua no lugar. v = velocidade ao longo da pista. */
+    void gate(float[] e, float x, float y, float z, float len, float vx, float vy, float dt) {
+        if (gate == null) return; float h0 = gate[2] + 7.2f, h1 = gate[2] + 9.6f, to = 1f;
+        if (e[2] > h0 && z < h0) {
+            float k0 = (h0 - z) / (e[2] - z), k1 = Math.min(1f, (h1 - z) / (e[2] - z)), dx = x - gate[0], dy = y - gate[1], ex = e[0] - x, ey = e[1] - y, a = dx * gate[3] + dy * gate[4], b = ex * gate[3] + ey * gate[4], u = a + b * k0, v = a + b * k1;
+            float d = u * v <= 0f ? 0f : Math.min(Math.abs(u), Math.abs(v)), l = Math.abs((dx + ex * k0) * gate[4] - (dy + ey * k0) * gate[3]); if (l < 17f && d < 2.2f + len * .5f + Math.abs(vx * gate[3] + vy * gate[4]) * .16f) to = 0f;
+        }
+        sign += Math.max(-dt * 7f, Math.min(dt * 5f, to - sign));
     }
     Fixed keep(Gfx.Mesh m, float[] at, boolean peek) {
         Fixed x = new Fixed(); x.m = m; x.x = at[0]; x.y = at[1]; x.z = at[2]; float[] b = m.box; x.cx = (b[0] + b[3]) / 2; x.cy = (b[1] + b[4]) / 2; x.cz = (b[2] + b[5]) / 2;
@@ -374,13 +385,14 @@ final class WorldGL implements Stage.Extra {
         }
         for (int e = 0; e < 4; e++) { float a = (e & 1) == 0 ? -.55f : .55f, h = (e & 2) == 0 ? H : H + 1.5f; k.beam(a, -Y, h, a, Y, h, .16f, .16f, Kit.INDUST); }
         int m = 0; for (float y = -Y + .55f; y < Y - .6f; y += 1.5f, m++) for (int e = -1; e <= 1; e += 2) { float a = e * .55f, u = (m & 1) == 0 ? H : H + 1.5f, w = (m & 1) == 0 ? H + 1.5f : H; k.beam(a, y, u, a, Math.min(Y - .55f, y + 1.5f), w, .07f, .07f, Kit.IRON); if (e > 0) k.beam(-a, y, H + 1.5f, a, y, H + 1.5f, .06f, .06f, Kit.IRON); }
+        Kit b = new Kit(t.px[0], t.py[0], z, 60f); b.frame(px, py, z, t.tx[0], t.ty[0], 0, t.nx[0], t.ny[0], 0, false); b.aoMin = .6f; b.aoH = .8f; gate = new float[]{px, py, z, t.tx[0], t.ty[0]};
         for (int e = -1; e <= 1; e += 2) {   // painel de LED dos dois lados: legível de quem chega e de quem olha de frente
-            float x = e * .72f; k.box(Math.min(x, x - e * .14f), -8.2f, H - .28f, Math.max(x, x - e * .14f), 8.2f, H + 1.78f, Kit.BLACK); for (int sd = -1; sd <= 1; sd += 2) k.box(Math.min(x, x - e * .10f), sd > 0 ? 8.2f : -12.68f, H - .23f, Math.max(x, x - e * .10f), sd > 0 ? 12.68f : -8.2f, H + 1.73f, Kit.BLACK); float q = x + e * .02f;
-            if (e < 0) k.plate(Kit.p(q, 8f, H - .15f), Kit.p(q, -8f, H - .15f), Kit.p(q, -8f, H + 1.65f), Kit.p(q, 8f, H + 1.65f), 16f, 12f, 0f, 14f, Kit.SIGN_E); else k.plate(Kit.p(q, -8f, H - .15f), Kit.p(q, 8f, H - .15f), Kit.p(q, 8f, H + 1.65f), Kit.p(q, -8f, H + 1.65f), 16f, 12f, 0f, 14f, Kit.SIGN_E);
-            for (int sd = -1; sd <= 1; sd += 2) { float y0 = sd > 0 ? 8.4f : -12.6f, y1 = y0 + 4.2f; if (e < 0) k.plate(Kit.p(q, y1, H - .15f), Kit.p(q, y0, H - .15f), Kit.p(q, y0, H + 1.65f), Kit.p(q, y1, H + 1.65f), 12f, 8f, 16f, 9.8f, Kit.SIGN); else k.plate(Kit.p(q, y0, H - .15f), Kit.p(q, y1, H - .15f), Kit.p(q, y1, H + 1.65f), Kit.p(q, y0, H + 1.65f), 12f, 8f, 16f, 9.8f, Kit.SIGN); }
+            float x = e * .72f; b.box(Math.min(x, x - e * .14f), -8.2f, H - .28f, Math.max(x, x - e * .14f), 8.2f, H + 1.78f, Kit.BLACK); for (int sd = -1; sd <= 1; sd += 2) b.box(Math.min(x, x - e * .10f), sd > 0 ? 8.2f : -12.68f, H - .23f, Math.max(x, x - e * .10f), sd > 0 ? 12.68f : -8.2f, H + 1.73f, Kit.BLACK); float q = x + e * .02f;
+            if (e < 0) b.plate(Kit.p(q, 8f, H - .15f), Kit.p(q, -8f, H - .15f), Kit.p(q, -8f, H + 1.65f), Kit.p(q, 8f, H + 1.65f), 16f, 12f, 0f, 14f, Kit.SIGN_E); else b.plate(Kit.p(q, -8f, H - .15f), Kit.p(q, 8f, H - .15f), Kit.p(q, 8f, H + 1.65f), Kit.p(q, -8f, H + 1.65f), 16f, 12f, 0f, 14f, Kit.SIGN_E);
+            for (int sd = -1; sd <= 1; sd += 2) { float y0 = sd > 0 ? 8.4f : -12.6f, y1 = y0 + 4.2f; if (e < 0) b.plate(Kit.p(q, y1, H - .15f), Kit.p(q, y0, H - .15f), Kit.p(q, y0, H + 1.65f), Kit.p(q, y1, H + 1.65f), 12f, 8f, 16f, 9.8f, Kit.SIGN); else b.plate(Kit.p(q, y0, H - .15f), Kit.p(q, y1, H - .15f), Kit.p(q, y1, H + 1.65f), Kit.p(q, y0, H + 1.65f), 12f, 8f, 16f, 9.8f, Kit.SIGN); }
         }
         for (float y = -10f; y <= 10.1f; y += 4f) { k.box(-.30f, y - .18f, H - .34f, .30f, y + .18f, H - .08f, Kit.BLACK); k.box(-.24f, y - .13f, H - .36f, .24f, y + .13f, H - .34f, 12); }   // refletores apontados para baixo
-        done(k, true, new int[]{0xFFC9A227, 0xFFB5482A, 0xFFC62828, 0xFF8A8F5A, 0xFFB5452B, 0xFF4527A0}[planet], 0, 0);
+        done(k, true, new int[]{0xFFC9A227, 0xFFB5482A, 0xFFC62828, 0xFF8A8F5A, 0xFFB5452B, 0xFF4527A0}[planet], 0, 0); int n0 = fixed.size(); done(b, true); for (int j = n0; j < fixed.size(); j++) fixed.get(j).sign = true;
     }
 
     /** Globo da morte: grade esférica de aço com anéis e pés. */

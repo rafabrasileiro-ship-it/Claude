@@ -19,17 +19,17 @@ final class MusicPlayer {
          "Biker Mice from Mars – City", "Biker Mice from Mars – Island", "Biker Mice from Mars – Vs. Race"},
         {"Bad to the Bone", "Highway Star", "Paranoid", "Peter Gunn", "Born to Be Wild"}};
 
+    // tudo abaixo vive na fila de áudio (Som): as chamadas de fora só deixam o pedido lá, e os avisos do MediaPlayer chegam nela
     private final Context ctx;
     private final Random rnd = new Random();
     private final int[][] order = new int[2][];
     private final int[] pos = new int[2];
     private final boolean[] played = new boolean[2];
     private MediaPlayer mp;
-    private int list = -1, cur = -1;
+    private int list = -1, cur = -1, errors;
     private float vol = 0.5f;
-    private boolean paused;
-    private int errors;
-    private boolean prepared;
+    private boolean paused, prepared;
+    private volatile String title = "";
     private float gain() { return list == MENU ? 1.3f : 1f; }   // as faixas dos menus são ~1,5 dB mais baixas que as de corrida
 
     MusicPlayer(Context c) {
@@ -46,22 +46,26 @@ final class MusicPlayer {
     }
 
     /** Muda a lista (menu/corrida); se já estiver nela, a faixa atual continua tocando. */
-    synchronized void setList(int l) {
-        if (l == list && mp != null) return;
-        list = l;
-        if (played[l]) advance();   // voltou a esta lista: sorteia a próxima faixa (não recomeça a que tocou por último)
-        else { played[l] = true; startCurrent(); }
+    void setList(int l) {
+        Som.post(() -> {
+            if (l == list && mp != null) return;
+            list = l; errors = 0;
+            if (played[l]) advance();   // voltou a esta lista: sorteia a próxima faixa (não recomeça a que tocou por último)
+            else { played[l] = true; startCurrent(); }
+        });
     }
 
     /** Garante que a trilha da lista atual esteja tocando (reinicia se o player falhou ou ainda não começou, ex.: logo na abertura do app). */
-    synchronized void ensurePlaying() {
-        if (list < 0 || paused) return;
-        if (mp == null) { startCurrent(); return; }
-        if (!prepared) return;
-        try { if (!mp.isPlaying()) mp.start(); } catch (Exception e) { startCurrent(); }
+    void ensurePlaying() {
+        Som.post(() -> {
+            if (list < 0 || paused) return;
+            if (mp == null) { errors = 0; startCurrent(); return; }
+            if (!prepared) return;
+            try { if (!mp.isPlaying()) mp.start(); } catch (IllegalStateException e) { startCurrent(); }
+        });
     }
 
-    synchronized void next() { if (list >= 0) advance(); }
+    void next() { Som.post(() -> { if (list >= 0) { errors = 0; advance(); } }); }
 
     private void advance() {
         if (++pos[list] >= order[list].length) { int last = order[list][order[list].length - 1]; order[list] = shuffled(order[list].length, last); pos[list] = 0; }
@@ -69,39 +73,48 @@ final class MusicPlayer {
     }
 
     private void startCurrent() {
-        releasePlayer(); prepared = false;
+        releasePlayer();
         if (list < 0) return;
-        cur = order[list][pos[list]];
+        cur = order[list][pos[list]]; title = NAMES[list][cur];
         try {
-            final MediaPlayer m = new MediaPlayer();
+            final MediaPlayer m = new MediaPlayer(); mp = m;
             m.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build());
             AssetFileDescriptor a = ctx.getResources().openRawResourceFd(RES[list][cur]);
             try { m.setDataSource(a.getFileDescriptor(), a.getStartOffset(), a.getLength()); } finally { a.close(); }
             float g = Math.min(1f, vol * gain()); m.setVolume(g, g);
-            m.setOnPreparedListener(p -> { synchronized (MusicPlayer.this) { errors = 0; if (p == mp) prepared = true; if (p == mp && !paused) p.start(); } });
-            m.setOnCompletionListener(p -> { synchronized (MusicPlayer.this) { if (p == mp) advance(); } });
-            m.setOnErrorListener((p, w, e) -> { synchronized (MusicPlayer.this) { if (p == mp) { releasePlayer(); if (++errors < 6) advance(); } } return true; });
-            mp = m;
+            m.setOnPreparedListener(p -> { if (p == mp) { errors = 0; prepared = true; if (!paused) p.start(); } });
+            m.setOnCompletionListener(p -> { if (p == mp) advance(); });
+            m.setOnErrorListener((p, w, e) -> { if (p == mp) failed(); return true; });
             m.prepareAsync();
-        } catch (Exception e) { releasePlayer(); }
+        } catch (java.io.IOException | RuntimeException e) { releasePlayer(); }
+    }
+    /** O player quebrou (faixa ruim ou serviço de mídia caído): tenta a próxima faixa, cada vez mais devagar, até 6 vezes. */
+    private void failed() {
+        releasePlayer(); if (++errors >= 6) return;
+        Som.post(() -> { if (mp == null && list >= 0) advance(); }, 400L * errors);
     }
 
     private void releasePlayer() {
-        if (mp != null) { try { mp.release(); } catch (Exception ignored) {} mp = null; }
+        MediaPlayer m = mp; mp = null; prepared = false;
+        if (m != null) m.release();
     }
 
-    synchronized void setVolume(float v) {
-        vol = Math.max(0f, Math.min(1f, v));
-        if (mp != null) try { float g = Math.min(1f, vol * gain()); mp.setVolume(g, g); } catch (Exception ignored) {}
+    void setVolume(float v) {
+        Som.post(() -> {
+            vol = Math.max(0f, Math.min(1f, v));
+            if (mp != null) { float g = Math.min(1f, vol * gain()); mp.setVolume(g, g); }
+        });
     }
 
-    synchronized void pause(boolean p) {
-        paused = p;
-        if (mp == null) return;
-        try { if (p) { if (mp.isPlaying()) mp.pause(); } else if (!mp.isPlaying()) mp.start(); } catch (Exception ignored) {}
+    void pause(boolean p) {
+        Som.post(() -> {
+            paused = p;
+            if (mp != null && prepared) { if (p) { if (mp.isPlaying()) mp.pause(); } else if (!mp.isPlaying()) mp.start(); }
+        });
     }
 
-    synchronized String title() { return list < 0 || cur < 0 ? "" : NAMES[list][cur]; }
+    /** Nome da faixa atual. */
+    String title() { return title; }
 
-    synchronized void release() { releasePlayer(); list = -1; }
+    void release() { Som.post(() -> { releasePlayer(); list = -1; title = ""; }); }
 }

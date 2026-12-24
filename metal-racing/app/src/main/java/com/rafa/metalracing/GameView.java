@@ -739,12 +739,15 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     }
 
     // ---------------------------------------------------------------- vibração
-    private android.os.Vibrator vib; private boolean vibTried; private double buzzAt;
+    private volatile android.os.Vibrator vib; private volatile boolean vibTried; private double buzzAt;
     /** Vibra por ms milissegundos com a força dada (1 a 255), se o jogador quiser e o aparelho tiver. */
     void buzz(int ms, int amp) {
         if (!save.vibra || now - buzzAt < .07) return; buzzAt = now;
+        if (!vibTried || vib != null) Som.post(() -> vibrate(ms, amp));
+    }
+    private void vibrate(int ms, int amp) {   // na fila de áudio: o jogo não espera pelo sistema
         try {
-            if (!vibTried) { vibTried = true; vib = (android.os.Vibrator) act.getSystemService(Context.VIBRATOR_SERVICE); if (vib != null && !vib.hasVibrator()) vib = null; }
+            if (!vibTried) { vib = (android.os.Vibrator) act.getSystemService(Context.VIBRATOR_SERVICE); if (vib != null && !vib.hasVibrator()) vib = null; vibTried = true; }
             if (vib == null) return;
             if (Build.VERSION.SDK_INT >= 26) vib.vibrate(android.os.VibrationEffect.createOneShot(ms, Math.max(1, Math.min(255, amp)))); else vib.vibrate(ms);
         } catch (Throwable ignored) { vib = null; }

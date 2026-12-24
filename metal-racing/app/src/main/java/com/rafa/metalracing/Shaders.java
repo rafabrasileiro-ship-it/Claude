@@ -55,10 +55,11 @@ final class Shaders {
         + " vC=vec4(col,q>0?1.:0.); vL=b.x; vUv=aUv*(b.y/256.); vA=vec4(b.z,b.w,c.x,c.y); vB=vec4(c.z*uLit[int(c.w+.5)],d.x,d.y,d.z); float wl=float(aIdx.w)/255.; vO=vec4(float(aIdx.z)/255.*(1.-.75*wl*max(0.,vN.z)),aPos.w,wl>0.?.55:p.z,d.w);\n"
         + " gl_Position=uVP*vec4(vP,1.); }\n";
     static final String OBJ_F = F + LIGHT
-        + "in vec3 vP, vN; in vec4 vO; in vec2 vUv; flat in vec4 vC, vA, vB; flat in float vL; uniform sampler2DArray uAlb, uNrm; uniform vec4 uDirt; uniform vec4 uCond; uniform vec3 uFlash; uniform vec4 uPeek; uniform float uRoll; uniform vec3 uCover, uMir; out vec4 o;\n"
+        + "in vec3 vP, vN; in vec4 vO; in vec2 vUv; flat in vec4 vC, vA, vB; flat in float vL; uniform sampler2DArray uAlb, uNrm; uniform vec4 uDirt; uniform vec4 uCond; uniform vec3 uFlash; uniform vec4 uPeek; uniform float uRoll, uFade; uniform vec3 uCover, uMir; out vec4 o;\n"
         + "void main(){\n"
         + "#ifdef PEEK\n"
         + " if(uPeek.z>0.){ vec2 q=(gl_FragCoord.xy-uPeek.xy)/uPeek.z; float r=dot(q,q); if(r<1.&&gl_FragCoord.w>uPeek.w){ ivec2 i=ivec2(gl_FragCoord.xy)&1; float th=float(i.x*2+(i.x^i.y))*.25; if(1.-r*r>th+.02) discard; } }\n"
+        + " if(uFade<1.){ ivec2 i=ivec2(gl_FragCoord.xy); int x=i.x^i.y, h=((x&1)<<3)|((i.y&1)<<2)|(x&2)|((i.y&2)>>1); if((float(h)+.5)*.0625>uFade) discard; }\n"
         + "#endif\n"
         + " vec4 a=texture(uAlb,vec3(vUv,vL)), t=texture(uNrm,vec3(vUv,vL)); vec3 g=normalize(vN); vec3 V=normalize(uCam-vP);\n"
         + "#ifdef FOL\n if(a.a<.45) discard;\n#else\n if(!gl_FrontFacing) g=-g;\n#endif\n"
@@ -163,7 +164,7 @@ final class Shaders {
         + "out vec3 vP; out vec2 vQ; out vec4 vT, vC; flat out vec4 vK; flat out float vM;\n"
         + "void main(){ vec2 q=vec2(float(gl_VertexID&1),float(gl_VertexID>>1))*2.-1.; vec4 k=aK*255.; int t=int(k.x+.5); vec3 P; float b=.8, L=dot(aX.xyz,aX.xyz);\n"
         + " if(t==5){ P=aP.xyz+vec3(q*aP.w,0.); b=.06; } else if(L>1e-6){ float l=sqrt(L); vec3 d=aX.xyz/l, s=cross(d,normalize(uCam-aP.xyz)); s/=max(length(s),.05); P=aP.xyz+d*(q.y*(l+aP.w))+s*(q.x*aP.w); b=1.; }\n"
-        + " else { float c=cos(aX.w),n=sin(aX.w); P=aP.xyz+(uR*(q.x*c-q.y*n)+uU*(q.x*n+q.y*c))*aP.w; }\n"
+        + " else { float c=cos(aX.w),n=sin(aX.w); vec2 v=t==4?vec2(q.x*.85,q.y*1.25+.75):q; P=aP.xyz+(uR*(v.x*c-v.y*n)+uU*(v.x*n+v.y*c))*aP.w; }\n"
         + " if(t==7){ P=mix(aP.xyz,P,1.35); q*=1.35; } vP=P; vQ=q; vC=aC; vK=vec4(float(t),k.y,aK.z,aK.w); vec2 u=vec2(q.x*.5+.5,.5-q.y*.5); bool ex=t==1||t==4; vec2 g=ex?vec2(8.,6.):vec2(8.); float nf=ex?47.:15., f=t==4?2.+k.y*1.3+aK.z*13.:aK.z*nf, i0=floor(f), i1=min(i0+1.,nf), o=ex?0.:floor(k.y+.5)*16.; vM=f-i0; i0+=o; i1+=o;\n"
         + " vT=vec4((vec2(mod(i0,8.),floor(i0/8.))+u)/g,(vec2(mod(i1,8.),floor(i1/8.))+u)/g); float mx=6.; if(t==7){ vT=aP; b=1.6; mx=11.; }\n"
         // puxa só a profundidade para perto da câmera: o disco de fumaça não é cortado pelo chão
@@ -172,7 +173,9 @@ final class Shaders {
         + "in vec3 vP; in vec2 vQ; in vec4 vT, vC; flat in vec4 vK; flat in float vM; uniform sampler2D uSm, uFa, uFb; out vec4 o;\n"
         // fogo pela temperatura h (0..1), já na cor da tela: brasa, laranja, amarelo, quase branco só no miolo; cobre o fundo em vez de somar
         + "vec3 ramp(float h){ return h<.30?mix(vec3(.36,.05,.01),vec3(.95,.34,.035),h/.30):h<.62?mix(vec3(.95,.34,.035),vec3(1.,.66,.13),(h-.30)/.32):mix(vec3(1.,.66,.13),vec3(1.,.95,.72),clamp((h-.62)/.36,0.,1.)); }\n"
-        + "float heat(int t){ if(t==1){ vec2 m=mix(texture(uFb,vT.xy).rg,texture(uFb,vT.zw).rg,vM); return clamp(m.x*(.35+.65*m.x)*1.12,0.,1.)*vC.a; } vec2 m=mix(texture(uFb,vT.xy).rg,texture(uFb,vT.zw).rg,vM); float a=vK.z; return clamp(m.x*(.55+.60*m.x)*1.75,0.,1.)*(1.-a*a*.8); }\n"
+        // labareda: língua que afina para cima, ondula e é roída por ruído que sobe; mais quente na base e no miolo
+        + "float flick(){ float s=vK.w*9.7+vK.y*3.3,a=vK.z,y=vQ.y*.5+.5; vec2 n=texture(uNoise,vec2(vQ.x*.16+s,y*.30-a*.55+s*1.7)).rg-.42; float x=vQ.x+n.g*1.3*y, w=mix(.74,.14,y*y), e=1.-abs(x)/w; return clamp((e*(1.30-.80*y)+n.r*1.5*y-.16)*smoothstep(-.02,.30,y+n.g*.5)-a*a*.75,0.,1.); }\n"
+        + "float heat(int t){ if(t==4) return flick(); { vec2 m=mix(texture(uFb,vT.xy).rg,texture(uFb,vT.zw).rg,vM); return clamp(m.x*(.35+.65*m.x)*1.12,0.,1.)*vC.a; } }\n"
         + "float hexl(vec2 p){ vec2 r=vec2(1.,1.7320508),h=r*.5,a=mod(p,r)-h,b=mod(p-h,r)-h,g=dot(a,a)<dot(b,b)?a:b; return smoothstep(.40,.49,max(dot(abs(g),vec2(.5,.8660254)),abs(g.x))); }\n"
         + "void main(){ int t=int(vK.x+.5); vec3 c=vec3(0.); float a=0.;\n"
         + "#ifdef ADD\n"
@@ -183,7 +186,7 @@ final class Shaders {
         + " else if(t==7){ vec3 D=normalize(vP-uCam), oc=uCam-vT.xyz; float bq=dot(oc,D), r2=(dot(oc,oc)-bq*bq)/(vT.w*vT.w); if(r2>1.) discard; float r=sqrt(r2), z=sqrt(1.-r2), ct=0.; if(vK.w>.5){ float s=-bq-z*vT.w; if(s<.5) s=-bq+z*vT.w; float h=oc.z+D.z*s+1.15; if(h<0.) discard; ct=exp(-h*4.5); } vec2 p=vQ/(.45+z)*3.4+vec2(0.,uTime*.25); float rim=pow(r,4.)*(1.-smoothstep(.95,1.,r)), sw=pow(.5+.5*sin(vQ.y*5.-uTime*7.),8.); c=vC.rgb*vC.rgb*vC.a*(rim*.85+hexl(p)*(.12+.55*rim+.38*sw)+.03+ct*.8); }\n"
         + " c=1.-exp(-c); float m=max(c.r,max(c.g,c.b)); if(m<.003) discard; o=vec4(c,smoothstep(.30,1.,m)*.75);\n"
         + "#else\n"
-        + " vec3 al=vC.rgb*vC.rgb; if(t==4){ float h=heat(4); a=smoothstep(.02,.30,h)*vC.a; if(a<.004) discard; o=vec4(ramp(h)*a,a); return; }\n"
+        + " vec3 al=vC.rgb*vC.rgb; if(t==4){ float h=heat(4); a=smoothstep(.0,.34,h)*vC.a; if(a<.004) discard; o=vec4(ramp(h)*a,a); return; }\n"
         + " if(t<2){ vec2 m=t==0?mix(texture(uSm,vT.xy).rg,texture(uSm,vT.zw).rg,vM):mix(texture(uFa,vT.xy).rg,texture(uFa,vT.zw).rg,vM); float l=m.x*1.2; a=m.y*vC.a; c=al*(uSunC*(l*l*.80+l*.20)+irr(vec3(0.,0.,1.))*uEnvK*(.35+.65*l)); }\n"
         + " else { float r=dot(vQ,vQ); if(vK.w<.5) r+=(texture(uNoise,vQ*.09+vK.y*.37).r-.35)*1.5; a=vC.a*(1.-smoothstep(.45,1.,r)); c=al*(uSunC*(.55+.45*vQ.y)+irr(vec3(0.,0.,1.))*uEnvK)*(1.+vK.w*2.*smoothstep(.35,0.,abs(vQ.x-.2))); }\n"
         + " if(a<.004&&t!=1) discard; c=tone(fog(c,vP)).rgb*a; if(t==1){ float h=heat(1), b=smoothstep(.02,.32,h); c=mix(c,ramp(h),b); a=mix(a,1.,b); if(a<.004) discard; } o=vec4(c,a);\n"

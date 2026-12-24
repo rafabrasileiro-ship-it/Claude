@@ -161,13 +161,20 @@ final class RaceGL implements Stage.Extra {
         float[] P = Encaixes.P[c.lo.chassis], T = cg.T, N = cg.N, U = cg.U, O = cg.O; float k = CarGL.K, x = s.eye[0] - O[0], y = s.eye[1] - O[1], z = s.eye[2] - O[2], u = x * T[0] + y * T[1] + z * T[2], v = x * N[0] + y * N[1] + z * N[2], h = x * U[0] + y * U[1] + z * U[2];
         return u > P[Encaixes.X0] * k - .35f && u < P[Encaixes.X1] * k + .35f && Math.abs(v) < P[Encaixes.HW] * k + .35f && h > -.4f && h < P[Encaixes.H] * k + .5f;
     }
+    private float lead = 1f;   // 0 na fita .. 1 na pista: quanto a câmera olha adiante do carro
+    /** x limitado aos poucos a ±m. */
+    private static float soft(float x, float m) { x /= m; return m * x / (float) Math.sqrt(1f + x * x); }
     /** Câmera clássica, do alto: aproxima no looping, no parafuso e na pista de dois níveis. */
     private void classic(Car me, float dt) {
-        float tx = me.ix + me.vx * .45f, ty = me.iy + me.vy * .45f, tz = t.kind == 3 ? me.iz : Math.max(0f, me.iz) * .55f, zt = 1f;
+        // a mira vai à frente do carro, nos eixos da tela; para cima ela anda menos, senão o carro encosta na borda de baixo (ali a perspectiva já mostra mais pista)
+        // ao sair da fita a câmera primeiro alcança o carro (ritmo maior), depois volta a olhar adiante
+        lead = me.inLoop ? 0f : Math.min(1f, lead + dt * 1.5f); float ld = lead * lead * (3f - 2f * lead), rate = me.inLoop ? 4.5f : 10f - 5.5f * ld;
+        float q = .70710678f, vr = (me.vx - me.vy) * q, vu = -(me.vx + me.vy) * q, lr = vr / rate + soft(vr * .228f, 16f) * ld, lu = vu / rate + soft(vu * .228f, vu > 0f ? 5f : 11f) * ld;
+        float tx = me.ix + (lr - lu) * q, ty = me.iy - (lr + lu) * q, tz = t.kind == 3 ? me.iz : Math.max(0f, me.iz) * .55f, zt = 1f;
         if (t.loopIdx >= 0) {
             int rel = t.wrap(me.idx - t.loopIdx + t.n / 2) - t.n / 2;
             if (me.inLoop || me.loopFail || (me.alive && rel >= -14 && rel <= 14)) zt = .66f;
-            if (me.inLoop && !me.onScrew) { int li = t.loopIdx; float k = t.loopDir * Track.LOOP_SHIFT * .5f; tx = t.px[li] + t.nx[li] * k; ty = t.py[li] + t.ny[li] * k; tz = 2f; }
+            if (me.inLoop && !me.onScrew) { int li = t.loopIdx; float k = t.loopDir * Track.LOOP_SHIFT * .5f; float b = Math.max(0f, Math.min(1f, (me.loopTh - 4.4f) / 1.6f)); b = b * b * (3f - 2f * b); tx = (t.px[li] + t.nx[li] * k) * (1f - b) + me.ix * b; ty = (t.py[li] + t.ny[li] * k) * (1f - b) + me.iy * b; tz = 2f; }   // no fim da volta já segue o carro, que sai 12 m ao lado
         }
         if (t.screwIdx >= 0) {
             int rel = t.wrap(me.idx - t.screwIdx + t.n / 2) - t.n / 2;
@@ -186,7 +193,7 @@ final class RaceGL implements Stage.Extra {
         if (t.globe) { tx = t.px[0]; ty = t.py[0]; tz = 8.4f; }
         if (first) { first = false; zoom = zt; camX = tx; camY = ty; camZ = tz; }
         zoom += (zt - zoom) * Math.min(1f, dt * 2.5f);
-        float k = Math.min(1f, dt * 4.5f);
+        float k = Math.min(1f, dt * rate);
         camX += (tx - camX) * k; camY += (ty - camY) * k; camZ += (tz - camZ) * k;
         if (t.globe || Math.abs(camX - tx) > 120f || Math.abs(camY - ty) > 120f) { camX = tx; camY = ty; camZ = tz; }
         float want = fast && !t.globe ? (me.nitroLvl >= 2 ? .095f : .065f) * Math.min(1f, me.speed() / 40f) : 0f;
@@ -242,7 +249,7 @@ final class RaceGL implements Stage.Extra {
         for (int i = 0; i < r.cars.size(); i++) r.cars.get(i).pose(alpha);
         camera(me, dt, real);
         s.begin(time);
-        w.place(s.fx, s.fy, s.fz, peek);
+        w.gate(s.eye, me.ix, me.iy, me.iz + .8f, len(me), me.vx, me.vy, dt); s.win = peek; w.place(s.fx, s.fy, s.fz, peek);
         for (int i = 0; i < r.cars.size(); i++) { Car c = r.cars.get(i); if (c.alive) car(c, dt); else of(c).mark = false; }
         items(); hazards(); shots(); debris(dt); smokestacks(); drawArcs(dt);
         for (int i = 0; i < nf; i++) {
@@ -437,7 +444,7 @@ final class RaceGL implements Stage.Extra {
         int j = fx.emit(Fx.SMOKE, x, y, z + .1f, c.vx * .32f + fx.rr() * .9f, c.vy * .32f + fx.rr() * .9f, .7f + fx.r() * .9f, lf, a, b * (.8f + .4f * fx.r()), al(col, op)); fx.drag[j] = 1.9f; fx.vr[j] = fx.rr() * 1.2f;
     }
     private void spark(float x, float y, float z, float vx, float vy, float vz, float lf, float sz, int col, float drag) { int j = fx.emit(Fx.STREAK, x, y, z, vx, vy, vz, lf, sz, sz * .5f, 0xFF000000 | col); fx.grav[j] = 15f; fx.drag[j] = drag; fx.floor[j] = t.kind == 3 || t.globe ? -1e9f : .03f; }
-    private void fire(float x, float y, float z, float sz, float vx, float vy) { int j = fx.emit(Fx.FIRE, x, y, z, vx + fx.rr() * .6f, vy + fx.rr() * .6f, 1.8f + fx.r() * 1.8f, .35f + fx.r() * .35f, sz, sz * 1.5f, 0xFFFFE8D0); fx.vr[j] = fx.rr() * 2f; fx.drag[j] = .8f; }
+    private void fire(float x, float y, float z, float sz, float vx, float vy) { int j = fx.emit(Fx.FIRE, x, y, z, vx + fx.rr() * .6f, vy + fx.rr() * .6f, 1.8f + fx.r() * 1.8f, .35f + fx.r() * .35f, sz, sz * 1.35f, 0xFFFFE8D0); fx.vr[j] = fx.rr() * .6f; fx.drag[j] = .8f; }
 
     private final float[] ar = new float[10 * 7]; private int nar;
     private void arcs(float ax, float ay, float az, float bx, float by, float bz) { int o = nar * 7; if (nar < 10) nar++; else o = rnd.nextInt(10) * 7; ar[o] = ax; ar[o + 1] = ay; ar[o + 2] = az; ar[o + 3] = bx; ar[o + 4] = by; ar[o + 5] = bz; ar[o + 6] = .22f; }
@@ -474,7 +481,7 @@ final class RaceGL implements Stage.Extra {
                 if (h.type == Race.H_OIL) fx.decal(Fx.GROUND, Fx.R_OIL, (Math.abs(h.x) * .13f) % 1f, 0f, .08f, 0, .96f * a, h.x, h.y, z + .03f, h.r * 1.35f, 0, 0, 0, h.r * 1.35f, 0);
                 else {
                     fx.decal(Fx.GROUND, Fx.R_SCORCH, (Math.abs(h.x) * .13f) % 1f, 0f, .08f, 0, .8f * a, h.x, h.y, z + .03f, h.r * 1.15f, 0, 0, 0, h.r * 1.15f, 0);
-                    for (int k = 0; k < ticks * 4; k++) { double g = fx.r() * 6.2832; float e = h.r * (float) Math.sqrt(fx.r()) * .95f; if (fx.r() < .75f * a) fire(h.x + (float) Math.cos(g) * e, h.y + (float) Math.sin(g) * e, z + .15f, .75f, 0f, 0f); }
+                    for (int k = 0; k < ticks * 4; k++) { double g = fx.r() * 6.2832; float e = h.r * (float) Math.sqrt(fx.r()) * .95f; if (fx.r() < .62f * a) fire(h.x + (float) Math.cos(g) * e, h.y + (float) Math.sin(g) * e, z + .1f, .80f + .55f * fx.r(), 0f, 0f); }
                     if (ticks > 0 && fx.r() < .30f * a) { int j = fx.emit(Fx.SMOKE, h.x + fx.rr() * h.r * .6f, h.y + fx.rr() * h.r * .6f, z + 1.4f, -.8f, .6f, 2.6f, 1.6f + fx.r(), .8f, 2.6f, al(0x1A1614, .5f)); fx.vr[j] = fx.rr() * .7f; }
                     float g = a * (.8f + .2f * (float) Math.sin(time * 23f + i)); light(h.x, h.y, z + 1.6f, 13f, 6.5f * g, 2.6f * g, .5f * g, 20f);
                 }
@@ -524,7 +531,7 @@ final class RaceGL implements Stage.Extra {
         for (int e = Math.round(34 * k); e > 0; e--) { double a = fx.r() * 6.2832; float v = 9f + 24f * fx.r(); spark(x, y, z + 1f, (float) Math.cos(a) * v, (float) Math.sin(a) * v, 3f + 15f * fx.r(), .45f + .8f * fx.r(), .045f + .03f * fx.r(), fx.r() < .35f ? 0xFFF0C0 : 0xFF9A30, .7f); }
         for (int e = Math.round(9 * k); e > 0; e--) { i = fx.emit(Fx.SMOKE, x + fx.rr() * 1.8f, y + fx.rr() * 1.8f, z + 1.5f + fx.r() * 2f, fx.rr() * 1.4f - .7f, fx.rr() * 1.4f + .5f, 2.2f + fx.r() * 2f, 2.0f + fx.r() * 1.6f, 1.3f * k, 3.9f * k, al(0x26211E, .55f)); fx.vr[i] = fx.rr() * .5f; fx.drag[i] = .5f; fx.wait[i] = .22f + .25f * fx.r(); }
         for (int e = Math.round(12 * k); e > 0; e--) { double a = fx.r() * 6.2832; float v = 9f + 7f * fx.r(); i = fx.emit(Fx.SMOKE, x + (float) Math.cos(a) * 1.4f, y + (float) Math.sin(a) * 1.4f, z + .4f, (float) Math.cos(a) * v, (float) Math.sin(a) * v, .9f, .8f + fx.r() * .5f, .7f * k, 2.2f * k, al(dustK > 0f ? dustC : 0x9A948C, .34f)); fx.drag[i] = 3.2f; fx.vr[i] = fx.rr(); }
-        for (int e = big ? 9 : 4; e > 0; e--) { double a = fx.r() * 6.2832; float v = 5f + 9f * fx.r(); i = fx.emit(Fx.FIRE, x, y, z + 1f, (float) Math.cos(a) * v, (float) Math.sin(a) * v, 5f + 9f * fx.r(), .5f + .5f * fx.r(), .85f * k, .30f * k, 0xFFFFE8D0); fx.grav[i] = 15f; fx.vr[i] = fx.rr() * 4f; }
+        for (int e = big ? 9 : 4; e > 0; e--) { double a = fx.r() * 6.2832; float v = 5f + 9f * fx.r(); i = fx.emit(Fx.FIRE, x, y, z + 1f, (float) Math.cos(a) * v, (float) Math.sin(a) * v, 5f + 9f * fx.r(), .5f + .5f * fx.r(), .85f * k, .30f * k, 0xFFFFE8D0); fx.grav[i] = 15f; fx.vr[i] = fx.rr() * 2f; }
         flash(x, y, z + 3f * k, 27f * k, 13f, 5.8f, 1.5f, big ? .95f : .6f);
         if (z < .6f && !t.globe || t.kind == 3) fx.scorch(x, y, z, rad * .46f);
         if (big) wreck(x, y, z, dead);

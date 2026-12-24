@@ -9,8 +9,7 @@ import java.util.Random;
 /** Mixer de efeitos sonoros (a música fica no MusicPlayer) sobre um AudioTrack em streaming. */
 final class AudioEngine {
     private static final int RATE = 44100;
-    private AudioTrack track;
-    private Thread thread;
+    private volatile Thread thread;
     private volatile boolean running, paused;
     volatile float sfxVol = 0.8f;
     private final short[][] sfx = new short[10][];
@@ -51,38 +50,52 @@ final class AudioEngine {
 
     void start() {
         if (running) return;
-        int min = AudioTrack.getMinBufferSize(RATE, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT);
-        try {
-            track = new AudioTrack.Builder()
-                    .setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
-                    .setAudioFormat(new AudioFormat.Builder().setEncoding(AudioFormat.ENCODING_PCM_16BIT).setSampleRate(RATE).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
-                    .setBufferSizeInBytes(Math.max(min, 8192)).setTransferMode(AudioTrack.MODE_STREAM).build();
-            track.play();
-        } catch (Exception e) { track = null; return; }
         running = true;
         thread = new Thread(this::loop, "audio-mix");
         thread.setPriority(Thread.MAX_PRIORITY);
         thread.start();
     }
 
+    private static AudioTrack open() {
+        int min = AudioTrack.getMinBufferSize(RATE, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT);
+        AudioTrack t = new AudioTrack.Builder()
+                .setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
+                .setAudioFormat(new AudioFormat.Builder().setEncoding(AudioFormat.ENCODING_PCM_16BIT).setSampleRate(RATE).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
+                .setBufferSizeInBytes(Math.max(min, 8192)).setTransferMode(AudioTrack.MODE_STREAM).build();
+        t.play();
+        return t;
+    }
+
+    /** A própria thread do mixer abre, alimenta e fecha a saída de som. Em segundo plano ela dorme; se o serviço de som cair, abre outra saída. */
     private void loop() {
-        short[] buf = new short[1024];
-        while (running) {
-            float sv = sfxVol;
-            synchronized (lock) {
-                for (int i = 0; i < buf.length; i++) {
-                    float v = 0;
-                    for (int k = 0; k < vId.length; k++) {
-                        if (vId[k] < 0) continue;
-                        short[] s = sfx[vId[k]];
-                        v += s[vPos[k]++] * sv;
-                        if (vPos[k] >= s.length) vId[k] = -1;
-                    }
-                    if (v > 32000) v = 32000; else if (v < -32000) v = -32000;
-                    buf[i] = (short) v;
-                }
+        short[] buf = new short[1024]; AudioTrack t = null;
+        while (running && Thread.currentThread() == thread) {
+            try {
+                if (paused) { if (t != null) { t.release(); t = null; } synchronized (lock) { while (paused && running) lock.wait(); } continue; }
+                if (t == null) t = open();
+                mix(buf);
+                if (t.write(buf, 0, buf.length) < 0) throw new IllegalStateException("saída de som perdida");
+            } catch (InterruptedException e) { break; } catch (RuntimeException e) {
+                if (t != null) try { t.release(); } catch (RuntimeException ignored) { }
+                t = null; try { Thread.sleep(500); } catch (InterruptedException x) { break; }
             }
-            try { track.write(buf, 0, buf.length); } catch (Exception e) { break; }
+        }
+        if (t != null) try { t.release(); } catch (RuntimeException ignored) { }
+    }
+    private void mix(short[] buf) {
+        float sv = sfxVol;
+        synchronized (lock) {
+            for (int i = 0; i < buf.length; i++) {
+                float v = 0;
+                for (int k = 0; k < vId.length; k++) {
+                    if (vId[k] < 0) continue;
+                    short[] s = sfx[vId[k]];
+                    v += s[vPos[k]++] * sv;
+                    if (vPos[k] >= s.length) vId[k] = -1;
+                }
+                if (v > 32000) v = 32000; else if (v < -32000) v = -32000;
+                buf[i] = (short) v;
+            }
         }
     }
 
@@ -94,12 +107,7 @@ final class AudioEngine {
         }
     }
 
-    void pause(boolean p) { paused = p; }
+    void pause(boolean p) { synchronized (lock) { paused = p; lock.notifyAll(); } }
 
-    void release() {
-        running = false;
-        try { if (thread != null) thread.join(300); } catch (Exception ignored) {}
-        try { if (track != null) { track.stop(); track.release(); } } catch (Exception ignored) {}
-        track = null;
-    }
+    void release() { synchronized (lock) { running = false; lock.notifyAll(); } }
 }

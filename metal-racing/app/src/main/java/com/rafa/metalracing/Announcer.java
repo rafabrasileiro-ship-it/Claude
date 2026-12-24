@@ -9,8 +9,8 @@ import java.util.Locale;
 
 /** Locutor: fila com prioridade e cooldown; fala via TTS (se houver) e sempre mostra legenda. */
 final class Announcer {
-    private TextToSpeech tts;
-    private boolean ready;
+    private TextToSpeech tts;           // fila de áudio
+    private volatile boolean ready;
     boolean voiceOn = true;
     String line = ""; float lineT;
     private int curPrio = -1; private long lastEnd;
@@ -22,7 +22,8 @@ final class Announcer {
     private final java.util.HashMap<String, Long> clipAt = new java.util.HashMap<>();
 
     /** Carrega as falas gravadas, uma de cada vez. */
-    void load() {
+    void load() { Som.post(this::open); }
+    private void open() {
         try {
             pool = new SoundPool.Builder().setMaxStreams(2).setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()).build();
             String[] n = new String[KEYS.length]; for (int i = 0; i < n.length; i++) n[i] = "larry_" + KEYS[i];
@@ -39,7 +40,6 @@ final class Announcer {
     static final String[] NAMES = Pilots.shortNames();
     static final int[] NAME_MS = {840, 1690, 650, 900, 570, 750, 1370, 1060};   // duração de cada nome (Joaquim, Passatão, Bigode, Macumba, Chibata, Karen, Tonho, Fumaça)
     private static final java.util.HashSet<String> NAMED = new java.util.HashSet<>(java.util.Arrays.asList("lider_is_in_the_lead", "pos_finishes_second", "pos_takes_third", "morte_another_time_zone", "kill_first_place_knockout", "arma_avoid_mines", "errado_wrong_way"));
-    private final android.os.Handler handler = new android.os.Handler(android.os.Looper.getMainLooper());
 
     /** Escolhe o clipe do Larry para a fala do jogo (null = sem clipe, usa o TTS). */
     static String clipFor(String t) {
@@ -70,16 +70,17 @@ final class Announcer {
 
     Announcer(Context ctx) {
         app = ctx.getApplicationContext();
-        try {
-            tts = new TextToSpeech(app, st -> {
-                if (st == TextToSpeech.SUCCESS) {
-                    int r = tts.setLanguage(Locale.US);
-                    ready = r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED;
-                    tts.setPitch(0.6f); tts.setSpeechRate(1.12f);
-                }
-            });
-        } catch (Exception ignored) {}
+        Som.post(() -> tts = new TextToSpeech(app, st -> { if (st == TextToSpeech.SUCCESS) Som.post(this::voice); }));
     }
+
+    private void voice() {
+        if (tts == null) return;
+        int r = tts.setLanguage(Locale.US);
+        tts.setPitch(0.6f); tts.setSpeechRate(1.12f);
+        ready = r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED;
+    }
+    /** Toca o clipe na hora t (ms). Fala que ficou presa na fila perdeu a vez: não toca atrasada. */
+    private void play(int id, long t) { Som.post(() -> { if (pool != null && System.currentTimeMillis() - t < 1200) pool.play(id, 1f, 1f, 1, 0, 1f); }, Math.max(0, t - System.currentTimeMillis())); }
 
     void say(int prio, String text) {
         long now = System.currentTimeMillis();
@@ -97,20 +98,19 @@ final class Announcer {
                 int ni = -1;
                 if (NAMED.contains(ck)) for (int i = 0; i < NAMES.length; i++) if (text.startsWith(NAMES[i] + " ")) ni = i;
                 int nid = ni >= 0 ? clip("nome_" + Pilots.ALL[ni].key) : 0;
-                try {
-                    if (nid != 0) {   // "Olaf" … "is in another time zone!"
-                        pool.play(nid, 1f, 1f, 1, 0, 1f);
-                        handler.postDelayed(() -> { try { pool.play(cid, 1f, 1f, 1, 0, 1f); } catch (Exception ignored) {} }, NAME_MS[ni]);
-                    } else pool.play(cid, 1f, 1f, 1, 0, 1f);
-                } catch (Exception ignored) {}
+                if (nid != 0) play(nid, now);   // "Olaf" … "is in another time zone!"
+                play(cid, nid != 0 ? now + NAME_MS[ni] : now);
             }
             return;
         }
-        if (ready && voiceOn) { try { tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "ml" + now); } catch (Exception ignored) {} }
+        if (ready && voiceOn) Som.post(() -> { if (tts != null) tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "ml" + now); });
     }
 
     void update(float dt) { if (lineT > 0) lineT -= dt; }
 
-    void shutdown() { if (clips != null) clips.stop = true; try { if (pool != null) pool.release(); } catch (Exception ignored) {}
-        try { if (tts != null) { tts.stop(); tts.shutdown(); } } catch (Exception ignored) {} }
+    void shutdown() {
+        ClipLoader c = clips; if (c != null) c.stop = true; clips = null; ready = false;
+        Som.post(() -> { if (pool != null) pool.release(); pool = null; });
+        Som.post(() -> { TextToSpeech t = tts; tts = null; if (t != null) { t.stop(); t.shutdown(); } });
+    }
 }

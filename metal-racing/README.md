@@ -111,13 +111,14 @@ pneus, freios, aerodinâmica, blindagem, 4 compartimentos de arma e **Pista de t
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
 ### v112
-- **Câmera por cima** é o padrão da corrida, como em *Rock n' Roll Racing*. A vista por trás do carro continua disponível em Configurações e na pausa.
+- **Câmera por cima** é o padrão da corrida, como em *Rock n' Roll Racing*. A vista por trás do carro continua disponível em Configurações e na pausa. Na vista por cima, o carro não encosta mais na borda da tela em alta velocidade e a saída do looping ficou sem tranco.
 - **Campanha com veículos-prêmio**: Thunder Titan, Steam Baron, Jet F-14, Guarani, Penetrator e Tatra não são mais vendidos: cada um é o prêmio por concluir um planeta, nessa ordem, com tela de entrega. A campanha começa com 5 veículos (Scrapper, Pocket Rocket, Road Sentinel, Street GTI e Marauder), e os outros 18 chegam à loja nos planetas 2 a 6 (tabela acima). Quem já tinha um veículo continua com ele.
 - **Cinco veículos recuperados e refeitos do zero**: **Frostbite** (rali de neve com correntes nos pneus, esquis e faróis de milha), **Swamp Rat** (barco de fundo chato sobre pneus de trator, com hélice de aerobarco girando e crânio de jacaré na proa), **Sandcrawler** (blindado do deserto com casulos de metralhadora, anel de torre, pranchas de desatolar e camuflagem), **Rustbucket** (picape de fazenda remendada, V8 à mostra, caçamba de tábuas e galinha mascote) e **Hauler 4x4** (guincho com lança telescópica, gancho e giroflex).
 - **Jet F-14 de ferro-velho**: sem asas nem estabilizadores, pintura gasta e enferrujada, remendos rebitados, bicos de turbina queimados e chassi de caminhão com pneus de trator, eixo e suspensão à mostra: um caça adaptado para correr no chão.
 - **Parafusos refeitos**: a pista sobe, gira devagar e por igual em volta do carro e volta alinhada à reta. O traçado foi calculado pela força que o carro sente, então ele fica apoiado no piso do começo ao fim, sem curvatura brusca na saída. Vale para os parafusos de 1 e de 2 voltas e para a pista de dois níveis.
 - **Coluna B no lugar**: nos carros de 4 portas (Road Sentinel, Highway Patrol, Sahara Hunter e Penetrator) e no Pocket Rocket, Street GTI e Turbo Hornet, a coluna central foi para trás, com portas que acompanham a caixa de roda. No Sahara Hunter, a base das janelas laterais segue a linha do para-brisa. Vidros sem facetas nem serrilhado.
 - **Garagem**: a barra de zoom saiu; o movimento de pinça aproxima o veículo de 1x a 3x, sem nada na tela.
+- **Fogo refeito**: napalm, carros em chamas e destroços queimam com labaredas que sobem e ondulam, no lugar das bolotas de antes.
 
 ### v111
 - **Pintura mais sólida**: o clarão do sol e o reflexo do céu nas chapas foram dosados. Tetos, capôs e laterais não ficam mais esbranquiçados (pareciam vidro) na câmera de perseguição, no looping e no parafuso. As cores e a camuflagem aparecem por inteiro, e o brilho forte ficou só nas curvas e nos cromados.

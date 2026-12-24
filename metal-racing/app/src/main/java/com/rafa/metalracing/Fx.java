@@ -86,7 +86,7 @@ final class Fx {
         int i = n < MAX ? n++ : rnd.nextInt(MAX);
         type[i] = t; col[i] = argb; var[i] = rnd.nextInt(4);
         x[i] = px; y[i] = py; z[i] = pz; vx[i] = ux; vy[i] = uy; vz[i] = uz; life[i] = max[i] = lf; s0[i] = a; s1[i] = b;
-        rot[i] = t == STREAK ? .035f : r() * 6.2832f; vr[i] = 0f; drag[i] = 0f; grav[i] = 0f; str[i] = 1f; floor[i] = -1e9f; wait[i] = 0f;
+        rot[i] = t == STREAK ? .035f : t == FIRE ? rr() * .4f : r() * 6.2832f; vr[i] = 0f; drag[i] = 0f; grav[i] = 0f; str[i] = t == FIRE ? r() : 1f; floor[i] = -1e9f; wait[i] = 0f;
         return i;
     }
 
@@ -119,7 +119,7 @@ final class Fx {
             case BOOM: break;
             case STREAK: { float v = (float) Math.sqrt(vx[i] * vx[i] + vy[i] * vy[i] + vz[i] * vz[i]), l = Math.max(sz * 1.5f, v * rot[i]) / Math.max(.01f, v); ax = vx[i] * l; ay = vy[i] * l; az = vz[i] * l; w = 0f; a *= 1f - age * age; break; }
             case GLOW: a *= (1f - age) * (1f - age); break;
-            case FIRE: k = .10f + .62f * age * age + .10f * (1f - k); a *= Math.min(1f, age * 12f + .25f); break;
+            case FIRE: a *= Math.min(1f, age * 12f + .25f); break;
             case RING: a *= (float) Math.pow(1f - age, 1.6); break;
             case CHIP: { float c = (float) Math.cos(rot[i]), q = (float) Math.sin(rot[i]), l = s1[i]; ax = c * l; ay = q * l; az = (float) Math.sin(rot[i] * 1.7f) * l; sz = s0[i]; w = 0f; a *= Math.min(1f, life[i] * 4f); break; }
             default: break;
