@@ -207,6 +207,10 @@ def v8(M, x, z, stacks=True, k=1.):
             for s in (1, -1): xx = x - .18 * k + i * .12 * k; M.lathe([(0, .030), (.12, .030), (.16, .044), (.165, .040), (.12, .024)], (xx, s * .06, z + .29), (0, s * .12, 1), 'chrome', 10, ang=40)
     M.cyl((x + .33 * k, 0, z + .02), (x + .37 * k, 0, z + .02), .10, 'black', seg=14); M.cyl((x + .33 * k, 0, z + .20), (x + .37 * k, 0, z + .20), .06, 'steel', seg=12); M.box((x + .355 * k, 0, z + .11), (.03, .10, .20), 'gasket', .006)
 
+def berco(M, x, z, eixo, k, comp, larg, alt, cam, saida=(0, 0, 1)):
+    """Motor à mostra: o modelo sai sem motor, e o jogo põe aqui o que o jogador tem. eixo = 1 polias para a frente, −1 para trás; comp, larg, alt = espaço livre; cam = foco (x, z), giro do carro e altura do quadro na oficina; saida = por onde o motor sai."""
+    M.anchor(21, (x, 0, z), (eixo, 0, 0), k); M.anch.append((23, [x, 0, z + alt, comp, larg, 0, 1])); M.anch.append((22, [cam[0], 0, cam[1], math.radians(cam[2]), 0, cam[3], 1])); M.anch.append((24, [*saida, 0, 0, 0, 1]))
+
 def buggy(M, kind=0):
     """0 = Scrapper (sucata blindada), 1 = Dirt Devil (areia, carenado), 2 = Swamp Rat (pântano, pneus enormes)."""
     rr, rf, wr, wf = ((.50, .42, .38, .26), (.56, .46, .42, .28), (.72, .66, .52, .40))[kind]; up = (.0, .10, .30)[kind]; ax = (-1.22, 1.38); yr, yf = .92, .88; zf = .36 + up; tb = 'iron' if kind == 0 else 'black' if kind == 1 else 'olive'; r = .034
@@ -244,7 +248,7 @@ def buggy(M, kind=0):
         for s in (1, -1): stripe = [(1.05, s * .20), (1.70, s * .10), (1.70, s * .16), (1.05, s * .30)]
         M.mesh([(1.72, -.09, zf + .315), (1.72, .09, zf + .315), (.98, .14, zf + .53), (.98, -.14, zf + .53)], [(0, 1, 2, 3)], 'slot', 60)
     if kind == 0: M.mesh([(1.60, -.10, zf + .262), (1.60, .10, zf + .262), (.86, .13, zf + .507), (.86, -.13, zf + .507)], [(0, 1, 2, 3)], 'slot', 60)
-    v8(M, -1.18, zf + .32, True); M.box((-.70, 0, zf + .30), (.09, .74, .46), 'black', .02); M.box((-.655, 0, zf + .30), (.012, .66, .38), 'grille', 0)
+    berco(M, -1.18, zf + .08, 1, .92, .96, .80, 1.2, (-1.15, zf + .55, 212, 3.6)); [M.box((x, 0, zf + .09), (.07, .66, .05), 'iron', .008) for x in (-1.42, -.98)]; M.box((-.70, 0, zf + .30), (.09, .74, .46), 'black', .02); M.box((-.655, 0, zf + .30), (.012, .66, .38), 'grille', 0)
     with M.mirror(): M.tube([(-1.45, .42, zf + .14), (-1.70, .40, zf + .30), (-1.92, .34, zf + .52)], .050, 'copper' if kind == 0 else 'chrome', 9)
     for s in (1, -1): tip(M, -2.0, s * .32, zf + .60, .055, (-1, 0, .75), .10)
     if kind == 2: snorkel(M, -.60, .56, zf + .5, zf + 1.5)
