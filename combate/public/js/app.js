@@ -1,6 +1,8 @@
 // Combate: telas, fluxo da partida, rede e modo contra a máquina.
 (() => {
   'use strict';
+  // WebViews antigos (antes do Chrome 86)
+  if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = function () { this.textContent = ''; this.append(...arguments); };
   const R = window.Rules, $ = (id) => document.getElementById(id), Host = window.AndroidHost || null;
   const EMOTES = ['👍', '😂', '😮', '😡', '🤔', '💣', '👏', '😎'];
   const store = { get(k, d) { try { const v = localStorage.getItem('c2-' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { if (v == null) localStorage.removeItem('c2-' + k); else localStorage.setItem('c2-' + k, JSON.stringify(v)); } catch (e) { /* sem armazenamento */ } } };
@@ -259,7 +261,7 @@
     const list = h('<div class="lvs"></div>'), code = h(`<input type="text" inputmode="${Host ? 'text' : 'numeric'}" maxlength="${Host ? 40 : 4}" placeholder="${Host ? 'IP e código, ex.: 192.168.0.15 1234' : 'Código de 4 números'}" autocomplete="off">`);
     const go = (base, c) => { closeModal(); openNet(base, 'join', { code: c }).catch((e) => toast(e.message)); };
     const enterBtn = button('Entrar', 'blue', () => { const v = code.value.trim().replace(/^https?:\/\//, ''); if (!Host) return /^\d{4}$/.test(v) ? go('', v) : toast('Digite os 4 números'); const m = /^(\d+\.\d+\.\d+\.\d+)(?::(\d+))?\D+(\d{4})$/.exec(v); if (!m) return toast('Digite o IP, um espaço e o código'); go(`http://${m[1]}:${m[2] || 3000}`, m[3]); });
-    const id = ++scan; modal('<h2>Dois celulares</h2>', [name, create, h('<h3>Entrar numa partida</h3>'), Host ? list : null, Host ? h('<p id="scanMsg">Procurando partidas no Wi-Fi…</p>') : null, row(code, enterBtn)], { onClose: () => { scan++; } }); enterBtn.style.flex = '0 0 96px';
+    const id = ++scan; modal('<h2>Dois celulares</h2>', [name, create, h('<h3>Entrar numa partida</h3>'), Host ? list : null, Host ? h('<p id="scanMsg">Procurando partidas no Wi-Fi…</p>') : null, row(code, enterBtn)], { onClose: () => { scan++; } }); enterBtn.parentNode.style.gridTemplateColumns = '1fr 96px';
     if (Host) { window.onHosts = (a) => { if (id !== scan) return; list.replaceChildren(); for (const x of a) { const b = h(`<button class="host"><span>${esc(x.name || 'Partida ' + x.code)}</span><span>Entrar</span></button>`); b.onclick = () => go(`http://${x.ip}:${x.port}`, x.code); list.appendChild(b); } $('scanMsg').textContent = a.length ? 'Toque para entrar' : 'Nenhuma ainda. Peça para o outro criar a partida; continuo procurando…'; setTimeout(() => { if (id === scan) Host.discover(); }, 900); }; Host.discover(); }
   }
 
