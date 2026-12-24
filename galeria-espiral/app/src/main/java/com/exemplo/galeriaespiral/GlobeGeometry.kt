@@ -20,7 +20,7 @@ internal const val GLOBE_SUBDIVISIONS = 5       // cada foto é uma malha de 5 x
 
 internal class GlobeSpec(
     val radius: Float = 168f,
-    val minAround: Int = 8,                     // colunas em uma volta: no mínimo...
+    val minAround: Int = 6,                     // colunas em uma volta: no mínimo...
     val maxAround: Int = 14,                    // ...e no máximo
     val maxRows: Int = 6,
     val latSpanDeg: Float = 58f,                // as fileiras vão de -58° a +58°
@@ -41,7 +41,9 @@ internal class GlobeLayout(val items: Int, val rows: Int, val columns: Int, val 
 
 internal fun globeLayout(items: Int, spec: GlobeSpec = GlobeDefault): GlobeLayout {
     if (items <= 0) return GlobeLayout(0, 1, 0, spec.minAround)
+    // Poucas fotos: menos fileiras, para a volta ficar completa (uma coluna vazia na frente deixa ver o avesso).
     val rows = sqrt(items / 2.4f).roundToInt().coerceIn(1, spec.maxRows)
+        .coerceAtMost(maxOf(1, items / spec.minAround))
     val columns = (items + rows - 1) / rows
     val around = columns.coerceIn(spec.minAround, spec.maxAround)
     return GlobeLayout(items, rows, columns, around)

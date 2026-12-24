@@ -405,6 +405,7 @@ fun SpiralGallery(
                                     shape = shape
                                 )
                         )
+                        if (media.isVideo) VideoBadge(media.durationMs, Modifier.align(Alignment.Center))
                         SelectionMark(media.id)
                     }
                 }

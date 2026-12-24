@@ -314,6 +314,14 @@ fun HelixSpiralGallery(
                         }
                         frame.strokeWidth = (if (marked) 4f else if (focused) 3f else 1.5f) * density
                         nc.drawPath(outline, frame)
+                        // Vídeos levam o "play", nas fotos viradas para a frente em que ele cabe.
+                        if (items[tile.index].isVideo && tile.facing > 0f) {
+                            val middle = slices / 2
+                            val side = min(tile.y(middle, 1) - tile.y(middle, 0), abs(tile.x(slices - 1, 0) - tile.x(0, 0)))
+                            if (side > 28f * density) {
+                                drawPlayGlyph(nc, glyph, tile.centerX, tile.centerY, side * 0.2f, g, density)
+                            }
+                        }
                         if (marked) drawCheckGlyph(nc, glyph, tile.centerX, tile.centerY, 12f * density)
                     }
                 }

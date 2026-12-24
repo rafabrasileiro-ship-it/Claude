@@ -37,6 +37,11 @@ android {
     buildFeatures {
         compose = true
     }
+    lint {
+        // Chamar algo que só existe num Android mais novo derruba o app nos antigos, e os testes (que rodam
+        // no Java do computador) não percebem. Assim o build de release falha nesses casos.
+        fatal += "NewApi"
+    }
     packaging {
         resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
     }

@@ -1,5 +1,6 @@
 package com.exemplo.galeriaespiral
 
+import android.content.Context
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -35,7 +36,9 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import coil.imageLoader
 import coil.request.ImageRequest
+import coil.size.Scale
 import kotlinx.coroutines.delay
 import kotlin.random.Random
 
@@ -84,6 +87,14 @@ fun CinematicSlideshow(
         view.keepScreenOn = true
         onDispose { view.keepScreenOn = false }
     }
+    // Adianta a foto seguinte, para a fusão já começar com ela nítida (e não só com o fundo).
+    val context = LocalContext.current
+    LaunchedEffect(index, items.size) {
+        if (items.size < 2) return@LaunchedEffect
+        val next = items[(index.coerceIn(0, items.lastIndex) + 1) % items.size]
+        context.imageLoader.enqueue(slideRequest(context, next))
+        context.imageLoader.enqueue(backdropRequest(context, next))
+    }
     LaunchedEffect(index, items.size) {
         val i = index.coerceIn(0, items.lastIndex)
         report(i)
@@ -108,6 +119,16 @@ fun CinematicSlideshow(
     }
 }
 
+// Os mesmos pedidos na hora de adiantar e na hora de mostrar, para o segundo aproveitar o primeiro.
+private fun slideRequest(context: Context, media: MediaItem): ImageRequest {
+    val screen = context.resources.displayMetrics
+    return ImageRequest.Builder(context).data(media.uri)
+        .size(screen.widthPixels, screen.heightPixels).scale(Scale.FIT).crossfade(false).build()
+}
+
+private fun backdropRequest(context: Context, media: MediaItem): ImageRequest =
+    ImageRequest.Builder(context).data(media.uri).size(320).build()
+
 @Composable
 private fun Slide(media: MediaItem, motion: Boolean) {
     val context = LocalContext.current
@@ -116,10 +137,10 @@ private fun Slide(media: MediaItem, motion: Boolean) {
     LaunchedEffect(media.id) {
         if (motion) t.animateTo(1f, tween(SLIDE_MILLIS + FADE_MILLIS, easing = LinearEasing))
     }
-    val request = remember(media.uri) { ImageRequest.Builder(context).data(media.uri).crossfade(false).build() }
+    val request = remember(media.uri) { slideRequest(context, media) }
     Box(modifier = Modifier.fillMaxSize().clipToBounds()) {
         AsyncImage(
-            model = remember(media.uri) { ImageRequest.Builder(context).data(media.uri).size(320).build() },
+            model = remember(media.uri) { backdropRequest(context, media) },
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize().alpha(0.32f).blur(28.dp)

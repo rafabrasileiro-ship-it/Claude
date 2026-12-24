@@ -127,6 +127,14 @@ class NewLogicTest {
     }
 
     @Test
+    fun globoNaoDeixaColunaVaziaAPartirDeSeisFotos() {
+        for (count in 6..400) {
+            val layout = globeLayout(count)
+            assertTrue("$count fotos: ${layout.columns} colunas para ${layout.around} lugares", layout.columns >= layout.around)
+        }
+    }
+
+    @Test
     fun globoProjetaAsFotosDeFrenteParaOsToquesEOrdenaDeTrasParaFrente() {
         val layout = globeLayout(48)
         val tiles = globeTiles(GlobeDefault, layout, spin = 0f, tilt = 0.16f, widthPx = 780f, heightPx = 1288f, unit = 2f)

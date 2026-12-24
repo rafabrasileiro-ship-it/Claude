@@ -77,7 +77,9 @@ internal class HeroRegistry {
     fun unregister(anchor: HeroAnchor) { anchors.remove(anchor) }
 
     fun shapeFor(id: Long): HeroShape? {
-        for (anchor in anchors.reversed()) anchor.shapeFor(id)?.let { return it }
+        // Não usar reversed() direto no conjunto: compilando para o Android 15, vira o método novo do Java,
+        // que não existe nos Android anteriores.
+        for (anchor in anchors.toList().asReversed()) anchor.shapeFor(id)?.let { return it }
         return null
     }
 }
