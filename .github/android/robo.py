@@ -277,7 +277,7 @@ def _():
     for t in ("Praticar", "Caderno", "Honra", "Família"): tap(re.compile(f"^{t}$")); shot(f"30-{fold(t)}", 1.5)
     reach(re.compile("^PIN dos pais$")); tap(re.compile("^PIN dos pais$")); above_keyboard("32-pin", re.compile("^Criar PIN$", re.I)); sh("input text 1234"); tap(re.compile("^Criar PIN$", re.I)); shot("32-familia", 1.5)
     if keyboard() is not None: raise RuntimeError("o teclado continuou aberto depois de criar o PIN")
-    tap(re.compile("^Praticar$")); tap(re.compile("Ouvido Afiado")); shot("31-ouvido"); back()
+    tap(re.compile("^Praticar$")); reach(re.compile("Ouvido Afiado")); tap(re.compile("Ouvido Afiado")); shot("31-ouvido"); back()
 
 @step("rádio, biblioteca, retratos e novo perfil: palavras inteiras")
 def _():
