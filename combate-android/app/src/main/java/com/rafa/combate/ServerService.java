@@ -29,7 +29,7 @@ public class ServerService extends Service {
         int pf = Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0;
         b.setContentTitle("Combate: hospedando partida")
                 .setContentText("Toque para voltar ao jogo")
-                .setSmallIcon(R.drawable.ic_launcher)
+                .setSmallIcon(R.drawable.ic_stat)
                 .setContentIntent(PendingIntent.getActivity(this, 0, open, pf));
         Notification n = b.build();
         if (Build.VERSION.SDK_INT >= 29) startForeground(1, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);

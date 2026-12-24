@@ -7,8 +7,11 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.DatagramPacket;
+import java.net.DatagramSocket;
 import java.net.Inet4Address;
 import java.net.InetAddress;
+import java.net.InetSocketAddress;
 import java.net.NetworkInterface;
 import java.net.ServerSocket;
 import java.net.Socket;
@@ -29,7 +32,7 @@ import java.util.concurrent.Executors;
 public final class GameServer {
     public interface Assets { byte[] read(String name) throws IOException; }
 
-    static final int N = 10;
+    static final int N = 10, QUIET_LIMIT = 200, EMOTES = 8;
     // quantidade por patente (índice = patente): 0 bandeira ... 10 marechal, 11 bomba
     static final int[] COUNTS = {1, 1, 8, 5, 4, 4, 4, 3, 2, 1, 1, 6};
 
@@ -38,7 +41,7 @@ public final class GameServer {
         HttpErr(int status, String msg) { super(msg); this.status = status; }
     }
     static final class Piece {
-        final int id, owner, rank; boolean known;
+        final int id, owner, rank; boolean known, moved;
         Piece(int id, int owner, int rank) { this.id = id; this.owner = owner; this.rank = rank; }
     }
     static final class Hist {
@@ -46,7 +49,7 @@ public final class GameServer {
         Hist(int id, int[] from, int[] to) { this.id = id; this.from = from; this.to = to; }
     }
     static final class Battle {
-        int seq, attacker, att, def; int[] from, to; String result;
+        int seq, attacker, att, def, attId, defId; int[] from, to; String result;
     }
     static final class Client {
         final OutputStream out;
@@ -57,13 +60,14 @@ public final class GameServer {
         }
     }
     static final class Player {
-        final String token; final Set<Client> clients = new HashSet<>(); boolean ready, rematch;
-        Player(String token) { this.token = token; }
+        final String token, name; final Set<Client> clients = new HashSet<>(); boolean ready, rematch; long lastEmote;
+        Player(String token, String name) { this.token = token; this.name = cleanName(name); }
     }
     static final class Room {
         final String code; final Player[] players = new Player[2];
-        String phase = "waiting"; int first = 0, seq = 0, turn, nextId;
+        String phase = "waiting"; int first = 0, seq = 0, turn;
         Piece[][] board; List<int[]>[] setup; List<Integer>[] lost; List<Hist>[] hist;
+        List<int[]> moves; JSONArray log; int quiet, lastId;
         Battle lastBattle; int[] lastMove; int winner = -1; String reason; long updated = System.currentTimeMillis();
         Room(String code) { this.code = code; }
     }
@@ -104,11 +108,13 @@ public final class GameServer {
             }
         }, "combate-ping");
         ping.setDaemon(true); ping.start();
+        startDiscovery();
     }
 
     public void stop() {
         running = false;
         try { if (server != null) server.close(); } catch (IOException ignored) { }
+        DatagramSocket u = udp; if (u != null) u.close();
         pool.shutdownNow();
     }
 
@@ -140,8 +146,14 @@ public final class GameServer {
         room.turn = room.first;
         room.lost = new List[]{new ArrayList<Integer>(), new ArrayList<Integer>()};
         room.hist = new List[]{new ArrayList<Hist>(), new ArrayList<Hist>()};
-        room.lastBattle = null; room.lastMove = null; room.winner = -1; room.reason = null; room.nextId = 1;
+        room.lastBattle = null; room.lastMove = null; room.winner = -1; room.reason = null;
+        room.moves = new ArrayList<>(); room.log = new JSONArray(); room.quiet = 0;
         for (Player p : room.players) if (p != null) { p.ready = false; p.rematch = false; }
+    }
+
+    static String cleanName(String s) {
+        s = (s == null ? "" : s).replaceAll("[\\x00-\\x1f<>&\"]", "").trim();
+        return s.length() > 14 ? s.substring(0, 14) : s;
     }
 
     private String token() {
@@ -169,8 +181,9 @@ public final class GameServer {
 
     private void startGame(Room room) {
         room.board = new Piece[N][N];
-        for (int p = 0; p < 2; p++) for (int[] x : room.setup[p]) {
-            room.board[x[0]][x[1]] = new Piece(room.nextId++, p, x[2]);
+        for (int p = 0; p < 2; p++) for (int i = 0; i < 40; i++) {
+            int[] x = room.setup[p].get(i);
+            room.board[x[0]][x[1]] = new Piece(p * 40 + i + 1, p, x[2]);
         }
         room.phase = "play"; room.turn = room.first;
     }
@@ -229,14 +242,17 @@ public final class GameServer {
         for (int[] m : pieceMoves(room, fr, fc)) if (m[0] == tr && m[1] == tc) ok = true;
         if (!ok) throw new HttpErr(400, "Movimento não permitido");
         Piece def = room.board[tr][tc];
-        room.lastMove = new int[]{fr, fc, tr, tc};
+        room.lastMove = new int[]{fr, fc, tr, tc}; room.lastId = att.id; room.lastBattle = null;
+        room.moves.add(room.lastMove); att.moved = true;
         if (def == null) {
+            room.quiet++;
             room.board[fr][fc] = null; room.board[tr][tc] = att;
             List<Hist> h = room.hist[p];
             h.add(new Hist(att.id, new int[]{fr, fc}, new int[]{tr, tc}));
             if (h.size() > 6) h.remove(0);
             if (Math.abs(fr - tr) + Math.abs(fc - tc) > 1) att.known = true; // soldado se revela
         } else {
+            room.quiet = 0;
             room.hist = new List[]{new ArrayList<Hist>(), new ArrayList<Hist>()};
             String result;
             if (def.rank == 0) result = "att";
@@ -254,13 +270,16 @@ public final class GameServer {
                 room.board[tr][tc] = null; room.lost[def.owner].add(def.rank); room.lost[p].add(att.rank);
             }
             Battle b = new Battle();
-            b.seq = ++room.seq; b.attacker = p; b.att = att.rank; b.def = def.rank;
+            b.seq = ++room.seq; b.attacker = p; b.att = att.rank; b.def = def.rank; b.attId = att.id; b.defId = def.id;
             b.from = new int[]{fr, fc}; b.to = new int[]{tr, tc}; b.result = result;
             room.lastBattle = b;
+            room.log.put(new JSONArray().put(room.moves.size()).put(p).put(att.rank).put(def.rank).put(result));
             if (def.rank == 0) { finish(room, p, "flag"); return; }
         }
         room.turn = 1 - p;
-        if (!hasMoves(room, room.turn)) finish(room, p, "nomoves");
+        if (!hasMoves(room, room.turn)) {
+            if (hasMoves(room, p)) finish(room, p, "nomoves"); else finish(room, -1, "draw");
+        } else if (room.quiet >= QUIET_LIMIT) finish(room, -1, "draw");
     }
 
     private static JSONArray pt(int[] v) { return new JSONArray().put(v[0]).put(v[1]); }
@@ -273,14 +292,14 @@ public final class GameServer {
                 Piece pc = room.board[r][c];
                 if (pc == null) continue;
                 boolean mine = pc.owner == p;
-                JSONObject cell = new JSONObject().put("o", mine ? 1 : 0);
+                JSONObject cell = new JSONObject().put("i", pc.id).put("o", mine ? 1 : 0).put("m", pc.moved ? 1 : 0);
                 if (mine || pc.known || over) cell.put("r", pc.rank).put("k", pc.known ? 1 : 0);
                 int[] v = flip(p, r, c); board[v[0]][v[1]] = cell;
             }
         } else if (room.setup[p] != null) {
-            for (int[] x : room.setup[p]) {
-                int[] v = flip(p, x[0], x[1]);
-                board[v[0]][v[1]] = new JSONObject().put("o", 1).put("r", x[2]).put("k", 0);
+            for (int i = 0; i < 40; i++) {
+                int[] x = room.setup[p].get(i), v = flip(p, x[0], x[1]);
+                board[v[0]][v[1]] = new JSONObject().put("i", p * 40 + i + 1).put("o", 1).put("m", 0).put("r", x[2]).put("k", 0);
             }
         }
         JSONArray rows = new JSONArray();
@@ -306,10 +325,12 @@ public final class GameServer {
         Player opp = room.players[q];
         JSONObject o = new JSONObject();
         o.put("code", room.code).put("you", p).put("phase", room.phase).put("turn", room.turn);
-        o.put("meReady", room.players[p].ready);
+        o.put("n", room.moves.size()).put("quiet", room.quiet).put("log", room.log);
+        o.put("meReady", room.players[p].ready).put("name", room.players[p].name);
         o.put("opp", new JSONObject().put("joined", opp != null)
                 .put("connected", opp != null && !opp.clients.isEmpty())
-                .put("ready", opp != null && opp.ready));
+                .put("ready", opp != null && opp.ready)
+                .put("name", opp == null ? "" : opp.name));
         o.put("board", rows).put("moves", moves);
         JSONArray lost = new JSONArray();
         for (int i = 0; i < 2; i++) lost.put(new JSONArray(room.lost[i]));
@@ -319,14 +340,27 @@ public final class GameServer {
         if (room.lastMove == null) o.put("lastMove", JSONObject.NULL);
         else o.put("lastMove", new JSONObject()
                 .put("from", pt(flip(p, room.lastMove[0], room.lastMove[1])))
-                .put("to", pt(flip(p, room.lastMove[2], room.lastMove[3]))));
+                .put("to", pt(flip(p, room.lastMove[2], room.lastMove[3]))).put("id", room.lastId));
         Battle b = room.lastBattle;
         if (b == null) o.put("lastBattle", JSONObject.NULL);
         else o.put("lastBattle", new JSONObject().put("seq", b.seq).put("mine", b.attacker == p)
-                .put("att", b.att).put("def", b.def).put("result", b.result)
+                .put("att", b.att).put("def", b.def).put("attId", b.attId).put("defId", b.defId).put("result", b.result)
                 .put("from", pt(flip(p, b.from[0], b.from[1]))).put("to", pt(flip(p, b.to[0], b.to[1]))));
         o.put("rematch", new JSONObject().put("me", room.players[p].rematch)
                 .put("opp", opp != null && opp.rematch));
+        if (over) { // para o replay: tudo revelado, na visão do jogador
+            JSONArray setups = new JSONArray(), mvs = new JSONArray();
+            for (List<int[]> s : room.setup) {
+                JSONArray a = new JSONArray();
+                for (int[] x : s) a.put(pt(flip(p, x[0], x[1])).put(x[2]));
+                setups.put(a);
+            }
+            for (int[] m : room.moves) {
+                int[] f = flip(p, m[0], m[1]), t = flip(p, m[2], m[3]);
+                mvs.put(pt(f).put(t[0]).put(t[1]));
+            }
+            o.put("replay", new JSONObject().put("first", room.first).put("setups", setups).put("moves", mvs));
+        }
         return o;
     }
 
@@ -359,7 +393,7 @@ public final class GameServer {
                 String code;
                 do { code = String.valueOf(1000 + rnd.nextInt(9000)); } while (rooms.containsKey(code));
                 Room room = new Room(code);
-                room.players[0] = new Player(token());
+                room.players[0] = new Player(token(), b.optString("name"));
                 resetGame(room); rooms.put(code, room);
                 return new JSONObject().put("code", code).put("token", room.players[0].token);
             }
@@ -367,7 +401,7 @@ public final class GameServer {
                 Room room = room(b.optString("code"));
                 if (room == null) throw new HttpErr(404, "Sala não encontrada");
                 if (room.players[1] != null) throw new HttpErr(409, "Esta sala já está cheia");
-                room.players[1] = new Player(token());
+                room.players[1] = new Player(token(), b.optString("name"));
                 room.phase = "setup";
                 broadcast(room);
                 return new JSONObject().put("code", room.code).put("token", room.players[1].token);
@@ -389,6 +423,9 @@ public final class GameServer {
                         int[] v = flip(p, x.getInt("r"), x.getInt("c"));
                         list.add(new int[]{v[0], v[1], x.getInt("rank")});
                     }
+                    // ordenado por casa (na visão do jogador): o id da peça não pode revelar a patente
+                    final int fp = p;
+                    list.sort((x, y) -> { int[] a = flip(fp, x[0], x[1]), c = flip(fp, y[0], y[1]); return (a[0] * 10 + a[1]) - (c[0] * 10 + c[1]); });
                     room.setup[p] = list; room.players[p].ready = true;
                     if (room.players[0].ready && room.players[1] != null && room.players[1].ready) startGame(room);
                     broadcast(room);
@@ -404,6 +441,18 @@ public final class GameServer {
                 case "resign": {
                     if (!room.phase.equals("play")) throw new HttpErr(400, "Nada para desistir");
                     finish(room, 1 - p, "resign"); broadcast(room);
+                    return new JSONObject();
+                }
+                case "emote": {
+                    int e = b.optInt("e", -1);
+                    if (e < 0 || e >= EMOTES) throw new HttpErr(400, "Reação inválida");
+                    long now = System.currentTimeMillis();
+                    if (now - room.players[p].lastEmote < 900) return new JSONObject(); // sem flood
+                    room.players[p].lastEmote = now;
+                    for (int i = 0; i < 2; i++) if (room.players[i] != null) {
+                        String data = "event: emote\ndata: " + new JSONObject().put("mine", i == p).put("e", e) + "\n\n";
+                        for (Client cl : room.players[i].clients) cl.write(data);
+                    }
                     return new JSONObject();
                 }
                 case "rematch": {
@@ -436,7 +485,7 @@ public final class GameServer {
     private static void respond(OutputStream out, int status, String type, byte[] data) throws IOException {
         String head = "HTTP/1.1 " + status + " " + (status == 200 ? "OK" : "Erro") + "\r\n"
                 + "Content-Type: " + type + "\r\nContent-Length: " + data.length + "\r\n"
-                + "Cache-Control: no-store\r\nConnection: close\r\n\r\n";
+                + "Cache-Control: no-store\r\nAccess-Control-Allow-Origin: *\r\nConnection: close\r\n\r\n";
         out.write(head.getBytes(StandardCharsets.ISO_8859_1));
         out.write(data); out.flush();
     }
@@ -454,6 +503,75 @@ public final class GameServer {
             } catch (Exception ignored) { }
         }
         return m;
+    }
+
+    private static String mime(String n) {
+        if (n.endsWith(".html")) return "text/html; charset=utf-8";
+        if (n.endsWith(".js")) return "text/javascript; charset=utf-8";
+        if (n.endsWith(".css")) return "text/css; charset=utf-8";
+        return "application/octet-stream";
+    }
+
+    // ---------- descoberta na rede ----------
+    static final int DISCOVERY_PORT = 3001;
+    private volatile DatagramSocket udp;
+
+    private void startDiscovery() {
+        Thread t = new Thread(() -> {
+            try (DatagramSocket u = new DatagramSocket(null)) {
+                u.setReuseAddress(true); u.bind(new InetSocketAddress(DISCOVERY_PORT)); udp = u;
+                byte[] buf = new byte[256];
+                while (running) {
+                    DatagramPacket p = new DatagramPacket(buf, buf.length);
+                    u.receive(p);
+                    if (!new String(p.getData(), 0, p.getLength(), StandardCharsets.UTF_8).equals("COMBATE?")) continue;
+                    List<String> out = new ArrayList<>();
+                    synchronized (lock) {
+                        for (Room r : rooms.values()) if (r.phase.equals("waiting") && !r.players[0].clients.isEmpty()) {
+                            out.add(new JSONObject().put("combate", 2).put("port", port).put("code", r.code).put("name", r.players[0].name).toString());
+                        }
+                    }
+                    for (String s : out) { byte[] d = s.getBytes(StandardCharsets.UTF_8); u.send(new DatagramPacket(d, d.length, p.getSocketAddress())); }
+                }
+            } catch (Exception ignored) { /* sem descoberta ainda dá para entrar pelo IP */ }
+        }, "combate-udp");
+        t.setDaemon(true); t.start();
+    }
+
+    /** Procura partidas abertas; bloqueia por `ms`. Devolve [{ip, port, code, name}]. */
+    public static JSONArray discover(int ms, List<InetAddress> targets) {
+        JSONArray out = new JSONArray(); Set<String> seen = new HashSet<>();
+        try (DatagramSocket u = new DatagramSocket()) {
+            u.setBroadcast(true); u.setSoTimeout(150);
+            byte[] q = "COMBATE?".getBytes(StandardCharsets.UTF_8), buf = new byte[512];
+            long end = System.currentTimeMillis() + ms, next = 0;
+            while (System.currentTimeMillis() < end) {
+                if (System.currentTimeMillis() >= next) {
+                    next = System.currentTimeMillis() + 400;
+                    for (InetAddress a : targets) try { u.send(new DatagramPacket(q, q.length, a, DISCOVERY_PORT)); } catch (IOException ignored) { }
+                }
+                try {
+                    DatagramPacket p = new DatagramPacket(buf, buf.length); u.receive(p);
+                    JSONObject o = new JSONObject(new String(p.getData(), 0, p.getLength(), StandardCharsets.UTF_8));
+                    String ip = p.getAddress().getHostAddress(), code = o.optString("code"); int pt = o.optInt("port");
+                    if (o.optInt("combate") < 2 || !code.matches("[0-9]{4}") || pt < 1 || pt > 65535 || !seen.add(ip + code)) continue;
+                    out.put(new JSONObject().put("ip", ip).put("port", pt).put("code", code).put("name", cleanName(o.optString("name"))));
+                } catch (java.net.SocketTimeoutException ignored) { } catch (org.json.JSONException ignored) { }
+            }
+        } catch (Exception ignored) { }
+        return out;
+    }
+
+    public static List<InetAddress> broadcastAddresses() {
+        List<InetAddress> out = new ArrayList<>();
+        try {
+            out.add(InetAddress.getByName("255.255.255.255"));
+            for (NetworkInterface ni : Collections.list(NetworkInterface.getNetworkInterfaces())) {
+                if (!ni.isUp() || ni.isLoopback()) continue;
+                for (java.net.InterfaceAddress a : ni.getInterfaceAddresses()) if (a.getBroadcast() != null) out.add(a.getBroadcast());
+            }
+        } catch (Exception ignored) { }
+        return out;
     }
 
     private void handle(Socket s) {
@@ -487,16 +605,16 @@ public final class GameServer {
                 } else if (method.equals("GET") && path.equals("/api/info")) {
                     JSONArray urls = new JSONArray();
                     for (String ip : lanIps()) urls.put("http://" + ip + ":" + port);
-                    json(out, 200, new JSONObject().put("urls", urls));
+                    json(out, 200, new JSONObject().put("v", 2).put("urls", urls));
                 } else if (method.equals("POST") && path.startsWith("/api/")) {
                     JSONObject b = body.length == 0 ? new JSONObject() : new JSONObject(new String(body, StandardCharsets.UTF_8));
                     json(out, 200, action(path.substring(5), b));
                 } else if (method.equals("GET")) {
                     String name = path.equals("/") ? "index.html" : path.substring(1);
                     byte[] data = null;
-                    if (name.matches("[A-Za-z0-9_.\\-]+")) { try { data = assets.read(name); } catch (IOException ignored) { } }
+                    if (name.matches("[A-Za-z0-9_\\-]+[A-Za-z0-9_.\\-]*(/[A-Za-z0-9_\\-]+[A-Za-z0-9_.\\-]*)*")) { try { data = assets.read(name); } catch (IOException ignored) { } }
                     if (data == null) respond(out, 404, "text/plain; charset=utf-8", "Não encontrado".getBytes(StandardCharsets.UTF_8));
-                    else respond(out, 200, name.endsWith(".html") ? "text/html; charset=utf-8" : "application/octet-stream", data);
+                    else respond(out, 200, mime(name), data);
                 } else {
                     respond(out, 405, "text/plain", new byte[0]);
                 }
@@ -528,7 +646,7 @@ public final class GameServer {
             }
             if (p < 0) { json(out, 404, new JSONObject().put("error", "Sessão inválida")); return false; }
             String head = "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nCache-Control: no-cache, no-transform\r\n"
-                    + "Connection: keep-alive\r\nX-Accel-Buffering: no\r\n\r\nretry: 1500\n\n";
+                    + "Connection: keep-alive\r\nAccess-Control-Allow-Origin: *\r\nX-Accel-Buffering: no\r\n\r\nretry: 1500\n\n";
             cl.write(head);
             room.players[p].clients.add(cl);
             broadcast(room);

@@ -1,26 +1,34 @@
-# Combate (Stratego) — 2 jogadores, cada um no seu celular
+# Combate 2.0
 
-Jogo em rede local: um servidor Node.js (sem dependências) + site otimizado para celular.
+Jogo de estratégia para celular: contra a máquina ou em dois celulares na mesma rede Wi-Fi. Arte, sons e música são originais e gerados por código.
 
-## Como jogar
-1. Num computador (ou no próprio celular via Termux) na mesma rede Wi-Fi dos jogadores:
-   ```
-   cd combate
-   node server.js
-   ```
-2. O terminal mostra o endereço, ex.: `http://192.168.0.15:3000`.
-3. Os dois celulares abrem esse endereço no navegador.
-4. Jogador 1 toca em **Criar partida** e vê um código de 4 números; jogador 2 digita o código em **Entrar**.
-5. Cada um posiciona suas 40 peças (toque na peça da bandeja e depois na casa; ou **🎲 Aleatório**) e toca em **Pronto**.
-6. Toque numa peça sua para ver os movimentos possíveis e toque no destino.
+## Jogar
+**App Android:** instale o APK (`combate/download/Combate.apk`).
+- **Contra a máquina:** quatro níveis, sem internet. A partida é salva sozinha.
+- **Dois celulares:** um toca em **Criar partida**; no outro, a partida aparece na lista de **Dois celulares**. Quem não tem o app aponta a câmera para o QR code e joga pelo navegador.
 
-Se não conectar: confira que os celulares estão no mesmo Wi-Fi (sem "isolamento de clientes"/rede de convidados) e que o firewall do computador permite a porta 3000 (`PORT=8080 node server.js` troca a porta).
+**Sem o app (computador na mesma rede):** `cd combate && node server.js` (Node 16+, sem dependências) e abra o endereço mostrado. `PORT=8080` troca a porta.
 
-## Regras implementadas
-Tabuleiro 10×10 com 2 lagos, 40 peças por jogador, soldado (2) anda várias casas, cabo (3) desarma bombas, espião (1) vence o marechal ao atacar, peças que lutaram ficam reveladas, regra de não repetir movimento mais de 3 vezes, vitória por captura da bandeira ou falta de movimentos, desistência e revanche (alterna quem começa). O servidor valida todas as jogadas e nunca envia ao adversário o valor das suas peças ocultas.
+Se não conectar: confira se os dois estão no mesmo Wi-Fi e se a rede não é de convidados (elas costumam isolar os aparelhos). A busca automática usa a porta UDP 3001.
 
-## Modo contra a máquina
-Na tela inicial, escolha **Fácil / Médio / Difícil** e toque em **🤖 Jogar contra a máquina**. Roda inteiramente no aparelho (sem servidor e sem Wi-Fi). A máquina só usa a informação que um jogador humano teria: calcula probabilidades com base nas peças que ainda restam e nas que já se moveram, usa soldados para explorar e evita ficar ao lado de peças que possam capturá-la.
+## Recursos
+- Tabuleiro 3D (WebGL) que se ajusta à tela em pé ou deitado; **Ampliar** aumenta as peças e a barra à esquerda rola o tabuleiro. Há uma visão 2D em Ajustes, usada também em aparelhos sem WebGL 2.
+- Formações prontas, formações salvas, arrastar para trocar peças.
+- Segurar o dedo numa peça inimiga marca uma suspeita; ponto dourado em quem já andou; olho vermelho nas suas peças reveladas.
+- Dica e desfazer (3 por partida, contra a máquina), lista de combates, replay completo, placar, reações e revanche.
 
-## Visão 3D
-O tabuleiro é exibido em perspectiva, com as peças "em pé" (espessura, sombra e destaque de seleção), como no jogo da Estrela. Em pé a câmera fica mais alta; deitado fica mais inclinada. Dá para desligar em **☰ Menu → Visão 3D**.
+## Regras
+Tabuleiro 10×10 com 2 lagos, 40 peças por lado. O maior número vence; iguais saem os dois. O Soldado (2) corre em linha reta, o Cabo (3) desarma bombas, o Espião (1) vence o Marechal se atacar. Vence quem captura a bandeira ou deixa o outro sem movimentos. Não vale repetir o vai e vem da mesma peça mais de 3 vezes; 200 jogadas seguidas sem combate dão empate. O servidor valida tudo e nunca envia patentes ocultas.
+
+## Código
+| Arquivo | Papel |
+|---|---|
+| `public/js/rules.js` | regras e formações (navegador e Node) |
+| `public/js/ai.js` | máquina |
+| `public/js/view3d.js`, `view2d.js` | tabuleiros |
+| `public/js/art.js`, `audio.js` | arte e som |
+| `public/js/app.js` | telas e fluxo |
+| `server.js` | servidor Node |
+| `../combate-android/.../GameServer.java` | o mesmo servidor, dentro do app |
+
+Testes: `node --test tests/rules.test.js`; `node tests/ai-bench.js 20 3 2` (força da máquina); `node tests/servers-diff.js <url Node> <url Java>` (compara os dois servidores lance a lance).
