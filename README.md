@@ -25,3 +25,11 @@ Com o Android SDK instalado:
 O APK fica em `app/build/outputs/apk/release/`.
 
 Código principal: `app/src/main/java/com/rafa/dino/GameView.java` (desenho com Canvas, sem imagens nem bibliotecas extras).
+
+---
+
+# Autobol, futebol de carros
+
+![Uma partida no Coliseu](autobol/fotos/coliseu.jpg)
+
+Outro jogo deste repositório: futebol com carros em 3D, seis carros com especialidades diferentes e cinco estádios, do Coliseu à Lua. O APK também fica na pasta `dist/`. Como jogar e como instalar: [autobol/README.md](autobol/README.md).

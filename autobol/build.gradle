@@ -1,0 +1,55 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Número da versão: sobe sozinho a cada build no GitHub (run number); local usa 1.
+def numero = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+
+// Mesma chave dos outros jogos do repositório: criada e guardada pelo GitHub Actions.
+def chave = System.getenv('DINO_KEYSTORE')
+
+android {
+    namespace 'com.rafa.autobol'
+    compileSdk 34
+
+    signingConfigs {
+        if (chave) {
+            release {
+                storeFile file(chave)
+                storePassword System.getenv('DINO_STORE_PASS')
+                keyAlias 'dino'
+                keyPassword System.getenv('DINO_STORE_PASS')
+            }
+        }
+    }
+
+    defaultConfig {
+        applicationId 'com.rafa.autobol'
+        minSdk 21
+        targetSdk 34
+        versionCode numero
+        versionName "1.0.${numero}"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Sem a chave do CI (build local), assina com a de debug.
+            signingConfig chave ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    // Já vêm comprimidos: guardar sem comprimir de novo abre mais rápido.
+    androidResources {
+        noCompress 'mp3', 'jpg', 'png', 'woff2'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+    }
+}

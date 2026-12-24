@@ -9,11 +9,11 @@ import { Som } from './som.js';
 import { Jogo, CORES } from './jogo.js';
 import { Telas } from './telas.js';
 import { Vitrine } from './vitrine.js';
-import { COPA, carroDe, estadioDe } from './dados.js';
+import { COPA, DIFICULDADES, estadioDe } from './dados.js';
 
 const $ = s => document.querySelector(s), corpo = document.body, carga = $('#carga'), url = new URLSearchParams(location.search);
 const calma = matchMedia('(prefers-reduced-motion: reduce)');
-let motor, camera, ctl, hud, som, jogo, telas, modelos, vitrine = null, ocupado = true, copa = false, ultima = null;
+let motor, camera, ctl, hud, som, jogo, telas, modelos, vitrine = null, ocupado = true, copa = false, ultima = null, ajuste = 0;
 
 const progresso = (p, txt) => { carga.style.setProperty('--p', p); if (txt) carga.querySelector('.txt').textContent = txt; };
 const espera = ms => new Promise(ok => setTimeout(ok, ms));
@@ -48,7 +48,7 @@ const acoes = {
   partida() { partida({ meu: prefs.carro, modo: prefs.modo, dif: prefs.dif, tempo: prefs.tempo, nomes: ['VOCÊ', estadioDe(prefs.estadio).time] }, prefs.estadio); },
   jogacopa: jogaCopa, recomeca() { prefs.copa = null; prefs.salva(); garagem(); },
   continua() { telas.abre(null); jogo.continua(); }, camera() { jogo.trocaCamera(); telas.marca(); }, reinicia() { jogo.pausado = false; som.pausa(false); partida(ultima.cfg, ultima.est); },
-  sair() { jogo.pausado = false; som.pausa(false); jogo.desmonta(); if (copa && prefs.copa) { jogo.monta(motor.E, { fundo: true, modo: 2 }); som.menu(true); telas.abre('copa'); } else titulo(); }, denovo() { partida(ultima.cfg, ultima.est); }, trocacarro() { copa = false; garagem(); }, menu: titulo,
+  sair() { jogo.pausado = false; som.pausa(false); jogo.desmonta(); if (copa && prefs.copa) { jogo.monta(motor.E, { fundo: true, modo: 2 }); som.menu(true); telas.abre('copa'); } else titulo(); }, denovo() { partida(ultima.cfg, ultima.est); }, nivel() { prefs.dif = ultima.cfg.dif = ultima.cfg.dif + ajuste; prefs.salva(); partida(ultima.cfg, ultima.est); }, trocacarro() { copa = false; garagem(); }, menu: titulo,
   vecopa() { copa = true; jogo.monta(motor.E, { fundo: true, modo: 2 }); som.menu(true); telas.abre('copa'); }, voltou() { titulo(); },
   mudou(k) { if (k === 'camera' && jogo.rolando) { jogo.camera.modo = prefs.camera; camera.corta(); } if (k === 'qualidade') { prefs.nivel = 0; motor.nivel = motor.inicial(); motor.aplica(); motor.zera(); } if (k === 'canhoto') corpo.classList.toggle('canhoto', prefs.canhoto); if (k === 'vibra') ctl.vibra = prefs.vibra; som.ajusta(); },
 };
@@ -61,7 +61,9 @@ function fim(r) {
     else { prefs.salva(); telas.resultado(r, { onde: `${j.fase}: ${onde}`, titulo: 'Não foi dessa vez', botoes: [['menu', 'Menu'], ['denovo', 'Tentar de novo', true]] }); }
     return;
   }
-  prefs.salva(); telas.resultado(r, { onde, titulo: r.ganhou ? 'Vitória!' : 'Derrota', botoes: [['menu', 'Menu'], ['trocacarro', 'Trocar de carro'], ['denovo', 'Jogar de novo', true]] });
+  // goleou: oferece rival mais forte; perdeu: oferece rival mais fraco
+  const dif = r.cfg.dif; ajuste = r.ganhou ? (r.placar[0] - r.placar[1] > 2 && dif < 2 ? 1 : 0) : dif > 0 ? -1 : 0;
+  prefs.salva(); telas.resultado(r, { onde, titulo: r.ganhou ? 'Vitória!' : 'Derrota', botoes: [['menu', 'Menu'], ajuste ? ['nivel', `Rivais no ${DIFICULDADES[dif + ajuste].nome}`] : ['trocacarro', 'Trocar de carro'], ['denovo', 'Jogar de novo', true]] });
 }
 
 /* ---------------------------------------------------------------- laço */

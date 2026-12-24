@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Autobol</string>
+    <string name="sem_webview">Este aparelho está sem o Android System WebView. Atualize pela Play Store e abra o jogo de novo.</string>
+</resources>
