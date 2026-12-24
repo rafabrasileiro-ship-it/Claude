@@ -98,7 +98,7 @@ próximo ponto decide. Caixas de munição e de conserto ficam na parede. Vitór
 - Partículas e rastros são emitidos a 60 por segundo, independentemente da taxa de quadros.
 - **Qualidade gráfica automática**: na primeira abertura o jogo mede o aparelho e escolhe entre 5 níveis (resolução interna de 100% a 50%, suavização de bordas, sombras e brilho); se a corrida ficar lenta, desce um nível. Em Configurações dá para fixar Máxima, Alta, Média ou Baixa.
 - Nada é alocado por quadro no desenho da corrida.
-- O que está fora da câmera não é enviado ao processador gráfico. Um quadro típico tem de 17 a 36 chamadas de desenho.
+- O que está fora da câmera não é enviado ao processador gráfico. Na corrida com quatro veículos, somando a passada das sombras, um quadro tem em média de 320 a 620 mil triângulos e de 145 a 250 chamadas de desenho (planetas 1 e 5, câmeras de cima e de trás).
 - Se o aparelho não conseguir iniciar o OpenGL ES 3.0, o jogo volta ao desenho antigo em Canvas.
 - O buffer de desenho tem no máximo 1080 px de altura (720 px no Android 7, que desenha por software). O compositor amplia a imagem para a tela.
 
