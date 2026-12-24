@@ -14,6 +14,7 @@ final class Hud {
     private void reset(Race r) { cur = r; hpShow = 1f; hurt = 0f; last = g.me.hp; place = g.me.place; placeT = 0f; spd = 0f; sMe = sFoe = 0; kMe = kFoe = 0f; trace(r.track); }
     // minimapa: a pista vista do mesmo ângulo da câmera clássica (na de dois níveis, vista de lado)
     private static float mu(Track t, float x, float y) { return t.kind == 3 ? x : x - y; }
+    private Race loopFor; private float loopV;   // Globo da Morte: velocidade com que este carro completa a volta na vertical
     private static float mv(Track t, float x, float y, float z) { return t.kind == 3 ? -z * 9f : t.tubo != null ? (x + y) * .57f - z * 1.13f : (x + y) * .57f; }
     private void trace(Track t) {
         map.rewind(); if (t.globe) return; float x0 = 1e9f, x1 = -1e9f, y0 = 1e9f, y1 = -1e9f; for (int i = 0; i < t.n; i += 2) { float x = mu(t, t.px[i], t.py[i]), y = mv(t, t.px[i], t.py[i], t.rampZ[i]); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
@@ -88,7 +89,7 @@ final class Hud {
         if (!me.alive) hint(me.fell ? "FORA DA PISTA!" : me.loopCrash && race.track.globe ? "BATEU NA GAIOLA!" : "DESTRUÍDO!", 0xFFFF7A70, Icon.SKULL, 24f);
         if (me.finished) flag(W * .5f, 8f, Math.min(W * .2f, 112f));
         if (me.alive && me.speed() > 6 && race.phase == 1 && !race.track.globe) { int i = me.idx; if ((me.vx * race.track.tx[i] + me.vy * race.track.ty[i]) / me.speed() < -.4f) hint("CONTRAMÃO!", 0xFFFF7A70, Icon.WARN, 24f); }
-        Track t = race.track; if (t.globe && !race.battle && me.alive && race.phase == 1) { float vf = (float) Math.sqrt(5f * Car.GLOBE_G * race.pl.gravity * Car.GLOBE_R) * 3.6f; hint("Volta na vertical: " + (int) Math.ceil(vf) + " km/h", kmh >= vf ? Ui.GREEN : 0xFFFFD36A, Icon.LOOP, 0f); }
+        Track t = race.track; if (t.globe && !race.battle && me.alive && race.phase == 1) { if (loopFor != race) { loopFor = race; loopV = Casca.loopSpeed(me, 26f * race.pl.gravity) * 3.6f; } float vf = loopV; if (vf > 40f) hint("Volta na vertical: " + (int) Math.ceil(vf) + " km/h", kmh >= vf ? Ui.GREEN : 0xFFFFD36A, Icon.LOOP, 0f); }
         if (t.hillStart >= 0 && me.alive && race.phase == 1) { int d = t.hillStart - me.idx; if (d > -2 && d < 45) hint("Morro à frente: em alta velocidade o carro decola no topo", 0xFFFFD36A, Icon.TERRAIN, 0f); }
     }
     /** Trecho inclinado de barra, preenchido até k. */

@@ -400,6 +400,8 @@ final class Car {
     float gvx, gvy, gvz, ghx = 1f, ghy, ghz, upx, upy, upz = 1f, gsp, press, hitV;
     /** gOn: encostado na parede; globeCrash: bateu forte demais; shell: este carro anda numa casca; duel: está na batalha do globo. */
     boolean gOn = true, globeCrash, shell, duel;
+    /** Meia-volta no alto da parede do globo: lado para onde o nariz está girando (0 = nenhuma). */
+    float kick;
     /** Batalha do globo: pontos. Tubo: distância no eixo e ângulo do nariz em relação a ele. */
     int score, quota = 1; float ts, ta;
     final float[] quad = new float[15];

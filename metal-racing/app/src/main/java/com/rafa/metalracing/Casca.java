@@ -13,11 +13,15 @@ final class Casca {
     static float AMAX = (float) Math.toRadians(50), DOWN = .020f;
     /** Globo: batida que destrói o carro no treino; no duelo ela só machuca, conforme a força. */
     static final float CAGE = 17f;
+    /** Globo: aderência de lado de um carro quase sem peso contra a parede e quanto ele aguenta de cabeça para baixo antes de se soltar (m/s²). */
+    static float GRUDE = 2.5f, RASPA = 4.5f;
+    /** Globo: abaixo desta velocidade, quem está perdendo a subida faz a meia-volta. */
+    static float VIRA = 6f;
 
     private static float clamp(float v, float a) { return Math.max(-a, Math.min(a, v)); }
 
-    /** Motor, freio, ar e pneus: mexe só na velocidade. press = força (m/s²) que aperta o carro contra a parede. */
-    private static void wheels(Car c, float dt, float press) {
+    /** Motor, freio, ar e pneus: mexe só na velocidade. press = força (m/s²) que aperta o carro contra a parede; cola = aderência que resta sem ela. */
+    private static void wheels(Car c, float dt, float press, float cola) {
         float hx = c.ghx, hy = c.ghy, hz = c.ghz, lx = c.upy * hz - c.upz * hy, ly = c.upz * hx - c.upx * hz, lz = c.upx * hy - c.upy * hx; boolean spin = c.spinT > 0f;
         float top = top(c), acc = c.accel * c.nitroAcc() * (c.boostT > 0f ? 1.8f : 1f) * (c.empT > 0f ? .6f : 1f), vf = c.gvx * hx + c.gvy * hy + c.gvz * hz, v0 = vf;
         if (c.throttle > 0f && !spin && vf < top) { float r = Math.max(0f, vf / top); vf += acc * c.throttle * (1f - r * r * r) * dt; }
@@ -25,7 +29,7 @@ final class Casca {
         if (c.throttle <= 0f && c.brake <= 0f) vf *= 1f - .30f * dt;
         vf *= 1f - (.04f + .06f * c.drag) * dt; if (vf > top * 1.04f) vf = Math.max(top * 1.04f, vf - (vf > top * 1.6f ? 30f : 9f) * dt);
         // pneus: seguram o carro de lado até o limite da aderência, que depende da força contra a parede
-        float vl = c.gvx * lx + c.gvy * ly + c.gvz * lz, hold = (Math.max(0f, press) * (c.slickT > 0f || spin ? .15f : 1.15f) + 5f) * dt, dv = -clamp(vl * Math.min(1f, 11f * dt), hold);
+        float vl = c.gvx * lx + c.gvy * ly + c.gvz * lz, hold = (Math.max(0f, press) * (c.slickT > 0f || spin ? .15f : 1.15f) + cola) * dt, dv = -clamp(vl * Math.min(1f, 11f * dt), hold);
         c.lateralSlip = Math.abs(vl); c.gvx += hx * (vf - v0) + lx * dv; c.gvy += hy * (vf - v0) + ly * dv; c.gvz += hz * (vf - v0) + lz * dv; c.wheelA += vf * dt / .55f;
     }
     static float top(Car c) { return c.maxSpd * c.aiSpeedScale * (c.boostT > 0f ? 1.28f : 1f) * (c.nitroT > 0f ? 1f + c.nitroMult * c.nitroK() : 1f) * (c.empT > 0f ? .5f : 1f); }
@@ -50,18 +54,18 @@ final class Casca {
         float ex = c.x - cx, ey = c.y - cy, ez = c.z - R, l = norm(ex, ey, ez); if (l < 1e-3f) { ez = -1f; l = 1f; } ex /= l; ey /= l; ez /= l;
         if (c.gOn && go) {
             float v2 = c.gvx * c.gvx + c.gvy * c.gvy + c.gvz * c.gvz, press = v2 / R - g * ez;
-            if (press < 0f && v2 > 1f) c.gOn = false;
+            if (press < (v2 > 36f || c.kick != 0f ? -RASPA : 0f) && v2 > 1f) c.gOn = false;
             else {
-                float gn = -g * ez; c.gvx -= gn * ex * dt; c.gvy -= gn * ey * dt; c.gvz -= (g + gn * ez) * dt;   // gravidade ao longo da parede
-                float vf = c.gvx * c.ghx + c.gvy * c.ghy + c.gvz * c.ghz, om = c.turn * c.steer * Math.min(1f, Math.abs(vf) / 9f) * (vf >= 0f ? 1f : -1f) / (1f + .45f * Math.min(1.5f, Math.abs(vf) / top(c)));
-                if (c.spinT > 0f) { c.spinT -= dt; om = c.slickSpin * 1.6f; }
-                turn(c, om * dt); wheels(c, dt, press); c.press = press;
+                press = Math.max(0f, press); float gn = -g * ez; c.gvx -= gn * ex * dt; c.gvy -= gn * ey * dt; c.gvz -= (g + gn * ez) * dt;   // gravidade ao longo da parede
+                float vf = c.gvx * c.ghx + c.gvy * c.ghy + c.gvz * c.ghz, om = c.turn * c.steer * Math.max(.35f, Math.min(1f, Math.abs(vf) / 9f)) * (vf > -2f ? 1f : -1f) / (1f + .45f * Math.min(1.5f, Math.abs(vf) / top(c)));
+                if (c.spinT > 0f) { c.spinT -= dt; om = c.slickSpin * 1.6f; c.kick = 0f; } else om = kick(c, dt, g, ex, ey, ez, (float) Math.sqrt(v2), om);
+                turn(c, om * dt); wheels(c, dt, press, GRUDE); c.press = press;
                 float nx = c.x + c.gvx * dt - cx, ny = c.y + c.gvy * dt - cy, nz = c.z + c.gvz * dt - R; l = norm(nx, ny, nz); ex = nx / l; ey = ny / l; ez = nz / l; bend(c, ex, ey, ez);
                 c.x = cx + ex * R; c.y = cy + ey * R; c.z = R + ez * R;
             }
         }
         if (!c.gOn) {
-            c.gvz -= g * dt; float nx = c.x + c.gvx * dt - cx, ny = c.y + c.gvy * dt - cy, nz = c.z + c.gvz * dt - R; l = norm(nx, ny, nz); if (l > .01f) { ex = nx / l; ey = ny / l; ez = nz / l; } c.press = 0f; c.lateralSlip = 0f;
+            c.kick = 0f; c.gvz -= g * dt; float nx = c.x + c.gvx * dt - cx, ny = c.y + c.gvy * dt - cy, nz = c.z + c.gvz * dt - R; l = norm(nx, ny, nz); if (l > .01f) { ex = nx / l; ey = ny / l; ez = nz / l; } c.press = 0f; c.lateralSlip = 0f;
             if (l >= R) {
                 float vn = c.gvx * ex + c.gvy * ey + c.gvz * ez; c.gvx -= vn * ex; c.gvy -= vn * ey; c.gvz -= vn * ez; c.gOn = true; c.hitV = vn; l = R;
                 if (c.duel) { if (vn > 12f) c.damage((vn - 12f) * 6f, Car.ENV, 0f); } else if (vn > CAGE) c.globeCrash = true;
@@ -70,6 +74,30 @@ final class Casca {
             c.x = cx + ex * l; c.y = cy + ey * l; c.z = R + ez * l;
         }
         frame(c, ex, ey, ez); done(c);
+    }
+    /** Quem sobe a parede e perde a força faz a meia-volta no alto, como um skatista na rampa, e desce de frente: ninguém fica parado com o nariz para cima, sem embalo nem volante. O volante escolhe o lado. */
+    private static float kick(Car c, float dt, float g, float ex, float ey, float ez, float v, float om) {
+        float sl = (float) Math.sqrt(Math.max(0f, 1f - ez * ez));   // inclinação da parede: 0 no fundo e no teto, 1 na altura do meio
+        if (sl < .3f || c.brake > 0f || c.kick != 0f && c.ghz < 0f && v > 13f) { c.kick = 0f; return om; }
+        if (c.kick == 0f) {
+            if (c.ghz < .1f) return om;
+            float pull = c.accel * c.nitroAcc() * (c.boostT > 0f ? 1.8f : 1f) * (c.empT > 0f ? .6f : 1f) * c.throttle; boolean weak = v < VIRA && g * c.ghz > .9f * pull;
+            if (!weak && (ez < -.3f || c.ghz < .25f || Math.abs(c.steer) > .3f || climbs(v, pull, g, ez, c.ghz))) return om;
+        }
+        // ângulo do nariz até a descida (o rumo que leva ao fundo), positivo para o lado do volante positivo
+        float lx = c.upy * c.ghz - c.upz * c.ghy, ly = c.upz * c.ghx - c.upx * c.ghz, lz = c.upx * c.ghy - c.upy * c.ghx, dx = ez * ex, dy = ez * ey, dz = ez * ez - 1f, a = (float) Math.atan2(dx * lx + dy * ly + dz * lz, dx * c.ghx + dy * c.ghy + dz * c.ghz), w = 5.4f / Math.max(1f, v / 9f);
+        if (c.kick == 0f) c.kick = Math.abs(c.steer) > .15f ? Math.signum(c.steer) : a >= 0f ? 1f : -1f;
+        if (a * c.kick < 0f && Math.abs(a) > 1.6f) a += 6.2831853f * c.kick;   // o volante mandou virar pelo lado mais comprido
+        if (a * c.kick < w * dt) { c.kick = 0f; return a / dt; }
+        return c.kick * w;
+    }
+    /** Velocidade no fundo do globo (m/s) com que este carro, acelerando, completa a volta na vertical. */
+    static float loopSpeed(Car c, float g) { g *= Car.GLOBE_G / 26f; float v = 4f; while (v < 60f && !climbs(v, c.accel, g, -1f, 1e-4f)) v += .25f; return v; }
+    /** Subindo reto a partir daqui, o carro passa pelo ponto mais alto do seu círculo sem se soltar? Conta o embalo, o motor e a gravidade. */
+    private static boolean climbs(float v, float pull, float g, float ez, float hz) {
+        final float R = Car.GLOBE_R, top = (float) Math.atan2(hz, ez), a = .92f * pull - .04f * v;
+        for (int i = 1; i <= 6; i++) { float t = top * i / 6f, z = ez * (float) Math.cos(t) + hz * (float) Math.sin(t), q = v * v / R + 2f * a * t - 2f * g * (z - ez); if (q < 1f || q - g * z < -.8f * RASPA) return false; }
+        return true;
     }
     /** Gira o nariz em torno do teto (positivo = lado do volante positivo). */
     private static void turn(Car c, float a) {
@@ -84,7 +112,7 @@ final class Casca {
     /** Põe o carro na esfera: ângulo pol a partir do fundo, azimute az, nariz ao longo do paralelo (dir = +1 no sentido do azimute), com velocidade v. */
     static void placeGlobe(Car c, Track tr, float pol, float az, float dir, float v) {
         final float R = Car.GLOBE_R; float s = (float) Math.sin(pol), ca = (float) Math.cos(az), sa = (float) Math.sin(az), ex = s * ca, ey = s * sa, ez = -(float) Math.cos(pol);
-        c.x = tr.px[0] + ex * R; c.y = tr.py[0] + ey * R; c.z = R + ez * R; c.ghx = -sa * dir; c.ghy = ca * dir; c.ghz = 0f; c.gOn = true; c.globeCrash = false; c.pyaw = Float.NaN; c.fell = false; c.hitV = 0f;
+        c.x = tr.px[0] + ex * R; c.y = tr.py[0] + ey * R; c.z = R + ez * R; c.ghx = -sa * dir; c.ghy = ca * dir; c.ghz = 0f; c.gOn = true; c.globeCrash = false; c.pyaw = Float.NaN; c.fell = false; c.hitV = c.kick = 0f;
         frame(c, ex, ey, ez); c.gvx = c.ghx * v; c.gvy = c.ghy * v; c.gvz = c.ghz * v; done(c);
     }
 
@@ -100,7 +128,7 @@ final class Casca {
             if (press < 0f) c.gOn = false;
             else {
                 if (c.spinT > 0f) c.spinT -= dt; else c.ta += clamp((c.steer * AMAX - c.ta) * 6f * dt, c.turn * 1.2f * Math.min(1f, sp / 9f) * dt);
-                nose(c, q, ex, ey, ez); wheels(c, dt, press); c.press = press;
+                nose(c, q, ex, ey, ez); wheels(c, dt, press, 5f); c.press = press;
                 float nx = c.x + c.gvx * dt, ny = c.y + c.gvy * dt, nz = c.z + c.gvz * dt, s1 = tb.near(c.ts, nx, ny, nz, q); ex = nx - q[0]; ey = ny - q[1]; ez = nz - q[2]; l = norm(ex, ey, ez); ex /= l; ey /= l; ez /= l;
                 advance(c, tr, s1); c.x = q[0] + ex * R; c.y = q[1] + ey * R; c.z = q[2] + ez * R; bend(c, ex, ey, ez);
             }
