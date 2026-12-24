@@ -98,7 +98,7 @@ def above_keyboard(name, what):
     """O teclado abriu? O botão ficou acima dele?"""
     for _ in range(12):
         top = keyboard()
-        if top is not None: break
+        if top is not None and (top == 0 or top > 600): break   # logo ao abrir, o Android às vezes informa uma altura impossível
         time.sleep(0.5)
     shot(name); b = find(what, wait=3); say("  teclado em y =", top, "| botão de", b[1], "a", b[3])
     if top is None: raise RuntimeError("o teclado não abriu")
@@ -275,7 +275,7 @@ def _():
 def _():
     launch(); find("Praticar", wait=60)
     for t in ("Praticar", "Caderno", "Honra", "Família"): tap(re.compile(f"^{t}$")); shot(f"30-{fold(t)}", 1.5)
-    tap(re.compile("^PIN dos pais$")); above_keyboard("32-pin", re.compile("^Criar PIN$", re.I)); sh("input text 1234"); tap(re.compile("^Criar PIN$", re.I)); shot("32-familia", 1.5)
+    reach(re.compile("^PIN dos pais$")); tap(re.compile("^PIN dos pais$")); above_keyboard("32-pin", re.compile("^Criar PIN$", re.I)); sh("input text 1234"); tap(re.compile("^Criar PIN$", re.I)); shot("32-familia", 1.5)
     if keyboard() is not None: raise RuntimeError("o teclado continuou aberto depois de criar o PIN")
     tap(re.compile("^Praticar$")); tap(re.compile("Ouvido Afiado")); shot("31-ouvido"); back()
 
@@ -284,7 +284,7 @@ def _():
     launch(); find("Praticar", wait=60); tap(re.compile("^Praticar$")); reach("Programa 1:"); tap("Programa 1:"); whole("50-radio", 1.5); back()
     reach("Biblioteca Clássica"); tap("Biblioteca Clássica"); whole("51-estante", 1.2); reach(re.compile("Abrir$")); tap(re.compile("Abrir$")); whole("52-leitura", 1.2); back(); back()
     tap("Rafael: retrato"); reach("As famílias"); scroll(400); whole("53-retratos", 1.2); back()
-    tap(re.compile("^Família$")); tap(re.compile("^PIN dos pais$")); time.sleep(1); sh("input text 1234"); tap(re.compile("^Entrar$", re.I)); reach(re.compile("^Menina$", re.I), 16); whole("54-novo-perfil")
+    tap(re.compile("^Família$")); reach(re.compile("^PIN dos pais$")); tap(re.compile("^PIN dos pais$")); time.sleep(1); sh("input text 1234"); tap(re.compile("^Entrar$", re.I)); reach(re.compile("^Menina$", re.I), 16); whole("54-novo-perfil")
 
 @step("diploma: compartilhar a imagem")
 def _():
@@ -295,7 +295,7 @@ def _():
 
 def family():
     """Entra no Painel Familiar com o PIN criado antes e troca para o outro perfil."""
-    tap(re.compile("^Família$")); tap(re.compile("^PIN dos pais$")); time.sleep(1); sh("input text 1234"); tap(re.compile("^Entrar$", re.I)); time.sleep(1)
+    tap(re.compile("^Família$")); reach(re.compile("^PIN dos pais$")); tap(re.compile("^PIN dos pais$")); time.sleep(1); sh("input text 1234"); tap(re.compile("^Entrar$", re.I)); time.sleep(1)
     reach(re.compile("^Usar este perfil$", re.I), 14); tap(re.compile("^Usar este perfil$", re.I)); time.sleep(1)
 
 def father():

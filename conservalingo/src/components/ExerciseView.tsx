@@ -50,6 +50,7 @@ export default function ExerciseView({ ex, onDone, onSpeakScore, onPairs, asrAll
   const [sp, setSp] = useState<SpeakState>({ status: 'idle', text: '', conf: -1, uri: null });
   const stopRef = useRef<() => void>(() => {});
   const slide = useRef(new Animated.Value(0)).current;
+  const page = useRef<React.ComponentRef<typeof ScrollView>>(null);   // na montagem da frase, a página rola até a resposta a cada palavra tocada
   const { now, speak } = useKaraoke();
   const typing = useTyping();
   const voice = ex.voice;
@@ -265,7 +266,8 @@ export default function ExerciseView({ ex, onDone, onSpeakScore, onPairs, asrAll
 
   return (
     <View style={s.root}>
-      <ScrollView contentContainerStyle={s.body} keyboardShouldPersistTaps="handled">
+      <ScrollView ref={page} contentContainerStyle={[s.body, isBank && { gap: 10, paddingBottom: 10 }]} keyboardShouldPersistTaps="handled"
+        onContentSizeChange={() => { if (built.length) page.current?.scrollToEnd({ animated: true }); }}>
         <Text style={s.prompt}>{ex.prompt}</Text>
         {face
           ? <Speaker who={face} mood={mood} onPress={tapQuestion} label="Enunciado">{body}</Speaker>
@@ -278,22 +280,11 @@ export default function ExerciseView({ ex, onDone, onSpeakScore, onPairs, asrAll
           <>
             <View style={s.answerBox}>
               {built.map((bi, i) => (
-                <Pressable key={i} disabled={checked !== null} onPress={() => setBuilt(built.filter((_, k) => k !== i))} style={[s.chip, checked !== null && { borderColor: checked ? colors.olive : colors.crimson }]}
+                <Pressable key={i} disabled={checked !== null} onPress={() => setBuilt(built.filter((_, k) => k !== i))} style={[s.chip, s.bankChip, checked !== null && { borderColor: checked ? colors.olive : colors.crimson }]}
                   accessibilityRole="button" accessibilityLabel={`Remover ${ex.bank![bi]}`}>
-                  <Text style={s.chipText}>{ex.bank![bi]}</Text>
+                  <Text style={[s.chipText, s.bankText]}>{ex.bank![bi]}</Text>
                 </Pressable>
               ))}
-            </View>
-            <View style={s.bank}>
-              {ex.bank!.map((w, i) => {
-                const used = built.includes(i);
-                return (
-                  <Pressable key={i} disabled={used || checked !== null} onPress={() => setBuilt([...built, i])}
-                    accessibilityRole="button" accessibilityState={{ disabled: used || checked !== null }} style={[s.chip, used && s.used]}>
-                    <Text style={[s.chipText, used && { color: HIDDEN }]}>{w}</Text>
-                  </Pressable>
-                );
-              })}
             </View>
           </>
         ) : (
@@ -313,6 +304,23 @@ export default function ExerciseView({ ex, onDone, onSpeakScore, onPairs, asrAll
           </View>
         )}
       </ScrollView>
+
+      {/* As palavras ficam fora da rolagem da frase: com letra grande, continuam à vista. */}
+      {isBank && checked === null && (
+        <ScrollView style={{ flexGrow: 0, maxHeight: Dimensions.get('window').height * 0.34 }} contentContainerStyle={{ paddingHorizontal: space.md, paddingVertical: 8 }}>
+          <View style={s.bank}>
+            {ex.bank!.map((w, i) => {
+              const used = built.includes(i);
+              return (
+                <Pressable key={i} disabled={used || checked !== null} onPress={() => { setBuilt([...built, i]); setTimeout(() => page.current?.scrollToEnd({ animated: true }), 60); }}
+                  accessibilityRole="button" accessibilityState={{ disabled: used || checked !== null }} style={[s.chip, s.bankChip, used && s.used]}>
+                  <Text style={[s.chipText, s.bankText, used && { color: HIDDEN }]}>{w}</Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        </ScrollView>
+      )}
 
       {checked === null ? (
         <View style={[s.bar, typing && s.barTyping]}><Btn title="Verificar" disabled={!answerText.trim()} onPress={check} /></View>
@@ -390,6 +398,8 @@ const s = StyleSheet.create({
   chip: { paddingVertical: 10, paddingHorizontal: 14, borderRadius: radius.md, borderWidth: 2, borderBottomWidth: 4, borderColor: colors.line, backgroundColor: '#fff' },
   used: { backgroundColor: colors.line, borderColor: colors.line },
   chipText: { fontFamily: fonts.sansMedium, fontSize: fs(17), color: colors.ink },
+  bankChip: { paddingVertical: 7, paddingHorizontal: 11 },
+  bankText: { fontSize: fs(15) },
   bar: { padding: space.md, paddingBottom: space.lg + 16, gap: space.sm, borderTopWidth: 2, borderTopColor: colors.line },
   barTyping: { paddingBottom: 12, paddingTop: 12 },
   lost: { fontFamily: fonts.sansBold, fontSize: fs(14), color: colors.crimson },
