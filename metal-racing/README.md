@@ -5,7 +5,7 @@ peças e armas para melhorar, trilha de rock pesado e multiplayer de **1 a 4 apa
 código de sala).
 
 > Feito em **Java nativo Android**, com motor gráfico próprio em **OpenGL ES 3.0** e sem bibliotecas externas.
-> Precisa do Android 7.0 ou mais novo. O APK tem cerca de 80 MB (modelos, texturas, músicas e falas).
+> Precisa do Android 7.0 ou mais novo. O APK tem cerca de 85 MB (modelos, texturas, músicas, falas e efeitos).
 
 ## Como instalar
 1. Aba **Actions** do GitHub → última execução de **Metal Racing APK** → baixe o artefato `metal-racing-apk`
