@@ -120,17 +120,21 @@ public final class GameServer {
 
     public int port() { return port; }
 
+    /** Endereços na rede local, Wi-Fi primeiro: dados móveis e VPN não servem para o outro celular entrar. */
     public static List<String> lanIps() {
-        List<String> out = new ArrayList<>();
+        List<String> wifi = new ArrayList<>(), rest = new ArrayList<>();
         try {
             for (NetworkInterface ni : Collections.list(NetworkInterface.getNetworkInterfaces())) {
                 if (!ni.isUp() || ni.isLoopback()) continue;
+                String n = ni.getName().toLowerCase(java.util.Locale.ROOT);
+                if (n.matches("(rmnet|ccmni|pdp|ppp|tun|v4-|clat|radio|dummy).*")) continue;
                 for (InetAddress a : Collections.list(ni.getInetAddresses())) {
-                    if (a instanceof Inet4Address && !a.isLoopbackAddress()) out.add(a.getHostAddress());
+                    if (a instanceof Inet4Address && !a.isLoopbackAddress()) (n.matches(".*wlan.*|ap.*|eth.*") ? wifi : rest).add(a.getHostAddress());
                 }
             }
         } catch (Exception ignored) { }
-        return out;
+        wifi.addAll(rest);
+        return wifi;
     }
 
     // ---------- regras ----------
