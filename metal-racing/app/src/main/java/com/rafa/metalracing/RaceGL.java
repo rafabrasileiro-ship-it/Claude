@@ -701,7 +701,7 @@ final class RaceGL implements Stage.Extra {
         boolean quiet = r.phase == 0 && r.countdown > 1.2f;
         tp.setTextAlign(Paint.Align.CENTER);
         for (int i = 0; i < r.cars.size(); i++) {
-            Car c = r.cars.get(i); if (c.local && c.alive && r.battle && !flat) {   // na batalha vista de cima, uma seta mostra qual é o carro do jogador
+            Car c = r.cars.get(i); if (c.local && c.alive && r.battle && mode == 0 && !open) {   // na batalha vista de cima, uma seta mostra qual é o carro do jogador
                 s.project(c.ix, c.iy, c.iz + 3.6f, a3); float x = a3[0], y = a3[1] - (3f + 1.5f * (float) Math.sin(time * 5f)) * dp, h = 8f * dp; tri.reset(); tri.moveTo(x - h, y - h * 1.1f); tri.lineTo(x + h, y - h * 1.1f); tri.lineTo(x, y); tri.close(); bar.setStyle(Paint.Style.STROKE); bar.setStrokeWidth(3f * dp); bar.setColor(0xB0000000); cv.drawPath(tri, bar); bar.setStyle(Paint.Style.FILL); bar.setColor(0xFFFFC83D); cv.drawPath(tri, bar); }
             if (c.local || !c.alive || quiet) continue;
             float up = Encaixes.P[c.lo.chassis][Encaixes.H] * CarGL.K + 1.35f; if (shell) s.project(c.ix, c.iy, c.iz + up + 1.2f, a3); else s.project(c.ix, c.iy, Math.max(c.iz, t.kind == 3 ? -1e9f : 0f) + up, a3); if (a3[0] < -90 * dp || a3[0] > s.W + 90 * dp || a3[1] < -10 * dp || a3[1] > s.H + 20 * dp) continue; float al = Math.min(1f, (a3[2] / s.H * 34f - .28f) * 9f) * g.clear(a3[0], a3[1]); if (al <= .02f) continue; int A1 = (int) (255f * al), A2 = (int) (150f * al);   // os muito distantes não têm nome

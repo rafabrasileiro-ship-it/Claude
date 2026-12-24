@@ -105,13 +105,20 @@ final class CascaGL {
             w.done(k, true, WorldGL.STEEL_C[planet], 0, 0);
         }
     }
+    /** A maior altura, de z para baixo, em que uma peça em (x, y) passa por fora do tubo, com folga (na ladeira a parede de baixo fica mais longe do eixo, a prumo). */
+    private float under(float x, float y, float z, float s) {
+        final Tubo b = t.tubo; final float R = Tubo.R + .6f;
+        for (int i = 0; i < 60; i++, z -= .15f) { float m = 1e9f; for (float d = -10f; d <= 10f; d += 1f) { b.at(b.wrap(s + d), q); float dx = q[0] - x, dy = q[1] - y, dz = q[2] - z; m = Math.min(m, dx * dx + dy * dy + dz * dz); } if (m > R * R) break; }
+        return z;
+    }
     /** Berços de concreto na parte baixa e torres treliçadas nos trechos altos. */
     private void towers() {
         final Tubo b = t.tubo; int m = Math.round(b.len / 36f); float st = b.len / m; float[] a = new float[3];
         for (int i = 0; i < m; i++) {
-            float s = (i + .5f) * st; b.at(s, q); float z = q[2] - Tubo.R; Kit k = new Kit(q[0], q[1], z * .5f, 60f); k.aoH = 0f; float yaw = (float) Math.atan2(q[4], q[3]);
+            float s = (i + .5f) * st; b.at(s, q); float co = (float) Math.sqrt(q[3] * q[3] + q[4] * q[4]), dn = 1f / co, dz = .9f * Math.abs(q[5]) / co, z = q[2] - Tubo.R * dn - dz; Kit k = new Kit(q[0], q[1], z * .5f, 60f); k.aoH = 0f; float yaw = (float) Math.atan2(q[4], q[3]);
             if (z < 4f) { k.flat(q[0], q[1], 0f, yaw); for (int sd = -1; sd <= 1; sd += 2) { k.box(-.9f, sd > 0 ? 3.4f : -8.4f, -1f, .9f, sd > 0 ? 8.4f : -3.4f, z + .45f, Kit.CONCRETE); k.beam(0f, sd * 5.2f, z + .2f, 0f, sd * 9.6f, z + 3.6f, 1.2f, .7f, Kit.CONCRETE); } w.done(k, false); continue; }
-            float top = q[2] - 9.9f, low = q[2] - 13.1f, y0 = 7.5f, y1 = y0 + top * .13f; k.flat(q[0], q[1], 0f, yaw);   // duas pernas que se abrem para baixo; as travessas ficam todas abaixo do tubo
+            float x = q[0], y = q[1], cx = (float) Math.cos(yaw) * .8f, cy = (float) Math.sin(yaw) * .8f, y0 = 7.5f, top = q[2] - 9.9f * dn, low = q[2] - 13.1f * dn; for (int e = -1; e <= 1; e += 2) { low = under(x + e * cx, y + e * cy, low, s); for (int sd = -1; sd <= 1; sd += 2) top = under(x + e * cx - sd * cy * y0 / .8f, y + e * cy + sd * cx * y0 / .8f, top, s); }
+            float y1 = y0 + top * .13f; k.flat(x, y, 0f, yaw);   // duas pernas que se abrem para baixo; as travessas ficam todas abaixo do tubo
             for (int sd = -1; sd <= 1; sd += 2) { for (int e = -1; e <= 1; e += 2) k.beam(e * 1.6f, sd * y1, -1f, e * .8f, sd * y0, top, .55f, .55f, Kit.INDUST); k.box(-2.6f, sd * y1 - 1.3f, -1f, 2.6f, sd * y1 + 1.3f, .5f, Kit.CONCRETE); }
             int n = low < 3f ? 0 : Math.max(1, Math.round(low / 7f)); for (int j = 0; j < n; j++) { float za = low * j / n, zb = low * (j + 1) / n, ya = y1 + (y0 - y1) * za / top, yb = y1 + (y0 - y1) * zb / top, xa = 1.6f - .8f * za / top, xb = 1.6f - .8f * zb / top; for (int e = -1; e <= 1; e += 2) { k.beam(e * xa, -ya, za, e * xb, yb, zb, .26f, .26f, Kit.IRON); k.beam(e * xa, ya, za, e * xb, -yb, zb, .26f, .26f, Kit.IRON); k.beam(e * xb, -yb, zb, e * xb, yb, zb, .28f, .28f, Kit.IRON); } for (int sd = -1; sd <= 1; sd += 2) k.beam(-xa, sd * ya, za, xb, sd * yb, zb, .22f, .22f, Kit.IRON); }
             w.done(k, false, WorldGL.STEEL_C[planet], 0, 0);

@@ -190,7 +190,9 @@ final class Screens {
         for (int i = 0; i < 5; i++) {
             float x = i * (cw + gap), ih = h * .50f; u.push(0f, 34f, .03f + i * .05f); boolean k = u.hit(TN[i], x, y, cw, h), dn = u.down(x, y, cw, h);
             u.c.drawPath(u.cut(x, y, cw, h, 12f), u.fill(0xE00C0F14)); u.c.save(); u.c.clipPath(u.cut(x, y, cw, h, 12f)); if (!u.image(u.art(TA[i]), x, y, cw, ih, 1.05f, .5f, .5f, 1f)) u.icon(TI[i], x + cw * .5f, y + ih * .5f, 62f, 0x66FFFFFF); u.shade(x, y + ih * .55f, cw, ih * .45f + 1f, false, 0x000C0F14, 0xFF0C0F14); u.c.restore();
-            u.c.drawPath(u.cut(x, y, cw, h, 12f), u.line(dn ? Ui.ORANGE : 0x40FFFFFF, dn ? 2f : 1f)); u.fit(TN[i], x + 11f, y + ih + 14f, 27f, Ui.TXT, L, u.big, cw - 20f); u.para(TD[i], x + 11f, y + ih + 31f, cw - 20f, 11.5f, Ui.DIM, Math.max(3, (int) ((h - ih - 62f) / 14.3f) + 1));
+            u.c.drawPath(u.cut(x, y, cw, h, 12f), u.line(dn ? Ui.ORANGE : 0x40FFFFFF, dn ? 2f : 1f)); String nm = TN[i]; int sp = nm.lastIndexOf(' ');
+            if (sp > 0 && u.width(nm, 27f, u.big) > (cw - 20f) * 1.2f) { u.fit(nm.substring(0, sp), x + 11f, y + ih - 10f, 27f, Ui.TXT, L, u.big, cw - 20f); nm = nm.substring(sp + 1); }   // nome comprido: em duas linhas, a primeira sobre a foto
+            u.fit(nm, x + 11f, y + ih + 14f, 27f, Ui.TXT, L, u.big, cw - 20f); u.para(TD[i], x + 11f, y + ih + 31f, cw - 20f, 11.5f, Ui.DIM, Math.max(3, (int) ((h - ih - 62f) / 14.3f) + 1));
             u.c.drawCircle(x + cw - 22f, y + h - 21f, 13f, u.fill(Ui.ORANGE)); u.icon(Icon.PLAY, x + cw - 21.4f, y + h - 21f, 18f, Ui.INK); u.pop(); if (k) { g.startRace(TM[i]); return; }
         }
     }
