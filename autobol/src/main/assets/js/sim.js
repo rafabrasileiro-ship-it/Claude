@@ -58,6 +58,7 @@ export class Partida {
    */
   constructor({ estadio, times, tempo = 120, semente = 1, difs = [null, null], livre = false }) {
     this.est = estadio;
+    this.vyMax = Math.sqrt(2 * estadio.g * 8);                                // toque de carro não joga a bola a mais de 8 m
     this.W = estadio.W; this.L = estadio.L; this.rc = estadio.rc;
     this.sorteio = sorteador(semente);
     this.carros = [];
@@ -115,7 +116,7 @@ export class Partida {
     }
     const b = this.bola;
     b.x = b.z = b.ax = b.az = 0; b.y = b.ay = R; b.vx = b.vy = b.vz = 0;
-    b.dono = b.ultimo = b.passador = null; b.toque[0] = b.toque[1] = null; b.perigo = -1; b.livre = 0; b.viva = true;
+    b.dono = b.ultimo = b.passador = null; b.toque[0] = b.toque[1] = null; b.perigo = -1; b.livre = b.divide = 0; b.viva = true;
     this.trajetoria.quando = -1;
   }
 
@@ -416,7 +417,7 @@ export class Partida {
       if (dono.time === g.time) return;                         // o próprio time conduz perto dele: não atrapalha
       // conduzindo a bola com embalo e peso, o carro atropela o goleiro; devagar, ele tira a bola
       const forca = -(dono.vx * nx + dono.vz * nz) * dono.f.peso;
-      if (forca > 31) { this.derruba(g, dono, nx, forca); return; }
+      if (forca > 34) { this.derruba(g, dono, nx, forca); return; }
       this.solta(dono, null); dono.semPosse = 0.8; dono.tonto = 0.25;
     }
     const forte = !dono && Math.hypot(b.vx, b.vy, b.vz) > 41;    // bomba: passa pelas mãos dele
@@ -539,6 +540,7 @@ export class Partida {
     if (b.livre > 0) b.livre -= dt;
     this.vePerigo();
     if (this.fase !== 'jogo') return;
+    if (b.divide > 0) b.divide -= dt; else if (this.dividida()) return;
     let melhor = null, md = 1e9;
     for (const c of this.carros) {
       const dx = b.x - c.x, dz = b.z - c.z, d2 = dx * dx + dz * dz;
@@ -556,14 +558,43 @@ export class Partida {
       const nx = -nl * cz + nf * sx, nz = nl * sx + nf * cz;
       const vn = (b.vx - c.vx) * nx + (b.vy - c.vy) * ny + (b.vz - c.vz) * nz;
       b.x += nx * (R - n); b.y += ny * (R - n); b.z += nz * (R - n);
+      if (ny > 0.55) {                                                        // em cima do carro: escorrega pelo capô até a frente
+        const f = (b.vx - c.vx) * sx + (b.vz - c.vz) * cz;
+        if (f < 6) { b.vx += sx * (6 - f) * 0.3; b.vz += cz * (6 - f) * 0.3; }
+      }
       if (vn < 0) {
         b.vx -= 1.5 * vn * nx; b.vy += -1.5 * vn * ny + Math.min(6, -vn * 0.14); b.vz -= 1.5 * vn * nz;
         c.vx += nx * vn * 0.12 / c.f.peso; c.vz += nz * vn * 0.12 / c.f.peso;
+        const v = Math.hypot(b.vx, b.vz); if (v > 36) { b.vx *= 36 / v; b.vz *= 36 / v; }      // só o lançamento passa disso
+        b.vy = Math.min(b.vy, this.vyMax);
         if (vn < -4) this.avisa('toque', { carro: c, x: b.x - nx * R, y: b.y, z: b.z - nz * R, forca: -vn });
         this.tocou(c);
       }
     }
     if (melhor) this.domina(melhor);
+  }
+
+  /** Dois rivais chegam juntos, de frente, na bola solta: ela espirra para cima e para o lado, com vantagem para quem vem com mais embalo. */
+  dividida() {
+    const b = this.bola, par = [null, null], pd = [1e9, 1e9];
+    if (b.y > 2.6) return false;
+    for (const c of this.carros) {
+      if (c.tonto > 0) continue;
+      const dx = b.x - c.x, dz = b.z - c.z, d = Math.hypot(dx, dz), fr = dx * Math.sin(c.h) + dz * Math.cos(c.h), la = -dx * Math.cos(c.h) + dz * Math.sin(c.h);
+      if (d < c.hl + R + 1.5 && fr > 0 && Math.abs(la) < fr && d < pd[c.time]) { pd[c.time] = d; par[c.time] = c; }
+    }
+    const [a, c] = par;
+    if (!a || !c) return false;
+    const dx = c.x - a.x, dz = c.z - a.z, n = Math.hypot(dx, dz) || 1, ux = dx / n, uz = dz / n;
+    const va = Math.max(0, a.vx * ux + a.vz * uz), vc = Math.max(0, -(c.vx * ux + c.vz * uz));
+    if (va + vc < 14 || Math.sin(a.h) * Math.sin(c.h) + Math.cos(a.h) * Math.cos(c.h) > -0.2) return false;
+    const sobra = limita((va * a.f.peso - vc * c.f.peso) / 38, -1, 1) * 11, lado = (this.sorteio() < 0.5 ? -1 : 1) * (9 + this.sorteio() * 8);
+    this.tocou(sobra >= 0 ? a : c);
+    b.toque[0] = a; b.toque[1] = c; b.passador = null; b.divide = 0.6;
+    b.vx = ux * sobra - uz * lado; b.vz = uz * sobra + ux * lado; b.vy = this.vyMax * (0.42 + this.sorteio() * 0.2);
+    a.semPosse = Math.max(a.semPosse, 0.3); c.semPosse = Math.max(c.semPosse, 0.3);
+    this.avisa('dividida', { x: b.x, y: b.y, z: b.z, a, b: c, forca: va + vc });
+    return true;
   }
 
   tocou(c) {
@@ -627,7 +658,7 @@ export class Partida {
       const alcance = o.f.alcance + (o.bote > 0 ? 0.55 : 0);
       if (perto > alcance) continue;
       let taxa = o.f.roubo * o.fatRoubo;
-      if (o.bote > 0) taxa += 26;
+      if (o.bote > 0) taxa += o.f.bote;
       if (taxa * dt > soma) { soma = taxa * dt; ladrao = o; }
     }
     if (!ladrao || c.protecao > 0) { c.pressao = Math.max(0, c.pressao - 1.6 * dt); return; }
@@ -638,7 +669,7 @@ export class Partida {
     b.dono = null;
     this.avisa('roubo', { ladrao, vitima: c, x: b.x, y: b.y, z: b.z });
     this.domina(ladrao);
-    ladrao.protecao = 0.6; ladrao.bote = 0;
+    ladrao.protecao = ladrao.f.fuga; ladrao.bote = 0;
   }
 
   // ------------------------------------------------------------------ lançamento

@@ -102,7 +102,9 @@ function decideComBola(p, c, ia, d) {
   const frente = (gz - b.z) * s, ang = Math.atan2(tx - b.x, gz - b.z), desvio = Math.abs(volta(ang - c.h));
   const abertura = Math.abs(Math.atan2(gw - b.x, frente) - Math.atan2(-gw - b.x, frente));   // quanto do gol se vê
   if (frente > 2 && dist < alcance && desvio < 0.9 && livre > 2.4 && abertura > 0.16) {
-    const vontade = 0.4 + limita(sobra, -4, 2) * 0.16 * d.visao + (aperto < 5 ? 0.35 : 0);
+    // de longe só arrisca quem chuta forte; perto do gol, quem está embalado prefere entrar com a bola
+    const longe = limita((dist - 16) / 18, 0, 1), embalo = dist < 20 && aperto > 4 ? limita(c.vf * c.f.peso / 34, 0, 1) : 0;
+    const vontade = (0.30 + limita(sobra, -4, 2) * 0.13 * d.visao + (aperto < 5 ? 0.30 : 0)) * (0.45 + 0.09 * c.modelo.chute) * (1 - 0.72 * longe * (1.35 - 0.1 * c.modelo.chute)) * (1 - 0.6 * embalo);
     if (p.sorteio() < vontade) {
       ia.modo = 'chute'; ia.tx = tx + (p.sorteio() - 0.5) * 1.2;
       ia.erro = (p.sorteio() + p.sorteio() - 1) * d.erro;
@@ -144,7 +146,7 @@ function decideComBola(p, c, ia, d) {
     const n = Math.cos(o) * 1.25 - am * d.visao - parede - Math.abs(volta(a - c.h)) * 0.16 + (o === ia.ultimoDesvio ? 0.12 : 0);
     if (n > melhor) { melhor = n; ia.rumo = a; ia.ultimoDesvio = o; ameaca0 = am; }
   }
-  ia.turbo = c.tanque > 0.15 && ameaca0 < 0.5 && Math.abs(volta(ia.rumo - c.h)) < 0.5 && p.sorteio() < d.turbo * (aperto < 9 || frente < 18 ? 1 : 0.5);
+  ia.turbo = c.tanque > 0.15 && ameaca0 < 0.5 && Math.abs(volta(ia.rumo - c.h)) < 0.5 && (ia.turboLigado || p.sorteio() < d.turbo * (aperto < 9 || frente < 18 ? 0.8 : 0.35));
 }
 
 function decideSemBola(p, c, ia, d) {
@@ -159,7 +161,7 @@ function decideSemBola(p, c, ia, d) {
     }
     const dist = Math.hypot(ia.ax - c.x, ia.az - c.z);
     ia.turbo = dist > 11 && c.tanque > 0.2 && Math.abs(volta(Math.atan2(ia.ax - c.x, ia.az - c.z) - c.h)) < 0.6
-      && p.sorteio() < d.turbo * (dono || perigo || p.tFase < 1.5 ? 1 : 0.6);
+      && (ia.turboLigado || p.sorteio() < d.turbo * (p.tFase < 1.6 ? d.saida : dono || perigo ? 0.8 : 0.4));
     ia.bote = dono && !nosso && p.sorteio() < d.bote;
     return;
   }
@@ -185,7 +187,9 @@ function decideSemBola(p, c, ia, d) {
 
 function dirige(p, c, ia, dt) {
   const b = p.bola, cmd = c.cmd;
-  cmd.turbo = ia.turbo; cmd.chute = false; cmd.mira = null;
+  // turbo sem pisca-pisca: ligado dura um pouco, desligado espera para voltar
+  ia.tTurbo -= dt; if (ia.turbo !== ia.turboLigado && ia.tTurbo <= 0) { ia.turboLigado = ia.turbo; ia.tTurbo = ia.turbo ? 0.5 : 0.7; }
+  cmd.turbo = ia.turboLigado; cmd.chute = false; cmd.mira = null;
   // preso dentro do gol: sai pela boca primeiro
   if (Math.abs(c.z) > p.L - 1.5 && Math.abs(c.x) < gw + 0.5 && b.dono !== c) {
     const s = Math.sign(c.z);
@@ -244,7 +248,7 @@ function naoOrbita(c) {
 /** Um passo de raciocínio para todos os carros do computador. */
 export function pensa(p, dt) {
   for (const c of p.carros) if (!c.humano && !c.ia) {
-    c.ia = { papel: 'apoio', modo: 'busca', espera: 0, ax: 0, az: 0, tAlvo: 0, turbo: false, bote: false, rumo: 0, tx: 0, erro: 0, cargaAlvo: 0, prazo: 0, para: null, ultimoDesvio: 0, canto: 0 };
+    c.ia = { papel: 'apoio', modo: 'busca', espera: 0, ax: 0, az: 0, tAlvo: 0, turbo: false, bote: false, rumo: 0, tx: 0, erro: 0, cargaAlvo: 0, prazo: 0, para: null, ultimoDesvio: 0, canto: 0, turboLigado: false, tTurbo: 0 };
   }
   if (!p._papel || p.relogio >= p._papel || p.bola.dono !== p._dono) {
     p._papel = p.relogio + 0.2; p._dono = p.bola.dono;

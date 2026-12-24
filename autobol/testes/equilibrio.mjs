@@ -1,0 +1,19 @@
+// Mede o equilíbrio do jogo com milhares de minutos simulados, usando todos os núcleos.
+//   node testes/equilibrio.mjs [ritmo] [dif] [carros] [vezes=N]
+import { Worker, isMainThread, workerData, parentPort } from 'node:worker_threads'; import { cpus } from 'node:os';
+import { joga } from './joga.mjs'; import { CARROS, ESTADIOS } from '../src/main/assets/js/dados.js';
+const T = { ritmo: [], dif: [], carros: [] }, args = process.argv.slice(2), vezes = +(args.find(a => a.startsWith('vezes='))?.slice(6) || 1);
+for (const est of [0, 1, 2, 3, 4]) for (const n of [1, 2, 3]) for (let k = 1; k <= 8 * vezes; k++) T.ritmo.push({ est, n, semente: k * 13 + n });
+for (const [a, b] of [[0, 1], [1, 2], [0, 2]]) for (let k = 1; k <= 30 * vezes; k++) T.dif.push({ est: k % 5, n: 1, difs: [a, b], semente: k * 31 });
+{ let k = 0; for (let a = 0; a < 6; a++) for (let b = 0; b < 6; b++) if (a !== b) for (let q = 0; q < 6 * vezes; q++) T.carros.push({ est: q % 5, n: 1, carros: [a, b], semente: ++k * 17, tempo: 90 }); }
+if (!isMainThread) {
+  for (const t of workerData) { const r = joga({ ...t, est: ESTADIOS[t.est], modelos: t.carros && t.carros.map(i => [CARROS[i]]) }); parentPort.postMessage({ t, cont: r.cont, min: r.min, solta: r.solta, fora: r.fora, parado: r.parado, cedo: r.cedo, placar: [...r.p.placar], roubos: r.p.times.map(x => x.reduce((s, c) => s + c.roubos, 0)) }); }
+} else {
+  const quais = Object.keys(T).filter(k => args.includes(k)), t0 = performance.now(), todos = (quais.length ? quais : Object.keys(T)).flatMap(q => T[q].map(t => ({ q, ...t }))), n = cpus().length, rs = [];
+  await Promise.all(Array.from({ length: n }, (_, i) => new Promise((ok, no) => new Worker(new URL(import.meta.url), { workerData: todos.filter((_, k) => k % n === i) }).on('message', r => rs.push(r)).on('error', no).on('exit', ok))));
+  const de = q => rs.filter(r => r.t.q === q), S = (l, f) => l.reduce((s, r) => s + f(r), 0);
+  for (const [i, est] of ESTADIOS.entries()) for (const k of [1, 2, 3]) { const l = de('ritmo').filter(r => r.t.est === i && r.t.n === k); if (!l.length) continue; const min = S(l, r => r.min), pm = e => (S(l, r => r.cont[e] || 0) / min).toFixed(1); console.log(est.id.padEnd(10), `${k}x${k} gols/min ${pm('gol')} (cond ${pm('gol_conduz')} chute ${pm('gol_chute')} contra ${pm('gol_contra')}) roubo ${pm('roubo')} escapou ${pm('escapou')} lançou ${pm('lancou')} defesa ${pm('defesa')} trave ${pm('trave')} passe ${pm('passe')} bote ${pm('bote')} tromb ${pm('trombada')} turbo ${pm('turbo')} derrubou ${pm('derrubou')} solta ${(S(l, r => r.solta) / l.length * 100).toFixed(0)}% cedo ${S(l, r => r.cedo)} fora ${S(l, r => r.fora)} parada ${Math.max(...l.map(r => r.parado)).toFixed(1)}s`); }
+  for (const [a, b] of [[0, 1], [1, 2], [0, 2]]) { const l = de('dif').filter(r => r.t.difs[0] === a && r.t.difs[1] === b); if (l.length) console.log(`dificuldade ${a} x ${b}: vitórias ${l.filter(r => r.placar[0] > r.placar[1]).length}-${l.filter(r => r.placar[1] > r.placar[0]).length} gols/min ${(S(l, r => r.placar[0]) / S(l, r => r.min)).toFixed(2)} ${(S(l, r => r.placar[1]) / S(l, r => r.min)).toFixed(2)}`); }
+  if (de('carros').length) for (const [i, c] of CARROS.entries()) { const l = de('carros').flatMap(r => [0, 1].filter(t => r.t.carros[t] === i).map(t => ({ v: r.placar[t] > r.placar[1 - t], gp: r.placar[t], gc: r.placar[1 - t], ro: r.roubos[t], min: r.min }))); const min = S(l, r => r.min); console.log(`${c.id.padEnd(9)} vitórias ${(l.filter(r => r.v).length / l.length * 100).toFixed(0)}% (${l.length}) gols/min ${(S(l, r => r.gp) / min).toFixed(2)} sofridos ${(S(l, r => r.gc) / min).toFixed(2)} roubos/min ${(S(l, r => r.ro) / min).toFixed(1)}`); }
+  console.log(`${S(rs, r => r.min).toFixed(0)} min de jogo em ${((performance.now() - t0) / 1000).toFixed(1)} s`);
+}

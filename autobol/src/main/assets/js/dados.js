@@ -11,16 +11,16 @@ export const CARROS = [
     vel: 5, chute: 10, controle: 5, roubo: 4, forca: 6, turbo: 3, dim: { hl: 2.35, hw: 1.08, hh: 0.8 } },
   { id: 'besouro', nome: 'Besouro', esp: 'controle', titulo: 'Bola colada',
     frase: 'Faz curva fechada com a bola grudada e quase não perde velocidade.',
-    vel: 5, chute: 4, controle: 10, roubo: 6, forca: 3, turbo: 5, dim: { hl: 1.95, hw: 0.98, hh: 0.85 } },
+    vel: 6, chute: 4, controle: 10, roubo: 5, forca: 3, turbo: 5, dim: { hl: 1.95, hw: 0.98, hh: 0.85 } },
   { id: 'gatuno', nome: 'Gatuno', esp: 'roubo', titulo: 'Rouba a bola',
     frase: 'O ímã da frente puxa a bola do rival de mais longe e mais rápido.',
-    vel: 6, chute: 4, controle: 6, roubo: 10, forca: 3, turbo: 4, dim: { hl: 2.25, hw: 1.05, hh: 0.6 } },
+    vel: 7, chute: 4, controle: 6, roubo: 10, forca: 3, turbo: 3, dim: { hl: 2.25, hw: 1.05, hh: 0.6 } },
   { id: 'brutus', nome: 'Brutus', esp: 'forca', titulo: 'Mais forte',
     frase: 'Pesado: difícil de desarmar e derruba quem fica no caminho.',
-    vel: 4, chute: 6, controle: 4, roubo: 5, forca: 10, turbo: 4, dim: { hl: 2.2, hw: 1.25, hh: 1.15 } },
+    vel: 4, chute: 6, controle: 4, roubo: 4, forca: 10, turbo: 5, dim: { hl: 2.2, hw: 1.25, hh: 1.15 } },
   { id: 'foguete', nome: 'Foguete', esp: 'turbo', titulo: 'Turbo gigante',
     frase: 'A turbina dura mais, empurra mais e recarrega em metade do tempo.',
-    vel: 6, chute: 5, controle: 4, roubo: 4, forca: 4, turbo: 10, dim: { hl: 2.4, hw: 1.02, hh: 0.75 } },
+    vel: 6, chute: 5, controle: 5, roubo: 4, forca: 3, turbo: 10, dim: { hl: 2.4, hw: 1.02, hh: 0.75 } },
 ];
 
 export const ATRIBUTOS = [
@@ -31,21 +31,23 @@ export const ATRIBUTOS = [
 /* Transforma as notas de 1 a 10 nos números que a física usa. */
 export function fisicaDo(c) {
   return {
-    vmax: 21.5 + 0.85 * c.vel,                 // m/s sem turbo
+    vmax: 23.1 + 0.6 * c.vel,                  // m/s sem turbo
     acel: 20 + 0.9 * c.vel + 0.4 * c.turbo,    // m/s²
     giro: 3.2 + 0.12 * c.controle,             // rad/s
-    chute: 31 + 2.3 * c.chute,                 // m/s com carga cheia
-    peso: 0.7 + 0.13 * c.forca,
+    chute: 34 + 2 * c.chute,                   // m/s com carga cheia
+    peso: 0.84 + 0.08 * c.forca,
     freioBola: 0.15 - 0.013 * c.controle,      // quanto a bola atrapalha a corrida
     molaBola: 10 + 1.3 * c.controle,           // rapidez com que a bola segue a frente do carro
     folgaBola: 0.95 + 0.06 * c.controle,       // rad: além disso a bola escapa na curva
     ima: 0.45 + 0.05 * c.controle,             // m a mais para dominar a bola solta
     dominio: 23 + 1.4 * c.controle,            // m/s: bola mais rápida que isso rebate
-    alcance: 0.15 + 0.17 * c.roubo,            // m a mais para roubar
-    roubo: 0.5 + 0.7 * c.roubo,                // pressão por segundo
-    guarda: 0.72 + 0.055 * c.forca + 0.02 * c.controle,
+    alcance: 0.05 + 0.2 * c.roubo,             // m a mais para roubar
+    roubo: 0.3 + 0.8 * c.roubo,                // pressão por segundo
+    bote: 1 + 1.7 * c.roubo,                   // pressão a mais durante o bote
+    fuga: 0.2 + 0.1 * c.roubo,                 // s de proteção logo depois de roubar
+    guarda: 0.76 + 0.045 * c.forca + 0.025 * c.controle,
     recargaBote: 2.1 - 0.11 * c.roubo,         // s
-    turboVel: 1.22 + 0.035 * c.turbo,           // multiplica a velocidade máxima
+    turboVel: 1.2 + 0.042 * c.turbo,            // multiplica a velocidade máxima
     turboDura: 1.4 + 0.2 * c.turbo,            // s de tanque cheio
     turboVolta: 12 - 0.75 * c.turbo,           // s para encher sozinho
   };
@@ -74,9 +76,9 @@ export const BOLA_R = 1.25;
 export const PASTILHAS = [[-0.72, 0], [0.72, 0], [-0.56, -0.6], [0.56, -0.6], [-0.56, 0.6], [0.56, 0.6]];
 
 export const DIFICULDADES = [
-  { id: 'facil', nome: 'Fácil', vel: 0.84, reacao: 0.42, erro: 0.2, bote: 0.25, turbo: 0.25, roubo: 0.55, visao: 0.6, goleiro: 0.45 },
-  { id: 'normal', nome: 'Normal', vel: 0.93, reacao: 0.24, erro: 0.11, bote: 0.6, turbo: 0.6, roubo: 0.8, visao: 0.85, goleiro: 0.7 },
-  { id: 'dificil', nome: 'Difícil', vel: 1, reacao: 0.12, erro: 0.05, bote: 0.95, turbo: 1, roubo: 1, visao: 1, goleiro: 0.95 },
+  { id: 'facil', nome: 'Fácil', vel: 0.84, reacao: 0.42, erro: 0.2, bote: 0.25, turbo: 0.25, roubo: 0.55, visao: 0.6, goleiro: 0.45, saida: 0 },
+  { id: 'normal', nome: 'Normal', vel: 0.93, reacao: 0.24, erro: 0.11, bote: 0.6, turbo: 0.6, roubo: 0.8, visao: 0.85, goleiro: 0.7, saida: 0.3 },
+  { id: 'dificil', nome: 'Difícil', vel: 1, reacao: 0.12, erro: 0.05, bote: 0.95, turbo: 1, roubo: 1, visao: 1, goleiro: 0.95, saida: 0.9 },
 ];
 
 export const MODOS = [

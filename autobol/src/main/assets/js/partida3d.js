@@ -79,6 +79,7 @@ export class Vista {
       case 'quique': if (e.forca > 6) { this.po(e.x, 0.1, e.z, Math.min(9, e.forca * 0.5), 2 + e.forca * 0.12); this.onda(e.x, e.z, this.corPo, 2 + e.forca * 0.08, 0.35); } break;
       case 'trave': this.faisca(e.x, e.y, e.z, 18, 9, [1, 1, 0.8]); this.treme(0.3, e.x, e.z); break;
       case 'toque': this.po(e.x, 0.4, e.z, 2, 2); break;
+      case 'dividida': this.estrelas(e.x, 2, e.z, 12, [1, 0.95, 0.6]); this.faisca(e.x, 1.2, e.z, 16, 10); this.onda(e.x, e.z, [1.6, 1.6, 1.5], 6, 0.45); this.po(e.x, 0.3, e.z, 6, 4); this.treme(0.35, e.x, e.z); break;
       case 'lancou': { const q = e.carro.modelo.id === 'canhao', v = this.carros[e.carro.i]; v.coice = 1; v.varf -= 2 + 3 * e.carga; this.onda(this.b.x, this.b.z, this.rgbTime[e.carro.time].map(k => k * 1.6 + 0.3), 3 + 4 * e.carga, 0.4);
         const h = s.h, bx = s.x + Math.sin(h) * 2.4, bz = s.z + Math.cos(h) * 2.4, y = q ? 1.8 : 0.9; for (let i = 0; i < (q ? 16 : 7); i++) this.fx.nova({ x: bx, y, z: bz, vx: Math.sin(h + (R() - 0.5) * 0.7) * (6 + R() * 12), vy: R() * 3, vz: Math.cos(h + (R() - 0.5) * 0.7) * (6 + R() * 12), cor: i % 2 ? [0.9, 0.86, 0.8] : [3, 1.5, 0.4], tipo: i % 2 ? 0 : 4, soma: i % 2 ? 0 : 1, de: 0.4, ate: q ? 2.2 : 1.2, dura: 0.35 + R() * 0.4, alfa: 0.7, arrasto: 4 });
         this.treme(0.12 + e.carga * (q ? 0.4 : 0.2), s.x, s.z); break; }

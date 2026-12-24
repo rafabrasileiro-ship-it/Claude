@@ -107,6 +107,7 @@ export class Jogo {
       case 'contagem': h.aviso(String(e.n), 'num', 0.85); break;
       case 'vai': h.aviso('Valendo!', 'num', 0.8); break;
       case 'roubo': if (e.ladrao === eu) h.aviso('Roubou!', 'bom', 0.9); else if (e.vitima === eu) h.aviso('Roubaram sua bola', 'ruim', 1.0); break;
+      case 'dividida': if (e.a === eu || e.b === eu) h.aviso('Dividida!', '', 0.8); break;
       case 'escapou': if (e.carro === eu && !e.autor) h.aviso('A bola escapou', 'ruim', 0.9); break;
       case 'defesa': if (e.goleiro) h.aviso('Defendeu!', e.goleiro.time === 0 ? 'bom' : 'ruim', 1.0); else if (e.carro === eu) h.aviso('Salvou!', 'bom', 1.0); break;
       case 'derrubou': if (e.carro === eu) h.aviso('Derrubou o goleiro!', 'bom', 1.0); break;

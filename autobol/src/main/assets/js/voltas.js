@@ -1,0 +1,26 @@
+// Duração exata, em segundos, de cada som que toca em volta. Escrito por arte/sons.py.
+export const VOLTAS = {
+ "batucada": 16.790045,
+ "derrapa": 1.2,
+ "gelo": 2.6,
+ "m_besouro_a": 0.922426,
+ "m_besouro_b": 1.694762,
+ "m_brutus_a": 0.97458,
+ "m_brutus_b": 1.827438,
+ "m_canhao_a": 1.305941,
+ "m_canhao_b": 3.134104,
+ "m_flecha_a": 1.259138,
+ "m_flecha_b": 1.728141,
+ "m_foguete_a": 2.4,
+ "m_foguete_b": 2.4,
+ "m_gatuno_a": 0.373832,
+ "m_gatuno_b": 0.714603,
+ "multidao": 12.0,
+ "musica": 66.272653,
+ "neon": 8.725057,
+ "pinguins": 11.0,
+ "tambores": 14.769229,
+ "terra": 3.0,
+ "turbo_v": 2.4,
+ "vento": 14.0
+};

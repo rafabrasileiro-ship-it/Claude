@@ -36,15 +36,15 @@ function garagem() { jogo.desmonta(); if (!vitrine) { vitrine = new Vitrine(moto
 
 async function partida(cfg, est) {
   try {
-    som.liga(); ultima = { cfg, est }; const E = await vaiPara(est); tiraVitrine(); telas.abre(null); jogo.monta(E, cfg); som.menu(false); ctl.ativo = true; ctl.descansa(); $('#toque').classList.add('ativo'); hud.mede(); pronto();
+    som.liga(); ultima = { cfg, est }; const E = await vaiPara(est); tiraVitrine(); telas.abre(null); jogo.monta(E, cfg); som.partida(jogo); ctl.ativo = true; ctl.descansa(); $('#toque').classList.add('ativo'); hud.mede(); pronto();
   } catch (e) { falha(e); }
 }
 const jogaCopa = () => { const k = prefs.copa, j = COPA[k.etapa]; partida({ meu: k.carro, modo: 1, dif: j.dif, tempo: 120, rival: j.rival, nomes: ['VOCÊ', estadioDe(j.estadio).time] }, j.estadio); };
 
 const acoes = {
-  clique() { som.liga(); som.toca('clique', 0.5); }, abriu() {}, gira: dx => vitrine && vitrine.arrasta(dx), vitrine: id => { if (vitrine) { vitrine.mostra(id); som.toca('troca', 0.5); } },
+  clique() { som.liga(); som.toca('clique', 0.5, { bus: som.tela, varia: 0.04 }); }, abriu() {}, gira: dx => vitrine && vitrine.arrasta(dx), vitrine: id => { if (vitrine) { vitrine.mostra(id); som.toca('troca', 0.55, { bus: som.tela }); } },
   jogar() { copa = false; garagem(); }, copa() { copa = true; if (prefs.copa && prefs.copa.etapa > 0) telas.abre('copa'); else garagem(); },
-  escolheu() { if (copa) { prefs.copa = { etapa: 0, jogos: [], carro: prefs.carro }; prefs.salva(); telas.abre('copa', true); } else telas.abre('estadio', true); },
+  escolheu() { som.toca('confirma', 0.6, { bus: som.tela, varia: 0 }); if (copa) { prefs.copa = { etapa: 0, jogos: [], carro: prefs.carro }; prefs.salva(); telas.abre('copa', true); } else telas.abre('estadio', true); },
   partida() { partida({ meu: prefs.carro, modo: prefs.modo, dif: prefs.dif, tempo: prefs.tempo, nomes: ['VOCÊ', estadioDe(prefs.estadio).time] }, prefs.estadio); },
   jogacopa: jogaCopa, recomeca() { prefs.copa = null; prefs.salva(); garagem(); },
   continua() { telas.abre(null); jogo.continua(); }, camera() { jogo.trocaCamera(); telas.marca(); }, reinicia() { jogo.pausado = false; som.pausa(false); partida(ultima.cfg, ultima.est); },
@@ -57,7 +57,7 @@ function fim(r) {
   ctl.ativo = false; prefs.jogos++; if (r.ganhou) prefs.vitorias++; const onde = `${r.estadio.nome}, ${r.estadio.lugar}${r.ouro ? ' (gol de ouro)' : ''}`;
   if (copa) {
     const k = prefs.copa, j = COPA[k.etapa];
-    if (r.ganhou) { k.jogos[k.etapa] = r.placar; if (k.etapa === COPA.length - 1) { prefs.copas++; prefs.copa = null; prefs.salva(); som.toca('taca', 0.9); telas.resultado(r, { onde: `Final: ${onde}`, titulo: 'Campeão!', botoes: [['menu', 'Voltar ao menu', true]] }); return; } k.etapa++; prefs.salva(); telas.resultado(r, { onde: `${j.fase}: ${onde}`, titulo: 'Classificado!', botoes: [['menu', 'Menu'], ['vecopa', `Próximo: ${COPA[k.etapa].fase}`, true]] }); }
+    if (r.ganhou) { k.jogos[k.etapa] = r.placar; if (k.etapa === COPA.length - 1) { prefs.copas++; prefs.copa = null; prefs.salva(); telas.resultado(r, { onde: `Final: ${onde}`, titulo: 'Campeão!', botoes: [['menu', 'Voltar ao menu', true]] }); return; } k.etapa++; prefs.salva(); telas.resultado(r, { onde: `${j.fase}: ${onde}`, titulo: 'Classificado!', botoes: [['menu', 'Menu'], ['vecopa', `Próximo: ${COPA[k.etapa].fase}`, true]] }); }
     else { prefs.salva(); telas.resultado(r, { onde: `${j.fase}: ${onde}`, titulo: 'Não foi dessa vez', botoes: [['menu', 'Menu'], ['denovo', 'Tentar de novo', true]] }); }
     return;
   }
@@ -84,9 +84,9 @@ async function comeca() {
     jogo = new Jogo({ motor, camera, hud, controles: ctl, som, prefs, modelos }); telas = new Telas($('#telas'), prefs, acoes); jogo.aoFim = fim; jogo.aoPausar = p => { if (p) { ctl.ativo = false; telas.abre('pausa'); } else ctl.ativo = true; };
     tamanho(); addEventListener('resize', tamanho); addEventListener('orientationchange', () => setTimeout(tamanho, 200));
     ctl.aoTecla = (k, e) => { som.liga(); if (telas.atual) { if (telas.navega(k) && e) e.preventDefault(); return; } if (k === 'Escape' || k === 'KeyP') jogo.pausa(); else if (k === 'KeyC') jogo.trocaCamera(); else if (/Space|Enter|PadA|KeyJ/.test(k)) jogo.pula(); };
-    $('#pausar').addEventListener('click', () => jogo.pausa()); addEventListener('pointerdown', e => { som.liga(); if (e.pointerType === 'touch' && corpo.classList.contains('teclado')) { corpo.classList.remove('teclado'); ctl.descansa(); } if (!telas.atual && e.target.id !== 'pausar') jogo.pula(); }, true);
+    $('#pausar').addEventListener('click', () => jogo.pausa()); for (const g of ['click', 'touchend', 'keydown']) addEventListener(g, () => som.liga(), { capture: true, passive: true }); addEventListener('pointerdown', e => { if (e.pointerType === 'touch' && corpo.classList.contains('teclado')) { corpo.classList.remove('teclado'); ctl.descansa(); } if (!telas.atual && e.target.id !== 'pausar') jogo.pula(); }, true);
     addEventListener('visibilitychange', () => { if (document.hidden) { jogo.pausa(); som.dorme(true); } else som.dorme(false); }); addEventListener('contextmenu', e => e.preventDefault());
-    window.autobol = { voltar() { if (!telas.atual) { jogo.pausa(); return true; } if (telas.atual === 'titulo') return false; if (telas.atual === 'pausa') acoes.continua(); else if (telas.atual === 'resultado') titulo(); else telas.volta(); return true; }, pausar() { jogo.pausa(); som.dorme(true); }, acordar() { som.dorme(false); }, jogo, motor, camera, telas, prefs, acoes, ctl };
+    window.autobol = { som, voltar() { if (!telas.atual) { jogo.pausa(); return true; } if (telas.atual === 'titulo') return false; if (telas.atual === 'pausa') acoes.continua(); else if (telas.atual === 'resultado') titulo(); else telas.volta(); return true; }, pausar() { jogo.pausa(); som.dorme(true); }, acordar() { som.dorme(false); }, jogo, motor, camera, telas, prefs, acoes, ctl };
     if (url.has('jogar')) await partida({ meu: url.get('carro') || prefs.carro, modo: +(url.get('modo') || 1), dif: +(url.get('dif') || 1), tempo: +(url.get('tempo') || 120), rival: url.get('rival'), nomes: ['VOCÊ', motor.E.est.time] }, inicial); else titulo();
     progresso(1); requestAnimationFrame(quadro); pronto(); window.pronto = true;
   } catch (e) { falha(e); }
