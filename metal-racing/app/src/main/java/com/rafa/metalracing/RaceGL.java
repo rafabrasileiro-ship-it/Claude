@@ -283,7 +283,7 @@ final class RaceGL implements Stage.Extra {
         for (int i = 0; i < r.cars.size(); i++) r.cars.get(i).pose(alpha);
         camera(me, dt, real);
         s.begin(time);
-        w.gate(s.eye, me.ix, me.iy, me.iz + .8f, len(me), me.vx, me.vy, dt); s.win = peek; w.place(s.fx, s.fy, s.fz, peek);
+        w.gate(s.eye, me.ix, me.iy, me.iz + .8f, len(me), me.vx, me.vy, dt); w.lens(s.eye, r.phase == 0 && !warm ? Math.min(1f, Math.min(fly, 1f - fly) * 6f) : 0f); s.win = peek; w.place(s.fx, s.fy, s.fz, peek);
         for (int i = 0; i < r.cars.size(); i++) { Car c = r.cars.get(i); if (c.alive) car(c, dt); else of(c).mark = false; }
         items(); hazards(); shots(); debris(dt); smokestacks(); drawArcs(dt);
         for (int i = 0; i < nf; i++) {

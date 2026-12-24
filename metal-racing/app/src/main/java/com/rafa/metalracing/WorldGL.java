@@ -43,7 +43,7 @@ final class WorldGL implements Stage.Extra {
     final Stage s; final Track t; final int planet; final Look look; final Terrain ter;
     private ArrayList<Gfx.Ground> terr, road, liq;
     /** Malha fixa do cenário: posição de origem, raio, e se é uma estrutura que pode ser vazada diante do carro. */
-    static final class Fixed { Gfx.Mesh m; float x, y, z, r, cx, cy, cz; boolean peek, cast = true, sign; float dirt = .55f, hgt = 1.1f, soot, spin, swing, yaw, ox, oy, oz; int c0, c1, c2; }   // o: para onde a peça olha (≠ 0: some quando está entre a câmera e o interior da casca; a sombra fica)
+    static final class Fixed { Gfx.Mesh m; float x, y, z, r, cx, cy, cz; boolean peek, cast = true, sign, truss; float dirt = .55f, hgt = 1.1f, soot, spin, swing, yaw, ox, oy, oz; int c0, c1, c2; }   // o: para onde a peça olha (≠ 0: some quando está entre a câmera e o interior da casca; a sombra fica)
     final ArrayList<Fixed> fixed = new ArrayList<>(); final ArrayList<float[]> smokes = new ArrayList<>();   // chaminés: x, y, z, tipo
     private Gfx.Prog pRoad, pTerr, pLiq, pDepth; int chA, chN;
     private final float[] o4 = new float[4];
@@ -115,10 +115,17 @@ final class WorldGL implements Stage.Extra {
             CarGL.color(it.paint, x.c0); CarGL.color(it.paint2, x.c1); CarGL.color(it.slot, x.c2); float pul = .5f + .5f * (float) Math.sin(s.time * 2.2f + x.x * .05f); it.lit[7] = .75f + .35f * pul; it.lit[1] = 1f;
             it.peek = peek && x.peek && (x.cx - px) + (x.cy - py) + (x.cz - pz) * 1.4f > -x.r * .6f;
             if (x.ox != 0f || x.oy != 0f || x.oz != 0f) { float ex = s.eye[0] - x.cx, ey = s.eye[1] - x.cy, ez = s.eye[2] - x.cz; it.ghost = ex * x.ox + ey * x.oy + ez * x.oz > .05f * (float) Math.sqrt(ex * ex + ey * ey + ez * ez); }
-            if (x.sign && sign < 1f) { it.peek = true; it.fade = sign; it.ghost = sign <= 0f; }
+            float f = x.sign ? Math.min(sign, truss) : x.truss ? truss : 1f; if (f < 1f) { it.peek = true; it.fade = f; it.ghost = f <= 0f; }
         }
     }
-    private float[] gate; private float sign = 1f;   // gate: posição e sentido do pórtico; sign: quanto o painel dele aparece
+    private float[] gate; private float sign = 1f, truss = 1f;   // gate: posição e sentido do pórtico; sign e truss: quanto aparecem o painel e a treliça dele
+    /** No voo da largada, a treliça do pórtico se apaga enquanto a câmera (e) passa junto dela. w = peso do efeito, 0 no começo e no fim do voo. */
+    void lens(float[] e, float w) {
+        truss = 1f; if (gate == null || w <= 0f) return;
+        float x = e[0] - gate[0], y = e[1] - gate[1], z = e[2] - gate[2], l = Math.abs(y * gate[3] - x * gate[4]), u = x * gate[3] + y * gate[4], o = Math.max(0f, l - 14.8f), h = 1f + Math.max(0f, Math.min(1f, u / 3f)); u = Math.max(0f, Math.abs(u) - .6f);   // h: some de mais longe quando fica entre a câmera e os carros
+        float beam = u * u + o * o + (float) Math.pow(Math.max(7.6f - z, Math.max(0f, z - 9.1f)), 2), leg = Math.max(13.6f - l, o); leg = u * u + leg * leg + (float) Math.pow(Math.max(0f, z - 9.8f), 2);
+        float k = Math.max(0f, Math.min(1f, ((float) Math.sqrt(Math.min(beam, leg)) - 5f * h) / (7f * h))); truss = 1f - w * (1f - k * k * (3f - 2f * k)); if (truss < .03f) truss = 0f;
+    }
     /** O painel do pórtico se apaga enquanto estiver entre a câmera (e) e o carro do jogador; a treliça, vazada, continua no lugar. v = velocidade ao longo da pista. */
     void gate(float[] e, float x, float y, float z, float len, float vx, float vy, float dt) {
         if (gate == null) return; float h0 = gate[2] + 7.2f, h1 = gate[2] + 9.6f, to = 1f;
@@ -393,6 +400,6 @@ final class WorldGL implements Stage.Extra {
             for (int sd = -1; sd <= 1; sd += 2) { float y0 = sd > 0 ? 8.4f : -12.6f, y1 = y0 + 4.2f; if (e < 0) b.plate(Kit.p(q, y1, H - .15f), Kit.p(q, y0, H - .15f), Kit.p(q, y0, H + 1.65f), Kit.p(q, y1, H + 1.65f), 12f, 8f, 16f, 9.8f, Kit.SIGN); else b.plate(Kit.p(q, y0, H - .15f), Kit.p(q, y1, H - .15f), Kit.p(q, y1, H + 1.65f), Kit.p(q, y0, H + 1.65f), 12f, 8f, 16f, 9.8f, Kit.SIGN); }
         }
         for (float y = -10f; y <= 10.1f; y += 4f) { k.box(-.30f, y - .18f, H - .34f, .30f, y + .18f, H - .08f, Kit.BLACK); k.box(-.24f, y - .13f, H - .36f, .24f, y + .13f, H - .34f, 12); }   // refletores apontados para baixo
-        done(k, true, new int[]{0xFFC9A227, 0xFFB5482A, 0xFFC62828, 0xFF8A8F5A, 0xFFB5452B, 0xFF4527A0}[planet], 0, 0); int n0 = fixed.size(); done(b, true); for (int j = n0; j < fixed.size(); j++) fixed.get(j).sign = true;
+        int n1 = fixed.size(); done(k, true, new int[]{0xFFC9A227, 0xFFB5482A, 0xFFC62828, 0xFF8A8F5A, 0xFFB5452B, 0xFF4527A0}[planet], 0, 0); int n0 = fixed.size(); for (int j = n1; j < n0; j++) fixed.get(j).truss = true; done(b, true); for (int j = n0; j < fixed.size(); j++) fixed.get(j).sign = true;
     }
 }
