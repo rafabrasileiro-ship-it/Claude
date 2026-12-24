@@ -64,7 +64,7 @@ pneus, freios, aerodinâmica, blindagem, 4 compartimentos de arma.
 
 **Batalha no Globo da Morte**: duelo de dois carros armados dentro da esfera de aço, contra o computador ou contra outro
 jogador (Wi-Fi ou internet). Vence quem destruir o rival 5 vezes, ou quem estiver na frente depois de 4 minutos; no empate, o
-próximo ponto decide. Munição, conserto e escudo aparecem na parede. Vitória e derrota pagam prêmio.
+próximo ponto decide. Caixas de munição e de conserto ficam na parede. Vitória e derrota pagam prêmio.
 
 | Planeta | Física | Perigos |
 |---|---|---|
@@ -118,9 +118,9 @@ próximo ponto decide. Munição, conserto e escudo aparecem na parede. Vitória
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
 ### v113
-- **Divisão A com pistas próprias**: as 24 pistas prontas entraram na campanha. As 54 corridas têm 54 traçados diferentes; antes, a Divisão A repetia as pistas da Divisão B.
-- **Aprimoramentos mais caros**: as etapas finais de cada peça e de cada arma pesam mais no bolso. Completar um carro sai por R$ 480.800 (antes, R$ 351.200): na simulação da campanha, o carro fica completo entre as corridas 26 e 36 das 54 (antes, entre a 18 e a 24).
-- **Batalha no Globo da Morte** (menu principal): duelo de dois carros armados, contra o computador ou entre dois aparelhos. Vence quem destruir o rival 5 vezes. Munição, conserto e escudo ficam espalhados pela parede; bater de frente também tira blindagem. O rival muda a cada batalha: piloto, veículo e armas.
+- **Divisão A com pistas próprias**: as 24 pistas prontas entraram na campanha. As 54 corridas têm 54 traçados diferentes; antes, a Divisão A repetia as quatro pistas da Divisão B.
+- **Aprimoramentos mais caros**: todas as etapas de peças e armas subiram de preço, e cada uma sobe mais que a anterior. Completar um carro sai por R$ 480.800 (antes, R$ 351.200): na simulação da campanha, o carro fica completo entre as corridas 26 e 36 das 54 (antes, entre a 18 e a 24).
+- **Batalha no Globo da Morte** (menu principal): duelo de dois carros armados, contra o computador ou entre dois aparelhos. Vence quem destruir o rival 5 vezes. Caixas de munição e de conserto ficam espalhadas pela parede, e bater com força tira blindagem dos dois (mais do mais leve). O rival muda a cada batalha: piloto, veículo e armas.
 - **Globo da Morte com o dobro do tamanho**: 24 m de raio (antes, 12 m). O carro anda pela parede para qualquer lado, conforme a direção que o jogador dá, e despenca se estiver de cabeça para baixo sem velocidade. Quem não tem embalo para passar pelo teto faz a meia-volta e desce, como um skatista. Todos os 29 veículos completam a volta na vertical.
 - **Pista de testes Tubo**: um tubo de 24 m de largura com duas retas longas, a segunda 40 m abaixo da primeira. Na descida, é preciso deixar o carro subir pela parede, girar com o tubo e nivelar na reta de baixo. Quem segue reto se solta do piso, cai conforme a gravidade e bate de frente na parede.
 - **Carro de frente para a mureta**: em curvas (inclinadas ou não), o carro parado de frente para o guard-rail não ficava com força para sair. Agora ele escorrega de lado, a frente volta para a pista e ele retoma a corrida em cerca de 1 segundo.
