@@ -2,17 +2,20 @@
 // cor/linha (seletor compartilhado), arrasta a cortina Antes/Depois, corrige a máscara com o pincel e
 // exporta/solicita orçamento. Nada aqui tira uma nova foto: tudo sai do MESMO quadro.
 import { $, show, say } from './dom.js';
+import { SURFACE_LABEL } from '../core/surfaces.js';
 import { CompareMode, viewToFrame } from '../core/geometry.js';
 import { encodeJpeg, beforeAfterCanvas, canvasToBlob } from '../storage/image.js';
 import { saveToGallery, shareImage, sendWhatsApp, sendEmail, isNative } from '../storage/saver.js';
+import { showModal } from './modal.js';
 import { stamp, safeName, quoteMessage, ALBUM } from '../config.js';
 
 const RADII = [0.012, 0.026, 0.05];
 const SIZE_NAMES = ['Pincel P', 'Pincel M', 'Pincel G'];
 
 export class ReviewScreen {
-  constructor({ renderer, getMasks, gestures, getPaint, getSurfaces, onClose }) {
+  constructor({ renderer, getMasks, gestures, getPaint, getPaints, getSurfaces, onMaskChange, onClose }) {
     this.renderer = renderer; this.getMasks = getMasks; this.gestures = gestures; this.getPaint = getPaint; this.getSurfaces = getSurfaces; this.onClose = onClose;
+    this.getPaints = getPaints; this.onMaskChange = onMaskChange;
     this.original = null;
     this.stamp = '';
     this.brushOn = false; this.restore = false; this.sizeIdx = 1;
@@ -23,17 +26,14 @@ export class ReviewScreen {
     $('btnErase').onclick = () => this._setRestore(false);
     $('btnRestore').onclick = () => this._setRestore(true);
     $('btnBrushSize').onclick = () => { this.sizeIdx = (this.sizeIdx + 1) % 3; $('btnBrushSize').textContent = SIZE_NAMES[this.sizeIdx]; };
-    $('btnSaveColor').onclick = () => this._guard(() => this._saveNewColor());
-    $('btnSaveMontage').onclick = () => this._guard(() => this._saveMontage());
+    $('btnSave').onclick = () => this._saveMenu();
     $('btnWhatsApp').onclick = () => this._guard(() => this._sendQuote('whatsapp'));
-    $('btnEmail').onclick = () => this._guard(() => this._sendQuote('email'));
-    $('btnShare').onclick = () => this._guard(() => this._sendQuote('share'));
   }
 
   get active() { return this.original !== null; }
 
-  /** @param original,painted ImageData do mesmo quadro; @param opts {autoSave:boolean} */
-  enter(original, painted, { autoSave } = {}) {
+  /** @param original ImageData do quadro congelado */
+  enter(original) {
     this.original = original;
     this.stamp = stamp();
     this.brushOn = false; this.gestures.brushActive = false; show($('brushRow'), false);
@@ -43,17 +43,18 @@ export class ReviewScreen {
     this.gestures.splitX = 0.5; this.renderer.splitX = 0.5;
     show($('liveBar'), false); show($('sunInfo'), false); show($('liveActions'), false);
     show($('reviewBar'), true); show($('reviewActions'), true);
+    this.gestures.zoomActive = true;
     this.renderer.invalidate();
-    if (autoSave) this._autoSave(original, painted);
   }
 
   close() {
+    if (!this.original) return;
     this.brushOn = false; this.gestures.brushActive = false;
-    this.getMasks().clearEdits();
-    this.original = null;
+    this.gestures.zoomActive = false;
     show($('reviewBar'), false); show($('reviewActions'), false);
     show($('liveBar'), true); show($('liveActions'), true);
-    this.onClose();
+    this.onClose();                                  // ainda com a foto: é aqui que o teste é guardado
+    this.original = null;
   }
 
   // ---- pincel ----
@@ -81,16 +82,43 @@ export class ReviewScreen {
     const masks = this.getMasks();
     const [fx, fy] = viewToFrame(nx, ny, this.renderer.viewCrop(), this.renderer.compareMode);
     masks.brush(fx, fy, RADII[this.sizeIdx], this.restore);
-    this.renderer.setMask(masks.toBytes(masks.finalMask()), masks.size);
+    this.onMaskChange();
   }
 
   // ---- exportar ----
+  /** Salvar e enviar num lugar só: a barra da revisão fica com o essencial. */
+  _saveMenu() {
+    const act = (id, label, detail, fn) => ({ id, label, detail, onClick: () => this._guard(fn) });
+    showModal({
+      title: 'Salvar ou enviar',
+      list: [
+        act('btnSaveMontage', 'Antes e depois', 'As duas imagens lado a lado, com o nome da cor', () => this._saveMontage()),
+        act('btnSaveColor', 'Só a foto pintada', 'No tamanho original', () => this._saveNewColor()),
+        act('btnShare', 'Enviar para outro aplicativo', 'Família, pintor, arquiteto', () => this._sendQuote('share')),
+        act('btnEmail', 'E-mail para a Vivacril', 'Pedido de orçamento com a imagem', () => this._sendQuote('email')),
+      ],
+      actions: [{ label: 'Fechar' }],
+    });
+  }
+
   _describe() {
+    const list = this._distinct();
+    if (list.length > 1) return 'Vivacril – ' + list.map((e) => `${SURFACE_LABEL[e.surface]}: ${e.product.name}, ${e.color.name} (${e.color.hex}, LRV ${e.color.lrv}%)`).join('; ');
     const p = this.getPaint();
     return p ? `Vivacril – ${p.product.name} – ${p.color.name} (${p.color.hex}, LRV ${p.color.lrv}%)` : 'Vivacril Teste de Cor';
   }
   _colorName() { const p = this.getPaint(); return p ? safeName(p.color.name) : 'cor'; }
-  _label() { const p = this.getPaint(); return p ? `${p.color.name} – ${p.product.shortName}` : ''; }
+  /** As superfícies, se tiverem tintas diferentes; senão, lista vazia (vale a cor atual). */
+  _distinct() {
+    const list = this.getPaints();
+    return new Set(list.map((e) => e.product.id + e.color.name)).size > 1 ? list : [];
+  }
+  _label() {
+    const list = this._distinct();
+    if (list.length) return list.map((e) => `${SURFACE_LABEL[e.surface]}: ${e.color.name}`).join('  •  ');
+    const p = this.getPaint();
+    return p ? `${p.color.name} – ${p.product.shortName}` : '';
+  }
 
   async _guard(fn) {
     if (this.busy || !this.original) return;
@@ -100,7 +128,7 @@ export class ReviewScreen {
     finally { this.busy = false; }
   }
 
-  async _autoSave(original, painted) {
+  async autoSave(original, painted) {
     // No app (Android/iOS) as duas imagens do mesmo quadro vão direto para a galeria, como no handoff.
     if (!isNative()) return;
     try {
@@ -139,6 +167,7 @@ export class ReviewScreen {
     const text = quoteMessage({
       color: p ? p.color.name : '', line: p ? p.product.name : '',
       surfaces: this.getSurfaces ? this.getSurfaces() : undefined, url: p ? p.product.url : undefined,
+      items: this.getPaints().map((e) => ({ surface: e.surface, color: e.color.name, line: e.product.name, url: e.product.url })),
     });
     const name = `Vivacril_${this.stamp}_ANTES_DEPOIS.jpg`;
     const subject = 'Orçamento – Vivacril Teste de Cor';

@@ -1,7 +1,7 @@
 // Pipeline WebGL2 de uma passada: câmera + máscara + textura -> shader colorimétrico.
-// O GLSL é o MESMO arquivo do app nativo Android (shared/res/raw), validado em GLSL ES 3.00.
+// Três camadas de tinta (parede, teto, piso), cada uma com cor, acabamento e média de luz próprias. O shader de vértice é o do app nativo.
 import VERT from '../../../shared/res/raw/passthrough_vert.glsl?raw';
-import FRAG from '../../../shared/res/raw/wall_paint_frag.glsl?raw';
+import FRAG from './paint.frag.glsl?raw';
 import { cropFor, CompareMode } from '../core/geometry.js';
 import { autoExposure } from '../core/color.js';
 
@@ -29,11 +29,14 @@ void main() {
 }`;
 
 const UNIFORMS = [
-  'uCameraTex', 'uWallMaskTex', 'uFinishPatternTex', 'uRotation', 'uCropScale', 'uCropOffset', 'uFrameAspect',
-  'uMaskTexel', 'uRefine', 'uTargetColorSRGB', 'uTargetLRV', 'uWallMeanLuma', 'uAmbientLightTint',
-  'uAmbientExposure', 'uWhiteCardCorrection', 'uFinishType', 'uPatternStrength', 'uPatternScale',
-  'uCompareMode', 'uSplitX', 'uPaintOpacity',
+  'uCameraTex', 'uWallMaskTex', 'uSharesTex', 'uPat0', 'uPat1', 'uPat2', 'uCropScale', 'uCropOffset', 'uFrameAspect', 'uMaskTexel',
+  'uRefine', 'uMulti', 'uSingle', 'uTarget', 'uLRV', 'uMean', 'uExposure', 'uFinish', 'uStrength', 'uScale',
+  'uAmbientLightTint', 'uWhiteCardCorrection', 'uLocalLight', 'uPatternM', 'uCompareMode', 'uSplitX',
 ];
+export const LAYERS = ['wall', 'ceiling', 'floor'];          // índice da camada no shader
+const LOCAL_LIGHT = 0.6;
+const SCRATCH = 7;                                            // unidade de textura para framebuffers auxiliares
+const IDENTITY = [1, 0, 0, 0, 1, 0, 0, 0, 1];
 
 export class WallRenderer {
   constructor(canvas) {
@@ -45,11 +48,16 @@ export class WallRenderer {
     if (!this.gl) throw new Error('WebGL2 indisponível neste aparelho/navegador.');
 
     // estado desenhado
-    this.params = { rgb: [1, 1, 1], lrv: 0.9, finishType: 0, patternStrength: 0, patternScale: 1, calibration: null };
+    const blank = { rgb: [1, 1, 1], lrv: 0.9, finishType: 0, patternStrength: 0, patternScale: 1, calibration: null };
+    this.layers = LAYERS.map(() => ({ params: blank, mean: [0.3, 0.3, 0.3], pattern: null }));
+    this.activeLayer = 0;                 // a superfície que a pessoa está colorindo
+    this.single = 0;                      // camada usada quando só uma superfície está marcada
+    this.multi = false;
+    this.patternM = IDENTITY;             // prende a textura à cena
+    this.zoom = { s: 1, x: 0.5, y: 0.5 }; // zoom da revisão: escala e centro (0..1 do recorte)
     this.daylight = null;                 // {tint, exposureScale} da luz natural (a calibração tem prioridade)
     this.compareMode = CompareMode.CURTAIN;
     this.splitX = 0.5;
-    this.wallMean = 0.30;
     this.refine = true;
     this.frozen = false;                  // congelado: não aceita quadros novos
     this.dirty = true;
@@ -58,9 +66,9 @@ export class WallRenderer {
     this.maskSize = 512;
     this._camW = 0; this._camH = 0;
     this._pendingMask = null;
-    this._pendingPattern = undefined;     // undefined = nada pendente; null = sem textura
+    this._pendingPatterns = new Set();
+    this._pendingShares = null; this._lastShares = null;
     this._lastMask = null;
-    this._lastPattern = null;
     this._gray = null;                    // recursos da leitura em tons de cinza (criados no primeiro uso)
     this._init();
   }
@@ -81,11 +89,14 @@ export class WallRenderer {
 
     this.camTex = this._texture(0, gl.LINEAR, gl.CLAMP_TO_EDGE);
     this.maskTex = this._texture(1, gl.LINEAR, gl.CLAMP_TO_EDGE);
-    this.patTex = this._texture(2, gl.LINEAR_MIPMAP_LINEAR, gl.REPEAT);
+    this.patTex = LAYERS.map((_, k) => this._texture(2 + k, gl.LINEAR_MIPMAP_LINEAR, gl.REPEAT));
+    this.sharesTex = this._texture(5, gl.LINEAR, gl.CLAMP_TO_EDGE);
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
     gl.activeTexture(gl.TEXTURE1);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, 1, 1, 0, gl.RED, gl.UNSIGNED_BYTE, new Uint8Array([0]));
-    this._setPatternNow(null);
+    gl.activeTexture(gl.TEXTURE5);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG8, 1, 1, 0, gl.RG, gl.UNSIGNED_BYTE, new Uint8Array([0, 0]));
+    for (let k = 0; k < 3; k++) this._setPatternNow(k, this.layers[k].pattern);
     this._camW = 0; this._camH = 0;
     this._gray = null;
   }
@@ -157,19 +168,39 @@ export class WallRenderer {
     this.dirty = true;
   }
 
-  /** Textura de relevo do acabamento (ImageBitmap/canvas) ou null para liso. */
-  setPattern(bitmap) {
-    this._pendingPattern = bitmap;
-    this._lastPattern = bitmap;
+  /** Frações de teto (R) e piso (G) por ponto, no mesmo quadro da máscara; null = só uma superfície (camada `single`). */
+  setShares(bytes, size) {
+    this.multi = !!bytes;
+    if (bytes) this._pendingShares = this._lastShares = { bytes, size };
     this.dirty = true;
   }
 
+  /** Tinta de uma camada (0 parede, 1 teto, 2 piso). */
+  setLayer(k, params) { this.layers[k].params = params; this.dirty = true; }
+
+  /** Cor média (linear) da superfície original de uma camada. */
+  setMean(k, rgb) { this.layers[k].mean = rgb; this.dirty = true; }
+
+  /** Textura de relevo (ImageBitmap/canvas) de uma camada, ou null para liso. */
+  setPattern(k, bitmap) {
+    if (this.layers[k].pattern === bitmap) return;
+    this.layers[k].pattern = bitmap;
+    this._pendingPatterns.add(k);
+    this.dirty = true;
+  }
+
+  /** Parâmetros da camada ativa; atribuir vale para as três (autoteste e testes de tela). */
+  get params() { return this.layers[this.activeLayer].params; }
+  set params(p) { for (const l of this.layers) l.params = p; this.dirty = true; }
+  get wallMean() { const [r, g, b] = this.layers[this.activeLayer].mean; return 0.2126 * r + 0.7152 * g + 0.0722 * b; }
+  set wallMean(v) { for (const l of this.layers) l.mean = [v, v, v]; this.dirty = true; }
+
   invalidate() { this.dirty = true; }
 
-  _setPatternNow(bitmap) {
+  _setPatternNow(k, bitmap) {
     const gl = this.gl;
-    gl.activeTexture(gl.TEXTURE2);
-    gl.bindTexture(gl.TEXTURE_2D, this.patTex);
+    gl.activeTexture(gl.TEXTURE2 + k);
+    gl.bindTexture(gl.TEXTURE_2D, this.patTex[k]);
     if (!bitmap) {
       gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, 1, 1, 0, gl.RED, gl.UNSIGNED_BYTE, new Uint8Array([127]));
@@ -191,11 +222,16 @@ export class WallRenderer {
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, size, size, 0, gl.RED, gl.UNSIGNED_BYTE, bytes);
       this.maskSize = size;
     }
-    if (this._pendingPattern !== undefined) {
-      const p = this._pendingPattern;
-      this._pendingPattern = undefined;
-      this._setPatternNow(p);
+    if (this._pendingShares) {
+      const { bytes, size } = this._pendingShares;
+      this._pendingShares = null;
+      gl.activeTexture(gl.TEXTURE5);
+      gl.bindTexture(gl.TEXTURE_2D, this.sharesTex);
+      gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG8, size, size, 0, gl.RG, gl.UNSIGNED_BYTE, bytes);
     }
+    for (const k of this._pendingPatterns) this._setPatternNow(k, this.layers[k].pattern);
+    this._pendingPatterns.clear();
   }
 
   // ---------------- leitura para o rastreador ----------------
@@ -212,7 +248,7 @@ export class WallRenderer {
     if (!g || g.w !== w || g.h !== h) {
       if (g) { gl.deleteFramebuffer(g.fbo); gl.deleteTexture(g.tex); }
       const tex = gl.createTexture();
-      gl.activeTexture(gl.TEXTURE3);
+      gl.activeTexture(gl.TEXTURE0 + SCRATCH);
       gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
@@ -251,7 +287,10 @@ export class WallRenderer {
   /** Recorte central do quadro na tela atual. */
   viewCrop() {
     const frameAspect = this.frameH ? this.frameW / this.frameH : 1;
-    return cropFor(this.canvas.width / this.canvas.height, frameAspect);
+    const [sx, sy, ox, oy] = cropFor(this.canvas.width / this.canvas.height, frameAspect), z = this.zoom;
+    if (z.s === 1) return [sx, sy, ox, oy];
+    const h = 0.5 / z.s;
+    return [sx / z.s, sy / z.s, ox + (z.x - h) * sx, oy + (z.y - h) * sy];
   }
 
   /** Desenha na tela se algo mudou. Retorna true se desenhou. */
@@ -273,36 +312,37 @@ export class WallRenderer {
 
   /** Desenha no framebuffer [fbo] (null = tela). Tela e captura usam esta mesma função. */
   _draw(fbo, w, h, mode, crop) {
-    const gl = this.gl, L = this.loc, p = this.params;
+    const gl = this.gl, L = this.loc, ly = this.layers;
     gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
     gl.viewport(0, 0, w, h);
     gl.useProgram(this.program);
-    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.camTex);
-    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.maskTex);
-    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, this.patTex);
-    gl.uniform1i(L.uCameraTex, 0); gl.uniform1i(L.uWallMaskTex, 1); gl.uniform1i(L.uFinishPatternTex, 2);
-    gl.uniform1i(L.uRotation, 0);                       // os quadros do navegador já chegam em pé
+    [this.camTex, this.maskTex, ...this.patTex, this.sharesTex].forEach((t, u) => { gl.activeTexture(gl.TEXTURE0 + u); gl.bindTexture(gl.TEXTURE_2D, t); });
+    gl.uniform1i(L.uCameraTex, 0); gl.uniform1i(L.uWallMaskTex, 1); gl.uniform1i(L.uSharesTex, 5);
+    gl.uniform1i(L.uPat0, 2); gl.uniform1i(L.uPat1, 3); gl.uniform1i(L.uPat2, 4);
     gl.uniform2f(L.uCropScale, crop[0], crop[1]);
     gl.uniform2f(L.uCropOffset, crop[2], crop[3]);
     gl.uniform1f(L.uFrameAspect, this.frameW / this.frameH);
     gl.uniform2f(L.uMaskTexel, 1 / this.maskSize, 1 / this.maskSize);
     gl.uniform1i(L.uRefine, this.refine ? 1 : 0);
-    gl.uniform3f(L.uTargetColorSRGB, p.rgb[0], p.rgb[1], p.rgb[2]);
-    gl.uniform1f(L.uTargetLRV, p.lrv);
-    gl.uniform1f(L.uWallMeanLuma, this.wallMean);
-    const cal = p.calibration, dl = this.daylight;
+    gl.uniform1i(L.uMulti, this.multi ? 1 : 0);
+    gl.uniform1i(L.uSingle, this.single);
+    const cal = ly[0].params.calibration, dl = this.daylight;        // a calibração vale para o cômodo todo
     const tint = cal ? cal.ambientTint : dl ? dl.tint : [1, 1, 1];
     const corr = cal ? cal.whiteCorrection : [1, 1, 1];
-    const exposure = cal ? cal.exposure : Math.min(1.3, Math.max(0.6, autoExposure(this.wallMean) * (dl ? dl.exposureScale : 1)));
+    const luma = (m) => 0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2];
+    gl.uniform3fv(L.uTarget, ly.flatMap((l) => l.params.rgb));
+    gl.uniform1fv(L.uLRV, ly.map((l) => l.params.lrv));
+    gl.uniform3fv(L.uMean, ly.flatMap((l) => l.mean));
+    gl.uniform1fv(L.uExposure, ly.map((l) => (cal ? cal.exposure : Math.min(1.3, Math.max(0.6, autoExposure(luma(l.mean)) * (dl ? dl.exposureScale : 1))))));
+    gl.uniform1iv(L.uFinish, ly.map((l) => l.params.finishType));
+    gl.uniform1fv(L.uStrength, ly.map((l) => l.params.patternStrength));
+    gl.uniform1fv(L.uScale, ly.map((l) => l.params.patternScale));
     gl.uniform3f(L.uAmbientLightTint, tint[0], tint[1], tint[2]);
     gl.uniform3f(L.uWhiteCardCorrection, corr[0], corr[1], corr[2]);
-    gl.uniform1f(L.uAmbientExposure, exposure);
-    gl.uniform1i(L.uFinishType, p.finishType);
-    gl.uniform1f(L.uPatternStrength, p.patternStrength);
-    gl.uniform1f(L.uPatternScale, p.patternScale);
+    gl.uniform1f(L.uLocalLight, LOCAL_LIGHT);
+    gl.uniformMatrix3fv(L.uPatternM, true, this.patternM);           // transpose: a matriz vem linha a linha
     gl.uniform1i(L.uCompareMode, mode);
     gl.uniform1f(L.uSplitX, this.splitX);
-    gl.uniform1f(L.uPaintOpacity, 1);
     gl.bindVertexArray(this.vao);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
@@ -331,10 +371,22 @@ export class WallRenderer {
     return this._renderToImageData(CompareMode.PAINTED);
   }
 
-  _renderToImageData(mode) {
+  /** Desenha o quadro congelado com outras tintas (comparação de cores), sem mexer nas atuais. @param layers [{params, pattern}] x3 */
+  captureWith(layers, maxEdge) {
+    const saved = this.layers.map((l) => [l.params, l.pattern]);
+    try {
+      layers.forEach((l, k) => { this.setLayer(k, l.params); this.setPattern(k, l.pattern); });
+      this._flush();
+      return this._renderToImageData(CompareMode.PAINTED, Math.min(1, maxEdge / Math.max(this.frameW, this.frameH)));
+    } finally {
+      saved.forEach(([p, b], k) => { this.setLayer(k, p); this.setPattern(k, b); });
+    }
+  }
+
+  _renderToImageData(mode, scale = 1) {
     const gl = this.gl;
-    const w = this.frameW, h = this.frameH;
-    gl.activeTexture(gl.TEXTURE3);
+    const w = Math.round(this.frameW * scale), h = Math.round(this.frameH * scale);
+    gl.activeTexture(gl.TEXTURE0 + SCRATCH);
     const tex = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
@@ -366,7 +418,7 @@ export class WallRenderer {
     this._grayProg = null;
     this._init();
     this._pendingMask = this._lastMask;
-    this._pendingPattern = this._lastPattern === undefined ? null : this._lastPattern;
+    this._pendingShares = this._lastShares;
     if (frozenFrame) this._uploadFrameNow(frozenFrame, frozenFrame.width, frozenFrame.height);
     else { this.hasFrame = false; }
     this.dirty = true;

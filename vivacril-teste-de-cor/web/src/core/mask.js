@@ -138,6 +138,7 @@ export class MaskPipeline {
     this.excl = new Uint8Array(n);                // exclusões por toque (ao vivo)
     this.selection = null;                        // só uma parede (toque)
     this.seed = null;                             // [u,v] no referencial do estado
+    this.shares = null;                           // {ceil, floor}: que fração do ponto é teto/piso (só com mais de uma superfície)
     this._hasEdits = false; this._hasExcl = false;
     this._prior = new Float32Array(n); this._cov = new Float32Array(n);
     this._aux8 = new Uint8Array(n); this._auxI8 = new Int8Array(n);
@@ -152,7 +153,7 @@ export class MaskPipeline {
   reset() {
     this.hasState = false; this.frameId = -1;
     this.state.fill(0); this.edits.fill(0); this.excl.fill(0);
-    this.selection = null; this.seed = null; this._hasEdits = false; this._hasExcl = false;
+    this.selection = null; this.seed = null; this.shares = null; this._hasEdits = false; this._hasExcl = false;
   }
 
   /**
@@ -160,14 +161,16 @@ export class MaskPipeline {
    * @param obs Float32Array n*n (0..1) no referencial do quadro da observação
    * @param Mso leva coordenadas do quadro da observação às do estado anterior (null = sem estado anterior utilizável)
    * @param lost true se o rastreio se perdeu: o estado antigo não vale, usa só a observação
+   * @param shares {ceil, floor} do mesmo quadro (n*n, 0..1) ou null; copiadas
    * @param keepAux (só com lost) mantém exclusões/seleção/edições acompanhando a cena com Mso; false descarta (cena desconhecida)
    */
-  integrate(obs, Mso, { frameId = this.frameId + 1, lost = false, keepAux = true, up = FUSION_DEFAULTS.up, down = FUSION_DEFAULTS.down } = {}) {
+  integrate(obs, Mso, { frameId = this.frameId + 1, lost = false, keepAux = true, shares = null, up = FUSION_DEFAULTS.up, down = FUSION_DEFAULTS.down } = {}) {
     const n = this.size * this.size, s = this.state;
     if (!this.hasState || !Mso || lost) {
       if (this.hasState && Mso && keepAux) this._warpAux(Mso);      // sem confiança no estado antigo, mas exclusões/edições acompanham a cena
       else this._clearAux();
       s.set(obs);
+      this._fuseShares(shares, null);
       this.hasState = true; this.frameId = frameId;
       if (this.seed) this._recomputeSelection();
       return;
@@ -181,8 +184,24 @@ export class MaskPipeline {
       const p = prior[i];
       s[i] = p + (o < p ? down : up) * (o - p);
     }
+    this._fuseShares(shares, Mso);
     this.frameId = frameId;
     if (this.seed) this._recomputeSelection();
+  }
+
+  /** Teto/piso: mesma fusão no tempo, mas simétrica (nenhum dos lados é "mais seguro"). */
+  _fuseShares(next, M) {
+    if (!next) { this.shares = null; return; }
+    const old = this.shares, out = {};
+    for (const k of ['ceil', 'floor']) {
+      const a = Float32Array.from(next[k]);
+      if (old && M) {
+        warpBilinear(old[k], this.size, M, this._prior, this._cov, true);
+        for (let i = 0; i < a.length; i++) if (this._cov[i] >= 0.5) a[i] = 0.6 * a[i] + 0.4 * this._prior[i];
+      }
+      out[k] = a;
+    }
+    this.shares = out;
   }
 
   _clearAux() {
@@ -194,6 +213,7 @@ export class MaskPipeline {
     if (!this.hasState) { this.frameId = frameId; return; }
     warpBilinear(this.state, this.size, Mns, this._prior, this._cov, true);
     for (let i = 0; i < this._prior.length; i++) this.state[i] = this._cov[i] < 0.5 ? 0 : this._prior[i];
+    if (this.shares) for (const k of ['ceil', 'floor']) { warpBilinear(this.shares[k], this.size, Mns, this._prior, this._cov, true); this.shares[k].set(this._prior); }
     this._warpAux(Mns);
     this.frameId = frameId;
   }
@@ -306,6 +326,39 @@ export class MaskPipeline {
     return erode > 0 ? erodeU8(out, n, erode, this._tmp, this._er) : out;
   }
 
+  /** Frações de teto e piso (RG, 2 bytes por ponto) vistas do quadro atual; null se só há uma superfície. */
+  renderShares(M) {
+    if (!this.shares || !this.hasState) return null;
+    const N = this.size * this.size, out = this._rg || (this._rg = new Uint8Array(2 * N));
+    ['ceil', 'floor'].forEach((k, c) => {
+      warpBilinear(this.shares[k], this.size, M, this._prior, this._cov, true);
+      for (let i = 0; i < N; i++) out[2 * i + c] = this._prior[i] * 255 + 0.5;
+    });
+    return out;
+  }
+
+  /**
+   * Recebe a máscara em alta definição da foto (still.js) e traz junto o que a pessoa já fez na máscara provisória `from`:
+   * exclusões, pincel e parede escolhida.
+   */
+  adoptStill({ state, ceil, floor }, from = null) {
+    const n = this.size;
+    this.reset();
+    this.state.set(state);
+    if (ceil || floor) this.shares = { ceil: ceil || new Float32Array(n * n), floor: floor || new Float32Array(n * n) };
+    this.hasState = true; this.frameId = 0;
+    if (!from) return;
+    if (from._hasExcl || from._hasEdits) {
+      const m = from.size;
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+        const j = Math.floor((y * m) / n) * m + Math.floor((x * m) / n);
+        this.excl[y * n + x] = from.excl[j]; this.edits[y * n + x] = from.edits[j];
+      }
+      this._hasExcl = from._hasExcl; this._hasEdits = from._hasEdits;
+    }
+    if (from.seed) this.selectAt(from.seed[0], from.seed[1]);
+  }
+
   /** Máscara final como números 0..1 no referencial do estado (sem erosão): revisão, testes. */
   finalMask() {
     const n = this.size, id = new Float64Array([1, 0, 0, 0, 1, 0, 0, 0, 1]);
@@ -322,29 +375,55 @@ export class MaskPipeline {
   }
 }
 
-/** Média da luminância linear da parede (para o sombreamento) com suavização no tempo. */
+/** Média da luminância e da cor lineares da superfície (referência do sombreamento e da luz) com suavização no tempo. */
 export class LightingEstimator {
   constructor() {
     this.wallMeanLuma = 0.30;
+    this.meanRGB = [0.30, 0.30, 0.30];
     this.primed = false;
   }
 
-  /** @param rgba pixels R x R RGBA (miniatura do quadro); @param mask máscara 0..1 de n x n (n pode diferir de R). */
-  update(rgba, mask, maskSize = Math.round(Math.sqrt(mask.length))) {
+  /**
+   * @param rgba pixels R x R RGBA (miniatura do quadro); @param mask máscara 0..1 de n x n (n pode diferir de R)
+   * @param pick (i) => boolean: só os pontos desta superfície
+   */
+  update(rgba, mask, maskSize = Math.round(Math.sqrt(mask.length)), pick = null) {
     const R = Math.round(Math.sqrt(rgba.length / 4)), n = maskSize, k = R / n;
-    let sum = 0, cnt = 0;
-    for (let y = 0; y < n; y += 2) {
-      for (let x = 0; x < n; x += 2) {
-        if (mask[y * n + x] > 0.6) {
+    let sr = 0, sg = 0, sb = 0, cnt = 0;
+    const step = Math.max(2, Math.round(n / 64));
+    for (let y = 0; y < n; y += step) {
+      for (let x = 0; x < n; x += step) {
+        if (mask[y * n + x] > 0.6 && (!pick || pick(y * n + x))) {
           const o = (Math.floor(y * k) * R + Math.floor(x * k)) * 4;
-          sum += lumaLinear(SRGB_TO_LINEAR[rgba[o]], SRGB_TO_LINEAR[rgba[o + 1]], SRGB_TO_LINEAR[rgba[o + 2]]);
+          sr += SRGB_TO_LINEAR[rgba[o]]; sg += SRGB_TO_LINEAR[rgba[o + 1]]; sb += SRGB_TO_LINEAR[rgba[o + 2]];
           cnt++;
         }
       }
     }
     if (cnt < 100) return;                     // parede quase ausente: mantém o último valor
-    const m = sum / cnt;
-    this.wallMeanLuma = this.primed ? 0.85 * this.wallMeanLuma + 0.15 * m : m;
+    const m = [sr / cnt, sg / cnt, sb / cnt], t = this.primed ? 0.15 : 1;
+    this.meanRGB = this.meanRGB.map((v, i) => (1 - t) * v + t * m[i]);
+    this.wallMeanLuma = lumaLinear(...this.meanRGB);
     this.primed = true;
   }
+}
+
+/** Uma média de luz por superfície (parede, teto, piso): o teto costuma ser bem mais claro ou escuro que a parede. */
+export class SurfaceLighting {
+  constructor() { this.all = new LightingEstimator(); this.each = [0, 1, 2].map(() => new LightingEstimator()); }
+
+  get wallMeanLuma() { return this.all.wallMeanLuma; }
+  get primed() { return this.all.primed; }
+
+  /** @param shares {ceil, floor} do mesmo quadro que `obs`, ou null (só uma superfície) */
+  update(rgba, obs, n, shares) {
+    this.all.update(rgba, obs, n);
+    if (!shares) return;
+    const { ceil, floor } = shares;
+    const pick = [(i) => ceil[i] < 0.3 && floor[i] < 0.3, (i) => ceil[i] > 0.7, (i) => floor[i] > 0.7];
+    this.each.forEach((e, k) => e.update(rgba, obs, n, pick[k]));
+  }
+
+  /** Média da camada k; se a superfície ainda não apareceu o bastante, vale a média geral. */
+  mean(k, multi) { return multi && this.each[k].primed ? this.each[k].meanRGB : this.all.meanRGB; }
 }

@@ -38,20 +38,28 @@
       </div>
       <div id="sunInfo" class="info" hidden></div>
       <div id="reviewBar" class="bar" hidden>
-        <button id="btnBack" class="pill" type="button">‹ Voltar</button>
-        <span class="spacer"></span>
-        <button id="btnFullReview" class="pill ico" type="button" aria-label="Tela cheia">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span>Tela cheia</span>
+        <button id="btnBack" class="pill ico round" type="button" aria-label="Voltar" title="Voltar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
+        <span class="spacer"></span>
+        <button id="btnSurfReview" class="pill" type="button">Superfícies</button>
         <button id="btnBrush" class="pill" type="button">Pincel</button>
+        <button id="btnFullReview" class="pill ico round" type="button" aria-label="Tela cheia" title="Tela cheia">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
       </div>
+      </div>
+      <div id="chipsTop">
+        <div id="refining" class="tag" role="status" hidden><i></i>Ajustando as bordas…</div>
+        <button id="btnOneWall" class="pill" type="button" hidden>Todas as paredes</button>
+        <button id="btnZoomOut" class="pill" type="button" hidden>Tirar zoom</button>
       </div>
       <div id="banner" role="status" hidden></div>
     </div>
 
     <div id="bottom">
       <div id="selector">
+        <div id="surfTabs" role="tablist" aria-label="Superfície que recebe a cor" hidden></div>
         <div id="colorBar">
           <div id="colorLabel"><div id="colorName" class="nm"></div><div id="colorMeta" class="mt"></div></div>
           <button id="btnFav" class="pill ico round" type="button" aria-label="Guardar nas favoritas" aria-pressed="false" title="Guardar nas favoritas">
@@ -68,7 +76,7 @@
         <div id="chips" class="row scroll"></div>
       </div>
       <div id="liveActions" class="actions">
-        <button id="btnPhoto" class="pill small" type="button">Abrir foto</button>
+        <button id="btnPhoto" class="pill small" type="button">Fotos</button>
         <button id="shutter" type="button" aria-label="Tirar foto"></button>
         <button id="btnFull" class="pill small ico" type="button" aria-label="Tela cheia">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -82,13 +90,9 @@
           <button id="btnBrushSize" class="pill" type="button">Pincel M</button>
         </div>
         <div class="row center">
-          <button id="btnSaveColor" class="pill" type="button">Salvar nova cor</button>
-          <button id="btnSaveMontage" class="pill" type="button">Salvar Antes/Depois</button>
-        </div>
-        <div class="row center">
-          <button id="btnWhatsApp" class="pill wa grow" type="button">Orçamento no WhatsApp</button>
-          <button id="btnEmail" class="pill" type="button">E-mail</button>
-          <button id="btnShare" class="pill" type="button">Enviar…</button>
+          <button id="btnCompare" class="pill" type="button">Comparar</button>
+          <button id="btnSave" class="pill" type="button">Salvar</button>
+          <button id="btnWhatsApp" class="pill wa grow" type="button" aria-label="Orçamento no WhatsApp">Pedir orçamento</button>
         </div>
       </div>
     </div>
@@ -98,14 +102,36 @@
       <span>Sair</span>
     </button>
 
+    <div id="compare" hidden></div>
+
     <div id="start" class="screen">
-      <img class="logo" src="./icons/icon-192.png" width="96" height="96" alt="" />
-      <h1>Vivacril Teste de Cor</h1>
-      <p>Aponte a câmera para a parede e veja, ao vivo, como a tinta ou a textura Vivacril vai ficar. As imagens são processadas no próprio aparelho.</p>
+      <div id="hero" aria-hidden="true">
+        <svg viewBox="0 -70 390 370" preserveAspectRatio="xMidYMax meet">
+          <defs>
+            <linearGradient id="hg" x1="0" x2="1" y1="0" y2=".5"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+          </defs>
+          <rect x="-800" y="-400" width="1990" height="628" fill="#e9e6df"/>
+          <rect id="heroPaint" x="195" y="-400" width="1000" height="628"/>
+          <rect x="-800" y="-400" width="1990" height="628" fill="url(#hg)"/>
+          <rect x="-800" y="228" width="1990" height="72" fill="#b99c7a"/><path d="M-800 252h1990M-800 278h1990M70 228v24M230 228v24M150 252v26M318 252v26" stroke="#a78a68" stroke-width="1.5"/>
+          <rect x="-800" y="220" width="1990" height="9" fill="#fbfaf7"/>
+          <g><rect x="42" y="56" width="70" height="92" fill="#fff"/><rect x="49" y="63" width="56" height="78" fill="#dfe4e6"/><path d="M49 126l19-25 13 15 9-10 15 20v15H49z" fill="#9fb0b3"/><circle cx="89" cy="82" r="8" fill="#fff"/></g>
+          <ellipse cx="205" cy="250" rx="150" ry="9" fill="#000" opacity=".13"/>
+          <g><rect x="80" y="160" width="230" height="62" rx="20" fill="#5d666b"/><rect x="66" y="186" width="258" height="52" rx="17" fill="#6d777c"/><path d="M195 190v32" stroke="#5d666b" stroke-width="2"/><rect x="84" y="236" width="8" height="14" fill="#3f3a35"/><rect x="298" y="236" width="8" height="14" fill="#3f3a35"/><rect x="100" y="166" width="46" height="40" rx="9" fill="#f3f0ea" transform="rotate(-7 123 186)"/></g>
+          <g><path d="M350 250V118" stroke="#3f3a35" stroke-width="4"/><path d="M328 122l9-38h26l9 38z" fill="#fff6e2"/><rect x="334" y="247" width="32" height="5" rx="2" fill="#3f3a35"/></g>
+          <path d="M195-400v700" stroke="#fff" stroke-width="3"/><circle cx="195" cy="112" r="17" fill="#fff"/><path d="M190 106l-6 6 6 6zM200 106l6 6-6 6z" fill="#18181b"/>
+        </svg>
+        <div id="heroName"></div>
+      </div>
+      <div class="intro">
+      <h1><img class="logo" src="./icons/icon-192.png" width="44" height="44" alt="" />Vivacril Teste de Cor</h1>
+      <p>Aponte a câmera e veja a parede pintada na hora. As imagens ficam só no seu aparelho.</p>
       <button id="btnStart" class="pill primary big" type="button">Começar</button>
       <button id="btnOpenPhoto" class="pill secondary" type="button">Usar uma foto da galeria</button>
+      <div id="startTests" hidden></div>
       <p id="startMsg" class="msg" hidden></p>
       <p id="loadMsg" class="small">Carregando o modelo de parede…</p>
+      </div>
     </div>
 
     <div id="modalRoot"></div>

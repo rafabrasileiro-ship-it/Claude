@@ -766,6 +766,7 @@ const near = (a, b, eps, msg) => { if (Math.abs(a - b) > eps) throw new Error(`$
 
   console.log('\n[7] Exportar');
   const dl = async (selector) => {
+    await pg.click('#btnSave');                                          // "Salvar ou enviar"
     const [d] = await Promise.all([pg.waitForEvent('download', { timeout: 15000 }), pg.click(selector)]);
     const f = `${OUT}/${d.suggestedFilename()}`;
     await d.saveAs(f);

@@ -6,7 +6,7 @@ const HOLD_MS = 350;
 const SLOP_PX = 10;
 
 export class GestureLayer {
-  /** @param handlers {onSplit(x), onTap(nx,ny), onHold(active), onBrush(nx,ny), onStroke(nx,ny,first)} */
+  /** @param handlers {onSplit(x), onTap(nx,ny), onHold(active), onBrush(nx,ny), onStroke(nx,ny,first), onZoom(fator, nx, ny, dx, dy)} */
   constructor(el, curtainEl, handlers) {
     this.el = el; this.curtainEl = curtainEl; this.handlers = handlers;
     this.curtainVisible = true;
@@ -14,8 +14,17 @@ export class GestureLayer {
     this.brushActive = false;
     this.strokeActive = false;          // arrastar desenha um traço (exclusão de objeto); toque curto continua sendo "toque"
     this._split = 0.5;                  // 0 = tudo pintado, 1 = tudo original
+    this.zoomActive = false;            // dois dedos (ou a roda do mouse) dão zoom: só na revisão
+    this._pts = new Map();              // dedos na tela
+    this._pinch = null;
     this._down = null;
     this._timer = null;
+    el.addEventListener('wheel', (e) => {
+      if (!this.zoomActive) return;
+      e.preventDefault();
+      const { nx, ny } = this._norm(e);
+      this.handlers.onZoom?.(Math.exp(-e.deltaY * 0.002), nx, ny, 0, 0);
+    }, { passive: false });
     el.addEventListener('pointerdown', (e) => this._onDown(e));
     el.addEventListener('pointermove', (e) => this._onMove(e));
     el.addEventListener('pointerup', (e) => this._onUp(e));
@@ -45,14 +54,26 @@ export class GestureLayer {
     return { nx: Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), ny: Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)), r };
   }
 
+  _pinchState(r) {
+    const [a, b] = [...this._pts.values()];
+    return { d: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)), nx: ((a.x + b.x) / 2 - r.left) / r.width, ny: ((a.y + b.y) / 2 - r.top) / r.height };
+  }
+
   _onDown(e) {
     const { nx, ny, r } = this._norm(e);
     this.el.setPointerCapture?.(e.pointerId);
+    this._pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (this.zoomActive && this._pts.size === 2) {           // segundo dedo: vira zoom, o que o primeiro começou é cancelado
+      this._cancelDown();
+      this._pinch = this._pinchState(r);
+      return;
+    }
+    if (this._pts.size > 1) return;
     const grab = this.curtainVisible && !this.brushActive ? grabOffset(e.clientX - r.left, this._split, r.width) : null;
     const dragging = grab !== null;
     this._down = { x: e.clientX, y: e.clientY, sx: nx, sy: ny, moved: false, holding: false, dragging, grab: grab || 0, stroking: false };
-    if (this.brushActive) this.handlers.onBrush?.(nx, ny);
-    else if (this.holdToCompare && !dragging) {
+    if (this.brushActive && !this.zoomActive) this.handlers.onBrush?.(nx, ny);
+    else if (this.holdToCompare && !dragging && !this.brushActive) {
       this._timer = setTimeout(() => {
         if (this._down && !this._down.moved) { this._down.holding = true; this.handlers.onHold?.(true); }
       }, HOLD_MS);
@@ -60,6 +81,14 @@ export class GestureLayer {
   }
 
   _onMove(e) {
+    if (this._pts.has(e.pointerId)) this._pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (this._pinch) {
+      if (this._pts.size < 2) return;
+      const p = this._pinch, q = this._pinchState(this.el.getBoundingClientRect());
+      this.handlers.onZoom?.(q.d / p.d, p.nx, p.ny, q.nx - p.nx, q.ny - p.ny);
+      this._pinch = q;
+      return;
+    }
     const d = this._down;
     if (!d) return;
     const { nx, ny, r } = this._norm(e);
@@ -71,21 +100,32 @@ export class GestureLayer {
       }
       return;
     }
-    if (this.brushActive) this.handlers.onBrush?.(nx, ny);
-    else if (d.dragging) { this.splitX = dragSplit(e.clientX - r.left, d.grab, r.width); this.handlers.onSplit?.(this._split); }
+    if (this.brushActive) {
+      if (!d.brushed) { d.brushed = true; this.handlers.onBrush?.(d.sx, d.sy); }   // com zoom, o traço só começa ao mexer: dois dedos não mancham a foto
+      this.handlers.onBrush?.(nx, ny);
+    } else if (d.dragging) { this.splitX = dragSplit(e.clientX - r.left, d.grab, r.width); this.handlers.onSplit?.(this._split); }
   }
 
   _onUp(e) {
+    this._pts.delete(e.pointerId);
+    if (this._pinch) { if (!this._pts.size) this._pinch = null; return; }
     const d = this._down;
     if (!d) return;
     clearTimeout(this._timer);
     const { nx, ny } = this._norm(e);
     if (d.holding) this.handlers.onHold?.(false);
+    else if (this.brushActive && this.zoomActive && !d.brushed) this.handlers.onBrush?.(nx, ny);   // toque curto: um ponto
     else if (!d.moved && !d.dragging && !this.brushActive) this.handlers.onTap?.(nx, ny);
     this._down = null;
   }
 
-  _onCancel() {
+  _onCancel(e) {
+    this._pts.delete(e.pointerId);
+    if (!this._pts.size) this._pinch = null;
+    this._cancelDown();
+  }
+
+  _cancelDown() {
     clearTimeout(this._timer);
     if (this._down && this._down.holding) this.handlers.onHold?.(false);
     this._down = null;

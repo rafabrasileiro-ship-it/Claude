@@ -48,6 +48,14 @@ export class PaintSelector {
     this._select(line.product, line.color, { view: { kind: 'line', product: line.product }, user: true, reveal: true });
   }
 
+  /** Mostra uma tinta que já está em uso (outra superfície, teste reaberto): não é uma escolha nova. */
+  display(product, color) {
+    this.product = product; this.color = color;
+    this.view = { kind: 'line', product };
+    this._renderStrip();
+    this._mark({ reveal: true });
+  }
+
   /** "Recentes" / "Favoritas": só muda o que a faixa mostra (a cor continua a mesma até a pessoa tocar numa bolinha). */
   showView(kind) {
     this.view = { kind };

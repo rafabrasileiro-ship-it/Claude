@@ -109,6 +109,16 @@ export class ThumbMaker {
     this.ctx.drawImage(source, 0, 0, this.size, this.size);
     return this.ctx.getImageData(0, 0, this.size, this.size).data;
   }
+
+  /** Um pedaço do quadro esticado para size x size, espelhado ou não (leituras da foto em alta definição, still.js). */
+  captureView(source, w, h, view) {
+    const S = this.size, c = this.ctx;
+    c.save();
+    if (view.flip) { c.translate(S, 0); c.scale(-1, 1); }
+    c.drawImage(source, view.x * w, view.y * h, view.w * w, view.h * h, 0, 0, S, S);
+    c.restore();
+    return c.getImageData(0, 0, S, S).data;
+  }
 }
 
 /** Média LINEAR RGB de uma janela (raio em px do quadro) em torno de (nx,ny) 0..1: calibração com folha branca. */

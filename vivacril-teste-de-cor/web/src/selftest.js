@@ -1,7 +1,8 @@
 // Autoteste embutido (só entra em builds com VITE_SELFTEST=1). Roda no próprio ambiente alvo (Chromium, WKWebView do
 // simulador iOS, Android WebView) e responde: WebGL2 ok? Worker + modelo ok e idênticos ao Python? A pintura funciona?
 import { CompareMode } from './core/geometry.js';
-import { LightingEstimator } from './core/mask.js';
+import { LightingEstimator, MaskPipeline } from './core/mask.js';
+import { VIEWS } from './core/still.js';
 import { GRID, NUM_CLASSES, CLASS, softmaxLogits } from './core/surfaces.js';
 import { LOGIT_SCALE, LOGIT_ZERO } from './ml/engine.js';
 import { loadPhoto } from './camera/photo.js';
@@ -108,12 +109,22 @@ export async function runSelfTest({ renderer, segmenter, thumb, live }) {
       const wallDelta = inN ? inSum / inN : 0, otherDelta = outN ? outSum / outN : 0;
       if (!(wallDelta > 25)) throw new Error(`a parede não mudou de cor (Δ=${wallDelta.toFixed(1)})`);
       if (!(otherDelta < 3)) throw new Error(`a tinta vazou para fora da parede (Δ=${otherDelta.toFixed(1)})`);
+      // leitura em alta definição da mesma foto (6 leituras do modelo + ajuste da borda)
+      const t1 = performance.now();
+      const r = await segmenter.refineStill(VIEWS.map((v) => thumb.captureView(canvas, width, height, v)), { wall: true });
+      const still = new MaskPipeline(r.size);
+      still.adoptStill(r);
+      const hd = still.render([1, 0, 0, 0, 1, 0, 0, 0, 1]), refineMs = Math.round(performance.now() - t1);
+      const frac = (a, t) => { let n = 0; for (const v of a) if (v > t) n++; return n / a.length; };
+      const wallQuick = frac(mask, 0.5), wallHd = frac(hd, 127);
+      if (!(Math.abs(wallHd - wallQuick) < 0.12 && wallHd > 0.05)) throw new Error(`alta definição discrepante: ${wallQuick.toFixed(3)} -> ${wallHd.toFixed(3)}`);
+      renderer.setMask(hd, r.size);
       // deixa o resultado visível na tela (cortina Antes | Depois)
       renderer.compareMode = CompareMode.CURTAIN;
       renderer.splitX = 0.5;
       renderer.render(true);
       show($('start'), false);
-      return { wallDelta: +wallDelta.toFixed(1), outsideDelta: +otherDelta.toFixed(2), frame: `${o.width}x${o.height}` };
+      return { refineMs, wallQuick: +wallQuick.toFixed(3), wallHd: +wallHd.toFixed(3), wallDelta: +wallDelta.toFixed(1), outsideDelta: +otherDelta.toFixed(2), frame: `${o.width}x${o.height}` };
     });
     out.ok = true;
   } catch (_) { /* detalhes já em out.steps */ }

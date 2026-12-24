@@ -5,6 +5,11 @@ piso, ou o teto — você escolhe) é pintada, com sombras e textura preservadas
 mesmo quadro, luz natural pelo sol (data + hora + localização + giroscópio) e orçamento direto pelo WhatsApp
 (16) 99301-8137 ou por e-mail.
 
+**Novidades da v3.0:** a foto é relida em **alta definição** (bordas mais fiéis); **uma cor para cada superfície** (parede, teto e
+piso); **Comparar** até 4 cores na mesma foto; **Meus testes** guardados no aparelho para reabrir depois; **zoom** com dois
+dedos; texturas com relevo que **ficam presas à parede** quando a câmera anda; objetos pretos (TV, luminária) deixam de receber
+tinta; tela inicial nova. Detalhes em "[Novidades da v3.0](#novidades-da-v30-em-detalhe)".
+
 **Novidades da v2.3 (escolher a cor ficou mais rápido):** as cores que você usou ficam em **Recentes**; a **★** guarda as
 **Favoritas** (no aparelho, de qualquer linha); **Todas as cores** mostra as 118 cores do catálogo por tom, com busca por nome
 ou linha; o **conta-gotas** responde "qual cor Vivacril se parece com esta?" para qualquer ponto da imagem (3 opções, um toque
@@ -30,25 +35,53 @@ parede mesmo com a mão tremendo** (rastreio de movimento + compensação do atr
 
 | Versão | Pasta | Como obter | Estado |
 |---|---|---|---|
-| **Android (APK)** | `android/` (Capacitor) | `dist/vivacril-teste-de-cor-v2.3.apk` | compilado e inspecionado aqui |
-| **iPhone (IPA)** | `ios/` (Capacitor + Xcode) | `dist/vivacril-teste-de-cor-2.3-sem-assinatura.ipa` (compilado pela CI "Vivacril Teste de Cor (iOS)") | compilado (Xcode 26.6) e **executado no Simulador do iOS**: autoteste OK (`dist/ios-simulador-autoteste-2.3.jpg`) |
+| **Android (APK)** | `android/` (Capacitor) | `dist/vivacril-teste-de-cor-v3.0.apk` | compilado e inspecionado aqui |
+| **iPhone (IPA)** | `ios/` (Capacitor + Xcode) | `dist/vivacril-teste-de-cor-3.0-sem-assinatura.ipa` (compilado pela CI "Vivacril Teste de Cor (iOS)") | compilado (Xcode 26.6) e **executado no Simulador do iOS**: autoteste OK (`dist/ios-simulador-autoteste-2.3.jpg`) |
 | **PWA (iPhone/Android, sem loja)** | `web/` | hospedar `dist-web/` em HTTPS e "Adicionar à Tela de Início" | testado no Chromium |
 | Android nativo (Kotlin) | `nativo-android/` | `dist/vivacril-teste-de-cor-v1.2.apk` | versão anterior, **não alterada** (ver abaixo) |
 
-As versões anteriores (2.0, 2.1 e 2.2: `dist/vivacril-teste-de-cor-v2.0.apk`, `...-v2.1.apk`, `...-v2.2.apk` e os
-`...-2.0-sem-assinatura.ipa`, `...-2.1-sem-assinatura.ipa` e `...-2.2-sem-assinatura.ipa`) continuam na pasta `dist/`.
+As versões anteriores (2.0 a 2.3: `...-v2.X.apk` e `...-2.X-sem-assinatura.ipa`) continuam na pasta `dist/`.
 
 ### Como instalar no iPhone (escolha uma)
 1. **PWA (mais simples, sem Mac nem conta Apple):** publique a pasta `dist-web/` (gerada por `npm run build`) em qualquer
    hospedagem HTTPS; no iPhone abra no **Safari** → Compartilhar → **Adicionar à Tela de Início**. A câmera, a localização
    e os sensores pedem permissão na primeira vez. Salvar na galeria abre a folha de compartilhar ("Salvar Imagem").
-2. **IPA sem assinatura (sideload):** use `dist/vivacril-teste-de-cor-2.3-sem-assinatura.ipa` (ou o artefato da CI) e instale com
+2. **IPA sem assinatura (sideload):** use `dist/vivacril-teste-de-cor-3.0-sem-assinatura.ipa` (ou o artefato da CI) e instale com
    AltStore ou Sideloadly (assinam com o seu Apple ID; conta gratuita vale 7 dias). No iOS 16+ ative antes o **Modo de
    Desenvolvedor** (Ajustes → Privacidade e Segurança) e, depois de instalar, confie no seu perfil em Ajustes → Geral →
    Gerenciamento de VPN e Dispositivo.
 3. **Xcode (com um Mac):** `npm ci && npm run build && npx cap sync ios && cd ios/App && pod install`, abra
    `ios/App/App.xcworkspace`, escolha o seu *Team* em Signing & Capabilities e rode no iPhone. Para a App Store/TestFlight
    é preciso o Apple Developer Program (US$ 99/ano).
+
+## Novidades da v3.0 em detalhe
+- **Foto em alta definição:** ao tirar ou abrir uma foto, a pintura aparece na hora com a máscara rápida e, em seguida ("Ajustando
+  as bordas…"), o modelo lê a foto 6 vezes (inteira, espelhada e 4 recortes) e um filtro guiado ajusta a borda numa máscara de
+  512x512 (`core/still.js`, no Worker). Retoques feitos enquanto isso são mantidos. A máscara **ao vivo não mudou**.
+- **Uma cor por superfície:** com mais de uma superfície marcada aparecem abas (Parede | Teto | Piso); a cor escolhida vale para a
+  aba acesa. O orçamento lista a cor de cada uma.
+- **Comparar:** 4 cores na mesma foto (a atual, as suas favoritas/recentes e vizinhas de tom). "Trocar" muda uma delas, tocar na
+  imagem fica com a cor, e a montagem com os nomes pode ser salva ou enviada.
+- **Meus testes:** a foto, a máscara, os retoques e as cores ficam no aparelho (IndexedDB, os 24 mais recentes) e reabrem pela tela
+  inicial ou por **Fotos**. Nada sai do aparelho; limpar os dados do app (ou do site, no PWA) apaga os testes.
+- **Zoom** com dois dedos (até 6x) na revisão, para retocar cantos com o pincel. **Salvar** reúne antes e depois, só a pintada,
+  enviar para outro app e e-mail.
+- **Realismo:** a textura acompanha a cena em vez de ficar colada na tela, o relevo recebe luz, e a variação quente/fria da luz do
+  cômodo é preservada. O que é muito mais escuro que a superfície (menos de ~6% da luz média dela) não recebe tinta: em 141
+  interiores do ADE20K a regra tira cerca de 6% da tinta errada e custa menos de 2% da parede certa.
+
+Máscara da foto contra anotação humana, 141 interiores do ADE20K (1 em cada 4 dos 561), sem contar a regra dos objetos escuros:
+
+| | v2.3 (com o ajuste de borda da GPU) | v3.0 |
+|---|---|---|
+| IoU da parede | 69,2% | **69,8%** |
+| Precisão (do que foi pintado, quanto é parede) | 82,6% | **84,5%** |
+| Cobertura (da parede, quanto foi pintado) | **81,0%** | 80,1% |
+| Objetos pintados por engano | 4,3% | **4,0%** |
+| Qualidade da borda | 74,8% | **76,4%** |
+
+É uma melhora modesta e medida: o modelo é o mesmo, e em fotos difíceis ainda sobra tinta em cortinas ou móveis (use o pincel).
+O tempo das 6 leituras num celular real não foi medido.
 
 ## Tela dividida, tela cheia e divisória
 - **Abre dividido, como antes:** a câmera aparece cortada ao meio — à esquerda a parede **original**, à direita **pintada** —
@@ -107,7 +140,7 @@ getUserMedia (câmera traseira) ──► <video> ──► WallRenderer (WebGL2
               ► Observer (soma só as superfícies marcadas e VETA os objetos) ► MaskPipeline (leva ao quadro certo, funde no tempo)
 captureDual(): um único passo na GPU renderiza ORIGINAL e PINTADA do MESMO quadro/máscara (zero drift)
 ```
-- **O mesmo GLSL, catálogo e texturas do app nativo** vivem em `shared/` (o Kotlin e o web leem os mesmos arquivos). O web
+- **Catálogo, texturas e o vertex shader do app nativo** vivem em `shared/` (desde a v3.0 o fragment shader do web é próprio: `web/src/gl/paint.frag.glsl`) (o Kotlin e o web leem os mesmos arquivos). O web
   usa o **mesmo modelo** (DeepLabV3+ MobileNetEdgeTPUv2-XS, ADE20K, 32 classes) com o grafo cortado nos logits
   (`wall_segmenter_ade20k_logits_int8.tflite`); o app nativo Kotlin segue com o arquivo original.
 - **Luz natural:** posição do sol (NOAA) + declinação magnética (World Magnetic Model 2025) + rumo da câmera pelos sensores
@@ -222,7 +255,9 @@ objeto, Tela cheia, a divisória, favoritas/recentes, "Todas as cores", conta-go
 `web/e2e/shake.cjs` (mão tremendo: 13 verificações; com `SCENES=cenas.json` mede várias fotos com anotação humana).
 
 ## Como foi verificado (e o que NÃO foi)
-**Verificado:** 136 testes unitários; 70 verificações ponta a ponta no Chromium (câmera falsa com foto de quarto: iniciar,
+**Verificado (v3.0):** 152 testes unitários; 18 verificações das novidades (`web/e2e/v3.cjs`: alta definição mantendo o retoque, cor por
+superfície medida nos pixels, comparar, pinça com toque simulado, pincel com zoom, guardar/reabrir após recarregar a página); 70
+verificações ponta a ponta no Chromium (câmera falsa com foto de quarto: iniciar,
 máscara em tempo real, modos, toque na parede, **escolha de superfícies, Excluir objeto (toque e arrasto)**, calibração,
 luz natural com GPS/sensores simulados, captura dupla sem deriva, pincel, salvar com EXIF conferido no PIL, WhatsApp com o
 texto novo, foto da galeria, perda de contexto WebGL, PWA, **estrela e `localStorage`, Recentes/Favoritas, "Todas as cores"
@@ -243,7 +278,8 @@ com o mesmo resultado (Δ da parede 35,6, fora dela 0,52); a demora da v2.2 não
 PWA) e passou. O IPA em `dist/` tem o mesmo conteúdo web do build testado (conferido arquivo a arquivo, mais os dois stubs
 vazios do Capacitor).
 
-**Não verificado (precisa de aparelho real):** a **precisão do conta-gotas com câmera e luz reais** (os testes usam fotos e cores
+**Não verificado (precisa de aparelho real):** o **tempo das 6 leituras da foto num celular** e a **fidelidade das cores e do relevo
+contra a parede de verdade**; a **precisão do conta-gotas com câmera e luz reais** (os testes usam fotos e cores
 exatas; o resultado é sempre "mais parecida", nunca "igual"); os **limiares das dicas** (pouca luz, luz demais, tremor, sem
 parede) — foram medidos só com imagens e sinais sintéticos e podem pedir ajuste em aparelhos reais; **"Ver produto no site" abrindo
 o navegador no Android/iPhone** (o teste confere o endereço passado a `window.open`; o Capacitor encaminha endereços externos para

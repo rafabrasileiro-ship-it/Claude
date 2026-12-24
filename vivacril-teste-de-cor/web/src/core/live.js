@@ -5,7 +5,7 @@
 //   begin() -> anota o id do quadro que vai para o modelo;  ...atraso do modelo...;  onProbs(id, probs) -> funde a nova
 //   observação ao estado levando-a do quadro `id` ao referencial do estado;  render() -> máscara vista do quadro ATUAL.
 import { MotionTracker } from './motion.js';
-import { MotionLog, apply, identity } from './transform.js';
+import { MotionLog, apply, identity, isFinite3, mul } from './transform.js';
 import { MaskPipeline } from './mask.js';
 import { Observer, OBS_DEFAULTS } from './surfaces.js';
 
@@ -31,12 +31,14 @@ export class LiveSegmentation {
     this.shake = 0;                          // 0..1: movimento recente da câmera medido pelo rastreador
     this.integrations = 0;
     this._M = new Float64Array(9);
+    this._scene = null; this._sceneId = -1;  // pose acumulada da textura e o quadro em que ela vale
   }
 
   reset() {
     this.tracker.reset(); this.log.reset(); this.pipe.reset();
     this._lost.fill(0);
     this.probs = null; this.probsFrame = -1; this.lastTrack = null; this.busy = false; this.shake = 0; this.integrations = 0;
+    this._scene = null; this._sceneId = -1;
   }
 
   /** Id do quadro atual (aumenta a cada onFrame). */
@@ -83,7 +85,7 @@ export class LiveSegmentation {
     this.probs.set(probs);
     this.probsFrame = frameId;
     const obs = this.observer.observe(this.probs, this.enabled, this.params);
-    this._integrate(obs, frameId, {});
+    this._integrate(obs, frameId, { shares: this.observer.shares(this.probs, this.enabled) });
     return obs;
   }
 
@@ -106,7 +108,7 @@ export class LiveSegmentation {
     this.pipe.clearSelection();
     if (this.probs) {
       const obs = this.observer.observe(this.probs, this.enabled, this.params);
-      this._integrate(obs, this.probsFrame, { up: 1, down: 1 });
+      this._integrate(obs, this.probsFrame, { up: 1, down: 1, shares: this.observer.shares(this.probs, this.enabled) });
     }
   }
 
@@ -127,6 +129,25 @@ export class LiveSegmentation {
     const M = this.log.relative(pipe.frameId, this.log.id, this._M);
     if (!M) return pipe.out.fill(0);                                // estado saiu do histórico: aguarda a próxima segmentação
     return pipe.render(M, { erode: this.erodeRadius() });
+  }
+
+  /** Frações de teto/piso vistas do quadro atual, ou null se só há uma superfície. */
+  renderShares() {
+    const M = this.pipe.shares && this.log.relative(this.pipe.frameId, this.log.id, this._M);
+    return M ? this.pipe.renderShares(M) : null;
+  }
+
+  /**
+   * Quadro atual -> referencial fixo da cena: a textura do acabamento fica presa à parede quando a câmera se mexe. Se o rastreio se
+   * perde ou a escala acumulada foge do razoável, a textura é ancorada de novo onde está (a posição do desenho é arbitrária).
+   */
+  sceneMatrix() {
+    const t = this.lastTrack, step = this._scene ? this.log.relative(this._sceneId, this.log.id) : null;
+    let M = step && !(t && !t.ok) ? mul(this._scene, step) : identity();
+    const s = Math.sqrt(Math.abs(M[0] * M[4] - M[1] * M[3]));
+    if (!isFinite3(M) || s < 0.4 || s > 2.5) M = identity();
+    this._scene = M; this._sceneId = this.log.id;
+    return M;
   }
 
   /** Coordenadas do quadro atual (0..1) -> referencial do estado. */
@@ -171,7 +192,7 @@ export class LiveSegmentation {
     this.probs = Float32Array.from(probs);
     this.probsFrame = 0;
     const obs = this.observer.observe(this.probs, this.enabled, this.params);
-    this.pipe.integrate(obs, null, { frameId: 0 });
+    this.pipe.integrate(obs, null, { frameId: 0, shares: this.observer.shares(this.probs, this.enabled) });
     return obs;
   }
 }

@@ -2,6 +2,7 @@
 // criar o Worker ou carregá-lo, cai para a thread principal (mais lento, mas funciona).
 import { supportsFeature } from '@litertjs/core';
 import { SegmenterEngine } from './engine.js';
+import { StillSession } from './stillSession.js';
 
 export class Segmenter {
   /** @param opts {wasmBase, modelUrl} URLs absolutas */
@@ -36,6 +37,7 @@ export class Segmenter {
         this._terminateWorker();
         this._engine = new SegmenterEngine();
         await this._engine.init(this.opts);
+        this._still = new StillSession(this._engine);
         this.mode = 'inline';
       }
       this.ready = true;
@@ -69,6 +71,7 @@ export class Segmenter {
     if (!p) return;
     this._pending.delete(d.id);
     if (d.type === 'result') { this.lastMs = d.ms; p.resolve(d.probs); }
+    else if (d.type === 'still') p.resolve(d.still);
     else p.reject(new Error(d.message));
   }
 
@@ -89,9 +92,43 @@ export class Segmenter {
         this._worker.postMessage({ type: 'run', id, rgba: rgba.buffer }, [rgba.buffer]);
       });
     }
-    const t0 = performance.now();
-    const probs = Float32Array.from(await this._engine.run(rgba));
-    this.lastMs = performance.now() - t0;
-    return probs;
+    return this._serial(async () => {
+      const t0 = performance.now();
+      const probs = Float32Array.from(await this._engine.run(rgba));
+      this.lastMs = performance.now() - t0;
+      return probs;
+    });
+  }
+
+  /** Na thread principal o motor é um só: uma chamada espera a anterior. */
+  _serial(fn) {
+    const r = (this._tail || Promise.resolve()).then(fn);
+    this._tail = r.catch(() => {});
+    return r;
+  }
+
+  /**
+   * Foto parada em alta definição (core/still.js).
+   * @param views uma imagem RGBA 512x512 por item de VIEWS (a posse dos buffers passa para o Worker); a primeira também é a guia das bordas
+   * @returns {Promise<{size, state, ceil, floor}>}
+   */
+  async refineStill(views, enabled) {
+    if (!this.ready) await this.whenReady();
+    if (this.mode === 'worker') return this._ask({ type: 'still', views: views.map((v) => v.buffer), enabled }, views.map((v) => v.buffer));
+    return this._serial(() => this._still.read(views, enabled));
+  }
+
+  /** Refaz a máscara da última foto lida com outras superfícies, sem rodar o modelo de novo. null se não há foto lida. */
+  async composeStill(enabled) {
+    if (this.mode === 'worker') return this._ask({ type: 'compose', enabled });
+    return this._serial(() => this._still.compose(enabled));
+  }
+
+  _ask(msg, transfer = []) {
+    const id = ++this._seq;
+    return new Promise((resolve, reject) => {
+      this._pending.set(id, { resolve, reject });
+      this._worker.postMessage({ ...msg, id }, transfer);
+    });
   }
 }

@@ -93,6 +93,25 @@ export class Observer {
     return out;
   }
 
+  /** Com mais de uma superfície marcada: que fração de cada ponto é teto e piso (o resto é parede). null se só há uma. */
+  shares(probs, enabled) {
+    if (['wall', 'floor', 'ceiling'].filter((k) => enabled[k]).length < 2) return null;
+    const n = this.size, { i0, i1, w } = this.ax, G = GRID * GRID;
+    if (!this._sh) this._sh = { ceil: new Float32Array(n * n), floor: new Float32Array(n * n) };
+    const cell = (cls, on) => { const a = new Float32Array(G); if (on) for (let c = 0; c < G; c++) a[c] = probs[c * NUM_CLASSES + cls]; return a; };
+    const W = cell(CLASS.WALL, enabled.wall), C = cell(CLASS.CEILING, enabled.ceiling), F = cell(CLASS.FLOOR, enabled.floor);
+    for (let y = 0; y < n; y++) {
+      const ra = i0[y] * GRID, rb = i1[y] * GRID, wy = w[y];
+      for (let x = 0; x < n; x++) {
+        const a = i0[x], b = i1[x], wx = w[x];
+        const at = (A) => (A[ra + a] * (1 - wx) + A[ra + b] * wx) * (1 - wy) + (A[rb + a] * (1 - wx) + A[rb + b] * wx) * wy;
+        const c = at(C), f = at(F), s = at(W) + c + f + 1e-6;
+        this._sh.ceil[y * n + x] = c / s; this._sh.floor[y * n + x] = f / s;
+      }
+    }
+    return this._sh;
+  }
+
   /** Classe mais provável na célula sob (u,v) 0..1 (para dizer ao usuário o que ele tocou). */
   classAt(probs, u, v) {
     const cx = Math.min(GRID - 1, Math.max(0, Math.floor(u * GRID))), cy = Math.min(GRID - 1, Math.max(0, Math.floor(v * GRID)));

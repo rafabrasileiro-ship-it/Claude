@@ -6,30 +6,40 @@ import { StatusBar, Style } from '@capacitor/status-bar';
 import { WallRenderer } from './gl/renderer.js';
 import { CompareMode, viewToFrame } from './core/geometry.js';
 import { nudgeSplit, KEY_STEP, KEY_STEP_BIG } from './core/divider.js';
-import { LightingEstimator } from './core/mask.js';
+import { MaskPipeline, SurfaceLighting } from './core/mask.js';
+import { VIEWS } from './core/still.js';
+import { SurfacePaints, ORDER } from './core/paints.js';
+import { suggestCompare } from './core/compare.js';
+import { zoomBy, NO_ZOOM } from './core/zoom.js';
+import { identity } from './core/transform.js';
 import { LiveSegmentation, MASK_SIZE } from './core/live.js';
 import { trackerSize } from './core/motion.js';
 import { SURFACE_LABEL, CLASS_NAME_PT, HAZARD_CLASSES } from './core/surfaces.js';
 import { downsampleRGBA, objectAt, discRegion } from './core/regions.js';
 import { SRGB_TO_LINEAR } from './core/color.js';
 import { validateWhiteCard, calibrateWhiteCard } from './core/calibration.js';
-import { buildPalette } from './core/palette.js';
+import { buildPalette, entryKey, lineFor } from './core/palette.js';
 import { patchRadius, samplePatchLinear, linearToHex, nearestColors } from './core/dropper.js';
-import { Prefs, safeStorage, refOf } from './core/prefs.js';
+import { Prefs, safeStorage, refOf, resolveRefs } from './core/prefs.js';
 import { TipEngine, localTipStore, coverageOf, frameStats } from './core/tips.js';
 import { CameraSource, CameraError, ThumbMaker, sampleLinear } from './camera/camera.js';
 import { loadPhoto } from './camera/photo.js';
 import { Segmenter } from './ml/segmenter.js';
 import { loadCatalog, loadPattern } from './catalog.js';
 import { NaturalLightController } from './sensors/naturalLightController.js';
-import { $, show, say, bannerVisible } from './ui/dom.js';
+import { $, h, show, say, bannerVisible } from './ui/dom.js';
 import { PaintSelector } from './ui/selector.js';
 import { showColorSheet, showMatchSheet } from './ui/colorSheet.js';
 import { GestureLayer } from './ui/gestures.js';
 import { ReviewScreen } from './ui/review.js';
+import { CompareScreen, compareMontage } from './ui/compare.js';
+import { showPhotosSheet, testTile } from './ui/photos.js';
+import { ProjectStore, pack, unpack } from './storage/projects.js';
+import { imageDataToCanvas, encodeJpeg } from './storage/image.js';
+import { stamp } from './config.js';
 import { closeModal, isModalOpen } from './ui/modal.js';
 import { showNaturalLightDialog, showCalibrationDialog, showSurfacesDialog, CALIBRATION_HINT } from './ui/dialogs.js';
-import { isNative, platform, openExternal } from './storage/saver.js';
+import { isNative, platform, openExternal, saveToGallery, shareImage } from './storage/saver.js';
 
 const MODEL_FILE = 'models/wall_segmenter_ade20k_logits_int8.tflite';
 const MODE_NAMES = { [CompareMode.CURTAIN]: 'Dividida', [CompareMode.PAINTED]: 'Só pintada', [CompareMode.SIDE_BY_SIDE]: 'Lado a lado' };
@@ -47,8 +57,17 @@ const FULLSCREEN_HELP = {
 // ---------------- estado ----------------
 let renderer, camera, segmenter, thumb, selector, gestures, review;
 const live = new LiveSegmentation({ size: MASK_SIZE });     // rastreador + observação por superfície + máscara com fusão no tempo
-let light = new LightingEstimator();
+let light = new SurfaceLighting();
 let surfaces = { wall: true, floor: false, ceiling: false };   // o que o usuário quer pintar
+const paints = new SurfacePaints(surfaces);   // que tinta vai em cada superfície
+let still = null;                         // máscara em alta definição da foto em revisão (null: vale a do vídeo)
+let stillJob = 0;                         // cada foto aberta invalida a leitura da anterior
+let stillKeep = null;                     // miniatura da foto em revisão (para medir a luz)
+let maskDirty = false;                    // o pincel mudou a máscara: vai para a GPU no próximo quadro
+let compare;                              // tela de comparação
+const store = new ProjectStore();         // "Meus testes"
+let project = null;                       // teste aberto: {id, date, photo}
+let saveTimer = null;
 let excludeMode = false;                  // toque/arrasto exclui objetos da pintura
 let trackLongest = 128;                   // lado maior da imagem do rastreador (cai se o aparelho for lento)
 let grayBuf = null;
@@ -73,6 +92,9 @@ let segFailures = 0;
 let contextLost = false;
 let quality = 1;                          // fator de resolução do canvas (cai se o aparelho for lento)
 let started = false;
+
+/** A máscara que está valendo: a da foto em alta definição ou a do vídeo. */
+const masks = () => still || live.pipe;
 
 const frozenOriginal = () => (review && review.active ? review.original : null);
 
@@ -102,12 +124,20 @@ async function boot() {
   gestures = new GestureLayer($('gestures'), $('curtain'), {
     onSplit: (x) => { renderer.splitX = x; renderer.invalidate(); },
     onTap: handleTap,
+    onZoom: (f, nx, ny, dx, dy) => setZoom(zoomBy(renderer.zoom, f, nx, ny, dx, dy)),
     onHold: (active) => { renderer.compareMode = active ? CompareMode.ORIGINAL : liveMode; renderer.invalidate(); },
     onBrush: (nx, ny) => review.onBrush(nx, ny),
     onStroke: excludeStroke,
   });
   review = new ReviewScreen({
-    renderer, getMasks: () => live.pipe, gestures, getPaint: () => selector.current(), getSurfaces: () => surfaces, onClose: exitReview,
+    renderer, getMasks: masks, gestures, getPaint: () => selector.current(), getPaints: () => paints.entries(), getSurfaces: () => surfaces,
+    onMaskChange: () => { maskDirty = true; scheduleSave(); }, onClose: exitReview,
+  });
+  compare = new CompareScreen({
+    render: renderCompare, lineOf: (e) => lineFor(e, selector.product).product.shortName,
+    pickColor: (onPick) => openAllColors(onPick),
+    onUse: (entry) => { selector.selectEntry(entry); say(`${entry.name} aplicada.`, 2500); },
+    onSave: (cells) => exportCompare(cells, false), onShare: (cells) => exportCompare(cells, true),
   });
   selector.setCatalog(catalog);
   applyMode();
@@ -130,13 +160,15 @@ async function boot() {
     showStartMessage('Este navegador não permite acessar a câmera (é preciso HTTPS ou o app instalado). Você ainda pode usar uma foto da galeria.');
   }
   registerServiceWorker();
+  startHero();
+  refreshStartTests();
   requestAnimationFrame(frame);
   setInterval(naturalLightTick, 500);
   setInterval(tipsTick, 500);
 
   if (new URLSearchParams(location.search).has('e2e') || import.meta.env.VITE_SELFTEST === '1') {
     window.__vivacril = {
-      renderer, live, segmenter, selector, nl, prefs, palette, tips, used, get masks() { return live.pipe; }, get mode() { return mode; }, get calibration() { return calibration; },
+      renderer, live, segmenter, selector, nl, prefs, palette, tips, used, paints, compare, store, get still() { return still; }, get project() { return project; }, get masks() { return masks(); }, get mode() { return mode; }, get calibration() { return calibration; },
       get pickMode() { return pickMode; }, set tipSignals(s) { tipOverride = s; },
       get surfaces() { return surfaces; }, get excludeMode() { return excludeMode; }, get fullscreen() { return fullscreen; }, get liveMode() { return liveMode; },
       /** Troca a câmera por uma fonte sintética (canvas) com a mesma interface: testes com "mão tremendo". */
@@ -161,6 +193,7 @@ function setupPlatform() {
   CapApp.addListener('backButton', () => {
     if (isModalOpen()) closeModal();
     else if (pickMode) setPickMode(false);
+    else if (compare.open) compare.close();
     else if (fullscreen) setFullscreen(false);
     else if (mode === 'review') review.close();
     else CapApp.exitApp();
@@ -201,7 +234,11 @@ function bindUi() {
   $('btnStart').onclick = startCamera;
   const input = $('photoInput');
   $('btnOpenPhoto').onclick = () => input.click();
-  $('btnPhoto').onclick = () => input.click();
+  $('btnPhoto').onclick = openPhotos;
+  $('btnCompare').onclick = openCompare;
+  $('btnZoomOut').onclick = () => setZoom(NO_ZOOM);
+  $('btnOneWall').onclick = clearWall;
+  $('btnSurfReview').onclick = () => showSurfacesDialog(surfaces, onSurfaces);
   input.onchange = () => { const f = input.files && input.files[0]; input.value = ''; if (f) openPhotoFile(f); };
   $('shutter').onclick = takePhoto;
   $('btnMode').onclick = cycleMode;
@@ -212,10 +249,10 @@ function bindUi() {
   document.addEventListener('fullscreenchange', () => {      // o usuário saiu da tela cheia do navegador (Esc, gesto do sistema)
     if (!document.fullscreenElement && browserFullscreen) { browserFullscreen = false; setFullscreen(false); }
   });
-  $('btnAllWalls').onclick = () => { live.pipe.clearSelection(); pushMask(); show($('btnAllWalls'), false); say('Todas as paredes detectadas.'); };
+  $('btnAllWalls').onclick = clearWall;
   $('btnSurf').onclick = () => showSurfacesDialog(surfaces, onSurfaces);
   $('btnFav').onclick = () => say(selector.toggleFavorite() ? 'Cor guardada nas favoritas.' : 'Cor tirada das favoritas.', 2500);
-  $('btnAll').onclick = openAllColors;
+  $('btnAll').onclick = () => openAllColors();
   $('btnPick').onclick = () => setPickMode(!pickMode);
   $('btnExclude').onclick = () => setExcludeMode(!excludeMode);
   $('btnClearExcl').onclick = () => { live.pipe.clearExclusions(); pushMask(); updateExcludeUi(); say('Exclusões removidas: a tinta volta a cobrir tudo o que o app reconhece como parede.'); };
@@ -223,7 +260,7 @@ function bindUi() {
   $('btnCalib').onclick = () => showCalibrationDialog({
     calibrated: !!calibration,
     onStart: () => { setPickMode(false); calibrating = true; say(CALIBRATION_HINT, 10000); },
-    onClear: () => { calibration = null; $('btnCalib').textContent = 'Calibrar luz'; $('btnCalib').classList.remove('on'); reapplyPaint(); say('Calibração removida.'); },
+    onClear: () => { calibration = null; refreshCalibLabel(); reapplyPaint(); say('Calibração removida.'); },
   });
   $('btnSun').onclick = onSunButton;
 }
@@ -264,18 +301,50 @@ function paintParams(product, color) {
   return { rgb: color.rgb, lrv: color.lrvFraction, finishType: product.shaderFinish, patternStrength: product.patternStrength, patternScale: product.patternScale, calibration };
 }
 
-async function applyPaint(product, color) {
-  renderer.params = paintParams(product, color);
-  renderer.invalidate();
-  let pattern = null;
-  try { pattern = product.texture ? await loadPattern(product.texture) : null; } catch (e) { console.warn('[textura]', e.message); }
-  if (selector.product === product) { renderer.setPattern(pattern); }     // ignora respostas de uma seleção antiga
+async function patternOf(product) {
+  try { return product.texture ? await loadPattern(product.texture) : null; } catch (e) { console.warn('[textura]', e.message); return null; }
 }
 
-function reapplyPaint() {
-  const c = selector.current();
-  if (c) { renderer.params = paintParams(c.product, c.color); renderer.invalidate(); }
+/** A pessoa escolheu uma cor: vale para a superfície ativa. */
+function applyPaint(product, color) {
+  paints.pick(product, color);
+  reapplyPaint();
+  scheduleSave();
 }
+
+/** Leva as tintas de todas as superfícies para a GPU. */
+function reapplyPaint() {
+  if (!paints.current) return;
+  renderer.activeLayer = paints.activeIndex;
+  renderer.single = ORDER.indexOf(paints.list[0]);
+  paints.layers().forEach(async ({ product, color }, k) => {
+    renderer.setLayer(k, paintParams(product, color));
+    const pattern = await patternOf(product);
+    if (paints.layers()[k].product === product) renderer.setPattern(k, pattern);     // ignora respostas de uma escolha antiga
+  });
+  renderSurfTabs();
+}
+
+/** Abas "Parede | Teto | Piso": em qual delas entra a próxima cor. Só aparecem com mais de uma superfície marcada. */
+function renderSurfTabs() {
+  const el = $('surfTabs');
+  show(el, paints.multi);
+  if (!paints.multi) { el.replaceChildren(); return; }
+  el.replaceChildren(...paints.entries().map((e) => h('button', {
+    type: 'button', role: 'tab', 'data-surf': e.surface, 'aria-selected': String(e.surface === paints.active), class: e.surface === paints.active ? 'on' : '',
+    onclick: () => { paints.activate(e.surface); showActivePaint(); },
+  }, h('i', { style: `background:${e.color.hex}` }), SURFACE_LABEL[e.surface])));
+}
+
+/** O seletor passa a mostrar a tinta da superfície ativa. */
+function showActivePaint() {
+  const c = paints.current;
+  if (c && (selector.product !== c.product || selector.color !== c.color)) selector.display(c.product, c.color);
+  reapplyPaint();
+}
+
+/** Cor média de cada superfície original: referência da sombra e da luz. */
+function pushLight(multi) { ORDER.forEach((_, k) => renderer.setMean(k, light.mean(k, multi))); }
 
 // ---------------- modos de comparação ----------------
 function applyMode() {
@@ -347,17 +416,29 @@ function handleTap(nx, ny) {
   if (pickMode) { pickAt(fx, fy); return; }
   if (calibrating) { finishCalibration(fx, fy); return; }
   if (excludeMode && mode === 'live') { excludeAt(fx, fy); return; }
-  if (live.select(fx, fy)) {
+  if (still ? still.selectAt(fx, fy) : live.select(fx, fy)) {
     pushMask();
-    show($('btnAllWalls'), mode === 'live');
+    scheduleSave();
+    show($('btnAllWalls'), mode === 'live'); show($('btnOneWall'), mode === 'review');
     say('Parede selecionada. Só ela será pintada.');
   } else say('Nenhuma superfície detectada nesse ponto.');
 }
 
 /** Envia a máscara atual para a GPU: ao vivo (vista do quadro atual, com a margem de segurança) ou parada (revisão/foto). */
 function pushMask() {
-  if (mode === 'live') renderer.setMask(live.render(), live.size);
-  else renderer.setMask(live.pipe.toBytes(live.pipe.finalMask()), live.size);
+  maskDirty = false;
+  if (mode === 'live') { renderer.setMask(live.render(), live.size); renderer.setShares(live.renderShares(), live.size); return; }
+  const m = masks(), I = identity();
+  renderer.setMask(m.render(I), m.size);
+  renderer.setShares(m.renderShares(I), m.size);
+}
+
+function clearWall() {
+  masks().clearSelection();
+  pushMask();
+  scheduleSave();
+  show($('btnAllWalls'), false); show($('btnOneWall'), false);
+  say('Todas as paredes detectadas.');
 }
 
 // ---------------- superfícies e exclusão de objetos ----------------
@@ -370,11 +451,14 @@ function refreshSurfLabel() { $('btnSurf').textContent = 'Pintar: ' + surfaceTex
 
 function onSurfaces(next) {
   surfaces = next;
-  live.setEnabled(surfaces);
+  paints.setEnabled(surfaces);
+  if (mode !== 'review') live.setEnabled(surfaces);     // na revisão a máscara do vídeo fica como estava até voltar à câmera
+  else live.enabled = { ...surfaces };
   segCoverage = null;                                  // a cobertura medida era das superfícies antigas
   refreshSurfLabel();
-  show($('btnAllWalls'), false);
-  pushMask();
+  show($('btnAllWalls'), false); show($('btnOneWall'), false);
+  showActivePaint();
+  if (mode === 'review') recomposeStill(); else pushMask();
 }
 
 function setExcludeMode(on) {
@@ -421,6 +505,11 @@ function excludeStroke(nx, ny, first) {
   pushMask(); updateExcludeUi();
 }
 
+function refreshCalibLabel() {
+  $('btnCalib').textContent = calibration ? 'Luz calibrada ✓' : 'Calibrar luz';
+  $('btnCalib').classList.toggle('on', !!calibration);
+}
+
 function finishCalibration(fx, fy) {
   calibrating = false;
   if (mode !== 'live' || !camera || !camera.ready) { say('A calibração usa a câmera ao vivo.'); return; }
@@ -429,14 +518,14 @@ function finishCalibration(fx, fy) {
   const cal = err === null ? calibrateWhiteCard(s[0], s[1], s[2]) : null;
   if (!cal) { say(err || 'Calibração falhou.'); return; }
   calibration = cal;
-  $('btnCalib').textContent = 'Luz calibrada ✓';
-  $('btnCalib').classList.add('on');
+  refreshCalibLabel();
   reapplyPaint();
   say('Luz calibrada com a folha branca.');
 }
 
 // ---------------- escolher a cor: todas as cores e conta-gotas ----------------
-function openAllColors() {
+/** @param onPick o que fazer com a cor (padrão: pintar a superfície ativa) */
+function openAllColors(onPick) {
   const cur = selector.current();
   if (!cur) return;
   setPickMode(false);
@@ -444,7 +533,7 @@ function openAllColors() {
   showColorSheet({
     palette, current: cur,
     isFavorite: (e) => e.lines.some((l) => prefs.isFavorite(refOf(l.product, l.color))),
-    onPick: (entry) => selector.selectEntry(entry),
+    onPick: typeof onPick === 'function' ? onPick : (entry) => selector.selectEntry(entry),
     onOpenProduct: (p) => openExternal(p.url),
   });
 }
@@ -530,6 +619,7 @@ function frame(ts) {
     renderer.uploadFrame(camera.video, camera.width, camera.height);
     liveStep(ts);
   }
+  if (maskDirty) pushMask();
   renderer.render();
 }
 
@@ -547,7 +637,8 @@ function liveStep(ts) {
   }
   live.extMotion = Math.min(1, (nl.orientation.motionRadPerSec || 0) / 1.2);
   if (!live.busy && ts - lastDispatch >= MIN_INFERENCE_GAP_MS) { lastDispatch = ts; dispatchInference(); }
-  renderer.setMask(live.render(), live.size);
+  renderer.patternM = live.sceneMatrix();
+  pushMask();
   updateExcludeUi();
 }
 
@@ -581,9 +672,9 @@ async function dispatchInference() {
     const probs = await segmenter.segment(rgba);
     if (mode !== 'live') { live.abort(); return; }   // saiu do modo ao vivo durante a inferência
     const obs = live.onProbs(fid, probs);
-    light.update(keep, obs, live.size);
-    renderer.wallMean = light.wallMeanLuma;
-    renderer.setMask(live.render(), live.size);
+    light.update(keep, obs, live.size, live.observer.shares(live.probs, live.enabled));
+    pushLight(paints.multi);
+    pushMask();
     noteSignals(obs, keep);
     segFailures = 0;
   } catch (e) {
@@ -604,18 +695,13 @@ function noteSignals(obs, rgba) {
 // ---------------- foto e revisão ----------------
 function takePhoto() {
   if (mode !== 'live' || !renderer.hasFrame) { say('Aguarde a câmera iniciar e tente de novo.'); return; }
-  setPickMode(false);
-  selector.flushRecent();                            // a cor da foto sempre entra em "Recentes"
   live.freezeToCurrent();                            // a máscara passa a valer para o quadro congelado (pincel e captura)
-  renderer.setMask(live.pipe.toBytes(live.pipe.finalMask()), live.size);
-  const cap = renderer.captureDual();                // congela o quadro e gera original + pintada do MESMO quadro
+  const cap = renderer.captureDual();                // congela o quadro
   if (!cap) { say('Aguarde a câmera iniciar e tente de novo.'); return; }
   if (camera) camera.pause();
-  liveSplit = gestures.splitX;                       // a revisão começa no meio; ao voltar, a divisória volta para onde estava
-  setFullscreen(false);                              // a revisão precisa das barras (salvar, enviar, trocar a cor)
-  mode = 'review';
-  show($('btnClearExcl'), false);
-  review.enter(cap.original, cap.painted, { autoSave: true });
+  startReview(cap.original);
+  // no aplicativo, original e pintada (do MESMO quadro) vão direto para a galeria, já com a borda ajustada
+  refineStill(cap.original).then((done) => { if (done) review.autoSave(cap.original, renderer.capturePainted()); });
 }
 
 async function openPhotoFile(file) {
@@ -625,42 +711,242 @@ async function openPhotoFile(file) {
     await segmenter.whenReady();
     const { canvas, width, height } = await loadPhoto(file);
     if (camera && camera.stream) camera.pause();
-    light = new LightingEstimator();
+    light = new SurfaceLighting();
+    still = null;
     renderer.frozen = false;
+    renderer.patternM = identity();
     renderer.uploadFrame(canvas, width, height);
     const rgba = thumb.capture(canvas);
     const keep = rgba.slice();
-    const probs = await segmenter.segment(rgba);
-    const obs = live.loadStill(probs);                 // foto parada: uma segmentação só, sem rastreio
-    light.update(keep, obs, live.size);
-    renderer.wallMean = light.wallMeanLuma;
-    renderer.setMask(live.pipe.toBytes(live.pipe.finalMask()), live.size);
-    renderer.render(true);
-    const cap = renderer.captureDual();
-    show($('start'), false);
-    liveSplit = gestures.splitX;
-    setFullscreen(false);
-    setPickMode(false);
-    selector.flushRecent();
-    mode = 'review';
-    show($('btnClearExcl'), false);
-    review.enter(cap.original, cap.painted, { autoSave: false });
+    const obs = live.loadStill(await segmenter.segment(rgba));        // primeira leitura, rápida: a foto já aparece pintada
+    light.update(keep, obs, live.size, live.pipe.shares);
+    pushLight(paints.multi);
+    renderer.captureDual();
+    const original = renderer._renderToImageData(CompareMode.ORIGINAL);
+    startReview(original);
     say('Foto pronta: troque a cor, arraste a divisória ou use o pincel.', 5000);
+    refineStill(original);
   } catch (e) {
     say('Não foi possível abrir a foto: ' + ((e && e.message) || e), 8000);
     if (camera && camera.stream && mode === 'live') camera.resume();
   }
 }
 
+/** Entra na revisão com o quadro congelado; a máscara que já existe vale até a leitura em alta definição ficar pronta. */
+function startReview(original, saved = null) {
+  setPickMode(false);
+  if (excludeMode) setExcludeMode(false);
+  selector.flushRecent();                            // a cor da foto sempre entra em "Recentes"
+  if (mode !== 'review') liveSplit = gestures.splitX;   // a revisão começa no meio; ao voltar, a divisória volta para onde estava
+  setFullscreen(false);                              // a revisão precisa das barras (salvar, enviar, trocar a cor)
+  mode = 'review';
+  show($('start'), false);
+  show($('btnClearExcl'), false);
+  project = saved || { id: stamp() + '-' + Math.random().toString(36).slice(2, 6), date: Date.now(), photo: null };
+  setZoom(NO_ZOOM);
+  renderer.refine = true;                            // imagem parada: a borda fina cabe em qualquer aparelho
+  review.enter(original);
+  show($('btnOneWall'), masks().hasSelection);
+  pushMask();
+}
+
+/**
+ * Relê a foto congelada em alta definição (6 leituras do modelo + ajuste da borda, no Worker) e troca a máscara, mantendo retoques.
+ * @returns true se terminou (com ou sem a melhora) e a mesma foto continua aberta
+ */
+async function refineStill(original) {
+  const job = ++stillJob, asked = JSON.stringify(surfaces);
+  show($('refining'), true);
+  try {
+    const src = imageDataToCanvas(original);
+    const views = VIEWS.map((v) => thumb.captureView(src, original.width, original.height, v));
+    stillKeep = views[0].slice();
+    let r = await segmenter.refineStill(views, surfaces);
+    if (job === stillJob && JSON.stringify(surfaces) !== asked) r = await segmenter.composeStill(surfaces);    // mudou as superfícies no meio
+    if (job !== stillJob || mode !== 'review') return false;
+    adoptStill(r, masks());
+  } catch (e) {
+    console.warn('[alta definição]', e && e.message);                 // segue com a máscara da leitura rápida
+    if (job !== stillJob || mode !== 'review') return false;
+  }
+  show($('refining'), false);
+  scheduleSave();
+  return true;
+}
+
+function adoptStill(r, from) {
+  const pipe = new MaskPipeline(r.size);
+  pipe.adoptStill(r, from);
+  still = pipe;
+  light = new SurfaceLighting();
+  light.update(stillKeep, pipe.state, pipe.size, pipe.shares);
+  if (light.primed) pushLight(paints.multi);
+  pushMask();
+}
+
+/** Superfícies trocadas durante a revisão. */
+async function recomposeStill() {
+  const job = stillJob;
+  if ($('refining').hidden) {
+    const from = masks();
+    from.clearSelection();
+    const r = project.reopened ? null : await segmenter.composeStill(surfaces);
+    if (job !== stillJob || mode !== 'review') return;
+    if (r) { adoptStill(r, from); scheduleSave(); return; }
+    project.reopened = false;                          // teste reaberto: só agora a foto precisa ser lida de novo
+    await refineStill(review.original);
+  }
+}
+
+// ---------------- zoom ----------------
+function setZoom(z) {
+  renderer.zoom = z;
+  show($('btnZoomOut'), z.s > 1);
+  renderer.invalidate();
+}
+
+// ---------------- comparar cores ----------------
+function openCompare() {
+  const cur = selector.current();
+  if (!cur || mode !== 'review') return;
+  review.leaveBrush();
+  setPickMode(false);
+  const saved = [...resolveRefs(prefs.favorites, selector.products), ...resolveRefs(prefs.recents, selector.products)];
+  Promise.all(selector.products.map(patternOf)).then((list) => {     // texturas prontas antes de desenhar
+    compare.patterns = new Map(selector.products.map((p, i) => [p, list[i]]));
+    compare.show(suggestCompare(palette, cur.color, saved, undefined, cur.product), entryKey(cur.color));
+  });
+}
+
+/** A foto com `entry` na superfície ativa (as outras ficam como estão). */
+function renderCompare(entry) {
+  const line = lineFor(entry, selector.product);
+  const layers = paints.layers().map((p, k) => {
+    const use = !paints.multi || k === paints.activeIndex ? line : p;
+    return { params: paintParams(use.product, use.color), pattern: compare.patterns.get(use.product) };
+  });
+  return renderer.captureWith(layers, 960);
+}
+
+async function exportCompare(cells, share) {
+  const names = cells.map((c) => c.name).join(', ');
+  try {
+    const blob = await encodeJpeg(compareMontage(cells, 'Vivacril Teste de Cor'), `Vivacril – comparação: ${names}`);
+    const name = `Vivacril_${stamp()}_COMPARACAO.jpg`;
+    if (share) { await shareImage(blob, name, `Qual você prefere? ${names}. Testei no app Vivacril Teste de Cor.`, 'Comparação de cores Vivacril'); return; }
+    const r = await saveToGallery(blob, name);
+    say(r.where === 'gallery' ? 'Comparação salva na galeria.' : r.where === 'share' ? 'Escolha "Salvar imagem" na folha de compartilhar.' : 'Imagem baixada.');
+  } catch (e) { if (!(e && e.name === 'AbortError')) say('Não foi possível concluir: ' + ((e && e.message) || e)); }
+}
+
+// ---------------- meus testes ----------------
+function scheduleSave() {
+  if (mode !== 'review' || !project) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => { saveTimer = null; saveProject(); }, 1200);
+}
+
+/** Guarda a foto, a máscara e as cores no aparelho. A cópia dos dados é feita na hora: a pessoa pode fechar a revisão logo em seguida. */
+async function saveProject() {
+  const p = project, m = masks(), cur = selector.current();
+  if (!p || !review.original || !m.hasState || !cur) return;
+  const label = cur.color.name;
+  const src = imageDataToCanvas(renderer.captureWith(paints.layers().map((l, k) => ({ params: paintParams(l.product, l.color), pattern: renderer.layers[k].pattern })), 360));
+  const u8 = (f) => (f ? Uint8Array.from(f, (v) => v * 255 + 0.5) : null);
+  const parts = { state: u8(m.state), ceil: u8(m.shares && m.shares.ceil), floor: u8(m.shares && m.shares.floor), edits: m._hasEdits ? m.edits.slice() : null, excl: m._hasExcl ? m.excl.slice() : null };
+  const rec = {
+    id: p.id, date: p.date, label, thumb: src.toDataURL('image/jpeg', 0.7), size: m.size, seed: m.seed, surfaces: { ...surfaces }, active: paints.active,
+    paints: paints.toRefs(), means: ORDER.map((_, k) => renderer.layers[k].mean), patternM: Array.from(renderer.patternM), calibration,
+  };
+  try {
+    p.photo ||= new Uint8Array(await (await encodeJpeg(review.original)).arrayBuffer());
+    rec.photo = p.photo;
+    for (const [k, v] of Object.entries(parts)) rec[k] = v ? await pack(v) : null;
+    await store.save(rec);
+  } catch (e) { console.warn('[testes]', e && e.message); }
+}
+
+async function openProject(id) {
+  try {
+    const rec = await store.get(id);
+    if (!rec) throw new Error('o teste não existe mais');
+    const { canvas, width, height } = await loadPhoto(new Blob([rec.photo], { type: 'image/jpeg' }));
+    const get = async (k) => (rec[k] ? unpack(rec[k]) : null), f = (u) => u && Float32Array.from(u, (v) => v / 255);
+    const [state, ceil, floor, edits, excl] = await Promise.all(['state', 'ceil', 'floor', 'edits', 'excl'].map(get));
+    if (camera && camera.stream) camera.pause();
+    ++stillJob;
+    show($('refining'), false);
+    const pipe = new MaskPipeline(rec.size);
+    pipe.adoptStill({ state: f(state), ceil: f(ceil), floor: f(floor) });
+    if (edits) { pipe.edits.set(new Int8Array(edits.buffer, edits.byteOffset, edits.length)); pipe._hasEdits = true; }
+    if (excl) { pipe.excl.set(excl); pipe._hasExcl = true; }
+    if (rec.seed) pipe.selectAt(rec.seed[0], rec.seed[1]);
+    surfaces = rec.surfaces;
+    live.enabled = { ...surfaces };
+    calibration = rec.calibration || null;
+    refreshCalibLabel();
+    paints.setEnabled(surfaces);
+    paints.fromRefs(rec.paints, selector.products);
+    paints.activate(rec.active);
+    refreshSurfLabel();
+    renderer.frozen = false;
+    renderer.patternM = rec.patternM;
+    renderer.uploadFrame(canvas, width, height);
+    rec.means.forEach((m, k) => renderer.setMean(k, m));
+    still = pipe;
+    showActivePaint();
+    const { original } = renderer.captureDual();
+    startReview(original, { id: rec.id, date: rec.date, photo: rec.photo, reopened: true });
+  } catch (e) { say('Não foi possível abrir o teste: ' + ((e && e.message) || e), 8000); }
+}
+
+async function openPhotos() {
+  showPhotosSheet({
+    tests: await store.list(), onGallery: () => $('photoInput').click(), onOpen: openProject,
+    onRemove: async (id) => { try { await store.remove(id); } catch (_) { /* a lista se corrige ao reabrir */ } refreshStartTests(); },
+  });
+}
+
+/** Na tela inicial, os últimos testes para continuar com um toque. */
+async function refreshStartTests() {
+  const list = (await store.list()).slice(0, 3), el = $('startTests');
+  show(el, list.length > 0);
+  el.replaceChildren(...list.map((t) => testTile(t, openProject)), ...(list.length ? [h('button', { class: 'test more', type: 'button', onclick: openPhotos }, 'Ver todos')] : []));
+}
+
+/** Tela inicial: a parede do desenho passeia por cores de verdade do catálogo. */
+function startHero() {
+  const picks = ['verdes', 'vermelhos', 'azuis', 'amarelos', 'beges'].map((t) => palette.filter((e) => e.tone === t).sort((a, b) => b.C - a.C)).map((l) => l[Math.floor(l.length / 3)]).filter(Boolean);
+  let i = 0;
+  const next = () => {
+    if (mode !== 'start' || document.hidden) return;
+    const e = picks[i++ % picks.length];
+    $('heroPaint').style.fill = e.hex;
+    $('heroName').textContent = e.name;
+  };
+  next();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(next, 2600);
+}
+
 function exitReview() {
   setPickMode(false);
   segCoverage = null; frameInfo = null;              // a cena pode ter mudado: as dicas esperam medir de novo
+  if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
+  const saved = saveProject();                       // copia o que precisa antes de soltar a foto
+  saved.then(refreshStartTests);
+  ++stillJob;                                        // uma leitura em andamento não vale mais
+  still = null; stillKeep = null; project = null;
+  show($('refining'), false); show($('btnOneWall'), false);
+  setZoom(NO_ZOOM);
+  renderer.refine = perf.level < 1;
+  light = new SurfaceLighting();
   renderer.frozen = false;
   live.pipe.clearEdits();
   setFullscreen(false);
   gestures.splitX = liveSplit; renderer.splitX = liveSplit;   // a divisória volta para onde estava na câmera
   if (camera && camera.stream) {
     mode = 'live';
+    live.setEnabled(surfaces);
     live.resume();                                   // o rastreador recomeça; a próxima segmentação substitui o estado
     camera.resume();
     applyMode();

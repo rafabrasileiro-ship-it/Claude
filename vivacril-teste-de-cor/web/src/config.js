@@ -16,9 +16,16 @@ export function surfacePhrase(surfaces) {
 /**
  * Texto do pedido de orçamento (WhatsApp, e-mail e folha de compartilhar). A primeira frase é a mesma de antes; embaixo vão os
  * dados que o vendedor sempre pergunta: superfície, área (em branco, para a pessoa preencher) e o link da linha no site.
- * @param o {color, line, surfaces?: {wall,ceiling,floor}, url?}
+ * @param o {color, line, surfaces?: {wall,ceiling,floor}, url?, items?: [{surface, color, line, url}]} `items` com duas ou mais
+ *   superfícies de cores diferentes: uma linha para cada
  */
-export const quoteMessage = ({ color = '', line = '', surfaces, url } = {}) => {
+export const quoteMessage = ({ color = '', line = '', surfaces, url, items = [] } = {}) => {
+  if (new Set(items.map((i) => `${i.color}|${i.line}`)).size > 1) {
+    const cap = (s) => s[0].toUpperCase() + s.slice(1);
+    const rows = items.map((i) => `• ${cap(SURFACE_TEXT[i.surface])}: ${i.color} (${i.line})`);
+    const urls = [...new Set(items.map((i) => i.url).filter(Boolean))].map((u) => `• Produto: ${u}`);
+    return `Olá Vivacril! Testei estas cores pelo app Vivacril Teste de Cor e gostaria de um orçamento.\n\n${[...rows, '• Área aproximada: ____ m²', ...urls].join('\n')}`;
+  }
   const where = surfacePhrase(surfaces);
   const details = [
     where && `• Superfície: ${where}`,

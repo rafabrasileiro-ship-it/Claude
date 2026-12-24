@@ -98,7 +98,7 @@ async function run(platform) {
   await step('foto: salva ORIGINAL e PINTADA automaticamente na galeria (mesmo quadro)', async () => {
     await pg.click('#shutter');
     await pg.waitForFunction(() => window.__vivacril.mode === 'review');
-    for (let i = 0; i < 60 && (await photoSaves()).length < 2; i++) await pg.waitForTimeout(100);
+    for (let i = 0; i < 150 && (await photoSaves()).length < 2; i++) await pg.waitForTimeout(100);
     const saves = await photoSaves();
     eq(saves.length, 2, 'número de gravações');
     first = saves;
@@ -151,7 +151,7 @@ print(json.dumps({'d': e.get(0x010E), 's': e.get(0x0131)}))"`).toString());
     }
   });
   await step('E-mail para vendas@amx.ind.br', async () => {
-    await pg.click('#btnEmail');
+    await pg.click('#btnSave'); await pg.click('#btnEmail');
     if (platform === 'android') {
       for (let i = 0; i < 50 && (await calls('VivacrilGallery', 'send')).length < 2; i++) await pg.waitForTimeout(100);
       const send = (await calls('VivacrilGallery', 'send'))[1];
@@ -165,7 +165,7 @@ print(json.dumps({'d': e.get(0x010E), 's': e.get(0x0131)}))"`).toString());
   });
   await step('"Enviar…" abre a folha de compartilhar com a imagem e o texto', async () => {
     const n0 = (await calls('Share', 'share')).length;
-    await pg.click('#btnShare');
+    await pg.click('#btnSave'); await pg.click('#btnShare');
     for (let i = 0; i < 50 && (await calls('Share', 'share')).length <= n0; i++) await pg.waitForTimeout(100);
     const all = await calls('Share', 'share');
     ok(all.length > n0, 'Share.share não chamado');

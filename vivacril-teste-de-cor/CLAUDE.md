@@ -5,7 +5,7 @@ Capacitor 6 para Android (`android/`) e iOS (`ios/`) e como PWA; app Android nat
 `nativo-android/`. Contato: WhatsApp (16) 99301-8137, vendas@amx.ind.br. Um APK só roda em Android: o iPhone usa IPA (Mac/Xcode + Apple).
 
 ## Arquitetura (web/)
-- `src/main.js` orquestra; `gl/renderer.js` (WebGL2, **mesmo GLSL** de `shared/res/raw`; `readGray` entrega o quadro em cinza ao
+- `src/main.js` orquestra; `gl/renderer.js` (WebGL2; fragment shader próprio em `gl/paint.frag.glsl`, os de `shared/res/raw` são do app nativo e não mudam; `readGray` entrega o quadro em cinza ao
   rastreador), `ml/` (LiteRT.js em **Worker clássico**: o loader usa `importScripts`; `self.Module.locateFile` é obrigatório; cai
   para a thread principal se o Worker falhar; o aquecimento do modelo roda no `init`), `astro/` (sol NOAA, declinação WMM2025,
   luz natural), `sensors/` (DeviceOrientation/Motion, Geolocation), `storage/` (EXIF, salvar/enviar por plataforma), `ui/` (HUD neutro, revisão, gestos da divisória, `selector.js` = seletor de cor com ★/Recentes/Favoritas, `colorSheet.js` = folhas
@@ -32,6 +32,14 @@ Capacitor 6 para Android (`android/`) e iOS (`ios/`) e como PWA; app Android nat
   - `divider.js` — geometria pura da divisória Antes | Depois (0 = tudo pintado, 1 = tudo original): centro da alça (sempre inteira na
     tela), pega sem pulo (`grabOffset`), arrasto com ímãs nas bordas e no meio (`dragSplit`), setas do teclado (`nudgeSplit`);
     `ui/gestures.js` só liga isso aos eventos do ponteiro.
+- **v3.0** — foto: `core/still.js` (`VIEWS` = 6 leituras, `StillFusion` 256², `GuidedFilter`, `composeStill` 512²; roda no Worker via
+  `ml/stillSession.js`, mensagens `still`/`compose`). `main.js`: `masks()` = `still ?? live.pipe`; a revisão abre com a máscara rápida e
+  `refineStill` troca por um `MaskPipeline(512)` com `adoptStill(r, from)` (traz pincel/exclusões/seleção); `stillJob` invalida leituras
+  antigas. Uma cor por superfície: `core/paints.js` (`SurfacePaints`, camadas 0 parede/1 teto/2 piso) + frações teto/piso
+  (`Observer.shares`, `renderShares` → textura RG8) + `SurfaceLighting` (média por superfície). `core/compare.js`/`ui/compare.js`
+  (comparar), `storage/projects.js` (Meus testes, IndexedDB), `ui/photos.js`, `core/zoom.js` + `ui/gestures.js` (pinça).
+  Shader próprio do web em `web/src/gl/paint.frag.glsl` (`uPatternM` prende a textura à cena: `live.sceneMatrix()`; `notObject` não
+  pinta o que tem < ~6% da luz da superfície). O filtro guiado rápido ao vivo foi testado e NÃO superou o bilateral 5x5.
 - Telas (`main.js`): o app **sempre abre em "Dividida"** (`CompareMode.CURTAIN`, divisória em 50%; nada é guardado entre aberturas).
   **Tela cheia** = classe `fs` em `#app` (o CSS esconde `#topBars`, `#selector`, `#reviewActions`; ficam o obturador e `#btnExitFull`,
   no canto do botão "Tela cheia") + `StatusBar.hide/show` no app nativo + Fullscreen API no navegador; vale ao vivo e na revisão (a
@@ -56,11 +64,11 @@ Capacitor 6 para Android (`android/`) e iOS (`ios/`) e como PWA; app Android nat
 - UI cromaticamente neutra (HUD #18181B 78%, texto branco); cor de marca só em botões primários; alvos de toque >= 48px.
 - Catálogo/modelo/texturas/shaders só em `shared/` (Gradle nativo e Vite leem de lá). Regenerar: `tools/gen_*`.
 - Capacitor 6.2.4 (Gradle 8.2.1 + JDK 17; iOS: CocoaPods, deployment target 16.4 por causa do WASM SIMD).
-- Toda mudança em `web/`: `npm test` (136) + `npm run build` + (com `vite preview` em :4173) `node web/e2e/e2e.cjs` (70) +
+- Toda mudança em `web/`: `npm test` (152) + `npm run build` + (com `vite preview` em :4173) `node web/e2e/e2e.cjs` (70) + `v3.cjs` (18) +
   `native-sim.cjs` (17) + `shake.cjs` (13; câmera sintética tremendo, compara sem rastreio / rastreio real / rastreio perfeito). Com
   `SCENES=cenas.json` (lista `{name,img,gt}`, `gt` = PNG branco-é-parede) o `shake.cjs` mede o custo da tremedeira contra anotação humana.
 - Números de qualidade/velocidade citados no README foram medidos aqui (ADE20K + câmera sintética em Chromium sem GPU); não repita
   como "validado em celular". Não há aparelho/emulador aqui: câmera/sensores/FPS reais só em dispositivo. iOS só compila na CI (macOS).
-- Versão atual 2.3 (`package.json`, Android `versionCode 23`/`versionName "2.3"`, iOS `MARKETING_VERSION 2.3`/`CURRENT_PROJECT_VERSION 23`);
-  artefatos em `dist/` (`vivacril-teste-de-cor-v2.3.apk`, `...-2.3-sem-assinatura.ipa` vindo da CI — o nome do IPA está no workflow iOS;
+- Versão atual 3.0 (`package.json`, Android `versionCode 30`/`versionName "3.0"`, iOS `MARKETING_VERSION 3.0`/`CURRENT_PROJECT_VERSION 30`);
+  artefatos em `dist/` (`vivacril-teste-de-cor-v3.0.apk`, `...-3.0-sem-assinatura.ipa` vindo da CI — o nome do IPA está no workflow iOS;
   as versões anteriores ficam na pasta). Não troque `2.2.0` no `package-lock.json` por busca e troca: `is-wsl` também é 2.2.0 (só as duas primeiras linhas são do app).
