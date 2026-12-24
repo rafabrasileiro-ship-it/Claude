@@ -30,6 +30,12 @@ export class Motor {
     g.set(id, p); if (g.size > 3) { const [velho, m] = g.entries().next().value; g.delete(velho); m.then(solta).catch(() => {}); } return p;
   }
 
+  /** Os cinco motores de um carro, para a oficina. Guarda os três últimos. */
+  motores(id) {
+    const g = this.oficina || (this.oficina = new Map()); let p = g.get(id); if (p) g.delete(id); else { p = carregaModelo(`modelos/motor_${id}.json`); p.catch(() => g.delete(id)); }
+    g.set(id, p); if (g.size > 3) { const [velho, m] = g.entries().next().value; g.delete(velho); m.then(solta).catch(() => {}); } return p;
+  }
+
   /** Carrega um estádio (joga fora o anterior). avanca(0 a 1) informa o progresso. */
   async estadio(id, cores, avanca = () => {}) {
     if (this.E && this.E.id === id) return this.E;
@@ -46,11 +52,15 @@ export class Motor {
     const s = E.sol.shadow; if (s.mapSize.x !== sombra) { s.mapSize.set(sombra, sombra); if (s.map) { s.map.dispose(); s.map = null; } }
   }
 
+  /** Contador de quadros por segundo no canto da tela (opção do jogador). */
+  conta_fps(b) { if (b && !this.fps) { this.fps = document.createElement('p'); this.fps.id = 'fps'; document.body.append(this.fps); this.fn = this.ft = 0; } else if (!b && this.fps) { this.fps.remove(); this.fps = null; } }
+
   tela() { const w = innerWidth, h = innerHeight; this.r.setSize(w, h, false); this.w = w; this.h = h; }
   zera() { this.soma = this.conta = 0; this.calma = 1.5; }
 
   /** Média do tempo entre quadros: se o aparelho não acompanha, baixa um nível; se sobra folga no celular, experimenta a imagem mais nítida uma vez. */
   mede(dt) {
+    if (this.fps) { this.fn++; this.ft += dt; if (this.ft > 0.5) { this.fps.textContent = `${Math.round(this.fn / this.ft)} fps`; this.fn = this.ft = 0; } }
     if (this.prefs.qualidade !== 'auto' || document.hidden) return; if (this.calma > 0) { this.calma -= dt; return; } if (dt > 0.25) return;
     this.soma += dt; if (++this.conta < 50) return; const m = this.soma / this.conta; this.soma = this.conta = 0;
     if (this.teste) { const caiu = m > this.teste; this.teste = --this.voltas > 0 && !caiu ? this.teste : 0; if (caiu) { this.nivel = 1; this.aplica(); this.calma = 1.2; } return; }

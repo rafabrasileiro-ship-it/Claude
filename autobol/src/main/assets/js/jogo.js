@@ -1,18 +1,19 @@
 // Uma partida do começo ao fim: liga controles, simulação, IA, câmera, tela e som. Também toca a partida de fundo do menu.
 import { Partida, PASSO, limita, volta } from './sim.js';
 import { pensa } from './ia.js';
-import { CARROS, carroDe, estadioDe, difDe } from './dados.js';
+import { CARROS, carroDe, carroCom, reforca, melhora, estadioDe, difDe } from './dados.js';
 import { Vista, Gravador } from './partida3d.js';
 
 export const CORES = ['#1559e8', '#e5281c'];
 const R = Math.random, sorteia = l => l[R() * l.length | 0];
 
-/** Escala os carros: o jogador, os companheiros e os rivais, sem repetir dentro do time. */
-export function escala(meu, n, rival) {
-  const t = [[], []];
-  if (meu) t[0].push({ modelo: carroDe(meu), humano: true });
-  if (rival) t[1].push({ modelo: carroDe(rival), humano: false });
-  for (const time of t) while (time.length < n) time.push({ modelo: sorteia(CARROS.filter(c => !time.some(j => j.modelo === c) && !(n === 1 && c.id === meu))), humano: false });
+/** Escala os carros: o jogador, os companheiros e os rivais, sem repetir dentro do time. niveis: peças do carro do jogador;
+    dif (0 a 2) diz quanto do investimento dele os outros acompanham: nada no Fácil, um terço no Médio, dois terços no Difícil. */
+export function escala(meu, n, rival, niveis = null, dif = 0) {
+  const t = [[], []], b = niveis ? melhora(niveis) * Math.min(2, dif) / 3 : 0;
+  if (meu) t[0].push({ modelo: niveis ? carroCom(meu, niveis) : carroDe(meu), humano: true });
+  if (rival) t[1].push({ modelo: reforca(carroDe(rival), b), humano: false });
+  for (const time of t) while (time.length < n) time.push({ modelo: reforca(sorteia(CARROS.filter(c => !time.some(j => j.modelo.id === c.id) && !(n === 1 && c.id === meu))), b), humano: false });
   return t;
 }
 
@@ -23,7 +24,7 @@ export class Jogo {
   monta(E, cfg) {
     this.desmonta(); const fundo = !!cfg.fundo, n = cfg.modo || 2, dif = difDe(cfg.dif ?? 1);
     this.cfg = cfg; this.E = E; this.fundo = fundo;
-    this.p = new Partida({ estadio: E.est, times: cfg.times || escala(fundo ? null : cfg.meu, n, cfg.rival), tempo: cfg.tempo || 120, semente: R() * 1e9 | 0, difs: fundo ? [difDe(2), difDe(2)] : [difDe(Math.max(1, cfg.dif ?? 1)), dif], livre: fundo });
+    this.p = new Partida({ estadio: E.est, times: cfg.times || escala(fundo ? null : cfg.meu, n, cfg.rival, cfg.niveis, cfg.dif ?? 1), tempo: cfg.tempo || 120, semente: R() * 1e9 | 0, difs: fundo ? [difDe(2), difDe(2)] : [difDe(Math.max(1, cfg.dif ?? 1)), dif], livre: fundo });
     this.meu = this.p.carros.findIndex(c => c.humano); this.eu = this.meu >= 0 ? this.p.carros[this.meu] : null;
     this.g = new Gravador(this.p); this.g.grava(); this.g.grava();
     this.vista = new Vista(E, this.p, this.modelos, { cores: CORES, meu: this.meu, reflexo: 1, leve: this.motor.leve });

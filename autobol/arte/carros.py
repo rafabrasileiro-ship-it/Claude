@@ -85,6 +85,22 @@ def placa(alvo_z, y, larg, alt, texto_, D, frente=False, inclina=0):
     return o
 
 
+def bateria(x, y, z, larg=.17, alt=.15, comp=.20):
+    o = [caixa(x, y - alt * .06, z, larg, alt * .88, comp, 'preto', .010, 2), caixa(x, y + alt * .43, z, larg * 1.03, alt * .16, comp * 1.02, 'amarelo', .008, 1)]
+    for s, m in ((1, 'costura'), (-1, 'fosco')):
+        q = z + s * comp * .32; o += [cilindro((x, y + alt * .60, q), .016, .035, 'y', 'cromo', 10), caixa(x, y + alt * .64, q, .038, .022, .030, m, .005, 1), tubo(resample([(x, y + alt * .66, q), (x, y + alt * .85, q + s * .02), (x + math.copysign(.05, x), y + alt * .60, q + s * .06), (x + math.copysign(.07, x), y - alt * .5, q + s * .05)], .03, False, 2), .009, m, 6)]
+    return o
+
+
+def reservatorio(x, y, z, larg=.13, alt=.16, comp=.15, tampa='pinca', corpo='branco'):
+    return [caixa(x, y, z, larg, alt, comp, corpo, .020, 3), caixa(x, y - alt * .12, z, larg * 1.01, alt * .30, comp * 1.01, 'mostrador' if tampa == 'pisca' else corpo, .018, 2), cilindro((x, y + alt * .56, z), .030, .035, 'y', tampa, 16, b=.006)]
+
+
+def radiador(y0, y1, z, larg):
+    o = [caixa(0, (y0 + y1) / 2, z, larg, y1 - y0, .030, 'fosco')] + [caixa(s * larg / 2, (y0 + y1) / 2, z, .045, y1 - y0 + .02, .055, 'aco', .010, 2) for s in (1, -1)] + [caixa(0, y1 + .012, z, larg + .03, .035, .06, 'aco', .010, 2), cilindro((larg * .30, y1 + .042, z), .026, .026, 'y', 'cromo', 16, b=.005)]
+    return o + [caixa(0, y, z - .017, larg * .93, .004, .004, 'aco') for y in np.linspace(y0 + .02, y1 - .02, 12)]
+
+
 def termina(c, corpo, lisa, ang=32):
     suaviza(corpo, ang); lisa.aplica(corpo)
 
@@ -289,6 +305,9 @@ def canhao(c):
     if D:
         capo = abre(corpo, cont, 'y', .90, 2.0, 'cofre', .009, .024)
         cava(corpo, arredonda([(-.58, 1.04), (.58, 1.04), (.58, 2.13), (-.58, 2.13)], .05, 3), 'y', .34, 1.4, 'cofre')
+        c += bateria(-.445, .80, 1.150, .22, .20, .16) + [caixa(-.445, .685, 1.15, .25, .02, .19, 'aco', .005, 1)]
+        c += reservatorio(.345, .80, 1.12, .13, .17, .12, 'pisca') + reservatorio(.495, .80, 1.13, .12, .19, .14, 'preto')
+        c += radiador(.36, .70, 2.092, 1.00)
         suaviza(capo, 32); lisa.aplica(capo)
         pinos = [q for s in (1, -1) for q in (cilindro((s * .60, altura(bvh, .60, 2.12) + .004, 2.12), .022, .010, 'y', 'cromo', 14), cilindro((s * .60, altura(bvh, .60, 2.12) + .012, 2.12), .008, .018, 'y', 'aco', 8))]
         c.capos['capo'] = dict(obs=[capo, sc] + bo + pinos + palavra(bvh, 'V8', .17, (.60, 1.5, 1.42), *CIMA) + palavra(bvh, 'V8', .17, (-.60, 1.5, 1.42), *CIMA), pivo=(0, 1.0, 1.03), eixo='x', ang=-1.0)
@@ -528,14 +547,15 @@ def gatuno(c):
     v, b = separa_vidro(cap, .02, .006, det=D); c.vidro.append(v); c += [cap] + b
     c += banco(0, .30, -.36, D, .80, 'banco') + piloto(0, .305, -.30, D, .84, (.13, .50, .40), 'mostrador') + volante(0, .74, .08, D, .12) + painel(0, .76, .42, .84, D, (-.14, 0, .14))
     # capô da frente em duas metades, que abrem como asas
-    cont = [(-.50, 1.05), (.50, 1.05), (.47, 1.62), (.26, 1.98), (-.26, 1.98), (-.47, 1.62)]
+    cont = [(-.374, 1.05), (.374, 1.05), (.374, 1.70), (.24, 1.98), (-.24, 1.98), (-.374, 1.70)]
     if D:
         cap2 = abre(corpo, cont, 'y', .24, 1.6, 'cofre', .010, .020)
+        yd = altura(bvh, .374, 1.06), altura(bvh, .374, 1.69); ei = np.array((0, yd[1] - yd[0], .63)); ei = [round(float(q), 5) for q in ei / np.linalg.norm(ei)]    # a dobradiça acompanha a queda do bico
         for s, nome in ((1, 'capo_e'), (-1, 'capo_d')):
             q = copia(cap2); booleana(q, prisma([(s * .004, .8), (s * .8, .8), (s * .8, 2.4), (s * .004, 2.4)] if s > 0 else [(s * .8, .8), (s * .004, .8), (s * .004, 2.4), (s * .8, 2.4)], 'y', 0, 2, 'forro'), 'INTERSECT')
             suaviza(q, 14); lisa.aplica(q)
-            li = vinco(bvh, de_cima([(s * .10, 1.14), (s * .40, 1.14), (s * .37, 1.58), (s * .12, 1.80)]), (0, 1.5, 0), *CIMA, .010, 'luz', .003, fecha=True)
-            c.capos[nome] = dict(obs=[q] + li, pivo=(s * .50, .80, 1.3), eixo='z', ang=-s * 1.25)
+            li = vinco(bvh, de_cima([(s * .08, 1.14), (s * .31, 1.14), (s * .31, 1.62), (s * .10, 1.82)]), (0, 1.5, 0), *CIMA, .010, 'luz', .003, fecha=True)
+            c.capos[nome] = dict(obs=[q] + li, pivo=(s * .374, yd[0], 1.06), eixo=ei, ang=-s * 1.70)
         bpy.data.objects.remove(cap2)
     else:
         c += vinco(bvh, de_cima(cont), (0, 1.5, 0), *CIMA, .014, 'vao', .003, .2, True) + vinco(bvh, de_cima([(0, 1.05), (0, 1.98)]), (0, 1.5, 0), *CIMA, .014, 'vao', .003, .2)
@@ -591,7 +611,7 @@ def gatuno(c):
     # garras do para-choque
     c += par(tubo([(.62, .40, 1.86), (.68, .36, 2.16), (.58, .36, 2.34), (.48, .37, 2.40)], .045, 'friso', 12 if D else 6))
     c += lados(bvh, 5, .60, -.02, .13, 1.5, D=D)
-    c.info.update(bocal=[(.40, .47, -2.24), (-.40, .47, -2.24)], ima=[(.60, 1.42, .50), (-.60, 1.42, .50)], cofre=dict(pos=(0, .24, 1.46), larg=.92, comp=.78, alt=.50, bico=.32))
+    c.info.update(bocal=[(.40, .47, -2.24), (-.40, .47, -2.24)], ima=[(.60, 1.42, .50), (-.60, 1.42, .50)], cofre=dict(pos=(0, .24, 1.44), larg=.92, comp=.78, alt=.50, bico=.32, esc=.87))
     r = lambda R, w, a: aro(a, w, 'gatuno', D) + pneu(R, w, a, 'liso', D)
     c.extras['roda_d'] = r(.43, .34, .30); c.extras['roda_t'] = r(.46, .42, .32)
     if D:

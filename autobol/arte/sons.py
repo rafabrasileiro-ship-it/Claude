@@ -306,8 +306,21 @@ def telas():
     x = le('musica', canais=2); grava('musica', nivela(volta(np.concatenate([x, x[:seg(.3)]]), len(x) / SR, .02), rms=-17), 104, laco=True)
 
 
+def oficina():
+    """Capô, chave de impacto, guincho de corrente, motor encaixando, partida e moedas."""
+    um = lambda x: x / np.abs(x).max()
+    trava = um(env(le('1506', .80, .3), .001, .12)); tampa = um(env(le('0119'), .001, .12)); mala = um(env(le('1512', 6.45, .5), .002, .25)); chapa = um(env(le('1771', .04, 1.0), .001, .8)); ar = le('1486', 5, 3); ar /= np.sqrt((ar ** 2).mean())
+    n = seg(1.0); t = np.arange(n) / SR; sopro = filtro(ar[:n], 900, 6500) * np.interp(t, [0, .10, .30, .75, 1.0], [0, .15, .9, .35, 0]); range_ = filtro(anda(um(le('1512', .05, .35)), .55)[:seg(.6)], 90, 2600)
+    grava('capo', nivela(env(soma((trava, 0, .9), (anda(tampa, 1.25), .015, .55), (um(env(range_, .02, .25)), .10, .35), (sopro, .10, .16), (baque(150, 80, .10), .82, .55), (anda(trava, .7), .80, .5)), .001, .1)), 80)
+    x = le('0964', 4.35, .60); y = le('0965', .15, .42); grava('chave', nivela(env(soma((um(filtro(x, 90, 9000)), 0, 1), (um(filtro(y, 90, 9000)), .56, .8)), .004, .08)), 80)
+    x = le('1133', 6.0, 1.25); grava('guincho', nivela(env(um(filtro(x, 140, 8500)), .03, .3)), 72)
+    grava('encaixe', nivela(np.tanh(soma((mala, 0, 1.0), (anda(tampa, .8), .004, .8), (anda(chapa, .85), .006, .30), (anda(trava, .8), .11, .55), (baque(120, 36, .45), 0, .95)) * 1.5)), 88)
+    x = le('0872', .42, .95); grava('arranque', nivela(env(um(filtro(x, 80, 7000)), .01, .12)), 80)
+    x = le('0193', .13, .95); y = le('0194', 5.95, .6); grava('moedas', nivela(env(soma((um(filtro(x, 300)), 0, 1), (um(filtro(y, 300)), .16, .7)), .001, .3)), 80)
+
+
 FAZ = dict(motores=lambda: [f() for f in (m_flecha, m_canhao, m_besouro, m_gatuno, m_brutus, m_foguete)], multidao=multidao, gritos=gritos, batucada=batucada, tambores=tambores, neon=neon, vento=vento, pinguins=pinguins,
-           bola=bola, batidas=batidas, lances=lances, chao=chao, juiz=juiz, buzinas=buzinas, telas=telas)
+           bola=bola, batidas=batidas, lances=lances, chao=chao, juiz=juiz, buzinas=buzinas, telas=telas, oficina=oficina)
 
 if __name__ == '__main__':
     if os.path.exists(VOLTAS_JS):

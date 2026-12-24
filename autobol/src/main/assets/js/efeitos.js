@@ -180,6 +180,9 @@ export class Fita {
 
 export const rgb = cor;
 
+/** Cor do fogo do turbo em cada nível do nitro: [miolo, corpo]. */
+export const CHAMAS = [[[3.2, 2.2, 0.9], [2.6, 0.85, 0.2]], [[3.4, 3.1, 1.7], [3.0, 1.6, 0.22]], [[2.0, 3.4, 1.5], [0.35, 2.6, 0.45]], [[2.7, 1.9, 3.5], [1.4, 0.35, 3.3]], [[2.6, 3.4, 3.5], [0.25, 2.3, 3.4]]];
+
 /** Muro invisível: onde a bola bate, uma malha de hexágonos acende e some. */
 export class Campo {
   constructor(max = 5) {

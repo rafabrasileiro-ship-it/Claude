@@ -66,6 +66,27 @@ export function materialVidro(opcoes = {}) {
   m.userData.u = m.uniforms; return m;
 }
 
+/* As peças da oficina aparecem no carro: cada nível de pneu pinta os aros, cada nível de blindagem pinta as proteções. Nível 1 é a cor de fábrica. */
+const AROS = [null, [0.80, 0.84, 0.90, 0.85], [0.78, 0.02, 0.03, 1], [0.95, 0.60, 0.10, 1], [0.02, 0.78, 0.95, 1]];
+const FRISOS = [null, [0.42, 0.46, 0.52, 0.9], [0.95, 0.62, 0.03, 1], [0.70, 0.02, 0.03, 1], [1.0, 0.70, 0.18, 1]];
+export function veste(carro, niveis) {
+  const u = carro.mat.userData.u, a = niveis && AROS[niveis[2] - 1], f = niveis && FRISOS[niveis[5] - 1];
+  if (a) u.uAro.value.set(...a); else u.uAro.value.w = 0; if (f) u.uFriso.value.set(...f); else u.uFriso.value.w = 0;
+}
+
+const EIXOS = { x: new THREE.Vector3(1, 0, 0), y: new THREE.Vector3(0, 1, 0), z: new THREE.Vector3(0, 0, 1) };
+
+/** Motor solto (níveis 1 a 5 do arquivo motor_<carro>.json): as polias, ventoinhas e turbos ficam separados para girar. */
+export function criaMotor({ pecas }, nivel, mat) {
+  const grupo = new THREE.Group(), giram = [], nome = 'motor_' + nivel;
+  for (const k in pecas) {
+    if (k !== nome && !k.startsWith(nome + '_')) continue; const p = pecas[k], m = malhaDe(p, mat); m.castShadow = true;
+    if (!p.extras) { grupo.add(m); continue; }
+    const g = new THREE.Group(); g.position.set(...p.extras.pivo); m.position.sub(g.position); g.add(m); grupo.add(g); giram.push({ g, eixo: p.extras.eixo, vel: p.extras.vel });
+  }
+  return { nivel, grupo, gira(dt, k) { for (const q of giram) q.g.rotation[q.eixo] = (q.g.rotation[q.eixo] + q.vel * k * dt) % 6.28318; } };
+}
+
 /** Monta um carro. Devolve o grupo e o que a animação precisa mexer. */
 export function criaCarro(modelos, id, cor, opcoes = {}) {
   const { pecas, extras } = modelos, info = extras[id], mat = materialCarro(cor, opcoes);
@@ -87,7 +108,7 @@ export function criaCarro(modelos, id, cor, opcoes = {}) {
   const capos = [];                                              // só no modelo da garagem
   for (const nome in pecas) if (nome.startsWith(id + '_capo')) {
     const p = pecas[nome], g = new THREE.Group(), m = malhaDe(p, mat); m.castShadow = true;
-    g.position.set(...p.extras.pivo); m.position.sub(g.position); g.add(m); chassi.add(g); capos.push({ g, eixo: p.extras.eixo, ang: p.extras.ang });
+    g.position.set(...p.extras.pivo); m.position.sub(g.position); g.add(m); chassi.add(g); capos.push({ g, eixo: Array.isArray(p.extras.eixo) ? new THREE.Vector3(...p.extras.eixo) : EIXOS[p.extras.eixo], ang: p.extras.ang });
   }
   const rodas = [];
   info.rodas.forEach(([x, y, z, r], i) => {
@@ -105,7 +126,7 @@ export function criaCarro(modelos, id, cor, opcoes = {}) {
     /** Sol que chega no carro (0 a 1): muda na sombra do estádio. */
     luz(sol, claro = 1) { mat.userData.u.uSol.value = sol; if (vidro) { vidro.uniforms.uSol.value = sol; vidro.uniforms.uLuz.value = 0.4 + 0.6 * claro; } },
     /** Abre o capô: 0 fechado, 1 aberto. */
-    abre(k) { for (const c of capos) c.g.rotation[c.eixo] = c.ang * k; },
+    abre(k) { for (const c of capos) c.g.quaternion.setFromAxisAngle(c.eixo, c.ang * k); },
     descarta() { mat.dispose(); if (vidro) vidro.dispose(); },
   };
 }

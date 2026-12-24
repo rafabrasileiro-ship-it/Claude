@@ -477,7 +477,7 @@ def moldura(ob, mat, larg, borda):
 
 def bolinha(x, y, z, r, D):
     """Bola de futebol em miniatura: gomos pretos em volta dos 12 vértices do icosaedro."""
-    n = 20 if D else 10
+    n = 64 if D == 2 else 20 if D else 10
     ob = giro([(max(1e-5, math.sin(PI * k / n)) * r, -math.cos(PI * k / n) * r) for k in range(n + 1)], 'y', (0, 0, 0), 'branco', n * 2, tampa=False)
     f = (1 + 5 ** .5) / 2; V = [Vector(v).normalized() for a in (1, -1) for b in (f, -f) for v in ((0, a, b), (a, b, 0), (b, 0, a))]
     pinta(ob, lambda nn, c, m: max(Vector(c).normalized().dot(v) for v in V) > .925, 'preto')

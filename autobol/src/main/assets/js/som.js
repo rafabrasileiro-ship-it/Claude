@@ -2,6 +2,8 @@
 import { VOLTAS } from './voltas.js';
 
 const MENU = ['clique', 'troca', 'confirma', 'multidao'];
+/** Sons da oficina, buscados quando ela abre. */
+export const OFICINA = ['capo', 'chave', 'guincho', 'encaixe', 'arranque', 'moedas', 'turbo', 'turbo_v', 'derrapa', 'chutao', 'canhao', 'pastilha', 'batidao'];
 const LANCES = ['chute1', 'chute2', 'chute3', 'chutao', 'canhao', 'quique1', 'quique2', 'trave', 'defesa', 'batida1', 'batida2', 'batida3', 'batidao', 'parede', 'bote', 'mergulho', 'roubo', 'domina', 'turbo', 'turbo_v', 'pastilha', 'pede',
   'apito1', 'apito2', 'apito3', 'conta', 'vai', 'fogos', 'taca', 'festa', 'viva', 'uuh'];
 // cama: [som, volume, velocidade]; chao: som dos pneus escorregando; tom: velocidade das vozes; abafa: corte dos agudos (Hz)
@@ -75,6 +77,19 @@ export class Som {
     if (!this.ctx) return; for (const v of this.camas) this.para(v, 0.8); this.camas = []; const casa = CASA[id] || null; this.casa = casa; const lista = casa ? casa.cama : [['multidao', 1]];
     for (const [n, vol, taxa] of lista) { const v = this.volta(n, n === 'multidao' || n === 'pinguins' ? this.abertura : this.publico, 0, taxa || 1); if (v) { v.vol = vol; v.gente = n === 'multidao' || n === 'pinguins'; this.camas.push(v); } }
     this.surdo.frequency.setTargetAtTime(casa && casa.abafa ? casa.abafa : 20000, this.ctx.currentTime, 0.1);
+  }
+
+  /* ---------------------------------------------------------------- oficina */
+  /** Põe um motor na bancada (mudo até giraProva) ou tira (null). A música abaixa enquanto ele está ligado. */
+  prova(id) {
+    const c = this.ctx, q = this.pv; if (!c || (q && q.id === id) || (!q && !id)) return; if (q) { this.pv = null; for (const k of ['b', 'a']) this.para(q[k], 0.25); setTimeout(() => q.g.disconnect(), 700); }
+    if (this.musica) this.fundo.gain.setTargetAtTime(id ? 0.12 : 0.42, c.currentTime, 0.35); if (!id) return; const g = c.createGain(), v = this.pv = { id, g, m: MOTORES[id] }; g.gain.value = 0; g.connect(this.tela);
+    this.carrega([`m_${id}_b`, `m_${id}_a`]).then(() => { if (this.pv === v) { v.b = this.volta(`m_${id}_b`, g); v.a = this.volta(`m_${id}_a`, g); } });
+  }
+  /** Giro do motor da bancada (0 a 1) e volume. */
+  giraProva(giro, vol) {
+    const v = this.pv; if (!v || !v.b || !v.a) return; const t = this.ctx.currentTime, m = v.m, hz = m.min + (m.max - m.min) * giro, x = suave(0.10, 0.52, giro) * Math.PI / 2;
+    v.b.g.gain.setTargetAtTime(Math.cos(x) * 0.85, t, 0.03); v.a.g.gain.setTargetAtTime(Math.sin(x), t, 0.03); v.b.s.playbackRate.setTargetAtTime(hz / m.b, t, 0.03); v.a.s.playbackRate.setTargetAtTime(hz / m.a, t, 0.03); v.g.gain.setTargetAtTime(vol * m.vol * (0.30 + 0.55 * giro), t, 0.04);
   }
 
   /** b = true quando está nos menus (toca música); false quando a partida começa. */

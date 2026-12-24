@@ -2,10 +2,10 @@
 import * as THREE from './lib/three.module.min.js';
 import { BOLA_R, GOL } from './dados.js';
 import { volta, limita } from './sim.js';
-import { criaCarro } from './carro3d.js';
+import { criaCarro, veste } from './carro3d.js';
 import { criaGoleiro, animaGoleiro } from './goleiro3d.js';
 import { criaBola } from './bola3d.js';
-import { Particulas, Marcas, Decalques, Fita, Campo, rgb } from './efeitos.js';
+import { Particulas, Marcas, Decalques, Fita, Campo, rgb, CHAMAS } from './efeitos.js';
 
 const NC = 12, NB = 8, NG = 6;                          // números por carro, bola e goleiro em cada foto
 const mix = (a, b, t) => a + (b - a) * t;
@@ -33,7 +33,7 @@ export class Vista {
     this.cores = op.cores; this.rgbTime = op.cores.map(rgb); this.grupo = new THREE.Group(); E.cena.add(this.grupo);
     const ref = { reflexo: op.reflexo ?? 1 }, refCarro = { ...ref, u: E.u };
     this.carros = partida.carros.map(c => {
-      const v = criaCarro(mod.carros, c.modelo.id, op.cores[c.time], refCarro); this.grupo.add(v.grupo);
+      const v = criaCarro(mod.carros, c.modelo.id, op.cores[c.time], refCarro), pecas = c.modelo.niveis; this.grupo.add(v.grupo); veste(v, pecas); v.cha = CHAMAS[pecas ? pecas[1] - 1 : 0];
       return Object.assign(v, { c, s: { x: 0, y: 0, z: 0, h: 0, vf: 0, w: 0, derrapa: 0, turbo: 0, freando: 0, tonto: 0, carga: -1, bote: 0 }, rol: 0, vrol: 0, arf: 0, varf: 0, alt: 0, valt: 0, vfa: 0, dir: 0, coice: 0, sol: 1, claro: 1, pinga: 0, fogo: 0 });
     });
     this.goleiros = partida.goleiros.map(g => { const v = criaGoleiro(mod.goleiros, E.vis.goleiro, op.cores[g.time], ref); this.grupo.add(v.grupo); return Object.assign(v, { g, e: { x: 0, z: 0, vx: 0, mergulho: 0, lado: 1, tonto: 0 }, humor: 0 }); });
@@ -156,7 +156,7 @@ export class Vista {
       if (chao && v.pinga > 1) { v.pinga -= 1; this.fx.nova({ x, y: 0.15, z, vx: -sx * vel * 0.12 + (R() - 0.5) * 2, vy: 0.8 + R() * 1.4 + arr, vz: -cz * vel * 0.12 + (R() - 0.5) * 2, cor: this.corPo, tipo: this.gelo && R() < 0.3 ? 6 : 0, de: 0.3, ate: 1.1 + arr * 1.2, dura: (0.5 + R() * 0.5) * (this.lua ? 2.2 : 1), alfa: 0.24 + 0.22 * Math.min(1, arr), arrasto: 1.6, giro: R() - 0.5, peso: this.lua ? 0.6 : 0 }); }
     });
     // turbo: chamas nos escapes
-    if (s.turbo) { v.fogo += dt * 95; while (v.fogo > 1) { v.fogo -= 1; for (const q of info.bocal) { const g = info.bocal_r ? 1 : 0, cima = info.fumaca_cima, x = s.x + cz * q[0] + sx * q[2], z = s.z - sx * q[0] + cz * q[2], f = 7 + R() * 5; this.fx.nova({ x, y: s.y + q[1], z, vx: s.vf * sx * 0.55 - (cima ? 0 : sx * f), vy: cima ? 5 : (R() - 0.3) * 0.8, vz: s.vf * cz * 0.55 - (cima ? 0 : cz * f), cor: R() < 0.35 ? [3.2, 2.2, 0.9] : g ? [3.2, 1.0, 0.25] : [2.6, 0.85, 0.2], tipo: 4, soma: 1, de: g ? 0.62 : 0.30, ate: g ? 0.18 : 0.08, dura: 0.12 + R() * (g ? 0.16 : 0.1), alfa: 0.9, giro: 8 }); } } }
+    if (s.turbo) { v.fogo += dt * 95; while (v.fogo > 1) { v.fogo -= 1; for (const q of info.bocal) { const g = info.bocal_r ? 1 : 0, cima = info.fumaca_cima, x = s.x + cz * q[0] + sx * q[2], z = s.z - sx * q[0] + cz * q[2], f = 7 + R() * 5; this.fx.nova({ x, y: s.y + q[1], z, vx: s.vf * sx * 0.55 - (cima ? 0 : sx * f), vy: cima ? 5 : (R() - 0.3) * 0.8, vz: s.vf * cz * 0.55 - (cima ? 0 : cz * f), cor: v.cha[R() < 0.35 ? 0 : 1], tipo: 4, soma: 1, de: g ? 0.62 : 0.30, ate: g ? 0.18 : 0.08, dura: 0.12 + R() * (g ? 0.16 : 0.1), alfa: 0.9, giro: 8 }); } } }
     else if (info.fumaca_cima && ac > 9 && R() < dt * 30) for (const q of info.bocal) this.fx.nova({ x: s.x + cz * q[0] + sx * q[2], y: q[1], z: s.z - sx * q[0] + cz * q[2], vy: 2.4, vx: (R() - 0.5), cor: [0.12, 0.12, 0.13], tipo: 0, de: 0.2, ate: 0.9, dura: 0.6, alfa: 0.4, arrasto: 1 });
     // ímã do Gatuno: faíscas até a bola do rival
     if (info.ima && this.b.viva && ops.dono >= 0 && ops.dono !== c.time) { const dx = this.b.x - s.x, dz = this.b.z - s.z, dist = Math.hypot(dx, dz); if (dist < 7.5 && dx * sx + dz * cz > 0 && R() < dt * 40) { const q = info.ima[R() < 0.5 ? 0 : 1], x = s.x + cz * q[0] + sx * q[2], z = s.z - sx * q[0] + cz * q[2], n = 5; for (let i = 1; i <= n; i++) { const f = i / n; this.fx.nova({ x: mix(x, this.b.x, f) + (R() - 0.5) * 0.5, y: mix(q[1], this.b.y, f) + (R() - 0.5) * 0.5, z: mix(z, this.b.z, f) + (R() - 0.5) * 0.5, cor: this.rgbTime[c.time].map(k2 => k2 * 2 + 0.8), tipo: 6, soma: 1, de: 0.13, ate: 0.03, dura: 0.10, alfa: 1 }); } } }
