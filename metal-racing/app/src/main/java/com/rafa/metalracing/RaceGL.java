@@ -517,9 +517,12 @@ final class RaceGL implements Stage.Extra {
     /** Item preso à parede da casca: gira em torno da normal dela. */
     private void item(int i) {
         float[] p = r.arena.pick[i]; int ty = r.arena.pickType[i], c = PICK[ty]; float x = p[0], y = p[1], z = p[2]; if (!s.visible(x, y, z, 4f)) return;
-        float bob = .60f + .22f * (float) Math.sin(time * 3f + i), g = .22f + .10f * (float) Math.sin(time * 4f + i), sz = t.globe ? 3.0f : 2.5f; Stage.Item it = s.add(cg.mesh(ty == 0 ? "w_grana" : ty == 1 ? "w_reparo" : "w_municao")); stand(it, x + p[3] * bob, y + p[4] * bob, z + p[5] * bob, p[3], p[4], p[5], time * 1.5f + i, sz);
+        float near = 1f; if (r.phase == 0 && !warm) {   // na abertura a câmera passa perto da parede: um item colado nela taparia o carro
+            float ex = s.eye[0] - x, ey = s.eye[1] - y, ez = s.eye[2] - z; near = Math.max(0f, Math.min(1f, ((float) Math.sqrt(ex * ex + ey * ey + ez * ez) - 8f) / 5f)); if (near <= 0f) return;
+        }
+        float bob = .60f + .22f * (float) Math.sin(time * 3f + i), g = .22f + .10f * (float) Math.sin(time * 4f + i), sz = (t.globe ? 3.0f : 2.5f) * near; Stage.Item it = s.add(cg.mesh(ty == 0 ? "w_grana" : ty == 1 ? "w_reparo" : "w_municao")); stand(it, x + p[3] * bob, y + p[4] * bob, z + p[5] * bob, p[3], p[4], p[5], time * 1.5f + i, sz);
         it.bx = x; it.by = y; it.bz = z; it.br = 4f; it.dirt = 0f; it.wear = .05f; it.flash[0] = (c >> 16 & 255) / 255f * g; it.flash[1] = (c >> 8 & 255) / 255f * g; it.flash[2] = (c & 255) / 255f * g;
-        fx.now(Fx.GLOW, x + p[3] * 1.4f, y + p[4] * 1.4f, z + p[5] * 1.4f, 3.0f + .5f * (float) Math.sin(time * 4f + i), 0f, c, .34f, 1f); light(x + p[3] * 2f, y + p[4] * 2f, z + p[5] * 2f, 6f, it.flash[0] * 5f, it.flash[1] * 5f, it.flash[2] * 5f, 3f);
+        fx.now(Fx.GLOW, x + p[3] * 1.4f, y + p[4] * 1.4f, z + p[5] * 1.4f, 3.0f + .5f * (float) Math.sin(time * 4f + i), 0f, c, .34f * near, 1f); light(x + p[3] * 2f, y + p[4] * 2f, z + p[5] * 2f, 6f, it.flash[0] * 5f, it.flash[1] * 5f, it.flash[2] * 5f, 3f);
     }
     /** Põe a malha em pé numa superfície de normal n (unitária), girada de ang em torno dela, com escala k. */
     private void stand(Stage.Item it, float x, float y, float z, float nx, float ny, float nz, float ang, float k) {

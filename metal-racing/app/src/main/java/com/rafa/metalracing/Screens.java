@@ -184,7 +184,7 @@ final class Screens {
     }
 
     // ------------------------------------------------------------------ pistas de teste
-    private static final String[] TN = {"TESTE", "DOIS NÍVEIS", "TUBO", "GLOBO DA MORTE", "DRIFT"}, TA = {"pista1.jpg", "pista4.jpg", "pista6.jpg", "pista3.jpg", "pista5.jpg"}, TD = {"Looping, parafuso, morro e rampa num circuito só. Sem adversários.", "Duas retas sobrepostas ligadas por looping e parafuso: velocidade máxima, sem curvas.", "Duas retas dentro de um tubo, uma 40 m abaixo da outra. Na descida, suba pela parede: quem vai reto despenca.", "Gire dentro da esfera de aço e tente a volta completa na vertical.", "Pista larga e pneus soltos para derrapar à vontade."};
+    private static final String[] TN = {"TESTE", "DOIS NÍVEIS", "TUBO", "GLOBO DA MORTE", "DRIFT"}, TA = {"pista1.jpg", "pista4.jpg", "pista6.jpg", "pista3.jpg", "pista5.jpg"}, TD = {"Looping, parafuso, morro e rampa num circuito só. Sem adversários.", "Duas retas sobrepostas ligadas por looping e parafuso: velocidade máxima, sem curvas.", "Duas retas num tubo largo, uma 40 m abaixo da outra. Desça pela parede ou o carro despenca.", "Gire dentro da esfera de aço e tente a volta completa na vertical.", "Pista larga e pneus soltos para derrapar à vontade."};
     private static final int[] TM = {1, 4, 6, 3, 5}, TI = {Icon.LOOP, Icon.SPEED, Icon.COIL, Icon.WEB, Icon.TIRE};
     private void tests() {
         float W = u.W, H = u.H, gap = 8f, cw = (W - 4 * gap) / 5f, y = 44f, h = Math.min(H - y, 330f); y += Math.max(0f, (H - y - h) * .4f);

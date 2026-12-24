@@ -14,9 +14,9 @@ final class Arena {
 
     Arena(Race r) {
         this.r = r; t = r.track; tb = t.tubo; globe = t.globe; cx = t.px[0]; cy = t.py[0]; R = globe ? Car.GLOBE_R : Tubo.R; g = (globe ? Car.GLOBE_G : 26f) * r.pl.gravity;
-        if (globe) {   // batalha: três caixas de munição e três de reparo, alternadas, na parte de baixo da esfera; no treino não há itens
+        if (globe) {   // batalha: três caixas de munição e três de reparo, alternadas, na parte de baixo da esfera, à mesma distância das duas largadas; no treino não há itens
             pick = new float[r.battle ? 6 : 0][]; pickType = new int[pick.length];
-            for (int i = 0; i < pick.length; i++) { double a = i * Math.PI / 3 + .5, p = i % 2 == 0 ? .95 : 1.35; pick[i] = spot((float) (Math.sin(p) * Math.cos(a)), (float) (Math.sin(p) * Math.sin(a)), (float) -Math.cos(p)); pickType[i] = i % 2 == 0 ? 2 : 1; }
+            for (int i = 0; i < pick.length; i++) { double a = i * Math.PI / 3 - .262, p = i % 2 == 0 ? .95 : 1.35; pick[i] = spot((float) (Math.sin(p) * Math.cos(a)), (float) (Math.sin(p) * Math.sin(a)), (float) -Math.cos(p)); pickType[i] = i % 2 == 0 ? 2 : 1; }
         } else {
             pick = new float[t.pkIdx.length][]; pickType = t.pkType;
             for (int i = 0; i < pick.length; i++) { tb.at(t.pkIdx[i] * tb.len / t.n, q); float th = t.pkOff[i] / R, a = (float) Math.sin(th), b = (float) Math.cos(th); pick[i] = spot(q[9] * a - q[6] * b, q[10] * a - q[7] * b, q[11] * a - q[8] * b); }
@@ -39,7 +39,8 @@ final class Arena {
     // ---------------------------------------------------------------- largada e renascimento
     void place(Car c, int grid) {
         c.duel = r.battle; c.lastF = 0f; c.progress = 0f; if (r.battle) { c.quota = 3; load(c, 3); }
-        if (globe) { if (r.battle) Casca.placeGlobe(c, t, .75f, grid * (float) Math.PI, 1f, 0f); else { Casca.placeGlobe(c, t, 0f, 0f, 1f, 0f); c.ghx = 1f; c.ghy = c.ghz = 0f; } }
+        if (globe) { if (r.battle) Casca.placeGlobe(c, t, .62f, grid == 0 ? 2.356f : -.785f, grid == 0 ? 1f : -1f, 0f);   // frente a frente nos dois lados da tela, com o nariz para longe da câmera de cima
+            else { Casca.placeGlobe(c, t, 0f, 0f, 1f, 0f); c.ghx = 1f; c.ghy = c.ghz = 0f; } }
         else { Casca.placeTube(c, t, tb.len - 12f - 9f * (grid / 2), grid % 2 == 0 ? -.35f : .35f, 0f); c.progress = c.lastF - t.n; }
         c.ix = c.x; c.iy = c.y; c.iz = c.z; c.savePrev();
     }
