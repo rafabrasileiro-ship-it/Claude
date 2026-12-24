@@ -29,7 +29,13 @@ O APK é gerado pelo GitHub Actions (workflow **Gerar APK - Dedos Twister**):
 1. Pegue `dist/dedos-twister-v*.apk` nesta branch (ou o artefato `dedos-twister-apk` na aba **Actions**).
 2. No celular, abra o APK e permita "instalar apps de fontes desconhecidas".
 
-Se aparecer "app não instalado", desinstale a versão anterior primeiro (a chave de assinatura mudou).
+Se aparecer "app não instalado", desinstale a versão anterior primeiro: ela foi assinada com outra chave.
+
+### Chave de assinatura
+O Android só instala uma atualização por cima quando ela vem assinada com a mesma chave. A chave fica no
+segredo `DEDOS_CHAVE` do repositório (*Settings → Secrets and variables → Actions*), no formato
+`senha:keystore-em-base64`, nunca nos arquivos. Guarde uma cópia em lugar seguro: o GitHub não mostra o
+valor de um segredo depois de salvo. Sem o segredo, o build usa uma chave temporária e avisa.
 
 Sem voz do juiz? Em Configurações do Android → *Texto para fala*, instale a voz em português.
 

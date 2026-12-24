@@ -5,7 +5,7 @@ plugins {
 // Número da versão: sobe sozinho a cada build no GitHub (run number); local usa 1.
 def buildNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
 
-// Chave de assinatura criada e guardada pelo GitHub Actions (não fica no repositório).
+// Chave de assinatura: o GitHub Actions a monta a partir do segredo DEDOS_CHAVE (não fica no repositório).
 def ciKeystore = System.getenv('DEDOS_KEYSTORE')
 
 android {
