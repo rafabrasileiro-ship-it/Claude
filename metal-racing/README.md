@@ -128,6 +128,7 @@ próximo ponto decide. Caixas de munição e de conserto ficam na parede. Vitór
 - **Sons gravados e temáticos** no lugar dos bipes: estojo de munição cheio chacoalhando ao passar por cima dele, parafusadeira pneumática no conserto e nos aprimoramentos, caixa registradora e moedas no dinheiro, turbina no nitro, bigorna na contagem e buzina na largada, além de metralhadoras, foguete, morteiro, pulso elétrico, mina, óleo, napalm, explosão, bala e batida na lataria. Autores em `CREDITOS.md`.
 - **Looping e parafuso**: o carro não aparece mais virado para o lado errado por um instante ao entrar na fita, e carros que se tocam dentro dela escorregam para o lado em vez de serem arrancados do piso.
 - **Largada**: a treliça do pórtico some enquanto a câmera de abertura passa por ela, em vez de cobrir a tela.
+- **Toques**: a leitura do sensor de inclinação ganhou uma linha própria. Com o aparelho muito carregado, ela podia ocupar a linha que recebe os toques, a ponto de o Android avisar que o jogo não respondia.
 - **Menu principal** com a batalha; Oficina e Configurações dividem a última linha.
 
 ### v112
