@@ -72,7 +72,7 @@ final class Renderer {
 
     // ---------------------------------------------------------------- efeitos
     void explosion(float x, float y, float r) {
-        Fx f = newFx(); f.x = x; f.y = y; f.ring = true; f.max = f.life = 0.45f; f.ringR = r; f.color = 0xFFFFC107; fx.add(f);
+        Fx f = newFx(); f.x = x; f.y = y; f.z = lastRace != null && (lastRace.track.tall() || lastRace.arena != null) ? lastRace.exZ : 0f; f.ring = true; f.max = f.life = 0.45f; f.ringR = r; f.color = 0xFFFFC107; fx.add(f);
         for (int i = 0; i < 18; i++) {
             Fx q = newFx(); q.x = x; q.y = y; q.z = 0.5f;
             float a = rnd.nextFloat() * 6.28f, s = 4 + rnd.nextFloat() * r * 1.6f;
@@ -677,7 +677,7 @@ final class Renderer {
         for (int i = 0; i < r.cars.size(); i++) r.cars.get(i).pose(alpha);
         Track t = r.track; Catalog.Planet pl = r.pl;
         float fx0 = focus.ix, fy0 = focus.iy;
-        float tx = fx0 + focus.vx * 0.45f, ty = fy0 + focus.vy * 0.45f, tz = t.kind == 3 ? focus.iz : Math.max(0f, focus.iz) * 0.55f;   // acompanha também a altura
+        float tx = fx0 + focus.vx * 0.45f, ty = fy0 + focus.vy * 0.45f, tz = t.tall() ? focus.iz : Math.max(0f, focus.iz) * 0.55f;   // acompanha também a altura
         float zt = 1f;
         if (t.loopIdx >= 0) {
             int rel = t.wrap(focus.idx - t.loopIdx + t.n / 2) - t.n / 2;
@@ -701,13 +701,14 @@ final class Renderer {
             if (near) zt = 0.5f;
             if (focus.inLoop && focus.onTL) { tx = fx0; ty = fy0; }
         }
+        if (t.tubo != null) zt = 0.8f; else if (t.globe) zt = 0.62f;
         zoom += (zt - zoom) * Math.min(1f, dt * 2.5f);
         S = baseS * zoom;
         float k = Math.min(1f, dt * 4.5f);
         camX += (tx - camX) * k; camY += (ty - camY) * k; camZ += (tz - camZ) * k;
         if (Math.abs(camX - tx) > 120 || Math.abs(camY - ty) > 120) { camX = tx; camY = ty; camZ = tz; }
         shakeX = (rnd.nextFloat() - 0.5f) * shake * 14f * dp; shakeY = (rnd.nextFloat() - 0.5f) * shake * 14f * dp;
-        if (t.globe) { camX = t.px[0]; camY = t.py[0]; camZ = 8.4f; }   // câmera fixa no centro do globo
+        if (t.globe) { camX = t.px[0]; camY = t.py[0]; camZ = Car.GLOBE_R * 0.84f; }   // câmera fixa no centro do globo
 
         texT = now;
         cv.drawColor(pl.ground);
@@ -722,7 +723,7 @@ final class Renderer {
             p.setColor(poolCol); oval(cv, cx - rr * S * 1.73f / 1.0f * 0.5f, cy - rr * S * 0.5f, cx + rr * S * 0.87f, cy + rr * S * 0.5f);
         }
         // pista
-        int n = t.globe ? 0 : t.n;
+        int n = r.arena != null ? 0 : t.n;   // globo e tubo não têm fita de asfalto no chão
         int[] ord = t.kind == 3 ? levelOrder(t) : null;   // pista de dois níveis: do nível mais baixo ao mais alto
         for (int pp = 0; pp < (ord != null ? 1 : 2); pp++) for (int ii = 0; ii < (ord != null ? ord.length : n); ii++) for (int sub = 0; sub < (ord != null ? 2 : 1); sub++) {
             int i = ord != null ? ord[ii] : ii, pass = ord != null ? sub : pp;
@@ -810,19 +811,22 @@ final class Renderer {
         }
         // paredes
         for (int i = 0; i < n && ord == null; i++) drawWall(cv, t, i);
+        if (t.tubo != null) { for (float[] pr : props) { float cx = sx(pr[0], pr[1]), cy = sy(pr[0], pr[1], 0); if (cx > -80 && cx < W + 80 && cy > -200 && cy < H + 120) try { drawProp(cv, pr, r.planet); } catch (RuntimeException e) { fault("objeto", e); } } drawTube(cv, t, pl, focus, false); }
+        if (t.globe) drawGlobeBack(cv, t);
         // pickups e hazards
-        for (int i = 0; i < r.pickOn.length; i++) {
-            if (!r.pickOn[i] || t.globe) continue;
+        if (r.arena != null) for (int i = 0; i < r.pickOn.length; i++) {
+            if (!r.pickOn[i]) continue; float[] a = r.arena.pick[i]; float u = 1.4f + (float) Math.sin(now * 3 + i) * 0.3f, x = a[0] + a[3] * u, y = a[1] + a[4] * u, cx = sx(x, y), cy = sy(x, y, a[2] + a[5] * u);
+            if (cx > -40 && cx < W + 40 && cy > -40 && cy < H + 40) pickup(cv, cx, cy, r.arena.pickType[i]);
+        }
+        for (int i = 0; i < (r.arena != null ? 0 : r.pickOn.length); i++) {
+            if (!r.pickOn[i]) continue;
             int idx = t.pkIdx[i];
             float x = t.px[idx] + t.nx[idx] * t.pkOff[i], y = t.py[idx] + t.ny[idx] * t.pkOff[i];
             float pz = t.kind == 3 ? t.rampZ[idx] : 0f;
             float cx = sx(x, y), cy = sy(x, y, pz + 0.8f + (float) Math.sin(now * 3 + i) * 0.3f);
             int pt = t.pkType[i];
             p.setStyle(Paint.Style.FILL); p.setColor(0x44000000); oval(cv, cx - 1.6f * S, sy(x, y, pz) - 0.5f * S, cx + 1.6f * S, sy(x, y, pz) + 0.5f * S);
-            p.setColor(pt == 0 ? 0xFF66BB6A : pt == 1 ? 0xFFEF5350 : 0xFF29B6F6);
-            cv.drawCircle(cx, cy - S, 1.3f * S, p);
-            tp.setColor(0xFFFFFFFF); tp.setTextAlign(Paint.Align.CENTER); tp.setTextSize(1.7f * S);
-            cv.drawText(pt == 0 ? "$" : pt == 1 ? "+" : "A", cx, cy - S + 0.6f * S, tp);
+            pickup(cv, cx, cy - S, pt);
         }
         for (int i_h = 0; i_h < r.hazards.size(); i_h++) { Race.Hazard h = r.hazards.get(i_h);
             float cx = sx(h.x, h.y), cy = sy(h.x, h.y, h.z);
@@ -845,9 +849,8 @@ final class Renderer {
         // objetos ordenados por profundidade: props + carros
         int no = 0;
         if (oObj.length < props.length + r.cars.size()) { oObj = new Object[props.length + r.cars.size() + 8]; oDep = new float[oObj.length]; }
-        if (t.globe) drawGlobeBack(cv, t);
         for (float[] pr : props) {
-            if (t.globe) break;
+            if (r.arena != null) break;
             float cx = sx(pr[0], pr[1]), cy = sy(pr[0], pr[1], 0);
             if (cx < -80 || cx > W + 80 || cy < -200 || cy > H + 120) continue;
             oObj[no] = pr; oDep[no++] = pr[0] + pr[1];
@@ -855,7 +858,7 @@ final class Renderer {
         for (int ci = 0; ci < r.cars.size(); ci++) {
             Car c = r.cars.get(ci);
             if (!c.alive) continue;
-            float cx = sx(c.ix, c.iy), cy = sy(c.ix, c.iy, 0);   // fora da tela: não desenha
+            float cx = sx(c.ix, c.iy), cy = sy(c.ix, c.iy, r.arena != null ? c.iz : 0);   // fora da tela: não desenha
             if (cx < -12 * S || cx > W + 12 * S || cy < -14 * S || cy > H + 8 * S) continue;
             oObj[no] = c; oDep[no++] = c.ix + c.iy;
         }
@@ -872,6 +875,7 @@ final class Renderer {
             } catch (RuntimeException e) { fault("objeto", e); }   // um objeto com defeito não pode apagar o resto do quadro (nem o HUD)
         }
         if (t.globe) drawGlobeFront(cv, t);
+        if (t.tubo != null) drawTube(cv, t, pl, focus, true);
         // projéteis
         for (int i_q = 0; i_q < r.projs.size(); i_q++) { Race.Proj q = r.projs.get(i_q);
             float cx = sx(q.x, q.y), cy = sy(q.x, q.y, q.z);
@@ -923,7 +927,7 @@ final class Renderer {
             if (f.ring) {
                 float rr = f.ringR * (1f - a) * S * 1.3f + 4;
                 p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(3 * dp); p.setColor((((int) (a * 255)) << 24) | 0x00FFC107);
-                oval(cv, sx(f.x, f.y) - rr, sy(f.x, f.y, 0) - rr * 0.57f, sx(f.x, f.y) + rr, sy(f.x, f.y, 0) + rr * 0.57f);
+                oval(cv, sx(f.x, f.y) - rr, sy(f.x, f.y, f.z) - rr * 0.57f, sx(f.x, f.y) + rr, sy(f.x, f.y, f.z) + rr * 0.57f);
                 p.setStyle(Paint.Style.FILL);
                 continue;
             }
@@ -1460,7 +1464,57 @@ final class Renderer {
         aT[0] = tx; aT[1] = ty; aT[2] = tz; aU[0] = ux; aU[1] = uy; aU[2] = uz;
         aN[0] = uy * tz - uz * ty; aN[1] = uz * tx - ux * tz; aN[2] = ux * ty - uy * tx;
         carBoxes(cv, c.ix, c.iy, c.iz, c, now);
+        float cx = sx(c.ix + ux, c.iy + uy), cy = sy(c.ix + ux, c.iy + uy, c.iz + uz);
+        if (c.shieldT > 0) { p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2.5f * dp); p.setColor(0xAA40C4FF); cv.drawCircle(cx, cy, 5f * S, p); p.setStyle(Paint.Style.FILL); }
+        if (emit && c.nitroT > 0) for (int i = 0; i < 2; i++) spark(c.ix - tx * 3.4f + ux * 0.6f, c.iy - ty * 3.4f + uy * 0.6f, c.iz - tz * 3.4f + uz * 0.6f, c.nitroLvl >= 2 ? 0xFFFFB300 : 0xFF40C4FF, c.vx * 0.5f, c.vy * 0.5f, 0.18f, 1.1f);
+        if (emit && c.hp < c.maxHp * 0.3f && rnd.nextInt(3) == 0) spark(c.ix + ux, c.iy + uy, c.iz + uz, 0xFF424242, 0, 0, 0.8f, 1.1f);
+        if (!c.local) { tp.setTextSize(9 * dp); tp.setTextAlign(Paint.Align.CENTER); tp.setColor(c.color); cv.drawText(c.name, cx, cy - 5.6f * S, tp); }
     }
+    private void pickup(Canvas cv, float cx, float cy, int pt) {
+        p.setStyle(Paint.Style.FILL); p.setColor(pt == 0 ? 0xFF66BB6A : pt == 1 ? 0xFFEF5350 : 0xFF29B6F6);
+        cv.drawCircle(cx, cy, 1.3f * S, p);
+        tp.setColor(0xFFFFFFFF); tp.setTextAlign(Paint.Align.CENTER); tp.setTextSize(1.7f * S);
+        cv.drawText(pt == 0 ? "$" : pt == 1 ? "+" : "A", cx, cy + 0.6f * S, tp);
+    }
+
+    // ---------------------------------------------------------------- pista-tubo
+    private static final int TK = 16; private Track tubeFor; private float[] tpt, tdep; private int tns; private Integer[] tord; private float[] tln = new float[0];
+    /** Anéis do tubo a cada 5 m: TK pontos por anel (0 = piso, crescendo para o lado L), e a ordem dos trechos do fundo para a frente. */
+    private void buildTube(Track t) {
+        tubeFor = t; Tubo b = t.tubo; tns = Math.round(b.len / 5f); tpt = new float[tns * TK * 3]; tdep = new float[tns]; tord = new Integer[tns]; float[] q = new float[15]; final float KZ = 2f * AY / 0.95f;
+        for (int i = 0; i < tns; i++) {
+            b.at(i * b.len / tns, q); tdep[i] = q[0] + q[1] + q[2] * KZ; tord[i] = i;
+            for (int k = 0; k < TK; k++) { double a = 2 * Math.PI * k / TK; float sa = (float) Math.sin(a), ca = (float) Math.cos(a); for (int j = 0; j < 3; j++) tpt[(i * TK + k) * 3 + j] = q[j] + Tubo.R * (q[9 + j] * sa - q[6 + j] * ca); }
+        }
+        java.util.Arrays.sort(tord, (x, y) -> Float.compare(tdep[x], tdep[y]));
+    }
+    /** front = false: metade de trás do tubo, com o piso e a parede cheios; true: a metade voltada para a câmera, só em linhas finas, para não esconder o carro. */
+    private void drawTube(Canvas cv, Track t, Catalog.Planet pl, Car focus, boolean front) {
+        if (tubeFor != t) buildTube(t); final float KZ = 2f * AY / 0.95f; int fi = (int) (focus.ts / t.tubo.len * tns), cnt = 0; if (tln.length < tns * TK * 8) tln = new float[tns * TK * 8];
+        for (int pass = front ? 1 : 0; pass < 2; pass++) for (int o = 0; o < tns; o++) {   // primeiro as outras retas, depois o trecho do carro
+            int i = tord[o], j = (i + 1) % tns, d = Math.abs(((i - fi) % tns + tns + tns / 2) % tns - tns / 2); if ((d < 26 ? 1 : 0) != pass) continue;
+            int c0 = i * TK * 3, c1 = j * TK * 3; float mx = sx(tpt[c0], tpt[c0 + 1]), my = sy(tpt[c0], tpt[c0 + 1], tpt[c0 + 2]); if (mx < -30 * S || mx > W + 30 * S || my < -30 * S || my > H + 34 * S) continue;
+            float ox = 0, oy = 0, oz = 0; for (int k = 0; k < TK; k += TK / 2) { ox += tpt[c0 + k * 3] * .5f; oy += tpt[c0 + k * 3 + 1] * .5f; oz += tpt[c0 + k * 3 + 2] * .5f; }
+            for (int k = 0; k < TK; k++) {
+                int e = (k + 1) % TK, a = c0 + k * 3, b = c1 + k * 3, f = c1 + e * 3, g = c0 + e * 3;
+                float nx = (tpt[a] + tpt[g]) * .5f - ox, ny = (tpt[a + 1] + tpt[g + 1]) * .5f - oy, nz = (tpt[a + 2] + tpt[g + 2]) * .5f - oz; if ((nx + ny + nz * KZ > 0f) != front && (pass == 1 || front)) continue;
+                float ax = sx(tpt[a], tpt[a + 1]), ay = sy(tpt[a], tpt[a + 1], tpt[a + 2]), bx = sx(tpt[b], tpt[b + 1]), by = sy(tpt[b], tpt[b + 1], tpt[b + 2]), gx = sx(tpt[g], tpt[g + 1]), gy = sy(tpt[g], tpt[g + 1], tpt[g + 2]);
+                boolean solid = !front && nx + ny + nz * KZ <= 0f && (k < 5 || k >= TK - 5);   // piso e paredes até um pouco acima da metade; o resto é grade
+                if (solid) { float fx = sx(tpt[f], tpt[f + 1]), fy = sy(tpt[f], tpt[f + 1], tpt[f + 2]); int m = k < TK / 2 ? k : TK - 1 - k; int col = shade(pl.road, (1.45f - m * 0.13f) * (i % 4 < 2 ? 1f : 0.94f)); poly(cv, col, ax, ay, bx, by, fx, fy, gx, gy); if (k == 0 && i % 4 < 2) line(cv, 0xCCFFFFFF, 0.28f, ax, ay, bx, by); }
+                tln[cnt++] = ax; tln[cnt++] = ay; tln[cnt++] = bx; tln[cnt++] = by; if (i % 2 == 0) { tln[cnt++] = ax; tln[cnt++] = ay; tln[cnt++] = gx; tln[cnt++] = gy; }
+            }
+            if (!front && (o == tns - 1 || cnt > 0)) { p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(0.09f * S); p.setColor(0x33000000); cv.drawLines(tln, 0, cnt, p); p.setStyle(Paint.Style.FILL); cnt = 0; }
+        }
+        if (front) { p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(0.10f * S); p.setColor(0x55CFD8DC); cv.drawLines(tln, 0, cnt, p); p.setStyle(Paint.Style.FILL); return; }
+        Tubo b = t.tubo; float[] q = tq;   // setas sobre a trajetória do mergulho
+        for (float s = b.dive0 - 32f; s < b.dive1 + 14f; s += 7f) {
+            if (Math.abs(s - focus.ts) > 110f) continue; 
+            for (int k = 0; k < 6; k++) { float ds = k == 0 ? 3.2f : k == 1 || k == 5 ? 0f : k == 3 ? 1f : -2.2f, w = k == 0 || k == 3 ? 0f : k < 3 ? 1.7f : -1.7f, th = b.path(s + ds) + w / Tubo.R; b.at(s + ds, q); float sa = (float) Math.sin(th) * Tubo.R, ca = (float) Math.cos(th) * Tubo.R, x = q[0] + q[9] * sa - q[6] * ca, y = q[1] + q[10] * sa - q[7] * ca, z = q[2] + q[11] * sa - q[8] * ca; chev[k * 2] = sx(x, y); chev[k * 2 + 1] = sy(x, y, z); }
+            poly(cv, s < (b.dive0 + b.dive1) * .5f ? 0xFFFFC107 : 0xFF66E05A, chev);
+        }
+    }
+    private final float[] tq = new float[15], chev = new float[12];
+    private void line(Canvas cv, int col, float w, float x0, float y0, float x1, float y1) { p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(w * S); p.setColor(col); cv.drawLine(x0, y0, x1, y1, p); p.setStyle(Paint.Style.FILL); }
 
     private void drawProp(Canvas cv, float[] pr, int planet) {
         if (pr.length > 6) { drawSign(cv, pr); return; }
@@ -1629,7 +1683,7 @@ final class Renderer {
     private final Track.Proj shP = new Track.Proj();
 
     private void drawRaceCar(Canvas cv, Race r, Car c, double now) {
-        if (r.track.globe) { drawGlobeCar(cv, c, now); return; }
+        if (r.arena != null) { drawGlobeCar(cv, c, now); return; }
         float x = c.ix, y = c.iy, z = c.iz, yaw = c.iyaw;
         // chão sob o carro (curva inclinada, rampa, morro): a sombra fica na pista, não no nível zero
         Track tk = r.track; float gz = 0f, slope = 0f, bnx = 0f, bny = 0f;
