@@ -331,6 +331,7 @@ final class Stage {
         boolean pk = p == objPeek, props = false, flip = false, fo = p == objFol || p == depthFol, cull = true, auto = !shadow && !pk && !fo; int lastM = -1; if (!shadow) p.f("uCover", cover[0], cover[1], cover[2]);
         for (int i = 0; i < nItems; i++) {
             Item t = pool.get(i);
+            int c = t.count > 0 ? t.count : t.m.count - t.first; if (c <= 0) continue;   // nunca lê índices além do fim da malha
             if (t.fol != fo || (shadow ? !t.cast || t.br > 0f && !shaded(t.bx, t.by, t.bz, t.br) : t.peek != pk && !fo || t.ghost)) continue;
             if (!shadow && t.br > 0f && !visible(t.bx, t.by, t.bz, t.br)) continue;
             if (t.flip != flip) { flip = t.flip; GLES30.glFrontFace(flip != mir ? GLES30.GL_CW : GLES30.GL_CCW); }
@@ -347,7 +348,6 @@ final class Stage {
                 GLES30.glUniform3fv(uP, 1, t.paint, 0); GLES30.glUniform3fv(uP2, 1, t.paint2, 0); GLES30.glUniform3fv(uSl, 1, t.slot, 0); GLES30.glUniform1fv(uL, 8, t.lit, 0);
                 GLES30.glUniform4f(uD, dirtC[0], dirtC[1], dirtC[2], t.dirt); GLES30.glUniform4f(uC, t.wear, t.soot, t.heat, t.hgt); GLES30.glUniform3fv(uF, 1, t.flash, 0); GLES30.glUniform1f(uR, t.roll); if (pk) GLES30.glUniform1f(uFd, t.fade);
             }
-            int c = t.count > 0 ? t.count : t.m.count;
             if (t.inst) GLES30.glDrawElementsInstanced(GLES30.GL_TRIANGLES, c, GLES30.GL_UNSIGNED_SHORT, t.first * 2, t.nNode);
             else GLES30.glDrawElements(GLES30.GL_TRIANGLES, c, GLES30.GL_UNSIGNED_SHORT, t.first * 2);
         }

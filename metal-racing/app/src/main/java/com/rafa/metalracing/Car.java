@@ -73,7 +73,7 @@ final class Car {
 
     // pista
     final Track.Proj pr = new Track.Proj();
-    int idx = 0; float lastF; float progress; int lap; boolean finished; float finishTime; int place;
+    int idx = 0; float lastF; float progress; int lap; boolean finished; float finishTime; int place, grid;   // grid: lugar na largada (0 = primeiro), desempata a posição
     int lastSafe;
     float lateralSlip; int gunAlt;
     int surface;

@@ -84,7 +84,7 @@ final class Race {
     }
 
     Car addCar(Car c, int gridPos) {
-        cars.add(c);
+        cars.add(c); c.grid = gridPos;
         int row = gridPos / 2, col = gridPos % 2;
         int idx = track.wrap(-4 - Math.round(row * 4.5f));
         float off = col == 0 ? -4.5f : 4.5f;
@@ -562,7 +562,7 @@ final class Race {
         order.sort((a, b) -> {
             if (a.finished != b.finished) return a.finished ? -1 : 1;
             if (a.finished) return Float.compare(a.finishTime, b.finishTime);
-            return Float.compare(b.progress, a.progress);
+            int q = Float.compare(b.progress, a.progress); return q != 0 ? q : a.grid - b.grid;
         });
         for (int i = 0; i < order.size(); i++) order.get(i).place = i + 1;
         if (phase == 1 && !order.isEmpty()) {

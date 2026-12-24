@@ -111,7 +111,7 @@ pneus, freios, aerodinâmica, blindagem, 4 compartimentos de arma e **Pista de t
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
 ### v112
-- **Câmera por cima** é o padrão da corrida, como em *Rock n' Roll Racing*. A vista por trás do carro continua disponível em Configurações e na pausa. Na vista por cima, o carro não encosta mais na borda da tela em alta velocidade e a saída do looping ficou sem tranco.
+- **Câmera por cima** é o padrão da corrida, como em *Rock n' Roll Racing*. A vista por trás do carro continua disponível em Configurações e na pausa. Na vista por cima, o carro não encosta mais na borda da tela em alta velocidade, a saída do looping ficou sem tranco e o painel do pórtico se apaga quando taparia o carro do jogador.
 - **Campanha com veículos-prêmio**: Thunder Titan, Steam Baron, Jet F-14, Guarani, Penetrator e Tatra não são mais vendidos: cada um é o prêmio por concluir um planeta, nessa ordem, com tela de entrega. A campanha começa com 5 veículos (Scrapper, Pocket Rocket, Road Sentinel, Street GTI e Marauder), e os outros 18 chegam à loja nos planetas 2 a 6 (tabela acima). Quem já tinha um veículo continua com ele.
 - **Cinco veículos recuperados e refeitos do zero**: **Frostbite** (rali de neve com correntes nos pneus, esquis e faróis de milha), **Swamp Rat** (barco de fundo chato sobre pneus de trator, com hélice de aerobarco girando e crânio de jacaré na proa), **Sandcrawler** (blindado do deserto com casulos de metralhadora, anel de torre, pranchas de desatolar e camuflagem), **Rustbucket** (picape de fazenda remendada, V8 à mostra, caçamba de tábuas e galinha mascote) e **Hauler 4x4** (guincho com lança telescópica, gancho e giroflex).
 - **Jet F-14 de ferro-velho**: sem asas nem estabilizadores, pintura gasta e enferrujada, remendos rebitados, bicos de turbina queimados e chassi de caminhão com pneus de trator, eixo e suspensão à mostra: um caça adaptado para correr no chão.
@@ -119,6 +119,10 @@ pneus, freios, aerodinâmica, blindagem, 4 compartimentos de arma e **Pista de t
 - **Coluna B no lugar**: nos carros de 4 portas (Road Sentinel, Highway Patrol, Sahara Hunter e Penetrator) e no Pocket Rocket, Street GTI e Turbo Hornet, a coluna central foi para trás, com portas que acompanham a caixa de roda. No Sahara Hunter, a base das janelas laterais segue a linha do para-brisa. Vidros sem facetas nem serrilhado.
 - **Garagem**: a barra de zoom saiu; o movimento de pinça aproxima o veículo de 1x a 3x, sem nada na tela.
 - **Fogo refeito**: napalm, carros em chamas e destroços queimam com labaredas que sobem e ondulam, no lugar das bolotas de antes.
+- **Som em fila própria**: música, efeitos, locutor e vibração não passam mais pela linha principal do jogo. Se o serviço de som do Android demorar ou cair, a corrida continua (antes, o jogo congelava). Com o jogo em segundo plano, a saída de som é fechada.
+- **Drakonis em aparelhos mais rigorosos**: a árvore seca do planeta 2 lia dados além do fim do modelo. Conforme o aparelho, isso podia mostrar triângulos soltos ou desligar o motor 3D e voltar ao desenho antigo.
+- **Fotos novas** na abertura e nos planetas: cada planeta mostra veículos que ele libera.
+- Na largada, a posição do placar segue o lugar no grid (os dois carros da primeira fila empatavam e o jogador aparecia sempre em 1º).
 
 ### v111
 - **Pintura mais sólida**: o clarão do sol e o reflexo do céu nas chapas foram dosados. Tetos, capôs e laterais não ficam mais esbranquiçados (pareciam vidro) na câmera de perseguição, no looping e no parafuso. As cores e a camuflagem aparecem por inteiro, e o brilho forte ficou só nas curvas e nos cromados.
