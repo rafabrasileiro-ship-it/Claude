@@ -21,7 +21,7 @@ import type { BlockDef, EraDef, LevelDef } from '../types';
 import type { LessonRef } from '../nav';
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V'];
-const H = { tip: 116, era: 164, block: 128, level: 142 };
+const H = { tip: Math.round(fixed(11) * 10), era: Math.round(fixed(11) * 2.8 + fixed(18) * 2.7 + 80), block: Math.round(fixed(11) * 1.4 + fixed(16) * 3.9 + 48), level: 142 };
 const ERA_SCENE: SceneId[] = ['rua', 'fazenda', 'escritorio', 'biblioteca', 'palco'];
 const NODE_TOP = 60; // espaço para o balão "COMEÇAR" acima do nó
 type Row =
@@ -81,7 +81,7 @@ export default function Home({ onOpenLevel, onStart }: { onOpenLevel: (levelId: 
       return (
         <Pressable onPress={() => { preload('wisdom'); say(tip.en); setTipPt((v) => !v); }} style={[s.tip, { height: H.tip - 14 }]} accessibilityRole="button" accessibilityLabel={`Sabedoria do dia: ${tip.en}. Toque para ouvir e ver em português`}>
           <Text style={{ fontSize: fixed(24) }}>{tipPt ? '🔊' : '📜'}</Text>
-          <Text style={s.tipText} numberOfLines={4} adjustsFontSizeToFit minimumFontScale={0.8}>“{tipPt ? tip.pt : tip.en}”{'\n'}<Text style={s.tipSrc}>{tip.source}</Text></Text>
+          <Text style={s.tipText} numberOfLines={5} adjustsFontSizeToFit minimumFontScale={0.8}>“{tipPt ? tip.pt : tip.en}”{'\n'}<Text style={s.tipSrc}>{tip.source}</Text></Text>
         </Pressable>
       );
     }
