@@ -5,7 +5,7 @@ const UI = (() => {
   let last = 0, endT = 0;
   const esc = (s) => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
   const cName = (id) => (CLASSES.find(c => c.id === id) || { nome: '?' }).nome;
-  function show(html, glass) { const u = ui(); u.innerHTML = html; u.className = 'show' + (glass ? ' glass' : ''); u.style.background = ''; u.scrollTop = 0; $('#ctl').classList.add('hide'); }
+  function show(html, glass) { const u = ui(); u.innerHTML = html; u.className = 'show' + (glass === 'vit' ? ' vit' : glass ? ' glass' : ''); u.style.background = ''; u.scrollTop = 0; $('#ctl').classList.add('hide'); }
   function hide() { ui().className = ''; ui().innerHTML = ''; $('#ctl').classList.remove('hide'); sync(); }
   const head = (title, btn) => `<div class="bar"><h2>${title}</h2>${btn || ''}</div>`;   // título + botão de saída sempre visíveis
   function on(sel, fn) { ui().querySelectorAll(sel).forEach(el => el.addEventListener('click', (e) => { SFX.init(); SFX.ui(); fn(el, e); })); }
@@ -25,34 +25,32 @@ const UI = (() => {
   /* ---------- menu ---------- */
   function menu() {
     if (NET.client) { NET.leave(true); loadMeta(); } else if (NET.host) NET.leave(false);
-    G.mode = 'menu'; G.netClient = false; SFX.music(null);
-    const cont = S && S.stage < 10 && S.mode !== 'arena';
+    G.mode = 'menu'; G.netClient = false; SFX.music(null); VITRINE.reinicia();
+    const cont = S && S.stage < 10 && S.mode !== 'arena' && !S.partiu;
     // grade do menu inicial: 2 colunas nas duas primeiras linhas, 6 botões menores na última (largura total da tela)
-    show(`<div class="mm"><h1>BR-<span>APOCALIPSE</span></h1><div class="tag">Expresso Carnificina · 3.000 km de Bauru ao Mar</div>
+    show(`<div class="mm${RENDER.is3D ? ' lado' : ''}"><h1>BR-<span>APOCALIPSE</span></h1><div class="tag">Expresso Carnificina · 3.000 km de Bauru ao Mar</div>
       <div class="mgrid">
         <div class="btn go" data-a="novo">NOVA JORNADA<small>Bauru (SP) → Fortaleza (CE) · 10 cidades · 10 chefes de estrada</small></div>
-        <div class="btn ${cont ? '' : 'dis'}" data-a="cont">CONTINUAR<small>${cont ? 'Oficina de ' + esc(S.stage === 0 ? 'Bauru' : STAGES[S.stage - 1].cidade) + ' · ' + esc(cName(S.cls)) + (S.mode !== 'normal' ? ' · ' + S.mode : '') : 'nenhuma jornada salva'}</small></div>
+        ${!S ? '<div class="btn" data-a="recuperar">RECUPERAR PROGRESSO<small>cole o código de backup ou retome a viagem de uma cidade</small></div>' : `<div class="btn ${cont ? '' : 'dis'}" data-a="cont">CONTINUAR<small>${cont ? 'Oficina de ' + esc(S.stage === 0 ? 'Bauru' : STAGES[S.stage - 1].cidade) + ' · ' + esc(cName(S.cls)) + (S.mode !== 'normal' ? ' · ' + S.mode : '') + (atrasados() ? ' · navio esperando' : ' · zarpa em ' + diasRestantes() + 'd') : S && S.partiu ? 'o navio partiu sem vocês' : 'nenhuma jornada salva'}</small></div>`}
         <div class="btn" data-a="coop">CO-OP WI-FI (ATÉ 4 CELULARES)<small>Um celular é o Piloto e servidor da partida; os outros entram como Artilheiros</small></div>
         <div class="btn" data-a="modos">MODOS EXTRAS<small>${META.zerou ? 'Expresso da Meia-Noite · Fúria da Sucata · Rei da BR' : '🔒 chegue a Fortaleza para desbloquear'}</small></div>
         <div class="row5">
           <button data-a="conq">🏆 Conquistas<small>${Object.keys(META.ach).length} de ${Object.keys(CONQUISTAS).length}</small></button>
-          <button data-o="gyro" class="${META.opts.gyro ? 'on' : ''}">📱 Giroscópio no volante<small>${META.opts.gyro ? 'ligado' : 'desligado'}</small></button>
-          <button data-o="fpp" class="${META.opts.fpp ? 'on' : ''}">🔒 Travar em 1ª pessoa<small>${META.opts.fpp ? 'ligado' : 'desligado'}</small></button>
-          <button data-o="vol">🔊 Volume<small>${Math.round(META.opts.vol * 100)}%</small></button>
-          <button data-o="res">🖥 Resolução<small>${resTxt(true)}</small></button>
-          <button data-o="gfx" class="${RENDER.is3D ? 'on' : ''}">🧊 Gráficos<small>${RENDER.is3D ? '3D' : META.opts.gfx === '2d' ? '2D clássico' : '2D (sem WebGL)'}</small></button>
+          <button data-a="rec">📊 Recordes<small>${META.rec && META.rec.zumbis ? META.rec.zumbis + ' zumbis' : 'seus números'}</small></button>
+          <button data-o="dif" class="${(META.opts.dif || 'normal') !== 'normal' ? 'on' : ''}">🎚 Dificuldade<small>${DIFICULDADE[META.opts.dif || 'normal'].nome}</small></button>
+          <button data-a="opc">⚙ Opções<small>volante, dicas, tela, som, backup</small></button>
           <button data-o="ajuda">❔ Controles<small>piloto e artilheiro</small></button>
         </div>
         ${musSlider(true)}
       </div>
-      <div class="note">No jogo solo você controla 1 sobrevivente e troca entre VOLANTE e JANELA a qualquer momento (🔁); a IA assume os outros três.</div></div>`);
+      <div class="note">No jogo solo você controla 1 sobrevivente e troca entre VOLANTE e JANELA a qualquer momento (🔁); a IA assume os outros três.</div></div>`, RENDER.is3D ? 'vit' : false);
     bindMus();
-    on('[data-a]', (el) => { const a = el.dataset.a; if (a === 'novo') classes('normal'); else if (a === 'cont') { G.arena = false; garage(); } else if (a === 'coop') coop(); else if (a === 'modos') modos(); else conquistas(); });
-    on('[data-o]', (el) => { const o = el.dataset.o; if (o === 'vol') { META.opts.vol = META.opts.vol >= 1 ? 0 : Math.round((META.opts.vol + 0.2) * 10) / 10; SFX.setVol(META.opts.vol); } else if (o === 'ajuda') return ajuda(menu); else if (o === 'res') nextRes(); else if (o === 'gfx') { META.opts.gfx = RENDER.is3D ? '2d' : '3d'; saveAll(); location.reload(); return; } else { META.opts[o] = !META.opts[o]; if (o === 'gyro' && META.opts.gyro && typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission) DeviceOrientationEvent.requestPermission().catch(() => {}); } saveAll(); menu(); });
+    on('[data-a]', (el) => { const a = el.dataset.a; if (a === 'novo') classes('normal'); else if (a === 'cont') { G.arena = false; garage(); } else if (a === 'coop') coop(); else if (a === 'modos') modos(); else if (a === 'recuperar') EXTRAS.recuperar(); else if (a === 'rec') EXTRAS.recordes(); else if (a === 'opc') EXTRAS.opcoes(); else conquistas(); });
+    on('[data-o]', (el) => { const o = el.dataset.o; if (o === 'vol') { META.opts.vol = META.opts.vol >= 1 ? 0 : Math.round((META.opts.vol + 0.2) * 10) / 10; SFX.setVol(META.opts.vol); } else if (o === 'ajuda') return ajuda(menu); else if (o === 'dif') EXTRAS.proximaDificuldade(); else if (o === 'res') nextRes(); else if (o === 'gfx') { META.opts.gfx = RENDER.is3D ? '2d' : '3d'; saveAll(); location.reload(); return; } else { META.opts[o] = !META.opts[o]; if (o === 'gyro' && META.opts.gyro && typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission) DeviceOrientationEvent.requestPermission().catch(() => {}); } saveAll(); menu(); });
   }
   function ajuda(back) {
     show(`${head('CONTROLES', '<div class="btn" data-a="v">VOLTAR</div>')}<div class="gar"><div><h3>Piloto (volante)</h3><table class="big">
-      <tr><td>◀ ▶ / A D / setas</td><td>Direção (ou giroscópio)</td></tr><tr><td>ACEL / W</td><td>Acelerador</td></tr><tr><td>FREIO / S</td><td>Freio e ré</td></tr>
+      <tr><td>◀ ▶ / A D / setas</td><td>Direção (ou volante na tela / giroscópio, em Opções)</td></tr><tr><td>ACEL / W</td><td>Acelerador</td></tr><tr><td>FREIO / S</td><td>Freio e ré</td></tr>
       <tr><td>🅿 / Espaço</td><td>Freio de mão (cavalo de pau derruba zumbis das portas)</td></tr><tr><td>🔥 / F</td><td>Arma fixa do capô (linha reta)</td></tr>
       <tr><td>🪚 / C</td><td>Liga/desliga motosserras acopladas</td></tr><tr><td>🧽 / V</td><td>Limpador com esguicho</td></tr><tr><td>💡 / L</td><td>Farol baixo / alto</td></tr><tr><td>Toque no rádio / M</td><td>Troca de estação</td></tr></table></div>
       <div><h3>Artilheiro (janela)</h3><table class="big">
@@ -70,7 +68,7 @@ const UI = (() => {
   function modos(coopHost) {
     const l = META.zerou ? '' : 'dis';
     show(`<h2>MODOS EXTRAS</h2><div class="m2">
-      <div class="btn ${l}" data-m="expresso">EXPRESSO DA MEIA-NOITE<small>Realismo brutal: 1ª pessoa travada, sem retícula, viagem 100% noturna sob chuva e neblina.</small></div>
+      <div class="btn ${l}" data-m="expresso">EXPRESSO DA MEIA-NOITE<small>1ª pessoa travada, sem retícula, sempre noite e chuva. Faróis quebram. 13 dias, e o navio não espera.</small></div>
       <div class="btn ${l}" data-m="furia">FÚRIA DA SUCATA (NEW GAME+)<small>Começa em Bauru de Scania Nível 5 com Canhão 30mm — triplo de hordas e blindados de gangue desde a primeira BR.</small></div>
       <div class="btn ${l}" data-m="arena">REI DA BR<small>Arena infinita no entroncamento da BR-153. Sucata a cada onda para comprar e reparar.</small></div>
       <div class="btn" data-m="v">VOLTAR</div></div>${META.zerou ? '' : '<div class="note">🔒 Embarque no último navio em Fortaleza para liberar.</div>'}`);
@@ -118,7 +116,7 @@ const UI = (() => {
     on('[data-a]', (el) => { readNick(); const a = el.dataset.a; if (a === 'host') hostSetup(); else if (a === 'join') joinScreen(); else menu(); });
   }
   function hostSetup() {
-    G.mode = 'coop'; const cont = S && S.stage < 10 && S.mode !== 'arena', l = META.zerou ? '' : 'dis';
+    G.mode = 'coop'; const cont = S && S.stage < 10 && S.mode !== 'arena' && !S.partiu, l = META.zerou ? '' : 'dis';
     show(`<h2>CRIAR SALA — QUAL VIAGEM?</h2><div class="m2">
       <div class="btn go" data-a="novo">NOVA JORNADA<small>Bauru → Fortaleza do zero</small></div>
       <div class="btn ${cont ? '' : 'dis'}" data-a="cont">CONTINUAR A MINHA JORNADA<small>${cont ? 'Oficina de ' + esc(S.stage === 0 ? 'Bauru' : STAGES[S.stage - 1].cidade) + ' · você dirige como ' + esc(cName(S.cls)) : 'nenhuma jornada salva'}</small></div>
@@ -184,7 +182,8 @@ const UI = (() => {
     const g = NET.garageInfo; if (!g) return clientWait(); G.mode = 'cwait';
     show(`<h2>OFICINA — ${esc(g.aqui.toUpperCase())}</h2>
       <div class="item"><span>O Piloto está gastando a sucata na oficina…<small>${esc(g.veh)} · ${esc(g.classe)} · blindagem ${g.armor}%</small></span><b class="suc">${g.sucata} ⚙</b></div>
-      <div class="note" style="text-align:left"><b>${g.arena ? 'Próxima onda: ' + g.wave : 'Próximo trecho: ' + esc(g.estrada) + ' → ' + esc(g.prox)}</b>${g.arena ? '' : '<br>' + esc(g.intro)}</div>
+      ${g.arena ? '' : chegadaHtml(g.stage | 0)}
+      <div class="note" style="text-align:left"><b>${g.arena ? 'Próxima onda: ' + g.wave : 'Próximo trecho: ' + esc(g.estrada) + ' → ' + esc(g.prox)}</b>${g.arena ? '' : '<br>⚓ ' + esc(g.prazo || '') + '<br>' + esc(g.intro)}</div>
       ${playersHtml(NET.lobbyInfo)}<div class="menu" style="margin-top:2vh"><div class="btn" data-a="x">SAIR DA SALA</div></div>`);
     on('[data-a]', menu);
   }
@@ -225,7 +224,7 @@ const UI = (() => {
     const rows = [{ cls: S.cls, nome: META.nick || 'Piloto', papel: G.role === 'pilot' ? 'Piloto' : 'Artilheiro', carne: (s.kills * 0.075).toFixed(1) + ' t (' + s.kills + ')', abalro: s.abalro, abates: s.gk, heads: s.heads + (acc ? ' (' + acc + ')' : ''), amput: s.amput, vex: s.vex, salva: s.salva }]
       .concat(NET.peerRows())
       .concat(G.ai.map((a, i) => ({ cls: a.cls.id, ia: true, nome: a.cls.nome + ' (IA)', papel: G.role !== 'pilot' && i === 0 ? 'Piloto' : 'Artilheiro', carne: '—', abalro: '—', abates: a.kills, heads: a.heads, amput: '—', vex: '—', salva: a.salva })));
-    const x = { cidade: st.cidade, uf: st.uf, saque: st.saque || st.cidade, premio: st.premio, ganho: Math.round(s.sucata + s.premio + (limpo ? 60 : 0)), limpo, over: s.over, acid: s.acid, tempo: Math.round(s.t), kmFim: st.kmFim };
+    const x = { dia: G.arena ? 0 : S.dias || 0, prazo: G.arena ? '' : prazoTxt(), cidade: st.cidade, uf: st.uf, saque: st.saque || st.cidade, premio: st.premio, ganho: Math.round(s.sucata + s.premio + (limpo ? 60 : 0)), limpo, over: s.over, acid: s.acid, tempo: Math.round(s.t), kmFim: st.kmFim };
     NET.hostScore(rows, x); renderScore(rows, x, false);
   }
   function renderScore(rows, x, client) {
@@ -237,11 +236,16 @@ const UI = (() => {
       <h3>Recompensa do grupo</h3>
       <div class="item"><span>Sucata recolhida na estrada + saque em ${esc(x.saque)}<small>${x.limpo ? 'Bônus de Direção Limpa: +60 (sem ferver o motor, sem atropelar Boiadeiro)' : 'Sem bônus de direção limpa' + (x.over ? ' · motor ferveu ' + x.over + 'x' : '') + (x.acid ? ' · ' + x.acid + ' banho(s) de ácido' : '')}</small></span><b class="suc">+${x.ganho} ⚙</b></div>
       <div class="item ok"><span>🔓 DESBLOQUEADO: ${esc(x.premio)}</span></div>
-      <div class="item"><span>Tempo de estrada: ${Math.floor(x.tempo / 60)}min ${x.tempo % 60}s · Faltam ${x.kmFim} km até Fortaleza</span></div>
+      <div class="item"><span>Tempo de estrada: ${Math.floor(x.tempo / 60)}min ${x.tempo % 60}s · Faltam ${x.kmFim} km até Fortaleza${x.dia ? '<br>Dia ' + (+x.dia) + ' de viagem · ' + esc(x.prazo) : ''}</span></div>
       ${client ? '<div class="note">Aguardando o Piloto entrar na oficina…</div>' : ''}`);
     on('[data-a]', (el) => el.dataset.a === 'g' ? garage() : menu());
   }
 
+  // conversa dos sobreviventes (e da Marinha) ao chegar na cidade
+  function chegadaHtml(stage) {
+    const st = stage > 0 ? STAGES[stage - 1] : null; if (!st || !st.chegada) return '';
+    return '<div class="radio">' + st.chegada.map(([q, t]) => `<p><b class="q${q === 'MARINHA' ? ' m' : ''}">${esc(q)}</b> ${esc(t)}</p>`).join('') + '</div>';
+  }
   /* ---------- oficina ---------- */
   function garage() {
     G.mode = 'garage'; const city = cityLevel(), arena = G.arena, V = vstats(), next = arena ? ARENA : STAGES[S.stage];
@@ -255,7 +259,9 @@ const UI = (() => {
     const arm = usableWeapons().map(k => WEAPONS[k].nome).join(' · '), mel = usableMelee().map(k => MELEE[k].nome).join(' · ');
     const sala = NET.host ? `<div class="note" style="text-align:left;margin:0 0 1vh">📶 Sala aberta em <b>${esc(NET.myIp())}</b> · ${NET.count()}/4 jogadores: ${[esc(META.nick) + ' (' + esc(cName(S.cls)) + ')'].concat(NET.lobby().players.map(p => esc(p.name) + ' (' + (p.cls ? esc(cName(p.cls)) : 'escolhendo') + ')')).join(', ')} · lugares vazios com IA</div>` : '';
     show(`<div class="bar"><div><h2 style="margin:0">OFICINA — ${esc(arena ? 'MEGA-POSTO BR-153' : S.stage === 0 ? 'BAURU' : STAGES[S.stage - 1].cidade.toUpperCase())}</h2></div><div class="suc">${Math.round(S.sucata)} ⚙ sucata</div><div class="btn go" data-a="go" style="padding:1.6vh 2vw">${arena ? 'ONDA ' + G.wave + ' ▶' : 'PEGAR A ESTRADA → ' + esc(next.cidade.toUpperCase()) + ' ▶'}</div></div>
-      ${sala}<canvas id="gcv" width="900" height="220"></canvas>
+      ${sala}<canvas id="gcv" class="${RENDER.is3D ? 'g3d' : ''}" width="900" height="220"></canvas>
+      ${arena ? '' : chegadaHtml(S.stage)}
+      ${arena ? '' : `<div class="note ${diasRestantes() <= 10 - S.stage ? 'alerta' : ''}" id="prazo" style="text-align:left;margin:1vh 0 0">⚓ Dia ${(S.dias || 0) + 1} · <b>${prazoTxt()}</b> · faltam ${10 - S.stage} ${10 - S.stage === 1 ? 'trecho' : 'trechos'}</div>`}
       <div class="note" style="text-align:left;margin:1vh 0">${esc(V.v.nome)} · blindagem ${Math.round(S.armorFrac * 100)}% de ${V.armorMax} · <b>Arsenal:</b> ${arm} · <b>Corpo a corpo:</b> ${mel}${arena ? '' : '<br><b>Próximo trecho:</b> ' + esc(next.estrada) + ' — ' + esc(next.intro)}</div>
       <div class="gar"><div><h3>Reparo e munição</h3>${miss > 0.01 ? it('Soldar a lataria', `repara ${Math.round(miss * 100)}% da blindagem (buracos de bala, portas amassadas)`, rep, true, 'rep', false) : it('Lataria inteira', 'nada a reparar', 0, false, '', true)}${am}<h3>Arma fixa do capô</h3>${capo}<h3>Veículos</h3>${veh}</div>
       <div><h3>Modificações estruturais</h3>${ups}</div></div>
@@ -267,28 +273,48 @@ const UI = (() => {
       else if (k === 'capo') { custo = CAPO[S.up.capo + 1].custo; S.up.capo++; }
       else if (k === 'ammo') { custo = AMMO[a].custo; S.ammo[a] = Math.min(ammoMax(a), S.ammo[a] + AMMO[a].pack); }
       else if (k === 'rep') { custo = Math.min(rep, Math.floor(S.sucata)); S.armorFrac = Math.min(1, S.armorFrac + (custo / Math.max(1, rep)) * miss); }
-      if (S.sucata < custo) return; S.sucata -= custo; SFX.buy(); saveAll(); const y = ui().scrollTop; garage(); ui().scrollTop = y; });
+      if (S.sucata < custo) return; S.sucata -= custo; SFX.buy(); saveAll(); if (k === 'rep') VITRINE.soldar(); const y = k === 'rep' && RENDER.is3D ? 0 : ui().scrollTop; garage(); ui().scrollTop = y; });
     on('[data-a]', (el) => { if (el.dataset.a === 'menu') { saveAll(); menu(); } else go(); });
   }
   function drawGarage() {
-    const g = $('#gcv'); if (!g) return; const cw = Math.max(300, g.clientWidth), ch = Math.max(100, g.clientHeight), dpr = Math.min(3, window.devicePixelRatio || 1); g.width = cw * dpr; g.height = ch * dpr; const x = g.getContext('2d'); const sc = ch / 220; x.setTransform(dpr * sc, 0, 0, dpr * sc, 0, 0); const VW = cw / sc; x.fillStyle = '#120e09'; x.fillRect(0, 0, VW, 220); x.fillStyle = '#1c1610'; x.fillRect(0, 180, VW, 40); x.translate((VW - 900) / 2, 0);
+    const g = $('#gcv'); if (!g) return; const cw = Math.max(300, g.clientWidth), ch = Math.max(100, g.clientHeight), dpr = Math.min(3, window.devicePixelRatio || 1); g.width = cw * dpr; g.height = ch * dpr;
+    if (!VITRINE.oficinaFrame(g, 0)) carro2d(g, ch, dpr);
+    textosGaragem(g);
+  }
+  // modo 2D (ou sem WebGL): o carro desenhado de traseira, com os furos
+  function carro2d(g, ch, dpr) {
+    const x = g.getContext('2d'); const sc = ch / 220, cw = g.width / dpr;
+x.setTransform(dpr * sc, 0, 0, dpr * sc, 0, 0); const VW = cw / sc; x.fillStyle = '#120e09'; x.fillRect(0, 0, VW, 220); x.fillStyle = '#1c1610'; x.fillRect(0, 180, VW, 40); x.translate((VW - 900) / 2, 0);
     x.fillStyle = 'rgba(232,176,32,0.07)'; x.beginPath(); x.moveTo(380, 0); x.lineTo(520, 0); x.lineTo(700, 220); x.lineTo(200, 220); x.fill();
     x.save(); x.translate(450, 186); x.scale(52, 52); DRAW.playerCar(x, S.veh, S.up, 0, false, 0); x.restore();
     const dmg = Math.round((1 - S.armorFrac) * 14); x.fillStyle = '#0a0a0a'; for (let i = 0; i < dmg; i++) { x.beginPath(); x.arc(400 + DRAW.hash(i * 3) * 100, 110 + DRAW.hash(i * 7) * 60, 3, 0, 7); x.fill(); }
     x.fillStyle = '#7a0a0a'; if (S.up.serra || S.up.lateral >= 2) for (let i = 0; i < 6; i++) x.fillRect(380 + i * 26, 182, 8, 4);
+  }
+  function textosGaragem(g) {
+    const x = g.getContext('2d'), dpr = Math.min(3, window.devicePixelRatio || 1), cw = g.width / dpr, ch = g.height / dpr;
     // textos em tamanho fixo de tela (não encolhem junto com o desenho do carro)
-    x.setTransform(dpr, 0, 0, dpr, 0, 0); const tw = cw / 2 - 80, fs = Math.max(13, Math.min(20, ch * 0.13)), lh = fs * 1.35;
+    x.setTransform(dpr, 0, 0, dpr, 0, 0); const sombra = x.createLinearGradient(0, 0, cw * 0.46, 0); sombra.addColorStop(0, 'rgba(8,6,4,0.82)'); sombra.addColorStop(0.65, 'rgba(8,6,4,0.55)'); sombra.addColorStop(1, 'rgba(8,6,4,0)'); x.fillStyle = sombra; x.fillRect(0, 0, cw * 0.46, ch);
+    x.shadowColor = 'rgba(0,0,0,0.95)'; x.shadowBlur = 4; const tw = cw / 2 - 80, fs = Math.max(13, Math.min(20, ch * 0.13)), lh = fs * 1.35;
     x.fillStyle = '#c9a060'; x.font = `bold ${fs * 1.15 | 0}px Arial`; x.textAlign = 'left'; x.fillText(VEHICLES[S.veh].classe, 12, 10 + fs * 1.15, tw); x.font = `${fs | 0}px Arial`; x.fillStyle = '#b8a888';
     const mods = Object.keys(UPGRADES).filter(k => S.up[k] > 0).map(k => UPGRADES[k].niv[S.up[k] - 1].nome), rows = Math.max(1, Math.floor((ch - 14 - fs * 1.15) / lh));
-    mods.slice(0, rows).forEach((m, i) => x.fillText('• ' + m, 12, 14 + fs * 1.15 + lh * (i + 1), tw)); if (mods.length > rows) x.fillText('• +' + (mods.length - rows) + ' modificações', 12, 14 + fs * 1.15 + lh * rows, tw);
+    const cabem = mods.length > rows ? rows - 1 : rows;
+    mods.slice(0, cabem).forEach((m, i) => x.fillText('• ' + m, 12, 14 + fs * 1.15 + lh * (i + 1), tw)); if (mods.length > cabem) x.fillText('• +' + (mods.length - cabem) + ' modificações', 12, 14 + fs * 1.15 + lh * (cabem + 1), tw);
     if (S.up.capo) { x.textAlign = 'right'; x.fillStyle = '#c9a060'; x.fillText('Capô: ' + CAPO[S.up.capo].nome, cw - 12, 10 + fs * 1.15, tw); }
+    x.shadowColor = 'transparent'; x.shadowBlur = 0;
   }
 
   function over(why) {
     NET.hostOver(why);
     show(`<h2 style="color:#c22a1a;font-size:12vh;text-align:center;margin-top:6vh">FIM DA LINHA</h2><div class="tag">${esc(why)}<br>${G.arena ? 'Vocês seguraram o posto até a ONDA ' + G.wave + '.' : 'A ' + esc(G.st.estrada) + ' ficou com mais uma carcaça.'}</div>
       <div class="m2"><div class="btn go" data-a="r">${G.arena ? 'TENTAR DE NOVO' : 'VOLTAR À OFICINA E TENTAR DE NOVO'}</div><div class="btn" data-a="m">${NET.host ? 'FECHAR A SALA E VOLTAR AO MENU' : 'MENU'}</div></div>`, true);
-    on('[data-a]', (el) => { if (el.dataset.a === 'm') { if (G.snap && !G.arena) { S = JSON.parse(G.snap); saveAll(); } return menu(); } if (G.arena) { G.wave = 1; startRun(S.cls, 'arena'); return garage(); } S = JSON.parse(G.snap); saveAll(); garage(); });
+    // tentar de novo (ou desistir) custa um dia; a falha entra no salvamento do começo do trecho
+    const volta = () => { S = JSON.parse(G.snap); const deu = gastarDia(); G.snap = JSON.stringify(S); saveAll(); return deu; };
+    on('[data-a]', (el) => { if (el.dataset.a === 'm') { if (G.snap && !G.arena && G.mode === 'over') { if (!volta()) return navioPartiu(); } return menu(); } if (G.arena) { G.wave = 1; startRun(S.cls, 'arena'); return garage(); } if (!volta()) return navioPartiu(); garage(); });
+  }
+  function navioPartiu() {
+    S.partiu = true; saveAll(); G.mode = 'over';
+    show(`<h2 style="color:#c22a1a;font-size:11vh;text-align:center;margin-top:8vh">O NAVIO PARTIU</h2><div class="tag">${S.dias} dias de estrada. Na Praia de Iracema, a fumaça do último cargueiro some no horizonte.<br>No Expresso não há segunda chance.</div><div class="menu"><div class="btn go" data-a="m">${NET.host ? 'FECHAR A SALA E VOLTAR AO MENU' : 'MENU'}</div></div>`, true);
+    on('[data-a]', menu);
   }
   function clientOver(m) {
     G.mode = 'cwait';
@@ -311,6 +337,7 @@ const UI = (() => {
     NET.hostEnd();
     endT = 0; show(`<div class="cut" id="cut" style="margin-top:46vh;min-height:20vh;text-align:center;text-shadow:0 2px 6px #000"></div><div class="menu hide" id="endb"><div class="btn go" data-a="m">${NET.client || NET.host ? 'SAIR DA SALA — ' : ''}MENU · MODOS EXTRAS DESBLOQUEADOS</div></div>`, true); ui().style.background = 'transparent';
     const lines = ['O caminhão cai pesado no convés de aço. Motor fumegando. Vidro por todo o painel.', 'Quatro sobreviventes. Mais de 3.000 km. Dez chefes de estrada no ferro-velho.', 'O litoral brasileiro em chamas some atrás das ondas, ao som de uma viola distorcida.', `<em>DE BAURU AO MAR.</em> ${S.tot.kills} infectados atropelados em ${Math.round(S.tot.t / 60)} minutos de asfalto.`];
+    if (!NET.client && S.dias) lines.splice(3, 0, S.adiado ? `Dia ${S.dias}. A Marinha esperou por vocês no cais.` : `Dia ${S.dias}. O apito do cargueiro ainda nem tinha soado.`);
     let i = 0; const add = () => { const el = $('#cut'); if (!el) return; if (i >= lines.length) { $('#endb').classList.remove('hide'); return; } el.innerHTML = '<p>' + lines[i++] + '</p>'; setTimeout(add, 4200); }; setTimeout(add, 1200); SFX.music('viola');
     on('[data-a]', () => { ui().style.background = ''; menu(); });
   }
@@ -330,6 +357,7 @@ const UI = (() => {
     $('#bRole').textContent = pil ? '🔁 IR P/ JANELA' : '🔁 PEGAR VOLANTE'; $('#bRole').classList.toggle('hide', !!G.netClient); $('#bCam').classList.toggle('hide', !pil); $('#bCam').innerHTML = (G.cam === 'fpp' ? '🚗' : G.camFar ? '🏎' : '🎥') + '<small>' + (G.cam === 'fpp' ? '1ª PESSOA' : G.camFar ? 'CORRIDA' : '3ª PESSOA') + '</small>';
     $('#bSaw').classList.toggle('on', !!P.saws); $('#bExp').classList.toggle('on', !A.exposed); $('#bExp').innerHTML = A.exposed ? '🙇<small>AGACHAR</small>' : '🧍<small>EXPOR</small>';
     $('#bMelee').classList.toggle('on', !!A.useMelee); $('#bAds').classList.toggle('on', !!I.ads);
+    const volante = !!META.opts.volante; $('#wheel').classList.toggle('hide', !volante); document.querySelectorAll('#pilot [data-steer]').forEach(b => b.classList.toggle('hide', volante));
   }
   function tick() {
     const ab = $('#bAbil'); if (S && G.mode === 'play') { const cd = G.abil.cd > 0; ab.classList.toggle('cd', cd && G.abil.on <= 0); ab.textContent = G.abil.on > 0 ? '⚡' + Math.ceil(G.abil.on) : cd ? Math.ceil(G.abil.cd) + 's' : '⚡ ' + cls().ativa; }
@@ -337,6 +365,14 @@ const UI = (() => {
     if (G.frame % 15 === 0) sync();
   }
   const steerKeys = { l: 0, r: 0 };
+  function bindVolante() {
+    const w = $('#wheel'); if (!w) return; let id = null, x0 = 0;
+    const gira = (k, solto) => { const g = w.querySelector('svg'); g.style.transition = solto ? 'transform .18s ease-out' : 'none'; g.style.transform = 'rotate(' + Math.round(k * 110) + 'deg)'; I.steer = k; };
+    const fim = (e) => { if (e.pointerId !== id) return; id = null; gira(0, true); };
+    w.addEventListener('pointerdown', (e) => { e.preventDefault(); SFX.init(); id = e.pointerId; x0 = e.clientX; try { w.setPointerCapture(id); } catch (err) {} });
+    w.addEventListener('pointermove', (e) => { if (e.pointerId !== id) return; const k = (e.clientX - x0) / (w.clientWidth * 0.42); gira(Math.max(-1, Math.min(1, k)), false); });
+    w.addEventListener('pointerup', fim); w.addEventListener('pointercancel', fim); w.addEventListener('lostpointercapture', fim); w.addEventListener('contextmenu', e => e.preventDefault());
+  }
   function setSteer() { I.steer = steerKeys.r - steerKeys.l; }
   function bind() {
     const ACT = { pause, toggleRole, toggleCam, useAbility, qtePress, pressWiper, toggleLights, toggleSaws, toggleExpose, nextSeat, toggleLook, startReload, cycleWeapon, toggleMelee };
@@ -346,6 +382,7 @@ const UI = (() => {
       const up = (e) => { e.preventDefault(); if (d.hold) I[d.hold] = 0; if (d.steer) { steerKeys[d.steer < 0 ? 'l' : 'r'] = 0; setSteer(); } };
       b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('contextmenu', e => e.preventDefault());
     });
+    bindVolante();
     const cv = $('#cv'); let drag = null;
     const pos = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * G.W / r.width, (e.clientY - r.top) * G.H / r.height]; };
     cv.addEventListener('pointerdown', (e) => { SFX.init(); if (G.mode !== 'play') return; const [x, y] = pos(e);
@@ -369,6 +406,8 @@ const UI = (() => {
     try { NET.pump(); } catch (e) { console.error(e); }
     if (G.mode === 'play') { if (G.netClient) clientUpdate(dt); else update(dt); if (G.mode === 'play' || G.mode === 'score' || G.mode === 'over') RENDER.frame(); tick(); }
     else if (G.mode === 'end') drawEnding(dt);
+    else if (G.mode === 'menu') { if (ui().classList.contains('vit')) VITRINE.menuFrame(dt); }
+    else if (G.mode === 'garage') { const g = $('#gcv'); if (g && VITRINE.oficinaFrame(g, dt)) textosGaragem(g); }
     try { NET.tick(); } catch (e) { console.error(e); }
   }
   function boot() { loadMeta(); if (/[?&]unlock/.test(location.search)) META.zerou = true; SFX.setVol(META.opts.vol); SFX.setMusVol(musV()); window.UI_safe(); RENDER.init($('#cv')); bind(); menu(); requestAnimationFrame(loop); }
@@ -376,5 +415,6 @@ const UI = (() => {
   // furo da câmera: o Android informa a margem segura (px CSS) e os controles/telas se afastam dela
   window.UI_safe = () => { try { if (!window.BRApp || !BRApp.insets) return; const v = String(BRApp.insets()).split(',').map(Number); if (v.length < 4) return; const st = document.documentElement.style; ['--sl', '--st', '--sr', '--sb'].forEach((k, i) => st.setProperty(k, Math.max(0, v[i] || 0) + 'px')); } catch (e) {} };
   window.addEventListener('load', boot);
-  return { menu, score, garage, over, ending, sync, pause, go, clientGo, netEvent };
+  const kit = { show, head, on, esc, menu, garage, resTxt, nextRes, musSlider, bindMus, cName };
+  return { menu, score, garage, over, ending, sync, pause, go, clientGo, netEvent, kit };
 })();

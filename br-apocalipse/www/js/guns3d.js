@@ -187,6 +187,8 @@ const GUN3D = (() => {
       return { bore: 0.076, muzzle: 0.43, rear: [0.19, 0.07], front: [0.16, 0.385], gl: VG(0.29, 0.0), shell: null, hip: [0.14, -0.16, 0.3], ads: 0.25, kick: 2.2, mass: 1.6, roll: 0.15 };
     },
   };
+  // .357: o mesmo revólver com mais peso e coice
+  BUILD.rev357 = (P) => { const r = BUILD.rev38(P); r.kick = 2.1; r.mass = 0.75; r.muzzle = 0.165; return r; };
   // fita de munição: tiras curvas (u = ao longo da fita, rola a cada tiro)
   function belt(b, pts, w, uv) {
     for (let i = 0; i < pts.length - 1; i++) {

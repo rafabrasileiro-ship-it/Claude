@@ -178,14 +178,14 @@
 
   /* ---------- boi infectado (quadrúpede) ---------- */
   const BOI_SK = [[-1, 0, 1.05, 0], [0, 0, 0.18, 0.78], [0, 0.22, -0.16, 0.55], [2, 0, -0.42, 0], [0, -0.22, -0.16, 0.55], [4, 0, -0.42, 0], [0, 0.22, -0.1, -0.6], [6, 0, -0.45, 0], [0, -0.22, -0.1, -0.6], [8, 0, -0.45, 0], [0, 0, 0.12, -0.82], [1, 0, -0.06, 0.22]];
-  const boiAtl = new Map();
-  function boiAtlas(Pl) {
-    let a = boiAtl.get(Pl); if (a) return a;
+  const boiAtl = new Map(), cavAtl = new Map();
+  function boiAtlas(Pl, horse) {
+    const cache = horse ? cavAtl : boiAtl; let a = cache.get(Pl); if (a) return a;
     a = TEX3.T(() => {
       const S = 256, c = TEX3.cnv(S, S), x = c.getContext('2d'), m = TEX3.cnv(S, S), k = m.getContext('2d'), r = TEX3.rng(77 + Pl[0].length), rgb = TEX3.hexRGB, css = TEX3.css;
       const w0 = rgb(Pl[0]), w3 = rgb(Pl[3]), cow = !!Pl.cow;
       k.fillStyle = '#000'; k.fillRect(0, 0, S, S);
-      TEX3.field(x, S, S, TEX3.fbm(S, S, 4, 5, 515, 0.6), cow ? [176, 170, 160] : [52, 40, 30], cow ? [232, 228, 220] : [98, 78, 60], 16, 9);
+      TEX3.field(x, S, S, TEX3.fbm(S, S, 4, 5, 515, 0.6), cow ? [176, 170, 160] : horse ? [30, 20, 14] : [52, 40, 30], cow ? [232, 228, 220] : horse ? [86, 52, 32] : [98, 78, 60], 16, 9);
       x.fillStyle = 'rgba(200,190,170,0.18)'; for (let i = 0; i < 14; i++) { x.beginPath(); x.ellipse(r() * S, r() * 128, 10 + r() * 26, 6 + r() * 16, r() * 3, 0, 7); x.fill(); }   // manchas mais claras
       x.strokeStyle = 'rgba(20,14,10,0.35)'; x.lineWidth = 1; for (let i = 0; i < 900; i++) { const X = r() * S, Y = r() * 128; x.beginPath(); x.moveTo(X, Y); x.lineTo(X + 1, Y + 3); x.stroke(); }    // pelo
       for (let i = 0; i < (cow ? 0 : 9); i++) {   // feridas luminescentes
@@ -194,7 +194,7 @@
         k.fillStyle = '#fff'; k.beginPath(); k.ellipse(X, Y, R, R * 0.6, 0, 0, 7); k.fill();
       }
       // cabeça (128..256 em y, 0..128 em x): olhos acesos nas laterais
-      x.fillStyle = '#3a2c22'; x.fillRect(0, 128, 128, 128);
+      x.fillStyle = horse ? '#2e1c10' : '#3a2c22'; x.fillRect(0, 128, 128, 128);
       if (cow) { x.fillStyle = '#b8b2a8'; x.fillRect(0, 128, 128, 128); }
       for (const ex of [32, 96]) { x.fillStyle = '#0a0604'; x.beginPath(); x.ellipse(ex, 170, 10, 8, 0, 0, 7); x.fill(); if (cow) continue; x.fillStyle = css(w0[0], w0[1], w0[2]); x.beginPath(); x.arc(ex, 170, 5, 0, 7); x.fill(); k.fillStyle = '#fff'; k.beginPath(); k.arc(ex, 170, 5.5, 0, 7); k.fill(); }
       x.fillStyle = '#1a1210'; x.fillRect(40, 228, 48, 28);   // focinho
@@ -204,7 +204,7 @@
       const t2 = TEX3.cnv(64, 128); TEX3.field(t2.getContext('2d'), 64, 128, TEX3.fbm(64, 128, 2, 3, 617, 0.5), [140, 130, 112], [214, 206, 186], 10, 2); x.drawImage(t2, 192, 128);
       return TEX3.pack(c, m);
     }, { repeat: false });
-    boiAtl.set(Pl, a); return a;
+    cache.set(Pl, a); return a;
   }
   let boiMesh = null;
   function boiModel() {
@@ -228,6 +228,31 @@
     }
     b.bone = 10; Z.loft(b, [[-0.65, 0.05, 0.05, 0, 0], [-0.5, 0.02, 0.02, 0, 0], [0.0, 0.03, 0.03, 0, 0]], 6, LEG, false, true);   // rabo com tufo
     boiMesh = b.mesh(); boiMesh.skel = BOI_SK; return boiMesh;
+  }
+  /* cavalo infectado: mesmo esqueleto do boi, mais esguio, pernas compridas, pescoço erguido e crina */
+  const CAV_SK = [[-1, 0, 1.3, 0], [0, 0, 0.2, 0.7], [0, 0.17, -0.14, 0.5], [2, 0, -0.56, 0], [0, -0.17, -0.14, 0.5], [4, 0, -0.56, 0], [0, 0.17, -0.08, -0.56], [6, 0, -0.56, 0], [0, -0.17, -0.08, -0.56], [8, 0, -0.56, 0], [0, 0, 0.14, -0.76], [1, 0, -0.06, 0.22]];
+  let cavMesh = null;
+  function cavaloModel() {
+    if (cavMesh) return cavMesh;
+    const b = new GL3.Builder(), uv = (x0, y0, x1, y1) => [(x0 + 1) / 256, (y0 + 1) / 256, (x1 - 1) / 256, (y1 - 1) / 256], HIDE = uv(0, 0, 256, 128), HEAD = uv(0, 128, 128, 256), LEG = uv(128, 128, 192, 256);
+    const mark = () => b.v.length / GL3.STRIDE; let s0;
+    b.bone = 0;
+    Z.loft(b, [[-0.78, 0.1, 0.14, 0, 0], [-0.66, 0.2, 0.27, 0, 0.02], [-0.36, 0.24, 0.32, 0, 0.03], [0, 0.22, 0.3, 0, 0], [0.36, 0.25, 0.35, 0, 0.03], [0.62, 0.22, 0.33, 0, 0.02], [0.76, 0.12, 0.2, 0, 0]], 12, HIDE, true, true);
+    Z.xform(b, 0, PI / 2, 0, 0, 0, 0, 0);
+    b.bone = 1; s0 = mark();   // pescoço erguido
+    Z.loft(b, [[-0.14, 0.13, 0.22, 0, 0], [0.2, 0.09, 0.16, 0, 0], [0.5, 0.075, 0.115, 0, 0], [0.66, 0.07, 0.1, 0, 0]], 10, HIDE, true, true);
+    Z.xform(b, s0, PI / 2 - 0.75, 0, 0, 0, 0, 0);
+    s0 = mark();   // cabeça comprida
+    Z.loft(b, [[-0.08, 0.085, 0.12, 0, 0], [0.1, 0.085, 0.105, 0, 0], [0.3, 0.058, 0.07, 0, 0], [0.44, 0.05, 0.055, 0, 0]], 10, HEAD, true, true);
+    Z.xform(b, s0, PI / 2 + 0.75, 0, 0, 0, 0.47, 0.46);
+    for (const sx of [1, -1]) { s0 = mark(); Z.boxP(b, -0.016, 0.016, -0.02, 0.1, -0.022, 0.022, HIDE); Z.xform(b, s0, -0.2, 0, sx * -0.25, sx * 0.055, 0.55, 0.42); }   // orelhas
+    s0 = mark(); Z.boxP(b, -0.016, 0.016, 0.0, 0.68, -0.24, -0.11, LEG); Z.xform(b, s0, PI / 2 - 0.75, 0, 0, 0, 0, 0);   // crina
+    for (const [u, l] of [[2, 3], [4, 5], [6, 7], [8, 9]]) {
+      b.bone = u; Z.loft(b, [[-0.58, 0.042, 0.048, 0, 0], [-0.32, 0.052, 0.068, 0, 0], [0.08, 0.095, 0.13, 0, 0]], 8, u >= 6 ? HIDE : LEG, false, false);
+      b.bone = l; Z.loft(b, [[-0.56, 0.052, 0.058, 0, 0.01], [-0.47, 0.03, 0.034, 0, 0], [0.02, 0.04, 0.046, 0, 0]], 8, LEG, false, true);
+    }
+    b.bone = 10; Z.loft(b, [[-0.82, 0.03, 0.05, 0, -0.08], [-0.45, 0.075, 0.095, 0, -0.04], [0.02, 0.035, 0.035, 0, 0]], 8, LEG, false, true);   // rabo cheio
+    cavMesh = b.mesh(); cavMesh.skel = CAV_SK; return cavMesh;
   }
   function boiPose(e, r, dt, A) {
     A.fill(0); const t = G.t, f = clampv(r.spd / 6, 0.2, 1.4); r.ph += dt * TAU * (0.8 + 1.4 * f); const ph = r.ph, set = (b, x, y, z) => { A[b * 3] = x; A[b * 3 + 1] = y; A[b * 3 + 2] = z; };
@@ -272,7 +297,7 @@
     if (!ctx.v.main && dt === 0 && r.drawnT === G.t) { /* retrovisor: reaproveita a pose do quadro */ }
     // suavização (co-op) e rumo
     const ex = r.x - e.x, ez = r.z - e.z; vx += R.fs * ex; vz += R.dir * ez;
-    const boi = e.type === 'boi';
+    const boi = e.type === 'boi' || e.type === 'cavalo', horse = e.type === 'cavalo';
     if (ctx.v.main || r.drawnT !== G.t) {
       // virar para o carro, misturado com a direção do movimento (de longe vagam, de perto encaram)
       let tx = P.x - r.x, tz = P.z - r.z; const tl = Math.hypot(tx, tz) || 1; tx /= tl; tz /= tl;
@@ -284,8 +309,8 @@
       if (boi) boiPose(e, r, dt, r.A); else pose(e, r, dt, r.A);
       r.drawnT = G.t;
     }
-    const mesh = boi ? boiModel() : Z.humanoid(Z.specKey(e), Z.SPEC[Z.specKey(e)]);
-    const P0 = DRAW.pele(e), tex = boi ? boiAtlas(P0) : Z.atlasFor(P0);
+    const mesh = boi ? (horse ? cavaloModel() : boiModel()) : Z.humanoid(Z.specKey(e), Z.SPEC[Z.specKey(e)]);
+    const P0 = DRAW.pele(e), tex = boi ? boiAtlas(P0, horse) : Z.atlasFor(P0);
     const f = fwd(R, r.yaw, ctx.slope(vz));
     // variedade: altura um pouco diferente e, de vez em quando, um antebraço arrancado (sobra o toco)
     if (!r.S) { r.S = new Float32Array(16).fill(1); const hh = hsh(Math.abs(e.id | 0) * 13.7 + 0.2); if (!boi && hh < 0.14 && (e.type === 'andarilho' || e.type === 'corredor' || e.type === 'cangaceiro')) r.S[hh < 0.07 ? HB.FA : HB.FB] = 0.25; r.k = boi || e.type === 'colosso' ? 1 : 0.94 + hsh(Math.abs(e.id | 0) * 3.1) * 0.12; }
@@ -365,7 +390,7 @@
       const sp = Math.max(8, P.speed), side = (c.x - P.x) >= 0 ? 1 : -1;
       c.vz = sp * 0.62 + 1.5; c.vy = 5 + sp * 0.11 + c.seed * 2; c.vx = side * (1.5 + c.seed * 3.5); c.spin = (6 + c.seed * 6) * (c.seed > 0.5 ? 1 : -1); c.y = 0.3; c.rollSpin = (c.seed - 0.5) * 8;
     } else c.dirF = (hsh(e.id * 3.3) > 0.3 ? -1 : 1);   // a maioria cai para trás
-    if (e.type === 'boi') c.boi = true;
+    if (e.type === 'boi' || e.type === 'cavalo') c.boi = true;
     corpses.push(c); if (corpses.length > 46) corpses.shift();
     if (c.head && typeof FX3D !== 'undefined') FX3D.burst && FX3D.burst(c, 'head');
   }
@@ -420,7 +445,7 @@
       const f = fwd(R, c.yaw, ctx.slope(dz));
       let M = R.place(MT, vx, vy, vz, f[0], f[1], c.k);
       M = tiltM(M, c.pitch, c.roll * R.fs, c.kind === 'fall' || c.y <= 0 ? 0.08 : 0);
-      if (c.boi) { R.skin(c.mesh, c.tex, M, solve(BOI_SK, c.A, null, c.root), { flash: 0 }); }
+      if (c.boi) { R.skin(c.mesh, c.tex, M, solve(c.mesh.skel, c.A, null, c.root), { flash: 0 }); }
       else {
         let S = c.S; if (c.head) { S = HS; if (c.S) S.set(c.S); else S.fill(1); S[HB.HEAD] = 0.001; }
         tints(c.e); R.skin(c.mesh, c.tex, M, solve(c.mesh.skel, c.A, S, c.root), { t1: T1, t2: T2, flash: 0, glow: R.L.glow * Math.max(0.15, 1 - c.t / 6) });

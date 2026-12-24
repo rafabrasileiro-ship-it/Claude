@@ -92,6 +92,7 @@ const SFX = (() => {
      (25/30 mm com um pedaço da explosão); lança-granadas = "tump" abafado; Cal. 20 = escopeta mais aguda. */
   const GUN = {
     rev38: { s: 'rev', r: 1, g: 0.62 },
+    rev357: { s: 'rev', r: 0.82, g: 0.8, sub: 0.4, sf: [125, 48] },
     pist9: { s: 'p9', r: 1, g: 0.9 },
     cal20: { s: 'esc', r: 1.1, g: 1.1 },
     smg9: { s: 'p9', r: 1.12, g: 0.85, tail: 0.3 },
@@ -110,7 +111,7 @@ const SFX = (() => {
     fer: { s: 'fer', r: 1, g: 1.1 },
     tiro: { s: 'tiro', r: 1, g: 0.75, tail: 1.2 },
   };
-  const PEN = { rev38: 1, pist9: 1, cal20: 1, smg9: 1, cal12: 2, cal12a: 2, smg10: 2, fz556: 3, fz762: 3, lmg: 3, mgl: 4, m2: 4, m2x2: 4, c20: 5, c25: 5, c30: 6, fer: 3, tiro: 2 };
+  const PEN = { rev38: 1, rev357: 2, pist9: 1, cal20: 1, smg9: 1, cal12: 2, cal12a: 2, smg10: 2, fz556: 3, fz762: 3, lmg: 3, mgl: 4, m2: 4, m2x2: 4, c20: 5, c25: 5, c30: 6, fer: 3, tiro: 2 };
 
   function noise(dur, freq, q, gain, type, dest) {
     if (!ac) return;
@@ -169,7 +170,7 @@ const SFX = (() => {
       if (p.sub) sub(t, p.sf[0], p.sf[1], 0.16 + p.sub * 0.12, Math.min(0.9, p.sub * 0.55 * vol), pan);
       if (p.pump) { const q = t + p.pump; clk(q, 1700, 0.3 * vol, 0.05, pan); clk(q + 0.01, 4300, 0.16 * vol, 0.03, pan); clk(q + 0.17, 2300, 0.3 * vol, 0.05, pan); clk(q + 0.18, 5400, 0.14 * vol, 0.03, pan); }
       // cápsulas caindo na lataria (só nas armas do próprio jogador; rajadas: uma a cada três)
-      if (o.me && key !== 'cal12' && key !== 'cal20' && key !== 'mgl' && key !== 'rev38' && Math.random() < (p.tail && p.tail < 0.5 ? 0.34 : 0.8)) {
+      if (o.me && key !== 'cal12' && key !== 'cal20' && key !== 'mgl' && key !== 'rev38' && key !== 'rev357' && Math.random() < (p.tail && p.tail < 0.5 ? 0.34 : 0.8)) {
         const c = t + 0.22 + Math.random() * 0.2, f = (PEN[key] >= 4 ? 2400 : 4200) + Math.random() * 1500;
         ping(c, f, 0.035, 0.09); ping(c + 0.09 + Math.random() * 0.04, f * 1.07, 0.02, 0.07); if (Math.random() < 0.5) ping(c + 0.17, f * 0.96, 0.012, 0.05);
       }
@@ -190,6 +191,29 @@ const SFX = (() => {
       noise(0.9, 320, 0.4, 0.9); tone(70, 0.7, 'sine', 0.6, 0.3);
     },
     swing() { noise(0.12, 2400, 1.5, 0.15, 'bandpass'); },
+    headshot() { tone(1760, 0.09, 'triangle', 0.16); tone(2640, 0.14, 'sine', 0.09); },
+    combo(n) { const f = 520 * Math.pow(2, Math.min(12, Math.log2(n / 10 + 1) * 5) / 12); tone(f, 0.09, 'square', 0.09); setTimeout(() => tone(f * 1.5, 0.14, 'square', 0.09), 70); setTimeout(() => tone(f * 2, 0.2, 'square', 0.07), 140); },
+    // trovão: estalo (perto) + rolo grave que demora a chegar
+    thunder(near, delay) {
+      if (!ac) return; const t = ac.currentTime + (delay || 0.3);
+      const roll = (at, dur, f, g) => { const s = ac.createBufferSource(); s.buffer = noiseBuf; s.loop = true; s.playbackRate.value = 0.35 + Math.random() * 0.2; const l = ac.createBiquadFilter(); l.type = 'lowpass'; l.frequency.setValueAtTime(f, at); l.frequency.exponentialRampToValueAtTime(70, at + dur); const a = ac.createGain(); a.gain.setValueAtTime(0.001, at); a.gain.exponentialRampToValueAtTime(g, at + 0.05); a.gain.setValueAtTime(g * 0.8, at + dur * 0.3); a.gain.exponentialRampToValueAtTime(0.001, at + dur); s.connect(l); l.connect(a); a.connect(master); s.start(at, Math.random()); s.stop(at + dur + 0.05); };
+      if (near > 0.6) roll(t, 0.35, 5200, 0.35 * near);
+      roll(t + 0.08, 1.8 + near, 320 + near * 200, 0.32 + near * 0.28); roll(t + 0.7, 1.6, 180, 0.22);
+    },
+    // gemido de infectado: serra baixa com "vogal" (filtro) e tremor
+    groan(pan, dist, type) {
+      if (!ac) return; const t = ac.currentTime, big = type === 'colosso' || type === 'boiadeiro', dur = 0.5 + Math.random() * 0.8, f0 = (big ? 48 : type === 'corredor' ? 130 : 78) * (0.85 + Math.random() * 0.35), att = 1 / (1 + (dist || 0) / 14);
+      const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(f0, t); o.frequency.linearRampToValueAtTime(f0 * (Math.random() < 0.5 ? 0.72 : 1.22), t + dur);
+      const lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = 7 + Math.random() * 9; lg.gain.value = f0 * 0.09; lfo.connect(lg); lg.connect(o.frequency);
+      const v = ac.createBiquadFilter(); v.type = 'bandpass'; v.Q.value = 3.5; v.frequency.setValueAtTime(420 + Math.random() * 300, t); v.frequency.linearRampToValueAtTime(600 + Math.random() * 500, t + dur);
+      const g = ac.createGain(); g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.5 * att, t + 0.12); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(v); v.connect(g); if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = pan || 0; g.connect(p); p.connect(muffle); } else g.connect(muffle);
+      o.start(t); lfo.start(t); o.stop(t + dur + 0.02); lfo.stop(t + dur + 0.02);
+    },
+    // entrada de chefe: acorde grave e tambores
+    stinger() {
+      if (!ac) return; [55, 65.4, 82.4].forEach(f => tone(f, 1.6, 'sawtooth', 0.14)); [0, 260, 520].forEach(d => setTimeout(() => { tone(70, 0.4, 'sine', 0.7, 0.4); noise(0.2, 300, 0.8, 0.5); }, d));
+    },
     beep() { tone(1900, 0.08, 'square', 0.07); },
     horn() { tone(196, 0.9, 'sawtooth', 0.25); tone(247, 0.9, 'sawtooth', 0.22); },
     wiper() { noise(0.25, 900, 2, 0.08, 'bandpass'); },

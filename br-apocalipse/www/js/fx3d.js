@@ -34,8 +34,30 @@ const FX3D = (() => {
   let crate = null;
   function crateM() { if (crate) return crate; const b = new GL3.Builder(), A = V3D.A; b.mat = 0; K3.box(b, -1, 1, 0, 1.6, -1.2, 1.2, { side: A.METAL, front: A.HAZ, back: A.HAZ, top: A.METAL, bottom: A.METAL }); return (crate = b.mesh()); }
   const MC = GL3.M4.make();
+  // ponto de saque: pilha de caixas militares com um facho de luz amarelo (verde depois de carregado)
+  let caixasM = null;
+  function caixas() {
+    if (caixasM) return caixasM; const b = new GL3.Builder(), A = V3D.A; b.mat = 0;
+    const cx = (x, y, z, s) => K3.box(b, x - s, x + s, y, y + s * 1.5, z - s * 0.75, z + s * 0.75, { side: A.METAL, front: A.HAZ, back: A.METAL, top: A.METAL });
+    cx(-0.75, 0, 0, 0.48); cx(0.4, 0, 0.15, 0.55); cx(-0.2, 0.72, 0.05, 0.4); return (caixasM = b.mesh());
+  }
+  function ponto(R, p, vx, vy, vz) {
+    R.model(caixas(), V3D.tex(), R.place(MC, vx, vy, vz, 0, R.dir, 1), { spec: 0.2 });
+    R.blob(vx, vy, vz, 1.6, 1.1, 0.5);
+    const pulso = 0.5 + 0.5 * Math.sin(G.t * 4 + p.z);
+    if (!p.feito) { R.glow(vx, vy + 4, vz, 0.45, 3.6, 1, 0.8, 0.22, 0.4 + pulso * 0.35); R.glow(vx, vy + 1.2, vz, 2.6, 1.4, 1, 0.75, 0.2, 0.22); R.decal(12, vx, vy, vz, 3.4, 3.4, G.t * 0.7, 0.75, 1, 0.8, 0.2); }
+    else R.glow(vx, vy + 1.9, vz, 0.7, 0.7, 0.3, 1, 0.4, 0.85);
+  }
   function hazard(R, h, vx, vy, vz, ctx) {
     const t = G.t;
+    if (h.kind === 'redemoinho') {
+      R.decal(10, vx, vy, vz, h.r * 1.3, h.r * 1.3, t * 4, 0.7);
+      for (let i = 0; i < 16; i++) { const y = i * 0.3, rr = 0.3 + i * 0.085, a = t * 8 + i * 0.85, s = 0.34 + i * 0.045;
+        R.flame(vx + Math.cos(a) * rr, vy + y + 0.3, vz + Math.sin(a) * rr, s, s * 1.5, 0.8);
+        if (i % 3 === 0) R.particle(vx - Math.cos(a) * rr * 1.3, vy + y + 1.6, vz - Math.sin(a) * rr * 1.3, 0.45 + i * 0.05, 0.12, 0.09, 0.07, 0.45); }
+      R.glow(vx, vy + 2, vz, h.r * 2.4, 4, 1, 0.45, 0.1, 0.5);
+      return;
+    }
     if (h.kind === 'fogo') {
       if (h.t > h.delay) {
         R.decal(10, vx, vy, vz, h.r * 1.2, h.r * 1.2, 0, 0.85);
@@ -52,5 +74,5 @@ const FX3D = (() => {
     const hgt = (1 - p) * (1 - p) * 30, f = Z3D.fwd(R, t * 0.8, 0);
     R.model(crateM(), V3D.tex(), R.place(MC, vx, vy + hgt, vz, f[0], f[1], h.r * 0.55), {});
   }
-  return { hit, burst, draw, hazard, spray, get count() { return parts.length; } };
+  return { hit, burst, draw, hazard, ponto, spray, get count() { return parts.length; } };
 })();

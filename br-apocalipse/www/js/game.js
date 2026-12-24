@@ -14,13 +14,26 @@ let META = { ach: {}, zerou: false, opts: { gyro: false, fpp: false, vol: 0.8 } 
 let EID = 1;
 
 /* ---------- persistência ---------- */
-function loadMeta() { try { const m = JSON.parse(localStorage.getItem('brapoc_meta')); if (m) META = Object.assign(META, m); } catch (e) {} try { S = JSON.parse(localStorage.getItem('brapoc_save')); } catch (e) { S = null; } }
+function loadMeta() { try { const m = JSON.parse(localStorage.getItem('brapoc_meta')); if (m) META = Object.assign(META, m); } catch (e) {} try { S = JSON.parse(localStorage.getItem('brapoc_save')); } catch (e) { S = null; } if (S && S.dias == null) S.dias = S.stage || 0; }
 function saveAll() { try { localStorage.setItem('brapoc_meta', JSON.stringify(META)); if (S && !G.arena && !NET.client) localStorage.setItem('brapoc_save', JSON.stringify(S)); } catch (e) {} }
 function newSave(cls, mode) {
-  const s = { cls, mode: mode || 'normal', stage: 0, veh: 1, up: { frente: 0, serra: 0, lateral: 0, janela: 0, pneu: 0, turbo: 0, susp: 0, tanque: 0, blind: 0, capo: 0 }, sucata: 40, ammo: { leve: 18, cartucho: 0, fuzil: 0, pesada: 0 }, armorFrac: 1, melee: 'facao', tot: { kills: 0, t: 0 } };
+  const s = { cls, mode: mode || 'normal', stage: 0, veh: 1, up: { frente: 0, serra: 0, lateral: 0, janela: 0, pneu: 0, turbo: 0, susp: 0, tanque: 0, blind: 0, capo: 0 }, sucata: 40, ammo: { leve: 18, cartucho: 0, fuzil: 0, pesada: 0 }, armorFrac: 1, melee: 'facao', tot: { kills: 0, t: 0 }, dias: 0 };
   if (mode === 'furia' || mode === 'arena') { s.veh = 5; s.up = { frente: 4, serra: 2, lateral: 2, janela: 1, pneu: 2, turbo: 1, susp: 1, tanque: 1, blind: 1, capo: 6 }; s.ammo = { leve: 300, cartucho: 100, fuzil: 500, pesada: 400 }; s.sucata = 300; s.melee = 'serraInd'; }
   return s;
 }
+/* O último navio zarpa em 10 dias (13 no Expresso): cada trecho custa 1 dia e cada nova tentativa também.
+   Se não couber mais, no Comboio a Marinha segura o cargueiro; no Expresso ele parte sem vocês. */
+function prazo() { return S.mode === 'expresso' ? 13 : 10; }
+function diasRestantes() { return Math.max(0, prazo() - (S.dias || 0)); }
+function atrasados() { return S.mode !== 'arena' && (S.dias || 0) + (10 - S.stage) > prazo(); }
+function prazoTxt() { if (atrasados()) return 'a Marinha está segurando o cargueiro no cais'; const r = diasRestantes(); return 'o último navio zarpa em ' + r + (r === 1 ? ' dia' : ' dias'); }
+function gastarDia() {
+  S.dias = (S.dias || 0) + 1; if (S.mode === 'arena' || G.arena || !atrasados()) return true;
+  if (S.mode === 'expresso') return false;
+  if (!S.adiado) { S.adiado = 1; S.aviso = 'MARINHA: "Ouvimos o rádio de vocês. Vamos segurar o cargueiro no cais, mas não por muito tempo. Corram!"'; }
+  return true;
+}
+const dif = () => DIFICULDADE[G.dif] || DIFICULDADE.normal;
 function cityLevel() { if (!S) return 0; if (S.mode === 'furia' || S.mode === 'arena') return 10; return S.stage + (S.stage === 9 && G.prog > 0.6 ? 1 : 0); }
 function cls() { return CLASSES.find(c => c.id === S.cls); }
 function vstats() {
@@ -47,11 +60,11 @@ function crack() { if (P.cracks.length < 9) P.cracks.push({ x: rnd(0.15, 0.85), 
 
 function armorDmg(n, why) {
   if (G.phase === 'fim') return;
-  n *= (S.up.blind ? 0.75 : 1); P.armor -= n; G.hurt = Math.min(1, (G.hurt || 0) + n * 0.03);
+  n *= (S.up.blind ? 0.75 : 1) * dif().dmg; P.armor -= n; G.hurt = Math.min(1, (G.hurt || 0) + n * 0.03);
   if (P.armor <= 0) { P.armor = 0; gameOver(why || 'O veículo foi destruído.'); }
 }
 function gunnerDmg(n) {
-  if (!G.netClient) NET.hostGunnerDmg(n);   // os Artilheiros remotos recebem o mesmo dano e aplicam se estiverem expostos
+  if (!G.netClient) { n *= dif().dmg; NET.hostGunnerDmg(n); }   // os Artilheiros remotos recebem o mesmo dano e aplicam se estiverem expostos
   if (G.role !== 'gunner' || !A.exposed || A.down > 0) return;
   if (S.up.janela >= 2) n *= 0.2;
   A.hp -= n; G.hurt = Math.min(1, (G.hurt || 0) + 0.3);
@@ -65,20 +78,23 @@ function startRun(clsId, mode) {
 }
 function startStage() {
   const st = G.arena ? ARENA : STAGES[S.stage];
-  G.st = st; G.V = vstats(); G.mode = 'play'; G.phase = 'road'; G.t = 0; G.prog = 0; G.boss = null; G.ents = []; G.fx = []; G.tracers = []; G.msgs = []; G.hits = [];
+  G.st = st; G.dif = META.opts.dif || 'normal'; G.V = vstats(); G.mode = 'play'; G.phase = 'road'; G.t = 0; G.prog = 0; G.boss = null; G.ents = []; G.fx = []; G.tracers = []; G.msgs = []; G.hits = [];
   G.spawnZ = 80; G.bandT = 28; G.shake = 0; G.hurt = 0; G.flash = 0; G.smokeIn = 0; G.gas = 0; G.blind = 0; G.wave = G.wave || 1; G.waveT = 45; G.saqueT = 0; G.event = null; G.eventsLeft = G.arena ? [] : planEvents(st); G.qte = null;
-  G.haz = []; G.eventBar = 0; G.portoLeft = 0; G.pedDone = false; G.c30 = false; P.noFuel = false; G.aiHint = null;
+  G.haz = []; G.pontos = null; G.eventBar = 0; G.portoLeft = 0; G.pedDone = false; G.c30 = false; P.noFuel = false; G.aiHint = null;
   G.night = !!st.noite || S.mode === 'expresso'; G.clima = 'limpo'; G.pedOk = false; G.offroadBoss = false; G.abil = { cd: 0, on: 0 }; G.turboT = 0; G.drvCls = null; G.snapInit = false; G.hostPaused = false; if (NET.host) NET.resetPeerStats(); G.skyX = 0; G.banner = null;
-  G.stats = { kills: 0, gk: 0, abalro: 0, acid: 0, over: 0, shots: 0, hitsN: 0, heads: 0, amput: 0, vex: 0, salva: 0, sucata: 0, t: 0, bossSrc: {} };
-  G.camFar = false; G.camDist = 0; G.camLX = 0; G.carTop = null; if (S.mode === 'expresso' || META.opts.fpp) G.cam = 'fpp';
-  Object.assign(P, { x: 0, z: 0, speed: 0, steer: 0, rpm: 0.1, gear: 1, temp: 0.4, over: false, clog: 0, fuel: 1, armor: Math.max(G.V.armorMax * 0.15, G.V.armorMax * S.armorFrac), saws: false, lights: G.night ? 1 : 0, wipe: 0, blood: 0, acid: 0, oil: 0, rain: 0, splats: [], cracks: [], tires: 0, gheat: 0, glock: false, gcd: 0, gfire: 0, pull: 0, mirrorL: true, slideT: 0, brakeT: 0, lat: 0, jump: 0 });
+  G.stats = { kills: 0, gk: 0, abalro: 0, acid: 0, over: 0, shots: 0, hitsN: 0, heads: 0, amput: 0, vex: 0, salva: 0, sucata: 0, t: 0, bossSrc: {}, best: 0 };
+  G.combo = { n: 0, t: 0 }; G.hm = null; G.lightning = 0; G.whirlT = 4; G.slow = 0; G.fxq = []; G.groanT = 2; G.boltT = rnd(3, 9);
+  G.dicaT = 0; G.camFar = false; G.camDist = 0; G.camLX = 0; G.carTop = null; if (S.mode === 'expresso' || META.opts.fpp) G.cam = 'fpp';
+  Object.assign(P, { x: 0, z: 0, speed: 0, steer: 0, rpm: 0.1, gear: 1, temp: 0.4, over: false, clog: 0, fuel: 1, armor: Math.max(G.V.armorMax * 0.15, G.V.armorMax * S.armorFrac), saws: false, lights: G.night ? 1 : 0, wipe: 0, blood: 0, acid: 0, oil: 0, rain: 0, splats: [], cracks: [], tires: 0, gheat: 0, glock: false, gcd: 0, gfire: 0, pull: 0, mirrorL: true, slideT: 0, brakeT: 0, lat: 0, jump: 0, lamp: 2 });
   Object.assign(A, { ax: G.W / 2, ay: G.H * 0.45, ads: 0, exposed: true, seat: 0, look: 1, mag: {}, reloadT: 0, cd: 0, useMelee: false, swing: 0, swingT: 0, heat: 0, hlock: false, hp: 100, down: 0, kick: 0, flash: 0, pump: 0, rev: 0 });
   const uw = usableWeapons(); A.w = uw[uw.length - 1]; if (G.role === 'gunner') uw.forEach(fillMag);   // o Piloto não segura balas no pente
   if (!usableMelee().includes(S.melee)) S.melee = usableMelee().slice(-1)[0];
   G.ai = CLASSES.filter(c => c.id !== S.cls && !(G.humanCls || []).includes(c.id)).map((c, i) => ({ cls: c, cd: 1 + i * 0.6, kills: 0, heads: 0, salva: 0, ab: 15 + i * 9, buff: 0 }));
   SFX.music(st.musica); G.radio = 0;
   G.banner = { t: 5, a: st.origem + '  →  ' + st.cidade + (st.uf ? ' (' + st.uf + ')' : ''), b: st.estrada };
-  say(st.intro, 'radio', 7);
+  GARAGE.setup();   // 1º trecho: a fuga começa no estacionamento subterrâneo
+  if (G.garagem) say('Os faróis baixos acendem dezenas de olhos entre as pilastras. Acelera, Piloto!', 'ai', 5); else say(st.intro, 'radio', 7);
+  if (!G.arena) { G.banner.b += '  ·  ' + prazoTxt(); if (S.aviso) { say(S.aviso, 'radio', 7); S.aviso = null; } }
   if (G.arena) { G.phase = 'arena'; say('ONDA ' + G.wave + ' — segurem o posto!', 'sys', 4); }
 }
 function fillMag(k) { const w = WEAPONS[k], need = w.mag - (A.mag[k] || 0), got = Math.max(0, Math.min(need, S.ammo[w.ammo])); A.mag[k] = (A.mag[k] || 0) + got; S.ammo[w.ammo] -= got; if (got && NET.client) NET.send({ t: 'ammo', k: w.ammo, n: got }); }
@@ -91,21 +107,22 @@ function planEvents(st) {
 function gameOver(why) { if (G.mode !== 'play') return; G.mode = 'over'; SFX.crash(); SFX.music(null); SFX.engine(0, 0, false); SFX.saw(false, 0); UI.over(why); }
 
 /* ---------- entidades ---------- */
-function spawn(type, x, z, o) { const d = ENEMY[type]; const e = Object.assign({ id: EID++, type, x, z, hp: d.hp * (S.mode === 'furia' && !d.estatico ? 1.3 : 1), st: 'idle', t: 0, side: 0, vf: -1 }, o || {}); G.ents.push(e); return e; }
+function spawn(type, x, z, o) { const d = ENEMY[type]; const e = Object.assign({ id: EID++, type, x, z, hp: d.hp * (d.estatico ? 1 : (S.mode === 'furia' ? 1.3 : 1) * dif().hp), st: 'idle', t: 0, side: 0, vf: -1 }, o || {}); G.ents.push(e); return e; }
 function weightOf(v) { return Array.isArray(v) ? (G.prog >= v[0] ? v[1] : 0) : v; }
 function spawnAhead() {
-  const st = G.st, dens = st.dens * (S.mode === 'furia' ? 3 : 1) * (G.arena ? 1 + G.wave * 0.2 : 1) * ((st.megahorda && G.prog > st.megahorda) || (st.mar && G.prog > st.mar) ? 3 : 1);
+  const st = G.st, dens = st.dens * dif().dens * (S.mode === 'furia' ? 3 : 1) * (G.arena ? 1 + G.wave * 0.2 : 1) * ((st.megahorda && G.prog > st.megahorda) || (st.mar && G.prog > st.mar) ? 3 : 1);
   while (G.spawnZ < P.z + 460 && G.ents.length < 170) {
     const z = G.spawnZ; G.spawnZ += rnd(16, 40) / dens;
     if (G.phase === 'boss' && !(G.boss && G.boss.hordas)) continue;
-    let tot = 0; for (const k in st.spawn) tot += weightOf(st.spawn[k]); let r = Math.random() * tot, type = 'andarilho';
-    for (const k in st.spawn) { r -= weightOf(st.spawn[k]); if (r <= 0) { type = k; break; } }
+    const mix = S.mode === 'furia' ? Object.assign({}, st.spawn, { colosso: 0.45 }) : st.spawn;
+    let tot = 0; for (const k in mix) tot += weightOf(mix[k]); let r = Math.random() * tot, type = 'andarilho';
+    for (const k in mix) { r -= weightOf(mix[k]); if (r <= 0) { type = k; break; } }
     const onBridge = isBridge(z);
     if (Math.random() < 0.05 && !onBridge) { const wx = pick([-4.5, -1.5, 1.5, 4.5]); spawn('carcaca', wx, z, { cor: pick(['#4a3f38', '#6a2a1a', '#3a4a5a', '#7a7a70']) }); if (Math.random() < 0.6) spawn('carrapato', wx + rnd(-1, 1), z + 2.5, { hide: true }); continue; }
     if (type === 'andarilho') { const n = 1 + (Math.random() * 3.5 | 0), cx = rnd(-5.5, 5.5); for (let i = 0; i < n; i++) spawn('andarilho', clamp(cx + rnd(-1.6, 1.6), -6.3, 6.3), z + rnd(0, 6)); }
     else if (type === 'corredor' || type === 'engolidor') spawn(type, (Math.random() < 0.5 ? -1 : 1) * rnd(5, onBridge ? 6 : 10), z);
     else if (type === 'carrapato') spawn('carrapato', rnd(-5, 5), z, { hide: false });
-    else if (type === 'colosso') { if (!G.ents.some(e => e.type === 'colosso' && e.z > P.z)) spawn('colosso', rnd(-3.5, 3.5), z); }
+    else if (type === 'colosso') { if (G.ents.filter(e => e.type === 'colosso' && !e.dead && e.z > P.z).length < (S.mode === 'furia' ? 3 : 1)) spawn('colosso', rnd(-3.5, 3.5), z); }
     else spawn(type, rnd(-5.8, 5.8), z);
   }
 }
@@ -124,7 +141,8 @@ function damageEnt(e, dmg, pen, src) {
   return dmg;
 }
 function killEnt(e, src) {
-  if (e.dead) return; e.dead = true; src = src || {}; const d = ENEMY[e.type]; e.killed = src.by || 'x'; e.kHead = !!src.head;   // para o cadáver 3D
+  if (e.dead) return; e.dead = true; src = src || {};
+  if ((src.by === 'player' && !src.peer) || src.by === 'car' || src.by === 'pilot' || src.by === 'crash') comboKill(); const d = ENEMY[e.type]; e.killed = src.by || 'x'; e.kHead = !!src.head;   // para o cadáver 3D
   const vis = e.vf >= G.frame - 1, sx = e.sx || G.W / 2, sy = (e.sy || G.H / 2) - (e.sh || 0) * 0.5;
   if (e.st === 'latch' && src.by === 'player') { if (src.peer) NET.peerStat(src.peer, 'salva'); else G.stats.salva++; }
   if (e.st === 'latch' && src.ai) src.ai.salva++;
@@ -143,28 +161,49 @@ function killEnt(e, src) {
     if (src.ai) src.ai.kills++;
   }
 }
+/* sequência de abates: 3s para emendar o próximo; marcos dão sucata */
+const COMBO_PREMIO = { 10: 10, 25: 30, 50: 80, 100: 200, 200: 500 };
+function comboKill() {
+  const c = G.combo; if (!c) return; c.n++; c.t = 3; if (c.n > (G.stats.best || 0)) G.stats.best = c.n;
+  const b = COMBO_PREMIO[c.n]; if (b) { addScrap(b); say('🔥 SEQUÊNCIA x' + c.n + ' — +' + b + ' ⚙', 'sys', 2.2, true); SFX.combo(c.n); }
+}
+function marker(x, y, head, kill) { G.hm = { x, y, head: !!head, kill: !!kill, t: 0.16 + (head ? 0.1 : 0) }; if (head) SFX.headshot(); }
+/* trovões, relâmpagos e gemidos: efeitos de ambiente (cada celular gera os seus) */
+function ambience(dt) {
+  if (G.lightning > 0) G.lightning = Math.max(0, G.lightning - dt * 2.6);
+  if (G.clima === 'chuva') { G.boltT -= dt; if (G.boltT <= 0) { G.boltT = rnd(5, 14); const near = Math.random(); G.lightning = 0.55 + near * 0.45; SFX.thunder(near, 0.25 + (1 - near) * 1.6); } }
+  G.groanT -= dt; if (G.groanT > 0) return; G.groanT = rnd(0.7, 2.2);
+  const near = []; for (const e of G.ents) { if (e.dead || ENEMY[e.type].veh || ENEMY[e.type].estatico) continue; const dz = e.z - P.z; if (dz > -12 && dz < 45) near.push(e); }
+  if (!near.length) return; const e = pick(near); SFX.groan(clamp((e.x - P.x) / 7, -0.9, 0.9), e.st === 'latch' ? 0 : Math.abs(e.z - P.z), e.type);
+}
+
 /* Porrete: empurrão forte (solta zumbi da porta, derruba motoqueiro) */
 function knock(e, src) { if (!e || e.dead) return; src = src || {}; if (e.st === 'latch') { e.st = 'idle'; e.passed = true; e.z = P.z - 5; if (src.peer) NET.peerStat(src.peer, 'salva'); else G.stats.salva++; } else if (e.type === 'moto') { e.hp -= 60; if (e.hp <= 0) killEnt(e, src); else { e.ph = 'recua'; e.t = 0; } } }
 function aoe(x, z, r, dmg, skip) { for (const o of G.ents) { if (o === skip || o.dead) continue; const dz = o.z - z, dx = o.x - x; if (dz * dz + dx * dx < r * r) damageEnt(o, dmg, 3, { by: 'aoe' }); } if (G.boss) BOSS.aoe(x, z, r, dmg); }
 function addScrap(n) { S.sucata += n; G.stats.sucata += n; }
 
+function breakLamp() {
+  if (S.mode !== 'expresso' || P.lamp <= 0 || Math.random() > 0.55) return;
+  P.lamp--; SFX.glass();
+  say(P.lamp ? 'Um farol quebrou!' : 'OS DOIS FARÓIS QUEBRARAM! Breu total — só o clarão dos tiros ilumina.', 'sys', 4);
+}
 function hitByCar(e) {
   const d = ENEMY[e.type], V = G.V, u = S.up, turbo = G.turboT > 0, sx = G.W / 2 + (e.x - P.x) * 40, sy = G.H * 0.6;
-  if (e.type === 'carcaca') { P.speed *= 0.3; armorDmg(Math.max(4, 16 - u.frente * 3), 'Bateu numa carcaça.'); G.shake = 1.6; SFX.crash(); crack(); e.dead = true; fxSpark(sx, sy, 20); return; }
+  if (e.type === 'carcaca') { P.speed *= 0.3; armorDmg(Math.max(4, 16 - u.frente * 3), 'Bateu numa carcaça.'); G.shake = 1.6; SFX.crash(); crack(); breakLamp(); e.dead = true; fxSpark(sx, sy, 20); return; }
   if (e.type === 'pregos') { e.dead = true; if (u.pneu < 1) { P.tires = Math.min(4, P.tires + 2); say('PNEUS FURADOS no tapete de pregos!', 'sys'); SFX.pssh(); } armorDmg(4); return; }
   if (e.type === 'sobrevivente' || e.type === 'bau') return;
   if (d.veh) {
     const rel = Math.abs(P.speed - (e.vz || P.speed)) + 6; let dm = 60 * V.mass * (1 + u.frente * 0.3) * (turbo ? 2 : 1) * (P.saws ? 2 : 1) + (P.saws && u.serra ? 120 * u.serra : 0);
     if (e.type === 'buggy' || e.type === 'carrobomba') { killEnt(e, { by: 'crash' }); return; }
-    damageEnt(e, dm, 5, { by: 'car' }); armorDmg(Math.max(1, 6 - u.frente * 1.2) * (e.type === 'moto' ? 0.4 : 1)); P.speed *= 0.9; G.shake = 1; SFX.crash(); fxSpark(sx, sy, 12); e.rel = (e.rel || 0) + 6; return;
+    damageEnt(e, dm, 5, { by: 'car' }); armorDmg(Math.max(1, 6 - u.frente * 1.2) * (e.type === 'moto' ? 0.4 : 1)); if (e.type !== 'moto') breakLamp(); P.speed *= 0.9; G.shake = 1; SFX.crash(); fxSpark(sx, sy, 12); e.rel = (e.rel || 0) + 6; return;
   }
   if (e.type === 'colosso') {
     const can = S.veh >= 4 || u.frente >= 3;
     if (can) { damageEnt(e, 900 * (turbo ? 2 : 1), 5, { by: 'car' }); P.speed *= 0.6; armorDmg(6); e.x += (e.x < P.x ? -1 : 1) * 4; e.z = P.z - 2; e.passed = true; }
     else { P.speed = 0; armorDmg(18, 'Bateu de frente num Colosso.'); e.x += (e.x < P.x ? -1 : 1) * 4.5; e.z = P.z - 2; e.passed = true; say('O Colosso PAROU o carro! Precisa de Furgão Nível 4 ou Limpa-Trilhos.', 'sys', 5); crack(); }
-    G.shake = 2; SFX.crash(); return;
+    G.shake = 2; SFX.crash(); breakLamp(); return;
   }
-  if (e.type === 'boi') { if (u.frente >= 3) { killEnt(e, { by: 'car' }); P.speed *= 0.95; } else { armorDmg(10, 'A boiada amassou a frente.'); P.speed *= 0.55; killEnt(e, { by: 'car' }); G.shake = 1.5; SFX.crash(); } splat(2); return; }
+  if (e.type === 'boi' || e.type === 'cavalo') { const cav = e.type === 'cavalo'; if (u.frente >= 3) { killEnt(e, { by: 'car' }); P.speed *= 0.95; } else { armorDmg(cav ? 6 : 10, cav ? 'Um cavalo infectado passou por cima do capô.' : 'A boiada amassou a frente.'); P.speed *= cav ? 0.7 : 0.55; killEnt(e, { by: 'car' }); G.shake = 1.5; SFX.crash(); if (cav) crack(); } splat(2); return; }
   // zumbis
   if (P.speed < 6) { if (e.type !== 'boiadeiro') { if (!latch(e, e.x < P.x ? -1 : 1)) e.z = P.z + 3; } return; }
   let slow = (0.035 / Math.sqrt(V.mass)) * (1 - u.frente * 0.18) * (drv() === 'trovao' ? 0.75 : 1) * (e.type === 'encouracado' ? 2 : 1);
@@ -187,6 +226,7 @@ function updateEnts(dt) {
     if (d.veh) { updateVeh(e, dt); continue; }
     if (d.estatico) { if (dz < 2.5 && dz > -1.5 && Math.abs(dx) < V.w + d.w / 2 && Math.abs(P.speed) > 2 && e.type !== 'sobrevivente' && e.type !== 'bau' && e.type !== 'rampa') hitByCar(e); if (dz < -50) e.dead = true; continue; }
     if (e.type === 'boi') { e.z -= 11 * dt; }
+    else if (e.type === 'cavalo') { e.z -= 16 * dt; e.x = clamp(e.x + Math.sin(e.t * 2.1 + e.id) * 1.6 * dt, -6.5, 6.5); }
     else if (e.st === 'jump') { e.z = P.z + 2; e.x = P.x; if (e.t > 0.35) { if (!latch(e, 0)) e.dead = true; } continue; }
     else if (dz > 0 && dz < 70) {
       let sp = e.type === 'corredor' || e.type === 'engolidor' ? 4.5 : e.type === 'cangaceiro' ? (dz < 24 ? 7 : 2) : e.type === 'colosso' ? 2 : e.type === 'boiadeiro' ? 0.1 : 0.6;
@@ -276,7 +316,10 @@ function updateEvents(dt) {
   if (!G.event && G.eventsLeft.length && G.prog >= G.eventsLeft[0].at) {
     const ev = G.eventsLeft.shift(), z = P.z + 420; G.event = { k: ev.k, z, t: 0, done: false };
     if (ev.k === 'resgate') { G.event.e = spawn('sobrevivente', -(ROADW + 2.5), z); say('RÁDIO: "SOCORRO! Tô no teto do ponto de ônibus, sinalizador vermelho! Encostem 8 segundos!"', 'radio', 7); for (let i = 0; i < 10; i++) spawn(pick(['andarilho', 'corredor']), rnd(-7, -2), z + rnd(-14, 14)); }
-    else if (ev.k === 'boiada') { say('RÁDIO: "Carreta de gado tombada! BOIADA INFECTADA na contramão!"', 'radio', 6); for (let i = 0; i < 9; i++) spawn('boi', rnd(-6, 6), z + 200 + i * rnd(14, 26)); G.event.done = true; }
+    else if (ev.k === 'boiada') {
+      const haras = Math.random() < 0.45;
+      say(haras ? 'RÁDIO: "Haras abandonado arrombado! CAVALOS INFECTADOS em disparada na contramão!"' : 'RÁDIO: "Carreta de gado tombada! BOIADA INFECTADA na contramão!"', 'radio', 6);
+      for (let i = 0; i < (haras ? 7 : 9); i++) spawn(haras ? 'cavalo' : 'boi', rnd(-6, 6), z + 200 + i * rnd(14, 26)); G.event.done = true; }
     else if (ev.k === 'emboscada') { say('RÁDIO: "...alguém ajuda... capotei aqui na pista..." (cheiro de emboscada)', 'radio', 6); spawn('carcaca', 2.5, z, { cor: '#7a1a1a' }); }
     else if (ev.k === 'comboio') { G.event.e = spawn('bau', ROADW + 4, z); say('RÁDIO: "Comboio militar tombado adiante. Baú trancado — parem 6s para saquear munição rara."', 'radio', 7); for (let i = 0; i < 8; i++) spawn('encouracado', rnd(-5, 7), z + rnd(-18, 18)); spawn('colosso', 0, z + 10); }
   }
@@ -300,12 +343,22 @@ function aiPilot() {
   for (const lx of lanes) {
     let cost = Math.abs(lx - P.x) * 0.25 + Math.abs(lx) * 0.05;
     for (const e of G.ents) { if (e.dead || e.st === 'latch') continue; const dz = e.z - P.z; if (dz < 0 || dz > 110) continue; const dx = Math.abs(e.x - lx), w = V.w + ENEMY[e.type].w / 2 + 0.5; if (dx > w) continue; const near = 1 + (110 - dz) / 40;
-      if (e.type === 'boiadeiro' || e.type === 'carcaca' || e.type === 'pregos' || e.type === 'boi' || e.type === 'carrobomba' || e.type === 'buggy') cost += 30 * near; else if (e.type === 'colosso') cost += (S.veh >= 4 || S.up.frente >= 3 ? 4 : 40) * near; else if (e.type === 'cangaceiro' && S.up.pneu < 1) cost += 8 * near; else if (!ENEMY[e.type].veh) cost -= 0.4; }
+      if (e.type === 'boiadeiro' || e.type === 'carcaca' || e.type === 'pregos' || e.type === 'boi' || e.type === 'cavalo' || e.type === 'carrobomba' || e.type === 'buggy') cost += 30 * near; else if (e.type === 'colosso') cost += (S.veh >= 4 || S.up.frente >= 3 ? 4 : 40) * near; else if (e.type === 'cangaceiro' && S.up.pneu < 1) cost += 8 * near; else if (!ENEMY[e.type].veh) cost -= 0.4; }
     if (G.boss) cost += BOSS.laneCost(lx);
     if (G.aiHint && G.aiHint.t > G.t) cost -= (G.aiHint.dir * lx > 0 ? 6 : 0);
     if (cost < bc) { bc = cost; best = lx; }
   }
   c.steer = clamp((best - P.x) * 0.8, -1, 1);
+  const alvo = saqueAlvo();
+  if (alvo) {
+    const dz = alvo.z - P.z, rev = P.speed < -0.3 || dz < -3;
+    c.steer = clamp((alvo.x - P.x) * 0.6, -1, 1) * (rev ? -1 : 1); c.hand = 0; c.gas = 0; c.brake = 0;
+    if (Math.abs(dz) < 3 && Math.abs(alvo.x - P.x) < 3.2) c.brake = P.speed > 0.4 ? 1 : 0;
+    else if (dz >= -3) { const quer = Math.min(7, 2 + Math.max(0, dz) * 0.3); c.gas = P.speed < quer ? 1 : 0; c.brake = P.speed > quer + 1.5 ? 1 : 0; }
+    else c.brake = P.speed > -Math.min(5, 1 - dz * 0.2) ? 1 : 0;   // freio parado = ré
+    P.saws = S.up.serra > 0 || S.up.lateral >= 2 ? P.fuel > 0.12 : false;
+    return c;
+  }
   const want = G.phase === 'saque' ? 5 : G.boss ? BOSS.aiSpeed() : (G.event && !G.event.done && (G.event.k === 'resgate' || G.event.k === 'comboio') && Math.abs(G.event.z - P.z) < 30 ? 0 : 30);
   if (P.speed > want + 2) { c.gas = 0; c.brake = P.speed > want + 8 ? 1 : 0; } if (P.over) c.gas = 0.4;
   if (G.aiHint && G.aiHint.t > G.t && G.aiHint.dir === 0) { c.brake = 1; c.gas = 0; }
@@ -412,11 +465,12 @@ function gunnerFire() {
   let hitAny = false;
   const apply = (h, mult) => {
     hitAny = true;
-    if (h.part) { HIT.part(h.part, w.dmg * mult * dmgMul, pen, { by: 'player', wid: A.w, ads: A.ads > 0.5 }); fxSpark(px, py, 4); return; }
+    if (h.part) { HIT.part(h.part, w.dmg * mult * dmgMul, pen, { by: 'player', wid: A.w, ads: A.ads > 0.5 }); fxSpark(px, py, 4); marker(px, py, false, h.part.dead); return; }
     const e = h.e, isZ = !ENEMY[e.type].veh; const head = isZ && py < h.y + h.h * 0.24 && (A.ads > 0.5 || falc || Math.random() < 0.35);
     const weak = !isZ && A.ads > 0.5 && (py > h.y + h.h * 0.75 || py < h.y + h.h * 0.4);
     HIT.ent(e, w.dmg * mult * dmgMul * (weak ? 1.8 : 1), pen, { by: 'player', head, wid: A.w });
-    if (isZ) fxBlood(px, py, 4); else fxSpark(px, py, 4);
+    if (isZ) fxBlood(px, py, head ? 10 : 4); else fxSpark(px, py, 4);
+    marker(px, py, head || weak, e.dead);
   };
   if (w.sg) { const r = w.sg * (A.ads > 0.5 ? 0.7 : 1); for (const h of G.hits.slice()) { const cx = clamp(px, h.x, h.x + h.w), cy = clamp(py, h.y, h.y + h.h); if (Math.hypot(px - cx, py - cy) < r) apply(h, clamp(1.3 - h.dz / 45, 0.25, 1)); } }
   else { const h = pickTarget(px, py, A.ads > 0.5 ? 6 : 26); if (h) { const bb = G.boss, ex = h.e ? h.e.x : bb ? bb.x : P.x, ez = h.e ? h.e.z : bb ? P.z + bb.rel : P.z + 30; apply(h, 1); if (w.expl || inc) { HIT.aoe(ex, ez, w.expl || 3, w.dmg * 0.5, h.e); fxBoom(px, py, 30 + (w.expl || 3) * 8); } } }
@@ -433,6 +487,7 @@ function meleeHit(dps, dt) {
     if (h.part) { if (h.part.meleeOk || m.saw) HIT.part(h.part, (dps ? dps * dt : m.dmg) * mult * (h.part.meleeOk ? 3 : 1), m.pen || 2, src); n++; continue; }
     const e = h.e; let dm = (dps ? dps * dt : m.dmg) * mult; if (ENEMY[e.type].veh && m.saw && c.id === 'graxa') dm *= 2;
     HIT.ent(e, dm, m.pen || 1, src); n++;
+    if (!dps || G.frame % 8 === 0) marker(h.x + h.w / 2, h.y + h.h * 0.4, false, e.dead);
     if (!dps && m.kb > 2 && !e.dead) HIT.knock(e, src);
     if (Math.random() < (dps ? dt * 20 : 1)) fxBlood(h.x + h.w / 2, h.y + h.h * 0.4, dps ? 2 : 6);
     if (!dps && !m.reach) break;
@@ -459,6 +514,9 @@ function updateGunner(dt) {
   if (!I.fire) A.fireHeld = false;
 }
 
+/* tempestade de areia: o Cangaceiro só aparece quando já está em cima do para-choque */
+function escondido(e) { return G.clima === 'areia' && e.type === 'cangaceiro' && e.st !== 'latch' && e.z - P.z > 17; }
+
 /* ---------- artilheiros controlados pela IA ---------- */
 /* arma que cada companheiro usa (só define o som do tiro; o dano da IA cresce com a cidade):
    Falcão = fuzil de ferrolho de precisão; Cobra = armas pesadas; Trovão = escopeta/fuzil; Graxa = pistola/submetralhadora */
@@ -476,7 +534,7 @@ function updateAI(dt) {
     const a = gun[i]; a.cd -= dt; if (a.cd > 0) continue; a.cd = rnd(0.9, 1.7) * (G.gas > 0 ? 1.8 : 1);
     let tgt = null, pr = 0;
     for (const e of G.ents) {
-      if (e.dead || ENEMY[e.type].estatico) continue; const dz = e.z - P.z; let p = 0;
+      if (e.dead || ENEMY[e.type].estatico || escondido(e)) continue; const dz = e.z - P.z; let p = 0;
       if (e.st === 'latch') p = e.side === 0 ? 90 + e.t * 10 : 80 + e.t * 5; else if (e.type === 'carrobomba' || e.type === 'buggy') p = 85; else if (e.type === 'boiadeiro' && dz > 8 && dz < 110 && Math.abs(e.x - P.x) < 3.5) p = 70; else if (ENEMY[e.type].veh && Math.abs(dz) < 45) p = 60; else if (e.type === 'colosso' && dz > 0 && dz < 90) p = 55; else if (dz > 5 && dz < 60 && Math.abs(e.x - P.x) < 4 && e.type !== 'boiadeiro') p = 20 + (e.type === 'cangaceiro' ? 20 : 0);
       if (e.st === 'latch' && e.t < 1.0) p = 0;
       if (p > pr) { pr = p; tgt = e; }
@@ -522,9 +580,14 @@ function useAbility() {
 
 /* ---------- laço principal ---------- */
 function update(dt) {
+  if (G.slow > 0) { G.slow -= dt; dt *= 0.35; }   // câmera lenta (chefe destruído)
   G.t += dt; G.frame++; G.stats.t += dt; const st = G.st;
+  if (G.combo.t > 0) { G.combo.t -= dt; if (G.combo.t <= 0) G.combo.n = 0; }
+  if (G.hm) { G.hm.t -= dt; if (G.hm.t <= 0) G.hm = null; }
+  while (G.fxq.length && G.fxq[0].at <= G.t) { const f = G.fxq.shift(); fxBoom(f.x, f.y, f.s); G.shake = Math.max(G.shake, 1); }
+  ambience(dt);
   G.prog = clamp(P.z / st.len, 0, 1);
-  let cl = 'limpo'; for (const c of st.clima) if (G.prog >= c[0]) cl = c[1]; if (S.mode === 'expresso' && cl === 'limpo') cl = (S.stage % 2 ? 'neblina' : 'chuva'); if (G.phase !== 'road' && G.phase !== 'arena' && (cl === 'queimada')) cl = 'limpo'; G.clima = cl;
+  let cl = 'limpo'; for (const c of st.clima) if (G.prog >= c[0]) cl = c[1]; if (S.mode === 'expresso' && cl === 'limpo') cl = (S.stage % 2 ? 'neblina' : 'chuva'); if (G.phase !== 'road' && G.phase !== 'arena' && (cl === 'queimada')) cl = 'limpo'; G.clima = cl; GARAGE.update();
   if (G.abil.cd > 0) G.abil.cd -= dt; if (G.abil.on > 0) G.abil.on -= dt; if (G.turboT > 0) G.turboT -= dt;
   for (const k in G.led) if (G.led[k] > 0) G.led[k] -= dt;
   G.shake = Math.max(0, G.shake - dt * 3); G.hurt = Math.max(0, (G.hurt || 0) - dt * 1.2); G.flash = Math.max(0, G.flash - dt * 2); G.smokeIn = Math.max(0, G.smokeIn - dt * 0.25); G.gas = Math.max(0, G.gas - dt); G.blind = Math.max(0, G.blind - dt * 1.5);
@@ -532,21 +595,33 @@ function update(dt) {
   for (const m of G.msgs) m.t -= dt; G.msgs = G.msgs.filter(m => m.t > 0);
   updateCar(dt); if (G.mode !== 'play') return;
   if (G.phase === 'road' || G.phase === 'arena' || G.phase === 'boss') spawnAhead();
-  if (G.phase === 'saque') { if (Math.random() < dt * (1.15 + S.stage * 0.24) * st.dens) spawn(pick(['andarilho', 'andarilho', 'corredor', S.stage >= 2 ? 'encouracado' : 'corredor']), rnd(-7, 7), P.z + (Math.random() < 0.6 ? rnd(30, 70) : rnd(-45, -20))); }
+  if (G.phase === 'saque') { if (Math.random() < dt * (1.15 + S.stage * 0.24) * st.dens * dif().dens) spawn(pick(['andarilho', 'andarilho', 'corredor', S.stage >= 2 ? 'encouracado' : 'corredor']), rnd(-7, 7), P.z + (Math.random() < 0.6 ? rnd(30, 70) : rnd(-45, -20))); }
   if (G.phase === 'road' || G.phase === 'arena') { G.bandT -= dt * st.band * (S.mode === 'furia' ? 2 : 1); if (G.bandT <= 0) { G.bandT = rnd(14, 26); spawnBandit(); } }
   updateEvents(dt); updateEnts(dt); if (G.mode !== 'play') return;
+  updateWhirls(dt); if (G.mode !== 'play') return;
   if (G.boss) BOSS.update(dt); if (G.mode !== 'play') return;
   if (G.role === 'gunner') updateGunner(dt);
   updateAI(dt);
   updateFx(dt);
+  dicas();
   // marcos do trecho
   if (st.pedagio && !G.pedDone && G.prog >= st.pedagio) { G.pedDone = true; if (P.speed * 3.6 >= 140 && G.stats.over === 0) unlockAch('pedagio'); say('Fortaleza do pedágio! ' + Math.round(P.speed * 3.6) + ' km/h', 'sys', 3); for (let i = 0; i < 3; i++) spawnBandit(); }
   if (st.pedagio && G.prog < st.pedagio - 0.02) G.pedDone = false;
   if (S.stage === 9 && !G.arena && !G.c30 && G.prog > 0.6 && S.mode !== 'furia') { G.c30 = true; S.up.capo = Math.max(S.up.capo, S.veh >= 4 ? 6 : S.up.capo); S.ammo.pesada = ammoMax('pesada'); say('MESSEJANA: Canhão 30mm saqueado do Guarani tombado e instalado!', 'sys', 6); SFX.buy(); const uw = usableWeapons(); A.w = uw[uw.length - 1]; fillMag(A.w); }
   if (G.phase === 'road' && P.z >= st.len) { G.phase = 'boss'; BOSS.start(st.boss); }
-  if (G.phase === 'saque') { G.saqueT -= dt; if (G.saqueT <= 0) endStage(); }
+  if (G.phase === 'saque') updateSaque(dt);
   if (G.phase === 'arena') { G.waveT -= dt; if (G.waveT <= 0) { addScrap(120 + G.wave * 30); G.wave++; META.arenaBest = Math.max(META.arenaBest || 0, G.wave - 1); saveAll(); S.armorFrac = P.armor / G.V.armorMax; G.mode = 'garage'; SFX.music(null); SFX.engine(0, 0, false); SFX.saw(false, 0); UI.garage(); } }
   if (P.speed * 3.6 > 139 && G.frame % 240 === 0 && G.phase === 'road') { G.flash = 0.6; say('📸 Radar: ' + Math.round(P.speed * 3.6) + ' km/h. A multa vai pro apocalipse.', 'sys', 2.5); }
+}
+/* queimada de cerrado: redemoinhos de fogo atravessam a pista */
+function updateWhirls(dt) {
+  if (G.clima === 'queimada' && G.phase === 'road') { G.whirlT -= dt; if (G.whirlT <= 0) { G.whirlT = rnd(6, 10); const lado = Math.random() < 0.5 ? -1 : 1; G.haz.push({ x: lado * rnd(6, 9), z: P.z + rnd(130, 170), r: 1.7, kind: 'redemoinho', delay: 0, life: 9, t: 0, vx: -lado * rnd(1.2, 2.6) }); if ((callCd.fogo || 0) < G.t) { callCd.fogo = G.t + 12; say('REDEMOINHO DE FOGO cruzando a pista! Desvia!', 'ai', 2.5); } } }
+  if (!G.haz.length) return;
+  for (const h of G.haz) {
+    if (h.kind !== 'redemoinho') continue; if (!G.boss) h.t += dt; h.x += h.vx * dt;
+    if (Math.abs(h.z - P.z) < h.r + 1.5 && Math.abs(h.x - P.x) < h.r + G.V.w * 0.6) { armorDmg(7 * dt, 'Engolidos pelo redemoinho de fogo.'); P.temp += dt * 0.12; G.smokeIn = Math.min(0.8, G.smokeIn + dt * 1.6); P.pull += Math.sin(G.t * 9) * dt * 6; G.shake = Math.max(G.shake, 0.6); }
+  }
+  if (!G.boss) G.haz = G.haz.filter(h => h.t < h.life && h.z > P.z - 30);
 }
 function updateFx(dt) {
   for (const f of G.fx) { f.life -= dt; f.x += f.vx * dt; f.y += f.vy * dt; f.vy += f.g * dt; } G.fx = G.fx.filter(f => f.life > 0); if (G.fx.length > 300) G.fx.splice(0, G.fx.length - 300);
@@ -557,34 +632,83 @@ function clientUpdate(dt) {
   G.t += dt; G.frame++; G.stats.t += dt;
   if (!G.hostPaused) { P.z += P.speed * dt; for (const e of G.ents) { e.t += dt; if (e.flash > 0) e.flash -= dt; if (e.isRel) e.z = P.z + e.rel; } if (G.boss) G.boss.t += dt; for (const h of G.haz || []) h.t += dt; }
   if (G.boss && G.boss.parts) for (const p of G.boss.parts) if (p.flash > 0) p.flash -= dt;
+  GARAGE.update();
   if (G.abil.cd > 0) G.abil.cd -= dt; if (G.abil.on > 0) G.abil.on -= dt; if (G.turboT > 0) G.turboT -= dt; if (G.qte) G.qte.t -= dt;
   for (const k in G.led) if (G.led[k] > 0) G.led[k] -= dt;
   G.shake = Math.max(0, G.shake - dt * 3); G.hurt = Math.max(0, (G.hurt || 0) - dt * 1.2); G.flash = Math.max(0, G.flash - dt * 2);
   if (G.banner) { G.banner.t -= dt; if (G.banner.t <= 0) G.banner = null; }
   for (const m of G.msgs) m.t -= dt; G.msgs = G.msgs.filter(m => m.t > 0);
-  updateGunner(dt); updateFx(dt);
+  updateGunner(dt); updateFx(dt); ambience(dt); dicas(); if (G.hm) { G.hm.t -= dt; if (G.hm.t <= 0) G.hm = null; }
   SFX.engine(P.rpm, 0.6, !G.hostPaused); SFX.saw(P.saws || (A.useMelee && A.rev > 0), P.saws ? 0.5 + P.rpm * 0.5 : A.rev); SFX.wind(clamp(P.speed / 40, 0, 1), A.exposed);
 }
+/* zona de saque (GDD): 2 ou 3 pontos de recurso — encostar e PARAR em cada um enquanto as caixas são carregadas */
 function startSaque() {
-  G.phase = 'saque'; G.saqueT = G.saqueMax = S.stage <= 1 ? 30 : 40; G.boss = null; G.blind = 0; G.gas = 0;
-  for (const e of G.ents) if (ENEMY[e.type].veh) e.dead = true;
-  G.banner = { t: 5, a: 'ZONA DE SAQUE — ' + G.st.cidade, b: G.st.saque + ': segurem o perímetro por ' + G.saqueMax + 's' };
-  say('Carregando caixas de munição! Triture quem chegar perto!', 'radio', 5);
+  G.phase = 'saque'; G.saqueT = G.saqueMax = 60; G.saqueFim = 0; G.boss = null; G.blind = 0; G.gas = 0;
+  for (const e of G.ents) if (ENEMY[e.type].veh || (ENEMY[e.type].estatico && e.z > P.z)) e.dead = true;
+  const nomes = G.st.pontos || ['Posto da PRF', 'Quartel'];
+  G.pontos = nomes.map((nome, i) => ({ nome, x: i & 1 ? -4.3 : 4.3, z: P.z + 45 + i * 62, prog: 0, feito: false, on: false }));
+  G.banner = { t: 5, a: 'ZONA DE SAQUE — ' + G.st.cidade, b: 'Parem ao lado de cada ponto (' + nomes.join(' · ') + ') e segurem o perímetro' };
+  say('Piloto, encoste em cada ponto de luz e PARE para carregar! A gente segura o perímetro por 60 segundos.', 'radio', 6);
 }
+function updateSaque(dt) {
+  G.saqueT -= dt;
+  if (G.saqueFim > 0) { G.saqueFim -= dt; if (G.saqueFim <= 0) endStage(); return; }
+  const need = G.pontos.length > 2 ? 8 : 10;
+  for (const p of G.pontos) {
+    if (p.feito) continue;
+    const perto = Math.abs(p.z - P.z) < 6 && Math.abs(p.x - P.x) < 4 && Math.abs(P.speed) < 3;
+    if (perto && !p.on) { say('Carregando ' + p.nome + '... não arranquem!', 'sys', 2); SFX.reload(); }
+    p.on = perto; if (!perto) continue;
+    p.prog = Math.min(1, p.prog + dt / need); if (G.frame % 18 === 0) SFX.click();
+    if (p.prog >= 1) {
+      p.feito = true; const v = 20 + S.stage * 5; addScrap(v); SFX.buy(); say('✔ ' + p.nome + ' carregado: +' + v + ' ⚙ e munição', 'sys', 3);
+      if (G.pontos.every(q => q.feito)) { const b = 30 + S.stage * 5; addScrap(b); G.saqueFim = 2.5; say('SAQUE COMPLETO! +' + b + ' ⚙ — todo mundo pra dentro!', 'sys', 3); }
+    }
+  }
+  if (G.saqueT <= 0) endStage();
+}
+function saqueAlvo() { return G.phase === 'saque' && G.pontos ? G.pontos.find(p => !p.feito) || null : null; }
 function endStage() {
   const st = G.st, i = S.stage, s = G.stats; G.mode = 'score'; SFX.music(null); SFX.engine(0, 0, false); SFX.saw(false, 0); SFX.wind(0, false);
-  const premio = 160 + i * 45; S.sucata += premio; s.premio = premio;
+  const premio = 90 + i * 25; S.sucata += premio; s.premio = premio;   // o resto vem dos pontos de saque
+  const frac = G.pontos && G.pontos.length ? G.pontos.filter(p => p.feito).length / G.pontos.length : 1;
   if (i === 0 && s.shots === 0) unlockAch('lenhador');
   if (i === 3 && S.veh === 1) unlockAch('escada');
-  S.armorFrac = clamp(P.armor / G.V.armorMax, 0.1, 1); S.stage = i + 1; S.tot.kills += s.kills; S.tot.t += s.t;
+  S.armorFrac = clamp(P.armor / G.V.armorMax, 0.1, 1); S.sangue = clamp(s.abalro / 30, 0, 1); S.stage = i + 1; S.tot.kills += s.kills; S.tot.t += s.t; S.dias = (S.dias || 0) + 1;
   for (const k in A.mag) { S.ammo[WEAPONS[k].ammo] += A.mag[k]; A.mag[k] = 0; }
   const city = cityLevel(), crate = { leve: 60, cartucho: city >= 1 ? 18 : 0, fuzil: city >= 4 ? 90 : 0, pesada: city >= 6 ? 50 : 0 };
-  for (const k in crate) S.ammo[k] = Math.min(ammoMax(k), S.ammo[k] + crate[k]);
+  for (const k in crate) S.ammo[k] = Math.min(ammoMax(k), S.ammo[k] + Math.round(crate[k] * (0.4 + 0.6 * frac)));
+  recordes(s);
   S.sucata = Math.round(S.sucata); saveAll(); UI.score();
 }
 
+/* ---------- dicas (cada uma aparece uma vez) e recordes ---------- */
+function dica(key) {
+  if (META.opts.dicas === false) return false; const vistas = META.vistas || (META.vistas = {});
+  if (vistas[key]) return false; vistas[key] = 1; say('💡 ' + DICAS[key], 'sys', 7, true); G.dicaT = G.t + 11; saveAll(); return true;
+}
+function dicas() {
+  if (G.dicaT - G.t > 20) G.dicaT = 0;   // o relógio do trecho recomeçou
+  if (G.frame % 20 !== 0 || (G.dicaT || 0) > G.t || G.t < 6) return;
+  const piloto = G.role === 'pilot', porta = G.ents.some(e => e.st === 'latch' && !e.dead && e.side), capo = G.ents.some(e => e.st === 'latch' && !e.dead && e.side === 0);
+  if (piloto) {
+    if (capo && dica('capo')) return; if (porta && dica('porta')) return; if (P.blood > 0.5 && dica('sangue')) return; if (P.temp > 0.85 && dica('temp')) return;
+    if (G.night && P.lights < 2 && P.lamp > 0 && dica('noite')) return; if (dica('volante')) return;
+  } else {
+    if (dica('janela')) return; const w = WEAPONS[A.w]; if (!A.useMelee && w && (A.mag[A.w] || 0) <= 0 && (S.ammo[w.ammo] || 0) <= 0 && dica('municao')) return;
+  }
+  if (G.phase === 'boss' && G.boss && G.boss.t > 4 && dica('chefe')) return;
+  if (P.armor < G.V.armorMax * 0.3 && dica('lataria')) return;
+}
+function recordes(s, fim) {
+  if (S.mode === 'arena') return; const r = META.rec || (META.rec = {}), st = G.st, abates = s.kills + s.gk + G.ai.reduce((a, b) => a + b.kills, 0);
+  r.zumbis = (r.zumbis || 0) + abates; r.heads = (r.heads || 0) + s.heads; r.combo = Math.max(r.combo || 0, s.best || 0); r.trechos = (r.trechos || 0) + 1;
+  r.km = (r.km || 0) + Math.max(0, Math.round((st.km - st.kmFim) || 0));
+  if (fim) { r.campanhas = (r.campanhas || 0) + 1; if (!r.dias || S.dias < r.dias) r.dias = S.dias; }
+}
+
 /* ---------- pista ---------- */
-function curveAt(i) { const st = G.st; if (!st) return 0; const s = st.seed; const c = Math.sin(i / 41 + s) * Math.sin(i / 97 + s * 2.3); const t = 0.28; if (Math.abs(c) < t) return 0; if (st.ponte && i * SEG / st.len > st.ponte[0] - 0.02) return 0; return (c - Math.sign(c) * t) * st.curv; }
+function curveAt(i) { const st = G.st; if (!st || (G.garagem && i * SEG < G.garagem.z1 + 16)) return 0; const s = st.seed; const c = Math.sin(i / 41 + s) * Math.sin(i / 97 + s * 2.3); const t = 0.28; if (Math.abs(c) < t) return 0; if (st.ponte && i * SEG / st.len > st.ponte[0] - 0.02) return 0; return (c - Math.sign(c) * t) * st.curv; }
 
 /* ---------- ações de UI ---------- */
 function toggleRole() { if (G.mode !== 'play' || G.netClient) return; if (G.role === 'pilot' && !G.ai.length) { say('Todos os lugares têm jogadores — alguém precisa dirigir!', 'sys', 3, true); return; } G.role = G.role === 'pilot' ? 'gunner' : 'pilot'; if (G.role === 'gunner') usableWeapons().forEach(k => { if (!(A.mag[k] > 0)) fillMag(k); }); A.exposed = true; A.ax = G.W / 2; A.ay = G.H * 0.45; say(G.role === 'pilot' ? 'Você assumiu o VOLANTE.' : 'Você foi para a JANELA. A IA dirige.', 'sys', 2.5, true); I.fire = I.ads = I.gas = I.brake = I.hand = 0; I.steer = 0; UI.sync(); }
@@ -600,6 +724,6 @@ function nextSeat() { A.seat = (A.seat + 1) % 3; say('Assento: ' + G.V.v.seats[A
 function toggleLook() { A.look = -A.look; }
 function pingAI(dir, nome) { if (NET.client) { NET.send({ t: 'ping', d: dir }); SFX.ping(); return; } G.aiHint = { dir, t: G.t + 2.5 }; G.led[dir < 0 ? 'L' : dir > 0 ? 'R' : 'H'] = 2.5; SFX.ping(); say((nome || cls().nome) + ': "' + (dir < 0 ? 'Inimigo na ESQUERDA!' : dir > 0 ? 'Inimigo na DIREITA!' : 'MUTANTE NO CAPÔ! Freia!') + '"', 'ai', 2); }
 function toggleSaws() { const u = S.up; if (!(u.serra > 0 || u.lateral >= 2 || u.frente >= 4)) { say('Sem motosserras acopladas. Compre o kit na oficina (Uberlândia em diante).', 'sys', 3, true); return; } if (P.fuel <= 0) return; P.saws = !P.saws; if (P.saws) { SFX.turbo(); SFX.vibrate(60); } UI.sync(); }
-function toggleLights() { P.lights = (P.lights + 1) % 3; SFX.ui(); }
+function toggleLights() { if (P.lamp <= 0) { say('Os faróis estão quebrados. Só na próxima cidade.', 'sys', 2, true); return; } P.lights = (P.lights + 1) % 3; SFX.ui(); }
 function nextRadio() { G.radio = (G.radio + 1) % RADIO.length; const r = RADIO[G.radio]; SFX.static_(); SFX.music(G.radio === 0 ? G.st.musica : r.m); if (r.m === 'marinha') say('RÁDIO: "' + pick(RADIO_MSGS) + '"', 'radio', 6, true); }
 function qtePress() { if (!G.qte) return; if (NET.client) { NET.send({ t: 'qte' }); G.qte = null; } else G.qte.ok = true; }

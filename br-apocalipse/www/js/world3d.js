@@ -179,7 +179,7 @@ void main() { vec4 t = texture2D(uT, vUV); gl_FragColor = vec4(t.rgb * vC, mix(t
   const SUN = { limpo: 0.95, chuva: 0.22, neblina: 0.16, fumaca: 0.32, queimada: 0.45, areia: 0.42 };
   const CLIMA_FOG = { chuva: '#59626a', neblina: null, fumaca: '#3a2a20', queimada: '#6a4a30', areia: '#c8a050' };
   function scene(v, maxD, opt) {
-    const st = G.st, night = G.night, cl = G.clima, fs = v.flip ? -1 : 1, dir = v.dir;
+    const inG = GARAGE.inside(v.camZ + 6), st = G.st, night = G.night || inG, cl = G.clima, fs = v.flip ? -1 : 1, dir = v.dir;
     const fogHex = (cl !== 'limpo' && CLIMA_FOG[cl]) || st.fog, fogc = rgbN(night && cl === 'limpo' ? '#0a0e14' : fogHex), fogK = cl === 'limpo' ? st.fogK : 1;
     L.fogC = fogc; L.fogK = fogK; L.fogP = [1 / maxD, fogK, 0.2, 1.25]; L.maxD = maxD;
     const s0 = rgbN(st.sky[0]), s1 = rgbN(st.sky[1]);
@@ -192,6 +192,9 @@ void main() { vec4 t = texture2D(uT, vUV); gl_FragColor = vec4(t.rgb * vC, mix(t
       L.ambS = sk.map(c => c * amb * 1.05); const gr = rgbN(st.ground[0]); L.ambG = mixA(gr, [0.5, 0.5, 0.5], 0.5).map(c => c * amb * 0.75);
       if (cl !== 'limpo') { L.ambS = mixA(L.ambS, fogc.map(c => c * 0.9), 0.35); }
     }
+    if (inG) { L.fogC = [0.04, 0.043, 0.05]; L.fogK = 1; L.sunC = [0.05, 0.05, 0.055]; L.ambS = [0.34, 0.36, 0.4]; L.ambG = [0.24, 0.23, 0.22]; }   // sob a laje: só lâmpadas e faróis
+    const li = G.lightning > 0.01 && !inG ? G.lightning * (Math.sin(G.lightning * 31) > -0.2 ? 1 : 0.25) : 0;
+    if (li) { L.ambS = L.ambS.map(c => c + li * 0.62); L.ambG = L.ambG.map(c => c + li * 0.4); L.sunC = L.sunC.map(c => c + li * 0.3); L.fogC = mixA(L.fogC, [0.62, 0.68, 0.86], li * 0.55); }
     // sol vindo de trás-esquerda-cima (os zumbis que vêm na direção do carro ficam bem iluminados)
     const sx = -0.42, sy = st.sol ? 0.5 : 0.78, sz = -0.47, sl = Math.hypot(sx, sy, sz); L.sunD = [fs * sx / sl, sy / sl, dir * sz / sl];
     // faróis: saem da frente do carro e iluminam para a frente da estrada
@@ -202,6 +205,7 @@ void main() { vec4 t = texture2D(uT, vUV); gl_FragColor = vec4(t.rgb * vC, mix(t
       const fwd = [0, lv === 2 ? -0.012 : -0.05, dir], fl = Math.hypot(fwd[0], fwd[1], fwd[2]);
       L.HLp = [carX, -v.camH + 0.75, carZ]; L.HLd = fwd.map(c => c / fl);
       L.HL = lv === 2 ? [3.2, 1 / 160, 0.965, 0.85] : lv === 1 ? [2.9, 1 / 82, 0.94, 0.79] : [0.6, 1 / 14, 0.9, 0.6];
+      if (P.lamp === 1) L.HL[0] *= 0.55; else if (P.lamp === 0) L.HL = [0.45, 1 / 18, 0.9, 0.55];   // só o reflexo do painel no asfalto
     }
     L.PL = [0, 0, 0, 0];
     if (opt && opt.light) { L.PL = opt.light.p; L.PLc = opt.light.c; }
@@ -414,7 +418,8 @@ void main() { vec4 t = texture2D(uT, vUV); gl_FragColor = vec4(t.rgb * vC, mix(t
     const top = cl === 'limpo' ? s0 : mixA(s0, fc, 0.6), hz = cl === 'limpo' ? mixA(s1, fc, 0.35) : mixA(s1, fc, 0.95);
     const p = P_SKY.use(), u = p.u;
     gl.uniform4f(u.uV, W, H, W / 2 + (v.pan || 0), v.hor); gl.uniform4f(u.uV2, v.F, -G.skyX * 0.9, v.camZ * 0.35 * v.dir + G.t * 6, 0);
-    gl.uniform3fv(u.uS0, top); gl.uniform3fv(u.uS1, hz); gl.uniform3fv(u.uFogC, L.fogC);
+    const li = G.lightning > 0.01 ? G.lightning * (Math.sin(G.lightning * 31) > -0.2 ? 1 : 0.25) : 0, bolt = (c) => li ? mixA(c, [0.78, 0.84, 1], li * 0.7) : c;
+    gl.uniform3fv(u.uS0, bolt(top)); gl.uniform3fv(u.uS1, bolt(hz)); gl.uniform3fv(u.uFogC, L.fogC);
     const cover = night ? 0.62 : cl === 'chuva' ? 0.18 : cl === 'neblina' ? 0.3 : cl === 'limpo' ? 0.56 : 0.4, cc = night ? 0.06 : cl === 'chuva' ? 0.42 : cl === 'limpo' ? 0.97 : 0.7;
     gl.uniform3f(u.uCC, cover, cc, night ? 0.6 : cl === 'limpo' ? 0.85 : 0.95);
     const ox = ((-G.skyX * 0.02) % W + W * 1.5) % W, pan = v.pan || 0;
@@ -531,7 +536,7 @@ void main() { vec4 t = texture2D(uT, vUV); gl_FragColor = vec4(t.rgb * vC, mix(t
     const cen = st.cen2 && G.prog >= st.cen2From ? st.cen2 : st.cen, kmNow = Math.max(0, Math.round(st.km - (st.km - st.kmFim) * G.prog));
     const pedI = st.pedagio ? Math.floor(st.len * st.pedagio / SEG) : -1;
     for (let n = 1; n < N; n++) {
-      const i = base + dir * n, dz = (n - off) * SEG; if (dz < 1.5) continue;
+      const i = base + dir * n, dz = (n - off) * SEG; if (dz < 1.5 || (G.garagem && i * SEG < G.garagem.z1 + 4)) continue;
       if (i === pedI) list.push({ dz, wx: X[n] - ROADW - 1.5, t: 'pedagio', seed: i });
       if (isBridge(i * SEG)) { list.push({ dz, wx: X[n] - ROADW - 0.3, t: 'guarda', seed: i }); list.push({ dz, wx: X[n] + ROADW + 0.3, t: 'guarda', seed: i }); continue; }
       if (i % 120 === 60) { list.push({ dz, wx: X[n] + ROADW + 3, t: 'placa', seed: i, st: { txt1: (st.cidade || '').toUpperCase().slice(0, 14), txt2: 'FORTALEZA ' + kmNow + ' km' } }); continue; }
@@ -544,15 +549,18 @@ void main() { vec4 t = texture2D(uT, vUV); gl_FragColor = vec4(t.rgb * vC, mix(t
         list.push({ dz, wx: X[n] + s * (ROADW + (wide ? 9 : 4.5) + h * (wide ? 3 : 9)), t, seed: i * 2 + s, side: s });
       }
     }
-    for (const e of G.ents) { if (e.dead || e.st === 'latch') continue; const dz = dir * (e.z - v.camZ); if (dz < 0.9 || dz > maxD) continue; list.push({ dz, wx: center(dz) + e.x, e }); }
+    for (const e of G.ents) { if (e.dead || e.st === 'latch' || escondido(e)) continue; const dz = dir * (e.z - v.camZ); if (dz < 0.9 || dz > maxD) continue; list.push({ dz, wx: center(dz) + e.x, e }); }
     const b = G.boss; if (b && b.parts && b.fase !== 3 && b.fase !== 4) { const dz = dir * (P.z + b.rel - v.camZ); if (dz > 1.2 && dz < maxD + 200) list.push({ dz: Math.min(dz, maxD - 1), rdz: dz, wx: center(Math.min(dz, maxD - 1)) + b.x, boss: b }); }
+    if (G.phase === 'saque' && G.pontos) for (const p of G.pontos) { const dz = dir * (p.z - v.camZ); if (dz > 1 && dz < maxD) list.push({ dz, wx: center(dz) + p.x, pt: p }); }
     if (G.haz) for (const h of G.haz) { const dz = dir * (h.z - v.camZ); if (dz > 1 && dz < maxD) list.push({ dz, wx: center(dz) + h.x, haz: h }); }
     const ctx = { v, W, H, F, fs, dir, camH, y0, maxD, slope, center };
+    GARAGE.draw3d(R, v, base, off, N, X, ctx);
     for (const s of list) {
       const dzr = s.rdz || s.dz, k = F / dzr, sx = W / 2 + pan + fs * (s.wx - v.camX) * (F / s.dz) * (s.rdz ? s.dz / dzr : 1), sy = hor + camH * k;
       if (sx < -W * 0.6 || sx > W * 1.6) continue;
       const vx = fs * (s.wx - v.camX) * (s.rdz ? 1 : 1), vz = dzr;
       if (s.haz) { if (typeof FX3D !== 'undefined') FX3D.hazard(R, s.haz, vx, y0, vz, ctx); continue; }
+      if (s.pt) { if (typeof FX3D !== 'undefined') FX3D.ponto(R, s.pt, vx, y0, vz); continue; }
       if (s.boss) {
         if (typeof B3D !== 'undefined') B3D.draw(R, b, vx, y0, vz, ctx); else placeholder(vx, y0, vz, b.w, b.h, 4, b.def.cor || '#555', 0);
         if (v.main) { b.sx = sx; b.sy = sy; b.sh = b.h * k; b.k = k; b.vf = G.frame; if (!(b.key === 'reidograu' && b.front)) for (const p of b.parts) if (!p.dead && p.vuln) G.hits.push({ part: p, x: sx + (p.ox - p.w / 2) * k - 2, y: sy - (p.oy + p.h) * k - 2, w: p.w * k + 4, h: p.h * k + 4, dz: dzr }); }
@@ -560,7 +568,7 @@ void main() { vec4 t = texture2D(uT, vUV); gl_FragColor = vec4(t.rgb * vC, mix(t
       }
       if (s.e) {
         const e = s.e, d = ENEMY[e.type], hpx = d.h * k, lod = hpx < 9 ? 0 : hpx < 30 ? 1 : 2;
-        if (typeof Z3D !== 'undefined' && (e.type === 'boi' || (!d.veh && !d.estatico && e.type !== 'rampa'))) Z3D.draw(R, e, vx, y0, vz, lod, ctx, s);
+        if (typeof Z3D !== 'undefined' && (e.type === 'boi' || e.type === 'cavalo' || (!d.veh && !d.estatico && e.type !== 'rampa'))) Z3D.draw(R, e, vx, y0, vz, lod, ctx, s);
         else if (typeof V3D !== 'undefined') V3D.draw(R, e, vx, y0, vz, lod, ctx, s);
         else placeholder(vx, y0, vz, d.w, d.h, d.veh || d.estatico ? 4 : 0.35, d.veh || d.estatico ? (e.cor || d.cor) : DRAW.pele(e)[0], e.flash > 0 ? 0.6 : 0);
         if (v.main) { e.sx = sx; e.sy = sy; e.sh = hpx; e.vf = G.frame; if (!d.estatico) G.hits.push({ e, x: sx - d.w * k * 0.6, y: sy - hpx * 1.05, w: d.w * k * 1.2, h: hpx * 1.05, dz: s.dz }); }
@@ -571,6 +579,26 @@ void main() { vec4 t = texture2D(uT, vUV); gl_FragColor = vec4(t.rgb * vC, mix(t
     if (typeof Z3D !== 'undefined' && Z3D.corpses) Z3D.corpses(R, ctx);
     if (typeof S3D !== 'undefined') S3D.clutter(R, v, base, off, N, ctx);
     if (typeof FX3D !== 'undefined') FX3D.draw(R, ctx);
+  }
+
+  /* palco isolado (vitrine da oficina): câmera parada, luz própria, sem a estrada do jogo. draw(R) monta a cena. */
+  function studio(o, draw) {
+    if (!ok || GL3.lost) return false;
+    const W = o.W, H = o.H, F = o.F, cx = o.cx === undefined ? W / 2 : o.cx, cy = o.cy === undefined ? H / 2 : o.cy, c = o.clear || [0.06, 0.05, 0.04], vp = o.vp;
+    FS = 1; DIR = 1; DET = 1; VF = F; CX = cx; CY = cy;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(vp[0], vp[1], vp[2], vp[3]);
+    gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true); gl.disable(gl.BLEND);
+    gl.enable(gl.SCISSOR_TEST); gl.scissor(vp[0], vp[1], vp[2], vp[3]); gl.clearColor(c[0], c[1], c[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.disable(gl.SCISSOR_TEST);
+    M4.proj(proj, F, cx, cy, W, H, 0.1, 90); pgen++;
+    L.fogC = c; L.fogK = 1; L.fogP = [1 / 70, 0.75, 0.3, 1.25]; L.maxD = 70; L.night = false; L.glow = 0.92; L.gGlow = 0; L.wet = 0;
+    L.ambS = [0.5, 0.48, 0.46]; L.ambG = [0.26, 0.21, 0.17]; L.sunC = [0.85, 0.74, 0.56]; L.sunD = [-0.42, 0.78, -0.46]; L.HL = [0, 0, 0, 0];
+    L.PL = o.light || [0, 0, 0, 0]; L.PLc = [1, 0.82, 0.55]; L.gen++;
+    D.dec.reset(); D.add.reset(); D.sh.reset(); D.part.reset();
+    gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); gl.frontFace(gl.CW);
+    draw(R);
+    flushInst(); gl.disable(gl.CULL_FACE);
+    flushDecals(); drawDecals(); drawShadows(); drawParts(); drawAdd();
+    return true;
   }
 
   const mirT = new GL3.Target();
@@ -608,5 +636,5 @@ void main() { vec4 t = texture2D(uT, vUV); gl_FragColor = vec4(t.rgb * vC, mix(t
   function resize(w, h) { if (!glcv) return; if (glcv.width !== w || glcv.height !== h) { glcv.width = w; glcv.height = h; } }
   function clear() { if (!ok || GL3.lost) return; gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, glcv.width, glcv.height); gl.clearColor(0.043, 0.039, 0.031, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); }
 
-  return { init, render, resize, clear, mirror, mirrorTex, warm, R, X, get ok() { return ok; }, get canvas() { return glcv; }, scene: L, Dyn, useProg: (p) => useProg(p), get progs() { return { P_MOD, P_SKIN, P_ADD, P_QUAD, P_DEC }; }, screenQuad, rgbN, mixA };
+  return { init, render, studio, resize, clear, mirror, mirrorTex, warm, R, X, get ok() { return ok; }, get canvas() { return glcv; }, scene: L, Dyn, useProg: (p) => useProg(p), get progs() { return { P_MOD, P_SKIN, P_ADD, P_QUAD, P_DEC }; }, screenQuad, rgbN, mixA };
 })();

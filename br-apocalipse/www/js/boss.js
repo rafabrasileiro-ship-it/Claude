@@ -25,9 +25,9 @@ const BOSS = (() => {
       case 'iluminado': for (let i = 0; i < 4; i++) P_.push(part('ger' + i, 'Gerador do paredão', -1.35 + i * 0.9, 0.9, 0.6, 0.7, 950, 3, { cor: '#dd3' })); b.hordas = true; break;
       case 'leviata': P_.push(part('comp', 'Comporta dos buggies', 0, 1.0, 2.2, 1.4, 2600, 3, { cor: '#633' }), part('tq1', 'Tanque de combustível', 0, 3.0, 2.4, 1.0, 3600, 4, { cor: '#aaa', vuln: false })); b.fase = 1; break;
     }
-    const hm = f * (1.5 + def.n * 0.2); b.hm = hm; for (const p of P_) { p.hp *= hm; p.max *= hm; }
+    const hm = f * (1.5 + def.n * 0.2) * dif().boss; b.hm = hm; for (const p of P_) { p.hp *= hm; p.max *= hm; }
     G.banner = { t: 6, a: 'CHEFE DE ESTRADA ' + def.n + '/10 — ' + def.nome, b: def.sub };
-    SFX.horn(); say('ALGUÉM BLOQUEOU A RODOVIA! É ' + def.nome + '!', 'ai', 5);
+    SFX.horn(); SFX.stinger(); say('ALGUÉM BLOQUEOU A RODOVIA! É ' + def.nome + '!', 'ai', 5);
   }
   const alive = () => b.parts.filter(p => !p.dead);
   const hpFrac = () => { b = G.boss; if (!b) return 0; let a = 0, m = 0; for (const p of b.parts) if (p.req) { a += Math.max(0, p.hp); m += p.max; } return m ? a / m : 0; };
@@ -50,6 +50,7 @@ const BOSS = (() => {
   }
   function dead() {
     const key = b.key; addScrap(200 + b.def.n * 45); G.flash = 1; G.shake = 2.5; fxBoom(G.W / 2, G.H * 0.4, 220); say(b.def.nome + ' FOI PRO FERRO-VELHO!', 'sys', 5);
+    G.slow = 1.8; for (let i = 1; i <= 6; i++) G.fxq.push({ at: G.t + i * 0.09, x: G.W * rnd(0.3, 0.7), y: G.H * rnd(0.25, 0.55), s: rnd(60, 140) });   // queda em câmera lenta, explosões em cadeia
     if (key === 'corisco') { const k = Object.keys(G.stats.bossSrc).filter(s => s !== 'ai' && s !== 'aoe'); if (k.length && k.every(s => s === 'c20' || s === 'serralat')) unlockAch('cangaceiro'); }
     if (key === 'iluminado' && G.cam === 'fpp' && !G.offroadBoss) unlockAch('aguia');
     G.haz = []; G.qte = null;
@@ -176,7 +177,7 @@ const BOSS = (() => {
             else { armorDmg(18, 'Errou a rampa do navio.'); say(P.speed * 3.6 < 105 ? 'DEVAGAR DEMAIS! Deu a volta no cais — de novo, mais rápido!' : 'DESALINHADO! Volta e alinha no centro!', 'sys', 4); b.dist = P.z + 650; b.said = false; P.speed *= 0.5; G.shake = 2; SFX.crash(); }
           }
         }
-        if (b.fase === 4) { P.jump += dt; P.speed = Math.max(P.speed, 30); if (P.jump > 2.6) { G.mode = 'end'; unlockAch('mar'); META.zerou = true; S.stage = 10; saveAll(); SFX.music(null); SFX.engine(0, 0, false); SFX.saw(false, 0); UI.ending(); } }
+        if (b.fase === 4) { P.jump += dt; P.speed = Math.max(P.speed, 30); if (P.jump > 2.6) { G.mode = 'end'; unlockAch('mar'); META.zerou = true; S.stage = 10; S.dias = (S.dias || 0) + 1; recordes(G.stats, true); if (!S.adiado && S.dias <= 10) unlockAch('pontual'); saveAll(); SFX.music(null); SFX.engine(0, 0, false); SFX.saw(false, 0); UI.ending(); } }
         break; }
     }
   }

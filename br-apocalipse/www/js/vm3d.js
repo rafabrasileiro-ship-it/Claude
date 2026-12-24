@@ -59,7 +59,7 @@ const VM3D = (() => {
       const rr = Math.random, mk = mount ? 0.35 : 1;
       ST.v[2] -= kick * 1.1 * mk / Math.sqrt(mass); ST.w[0] -= kick * 7.5 * mk / Math.sqrt(mass); ST.w[1] += (rr() - 0.5) * kick * 2.2 * mk; ST.w[2] += (rr() - 0.35) * kick * (info.roll || 0.1) * 34 * mk; ST.v[1] += kick * 0.25 * mk;
       ST.slide = 1; ST.ham = 1; ST.brl = 1; ST.flash = 1; ST.flashRot = rr() * PI * 2; ST.flashS = 0.85 + rr() * 0.3;
-      if (A.w === 'rev38' || A.w === 'mgl') ST.cylT += PI / 3;
+      if (A.w === 'rev38' || A.w === 'rev357' || A.w === 'mgl') ST.cylT += PI / 3;
       if (info.beltStep) ST.belt += info.beltStep;
       if (info.shell && !info.ejectOnPump) spawnShell(info, 1);
     }
@@ -104,7 +104,7 @@ const VM3D = (() => {
     if (rb || swapOff) { const off = xd(MG, [0, 0, 0]); void off; MG[12] += rb * (mount ? 0 : -0.05); MG[13] += -rb * (mount ? 0.02 : 0.06) - swapOff * 0.34; MG[14] += -rb * 0.04; }
     // cápsulas e carregadores
     if (info.ejectOnPump) { const pp = pumpPos(); if (pp > 0.75 && !ST.pumpEj) { ST.pumpEj = true; spawnShell(info, 1); } if (pp < 0.2) ST.pumpEj = false; }
-    if (rel > 0.22 && !ST.relDrop && !melee) { ST.relDrop = true; if (A.w === 'rev38') for (let i = 0; i < 6; i++) spawnShell(info, 0.4, 'brass'); else if (mdl.parts.some(p => p.name === 'mag')) spawnMag(mdl); }
+    if (rel > 0.22 && !ST.relDrop && !melee) { ST.relDrop = true; if (A.w === 'rev38' || A.w === 'rev357') for (let i = 0; i < 6; i++) spawnShell(info, 0.4, 'brass'); else if (mdl.parts.some(p => p.name === 'mag')) spawnMag(mdl); }
     updShells(dt);
     // clarão: luz pontual na boca do cano
     const muz = xp(MG, [0, info.bore || 0.05, info.muzzle || 0.5]);
@@ -171,7 +171,7 @@ const VM3D = (() => {
         else if (p.name === 'pump') MP[14] -= pumpPos() * 0.075;
         else if (p.name === 'barrel') MP[14] -= ST.brl * (info.recoilZ || 0.04);
         else if (p.name === 'hammer') { rotM(MQ, -0.55 * (1 - ST.ham), 0, 0); M4.mul(MP, MP, MQ); }
-        else if (p.name === 'cyl') { const out = A.w === 'rev38' ? ss((ST.rel - 0.08) / 0.15) * (1 - ss((ST.rel - 0.78) / 0.12)) : 0; MP[12] -= out * 0.035; MP[13] -= out * 0.01; rotM(MQ, 0, 0, ST.cyl + out * 0.9); M4.mul(MP, MP, MQ); }
+        else if (p.name === 'cyl') { const out = (A.w === 'rev38' || A.w === 'rev357') ? ss((ST.rel - 0.08) / 0.15) * (1 - ss((ST.rel - 0.78) / 0.12)) : 0; MP[12] -= out * 0.035; MP[13] -= out * 0.01; rotM(MQ, 0, 0, ST.cyl + out * 0.9); M4.mul(MP, MP, MQ); }
         else if (p.name === 'mag') { const r = ST.rel; const off = r > 0.15 && r < 0.72 ? (r < 0.35 ? ss((r - 0.15) / 0.2) : r < 0.5 ? 1 : 1 - ss((r - 0.5) / 0.22)) : 0; if (r > 0.22 && r < 0.5) continue; MP[13] -= off * 0.22; }
         else if (p.name === 'hot') { if (heat < 0.08) continue; M = M4.mul(MW, MG, MP); if (mir) mirror(M); TINT[0] = heat; TINT[1] = heat * 0.55; TINT[2] = heat * 0.25; R.model(p.mesh, T, M, { add: true, glow: 1, t1: TINT }); continue; }
         M = M4.mul(MW, MG, MP);
@@ -260,6 +260,7 @@ const VM3D = (() => {
     for (const p of md.parts) R.model(p.mesh, p.tex, M, { t1: CT, spec: 0.5 });
     if (typeof V3D.drawCapo === 'function') V3D.drawCapo(R, M, md);
     V3D.drawDoors(R, M, md, A.seat === 0 ? -1 : A.seat === 1 ? 1 : 0, c);   // os agarrados na porta do lado do artilheiro
+    V3D.drawHoodLatch(R, M, c);   // e o do para-brisa
     // rodas no chão (a carroceria balança por cima delas)
     const wm = V3D.wheelMesh()[0], spin = P.z;
     for (const w of md.wheels) { const r = w[3]; const cA = Math.cos(spin / r), sA = Math.sin(spin / r); M4.ident(MW); MW[0] = w[4]; MW[5] = cA * r; MW[6] = sA * r; MW[9] = -sA * r; MW[10] = cA * r; MW[12] = w[0]; MW[13] = w[1]; MW[14] = w[2]; R.model(wm.mesh, wm.tex, M4.mul(MQ, MB, MW), {}); }

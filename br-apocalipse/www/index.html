@@ -23,6 +23,10 @@
   <div id="pilot">
     <button class="b sm" style="left:2vw;bottom:44vh" data-act="pressWiper">🧽<small>LIMPADOR</small></button>
     <button class="b sm" style="left:12vw;bottom:44vh" data-act="toggleLights">💡<small>FAROL</small></button>
+    <div id="wheel" class="hide" aria-label="Volante">
+      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="43" fill="none" stroke="#2a2118" stroke-width="12"/><circle cx="50" cy="50" r="43" fill="none" stroke="#e8b020" stroke-width="2" stroke-opacity=".7"/>
+        <path d="M9 50 L40 46 M91 50 L60 46 M50 91 L50 62" stroke="#2a2118" stroke-width="10" stroke-linecap="round"/><circle cx="50" cy="52" r="13" fill="#3a2a18" stroke="#e8b020" stroke-width="2"/><rect x="46" y="3" width="8" height="12" rx="2" fill="#e8b020"/></svg>
+    </div>
     <button class="b big" style="left:2vw;bottom:5vh" data-steer="-1">◀</button>
     <button class="b big" style="left:16vw;bottom:5vh" data-steer="1">▶</button>
     <button class="b sm" id="bSaw" style="right:26vw;bottom:44vh" data-act="toggleSaws">🪚<small>SERRAS</small></button>
@@ -72,7 +76,10 @@
 <script src="js/guns3d.js"></script>
 <script src="js/vm3d.js"></script>
 <script src="js/cabin3d.js"></script>
+<script src="js/garagem.js"></script>
 <script src="js/render.js"></script>
+<script src="js/vitrine.js"></script>
 <script src="js/ui.js"></script>
+<script src="js/extras.js"></script>
 </body>
 </html>

@@ -6,7 +6,8 @@
    Transporte: no app Android, a ponte nativa BRApp (TCP + descoberta por UDP broadcast). No navegador, abas do mesmo
    navegador conversam por BroadcastChannel (serve para testar o co-op sem celulares). */
 const NET = (() => {
-  const PROTO = 1, SNAP_HZ = 15, HB_MS = 1000, DEAD_MS = 7000, RECON_MS = 40000;
+  const HAZ = ['fogo', 'alvo', 'redemoinho'];
+  const PROTO = 2, SNAP_HZ = 15, HB_MS = 1000, DEAD_MS = 7000, RECON_MS = 40000;
   const PH = ['road', 'boss', 'saque', 'arena', 'fim'], CL = ['limpo', 'chuva', 'neblina', 'fumaca', 'queimada', 'areia'];
   const FWD = ['boom', 'crash', 'horn', 'glass', 'pssh', 'turbo', 'ping', 'buy'];
   let TY = null, BK = null, tr = null;
@@ -141,7 +142,7 @@ const NET = (() => {
   function startMsg() { return { t: 'start', S, arena: !!G.arena, wave: G.wave || 1 }; }
   function garageMsg() {
     const nx = G.arena ? ARENA : STAGES[Math.min(9, S.stage)];
-    return { t: 'garage', veh: VEHICLES[S.veh].nome, classe: VEHICLES[S.veh].classe, sucata: Math.round(S.sucata), armor: Math.round(S.armorFrac * 100), stage: S.stage, arena: !!G.arena, wave: G.wave || 1,
+    return { t: 'garage', veh: VEHICLES[S.veh].nome, classe: VEHICLES[S.veh].classe, sucata: Math.round(S.sucata), armor: Math.round(S.armorFrac * 100), stage: S.stage, arena: !!G.arena, wave: G.wave || 1, prazo: G.arena ? '' : prazoTxt(),
       aqui: G.arena ? 'Mega-posto BR-153' : S.stage === 0 ? 'Bauru' : STAGES[S.stage - 1].cidade, prox: nx.cidade, estrada: nx.estrada, intro: nx.intro };
   }
   function onHost(from, m) {
@@ -227,7 +228,8 @@ const NET = (() => {
       p: [r2(P.x), r2(P.z), r2(P.speed), r2(P.steer), r2(P.armor), G.V.armorMax, P.saws ? 1 : 0, r2(P.rpm), r2(P.fuel), r2(P.temp), P.over ? 1 : 0, P.lights, r2(P.jump)],
       g: [r2(G.prog), PH.indexOf(G.phase), CL.indexOf(G.clima), G.night ? 1 : 0, r2(G.blind / (G.role === 'pilot' ? 1 : 0.55)), r2(G.gas), r2(G.flash), r2(G.shake), r2(G.smokeIn), r2(G.saqueT), G.wave || 1, r2(G.waveT), r2(G.eventBar), r2(G.turboT), r2(G.portoLeft), CLASSES.findIndex(c => c.id === drv())],
       l: [r2(G.led.L), r2(G.led.R), r2(G.led.H)], e, b: bs,
-      h: (G.haz || []).map(h => [r2(h.x), r2(h.z), h.r, h.kind === 'fogo' ? 0 : 1, h.delay, r2(h.t), h.done ? 1 : 0, h.life]),
+      pt: G.phase === 'saque' && G.pontos ? G.pontos.map(p => [r2(p.x), r2(p.z), r2(p.prog), p.feito ? 1 : 0, p.on ? 1 : 0, p.nome]) : null,
+      h: (G.haz || []).map(h => [r2(h.x), r2(h.z), h.r, Math.max(0, HAZ.indexOf(h.kind)), h.delay, r2(h.t), h.done ? 1 : 0, h.life]),
       a: [S.ammo.leve, S.ammo.cartucho, S.ammo.fuzil, S.ammo.pesada],
       q: G.qte ? [G.qte.txt, r2(G.qte.t)] : 0, bn: G.banner ? [G.banner.a, G.banner.b, r2(G.banner.t)] : 0,
     };
@@ -358,7 +360,8 @@ const NET = (() => {
         if (wasAlive && pt.dead && b.vf >= G.frame - 2) fxBoom(b.sx + pt.ox * b.k, b.sy - (pt.oy + pt.h / 2) * b.k, 60, true);
       });
     } else G.boss = null;
-    G.haz = (s.h || []).map(q => ({ x: q[0], z: q[1], r: q[2], kind: q[3] ? 'alvo' : 'fogo', delay: q[4], t: q[5], done: !!q[6], life: q[7] }));
+    G.pontos = s.pt ? s.pt.map(q => ({ x: q[0], z: q[1], prog: q[2], feito: !!q[3], on: !!q[4], nome: q[5] })) : null;
+    G.haz = (s.h || []).map(q => ({ x: q[0], z: q[1], r: q[2], kind: HAZ[q[3]] || 'alvo', delay: q[4], t: q[5], done: !!q[6], life: q[7] }));
     G.snapInit = true;
   }
 

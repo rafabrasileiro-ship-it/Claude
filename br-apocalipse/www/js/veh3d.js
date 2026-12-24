@@ -305,6 +305,19 @@ const V3D = (() => {
       if (ctx && p[2] > 0.05) { const f = ctx.F / p[2]; e.dsx = ctx.cx + p[0] * f; e.dsy = ctx.cy - p[1] * f; e.dsw = 1.5 * f * k; e.dsh = 0.8 * f * k; e.dv = G.frame; }
     }
   }
+  // agarrado no para-brisa visto de fora (janela do artilheiro): deitado sobre o vidro, com o retângulo de tiro projetado
+  function drawHoodLatch(R, Mcar, ctx) {
+    const veh = S.veh, d = BODY[PLAYER[veh]], g0 = !d ? [0.62, 1.95] : d.cab ? d.cab[3] : d.low[3], g1 = !d ? [0.3, 2.8] : d.cab ? d.cab[2] : d.low[2], ang = Math.atan2(g1[1] - g0[1], g0[0] - g1[0]);
+    for (const e of G.ents) {
+      if (e.dead || e.st !== 'latch' || e.side !== 0 || ENEMY[e.type].veh) continue;
+      if (!ctx) { Z3D.drawLatchCar(R, e, Mcar, 0, g0[1] + 0.02, g0[0] - 0.08, Math.max(0.9, Math.min(1.25, Math.PI / 2 - ang + 0.1)), 1.1); continue; }
+      // da janela o para-brisa fica fora do campo de visão: o bicho aparece mais à frente, deitado sobre o capô, cabeça para o vidro
+      const x = (A.seat === 0 ? -1 : A.seat === 1 ? 1 : 0) * 0.3, y = g0[1] + 0.06, z = g0[0] + 1.25 + Math.sin(e.t * 2.86) * 0.08;
+      Z3D.drawLatchCar(R, e, Mcar, x, y, z, 1.36, 1);
+      const cy = y + 0.25, cz = z - 0.95, px = Mcar[0] * x + Mcar[4] * cy + Mcar[8] * cz + Mcar[12], py = Mcar[1] * x + Mcar[5] * cy + Mcar[9] * cz + Mcar[13], pz = Mcar[2] * x + Mcar[6] * cy + Mcar[10] * cz + Mcar[14];
+      if (pz > 0.3) { const f = ctx.F / pz; e.dsx = ctx.cx + px * f; e.dsy = ctx.cy - py * f; e.dsw = 1.1 * f; e.dsh = 0.85 * f; e.dv = G.frame; }
+    }
+  }
   function drawPlayer(R, vx, vy, vz, gy, steer, t) {
     const veh = S.veh, up = S.up, md = playerModel(veh, up), v = VEHICLES[veh];
     const col = TEX3.hexRGB(v.cor); TINT[0] = col[0] / 255 * 1.2; TINT[1] = col[1] / 255 * 1.2; TINT[2] = col[2] / 255 * 1.2;
@@ -358,5 +371,5 @@ const V3D = (() => {
     for (let o = 0; o < d.nv * 13; o += 13) { const nx = d.f[o + 11]; d.f[o + 3] = nx; d.f[o + 4] = 1; d.f[o + 5] = -0.15; d.f[o + 11] = 0; }
     R.hood(d);
   }
-  return { draw, drawPlayer, drawHood, drawCapo, drawDoors, enemyModel, playerModel, frontModel, tex, A, human, wheelMesh, BODY, PLAYER, CAPO_MOUNT };
+  return { draw, drawPlayer, drawHood, drawCapo, drawDoors, drawHoodLatch, enemyModel, playerModel, frontModel, tex, A, human, wheelMesh, BODY, PLAYER, CAPO_MOUNT };
 })();

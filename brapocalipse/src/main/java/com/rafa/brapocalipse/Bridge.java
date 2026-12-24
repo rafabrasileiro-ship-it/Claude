@@ -1,5 +1,7 @@
 package com.rafa.brapocalipse;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
 import android.net.wifi.WifiManager;
 import android.os.Build;
@@ -74,6 +76,24 @@ public class Bridge {
 
     @JavascriptInterface
     public String insets() { return insets; }
+
+    /* ------------------------------------------------------------ área de transferência (backup do progresso) */
+
+    @JavascriptInterface
+    public void copy(String text) {
+        ClipboardManager cm = (ClipboardManager) ctx.getSystemService(Context.CLIPBOARD_SERVICE);
+        if (cm != null && text != null) cm.setPrimaryClip(ClipData.newPlainText("BR-APOCALIPSE", text));
+    }
+
+    @JavascriptInterface
+    public String paste() {
+        ClipboardManager cm = (ClipboardManager) ctx.getSystemService(Context.CLIPBOARD_SERVICE);
+        if (cm == null) return "";
+        ClipData clip = cm.getPrimaryClip();
+        if (clip == null || clip.getItemCount() == 0) return "";
+        CharSequence text = clip.getItemAt(0).coerceToText(ctx);
+        return text == null || text.length() > 20000 ? "" : text.toString();
+    }
 
     /* ------------------------------------------------------------ vibração */
 

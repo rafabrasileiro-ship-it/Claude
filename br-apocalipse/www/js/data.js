@@ -27,6 +27,7 @@ const CLASSES = [
 /* armas de mão / torretas dos artilheiros */
 const WEAPONS = {
   rev38: { nome: 'Revólver .38 SPL', cat: 'pistola', dmg: 36, rof: 2.4, mag: 6, reload: 2.6, spread: 12, pen: 1, ammo: 'leve', city: 0, recoil: 9 },
+  rev357: { nome: 'Revólver .357 Magnum', cat: 'pistola', dmg: 64, rof: 1.7, mag: 6, reload: 2.9, spread: 10, pen: 2, ammo: 'leve', city: 0, recoil: 16 },
   pist9: { nome: 'Pistola 9mm', cat: 'pistola', dmg: 28, rof: 5.5, mag: 15, reload: 1.5, spread: 11, pen: 1, ammo: 'leve', city: 1, recoil: 6 },
   cal20: { nome: 'Espingarda Cal. 20', cat: 'escopeta', dmg: 95, rof: 1.2, mag: 5, reload: 2.6, spread: 20, pen: 1, ammo: 'cartucho', city: 1, sg: 60, recoil: 22 },
   smg9: { nome: 'Submetralhadora MT-12 9mm', cat: 'smg', dmg: 21, rof: 11, mag: 32, reload: 2, spread: 16, pen: 1, ammo: 'leve', city: 2, auto: 1, recoil: 4 },
@@ -131,6 +132,7 @@ const ENEMY = {
   pregos: { nome: 'Tapete de Pregos', hp: 1e9, w: 5, h: 0.15, cor: '#888', estatico: 1 },
   sobrevivente: { nome: 'Sobrevivente', hp: 1e9, w: 0.5, h: 1.75, cor: '#d9a070', estatico: 1 },
   bau: { nome: 'Caminhão do Exército', hp: 1e9, w: 2.4, h: 2.4, cor: '#3d4a2e', estatico: 1 },
+  cavalo: { nome: 'Cavalo Infectado', hp: 190, w: 0.95, h: 1.75, cor: '#2c221c' },
 };
 
 /* cidades / trechos. km = km reais restantes até Fortaleza ao iniciar o trecho */
@@ -140,55 +142,55 @@ const STAGES = [
     clima: [[0, 'chuva'], [0.55, 'fumaca']], cen: ['arvore', 'poste', 'cana', 'cana'], cen2: ['canafogo', 'canafogo', 'cana'], cen2From: 0.55,
     spawn: { andarilho: 10, corredor: 3, carrapato: 1.6, engolidor: [0.55, 3] }, dens: 1, band: 0.25, boss: 'usineiro', musica: 'rock',
     intro: 'Tempestade torrencial na Marechal Rondon. Pouca bala: guardem os revólveres para o chefe e resolvam no facão.',
-    saque: 'Oficina no distrito industrial', premio: 'Pistolas 9mm/.40/.45 · Espingarda Cal. 20 · Motosserra de Mão · Quebra-mato · Perua Nível 2' },
+    saque: 'Oficina no distrito industrial', premio: 'Pistolas 9mm/.40/.45 · Espingarda Cal. 20 · Motosserra de Mão · Quebra-mato · Perua Nível 2', pontos: ['Oficina', 'Depósito de peças'], chegada: [['GRAXA', 'Essa fumaça de cana grudou até no filtro. Me dá dez minutos e um maçarico que eu deixo o carro novo.'], ['MARINHA', '"Comboio de Bauru, aqui é a Base Naval. O cargueiro segue no cais. Uberlândia tem carreta de gado tombada: cuidado."'], ['TROVÃO', 'Perua com quebra-mato... agora sim dá pra conversar com essa zumbizada.']] },
   { cidade: 'Uberlândia', uf: 'MG', origem: 'Ribeirão Preto (SP)', estrada: 'BR-050 · Ponte do Rio Grande · Uberaba', km: 3040, kmFim: 2750, len: 5600, curv: 0.02, seed: 2.9,
     sky: ['#5f93c4', '#cfe0ea'], ground: ['#5d7a35', '#557231'], fog: '#c4d4dc', fogK: 0.35,
     clima: [[0, 'limpo'], [0.4, 'chuva'], [0.6, 'limpo']], cen: ['arvore', 'cerca', 'carreta', 'poste', 'pasto'], ponte: [0.86, 2],
     spawn: { andarilho: 10, corredor: 4, carrapato: 1.5, boiadeiro: 2.2, engolidor: 1 }, dens: 1.15, band: 0.4, boss: 'guincho', musica: 'rock',
     intro: 'Divisa SP/MG. Carretas de gado tombadas. Boiadeiro Inchado NÃO se atropela: estoura de longe!',
-    saque: 'Polo logístico de Uberlândia', premio: 'Submetralhadoras 9mm/.45 · Kit de Motosserras do Para-choque · Telas nas janelas' },
+    saque: 'Polo logístico de Uberlândia', premio: 'Submetralhadoras 9mm/.45 · Kit de Motosserras do Para-choque · Telas nas janelas', pontos: ['Polo logístico', 'Posto de gasolina'], chegada: [['FALCÃO', 'Daqui pra cima a PRF caiu inteira. Se aparecer viseira e colete, é garganta ou perna.'], ['COBRA', 'Achei corrente e sabre no galpão. Motosserra no para-choque e ninguém chega perto do radiador.'], ['GRAXA', 'A ponte do Rio Grande quase levou a gente. Da próxima vez eu corto o cabo antes de ele esticar.']] },
   { cidade: 'Goiânia', uf: 'GO', origem: 'Uberlândia (MG)', estrada: 'BR-153 Transbrasiliana · Itumbiara', km: 2750, kmFim: 2410, len: 6000, curv: 0.014, seed: 4.1,
     sky: ['#4f8fd0', '#e8dcc0'], ground: ['#7d8a3a', '#748236'], fog: '#dcd6c0', fogK: 0.3,
     clima: [[0, 'limpo']], cen: ['cerrado', 'poste', 'pasto', 'posto', 'cerca'], pedagio: 0.5,
     spawn: { andarilho: 9, corredor: 4, carrapato: 1.4, boiadeiro: 1.8, encouracado: 2 }, dens: 1.2, band: 1.2, boss: 'reidograu', musica: 'viola',
     intro: 'Pista dupla, boa de pé embaixo — e cheia de Batedores de moto. Fortaleza de pedágio no meio do trecho.',
-    saque: 'Posto da PRF de Goiânia', premio: 'Espingardas Cal. 12 · Submetralhadoras 10mm · Picape Nível 3' },
+    saque: 'Posto da PRF de Goiânia', premio: 'Espingardas Cal. 12 · Submetralhadoras 10mm · Picape Nível 3', pontos: ['Posto da PRF', 'Quartel da PM', 'Paiol de armas'], chegada: [['TROVÃO', 'Cabine dupla com caçamba! Agora cabe todo mundo e ainda sobra lugar pra munição.'], ['MARINHA', '"A BR-060 leva vocês a Brasília. Não parem na Esplanada: a horda lá se conta aos milhares."'], ['FALCÃO', 'Achei a planilha do batalhão: os 5,56 e 7,62 estão no Setor Militar. Vale o risco.']] },
   { cidade: 'Brasília', uf: 'DF', origem: 'Goiânia (GO)', estrada: 'BR-060 · Anápolis · Eixo Monumental', km: 2410, kmFim: 2200, len: 5600, curv: 0.016, seed: 5.6,
     sky: ['#3a2f5a', '#f08a3c'], ground: ['#6a5a34', '#62532f'], fog: '#c9703a', fogK: 0.45, sol: 1,
     clima: [[0, 'limpo']], cen: ['cerrado', 'poste', 'predio', 'cerca'], cen2: ['ministerio', 'ministerio', 'poste'], cen2From: 0.68, marco: 'congresso', mar: 0.68,
     spawn: { andarilho: 10, corredor: 4, carrapato: 1.2, boiadeiro: 1.6, encouracado: 3.5, colosso: [0.7, 0.12] }, dens: 1.3, band: 0.7, boss: 'tatuzao', musica: 'viola',
     intro: 'Pôr do sol no Planalto. A Esplanada é um mar de mortos — e o primeiro Colosso está lá.',
-    saque: 'Setor Militar Urbano (SMU)', premio: 'Fuzis 5,56 e 7,62 · Limpa-Trilhos frontal' },
+    saque: 'Setor Militar Urbano (SMU)', premio: 'Fuzis 5,56 e 7,62 · Limpa-Trilhos frontal', pontos: ['Setor Militar', 'Arsenal do Exército', 'Posto da PRF'], chegada: [['COBRA', 'Congresso vazio, ministério vazio... e o fuzil cheio. Primeira notícia boa da capital.'], ['GRAXA', 'Soldei a primeira versão do limpa-trilhos. Se o Colosso quiser conversar, que venha de frente.'], ['MARINHA', '"Depois de Formosa o rádio falha na serra. Sigam a BR-020 até a Bahia."']] },
   { cidade: 'Luís Eduardo Magalhães', uf: 'BA', origem: 'Brasília (DF)', estrada: 'BR-020 · Formosa · Posse · Serra Geral', km: 2200, kmFim: 1660, len: 6400, curv: 0.008, seed: 7.7,
     sky: ['#3f86cf', '#f0e6c8'], ground: ['#8a9a3c', '#a8a85a'], fog: '#e6dcc0', fogK: 0.3,
     clima: [[0, 'limpo'], [0.45, 'queimada'], [0.65, 'limpo']], cen: ['soja', 'silo', 'poste', 'soja', 'algodao'],
     spawn: { andarilho: 10, corredor: 4, carrapato: 1, boiadeiro: 2, encouracado: 2, engolidor: [0.4, 3], colosso: 0.08 }, dens: 1.3, band: 1.1, boss: 'ceifador', musica: 'viola',
     intro: 'Retas infinitas do MATOPIBA. Soja e algodão abandonados — e queimada de cerrado no caminho.',
-    saque: 'Cooperativa agrícola de LEM', premio: 'Metralhadoras Leves de fita · Motosserras Industriais · Furgão Blindado Nível 4' },
+    saque: 'Cooperativa agrícola de LEM', premio: 'Metralhadoras Leves de fita · Motosserras Industriais · Furgão Blindado Nível 4', pontos: ['Cooperativa', 'Tanque de diesel', 'Delegacia'], chegada: [['TROVÃO', 'Carro-forte. Trinta anos de boleia e nunca dirigi um negócio desses.'], ['FALCÃO', 'A descida de Barreiras tem precipício do lado direito. Sem herói: freia antes da curva.'], ['COBRA', 'Metralhadora de fita. Quero ver escavadeira aguentar isso.']] },
   { cidade: 'Barreiras', uf: 'BA', origem: 'Luís Eduardo Magalhães (BA)', estrada: 'BR-020 / BR-242 · Descida da Serra', km: 1660, kmFim: 1570, len: 4800, curv: 0.05, seed: 9.2,
     sky: ['#5a9ad8', '#f2e2b8'], ground: ['#8a6a3a', '#7d6034'], fog: '#e8d8b0', fogK: 0.35,
     clima: [[0, 'limpo']], cen: ['pedra', 'cerrado', 'pedra'], penhasco: 1,
     spawn: { andarilho: 9, corredor: 4, carrapato: 1.4, boiadeiro: 1.6, encouracado: 2, colosso: 0.08 }, dens: 1.1, band: 0.9, boss: 'derrubador', musica: 'baiao',
     intro: 'Descida sinuosa com precipício do lado direito. Não saia da pista.',
-    saque: '4º Batalhão de Engenharia (4º BEC)', premio: 'Lançadores de Granadas 40mm' },
+    saque: '4º Batalhão de Engenharia (4º BEC)', premio: 'Lançadores de Granadas 40mm', pontos: ['4º BEC', 'Paiol do batalhão', 'Posto da PRF'], chegada: [['GRAXA', 'Lança-granadas 40 milímetros. Se chegar perto de mim com isso ligado, eu te dou com a chave inglesa.'], ['MARINHA', '"Vale do São Francisco tomado. A Ponte Presidente Dutra é o único caminho."'], ['FALCÃO', 'Semiárido pela frente. Cangaceiro de espinho se joga debaixo da roda: atirem antes.']] },
   { cidade: 'Petrolina', uf: 'PE', origem: 'Barreiras (BA)', estrada: 'BR-242 · BR-407 · Ponte Presidente Dutra', km: 1570, kmFim: 880, len: 6400, curv: 0.014, seed: 11.4,
     sky: ['#4a94dc', '#f6e7b0'], ground: ['#b89a5c', '#ad8f54'], fog: '#ecd9a4', fogK: 0.4,
     clima: [[0, 'limpo'], [0.5, 'areia'], [0.7, 'limpo']], cen: ['mandacaru', 'pedra', 'xique', 'poste', 'mandacaru'], ponte: [0.85, 2], megahorda: 0.85,
     spawn: { andarilho: 9, corredor: 4, carrapato: 1, boiadeiro: 1.4, cangaceiro: 4, encouracado: 1.4, colosso: 0.1 }, dens: 1.3, band: 0.9, boss: 'carrasco', musica: 'baiao',
     intro: 'Semiárido. Os Cangaceiros de Espinhos se jogam nas rodas para furar os pneus.',
-    saque: 'Porto fluvial de Petrolina', premio: 'Metralhadora .50 BMG · Scania Nível 5' },
+    saque: 'Porto fluvial de Petrolina', premio: 'Metralhadora .50 BMG · Scania Nível 5', pontos: ['Porto fluvial', 'Quartel', 'Paiol de armas'], chegada: [['TROVÃO', 'Cavalo mecânico. Agora é caminhão de verdade, parceiro. Sai da frente, Nordeste.'], ['COBRA', 'A ponto cinquenta. Eu vou chorar e não é de tristeza.'], ['MARINHA', '"Salgueiro está com o Novo Cangaço. Eles usam corrente e dinamite. Olho na caçamba."']] },
   { cidade: 'Salgueiro', uf: 'PE', origem: 'Petrolina (PE)', estrada: 'BR-428 · BR-116', km: 880, kmFim: 630, len: 5600, curv: 0.016, seed: 13.8,
     sky: ['#c79a4a', '#e8c878'], ground: ['#b08a4c', '#a57f44'], fog: '#d8b060', fogK: 0.6,
     clima: [[0, 'areia'], [0.35, 'limpo'], [0.6, 'areia']], cen: ['mandacaru', 'xique', 'pedra', 'cerca', 'poste'],
     spawn: { andarilho: 8, corredor: 4, carrapato: 1, boiadeiro: 1.4, cangaceiro: 5, encouracado: 1.6, colosso: 0.12 }, dens: 1.35, band: 1.3, boss: 'corisco', musica: 'baiao',
     intro: 'Tempestade de areia no sertão: os Cangaceiros só aparecem a 5 metros do para-choque.',
-    saque: 'Entroncamento de Salgueiro', premio: 'Canhão Automático 20mm · Pneus Maciços com Espinhos' },
+    saque: 'Entroncamento de Salgueiro', premio: 'Canhão Automático 20mm · Pneus Maciços com Espinhos', pontos: ['Posto da PRF', 'Paiol de armas', 'Quartel'], chegada: [['GRAXA', 'Pneu maciço com espinho. Cangaceiro que se jogar agora vira tapete.'], ['FALCÃO', 'Vinte milímetros no teto. A neblina da Chapada não vai esconder ninguém.'], ['TROVÃO', 'Sobe a Chapada de noite... Padim Ciço, olha por nós.']] },
   { cidade: 'Juazeiro do Norte', uf: 'CE', origem: 'Salgueiro (PE)', estrada: 'BR-116 · CE-292 · Chapada do Araripe', km: 630, kmFim: 520, len: 5200, curv: 0.03, seed: 15.1,
     sky: ['#05070c', '#141a24'], ground: ['#1c2418', '#182014'], fog: '#2a323a', fogK: 0.85, noite: 1,
     clima: [[0, 'neblina']], cen: ['arvore', 'pedra', 'mandacaru', 'poste'], marco: 'padre', mar: 0.75,
     spawn: { andarilho: 9, corredor: 5, carrapato: 1.6, boiadeiro: 1.4, cangaceiro: 3, encouracado: 1.6, colosso: 0.12 }, dens: 1.3, band: 0.8, boss: 'iluminado', musica: 'baiao',
     intro: 'Noite fechada e neblina na Chapada. Farol alto e ouvido atento.',
-    saque: 'Arsenal do Cariri', premio: 'Canhão 25mm · Blindagem de Titânio/Cerâmica' },
+    saque: 'Arsenal do Cariri', premio: 'Canhão 25mm · Blindagem de Titânio/Cerâmica', pontos: ['Arsenal do Cariri', 'Delegacia', 'Posto'], chegada: [['MARINHA', '"Comboio, vocês são os últimos na estrada. O Almirante da Ferrugem quer o nosso navio. Segurem ele."'], ['COBRA', 'Canhão 25 e blindagem de cerâmica. Se é pra chegar no porto, é chegando atirando.'], ['GRAXA', 'Quinhentos quilômetros. Depois a gente dorme no navio. Ninguém morre agora.']] },
   { cidade: 'Fortaleza', uf: 'CE', origem: 'Juazeiro do Norte (CE)', estrada: 'BR-116 · Icó · Russas · Messejana · Av. Beira Mar', km: 520, kmFim: 0, len: 6400, curv: 0.014, seed: 17.9,
     sky: ['#2f6fc0', '#f4c98a'], ground: ['#a8a060', '#9c9458'], fog: '#e8cfa0', fogK: 0.35, sol: 1,
     clima: [[0, 'limpo']], cen: ['coqueiro', 'poste', 'predio', 'coqueiro', 'carreta'], cen2: ['predio', 'coqueiro', 'predio'], cen2From: 0.7, marco: 'navio', mar: 0.9,
@@ -215,6 +217,27 @@ const BOSSES = {
   leviata: { nome: 'ALMIRANTE DA FERRUGEM', sub: 'Leviatã do Asfalto — Bitrem Blindado', n: 10, cor: '#3a2a22', w: 3.6, h: 4.4 },
 };
 
+/* dificuldade (vale a partir do próximo trecho; no co-op manda a do Piloto):
+   dmg = dano sofrido · dens = quantidade de zumbis · hp = vida dos zumbis · boss = vida dos chefes */
+const DIFICULDADE = {
+  facil: { nome: 'Fácil', sub: 'menos dano e zumbis, chefes mais fracos', dmg: 0.6, dens: 0.75, hp: 0.85, boss: 0.75 },
+  normal: { nome: 'Normal', sub: 'como a estrada é de verdade', dmg: 1, dens: 1, hp: 1, boss: 1 },
+  dificil: { nome: 'Difícil', sub: 'mais dano, hordas maiores, chefes mais duros', dmg: 1.25, dens: 1.2, hp: 1.1, boss: 1.25 },
+};
+/* dicas na primeira vez que a situação aparece */
+const DICAS = {
+  volante: 'Você está no volante. Toque em 🔁 para ir para a janela atirar (a IA assume a direção).',
+  janela: 'Na janela: arraste para mirar e segure FOGO. 🙇 agacha para recarregar em cobertura.',
+  porta: 'Zumbi agarrado na porta! Vire e puxe o 🅿 (cavalo de pau) para arremessá-lo.',
+  capo: 'Carrapato no capô! Freie forte com o carro andando para ele escorregar.',
+  sangue: 'Para-brisa coberto de sangue: toque em 🧽 (limpador).',
+  temp: 'Motor esquentando: alivie o acelerador antes que ferva.',
+  noite: 'Noite na estrada: toque em 💡 para ligar o farol alto.',
+  chefe: 'Chefe de estrada: atire nas partes destacadas. Grades e visores pedem a mira de ferro (🎯).',
+  municao: 'Sem munição para esta arma: troque de arma (🔫) ou parta para o facão (🔪).',
+  lataria: 'Lataria no fim: desvie das carcaças e solde o carro na oficina.',
+};
+
 const CONQUISTAS = {
   escada: { nome: 'Com Escada no Teto', desc: 'Chegar a Brasília ainda no compacto Nível 1.' },
   lenhador: { nome: 'Lenhador da Anhanguera', desc: 'Bauru → Ribeirão Preto sem disparar um único tiro de arma de fogo.' },
@@ -222,6 +245,7 @@ const CONQUISTAS = {
   cangaceiro: { nome: 'Cangaceiro de Aço', desc: 'Destruir o comboio do Coronel Corisco só com Canhão 20mm e motosserras laterais.' },
   aguia: { nome: 'Visão de Águia Cega', desc: 'Derrotar o Trio Elétrico em 1ª pessoa sem sair do asfalto.' },
   mar: { nome: 'De Bauru ao Mar', desc: 'Embarcar no último navio em Fortaleza.' },
+  pontual: { nome: 'Antes do Apito', desc: 'Embarcar dentro dos 10 dias, sem que a Marinha precise esperar.' },
 };
 
 const CALLOUTS = {
