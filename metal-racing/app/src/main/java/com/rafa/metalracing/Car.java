@@ -150,9 +150,11 @@ final class Car {
     void place(float px, float py, float heading) {
         x = px; y = py; z = 0; vz = 0; yaw = heading; vx = vy = 0; pyaw = Float.NaN; steer = 0; climb = 0; grounded = true; fell = false; overWall = false; fallOut = false;
         slickT = empT = nitroT = boostT = spinT = burnT = 0; nitroLvl = 0;
-        drifting = false; driftT = 0f; driftShow = 0f; firstLaps = 0; wasOil = false;
+        drifting = false; driftT = 0f; driftShow = 0f; firstLaps = 0; wasOil = false; rail = 0f;
         pitch = ppitch = ipitch = 0f; inLoop = loopFail = onScrew = onTL = false;
     }
+
+    private float rail, railX, railY;   // encostado na mureta: tempo desde o último toque e a direção (para fora da pista)
 
     private void tickTimers(float dt) {
         if (invuln > 0) invuln -= dt;
@@ -260,13 +262,23 @@ final class Car {
             float tr0 = turn * steer * Math.min(1f, Math.abs(vf) / 9f) * (vf >= 0 ? 1f : -1f) / (1f + 0.45f * speedRatio);
             if (brake > 0 && vf > top * 0.4f) tr0 *= 1f + turnIn;
             if (!spinning) yaw += tr0 * dt;
+            // bico contra a mureta: parado, o volante não vira o carro, e quem o vira é a reação da mureta quando ele acelera
+            // (para o lado do volante ou, sem volante, para o sentido da pista)
+            boolean nose = false;
+            if (rail > 0f) {
+                rail -= dt; float in = fx * railX + fy * railY, slow = 1f - Math.abs(vf) / 10f;
+                if (throttle > 0f && !spinning && in > .2f && slow > 0f) {
+                    float to = Math.abs(steer) > .25f ? Math.signum(steer) : Math.signum(wrapAngle(tr.headingAt(idx) - (float) Math.atan2(railY, railX)));
+                    yaw += to * (1.9f + .35f * turn) * throttle * slow * dt; nose = true;
+                }
+            }
             float bk = tr.bankSgn != 0 && z > lv - 0.5f ? tr.bank[idx] : 0f;
             float assist = 0f;
             if (bk > 0.01f) {
                 // contramão: o carro virado contra o sentido da pista vê a curva ao contrário (sinal da curvatura e direção-alvo invertidos)
                 float rel = wrapAngle(yaw - tr.headingAt(idx)), dirf = Math.cos(rel) >= 0f ? 1f : -1f;
                 assist = dirf * tr.curv[idx] / Math.max(0.3f, 1f - tr.curv[idx] * pr.d) * vf * dt * bk; yaw += assist;
-                if (Math.abs(steer) < 0.05f && !spinning) { float err = dirf > 0f ? rel : wrapAngle(rel - (float) Math.PI); yaw -= err * Math.min(1f, 3f * dt * bk); } }   // a curva inclinada gira o carro sozinha (raio da faixa em que está)
+                if (Math.abs(steer) < 0.05f && !spinning && !nose) { float err = dirf > 0f ? rel : wrapAngle(rel - (float) Math.PI); yaw -= err * Math.min(1f, 3f * dt * bk); } }   // a curva inclinada gira o carro sozinha (raio da faixa em que está)
             fx = (float) Math.cos(yaw); fy = (float) Math.sin(yaw);
             // recompõe velocidade: componente frontal + lateral que decai
             float k = Math.max(0.05f, Math.min(0.95f, total * dt * 8f));
@@ -284,6 +296,7 @@ final class Car {
                 float kap = tr.curv[idx], need = vf * vf * tr.bankK, have = g * (Track.BANK_H / (2f * tr.halfW));
                 float er = need / have - 1f; er -= Math.max(-0.15f, Math.min(0.15f, er));   // faixa ±15% (≈ ±7% de velocidade) sem escorregar
                 float a = er * have * bk * 2.2f, on = kap >= 0f ? -1f : 1f;
+                if (a < 0f) { float hold = .3f * acc, fast = Math.max(0f, Math.min(1f, (Math.abs(vf) - 5f) / 9f)); a = -Math.min(-a, hold + Math.max(0f, -a - hold) * fast); }   // devagar os pneus seguram o carro na inclinação: a descida puxa sempre menos que o motor e a ré
                 vx += tr.nx[idx] * on * a * dt; vy += tr.ny[idx] * on * a * dt;
             }
             if (lateralSlip > 6f && speed() > 14f) util = Math.min(utilMax, util + 0.16f * dt);
@@ -352,7 +365,7 @@ final class Car {
             float onx = tr.nx[idx] * sgn, ony = tr.ny[idx] * sgn;
             float over = Math.abs(pr.d) - lim;
             x -= onx * over; y -= ony * over;
-            float vOut = vx * onx + vy * ony;
+            float vOut = vx * onx + vy * ony; rail = .2f; railX = onx; railY = ony;
             if (vOut > 0) {
                 float sp = Math.max(1f, speed());
                 float sin = vOut / sp;

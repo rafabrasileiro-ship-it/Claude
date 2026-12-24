@@ -38,9 +38,9 @@ final class Garage implements Stage.Extra {
     }
     private static void set(float[] o, float a, float b, float c) { o[0] = a; o[1] = b; o[2] = c; }
 
-    /** O dedo girou o carro (em pixels da tela). */
-    void drag(float dx) { vel = 0f; yaw += dx * 7.5f / Math.max(1f, s.W); idle = 0f; }
-    void fling(float v) { vel = Math.max(-7f, Math.min(7f, v * 7.5f / Math.max(1f, s.W))); idle = 0f; }
+    /** O dedo girou o carro (em pixels da tela): o lado virado para o jogador acompanha o dedo, como quem gira uma miniatura na mesa. */
+    void drag(float dx) { vel = 0f; yaw -= dx * 7.5f / Math.max(1f, s.W); idle = 0f; }
+    void fling(float v) { vel = Math.max(-7f, Math.min(7f, -v * 7.5f / Math.max(1f, s.W))); idle = 0f; }
 
     // ------------------------------------------------------------------ malhas completas, lidas fora da thread do jogo
     private boolean reading; private volatile ByteBuffer got; private volatile String gotName;

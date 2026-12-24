@@ -419,9 +419,9 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         if (twoLvl) m = 1;
         mode = m; finishing = false; paused = false; acc = 0; steerSmooth = 0; finishShow = 0; rd.clearFx();
         if (m == 2) return;
-        int pl = save.planet, dv = save.div, rc = save.race;
+        int pl = save.planet, dv = save.div, rc = Catalog.trackOf(dv, save.race);
         int laps = m == 3 ? 100000 : m == 1 ? 2 : 4;
-        race = new Race(pl, dv, rc + (m == 1 ? 1 : 0), false, System.nanoTime(), laps, drift ? 4 : twoLvl ? 3 : m == 1 ? 1 : m == 3 ? 2 : 0); if (m == 0) race.countdown = 4.2f;   // 1 = pista de teste (looping, curva inclinada, morro); 3 = Globo da Morte
+        race = new Race(pl, dv, m == 1 ? save.race + 1 : rc, false, System.nanoTime(), laps, drift ? 4 : twoLvl ? 3 : m == 1 ? 1 : m == 3 ? 2 : 0); if (m == 0) race.countdown = 4.2f;   // 1 = pista de teste (looping, curva inclinada, morro); 3 = Globo da Morte
         me = new Car(0, m == 0 || m == 1 ? Pilots.ALL[save.pilot].shortName : save.name, save.lo.copy(), NetSession.SLOT_COLORS[0]);
         if (m == 0 || m == 1) me.setPilot(save.pilot);
         me.human = true; me.local = true;

@@ -128,22 +128,22 @@ final class Catalog {
     // Aero: downforce, arrasto
     // Blindagem: HP extra, resist. cinética, resist. explosiva, recarga do núcleo
     static final Part[][] PARTS = {
-        { new Part("V6 Original", 0, 15000, 0, 0.30f, 280), new Part("V8 Aspirado", 3500, 18500, 2, 0.33f, 380),
-          new Part("V8 Turbo", 8000, 21500, 4, 0.36f, 470), new Part("V10", 14000, 24500, 6, 0.39f, 580),
-          new Part("V12", 23000, 27500, 8, 0.42f, 720), new Part("V16", 38000, 31000, 10, 0.46f, 900) },
-        { new Part("Molas Originais", 0, 0.25f, 0.2f), new Part("Esportiva", 2500, 0.50f, 0.5f),
-          new Part("Coilover", 6500, 0.72f, 0.8f), new Part("Rally Pro", 13000, 0.92f, 1.0f) },
+        { new Part("V6 Original", 0, 15000, 0, 0.30f, 280), new Part("V8 Aspirado", 4000, 18500, 2, 0.33f, 380),
+          new Part("V8 Turbo", 10500, 21500, 4, 0.36f, 470), new Part("V10", 19500, 24500, 6, 0.39f, 580),
+          new Part("V12", 34000, 27500, 8, 0.42f, 720), new Part("V16", 58000, 31000, 10, 0.46f, 900) },
+        { new Part("Molas Originais", 0, 0.25f, 0.2f), new Part("Esportiva", 3000, 0.50f, 0.5f),
+          new Part("Coilover", 9000, 0.72f, 0.8f), new Part("Rally Pro", 19000, 0.92f, 1.0f) },
         { new Part("Slick", 0, 1.25f, 1.10f, 1.0f, 0.30f, 0.55f, 0.30f),
-          new Part("Off-Road", 2500, 1.00f, 1.00f, 0.90f, 0.50f, 1.00f, 0.40f),
-          new Part("Spike (Gelo)", 4000, 1.00f, 1.00f, 0.85f, 1.00f, 0.70f, 0.45f),
-          new Part("Mud-Terrain", 4000, 0.95f, 1.00f, 0.80f, 0.50f, 1.15f, 0.40f),
-          new Part("Mag-Grip", 15000, 1.30f, 1.15f, 1.00f, 0.60f, 0.75f, 0.50f) },
-        { new Part("Discos Simples", 0, 26, 0.05f), new Part("Discos Ventilados", 2000, 34, 0.12f),
-          new Part("Pinças Esportivas", 5500, 42, 0.20f), new Part("Módulo ABS", 11500, 52, 0.30f) },
-        { new Part("Sem Aero", 0, 0.00f, 0.00f), new Part("Splitter Frontal", 2500, 0.25f, 0.10f),
-          new Part("Asa Traseira", 6500, 0.50f, 0.25f), new Part("Difusor Completo", 13000, 0.80f, 0.45f) },
-        { new Part("Chapa Leve", 0, 0, 0f, 0f, 1.00f), new Part("Composto", 3500, 30, 0.10f, 0.05f, 1.15f),
-          new Part("Reativa", 9000, 50, 0.10f, 0.25f, 1.30f), new Part("Titânio", 19000, 90, 0.25f, 0.15f, 1.50f) },
+          new Part("Off-Road", 3000, 1.00f, 1.00f, 0.90f, 0.50f, 1.00f, 0.40f),
+          new Part("Spike (Gelo)", 5000, 1.00f, 1.00f, 0.85f, 1.00f, 0.70f, 0.45f),
+          new Part("Mud-Terrain", 5000, 0.95f, 1.00f, 0.80f, 0.50f, 1.15f, 0.40f),
+          new Part("Mag-Grip", 21500, 1.30f, 1.15f, 1.00f, 0.60f, 0.75f, 0.50f) },
+        { new Part("Discos Simples", 0, 26, 0.05f), new Part("Discos Ventilados", 2500, 34, 0.12f),
+          new Part("Pinças Esportivas", 7500, 42, 0.20f), new Part("Módulo ABS", 16500, 52, 0.30f) },
+        { new Part("Sem Aero", 0, 0.00f, 0.00f), new Part("Splitter Frontal", 3000, 0.25f, 0.10f),
+          new Part("Asa Traseira", 9000, 0.50f, 0.25f), new Part("Difusor Completo", 19000, 0.80f, 0.45f) },
+        { new Part("Chapa Leve", 0, 0, 0f, 0f, 1.00f), new Part("Composto", 4000, 30, 0.10f, 0.05f, 1.15f),
+          new Part("Reativa", 13000, 50, 0.10f, 0.25f, 1.30f), new Part("Titânio", 28500, 90, 0.25f, 0.15f, 1.50f) },
     };
 
     /** Pontos que cada peça soma: {velocidade, aceleração, controle, blindagem, terreno}. */
@@ -209,10 +209,10 @@ final class Catalog {
     static int ammoFor(int cat, int w, int lvl) { return WEAPONS[cat][w].ammo + wAmmoBonus(cat, w, lvl); }
     /** Preço para comprar/acrescentar uma arma. */
     static int weaponBuyPrice(int cat, int w) { return WEAPONS[cat][w].price; }
-    /** Preço do upgrade para o nível toLvl (1..4). */
+    /** Preço do upgrade para o nível toLvl (1..4): cada etapa sobe mais que a anterior (1,5 / 3,5 / 6 / 9 vezes a base). */
     static int weaponUpgradePrice(int cat, int w, int toLvl) {
         int base = 1200 + WEAPONS[cat][w].price / 6;
-        return (base * toLvl * 3 / 2) / 100 * 100;
+        return (base * toLvl * (toLvl + 5) / 4) / 100 * 100;
     }
 
     // ---------- Escolhas iniciais ----------
@@ -242,6 +242,8 @@ final class Catalog {
     static final String[] DIV_NAME = {"Divisão B", "Divisão A"};
     static int racesIn(int div) { return div == 0 ? 4 : 5; }
     static int pointsNeeded(int div) { return racesIn(div) * 240; }
+    /** Traçado (0 a 8) de cada corrida do planeta: a Divisão B usa os quatro primeiros e a A os cinco seguintes, sem repetir nenhum. */
+    static int trackOf(int div, int race) { return div == 0 ? race : racesIn(0) + race; }
 
     static final int[] PTS = {400, 300, 200, 100};
     static final int[] PRIZE = {4000, 3000, 2000, 1000};
