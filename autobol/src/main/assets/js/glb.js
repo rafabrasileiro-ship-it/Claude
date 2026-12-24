@@ -35,6 +35,15 @@ export function leGlb(buf) {
   return { pecas, extras: g.scenes[0].extras || {} };
 }
 
+/** Tira da memória da placa de vídeo tudo o que está dentro de `raiz`: formas, materiais e texturas. */
+export function limpa(raiz) {
+  const some = v => { if (v && v.isTexture) v.dispose(); };
+  raiz.traverse(o => {
+    if (o.geometry) o.geometry.dispose();
+    for (const m of [].concat(o.material || [])) { Object.values(m).forEach(some); for (const u of [m.uniforms, m.userData.u]) if (u) for (const k in u) some(u[k] && u[k].value); m.dispose(); }
+  });
+}
+
 /** Malha pronta a partir de uma peça, já com a escala e o centro dela. */
 export function malhaDe(peca, material) {
   const m = new THREE.Mesh(peca.geo, material);

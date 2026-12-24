@@ -120,6 +120,8 @@ export class Vista {
     // mira
     const m = ops.mira, um = this.mira.u; um.uT.value = t; um.uAlfa.value = aprox(um.uAlfa.value, m ? 1 : 0, 16, dt); this.mira.obj.visible = um.uAlfa.value > 0.03;
     if (m) { const comp = 7 + m.carga * 24, M = this.miraPts; for (let i = 0; i < 20; i++) { const d = BOLA_R + 0.3 + comp * i / 19; M.set([b.x + Math.sin(m.rumo) * d, 0.07, b.z + Math.cos(m.rumo) * d], i * 3); } um.uComp.value = comp; if (m.noGol) um.uCor.value.setRGB(0.35, 2.0, 0.7); else um.uCor.value.setRGB(1.6, 1.6, 1.6); this.mira.molda(M, q => 0.55 + 0.35 * m.carga, null); }
+    // tochas do Coliseu
+    if (E.tochas.length) { this.fogo = (this.fogo || 0) + dt * E.tochas.length * (this.op.leve ? 4 : 9); while (this.fogo > 1) { this.fogo--; const q = E.tochas[R() * E.tochas.length | 0], g = R(); this.fx.nova({ x: q[0] + (R() - 0.5) * 0.36, y: q[1] + 0.2, z: q[2] + (R() - 0.5) * 0.36, vx: (R() - 0.5) * 0.5, vy: 1.9 + R() * 1.5, vz: (R() - 0.5) * 0.5, cor: [1.35 + g * 1.1, 0.22 + g * 0.62, 0.012 + g * 0.05], tipo: 4, soma: 0.12, de: 0.62 + R() * 0.2, ate: 0.10, dura: 0.42 + R() * 0.34, alfa: 0.85, giro: (R() - 0.5) * 2 }); } }
     // goleiros
     if (this.tHumor > 0) { this.tHumor -= dt; if (this.tHumor <= 0) for (const v of this.goleiros) v.humor = 0; }
     for (const v of this.goleiros) { const e = v.e; animaGoleiro(v, e, t, dt, v.g.time === 0 ? -1 : 1, e.mergulho > 0.4 ? 0 : v.humor); E.luzEm(e.x, limita(e.z, -E.est.L + 2, E.est.L - 2), this.lum); v.mat.userData.u.uSol.value = this.lum.sol; dec.poe(0, e.x + e.lado * e.mergulho * 1.2, e.z, 0, 1.5 + e.mergulho * 1.6, 1.4, [0, 0, 0], 0.5); }
@@ -160,5 +162,5 @@ export class Vista {
     if (info.ima && this.b.viva && ops.dono >= 0 && ops.dono !== c.time) { const dx = this.b.x - s.x, dz = this.b.z - s.z, dist = Math.hypot(dx, dz); if (dist < 7.5 && dx * sx + dz * cz > 0 && R() < dt * 40) { const q = info.ima[R() < 0.5 ? 0 : 1], x = s.x + cz * q[0] + sx * q[2], z = s.z - sx * q[0] + cz * q[2], n = 5; for (let i = 1; i <= n; i++) { const f = i / n; this.fx.nova({ x: mix(x, this.b.x, f) + (R() - 0.5) * 0.5, y: mix(q[1], this.b.y, f) + (R() - 0.5) * 0.5, z: mix(z, this.b.z, f) + (R() - 0.5) * 0.5, cor: this.rgbTime[c.time].map(k2 => k2 * 2 + 0.8), tipo: 6, soma: 1, de: 0.13, ate: 0.03, dura: 0.10, alfa: 1 }); } } }
   }
 
-  descarta() { this.E.cena.remove(this.grupo); this.grupo.traverse(o => { if (o.material) o.material.dispose(); }); for (const o of [this.fx, this.marcas, this.dec, this.rastro, this.mira]) o.obj.geometry.dispose(); this.fx.obj.material.uniforms?.uTex?.value.dispose(); this.bola.geometry.dispose(); }
+  descarta() { this.E.cena.remove(this.grupo); this.grupo.traverse(o => { if (o.material) o.material.dispose(); }); for (const o of [this.fx, this.marcas, this.dec, this.rastro, this.mira]) o.obj.geometry.dispose(); this.bola.geometry.dispose(); }
 }

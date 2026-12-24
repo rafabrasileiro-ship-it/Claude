@@ -14,11 +14,11 @@ export class Motor {
     this.prefs = prefs; this.canvas = canvas;
     const r = this.r = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', stencil: false });
     r.toneMapping = THREE.ACESFilmicToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.info.autoReset = false;
-    this.E = null; this.soma = 0; this.conta = 0; this.calma = 0; this.nivel = this.inicial();
+    this.E = null; this.soma = 0; this.conta = 0; this.calma = 0; this.folga = 0; this.teste = 0; this.nivel = this.inicial();
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.perdido = true; }); canvas.addEventListener('webglcontextrestored', () => location.reload());
   }
 
-  inicial() { const q = this.prefs.qualidade; return q === 'alta' ? 0 : q === 'leve' ? 4 : Math.min(5, Math.max(movel ? 1 : 0, this.prefs.nivel || 0)); }
+  inicial() { const q = this.prefs.qualidade; return q === 'alta' ? 0 : q === 'leve' ? 4 : Math.min(5, Math.max(movel ? 1 : 0, (this.prefs.nivel || 0) - 1)); }      // a cada abertura tenta um nível acima do que ficou da última vez
   get leve() { return this.nivel >= 3; }
   async modelos() { const [carros, goleiros] = await Promise.all([carregaGlb('modelos/carros.glb'), carregaGlb('modelos/goleiros.glb')]); return { carros, goleiros }; }
 
@@ -41,10 +41,12 @@ export class Motor {
   tela() { const w = innerWidth, h = innerHeight; this.r.setSize(w, h, false); this.w = w; this.h = h; }
   zera() { this.soma = this.conta = 0; this.calma = 1.5; }
 
-  /** Média do tempo entre quadros; se o aparelho não acompanha, baixa um nível. */
+  /** Média do tempo entre quadros: se o aparelho não acompanha, baixa um nível; se sobra folga no celular, experimenta a imagem mais nítida uma vez. */
   mede(dt) {
     if (this.prefs.qualidade !== 'auto' || document.hidden) return; if (this.calma > 0) { this.calma -= dt; return; } if (dt > 0.25) return;
     this.soma += dt; if (++this.conta < 50) return; const m = this.soma / this.conta; this.soma = this.conta = 0;
+    if (this.teste) { const caiu = m > this.teste; this.teste = --this.voltas > 0 && !caiu ? this.teste : 0; if (caiu) { this.nivel = 1; this.aplica(); this.calma = 1.2; } return; }
+    if (movel && this.nivel === 1 && !this.tentou && m < 1 / 57) { if (++this.folga > 3) { this.tentou = true; this.teste = m < 1 / 75 ? m * 1.12 : 1 / 55; this.voltas = 6; this.nivel = 0; this.aplica(); this.calma = 1.2; } return; } this.folga = 0;
     if (m > 1 / 48 && this.nivel < NIVEIS.length - 1) { this.nivel += m > 1 / 30 ? 2 : 1; this.nivel = Math.min(this.nivel, NIVEIS.length - 1); this.prefs.nivel = this.nivel; this.aplica(); this.calma = 1.2; this.aoMudar && this.aoMudar(); }
   }
 

@@ -5,7 +5,9 @@ const FIM = '\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n
 const cor = c => { const k = new THREE.Color(c); return [k.r, k.g, k.b]; };
 
 /** Desenhos das partículas, feitos uma vez num canvas: 0 fumaça, 1 faísca, 2 confete, 3 estrela, 4 chama, 5 floco, 6 bolinha, 7 aro. */
+let unico = null;
 function atlas() {
+  if (unico) return unico;
   const T = 128, cv = document.createElement('canvas'); cv.width = T * 4; cv.height = T * 2;
   const g = cv.getContext('2d'), em = (i, f) => { g.save(); g.beginPath(); g.rect(i % 4 * T, (i >> 2) * T, T, T); g.clip(); g.translate((i % 4 + 0.5) * T, ((i >> 2) + 0.5) * T); f(); g.restore(); };
   const rad = (x, y, r, a, b = 0) => { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, `rgba(255,255,255,${a})`); q.addColorStop(0.45, `rgba(255,255,255,${a * 0.62})`); q.addColorStop(1, `rgba(255,255,255,${b})`); g.fillStyle = q; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
@@ -17,7 +19,7 @@ function atlas() {
   em(5, () => { g.strokeStyle = '#fff'; g.lineWidth = 7; g.lineCap = 'round'; for (let i = 0; i < 6; i++) { g.save(); g.rotate(i * Math.PI / 3); g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -46); g.moveTo(-11, -38); g.lineTo(0, -26); g.lineTo(11, -38); g.stroke(); g.restore(); } });
   em(6, () => rad(0, 0, 56, 1));
   em(7, () => { g.strokeStyle = '#fff'; g.lineWidth = 9; g.beginPath(); g.arc(0, 0, 50, 0, 7); g.stroke(); });
-  const t = new THREE.CanvasTexture(cv); t.generateMipmaps = true; return t;
+  const t = new THREE.CanvasTexture(cv); t.generateMipmaps = true; return unico = t;
 }
 
 /** Partículas: um único desenho para todas. `soma` = 1 brilha (fogo, faísca), 0 cobre (poeira, confete). */

@@ -1,6 +1,6 @@
 // Estádio em 3D: construção com luz pronta, chão com linhas e sombra dos carros, céu, placas, redes, placar e reflexos.
 import * as THREE from './lib/three.module.min.js';
-import { carregaGlb } from './glb.js';
+import { carregaGlb, limpa } from './glb.js';
 import { GOL } from './dados.js';
 import { VISUAL } from './visual.js';
 
@@ -309,6 +309,6 @@ export async function carregaEstadio(est, renderer, { cores = ['#1559e8', '#e528
     },
     bateRede(lado, x, y, z, f) { const r = redes[lado < 0 ? 0 : 1], q = r.material.uniforms; q.uBate.value.set(lado < 0 ? x : -x, y, -(Math.abs(z) - est.L), f); q.uTempo.value = 0; },
     atualiza(dt) { u.uT.value += dt; for (const r of redes) r.material.uniforms.uTempo.value += dt; },
-    descarta() { cena.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => m.dispose()); }); [det, piso, placas, foto, cubo, env].forEach(t => t && t.dispose()); sol.shadow.map && sol.shadow.map.dispose(); },
+    descarta() { limpa(cena); [det, piso, placas, foto, cubo, env].forEach(t => t && t.dispose()); sol.shadow.map && sol.shadow.map.dispose(); },
   };
 }

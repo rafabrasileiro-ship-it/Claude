@@ -35,7 +35,7 @@ export class Jogo {
   }
 
   desmonta() { if (this.vista) { this.vista.descarta(); this.vista = null; } this.estado = 'nada'; }
-  muda(e) { this.estado = e; this.t = 0; }
+  muda(e) { this.estado = e; this.t = 0; document.body.classList.toggle('cena', e !== 'jogo' && e !== 'replay'); }
   get rolando() { return this.estado !== 'nada' && !this.fundo; }
   pausa() { if (!this.rolando || this.pausado || this.estado === 'acabou') return; this.pausado = true; this.ctl.larga(); this.som.pausa(true); this.aoPausar(true); }
   continua() { if (!this.pausado) return; this.pausado = false; this.som.pausa(false); this.aoPausar(false); }
