@@ -65,6 +65,8 @@ final class CarGL {
         }
         return b.build();
     }
+    /** O pneu padrão sozinho, sem esticar. */
+    Gfx.Mesh whole(int t) { String rn = tyre(t, true); ByteBuffer g = raws.get(rn); if (g == null) raws.put(rn, g = Gfx.readAll(s.fs, rn + ".bin")); Gfx.Builder b = new Gfx.Builder(0f, 0f, 0f, 1.25f); wrap(b, g, 1f, .412f, .60f, 0f, 0, 0, false, false); return b.build(); }
     /** Um pneu padrão (raio 1, meia largura .412, aro .60) na medida da roda. Roda de aço: vira uma cinta com as garras, justa por fora do aro. */
     private static void wrap(Gfx.Builder b, ByteBuffer g, float r, float hw, float rr, float off, int node, int shade, boolean steel, boolean turn) {
         int nv = g.getInt(4), ni = g.getInt(8), o = 52 + 36 * g.getInt(12) + 32 * g.getInt(16) + 8 * g.getInt(20), v0 = b.verts; float sc = g.getFloat(24) / 32767f, sy = hw / .412f, d = turn ? -1f : 1f; if (steel) { rr = r * .97f; r *= 1.02f; } final float sr = (r - rr) / .40f;

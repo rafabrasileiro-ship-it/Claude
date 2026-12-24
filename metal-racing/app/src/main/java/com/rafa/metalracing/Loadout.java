@@ -8,13 +8,13 @@ final class Loadout {
     final int[] wlvl = new int[4];        // nível de cada arma equipada (0..4)
     static final int PACK = 15;
 
-    Loadout copy() {
-        Loadout l = new Loadout();
-        l.chassis = chassis;
-        System.arraycopy(part, 0, l.part, 0, 6);
-        System.arraycopy(weapon, 0, l.weapon, 0, 4);
-        System.arraycopy(wlvl, 0, l.wlvl, 0, 4);
-        return l;
+    Loadout copy() { Loadout l = new Loadout(); l.set(this); return l; }
+    /** Fica igual a o. */
+    void set(Loadout o) {
+        chassis = o.chassis;
+        System.arraycopy(o.part, 0, part, 0, 6);
+        System.arraycopy(o.weapon, 0, weapon, 0, 4);
+        System.arraycopy(o.wlvl, 0, wlvl, 0, 4);
     }
 
     Catalog.Chassis ch() { return Catalog.CHASSIS[chassis]; }

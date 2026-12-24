@@ -11,20 +11,22 @@ final class Bench implements Stage.Extra {
     private static final float[] EL = {(float) Math.toRadians(32.5), (float) Math.toRadians(13)};
     private static final String[] PLATE = {"bancada.tex", "lateral.tex"};
     /** Momentos da troca do motor, em segundos: gancho chega, novo entra, encaixe, partida e fim. */
-    private static final float T_HOOK = .45f, T_IN = 1.0f, T_FIT = 2.95f, T_RUN = 3.3f, T_END = 4.3f;
+    private static final float T_HOOK = .45f, T_IN = 1.0f, T_RUN = 3.3f;
+    /** Instante do encaixe e fim da troca, por categoria (motor, suspensão, pneus, freios, aerodinâmica, blindagem). */
+    private static final float[] FIT = {2.95f, 2.10f, 2.50f, 1.95f, 1.9f, 2.6f}, END = {4.3f, 3.0f, 3.35f, 2.85f, 2.8f, 3.4f};
 
     private final Garage g; private final Stage s; private final CarGL cg; private final Fx fx; private final int[] tex = new int[2];
 
     // o que a tela pede
     private Loadout want; private int wCat, wNext; private boolean asked; float wantX = .30f, wantY = .56f, wantB = .53f, zoom = 1f;
     // estado
-    private boolean on; private Loadout lo; private int cat, view; private int shown, disp = -1, old, neu; private float t = -1f, dk, open, openV, time, off, offV, rpm; boolean hold;   // hold: o dedo segura o giro
+    private boolean on; private Loadout lo; private int cat, view; private int shown, disp = -1, old, neu; private float t = -1f, dk, open, openV, time, off, offV, rpm, gone, lift; boolean hold;   // hold: o dedo segura o giro
     /** Claridade da imagem: some e volta na passagem entre a garagem e a bancada. */
     float veil = 1f;
     /** Onde estão na tela a peça instalada e a próxima (x, y em pixels, opacidade), para as etiquetas. */
     final float[] tagA = new float[3], tagB = new float[3];
 
-    private final CarGL.Vis vis = new CarGL.Vis(); private final Rig ra = new Rig(), rb = new Rig(), ha = new Rig();
+    private final CarGL.Vis vis = new CarGL.Vis(); /** O veículo como deve aparecer agora. */ private final Loadout me = new Loadout(); private final Rig ra = new Rig(), rb = new Rig(), ha = new Rig();
     private final float[] m = new float[12], p3 = new float[3], d3 = new float[3], home = new float[6], hang = new float[4], path = new float[15], st = new float[6];
     private float yaw, fz, frame, ppm;
 
@@ -35,16 +37,16 @@ final class Bench implements Stage.Extra {
     /** A tela atual é outra: a bancada se despede (fecha o capô) e volta a garagem. */
     void leave() { asked = false; }
     /** A troca está acontecendo. */
-    boolean busy() { return on && t >= 0f && t < T_END; }
+    boolean busy() { return on && t >= 0f && t < END[cat]; }
     boolean shown() { return on && veil > .5f; }
     /** Pula para o fim da troca. */
-    void skip() { if (busy()) { if (t < T_FIT) { last = t = T_FIT - .001f; rb.live = false; } else t = T_END; } }
+    void skip() { if (busy()) { if (t < FIT[cat]) { last = t = FIT[cat] - .001f; rb.live = false; } else t = END[cat]; } }
     void drag(float dx) { off = Math.max(-.6f, Math.min(.6f, off - dx * 5f / Math.max(1f, s.W))); offV = 0f; }
     /** Níveis da troca em andamento: a peça que sai e a que entra. */
     int leaving() { return old; }
     int coming() { return neu; }
     /** Categorias que já têm a cena pronta; as outras são instaladas na hora. */
-    static boolean knows(int cat) { return cat == Catalog.ENGINE; }
+    static boolean knows(int cat) { return cat <= Catalog.BRAKES; }
 
     // sons pedidos pela cena, tocados por quem tem o áudio
     private final int[] q = new int[8]; private int nq;
@@ -52,12 +54,16 @@ final class Bench implements Stage.Extra {
     int sound() { if (nq == 0) return -1; int r = q[0]; System.arraycopy(q, 1, q, 0, --nq); return r; }
 
     private static int viewOf(int cat) { return cat == Catalog.ENGINE ? 0 : 1; }
-    private static String mesh(int cat, int lvl) { return CarGL.engine(lvl, true); }
+    /** Malha da peça (null = é do próprio veículo). */
+    private static String mesh(int cat, int lvl) { return cat == Catalog.ENGINE ? CarGL.engine(lvl, true) : cat == Catalog.SUSP ? "s_" + lvl : cat == Catalog.BRAKES ? "f_" + lvl : cat == Catalog.TIRES && lvl > 0 ? CarGL.tyre(lvl, true) : null; }
+    private boolean got(int cat, int lvl) { String n = lvl < 0 ? null : mesh(cat, lvl); return n == null || g.ready(n); }
 
     // ------------------------------------------------------------------ entrada e saída
     private boolean ready(Loadout l, int c, int next) {
         if (!g.ready(CarGL.car(l.chassis, true)) || CarGL.lid(l.chassis) && !g.ready(CarGL.cap(l.chassis)) || CarGL.bare(l.chassis) && !g.ready(CarGL.engine(l.part[Catalog.ENGINE], true))) return false;
-        return g.ready(mesh(c, l.part[c])) && g.ready("o_gancho") && (next < 0 || g.ready(mesh(c, next)));
+        if (!got(c, l.part[c]) || !got(c, next) || !got(Catalog.TIRES, l.part[Catalog.TIRES])) return false;
+        if (c == Catalog.ENGINE) return g.ready("o_gancho");
+        return g.ready("o_banquinho") && g.ready("o_cavalete") && (c != Catalog.BRAKES || got(Catalog.SUSP, l.part[Catalog.SUSP]));
     }
     /** Avança a passagem entre as cenas; true = desenhar a bancada. */
     boolean turn(float dt) {
@@ -72,7 +78,7 @@ final class Bench implements Stage.Extra {
         enter(); return true;
     }
     private void enter() {
-        on = true; lo = want; cat = wCat; view = viewOf(cat); shown = lo.part[cat]; disp = wNext; dk = 0f; t = -1f; open = openV = 0f; off = offV = 0f; rpm = 0f; time = 0f; ra.live = rb.live = ha.live = false; vis.roll = vis.pitch = vis.heave = vis.vr = vis.vp = vis.vh = 0f; fx.clear();
+        on = true; lo = want; cat = wCat; view = viewOf(cat); shown = lo.part[cat]; disp = wNext; dk = 0f; t = -1f; open = openV = 0f; off = offV = 0f; rpm = 0f; time = 0f; gone = 0f; last = -1f; ra.live = rb.live = ha.live = false; vis.roll = vis.pitch = vis.heave = vis.vr = vis.vp = vis.vh = 0f; fx.clear();
         if (tex[view] == 0) tex[view] = Fx.tex2(s.fs, PLATE[view]);
         station();
     }
@@ -80,6 +86,7 @@ final class Bench implements Stage.Extra {
     private void shut(float dt) { if (openV > -1f) openV = -1f; openV -= 26f * dt; open += openV * dt; if (open <= 0f) { open = openV = 0f; snd(Race.SFX_SLAM); vis.vh -= .5f; } }
     /** Câmera da estação, gravada na malha do veículo: foco, giro e altura do quadro. */
     private void station() {
+        if (view == 1) { wheelStation(); return; }
         Gfx.Mesh c = cg.mesh(CarGL.lid(lo.chassis) ? CarGL.cap(lo.chassis) : CarGL.car(lo.chassis, true)); int a = c.anchor(22) * 7; float[] P = c.aPar;
         st[0] = P[a]; st[1] = P[a + 1]; st[2] = P[a + 2]; st[3] = P[a + 3]; st[4] = P[a + 5];
     }
@@ -89,16 +96,18 @@ final class Bench implements Stage.Extra {
         time += dt; lo = want.chassis == lo.chassis && asked ? want : lo;
         if (!hold) { offV += (-14f * off - 7f * offV) * dt; off += offV * dt; }
         yaw = st[3] + off; fz = st[2]; frame = st[4]; camera(); int now = lo.part[cat];
-        if (now != shown && t < 0f && veil > .5f) { old = shown; neu = now; if (disp != neu) { disp = neu; dk = 0f; } if (g.ready(mesh(cat, neu))) { t = 0f; shown = now; } }
-        if (t >= 0f) { t += dt; if (t >= T_END) { t = -1f; disp = -1; dk = 0f; rb.live = false; } }
+        if (now != shown && t < 0f && veil > .5f) { old = shown; neu = now; if (disp != neu) { disp = neu; dk = 0f; } if (got(cat, neu)) { t = 0f; last = -1f; shown = now; } }
+        if (t >= 0f) { t += dt; if (t >= END[cat]) { t = -1f; disp = -1; dk = 0f; rb.live = false; } }
         if (t < 0f && asked && now == shown) {   // a próxima peça chega pela direita; se o jogador escolher outra, esta sai antes
-            if (disp != wNext) { dk -= dt * 3.2f; if (dk <= 0f || disp < 0) { dk = 0f; if (wNext < 0) disp = -1; else if (g.ready(mesh(cat, wNext))) { disp = wNext; rb.live = false; } } } else if (disp >= 0 && open > .55f) dk = Math.min(1f, dk + dt * 1.5f);
+            if (disp != wNext) { dk -= dt * 3.2f; if (dk <= 0f || disp < 0) { dk = 0f; if (wNext < 0) disp = -1; else if (got(cat, wNext)) { disp = wNext; rb.live = false; } } } else if (disp >= 0 && (view == 1 ? !off() || gone > .4f : open > .55f)) dk = Math.min(1f, dk + dt * 1.5f);
         }
-        if (asked || open <= 0f) { if (veil > .55f && asked) { if (openV == 0f && open == 0f && CarGL.lid(lo.chassis)) snd(Race.SFX_HOOD); openV += ((1f - open) * 46f - openV * 9.5f) * dt; open += openV * dt; } }
+        if (view == 0 && (asked || open <= 0f)) { if (veil > .55f && asked) { if (openV == 0f && open == 0f && CarGL.lid(lo.chassis)) snd(Race.SFX_HOOD); openV += ((1f - open) * 46f - openV * 9.5f) * dt; open += openV * dt; } }
         vis.vr += (-260f * vis.roll - 11f * vis.vr) * dt; vis.roll += vis.vr * dt; vis.vp += (-260f * vis.pitch - 11f * vis.vp) * dt; vis.pitch += vis.vp * dt; vis.vh += (-240f * vis.heave - 13f * vis.vh) * dt; vis.heave += vis.vh * dt;
         fx.update(dt); s.begin(time); s.exposure = 1f; s.fade = veil; tagA[2] = tagB[2] = 0f;
-        car(); engine(dt, ticks);
-        s.light(.2f, .9f, fz * K + 2.0f, 4.4f, 3.4f, 3.15f, 2.7f); s.light(hang[0], 1.6f, hang[2] + 1.4f, 3.6f, 2.0f, 1.85f, 1.6f); s.light(-3.2f, -1.4f, 3.2f, 5f, 1.1f, .42f, .12f);
+        if (view == 1) wheels(dt); else {
+            me.set(lo); car(); engine(dt, ticks);
+            s.light(.2f, .9f, fz * K + 2.0f, 4.4f, 3.4f, 3.15f, 2.7f); s.light(hang[0], 1.6f, hang[2] + 1.4f, 3.6f, 2.0f, 1.85f, 1.6f); s.light(-3.2f, -1.4f, 3.2f, 5f, 1.1f, .42f, .12f);
+        }
         s.render(this, Garage.BLACK, out);
     }
 
@@ -114,9 +123,9 @@ final class Bench implements Stage.Extra {
     }
 
     private void car() {
-        cg.axes(yaw); cg.O[0] = -(cg.T[0] * st[0] + cg.N[0] * st[1]) * K; cg.O[1] = -(cg.T[1] * st[0] + cg.N[1] * st[1]) * K; cg.O[2] = 0f;
+        cg.axes(yaw); lift = Math.max(0f, lift); cg.O[0] = -(cg.T[0] * st[0] + cg.N[0] * st[1]) * K; cg.O[1] = -(cg.T[1] * st[0] + cg.N[1] * st[1]) * K; cg.O[2] = 0f; if (lift > 0f) raise();
         cg.steer = 0f; cg.dist = 0f; cg.spinA = 0f; cg.heat = cg.soot = 0f; cg.wear = .16f; cg.dirt = .05f; cg.time = time; cg.slotColor = g.slot; cg.hi = true; cg.shadow = true; cg.nitro = 0f; cg.brake = .35f; cg.head = 1f; cg.recoil = 0f; cg.blink = cg.emp = false;
-        cg.hood = Math.max(0f, open); cg.engine = false; cg.add(lo, vis); cg.engine = true; cg.hood = 0f;
+        cg.hood = Math.max(0f, open); cg.engine = view == 1; cg.add(me, vis); cg.engine = true; cg.hood = 0f;
     }
 
     // ------------------------------------------------------------------ motor
@@ -188,7 +197,7 @@ final class Bench implements Stage.Extra {
     }
 
     /** O que acontece em instantes certos: talha, encaixe com faíscas, partida, tremor e fumaça. */
-    private float last = -1f;
+    private float last = -1f; private static final float T_FIT = FIT[0];
     private boolean hit(float at) { return t >= at && last < at; }
     private void moments(Gfx.Mesh c, float hx, float hy, float hz, float dt, int ticks) {
         if (t < 0f) { last = -1f; rpm = Math.max(0f, rpm - dt * 26f); if (rpm > 0f && t < 0f) tremble(ticks); return; }
@@ -209,6 +218,113 @@ final class Bench implements Stage.Extra {
         for (int i = 0; i < n; i++) { double a = fx.r() * 6.2832; float v = 1.5f + 4.5f * fx.r(); int j = fx.emit(Fx.STREAK, x + .35f * (float) Math.cos(a), y + .35f * (float) Math.sin(a), z, v * (float) Math.cos(a), v * (float) Math.sin(a), 1f + 3.5f * fx.r(), .25f + .35f * fx.r(), .016f, .008f, fx.r() < .4f ? 0xFFFFF0C0 : 0xFFFFA030); fx.grav[j] = 12f; fx.drag[j] = 1f; fx.floor[j] = .02f; }
         fx.emit(Fx.GLOW, x, y, z + .2f, 0f, 0f, 0f, .16f, .8f, 1.5f, 0x90FFC070);
     }
+
+    // ------------------------------------------------------------------ rodas: pneus, freios e suspensão
+    private int wa, wn; private float wr, whw, wrr, dist; private boolean pod;   // roda em destaque: encaixe, nó, raio, meia largura e aro (medidas do modelo); pod = veículo sem rodas
+    private final float[] hub = new float[12], w = new float[12], F = new float[3], sx = new float[3], jack = new float[4];
+    /** Nesta estação a roda sai do veículo. */
+    private boolean off() { return !pod && (cat == Catalog.BRAKES || cat == Catalog.SUSP); }
+
+    private void wheelStation() {
+        Gfx.Mesh c = cg.mesh(CarGL.car(lo.chassis, true)); wa = CarGL.shownWheel(c); pod = wa < 0; float x, y, z;
+        if (pod) { wn = 0; wr = .40f; whw = .14f; wrr = .26f; x = 1.18f; y = .74f; z = .66f; } else { int o = wa * 7; wn = (int) c.aPar[o]; wr = c.aPar[o + 1]; whw = c.aPar[o + 2]; wrr = Math.min(c.aPar[o + 3], wr * .72f); x = c.nPar[wn * 8]; y = c.nPar[wn * 8 + 1]; z = c.nPar[wn * 8 + 2]; }
+        boolean tyre = cat == Catalog.TIRES, susp = cat == Catalog.SUSP; lift = pod ? 0f : wr * (tyre ? .10f : .26f); st[0] = x; st[1] = y; st[2] = z + lift * .5f + (susp ? .16f : .04f) * wr; st[3] = .46f; st[4] = wr * (tyre ? 5.5f : susp ? 4.5f : 4.1f);
+        // eixo de apoio da inclinação: o mais distante da roda levantada
+        float far = 0f, fr = wr; if (!pod) for (int i = 0; i < c.nAnch; i++) if (c.aType[i] == CarGL.A_WHEEL) { int k = (int) c.aPar[i * 7]; if (Math.abs(c.nPar[k * 8] - x) > Math.abs(far - x) || far == 0f) { far = c.nPar[k * 8]; fr = c.nPar[k * 8 + 2]; } }
+        axX = far; axZ = fr; int j = c.anchor(CarGL.A_JACK) * 7; if (j >= 0) { jack[0] = c.aPar[j]; jack[1] = c.aPar[j + 1]; jack[2] = c.aPar[j + 2]; }
+    }
+    private float axX, axZ;
+    /** Veículo erguido: gira em torno do eixo de apoio até a roda em destaque subir lift. */
+    private void raise() {
+        float p = lift / Math.max(.6f, Math.abs(st[0] - axX)) * (st[0] > axX ? 1f : -1f), c = (float) Math.cos(p), q = (float) Math.sin(p), a = cg.T[0], b = cg.T[1];
+        cg.T[0] = a * c; cg.T[1] = b * c; cg.T[2] = q; cg.U[0] = -a * q; cg.U[1] = -b * q; cg.U[2] = c;
+        cg.O[0] += K * ((a - cg.T[0]) * axX - cg.U[0] * axZ); cg.O[1] += K * ((b - cg.T[1]) * axX - cg.U[1] * axZ); cg.O[2] += K * (-cg.T[2] * axX + (1f - cg.U[2]) * axZ);
+    }
+    /** Peça solta: centro (x, y, z), direção a, inclinação l (positiva: o alto vai para o veículo), giro r no próprio eixo e escala k; turn = a face de fora da malha olha para −y. */
+    private static void loose(float x, float y, float z, float a, float l, float r, float k, boolean turn, float[] o) {
+        float c = (float) Math.cos(a), q = (float) Math.sin(a), cl = (float) Math.cos(l), sl = (float) Math.sin(l), c1 = (float) Math.cos(r), s1 = (float) Math.sin(r), d = (turn ? -1f : 1f) * k;
+        CarGL.set(o, (c * c1 - q * sl * s1) * d, -q * cl * d, (c * s1 + q * sl * c1) * k, x, (q * c1 + c * sl * s1) * d, c * cl * d, (q * s1 - c * sl * c1) * k, y, -cl * s1 * k, sl * d, cl * c1 * k, z);
+    }
+    /** Ponto no chão a s metros à frente da linha da roda e a n metros para fora do meio dela. */
+    private void spot(float s1, float n, float[] o) { o[0] = hub[3] + cg.T[0] * s1 + cg.N[0] * n; o[1] = hub[7] + cg.T[1] * s1 + cg.N[1] * n; }
+    /** Distância à frente da roda em que uma peça aparece no lugar que a tela reservou para a próxima. */
+    private float reach(float n, float z) {
+        float lo1 = 0f, hi1 = 14f; for (int i = 0; i < 14; i++) { float m1 = (lo1 + hi1) * .5f; spot(m1, n, F); s.project(F[0], F[1], z, p3); if (p3[0] < wantB * s.W) lo1 = m1; else hi1 = m1; } return lo1;
+    }
+    private void put(String n, float[] at, boolean dirt) { put(n, at, dirt, true); }
+    /** all = também o grupo 1 (o cubo da suspensão, que o disco cobre). */
+    private void put(String n, float[] at, boolean dirt, boolean all) { Gfx.Mesh q = cg.mesh(n); Stage.Item i = cg.motor(q, lo.ch(), at, all); i.br = 0f; i.dirt = dirt ? .10f : .03f; }
+
+    private void wheels(float dt) {
+        final float fit = FIT[cat], end = END[cat], kr = K * wr; final boolean tyre = cat == Catalog.TIRES, swap = t >= 0f && t < fit; int in = swap ? old : shown; Gfx.Mesh c = cg.mesh(CarGL.car(lo.chassis, true)); boolean loose = off();
+        if (veil > .55f && asked) { if (loose && gone == 0f) { snd(Race.SFX_REPAIR); dust = false; } gone = Math.min(1f, gone + dt / 1.15f); }
+        me.set(lo); if (swap) me.part[cat] = old; cg.noWheel = !pod && (loose && gone > .12f || tyre && swap && t > .30f); car(); cg.noWheel = false;
+        if (pod) { cg.point(st[0], st[1], .66f, hub3); System.arraycopy(cg.bodyM(), 0, hub, 0, 12); hub[3] = hub3[0]; hub[7] = hub3[1]; hub[11] = hub3[2]; } else cg.rest(c, wn, hub);
+        final float hx = hub[3], hy = hub[7], hz = hub[11], front = K * (2.05f * whw + .05f), a0 = yaw;
+        s.light(hx + cg.N[0] * 1.9f - .5f, hy + cg.N[1] * 1.9f, hz + 1.5f, 3.4f, 3.6f, 3.3f, 2.9f); s.light(hx + cg.N[0] * 1.1f, hy + cg.N[1] * 1.1f, hz + .15f, 1.5f, 1.5f, 1.4f, 1.25f); s.light(-3.2f, -1.4f, 3.2f, 5f, 1.1f, .42f, .12f);
+        // cavalete
+        if (lift > 0f) { cg.ground(jack[0], jack[1], jack[2], p3); Stage.Item i = s.add(cg.mesh("o_cavalete")); i.place(0, p3[0], p3[1], 0f, yaw, Math.max(.2f, p3[2])); i.wear = .3f; i.dirt = .1f; }
+        dist = reach(tyre ? front : front * 1.15f, hz); if (tyre) tyres(dt, hx, hy, hz, kr, front, a0, swap, in); else corner(dt, hx, hy, hz, kr, front, a0, swap, in, c);
+        if (t >= 0f) {
+            if (hit(.02f)) snd(Race.SFX_REPAIR); if (hit(fit)) { snd(tyre ? Race.SFX_WHEEL : Race.SFX_FIT); vis.vr -= .35f; vis.vh += .25f; shower(hx, hy, hz, kr, 30); } if (hit(fit + .10f)) snd(Race.SFX_REPAIR); if (tyre && hit(fit + .42f)) snd(Race.SFX_REPAIR);
+            if (t < .28f || t > fit + .1f && t < fit + .7f) if (fx.r() < dt * 40f) shower(hx, hy, hz, kr, 1); last = t;
+        } else last = -1f;
+    }
+    private final float[] hub3 = new float[3]; private boolean dust;
+    /** Faíscas saindo do cubo para fora do veículo. */
+    private void shower(float x, float y, float z, float kr, int n) {
+        for (int i = 0; i < n; i++) { double a = fx.r() * 6.2832; float v = 1f + 3.6f * fx.r(), r = kr * .34f, ca = (float) Math.cos(a), sa = (float) Math.sin(a), o = 1f + 2.6f * fx.r(); int j = fx.emit(Fx.STREAK, x + cg.T[0] * ca * r + cg.N[0] * K * whw * .6f, y + cg.T[1] * ca * r + cg.N[1] * K * whw * .6f, z + sa * r, cg.T[0] * ca * v + cg.N[0] * o, cg.T[1] * ca * v + cg.N[1] * o, sa * v + .8f, .22f + .35f * fx.r(), .014f, .007f, fx.r() < .4f ? 0xFFFFF0C0 : 0xFFFFA030); fx.grav[j] = 12f; fx.drag[j] = 1f; fx.floor[j] = .02f; }
+        if (n > 5) fx.emit(Fx.GLOW, x + cg.N[0] * K * whw, y + cg.N[1] * K * whw, z, 0f, 0f, 0f, .16f, .6f, 1.2f, 0x90FFC070);
+    }
+    private void puff(float x, float y, int n) { for (int i = 0; i < n; i++) { int j = fx.emit(Fx.SMOKE, x + fx.rr() * .25f, y + fx.rr() * .2f, .06f, fx.rr() * .9f, fx.rr() * .6f, .15f + fx.r() * .25f, .5f + fx.r() * .4f, .10f, .42f, 0x2A6A625A); fx.drag[j] = 2.6f; fx.vr[j] = fx.rr(); } }
+    /** Altura do meio de uma roda que cai de z0 até o chão (z1) e quica uma vez; u = segundos depois de soltar. */
+    private static float fall(float z0, float z1, float u) { if (u <= 0f) return z0; float g1 = 11f, h = Math.max(0f, z0 - z1), t0 = (float) Math.sqrt(2f * h / g1); if (u < t0) return z0 - .5f * g1 * u * u; float v = .32f * g1 * t0, q = u - t0, z = v * q - .5f * g1 * q * q; return z1 + Math.max(0f, z); }
+    private static float fallTime(float z0, float z1) { return (float) Math.sqrt(2f * Math.max(0f, z0 - z1) / 11f); }
+
+    /** Pneus: a roda velha sai, cai e vai embora rolando; a nova vem rolando da direita, sobe e encaixa. */
+    private void tyres(float dt, float hx, float hy, float hz, float kr, float front, float a0, boolean swap, int in) {
+        final float fit = FIT[cat], o0 = .28f, o1 = .55f; float grow = 1.035f, zr = kr * (in > 0 ? grow : 1f), zn = kr * (disp > 0 ? grow : 1f);
+        if (swap && t > .30f && !pod) {   // a velha
+            float u = ease((t - o0) / (o1 - o0)), q = t - o1, roll = Math.max(0f, q - fallTime(hz, zr) * .8f), s1 = -.5f * 9.5f * roll * roll; if (hit(o1 + fallTime(hz, zr))) { snd(Race.SFX_WHEEL); spot(0f, front, F); puff(F[0], F[1], 7); }
+            spot(s1, front * u, F); loose(F[0], F[1], fall(hz, zr, q), a0 + .10f * Math.min(1f, roll * 1.5f), 0f, s1 / zr, K, false, w); if (s1 > -9f) cg.wheel(lo, old, w);
+        }
+        if (disp >= 0 && (t < 0f || t < fit)) {   // a nova: espera de pé, meio virada para o jogador
+            float s1 = dist + (1f - ease(dk)) * 7f, a, n = front, z = zn, face = (.30f + .16f * (float) Math.sin(time * .8f)); if (pod) { s1 = dist + (1f - ease(dk)) * 7f; }
+            float go = .95f, at = 1.85f, up = 2.10f; if (t >= go) { float u = ease((t - go) / (at - go)); s1 *= 1f - u; face *= Math.max(0f, 1f - u * 2.2f); }
+            if (t >= at) { float u = ease((t - at) / (up - at)); z = zn + (hz - zn) * u; n = front * (1f - ease((t - up) / (fit - up))); }
+            spot(s1, n, F); a = a0 - face; loose(F[0], F[1], z, a, 0f, s1 / zn, K, false, w); if (pod) podTyre(F[0], F[1], z, a, s1 / zn, disp); else cg.wheel(lo, disp, w);
+            if (t < 0f) { s.project(F[0], F[1], z, p3); tagB[0] = p3[0]; tagB[1] = p3[1] + p3[2] * zn; tagB[2] = ease(dk * 1.4f - .4f) * veil; }
+        }
+        s.project(hx + cg.N[0] * K * whw, hy + cg.N[1] * K * whw, hz, p3); tagA[0] = p3[0]; tagA[1] = p3[1]; tagA[2] = t < 0f ? veil : 0f;
+    }
+    /** Veículo sem rodas: o pneu padrão inteiro representa a peça. */
+    private void podTyre(float x, float y, float z, float a, float r, int tp) { if (tp <= 0) return; String n = "x_" + tp; if (!cg.has(n)) cg.put(n, cg.whole(tp)); loose(x, y, z, a, 0f, r, K * wr, true, w); Stage.Item i = s.add(cg.mesh(n)); i.node(0, w[0], w[1], w[2], w[3], w[4], w[5], w[6], w[7], w[8], w[9], w[10], w[11]); }
+
+    /** Freio e suspensão: com a roda encostada ao lado, a peça velha é solta e jogada para fora; a nova sai do banquinho e entra no cubo. */
+    private void corner(float dt, float hx, float hy, float hz, float kr, float front, float a0, boolean swap, int in, Gfx.Mesh c) {
+        final float fit = FIT[cat]; final boolean susp = cat == Catalog.SUSP; float k = susp ? kr : K * wrr;
+        if (!pod && gone > .12f) {   // a roda sai, cai e encosta na lataria, à esquerda
+            float e = gone * 1.15f, u = ease((e - .10f) / .30f), q = e - .40f, zr = kr * (lo.part[Catalog.TIRES] > 0 ? 1.035f : 1f), f = fallTime(hz, zr), roll = ease((q - f * .9f) / .55f), s1 = -2.18f * kr * roll, l = .20f * roll; if (q > f && !dust) { dust = true; snd(Race.SFX_WHEEL); spot(0f, front, F); puff(F[0], F[1], 6); }
+            spot(s1, front * u * (1f + .10f * roll), F); loose(F[0], F[1], fall(hz, zr, q) * (float) Math.cos(l), a0, l, s1 / zr, K, false, w); cg.wheel(me, me.part[Catalog.TIRES], w);
+        }
+        boolean open1 = !pod && gone > .12f;
+        // no cubo: o conjunto atual (a estação dos freios mostra também a suspensão, por trás do disco)
+        if (open1) { if (!susp) at(hub, kr, "s_" + me.part[Catalog.SUSP], false); if (!swap || t < .30f) at(hub, k, mesh(cat, in), true); }
+        if (swap && t >= .30f) {   // a velha: sai de frente, cai no chão e escorrega para longe
+            float u = ease((t - .30f) / .32f), q = Math.max(0f, t - .62f), x1 = -(1.1f * q + 4.2f * q * q), low = susp ? .30f * k : .16f * k, z = fall(hz, low, q), l = susp ? -.5f * u - Math.min(1f, q * 3f) * 1.05f : -Math.min(1f, q * 2.6f) * 1.35f; if (hit(.62f + fallTime(hz, low))) { snd(Race.SFX_FIT); spot(x1, front, F); puff(F[0], F[1], 4); }
+            spot(x1, front * 1.05f * u + 1.5f * kr * Math.min(1f, q * 3f), F); loose(F[0], F[1], z, a0 + q * 1.5f, l, 0f, k, true, w); if (x1 > -8f && (!pod || u > .2f)) put(mesh(cat, old), w, true);
+        }
+        if (disp >= 0 && (t < 0f || t < fit)) {   // a próxima, sobre o banquinho
+            float in1 = (1f - ease(dk)) * 6f, bk = kr * .95f, n = front * 1.15f, seat = .55f * bk, rest = seat + (susp ? .37f * k : .88f * k), go = .55f, u = t < go ? 0f : ease((t - go) / (fit - go)); spot(dist + in1, n, F); float bx = F[0], by = F[1], spin = time * .7f; Stage.Item i = s.add(cg.mesh("o_banquinho")); i.place(0, bx, by, 0f, a0 + .4f, bk); i.dirt = .06f; i.wear = .2f;
+            float px = bx, py = by, pz = rest, a = a0 - .42f + .50f * (float) Math.sin(spin), l = 0f;
+            if (t >= go) { spot(0f, front * (susp ? 1.5f : 1.25f), sx); way(0, bx, by, rest); way(1, (bx + sx[0]) * .5f, (by + sx[1]) * .5f, Math.max(rest, hz) + .42f * kr); way(2, sx[0], sx[1], hz - (susp ? .10f * kr : 0f)); way(3, hx, hy, hz); along(4, u, p3); px = p3[0]; py = p3[1]; pz = p3[2]; float e = Math.max(0f, 1f - u * 1.6f); a = a0 + (a - a0) * e; if (susp) l = -.62f * ease(Math.min(1f, u * 3f)) * ease((1f - u) * 3.2f); }
+            loose(px, py, pz, a, l, 0f, k, true, w); if (!pod || u < .96f) put(mesh(cat, disp), w, false);
+            if (t < 0f) { s.project(px, py, pz, p3); tagB[0] = p3[0]; tagB[1] = p3[1] + p3[2] * k * (susp ? .2f : .7f); tagB[2] = ease(dk * 1.4f - .4f) * veil; }
+        }
+        s.project(hx + cg.N[0] * K * whw * .4f, hy + cg.N[1] * K * whw * .4f, hz + (susp ? .75f * kr : 0f), p3); tagA[0] = p3[0]; tagA[1] = p3[1]; tagA[2] = t < 0f && (open1 || pod) ? veil : 0f;
+    }
+    /** Peça n no cubo de matriz h (escala da carroceria), com a escala k e a face para fora. */
+    private void at(float[] h, float k, String n, boolean all) { float q = k / K; for (int r = 0; r < 12; r += 4) { w[r] = -h[r] * q; w[r + 1] = -h[r + 1] * q; w[r + 2] = h[r + 2] * q; w[r + 3] = h[r + 3]; } put(n, w, false, all); }
 
     // ------------------------------------------------------------------ cenário
     @Override public void back(Stage st) {

@@ -103,11 +103,11 @@ def disco(M, r0, r1, y0, y1, mat, seg=52): M.lathe([(y0, r0), (y0, r1 - .008), (
 A0 = math.radians(200)            # pinça: atrás e um pouco abaixo do cubo, à esquerda de quem olha o lado de fora
 
 def f0(M):
-    cubo(M, 'rust'); disco(M, .34, .66, -.030, .025, 'iron'); M.lathe([(.026, .62), (.0275, .62), (.0275, .42), (.026, .42)][::-1], (0, 0, 0), AX, 'steel', 48, ang=30, wear=1)
+    cubo(M, 'rust'); disco(M, .34, .66, -.030, .025, 'iron'); M.lathe([(.026, .62), (.0275, .62), (.0275, .42), (.026, .42)][::-1], (0, 0, 0), AX, 'chrome', 48, ang=30, wear=1)
     arco(M, .42, .74, -.115, .115, A0 - .30, A0 + .30, 'rust'); M.lathe([(0, .10), (.05, .095), (.06, .07), (.06, .001)], pol(.57, A0, .11), (0, 1, 0), 'iron', 18); [M.bolt(pol(.68, A0 + d, .115), (0, 1, 0), .030, .03, 'iron') for d in (-.22, .22)]
     M.tube([pol(.60, A0, -.11), pol(.55, A0 - .2, -.35), pol(.40, A0 - .3, -.60)], .022, 'gasket', 8, 5)
 def f1(M):
-    cubo(M, 'iron', .39); [disco(M, .36, .75, y - .014, y + .014, 'steel') for y in (.034, -.034)]; [M.box(pol(.60, 2 * pi * i / 36), (.27, .045, .016), 'iron', 0, r=(0, -2 * pi * i / 36, 0)) for i in range(36)]
+    cubo(M, 'iron', .39); [disco(M, .36, .75, y - .014, y + .014, 'chrome') for y in (.034, -.034)]; [M.box(pol(.60, 2 * pi * i / 36), (.27, .045, .016), 'iron', 0, r=(0, -2 * pi * i / 36, 0)) for i in range(36)]
     M.lathe([(-.02, .40), (.10, .385)], (0, 0, 0), AX, 'iron', 32); [M.box(pol(.60, 2 * pi * i / 8 + .2, .0485), (.24, .002, .018), 'gasket', 0, r=(0, -2 * pi * i / 8 - .5, 0)) for i in range(8)]
     arco(M, .46, .83, -.140, .140, A0 - .36, A0 + .36, 'steel', 12, .04); arco(M, .56, .76, .135, .165, A0 - .24, A0 + .24, 'iron', 8, .02); [M.bolt(pol(.77, A0 + d, .14), (0, 1, 0), .032, .035, 'chrome') for d in (-.29, .29)]
     M.tube([pol(.70, A0, -.13), pol(.62, A0 - .2, -.38), pol(.45, A0 - .3, -.62)], .024, 'black', 8, 5)
@@ -125,7 +125,7 @@ def pinca(M, mat, r0, r1, l, pistoes, friso):
     for i in range(pistoes): a = A0 + l * (.72 * (2 * (i + .5) / pistoes - 1)); M.lathe([(0, .098), (.020, .094), (.032, .070), (.032, .001)], pol((r0 + r1) / 2 - .01, a, .178), (0, 1, 0), mat, 20, ang=35); M.cyl(pol((r0 + r1) / 2 - .01, a, .205), pol((r0 + r1) / 2 - .01, a, .216), .030, friso, seg=6)
     [M.bolt(pol(r1 - .05, A0 + d * l, .185), (0, 1, 0), .026, .025, 'chrome') for d in (-.9, -.45, .45, .9)]; arco(M, r0 + .025, r0 + .055, .184, .192, A0 - l * .8, A0 + l * .8, friso, 12, .003)
     M.tube([pol(r0 + .10, A0 + l * .85, .20), pol(r0 - .02, A0 + l * 1.06, .10), pol(r0 - .02, A0 + l * 1.06, -.10), pol(r0 + .10, A0 + l * .85, -.20)], .013, 'steel', 8, 5); M.tube([pol(.70, A0, -.18), pol(.60, A0 - .2, -.42), pol(.45, A0 - .3, -.65)], .024, friso, 8, 6)
-def f2(M): cubo(M, 'steel', .39); furado(M, .43, .80, 'steel', 'black', 10, 'steel'); pinca(M, 'red', .47, .86, .46, 2, 'white')
+def f2(M): cubo(M, 'steel', .39); furado(M, .43, .80, 'chrome', 'black', 10, 'steel'); pinca(M, 'red', .47, .86, .46, 2, 'white')
 def f3(M):
     cubo(M, 'black', .40); furado(M, .45, .83, 'gun', 'black', 12, 'brass'); pinca(M, 'blue', .47, .89, .56, 3, 'brass')
     M.lathe([(-.12, .30), (-.12, .44), (-.075, .44), (-.075, .30)], (0, 0, 0), AX, 'steel', 44, ang=30); [M.box(pol(.455, 2 * pi * i / 44, -.0975), (.040, .044, .030), 'chrome', 0, r=(0, -2 * pi * i / 44, 0)) for i in range(44)]      # coroa dentada do sensor
@@ -145,7 +145,7 @@ def haste(M, a, b, perfil, seg=20):
 def manga(M, mat='iron', braco='iron', tubo=.045):
     """Manga de eixo, cubo com prisioneiros e braço inferior."""
     M.loft([[(-w, -.27, z), (w, -.27, z), (w * .9, -.12, z), (-w * .9, -.12, z)] for z, w in ((-.36, .07), (-.22, .15), (0, .19), (.20, .13), (.34, .06))], mat, ang=35)
-    M.lathe([(-.14, .001), (-.14, .20), (-.02, .22), (-.005, .30), (.055, .30), (.070, .28), (.070, .15), (.15, .13), (.165, .10), (.165, .001)], (0, 0, 0), AX, mat, 26, ang=32); [M.cyl(pol(.215, 2 * pi * i / 5 + pi / 2, .05), pol(.215, 2 * pi * i / 5 + pi / 2, .20), .021, 'steel', seg=8) for i in range(5)]
+    with M.group(1): M.lathe([(-.14, .001), (-.14, .20), (-.02, .22), (-.005, .30), (.055, .30), (.070, .28), (.070, .15), (.15, .13), (.165, .10), (.165, .001)], (0, 0, 0), AX, mat, 26, ang=32); [M.cyl(pol(.215, 2 * pi * i / 5 + pi / 2, .05), pol(.215, 2 * pi * i / 5 + pi / 2, .20), .021, 'steel', seg=8) for i in range(5)]
     for s in (1, -1): M.tube([(s * .03, -.20, -.33), (s * .22, -.55, -.30), (s * .40, -1.15, -.24)], tubo, braco, 10, 4)
     M.tube([(-.20, -.52, -.305), (.20, -.52, -.305)], tubo * .8, braco, 8, 2); M.ball((0, -.20, -.36), .065, 'steel', 14, 8); M.tube([(-.17, -.20, .02), (-.30, -.60, .02), (-.30, -1.15, .04)], .028, 'steel', 8, 4)      # barra de direção
 BX, TX = np.array([0, -.30, -.10]), np.array([0, -.40, 1.26])
