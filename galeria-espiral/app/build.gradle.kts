@@ -13,8 +13,8 @@ android {
         // BUCKET_DISPLAY_NAME (nome do álbum) só existe no MediaStore a partir do Android 10.
         minSdk = 29
         targetSdk = 35
-        versionCode = 8
-        versionName = "1.7"
+        versionCode = 9
+        versionName = "2.0"
     }
 
     buildTypes {
@@ -60,6 +60,9 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
     implementation("io.coil-kt:coil-compose:2.7.0")
     implementation("io.coil-kt:coil-video:2.7.0")
+    // Vídeo dentro do app.
+    implementation("androidx.media3:media3-exoplayer:1.5.1")
+    implementation("androidx.media3:media3-ui:1.5.1")
 
     // Testes de tela (Robolectric + Compose): renderizam as telas com fotos falsas.
     testImplementation("junit:junit:4.13.2")

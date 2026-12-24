@@ -3,6 +3,7 @@ package com.exemplo.galeriaespiral
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -49,6 +50,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import coil.request.ImageRequest
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.collectLatest
@@ -104,6 +106,9 @@ fun ZoomablePhoto(
         var tile by remember(media.id) { mutableStateOf<Tile?>(null) }
         var xf by remember(media.id) { mutableStateOf(ZoomXf()) }
         var animJob by remember(media.id) { mutableStateOf<Job?>(null) }
+        // Enquanto a foto grande carrega, mostra a miniatura já vista (sem piscar preto).
+        val placeholder = remember(media.id) { HeroBitmaps.get(media.id)?.asImageBitmap() }
+        val request = remember(media.uri) { ImageRequest.Builder(context).data(media.uri).crossfade(false).build() }
 
         val ratio = natural?.let { it.width.toFloat() / it.height } ?: media.aspectRatio
         val (fitW, fitH) = if (viewW > 0f && viewH > 0f) fitSize(viewW, viewH, ratio) else (0f to 0f)
@@ -235,8 +240,16 @@ fun ZoomablePhoto(
                         translationY = t.y
                     }
             ) {
+                if (natural == null && placeholder != null) {
+                    Image(
+                        bitmap = placeholder,
+                        contentDescription = null,
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                }
                 AsyncImage(
-                    model = media.uri,
+                    model = request,
                     contentDescription = media.name,
                     contentScale = ContentScale.Fit,
                     modifier = Modifier.fillMaxSize(),

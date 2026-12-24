@@ -21,7 +21,7 @@ import kotlinx.coroutines.withContext
 
 internal const val TEXTURE_PX = 320     // lado máximo da miniatura carregada
 
-internal class PhotoTexture(val shader: BitmapShader, val texs: FloatArray)
+internal class PhotoTexture(val shader: BitmapShader, val texs: FloatArray, val bitmap: Bitmap)
 
 /**
  * Carrega a miniatura de [media]. [aspect] é a proporção largura/altura da foto na tela (o recorte
@@ -55,6 +55,6 @@ internal suspend fun loadPhotoTexture(context: Context, media: MediaItem, aspect
                 texs[v + 1] = top + cropH * row
             }
         }
-        PhotoTexture(BitmapShader(bitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP), texs)
+        PhotoTexture(BitmapShader(bitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP), texs, bitmap)
     }
 }

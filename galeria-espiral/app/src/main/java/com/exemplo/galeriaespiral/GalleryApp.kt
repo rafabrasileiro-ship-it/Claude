@@ -2,7 +2,11 @@ package com.exemplo.galeriaespiral
 
 import android.content.Context
 import android.content.Intent
+import android.database.ContentObserver
 import android.net.Uri
+import android.os.Handler
+import android.os.Looper
+import android.provider.MediaStore
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -14,6 +18,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -27,6 +32,8 @@ import androidx.compose.material.icons.automirrored.filled.ViewList
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Cyclone
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Timeline
 import androidx.compose.material.icons.filled.Tornado
@@ -63,6 +70,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.key
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -73,6 +84,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
@@ -83,13 +95,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 
 // ==========================================
 // TELA PRINCIPAL
 // ==========================================
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun GalleryApp() {
     val context = LocalContext.current
@@ -130,17 +142,28 @@ fun GalleryApp() {
     LaunchedEffect(Unit) {
         if (!hasPermission) permissionLauncher.launch(mediaPermissions())
     }
-    // Recarrega ao voltar para o app (fotos novas, edições, mudança de permissão).
+    // Recarrega ao voltar para o app (fotos novas, edições, mudança de permissão)...
     LifecycleEventEffect(Lifecycle.Event.ON_START) {
         hasPermission = checkMediaPermission(context)
         reloadTick++
     }
+    // ...e também com o app aberto, assim que a biblioteca muda (foto nova, exclusão, download).
+    DisposableEffect(hasPermission) {
+        val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
+            override fun onChange(selfChange: Boolean) { reloadTick++ }
+        }
+        if (hasPermission) context.contentResolver.registerContentObserver(MediaStore.AUTHORITY_URI, true, observer)
+        onDispose { context.contentResolver.unregisterContentObserver(observer) }
+    }
     LaunchedEffect(hasPermission, reloadTick) {
         if (hasPermission) {
+            if (loaded) delay(300)          // várias mudanças seguidas viram uma recarga só
             mediaList = loadDeviceMedia(context)
             loaded = true
         }
     }
+
+    val actions = rememberGalleryActions(onChanged = { reloadTick++ })
 
     GalleryScreen(
         hasPermission = hasPermission,
@@ -150,7 +173,9 @@ fun GalleryApp() {
         onToggleFavorite = toggleFavorite,
         onRequestPermission = { permissionLauncher.launch(mediaPermissions()) },
         style = style,
-        onStyleChange = changeStyle
+        onStyleChange = changeStyle,
+        actions = actions,
+        mediaVersion = reloadTick
     )
 }
 
@@ -175,7 +200,9 @@ fun GalleryScreen(
     style: GalleryStyle = GalleryStyle.MODERN,
     onStyleChange: (GalleryStyle) -> Unit = {},
     initialAlbumPanel: Boolean = false,
-    initialSlideshow: Boolean = false
+    initialSlideshow: Boolean = false,
+    actions: GalleryActions = GalleryActions(),
+    mediaVersion: Int = 0
 ) {
     val context = LocalContext.current
     val tw = style == GalleryStyle.TOUCHWIZ
@@ -186,23 +213,66 @@ fun GalleryScreen(
     var albumLevel by rememberSaveable { mutableIntStateOf(initialAlbumLevel) }
     var selectedAlbumName by rememberSaveable { mutableStateOf(initialAlbumName) }
     var viewerId by rememberSaveable { mutableStateOf(initialViewerId) }
+    var viewerLastIndex by rememberSaveable { mutableIntStateOf(0) }
     var sidebarExpanded by rememberSaveable { mutableStateOf(initialSidebarExpanded) }
     var albumPanelOpen by rememberSaveable { mutableStateOf(initialAlbumPanel) }
     var tilt3d by rememberSaveable { mutableStateOf(true) }
     var slideshow by rememberSaveable { mutableStateOf(initialSlideshow) }
+    var trashOpen by rememberSaveable { mutableStateOf(false) }
 
-    val albums = remember(mediaList) {
-        mediaList.groupBy { it.bucketName }
+    // Álbuns: as pastas do aparelho e, se houver favoritas, o álbum "★ Favoritos" na frente.
+    val albums = remember(mediaList, favorites) {
+        val folders = mediaList.groupBy { it.bucketName }
             .map { (name, items) ->
                 AlbumItem(name = name, coverUri = items.first().uri, count = items.size, items = items)
             }
             .sortedWith(compareByDescending<AlbumItem> { it.count }.thenBy { it.name })
+        val starred = mediaList.filter { it.id in favorites }
+        if (starred.isEmpty()) folders
+        else listOf(AlbumItem(FAVORITES_ALBUM, starred.first().uri, starred.size, starred)) + folders
     }
     val selectedAlbum = albums.firstOrNull { it.name == selectedAlbumName }
     val inAlbum = selectedAlbum != null
     val activeItems = selectedAlbum?.items ?: mediaList
-    val viewerIndex = viewerId?.let { id -> activeItems.indexOfFirst { it.id == id } } ?: -1
+    val foundIndex = viewerId?.let { id -> activeItems.indexOfFirst { it.id == id } } ?: -1
+    val viewerIndex = when {
+        viewerId == null || activeItems.isEmpty() -> -1
+        foundIndex >= 0 -> foundIndex
+        else -> viewerLastIndex.coerceIn(0, activeItems.lastIndex)     // a foto foi excluída: fica na vizinha
+    }
+    LaunchedEffect(viewerId, activeItems.isEmpty()) { if (viewerId != null && activeItems.isEmpty() && loaded) viewerId = null }
     val showAlbums = selectedTab == MainTab.ALBUMS && !inAlbum
+
+    // ---------- seleção múltipla ----------
+    val selection = rememberSaveable(saver = SelectionState.Saver) { SelectionState() }
+    var selectionAlbum by rememberSaveable { mutableStateOf(selectedAlbumName) }
+    LaunchedEffect(selectedAlbumName) {
+        if (selectionAlbum != selectedAlbumName) selection.clear()     // outro álbum: recomeça
+        selectionAlbum = selectedAlbumName
+    }
+    LaunchedEffect(mediaList) { if (loaded) selection.retain(mediaList.mapTo(HashSet()) { it.id }) }
+
+    // ---------- transição "herói" ----------
+    val motion = rememberMotionEnabled()
+    val hero = remember { HeroRegistry() }
+    var transition by remember { mutableStateOf<HeroTransition?>(null) }
+
+    val openViewer: (MediaItem) -> Unit = { media ->
+        if (viewerId == null) {
+            val shape = if (motion) hero.shapeFor(media.id) else null
+            transition = shape?.let { HeroTransition(media, it, opening = true) }
+            viewerId = media.id
+        }
+    }
+    val closeViewer: (Float, Float, Float) -> Unit = { dragScale, dragY, dim ->
+        val media = activeItems.getOrNull(viewerIndex)
+        val shape = if (motion && media != null) hero.shapeFor(media.id) else null
+        transition = if (media != null && shape != null) {
+            HeroTransition(media, shape, opening = false, dragScale = dragScale, dragY = dragY, startDim = dim)
+        } else null
+        viewerId = null
+        slideshow = false
+    }
 
     // Escolher uma pasta (pela barra lateral da grade ou pelo seletor das espirais).
     // "Todas as fotos" volta para a aba de fotos, mesmo se o álbum foi aberto pela aba de álbuns.
@@ -213,12 +283,35 @@ fun GalleryScreen(
 
     BackHandler(enabled = sidebarExpanded && viewerIndex < 0) { sidebarExpanded = false }
     BackHandler(enabled = inAlbum && viewerIndex < 0 && !sidebarExpanded) { selectedAlbumName = null }
+    BackHandler(enabled = selection.active && viewerIndex < 0) { selection.clear() }
 
+    CompositionLocalProvider(
+        LocalSelection provides selection,
+        LocalHero provides hero,
+        LocalGalleryCovered provides (viewerIndex >= 0 || trashOpen)
+    ) {
     Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(
             containerColor = Color.Black,
+            contentWindowInsets = stableSystemBars,
             topBar = {
-                if (tw) {
+                if (selection.active) {
+                    val chosen = mediaList.filter { it.id in selection.ids }
+                    val allFavorite = chosen.isNotEmpty() && chosen.all { it.id in favorites }
+                    SelectionBar(
+                        tw = tw,
+                        count = selection.count,
+                        allFavorite = allFavorite,
+                        canTrash = actions.canTrash,
+                        onClose = { selection.clear() },
+                        onShare = { actions.share(chosen); selection.clear() },
+                        onFavorite = {
+                            chosen.filter { (it.id in favorites) == allFavorite }.forEach { onToggleFavorite(it.id) }
+                            selection.clear()
+                        },
+                        onDelete = { actions.delete(chosen) }
+                    )
+                } else if (tw) {
                     val section = if (showAlbums) TwSection.ALBUMS else when (viewMode) {
                         ViewMode.GRID -> TwSection.PHOTOS
                         ViewMode.LIST -> TwSection.LIST
@@ -227,22 +320,27 @@ fun GalleryScreen(
                         ViewMode.SPIRAL_TOP -> TwSection.SPIRAL_TOP
                         ViewMode.SPIRAL_TORNADO -> TwSection.SPIRAL_TORNADO
                         ViewMode.BOARD -> TwSection.BOARD
+                        ViewMode.GLOBE -> TwSection.GLOBE
                     }
                     TwActionBar(
                         title = if (selectedAlbum != null) "${selectedAlbum.name} (${selectedAlbum.count})" else section.label,
                         showBack = inAlbum,
                         onBack = { selectedAlbumName = null },
                         current = if (inAlbum) null else section,
+                        sections = TwSection.entries.filter { it != TwSection.TRASH || actions.canTrash },
                         onSection = { picked ->
+                            fun photos(mode: ViewMode) { selectedTab = MainTab.PHOTOS; viewMode = mode }
                             when (picked) {
                                 TwSection.ALBUMS -> { selectedTab = MainTab.ALBUMS; selectedAlbumName = null }
-                                TwSection.PHOTOS -> { selectedTab = MainTab.PHOTOS; viewMode = ViewMode.GRID }
-                                TwSection.LIST -> { selectedTab = MainTab.PHOTOS; viewMode = ViewMode.LIST }
-                                TwSection.FEED -> { selectedTab = MainTab.PHOTOS; viewMode = ViewMode.FEED }
-                                TwSection.TIMELINE -> { selectedTab = MainTab.PHOTOS; viewMode = ViewMode.TIMELINE }
-                                TwSection.SPIRAL_TOP -> { selectedTab = MainTab.PHOTOS; viewMode = ViewMode.SPIRAL_TOP }
-                                TwSection.SPIRAL_TORNADO -> { selectedTab = MainTab.PHOTOS; viewMode = ViewMode.SPIRAL_TORNADO }
-                                TwSection.BOARD -> { selectedTab = MainTab.PHOTOS; viewMode = ViewMode.BOARD }
+                                TwSection.PHOTOS -> photos(ViewMode.GRID)
+                                TwSection.LIST -> photos(ViewMode.LIST)
+                                TwSection.FEED -> photos(ViewMode.FEED)
+                                TwSection.TIMELINE -> photos(ViewMode.TIMELINE)
+                                TwSection.SPIRAL_TOP -> photos(ViewMode.SPIRAL_TOP)
+                                TwSection.SPIRAL_TORNADO -> photos(ViewMode.SPIRAL_TORNADO)
+                                TwSection.BOARD -> photos(ViewMode.BOARD)
+                                TwSection.GLOBE -> photos(ViewMode.GLOBE)
+                                TwSection.TRASH -> trashOpen = true
                             }
                         },
                         onSwitchStyle = { onStyleChange(GalleryStyle.MODERN) }
@@ -304,11 +402,13 @@ fun GalleryScreen(
                             ViewModeSelector(
                                 currentMode = viewMode,
                                 onModeSelected = { viewMode = it },
-                                onSwitchStyle = { onStyleChange(GalleryStyle.TOUCHWIZ) }
+                                onSwitchStyle = { onStyleChange(GalleryStyle.TOUCHWIZ) },
+                                onOpenTrash = if (actions.canTrash) ({ trashOpen = true }) else null
                             )
                             Spacer(Modifier.width(8.dp))
                         }
                     },
+                    windowInsets = stableSystemBars(WindowInsetsSides.Horizontal + WindowInsetsSides.Top),
                     colors = TopAppBarDefaults.topAppBarColors(
                         containerColor = BarColor,
                         titleContentColor = Color.White,
@@ -319,7 +419,10 @@ fun GalleryScreen(
             },
             bottomBar = {
                 if (!inAlbum && !tw) {
-                    NavigationBar(containerColor = Color(0xFF121212)) {
+                    NavigationBar(
+                        containerColor = Color(0xFF121212),
+                        windowInsets = stableSystemBars(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)
+                    ) {
                         NavigationBarItem(
                             selected = selectedTab == MainTab.PHOTOS,
                             onClick = { selectedTab = MainTab.PHOTOS },
@@ -386,59 +489,54 @@ fun GalleryScreen(
                                     color = Muted,
                                     modifier = Modifier.align(Alignment.Center)
                                 )
-                                else -> when (viewMode) {
-                                    ViewMode.GRID -> if (tw) TwPhotoGrid(
-                                        items = activeItems,
-                                        allItems = mediaList,
-                                        albums = albums,
-                                        selectedAlbumName = selectedAlbum?.name,
-                                        columns = gridColumns,
-                                        onColumnsChange = { gridColumns = it },
-                                        onItemClick = { viewerId = it.id },
-                                        panelOpen = albumPanelOpen,
-                                        onAlbumSelected = selectAlbum
-                                    ) else GridWithFolderSidebar(
-                                        items = activeItems,
-                                        allItems = mediaList,
-                                        albums = albums,
-                                        selectedAlbumName = selectedAlbum?.name,
-                                        columns = gridColumns,
-                                        onColumnsChange = { gridColumns = it },
-                                        onItemClick = { viewerId = it.id },
-                                        expanded = sidebarExpanded,
-                                        onExpandedChange = { sidebarExpanded = it },
-                                        onAlbumSelected = selectAlbum
-                                    )
-                                    ViewMode.LIST -> MediaListView(
-                                        items = activeItems,
-                                        size = listSize,
-                                        onItemClick = { viewerId = it.id }
-                                    )
-                                    ViewMode.FEED -> AspectRatioFeedList(
-                                        items = activeItems,
-                                        onItemClick = { viewerId = it.id }
-                                    )
-                                    ViewMode.TIMELINE -> TimelineFlowView(
-                                        items = activeItems,
-                                        onItemClick = { viewerId = it.id }
-                                    )
-                                    ViewMode.SPIRAL_TOP, ViewMode.SPIRAL_TORNADO -> {
-                                        val spiralStyle = if (viewMode == ViewMode.SPIRAL_TOP) SpiralStyle.TOP else SpiralStyle.TORNADO
-                                        // TouchWiz: fotos curvas enroladas como rótulo de garrafa; o visual moderno usa cartões.
-                                        if (tw) HelixSpiralGallery(
-                                            style = spiralStyle,
+                                // Outro álbum = tela nova: as espirais, o tabuleiro e o globo voltam ao começo.
+                                else -> key(selectedAlbum?.name) {
+                                    when (viewMode) {
+                                        ViewMode.GRID -> if (tw) TwPhotoGrid(
                                             items = activeItems,
-                                            onItemClick = { viewerId = it.id }
-                                        ) else SpiralGallery(
-                                            style = spiralStyle,
+                                            allItems = mediaList,
+                                            albums = albums,
+                                            selectedAlbumName = selectedAlbum?.name,
+                                            columns = gridColumns,
+                                            onColumnsChange = { gridColumns = it },
+                                            onItemClick = openViewer,
+                                            panelOpen = albumPanelOpen,
+                                            onAlbumSelected = selectAlbum
+                                        ) else GridWithFolderSidebar(
                                             items = activeItems,
-                                            onItemClick = { viewerId = it.id }
+                                            allItems = mediaList,
+                                            albums = albums,
+                                            selectedAlbumName = selectedAlbum?.name,
+                                            columns = gridColumns,
+                                            onColumnsChange = { gridColumns = it },
+                                            onItemClick = openViewer,
+                                            expanded = sidebarExpanded,
+                                            onExpandedChange = { sidebarExpanded = it },
+                                            onAlbumSelected = selectAlbum
                                         )
+                                        ViewMode.LIST -> MediaListView(
+                                            items = activeItems,
+                                            size = listSize,
+                                            onItemClick = openViewer
+                                        )
+                                        ViewMode.FEED -> AspectRatioFeedList(items = activeItems, onItemClick = openViewer)
+                                        ViewMode.TIMELINE -> TimelineFlowView(items = activeItems, onItemClick = openViewer)
+                                        ViewMode.SPIRAL_TOP, ViewMode.SPIRAL_TORNADO -> {
+                                            val spiralStyle = if (viewMode == ViewMode.SPIRAL_TOP) SpiralStyle.TOP else SpiralStyle.TORNADO
+                                            // TouchWiz: fotos curvas enroladas como rótulo de garrafa; o visual moderno usa cartões.
+                                            if (tw) HelixSpiralGallery(
+                                                style = spiralStyle,
+                                                items = activeItems,
+                                                onItemClick = openViewer
+                                            ) else SpiralGallery(
+                                                style = spiralStyle,
+                                                items = activeItems,
+                                                onItemClick = openViewer
+                                            )
+                                        }
+                                        ViewMode.BOARD -> BoardGallery(items = activeItems, onItemClick = openViewer)
+                                        ViewMode.GLOBE -> GlobeGallery(items = activeItems, onItemClick = openViewer)
                                     }
-                                    ViewMode.BOARD -> BoardGallery(
-                                        items = activeItems,
-                                        onItemClick = { viewerId = it.id }
-                                    )
                                 }
                             }
                         }
@@ -447,22 +545,43 @@ fun GalleryScreen(
             }
         }
 
+        if (trashOpen) {
+            TrashScreen(actions = actions, version = mediaVersion, onClose = { trashOpen = false })
+        }
+
         // Visualizador em tela cheia, por cima de tudo (inclusive das barras).
         if (viewerIndex >= 0) {
-            PhotoViewer(
-                items = activeItems,
-                startIndex = viewerIndex,
-                favorites = favorites,
-                onToggleFavorite = onToggleFavorite,
-                onClose = {
-                    viewerId = null
-                    slideshow = false
-                },
-                autoPlay = slideshow
-            )
+            Box(Modifier.fillMaxSize().graphicsLayer { alpha = if (transition?.opening == true) 0f else 1f }) {
+                PhotoViewer(
+                    items = activeItems,
+                    startIndex = viewerIndex,
+                    favorites = favorites,
+                    onToggleFavorite = onToggleFavorite,
+                    onClose = { closeViewer(1f, 0f, 1f) },
+                    autoPlay = slideshow,
+                    onCurrentChange = { i ->
+                        viewerLastIndex = i
+                        activeItems.getOrNull(i)?.let { viewerId = it.id }
+                    },
+                    onDelete = { media -> actions.delete(listOf(media)) },
+                    canTrash = actions.canTrash,
+                    onDragDismiss = closeViewer
+                )
+            }
+        }
+
+        // A foto indo da miniatura à tela cheia (ou voltando).
+        transition?.let { current ->
+            key(current) {
+                HeroOverlay(current) { if (transition === current) transition = null }
+            }
         }
     }
+    }
 }
+
+/** Verdadeiro quando o visualizador ou a lixeira cobrem a galeria (o globo para de girar sozinho). */
+internal val LocalGalleryCovered = compositionLocalOf { false }
 
 // ==========================================
 // SELETOR DE MODO DE VISUALIZAÇÃO
@@ -476,13 +595,15 @@ fun iconFor(mode: ViewMode): ImageVector = when (mode) {
     ViewMode.SPIRAL_TOP -> Icons.Default.Cyclone
     ViewMode.SPIRAL_TORNADO -> Icons.Default.Tornado
     ViewMode.BOARD -> Icons.Default.ViewComfy
+    ViewMode.GLOBE -> Icons.Default.Public
 }
 
 @Composable
 fun ViewModeSelector(
     currentMode: ViewMode,
     onModeSelected: (ViewMode) -> Unit,
-    onSwitchStyle: (() -> Unit)? = null
+    onSwitchStyle: (() -> Unit)? = null,
+    onOpenTrash: (() -> Unit)? = null
 ) {
     var expanded by remember { mutableStateOf(false) }
 
@@ -519,6 +640,17 @@ fun ViewModeSelector(
                     onClick = {
                         onModeSelected(mode)
                         expanded = false
+                    }
+                )
+            }
+            if (onOpenTrash != null) {
+                HorizontalDivider(color = Color(0xFF3A3D42))
+                DropdownMenuItem(
+                    text = { Text("Lixeira", fontSize = 15.sp) },
+                    leadingIcon = { Icon(Icons.Default.Delete, contentDescription = null) },
+                    onClick = {
+                        expanded = false
+                        onOpenTrash()
                     }
                 )
             }
@@ -611,6 +743,13 @@ fun PhotosSubBar(
                 selectedName = selectedAlbumName,
                 onSelected = onAlbumSelected,
                 target = "do tabuleiro"
+            )
+            ViewMode.GLOBE -> AlbumSelector(
+                albums = albums,
+                totalCount = totalCount,
+                selectedName = selectedAlbumName,
+                onSelected = onAlbumSelected,
+                target = "do globo"
             )
         }
     }

@@ -29,13 +29,19 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.node.Ref
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -78,13 +84,15 @@ fun BoardGallery(
     val context = LocalContext.current
     val density = LocalDensity.current.density
     val currentItems by rememberUpdatedState(items)
+    val selection = LocalSelection.current
 
     val velocity = remember { VelocityTracker() }
     var animJob by remember { mutableStateOf<Job?>(null) }
     // Miniaturas já carregadas (por id). Ler daqui na hora de desenhar refaz o desenho quando chega uma nova.
     val textures = remember { mutableStateMapOf<Long, PhotoTexture>() }
     val indexById = remember(items) { items.withIndex().associate { it.value.id to it.index } }
-    val listKey = remember(items) { items.size to items.first().id }
+    // Foto do começo da fileira de cima: se a lista mudar (foto nova ou excluída), o tabuleiro fica onde estava.
+    var topId by remember { mutableStateOf<Long?>(null) }
 
     BoxWithConstraints(
         modifier = modifier
@@ -99,8 +107,13 @@ fun BoardGallery(
         val slots = spec.slotsFor(heightPx, unit)    // fileiras acima da de baixo: telas altas mostram mais
         val range = boardRange(items.size, slots, spec)
 
-        var position by remember(listKey) { mutableFloatStateOf(range.start) }
-        var lastHaptic by remember(listKey) { mutableIntStateOf(range.start.roundToInt()) }
+        var position by remember { mutableFloatStateOf(range.start) }
+        var lastHaptic by remember { mutableIntStateOf(range.start.roundToInt()) }
+        LaunchedEffect(items) {
+            val index = topId?.let { id -> items.indexOfFirst { it.id == id } } ?: -1
+            if (index >= spec.columns && position > range.start + 0.5f) position = (index / spec.columns).toFloat()
+            position = position.coerceIn(range.start, range.endInclusive)
+        }
         // Girar a tela muda o número de fileiras: a posição não pode ficar fora da nova faixa.
         LaunchedEffect(range) { position = position.coerceIn(range.start, range.endInclusive) }
 
@@ -125,10 +138,26 @@ fun BoardGallery(
         }
 
         // Só muda a cada fileira (não a cada quadro da rolagem): evita refazer a composição o tempo todo.
-        val topRow by remember(listKey) { derivedStateOf { position.roundToInt() } }
+        val topRow by remember { derivedStateOf { position.roundToInt() } }
         val firstShown = (topRow * spec.columns).coerceIn(0, items.size - 1) + 1
         val lastShown = ((topRow + slots + 1) * spec.columns).coerceIn(1, items.size)
         val frontIndex = ((topRow + slots) * spec.columns + spec.columns / 2).coerceIn(0, items.size - 1)
+
+        LaunchedEffect(items, topRow) { topId = items.getOrNull((topRow * spec.columns).coerceIn(0, items.size - 1))?.id }
+
+        // Onde cada foto está agora, para a transição de abrir e fechar.
+        val canvasCoords = remember { Ref<LayoutCoordinates>() }
+        HeroAnchorEffect { id ->
+            val origin = canvasCoords.value?.takeIf { it.isAttached }?.positionInRoot() ?: return@HeroAnchorEffect null
+            val tile = boardTiles(spec, position, currentItems.size, widthPx, heightPx, unit)
+                .lastOrNull { currentItems[it.index].id == id && it.shade[0] > 0.2f } ?: return@HeroAnchorEffect null
+            HeroShape(
+                mesh = tile.verts.translated(origin.x, origin.y),
+                cropAspect = spec.cardAspect,
+                shade = tile.shade,
+                bitmap = textures[id]?.bitmap
+            )
+        }
 
         // Carrega as miniaturas das cartas que aparecem (e as da fileira seguinte), da mais perto para a mais longe.
         LaunchedEffect(textures, items, topRow, widthPx, heightPx, unit) {
@@ -166,18 +195,33 @@ fun BoardGallery(
         Box(
             modifier = Modifier
                 .fillMaxSize()
+                .onGloballyPositioned { canvasCoords.value = it }
                 .semantics {
                     contentDescription = "Tabuleiro de fotos, mostrando de $firstShown a $lastShown de ${items.size}"
                     onClick(label = "Abrir a foto da frente") { onItemClick(items[frontIndex]); true }
                 }
-                .pointerInput(widthPx, heightPx, unit) {
-                    detectTapGestures { tap ->
-                        // Abre a carta tocada (a mais à frente sob o dedo), no mesmo quadro que está desenhado.
+                .pointerInput(widthPx, heightPx, unit, selection) {
+                    // A carta sob o dedo (a mais à frente), no mesmo quadro que está desenhado.
+                    fun cardAt(point: Offset): MediaItem? {
                         val list = currentItems
                         val hit = boardTiles(spec, position, list.size, widthPx, heightPx, unit)
-                            .hit(tap.x, tap.y, slop = 12.dp.toPx())
-                        if (hit != null) onItemClick(list[hit.index])
+                            .hit(point.x, point.y, slop = 12.dp.toPx())
+                        return hit?.let { list[it.index] }
                     }
+                    detectTapGestures(
+                        onPress = { animJob?.cancel() },
+                        onLongPress = { point ->
+                            val media = cardAt(point) ?: return@detectTapGestures
+                            if (selection != null) {
+                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                selection.toggle(media.id)
+                            }
+                        },
+                        onTap = { point ->
+                            val media = cardAt(point) ?: return@detectTapGestures
+                            if (selection?.active == true) selection.toggle(media.id) else onItemClick(media)
+                        }
+                    )
                 }
                 .pointerInput(unit) {
                     detectVerticalDragGestures(
@@ -202,6 +246,7 @@ fun BoardGallery(
         ) {
             Canvas(Modifier.fillMaxSize()) {
                 val tiles = boardTiles(spec, position, items.size, size.width, size.height, unit)
+                val selected = selection?.ids.orEmpty()
                 drawIntoCanvas { canvas ->
                     val nc = canvas.nativeCanvas
                     for (tile in tiles) {
@@ -233,11 +278,13 @@ fun BoardGallery(
                         outline.lineTo(tile.x(1, 1), tile.y(1, 1))
                         outline.lineTo(tile.x(0, 1), tile.y(0, 1))
                         outline.close()
-                        frame.color = 0xFF000000.toInt() or (g shl 16) or (g shl 8) or g
-                        frame.strokeWidth = (1.6f * scale).coerceAtLeast(0.9f) * density
+                        val marked = media.id in selected
+                        frame.color = if (marked) Accent.toArgb() else 0xFF000000.toInt() or (g shl 16) or (g shl 8) or g
+                        frame.strokeWidth = (if (marked) 3.5f else (1.6f * scale).coerceAtLeast(0.9f)) * density
                         nc.drawPath(outline, frame)
 
                         if (media.isVideo) drawPlayGlyph(nc, glyph, tile.centerX, tile.centerY, min(width, height) * 0.30f, g, density * scale)
+                        if (marked) drawCheckGlyph(nc, glyph, tile.centerX, tile.centerY, 12f * density * scale)
                     }
                 }
             }
@@ -258,8 +305,12 @@ fun BoardGallery(
     }
 }
 
+/** Os mesmos vértices deslocados (da área do desenho para as coordenadas da tela inteira). */
+internal fun FloatArray.translated(dx: Float, dy: Float): FloatArray =
+    FloatArray(size) { i -> this[i] + if (i % 2 == 0) dx else dy }
+
 /** Vídeos levam um "play" dentro de um círculo, como na Galeria do S3. */
-private fun drawPlayGlyph(
+internal fun drawPlayGlyph(
     nc: android.graphics.Canvas,
     paint: Paint,
     cx: Float,

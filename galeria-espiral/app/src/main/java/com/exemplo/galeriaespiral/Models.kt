@@ -20,7 +20,9 @@ data class MediaItem(
     val width: Int,
     val height: Int,
     val isVideo: Boolean,
-    val durationMs: Long
+    val durationMs: Long,
+    /** Só para itens da lixeira: quando o Android vai apagá-los de vez (0 = não está na lixeira). */
+    val expiresMillis: Long = 0L
 ) {
     val aspectRatio: Float
         get() = if (width > 0 && height > 0) width.toFloat() / height.toFloat() else 1.333f
@@ -46,10 +48,14 @@ enum class ViewMode(val label: String, val description: String) {
     TIMELINE("Linha do tempo", "Fluxo cronológico · recentes em destaque"),
     SPIRAL_TOP("Espiral por cima", "Fotos giram para dentro da tela · por álbum"),
     SPIRAL_TORNADO("Espiral tornado", "Fotos sobem girando como um tornado · por álbum"),
-    BOARD("Tabuleiro", "Cartas em pé, em fileiras de 3 que somem ao fundo · por álbum");
+    BOARD("Tabuleiro", "Cartas em pé, em fileiras de 3 que somem ao fundo · por álbum"),
+    GLOBE("Globo", "Esfera de fotos que gira com o dedo · por álbum");
 
     val isSpiral: Boolean get() = this == SPIRAL_TOP || this == SPIRAL_TORNADO
 }
+
+/** Álbum virtual com as fotos favoritas: aparece em todos os modos, como um álbum qualquer. */
+const val FAVORITES_ALBUM = "★ Favoritos"
 
 /** Modo em que o app abre. */
 val DefaultViewMode = ViewMode.SPIRAL_TORNADO

@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -35,8 +36,10 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.doubleClick
 import androidx.compose.ui.test.pinch
 import androidx.compose.ui.test.swipeDown
+import androidx.compose.ui.test.swipe
 import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeUp
+import androidx.compose.ui.test.longClick
 import androidx.test.core.app.ApplicationProvider
 import coil.Coil
 import coil.ImageLoader
@@ -44,6 +47,7 @@ import coil.decode.DataSource
 import coil.intercept.Interceptor
 import coil.request.ImageResult
 import coil.request.SuccessResult
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -1037,4 +1041,575 @@ class ScreensTest {
         settle()
         shot("16_lista_trocada_para_G")
     }
+
+    // ==========================================
+    // Versão 2: seleção, favoritos, lixeira, globo, gestos, vídeo, slides, dados da câmera e transições
+    // ==========================================
+
+    /** Um "aparelho" de mentira: a galeria lê dele e as ações o modificam, como o MediaStore faria. */
+    private inner class World(initial: List<MediaItem> = fakeMedia()) {
+        var media by mutableStateOf(initial)
+        var favorites by mutableStateOf(setOf(2L))
+        var trash by mutableStateOf(emptyList<MediaItem>())
+        var version by mutableIntStateOf(0)
+        val log = mutableListOf<String>()
+
+        private fun ids(items: List<MediaItem>) = items.map { it.id }.sorted().joinToString(",")
+
+        fun actions(canTrash: Boolean = true) = GalleryActions(
+            canTrash = canTrash,
+            share = { log.add("compartilhar ${ids(it)}") },
+            delete = { items ->
+                log.add("excluir ${ids(items)}")
+                val inThirtyDays = System.currentTimeMillis() + 30 * 86_400_000L - 60_000L
+                trash = items.map { it.copy(expiresMillis = inThirtyDays) } + trash
+                media = media.filter { m -> items.none { it.id == m.id } }
+                version++
+            },
+            restore = { items ->
+                log.add("restaurar ${ids(items)}")
+                media = (media + items.map { it.copy(expiresMillis = 0L) }).sortedByDescending { it.dateMillis }
+                trash = trash.filter { t -> items.none { it.id == t.id } }
+                version++
+            },
+            deleteForever = { items ->
+                log.add("apagar ${ids(items)}")
+                trash = trash.filter { t -> items.none { it.id == t.id } }
+                version++
+            },
+            loadTrash = { trash }
+        )
+
+        fun open(
+            mode: ViewMode = ViewMode.GRID, style: GalleryStyle = GalleryStyle.TOUCHWIZ, viewer: Long? = null,
+            tab: MainTab = MainTab.PHOTOS, canTrash: Boolean = true
+        ) = show {
+            var currentStyle by remember { mutableStateOf(style) }
+            val actions = remember { actions(canTrash) }
+            GalleryScreen(
+                hasPermission = true, loaded = true, mediaList = media,
+                favorites = favorites,
+                onToggleFavorite = { id -> favorites = if (id in favorites) favorites - id else favorites + id },
+                onRequestPermission = {}, initialTab = tab, initialMode = mode, initialViewerId = viewer,
+                style = currentStyle, onStyleChange = { currentStyle = it },
+                actions = actions, mediaVersion = version
+            )
+        }
+    }
+
+    private fun back() {
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        settle()
+    }
+
+    private fun photo(n: Int) = rule.onNodeWithContentDescription("IMG_2026_%04d.jpg".format(n))
+
+    private fun has(description: String, substring: Boolean = false) =
+        rule.onAllNodesWithContentDescription(description, substring = substring).fetchSemanticsNodes().isNotEmpty()
+
+    private fun hasText(text: String, substring: Boolean = false) =
+        rule.onAllNodesWithText(text, substring = substring).fetchSemanticsNodes().isNotEmpty()
+
+    // ---------- seleção ----------
+
+    @Test
+    fun segurarNumaFotoEntraNaSelecaoECompartilhaVarias() {
+        val world = World()
+        world.open()
+        photo(1).performTouchInput { longClick() }
+        settle()
+        rule.onNodeWithText("1 selecionada").assertExists()
+        photo(2).performClick()                                  // durante a seleção, o toque marca
+        settle()
+        rule.onNodeWithText("2 selecionadas").assertExists()
+        assertTrue("não abriu o visualizador", !has("Detalhes da foto"))
+        shot("60_selecao_na_grade")
+        rule.onNodeWithContentDescription("Compartilhar selecionadas").performClick()
+        settle()
+        assertEquals(listOf("compartilhar 1,2"), world.log)
+        assertTrue("compartilhar encerra a seleção", !hasText("selecionada", substring = true))
+    }
+
+    @Test
+    fun excluirSelecionadasMandaParaALixeiraEElasSomemDaGrade() {
+        val world = World()
+        world.open(style = GalleryStyle.MODERN)
+        photo(1).performTouchInput { longClick() }
+        settle()
+        photo(3).performClick()
+        settle()
+        rule.onNodeWithContentDescription("Mover selecionadas para a lixeira").performClick()
+        settle()
+        assertEquals(listOf("excluir 1,3"), world.log)
+        assertTrue(!has("IMG_2026_0001.jpg") && !has("IMG_2026_0003.jpg"))
+        assertTrue("sem nada marcado, a barra normal volta", !hasText("selecionada", substring = true))
+        rule.onNodeWithText("46 itens").assertExists()
+    }
+
+    @Test
+    fun semLixeiraOBotaoDizExcluir() {
+        val world = World()
+        world.open(canTrash = false)
+        photo(1).performTouchInput { longClick() }
+        settle()
+        rule.onNodeWithContentDescription("Excluir selecionadas").assertExists()
+        rule.onNodeWithText("1 selecionada").assertExists()
+    }
+
+    @Test
+    fun voltarSaiDaSelecaoSemFecharNada() {
+        World().open()
+        photo(1).performTouchInput { longClick() }
+        settle()
+        back()
+        assertTrue(!hasText("selecionada", substring = true))
+        photo(1).performClick()                                  // o toque voltou a abrir
+        settle()
+        rule.onNodeWithContentDescription("Detalhes da foto").assertExists()
+    }
+
+    @Test
+    fun favoritarSelecionadasCriaOAlbumFavoritos() {
+        val world = World()
+        world.open(tab = MainTab.ALBUMS)
+        rule.onNodeWithText("★ Favoritos(1)").assertExists()     // o álbum virtual vem na frente
+        rule.onNodeWithText("Câmera(21)").performClick()
+        settle()
+        photo(1).performTouchInput { longClick() }
+        settle()
+        photo(3).performClick()
+        settle()
+        rule.onNodeWithContentDescription("Favoritar selecionadas").performClick()
+        settle()
+        assertTrue(world.favorites.containsAll(setOf(1L, 2L, 3L)))
+        back()                                                  // volta aos álbuns
+        rule.onNodeWithText("★ Favoritos(3)").assertExists()
+        rule.onNodeWithText("★ Favoritos(3)").performClick()
+        settle()
+        rule.onNodeWithText("★ Favoritos (3)").assertExists()
+        shot("61_album_favoritos")
+    }
+
+    @Test
+    fun segurarSelecionaTambemNasListasENaLinhaDoTempo() {
+        val world = World()
+        world.open(mode = ViewMode.LIST, style = GalleryStyle.MODERN)
+        rule.onNodeWithText("IMG_2026_0002.jpg").performTouchInput { longClick() }
+        settle()
+        rule.onNodeWithText("1 selecionada").assertExists()
+        rule.onNodeWithText("IMG_2026_0003.jpg").performClick()
+        settle()
+        rule.onNodeWithText("2 selecionadas").assertExists()
+        shot("62_selecao_na_lista")
+    }
+
+    @Test
+    fun segurarNaEspiralMarcaAFoto() {
+        World().open(mode = ViewMode.SPIRAL_TORNADO)
+        val (tiles, origin) = helixStage(SpiralStyle.TORNADO)
+        val focus = tiles.first { it.index == 0 }
+        rule.onRoot().performTouchInput { longClick(Offset(origin.x + focus.centerX, origin.y + focus.centerY)) }
+        settle()
+        rule.onNodeWithText("1 selecionada").assertExists()
+        shot("63_selecao_na_espiral")
+    }
+
+    @Test
+    fun segurarNoTabuleiroMarcaACarta() {
+        World().open(mode = ViewMode.BOARD)
+        val (tiles, origin) = boardStage()
+        val card = tiles.first { it.index == 19 }
+        rule.onRoot().performTouchInput { longClick(Offset(origin.x + card.centerX, origin.y + card.centerY)) }
+        settle()
+        rule.onNodeWithText("1 selecionada").assertExists()
+        shot("64_selecao_no_tabuleiro")
+    }
+
+    // ---------- globo ----------
+
+    /** Fotos do globo projetadas como o app faz (no começo: giro 0), e o canto da área do globo na tela. */
+    private fun globeStage(count: Int = 48): Pair<List<GlobeTile>, Offset> {
+        val bounds = rule.onNodeWithContentDescription("Globo de fotos", substring = true)
+            .fetchSemanticsNode().boundsInRoot
+        val density = 2f
+        val k = minOf(bounds.width / (DESIGN_W * density), bounds.height / (DESIGN_H * density)).coerceIn(0.6f, 1.5f)
+        val tiles = globeTiles(GlobeDefault, globeLayout(count), 0f, 0.16f, bounds.width, bounds.height, density * k)
+        return tiles to Offset(bounds.left, bounds.top)
+    }
+
+    @Test
+    fun globoApareceNoMenuEMostraAFotoMaisRecenteNaFrente() {
+        screen(style = tw)
+        rule.onNodeWithText("Fotos").performClick()
+        settle()
+        rule.onNodeWithText("Globo").performClick()
+        settle()
+        rule.onNodeWithContentDescription("Globo de fotos, em foco:", substring = true).assertExists()
+        rule.onNodeWithContentDescription("Álbum do globo: Todas as fotos").assertExists()
+        val layout = globeLayout(48)
+        val focus = globeFocusIndex(layout, 0f)
+        assertTrue("a foto em foco está na primeira coluna", focus < layout.rows)
+        rule.onNodeWithText("${focus + 1} de 48", substring = true).assertExists()
+        shot("65_tw_globo")
+    }
+
+    @Test
+    fun globoNoVisualModernoETocarAbreAFotoTocada() {
+        screen(mode = ViewMode.GLOBE)
+        rule.onNodeWithText("Gire com o dedo · toque para abrir").assertExists()
+        val (tiles, origin) = globeStage()
+        val focus = globeFocusIndex(globeLayout(48), 0f)
+        val other = tiles.last { it.front && it.index != focus && tiles.globeHit(it.centerX, it.centerY)?.index == it.index }
+        rule.onRoot().performTouchInput { click(Offset(origin.x + other.centerX, origin.y + other.centerY)) }
+        settle()
+        rule.onNodeWithContentDescription("Detalhes da foto").assertExists()
+        rule.onNodeWithText("${other.index + 1} de 48", substring = true).assertExists()
+    }
+
+    @Test
+    fun globoGiraComODedo() {
+        screen(mode = ViewMode.GLOBE, style = tw)
+        val before = globeFocusIndex(globeLayout(48), 0f) + 1
+        rule.onNodeWithText("$before de 48", substring = true).assertExists()
+        rule.onRoot().performTouchInput {
+            swipeLeft(startX = center.x + 260f, endX = center.x - 260f, durationMillis = 500)
+        }
+        settle()
+        assertTrue("girou para fotos mais antigas", !hasText("$before de 48", substring = true))
+        shot("66_tw_globo_girado")
+    }
+
+    @Test
+    fun segurarNoGloboMarcaAFotoEOToqueSeguinteMarcaOutra() {
+        World().open(mode = ViewMode.GLOBE)
+        val (tiles, origin) = globeStage()
+        val front = tiles.filter { it.front && tiles.globeHit(it.centerX, it.centerY)?.index == it.index }.takeLast(2)
+        rule.onRoot().performTouchInput { longClick(Offset(origin.x + front[1].centerX, origin.y + front[1].centerY)) }
+        settle()
+        rule.onNodeWithText("1 selecionada").assertExists()
+        // A barra de seleção tem a mesma altura da barra normal: o globo não se move.
+        rule.onRoot().performTouchInput { click(Offset(origin.x + front[0].centerX, origin.y + front[0].centerY)) }
+        settle()
+        rule.onNodeWithText("2 selecionadas").assertExists()
+        shot("67_selecao_no_globo")
+    }
+
+    @Test
+    fun globoComPoucasFotosNaoQuebra() {
+        World(fakeMedia(3)).open(mode = ViewMode.GLOBE)
+        rule.onNodeWithContentDescription("Globo de fotos, em foco:", substring = true).assertExists()
+        shot("68_globo_com_tres_fotos")
+    }
+
+    // ---------- lixeira ----------
+
+    @Test
+    fun lixeiraPeloMenuMostraOPrazoERestaura() {
+        val world = World()
+        world.open()
+        rule.onNodeWithText("Fotos").performClick()
+        settle()
+        rule.onNodeWithText("Lixeira").performClick()
+        settle()
+        rule.onNodeWithText("A lixeira está vazia").assertExists()
+        rule.onNodeWithContentDescription("Fechar lixeira").performClick()
+        settle()
+        photo(1).performTouchInput { longClick() }
+        settle()
+        photo(2).performClick()
+        settle()
+        rule.onNodeWithContentDescription("Mover selecionadas para a lixeira").performClick()
+        settle()
+        rule.onNodeWithText("Fotos").performClick()
+        settle()
+        rule.onNodeWithText("Lixeira").performClick()
+        settle()
+        assertEquals(2, rule.onAllNodesWithText("30 dias").fetchSemanticsNodes().size)
+        rule.onNodeWithText("Selecionar tudo").performClick()
+        settle()
+        shot("69_lixeira")
+        rule.onNodeWithContentDescription("Restaurar selecionadas").performClick()
+        settle()
+        rule.onNodeWithText("A lixeira está vazia").assertExists()
+        rule.onNodeWithContentDescription("Fechar lixeira").performClick()
+        settle()
+        rule.onNodeWithContentDescription("IMG_2026_0001.jpg").assertExists()
+        assertEquals(listOf("excluir 1,2", "restaurar 1,2"), world.log)
+    }
+
+    @Test
+    fun lixeiraApagaDeVezSoOQueFoiMarcado() {
+        val world = World()
+        world.trash = fakeMedia(3).map { it.copy(id = it.id + 100, expiresMillis = System.currentTimeMillis() + 86_000_000L) }
+        world.open()
+        rule.onNodeWithText("Fotos").performClick()
+        settle()
+        rule.onNodeWithText("Lixeira").performClick()
+        settle()
+        photo(1).performClick()                                  // na lixeira o toque marca
+        settle()
+        rule.onNodeWithContentDescription("Excluir definitivamente").performClick()
+        settle()
+        assertEquals(listOf("apagar 101"), world.log)
+        assertEquals(2, world.trash.size)
+        back()                                                   // nada marcado: voltar fecha a lixeira
+        rule.onNodeWithContentDescription("Apresentação de slides").assertExists()
+    }
+
+    @Test
+    fun semLixeiraOMenuNaoTemLixeira() {
+        screen(style = tw)
+        rule.onNodeWithText("Fotos").performClick()
+        settle()
+        rule.onNodeWithText("Globo").assertExists()
+        assertTrue(!hasText("Lixeira"))
+    }
+
+    // ---------- visualizador ----------
+
+    @Test
+    fun arrastarParaBaixoFechaOVisualizador() {
+        screen(viewer = 2L)
+        rule.onNodeWithContentDescription("Detalhes da foto").assertExists()
+        rule.onRoot().performTouchInput { swipeDown(startY = height * 0.3f, endY = height * 0.75f, durationMillis = 250) }
+        settle()
+        assertTrue(!has("Detalhes da foto"))
+        rule.onNodeWithContentDescription("IMG_2026_0001.jpg").assertExists()      // de volta à grade
+    }
+
+    @Test
+    fun arrastarPoucoParaBaixoNaoFecha() {
+        screen(viewer = 2L)
+        rule.onRoot().performTouchInput {
+            swipeDown(startY = height * 0.4f, endY = height * 0.47f, durationMillis = 600)
+        }
+        settle()
+        rule.onNodeWithContentDescription("Detalhes da foto").assertExists()
+        rule.onNodeWithText("2 de 48", substring = true).assertExists()
+    }
+
+    @Test
+    fun comZoomArrastarParaBaixoAndaPelaFotoEmVezDeFechar() {
+        screen(viewer = 2L)
+        rule.onRoot().performTouchInput { doubleClick(center) }
+        settle()
+        rule.onRoot().performTouchInput { swipeDown(startY = height * 0.3f, endY = height * 0.75f, durationMillis = 250) }
+        settle()
+        rule.onNodeWithText("Zoom 3,0×").assertExists()
+        rule.onNodeWithContentDescription("Detalhes da foto").assertExists()
+    }
+
+    @Test
+    fun excluirPeloVisualizadorMostraAFotoVizinha() {
+        val world = World()
+        world.open(viewer = 2L)
+        rule.onNodeWithText("2 de 48", substring = true).assertExists()
+        rule.onNodeWithText("Lixeira").performClick()
+        settle()
+        assertEquals(listOf("excluir 2"), world.log)
+        rule.onNodeWithText("2 de 47", substring = true).assertExists()     // a seguinte entrou no lugar
+        rule.onNodeWithContentDescription("IMG_2026_0003.jpg").assertExists()
+    }
+
+    @Test
+    fun excluirAUltimaFotoDaListaFechaOVisualizador() {
+        val world = World(fakeMedia(1))
+        world.open(viewer = 1L)
+        rule.onNodeWithText("Lixeira").performClick()
+        settle()
+        assertTrue(!has("Detalhes da foto"))
+        rule.onNodeWithText("Nenhuma foto ou vídeo encontrado").assertExists()
+    }
+
+    @Test
+    fun videoTocaDentroDoAppEVoltarPrimeiroParaOVideo() {
+        val original = VideoPlayers.create
+        val players = mutableListOf<FakePlayer>()
+        VideoPlayers.create = { FakePlayer().also { p -> players.add(p) } }
+        try {
+            screen(viewer = 4L)                                  // a 4ª é um vídeo
+            rule.onNodeWithContentDescription("Reproduzir vídeo").performClick()
+            settle()
+            assertEquals(1, players.size)
+            assertTrue("começou a tocar", players[0].playWhenReady)
+            assertTrue("sem o botão de play por cima", !has("Reproduzir vídeo"))
+            assertTrue("barra de ações dá lugar aos controles", !hasText("Compartilhar"))
+            shot("70_video_no_app")
+            back()                                               // primeiro volta do vídeo para a foto
+            rule.onNodeWithContentDescription("Reproduzir vídeo").assertExists()
+            rule.onNodeWithText("Compartilhar").assertExists()
+            assertTrue("o reprodutor foi liberado", players[0].released)
+            back()
+            assertTrue("depois fecha o visualizador", !has("Detalhes da foto"))
+        } finally {
+            VideoPlayers.create = original
+        }
+    }
+
+    @Test
+    fun trocarDeFotoEncerraOVideo() {
+        val original = VideoPlayers.create
+        val players = mutableListOf<FakePlayer>()
+        VideoPlayers.create = { FakePlayer().also { p -> players.add(p) } }
+        try {
+            screen(viewer = 4L)
+            rule.onNodeWithContentDescription("Reproduzir vídeo").performClick()
+            settle()
+            rule.onRoot().performTouchInput {
+                swipe(Offset(width * 0.9f, height * 0.2f), Offset(width * 0.1f, height * 0.2f), durationMillis = 250)
+            }
+            settle()
+            rule.onNodeWithText("5 de 48", substring = true).assertExists()
+            assertTrue(players.single().released)
+        } finally {
+            VideoPlayers.create = original
+        }
+    }
+
+    @Test
+    fun apresentacaoPeloVisualizadorAvancaEPausaNaFotoAtual() {
+        screen(viewer = 2L)
+        rule.mainClock.autoAdvance = false
+        rule.onNodeWithContentDescription("Iniciar apresentação").performClick()
+        rule.mainClock.advanceTimeBy(600)
+        rule.onNodeWithContentDescription("Apresentação em andamento, toque para pausar").assertExists()
+        assertTrue("sem barras durante a apresentação", !has("Fechar"))
+        rule.mainClock.advanceTimeBy(SLIDE_MILLIS.toLong() + 1200L)
+        val image = rule.activity.window.decorView.let { view ->
+            Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888).also { view.draw(Canvas(it)) }
+        }
+        File(outDir, "71_apresentacao.png").outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        rule.mainClock.autoAdvance = true
+        rule.onNodeWithContentDescription("Apresentação em andamento, toque para pausar").performTouchInput { click(center) }
+        settle()
+        rule.onNodeWithContentDescription("Iniciar apresentação").assertExists()
+        rule.onNodeWithText("3 de 48", substring = true).assertExists()
+    }
+
+    @Test
+    fun detalhesMostramCameraEExposicaoLidasDaFoto() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val file = File(context.cacheDir, "exif.jpg")
+        file.outputStream().use { out ->
+            Bitmap.createBitmap(64, 48, Bitmap.Config.ARGB_8888).compress(Bitmap.CompressFormat.JPEG, 90, out)
+        }
+        android.media.ExifInterface(file.absolutePath).apply {
+            setAttribute(android.media.ExifInterface.TAG_MAKE, "samsung")
+            setAttribute(android.media.ExifInterface.TAG_MODEL, "GT-I9300")
+            setAttribute(android.media.ExifInterface.TAG_F_NUMBER, "2.6")
+            setAttribute(android.media.ExifInterface.TAG_EXPOSURE_TIME, "0.008")
+            setAttribute("PhotographicSensitivity", "80")
+            setAttribute(android.media.ExifInterface.TAG_FOCAL_LENGTH, "37/10")
+            saveAttributes()
+        }
+        val media = fakeMedia(2).mapIndexed { i, m -> if (i == 0) m.copy(uri = Uri.fromFile(file)) else m }
+        screen(media = media, viewer = 1L)
+        rule.onNodeWithContentDescription("Detalhes da foto").performClick()
+        repeat(5) { settle() }
+        rule.onNodeWithText("Samsung GT-I9300").assertExists()
+        rule.onNodeWithText("f/2,6 · 1/125 s · ISO 80 · 3,7 mm").assertExists()
+        shot("72_detalhes_com_camera")
+    }
+
+    // ---------- transição "herói" ----------
+
+    private fun enableMotion() = android.provider.Settings.Global.putFloat(
+        ApplicationProvider.getApplicationContext<Context>().contentResolver,
+        android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f
+    )
+
+    private fun frame(name: String): Bitmap {
+        val view = rule.activity.window.decorView
+        val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+        view.draw(Canvas(bitmap))
+        File(outDir, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        return bitmap
+    }
+
+    @Test
+    fun aMiniaturaCresceAteATelaCheiaEVolta() {
+        enableMotion()
+        screen(columns = 3)
+        rule.mainClock.autoAdvance = false
+        photo(8).performClick()
+        rule.mainClock.advanceTimeBy(HERO_MILLIS / 2L)
+        frame("73_transicao_abrindo")
+        rule.mainClock.autoAdvance = true
+        settle()
+        rule.onNodeWithContentDescription("Detalhes da foto").assertExists()
+        rule.mainClock.autoAdvance = false
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        rule.mainClock.advanceTimeBy(HERO_MILLIS / 2L)
+        frame("74_transicao_fechando")
+        rule.mainClock.autoAdvance = true
+        settle()
+        assertTrue(!has("Detalhes da foto"))
+    }
+
+    @Test
+    fun aFotoSaiCurvaDaEspiralEVoltaParaLa() {
+        enableMotion()
+        rule.mainClock.autoAdvance = false
+        screen(mode = ViewMode.SPIRAL_TORNADO, style = tw)
+        rule.mainClock.advanceTimeBy(600)
+        val (tiles, origin) = helixStage(SpiralStyle.TORNADO)
+        val focus = tiles.first { it.index == 0 }
+        rule.onRoot().performTouchInput { click(Offset(origin.x + focus.centerX, origin.y + focus.centerY)) }
+        rule.mainClock.advanceTimeBy(HERO_MILLIS / 3L)
+        frame("75_transicao_da_espiral")
+        rule.mainClock.advanceTimeBy(HERO_MILLIS.toLong() * 2)
+        rule.onNodeWithContentDescription("Detalhes da foto").assertExists()
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        rule.mainClock.advanceTimeBy(HERO_MILLIS * 3L / 4L)
+        frame("76_transicao_de_volta_para_a_espiral")
+        rule.mainClock.advanceTimeBy(HERO_MILLIS.toLong() * 2)
+        assertTrue(!has("Detalhes da foto"))
+    }
+
+    @Test
+    fun comAnimacoesDesligadasAbreDireto() {
+        screen()
+        rule.mainClock.autoAdvance = false
+        photo(8).performClick()
+        rule.mainClock.advanceTimeBy(32)
+        rule.onNodeWithContentDescription("Detalhes da foto").assertExists()
+        rule.mainClock.autoAdvance = true
+    }
+}
+
+/** Reprodutor de mentira: guarda o que o app pediu, sem decodificar nada. */
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+private class FakePlayer : androidx.media3.common.SimpleBasePlayer(android.os.Looper.getMainLooper()) {
+    var released = false
+    private var wanted = false
+
+    override fun getState(): State = State.Builder()
+        .setAvailableCommands(
+            androidx.media3.common.Player.Commands.Builder().addAll(
+                androidx.media3.common.Player.COMMAND_PLAY_PAUSE,
+                androidx.media3.common.Player.COMMAND_PREPARE,
+                androidx.media3.common.Player.COMMAND_SET_MEDIA_ITEM,
+                androidx.media3.common.Player.COMMAND_RELEASE
+            ).build()
+        )
+        .setPlayWhenReady(wanted, androidx.media3.common.Player.PLAY_WHEN_READY_CHANGE_REASON_USER_REQUEST)
+        .build()
+
+    override fun handleSetMediaItems(
+        mediaItems: MutableList<androidx.media3.common.MediaItem>, startIndex: Int, startPositionMs: Long
+    ): com.google.common.util.concurrent.ListenableFuture<*> = done()
+
+    override fun handlePrepare(): com.google.common.util.concurrent.ListenableFuture<*> = done()
+
+    override fun handleSetPlayWhenReady(playWhenReady: Boolean): com.google.common.util.concurrent.ListenableFuture<*> {
+        wanted = playWhenReady
+        return done()
+    }
+
+    override fun handleRelease(): com.google.common.util.concurrent.ListenableFuture<*> {
+        released = true
+        return done()
+    }
+
+    private fun done() = com.google.common.util.concurrent.Futures.immediateVoidFuture()
 }

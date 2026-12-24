@@ -29,7 +29,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -78,6 +77,8 @@ import androidx.compose.ui.unit.sp
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
+import androidx.compose.animation.core.withInfiniteAnimationFrameMillis
+import androidx.compose.runtime.mutableFloatStateOf
 
 // ==========================================
 // ESTILO TOUCHWIZ (Samsung, Android 4.1.2 Jelly Bean)
@@ -106,7 +107,9 @@ enum class TwSection(val label: String) {
     TIMELINE("Linha do tempo"),
     SPIRAL_TOP("Espiral por cima"),
     SPIRAL_TORNADO("Espiral tornado"),
-    BOARD("Tabuleiro")
+    BOARD("Tabuleiro"),
+    GLOBE("Globo"),
+    TRASH("Lixeira")
 }
 
 private val TwBlueTop = Color(0xFF3076B3)
@@ -121,6 +124,27 @@ fun rememberMotionEnabled(): Boolean {
     return remember {
         Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0f
     }
+}
+
+/**
+ * Fase do "flutuar" das espirais: de 0 a 2π, em laço de 7 s. Com [paused] ela congela onde está (o visualizador
+ * cobre a tela) e depois continua do mesmo ponto, para a transição achar a foto onde a deixou.
+ */
+@Composable
+internal fun rememberFloatPhase(enabled: Boolean, paused: Boolean): State<Float> {
+    val phase = remember { mutableFloatStateOf(0f) }
+    LaunchedEffect(enabled, paused) {
+        if (!enabled || paused) return@LaunchedEffect
+        val turn = (2 * PI).toFloat()
+        var last = -1L
+        while (true) {
+            withInfiniteAnimationFrameMillis { now ->
+                if (last >= 0L) phase.floatValue = (phase.floatValue + (now - last) * turn / 7000f) % turn
+                last = now
+            }
+        }
+    }
+    return phase
 }
 
 // ---------- barra de ações ----------
@@ -164,6 +188,7 @@ fun TwActionBar(
     current: TwSection?,
     onSection: (TwSection) -> Unit,
     onSwitchStyle: () -> Unit,
+    sections: List<TwSection> = TwSection.entries,
     actions: @Composable RowScope.() -> Unit
 ) {
     var menuOpen by remember { mutableStateOf(false) }
@@ -172,7 +197,7 @@ fun TwActionBar(
         modifier = Modifier
             .fillMaxWidth()
             .background(Brush.verticalGradient(listOf(TwBlueTop, TwBlueBottom)))
-            .statusBarsPadding()
+            .stableStatusBarsPadding()
             .height(56.dp)
             .drawBehind {
                 drawLine(TwBlueEdge, Offset(0f, size.height), Offset(size.width, size.height), 2.dp.toPx())
@@ -215,7 +240,7 @@ fun TwActionBar(
                 onDismissRequest = { menuOpen = false },
                 modifier = Modifier.width(232.dp).background(TwMenuBg)
             ) {
-                TwSection.entries.forEach { section ->
+                sections.forEach { section ->
                     DropdownMenuItem(
                         text = {
                             Text(
@@ -387,7 +412,7 @@ fun TwPhotoGrid(
                     modifier = Modifier
                         .aspectRatio(1.1f)
                         .border(1.dp, Color.White.copy(alpha = 0.92f))
-                        .clickable { onItemClick(media) }
+                        .photoClickable(media) { onItemClick(media) }
                 ) {
                     Thumb(media, thumbPx, Modifier.fillMaxSize())
                     if (media.isVideo) {
@@ -398,6 +423,7 @@ fun TwPhotoGrid(
                             modifier = Modifier.align(Alignment.Center).size(40.dp)
                         )
                     }
+                    SelectionMark(media.id)
                 }
             }
         }

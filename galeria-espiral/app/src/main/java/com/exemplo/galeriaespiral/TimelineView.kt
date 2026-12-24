@@ -7,7 +7,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -210,7 +209,7 @@ private fun TimelineDay(rank: Int, group: DayGroup, onItemClick: (MediaItem) -> 
                             .then(
                                 if (rank == 0 && index == 0) Modifier.border(2.dp, Accent, shape) else Modifier
                             )
-                            .clickable { onItemClick(media) }
+                            .photoClickable(media) { onItemClick(media) }
                     ) {
                         Thumb(media, thumbPx, Modifier.fillMaxSize())
                         Text(
@@ -232,6 +231,7 @@ private fun TimelineDay(rank: Int, group: DayGroup, onItemClick: (MediaItem) -> 
                                 modifier = Modifier.align(Alignment.TopEnd).padding(8.dp)
                             )
                         }
+                        SelectionMark(media.id)
                     }
                 }
             }

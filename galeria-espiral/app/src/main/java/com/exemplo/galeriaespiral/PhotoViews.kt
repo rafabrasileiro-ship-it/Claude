@@ -69,7 +69,8 @@ fun Thumb(
         model = request,
         contentDescription = contentDescription,
         contentScale = ContentScale.Crop,
-        modifier = modifier.background(Color(0xFF1E1E1E))
+        modifier = modifier.background(Color(0xFF1E1E1E)),
+        onSuccess = { HeroBitmaps.put(media.id, it.result.drawable) }
     )
 }
 
@@ -161,7 +162,7 @@ fun PinchablePhotoGrid(
                 Box(
                     modifier = Modifier
                         .aspectRatio(1f)
-                        .clickable { onItemClick(media) }
+                        .photoClickable(media) { onItemClick(media) }
                 ) {
                     Thumb(media, thumbPx, Modifier.fillMaxSize())
                     if (media.isVideo) {
@@ -171,6 +172,7 @@ fun PinchablePhotoGrid(
                             modifier = Modifier.align(Alignment.BottomEnd).padding(5.dp)
                         )
                     }
+                    SelectionMark(media.id)
                 }
             }
         }
@@ -214,11 +216,14 @@ private fun SmallRow(media: MediaItem, onClick: (MediaItem) -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 56.dp)
-            .clickable { onClick(media) }
+            .photoRowClickable(media) { onClick(media) }
             .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Thumb(media, 160, Modifier.size(40.dp).clip(RoundedCornerShape(6.dp)))
+        Box(Modifier.heroTarget(media.id)) {
+            Thumb(media, 160, Modifier.size(40.dp).clip(RoundedCornerShape(6.dp)))
+            SelectionMark(media.id)
+        }
         Column(modifier = Modifier.weight(1f).padding(horizontal = 14.dp)) {
             Text(media.name, fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(sub, fontSize = 12.sp, color = Muted, maxLines = 1)
@@ -234,15 +239,16 @@ private fun MediumRow(media: MediaItem, onClick: (MediaItem) -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { onClick(media) }
+            .photoRowClickable(media) { onClick(media) }
             .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box {
+        Box(Modifier.heroTarget(media.id)) {
             Thumb(media, 240, Modifier.size(72.dp).clip(RoundedCornerShape(10.dp)))
             if (media.isVideo) {
                 VideoBadge(media.durationMs, Modifier.align(Alignment.BottomEnd).padding(3.dp))
             }
+            SelectionMark(media.id)
         }
         Column(modifier = Modifier.weight(1f).padding(start = 14.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(media.name, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -261,14 +267,15 @@ private fun LargeCard(media: MediaItem, onClick: (MediaItem) -> Unit) {
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
             .background(Panel)
-            .clickable { onClick(media) }
+            .photoRowClickable(media) { onClick(media) }
             .padding(10.dp)
     ) {
-        Box {
+        Box(Modifier.heroTarget(media.id)) {
             Thumb(media, 400, Modifier.size(116.dp).clip(RoundedCornerShape(12.dp)))
             if (media.isVideo) {
                 VideoBadge(media.durationMs, Modifier.align(Alignment.BottomEnd).padding(4.dp), showDuration = true)
             }
+            SelectionMark(media.id)
         }
         Column(
             modifier = Modifier.weight(1f).padding(start = 14.dp).fillMaxHeight(),
@@ -312,18 +319,20 @@ fun AspectRatioFeedList(items: List<MediaItem>, onItemClick: (MediaItem) -> Unit
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(16.dp))
                     .background(Panel)
-                    .clickable { onItemClick(media) }
+                    .photoRowClickable(media) { onItemClick(media) }
             ) {
-                Box {
+                Box(Modifier.heroTarget(media.id)) {
                     AsyncImage(
                         model = media.uri,
                         contentDescription = media.name,
                         contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxWidth().aspectRatio(ratio).background(Color(0xFF1E1E1E))
+                        modifier = Modifier.fillMaxWidth().aspectRatio(ratio).background(Color(0xFF1E1E1E)),
+                        onSuccess = { HeroBitmaps.put(media.id, it.result.drawable) }
                     )
                     if (media.isVideo) {
                         VideoBadge(media.durationMs, Modifier.align(Alignment.BottomEnd).padding(8.dp), showDuration = true)
                     }
+                    SelectionMark(media.id)
                 }
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),

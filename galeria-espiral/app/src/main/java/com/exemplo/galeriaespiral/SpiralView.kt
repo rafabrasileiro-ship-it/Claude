@@ -1,14 +1,8 @@
 package com.exemplo.galeriaespiral
 
-import android.provider.Settings
-import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animate
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -30,7 +24,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.State
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
@@ -43,6 +37,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -54,6 +50,10 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.node.Ref
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -65,7 +65,6 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
-import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.cos
@@ -181,28 +180,21 @@ fun SpiralGallery(
     val density = LocalDensity.current.density
     val lastIndex = items.size - 1
 
-    // Fase do "flutuar": as fotos oscilam de leve, como pairando no espaço. Fica parado se o
-    // usuário desativou as animações do Android. Só é lido na camada de desenho (sem recompor).
-    val animationsOn = remember {
-        Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0f
-    }
-    val floatPhase: State<Float> = if (animationsOn) {
-        rememberInfiniteTransition(label = "flutuar").animateFloat(
-            initialValue = 0f,
-            targetValue = (2 * PI).toFloat(),
-            animationSpec = infiniteRepeatable(tween(durationMillis = 7000, easing = LinearEasing)),
-            label = "faseDoFlutuar"
-        )
-    } else {
-        remember { mutableFloatStateOf(0f) }
-    }
+    // Fase do "flutuar": as fotos oscilam de leve, como pairando no espaço. Fica parado se o usuário desativou
+    // as animações do Android ou enquanto o visualizador cobre a tela. Só é lido na camada de desenho.
+    val floatPhase = rememberFloatPhase(enabled = rememberMotionEnabled(), paused = LocalGalleryCovered.current)
 
-    // Trocar de álbum (outra lista) volta ao começo; recarregar a mesma lista mantém a posição.
     val currentItems by rememberUpdatedState(items)   // os gestos sempre abrem a foto da lista atual
-    val listKey = remember(items) { items.size to items.first().id }
-    var position by remember(listKey) { mutableFloatStateOf(0f) }
-    var lastHaptic by remember(listKey) { mutableIntStateOf(0) }
+    val selection = LocalSelection.current
+    var position by remember { mutableFloatStateOf(0f) }
+    var lastHaptic by remember { mutableIntStateOf(0) }
+    var focusId by remember { mutableStateOf<Long?>(null) }
     var animJob by remember { mutableStateOf<Job?>(null) }
+    // A lista mudou (foto nova ou excluída): a mesma foto continua em foco. No começo, mostra as mais novas.
+    LaunchedEffect(items) {
+        val index = focusId?.let { id -> items.indexOfFirst { it.id == id } } ?: -1
+        position = if (index > 0 && position > 0.5f) index.toFloat() else position.coerceIn(0f, lastIndex.toFloat())
+    }
     val velocity = remember { VelocityTracker() }
 
     fun setPosition(value: Float) {
@@ -250,6 +242,29 @@ fun SpiralGallery(
         val cx = widthPx / 2f
         val cy = heightPx * spec.anchorY
         val halfTilePx = TILE_DP * density / 2f
+        val focusItemId = items[position.roundToInt().coerceIn(0, lastIndex)].id
+        LaunchedEffect(focusItemId) { focusId = focusItemId }
+
+        // Onde cada foto está agora, para a transição de abrir e fechar.
+        val canvasCoords = remember { Ref<LayoutCoordinates>() }
+        HeroAnchorEffect { id ->
+            val origin = canvasCoords.value?.takeIf { it.isAttached }?.positionInRoot() ?: return@HeroAnchorEffect null
+            val i = currentItems.indexOfFirst { it.id == id }
+            val t = i - position
+            if (i < 0 || t < spec.tMin || t > spec.tMax) return@HeroAnchorEffect null
+            val g = spec.geo(t)
+            if (g.alpha < 0.3f) return@HeroAnchorEffect null
+            val halfH = halfTilePx * g.scale * k
+            val halfW = halfH * g.squeeze
+            val center = origin + Offset(cx + g.x * unit, cy + g.y * unit)
+            val rect = Rect(center.x - halfW, center.y - halfH, center.x + halfW, center.y + halfH)
+            HeroShape(
+                mesh = floatArrayOf(rect.left, rect.top, rect.left, rect.bottom, rect.right, rect.top, rect.right, rect.bottom),
+                cropAspect = 1f,          // o cartão é um quadrado (depois achatado)
+                shade = floatArrayOf(g.brightness, g.brightness),
+                bitmap = HeroBitmaps.get(id)
+            )
+        }
 
         // Fio-guia: o caminho que as fotos percorrem.
         Canvas(modifier = Modifier.fillMaxSize()) {
@@ -278,10 +293,11 @@ fun SpiralGallery(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .pointerInput(style, items.size, unit, cx, cy) {
-                    detectTapGestures { tap ->
-                        // Abre a foto tocada. Vale a mais à frente sob o dedo; se o dedo caiu num vão,
-                        // vale a mais à frente num raio de ~12 dp (as fotos de trás são pequenas).
+                .onGloballyPositioned { canvasCoords.value = it }
+                .pointerInput(style, items.size, unit, cx, cy, selection) {
+                    fun photoAt(tap: Offset): MediaItem? {
+                        // Vale a mais à frente sob o dedo; se o dedo caiu num vão, a mais à frente num raio
+                        // de ~12 dp (as fotos de trás são pequenas).
                         val slop = 12.dp.toPx()
                         fun frontmostAt(extra: Float): Int {
                             var best = -1
@@ -303,8 +319,22 @@ fun SpiralGallery(
                             return best
                         }
                         val hit = frontmostAt(0f).takeIf { it >= 0 } ?: frontmostAt(slop)
-                        if (hit >= 0) onItemClick(currentItems[hit])
+                        return if (hit >= 0) currentItems[hit] else null
                     }
+                    detectTapGestures(
+                        onPress = { animJob?.cancel() },
+                        onLongPress = { point ->
+                            val media = photoAt(point) ?: return@detectTapGestures
+                            if (selection != null) {
+                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                selection.toggle(media.id)
+                            }
+                        },
+                        onTap = { point ->
+                            val media = photoAt(point) ?: return@detectTapGestures
+                            if (selection?.active == true) selection.toggle(media.id) else onItemClick(media)
+                        }
+                    )
                 }
                 .pointerInput(style, items.size, unit) {
                     detectDragGestures(
@@ -346,7 +376,7 @@ fun SpiralGallery(
                             .graphicsLayer {
                                 val phase = floatPhase.value + i * 0.9f
                                 val amplitude = g.scale * k * density            // as de trás flutuam menos
-                                translationX = cx + g.x * unit - halfTilePx + cos(phase * 0.7f) * 1.8f * amplitude
+                                translationX = cx + g.x * unit - halfTilePx + cos(phase) * 1.8f * amplitude
                                 translationY = cy + g.y * unit - halfTilePx + sin(phase) * 3.5f * amplitude
                                 scaleX = g.scale * k * g.squeeze
                                 scaleY = g.scale * k
@@ -360,7 +390,8 @@ fun SpiralGallery(
                             model = request,
                             contentDescription = media.name,
                             contentScale = ContentScale.Crop,
-                            modifier = Modifier.fillMaxSize()
+                            modifier = Modifier.fillMaxSize(),
+                            onSuccess = { HeroBitmaps.put(media.id, it.result.drawable) }
                         )
                         if (g.brightness < 0.99f) {
                             Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 1f - g.brightness)))
@@ -374,6 +405,7 @@ fun SpiralGallery(
                                     shape = shape
                                 )
                         )
+                        SelectionMark(media.id)
                     }
                 }
             }

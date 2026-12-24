@@ -2,14 +2,9 @@ package com.exemplo.galeriaespiral
 
 import android.graphics.Paint
 import android.graphics.Path
-import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animate
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -21,7 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -34,13 +28,19 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.node.Ref
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -54,7 +54,6 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
-import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -74,7 +73,7 @@ private const val TEXTURE_CACHE = 90   // miniaturas mantidas na memória
 private val FocusFrame = 0xFF33B5E5.toInt()   // azul "holo" do Jelly Bean
 
 // "Flutuar": giro e sobe e desce suaves do conjunto, em função da fase da animação.
-private fun helixSpin(phase: Float) = sin(phase * 0.7f) * 0.03f
+private fun helixSpin(phase: Float) = sin(phase) * 0.03f      // periódico: sem solavanco quando a fase recomeça
 private fun helixBob(phase: Float, unit: Float) = sin(phase) * 3.5f * unit
 
 @Composable
@@ -93,23 +92,15 @@ fun HelixSpiralGallery(
     val density = LocalDensity.current.density
     val lastIndex = items.size - 1
     val currentItems by rememberUpdatedState(items)
+    val selection = LocalSelection.current
 
-    // "Flutuar": o conjunto balança de leve. Fica parado se o usuário desativou as animações.
-    val motion = rememberMotionEnabled()
-    val floatPhase: State<Float> = if (motion) {
-        rememberInfiniteTransition(label = "flutuar").animateFloat(
-            initialValue = 0f,
-            targetValue = (2 * PI).toFloat(),
-            animationSpec = infiniteRepeatable(tween(durationMillis = 7000, easing = LinearEasing)),
-            label = "faseDoFlutuar"
-        )
-    } else {
-        remember { mutableFloatStateOf(0f) }
-    }
+    // "Flutuar": o conjunto balança de leve. Fica parado se o usuário desativou as animações ou enquanto o
+    // visualizador cobre a tela.
+    val floatPhase = rememberFloatPhase(enabled = rememberMotionEnabled(), paused = LocalGalleryCovered.current)
 
-    val listKey = remember(items) { items.size to items.first().id }
-    var position by remember(listKey) { mutableFloatStateOf(0f) }
-    var lastHaptic by remember(listKey) { mutableIntStateOf(0) }
+    var position by remember { mutableFloatStateOf(0f) }
+    var lastHaptic by remember { mutableIntStateOf(0) }
+    var focusId by remember { mutableStateOf<Long?>(null) }
     var animJob by remember { mutableStateOf<Job?>(null) }
     val velocity = remember { VelocityTracker() }
 
@@ -131,6 +122,12 @@ fun HelixSpiralGallery(
                 animationSpec = spring(dampingRatio = 0.85f, stiffness = Spring.StiffnessMediumLow)
             ) { value, _ -> setPosition(value) }
         }
+    }
+
+    // A lista mudou (foto nova ou excluída): a mesma foto continua em foco. No começo, mostra as mais novas.
+    LaunchedEffect(items) {
+        val index = focusId?.let { id -> items.indexOfFirst { it.id == id } } ?: -1
+        position = if (index > 0 && position > 0.5f) index.toFloat() else position.coerceIn(0f, lastIndex.toFloat())
     }
 
     // Miniaturas já carregadas (por id). Ler daqui na hora de desenhar refaz o desenho quando chega uma nova.
@@ -186,26 +183,60 @@ fun HelixSpiralGallery(
         val fill = remember { Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG) }
         val frame = remember { Paint(Paint.ANTI_ALIAS_FLAG).apply { this.style = Paint.Style.STROKE } }
         val outline = remember { Path() }
+        val glyph = remember { Paint(Paint.ANTI_ALIAS_FLAG) }
 
         val focusItem = items[position.roundToInt().coerceIn(0, lastIndex)]
+        LaunchedEffect(focusItem.id) { focusId = focusItem.id }
+
+        // Onde cada foto está agora, para a transição de abrir e fechar.
+        val canvasCoords = remember { Ref<LayoutCoordinates>() }
+        HeroAnchorEffect { id ->
+            val origin = canvasCoords.value?.takeIf { it.isAttached }?.positionInRoot() ?: return@HeroAnchorEffect null
+            val phase = floatPhase.value
+            val list = currentItems
+            val tile = helixTiles(spec, position, list.size, widthPx, heightPx, unit, helixSpin(phase), helixBob(phase, unit))
+                .lastOrNull { list[it.index].id == id } ?: return@HeroAnchorEffect null
+            HeroShape(
+                mesh = tile.verts.translated(origin.x, origin.y),
+                cropAspect = spec.tileAspect,
+                shade = tile.shade,
+                bitmap = textures[id]?.bitmap
+            )
+        }
+
         Box(
             modifier = Modifier
                 .fillMaxSize()
+                .onGloballyPositioned { canvasCoords.value = it }
                 .semantics {
                     contentDescription = "Espiral de fotos, em foco: ${focusItem.name}"
                     onClick(label = "Abrir foto em foco") { onItemClick(focusItem); true }
                 }
-                .pointerInput(style, items.size, unit, widthPx, heightPx) {
-                    detectTapGestures { tap ->
-                        // Abre a foto tocada (a mais à frente sob o dedo), no mesmo quadro que está desenhado.
+                .pointerInput(style, items.size, unit, widthPx, heightPx, selection) {
+                    // A foto sob o dedo (a mais à frente), no mesmo quadro que está desenhado.
+                    fun photoAt(point: Offset): MediaItem? {
                         val phase = floatPhase.value
                         val list = currentItems
                         val hit = helixTiles(
                             spec, position, list.size, widthPx, heightPx, unit,
                             spin = helixSpin(phase), bobPx = helixBob(phase, unit)
-                        ).hit(tap.x, tap.y, slop = 12.dp.toPx())
-                        if (hit != null) onItemClick(list[hit.index])
+                        ).hit(point.x, point.y, slop = 12.dp.toPx())
+                        return hit?.let { list[it.index] }
                     }
+                    detectTapGestures(
+                        onPress = { animJob?.cancel() },
+                        onLongPress = { point ->
+                            val media = photoAt(point) ?: return@detectTapGestures
+                            if (selection != null) {
+                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                selection.toggle(media.id)
+                            }
+                        },
+                        onTap = { point ->
+                            val media = photoAt(point) ?: return@detectTapGestures
+                            if (selection?.active == true) selection.toggle(media.id) else onItemClick(media)
+                        }
+                    )
                 }
                 .pointerInput(style, items.size, unit) {
                     detectDragGestures(
@@ -239,6 +270,7 @@ fun HelixSpiralGallery(
                     spin = helixSpin(phase),
                     bobPx = helixBob(phase, unit)
                 )
+                val selected = selection?.ids.orEmpty()
                 drawIntoCanvas { canvas ->
                     val nc = canvas.nativeCanvas
                     for (tile in tiles) {
@@ -274,9 +306,15 @@ fun HelixSpiralGallery(
                         outline.close()
                         val focused = abs(tile.offset) < 0.5f
                         val g = (average * 255f).roundToInt()
-                        frame.color = if (focused) FocusFrame else (0xFF000000.toInt() or (g shl 16) or (g shl 8) or g)
-                        frame.strokeWidth = (if (focused) 3f else 1.5f) * density
+                        val marked = items[tile.index].id in selected
+                        frame.color = when {
+                            marked -> Accent.toArgb()
+                            focused -> FocusFrame
+                            else -> 0xFF000000.toInt() or (g shl 16) or (g shl 8) or g
+                        }
+                        frame.strokeWidth = (if (marked) 4f else if (focused) 3f else 1.5f) * density
                         nc.drawPath(outline, frame)
+                        if (marked) drawCheckGlyph(nc, glyph, tile.centerX, tile.centerY, 12f * density)
                     }
                 }
             }
