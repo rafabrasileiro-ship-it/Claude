@@ -61,30 +61,40 @@ const CEUS = {
     vec3 ceu(vec3 d) { float t = (1.5707963 - asin(clamp(d.y, -1.0, 1.0))) / 3.1415927 / 0.56; float a = atan(d.z, d.x) / 6.2831853 + uGira;
       vec3 c = textureGrad(uFoto, vec2(a, 1.0 - clamp(t, 0.002, 0.985)), vec2(0.0006, 0.0), vec2(0.0, 0.001)).rgb;
       return mix(c * c * 0.6 + c * 0.75, uHor, smoothstep(0.02, -0.06, d.y)) * uGanho; }`,
-  noite: `float h1(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+  noite: `
+    float estrela(vec3 d, float n, float corte) { vec3 p = d * n, g = floor(p); float h = fract(sin(dot(g, vec3(12.9, 78.2, 37.7))) * 43758.5), r = length(p - g - 0.5); return step(corte, h) * smoothstep(0.52, 0.12, r) * (0.35 + 0.65 * fract(h * 7919.0)); }
+    float h1(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
     float ruido(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + 1.0), f.x), f.y); }
     vec3 ceu(vec3 d) { float y = max(d.y, 0.0); vec2 q = d.xz / (y + 0.18) * 1.6 + uT * 0.006;
       float n = ruido(q) * 0.55 + ruido(q * 2.1 + 3.0) * 0.3 + ruido(q * 4.3) * 0.15;
-      vec3 c = mix(vec3(0.26, 0.07, 0.24), vec3(0.012, 0.014, 0.05), pow(y, 0.45));
-      c += vec3(0.30, 0.10, 0.26) * smoothstep(0.45, 0.85, n) * exp(-y * 3.0) * 0.9;
-      vec2 e = floor(vec2(atan(d.z, d.x) * 190.0, d.y * 260.0)); c += step(0.9972, h1(e)) * smoothstep(0.15, 0.5, d.y) * 0.5;
+      vec3 c = mix(vec3(0.20, 0.05, 0.20), vec3(0.008, 0.010, 0.042), pow(y, 0.42));
+      c += vec3(0.30, 0.09, 0.27) * smoothstep(0.45, 0.85, n) * exp(-y * 3.0) * 0.5;
+      c += estrela(d, 210.0, 0.9975) * smoothstep(0.15, 0.5, d.y) * 0.8;
       return c; }`,
-  aurora: `float h1(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+  aurora: `
+    float estrela(vec3 d, float n, float corte) { vec3 p = d * n, g = floor(p); float h = fract(sin(dot(g, vec3(12.9, 78.2, 37.7))) * 43758.5), r = length(p - g - 0.5); return step(corte, h) * smoothstep(0.52, 0.12, r) * (0.35 + 0.65 * fract(h * 7919.0)); }
+    float h1(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
     float ruido(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + 1.0), f.x), f.y); }
     vec3 ceu(vec3 d) { float y = max(d.y, 0.0);
-      vec3 c = mix(vec3(0.55, 0.62, 0.72), vec3(0.10, 0.22, 0.42), smoothstep(0.0, 0.22, y)); c = mix(c, vec3(0.012, 0.03, 0.10), smoothstep(0.12, 0.75, y));
-      c += vec3(0.75, 0.32, 0.30) * exp(-abs(d.y) * 16.0) * (0.35 + 0.65 * max(0.0, d.x * 0.8 - d.z * 0.6));
-      vec3 e = floor(d * 230.0); c += step(0.9983, fract(sin(dot(e, vec3(12.9, 78.2, 37.7))) * 43758.5)) * smoothstep(0.2, 0.55, y) * 0.9;
+      vec3 c = mix(vec3(0.17, 0.25, 0.38), vec3(0.030, 0.075, 0.19), smoothstep(0.0, 0.20, y)); c = mix(c, vec3(0.006, 0.014, 0.055), smoothstep(0.10, 0.70, y));
+      c += vec3(0.62, 0.24, 0.22) * exp(-abs(d.y) * 15.0) * (0.22 + 0.65 * max(0.0, d.x * 0.8 - d.z * 0.6));
+      c += estrela(d, 230.0, 0.9965) * smoothstep(0.14, 0.5, y) * 1.3;
       float a = atan(d.x, -d.z), s = 0.0; vec3 au = vec3(0.0);
       for (int i = 0; i < 3; i++) { float k = float(i), b = 0.15 + 0.12 * k + 0.07 * sin(a * (1.6 + k) + uT * 0.10 + k * 2.0) + 0.05 * ruido(vec2(a * 3.0 + k * 7.0, uT * 0.08));
         float h = (d.y - b) / (0.24 + 0.05 * k), r = ruido(vec2(a * 34.0 + k * 11.0 + uT * 0.25, k)) * 0.6 + ruido(vec2(a * 9.0 - uT * 0.12, k + 5.0)) * 0.7;
         float v = smoothstep(-0.05, 0.06, h) * exp(-max(h, 0.0) * 2.6) * r * step(h, 3.0); au += v * mix(vec3(0.10, 1.0, 0.55), vec3(0.62, 0.22, 0.95), clamp(h * 1.1, 0.0, 1.0)); }
-      return c + au * 0.85; }`,
-  lua: `uniform vec3 uSolD;
-    vec3 ceu(vec3 d) { vec3 g = floor(d * 250.0), h = fract(sin(vec3(dot(g, vec3(12.9, 78.2, 37.7)), dot(g, vec3(39.3, 11.1, 83.1)), dot(g, vec3(73.1, 52.2, 9.1)))) * 43758.5);
-      vec3 c = step(0.9966, h.x) * mix(vec3(0.7, 0.8, 1.0), vec3(1.0, 0.85, 0.65), h.y) * (0.25 + h.z * h.z * 1.6);
+      return c + au * 0.95; }`,
+  lua: `uniform vec3 uSolD; uniform sampler2D uFoto;
+    float estrela(vec3 d, float n, float corte) { vec3 p = d * n, g = floor(p); float h = fract(sin(dot(g, vec3(12.9, 78.2, 37.7))) * 43758.5), r = length(p - g - 0.5); return step(corte, h) * smoothstep(0.52, 0.12, r) * (0.35 + 0.65 * fract(h * 7919.0)); }
+    vec3 ceu(vec3 d) { vec3 c = vec3(0.80, 0.88, 1.0) * (estrela(d, 260.0, 0.9930) * 1.1 + estrela(d.zxy, 120.0, 0.9975) * 2.6) + vec3(1.0, 0.82, 0.6) * estrela(d.yzx, 170.0, 0.9965) * 1.6;
       float v = dot(d, normalize(vec3(0.35, 0.55, -0.5))); c += vec3(0.10, 0.08, 0.13) * exp(-v * v * 14.0) * 0.6;
-      float s = dot(d, uSolD); c += vec3(1.0, 0.95, 0.85) * (smoothstep(0.9990, 0.9994, s) * 12.0 + pow(max(s, 0.0), 600.0) * 1.5); return c; }`,
+      float s = dot(d, uSolD); c += vec3(1.0, 0.95, 0.85) * (smoothstep(0.9990, 0.9994, s) * 12.0 + pow(max(s, 0.0), 600.0) * 1.5);
+      // a Terra nascendo atrás do gol do fundo
+      const vec3 E = vec3(-0.2045, 0.1880, -0.9606), DX = vec3(0.9781, 0.0, -0.2082), DY = vec3(0.0391, 0.9822, 0.1839); const float raio = 0.098;
+      if (dot(d, E) > 0.95) { vec2 q = vec2(dot(d, DX), dot(d, DY)) / raio; float r = length(q), z = sqrt(max(0.0, 1.0 - r * r)); vec3 L = normalize(vec3(0.62, 0.34, 0.66)); float nl = dot(vec3(q, z), L);
+        float w = fwidth(r), disco = 1.0 - smoothstep(1.0 - w, 1.0 + w, r); vec3 t = textureGrad(uFoto, q * 0.5 + 0.5, dFdx(q) * 0.5, dFdy(q) * 0.5).rgb; t = t * t * 1.5 * smoothstep(-0.08, 0.55, nl) + vec3(0.12, 0.30, 0.85) * pow(1.0 - z, 3.0) * smoothstep(-0.1, 0.5, nl) * 0.9;
+        float aro = exp(-max(r - 1.0, 0.0) * 13.0) * (0.12 + 0.88 * smoothstep(-0.3, 0.7, dot(q / max(r, 0.001), L.xy))); c = mix(c * (1.0 - aro) + vec3(0.10, 0.32, 1.0) * aro * 0.75, t, disco); }
+      return c; }`,
 };
 
 function criaCeu(vis, u, foto) {
@@ -250,7 +260,7 @@ export async function carregaEstadio(est, renderer, { cores = ['#1559e8', '#e528
   const [glb, det, piso, placas, foto] = await Promise.all([
     conta(carregaGlb(`modelos/estadio_${id}.glb`)), conta(textura(`tex/det_${id}.jpg`, { repete: true, dados: true })),
     conta(textura(`tex/piso_${id}.jpg`, { repete: true, dados: true, aniso: 8 })), conta(textura(`tex/placas_${id}.jpg`, { aniso: 8 })),
-    conta(vis.ceu.tipo === 'foto' ? textura(`tex/ceu_${id}.jpg`) : Promise.resolve(null))]);
+    conta(vis.ceu.tipo === 'foto' || vis.ceu.tipo === 'lua' ? textura(`tex/ceu_${id}.jpg`) : Promise.resolve(null))]);
   if (foto) foto.wrapS = THREE.RepeatWrapping;
   const ex = glb.extras, solD = new V3(...(ex.sol ? ex.sol.dir : [0.2, 1, 0.3])).normalize(), solC = ex.sol ? new THREE.Color(...ex.sol.cor) : new THREE.Color(0, 0, 0);
   const cubo = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });

@@ -98,19 +98,23 @@ class Acervo:
         self.m.append(np.full(len(p), self._id(nome), 'i4') if isinstance(nome, str) else np.array([self._id(x) for x in nome], 'i4'))
 
     def grade(self, P, N, U, nome, fecha=False):
-        """P, N: (i, j, 3); U: (i, j, 2). Vira triângulos, com a frente para o lado de N."""
+        """P, N: (i, j, 3); U: (i, j, 2). Vira triângulos, com a frente para o lado de N.
+        nome: um material, ou uma matriz (i, j) de nomes, um por vértice (as cores se misturam na passagem)."""
         a, b, c, d = (slice(None, -1), slice(None, -1)), (slice(1, None), slice(None, -1)), (slice(1, None), slice(1, None)), (slice(None, -1), slice(1, None))
         def quad(X):
             return np.stack([X[a], X[b], X[c], X[a], X[c], X[d]], 2).reshape(-1, X.shape[-1])
         p, n, u = quad(P), quad(N), quad(U)
+        por_vertice = not isinstance(nome, str)
+        if por_vertice:
+            M = np.array([[self._id(x) for x in linha] for linha in nome], 'i4')[..., None]; m = quad(M)
         t = p.reshape(-1, 3, 3)
         g = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
         inv = np.einsum('ij,ij->i', g, n.reshape(-1, 3, 3).sum(1)) < 0
-        for X in (p, n, u):
+        for X in (p, n, u) + ((m,) if por_vertice else ()):
             Y = X.reshape(-1, 3, X.shape[-1]); Y[inv] = Y[inv][:, ::-1]
         bom = np.linalg.norm(g, axis=1) > 1e-7
         k = np.repeat(bom, 3)
-        self.solto(p[k], n[k], u[k], nome)
+        self.solto(p[k], n[k], u[k], [self.nomes[i] for i in m[k][:, 0]] if por_vertice else nome)
 
     def objetos(self, obs, uvesc=1.0):
         """Peças do kit (objetos do Blender), com uv por projeção em caixa."""
@@ -454,7 +458,9 @@ def sondas_de(d):
     v = soma / np.maximum(k, 1)[:, None] - p
     m = np.linalg.norm(v, axis=1, keepdims=True)
     v = v / np.maximum(m, 1e-6) * np.minimum(m * .3, .22)
-    return (p + v + n * .03).astype('f4'), n.astype('f4')
+    n = n / np.maximum(1e-6, np.linalg.norm(n, axis=1, keepdims=True))
+    v -= n * np.minimum(0, (v * n).sum(1, keepdims=True))        # em superfície convexa o meio das faces fica para dentro: não enterra a sonda
+    return (p + v + n * (.03 + np.minimum(m * .012, .25))).astype('f4'), n.astype('f4')
 
 
 # ------------------------------------------------------------------ exportação
@@ -515,7 +521,8 @@ class GlbEstadio(Glb):
         self._no(nome, {'attributes': at, 'indices': ia}, meio, esc, extras)
 
     def pontos(self, nome, p, dados, extras=None):
-        """Lugares da torcida: posição e 4 bytes (luz rgb e sorteio)."""
+        """Lugares da torcida: posição e 4 bytes (luz rgb e sorteio). Embaralhados: aparelho fraco desenha só os primeiros."""
+        k = np.random.default_rng(3).permutation(len(p)); p, dados = p[k], dados[k]
         q, meio, esc = self._pos(p)
         at = {'POSITION': self._acc(q, 5122, 'VEC3', True, limites=True, passo=8), 'COLOR_0': self._acc(dados.astype('u1'), 5121, 'VEC4', True)}
         self._no(nome, {'attributes': at, 'mode': 0}, meio, esc, extras)

@@ -34,7 +34,7 @@ export class Motor {
 
   aplica() {
     const [pr, parte, sombra] = NIVEIS[this.nivel], r = this.r; r.setPixelRatio(Math.min(devicePixelRatio || 1, pr) * (this.nivel > 3 && !movel ? 1 : 1)); this.tela();
-    const E = this.E; if (!E) return; if (E.torcida) E.torcida.geometry.instanceCount = Math.round(E.torcida.userData.total * parte);
+    const E = this.E; if (!E) return; if (E.torcida) { const n = E.torcida.geometry.instanceCount = Math.round(E.torcida.userData.total * parte); if (E.torcida.userData.luzes) E.torcida.userData.luzes.geometry.instanceCount = n; }
     const s = E.sol.shadow; if (s.mapSize.x !== sombra) { s.mapSize.set(sombra, sombra); if (s.map) { s.map.dispose(); s.map = null; } }
   }
 

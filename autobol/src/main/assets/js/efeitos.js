@@ -125,8 +125,10 @@ export class Decalques {
         void main() { float r = length(vP), a = 0.0, soma = 0.0; vec3 c = vC.rgb; int k = int(vB.z + 0.5);
           if (k == 0) { vec2 q = max(abs(vP) - vec2(0.42, 0.62), 0.0) / vec2(0.58, 0.38); a = pow(clamp(1.0 - length(q), 0.0, 1.0), 1.6) * vC.a; }
           else if (k == 1) { float g = atan(vP.x, vP.y); a = aro(r, 0.80, 0.90) * (0.75 + 0.25 * step(0.0, sin(g * 12.0 + uT * 3.0))) * vC.a; vec2 q = vec2(abs(vP.x), vP.y - 0.94); a = max(a, step(q.x * 1.1 + max(-q.y, 0.0) * 0.0, 0.11 - max(q.y, 0.0) * 1.9) * step(-0.02, q.y) * vC.a); soma = 0.35; }
-          else if (k == 2) { float cheio = vB.w, g = atan(vP.x, vP.y) / 6.2831853 + 0.5; a = aro(r, 0.80, 0.94) * (g < cheio ? 1.0 : 0.22); vec2 q = vP * 1.75; float raio = step(abs(q.x - 0.16 + q.y * 0.42), 0.20) * step(0.0, q.y) * step(q.y, 0.95) + step(abs(q.x + 0.16 + q.y * 0.42), 0.20) * step(q.y, 0.0) * step(-0.95, q.y) + step(abs(q.y), 0.13) * step(abs(q.x), 0.42);
-            float on = step(0.999, cheio); a = max(a, min(raio, 1.0) * mix(0.25, 1.0, on)); a = max(a, (1.0 - smoothstep(0.0, 1.0, r)) * 0.35 * on * (0.8 + 0.2 * sin(uT * 5.0))); a *= vC.a; soma = 0.6 * on; }
+          else if (k == 2) { float cheio = vB.w, g = atan(vP.x, vP.y) / 6.2831853 + 0.5, on = step(0.999, cheio); vec2 q = vP * 1.75;
+            float raio = min(1.0, step(abs(q.x - 0.16 + q.y * 0.42), 0.20) * step(0.0, q.y) * step(q.y, 0.95) + step(abs(q.x + 0.16 + q.y * 0.42), 0.20) * step(q.y, 0.0) * step(-0.95, q.y) + step(abs(q.y), 0.13) * step(abs(q.x), 0.42));
+            float luz = max(aro(r, 0.80, 0.93) * (g < cheio ? 1.0 : 0.25), raio * mix(0.3, 1.0, on)), base = 1.0 - smoothstep(0.97, 1.0, r);
+            a = max(luz, base * 0.62) * vC.a; c = mix(vec3(0.012, 0.03, 0.028) + c * 0.16 * on * (0.75 + 0.25 * sin(uT * 5.0)) * (1.0 - r * 0.6), c * mix(1.0, 1.7, on), luz); }
           else if (k == 3) { a = (aro(r, 0.86, 0.97) + aro(r, 0.0, 0.10)) * vC.a; }
           else { a = aro(r, vB.w * 0.72, vB.w) * vC.a; soma = 0.8; }
           if (a < 0.004) discard; gl_FragColor = vec4(c, 1.0);${FIM} gl_FragColor = vec4(gl_FragColor.rgb * a, a * (1.0 - soma)); }`,

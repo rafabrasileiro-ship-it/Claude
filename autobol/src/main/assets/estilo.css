@@ -96,7 +96,7 @@ h2 { font: 400 calc(var(--u) * 1.95)/1.05 'Shrikhand', sans-serif; }
 /* placas inclinadas com as faixas dos times na borda */
 .placa { position: absolute; background: var(--papel); --f: calc(var(--u) * .95); }
 .placa::before, .placa::after { content: ''; position: absolute; }
-.lado-e { left: 0; top: 0; bottom: 0; width: calc(max(35vw, var(--u) * 21) + var(--e)); padding: var(--c) calc(12vh + 1.2em) var(--b) calc(var(--e) + 1.1em); display: flex; flex-direction: column; justify-content: center; clip-path: polygon(0 0, 100% 0, calc(100% - 15vh) 100%, 0 100%); }
+.lado-e { left: 0; top: 0; bottom: 0; width: calc(max(36vw, var(--u) * 23) + var(--e)); padding: var(--c) calc(12vh + 2.9em) var(--b) calc(var(--e) + 1.1em); display: flex; flex-direction: column; justify-content: center; clip-path: polygon(0 0, 100% 0, calc(100% - 15vh) 100%, 0 100%); }
 .lado-e::before { inset: 0; background: linear-gradient(var(--azul), var(--azul)); clip-path: polygon(calc(100% - var(--f) * 2) 0, calc(100% - var(--f)) 0, calc(100% - 15vh - var(--f)) 100%, calc(100% - 15vh - var(--f) * 2) 100%); }
 .lado-e::after { inset: 0; background: var(--rubro); clip-path: polygon(calc(100% - var(--f)) 0, 100% 0, calc(100% - 15vh) 100%, calc(100% - 15vh - var(--f)) 100%); }
 .lado-d { right: 0; top: 0; bottom: 0; width: calc(max(37vw, var(--u) * 21) + var(--d)); padding: calc(var(--c) + .4em) calc(var(--d) + .6em) var(--b) calc(12vh + 1.6em); display: flex; flex-direction: column; justify-content: center; gap: .75em; clip-path: polygon(15vh 0, 100% 0, 100% 100%, 0 100%); }

@@ -36,10 +36,10 @@ export const VISUAL = {
   maracana: {
     id: 'maracana', exposicao: 0.95, ambiente: 1.0, detEscala: 0.3, emissao: 3, rede: '#ffffff', torcida: 'brasil', goleiro: 'goleiro',
     ceu: { tipo: 'foto', gira: 0.10, ganho: 1.0, horizonte: '#a9c4d8' },
-    nevoa: { cor: '#a9c6dd', dens: 0.0022, max: 0.6 },
+    nevoa: { cor: '#a3c0dc', dens: 0.0016, max: 0.6 },
     poeira: '#7fae55', marca: '#2f4a1c',
     chao: {
-      a: '#1f5a17', b: '#6fae3a', linha: '#ffffff', forca: 0.92, escala: 5.5, relevo: 1.3,
+      a: '#1a4a12', b: '#568f2b', linha: '#ffffff', forca: 0.92, escala: 5.5, relevo: 1.3,
       glsl: `float fx = smoothstep(0.47, 0.53, abs(fract(p.y / 11.1 + 0.25) - 0.5) * 2.0 ), fy = smoothstep(0.47, 0.53, abs(fract(p.x / 11.33 + 0.25) - 0.5) * 2.0);
         cor = mix(uCorA, uCorB, clamp(lum * 1.5 - 0.25, 0.0, 1.0)) * mix(0.80, 1.14, fx) * mix(0.95, 1.04, fy);
         cor = mix(cor, uLinha, li * uLinhaF * smoothstep(0.12, 0.3, a.b + 0.1));`,
@@ -61,25 +61,25 @@ export const VISUAL = {
     placar: { luz: 2.2, desenha: painel({ fundo: '#05060c', texto: '#ffffff', azul: '#39d5ff', vermelho: '#ff4a86', brilho: 16 }) },
   },
   antartida: {
-    id: 'antartida', exposicao: 1.0, ambiente: 1.1, detEscala: 0.3, emissao: 3, rede: '#ffffff', torcida: 'pinguins', goleiro: 'pinguim',
+    id: 'antartida', exposicao: 1.12, ambiente: 1.15, detEscala: 0.3, emissao: 1.7, placasLuz: 0.18, rede: '#ffffff', torcida: 'pinguins', goleiro: 'pinguim',
     ceu: { tipo: 'aurora' },
-    nevoa: { cor: '#7d9cc0', dens: 0.0034, max: 0.7 },
+    nevoa: { cor: '#4d6a92', dens: 0.0026, max: 0.62 },
     poeira: '#e8f4ff', marca: '#cfe6f5',
     chao: {
       a: '#1c5877', b: '#d6eef8', linha: '#c8202f', forca: 0.8, escala: 9, relevo: 0.35, reflexo: 0.8,
-      glsl: `float q = clamp(lum * 1.9 - 0.55, 0.0, 1.0); cor = mix(uCorA, uCorB, q * q * 0.75 + 0.10); float neve = smoothstep(0.52, 0.74, b.b * 0.7 + a.b * 0.35 + 0.02); cor = mix(cor, vec3(0.86, 0.93, 1.0), neve * 0.75);
-        vec3 lc = abs(p.y) < 1.0 || length(p) < 10.0 ? vec3(0.75, 0.05, 0.08) : vec3(0.04, 0.16, 0.62); cor = mix(cor, lc, li * uLinhaF * (1.0 - neve * 0.4)); gloss = 1.0 + neve * 3.0; bri = 1.2 * (1.0 - neve);`,
+      glsl: `li = 1.0 - smoothstep(0.30 - fwidth(ld), 0.30 + fwidth(ld), ld); float q = clamp(lum * 1.9 - 0.55, 0.0, 1.0); cor = mix(uCorA, uCorB, q * q * 0.75 + 0.10); float neve = smoothstep(0.52, 0.74, b.b * 0.7 + a.b * 0.35 + 0.02); cor = mix(cor, vec3(0.80, 0.90, 1.0), neve * 0.60);
+        vec3 lc = abs(p.y) < 1.0 || length(p) < 10.0 ? vec3(0.80, 0.03, 0.06) : vec3(0.03, 0.12, 0.70); cor = mix(cor, lc, li * 0.9); gloss = 1.0 + neve * 3.0; bri = 1.2 * (1.0 - neve);`,
     },
     placar: { luz: 1.6, desenha: painel({ fundo: '#0b2236', texto: '#ffffff', azul: '#7cc4ff', vermelho: '#ff8a7a', brilho: 8 }) },
   },
   lua: {
-    id: 'lua', exposicao: 1.0, ambiente: 0.8, detEscala: 0.22, emissao: 3, placasLuz: 0.5, rede: '#dfe8f2', torcida: 'lua', goleiro: 'astronauta',
+    id: 'lua', exposicao: 0.80, ambiente: 0.9, detEscala: 0.22, emissao: 3, placasLuz: 0.5, rede: '#dfe8f2', torcida: 'lua', goleiro: 'astronauta',
     ceu: { tipo: 'lua' },
     nevoa: { cor: '#0a0b10', dens: 0.0010, max: 0.35 },
     poeira: '#b9b6ae', marca: '#3b3a38',
     chao: {
       a: '#4f4e4d', b: '#b4b1aa', linha: '#ffd23a', forca: 0.85, escala: 9, relevo: 2.4,
-      glsl: `cor = mix(uCorA, uCorB, clamp(lum * 1.6 - 0.3, 0.0, 1.0)); li *= smoothstep(0.26, 0.48, a.b * 0.55 + b.b * 0.45 + 0.05); cor = mix(cor, uLinha, li * uLinhaF);`,
+      glsl: `li = 1.0 - smoothstep(0.24 - fwidth(ld), 0.24 + fwidth(ld), ld); cor = mix(uCorA, uCorB, clamp(lum * 1.15 - 0.08, 0.0, 1.0)); li *= smoothstep(0.16, 0.40, a.b * 0.55 + b.b * 0.45 + 0.05); cor = mix(cor, uLinha, li * 0.95);`,
     },
     placar: { luz: 1.8, desenha: painel({ fundo: '#0a0d12', texto: '#e9fff8', azul: '#7fb4ff', vermelho: '#ff8a6b', brilho: 10 }) },
   },

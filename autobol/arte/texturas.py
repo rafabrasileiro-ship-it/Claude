@@ -1,5 +1,5 @@
 # Baixa texturas CC0 (Poly Haven e ambientCG) e monta os arquivos compactos que o jogo usa em src/main/assets/tex.
-#   python arte/texturas.py [piso] [det] [ceu]
+#   python arte/texturas.py [piso] [det] [ceu] [terra]
 #
 # piso_<estádio>.jpg: vermelho/verde = relevo (normal), azul = claro/escuro. As cores do chão ficam no código.
 # det_<estádio>.jpg:  cada canal é um grão diferente em tons de cinza (0,5 = neutro) para paredes e arquibancadas.
@@ -86,6 +86,15 @@ def ceu(nome, id, larg=2048, corte=.56, ganho=1.0):
     im.save(arq, quality=80, optimize=True); print(arq.split('/')[-1], im.size, os.path.getsize(arq) // 1024, 'KB')
 
 
+def terra(tam=512):
+    """A Terra vista da Lua, com o Brasil de frente: foto da câmera EPIC (NASA/NOAA, domínio público), 20/12/2016."""
+    im = Image.open(baixa('https://epic.gsfc.nasa.gov/archive/natural/2016/12/20/png/epic_1b_20161220162057.png', 'epic_terra.png')).convert('RGB')
+    a = np.asarray(im, 'f4') / 255; m = a.max(2) > .06; ys, xs = np.where(m); x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
+    im = im.crop((x0, y0, x1 + 1, y1 + 1)).resize((tam, tam), Image.LANCZOS); a = np.asarray(im, 'f4') / 255
+    c = a.mean(2, keepdims=True); a = np.clip((c + (a - c) * 1.55 - .06) * 1.28, 0, 1) ** .95                      # mais cor e contraste
+    arq = os.path.join(SAIDA, 'ceu_lua.jpg'); Image.fromarray((a * 255).astype('u1')).save(arq, quality=86, optimize=True); print('ceu_lua.jpg', tam, os.path.getsize(arq) // 1024, 'KB')
+
+
 if __name__ == '__main__':
     q = sys.argv[1:] or ['piso', 'det', 'ceu']
     if 'piso' in q:
@@ -100,6 +109,9 @@ if __name__ == '__main__':
         detalhe('toquio', acg('Concrete034', 'Color'), ph('concrete_panels', 'Diffuse'), acg('Fabric030', 'Color'))
         detalhe('antartida', ph('snow_02', 'Diffuse'), acg('Ice001', 'Color'), acg('Snow013', 'Color'))
         detalhe('lua', ph('moon_01', 'Diffuse'), ph('moon_macro_01', 'Diffuse'), acg('Concrete034', 'Color'))
+    if 'terra' in q:
+        terra()
     if 'ceu' in q:
         ceu('coliseu', 'kloppenheim_06_puresky')
         ceu('maracana', 'kloofendal_48d_partly_cloudy_puresky')
+        terra()
