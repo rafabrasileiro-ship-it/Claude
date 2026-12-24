@@ -139,15 +139,20 @@ def cofre(M, poly, H, zf, yb, poco=(), zs=.10, aba=.034, folga=.05, mat='paint',
             for j in range(k): y = yo + (yi - yo) * j / (k - 1); V.append((x, y, zsh(x, y)))
             z0 = zsh(x, yi)
             for j in range(1, 4): V.append((x, yi, z0 + (zf - z0) * j / 3))
-        m = k + 4; F = [[i * m + j, i * m + j + 1, (i + 1) * m + j + 1, (i + 1) * m + j] for i in range(len(X) - 1) for j in range(m - 1)]; mt = [mat if j < 1 else mat if j < k else fundo for i in range(len(X) - 1) for j in range(m - 1)]
+        m = k + 4; F = [[i * m + j, i * m + j + 1, (i + 1) * m + j + 1, (i + 1) * m + j] for i in range(len(X) - 1) for j in range(m - 1)]; mt = mat
         c = np.array([0, 0, 0.]); f = F[1]; a = np.cross(np.array(V[f[1]]) - V[f[0]], np.array(V[f[3]]) - V[f[0]]); F = F if a[2] > 0 else [f[::-1] for f in F]; M.mesh(V, F, mt, 35, wear=.25)
+        for xe, xs in ((x0, x0 - folga), (x1, x1 + folga)):  # a parede continua por baixo da borda até encostar no corta-fogo e na frente
+            ya, yc = lim(xe); yi = s * min(yb, abs(yc if s > 0 else ya)); z0 = zsh(xe, yi); W = [(xx, yi, z0 + (zf - z0) * j / 3) for xx in (xe, xs) for j in range(4)] + [(xe, yi * 1.0 + s * .10, z0), (xs, yi + s * .10, z0)]; F = [[j, j + 1, j + 5, j + 4] for j in range(3)] + [[8, 0, 4, 9]]; q = np.cross(np.array(W[1]) - W[0], np.array(W[4]) - W[0]); M.mesh(W, F if q[1] * s < 0 else [f[::-1] for f in F], mat, 35, wear=.25)
+        for x in np.arange(x0 + .10, x1 - .06, .17):        # nervuras estampadas na parede do poço, com um rebite em cima
+            zt = min(zsh(x - .03, yi), zsh(x + .03, yi)) - .05
+            if zt - zf > .12: M.box((x, yi - s * .004, (zf + .05 + zt) / 2), (.052, .016, zt - zf - .05), mat, .007, wear=.4); M.cyl((x + .085, yi - s * .001, zt - .015), (x + .085, yi - s * .008, zt - .015), .009, 'steel', seg=8)
     # frente, corta-fogo e piso: as duas paredes ficam recuadas por baixo da borda
     for x, sg in ((x0 - folga, 1), (x1 + folga, -1)):
         ya, yc = lim(x); Y = np.unique(np.round(np.r_[np.linspace(ya, yc, 13), -min(yb, abs(ya)), min(yb, yc)], 4)); V = []
         for y in Y:
             zt = H(min(max(x, x0), x1), y) - .034; zb_ = zf if abs(y) <= yb + 1e-4 else zsh(min(max(x, x0), x1), y)
             for j in range(4): V.append((x, y, zt + (zb_ - zt) * j / 3))
-        F = [[i * 4 + j, i * 4 + j + 1, (i + 1) * 4 + j + 1, (i + 1) * 4 + j] for i in range(len(Y) - 1) for j in range(3)]; f = F[0]; a = np.cross(np.array(V[f[1]]) - V[f[0]], np.array(V[f[3]]) - V[f[0]]); F = F if a[0] * sg > 0 else [f[::-1] for f in F]; M.mesh(V, F, mat if sg > 0 else 'black', 35, wear=.25)
+        F = [[i * 4 + j, i * 4 + j + 1, (i + 1) * 4 + j + 1, (i + 1) * 4 + j] for i in range(len(Y) - 1) for j in range(3)]; f = F[0]; a = np.cross(np.array(V[f[1]]) - V[f[0]], np.array(V[f[3]]) - V[f[0]]); F = F if a[0] * sg > 0 else [f[::-1] for f in F]; M.mesh(V, F, mat, 35, wear=.25)
     M.box(((x0 + x1) / 2, 0, zf - .01), (x1 - x0 + 2 * folga, 2 * yb, .02), 'iron', 0); x0 -= folga; x1 += folga
     return dict(x0=x0, x1=x1, y0=y0, y1=y1, zsh=zsh, H=H, yb=yb, zf=zf)
 
@@ -206,7 +211,7 @@ CARROS.update(hood((19,), ret(.72, 3.10, .72, .58), 1.60, .92, .56, [], (1.90, 0
 CARROS.update(hood((10,), ret(-2.02, -.98, .44, .46), .80, .60, .42, [], (-1.50, 0, .62, 'y', 1.05), (-1.46, 1.05, 252, 4.0), -64, rad=0, folga=.08))
 CARROS.update(hood((18,), ret(-1.86, -.46, .44), 1.60, 1.12, .40, [], (-1.16, 0, 1.14, 'x', 1.05), (-1.10, 1.62, 25, 4.4), 60, lado=1, rad=0, bat=0, zs=.14))
 CARROS.update(hood((27,), ret(1.02, 2.26, .56), 1.60, 1.10, .44, [(1.58, .66, .74)], (1.62, 0, 1.12, 'x', 1.30), (1.62, 1.75, 50, 5.0), 66, lado=1, yc=-.36, rad=0, zs=.16))
-CARROS.update(hood((26,), ret(-.24, 2.32, .74), 1.95, 1.42, .53, [], (1.00, 0, 1.44, 'x', 1.50), (1.00, 2.3, 48, 6.4), 72, lado=1, rad=0, bat=0, zs=.12, up=.12, nx=3))
+CARROS.update(hood((26,), ret(-.24, 2.32, .74), 1.95, 1.42, .53, [], (1.00, 0, 1.44, 'x', 1.50), (.80, 2.2, 24, 6.4), 72, lado=1, rad=0, bat=0, zs=.12, up=.12, nx=3))
 CARROS.update(hood((21,), [(.94, -.36), (1.74, -.32), (1.74, .32), (.94, .36)], .955, .70, .30, [], (1.34, 0, .43, 'x', 1.10), (1.34, .85, 60, 3.6), 62, simples=.93, rad=0))
 CARROS.update({28: dict(cabine=1, poly=ret(1.99, 4.20, 1.2), zf=1.02, mot=(2.62, 0, 1.03, 'x', 1.55), cam=(2.70, 1.75, 338, 6.4), ang=-52)})
 MOTORES = [(.735, .762, .624), (.847, .86, .667), (.826, .95, .588), (.971, .86, .653), (1.02, .82, .65), (1.285, .832, .773)]     # comprimento, largura e altura dos seis motores (sem as correntes)
@@ -266,6 +271,8 @@ def fecha(i, c, m, st, pv, pc, M, tam, resto, piv, yc, obs):
     n = dict(P=np.concatenate(M.V), N=np.concatenate(M.N), U=np.concatenate(M.UV), W=np.concatenate(M.WEAR), A=M.AO, M=np.concatenate(M.MAT).astype(np.uint8), K=np.concatenate(M.NODE).astype(np.uint8), F=np.concatenate(M.FREE).astype(np.uint8), G=np.concatenate(M.GRP)); n['P'] = n['P'].copy(); n['P'][n['K'] == 1] -= piv; n['P'][n['K'] == 0] += [0, yc, 0]; resto['P'][..., 1] += yc; dy = lambda a: (a[0], [a[1][0], a[1][1] + yc, *a[1][2:]]); M.anch = [dy(a) for a in M.anch]; M.nodes = [M.nodes[0]] + [dy(a) for a in M.nodes[1:]]
     q = dict(tam); q['P'] = tam['P'] - piv; q['K'] = np.full(len(q['K']), 1, np.uint8); q['G'] = np.zeros(len(q['K']), int); novo = une(q, n)
     fl = lambda a: [a[0], a[1][0], -a[1][1], *a[1][2:]]; anch = [[a[0], a[1][0], -a[1][1], a[1][2], a[1][3], -a[1][4] if a[0] == 21 else a[1][4], a[1][5], a[1][6]] for a in M.anch]
+    # encaixe 25: quais armas ficam sobre a tampa e sobem com ela (1 central, 2 duplas, 4 pesada, 8 traseira, 16 míssil do caça)
+    po = Polygon(c['poly']).buffer(.03); sob = sum(b for t, b in ((1, 1), (11, 2), (2, 4), (3, 8), (12, 16)) for a in m.anch if a[0] == t and po.contains(Point(a[1], abs(a[2]) - yc)) and a[3] > c.get('zf', 0)); anch.append([25, 0, 0, 0, 0, 0, 0, sob]); obs += '; armas na tampa %d' % sob
     v = grava(pc, novo, m.sc, m.box, [fl(a) for a in M.nodes], anch, 3); w = grava(pv, resto, m.sc, m.box, m.nodes, m.anch + [[30, piv[0], -piv[1] - yc, piv[2], 0, 0, 0, 1]], len(m.grp)); print('capô %02d: tampa %d triângulos, cofre+forro %d; c %s v %s%s' % (i, len(q['P']), len(n['P']), v, w, obs), flush=True)
 
 if __name__ == '__main__':

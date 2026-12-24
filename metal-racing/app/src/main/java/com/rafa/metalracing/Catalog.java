@@ -146,6 +146,16 @@ final class Catalog {
           new Part("Reativa", 13000, 50, 0.10f, 0.25f, 1.30f), new Part("Titânio", 28500, 90, 0.25f, 0.15f, 1.50f) },
     };
 
+    /** O que muda em cada peça, para o painel da bancada. */
+    static final String[][] PART_DESC = {
+        {"O motor que veio com o veículo.", "Oito cilindros e carburador: mais fôlego em todas as marchas.", "Dois turbos empurram mais ar para dentro dos cilindros.", "Dez cilindros com coletor de alumínio, gira mais alto.", "Doze cornetas de admissão, uma por cilindro.", "Dezesseis cilindros e dois compressores no alto."},
+        {"Molas de fábrica, macias e gastas.", "Molas mais curtas e amortecedores a gás.", "Mola e amortecedor em uma peça só, com regulagem.", "Dois amortecedores por roda, com reservatório separado."},
+        {"Os pneus do veículo, melhores no asfalto seco.", "Blocos altos para terra e cascalho.", "Pregos de aço que agarram no gelo.", "Garras fundas que jogam a lama para fora.", "Anéis magnéticos que prendem o pneu à pista."},
+        {"Disco liso e pinça de um pistão.", "Disco duplo, com dutos de ar no meio.", "Disco furado e pinça vermelha de quatro pistões.", "Um sensor em cada roda: freia forte sem travar."},
+        {"Só a lataria, sem apoio do vento.", "Lâmina na frente, que segura o nariz no chão.", "Asa que empurra a traseira para baixo.", "Difusor, saias e aletas: o conjunto completo."},
+        {"Só a chapa do veículo.", "Placas de fibra aparafusadas na lataria.", "Blocos que explodem para fora e desviam o tiro.", "Placas de titânio em volta do veículo inteiro."},
+    };
+
     /** Pontos que cada peça soma: {velocidade, aceleração, controle, blindagem, terreno}. */
     static final int[][][] PART_PTS = {
         {{0, 0, 0, 0, 0}, {5, 8, 0, 0, 0}, {10, 16, 0, 0, 0}, {15, 24, 0, 0, 0}, {20, 32, 0, 0, 0}, {25, 40, 0, 0, 0}},

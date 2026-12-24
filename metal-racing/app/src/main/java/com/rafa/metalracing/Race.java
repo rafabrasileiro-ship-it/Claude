@@ -9,7 +9,7 @@ final class Race {
     static final int P_BULLET = 0, P_PLASMA = 1, P_RAIL = 2, P_MISSILE = 3, P_MORTAR = 4, P_BULLET50 = 5;
     static final int H_MINE = 0, H_OIL = 1, H_NAPALM = 2;
     /** Efeitos sonoros: M60, míssil, explosão, estojos de munição, bala na lataria, nitro, contagem, largada, .50, EMP, morteiro, parafusadeira (reparo), dinheiro, batida, mina, óleo, napalm, botão. */
-    static final int SFX_SHOT = 0, SFX_MISSILE = 1, SFX_BOOM = 2, SFX_AMMO = 3, SFX_HIT = 4, SFX_NITRO = 5, SFX_BEEP = 6, SFX_GO = 7, SFX_SHOT50 = 8, SFX_EMP = 9, SFX_MORTAR = 10, SFX_REPAIR = 11, SFX_CASH = 12, SFX_CRASH = 13, SFX_MINE = 14, SFX_OIL = 15, SFX_FIRE = 16, SFX_CLICK = 17;
+    static final int SFX_SHOT = 0, SFX_MISSILE = 1, SFX_BOOM = 2, SFX_AMMO = 3, SFX_HIT = 4, SFX_NITRO = 5, SFX_BEEP = 6, SFX_GO = 7, SFX_SHOT50 = 8, SFX_EMP = 9, SFX_MORTAR = 10, SFX_REPAIR = 11, SFX_CASH = 12, SFX_CRASH = 13, SFX_MINE = 14, SFX_OIL = 15, SFX_FIRE = 16, SFX_CLICK = 17, SFX_HOOD = 18, SFX_SLAM = 19, SFX_HOIST = 20, SFX_FIT = 21, SFX_START = 22, SFX_WELD = 23, SFX_WHEEL = 24;
 
     static final class Proj {
         int type, owner, target = -1, bounces; float fl, x, y, z, vx, vy, vz, ttl, mul = 1f; boolean alive = true; int hitMask;

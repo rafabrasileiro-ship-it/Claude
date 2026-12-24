@@ -14,11 +14,11 @@ import java.util.Random;
 final class AudioEngine {
     private static final int RATE = 44100, VOICES = 14, SAME = 3, BLOCK = 1024;
     /** Um arquivo por efeito, na ordem de Race.SFX_*; WAV mono de 16 bits a 44,1 kHz (feitos por arte/sons.py). */
-    static final String[] FILE = {"tiro_m60", "missil", "explosao", "municao", "bala_lata", "nitro", "bigorna", "buzina", "tiro_50", "emp", "morteiro", "reparo", "dinheiro", "batida", "mina", "oleo", "napalm", "clique"};
+    static final String[] FILE = {"tiro_m60", "missil", "explosao", "municao", "bala_lata", "nitro", "bigorna", "buzina", "tiro_50", "emp", "morteiro", "reparo", "dinheiro", "batida", "mina", "oleo", "napalm", "clique", "capo_abre", "capo_bate", "talha", "encaixe", "partida", "solda", "roda"};
     /** Volume de cada um: o que se repete muito (tiros, balas na lataria) fica mais baixo. */
-    private static final float[] VOL = {.30f, .55f, .85f, .80f, .30f, .55f, .50f, .55f, .36f, .60f, .55f, .60f, .75f, .60f, .60f, .60f, .60f, .45f};
+    private static final float[] VOL = {.30f, .55f, .85f, .80f, .30f, .55f, .50f, .55f, .36f, .60f, .55f, .60f, .75f, .60f, .60f, .60f, .60f, .45f, .50f, .60f, .42f, .65f, .70f, .45f, .60f};
     /** Quanto o tom varia de uma vez para a outra, para a repetição não soar mecânica. */
-    private static final float[] VARY = {.05f, .04f, .08f, .05f, .10f, .02f, 0f, 0f, .05f, .02f, .05f, .03f, 0f, .10f, .05f, .05f, .05f, 0f};
+    private static final float[] VARY = {.05f, .04f, .08f, .05f, .10f, .02f, 0f, 0f, .05f, .02f, .05f, .03f, 0f, .10f, .05f, .05f, .05f, 0f, .02f, .03f, .05f, .03f, .02f, .05f, .05f};
 
     private final AssetManager assets;
     private final short[][] sfx = new short[FILE.length][];

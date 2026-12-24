@@ -74,6 +74,14 @@ SONS = {
     'oleo': lambda: junta([norma(t(524817, .01, .62, hp=40, desce=.3), -2), norma(t(807962, .08, 1.25, hp=90, sobe=.02, desce=.6, em=.05))], 1.4),
     # napalm pegando fogo
     'napalm': lambda: junta([norma(t(855898, 0, 1.2, hp=40, desce=.6)), norma(t(674902, .42, 2.0, hp=40, sobe=.05, desce=1.1, em=.03, cai=.8), -4)], 1.5),
+    # oficina: trinco e capô subindo; capô batendo; talha de corrente; peça pesada encaixando; partida do motor; solda; roda caindo no chão
+    'capo_abre': lambda: junta([norma(t(630546, .0, 1.15, hp=70, desce=.35)), norma(t(865230, 6.70, 7.05, hp=60, desce=.2), -8)], 1.7),
+    'capo_bate': lambda: junta([norma(t(655895, .86, 1.75, hp=38, desce=.5)), norma(t(579215, .86, 1.36, hp=60, desce=.3, em=.09), -7)], 1.8),
+    'talha': lambda: junta([norma(t(453383, 5.20, 6.95, hp=120, sobe=.12, desce=.45)), norma(t(453383, 3.0, 4.6, hp=60, lp=1800, sobe=.25, desce=.6), -7)], 1.8),
+    'encaixe': lambda: junta([norma(t(151624, 0, .5, hp=38, lp=1400, tom=.82, desce=.3)), norma(t(835169, .035, .42, tom=.62, hp=90, desce=.25), -4), norma(t(655895, .95, 1.4, hp=38, tom=.85, desce=.3), -5)], 1.9),
+    'partida': lambda: junta([norma(t(410137, 2.80, 3.74, hp=80, desce=.12), -5), norma(t(413906, 13.4, 15.4, hp=38, tom=.92, sobe=.10, desce=1.15, em=.62, cai=1.1))], 2.0),
+    'solda': lambda: junta([norma(t(393820, 5.62, 7.02, hp=180, sobe=.01, desce=.25))], 1.5),
+    'roda': lambda: junta([norma(t(151624, 0, .34, hp=34, lp=420, tom=.7, desce=.25)), norma(t(151624, 0, .3, hp=34, lp=380, tom=.78, desce=.22, em=.27), -9)], 1.6),
     # interruptor de painel
     'clique': lambda: junta([norma(t(795663, .0275, .16, hp=250, desce=.1))], 1.2),
 }

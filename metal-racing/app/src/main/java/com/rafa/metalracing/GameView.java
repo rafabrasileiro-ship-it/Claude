@@ -27,7 +27,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     /** Modo de jogo da batalha no globo contra o computador (0 campanha, 1 teste, 2 multiplayer, 3 treino no globo). */
     static final int DUEL = 4;
     boolean netDuel;   // a sala do multiplayer foi aberta pela tela da batalha
-    enum St { TESTS, PILOT, MENU, CAMPAIGN, PICK_CAR, PICK_WEAPON, WORKSHOP, LOBBY, SETTINGS, RACE, PODIUM, PRIZE, CREDITS, DUEL }
+    enum St { TESTS, PILOT, MENU, CAMPAIGN, PICK_CAR, PICK_WEAPON, WORKSHOP, LOBBY, SETTINGS, RACE, PODIUM, PRIZE, CREDITS, DUEL, BENCH }
     // controles
     static final int C_L = 0, C_R = 1, C_GAS = 2, C_BRK = 3, C_FIRE = 4, C_ORD = 5, C_REAR = 6, C_UTIL = 7, C_PAUSE = 8, C_COUNT = 9;
 
@@ -192,6 +192,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             case LOBBY: if (lobbyMode == 0) { go(netDuel ? St.DUEL : St.MENU); } else { closeNet(); lobbyMode = 0; } return true;
             case PICK_CAR: if (pickMode == 0) { pilotNew = true; pilotView = -1; go(St.PILOT); } else go(St.WORKSHOP); return true;
             case PICK_WEAPON: if (pickMode == 0) go(St.PICK_CAR); else go(St.WORKSHOP); return true;
+            case BENCH: closeBench(); return true;
             case WORKSHOP: if (save.sandbox) { save.sync(); if (net != null) net.setLoadout(save.lo.copy()); go(St.LOBBY); } else go(preRace ? St.CAMPAIGN : St.MENU); return true;
             case TESTS: case DUEL: go(St.MENU); return true;
             case CREDITS: go(St.SETTINGS); return true;
@@ -347,7 +348,8 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         if (scrollV != 0f && !pressed) { scroll = Math.max(0f, Math.min(maxScroll, scroll + scrollV * dt)); scrollV *= (float) Math.exp(-3.6f * dt); if (Math.abs(scrollV) < 8f * dp) scrollV = 0f; }
         if (inviteCode != null) consumeInvite();
         if (net != null) net.update(dt);
-        if ((st == St.LOBBY || (st == St.WORKSHOP && save.sandbox) || (st == St.PICK_CAR && save.sandbox) || (st == St.PICK_WEAPON && save.sandbox)) && net != null) lobbyUpdate();
+        if ((st == St.LOBBY || (st == St.WORKSHOP && save.sandbox) || (st == St.PICK_CAR && save.sandbox) || (st == St.PICK_WEAPON && save.sandbox) || (st == St.BENCH && save.sandbox)) && net != null) lobbyUpdate();
+        if (!motor.dead && motor.gar != null && !motor.loading()) for (int k; (k = motor.gar.bench.sound()) >= 0; ) audio.play(k);   // ferramentas da bancada
         if (st != St.RACE || race == null) return;
         if (paused) { java.util.Arrays.fill(ctl, false); joyOn = false; }
         if (paused && mode != 2) return;
@@ -573,7 +575,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         if (st == St.RACE && paused && editLayout && dlg == null) { layoutTouch(e); return true; }
         float x = e.getX() - ox, y = e.getY() - oy;   // toque no espaço da interface (área útil)
         pressX = x; pressY = y; long t = e.getEventTime(); float el = Math.max(.001f, (t - lastEv) / 1000f); Garage gar = motor.dead ? null : motor.gar;
-        if ((st == St.PICK_CAR || st == St.PICK_WEAPON || st == St.WORKSHOP || st == St.PRIZE) && dlg == null) {   // garagem: a pinça com dois dedos aproxima o veículo (até 3x)
+        if ((st == St.PICK_CAR || st == St.PICK_WEAPON || st == St.WORKSHOP || st == St.PRIZE || st == St.BENCH) && dlg == null) {   // garagem: a pinça com dois dedos aproxima o veículo (até 3x)
             if (e.getPointerCount() > 1) {
                 float d = (float) Math.hypot(e.getX(1) - e.getX(0), e.getY(1) - e.getY(0)); if (a == MotionEvent.ACTION_POINTER_DOWN || pinch <= 0f) { pinch = Math.max(20f, d); pinchZ = carZoom; }
                 else if (a == MotionEvent.ACTION_MOVE) carZoom = Math.max(1f, Math.min(3f, pinchZ * d / pinch));
@@ -584,19 +586,21 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         if (a == MotionEvent.ACTION_DOWN) { downX = lastX = x; downY = lastY = y; dragging = false; turnCar = false; pressed = true; scrollV = flickX = flickY = 0f; lastEv = t; }
         else if (a == MotionEvent.ACTION_MOVE) {
             if (!dragging && dlg == null && st != St.SETTINGS) {   // para o lado gira o carro da garagem; para cima ou para baixo rola a lista
-                if (gar != null && (st == St.PICK_CAR || st == St.PICK_WEAPON || st == St.WORKSHOP || st == St.PRIZE || st == St.MENU) && Math.abs(x - downX) > 12 * dp) { dragging = turnCar = true; lastX = x; }
+                if (gar != null && (st == St.PICK_CAR || st == St.PICK_WEAPON || st == St.WORKSHOP || st == St.PRIZE || st == St.MENU || st == St.BENCH) && Math.abs(x - downX) > 12 * dp) { dragging = turnCar = true; lastX = x; }
                 else if (Math.abs(y - downY) > 12 * dp && (maxScroll > 0f || st != St.PICK_CAR)) { dragging = true; lastY = y; }
             }
             if (t > lastEv) { flickX += ((x - lastX) / el - flickX) * .5f; flickY += ((y - lastY) / el - flickY) * .5f; lastEv = t; }
-            if (dragging) { pressed = false; if (turnCar) { if (gar != null) gar.drag(x - lastX); } else scroll = Math.max(0, Math.min(maxScroll, scroll - (y - lastY))); }
+            if (dragging) { pressed = false; if (turnCar) { if (gar != null) { if (st == St.BENCH) gar.bench.drag(x - lastX); else gar.drag(x - lastX); } } else scroll = Math.max(0, Math.min(maxScroll, scroll - (y - lastY))); }
             lastX = x; lastY = y;
         } else if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) {
             pressed = false; if (a == MotionEvent.ACTION_UP && !dragging) { tapX = x; tapY = y; }
-            if (dragging && t - lastEv < 90) { if (turnCar) { if (gar != null) gar.fling(flickX); } else scrollV = -flickY; } dragging = false;
+            if (dragging && t - lastEv < 90) { if (turnCar) { if (gar != null && st != St.BENCH) gar.fling(flickX); } else scrollV = -flickY; } dragging = false;
         }
         return true;
     }
     private boolean turnCar;
+    /** O dedo está girando o veículo agora. */
+    boolean turning() { return dragging && turnCar; }
 
     /** Modo de reposicionar botões: arrastar um botão o move; toques soltos vão para os botões CONCLUÍDO / RESTAURAR. */
     void layoutTouch(MotionEvent e) {
@@ -841,6 +845,11 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     int previewCar() { return save.started ? save.lo.chassis : Catalog.COVER_CAR; }
 
     void openWorkshop(boolean before) { preRace = before; go(St.WORKSHOP); }
+    // ---- bancada: a troca de uma peça, vista de perto
+    int benchCat, tirePick; private float shopScroll;
+    void openBench(int cat, int tire) { if (st == St.WORKSHOP) shopScroll = scroll; benchCat = cat; tirePick = tire; go(St.BENCH); }
+    /** Volta à oficina no ponto da lista em que o jogador estava. */
+    void closeBench() { float s = shopScroll; go(St.WORKSHOP); if (st == St.WORKSHOP) scroll = s; }
 
     int[] carList() { return pickMode == 0 ? Catalog.STARTER_CARS : Catalog.ORDER; }
 

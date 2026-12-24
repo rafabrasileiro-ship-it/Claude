@@ -76,7 +76,7 @@ def do_jogo(i, cor=(.5, .5, .5), cor2=(.5, .5, .5), slot=(.5, .5, .5), luz=1., c
     N = No(NAMES[i]); uv = N.n('UVMap'); mp = N.n('Mapping'); mp.inputs['Scale'].default_value = (uvk, -uvk, 1); N.l(uv.outputs[0], mp.inputs[0]); uv = mp.outputs[0]
     a = N.tex(TMP + '/mat%d_a.png' % cam, uv); ro = N.tex(TMP + '/mat%d_r.png' % cam, uv, False); comp = 1 / .78 if modo == 0 and cam == 0 else 1
     if modo > 0:
-        p = [cor, cor2, slot][int(modo) - 1]; p = tuple(x * y for x, y in zip(p, c0)); s = N.n('SeparateColor'); N.l(a.outputs[0], s.inputs[0]); f = N.math('MULTIPLY_ADD', s.outputs[0], .35, .72); base = N.mix(1, p, N.n('CombineColor').outputs[0], 'MULTIPLY')
+        p = [cor, cor2, slot, (1., 1., 1.)][int(modo) - 1]; p = tuple(x * y for x, y in zip(p, c0)); s = N.n('SeparateColor'); N.l(a.outputs[0], s.inputs[0]); f = N.math('MULTIPLY_ADD', s.outputs[0], .35, .72); base = N.mix(1, p, N.n('CombineColor').outputs[0], 'MULTIPLY')
         cc = N.n('CombineColor'); [N.l(f, cc.inputs[q]) for q in range(3)]; base = N.mix(1, p, cc.outputs[0], 'MULTIPLY'); alb = N.mix(a.outputs[1], a.outputs[0], base)
     else: alb = N.mix(1, a.outputs[0], tuple(x * comp for x in c0), 'MULTIPLY')
     rough = N.math('MULTIPLY_ADD', ro.outputs[0], rug, mais, True); metal = met
@@ -94,17 +94,17 @@ def do_jogo(i, cor=(.5, .5, .5), cor2=(.5, .5, .5), slot=(.5, .5, .5), luz=1., c
     _mat[k] = N.m; return N.m
 
 # ------------------------------------------------------------------ malhas do jogo
-_bin = {}
+_bin, _gru = {}, {}   # _gru: grupos de índices (início, quantidade) de cada malha
 def ler(nome):
     if nome in _bin: return _bin[nome]
     b = abre(open(GL + nome + '.bin', 'rb').read()); mg, nv, ni, nn, na, ng = struct.unpack_from('<6I', b, 0); assert mg == 0x314D524D; sc = struct.unpack_from('<f', b, 24)[0]; p = 24 + 28
-    no = [struct.unpack_from('<i8f', b, p + i * 36) for i in range(nn)]; p += nn * 36; an = [struct.unpack_from('<i7f', b, p + i * 32) for i in range(na)]; p += na * 32 + ng * 8
+    no = [struct.unpack_from('<i8f', b, p + i * 36) for i in range(nn)]; p += nn * 36; an = [struct.unpack_from('<i7f', b, p + i * 32) for i in range(na)]; p += na * 32; _gru[nome] = [struct.unpack_from('<2I', b, p + i * 8) for i in range(ng)]; p += ng * 8
     v = np.frombuffer(b, dtype=[('p', '<i2', 4), ('n', 'i1', 4), ('u', '<i2', 2), ('i', 'u1', 4)], count=nv, offset=p); ix = np.frombuffer(b, '<u2', ni, p + nv * 20).reshape(-1, 3)
     _bin[nome] = (sc, no, an, v, ix); return _bin[nome]
 
-def malha(nome, matriz=None, cor=(.5, .5, .5), nos=None, esp=False, **km):
+def malha(nome, matriz=None, cor=(.5, .5, .5), nos=None, esp=False, grupo=None, **km):
     """Objeto do Blender com a malha do jogo; matriz 4×4 (coordenadas do Blender); nos = {nó: matriz 4×4 no referencial do jogo}."""
-    sc, no, an, v, ix = ler(nome); co = v['p'][:, :3] / 32767. * sc; nr = v['n'][:, :3] / 127.
+    sc, no, an, v, ix = ler(nome); ix = ix if grupo is None else ix[_gru[nome][grupo][0] // 3:sum(_gru[nome][grupo]) // 3]; co = v['p'][:, :3] / 32767. * sc; nr = v['n'][:, :3] / 127.
     if no:
         co, nr = co.copy(), nr.copy(); q = v['i'][:, 1]
         for k, t in enumerate(no):

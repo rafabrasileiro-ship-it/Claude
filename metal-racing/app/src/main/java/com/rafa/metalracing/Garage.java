@@ -14,7 +14,8 @@ final class Garage implements Stage.Extra {
     private static final float D = 17f, ZC = 1.25f, EL = (float) Math.toRadians(9), XM = .86f, YB = .26f, YT = .38f, TN = .2647f, Z0 = .034f;
     private static final int KEEP = 6;
     private final Stage s; private final CarGL cg; private final Fx fx; private final Gfx.Env env; private final int plate, vao; private final Gfx.Prog pPlate, pShad;
-    private final float[] a3 = new float[3], d3 = new float[3], none = {0f, 0f, 0f};
+    private final float[] a3 = new float[3], d3 = new float[3]; static final float[] BLACK = {0f, 0f, 0f};
+    final Bench bench;   // a troca de peças acontece aqui
 
     // o que a tela pede
     Loadout show; float wantX = .62f, wantY = .60f, wantZ = 1f, wantDim = 1f; int slot = NetSession.SLOT_COLORS[0]; boolean sway; int[] near = {};
@@ -27,6 +28,7 @@ final class Garage implements Stage.Extra {
         env = new Gfx.Env(s.fs, "garagem.env"); plate = Fx.tex2(s.fs, "garagem.tex");
         pPlate = new Gfx.Prog("garagem", Shaders.FULL_V, Shaders.PLATE_F); pShad = new Gfx.Prog("piso", Shaders.SOFTSH_V, Shaders.SOFTSH_F);
         int[] t = new int[1]; GLES30.glGenVertexArrays(1, t, 0); vao = t[0];
+        bench = new Bench(this, s, cg, fx);
         Gfx.check("garagem");
     }
 
@@ -44,7 +46,7 @@ final class Garage implements Stage.Extra {
 
     // ------------------------------------------------------------------ malhas completas, lidas fora da thread do jogo
     private boolean reading; private volatile ByteBuffer got; private volatile String gotName;
-    private void request(final String n) {
+    void request(final String n) {
         if (reading) return;
         reading = true;
         Thread t = new Thread(() -> { ByteBuffer b = null; try { b = Gfx.readAll(s.fs, n + ".bin"); } catch (Throwable ignored) { } got = b; gotName = n; }, "malha");
@@ -54,25 +56,26 @@ final class Garage implements Stage.Extra {
         if (gotName == null) return;
         String n = gotName; ByteBuffer b = got; got = null; gotName = null; reading = false;
         if (b == null) throw new Gfx.Fail("malha " + n);
-        cg.put(n, new Gfx.Mesh(b, n)); touch(n);
+        cg.put(n, new Gfx.Mesh(b, n)); if (n.charAt(0) == 'v') touch(n);
     }
     private void touch(String n) {
         recent.remove(n); recent.add(0, n);
-        while (recent.size() > KEEP) cg.drop(recent.remove(recent.size() - 1));
+        while (recent.size() > KEEP) { String o = recent.remove(recent.size() - 1); cg.drop(o); cg.drop("c" + o.substring(1)); }
     }
     /** Carrega já (na thread de carga) a malha completa de um carro. */
-    void preload(int id) { String n = CarGL.car(id, true); if (!cg.has(n)) cg.mesh(n); touch(n); }
+    void preload(int id) { String n = CarGL.car(id, true); cg.mesh(n); if (CarGL.lid(id)) cg.mesh(CarGL.cap(id)); if (CarGL.bare(id)) cg.mesh(CarGL.engine(0, true)); touch(n); }
+    /** A malha n já pode ser desenhada? Se não, vai para a fila de leitura. */
+    boolean ready(String n) { if (cg.has(n)) return true; request(n); return false; }
+    private boolean ready(int id, int engine) { return ready(CarGL.car(id, true)) && (!CarGL.lid(id) || ready(CarGL.cap(id))) && (!CarGL.bare(id) || ready(CarGL.engine(engine, true))); }
 
     /** Escolhe o carro do quadro: enquanto a malha nova não chega, o anterior continua na tela. */
     private void pick() {
         take();
         if (show == null) return;
-        String n = CarGL.car(show.chassis, true);
-        if (cg.has(n)) {
-            if (cur == null || cur.chassis != show.chassis) { if (cur != null) { pulse = 0f; boost = 1f; } touch(n); }
-            cur = show;
-            for (int id : near) { String m = CarGL.car(id, true); if (!cg.has(m)) { request(m); break; } }
-        } else request(n);
+        if (!ready(show.chassis, show.part[Catalog.ENGINE])) return;
+        if (cur == null || cur.chassis != show.chassis) { if (cur != null) { pulse = 0f; boost = 1f; } touch(CarGL.car(show.chassis, true)); }
+        cur = show;
+        for (int id : near) if (!ready(id, 0)) break;
     }
 
     // ------------------------------------------------------------------ quadro
@@ -80,6 +83,7 @@ final class Garage implements Stage.Extra {
         dt = Math.min(dt, .1f); time += dt; if (time > 900f) time -= 900f;
         tick += dt; ticks = 0; while (tick >= 1f / 60f - .0005f && ticks < 4) { tick -= 1f / 60f; ticks++; } if (ticks == 4 || tick < 0f) tick = 0f;
         pick();
+        if (bench.turn(dt)) { bench.draw(dt, ticks, out); return; }
         float k = first ? 1f : Math.min(1f, dt * 6.5f); first = false;
         ax += (wantX - ax) * k; ay += (wantY - ay) * k; zoom += (wantZ - zoom) * Math.min(1f, k * 2.4f); dim += (wantDim - dim) * k;
         pulse = Math.min(1f, pulse + dt * 3.2f); boost = Math.max(0f, boost - dt * 1.7f); idle += dt;
@@ -89,17 +93,17 @@ final class Garage implements Stage.Extra {
         fx.update(dt);
         float ce = (float) Math.cos(EL), se = (float) Math.sin(EL);
         s.camera(0f, 0f, ZC, s.H / (2f * D * TN) * zoom, ax, ay, (float) Math.toDegrees(2.0 * Math.atan(TN / zoom)), 1f, 0f, 0f, 0f, -se, ce);
-        s.begin(time); float light = .25f + .75f * pulse * pulse; s.exposure = light; s.fade = 1f;
+        s.begin(time); float light = .25f + .75f * pulse * pulse; s.exposure = light; s.fade = bench.veil;
         if (cur != null) car(dt);
         for (int i = 0; i < 4; i++) { double a = Math.PI / 4 + i * Math.PI / 2; s.light(4.3f * (float) Math.cos(a), 4.3f * (float) Math.sin(a), .22f, 4.6f, 2.6f, .72f, .10f); }
-        s.render(this, none, out);
+        s.render(this, BLACK, out);
     }
 
     private void car(float dt) {
         cg.axes(yaw); cg.O[0] = cg.O[1] = 0f; cg.O[2] = Z0;
         cg.steer = .55f * (float) Math.max(-1, Math.min(1, Math.sin(time * .31f) * 1.6f)); cg.dist = 0f; cg.spinA = 0f; cg.heat = 0f; cg.soot = 0f; cg.wear = .16f; cg.dirt = .05f; cg.time = time; cg.slotColor = slot; cg.hi = true; cg.shadow = true;
         cg.nitro = 0f; cg.brake = .35f; cg.head = 1f; cg.recoil = 0f; cg.blink = cg.emp = false;
-        cg.add(cur, null);
+        cg.hood = 0f; cg.engine = true; cg.add(cur, null);
         Gfx.Mesh m = cg.mesh(CarGL.car(cur.chassis, true)); int sh = cur.ch().shape;
         for (int i = 0; i < m.nAnch; i++) {
             int o = i * 7, t = m.aType[i]; if (t != 9 && t != 5 && t != 7) continue;
@@ -114,21 +118,30 @@ final class Garage implements Stage.Extra {
 
     @Override public void back(Stage st) {
         if (cur != null) st.mirror(Z0, .40f, .42f);
+        plate(st, plate, XM, XM, YB, YT, dim * (.45f + .55f * pulse), time);
+        if (cur != null && st.shadowSize > 1) shade(st, cur, yaw, 0f, 0f, Z0, 7.4f);
+        done(st);
+    }
+    /** Fundo pronto atrás do que já foi desenhado: cobre as tangentes −xl..xr e −yb..yt da câmera com que a imagem foi feita. */
+    void plate(Stage st, int plate, float xl, float xr, float yb, float yt, float bright, float time) {
         GLES30.glBindVertexArray(vao); GLES30.glDepthMask(true); GLES30.glClear(GLES30.GL_DEPTH_BUFFER_BIT);
         GLES30.glDisable(GLES30.GL_DEPTH_TEST); GLES30.glDepthMask(false); GLES30.glDisable(GLES30.GL_CULL_FACE); GLES30.glEnable(GLES30.GL_BLEND);
         GLES30.glBlendFuncSeparate(GLES30.GL_ONE_MINUS_DST_ALPHA, GLES30.GL_DST_ALPHA, GLES30.GL_ZERO, GLES30.GL_ZERO);
         pPlate.use(); Stage.bind(0, GLES30.GL_TEXTURE_2D, plate); pPlate.i("uT", 0);
-        pPlate.f("uMap", 1f / (st.p00 * XM), -2f / (st.p11 * (YB + YT)), ((-1f - st.ndcX) / st.p00 + XM) / (2f * XM), (YT + (1f + st.ndcY) / st.p11) / (YB + YT));
-        pPlate.f("uK", dim * (.45f + .55f * pulse), .012f, (time * 7.3f) % 1f);
+        pPlate.f("uMap", 2f / (st.p00 * (xl + xr)), -2f / (st.p11 * (yb + yt)), ((-1f - st.ndcX) / st.p00 + xl) / (xl + xr), (yt + (1f + st.ndcY) / st.p11) / (yb + yt));
+        pPlate.f("uK", bright, .012f, (time * 7.3f) % 1f);
         GLES30.glDrawArrays(GLES30.GL_TRIANGLES, 0, 3);
-        if (cur != null && st.shadowSize > 1) {
-            float[] P = Encaixes.P[cur.chassis]; float K = CarGL.K; int sh = cur.ch().shape;
-            GLES30.glBlendFuncSeparate(GLES30.GL_DST_COLOR, GLES30.GL_ZERO, GLES30.GL_ZERO, GLES30.GL_ONE);
-            st.frame(pShad); pShad.f("uZ", Z0, 7.4f); pShad.i("uShadow", 3);
-            pShad.f("uBox", (float) Math.cos(yaw), (float) Math.sin(yaw), (P[Encaixes.X1] - P[Encaixes.X0]) * .5f * K, P[Encaixes.HW] * K);
-            pShad.f("uK", sh == Catalog.SH_JET ? .62f : sh == Catalog.SH_HOVER ? .65f : .82f, .42f, .42f, (P[Encaixes.X0] + P[Encaixes.X1]) * .5f * K);
-            GLES30.glDrawArrays(GLES30.GL_TRIANGLE_STRIP, 0, 4);
-        }
+    }
+    /** Sombra macia do veículo no piso z0, com a origem dele em (ox, oy); half = meio lado do quadrado sombreado. */
+    void shade(Stage st, Loadout l, float yaw, float ox, float oy, float z0, float half) {
+        float[] P = Encaixes.P[l.chassis]; float K = CarGL.K; int sh = l.ch().shape;
+        GLES30.glBlendFuncSeparate(GLES30.GL_DST_COLOR, GLES30.GL_ZERO, GLES30.GL_ZERO, GLES30.GL_ONE);
+        st.frame(pShad); pShad.f("uZ", z0, half); pShad.f("uO", ox, oy, half); pShad.i("uShadow", 3);
+        pShad.f("uBox", (float) Math.cos(yaw), (float) Math.sin(yaw), (P[Encaixes.X1] - P[Encaixes.X0]) * .5f * K, P[Encaixes.HW] * K);
+        pShad.f("uK", sh == Catalog.SH_JET ? .62f : sh == Catalog.SH_HOVER ? .65f : .82f, .42f, .42f, (P[Encaixes.X0] + P[Encaixes.X1]) * .5f * K);
+        GLES30.glDrawArrays(GLES30.GL_TRIANGLE_STRIP, 0, 4);
+    }
+    static void done(Stage st) {
         GLES30.glDisable(GLES30.GL_BLEND); GLES30.glEnable(GLES30.GL_DEPTH_TEST); GLES30.glDepthMask(true); GLES30.glEnable(GLES30.GL_CULL_FACE);
         st.bindCommon();
     }
@@ -136,5 +149,5 @@ final class Garage implements Stage.Extra {
     @Override public void solid(Stage st) { }
     @Override public void blend(Stage st) { fx.draw(); }
 
-    void free() { env.free(); Gfx.delTex(plate); GLES30.glDeleteProgram(pPlate.id); GLES30.glDeleteProgram(pShad.id); GLES30.glDeleteVertexArrays(1, new int[]{vao}, 0); }
+    void free() { bench.free(); env.free(); Gfx.delTex(plate); GLES30.glDeleteProgram(pPlate.id); GLES30.glDeleteProgram(pShad.id); GLES30.glDeleteVertexArrays(1, new int[]{vao}, 0); }
 }

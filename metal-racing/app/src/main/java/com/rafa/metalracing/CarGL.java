@@ -33,6 +33,48 @@ final class CarGL {
     void drop(String n) { Gfx.Mesh m = cache.remove(n); if (m != null) m.free(); }
     static String car(int id, boolean hi) { return (id < 10 ? "v0" : "v") + id + (hi ? "" : "b"); }
 
+    // ------------------------------------------------------------------ capô e motor
+    /** Veículos sem capô de abrir, e os que levam o motor à mostra: neles o motor comprado aparece sempre, também na corrida. */
+    private static final int NO_LID = 1 | 1 << 1 | 1 << 7 | 1 << 24, BARE = NO_LID | 1 << 21;
+    static boolean lid(int id) { return (NO_LID >> id & 1) == 0; }
+    static boolean bare(int id) { return (BARE >> id & 1) != 0; }
+    /** Tampa e cofre do motor (a malha completa vem sem a tampa; a de corrida é inteira). */
+    static String cap(int id) { return (id < 10 ? "c0" : "c") + id; }
+    static String engine(int lvl, boolean hi) { return "m_" + lvl + (hi ? "" : "b"); }
+    /** Os seis motores: traseira, frente, largura e altura da malha, sem as correntes do içamento. */
+    static final float[][] ENG = {{-.410f, .325f, .762f, .624f}, {-.466f, .381f, .860f, .667f}, {-.466f, .360f, .950f, .588f}, {-.525f, .446f, .860f, .653f}, {-.566f, .454f, .820f, .650f}, {-.678f, .607f, .832f, .773f}};
+    /** Onde o motor de nível lvl se apoia no veículo de malha m: x, y, z, direção das polias (x, y) e escala. */
+    static void seat(Gfx.Mesh m, int lvl, float[] o) {
+        int a = m.anchor(21) * 7, l = m.anchor(23) * 7; float[] E = ENG[lvl], P = m.aPar; float s = Math.min(P[a + 6], Math.min(P[l + 3] / (E[1] - E[0]), Math.min(Math.abs(P[l + 4]) / E[2], (P[l + 2] - P[a + 2]) / E[3]))), c = -(E[0] + E[1]) * .5f * s;
+        o[0] = P[a] + P[a + 3] * c; o[1] = P[a + 1] + P[a + 4] * c; o[2] = P[a + 2]; o[3] = P[a + 3]; o[4] = P[a + 4]; o[5] = s;
+    }
+    /** Abertura do capô (0..1) e giro das polias do motor; engine = false: quem chama desenha o motor. */
+    float hood, crank; boolean engine = true; private final float[] lidM = new float[12], st6 = new float[6]; private float[] host = body; private int onLid;
+    final float[] bodyM() { return body; }
+
+    /** Um motor na matriz at (já com a escala), com ou sem as correntes do içamento. */
+    Stage.Item motor(Gfx.Mesh m, Catalog.Chassis ch, float[] at, boolean chains) {
+        Stage.Item t = item(m, ch, at); if (!chains) t.count = m.gCount[0]; node(t, 0, at);
+        for (int n = 1; n < m.nNodes; n++) { int o = n * 8; float a = crank * .078f / m.nPar[o + 3], c1 = (float) Math.cos(a), s1 = (float) Math.sin(a); set(loc, 1f, 0f, 0f, m.nPar[o], 0f, c1, -s1, m.nPar[o + 1], 0f, s1, c1, m.nPar[o + 2]); mul(at, loc, tmp); node(t, n, tmp); }
+        return t;
+    }
+    /** Lugar do motor lvl no referencial da carroceria → matriz no mundo. */
+    void seated(Gfx.Mesh m, int lvl, float[] o) { seat(m, lvl, st6); float x = st6[3] * st6[5], y = st6[4] * st6[5]; set(loc, x, -y, 0f, st6[0], y, x, 0f, st6[1], 0f, 0f, st6[5], st6[2]); mul(body, loc, o); }
+
+    /** Tampa na posição atual e, aberta, o forro e o cofre. */
+    private void hood(Gfx.Mesh c, Catalog.Chassis ch, Stage.Item car) {
+        onLid = 0; int a = c.anchor(25); if (a >= 0 && hood > 0f) onLid = Math.round(c.aPar[a * 7 + 6]);
+        for (int g = 0; g < (hood > .002f ? 2 : 1); g++) {
+            Stage.Item t = item(c, ch, body); t.dirt = car.dirt; t.hgt = car.hgt; t.soot = car.soot; t.first = c.gStart[g]; t.count = g == 0 ? c.gCount[0] : c.gCount[1] + c.gCount[2]; node(t, 0, body);
+            for (int n = 1; n < c.nNodes; n++) {
+                int o = n * 8; float x = c.nPar[o], y = c.nPar[o + 1], z = c.nPar[o + 2], w = c.nPar[o + 5] * hood, c1 = (float) Math.cos(w), s1 = (float) Math.sin(w);
+                if (c.nPar[o + 4] == 0f) set(loc, c1, 0f, -s1, x, 0f, 1f, 0f, y, s1, 0f, c1, z); else set(loc, 1f, 0f, 0f, x, 0f, c1, -s1, y, 0f, s1, c1, z);
+                mul(body, loc, tmp); node(t, n, tmp); if (n > 1) continue;
+                loc[3] -= loc[0] * x + loc[1] * y + loc[2] * z; loc[7] -= loc[4] * x + loc[5] * y + loc[6] * z; loc[11] -= loc[8] * x + loc[9] * y + loc[10] * z; mul(body, loc, lidM);
+            }
+        }
+    }
+
     // ------------------------------------------------------------------ matrizes 3×4 (linhas)
     static void mul(float[] a, float[] b, float[] o) {
         for (int r = 0; r < 12; r += 4) {
@@ -142,8 +184,11 @@ final class CarGL {
             }
             node(t, n, tmp);
         }
-        weapons(lo, ch, P, m);
+        onLid = 0; Gfx.Mesh c = null; if (hi && lid(id)) hood(c = mesh(cap(id)), ch, t);
+        if (engine && bare(id)) { seated(c != null ? c : m, lo.part[Catalog.ENGINE], tmp2); motor(mesh(engine(lo.part[Catalog.ENGINE], hi)), ch, tmp2, false); }
+        weapons(lo, ch, P, m); host = body;
     }
+    private final float[] tmp2 = new float[12];
 
     private Stage.Item item(Gfx.Mesh m, Catalog.Chassis ch, float[] at) {
         Stage.Item t = s.add(m);
@@ -162,7 +207,7 @@ final class CarGL {
         Gfx.Mesh m = mesh(name);
         float h = hang ? -1f : 1f, my = side * h;
         set(loc, kx, 0f, 0f, x, 0f, my * (kx == 1f ? 1f : 1f), 0f, y, 0f, 0f, h, z);
-        mul(body, loc, wm);
+        mul(host, loc, wm);
         Stage.Item t = item(m, ch, wm); t.flip = side < 0;
         for (int n = 0; n < m.nNodes; n++) {
             if (m.nType[n] == Gfx.N_SPIN) {
@@ -176,17 +221,18 @@ final class CarGL {
     private void weapons(Loadout lo, Catalog.Chassis ch, float[] P, Gfx.Mesh car) {
         boolean jet = ch.shape == Catalog.SH_JET; int w = lo.weapon[0];
         if (w >= 0) {
-            String n = W_FRONT[w];
+            String n = W_FRONT[w]; host = (onLid & (Catalog.isDual(w) ? 2 : 1)) != 0 ? lidM : body;
             if (jet) for (int sd = -1; sd <= 1; sd += 2) mount(n, ch, P[Encaixes.DX] - recoil, sd * P[Encaixes.DY], P[Encaixes.DZ], 1f, sd, true);
             else if (Catalog.isDual(w)) for (int sd = -1; sd <= 1; sd += 2) mount(n, ch, P[Encaixes.DX] - recoil, sd * P[Encaixes.DY], P[Encaixes.DZ], 1f, sd, false);
             else mount(n, ch, P[Encaixes.GX] - recoil, 0f, P[Encaixes.GZ], 1f, 1, false);
         }
         w = lo.weapon[1];
-        if (w >= 0) {
+        if (w >= 0) {   // no caça o míssil vai na barriga e o resto no dorso
+            host = (onLid & (jet && w != Catalog.W_MISSILE ? 16 : 4)) != 0 ? lidM : body;
             if (jet && w == Catalog.W_MISSILE) mount("w_podf", ch, P[Encaixes.HX], 0f, P[Encaixes.HZ], 1f, 1, false);
             else { Stage.Item t = mount(W_HEAVY[w], ch, P[Encaixes.TX], 0f, P[Encaixes.TZ], 1f, 1, false); if (w == Catalog.W_EMP) t.lit[5] = .45f + .4f * (float) Math.sin(time * 6f); }
         }
-        w = lo.weapon[2];
+        w = lo.weapon[2]; host = body;
         if (w >= 0) mount(W_REAR[w], ch, P[Encaixes.RX], 0f, P[Encaixes.RZ], 1f, 1, false);
         w = lo.weapon[3];
         boolean hide = ch.shape == Catalog.SH_APC;   // o Guarani leva o nitro e os jatos por dentro da blindagem

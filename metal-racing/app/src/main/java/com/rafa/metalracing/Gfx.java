@@ -185,7 +185,7 @@ final class Gfx {
     // ------------------------------------------------------------------ malhas
     static final int STRIDE = 20;
     /** Tipos de nó (parte que se move) e de ponto de encaixe gravados no arquivo da malha. */
-    static final int N_BODY = 0, N_WHEEL = 1, N_SPIN = 2, N_ROD = 3;
+    static final int N_BODY = 0, N_WHEEL = 1, N_SPIN = 2, N_ROD = 3, N_HOOD = 4;
 
     /**
      * Malha com vértices de 20 bytes: posição (3 × int16) + desgaste, normal (3 × int8), uv (2 × int16, em 1/256) e índices

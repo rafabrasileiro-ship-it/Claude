@@ -260,9 +260,9 @@ final class Shaders {
     static final String PLATE_F = F + "in vec2 uv; uniform sampler2D uT; uniform vec4 uMap; uniform vec3 uK; out vec4 o; void main(){ vec2 q=uv*uMap.xy+uMap.zw, b=max(vec2(max(.04-q.x,q.x-.96),q.y-.96),0.); float t=smoothstep(-.005,.13,q.y); q=1.-abs(1.-abs(q)); vec3 c=texture(uT,q).rgb*exp(-90.*dot(b,b))*t; float n=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))+uK.z)); o=vec4(c*uK.x+(n-.5)*uK.y,0.); }\n";
     /** Sombra larga e macia no piso: mapa de sombras com 24 amostras + oclusão de contato (retângulo arredondado sob o carro). */
     static final String SOFTSH_V = V + "uniform mat4 uVP; uniform vec2 uZ; out vec3 vP; void main(){ vec2 q=vec2(float(gl_VertexID&1),float(gl_VertexID>>1))*2.-1.; vP=vec3(q*uZ.y,uZ.x); gl_Position=uVP*vec4(vP,1.); }\n";
-    static final String SOFTSH_F = F + "in vec3 vP; uniform sampler2DShadow uShadow; uniform mat4 uShM; uniform vec4 uBox, uK; out vec4 o;\n"
+    static final String SOFTSH_F = F + "in vec3 vP; uniform sampler2DShadow uShadow; uniform mat4 uShM; uniform vec4 uBox, uK; uniform vec3 uO; out vec4 o;\n"
         + "void main(){ float l=0.; for(int i=0;i<24;i++){ float a=float(i)*2.39996, r=sqrt((float(i)+.5)/24.)*uK.z; vec3 p=(uShM*vec4(vP+vec3(cos(a)*r,sin(a)*r,.02),1.)).xyz; l+=texture(uShadow,p); } l=mix(1.,l/24.,uK.y);\n"
-        + " vec2 q=abs(vec2(vP.x*uBox.x+vP.y*uBox.y,-vP.x*uBox.y+vP.y*uBox.x)-vec2(uK.w,0.))-uBox.zw+.9; float d=length(max(q,0.))+min(max(q.x,q.y),0.)-.9; float a=1.-uK.x*(1.-smoothstep(-1.1,.85,d)); float e=1.-smoothstep(5.4,7.2,length(vP.xy)); o=vec4(vec3(mix(1.,l*a,e)),1.); }\n";
+        + " vec2 w=vP.xy-uO.xy, q=abs(vec2(w.x*uBox.x+w.y*uBox.y,-w.x*uBox.y+w.y*uBox.x)-vec2(uK.w,0.))-uBox.zw+.9; float d=length(max(q,0.))+min(max(q.x,q.y),0.)-.9; float a=1.-uK.x*(1.-smoothstep(-1.1,.85,d)); float e=1.-smoothstep(.73,.973,length(vP.xy)/uO.z); o=vec4(vec3(mix(1.,l*a,e)),1.); }\n";
 
     // ------------------------------------------------------------------ acabamento de tela
     static final String FULL_V = V + "out vec2 uv; void main(){ vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.); uv=p*.5+.5; gl_Position=vec4(p,0.,1.); }\n";
