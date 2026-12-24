@@ -17,6 +17,9 @@ Hatches, muscle cars, caminhões, blindados, um guincho, uma locomotiva a vapor,
 ARSENAL
 Metralhadoras simples e duplas, lança-mísseis, morteiro, pulso eletromagnético, minas, óleo, napalm e flak. Junte dois nitros seguidos para um impulso maior ou use os jatos de salto para passar por cima.
 
+OFICINA À VISTA
+Cada veículo é montado do zero, com as próprias armas e peças. O capô abre, o motor velho sai pela talha e o novo entra; as rodas saem para trocar freios, pneus e suspensão; asa, difusor, blindagem e cada nível das armas aparecem no carro durante a corrida.
+
 CAMPANHA
 Vença corridas, ganhe dinheiro, compre peças e armas e avance de divisão até o último planeta. São 54 corridas, cada uma em uma pista diferente. Cada planeta concluído rende um veículo exclusivo, que nenhuma loja vende.
 
@@ -35,4 +38,4 @@ Botões, joystick ou inclinação do aparelho. Posição e tamanho dos controles
 Sem anúncios e sem compras.
 
 **Novidades desta versão (até 500 caracteres):**
-Novo modo: batalha no Globo da Morte, dois carros armados dentro de uma esfera de aço, contra o computador ou contra um amigo. O globo dobrou de tamanho. Nova pista de testes: um tubo com descida de 40 metros, em que é preciso subir pela parede para nivelar embaixo. A campanha agora tem 54 pistas diferentes. Sons gravados para armas, itens e batidas. O carro não fica mais preso de frente para a mureta.
+Cada veículo agora é construído do zero, com as próprias armas e peças. As melhorias são feitas à vista: o capô abre, o motor velho sai pela talha e o novo entra; as rodas saem para trocar pneus, freios e suspensão; asa, difusor e blindagem são encaixados na lataria. As armas ganham uma peça visível a cada nível. Tudo aparece no carro durante a corrida, no seu e nos adversários. Novos sons gravados na oficina.

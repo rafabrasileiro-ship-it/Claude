@@ -5,7 +5,7 @@ peças e armas para melhorar, trilha de rock pesado e multiplayer de **1 a 4 apa
 código de sala).
 
 > Feito em **Java nativo Android**, com motor gráfico próprio em **OpenGL ES 3.0** e sem bibliotecas externas.
-> Precisa do Android 7.0 ou mais novo. O APK tem cerca de 85 MB (modelos, texturas, músicas, falas e efeitos).
+> Precisa do Android 7.0 ou mais novo. O APK tem cerca de 99 MB (modelos, texturas, músicas, falas e efeitos).
 
 ## Como instalar
 1. Aba **Actions** do GitHub → última execução de **Metal Racing APK** → baixe o artefato `metal-racing-apk`
@@ -49,9 +49,9 @@ da oficina aumentam esses números (até 100 em cada um) e a física da corrida 
 
 **Início e oficina**: a campanha começa com a escolha do piloto, de um veículo (Scrapper, Pocket Rocket,
 Road Sentinel, Street GTI ou Marauder) e de uma arma, todos grátis. Antes de cada corrida abre a **oficina**:
-upgrades do carro escolhido (motor, suspensão, freios, aero, blindagem e pneus — os upgrades ficam com cada carro)
-e da arma (5 níveis: mais dano, recarga menor e mais munição). Acrescentar uma segunda ou terceira arma é pago;
-trocar de carro na concessionária também.
+upgrades do carro escolhido (motor, suspensão, freios, aero, blindagem e pneus) e das armas (5 níveis: mais dano, recarga
+menor e mais munição). Acrescentar uma segunda ou terceira arma é pago; trocar de carro na concessionária também.
+**Armas, peças e níveis pertencem ao veículo**: não passam de um para outro, e todo veículo novo é montado do zero.
 
 **Gráficos**: veículos, armas e cenários são modelos 3D sólidos, com materiais fisicamente corretos (pintura com verniz, metal,
 borracha, vidro, ferrugem, sujeira), reflexos do ambiente, sombras em tempo real, luzes de explosões e disparos, névoa, brilho,
@@ -59,6 +59,11 @@ fumaça e fogo animados. Cada planeta tem terreno, céu, vegetação, construç�
 
 **Garagem**: plataforma giratória com o veículo em tempo real (arrastar gira, pinça com dois dedos aproxima até 3x), veículo, motor, suspensão,
 pneus, freios, aerodinâmica, blindagem, 4 compartimentos de arma.
+
+**Bancada**: cada melhoria é feita diante do jogador. O capô se abre e mostra o motor atual, com o próximo pendurado ao lado; na
+troca, o velho sai pela talha e o novo entra. As rodas saem para trocar pneus, freios e suspensão; lâmina, asa, difusor e
+placas de blindagem são encaixados na lataria; as armas ganham uma peça a cada nível. Tudo o que foi instalado aparece no carro
+durante a corrida.
 
 **Pista de testes**: teste (looping, parafuso, morro e rampa), dois níveis, **tubo**, Globo da Morte e drift.
 
@@ -109,13 +114,21 @@ próximo ponto decide. Caixas de munição e de conserto ficam na parede. Vitór
 | `MusicPlayer`, `AudioEngine`, `Announcer` | trilha em `res/raw` (MediaPlayer), mixer de efeitos, locutor com fila de prioridade (TTS + legenda) |
 | `GameView`, `MainActivity` | laço do jogo, toques, campanha, ciclo de vida |
 | `Motor`, `GlHost`, `Gfx`, `Stage`, `Shaders` | motor 3D: contexto, carga em segundo plano, qualidade automática, sombras, materiais, brilho e tom |
-| `CarGL`, `Encaixes`, `Garage` | veículos e armas (encaixes, rodas, peças móveis) e a garagem |
+| `CarGL`, `Encaixes`, `Garage`, `Bench` | veículos e armas (encaixes, rodas, peças móveis), a garagem e a bancada onde as peças são trocadas |
 | `RaceGL`, `WorldGL`, `Terrain`, `Build`, `Kit`, `Props`, `Fx` | a corrida em 3D: câmeras, pista, terreno, estruturas, cenário, partículas e clima |
 | `Ui`, `Screens`, `Hud`, `Icon`, `PilotArt` | interface: componentes, telas, painel da corrida |
 | `Renderer`, `CarArt` | desenho antigo em Canvas (só para aparelhos onde o motor 3D não inicia) |
 | `arte/` (fora do APK) | roteiros de Blender e Python que geram modelos, texturas, céus, logotipo e ícone |
 | `loja/` (fora do APK) | textos, ícone, imagens e guia para publicar na Play Store |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
+
+### v114
+- **Cada veículo é construído do zero**: armas, peças e níveis pertencem ao veículo em que foram instalados e não passam para outro. Todo veículo novo, comprado ou ganho como prêmio, sai só com a M60, o nitro e as peças de fábrica. Quem já tinha veículos continua com as armas e as peças de cada um.
+- **Bancada**: tocar em *Melhorar* abre a oficina de perto, com a peça atual no veículo e a próxima ao lado. No **motor**, o capô se abre (nos veículos de motor exposto ele já fica à vista), a talha tira o motor velho, desce o novo, o capô bate e o motor dá a partida. São seis motores modelados, do V6 ao V16 com dois compressores.
+- **Pneus, freios e suspensão**: o veículo sobe no macaco, a roda sai, a peça velha é tirada e a nova entra. Cada tipo de pneu tem o próprio desenho (cravos, blocos, garras, anéis magnéticos) e aparece também na corrida.
+- **Aerodinâmica e blindagem visíveis**: lâmina dianteira, asa, saias e difusor; placas de fibra, blocos reativos e chapas de titânio, feitos sob medida para cada um dos 29 veículos.
+- **Armas mudam a cada nível**: segunda caixa de munição, freio de boca, escudo, mira a laser, mísseis extras, tanques e cilindros a mais. Na oficina, a câmera vai até a arma, e a peça nova chega e é soldada no lugar.
+- **Sons gravados da oficina**: capô, talha, encaixe, parafusadeira, solda e partida do motor. Autores em `CREDITOS.md`.
 
 ### v113
 - **Divisão A com pistas próprias**: as 24 pistas prontas entraram na campanha. As 54 corridas têm 54 traçados diferentes; antes, a Divisão A repetia as quatro pistas da Divisão B.

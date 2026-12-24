@@ -17,6 +17,9 @@ Hatchbacks, muscle cars, trucks, armored carriers, a tow truck, a steam locomoti
 ARSENAL
 Single and twin machine guns, missile launchers, mortar, electromagnetic pulse, mines, oil, napalm and flak. Chain two nitros for a bigger boost, or use the jump jets to fly over everyone.
 
+A WORKSHOP YOU CAN SEE
+Every vehicle is built from scratch, with its own weapons and parts. The hood opens, the old engine is hoisted out and the new one goes in; wheels come off to swap brakes, tires and suspension; the wing, diffuser, armor and every weapon level show on the car during the race.
+
 CAMPAIGN
 Win races, earn money, buy parts and weapons, and climb the divisions to the last planet. There are 54 races, each on a different track. Every planet you finish earns you an exclusive vehicle that no shop sells.
 
@@ -37,4 +40,4 @@ No ads and no purchases.
 (The game text is in Brazilian Portuguese.)
 
 **What's new (up to 500 characters):**
-New mode: Globe of Death battle, two armed cars inside a steel sphere, against the computer or a friend. The globe is now twice as big. New test track: a tube with a 40-meter drop, where you must ride up the wall to level out at the bottom. The campaign now has 54 different tracks. Recorded sounds for weapons, pickups and crashes. Cars no longer get stuck facing the guardrail.
+Every vehicle is now built from scratch, with its own weapons and parts. Upgrades happen before your eyes: the hood opens, the old engine is hoisted out and the new one goes in; wheels come off to swap tires, brakes and suspension; wing, diffuser and armor are fitted to the body. Weapons gain a visible piece at each level. Everything shows on the car during the race, on yours and on your rivals. New recorded workshop sounds.
