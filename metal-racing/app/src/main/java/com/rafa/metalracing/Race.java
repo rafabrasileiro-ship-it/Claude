@@ -422,9 +422,18 @@ final class Race {
         }
     }
 
+    private final float[] fr = new float[12];
+    /** Ângulo já percorrido no looping. O carro de outro aparelho só traz a inclinação, que é o mesmo ângulo. */
+    private static float turn(Car c) { return c.remote ? c.pitch : c.loopTh; }
+    /** Posição lateral na fita. A do carro de outro aparelho não vem pela rede: sai do ponto em que ele está. */
+    private float across(Car c) {
+        if (!c.remote) return c.loopLat; Track t = track;
+        if (!c.onScrew && !c.onTL) { int i = t.loopIdx; return (c.x - t.px[i]) * t.nx[i] + (c.y - t.py[i]) * t.ny[i] - t.loopDir * Track.loopLat(c.pitch); }
+        int w = c.onTL ? c.tlB ? 2 : 1 : 0; t.ride(w, c.screwX, 0f, fr); return ((c.x - fr[0]) * fr[9] + (c.y - fr[1]) * fr[10] + (c.z - fr[2]) * fr[11]) * t.halfW / t.rideHalf(w, c.screwX);
+    }
     /** Dois carros na mesma fita (looping, parafuso, dois níveis) andam como sobre trilhos: eles escorregam para os lados até caberem e o de trás cede, de uma vez, a velocidade que tinha a mais. */
     private void rails(Car a, Car b, float dt) {
-        float ds = a.onScrew || a.onTL ? b.screwX - a.screwX : (b.loopTh - a.loopTh) * Track.LOOP_R, dl = b.loopLat - a.loopLat, d = (float) Math.hypot(ds, dl); if (d >= 5.4f) return;
+        float ds = a.onScrew || a.onTL ? b.screwX - a.screwX : (turn(b) - turn(a)) * Track.LOOP_R; if (Math.abs(ds) >= 5.4f) return; float dl = across(b) - across(a), d = (float) Math.hypot(ds, dl); if (d >= 5.4f) return;
         float k = Math.min(4f * dt, (5.4f - d) * .5f) * (dl >= 0f ? 1f : -1f);
         if (!a.remote) a.loopLat = Math.max(-10f, Math.min(10f, a.loopLat - k)); if (!b.remote) b.loopLat = Math.max(-10f, Math.min(10f, b.loopLat + k));
         Car r = ds > 0f ? a : b, f = r == a ? b : a; float rel = r.loopV - f.loopV; if (r.remote || f.remote || rel <= 0f || Math.abs(dl) > 3.4f) return;
