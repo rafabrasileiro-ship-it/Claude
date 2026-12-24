@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { Text } from '../components/Text';
-import { colors, fit, fonts, radius, space, fs } from '../theme';
-import { Btn, Card, H1, P, TopBar } from '../components/ui';
+import { colors, fonts, radius, space, fs } from '../theme';
+import { Btn, Card, FitText, H1, P, TopBar } from '../components/ui';
 import { families, levelContent, mascot, people } from '../engine/content';
 import { AVAILABLE, allItems } from '../engine/levels';
 import { preload } from '../engine/audio';
@@ -36,7 +36,7 @@ function Member({ id, on, onPress, size }: { id: string; on: boolean; onPress: (
     <Pressable onPress={onPress} style={{ alignItems: 'center', gap: 2 }} accessibilityRole="button" accessibilityLabel={`Ouvir ${p.name}`}>
       <Portrait who={id} size={size} talking={talking} live={talking} mood={on && !talking ? 'happy' : 'calm'} ring={on ? colors.gold : '#fff'} />
       <View style={{ width: size + 24, marginHorizontal: -12 }}>
-        <Text style={[s.nm, { fontSize: fit(p.name, fs(12), size + 22) }]}>{p.name}</Text>
+        <FitText text={p.name} size={fs(12)} style={s.nm} />
         {/anos$/.test(p.label) && <Text style={s.age}>{p.label}</Text>}
       </View>
     </Pressable>

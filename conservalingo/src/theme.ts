@@ -32,14 +32,15 @@ export const fonts = {
 export const radius = { sm: 8, md: 12, lg: 18 } as const;
 export const space = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32 } as const;
 
-// Letras: 30% maiores que o padrão (mínimo 14), para ler com conforto em telas de ~6".
-// - Com menos de 360 pontos de largura (aparelho pequeno ou "zoom da tela" no máximo), a letra acompanha a largura e a página mantém a forma.
+// Letras: 50% maiores que o padrão (mínimo 16), para ler com conforto em telas de 6" ou mais.
+// - A letra acompanha a largura da tela: cresce até mais 10% nos celulares largos (396 pontos ou mais) e encolhe
+//   abaixo de 360 (aparelho pequeno ou "zoom da tela" no máximo), para a página manter a forma.
 // - O aumento de letra do celular vale até 15%: daí em diante palavras se partiam e rótulos ficavam cortados.
 const { width, height } = Dimensions.get('window');
-const FIT = Math.min(1, (Math.min(width, height) || 360) / 360);
+const FIT = Math.min(1.1, (Math.min(width, height) || 360) / 360);
 const ZOOM = Math.min(1.15, Math.max(1, PixelRatio.getFontScale() || 1));
 /** Para lugares de tamanho fixo (botões, abas, trilha, capas): não cresce com a letra do celular. */
-export const fixed = (n: number) => Math.max(14 * FIT, Math.round(n * 1.3 * FIT));
+export const fixed = (n: number) => Math.round(Math.max(16, n * 1.5) * FIT);
 /** Tamanho normal de letra do app. */
 export const fs = (n: number) => Math.round(fixed(n) * ZOOM);
 /** Largura da tela em pontos. */

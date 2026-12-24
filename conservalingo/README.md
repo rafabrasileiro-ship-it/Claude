@@ -77,8 +77,8 @@ porque em alguns aparelhos ela se atrasa em relação à voz.
 `assets/fonts/` traz Merriweather e Inter só com os caracteres usados (3,2 MB viraram 0,6 MB). Se um texto novo trouxer um
 caractere inédito, rode `python scripts/subset-fonts.py` (precisa de `fonttools`); `npm test` avisa quando faltar algum.
 
-A letra já nasce 30% maior que o padrão e segue o ajuste do celular até mais 15%; em telas com menos de 360 pontos de largura
-ela acompanha a largura (`src/theme.ts`). Por isso todo texto usa `src/components/Text.tsx`, nunca o `Text`
+A letra já nasce 50% maior que o padrão e segue o ajuste do celular até mais 15%; ela também acompanha a largura da tela
+(até mais 10% nos celulares largos, menor abaixo de 360 pontos) (`src/theme.ts`). Por isso todo texto usa `src/components/Text.tsx`, nunca o `Text`
 nativo, com tamanho em `fs()`; em lugares de espaço fixo (botões, abas, trilha), `fixed()`. O Android parte ao meio a palavra que não
 cabe na linha; em balões, cartões e capas, `fit()` diminui a letra só quando a palavra mais comprida não caberia.
 

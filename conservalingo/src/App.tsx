@@ -5,7 +5,7 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
 // Importa só as variações usadas (o índice do pacote embute todas e infla o APK).
-import { colors, fixed, fonts, fs } from './theme';
+import { colors, fixed, fonts, fs, SCREEN } from './theme';
 import { fontFiles } from './fonts';
 import { StoreProvider, useStore } from './store';
 import Home from './screens/Home';
@@ -104,7 +104,7 @@ function Shell() {
     <SafeAreaView edges={['top', 'left', 'right']} style={[s.root, { backgroundColor: colors.navy }]}>
       <StatusBar style="light" />
       <View style={s.header}>
-        <Text style={s.brand}>TRUE LINGO</Text>
+        <Text style={s.brand} numberOfLines={1}>TRUE LINGO</Text>
         <Pressable onPress={() => setCast(true)} hitSlop={8} style={s.me} accessibilityRole="button" accessibilityLabel={`${profile.name}: retrato, trajes e personagens`}>
           <Text style={s.who} numberOfLines={1}>{profile.name}</Text>
           <Portrait who={avatarOf(profile)} size={40} live={false} outfit={profile.outfit} ring={colors.gold} />
@@ -152,7 +152,7 @@ export default function App() {
 const s = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.ivory },
   header: { backgroundColor: colors.navy, paddingTop: 8, paddingBottom: 8, paddingHorizontal: 16, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  brand: { color: colors.gold, fontFamily: fonts.serif, fontSize: fs(18), letterSpacing: 2 },
+  brand: { color: colors.gold, fontFamily: fonts.serif, fontSize: Math.min(fs(18), Math.floor((SCREEN - 170) / 7.4)), letterSpacing: 2 },
   me: { flexDirection: 'row', alignItems: 'center', gap: 8, maxWidth: '50%' },
   who: { color: '#fff', fontFamily: fonts.sansMedium, fontSize: fs(12), flexShrink: 1 },
   tabs: { flexDirection: 'row', borderTopWidth: 2, borderTopColor: colors.line, backgroundColor: colors.card },

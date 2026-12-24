@@ -2,7 +2,7 @@ import React from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '../components/Text';
 import { colors, fit, fonts, fs, radius, SCREEN, space } from '../theme';
-import { Btn, H1, P } from '../components/ui';
+import { Btn, FitText, H1, P } from '../components/ui';
 import Bento from '../components/Bento';
 import Portrait from '../art/Portrait';
 import { useStore } from '../store';
@@ -61,7 +61,7 @@ export default function Praticar({ onStart }: { onStart: (r: LessonRef) => void 
             {({ pressed }) => (
               <View style={[s.tile, { flexGrow: 1, backgroundColor: t.bg, borderBottomColor: t.edge }, pressed && { borderBottomWidth: 2, marginTop: 4 }]}>
                 <Text style={{ fontSize: fs(30) }}>{t.icon}</Text>
-                <Text style={s.tileT} numberOfLines={2}>{t.title}</Text>
+                <FitText text={t.title} size={fs(15)} style={s.tileT} lines={3} />
                 <Text style={s.tileS} numberOfLines={2}>{t.sub}</Text>
               </View>
             )}

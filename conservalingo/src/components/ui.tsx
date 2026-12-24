@@ -12,6 +12,17 @@ const SHADES: Record<Kind, { bg: string; edge: string; fg: string }> = {
   ghost: { bg: '#fff', edge: colors.line, fg: colors.navy },
 };
 
+/** Texto que mede a largura que recebeu e diminui a letra só se a palavra mais comprida não couber (o Android a partiria no meio). */
+export function FitText({ text, size, style, lines, gap = 0, upper }: { text: string; size: number; style?: StyleProp<TextStyle>; lines?: number; gap?: number; upper?: boolean }) {
+  const [room, setRoom] = React.useState(0);
+  const longest = Math.max(...text.split(/\s+/).map((w) => w.length));
+  return (
+    <View style={{ alignSelf: 'stretch' }} onLayout={(e) => setRoom(e.nativeEvent.layout.width)}>
+      <Text style={[style, { fontSize: room ? fit(upper ? text.toUpperCase() : text, size, room - gap * longest) : size }]} numberOfLines={lines}>{text}</Text>
+    </View>
+  );
+}
+
 /** Botão "tátil": borda inferior grossa que afunda ao toque. */
 export function Btn({ title, onPress, kind = 'primary', disabled, style }: {
   title: string; onPress: () => void; kind?: Kind; disabled?: boolean; style?: StyleProp<ViewStyle>;
@@ -21,7 +32,7 @@ export function Btn({ title, onPress, kind = 'primary', disabled, style }: {
     <Pressable accessibilityRole="button" onPress={onPress} disabled={disabled} style={{ alignSelf: 'stretch' }}>
       {({ pressed }) => (
         <View style={[s.btn, { backgroundColor: c.bg, borderBottomColor: c.edge, borderColor: kind === 'ghost' ? colors.line : c.bg }, pressed && { borderBottomWidth: 2, marginTop: 3, marginBottom: -3 }, style]}>
-          <Text style={[s.btnText, { color: c.fg }]}>{title}</Text>
+          <FitText text={title} upper size={fixed(15)} gap={s.btnText.letterSpacing} style={[s.btnText, { color: c.fg }]} />
         </View>
       )}
     </Pressable>

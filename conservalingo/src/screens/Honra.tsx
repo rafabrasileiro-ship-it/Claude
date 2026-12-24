@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text, TextInput } from '../components/Text';
 import { colors, fonts, radius, space, fs } from '../theme';
-import { Btn, Card, H1, P, ProgressBar } from '../components/ui';
+import { Btn, Card, FitText, H1, P, ProgressBar } from '../components/ui';
 import { useStore } from '../store';
 import { DEMOTE_LAST, GUARD_COST_GOLD, LEAGUE_SIZE, MAX_GUARDS, MILESTONES, PROMOTE_TOP, TIERS, VAULT_TALENTS, activeStreak, claimVault, missionById, missionsAllDone, standings, tierName, vaultAvailable, weekProgress, dayKey } from '../engine/game';
 import Bento from '../components/Bento';
@@ -130,7 +130,7 @@ export default function Honra({ onOpenCast }: { onOpenCast: () => void }) {
           {i > 0 && r.pos > shown[i - 1].pos + 1 && <Text style={s.gap}>…</Text>}
           <View style={[s.row, r.me && { backgroundColor: colors.goldSoft }]}>
             <Text style={[s.pos, r.pos <= PROMOTE_TOP && { color: colors.olive }, r.pos > LEAGUE_SIZE - DEMOTE_LAST && { color: colors.crimson }]}>{r.pos <= PROMOTE_TOP ? '▲' : r.pos > LEAGUE_SIZE - DEMOTE_LAST ? '▼' : '•'} {r.pos}</Text>
-            <Text style={[s.name, r.me && { fontFamily: fonts.sansBold }]} numberOfLines={1}>{r.name}{r.me ? ' (você)' : ''}</Text>
+            <Text style={[s.name, r.me && { fontFamily: fonts.sansBold }]} numberOfLines={2}>{r.name}{r.me ? ' (você)' : ''}</Text>
             <Text style={s.xp}>{r.xp} XP</Text>
           </View>
           </React.Fragment>
@@ -148,7 +148,7 @@ export default function Honra({ onOpenCast }: { onOpenCast: () => void }) {
             <View key={m.days} style={[s.medal, !ok && { opacity: 0.35 }]}>
               <Text style={{ fontSize: fs(34) }}>{ok ? m.icon : '🔒'}</Text>
               <Text style={s.medalT}>{m.days} dias</Text>
-              <Text style={s.small}>{m.title}</Text>
+              <FitText text={m.title} size={fs(12)} style={s.small} />
             </View>
           );
         })}

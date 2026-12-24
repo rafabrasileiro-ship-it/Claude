@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '../components/Text';
 import { colors, fonts, radius, space, fs } from '../theme';
-import { Btn, Card, H1, P } from '../components/ui';
+import { Btn, Card, FitText, H1, P } from '../components/ui';
 import Bento from '../components/Bento';
 import { useStore } from '../store';
 import { levelContent, wisdom } from '../engine/content';
@@ -44,7 +44,7 @@ export default function Caderno({ onStart }: { onStart: (r: LessonRef) => void }
       <View style={s.tabs}>
         {([['blocos', 'Blocos'], ['fonemas', 'Fonemas'], ['proverbios', 'Provérbios']] as [Tab, string][]).map(([id, label]) => (
           <Pressable key={id} onPress={() => setTab(id)} style={[s.tab, tab === id && s.tabOn]} accessibilityRole="tab" accessibilityState={{ selected: tab === id }}>
-            <Text style={[s.tabT, tab === id && { color: '#fff' }]} numberOfLines={1} adjustsFontSizeToFit>{label}</Text>
+            <FitText text={label} size={fs(12)} style={[s.tabT, tab === id && { color: '#fff' }]} />
           </Pressable>
         ))}
       </View>

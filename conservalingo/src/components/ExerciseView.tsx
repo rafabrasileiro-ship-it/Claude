@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, Keyboard, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Animated, Dimensions, Keyboard, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text, TextInput } from './Text';
 import type { Exercise } from '../types';
 import { colors, fitted, fonts, radius, space, fs, HIDDEN, SCREEN } from '../theme';
@@ -322,6 +322,8 @@ export default function ExerciseView({ ex, onDone, onSpeakScore, onPairs, asrAll
             <Text style={[s.fbTitle, { flex: 1, color: checked ? colors.olive : colors.crimson }]}>{checked ? (slip ? '✔ Isso mesmo!' : cheer) : '🧭 Ajuste de Rota'}</Text>
             {!checked && shields && <Text style={s.lost} accessibilityLabel="Menos um escudo">−1 🛡️</Text>}
           </View>
+          {/* A explicação rola se for preciso: o CONTINUAR nunca sai da tela. */}
+          <ScrollView style={{ flexGrow: 0, maxHeight: Dimensions.get('window').height * 0.32 }} contentContainerStyle={{ gap: 6 }}>
           {slip && <P style={{ color: colors.ink }}>✍️ Só um detalhe de grafia: <Marked words={slip} /></P>}
           {checked && ex.meaning ? <P style={{ color: colors.olive }}>{ex.meaning}</P> : null}
           {!checked && (
@@ -333,6 +335,7 @@ export default function ExerciseView({ ex, onDone, onSpeakScore, onPairs, asrAll
               <P style={{ color: colors.muted, fontSize: fs(12) }}>{fix?.some((x) => !x.ok) ? 'Em destaque, o que faltou. ' : ''}{reframe(ex.id)}</P>
             </>
           )}
+          </ScrollView>
           <Btn kind={checked ? 'success' : 'danger'} title="Continuar" onPress={() => onDone(checked)} />
         </Animated.View>
       )}
