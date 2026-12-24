@@ -124,7 +124,7 @@ próximo ponto decide. Caixas de munição e de conserto ficam na parede. Vitór
 
 ### v114
 - **Cada veículo é construído do zero**: armas, peças e níveis pertencem ao veículo em que foram instalados e não passam para outro. Todo veículo novo, comprado ou ganho como prêmio, sai só com a M60, o nitro e as peças de fábrica. Quem já tinha veículos continua com as armas e as peças de cada um.
-- **Bancada**: tocar em *Melhorar* abre a oficina de perto, com a peça atual no veículo e a próxima ao lado. No **motor**, o capô se abre (nos veículos de motor exposto ele já fica à vista), a talha tira o motor velho, desce o novo, o capô bate e o motor dá a partida. São seis motores modelados, do V6 ao V16 com dois compressores.
+- **Bancada**: tocar em *Melhorar* abre a oficina de perto, com a peça atual no veículo e a próxima ao lado. No **motor**, o capô se abre (nos veículos de motor exposto ele já fica à vista), a talha tira o motor velho e desce o novo, que dá a partida ali mesmo; o capô se fecha quando o jogador sai. São seis motores modelados, do V6 ao V16 com dois compressores.
 - **Pneus, freios e suspensão**: o veículo sobe no macaco, a roda sai, a peça velha é tirada e a nova entra. Cada tipo de pneu tem o próprio desenho (cravos, blocos, garras, anéis magnéticos) e aparece também na corrida.
 - **Aerodinâmica e blindagem visíveis**: lâmina dianteira, asa, saias e difusor; placas de fibra, blocos reativos e chapas de titânio, feitos sob medida para cada um dos 29 veículos.
 - **Armas mudam a cada nível**: segunda caixa de munição, freio de boca, escudo, mira a laser, mísseis extras, tanques e cilindros a mais. Na oficina, a câmera vai até a arma, e a peça nova chega e é soldada no lugar.
