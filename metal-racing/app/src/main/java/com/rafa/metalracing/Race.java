@@ -8,13 +8,14 @@ import java.util.Random;
 final class Race {
     static final int P_BULLET = 0, P_PLASMA = 1, P_RAIL = 2, P_MISSILE = 3, P_MORTAR = 4, P_BULLET50 = 5;
     static final int H_MINE = 0, H_OIL = 1, H_NAPALM = 2;
-    static final int SFX_SHOT = 0, SFX_MISSILE = 1, SFX_BOOM = 2, SFX_PICK = 3, SFX_HIT = 4, SFX_NITRO = 5, SFX_BEEP = 6, SFX_GO = 7, SFX_RAIL = 8, SFX_EMP = 9;
+    /** Efeitos sonoros: M60, míssil, explosão, estojos de munição, bala na lataria, nitro, contagem, largada, .50, EMP, morteiro, chave de catraca (reparo), dinheiro, batida, mina, óleo, napalm, botão. */
+    static final int SFX_SHOT = 0, SFX_MISSILE = 1, SFX_BOOM = 2, SFX_AMMO = 3, SFX_HIT = 4, SFX_NITRO = 5, SFX_BEEP = 6, SFX_GO = 7, SFX_SHOT50 = 8, SFX_EMP = 9, SFX_MORTAR = 10, SFX_REPAIR = 11, SFX_CASH = 12, SFX_CRASH = 13, SFX_MINE = 14, SFX_OIL = 15, SFX_FIRE = 16, SFX_CLICK = 17;
 
     static final class Proj {
         int type, owner, target = -1, bounces; float fl, x, y, z, vx, vy, vz, ttl, mul = 1f; boolean alive = true; int hitMask;
     }
     static final class Hazard {
-        int type, owner; float x, y, z, r, ttl, arm, mul = 1f; boolean ownerLeft;
+        int type, owner; float x, y, z, r, ttl, arm, mul = 1f, nx, ny, nz = 1f; boolean ownerLeft;   // n = para cima da superfície onde está
     }
 
     interface Listener {
@@ -24,7 +25,7 @@ final class Race {
         void sfx(int id);
         /** Estojo ejetado pela metralhadora (posição, velocidade lateral, grande = .50). */
         default void casing(float x, float y, float z, float vx, float vy, boolean big) {}
-        /** Impacto sem explosão, só para o desenho: 0 = bala na lataria, 1 = batida entre carros (p = força), 2 = pulso EMP (p = direção). */
+        /** Impacto sem explosão, só para o desenho: 0 = bala na lataria, 1 = batida entre carros (p = força), 2 = pulso EMP (p = direção), 3 = bala na gaiola do globo ou na parede do tubo. */
         default void hit(int kind, float x, float y, float z, float p) {}
     }
 
@@ -46,6 +47,8 @@ final class Race {
     }
 
     final Track track;
+    /** Batalha no Globo da Morte (kind 6): um contra um, por pontos. arena: globo e tubo, onde tudo acontece em três dimensões (senão, null). */
+    final boolean battle; final Arena arena;
     final Catalog.Planet pl;
     final int planet, div;
     final List<Car> cars = new ArrayList<>();
@@ -75,16 +78,15 @@ final class Race {
 
     Race(int planet, int div, int raceIdx, boolean client, long seed, int laps, int kind) {
         this.planet = planet; this.div = div; this.client = client; this.laps = laps;
-        pl = Catalog.PLANETS[planet];
-        track = new Track(planet, raceIdx, kind);
-        pickT = new float[track.pkIdx.length]; pickOn = new boolean[track.pkIdx.length];
-        java.util.Arrays.fill(pickOn, true);
+        pl = Catalog.PLANETS[planet]; battle = kind == 6;
+        track = new Track(planet, raceIdx, battle ? 2 : kind);
         rnd = new Random(seed);
-        java.util.Arrays.fill(lapLeader, -1);
+        java.util.Arrays.fill(lapLeader, -1); arena = track.globe || track.tubo != null ? new Arena(this) : null;
+        int np = arena != null ? arena.pick.length : track.pkIdx.length; pickT = new float[np]; pickOn = new boolean[np]; java.util.Arrays.fill(pickOn, true);
     }
 
     Car addCar(Car c, int gridPos) {
-        cars.add(c); c.grid = gridPos;
+        cars.add(c); c.grid = gridPos; if (arena != null) { c.refill(pl); arena.place(c, gridPos); return c; }
         int row = gridPos / 2, col = gridPos % 2;
         int idx = track.wrap(-4 - Math.round(row * 4.5f));
         float off = col == 0 ? -4.5f : 4.5f;
@@ -92,7 +94,6 @@ final class Race {
         c.refill(pl);
         c.place(track.px[idx] + track.nx[idx] * off, track.py[idx] + track.ny[idx] * off, h);
         c.idx = idx;
-        if (track.globe) { c.globeReset(); c.update(0f, track, pl, false); return c; }
         track.project(c.x, c.y, idx, c.pr);
         c.lastF = c.pr.idxF; c.progress = -(float) (4 + Math.round(row * 4.5f)) ; c.lastSafe = idx;
         c.invuln = 0;
@@ -139,7 +140,7 @@ final class Race {
 
     void spawnFire(Car c, int slot, float x, float y, float yaw, float vx, float vy) {
         int w = c.lo.weapon[slot];
-        if (w < 0) return;
+        if (w < 0) return; if (arena != null) { arena.fire(c, slot); return; }
         float fx = (float) Math.cos(yaw), fy = (float) Math.sin(yaw);
         float sp = (float) Math.hypot(vx, vy);
         final float mul = Catalog.wDmgMul(c.lo.wlvl[slot]) * c.pilotWeapon;
@@ -166,7 +167,7 @@ final class Race {
                     ui.casing(ex, ey, p.z - 0.05f, vx * 0.8f + lx * es * sv - fx * 0.8f, vy * 0.8f + ly * es * sv - fy * 0.8f, heavy);
                 }
             }
-            sfx(SFX_SHOT);
+            sfx(heavy ? SFX_SHOT50 : SFX_SHOT);
             if (c.local && heavy) say(2, "Jams into burst!");
         } else if (slot == Catalog.ORDNANCE) {
             if (w == Catalog.W_MISSILE) {
@@ -189,7 +190,7 @@ final class Race {
                     p.vx = (float) Math.cos(a) * (sp + 38f); p.vy = (float) Math.sin(a) * (sp + 38f); p.vz = 12f + k * 2f; p.ttl = 4f;
                     projs.add(p);
                 }
-                sfx(SFX_MISSILE);
+                sfx(SFX_MORTAR);
                 if (c.local) say(3, "Unleash this hot fury!");
             } else {
                 for (int i_o = 0; i_o < cars.size(); i_o++) { Car o = cars.get(i_o);
@@ -216,7 +217,7 @@ final class Race {
                 if (w == Catalog.W_MINE) { h.type = H_MINE; h.r = 2.8f; h.ttl = 40f; h.arm = 0.4f; }
                 else if (w == Catalog.W_OIL) { h.type = H_OIL; h.r = 2.75f; h.ttl = 4f; h.x = x - fx * 8f; h.y = y - fy * 8f; }
                 else { h.type = H_NAPALM; h.r = 5.0f; h.ttl = 4f; }
-                hazards.add(h);
+                hazards.add(h); sfx(h.type == H_MINE ? SFX_MINE : h.type == H_OIL ? SFX_OIL : SFX_FIRE);
                 if (c.local) say(3, w == Catalog.W_MINE ? c.name + " should avoid mines!" : w == Catalog.W_NAPALM ? "Light them up!" : "Oil slick!");
             }
         }
@@ -226,7 +227,7 @@ final class Race {
     }
 
     private Proj emp(float x, float y) { Proj p = new Proj(); p.type = -1; p.x = x; p.y = y; p.ttl = 0.01f; p.alive = false; return p; }
-    private void boomSmall(float x, float y) { if (ui != null) ui.explosion(x, y, 8f); if (net != null) net.explosion(x, y, 8f); }
+    void boomSmall(float x, float y) { if (ui != null) ui.explosion(x, y, 8f); if (net != null) net.explosion(x, y, 8f); }
     private void popupAt(Car c, String t, int col) { popup(c.x, c.y, t, col); }
 
     // ---------------------------------------------------------------- dano
@@ -241,7 +242,7 @@ final class Race {
     void destroy(Car c) {
         if (!c.alive) return;
         c.alive = false; c.hp = 0; c.respawnT = 2.5f; c.deaths++;
-        c.vx = c.vy = 0;
+        c.vx = c.vy = 0; if (arena != null) { c.gvx = c.gvy = c.gvz = 0f; c.gsp = 0f; exZ = c.z; }
         if (c.fell) {   // caiu para fora do circuito: renasce no centro da pista, no ponto (da pista) onde explodiu
             Track.Proj tp = new Track.Proj();
             track.project(c.x, c.y, c.idx, tp);
@@ -254,7 +255,8 @@ final class Race {
         } else if (k != null && k != c) {
             say(6, k.name + (k.kills % 2 == 0 ? " scores a first-place knockout!" : " blows " + c.name + " away!"));
         } else say(4, c.name + " gets blown away!");
-        if (k != null && k != c) {
+        if (battle) { if (k != null && k != c) k.kills++; arena.point(c); }
+        else if (k != null && k != c) {
             k.kills++; k.attackBonus++; k.cashRace += 1000;
             popup(k.x, k.y, "Bônus de ataque! R$ 1.000", 0xFFFFD54F);
         }
@@ -262,7 +264,7 @@ final class Race {
     }
 
     void respawn(Car c) {
-        if (track.globe) { c.globeReset(); c.hp = c.maxHp; c.alive = true; c.invuln = 2.2f; c.fell = false; c.heat = 0; c.overheated = false; c.globeCrash = false; c.update(0f, track, pl, false); return; }
+        if (arena != null) { arena.respawn(c); return; }
         int i = c.fell ? track.wrap(c.lastSafe - 12) : c.lastSafe;
         if (c.fell && c.fallOut) {   // queda para fora da pista: centro da pista no ponto onde explodiu (se esse ponto não for vão/rampa/looping, senão o último trecho seguro)
             int fi = track.wrap(c.fallIdx), zz = track.zoneAt(fi);
@@ -283,7 +285,7 @@ final class Race {
         c.heat = 0; c.overheated = false;
     }
 
-    float exZ;   // altura do evento que explode (só a pista de dois níveis usa)
+    float exZ;   // altura do evento que explode (pista de dois níveis, globo e tubo)
     void explode(float x, float y, float r, float dmgAmt, int owner, boolean selfHit, float launch) {
         boom(x, y, r);
         for (int i_c = 0; i_c < cars.size(); i_c++) { Car c = cars.get(i_c);
@@ -332,7 +334,7 @@ final class Race {
                 c.wrongT += dt;
                 if (c.wrongT > 1.5f && !c.wrongSaid) { c.wrongSaid = true; say(3, c.name + " is headed the wrong way!"); }
             } else { c.wrongT = 0f; c.wrongSaid = false; }
-            if (c.globeCrash) { c.globeCrash = false; c.hp = 0; c.loopCrash = true; say(5, c.name + " hits the cage!"); }
+            if (c.globeCrash) { c.globeCrash = false; if (c.invuln <= 0f || track.tubo != null) { c.hp = 0; c.loopCrash = true; say(5, c.name + " hits the cage!"); } }
             if (c.loopDone) { c.loopDone = false; say(3, c.name + (track.kind == 3 ? (c.z > -10f ? " nails the corkscrew!" : " nails the loop!") : c.rodeScrew ? " nails the corkscrew!" : " nails the loop!")); }
             if (c.loopFail && c.grounded && !c.inLoop) {   // caiu do looping: explode ao tocar o chão e reaparece depois dele
                 c.loopFail = false; c.loopCrash = true; c.hp = 0; c.fell = false;
@@ -341,8 +343,9 @@ final class Race {
             if (c.fell && !client) destroy(c);
             if (c.hp <= 0 && c.alive && !client) destroy(c);
         }
-        if (client) { updatePickupsClient(dt); return; }
+        if (client) { if (arena != null) arena.drift(dt); return; }
 
+        if (arena != null) { arena.step(dt); if (track.tubo != null) stepProgress(dt); return; }
         collide(dt);
         stepProj(dt);
         stepHazards(dt);
@@ -350,10 +353,9 @@ final class Race {
         stepProgress(dt);
     }
 
-    private void updatePickupsClient(float dt) {}
-
     /** Host: acompanha progresso de carros controlados por outros aparelhos. */
     void remoteTrack(Car c) {
+        if (arena != null) return;
         if (track.kind == 3 && c.inLoop && c.onTL) {   // numa transição da pista de dois níveis as retas se sobrepõem em planta: o progresso vem da posição q na fita
             float f = track.tlEntry[c.tlB ? 1 : 0] + Math.max(0f, Math.min(Track.TL_Q, c.screwX)) / Track.SPACING, d = f - c.lastF;
             if (d > track.n / 2f) d -= track.n; else if (d < -track.n / 2f) d += track.n;
@@ -400,7 +402,7 @@ final class Race {
                 if (rel > 7f) {
                     dmg(a, rel * 0.30f * b.mass / (a.mass + b.mass) * 2f, Car.KIN, b.id, 0);
                     dmg(b, rel * 0.30f * a.mass / (a.mass + b.mass) * 2f, Car.KIN, a.id, 0);
-                    sfx(SFX_HIT);
+                    sfx(SFX_CRASH);
                 }
             }
         }
@@ -520,20 +522,30 @@ final class Race {
             for (int i_c = 0; i_c < cars.size(); i_c++) { Car c = cars.get(i_c);
                 if (!c.alive || c.z - (track.kind == 3 ? track.rampZ[idx] : 0f) > 2f || Math.hypot(c.x - px, c.y - py) > 3.4f) continue;
                 pickOn[i] = false; pickT[i] = 12f;
-                int t = track.pkType[i];
-                sfx(SFX_PICK);
-                if (t == 0) { c.cashRace += 1000; popup(c.x, c.y, "+R$ 1.000", 0xFF69F0AE); }
-                else if (t == 1) { c.hp = Math.min(c.maxHp, c.hp + c.maxHp * 0.5f); popup(c.x, c.y, "+50% de blindagem", 0xFF69F0AE); }
-                else {
-                    for (int s = 0; s <= 2; s++) if (c.lo.weapon[s] >= 0) c.ammo[s] += Math.max(1, c.lapAmmo(s) / 2);
-                    c.util = Math.min(c.utilMax, c.util + 1f); c.heat = 0; c.overheated = false;
-                    popup(c.x, c.y, "Munição!", 0xFF40C4FF);
-                    if (c.local) say(2, "Power's up!");
-                }
-                if (c.remote && net != null) net.pickup(c, t);
+                picked(c, track.pkType[i]);
                 break;
             }
         }
+    }
+
+    static int pickSfx(int t) { return t == 0 ? SFX_CASH : t == 1 ? SFX_REPAIR : SFX_AMMO; }
+    /** Som do disparo da arma de um lugar (para quem atira num aparelho convidado, em que o disparo é criado pelo anfitrião). */
+    static int fireSfx(Loadout l, int slot) {
+        int w = l.weapon[slot]; if (slot == Catalog.PRIMARY) return w == Catalog.W_VULCAN || w == Catalog.W_VULCANX2 ? SFX_SHOT50 : SFX_SHOT;
+        if (slot == Catalog.ORDNANCE) return w == Catalog.W_MISSILE ? SFX_MISSILE : w == Catalog.W_MORTAR ? SFX_MORTAR : SFX_EMP; return w == Catalog.W_MINE ? SFX_MINE : w == Catalog.W_OIL ? SFX_OIL : w == Catalog.W_FLAK ? SFX_BOOM : SFX_FIRE;
+    }
+    /** O carro apanhou um item: 0 = dinheiro, 1 = reparo, 2 = munição. O som é só para quem dirige. */
+    void picked(Car c, int t) {
+        if (c.local) sfx(pickSfx(t));
+        if (t == 0) { c.cashRace += 1000; popup(c.x, c.y, "+R$ 1.000", 0xFF69F0AE); }
+        else if (t == 1) { c.hp = Math.min(c.maxHp, c.hp + c.maxHp * 0.5f); popup(c.x, c.y, "+50% de blindagem", 0xFF69F0AE); }
+        else {
+            for (int s = 0; s <= 2; s++) if (c.lo.weapon[s] >= 0) c.ammo[s] += Math.max(1, c.lapAmmo(s) / 2);
+            c.util = Math.min(c.utilMax, c.util + 1f); c.heat = 0; c.overheated = false;
+            popup(c.x, c.y, "Munição!", 0xFF40C4FF);
+            if (c.local) say(2, "Power's up!");
+        }
+        if (c.remote && net != null) net.pickup(c, t);
     }
 
     private void stepProgress(float dt) {
@@ -584,7 +596,7 @@ final class Race {
 
     /** Posição final (1..n) já com os não-terminados ordenados por progresso. */
     List<Car> standings() {
-        List<Car> o = new ArrayList<>(cars);
+        List<Car> o = new ArrayList<>(cars); if (battle) { arena.rank(); o.sort((a, b) -> a.place - b.place); return o; }
         o.sort((a, b) -> {
             if (a.finished != b.finished) return a.finished ? -1 : 1;
             if (a.finished) return Float.compare(a.finishTime, b.finishTime);

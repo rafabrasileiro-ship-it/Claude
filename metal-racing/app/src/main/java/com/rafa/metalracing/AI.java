@@ -16,6 +16,7 @@ final class AI {
     static void drive(Car c, Race r, float dt) {
         Track t = r.track;
         if (r.phase == 0) { c.throttle = 0; c.brake = 1; return; }
+        if (r.arena != null) { if (r.battle) duel(c, r, dt); else if (t.tubo != null) tube(c, t); else { c.throttle = 1f; c.steer = c.brake = 0f; } return; }
         float sp = c.speed();
         int n = t.n;
         // curvatura à frente
@@ -94,5 +95,33 @@ final class AI {
         }
         if (back != null && r.rnd.nextFloat() < 0.3f && r.tryFire(c, Catalog.REAR)) r.spawnFire(c, Catalog.REAR, c.x, c.y, c.yaw, c.vx, c.vy);
         if (maxK < 0.002f && sp > c.maxSpd * 0.8f && c.grounded && !ramp && c.nitroT <= 0 && c.lo.weapon[3] == Catalog.W_NITRO) c.wantNitro = true;   // o piloto automático não acumula nitros
+    }
+
+    /** Tubo: sobe pela parede pouco antes do mergulho, desce colado nela e volta ao piso na saída. */
+    private static void tube(Car c, Track t) {
+        Tubo b = t.tubo; float a = Casca.around(c, t), want = c.ts > b.dive0 - Math.max(8f, c.speed()) * .55f && c.ts < b.dive0 + (b.dive1 - b.dive0) * .5f ? -1.2f : 0f;
+        c.throttle = 1f; c.brake = 0f; c.steer = c.gOn ? Math.max(-1f, Math.min(1f, (want - a) * 2f)) : 0f;
+    }
+
+    /** Batalha no globo: não perde velocidade, persegue o rival pela esfera, busca reparo ou munição quando faltam, foge de minas e atira quando ele entra na mira. */
+    private static void duel(Car c, Race r, float dt) {
+        final Arena n = r.arena; Car o = n.foe(c); c.throttle = 1f; c.brake = 0f; if (!c.gOn) { c.steer = 0f; return; }
+        float ux = c.upx, uy = c.upy, uz = c.upz, hx = c.ghx, hy = c.ghy, hz = c.ghz, lx = uy * hz - uz * hy, ly = uz * hx - ux * hz, lz = ux * hy - uy * hx, sp = c.speed(), lvl = Math.min(1f, .35f + .11f * r.planet + .1f * r.div); boolean on = o != null && o.alive;
+        // alvo: um item que faz falta ou o lugar onde o rival vai estar
+        int want = c.hp < c.maxHp * .45f ? 1 : c.ammo[0] < 12 ? 2 : 0; float tx = 0f, ty = 0f, tz = 0f, best = 1e9f; boolean item = false;
+        if (want > 0) for (int i = 0; i < n.pick.length; i++) if (r.pickOn[i] && n.pickType[i] == want) { float[] k = n.pick[i]; float d = Math.abs(k[0] - c.x) + Math.abs(k[1] - c.y) + Math.abs(k[2] - c.z); if (d < best) { best = d; tx = k[0]; ty = k[1]; tz = k[2]; item = true; } }
+        if (!item && on) { float ld = .30f; tx = o.x + o.gvx * ld; ty = o.y + o.gvy * ld; tz = o.z + o.gvz * ld; }
+        float st = .25f * (float) Math.sin(r.time * .9f + c.id * 2f);   // sem alvo: passeia
+        if (item || on) { float dx = tx - c.x, dy = ty - c.y, dz = tz - c.z; st = (float) Math.atan2(dx * lx + dy * ly + dz * lz, dx * hx + dy * hy + dz * hz); st = (st + (item ? 0f : (1f - lvl) * .16f * (float) Math.sin(r.time * 1.7f + c.id))) * 2.4f; }
+        if (sp < 19f && hz > .15f && uz < .55f) st = (lz < 0f ? 1f : -1f);   // devagar e subindo: volta para baixo antes de se soltar
+        for (int i = 0; i < r.hazards.size(); i++) { Race.Hazard h = r.hazards.get(i); float dx = h.x - c.x, dy = h.y - c.y, dz = h.z - c.z, f = dx * hx + dy * hy + dz * hz, l = dx * lx + dy * ly + dz * lz; if (f > 0f && f < 8f + sp * .45f && Math.abs(l) < h.r + 1.6f) st = l > 0f ? -1f : 1f; }
+        c.steer += (Math.max(-1f, Math.min(1f, st)) - c.steer) * Math.min(1f, 9f * dt);
+        c.aiThink -= dt; if (c.aiThink > 0f || r.time < 2f || !on) return; c.aiThink = .12f;
+        float dx = o.x - c.x, dy = o.y - c.y, dz = o.z - c.z, dist = (float) Math.sqrt(dx * dx + dy * dy + dz * dz), az = Math.abs((float) Math.atan2(dx * lx + dy * ly + dz * lz, dx * hx + dy * hy + dz * hz)), z = r.rnd.nextFloat();
+        if (o.invuln > .4f) return;
+        if (az < .17f && z < .35f + .45f * lvl && r.tryFire(c, Catalog.PRIMARY)) n.fire(c, Catalog.PRIMARY);
+        int w = c.lo.weapon[Catalog.ORDNANCE]; if (az < (w == Catalog.W_MISSILE ? .75f : .6f) && dist > 9f && dist < (w == Catalog.W_EMP ? 32f : 60f) && r.rnd.nextFloat() < .05f + .10f * lvl && r.tryFire(c, Catalog.ORDNANCE)) n.fire(c, Catalog.ORDNANCE);
+        if (az > 2.3f && dist < 24f && r.rnd.nextFloat() < .10f + .15f * lvl && r.tryFire(c, Catalog.REAR)) n.fire(c, Catalog.REAR);
+        if (az < .5f && dist > 25f && c.nitroT <= 0f && c.lo.weapon[3] == Catalog.W_NITRO && r.rnd.nextFloat() < .05f) c.wantNitro = true;
     }
 }

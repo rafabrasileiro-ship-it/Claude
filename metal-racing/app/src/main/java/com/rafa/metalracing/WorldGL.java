@@ -43,11 +43,11 @@ final class WorldGL implements Stage.Extra {
     final Stage s; final Track t; final int planet; final Look look; final Terrain ter;
     private ArrayList<Gfx.Ground> terr, road, liq;
     /** Malha fixa do cenário: posição de origem, raio, e se é uma estrutura que pode ser vazada diante do carro. */
-    static final class Fixed { Gfx.Mesh m; float x, y, z, r, cx, cy, cz; boolean peek, cast = true, sign; float dirt = .55f, hgt = 1.1f, soot, spin, swing, yaw; int c0, c1, c2; }
+    static final class Fixed { Gfx.Mesh m; float x, y, z, r, cx, cy, cz; boolean peek, cast = true, sign; float dirt = .55f, hgt = 1.1f, soot, spin, swing, yaw, ox, oy, oz; int c0, c1, c2; }   // o: para onde a peça olha (≠ 0: some quando está entre a câmera e o interior da casca; a sombra fica)
     final ArrayList<Fixed> fixed = new ArrayList<>(); final ArrayList<float[]> smokes = new ArrayList<>();   // chaminés: x, y, z, tipo
     private Gfx.Prog pRoad, pTerr, pLiq, pDepth; int chA, chN;
     private final float[] o4 = new float[4];
-    final float hw = 12f, BAR = 12.35f; Props props;
+    final float hw = 12f, BAR = 12.35f; Props props; private CascaGL casca;   // casca: superfície do globo e do tubo
 
     WorldGL(Stage s, Track t, int planet) {
         this.s = s; this.t = t; this.planet = planet; look = LOOKS[planet];
@@ -56,7 +56,7 @@ final class WorldGL implements Stage.Extra {
         pRoad = Stage.prog("pista", Shaders.GND_V, Shaders.ROAD_F, def); pTerr = Stage.prog("terreno", Shaders.GND_V, Shaders.TERR_F, def); pLiq = Stage.prog("liquido", Shaders.GND_V, Shaders.LIQ_F, def); pDepth = Stage.prog("sombra chão", Shaders.GND_DEPTH_V, Shaders.DEPTH_F, "");
         chA = Gfx.texArray(s.fs, "chao" + planet + "_a.tex", true, 0); chN = Gfx.texArray(s.fs, "chao" + planet + "_n.tex", true, 0);
         terr = ter.terrain(); road = ter.road(); terr.addAll(ter.skirts); liq = ter.liquid(look.liq);
-        barriers(); structures(); props = new Props(this);
+        if (t.globe || t.tubo != null) casca = new CascaGL(this); else { barriers(); structures(); } props = new Props(this);
         Gfx.check("mundo");
     }
 
@@ -64,11 +64,11 @@ final class WorldGL implements Stage.Extra {
         Look k = look;
         for (int i = 0; i < 3; i++) { s.sun[i] = k.sun[i]; s.sunC[i] = k.sunC[i]; s.lift[i] = k.lift[i]; s.gain[i] = k.gain[i]; s.dirtC[i] = k.dust[i]; }
         for (int i = 0; i < 4; i++) { s.fog[i] = k.fog[i]; s.fogP[i] = k.fogP[i]; }
-        if (t.kind == 3) { s.fog[3] *= 1.7f; s.fogP[0] += 14f; } s.fogP[1] = ter.base; s.exposure = k.exp; s.envK = k.env; s.bloomK = k.bloom; s.vignette = k.vig; s.saturation = k.sat;
+        if (t.tall()) { s.fog[3] *= 1.7f; s.fogP[0] += 14f; } s.fogP[1] = ter.base; s.exposure = k.exp; s.envK = k.env; s.bloomK = k.bloom; s.vignette = k.vig; s.saturation = k.sat;
     }
 
     void free() {
-        props.free();
+        props.free(); if (casca != null) casca.free();
         for (Gfx.Ground g : terr) g.free(); for (Gfx.Ground g : road) g.free(); for (Gfx.Ground g : liq) g.free();
         for (Fixed x : fixed) x.m.free(); fixed.clear();
         for (Gfx.Prog p : new Gfx.Prog[]{pRoad, pTerr, pLiq, pDepth}) GLES30.glDeleteProgram(p.id);
@@ -87,7 +87,7 @@ final class WorldGL implements Stage.Extra {
         for (Gfx.Ground g : road) if (g.cast && st.shaded(g.cx, g.cy, g.cz, g.cr) && st.visible(g.cx, g.cy, g.cz, g.cr + 30f)) g.draw();
         for (Gfx.Ground g : terr) if (g.cast && st.shaded(g.cx, g.cy, g.cz, g.cr) && st.visible(g.cx, g.cy, g.cz, g.cr + 25f)) g.draw();
     }
-    private void prep(Stage st, Gfx.Prog p) {
+    void prep(Stage st, Gfx.Prog p) {
         st.frame(p); float[] u = new float[40];
         for (int i = 0; i < 10; i++) System.arraycopy(look.g[i], 0, u, i * 4, 4);
         u[35] = ter.base; p.v4("uG", 10, u); p.f("uLen", t.n * Track.SPACING);
@@ -95,6 +95,7 @@ final class WorldGL implements Stage.Extra {
     int drawn;
     @Override public void solid(Stage st) {
         Stage.bind(0, GLES30.GL_TEXTURE_2D_ARRAY, chA); Stage.bind(1, GLES30.GL_TEXTURE_2D_ARRAY, chN); drawn = 0;
+        if (casca != null) drawn += casca.draw(st);
         prep(st, pRoad); for (Gfx.Ground g : road) if (st.visible(g.cx, g.cy, g.cz, g.cr)) { g.draw(); drawn += g.count / 3; }
         prep(st, pTerr); for (Gfx.Ground g : terr) if (st.visible(g.cx, g.cy, g.cz, g.cr)) { g.draw(); drawn += g.count / 3; }
         if (!liq.isEmpty()) { prep(st, pLiq); for (Gfx.Ground g : liq) if (st.visible(g.cx, g.cy, g.cz, g.cr)) { g.draw(); drawn += g.count / 3; } }
@@ -113,6 +114,7 @@ final class WorldGL implements Stage.Extra {
             } else it.place(0, x.x, x.y, x.z, 0f, 1f); it.bx = x.cx; it.by = x.cy; it.bz = x.cz; it.br = x.r; it.dirt = x.dirt; it.hgt = x.hgt; it.cast = x.cast; it.wear = .55f; it.soot = x.soot;
             CarGL.color(it.paint, x.c0); CarGL.color(it.paint2, x.c1); CarGL.color(it.slot, x.c2); float pul = .5f + .5f * (float) Math.sin(s.time * 2.2f + x.x * .05f); it.lit[7] = .75f + .35f * pul; it.lit[1] = 1f;
             it.peek = peek && x.peek && (x.cx - px) + (x.cy - py) + (x.cz - pz) * 1.4f > -x.r * .6f;
+            if (x.ox != 0f || x.oy != 0f || x.oz != 0f) { float ex = s.eye[0] - x.cx, ey = s.eye[1] - x.cy, ez = s.eye[2] - x.cz; it.ghost = ex * x.ox + ey * x.oy + ez * x.oz > .05f * (float) Math.sqrt(ex * ex + ey * ey + ez * ez); }
             if (x.sign && sign < 1f) { it.peek = true; it.fade = sign; it.ghost = sign <= 0f; }
         }
     }
@@ -235,7 +237,7 @@ final class WorldGL implements Stage.Extra {
         }
         done(k, true, STEEL_C[planet], 0, 0);
     }
-    private static final int[] STEEL_C = {0xFFD9A514, 0xFFB5482A, 0xFFC62828, 0xFF9A9A4A, 0xFFB5452B, 0xFF5E35B1};
+    static final int[] STEEL_C = {0xFFD9A514, 0xFFB5482A, 0xFFC62828, 0xFF9A9A4A, 0xFFB5452B, 0xFF5E35B1};
 
     /**
      * Sustentação de uma fita: a cada passo um anel de oito lados que gira junto com o piso, como a rosca de um parafuso, preso a ele por escoras e
@@ -285,7 +287,6 @@ final class WorldGL implements Stage.Extra {
     }
 
     private void structures() {
-        if (t.globe) { globe(); return; }
         gantry(); edges();
         if (t.loopIdx >= 0) {
             final int i = t.loopIdx; final float R = Track.LOOP_R, dir = t.loopDir;
@@ -393,23 +394,5 @@ final class WorldGL implements Stage.Extra {
         }
         for (float y = -10f; y <= 10.1f; y += 4f) { k.box(-.30f, y - .18f, H - .34f, .30f, y + .18f, H - .08f, Kit.BLACK); k.box(-.24f, y - .13f, H - .36f, .24f, y + .13f, H - .34f, 12); }   // refletores apontados para baixo
         done(k, true, new int[]{0xFFC9A227, 0xFFB5482A, 0xFFC62828, 0xFF8A8F5A, 0xFFB5452B, 0xFF4527A0}[planet], 0, 0); int n0 = fixed.size(); done(b, true); for (int j = n0; j < fixed.size(); j++) fixed.get(j).sign = true;
-    }
-
-    /** Globo da morte: grade esférica de aço com anéis e pés. */
-    private void globe() {
-        final float R = Car.GLOBE_R + .15f; Kit k = new Kit(t.px[0], t.py[0], R, 60f); k.frame(t.px[0], t.py[0], R, 1, 0, 0, 0, 1, 0, false); k.aoH = 0f; final int M = 20, P = 12;
-        for (int i = 0; i < M; i++) for (int j = 0; j < 24; j++) {
-            double a = i * Math.PI * 2 / M, p0 = -Math.PI / 2 + j * Math.PI / 24, p1 = p0 + Math.PI / 24; float r = i % 5 == 0 ? .10f : .055f;
-            k.tube((float) (Math.cos(p0) * Math.cos(a)) * R, (float) (Math.cos(p0) * Math.sin(a)) * R, (float) Math.sin(p0) * R, (float) (Math.cos(p1) * Math.cos(a)) * R, (float) (Math.cos(p1) * Math.sin(a)) * R, (float) Math.sin(p1) * R, r, 5, i % 5 == 0 ? Kit.INDUST : Kit.STEEL);
-        }
-        for (int j = 1; j < P; j++) for (int i = 0; i < 40; i++) {
-            double p = -Math.PI / 2 + j * Math.PI / P, a0 = i * Math.PI / 20, a1 = a0 + Math.PI / 20; float c = (float) Math.cos(p) * R, z = (float) Math.sin(p) * R, r = j == P / 2 ? .14f : .055f;
-            k.tube((float) Math.cos(a0) * c, (float) Math.sin(a0) * c, z, (float) Math.cos(a1) * c, (float) Math.sin(a1) * c, z, r, 5, j == P / 2 ? Kit.RED : Kit.STEEL);
-        }
-        done(k, true);
-        k = new Kit(t.px[0], t.py[0], 0, 60f); k.frame(t.px[0], t.py[0], 0, 1, 0, 0, 0, 1, 0, false); k.aoH = 0f;
-        for (int i = 0; i < 8; i++) { double a = (i + .5) * Math.PI / 4; float c = (float) Math.cos(a), q = (float) Math.sin(a); k.tube(c * 13.5f, q * 13.5f, -.5f, c * 9.3f, q * 9.3f, 4.6f, .22f, 8, Kit.INDUST); k.tube(c * 13.5f, q * 13.5f, .2f, c * 4.2f, q * 4.2f, 1.0f, .12f, 6, Kit.IRON); k.box(c * 13.5f - .7f, q * 13.5f - .7f, -.5f, c * 13.5f + .7f, q * 13.5f + .7f, .3f, Kit.STONE); }
-        for (int i = 0; i < 32; i++) { double a0 = i * Math.PI / 16, a1 = a0 + Math.PI / 16; k.beam((float) Math.cos(a0) * 24f, (float) Math.sin(a0) * 24f, .55f, (float) Math.cos(a1) * 24f, (float) Math.sin(a1) * 24f, .55f, .3f, 1.1f, i % 2 == 0 ? Kit.RED : Kit.WHITE); }
-        done(k, false);
     }
 }

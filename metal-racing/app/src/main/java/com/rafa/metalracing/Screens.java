@@ -15,6 +15,7 @@ final class Screens {
             case MENU: menu(); break;
             case CAMPAIGN: campaign(); break;
             case TESTS: tests(); break;
+            case DUEL: duel(); break;
             case PILOT: pilot(); break;
             case PICK_CAR: pickCar(); break;
             case PICK_WEAPON: pickWeapon(); break;
@@ -78,8 +79,8 @@ final class Screens {
     /** Carga da corrida: o planeta de destino, uma dica e o progresso. */
     void loading(Race r, float t, float k) {
         u.rect(u.L0, u.T0, u.R0 - u.L0, u.B0 - u.T0, 0xFF07080A); u.a = Math.min(1f, t * 3.5f); u.image(u.art("planeta" + r.planet + ".jpg"), u.L0, u.T0, u.R0 - u.L0, u.B0 - u.T0, 1.04f + .12f * (1f - (float) Math.exp(-t / 6f)), .5f, .5f, 1f);
-        float H = u.H; u.shade(u.L0, H * .42f, u.R0 - u.L0, u.B0 - H * .42f, false, 0x00050608, 0xF2050608); int kd = r.track.kind; String s = kd == 1 ? "PISTA DE TESTES" : kd == 2 ? "GLOBO DA MORTE" : kd == 3 ? "DOIS NÍVEIS" : kd == 4 ? "DRIFT" : r.pl.name.toUpperCase();
-        u.push(-20f, 0f, .05f); u.text(s, 0f, H - 66f, 50f, Ui.mix(r.pl.accent | 0xFF000000, 0xFFFFFFFF, .25f), L, u.big); u.text(g.mode == 0 ? Catalog.DIV_NAME[save.div] + ", corrida " + (save.race + 1) + " de " + Catalog.racesIn(save.div) + "  •  " + r.laps + " voltas" : r.pl.name + (r.laps < 999 ? "  •  " + r.laps + " voltas" : ""), 1f, H - 51f, 13.5f, Ui.AMBER, L, u.semi); u.pop();
+        float H = u.H; u.shade(u.L0, H * .42f, u.R0 - u.L0, u.B0 - H * .42f, false, 0x00050608, 0xF2050608); int kd = r.track.kind; String s = kd == 1 ? "PISTA DE TESTES" : kd == 2 ? "GLOBO DA MORTE" : kd == 3 ? "DOIS NÍVEIS" : kd == 4 ? "DRIFT" : kd == 5 ? "TUBO" : r.pl.name.toUpperCase(); if (r.battle) s = "BATALHA NO GLOBO";
+        u.push(-20f, 0f, .05f); u.text(s, 0f, H - 66f, 50f, Ui.mix(r.pl.accent | 0xFF000000, 0xFFFFFFFF, .25f), L, u.big); u.text(g.mode == 0 ? Catalog.DIV_NAME[save.div] + ", corrida " + (save.race + 1) + " de " + Catalog.racesIn(save.div) + "  •  " + r.laps + " voltas" : r.pl.name + (r.battle ? "  •  vence quem destruir o rival " + Arena.GOAL + " vezes" : r.laps < 999 ? "  •  " + r.laps + " voltas" : ""), 1f, H - 51f, 13.5f, Ui.AMBER, L, u.semi); u.pop();
         if (tipOf != r) { tipOf = r; tip = (tip + 1 + (int) (System.nanoTime() / 1000 % (TIP.length - 1))) % TIP.length; } u.para(TIP[tip], 1f, H - 32f, u.W * .8f, 13f, 0xFFD7DDE5, 1);
         float w = u.R0 - u.L0; u.rect(u.L0, u.B0 - 4f, w, 4f, 0x33FFFFFF); u.rect(u.L0, u.B0 - 4f, w * k, 4f, Ui.ORANGE); u.a = 1f;
     }
@@ -109,7 +110,7 @@ final class Screens {
 
     // ------------------------------------------------------------------ principal
     private void menu() {
-        float W = u.W, H = u.H, cw = Math.max(232f, Math.min(290f, W * .40f)), gap = 6f, bh = Math.max(33f, Math.min(42f, (H - 157f) / 4f)), y = Math.max(0f, (H - (133f + 4 * (bh + gap))) * .5f);
+        float W = u.W, H = u.H, cw = Math.max(232f, Math.min(290f, W * .40f)), gap = 6f, bh = Math.max(28f, Math.min(42f, (H - 133f) / 5f - gap)), y = Math.max(0f, (H - (133f + 5 * (bh + gap))) * .5f);
         Loadout mine = save.started ? save.lo : first(); car(mine, .685f, .60f, fits(mine, 10.4f), 1f, true, NONE);
         u.shade(u.L0, u.T0, cw * 1.95f - u.L0, u.B0 - u.T0, true, 0xF4060709, 0x00060709);
         Pilots.Pilot pi = Pilots.ALL[save.pilot];
@@ -133,10 +134,10 @@ final class Screens {
         u.c.drawCircle(cw - 27f, y1 + h1 - 27f, 17f, u.fill(dn ? 0xFFFFC08A : Ui.ORANGE)); u.icon(Icon.PLAY, cw - 26f, y1 + h1 - 27f, 23f, Ui.INK); u.pop();
         if (go) { if (save.started) g.go(GameView.St.CAMPAIGN); else g.startNewGame(); }
         // demais opções
-        String[] op = {"MULTIPLAYER (1-4)", "OFICINA", "PISTA DE TESTES", "CONFIGURAÇÕES"}; int[] ic = {Icon.GROUP, Icon.WRENCH, Icon.FLAG, Icon.GEAR};
-        for (int i = 0; i < 4; i++) {
+        String[] op = {"MULTIPLAYER (1-4)", "BATALHA NO GLOBO", "OFICINA", "PISTA DE TESTES", "CONFIGURAÇÕES"}; int[] ic = {Icon.GROUP, Icon.DUEL, Icon.WRENCH, Icon.FLAG, Icon.GEAR};
+        for (int i = 0; i < 5; i++) {
             u.push(-34f, 0f, .09f + i * .035f); boolean k = u.btn(op[i], ic[i], 0, y1 + h1 + gap + i * (bh + gap), cw, bh, Ui.DARK); u.pop();
-            if (k) switch (i) { case 0: g.lobbyMode = 0; g.closeNet(); g.go(GameView.St.LOBBY); break; case 1: if (save.started) g.openWorkshop(false); else g.startNewGame(); break; case 2: g.go(GameView.St.TESTS); break; default: g.go(GameView.St.SETTINGS); }
+            if (k) switch (i) { case 0: g.netDuel = false; g.lobbyMode = 0; g.closeNet(); g.go(GameView.St.LOBBY); break; case 1: g.go(GameView.St.DUEL); break; case 2: if (save.started) g.openWorkshop(false); else g.startNewGame(); break; case 3: g.go(GameView.St.TESTS); break; default: g.go(GameView.St.SETTINGS); }
         }
         // carro e música
         Catalog.Chassis ch = save.lo.ch(); u.push(24f, 0f, .12f);
@@ -180,17 +181,33 @@ final class Screens {
     }
 
     // ------------------------------------------------------------------ pistas de teste
-    private static final String[] TN = {"TESTE", "DOIS NÍVEIS", "GLOBO DA MORTE", "DRIFT"}, TA = {"pista1.jpg", "pista4.jpg", "pista3.jpg", "pista5.jpg"}, TD = {"Looping, parafuso, morro e rampa num circuito só. Sem adversários.", "Duas retas sobrepostas ligadas por looping e parafuso: velocidade máxima, sem curvas.", "Gire dentro da esfera de aço e tente a volta completa na vertical.", "Pista larga e pneus soltos para derrapar à vontade."};
-    private static final int[] TM = {1, 4, 3, 5}, TI = {Icon.LOOP, Icon.SPEED, Icon.WEB, Icon.TIRE};
+    private static final String[] TN = {"TESTE", "DOIS NÍVEIS", "TUBO", "GLOBO DA MORTE", "DRIFT"}, TA = {"pista1.jpg", "pista4.jpg", "pista6.jpg", "pista3.jpg", "pista5.jpg"}, TD = {"Looping, parafuso, morro e rampa num circuito só. Sem adversários.", "Duas retas sobrepostas ligadas por looping e parafuso: velocidade máxima, sem curvas.", "Duas retas dentro de um tubo, uma 40 m abaixo da outra. Na descida, suba pela parede: quem vai reto despenca.", "Gire dentro da esfera de aço e tente a volta completa na vertical.", "Pista larga e pneus soltos para derrapar à vontade."};
+    private static final int[] TM = {1, 4, 6, 3, 5}, TI = {Icon.LOOP, Icon.SPEED, Icon.COIL, Icon.WEB, Icon.TIRE};
     private void tests() {
-        float W = u.W, H = u.H, gap = 9f, cw = (W - 3 * gap) / 4f, y = 44f, h = Math.min(H - y, 330f); y += Math.max(0f, (H - y - h) * .4f);
+        float W = u.W, H = u.H, gap = 8f, cw = (W - 4 * gap) / 5f, y = 44f, h = Math.min(H - y, 330f); y += Math.max(0f, (H - y - h) * .4f);
         car(save.lo, .5f, .6f, 1f, .30f, true, NONE); u.rect(u.L0, u.T0, u.R0 - u.L0, u.B0 - u.T0, 0x8C050608);
         if (u.top("PISTA DE TESTES", "Treine sem gastar e sem ganhar", false)) { g.go(GameView.St.MENU); return; }
-        for (int i = 0; i < 4; i++) {
-            float x = i * (cw + gap), ih = h * .52f; u.push(0f, 34f, .03f + i * .05f); boolean k = u.hit(TN[i], x, y, cw, h), dn = u.down(x, y, cw, h);
+        for (int i = 0; i < 5; i++) {
+            float x = i * (cw + gap), ih = h * .50f; u.push(0f, 34f, .03f + i * .05f); boolean k = u.hit(TN[i], x, y, cw, h), dn = u.down(x, y, cw, h);
             u.c.drawPath(u.cut(x, y, cw, h, 12f), u.fill(0xE00C0F14)); u.c.save(); u.c.clipPath(u.cut(x, y, cw, h, 12f)); if (!u.image(u.art(TA[i]), x, y, cw, ih, 1.05f, .5f, .5f, 1f)) u.icon(TI[i], x + cw * .5f, y + ih * .5f, 62f, 0x66FFFFFF); u.shade(x, y + ih * .55f, cw, ih * .45f + 1f, false, 0x000C0F14, 0xFF0C0F14); u.c.restore();
-            u.c.drawPath(u.cut(x, y, cw, h, 12f), u.line(dn ? Ui.ORANGE : 0x40FFFFFF, dn ? 2f : 1f)); u.fit(TN[i], x + 11f, y + ih + 14f, 27f, Ui.TXT, L, u.big, cw - 20f); u.para(TD[i], x + 11f, y + ih + 31f, cw - 20f, 11.5f, Ui.DIM, 4);
+            u.c.drawPath(u.cut(x, y, cw, h, 12f), u.line(dn ? Ui.ORANGE : 0x40FFFFFF, dn ? 2f : 1f)); u.fit(TN[i], x + 11f, y + ih + 14f, 27f, Ui.TXT, L, u.big, cw - 20f); u.para(TD[i], x + 11f, y + ih + 31f, cw - 20f, 11.5f, Ui.DIM, Math.max(3, (int) ((h - ih - 62f) / 14.3f) + 1));
             u.c.drawCircle(x + cw - 22f, y + h - 21f, 13f, u.fill(Ui.ORANGE)); u.icon(Icon.PLAY, x + cw - 21.4f, y + h - 21f, 18f, Ui.INK); u.pop(); if (k) { g.startRace(TM[i]); return; }
+        }
+    }
+
+    // ------------------------------------------------------------------ batalha no Globo da Morte
+    private void duel() {
+        float W = u.W, H = u.H, gap = 12f, cw = (W - gap) * .5f, y = 44f, h = Math.min(H - y, 320f), ih = h * .56f; y += Math.max(0f, (H - y - h) * .4f); int p = save.planet;
+        car(save.lo, .5f, .6f, 1f, .30f, true, NONE); u.rect(u.L0, u.T0, u.R0 - u.L0, u.B0 - u.T0, 0x8C050608);
+        if (u.top("BATALHA NO GLOBO", "Vence quem destruir o rival " + Arena.GOAL + " vezes", false)) { g.go(GameView.St.MENU); return; }
+        String[] n = {"CONTRA O COMPUTADOR", "CONTRA OUTRO JOGADOR"}, d = {"O rival muda a cada batalha: outro piloto, outro veículo, outras armas.", "Dois aparelhos, na mesma rede Wi-Fi ou pela internet. Um cria a sala, o outro entra."};
+        for (int i = 0; i < 2; i++) {
+            float x = i * (cw + gap); u.push(0f, 34f, .03f + i * .06f); boolean k = u.hit(n[i], x, y, cw, h), dn = u.down(x, y, cw, h);
+            u.c.drawPath(u.cut(x, y, cw, h, 12f), u.fill(0xE00C0F14)); u.c.save(); u.c.clipPath(u.cut(x, y, cw, h, 12f)); if (!u.image(u.art("batalha" + (i + 1) + ".jpg"), x, y, cw, ih, 1.05f, .5f, .5f, 1f)) u.icon(Icon.DUEL, x + cw * .5f, y + ih * .5f, 62f, 0x66FFFFFF); u.shade(x, y + ih * .55f, cw, ih * .45f + 1f, false, 0x000C0F14, 0xFF0C0F14); u.c.restore();
+            u.c.drawPath(u.cut(x, y, cw, h, 12f), u.line(dn ? Ui.ORANGE : 0x40FFFFFF, dn ? 2f : 1f)); u.fit(n[i], x + 14f, y + ih + 17f, 30f, Ui.TXT, L, u.big, cw - 28f); u.para(d[i], x + 14f, y + ih + 34f, cw - 28f, 12.5f, Ui.DIM, 2);
+            float yb = y + h - 21f; u.icon(i == 0 ? Icon.CASH : Icon.WIFI, x + 21f, yb, 16f, i == 0 ? Ui.GREEN : Ui.CYAN); u.mid(i == 0 ? "Vitória " + g.money(Save.duelPrize(true, p)) + "  •  Derrota " + g.money(Save.duelPrize(false, p)) : "Mesmo prêmio para os dois", x + 34f, yb, 12.5f, i == 0 ? 0xFFB6F7C8 : Ui.TXT, L, u.semi, cw - 80f);
+            u.c.drawCircle(x + cw - 24f, yb - 2f, 15f, u.fill(Ui.ORANGE)); u.icon(Icon.PLAY, x + cw - 23.3f, yb - 2f, 20f, Ui.INK); u.pop();
+            if (k) { if (i == 1) { g.netDuel = true; g.lobbyMode = 0; g.closeNet(); g.go(GameView.St.LOBBY); } else if (save.started) g.startRace(7); else g.startNewGame(); return; }
         }
     }
 
@@ -210,7 +227,7 @@ final class Screens {
         // rostos
         float x = cw + 16f, rw = W - x, gap = 5f, fw = (rw - 7 * gap) / 8f, fh = Math.min(ch - bh - 92f, fw * 1.62f);
         for (int i = 0; i < 8; i++) {
-            float xx = x + i * (fw + gap), yy = y0 - (i == v ? 3f : 0f), hh = fh + (i == v ? 3f : 0f); u.push(0f, 22f, .04f + .025f * i); if (u.tap(xx, yy, fw, hh)) { g.pilotView = i; g.audio.play(Race.SFX_PICK); }
+            float xx = x + i * (fw + gap), yy = y0 - (i == v ? 3f : 0f), hh = fh + (i == v ? 3f : 0f); u.push(0f, 22f, .04f + .025f * i); if (u.tap(xx, yy, fw, hh)) { g.pilotView = i; g.audio.play(Race.SFX_CLICK); }
             face(i, xx, yy, fw, hh, 132f, 7f); u.c.save(); u.c.clipPath(u.cut(xx, yy, fw, hh, 7f)); if (i != v) u.rect(xx, yy, fw, hh, 0x66050608); u.shade(xx, yy + hh * .55f, fw, hh * .45f, false, 0, 0xF0000000); u.c.restore();
             u.c.drawPath(u.cut(xx, yy, fw, hh, 7f), u.line(i == v ? Ui.ORANGE : i == save.pilot ? Ui.GREEN : 0x40FFFFFF, i == v ? 2.2f : 1f)); u.fit(Pilots.ALL[i].shortName, xx + fw * .5f, yy + hh - 6f, 16f, i == v ? 0xFFFFD9A8 : Ui.TXT, C, u.head, fw - 6f); if (i == save.pilot) u.icon(Icon.CHECK, xx + fw - 9f, yy + 10f, 14f, Ui.GREEN); u.pop();
         }
@@ -380,26 +397,28 @@ final class Screens {
     private void lobby() {
         float W = u.W, H = u.H; car(save.lo, .5f, .6f, 1f, .28f, true, NONE); u.rect(u.L0, u.T0, u.R0 - u.L0, u.B0 - u.T0, 0x8C050608); final NetSession n = g.net;
         if (n == null) {
-            if (u.top("MULTIPLAYER", "De 1 a 4 aparelhos", false)) { g.go(GameView.St.MENU); return; }
+            if (u.top(g.netDuel ? "BATALHA ENTRE DOIS" : "MULTIPLAYER", g.netDuel ? "Um cria a sala, o outro entra" : "De 1 a 4 aparelhos", false)) { g.go(g.netDuel ? GameView.St.DUEL : GameView.St.MENU); return; }
             float cw = Math.max(236f, Math.min(320f, W * .42f)), y = 46f, bh = Math.max(40f, Math.min(48f, H * .15f)); u.push(-26f, 0f, .02f); u.icon(Icon.WIFI, 9f, y + 7f, 17f, Ui.CYAN); u.mid("Na mesma rede Wi-Fi", 22f, y + 7f, 13f, Ui.TXT, L, u.semi, cw - 24f); y += 18f;
-            if (u.btn("SALA LAN", Icon.PLUS, 0, y, cw, bh, Ui.PRIMARY)) { g.net = NetSession.createHost(save.name, save.lo.copy(), save.planet, save.div, Catalog.trackOf(save.div, save.race), null, null); g.lobbyMode = 1; g.audioMulticast(); } y += bh + 12f;
+            if (u.btn("SALA LAN", Icon.PLUS, 0, y, cw, bh, Ui.PRIMARY)) { g.net = NetSession.createHost(save.name, save.lo.copy(), save.planet, save.div, Catalog.trackOf(save.div, save.race), null, null); g.net.duel = g.netDuel; g.lobbyMode = 1; g.audioMulticast(); } y += bh + 12f;
             u.icon(Icon.WEB, 9f, y + 7f, 17f, Ui.AMBER); u.mid("Pela internet, com código de sala", 22f, y + 7f, 13f, Ui.TXT, L, u.semi, cw - 24f); y += 18f;
-            if (u.btn("SALA ONLINE", Icon.PLUS, 0, y, cw, bh, Ui.DARK)) { if (save.relayHost.isEmpty()) g.toast("Informe o servidor nas Configurações"); else { g.onlineCode = GameView.randomCode(); g.net = NetSession.createHost(save.name, save.lo.copy(), save.planet, save.div, Catalog.trackOf(save.div, save.race), save.relayHost, g.onlineCode); g.lobbyMode = 1; } } y += bh + 6f;
+            if (u.btn("SALA ONLINE", Icon.PLUS, 0, y, cw, bh, Ui.DARK)) { if (save.relayHost.isEmpty()) g.toast("Informe o servidor nas Configurações"); else { g.onlineCode = GameView.randomCode(); g.net = NetSession.createHost(save.name, save.lo.copy(), save.planet, save.div, Catalog.trackOf(save.div, save.race), save.relayHost, g.onlineCode); g.net.duel = g.netDuel; g.lobbyMode = 1; } } y += bh + 6f;
             if (u.btn("ENTRAR COM CÓDIGO", Icon.ENTER, 0, y, cw, bh, Ui.DARK)) { if (save.relayHost.isEmpty()) g.toast("Informe o servidor nas Configurações"); else g.prompt("Código da sala (5 letras)", "", s -> { String code = s.trim().toUpperCase(); if (code.length() == 5) { g.net = NetSession.createClient(save.name, save.lo.copy(), null, save.relayHost, code); g.lobbyMode = 1; } }); } u.pop();
             float lx = cw + 16f, lw = W - lx; u.push(26f, 0f, .06f); u.panel(lx, 44f, lw, H - 44f); u.text("SALAS NA REDE", lx + 12f, 66f, 22f, Ui.TXT, L, u.head); List<Net.Beacon> l = g.disc != null ? g.disc.list() : new java.util.ArrayList<>();
             if (l.isEmpty()) { float a = (float) (g.now * 2.2), cx = lx + lw * .5f, cy = 44f + (H - 44f) * .54f; for (int i = 0; i < 3; i++) { float r = ((a + i * 2.1f) % 6.3f) / 6.3f; u.c.drawCircle(cx, cy, 12f + r * 46f, u.line(Ui.alpha(Ui.CYAN, .55f * (1f - r)), 1.6f)); } u.icon(Icon.WIFI, cx, cy, 26f, Ui.CYAN); u.fit("Procurando salas…", cx, Math.min(H - 12f, cy + 76f), 13f, Ui.DIM, C, u.semi, lw - 20f); }
-            float ly = 76f; for (int i = 0; i < l.size() && ly + 42f < H; i++) { final Net.Beacon b = l.get(i); boolean k = u.hit("ENTRAR: " + b.name, lx + 8f, ly, lw - 16f, 40f), dn = u.down(lx + 8f, ly, lw - 16f, 40f); u.c.drawPath(u.cut(lx + 8f, ly, lw - 16f, 40f, 8f), u.fill(dn ? 0xFF3A1A0A : 0xFF171C23)); u.c.drawPath(u.cut(lx + 8f, ly, lw - 16f, 40f, 8f), u.line(0x59FF8A3C, 1f)); u.fit(b.name, lx + 20f, ly + 18f, 19f, Ui.TXT, L, u.head, lw - 110f); u.fit(Catalog.PLANETS[Math.max(0, Math.min(5, b.planet))].name, lx + 20f, ly + 33f, 11.5f, Ui.DIM, L, u.semi, lw - 110f); u.mid(b.players + " de 4", lx + lw - 40f, ly + 20f, 17f, Ui.AMBER, R, u.head, 60f); u.icon(Icon.RIGHT, lx + lw - 22f, ly + 20f, 22f, Ui.TXT);
+            float ly = 76f; for (int i = 0; i < l.size() && ly + 42f < H; i++) { final Net.Beacon b = l.get(i); boolean k = u.hit("ENTRAR: " + b.name, lx + 8f, ly, lw - 16f, 40f), dn = u.down(lx + 8f, ly, lw - 16f, 40f); u.c.drawPath(u.cut(lx + 8f, ly, lw - 16f, 40f, 8f), u.fill(dn ? 0xFF3A1A0A : 0xFF171C23)); u.c.drawPath(u.cut(lx + 8f, ly, lw - 16f, 40f, 8f), u.line(0x59FF8A3C, 1f)); u.fit(b.name, lx + 20f, ly + 18f, 19f, Ui.TXT, L, u.head, lw - 110f); u.fit(Catalog.PLANETS[Math.max(0, Math.min(5, b.planet))].name + (b.duel ? "  •  batalha no globo" : ""), lx + 20f, ly + 33f, 11.5f, Ui.DIM, L, u.semi, lw - 110f); u.mid(b.players + (b.duel ? " de 2" : " de 4"), lx + lw - 40f, ly + 20f, 17f, Ui.AMBER, R, u.head, 60f); u.icon(Icon.RIGHT, lx + lw - 22f, ly + 20f, 22f, Ui.TXT);
                 if (k) { g.net = NetSession.createClient(save.name, save.lo.copy(), b.host, null, null); g.lobbyMode = 1; g.audioMulticast(); } ly += 46f; } u.pop(); return;
         }
         final boolean host = n.host, relay = n.tr != null && n.tr.relay; if (u.top(host ? "SUA SALA" : "SALA", host && relay ? "Código " + g.onlineCode : n.status, false)) { g.closeNet(); g.lobbyMode = 0; return; }
         float lw = W * .575f, rh = Math.min(58f, (H - 44f - 3 * 6f - 20f) / 4f), y = 44f;
+        int riv = 1; if (n.duel) for (int i = 3; i > 0; i--) if (n.used[i]) riv = i;
         for (int i = 0; i < 4; i++) {
-            u.push(-26f, 0f, .02f + .03f * i); boolean on = n.used[i]; u.c.drawPath(u.cut(0, y, lw, rh, 9f), u.fill(on ? 0xE0131820 : 0x99101419)); u.c.drawPath(u.cut(0, y, lw, rh, 9f), u.line(on ? 0x4DFFFFFF : 0x1FFFFFFF, 1f)); u.rect(0, y + 9f, 4f, rh - 9f, NetSession.SLOT_COLORS[i]); float yc = y + rh * .5f;
+            if (n.duel && i != 0 && i != riv) continue; u.push(-26f, 0f, .02f + .03f * i); boolean on = n.used[i]; u.c.drawPath(u.cut(0, y, lw, rh, 9f), u.fill(on ? 0xE0131820 : 0x99101419)); u.c.drawPath(u.cut(0, y, lw, rh, 9f), u.line(on ? 0x4DFFFFFF : 0x1FFFFFFF, 1f)); u.rect(0, y + 9f, 4f, rh - 9f, NetSession.SLOT_COLORS[i]); float yc = y + rh * .5f;
             if (on) { u.icon(i == 0 ? Icon.HOME : Icon.HELMET, 24f, yc, 22f, Ui.mix(NetSession.SLOT_COLORS[i], 0xFFFFFFFF, .35f)); u.fit(n.names[i] + (i == n.mySlot ? "  (você)" : ""), 44f, yc - 1f, 20f, Ui.TXT, L, u.head, lw - 140f); u.fit(n.los[i] != null ? n.los[i].ch().name : "", 44f, yc + 14f, 11.5f, Ui.DIM, L, u.semi, lw - 140f); if (i == 0) u.mid("ANFITRIÃO", lw - 12f, yc, 12f, Ui.AMBER, R, u.bold, 80f); else if (n.ready[i]) { u.icon(Icon.CHECK, lw - 68f, yc, 16f, Ui.GREEN); u.mid("PRONTO", lw - 12f, yc, 12f, Ui.GREEN, R, u.bold, 80f); } else u.mid("ESPERANDO", lw - 12f, yc, 12f, Ui.MUTE, R, u.bold, 80f); }
-            else { u.icon(Icon.GROUP, 24f, yc, 20f, Ui.MUTE); u.mid("Vaga livre (corre um robô)", 44f, yc, 13.5f, Ui.MUTE, L, u.semi, lw - 60f); } u.pop(); y += rh + 6f;
+            else { u.icon(Icon.GROUP, 24f, yc, 20f, Ui.MUTE); u.mid(n.duel ? "Vaga livre (luta o computador)" : "Vaga livre (corre um robô)", 44f, yc, 13.5f, Ui.MUTE, L, u.semi, lw - 60f); } u.pop(); y += rh + 6f;
         }
-        u.fit(host && relay ? n.status : host ? "Quem estiver na mesma rede vê esta sala em Multiplayer." : "O anfitrião escolhe o planeta e dá a largada.", 1f, Math.min(H - 2f, y + 10f), 11.5f, Ui.DIM, L, u.semi, lw);
-        float x = lw + 14f, w = W - x, bh = Math.max(38f, Math.min(46f, H * .135f)); u.push(26f, 0f, .06f); u.panel(x, 44f, w, H - 44f - bh - 7f); float ix = x + 10f, iw = w - 20f, yy = 68f; u.fit(Catalog.PLANETS[n.planet].name, ix, yy + 2f, 24f, 0xFFFFD08A, L, u.big, iw); u.fit(Catalog.DIV_NAME[n.div] + ", 4 voltas", ix, yy + 16f, 11.5f, Ui.DIM, L, u.semi, iw); yy += 34f; u.fit(n.budget > 0 ? "Orçamento: " + g.money(n.budget) : "Orçamento: livre", ix, yy, 13f, Ui.TXT, L, u.semi, iw); yy += 6f;
+        u.fit(host && relay ? n.status : host ? "Quem estiver na mesma rede vê esta sala em Multiplayer." : "O anfitrião escolhe o planeta e dá a largada.", 1f, Math.min(H - 2f, y + (n.duel ? 14f : 10f)), 11.5f, Ui.DIM, L, u.semi, lw);
+        float x = lw + 14f, w = W - x, bh = Math.max(38f, Math.min(46f, H * .135f)); u.push(26f, 0f, .06f); u.panel(x, 44f, w, H - 44f - bh - 7f); float ix = x + 10f, iw = w - 20f, yy = 68f; u.fit(Catalog.PLANETS[n.planet].name, ix, yy + 2f, 24f, 0xFFFFD08A, L, u.big, iw); u.fit(n.duel ? "Batalha no Globo da Morte, até " + Arena.GOAL + " pontos" : Catalog.DIV_NAME[n.div] + ", 4 voltas", ix, yy + 16f, 11.5f, Ui.DIM, L, u.semi, iw); yy += 24f;
+        if (host) { int m = u.seg(MODE, n.duel ? 1 : 0, ix, yy, iw, 28f); if (m >= 0 && m == 1 != n.duel && !n.setDuel(m == 1)) g.toast("A batalha é só para dois jogadores"); yy += 33f; } yy += 11f; u.fit(n.budget > 0 ? "Orçamento: " + g.money(n.budget) : "Orçamento: livre", ix, yy, 13f, Ui.TXT, L, u.semi, iw); yy += 6f;
         if (host) {
             int cur = n.budget > 0 ? n.budget : 20000; int[] pv = {0, 10000, 50000, 100000}; String[] pn = {"LIVRE", "10 MIL", "50 MIL", "100 MIL"}; int s = -1; for (int i = 0; i < 4; i++) if (pv[i] == n.budget) s = i; int k = u.seg(pn, s, ix, yy, iw, 28f); if (k >= 0) n.setBudget(pv[k]); yy += 33f; float q = (iw - 12f) / 4f; String[] dn = {"−10", "−1", "+1", "+10"}; int[] dv = {-10000, -1000, 1000, 10000};
             for (int i = 0; i < 4; i++) if (u.btn(dn[i], ix + i * (q + 4f), yy, q, 25f, Ui.DARK)) n.setBudget(Math.max(1000, Math.min(500000, cur + dv[i]))); yy += 30f;
@@ -409,24 +428,27 @@ final class Screens {
         else if (u.btn(n.ready[n.mySlot] ? "CANCELAR" : "PRONTO ✓", x, by, w, bh, n.ready[n.mySlot] ? Ui.DARK : Ui.OK)) n.setReady(!n.ready[n.mySlot]); u.pop();
     }
 
+    private static final String[] MODE = {"CORRIDA", "BATALHA"};
+
     // ------------------------------------------------------------------ pódio
     private void podium() {
-        float W = u.W, H = u.H, lw = Math.min(330f, W * .425f), rw = Math.min(270f, W * .305f), rx = W - rw, bh = Math.max(40f, Math.min(48f, H * .14f)); int place = g.results == null ? 4 : g.results.indexOf(g.me) + 1; boolean test = g.mode == 1;
+        float W = u.W, H = u.H, lw = Math.min(330f, W * .425f), rw = Math.min(270f, W * .305f), rx = W - rw, bh = Math.max(40f, Math.min(48f, H * .14f)); int place = g.results == null ? 4 : g.results.indexOf(g.me) + 1; boolean test = g.mode == 1, duel = g.race != null && g.race.battle;
         u.shade(u.L0, u.T0, lw + 90f - u.L0, u.B0 - u.T0, true, 0xD8060709, 0x00060709); u.shade(rx - 80f, u.T0, u.R0 - rx + 80f, u.B0 - u.T0, true, 0x00060709, 0xD0060709); u.shade(u.L0, u.T0, u.R0 - u.L0, 60f - u.T0, false, 0xA0060709, 0x00060709);
-        int tc = place == 1 ? 0xFFFFD36A : place == 2 ? 0xFFDDE6F0 : place == 3 ? 0xFFFFA45C : Ui.TXT; float k = u.in(.02f); u.push(0f, -20f, .02f); u.text(test ? "TESTE CONCLUÍDO" : place == 1 ? "VITÓRIA!" : place + "º LUGAR", 0, 38f, 50f, test ? Ui.TXT : tc, L, u.big); if (!test && place <= 3) u.icon(Icon.TROPHY, u.width(place == 1 ? "VITÓRIA!" : place + "º LUGAR", 50f, u.big) + 26f, 22f, 32f, tc); u.pop();
+        int tc = place == 1 ? 0xFFFFD36A : place == 2 ? 0xFFDDE6F0 : place == 3 ? 0xFFFFA45C : Ui.TXT; float k = u.in(.02f); u.push(0f, -20f, .02f); u.text(test ? "TESTE CONCLUÍDO" : place == 1 ? "VITÓRIA!" : duel ? "DERROTA" : place + "º LUGAR", 0, 38f, 50f, test ? Ui.TXT : tc, L, u.big); if (!test && place <= (duel ? 1 : 3)) u.icon(Icon.TROPHY, u.width(place == 1 ? "VITÓRIA!" : place + "º LUGAR", 50f, u.big) + 26f, 22f, 32f, tc); u.pop();
         float y = 54f, rh = Math.min(50f, (H - y - 18f) / 4f);
         if (g.results != null) for (int i = 0; i < g.results.size() && i < 4; i++) {
             Car r = g.results.get(i); boolean me = r == g.me; u.push(-60f, 0f, 1.0f + .10f * i); u.c.drawPath(u.cut(0, y, lw, rh, 9f), u.fill(me ? 0xE65A2408 : 0xD0101419)); u.c.drawPath(u.cut(0, y, lw, rh, 9f), u.line(me ? Ui.ORANGE : 0x2EFFFFFF, me ? 1.6f : 1f)); float yc = y + rh * .5f;
             u.mid((i + 1) + "º", 24f, yc, 28f, i == 0 ? 0xFFFFD36A : i == 1 ? 0xFFDDE6F0 : i == 2 ? 0xFFFFA45C : Ui.DIM, C, u.big, 40f); u.rect(46f, y + 8f, 3.5f, rh - 16f, r.color); int pi = Pilots.byShortName(r.name); float nx = 58f; if (pi >= 0) { face(pi, 57f, yc - 16f, 32f, 32f, 170f, 5f); nx = 97f; }
-            u.fit(r.name + (me ? "  (você)" : ""), nx, yc - 1f, 20f, Ui.TXT, L, u.head, lw - nx - 52f); u.fit(r.ch.name, nx, yc + 13f, 11.5f, Ui.DIM, L, u.semi, lw - nx - 52f); u.icon(Icon.SKULL, lw - 32f, yc, 17f, r.kills > 0 ? 0xFFFF8A80 : Ui.MUTE); u.mid(String.valueOf(r.kills), lw - 11f, yc, 19f, r.kills > 0 ? Ui.TXT : Ui.MUTE, R, u.head, 20f); u.pop(); y += rh + 6f;
+            u.fit(r.name + (me ? "  (você)" : ""), nx, yc - 1f, 20f, Ui.TXT, L, u.head, lw - nx - 52f); u.fit(r.ch.name, nx, yc + 13f, 11.5f, Ui.DIM, L, u.semi, lw - nx - 52f); if (duel) u.mid(String.valueOf(r.score), lw - 14f, yc, 34f, i == 0 ? 0xFFFFD36A : Ui.TXT, R, u.big, 40f); else { u.icon(Icon.SKULL, lw - 32f, yc, 17f, r.kills > 0 ? 0xFFFF8A80 : Ui.MUTE); u.mid(String.valueOf(r.kills), lw - 11f, yc, 19f, r.kills > 0 ? Ui.TXT : Ui.MUTE, R, u.head, 20f); } u.pop(); y += rh + 6f;
         }
         if (!test) {
-            float t = Ui.still ? 1f : Math.max(0f, Math.min(1f, (u.t - 1.5f) / 1.1f)); t = 1f - (1f - t) * (1f - t); float ph = H - 54f - bh - 8f, x = rx + 12f, iw = rw - 24f, yy = 54f; u.push(40f, 0f, 1.2f); u.panel(rx, yy, rw, ph); yy += 24f; String[] a = {"Prêmio da colocação", "Dinheiro da pista", "TOTAL"}; int[] v = {g.gainPrize, g.gainCash - g.gainPrize, g.gainCash};
-            for (int i = 0; i < 3; i++) { if (i == 2) u.rect(x, yy - 14f, iw, 1f, 0x33FFFFFF); u.fit(a[i], x, yy + (i == 2 ? 4f : 0f), i == 2 ? 20f : 12.5f, i == 2 ? Ui.TXT : Ui.DIM, L, i == 2 ? u.head : u.semi, iw * .55f); u.text(g.money(Math.round(v[i] * t)), x + iw, yy + (i == 2 ? 5f : 1f), i == 2 ? 28f : 19f, 0xFFB6F7C8, R, i == 2 ? u.big : u.head); yy += i == 1 ? 25f : 20f; } yy += 8f;
+            float t = Ui.still ? 1f : Math.max(0f, Math.min(1f, (u.t - 1.5f) / 1.1f)); t = 1f - (1f - t) * (1f - t); float ph = H - 54f - bh - 8f, x = rx + 12f, iw = rw - 24f, yy = 54f; u.push(40f, 0f, 1.2f); u.panel(rx, yy, rw, ph); yy += 24f; String[] a = {duel ? "Prêmio da batalha" : "Prêmio da colocação", "Dinheiro da pista", "TOTAL"}; int[] v = {g.gainPrize, g.gainCash - g.gainPrize, g.gainCash};
+            for (int i = 0; i < 3; i++) { if (duel && i == 1) { yy += 5f; continue; } if (i == 2) u.rect(x, yy - 14f, iw, 1f, 0x33FFFFFF); u.fit(a[i], x, yy + (i == 2 ? 4f : 0f), i == 2 ? 20f : 12.5f, i == 2 ? Ui.TXT : Ui.DIM, L, i == 2 ? u.head : u.semi, iw * .55f); u.text(g.money(Math.round(v[i] * t)), x + iw, yy + (i == 2 ? 5f : 1f), i == 2 ? 28f : 19f, 0xFFB6F7C8, R, i == 2 ? u.big : u.head); yy += i == 1 ? 25f : 20f; } yy += 8f;
             if (g.mode == 0) { u.icon(Icon.STAR, x + 7f, yy - 1f, 17f, Ui.AMBER); u.text("+" + Math.round(g.gainPts * t) + " PONTOS", x + 19f, yy + 5f, 21f, 0xFFFFD36A, L, u.head); yy += 20f; }
             if (!g.podiumMsg.isEmpty()) u.para(g.podiumMsg, x, yy, iw, 12.5f, Ui.TXT, Math.max(1, (int) ((54f + ph - yy) / 15.5f) + 1)); u.pop();
         }
-        u.push(0f, 24f, test ? .8f : 1.4f); boolean go = u.btn(g.mode == 0 ? "OFICINA ▶" : "CONTINUAR ▶", rx, H - bh, rw, bh, Ui.PRIMARY); u.pop();
+        u.push(0f, 24f, test ? .8f : 1.4f); boolean solo = g.mode == GameView.DUEL, go = u.btn(g.mode == 0 ? "OFICINA ▶" : solo ? "NOVA BATALHA ▶" : "CONTINUAR ▶", solo ? rx + rw * .34f : rx, H - bh, solo ? rw * .66f : rw, bh, Ui.PRIMARY), out = solo && u.btn("SAIR", rx, H - bh, rw * .34f - 6f, bh, Ui.DARK); u.pop();
+        if (out) { g.race = null; g.me = null; g.go(GameView.St.MENU); return; } if (go && solo) { g.race = null; g.me = null; g.startRace(7); return; }
         if (go) { g.race = null; g.me = null; if (g.mode == 0) g.openWorkshop(true); else if (g.mode == 1) g.openWorkshop(false); else g.go(GameView.St.MENU); }
     }
 }

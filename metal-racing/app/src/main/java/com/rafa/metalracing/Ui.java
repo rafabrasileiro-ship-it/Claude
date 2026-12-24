@@ -168,7 +168,7 @@ final class Ui {
     /** Só a lógica do botão (para cartões desenhados por quem chama): informa o teste, toca o som e diz se foi tocado. */
     boolean hit(String label, float x, float y, float w, float h) {
         boolean k = tap(x, y, w, h); if (g.probe != null) g.probe.button(label, x * dp, y * dp, w * dp, h * dp, list, k);
-        if (k) g.audio.play(Race.SFX_PICK); return k;
+        if (k) g.audio.play(Race.SFX_CLICK); return k;
     }
     boolean btn(String label, float x, float y, float w, float h, int kind) { return btn(label, -1, x, y, w, h, kind); }
     boolean btn(String label, int icon, float x, float y, float w, float h, int kind) {

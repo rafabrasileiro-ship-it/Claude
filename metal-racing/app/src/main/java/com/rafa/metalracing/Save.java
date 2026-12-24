@@ -171,5 +171,7 @@ final class Save {
         } catch (Exception e) { return "{}"; }
     }
 
+    /** Prêmio da batalha no globo: metade do que vale uma boa corrida, para não ser atalho na campanha. */
+    static int duelPrize(boolean won, int planet) { return Math.round((won ? 2000 : 500) * Catalog.PLANETS[planet].prize); }
     static int prize(int place, int planet) { return Math.round(Catalog.PRIZE[Math.max(0, Math.min(3, place - 1))] * Catalog.PLANETS[planet].prize); }
 }

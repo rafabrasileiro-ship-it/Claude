@@ -39,6 +39,9 @@ final class Loadout {
         return l;
     }
 
+    /** Rival da batalha no globo: como o das corridas, mas sempre com arma pesada (no primeiro planeta os robôs não têm). */
+    static Loadout forDuel(int planet, int div, int seed) { Loadout l = forBot(planet, div, seed); if (l.weapon[1] < 0) l.weapon[1] = seed % 3; return l; }
+
     /** Loadout de IA proporcional ao planeta / divisão. */
     static Loadout forBot(int planet, int div, int seed) {
         Loadout l = new Loadout();

@@ -12,7 +12,7 @@ final class Build {
     private float[] spot(float h, float rad, float d0, float d1, int tries, int flags) {
         for (int a = 0; a < tries; a++) {
             int i = (int) (rnd() * t.n) % t.n; if (t.kind == 3 && t.sec[i] != Track.TL_D) continue; float u = rnd(), d = d0 + (d1 - d0) * u * u + rad, sd = rnd() < .5f ? 1f : -1f; float x, y, an;
-            if (t.globe) { double q = rnd() * 6.283; d += 14f; x = t.px[0] + (float) Math.cos(q) * d; y = t.py[0] + (float) Math.sin(q) * d; an = (float) (q + Math.PI); }
+            if (t.globe) { double q = rnd() * 6.283; d += 30f; x = t.px[0] + (float) Math.cos(q) * d; y = t.py[0] + (float) Math.sin(q) * d; an = (float) (q + Math.PI); }
             else { x = t.px[i] + t.nx[i] * sd * d; y = t.py[i] + t.ny[i] * sd * d; an = (float) Math.atan2(-t.ny[i] * sd, -t.nx[i] * sd); }
             if (!p.ok(x, y, h, rad, 15.8f, flags)) continue;
             p.take(x, y, rad); return new float[]{x, y, ter.at(x, y), an, i, sd};
@@ -25,9 +25,10 @@ final class Build {
     private Kit kit(float[] s) { Kit k = new Kit(s[0], s[1], s[2], 90f); k.flat(s[0], s[1], s[2], s[3]); k.aoMin = .5f; k.aoH = 1.2f; return k; }
 
     void all() {
-        if (!t.globe && t.kind != 3) stands(); else if (t.globe) for (int i = 0; i < 6; i++) stand(new float[]{t.px[0] + (float) Math.cos(i * 1.047f + 3.4f) * 36f, t.py[0] + (float) Math.sin(i * 1.047f + 3.4f) * 36f, 0f, i * 1.047f + 3.4f + (float) Math.PI, 0, 1}, 20f, 8);
-        if (!t.globe && t.kind != 3) signs();
-        int n = t.globe ? 6 : Math.round(t.n * 3f / 95f);
+        final boolean plain = !t.globe && !t.tall();   // pista comum, no chão
+        if (plain) stands(); else if (t.globe) for (int i = 0; i < 9; i++) { float a = i * .6981f + 3.927f, x = t.px[0] + (float) Math.cos(a) * 51f, y = t.py[0] + (float) Math.sin(a) * 51f; p.take(x, y, 13f); stand(new float[]{x, y, 0f, a + (float) Math.PI, 0, 1}, 24f, 9); }
+        if (plain) signs();
+        int n = t.globe ? 9 : Math.round(t.n * 3f / 95f);
         for (int i = 0; i < n * .55f; i++) { float[] s = spot(9f, 5.4f, 16f, 34f, 30, 0); if (s != null) billboard(s); }
         for (int i = 0; i < n * .8f; i++) { float[] s = spot(13f, 1.6f, 15.9f, 24f, 30, 0); if (s != null && far(s)) light(s); }
         if (planet == 0 || planet == 2 || planet == 4) tyres();
@@ -65,7 +66,7 @@ final class Build {
             default:
                 for (int i = 0; i < 26; i++) { float h = rnd(14f, 38f); float[] s = spot(h, 7.5f, 22f, 100f, 60, 0); if (s != null) tower(s, h); }
                 for (int i = 0; i < 26; i++) { float[] s = spot(6f, 1.4f, 16.4f, 40f, 40, 0); if (s != null) pylon(s); }
-                if (t.kind != 3 && !t.globe) for (int i = 30; i < t.n - 20; i += 34) arch(i);
+                if (plain) for (int i = 30; i < t.n - 20; i += 34) arch(i);
         }
     }
 
@@ -159,7 +160,7 @@ final class Build {
     }
     /** Pilhas de pneus pintados do lado de fora das curvas fechadas. */
     private void tyres() {
-        if (t.globe || t.kind == 3) return; Kit k = null; int c = 0;
+        if (t.globe || t.tall()) return; Kit k = null; int c = 0;
         for (int i = 0; i < t.n; i++) {
             boolean in = Math.abs(t.curv[i]) > .018f && w.wall(i) && t.bank[i] < .05f; if (!in) { if (k != null) { w.done(k, false); k = null; } continue; }
             if (k == null) k = new Kit(t.px[i], t.py[i], 0f, 90f); float sd = t.curv[i] > 0f ? -1f : 1f; float z = ter.edgeZ(i, true, sd * 12f) - .12f;

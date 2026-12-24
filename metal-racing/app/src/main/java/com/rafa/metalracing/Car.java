@@ -58,10 +58,11 @@ final class Car {
     boolean inLoop, loopFail, loopDone, rodeScrew, loopCrash; float loopTh, loopV, loopLat;   // loopLat: posição lateral do carro na fita (igual à da entrada)
 
     /** Guarda a pose antes de um passo de física. */
-    void savePrev() { px = x; py = y; pz = z; pyaw = yaw; ppitch = pitch; }
+    void savePrev() { px = x; py = y; pz = z; pyaw = yaw; ppitch = pitch; hpx = ghx; hpy = ghy; hpz = ghz; upx0 = upx; upy0 = upy; upz0 = upz; }
 
     /** Pose de desenho: remota usa a interpolação de rede; local mistura o passo anterior com o atual. */
     void pose(float a) {
+        if (shell && !remote) look(a);
         if (remote) { ix = rx; iy = ry; iz = rz; iyaw = ryaw; ipitch = rpitch; return; }
         float dx = x - px, dy = y - py;
         if (Float.isNaN(pyaw) || dx * dx + dy * dy > 100f) { ix = x; iy = y; iz = z; iyaw = yaw; ipitch = pitch; return; } // teleporte (respawn)
@@ -83,7 +84,7 @@ final class Car {
     float lastHitT;
 
     // rede (carro remoto)
-    final float[][] buf = new float[8][8]; // t,x,y,z,yaw,vx,vy
+    final float[][] buf = new float[8][15]; // t,x,y,z,yaw,vx,vy,inclinação; na casca também nariz (3), vz e teto (3)
     int bufN;
 
     Car(int id, String name, Loadout lo, int color) {
@@ -129,13 +130,13 @@ final class Car {
 
     void refill(Catalog.Planet pl) {
         hp = maxHp; alive = true; heat = 0; overheated = false;
-        for (int c = 0; c <= 2; c++) ammo[c] = lapAmmo(c);
+        for (int c = 0; c <= 2; c++) ammo[c] = lapAmmo(c) * quota;
         int u = lo.weapon[3];
         utilMax = u < 0 ? 0 : Catalog.WEAPONS[3][u].ammo + Catalog.wAmmoBonus(3, lo.wlvl[3]);
         util = utilMax;
     }
 
-    float speed() { return (float) Math.hypot(vx, vy); }
+    float speed() { return shell ? gsp : (float) Math.hypot(vx, vy); }
 
     /** Aplica dano com resistências. Retorna dano efetivo. */
     float damage(float amt, int kind, float ignoreKinPct) {
@@ -156,7 +157,7 @@ final class Car {
 
     private float rail, railX, railY;   // encostado na mureta: tempo desde o último toque e a direção (para fora da pista)
 
-    private void tickTimers(float dt) {
+    void tickTimers(float dt) {
         if (invuln > 0) invuln -= dt;
         if (shieldT > 0) shieldT -= dt;
         if (empT > 0) empT -= dt;
@@ -177,7 +178,8 @@ final class Car {
     void update(float dt, Track tr, Catalog.Planet pl, boolean canDrive) {
         final boolean hover = ch.hover;
         float g = 26f * pl.gravity;
-        if (tr.globe) { stepGlobe(dt, tr, g, canDrive); return; }
+        if (tr.globe) { Casca.globe(this, dt, tr, g, canDrive); return; }
+        if (tr.tubo != null) { Casca.tube(this, dt, tr, g, canDrive); return; }
         if (inLoop) { tickTimers(dt); if (onTL) stepTL(dt, tr, g); else if (onScrew) stepScrew(dt, tr, g); else stepLoop(dt, tr, g); return; }   // na fita o carro só segue a trajetória
         tr.project(x, y, idx, pr);
         idx = pr.idx;
@@ -391,78 +393,22 @@ final class Car {
     }
 
 
-    // ---------------------------------------------------------------- Globo da Morte
-    static final float GLOBE_R = 12f;
-    float gpx, gpy, gpz, ghx, ghy, ghz, gvx, gvy, gvz;   // posição (relativa ao centro), direção e velocidade
-    boolean gOn = true, globeCrash;
-    float gAng;
-
-    void globeReset() {
-        gpx = 0; gpy = 0; gpz = -GLOBE_R; ghx = 1; ghy = 0; ghz = 0; gvx = gvy = gvz = 0; gOn = true; globeCrash = false;
-        pyaw = Float.NaN; vx = vy = 0; vz = 0; grounded = true; fell = false;
-    }
-
-    private void globeWorld(Track tr) { x = tr.px[0] + gpx; y = tr.py[0] + gpy; z = GLOBE_R + gpz; }
-
-    /** Esfera: o carro roda por dentro, com o teto voltado para o centro; perde o contato se v²/R < g·z/R. */
-    private void stepGlobe(float dt, Track tr, float g, boolean canDrive) {
-        final float R = GLOBE_R;
-        if (invuln > 0) invuln -= dt;
-        if (wantNitro) { wantNitro = false; useNitro(); }
-        if (!canDrive) { throttle = 0; brake = 0; steer = 0; gvx = gvy = gvz = 0; globeWorld(tr); return; }
-        float top = maxSpd * (nitroT > 0 ? 1f + nitroMult * nitroK() : 1f) * (boostT > 0 ? 1.28f : 1f);
-        if (gOn) {
-            float nx = gpx / R, ny = gpy / R, nz = gpz / R;
-            // gravidade tangencial
-            gvx += g * nz * nx * dt; gvy += g * nz * ny * dt; gvz += (-g + g * nz * nz) * dt;
-            float sp = (float) Math.sqrt(gvx * gvx + gvy * gvy + gvz * gvz);
-            float dx = sp > 0.5f ? gvx / sp : ghx, dy = sp > 0.5f ? gvy / sp : ghy, dz = sp > 0.5f ? gvz / sp : ghz;
-            if (throttle > 0) {
-                float a = accel * throttle * nitroAcc() * (1f - (float) Math.pow(Math.min(1.2f, sp / top), 3));
-                if (sp < top) { gvx += dx * a * dt; gvy += dy * a * dt; gvz += dz * a * dt; }
-            }
-            if (brake > 0 && sp > 0.5f) { float f = Math.max(0f, 1f - brakeDecel * brake * dt / sp); gvx *= f; gvy *= f; gvz *= f; }
-            float drag0 = 1f - (0.03f + 0.04f * drag) * dt;
-            gvx *= drag0; gvy *= drag0; gvz *= drag0;
-            // esterço: gira a velocidade em torno do teto do carro (−n)
-            sp = (float) Math.sqrt(gvx * gvx + gvy * gvy + gvz * gvz);
-            float ratio = Math.min(1.5f, sp / Math.max(1f, top));
-            float om = turn * steer * Math.min(1f, sp / 9f) / (1f + 0.45f * ratio) * dt;
-            if (Math.abs(om) > 1e-5f && sp > 0.5f) {
-                float ux = -nx, uy = -ny, uz = -nz, c0 = (float) Math.cos(om), s0 = (float) Math.sin(om);
-                float cx = uy * gvz - uz * gvy, cy = uz * gvx - ux * gvz, cz = ux * gvy - uy * gvx;
-                gvx = gvx * c0 + cx * s0; gvy = gvy * c0 + cy * s0; gvz = gvz * c0 + cz * s0;
-            }
-            // avança e recoloca na esfera
-            gpx += gvx * dt; gpy += gvy * dt; gpz += gvz * dt;
-            float l = (float) Math.sqrt(gpx * gpx + gpy * gpy + gpz * gpz);
-            gpx *= R / l; gpy *= R / l; gpz *= R / l;
-            nx = gpx / R; ny = gpy / R; nz = gpz / R;
-            float vn = gvx * nx + gvy * ny + gvz * nz;
-            gvx -= vn * nx; gvy -= vn * ny; gvz -= vn * nz;
-            sp = (float) Math.sqrt(gvx * gvx + gvy * gvy + gvz * gvz);
-            if (sp > 0.3f) { ghx = gvx / sp; ghy = gvy / sp; ghz = gvz / sp; }
-            else { float hn = ghx * nx + ghy * ny + ghz * nz; ghx -= hn * nx; ghy -= hn * ny; ghz -= hn * nz; float hl = (float) Math.sqrt(ghx * ghx + ghy * ghy + ghz * ghz); if (hl > 1e-4f) { ghx /= hl; ghy /= hl; ghz /= hl; } }
-            // contato: força normal v²/R − g·z/R
-            if (sp > 1f && sp * sp / R - g * gpz / R < 0f) gOn = false;
-        } else {
-            gvz -= g * dt;
-            gpx += gvx * dt; gpy += gvy * dt; gpz += gvz * dt;
-            float l = (float) Math.sqrt(gpx * gpx + gpy * gpy + gpz * gpz);
-            if (l >= R) {
-                float nx = gpx / l, ny = gpy / l, nz = gpz / l;
-                gpx = nx * R; gpy = ny * R; gpz = nz * R;
-                float vn = gvx * nx + gvy * ny + gvz * nz;
-                if (vn > 17f) globeCrash = true;
-                gvx -= vn * nx; gvy -= vn * ny; gvz -= vn * nz;
-                gOn = true;
-            }
-        }
-        float hs = (float) Math.sqrt(gvx * gvx + gvy * gvy + gvz * gvz);
-        vx = hs; vy = 0f; vz = 0f;   // só para o velocímetro
-        yaw = (float) Math.atan2(ghy, ghx);
-        grounded = gOn;
-        globeWorld(tr);
+    // ---------------------------------------------------------------- dentro de uma casca: Globo da Morte e pista-tubo (física em Casca)
+    /** Raio do globo e gravidade dentro dele (a dos outros circuitos é 26): com ela qualquer veículo de série completa a volta na vertical só acelerando. */
+    static final float GLOBE_R = 24f, GLOBE_G = 12f;
+    /** Velocidade, nariz e teto do carro, rapidez, força contra a parede (m/s²) e última batida (m/s contra a parede). */
+    float gvx, gvy, gvz, ghx = 1f, ghy, ghz, upx, upy, upz = 1f, gsp, press, hitV;
+    /** gOn: encostado na parede; globeCrash: bateu forte demais; shell: este carro anda numa casca; duel: está na batalha do globo. */
+    boolean gOn = true, globeCrash, shell, duel;
+    /** Batalha do globo: pontos. Tubo: distância no eixo e ângulo do nariz em relação a ele. */
+    int score, quota = 1; float ts, ta;
+    final float[] quad = new float[15];
+    private float hpx = 1f, hpy, hpz, upx0, upy0, upz0 = 1f;   // nariz e teto no início do último passo
+    /** Nariz e teto desenhados neste quadro. */
+    float ihx = 1f, ihy, ihz, iux, iuy, iuz = 1f;
+    private void look(float a) {
+        if (Float.isNaN(pyaw) || upx * upx0 + upy * upy0 + upz * upz0 < .5f) a = 1f; float b = 1f - a; ihx = hpx * b + ghx * a; ihy = hpy * b + ghy * a; ihz = hpz * b + ghz * a; iux = upx0 * b + upx * a; iuy = upy0 * b + upy * a; iuz = upz0 * b + upz * a;
+        float l = 1f / (float) Math.sqrt(iux * iux + iuy * iuy + iuz * iuz); iux *= l; iuy *= l; iuz *= l;
     }
 
     /** Faixa de impulso antes do looping e do parafuso: quem chega embalado, mesmo num carro pesado, ganha a velocidade que a fita pede. */
@@ -706,4 +652,6 @@ final class Car {
         if (lo.weapon[3] != Catalog.W_JETS || util < 1f || cd[3] > 0 || !alive) return false;
         util -= 1f; cd[3] = 0.8f; vz = 13f; grounded = false; return true;
     }
+    /** Mesmos propulsores para quem roda dentro do globo ou do tubo: gasta a carga; o salto (para longe da parede) fica com quem chama. */
+    boolean spendJets() { float a = vz; boolean ok = useJets(); vz = a; return ok; }
 }

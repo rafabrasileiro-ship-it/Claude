@@ -23,7 +23,7 @@ final class Net {
 
     static final class Packet { Peer peer; SocketAddress from; byte[] data; }
 
-    static final class Beacon { String name; int planet, players; String host; long seen; }
+    static final class Beacon { String name; int planet, players; boolean duel; String host; long seen; }
 
     // ---------------------------------------------------------------- transporte
     static final class Transport {
@@ -152,7 +152,7 @@ final class Net {
                             if (bb.get() != 1) continue;
                             Beacon be = new Beacon();
                             be.planet = bb.get(); be.players = bb.get();
-                            int l = bb.get(); byte[] nm = new byte[l]; bb.get(nm); be.name = new String(nm, StandardCharsets.UTF_8);
+                            int l = bb.get(); byte[] nm = new byte[l]; bb.get(nm); be.name = new String(nm, StandardCharsets.UTF_8); be.duel = bb.hasRemaining() && bb.get() == 1;
                             be.host = dp.getAddress().getHostAddress(); be.seen = System.currentTimeMillis();
                             synchronized (found) { found.put(be.host, be); }
                         } catch (Exception e) { if (!running) break; }
@@ -177,10 +177,10 @@ final class Net {
         void close() { running = false; try { sock.close(); } catch (Exception ignored) {} }
     }
 
-    static void sendBeacon(DatagramSocket s, String name, int planet, int players) {
+    static void sendBeacon(DatagramSocket s, String name, int planet, int players, boolean duel) {
         try {
             byte[] nm = name.getBytes(StandardCharsets.UTF_8);
-            byte[] b = new byte[4 + nm.length];
+            byte[] b = new byte[5 + nm.length]; b[4 + nm.length] = (byte) (duel ? 1 : 0);
             b[0] = 1; b[1] = (byte) planet; b[2] = (byte) players; b[3] = (byte) nm.length;
             System.arraycopy(nm, 0, b, 4, nm.length);
             Set<InetAddress> targets = new HashSet<>();

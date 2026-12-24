@@ -143,6 +143,30 @@ final class Shaders {
         // poças e umidade
         + " if(uG[8].x>0.&&z!=1){ float pd=smoothstep(.60,.70,nl.r*.55+Ns(w*.071+vec2(.31,.77)).r*.29+nm.r*.03+uG[8].x)*smoothstep(.90,.97,g.z)*(1.-cre*.5)*(1.-zk); f.alb*=mix(1.,.42,pd); f.rug=mix(f.rug,.035,pd); f.tn*=1.-pd*.97; f.gr*=1.-pd; f.coat=max(f.coat,pd*.8); }\n"
         + " vec3 n=normalize(g+vec3(f.tn*.85,0.)-f.gr); vec3 em=f.emi+f.alb*uG[9].rgb*vD.w*0.; vec3 c=shade(f.alb,clamp(f.rug,.04,1.),f.met,f.ao*vD.w,n,g,f.coat,em,vP,V,shadow(vP,g)); o=tone(fog(c,vP)); }\n";
+    /**
+     * Superfície por dentro de uma casca. vS = (metros ao longo, metros em volta a partir do piso); vK.x: 0 = tubo de concreto com teto de grade, 1 = trilha de setas de luz (vD.x = fração
+     * percorrida), 2 = fundo de chapas do globo. uTb: 0 (1/raio, cor das luzes), 1 cor da parede, 2 cor do piso.
+     */
+    static final String CASCA_F = F + LIGHT
+        + "in vec3 vP, vN; in vec2 vS; in vec4 vD; flat in ivec2 vK; uniform sampler2DArray uAlb, uNrm; uniform vec4 uG[10], uTb[3]; uniform float uLen; out vec4 o;\n"
+        + "vec4 N(vec2 p){ return texture(uNoise,p); }\n"
+        + "void main(){ gEv=1.6; gSp=.7; vec3 g=normalize(vN), V=normalize(uCam-vP); float s=vS.x,d=vS.y,ed=abs(d); if(s>uLen*.5&&vK.x==0) s-=uLen; vec3 em=vec3(0.); float nv=max(dot(g,V),0.);\n"
+        + " if(vK.x==1){ float q=fract((s+ed*.8)/5.-uTime*1.5), a=smoothstep(0.,.03,q)*(1.-smoothstep(.34,.37,q))*(1.-smoothstep(1.56,1.62,ed)); if(a<.03) discard; vec3 c=mix(vec3(1.75,.70,.04),vec3(.12,1.45,.24),smoothstep(.62,.78,vD.x))*mix(.35,1.,smoothstep(.08,.5,nv))/max(1.,uExp); o=tone(fog(c*a,vP)); return; }\n"
+        + " vec4 nl=N(vS*.0137), nm=N(vS*.071+vec2(.31,.77)), nf=N(vS*.37); vec3 alb; float rug, met=0., ao, k=.9; vec2 uv; vec4 t;\n"
+        + " if(vK.x==2){ uv=vP.xy*.42; vec4 a=texture(uAlb,vec3(uv,9.)); t=texture(uNrm,vec3(uv,9.)); float ru=smoothstep(.50,.78,nm.g*.7+nf.r*.4); vec2 j=vec2((.5-abs(fract(s/3.1)-.5))*3.1,(.5-abs(fract(d*8./6.28318)-.5))*6.28318/8.*max(s,.6)); float gp=1.-smoothstep(.03,.08,min(j.x,j.y)); alb=a.rgb*mix(vec3(.62,.64,.68),vec3(.46,.24,.13),ru*.7)*(.72+.5*nl.g); met=.75*(1.-ru*.8); rug=clamp(t.r*mix(.75,1.3,ru),.1,1.); ao=t.b*(1.-.5*gp); float b=smoothstep(uTb[2].a-1.15,uTb[2].a-1.1,s); vec3 rc=mix(uG[6].rgb,uG[7].rgb,step(.5,fract(d*18./6.28318))); alb=mix(alb,rc*(.7+.4*nf.r),b*.92); met*=1.-b; rug=mix(rug,.5,b); }\n"
+        + " else {\n"
+        // teto de grade de aço: só as barras existem
+        + "  if(ed*uTb[0].x>2.02){ vec2 q=abs(fract(vec2(s/2.4,d/2.35619)+.5)-.5)*vec2(2.4,2.35619); if(min(q.x,q.y)>.085) discard; o=tone(fog(shade(vec3(.30,.30,.31),.5,.8,1.,g,g,0.,em,vP,V,shadow(vP,g)),vP)); return; }\n"
+        + "  uv=vS*.35; vec4 a=texture(uAlb,vec3(uv,12.)); t=texture(uNrm,vec3(uv,12.)); float fl=1.-smoothstep(8.55,8.62,ed); vec2 pc=vec2(s/6.,(ed-8.6)/4.7), pl=(.5-abs(fract(pc)-.5))*vec2(6.,4.7); float h=fract(sin(dot(floor(pc)+vec2(d>0.?7.:0.,0.),vec2(12.9,78.2)))*43758.5);\n"
+        + "  float gp=(1.-smoothstep(.025,.06,min(pl.x,pl.y)))*(1.-fl); vec2 bv=(abs(fract(vec2(s/1.5,(ed-8.6)/1.175))-.5))*vec2(1.5,1.175); float bo=(1.-smoothstep(.045,.06,length(bv)))*(1.-smoothstep(.22,.26,min(pl.x,pl.y)))*(1.-fl);\n"
+        + "  alb=a.rgb*mix(uTb[1].rgb*(.80+.34*h),uTb[2].rgb,fl)*(.76+.46*nl.g); float ld=smoothstep(.35,.95,nm.g*.6+N(vec2(s*.31,d*.021)).r*.6); alb*=1.-.30*ld*(1.-fl); rug=t.r; ao=t.b*(1.-.55*gp)*(1.-.35*bo); alb=mix(alb,vec3(.16,.155,.15),bo); met=bo*.8;\n"
+        // piso: borracha, linhas e largada
+        + "  float rb=clamp(exp(-pow((ed-3.2)/1.7,2.))*.5+smoothstep(.46,.86,N(vec2(s*.0052,d*.115)).g)*.55,0.,1.)*fl; alb*=1.-.42*rb; float wr=smoothstep(.26,.50,nf.a*.45+nm.g*.38+a.a*.22); float ln=smoothstep(8.00,8.03,ed)*(1.-smoothstep(8.32,8.35,ed)); ln=max(ln,(1.-smoothstep(.12,.15,ed))*(smoothstep(0.,.01,fract(s/12.))-smoothstep(.5,.51,fract(s/12.)))); alb=mix(alb,uG[5].rgb,ln*wr*.88); em+=uG[5].rgb*uG[5].a*ln;\n"
+        + "  if(s>0.&&s<3.&&ed<8.6){ vec2 c=floor(vec2(s/1.5,(d+9.)/1.5)); alb=mix(alb,mix(vec3(.012),vec3(.80),mod(c.x+c.y,2.)),.55+.45*wr); }\n"
+        // luzes: duas fitas ao longo das paredes e um anel a cada 24 m (branco na largada)
+        + "  float rg=abs(fract(s/24.+.5)-.5)*24.; vec3 lc=abs(s)<6.?vec3(1.4):uTb[0].yzw; float li=max((1.-smoothstep(.08,.12,abs(ed-12.57)))*step(.10,fract(s/6.)),(1.-smoothstep(.09,.13,rg))*smoothstep(8.62,8.7,ed)); em+=lc*li*2.1/max(1.,uExp); alb=mix(alb,vec3(.05),li);\n"
+        + " }\n"
+        + " vec3 n=bump(g,vP,uv,vec2(t.a,t.g)*2.-1.,k); o=tone(fog(shade(alb,clamp(rug,.04,1.),met,ao*vD.w,n,g,0.,em,vP,V,shadow(vP,g)),vP)); }\n";
     static final String TERR_F = GND
         + "void main(){ vec3 g=normalize(vN), V=normalize(uCam-vP); vec2 w=vP.xy; vec4 nl=N(w*.0137), nm=N(w*.071+vec2(.31,.77)), nf=N(w*.37); vec3 dx=dFdx(vP), dy=dFdy(vP);\n"
         + " vec2 ua=w*uG[0].y, ub=w*uG[0].z; vec4 a=texture(uAlb,vec3(ua,1.)), t=texture(uNrm,vec3(ua,1.)), b=texture(uAlb,vec3(ub,2.)), q=texture(uNrm,vec3(ub,2.)); vec3 ma=texture(uAlb,vec3(ua.yx*.21+.4,1.)).rgb;\n"

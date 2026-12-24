@@ -86,9 +86,9 @@ final class Props {
     }
 
     private void scatter(Kind q) {
-        ArrayList<float[]> out = new ArrayList<>(); float len = t.globe ? 160f : t.n * Track.SPACING; int tries = Math.round(q.dens * len / 100f * 1.6f), max = Math.min(420, Math.round(q.dens * len / 100f));
+        ArrayList<float[]> out = new ArrayList<>(); float len = t.globe ? 260f : t.n * Track.SPACING; int tries = Math.round(q.dens * len / 100f * 1.6f), max = Math.min(420, Math.round(q.dens * len / 100f));
         for (int a = 0; a < tries && out.size() < max; a++) {
-            int i = r.nextInt(t.n); if (t.kind == 3 && t.sec[i] != Track.TL_D) continue; float u = r.nextFloat(), d = q.d0 + (q.d1 - q.d0) * u * u, sd = r.nextBoolean() ? 1f : -1f, an = r.nextFloat() * 6.283f; if (t.globe) d += 12f;
+            int i = r.nextInt(t.n); if (t.kind == 3 && t.sec[i] != Track.TL_D) continue; float u = r.nextFloat(), d = q.d0 + (q.d1 - q.d0) * u * u, sd = r.nextBoolean() ? 1f : -1f, an = r.nextFloat() * 6.283f; if (t.globe) d += 28f;
             float x = t.globe ? t.px[0] + (float) Math.cos(an) * d : t.px[i] + t.nx[i] * sd * d + t.tx[i] * (r.nextFloat() - .5f) * 3f, y = t.globe ? t.py[0] + (float) Math.sin(an) * d : t.py[i] + t.ny[i] * sd * d + t.ty[i] * (r.nextFloat() - .5f) * 3f;
             int n = (q.flags & CLUSTER) != 0 ? 1 + r.nextInt(5) : 1;
             for (int c = 0; c < n; c++) {

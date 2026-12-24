@@ -69,6 +69,8 @@ final class Track {
     static float screwVmin(float g, int turns) { return screw(turns).vmin(g, SCREW_CLIMB) * 1.03f; }
 
     final int kind; final boolean globe;
+    /** Eixo da pista-tubo (kind 5), ou null. */
+    final Tubo tubo;
     /** Pista DRIFT (kind 4): só nela vale a física de derrapagem. */
     final boolean drift;
     /** Curva inclinada de 180° (pista de teste): inclinação 0..1 por amostra e lado (+1 curva à esquerda); lado de fora mais alto. */
@@ -101,9 +103,12 @@ final class Track {
 
     int bankStart = -1;
 
+    /** Há trechos muito acima do chão, e a altura z vale por si (dois níveis e tubo). */
+    boolean tall() { return kind == 3 || kind == 5; }
+
     Track(int planet, int race, boolean withLoop) { this(planet, race, withLoop ? 1 : 0); }
 
-    /** kind: 0 = pista normal; 1 = pista de teste (looping, curva inclinada, morro); 2 = Globo da Morte. */
+    /** kind: 0 = pista normal; 1 = pista de teste (looping, curva inclinada, morro); 2 = Globo da Morte; 3 = dois níveis; 4 = DRIFT; 5 = tubo com mergulho de 40 m. */
     Track(int planet, int race, int kind) {
         this.planet = planet; this.race = race; this.kind = kind; this.globe = kind == 2; this.drift = kind == 4;
         int feat = kind == 1 ? 3 : kind == 0 ? featuresFor(planet, race) : 0;   // 1 = looping, 2 = curva inclinada
@@ -117,6 +122,7 @@ final class Track {
         float[][] spare = null; int spL = -1, spDir = 1, spFit = -2;       // melhor traçado até aqui
         final int goal = !screw ? 0 : new int[]{1, 2, 0, 1, 3, 2}[planet] + (kind == 1 ? 1 : 0);   // lugares para os saltos do planeta (e para o morro da pista de teste)
         if (kind == 4) { pts = startOnStraight(resample(driftLoop())); }
+        if (kind == 5) { tubo = new Tubo(0f, 0f, (float) (-Math.PI / 4), 1); pts = tubo.samples(SPACING); } else tubo = null;
         if (kind == 3) { float[][] t3 = twoLevel(); pts = new float[][]{t3[0], t3[1]}; lv3 = t3[2]; sec3 = t3[3]; q3 = t3[4]; }
         if (withLoop) {   // pista de teste: reta longa de largada, com o looping no fim dela e a reta de saída deslocada uma largura de pista
             int[] info = new int[1];
@@ -210,8 +216,14 @@ final class Track {
         }
         if (screw) putScrew(new Random(planet * 61L + race * 29L + 7));   // pista de teste e corridas 1, 4, 7... (a cada 3)
         if (kind == 1) putHill(new Random(planet * 53L + race * 17L + 3));
-        if (kind != 3) placeZones(new Random(planet * 31L + race * 977L + 5));
+        if (tubo != null) System.arraycopy(pts[2], 0, rampZ, 0, n); else if (kind != 3) placeZones(new Random(planet * 31L + race * 977L + 5));
         if (kind == 0 || kind == 1) for (int f : new int[]{loopIdx, screwIdx}) if (f >= 0) for (int k = 2; k <= 9; k++) if (zone[wrap(f - k)] == ASPH) zone[wrap(f - k)] = BOOST;   // acelerador na chegada do looping e do parafuso: quem vem embalado alcança a velocidade da fita, mesmo com carro pesado
+        if (tubo != null) {   // itens nas retas e, no mergulho, sobre a trajetória que sobe pela parede e volta ao piso (pkOff = metros em volta do tubo)
+            final float[] s = {90f, 170f, tubo.dive0 - 8f, tubo.dive0 + 12f, tubo.dive0 + 38f, tubo.dive1 - 34f, tubo.dive1 - 8f, tubo.dive1 + 70f, tubo.dive1 + 160f, tubo.dive1 + 250f, tubo.up0 + 60f, tubo.up0 + 190f, tubo.up0 + 320f, tubo.len - 170f}; final int[] ty = {0, 2, 0, 0, 0, 0, 0, 1, 0, 2, 0, 1, 0, 0};
+            pkType = ty; pkIdx = new int[s.length]; pkOff = new float[s.length];
+            for (int i = 0; i < s.length; i++) { float f = tubo.wrap(s[i]); pkIdx[i] = Math.min(n - 1, (int) (f / tubo.len * n)); pkOff[i] = i > 1 && i < 7 ? tubo.path(f) * Tubo.R : (i % 3 - 1) * 5f; }
+            return;
+        }
         int pc = 10;
         pkType = new int[pc]; pkIdx = new int[pc]; pkOff = new float[pc];
         Random r = new Random(planet * 13L + race * 71L + 9);
@@ -906,7 +918,7 @@ final class Track {
 
     /** Altura do chão (≈ -100 = vazio). */
     float groundZ(Proj p) {
-        int i = wrap(p.idx);
+        int i = wrap(p.idx); if (tubo != null) return rampZ[i];
         if (kind == 3) return sec[i] == TL_U || sec[i] == TL_D ? rampZ[i] : -100f;   // retas planas; nas transições só existe a fita (o carro vai nela, sem chão)
         if (Math.abs(p.d) > halfW + 0.5f && open[i]) return -100f;
         int z = zone[i];

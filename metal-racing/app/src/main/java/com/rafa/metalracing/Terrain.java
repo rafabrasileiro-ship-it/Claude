@@ -29,12 +29,12 @@ final class Terrain {
     static float sm(float a, float b, float x) { float q = Math.max(0f, Math.min(1f, (x - a) / (b - a))); return q * q * (3f - 2f * q); }
 
     Terrain(Track t, int planet) {
-        this.t = t; this.planet = planet; base = t.kind == 3 ? Track.TL_ZD : 0f; reach = t.kind == 3 ? 214f : 112f;
+        this.t = t; this.planet = planet; base = t.kind == 3 ? Track.TL_ZD : 0f; reach = t.tall() ? 214f : t.globe ? 176f : 112f;
         int n = t.n; halfS = new float[n]; skip = new boolean[n]; kerb = new float[n];
         for (int i = 0; i < n; i++) {
             int z = t.zone[i];
             halfS[i] = t.kind == 3 ? t.rampZ[i] : z == Track.RAMP || z == Track.HILL ? t.rampZ[i] : 0f;
-            skip[i] = z == Track.GAP || t.globe || (t.kind == 3 && t.sec[i] != Track.TL_U && t.sec[i] != Track.TL_D);
+            skip[i] = z == Track.GAP || t.globe || t.tubo != null || (t.kind == 3 && t.sec[i] != Track.TL_U && t.sec[i] != Track.TL_D);
         }
         for (int i = 0; i < n; i++) { float m = 0f; for (int k = -5; k <= 5; k++) { int j = t.wrap(i + k); if (Math.abs(t.curv[j]) > .009f && !t.open[j] && t.zone[j] == Track.ASPH) m = Math.max(m, 1f - Math.max(0f, Math.abs(k) - 3f) / 3f); } kerb[i] = m; }
         for (int i = 0; i < n; i++) if (t.zone[i] != Track.ASPH || t.open[i]) kerb[i] = 0f;
@@ -117,7 +117,7 @@ final class Terrain {
         for (int k = 0; k < m; k++) {
             if (dist[k] > reach + 6f) continue;
             float x = x0 + k % nx * CELL, y = y0 + k / nx * CELL, e = Math.max(0f, dist[k] - 15f), al = Math.abs(lat[k]); int i = near[k];
-            if (t.globe) { h[k] = dist[k] > 60f ? Math.min(lim[k], hill(x, y, dist[k] - 60f)) : 0f; continue; }
+            if (t.globe) { h[k] = dist[k] > 76f ? Math.min(lim[k], hill(x, y, dist[k] - 76f)) : 0f; continue; }
             float z = Math.min(hill(x, y, e) - .26f, Math.max(-.26f, lim[k])), pn = 0f, along = pd[i];
             float dep = pond(x, y, e) * (along > 7f || pd[i] > 50f ? 1f : 0f);
             if (dep > 0f) { z -= (z + 2.6f) * dep; wet[k] = Math.max(wet[k], dep); lev[k] = 1f; }
@@ -160,7 +160,7 @@ final class Terrain {
             Gfx.Ground g = new Gfx.Ground(); java.util.Arrays.fill(id, -1);
             for (int j = by; j < Math.min(ny - 1, by + B); j++) for (int i = bx; i < Math.min(nx - 1, bx + B); i++) {
                 int k = j * nx + i; if (Math.min(dist[k], dist[k + nx + 1]) > reach) continue; boolean cut = t.loopIdx >= 0 && (Math.abs(near[k] - t.loopIdx) < 8);
-                if (!cut && dist[k] < 11.5f && dist[k + 1] < 11.5f && dist[k + nx] < 11.5f && dist[k + nx + 1] < 11.5f && wet[k] < .3f && !t.globe && Math.abs(t.bankZ(near[k], 12f)) + Math.abs(t.bankZ(near[k], -12f)) < .1f) continue;   // escondido sob a pista
+                if (!cut && dist[k] < 11.5f && dist[k + 1] < 11.5f && dist[k + nx] < 11.5f && dist[k + nx + 1] < 11.5f && wet[k] < .3f && !t.globe && t.tubo == null && Math.abs(t.bankZ(near[k], 12f)) + Math.abs(t.bankZ(near[k], -12f)) < .1f) continue;   // escondido sob a pista
                 int[] q = new int[4];
                 for (int c = 0; c < 4; c++) {
                     int a = i + (c == 1 || c == 2 ? 1 : 0), b = j + (c > 1 ? 1 : 0), li = (b - by) * (B + 1) + a - bx;

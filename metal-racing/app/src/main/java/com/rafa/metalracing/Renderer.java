@@ -1451,9 +1451,8 @@ final class Renderer {
     private void drawGlobeFront(Canvas cv, Track t) { globeLines(cv, t, true); }
 
     private void drawGlobeCar(Canvas cv, Car c, double now) {
-        final float R = Car.GLOBE_R;
-        float ux = -c.gpx / R, uy = -c.gpy / R, uz = -c.gpz / R;           // teto voltado ao centro
-        float tx = c.ghx, ty = c.ghy, tz = c.ghz, d = tx * ux + ty * uy + tz * uz;
+        float ux = c.iux, uy = c.iuy, uz = c.iuz;           // teto voltado ao centro
+        float tx = c.ihx, ty = c.ihy, tz = c.ihz, d = tx * ux + ty * uy + tz * uz;
         tx -= d * ux; ty -= d * uy; tz -= d * uz;
         float tl = (float) Math.sqrt(tx * tx + ty * ty + tz * tz);
         if (tl < 1e-4f) { tx = 1; ty = 0; tz = 0; tl = 1; }

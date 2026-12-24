@@ -11,10 +11,10 @@ final class Hud {
     private Race cur; private final Path map = new Path(); private float mapX, mapY, mapK, mapH; private float hpShow = 1f, hurt, last, placeT, spd; private int place;
     Hud(GameView g, Ui u) { this.g = g; this.u = u; save = g.save; }
 
-    private void reset(Race r) { cur = r; hpShow = 1f; hurt = 0f; last = g.me.hp; place = g.me.place; placeT = 0f; spd = 0f; trace(r.track); }
+    private void reset(Race r) { cur = r; hpShow = 1f; hurt = 0f; last = g.me.hp; place = g.me.place; placeT = 0f; spd = 0f; sMe = sFoe = 0; kMe = kFoe = 0f; trace(r.track); }
     // minimapa: a pista vista do mesmo ângulo da câmera clássica (na de dois níveis, vista de lado)
     private static float mu(Track t, float x, float y) { return t.kind == 3 ? x : x - y; }
-    private static float mv(Track t, float x, float y, float z) { return t.kind == 3 ? -z * 9f : (x + y) * .57f; }
+    private static float mv(Track t, float x, float y, float z) { return t.kind == 3 ? -z * 9f : t.tubo != null ? (x + y) * .57f - z * 1.13f : (x + y) * .57f; }
     private void trace(Track t) {
         map.rewind(); if (t.globe) return; float x0 = 1e9f, x1 = -1e9f, y0 = 1e9f, y1 = -1e9f; for (int i = 0; i < t.n; i += 2) { float x = mu(t, t.px[i], t.py[i]), y = mv(t, t.px[i], t.py[i], t.rampZ[i]); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
         mapK = 1f / Math.max(x1 - x0, (y1 - y0) / .56f); mapX = (x0 + x1) * .5f; mapY = y0; mapH = (y1 - y0) * mapK; for (int i = 0; i < t.n; i += 3) { float x = (mu(t, t.px[i], t.py[i]) - mapX) * mapK * 100f, y = (mv(t, t.px[i], t.py[i], t.rampZ[i]) - mapY) * mapK * 100f; if (i == 0) map.moveTo(x, y); else map.lineTo(x, y); } map.close();
@@ -31,7 +31,7 @@ final class Hud {
         final Race race = g.race; final Car me = g.me; float W = u.W, H = u.H; if (race != cur) reset(race);
         float hp = Math.max(0f, me.hp) / me.maxHp; if (me.hp < last - .5f) hurt = Math.min(1f, hurt + (last - me.hp) / me.maxHp * 4f + .15f); last = me.hp; hurt = Math.max(0f, hurt - dt * 1.9f); hpShow += (hp - hpShow) * Math.min(1f, dt * (hp > hpShow ? 9f : 2.6f));
         if (me.place != place && race.phase == 1) { place = me.place; placeT = 1f; } placeT = Math.max(0f, placeT - dt * 2.4f); float kmh = me.speed() * 3.6f; spd += (kmh - spd) * Math.min(1f, dt * 14f);
-        show = race.phase == 0 && !race.track.globe && !g.motor.dead && !Ui.still ? Math.max(0f, Math.min(1f, (1.75f - race.countdown) / .5f)) : 1f;   // durante a abertura da largada só aparecem o nome da corrida e o semáforo
+        show = race.phase == 0 && !g.motor.dead && !Ui.still ? Math.max(0f, Math.min(1f, (1.75f - race.countdown) / .5f)) : 1f;   // durante a abertura da largada só aparecem o nome da corrida e o semáforo
         // dano: as bordas da tela ficam vermelhas
         float v = Math.max(hurt * .75f, me.alive && hp < .25f && hp > 0f ? .22f + .14f * (float) Math.sin(g.now * 7) : 0f); if (v > .02f) { final int k = 0xFFFF1810, z = 0x00FF1810; float b = 58f; u.a = v * .62f; u.shade(u.L0, u.T0, b, u.B0 - u.T0, true, k, z); u.shade(u.R0 - b, u.T0, b, u.B0 - u.T0, true, z, k); u.shade(u.L0, u.T0, u.R0 - u.L0, b * .7f, false, k, z); u.shade(u.L0, u.B0 - b * .7f, u.R0 - u.L0, b * .7f, false, z, k); u.a = 1f; }
         u.a = show; if (show > .01f) panel(race, me, hp, kmh, dt);
@@ -40,7 +40,7 @@ final class Hud {
     // primeira corrida: uma dica por vez, embaixo; passa quando o jogador faz o que ela pede ou depois de alguns segundos
     private float learnT, learnK;
     private void lesson(Race race, Car me, float dt) {
-        if (save.learn >= Save.LESSONS || g.mode == 2 || race.phase != 1 || !me.alive || me.finished || me.inLoop || g.paused || race.track.globe || hintY < u.H - 60f) return;
+        if (save.learn >= Save.LESSONS || g.mode == 2 || race.phase != 1 || !me.alive || me.finished || me.inLoop || g.paused || race.arena != null || hintY < u.H - 60f) return;
         if (learnT == 0f) learnK = 0f; learnT += dt; if (learnT < .8f) return;
         String s; int ic; boolean ok, skip = false; switch (save.learn) {
             case 0: s = save.control == 1 ? "Arraste o direcional para virar" : save.control == 2 ? "Incline o aparelho para virar" : g.gasAuto() ? "Segure as setas para virar" : "Setas para virar, pedal para acelerar"; ic = Icon.STEER; if (Math.abs(me.steer) > .3f) learnK += dt; ok = learnK > 1f && learnT > 4f; break;
@@ -54,9 +54,11 @@ final class Hud {
     private void panel(Race race, Car me, float hp, float kmh, float dt) {
         float W = u.W, H = u.H; u.glow(u.L0, u.T0, 235f, 0xA0000000); u.glow(u.R0, u.T0, 265f, 0xA0000000);
         // posição, volta, dinheiro e classificação
+        if (race.battle) score(race, me, dt); else {
         int pl = Math.max(1, me.place), n = race.cars.size(), pc = pl == 1 ? 0xFFFFD36A : pl == 2 ? 0xFFE6EDF5 : pl == 3 ? 0xFFFFB27A : Ui.TXT; float s = 1f + .35f * placeT * placeT; u.c.save(); u.c.scale(s, s, 14f, 24f); u.text(String.valueOf(pl), 0, 45f, 66f, pc, L, u.big); float pw = u.width(String.valueOf(pl), 66f, u.big); u.text("º", pw + 1f, 24f, 28f, pc, L, u.big); u.c.restore(); if (n > 1) u.text("/ " + n, pw + 13f, 45f, 25f, Ui.DIM, L, u.head);
         u.icon(Icon.FLAG, 7f, 58f, 14f, Ui.DIM); u.text(race.laps > 999 ? "VOLTA " + (me.lap + 1) : "VOLTA " + Math.min(race.laps, me.lap + 1) + " / " + race.laps, 17f, 63.5f, 18f, Ui.TXT, L, u.head); u.icon(Icon.CASH, 7f, 76f, 14f, Ui.GREEN); u.text(g.money(me.cashRace), 17f, 81.5f, 18f, 0xFFB6F7C8, L, u.head);
         if (n > 1 && H - 71f * g.ck > 156f) for (int p = 1; p <= n && p <= 4; p++) for (int i = 0; i < n; i++) { Car q = race.cars.get(i); if (q.place != p) continue; float y = 91f + (p - 1) * 14.5f; boolean m = q == me; if (m) u.shade(-3f, y - 1f, 92f, 13f, true, 0x80FF6A1A, 0x00FF6A1A); u.rect(1f, y + 1f, 3f, 9.5f, q.color); u.text(p + "", 9f, y + 9.8f, 12.5f, m ? 0xFFFFE0BC : Ui.DIM, L, u.head); u.fit(q.name, 18f, y + 9.6f, 10.8f, q.alive ? m ? 0xFFFFE0BC : Ui.TXT : Ui.MUTE, L, u.semi, 72f); break; }
+        }
         // minimapa
         if (!race.track.globe) minimap(race);
         // integridade, calor e velocidade
@@ -67,6 +69,17 @@ final class Hud {
         pause(pr); controls();
     }
 
+    /** Batalha no globo: pontos de cada um, tempo que falta e a integridade do rival. */
+    private void score(Race race, Car me, float dt) {
+        Car o = race.arena.foe(me); if (o == null) return; if (me.score != sMe) { if (me.score > sMe) kMe = 1f; sMe = me.score; } if (o.score != sFoe) { if (o.score > sFoe) kFoe = 1f; sFoe = o.score; } kMe = Math.max(0f, kMe - dt * 2.4f); kFoe = Math.max(0f, kFoe - dt * 2.4f);
+        float x = big(String.valueOf(me.score), 0f, kMe, 0xFFFFD36A); u.text("×", x + 8f, 39f, 34f, Ui.DIM, L, u.head); big(String.valueOf(o.score), x + 31f, kFoe, 0xFFE6EDF5);
+        float left = Math.max(0f, Arena.LIMIT - race.time); boolean end = race.arena.sudden(); String s = end ? "PONTO DECISIVO" : String.format(java.util.Locale.US, "%d:%02d", (int) Math.ceil(left) / 60, (int) Math.ceil(left) % 60);
+        u.icon(Icon.TROPHY, 7f, 58f, 14f, Ui.DIM); u.text("ATÉ " + Arena.GOAL + " PONTOS", 17f, 63.5f, 18f, Ui.TXT, L, u.head); u.icon(Icon.TIME, 7f, 76f, 14f, end || left < 30f ? 0xFFFF8A80 : Ui.DIM); u.text(s, 17f, 81.5f, 18f, end || left < 30f ? 0xFFFF8A80 : Ui.TXT, L, u.head);
+        if (u.H - 71f * g.ck > 142f) for (int i = 0; i < 2; i++) { Car q = i == 0 ? me : o; float y = 91f + i * 19f, k = Math.max(0f, q.hp) / q.maxHp; if (i == 0) u.shade(-3f, y - 1f, 92f, 17f, true, 0x80FF6A1A, 0x00FF6A1A); u.rect(1f, y + 1f, 3f, 13f, q.color); u.fit(q.name, 9f, y + 9.4f, 10.8f, q.alive ? i == 0 ? 0xFFFFE0BC : Ui.TXT : Ui.MUTE, L, u.semi, 80f); u.rect(9f, y + 11.6f, 76f, 2.4f, 0x40FFFFFF); if (k > 0f) u.rect(9f, y + 11.6f, 76f * Math.min(1f, k), 2.4f, k > .5f ? 0xFF5BE584 : k > .25f ? 0xFFFFC233 : 0xFFFF4B4B); }
+    }
+    private int sMe, sFoe; private float kMe, kFoe;
+    private float big(String s, float x, float k, int c) { float e = 1f + .35f * k * k; u.c.save(); u.c.scale(e, e, x + 14f, 24f); u.text(s, x, 45f, 66f, c, L, u.big); u.c.restore(); return x + u.width(s, 66f, u.big); }
+
     private void messages(Race race, Car me, float kmh) {
         float W = u.W, H = u.H;
         // mensagens: sempre embaixo, centralizadas
@@ -75,7 +88,7 @@ final class Hud {
         if (!me.alive) hint(me.fell ? "FORA DA PISTA!" : me.loopCrash && race.track.globe ? "BATEU NA GAIOLA!" : "DESTRUÍDO!", 0xFFFF7A70, Icon.SKULL, 24f);
         if (me.finished) flag(W * .5f, 8f, Math.min(W * .2f, 112f));
         if (me.alive && me.speed() > 6 && race.phase == 1 && !race.track.globe) { int i = me.idx; if ((me.vx * race.track.tx[i] + me.vy * race.track.ty[i]) / me.speed() < -.4f) hint("CONTRAMÃO!", 0xFFFF7A70, Icon.WARN, 24f); }
-        Track t = race.track; if (t.globe && me.alive && race.phase == 1) { float vf = (float) Math.sqrt(5f * 26f * race.pl.gravity * Car.GLOBE_R) * 3.6f; hint("Volta completa na vertical a partir de " + (int) Math.ceil(vf) + " km/h", kmh >= vf ? Ui.GREEN : 0xFFFFD36A, Icon.LOOP, 0f); }
+        Track t = race.track; if (t.globe && !race.battle && me.alive && race.phase == 1) { float vf = (float) Math.sqrt(5f * Car.GLOBE_G * race.pl.gravity * Car.GLOBE_R) * 3.6f; hint("Volta completa na vertical a partir de " + (int) Math.ceil(vf) + " km/h", kmh >= vf ? Ui.GREEN : 0xFFFFD36A, Icon.LOOP, 0f); }
         if (t.hillStart >= 0 && me.alive && race.phase == 1) { int d = t.hillStart - me.idx; if (d > -2 && d < 45) hint("Morro à frente: em alta velocidade o carro decola no topo", 0xFFFFD36A, Icon.TERRAIN, 0f); }
     }
     /** Trecho inclinado de barra, preenchido até k. */
@@ -84,7 +97,7 @@ final class Hud {
     // ------------------------------------------------------------------ largada
     private void start(Race r) {
         int n = (int) Math.ceil(r.countdown); if (show < .5f) {   // nome da corrida sobre a abertura
-            float k = Math.min(1f, orbit(r) * 3f) * Math.min(1f, (r.countdown - 1.9f) * 3f); if (k > 0f) { u.a = k; float x = 2f - 18f * (1f - k); u.shade(u.L0, u.H - 130f, u.R0 - u.L0, u.B0 - u.H + 130f, false, 0x00050608, 0xC8050608); u.text(r.pl.name.toUpperCase(), x, u.H - 40f, 46f, Ui.mix(r.pl.accent | 0xFF000000, 0xFFFFFFFF, .3f), L, u.big); u.text(g.mode == 0 ? Catalog.DIV_NAME[save.div] + ", corrida " + (save.race + 1) + " de " + Catalog.racesIn(save.div) + "  •  " + r.laps + " voltas" : r.laps < 999 ? r.laps + " voltas" : "Treino livre", x + 1f, u.H - 23f, 15f, Ui.AMBER, L, u.semi); u.a = 1f; }
+            float k = Math.min(1f, orbit(r) * 3f) * Math.min(1f, (r.countdown - 1.9f) * 3f); if (k > 0f) { u.a = k; float x = 2f - 18f * (1f - k); u.shade(u.L0, u.H - 130f, u.R0 - u.L0, u.B0 - u.H + 130f, false, 0x00050608, 0xC8050608); u.text(r.pl.name.toUpperCase(), x, u.H - 40f, 46f, Ui.mix(r.pl.accent | 0xFF000000, 0xFFFFFFFF, .3f), L, u.big); u.text(g.mode == 0 ? Catalog.DIV_NAME[save.div] + ", corrida " + (save.race + 1) + " de " + Catalog.racesIn(save.div) + "  •  " + r.laps + " voltas" : r.battle ? "Batalha no Globo da Morte  •  vence quem chegar a " + Arena.GOAL + " pontos" : r.laps < 999 ? r.laps + " voltas" : "Treino livre", x + 1f, u.H - 23f, 15f, Ui.AMBER, L, u.semi); u.a = 1f; }
         }
         if (n > 3) return;
         lamps(n > 0 ? String.valueOf(n) : "VAI!", 4 - n, n <= 0, r.countdown - (n - 1)); 
@@ -155,13 +168,13 @@ final class Hud {
     // ------------------------------------------------------------------ pausa
     void paused() {
         if (g.editLayout) { arrange(); return; } float W = u.W, H = u.H, w = Math.min(400f, W * .68f), x = (W - w) * .5f, gap = 6f, h = Math.max(30f, Math.min(42f, (H - 44f - 6 * gap - 2f) / 6f)), y = Math.max(0f, (H - 44f - 6 * (h + gap)) * .4f), lw = 84f; int k;
-        u.rect(u.L0, u.T0, u.R0 - u.L0, u.B0 - u.T0, 0xB8050709); u.push(0f, -16f, 0f); u.text("PAUSA", x, y + 32f, 42f, Ui.TXT, L, u.big); u.fit(g.race.pl.name + "  •  volta " + Math.max(1, g.me.lap + 1), x + w, y + 30f, 13f, Ui.AMBER, R, u.semi, w * .5f); u.pop(); y += 42f; u.push(0f, 16f, .03f);
+        u.rect(u.L0, u.T0, u.R0 - u.L0, u.B0 - u.T0, 0xB8050709); u.push(0f, -16f, 0f); u.text("PAUSA", x, y + 32f, 42f, Ui.TXT, L, u.big); u.fit(g.race.pl.name + (g.race.battle ? "  •  " + g.me.score + " x " + g.race.arena.foe(g.me).score : "  •  volta " + Math.max(1, g.me.lap + 1)), x + w, y + 30f, 13f, Ui.AMBER, R, u.semi, w * .5f); u.pop(); y += 42f; u.push(0f, 16f, .03f);
         if (u.btn("CONTINUAR ▶", x, y, w, h, Ui.PRIMARY)) { g.paused = false; g.editLayout = false; } y += h + gap;
         if (u.btn("♪ " + g.music.title() + " ▶▶", x, y, w, h, Ui.DARK)) g.music.next(); y += h + gap;
         u.mid("Direção", x, y + h * .5f, 13f, Ui.TXT, L, u.semi, lw); if ((k = u.seg(CT, save.control, x + lw, y, w - lw, h)) >= 0) { save.control = k; g.tiltBase = g.tilt; save.save(); } y += h + gap;
         u.mid("Câmera", x, y + h * .5f, 13f, Ui.TXT, L, u.semi, lw); if ((k = u.seg(GameView.CAM, save.cam, x + lw, y, w - lw, h)) >= 0) { save.cam = k; save.save(); } y += h + gap; float hw = (w - gap) * .5f;
         if (u.btn(save.voice ? "LOCUTOR LIGADO" : "LOCUTOR DESLIGADO", Icon.VOICE, x, y, hw, h, Ui.DARK)) { save.voice = !save.voice; g.ann.voiceOn = save.voice; save.save(); } if (u.btn("REPOSICIONAR BOTÕES", Icon.MOVE, x + hw + gap, y, hw, h, Ui.DARK)) { g.editLayout = true; g.dragCtl = -1; } y += h + gap;
-        if (u.btn("ABANDONAR CORRIDA", Icon.EXIT, x, y, w, h, Ui.DANGER)) g.ask("ABANDONAR A CORRIDA?", g.mode == 0 ? "Você volta para a campanha e pode largar de novo." : "Você sai da pista.", "ABANDONAR", () -> { g.paused = false; g.quitRace(); }); u.pop();
+        if (u.btn(g.race.battle ? "ABANDONAR BATALHA" : "ABANDONAR CORRIDA", Icon.EXIT, x, y, w, h, Ui.DANGER)) g.ask(g.race.battle ? "ABANDONAR A BATALHA?" : "ABANDONAR A CORRIDA?", g.mode == 0 ? "Você volta para a campanha e pode largar de novo." : "Você sai da pista.", "ABANDONAR", () -> { g.paused = false; g.quitRace(); }); u.pop();
     }
     private static final String[] CT = {"BOTÕES", "JOYSTICK", "INCLINAR"};
     /** Os botões aparecem onde estão e podem ser arrastados. */

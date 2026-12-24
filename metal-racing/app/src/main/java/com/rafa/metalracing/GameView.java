@@ -24,7 +24,10 @@ import java.util.Random;
 
 /** Loop do jogo, máquina de estados, telas (menu/garagem/lobby/…), HUD e controles multitoque. */
 final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runnable, Race.Listener {
-    enum St { TESTS, PILOT, MENU, CAMPAIGN, PICK_CAR, PICK_WEAPON, WORKSHOP, LOBBY, SETTINGS, RACE, PODIUM, PRIZE, CREDITS }
+    /** Modo de jogo da batalha no globo contra o computador (0 campanha, 1 teste, 2 multiplayer, 3 treino no globo). */
+    static final int DUEL = 4;
+    boolean netDuel;   // a sala do multiplayer foi aberta pela tela da batalha
+    enum St { TESTS, PILOT, MENU, CAMPAIGN, PICK_CAR, PICK_WEAPON, WORKSHOP, LOBBY, SETTINGS, RACE, PODIUM, PRIZE, CREDITS, DUEL }
     // controles
     static final int C_L = 0, C_R = 1, C_GAS = 2, C_BRK = 3, C_FIRE = 4, C_ORD = 5, C_REAR = 6, C_UTIL = 7, C_PAUSE = 8, C_COUNT = 9;
 
@@ -186,11 +189,11 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         switch (st) {
             case RACE: paused = !paused; return true;
             case MENU: return false;
-            case LOBBY: if (lobbyMode == 0) { go(St.MENU); } else { closeNet(); lobbyMode = 0; } return true;
+            case LOBBY: if (lobbyMode == 0) { go(netDuel ? St.DUEL : St.MENU); } else { closeNet(); lobbyMode = 0; } return true;
             case PICK_CAR: if (pickMode == 0) { pilotNew = true; pilotView = -1; go(St.PILOT); } else go(St.WORKSHOP); return true;
             case PICK_WEAPON: if (pickMode == 0) go(St.PICK_CAR); else go(St.WORKSHOP); return true;
             case WORKSHOP: if (save.sandbox) { save.sync(); if (net != null) net.setLoadout(save.lo.copy()); go(St.LOBBY); } else go(preRace ? St.CAMPAIGN : St.MENU); return true;
-            case TESTS: go(St.MENU); return true;
+            case TESTS: case DUEL: go(St.MENU); return true;
             case CREDITS: go(St.SETTINGS); return true;
             case PRIZE: prizeDone(false); return true;
             case PILOT: pilotView = -1; pilotPre = false; if (pilotNew) { pilotNew = false; go(St.MENU); } else go(St.CAMPAIGN); return true;
@@ -407,26 +410,24 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
 
     void fire(Car c, int slot) {
         if (!race.tryFire(c, slot)) return;
-        if (race.client) { if (net != null) net.sendFire(slot, c); audio.play(slot == 0 ? Race.SFX_SHOT : Race.SFX_MISSILE); }
+        if (race.client) { if (net != null) net.sendFire(slot, c); if (slot == 0) c.notePrimaryShot(); audio.play(Race.fireSfx(c.lo, slot)); }
         else race.spawnFire(c, slot, c.x, c.y, c.yaw, c.vx, c.vy);
     }
 
     // ---------------------------------------------------------------- iniciar/terminar corrida
     void startRace(int m) {
-        final boolean drift = m == 5;   // 5 = pista DRIFT (física de derrapagem)
-        if (drift) m = 1;
-        final boolean twoLvl = m == 4;   // 4 = pista de teste de dois níveis (duas retas sobrepostas ligadas por meio-parafuso + meio-looping, sem curvas); é um teste como o 1
-        if (twoLvl) m = 1;
+        // 0 campanha, 1 pista de teste, 3 globo (treino), 4 dois níveis, 5 drift, 6 tubo, 7 batalha no globo contra o computador; 4, 5 e 6 são testes como o 1
+        final int kind = m == 7 ? 6 : m == 6 ? 5 : m == 5 ? 4 : m == 4 ? 3 : m == 3 ? 2 : m == 1 ? 1 : 0; final boolean duel = m == 7; if (m > 3) m = duel ? DUEL : 1;
         mode = m; finishing = false; paused = false; acc = 0; steerSmooth = 0; finishShow = 0; rd.clearFx();
         if (m == 2) return;
         int pl = save.planet, dv = save.div, rc = Catalog.trackOf(dv, save.race);
-        int laps = m == 3 ? 100000 : m == 1 ? 2 : 4;
-        race = new Race(pl, dv, m == 1 ? save.race + 1 : rc, false, System.nanoTime(), laps, drift ? 4 : twoLvl ? 3 : m == 1 ? 1 : m == 3 ? 2 : 0); if (m == 0) race.countdown = 4.2f;   // 1 = pista de teste (looping, curva inclinada, morro); 3 = Globo da Morte
-        me = new Car(0, m == 0 || m == 1 ? Pilots.ALL[save.pilot].shortName : save.name, save.lo.copy(), NetSession.SLOT_COLORS[0]);
-        if (m == 0 || m == 1) me.setPilot(save.pilot);
+        int laps = m == 3 || duel ? 100000 : m == 1 ? 2 : 4;
+        race = new Race(pl, dv, m == 1 ? save.race + 1 : rc, false, System.nanoTime(), laps, kind); if (m == 0 || duel) race.countdown = 4.2f;   // 1 = pista de teste (looping, curva inclinada, morro); 3 = Globo da Morte
+        me = new Car(0, m != 3 ? Pilots.ALL[save.pilot].shortName : save.name, save.lo.copy(), NetSession.SLOT_COLORS[0]);
+        if (m != 3) me.setPilot(save.pilot);
         me.human = true; me.local = true;
         int grid = Math.max(0, Math.min(3, 4 - save.lastPlace));
-        if (m == 1 || m == 3) grid = 0;
+        if (m != 0) grid = 0;
         race.addCar(me, grid);
         if (m == 0) {
             int slot = 1;
@@ -438,6 +439,10 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
                 b.aiSpeedScale = 0.85f + 0.025f * pl + 0.03f * dv - 0.012f * slot;
                 race.addCar(b, g); slot++;
             }
+        }
+        if (duel) {   // o rival muda a cada batalha: piloto, veículo e armas
+            int slot = 1 + (int) (System.nanoTime() / 1000 % 3), bp = botPilot(1, (int) (System.nanoTime() / 7000 % 7)); Car b = new Car(1, Pilots.ALL[bp].shortName, Loadout.forDuel(pl, dv, slot), NetSession.SLOT_COLORS[1]);
+            b.setPilot(bp); b.aiSpeedScale = .85f + .025f * pl + .03f * dv; race.addCar(b, 1);
         }
         race.localId = 0; race.ui = this;
         beginRaceCommon();
@@ -486,7 +491,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     void quitRace() {
         if (net != null) { closeNet(); }
         race = null; me = null;
-        go(mode == 0 ? St.CAMPAIGN : St.MENU);
+        go(mode == 0 ? St.CAMPAIGN : mode == DUEL ? St.DUEL : St.MENU);
     }
 
     void finishRace() {
@@ -503,7 +508,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         endWait = 0;
         gainPts = 0; gainCash = 0; gainPrize = 0; podiumMsg = "";
         if (mode != 1 && !save.sandbox) {
-            gainPrize = Save.prize(place, race.planet);
+            gainPrize = race.battle ? Save.duelPrize(place == 1, race.planet) : Save.prize(place, race.planet);
             gainCash = gainPrize + cash;
             save.cash += gainCash;
         }
@@ -539,7 +544,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     /** Mensagens do jogo (bônus, looping, etc.): sempre na parte de baixo da tela, centralizadas. */
     final java.util.ArrayList<Object[]> msgs = new java.util.ArrayList<>();
     @Override public void popup(float x, float y, String text, int color) {
-        if (me == null || Math.abs(x - me.x) + Math.abs(y - me.y) > 20f) return;   // só os eventos do jogador
+        if (me == null || Math.abs(x - me.x) + Math.abs(y - me.y) > (race != null && race.battle ? 4f : 20f)) return;   // só os eventos do jogador
         for (Object[] m : msgs) if (m[0].equals(text)) { m[2] = 1.6f; return; }
         msgs.add(new Object[]{text, color, 1.6f}); if (msgs.size() > 3) msgs.remove(0);
     }
