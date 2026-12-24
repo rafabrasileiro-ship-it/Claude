@@ -10,6 +10,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -60,9 +61,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -70,6 +75,8 @@ import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import coil.compose.AsyncImage
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 // ==========================================
@@ -82,6 +89,7 @@ private val Danger = Color(0xFFF28B82)
 
 private const val DISMISS_FRACTION = 0.14f       // arrastou mais que isto da altura: fecha
 private const val DISMISS_VELOCITY = 1600f       // ou jogou para baixo depressa (px/s)
+private const val VIDEO_CONTROLS_MILLIS = 3000L  // tocando, as barras somem depois disto
 
 @Composable
 fun PhotoViewer(
@@ -109,6 +117,8 @@ fun PhotoViewer(
     var dragY by remember { mutableFloatStateOf(0f) }
     var height by remember { mutableIntStateOf(1) }
 
+    val video = rememberVideoSession(items.firstOrNull { it.id == playingVideo })
+
     val index = pagerState.currentPage.coerceIn(0, items.lastIndex)
     val current = items[index]
     val isFavorite = current.id in favorites
@@ -116,6 +126,14 @@ fun PhotoViewer(
     LaunchedEffect(index, current.id) { reportCurrent(index) }
     // Trocar de foto encerra o vídeo que estava tocando.
     LaunchedEffect(current.id) { if (playingVideo != current.id) playingVideo = null }
+    // Tocando, as barras somem sozinhas depois de um instante; no fim do vídeo, voltam.
+    LaunchedEffect(video, video?.playing, video?.scrubbing, video?.touches, chromeVisible, showInfo) {
+        if (video != null && video.playing && !video.scrubbing && chromeVisible && !showInfo) {
+            delay(VIDEO_CONTROLS_MILLIS)
+            chromeVisible = false
+        }
+    }
+    LaunchedEffect(video, video?.ended) { if (video?.ended == true) chromeVisible = true }
 
     BackHandler {
         when {
@@ -188,12 +206,8 @@ fun PhotoViewer(
                             }
                         }
                 ) {
-                    if (media.isVideo && playingVideo == media.id) {
-                        VideoPlayer(
-                            uri = media.uri,
-                            onControlsVisible = { chromeVisible = it },
-                            modifier = Modifier.fillMaxSize()
-                        )
+                    if (video != null && video.mediaId == media.id) {
+                        PlayingVideo(video, media, onTap = { chromeVisible = !chromeVisible })
                     } else {
                         // Zoom por pinça e toque duplo; arrastar com a foto inteira continua trocando de foto.
                         ZoomablePhoto(
@@ -299,15 +313,18 @@ fun PhotoViewer(
             }
         }
 
-        // Barra inferior: detalhes + ações (some enquanto um vídeo toca: os controles dele ficam ali).
+        // Barra inferior: detalhes, controles do vídeo que está tocando e ações.
         AnimatedVisibility(
-            visible = chromeVisible && dragY == 0f && !playing && playingVideo == null,
+            visible = chromeVisible && dragY == 0f && !playing,
             enter = fadeIn(),
             exit = fadeOut(),
             modifier = Modifier.align(Alignment.BottomCenter)
         ) {
             Column(modifier = Modifier.fillMaxWidth()) {
                 if (showInfo) InfoSheet(current)
+                if (video != null && video.mediaId == current.id) {
+                    VideoControls(video, Modifier.background(Color.Black.copy(alpha = 0.8f)))
+                }
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -338,6 +355,29 @@ fun PhotoViewer(
                 }
             }
         }
+    }
+}
+
+/** O vídeo tocando, por cima do quadro parado (que aparece até o primeiro quadro ficar pronto). */
+@Composable
+private fun PlayingVideo(video: VideoSession, media: MediaItem, onTap: () -> Unit) {
+    val tap by rememberUpdatedState(onTap)
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .semantics {
+                contentDescription = "Vídeo ${media.name}"
+                onClick(label = "Mostrar ou esconder os controles") { tap(); true }
+            }
+            .pointerInput(Unit) { detectTapGestures { tap() } }
+    ) {
+        AsyncImage(
+            model = media.uri,
+            contentDescription = null,
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.fillMaxSize()
+        )
+        VideoSurface(video, Modifier.fillMaxSize())
     }
 }
 

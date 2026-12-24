@@ -876,7 +876,7 @@ class ScreensTest {
         screen(style = tw)
         rule.mainClock.autoAdvance = false
         rule.onNodeWithContentDescription("Apresentação de slides").performClick()
-        rule.mainClock.advanceTimeBy(5000)          // 2,8 s de espera + animação da troca de página
+        rule.mainClock.advanceTimeBy(5000)          // cada slide fica 4,5 s: aqui já passou para o segundo
         rule.mainClock.autoAdvance = true
         rule.onRoot().performTouchInput { click(center) }   // pausa e mostra as barras
         rule.mainClock.advanceTimeBy(500)                   // o toque espera um instante (toque duplo é zoom)
@@ -1177,11 +1177,11 @@ class ScreensTest {
         settle()
         photo(1).performTouchInput { longClick() }
         settle()
-        photo(3).performClick()
+        photo(5).performClick()
         settle()
         rule.onNodeWithContentDescription("Favoritar selecionadas").performClick()
         settle()
-        assertTrue(world.favorites.containsAll(setOf(1L, 2L, 3L)))
+        assertTrue(world.favorites.containsAll(setOf(1L, 2L, 5L)))
         back()                                                  // volta aos álbuns
         rule.onNodeWithText("★ Favoritos(3)").assertExists()
         rule.onNodeWithText("★ Favoritos(3)").performClick()
@@ -1421,49 +1421,81 @@ class ScreensTest {
         rule.onNodeWithText("Nenhuma foto ou vídeo encontrado").assertExists()
     }
 
-    @Test
-    fun videoTocaDentroDoAppEVoltarPrimeiroParaOVideo() {
+    private fun withFakePlayer(block: (MutableList<FakePlayer>) -> Unit) {
         val original = VideoPlayers.create
         val players = mutableListOf<FakePlayer>()
         VideoPlayers.create = { FakePlayer().also { p -> players.add(p) } }
         try {
-            screen(viewer = 4L)                                  // a 4ª é um vídeo
-            rule.onNodeWithContentDescription("Reproduzir vídeo").performClick()
-            settle()
-            assertEquals(1, players.size)
-            assertTrue("começou a tocar", players[0].playWhenReady)
-            assertTrue("sem o botão de play por cima", !has("Reproduzir vídeo"))
-            assertTrue("barra de ações dá lugar aos controles", !hasText("Compartilhar"))
-            shot("70_video_no_app")
-            back()                                               // primeiro volta do vídeo para a foto
-            rule.onNodeWithContentDescription("Reproduzir vídeo").assertExists()
-            rule.onNodeWithText("Compartilhar").assertExists()
-            assertTrue("o reprodutor foi liberado", players[0].released)
-            back()
-            assertTrue("depois fecha o visualizador", !has("Detalhes da foto"))
+            block(players)
         } finally {
             VideoPlayers.create = original
         }
     }
 
     @Test
-    fun trocarDeFotoEncerraOVideo() {
-        val original = VideoPlayers.create
-        val players = mutableListOf<FakePlayer>()
-        VideoPlayers.create = { FakePlayer().also { p -> players.add(p) } }
-        try {
-            screen(viewer = 4L)
-            rule.onNodeWithContentDescription("Reproduzir vídeo").performClick()
-            settle()
-            rule.onRoot().performTouchInput {
-                swipe(Offset(width * 0.9f, height * 0.2f), Offset(width * 0.1f, height * 0.2f), durationMillis = 250)
-            }
-            settle()
-            rule.onNodeWithText("5 de 48", substring = true).assertExists()
-            assertTrue(players.single().released)
-        } finally {
-            VideoPlayers.create = original
+    fun videoTocaDentroDoAppEVoltarPrimeiroParaOVideo() = withFakePlayer { players ->
+        screen(viewer = 4L)                                  // a 4ª é um vídeo
+        rule.onNodeWithContentDescription("Reproduzir vídeo").performClick()
+        settle()
+        assertEquals(1, players.size)
+        assertTrue("começou a tocar", players[0].playWhenReady)
+        assertTrue("sem o botão grande por cima", !has("Reproduzir vídeo"))
+        rule.onNodeWithContentDescription("Posição do vídeo").assertExists()
+        rule.onNodeWithText("Compartilhar").assertExists()      // os botões continuam à mão
+        rule.onNodeWithContentDescription("Pausar vídeo").performClick()
+        settle()
+        assertTrue("pausou", !players[0].playWhenReady)
+        rule.onNodeWithContentDescription("Continuar vídeo").assertExists()
+        rule.onNodeWithContentDescription("Silenciar").performClick()
+        settle()
+        rule.onNodeWithContentDescription("Ativar som").assertExists()
+        // (Sem captura de tela aqui: o ambiente de teste não desenha a TextureView do vídeo.)
+        back()                                               // primeiro volta do vídeo para a foto
+        rule.onNodeWithContentDescription("Reproduzir vídeo").assertExists()
+        rule.onNodeWithText("Compartilhar").assertExists()
+        assertTrue("o reprodutor foi liberado", players[0].released)
+        back()
+        assertTrue("depois fecha o visualizador", !has("Detalhes da foto"))
+    }
+
+    @Test
+    fun tocandoAsBarrasSomemSozinhasEOToqueAsTrazDeVolta() = withFakePlayer { players ->
+        screen(viewer = 4L)
+        rule.mainClock.autoAdvance = false
+        rule.onNodeWithContentDescription("Reproduzir vídeo").performClick()
+        rule.mainClock.advanceTimeBy(1000)
+        rule.onNodeWithContentDescription("Pausar vídeo").assertExists()
+        rule.mainClock.advanceTimeBy(3500)
+        assertTrue("sumiram", !has("Pausar vídeo") && !hasText("Compartilhar"))
+        rule.mainClock.autoAdvance = true
+        rule.onNodeWithContentDescription("Vídeo IMG_2026_0004.jpg").performTouchInput { click(center) }
+        settle()
+        rule.onNodeWithContentDescription("Pausar vídeo").assertExists()
+        assertTrue("o toque não pausa nem para o vídeo", players.single().playWhenReady && !players.single().released)
+    }
+
+    @Test
+    fun deslizarSobreOVideoTrocaDeFotoEOEncerra() = withFakePlayer { players ->
+        screen(viewer = 4L)
+        rule.onNodeWithContentDescription("Reproduzir vídeo").performClick()
+        settle()
+        rule.onRoot().performTouchInput {
+            swipe(Offset(width * 0.9f, height * 0.5f), Offset(width * 0.1f, height * 0.5f), durationMillis = 250)
         }
+        settle()
+        rule.onNodeWithText("5 de 48", substring = true).assertExists()
+        assertTrue(players.single().released)
+    }
+
+    @Test
+    fun arrastarOVideoParaBaixoFechaOVisualizador() = withFakePlayer { players ->
+        screen(viewer = 4L)
+        rule.onNodeWithContentDescription("Reproduzir vídeo").performClick()
+        settle()
+        rule.onRoot().performTouchInput { swipeDown(startY = height * 0.3f, endY = height * 0.75f, durationMillis = 250) }
+        settle()
+        assertTrue(!has("Detalhes da foto"))
+        assertTrue(players.single().released)
     }
 
     @Test
@@ -1498,7 +1530,8 @@ class ScreensTest {
             setAttribute(android.media.ExifInterface.TAG_MODEL, "GT-I9300")
             setAttribute(android.media.ExifInterface.TAG_F_NUMBER, "2.6")
             setAttribute(android.media.ExifInterface.TAG_EXPOSURE_TIME, "0.008")
-            setAttribute("PhotographicSensitivity", "80")
+            @Suppress("DEPRECATION")
+            setAttribute(android.media.ExifInterface.TAG_ISO_SPEED_RATINGS, "80")
             setAttribute(android.media.ExifInterface.TAG_FOCAL_LENGTH, "37/10")
             saveAttributes()
         }
@@ -1530,8 +1563,10 @@ class ScreensTest {
     fun aMiniaturaCresceAteATelaCheiaEVolta() {
         enableMotion()
         screen(columns = 3)
+        shot("73a_antes_de_tocar")                 // desenha as miniaturas, como numa tela de verdade
         rule.mainClock.autoAdvance = false
         photo(8).performClick()
+        rule.waitForIdle()
         rule.mainClock.advanceTimeBy(HERO_MILLIS / 2L)
         frame("73_transicao_abrindo")
         rule.mainClock.autoAdvance = true
@@ -1539,6 +1574,7 @@ class ScreensTest {
         rule.onNodeWithContentDescription("Detalhes da foto").assertExists()
         rule.mainClock.autoAdvance = false
         rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        rule.waitForIdle()
         rule.mainClock.advanceTimeBy(HERO_MILLIS / 2L)
         frame("74_transicao_fechando")
         rule.mainClock.autoAdvance = true
@@ -1560,6 +1596,7 @@ class ScreensTest {
         rule.mainClock.advanceTimeBy(HERO_MILLIS.toLong() * 2)
         rule.onNodeWithContentDescription("Detalhes da foto").assertExists()
         rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        rule.waitForIdle()
         rule.mainClock.advanceTimeBy(HERO_MILLIS * 3L / 4L)
         frame("76_transicao_de_volta_para_a_espiral")
         rule.mainClock.advanceTimeBy(HERO_MILLIS.toLong() * 2)
@@ -1571,8 +1608,12 @@ class ScreensTest {
         screen()
         rule.mainClock.autoAdvance = false
         photo(8).performClick()
-        rule.mainClock.advanceTimeBy(32)
+        rule.waitForIdle()
+        rule.mainClock.advanceTimeBy(100)
         rule.onNodeWithContentDescription("Detalhes da foto").assertExists()
+        // Acima da foto, o preto do visualizador (no meio de uma transição ainda se veriam as miniaturas).
+        val pixel = frame("77_abre_direto").getPixel(390, 300)
+        assertTrue("fundo preto", AColor.red(pixel) < 12 && AColor.green(pixel) < 12 && AColor.blue(pixel) < 12)
         rule.mainClock.autoAdvance = true
     }
 }

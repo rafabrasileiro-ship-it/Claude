@@ -86,6 +86,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -292,6 +293,8 @@ fun GalleryScreen(
     ) {
     Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(
+            // Coberta pelo visualizador ou pela lixeira, a galeria não é oferecida ao leitor de tela.
+            modifier = if (viewerIndex >= 0 || trashOpen) Modifier.clearAndSetSemantics { } else Modifier,
             containerColor = Color.Black,
             contentWindowInsets = stableSystemBars,
             topBar = {

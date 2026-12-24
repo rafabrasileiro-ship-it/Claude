@@ -33,6 +33,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
@@ -59,6 +60,7 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlin.math.min
 import kotlin.math.roundToInt
+import kotlin.math.sqrt
 
 // ==========================================
 // GLOBO DE FOTOS
@@ -294,6 +296,22 @@ internal fun GlobeGallery(
                 val selected = selection?.ids.orEmpty()
                 val n = GLOBE_SUBDIVISIONS
                 val vertexCount = (n + 1) * (n + 1)
+
+                // Uma "atmosfera" no contorno: dá forma de planeta ao globo, mesmo com poucas fotos.
+                val camera = spec.cameraRadii
+                val rim = spec.radius * camera / sqrt(camera * camera - 1f) * unit      // contorno projetado
+                val center = Offset(size.width / 2f, size.height * spec.anchorY)
+                drawCircle(
+                    brush = Brush.radialGradient(
+                        0.55f to Color.Transparent,
+                        0.74f to Color(0x144C8DFF),
+                        0.835f to Color(0x4D5B9BFF),
+                        1f to Color.Transparent,
+                        center = center, radius = rim * 1.2f
+                    ),
+                    radius = rim * 1.2f, center = center
+                )
+
                 drawIntoCanvas { canvas ->
                     val nc = canvas.nativeCanvas
                     val texs = FloatArray(2 * vertexCount)
