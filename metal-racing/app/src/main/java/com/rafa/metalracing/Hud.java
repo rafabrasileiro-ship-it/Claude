@@ -175,7 +175,7 @@ final class Hud {
         u.mid("Direção", x, y + h * .5f, 13f, Ui.TXT, L, u.semi, lw); if ((k = u.seg(CT, save.control, x + lw, y, w - lw, h)) >= 0) { save.control = k; g.tiltBase = g.tilt; save.save(); } y += h + gap;
         u.mid("Câmera", x, y + h * .5f, 13f, Ui.TXT, L, u.semi, lw); if ((k = u.seg(GameView.CAM, save.cam, x + lw, y, w - lw, h)) >= 0) { save.cam = k; save.save(); } y += h + gap; float hw = (w - gap) * .5f;
         if (u.btn(save.voice ? "LOCUTOR LIGADO" : "LOCUTOR DESLIGADO", Icon.VOICE, x, y, hw, h, Ui.DARK)) { save.voice = !save.voice; g.ann.voiceOn = save.voice; save.save(); } if (u.btn("REPOSICIONAR BOTÕES", Icon.MOVE, x + hw + gap, y, hw, h, Ui.DARK)) { g.editLayout = true; g.dragCtl = -1; } y += h + gap;
-        if (u.btn(g.race.battle ? "ABANDONAR BATALHA" : "ABANDONAR CORRIDA", Icon.EXIT, x, y, w, h, Ui.DANGER)) g.ask(g.race.battle ? "ABANDONAR A BATALHA?" : "ABANDONAR A CORRIDA?", g.mode == 0 ? "Você volta para a campanha e pode largar de novo." : "Você sai da pista.", "ABANDONAR", () -> { g.paused = false; g.quitRace(); }); u.pop();
+        if (u.btn(g.race.battle ? "ABANDONAR BATALHA" : "ABANDONAR CORRIDA", Icon.EXIT, x, y, w, h, Ui.DANGER)) g.ask(g.race.battle ? "ABANDONAR A BATALHA?" : "ABANDONAR A CORRIDA?", g.mode == 0 ? "Você volta para a campanha e pode largar de novo." : g.race.battle ? "Você sai do globo sem receber prêmio." : "Você sai da pista.", "ABANDONAR", () -> { g.paused = false; g.quitRace(); }); u.pop();
     }
     private static final String[] CT = {"BOTÕES", "JOYSTICK", "INCLINAR"};
     /** Os botões aparecem onde estão e podem ser arrastados. */
