@@ -1,4 +1,4 @@
-# Os cinco estádios do Autobol. Gera src/main/assets/modelos/estadio_<id>.glb
+# Os cinco estádios do Autobol. Gera src/main/assets/modelos/estadio_<id>.json
 #   python arte/estadios.py coliseu [maracana ...] [--rapido]
 #
 # Cada estádio sai com: a construção (uma peça só, com cor e luz do sol/céu por vértice), as placas (textura colorida),
@@ -114,7 +114,7 @@ class Obra:
         ex = dict(luz_max=LUZ_MAX, uv=GlbEstadio.UV, sol=None if not sol else dict(dir=[float(x) for x in Vector(sol['dir']).normalized()],
                   cor=[float(x) for x in _lin(sol['cor']) * sol['forca'] * forca_luz]), **self.extras)
         os.makedirs(os.path.join(RAIZ, 'modelos'), exist_ok=True)
-        arq = os.path.join(RAIZ, 'modelos', f'estadio_{self.id}.glb')
+        arq = os.path.join(RAIZ, 'modelos', f'estadio_{self.id}.json')
         g.grava(arq, ex)
         print(f'{self.id}: {nv} vertices, {nt} triangulos, {len(L)} torcedores, {os.path.getsize(arq) // 1024} KB, {time.time() - t0:.0f}s', flush=True)
 

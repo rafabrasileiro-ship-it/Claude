@@ -1,6 +1,6 @@
 // Carros em 3D: material por vértice, rodas, canhão que recua, chama da turbina.
 import * as THREE from './lib/three.module.min.js';
-import { malhaDe } from './glb.js';
+import { malhaDe } from './modelo.js';
 
 /**
  * Material dos carros. Cada vértice traz a própria cor (sRGB), sombra de contato, metal, rugosidade, brilho e se é pintura do time:

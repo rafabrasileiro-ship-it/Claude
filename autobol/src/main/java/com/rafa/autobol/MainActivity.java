@@ -45,7 +45,6 @@ public class MainActivity extends Activity {
         TIPOS.put("webp", "image/webp");
         TIPOS.put("mp3", "audio/mpeg");
         TIPOS.put("woff2", "font/woff2");
-        TIPOS.put("glb", "model/gltf-binary");
     }
 
     private WebView web;

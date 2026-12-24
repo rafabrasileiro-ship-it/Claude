@@ -1,4 +1,4 @@
-# Kit de modelagem do Autobol: formas básicas, chapas por "linhas-guia", sombra de contato e exportação GLB.
+# Kit de modelagem do Autobol: formas básicas, chapas por "linhas-guia", sombra de contato e exportação.
 # Roda com o Blender como módulo do Python:  pip install bpy numpy  →  python arte/carros.py
 #
 # Todas as medidas são nas coordenadas do jogo: x para o lado, y para cima, z para a frente do carro (metros).
@@ -12,6 +12,8 @@ import bmesh
 import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
+
+from empacota import empacota
 
 PI = math.pi
 
@@ -467,7 +469,7 @@ def oclusao(d, obstaculos, raios=72, alcance=1.6, chao=True, forca=1.0, semente=
 
 
 class Glb:
-    """Escreve um .glb com vetores compactos (KHR_mesh_quantization)."""
+    """Junta as peças de um modelo com vetores compactos (KHR_mesh_quantization). Grava .json para o jogo ou .glb para abrir em outros programas."""
 
     def __init__(self):
         self.bin = bytearray(); self.bv = []; self.acc = []; self.meshes = []; self.nodes = []
@@ -526,6 +528,9 @@ class Glb:
              'extensionsUsed': ['KHR_mesh_quantization'], 'extensionsRequired': ['KHR_mesh_quantization']}
         if extras:
             g['scenes'][0]['extras'] = extras
+        if arq.endswith('.json'):
+            open(arq, 'w').write(empacota(g, bytes(self.bin)))
+            return
         j = json.dumps(g, separators=(',', ':')).encode()
         j += b' ' * (-len(j) % 4)
         b = bytes(self.bin) + b'\0' * (-len(self.bin) % 4)

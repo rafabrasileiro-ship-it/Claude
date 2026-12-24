@@ -1,6 +1,6 @@
 // Estádio em 3D: construção com luz pronta, chão com linhas e sombra dos carros, céu, placas, redes, placar e reflexos.
 import * as THREE from './lib/three.module.min.js';
-import { carregaGlb, limpa } from './glb.js';
+import { carregaModelo, limpa } from './modelo.js';
 import { GOL } from './dados.js';
 import { VISUAL } from './visual.js';
 
@@ -257,12 +257,12 @@ function criaPlacar(vis, lugares) {
 export async function carregaEstadio(est, renderer, { cores = ['#1559e8', '#e5281c'], avanca = () => {} } = {}) {
   const vis = VISUAL[est.id], id = est.id, cena = new THREE.Scene();
   let feitos = 0; const conta = p => p.then(r => { avanca(++feitos / 5); return r; });
-  const [glb, det, piso, placas, foto] = await Promise.all([
-    conta(carregaGlb(`modelos/estadio_${id}.glb`)), conta(textura(`tex/det_${id}.jpg`, { repete: true, dados: true })),
+  const [modelo, det, piso, placas, foto] = await Promise.all([
+    conta(carregaModelo(`modelos/estadio_${id}.json`)), conta(textura(`tex/det_${id}.jpg`, { repete: true, dados: true })),
     conta(textura(`tex/piso_${id}.jpg`, { repete: true, dados: true, aniso: 8 })), conta(textura(`tex/placas_${id}.jpg`, { aniso: 8 })),
     conta(vis.ceu.tipo === 'foto' || vis.ceu.tipo === 'lua' ? textura(`tex/ceu_${id}.jpg`) : Promise.resolve(null))]);
   if (foto) foto.wrapS = THREE.RepeatWrapping;
-  const ex = glb.extras, solD = new V3(...(ex.sol ? ex.sol.dir : [0.2, 1, 0.3])).normalize(), solC = ex.sol ? new THREE.Color(...ex.sol.cor) : new THREE.Color(0, 0, 0);
+  const ex = modelo.extras, solD = new V3(...(ex.sol ? ex.sol.dir : [0.2, 1, 0.3])).normalize(), solC = ex.sol ? new THREE.Color(...ex.sol.cor) : new THREE.Color(0, 0, 0);
   const cubo = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
   const preto = new THREE.CubeTexture(Array(6).fill(Object.assign(document.createElement('canvas'), { width: 1, height: 1 }))); preto.needsUpdate = true;
   const u = {
@@ -271,10 +271,10 @@ export async function carregaEstadio(est, renderer, { cores = ['#1559e8', '#e528
     uPlacas: { value: placas }, uPiso: { value: piso }, uSolD: { value: solD }, uSolC: { value: new V3(solC.r, solC.g, solC.b) },
     uTime0: { value: C(cores[0]) }, uTime1: { value: C(cores[1]) },
   };
-  const poe = (nome, mat) => { const p = glb.pecas[nome]; if (!p) return null; const m = new THREE.Mesh(p.geo, mat); m.position.copy(p.pos); m.scale.setScalar(p.esc); m.matrixAutoUpdate = false; m.updateMatrix(); cena.add(m); return m; };
+  const poe = (nome, mat) => { const p = modelo.pecas[nome]; if (!p) return null; const m = new THREE.Mesh(p.geo, mat); m.position.copy(p.pos); m.scale.setScalar(p.esc); m.matrixAutoUpdate = false; m.updateMatrix(); cena.add(m); return m; };
   const mf = materialFixo(u); poe('fixo', mf); poe('longe', mf); poe('placas', materialPlacas(u, vis.placasLuz || 0));
   const ceu = criaCeu(vis, u, foto); cena.add(ceu);
-  const lc = glb.pecas.luz_chao, a = lc.geo.attributes.cor, mapa = { dados: a.array, ...lc.extras };
+  const lc = modelo.pecas.luz_chao, a = lc.geo.attributes.cor, mapa = { dados: a.array, ...lc.extras };
   const chao = new THREE.Mesh(new THREE.PlaneGeometry(-2 * mapa.x0, -2 * mapa.z0).rotateX(-Math.PI / 2), materialChao(est, vis, u, mapa));
   chao.receiveShadow = true; cena.add(chao);
   // sol dos carros, com sombra só em volta do lance
@@ -294,7 +294,7 @@ export async function carregaEstadio(est, renderer, { cores = ['#1559e8', '#e528
 
   const eixoX = new V3(), eixoY = new V3(), alvo = new V3(); let meia = 0;
   return {
-    id, est, vis, cena, u, glb, sol, solD, chao, ceu, redes, traves, placar: placar.userData.mostra, tochas: ex.tochas || [],
+    id, est, vis, cena, u, modelo, sol, solD, chao, ceu, redes, traves, placar: placar.userData.mostra, tochas: ex.tochas || [],
     /** Quanto de sol chega num ponto do chão (0 a 1) e a luz do ambiente ali. */
     luzEm(x, z, r) {
       const i = Math.min(mapa.w - 1, Math.max(0, Math.round((x - mapa.x0) / (-2 * mapa.x0) * (mapa.w - 1)))), j = Math.min(mapa.h - 1, Math.max(0, Math.round((z - mapa.z0) / (-2 * mapa.z0) * (mapa.h - 1))));

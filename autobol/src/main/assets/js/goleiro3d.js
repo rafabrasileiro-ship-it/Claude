@@ -1,6 +1,6 @@
 // Goleiros: bonecos de partes soltas (tronco, braços, pernas) mexidos por conta, sem esqueleto.
 import * as THREE from './lib/three.module.min.js';
-import { malhaDe } from './glb.js';
+import { malhaDe } from './modelo.js';
 import { materialCarro } from './carro3d.js';
 
 const mix = (a, b, t) => a + (b - a) * t;

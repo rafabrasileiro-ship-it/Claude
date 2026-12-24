@@ -1,6 +1,6 @@
 // Motor de desenho: tela, qualidade que se ajusta sozinha ao aparelho e troca de estádio.
 import * as THREE from './lib/three.module.min.js';
-import { carregaGlb } from './glb.js';
+import { carregaModelo } from './modelo.js';
 import { carregaEstadio } from './estadio3d.js';
 import { criaTorcida } from './torcida.js';
 import { estadioDe } from './dados.js';
@@ -20,7 +20,7 @@ export class Motor {
 
   inicial() { const q = this.prefs.qualidade; return q === 'alta' ? 0 : q === 'leve' ? 4 : Math.min(5, Math.max(movel ? 1 : 0, (this.prefs.nivel || 0) - 1)); }      // a cada abertura tenta um nível acima do que ficou da última vez
   get leve() { return this.nivel >= 3; }
-  async modelos() { const [carros, goleiros] = await Promise.all([carregaGlb('modelos/carros.glb'), carregaGlb('modelos/goleiros.glb')]); return { carros, goleiros }; }
+  async modelos() { const [carros, goleiros] = await Promise.all([carregaModelo('modelos/carros.json'), carregaModelo('modelos/goleiros.json')]); return { carros, goleiros }; }
 
   /** Carrega um estádio (joga fora o anterior). avanca(0 a 1) informa o progresso. */
   async estadio(id, cores, avanca = () => {}) {
@@ -28,7 +28,7 @@ export class Motor {
     const velho = this.E; this.E = null; if (velho) { velho.texTorcida.dispose(); velho.descarta(); }
     const [E, tex] = await Promise.all([carregaEstadio(estadioDe(id), this.r, { cores, avanca }), new THREE.TextureLoader().loadAsync(`tex/torcida_${id === 'coliseu' ? 'romanos' : { maracana: 'brasil', toquio: 'toquio', antartida: 'pinguins', lua: 'lua' }[id]}.png`)]);
     tex.colorSpace = THREE.NoColorSpace; tex.anisotropy = 2; E.texTorcida = tex;
-    if (E.glb.pecas.torcida) { E.torcida = criaTorcida(E.glb.pecas.torcida, tex, E.vis.torcida, E.u); E.cena.add(E.torcida); }
+    if (E.modelo.pecas.torcida) { E.torcida = criaTorcida(E.modelo.pecas.torcida, tex, E.vis.torcida, E.u); E.cena.add(E.torcida); }
     this.E = E; this.aplica(); this.zera(); return E;
   }
 

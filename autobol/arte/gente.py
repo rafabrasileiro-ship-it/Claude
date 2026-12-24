@@ -1,4 +1,4 @@
-# Gente do Autobol: figurinhas da torcida (atlas de recortes) e os cinco goleiros gigantes (goleiros.glb).
+# Gente do Autobol: figurinhas da torcida (atlas de recortes) e os cinco goleiros gigantes (goleiros.json).
 #   python arte/gente.py torcida | goleiros
 #
 # Torcida: cada recorte guarda vermelho = claro/escuro, verde = roupa que muda de cor, azul = pele. O jogo pinta na hora.
@@ -365,7 +365,7 @@ def goleiros():
             a, b = g.peca(nome + '_' + k, d); nv += a; nt += b
         meta[nome] = dict(ombro=[ox * TAM, oy * TAM], quadril=[qx * TAM, qy * TAM])
         print(f'{nome}: {nv} vertices, {nt} triangulos, {time.time() - t0:.1f}s', flush=True)
-    arq = os.path.join(RAIZ, 'modelos', 'goleiros.glb'); g.grava(arq, meta); print(os.path.getsize(arq) // 1024, 'KB')
+    arq = os.path.join(RAIZ, 'modelos', 'goleiros.json'); g.grava(arq, meta); print(os.path.getsize(arq) // 1024, 'KB')
 
 
 import time  # noqa: E402

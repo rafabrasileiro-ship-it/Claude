@@ -1,24 +1,50 @@
-// Leitor mínimo de .glb: só o que os scripts de arte/ escrevem (peças com vetores compactos, sem animação).
+// Leitor dos modelos 3D em .json escritos pelos scripts de arte/ (o formato está explicado em arte/empacota.py).
 import * as THREE from './lib/three.module.min.js';
 
 const TIPOS = { 5120: Int8Array, 5121: Uint8Array, 5122: Int16Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array };
 const ITENS = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 };
 const NOMES = { POSITION: 'position', NORMAL: 'normal', COLOR_0: 'cor', _PBR: 'pbr', _MAT: 'mat', _DET: 'det', TEXCOORD_0: 'uv' };
 
-export async function carregaGlb(url) {
+export async function carregaModelo(url) {
   const resp = await fetch(url);
   if (!resp.ok) throw new Error(url + ': ' + resp.status);
-  return leGlb(await resp.arrayBuffer());
+  return leModelo(await resp.json());
+}
+
+function deBase64(t) {
+  if (Uint8Array.fromBase64) return Uint8Array.fromBase64(t);
+  const s = atob(t), n = s.length, b = new Uint8Array(n);
+  for (let i = 0; i < n; i++) b[i] = s.charCodeAt(i);
+  return b;
+}
+
+/** Desfaz a arrumação dos vetores: cada um vem separado por byte e só com a diferença para o vizinho. */
+export function vetores(g) {
+  const cru = deBase64(g.dados), buf = new ArrayBuffer(g.buffers[0].byteLength), fora = new Uint8Array(buf); let p = 0;
+  for (const a of g.accessors) {
+    const v = g.bufferViews[a.bufferView], T = TIPOS[a.componentType], s = v.byteStride || T.BYTES_PER_ELEMENT * ITENS[a.type], n = v.byteLength / s, o = v.byteOffset;
+    if (v.target === 34963) {                                    // lista de índices
+      const idx = new T(buf, o, n); let x = 0;
+      for (let i = 0; i < n; i++) {
+        let z = cru[p + i] | cru[p + n + i] << 8; if (s === 4) z |= cru[p + 2 * n + i] << 16 | cru[p + 3 * n + i] << 24;
+        x += (z >>> 1) ^ -(z & 1); idx[i] = x;
+      }
+    } else for (let k = 0; k < s; k++) {
+      let x = 0; const e = p + k * n;
+      for (let i = 0, q = o + k; i < n; i++, q += s) { x = (x + cru[e + i]) & 255; fora[q] = x; }
+    }
+    p += n * s;
+  }
+  return buf;
 }
 
 /** Devolve { pecas: { nome: { geo, pos, esc, extras } }, extras }. */
-export function leGlb(buf) {
-  const dv = new DataView(buf), nj = dv.getUint32(12, true);
-  const g = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, nj))), base = 28 + nj;
+export function leModelo(g) {
+  const buf = vetores(g);
   const atrib = i => {
     const a = g.accessors[i], bv = g.bufferViews[a.bufferView], T = TIPOS[a.componentType];
     const itens = bv.byteStride ? bv.byteStride / T.BYTES_PER_ELEMENT : ITENS[a.type];
-    return new THREE.BufferAttribute(new T(buf, base + bv.byteOffset, a.count * itens), itens, !!a.normalized);
+    return new THREE.BufferAttribute(new T(buf, bv.byteOffset, a.count * itens), itens, !!a.normalized);
   };
   const pecas = {};
   for (const no of g.nodes) {

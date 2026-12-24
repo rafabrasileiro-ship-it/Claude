@@ -1,4 +1,4 @@
-# Os carros do Autobol. Gera src/main/assets/modelos/carros.glb
+# Os carros do Autobol. Gera src/main/assets/modelos/carros.json
 #   python arte/carros.py [id do carro ...]
 #
 # Cada carro é uma peça só (cor, metal, rugosidade e brilho vão nos vértices), mais as rodas e as partes que se mexem.
@@ -10,7 +10,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import *  # noqa
 
-SAIDA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'main', 'assets', 'modelos', 'carros.glb')
+SAIDA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'main', 'assets', 'modelos', 'carros.json')
 
 #              cor        metal rug  brilho time
 material('pintura', '#ffffff', 0.25, 0.30, 0, 1)
@@ -499,7 +499,7 @@ def main():
         meta[nome] = info
         print(f'{nome}: {nv} vertices, {nt} triangulos, {time.time() - t0:.1f}s', flush=True)
     os.makedirs(os.path.dirname(SAIDA), exist_ok=True)
-    arq = SAIDA if len(quais) == len(CARROS) else os.environ.get('SAIDA', '/tmp/carros_parcial.glb')
+    arq = SAIDA if len(quais) == len(CARROS) else os.environ.get('SAIDA', '/tmp/carros_parcial.json')
     g.grava(arq, meta)
     print(arq, os.path.getsize(arq) // 1024, 'KB')
 

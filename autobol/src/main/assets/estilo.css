@@ -11,7 +11,7 @@
   --u: clamp(13px, 1.1vmin + 9.5px, 21px);                /* tamanho base: cresce devagar com a tela */
 }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-html, body { height: 100%; overflow: hidden; background: var(--tinta); overscroll-behavior: none; }
+html, body { height: 100%; overflow: hidden; background: var(--tinta); overscroll-behavior: none; } body, .tela { overflow: hidden; overflow: clip; }   /* clip: nem o foco num botão consegue rolar a tela */
 body { position: fixed; inset: 0; color: var(--tinta); font: 600 var(--u)/1.25 'Barlow Condensed', 'Arial Narrow', sans-serif; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; }
 :focus-visible { outline: 3px solid var(--chama); outline-offset: 2px; }
@@ -59,6 +59,8 @@ body[data-tela=""] #hud, body[data-tela=""] #toque, body[data-tela="pausa"] #hud
 .dica.ver { transform: translate(-50%, 0); opacity: 1; }
 #pausar { position: absolute; top: var(--c); right: var(--d); width: calc(var(--u) * 2.9); height: calc(var(--u) * 2.9); min-width: 44px; min-height: 44px; background: var(--papel); display: none; place-items: center; }
 #pausar svg { width: 60%; } body[data-tela=""] #pausar { display: grid; }
+#cheia { position: absolute; z-index: 20; top: var(--c); right: var(--d); width: 48px; height: 48px; background: var(--papel); display: none; place-items: center; } #cheia svg { width: 58%; } body.sai-cheia #cheia svg { transform: scale(-1); }
+body.pode-cheia[data-tela="titulo"] #cheia, body.pode-cheia[data-tela="pausa"] #cheia { display: grid; }
 #replay { position: absolute; left: 50%; bottom: calc(var(--b) + 6px); transform: translateX(-50%) skewX(-8deg); padding: .15em .7em; background: var(--rubro); color: #fff; font: italic 800 calc(var(--u) * 1.5)/1.2 'Barlow Condensed', sans-serif; display: none; pointer-events: none; }
 #replay small { font-weight: 800; font-size: .66em; margin-left: .5em; } body.replay #replay { display: block; }
 body.replay #toque, body.replay .mapa, body.cena #toque, body.cena .mapa { opacity: 0 !important; }
@@ -119,7 +121,7 @@ h2 { font: 400 calc(var(--u) * 1.95)/1.05 'Shrikhand', sans-serif; }
 /* o texto acompanha a borda inclinada da placa */
 .ficha .esp { margin-left: 6.4vh; } .ficha h3 { margin-left: 5.4vh; } .ficha .frase { margin-left: 4vh; } .ficha .notas { margin-left: 2vh; }
 
-.tiras { position: absolute; left: 0; right: 0; top: 0; bottom: calc(var(--b) + var(--u) * 5.6); display: flex; gap: 0; background: var(--papel); overflow: hidden; padding: 0; margin: 0 -7vh; }
+.tiras { position: absolute; left: 0; right: 0; top: 0; bottom: calc(var(--b) + var(--u) * 5.6); display: flex; gap: 0; background: var(--papel); overflow: hidden; overflow: clip; padding: 0; margin: 0 -7vh; }
 .tira { position: relative; flex: 1; clip-path: polygon(10vh 0, 100% 0, calc(100% - 10vh) 100%, 0 100%); margin: 0 -4.75vh; transition: flex .35s cubic-bezier(.2, .9, .3, 1); background: var(--foto) center / cover; min-width: 0; text-align: left; }
 .tira.sim { flex: 3.1; } .tira::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#14171c00 45%, #14171ce0); } .tira:not(.sim)::before { content: ''; position: absolute; inset: 0; background: #14171c55; }
 .tira span { position: absolute; z-index: 1; left: 3.2vh; right: 11vh; bottom: .9em; color: #fff; display: grid; } .tira b { font: 400 calc(var(--u) * 1.35)/1.05 'Shrikhand', sans-serif; } .tira.sim b { font-size: calc(var(--u) * 2.6); } .tira i { font-weight: 700; font-style: normal; font-size: 1.1em; } .tira em { display: none; font-style: normal; font-size: 1.12em; } .tira.sim em { display: block; }

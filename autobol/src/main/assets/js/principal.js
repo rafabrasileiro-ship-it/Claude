@@ -77,6 +77,25 @@ function quadro(agora) {
 
 function tamanho() { motor.tela(); camera.tela(innerWidth, innerHeight); ctl.descansa(); hud.mapa && jogo.p && hud.mede(); }
 
+/** Botão de tela cheia: só aparece onde o navegador deixa. No aplicativo o jogo já ocupa a tela toda. */
+function telaCheia() {
+  if (!document.fullscreenEnabled || location.hostname === 'appassets.androidplatform.net') return;
+  const b = $('#cheia'), marca = () => { const s = !!document.fullscreenElement; corpo.classList.toggle('sai-cheia', s); b.setAttribute('aria-label', s ? 'Sair da tela cheia' : 'Tela cheia'); };
+  corpo.classList.add('pode-cheia'); document.addEventListener('fullscreenchange', marca);
+  b.addEventListener('click', () => { const r = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen({ navigationUI: 'hide' }); if (r) r.catch(() => corpo.classList.remove('pode-cheia')); });
+}
+
+/** Na página publicada, uma versão nova recarrega o jogo: a partida em andamento volta pausada, com o mesmo placar e tempo. */
+function retoma() {
+  const h = window.claude && window.claude.hot; if (!h || !h.snapshot) return;
+  h.snapshot(() => { const p = jogo.p; return ultima && p && !jogo.fundo && p.fase !== 'fim' ? { ultima, copa, placar: [...p.placar], tempo: p.tempo, ouro: p.ouro } : {}; });
+  const volta = async d => {
+    if (!d || !d.ultima || telas.atual !== 'titulo') return; copa = !!d.copa && !!prefs.copa; await partida(d.ultima.cfg, d.ultima.est);
+    const p = jogo.p; if (p && !jogo.fundo) { p.placar = [...d.placar]; p.tempo = d.tempo; p.ouro = !!d.ouro; jogo.pausa(); }
+  };
+  if (h.ready) h.ready(volta); else volta(h.data);
+}
+
 async function comeca() {
   try {
     progresso(0.04); motor = new Motor($('#cena'), prefs); camera = new Camera(); ctl = new Controles($('#toque')); hud = new Hud($('#hud')); som = new Som(prefs); ctl.vibra = prefs.vibra; corpo.classList.toggle('canhoto', prefs.canhoto); corpo.classList.toggle('teclado', !ctl.tocou);
@@ -90,7 +109,7 @@ async function comeca() {
     addEventListener('visibilitychange', () => { if (document.hidden) { jogo.pausa(); som.dorme(true); } else som.dorme(false); }); addEventListener('contextmenu', e => e.preventDefault());
     window.autobol = { som, voltar() { if (!telas.atual) { jogo.pausa(); return true; } if (telas.atual === 'titulo') return false; if (telas.atual === 'pausa') acoes.continua(); else if (telas.atual === 'resultado') titulo(); else telas.volta(); return true; }, pausar() { jogo.pausa(); som.dorme(true); }, acordar() { som.dorme(false); }, jogo, motor, camera, telas, prefs, acoes, ctl };
     if (url.has('jogar')) await partida({ meu: url.get('carro') || prefs.carro, modo: +(url.get('modo') || 1), dif: +(url.get('dif') || 1), tempo: +(url.get('tempo') || 120), rival: url.get('rival'), nomes: ['VOCÊ', motor.E.est.time] }, inicial); else titulo();
-    progresso(1); requestAnimationFrame(quadro); pronto(); window.pronto = true;
+    progresso(1); requestAnimationFrame(quadro); pronto(); window.pronto = true; telaCheia(); retoma();
   } catch (e) { falha(e); }
 }
 comeca();
