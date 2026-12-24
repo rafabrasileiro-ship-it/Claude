@@ -391,7 +391,7 @@ final class Screens {
         save.sync(); final int cat = g.benchCat, ci = save.lo.chassis; final Catalog.Part[] ps = Catalog.PARTS[cat]; final boolean tires = cat == Catalog.TIRES; int cur = save.partLvl[ci][cat], next = tires ? g.tirePick != cur ? g.tirePick : -1 : cur + 1 < ps.length ? cur + 1 : -1;
         float W = u.W, H = u.H, pw = Math.max(218f, Math.min(268f, W * .355f)), px = W - pw, bh = Math.max(38f, Math.min(46f, H * .135f)), fw = u.R0 - u.L0; Garage k = g.motor.gar; boolean three = !g.motor.dead && k != null; Bench b = three ? k.bench : null;
         if (three) { k.show = same(save.lo); b.wantX = ((px + 6f) * .46f - u.L0) / fw; b.wantB = ((px + 6f) * .82f - u.L0) / fw; b.wantY = .55f; b.zoom = Math.min(2.2f, g.carZoom); b.hold = g.turning(); b.ask(view, cat, next); } else car(save.lo, (px * .5f - u.L0) / fw, .58f, 1f, .75f, true, NONE);
-        final boolean busy = three && b.busy(); if (busy && u.hit("PULAR", 0f, 40f, px - 4f, H - 88f)) b.skip();
+        final boolean due = three && b.due(cat, cur), busy = due || three && b.busy(); if (busy && u.hit("PULAR", 0f, 40f, px - 4f, H - 88f)) b.skip();
         u.shade(px - 60f, u.T0, u.R0 - px + 60f, u.B0 - u.T0, true, 0x00060709, 0xDC060709); u.shade(u.L0, H - 70f, px - u.L0, u.B0 - H + 70f, false, 0x00060709, 0xC0060709);
         if (three && !busy) { u.push(0f, 0f, .1f); pin(b.tagA, "ATUAL", ps[cur].name, 0xFFC9D0D9, -26f, 40f, px); if (next >= 0) pin(b.tagB, tires ? "ESCOLHIDO" : "PRÓXIMO", ps[next].name, Ui.AMBER, 0f, cat == Catalog.AERO && next == 1 ? -62f : 26f, px + 30f); u.pop(); }
         if (u.top(Catalog.PART_CAT[cat].toUpperCase(), save.lo.ch().name, true)) { g.closeBench(); return; }
@@ -402,7 +402,7 @@ final class Screens {
             if (c != Catalog.TIRES) { float pw1 = (cs - 12f) / n; for (int q = 0; q < n; q++) u.rect(x + 6f + q * pw1, cy + cs - 7f, pw1 - 1.5f, 3f, q <= lv ? Ui.AMBER : 0x40FFFFFF); } else u.rect(x + 6f, cy + cs - 7f, cs - 12f, 3f, lv > 0 ? Ui.AMBER : 0x40FFFFFF); }
         u.pop();
         // painel
-        float py = 40f, ph = H - py - bh - 7f, x = px + 12f, iw = pw - 24f, y = py, by = H - bh; int from = busy ? b.leaving() : cur, to = busy ? b.coming() : next; u.push(30f, 0f, .02f); u.panel(px, py, pw, ph);
+        float py = 40f, ph = H - py - bh - 7f, x = px + 12f, iw = pw - 24f, y = py, by = H - bh; int from = busy ? b.leaving() : cur, to = due ? cur : busy ? b.coming() : next; u.push(30f, 0f, .02f); u.panel(px, py, pw, ph);
         if (tires) {
             float gh = 3 * 13f + 6f, ih = Math.max(22f, Math.min(33f, (ph - gh - 14f) / 5f - 4f)); y += 9f; int pick = busy ? to : g.tirePick;
             for (int i = 0; i < 5; i++) { boolean own = (save.tireOwn[ci] & 1 << i) != 0, on = i == cur, sel = i == pick; float yy = y + i * (ih + 4f); if (u.hit(ps[i].name, px + 8f, yy, pw - 16f, ih) && !busy) g.tirePick = i;

@@ -38,12 +38,14 @@ final class Bench implements Stage.Extra {
     void leave() { asked = false; }
     /** A troca está acontecendo. */
     boolean busy() { return on && t >= 0f && t < END[cat]; }
+    /** A peça c acabou de ser comprada no nível l e a troca começa no próximo quadro. */
+    boolean due(int c, int l) { return on && cat == c && t < 0f && veil > .5f && shown != l; }
     boolean shown() { return on && veil > .5f; }
     /** Pula para o fim da troca. */
     void skip() { if (busy()) { if (t < FIT[cat]) { last = t = FIT[cat] - .001f; rb.live = false; } else t = END[cat]; } }
     void drag(float dx) { off = Math.max(-.6f, Math.min(.6f, off - dx * 5f / Math.max(1f, s.W))); offV = 0f; }
     /** Níveis da troca em andamento: a peça que sai e a que entra. */
-    int leaving() { return old; }
+    int leaving() { return t < 0f ? shown : old; }
     int coming() { return neu; }
 
     // sons pedidos pela cena, tocados por quem tem o áudio
