@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#2B2B66" android:pathData="M22,6h64a16,16 0,0 1,16 16v64a16,16 0,0 1,-16 16h-64a16,16 0,0 1,-16 -16v-64a16,16 0,0 1,16 -16z"/>
+    <group android:scaleX="1.2" android:scaleY="1.2" android:pivotX="54" android:pivotY="54">
+    <path android:fillColor="#F4F2EC" android:pathData="M34,24h40a10,10 0,0 1,10 10v40a10,10 0,0 1,-10 10h-40a10,10 0,0 1,-10 -10v-40a10,10 0,0 1,10 -10z"/>
+    <path android:fillColor="#EA3B35" android:pathData="M41,41m-11.5,0a11.5,11.5 0,1 1,23.0 0a11.5,11.5 0,1 1,-23.0 0"/>
+    <path android:fillColor="#FFD21F" android:pathData="M67,41m-11.5,0a11.5,11.5 0,1 1,23.0 0a11.5,11.5 0,1 1,-23.0 0"/>
+    <path android:fillColor="#1F86F0" android:pathData="M41,67m-11.5,0a11.5,11.5 0,1 1,23.0 0a11.5,11.5 0,1 1,-23.0 0"/>
+    <path android:fillColor="#2FB457" android:pathData="M67,67m-11.5,0a11.5,11.5 0,1 1,23.0 0a11.5,11.5 0,1 1,-23.0 0"/>
+    <path android:strokeColor="#171742" android:strokeWidth="20" android:strokeLineCap="round" android:fillColor="#00000000" android:pathData="M46,46L80,80"/>
+    <path android:strokeColor="#F5BE94" android:strokeWidth="15" android:strokeLineCap="round" android:fillColor="#00000000" android:pathData="M46,46L80,80"/>
+    <path android:strokeColor="#FFF0E6" android:strokeWidth="7" android:strokeLineCap="round" android:fillColor="#00000000" android:pathData="M44.5,44.5L49,49"/>
+    <path android:strokeColor="#D99A70" android:strokeWidth="1.5" android:strokeLineCap="round" android:fillColor="#00000000" android:pathData="M55,66L66,55"/>
+    </group>
+</vector>

@@ -1,30 +1,53 @@
-# DEDOS TWISTER 🔴🔵🟢🟡
+# DEDOS TWISTER 🔴🟡🔵🟢
 
-O clássico Twister, mas jogado **com os dedos** na tela do celular. Tem modo **1 jogador** e **2 jogadores no mesmo celular** (deitado na mesa, um de cada lado; cada um vê os textos virados para o seu lado).
+O clássico Twister, jogado **com os dedos** na tela do celular. Versão 2.0.
+
+## Modos
+| Modo | Jogadores | Como é |
+|---|---|---|
+| 🤝 **Tapete** | 2 | Um tapete só: os dedos dos dois se cruzam. Um de cada vez, melhor de 1, 3 ou 5. Dá para separar em metades. |
+| ⚡ **Corrida** | 2 | Cada um na sua metade, a mesma ordem ao mesmo tempo. O mais rápido marca; falta tira ponto. |
+| 🎯 **Solo** | 1 | Quantas jogadas você aguenta. Recorde por dificuldade. |
+
+## O que o jogo tem
+- **Roleta animada** que sorteia dedo e cor, e **juiz com voz** em português.
+- **Mão desenhada** mostrando qual dedo vai onde (destro ou canhoto).
+- **Cartas surpresa:** ⚡ relâmpago, ✌️ dobradinha, 👉 rival escolhe, 🔁 troca-troca, 🕊️ no ar.
+- **3 dificuldades**, de 2 a 5 dedos por jogador, cores em filas ou misturadas (com símbolos ● ★ ▲ ■).
+- **Pausa justa:** ao voltar, cada um recoloca os dedos onde estavam. Se o Android interromper um toque (ligação, notificação), o jogo pausa em vez de dar falta.
+- **Prendas** para quem perde, **conquistas**, recordes e **teste de toques** (quantos dedos o seu aparelho reconhece).
 
 ## Como jogar
-1. Cada jogador usa **uma mão** e joga na **sua metade** da tela.
-2. A cada jogada o giro sorteia **um dedo e uma cor** (ex.: *INDICADOR → AZUL*).
-3. Apoie aquele dedo num **círculo vazio** da cor sorteada. Se o dedo já está na tela, **levante só ele** e leve para a nova cor.
-4. Os outros dedos **não saem do lugar**.
-5. Perde quem levantar um dedo que não devia, tocar na cor errada, tocar fora da vez, tocar num círculo ocupado ou estourar o tempo (que diminui a cada jogada).
-6. No modo 1 jogador, o objetivo é bater o recorde de jogadas (fica salvo no aparelho).
+1. Deitem o celular na mesa, um de cada lado. Cada um usa **uma mão**.
+2. A roleta sorteia **um dedo e uma cor**. Apoie o dedo num círculo livre daquela cor; se ele já está no tapete, **levante só ele** e mude de lugar.
+3. Os outros dedos **não saem do lugar**. Levantar ou escorregar um dedo que não devia, errar a cor ou estourar o tempo perde a rodada.
 
-As cores também têm símbolos (● ▲ ■ ★) para quem tem dificuldade com cores.
-Nas opções do menu dá para escolher de **2 a 5 dedos por jogador** e ligar/desligar o som.
-
-> O celular não sabe *qual* dedo você usou, só quantos toques existem e onde. Vale a honestidade, como no Twister de verdade. Alguns aparelhos reconhecem poucos toques ao mesmo tempo; se acontecer, escolha menos dedos (padrão: 3 por jogador = 6 toques).
+> O celular não sabe *qual* dedo você usou, só quantos toques existem e onde. Vale a honestidade, como no Twister de verdade.
 
 ## Como instalar
 O APK é gerado pelo GitHub Actions (workflow **Gerar APK - Dedos Twister**):
-1. Aba **Actions** → última execução → baixe o artefato `dedos-twister-apk` (ou pegue `dist/dedos-twister-v*.apk` na branch).
+1. Pegue `dist/dedos-twister-v*.apk` nesta branch (ou o artefato `dedos-twister-apk` na aba **Actions**).
 2. No celular, abra o APK e permita "instalar apps de fontes desconhecidas".
 
-## Compilar localmente
-Com o Android SDK instalado, dentro desta pasta:
-```
-./gradlew assembleRelease
-```
-O APK fica em `app/build/outputs/apk/release/`.
+Se aparecer "app não instalado", desinstale a versão anterior primeiro (a chave de assinatura mudou).
 
-O jogo inteiro está em `app/src/main/assets/index.html` (HTML + CSS + JS, sem bibliotecas); o app Android só o abre em tela cheia (`MainActivity.java`). Dá para testar no navegador do celular abrindo esse arquivo.
+Sem voz do juiz? Em Configurações do Android → *Texto para fala*, instale a voz em português.
+
+## Estrutura
+```
+app/src/main/assets/   o jogo (HTML, CSS e JS, sem bibliotecas)
+  js/rules.js          regras, sem tela (testável)
+  js/game.js           partida: fases, toques, cronômetro
+  js/app.js            menus, ajustes, resultados, conquistas
+  js/widgets.js        mão e roleta em SVG
+  js/fx.js             sons, voz, vibração, partículas
+app/src/main/java/     MainActivity: tela cheia + voz do Android
+tests/                 testes das regras e de ponta a ponta
+```
+
+## Testar e compilar
+```
+node --test tests/*.test.js     # regras (roda também no CI)
+node tests/e2e.js               # jogo inteiro no Chromium, com vários toques (precisa do Playwright)
+./gradlew assembleRelease       # APK (precisa do Android SDK)
+```

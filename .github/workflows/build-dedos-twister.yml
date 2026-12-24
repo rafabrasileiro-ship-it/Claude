@@ -37,6 +37,8 @@ jobs:
               -storepass "$DEDOS_STORE_PASS" -keypass "$DEDOS_STORE_PASS" \
               -dname "CN=Dedos Twister"
           fi
+      - name: Testar as regras do jogo
+        run: node --test tests/*.test.js
       - name: Compilar APK
         run: |
           chmod +x gradlew
