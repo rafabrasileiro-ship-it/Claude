@@ -65,7 +65,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     final boolean[] ctl = new boolean[C_COUNT], prevCtl = new boolean[C_COUNT];
     final RectF[] ctlR = new RectF[C_COUNT];
     boolean joyOn; float joyOx, joyOy, joyDx;
-    float tilt, tiltBase; boolean tiltCal;
+    volatile float tilt; float tiltBase; boolean tiltCal;
     float steerSmooth;
 
     // jogo

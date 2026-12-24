@@ -12,6 +12,8 @@ import android.view.WindowManager;
 public class MainActivity extends Activity implements SensorEventListener {
     private GameView view;
     private SensorManager sm;
+    private android.os.HandlerThread sense;      // a inclinação chega numa linha própria: consultar o sistema a cada leitura não pode atrasar os toques
+    private int rot; private volatile long rotAt;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -74,7 +76,9 @@ public class MainActivity extends Activity implements SensorEventListener {
         super.onResume();
         view.onResume();
         Sensor a = sm != null ? sm.getDefaultSensor(Sensor.TYPE_ACCELEROMETER) : null;
-        if (a != null) sm.registerListener(this, a, SensorManager.SENSOR_DELAY_GAME);
+        if (a == null) return;
+        if (sense == null) { sense = new android.os.HandlerThread("inclinacao"); sense.start(); }
+        rotAt = 0; sm.registerListener(this, a, SensorManager.SENSOR_DELAY_GAME, new android.os.Handler(sense.getLooper()));
     }
 
     @Override protected void onPause() {
@@ -83,7 +87,7 @@ public class MainActivity extends Activity implements SensorEventListener {
         view.onPause();
     }
 
-    @Override protected void onDestroy() { super.onDestroy(); view.onDestroy(); }
+    @Override protected void onDestroy() { super.onDestroy(); view.onDestroy(); if (sense != null) sense.quitSafely(); }
 
     /** Android 7 a 12. */
     @SuppressWarnings("deprecation")
@@ -101,7 +105,7 @@ public class MainActivity extends Activity implements SensorEventListener {
 
     @Override public void onSensorChanged(SensorEvent e) {
         // paisagem: eixo Y do sensor (com sensorLandscape pode inverter conforme rotação)
-        int rot = getWindowManager().getDefaultDisplay().getRotation();
+        long t = android.os.SystemClock.uptimeMillis(); if (rotAt == 0 || t - rotAt > 400) { rotAt = t; rot = getWindowManager().getDefaultDisplay().getRotation(); }
         view.tilt = rot == android.view.Surface.ROTATION_270 ? -e.values[1] : e.values[1];
     }
 
