@@ -29,7 +29,7 @@ export class Telas {
 
     <section class="tela folha" data-t="ajuda"><div class="papel"><h2>Como jogar</h2><ul class="regras">
       <li><b>Dirija</b> com o analógico, na esquerda da tela.<kbd>Setas ou WASD</kbd></li><li><b>Encoste na bola</b> e ela gruda na frente do carro. Leve até o gol lá em cima.</li><li><b>LANÇAR</b> chuta a bola. Segure para ir mais longe, solte para chutar.<kbd>Espaço</kbd></li>
-      <li><b>Sem a bola</b>, encoste no rival ou aperte <b>BOTE</b> para roubar. Ele também pode roubar a sua.</li><li><b>TURBO</b> acelera. Os raios no chão enchem o tanque.<kbd>Shift</kbd></li><li><b>Curva muito fechada</b> faz a bola escapar.</li></ul><button class="b forte" data-a="volta">Entendi</button></div></section>
+      <li><b>Sem a bola</b>, encoste no rival ou aperte <b>BOTE</b> para roubar. Ele também pode roubar a sua.</li><li><b>TURBO</b> acelera. Os raios no chão enchem o tanque.<kbd>Shift</kbd></li><li><b>Curva fechada com turbo</b> faz a bola escapar. O Besouro não sofre com isso.</li></ul><button class="b forte" data-a="volta">Entendi</button></div></section>
 
     <section class="tela folha" data-t="pausa"><div class="papel estreito"><h2>Pausado</h2><nav><button class="b forte" data-a="continua">Continuar</button><button class="b" data-a="camera">Câmera: <span data-cam></span></button><button class="b" data-a="opcoes">Opções</button><button class="b" data-a="reinicia">Recomeçar a partida</button><button class="b" data-a="sair">Sair para o menu</button></nav></div></section>
 

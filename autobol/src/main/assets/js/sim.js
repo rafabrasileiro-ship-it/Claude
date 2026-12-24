@@ -57,6 +57,9 @@ export class Partida {
    * difs: dificuldade da IA de cada time (objeto de DIFICULDADES).
    */
   constructor({ estadio, times, tempo = 120, semente = 1, difs = [null, null], livre = false }) {
+    if (difs[1] && times[1].length === 1 && times[0][0].humano) {            // mano a mano tem muito espaço: o computador pega mais leve
+      const d = difs[1]; difs = [difs[0], { ...d, vel: d.vel * 0.94, reacao: d.reacao * 1.35, bote: d.bote * 0.8, meuGoleiro: Math.min(1, d.meuGoleiro + 0.15) }];
+    }
     this.est = estadio;
     this.vyMax = Math.sqrt(2 * estadio.g * 8);                                // toque de carro não joga a bola a mais de 8 m
     this.W = estadio.W; this.L = estadio.L; this.rc = estadio.rc;
@@ -75,8 +78,9 @@ export class Partida {
       ultimo: null, toque: [null, null], passador: null, perigo: -1, livre: 0, viva: true,
     };
     this.pastilhas = PASTILHAS.map(([x, z]) => ({ x: x * this.W, z: z * this.L, espera: 0 }));
+    const humano = this.times[0].some(c => c.humano), qg = time => time === 0 && humano && difs[1] ? difs[1].meuGoleiro : (difs[time] || GOLEIRO_PADRAO).goleiro;
     this.goleiros = [0, 1].map(time => ({
-      time, dif: difs[time] || GOLEIRO_PADRAO, x: 0, z: 0, ax: 0, az: 0, vx: 0,
+      time, dif: { goleiro: qg(time) }, x: 0, z: 0, ax: 0, az: 0, vx: 0,
       mergulho: 0, am: 0, lado: 1, fase: 0,     // mergulho 0 = em pé, 1 = esticado para o lado
       espera: 0, vendo: false, tonto: 0, defesas: 0,
     }));
@@ -110,6 +114,9 @@ export class Partida {
       c.bote = c.esperaBote = c.tonto = c.semPosse = c.protecao = c.pressao = 0;
       c.apertou = c.cmd.chute; c.cmd.mira = null;
     }
+    // quem está perdendo para o computador respira um pouco: ele corre menos quando abre vantagem
+    const vant = this.times[0].some(c => c.humano) ? limita(this.placar[1] - this.placar[0], 0, 4) : 0;
+    for (const c of this.times[1]) if (c.dif) c.fatVel = c.dif.vel * (1 - 0.035 * vant * (c.dif.elastico || 0));
     for (const g of this.goleiros) {
       g.x = g.ax = g.vx = g.mergulho = g.am = g.fase = g.tonto = g.espera = 0; g.vendo = false;
       g.z = g.az = -this.ladoAtaque(g.time) * (this.L - 1.1);
@@ -508,9 +515,14 @@ export class Partida {
       if (az > this.L + gd - R) { b.z = sz * (this.L + gd - R); if (b.vz * sz > 0) b.vz *= -0.15; }
       return;
     }
-    if (az > this.L - R && ax < gw + rp && b.y < gh + rp) {     // traves (cilindros em pé) e travessão (deitado)
-      this.bateTrave(b, b.x - sx * (gw + rp), 0, b.z - sz * this.L, avisar);
-      this.bateTrave(b, 0, b.y - gh - rp, b.z - sz * this.L, avisar);
+    if (az > this.L - R && ax < gw + rp) {
+      if (b.y < gh + rp) {                                       // traves (cilindros em pé) e travessão (deitado)
+        this.bateTrave(b, b.x - sx * (gw + rp), 0, b.z - sz * this.L, avisar);
+        this.bateTrave(b, 0, b.y - gh - rp, b.z - sz * this.L, avisar);
+        return;
+      }
+      const vn = b.vz * sz; b.z = sz * (this.L - R);             // por cima do travessão é parede
+      if (vn > 0) { b.vz *= -0.74; if (avisar && vn > 5) this.avisa('parede', { x: b.x, y: b.y, z: sz * this.L, forca: vn, bola: true, nx: 0, nz: -sz }); }
       return;
     }
     const p = this.contorno(b.x, b.z, R);
@@ -616,7 +628,7 @@ export class Partida {
 
   /** Bola dominada: presa por uma mola de ângulo à frente do carro, atrasa nas curvas. */
   conduz(dt) {
-    const b = this.bola, c = b.dono, k = c.f.molaBola * (c.turbo ? 0.62 : 1);
+    const b = this.bola, c = b.dono, k = c.f.molaBola * (c.turbo ? 0.54 : 1);      // com turbo a bola demora mais a acompanhar
     b.posse += dt;
     b.angV += (k * k * volta(c.h - b.ang) - 2 * k * b.angV) * dt;
     b.ang = volta(b.ang + b.angV * dt);
@@ -626,7 +638,7 @@ export class Partida {
     b.x = x; b.z = z;
     b.vy -= this.est.g * dt; b.y += b.vy * dt;
     if (b.y < R) { b.y = R; b.vy = b.vy < -3 ? -b.vy * 0.35 : 0; }
-    if (b.posse > 0.45 && Math.abs(volta(c.h - b.ang)) > c.f.folgaBola * 0.78) {
+    if (b.posse > 0.45 && Math.abs(volta(c.h - b.ang)) > c.f.folgaBola) {
       this.solta(c, null); this.avisa('escapou', { carro: c, autor: null });
     }
   }
@@ -728,9 +740,10 @@ export class Partida {
   vePerigo() {
     const b = this.bola, v = Math.abs(b.vz);
     b.perigo = -1;
-    if (v < 9) return;
-    const s = b.vz < 0 ? -1 : 1, t = (s * this.L - b.z) / b.vz;
-    if (t < 0 || t > 1.6) return;
+    const s = b.vz < 0 ? -1 : 1, naLinha = b.z * s > this.L - R;
+    if (v < (naLinha ? 0.5 : 9)) return;
+    const t = Math.max(0, (s * this.L - b.z) / b.vz);            // já em cima da linha: continua valendo
+    if (t > 1.6) return;
     const x = b.x + b.vx * t * 0.94;
     if (Math.abs(x) < gw - 0.6) b.perigo = s < 0 ? 1 : 0;       // time que defende aquele gol
   }

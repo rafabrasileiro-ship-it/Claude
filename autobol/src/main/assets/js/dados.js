@@ -38,7 +38,7 @@ export function fisicaDo(c) {
     peso: 0.84 + 0.08 * c.forca,
     freioBola: 0.15 - 0.013 * c.controle,      // quanto a bola atrapalha a corrida
     molaBola: 10 + 1.3 * c.controle,           // rapidez com que a bola segue a frente do carro
-    folgaBola: 0.95 + 0.06 * c.controle,       // rad: além disso a bola escapa na curva
+    folgaBola: 0.53 + 0.034 * c.controle,      // rad: além disso a bola escapa na curva
     ima: 0.45 + 0.05 * c.controle,             // m a mais para dominar a bola solta
     dominio: 23 + 1.4 * c.controle,            // m/s: bola mais rápida que isso rebate
     alcance: 0.05 + 0.2 * c.roubo,             // m a mais para roubar
@@ -76,9 +76,9 @@ export const BOLA_R = 1.25;
 export const PASTILHAS = [[-0.72, 0], [0.72, 0], [-0.56, -0.6], [0.56, -0.6], [-0.56, 0.6], [0.56, 0.6]];
 
 export const DIFICULDADES = [
-  { id: 'facil', nome: 'Fácil', vel: 0.84, reacao: 0.42, erro: 0.2, bote: 0.25, turbo: 0.25, roubo: 0.55, visao: 0.6, goleiro: 0.45, saida: 0 },
-  { id: 'normal', nome: 'Normal', vel: 0.93, reacao: 0.24, erro: 0.11, bote: 0.6, turbo: 0.6, roubo: 0.8, visao: 0.85, goleiro: 0.7, saida: 0.3 },
-  { id: 'dificil', nome: 'Difícil', vel: 1, reacao: 0.12, erro: 0.05, bote: 0.95, turbo: 1, roubo: 1, visao: 1, goleiro: 0.95, saida: 0.9 },
+  { id: 'facil', nome: 'Fácil', vel: 0.74, reacao: 0.55, erro: 0.24, bote: 0.12, turbo: 0.1, roubo: 0.4, visao: 0.35, goleiro: -0.3, saida: 0, meuGoleiro: 0.9, elastico: 1 },
+  { id: 'normal', nome: 'Normal', vel: 0.86, reacao: 0.34, erro: 0.15, bote: 0.4, turbo: 0.4, roubo: 0.65, visao: 0.7, goleiro: 0.25, saida: 0.2, meuGoleiro: 0.8, elastico: 0.7 },
+  { id: 'dificil', nome: 'Difícil', vel: 0.94, reacao: 0.21, erro: 0.1, bote: 0.62, turbo: 0.7, roubo: 0.85, visao: 0.86, goleiro: 0.5, saida: 0.6, meuGoleiro: 0.8, elastico: 0.8 },
 ];
 
 export const MODOS = [
@@ -88,11 +88,17 @@ export const MODOS = [
 /* Copa: um jogo em cada estádio, final no Coliseu. */
 export const COPA = [
   { estadio: 'maracana', rival: 'besouro', fase: 'Estreia', dif: 0 },
-  { estadio: 'antartida', rival: 'gatuno', fase: 'Oitavas', dif: 1 },
+  { estadio: 'antartida', rival: 'gatuno', fase: 'Oitavas', dif: 0.6 },
   { estadio: 'lua', rival: 'foguete', fase: 'Quartas', dif: 1 },
-  { estadio: 'toquio', rival: 'flecha', fase: 'Semifinal', dif: 2 },
-  { estadio: 'coliseu', rival: 'brutus', fase: 'Final', dif: 2 },
+  { estadio: 'toquio', rival: 'flecha', fase: 'Semifinal', dif: 1.35 },
+  { estadio: 'coliseu', rival: 'brutus', fase: 'Final', dif: 1.7 },
 ];
+
+/** Dificuldade de um número: 0 Fácil, 1 Normal, 2 Difícil; quebrados ficam no meio (a copa sobe aos poucos). */
+export function difDe(x) {
+  const i = Math.max(0, Math.min(2, Math.floor(x))), a = DIFICULDADES[i], b = DIFICULDADES[Math.min(2, i + 1)], k = x - i; if (!(k > 0) || a === b) return a;
+  const r = { ...(k < 0.5 ? a : b) }; for (const q in a) if (typeof a[q] === 'number') r[q] = a[q] + (b[q] - a[q]) * k; return r;
+}
 
 export const carroDe = id => CARROS.find(c => c.id === id) || CARROS[0];
 export const estadioDe = id => ESTADIOS.find(e => e.id === id) || ESTADIOS[0];

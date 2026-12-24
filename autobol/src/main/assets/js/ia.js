@@ -94,7 +94,8 @@ function decideComBola(p, c, ia, d) {
   let nota = -9, tx = 0, livre = 0, sobra = 0;
   const g = p.goleiros[1 - c.time], tVoo = Math.max(0, gz - b.z > 0 ? gz - b.z : b.z - gz) / (c.f.chute * 0.75);
   const pega = g.tonto > 0.3 ? 0 : 3.6 + Math.max(0, tVoo - 0.4 + 0.24 * g.dif.goleiro) * (6 + 5 * g.dif.goleiro);
-  for (const x of [-gw + R + 0.5, 0, gw - R - 0.5]) {
+  const canto = (gw - R - 0.5) * (0.35 + 0.65 * d.visao);          // só os melhores acertam o cantinho
+  for (const x of [-canto, 0, canto]) {
     const a = Math.atan2(x - b.x, gz - b.z), desvio = Math.abs(volta(a - c.h)), l = Math.min(8, caminhoLivre(p, c.time, b.x, b.z, x, gz));
     const m = Math.abs(x - g.x) - pega, n = l * 0.2 - desvio * 1.2 + limita(m, -4, 2.5) * 0.28 * d.visao;
     if (n > nota) { nota = n; tx = x; livre = l; sobra = m; }

@@ -1,7 +1,7 @@
 // Uma partida do começo ao fim: liga controles, simulação, IA, câmera, tela e som. Também toca a partida de fundo do menu.
 import { Partida, PASSO, limita, volta } from './sim.js';
 import { pensa } from './ia.js';
-import { CARROS, carroDe, estadioDe, DIFICULDADES } from './dados.js';
+import { CARROS, carroDe, estadioDe, difDe } from './dados.js';
 import { Vista, Gravador } from './partida3d.js';
 
 export const CORES = ['#1559e8', '#e5281c'];
@@ -21,9 +21,9 @@ export class Jogo {
 
   /** cfg: { meu, modo (1 a 3), dif (0 a 2), tempo (s), rival, nomes } ou { fundo: true } */
   monta(E, cfg) {
-    this.desmonta(); const fundo = !!cfg.fundo, n = cfg.modo || 2, dif = DIFICULDADES[cfg.dif ?? 1];
+    this.desmonta(); const fundo = !!cfg.fundo, n = cfg.modo || 2, dif = difDe(cfg.dif ?? 1);
     this.cfg = cfg; this.E = E; this.fundo = fundo;
-    this.p = new Partida({ estadio: E.est, times: cfg.times || escala(fundo ? null : cfg.meu, n, cfg.rival), tempo: cfg.tempo || 120, semente: R() * 1e9 | 0, difs: fundo ? [DIFICULDADES[2], DIFICULDADES[2]] : [DIFICULDADES[Math.max(1, cfg.dif ?? 1)], dif], livre: fundo });
+    this.p = new Partida({ estadio: E.est, times: cfg.times || escala(fundo ? null : cfg.meu, n, cfg.rival), tempo: cfg.tempo || 120, semente: R() * 1e9 | 0, difs: fundo ? [difDe(2), difDe(2)] : [difDe(Math.max(1, cfg.dif ?? 1)), dif], livre: fundo });
     this.meu = this.p.carros.findIndex(c => c.humano); this.eu = this.meu >= 0 ? this.p.carros[this.meu] : null;
     this.g = new Gravador(this.p); this.g.grava(); this.g.grava();
     this.vista = new Vista(E, this.p, this.modelos, { cores: CORES, meu: this.meu, reflexo: 1, leve: this.motor.leve });
