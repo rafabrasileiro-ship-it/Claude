@@ -3,6 +3,7 @@ import * as THREE from './lib/three.module.min.js';
 import { carregaModelo, limpa } from './modelo.js';
 import { GOL } from './dados.js';
 import { VISUAL } from './visual.js';
+import { Sombra, LE_SOMBRA } from './sombra.js';
 
 const V3 = THREE.Vector3, C = c => new THREE.Color(c);
 const carregador = new THREE.TextureLoader();
@@ -99,44 +100,34 @@ const CEUS = {
 
 function criaCeu(vis, u, foto) {
   const m = new THREE.ShaderMaterial({
-    side: THREE.BackSide, depthWrite: false, depthTest: false,
+    side: THREE.BackSide, depthWrite: false, depthFunc: THREE.LessEqualDepth,
     uniforms: { uT: u.uT, uFoto: { value: foto }, uGira: { value: vis.ceu.gira || 0 }, uGanho: { value: vis.ceu.ganho || 1 }, uHor: { value: C(vis.ceu.horizonte || '#888') }, uSolD: u.uSolD },
     vertexShader: 'varying vec3 vD; void main() { vD = position; vec4 p = projectionMatrix * mat4(mat3(viewMatrix)) * vec4(position, 1.0); gl_Position = p.xyww; }',
     fragmentShader: `varying vec3 vD; uniform float uT; ${CEUS[vis.ceu.tipo]} void main() { gl_FragColor = vec4(ceu(normalize(vD)), 1.0);${FIM}}`,
   });
   const s = new THREE.Mesh(new THREE.SphereGeometry(10, 48, 32), m);
-  s.frustumCulled = false; s.renderOrder = -10;
+  s.frustumCulled = false; s.renderOrder = 2;                 // por último entre os opacos: só é calculado onde nada o cobre
   return s;
 }
 
 /* ------------------------------------------------------------------ chão */
 
-function materialChao(est, vis, u, mapa) {
+function materialChao(est, vis, u, mapa, sombra) {
   const v = vis.chao, luz = new THREE.DataTexture(mapa.dados, mapa.w, mapa.h, THREE.RGBAFormat);
   luz.magFilter = luz.minFilter = THREE.LinearFilter; luz.needsUpdate = true;
-  const uni = THREE.UniformsUtils.merge([THREE.UniformsLib.lights, {}]);
-  Object.assign(uni, u, {
+  const uni = { ...u, ...sombra.u,
     uLuz: { value: luz }, uMapa: { value: new THREE.Vector4(mapa.x0, mapa.z0, 1 / (-2 * mapa.x0), 1 / (-2 * mapa.z0)) },
     uCorA: { value: C(v.a) }, uCorB: { value: C(v.b) }, uEsc: { value: 1 / v.escala }, uRel: { value: v.relevo },
     uLinha: { value: C(v.linha) }, uLinhaF: { value: v.forca }, uCampo: u.uCampo,
     uTime0: u.uTime0, uTime1: u.uTime1, uRefl: { value: v.reflexo || 0 },
-  });
+  };
   return new THREE.ShaderMaterial({
-    uniforms: uni, lights: true, defines: { ['PISO_' + vis.id.toUpperCase()]: 1, ...(v.reflexo ? { REFLEXO: 1 } : {}) },
+    uniforms: uni, defines: { ['PISO_' + vis.id.toUpperCase()]: 1, ...(v.reflexo ? { REFLEXO: 1 } : {}) },
     vertexShader: `varying vec3 vP;
-      #include <common>
-      #include <shadowmap_pars_vertex>
-      void main() { vec3 objectNormal = vec3(0.0, 1.0, 0.0), transformedNormal = normalMatrix * objectNormal; vec4 worldPosition = modelMatrix * vec4(position, 1.0); vP = worldPosition.xyz;
-        #include <shadowmap_vertex>
-        gl_Position = projectionMatrix * viewMatrix * worldPosition; }`,
+      void main() { vec4 p = modelMatrix * vec4(position, 1.0); vP = p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }`,
     fragmentShader: `varying vec3 vP;
-      #include <common>
-      #include <packing>
-      #include <lights_pars_begin>
-      #include <shadowmap_pars_fragment>
       uniform sampler2D uPiso, uLuz; uniform vec4 uMapa, uCampo; uniform vec3 uCorA, uCorB, uLinha, uSolC, uSolD, uTime0, uTime1; uniform float uEsc, uRel, uLinhaF, uLuzMax, uT, uRefl; uniform samplerCube uAmb;
-      ${NEVOA}
-      float traco(float d, float l) { float w = max(fwidth(d), 0.004); return 1.0 - smoothstep(l - w, l + w, abs(d)); }
+      ${NEVOA} ${LE_SOMBRA}
       float caixaA(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }
       // distância até a linha mais próxima do campo
       float linhas(vec2 p) {
@@ -157,10 +148,7 @@ function materialChao(est, vis, u, mapa) {
         vec3 meta = p.y < 0.0 ? uTime1 : uTime0;
         #include <piso>
         vec3 n = normalize(vec3(r.x * uRel, 1.0, r.y * uRel));
-        float sombra = 1.0;
-        #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0
-          sombra = getShadow(directionalShadowMap[0], directionalLightShadows[0].shadowMapSize, directionalLightShadows[0].shadowIntensity, directionalLightShadows[0].shadowBias, directionalLightShadows[0].shadowRadius, vDirectionalShadowCoord[0]);
-        #endif
+        float sombra = passaSol(p);
         float sol = max(dot(n, uSolD), 0.0) * lz.a * sombra;
         vec3 c = cor * (ind * (0.82 + 0.18 * sombra) + uSolC * sol) + emi;
         if (bri > 0.0) { vec3 h = normalize(uSolD - v); c += uSolC * lz.a * sombra * pow(max(dot(n, h), 0.0), 60.0) * bri; }
@@ -254,6 +242,16 @@ function criaPlacar(vis, lugares) {
 
 /* ------------------------------------------------------------------ montagem */
 
+/** Corta uma peça grande em n fatias, como uma pizza em volta do campo: a câmera só desenha as que enxerga. */
+function fatias(p, n) {
+  const g = p.geo; if (n < 2 || !g.index) return [g]; const a = g.attributes.position, v = a.array, s = a.itemSize, k = p.esc / 32767, I = g.index.array, l = Array.from({ length: n }, () => []);
+  for (let i = 0; i < I.length; i += 3) { let x = 3 * p.pos.x, z = 3 * p.pos.z; for (let j = 0; j < 3; j++) { x += v[I[i + j] * s] * k; z += v[I[i + j] * s + 2] * k; } l[((Math.atan2(x, z) / 6.2831853 + 1) * n | 0) % n].push(I[i], I[i + 1], I[i + 2]); }
+  return l.filter(q => q.length).map(q => {
+    const f = new THREE.BufferGeometry(), c = new THREE.Box3(), w = new V3(); for (const nome in g.attributes) f.setAttribute(nome, g.attributes[nome]); f.setIndex(new THREE.BufferAttribute(new I.constructor(q), 1));
+    for (const i of q) c.expandByPoint(w.set(v[i * s], v[i * s + 1], v[i * s + 2]).divideScalar(32767)); f.boundingBox = c; f.boundingSphere = c.getBoundingSphere(new THREE.Sphere()); return f;
+  });
+}
+
 export async function carregaEstadio(est, renderer, { cores = ['#1559e8', '#e5281c'], avanca = () => {} } = {}) {
   const vis = VISUAL[est.id], id = est.id, cena = new THREE.Scene();
   let feitos = 0; const conta = p => p.then(r => { avanca(++feitos / 5); return r; });
@@ -271,44 +269,35 @@ export async function carregaEstadio(est, renderer, { cores = ['#1559e8', '#e528
     uPlacas: { value: placas }, uPiso: { value: piso }, uSolD: { value: solD }, uSolC: { value: new V3(solC.r, solC.g, solC.b) },
     uTime0: { value: C(cores[0]) }, uTime1: { value: C(cores[1]) }, uCampo: { value: new THREE.Vector4(est.W, est.L, est.rc, GOL.gw) },
   };
-  const poe = (nome, mat) => { const p = modelo.pecas[nome]; if (!p) return null; const m = new THREE.Mesh(p.geo, mat); m.position.copy(p.pos); m.scale.setScalar(p.esc); m.matrixAutoUpdate = false; m.updateMatrix(); cena.add(m); return m; };
-  const mf = materialFixo(u); poe('fixo', mf); poe('longe', mf); poe('placas', materialPlacas(u, vis.placasLuz || 0));
+  const poe = (nome, mat, n = 1) => { const p = modelo.pecas[nome]; if (p) for (const g of fatias(p, n)) { const m = new THREE.Mesh(g, mat); m.position.copy(p.pos); m.scale.setScalar(p.esc); m.matrixAutoUpdate = false; m.updateMatrix(); cena.add(m); } };
+  const mf = materialFixo(u); poe('fixo', mf, 8); poe('longe', mf, 6); poe('placas', materialPlacas(u, vis.placasLuz || 0));
   const ceu = criaCeu(vis, u, foto); cena.add(ceu);
   const lc = modelo.pecas.luz_chao, a = lc.geo.attributes.cor, mapa = { dados: a.array, ...lc.extras };
-  const chao = new THREE.Mesh(new THREE.PlaneGeometry(-2 * mapa.x0, -2 * mapa.z0).rotateX(-Math.PI / 2), materialChao(est, vis, u, mapa));
-  chao.receiveShadow = true; cena.add(chao);
-  // sol dos carros, com sombra só em volta do lance
+  const sombra = new Sombra(solD), chao = new THREE.Mesh(new THREE.PlaneGeometry(-2 * mapa.x0, -2 * mapa.z0).rotateX(-Math.PI / 2), materialChao(est, vis, u, mapa, sombra)); cena.add(chao);
+  // sol dos carros
   const sol = new THREE.DirectionalLight(0xffffff, 1);
   sol.color.copy(solC).multiplyScalar(1 / Math.max(solC.r, solC.g, solC.b, 1e-3)); sol.intensity = Math.max(solC.r, solC.g, solC.b) * Math.PI;
-  sol.castShadow = true; sol.shadow.mapSize.set(1536, 1536); sol.shadow.bias = -0.0006; sol.shadow.normalBias = 0.03; sol.shadow.radius = 2.2;
-  Object.assign(sol.shadow.camera, { near: 1, far: 160 }); cena.add(sol, sol.target);
+  sol.position.copy(solD).multiplyScalar(80); cena.add(sol, sol.target); cena.updateMatrixWorld(); sombra.desenha(renderer, cena);
   // reflexos: fotografa o estádio pronto uma vez
-  renderer.shadowMap.needsUpdate = true;
   const cc = new THREE.CubeCamera(0.3, 900, cubo); cc.position.set(0, 2.2, 0); cc.update(renderer, cena);
   const pm = new THREE.PMREMGenerator(renderer), env = pm.fromCubemap(cubo.texture); pm.dispose();
   u.uAmb.value = cubo.texture;
   cena.environment = env.texture; cena.environmentIntensity = vis.ambiente || 1;
   const traves = criaTraves(est, cores), redes = [-1, 1].map(l => criaRede(est, u, l, vis.rede || '#ffffff'));
   cena.add(traves, ...redes);
-  const placar = criaPlacar(vis, ex.placar || []); cena.add(placar);
+  const placar = criaPlacar(vis, ex.placar || []); cena.add(placar); cena.matrixWorldAutoUpdate = false;                                             // quem desenha atualiza uma vez só por quadro
 
-  const eixoX = new V3(), eixoY = new V3(), alvo = new V3(); let meia = 0;
   return {
-    id, est, vis, cena, u, modelo, sol, solD, chao, ceu, redes, traves, placar: placar.userData.mostra, tochas: ex.tochas || [],
+    id, est, vis, cena, u, modelo, fixo: mf, sol, solD, sombra, chao, ceu, redes, traves, placar: placar.userData.mostra, tochas: ex.tochas || [],
     /** Quanto de sol chega num ponto do chão (0 a 1) e a luz do ambiente ali. */
     luzEm(x, z, r) {
       const i = Math.min(mapa.w - 1, Math.max(0, Math.round((x - mapa.x0) / (-2 * mapa.x0) * (mapa.w - 1)))), j = Math.min(mapa.h - 1, Math.max(0, Math.round((z - mapa.z0) / (-2 * mapa.z0) * (mapa.h - 1))));
       const k = (j * mapa.w + i) * 4, d = mapa.dados; r.sol = d[k + 3] / 255; r.luz = (d[k] + d[k + 1] + d[k + 2]) / 765; return r;
     },
-    /** Sombra em volta do ponto (x, z), presa na grade do mapa para não tremer. */
-    foca(x, z, raio) {
-      const c = sol.shadow.camera; if (raio !== meia) { meia = raio; Object.assign(c, { left: -raio, right: raio, top: raio, bottom: -raio }); c.updateProjectionMatrix(); }
-      const passo = 2 * raio / sol.shadow.mapSize.x; eixoX.set(solD.z, 0, -solD.x).normalize(); eixoY.crossVectors(solD, eixoX);
-      alvo.set(x, 0, z); const px = Math.round(alvo.dot(eixoX) / passo) * passo, py = Math.round(alvo.dot(eixoY) / passo) * passo, pz = alvo.dot(solD);
-      alvo.copy(eixoX).multiplyScalar(px).addScaledVector(eixoY, py).addScaledVector(solD, pz); sol.target.position.copy(alvo); sol.position.copy(alvo).addScaledVector(solD, 80);
-    },
+    /** Sombra dos carros em volta do ponto (x, z). */
+    foca(x, z, raio) { sombra.foca(x, z, raio); },
     bateRede(lado, x, y, z, f) { const r = redes[lado < 0 ? 0 : 1], q = r.material.uniforms; q.uBate.value.set(lado < 0 ? x : -x, y, -(Math.abs(z) - est.L), f); q.uTempo.value = 0; },
     atualiza(dt) { u.uT.value += dt; for (const r of redes) r.material.uniforms.uTempo.value += dt; },
-    descarta() { limpa(cena); [det, piso, placas, foto, cubo, env].forEach(t => t && t.dispose()); sol.shadow.map && sol.shadow.map.dispose(); },
+    descarta() { limpa(cena); [det, piso, placas, foto, cubo, env].forEach(t => t && t.dispose()); sombra.descarta(); },
   };
 }

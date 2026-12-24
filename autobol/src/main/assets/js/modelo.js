@@ -78,3 +78,6 @@ export function malhaDe(peca, material) {
   m.position.copy(peca.pos); m.scale.setScalar(peca.esc);
   return m;
 }
+
+/** Peça que se mexe no campo: faz sombra e é desenhada antes do estádio, para o que fica atrás dela não ser calculado à toa. */
+export const solida = m => { m.castShadow = true; m.renderOrder = -1; return m; };

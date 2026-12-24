@@ -1,12 +1,17 @@
 // Motor de desenho: tela, qualidade que se ajusta sozinha ao aparelho e troca de estádio.
 import * as THREE from './lib/three.module.min.js';
 import { carregaModelo } from './modelo.js';
+import { alivia } from './sombra.js';
+import { Ritmo } from './ritmo.js';
 import { carregaEstadio } from './estadio3d.js';
 import { criaTorcida } from './torcida.js';
 import { estadioDe } from './dados.js';
 
-// [pontos por pixel de tela (no máximo), parte da torcida, lado do mapa de sombra]
-const NIVEIS = [[2, 1, 1536], [1.6, 1, 1536], [1.3, 0.8, 1024], [1.1, 0.6, 1024], [0.9, 0.45, 1024], [0.72, 0.3, 768]];
+// [nitidez (1 = 2 pontos por pixel de tela), parte da torcida, lado da imagem de sombra, capricho no piso visto de lado] em cada nível de qualidade
+const NIVEIS = [[1, 1, 1536, 8], [0.85, 1, 1536, 6], [0.72, 0.9, 1024, 4], [0.62, 0.75, 1024, 4], [0.53, 0.6, 1024, 2], [0.45, 0.45, 768, 2], [0.38, 0.3, 768, 1]];
+/** Níveis que cada opção de imagem pode usar: [melhor, pior, por onde começa]. Todas baixam sozinhas para segurar os 60 quadros por segundo. */
+const FAIXA = { auto: [0, 6], alta: [0, 3, 0], leve: [4, 6, 4] };
+const PONTOS = 3.7e6;                                       // teto de pontos na tela inteira (telas enormes)
 /** Devolve a memória de vídeo das peças de um modelo que saiu de uso. */
 const solta = m => { for (const k in m.pecas) m.pecas[k].geo && m.pecas[k].geo.dispose(); };
 const movel = matchMedia('(pointer: coarse)').matches;
@@ -15,14 +20,19 @@ export class Motor {
   constructor(canvas, prefs) {
     this.prefs = prefs; this.canvas = canvas;
     const r = this.r = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', stencil: false });
-    r.toneMapping = THREE.ACESFilmicToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.info.autoReset = false;
-    this.E = null; this.soma = 0; this.conta = 0; this.calma = 0; this.folga = 0; this.teste = 0; this.nivel = this.inicial();
+    r.toneMapping = THREE.ACESFilmicToneMapping; r.info.autoReset = false; r.setClearColor(0xffffff, 1); this.presos = new Set();
+    this.E = null; this.ritmo = new Ritmo({ pesos: NIVEIS.map(n => n[0] * n[0]) }); this.escolhe();
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.perdido = true; }); canvas.addEventListener('webglcontextrestored', () => location.reload());
   }
 
-  inicial() { const q = this.prefs.qualidade; return q === 'alta' ? 0 : q === 'leve' ? 4 : Math.min(5, Math.max(movel ? 1 : 0, (this.prefs.nivel || 0) - 1)); }      // a cada abertura tenta um nível acima do que ficou da última vez
-  get leve() { return this.nivel >= 3; }
-  async modelos() { const [carros, goleiros] = await Promise.all([carregaModelo('modelos/carros.json'), carregaModelo('modelos/goleiros.json')]); return { carros, goleiros }; }
+  /** Aplica a opção de imagem do jogador. No automático, começa pelo nível em que o aparelho ficou da última vez. */
+  escolhe() { const [melhor, pior, um] = FAIXA[this.prefs.qualidade] || FAIXA.auto; this.ritmo.faixa(melhor, pior, um ?? (this.prefs.imagem >= 0 ? this.prefs.imagem : movel ? 1 : 0)); this.muda = true; }
+  get nivel() { return this.ritmo.nivel; }
+  get leve() { return this.nivel >= 4; }
+  async modelos() {
+    const [carros, goleiros] = await Promise.all([carregaModelo('modelos/carros.json'), carregaModelo('modelos/goleiros.json')]);
+    for (const { pecas } of [carros, goleiros]) for (const k in pecas) if (!k.endsWith('_vidro')) alivia(pecas[k].geo, pecas[k].esc); return { carros, goleiros };
+  }
 
   /** Carro completo (motor à mostra, capô que abre) para a garagem. Guarda os três últimos. */
   detalhe(id) {
@@ -47,26 +57,40 @@ export class Motor {
   }
 
   aplica() {
-    const [pr, parte, sombra] = NIVEIS[this.nivel], r = this.r; r.setPixelRatio(Math.min(devicePixelRatio || 1, pr) * (this.nivel > 3 && !movel ? 1 : 1)); this.tela();
+    const [, parte, sombra, lado] = NIVEIS[this.nivel]; this.muda = false; this.tela();
     const E = this.E; if (!E) return; if (E.torcida) { const n = E.torcida.geometry.instanceCount = Math.round(E.torcida.userData.total * parte); if (E.torcida.userData.luzes) E.torcida.userData.luzes.geometry.instanceCount = n; }
-    const s = E.sol.shadow; if (s.mapSize.x !== sombra) { s.mapSize.set(sombra, sombra); if (s.map) { s.map.dispose(); s.map = null; } }
+    E.sombra.tamanho(sombra); this.filtra(E.u.uPiso.value, lado); this.filtra(E.u.uPlacas.value, lado);
+  }
+
+  /** Muda a filtragem de uma textura que já está na placa de vídeo, sem mandar a imagem de novo. */
+  filtra(t, lado) {
+    const r = this.r, gl = r.getContext(), x = r.extensions.get('EXT_texture_filter_anisotropic'); t.anisotropy = lado; const w = r.properties.get(t).__webglTexture; if (!x || !w) return;
+    r.state.activeTexture(gl.TEXTURE0); r.state.bindTexture(gl.TEXTURE_2D, w); gl.texParameterf(gl.TEXTURE_2D, x.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(lado, r.capabilities.getMaxAnisotropy())); r.state.unbindTexture();
   }
 
   /** Contador de quadros por segundo no canto da tela (opção do jogador). */
   conta_fps(b) { if (b && !this.fps) { this.fps = document.createElement('p'); this.fps.id = 'fps'; document.body.append(this.fps); this.fn = this.ft = 0; } else if (!b && this.fps) { this.fps.remove(); this.fps = null; } }
 
-  tela() { const w = innerWidth, h = innerHeight; this.r.setSize(w, h, false); this.w = w; this.h = h; }
-  zera() { this.soma = this.conta = 0; this.calma = 1.5; }
+  tela() { const w = innerWidth, h = innerHeight; this.r.setPixelRatio(Math.min(devicePixelRatio || 1, 2, Math.sqrt(PONTOS / (w * h))) * NIVEIS[this.nivel][0]); this.r.setSize(w, h, false); this.w = w; this.h = h; }
+  zera() { this.ritmo.zera(1.2); }
 
-  /** Média do tempo entre quadros: se o aparelho não acompanha, baixa um nível; se sobra folga no celular, experimenta a imagem mais nítida uma vez. */
-  mede(dt) {
+  /** Tempo do último quadro: o regente decide se muda a qualidade. livre = ninguém está jogando agora. A mudança vale a partir do próximo desenho. */
+  mede(dt, livre) {
     if (this.fps) { this.fn++; this.ft += dt; if (this.ft > 0.5) { this.fps.textContent = `${Math.round(this.fn / this.ft)} fps`; this.fn = this.ft = 0; } }
-    if (this.prefs.qualidade !== 'auto' || document.hidden) return; if (this.calma > 0) { this.calma -= dt; return; } if (dt > 0.25) return;
-    this.soma += dt; if (++this.conta < 50) return; const m = this.soma / this.conta; this.soma = this.conta = 0;
-    if (this.teste) { const caiu = m > this.teste; this.teste = --this.voltas > 0 && !caiu ? this.teste : 0; if (caiu) { this.nivel = 1; this.aplica(); this.calma = 1.2; } return; }
-    if (movel && this.nivel === 1 && !this.tentou && m < 1 / 57) { if (++this.folga > 3) { this.tentou = true; this.teste = m < 1 / 75 ? m * 1.12 : 1 / 55; this.voltas = 6; this.nivel = 0; this.aplica(); this.calma = 1.2; } return; } this.folga = 0;
-    if (m > 1 / 48 && this.nivel < NIVEIS.length - 1) { this.nivel += m > 1 / 30 ? 2 : 1; this.nivel = Math.min(this.nivel, NIVEIS.length - 1); this.prefs.nivel = this.nivel; this.aplica(); this.calma = 1.2; this.aoMudar && this.aoMudar(); }
+    if (document.hidden || !this.ritmo.quadro(dt, livre)) return; this.muda = true; if (this.prefs.qualidade === 'auto') { this.prefs.imagem = this.nivel; this.prefs.salva(); }
   }
 
-  desenha(cena, cam) { if (this.perdido) return; this.r.toneMappingExposure = this.E ? this.E.vis.exposicao : 1; this.r.info.reset(); this.r.render(cena, cam); }
+  /** Prepara tudo o que está na cena, até o que ainda está escondido (confete, rastro, chamas), para nada engasgar no meio do jogo. */
+  async aquece(cam) {
+    const { r, E } = this, some = []; if (this.muda) this.aplica(); E.cena.updateMatrixWorld(); await Promise.race([r.compileAsync(E.cena, cam), new Promise(ok => setTimeout(ok, 5000))]); if (this.E !== E) return;
+    E.cena.traverse(o => { if (!o.visible) { some.push(o); o.visible = true; } }); this.desenha(E.cena, cam); for (const o of some) o.visible = false; this.desenha(E.cena, cam);
+    // guarda um exemplar de cada programa: a próxima partida usa os mesmos em vez de montar tudo de novo
+    const guarda = m => { const q = r.properties.get(m), p = q.currentProgram; if (!p || this.presos.has(p)) return; this.presos.add(p); if (m.isShaderMaterial) m.dispose = () => { m.uniforms = q.uniforms = {}; q.uniformsList = null; }; else p.usedTimes++; };
+    guarda(E.sombra.mat); E.cena.traverse(o => { if (o.material) guarda(o.material); });
+  }
+
+  desenha(cena, cam) {
+    if (this.perdido) return; if (this.muda) this.aplica(); const { r, E } = this; r.toneMappingExposure = E ? E.vis.exposicao : 1; r.info.reset();
+    cena.updateMatrixWorld(); if (E) E.sombra.desenha(r, cena); r.render(cena, cam);
+  }
 }

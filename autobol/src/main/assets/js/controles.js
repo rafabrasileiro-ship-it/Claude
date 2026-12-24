@@ -58,6 +58,7 @@ export class Controles {
   /** Rótulo e medidores dos botões. acao: 'lancar' | 'bote' | 'pedir'. */
   mostra(acao, carga, tanque, espera) {
     if (acao !== this.acao) { this.acao = acao; this.txt.textContent = { lancar: 'LANÇAR', bote: 'BOTE', pedir: 'PEDIR' }[acao]; this.bL.dataset.acao = acao; }
-    this.bL.classList.toggle('espera', espera); this.nivelL.style.strokeDashoffset = 100.5 - Math.max(0, carga) * 100.5; this.nivelT.style.strokeDashoffset = 100.5 - tanque * 100.5; this.bT.classList.toggle('vazio', tanque < 0.08);
+    const l = Math.round(201 - Math.max(0, carga) * 201) / 2, t = Math.round(201 - tanque * 201) / 2;            // só mexe na tela quando o medidor anda de verdade
+    if (l !== this.vL) this.nivelL.style.strokeDashoffset = this.vL = l; if (t !== this.vT) { this.nivelT.style.strokeDashoffset = this.vT = t; this.bT.classList.toggle('vazio', tanque < 0.08); } if (espera !== this.vE) this.bL.classList.toggle('espera', this.vE = espera);
   }
 }

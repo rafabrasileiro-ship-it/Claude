@@ -34,8 +34,8 @@ export class Hud {
     const A = this.antes, t = p.ouro ? 'OURO' : relogio(p.tempo);
     for (let i = 0; i < 2; i++) if (A['g' + i] !== p.placar[i]) { this.gols[i].textContent = p.placar[i]; if (A['g' + i] !== undefined) { this.gols[i].classList.remove('pula'); void this.gols[i].offsetWidth; this.gols[i].classList.add('pula'); } A['g' + i] = p.placar[i]; }
     if (A.t !== t) { this.tempo.textContent = A.t = t; this.tempo.classList.toggle('fim', !p.ouro && p.tempo <= 10); this.tempo.classList.toggle('ouro', p.ouro); }
-    // minimapa a cada dois quadros
-    this.par = !this.par; if (this.par && this.mapa.width > 10) {
+    // minimapa: 30 vezes por segundo bastam
+    const agora = performance.now(); if (agora - (this.tMapa || 0) > 30 && this.mapa.width > 10) { this.tMapa = agora;
       if (!this.fundo) this.campo(); const g = this.g, w = this.mapa.width, h = this.mapa.height, e = this.esc; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); g.drawImage(this.fundo, 0, 0); g.setTransform(e, 0, 0, e, w / 2, h / 2);
       for (const q of p.pastilhas) if (q.espera <= 0) { g.fillStyle = '#3df0b4'; g.beginPath(); g.arc(q.x, q.z, 1.7, 0, 7); g.fill(); }
       vista.carros.forEach((v, i) => { const s = v.s; g.save(); g.translate(s.x, s.z); g.rotate(Math.PI - s.h); g.beginPath(); g.moveTo(0, -5.6); g.lineTo(4, 4.4); g.lineTo(-4, 4.4); g.closePath(); g.fillStyle = this.cores[v.c.time]; g.fill(); g.lineWidth = i === meu ? 2 : 1; g.strokeStyle = i === meu ? '#fff' : '#ffffff90'; g.stroke(); g.restore(); });

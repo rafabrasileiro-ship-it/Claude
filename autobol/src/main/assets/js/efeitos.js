@@ -132,14 +132,15 @@ export class Decalques {
             float luz = max(aro(r, 0.80, 0.93) * (g < cheio ? 1.0 : 0.25), raio * mix(0.3, 1.0, on)), base = 1.0 - smoothstep(0.97, 1.0, r);
             a = max(luz, base * 0.62) * vC.a; c = mix(vec3(0.012, 0.03, 0.028) + c * 0.16 * on * (0.75 + 0.25 * sin(uT * 5.0)) * (1.0 - r * 0.6), c * mix(1.0, 1.7, on), luz); }
           else if (k == 3) { a = (aro(r, 0.86, 0.97) + aro(r, 0.0, 0.10)) * vC.a; }
-          else { a = aro(r, vB.w * 0.72, vB.w) * vC.a; soma = 0.8; }
+          else if (k == 4) { a = aro(r, vB.w * 0.72, vB.w) * vC.a; soma = 0.8; }
+          else { float q = max(0.0, 1.0 - r); a = q * q * vC.a; soma = 1.0; }
           if (a < 0.004) discard; gl_FragColor = vec4(c, 1.0);${FIM} gl_FragColor = vec4(gl_FragColor.rgb * a, a * (1.0 - soma)); }`,
     }));
     this.obj.frustumCulled = false; this.obj.renderOrder = 2;
   }
 
   comeca() { this.n = 0; }
-  /** tipo 0 sombra, 1 anel com seta, 2 pastilha (extra = carga), 3 alvo, 4 onda (extra = raio) */
+  /** tipo 0 sombra, 1 anel com seta, 2 pastilha (extra = carga), 3 alvo, 4 onda (extra = raio), 5 clarão */
   poe(tipo, x, z, rumo, lx, lz, c, alfa, extra = 0, y = 0.03) {
     if (this.n >= this.max) return;
     const i = this.n++ * 4; this.a.set([x, y, z, rumo], i); this.b.set([lx, lz, tipo, extra], i); this.c.set([c[0], c[1], c[2], alfa], i);
@@ -180,8 +181,45 @@ export class Fita {
 
 export const rgb = cor;
 
-/** Cor do fogo do turbo em cada nível do nitro: [miolo, corpo]. */
-export const CHAMAS = [[[3.2, 2.2, 0.9], [2.6, 0.85, 0.2]], [[3.4, 3.1, 1.7], [3.0, 1.6, 0.22]], [[2.0, 3.4, 1.5], [0.35, 2.6, 0.45]], [[2.7, 1.9, 3.5], [1.4, 0.35, 3.3]], [[2.6, 3.4, 3.5], [0.25, 2.3, 3.4]]];
+/** Cores do jato em cada nível do nitro, prontas para a tela: [miolo, corpo, luz no chão]. */
+export const JATOS = [[[1, 0.95, 0.72], [1, 0.42, 0.05], [1.0, 0.30, 0.03]], [[1, 0.99, 0.84], [1, 0.72, 0.06], [1.0, 0.50, 0.04]], [[0.90, 1, 0.82], [0.14, 0.88, 0.24], [0.06, 0.80, 0.12]], [[0.97, 0.88, 1], [0.60, 0.20, 1], [0.40, 0.08, 1.0]], [[0.90, 0.99, 1], [0.05, 0.64, 1], [0.03, 0.45, 1.0]]];
+
+/** Jatos de fogo dos escapes: um cone macio e um clarão na boca de cada cano, todos num desenho só. */
+export class Jatos {
+  constructor(max = 40) {
+    this.max = max; this.n = 0; const N = 14, H = 10, q = [], idx = [];
+    for (let j = 0; j <= H; j++) for (let i = 0; i <= N; i++) { q.push(i / N * 6.2831853, j / H, 0); if (i < N && j < H) { const k = j * (N + 1) + i; idx.push(k, k + 1, k + N + 2, k, k + N + 2, k + N + 1); } }
+    const b = q.length / 3; q.push(-1, -1, 1, 1, -1, 1, 1, 1, 1, -1, 1, 1); idx.push(b, b + 1, b + 2, b, b + 2, b + 3);
+    const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(q), 3)); g.setIndex(idx);
+    this.at = ['a', 'b', 'c', 'd'].map(k => { this[k] = new Float32Array(max * 4); const at = new THREE.InstancedBufferAttribute(this[k], 4).setUsage(THREE.DynamicDrawUsage); g.setAttribute('i' + k, at); return at; }); this.u = { uT: { value: 0 } };
+    this.obj = new THREE.Mesh(g, new THREE.ShaderMaterial({
+      uniforms: this.u, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
+      vertexShader: `attribute vec4 ia, ib, ic, id; varying vec3 vN, vV, vC, vM; varying vec4 vU; uniform float uT;
+        void main() { vec3 d = ib.xyz, a = normalize(abs(d.y) < 0.9 ? cross(d, vec3(0.0, 1.0, 0.0)) : cross(d, vec3(1.0, 0.0, 0.0))), b = cross(d, a), p; float f = ia.w, r = ib.w, s = id.w, u = position.y;
+          if (position.z < 0.5) { float an = position.x, vivo = 0.90 + 0.10 * sin(uT * 61.0 + s * 9.0) * sin(uT * 37.0 + s), perfil = mix(1.0, 1.18, smoothstep(0.0, 0.18, u)) * pow(1.0 - u, 0.75) * (1.0 + u * 0.22 * sin(an * 2.0 + uT * 41.0 - u * 9.0 + s));
+            vN = a * cos(an) + b * sin(an); p = ia.xyz + d * u * ic.w * vivo * (0.35 + 0.65 * f) + (vN * perfil + (a * sin(uT * 29.0 - u * 7.0 + s) + b * sin(uT * 33.0 - u * 6.0 + s * 2.0)) * 0.10 * u) * r * (0.7 + 0.3 * f); vec3 v = normalize(cameraPosition - p); vV = v - d * dot(v, d) + vec3(1e-4); }
+          else { vec3 v = normalize(cameraPosition - ia.xyz), x = normalize(cross(vec3(0.0, 1.0, 0.0), v)); p = ia.xyz + d * r * 0.5 + (x * position.x + cross(v, x) * position.y) * r * (1.9 + 0.2 * sin(uT * 47.0 + s)); vN = vec3(position.xy, 0.0); vV = vec3(1.0); }
+          vU = vec4(position.x, u, position.z, f); vC = ic.rgb; vM = id.rgb; gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0); }`,
+      fragmentShader: `varying vec3 vN, vV, vC, vM; varying vec4 vU; uniform float uT;
+        void main() { float a, m;
+          if (vU.z > 0.5) { float q = max(0.0, 1.0 - length(vN.xy)); a = q * q * 0.85; m = smoothstep(0.45, 1.0, q); }
+          else { float u = vU.y, k = abs(dot(normalize(vN), normalize(vV))), nos = 0.80 + 0.20 * sin(u * 24.0 - uT * 52.0 + vU.x * 2.0); a = pow(k, 1.25) * pow(1.0 - u, 1.1) * nos; m = smoothstep(0.42, 1.0, k * (1.10 - u * 1.6) + 0.16 * pow(0.5 + 0.5 * cos(u * 30.0), 3.0) * (1.0 - u)); }
+          a *= smoothstep(0.0, 0.25, vU.w); if (a < 0.004) discard; gl_FragColor = vec4(mix(vC, vM, m) * a, a * 0.72); }`,
+    }));
+    this.obj.frustumCulled = false; this.obj.renderOrder = 7;
+  }
+  comeca() { this.n = 0; }
+  /** Boca em (x, y, z), sopro na direção (dx, dy, dz), raio da boca, comprimento, força 0 a 1, nível do nitro 1 a 5. */
+  poe(x, y, z, dx, dy, dz, raio, comp, forca, nitro) {
+    if (this.n >= this.max) return; const i = this.n * 4, [m, c] = JATOS[nitro - 1], { a, b, d } = this, e = this.c; a[i] = x; a[i + 1] = y; a[i + 2] = z; a[i + 3] = forca; b[i] = dx; b[i + 1] = dy; b[i + 2] = dz; b[i + 3] = raio; e[i] = c[0]; e[i + 1] = c[1]; e[i + 2] = c[2]; e[i + 3] = comp; d[i] = m[0]; d[i + 1] = m[1]; d[i + 2] = m[2]; d[i + 3] = this.n++ * 2.4;
+  }
+  fecha(t) { this.u.uT.value = t % 1000; this.obj.geometry.instanceCount = this.n; this.obj.visible = this.n > 0; if (this.n) for (const at of this.at) at.needsUpdate = true; }
+}
+
+/** Para onde o cano sopra, no eixo do carro: [lado, alto, frente]. Escape lateral abre para fora; chaminé, para cima. */
+export const sopro = (info, q) => info.fumaca_cima ? [0, 1, 0] : Math.abs(q[0]) > 1 ? [Math.sign(q[0]) * 0.5, 0.05, -0.8645] : [0, 0, -1];
+/** Tamanho do jato de cada carro: [raio da boca, comprimento]. A turbina do Foguete tem a boca dela. */
+export const medidaJato = info => info.bocal_r ? [info.bocal_r * 0.86, 3.4] : info.fumaca_cima ? [0.11, 1.25] : [0.12, 1.55];
 
 /** Muro invisível: onde a bola bate, uma malha de hexágonos acende e some. */
 export class Campo {

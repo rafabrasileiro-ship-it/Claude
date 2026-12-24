@@ -5,7 +5,7 @@ import { volta, limita } from './sim.js';
 import { criaCarro, veste } from './carro3d.js';
 import { criaGoleiro, animaGoleiro } from './goleiro3d.js';
 import { criaBola } from './bola3d.js';
-import { Particulas, Marcas, Decalques, Fita, Campo, rgb, CHAMAS } from './efeitos.js';
+import { Particulas, Marcas, Decalques, Fita, Campo, Jatos, JATOS, medidaJato, rgb, sopro } from './efeitos.js';
 
 const NC = 12, NB = 8, NG = 6;                          // números por carro, bola e goleiro em cada foto
 const mix = (a, b, t) => a + (b - a) * t;
@@ -33,13 +33,13 @@ export class Vista {
     this.cores = op.cores; this.rgbTime = op.cores.map(rgb); this.grupo = new THREE.Group(); E.cena.add(this.grupo);
     const ref = { reflexo: op.reflexo ?? 1 }, refCarro = { ...ref, u: E.u };
     this.carros = partida.carros.map(c => {
-      const v = criaCarro(mod.carros, c.modelo.id, op.cores[c.time], refCarro), pecas = c.modelo.niveis; this.grupo.add(v.grupo); veste(v, pecas); v.cha = CHAMAS[pecas ? pecas[1] - 1 : 0];
-      return Object.assign(v, { c, s: { x: 0, y: 0, z: 0, h: 0, vf: 0, w: 0, derrapa: 0, turbo: 0, freando: 0, tonto: 0, carga: -1, bote: 0 }, rol: 0, vrol: 0, arf: 0, varf: 0, alt: 0, valt: 0, vfa: 0, dir: 0, coice: 0, sol: 1, claro: 1, pinga: 0, fogo: 0 });
+      const v = criaCarro(mod.carros, c.modelo.id, op.cores[c.time], refCarro), pecas = c.modelo.niveis; this.grupo.add(v.grupo); veste(v, pecas); v.nitro = pecas ? pecas[1] : 1; v.boca = medidaJato(v.info); v.jato = 0;
+      return Object.assign(v, { c, s: { x: 0, y: 0, z: 0, h: 0, vf: 0, w: 0, derrapa: 0, turbo: 0, freando: 0, tonto: 0, carga: -1, bote: 0 }, rol: 0, vrol: 0, arf: 0, varf: 0, alt: 0, valt: 0, vfa: 0, dir: 0, coice: 0, sol: 1, claro: 1, pinga: 0 });
     });
     this.goleiros = partida.goleiros.map(g => { const v = criaGoleiro(mod.goleiros, E.vis.goleiro, op.cores[g.time], ref); this.grupo.add(v.grupo); return Object.assign(v, { g, e: { x: 0, z: 0, vx: 0, mergulho: 0, lado: 1, tonto: 0 }, humor: 0 }); });
     this.bola = criaBola(ref); this.grupo.add(this.bola); this.b = { x: 0, y: BOLA_R, z: 0, viva: 1, v: 0 }; this.bAnt = new THREE.Vector3(); this.corBola = new THREE.Color('#15171c'); this.alvoCor = new THREE.Color();
-    this.fx = new Particulas(op.leve ? 380 : 700); this.marcas = new Marcas(E.vis.marca, op.leve ? 500 : 900); this.dec = new Decalques(44); this.rastro = new Fita(26); this.mira = new Fita(20, { mira: true }); this.campo = new Campo();
-    this.grupo.add(this.fx.obj, this.marcas.obj, this.dec.obj, this.rastro.obj, this.mira.obj, this.campo.grupo);
+    this.fx = new Particulas(op.leve ? 380 : 700); this.marcas = new Marcas(E.vis.marca, op.leve ? 500 : 900); this.dec = new Decalques(44); this.rastro = new Fita(26); this.mira = new Fita(20, { mira: true }); this.campo = new Campo(); this.jatos = new Jatos();
+    this.grupo.add(this.jatos.obj, this.fx.obj, this.marcas.obj, this.dec.obj, this.rastro.obj, this.mira.obj, this.campo.grupo);
     this.trilha = new Float32Array(26 * 3); this.miraPts = new Float32Array(20 * 3); this.ondas = []; this.corPo = rgb(E.vis.poeira); this.qa = new THREE.Quaternion(); this.qb = new THREE.Quaternion(); this.chama = 0;
     this.lua = E.est.g < 15; this.gelo = E.est.id === 'antartida'; this.neon = E.est.id === 'toquio'; this.v3 = new THREE.Vector3();
   }
@@ -103,7 +103,7 @@ export class Vista {
 
   /** Atualiza tudo para o quadro. ops: { mira: {rumo, v, noGol, carga} | null, dono (time com a bola ou -1), aoVivo } */
   quadro(dt, camera, ops = {}) {
-    this.t += dt; const { E, b, t, dec } = this; E.atualiza(dt); dec.comeca();
+    this.t += dt; const { E, b, t, dec } = this; E.atualiza(dt); dec.comeca(); this.jatos.comeca();
     for (const v of this.carros) this.carro(v, dt, ops);
     // bola
     const viva = b.viva > 0.5; this.bola.visible = viva; this.bola.position.set(b.x, b.y, b.z);
@@ -128,7 +128,7 @@ export class Vista {
     // pastilhas e ondas
     for (const q of this.p.pastilhas) dec.poe(2, q.x, q.z, 0, 1.9, 1.9, q.espera > 0 ? [0.55, 0.6, 0.6] : [0.18, 1.0, 0.72], 0.9, q.espera > 0 ? 1 - q.espera / 7 : 1, 0.028);
     for (let i = this.ondas.length - 1; i >= 0; i--) { const o = this.ondas[i]; o.t += dt; if (o.t >= o.dura) { this.ondas.splice(i, 1); continue; } if (o.t < 0) continue; const k = o.t / o.dura; dec.poe(4, o.x, o.z, 0, o.r, o.r, o.c, (1 - k) * (1 - k), 1 - (1 - k) ** 3, o.y); }
-    dec.fecha(t); this.fx.atualiza(dt); this.campo.atualiza(dt); this.marcas.u.uT.value = t; this.tremor = Math.max(0, this.tremor - dt * 2.4);
+    dec.fecha(t); this.jatos.fecha(t); this.fx.atualiza(dt); this.campo.atualiza(dt); this.marcas.u.uT.value = t; this.tremor = Math.max(0, this.tremor - dt * 2.4);
     if (E.torcida) { const u = E.torcida.material.uniforms; u.uAnimo.value.x = aprox(u.uAnimo.value.x, ops.animo ? ops.animo[0] : 0.3, 5, dt); u.uAnimo.value.y = aprox(u.uAnimo.value.y, ops.animo ? ops.animo[1] : 0.3, 5, dt); }
   }
 
@@ -155,12 +155,14 @@ export class Vista {
       this.marcas.risca(c.i * 4 + i, x, z, sx, cz, 0.17, chao ? limita(arr * 0.75 + (this.neon ? 0 : vel > 8 ? 0.10 : 0), 0, 0.62) : 0, t);
       if (chao && v.pinga > 1) { v.pinga -= 1; this.fx.nova({ x, y: 0.15, z, vx: -sx * vel * 0.12 + (R() - 0.5) * 2, vy: 0.8 + R() * 1.4 + arr, vz: -cz * vel * 0.12 + (R() - 0.5) * 2, cor: this.corPo, tipo: this.gelo && R() < 0.3 ? 6 : 0, de: 0.3, ate: 1.1 + arr * 1.2, dura: (0.5 + R() * 0.5) * (this.lua ? 2.2 : 1), alfa: 0.24 + 0.22 * Math.min(1, arr), arrasto: 1.6, giro: R() - 0.5, peso: this.lua ? 0.6 : 0 }); }
     });
-    // turbo: chamas nos escapes
-    if (s.turbo) { v.fogo += dt * 95; while (v.fogo > 1) { v.fogo -= 1; for (const q of info.bocal) { const g = info.bocal_r ? 1 : 0, cima = info.fumaca_cima, x = s.x + cz * q[0] + sx * q[2], z = s.z - sx * q[0] + cz * q[2], f = 7 + R() * 5; this.fx.nova({ x, y: s.y + q[1], z, vx: s.vf * sx * 0.55 - (cima ? 0 : sx * f), vy: cima ? 5 : (R() - 0.3) * 0.8, vz: s.vf * cz * 0.55 - (cima ? 0 : cz * f), cor: v.cha[R() < 0.35 ? 0 : 1], tipo: 4, soma: 1, de: g ? 0.62 : 0.30, ate: g ? 0.18 : 0.08, dura: 0.12 + R() * (g ? 0.16 : 0.1), alfa: 0.9, giro: 8 }); } } }
-    else if (info.fumaca_cima && ac > 9 && R() < dt * 30) for (const q of info.bocal) this.fx.nova({ x: s.x + cz * q[0] + sx * q[2], y: q[1], z: s.z - sx * q[0] + cz * q[2], vy: 2.4, vx: (R() - 0.5), cor: [0.12, 0.12, 0.13], tipo: 0, de: 0.2, ate: 0.9, dura: 0.6, alfa: 0.4, arrasto: 1 });
+    // turbo: jatos nos escapes, com o clarão deles no chão
+    v.jato = s.turbo ? aprox(v.jato, 1, 22, dt) : Math.max(0, v.jato - dt * 6);
+    if (v.jato > 0.04) { const cima = info.fumaca_cima, [r, comp] = v.boca; for (const q of info.bocal) { const [l, y, t2] = sopro(info, q); this.jatos.poe(s.x + cz * q[0] + sx * q[2], s.y + q[1] + v.alt, s.z - sx * q[0] + cz * q[2], cz * l + sx * t2, y, cz * t2 - sx * l, r, comp, v.jato, v.nitro); }
+      const q = info.bocal[0]; if (!cima) dec.poe(5, s.x + sx * (q[2] - comp * 0.45), s.z + cz * (q[2] - comp * 0.45), s.h, 1.7, 1.3 + comp * 0.6, JATOS[v.nitro - 1][2], 0.6 * v.jato * limita(1 - s.y / 2, 0, 1)); }
+    if (!s.turbo && info.fumaca_cima && ac > 9 && R() < dt * 30) for (const q of info.bocal) this.fx.nova({ x: s.x + cz * q[0] + sx * q[2], y: q[1], z: s.z - sx * q[0] + cz * q[2], vy: 2.4, vx: (R() - 0.5), cor: [0.12, 0.12, 0.13], tipo: 0, de: 0.2, ate: 0.9, dura: 0.6, alfa: 0.4, arrasto: 1 });
     // ímã do Gatuno: faíscas até a bola do rival
     if (info.ima && this.b.viva && ops.dono >= 0 && ops.dono !== c.time) { const dx = this.b.x - s.x, dz = this.b.z - s.z, dist = Math.hypot(dx, dz); if (dist < 7.5 && dx * sx + dz * cz > 0 && R() < dt * 40) { const q = info.ima[R() < 0.5 ? 0 : 1], x = s.x + cz * q[0] + sx * q[2], z = s.z - sx * q[0] + cz * q[2], n = 5; for (let i = 1; i <= n; i++) { const f = i / n; this.fx.nova({ x: mix(x, this.b.x, f) + (R() - 0.5) * 0.5, y: mix(q[1], this.b.y, f) + (R() - 0.5) * 0.5, z: mix(z, this.b.z, f) + (R() - 0.5) * 0.5, cor: this.rgbTime[c.time].map(k2 => k2 * 2 + 0.8), tipo: 6, soma: 1, de: 0.13, ate: 0.03, dura: 0.10, alfa: 1 }); } } }
   }
 
-  descarta() { this.E.cena.remove(this.grupo); this.grupo.traverse(o => { if (o.material) o.material.dispose(); }); for (const o of [this.fx, this.marcas, this.dec, this.rastro, this.mira]) o.obj.geometry.dispose(); this.bola.geometry.dispose(); }
+  descarta() { this.E.cena.remove(this.grupo); this.grupo.traverse(o => { if (o.material) o.material.dispose(); }); for (const o of [this.fx, this.marcas, this.dec, this.jatos, this.rastro, this.mira]) o.obj.geometry.dispose(); this.bola.geometry.dispose(); }
 }

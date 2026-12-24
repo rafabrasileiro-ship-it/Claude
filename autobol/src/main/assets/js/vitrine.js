@@ -2,7 +2,7 @@
 // o capô abre, o motor velho sai no guincho, o novo entra e ronca pela primeira vez. Dá para girar com o dedo.
 import * as THREE from './lib/three.module.min.js';
 import { criaCarro, criaMotor, materialCarro, veste } from './carro3d.js';
-import { Decalques, Particulas, rgb, CHAMAS } from './efeitos.js';
+import { Decalques, Particulas, Jatos, JATOS, medidaJato, sopro, rgb } from './efeitos.js';
 
 const R = Math.random, lim = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, suave = t => { t = lim(t); return t * t * (3 - 2 * t); }, mix = (a, b, k) => a + (b - a) * k;
 /** Passa um pouco do ponto e volta, como tampa pesada no fim do curso. */
@@ -38,7 +38,7 @@ const curva = (c, t) => { let i = 1; while (i < c.length - 1 && c[i][0] < t) i++
 export class Vitrine {
   /** modelos: carros da partida (leves); fonte: { detalhe(id), motores(id) }, promessas com o carro completo e os cinco motores dele. */
   constructor(E, modelos, cor, fonte, som) {
-    this.E = E; this.mod = modelos; this.fonte = fonte; this.som = som; this.cor = cor; this.grupo = new THREE.Group(); E.cena.add(this.grupo); this.dec = new Decalques(4); this.fx = new Particulas(320); this.grupo.add(this.dec.obj, this.fx.obj);
+    this.E = E; this.mod = modelos; this.fonte = fonte; this.som = som; this.cor = cor; this.grupo = new THREE.Group(); E.cena.add(this.grupo); this.dec = new Decalques(4); this.fx = new Particulas(320); this.jatos = new Jatos(8); this.jato = 0; this.grupo.add(this.dec.obj, this.jatos.obj, this.fx.obj);
     this.a = 0.7; this.va = 0; this.y = 0; this.vy = 0; this.t = 0; this.po = rgb(E.vis.poeira); this.lum = {}; this.ox = null; this.oy = 0;
     this.oficina = false; this.parte = 'motor'; this.niveis = [1, 1, 1, 1, 1, 1]; this.capo = 0; this.querCapo = 0; this.giro = 0; this.ex = 0; this.treme = 0; this.matMotor = materialCarro(cor, { u: E.u }); this.festa = null; this.livre = { x: 0.5, y: 0.5, w: 1, h: 1 };
   }
@@ -124,10 +124,9 @@ export class Vitrine {
   }
   roda([x, y, z], n, f) { for (let i = 0; i < n; i++) { const a = i / n * 6.28, v = f * (0.8 + R() * 0.4); this.fx.nova({ x: x + Math.cos(a) * 0.35, y, z: z + Math.sin(a) * 0.35, vx: Math.cos(a) * v, vy: 0.3 + R() * 0.5, vz: Math.sin(a) * v, cor: this.po, tipo: 0, de: 0.12, ate: 0.55, dura: 0.7, alfa: 0.30, arrasto: 4 }); } }
   fogo(dt, giro) {
-    const i = this.carro.info, sx = Math.sin(this.a), cz = Math.cos(this.a), cs = CHAMAS[this.id === 'gatuno' && this.niveis[1] < 4 ? 3 : this.niveis[1] - 1], forte = lim((giro - 0.55) * 2.4); this.fg = (this.fg || 0) + dt * (forte > 0 ? (this.carro.info.bocal_r ? 44 : 60) * forte : giro > 0.08 ? 7 : 0);
+    const i = this.carro.info, sx = Math.sin(this.a), cz = Math.cos(this.a), forte = lim((giro - 0.55) * 2.4); this.jato = Math.max(this.jato, forte); this.fg = (this.fg || 0) + dt * (giro > 0.08 ? 7 + 10 * forte : 0);
     while (this.fg > 1) { this.fg--; for (const q of i.bocal) { const g = i.bocal_r ? 1 : 0, cima = i.fumaca_cima, [x, y, z] = this.noMundo(q);
-      if (forte > 0) { const f = 3.5 + R() * 3; this.fx.nova({ x, y, z, vx: cima ? 0 : -sx * f, vy: cima ? 4 : (R() - 0.3) * 0.5, vz: cima ? 0 : -cz * f, cor: cs[R() < 0.25 ? 0 : 1], tipo: 4, soma: 0.7, de: (g ? 0.52 : 0.22) * (0.6 + 0.4 * forte), ate: g ? 0.14 : 0.05, dura: 0.12 + R() * 0.12, alfa: g ? 0.42 : 0.6, giro: 8 }); }
-      if (R() < 0.35) this.fx.nova({ x, y, z, vx: cima ? (R() - 0.5) * 0.4 : -sx * 1.6, vy: cima ? 2 : 0.5, vz: cima ? (R() - 0.5) * 0.4 : -cz * 1.6, cor: cima ? [0.10, 0.10, 0.11] : [0.45, 0.45, 0.47], tipo: 0, de: 0.14, ate: 0.8, dura: 0.8, alfa: 0.22, arrasto: 1.4, giro: R() - 0.5 }); } }
+      if (R() < 0.5 && !(g && forte > 0)) this.fx.nova({ x, y, z, vx: cima ? (R() - 0.5) * 0.4 : -sx * 1.6, vy: cima ? 2 : 0.5, vz: cima ? (R() - 0.5) * 0.4 : -cz * 1.6, cor: cima ? [0.10, 0.10, 0.11] : [0.45, 0.45, 0.47], tipo: 0, de: 0.14, ate: 0.8, dura: 0.8, alfa: 0.22, arrasto: 1.4, giro: R() - 0.5 }); } }
   }
 
   /* ---------------------------------------------------------------- a cada quadro */
@@ -143,7 +142,13 @@ export class Vitrine {
       this.vc = (this.vc || 0) + (-(this.yc || 0) * 260 - (this.vc || 0) * 14) * d1; this.yc = (this.yc || 0) + this.vc * d1; c.chassi.position.y = this.yc * 0.5 + (g > 0.05 ? Math.sin(this.t * 71) * 0.0035 * g : 0); c.chassi.rotation.z = g > 0.05 ? Math.sin(this.t * 53) * 0.0022 * g : 0;
       c.grupo.position.y = this.y; c.grupo.rotation.y = this.a; this.E.luzEm(0, 0, this.lum); c.luz(this.lum.sol, this.lum.luz); this.matMotor.userData.u.uSol.value = this.lum.sol * (0.55 + 0.45 * this.capo); this.matMotor.userData.u.uBrilho.value = 0.75 + 0.5 * g;
     }
-    this.dec.comeca(); this.dec.poe(0, 0, 0, this.a, 1.5, 2.8, [0, 0, 0], 0.75 * Math.max(0, 1 - this.y / 4)); this.dec.fecha(this.t); this.fx.atualiza(d1); this.olha(dt, camera, livre); this.E.foca(0, 0, of ? 7 : 14);
+    this.acende(d1); this.dec.comeca(); if (c && this.jato > 0.04 && !c.info.fumaca_cima) { const [, comp] = medidaJato(c.info), z = c.info.bocal[0][2] - comp * 0.45, p = this.noMundo([0, 0, z]); this.dec.poe(5, p[0], p[2], this.a, 1.7, 1.3 + comp * 0.6, JATOS[this.niveis[1] - 1][2], 0.7 * this.jato); } this.dec.poe(0, 0, 0, this.a, 1.5, 2.8, [0, 0, 0], 0.75 * Math.max(0, 1 - this.y / 4)); this.dec.fecha(this.t); this.fx.atualiza(d1); this.olha(dt, camera, livre); this.E.foca(0, 0, of ? 7 : 14);
+  }
+
+  /** Jatos nos escapes enquanto o motor grita; apagam sozinhos. */
+  acende(dt) {
+    this.jatos.comeca(); const c = this.carro; if (c && this.jato > 0.04) { const i = c.info, [r, comp] = medidaJato(i), k = i.bocal_r ? 0.55 : 0.62, sx = Math.sin(this.a), cz = Math.cos(this.a); for (const q of i.bocal) { const [x, y, z] = this.noMundo(q), [l, alto, f] = sopro(i, q); this.jatos.poe(x, y + c.chassi.position.y, z, cz * l + sx * f, alto, cz * f - sx * l, r * (i.bocal_r ? 1 : 0.62), comp * k, this.jato, this.niveis[1]); } }
+    this.jatos.fecha(this.t); this.jato = Math.max(0, this.jato - dt * 7);
   }
 
   olha(dt, camera, livre) {
@@ -156,5 +161,5 @@ export class Vitrine {
     camera.aplica(dt, treme * 0.45); if (this.ox === null) { this.ox = x; this.oy = y; } const f = 1 - Math.exp(-6 * dt); this.ox += (x - this.ox) * f; this.oy += (y - this.oy) * f; k.setViewOffset(w, h, this.ox * w, this.oy * h, w, h);
   }
 
-  descarta(camera) { this.fim = true; if (this.som) this.som.prova(null); camera.cam.near = 0.3; camera.cam.clearViewOffset(); this.E.cena.remove(this.grupo); this.tira(); if (this.gancho) this.gancho.geometry.dispose(); this.matMotor.dispose(); for (const o of [this.dec, this.fx]) { o.obj.geometry.dispose(); o.obj.material.dispose(); } }
+  descarta(camera) { this.fim = true; if (this.som) this.som.prova(null); camera.cam.near = 0.3; camera.cam.clearViewOffset(); this.E.cena.remove(this.grupo); this.tira(); if (this.gancho) this.gancho.geometry.dispose(); this.matMotor.dispose(); for (const o of [this.dec, this.fx, this.jatos]) { o.obj.geometry.dispose(); o.obj.material.dispose(); } }
 }

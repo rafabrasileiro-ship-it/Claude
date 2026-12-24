@@ -1,6 +1,6 @@
 // Goleiros: bonecos de partes soltas (tronco, braços, pernas) mexidos por conta, sem esqueleto.
 import * as THREE from './lib/three.module.min.js';
-import { malhaDe } from './modelo.js';
+import { malhaDe, solida } from './modelo.js';
 import { materialCarro } from './carro3d.js';
 
 const mix = (a, b, t) => a + (b - a) * t;
@@ -10,7 +10,7 @@ export function criaGoleiro(modelos, nome, cor, opcoes) {
   const { pecas, extras } = modelos, info = extras[nome], mat = materialCarro(cor, opcoes);
   const grupo = new THREE.Group(), corpo = new THREE.Group();
   grupo.add(corpo);
-  const peca = (n, pai) => { const m = malhaDe(pecas[nome + '_' + n], mat); m.castShadow = true; pai.add(m); return m; };
+  const peca = (n, pai) => { const m = solida(malhaDe(pecas[nome + '_' + n], mat)); pai.add(m); return m; };
   peca('tronco', corpo);
   const junta = (n, x, y, espelha) => { const g = new THREE.Group(); g.position.set(x, y, 0); if (espelha) { const v = new THREE.Group(); v.scale.x = -1; g.add(v); peca(n, v); } else peca(n, g); corpo.add(g); return g; };
   const [ox, oy] = info.ombro, [qx, qy] = info.quadril;

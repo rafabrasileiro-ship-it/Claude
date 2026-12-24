@@ -1,6 +1,6 @@
 // Carros em 3D: pintura com verniz que espelha o estádio, vidros transparentes, rodas, capô que abre, canhão que recua.
 import * as THREE from './lib/three.module.min.js';
-import { malhaDe } from './modelo.js';
+import { malhaDe, solida } from './modelo.js';
 
 /* O estádio foi fotografado do centro do campo (uAmb). Para o reflexo andar junto com o carro, o raio vai até a parede
    (ou o chão) e a foto é consultada na direção do ponto em que ele bateu. */
@@ -80,7 +80,7 @@ const EIXOS = { x: new THREE.Vector3(1, 0, 0), y: new THREE.Vector3(0, 1, 0), z:
 export function criaMotor({ pecas }, nivel, mat) {
   const grupo = new THREE.Group(), giram = [], nome = 'motor_' + nivel;
   for (const k in pecas) {
-    if (k !== nome && !k.startsWith(nome + '_')) continue; const p = pecas[k], m = malhaDe(p, mat); m.castShadow = true;
+    if (k !== nome && !k.startsWith(nome + '_')) continue; const p = pecas[k], m = solida(malhaDe(p, mat));
     if (!p.extras) { grupo.add(m); continue; }
     const g = new THREE.Group(); g.position.set(...p.extras.pivo); m.position.sub(g.position); g.add(m); grupo.add(g); giram.push({ g, eixo: p.extras.eixo, vel: p.extras.vel });
   }
@@ -92,29 +92,27 @@ export function criaCarro(modelos, id, cor, opcoes = {}) {
   const { pecas, extras } = modelos, info = extras[id], mat = materialCarro(cor, opcoes);
   const grupo = new THREE.Group(), chassi = new THREE.Group();   // chassi inclina; as rodas ficam no chão
   grupo.add(chassi);
-  const corpo = malhaDe(pecas[id], mat);
-  corpo.castShadow = true;
+  const corpo = solida(malhaDe(pecas[id], mat));
   chassi.add(corpo);
   let vidro = null;
   if (pecas[id + '_vidro'] && opcoes.u) { vidro = materialVidro(opcoes); const v = malhaDe(pecas[id + '_vidro'], vidro); v.renderOrder = 3; chassi.add(v); }
   let bocal = null;                                              // o Foguete da garagem usa este bocal enquanto não há motor montado
-  if (pecas[id + '_bocal']) { bocal = malhaDe(pecas[id + '_bocal'], mat); bocal.castShadow = true; chassi.add(bocal); }
+  if (pecas[id + '_bocal']) { bocal = solida(malhaDe(pecas[id + '_bocal'], mat)); chassi.add(bocal); }
   let cano = null;
   if (pecas[id + '_cano']) {
     cano = new THREE.Group(); cano.position.set(0, 1.7, -1.42);          // gira em cima da torre
-    const m = malhaDe(pecas[id + '_cano'], mat); m.castShadow = true; m.position.sub(cano.position);
+    const m = solida(malhaDe(pecas[id + '_cano'], mat)); m.position.sub(cano.position);
     cano.add(m); chassi.add(cano);
   }
   const capos = [];                                              // só no modelo da garagem
   for (const nome in pecas) if (nome.startsWith(id + '_capo')) {
-    const p = pecas[nome], g = new THREE.Group(), m = malhaDe(p, mat); m.castShadow = true;
+    const p = pecas[nome], g = new THREE.Group(), m = solida(malhaDe(p, mat));
     g.position.set(...p.extras.pivo); m.position.sub(g.position); g.add(m); chassi.add(g); capos.push({ g, eixo: Array.isArray(p.extras.eixo) ? new THREE.Vector3(...p.extras.eixo) : EIXOS[p.extras.eixo], ang: p.extras.ang });
   }
   const rodas = [];
   info.rodas.forEach(([x, y, z, r], i) => {
     for (const s of [1, -1]) {
-      const eixo = new THREE.Group(), gira = new THREE.Group(), m = malhaDe(pecas[id + (i ? '_roda_t' : '_roda_d')], mat);
-      m.castShadow = true;
+      const eixo = new THREE.Group(), gira = new THREE.Group(), m = solida(malhaDe(pecas[id + (i ? '_roda_t' : '_roda_d')], mat));
       eixo.position.set(s * x, y, z);
       if (s < 0) { const vira = new THREE.Group(); vira.rotation.y = Math.PI; vira.add(m); gira.add(vira); } else gira.add(m);
       eixo.add(gira); grupo.add(eixo);

@@ -1,6 +1,8 @@
 // Bola: esfera lisa com os 32 gomos desenhados no material (12 pentágonos e 20 hexágonos), costura e brilho.
 import * as THREE from './lib/three.module.min.js';
 import { BOLA_R } from './dados.js';
+import { solida } from './modelo.js';
+import { alivia } from './sombra.js';
 
 function centros() {
   const f = (1 + Math.sqrt(5)) / 2, pent = [], hex = [];
@@ -29,7 +31,6 @@ export function criaBola(opcoes = {}) {
       .replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= 0.72 + 0.28 * smoothstep(-1.0, 0.6, (vec4(normal, 0.0) * viewMatrix).y);');
   };
   mat.customProgramCacheKey = () => 'bola';
-  const m = new THREE.Mesh(new THREE.SphereGeometry(BOLA_R, 48, 32), mat);
-  m.castShadow = true;
+  const m = solida(new THREE.Mesh(new THREE.SphereGeometry(BOLA_R, 48, 32), mat)); alivia(m.geometry, 1, 0.24);
   return m;
 }
