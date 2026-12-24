@@ -250,7 +250,7 @@ final class Screens {
     private void pickCar() {
         final int[] ls = g.carList(); g.pickIdx = Math.max(0, Math.min(ls.length - 1, g.pickIdx)); final int ci = ls[g.pickIdx]; final Catalog.Chassis ch = Catalog.CHASSIS[ci]; boolean starter = g.pickMode == 0, locked = !starter && save.locked(ci); final int won = Catalog.prizeOf(ci);
         float W = u.W, H = u.H, pw = Math.max(218f, Math.min(268f, W * .355f)), px = W - pw, bh = Math.max(40f, Math.min(48f, H * .14f));
-        Loadout l = new Loadout(); l.chassis = ci; if (starter) { l.weapon[0] = -1; l.weapon[3] = -1; } else { for (int i = 0; i < 4; i++) { l.weapon[i] = save.lo.weapon[i]; l.wlvl[i] = save.lo.wlvl[i]; } System.arraycopy(save.partLvl[ci], 0, l.part, 0, 6); }
+        Loadout l = new Loadout(); l.chassis = ci; if (starter) { l.weapon[0] = -1; l.weapon[3] = -1; } else l = save.of(ci);   // cada veículo aparece com o que é dele
         near[0] = ls[(g.pickIdx + 1) % ls.length]; near[1] = ls[(g.pickIdx + ls.length - 1) % ls.length]; float mid = (px + u.L0) * .5f + 10f;
         car(l, (mid - u.L0) / (u.R0 - u.L0), .63f, 1.12f * g.carZoom, locked ? .35f : .9f, false, near);
         u.shade(px - 70f, u.T0, u.R0 - px + 70f, u.B0 - u.T0, true, 0x00060709, 0xD8060709);
@@ -267,11 +267,11 @@ final class Screens {
         float by = H - bh; u.push(30f, 0f, .08f); boolean owned = save.ownChassis[ci], using = save.lo.chassis == ci;
         if (starter) { if (u.btn("ESCOLHER ▶", px, by, pw, bh, Ui.PRIMARY)) { g.pickCar = ci; g.pickIdx = 0; g.go(GameView.St.PICK_WEAPON); } }
         else if (using) u.btn("EM USO ✓", px, by, pw, bh, Ui.DARK);
-        else if (owned) { if (u.btn("USAR ESTE", Icon.CAR, px, by, pw, bh, Ui.PRIMARY)) { save.lo.chassis = ci; save.sync(); save.save(); g.toast(ch.name + " pronto na oficina"); } }
+        else if (owned) { if (u.btn("USAR ESTE", Icon.CAR, px, by, pw, bh, Ui.PRIMARY)) { save.use(ci); g.toast(ch.name + " pronto na oficina"); } }
         else if (locked) u.btn(won >= 0 ? "🔒 TERMINE O PLANETA " + (won + 1) : "🔒 PLANETA " + (ch.unlock + 1), px, by, pw, bh, Ui.LOCKED);
-        else if (u.btn("COMPRAR " + g.money(ch.price), Icon.CASH, px, by, pw, bh, save.cash >= ch.price ? Ui.BUY : Ui.LOCKED)) {
-            if (save.cash < ch.price) g.toast("Faltam " + g.money(ch.price - save.cash));
-            else g.ask("COMPRAR " + ch.name.toUpperCase() + "?", "O preço é " + g.money(ch.price) + ". Restam " + g.money(save.cash - ch.price) + " depois da compra.", "COMPRAR", () -> { if (save.cash < ch.price || save.ownChassis[ci]) return; save.cash -= ch.price; save.ownChassis[ci] = true; save.lo.chassis = ci; save.sync(); save.save(); g.toast(ch.name + " comprado!"); g.audio.play(Race.SFX_CASH); });
+        else if (u.btn("COMPRAR " + g.money(ch.price), Icon.CASH, px, by, pw, bh, save.funds() >= ch.price ? Ui.BUY : Ui.LOCKED)) {
+            if (save.funds() < ch.price) g.toast("Faltam " + g.money(ch.price - save.funds()));
+            else g.ask("COMPRAR " + ch.name.toUpperCase() + "?", "O preço é " + g.money(ch.price) + ". Restam " + g.money(save.funds() - ch.price) + (save.sandbox ? ", com o que foi gasto no veículo atual de volta." : ". Ele vem só com o equipamento de fábrica: as armas e as peças dos outros veículos ficam neles."), "COMPRAR", () -> { if (save.funds() < ch.price || save.ownChassis[ci]) return; save.buyCar(ci); g.toast(ch.name + " comprado!"); g.audio.play(Race.SFX_CASH); });
         }
         u.pop();
     }
@@ -279,7 +279,7 @@ final class Screens {
     // ------------------------------------------------------------------ veículo-prêmio
     private void prize() {
         final int p = g.prizePlanet(), ci = Catalog.PRIZE_CAR[p]; final Catalog.Chassis ch = Catalog.CHASSIS[ci]; float W = u.W, H = u.H, pw = Math.max(218f, Math.min(268f, W * .355f)), px = W - pw, bh = Math.max(40f, Math.min(48f, H * .14f)), mid = (px + u.L0) * .5f + 6f;
-        Loadout l = new Loadout(); l.chassis = ci; for (int i = 0; i < 4; i++) { l.weapon[i] = save.lo.weapon[i]; l.wlvl[i] = save.lo.wlvl[i]; } System.arraycopy(save.partLvl[ci], 0, l.part, 0, 6);
+        Loadout l = save.of(ci);
         float[] e = Encaixes.P[ci]; float room = 9f * (px - u.L0) / (u.B0 - u.T0), fit = Math.min(1.12f, Math.min(.86f * room / ((e[Encaixes.X1] - e[Encaixes.X0]) * CarGL.K), 4.35f / (e[Encaixes.H] * CarGL.K)));   // o veículo inteiro cabe entre o título e a ficha
         car(l, (mid - u.L0) / (u.R0 - u.L0), .68f, fit * g.carZoom, 1f, false, NONE);
         u.shade(px - 70f, u.T0, u.R0 - px + 70f, u.B0 - u.T0, true, 0x00060709, 0xD8060709); u.shade(u.L0, u.T0, u.R0 - u.L0, H * .46f - u.T0, false, 0xD0060709, 0x00060709); u.glow(mid, H * .98f, 230f, 0x40FFB020);
@@ -295,7 +295,7 @@ final class Screens {
     // ------------------------------------------------------------------ escolha da arma
     private void meter(String n, String v, float k, float x, float y, float w, int color) { u.fit(n, x, y + 10f, 11.5f, Ui.DIM, L, u.semi, w * .5f); u.fit(v, x + w, y + 10f, 15f, Ui.TXT, R, u.head, w * .55f); u.round(x, y + 14f, w, 4f, 2f, 0x2EFFFFFF); if (k > 0f) u.round(x, y + 14f, Math.max(4f, w * Math.min(1f, k) * u.in(.15f)), 4f, 2f, color); }
     private void pickWeapon() {
-        int[][] ls = g.weaponList(); g.pickIdx = Math.max(0, Math.min(ls.length - 1, g.pickIdx)); final int cat = ls[g.pickIdx][0], wi = ls[g.pickIdx][1]; final Catalog.Weapon wd = Catalog.WEAPONS[cat][wi]; boolean starter = g.pickMode == 0, empty = !starter && save.lo.weapon[cat] < 0; int lvl = starter ? 0 : save.wLvl[cat][wi];
+        int[][] ls = g.weaponList(); g.pickIdx = Math.max(0, Math.min(ls.length - 1, g.pickIdx)); final int cat = ls[g.pickIdx][0], wi = ls[g.pickIdx][1]; final Catalog.Weapon wd = Catalog.WEAPONS[cat][wi]; boolean starter = g.pickMode == 0, empty = !starter && save.lo.weapon[cat] < 0; int lvl = starter ? 0 : save.lvl(cat, wi);
         float W = u.W, H = u.H, pw = Math.max(218f, Math.min(268f, W * .355f)), px = W - pw, bh = Math.max(40f, Math.min(48f, H * .14f)), lw = Math.min(176f, W * .27f);
         Loadout l = new Loadout(); if (starter) { l.chassis = g.pickCar; l.weapon[0] = -1; l.weapon[3] = -1; l.weapon[cat] = wi; } else { l = save.lo.copy(); l.weapon[cat] = wi; l.wlvl[cat] = lvl; }
         car(l, ((lw + px) * .5f - u.L0) / (u.R0 - u.L0), .62f, .98f * g.carZoom, .75f, true, NONE); u.shade(px - 70f, u.T0, u.R0 - px + 70f, u.B0 - u.T0, true, 0x00060709, 0xD8060709); u.shade(u.L0, u.T0, lw + 50f - u.L0, u.B0 - u.T0, true, 0xD0060709, 0x00060709);
@@ -303,9 +303,9 @@ final class Screens {
         // lista
         float ih = Math.min(62f, (H - 42f - (ls.length - 1) * 6f) / Math.max(4, ls.length));
         for (int i = 0; i < ls.length; i++) {
-            int kc = ls[i][0], kw = ls[i][1]; Catalog.Weapon q = Catalog.WEAPONS[kc][kw]; float y = 42f + i * (ih + 6f); boolean s = i == g.pickIdx, own = !starter && save.ownWeapon[kc][kw]; u.push(-26f, 0f, .03f + .03f * i); if (u.hit(q.name, 0, y, lw, ih)) { g.pickIdx = i; u.t = Math.min(u.t, .12f); }
+            int kc = ls[i][0], kw = ls[i][1]; Catalog.Weapon q = Catalog.WEAPONS[kc][kw]; float y = 42f + i * (ih + 6f); boolean s = i == g.pickIdx, own = !starter && save.has(kc, kw); u.push(-26f, 0f, .03f + .03f * i); if (u.hit(q.name, 0, y, lw, ih)) { g.pickIdx = i; u.t = Math.min(u.t, .12f); }
             u.c.drawPath(u.cut(0, y, lw, ih, 8f), u.fill(s ? 0xE63A1A0A : 0xC8101419)); u.c.drawPath(u.cut(0, y, lw, ih, 8f), u.line(s ? Ui.ORANGE : 0x33FFFFFF, s ? 1.8f : 1f)); u.icon(weaponIcon(kc, kw), 23f, y + ih * .5f, Math.min(30f, ih * .66f), s ? Ui.AMBER : Ui.DIM);
-            u.fit(q.name, 44f, y + ih * .5f + (starter ? 5f : -1f), 17f, s ? 0xFFFFE3C2 : Ui.TXT, L, u.head, lw - 50f); if (!starter) u.fit(save.lo.weapon[kc] == kw ? "Equipada" : own ? "Sua" : g.money(q.price), 44f, y + ih * .5f + 13f, 11f, save.lo.weapon[kc] == kw ? Ui.GREEN : own ? Ui.CYAN : Ui.DIM, L, u.semi, lw - 50f); u.pop();
+            u.fit(q.name, 44f, y + ih * .5f + (starter ? 5f : -1f), 17f, s ? 0xFFFFE3C2 : Ui.TXT, L, u.head, lw - 50f); if (!starter) u.fit(save.lo.weapon[kc] == kw ? "Equipada" : own ? "Comprada" : g.money(q.price), 44f, y + ih * .5f + 13f, 11f, save.lo.weapon[kc] == kw ? Ui.GREEN : own ? Ui.CYAN : Ui.DIM, L, u.semi, lw - 50f); u.pop();
         }
         // dados
         float py = 40f, ph = H - py - bh - 7f, x = px + 12f, iw = pw - 24f, y = py + 26f; u.push(30f, 0f, .02f); u.panel(px, py, pw, ph); u.fit(wd.name, x, y, 26f, Ui.TXT, L, u.big, iw); u.fit(GameView.slotName(cat).toUpperCase(), x, y + 14f, 11f, Ui.AMBER, L, u.bold, iw); int am = Catalog.ammoFor(cat, wi, lvl);
@@ -316,9 +316,9 @@ final class Screens {
         float by = H - bh; u.push(30f, 0f, .08f); int price = Catalog.weaponBuyPrice(cat, wi);
         if (starter) { if (u.btn("COMEÇAR ▶", px, by, pw, bh, Ui.PRIMARY)) { save.choose(g.pickCar, cat, wi); g.openWorkshop(true); } }
         else if (save.lo.weapon[cat] == wi) u.btn("EQUIPADA ✓", px, by, pw, bh, Ui.DARK);
-        else if (save.ownWeapon[cat][wi]) { if (u.btn("EQUIPAR", weaponIcon(cat, wi), px, by, pw, bh, Ui.PRIMARY)) { save.lo.weapon[cat] = wi; save.sync(); save.save(); g.go(GameView.St.WORKSHOP); } }
+        else if (save.has(cat, wi)) { if (u.btn("EQUIPAR", weaponIcon(cat, wi), px, by, pw, bh, Ui.PRIMARY)) { save.equip(cat, wi); g.go(GameView.St.WORKSHOP); } }
         else if (u.btn((empty ? "ACRESCENTAR " : "COMPRAR ") + g.money(price), Icon.CASH, px, by, pw, bh, save.cash >= price ? Ui.BUY : Ui.LOCKED)) {
-            if (save.cash < price) g.toast("Faltam " + g.money(price - save.cash)); else { save.cash -= price; save.ownWeapon[cat][wi] = true; save.lo.weapon[cat] = wi; save.sync(); save.save(); g.toast(wd.name + " instalada!"); g.audio.play(Race.SFX_CASH); g.go(GameView.St.WORKSHOP); }
+            if (save.cash < price) g.toast("Faltam " + g.money(price - save.cash)); else { save.buyWeapon(cat, wi); g.toast(wd.name + " instalada!"); g.audio.play(Race.SFX_CASH); g.go(GameView.St.WORKSHOP); }
         }
         u.pop();
     }
@@ -342,7 +342,7 @@ final class Screens {
         // lista de armas e peças (rola com o dedo)
         float x = lw + 10f, w = W - x - 6f, y0 = 40f, total = 2 * RH + 4 * (RW + RG) + 5 * (RP + RG) + RT + 6f; g.maxScroll = Math.max(0f, total - (H - y0)) * u.dp; g.scroll = Math.max(0f, Math.min(g.maxScroll, g.scroll));
         u.push(34f, 0f, .05f); u.c.save(); u.c.clipRect(x - 2f, y0, u.R0, u.B0); u.scroll = g.scroll / u.dp; u.c.translate(0, -u.scroll); u.list = true; u.listTop = y0; float y = y0;
-        u.text("ARMAS", x, y + 17f, 20f, 0xFFFFD08A, L, u.head); u.body(save.weaponCount() + " de 3 instaladas", x + w, y + 16f, 11.5f, Ui.DIM, R); y += RH; for (int k = 0; k < 4; k++) { weaponRow(x, y, w, k); y += RW + RG; }
+        u.fit("ARMAS DO " + ch.name.toUpperCase(), x, y + 17f, 20f, 0xFFFFD08A, L, u.head, w - 92f); u.body(save.weaponCount() + " de 3 instaladas", x + w, y + 16f, 11.5f, Ui.DIM, R); y += RH; for (int k = 0; k < 4; k++) { weaponRow(x, y, w, k); y += RW + RG; }
         u.text("PEÇAS DO " + ch.name.toUpperCase(), x, y + 17f, 20f, 0xFFFFD08A, L, u.head); y += RH; for (int k : GameView.UPG_CATS) { partRow(x, y, w, k); y += RP + RG; } tireRow(x, y, w);
         u.list = false; u.c.restore(); u.pop();
         if (g.maxScroll > 0) { float vh = H - y0, th = Math.max(26f, vh * vh / total), ty = y0 + (vh - th) * g.scroll / g.maxScroll; u.round(W - 3f, y0, 3f, vh, 1.5f, 0x1FFFFFFF); u.round(W - 3f, ty, 3f, th, 1.5f, 0x99FF8A3C); }
@@ -351,11 +351,11 @@ final class Screens {
     private void weaponRow(float x, float y, float w, final int cat) {
         int wi = save.lo.weapon[cat]; boolean has = wi >= 0; float bw = Math.min(118f, w * .34f), bx = x + w - bw - 6f, tx = x + 51f, tw = bx - tx - 6f; row(x, y, w, RW, has, weaponIcon(cat, wi)); u.fit(GameView.slotName(cat).toUpperCase(), tx, y + 14f, 9.8f, Ui.DIM, L, u.bold, tw);
         if (!has) { u.fit("Vazio", tx, y + 32f, 20f, Ui.MUTE, L, u.head, tw); u.fit(cat == 0 ? "M60 ou Vulcan, simples ou dupla" : cat == 1 ? "Mísseis, morteiro ou EMP" : cat == 2 ? "Minas, óleo, napalm ou flak" : "Nitro ou jatos de salto", tx, y + 47f, 11f, Ui.DIM, L, u.semi, tw); if (u.btn("+ ACRESCENTAR", bx, y + RW * .5f - 15f, bw, 30f, Ui.BUY)) { g.pickMode = 1; g.wpSlot = cat; g.pickIdx = 0; g.go(GameView.St.PICK_WEAPON); } return; }
-        Catalog.Weapon wd = Catalog.WEAPONS[cat][wi]; int lvl = save.wLvl[cat][wi]; boolean max = lvl >= Catalog.WEAPON_MAX_LVL; u.fit(wd.name, tx, y + 32f, 20f, Ui.TXT, L, u.head, tw); u.pips(tx, y + 41f, lvl + 1, Catalog.WEAPON_MAX_LVL + 1, 11f);
+        Catalog.Weapon wd = Catalog.WEAPONS[cat][wi]; int lvl = save.lvl(cat, wi); boolean max = lvl >= Catalog.WEAPON_MAX_LVL; u.fit(wd.name, tx, y + 32f, 20f, Ui.TXT, L, u.head, tw); u.pips(tx, y + 41f, lvl + 1, Catalog.WEAPON_MAX_LVL + 1, 11f);
         String e; int a0 = Catalog.wAmmoBonus(cat, wi, lvl), n = Math.min(Catalog.WEAPON_MAX_LVL, lvl + 1); if (max) e = "Nível máximo"; else { int d = Math.round((Catalog.wDmgMul(n) - Catalog.wDmgMul(lvl)) * 100), am = Catalog.wAmmoBonus(cat, wi, n) - a0; e = (wd.dmg > 0 ? "+" + d + "% dano" : "−7% recarga") + (am > 0 ? "  +" + am + (cat == 3 ? " carga" : " munição") : ""); } u.fit(e, tx + 74f, y + 47f, 10.5f, max ? Ui.GREEN : 0xFFC9D0D9, L, u.semi, tw - 75f);
         if (u.btn("TROCAR", bx, y + 5f, bw, 22f, Ui.DARK)) { g.pickMode = 1; g.wpSlot = cat; g.pickIdx = wi; g.go(GameView.St.PICK_WEAPON); }
         if (max) { u.btn("MÁXIMO ✓", bx, y + 30f, bw, 23f, Ui.DARK); return; } int price = Catalog.weaponUpgradePrice(cat, wi, lvl + 1);
-        if (u.btn("MELHORAR " + g.money(price), bx, y + 30f, bw, 23f, save.cash >= price ? Ui.BUY : Ui.LOCKED)) { if (save.cash < price) g.toast("Faltam " + g.money(price - save.cash)); else { save.cash -= price; save.wLvl[cat][wi] = lvl + 1; save.sync(); save.save(); g.toast(wd.name + " nível " + (lvl + 2) + "!"); g.audio.play(Race.SFX_REPAIR); } }
+        if (u.btn("MELHORAR " + g.money(price), bx, y + 30f, bw, 23f, save.cash >= price ? Ui.BUY : Ui.LOCKED)) { if (save.cash < price) g.toast("Faltam " + g.money(price - save.cash)); else { save.upWeapon(cat, wi); g.toast(wd.name + " nível " + (lvl + 2) + "!"); g.audio.play(Race.SFX_REPAIR); } }
     }
     private static final String[] ST = {"VEL", "ACEL", "CTRL", "BLIND", "TERR"};
     private void partRow(float x, float y, float w, int cat) {
@@ -364,12 +364,12 @@ final class Screens {
         if (max) { u.fit("Nível máximo", tx, y + 45f, 10.5f, Ui.GREEN, L, u.semi, tw); u.btn("MÁXIMO ✓", bx, y + 12f, bw, 28f, Ui.DARK); return; }
         float cx = tx; int[] a = Catalog.PART_PTS[cat][lvl], b = Catalog.PART_PTS[cat][lvl + 1]; for (int i = 0; i < 5; i++) { int d = b[i] - a[i]; if (d == 0) continue; String s = (d > 0 ? "+" : "−") + Math.abs(d) + " " + ST[i]; if (cx - tx + u.width(s, 9.6f, u.bold) + 12f > tw) break; cx += u.tag(s, -1, cx, y + 35f, 13.5f, d > 0 ? Ui.STAT_COLOR[i] : Ui.RED) + 4f; }
         if (cx - tx < tw - 40f) u.fit(ps[lvl + 1].name, cx + 2f, y + 45f, 10.5f, Ui.DIM, L, u.semi, tw - (cx - tx) - 2f); int price = ps[lvl + 1].price;
-        if (u.btn("MELHORAR " + g.money(price), bx, y + 12f, bw, 28f, save.cash >= price ? Ui.BUY : Ui.LOCKED)) { if (save.cash < price) g.toast("Faltam " + g.money(price - save.cash)); else { save.cash -= price; save.partLvl[save.lo.chassis][cat] = lvl + 1; save.sync(); save.save(); g.toast(ps[lvl + 1].name + " instalado!"); g.audio.play(Race.SFX_REPAIR); } }
+        if (u.btn("MELHORAR " + g.money(price), bx, y + 12f, bw, 28f, save.cash >= price ? Ui.BUY : Ui.LOCKED)) { if (save.cash < price) g.toast("Faltam " + g.money(price - save.cash)); else { save.upPart(cat); g.toast(ps[lvl + 1].name + " instalado!"); g.audio.play(Race.SFX_REPAIR); } }
     }
     private void tireRow(float x, float y, float w) {
         int ci = save.lo.chassis, cur = save.partLvl[ci][Catalog.TIRES]; Catalog.Part[] ps = Catalog.PARTS[Catalog.TIRES]; row(x, y, w, RT, true, Icon.TIRE); float tx = x + 51f, tw = w - 57f; u.text("PNEUS", tx, y + 13f, 9.8f, Ui.DIM, L, u.bold); u.fit(ps[cur].name, tx, y + 30f, 19f, Ui.TXT, L, u.head, tw * .5f);
         u.fit("Asfalto " + (int) (ps[cur].v[2] * 100) + "%   Gelo " + (int) (ps[cur].v[3] * 100) + "%   Lama " + (int) (ps[cur].v[4] * 100) + "%", tx, y + 45f, 10.8f, 0xFFC9D0D9, L, u.semi, tw); float cw = (tw - 4 * 4f) / 5f;
-        for (int i = 0; i < 5; i++) { boolean own = (save.tireOwn[ci] & 1 << i) != 0, on = i == cur; float xx = tx + i * (cw + 4f), yy = y + RT - 38f; if (u.hit(GameView.TIRE_SHORT[i], xx, yy, cw, 32f) && !on) { if (!own) { if (save.cash < ps[i].price) { g.toast("Faltam " + g.money(ps[i].price - save.cash)); continue; } save.cash -= ps[i].price; save.tireOwn[ci] |= 1 << i; } save.partLvl[ci][Catalog.TIRES] = i; save.sync(); save.save(); g.audio.play(Race.SFX_REPAIR); }
+        for (int i = 0; i < 5; i++) { boolean own = (save.tireOwn[ci] & 1 << i) != 0, on = i == cur; float xx = tx + i * (cw + 4f), yy = y + RT - 38f; if (u.hit(GameView.TIRE_SHORT[i], xx, yy, cw, 32f) && !on) { if (!own && save.cash < ps[i].price) { g.toast("Faltam " + g.money(ps[i].price - save.cash)); continue; } save.tire(i); g.audio.play(Race.SFX_REPAIR); }
             u.c.drawPath(u.cut(xx, yy, cw, 32f, 6f), u.fill(on ? 0xFF7A3208 : u.down(xx, yy, cw, 32f) ? 0xFF3A1A0A : 0xFF1A1F27)); u.c.drawPath(u.cut(xx, yy, cw, 32f, 6f), u.line(on ? Ui.ORANGE : 0x33FFFFFF, 1f)); u.fit(GameView.TIRE_SHORT[i], xx + cw * .5f, yy + 14f, 14f, Ui.TXT, C, u.head, cw - 5f); u.fit(on ? "Em uso" : own ? "Seu" : g.money(ps[i].price), xx + cw * .5f, yy + 26f, 9.6f, on ? 0xFFFFD08A : own ? Ui.CYAN : save.cash >= ps[i].price ? 0xFFB6F7C8 : Ui.MUTE, C, u.semi, cw - 4f); }
     }
 

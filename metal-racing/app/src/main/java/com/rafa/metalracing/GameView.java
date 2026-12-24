@@ -214,7 +214,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     // ---- entrega do veículo-prêmio: uma vez por planeta terminado, antes da campanha ou da oficina
     private St afterPrize = St.CAMPAIGN;
     int prizePlanet() { return Math.min(5, Integer.numberOfTrailingZeros(save.award)); }
-    void prizeDone(boolean use) { int p = prizePlanet(); save.award &= save.award - 1; if (use) save.lo.chassis = Catalog.PRIZE_CAR[p]; save.sync(); save.save(); go(afterPrize); }
+    void prizeDone(boolean use) { int p = prizePlanet(); save.award &= save.award - 1; if (use) save.use(Catalog.PRIZE_CAR[p]); else save.save(); go(afterPrize); }
 
     // ---- convite por link
     volatile String inviteCode, inviteRelay;
