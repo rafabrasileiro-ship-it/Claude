@@ -89,10 +89,10 @@ final class Arena {
                 p.vx = (hx * ca + lx * sa + ux * se) * v + vx * .4f; p.vy = (hy * ca + ly * sa + uy * se) * v + vy * .4f; p.vz = (hz * ca + lz * sa + uz * se) * v + vz * .4f; r.projs.add(p);
                 if (r.ui != null) { float es = side == 0 ? -1f : side, tip = heavy ? 1.8f : 2.1f, sv = 3.5f + (float) Math.random() * 2.5f; r.ui.casing(p.x - hx * tip + lx * es * .25f, p.y - hy * tip + ly * es * .25f, p.z - hz * tip + lz * es * .25f, vx * .8f + lx * es * sv - hx * .8f, vy * .8f + ly * es * sv - hy * .8f, heavy); }
             }
-            r.sfx(heavy ? Race.SFX_SHOT50 : Race.SFX_SHOT); if (c.local && heavy) r.say(2, "Jams into burst!");
+            r.sfx(heavy ? Race.SFX_SHOT50 : Race.SFX_SHOT, c); if (c.local && heavy) r.say(2, "Jams into burst!");
         } else if (slot == Catalog.ORDNANCE && id == Catalog.W_MISSILE) {
             Race.Proj p = new Race.Proj(); p.type = Race.P_MISSILE; p.owner = c.id; p.fl = s; p.ttl = 3.5f; float up = globe ? .42f : 0f, v = sp + 12f; p.x = x + hx * 2.4f + ux * 1.1f; p.y = y + hy * 2.4f + uy * 1.1f; p.z = z + hz * 2.4f + uz * 1.1f;
-            p.vx = (hx + ux * up) * v; p.vy = (hy + uy * up) * v; p.vz = (hz + uz * up) * v; if (o != null && Math.abs(az) < .9f) p.target = o.id; r.projs.add(p); r.sfx(Race.SFX_MISSILE);
+            p.vx = (hx + ux * up) * v; p.vy = (hy + uy * up) * v; p.vz = (hz + uz * up) * v; if (o != null && Math.abs(az) < .9f) p.target = o.id; r.projs.add(p); r.sfx(Race.SFX_MISSILE, c);
         } else if (slot == Catalog.ORDNANCE && id == Catalog.W_MORTAR) {   // duas granadas em arco: no rival, se ele está à frente, ou num ponto da parede adiante
             float ax, ay, az2; if (o != null && Math.abs(az) < 1f) { ax = o.x + o.gvx * .5f; ay = o.y + o.gvy * .5f; az2 = o.z + o.gvz * .5f; }
             else if (globe) { float f = 1.05f, cf = (float) Math.cos(f) * R, sf = (float) Math.sin(f) * R; ax = cx - ux * cf + hx * sf; ay = cy - uy * cf + hy * sf; az2 = R - uz * cf + hz * sf; }
@@ -101,16 +101,16 @@ final class Arena {
                 Race.Proj p = new Race.Proj(); p.type = Race.P_MORTAR; p.owner = c.id; p.fl = s; p.ttl = 4f; p.x = x + hx * 2f + ux * 1.4f; p.y = y + hy * 2f + uy * 1.4f; p.z = z + hz * 2f + uz * 1.4f; float sd = (k == 0 ? -1.6f : 1.6f), dx = ax + lx * sd - p.x, dy = ay + ly * sd - p.y, dz = az2 + lz * sd - p.z, T = Math.max(.35f, (float) Math.sqrt(dx * dx + dy * dy + dz * dz) / 40f) + k * .12f;
                 p.vx = dx / T; p.vy = dy / T; p.vz = dz / T + .5f * g * T; r.projs.add(p);
             }
-            r.sfx(Race.SFX_MORTAR); if (c.local) r.say(3, "Unleash this hot fury!");
+            r.sfx(Race.SFX_MORTAR, c); if (c.local) r.say(3, "Unleash this hot fury!");
         } else if (slot == Catalog.ORDNANCE) {
             if (o != null && dist < 34f && Math.abs(az) < .7f) { o.empT = 2.5f; o.nitroT = 0f; r.popup(o.x, o.y, "EMP!", 0xFF40C4FF); }
-            if (r.ui != null) r.ui.hit(2, x + ux * .8f, y + uy * .8f, z + uz * .8f, (float) Math.atan2(hy, hx)); r.sfx(Race.SFX_EMP);
+            if (r.ui != null) r.ui.hit(2, x + ux * .8f, y + uy * .8f, z + uz * .8f, (float) Math.atan2(hy, hx)); r.sfx(Race.SFX_EMP, c);
         } else if (slot == Catalog.REAR && id == Catalog.W_FLAK) {
             c.shieldT = 3f; for (Race.Proj p : r.projs) if ((p.type == Race.P_MISSILE || p.type == Race.P_MORTAR) && p.owner != c.id && d3(p.x, p.y, p.z, x, y, z) < 16f) p.alive = false;
             if (o != null && dist < 10f && Math.abs(az) > 1.57f) r.dmg(o, 20f * mul, Car.EXPL, c.id, 0); r.exZ = z + uz; r.boomSmall(x + ux, y + uy);
         } else if (slot == Catalog.REAR) {
             boolean oil = id == Catalog.W_OIL; float back = oil ? 8f : 3.4f; wall(x - hx * back, y - hy * back, z - hz * back, s); Race.Hazard h = new Race.Hazard(); h.owner = c.id; h.nx = -w[0]; h.ny = -w[1]; h.nz = -w[2]; float k = R - w[3]; h.x = x - hx * back + w[0] * k; h.y = y - hy * back + w[1] * k; h.z = z - hz * back + w[2] * k;
-            if (id == Catalog.W_MINE) { h.type = Race.H_MINE; h.r = 2.8f; h.ttl = 40f; h.arm = .4f; r.sfx(Race.SFX_MINE); } else if (oil) { h.type = Race.H_OIL; h.r = 2.75f; h.ttl = 4f; r.sfx(Race.SFX_OIL); } else { h.type = Race.H_NAPALM; h.r = 5f; h.ttl = 4f; r.sfx(Race.SFX_FIRE); }
+            if (id == Catalog.W_MINE) { h.type = Race.H_MINE; h.r = 2.8f; h.ttl = 40f; h.arm = .4f; r.sfx(Race.SFX_MINE, c); } else if (oil) { h.type = Race.H_OIL; h.r = 2.75f; h.ttl = 4f; r.sfx(Race.SFX_OIL, c); } else { h.type = Race.H_NAPALM; h.r = 5f; h.ttl = 4f; r.sfx(Race.SFX_FIRE, c); }
             r.hazards.add(h); if (c.local) r.say(3, id == Catalog.W_MINE ? c.name + " should avoid mines!" : id == Catalog.W_NAPALM ? "Light them up!" : "Oil slick!");
         }
         for (int i = nP; i < r.projs.size(); i++) r.projs.get(i).mul = mul * base;
@@ -138,7 +138,7 @@ final class Arena {
             float nx = dx / d, ny = dy / d, nz = dz / d, rel = (a.gvx - b.gvx) * nx + (a.gvy - b.gvy) * ny + (a.gvz - b.gvz) * nz, p = (5f - d) * .5f; if (!a.remote) { a.x -= nx * p; a.y -= ny * p; a.z -= nz * p; } if (!b.remote) { b.x += nx * p; b.y += ny * p; b.z += nz * p; } seat(a); seat(b);
             if (rel > 3f && r.ui != null) r.ui.hit(1, (a.x + b.x) * .5f + a.upx * .8f, (a.y + b.y) * .5f + a.upy * .8f, (a.z + b.z) * .5f + a.upz * .8f, rel); if (rel <= 0f) continue;
             float k = 1.35f * rel / (1f / a.mass + 1f / b.mass), ka = -k / a.mass, kb = k / b.mass; push(a, nx * ka, ny * ka, nz * ka, false); push(b, nx * kb, ny * kb, nz * kb, false);
-            if (rel > 7f) { r.dmg(a, rel * .6f * b.mass / (a.mass + b.mass), Car.KIN, b.id, 0); r.dmg(b, rel * .6f * a.mass / (a.mass + b.mass), Car.KIN, a.id, 0); r.sfx(Race.SFX_CRASH); }
+            if (rel > 7f) { r.dmg(a, rel * .6f * b.mass / (a.mass + b.mass), Car.KIN, b.id, 0); r.dmg(b, rel * .6f * a.mass / (a.mass + b.mass), Car.KIN, a.id, 0); r.sfx(Race.SFX_CRASH, a); }
         }
     }
     /** Depois de um empurrão, o carro que rodava na parede volta a ela, e nenhum fica do lado de fora. */
@@ -161,7 +161,7 @@ final class Arena {
             p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; boolean done = false;
             for (int j = 0; j < r.cars.size() && !done; j++) {
                 Car c = r.cars.get(j); if (c.id == p.owner || !c.alive || !near(ox, oy, oz, p.x, p.y, p.z, c, shell ? 2.5f : p.type == Race.P_MORTAR ? 4f : 2.7f)) continue; done = true;
-                if (shell) { r.dmg(c, 3.5f * p.mul, Car.KIN, p.owner, 0); r.sfx(Race.SFX_HIT); if (r.ui != null) r.ui.hit(0, mx(c) - p.vx * .013f, my(c) - p.vy * .013f, mz(c) - p.vz * .013f, c.id); }
+                if (shell) { r.dmg(c, 3.5f * p.mul, Car.KIN, p.owner, 0); r.sfx(Race.SFX_HIT, c); if (r.ui != null) r.ui.hit(0, mx(c) - p.vx * .013f, my(c) - p.vy * .013f, mz(c) - p.vz * .013f, c.id); }
                 else if (c.shieldT > 0f && mis) { r.exZ = p.z; r.boomSmall(p.x, p.y); }
                 else blast(p, 5f);
             }

@@ -33,7 +33,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
 
     final Activity act;
     final Save save;
-    final AudioEngine audio = new AudioEngine();
+    final AudioEngine audio = new AudioEngine(getContext().getAssets());
     final MusicPlayer music;
     final Announcer ann;
     final SkidSound skid;
@@ -554,6 +554,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         if (me != null && Math.hypot(me.x - x, me.y - y) > 60) { if (g != null) g.shake = Math.max(s0, g.shake * .3f); else rd.shake *= 0.3f; }
     }
     @Override public void sfx(int id) { audio.play(id); }
+    @Override public void sfx(int id, float vol) { audio.play(id, vol); }
     @Override public void casing(float x, float y, float z, float vx, float vy, boolean big) { if (motor.race != null) motor.race.casing(x, y, z, vx, vy, big); else rd.casing(x, y, z, vx, vy, big); }
     @Override public void hit(int kind, float x, float y, float z, float k) { if (motor.race != null) motor.race.hit(kind, x, y, z, k); }
 

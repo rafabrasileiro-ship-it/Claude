@@ -305,7 +305,7 @@ final class NetSession implements Race.NetListener {
                 if (race != null) { Car c = race.byId(id); if (c != null && !c.remote) { applyPickup(c, type); if (uiForClient != null) uiForClient.sfx(Race.pickSfx(type)); } } break; }
             case E_SAY: { int pr = b.get(); String s = getStr(b); if (uiForClient != null) uiForClient.say(pr, s); break; }
             case E_POPUP: { float x = b.getFloat(), y = b.getFloat(); int col = b.getInt(); String s = getStr(b); if (uiForClient != null) uiForClient.popup(x, y, s, col); break; }
-            case E_BOOM: { float x = b.getFloat(), y = b.getFloat(), r = b.getFloat(), z = b.getFloat(); if (race != null) race.exZ = z; if (uiForClient != null) { uiForClient.explosion(x, y, r); uiForClient.sfx(Race.SFX_BOOM); } break; }
+            case E_BOOM: { float x = b.getFloat(), y = b.getFloat(), r = b.getFloat(), z = b.getFloat(); if (race != null) race.exZ = z; if (uiForClient != null) { uiForClient.explosion(x, y, r); uiForClient.sfx(Race.SFX_BOOM, race != null ? race.ear(x, y, z) : 1f); } break; }
             case E_RESPAWN: { int id = b.get(); float x = b.getFloat(), y = b.getFloat(), yaw = b.getFloat(), vx = b.getFloat(), vy = b.getFloat();
                 if (race != null) { Car c = race.byId(id); if (c != null && !c.remote && race.arena != null) { float z = b.getFloat(), hx = b.getFloat(), hy = b.getFloat(), hz = b.getFloat(), vz = b.getFloat(); race.arena.back(c, x, y, z, hx, hy, hz, vx, vy, vz); } else if (c != null && !c.remote) race.applyRespawn(c, x, y, yaw, vx, vy); } break; }
             case E_END: {
@@ -426,7 +426,7 @@ final class NetSession implements Race.NetListener {
         }
         short mask = 0;
         for (int i = 0; i < race.pickOn.length && i < 15; i++) if (race.pickOn[i]) mask |= 1 << i;
-        b.putShort(mask);
+        b.putShort(mask); b.put((byte) nSnd); b.put(snd, 0, nSnd); nSnd = 0;
         byte[] d = Arrays.copyOf(b.array(), b.position());
         for (Net.Peer p : peers()) tr.send(p, d);
     }
@@ -484,6 +484,10 @@ final class NetSession implements Race.NetListener {
         }
         short mask = b.getShort();
         for (int i = 0; i < race.pickOn.length && i < 15; i++) race.pickOn[i] = (mask & (1 << i)) != 0;
+        for (int i = b.get() / 2; i > 0; i--) {   // sons dos outros carros; os do próprio disparo já tocaram na hora
+            int id = b.get(); Car c = race.byId(b.get()); if (c == null || uiForClient == null || c.local && id != Race.SFX_HIT && id != Race.SFX_CRASH) continue;
+            uiForClient.sfx(id, race.ear(c.x, c.y, c.z)); if (id == Race.SFX_HIT) uiForClient.hit(0, c.x + (c.shell ? c.upx * .9f : 0f), c.y + (c.shell ? c.upy * .9f : 0f), c.z + (c.shell ? c.upz * .9f : .9f), c.id);
+        }
     }
 
     static void pushSample(Car c, double now, float x, float y, float z, float yaw, float vx, float vy) {
@@ -598,6 +602,9 @@ final class NetSession implements Race.NetListener {
     @Override public void popup(float x, float y, String text, int color) { ByteBuffer b = ev(E_POPUP); b.putFloat(x); b.putFloat(y); b.putInt(color); putStr(b, text); relAll(b); }
     @Override public void explosion(float x, float y, float r) { ByteBuffer b = ev(E_BOOM); b.putFloat(x); b.putFloat(y); b.putFloat(r); b.putFloat(race != null ? race.exZ : 0f); relAll(b); }
     @Override public void sfx(int id) {}
+    /** Sons dos carros desde o último pacote (som, carro): vão junto com o estado, sem confirmação. */
+    private final byte[] snd = new byte[24]; private int nSnd;
+    @Override public void sfxAt(int id, Car c) { for (int i = 0; i < nSnd; i += 2) if (snd[i] == id && snd[i + 1] == c.id) return; if (nSnd < snd.length) { snd[nSnd++] = (byte) id; snd[nSnd++] = (byte) c.id; } }
     @Override public void impulse(Car c, float dvx, float dvy, float dvz) {
         Net.Peer p = tr.bySlot[c.id]; if (p == null) return;
         ByteBuffer b = ev(E_IMPULSE); b.put((byte) c.id); b.putFloat(dvx); b.putFloat(dvy); b.putFloat(dvz); relSend(p, b);

@@ -23,6 +23,8 @@ final class Race {
         void popup(float x, float y, String text, int color);
         void explosion(float x, float y, float r);
         void sfx(int id);
+        /** O mesmo, com o volume que a distância até o jogador deixa passar (0 a 1). */
+        default void sfx(int id, float vol) { sfx(id); }
         /** Estojo ejetado pela metralhadora (posição, velocidade lateral, grande = .50). */
         default void casing(float x, float y, float z, float vx, float vy, boolean big) {}
         /** Impacto sem explosão, só para o desenho: 0 = bala na lataria, 1 = batida entre carros (p = força), 2 = pulso EMP (p = direção), 3 = bala na gaiola do globo ou na parede do tubo. */
@@ -44,6 +46,8 @@ final class Race {
         void slick(Car c);
         void pickup(Car c, int type);
         void respawned(Car c);
+        /** Som num carro, para os aparelhos convidados. */
+        default void sfxAt(int id, Car c) {}
     }
 
     final Track track;
@@ -109,8 +113,16 @@ final class Race {
     void say(int prio, String t) { if (ui != null) ui.say(prio, t); if (net != null) net.say(prio, t); }
     void popup(float x, float y, String t, int col) { if (ui != null) ui.popup(x, y, t, col); if (net != null) net.popup(x, y, t, col); }
     void sfx(int id) { if (ui != null) ui.sfx(id); }
+    /** Som num carro (tiro, bala na lataria, batida...): mais baixo quanto mais longe do jogador. */
+    void sfx(int id, Car c) { if (net != null) net.sfxAt(id, c); if (ui != null) ui.sfx(id, ear(c.x, c.y, c.z)); }
+    /** Quanto de um som em (x, y, z) chega ao jogador: inteiro até 12 m, metade a 40 m, nada além de 170 m. */
+    float ear(float x, float y, float z) {
+        Car m = null; for (int i = 0; i < cars.size(); i++) if (cars.get(i).local) m = cars.get(i);
+        if (m == null) return 1f; float dx = x - m.x, dy = y - m.y, dz = z - m.z, d = (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
+        return d < 12f ? 1f : d > 170f ? 0f : 1f / (1f + (d - 12f) * .035f);
+    }
     void boom(float x, float y, float r) {
-        if (ui != null) { ui.explosion(x, y, r); ui.sfx(SFX_BOOM); }
+        if (ui != null) { ui.explosion(x, y, r); ui.sfx(SFX_BOOM, ear(x, y, exZ)); }
         if (net != null) net.explosion(x, y, r);
     }
 
@@ -167,7 +179,7 @@ final class Race {
                     ui.casing(ex, ey, p.z - 0.05f, vx * 0.8f + lx * es * sv - fx * 0.8f, vy * 0.8f + ly * es * sv - fy * 0.8f, heavy);
                 }
             }
-            sfx(heavy ? SFX_SHOT50 : SFX_SHOT);
+            sfx(heavy ? SFX_SHOT50 : SFX_SHOT, c);
             if (c.local && heavy) say(2, "Jams into burst!");
         } else if (slot == Catalog.ORDNANCE) {
             if (w == Catalog.W_MISSILE) {
@@ -181,7 +193,7 @@ final class Race {
                     float ang = Math.abs(Car.wrapAngle((float) Math.atan2(dy, dx) - yaw));
                     if (ang < Math.toRadians(35) && dist < best) { best = dist; p.target = o.id; }
                 }
-                projs.add(p); sfx(SFX_MISSILE);
+                projs.add(p); sfx(SFX_MISSILE, c);
             } else if (w == Catalog.W_MORTAR) {
                 for (int k = 0; k < 2; k++) {
                     Proj p = new Proj(); p.type = P_MORTAR; p.fl = c.z; p.owner = c.id; p.x = x + fx * 2f; p.y = y + fy * 2f; p.z = c.z + 1f;
@@ -190,7 +202,7 @@ final class Race {
                     p.vx = (float) Math.cos(a) * (sp + 38f); p.vy = (float) Math.sin(a) * (sp + 38f); p.vz = 12f + k * 2f; p.ttl = 4f;
                     projs.add(p);
                 }
-                sfx(SFX_MORTAR);
+                sfx(SFX_MORTAR, c);
                 if (c.local) say(3, "Unleash this hot fury!");
             } else {
                 for (int i_o = 0; i_o < cars.size(); i_o++) { Car o = cars.get(i_o);
@@ -200,7 +212,7 @@ final class Race {
                     if (dist < 34f && ang < Math.toRadians(40)) { o.empT = 2.5f; o.nitroT = 0; popupAt(o, "EMP!", 0xFF40C4FF); }
                 }
                 projs.add(emp(c.x, c.y)); if (ui != null) ui.hit(2, c.x, c.y, c.z, yaw);
-                sfx(SFX_EMP);
+                sfx(SFX_EMP, c);
             }
         } else if (slot == Catalog.REAR) {
             if (w == Catalog.W_FLAK) {
@@ -217,7 +229,7 @@ final class Race {
                 if (w == Catalog.W_MINE) { h.type = H_MINE; h.r = 2.8f; h.ttl = 40f; h.arm = 0.4f; }
                 else if (w == Catalog.W_OIL) { h.type = H_OIL; h.r = 2.75f; h.ttl = 4f; h.x = x - fx * 8f; h.y = y - fy * 8f; }
                 else { h.type = H_NAPALM; h.r = 5.0f; h.ttl = 4f; }
-                hazards.add(h); sfx(h.type == H_MINE ? SFX_MINE : h.type == H_OIL ? SFX_OIL : SFX_FIRE);
+                hazards.add(h); sfx(h.type == H_MINE ? SFX_MINE : h.type == H_OIL ? SFX_OIL : SFX_FIRE, c);
                 if (c.local) say(3, w == Catalog.W_MINE ? c.name + " should avoid mines!" : w == Catalog.W_NAPALM ? "Light them up!" : "Oil slick!");
             }
         }
@@ -227,7 +239,7 @@ final class Race {
     }
 
     private Proj emp(float x, float y) { Proj p = new Proj(); p.type = -1; p.x = x; p.y = y; p.ttl = 0.01f; p.alive = false; return p; }
-    void boomSmall(float x, float y) { if (ui != null) ui.explosion(x, y, 8f); if (net != null) net.explosion(x, y, 8f); }
+    void boomSmall(float x, float y) { if (ui != null) { ui.explosion(x, y, 8f); ui.sfx(SFX_BOOM, .6f * ear(x, y, exZ)); } if (net != null) net.explosion(x, y, 8f); }
     private void popupAt(Car c, String t, int col) { popup(c.x, c.y, t, col); }
 
     // ---------------------------------------------------------------- dano
@@ -403,7 +415,7 @@ final class Race {
                 if (rel > 7f) {
                     dmg(a, rel * 0.30f * b.mass / (a.mass + b.mass) * 2f, Car.KIN, b.id, 0);
                     dmg(b, rel * 0.30f * a.mass / (a.mass + b.mass) * 2f, Car.KIN, a.id, 0);
-                    sfx(SFX_CRASH);
+                    sfx(SFX_CRASH, a);
                 }
             }
         }
@@ -465,13 +477,13 @@ final class Race {
                 if (!segHit(ox, oy, p.x, p.y, c, 2.85f)) continue;
                 if ((p.hitMask & (1 << c.id)) != 0) continue;
                 switch (p.type) {
-                    case P_BULLET50: case P_BULLET: dmg(c, 3.5f * p.mul, Car.KIN, p.owner, 0); p.alive = false; sfx(SFX_HIT); if (ui != null) ui.hit(0, c.x - p.vx * 0.013f, c.y - p.vy * 0.013f, p.z, c.id); break;
-                    case P_PLASMA: dmg(c, 9f * p.mul, Car.ENERGY, p.owner, 0.25f); c.burnT = Math.max(c.burnT, 0.6f); p.alive = false; sfx(SFX_HIT); break;
+                    case P_BULLET50: case P_BULLET: dmg(c, 3.5f * p.mul, Car.KIN, p.owner, 0); p.alive = false; sfx(SFX_HIT, c); if (ui != null) ui.hit(0, c.x - p.vx * 0.013f, c.y - p.vy * 0.013f, p.z, c.id); break;
+                    case P_PLASMA: dmg(c, 9f * p.mul, Car.ENERGY, p.owner, 0.25f); c.burnT = Math.max(c.burnT, 0.6f); p.alive = false; sfx(SFX_HIT, c); break;
                     case P_RAIL:
                         dmg(c, 52f * p.mul, Car.KIN, p.owner, 0); p.hitMask |= 1 << c.id;
                         float l = (float) Math.hypot(p.vx, p.vy);
                         if (!c.remote) { c.vx += p.vx / l * 14f; c.vy += p.vy / l * 14f; } else if (net != null) net.impulse(c, p.vx / l * 14f, p.vy / l * 14f, 0);
-                        sfx(SFX_HIT); break;
+                        sfx(SFX_HIT, c); break;
                     case P_MISSILE:
                         if (c.shieldT > 0) { p.alive = false; boomSmall(p.x, p.y); }
                         else { explode(p.x, p.y, 7f, 40f * p.mul, p.owner, false, 0); p.alive = false; }
