@@ -252,8 +252,10 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden && net && (!es || es.readyState === 2)) connect(); });
   async function showWaiting() {
     waiting = true; const j = await fetch(net.base + '/api/info').then((r) => r.json()).catch(() => ({ urls: [] })); if (!waiting || !net) return; const u = (j.urls || [])[0] || (Host ? '' : location.origin); let qr = '';
-    if (u) { const q = window.qrcode(0, 'M'); q.addData(u + '/?code=' + net.code); q.make(); qr = `<div><div class="qr">${q.createSvgTag({ scalable: true, margin: 0 })}</div></div>`; }
-    modal(`<h2>Chame o adversário</h2><div class="join">${qr}<div><p>Código da sala</p><div class="code">${net.code}</div></div></div><p><b>Com o app:</b> toque em “Dois celulares” e a sua partida aparece na lista.<br><b>Sem o app:</b> aponte a câmera para o QR code${u ? ' ou abra' : ''}</p>${u ? `<div class="url">${esc(u)}</div>` : '<p>Conecte este celular ao Wi-Fi para o outro conseguir entrar.</p>'}`, [Host && Host.share && u ? button('Enviar convite', 'slim', () => Host.share('Vamos jogar Combate? No mesmo Wi-Fi, abra: ' + u + '/?code=' + net.code)) : null, button('Cancelar', 'slim', () => { waiting = false; closeModal(); leave(); })], { lock: true });
+    if (u) for (let i = 0; i < 3 && !qr; i++) try { // o QR é um extra: se falhar, o código e a lista bastam
+      const q = window.qrcode(0, 'M'); q.addData(u + '/?code=' + net.code); q.make(); qr = `<div><div class="qr">${q.createSvgTag({ scalable: true, margin: 0 })}</div></div>`;
+    } catch (e) { console.warn('QR', e); }
+    modal(`<h2>Chame o adversário</h2><div class="join">${qr}<div><p>Código da sala</p><div class="code">${net.code}</div></div></div><p><b>Com o app:</b> toque em “Dois celulares” e a sua partida aparece na lista.<br><b>Sem o app:</b> ${qr ? 'aponte a câmera para o QR code ou ' : ''}abra no navegador</p>${u ? `<div class="url">${esc(u)}</div>` : '<p>Conecte este celular ao Wi-Fi para o outro conseguir entrar.</p>'}`, [Host && Host.share && u ? button('Enviar convite', 'slim', () => Host.share('Vamos jogar Combate? No mesmo Wi-Fi, abra: ' + u + '/?code=' + net.code)) : null, button('Cancelar', 'slim', () => { waiting = false; closeModal(); leave(); })], { lock: true });
   }
   let scan = 0; function netMenu() {
     const name = h(`<input type="text" maxlength="14" placeholder="Seu apelido" value="${esc(opt.name)}" autocomplete="off">`); name.oninput = () => { opt.name = name.value.trim(); saveOpt(); };
