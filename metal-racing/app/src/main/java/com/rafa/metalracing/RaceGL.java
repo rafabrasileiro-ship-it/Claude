@@ -329,8 +329,8 @@ final class RaceGL implements Stage.Extra {
     private void steady(St q, boolean ribbon) {
         float[] T = cg.T, N = cg.N;
         if (q.seen != time) {
-            float e = time - q.seen, a = 0f; if (ribbon) q.rode = time;
-            if (e > 0f && e < .1f && time - q.rode < .35f) { a = (float) Math.atan2(q.nx * N[0] + q.ny * N[1] + q.nz * N[2], q.nx * T[0] + q.ny * T[1] + q.nz * T[2]); a = Math.abs(a) > 2f ? 0f : Math.signum(a) * Math.max(0f, Math.abs(a) - 3f * e) * (float) Math.exp(-7f * e); }
+            float e = time - q.seen, a = 0f; if (ribbon) q.rode = time; float w = time - q.rode;   // w < 0: o relógio visual recomeçou
+            if (e > 0f && e < .1f && w >= 0f && w < .35f) { a = (float) Math.atan2(q.nx * N[0] + q.ny * N[1] + q.nz * N[2], q.nx * T[0] + q.ny * T[1] + q.nz * T[2]); a = Math.abs(a) > 2f ? 0f : Math.signum(a) * Math.max(0f, Math.abs(a) - 3f * e) * (float) Math.exp(-7f * e); }
             q.off = a; q.seen = time;
         }
         if (q.off != 0f) { float k = (float) Math.cos(q.off), n = (float) Math.sin(q.off); for (int i = 0; i < 3; i++) T[i] = T[i] * k + N[i] * n; cg.ortho(); }
