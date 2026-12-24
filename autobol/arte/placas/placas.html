@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8">
+<!-- Atlas de placas dos estádios (2048 x 1024): 8 quadros de 512 x 256 em cima, faixas compridas embaixo. Abra com ?id=coliseu -->
+<style>
+@import url('fontes/cinzel/700.css'); @import url('fontes/cinzel/900.css'); @import url('fontes/shrikhand/400.css');
+@import url('fontes/barlow-condensed/700.css'); @import url('fontes/barlow-condensed/800.css'); @import url('fontes/barlow-condensed/800-italic.css');
+@import url('fontes/dela-gothic-one/400.css'); @import url('fontes/dotgothic16/400.css');
+*{box-sizing:border-box;margin:0}body{width:2048px;height:1024px;position:relative;overflow:hidden;background:#000}
+.q{position:absolute;width:512px;height:256px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1}.q div,.f div{line-height:1!important}
+.f{position:absolute;left:0;width:2048px;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;line-height:1}
+svg{display:block}
+</style><body><script>
+const id = new URLSearchParams(location.search).get('id') || 'coliseu', B = document.body;
+const quadro = (i, estilo, html) => { const d = document.createElement('div'); d.className = 'q'; d.style.cssText = `left:${i % 4 * 512}px;top:${(i >> 2) * 256}px;${estilo}`; d.innerHTML = html; B.append(d); };
+const faixa = (y, h, estilo, html) => { const d = document.createElement('div'); d.className = 'f'; d.style.cssText = `top:${y}px;height:${h}px;${estilo}`; d.innerHTML = html; B.append(d); };
+const t = (txt, tam, fam, extra = '') => `<div style="font:${tam}px ${fam};${extra}">${txt}</div>`;
+const CZ = "'Cinzel'", BC = "'Barlow Condensed'", SH = "'Shrikhand'", DG = "'Dela Gothic One','Barlow Condensed'", DOT = "'DotGothic16','Barlow Condensed'";
+const roda = (r, c1, c2, raios = 8) => `<svg width="${r * 2}" height="${r * 2}" viewBox="-50 -50 100 100"><circle r="48" fill="${c1}"/><circle r="34" fill="${c2}"/>${Array.from({ length: raios }, (_, i) => `<rect x="-3.5" y="-34" width="7" height="34" fill="${c1}" transform="rotate(${i * 360 / raios})"/>`).join('')}<circle r="10" fill="${c1}"/></svg>`;
+const louro = (tam, cor) => `<svg width="${tam}" height="${tam}" viewBox="-50 -50 100 100"><g fill="${cor}">${[1, -1].map(s => Array.from({ length: 9 }, (_, i) => { const a = (100 + i * 17) * Math.PI / 180, x = s * Math.cos(a) * -36, y = Math.sin(a) * 36, g = s * (-(100 + i * 17) + 60) + (s < 0 ? 180 : 0); return `<ellipse cx="${x}" cy="${y}" rx="11" ry="4.6" transform="rotate(${g} ${x} ${y})"/>`; }).join('')).join('')}</g></svg>`;
+const bola = r => `<svg width="${r * 2}" height="${r * 2}" viewBox="-50 -50 100 100"><circle r="47" fill="#fff" stroke="#111" stroke-width="4"/><g fill="#111"><path d="M0-17 16-5 10 14-10 14-16-5Z"/>${[0, 72, 144, 216, 288].map(a => `<path transform="rotate(${a})" d="M-12-46 12-46 9-34 0-29-9-34Z"/><path transform="rotate(${a})" stroke="#111" stroke-width="3" d="M0-29V-17"/>`).join('')}</g></svg>`;
+const carro = (l, c, v = '#fff') => `<svg width="${l}" height="${l * .42}" viewBox="0 0 200 84"><path fill="${c}" d="M8 58c0-14 10-18 34-21 16-16 32-25 62-25 32 0 46 10 60 25 20 3 28 8 28 22 0 6-4 8-10 8H18c-7 0-10-3-10-9z"/><path fill="${v}" d="M54 36c12-11 24-16 44-16v16zM104 20c20 0 32 6 42 16h-42z"/><circle cx="50" cy="66" r="16" fill="#111"/><circle cx="50" cy="66" r="7" fill="#ddd"/><circle cx="152" cy="66" r="16" fill="#111"/><circle cx="152" cy="66" r="7" fill="#ddd"/></svg>`;
+
+const FAZ = {
+  coliseu() {
+    const pano = 'background:repeating-linear-gradient(90deg,#0003 0 2px,#0000 30px,#fff1 46px,#0000 62px,#0003 84px),linear-gradient(#b51d22,#7d0f18);color:#f3c766;box-shadow:inset 0 0 0 10px #d9a441,inset 0 0 0 16px #7d0f18,inset 0 0 0 20px #d9a441;';
+    const pedra = 'background:linear-gradient(#efe5cf,#d6c5a2);color:#5c2018;box-shadow:inset 0 0 0 12px #b99b6b,inset 0 0 0 16px #8c6f45;text-shadow:0 2px 0 #fff8;';
+    const roxo = 'background:repeating-linear-gradient(90deg,#0003 0 2px,#0000 34px,#fff1 52px,#0000 80px),linear-gradient(#5b2145,#34112b);color:#f3c766;box-shadow:inset 0 0 0 10px #d9a441,inset 0 0 0 15px #34112b;';
+    const T = (a, n, b, e = '') => t(a, `700 ${n}`, CZ, 'letter-spacing:.02em;' + e) + (b ? t(b, '700 30', CZ, 'margin-top:8px;letter-spacing:.06em') : '');
+    quadro(0, pano, `<div style="position:relative;width:230px;height:230px;display:grid;place-items:center">${louro(230, '#f3c766').replace('<svg', '<svg style="position:absolute;inset:0"')}${t('SPQR', '900 44', CZ)}</div>`);
+    quadro(1, pedra, T('PNEVS', 66) + T('MAXIMVS', 56, 'BORRACHARIA'));
+    quadro(2, pano, `<div style="display:flex;align-items:center;gap:22px">${roda(74, '#f3c766', '#9a161d')}<div>${T('LAVA', 64)}${T('BIGA', 84)}</div></div>`);
+    quadro(3, roxo, T('PIZZA', 46) + T('NERO', 84, 'NO FORNO A LENHA'));
+    quadro(4, pano, t('AVTOBOL', '900 78', CZ, 'letter-spacing:.02em') + `<div style="display:flex;gap:16px;align-items:center;margin-top:12px">${t('ANNO', '700 38', CZ)}${t('MMXXVI', '700 38', CZ)}</div>`);
+    quadro(5, pedra, T('GLADIVS', 82, 'FVNILARIA E PINTVRA'));
+    quadro(6, roxo, `<div style="position:relative;width:230px;height:230px;display:grid;place-items:center">${louro(230, '#f3c766').replace('<svg', '<svg style="position:absolute;inset:0"')}${bola(52)}</div>`);
+    quadro(7, pedra, T('SALADA', 46) + T('CÆSAR', 78, 'TABERNA DO FORO'));
+    faixa(512, 104, 'background:linear-gradient(#efe6d3,#d9c9a6);color:#6d2a1d;text-shadow:0 2px 0 #fff9;', t('PORTA · TRIVMPHALIS · AVTOBOL · PORTA · DO · GOL', '900 62', CZ, 'letter-spacing:.05em'));
+  },
+  maracana() {
+    const P = (bg, cor, h) => [`background:${bg};color:${cor};`, h];
+    const I = (a, n, b, n2 = 44) => t(a, `italic 800 ${n}`, BC, 'letter-spacing:-.01em') + (b ? t(b, `700 ${n2}`, BC, 'margin-top:6px;letter-spacing:.04em') : '');
+    quadro(0, ...P('#0b6b3a', '#ffe14a', t('Autobol', '400 104', SH) + t('FUTEBOL DE CARROS', '700 42', BC, 'color:#fff;margin-top:10px;letter-spacing:.08em')));
+    quadro(1, ...P('#ffd21f', '#1a1a1a', `<div style="display:flex;align-items:center;gap:20px">${roda(76, '#1a1a1a', '#ffd21f', 5)}<div>${I('PNEUS', 84)}${I('CAPOTA', 84)}</div></div>`));
+    quadro(2, ...P('#c8102e', '#fff', t('Guaraná', '400 82', SH) + I('TURBO', 104)));
+    quadro(3, ...P('#fff', '#0a3d91', I('OFICINA DO ZÉ', 84, 'CONSERTA ATÉ TRAVE', 46)));
+    quadro(4, ...P('#0a3d91', '#fff', `${carro(230, '#ffd21f', '#0a3d91')}${I('LAVA-JATO ESPUMÃO', 62)}`));
+    quadro(5, ...P('#f26a1b', '#fff', I('POSTO BRABO', 92, 'GASOLINA QUE FAZ GOL', 42)));
+    quadro(6, ...P('#111', '#fff', t('Biqueira', '400 88', SH, 'color:#ffd21f') + t('CHUTEIRAS E ESCAPAMENTOS', '700 36', BC, 'margin-top:12px;letter-spacing:.05em')));
+    quadro(7, ...P('#12a05c', '#fff', I('COXINHA DA TIA', 82, 'NO INTERVALO E NA PRORROGAÇÃO', 36)));
+    faixa(512, 128, 'background:#0b6b3a;color:#ffe14a;gap:70px', Array(5).fill(t('Autobol', '400 84', SH) + t('RIO DE JANEIRO', '800 60', BC, 'color:#fff')).join(''));
+    faixa(640, 128, 'background:#f4f1e8;color:#0a3d91;gap:60px', Array(4).fill(t('O MAIOR DO MUNDO', 'italic 800 84', BC) + bola(44)).join(''));
+  },
+  toquio() {
+    const N = (bg, cor, g) => `background:${bg};color:${cor};text-shadow:0 0 18px ${g || cor},0 0 4px ${g || cor};`;
+    quadro(0, N('#14021c', '#ff4fa3'), t('自動車', '400 104', DG) + t('サッカー', '400 78', DG, 'color:#fff'));
+    quadro(1, N('#021420', '#33e6ff'), t('ラーメン', '400 104', DG) + t('24 HORAS', '800 54', BC, 'color:#fff;letter-spacing:.1em;margin-top:8px'));
+    quadro(2, N('#1c0500', '#ff5a2a'), t('ゴール!', '400 128', DG));
+    quadro(3, N('#0d0f02', '#e8ff3a'), t('カラオケ', '400 104', DG) + t('BUZINA AFINADA', '700 46', BC, 'color:#fff;letter-spacing:.06em;margin-top:8px'));
+    quadro(4, N('#1a0010', '#ff3b6b'), t('寿司', '400 150', DG));
+    quadro(5, N('#001a12', '#38ffb0'), t('PNEU NEON', 'italic 800 104', BC) + t('タイヤ', '400 62', DG, 'color:#fff;margin-top:6px'));
+    quadro(6, N('#08001c', '#a98bff'), t('東京', '400 140', DG) + t('ARENA NEON', '800 50', BC, 'color:#fff;letter-spacing:.14em'));
+    quadro(7, N('#1c1000', '#ffb02e'), t('ターボ', '400 118', DG) + t('TURBO', 'italic 800 70', BC, 'color:#fff'));
+    faixa(512, 128, 'background:#05070c;color:#ff4fa3;gap:60px;', Array(4).fill(t('オートボル', '400 84', DOT) + t('AUTOBOL', '400 84', DOT, 'color:#33e6ff')).join(''));
+    faixa(640, 128, 'background:#05070c;color:#e8ff3a;gap:60px;', Array(4).fill(t('がんばれ!', '400 84', DOT) + t('GOOOOL', '400 84', DOT, 'color:#ff5a2a')).join(''));
+  },
+  antartida() {
+    const P = (bg, cor) => `background:${bg};color:${cor};`;
+    const I = (a, n, b, n2 = 42) => t(a, `italic 800 ${n}`, BC) + (b ? t(b, `700 ${n2}`, BC, 'margin-top:8px;letter-spacing:.04em') : '');
+    const ping = `<svg width="120" height="170" viewBox="0 0 60 85"><ellipse cx="30" cy="46" rx="25" ry="36" fill="#16202c"/><ellipse cx="30" cy="52" rx="16" ry="27" fill="#fff"/><circle cx="22" cy="24" r="3" fill="#fff"/><circle cx="38" cy="24" r="3" fill="#fff"/><circle cx="22.5" cy="24.5" r="1.5"/><circle cx="37.5" cy="24.5" r="1.5"/><path d="M24 30h12l-6 7z" fill="#ff9a1f"/><path d="M16 80h12l-3 5H14zM32 80h12l2 5H35z" fill="#ff9a1f"/></svg>`;
+    quadro(0, P('#0f3f66', '#fff'), t('Autobol', '400 100', SH) + t('COPA DO GELO', '800 48', BC, 'margin-top:10px;color:#9be7ff;letter-spacing:.1em'));
+    quadro(1, P('#ff7a1a', '#fff'), `<div style="display:flex;align-items:center;gap:20px">${ping}<div style="text-align:left">${I('SORVETE', 84)}${I('PINGUIM', 84)}</div></div>`);
+    quadro(2, P('#e9f6ff', '#c2182b'), I('FREIO?', 118, 'NÃO TRABALHAMOS', 48));
+    quadro(3, P('#c2182b', '#fff'), I('PNEU DE NEVE', 86, 'DERRAPA COM CLASSE', 44));
+    quadro(4, P('#123a2f', '#c9ffe9'), I('IGLU HOTEL', 96, 'AR-CONDICIONADO NATURAL', 40));
+    quadro(5, P('#ffd21f', '#16202c'), I('PICOLÉ POLO SUL', 78, 'NUNCA DERRETE', 46));
+    quadro(6, P('#16202c', '#9be7ff'), t('−40°', '400 124', SH) + t('TEMPO BOM PARA JOGO', '700 42', BC, 'margin-top:8px;letter-spacing:.05em'));
+    quadro(7, P('#5b2ea6', '#fff'), I('CASACOS FOCA', 88, 'QUENTINHO ATÉ NO GOL', 42));
+    faixa(512, 128, 'background:#0f3f66;color:#fff;gap:60px', Array(4).fill(t('Autobol', '400 84', SH) + t('ARENA GELADA', '800 72', BC, 'color:#9be7ff')).join(''));
+  },
+  lua() {
+    const P = (bg, cor) => `background:${bg};color:${cor};`;
+    const I = (a, n, b, n2 = 42) => t(a, `italic 800 ${n}`, BC) + (b ? t(b, `700 ${n2}`, BC, 'margin-top:8px;letter-spacing:.04em') : '');
+    quadro(0, P('#101318', '#fff'), t('Autobol', '400 100', SH, 'color:#ffcf3f') + t('BASE LUNAR', '800 50', BC, 'margin-top:10px;letter-spacing:.16em'));
+    quadro(1, P('#ff5a1f', '#fff'), I('GUINCHO LUNAR', 88, 'CHEGA EM TRÊS DIAS', 46));
+    quadro(2, P('#e8ebef', '#1d2530'), I('SEM GRAVIDADE', 84, 'SEGURO DE AUTOMÓVEL', 44));
+    quadro(3, P('#0f8f8c', '#fff'), I('OXIGÊNIO', 104, 'SELF-SERVICE · POR QUILO', 42));
+    quadro(4, P('#ffcf3f', '#1d2530'), I('HOTEL LUA CHEIA', 80, 'VISTA PARA A TERRA', 46));
+    quadro(5, P('#1d2530', '#7ff0d8'), I('POSTO ÓRBITA', 92, 'ABERTO NOS DOIS LADOS', 42));
+    quadro(6, P('#8f1d3f', '#fff'), I('QUEIJARIA', 104, 'DIRETO DA CRATERA', 46));
+    quadro(7, P('#2b4bd6', '#fff'), I('PNEU A VÁCUO', 92, 'O ÚNICO DE VERDADE', 46));
+    faixa(512, 128, 'background:#101318;color:#ffcf3f;gap:60px', Array(4).fill(t('Autobol', '400 84', SH) + t('MAR DA TRANQUILIDADE', '800 64', BC, 'color:#fff')).join(''));
+  },
+};
+FAZ[id]();
+document.fonts.ready.then(() => { window.pronto = true; });
+</script></body></html>
