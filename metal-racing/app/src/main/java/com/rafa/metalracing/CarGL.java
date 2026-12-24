@@ -32,6 +32,11 @@ final class CarGL {
     boolean has(String n) { return cache.containsKey(n); }
     void put(String n, Gfx.Mesh m) { Gfx.Mesh o = cache.put(n, m); if (o != null && o != m) o.free(); }
     void drop(String n) { Gfx.Mesh m = cache.remove(n); if (m != null) m.free(); }
+    /** Antes de uma corrida: das malhas de corrida ficam só as de need; as peças da bancada saem (os veículos da garagem continuam). */
+    void keep(java.util.Set<String> need) {
+        for (String k : cache.keySet().toArray(new String[0])) { char c = k.charAt(0); boolean race = k.endsWith("b") && c != 'w'; if (race ? !need.contains(k) : "fsxto".indexOf(c) >= 0 || c == 'm' && !k.equals("m_0") || c == 'w' && Character.isDigit(k.charAt(2))) drop(k); }
+        raws.clear();
+    }
     static String car(int id, boolean hi) { return (id < 10 ? "v0" : "v") + id + (hi ? "" : "b"); }
 
     // ------------------------------------------------------------------ pneus do catálogo
@@ -44,7 +49,6 @@ final class CarGL {
     static String tyre(int t, boolean hi) { return "t_" + t + (hi ? "" : "b"); }
     boolean hasRaw(String n) { return raws.containsKey(n); }
     void raw(String n, ByteBuffer b) { raws.put(n, b); }
-    void dropRaw(boolean hi) { raws.keySet().removeIf(k -> k.endsWith("b") != hi); }
     /** Na corrida, todos os pneus do veículo em uma malha só; na garagem, um por medida de roda (k = nó da roda). */
     static String tyres(int id, int t) { return "p" + id + "_" + t + "b"; }
     private static String tyreOf(int id, int t, int k) { return "p" + id + "_" + t + "_" + k; }
@@ -151,6 +155,28 @@ final class CarGL {
                 loc[3] -= loc[0] * x + loc[1] * y + loc[2] * z; loc[7] -= loc[4] * x + loc[5] * y + loc[6] * z; loc[11] -= loc[8] * x + loc[9] * y + loc[10] * z; mul(body, loc, lidM);
             }
         }
+    }
+
+    // ------------------------------------------------------------------ aerodinâmica e blindagem
+    /** Kit feito sob medida para o chassi: grupos 0 a 2 = aerodinâmica (somam-se nível a nível), 3 a 5 = placas da blindagem (uma por nível). */
+    static String kit(int id, boolean hi) { return (id < 10 ? "k0" : "k") + id + (hi ? "" : "b"); }
+    static boolean kitted(Loadout l) { return l.part[Catalog.AERO] > 0 || l.part[Catalog.ARMOR] > 0; }
+    /** false: quem chama desenha o kit (a bancada, com as peças ainda a caminho). */
+    boolean kits = true;
+    /** Um encaixe por peça do kit: centro {x, y, z}, nó, 0, raio e grupo. */
+    static final int A_PIECE = 28;
+    /** Início dos dados da peça (grupo g, nó n) em m.aPar, ou -1. */
+    static int piece(Gfx.Mesh m, int g, int n) { for (int i = 0; i < m.nAnch; i++) if (m.aType[i] == A_PIECE && m.aPar[i * 7 + 3] == n && m.aPar[i * 7 + 6] == g) return i * 7; return -1; }
+    /** Os grupos g0..g1 do kit na carroceria; at = 16 matrizes no mundo para as peças ainda a caminho (null = todas no lugar). */
+    Stage.Item kit(Gfx.Mesh m, Catalog.Chassis ch, int g0, int g1, float[] at) {
+        int n = 0; for (int g = g0; g <= g1; g++) n += m.gCount[g]; if (n == 0) return null;
+        Stage.Item t = item(m, ch, body); t.first = m.gStart[g0]; t.count = n; t.dirt = dirt * .6f; if (at != null) { t.br = 0f; System.arraycopy(at, 0, t.node, 0, m.nNodes * 12); t.nNode = m.nNodes; return t; }
+        for (int k = 0; k < m.nNodes; k++) node(t, k, k == 15 && g0 > 2 && hood > .002f ? lidM : body);   // as placas da tampa abrem com ela
+        return t;
+    }
+    private void kit(Loadout lo, Catalog.Chassis ch) {
+        Gfx.Mesh m = mesh(kit(lo.chassis, hi)); int a = lo.part[Catalog.AERO], b = lo.part[Catalog.ARMOR];
+        if (a > 0) kit(m, ch, 0, a - 1, null); if (b > 0) kit(m, ch, 2 + b, 2 + b, null);
     }
 
     // ------------------------------------------------------------------ matrizes 3×4 (linhas)
@@ -265,6 +291,7 @@ final class CarGL {
         if (m.gStart.length == 4) tyres(m, t, ch, id, lo.part[Catalog.TIRES]);
         onLid = 0; Gfx.Mesh c = null; if (hi && lid(id)) hood(c = mesh(cap(id)), ch, t);
         if (engine && bare(id)) { seated(c != null ? c : m, lo.part[Catalog.ENGINE], tmp2); motor(mesh(engine(lo.part[Catalog.ENGINE], hi)), ch, tmp2, false); }
+        if (kits && kitted(lo)) kit(lo, ch);
         weapons(lo, ch, P, m); host = body;
     }
     private final float[] tmp2 = new float[12];
@@ -319,7 +346,7 @@ final class CarGL {
             int o = i * 7; float x = car.aPar[o], y = Math.abs(car.aPar[o + 1]), z = car.aPar[o + 2], k = car.aPar[o + 6];
             if (car.aType[i] == 4 && w == Catalog.W_NITRO) for (int sd = -1; sd <= 1; sd += 2) { Stage.Item t = mount("w_nitro", ch, x, sd * y, z, k, sd, false); t.lit[5] = nitro; }
             if (car.aType[i] == 6 && w == Catalog.W_JETS) for (int sd = -1; sd <= 1; sd += 2) mount("w_jatos", ch, x, sd * y, z, 1f, sd, false);
-            if (car.aType[i] == 8 && ((ch.fx & Catalog.FX_SPOILER) != 0 || lo.part[Catalog.AERO] >= 2)) { Stage.Item t = mount("w_asa", ch, x, 0f, z, 1f, 1, false); for (int q = 0; q < t.nNode; q++) for (int r = 0; r < 3; r++) t.node[q * 12 + r * 4 + 1] *= k; }
+            if (car.aType[i] == 8 && (ch.fx & Catalog.FX_SPOILER) != 0 && lo.part[Catalog.AERO] < 2) { Stage.Item t = mount("w_asa", ch, x, 0f, z, 1f, 1, false); for (int q = 0; q < t.nNode; q++) for (int r = 0; r < 3; r++) t.node[q * 12 + r * 4 + 1] *= k; }
         }
     }
 }

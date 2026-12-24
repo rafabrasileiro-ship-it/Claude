@@ -329,6 +329,7 @@ final class Screens {
     private void workshop() {
         save.sync(); Catalog.Chassis ch = save.lo.ch(); float W = u.W, H = u.H, lw = Math.max(232f, Math.min(330f, W * .40f)), bh = Math.max(38f, Math.min(46f, H * .135f)), sh = Math.max(15f, Math.min(20f, H * .053f)), ys = H - bh - 9f - 5 * sh;
         car(save.lo, (lw * .5f + 4f - u.L0) / (u.R0 - u.L0), Math.max(.36f, Math.min(.56f, ((ys + 10f) * .5f - u.T0) / (u.B0 - u.T0))), Math.min(1.05f, .52f + (ys - 40f) / 330f) * fits(save.lo, 8.6f) * g.carZoom, .85f, true, NONE);
+        if (!g.motor.dead && g.motor.gar != null) g.motor.gar.bench.warm(save.lo);
         u.shade(u.L0, ys - 60f, lw + 60f - u.L0, u.B0 - ys + 60f, false, 0x00060709, 0xF0060709); u.shade(lw - 30f, u.T0, u.R0 - lw + 30f, u.B0 - u.T0, true, 0x00060709, 0xE0060709);
         if (u.top(save.sandbox ? "ORÇAMENTO" : "OFICINA", g.preRace && !save.sandbox ? Catalog.PLANETS[save.planet].name + ", corrida " + (save.race + 1) + " de " + Catalog.racesIn(save.div) : null, true)) {
             if (save.sandbox) { if (g.net != null) g.net.setLoadout(save.lo.copy()); g.go(GameView.St.LOBBY); } else { save.save(); g.go(g.preRace ? GameView.St.CAMPAIGN : GameView.St.MENU); } return;
@@ -382,7 +383,7 @@ final class Screens {
     /** Etiqueta com um fio até a peça; p = {x, y, opacidade} em pixels da imagem 3D. */
     private void pin(float[] p, String a, String b, int color, float dx, float dy, float maxX) {
         if (p[2] <= .02f || g.motor.s == null) return; float x = u.L0 + (u.R0 - u.L0) * p[0] / Math.max(1, g.motor.s.W), y = u.T0 + (u.B0 - u.T0) * p[1] / Math.max(1, g.motor.s.H), w = Math.max(u.width(a, 9.5f, u.bold), Math.min(118f, u.width(b, 14f, u.head))) + 16f, bx = Math.max(2f, Math.min(maxX - w - 4f, x + dx - w * .5f)), by = Math.min(u.H - 84f, y + dy);
-        float o = u.a; u.a = o * p[2]; u.c.drawLine(x, y, bx + w * .5f, by, u.line(Ui.alpha(color, .85f), 1.2f)); u.c.drawCircle(x, y, 2.6f, u.fill(color)); u.c.drawPath(u.cut(bx, by, w, 30f, 6f), u.fill(0xDC0E1217)); u.c.drawPath(u.path, u.line(Ui.alpha(color, .8f), 1f)); u.text(a, bx + 8f, by + 11.5f, 9.5f, color, L, u.bold); u.fit(b, bx + 8f, by + 24.5f, 14f, Ui.TXT, L, u.head, w - 14f); u.a = o;
+        float o = u.a; u.a = o * p[2]; u.c.drawLine(x, y, bx + w * .5f, dy < 0f ? by + 30f : by, u.line(Ui.alpha(color, .85f), 1.2f)); u.c.drawCircle(x, y, 2.6f, u.fill(color)); u.c.drawPath(u.cut(bx, by, w, 30f, 6f), u.fill(0xDC0E1217)); u.c.drawPath(u.path, u.line(Ui.alpha(color, .8f), 1f)); u.text(a, bx + 8f, by + 11.5f, 9.5f, color, L, u.bold); u.fit(b, bx + 8f, by + 24.5f, 14f, Ui.TXT, L, u.head, w - 14f); u.a = o;
     }
     private void bench() {
         save.sync(); final int cat = g.benchCat, ci = save.lo.chassis; final Catalog.Part[] ps = Catalog.PARTS[cat]; final boolean tires = cat == Catalog.TIRES; int cur = save.partLvl[ci][cat], next = tires ? g.tirePick != cur ? g.tirePick : -1 : cur + 1 < ps.length ? cur + 1 : -1;
@@ -390,7 +391,7 @@ final class Screens {
         if (three) { k.show = same(save.lo); b.wantX = ((px + 6f) * .46f - u.L0) / fw; b.wantB = ((px + 6f) * .82f - u.L0) / fw; b.wantY = .55f; b.zoom = Math.min(2.2f, g.carZoom); b.hold = g.turning(); b.ask(view, cat, next); } else car(save.lo, (px * .5f - u.L0) / fw, .58f, 1f, .75f, true, NONE);
         final boolean busy = three && b.busy(); if (busy && u.hit("PULAR", 0f, 40f, px - 4f, H - 88f)) b.skip();
         u.shade(px - 60f, u.T0, u.R0 - px + 60f, u.B0 - u.T0, true, 0x00060709, 0xDC060709); u.shade(u.L0, H - 70f, px - u.L0, u.B0 - H + 70f, false, 0x00060709, 0xC0060709);
-        if (three && !busy) { u.push(0f, 0f, .1f); pin(b.tagA, "ATUAL", ps[cur].name, 0xFFC9D0D9, -26f, 40f, px); if (next >= 0) pin(b.tagB, tires ? "ESCOLHIDO" : "PRÓXIMO", ps[next].name, Ui.AMBER, 0f, 26f, px + 30f); u.pop(); }
+        if (three && !busy) { u.push(0f, 0f, .1f); pin(b.tagA, "ATUAL", ps[cur].name, 0xFFC9D0D9, -26f, 40f, px); if (next >= 0) pin(b.tagB, tires ? "ESCOLHIDO" : "PRÓXIMO", ps[next].name, Ui.AMBER, 0f, cat == Catalog.AERO && next == 1 ? -62f : 26f, px + 30f); u.pop(); }
         if (u.top(Catalog.PART_CAT[cat].toUpperCase(), save.lo.ch().name, true)) { g.closeBench(); return; }
         // as seis estações da bancada
         float cs = Math.max(34f, Math.min(42f, (px - 24f) / 6f - 5f)), cy = H - cs; u.push(0f, 18f, .05f);
@@ -421,7 +422,7 @@ final class Screens {
             boolean own = tires && (save.tireOwn[ci] & 1 << next) != 0; int price = own ? 0 : ps[next].price;
             if (u.btn(own ? "USAR ESTE PNEU" : "INSTALAR " + g.money(price), own ? Icon.TIRE : Icon.CASH, px, by, pw, bh, own ? Ui.PRIMARY : save.cash >= price ? Ui.BUY : Ui.LOCKED)) {
                 if (save.cash < price) g.toast("Faltam " + g.money(price - save.cash));
-                else { if (tires) save.tire(next); else save.upPart(cat); if (price > 0) g.audio.play(Race.SFX_CASH); if (!three || !Bench.knows(cat)) { g.toast(ps[next].name + " instalado!"); g.audio.play(Race.SFX_REPAIR); } }
+                else { if (tires) save.tire(next); else save.upPart(cat); if (price > 0) g.audio.play(Race.SFX_CASH); if (!three) { g.toast(ps[next].name + " instalado!"); g.audio.play(Race.SFX_REPAIR); } }
             }
         }
         u.pop();

@@ -61,22 +61,22 @@ final class Garage implements Stage.Extra {
     }
     private void touch(String n) {
         recent.remove(n); recent.add(0, n);
-        while (recent.size() > KEEP) { String o = recent.remove(recent.size() - 1); cg.drop(o); cg.drop("c" + o.substring(1)); cg.forget(Integer.parseInt(o.substring(1))); }
+        while (recent.size() > KEEP) { String o = recent.remove(recent.size() - 1); cg.drop(o); cg.drop("c" + o.substring(1)); cg.drop("k" + o.substring(1)); cg.forget(Integer.parseInt(o.substring(1))); }
     }
     /** Carrega já (na thread de carga) a malha completa de um carro. */
     void preload(int id) { String n = CarGL.car(id, true); cg.mesh(n); if (CarGL.lid(id)) cg.mesh(CarGL.cap(id)); if (CarGL.bare(id)) cg.mesh(CarGL.engine(0, true)); touch(n); }
     /** A malha n já pode ser desenhada? Se não, vai para a fila de leitura. */
     boolean ready(String n) { if (n.startsWith("t_") ? cg.hasRaw(n) : cg.has(n)) return true; request(n); return false; }
-    private boolean ready(int id, int engine, int tyre) { return ready(CarGL.car(id, true)) && (!CarGL.lid(id) || ready(CarGL.cap(id))) && (!CarGL.bare(id) || ready(CarGL.engine(engine, true))) && (tyre == 0 || ready(CarGL.tyre(tyre, true))); }
+    private boolean ready(int id, int engine, int tyre, boolean kit) { return ready(CarGL.car(id, true)) && (!kit || ready(CarGL.kit(id, true))) && (!CarGL.lid(id) || ready(CarGL.cap(id))) && (!CarGL.bare(id) || ready(CarGL.engine(engine, true))) && (tyre == 0 || ready(CarGL.tyre(tyre, true))); }
 
     /** Escolhe o carro do quadro: enquanto a malha nova não chega, o anterior continua na tela. */
     private void pick() {
         take();
         if (show == null) return;
-        if (!ready(show.chassis, show.part[Catalog.ENGINE], show.part[Catalog.TIRES])) return;
+        if (!ready(show.chassis, show.part[Catalog.ENGINE], show.part[Catalog.TIRES], CarGL.kitted(show))) return;
         if (cur == null || cur.chassis != show.chassis) { if (cur != null) { pulse = 0f; boost = 1f; } touch(CarGL.car(show.chassis, true)); }
         cur = show;
-        for (int id : near) if (!ready(id, 0, 0)) break;
+        for (int id : near) if (!ready(id, 0, 0, false)) break;
     }
 
     // ------------------------------------------------------------------ quadro

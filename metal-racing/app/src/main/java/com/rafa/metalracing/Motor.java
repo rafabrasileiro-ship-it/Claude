@@ -104,9 +104,8 @@ final class Motor {
         if (!host.attach()) throw new Gfx.Fail("contexto");
         drop();
         HashSet<String> need = new HashSet<>(); for (int i = 0; i < r.cars.size(); i++) need.add(CarGL.car(r.cars.get(i).lo.chassis, false));
-        for (int i = 0; i < r.cars.size(); i++) { Loadout l = r.cars.get(i).lo; if (CarGL.bare(l.chassis)) need.add(CarGL.engine(l.part[Catalog.ENGINE], false)); if (l.part[Catalog.TIRES] > 0) need.add(CarGL.tyres(l.chassis, l.part[Catalog.TIRES])); }
-        for (int i = 0; i < Catalog.CHASSIS.length; i++) { String n = CarGL.car(i, false); if (!need.contains(n)) cg.drop(n); }
-        gar.bench.leave(); for (int i = 0; i < 6; i++) { String n = CarGL.engine(i, false); if (!need.contains(n)) cg.drop(n); if (i > 0) cg.drop(CarGL.engine(i, true)); }
+        for (int i = 0; i < r.cars.size(); i++) { Loadout l = r.cars.get(i).lo; if (CarGL.bare(l.chassis)) need.add(CarGL.engine(l.part[Catalog.ENGINE], false)); if (l.part[Catalog.TIRES] > 0) need.add(CarGL.tyres(l.chassis, l.part[Catalog.TIRES])); if (CarGL.kitted(l)) need.add(CarGL.kit(l.chassis, false)); }
+        gar.bench.leave(); cg.keep(need);
         s.shBox = 0f; s.shZ0 = -2f; s.shZ1 = 14f; s.radial = 0f; s.fade = 1f; fx.weatherK = level < 3 ? 1f : level < 4 ? .7f : .45f;
         sky = new Gfx.Env(fs, "ceu" + r.planet + ".env"); s.env = sky;
         world = new WorldGL(s, r.track, r.planet); RaceGL g = new RaceGL(s, r, world, cg, fx); g.mode = save.cam;
@@ -132,7 +131,7 @@ final class Motor {
         if (err != null) { die(err); return false; }
         if (host.lost) { host.lost = false; booted = false; race = null; world = null; sky = null; }   // o sistema descartou o contexto: refaz tudo
         final int w = g.bufW, h = g.bufH; if (w <= 0 || h <= 0) return false;
-        if (!booted) { booted = true; inRace = false; final int car = g.previewCar(); load("inicial", 41, () -> boot(car, w, h)); return false; }
+        if (!booted) { booted = true; inRace = false; final int car = g.previewCar(); load("inicial", 53, () -> boot(car, w, h)); return false; }
         final Race r = g.st == GameView.St.RACE || g.st == GameView.St.PODIUM ? g.race : null; final Car me = g.me;
         if (r != null && (race == null || race.r != r)) { inRace = true; load("corrida", 56, () -> world(r, me, w, h)); return false; }
         if (hide) { hide = false; if (r == null && !inRace) { host.poll(); return true; } }
