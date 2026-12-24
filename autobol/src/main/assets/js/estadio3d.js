@@ -118,7 +118,7 @@ function materialChao(est, vis, u, mapa) {
   Object.assign(uni, u, {
     uLuz: { value: luz }, uMapa: { value: new THREE.Vector4(mapa.x0, mapa.z0, 1 / (-2 * mapa.x0), 1 / (-2 * mapa.z0)) },
     uCorA: { value: C(v.a) }, uCorB: { value: C(v.b) }, uEsc: { value: 1 / v.escala }, uRel: { value: v.relevo },
-    uLinha: { value: C(v.linha) }, uLinhaF: { value: v.forca }, uCampo: { value: new THREE.Vector4(est.W, est.L, est.rc, GOL.gw) },
+    uLinha: { value: C(v.linha) }, uLinhaF: { value: v.forca }, uCampo: u.uCampo,
     uTime0: u.uTime0, uTime1: u.uTime1, uRefl: { value: v.reflexo || 0 },
   });
   return new THREE.ShaderMaterial({
@@ -269,7 +269,7 @@ export async function carregaEstadio(est, renderer, { cores = ['#1559e8', '#e528
     uT: { value: 0 }, uLuzMax: { value: ex.luz_max }, uUv: { value: ex.uv }, uDet: { value: det }, uDetEsc: { value: vis.detEscala || 0.25 }, uEmi: { value: vis.emissao || 2 },
     uAmb: { value: preto }, uAmbF: { value: 1 }, uNevoa: { value: C(vis.nevoa.cor) }, uNevoaD: { value: new THREE.Vector2(vis.nevoa.max, vis.nevoa.dens) },
     uPlacas: { value: placas }, uPiso: { value: piso }, uSolD: { value: solD }, uSolC: { value: new V3(solC.r, solC.g, solC.b) },
-    uTime0: { value: C(cores[0]) }, uTime1: { value: C(cores[1]) },
+    uTime0: { value: C(cores[0]) }, uTime1: { value: C(cores[1]) }, uCampo: { value: new THREE.Vector4(est.W, est.L, est.rc, GOL.gw) },
   };
   const poe = (nome, mat) => { const p = modelo.pecas[nome]; if (!p) return null; const m = new THREE.Mesh(p.geo, mat); m.position.copy(p.pos); m.scale.setScalar(p.esc); m.matrixAutoUpdate = false; m.updateMatrix(); cena.add(m); return m; };
   const mf = materialFixo(u); poe('fixo', mf); poe('longe', mf); poe('placas', materialPlacas(u, vis.placasLuz || 0));

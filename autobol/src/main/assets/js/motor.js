@@ -7,6 +7,8 @@ import { estadioDe } from './dados.js';
 
 // [pontos por pixel de tela (no máximo), parte da torcida, lado do mapa de sombra]
 const NIVEIS = [[2, 1, 1536], [1.6, 1, 1536], [1.3, 0.8, 1024], [1.1, 0.6, 1024], [0.9, 0.45, 1024], [0.72, 0.3, 768]];
+/** Devolve a memória de vídeo das peças de um modelo que saiu de uso. */
+const solta = m => { for (const k in m.pecas) m.pecas[k].geo && m.pecas[k].geo.dispose(); };
 const movel = matchMedia('(pointer: coarse)').matches;
 
 export class Motor {
@@ -21,6 +23,12 @@ export class Motor {
   inicial() { const q = this.prefs.qualidade; return q === 'alta' ? 0 : q === 'leve' ? 4 : Math.min(5, Math.max(movel ? 1 : 0, (this.prefs.nivel || 0) - 1)); }      // a cada abertura tenta um nível acima do que ficou da última vez
   get leve() { return this.nivel >= 3; }
   async modelos() { const [carros, goleiros] = await Promise.all([carregaModelo('modelos/carros.json'), carregaModelo('modelos/goleiros.json')]); return { carros, goleiros }; }
+
+  /** Carro completo (motor à mostra, capô que abre) para a garagem. Guarda os três últimos. */
+  detalhe(id) {
+    const g = this.garagem || (this.garagem = new Map()); let p = g.get(id); if (p) g.delete(id); else { p = carregaModelo(`modelos/garagem_${id}.json`); p.catch(() => g.delete(id)); }
+    g.set(id, p); if (g.size > 3) { const [velho, m] = g.entries().next().value; g.delete(velho); m.then(solta).catch(() => {}); } return p;
+  }
 
   /** Carrega um estádio (joga fora o anterior). avanca(0 a 1) informa o progresso. */
   async estadio(id, cores, avanca = () => {}) {

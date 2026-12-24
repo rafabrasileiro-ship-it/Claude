@@ -31,10 +31,10 @@ export class Vista {
   constructor(E, partida, mod, op) {
     this.E = E; this.p = partida; this.op = op; this.t = 0; this.tremor = 0; this.lum = { sol: 1, luz: 1 };
     this.cores = op.cores; this.rgbTime = op.cores.map(rgb); this.grupo = new THREE.Group(); E.cena.add(this.grupo);
-    const ref = { reflexo: op.reflexo ?? 1 };
+    const ref = { reflexo: op.reflexo ?? 1 }, refCarro = { ...ref, u: E.u };
     this.carros = partida.carros.map(c => {
-      const v = criaCarro(mod.carros, c.modelo.id, op.cores[c.time], ref); this.grupo.add(v.grupo);
-      return Object.assign(v, { c, s: { x: 0, y: 0, z: 0, h: 0, vf: 0, w: 0, derrapa: 0, turbo: 0, freando: 0, tonto: 0, carga: -1, bote: 0 }, rol: 0, vrol: 0, arf: 0, varf: 0, alt: 0, valt: 0, vfa: 0, dir: 0, coice: 0, sol: 1, pinga: 0, fogo: 0 });
+      const v = criaCarro(mod.carros, c.modelo.id, op.cores[c.time], refCarro); this.grupo.add(v.grupo);
+      return Object.assign(v, { c, s: { x: 0, y: 0, z: 0, h: 0, vf: 0, w: 0, derrapa: 0, turbo: 0, freando: 0, tonto: 0, carga: -1, bote: 0 }, rol: 0, vrol: 0, arf: 0, varf: 0, alt: 0, valt: 0, vfa: 0, dir: 0, coice: 0, sol: 1, claro: 1, pinga: 0, fogo: 0 });
     });
     this.goleiros = partida.goleiros.map(g => { const v = criaGoleiro(mod.goleiros, E.vis.goleiro, op.cores[g.time], ref); this.grupo.add(v.grupo); return Object.assign(v, { g, e: { x: 0, z: 0, vx: 0, mergulho: 0, lado: 1, tonto: 0 }, humor: 0 }); });
     this.bola = criaBola(ref); this.grupo.add(this.bola); this.b = { x: 0, y: BOLA_R, z: 0, viva: 1, v: 0 }; this.bAnt = new THREE.Vector3(); this.corBola = new THREE.Color('#15171c'); this.alvoCor = new THREE.Color();
@@ -143,7 +143,7 @@ export class Vista {
     v.dir = aprox(v.dir, limita(s.w * 2.7 / Math.max(5, Math.abs(s.vf)) * 1.7, -0.6, 0.6), 14, dt); v.giro += s.vf * dt;
     for (const w of v.rodas) { if (w.frente) w.eixo.rotation.y = v.dir; w.gira.rotation.x = (v.giro / w.r) % 6.2832; }
     if (v.cano) { v.coice = Math.max(0, v.coice - dt * 2.6); const k = v.coice * v.coice; v.cano.rotation.x = -0.03 - (s.carga >= 0 ? 0.16 * s.carga : 0) - k * 0.10; v.cano.children[0].position.z = v.cano.children[0].userData.z0 ?? (v.cano.children[0].userData.z0 = v.cano.children[0].position.z); v.cano.children[0].position.z -= k * 0.55; }
-    E.luzEm(s.x, s.z, this.lum); v.sol = aprox(v.sol, this.lum.sol, 9, dt); const u = v.mat.userData.u; u.uSol.value = v.sol; u.uBrilho.value = (0.55 + 0.45 * (1 - v.sol)) * (s.turbo ? 1.6 + Math.sin(t * 60) * 0.3 : 1);
+    E.luzEm(s.x, s.z, this.lum); v.sol = aprox(v.sol, this.lum.sol, 9, dt); v.claro = aprox(v.claro, this.lum.luz, 9, dt); v.luz(v.sol, v.claro); v.mat.userData.u.uBrilho.value = (0.55 + 0.45 * (1 - v.sol)) * (s.turbo ? 1.6 + Math.sin(t * 60) * 0.3 : 1);
     // chão: sombra de contato e anel do jogador
     const k = limita(1 - s.y / 4, 0, 1); dec.poe(0, s.x, s.z, s.h, c.hw * 1.42, c.hl * 1.22, [0, 0, 0], 0.72 * k);
     if (c.i === this.meu && !ops.semAnel) dec.poe(1, s.x, s.z, s.h, 3.5, 3.5, [1, 1, 1], 0.85);

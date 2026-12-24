@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-# Formato dos modelos do jogo: um .json com a descrição das peças (igual à do glTF) e os vetores em base64.
+# Formato dos modelos do jogo: um .json com a descrição das peças (igual à do glTF) e os vetores comprimidos (gzip) em base64.
 #   python arte/empacota.py modelo.glb [...]      converte arquivos .glb feitos por kit.Glb para .json, na mesma pasta
 #
-# É texto porque nem todo servidor de páginas aceita .glb. Para comprimir bem, cada vetor vai arrumado antes do base64:
+# É texto porque nem todo servidor de páginas aceita .glb. Para comprimir bem, cada vetor vai arrumado antes do gzip:
 # primeiro todos os primeiros bytes, depois todos os segundos... e, no lugar de cada valor, só a diferença para o vizinho.
 # Quem desfaz isso é js/modelo.js.
 import base64
+import gzip
 import json
 import struct
 import sys
@@ -29,7 +30,7 @@ def empacota(g, dados):
     for a in g['accessors']:
         v = g['bufferViews'][a['bufferView']]; o = v['byteOffset']
         partes.append(arruma(dados[o:o + v['byteLength']], v.get('byteStride') or tam[a['componentType']] * itens[a['type']], v.get('target') == INDICE))
-    return json.dumps({**g, 'dados': base64.b64encode(b''.join(partes)).decode()}, separators=(',', ':'))
+    return json.dumps({**g, 'gz': 1, 'dados': base64.b64encode(gzip.compress(b''.join(partes), 9, mtime=0)).decode()}, separators=(',', ':'))
 
 
 if __name__ == '__main__':

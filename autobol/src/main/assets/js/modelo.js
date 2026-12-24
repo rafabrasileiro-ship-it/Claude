@@ -3,7 +3,7 @@ import * as THREE from './lib/three.module.min.js';
 
 const TIPOS = { 5120: Int8Array, 5121: Uint8Array, 5122: Int16Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array };
 const ITENS = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 };
-const NOMES = { POSITION: 'position', NORMAL: 'normal', COLOR_0: 'cor', _PBR: 'pbr', _MAT: 'mat', _DET: 'det', TEXCOORD_0: 'uv' };
+const NOMES = { POSITION: 'position', NORMAL: 'normal', COLOR_0: 'cor', _PBR: 'pbr', _EXT: 'ext', _MAT: 'mat', _DET: 'det', TEXCOORD_0: 'uv' };
 
 export async function carregaModelo(url) {
   const resp = await fetch(url);
@@ -18,9 +18,11 @@ function deBase64(t) {
   return b;
 }
 
+const abreGzip = async b => new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+
 /** Desfaz a arrumação dos vetores: cada um vem separado por byte e só com a diferença para o vizinho. */
-export function vetores(g) {
-  const cru = deBase64(g.dados), buf = new ArrayBuffer(g.buffers[0].byteLength), fora = new Uint8Array(buf); let p = 0;
+export async function vetores(g) {
+  const cru = g.gz ? await abreGzip(deBase64(g.dados)) : deBase64(g.dados), buf = new ArrayBuffer(g.buffers[0].byteLength), fora = new Uint8Array(buf); let p = 0;
   for (const a of g.accessors) {
     const v = g.bufferViews[a.bufferView], T = TIPOS[a.componentType], s = v.byteStride || T.BYTES_PER_ELEMENT * ITENS[a.type], n = v.byteLength / s, o = v.byteOffset;
     if (v.target === 34963) {                                    // lista de índices
@@ -39,8 +41,8 @@ export function vetores(g) {
 }
 
 /** Devolve { pecas: { nome: { geo, pos, esc, extras } }, extras }. */
-export function leModelo(g) {
-  const buf = vetores(g);
+export async function leModelo(g) {
+  const buf = await vetores(g);
   const atrib = i => {
     const a = g.accessors[i], bv = g.bufferViews[a.bufferView], T = TIPOS[a.componentType];
     const itens = bv.byteStride ? bv.byteStride / T.BYTES_PER_ELEMENT : ITENS[a.type];

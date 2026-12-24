@@ -32,7 +32,7 @@ const pronto = () => { carga.classList.add('sai'); ocupado = false; antes = perf
 function tiraVitrine() { if (vitrine) { vitrine.descarta(camera); vitrine = null; camera.corta(); } }
 
 function titulo() { tiraVitrine(); copa = false; if (!jogo.fundo || jogo.estado === 'nada') jogo.monta(motor.E, { fundo: true, modo: 2 }); jogo.pausado = false; ctl.ativo = false; som.menu(true); telas.abre('titulo'); }
-function garagem() { jogo.desmonta(); if (!vitrine) { vitrine = new Vitrine(motor.E, modelos.carros, CORES[0]); camera.corta(); } vitrine.mostra(prefs.carro); telas.abre('garagem'); }
+function garagem() { jogo.desmonta(); if (!vitrine) { vitrine = new Vitrine(motor.E, modelos.carros, CORES[0], id => motor.detalhe(id)); camera.corta(); } vitrine.mostra(prefs.carro); telas.abre('garagem'); }
 
 async function partida(cfg, est) {
   try {

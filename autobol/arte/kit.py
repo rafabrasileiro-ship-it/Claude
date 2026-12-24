@@ -18,12 +18,12 @@ from empacota import empacota
 PI = math.pi
 
 # ---------------------------------------------------------------- materiais
-# nome: (cor sRGB, metal, rugosidade, brilho próprio, pintura do time)
+# nome: (cor sRGB, metal, rugosidade, brilho próprio, pintura do time, verniz, grupo que o jogo pode recolorir)
 MATERIAIS = {}
 
 
-def material(nome, cor, metal=0.0, rug=0.5, brilho=0.0, time=0.0):
-    MATERIAIS[nome] = (cor, metal, rug, brilho, time)
+def material(nome, cor, metal=0.0, rug=0.5, brilho=0.0, time=0.0, verniz=0.0, grupo=0):
+    MATERIAIS[nome] = (cor, metal, rug, brilho, time, verniz, grupo)
     return nome
 
 
@@ -69,6 +69,15 @@ def arruma_normais(ob):
     bm.free()
 
 
+def para_fora(ob):
+    """Em superfície aberta o Blender pode escolher o lado errado: garante que as faces olhem para longe do meio da peça."""
+    me = ob.data
+    meio = sum((v.co for v in me.vertices), Vector()) / max(1, len(me.vertices))
+    if sum(f.normal.dot(f.center - meio) * f.area for f in me.polygons) < 0:
+        me.flip_normals()
+    return ob
+
+
 def aplica(ob, tipo, **kw):
     m = ob.modifiers.new('m', tipo)
     for k, v in kw.items():
@@ -92,7 +101,7 @@ def subdivide(ob, n=1):
 
 
 def booleana(ob, ferramenta, op='DIFFERENCE', apaga=True):
-    aplica(ob, 'BOOLEAN', object=ferramenta, operation=op, solver='EXACT')
+    aplica(ob, 'BOOLEAN', object=ferramenta, operation=op, solver='EXACT', material_mode='TRANSFER')
     if apaga:
         bpy.data.objects.remove(ferramenta)
     return ob
@@ -244,7 +253,7 @@ def chapa(secoes, mats, escolhe=None, sub=2, vincos=(), vincos_z=(), tampas=True
                 q = list(dict.fromkeys([anel[i][(j, 1)], anel[i][(j + 1, 1)], anel[i][(j + 1, -1)], anel[i][(j, -1)]]))
                 if len(q) > 2:
                     f.append(tuple(q)); idx.append(escolhe(-1 if i == 0 else len(secoes), j) if escolhe else 0)
-    ob = malha(v, f, mats, idx)
+    ob = para_fora(malha(v, f, mats, idx))
     if sub:
         vj, vz = dict(vincos), dict(vincos_z)
         bm = bmesh.new(); bm.from_mesh(ob.data)
@@ -396,7 +405,7 @@ def srgb(c):
 
 def coleta(obs, uv=False):
     """Triangula e junta objetos num dicionário de vetores (um vértice por canto de face diferente)."""
-    P, N, C, M, U = [], [], [], [], []
+    P, N, C, M, X, U = [], [], [], [], [], []
     for ob in obs:
         me = ob.data
         me.calc_loop_triangles()
@@ -409,22 +418,23 @@ def coleta(obs, uv=False):
         tm = np.empty(nt, 'i'); me.loop_triangles.foreach_get('material_index', tm); tm = np.repeat(tm, 3)
         p = co[lv[tl]]; n = no[tl]
         P.append(np.stack([p[:, 0], p[:, 2], -p[:, 1]], 1)); N.append(np.stack([n[:, 0], n[:, 2], -n[:, 1]], 1))
-        cs, ms = [], []
+        cs, ms, xs = [], [], []
         for m in me.materials:
-            cor, metal, rug, bri, tim = MATERIAIS[m.name]
-            cs.append(srgb(cor)); ms.append((metal, rug, bri, tim))
-        C.append(np.array(cs, 'f')[tm]); M.append(np.array(ms, 'f')[tm])
+            cor, metal, rug, bri, tim, ver, gru = MATERIAIS[m.name]
+            cs.append(srgb(cor)); ms.append((metal, rug, bri, tim)); xs.append((ver, gru / 255, 0, 0))
+        C.append(np.array(cs, 'f')[tm]); M.append(np.array(ms, 'f')[tm]); X.append(np.array(xs, 'f')[tm])
         if uv:
             U.append(np.zeros((len(tl), 2), 'f'))
-    d = dict(pos=np.concatenate(P), nor=np.concatenate(N), cor=np.concatenate(C), pbr=np.concatenate(M))
+    d = dict(pos=np.concatenate(P), nor=np.concatenate(N), cor=np.concatenate(C), pbr=np.concatenate(M), ext=np.concatenate(X))
     if uv:
         d['uv'] = np.concatenate(U)
     return d
 
 
-def solda(d, casas=(4, 2, 2, 2, 4)):
+def solda(d, casas=(4, 2, 2, 2, 3, 4)):
     """Une cantos iguais e devolve vetores + índice."""
-    ks = [k for k in ('pos', 'nor', 'cor', 'pbr', 'uv') if k in d]
+    casas = [c for k, c in zip(('pos', 'nor', 'cor', 'pbr', 'ext', 'uv'), casas) if k in d]
+    ks = [k for k in ('pos', 'nor', 'cor', 'pbr', 'ext', 'uv') if k in d]
     chave = np.concatenate([np.round(d[k], c) for k, c in zip(ks, casas)], 1)
     _, prim, inv = np.unique(chave, axis=0, return_index=True, return_inverse=True)
     r = {k: d[k][prim] for k in ks}
@@ -491,8 +501,9 @@ class Glb:
         self.acc.append(a)
         return len(self.acc) - 1
 
-    def peca(self, nome, d, pos=(0, 0, 0), extras=None):
-        """d: pos, nor, cor (rgb 0-1), ao (0-1), pbr (metal, rug, brilho, time), idx, uv opcional."""
+    def peca(self, nome, d, pos=(0, 0, 0), extras=None, fina=False):
+        """d: pos, nor, cor (rgb 0-1), ao (0-1), pbr (metal, rug, brilho, time), ext (verniz, grupo), idx, uv opcional.
+        fina: normais com 16 bits, para superfície que espelha."""
         p = d['pos']
         meio = (p.max(0) + p.min(0)) / 2
         esc = float(np.abs(p - meio).max()) or 1.0
@@ -500,8 +511,12 @@ class Glb:
         at = {'POSITION': self._acc(q, 5122, 'VEC3', True, limites=True, passo=8)}
         if 'nor' in d:
             n = d['nor'] / np.maximum(1e-6, np.linalg.norm(d['nor'], axis=1, keepdims=True))
-            b = np.zeros((len(p), 4), 'i1'); b[:, :3] = np.round(n * 127)
-            at['NORMAL'] = self._acc(b, 5120, 'VEC3', True, passo=4)
+            if fina:
+                b = np.zeros((len(p), 4), '<i2'); b[:, :3] = np.round(n * 32767)
+                at['NORMAL'] = self._acc(b, 5122, 'VEC3', True, passo=8)
+            else:
+                b = np.zeros((len(p), 4), 'i1'); b[:, :3] = np.round(n * 127)
+                at['NORMAL'] = self._acc(b, 5120, 'VEC3', True, passo=4)
         if 'cor' in d:
             c = np.ones((len(p), 4), 'f'); c[:, :3] = d['cor'][:, :3]
             if 'ao' in d:
@@ -509,6 +524,8 @@ class Glb:
             at['COLOR_0'] = self._acc(np.round(np.clip(c, 0, 1) * 255).astype('u1'), 5121, 'VEC4', True)
         if 'pbr' in d:
             at['_PBR'] = self._acc(np.round(np.clip(d['pbr'], 0, 1) * 255).astype('u1'), 5121, 'VEC4', True)
+        if 'ext' in d and fina:
+            at['_EXT'] = self._acc(np.round(np.clip(d['ext'], 0, 1) * 255).astype('u1'), 5121, 'VEC4', True)
         if 'uv' in d:
             at['TEXCOORD_0'] = self._acc(d['uv'].astype('<f4'), 5126, 'VEC2')
         idx = d['idx'].astype('<u2' if len(p) < 65535 else '<u4').reshape(-1, 1)
