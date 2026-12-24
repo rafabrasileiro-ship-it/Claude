@@ -41,8 +41,30 @@ final class Garage implements Stage.Extra {
     private static void set(float[] o, float a, float b, float c) { o[0] = a; o[1] = b; o[2] = c; }
 
     /** O dedo girou o carro (em pixels da tela): o lado virado para o jogador acompanha o dedo, como quem gira uma miniatura na mesa. */
-    void drag(float dx) { vel = 0f; yaw -= dx * 7.5f / Math.max(1f, s.W); idle = 0f; }
+    void drag(float dx) { aim = false; vel = 0f; yaw -= dx * 7.5f / Math.max(1f, s.W); idle = 0f; }
     void fling(float v) { vel = Math.max(-7f, Math.min(7f, -v * 7.5f / Math.max(1f, s.W))); idle = 0f; }
+
+    // arma comprada ou melhorada: o carro mostra o lado certo, a câmera chega perto, a peça nova desce, encaixa e é soldada
+    private static final float COME = .5f, LAND = 1.65f, DONE = 3.8f; private int fgSlot = -1, fgW, fgL; private float fg, fgX, fgY, fgZ, fgYaw; private boolean aim, fgAll, fgAt;
+    /** slot recebe a arma w no nível l: inteira (all) ou só a peça do nível. Começa quando o carro da vaga já é o atualizado. */
+    void forge(int slot, int w, int l, boolean all) { fgSlot = slot; fgW = w; fgL = l; fgAll = all; fg = 0f; aim = true; fgAt = false; }
+    void calm() { fgSlot = -1; }
+    private static float soft(float u) { u = Math.max(0f, Math.min(1f, u)); return u * u * (3f - 2f * u); }
+    /** Guarda o ponto do carro onde a peça encaixa e o ângulo que a deixa à vista (peça só de um lado: o carro vira esse lado). */
+    private void spot() {
+        int n = cg.addN; if (n == 0) { calm(); return; } float c = (float) Math.cos(yaw), si = (float) Math.sin(yaw), side = 0f; for (int i = 0; i < n; i++) side += cg.addAt[i * 3 + 1] * c - cg.addAt[i * 3] * si;
+        boolean rear = fgSlot == Catalog.REAR; fgYaw = rear ? -.72f : cg.addLow ? 2.8f : 2.2f; if (rear ? side < -.1f : side > .1f) fgYaw = 3.1415927f - fgYaw;
+        int b = 0; float bv = -1e9f, sw = (float) Math.sin(fgYaw), cw = (float) Math.cos(fgYaw); for (int i = 0; i < n; i++) { float x = cg.addAt[i * 3] * c + cg.addAt[i * 3 + 1] * si, y = cg.addAt[i * 3 + 1] * c - cg.addAt[i * 3] * si, v = x * sw + y * cw; if (v > bv + .01f) { bv = v; b = i; fgX = x; fgY = y; fgZ = cg.addAt[i * 3 + 2]; } }
+        fgAt = true;
+    }
+    private void forging(float dt) {
+        boolean hit = fg >= LAND && fg - dt < LAND;
+        for (int i = 0; i < cg.addN; i++) {
+            float x = cg.addAt[i * 3], y = cg.addAt[i * 3 + 1], z = cg.addAt[i * 3 + 2];
+            if (hit) bench.weld(x, y, z, 14); else if (fg > LAND + .15f && fg < LAND + 1f && fx.r() < dt * 38f) bench.weld(x + fx.rr() * .12f, y + fx.rr() * .12f, z + fx.rr() * .08f, 3);
+        }
+        if (hit) bench.snd(Race.SFX_FIT); if (fg >= LAND + .15f && fg - dt < LAND + .15f) bench.snd(Race.SFX_WELD);
+    }
 
     // ------------------------------------------------------------------ malhas completas, lidas fora da thread do jogo
     private boolean reading; private volatile ByteBuffer got; private volatile String gotName;
@@ -84,16 +106,22 @@ final class Garage implements Stage.Extra {
         dt = Math.min(dt, .1f); time += dt; if (time > 900f) time -= 900f;
         tick += dt; ticks = 0; while (tick >= 1f / 60f - .0005f && ticks < 4) { tick -= 1f / 60f; ticks++; } if (ticks == 4 || tick < 0f) tick = 0f;
         pick();
-        if (bench.turn(dt)) { bench.draw(dt, ticks, out); return; }
+        if (bench.turn(dt)) { calm(); bench.draw(dt, ticks, out); return; }
         float k = first ? 1f : Math.min(1f, dt * 6.5f); first = false;
         ax += (wantX - ax) * k; ay += (wantY - ay) * k; zoom += (wantZ - zoom) * Math.min(1f, k * 2.4f); dim += (wantDim - dim) * k;
         pulse = Math.min(1f, pulse + dt * 3.2f); boost = Math.max(0f, boost - dt * 1.7f); idle += dt;
         vel *= (float) Math.exp(-2.2f * dt); yaw += vel * dt;
         if (idle > 2.6f || boost > 0f) { float a = Math.min(1f, (idle - 2.6f) * .8f); if (sway) { float w = 2.15f + .42f * (float) Math.sin(time * .22f), d = w - yaw; d -= (float) Math.floor(d / 6.2831853f + .5f) * 6.2831853f; yaw += d * Math.min(1f, dt * 1.3f) * Math.max(0f, a); } else yaw += dt * (.38f * Math.max(0f, a) + 5.5f * boost * boost); }
         if (Math.abs(yaw) > 60f) yaw %= 6.2831853f;
+        float near = 0f; if (fgSlot >= 0 && fgAt) { fg += dt; near = soft(Math.min(fg / COME, (DONE - fg) / .8f)); if (fg >= DONE) calm(); else if (aim) { float d = fgYaw - yaw; d -= (float) Math.floor(d / 6.2831853f + .5f) * 6.2831853f; yaw += d * Math.min(1f, dt * 5.5f); idle = 0f; } }
         fx.update(dt);
         float ce = (float) Math.cos(EL), se = (float) Math.sin(EL);
-        s.camera(0f, 0f, ZC, s.H / (2f * D * TN) * zoom, ax, ay, (float) Math.toDegrees(2.0 * Math.atan(TN / zoom)), 1f, 0f, 0f, 0f, -se, ce);
+        float zm = zoom, cx = ax, cy = ay, ppm = s.H / (2f * D * TN);
+        if (near > 0f && cur != null) {   // aproxima e leva a peça para o meio da vaga
+            zm += Math.max(0f, 1.9f * Math.min(1.05f, zoom / Screens.fits(cur, 8.6f)) - zoom) * near; float c = (float) Math.cos(yaw), si = (float) Math.sin(yaw), px = fgX * c - fgY * si, py = fgX * si + fgY * c, pz = fgZ - ZC, q = ppm * zm * D / (D - ce * py - se * pz) * near;
+            cx -= px * q / s.W; cy += (ce * pz - se * py) * q / s.H;
+        }
+        s.camera(0f, 0f, ZC, ppm * zm, cx, cy, (float) Math.toDegrees(2.0 * Math.atan(TN / zm)), 1f, 0f, 0f, 0f, -se, ce);
         s.begin(time); float light = .25f + .75f * pulse * pulse; s.exposure = light; s.fade = bench.veil;
         if (cur != null) car(dt);
         for (int i = 0; i < 4; i++) { double a = Math.PI / 4 + i * Math.PI / 2; s.light(4.3f * (float) Math.cos(a), 4.3f * (float) Math.sin(a), .22f, 4.6f, 2.6f, .72f, .10f); }
@@ -104,7 +132,8 @@ final class Garage implements Stage.Extra {
         cg.axes(yaw); cg.O[0] = cg.O[1] = 0f; cg.O[2] = Z0;
         cg.steer = .55f * (float) Math.max(-1, Math.min(1, Math.sin(time * .31f) * 1.6f)); cg.dist = 0f; cg.spinA = 0f; cg.heat = 0f; cg.soot = 0f; cg.wear = .16f; cg.dirt = .05f; cg.time = time; cg.slotColor = slot; cg.hi = true; cg.shadow = true;
         cg.nitro = 0f; cg.brake = .35f; cg.head = 1f; cg.recoil = 0f; cg.blink = cg.emp = false;
-        cg.hood = 0f; cg.engine = true; cg.add(cur, null);
+        cg.hood = 0f; cg.engine = true; boolean on = fgSlot >= 0 && cur.weapon[fgSlot] == fgW && cur.wlvl[fgSlot] == fgL; if (on) { float u = Math.min(1f, (fg - COME) / (LAND - COME)); cg.addSlot = fgSlot; cg.addAll = fgAll; cg.addN = 0; cg.addUp = u < 0f ? -1f : u >= 1f ? 0f : .04f + 1.5f * (1f - u) * (1f - u) * (1f + .7f * u); }
+        cg.add(cur, null); if (on) { if (!fgAt) spot(); else forging(dt); } cg.addSlot = -1;
         Gfx.Mesh m = cg.mesh(CarGL.car(cur.chassis, true)); int sh = cur.ch().shape;
         for (int i = 0; i < m.nAnch; i++) {
             int o = i * 7, t = m.aType[i]; if (t != 9 && t != 5 && t != 7) continue;

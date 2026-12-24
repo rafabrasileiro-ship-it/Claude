@@ -164,8 +164,17 @@ def pmissil(M): missile(M, .95, .055, (.45, 0, 0), True)
 
 W = dict(m60=m60, vulcan=vulcan, pod=pod, podf=podf, morteiro=morteiro, emp=emp, minas=minas, oleo=oleo, napalm=napalm, flak=flak, nitro=nitro, jatos=jatos, asa=asa, grana=grana, reparo=reparo, municao=municao, mina=lambda M: disco(M, (0, 0, .03), 1.6), capsula=capsula, granada=granada, missil=pmissil)
 if __name__ == '__main__':
+    from armas_niveis import NIVEL
     bpy.ops.wm.read_factory_settings(use_empty=True)
     for n in (sys.argv[2:] or W):
         M = Model(n)
-        try: W[n](M); finish(M, OUT + 'w_%s.bin' % n, ground=None if n not in ('grana', 'reparo', 'municao', 'mina') else 0., dist=.4)
+        try:
+            W[n](M)
+            if n in NIVEL:
+                M.niveis = True
+                for l, f in enumerate(NIVEL[n]):
+                    with M.group(l + 1): f(M)
+                V = np.concatenate(M.V); G = np.concatenate(M.GRP)
+                for l in range(5): q = V[G == l].reshape(-1, 3); c = (q.min(0) + q.max(0)) / 2; M.anch.append((29, [*c, l, 0, 0, 0]))      # onde a peça do nível encaixa
+            finish(M, OUT + 'w_%s.bin' % n, ground=None if n not in ('grana', 'reparo', 'municao', 'mina') else 0., dist=.4)
         except Exception: import traceback; print('FALHA', n); traceback.print_exc(limit=-4)

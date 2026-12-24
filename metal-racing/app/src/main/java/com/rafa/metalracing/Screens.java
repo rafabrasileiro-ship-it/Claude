@@ -34,19 +34,19 @@ final class Screens {
     private Loadout view = new Loadout();
     /** Cópia que só troca quando o carro ou as armas mudam (a garagem percebe a troca pelo objeto). */
     private Loadout same(Loadout l) {
-        if (view.chassis != l.chassis || !java.util.Arrays.equals(view.weapon, l.weapon) || !java.util.Arrays.equals(view.part, l.part)) view = l.copy();
+        if (view.chassis != l.chassis || !java.util.Arrays.equals(view.weapon, l.weapon) || !java.util.Arrays.equals(view.wlvl, l.wlvl) || !java.util.Arrays.equals(view.part, l.part)) view = l.copy();
         return view;
     }
     private static final int[] NONE = {};
-    /** Carro da garagem com o centro em (x, y), em fração da tela inteira, com zoom e claridade do fundo. */
     /** Fora da tela de escolha (lá a escala é a real), os gigantes recuam até caber; ref = comprimento que ainda cabe, em metros. */
-    private static float fits(Loadout l, float ref) { float[] p = Encaixes.P[l.chassis]; return Math.min(1f, ref / ((p[Encaixes.X1] - p[Encaixes.X0]) * CarGL.K)); }
+    static float fits(Loadout l, float ref) { float[] p = Encaixes.P[l.chassis]; return Math.min(1f, ref / ((p[Encaixes.X1] - p[Encaixes.X0]) * CarGL.K)); }
+    /** Carro da garagem com o centro em (x, y), em fração da tela inteira, com zoom e claridade do fundo. */
     private void car(Loadout l, float x, float y, float zoom, float dim, boolean sway, int[] near) {
         if (g.motor.dead) {
             u.c.save(); u.c.scale(1f / u.dp, 1f / u.dp); g.carAt(u.c, x * g.bufW - g.ox, y * g.bufH - g.oy, Math.min(g.H / 10f, g.W / 15f) * Math.min(1.8f, zoom), g.turn, l); u.c.restore(); return;
         }
         Garage k = g.motor.gar; if (k == null) return;
-        k.bench.leave(); k.show = same(l); k.wantX = x; k.wantY = y; k.wantZ = zoom; k.wantDim = dim; k.sway = sway; k.near = near; k.slot = NetSession.SLOT_COLORS[0];
+        k.bench.leave(); if (g.st != GameView.St.WORKSHOP && g.st != GameView.St.PICK_WEAPON) k.calm(); k.show = same(l); k.wantX = x; k.wantY = y; k.wantZ = zoom; k.wantDim = dim; k.sway = sway; k.near = near; k.slot = NetSession.SLOT_COLORS[0];
     }
     private static final int[] FACE = {158, 104, 162, 118, 152, 116, 128, 108, 172, 138, 164, 120, 148, 124, 166, 112};
     /** Rosto do piloto recortado da carta; span = largura do recorte em pixels da carta (330×480). */
@@ -317,9 +317,9 @@ final class Screens {
         float by = H - bh; u.push(30f, 0f, .08f); int price = Catalog.weaponBuyPrice(cat, wi);
         if (starter) { if (u.btn("COMEÇAR ▶", px, by, pw, bh, Ui.PRIMARY)) { save.choose(g.pickCar, cat, wi); g.openWorkshop(true); } }
         else if (save.lo.weapon[cat] == wi) u.btn("EQUIPADA ✓", px, by, pw, bh, Ui.DARK);
-        else if (save.has(cat, wi)) { if (u.btn("EQUIPAR", weaponIcon(cat, wi), px, by, pw, bh, Ui.PRIMARY)) { save.equip(cat, wi); g.go(GameView.St.WORKSHOP); } }
+        else if (save.has(cat, wi)) { if (u.btn("EQUIPAR", weaponIcon(cat, wi), px, by, pw, bh, Ui.PRIMARY)) { save.equip(cat, wi); forge(cat, true); g.go(GameView.St.WORKSHOP); } }
         else if (u.btn((empty ? "ACRESCENTAR " : "COMPRAR ") + g.money(price), Icon.CASH, px, by, pw, bh, save.cash >= price ? Ui.BUY : Ui.LOCKED)) {
-            if (save.cash < price) g.toast("Faltam " + g.money(price - save.cash)); else { save.buyWeapon(cat, wi); g.toast(wd.name + " instalada!"); g.audio.play(Race.SFX_CASH); g.go(GameView.St.WORKSHOP); }
+            if (save.cash < price) g.toast("Faltam " + g.money(price - save.cash)); else { save.buyWeapon(cat, wi); g.toast(wd.name + " instalada!"); g.audio.play(Race.SFX_CASH); forge(cat, true); g.go(GameView.St.WORKSHOP); }
         }
         u.pop();
     }
@@ -357,8 +357,10 @@ final class Screens {
         String e; int a0 = Catalog.wAmmoBonus(cat, wi, lvl), n = Math.min(Catalog.WEAPON_MAX_LVL, lvl + 1); if (max) e = "Nível máximo"; else { int d = Math.round((Catalog.wDmgMul(n) - Catalog.wDmgMul(lvl)) * 100), am = Catalog.wAmmoBonus(cat, wi, n) - a0; e = (wd.dmg > 0 ? "+" + d + "% dano" : "−7% recarga") + (am > 0 ? "  +" + am + (cat == 3 ? " carga" : " munição") : ""); } u.fit(e, tx + 74f, y + 47f, 10.5f, max ? Ui.GREEN : 0xFFC9D0D9, L, u.semi, tw - 75f);
         if (u.btn("TROCAR", bx, y + 5f, bw, 22f, Ui.DARK)) { g.pickMode = 1; g.wpSlot = cat; g.pickIdx = wi; g.go(GameView.St.PICK_WEAPON); }
         if (max) { u.btn("MÁXIMO ✓", bx, y + 30f, bw, 23f, Ui.DARK); return; } int price = Catalog.weaponUpgradePrice(cat, wi, lvl + 1);
-        if (u.btn("MELHORAR " + g.money(price), bx, y + 30f, bw, 23f, save.cash >= price ? Ui.BUY : Ui.LOCKED)) { if (save.cash < price) g.toast("Faltam " + g.money(price - save.cash)); else { save.upWeapon(cat, wi); g.toast(wd.name + " nível " + (lvl + 2) + "!"); g.audio.play(Race.SFX_REPAIR); } }
+        if (u.btn("MELHORAR " + g.money(price), bx, y + 30f, bw, 23f, save.cash >= price ? Ui.BUY : Ui.LOCKED)) { if (save.cash < price) g.toast("Faltam " + g.money(price - save.cash)); else { save.upWeapon(cat, wi); g.toast(wd.name + " nível " + (lvl + 2) + "!"); g.audio.play(Race.SFX_REPAIR); forge(cat, false); } }
     }
+    /** A arma (ou só a peça do nível novo) chega e é soldada diante do jogador. */
+    private void forge(int cat, boolean all) { if (!g.motor.dead && g.motor.gar != null) g.motor.gar.forge(cat, save.lo.weapon[cat], save.lo.wlvl[cat], all); }
     private static final String[] ST = {"VEL", "ACEL", "CTRL", "BLIND", "TERR"};
     private void partRow(float x, float y, float w, int cat) {
         int lvl = save.partLvl[save.lo.chassis][cat]; Catalog.Part[] ps = Catalog.PARTS[cat]; boolean max = lvl >= ps.length - 1; float bw = Math.min(118f, w * .34f), bx = x + w - bw - 6f, tx = x + 51f, tw = bx - tx - 6f; row(x, y, w, RP, lvl > 0, PART_ICON[cat]);

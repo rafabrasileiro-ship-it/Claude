@@ -34,6 +34,7 @@ class Corpo:
             L.append((R[g], q.M[g], np.zeros(g.sum(), int), np.ones(g.sum(), bool)))
         c.P = np.concatenate([a[0] for a in L]); c.mat = np.concatenate([a[1] for a in L]); c.nd = np.concatenate([a[2] for a in L]); c.lid = np.concatenate([a[3] for a in L]); c.anch = [(int(a[0]), a[1], -a[2], a[3], a[4], -a[5], a[6], a[7]) for a in m.anch]
         c.wheels = [(n[1], -n[2], n[3], n[4]) for n in m.nodes if int(n[0]) == 1 and n[4] > .1]
+        T = [m.P[m.K == k] for k, n in enumerate(m.nodes) if int(n[0]) == 1 and n[4] > .1]; c.pneu = max([float(t.reshape(-1, 3)[:, 1].max() - t.reshape(-1, 3)[:, 1].min()) / 2 for t in T if len(t)] or [.15])   # meia largura do pneu
         c.bvh = BVHTree.FromPolygons(c.P.reshape(-1, 3).tolist(), [(3 * i, 3 * i + 1, 3 * i + 2) for i in range(len(c.P))], all_triangles=True); b = c.nd == 0; c.ib = np.nonzero(b)[0]
         c.bod = BVHTree.FromPolygons(c.P[b].reshape(-1, 3).tolist(), [(3 * i, 3 * i + 1, 3 * i + 2) for i in range(b.sum())], all_triangles=True)
         V = c.P[b].reshape(-1, 3); c.x0, c.y0, c.z0 = V.min(0); c.x1, c.y1, c.z1 = V.max(0); c.L = c.x1 - c.x0; c.xf, c.lf = PONTA.get(vid, (12., c.x1))
@@ -262,12 +263,12 @@ def lamina(M, c, k):
     """Lâmina dianteira: prancha que acompanha o para-choque, com tirantes e derivas nas pontas."""
     zb = rente(c, 1); 
     if zb is None: return None
-    C = [p for p in contorno(c, 1, zb, .10 * k)]; xm = max(p[0] for p in C); C = [p for p in C if p[0] > xm - .62 * k]; rec = xm - .40 * k; h = Polygon([(x, y) for x, y in C] + [(rec - .3, C[-1][1]), (rec - .3, -C[-1][1])] + [(x, -y) for x, y in C[::-1]]).convex_hull; e = .115 * k
+    C = [p for p in contorno(c, 1, zb, .10 * k)]; xm = max(p[0] for p in C); C = [p for p in C if p[0] > xm - .62 * k]; rec = xm - .40 * k; W = [w for w in c.wheels if abs(w[1]) - c.pneu < C[-1][1] + .115 * k]; rec = max([rec] + [min(w[0] + math.hypot(w[3], c.pneu) + .03, xm + .115 * k - .17 * k) for w in W if w[0] > 0]); h = Polygon([(x, y) for x, y in C] + [(rec - .3, C[-1][1]), (rec - .3, -C[-1][1])] + [(x, -y) for x, y in C[::-1]]).convex_hull; e = .115 * k
     g = h.buffer(e, join_style=2, mitre_limit=1.6).intersection(sbox(rec, -9, 99, 9)); z = max(.045, zb - .016 * k); P = np.array(g.exterior.coords)[:-1]; M.prism([tuple(p) for p in P], 'xy', z - .012 * k, z + .010 * k, 'black', .005 if FINO else 0)
     o = h.buffer(e - .012, join_style=2, mitre_limit=1.6).intersection(sbox(rec + .004, -9, 99, 9)); q = np.array(o.exterior.coords)[:-1]; i = int(np.argmin(q[:, 0] * 10 - q[:, 1])); q = np.roll(q, -i, 0); q = q[q[:, 0] > rec + .01] if (q[:, 0] < rec + .01).sum() < 4 else q; q = q[np.argsort(-np.arctan2(q[:, 1], q[:, 0] - rec))]; filete(M, q, z + .008 * k, 'red', .008 * k, .008 * k)
     ye = float(P[:, 1].max())
     for s in (1, -1):      # derivas
-        M.prism([(rec, z), (rec + .27 * k, z), (rec + .20 * k, z + .060 * k), (rec + .03 * k, z + .105 * k), (rec, z + .105 * k)], 'xz', s * (ye - .014), s * (ye + .004), 'black', 0); filete(M, [(rec + .02 * k, s * (ye - .005)), (rec + .20 * k, s * (ye - .005))], z + .085 * k, 'red', .006 * k, .010 * k) if False else None
+        M.prism([(rec, z), (rec + .27 * k, z), (rec + .20 * k, z + .060 * k), (rec + .03 * k, z + .105 * k), (rec, z + .105 * k)], 'xz', s * (ye - .014), s * (ye + .004), 'black', 0);
         for f in (.20, .62):
             y = f * C[-1][1]; a = np.interp(y, [p[1] for p in C], [p[0] for p in C]); r = c.raio((c.xf, s * y, zb + .15 * k), (-1, 0, 0))
             if r is not None and abs(r[0][0] - a) < .35 * k: M.cyl((a + e * .72, s * y, z), (r[0][0] - .01, s * y, zb + .15 * k), .0085 * k, 'steel', seg=8); M.cyl((a + e * .72, s * y, z + .004), (a + e * .72, s * y, z + .022 * k), .016 * k, 'red', seg=8)
@@ -308,7 +309,7 @@ def saias(M, c, k):
 def difusor(M, c, k):
     zb = rente(c, -1)
     if zb is None: return False
-    C = contorno(c, -1, zb, .12 * k); xm = min(p[0] for p in C); C = [p for p in C if p[0] < xm + .45 * k]; ye = min(C[-1][1], c.y1 * .82) - .03; z = max(.05, zb - .02 * k); x0, x1 = xm + .34 * k, xm - .095 * k; zf = z + .075 * k
+    C = contorno(c, -1, zb, .12 * k); xm = min(p[0] for p in C); C = [p for p in C if p[0] < xm + .45 * k]; ye = min(C[-1][1], c.y1 * .82) - .03; ye = min([ye] + [abs(w[1]) - c.pneu - .05 for w in c.wheels if w[0] - w[3] - .04 < xm + .34 * k and abs(w[1]) > .1]); z = max(.05, zb - .02 * k); x0, x1 = xm + .34 * k, xm - .095 * k; zf = z + .075 * k
     M.loft([[(x, y, a) for y, a in ((-ye * w, b - .010 * k), (ye * w, b - .010 * k), (ye * w, b + .006 * k), (-ye * w, b + .006 * k))] for x, b, w in ((x0, z, .82), (xm + .10 * k, z + .010 * k, 1.), (x1, zf, 1.))], 'black', ang=30); n = 7 if FINO else 5
     for i in range(n): y = ye * (2 * i / (n - 1) - 1) * .985; M.prism([(x0 - .06 * k, z - .005), (x0 - .06 * k, z - .015 * k), (x1 - .03 * k, z - .050 * k if z > .11 else z - .01), (x1 - .035 * k, zf + .035 * k), (xm + .02, zf + .002)], 'xz', y - .006 * k, y + .006 * k, 'black' if 0 < i < n - 1 else 'red', 0)
     filete(M, [(x1 + .004, -ye), (x1 + .004, ye)], zf + .004 * k, 'red', .007 * k, .007 * k); M.box((x1 - .012, 0, zf - .022 * k), (.030 * k, .12 * k, .030 * k), 'tail', .004); return True
@@ -345,7 +346,6 @@ def peca(s, n):
     try: yield
     finally: s.cur = o
 Model.peca = peca
-SO = os.environ.get('SO', '')
 DIR = {1: (1, 0, 0), 2: (0, 1, 0), 3: (0, -1, 0), 4: (-1, 0, 0), 5: (.5, 1, 0), 6: (.5, -1, 0), 15: (0, 0, 1)}; DIR.update({i: (0, 1, .1) for i in range(7, 11)}); DIR.update({i: (0, -1, .1) for i in range(11, 15)})
 
 if __name__ == '__main__':

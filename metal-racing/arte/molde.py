@@ -589,7 +589,9 @@ def bake_ao(M, dist=.9, samples=128, ground=None):
         idx = np.flatnonzero(occ); m = sel[idx]; AO[idx[m]] = a[m]
         bpy.data.objects.remove(o); bpy.data.meshes.remove(me)
         for q in ex: d = q.data; bpy.data.objects.remove(q); bpy.data.meshes.remove(d)
-    run(NODE == 0, np.ones(n, bool))
+    if getattr(M, 'niveis', False):      # peças acrescentadas por nível: cada uma só sofre a sombra do que já existe no nível dela
+        G = np.concatenate(M.GRP); [run((NODE == 0) & (G == g), G <= g) for g in np.unique(G)]
+    else: run(NODE == 0, np.ones(n, bool))
     g0 = ground;
     for k in range(1, len(M.nodes)):
         if (NODE == k).any():

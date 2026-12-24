@@ -48,7 +48,7 @@ final class Bench implements Stage.Extra {
 
     // sons pedidos pela cena, tocados por quem tem o áudio
     private final int[] q = new int[8]; private int nq;
-    private void snd(int id) { if (nq < q.length) q[nq++] = id; }
+    void snd(int id) { if (nq < q.length) q[nq++] = id; }
     int sound() { if (nq == 0) return -1; int r = q[0]; System.arraycopy(q, 1, q, 0, --nq); return r; }
 
     private static int viewOf(int cat) { return cat == Catalog.ENGINE ? 0 : 1; }
@@ -165,6 +165,18 @@ final class Bench implements Stage.Extra {
     private final Rig hookR = new Rig();
     private void lift(int lvl, Rig r, float a, float k) { Gfx.Mesh e = cg.mesh(CarGL.engine(lvl, true)); int o = e.anchor(20) * 7; hung(r, a, k, e.aPar[o], e.aPar[o + 1], e.aPar[o + 2], m); cg.motor(e, lo.ch(), m, true).br = 0f; }
 
+    /** Traz a peça pendurada em (x, y, z) para mais perto do olho, sem mudar o lugar dela na tela, até nada do veículo ficar na frente. Devolve a escala que mantém o tamanho aparente. */
+    private float clear(float x, float y, float z, float m) {
+        float ce = (float) Math.cos(EL[0]), se = (float) Math.sin(EL[0]), d0 = D - (y * ce + (z - ZC) * se), u0 = x / d0, v0 = ((z - ZC) * ce - y * se) / d0, near = -9f; float[] P = Encaixes.P[lo.chassis];
+        for (int i = -4; i <= 4; i++) {   // borda mais próxima do contorno do veículo na faixa da tela que a peça ocupa
+            float a = 0f, b = 0f, px = x + m * i * .25f, lo1 = -99f, hi1 = 99f;
+            for (int q = 0; q < 2; q++) { float o = q == 0 ? cg.T[0] : cg.N[0], e = q == 0 ? cg.T[1] : cg.N[1], c = (px - cg.O[0]) * o - cg.O[1] * e, n0 = (q == 0 ? P[Encaixes.X0] : -P[Encaixes.HW]) * K, n1 = (q == 0 ? P[Encaixes.X1] : P[Encaixes.HW]) * K; if (Math.abs(e) < 1e-3f) { if (c < n0 || c > n1) lo1 = 99f; continue; } a = (n0 - c) / e; b = (n1 - c) / e; lo1 = Math.max(lo1, Math.min(a, b)); hi1 = Math.min(hi1, Math.max(a, b)); }
+            if (hi1 > lo1) near = Math.max(near, hi1);
+        }
+        float d = d0; if (near > -9f && near + m > y) { y = Math.min(4.2f, near + m); for (int i = 0; i < 4; i++) { z = ZC + (v0 * d + y * se) / ce; d = D - (y * ce + (z - ZC) * se); } x = u0 * d; }
+        hang[0] = x; hang[1] = y; hang[2] = z; return d / d0;
+    }
+
     private void engine(float dt, int ticks) {
         Gfx.Mesh c = cg.mesh(CarGL.lid(lo.chassis) ? CarGL.cap(lo.chassis) : CarGL.car(lo.chassis, true)); boolean run = t < 0f || t >= T_FIT; int a = c.anchor(24) * 7, in = run ? shown : old;
         // onde a próxima fica pendurada: na altura do cofre, à direita, no lugar que a tela reservou
@@ -179,10 +191,10 @@ final class Bench implements Stage.Extra {
         // a próxima
         if (disp >= 0 && (t < 0f || t < T_FIT)) {
             CarGL.seat(c, disp, home); k = home[5] * K; ang = yaw + (float) Math.atan2(home[4], home[3]); ring = ring(disp) * k; hx = cg.O[0] + (cg.T[0] * home[0] + cg.N[0] * home[1]) * K; hy = cg.O[1] + (cg.T[1] * home[0] + cg.N[1] * home[1]) * K; hz = cg.O[2] + home[2] * K;
-            float sw = time * .9f, h = CarGL.ENG[disp][3] * k; hang[0] = bx + out; hang[1] = .25f; hang[2] = bz - h * .5f + ring + .05f * (float) Math.sin(sw * .8f); float turn = -.55f + .32f * (float) Math.sin(sw * .6f);
+            float sw = time * .9f, h = CarGL.ENG[disp][3] * k, q1 = clear(bx, .25f, bz, .55f * K), kh = k * (t < T_IN ? q1 : q1 + (1f - q1) * ease((t - T_IN) / (T_FIT - T_IN))); ring *= kh / k; h *= kh / k; hang[0] += out; hang[2] += ring - h * .5f + .05f * (float) Math.sin(sw * .8f); float turn = -.55f + .32f * (float) Math.sin(sw * .6f);
             if (t < T_IN) rb.put(hang[0] + .03f * (float) Math.sin(sw * 1.1f), hang[1], hang[2], dt);
             else { float u = ease((t - T_IN) / (T_FIT - T_IN)); route(a, c, hx, hy, hz + ring, false); along(4, u, p3); rb.put(p3[0], p3[1], p3[2], dt); float e = 1f - u; turn *= Math.min(1f, e * 1.6f); if (u > .82f) { float q = (1f - u) / .18f; rb.lx *= q; rb.ly *= q; } }
-            lift(disp, rb, ang + turn, k); hook(rb, 0f);
+            lift(disp, rb, ang + turn, kh); hook(rb, 0f);
             if (t < 0f) { s.project(rb.x, rb.y, rb.z - ring + h * .5f, p3); tagB[0] = p3[0]; tagB[1] = p3[1] + p3[2] * h * .62f; tagB[2] = ease(dk * 1.4f - .4f) * veil; }
         }
         moments(c, hx, hy, hz, dt, ticks);
@@ -428,7 +440,7 @@ final class Bench implements Stage.Extra {
         cg.ground(st[0], (cg.N[1] > 0f ? 1f : -1f) * Encaixes.P[lo.chassis][Encaixes.HW], Encaixes.P[lo.chassis][Encaixes.H] * .55f, p3); s.project(p3[0], p3[1], p3[2], p3); tagA[0] = p3[0] - .10f * s.W; tagA[1] = p3[1]; tagA[2] = t < 0f ? veil : 0f;
     }
     /** Solda: clarão azulado e respingos. */
-    private void weld(float x, float y, float z, int n) {
+    void weld(float x, float y, float z, int n) {
         for (int i = 0; i < n; i++) { double a = fx.r() * 6.2832; float v = 1f + 3.4f * fx.r(); int j = fx.emit(Fx.STREAK, x, y, z, v * (float) Math.cos(a), .8f + 1.6f * fx.r(), v * (float) Math.sin(a) + 1f, .20f + .35f * fx.r(), .014f, .006f, fx.r() < .5f ? 0xFFFFF4D8 : 0xFFFFA030); fx.grav[j] = 12f; fx.drag[j] = 1f; fx.floor[j] = .02f; }
         fx.emit(Fx.GLOW, x, y, z, 0f, 0f, 0f, .10f, .45f, .95f, 0xA0BFD8FF);
     }

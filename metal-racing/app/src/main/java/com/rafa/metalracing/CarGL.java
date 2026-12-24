@@ -308,6 +308,20 @@ final class CarGL {
         return t;
     }
 
+    static final int A_LEVEL = 29;
+    private int lev, slotNow = -1; private boolean low;   // low = arma presa por baixo (caça): a peça sobe do chão
+    /** Oficina: a arma addSlot recebe a peça do nível novo (ou, com addAll, chega inteira). addUp = altura em que a peça está (0 = no lugar, < 0 = ainda não apareceu); addAt = pontos do mundo onde ela encaixa. */
+    int addSlot = -1, addN; boolean addAll, addLow; float addUp; final float[] addAt = new float[12];
+    /** Mostra na arma só o que o nível dela já tem; a peça que está chegando vem de cima. */
+    private void level(Stage.Item t, Gfx.Mesh m, Catalog.Chassis ch) {
+        int g = Math.max(0, Math.min(lev, m.gStart.length - 1)); boolean here = slotNow == addSlot && (addAll || g > 0), come = here && addUp != 0f;
+        if (m.gStart.length > 1) { int e = come && !addAll ? g - 1 : g; t.count = m.gStart[e] + m.gCount[e]; } if (!here) return;
+        int a = -1; for (int i = 0; i < m.nAnch; i++) if (m.aType[i] == A_LEVEL && m.aPar[i * 7 + 3] == (addAll ? 0 : g)) a = i * 7; float x = a < 0 ? 0f : m.aPar[a], y = a < 0 ? 0f : m.aPar[a + 1], z = a < 0 ? .2f : m.aPar[a + 2];
+        addLow = low; if (addN < 4) { for (int r = 0; r < 3; r++) addAt[addN * 3 + r] = wm[r * 4] * x + wm[r * 4 + 1] * y + wm[r * 4 + 2] * z + wm[r * 4 + 3]; addN++; } if (!come) return;
+        float up = low ? addUp * -.62f : addUp; if (addAll) { for (int n = 0; n < m.nNodes; n++) if (addUp < 0f) java.util.Arrays.fill(t.node, n * 12, n * 12 + 12, 0f); else t.node[n * 12 + 11] += up; return; }
+        if (addUp < 0f) return; Stage.Item u = item(m, ch, wm); u.flip = t.flip; u.first = m.gStart[g]; u.count = m.gCount[g]; u.nNode = t.nNode; System.arraycopy(t.node, 0, u.node, 0, t.nNode * 12); for (int n = 0; n < u.nNode; n++) u.node[n * 12 + 11] += up;
+    }
+
     /** Uma arma: malha m no ponto (x, y, z) da carroceria; side = -1 espelha a peça; roll180 = pendurada (de cabeça para baixo). */
     private Stage.Item mount(String name, Catalog.Chassis ch, float x, float y, float z, float kx, int side, boolean hang) {
         Gfx.Mesh m = mesh(name);
@@ -321,32 +335,34 @@ final class CarGL {
                 set(loc, 1f, 0f, 0f, m.nPar[o], 0f, c1, -s1, m.nPar[o + 1], 0f, s1, c1, m.nPar[o + 2]); mul(wm, loc, tmp); node(t, n, tmp);
             } else node(t, n, wm);
         }
+        if (slotNow >= 0) level(t, m, ch);
         return t;
     }
 
     private void weapons(Loadout lo, Catalog.Chassis ch, float[] P, Gfx.Mesh car) {
-        boolean jet = ch.shape == Catalog.SH_JET; int w = lo.weapon[0];
+        boolean jet = ch.shape == Catalog.SH_JET; int w = lo.weapon[0]; slotNow = 0; lev = lo.wlvl[0]; low = jet;
         if (w >= 0) {
             String n = W_FRONT[w]; host = (onLid & (Catalog.isDual(w) ? 2 : 1)) != 0 ? lidM : body;
             if (jet) for (int sd = -1; sd <= 1; sd += 2) mount(n, ch, P[Encaixes.DX] - recoil, sd * P[Encaixes.DY], P[Encaixes.DZ], 1f, sd, true);
             else if (Catalog.isDual(w)) for (int sd = -1; sd <= 1; sd += 2) mount(n, ch, P[Encaixes.DX] - recoil, sd * P[Encaixes.DY], P[Encaixes.DZ], 1f, sd, false);
             else mount(n, ch, P[Encaixes.GX] - recoil, 0f, P[Encaixes.GZ], 1f, 1, false);
         }
-        w = lo.weapon[1];
+        w = lo.weapon[1]; slotNow = 1; lev = lo.wlvl[1]; low = jet && w == Catalog.W_MISSILE;
         if (w >= 0) {   // no caça o míssil vai na barriga e o resto no dorso
             host = (onLid & (jet && w != Catalog.W_MISSILE ? 16 : 4)) != 0 ? lidM : body;
             if (jet && w == Catalog.W_MISSILE) mount("w_podf", ch, P[Encaixes.HX], 0f, P[Encaixes.HZ], 1f, 1, false);
             else { Stage.Item t = mount(W_HEAVY[w], ch, P[Encaixes.TX], 0f, P[Encaixes.TZ], 1f, 1, false); if (w == Catalog.W_EMP) t.lit[5] = .45f + .4f * (float) Math.sin(time * 6f); }
         }
-        w = lo.weapon[2]; host = body;
+        w = lo.weapon[2]; host = body; slotNow = 2; lev = lo.wlvl[2]; low = false;
         if (w >= 0) mount(W_REAR[w], ch, P[Encaixes.RX], 0f, P[Encaixes.RZ], 1f, 1, false);
-        w = lo.weapon[3];
+        w = lo.weapon[3]; slotNow = 3; lev = lo.wlvl[3];
         boolean hide = ch.shape == Catalog.SH_APC;   // o Guarani leva o nitro e os jatos por dentro da blindagem
         for (int i = 0; i < car.nAnch && !hide; i++) {
             int o = i * 7; float x = car.aPar[o], y = Math.abs(car.aPar[o + 1]), z = car.aPar[o + 2], k = car.aPar[o + 6];
             if (car.aType[i] == 4 && w == Catalog.W_NITRO) for (int sd = -1; sd <= 1; sd += 2) { Stage.Item t = mount("w_nitro", ch, x, sd * y, z, k, sd, false); t.lit[5] = nitro; }
             if (car.aType[i] == 6 && w == Catalog.W_JETS) for (int sd = -1; sd <= 1; sd += 2) mount("w_jatos", ch, x, sd * y, z, 1f, sd, false);
-            if (car.aType[i] == 8 && (ch.fx & Catalog.FX_SPOILER) != 0 && lo.part[Catalog.AERO] < 2) { Stage.Item t = mount("w_asa", ch, x, 0f, z, 1f, 1, false); for (int q = 0; q < t.nNode; q++) for (int r = 0; r < 3; r++) t.node[q * 12 + r * 4 + 1] *= k; }
+            if (car.aType[i] == 8 && (ch.fx & Catalog.FX_SPOILER) != 0 && lo.part[Catalog.AERO] < 2) { slotNow = -1; Stage.Item t = mount("w_asa", ch, x, 0f, z, 1f, 1, false); for (int q = 0; q < t.nNode; q++) for (int r = 0; r < 3; r++) t.node[q * 12 + r * 4 + 1] *= k; slotNow = 3; }
         }
+        slotNow = -1;
     }
 }
