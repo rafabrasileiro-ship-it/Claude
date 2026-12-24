@@ -135,12 +135,14 @@ final class Arena {
     private void collide() {
         for (int i = 0; i < r.cars.size(); i++) for (int j = i + 1; j < r.cars.size(); j++) {
             Car a = r.cars.get(i), b = r.cars.get(j); if (!a.alive || !b.alive) continue; float dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z, d = (float) Math.sqrt(dx * dx + dy * dy + dz * dz); if (d >= 5f || d < .01f) continue;
-            float nx = dx / d, ny = dy / d, nz = dz / d, rel = (a.gvx - b.gvx) * nx + (a.gvy - b.gvy) * ny + (a.gvz - b.gvz) * nz, p = (5f - d) * .5f; if (!a.remote) { a.x -= nx * p; a.y -= ny * p; a.z -= nz * p; } if (!b.remote) { b.x += nx * p; b.y += ny * p; b.z += nz * p; }
+            float nx = dx / d, ny = dy / d, nz = dz / d, rel = (a.gvx - b.gvx) * nx + (a.gvy - b.gvy) * ny + (a.gvz - b.gvz) * nz, p = (5f - d) * .5f; if (!a.remote) { a.x -= nx * p; a.y -= ny * p; a.z -= nz * p; } if (!b.remote) { b.x += nx * p; b.y += ny * p; b.z += nz * p; } seat(a); seat(b);
             if (rel > 3f && r.ui != null) r.ui.hit(1, (a.x + b.x) * .5f + a.upx * .8f, (a.y + b.y) * .5f + a.upy * .8f, (a.z + b.z) * .5f + a.upz * .8f, rel); if (rel <= 0f) continue;
             float k = 1.35f * rel / (1f / a.mass + 1f / b.mass), ka = -k / a.mass, kb = k / b.mass; push(a, nx * ka, ny * ka, nz * ka, false); push(b, nx * kb, ny * kb, nz * kb, false);
             if (rel > 7f) { r.dmg(a, rel * .6f * b.mass / (a.mass + b.mass), Car.KIN, b.id, 0); r.dmg(b, rel * .6f * a.mass / (a.mass + b.mass), Car.KIN, a.id, 0); r.sfx(Race.SFX_CRASH); }
         }
     }
+    /** Depois de um empurrão, o carro que rodava na parede volta a ela, e nenhum fica do lado de fora. */
+    private void seat(Car c) { if (c.remote) return; c.ts = wall(c.x, c.y, c.z, c.ts); float k = R - w[3]; if (c.gOn || k < 0f) { c.x += w[0] * k; c.y += w[1] * k; c.z += w[2] * k; } }
     private static boolean near(float x0, float y0, float z0, float x1, float y1, float z1, Car c, float rad) {
         float dx = x1 - x0, dy = y1 - y0, dz = z1 - z0, l2 = dx * dx + dy * dy + dz * dz, px = mx(c) - x0, py = my(c) - y0, pz = mz(c) - z0, u = l2 < 1e-6f ? 0f : Math.max(0f, Math.min(1f, (px * dx + py * dy + pz * dz) / l2)); px -= dx * u; py -= dy * u; pz -= dz * u; return px * px + py * py + pz * pz < rad * rad;
     }
@@ -197,6 +199,8 @@ final class Arena {
 
     // ---------------------------------------------------------------- placar da batalha
     /** Morte súbita: o tempo acabou empatado e o próximo ponto decide. */
+    /** Na morte súbita os golpes ficam cada vez mais fortes, para a batalha não se arrastar entre dois carros muito blindados. */
+    float fury() { return sudden() ? 1f + (r.time - LIMIT) / 15f : 1f; }
     boolean sudden() { return r.battle && r.phase == 1 && r.time >= LIMIT; }
     /** Um carro foi destruído (por quem quer que seja): ponto do rival. */
     void point(Car dead) { Car o = foe(dead); if (o == null || r.phase != 1) return; o.score++; if (o.score >= GOAL || sudden()) finish(); }

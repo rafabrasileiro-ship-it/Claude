@@ -217,15 +217,15 @@ final class RaceGL implements Stage.Extra {
             b.at(s0 + Math.min(15f, v * .3f), q15); float h = .85f; tx += (q15[0] - q15[6] * Tubo.R - fx0) * h; ty += (q15[1] - q15[7] * Tubo.R - fy0) * h; tz += (q15[2] - q15[8] * Tubo.R - fz0) * h; boolean dive = s0 > b.dive0 - 60f && s0 < b.dive1 + 20f; zt = dive ? .80f : .92f; rate = 9f;
             if (Math.abs(camX - tx) + Math.abs(camY - ty) > 60f) snapTo = true;
         } else {
-            final float R = Car.GLOBE_R, m = me.speed() > 0f ? 1f : 1f; float gx = t.px[0], gy = t.py[0]; Car o = r.battle ? r.arena.foe(me) : null; if (o != null && !o.alive) o = null; float ax = me.ix - gx, ay = me.iy - gy, az = me.iz - R, k = o == null ? .42f : .30f;
-            if (o != null) { ax += o.ix - gx; ay += o.iy - gy; az += o.iz - R; } tx = gx + ax * k * m; ty = gy + ay * k; tz = R + az * k; float need = 0f, asp = s.W / (float) s.H;   // metade da altura da vista (m) para caber cada carro, com folga para os botões
-            for (int i = 0; i < 2; i++) { Car c = i == 0 ? me : o; if (c == null) continue; float dx = c.ix - tx, dy = c.iy - ty, dz = c.iz - tz, sx = Math.abs(dx * .70710678f - dy * .70710678f), sy = Math.abs(-.4226f * (dx + dy) + .8018f * dz); need = Math.max(need, Math.max(sy + 6.5f, (sx + 11f) / asp)); }
-            zt = Math.max(.60f, Math.min(.88f, 14.17f / Math.max(1f, need))); rate = 3.2f;
+            final float R = Car.GLOBE_R; float gx = t.px[0], gy = t.py[0]; Car o = r.battle ? r.arena.foe(me) : null; if (o != null && !o.alive) o = null; float ax = me.ix - gx, ay = me.iy - gy, az = me.iz - R, k = o == null ? .70f : .34f;
+            if (o != null) { ax += o.ix - gx; ay += o.iy - gy; az += o.iz - R; } tx = gx + ax * k; ty = gy + ay * k; tz = R + az * k; float need = 0f, asp = s.W / (float) s.H;   // metade da altura da vista (m) para caber cada carro, com folga para os botões
+            for (int i = 0; i < 2; i++) { Car c = i == 0 ? me : o; if (c == null) continue; float dx = c.ix - tx, dy = c.iy - ty, dz = c.iz - tz, sx = Math.abs(dx * .70710678f - dy * .70710678f), sy = -.4226f * (dx + dy) + .8018f * dz; need = Math.max(need, Math.max(sy > 0f ? (sy + 8f) / .92f : (7.5f - sy) / 1.08f, (sx + 11f) / asp)); }
+            zt = Math.max(.54f, Math.min(.92f, 14.17f / Math.max(1f, need))); rate = o == null ? 5f : 4.5f;
         }
         if (snapTo) { first = false; zoom = zt; camX = tx; camY = ty; camZ = tz; }
         zoom += (zt - zoom) * Math.min(1f, dt * (zt < zoom ? 4f : 1.3f)); float k = Math.min(1f, dt * rate); camX += (tx - camX) * k; camY += (ty - camY) * k; camZ += (tz - camZ) * k;
         float want = me.alive && me.nitroT > 0f && !t.globe ? (me.nitroLvl >= 2 ? .095f : .065f) * Math.min(1f, me.speed() / 40f) : 0f; blur += (want - blur) * Math.min(1f, dt * 5f); s.radial = blur < .004f ? 0f : blur; shake = Math.max(0f, shake - dt * 2.2f);
-        s.iso(camX, camY, camZ, s.H / 34f * zoom * 1.2f, .5f, t.globe ? .52f : .57f, 26f);
+        s.iso(camX, camY, camZ, s.H / 34f * zoom * 1.2f, .5f, t.globe ? .46f : .57f, 26f);
     }
     private final float[] q15 = new float[15];
     /** Câmera livre {olho xyz, alvo xyz, fov, posição do alvo na tela ax, ay}; nulo = câmera do jogo. */
@@ -250,6 +250,7 @@ final class RaceGL implements Stage.Extra {
         float dx = x - s.fx, dy = y - s.fy; li[o + 7] = pri / (1f + (dx * dx + dy * dy) * .0016f);
     }
     private void lights() {
+        if (t.globe) { float q = 1.1f + 2.4f * w.look.dark; light(t.px[0], t.py[0], Car.GLOBE_R + 3f, 46f, q, q * .96f, q * .88f, 70f); }   // refletores da arena
         for (int k = 0; k < 6; k++) {
             int b = -1; float v = 0f; for (int i = 0; i < nl; i++) if (li[i * 8 + 7] > v) { v = li[i * 8 + 7]; b = i; }
             if (b < 0) break;
@@ -695,11 +696,14 @@ final class RaceGL implements Stage.Extra {
     void popup(float x, float y, String text, int color) { Pop q = new Pop(); q.x = x; q.y = y; q.text = text; q.color = color; q.life = 1.4f; if (!flat) for (Car c : r.cars) if (Math.abs(c.x - x) + Math.abs(c.y - y) < 1f) q.z = c.z; pops.add(q); if (pops.size() > 12) pops.remove(0); }
 
     /** Nomes e vida dos rivais e avisos que sobem (bônus, itens). */
+    private final android.graphics.Path tri = new android.graphics.Path();
     void labels(Canvas cv, Paint tp, Paint bar, float dp, float dt, GameView g) {
         boolean quiet = r.phase == 0 && r.countdown > 1.2f;
         tp.setTextAlign(Paint.Align.CENTER);
         for (int i = 0; i < r.cars.size(); i++) {
-            Car c = r.cars.get(i); if (c.local || !c.alive || quiet) continue;
+            Car c = r.cars.get(i); if (c.local && c.alive && r.battle && !flat) {   // na batalha vista de cima, uma seta mostra qual é o carro do jogador
+                s.project(c.ix, c.iy, c.iz + 3.6f, a3); float x = a3[0], y = a3[1] - (3f + 1.5f * (float) Math.sin(time * 5f)) * dp, h = 8f * dp; tri.reset(); tri.moveTo(x - h, y - h * 1.1f); tri.lineTo(x + h, y - h * 1.1f); tri.lineTo(x, y); tri.close(); bar.setStyle(Paint.Style.STROKE); bar.setStrokeWidth(3f * dp); bar.setColor(0xB0000000); cv.drawPath(tri, bar); bar.setStyle(Paint.Style.FILL); bar.setColor(0xFFFFC83D); cv.drawPath(tri, bar); }
+            if (c.local || !c.alive || quiet) continue;
             float up = Encaixes.P[c.lo.chassis][Encaixes.H] * CarGL.K + 1.35f; if (shell) s.project(c.ix, c.iy, c.iz + up + 1.2f, a3); else s.project(c.ix, c.iy, Math.max(c.iz, t.kind == 3 ? -1e9f : 0f) + up, a3); if (a3[0] < -90 * dp || a3[0] > s.W + 90 * dp || a3[1] < -10 * dp || a3[1] > s.H + 20 * dp) continue; float al = Math.min(1f, (a3[2] / s.H * 34f - .28f) * 9f) * g.clear(a3[0], a3[1]); if (al <= .02f) continue; int A1 = (int) (255f * al), A2 = (int) (150f * al);   // os muito distantes não têm nome
             tp.setTextSize(10.5f * dp); float x = a3[0], y = a3[1], h = 17f * dp, f = Math.max(0f, Math.min(1f, c.hp / Math.max(1f, c.maxHp)));
             tp.setColor(0xB0000000); tp.setAlpha(A2); cv.drawText(c.name, x + dp, y + dp, tp); tp.setColor(0xFF000000 | mix(c.color, 0xFFFFFF, .35f)); tp.setAlpha(A1); cv.drawText(c.name, x, y, tp);

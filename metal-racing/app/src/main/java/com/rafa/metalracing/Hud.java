@@ -88,7 +88,7 @@ final class Hud {
         if (!me.alive) hint(me.fell ? "FORA DA PISTA!" : me.loopCrash && race.track.globe ? "BATEU NA GAIOLA!" : "DESTRUÍDO!", 0xFFFF7A70, Icon.SKULL, 24f);
         if (me.finished) flag(W * .5f, 8f, Math.min(W * .2f, 112f));
         if (me.alive && me.speed() > 6 && race.phase == 1 && !race.track.globe) { int i = me.idx; if ((me.vx * race.track.tx[i] + me.vy * race.track.ty[i]) / me.speed() < -.4f) hint("CONTRAMÃO!", 0xFFFF7A70, Icon.WARN, 24f); }
-        Track t = race.track; if (t.globe && !race.battle && me.alive && race.phase == 1) { float vf = (float) Math.sqrt(5f * Car.GLOBE_G * race.pl.gravity * Car.GLOBE_R) * 3.6f; hint("Volta completa na vertical a partir de " + (int) Math.ceil(vf) + " km/h", kmh >= vf ? Ui.GREEN : 0xFFFFD36A, Icon.LOOP, 0f); }
+        Track t = race.track; if (t.globe && !race.battle && me.alive && race.phase == 1) { float vf = (float) Math.sqrt(5f * Car.GLOBE_G * race.pl.gravity * Car.GLOBE_R) * 3.6f; hint("Volta na vertical: " + (int) Math.ceil(vf) + " km/h", kmh >= vf ? Ui.GREEN : 0xFFFFD36A, Icon.LOOP, 0f); }
         if (t.hillStart >= 0 && me.alive && race.phase == 1) { int d = t.hillStart - me.idx; if (d > -2 && d < 45) hint("Morro à frente: em alta velocidade o carro decola no topo", 0xFFFFD36A, Icon.TERRAIN, 0f); }
     }
     /** Trecho inclinado de barra, preenchido até k. */

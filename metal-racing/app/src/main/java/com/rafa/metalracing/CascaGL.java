@@ -30,14 +30,17 @@ final class CascaGL {
 
     // ================================================================ globo
     private void globe() {
-        final float C = Car.GLOBE_R, R = C + .20f, cx = t.px[0], cy = t.py[0]; final int M = 32, P = 18, SEG = 28;
+        final float C = Car.GLOBE_R, R = C + .20f, cx = t.px[0], cy = t.py[0]; final int M = 32, P = 18, SEG = 27;
         Kit k = new Kit(cx, cy, C, 60f); k.frame(cx, cy, C, 1, 0, 0, 0, 1, 0, false); k.aoH = 0f; float[] a = new float[3], b = new float[3];
-        for (int i = 0; i < M; i++) for (int j = 0; j < SEG; j++) {   // meridianos: um em cada quatro é uma costela grossa; os finos param antes dos polos
-            boolean rib = i % 4 == 0; if (!rib && (j < 3 || j >= SEG - 3)) continue; double az = i * Math.PI * 2 / M, p0 = j * Math.PI / SEG, p1 = p0 + Math.PI / SEG; sph(a, R, p0, az); sph(b, R, p1, az);
-            k.tube(a[0], a[1], a[2], b[0], b[1], b[2], rib ? .17f : .07f, rib ? 7 : 5, rib ? Kit.INDUST : Kit.STEEL);
-        }
-        for (int j = 2; j < P; j++) { int n = j < 4 || j > P - 4 ? 32 : 56; double p = j * Math.PI / P; boolean eq = j == P / 2; for (int i = 0; i < n; i++) { sph(a, R, p, i * Math.PI * 2 / n); sph(b, R, p, (i + 1) * Math.PI * 2 / n); k.tube(a[0], a[1], a[2], b[0], b[1], b[2], eq ? .22f : .07f, eq ? 7 : 5, eq ? Kit.RED : Kit.STEEL); } }
+        for (int i = 0; i < M; i += 4) for (int j = 0; j < SEG; j++) { double az = i * Math.PI * 2 / M, p0 = j * Math.PI / SEG, p1 = p0 + Math.PI / SEG; sph(a, R, p0, az); sph(b, R, p1, az); k.tube(a[0], a[1], a[2], b[0], b[1], b[2], .17f, 7, Kit.INDUST); }   // costelas grossas e o aro do meio: sempre à vista
+        for (int i = 0; i < 56; i++) { sph(a, R, Math.PI / 2, i * Math.PI / 28); sph(b, R, Math.PI / 2, (i + 1) * Math.PI / 28); k.tube(a[0], a[1], a[2], b[0], b[1], b[2], .22f, 7, Kit.RED); }
         w.done(k, true, WorldGL.STEEL_C[planet], 0, 0);
+        for (int o = 0; o < 8; o++) for (int h = 0; h < 3; h++) {   // grade fina em 24 gomos: os que ficam entre a câmera e o interior só fazem sombra
+            k = new Kit(cx, cy, C, 60f); k.frame(cx, cy, C, 1, 0, 0, 0, 1, 0, false); k.aoH = 0f; double az0 = o * Math.PI / 4;
+            for (int i = 1; i < 4; i++) for (int j = Math.max(3, h * SEG / 3); j < Math.min(SEG - 3, (h + 1) * SEG / 3); j++) { double az = az0 + i * Math.PI * 2 / M, p0 = j * Math.PI / SEG, p1 = p0 + Math.PI / SEG; sph(a, R, p0, az); sph(b, R, p1, az); k.tube(a[0], a[1], a[2], b[0], b[1], b[2], .07f, 5, Kit.STEEL); }
+            for (int j = Math.max(2, h * P / 3 + (h == 1 ? 1 : 0)); j < (h == 2 ? P : (h + 1) * P / 3 + (h == 0 ? 1 : 0)); j++) { if (j == P / 2) continue; int n = j < 4 || j > P - 4 ? 4 : 7; double p = j * Math.PI / P, d = Math.PI / 4 / n; for (int i = 0; i < n; i++) { sph(a, R, p, az0 + i * d); sph(b, R, p, az0 + (i + 1) * d); k.tube(a[0], a[1], a[2], b[0], b[1], b[2], .07f, 5, Kit.STEEL); } }
+            WorldGL.Fixed f = w.done(k, true, WorldGL.STEEL_C[planet], 0, 0); sph(a, 1f, h == 0 ? .60 : h == 1 ? Math.PI / 2 : Math.PI - .60, az0 + Math.PI / 8); f.ox = a[0]; f.oy = a[1]; f.oz = a[2];
+        }
         // pés, escoras e mureta em volta
         k = new Kit(cx, cy, 0, 60f); k.frame(cx, cy, 0, 1, 0, 0, 0, 1, 0, false); k.aoH = 0f;
         for (int i = 0; i < 12; i++) { double g = (i + .5) * Math.PI / 6; float c = (float) Math.cos(g), q = (float) Math.sin(g); k.tube(c * 27f, q * 27f, -.5f, c * 19.4f, q * 19.4f, 9.6f, .34f, 8, Kit.INDUST); k.tube(c * 27f, q * 27f, .2f, c * 11.6f, q * 11.6f, 2.8f, .20f, 6, Kit.IRON); k.tube(c * 23.2f, q * 23.2f, 4.5f, c * 15.6f, q * 15.6f, 5.6f, .16f, 6, Kit.IRON); k.box(c * 27f - 1f, q * 27f - 1f, -.6f, c * 27f + 1f, q * 27f + 1f, .4f, Kit.STONE); }

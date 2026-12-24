@@ -233,6 +233,7 @@ final class Race {
     // ---------------------------------------------------------------- dano
     void dmg(Car c, float amt, int kind, int owner, float ignoreKin) {
         if (c == null || !c.alive) return;
+        if (battle) amt *= arena.fury();
         float d = c.damage(amt, kind, ignoreKin);
         if (d > 0 && owner >= 0 && owner != c.id) { c.lastHitBy = owner; c.lastHitT = time; }
         if (d > 0 && c.local) hudShake = Math.min(1f, hudShake + d / 40f);
