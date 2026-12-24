@@ -18,13 +18,16 @@ ARSENAL
 Single and twin machine guns, missile launchers, mortar, electromagnetic pulse, mines, oil, napalm and flak. Chain two nitros for a bigger boost, or use the jump jets to fly over everyone.
 
 CAMPAIGN
-Win races, earn money, buy parts and weapons, and climb the divisions to the last planet. Every planet you finish earns you an exclusive vehicle that no shop sells.
+Win races, earn money, buy parts and weapons, and climb the divisions to the last planet. There are 54 races, each on a different track. Every planet you finish earns you an exclusive vehicle that no shop sells.
+
+GLOBE OF DEATH BATTLE
+Two armed cars inside a steel sphere. Against the computer or a friend, the first to destroy the rival five times wins.
 
 MULTIPLAYER, 1 TO 4
 Play with friends on the same Wi-Fi network, no account needed.
 
 TEST TRACKS
-Loop, two-level track, globe of death and drift, to practice for free.
+Loop, two-level track, tube, globe of death and drift, to practice for free.
 
 YOUR WAY
 Buttons, joystick or tilt. Move and resize the controls. Classic top-down camera, or behind the car. Graphics quality adjusts itself to your device.
@@ -34,4 +37,4 @@ No ads and no purchases.
 (The game text is in Brazilian Portuguese.)
 
 **What's new (up to 500 characters):**
-Five new vehicles, including a tow truck, a boat on wheels and a farm pickup with a chicken on board. Every planet you finish now gives you an exclusive vehicle, from the monster truck to the 8x8 military truck. The jet fighter is now racing scrap: rusty and wingless. Smoother corkscrews, top-down camera by default and pinch to zoom in the garage.
+New mode: Globe of Death battle, two armed cars inside a steel sphere, against the computer or a friend. The globe is now twice as big. New test track: a tube with a 40-meter drop, where you must ride up the wall to level out at the bottom. The campaign now has 54 different tracks. Recorded sounds for weapons, pickups and crashes. Cars no longer get stuck facing the guardrail.

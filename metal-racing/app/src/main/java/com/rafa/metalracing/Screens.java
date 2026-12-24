@@ -110,7 +110,7 @@ final class Screens {
 
     // ------------------------------------------------------------------ principal
     private void menu() {
-        float W = u.W, H = u.H, cw = Math.max(232f, Math.min(290f, W * .40f)), gap = 6f, bh = Math.max(28f, Math.min(42f, (H - 133f) / 5f - gap)), y = Math.max(0f, (H - (133f + 5 * (bh + gap))) * .5f);
+        float W = u.W, H = u.H, cw = Math.max(232f, Math.min(290f, W * .40f)), gap = 6f, bh = Math.max(30f, Math.min(42f, (H - 133f) / 4f - gap)), y = Math.max(0f, (H - (133f + 4 * (bh + gap))) * .5f);
         Loadout mine = save.started ? save.lo : first(); car(mine, .685f, .60f, fits(mine, 10.4f), 1f, true, NONE);
         u.shade(u.L0, u.T0, cw * 1.95f - u.L0, u.B0 - u.T0, true, 0xF4060709, 0x00060709);
         Pilots.Pilot pi = Pilots.ALL[save.pilot];
@@ -133,11 +133,11 @@ final class Screens {
         } else u.para("Escolha piloto, carro e arma. Seis planetas esperam por você.", 14f, y1 + 49f, cw - 74f, 12.5f, 0xFFFFDDBB, 2);
         u.c.drawCircle(cw - 27f, y1 + h1 - 27f, 17f, u.fill(dn ? 0xFFFFC08A : Ui.ORANGE)); u.icon(Icon.PLAY, cw - 26f, y1 + h1 - 27f, 23f, Ui.INK); u.pop();
         if (go) { if (save.started) g.go(GameView.St.CAMPAIGN); else g.startNewGame(); }
-        // demais opções
-        String[] op = {"MULTIPLAYER (1-4)", "BATALHA NO GLOBO", "OFICINA", "PISTA DE TESTES", "CONFIGURAÇÕES"}; int[] ic = {Icon.GROUP, Icon.DUEL, Icon.WRENCH, Icon.FLAG, Icon.GEAR};
+        // demais opções: uma por linha, e as duas últimas dividem a quarta
+        String[] op = {"MULTIPLAYER (1-4)", "BATALHA NO GLOBO", "PISTA DE TESTES", "OFICINA", "CONFIGURAÇÕES"}; int[] ic = {Icon.GROUP, Icon.DUEL, Icon.FLAG, Icon.WRENCH, Icon.GEAR};
         for (int i = 0; i < 5; i++) {
-            u.push(-34f, 0f, .09f + i * .035f); boolean k = u.btn(op[i], ic[i], 0, y1 + h1 + gap + i * (bh + gap), cw, bh, Ui.DARK); u.pop();
-            if (k) switch (i) { case 0: g.netDuel = false; g.lobbyMode = 0; g.closeNet(); g.go(GameView.St.LOBBY); break; case 1: g.go(GameView.St.DUEL); break; case 2: if (save.started) g.openWorkshop(false); else g.startNewGame(); break; case 3: g.go(GameView.St.TESTS); break; default: g.go(GameView.St.SETTINGS); }
+            float wo = cw * .41f; u.push(-34f, 0f, .09f + i * .035f); boolean k = u.btn(op[i], ic[i], i == 4 ? wo + gap : 0f, y1 + h1 + gap + Math.min(3, i) * (bh + gap), i == 3 ? wo : i == 4 ? cw - wo - gap : cw, bh, Ui.DARK); u.pop();
+            if (k) switch (i) { case 0: g.netDuel = false; g.lobbyMode = 0; g.closeNet(); g.go(GameView.St.LOBBY); break; case 1: g.go(GameView.St.DUEL); break; case 2: g.go(GameView.St.TESTS); break; case 3: if (save.started) g.openWorkshop(false); else g.startNewGame(); break; default: g.go(GameView.St.SETTINGS); }
         }
         // carro e música
         Catalog.Chassis ch = save.lo.ch(); u.push(24f, 0f, .12f);

@@ -18,13 +18,16 @@ ARSENAL
 Metralhadoras simples e duplas, lança-mísseis, morteiro, pulso eletromagnético, minas, óleo, napalm e flak. Junte dois nitros seguidos para um impulso maior ou use os jatos de salto para passar por cima.
 
 CAMPANHA
-Vença corridas, ganhe dinheiro, compre peças e armas e avance de divisão até o último planeta. Cada planeta concluído rende um veículo exclusivo, que nenhuma loja vende.
+Vença corridas, ganhe dinheiro, compre peças e armas e avance de divisão até o último planeta. São 54 corridas, cada uma em uma pista diferente. Cada planeta concluído rende um veículo exclusivo, que nenhuma loja vende.
+
+BATALHA NO GLOBO DA MORTE
+Dois carros armados dentro de uma esfera de aço. Contra o computador ou contra um amigo, vence quem destruir o rival cinco vezes.
 
 MULTIPLAYER DE 1 A 4
 Jogue com amigos na mesma rede Wi-Fi, sem cadastro.
 
 PISTAS DE TESTE
-Looping, dois níveis, globo da morte e drift, para treinar sem gastar nada.
+Looping, dois níveis, tubo, globo da morte e drift, para treinar sem gastar nada.
 
 DO SEU JEITO
 Botões, joystick ou inclinação do aparelho. Posição e tamanho dos controles ajustáveis. Câmera por cima, como nos clássicos, ou por trás do carro. A qualidade gráfica se ajusta sozinha ao aparelho.
@@ -32,4 +35,4 @@ Botões, joystick ou inclinação do aparelho. Posição e tamanho dos controles
 Sem anúncios e sem compras.
 
 **Novidades desta versão (até 500 caracteres):**
-Cinco veículos novos, entre eles um guincho, um barco com rodas e uma picape de fazenda com galinha a bordo. Cada planeta concluído agora dá um veículo exclusivo, da picape monstro ao caminhão militar 8x8. O caça virou sucata de corrida: enferrujado e sem asas. Parafusos com movimento mais natural, câmera por cima como padrão e pinça para aproximar o carro na garagem.
+Novo modo: batalha no Globo da Morte, dois carros armados dentro de uma esfera de aço, contra o computador ou contra um amigo. O globo dobrou de tamanho. Nova pista de testes: um tubo com descida de 40 metros, em que é preciso subir pela parede para nivelar embaixo. A campanha agora tem 54 pistas diferentes. Sons gravados para armas, itens e batidas. O carro não fica mais preso de frente para a mureta.
