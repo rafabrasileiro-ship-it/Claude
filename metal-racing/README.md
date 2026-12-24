@@ -126,6 +126,7 @@ próximo ponto decide. Caixas de munição e de conserto ficam na parede. Vitór
 - **Carro de frente para a mureta**: em curvas (inclinadas ou não), o carro parado de frente para o guard-rail não ficava com força para sair. Agora ele escorrega de lado, a frente volta para a pista e ele retoma a corrida em cerca de 1 segundo.
 - **Garagem**: o veículo gira para o mesmo lado em que o dedo se move.
 - **Sons gravados e temáticos** no lugar dos bipes: estojo de munição cheio chacoalhando ao passar por cima dele, parafusadeira pneumática no conserto e nos aprimoramentos, caixa registradora e moedas no dinheiro, turbina no nitro, bigorna na contagem e buzina na largada, além de metralhadoras, foguete, morteiro, pulso elétrico, mina, óleo, napalm, explosão, bala e batida na lataria. Autores em `CREDITOS.md`.
+- **Looping e parafuso**: o carro não aparece mais virado para o lado errado por um instante ao entrar na fita, e carros que se tocam dentro dela escorregam para o lado em vez de serem arrancados do piso.
 - **Menu principal** com a batalha; Oficina e Configurações dividem a última linha.
 
 ### v112

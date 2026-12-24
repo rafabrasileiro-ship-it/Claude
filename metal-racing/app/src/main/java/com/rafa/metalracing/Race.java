@@ -398,14 +398,15 @@ final class Race {
         for (int i = 0; i < n; i++) for (int j = i + 1; j < n; j++) {
             Car a = cars.get(i), b = cars.get(j);
             if (!a.alive || !b.alive) continue;
+            if (a.inLoop && b.inLoop) { if (a.onScrew == b.onScrew && a.onTL == b.onTL && a.tlB == b.tlB) rails(a, b, dt); continue; }
             float dx = b.x - a.x, dy = b.y - a.y, d = (float) Math.hypot(dx, dy);
             if (d >= 5.4f || d < 0.01f || Math.abs(a.z - b.z) > 2f) continue;
             float nx = dx / d, ny = dy / d;
             float rel = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny;
             float inv = 1f / a.mass + 1f / b.mass;
             float push = (5.4f - d) * 0.5f;
-            if (!a.remote) { a.x -= nx * push; a.y -= ny * push; }
-            if (!b.remote) { b.x += nx * push; b.y += ny * push; }
+            if (!a.remote && !a.inLoop) { a.x -= nx * push; a.y -= ny * push; }   // quem está na fita não sai do lugar em planta
+            if (!b.remote && !b.inLoop) { b.x += nx * push; b.y += ny * push; }
             if (rel > 3f && ui != null) ui.hit(1, (a.x + b.x) / 2, (a.y + b.y) / 2, Math.max(a.z, b.z) + 0.8f, rel);
             if (rel > 0) {
                 float jn = (1f + 0.35f) * rel / inv;
@@ -419,6 +420,17 @@ final class Race {
                 }
             }
         }
+    }
+
+    /** Dois carros na mesma fita (looping, parafuso, dois níveis) andam como sobre trilhos: eles escorregam para os lados até caberem e o de trás cede, de uma vez, a velocidade que tinha a mais. */
+    private void rails(Car a, Car b, float dt) {
+        float ds = a.onScrew || a.onTL ? b.screwX - a.screwX : (b.loopTh - a.loopTh) * Track.LOOP_R, dl = b.loopLat - a.loopLat, d = (float) Math.hypot(ds, dl); if (d >= 5.4f) return;
+        float k = Math.min(4f * dt, (5.4f - d) * .5f) * (dl >= 0f ? 1f : -1f);
+        if (!a.remote) a.loopLat = Math.max(-10f, Math.min(10f, a.loopLat - k)); if (!b.remote) b.loopLat = Math.max(-10f, Math.min(10f, b.loopLat + k));
+        Car r = ds > 0f ? a : b, f = r == a ? b : a; float rel = r.loopV - f.loopV; if (r.remote || f.remote || rel <= 0f || Math.abs(dl) > 3.4f) return;
+        float g = 26f * pl.gravity, min = 1.005f * (a.onScrew ? Track.screwVmin(g, track.screwTurns) : a.onTL ? Track.tlVmin(g) : Track.loopVmin(g)), jn = 1.35f * rel / (1f / a.mass + 1f / b.mass);
+        r.loopV = Math.min(r.loopV, Math.max(min, r.loopV - jn / r.mass)); f.loopV += jn / f.mass; if (rel > 3f && ui != null) ui.hit(1, (a.x + b.x) / 2, (a.y + b.y) / 2, Math.max(a.z, b.z) + .8f, rel);
+        if (rel > 7f) { dmg(a, rel * .60f * b.mass / (a.mass + b.mass), Car.KIN, b.id, 0); dmg(b, rel * .60f * a.mass / (a.mass + b.mass), Car.KIN, a.id, 0); sfx(SFX_CRASH, a); }
     }
 
     private boolean segHit(float x0, float y0, float x1, float y1, Car c, float r) {

@@ -20,7 +20,7 @@ final class RaceGL implements Stage.Extra {
 
     /** O que o desenho precisa lembrar de cada carro. */
     private static final class St {
-        final CarGL.Vis v = new CarGL.Vis(); float pit, rol, gz, ax, ay, az, bx, by, bz, la, wet, emp; boolean mark, floor, init; int pin, faixa;
+        final CarGL.Vis v = new CarGL.Vis(); float pit, rol, gz, ax, ay, az, bx, by, bz, la, wet, emp, nx, ny, nz, off, seen = -9f, rode = -9f; boolean mark, floor, init; int pin, faixa;   // n: nariz do último quadro (visto em seen); off: desvio que ainda falta desfazer
     }
     private final IdentityHashMap<Car, St> st = new IdentityHashMap<>();
     private St of(Car c) { St q = st.get(c); if (q == null) { st.put(c, q = new St()); pintura(c, q); } return q; }
@@ -64,18 +64,20 @@ final class RaceGL implements Stage.Extra {
     private boolean open, snap = true; private int side; private float orbit, fovS = 58f;      // open: o céu aparece no quadro
     private final float[] A = new float[9], B = new float[9], F = {1f, 0f, 0f}, V = {0f, 0f, 1f}, last = new float[9], at = new float[3];   // {olho, alvo, fov, posição do alvo na tela}
 
+    /** Altura da tela em que a câmera de cima põe o alvo: a mesma na chegada do voo da largada, nas tremidas e no resto da corrida, senão a imagem salta. */
+    private float topY() { return t.globe ? .46f : shell ? .57f : .60f; }
     private void camera(Car me, float dt, float real) {
         open = s.open = false; s.shBox = 0f; classic(me, podium ? real : dt);
         if (cine != null) { peek = false; s.radial = 0f; view(cine, false); return; }
         float q = shake * shake * .030f, sx = fx.rr() * q, sy = fx.rr() * q;
-        A[0] = s.eye[0]; A[1] = s.eye[1]; A[2] = s.eye[2]; A[3] = camX; A[4] = camY; A[5] = camZ; A[6] = 26f; A[7] = .5f; A[8] = .60f; boolean low = false;
+        A[0] = s.eye[0]; A[1] = s.eye[1]; A[2] = s.eye[2]; A[3] = camX; A[4] = camY; A[5] = camZ; A[6] = 26f; A[7] = .5f; A[8] = topY(); boolean low = false;
         if (mode == 1) { chase(me, dt); low = true; peek = me.inLoop && me.alive && rideW < .5f || shell && !t.globe; }
         if (podium) {   // volta lenta em torno do carro, com o mundo parado
             if (orbit == 0f) { System.arraycopy(last, 0, B, 0, 9); a0 = (float) Math.atan2(B[1] - B[4], B[0] - B[3]); } orbit += real; Car c = star(me); float k = ease(orbit / 2.2f), a = a0 + .16f * orbit + 1.1f * k, d = 5.6f + 1.05f * len(c);
             shot(A, c, a, d, 1.5f + .13f * d, 40f, .56f, .62f); blend(B, A, k, 0f); peek = false; view(A, true); return;
         }
         if (r.phase == 0 && !warm) {   // antes da largada: o carro visto de perto; depois a câmera voa até o lugar
-            if (side == 0) side = clear(me); orbit += dt; float k = ease((2.35f - r.countdown) / 1.75f), d = 5.0f + 1.0f * len(me);
+            if (side == 0) side = clear(me); orbit += dt; float k = ease((2.35f - r.countdown) / 1.75f), d = 5.0f + 1.0f * len(me); fly = k;
             if (k < 1f && shell) { near(B, me, d); blend(B, A, k, 0f); peek = false; view(A, true); return; }
             if (k < 1f) { shot(B, me, me.iyaw + side * .0174533f + Math.signum(side) * .13f * Math.min(orbit, 9f), d, 1.25f + .10f * d, 37f, .52f, .60f); blend(B, A, k, low ? .30f : .06f); peek = false; view(A, true); return; }
         }
@@ -89,7 +91,11 @@ final class RaceGL implements Stage.Extra {
     private float a0;
     private static float ease(float x) { x = Math.max(0f, Math.min(1f, x)); return x * x * x * (x * (x * 6f - 15f) + 10f); }
     private static float len(Car c) { float[] P = Encaixes.P[c.lo.chassis]; return (P[Encaixes.X1] - P[Encaixes.X0]) * CarGL.K; }
-    private void view(float[] c, boolean sky) { open = s.open = true; s.shBox = 46f; if (sky && mode == 1 && !podium && r.phase != 0) s.look(c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8], V[0], V[1], V[2]); else s.look(c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8]); }
+    private float fly = 1f;   // 0 a 1: quanto do voo da largada já passou (a inclinação da câmera de trás entra junto com ele)
+    private void view(float[] c, boolean sky) {
+        open = s.open = true; s.shBox = 46f; if (sky && mode == 1 && !podium) { float k = r.phase == 0 ? fly : 1f, x = V[0] * k, y = V[1] * k, z = 1f + (V[2] - 1f) * k, l = 1f / Math.max(1e-3f, (float) Math.sqrt(x * x + y * y + z * z)); s.look(c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8], x * l, y * l, z * l); }
+        else s.look(c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8]);
+    }
     /** Carro do pódio: o do jogador ou, se ele não estiver na pista, o primeiro colocado que estiver. */
     private Car star(Car me) { if (me.alive) return me; Car b = me; int p = 99; for (int i = 0; i < r.cars.size(); i++) { Car c = r.cars.get(i); if (c.alive && c.place < p) { p = c.place; b = c; } } return b; }
     /** Abertura dentro da casca: o olho fica perto da parede, do lado mais alto do carro e um pouco à frente dele, e gira devagar. */
@@ -207,7 +213,7 @@ final class RaceGL implements Stage.Extra {
         float want = fast ? (me.nitroLvl >= 2 ? .095f : .065f) * Math.min(1f, me.speed() / 40f) : 0f;
         blur += (want - blur) * Math.min(1f, dt * 5f); s.radial = blur < .004f ? 0f : blur;
         shake = Math.max(0f, shake - dt * 2.2f);
-        s.iso(camX, camY, camZ, s.H / 34f * zoom * 1.2f, .5f, .60f, 26f);
+        s.iso(camX, camY, camZ, s.H / 34f * zoom * 1.2f, .5f, topY(), 26f);
     }
     /** Câmera do alto dentro de uma casca: no tubo acompanha o carro; no globo fica perto do centro e abre o bastante para o carro (na batalha, os dois) caber na tela. */
     private void inside(Car me, float dt) {
@@ -225,7 +231,7 @@ final class RaceGL implements Stage.Extra {
         if (snapTo) { first = false; zoom = zt; camX = tx; camY = ty; camZ = tz; }
         zoom += (zt - zoom) * Math.min(1f, dt * (zt < zoom ? 4f : 1.3f)); float k = Math.min(1f, dt * rate); camX += (tx - camX) * k; camY += (ty - camY) * k; camZ += (tz - camZ) * k;
         float want = me.alive && me.nitroT > 0f && !t.globe ? (me.nitroLvl >= 2 ? .095f : .065f) * Math.min(1f, me.speed() / 40f) : 0f; blur += (want - blur) * Math.min(1f, dt * 5f); s.radial = blur < .004f ? 0f : blur; shake = Math.max(0f, shake - dt * 2.2f);
-        s.iso(camX, camY, camZ, s.H / 34f * zoom * 1.2f, .5f, t.globe ? .46f : .57f, 26f);
+        s.iso(camX, camY, camZ, s.H / 34f * zoom * 1.2f, .5f, topY(), 26f);
     }
     private final float[] q15 = new float[15];
     /** Câmera livre {olho xyz, alvo xyz, fov, posição do alvo na tela ax, ay}; nulo = câmera do jogo. */
@@ -302,10 +308,10 @@ final class RaceGL implements Stage.Extra {
             float[] P = Encaixes.P[c.lo.chassis]; float R = t.globe ? Car.GLOBE_R : Tubo.R, wx = P[Encaixes.WX] * CarGL.K, wy = P[Encaixes.WY] * CarGL.K, h = c.gOn ? (wy * wy + (t.globe ? wx * wx : 0f)) / (2f * R) : 0f;
             U[0] = c.iux; U[1] = c.iuy; U[2] = c.iuz; T[0] = c.ihx; T[1] = c.ihy; T[2] = c.ihz; for (int i = 0; i < 3; i++) O[i] += U[i] * h; cg.ortho(); return;
         }
-        if (c.inLoop && (c.onTL || c.onScrew)) { ride(c, c.onTL ? c.tlB ? 2 : 1 : 0); return; }
+        if (c.inLoop && (c.onTL || c.onScrew)) { ride(c, c.onTL ? c.tlB ? 2 : 1 : 0); steady(q, true); return; }
         if (c.inLoop || c.loopFail || Math.abs(c.ipitch) > .02f) {
             float cp = (float) Math.cos(c.ipitch), sp = (float) Math.sin(c.ipitch), ld = Track.loopLatD(c.ipitch) * t.loopDir, R = Track.LOOP_R, k = 1f / (float) Math.sqrt(R * R + ld * ld), fT = R * cp * k, fN = ld * k;
-            T[0] = cy * fT - sy * fN; T[1] = sy * fT + cy * fN; T[2] = R * sp * k; U[0] = -cy * sp; U[1] = -sy * sp; U[2] = cp; cg.ortho(); return;
+            T[0] = cy * fT - sy * fN; T[1] = sy * fT + cy * fN; T[2] = R * sp * k; U[0] = -cy * sp; U[1] = -sy * sp; U[2] = cp; cg.ortho(); steady(q, true); return;
         }
         float g = ground(c.ix, c.iy, c.idx); boolean over = g < -50f; float low = t.kind == 3 ? t.rampZ[t.wrap(c.idx)] : 0f;
         if (over) g = low; if (t.kind != 3) g = Math.max(0f, g); q.gz = g; q.floor = !over;
@@ -317,7 +323,18 @@ final class RaceGL implements Stage.Extra {
         } else { tp = Math.max(-.62f, Math.min(.5f, c.vz / Math.max(9f, c.speed()) * .8f)); tr = q.rol; k = 3.2f; }   // no ar o nariz segue a trajetória
         if (!q.init || dt <= 0f && q.pit == 0f) { q.init = true; q.pit = tp; q.rol = tr; } else { float m = Math.min(1f, dt * k); q.pit += (tp - q.pit) * m; q.rol += (tr - q.rol) * m; }
         T[0] = cy; T[1] = sy; T[2] = q.pit; U[0] = -cy * q.pit + sy * q.rol; U[1] = -sy * q.pit - cy * q.rol; U[2] = 1f;
-        float l = (float) Math.sqrt(U[0] * U[0] + U[1] * U[1] + U[2] * U[2]); U[0] /= l; U[1] /= l; U[2] /= l; cg.ortho();
+        float l = (float) Math.sqrt(U[0] * U[0] + U[1] * U[1] + U[2] * U[2]); U[0] /= l; U[1] /= l; U[2] /= l; cg.ortho(); steady(q, false);
+    }
+    /** Ao entrar numa fita ou sair dela o nariz passa da direção em que o carro vinha para a nova em alguns quadros, e não de uma vez: o giro em torno do teto que passar de 3 rad/s vira um desvio que some aos poucos. */
+    private void steady(St q, boolean ribbon) {
+        float[] T = cg.T, N = cg.N;
+        if (q.seen != time) {
+            float e = time - q.seen, a = 0f; if (ribbon) q.rode = time;
+            if (e > 0f && e < .1f && time - q.rode < .35f) { a = (float) Math.atan2(q.nx * N[0] + q.ny * N[1] + q.nz * N[2], q.nx * T[0] + q.ny * T[1] + q.nz * T[2]); a = Math.abs(a) > 2f ? 0f : Math.signum(a) * Math.max(0f, Math.abs(a) - 3f * e) * (float) Math.exp(-7f * e); }
+            q.off = a; q.seen = time;
+        }
+        if (q.off != 0f) { float k = (float) Math.cos(q.off), n = (float) Math.sin(q.off); for (int i = 0; i < 3; i++) T[i] = T[i] * k + N[i] * n; cg.ortho(); }
+        q.nx = T[0]; q.ny = T[1]; q.nz = T[2];
     }
 
     /** Pose na fita, tirada da posição desenhada (já suavizada entre passos): as rodas seguem a trajetória da faixa em que o carro está, e não a do centro da pista. */
@@ -326,8 +343,10 @@ final class RaceGL implements Stage.Extra {
         for (int it = 0; it < 4; it++) {
             t.ride(f, s, 0f, f12); float x = c.ix - f12[0], y = c.iy - f12[1], z = c.iz - f12[2], d = Math.max(-4f, Math.min(4f, x * f12[3] + y * f12[4] + z * f12[5])); s += d; u = x * f12[9] + y * f12[10] + z * f12[11]; if (Math.abs(d) < .01f) break;
         }
-        for (int i = 0; i < 3; i++) U[i] = f12[6 + i]; u = Math.max(-12f, Math.min(12f, u * t.halfW / t.rideHalf(f, s)));
-        t.ride(f, s + .5f, u, f12); for (int i = 0; i < 3; i++) T[i] = f12[i]; t.ride(f, s - .5f, u, f12); for (int i = 0; i < 3; i++) T[i] -= f12[i]; cg.ortho();
+        float ax = f12[3], ay = f12[4], az = f12[5]; for (int i = 0; i < 3; i++) U[i] = f12[6 + i]; u = Math.max(-12f, Math.min(12f, u * t.halfW / t.rideHalf(f, s)));
+        t.ride(f, s + .5f, u, f12); for (int i = 0; i < 3; i++) T[i] = f12[i]; t.ride(f, s - .5f, u, f12); for (int i = 0; i < 3; i++) T[i] -= f12[i];
+        if (T[0] * T[0] + T[1] * T[1] + T[2] * T[2] < .04f) { T[0] = ax; T[1] = ay; T[2] = az; }   // logo antes da fita ou logo depois dela (posição desenhada um passo atrás): vale a direção da ponta
+        cg.ortho();
     }
 
     private void car(Car c, float dt) {
