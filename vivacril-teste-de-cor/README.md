@@ -36,7 +36,7 @@ parede mesmo com a mão tremendo** (rastreio de movimento + compensação do atr
 | Versão | Pasta | Como obter | Estado |
 |---|---|---|---|
 | **Android (APK)** | `android/` (Capacitor) | `dist/vivacril-teste-de-cor-v3.0.apk` | compilado e inspecionado aqui |
-| **iPhone (IPA)** | `ios/` (Capacitor + Xcode) | `dist/vivacril-teste-de-cor-3.0-sem-assinatura.ipa` (compilado pela CI "Vivacril Teste de Cor (iOS)") | compilado (Xcode 26.6) e **executado no Simulador do iOS**: autoteste OK (`dist/ios-simulador-autoteste-2.3.jpg`) |
+| **iPhone (IPA)** | `ios/` (Capacitor + Xcode) | `dist/vivacril-teste-de-cor-3.0-sem-assinatura.ipa` (compilado pela CI "Vivacril Teste de Cor (iOS)") | compilado (Xcode 26.6) e **executado no Simulador do iOS**: autoteste OK (`dist/ios-simulador-autoteste-3.0.jpg`) |
 | **PWA (iPhone/Android, sem loja)** | `web/` | hospedar `dist-web/` em HTTPS e "Adicionar à Tela de Início" | testado no Chromium |
 | Android nativo (Kotlin) | `nativo-android/` | `dist/vivacril-teste-de-cor-v1.2.apk` | versão anterior, **não alterada** (ver abaixo) |
 
@@ -81,7 +81,7 @@ Máscara da foto contra anotação humana, 141 interiores do ADE20K (1 em cada 4
 | Qualidade da borda | 74,8% | **76,4%** |
 
 É uma melhora modesta e medida: o modelo é o mesmo, e em fotos difíceis ainda sobra tinta em cortinas ou móveis (use o pincel).
-O tempo das 6 leituras num celular real não foi medido.
+As 6 leituras mais o ajuste levaram 2,7 s no Simulador do iOS da CI e 0,7 s no Chromium daqui; num celular real não foi medido.
 
 ## Tela dividida, tela cheia e divisória
 - **Abre dividido, como antes:** a câmera aparece cortada ao meio — à esquerda a parede **original**, à direita **pintada** —
@@ -277,6 +277,9 @@ com o mesmo resultado (Δ da parede 35,6, fora dela 0,52); a demora da v2.2 não
 (a VM da CI tinha demorado 4,8 s só para iniciar o processo de GPU). A CI também rodou `npm test` (nos jobs do iOS e do
 PWA) e passou. O IPA em `dist/` tem o mesmo conteúdo web do build testado (conferido arquivo a arquivo, mais os dois stubs
 vazios do Capacitor).
+
+Na CI da v3.0 o autoteste passou no Simulador com a leitura em alta definição incluída (2,7 s; parede 15,1% → 16,3% da imagem;
+inferência mediana 270 ms); as telas novas só foram usadas no Chromium, não no iOS.
 
 **Não verificado (precisa de aparelho real):** o **tempo das 6 leituras da foto num celular** e a **fidelidade das cores e do relevo
 contra a parede de verdade**; a **precisão do conta-gotas com câmera e luz reais** (os testes usam fotos e cores
