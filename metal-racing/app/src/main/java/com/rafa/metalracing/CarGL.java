@@ -1,5 +1,6 @@
 package com.rafa.metalracing;
 
+import java.nio.ByteBuffer;
 import java.util.HashMap;
 
 /**
@@ -25,13 +26,88 @@ final class CarGL {
 
     Gfx.Mesh mesh(String n) {
         Gfx.Mesh m = cache.get(n);
-        if (m == null) { m = new Gfx.Mesh(s.fs, n + ".bin"); cache.put(n, m); }
+        if (m == null) { m = n.charAt(0) == 'p' ? stretch(n) : new Gfx.Mesh(s.fs, n + ".bin"); cache.put(n, m); }
         return m;
     }
     boolean has(String n) { return cache.containsKey(n); }
     void put(String n, Gfx.Mesh m) { Gfx.Mesh o = cache.put(n, m); if (o != null && o != m) o.free(); }
     void drop(String n) { Gfx.Mesh m = cache.remove(n); if (m != null) m.free(); }
     static String car(int id, boolean hi) { return (id < 10 ? "v0" : "v") + id + (hi ? "" : "b"); }
+
+    // ------------------------------------------------------------------ pneus do catálogo
+    /** Grupos da malha do veículo: carroceria com os outros aros, aro em destaque (o que a oficina mostra), pneu em destaque e os outros pneus. */
+    private static final int G_RIM = 1, G_TYRE = 2, G_REST = 3;
+    /** Encaixes das rodas: um A_WHEEL por roda {nó, raio, meia largura, raio do aro, pneu de dentro, sinais, sombra} e o apoio do cavalete. */
+    static final int A_WHEEL = 26, A_JACK = 27, DUAL = 1, SHOWN = 2, STEEL = 4;
+    private final HashMap<String, ByteBuffer> raws = new HashMap<>();
+    /** Pneu do tipo t (1..4) em medida padrão; os tipos do catálogo são esticados para cada roda. */
+    static String tyre(int t, boolean hi) { return "t_" + t + (hi ? "" : "b"); }
+    boolean hasRaw(String n) { return raws.containsKey(n); }
+    void raw(String n, ByteBuffer b) { raws.put(n, b); }
+    void dropRaw(boolean hi) { raws.keySet().removeIf(k -> k.endsWith("b") != hi); }
+    /** Na corrida, todos os pneus do veículo em uma malha só; na garagem, um por medida de roda (k = nó da roda). */
+    static String tyres(int id, int t) { return "p" + id + "_" + t + "b"; }
+    private static String tyreOf(int id, int t, int k) { return "p" + id + "_" + t + "_" + k; }
+    /** O veículo id saiu da memória: os pneus feitos para ele saem também. */
+    void forget(int id) { String p = "p" + id + "_"; for (String k : cache.keySet().toArray(new String[0])) if (k.startsWith(p) && !k.endsWith("b")) drop(k); }
+
+    /** Monta a malha p<veículo>_<tipo>b (todas as rodas) ou p<veículo>_<tipo>_<nó> (uma roda) a partir do pneu padrão. */
+    private Gfx.Mesh stretch(String n) {
+        boolean hi = !n.endsWith("b"); String[] q = n.substring(1, hi ? n.length() : n.length() - 1).split("_"); int id = Integer.parseInt(q[0]), t = Integer.parseInt(q[1]), only = hi ? Integer.parseInt(q[2]) : -1;
+        Gfx.Mesh c = mesh(car(id, hi)); String rn = tyre(t, hi); ByteBuffer g = raws.get(rn); if (g == null) raws.put(rn, g = Gfx.readAll(s.fs, rn + ".bin"));
+        float big = .1f; for (int i = 0; i < c.nAnch; i++) if (c.aType[i] == A_WHEEL) big = Math.max(big, Math.max(c.aPar[i * 7 + 1] * 1.25f, Math.abs(c.aPar[i * 7 + 4]) + c.aPar[i * 7 + 2] * 1.3f));
+        Gfx.Builder b = new Gfx.Builder(0f, 0f, 0f, big);
+        for (int i = 0; i < c.nAnch; i++) {
+            int o = i * 7, k = (int) c.aPar[o]; if (c.aType[i] != A_WHEEL || only >= 0 && k != only) continue;
+            float[] P = c.aPar; int f = (int) P[o + 5]; boolean turn = !hi && c.nPar[k * 8 + 1] > 0f;
+            wrap(b, g, P[o + 1], P[o + 2], P[o + 3], !hi && (f & STEEL) != 0 ? P[o + 4] : 0f, hi ? 0 : k, (int) P[o + 6], (f & STEEL) != 0, turn);
+            if (!hi && (f & DUAL) != 0) wrap(b, g, P[o + 1], P[o + 2], P[o + 3], P[o + 4], k, (int) P[o + 6], false, turn);
+        }
+        return b.build();
+    }
+    /** Um pneu padrão (raio 1, meia largura .412, aro .60) na medida da roda. Roda de aço: vira uma cinta com as garras, justa por fora do aro. */
+    private static void wrap(Gfx.Builder b, ByteBuffer g, float r, float hw, float rr, float off, int node, int shade, boolean steel, boolean turn) {
+        int nv = g.getInt(4), ni = g.getInt(8), o = 52 + 36 * g.getInt(12) + 32 * g.getInt(16) + 8 * g.getInt(20), v0 = b.verts; float sc = g.getFloat(24) / 32767f, sy = hw / .412f, d = turn ? -1f : 1f; if (steel) { rr = r * .97f; r *= 1.02f; } final float sr = (r - rr) / .40f;
+        for (int i = 0; i < nv; i++, o += Gfx.STRIDE) {
+            float x = g.getShort(o) * sc, y = g.getShort(o + 2) * sc, z = g.getShort(o + 4) * sc, q = (float) Math.sqrt(x * x + z * z), k = (q <= 1f ? rr + (q - .60f) * sr : r + (q - 1f) * r) / q, nx = g.get(o + 8) / sr, ny = g.get(o + 9) / sy, nz = g.get(o + 10) / sr, l = 1f / (float) Math.sqrt(nx * nx + ny * ny + nz * nz + 1e-9f);
+            int m = g.get(o + 16) & 255; if (steel && m == Kit.TYRE) m = Kit.STEEL;
+            b.vert(d * x * k, d * y * sy + off, z * k, d * nx * l, d * ny * l, nz * l, g.getShort(o + 12) / 256f, g.getShort(o + 14) / 256f, m, node, (g.get(o + 18) & 255) / 255f, g.getShort(o + 6) / 32767f); b.v.put(b.v.position() - 1, (byte) shade);
+        }
+        for (int i = 0; i < ni; i += 3, o += 6) b.tri(v0 + (g.getShort(o) & 65535), v0 + (g.getShort(o + 2) & 65535), v0 + (g.getShort(o + 4) & 65535));
+    }
+    /** Roda em destaque do veículo de malha m (índice do encaixe) ou -1. */
+    static int shownWheel(Gfx.Mesh m) { for (int i = 0; i < m.nAnch; i++) if (m.aType[i] == A_WHEEL && ((int) m.aPar[i * 7 + 5] & SHOWN) != 0) return i; return -1; }
+    /** noWheel = a roda em destaque está fora do veículo (quem chama a desenha com wheel). */
+    boolean noWheel;
+    private static void like(Stage.Item q, Stage.Item t) { q.dirt = t.dirt; q.hgt = t.hgt; q.wear = t.wear; q.soot = t.soot; q.roll = t.roll; q.br = t.br; }
+    private static void sameNodes(Stage.Item q, Stage.Item t) { System.arraycopy(t.node, 0, q.node, 0, t.nNode * 12); q.nNode = t.nNode; }
+    /** Pneus do tipo tp nas rodas do veículo já montado no item t. */
+    private void tyres(Gfx.Mesh m, Stage.Item t, Catalog.Chassis ch, int id, int tp) {
+        boolean steel = false; for (int i = 0; i < m.nAnch; i++) if (m.aType[i] == A_WHEEL && ((int) m.aPar[i * 7 + 5] & STEEL) != 0) steel = true;
+        boolean own = tp == 0 || steel; int end = own ? m.count : m.gStart[G_TYRE];
+        if (noWheel) { t.count = m.gStart[G_RIM]; if (own && m.gCount[G_REST] > 0) { Stage.Item q = item(m, ch, body); like(q, t); sameNodes(q, t); q.first = m.gStart[G_REST]; q.count = m.gCount[G_REST]; } } else if (end != m.count) t.count = end;
+        if (tp == 0) return;
+        if (!hi) { Stage.Item q = item(mesh(tyres(id, tp)), ch, body); like(q, t); sameNodes(q, t); return; }
+        for (int i = 0; i < m.nAnch; i++) if (m.aType[i] == A_WHEEL && !(noWheel && ((int) m.aPar[i * 7 + 5] & SHOWN) != 0)) { System.arraycopy(t.node, (int) m.aPar[i * 7] * 12, tmp, 0, 12); tyreAt(m, i, ch, id, tp, tmp, t); }
+    }
+    /** O pneu da roda do encaixe i, com a matriz at do nó dela; rodas de mesma medida usam a mesma malha. */
+    private void tyreAt(Gfx.Mesh m, int i, Catalog.Chassis ch, int id, int tp, float[] at, Stage.Item look) {
+        int o = i * 7, f = i, k = (int) m.aPar[o]; float[] P = m.aPar; for (int j = 0; j < f; j++) if (m.aType[j] == A_WHEEL && Math.abs(P[j * 7 + 1] - P[o + 1]) < .002f && Math.abs(P[j * 7 + 2] - P[o + 2]) < .004f && Math.abs(P[j * 7 + 3] - P[o + 3]) < .004f && ((int) P[j * 7 + 5] & STEEL) == ((int) P[o + 5] & STEEL)) { f = j; break; }
+        Gfx.Mesh g = mesh(tyreOf(id, tp, (int) P[f * 7])); boolean turn = m.nPar[k * 8 + 1] > 0f; int fl = (int) P[o + 5];
+        for (int c = 0; c < ((fl & DUAL) != 0 ? 2 : 1); c++) {
+            float off = c == 1 || (fl & STEEL) != 0 ? P[o + 4] : 0f, d = turn ? -1f : 1f;
+            for (int r = 0; r < 12; r += 4) { wm[r] = at[r] * d; wm[r + 1] = at[r + 1] * d; wm[r + 2] = at[r + 2]; wm[r + 3] = at[r + 3] + at[r + 1] * off; }
+            Stage.Item q = item(g, ch, wm); if (look != null) like(q, look); else { q.br = 0f; q.dirt = .02f; } node(q, 0, wm);
+        }
+    }
+    /** A roda em destaque solta do veículo: aro e pneu do tipo tp, na matriz at (a do nó da roda, com a escala). */
+    void wheel(Loadout lo, int tp, float[] at) {
+        Gfx.Mesh m = mesh(car(lo.chassis, true)); int i = shownWheel(m); if (i < 0) return; int k = (int) m.aPar[i * 7]; boolean steel = ((int) m.aPar[i * 7 + 5] & STEEL) != 0;
+        Stage.Item t = item(m, lo.ch(), at); t.br = 0f; t.dirt = .03f; t.first = m.gStart[G_RIM]; t.count = m.gCount[G_RIM] + (tp == 0 && !steel ? m.gCount[G_TYRE] : 0); node(t, k, at);
+        if (tp > 0) tyreAt(m, i, lo.ch(), lo.chassis, tp, at, null);
+    }
+    /** Matriz no mundo do nó n do veículo montado por último, sem giro nem esterço. */
+    void rest(Gfx.Mesh m, int n, float[] o) { set(loc, 1f, 0f, 0f, m.nPar[n * 8], 0f, 1f, 0f, m.nPar[n * 8 + 1], 0f, 0f, 1f, m.nPar[n * 8 + 2]); mul(base, loc, o); }
 
     // ------------------------------------------------------------------ capô e motor
     /** Veículos sem capô de abrir, e os que levam o motor à mostra: neles o motor comprado aparece sempre, também na corrida. */
@@ -184,6 +260,7 @@ final class CarGL {
             }
             node(t, n, tmp);
         }
+        if (m.gStart.length == 4) tyres(m, t, ch, id, lo.part[Catalog.TIRES]);
         onLid = 0; Gfx.Mesh c = null; if (hi && lid(id)) hood(c = mesh(cap(id)), ch, t);
         if (engine && bare(id)) { seated(c != null ? c : m, lo.part[Catalog.ENGINE], tmp2); motor(mesh(engine(lo.part[Catalog.ENGINE], hi)), ch, tmp2, false); }
         weapons(lo, ch, P, m); host = body;
