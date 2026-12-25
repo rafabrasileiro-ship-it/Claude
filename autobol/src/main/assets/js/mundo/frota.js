@@ -34,7 +34,7 @@ export const FROTA = [
     ficha: { massa: 640, kw: 33, vmax: 118, marchas: 4, comp: 3.36, larg: 1.36, alt: 1.42, cg: 0.50, cgz: -0.12, rodas: [[0.555, 0.28, 1.00, 0.28], [0.555, 0.28, -0.95, 0.28]], mola: 1.62, amort: 0.42, barra: 0.35, rolagem: 0.22, curso: 0.12, mu: 0.98, deriva: 0.16, volante: 0.66, vao: 0.20, rpmMax: 4800, primeira: 0.28 } },
 ];
 export const carroDaMafia = id => FROTA.find(c => c.id === id) || FROTA[0];
-for (const c of FROTA) c.pronta = prepara(c.ficha);
+for (const c of FROTA) c.pronta = prepara({ ...c.ficha, id: c.id });
 /** Cores comuns nas ruas (o trânsito não usa as cores de luxo). */
 const DE_RUA = ['#7d8a86', '#8b3a2a', '#c9c2ad', '#4c6a7a', '#2f4a3a', '#9a8a5a', '#3a3f46', '#a8a49a', '#6a2a24', '#5a7a86', '#b09a6a', '#1e2227'];
 
