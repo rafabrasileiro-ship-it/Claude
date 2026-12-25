@@ -37,8 +37,8 @@ export class MenusMundo {
   abreMapa(passeio) { this.carta.marcado = null; this.serv.classList.remove('ver'); this.m.querySelectorAll('.sim').forEach(b => b.classList.remove('sim')); this.carta.abre(passeio, this.p); }
   /** Um trabalho escolhido na lista ou no mapa. */
   escolhe(id) {
-    const d = trabalhoDe(id), s = this.serv, $ = q => s.querySelector(q), P = this.p; this.qual = d; this.carta.marcado = d; const o = this.carta.p.pontosT.find(q => q.d === d); this.carta.vai(o.x, o.z); this.m.querySelectorAll('[data-tb]').forEach(b => { const e = b.dataset.tb === id; b.classList.toggle('sim', e); if (e) b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
-    s.style.setProperty('--k', COR_TIPO[d.tipo]); $('.tipo').innerHTML = `${NOME_TIPO[d.tipo]}${medalha(P.feitos[id])}`; $('h3').textContent = d.nome; $('.fala').textContent = d.texto; $('.paga').innerHTML = `${MOEDA}até ${milhar(Math.round(d.paga * VEZES[P.dif] / 5) * 5)}<small>${d.chefe}</small>`; s.classList.add('ver'); const q = document.activeElement; if (this.t.teclado && q && q.dataset.tb) $('.forte').focus({ preventScroll: true });
+    const d = trabalhoDe(id), s = this.serv, $ = q => s.querySelector(q), P = this.p; this.qual = d; this.carta.marcado = d; this.m.querySelectorAll('[data-tb]').forEach(b => { const e = b.dataset.tb === id; b.classList.toggle('sim', e); if (e) b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
+    s.style.setProperty('--k', COR_TIPO[d.tipo]); $('.tipo').innerHTML = `${NOME_TIPO[d.tipo]}${medalha(P.feitos[id])}`; $('h3').textContent = d.nome; $('.fala').textContent = d.texto; $('.paga').innerHTML = `${MOEDA}até ${milhar(Math.round(d.paga * VEZES[P.dif] / 5) * 5)}<small>${d.chefe}</small>`; s.classList.add('ver'); const o = this.carta.p.pontosT.find(q => q.d === d); this.carta.vai(o.x, o.z); const q = document.activeElement; if (this.t.teclado && q && q.dataset.tb) $('.forte').focus({ preventScroll: true });
   }
   /** Fim do trabalho. */
   feito(r, melhor) {

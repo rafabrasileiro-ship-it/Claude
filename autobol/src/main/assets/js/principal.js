@@ -48,7 +48,7 @@ async function entraMundo() {
   if (ocupado || passeio) return; try {
     som.liga(); ocupado = true; jogo.desmonta(); tiraVitrine(); progresso(0.01, 'Carregando a ilha'); carga.classList.remove('sai'); await espera(60);
     const [{ Passeio }, { SomMundo }, { Painel }, { TELAS_MUNDO, MenusMundo }] = await Promise.all([import('./mundo/passeio.js'), import('./mundo/som_mundo.js'), import('./mundo/painel.js'), import('./mundo/menus.js')]);
-    if (!painel) { telas.raiz.insertAdjacentHTML('beforeend', TELAS_MUNDO(voltar, passa, grupo)); telas.escutaGira(); painel = new Painel($('#painel'), { mapa: () => acoes.mmapa(), aceita: () => passeio.aceita() }); painel.prefs = prefs; menusM = telas.extra = new MenusMundo(telas, prefs, { passeio: () => passeio, aponta: (x, z) => { menusM.serv.classList.remove('ver'); menusM.carta.marcado = null; passeio.aponta(x, z); menusM.carta.desenha(); } }); somM = new SomMundo(som); }
+    if (!painel) { telas.raiz.insertAdjacentHTML('beforeend', TELAS_MUNDO(voltar, passa, grupo)); telas.escutaGira(); painel = new Painel($('#painel'), { mapa: () => acoes.mmapa(), aceita: () => passeio.aceita() }); painel.prefs = prefs; menusM = telas.extra = new MenusMundo(telas, prefs, { passeio: () => passeio, aponta: (x, z) => { menusM.serv.classList.remove('ver'); menusM.carta.folga(); menusM.carta.marcado = null; passeio.aponta(x, z); menusM.carta.desenha(); } }); somM = new SomMundo(som); }
     const E = await motor.mundo(prefs.hora, p => progresso(0.03 + p * 0.85)); passeio = new Passeio({ motor, E, camera, ctl, som: somM, prefs, painel }); passeio.aoAcabar = acabouTrabalho; passeio.aoTrocar = f => painel.carro(f);
     passeio.aoGanhar = (n, motivo) => { prefs.moedas += n; prefs.salva(); painel.ganhou(n, motivo); som.carrega(['moedas']).then(() => som.toca('moedas', 0.45, { bus: som.tela })); }; motor.aoMudar = () => passeio && passeio.trocaMalha(); corpo.classList.add('mundo'); ctl.jeito('volante');
     await passeio.carrega(); progresso(0.92); await passeio.veste(prefs.mafia, corDe(prefs.mafia)); progresso(0.96); somM.entra(); passeio.garagem(); telas.abre('mundo'); passeio.quadro(0.001); await motor.aquece(camera.cam); pronto();
@@ -115,7 +115,7 @@ function quadro(agora) {
   motor.desenha(motor.E.cena, camera.cam); motor.mede(dt, passeio ? passeio.estado !== 'dirige' || passeio.pausado : !vitrine && jogo.estado !== 'jogo' || jogo.fundo);
 }
 
-function tamanho() { motor.tela(); camera.tela(innerWidth, innerHeight); ctl.descansa(); if (passeio) { painel.bus.mede(); if (telas.atual === 'mapa') { menusM.carta.mede(); menusM.carta.move(0, 0); } } else hud.mapa && jogo.p && hud.mede(); }
+function tamanho() { motor.tela(); camera.tela(innerWidth, innerHeight); ctl.descansa(); if (passeio) { painel.bus.mede(); if (telas.atual === 'mapa') { menusM.carta.mede(); menusM.carta.zoom(1, menusM.carta.cx, menusM.carta.cy); } } else hud.mapa && jogo.p && hud.mede(); }
 
 function teclaMundo(k) {
   if (!passeio || passeio.estado !== 'dirige' || passeio.pausado) return; if (k === 'Escape' || k === 'KeyP') pausaMundo(); else if (k === 'KeyC') { passeio.trocaCamera(); som.toca('clique', 0.4, { bus: som.tela }); } else if (k === 'KeyL') { passeio.farol = !passeio.farol; ctl.bF.classList.toggle('aceso', passeio.farol); som.toca('encaixe', 0.25, { bus: som.tela, taxa: 1.6 }); } else if (k === 'KeyM') acoes.mmapa(); else if (k === 'KeyR') painel.apaga(() => passeio.volta()); else if (/^(Enter|KeyE|PadA)$/.test(k)) passeio.aceita();

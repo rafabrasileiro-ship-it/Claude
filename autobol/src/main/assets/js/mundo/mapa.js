@@ -43,6 +43,7 @@ export class Bussola {
   }
 }
 
+const POR_TAMANHO = [...LUGARES.filter(l => l.cidade), ...LUGARES.filter(l => !l.cidade)];
 /** A carta aberta na tela inteira. toca(x, z, lugar ou trabalho): o jogador encostou num ponto. */
 export class Carta {
   constructor(tela, toca) {
@@ -52,18 +53,24 @@ export class Carta {
     for (const n of ['pointerup', 'pointercancel']) t.addEventListener(n, e => { const a = this.dedos.get(e.pointerId); this.dedos.delete(e.pointerId); this.pinca = 0; if (a && n === 'pointerup' && this.andou < 9 && !this.dedos.size) this.escolhe(e.clientX, e.clientY); });
     t.addEventListener('wheel', e => { e.preventDefault(); const q = t.getBoundingClientRect(); this.zoom(Math.exp(-e.deltaY * 0.0016), e.clientX - q.left, e.clientY - q.top); }, { passive: false });
   }
-  async abre(p, prefs) { this.p = p; this.prefs = prefs; this.mede(); const c = p.carro; this.minimo = Math.min(this.w, this.h) / LADO * 0.98; this.e = Math.max(this.minimo, Math.min(this.w / 1500, this.h / 1000)); this.x = c.x; this.z = c.z; this.move(0, 0); this.img = await carta(); this.desenha(); }
+  async abre(p, prefs) { this.p = p; this.prefs = prefs; this.mede(); const c = p.carro; this.e = Math.max(this.minimo, Math.min(this.lx / 1500, this.ly / 1000)); this.x = c.x; this.z = c.z; this.move(0, 0, true); this.img = await carta(); this.desenha(); }
   fecha() { this.p = null; }
-  mede() { const q = this.el.getBoundingClientRect(), d = this.d = Math.min(2, devicePixelRatio || 1); this.w = q.width; this.h = q.height; this.el.width = Math.round(q.width * d); this.el.height = Math.round(q.height * d); }
-  move(dx, dz) { this.x = this.prende(this.x + dx, this.w); this.z = this.prende(this.z + dz, this.h); this.pede(); }
-  prende(v, lado) { const f = MEIO - lado / 2 / this.e; return f <= 0 ? 0 : lim(v, -f, f); }
-  zoom(k, cx, cy) { const e0 = this.e, e1 = lim(e0 * k, this.minimo, 1.8), wx = this.x + (cx - this.w / 2) / e0, wz = this.z + (cy - this.h / 2) / e0; this.e = e1; this.x = wx - (cx - this.w / 2) / e1; this.z = wz - (cy - this.h / 2) / e1; this.move(0, 0); }
-  vai(x, z) { this.x = x; this.z = z; this.e = Math.max(this.e, Math.min(this.w, this.h) / 1100); this.move(0, 0); }
+  mede() { const q = this.el.getBoundingClientRect(), d = this.d = Math.min(2, devicePixelRatio || 1); this.w = q.width; this.h = q.height; this.el.width = Math.round(q.width * d); this.el.height = Math.round(q.height * d); const { x, z } = this; this.cx = this.cy = 0; this.folga(); this.x = x; this.z = z; }
+  /** Parte livre da tela: o mapa se centra nela, sem nada escondido atrás do cabeçalho, da lista ou da ficha do trabalho. O desenho não sai do lugar quando ela muda. */
+  folga() {
+    const q = this.el.getBoundingClientRect(), R = s => { const e = this.el.parentElement.querySelector(s), r = e && e.getBoundingClientRect(); return r && r.width ? r : null; }, cab = R('header'), li = R('.lista-t'), f = R('.serv.ver'), y0 = cab ? cab.bottom - q.top : 0; let x1 = this.w, y1 = this.h;
+    if (li) { if (li.width < this.w * 0.7) x1 = li.left - q.left; else y1 = li.top - q.top; } this.minimo = Math.min(x1 / 3270, (y1 - y0) / 2850); if (f) y1 = Math.min(y1, f.top - q.top); const cx = x1 / 2, cy = (y0 + y1) / 2; this.x += (cx - this.cx) / this.e; this.z += (cy - this.cy) / this.e; this.cx = cx; this.cy = cy; this.lx = x1; this.ly = y1 - y0;
+  }
+  move(dx, dz, duro) { this.x = this.prende(this.x, dx, this.lx, duro); this.z = this.prende(this.z, dz, this.ly, duro); this.pede(); }
+  /** Não deixa passar da beira da folha; quem já estava além dela só pode voltar. */
+  prende(v, dv, lado, duro) { const f = Math.max(0, MEIO - lado / 2 / this.e); return lim(v + dv, duro ? -f : Math.min(-f, v), duro ? f : Math.max(f, v)); }
+  zoom(k, cx, cy) { const e0 = this.e, e1 = lim(e0 * k, this.minimo, 1.8), wx = this.x + (cx - this.cx) / e0, wz = this.z + (cy - this.cy) / e0; this.e = e1; this.x = wx - (cx - this.cx) / e1; this.z = wz - (cy - this.cy) / e1; this.move(0, 0, true); }
+  vai(x, z) { this.folga(); this.x = x; this.z = z; this.e = Math.max(this.e, Math.min(this.w, this.h) / 1100); this.move(0, 0, true); }
   pede() { if (!this.vez) { this.vez = true; requestAnimationFrame(() => { this.vez = false; if (this.p) this.desenha(); }); } }
-  tela(x, z) { return [(x - this.x) * this.e + this.w / 2, (z - this.z) * this.e + this.h / 2]; }
+  tela(x, z) { return [(x - this.x) * this.e + this.cx, (z - this.z) * this.e + this.cy]; }
   escolhe(cx, cy) {
     const q = this.el.getBoundingClientRect(), x = cx - q.left, y = cy - q.top; let m = 26, r = null; for (const t of this.icones()) { const d = Math.hypot(t.x - x, t.y - y); if (d < m) { m = d; r = t; } }
-    if (r && !r.d) { const o = this.p.oficina; this.toca(o.x, o.z, null); } else this.toca(this.x + (x - this.w / 2) / this.e, this.z + (y - this.h / 2) / this.e, r && r.d);
+    if (r && !r.d) { const o = this.p.oficina; this.toca(o.x, o.z, null); } else this.toca(this.x + (x - this.cx) / this.e, this.z + (y - this.cy) / this.e, r && r.d);
   }
   get raio() { return lim(11 + (this.e - 0.2) * 9, 11, 17); }
   /** Trabalhos e oficina com o lugar deles na tela. Os que cairiam um em cima do outro se afastam o bastante para os dois aparecerem. */
@@ -73,14 +80,16 @@ export class Carta {
     return l;
   }
   desenha() {
-    const { g, p, w, h, d, e } = this; if (!p || !this.img) return; g.setTransform(d, 0, 0, d, 0, 0); g.fillStyle = '#7fa9ab'; g.fillRect(0, 0, w, h); const [x0, y0] = this.tela(-MEIO, -MEIO), l = LADO * e; g.imageSmoothingQuality = 'high'; g.drawImage(this.img, x0, y0, l, l);
-    g.save(); g.translate(w / 2, h / 2); g.scale(e, e); g.translate(-this.x, -this.z); if (p.alvo) caminho(g, rota(p), 4.5 / e, '#2f7bff'); g.restore();
+    const { g, p, w, h, d, e } = this; if (!p || !this.img) return; g.setTransform(d, 0, 0, d, 0, 0); g.fillStyle = '#4f7f86'; g.fillRect(0, 0, w, h); const [x0, y0] = this.tela(-MEIO, -MEIO), l = LADO * e; g.fillStyle = '#14171c40'; g.fillRect(x0 - 2, y0 + 1, l + 12, l + 12); g.fillStyle = '#f7eed6'; g.fillRect(x0 - 5, y0 - 5, l + 10, l + 10); g.imageSmoothingQuality = 'high'; g.drawImage(this.img, x0, y0, l, l);
+    g.save(); g.translate(this.cx, this.cy); g.scale(e, e); g.translate(-this.x, -this.z); if (p.alvo) caminho(g, rota(p), 4.5 / e, '#2f7bff'); g.restore();
     const tam = lim(13 + (e - 0.2) * 16, 11, 21); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
     const r = this.raio, icones = this.icones();
-    for (const L of LUGARES) {
-      const [x, y] = this.tela(L.x, L.z), f = L.cidade ? tam : tam * 0.80, sabe = this.prefs.lugares.includes(L.id), nome = L.cidade ? L.nome.toUpperCase() : L.nome; g.font = L.cidade ? `700 ${f}px Cinzel` : `700 ${f * 1.12}px 'Barlow Condensed'`; let ny = y - L.r * 0.70 * e - f * 0.6; const meia = g.measureText(nome).width / 2;
-      for (let n = 0; n < 3; n++) { const q = icones.find(i => Math.abs(i.x - x) < meia + r && Math.abs(i.y - ny) < f * 0.55 + r); if (!q) break; ny = q.y - r * 1.05 - f * 0.70; }   // ícone em cima do nome: o nome sobe
-      g.lineWidth = f * 0.32; g.strokeStyle = '#f7eed6ee'; g.strokeText(nome, x, ny); g.fillStyle = sabe ? TINTA : '#7a6a55'; g.fillText(nome, x, ny); if (!L.cidade) disco(g, x, y, 5, sabe ? '#c2392b' : '#b9a98c');
+    // cada nome procura o lugar vazio mais perto do seu (em cima, embaixo, um pouco para os lados); o de um lugar pequeno que não couber só aparece mais de perto
+    const cheio = icones.map(i => ({ x: i.x, y: i.y, a: r, b: r })); { const [x, y] = this.tela(p.carro.x, p.carro.z); cheio.push({ x, y, a: 11, b: 12 }); if (p.alvo && !p.alvo.rota) { const [u, v] = this.tela(p.alvo.x, p.alvo.z); cheio.push({ x: u, y: v - 22, a: 11, b: 14 }); } }
+    for (const L of POR_TAMANHO) {
+      const [x, y] = this.tela(L.x, L.z), f = L.cidade ? tam : tam * 0.80, sabe = this.prefs.lugares.includes(L.id), nome = L.cidade ? L.nome.toUpperCase() : L.nome; g.font = L.cidade ? `700 ${f}px Cinzel` : `700 ${f * 1.12}px 'Barlow Condensed'`; const a = g.measureText(nome).width / 2, b = f * 0.52, R = L.r * 0.70 * e; let melhor = null, custo = L.cidade ? 1e9 : f * 4.5;
+      for (let i = 0; i < 9; i++) for (const s of [-1, 1]) for (const l of [0, -0.45, 0.45, -0.9, 0.9]) { const dy = s < 0 ? -R - f * (0.6 + i * 0.4) : R + f * (0.75 + i * 0.4), c = Math.abs(dy) + (s > 0 ? f * 0.7 : 0) + Math.abs(l) * a * 0.8; if (c >= custo) continue; const u = x + l * a, v = y + dy; if (cheio.some(q => Math.abs(q.x - u) < q.a + a + 2 && Math.abs(q.y - v) < q.b + b)) continue; custo = c; melhor = [u, v]; }
+      if (!melhor && L.cidade) melhor = [x, y - R - f * 0.6]; if (melhor) { const [u, v] = melhor; cheio.push({ x: u, y: v, a, b }); g.lineWidth = f * 0.32; g.strokeStyle = '#f7eed6ee'; g.strokeText(nome, u, v); g.fillStyle = sabe ? TINTA : '#7a6a55'; g.fillText(nome, u, v); } if (!L.cidade) disco(g, x, y, 5, sabe ? '#c2392b' : '#b9a98c');
     }
     for (const { x, y, d: t } of icones) { if (!t) { sinal(g, 'oficina', x, y, r * 0.95, COR_TIPO.oficina, TINTA); continue; } const s = this.marcado === t; if (s) disco(g, x, y, r * 1.42, '#ffffff'); sinal(g, t.tipo, x, y, s ? r * 1.18 : r, COR_TIPO[t.tipo], claro(COR_TIPO[t.tipo])); const f = this.prefs.feitos[t.id]; if (f) disco(g, x + r * 0.8, y - r * 0.8, r * 0.46, ['', '#c57b41', '#d5dae0', '#ffc81a'][f]); }
     if (p.alvo && !p.alvo.rota) { const [x, y] = this.tela(p.alvo.x, p.alvo.z); g.beginPath(); g.moveTo(x, y); g.lineTo(x - 9, y - 20); g.arc(x, y - 24, 10, Math.PI * 0.86, Math.PI * 0.14); g.closePath(); g.fillStyle = '#2f7bff'; g.fill(); g.lineWidth = 2.5; g.strokeStyle = '#fff'; g.stroke(); disco(g, x, y - 24, 4.5, '#fff', '#fff'); }

@@ -125,7 +125,7 @@ export class Jogo {
 
   comecaReplay() {
     if (this.prefs.replay === false) { this.volta(); return; }
-    this.muda('replay'); const g = this.g; this.rk = Math.max(g.k - g.max + 2, this.kGol - 165, 1); this.rIni = this.rk; this.rFim = Math.min(this.kGol + 26, g.k - 1); this.camera.corta(); this.camera.lr = 0; this.camera.dentro = false; this.camera.golX = this.g.evs.findLast(q => q.e.tipo === 'gol')?.e.x || 1;
+    this.muda('replay'); const g = this.g; this.rk = Math.max(g.k - g.max + 2, this.kGol - 165, 1); this.rIni = this.rk; this.rFim = Math.min(this.kGol + 26, g.k - 1); this.camera.corta(); this.camera.lr = 0; this.camera.dentro = false; this.camera.golX = this.g.evs.filter(q => q.e.tipo === 'gol').pop()?.e.x || 1;
     this.hud.limpa(); document.body.classList.add('replay'); this.vista.marcas.ult.clear();
   }
 
