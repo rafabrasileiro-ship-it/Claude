@@ -8,6 +8,8 @@ código de sala).
 > Precisa do Android 7.0 ou mais novo. São dois arquivos: o jogo (cerca de 33 MB) e o pacote de dados, com cenários e músicas (cerca de 68 MB).
 
 ## Como instalar
+Em `dist/` fica só a versão atual; cada versão nova apaga a anterior.
+
 1. Pegue os **dois** arquivos em `metal-racing/dist/`: `metal-racing-vN.apk` (o jogo) e o `metal-racing-dados-vM.apk`
    mais recente (cenários, objetos, efeitos e músicas). Os dois precisam vir do mesmo lugar, porque a assinatura tem de ser a mesma.
 2. No celular, abra cada um e permita instalar de fontes desconhecidas. O pacote de dados não cria ícone.

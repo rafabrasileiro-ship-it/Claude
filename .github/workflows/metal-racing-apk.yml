@@ -46,6 +46,9 @@ jobs:
           D=$(grep '^version=' dados/version.properties | cut -d= -f2)
           cp app/build/outputs/apk/release/*.apk dist/metal-racing-v$V.apk
           cp dados/build/outputs/apk/release/*.apk dist/metal-racing-dados-v$D.apk
+          # em dist/ fica só a versão atual (as anteriores continuam no histórico do git)
+          find dist -name 'metal-racing-v*.apk' ! -name "metal-racing-v$V.apk" -delete
+          find dist -name 'metal-racing-dados-v*.apk' ! -name "metal-racing-dados-v$D.apk" -delete
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f dist/
