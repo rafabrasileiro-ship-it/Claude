@@ -1,6 +1,6 @@
 # Créditos
 
-O código, os carros, os goleiros, os estádios e as placas foram feitos para este jogo. O restante vem destas fontes, todas livres para usar.
+O código, os carros, os motores, as peças, os goleiros, os estádios e as placas foram feitos para este jogo. O restante vem destas fontes, todas livres para usar.
 
 ## Sons
 
@@ -20,6 +20,7 @@ Gravações em domínio público (CC0), cortadas e misturadas por `arte/sons.py`
 | 1486 Air leak, 1807 e 1808 Explosion #1 e #2, 1049 Gas fog horn #2, 0155 Whistling of the Wind #2, 1771 e 1776 Falling sheet steel bars, 1796, 1801 e 1798 Whoosh #4, #8 e #10 | Joseph SARDIN |
 | 0964 Impact wrench #1, 1483 Gong strong #1, 1827 Pneumatic horn simple #1, 2402 Drum Roll 1 L, 2338 e 2339 Bass tom, 2311 Cymbale 16" #1 | Joseph SARDIN |
 | 3061 Industrial switch #1, 1506 Seat belt in, 0971 e 0655 Car door, 1284 Bike on gravel #1 | Joseph SARDIN |
+| 0119 Car hood (Closing), 1512 Car trunk #1, 0965 Impact wrench #2, 1133 Manual chain hoist, mounted, 0872 Car: Difficult Start, 0193 e 0194 Coins #1 e #2 | Joseph SARDIN |
 
 **[OpenGameArt](https://opengameart.org)**
 

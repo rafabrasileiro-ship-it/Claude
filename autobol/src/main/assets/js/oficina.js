@@ -14,7 +14,7 @@ export const TELA_OFICINA = (voltar, passa) => `
         <div class="abas" role="group" aria-label="Peças">${PECAS.map((p, i) => `<button type="button" data-peca="${i}"><b>${p.nome}</b><span class="pontos"></span></button>`).join('')}</div>
         <div class="oferta"><img alt="" width="480" height="360"><div><p class="grau"></p><h4></h4><dl class="notas"><div><dt></dt><dd><i></i><u></u><s></s></dd></div></dl></div></div>
         <button type="button" class="b forte" data-a="instala"></button></div>
-      <p class="pronta" role="status"><b></b><span></span></p><p class="pula">Toque para pular</p></section>`;
+      <p class="pronta" role="status"><b></b><span></span></p><p class="saltar">Toque para pular</p></section>`;
 
 export class Oficina {
   /** toca(nome, volume, opções): som de tela. */

@@ -93,7 +93,8 @@ ${TELA_OFICINA(voltar, passa)}
   navega(k) {
     if (!this.atual) return false; if (this.q('.oficina.cena')) { this.ac.pulaCena(); return true; } const D = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], PadCima: [0, -1], PadBaixo: [0, 1], PadEsq: [-1, 0], PadDir: [1, 0] }[k]; this.teclado = true;
     if (k === 'Escape' || k === 'PadB') { if (this.atual === 'pausa') this.ac.continua(); else if (this.atual !== 'titulo' && this.atual !== 'resultado') this.volta(); return true; } if (k === 'PadA') { const f = document.activeElement; if (f && f.click && f !== document.body) f.click(); return true; } if (!D) return false;
-    if (this.atual === 'garagem' && D[0] && !document.activeElement.closest('.par')) { this.clica({ target: this.q(`[data-a="${D[0] < 0 ? 'antes' : 'depois'}"]`) }); return true; }
+    // garagem: para os lados sempre troca o carro; para cima e para baixo anda entre Voltar, Escolher e Oficina
+    if (this.atual === 'garagem') { if (D[0]) this.clica({ target: this.q(`[data-a="${D[0] < 0 ? 'antes' : 'depois'}"]`) }); else { const l = ['volta', 'escolheu', 'melhora'].map(a => this.q(`[data-t="garagem"] [data-a="${a}"]`)), i = l.indexOf(document.activeElement); l[i < 0 ? 1 : Math.max(0, Math.min(2, i + D[1]))].focus(); } return true; }
     const T = this.q(`[data-t="${this.atual}"]`), bs = [...T.querySelectorAll('button')].filter(b => b.offsetParent && !b.closest('[aria-hidden]')), a = document.activeElement; if (!bs.includes(a)) { (T.querySelector('.forte') || bs[0]).focus(); return true; }
     const c = e => { const q = e.getBoundingClientRect(); return [q.x + q.width / 2, q.y + q.height / 2]; }, [ax, ay] = c(a); let m = null, mv = 1e9;
     for (const b of bs) { if (b === a) continue; const [x, y] = c(b), f = (x - ax) * D[0] + (y - ay) * D[1], l = Math.abs((x - ax) * D[1]) + Math.abs((y - ay) * D[0]); if (f > 4 && f + l * 2.2 < mv) { mv = f + l * 2.2; m = b; } } if (m) m.focus(); return true;
