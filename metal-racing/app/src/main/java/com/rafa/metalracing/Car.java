@@ -75,6 +75,7 @@ final class Car {
     // pista
     final Track.Proj pr = new Track.Proj();
     int idx = 0; float lastF; float progress; int lap; boolean finished; float finishTime; int place, grid;   // grid: lugar na largada (0 = primeiro), desempata a posição
+    int gate; float counted, gx = Float.NaN, gy;   // contagem de voltas: pontos de passagem vencidos desde a largada, posição conferida na volta (amostras) e onde o carro estava na última conferência
     int lastSafe;
     float lateralSlip; int gunAlt;
     int surface;

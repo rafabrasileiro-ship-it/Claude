@@ -92,6 +92,12 @@ final class Track {
     final int[] pkType, pkIdx;
     final float[] pkOff;
 
+    /**
+     * Pontos de passagem da contagem de voltas: largada, 1/4, meio e 3/4 do circuito, sempre fora do looping, do parafuso e dos vãos.
+     * null = pista sem essa conferência (dois níveis, globo e tubo).
+     */
+    int[] gates;
+
     static final class Proj { int idx; float idxF, d; }
 
     Track(int planet, int race) { this(planet, race, false); }
@@ -233,6 +239,14 @@ final class Track {
             for (int tries = 0; tries < 30 && (zone[idx % n] == GAP || zone[idx % n] == RAMP || zone[(idx + 4) % n] == GAP || reserved[idx % n]); tries++) idx += 5;
             pkIdx[i] = idx % n;
             pkOff[i] = (i % 3 - 1) * 5f;
+        }
+        if (kind == 0 || kind == 1 || kind == 4) {
+            gates = new int[4];
+            for (int j = 1; j < 4; j++) {
+                int at = j * n / 4;
+                for (int k = 0; k < n / 4; k++) { int a = wrap(at + (k % 2 == 0 ? k / 2 : -(k / 2 + 1))); if (!inLoopZone(a) && zone[a] != GAP) { at = a; break; } }
+                gates[j] = at;
+            }
         }
     }
 

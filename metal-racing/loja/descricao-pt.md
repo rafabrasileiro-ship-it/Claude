@@ -38,4 +38,4 @@ Botões, joystick ou inclinação do aparelho. Posição e tamanho dos controles
 Sem anúncios e sem compras.
 
 **Novidades desta versão (até 500 caracteres):**
-O motor agora fica instalado no sentido do comprimento, com a ventoinha para a frente, e todos os seis motores têm ventoinha.
+Contagem de voltas corrigida: a volta só vale quando o carro passa por todo o circuito. Retardatários arremessados para fora da pista não ganham mais voltas nem posições.

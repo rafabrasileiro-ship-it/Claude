@@ -40,4 +40,4 @@ No ads and no purchases.
 (The game text is in Brazilian Portuguese.)
 
 **What's new (up to 500 characters):**
-Engines now sit lengthwise with the fan facing forward, and all six engines have a fan.
+Lap counting fixed: a lap only counts once the car has covered the whole circuit. Lapped cars thrown off the track no longer gain laps or positions.

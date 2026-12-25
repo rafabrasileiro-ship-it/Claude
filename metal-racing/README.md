@@ -130,6 +130,12 @@ próximo ponto decide. Caixas de munição e de conserto ficam na parede. Vitór
 | `loja/` (fora do APK) | textos, ícone, imagens e guia para publicar na Play Store |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v119
+- **Contagem de voltas e colocação corrigidas**: um carro arremessado para longe da pista podia ganhar uma volta ao renascer. Era assim que uma retardatária passava à sua frente e chegava em 1º.
+- A volta agora só conta quando o carro passa, em ordem, por quatro pontos do circuito. Voo, pancada, explosão, renascimento ou atraso de rede não dão nem tiram volta.
+- Dois carros que cruzam a linha quase juntos são classificados por quem cruzou primeiro de fato.
+- O pacote de dados não mudou: basta atualizar o jogo.
+
 ### v118
 - **Motor no sentido do comprimento**: em todos os carros com capô, o motor agora fica instalado ao longo do veículo, com as polias e a ventoinha para a frente, inclusive nos de motor traseiro.
 - V8 Turbo, V10, V12 e V16 ganharam ventoinha, como o V6 e o V8 Aspirado.

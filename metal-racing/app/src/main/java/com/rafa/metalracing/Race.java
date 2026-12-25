@@ -100,6 +100,7 @@ final class Race {
         c.idx = idx;
         track.project(c.x, c.y, idx, c.pr);
         c.lastF = c.pr.idxF; c.progress = -(float) (4 + Math.round(row * 4.5f)) ; c.lastSafe = idx;
+        c.gate = -1; c.counted = c.lastF; c.gx = Float.NaN;   // atrás da linha de largada: o próximo ponto de passagem é a própria linha
         c.invuln = 0;
         return c;
     }
@@ -282,6 +283,10 @@ final class Race {
         if (c.fell && c.fallOut) {   // queda para fora da pista: centro da pista no ponto onde explodiu (se esse ponto não for vão/rampa/looping, senão o último trecho seguro)
             int fi = track.wrap(c.fallIdx), zz = track.zoneAt(fi);
             i = (zz == Track.GAP || zz == Track.RAMP || track.inLoopZone(fi)) ? c.lastSafe : fi;
+        }
+        if (track.gates != null) {   // o renascimento nunca leva o carro para outra parte do circuito: fica perto de onde a contagem de voltas o tem
+            float a = lapDelta(i, c.counted);
+            if (a > 80f || a < -track.n / 4f) i = (int) c.counted;
         }
         i = track.safeRespawn(i);   // nunca recomeça dentro de um vão (nem logo antes dele, sem espaço para ganhar velocidade)
         c.fallOut = false; c.overWall = false;
@@ -582,9 +587,41 @@ final class Race {
         if (c.remote && net != null) net.pickup(c, t);
     }
 
+    /** Distância de b até a ao longo do circuito, em amostras, pelo caminho mais curto (negativa = a está atrás de b). */
+    private float lapDelta(float a, float b) { float d = a - b, n = track.n; while (d > n / 2f) d -= n; while (d < -n / 2f) d += n; return d; }
+
+    /** +1 ou -1 se o carro cruzou de verdade, desde a última conferência, a linha do ponto i para a frente ou para trás. */
+    private int crossed(Car c, int i) {
+        if (Float.isNaN(c.gx) || Math.abs(lapDelta(c.lastF, i)) > 30f) return 0;   // (longe desse ponto no circuito: é outro trecho que passa por perto)
+        float ax = c.gx - track.px[i], ay = c.gy - track.py[i], bx = c.x - track.px[i], by = c.y - track.py[i];
+        float a0 = ax * track.tx[i] + ay * track.ty[i], a1 = bx * track.tx[i] + by * track.ty[i];
+        if ((a0 < 0f) == (a1 < 0f) || Math.abs(a1 - a0) > 30f || Math.abs(bx * track.nx[i] + by * track.ny[i]) > track.halfW + 8f) return 0;   // (salto de mais de 30 m é renascimento ou rede, não travessia)
+        return a1 < 0f ? -1 : 1;
+    }
+
+    /**
+     * Contagem de voltas por pontos de passagem. A posição calculada sobre a pista só ordena os carros dentro de um trecho; a volta só anda quando o
+     * carro passa, em ordem, pelos quatro pontos do circuito (track.gates): cruzando a linha do ponto ou já rodando na pista logo depois dele.
+     * Uma conta que se perca (voo para fora da pista, pancada, renascimento, atraso de rede) não tem como dar nem tirar uma volta.
+     */
+    private void lapGate(Car c) {
+        final int[] g = track.gates; final int n = track.n; final float far = c.remote ? n / 3f : n / 5f;   // carro de outro aparelho pode saltar por atraso da rede
+        int cur = Math.floorMod(c.gate, 4), next = (cur + 1) % 4, cross = c.inLoop ? 0 : crossed(c, g[next]) > 0 ? 1 : crossed(c, g[cur]) < 0 ? -1 : 0;
+        final int at = track.wrap(Math.round(c.lastF)); float rx = c.x - track.px[at], ry = c.y - track.py[at], reach = track.halfW + 4f;
+        boolean road = !c.inLoop && (c.remote || c.grounded) && rx * rx + ry * ry <= reach * reach;   // só vale se o carro está de fato nesse ponto da pista
+        float ahead = lapDelta(c.lastF, g[next]), behind = lapDelta(c.lastF, g[cur]);
+        if (cross > 0 || cross == 0 && road && ahead > .5f && ahead <= far) c.gate++;
+        else if (cross < 0 || road && behind < -.5f && behind >= -far) c.gate--;
+        cur = Math.floorMod(c.gate, 4);
+        float len = (cur == 3 ? n : g[cur + 1]) - g[cur], off = Math.max(0f, Math.min(len - .01f, lapDelta(c.lastF, g[cur])));
+        c.counted = g[cur] + off; c.progress = Math.floorDiv(c.gate, 4) * n + c.counted;
+        c.gx = c.x; c.gy = c.y;
+    }
+
     private void stepProgress(float dt) {
         int n = track.n;
         for (int i_c = 0; i_c < cars.size(); i_c++) { Car c = cars.get(i_c);
+            if (track.gates != null && c.alive) lapGate(c);
             int lapNow = Math.max(0, (int) Math.floor(c.progress / n));
             if (lapNow > c.lap && !c.finished) {
                 c.lap = lapNow;
@@ -599,7 +636,9 @@ final class Race {
                 }
             }
             if (!c.finished && c.progress >= laps * n) {
-                c.finished = true; c.finishTime = time; finishOrder.add(c);
+                c.finished = true; finishOrder.add(c);
+                // instante exato da travessia: dois carros que cruzam a linha no mesmo passo não empatam
+                c.finishTime = time - Math.min(dt, (c.progress - laps * n) * Track.SPACING / Math.max(5f, c.speed()));
                 say(7, finishOrder.size() == 2 ? c.name + " finishes second!" : finishOrder.size() == 3 ? c.name + " takes third!" : c.name + " takes the checkered flag!");
             }
         }
