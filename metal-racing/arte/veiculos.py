@@ -6,6 +6,7 @@ from pesados import *
 from caminhoes import *
 from especiais import *
 from recuperados import *
+from gangster import gangster
 OUT = sys.argv[1] + '/'
 
 def c11(M): k, c, dz = hatch(M); stripes(M, [k], 0, .26, [(.86, 1.66)]); stripes(M, [c], 0, .26, [(-1.25, .02)])
@@ -37,13 +38,14 @@ def c06(M): avalanche(M)
 def c19(M): jacare(M)
 def c27(M): guarani(M)
 def c28(M): tatra(M)
+def c29(M): gangster(M)
 
 def c26(M): baron(M)
 def c24(M): trike(M)
 def c10(M): havoc(M)
 def c18(M): f14(M)
 
-CARS = {26: ('Steam Baron', c26), 24: ('Ratrod Trike', c24), 10: ('Havoc X-1', c10), 18: ('Jet F-14', c18), 4: ('Brutus 6x6', c04), 9: ('Sandcrawler', c09), 6: ('Avalanche', c06), 19: ('Jacaré', c19), 27: ('Guarani 6x6', c27), 28: ('Tatra 8x8', c28), 20: ('Sahara Hunter', c20), 25: ('Penetrator', c25), 23: ('Thunder Titan', c23), 21: ('Rustbucket', c21), 22: ('Hauler 4x4', c22), 0: ('Scrapper', c00), 1: ('Dirt Devil', c01), 7: ('Swamp Rat', c07), 11: ('Pocket Rocket', c11), 12: ('Street GTI', c12), 13: ('Turbo Hornet', c13), 5: ('Frostbite', c05), 14: ('Road Sentinel', c14), 15: ('Highway Patrol', c15), 2: ('Marauder', c02), 16: ('Maverick', c16), 17: ('Opala', c17), 3: ('Vulcan Interceptor', c03), 8: ('Dune Wraith', c08)}
+CARS = {26: ('Steam Baron', c26), 24: ('Ratrod Trike', c24), 10: ('Havoc X-1', c10), 18: ('Jet F-14', c18), 4: ('Brutus 6x6', c04), 9: ('Sandcrawler', c09), 6: ('Avalanche', c06), 19: ('Jacaré', c19), 27: ('Guarani 6x6', c27), 28: ('Tatra 8x8', c28), 20: ('Sahara Hunter', c20), 25: ('Penetrator', c25), 23: ('Thunder Titan', c23), 21: ('Rustbucket', c21), 22: ('Hauler 4x4', c22), 0: ('Scrapper', c00), 1: ('Dirt Devil', c01), 7: ('Swamp Rat', c07), 11: ('Pocket Rocket', c11), 12: ('Street GTI', c12), 13: ('Turbo Hornet', c13), 5: ('Frostbite', c05), 14: ('Road Sentinel', c14), 15: ('Highway Patrol', c15), 2: ('Marauder', c02), 16: ('Maverick', c16), 17: ('Opala', c17), 3: ('Vulcan Interceptor', c03), 8: ('Dune Wraith', c08), 29: ('Bootlegger', c29)}
 # ---------------------------------------------------------------- encaixes: g = metralhadora central (x[, z]), G = par (x, y[, z]), h = arma pesada (x[, z]), r = traseira (x, z),
 # n = nitro (x, y, z, comprimento), j = jatos de salto ((x1, x2), y, z), w = aerofólio (x, z, largura). Sem z: apoia na peça mais alta naquele ponto.
 def sil(x, y, z, k=1., d=.42): return dict(n=(x, y, z, k), j=((x - d, x + d), y, z))
@@ -77,6 +79,7 @@ MT = {
  24: dict(g=(1.02, 1.60), G=(1.20, .34, 1.40), h=(-1.04,), r=(-1.78, .78), n=(.22, .47, .66, .62), j=((.08, .40), .47, .60)),
  10: dict(g=(1.66,), G=(1.62, .30), h=(-1.40,), r=(-2.72, .98), **sil(-.10, 1.02, .92, .80, .34)),
  18: dict(g=(.10, 1.545), G=(.10, 1.33, 1.545), h=(.44, .905), r=(-3.34, 1.16), n=(-.98, 1.09, 1.29, .90), j=((-1.0, 1.02), .62, .96)),
+ 29: dict(g=(1.15,), G=(1.15, .27), h=(-.55,), r=(-2.20, .52), **sil(.02, .90, .50, .90, .36)),
 }
 
 def encaixes(M, i):

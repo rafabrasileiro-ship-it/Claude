@@ -12,7 +12,7 @@ def ler(n):
     for _ in range(na): t = struct.unpack_from('<I7f', b, o); o += 32; an.append(t)
     return box, nodes, an
 L = []
-for i in range(29):
+for i in range(30):
     box, nodes, an = ler('v%02d.bin' % i); g = lambda t: [a[1:] for a in an if a[0] == t]
     f, d, h, r = g(1)[0], g(11)[0], g(2)[0], g(3)[0]; h2 = (g(12) or [h])[0]; ex = [e for e in g(5)]; e = max(ex, key=lambda e: abs(e[1])) if ex else (box[0], .4, .4, -1, 0, 0, 1)
     ax = [n for n in nodes if n[0] == 1]; rear = min(ax, key=lambda n: n[1]) if ax else (1, box[0] * .7, .8, .3, .4, 0, 0, 0, 0)

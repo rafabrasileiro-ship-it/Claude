@@ -33,7 +33,7 @@ def tyre(M, r, w, rr, seg=30, tread='rua', mat='tyre', bulge=.035):
 def rim(M, r, w, style, mat='steel', seg=28, out=0.):
     """Aro de raio r e largura w; face para +y."""
     h = w / 2; lip = min(.03, r * .09)
-    dish = {'esporte': .05, 'aco': .10, 'classico': .07, 'cal': .03, 'cruz': .09, 'caminhao': .16, 'mil': .10, 'cinco': .05, 'beadlock': .10, 'disco': .02, 'jato': .02, 'raiado': .05}[style] * (r / .25)
+    dish = {'esporte': .05, 'aco': .10, 'classico': .07, 'cal': .03, 'cruz': .09, 'caminhao': .16, 'mil': .10, 'cinco': .05, 'beadlock': .10, 'disco': .02, 'jato': .02, 'raiado': .05, 'anos30': .06}[style] * (r / .25)
     fy = h * .80 - dish; yb = min(-h * .55, fy - .035); mb = 'gasket' if style in ('esporte', 'cinco', 'classico', 'cruz') else mat
     # borda e tambor
     M.lathe([(h * .78, r * 1.03), (h * .84, r * .985), (h * .80, r * .93), (h * .62, r * .895), (min(fy, h * .5) - .03, r * .86), (yb, r * .86)], (0, 0, 0), AX, mat, seg, ang=35, wear=.5, mats=[mat, mat, mat, mat, 'iron'])
@@ -75,20 +75,32 @@ def rim(M, r, w, style, mat='steel', seg=28, out=0.):
     elif style == 'cal':       # calota lisa cromada (clássicos)
         M.lathe([(fy - .025, r * .89), (fy - .01, r * .84), (fy + .02, r * .70), (fy + .012, r * .60), (fy + .035, r * .52), (fy + .06, r * .30), (fy + .066, .001)], (0, 0, 0), AX, 'chrome', seg, ang=35, wear=0)
         for i in range(14): a = 2 * pi * i / 14; M.box((math.cos(a) * r * .72, fy + .012, math.sin(a) * r * .72), (.05 * r / .25, .012, .012), 'gasket', 0, r=(0, -a, 0))
+    elif style == 'anos30':    # roda de aço pintada, friso cromado e calota abaulada (carros dos anos 30)
+        M.lathe([(fy - .02, r * .89), (fy + .004, r * .82), (fy + .010, r * .50)], (0, 0, 0), AX, mat, seg, ang=35, wear=.2)
+        M.lathe([(fy - .004, r * .76), (fy + .022, r * .72), (fy + .022, r * .68), (fy - .004, r * .64)], (0, 0, 0), AX, 'chrome', seg, ang=35, wear=0)
+        M.lathe([(fy - .004, r * .52), (fy + .030, r * .47), (fy + .052, r * .34), (fy + .068, r * .16), (fy + .070, .001)], (0, 0, 0), AX, 'chrome', seg, ang=45, wear=0)
     elif style in ('disco', 'jato'):
         M.lathe([(fy, r * .86), (fy + .012, r * .5), (fy + .03, r * .3), (fy + .034, .001)], (0, 0, 0), AX, mat, seg, ang=35)
     elif style == 'raiado':
         M.lathe([(-.02, r * .86), (-.02, .001)], (0, 0, 0), AX, 'gasket', 20, ang=30); hub(fy, r * .2, 'chrome')
         for i in range(20): a = 2 * pi * i / 20; M.cyl((math.cos(a) * r * .15, fy, math.sin(a) * r * .15), (math.cos(a) * r * .9, fy - .01, math.sin(a) * r * .9), .008, 'chrome', seg=4, cap=(0, 0))
 
-def wheel(M, x, y, z, r, w, style='esporte', tread='rua', rr=None, steer=False, mrim='steel', seg=30, dual=False, well=1.0, k=1.0, spin=1):
+def faixa_branca(M, r, w, rr, seg=30):
+    """Banda lateral branca dos dois flancos, um pouco à frente do pneu. Os triângulos dela encostam no raio do aro, então o separa.py a
+    deixa junto do aro: continua no lugar quando o jogador troca o tipo de pneu."""
+    y = w / 2 + .012; r0 = rr * 1.035; r1 = rr + (r - rr) * .58
+    M.lathe([(y - .02, r1 + .007), (y, r1), (y, r0), (y - .02, r0 - .004)], (0, 0, 0), AX, 'white', seg, ang=30, wear=0)
+    M.lathe([(.02 - y, r0 - .004), (-y, r0), (-y, r1), (.02 - y, r1 + .007)], (0, 0, 0), AX, 'white', seg, ang=30, wear=0)
+
+def wheel(M, x, y, z, r, w, style='esporte', tread='rua', rr=None, steer=False, mrim='steel', seg=30, dual=False, well=1.0, k=1.0, spin=1, faixa=False):
     """Par de rodas (direita e esquerda) no eixo x. y = centro da roda. Cada roda é um nó próprio."""
     rr = r * .64 if rr is None else rr
     for sg in (1, -1):
         with M.node(1, x, sg * y, z, r, 1 if steer else 0, sg, spin, k):
             o = M.free; M.free = int(well * 255)
             with M.at(x, sg * y, z, 0, 0, 0 if sg > 0 else pi):
-                tyre(M, r, w, rr, seg, tread); rim(M, rr, w * .96, style, mrim, seg)
+                tyre(M, r, w, rr, seg, tread, bulge=.012 if faixa else .035); rim(M, rr, w * .96, style, mrim, seg)
+                if faixa: faixa_branca(M, r, w, rr, seg)
                 if dual:
                     with M.at(0, -w * 1.12, 0): tyre(M, r, w, rr, max(18, seg - 8), tread if tread == 'rua' else 'liso'); M.lathe([(-w * .36, .001), (-w * .36, rr * .90), (-w * .43, rr * 1.03), (w * .43, rr * 1.03), (w * .36, rr * .90), (w * .36, .001)], (0, 0, 0), AX, 'iron', 16, ang=35, wear=0)      # pneu de dentro com o seu aro
             M.free = o

@@ -28,6 +28,7 @@ final class CarArt {
 
     private static final float[][] GH_HATCH = {{-0.50f, 0.20f}, {-0.43f, 0.60f}, {-0.03f, 0.60f}, {0.14f, 0f}};
     private static final float[][] GH_SEDAN = {{-0.29f, 0f}, {-0.17f, 0.58f}, {0.03f, 0.58f}, {0.20f, 0f}};
+    private static final float[][] GH_GANGSTER = {{-0.40f, 0f}, {-0.36f, 0.72f}, {0.06f, 0.72f}, {0.10f, 0f}};
     private static final float[][] GH_PICKUP = {{-0.07f, 0.62f}, {0.14f, 0.62f}, {0.28f, 0f}};
     private static final float[][] GH_SUV = {{-0.50f, 0.52f}, {-0.45f, 0.72f}, {0.02f, 0.72f}, {0.21f, 0f}};
     private static final float[][] GH_MUSCLE = {{-0.42f, 0.08f}, {-0.20f, 0.50f}, {-0.04f, 0.50f}, {0.07f, 0f}};
@@ -48,6 +49,7 @@ final class CarArt {
         switch (ch.shape) {
             case Catalog.SH_HATCH:  set(sp, 3.9f, 2.05f, 0.62f, 0.14f, 0.82f, GH_HATCH); break;
             case Catalog.SH_SEDAN:  set(sp, 4.9f, 2.10f, 0.66f, 0.20f, 0.86f, GH_SEDAN); break;
+            case Catalog.SH_GANGSTER: set(sp, 4.6f, 2.0f, 0.62f, 0.06f, 0.82f, GH_GANGSTER); sp.wheelR = 1.15f; sp.wheelW = 0.42f; sp.ride = 0.55f; break;
             case Catalog.SH_OPALA:  set(sp, 5.1f, 2.0f, 0.62f, 0.12f, 0.80f, GH_OPALA); break;
             case Catalog.SH_MAVERICK: set(sp, 4.6f, 1.95f, 0.60f, 0.10f, 0.78f, GH_MAVERICK); break;
             case Catalog.SH_PICKUP: set(sp, 5.3f, 2.25f, 0.80f, 0.28f, 0.88f, GH_PICKUP); sp.bed = true; sp.bedEnd = -0.08f; sp.axles = new float[]{-0.32f, 0.31f}; break;

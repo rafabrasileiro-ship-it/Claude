@@ -2,7 +2,7 @@
 
 **Title (26/30):** Metal Racing: Armed Racing
 
-**Short description (70/80):** Armed racing with nitro and loops on six planets. 29 vehicles. No ads.
+**Short description (70/80):** Armed racing with nitro and loops on six planets. 30 vehicles. No ads.
 
 **Full description:**
 
@@ -40,4 +40,4 @@ No ads and no purchases.
 (The game text is in Brazilian Portuguese.)
 
 **What's new (up to 500 characters):**
-Every vehicle is now built from scratch, with its own weapons and parts. Upgrades happen before your eyes: the hood opens, the old engine is hoisted out and the new one goes in; wheels come off to swap tires, brakes and suspension; wing, diffuser and armor are fitted to the body. Weapons gain a visible piece at each level. Everything shows on the car during the race, on yours and on your rivals. New recorded workshop sounds.
+New car: the Bootlegger, a black sedan inspired by 1930s gangster cars, with a long hood, separate fenders, running boards, a chrome grille, a rear spare and whitewall tires. Heavy and tough, it goes on sale from the second planet and takes every weapon and upgrade.

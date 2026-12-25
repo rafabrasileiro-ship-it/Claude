@@ -44,7 +44,7 @@ final class Catalog {
     }
 
     static final int SH_CLASSIC = 0, SH_HATCH = 1, SH_SEDAN = 2, SH_PICKUP = 3, SH_SUV = 4,
-            SH_BUGGY = 5, SH_MUSCLE = 6, SH_WEDGE = 7, SH_TRUCK = 8, SH_HALFTRACK = 9, SH_HOVER = 10, SH_JET = 11, SH_TRACTOR = 12, SH_MAVERICK = 13, SH_OPALA = 14, SH_TRIKE = 15, SH_DRILL = 16, SH_LOCO = 17, SH_APC = 18, SH_TATRA = 19;
+            SH_BUGGY = 5, SH_MUSCLE = 6, SH_WEDGE = 7, SH_TRUCK = 8, SH_HALFTRACK = 9, SH_HOVER = 10, SH_JET = 11, SH_TRACTOR = 12, SH_MAVERICK = 13, SH_OPALA = 14, SH_TRIKE = 15, SH_DRILL = 16, SH_LOCO = 17, SH_APC = 18, SH_TATRA = 19, SH_GANGSTER = 20;
     static final int FX_BULLBAR = 1, FX_RACK = 2, FX_PLATES = 4, FX_LIFT = 8, FX_SPARE = 16, FX_LIGHTBAR = 32,
             FX_SPOILER = 64, FX_STRIPES = 128, FX_SNORKEL = 256, FX_TOOLBOX = 512, FX_SIREN = 1024, FX_BIGTIRE = 2048;
 
@@ -84,6 +84,8 @@ final class Catalog {
         new Chassis("Steam Baron", "Locomotiva a vapor", 36, 20, 24, 78, 42, 1900, 26000, 2, 0xFF1F3FBF, false, SH_LOCO, 0),
         new Chassis("Guarani 6x6", "Blindado 6x6", 22, 24, 30, 70, 54, 2200, 34000, 4, 0xFF5E6B3B, false, SH_APC, FX_PLATES),
         new Chassis("Tatra 8x8", "Militar 8x8", 26, 16, 26, 82, 50, 2400, 45000, 6, 0xFF6E7A3E, false, SH_TATRA, FX_RACK | FX_LIGHTBAR),
+        // ---- sedã dos anos 30 (29): preto, pneus de faixa branca
+        new Chassis("Bootlegger", "Sedã anos 30", 46, 38, 34, 58, 24, 1750, 14000, 1, 0xFF121214, false, SH_GANGSTER, 0),
     };
     /** Veículo-prêmio de cada planeta: ninguém o compra, ele é entregue a quem termina a Divisão A daquele planeta. */
     static final int[] PRIZE_CAR = {23, 26, 18, 27, 25, 28};   // Thunder Titan, Steam Baron, Jet F-14, Guarani, Penetrator, Tatra
