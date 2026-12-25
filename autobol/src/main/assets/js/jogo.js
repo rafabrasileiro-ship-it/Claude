@@ -46,7 +46,8 @@ export class Jogo {
 
   /** Passa o que o jogador quer para o carro dele. */
   comanda() {
-    const c = this.eu, i = this.ctl.le(), cmd = c.cmd; let x = i.x, z = i.y;
+    const c = this.eu, i = this.ctl.le(), cmd = c.cmd; let x = i.x, z = i.y; cmd.pedais = !!i.pedais;
+    if (i.pedais) { cmd.dir = i.x; cmd.gas = i.gas; cmd.freio = i.freio; cmd.x = cmd.z = 0; cmd.turbo = i.turbo; cmd.chute = i.chute; cmd.mira = Math.abs(i.x) > 0.25 ? c.h - i.x * 0.45 : null; return; }
     if (this.camera.modo === 'atras') { const r = this.camera.rumo, s = Math.sin(r), k = Math.cos(r); x = -k * i.x - s * i.y; z = s * i.x - k * i.y; }
     cmd.x = x; cmd.z = z; cmd.turbo = i.turbo; cmd.chute = i.chute; cmd.mira = Math.hypot(x, z) > 0.2 ? Math.atan2(x, z) : null;
   }

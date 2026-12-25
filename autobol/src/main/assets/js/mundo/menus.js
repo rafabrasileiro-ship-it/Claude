@@ -7,9 +7,9 @@ import { MOEDA, milhar } from '../oficina.js';
 
 const NOTAS = ['Velocidade', 'Arranque', 'Curva', 'Resistência'], HORAS = [['dia', 'Dia'], ['tarde', 'Fim de tarde'], ['noite', 'Noite']];
 export const TELAS_MUNDO = (voltar, passa, grupo) => `
-    <section class="tela garagem mundo" data-t="mundo"><header>${voltar}<h2>Escolha o carro</h2></header><div class="gira" aria-hidden="true"></div>${passa.replace('"antes"', '"mantes"').replace('"depois"', '"mdepois"')}
+    <section class="tela garagem mundo" data-t="mundo"><header>${voltar}<h2>Escolha o carro</h2></header><div class="gira" aria-hidden="true"></div><div class="cores" role="group" aria-label="Cor do carro"></div>${passa.replace('"antes"', '"mantes"').replace('"depois"', '"mdepois"')}
       <div class="placa lado-d"><div class="ficha"><p class="esp"></p><h3></h3><p class="frase"></p><dl class="notas">${NOTAS.map(n => `<div><dt>${n}</dt><dd><i></i></dd></div>`).join('')}</dl></div>
-        <div class="cores" role="group" aria-label="Cor do carro"></div><div class="fila" role="group" aria-label="Carros">${FROTA.map(c => `<button type="button" data-mafia="${c.id}">${c.nome}</button>`).join('')}</div>${grupo('Hora do dia', 'hora', HORAS)}<button class="b forte" data-a="dirigir">Dirigir</button></div></section>
+        <div class="fila" role="group" aria-label="Carros">${FROTA.map(c => `<button type="button" data-mafia="${c.id}">${c.nome}</button>`).join('')}</div>${grupo('Hora do dia', 'hora', HORAS)}<button class="b forte" data-a="dirigir">Dirigir</button></div></section>
 
     <section class="tela folha" data-t="pausam"><div class="papel"><h2>Pausado</h2><nav class="duas"><button class="b forte" data-a="mcontinua">Continuar</button><button class="b" data-a="mmapa">Mapa e trabalhos</button><button class="b" data-a="mcarro">Trocar de carro</button><button class="b" data-a="mcamera">Câmera: <span data-camm></span></button><button class="b" data-a="mvolta">Voltar à estrada</button><button class="b" data-a="mlarga">Largar o trabalho</button><button class="b" data-a="opcoes">Opções</button><button class="b" data-a="majuda">Como dirigir</button><button class="b" data-a="msair">Sair para o menu</button></nav>${grupo('Hora do dia', 'hora', HORAS)}</div></section>
 

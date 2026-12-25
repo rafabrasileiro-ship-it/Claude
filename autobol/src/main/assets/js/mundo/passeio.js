@@ -12,7 +12,7 @@ const PASSO = 1 / 60, R = Math.random, lim = (v, a, b) => v < a ? a : v > b ? b 
 /** Onde o passeio começa: cidade, estrada e ponto dela. */
 const COMECO = ['portino_cais', 40], MODOS = ['perto', 'longe', 'capo'];
 /** Poeira de cada piso (cor de dia) e quanto levanta. */
-const PO = { 2: [[0.80, 0.72, 0.58], 1], 3: [[0.52, 0.50, 0.34], 0.55], 4: [[0.62, 0.47, 0.32], 0.9], 5: [[0.86, 0.85, 0.82], 0.8], 6: [[0.90, 0.80, 0.60], 1] };
+const PO = { 2: [[0.80, 0.72, 0.58], 1], 3: [[0.52, 0.50, 0.34], 0.55], 4: [[0.62, 0.47, 0.32], 0.9], 5: [[0.86, 0.85, 0.82], 0.8], 6: [[0.90, 0.80, 0.60], 1], 8: [[0.93, 0.91, 0.87], 1.25] };
 
 /** Marcos de luz no chão: anel e facho de cada trabalho, do destino e da oficina. */
 class Marcos {
@@ -36,7 +36,7 @@ export class Passeio {
     this.trabalho = null; this.alvo = null; this.rota = []; this.tRota = 0; this.aqui = null; this.perto = null; this.preso = 0; this.virado = 0; this.agua = 0; this.dirAgora = 0; this.tremor = 0; this.visto = {}; this.escapa = 0; this.aoAcabar = () => {}; this.aoGanhar = () => {}; this.aoTrocar = () => {}; this.cores = {}; for (const k in COR_TIPO) this.cores[k] = new THREE.Color(COR_TIPO[k]); this.pontosT = TRABALHOS.map(d => { const q = this.rotas.perto(...d.de), k = q.t.pts[q.k], e = q.t.e, i = Math.min(q.t.pts.length - 2, Math.max(1, q.k)), a = q.t.pts[i - 1] * 2, b = q.t.pts[i + 1] * 2, P = this.chao.P, h = Math.hypot(P[b] - P[a], P[b + 1] - P[a + 1]) || 1, f = e.hw * 0.5; return { d, x: P[k * 2] - (P[b + 1] - P[a + 1]) / h * f, z: P[k * 2 + 1] + (P[b] - P[a]) / h * f, y: this.chao.Y[k * 4 + 1] }; });
     { const q = this.chao.E.find(e => e.nome === 'fastello_rua'), k = q.o + 22; this.oficina = { x: this.chao.P[k * 2], z: this.chao.P[k * 2 + 1], y: this.chao.Y[k * 4 + 1] }; }
     // câmera
-    this.modo = MODOS.includes(prefs.cameraM) ? prefs.cameraM : 'perto'; this.pos = V(); this.olhar = V(); this.cp = V(); this.ca = V(); this.rumo = 0; this.pitch = 0; this.ox = this.oy = 0; this.soltou = 9; this.fov = 55; this.gira = 0.7; this.vg = 0; this.novo = true; this.encosta = 1; this.lado = 0;
+    this.modo = MODOS.includes(prefs.cameraM) ? prefs.cameraM : 'perto'; this.pos = V(); this.olhar = V(); this.cp = V(); this.ca = V(); this.rumo = 0; this.pitch = 0; this.ox = this.oy = 0; this.soltou = 9; this.fov = 55; this.gira = 0.7; this.vg = 0; this.novo = true; this.encosta = 1; this.lado = 0; this.vaoX = this.vaoY = 0;
   }
 
   get ids() { return FROTA.map(c => c.id); }
@@ -162,7 +162,10 @@ export class Passeio {
   /** Onde estamos: placa da cidade, trabalho por perto, oficina, GPS. */
   lugares(dt) {
     this.tl = (this.tl || 0) + dt; if (this.tl < 0.2) return; this.tl = 0; const c = this.carro, P = this.prefs; let aqui = null; for (const l of LUGARES) if (Math.hypot(c.x - l.x, c.z - l.z) < l.r * (this.aqui === l ? 1.15 : 1)) aqui = l; if (aqui !== this.aqui) { this.aqui = aqui; if (aqui) { const novo = !P.lugares.includes(aqui.id); if (novo) { P.lugares.push(aqui.id); P.salva(); } if (novo || this.t - (this.visto[aqui.id] ?? -999) > 90) this.painel.lugar(aqui, novo); if (novo) this.aoGanhar(aqui.cidade ? 60 : 80, `${aqui.nome} descoberto`); this.visto[aqui.id] = this.t; } } if (aqui) this.visto[aqui.id] = this.t;
-    this.espera = Math.max(0, (this.espera || 0) - 0.2); let perto = null; if (!this.trabalho && !this.espera) { for (const q of this.pontosT) if (Math.hypot(q.x - c.x, q.z - c.z) < 5) perto = q.d; if (Math.hypot(this.oficina.x - c.x, this.oficina.z - c.z) < 5 && this.dano > 0.01) perto = 'oficina'; if (perto !== this.perto && Math.abs(c.vf) > 6) perto = null; } if (perto !== this.perto) { this.perto = perto; this.painel.cartao(perto); }
+    this.espera = Math.max(0, (this.espera || 0) - 0.2); let perto = null;
+    // com o pé no pedal e sem sair do lugar por 5 s: oferece o guincho
+    { const i = this.quer, A = this.ancora || (this.ancora = [c.x, c.z]), d = Math.hypot(c.x - A[0], c.z - A[1]), tp = this.trabalho ? this.trabalho.d.tipo : ''; if (d > 9 || this.travado > 0) { A[0] = c.x; A[1] = c.z; this.preso = 0; } else if (i && (i.gas > 0.4 || i.freio > 0.4) && tp !== 'fuga' && (tp !== 'deriva' || Math.hypot(c.vx, c.vz) < 1.5)) this.preso += 0.2; if (this.preso > 5) perto = 'preso'; }
+    if (!perto && !this.trabalho && !this.espera) { for (const q of this.pontosT) if (Math.hypot(q.x - c.x, q.z - c.z) < 5) perto = q.d; if (Math.hypot(this.oficina.x - c.x, this.oficina.z - c.z) < 5 && this.dano > 0.01) perto = 'oficina'; if (perto !== this.perto && Math.abs(c.vf) > 6) perto = null; } if (perto !== this.perto) { this.perto = perto; this.painel.cartao(perto); }
     const a = this.alvo; if (a && !a.rota) { const l = this.rota, q = this.chao.P; let m = 1e9, k = 0; for (let i = 0; i < l.length; i++) { const d = Math.hypot(q[l[i] * 2] - c.x, q[l[i] * 2 + 1] - c.z); if (d < m) { m = d; k = i; } } if (k > 0) l.splice(0, k); if ((m > 24 && this.t - this.tRota > 2) || !l.length) this.traca(); if (!this.trabalho && Math.hypot(a.x - c.x, a.z - c.z) < 9) { this.marca(null); this.painel.avisa('Você chegou', 'bom', 1.4); } } else if (!a) this.rota = [];
   }
   ensina() { this.dicas = { n: 0, t: 0 }; }
@@ -173,7 +176,7 @@ export class Passeio {
       [tq ? 'Toque na bússola para ver o mapa e os trabalhos' : 'M abre o mapa e os trabalhos', () => d.t > 6], ['Pare num anel de luz para aceitar um trabalho', () => d.t > 6 || this.trabalho] ];
     if (d.n >= L.length || this.trabalho) { this.painel.dica(null); this.dicas = null; return; } this.painel.dica(L[d.n][0]); if (d.t > 0.8 && L[d.n][1]()) { d.n++; d.t = 0; }
   }
-  aceita() { const p = this.perto; if (!p) return false; if (p === 'oficina') { this.painel.cartao(null); this.perto = null; this.painel.apaga(() => { this.conserta(); this.som.toca('chave', 0.7); this.painel.avisa('Novinho em folha', 'bom', 1.6); }); return true; } this.comecaTrabalho(p); return true; }
+  aceita() { const p = this.perto; if (!p) return false; if (p === 'preso') { this.painel.cartao(null); this.perto = null; this.preso = 0; this.painel.apaga(() => this.volta()); return true; } if (p === 'oficina') { this.painel.cartao(null); this.perto = null; this.painel.apaga(() => { this.conserta(); this.som.toca('chave', 0.7); this.painel.avisa('Novinho em folha', 'bom', 1.6); }); return true; } this.comecaTrabalho(p); return true; }
 
   /* ---------------------------------------------------------------- câmera */
   olha(dt) {
@@ -192,7 +195,9 @@ export class Passeio {
     if (this.novo) { this.novo = false; this.pos.copy(this.cp); this.olhar.copy(this.ca); this.encosta = this.estado === 'garagem' ? this.encosta : 1; } else if (direto) { this.pos.copy(this.cp); this.olhar.copy(this.ca); } else { const kp = 1 - Math.exp(-d1 * 14), ka = 1 - Math.exp(-d1 * 18); this.pos.x += (this.cp.x - this.pos.x) * kp; this.pos.z += (this.cp.z - this.pos.z) * kp; this.pos.y += (this.cp.y - this.pos.y) * (1 - Math.exp(-d1 * 9)); this.olhar.x += (this.ca.x - this.olhar.x) * ka; this.olhar.z += (this.ca.z - this.olhar.z) * ka; this.olhar.y += (this.ca.y - this.olhar.y) * (1 - Math.exp(-d1 * 9)); const pe2 = this.chao.terra(this.pos.x, this.pos.z) + 0.4; if (this.pos.y < pe2) this.pos.y = pe2; }
     cam.position.copy(this.pos); let alvo = this.olhar; if (this.tPassa > 0) { this.tPassa -= Math.min(dt, 0.05); if (this.tPassa > 0 && this.daqui.distanceTo(this.pos) < 60) { const t = suave(0, 1, 1 - this.tPassa / this.durP); cam.position.lerpVectors(this.daqui, this.pos, t); TA.lerpVectors(this.daquiA, this.olhar, t); alvo = TA; } }
     if (this.tremor > 0.02 && !this.pausado) { const q = this.tremor * this.tremor * 0.16, t = this.t * 41; cam.position.x += Math.sin(t * 1.1) * q; cam.position.y += Math.sin(t * 1.4 + 1) * q; cam.position.z += Math.sin(t * 0.9 + 2) * q; }
-    cam.lookAt(alvo); this.fov += (alvoFov - this.fov) * (this.novo ? 1 : 1 - Math.exp(-d1 * 4)); if (Math.abs(cam.fov - this.fov) > 0.03 || cam.far !== 5000) { cam.fov = this.fov; cam.near = 0.18; cam.far = 5000; cam.updateProjectionMatrix(); } if (this.vao) { cam.setViewOffset(innerWidth, innerHeight, this.vao[0] * innerWidth, this.vao[1] * innerHeight, innerWidth, innerHeight); } else if (cam.view && cam.view.enabled) cam.clearViewOffset();
+    cam.lookAt(alvo); this.fov += (alvoFov - this.fov) * (this.novo ? 1 : 1 - Math.exp(-d1 * 4)); if (Math.abs(cam.fov - this.fov) > 0.03 || cam.far !== 5000) { cam.fov = this.fov; cam.near = 0.18; cam.far = 5000; cam.updateProjectionMatrix(); } // o carro fica no meio da parte livre da tela: ao lado (ou acima) da ficha na garagem, acima do velocímetro na estrada
+    const g = this.estado === 'garagem', kv = this.vista ? 1 - Math.exp(-d1 * 5) : 1; this.vista = true; this.vaoX += ((g && !pe ? 0.195 : 0) - this.vaoX) * kv; this.vaoY += ((g ? pe ? 0.215 : 0.015 : this.modo === 'capo' ? 0 : pe ? 0.085 : 0.06) - this.vaoY) * kv;
+    if (Math.abs(this.vaoX) + Math.abs(this.vaoY) > 0.002) cam.setViewOffset(innerWidth, innerHeight, this.vaoX * innerWidth, this.vaoY * innerHeight, innerWidth, innerHeight); else if (cam.view && cam.view.enabled) cam.clearViewOffset();
   }
 
   descarta() { this.fim = true; this.estado = 'nada'; this.transito.descarta(); this.frota.descarta(); this.E.cena.remove(this.grupo); for (const o of [this.fx, this.marcas, this.marcos]) { o.obj.geometry.dispose(); o.obj.material.dispose(); } const c = this.cam; c.near = 0.3; c.far = 900; c.up.set(0, 1, 0); if (c.view) c.clearViewOffset(); c.updateProjectionMatrix(); this.painel.mostra(false); }

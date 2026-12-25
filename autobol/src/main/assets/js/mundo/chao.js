@@ -3,7 +3,7 @@ import { medida } from './pacote.js';
 
 export const LADO = 3200, MEIO = 1600, N = 1025, PASSO = 3.125;
 /** Tipos de piso: aderência e o quanto segura o carro ficam em dirige.js. */
-export const PISO = { asfalto: 0, pedra: 1, cascalho: 2, capim: 3, terra: 4, rocha: 5, areia: 6, madeira: 7 };
+export const PISO = { asfalto: 0, pedra: 1, cascalho: 2, capim: 3, terra: 4, rocha: 5, areia: 6, madeira: 7, po: 8 };
 const CASA = 12.5, NC = 256;                              // malha de busca das estradas e dos sólidos
 const OMBRO = 1.3;                                        // faixa em que a pista desce até o terreno
 
@@ -94,6 +94,7 @@ export class Chao {
 
   /** Tipo do terreno fora das estradas, pela mistura pintada (terra, rocha, areia; o resto é capim). */
   pisoTerra(x, z) {
+    const q = this.lugares && this.lugares.pontos && this.lugares.pontos.pedreira; if (q && (x - q[0]) ** 2 + (z - q[1] + 15) ** 2 < 3400) return 8;   // pó branco da pedreira
     const m = this.mistura; if (!m) return 3; const n = m.lado, j = Math.max(0, Math.min(n - 1, ((x + MEIO) / LADO * n) | 0)), i = Math.max(0, Math.min(n - 1, ((z + MEIO) / LADO * n) | 0)), k = (i * n + j) * m.c, a = m.a; return a[k + 2] > 110 ? 6 : a[k + 1] > 110 ? 5 : a[k] > 120 ? 4 : 3;
   }
 

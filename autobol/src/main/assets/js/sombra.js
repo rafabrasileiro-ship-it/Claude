@@ -15,6 +15,11 @@ export function alivia(geo, esc = 1, grao = 0.06) {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', p); g.setIndex(idx); if (!geo.boundingSphere) geo.computeBoundingSphere(); g.boundingSphere = geo.boundingSphere; leves.set(geo, g);
 }
 
+/** A malha `para` usa os mesmos triângulos de `de`, mas com vértices próprios (a lataria amassada): a versão leve dela também acompanha o amassado. */
+export function herda(de, para) { const l = leves.get(de); if (!l) return; const g = new THREE.BufferGeometry(); g.setAttribute('position', para.attributes.position); g.setIndex(l.index); g.boundingSphere = l.boundingSphere; leves.set(para, g); }
+/** Desfaz o herda. */
+export function deserda(para) { const g = leves.get(para); if (!g) return; leves.delete(para); g.setIndex(null); g.deleteAttribute('position'); g.dispose(); }
+
 /** Trecho do material do chão: quanto de sol passa no ponto p (1 = sem sombra). Some aos poucos na borda da imagem. */
 export const LE_SOMBRA = `uniform sampler2D uSombra; uniform vec4 uSombraM;
   float passaSol(vec2 p) { vec2 q = (p - uSombraM.xy) * uSombraM.z, a = abs(q); return mix(textureLod(uSombra, q + 0.5, uSombraM.w).r, 1.0, smoothstep(0.45, 0.5, max(a.x, a.y))); }`;

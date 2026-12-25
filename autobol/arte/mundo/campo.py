@@ -64,12 +64,18 @@ def pedreira(L, H, E, info, t):
     """Pedreira de mármore: blocos cortados, guincho de madeira, barracão."""
     M, r = L.M, L.r; c = np.array([905.0, -205.0]); L.pontos['pedreira'] = [905.0, -190.0]; e = E['via_cava']; k = int(np.argmin(np.hypot(*(e['P'] - c).T))); est = [e['P'][q] for q in range(max(0, k - 16), min(len(e['P']), k + 17))]; feitos = []
     for q in range(120):
-        a, d = r.uniform(0, 2 * math.pi), 38 * math.sqrt(r.uniform(.12, 1)); p = c + d * np.array([math.cos(a), math.sin(a)]); w, l, h = r.uniform(1.6, 3.2), r.uniform(1.2, 2.2), r.uniform(1.0, 1.9)
-        if min(np.hypot(*(p - s)) for s in est) < 8.5 or any(np.hypot(*(p - s)) < 4.6 for s in feitos) or len(feitos) >= 17:
+        a, d = r.uniform(0, 2 * math.pi), 42 * math.sqrt(r.uniform(.46, 1)); p = c + d * np.array([math.cos(a), math.sin(a)]); w, l, h = r.uniform(1.6, 3.2), r.uniform(1.2, 2.2), r.uniform(1.0, 1.9)
+        if min(np.hypot(*(p - s)) for s in est) < 8.5 or p[0] < c[0] - 18 and abs(p[1] - c[1] - 10) < 17 or any(np.hypot(*(p - s)) < 4.6 for s in feitos) or len(feitos) >= 14:
             continue
         feitos.append(p); M.bloco = L.celula(p); g = r.choice([0, .1, -.08, 1.57]) + .3; y = t(*p); M.caixa(p[0], p[1], y - .6, y + h, w, l, g, 'marmore', np.array([1.12, 1.1, 1.06]), .8, 0); M.batidas.append([p[0], p[1], math.cos(g), math.sin(g), w / 2, l / 2, y - 2, y + h])
         if r.rand() < .45:
             M.caixa(p[0] + .1, p[1], y + h, y + h + 1.1, w * .8, l * .85, g + .12, 'marmore', np.array([1.08, 1.06, 1.02]), .8, 0)
+    via = e['P']; g0 = np.array([905.0, -205.0]); NB = 84              # fila de blocos na beirada, onde o morro cai: quem derrapa não despenca
+    for q in range(NB):
+        a = 2 * math.pi * q / NB; v = np.array([math.cos(a), math.sin(a)]); p = g0 + v * 45; queda = t(*(g0 + v * 45)) - t(*(g0 + v * 57))
+        if queda < 1.4 or np.hypot(*(via - p).T).min() < 7.2:
+            continue
+        w, l, h = r.uniform(2.5, 3.0), r.uniform(1.1, 1.5), r.uniform(.85, 1.15); g = a + math.pi / 2 + r.uniform(-.07, .07); y = t(*p); M.bloco = L.celula(p); M.caixa(p[0], p[1], y - .8, y + h, w, l, g, 'marmore', np.array([1.12, 1.1, 1.06]) * r.uniform(.93, 1.02), .8, 0); M.batidas.append([p[0], p[1], math.cos(g), math.sin(g), w / 2, l / 2, y - 2, y + h])
     p = c + np.array([-16, -20]); y = t(*p); M.bloco = L.celula(p); m = rgb('#a5774a'); top = (p[0], y + 15, p[1]); M.tubo((p[0], y - .5, p[1]), top, .28, .2, 7, 'madeira', m, 0); a = .9; pt = (p[0] + 13 * math.cos(a), y + 13.4, p[1] + 13 * math.sin(a)); M.tubo((p[0], y + 1.2, p[1]), pt, .2, .12, 6, 'madeira', m, 0); M.tubo(top, pt, .035, .035, 3, 'liso', FERRO, 1); M.tubo(pt, (pt[0], y + 5.4, pt[2]), .03, .03, 3, 'liso', FERRO, 1); M.caixa(pt[0], pt[2], y + 3.9, y + 5.3, 2.0, 1.4, .4, 'marmore', np.array([1.12, 1.1, 1.06]), .8, 0, fundo=True); M.batidas.append([p[0], p[1], 1, 0, .4, .4, y - 1, y + 10])
     for k in range(3):
         b = a + 2 + k * 1.2; q = p + 15 * np.array([math.cos(b), math.sin(b)]); M.tubo(top, (q[0], t(*q), q[1]), .025, .025, 3, 'liso', FERRO, 1)

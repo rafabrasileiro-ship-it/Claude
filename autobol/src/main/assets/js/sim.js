@@ -195,7 +195,8 @@ export class Partida {
     const f = c.f, cmd = c.cmd, b = this.bola, parado = this.fase === 'entrada' || this.fase === 'fim';
     for (const k of ['bote', 'esperaBote', 'tonto', 'semPosse', 'protecao']) if (c[k] > 0) c[k] -= dt;
     let mx = cmd.x, mz = cmd.z, m = Math.hypot(mx, mz);
-    if (m > 1) { mx /= m; mz /= m; m = 1; }
+    if (cmd.pedais) m = cmd.gas;
+    else if (m > 1) { mx /= m; mz /= m; m = 1; }
     if (parado || m < 0.08) m = 0;
     if (c.tonto > 0) m *= 0.3;
 
@@ -213,7 +214,14 @@ export class Partida {
     const chao = 0.6 + 0.4 * Math.min(1, this.est.ader / 9);          // gelo arranca devagar
     let giro = 0;
     c.freando = false;
-    if (m > 0) {
+    if (cmd.pedais) {
+      // volante e pedais: só vira andando; o freio para o carro e, parado, dá ré
+      const v = Math.abs(vf), solta = c.tonto > 0 ? 0.3 : 1, ac = f.acel * chao * solta * (quer ? 1.75 : 1), pe = parado ? 0 : cmd.freio * solta;
+      giro = parado ? 0 : -cmd.dir * f.giro * 0.80 * Math.min(1, v / 5) * (1 - 0.30 * limita(v / f.vmax - 0.5, 0, 1)) * (c.bote > 0 ? 0.35 : 1) * (vf < -0.2 ? -1 : 1);
+      if (pe > 0) { if (vf > 0) { c.freando = vf > 5; vf = Math.max(0, vf - 36 * chao * pe * dt); } else vf = Math.max(-7.5 * pe, vf - ac * 0.7 * dt); }
+      else if (m > 0) { const alvo = topo * m; vf = vf < alvo ? Math.min(alvo, vf + ac * (vf < 0 ? 2 : 1) * dt) : Math.max(alvo, vf - 18 * chao * dt); }
+      else vf -= Math.sign(vf) * Math.min(Math.abs(vf), (parado ? 26 : 6) * dt);
+    } else if (m > 0) {
       const dif = volta(Math.atan2(mx, mz) - c.h), cosd = Math.cos(dif), v = Math.hypot(c.vx, c.vz);
       const max = f.giro * (0.6 + 0.4 * Math.min(1, v / 7)) * (1 - 0.22 * limita(v / f.vmax - 0.6, 0, 1)) * (c.bote > 0 ? 0.35 : 1);
       giro = limita(dif * 10, -max, max);

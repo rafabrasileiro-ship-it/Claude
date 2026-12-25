@@ -2,7 +2,7 @@
 import * as THREE from '../lib/three.module.min.js';
 import { carregaModelo, malhaDe, solida } from '../modelo.js';
 import { criaCarro, materialCarro } from '../carro3d.js';
-import { alivia } from '../sombra.js';
+import { alivia, deserda, herda } from '../sombra.js';
 import { prepara } from './dirige.js';
 import { FIM } from './comum.js';
 
@@ -66,7 +66,7 @@ export class Viatura {
 /** Lataria amassada: cada batida empurra os vértices em volta do ponto do choque e entorta as normais junto. */
 class Amassado {
   constructor(carro) {
-    this.partes = []; this.n = 0; carro.chassi.traverse(o => { if (!o.isMesh) return; const g0 = o.geometry, g = new THREE.BufferGeometry(); for (const k in g0.attributes) g.setAttribute(k, k === 'position' || k === 'normal' ? this.copia(g0.attributes[k]) : g0.attributes[k]); g.setIndex(g0.index); g.boundingSphere = g0.boundingSphere; g.boundingBox = g0.boundingBox; o.geometry = g; alivia(g0, o.scale.x); this.partes.push({ o, g0, g, vidro: !o.castShadow, soma: new Float32Array(g0.attributes.position.count) }); });
+    this.partes = []; this.n = 0; carro.chassi.traverse(o => { if (!o.isMesh) return; const g0 = o.geometry, g = new THREE.BufferGeometry(); for (const k in g0.attributes) g.setAttribute(k, k === 'position' || k === 'normal' ? this.copia(g0.attributes[k]) : g0.attributes[k]); g.setIndex(g0.index); g.boundingSphere = g0.boundingSphere; g.boundingBox = g0.boundingBox; o.geometry = g; herda(g0, g); this.partes.push({ o, g0, g, vidro: !o.castShadow, soma: new Float32Array(g0.attributes.position.count) }); });
   }
   copia(a) { const b = new THREE.BufferAttribute(a.array.slice(), a.itemSize, a.normalized); b.setUsage(THREE.DynamicDrawUsage); return b; }
   /** Choque em (x, y, z) no espaço do carro, empurrando para (dx, dy, dz), com força 0 a 1. */
@@ -84,7 +84,7 @@ class Amassado {
     }
   }
   conserta() { if (!this.n) return; this.n = 0; for (const { g0, g, soma } of this.partes) { soma.fill(0); for (const k of ['position', 'normal']) { g.attributes[k].array.set(g0.attributes[k].array); g.attributes[k].clearUpdateRanges(); g.attributes[k].needsUpdate = true; } } }
-  descarta() { for (const { o, g0, g } of this.partes) { o.geometry = g0; g.setIndex(null); g.dispose(); } this.partes = []; }
+  descarta() { for (const { o, g0, g } of this.partes) { o.geometry = g0; deserda(g); g.setIndex(null); g.dispose(); } this.partes = []; }
 }
 
 /** Manchas deitadas no chão e brilhos no ar, um desenho só para cada tipo. */

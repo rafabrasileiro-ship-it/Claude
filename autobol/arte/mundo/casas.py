@@ -375,6 +375,9 @@ def ponte(M, P, y, hw, agua, cam='pedra_clara', cor=BRANCO, terra=None):
         for t in ts:
             p = np.array(f(t)); g = tg(t); n = np.array([-g[1], g[0]]); lin.append(p + n * lado * (hw + .32))
         muro(M, lin, .78, .42, lambda x, z: float(np.interp(s[np.argmin(np.hypot(P[:, 0] - x, P[:, 1] - z))], s, y)), cam, cor, 0, .25)
+        for t0, sg in ((0, -1), (L, 1)):                            # alas abertas nas pontas: quem erra a entrada escorrega para a pista em vez de bater de frente
+            g = tg(t0); n = np.array([-g[1], g[0]]); p0 = np.array(f(t0)) + n * lado * (hw + .32); p2 = p0 + g * sg * 5.4 + n * lado * 2.2; y0 = alty(t0)
+            muro(M, [p0, p0 * .5 + p2 * .5, p2], .78, .42, lambda x, z: y0 if np.hypot(x - p0[0], z - p0[1]) < .5 or terra is None else max(y0 - .3, min(y0 + .3, terra(x, z))), cam, cor, 0, 1.3)
 
 
 def unit2(v):
