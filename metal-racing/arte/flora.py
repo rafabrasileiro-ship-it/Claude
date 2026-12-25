@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Vegetação do jogo: coníferas, árvores mortas e do pântano, capim e arbustos secos. Uso: flora.py <pasta ph> <assets/gl>"""
+"""Vegetação do jogo: coníferas, árvores mortas e do pântano, capim e arbustos secos. Uso: flora.py <pasta ph> <dados/src/main/assets/gl>"""
 import sys, os, struct, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image, ImageDraw

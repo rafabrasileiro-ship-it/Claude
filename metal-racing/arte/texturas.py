@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera os pacotes de textura do jogo a partir das fotos CC0. Uso: texturas.py <pasta ph> <assets/gl>"""
+"""Gera os pacotes de textura do jogo a partir das fotos CC0. Uso: texturas.py <pasta ph> <dados/src/main/assets/gl>"""
 import sys, os, numpy as np, concurrent.futures as cf
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tex import *

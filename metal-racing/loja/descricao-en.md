@@ -40,4 +40,4 @@ No ads and no purchases.
 (The game text is in Brazilian Portuguese.)
 
 **What's new (up to 500 characters):**
-New car: the Chronos, a stainless gullwing coupe built like a time machine. Hit the nitro and it leaves two lines of fire on the asphalt. It goes on sale from the third planet and takes every weapon and upgrade.
+Internal improvements. New car: the Chronos, a stainless gullwing coupe built like a time machine. Hit the nitro and it leaves two lines of fire on the asphalt. It goes on sale from the third planet and takes every weapon and upgrade.

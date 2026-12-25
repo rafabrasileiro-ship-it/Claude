@@ -86,7 +86,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
 
     GameView(Activity a) {
         super(a);
-        act = a; save = new Save(a); motor = new Motor(n -> act.getAssets().open("gl/" + n, android.content.res.AssetManager.ACCESS_STREAMING), save); ann = new Announcer(a); skid = new SkidSound(); pilotArt = new PilotArt(a);
+        act = a; save = new Save(a); Dados.abre(a); motor = new Motor(n -> Dados.arquivo("gl/" + n), save); ann = new Announcer(a); skid = new SkidSound(); pilotArt = new PilotArt(a);
         density = dp = a.getResources().getDisplayMetrics().density;
         getHolder().addCallback(this);
         setZOrderMediaOverlay(true); getHolder().setFormat(android.graphics.PixelFormat.TRANSLUCENT);   // a imagem 3D fica na superfície de baixo
@@ -95,7 +95,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
         setFocusable(true);
         ann.voiceOn = save.voice;
         audio.sfxVol = save.sfxVol;
-        music = new MusicPlayer(a); music.setVolume(save.musicVol);
+        music = new MusicPlayer(); music.setVolume(save.musicVol);
         ui = new Ui(this); screens = new Screens(this, ui); hud = new Hud(this, ui); tp.setTypeface(ui.semi);
     }
 

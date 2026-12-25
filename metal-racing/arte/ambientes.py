@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""HDRI (CC0) -> cubemap pré-filtrado (GGX) + iluminação difusa (harmônicos esféricos L2). Uso: ambientes.py <pasta ph> <assets/gl>
+"""HDRI (CC0) -> cubemap pré-filtrado (GGX) + iluminação difusa (harmônicos esféricos L2). Uso: ambientes.py <pasta ph> <dados/src/main/assets/gl>
 Formato .env: 'MREN', tamanho, níveis, 27 floats (SH da irradiância/pi), e os níveis RGB9_E5 (6 faces cada, eixos do mundo: z para cima)."""
 import sys, os, struct, numpy as np
 PH, OUT = sys.argv[1] + '/hdr/', sys.argv[2] + '/'

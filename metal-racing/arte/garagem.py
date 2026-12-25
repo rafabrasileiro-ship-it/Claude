@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Garagem dos menus: fundo renderizado (sem o carro) e o ambiente em 360° que o carro reflete. Uso: garagem.py <pasta de saída> <previa|fundo|ambiente|bancada|lateral|bprevia|lprevia | tex <assets/gl> <um dos fundos>>
+"""Garagem dos menus: fundo renderizado (sem o carro) e o ambiente em 360° que o carro reflete. Uso: garagem.py <pasta de saída> <previa|fundo|ambiente|bancada|lateral|bprevia|lprevia | tex <dados/src/main/assets/gl> <um dos fundos>>
 A câmera é a mesma de Garage.java: olha para (0, 0, 1.25) a 17 m, 9° acima; o fundo cobre a tangente ±0,86 na horizontal e −0,26..+0,38 na vertical.
 bancada e lateral = o canto da oficina onde as peças são trocadas (Bench.java): foco em (0, 0, 1.1) a 12 m, 32,5° ou 13° acima, tangentes −0,62..1,10 e −0,36..+0,62."""
 import sys, os

@@ -6,10 +6,14 @@ plugins {
 def vp = new Properties(); file('../version.properties').withInputStream { vp.load(it) }
 def buildNumber = vp.getProperty('version').toInteger()
 def ciKeystore = System.getenv('METAL_KEYSTORE')
+// Número do pacote de dados (cenários e músicas) que este jogo exige.
+def dp = new Properties(); file('../dados/version.properties').withInputStream { dp.load(it) }
 
 android {
     namespace 'com.rafa.metalracing'
     compileSdk 36
+
+    buildFeatures { buildConfig true }
 
     signingConfigs {
         if (ciKeystore) {
@@ -28,6 +32,7 @@ android {
         targetSdk 36
         versionCode buildNumber
         versionName "1.0.${buildNumber}"
+        buildConfigField 'int', 'DADOS_VERSAO', dp.getProperty('version')
     }
 
     buildTypes {

@@ -1,5 +1,5 @@
 """Explosão e fumaça: volumes 3D de gomos em várias escalas, deformados e animados, desenhados com sombra própria.
-Uso: fogo.py explosao<0..3>|baforada<0..3> <pasta>   → grava quadros .npy;   fogo.py juntar <pasta> <assets/gl>   → fogo_a.tex, fogo_b.tex, fumaca.tex
+Uso: fogo.py explosao<0..3>|baforada<0..3> <pasta>   → grava quadros .npy;   fogo.py juntar <pasta> <dados/src/main/assets/gl>   → fogo_a.tex, fogo_b.tex, fumaca.tex
 Canais: (luz da fumaça, opacidade) e (emissão, calor)."""
 import sys, os, numpy as np
 from scipy.ndimage import minimum_filter, maximum_filter, map_coordinates, affine_transform, gaussian_filter, zoom

@@ -11,6 +11,7 @@ import android.view.WindowManager;
 
 public class MainActivity extends Activity implements SensorEventListener {
     private GameView view;
+    private int faltando;                        // o que há de errado com o pacote de dados (Dados.OK quando está certo)
     private SensorManager sm;
     private android.os.HandlerThread sense;      // a inclinação chega numa linha própria: consultar o sistema a cada leitura não pode atrasar os toques
     private int rot; private volatile long rotAt;
@@ -18,6 +19,8 @@ public class MainActivity extends Activity implements SensorEventListener {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        faltando = Dados.abre(this);
+        if (faltando != Dados.OK) { avisoPacote(); return; }   // view fica null: o jogo só começa com o pacote de dados
         view = new GameView(this);
         // duas superfícies: a imagem 3D embaixo e a interface por cima
         android.view.SurfaceView gl = new android.view.SurfaceView(this);
@@ -40,8 +43,23 @@ public class MainActivity extends Activity implements SensorEventListener {
         handleLink(i);
     }
 
+    /** Sem o pacote de dados não há o que mostrar: diz o que instalar. Ao voltar (onResume), o jogo entra sozinho. */
+    private void avisoPacote() {
+        String arquivo = "metal-racing-dados-v" + BuildConfig.DADOS_VERSAO + ".apk";
+        String titulo = faltando == Dados.ANTIGO ? "Pacote de dados desatualizado" : faltando == Dados.ESTRANHO ? "Este pacote de dados não é o deste jogo" : "Falta o pacote de dados";
+        String passo = faltando == Dados.ESTRANHO ? "Desinstale \"Metal Racing (dados)\" nas configurações do celular e instale o arquivo\n" : "Instale o arquivo\n";
+        android.text.SpannableString s = new android.text.SpannableString(titulo + "\n\n" + passo + arquivo + "\nque traz os cenários e as músicas, e volte para o jogo.");
+        s.setSpan(new android.text.style.RelativeSizeSpan(1.35f), 0, titulo.length(), 0);
+        s.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, titulo.length(), 0);
+        android.widget.TextView t = new android.widget.TextView(this);
+        t.setText(s); t.setTextSize(18); t.setTextColor(0xFFF2F2F2); t.setBackgroundColor(0xFF121216); t.setGravity(android.view.Gravity.CENTER);
+        int m = Math.round(24 * getResources().getDisplayMetrics().density); t.setPadding(m, m, m, m);
+        setContentView(t);
+    }
+
     /** Link de convite: metalracing://entrar/CODIGO?r=servidor */
     private void handleLink(android.content.Intent i) {
+        if (view == null) return;   // o convite fica na intenção e é lido quando o jogo começar
         try {
             android.net.Uri u = i != null ? i.getData() : null;
             if (u == null || !"metalracing".equals(u.getScheme())) return;
@@ -74,6 +92,7 @@ public class MainActivity extends Activity implements SensorEventListener {
 
     @Override protected void onResume() {
         super.onResume();
+        if (view == null) { if (Dados.abre(this) != faltando) getWindow().getDecorView().post(this::recreate); return; }
         view.onResume();
         Sensor a = sm != null ? sm.getDefaultSensor(Sensor.TYPE_ACCELEROMETER) : null;
         if (a == null) return;
@@ -84,14 +103,14 @@ public class MainActivity extends Activity implements SensorEventListener {
     @Override protected void onPause() {
         super.onPause();
         if (sm != null) sm.unregisterListener(this);
-        view.onPause();
+        if (view != null) view.onPause();
     }
 
-    @Override protected void onDestroy() { super.onDestroy(); view.onDestroy(); if (sense != null) sense.quitSafely(); }
+    @Override protected void onDestroy() { super.onDestroy(); if (view != null) view.onDestroy(); if (sense != null) sense.quitSafely(); }
 
     /** Android 7 a 12. */
     @SuppressWarnings("deprecation")
-    @Override public void onBackPressed() { if (!view.onBack()) super.onBackPressed(); }
+    @Override public void onBackPressed() { if (view == null || !view.onBack()) super.onBackPressed(); }
 
     /** Android 13+: gesto de voltar pela API nova (obrigatória a partir do alvo 36). Classe à parte: só é carregada onde a API existe. */
     @android.annotation.TargetApi(33)

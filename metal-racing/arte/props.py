@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reduz modelos CC0 do Poly Haven para uso no jogo. Uso: props.py <pasta ph> <assets/gl> [nomes]"""
+"""Reduz modelos CC0 do Poly Haven para uso no jogo. Uso: props.py <pasta ph> <dados/src/main/assets/gl> [nomes]"""
 import sys, os, struct, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy

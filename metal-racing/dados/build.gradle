@@ -1,0 +1,57 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Pacote de dados: um APK sem código com o que quase nunca muda (cenários, objetos, efeitos e músicas).
+// O número em version.properties só sobe quando o conteúdo muda; o jogo exige pelo menos esse número.
+def vp = new Properties(); file('version.properties').withInputStream { vp.load(it) }
+def dataVersion = vp.getProperty('version').toInteger()
+def ciKeystore = System.getenv('METAL_KEYSTORE')
+
+android {
+    namespace 'com.rafa.metalracing.dados'
+    compileSdk 36
+    dependenciesInfo { includeInApk false }   // bloco cifrado que muda a cada compilação
+
+    signingConfigs {
+        if (ciKeystore) {
+            release {
+                storeFile file(ciKeystore)
+                storePassword System.getenv('METAL_STORE_PASS')
+                keyAlias 'metal'
+                keyPassword System.getenv('METAL_STORE_PASS')
+            }
+        }
+    }
+
+    defaultConfig {
+        applicationId 'com.rafa.metalracing.dados'
+        minSdk 24
+        targetSdk 36
+        versionCode dataVersion
+        versionName "1.0.${dataVersion}"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            vcsInfo { include false }   // sem o número do commit: o mesmo conteúdo gera sempre o mesmo arquivo
+            signingConfig ciKeystore ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+}
+
+// Trava: conteúdo novo com número velho deixaria o jogador com o pacote antigo sem ninguém perceber.
+tasks.register('confereDados') {
+    def base = file('src/main/assets').toPath()
+    def esperado = vp.getProperty('hash')
+    doLast {
+        def nomes = []
+        base.toFile().eachFileRecurse(groovy.io.FileType.FILES) { nomes << base.relativize(it.toPath()).toString().replace('\\', '/') }
+        def md = java.security.MessageDigest.getInstance('SHA-256')
+        nomes.sort().each { md.update(it.getBytes('UTF-8')); md.update(base.resolve(it).toFile().bytes) }
+        def hash = md.digest().encodeHex().toString().take(16)
+        if (hash != esperado) throw new GradleException("O conteúdo do pacote de dados mudou: em dados/version.properties ponha version=<versão atual do jogo> e hash=${hash}")
+    }
+}
+tasks.matching { it.name == 'preBuild' }.configureEach { dependsOn 'confereDados' }

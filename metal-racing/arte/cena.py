@@ -6,7 +6,7 @@ from mathutils import Matrix, Vector
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 from materiais import M, NAMES
 from compacta import abre
-RAIZ = AQUI + '/..'; GL = RAIZ + '/app/src/main/assets/gl/'; JAVA = RAIZ + '/app/src/main/java/com/rafa/metalracing/'
+RAIZ = AQUI + '/..'; GL = RAIZ + '/app/src/main/assets/gl/'; DADOS = RAIZ + '/dados/src/main/assets/gl/'; JAVA = RAIZ + '/app/src/main/java/com/rafa/metalracing/'
 PH = os.environ.get('PH', ''); TMP = os.environ.get('CENA_TMP', '/tmp')
 
 def novo():
@@ -97,7 +97,7 @@ def do_jogo(i, cor=(.5, .5, .5), cor2=(.5, .5, .5), slot=(.5, .5, .5), luz=1., c
 _bin, _gru = {}, {}   # _gru: grupos de índices (início, quantidade) de cada malha
 def ler(nome):
     if nome in _bin: return _bin[nome]
-    b = abre(open(GL + nome + '.bin', 'rb').read()); mg, nv, ni, nn, na, ng = struct.unpack_from('<6I', b, 0); assert mg == 0x314D524D; sc = struct.unpack_from('<f', b, 24)[0]; p = 24 + 28
+    b = abre(open((GL if os.path.exists(GL + nome + '.bin') else DADOS) + nome + '.bin', 'rb').read()); mg, nv, ni, nn, na, ng = struct.unpack_from('<6I', b, 0); assert mg == 0x314D524D; sc = struct.unpack_from('<f', b, 24)[0]; p = 24 + 28
     no = [struct.unpack_from('<i8f', b, p + i * 36) for i in range(nn)]; p += nn * 36; an = [struct.unpack_from('<i7f', b, p + i * 32) for i in range(na)]; p += na * 32; _gru[nome] = [struct.unpack_from('<2I', b, p + i * 8) for i in range(ng)]; p += ng * 8
     v = np.frombuffer(b, dtype=[('p', '<i2', 4), ('n', 'i1', 4), ('u', '<i2', 2), ('i', 'u1', 4)], count=nv, offset=p); ix = np.frombuffer(b, '<u2', ni, p + nv * 20).reshape(-1, 3)
     _bin[nome] = (sc, no, an, v, ix); return _bin[nome]

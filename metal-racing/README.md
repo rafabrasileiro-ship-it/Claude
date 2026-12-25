@@ -5,15 +5,19 @@ peças e armas para melhorar, trilha de rock pesado e multiplayer de **1 a 4 apa
 código de sala).
 
 > Feito em **Java nativo Android**, com motor gráfico próprio em **OpenGL ES 3.0** e sem bibliotecas externas.
-> Precisa do Android 7.0 ou mais novo. O APK tem cerca de 99 MB (modelos, texturas, músicas, falas e efeitos).
+> Precisa do Android 7.0 ou mais novo. São dois arquivos: o jogo (cerca de 33 MB) e o pacote de dados, com cenários e músicas (cerca de 68 MB).
 
 ## Como instalar
-1. Aba **Actions** do GitHub → última execução de **Metal Racing APK** → baixe o artefato `metal-racing-apk`
-   (ou pegue `metal-racing/dist/metal-racing-vN.apk` no repositório).
-2. Abra o APK no celular e permita instalar de fontes desconhecidas.
+1. Pegue os **dois** arquivos em `metal-racing/dist/`: `metal-racing-vN.apk` (o jogo) e o `metal-racing-dados-vM.apk`
+   mais recente (cenários, objetos, efeitos e músicas). Os dois precisam vir do mesmo lugar, porque a assinatura tem de ser a mesma.
+2. No celular, abra cada um e permita instalar de fontes desconhecidas. O pacote de dados não cria ícone.
+3. Nas atualizações, basta o arquivo do jogo. O pacote só é reinstalado quando muda, e o jogo avisa quando for o caso.
 
 Compilar localmente (Android SDK instalado): `cd metal-racing && ./gradlew assembleRelease`
-→ `app/build/outputs/apk/release/app-release.apk`.
+→ `app/build/outputs/apk/release/app-release.apk` e `dados/build/outputs/apk/release/dados-release.apk`.
+
+**Pacote de dados** (`dados/`): se algo nele mudar, a compilação para e pede o número e o código novos em
+`dados/version.properties`. Um arquivo de mesmo nome em `app/src/main/assets` vale no lugar do que está no pacote.
 
 ## Como jogar
 **Câmera**: a corrida é vista de cima, inclinada, como nos clássicos do gênero. Quem preferir a vista por trás do carro escolhe
@@ -111,16 +115,23 @@ próximo ponto decide. Caixas de munição e de conserto ficam na parede. Vitór
 | `Race`, `AI` | simulação da corrida, armas/projéteis/hazards, pickups, voltas, bots com freada em curva e mira |
 | `Catalog`, `Loadout`, `Save` | chassis/peças/armas/planetas, equipamento, progresso em JSON |
 | `Net`, `NetSession`, `relay/relay.js` | UDP LAN + relay, lobby, snapshots 20 Hz, eventos confiáveis |
-| `MusicPlayer`, `AudioEngine`, `Announcer` | trilha em `res/raw` (MediaPlayer), mixer de efeitos, locutor com fila de prioridade (TTS + legenda) |
+| `MusicPlayer`, `AudioEngine`, `Announcer` | trilha (MediaPlayer, lida do pacote de dados), mixer de efeitos, locutor com fila de prioridade (TTS + legenda) |
+| `Dados` | acha e confere o pacote de dados e entrega os arquivos dele |
 | `GameView`, `MainActivity` | laço do jogo, toques, campanha, ciclo de vida |
 | `Motor`, `GlHost`, `Gfx`, `Stage`, `Shaders` | motor 3D: contexto, carga em segundo plano, qualidade automática, sombras, materiais, brilho e tom |
 | `CarGL`, `Encaixes`, `Garage`, `Bench` | veículos e armas (encaixes, rodas, peças móveis), a garagem e a bancada onde as peças são trocadas |
 | `RaceGL`, `WorldGL`, `Terrain`, `Build`, `Kit`, `Props`, `Fx` | a corrida em 3D: câmeras, pista, terreno, estruturas, cenário, partículas e clima |
 | `Ui`, `Screens`, `Hud`, `Icon`, `PilotArt` | interface: componentes, telas, painel da corrida |
 | `Renderer`, `CarArt` | desenho antigo em Canvas (só para aparelhos onde o motor 3D não inicia) |
+| `dados/` (APK à parte) | cenários, objetos, efeitos e músicas, sem código |
 | `arte/` (fora do APK) | roteiros de Blender e Python que geram modelos, texturas, céus, logotipo e ícone |
 | `loja/` (fora do APK) | textos, ícone, imagens e guia para publicar na Play Store |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
+
+### v117
+- **Dois arquivos em vez de um**: cenários, objetos, efeitos e músicas saíram do jogo para um pacote de dados, instalado uma vez. O arquivo do jogo caiu de 100 MB para 33 MB, e as próximas atualizações são só ele.
+- Sem o pacote, com um antigo ou com um de outra origem, o jogo abre uma tela dizendo o que instalar.
+- Nada muda no jogo em si, e o progresso salvo continua.
 
 ### v116
 - **Carro novo, o Chronos**: esportivo original inspirado nos cupês dos anos 80 das histórias de viagem no tempo. Inox, portas asa de gaivota, persianas, dois grandes bocais traseiros, reator, cabos e tubos de luz azul.

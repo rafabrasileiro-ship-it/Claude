@@ -16,6 +16,8 @@
     <!-- voz do locutor (falas sem gravação) -->
     <queries>
         <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
+        <!-- pacote de dados (cenários e músicas), um APK à parte -->
+        <package android:name="com.rafa.metalracing.dados" />
     </queries>
 
     <application
