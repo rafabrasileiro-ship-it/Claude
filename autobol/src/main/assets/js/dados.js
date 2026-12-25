@@ -58,7 +58,9 @@ export const niveisDe = (oficina, id) => PECAS.map((_, i) => Math.max(1, Math.mi
 export function carroCom(id, niveis) { const b = carroDe(id), r = { ...b, niveis }; PECAS.forEach((p, i) => { r[p.nota] = b[p.nota] + niveis[i] - 1; }); return r; }
 /** Quanto o carro melhorou, em média por nota (0 a 4). */
 export const melhora = niveis => niveis.reduce((s, n) => s + n - 1, 0) / PECAS.length;
-/** Rivais e companheiros também se preparam: ganham parte do que o jogador investiu. */
+/** Pontos que rivais e companheiros ganham em cada nota: um pedaço pequeno do que o jogador investiu (nada no Fácil, um quinto no Difícil). Mais que isso, melhorar o carro não adiantaria. */
+export const reforcoDos = (niveis, dif) => niveis ? melhora(niveis) * Math.min(2, dif) / 10 : 0;
+/** O mesmo carro com `b` pontos a mais em cada nota. */
 export function reforca(modelo, b) { if (!(b > 0)) return modelo; const r = { ...modelo, niveis: PECAS.map(() => 1 + Math.min(4, Math.round(b))) }; for (const [k] of ATRIBUTOS) r[k] = modelo[k] + b; return r; }
 
 /** Moedas de uma partida: { total, itens: [[texto, moedas]], vezes }. r = resultado do jogo. */
@@ -130,10 +132,10 @@ export const MODOS = [
 /* Copa: um jogo em cada estádio, final no Coliseu. dif: quanto os rivais apertam em cada jogo na copa Fácil, Média e Difícil. */
 export const COPA = [
   { estadio: 'maracana', rival: 'besouro', fase: 'Estreia', dif: [0, 0.3, 1], taca: 100 },
-  { estadio: 'antartida', rival: 'gatuno', fase: 'Oitavas', dif: [0, 0.7, 1.3], taca: 150 },
-  { estadio: 'lua', rival: 'foguete', fase: 'Quartas', dif: [0.2, 1, 1.6], taca: 200 },
-  { estadio: 'toquio', rival: 'flecha', fase: 'Semifinal', dif: [0.4, 1.35, 1.8], taca: 300 },
-  { estadio: 'coliseu', rival: 'brutus', fase: 'Final', dif: [0.6, 1.7, 2], taca: 800 },
+  { estadio: 'antartida', rival: 'gatuno', fase: 'Oitavas', dif: [0, 0.65, 1.25], taca: 150 },
+  { estadio: 'lua', rival: 'foguete', fase: 'Quartas', dif: [0.2, 0.85, 1.4], taca: 200 },
+  { estadio: 'toquio', rival: 'flecha', fase: 'Semifinal', dif: [0.4, 1.15, 1.65], taca: 300 },
+  { estadio: 'coliseu', rival: 'brutus', fase: 'Final', dif: [0.6, 1.5, 1.9], taca: 800 },
 ];
 
 /** Dificuldade de um número: 0 Fácil, 1 Médio, 2 Difícil; quebrados ficam no meio (a copa sobe aos poucos). */

@@ -1,7 +1,7 @@
 // Uma partida do começo ao fim: liga controles, simulação, IA, câmera, tela e som. Também toca a partida de fundo do menu.
 import { Partida, PASSO, limita, volta } from './sim.js';
 import { pensa } from './ia.js';
-import { CARROS, carroDe, carroCom, reforca, melhora, estadioDe, difDe } from './dados.js';
+import { CARROS, carroDe, carroCom, reforca, reforcoDos, estadioDe, difDe } from './dados.js';
 import { Vista, Gravador } from './partida3d.js';
 
 export const CORES = ['#1559e8', '#e5281c'];
@@ -10,7 +10,7 @@ const R = Math.random, sorteia = l => l[R() * l.length | 0];
 /** Escala os carros: o jogador, os companheiros e os rivais, sem repetir dentro do time. niveis: peças do carro do jogador;
     dif (0 a 2) diz quanto do investimento dele os outros acompanham: nada no Fácil, um terço no Médio, dois terços no Difícil. */
 export function escala(meu, n, rival, niveis = null, dif = 0) {
-  const t = [[], []], b = niveis ? melhora(niveis) * Math.min(2, dif) / 3 : 0;
+  const t = [[], []], b = reforcoDos(niveis, dif);
   if (meu) t[0].push({ modelo: niveis ? carroCom(meu, niveis) : carroDe(meu), humano: true });
   if (rival) t[1].push({ modelo: reforca(carroDe(rival), b), humano: false });
   for (const time of t) while (time.length < n) time.push({ modelo: reforca(sorteia(CARROS.filter(c => !time.some(j => j.modelo.id === c.id) && !(n === 1 && c.id === meu))), b), humano: false });
@@ -30,7 +30,7 @@ export class Jogo {
     this.vista = new Vista(E, this.p, this.modelos, { cores: CORES, meu: this.meu, reflexo: 1, leve: this.motor.leve });
     this.nomes = cfg.nomes || ['AZUL', E.est.time]; this.acum = 0; this.t = 0; this.animo = [0.3, 0.3]; this.ola = -9; this.semGol = 0; this.pulaT = 0; this.lento = 1;
     this.camera.modo = fundo ? 'tv' : this.prefs.camera; this.camera.corta(); this.ctl.larga(); this.ganhou = null; this.dicas = fundo ? null : { passo: this.prefs.jogos ? 9 : 0, t: 0 };
-    this.vista.le(this.g.foto(0), this.g.foto(1), 1); E.placar({ nomes: this.nomes, placar: [0, 0], tempo: '' });
+    this.vista.le(this.g.foto(0), this.g.foto(1), 1); E.placar(this.nomes, [0, 0], null);
     if (fundo) this.estado = 'jogo'; else { this.hud.comeca(this.p, CORES, this.nomes); this.muda('abertura'); }
     return this;
   }
@@ -64,7 +64,7 @@ export class Jogo {
     const eu = this.eu, dono = p.bola.dono, carrega = eu && dono === eu && eu.carga >= 0; let mira = null;
     if (carrega) { const m = p.mira(eu, eu.carga); mira = this.m = Object.assign(this.m || {}, { rumo: m.rumo, noGol: m.noGol, carga: eu.carga }); }
     const c = this.eu ? vista.carros[this.meu].s : null;
-    if (this.fundo) camera.voo(this.E.est, this.t + 3, dt);
+    if (this.fundo) camera.voo(this.E.est, this.t + 3, dt, vista.b);
     else if (this.estado === 'abertura') this.abertura(dt, c);
     else if (this.estado === 'gol' && this.autorS) camera.gol(this.autorS, this.E.est, dt, this.t);
     else if (this.estado === 'fim') { camera.rumoGol = 2.6; camera.gol(c, this.E.est, dt, this.t); }
@@ -74,7 +74,7 @@ export class Jogo {
     if (!this.fundo) {
       this.hud.quadro(p, vista, camera.cam, this.estado === 'jogo' ? this.meu : -1, this.estado !== 'jogo');
       const a = p.acaoDe(eu); this.ctl.mostra(a, eu.carga, eu.tanque, a === 'bote' && eu.esperaBote > 0); this.ensina(dt);
-      this.E.placar({ nomes: this.nomes, placar: p.placar, tempo: p.ouro ? 'OURO' : `${Math.ceil(p.tempo) / 60 | 0}:${String(Math.ceil(p.tempo) % 60).padStart(2, '0')}` });
+      this.E.placar(this.nomes, p.placar, p.ouro ? -1 : Math.ceil(p.tempo));
       if (this.estado === 'gol' && this.t > 2.3) this.comecaReplay();
       if (this.estado === 'fim' && this.t > 3.4) { this.muda('acabou'); this.aoFim(this.resultado()); }
     } else if (this.estado === 'gol' && this.t > 2.6) this.volta();

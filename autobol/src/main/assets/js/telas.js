@@ -26,7 +26,7 @@ ${TELA_OFICINA(voltar, passa)}
       <div class="tiras">${ESTADIOS.map(e => `<button type="button" class="tira" data-est="${e.id}" style="--foto:url(tex/mini_${e.id}.jpg)"><span><b>${e.nome}</b><i>${e.lugar}</i><em>${e.dica}</em></span></button>`).join('')}</div>
       <footer>${grupo('Times', 'modo', MODOS.map(m => [m.id, m.nome]))}${dificuldade()}${grupo('Tempo', 'tempo', TEMPOS)}<button class="b forte" data-a="partida">Jogar</button></footer></section>
 
-    <section class="tela copa" data-t="copa"><header>${voltar}<h2>Copa dos Cinco Estádios</h2></header><ol class="chave"></ol><footer>${dificuldade()}<p class="recado"></p><button class="b fino" data-a="recomeca">Recomeçar</button><button class="b forte" data-a="jogacopa"></button></footer></section>
+    <section class="tela copa" data-t="copa"><header>${voltar}<h2>Copa dos Cinco Estádios</h2></header><ol class="chave"></ol><footer>${dificuldade()}<p class="recado"></p><button class="b fino" data-a="recomeca">Recomeçar</button><button class="b fino" data-a="melhoracopa">Oficina</button><button class="b forte" data-a="jogacopa"></button></footer></section>
 
     <section class="tela folha" data-t="opcoes"><div class="papel"><h2>Opções</h2><div class="lista">
       ${grupo('Câmera', 'camera', [['tv', 'De cima'], ['atras', 'Atrás do carro']])}${grupo('Som', 'som', [[true, 'Ligado'], [false, 'Desligado']])}${grupo('Música', 'musica', [[true, 'Ligada'], [false, 'Desligada']])}${grupo('Torcida', 'torcida', [[true, 'Com'], [false, 'Sem']])}${grupo('Replay dos gols', 'replay', [[true, 'Mostrar'], [false, 'Pular']])}${grupo('Vibração', 'vibra', [[true, 'Sim'], [false, 'Não']])}${grupo('Analógico', 'canhoto', [[false, 'Na esquerda'], [true, 'Na direita']])}${grupo('Imagem', 'qualidade', [['auto', 'Automática'], ['alta', 'Bonita'], ['leve', 'Leve']])}${grupo('Quadros por segundo', 'fps', [[false, 'Esconder'], [true, 'Mostrar']])}</div><button class="b forte" data-a="volta">Pronto</button></div></section>
@@ -80,7 +80,7 @@ ${TELA_OFICINA(voltar, passa)}
   copa() {
     const k = this.prefs.copa || { etapa: 0, jogos: [] };
     this.q('.chave').innerHTML = COPA.map((j, i) => { const e = estadioDe(j.estadio), r = k.jogos[i], s = r ? 'feito' : i === k.etapa ? 'vez' : 'falta'; return `<li class="${s}" style="--foto:url(tex/mini_${e.id}.jpg)"><span><i>${j.fase}</i><b>${e.nome}</b><em>${r ? `${r[0]} a ${r[1]}` : i === k.etapa ? `contra ${carroDe(j.rival).nome}` : ''}</em></span></li>`; }).join('');
-    const j = COPA[k.etapa]; this.q('[data-a="recomeca"]').hidden = !k.etapa; this.q('[data-a="jogacopa"]').textContent = k.etapa ? `Jogar: ${j.fase}` : 'Começar'; this.q('.copa .recado').textContent = k.etapa ? `Seu carro: ${carroDe(k.carro).nome}` : 'Vença os cinco jogos para levar a taça.';
+    const j = COPA[k.etapa]; this.q('[data-a="recomeca"]').hidden = !k.etapa; this.q('[data-a="melhoracopa"]').hidden = !k.carro; this.q('[data-a="jogacopa"]').textContent = k.etapa ? `Jogar: ${j.fase}` : 'Começar'; this.q('.copa .recado').textContent = k.etapa ? `Seu carro: ${carroDe(k.carro).nome}` : 'Vença os cinco jogos para levar a taça.';
   }
 
   resultado(r, extra) {

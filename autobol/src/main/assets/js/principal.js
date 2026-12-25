@@ -46,7 +46,7 @@ const jogaCopa = () => { const k = prefs.copa, j = COPA[k.etapa]; partida({ meu:
 const acoes = {
   clique() { som.liga(); som.toca('clique', 0.5, { bus: som.tela, varia: 0.04 }); }, abriu(t) { if (t === 'oficina') { som.carrega(OFICINA); oficina.entra(vitrine); } else oficina.sai(); }, gira: dx => vitrine && vitrine.arrasta(dx),
   vitrine(id) { if (!vitrine) return; vitrine.mostra(id, niveisDe(prefs.oficina, id)); oficina.troca(); som.toca('troca', 0.55, { bus: som.tela }); },
-  oficina() { copa = false; naVitrine('oficina'); }, melhora() { telas.abre('oficina', true); }, investe() { prefs.carro = ultima.cfg.meu; naVitrine('oficina'); }, peca: i => oficina.peca(i), nivel: n => oficina.nivel(n), capo: () => oficina.capo(), instala: () => oficina.instala(), pulaCena: () => vitrine && vitrine.pula(),
+  oficina() { copa = false; naVitrine('oficina'); }, melhora() { telas.abre('oficina', true); }, investe() { prefs.carro = ultima.cfg.meu; naVitrine('oficina'); }, melhoracopa() { prefs.carro = prefs.copa.carro; naVitrine('oficina'); }, peca: i => oficina.peca(i), nivel: n => oficina.nivel(n), capo: () => oficina.capo(), instala: () => oficina.instala(), pulaCena: () => vitrine && vitrine.pula(),
   jogar() { copa = false; garagem(); }, copa() { copa = true; if (prefs.copa && prefs.copa.etapa > 0) telas.abre('copa'); else garagem(); },
   escolheu() { som.toca('confirma', 0.6, { bus: som.tela, varia: 0 }); if (copa) { prefs.copa = { etapa: 0, jogos: [], carro: prefs.carro }; prefs.salva(); telas.abre('copa', true); } else telas.abre('estadio', true); },
   partida() { partida({ meu: prefs.carro, modo: prefs.modo, dif: prefs.dif, tempo: prefs.tempo, nomes: ['VOCÊ', estadioDe(prefs.estadio).time] }, prefs.estadio); },

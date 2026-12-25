@@ -230,13 +230,37 @@ function criaTraves(est, cor) {
 
 /* ------------------------------------------------------------------ placar */
 
+/** Nomes e gols são uma imagem, refeita só quando sai gol. O relógio são quatro algarismos escolhidos no shader: trocar o segundo não envia nada para a placa de vídeo. */
 function criaPlacar(vis, lugares) {
-  const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 204;
-  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
-  const mat = new THREE.MeshBasicMaterial({ map: tex, toneMapped: true, color: new THREE.Color().setScalar(vis.placar.luz || 1) }), g = new THREE.Group();
-  for (const l of lugares) { const m = new THREE.Mesh(new THREE.PlaneGeometry(l.larg, l.alt), mat); m.position.set(l.x, l.y, l.z); m.rotation.y = l.giro; g.add(m); }
-  let antes = '';
-  g.userData.mostra = dados => { const k = JSON.stringify(dados); if (k === antes) return; antes = k; vis.placar.desenha(cv.getContext('2d'), cv.width, cv.height, dados); tex.needsUpdate = true; };
+  const W = 1024, H = 204, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const c2 = cv.getContext('2d', { alpha: false }), tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  // folha de algarismos: 0 a 9, dois-pontos e a palavra OURO, em branco; o shader pinta
+  const R = vis.placar.relogio, cg = document.createElement('canvas'), m = Math.max(10, R.brilho || 0); let g2 = cg.getContext('2d'); const fonte = `700 ${R.corpo}px ${R.fonte}`; g2.font = fonte;
+  const larg = t => g2.measureText(t).width, u = Math.ceil(Math.max(...'0123456789'.split('').map(larg))), dp = Math.ceil(larg(':')), pal = Math.ceil(larg('OURO')), passo = u + 2 * m, A = Math.ceil(R.corpo * 1.1) + 2 * m;
+  cg.width = passo * 11 + pal + 2 * m; cg.height = A; g2 = cg.getContext('2d'); g2.font = fonte; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillStyle = g2.strokeStyle = g2.shadowColor = '#fff'; g2.shadowBlur = R.brilho || 0; g2.lineJoin = 'round'; g2.lineWidth = R.corpo * (R.contorno || 0);
+  const poe = (t, x) => { if (R.contorno) g2.strokeText(t, x, A / 2); g2.fillText(t, x, A / 2); }; '0123456789:'.split('').forEach((t, i) => poe(t, passo * (i + 0.5))); poe('OURO', passo * 11 + m + pal / 2);
+  const glifos = new THREE.CanvasTexture(cg); glifos.colorSpace = THREE.NoColorSpace; glifos.anisotropy = 4;
+  const uD = { value: new THREE.Vector4(-2, 0, 0, 0) }, mat = new THREE.MeshBasicMaterial({ map: tex, toneMapped: true, color: new THREE.Color().setScalar(vis.placar.luz || 1) }), g = new THREE.Group();
+  mat.onBeforeCompile = s => {
+    Object.assign(s.uniforms, { uD, uGlifos: { value: glifos }, uCorT: { value: new THREE.Color(R.cor).convertLinearToSRGB() } });
+    s.fragmentShader = 'uniform sampler2D uGlifos; uniform vec4 uD; uniform vec3 uCorT;\n' + s.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+      { vec2 q = vMapUv * vec2(${W}.0, ${H}.0), e = vec2(${cg.width}.0, ${A}.0), dx = dFdx(q) / e, dy = dFdy(q) / e; q -= vec2(${W / 2}.0, ${(H - R.y).toFixed(1)}); float k = 0.0, y = q.y / e.y + 0.5;
+        #define GLIFO(casa, onde, larg) if (abs(q.x - (onde)) < (larg) * 0.5 + ${m}.0) k = max(k, textureGrad(uGlifos, vec2(((casa) + q.x - (onde)) / e.x, y), dx, dy).a);
+        if (abs(q.y) < ${(A / 2).toFixed(1)}) {
+          if (uD.x > -0.5) { GLIFO((uD.x + 0.5) * ${passo}.0, ${(-(u + dp / 2)).toFixed(1)}, ${u}.0) GLIFO(${(10.5 * passo).toFixed(1)}, ${(-u / 2).toFixed(1)}, ${dp}.0) GLIFO((uD.y + 0.5) * ${passo}.0, ${(dp / 2).toFixed(1)}, ${u}.0) GLIFO((uD.z + 0.5) * ${passo}.0, ${(u + dp / 2).toFixed(1)}, ${u}.0) }
+          else if (uD.x > -1.5) { GLIFO(${(passo * 11 + m + pal / 2).toFixed(1)}, 0.0, ${pal}.0) }
+        }
+        if (k > 0.0) diffuseColor.rgb = pow(mix(pow(diffuseColor.rgb / diffuse, vec3(0.4545)), uCorT, k), vec3(2.2)) * diffuse; }`);      // mistura como a tela mistura: o brilho fica igual ao dos nomes
+  };
+  mat.customProgramCacheKey = () => 'placar' + vis.id; mat.userData.u = { uGlifos: { value: glifos } };                                        // para sair da memória junto com o estádio
+  for (const l of lugares) { const o = new THREE.Mesh(new THREE.PlaneGeometry(l.larg, l.alt), mat); o.position.set(l.x, l.y, l.z); o.rotation.y = l.giro; g.add(o); }
+  let nomes = null, a = -1, b = -1, falta = 0, antes = null;
+  /** tempo em segundos inteiros; -1 = gol de ouro, null = apagado. O gol aparece alguns quadros depois, longe do quadro cheio de efeitos em que a bola entra. */
+  g.userData.mostra = (ns, placar, tempo) => {
+    if (tempo !== antes) { antes = tempo; if (tempo === null) uD.value.x = -2; else if (tempo < 0) uD.value.x = -1; else uD.value.set(Math.min(9, tempo / 60 | 0), tempo % 60 / 10 | 0, tempo % 10, 0); }
+    if (nomes === ns && a === placar[0] && b === placar[1]) return; if (nomes === ns && placar[0] + placar[1] > 0 && falta++ < 14) return;
+    falta = 0; nomes = ns; a = placar[0]; b = placar[1]; vis.placar.desenha(c2, W, H, { nomes, placar }); tex.needsUpdate = true;
+  };
   return g;
 }
 
@@ -281,7 +305,7 @@ export async function carregaEstadio(est, renderer, { cores = ['#1559e8', '#e528
   // reflexos: fotografa o estádio pronto uma vez
   const cc = new THREE.CubeCamera(0.3, 900, cubo); cc.position.set(0, 2.2, 0); cc.update(renderer, cena);
   const pm = new THREE.PMREMGenerator(renderer), env = pm.fromCubemap(cubo.texture); pm.dispose();
-  u.uAmb.value = cubo.texture;
+  u.uAmb.value.dispose(); u.uAmb.value = cubo.texture;
   cena.environment = env.texture; cena.environmentIntensity = vis.ambiente || 1;
   const traves = criaTraves(est, cores), redes = [-1, 1].map(l => criaRede(est, u, l, vis.rede || '#ffffff'));
   cena.add(traves, ...redes);

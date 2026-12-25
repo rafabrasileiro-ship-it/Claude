@@ -1,7 +1,8 @@
 // Um "jogador de verdade" simulado (reação lenta, direção simples) contra o computador, para calibrar a dificuldade.
-//   node testes/pessoa.mjs [reação em segundos, padrão 0.30] [vezes]
+//   node testes/pessoa.mjs [reação em segundos, padrão 0.30] [vezes] [nível das peças, 1 a 5]
+//   node testes/pessoa.mjs copa [reação] [vezes] [nível das peças]     chance de passar em cada jogo da copa
 import { Worker, isMainThread, workerData, parentPort } from 'node:worker_threads'; import { cpus } from 'node:os';
-import { Partida, PASSO, volta } from '../src/main/assets/js/sim.js'; import { pensa } from '../src/main/assets/js/ia.js'; import { CARROS, ESTADIOS, DIFICULDADES } from '../src/main/assets/js/dados.js';
+import { Partida, PASSO, volta } from '../src/main/assets/js/sim.js'; import { pensa } from '../src/main/assets/js/ia.js'; import { CARROS, ESTADIOS, DIFICULDADES, COPA, carroCom, carroDe, estadioDe, difDe, reforcoDos, reforca } from '../src/main/assets/js/dados.js';
 
 /** Vê o campo com atraso, vai reto na bola, leva até o gol e chuta de perto. Não prevê nem desvia. */
 export function pessoa(p, c, m, reacao) {
@@ -17,15 +18,19 @@ export function pessoa(p, c, m, reacao) {
   }
   const dx = ax - c.x, dz = az - c.z, n = Math.hypot(dx, dz) || 1, dif = Math.abs(volta(Math.atan2(dx, dz) - c.h)), f = n < 9 && dif > 1 ? 0.45 : 1; cmd.x = dx / n * f; cmd.z = dz / n * f;
 }
-function jogo({ est, n, dif, carro, semente, reacao }) {
-  const D = DIFICULDADES, r = k => CARROS[(semente * 5 + k * 7) % 6], p = new Partida({ estadio: ESTADIOS[est], tempo: 120, semente, difs: [D[Math.max(1, dif)], D[dif]], times: [Array.from({ length: n }, (_, k) => ({ modelo: k ? r(k) : CARROS[carro], humano: !k })), Array.from({ length: n }, (_, k) => ({ modelo: r(k + 3) }))] }), m = {}, c = p.times[0][0];
+function jogo({ est, n, dif, carro, semente, reacao, nivel = 1, etapa }) {
+  const j = COPA[etapa], d = j ? j.dif[dif] : dif, pecas = Array(6).fill(nivel), b = reforcoDos(pecas, d), r = k => reforca(CARROS[(semente * 5 + k * 7) % 6], b);
+  const p = new Partida({ estadio: j ? estadioDe(j.estadio) : ESTADIOS[est], tempo: 120, semente, difs: [difDe(Math.max(1, d)), difDe(d)], times: [Array.from({ length: n }, (_, k) => ({ modelo: k ? r(k) : carroCom(CARROS[carro].id, pecas), humano: !k })), Array.from({ length: n }, (_, k) => ({ modelo: j ? reforca(carroDe(j.rival), b) : r(k + 3) }))] }), m = {}, c = p.times[0][0];
   for (let i = 0; i < 25000 && p.fase !== 'fim'; i++) { pessoa(p, c, m, reacao); pensa(p, PASSO); p.passo(); p.eventos.length = 0; if (p.fase === 'gol' && p.tFase > 1) p.segue(); }
-  return { dif, n, carro, a: p.placar[0], b: p.placar[1], meus: c.gols, ouro: p.ouro };
+  return { dif, n, carro, etapa, a: p.placar[0], b: p.placar[1], meus: c.gols, ouro: p.ouro };
 }
-if (!isMainThread) parentPort.postMessage(workerData.map(jogo));
+if (!isMainThread) { if (workerData.pessoa) parentPort.postMessage(workerData.pessoa.map(jogo)); }
 else if (process.argv[1].endsWith('pessoa.mjs')) {
-  const reacao = +(process.argv[2] || 0.3), vezes = +(process.argv[3] || 40), T = []; for (const dif of [0, 1, 2]) for (const n of [1, 2, 3]) for (let k = 0; k < vezes; k++) T.push({ est: k % 5, n, dif, carro: k % 6, semente: k * 97 + dif * 7 + n, reacao });
-  const N = cpus().length, R = (await Promise.all(Array.from({ length: N }, (_, i) => new Promise((ok, no) => new Worker(new URL(import.meta.url), { workerData: T.filter((_, k) => k % N === i) }).on('message', ok).on('error', no))))).flat();
+  const copa = process.argv[2] === 'copa', a = process.argv.slice(copa ? 3 : 2), reacao = +(a[0] || 0.3), vezes = +(a[1] || 40), nivel = +(a[2] || 1), T = [];
+  for (const dif of [0, 1, 2]) if (copa) for (let etapa = 0; etapa < COPA.length; etapa++) for (let k = 0; k < vezes; k++) T.push({ n: 1, dif, etapa, carro: k % 6, semente: k * 97 + dif * 7 + etapa, reacao, nivel }); else for (const n of [1, 2, 3]) for (let k = 0; k < vezes; k++) T.push({ est: k % 5, n, dif, carro: k % 6, semente: k * 97 + dif * 7 + n, reacao, nivel });
+  const N = cpus().length, R = (await Promise.all(Array.from({ length: N }, (_, i) => new Promise((ok, no) => new Worker(new URL(import.meta.url), { workerData: { pessoa: T.filter((_, k) => k % N === i) } }).on('message', ok).on('error', no))))).flat();
   console.log('por carro (todas as partidas): ' + CARROS.map((c, i) => { const l = R.filter(r => r.carro === i); return `${c.nome} ${Math.round(l.filter(r => r.a > r.b).length / l.length * 100)}%`; }).join('  '));
-  for (const dif of [0, 1, 2]) console.log(DIFICULDADES[dif].nome.padEnd(8), [1, 2, 3].map(n => { const l = R.filter(r => r.dif === dif && r.n === n), md = f => (l.reduce((s, r) => s + f(r), 0) / l.length).toFixed(1); return `${n}x${n}: ganha ${Math.round(l.filter(r => r.a > r.b).length / l.length * 100)}% (${md(r => r.a)} a ${md(r => r.b)}, meus ${md(r => r.meus)})`; }).join('   '));
+  const pct = l => Math.round(l.filter(r => r.a > r.b).length / l.length * 100); console.log(`reação ${reacao} s, peças no nível ${nivel}`);
+  if (copa) for (const dif of [0, 1, 2]) console.log(DIFICULDADES[dif].nome.padEnd(8), COPA.map((j, i) => `${j.fase} ${pct(R.filter(r => r.dif === dif && r.etapa === i))}%`).join('   '));
+  else for (const dif of [0, 1, 2]) console.log(DIFICULDADES[dif].nome.padEnd(8), [1, 2, 3].map(n => { const l = R.filter(r => r.dif === dif && r.n === n), md = f => (l.reduce((s, r) => s + f(r), 0) / l.length).toFixed(1); return `${n}x${n}: ganha ${Math.round(l.filter(r => r.a > r.b).length / l.length * 100)}% (${md(r => r.a)} a ${md(r => r.b)}, meus ${md(r => r.meus)})`; }).join('   '));
 }

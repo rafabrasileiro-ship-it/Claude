@@ -14,7 +14,7 @@ export class Camera {
   tela(w, h) { const a = w / h; this.asp = a; this.cam.aspect = a; this.em = limita((a - 0.55) / 0.9, 0, 1); this.fov = 50 + 16 * (1 - this.em); this.cam.fov = this.fov; this.cam.updateProjectionMatrix(); }
 
   /** Recomeça do zero (sem deslizar do lugar antigo). */
-  corta() { this.pronta = false; }
+  corta() { this.pronta = false; if (this.vao) { this.vao = false; this.cam.clearViewOffset(); } }
   /** Passa do enquadramento atual para o do jogo em `s` segundos. */
   transita(s) { this.p0.copy(this.cam.position); this.a0.copy(this.alvo); this.mist = 0; this.dMist = s; }
 
@@ -47,8 +47,12 @@ export class Camera {
     else { const s = b.x > 0 ? -1 : 1; this.lr = this.lr || s; this.p2.set(limita(b.x + this.lr * 13, -est.W + 2, est.W - 2), 3.0 + b.y * 0.25, limita(b.z - lado * 7, -est.L + 3, est.L - 3)); this.a2.set(b.x, b.y * 0.8, b.z + lado * 2.5); this.move(dt, 5, 9); }
   }
 
-  /** Voo de apresentação do estádio (menus). */
-  voo(est, t, dt) {
+  /** Voo de apresentação do estádio (menus). Em pé, o painel cobre a metade de baixo: o centro da imagem sobe para a parte livre e a câmera acompanha a bola. */
+  voo(est, t, dt, b) {
+    if (this.asp < 1) {
+      const a = t * 0.05 + 0.5, d = 25; this.vao = true; this.cam.setViewOffset(1000 * this.asp, 1000, 0, 245, 1000 * this.asp, 1000);
+      this.p2.set(limita(b.x + Math.sin(a) * d, 2 - est.W, est.W - 2), 9.2, limita(b.z + Math.cos(a) * d, 2 - est.L, est.L - 2)); this.a2.set(b.x, 1.6, b.z); this.move(dt, 1.1, 2.2); return;
+    }
     const a = t * 0.05 + 0.5, x = Math.sin(a) * est.W * 0.72, z = Math.cos(a) * est.L * 0.70, y = 9 + 3.2 * Math.sin(t * 0.13);
     this.p2.set(x, y, z); this.a2.set(-x * 0.55, 6.2, -z * 0.75); this.move(dt, 3, 3);
   }
