@@ -130,6 +130,11 @@ próximo ponto decide. Caixas de munição e de conserto ficam na parede. Vitór
 | `loja/` (fora do APK) | textos, ícone, imagens e guia para publicar na Play Store |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v120
+- **Derrapagem**: o som agora entra e sai suavemente, e cada tipo de veículo tem o seu: asfalto, pneu pesado, fora de estrada, o cavalo mecânico Jacaré, as rodas de aço da locomotiva, a esteira e o flutuante. O tom muda com o tamanho do pneu e o peso do carro.
+- **Parafuso**: quem cai continua renascendo depois dele, mas demora um pouco mais para voltar.
+- O pacote de dados não mudou: basta atualizar o jogo.
+
 ### v119
 - **Contagem de voltas e colocação corrigidas**: um carro arremessado para longe da pista podia ganhar uma volta ao renascer. Era assim que uma retardatária passava à sua frente e chegava em 1º.
 - A volta agora só conta quando o carro passa, em ordem, por quatro pontos do circuito. Voo, pancada, explosão, renascimento ou atraso de rede não dão nem tiram volta.

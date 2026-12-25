@@ -38,4 +38,4 @@ Botões, joystick ou inclinação do aparelho. Posição e tamanho dos controles
 Sem anúncios e sem compras.
 
 **Novidades desta versão (até 500 caracteres):**
-Contagem de voltas corrigida: a volta só vale quando o carro passa por todo o circuito. Retardatários arremessados para fora da pista não ganham mais voltas nem posições.
+Novos sons de derrapagem para cada tipo de veículo e tamanho de pneu, com entrada e saída suaves. Ajuste em quem cai do parafuso.

@@ -255,7 +255,7 @@ final class Race {
 
     void destroy(Car c) {
         if (!c.alive) return;
-        c.alive = false; c.hp = 0; c.respawnT = 2.5f; c.deaths++;
+        c.alive = false; c.hp = 0; c.respawnT = 2.5f + c.skipT; c.skipT = 0f; c.deaths++;
         c.vx = c.vy = 0; if (arena != null) { c.gvx = c.gvy = c.gvz = 0f; c.gsp = 0f; exZ = c.z; }
         if (c.fell) {   // caiu para fora do circuito: renasce no centro da pista, no ponto (da pista) onde explodiu
             Track.Proj tp = new Track.Proj();
@@ -387,7 +387,8 @@ final class Race {
         if (d > track.n / 2f) d -= track.n; else if (d < -track.n / 2f) d += track.n;
         c.progress += d; c.lastF = c.pr.idxF;
         int z = track.zoneAt(c.idx);
-        if (c.z > (track.kind == 3 ? track.rampZ[c.idx] : 0f) - 0.5f && z != Track.GAP && z != Track.RAMP && Math.abs(c.pr.d) < track.halfW) c.lastSafe = c.idx;
+        if (track.screwIdx >= 0 && c.inLoop && c.onScrew) { c.lastSafe = track.screwExit; c.skipT = track.screwPenalty(c.x, c.y); }   // o outro aparelho está no parafuso: se cair, volta depois dele
+        else if (!c.inLoop && c.z > (track.kind == 3 ? track.rampZ[c.idx] : 0f) - 0.5f && z != Track.GAP && z != Track.RAMP && Math.abs(c.pr.d) < track.halfW && (track.kind == 3 || !track.inLoopZone(c.idx))) { c.lastSafe = c.idx; c.skipT = 0f; }
     }
 
     /** Cliente: reposiciona o carro local após respawn ordenado pelo host. */

@@ -52,6 +52,11 @@ final class Track {
     int screwIdx = -1, screwDir = 1, screwExit = -1, screwTurns = 2;
     /** Metros percorridos sobre a fita e metros vencidos na reta. */
     static float screwLen(int turns) { return screw(turns).len; }
+    /** Espera extra para quem cai do parafuso em (x, y) e renasce na saída: o tempo de percorrer o que faltava, a um ritmo de corrida. */
+    float screwPenalty(float x, float y) {
+        float done = (x - px[screwIdx]) * tx[screwIdx] + (y - py[screwIdx]) * ty[screwIdx];
+        return Math.max(.5f, Math.min(3.5f, (screwAdv(screwTurns) - done) / 55f));
+    }
     static float screwAdv(int turns) { return screw(turns).adv; }
     /** Quadro da fita em s, no referencial da reta: out = {ponto, frente, teto} em (reta, esquerda, cima) e, se couber, a lateral. */
     static void screwFrame(float s, float u, int dir, int turns, float[] out) { screw(turns).at(s, u, dir, out); }

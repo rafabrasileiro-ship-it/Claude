@@ -55,6 +55,7 @@ final class Car {
     float pitch, ppitch;                // inclinação no looping (0 = rodas no chão, π = de cabeça para baixo)
     boolean onScrew; float screwX;      // onScrew: o "looping" em curso é o parafuso (screwX = avanço em metros)
     boolean onTL, tlB;                  // onTL: a fita em curso é uma transição da pista de dois níveis (tlB: false = A, cima → baixo; true = B, baixo → cima); screwX = q (m)
+    float skipT;   // segundos a mais no renascimento de quem caiu do parafuso e vai voltar depois dele
     boolean inLoop, loopFail, loopDone, rodeScrew, loopCrash; float loopTh, loopV, loopLat;   // loopLat: posição lateral do carro na fita (igual à da entrada)
 
     /** Guarda a pose antes de um passo de física. */
@@ -384,7 +385,7 @@ final class Car {
                 }
             }
         }
-        if (grounded && zone != Track.GAP && zone != Track.RAMP && z > lv - 0.5f && !loopFail && !tr.inLoopZone(idx)) lastSafe = idx;
+        if (grounded && zone != Track.GAP && zone != Track.RAMP && z > lv - 0.5f && !loopFail && !tr.inLoopZone(idx)) { lastSafe = idx; skipT = 0f; }
 
         // progresso
         float d = pr.idxF - lastF;
@@ -551,7 +552,7 @@ final class Car {
         vy = (tr.ty[i] * sf[3] + tr.ny[i] * sf[4]) * v;
         vz = sf[5] * v;
         inLoop = false; onScrew = false; grounded = false; loopFail = true; pitch = 0f;
-        lastSafe = tr.screwExit;
+        lastSafe = tr.screwExit; skipT = tr.screwPenalty(x, y);
     }
 
     // ---------------------------------------------------------------- pista de dois níveis: meio-parafuso + meio-looping

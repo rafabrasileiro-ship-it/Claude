@@ -40,4 +40,4 @@ No ads and no purchases.
 (The game text is in Brazilian Portuguese.)
 
 **What's new (up to 500 characters):**
-Lap counting fixed: a lap only counts once the car has covered the whole circuit. Lapped cars thrown off the track no longer gain laps or positions.
+New skid sounds for each vehicle type and tyre size, now fading in and out smoothly. Tweak for cars that fall off the corkscrew.

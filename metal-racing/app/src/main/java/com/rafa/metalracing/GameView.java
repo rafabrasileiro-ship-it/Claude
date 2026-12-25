@@ -340,7 +340,8 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     void update(float dt) {
         if (!sounds && !motor.loading()) { sounds = true; act.runOnUiThread(() -> skid.load(act, ann::load)); }   // depois da carga gráfica
         ann.update(dt);
-        skid.update(dt, me != null ? me.lateralSlip : 0f, me != null ? me.speed() : 0f, st == St.RACE && !paused && race != null && me != null && me.alive && me.grounded && race.phase == 1, save.sfxVol, skidKind());
+        final int sk = me != null ? SkidSound.kindOf(me.lo.chassis, looseGround()) : SkidSound.ASPHALT;
+        skid.update(dt, me != null ? me.lateralSlip : 0f, me != null ? me.speed() : 0f, st == St.RACE && !paused && race != null && me != null && me.alive && me.grounded && race.phase == 1, save.sfxVol, sk, me != null ? SkidSound.pitchOf(me.lo.chassis, sk) : 1f);
         if (!paused) editLayout = false;
         if (toastT > 0) toastT -= dt;
         for (int i = msgs.size() - 1; i >= 0; i--) { Object[] m = msgs.get(i); m[2] = (Float) m[2] - dt; if ((Float) m[2] <= 0f) msgs.remove(i); }
@@ -480,13 +481,8 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
     /** Aceleração automática: opção das configurações, sempre ligada no multiplayer (sem botão de gás na tela). */
     boolean gasAuto() { return save.autoGas || mode == 2; }
 
-    /** Tipo do som de derrapagem do carro do jogador: piso solto (lama, gelo, óleo), pneu pesado (diesel) ou asfalto. */
-    private int skidKind() {
-        if (me == null) return SkidSound.ASPHALT;
-        if (me.surface == Track.MUD || me.surface == Track.ICE || me.surface == Track.OIL) return SkidSound.LOOSE;
-        int sh = me.ch.shape;
-        return sh == Catalog.SH_PICKUP || sh == Catalog.SH_TRUCK || sh == Catalog.SH_HALFTRACK || sh == Catalog.SH_TRACTOR || sh == Catalog.SH_LOCO || sh == Catalog.SH_APC || sh == Catalog.SH_TATRA ? SkidSound.HEAVY : SkidSound.ASPHALT;
-    }
+    /** O carro do jogador está em piso solto (lama, gelo, óleo)? */
+    private boolean looseGround() { return me != null && (me.surface == Track.MUD || me.surface == Track.ICE || me.surface == Track.OIL); }
 
     int musicList() { return st == St.RACE || st == St.PODIUM ? MusicPlayer.RACE : MusicPlayer.MENU; }
 
