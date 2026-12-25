@@ -28,8 +28,15 @@ Código principal: `app/src/main/java/com/rafa/dino/GameView.java` (desenho com 
 
 ---
 
-# Autobol, futebol de carros
+# Autobol, futebol de carros e mundo aberto
 
 ![Uma partida no Coliseu](autobol/fotos/coliseu.jpg)
 
-Outro jogo deste repositório: futebol com carros em 3D, seis carros com especialidades diferentes, oficina para melhorar cada um e cinco estádios, do Coliseu à Lua. O APK também fica na pasta `dist/`. Como jogar e como instalar: [autobol/README.md](autobol/README.md).
+![Corrida pela costa no mundo aberto](autobol/fotos/mundo.jpg)
+
+Outro jogo deste repositório, em 3D, com dois modos:
+
+- **Futebol:** seis carros com especialidades diferentes, oficina para melhorar cada um e cinco estádios, do Coliseu à Lua.
+- **Mundo aberto:** uma ilha italiana com sete cidades, carros da máfia dos anos 1930 e 1950, volante e pedais na tela e doze trabalhos da família.
+
+O APK também fica na pasta `dist/`. Como jogar e como instalar: [autobol/README.md](autobol/README.md).

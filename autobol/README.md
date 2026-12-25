@@ -1,12 +1,18 @@
-# Autobol, futebol de carros
+# Autobol, futebol de carros e mundo aberto
+
+Dois jogos em um, em 3D, para Android e para o navegador.
 
 ![Uma partida no Coliseu](fotos/coliseu.jpg)
 
-Futebol jogado com carros, em 3D. Encoste na bola e ela gruda na frente do carro: leve até o gol, ou segure o botão para lançar de longe. Só que o rival pode roubar.
+**Futebol de carros.** Encoste na bola e ela gruda na frente do carro: leve até o gol, ou segure o botão para lançar de longe. Só que o rival pode roubar.
+
+![Corrida pela costa no mundo aberto](fotos/mundo.jpg)
+
+**[Mundo aberto](#mundo-aberto).** Dirija carros da máfia dos anos 1930 e 1950 por uma ilha italiana, com volante, acelerador e freio na tela.
 
 O nome vem do autobol, futebol com carros de verdade que [clubes cariocas jogaram nos anos 1970](https://www.gazetasp.com.br/gazeta-mais/clubes-cariocas-ja-disputaram-futebol-de-carros-nos-anos-1970/).
 
-## Como jogar
+## Como jogar futebol
 
 | | Celular | Teclado | Controle |
 |---|---|---|---|
@@ -16,13 +22,15 @@ O nome vem do autobol, futebol com carros de verdade que [clubes cariocas jogara
 | Turbo | botão TURBO | Shift | gatilho direito |
 | Pausar e trocar a câmera | botão de pausa | P e C | Start e Y |
 
+Prefere volante e pedais? Em **Opções**, ligue "Direção no futebol: Com pedais" e aparecem os botões ACELERAR e FREAR.
+
 - **Conduzir:** a bola acompanha o carro. Meia-volta com turbo solta a bola, menos com o Besouro.
 - **Roubar:** encoste a frente do carro na bola do rival, ou dê o bote. Ele faz o mesmo com você.
 - **Turbo:** os raios no chão enchem o tanque.
 - **Em dupla ou trio:** quando a bola está com um companheiro, o botão vira PEDIR e ele passa para você.
 - **Empate:** vale o gol de ouro, quem marcar primeiro ganha.
 
-## Os seis carros
+## Os seis carros do futebol
 
 Todos têm a mesma soma de pontos. O que muda é onde cada um é o melhor.
 
@@ -69,7 +77,7 @@ Ao comprar um motor, o capô abre, a talha tira o motor velho, encaixa o novo e 
 | ![Arena Neon](fotos/toquio.jpg) **Arena Neon, Tóquio.** Piso liso: a bola corre mais. | ![Arena Gelada](fotos/antartida.jpg) **Arena Gelada, Antártida.** Gelo: o carro derrapa e a bola não para. |
 | ![Base Lunar](fotos/lua.jpg) **Base Lunar, Lua.** Gravidade baixa: a bola flutua. | |
 
-## Modos
+## Modos do futebol
 
 - **Partida rápida:** 1 x 1, 2 x 2 ou 3 x 3, de 1, 2 ou 4 minutos.
 - **Copa dos Cinco Estádios:** cinco jogos, um em cada estádio, com rivais cada vez melhores. A final é no Coliseu. O progresso fica salvo no aparelho.
@@ -82,9 +90,75 @@ Os dois podem ser jogados em três dificuldades:
 | **Médio** | já marcam, roubam e usam o turbo | 1,5 vez |
 | **Difícil** | quase tão rápidos quanto você, reagem na hora e erram pouco | o dobro |
 
+## Mundo aberto
+
+A Isola Serena é uma ilha de quase 3 km de ponta a ponta, inspirada no mapa [Italy](https://wiki.beamng.com/Italy) do BeamNG.drive. São 25 km de estradas entre praia, vinhas, colinas da Toscana e uma serra de 300 metros, com sete cidades no caminho.
+
+Na tela inicial, toque em **Mundo aberto**, escolha o carro, a cor e a hora do dia (dia, fim de tarde ou noite) e toque em **Dirigir**.
+
+![O mapa da ilha, com as cidades e os trabalhos](fotos/mapa.jpg)
+
+### Como dirigir
+
+| | Celular | Teclado | Controle |
+|---|---|---|---|
+| Virar o volante | analógico | A e D, ou setas para os lados | analógico esquerdo |
+| Acelerar | botão ACELERAR | W ou seta para cima | gatilho direito |
+| Frear e, parado, dar ré | botão FREAR | S ou seta para baixo | gatilho esquerdo |
+| Freio de mão, para virar derrapando | botão FREIO DE MÃO | Espaço | A |
+| Buzina, farol e câmera | botões na tela | H, L e C | X, direcional para cima e Y |
+| Mapa e trabalhos | toque na bússola | M | Select |
+| Voltar para a estrada | botão de pausa | R | direcional para baixo |
+
+- **Quanto mais longe o dedo vai, mais o volante vira.** ACELERAR e FREAR também aceitam escorregar o dedo de um para o outro.
+- **Olhar em volta:** arraste o dedo no meio da tela.
+- **Canhoto:** em **Opções**, "Analógico: Na direita" troca os lados.
+- **Batidas** amassam a lataria no lugar em que o carro encostou. A oficina de Fastello conserta de graça.
+
+### Os carros da máfia
+
+![Os seis carros: Padrino, Bandito, Contrabando, Capo, Diva e Palermo](fotos/mafia.jpg)
+
+| Carro | Ano | O que é | Máxima | Como anda |
+|---|---|---|---|---|
+| **Padrino** | 1931 | limusine do chefe | 148 km/h | pesada e muito resistente |
+| **Bandito** | 1934 | cupê de fuga | 164 km/h | leve e bom de curva |
+| **Contrabando** | 1938 | caminhonete do vinho | 132 km/h | lenta, mas sobe tudo |
+| **Capo** | 1956 | sedã rabo de peixe | 182 km/h | forte na reta, balança na curva |
+| **Diva** | 1957 | barchetta de corrida | 208 km/h | a mais rápida e a mais frágil |
+| **Palermo** | 1957 | carrinho da família | 118 km/h | pequeno, passa em qualquer beco |
+
+Todos já vêm liberados, cada um com cinco cores. São modelos inventados, no estilo da época.
+
+### As sete cidades
+
+| | |
+|---|---|
+| ![Lucera](fotos/lugar_lucera.jpg) **Lucera.** A cidade da praça grande, no centro da ilha. | ![Portino](fotos/lugar_portino.jpg) **Portino.** O porto dos pescadores. |
+| ![Castelletto](fotos/lugar_castelletto.jpg) **Castelletto.** O castelo no alto do morro. | ![Fastello](fotos/lugar_fastello.jpg) **Fastello.** A vila da família, onde fica a oficina. |
+| ![Conca Azzurra](fotos/lugar_conca.jpg) **Conca Azzurra.** A praia da enseada. | ![Villapace](fotos/lugar_villapace.jpg) **Villapace.** Ciprestes, ao pé da serra. |
+| ![Città Vecchia](fotos/lugar_vecchia.jpg) **Città Vecchia.** A cidade murada. | |
+
+Fora delas há o farol, a torre do Monte Radio, a pedreira de mármore, as ruínas da abadia e o píer. Cada lugar descoberto rende moedas.
+
+### Trabalhos da família
+
+São doze. Pare num anel de luz na rua, ou escolha no mapa.
+
+| Trabalho | Tipo | O que fazer |
+|---|---|---|
+| **Vinho da Conca**, **Azeite do castelo**, **Peixe fresco** | entrega | chegar a tempo sem quebrar a carga |
+| **A avó do Don**, **O noivo atrasado** | passageiro | chegar a tempo sem freada nem curva brusca |
+| **Giro di Lucera**, **Costa a costa** | corrida | vencer três famílias rivais |
+| **Subida do Monte Radio**, **Correio das fazendas** | contra o relógio | bater o tempo |
+| **Os Corvo na cola**, **A mala trocada** | fuga | despistar os carros pretos ou chegar ao esconderijo |
+| **Pó de mármore** | derrapagem | somar pontos de lado na pedreira |
+
+Cada um vale medalha de bronze, prata ou ouro, e quanto melhor a medalha, mais moedas. São as mesmas moedas da [oficina](#oficina) do futebol. A dificuldade também vale aqui: muda o tempo das entregas e a velocidade dos rivais e de quem persegue. No Médio cada trabalho paga 1,5 vez, no Difícil paga o dobro.
+
 ## 60 quadros por segundo ou mais
 
-O jogo mira 60 quadros por segundo e, em telas de 90 ou 120 Hz, tenta acompanhar a tela. Se o aparelho não dá conta, ele mesmo alivia a nitidez, a sombra e a torcida aos poucos, sem parar a partida, e volta a caprichar quando sobra folga.
+O jogo mira 60 quadros por segundo e, em telas de 90 ou 120 Hz, tenta acompanhar a tela. Se o aparelho não dá conta, ele mesmo alivia a nitidez, as sombras e os detalhes aos poucos, sem parar o jogo, e volta a caprichar quando sobra folga.
 
 Em **Opções** dá para escolher a imagem (Automática, Bonita ou Leve) e ligar o contador de quadros por segundo.
 
@@ -93,13 +167,15 @@ Em **Opções** dá para escolher a imagem (Automática, Bonita ou Leve) e ligar
 1. Na pasta [`dist/`](../dist) do repositório, baixe o `autobol-v….apk` pelo celular.
 2. Abra o arquivo e permita "instalar apps de fontes desconhecidas" quando o Android pedir.
 
-Versões novas instalam por cima da antiga, sem perder a copa, as moedas nem as peças. O jogo não usa internet.
+Versões novas instalam por cima da antiga, sem perder a copa, as moedas, as peças nem as medalhas. O jogo não usa internet.
 
 ## Por dentro
 
 - O jogo é uma página web (`src/main/assets`), em JavaScript puro com [Three.js](https://threejs.org). O aplicativo Android só abre essa página em tela cheia.
 - `js/sim.js` e `js/ia.js` são a física, as regras e os adversários. Não dependem de tela, então rodam também no Node.
 - `js/ritmo.js` mede cada quadro e decide a qualidade da imagem. `js/oficina.js` e `js/vitrine.js` são a oficina e a troca do motor.
+- `js/mundo/` é o mundo aberto: `dirige.js` é a física do carro (molas, pneus, câmbio, batidas), `rotas.js` acha os caminhos e dirige os outros carros, `trabalhos.js` são as regras dos doze trabalhos. Também rodam no Node.
+- `arte/mundo/` gera a ilha inteira: relevo, estradas, cidades, vegetação, luz e mapa.
 - Carros, motores, peças, goleiros e estádios são modelados por programa no Blender, e os sons são gravações reais. Tudo isso é gerado pelos arquivos de `arte/`.
 
 Para abrir no computador, sirva a pasta e entre em `http://localhost:8000`:
@@ -114,10 +190,11 @@ Para compilar o aplicativo, com o Android SDK instalado:
 ./gradlew :autobol:assembleRelease
 ```
 
-Para conferir as regras e o equilíbrio, com o Node 22:
+Para conferir as regras, a direção e o equilíbrio, com o Node 22:
 
 ```
 node autobol/testes/regras.mjs            # regras: gol, roubo, gol de ouro, dificuldades, peças, moedas...
+node autobol/testes/mundo.mjs             # mundo aberto: estradas ligadas, física, batidas, os seis carros em todos os trabalhos
 node autobol/testes/ritmo.mjs             # ajuste automático da imagem para segurar os 60 quadros
 node autobol/testes/equilibrio.mjs        # computador contra computador: ritmo e força de cada carro
 node autobol/testes/pessoa.mjs            # um jogador simulado contra cada dificuldade

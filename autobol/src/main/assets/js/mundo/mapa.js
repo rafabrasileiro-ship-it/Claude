@@ -62,16 +62,27 @@ export class Carta {
   pede() { if (!this.vez) { this.vez = true; requestAnimationFrame(() => { this.vez = false; if (this.p) this.desenha(); }); } }
   tela(x, z) { return [(x - this.x) * this.e + this.w / 2, (z - this.z) * this.e + this.h / 2]; }
   escolhe(cx, cy) {
-    const q = this.el.getBoundingClientRect(), x = cx - q.left, y = cy - q.top; let m = 26, r = null; for (const t of this.p.pontosT) { const [a, b] = this.tela(t.x, t.z), d = Math.hypot(a - x, b - y); if (d < m) { m = d; r = t.d; } }
-    this.toca(this.x + (x - this.w / 2) / this.e, this.z + (y - this.h / 2) / this.e, r);
+    const q = this.el.getBoundingClientRect(), x = cx - q.left, y = cy - q.top; let m = 26, r = null; for (const t of this.icones()) { const d = Math.hypot(t.x - x, t.y - y); if (d < m) { m = d; r = t; } }
+    if (r && !r.d) { const o = this.p.oficina; this.toca(o.x, o.z, null); } else this.toca(this.x + (x - this.w / 2) / this.e, this.z + (y - this.h / 2) / this.e, r && r.d);
+  }
+  get raio() { return lim(11 + (this.e - 0.2) * 9, 11, 17); }
+  /** Trabalhos e oficina com o lugar deles na tela. Os que cairiam um em cima do outro se afastam o bastante para os dois aparecerem. */
+  icones() {
+    const { p } = this, r = this.raio, l = [{ q: p.oficina }, ...p.pontosT.map(q => ({ q, d: q.d }))]; for (const i of l) [i.x, i.y] = this.tela(i.q.x, i.q.z);
+    for (let n = 0; n < 10; n++) for (let i = 0; i < l.length; i++) for (let k = i + 1; k < l.length; k++) { const a = l[i], b = l[k], dx = b.x - a.x || 0.01, dy = b.y - a.y, m = Math.hypot(dx, dy), f = (r * 2.2 - m) / m / 2; if (f > 0) { a.x -= dx * f; a.y -= dy * f; b.x += dx * f; b.y += dy * f; } }
+    return l;
   }
   desenha() {
     const { g, p, w, h, d, e } = this; if (!p || !this.img) return; g.setTransform(d, 0, 0, d, 0, 0); g.fillStyle = '#7fa9ab'; g.fillRect(0, 0, w, h); const [x0, y0] = this.tela(-MEIO, -MEIO), l = LADO * e; g.imageSmoothingQuality = 'high'; g.drawImage(this.img, x0, y0, l, l);
     g.save(); g.translate(w / 2, h / 2); g.scale(e, e); g.translate(-this.x, -this.z); if (p.alvo) caminho(g, rota(p), 4.5 / e, '#2f7bff'); g.restore();
     const tam = lim(13 + (e - 0.2) * 16, 11, 21); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
-    for (const L of LUGARES) { const [x, y] = this.tela(L.x, L.z), f = L.cidade ? tam : tam * 0.80, sabe = this.prefs.lugares.includes(L.id), dy = -L.r * 0.70 * e - f * 0.6; g.font = L.cidade ? `700 ${f}px Cinzel` : `700 ${f * 1.12}px 'Barlow Condensed'`; g.lineWidth = f * 0.32; g.strokeStyle = '#f7eed6ee'; g.strokeText(L.cidade ? L.nome.toUpperCase() : L.nome, x, y + dy); g.fillStyle = sabe ? TINTA : '#7a6a55'; g.fillText(L.cidade ? L.nome.toUpperCase() : L.nome, x, y + dy); if (!L.cidade) disco(g, x, y, 5, sabe ? '#c2392b' : '#b9a98c'); }
-    const r = lim(11 + (e - 0.2) * 9, 11, 17); { const [x, y] = this.tela(p.oficina.x, p.oficina.z); sinal(g, 'oficina', x, y, r * 0.9, COR_TIPO.oficina, TINTA); }
-    for (const t of p.pontosT) { const [x, y] = this.tela(t.x, t.z), s = this.marcado === t.d; if (s) disco(g, x, y, r * 1.42, '#ffffff'); sinal(g, t.d.tipo, x, y, s ? r * 1.18 : r, COR_TIPO[t.d.tipo], claro(COR_TIPO[t.d.tipo])); const f = this.prefs.feitos[t.d.id]; if (f) disco(g, x + r * 0.8, y - r * 0.8, r * 0.46, ['', '#c57b41', '#d5dae0', '#ffc81a'][f]); }
+    const r = this.raio, icones = this.icones();
+    for (const L of LUGARES) {
+      const [x, y] = this.tela(L.x, L.z), f = L.cidade ? tam : tam * 0.80, sabe = this.prefs.lugares.includes(L.id), nome = L.cidade ? L.nome.toUpperCase() : L.nome; g.font = L.cidade ? `700 ${f}px Cinzel` : `700 ${f * 1.12}px 'Barlow Condensed'`; let ny = y - L.r * 0.70 * e - f * 0.6; const meia = g.measureText(nome).width / 2;
+      for (let n = 0; n < 3; n++) { const q = icones.find(i => Math.abs(i.x - x) < meia + r && Math.abs(i.y - ny) < f * 0.55 + r); if (!q) break; ny = q.y - r * 1.05 - f * 0.70; }   // ícone em cima do nome: o nome sobe
+      g.lineWidth = f * 0.32; g.strokeStyle = '#f7eed6ee'; g.strokeText(nome, x, ny); g.fillStyle = sabe ? TINTA : '#7a6a55'; g.fillText(nome, x, ny); if (!L.cidade) disco(g, x, y, 5, sabe ? '#c2392b' : '#b9a98c');
+    }
+    for (const { x, y, d: t } of icones) { if (!t) { sinal(g, 'oficina', x, y, r * 0.95, COR_TIPO.oficina, TINTA); continue; } const s = this.marcado === t; if (s) disco(g, x, y, r * 1.42, '#ffffff'); sinal(g, t.tipo, x, y, s ? r * 1.18 : r, COR_TIPO[t.tipo], claro(COR_TIPO[t.tipo])); const f = this.prefs.feitos[t.id]; if (f) disco(g, x + r * 0.8, y - r * 0.8, r * 0.46, ['', '#c57b41', '#d5dae0', '#ffc81a'][f]); }
     if (p.alvo && !p.alvo.rota) { const [x, y] = this.tela(p.alvo.x, p.alvo.z); g.beginPath(); g.moveTo(x, y); g.lineTo(x - 9, y - 20); g.arc(x, y - 24, 10, Math.PI * 0.86, Math.PI * 0.14); g.closePath(); g.fillStyle = '#2f7bff'; g.fill(); g.lineWidth = 2.5; g.strokeStyle = '#fff'; g.stroke(); disco(g, x, y - 24, 4.5, '#fff', '#fff'); }
     { const c = p.carro, [x, y] = this.tela(c.x, c.z); g.save(); g.translate(x, y); g.rotate(Math.PI - c.h); seta(g, 14); g.restore(); }
   }
