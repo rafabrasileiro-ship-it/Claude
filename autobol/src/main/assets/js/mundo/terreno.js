@@ -1,0 +1,53 @@
+// O terreno da ilha: uma árvore de quadrados, finos perto da câmera e grossos longe, todos desenhados numa chamada só.
+// A altura vem de uma textura; perto da troca de nível os pontos deslizam até a malha mais grossa, então não há degrau nem pulo.
+import * as THREE from '../lib/three.module.min.js';
+import { AR, FIM } from './comum.js';
+import { LE_SOMBRA } from '../sombra.js';
+
+const N = 1025, Q = 8, NIVEIS = 8, PASSO = 3.125, MEIO = 1600;    // cada quadrado tem 8 x 8 casas; o maior cobre a ilha toda
+
+export const ALBEDO = `uniform sampler2D uChao, uLuzT, uMist, uDet;
+vec3 corDoChao(vec3 p, vec3 n) {
+  vec2 uv = (p.xz + 1600.0) / 3200.0; vec3 a = texture2D(uChao, uv).rgb, m = texture2D(uMist, uv).rgb; float g = max(0.0, 1.0 - m.r - m.g - m.b);
+  vec3 d1 = texture2D(uDet, p.xz * 0.19).rgb, d2 = texture2D(uDet, vec2(p.x * 0.8 - p.z * 0.6, p.x * 0.6 + p.z * 0.8) * 0.031).rgb, d = d1 * 0.62 + d2 * 0.38;
+  if (m.g > 0.04) { vec2 q = abs(n.x) > abs(n.z) ? p.zy : p.xy; float s = smoothstep(0.20, 0.42, 1.0 - n.y); if (s > 0.0) d.b = mix(d.b, texture2D(uDet, q * vec2(0.13, 0.17)).b * 0.6 + texture2D(uDet, q * 0.034).b * 0.4, s); }
+  float L = distance(p, cameraPosition), q = d.r * g + d.g * m.r + d.b * m.g + 0.5 * m.b; if (L < 34.0) { vec3 f = texture2D(uDet, vec2(p.x * 0.6 + p.z * 0.8, p.z * 0.6 - p.x * 0.8) * 0.83).rgb; q += ((f.r * g + f.g * m.r + f.b * m.g + (f.g * 0.4 + 0.3) * m.b) - 0.5) * 0.55 * smoothstep(34.0, 8.0, L); }
+  a = max(mix(vec3(dot(a, vec3(0.3, 0.6, 0.1))), a, 1.16), 0.0) * 0.88; return a * (0.12 + 1.76 * q); }`;
+
+export class Terreno {
+  constructor(chao, u) {
+    const H = chao.H, tex = this.tex = new THREE.DataTexture(H, N, N, THREE.RedFormat, THREE.FloatType); tex.needsUpdate = true; this.H = H; this.alcance = 170; this.max = 1400;
+    // altura mínima e máxima de cada quadrado, em todos os níveis
+    this.mm = []; let n = (N - 1) / Q, a = new Float32Array(n * n * 2);
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { let lo = 1e9, hi = -1e9; for (let y = 0; y <= Q; y++) for (let x = 0; x <= Q; x++) { const h = H[(i * Q + y) * N + j * Q + x]; if (h < lo) lo = h; if (h > hi) hi = h; } a[(i * n + j) * 2] = lo; a[(i * n + j) * 2 + 1] = hi; }
+    this.mm.push(a); while (n > 1) { const m = n >> 1, b = new Float32Array(m * m * 2); for (let i = 0; i < m; i++) for (let j = 0; j < m; j++) { const k = (i * 2 * n + j * 2) * 2, l = k + n * 2; b[(i * m + j) * 2] = Math.min(a[k], a[k + 2], a[l], a[l + 2]); b[(i * m + j) * 2 + 1] = Math.max(a[k + 1], a[k + 3], a[l + 1], a[l + 3]); } this.mm.push(b); a = b; n = m; }
+    const geo = new THREE.InstancedBufferGeometry(), p = [], idx = []; for (let z = 0; z <= Q; z++) for (let x = 0; x <= Q; x++) p.push(x, 0, z);
+    for (let z = 0; z < Q; z++) for (let x = 0; x < Q; x++) { const k = z * (Q + 1) + x; idx.push(k, k + Q + 1, k + 1, k + 1, k + Q + 1, k + Q + 2); }
+    geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(p), 3)); geo.setIndex(idx); this.nos = new Float32Array(this.max * 4); this.at = new THREE.InstancedBufferAttribute(this.nos, 4); this.at.setUsage(THREE.DynamicDrawUsage); geo.setAttribute('no', this.at); geo.instanceCount = 0; this.geo = geo;
+    this.uCam = { value: new THREE.Vector3() };
+    this.mat = new THREE.ShaderMaterial({
+      uniforms: { ...u, uAlt: { value: tex }, uCamT: this.uCam },
+      vertexShader: `precision highp sampler2D; attribute vec4 no; varying vec3 vP, vN; uniform sampler2D uAlt; uniform vec3 uCamT;
+        float alt(ivec2 g) { return texelFetch(uAlt, clamp(g, ivec2(0), ivec2(${N - 1})), 0).r; }
+        vec3 ponto(ivec2 g) { return vec3(float(g.x) * ${PASSO} - ${MEIO}.0, alt(g), float(g.y) * ${PASSO} - ${MEIO}.0); }
+        void main() { int s = int(no.z + 0.5); ivec2 g = ivec2(no.xy + 0.5) + ivec2(position.xz + 0.5) * s; vec3 a = ponto(g); float d = length(vec3(a.x - uCamT.x, uCamT.y, a.z - uCamT.z)), k = clamp((d / no.w - 0.72) / 0.24, 0.0, 1.0);
+          if (k > 0.0) a = mix(a, ponto(g - (ivec2(position.xz + 0.5) & 1) * s), k);
+          int e = max(s, 1); float w = float(e) * ${2 * PASSO}; vN = normalize(vec3(alt(g - ivec2(e, 0)) - alt(g + ivec2(e, 0)), w, alt(g - ivec2(0, e)) - alt(g + ivec2(0, e))));
+          vP = a; gl_Position = projectionMatrix * viewMatrix * vec4(a, 1.0); }`,
+      fragmentShader: `varying vec3 vP, vN; ${AR} ${LE_SOMBRA} ${ALBEDO}
+        void main() { vec3 n = normalize(vN), a = corDoChao(vP, n), l = texture2D(uLuzT, (vP.xz + 1600.0) / 3200.0).rgb;
+          float s = passaSol(vP.xz - uSolD.xz / uSolD.y * vP.y); vec3 c = a * (luzDe(l, s) + farol(vP, n)); gl_FragColor = vec4(comAr(c, vP), 1.0);${FIM}}`,
+    });
+    this.malha = new THREE.Mesh(geo, this.mat); this.malha.frustumCulled = false; this.malha.matrixAutoUpdate = false; this.malha.renderOrder = 0.5;
+  }
+
+  /** Escolhe os quadrados para a câmera de agora. v: Visao já apontada; chao: altura do terreno embaixo dela. */
+  escolhe(v, alturaCam) { this.v = v; this.n = 0; this.hc = Math.max(0, alturaCam); this.uCam.value.set(v.x, this.hc, v.z); this.desce(NIVEIS - 1, 0, 0); this.geo.instanceCount = this.n; this.at.clearUpdateRanges(); this.at.addUpdateRange(0, this.n * 4); this.at.needsUpdate = true; }
+  desce(l, i, j) {
+    const n = (N - 1) / Q >> l, t = Q * PASSO * (1 << l), x = j * t - MEIO, z = i * t - MEIO, m = this.mm[l], k = (i * n + j) * 2, v = this.v; if (m[k + 1] < -9 || !v.caixa(x, m[k], z, x + t, m[k + 1], z + t)) return;
+    const dx = Math.max(x - v.x, v.x - x - t, 0), dz = Math.max(z - v.z, v.z - z - t, 0), d = Math.sqrt(dx * dx + dz * dz + this.hc * this.hc);
+    if (l === 0 || d > this.alcance * (1 << l - 1)) { if (this.n >= this.max) return; const q = this.n++ * 4, a = this.nos; a[q] = j * Q << l; a[q + 1] = i * Q << l; a[q + 2] = 1 << l; a[q + 3] = l === NIVEIS - 1 ? 1e9 : this.alcance * (1 << l); return; }
+    const a = v.z > z + t / 2 ? 1 : 0, b = v.x > x + t / 2 ? 1 : 0; this.desce(l - 1, i * 2 + a, j * 2 + b); this.desce(l - 1, i * 2 + a, j * 2 + 1 - b); this.desce(l - 1, i * 2 + 1 - a, j * 2 + b); this.desce(l - 1, i * 2 + 1 - a, j * 2 + 1 - b);
+  }
+  descarta() { this.tex.dispose(); this.geo.dispose(); this.mat.dispose(); }
+}

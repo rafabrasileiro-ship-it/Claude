@@ -1,12 +1,12 @@
 # Árvores e lavouras. Duas versões de cada árvore: a de perto, feita de tufos de folhas (malha exportada), e a de longe, um retrato em 8 ângulos com a
-# luz separada em sol / céu / tronco, para o jogo poder mudar a hora do dia. Uso: plantas3d.py i/n (partes em paralelo), depois plantas3d.py junta
+# luz separada em sol / céu / tronco, para o jogo poder mudar a hora do dia. Uso: plantas3d.py i/n (partes em paralelo) ou plantas3d.py oliveira (só o retrato dela), depois plantas3d.py junta
 from base import *  # noqa
 import json, pickle
 import numpy as np
 
 TIPOS = ['cipreste', 'pinheiro', 'oliveira', 'carvalho', 'choupo', 'palmeira', 'arbusto']
-DIM = dict(cipreste=(3.0, 11.8), pinheiro=(10.4, 11.6), oliveira=(5.4, 4.8), carvalho=(9.6, 9.2), choupo=(4.6, 14.6), palmeira=(6.4, 9.6), arbusto=(3.0, 2.0))   # quadro do retrato: largura, altura (m)
-CW, CH = 128, 160; SOL = np.array([-.55, .62, .56]); SOL = SOL / np.linalg.norm(SOL)
+DIM = dict(cipreste=(3.0, 11.8), pinheiro=(10.4, 11.6), oliveira=(6.4, 5.4), carvalho=(9.6, 9.2), choupo=(4.6, 14.6), palmeira=(6.4, 9.6), arbusto=(3.9, 2.4))   # quadro do retrato: largura, altura (m)
+CW, CH = 256, 320; SOL = np.array([-.55, .62, .56]); SOL = SOL / np.linalg.norm(SOL)
 ATLAS = dict(carvalho=(0, 0, 256, 256), pinheiro=(256, 0, 256, 256), oliveira=(512, 0, 256, 256), cipreste=(768, 0, 256, 256), palma=(0, 256, 512, 256), capim=(512, 256, 256, 256), vinha=(0, 512, 512, 256), girassol=(512, 512, 512, 256), sebe=(0, 768, 512, 256), trigo=(512, 768, 512, 256), arbusto=(768, 256, 256, 256))
 
 
@@ -134,7 +134,7 @@ def retrato(tipo):
     for k in range(8):
         c = camera(L, A, k * math.pi / 4, A / 2 - .12, CW, CH); P = []
         for passe in ('sol', 'ceu', 'mascara'):
-            l.energy = math.pi if passe == 'sol' else 0; bg.inputs[1].default_value = 1 if passe == 'ceu' else 0; bg.inputs[0].default_value = (1, 1, 1, 1); s.cycles.samples = 48 if passe != 'mascara' else 16; vl = bpy.context.view_layer
+            l.energy = math.pi if passe == 'sol' else 0; bg.inputs[1].default_value = 1 if passe == 'ceu' else 0; bg.inputs[0].default_value = (1, 1, 1, 1); s.cycles.samples = 28 if passe != 'mascara' else 16; vl = bpy.context.view_layer
             if passe == 'mascara':
                 for m, e in ((f, 0), (t, 1)):
                     n = m.node_tree.nodes; em = n.get('em') or n.new('ShaderNodeEmission'); em.name = 'em'; em.inputs[0].default_value = (e, e, e, 1); out = [q for q in n if q.type == 'OUTPUT_MATERIAL'][0]; ant = out.inputs[0].links[0].from_socket; m['ant'] = ant.node.name; m.node_tree.links.new(em.outputs[0], out.inputs[0])
@@ -204,6 +204,9 @@ def quadro(nome):
 
 # ------------------------------------------------------------------ malha de perto
 
+MIOLO = dict(cipreste=(.72, .90), choupo=(.50, .84), carvalho=(.60, .66), pinheiro=(.62, .42), arbusto=(.60, .62), oliveira=(.50, .48))      # tamanho do miolo em relação à copa: largura, altura
+
+
 def densidade(B, P, d, passos=14, alc=7.0):
     """Quanto de copa existe no caminho de cada ponto na direção d."""
     T = np.zeros(len(P))
@@ -234,7 +237,7 @@ def perto(tipo):
                     V.append(p_); U.append(u_); N.append(np.array([0, 1., 0]) * .8 + (p_ - cen) / 4); M.append(0)
                 I.extend([k0, k0 + 1, k0 + 2, k0, k0 + 2, k0 + 3])
     else:
-        nc = dict(cipreste=46, pinheiro=44, oliveira=36, carvalho=58, choupo=44, arbusto=15)[tipo]; tam = dict(cipreste=1.75, pinheiro=2.9, oliveira=1.65, carvalho=2.7, choupo=2.0, arbusto=1.35)[tipo]; ar = np.array([a[0] * a[1] + a[0] * a[2] for _, a in B]); cont = np.maximum(1, np.round(ar / ar.sum() * nc)).astype(int)
+        nc = dict(cipreste=92, pinheiro=84, oliveira=64, carvalho=112, choupo=88, arbusto=26)[tipo]; tam = dict(cipreste=1.55, pinheiro=2.5, oliveira=1.5, carvalho=2.35, choupo=1.75, arbusto=1.2)[tipo]; ar = np.array([a[0] * a[1] + a[0] * a[2] for _, a in B]); cont = np.maximum(1, np.round(ar / ar.sum() * nc)).astype(int)
         for (c, a), m in zip(B, cont):
             for k in range(m):
                 g = (k + r.rand()) * 2.4; e = 1 - 2 * (k + .5) / m if m > 1 else r.uniform(-.2, .8); e = e * .8 + .12; d = np.array([math.cos(g) * math.sqrt(1 - e * e), e, math.sin(g) * math.sqrt(1 - e * e)])
@@ -243,6 +246,19 @@ def perto(tipo):
                 else:
                     p = np.array(c) + d * np.array(a) * .60; n = d + r.normal(size=3) * .38; n /= np.linalg.norm(n); u = np.cross(n, r.normal(size=3)); u /= np.linalg.norm(u); v = np.cross(n, u); s = tam * r.uniform(.8, 1.15) * (.75 + .25 * min(a[0] / 1.5, 1.2)); q = [p - u * s / 2 - v * s / 2, p + u * s / 2 - v * s / 2, p + u * s / 2 + v * s / 2, p - u * s / 2 + v * s / 2]
                 cartao(q, [.75 * (z - np.array(c)) / np.array(a) + .45 * (z - cen) / 3 + d * .4 for z in q])
+    if tipo in MIOLO:                                               # miolo fechado, para não ver o céu através da copa
+        n, m = (7, 7) if tipo in ('cipreste', 'choupo') else (8, 5); k = len(V); lo = np.min([np.array(c) - a for c, a in B], 0); hi = np.max([np.array(c) + a for c, a in B], 0); f = MIOLO[tipo]
+        for i in range(m + 1):
+            t = i / m; el = (t - .5) * math.pi; yy = (lo[1] + hi[1]) / 2 + (hi[1] - lo[1]) / 2 * f[1] * (math.sin(el) if tipo not in ('cipreste', 'choupo') else 2 * t - 1)
+            for j in range(n + 1):
+                a = j / n * 2 * math.pi; d = np.array([math.cos(a), 0, math.sin(a)]); R0 = 0                      # raio da copa nesta altura e direção
+                for q in np.linspace(.1, 6, 60):
+                    if any((((np.array([0, yy, 0]) + d * q - np.array(c)) / np.array(e)) ** 2).sum() < 1 for c, e in B):
+                        R0 = q
+                q = R0 * f[0] * (1 if 0 < i < m else .02) * (1 + .10 * math.sin(j % n * 2.6 + i * 1.7)); V.append(np.array([0, yy, 0]) + d * q); U.append([(x + w * (.18 + .64 * abs(((j * 2 / n) % 2) - 1))) / 1024, (y + h * (.22 + .6 * abs(((i * 1.5 / m) % 2) - 1))) / 1024]); N.append(d + np.array([0, (2 * t - 1) * .8, 0])); M.append(.5)
+        for i in range(m):
+            for j in range(n):
+                a = k + i * (n + 1) + j; I.extend([a, a + n + 1, a + 1, a + 1, a + n + 1, a + n + 2])
     P = np.array(V); Nn = np.array(N); Nn /= np.linalg.norm(Nn, axis=1, keepdims=True)
     if B:
         S = np.exp(-densidade(B, P, SOL) * .55); C = np.mean([np.exp(-densidade(B, P, q / np.linalg.norm(q), 8, 5) * .45) for q in np.array([[0, 1, 0], [.7, .6, 0], [-.7, .6, 0], [0, .6, .7], [0, .6, -.7]])], 0)
@@ -282,6 +298,9 @@ def junta():
 if __name__ == '__main__':
     if sys.argv[1] == 'junta':
         junta()
+    elif sys.argv[1] in TIPOS:
+        for t in sys.argv[1:]:
+            retrato(t)
     else:
         i, n = map(int, sys.argv[1].split('/')); T = [('r', t) for t in TIPOS] + [('q', q) for q in ATLAS]
         for k, (a, b) in enumerate(T):

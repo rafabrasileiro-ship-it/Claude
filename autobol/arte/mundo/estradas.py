@@ -157,41 +157,26 @@ def alisa(P, raio, fixos, passo=6.0, vezes=400, forte=12):
     return P
 
 
-@njit(cache=True)
-def perfil_n(alvo, passo, rampa, h0, h1, forca, vezes):
-    n = len(alvo); h = alvo.copy(); T = (n - 1) * passo; lim = rampa * passo
-    for i in range(n):
-        h[i] += (h0 - alvo[0]) * math.exp(-i * passo / 60) + (h1 - alvo[n - 1]) * math.exp(-(T - i * passo) / 60)
-    q = h.copy()
-    for v in range(vezes):
-        for i in range(1, n - 1):
-            m = (h[i - 1] + h[i + 1]) / 2
-            if 1 < i < n - 2:
-                m = m * .6 + .4 * (-h[i - 2] + 4 * h[i - 1] + 4 * h[i + 1] - h[i + 2]) / 6
-            q[i] = m + (alvo[i] - m) * forca[i]
-        for i in range(1, n - 1):
-            h[i] = q[i]
-        h[0] = h0; h[n - 1] = h1
-        # limite de rampa: média entre começar por uma ponta e pela outra (só um sentido empurraria a estrada para cima)
-        a = h.copy(); b = h.copy()
-        for i in range(1, n - 1):
-            a[i] = min(max(a[i], a[i - 1] - lim), a[i - 1] + lim)
-        for i in range(n - 2, 0, -1):
-            a[i] = min(max(a[i], a[i + 1] - lim), a[i + 1] + lim); b[i] = min(max(b[i], b[i + 1] - lim), b[i + 1] + lim)
-        for i in range(1, n - 1):
-            b[i] = min(max(b[i], b[i - 1] - lim), b[i - 1] + lim)
-        h = (a + b) / 2
-    return h
+def perfil_n(alvo, passo, rampa, h0, h1, onda):
+    """Altura da pista: segue o terreno alisado, nunca passa da rampa máxima, não tem quinas e chega plana nas pontas (cruzamentos). onda: alcance do alisamento, em metros."""
+    n = len(alvo); x = np.arange(n) * passo; T = x[-1]; f = min(.78 * onda, T / 5); a, b = np.maximum(0, x - f), np.maximum(0, T - f - x); lim = max(rampa * .97, abs(h1 - h0) / (T - 2 * f) * 1.02); D = lim * passo
+    w0, w1 = np.exp(-a / 60), np.exp(-b / 60); h = alvo + (h0 - alvo[0]) * w0 + (h1 - alvo[-1]) * w1; k = int(4 * onda / passo) + 2; m = np.arange(n + 2 * k) * D
+    for s in (onda / passo, onda / passo * .6):
+        # média das duas curvas mais próximas que respeitam a rampa (a de cima só aterra, a de baixo só corta), presa às pontas; depois alisa
+        q = m[:n]; U = np.maximum(np.maximum.accumulate(h + q) - q, np.maximum.accumulate((h - q)[::-1])[::-1] + q); L = np.minimum(np.minimum.accumulate(h - q) + q, np.minimum.accumulate((h + q)[::-1])[::-1] - q)
+        h = np.clip((U + L) / 2, np.maximum(h0 - lim * a, h1 - lim * b), np.minimum(h0 + lim * a, h1 + lim * b)); h = nd.gaussian_filter1d(np.concatenate([np.full(k, h0), h, np.full(k, h1)]), s, mode='nearest')[k:n + k]
+        if s > onda / passo * .8:
+            h = np.clip(h, np.maximum(h0 - lim * a, h1 - lim * b), np.minimum(h0 + lim * a, h1 + lim * b))
+    return h + (h0 - h[0]) * np.exp(-x / 30) + (h1 - h[-1]) * np.exp(-(T - x) / 30)
 
 
 def altura(P, liso, info, classe, h0, h1, puxa=1.0):
     """Perfil de altura de uma ligação sobre o terreno dado."""
-    alvo = le_varios(liso, P); ph = le_varios(info['dr'], P); forca = np.full(len(P), (.010 if classe == 'statale' else .022 if classe == 'provinciale' else .05) * puxa)
-    rio = ph < 26
-    if rio.any():                                                   # ponte: passa por cima da água, na altura das margens
-        leito = le_varios(info['leito'], P); alvo = np.where(ph < 40, np.maximum(alvo, leito + 6.5), alvo); forca[rio] = .10
+    alvo = le_varios(liso, P); ph = le_varios(info['dr'], P)
+    if (ph < 26).any():                                             # ponte: passa por cima da água, na altura das margens
+        leito = le_varios(info['leito'], P); alvo = np.where(ph < 40, np.maximum(alvo, leito + 7.5), alvo)
     alvo = np.maximum(alvo, 3.4)
-    return perfil_n(alvo, 4.0, CLASSES[classe][1], alvo[0] if h0 is None else h0, alvo[-1] if h1 is None else h1, forca, 900)
+    return perfil_n(alvo, 4.0, CLASSES[classe][1], alvo[0] if h0 is None else h0, alvo[-1] if h1 is None else h1, (24 if classe == 'statale' else 17 if classe == 'provinciale' else 11) / puxa)
 
 
 def dir16(v):

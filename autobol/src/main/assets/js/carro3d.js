@@ -1,15 +1,23 @@
 // Carros em 3D: pintura com verniz que espelha o estádio, vidros transparentes, rodas, capô que abre, canhão que recua.
 import * as THREE from './lib/three.module.min.js';
 import { malhaDe, solida } from './modelo.js';
+import { AR } from './mundo/comum.js';
 
 /* O estádio foi fotografado do centro do campo (uAmb). Para o reflexo andar junto com o carro, o raio vai até a parede
-   (ou o chão) e a foto é consultada na direção do ponto em que ele bateu. */
+   (ou o chão) e a foto é consultada na direção do ponto em que ele bateu. No mundo aberto (MUNDO) o horizonte está longe: vale a direção. */
 export const ESPELHO = `uniform samplerCube uAmb; uniform float uAmbF, uSol; uniform vec4 uCampo; uniform vec3 uSolD, uSolC;
+#ifdef MUNDO
+vec3 noEstadio(vec3 p, vec3 r) { return vec3(r.x, r.y, r.z); }
+#else
 vec3 noEstadio(vec3 p, vec3 r) { vec3 t = vec3((sign(r.x) * (uCampo.x + 9.0) - p.x) / r.x, r.y > 0.0 ? (24.0 - p.y) / r.y : -(p.y + 0.02) / r.y, (sign(r.z) * (uCampo.y + 9.0) - p.z) / r.z);
   return p + r * max(0.05, min(min(t.x, t.y), t.z)) - vec3(0.0, 2.2, 0.0); }
+#endif
 float discoSol(vec3 r) { float d = max(dot(r, uSolD), 0.0); return pow(d, 2400.0) * 42.0 + pow(d, 180.0) * 0.8; }`;
 
 const doEstadio = u => ({ uAmb: u.uAmb, uAmbF: u.uAmbF, uCampo: u.uCampo, uSolD: u.uSolD, uSolC: u.uSolC });
+/* No mundo aberto os carros ficam longe da câmera e passam por sombra e lampiões: entram o ar, a claridade do lugar e o farol de quem vem atrás. */
+const doMundo = u => ({ uCeuC: u.uCeuC, uLampC: u.uLampC, uNevA: u.uNevA, uNevB: u.uNevB, uNev: u.uNev, uFarP: u.uFarP, uFarD: u.uFarD, uFarC: u.uFarC, uClaro: { value: 1 }, uAcende: { value: new THREE.Vector2(0, 0) } });
+const AR_CARRO = AR.replace('uniform vec3 uSolC, uCeuC, uLampC, uNevA, uNevB, uSolD, uFarD, uFarC;', 'uniform vec3 uCeuC, uLampC, uNevA, uNevB, uFarD, uFarC;') + ' uniform float uClaro;';
 
 /**
  * Material dos carros. Cada vértice traz a própria cor (sRGB), sombra de contato, metal, rugosidade, brilho, se é pintura do time
@@ -17,23 +25,23 @@ const doEstadio = u => ({ uAmb: u.uAmb, uAmbF: u.uAmbF, uCampo: u.uCampo, uSolD:
  * opcoes: u = uniformes do estádio (para o verniz espelhar), reflexo = força do ambiente.
  */
 export function materialCarro(cor, opcoes = {}) {
-  const m = new THREE.MeshStandardMaterial({ metalness: 1, roughness: 1, envMapIntensity: opcoes.reflexo ?? 1 }), verniz = !!opcoes.u;
+  const m = new THREE.MeshStandardMaterial({ metalness: 1, roughness: 1, envMapIntensity: opcoes.reflexo ?? 1 }), verniz = !!opcoes.u, mundo = !!(opcoes.u && opcoes.u.mundo);
   const u = m.userData.u = { uTime: { value: new THREE.Color(cor) }, uBrilho: { value: 1 }, uSol: { value: 1 }, uAro: { value: new THREE.Vector4(1, 1, 1, 0) }, uFriso: { value: new THREE.Vector4(1, 1, 1, 0) } };
-  if (verniz) Object.assign(u, doEstadio(opcoes.u));
+  if (verniz) Object.assign(u, doEstadio(opcoes.u)); if (mundo) { Object.assign(u, doMundo(opcoes.u)); m.defines.MUNDO = 1; }
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, u);
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 cor, pbr, ext; varying vec4 vCor, vPbr; varying float vVerniz; uniform vec4 uAro, uFriso;')
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 cor, pbr, ext; varying vec4 vCor, vPbr; varying float vVerniz; uniform vec4 uAro, uFriso; uniform vec2 uAcende;')
       .replace('#include <begin_vertex>', `#include <begin_vertex>
         vec4 grupo = ext.y * 255.0 > 1.5 ? uFriso : ext.y * 255.0 > 0.5 ? uAro : vec4(0.0);
-        vCor = vec4(mix(pow(cor.rgb, vec3(2.2)), grupo.rgb * (0.35 + 0.65 * max(cor.r, cor.b)), grupo.a), cor.a); vPbr = pbr; vVerniz = ext.x;`);
+        vCor = vec4(mix(pow(cor.rgb, vec3(2.2)), grupo.rgb * (0.35 + 0.65 * max(cor.r, cor.b)), grupo.a), cor.a); vPbr = pbr; vVerniz = ext.x;${mundo ? ' if (ext.y > 0.002) vPbr.b = pbr.b * (ext.y * 255.0 > 1.5 ? uAcende.y : uAcende.x);' : ''}`);
     s.fragmentShader = s.fragmentShader
-      .replace('#include <common>', `#include <common>\nvarying vec4 vCor, vPbr; varying float vVerniz; uniform vec3 uTime; uniform float uBrilho; ${verniz ? ESPELHO : 'uniform float uSol;'}`)
+      .replace('#include <common>', `#include <common>\nvarying vec4 vCor, vPbr; varying float vVerniz; uniform vec3 uTime; uniform float uBrilho; ${verniz ? ESPELHO : 'uniform float uSol;'} ${mundo ? AR_CARRO : ''}`)
       .replace('#include <color_fragment>', `vec3 tinta = vCor.rgb * mix(vec3(1.0), uTime, vPbr.a);
         float raso = 1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))); diffuseColor.rgb = tinta * mix(1.0, 1.16 - 0.62 * raso, vVerniz * vPbr.a);`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = max(0.05, vPbr.g);')
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vPbr.r;')
       .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += tinta * vPbr.b * 3.2 * uBrilho;')
-      .replace('#include <lights_fragment_begin>', '#include <lights_fragment_begin>\nreflectedLight.directDiffuse *= uSol; reflectedLight.directSpecular *= uSol;')
+      .replace('#include <lights_fragment_begin>', '#include <lights_fragment_begin>\nreflectedLight.directDiffuse *= uSol; reflectedLight.directSpecular *= uSol;' + (mundo ? ' reflectedLight.indirectDiffuse *= uClaro; reflectedLight.indirectSpecular *= uClaro;' : ''))
       .replace('#include <aomap_fragment>', `float ao = vCor.a;
         reflectedLight.indirectDiffuse *= ao;
         reflectedLight.indirectSpecular *= mix(ao, 1.0, 0.25) * ao;
@@ -41,23 +49,24 @@ export function materialCarro(cor, opcoes = {}) {
       .replace('#include <opaque_fragment>', `${verniz ? `if (vVerniz > 0.01) {
           vec3 daqui = (vec4(vViewPosition, 0.0) * viewMatrix).xyz, vW = normalize(daqui), nW = inverseTransformDirection(normal, viewMatrix), rW = reflect(-vW, nW);
           float fr = (0.045 + 0.955 * pow(1.0 - saturate(dot(nW, vW)), 5.0)) * vVerniz, tapa = smoothstep(0.05, 0.75, ao);
-          outgoingLight = outgoingLight * (1.0 - fr) + (textureCube(uAmb, noEstadio(cameraPosition - daqui, rW)).rgb * uAmbF * tapa + uSolC * uSol * discoSol(rW)) * fr;
-        }` : ''}
+          outgoingLight = outgoingLight * (1.0 - fr) + (textureCube(uAmb, noEstadio(cameraPosition - daqui, rW)).rgb * uAmbF * tapa${mundo ? ' * uClaro' : ''} + uSolC * uSol * discoSol(rW)) * fr;
+        }` : ''}${mundo ? ' { vec3 pW = cameraPosition - (vec4(vViewPosition, 0.0) * viewMatrix).xyz; outgoingLight = comAr(outgoingLight + diffuseColor.rgb * farol(pW, inverseTransformDirection(normal, viewMatrix)), pW); }' : ''}
         #include <opaque_fragment>`);
   };
-  m.customProgramCacheKey = () => verniz ? 'carro-v' : 'carro';
+  m.customProgramCacheKey = () => mundo ? 'carro-m' : verniz ? 'carro-v' : 'carro';
   return m;
 }
 
 /** Vidros e lentes: película escura por cima do interior, reflexo do estádio que cresce nas bordas e o brilho do sol. */
 export function materialVidro(opcoes = {}) {
-  const m = new THREE.ShaderMaterial({
-    uniforms: { ...doEstadio(opcoes.u), uSol: { value: 1 }, uLuz: { value: 1 } }, transparent: true, depthWrite: false, premultipliedAlpha: true,
+  const mundo = !!opcoes.u.mundo, m = new THREE.ShaderMaterial({
+    uniforms: { ...doEstadio(opcoes.u), ...(mundo ? doMundo(opcoes.u) : {}), uSol: { value: 1 }, uLuz: { value: 1 } }, defines: mundo ? { MUNDO: 1 } : {}, transparent: true, depthWrite: false, premultipliedAlpha: true,
     vertexShader: `attribute vec4 cor, pbr; varying vec3 vP, vN; varying vec4 vC;
       void main() { vC = vec4(pow(cor.rgb, vec3(2.2)), pbr.r); vec4 p = modelMatrix * vec4(position, 1.0); vP = p.xyz; vN = mat3(modelMatrix) * normal; gl_Position = projectionMatrix * viewMatrix * p; }`,
-    fragmentShader: `varying vec3 vP, vN; varying vec4 vC; uniform float uLuz; ${ESPELHO}
+    fragmentShader: `varying vec3 vP, vN; varying vec4 vC; uniform float uLuz; ${ESPELHO} ${mundo ? AR_CARRO : ''}
       void main() { vec3 v = normalize(vP - cameraPosition), n = normalize(vN), r = reflect(v, n); float f = 0.05 + 0.95 * pow(1.0 - max(0.0, -dot(v, n)), 5.0);
         vec3 c = vC.rgb * vC.a * uLuz * (1.0 - f) + textureCube(uAmb, noEstadio(vP, r)).rgb * uAmbF * f + uSolC * uSol * discoSol(r) * f;
+        ${mundo ? 'c = comAr(c, vP);' : ''}
         gl_FragColor = vec4(c, mix(vC.a, 1.0, f));
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
@@ -122,7 +131,9 @@ export function criaCarro(modelos, id, cor, opcoes = {}) {
   return {
     id, grupo, chassi, corpo, cano, bocal, capos, rodas, info, mat, vidro, giro: 0,
     /** Sol que chega no carro (0 a 1): muda na sombra do estádio. */
-    luz(sol, claro = 1) { mat.userData.u.uSol.value = sol; if (vidro) { vidro.uniforms.uSol.value = sol; vidro.uniforms.uLuz.value = 0.4 + 0.6 * claro; } },
+    luz(sol, claro = 1) { const u = mat.userData.u; u.uSol.value = sol; if (u.uClaro) { u.uClaro.value = claro; if (vidro) vidro.uniforms.uClaro.value = claro; } if (vidro) { vidro.uniforms.uSol.value = sol; vidro.uniforms.uLuz.value = 0.4 + 0.6 * claro; } },
+    /** Só no mundo aberto: brilho dos faróis e das lanternas. */
+    acende(farol, atras) { const a = mat.userData.u.uAcende; if (a) a.value.set(farol, atras); },
     /** Abre o capô: 0 fechado, 1 aberto. */
     abre(k) { for (const c of capos) c.g.quaternion.setFromAxisAngle(c.eixo, c.ang * k); },
     descarta() { mat.dispose(); if (vidro) vidro.dispose(); },

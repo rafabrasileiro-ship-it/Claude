@@ -7,7 +7,7 @@ from shapely.ops import unary_union
 from scipy import ndimage as nd
 
 CALCADA = dict(rua=1.5, viela=.8)
-AREAS = dict(lucera=(-75, -105, 250, 222), castelletto=(-662, -412, -470, -250), fastello=(-560, 484, -304, 714), villapace=(532, -512, 730, -292), portino=(-985, 306, -740, 570), conca=(-98, 736, 232, 930), vecchia=(1112, 284, 1328, 574))
+AREAS = dict(lucera=(-75, -105, 250, 222), castelletto=(-662, -412, -470, -250), fastello=(-560, 484, -304, 714), villapace=(532, -512, 730, -292), portino=(-985, 306, -740, 570), conca=(-98, 736, 232, 930), vecchia=(1082, 284, 1328, 574))
 DENS_CHAO = .42
 RAMPAS = (-52, 158)      # descidas de carro para a praia de Conca Azzurra
 
@@ -347,11 +347,13 @@ def villa(M, c, n, w, d, y, r):
 
 
 def portino(T, E):
-    L = Lugar('portino', T, E, AREAS['portino'], 53); M, r, t = L.M, L.r, L.t; e = L.ruas['portino_cais']; P = e['P']; N = e['n']; mar = np.array([-960.0, 440]); s = np.sign(((mar - P) * N).sum(1)); N = N * s[:, None]; i0, i1 = 14, len(P) - 14; A = P[i0:i1] + N[i0:i1] * e['hw']; W = np.interp(np.arange(i1 - i0), [0, 8, i1 - i0 - 9, i1 - i0 - 1], [3.5, 10.5, 10.5, 3.5])[:, None]; B = P[i0:i1] + N[i0:i1] * (e['hw'] + W); cais = Polygon(np.concatenate([A, B[::-1]])).buffer(0); L.cais = B
+    L = Lugar('portino', T, E, AREAS['portino'], 53); M, r, t = L.M, L.r, L.t; e = L.ruas['portino_cais']; P = e['P']; N = e['n']; mar = np.array([-960.0, 440]); s = np.sign(((mar - P) * N).sum(1)); N = N * s[:, None]; i1 = len(P) - 14; i0 = max(14, int(np.nonzero(e['y'][:i1] > 4.3)[0].max()) + 1 if (e['y'][:i1] > 4.3).any() else 14); A = P[i0:i1] + N[i0:i1] * e['hw']; W = np.interp(np.arange(i1 - i0), [0, 8, i1 - i0 - 9, i1 - i0 - 1], [3.5, 10.5, 10.5, 3.5])[:, None]; B = P[i0:i1] + N[i0:i1] * (e['hw'] + W); cais = Polygon(np.concatenate([A, B[::-1]])).buffer(0); L.cais = B
     ig = ((-846, 352), (-.75, .66), 9.5, 17); L.guarda(cais, retangulo(ig[0], ig[1], 17, 18)); fora = -s[len(s) // 2]; L.lotes('portino_cais', (int(-s[len(s) // 2]),), muda=dict(andares=(4, 5), loja=.62), prof=(7, 9)); L.lotes('portino_alta'); L.lotes('portino_leste', muda=dict(andares=(2, 3)), folga=.2); L.calca(cor=BRANCO * .95, extra=cais); L.constroi()
     M.bloco = L.celula(ig[0])
     if True:
         igreja(M, *ig, t(-852, 357) + .14, r, rgb('#f1dcb6'), torre=22, lado=1)
+    # na descida, antes do cais, um parapeito do lado do mar
+    L.M.bloco = L.celula(P[4]); beira = P[2:i0 + 1] + N[2:i0 + 1] * (e['hw'] + 2.15); muro(M, beira, .85, .38, t, 'pedra_cinza', BRANCO * .95, fundo=2.2)
     # muro do cais, até o fundo da água
     for a, b in zip(B[::3], np.concatenate([B[3::3], B[-1:]])):
         if np.linalg.norm(b - a) < .3:

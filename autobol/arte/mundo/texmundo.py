@@ -62,7 +62,7 @@ def pistas():
     # provinciale: asfalto velho, remendos e rachaduras
     a = base('asphalt_02', 4, '#827c73', 1.05); a = a * (.90 + .20 * m1[..., None]) * (1 - .09 * tr[..., None])
     for k in range(7):
-        cx, cy, w, h = r.uniform(.16, .84), r.uniform(.04, .96), r.uniform(.05, .16), r.uniform(.03, .10); dy = np.abs((v - cy + .5) % 1 - .5); q = np.clip((w - np.abs(u - cx) + .012 * (m3 - .5)) / .006, 0, 1) * np.clip((h - dy + .012 * (m3 - .5)) / .006, 0, 1); a = a * (1 - (q * .24)[..., None])
+        cx, cy, w, h = r.uniform(.16, .84), r.uniform(.04, .96), r.uniform(.05, .16), r.uniform(.03, .10); dy = np.abs((v - cy + .5) % 1 - .5); q = np.clip((w - np.abs(u - cx) + .012 * (m3 - .5)) / .006, 0, 1) * np.clip((h - dy + .012 * (m3 - .5)) / .006, 0, 1); a = a * (1 - (q * .10)[..., None])
     for k in range(9):                                              # rachaduras
         px_, py, an = r.uniform(.15, .85), r.uniform(0, 1), r.uniform(-.4, .4) + (1.57 if r.rand() < .35 else 0)
         for s in range(70):
@@ -91,8 +91,17 @@ def ceu(nome, id, larg=2048, corte=.55, ganho=1.0, fim=None):
     grava(a, f'ceu_mundo_{nome}.webp', 80)
 
 
+def luar(a):
+    """Noite: as nuvens do céu de dia, acesas pela lua, sobre azul-escuro com estrelas."""
+    h, w = a.shape[:2]; r = np.random.RandomState(12); y, x = np.mgrid[0:h, 0:w]; el = 1 - y / (h / .55 * .5) ; el = np.clip(el, -.1, 1); nu = np.clip((a[..., 0] / np.maximum(a[..., 2], .05) - .52) / .42, 0, 1)
+    fundo = np.array([.020, .034, .085]) + np.array([.050, .075, .125]) * np.exp(-np.clip(el, 0, 1) * 5.5)[..., None]; lua = np.exp(-(((x / w - .5) * 2 * np.cos(el * 1.57)) ** 2 + (el - .42) ** 2) / .10)[..., None]
+    fx = np.exp(-((el - .55 - .28 * np.sin(x / w * 6.283 + 2.2)) / .16) ** 2) * (.45 + .9 * np.clip(borra_ciclico2(r.rand(h, w).astype('f4'), 14) - .5, -.02, .02) * 25)
+    c = fundo + np.array([.050, .055, .080]) * np.clip(fx, 0, 1)[..., None] * .55 + np.array([.10, .12, .17]) * lua; e = np.zeros((h, w)); n = 5200; i, j = (r.rand(n) ** .8 * h).astype(int), r.randint(0, w, n); np.maximum.at(e, (i, j), r.rand(n) ** 7 * .95 + .10); e = np.maximum(e, borra_ciclico2(np.where(e > .5, e, 0).astype('f4'), .7) * 3.2)
+    c = c + (e * np.clip(el * 6, 0, 1) * (1 - nu) ** 2)[..., None] * np.array([.92, .96, 1.0]); lum = a.mean(-1, keepdims=True); return np.clip(c * (1 - .75 * nu[..., None]) + nu[..., None] * lum ** 1.6 * (np.array([.105, .130, .190]) + np.array([.20, .22, .26]) * lua), 0, 1)
+
+
 def ceus():
-    ceu('dia', 'kloofendal_48d_partly_cloudy_puresky'); ceu('tarde', 'qwantani_sunset_puresky'); ceu('noite', 'qwantani_night_puresky')
+    ceu('dia', 'kloofendal_48d_partly_cloudy_puresky'); ceu('tarde', 'qwantani_sunset_puresky'); ceu('noite', 'kloofendal_48d_partly_cloudy_puresky', fim=luar)
 
 
 if __name__ == '__main__':
