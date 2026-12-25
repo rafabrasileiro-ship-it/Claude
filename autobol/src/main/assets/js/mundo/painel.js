@@ -33,13 +33,14 @@ export class Painel {
   quadro(p, dt, pos, cam) {
     const c = p.carro, A = this.antes; this.t += dt; const vk = Math.abs(c.vf) * 3.6, treme = vk > 3 ? Math.sin(this.t * 31) * 0.25 + Math.sin(this.t * 17) * 0.2 : 0; this.vk = (this.vk || 0) + (vk - (this.vk || 0)) * Math.min(1, dt * 9); const a = Math.round((-ABRE + lim(this.vk + treme, 0, this.max) / this.max * ABRE * 2) * 5) / 5; if (a !== A.a) { A.a = a; this.pont.style.transform = `rotate(${a}deg)`; }
     if (this.t - (this.tk || 0) > 0.09) { this.tk = this.t; const k = Math.round(vk), m = c.marcha < 0 ? 'R' : vk < 1 && !c.com.gas ? 'N' : String(c.marcha); if (k !== A.k) this.kmh.textContent = A.k = k; if (m !== A.m) this.mar.textContent = A.m = m; if (p.trabalho) this.poeTarefa(p.trabalho.info); }
-    this.bus.quadro(p, pos.x, pos.z, p.rumoMapa ?? c.h, dt); if ((this.tCaixa = (this.tCaixa || 0) - dt) < 0) { this.tCaixa = 0.4; const q = this.tar.hidden ? null : this.tar.getBoundingClientRect(); this.caixa = q && q.width ? [q.left - 36, q.right + 36, q.bottom] : null; } this.destino(p, cam);
+    this.bus.quadro(p, pos.x, pos.z, p.rumoMapa ?? c.h, dt); if ((this.tCaixa = (this.tCaixa || 0) - dt) < 0) { this.tCaixa = 0.4; const q = this.tar.hidden ? null : this.tar.getBoundingClientRect(); this.caixa = q && q.width ? [q.left - 36, q.right + 36, q.bottom] : null; this.placa = null; if (this.let.classList.contains('ver')) { const r = document.createRange(); r.selectNodeContents(this.let.children[1]); const n = r.getBoundingClientRect(); if (n.width) this.placa = [n.left - 32, n.right + 32, n.top - 18, n.bottom + 46]; } } this.destino(p, cam);
   }
 
   /** Marcador do destino: em cima do lugar ou na borda da tela, com a distância. */
   destino(p, cam) {
     const A = this.antes, a = p.alvo, c = p.carro, d = a ? Math.hypot(a.x - c.x, a.z - c.z) : 0, ver = !!a && !(a.rota && !a.nome) && d > 14; if (ver !== A.dv) { A.dv = ver; this.des.classList.toggle('ver', ver); } if (!ver) return; const v = this.v.set(a.x, a.y + 4.5, a.z).project(cam), W = innerWidth, H = innerHeight; let x = v.x, y = v.y; const atras = v.z > 1; if (atras) { x = -x; y = -y; } const fora = atras || Math.abs(x) > 0.90 || y > 0.66 || y < -0.5; if (fora) { const m = Math.max(Math.abs(x) / 0.86, y > 0 ? y / 0.60 : -y / 0.24, 1e-3); if (m > 1 || atras) { x /= m; y /= m; } }
     const px = (x + 1) / 2 * W, q = this.caixa; let py = (1 - y) / 2 * H; if (q && px > q[0] && px < q[1]) py = Math.max(py, q[2] + (fora ? 16 : 40));   // nunca por cima da caixa do trabalho
+    const n = this.placa, some = !!n && px > n[0] && px < n[1] && py > n[2] && py < n[3]; if (some !== A.ds) { A.ds = some; this.des.classList.toggle('some', some); }   // o nome da cidade passa: a seta espera
     this.des.style.transform = `translate(${px.toFixed(1)}px,${py.toFixed(1)}px)`; if (fora !== A.df) { A.df = fora; this.des.classList.toggle('fora', fora); } const ang = fora ? Math.round(Math.atan2(-y * H, x * W) * 57.3) : 90; if (ang !== A.da) { A.da = ang; this.desI.style.transform = `rotate(${ang}deg)`; }
     const t = d > 950 ? `${(d / 1000).toFixed(1).replace('.', ',')} km` : `${Math.round(d / 10) * 10} m`; if (t !== A.dt) this.desT.textContent = A.dt = t; const k = a.cor || '#ffc81a'; if (k !== A.dk) { A.dk = k; this.des.style.setProperty('--k', k); }
   }
@@ -53,7 +54,7 @@ export class Painel {
   }
 
   /** Placa do lugar em que o carro entrou. */
-  lugar(l, novo) { if (this.convite) return; const e = this.let; e.classList.toggle('baixo', !this.tar.hidden); e.classList.remove('ver'); void e.offsetWidth; e.children[0].textContent = novo ? 'Novo lugar' : ''; e.children[0].hidden = !novo; e.children[1].textContent = l.nome; e.children[2].textContent = l.sub; e.classList.add('ver'); clearTimeout(this.tl1); this.tl1 = setTimeout(() => e.classList.remove('ver'), 4200); }
+  lugar(l, novo) { if (this.convite) return; const e = this.let; e.classList.toggle('baixo', !this.tar.hidden); e.classList.remove('ver'); void e.offsetWidth; e.children[0].textContent = novo ? 'Novo lugar' : ''; e.children[0].hidden = !novo; e.children[1].textContent = l.nome; e.children[2].textContent = l.sub; e.classList.add('ver'); this.tCaixa = 0; clearTimeout(this.tl1); this.tl1 = setTimeout(() => e.classList.remove('ver'), 4200); }
   /** Convite de trabalho (ou da oficina) quando o carro entra no anel. */
   cartao(d) {
     this.raiz.classList.toggle('convite', !!d);
