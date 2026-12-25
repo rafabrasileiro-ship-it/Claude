@@ -124,7 +124,7 @@ final class CarGL {
     static String cap(int id) { return (id < 10 ? "c0" : "c") + id; }
     static String engine(int lvl, boolean hi) { return "m_" + lvl + (hi ? "" : "b"); }
     /** Os seis motores: traseira, frente, largura e altura da malha, sem as correntes do içamento. */
-    static final float[][] ENG = {{-.410f, .325f, .762f, .624f}, {-.466f, .381f, .860f, .667f}, {-.466f, .360f, .950f, .588f}, {-.525f, .446f, .860f, .653f}, {-.566f, .454f, .820f, .650f}, {-.678f, .607f, .832f, .773f}};
+    static final float[][] ENG = {{-.410f, .325f, .762f, .624f}, {-.466f, .381f, .860f, .667f}, {-.466f, .381f, .951f, .588f}, {-.525f, .446f, .860f, .653f}, {-.566f, .481f, .821f, .650f}, {-.678f, .648f, .832f, .773f}};
     /** Onde o motor de nível lvl se apoia no veículo de malha m: x, y, z, direção das polias (x, y) e escala. */
     static void seat(Gfx.Mesh m, int lvl, float[] o) {
         int a = m.anchor(21) * 7, l = m.anchor(23) * 7; float[] E = ENG[lvl], P = m.aPar; float s = Math.min(P[a + 6], Math.min(P[l + 3] / (E[1] - E[0]), Math.min(Math.abs(P[l + 4]) / E[2], (P[l + 2] - P[a + 2]) / E[3]))), c = -(E[0] + E[1]) * .5f * s;

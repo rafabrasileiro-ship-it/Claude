@@ -38,4 +38,4 @@ Botões, joystick ou inclinação do aparelho. Posição e tamanho dos controles
 Sem anúncios e sem compras.
 
 **Novidades desta versão (até 500 caracteres):**
-Melhorias internas. Carro novo: o Chronos, um cupê de inox com portas asa de gaivota e jeito de máquina do tempo. Ligue o nitro e ele deixa duas linhas de fogo no asfalto. Fica à venda a partir do terceiro planeta e aceita todas as armas e peças.
+O motor agora fica instalado no sentido do comprimento, com a ventoinha para a frente, e todos os seis motores têm ventoinha.

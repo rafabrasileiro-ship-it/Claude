@@ -130,6 +130,11 @@ próximo ponto decide. Caixas de munição e de conserto ficam na parede. Vitór
 | `loja/` (fora do APK) | textos, ícone, imagens e guia para publicar na Play Store |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v118
+- **Motor no sentido do comprimento**: em todos os carros com capô, o motor agora fica instalado ao longo do veículo, com as polias e a ventoinha para a frente, inclusive nos de motor traseiro.
+- V8 Turbo, V10, V12 e V16 ganharam ventoinha, como o V6 e o V8 Aspirado.
+- O pacote de dados não mudou: basta atualizar o jogo.
+
 ### v117
 - **Dois arquivos em vez de um**: cenários, objetos, efeitos e músicas saíram do jogo para um pacote de dados, instalado uma vez. O arquivo do jogo caiu de 100 MB para 33 MB, e as próximas atualizações são só ele.
 - Sem o pacote, com um antigo ou com um de outra origem, o jogo abre uma tela dizendo o que instalar.

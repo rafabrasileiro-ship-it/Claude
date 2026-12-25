@@ -73,17 +73,20 @@ def polia(M, x, y, z, r, mat='steel', w=.034, no=None, raios=0):
         with M.node(2, x, y, z, r, 5): f()
     else: f()
 
-def frente(M, e, mat='steel', vent=False, cor='gasket', alt=(.235, .335)):
+def frente(M, e, mat='steel', vent=True, cor='gasket', alt=(.235, .335)):
     """Polias, correia, bomba d'água, alternador e bomba da direção."""
     x = e.L / 2 + .070; pol = [(0, e.zc - .015, .078), (0, e.zc + .20, .058), (alt[0], alt[1], .036), (-alt[0], alt[1] - .02, .044)]; correia(M, pol, x); polia(M, x, *pol[0], mat, no=1, raios=5); polia(M, x, *pol[1], mat, no=2, raios=4); polia(M, x, *pol[2], 'steel'); polia(M, x, *pol[3], 'steel', raios=3)
     M.cyl((e.L / 2 + .02, 0, pol[0][1]), (x, 0, pol[0][1]), .030, 'steel', seg=12); M.lathe([(0, .055), (.02, .050), (.035, .030)], (e.L / 2 + .02, 0, pol[1][1]), (1, 0, 0), 'steel', 16)
     y, z = pol[2][:2]; M.lathe([(0, .001), (0, .030), (.010, .052), (.030, .058), (.085, .058), (.105, .050), (.112, .025), (.120, .020)], (x - .150, y, z), (1, 0, 0), 'steel', 18, ang=32); [M.box((x - .100, y + math.cos(a) * .058, z + math.sin(a) * .058), (.050, .012, .006), 'gasket', 0, r=(a + pi / 2, 0, 0)) for a in np.arange(9) * 2 * pi / 9]; M.box((x - .09, y - .06, z - .035), (.05, .08, .02), 'iron', .004)
     y, z = pol[3][:2]; M.lathe([(0, .001), (0, .036), (.010, .042), (.080, .042), (.090, .030), (.10, .020)], (x - .125, y, z), (1, 0, 0), 'black', 16, ang=32); M.lathe([(0, .012), (.020, .030), (.055, .030), (.060, .020), (.072, .020), (.072, .001)], (x - .08, y, z + .035), (0, 0, 1), 'white', 12, ang=40, mats=['white', 'white', 'white', 'black', 'black', 'black']); M.box((x - .09, y + .06, z - .03), (.05, .08, .02), 'iron', .004)
-    if vent:      # hélice de aço
-        with M.node(2, x + .035, 0, pol[1][1], .16, 5):
-            M.lathe([(0, .030), (.012, .040), (.016, .030), (.016, .001)], (x + .022, 0, pol[1][1]), (1, 0, 0), 'steel', 14)
-            for a in np.arange(5) * 2 * pi / 5:
-                with M.at(x + .034, 0, pol[1][1], a, 0, 0): M.box((0, 0, .105), (.006, .062, .150), 'worn' if False else 'steel', .002, r=(0, 0, .45))
+    if vent: ventoinha(M, x, pol[1][1])
+
+def ventoinha(M, x, z, no=2):
+    """Hélice de aço na frente das polias, girando com o nó dado."""
+    with M.node(no, x + .035, 0, z, .16, 5):
+        M.lathe([(0, .030), (.012, .040), (.016, .030), (.016, .001)], (x + .022, 0, z), (1, 0, 0), 'steel', 14)
+        for a in np.arange(5) * 2 * pi / 5:
+            with M.at(x + .034, 0, z, a, 0, 0): M.box((0, 0, .105), (.006, .062, .150), 'worn' if False else 'steel', .002, r=(0, 0, .45))
 
 def coletor(M, e, mat='steel', r=.021, cx=-.10, out=.075, dz=-.17, rc=.032, fim=.12, flange='iron'):
     """Escape tubular: um tubo por cilindro até o coletor de baixo."""
@@ -206,7 +209,7 @@ def v16(M):
     for s in (1, -1):
         for x in e.X: a = e.P(s, x, .100, .262); b = e.P(s, x, .150, .255); M.lathe([(0, .021), (.006, .021)], a, b - a, 'steel', 10); M.tube([a, b, (x - .015, s * (abs(b[1]) + .055), b[2] + .015), (x - .060, s * (abs(b[1]) + .095), b[2] + .105), (x - .085, s * (abs(b[1]) + .105), b[2] + .150)], [.0215, .0215, .0225, .0245, .0255], 'chrome', 10, 5, cap=False); M.lathe([(0, .0215), (.0, .001)], (x - .082, s * (abs(b[1]) + .1045), b[2] + .143), (-.25, s * .1, 1), 'gasket', 10)
         M.lathe([(0, .001), (0, .028), (.008, .040), (.085, .040), (.095, .026), (.095, .001)], (e.L / 2 - .02, s * .205, e.zc + .02), (1, 0, 0), 'red' if s > 0 else 'blue', 16, ang=32)
-    cabos(M, e, 'red', (-e.L / 2 - .02, 0, z + .07)); M.box((-e.L / 2 - .02, 0, z + .06), (.06, .15, .10), 'red', .012); M.box((-e.L / 2 - .052, 0, z + .06), (.006, .10, .05), 'chrome', .002); ganchos(M, e, .36, 1.24)
+    cabos(M, e, 'red', (-e.L / 2 - .02, 0, z + .07)); M.box((-e.L / 2 - .02, 0, z + .06), (.06, .15, .10), 'red', .012); M.box((-e.L / 2 - .052, 0, z + .06), (.006, .10, .05), 'chrome', .002); ventoinha(M, xf + .075, e.zc - .015, 1); ganchos(M, e, .36, 1.24)
 
 def elos(M, y, z0, z1, r=.026, t=.0085):
     """Corrente vertical, elo por elo (LineString mede só no plano xy)."""
