@@ -58,7 +58,7 @@ export class Controles {
     this.x = Math.cos(a) * f; this.y = Math.sin(a) * f; this.an.classList.add('usa'); this.desenha(this.ox, this.oy, Math.cos(a) * m * r, Math.sin(a) * m * r);
   }
   desenha(x, y, kx, ky, g = kx * 0.9) { const q = this.raiz.getBoundingClientRect(); this.an.style.transform = `translate(${x - q.left}px,${y - q.top}px)`; this.vol.style.transform = `translate(${kx}px,${ky}px) rotate(${g}deg)`; }
-  descansa() { const w = innerWidth, h = innerHeight, v = Math.min(w, h); this.an.classList.remove('usa'); this.ox = Math.max(v * 0.27, 92); this.oy = h - Math.max(v * 0.27, 96); this.desenha(this.ox, this.oy, 0, 0); }
+  descansa() { const w = innerWidth, h = innerHeight, v = Math.min(w, h); this.an.classList.remove('usa'); const lado = Math.max(v * 0.27, 92); this.ox = document.body.classList.contains('canhoto') ? w - lado : lado; this.oy = h - Math.max(v * 0.27, 96); this.desenha(this.ox, this.oy, 0, 0); }
   solta() { this.id = null; this.x = this.y = this.vx = 0; this.descansa(); }
   larga() { this.solta(); this.chute = this.turbo = this.gas = this.freio = this.mao = this.buzina = false; this.dedos.clear(); this.teclas.clear(); for (const b of this.raiz.querySelectorAll('.aperta')) b.classList.remove('aperta'); }
 

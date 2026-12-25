@@ -168,7 +168,9 @@ def planta(H, E, info, C, r):
                 for a in np.arange(-100, 100, L):
                     p = (x + a * c - b * s, z + a * s + b * c); q = (p[0] - c * L / 2, p[1] - s * L / 2); w = (p[0] + c * L / 2, p[1] + s * L / 2)
                     if dentro(p) and dentro(q, 1.5) and dentro(w, 1.5):
-                        fila[t].append((p[0], p[1], ang[k]))
+                        lado = [(p[0] - s * v, p[1] + c * v) for v in (-1.6, 1.6)]; hp, hq, hw, h0, h1 = le_varios(H, np.array([p, q, w, *lado]))
+                        if max(abs(hp - hq), abs(hp - hw)) / (L / 2) < .46 and max(abs(hp - h0), abs(hp - h1)) / 1.6 < .5:      # nada de videira em barranco
+                            fila[t].append((p[0], p[1], ang[k]))
         else:
             for q in range(r.randint(5, 13)):
                 p = (x + r.uniform(-55, 55), z + r.uniform(-55, 55))

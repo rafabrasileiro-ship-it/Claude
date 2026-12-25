@@ -66,7 +66,9 @@ export class Passeio {
 
   /* ---------------------------------------------------------------- estados */
   garagem() { this.estado = 'garagem'; if (this.andou) this.passa(0.7); this.novo = true; this.painel.mostra(false); this.gira = 0.55; this.trocaMalha(); }
-  dirige() { this.estado = 'dirige'; this.pausado = false; this.andou = true; this.painel.mostra(true); this.rumo = this.carro.h; this.ctl.larga(); this.trocaMalha(); this.farolSozinho(); this.passa(1.0); this.novo = true; }
+  /** Na garagem as plantas em volta do carro somem, para nada ficar entre ele e a câmera. */
+  clareira() { const c = this.carro, l = this.E.verde.uLimpa.value; if (this.estado === 'garagem' && c) l.set(c.x, c.z, c.f.comp * (innerWidth < innerHeight ? 2.6 : 1.4) + 5); else l.z = 0; }
+  dirige() { this.estado = 'dirige'; this.clareira(); this.pausado = false; this.andou = true; this.painel.mostra(true); this.rumo = this.carro.h; this.ctl.larga(); this.trocaMalha(); this.farolSozinho(); this.passa(1.0); this.novo = true; }
   /** Desliza a câmera de onde está para o próximo enquadramento em s segundos. */
   passa(s) { this.daqui = this.pos.clone(); this.daquiA = this.olhar.clone(); this.tPassa = this.durP = s; }
   trocaMalha() { const v = this.viatura; if (v && v.ricos) { const m = this.motor.nivel > 3 && this.estado !== 'garagem' ? this.frota.leves : v.ricos; if (m !== v.modelos) v.veste(m, true); } }
@@ -182,7 +184,7 @@ export class Passeio {
   olha(dt) {
     const cam = this.cam, c = this.carro, f = c.f, pe = innerWidth < innerHeight, asp = innerWidth / innerHeight, p = TP, d1 = Math.min(dt, 0.1); let alvoFov = pe ? 68 : 54, direto = false; const fr = TV.set(0, 0, 1).applyQuaternion(TQ), h = Math.atan2(fr.x, fr.z), vel = Math.hypot(c.vx, c.vz);
     if (this.estado === 'garagem') {
-      this.vg += (0.16 - this.vg) * Math.min(1, dt * 1.4); this.gira += this.vg * dt; const a = h + this.gira, L = f.comp * (pe ? 1.72 : 1.30) + 1.0, alt = 1.25 + f.alt * 0.35, q = this.livre(p.x, p.y + 1.3, p.z, p.x + Math.sin(a) * L, p.y + alt, p.z + Math.cos(a) * L); this.encosta += (Math.max(0.45, q - 0.03) - this.encosta) * (1 - Math.exp(-dt * 5)); const e = this.encosta; this.cp.set(p.x + Math.sin(a) * L * e, p.y + alt, p.z + Math.cos(a) * L * e); this.cp.y = Math.max(this.cp.y, this.chao.acha(this.cp.x, this.cp.z, this.cp.y + 1).y + 0.35); this.ca.set(p.x, p.y + f.alt * 0.44, p.z); alvoFov = pe ? 52 : 38;
+      this.clareira(); this.vg += (0.16 - this.vg) * Math.min(1, dt * 1.4); this.gira += this.vg * dt; const a = h + this.gira, L = Math.max(f.comp * 1.30 + 1.0, f.comp * 0.55 / (Math.tan((pe ? 52 : 38) * Math.PI / 360) * asp * (pe ? 1 : 0.61)) + 0.9), alt = 1.25 + f.alt * 0.35, q = this.livre(p.x, p.y + 1.3, p.z, p.x + Math.sin(a) * L, p.y + alt, p.z + Math.cos(a) * L); this.encosta += (Math.max(0.45, q - 0.03) - this.encosta) * (1 - Math.exp(-dt * 5)); const e = this.encosta; this.cp.set(p.x + Math.sin(a) * L * e, p.y + alt, p.z + Math.cos(a) * L * e); this.cp.y = Math.max(this.cp.y, this.chao.acha(this.cp.x, this.cp.z, this.cp.y + 1).y + 0.35); this.ca.set(p.x, p.y + f.alt * 0.44, p.z); alvoFov = pe ? 52 : 38;
     } else if (this.modo === 'capo') {
       const y = f.alt * 0.60 + 0.24, z = f.comp * 0.10 + 0.25; TP2.set(0, y, z).applyQuaternion(TQ).add(p); this.cp.copy(TP2); TV2.set(-this.lado * 0.25, y - 0.10 + this.oy * 2, z + 9).applyQuaternion(TQ).add(p); if (this.ox) { const s = Math.sin(this.ox), q = Math.cos(this.ox), x = TV2.x - TP2.x, zz = TV2.z - TP2.z; TV2.x = TP2.x + x * q + zz * s; TV2.z = TP2.z - x * s + zz * q; } this.ca.copy(TV2); direto = true; alvoFov = pe ? 76 : 62; cam.up.set(0, 1, 0).applyQuaternion(TQ).lerp(CIMA, 0.35).normalize();
     } else {

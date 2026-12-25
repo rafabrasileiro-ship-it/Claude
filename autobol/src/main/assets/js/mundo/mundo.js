@@ -16,7 +16,7 @@ const V3 = (x, y, z) => new THREE.Vector3(x, y, z), SOL = V3(-0.55, 0.62, 0.56).
 export const HORAS = {
   dia: { nome: 'Dia', foto: 'dia', ganho: 1.15, sol: [2.30, 1.98, 1.52], ceu: [0.42, 0.53, 0.72], lamp: [0, 0, 0], arA: [0.50, 0.66, 0.88], arB: [0.95, 0.90, 0.80], ar: 0.00023, noite: 0, exposicao: 0.86, ambiente: 1.0, agua: [0.020, 0.150, 0.215], disco: 1 },
   tarde: { nome: 'Fim de tarde', foto: 'tarde', ganho: 0.95, sol: [2.85, 1.48, 0.64], ceu: [0.42, 0.41, 0.56], lamp: [1.3, 0.72, 0.30], arA: [0.50, 0.50, 0.62], arB: [1.45, 0.80, 0.36], ar: 0.00030, noite: 0.42, exposicao: 0.92, ambiente: 0.95, agua: [0.030, 0.095, 0.140], disco: 0 },
-  noite: { nome: 'Noite', foto: 'noite', ganho: 0.75, sol: [0.155, 0.205, 0.33], ceu: [0.040, 0.058, 0.112], lamp: [4.6, 2.5, 0.95], arA: [0.018, 0.027, 0.056], arB: [0.045, 0.060, 0.100], ar: 0.00026, noite: 1, exposicao: 1.35, ambiente: 1.0, agua: [0.004, 0.012, 0.026], disco: 2 },
+  noite: { nome: 'Noite', foto: 'noite', ganho: 0.75, sol: [0.155, 0.205, 0.33], ceu: [0.040, 0.058, 0.112], lamp: [4.6, 2.5, 0.95], arA: [0.018, 0.027, 0.056], arB: [0.045, 0.060, 0.100], ar: 0.00026, noite: 1, exposicao: 1.35, ambiente: 2.4, agua: [0.004, 0.012, 0.026], disco: 2 },
 };
 /** Raio do tronco de cada árvore de TIPOS (verde.js); arbusto deixa passar. */
 const TRONCO = [0.26, 0.28, 0.27, 0.36, 0.24, 0.21, 0];

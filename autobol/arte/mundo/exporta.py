@@ -30,7 +30,8 @@ def ar(v, n=2):
 
 
 def relevo_():
-    Pacote().add('h', so['H'], .02, 16, grade=True).salva('relevo.json', n=1025, lado=3200)
+    h = np.asarray(so['H'], 'f8'); w = np.clip((-h - 1) / 2.5, 0, 1); h = h * (1 - w) + np.minimum(nd.gaussian_filter(np.minimum(h, 1), 5), -.9) * w      # fundo do mar sem degraus: a cor da água segue a profundidade
+    Pacote().add('h', h, .02, 16, grade=True).salva('relevo.json', n=1025, lado=3200)
 
 
 def estradas_():

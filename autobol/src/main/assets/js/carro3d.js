@@ -50,7 +50,7 @@ export function materialCarro(cor, opcoes = {}) {
           vec3 daqui = (vec4(vViewPosition, 0.0) * viewMatrix).xyz, vW = normalize(daqui), nW = inverseTransformDirection(normal, viewMatrix), rW = reflect(-vW, nW);
           float fr = (0.045 + 0.955 * pow(1.0 - saturate(dot(nW, vW)), 5.0)) * vVerniz, tapa = smoothstep(0.05, 0.75, ao);
           outgoingLight = outgoingLight * (1.0 - fr) + (textureCube(uAmb, noEstadio(cameraPosition - daqui, rW)).rgb * uAmbF * tapa${mundo ? ' * uClaro' : ''} + uSolC * uSol * discoSol(rW)) * fr;
-        }` : ''}${mundo ? ' { vec3 pW = cameraPosition - (vec4(vViewPosition, 0.0) * viewMatrix).xyz; vec3 nM = inverseTransformDirection(normal, viewMatrix), vM = normalize(cameraPosition - pW), rM = reflect(-vM, nM); vec3 poste = uLampC * uLampada; outgoingLight += tinta * (1.0 - metalnessFactor) * poste * (0.30 + 0.34 * nM.y) * ao + poste * (vVerniz * 0.10 + metalnessFactor * 0.55 * tinta) * (smoothstep(0.55, 0.95, rM.y) + 0.25 * max(rM.y, 0.0)) * ao; outgoingLight = comAr(outgoingLight + diffuseColor.rgb * farol(pW, nM), pW); }' : ''}
+        }` : ''}${mundo ? ' { vec3 pW = cameraPosition - (vec4(vViewPosition, 0.0) * viewMatrix).xyz; vec3 nM = inverseTransformDirection(normal, viewMatrix), vM = normalize(cameraPosition - pW), rM = reflect(-vM, nM); vec3 poste = uLampC * uLampada; outgoingLight += tinta * (1.0 - metalnessFactor) * poste * (0.30 + 0.34 * nM.y) * ao + poste * (vVerniz * 0.19 + metalnessFactor * 0.55 * tinta) * (smoothstep(0.55, 0.95, rM.y) + 0.25 * max(rM.y, 0.0)) * ao; outgoingLight = comAr(outgoingLight + diffuseColor.rgb * farol(pW, nM), pW); }' : ''}
         #include <opaque_fragment>`);
   };
   m.customProgramCacheKey = () => mundo ? 'carro-m' : verniz ? 'carro-v' : 'carro';
