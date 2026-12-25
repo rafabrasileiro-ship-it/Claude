@@ -46,7 +46,7 @@ export class Controles {
   }
 
   /** Troca o jeito de dirigir: 'bola', 'pedais' ou 'volante'. */
-  jeito(m) { if (m === this.modo) return; this.larga(); this.modo = m; this.raiz.classList.toggle('volante', m === 'volante'); this.raiz.classList.toggle('pedais', m === 'pedais'); this.descansa(); }
+  jeito(m) { if (m === this.modo) return; this.larga(); this.modo = m; this.raiz.classList.toggle('volante', m === 'volante'); this.raiz.classList.toggle('pedais', m === 'pedais'); document.body.classList.toggle('compedais', m === 'pedais'); this.descansa(); }
   raioPx() { return this.an.offsetWidth * 0.38 || 50; }
   poe(px, py) {
     if (this.modo !== 'bola') {                              // volante: só conta o lado

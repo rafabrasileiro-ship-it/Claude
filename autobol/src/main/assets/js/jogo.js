@@ -143,7 +143,7 @@ export class Jogo {
   ensina(dt) {
     const d = this.dicas; if (!d || d.passo > 3) { if (d && d.passo < 9) { d.passo = 9; this.hud.dica(null); } return; } if (this.estado !== 'jogo') { this.hud.dica(null); return; }
     const p = this.p, eu = this.eu, tq = this.ctl.tocou && this.ctl.meio !== 'teclado', b = p.bola; d.t += dt;
-    if (d.passo === 0) { this.hud.dica(tq ? 'Arraste o dedo na esquerda para dirigir. Encoste na bola!' : 'Setas ou WASD para dirigir. Encoste na bola!'); if (b.dono === eu) { d.passo = 1; d.t = 0; } }
+    if (d.passo === 0) { this.hud.dica(tq ? this.ctl.modo === 'pedais' ? 'Acelere no pedal e vire no volante. Encoste na bola!' : `Arraste o dedo na ${this.prefs.canhoto ? 'direita' : 'esquerda'} para dirigir. Encoste na bola!` : 'Setas ou WASD para dirigir. Encoste na bola!'); if (b.dono === eu) { d.passo = 1; d.t = 0; } }
     else if (d.passo === 1) { this.hud.dica('A bola gruda na frente do carro. Leve até o gol lá em cima!'); if (d.t > 4.5) { d.passo = 2; d.t = 0; } }
     else if (d.passo === 2) { this.hud.dica(b.dono === eu ? (tq ? 'Segure LANÇAR para carregar e solte para chutar' : 'Segure ESPAÇO para carregar e solte para chutar') : b.dono && b.dono.time === 1 ? (tq ? 'Encoste no rival ou use BOTE para roubar a bola' : 'Encoste no rival ou use ESPAÇO para dar o bote') : null); if (d.t > 14) { d.passo = 3; d.t = 0; } }
     else if (d.passo === 3) { this.hud.dica(tq ? 'TURBO deixa você mais rápido. Os raios no chão enchem o tanque' : 'SHIFT liga o turbo. Os raios no chão enchem o tanque'); if (d.t > 5) d.passo = 4; }

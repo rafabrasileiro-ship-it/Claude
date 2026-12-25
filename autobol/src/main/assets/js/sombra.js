@@ -12,7 +12,7 @@ export function alivia(geo, esc = 1, grao = 0.06) {
     const x = novo[I ? I[i] : i], y = novo[I ? I[i + 1] : i + 1], z = novo[I ? I[i + 2] : i + 2]; if (x === y || y === z || x === z) continue;
     const e = Math.min(x, y, z), g = Math.max(x, y, z), c = (e * 131072 + (x + y + z - e - g)) * 131072 + g; if (ja.has(c)) continue; ja.add(c); idx.push(x, y, z);
   }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', p); g.setIndex(idx); if (!geo.boundingSphere) geo.computeBoundingSphere(); g.boundingSphere = geo.boundingSphere; leves.set(geo, g);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', p); g.setIndex(idx); if (!geo.boundingSphere) geo.computeBoundingSphere(); g.boundingSphere = geo.boundingSphere; leves.set(geo, g); geo.addEventListener('dispose', () => g.dispose());
 }
 
 /** A malha `para` usa os mesmos triângulos de `de`, mas com vértices próprios (a lataria amassada): a versão leve dela também acompanha o amassado. */

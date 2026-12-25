@@ -164,5 +164,5 @@ export class Vista {
     if (info.ima && this.b.viva && ops.dono >= 0 && ops.dono !== c.time) { const dx = this.b.x - s.x, dz = this.b.z - s.z, dist = Math.hypot(dx, dz); if (dist < 7.5 && dx * sx + dz * cz > 0 && R() < dt * 40) { const q = info.ima[R() < 0.5 ? 0 : 1], x = s.x + cz * q[0] + sx * q[2], z = s.z - sx * q[0] + cz * q[2], n = 5; for (let i = 1; i <= n; i++) { const f = i / n; this.fx.nova({ x: mix(x, this.b.x, f) + (R() - 0.5) * 0.5, y: mix(q[1], this.b.y, f) + (R() - 0.5) * 0.5, z: mix(z, this.b.z, f) + (R() - 0.5) * 0.5, cor: this.rgbTime[c.time].map(k2 => k2 * 2 + 0.8), tipo: 6, soma: 1, de: 0.13, ate: 0.03, dura: 0.10, alfa: 1 }); } } }
   }
 
-  descarta() { this.E.cena.remove(this.grupo); this.grupo.traverse(o => { if (o.material) o.material.dispose(); }); for (const o of [this.fx, this.marcas, this.dec, this.jatos, this.rastro, this.mira]) o.obj.geometry.dispose(); this.bola.geometry.dispose(); }
+  descarta() { this.E.cena.remove(this.grupo); this.grupo.traverse(o => { if (o.material) o.material.dispose(); }); for (const o of [this.fx, this.marcas, this.dec, this.jatos, this.rastro, this.mira]) o.obj.geometry.dispose(); this.bola.geometry.dispose(); this.campo.q[0].m.geometry.dispose(); }
 }

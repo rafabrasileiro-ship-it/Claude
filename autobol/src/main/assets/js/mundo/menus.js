@@ -19,7 +19,7 @@ export const TELAS_MUNDO = (voltar, passa, grupo) => `
     <section class="tela resultado feito" data-t="feito"><div class="papel"><p class="onde"></p><h2></h2><div class="premio"></div><dl class="numeros"></dl><p class="ganhou"></p><nav><button class="b" data-a="mdenovo">De novo</button><button class="b forte" data-a="msegue">Continuar</button></nav></div></section>
 
     <section class="tela folha" data-t="ajudam"><div class="papel"><h2>Como dirigir</h2><ul class="regras">
-      <li><b>O analógico é o volante.</b> Arraste para os lados, na esquerda da tela.<kbd>A e D ou setas</kbd></li><li><b>ACELERAR</b> anda. <b>FREAR</b> para o carro e, parado, dá ré.<kbd>W e S ou setas</kbd></li><li><b>FREIO DE MÃO</b> solta a traseira nas curvas fechadas.<kbd>Espaço</kbd></li>
+      <li><b>O analógico é o volante.</b> Arraste o dedo para os lados.<kbd>A e D ou setas</kbd></li><li><b>ACELERAR</b> anda. <b>FREAR</b> para o carro e, parado, dá ré.<kbd>W e S ou setas</kbd></li><li><b>FREIO DE MÃO</b> solta a traseira nas curvas fechadas.<kbd>Espaço</kbd></li>
       <li><b>Buzina, farol e câmera</b> ficam nos botões menores.<kbd>H, L e C</kbd></li><li><b>Toque na bússola</b> para abrir o mapa, marcar um destino ou escolher um trabalho.<kbd>M</kbd></li><li><b>Pare num anel de luz</b> para aceitar o trabalho. Capotou ou caiu no mar? O carro volta sozinho.<kbd>R volta à estrada</kbd></li></ul><button class="b forte" data-a="volta">Entendi</button></div></section>`;
 
 export class MenusMundo {
@@ -38,7 +38,7 @@ export class MenusMundo {
   /** Um trabalho escolhido na lista ou no mapa. */
   escolhe(id) {
     const d = trabalhoDe(id), s = this.serv, $ = q => s.querySelector(q), P = this.p; this.qual = d; this.carta.marcado = d; const o = this.carta.p.pontosT.find(q => q.d === d); this.carta.vai(o.x, o.z); this.m.querySelectorAll('[data-tb]').forEach(b => { const e = b.dataset.tb === id; b.classList.toggle('sim', e); if (e) b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
-    s.style.setProperty('--k', COR_TIPO[d.tipo]); $('.tipo').innerHTML = `${NOME_TIPO[d.tipo]}${medalha(P.feitos[id])}`; $('h3').textContent = d.nome; $('.fala').textContent = d.texto; $('.paga').innerHTML = `${MOEDA}até ${milhar(Math.round(d.paga * VEZES[P.dif] / 5) * 5)}<small>${d.chefe}</small>`; s.classList.add('ver');
+    s.style.setProperty('--k', COR_TIPO[d.tipo]); $('.tipo').innerHTML = `${NOME_TIPO[d.tipo]}${medalha(P.feitos[id])}`; $('h3').textContent = d.nome; $('.fala').textContent = d.texto; $('.paga').innerHTML = `${MOEDA}até ${milhar(Math.round(d.paga * VEZES[P.dif] / 5) * 5)}<small>${d.chefe}</small>`; s.classList.add('ver'); const q = document.activeElement; if (this.t.teclado && q && q.dataset.tb) $('.forte').focus({ preventScroll: true });
   }
   /** Fim do trabalho. */
   feito(r, melhor) {
