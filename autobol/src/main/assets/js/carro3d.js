@@ -16,8 +16,8 @@ float discoSol(vec3 r) { float d = max(dot(r, uSolD), 0.0); return pow(d, 2400.0
 
 const doEstadio = u => ({ uAmb: u.uAmb, uAmbF: u.uAmbF, uCampo: u.uCampo, uSolD: u.uSolD, uSolC: u.uSolC });
 /* No mundo aberto os carros ficam longe da câmera e passam por sombra e lampiões: entram o ar, a claridade do lugar e o farol de quem vem atrás. */
-const doMundo = u => ({ uCeuC: u.uCeuC, uLampC: u.uLampC, uNevA: u.uNevA, uNevB: u.uNevB, uNev: u.uNev, uFarP: u.uFarP, uFarD: u.uFarD, uFarC: u.uFarC, uClaro: { value: 1 }, uAcende: { value: new THREE.Vector2(0, 0) } });
-const AR_CARRO = AR.replace('uniform vec3 uSolC, uCeuC, uLampC, uNevA, uNevB, uSolD, uFarD, uFarC;', 'uniform vec3 uCeuC, uLampC, uNevA, uNevB, uFarD, uFarC;') + ' uniform float uClaro;';
+const doMundo = u => ({ uCeuC: u.uCeuC, uLampC: u.uLampC, uNevA: u.uNevA, uNevB: u.uNevB, uNev: u.uNev, uFarP: u.uFarP, uFarD: u.uFarD, uFarC: u.uFarC, uClaro: { value: 1 }, uLampada: { value: 0 }, uAcende: { value: new THREE.Vector2(0, 0) } });
+const AR_CARRO = AR.replace('uniform vec3 uSolC, uCeuC, uLampC, uNevA, uNevB, uSolD, uFarD, uFarC;', 'uniform vec3 uCeuC, uLampC, uNevA, uNevB, uFarD, uFarC;') + ' uniform float uClaro, uLampada;';
 
 /**
  * Material dos carros. Cada vértice traz a própria cor (sRGB), sombra de contato, metal, rugosidade, brilho, se é pintura do time
@@ -50,7 +50,7 @@ export function materialCarro(cor, opcoes = {}) {
           vec3 daqui = (vec4(vViewPosition, 0.0) * viewMatrix).xyz, vW = normalize(daqui), nW = inverseTransformDirection(normal, viewMatrix), rW = reflect(-vW, nW);
           float fr = (0.045 + 0.955 * pow(1.0 - saturate(dot(nW, vW)), 5.0)) * vVerniz, tapa = smoothstep(0.05, 0.75, ao);
           outgoingLight = outgoingLight * (1.0 - fr) + (textureCube(uAmb, noEstadio(cameraPosition - daqui, rW)).rgb * uAmbF * tapa${mundo ? ' * uClaro' : ''} + uSolC * uSol * discoSol(rW)) * fr;
-        }` : ''}${mundo ? ' { vec3 pW = cameraPosition - (vec4(vViewPosition, 0.0) * viewMatrix).xyz; outgoingLight = comAr(outgoingLight + diffuseColor.rgb * farol(pW, inverseTransformDirection(normal, viewMatrix)), pW); }' : ''}
+        }` : ''}${mundo ? ' { vec3 pW = cameraPosition - (vec4(vViewPosition, 0.0) * viewMatrix).xyz; vec3 nM = inverseTransformDirection(normal, viewMatrix), vM = normalize(cameraPosition - pW), rM = reflect(-vM, nM); vec3 poste = uLampC * uLampada; outgoingLight += tinta * (1.0 - metalnessFactor) * poste * (0.30 + 0.34 * nM.y) * ao + poste * (vVerniz * 0.10 + metalnessFactor * 0.55 * tinta) * (smoothstep(0.55, 0.95, rM.y) + 0.25 * max(rM.y, 0.0)) * ao; outgoingLight = comAr(outgoingLight + diffuseColor.rgb * farol(pW, nM), pW); }' : ''}
         #include <opaque_fragment>`);
   };
   m.customProgramCacheKey = () => mundo ? 'carro-m' : verniz ? 'carro-v' : 'carro';
@@ -65,7 +65,7 @@ export function materialVidro(opcoes = {}) {
       void main() { vC = vec4(pow(cor.rgb, vec3(2.2)), pbr.r); vec4 p = modelMatrix * vec4(position, 1.0); vP = p.xyz; vN = mat3(modelMatrix) * normal; gl_Position = projectionMatrix * viewMatrix * p; }`,
     fragmentShader: `varying vec3 vP, vN; varying vec4 vC; uniform float uLuz; ${ESPELHO} ${mundo ? AR_CARRO : ''}
       void main() { vec3 v = normalize(vP - cameraPosition), n = normalize(vN), r = reflect(v, n); float f = 0.05 + 0.95 * pow(1.0 - max(0.0, -dot(v, n)), 5.0);
-        vec3 c = vC.rgb * vC.a * uLuz * (1.0 - f) + textureCube(uAmb, noEstadio(vP, r)).rgb * uAmbF * f + uSolC * uSol * discoSol(r) * f;
+        vec3 c = vC.rgb * vC.a * uLuz * (1.0 - f) + ${mundo ? 'uLampC * uLampada * f * smoothstep(0.4, 0.95, r.y) * 0.5 + ' : ''}textureCube(uAmb, noEstadio(vP, r)).rgb * uAmbF * f + uSolC * uSol * discoSol(r) * f;
         ${mundo ? 'c = comAr(c, vP);' : ''}
         gl_FragColor = vec4(c, mix(vC.a, 1.0, f));
         #include <tonemapping_fragment>
@@ -130,8 +130,8 @@ export function criaCarro(modelos, id, cor, opcoes = {}) {
   });
   return {
     id, grupo, chassi, corpo, cano, bocal, capos, rodas, info, mat, vidro, giro: 0,
-    /** Sol que chega no carro (0 a 1): muda na sombra do estádio. */
-    luz(sol, claro = 1) { const u = mat.userData.u; u.uSol.value = sol; if (u.uClaro) { u.uClaro.value = claro; if (vidro) vidro.uniforms.uClaro.value = claro; } if (vidro) { vidro.uniforms.uSol.value = sol; vidro.uniforms.uLuz.value = 0.4 + 0.6 * claro; } },
+    /** Sol que chega no carro (0 a 1): muda na sombra do estádio. No mundo aberto, também a claridade do céu e a luz dos postes. */
+    luz(sol, claro = 1, lampada = 0) { const u = mat.userData.u; u.uSol.value = sol; if (u.uClaro) { u.uClaro.value = claro; u.uLampada.value = lampada; if (vidro) { vidro.uniforms.uClaro.value = claro; vidro.uniforms.uLampada.value = lampada; } } if (vidro) { vidro.uniforms.uSol.value = sol; vidro.uniforms.uLuz.value = 0.4 + 0.6 * claro; } },
     /** Só no mundo aberto: brilho dos faróis e das lanternas. */
     acende(farol, atras) { const a = mat.userData.u.uAcende; if (a) a.value.set(farol, atras); },
     /** Abre o capô: 0 fechado, 1 aberto. */

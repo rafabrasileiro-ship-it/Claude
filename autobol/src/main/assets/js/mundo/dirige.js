@@ -21,7 +21,7 @@ export class Carro {
   constructor(ficha, chao) {
     const f = this.f = ficha.rel ? ficha : prepara(ficha); this.chao = chao; this.x = this.y = this.z = 0; this.q = [0, 0, 0, 1]; this.vx = this.vy = this.vz = 0; this.wx = this.wy = this.wz = 0; this.R = new Float64Array(9); this.gira();
     this.rodas = [0, 1, 2, 3].map(i => { const t = i >> 1, w = f.rodas[t]; return { t, lado: i & 1 ? -1 : 1, x: (i & 1 ? -1 : 1) * w[0], y: w[1] - f.cy, z: w[2] - f.cz, r: w[3], comp: f.carga[t] / f.k[t], om: 0, ang: 0, est: 0, Fz: 0, desl: 0, patina: 0, chao: false, piso: 0, cx: 0, cy: 0, cz: 0, fase: i * 1.7 }; });
-    this.com = { dir: 0, gas: 0, freio: 0, mao: 0 }; this.dir = 0; this.marcha = 1; this.rpm = f.lenta; this.troca = 0; this.desde = 9; this.pisa = 0; this.vf = 0; this.vl = 0; this.giro = 0; this.noChao = 4; this.ajuda = 1; this.forca = 1; this.eventos = []; this.perto = []; this.ar = 0; this.odo = 0; this.molhado = 0; this.parado = 0; this.solto = true;
+    this.com = { dir: 0, gas: 0, freio: 0, mao: 0 }; this.dir = 0; this.marcha = 1; this.rpm = f.lenta; this.troca = 0; this.desde = 9; this.pisa = 0; this.vf = 0; this.vl = 0; this.giro = 0; this.noChao = 4; this.ajuda = 1; this.leve = 1; this.forca = 1; this.eventos = []; this.perto = []; this.ar = 0; this.odo = 0; this.molhado = 0; this.parado = 0; this.solto = true;
     // cantos da carroceria, para quando ela encosta no chão (capotar, quina de barranco)
     const a = f.larg / 2 * 0.94, b = f.comp / 2 * 0.95, y0 = (f.vao || 0.24) - f.cy, y1 = f.alt - f.cy; this.cantos = []; for (const sx of [-1, 1]) { for (const sz of [-1, 1]) this.cantos.push([sx * a, y0, sz * b]); for (const sz of [-0.42, 0.22]) this.cantos.push([sx * a * 0.72, y1, sz * b]); this.cantos.push([sx * a, y0 + (y1 - y0) * 0.5, b * 0.9], [sx * a, y0 + (y1 - y0) * 0.5, -b * 0.9]); }
   }
@@ -49,6 +49,8 @@ export class Carro {
     const beta = va > 4 ? Math.atan2(this.vl, va) : 0, mx = Math.min(f.volante || 0.60, Math.atan(f.L * f.mu * G * 1.18 / Math.max(4, va * va)) + 0.055); let alvo = -c.dir * mx; if (this.marcha > 0) alvo += lim(beta, -0.6, 0.6) * 0.62 * this.ajuda * lim((va - 4) / 6, 0, 1); alvo = lim(alvo, -(f.volante || 0.60), f.volante || 0.60); const vel = (Math.abs(alvo) < Math.abs(this.dir) ? 3.4 : 2.5) * dt; this.dir += lim(alvo - this.dir, -vel, vel);
     // candidatos a batida
     this.perto.length = 0; const raio = f.comp / 2 + 1.2 + Math.hypot(this.vx, this.vz) * dt; chao.solidos(this.x, this.z, raio, this.guarda || (this.guarda = s => { this.perto.push(s); }));
+    // pé leve: segura o acelerador quando as rodas de tração só patinam (o freio de mão libera)
+    { const t = f.tracao === 'd' ? 0 : 2, p = Math.max(this.rodas[t].patina, this.rodas[t + 1].patina), q = c.mao > 0.1 ? 1 : 1 - 0.86 * this.ajuda * lim((p - 0.7) / 1.5, 0, 1); this.leve += (q - this.leve) * Math.min(1, dt * 14); }
     this.cambio(dt); for (let i = 0; i < SUB; i++) { this.sub(h, i); this.bate(h); }
     for (const w of this.rodas) { w.ang = (w.ang + w.om * dt) % 6.283185307; } this.odo += va * dt; this.ar = this.noChao ? 0 : this.ar + dt;
     // quase parado, sem pedir nada: para de vez (não escorrega na ladeira)
@@ -66,7 +68,7 @@ export class Carro {
   }
   /** Torque nas rodas de tração, somadas. */
   empurra(om) {
-    const f = this.f; if (this.troca > 0) return 0; const rel = this.marcha < 0 ? f.rel[0] * 0.95 : f.rel[this.marcha - 1], n = Math.abs(om) * rel * 30 / Math.PI, x = n / f.rpmMax; let t; if (x > 1.02) t = -0.10; else { const q = (Math.max(x, 0.18) - 0.46) / 1.15; t = this.gas * (1 - q * q) * (x > 0.97 ? (1.02 - x) * 20 : 1) - (1 - this.gas) * 0.13 * Math.min(1, x * 1.6); }
+    const f = this.f; if (this.troca > 0) return 0; const rel = this.marcha < 0 ? f.rel[0] * 0.95 : f.rel[this.marcha - 1], n = Math.abs(om) * rel * 30 / Math.PI, x = n / f.rpmMax; let t; if (x > 1.02) t = -0.10; else { const q = (Math.max(x, 0.18) - 0.46) / 1.15; t = this.gas * this.leve * (1 - q * q) * (x > 0.97 ? (1.02 - x) * 20 : 1) - (1 - this.gas) * 0.13 * Math.min(1, x * 1.6); }
     if (this.marcha < 0) return -(t > 0 ? t * lim((11 + this.vf) / 3, 0, 1) : -0) * f.torque * rel * 0.9 * this.forca; return t * f.torque * rel * 0.9 * (t > 0 ? this.forca : om > 0.5 ? 1 : 0);
   }
 

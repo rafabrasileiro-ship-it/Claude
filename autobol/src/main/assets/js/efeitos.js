@@ -90,21 +90,21 @@ export class Marcas {
     this.obj.frustumCulled = false; this.obj.renderOrder = 1;
   }
 
-  /** Pneu `id` passando por (x, z) com meia largura l; forca 0 interrompe a faixa. */
-  risca(id, x, z, dx, dz, l, forca, t) {
+  /** Pneu `id` passando por (x, z) com meia largura l; forca 0 interrompe a faixa. y: altura do chão (o campo é plano, a ilha não). */
+  risca(id, x, z, dx, dz, l, forca, t, y = 0.022) {
     const u = this.ult.get(id);
     if (forca < 0.05) { if (u) this.ult.delete(id); return; }
     const nx = -dz * l, nz = dx * l;
-    if (!u) { this.ult.set(id, { x, z, nx, nz, f: 0 }); return; }
+    if (!u) { this.ult.set(id, { x, y, z, nx, nz, f: 0 }); return; }
     const d = Math.hypot(x - u.x, z - u.z);
     if (d < 0.45) return;
     if (d < 4) {
-      const i = this.i++ % this.max, y = 0.022;
-      this.pos.set([u.x - u.nx, y, u.z - u.nz, u.x + u.nx, y, u.z + u.nz, x + nx, y, z + nz, x - nx, y, z - nz], i * 12);
+      const i = this.i++ % this.max;
+      this.pos.set([u.x - u.nx, u.y, u.z - u.nz, u.x + u.nx, u.y, u.z + u.nz, x + nx, y, z + nz, x - nx, y, z - nz], i * 12);
       this.a.set([u.f, u.f, forca, forca], i * 4); this.t.fill(t, i * 4, i * 4 + 4);
       this.ap.needsUpdate = this.aa.needsUpdate = this.at.needsUpdate = true;
     }
-    this.ult.set(id, { x, z, nx, nz, f: forca });
+    this.ult.set(id, { x, y, z, nx, nz, f: forca });
   }
 
   limpa() { this.t.fill(-99); this.at.needsUpdate = true; this.ult.clear(); }

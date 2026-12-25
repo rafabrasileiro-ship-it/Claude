@@ -25,7 +25,7 @@ export class Sombra {
     this.sol = sol; this.lado = 0; this.fila = []; this.tinha = 1; this.u = { uSombra: { value: null }, uSombraM: { value: new THREE.Vector4(0, 0, 1 / 60, 1) } };
     this.cena = new THREE.Scene(); this.cena.matrixWorldAutoUpdate = false; this.cam = new THREE.Camera(); this.cam.matrixWorldAutoUpdate = false;
     this.mat = new THREE.ShaderMaterial({ side: THREE.DoubleSide, depthTest: false, depthWrite: false, vertexShader: 'void main() { gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }', fragmentShader: 'void main() { gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0); }' });
-    this.junta = o => { if (!o.castShadow || !o.isMesh) return; const l = this.cena.children, i = l.length; let p = this.fila[i]; if (!p) { p = this.fila[i] = new THREE.Mesh(vazia, this.mat); p.matrixAutoUpdate = false; } p.geometry = leves.get(o.geometry) || o.geometry; p.matrixWorld = o.matrixWorld; l.push(p); };
+    this.junta = o => { if (!o.castShadow || !o.isMesh) return; const l = this.cena.children, i = l.length; let p = this.fila[i]; if (!p) { p = this.fila[i] = new THREE.Mesh(vazia, this.mat); p.matrixAutoUpdate = false; } p.geometry = leves.get(o.geometry) || o.geometry; p.material = o.userData.sombra || this.mat; p.frustumCulled = o.frustumCulled; p.matrixWorld = o.matrixWorld; l.push(p); };
     this.tamanho(1024); this.foca(0, 0, 30);
   }
 

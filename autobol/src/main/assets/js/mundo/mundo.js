@@ -8,6 +8,7 @@ import { Terreno } from './terreno.js';
 import { Pistas } from './pistas.js';
 import { Cidades, camadas } from './cidades.js';
 import { Verde } from './verde.js';
+import { Objetos } from './objetos.js';
 
 export const CIDADES = ['lucera', 'vecchia', 'portino', 'castelletto', 'fastello', 'villapace', 'conca', 'campo'];
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z), SOL = V3(-0.55, 0.62, 0.56).normalize();
@@ -17,6 +18,8 @@ export const HORAS = {
   tarde: { nome: 'Fim de tarde', foto: 'tarde', ganho: 0.95, sol: [2.85, 1.48, 0.64], ceu: [0.42, 0.41, 0.56], lamp: [1.3, 0.72, 0.30], arA: [0.50, 0.50, 0.62], arB: [1.45, 0.80, 0.36], ar: 0.00030, noite: 0.42, exposicao: 0.92, ambiente: 0.95, agua: [0.030, 0.095, 0.140], disco: 0 },
   noite: { nome: 'Noite', foto: 'noite', ganho: 0.75, sol: [0.155, 0.205, 0.33], ceu: [0.040, 0.058, 0.112], lamp: [4.6, 2.5, 0.95], arA: [0.018, 0.027, 0.056], arB: [0.045, 0.060, 0.100], ar: 0.00026, noite: 1, exposicao: 1.35, ambiente: 1.0, agua: [0.004, 0.012, 0.026], disco: 2 },
 };
+/** Raio do tronco de cada árvore de TIPOS (verde.js); arbusto deixa passar. */
+const TRONCO = [0.26, 0.28, 0.27, 0.36, 0.24, 0.21, 0];
 /** Pouca memória: metade do lado nas texturas grandes. */
 export const modesto = () => (navigator.deviceMemory || 8) <= 3;
 
@@ -76,7 +79,7 @@ export async function carregaMundo(renderer, { hora = 'dia', avanca = () => {}, 
     tx(T + 'chao_det.webp', { dados: true, repete: true, aniso }), tx(T + 'pistas.webp', { repete: true, aniso: 8, reduz: pouco }), tx(T + 'agua.webp', { dados: true, repete: true }), tx(T + 'fachadas.webp', { aniso }), tx(T + 'folhas.webp', {}), tx(T + 'arvores.webp', { dados: true }), conta(imagem(M + 'luz_terra.webp')), ...CIDADES.map(n => conta(pacote(`${M}cidade_${n}.json`)))]);
   const pac = {}; CIDADES.forEach((n, i) => { pac[n] = cids[i]; }); const chao = new Chao({ relevo, estradas, cidades: pac, lugares });
   { const d = pontos(mistura.image, 512, 512), a = new Uint8Array(512 * 512 * 3); for (let i = 0; i < 512 * 512; i++) { a[i * 3] = d[i * 4]; a[i * 3 + 1] = d[i * 4 + 1]; a[i * 3 + 2] = d[i * 4 + 2]; } chao.mistura = { a, lado: 512, c: 3 }; }
-  const NL = 1024, luzCpu = new Uint8Array(NL * NL * 2); { const d = pontos(imgLuz, NL, NL); for (let i = 0; i < NL * NL; i++) { luzCpu[i * 2] = d[i * 4]; luzCpu[i * 2 + 1] = d[i * 4 + 1]; } }
+  const NL = 1024, luzCpu = new Uint8Array(NL * NL * 3); { const d = pontos(imgLuz, NL, NL); for (let i = 0; i < NL * NL; i++) { luzCpu[i * 3] = d[i * 4]; luzCpu[i * 3 + 1] = d[i * 4 + 1]; luzCpu[i * 3 + 2] = d[i * 4 + 2]; } }
   await new Promise(ok => setTimeout(ok, 0));
 
   const sombra = new Sombra(SOL), cena = new THREE.Scene(), vis = { exposicao: 1, ambiente: 1 }, cubos = {}, uCeu = { value: null };
@@ -92,7 +95,8 @@ export async function carregaMundo(renderer, { hora = 'dia', avanca = () => {}, 
   await new Promise(ok => setTimeout(ok, 0)); avanca(0.97);
   const tex = { altura: terreno.tex, luzTerra, luzChao, luzParede, muros, fachadas, folhas, arvores, mistura, chao: chaoT, detalhe, veto, agua, fundo: fundoT, mediaFolha };
   const pistas = new Pistas(chao, pistasT, { ...uShader, uChao: { value: chaoT }, uLuzT: { value: luzTerra }, uDet: { value: detalhe } }), cidades = new Cidades(pac, tex, uShader), verde = new Verde(verdeP, chao, tex, uShader);
-  for (const [x, z, t] of verde.rochas) chao.S.push([x, z, 1, 0, t * 0.62, t * 0.62, chao.terra(x, z) - 1, chao.terra(x, z) + t * 0.75]); chao.arruma();
+  for (const [x, z, t] of verde.rochas) chao.S.push([x, z, 1, 0, t * 0.62, t * 0.62, chao.terra(x, z) - 1, chao.terra(x, z) + t * 0.75]);
+  for (const [x, z, e, tipo, , , y] of verde.arvores) if (TRONCO[tipo]) chao.redondo(x, z, TRONCO[tipo] * e, y - 1, y + 5);
   const mar = criaAgua(uShader, tex, lugares.rio, chao), abobada = criaCeu(uShader, uCeu); cena.add(terreno.malha, pistas.malha, cidades.grupo, verde.grupo, mar, abobada);
   const sol = new THREE.DirectionalLight(0xffffff, 1); cena.add(sol, sol.target); cena.matrixWorldAutoUpdate = false;
 
@@ -101,27 +105,27 @@ export async function carregaMundo(renderer, { hora = 'dia', avanca = () => {}, 
     fragmentShader: `varying vec3 vD; ${AR} void main() { vec3 d = normalize(vD); float a = atan(d.z, d.x), h = 0.05 + 0.035 * sin(a * 3.0 + 1.0) + 0.022 * sin(a * 7.0) + 0.012 * sin(a * 17.0 + 2.0); if (d.y > h) discard; vec3 t = mix(vec3(0.16, 0.17, 0.07), vec3(0.27, 0.23, 0.12), 0.5 + 0.5 * sin(a * 5.0 + d.y * 20.0)), c = t * (uSolC * 0.55 + uCeuC); c = mix(c, mix(uNevA, uNevB, 0.2), smoothstep(-0.25, h, d.y) * 0.45); gl_FragColor = vec4(c, 1.0); }` })), ceuR = criaCeu(uShader, uCeu); ceuR.renderOrder = 0; chaoR.renderOrder = 1; ceuR.material.fragmentShader = ceuR.material.fragmentShader.replace(FIM, ''); chaoR.material.depthTest = false; cenaR.add(ceuR, chaoR);
   const fotografa = h => { const c = new THREE.WebGLCubeRenderTarget(128, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }), tm = renderer.toneMapping; renderer.toneMapping = THREE.NoToneMapping; new THREE.CubeCamera(0.1, 50, c).update(renderer, cenaR); const p = new THREE.PMREMGenerator(renderer), e = p.fromCubemap(c.texture); p.dispose(); renderer.toneMapping = tm; return { cubo: c, env: e }; };
 
-  const visao = new Visao(), R = { sol: 1, luz: 1 }; let ceus = {};
+  const visao = new Visao(), R = { sol: 1, luz: 1, lamp: 0 }; let ceus = {};
   const E = {
-    id: 'italia', mundo: true, est: { id: 'italia', nome: 'Itália' }, vis, cena, u, sombra, sol, solD: SOL, chao, terreno, pistas, cidades, verde, lugares, tex, texTorcida: null, hora: null,
+    id: 'italia', mundo: true, est: { id: 'italia', nome: 'Itália' }, vis, cena, u, sombra, sol, solD: SOL, chao, terreno, pistas, cidades, verde, lugares, tex, texTorcida: null, hora: null, camera: visao, get noite() { return u.uNoite.value; },
     /** Muda a hora do dia. */
     async muda(h) {
       const q = HORAS[h] || HORAS.dia; if (!ceus[h]) { const t = await textura(`${T}ceu_mundo_${q.foto}.webp`, { mips: false }); t.wrapS = THREE.RepeatWrapping; ceus[h] = t; } uCeu.value = ceus[h]; E.hora = h;
       u.uSolC.value.set(...q.sol); u.uCeuC.value.set(...q.ceu); u.uLampC.value.set(...q.lamp).multiplyScalar(1.8); u.uNevA.value.set(...q.arA); u.uNevB.value.set(...q.arB); u.uNev.value = q.ar; u.uNoite.value = q.noite; u.uGanho.value = q.ganho; u.uDisco.value = q.disco; u.uAguaC.value.set(...q.agua); vis.exposicao = q.exposicao;
       const m = Math.max(...q.sol); sol.color.setRGB(q.sol[0] / m, q.sol[1] / m, q.sol[2] / m); sol.intensity = m * Math.PI; if (!cubos[h]) cubos[h] = fotografa(h); u.uAmb.value = cubos[h].cubo.texture; cena.environment = cubos[h].env.texture; cena.environmentIntensity = q.ambiente;
     },
-    /** Sol (0 a 1) e claridade do céu num ponto do chão, para iluminar os carros. */
-    luzEm(x, z, r = R) { const i = Math.max(0, Math.min(NL - 1, ((z + MEIO) / LADO * NL) | 0)), j = Math.max(0, Math.min(NL - 1, ((x + MEIO) / LADO * NL) | 0)), k = (i * NL + j) * 2, a = luzCpu[k] / 255, b = luzCpu[k + 1] / 255; r.sol = Math.min(1, a * a * 1.45); r.luz = b * b; return r; },
+    /** Sol (0 a 1), claridade do céu e luz dos lampiões num ponto do chão, para iluminar os carros. */
+    luzEm(x, z, r = R) { const i = Math.max(0, Math.min(NL - 1, ((z + MEIO) / LADO * NL) | 0)), j = Math.max(0, Math.min(NL - 1, ((x + MEIO) / LADO * NL) | 0)), k = (i * NL + j) * 3, a = luzCpu[k] / 255, b = luzCpu[k + 1] / 255, c = luzCpu[k + 2] / 255; r.sol = Math.min(1, a * a * 1.45); r.luz = b * b; r.lamp = c * c; return r; },
     /** Sombra dos carros em volta de um ponto no espaço. */
     foca(x, y, z, raio) { sombra.foca(x - SOL.x / SOL.y * y, z - SOL.z / SOL.y * y, raio); },
     /** Escolhe o que desenhar para a câmera de agora. */
     prepara(cam) { cam.updateMatrixWorld(); visao.olha(cam); terreno.escolhe(visao, Math.max(0, visao.y - Math.max(0, chao.terra(visao.x, visao.z)) - 12)); pistas.escolhe(visao); cidades.escolhe(visao); verde.escolhe(visao); },
     /** nivel 0 (caprichado) a 6 (leve). */
     qualidade(nivel, sombraLado) {
-      const l = nivel; terreno.alcance = [190, 175, 160, 145, 130, 115, 100][l]; cidades.perto = [[2800, 700, 170], [2600, 620, 150], [2300, 540, 125], [2000, 460, 100], [1700, 380, 80], [1500, 320, 62], [1200, 260, 50]][l]; verde.raioArvore = [38, 34, 31, 28, 25, 22, 19][l]; verde.raioFila = [170, 160, 145, 125, 105, 85, 68][l]; verde.densidade([48, 42, 36, 28, 20, 0, 0][l]); verde.refaz(); pistas.longe = [470, 450, 420, 390, 360, 320, 290][l]; pistas.mat.uniforms.uLonge.value = pistas.longe; sombra.tamanho(sombraLado);
+      const l = nivel; terreno.alcance = [190, 175, 160, 145, 130, 115, 100][l]; cidades.perto = [[2800, 700, 170], [2600, 620, 150], [2300, 540, 125], [2000, 460, 100], [1700, 380, 80], [1500, 320, 62], [1200, 260, 50]][l]; verde.raioArvore = [38, 34, 31, 28, 25, 22, 19][l]; verde.raioFila = [170, 160, 145, 125, 105, 85, 68][l]; verde.densidade([48, 42, 36, 28, 20, 0, 0][l]); verde.refaz(); pistas.longe = [470, 450, 420, 390, 360, 320, 290][l]; pistas.mat.uniforms.uLonge.value = pistas.longe; E.objetos.alcance = [105, 95, 85, 75, 65, 55, 45][l]; E.objetos.ux = 1e9; sombra.tamanho(sombraLado);
     },
     atualiza(dt) { u.uT.value += dt; },
-    descarta() { terreno.descarta(); pistas.descarta(); cidades.descarta(); verde.descarta(); for (const t of [chaoT, luzTerra, luzChao, luzParede, mistura, detalhe, pistasT, agua, fachadas, folhas, arvores, muros, fundoT, veto, ...Object.values(ceus)]) t.dispose(); for (const h in cubos) { cubos[h].cubo.dispose(); cubos[h].env.dispose(); } for (const o of [mar, abobada, ceuR, chaoR]) o.traverse(q => { if (q.geometry) { q.geometry.dispose(); q.material.dispose(); } }); sombra.descarta(); },
+    descarta() { E.objetos.descarta(); terreno.descarta(); pistas.descarta(); cidades.descarta(); verde.descarta(); for (const t of [chaoT, luzTerra, luzChao, luzParede, mistura, detalhe, pistasT, agua, fachadas, folhas, arvores, muros, fundoT, veto, ...Object.values(ceus)]) t.dispose(); for (const h in cubos) { cubos[h].cubo.dispose(); cubos[h].env.dispose(); } for (const o of [mar, abobada, ceuR, chaoR]) o.traverse(q => { if (q.geometry) { q.geometry.dispose(); q.material.dispose(); } }); sombra.descarta(); },
   };
-  await E.muda(hora); return E;
+  E.objetos = new Objetos(E); chao.arruma(); await E.muda(hora); return E;
 }

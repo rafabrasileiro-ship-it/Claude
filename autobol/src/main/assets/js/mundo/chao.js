@@ -29,7 +29,7 @@ export class Chao {
     });
     this.malhaE = m.fecha();
     // cidades: superfície lisa das ruas e mapa de rua (1) e calçada (2)
-    this.C = []; this.S = []; const s = this.S;           // sólidos: [x, z, ux, uz, meio comprimento, meia largura, base, topo]
+    this.C = []; this.S = []; const s = this.S;           // sólidos: [x, z, ux, uz, meio comprimento, meia largura, base, topo] ou, redondos, [x, z, raio, 0, 0, 0, base, topo, 'c']
     for (const nome in cidades) {
       const { v, extra } = cidades[nome]; if (v.t) { const [x0, z0, d, w, h] = extra.piso; this.C.push({ nome, x0, z0, d, w, h, x1: x0 + w * d, z1: z0 + h * d, piso: Uint8Array.from(v.piso.a), t: medida(v.t), tw: v.t.c, i0: extra.t[0], j0: extra.t[1] }); }
       const b = v.b.a, e = v.b.e, a = v.ba.a; for (let i = 0; i < v.b.q; i++) { const g = a[i] * v.ba.e; s.push([b[i * 6] * e, b[i * 6 + 1] * e, Math.cos(g), Math.sin(g), b[i * 6 + 2] * e, b[i * 6 + 3] * e, b[i * 6 + 4] * e, b[i * 6 + 5] * e]); }
@@ -38,6 +38,8 @@ export class Chao {
     this.arruma();
   }
 
+  /** Tronco, poste ou pilar: um sólido redondo. Depois de acrescentar, chamar arruma(). */
+  redondo(x, z, raio, base, topo) { this.S.push([x, z, raio, 0, 0, 0, base, topo, 'c']); }
   /** Refaz a busca dos sólidos (depois de acrescentar algum). */
   arruma() { const m = new Malha(); this.S.forEach(([x, z, ux, uz, a, b], i) => { const rx = Math.abs(ux) * a + Math.abs(uz) * b, rz = Math.abs(uz) * a + Math.abs(ux) * b; m.junta(i, x - rx, z - rz, x + rx, z + rz); }); this.malhaS = m.fecha(); }
 
@@ -85,7 +87,7 @@ export class Chao {
     if (kc > 0.25) { const t0 = Math.min(1, (kc - 0.25) * 2), t = t0 * t0 * (3 - 2 * t0); h += (R.y - h) * t; gx += (R.gx - gx) * t; gz += (R.gz - gz) * t; if (t > 0.5) piso = 1; }
     // em cima de alguma coisa sólida (molhe, píer, muro, telhado)
     const ks = this.malhaS.casa(x, z);
-    if (ks >= 0) { const { ini, lista } = this.malhaS; for (let q = ini[ks]; q < ini[ks + 1]; q++) { const b = this.S[lista[q]], top = b[7]; if (top <= h || top > y + 0.42) continue; const dx = x - b[0], dz = z - b[1]; if (Math.abs(dx * b[2] + dz * b[3]) > b[4] || Math.abs(dz * b[2] - dx * b[3]) > b[5]) continue; h = top; gx = gz = 0; piso = lista[q] === this.pier ? 7 : 1; s.estrada = -1; } }
+    if (ks >= 0) { const { ini, lista } = this.malhaS; for (let q = ini[ks]; q < ini[ks + 1]; q++) { const b = this.S[lista[q]], top = b[7]; if (b.length > 8 || top <= h || top > y + 0.42) continue; const dx = x - b[0], dz = z - b[1]; if (Math.abs(dx * b[2] + dz * b[3]) > b[4] || Math.abs(dz * b[2] - dx * b[3]) > b[5]) continue; h = top; gx = gz = 0; piso = lista[q] === this.pier ? 7 : 1; s.estrada = -1; } }
     const L = 1 / Math.sqrt(1 + gx * gx + gz * gz); s.y = h; s.nx = -gx * L; s.ny = L; s.nz = -gz * L; s.piso = piso; return s;
   }
   altura(x, z, y) { return this.acha(x, z, y).y; }
