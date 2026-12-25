@@ -2,7 +2,7 @@
 
 **Título (28/30):** Metal Racing: Corrida Armada
 
-**Descrição curta (79/80):** Corrida com armas, nitro e looping em seis planetas. 30 veículos. Sem anúncios.
+**Descrição curta (79/80):** Corrida com armas, nitro e looping em seis planetas. 31 veículos. Sem anúncios.
 
 **Descrição completa:**
 
@@ -38,4 +38,4 @@ Botões, joystick ou inclinação do aparelho. Posição e tamanho dos controles
 Sem anúncios e sem compras.
 
 **Novidades desta versão (até 500 caracteres):**
-Carro novo: o Bootlegger, um sedã preto inspirado nos carros de gângsteres dos anos 30, com capô longo, para-lamas soltos, estribos, grade cromada, estepe na traseira e pneus de faixa branca. Pesado e resistente, fica à venda a partir do segundo planeta e aceita todas as armas e peças.
+Carro novo: o Chronos, um cupê de inox com portas asa de gaivota e jeito de máquina do tempo. Ligue o nitro e ele deixa duas linhas de fogo no asfalto. Fica à venda a partir do terceiro planeta e aceita todas as armas e peças.

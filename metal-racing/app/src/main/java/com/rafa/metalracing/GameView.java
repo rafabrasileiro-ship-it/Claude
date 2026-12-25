@@ -830,6 +830,7 @@ final class GameView extends SurfaceView implements SurfaceHolder.Callback, Runn
             case Catalog.SH_LOCO: return "Locomotiva a vapor: caldeira, chaminé fumegante e cabine de época. Pesada e resistente, acelera devagar mas é difícil de parar.";
             case Catalog.SH_DRILL: return "Perfuratriz blindada: broca giratória no nariz, chassi reforçado e boa tração. Pesado nas curvas, mas aguenta muito dano.";
             case Catalog.SH_TRIKE: return "Triciclo de sucata: motor V8 exposto, uma roda na frente e duas grandes atrás. Leve, ágil e rápido, mas frágil.";
+            case Catalog.SH_CHRONOS: return "Esportivo dos anos 80 virado máquina do tempo: inox, portas asa de gaivota, motor de reator atrás. Com o nitro, deixa dois rastros de fogo no asfalto.";
             case Catalog.SH_GANGSTER: return "Sedã dos anos 30: preto, capô longo, para-lamas soltos, estribos e pneus de faixa branca. Pesado e resistente, anda melhor na reta que nas curvas.";
             case Catalog.SH_HALFTRACK: return "Half-track: esteiras para neve e lama e blindagem pesada.";
             default: return "Hover: flutua sobre óleo, lama e ácido. O mais rápido da galáxia.";

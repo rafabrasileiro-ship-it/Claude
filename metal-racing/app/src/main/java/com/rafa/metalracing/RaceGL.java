@@ -20,7 +20,7 @@ final class RaceGL implements Stage.Extra {
 
     /** O que o desenho precisa lembrar de cada carro. */
     private static final class St {
-        final CarGL.Vis v = new CarGL.Vis(); float pit, rol, gz, ax, ay, az, bx, by, bz, la, wet, emp, nx, ny, nz, off, seen = -9f, rode = -9f; boolean mark, floor, init; int pin, faixa;   // n: nariz do último quadro (visto em seen); off: desvio que ainda falta desfazer
+        final CarGL.Vis v = new CarGL.Vis(); float pit, rol, gz, ax, ay, az, bx, by, bz, la, wet, emp, nx, ny, nz, off, seen = -9f, rode = -9f; boolean mark, floor, init; int pin, faixa; boolean burn; float carry, sx, sy, sz; final float[] f = new float[6];   // burn/carry/f/s: rastro de fogo do Chronos; n: nariz do último quadro (visto em seen); off: desvio que ainda falta desfazer
     }
     private final IdentityHashMap<Car, St> st = new IdentityHashMap<>();
     private St of(Car c) { St q = st.get(c); if (q == null) { st.put(c, q = new St()); pintura(c, q); } return q; }
@@ -362,6 +362,7 @@ final class RaceGL implements Stage.Extra {
         cg.add(c.lo, v); cg.pin = 0;
         ground(c, q);
         effects(c, q, sh, nit, n2);
+        if (sh == Catalog.SH_CHRONOS) fireTrail(c, q);
     }
 
     /** Sombra de contato, farol no chão e marcas de pneu. */
@@ -446,6 +447,33 @@ final class RaceGL implements Stage.Extra {
 
     static final int FL = 0x90FFFF;   // na chama, o vermelho da cor é a força do brilho em volta
     /** Chama do nitro na ponta do escapamento em a3/d3; nas chaminés ela sobe e o vento a deita para trás conforme a velocidade. */
+    /** Chronos no nitro: as rodas de trás deixam duas linhas de fogo no chão, que seguem queimando e marcam o asfalto. */
+    private void fireTrail(Car c, St q) {
+        if (!(c.alive && c.nitroT > 0f && (c.grounded || c.inLoop) && c.speed() > 6f)) { q.burn = false; return; }
+        float[] P = Encaixes.P[c.lo.chassis], f = q.f; float x = P[Encaixes.WX], y = P[Encaixes.WY]; cg.ground(x, y, 0f, a3); cg.ground(x, -y, 0f, b3);
+        float mx = (a3[0] + b3[0]) * .5f, my = (a3[1] + b3[1]) * .5f, mz = (a3[2] + b3[2]) * .5f;
+        float dx = mx - (f[0] + f[3]) * .5f, dy = my - (f[1] + f[4]) * .5f, dz = mz - (f[2] + f[5]) * .5f, d = (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
+        if (!q.burn || d > 12f) { q.burn = true; q.carry = 0f; q.sx = mx; q.sy = my; q.sz = mz; d = 0f; }
+        else {
+            float step = .75f, s0 = step - q.carry;
+            for (float s = s0; s <= d; s += step) { float u = s / d; for (int w = 0; w < 2; w++) { float[] to = w == 0 ? a3 : b3; int o = w * 3; blaze(f[o] + (to[0] - f[o]) * u, f[o + 1] + (to[1] - f[o + 1]) * u, f[o + 2] + (to[2] - f[o + 2]) * u); } }
+            q.carry = (q.carry + d) % step;
+        }
+        float ex = mx - q.sx, ey = my - q.sy, l = (float) Math.sqrt(ex * ex + ey * ey);
+        if (l > 1.8f) {   // chão queimado sob o fogo (um trecho a cada 1,8 m, para não gastar as marcas de pneu)
+            float wx = -ey / l * .22f, wy = ex / l * .22f, hx = (a3[0] - b3[0]) * .5f, hy = (a3[1] - b3[1]) * .5f, hz = (a3[2] - b3[2]) * .5f;
+            for (int sd = -1; sd <= 1; sd += 2) fx.skid(q.sx + sd * hx, q.sy + sd * hy, q.sz + sd * hz + .03f, mx + sd * hx, my + sd * hy, mz + sd * hz + .03f, wx, wy, .85f, .85f, 0x120A06);
+            q.sx = mx; q.sy = my; q.sz = mz;
+        }
+        System.arraycopy(a3, 0, f, 0, 3); System.arraycopy(b3, 0, f, 3, 3);
+        light(mx, my, mz + .8f, 9f, 2.2f, .9f, .22f, 11f);
+    }
+    private void blaze(float x, float y, float z) {
+        float sz = .36f + .15f * fx.r();
+        int j = fx.emit(Fx.FIRE, x + fx.rr() * .08f, y + fx.rr() * .08f, z + sz * .7f, fx.rr() * .15f, fx.rr() * .15f, .25f + fx.r() * .45f, 1.5f + fx.r() * .9f, sz, sz * 1.25f, 0xFFFFE8D0); fx.vr[j] = fx.rr() * .3f; fx.drag[j] = .5f;
+        if (fx.r() < .04f) { int k = fx.emit(Fx.SMOKE, x, y, z + .7f, 0f, 0f, 1.1f + fx.r(), 1.2f + fx.r() * .6f, .35f, 1.3f, al(0x1C1917, .34f)); fx.vr[k] = fx.rr(); }
+    }
+
     private void flame(Car c, int i, float sz, float ups, boolean n2, float v, boolean loco) {
         float len = (2.6f + 1.6f * (float) Math.abs(Math.sin(time * 47f + i * 2.1f))) * (n2 ? 1.35f : 1f) * (ups > .5f ? 1f : 1f), wd = (.36f + .10f * sz) * (n2 ? 1.25f : 1f) * (loco ? 1.5f : 1f), seed = (i * .37f) % 1f, k = n2 ? 1f : 0f;
         if (ups > .5f) {

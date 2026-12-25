@@ -1,6 +1,6 @@
 # Metal Racing 🤘🏎️
 
-Jogo de corrida e combate **em 3D** para Android, inspirado em *Rock n' Roll Racing*: 6 planetas, 30 veículos,
+Jogo de corrida e combate **em 3D** para Android, inspirado em *Rock n' Roll Racing*: 6 planetas, 31 veículos,
 peças e armas para melhorar, trilha de rock pesado e multiplayer de **1 a 4 aparelhos** (Wi-Fi local ou online por
 código de sala).
 
@@ -40,9 +40,9 @@ novos veículos chegam à loja.
 | 5. New Mojave | Sahara Hunter, Dune Wraith, Sandcrawler | **Penetrator** |
 | 6. Inferno Prime | Maverick, Jacaré, Havoc X-1 | **Tatra 8x8** |
 
-Os veículos-prêmio não são vendidos na campanha. No multiplayer, com orçamento fixo, os 30 continuam à disposição.
+Os veículos-prêmio não são vendidos na campanha. No multiplayer, com orçamento fixo, os 31 continuam à disposição.
 
-**Veículos**: 30 veículos (hatches, sedãs, cupês, utilitários, picapes, guincho, caminhões, blindados, locomotiva, caça a jato,
+**Veículos**: 31 veículos (hatches, sedãs, cupês, utilitários, picapes, guincho, caminhões, blindados, locomotiva, caça a jato,
 triciclo, barco com rodas, hover e outros). Cada um tem cinco características, de 0 a 100: **velocidade, aceleração,
 controle, blindagem e terreno**. Todo veículo de fábrica soma exatamente **200 pontos**, distribuídos conforme o tipo; as peças
 da oficina aumentam esses números (até 100 em cada um) e a física da corrida é calculada a partir deles.
@@ -122,6 +122,11 @@ próximo ponto decide. Caixas de munição e de conserto ficam na parede. Vitór
 | `loja/` (fora do APK) | textos, ícone, imagens e guia para publicar na Play Store |
 | `ScreenInfo` | leitura da tela (resolução, densidade, recortes, bordas) e cálculo da área útil e da escala da interface |
 
+### v116
+- **Carro novo, o Chronos**: esportivo original inspirado nos cupês dos anos 80 das histórias de viagem no tempo. Inox, portas asa de gaivota, persianas, dois grandes bocais traseiros, reator, cabos e tubos de luz azul.
+- **Rastro de fogo**: com o nitro ligado, as rodas de trás deixam duas linhas de fogo no chão, que seguem queimando por um instante e deixam o asfalto marcado.
+- Fica à venda a partir do planeta 3, por R$ 24.000 (no multiplayer com orçamento, já está disponível). Velocidade 66, aceleração 56, controle 46, blindagem 20 e terreno 12.
+
 ### v115
 - **Carro novo, o Bootlegger**: sedã original inspirado nos carros de gângsteres dos anos 30. Preto, com capô longo, para-lamas soltos, estribos, grade cromada, para-brisa dividido, estepe na traseira e pneus de faixa branca, que continua com qualquer tipo de pneu. Fica à venda a partir do planeta 2, por R$ 14.000 (no multiplayer com orçamento, já está disponível). Velocidade 46, aceleração 38, controle 34, blindagem 58 e terreno 24.
 - Como os demais, aceita as armas e todas as peças, com capô que abre para a troca do motor.
@@ -167,7 +172,7 @@ próximo ponto decide. Caixas de munição e de conserto ficam na parede. Vitór
 
 ### v110
 - **Motor gráfico novo em 3D** (OpenGL ES 3.0) no lugar do desenho em Canvas. Cada superfície é sólida e o processador gráfico decide, pixel a pixel, o que está na frente: não há mais partes transparentes, peças sumindo nem carro piscando.
-- **30 veículos e todas as armas em 3D**, com pintura com verniz, metal, borracha, vidro, ferrugem, desgaste e sujeira; rodas, suspensão, direção, broca, bielas da locomotiva e torres se movem de verdade; na explosão, as peças voam.
+- **31 veículos e todas as armas em 3D**, com pintura com verniz, metal, borracha, vidro, ferrugem, desgaste e sujeira; rodas, suspensão, direção, broca, bielas da locomotiva e torres se movem de verdade; na explosão, as peças voam.
 - **Cenários realistas nos 6 planetas**: terreno em relevo, céu próprio, pista e zebras texturizadas, árvores, construções, arquibancadas com público, água, lava, ácido, gelo, neve, chuva e cinzas; sombras, reflexos, névoa e luz das explosões.
 - **Estatísticas recalculadas**: cinco características de 0 a 100 (velocidade, aceleração, controle, blindagem e terreno) e exatamente 200 pontos iniciais por veículo. A física da corrida passou a ser calculada a partir desses pontos, e as peças os aumentam.
 - **Duas câmeras** na corrida: a clássica e a de perseguição.
