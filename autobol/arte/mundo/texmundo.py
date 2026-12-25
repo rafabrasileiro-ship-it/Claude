@@ -1,0 +1,100 @@
+# Texturas do mundo aberto. Fotos CC0 (Poly Haven, ambientCG) viram: muros.webp (18 camadas empilhadas), chao_det.webp (grãos do terreno), pistas.webp
+# (asfalto, estrada estreita, terra branca), agua.webp (ondinhas) e os três céus. Uso: texmundo.py [muros] [det] [pistas] [agua] [ceus]
+from base import *  # noqa
+from malha import CAMADAS, rgb
+from texturas import ph, acg, cinza, neutro, borra_ciclico, baixa, CACHE
+from PIL import Image, ImageFilter
+import json
+
+TEX = os.path.join(SAIDA, 'tex')
+
+
+def lin(a):
+    return np.where(a <= .04045, a / 12.92, ((a + .055) / 1.055) ** 2.4)
+
+
+def srgb(a):
+    a = np.clip(a, 0, 1); return np.where(a <= .0031308, a * 12.92, 1.055 * a ** (1 / 2.4) - .055)
+
+
+def camada(im, media, contraste=1.0, passa=90, tam=512, satura=1.0, corte=None, gira=False):
+    """Textura repetível: tira manchas grandes, acerta a cor média e o contraste."""
+    if corte:
+        w, h = im.size; im = im.crop([int(v * s) for v, s in zip(corte, (w, h, w, h))])
+    if gira:
+        im = im.transpose(Image.ROTATE_90)
+    a = np.asarray(im.resize((tam, tam), Image.LANCZOS), 'f4') / 255
+    if passa:
+        g = np.stack([borra_ciclico(a[..., i], passa) for i in range(3)], -1); a = a - g + a.mean((0, 1))
+    m = a.mean((0, 1)); c = a - m; l = c @ np.array([.3, .59, .11], 'f4'); c = l[..., None] + (c - l[..., None]) * satura; return np.clip(rgb(media) + c * contraste, 0, 1)
+
+
+def grava(a, nome, q=82, **k):
+    im = Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype('u1')); arq = os.path.join(TEX, nome); im.save(arq, quality=q, method=6, **k); print(nome, im.size, os.path.getsize(arq) // 1024, 'KB')
+
+
+def muros():
+    d = lambda i, r='1k': ph(i, 'Diffuse', r); L = {}
+    L['reboco'] = camada(d('painted_plaster_wall'), '#f0ede6', .9, 60); L['reboco_gasto'] = camada(d('plaster_stone_wall_01'), '#e2d9ca', .85, 120); L['reboco_tijolo'] = camada(d('damaged_plaster'), '#d8c3ae', 1.0, 150)
+    L['pedra_amarela'] = camada(d('yellow_stone_wall'), '#cdb68c', 1.0, 80); L['pedra_solta'] = camada(d('stone_wall'), '#b3a68f', 1.05, 80); L['pedra_cinza'] = camada(d('castle_wall_slates'), '#a39d90', 1.0, 80); L['pedra_clara'] = camada(d('white_sandstone_bricks_03'), '#d4c9b2', 1.0, 80); L['tijolo'] = camada(d('castle_brick_02_white'), '#bb8c6b', .9, 80)
+    L['telha'] = camada(d('clay_roof_tiles_02'), '#bd7450', 1.1, 80, satura=1.1); L['telha_velha'] = camada(d('clay_roof_tiles'), '#a9785a', 1.05, 80)
+    L['calcamento'] = camada(d('cobblestone_floor_08'), '#98928a', 1.0, 80); L['piazza'] = camada(d('herringbone_pavement'), '#b39f86', 1.0, 80); L['laje'] = camada(d('granite_tile_03'), '#b8b0a2', 1.0, 80); L['asfalto'] = camada(d('asphalt_04'), '#6b6967', 1.0, 80); L['cascalho'] = camada(d('gravel_floor'), '#dccfb2', .9, 60); L['madeira'] = camada(d('wood_shutter'), '#b1885c', 1.0, 60)
+    L['marmore'] = camada(acg('Marble012', 'Color'), '#ece8df', .8, 60, satura=.5); r = np.random.RandomState(5); L['liso'] = np.clip(.965 + .02 * np.stack([borra_ciclico(r.rand(512, 512).astype('f4'), 2.0)] * 3, -1) - .01, 0, 1)
+    f = [L[n] for n in CAMADAS]; grava(np.concatenate(f, 0), 'muros.webp', 80); im = Image.new('RGB', (6 * 256, 3 * 256))
+    for i, a in enumerate(f):
+        im.paste(Image.fromarray((a * 255).astype('u1')).resize((256, 256)), (i % 6 * 256, i // 6 * 256))
+    im.save(os.path.join(TRAB, 'muros_p.png'))
+
+
+def det():
+    d = lambda i: ph(i, 'Diffuse'); f = lambda im, p, k: neutro(cinza(im, 1024), p, k); g = f(d('withered_grass'), 40, 1.0) * .6 + f(d('leafy_grass'), 40, 1.0) * .4; s = f(d('farm_soil'), 40, .9); r = f(d('rock_face_03'), 60, 1.05); grava(np.stack([np.clip((g - .5) * 1.25 + .5, 0, 1), s, r], -1), 'chao_det.webp', 78)
+
+
+def pistas():
+    """Três faixas lado a lado, u = largura (com acostamento), v = 12 m que se repetem. Alfa = onde há pista."""
+    W, H = 512, 1024; r = np.random.RandomState(8); y, x = np.mgrid[0:H, 0:W]; u = (x + .5) / W; v = (y + .5) / H; ru = lambda n, s: borra_ciclico2(r.rand(H, W).astype('f4'), s) * n
+    def base(id, esc, media, k):                                    # esc: metros que a foto cobre; a faixa tem 8 m
+        a = camada(ph(id, 'Diffuse'), media, k, 60, 1024); X, Y = (u * 8 / esc * 1024).astype(int) % 1024, (v * 12 * round(12 / esc) / (12 / esc) / 12 * (12 / esc) * 1024).astype(int) % 1024; return a[Y, X]
+    m1, m2, m3 = (np.clip((borra_ciclico2(r.rand(H, W).astype('f4'), s) - .5) * k + .5, 0, 1) for s, k in ((40, 42), (14, 16), (5, 6))); sai = []; d = np.minimum(u, 1 - u)          # distância da borda (0 a .5)
+    # statale: asfalto cinza, trilhas escuras de pneu, linha branca gasta
+    a = base('asphalt_04', 4, '#74716d', 1.0); tr = np.exp(-((np.abs(u - .5) - .235) / .055) ** 2) + .6 * np.exp(-((np.abs(u - .5) - .10) / .04) ** 2); a = a * (1 - .13 * tr[..., None] * (.6 + .8 * m1[..., None])) * (.93 + .14 * m1[..., None])
+    lin_ = (np.abs(u - .5) < .0105) & ((v * 2) % 1 < .5); bor = (np.abs(d - .085) < .008); t = (lin_ * .85 + bor * .55) * np.clip(1.35 - 1.3 * m3 - .35 * m2, 0, 1); a = a * (1 - t[..., None]) + rgb('#e7e2d4') * t[..., None]; bo = d - .042 - .028 * (m2 - .5) - .02 * (m3 - .5); al = np.clip(bo / .02, 0, 1); po = np.clip((.080 - d + .03 * (m2 - .5)) / .03, 0, 1)[..., None]; a = a * (1 - .5 * po) + rgb('#b9ab8c') * .5 * po; sai.append(np.dstack([a, al]))
+    # provinciale: asfalto velho, remendos e rachaduras
+    a = base('asphalt_02', 4, '#827c73', 1.05); a = a * (.90 + .20 * m1[..., None]) * (1 - .09 * tr[..., None])
+    for k in range(7):
+        cx, cy, w, h = r.uniform(.16, .84), r.uniform(.04, .96), r.uniform(.05, .16), r.uniform(.03, .10); dy = np.abs((v - cy + .5) % 1 - .5); q = np.clip((w - np.abs(u - cx) + .012 * (m3 - .5)) / .006, 0, 1) * np.clip((h - dy + .012 * (m3 - .5)) / .006, 0, 1); a = a * (1 - (q * .24)[..., None])
+    for k in range(9):                                              # rachaduras
+        px_, py, an = r.uniform(.15, .85), r.uniform(0, 1), r.uniform(-.4, .4) + (1.57 if r.rand() < .35 else 0)
+        for s in range(70):
+            i, j = int(py * H) % H, int(np.clip(px_, .08, .92) * W); a[i, j:j + 2] *= .55; an += r.uniform(-.45, .45) * .5; px_ += math.sin(an) * .0042 * 1.5; py += math.cos(an) * .0042 / 1.5
+    bo = d - .05 - .05 * (m2 - .5) - .03 * (m3 - .5); al = np.clip(bo / .02, 0, 1); po = np.clip((.12 - d + .05 * (m2 - .5)) / .05, 0, 1)[..., None]; a = a * (1 - .6 * po) + rgb('#bcab86') * .6 * po; sai.append(np.dstack([a, al]))
+    # bianca: cascalho claro com dois sulcos e capim no meio
+    a = base('gravel_road', 4, '#d9ccac', .85); s = np.exp(-((np.abs(u - .5) - .19) / .085) ** 2)[..., None]; a = a * (1 - .12 * (1 - s)) + rgb('#e9dfc6') * .10 * s; me = np.clip(1 - np.abs(u - .5) / .075 + 1.6 * (m2 - .62), 0, 1)[..., None] * .75; a = a * (1 - me) + (rgb('#a3995c') * (.8 + .4 * m3[..., None])) * me; bo = d - .075 - .10 * (m2 - .5) - .05 * (m3 - .5); al = np.clip(bo / .05, 0, 1); sai.append(np.dstack([a, al]))
+    im = np.concatenate(sai, 1); grava(im, 'pistas.webp', 84); Image.fromarray((np.clip(im[..., :3] * im[..., 3:] + rgb('#96994f') * (1 - im[..., 3:]), 0, 1) * 255).astype('u1')).resize((1152, 768)).save(os.path.join(TRAB, 'pistas_p.png'))
+
+
+def borra_ciclico2(a, r):
+    from scipy import ndimage as nd
+    return nd.gaussian_filter(a, r, mode='wrap')
+
+
+def agua():
+    """Inclinação das ondinhas (R, G) e espuma (B), repetível."""
+    n = 256; r = np.random.RandomState(4); k = np.fft.fftfreq(n) * n; kx, ky = np.meshgrid(k, k); q = np.hypot(kx, ky); f = np.where(q > 0, np.exp(-((np.log(np.maximum(q, 1e-3)) - math.log(9)) / .75) ** 2) / np.maximum(q, 1) ** .6, 0) * (.35 + np.abs(np.cos(np.arctan2(ky, kx) - .6)) ** 2); h = np.fft.ifft2(np.fft.fft2(r.randn(n, n)) * f).real; gx, gy = (np.roll(h, -1, 1) - np.roll(h, 1, 1)), (np.roll(h, -1, 0) - np.roll(h, 1, 0)); s = max(gx.std(), gy.std()); e = borra_ciclico2(r.rand(n, n), 2.0); e2 = borra_ciclico2(r.rand(n, n), 7); c = np.abs(e - e.mean()) / e.std(); esp = np.clip(1.1 - 1.5 * c, 0, 1) * np.clip(.6 + 2.5 * (e2 - e2.mean()) / e2.std() * .3, 0, 1); grava(np.stack([.5 + gx / s * .16, .5 + gy / s * .16, esp], -1), 'agua.webp', 88)
+
+
+def ceu(nome, id, larg=2048, corte=.55, ganho=1.0, fim=None):
+    """Panorama com o sol girado para o lado certo (o mesmo da luz assada: u do sol = 0,5)."""
+    j = json.load(open(baixa('https://api.polyhaven.com/files/' + id, 'ph_' + id + '.json'))); im = Image.open(baixa(j['tonemapped']['url'], f'ph_{id}_tm.jpg')).convert('RGB').resize((larg, larg // 2), Image.LANCZOS); a = np.asarray(im, 'f4') / 255; l = borra_ciclico2(a[:larg // 4 + 40].sum(-1), 6); i, k = np.unravel_index(np.argmax(l), l.shape); print(nome, id, 'sol em', round(k / larg, 3), 'altura', round(90 - i / (larg / 2) * 180, 1), 'graus'); a = np.roll(a, larg // 2 - k, 1)[:int(larg // 2 * corte)]; a = a * ganho
+    if fim is not None:
+        a = fim(a)
+    grava(a, f'ceu_mundo_{nome}.webp', 80)
+
+
+def ceus():
+    ceu('dia', 'kloofendal_48d_partly_cloudy_puresky'); ceu('tarde', 'qwantani_sunset_puresky'); ceu('noite', 'qwantani_night_puresky')
+
+
+if __name__ == '__main__':
+    for f in sys.argv[1:] or ('muros', 'det', 'pistas', 'agua', 'ceus'):
+        globals()[f]()
