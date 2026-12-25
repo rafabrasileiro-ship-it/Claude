@@ -1,12 +1,12 @@
 // O passeio pela ilha: carro do jogador, câmera, poeira e marcas, trânsito, lugares, trabalhos e GPS. O motor desenha; a tela é de painel.js.
 import * as THREE from '../lib/three.module.min.js';
 import { Particulas, Marcas } from '../efeitos.js';
-import { Carro, PISOS } from './dirige.js';
+import { Carro } from './dirige.js';
 import { Rotas } from './rotas.js';
-import { Frota, carroDaMafia } from './frota.js';
+import { FROTA, Frota, carroDaMafia } from './frota.js';
 import { Transito } from './transito.js';
 import { LUGARES, TRABALHOS, COR_TIPO, Trabalho } from './trabalhos.js';
-import { AR, FIM } from './comum.js';
+import { FIM } from './comum.js';
 
 const PASSO = 1 / 60, R = Math.random, lim = (v, a, b) => v < a ? a : v > b ? b : v, suave = (a, b, v) => { const t = lim((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, giro = a => Math.atan2(Math.sin(a), Math.cos(a)), V = (x, y, z) => new THREE.Vector3(x, y, z);
 /** Onde o passeio começa: cidade, estrada e ponto dela. */
@@ -39,6 +39,13 @@ export class Passeio {
     this.modo = MODOS.includes(prefs.cameraM) ? prefs.cameraM : 'perto'; this.pos = V(); this.olhar = V(); this.cp = V(); this.ca = V(); this.rumo = 0; this.pitch = 0; this.ox = this.oy = 0; this.soltou = 9; this.fov = 55; this.gira = 0.7; this.vg = 0; this.novo = true; this.encosta = 1; this.lado = 0;
   }
 
+  get ids() { return FROTA.map(c => c.id); }
+  ficha(id) { return carroDaMafia(id); }
+  get rumoMapa() { return this.modo === 'capo' ? this.carro.h : this.rumo; }
+  async muda(hora) { await this.E.muda(hora); if (!this.andou || this.estado === 'garagem') this.farol = false; this.farolSozinho(); }
+  /** De noite o farol já começa ligado. */
+  farolSozinho() { const f = this.E.noite > 0.3; if (f !== this.farolAuto) { this.farolAuto = f; this.farol = f; this.ctl.bF.classList.toggle('aceso', f); } }
+
   /* ---------------------------------------------------------------- carro do jogador */
   async carrega() { await this.frota.carrega(); }
   /** Troca o carro do jogador, no lugar em que ele está. */
@@ -58,19 +65,26 @@ export class Passeio {
   trava(s) { this.travado = s; }
 
   /* ---------------------------------------------------------------- estados */
-  garagem() { this.estado = 'garagem'; this.novo = true; this.painel.mostra(false); this.gira = 0.55; this.trocaMalha(); }
-  dirige() { this.estado = 'dirige'; this.pausado = false; this.painel.mostra(true); this.rumo = this.carro.h; this.ctl.larga(); this.trocaMalha(); this.camera.p0 = null; this.passagem = 1; this.daqui = this.pos.clone(); this.daquiA = this.olhar.clone(); this.novo = true; }
+  garagem() { this.estado = 'garagem'; if (this.andou) this.passa(0.7); this.novo = true; this.painel.mostra(false); this.gira = 0.55; this.trocaMalha(); }
+  dirige() { this.estado = 'dirige'; this.pausado = false; this.andou = true; this.painel.mostra(true); this.rumo = this.carro.h; this.ctl.larga(); this.trocaMalha(); this.farolSozinho(); this.passa(1.0); this.novo = true; }
+  /** Desliza a câmera de onde está para o próximo enquadramento em s segundos. */
+  passa(s) { this.daqui = this.pos.clone(); this.daquiA = this.olhar.clone(); this.tPassa = this.durP = s; }
   trocaMalha() { const v = this.viatura; if (v && v.ricos) { const m = this.motor.nivel > 3 && this.estado !== 'garagem' ? this.frota.leves : v.ricos; if (m !== v.modelos) v.veste(m, true); } }
-  trocaCamera() { this.modo = MODOS[(MODOS.indexOf(this.modo) + 1) % MODOS.length]; this.prefs.cameraM = this.modo; this.prefs.salva(); this.daqui = this.pos.clone(); this.daquiA = this.olhar.clone(); this.passagem = 0.45; return this.modo; }
+  trocaCamera() { this.modo = MODOS[(MODOS.indexOf(this.modo) + 1) % MODOS.length]; this.prefs.cameraM = this.modo; this.prefs.salva(); this.passa(0.45); return this.modo; }
   /** Arrastar o dedo no meio da tela olha em volta. */
   arrasta(dx, dy) { if (this.estado === 'garagem') { this.vg = -dx * 0.5; this.gira -= dx * 0.008; } else { this.ox = lim(this.ox - dx * 0.0065, -3.1, 3.1); this.oy = lim(this.oy + dy * 0.004, -0.35, 0.75); this.soltou = 0; } }
 
   /* ---------------------------------------------------------------- GPS e trabalhos */
+  /** Destino escolhido pelo jogador no mapa: a estrada mais perto do toque. */
+  aponta(x, z) { if (this.trabalho) return; const q = this.rotas.perto(x, z), k = q.t.pts[q.k], P = this.chao.P; this.marca({ x: P[k * 2], z: P[k * 2 + 1], y: this.chao.Y[k * 4 + 1], cor: '#4d7dff', nome: 'Destino' }); }
+  guia(d) { const o = this.pontosT.find(q => q.d === d); this.marca({ x: o.x, z: o.z, y: o.y, cor: COR_TIPO[d.tipo], nome: d.nome }); }
+  /** Leva o carro até o anel do trabalho, virado para o caminho, e começa. */
+  comecaLa(d) { const o = this.pontosT.find(q => q.d === d), [tx, tz] = d.para || (d.rota ? d.rota[1] : [d.centro[0], d.centro[1]]), l = this.rotas.caminho(o.x, o.z, tx, tz), P = this.chao.P, k = l[Math.min(3, l.length - 1)]; this.poe(o.x, o.z, k === undefined ? 0 : Math.atan2(P[k * 2] - o.x, P[k * 2 + 1] - o.z), o.y + 1); this.novo = true; this.comecaTrabalho(d); }
   marca(alvo) { this.alvo = alvo; this.tRota = 0; this.rota = []; if (alvo) this.traca(); }
   traca() { const c = this.carro, a = this.alvo; if (!a || a.rota) return; this.rota = this.rotas.caminho(c.x, c.z, a.x, a.z); this.tRota = this.t; }
   comecaTrabalho(def) { if (this.trabalho) this.largaTrabalho(); this.dif = this.prefs.dif; this.perto = null; this.painel.cartao(null); this.trabalho = new Trabalho(this, def); this.painel.tarefa(this.trabalho.info); this.som.toca('confirma', 0.6, { bus: this.som.tela, varia: 0 }); }
   largaTrabalho() { if (!this.trabalho) return; this.trabalho.larga(); this.trabalho = null; this.painel.tarefa(null); this.marca(null); this.travado = 0; this.espera = 1.5; }
-  acaba(r) { const t = this.trabalho; this.acabou = { r, em: r.medalha ? 1.1 : 0.7 }; this.painel.avisa(r.motivo, r.medalha ? 'bom' : 'ruim', 1.6); this.som.toca(r.medalha ? 'taca' : 'uuh', 0.5, { bus: this.som.tela, varia: 0 }); void t; }
+  acaba(r) { this.acabou = { r, em: r.medalha ? 1.1 : 0.7 }; this.painel.avisa(r.motivo, r.medalha ? 'bom' : 'ruim', 1.6); this.som.toca(r.medalha ? 'taca' : 'uuh', 0.5, { bus: this.som.tela, varia: 0 }); }
   avisa(...a) { this.painel.avisa(...a); }
   toca(n, v, op) { this.som.toca(n, v, op); }
 
@@ -99,15 +113,15 @@ export class Passeio {
   }
   evento(e) {
     if (e.t === 'perdido') { this.carro.q = [0, 0, 0, 1]; this.carro.x = this.a[0]; this.carro.z = this.a[2]; this.carro.vx = this.carro.vy = this.carro.vz = 0; this.volta(); return; }
-    const c = this.carro, f = e.f || 0; if (e.t === 'raspa') { if (R() < 0.4 && e.v > 3) this.faisca(e.x, e.y, e.z, 3, 3); if (this.t - (this.ultRaspa || 0) > 0.2 && (e.v > 3 || f > 1.5)) { this.ultRaspa = this.t; this.som.baque && this.som.baque('raspa', lim((f + e.v * 0.3) / 8, 0.1, 1), e); } if (f > 2.5) this.amassa(e, f, 0, 1, 0); return; }
+    const f = e.f || 0; if (e.t === 'raspa') { if (R() < 0.4 && e.v > 3) this.faisca(e.x, e.y, e.z, 3, 3); if (this.t - (this.ultRaspa || 0) > 0.2 && (e.v > 3 || f > 1.5)) { this.ultRaspa = this.t; this.som.baque && this.som.baque('raspa', lim((f + e.v * 0.3) / 8, 0.1, 1), e); } if (f > 2.5) this.amassa(e, f, 0, 1, 0); return; }
     if (f > 0.9 && this.t - (this.ultBate || 0) > 0.09) { this.ultBate = this.t; this.som.baque && this.som.baque(e.t === 'carro' ? 'carro' : 'muro', lim(f / 11, 0.08, 1), e); this.tremor = Math.max(this.tremor, lim(f / 9, 0, 1)); if (this.ctl.vibra && navigator.vibrate && f > 1.5) navigator.vibrate(Math.min(120, 20 + f * 9)); if (f > 2) { this.faisca(e.x, e.y, e.z, Math.min(24, 4 + f * 2), 4 + f * 0.3); this.poeira(e.x, e.y, e.z, Math.min(8, f), [0.7, 0.66, 0.6]); } }
-    else if (e.v > 4 && R() < 0.35) this.faisca(e.x, e.y, e.z, 2, 3); if (f > 1.9) this.amassa(e, f, e.nx, 0, e.nz); if (this.trabalho) this.trabalho.bateu(f, e.t); void c;
+    else if (e.v > 4 && R() < 0.35) this.faisca(e.x, e.y, e.z, 2, 3); if (f > 1.9) this.amassa(e, f, e.nx, 0, e.nz); if (this.trabalho) this.trabalho.bateu(f);
   }
   /** Amassado no ponto da batida, empurrando a lata para dentro. */
   amassa(e, f, nx, ny, nz) {
     if (this.t - (this.ultAmassa || -1) < 0.18) return; this.ultAmassa = this.t; const v = this.viatura, c = this.carro, m = c.R, k = lim((f - 1.4) / 13, 0.05, 1) * (this.f.notas[3] > 7 ? 0.72 : 1); this.dano = Math.min(1, this.dano + k * 0.16); if (!v.amassado) return; const x = nx * m[0] + ny * m[1] + nz * m[2], y = nx * m[3] + ny * m[4] + nz * m[5], z = nx * m[6] + ny * m[7] + nz * m[8], q = c.f; v.amassado.bate(e.a, e.b + q.cy, e.c + q.cz, x, y - 0.12, z, k);
   }
-  derrubou(q, f, x, y, z) { const s = q.T.som, k = lim(f / 13, 0.08, 1); this.som.baque && this.som.baque(s, k, { x, y, z }); if (this.trabalho) this.trabalho.bateu(f * Math.min(1, q.T.m / 160), 'coisa'); const cor = s === 'feno' ? [0.85, 0.68, 0.30] : s === 'pedra' ? [0.8, 0.77, 0.7] : [0.62, 0.45, 0.28]; this.lascas(x, y, z, Math.min(16, 4 + f), 2 + f * 0.35, cor, this.carro); if (s === 'pedra' && f > 3) { this.tremor = Math.max(this.tremor, 0.5); this.amassa({ ...this.local(x, y, z) }, f * 0.6, ...this.contra(x, z)); } }
+  derrubou(q, f, x, y, z) { const s = q.T.som, k = lim(f / 13, 0.08, 1); this.som.baque && this.som.baque(s, k, { x, y, z }); if (this.trabalho) this.trabalho.bateu(f * Math.min(1, q.T.m / 160)); const cor = s === 'feno' ? [0.85, 0.68, 0.30] : s === 'pedra' ? [0.8, 0.77, 0.7] : [0.62, 0.45, 0.28]; this.lascas(x, y, z, Math.min(16, 4 + f), 2 + f * 0.35, cor, this.carro); if (s === 'pedra' && f > 3) { this.tremor = Math.max(this.tremor, 0.5); this.amassa({ ...this.local(x, y, z) }, f * 0.6, ...this.contra(x, z)); } }
   local(x, y, z) { const c = this.carro, m = c.R, a = x - c.x, b = y - c.y, d = z - c.z; return { a: a * m[0] + b * m[1] + d * m[2], b: a * m[3] + b * m[4] + d * m[5], c: a * m[6] + b * m[7] + d * m[8] }; }
   contra(x, z) { const c = this.carro, a = c.x - x, b = c.z - z, d = Math.hypot(a, b) || 1; return [a / d, 0, b / d]; }
   doTransito(e) { if (e.t === 'buzina') this.som.buzinaDe && this.som.buzinaDe(e.v.f.buzina, { x: e.v.x, y: e.v.y + 1, z: e.v.z }, 0.5, 0.22 + R() * 0.5); else if (this.som.baque) this.som.baque('carro', lim(e.f / 12, 0.06, 1) * 0.8, e); }
@@ -135,10 +149,10 @@ export class Passeio {
     const parado = this.pausado || this.estado !== 'dirige'; if (!this.carro) return; if (!parado) { this.acum += Math.min(dt, 0.1); while (this.acum >= PASSO) { this.acum -= PASSO; this.passo(); if (this.pausado) { this.acum = 0; break; } } }
     const k = parado ? 1 : this.acum / PASSO, { a, b } = this, v = this.viatura, c = this.carro, E = this.E, d1 = Math.min(dt, 0.05); E.atualiza(this.pausado ? 0 : dt); const s = a[3] * b[3] + a[4] * b[4] + a[5] * b[5] + a[6] * b[6] < 0 ? -1 : 1; TP.set(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k); TQ.set(a[3] * s + (b[3] - a[3] * s) * k, a[4] * s + (b[4] - a[4] * s) * k, a[5] * s + (b[5] - a[5] * s) * k, a[6] * s + (b[6] - a[6] * s) * k).normalize();
     const noite = E.noite, aceso = this.farol ? Math.max(0.45, noite) : 0; v.farol = aceso; v.freia = (c.freio > 0.1 && c.marcha > 0 && !parado) || c.com.mao ? 2.4 : aceso * 0.8; v.dir = c.dir; for (let i = 0; i < 4; i++) { const w = c.rodas[i]; v.voltas[i] = w.ang; v.susp[i] = lim(w.comp - c.f.carga[w.t] / c.f.k[w.t], -0.12, 0.13); } v.noAr = !c.noChao; if (v.carro) { const n = c.rpm / c.f.rpmMax, g = v.carro.chassi; g.position.y = parado ? 0 : Math.sin(this.t * c.rpm * 0.105 * 2) * 0.0022 * (1.2 - n); g.rotation.z = parado ? 0 : Math.sin(this.t * c.rpm * 0.052) * 0.0016 * (this.f.ano < 1950 ? 1.4 : 0.7) * (1.2 - n); } v.poe(TP, TQ, dt); if (this.transito.lista.length || this.estado === 'dirige') this.transito.quadro(k, dt, TV, TQ2);
-    this.olha(dt, k); const p = this.cam.position; E.objetos.quadro(TP.x, TP.z); E.foca(TP.x, TP.y, TP.z, this.estado === 'garagem' ? 9 : 26);
+    this.olha(dt); E.objetos.quadro(TP.x, TP.z); E.foca(TP.x, TP.y, TP.z, this.estado === 'garagem' ? 9 : 26);
     // farol de verdade do carro do jogador
     const u = E.u; if (aceso > 0.05) { const m = c.f, [x, y, z] = [TP.x, TP.y, TP.z], q = TV.set(0, 0, 1).applyQuaternion(TQ), h = m.alt * 0.5; u.uFarP.value.set(x + q.x * m.comp * 0.42, y + q.y * m.comp * 0.42 + h, z + q.z * m.comp * 0.42, aceso * (0.25 + 0.75 * noite)); q.y -= 0.10; u.uFarD.value.copy(q.normalize()); } else u.uFarP.value.w = 0;
-    this.frota.quadro(Math.max(noite, 0.25)); if (!parado) { this.fx.atualiza(d1); this.marcas.u.uT.value = this.t; } this.luzMarcos(); if (this.estado === 'dirige') { this.lugares(dt); this.painel.quadro(this, dt, TP, p); } if (this.som.mundo) this.som.mundo(dt, this, parado); this.tremor *= Math.exp(-dt * 6);
+    this.frota.quadro(Math.max(noite, 0.25)); if (!parado) { this.fx.atualiza(d1); this.marcas.u.uT.value = this.t; } this.luzMarcos(); if (this.estado === 'dirige') { if (!parado) { this.lugares(dt); this.mostraDica(dt); } this.painel.quadro(this, dt, TP, this.cam); } if (this.som.mundo) this.som.mundo(dt, this, parado); this.tremor *= Math.exp(-dt * 6);
   }
 
   luzMarcos() {
@@ -148,32 +162,39 @@ export class Passeio {
   /** Onde estamos: placa da cidade, trabalho por perto, oficina, GPS. */
   lugares(dt) {
     this.tl = (this.tl || 0) + dt; if (this.tl < 0.2) return; this.tl = 0; const c = this.carro, P = this.prefs; let aqui = null; for (const l of LUGARES) if (Math.hypot(c.x - l.x, c.z - l.z) < l.r * (this.aqui === l ? 1.15 : 1)) aqui = l; if (aqui !== this.aqui) { this.aqui = aqui; if (aqui) { const novo = !P.lugares.includes(aqui.id); if (novo) { P.lugares.push(aqui.id); P.salva(); } if (novo || this.t - (this.visto[aqui.id] ?? -999) > 90) this.painel.lugar(aqui, novo); if (novo) this.aoGanhar(aqui.cidade ? 60 : 80, `${aqui.nome} descoberto`); this.visto[aqui.id] = this.t; } } if (aqui) this.visto[aqui.id] = this.t;
-    this.espera = Math.max(0, (this.espera || 0) - 0.2); let perto = null; if (!this.trabalho && !this.espera) { for (const q of this.pontosT) if (Math.hypot(q.x - c.x, q.z - c.z) < 4.6) perto = q.d; if (Math.hypot(this.oficina.x - c.x, this.oficina.z - c.z) < 4.6 && this.dano > 0.01) perto = 'oficina'; } if (perto !== this.perto) { this.perto = perto; this.painel.cartao(perto); }
+    this.espera = Math.max(0, (this.espera || 0) - 0.2); let perto = null; if (!this.trabalho && !this.espera) { for (const q of this.pontosT) if (Math.hypot(q.x - c.x, q.z - c.z) < 5) perto = q.d; if (Math.hypot(this.oficina.x - c.x, this.oficina.z - c.z) < 5 && this.dano > 0.01) perto = 'oficina'; if (perto !== this.perto && Math.abs(c.vf) > 6) perto = null; } if (perto !== this.perto) { this.perto = perto; this.painel.cartao(perto); }
     const a = this.alvo; if (a && !a.rota) { const l = this.rota, q = this.chao.P; let m = 1e9, k = 0; for (let i = 0; i < l.length; i++) { const d = Math.hypot(q[l[i] * 2] - c.x, q[l[i] * 2 + 1] - c.z); if (d < m) { m = d; k = i; } } if (k > 0) l.splice(0, k); if ((m > 24 && this.t - this.tRota > 2) || !l.length) this.traca(); if (!this.trabalho && Math.hypot(a.x - c.x, a.z - c.z) < 9) { this.marca(null); this.painel.avisa('Você chegou', 'bom', 1.4); } } else if (!a) this.rota = [];
+  }
+  ensina() { this.dicas = { n: 0, t: 0 }; }
+  /** Uma dica de cada vez, só nos primeiros passeios, trocando quando o jogador já fez. */
+  mostraDica(dt) {
+    const d = this.dicas; if (!d) return; d.t += dt; const c = this.carro, tq = this.ctl.tocou && this.ctl.meio !== 'teclado', L = [
+      [tq ? 'Segure ACELERAR para andar' : 'W ou seta para cima acelera', () => Math.abs(c.vf) > 5], [tq ? 'O analógico é o volante: arraste para os lados' : 'A e D, ou as setas, viram o volante', () => d.t > 1.5 && Math.abs(c.com.dir) > 0.3], [tq ? 'FREAR para o carro. Parado, ele dá ré' : 'S ou seta para baixo freia e dá ré', () => d.t > 5 || c.com.freio > 0.5],
+      [tq ? 'Toque na bússola para ver o mapa e os trabalhos' : 'M abre o mapa e os trabalhos', () => d.t > 6], ['Pare num anel de luz para aceitar um trabalho', () => d.t > 6 || this.trabalho] ];
+    if (d.n >= L.length || this.trabalho) { this.painel.dica(null); this.dicas = null; return; } this.painel.dica(L[d.n][0]); if (d.t > 0.8 && L[d.n][1]()) { d.n++; d.t = 0; }
   }
   aceita() { const p = this.perto; if (!p) return false; if (p === 'oficina') { this.painel.cartao(null); this.perto = null; this.painel.apaga(() => { this.conserta(); this.som.toca('chave', 0.7); this.painel.avisa('Novinho em folha', 'bom', 1.6); }); return true; } this.comecaTrabalho(p); return true; }
 
   /* ---------------------------------------------------------------- câmera */
-  olha(dt, k) {
+  olha(dt) {
     const cam = this.cam, c = this.carro, f = c.f, pe = innerWidth < innerHeight, asp = innerWidth / innerHeight, p = TP, d1 = Math.min(dt, 0.1); let alvoFov = pe ? 68 : 54, direto = false; const fr = TV.set(0, 0, 1).applyQuaternion(TQ), h = Math.atan2(fr.x, fr.z), vel = Math.hypot(c.vx, c.vz);
     if (this.estado === 'garagem') {
       this.vg += (0.16 - this.vg) * Math.min(1, dt * 1.4); this.gira += this.vg * dt; const a = h + this.gira, L = f.comp * (pe ? 1.72 : 1.30) + 1.0, alt = 1.25 + f.alt * 0.35, q = this.livre(p.x, p.y + 1.3, p.z, p.x + Math.sin(a) * L, p.y + alt, p.z + Math.cos(a) * L); this.encosta += (Math.max(0.45, q - 0.03) - this.encosta) * (1 - Math.exp(-dt * 5)); const e = this.encosta; this.cp.set(p.x + Math.sin(a) * L * e, p.y + alt, p.z + Math.cos(a) * L * e); this.cp.y = Math.max(this.cp.y, this.chao.acha(this.cp.x, this.cp.z, this.cp.y + 1).y + 0.35); this.ca.set(p.x, p.y + f.alt * 0.44, p.z); alvoFov = pe ? 52 : 38;
     } else if (this.modo === 'capo') {
       const y = f.alt * 0.60 + 0.24, z = f.comp * 0.10 + 0.25; TP2.set(0, y, z).applyQuaternion(TQ).add(p); this.cp.copy(TP2); TV2.set(-this.lado * 0.25, y - 0.10 + this.oy * 2, z + 9).applyQuaternion(TQ).add(p); if (this.ox) { const s = Math.sin(this.ox), q = Math.cos(this.ox), x = TV2.x - TP2.x, zz = TV2.z - TP2.z; TV2.x = TP2.x + x * q + zz * s; TV2.z = TP2.z - x * s + zz * q; } this.ca.copy(TV2); direto = true; alvoFov = pe ? 76 : 62; cam.up.set(0, 1, 0).applyQuaternion(TQ).lerp(CIMA, 0.35).normalize();
     } else {
-      const longe = this.modo === 'longe', re = c.marcha < 0 && c.vf < -1.2, hv = vel > 3.5 && !re ? Math.atan2(c.vx, c.vz) : h, dif = lim(giro(hv - h), -0.9, 0.9); let quer = h + dif * 0.55; if (re) quer = h + Math.PI * 0; const kr = 1 - Math.exp(-d1 * (vel > 2 ? 4.2 : 2.4)); this.rumo = this.novo ? h : this.rumo + giro(quer - this.rumo) * kr; this.pitch += (lim(fr.y, -0.4, 0.4) - this.pitch) * (this.novo ? 1 : 1 - Math.exp(-d1 * 3.2));
+      const longe = this.modo === 'longe', re = c.marcha < 0 && c.vf < -1.2, hv = vel > 3.5 && !re ? Math.atan2(c.vx, c.vz) : h, dif = lim(giro(hv - h), -0.9, 0.9); const quer = h + dif * 0.55, kr = 1 - Math.exp(-d1 * (vel > 2 ? 4.2 : 2.4)); this.rumo = this.novo ? h : this.rumo + giro(quer - this.rumo) * kr; this.pitch += (lim(fr.y, -0.4, 0.4) - this.pitch) * (this.novo ? 1 : 1 - Math.exp(-d1 * 3.2));
       this.soltou += dt; if (this.soltou > (vel > 4 ? 1.1 : 3.5)) { const q = Math.exp(-dt * 3); this.ox *= q; this.oy *= q; if (Math.abs(this.ox) < 0.003) this.ox = 0; if (Math.abs(this.oy) < 0.003) this.oy = 0; }
       const em = lim((1.1 - asp) / 0.6, 0, 1), L = (f.comp * 0.62 + 3.5 + vel * 0.022 + em * 2.2) * (longe ? 1.62 : 1), alt = (f.alt * 0.55 + 1.12 + em * 0.8) * (longe ? 1.75 : 1), a = this.rumo + this.ox, inc = -this.pitch * 0.72 + this.oy, cy = Math.cos(inc), sy = Math.sin(inc), yc = p.y + f.alt * 0.72, x1 = p.x - Math.sin(a) * L * cy, y1 = p.y + alt + L * sy, z1 = p.z - Math.cos(a) * L * cy, q = this.livre(p.x, yc, p.z, x1, y1, z1), al = Math.max(0.30, q * 0.96); this.encosta = al < this.encosta ? al : this.encosta + (al - this.encosta) * (1 - Math.exp(-d1 * 2.6)); const e = this.encosta;
       this.cp.set(p.x + (x1 - p.x) * e, yc + (y1 - yc) * e, p.z + (z1 - p.z) * e); const g = this.chao.acha(this.cp.x, this.cp.z, this.cp.y + 0.6).y + 0.55; if (this.cp.y < g) this.cp.y = g; const fa = 2.6 + vel * 0.05; this.ca.set(p.x + Math.sin(a) * fa, p.y + f.alt * 0.60 + 0.12 + this.pitch * fa * 0.8 - this.oy * 1.2, p.z + Math.cos(a) * fa); alvoFov += Math.min(12, vel * 0.26);
     }
     if (this.modo !== 'capo' || this.estado === 'garagem') cam.up.set(0, 1, 0); const dirL = c.wy * 0.5; this.lado += (dirL - this.lado) * (1 - Math.exp(-d1 * 5));
     if (this.novo) { this.novo = false; this.pos.copy(this.cp); this.olhar.copy(this.ca); this.encosta = this.estado === 'garagem' ? this.encosta : 1; } else if (direto) { this.pos.copy(this.cp); this.olhar.copy(this.ca); } else { const kp = 1 - Math.exp(-d1 * 14), ka = 1 - Math.exp(-d1 * 18); this.pos.x += (this.cp.x - this.pos.x) * kp; this.pos.z += (this.cp.z - this.pos.z) * kp; this.pos.y += (this.cp.y - this.pos.y) * (1 - Math.exp(-d1 * 9)); this.olhar.x += (this.ca.x - this.olhar.x) * ka; this.olhar.z += (this.ca.z - this.olhar.z) * ka; this.olhar.y += (this.ca.y - this.olhar.y) * (1 - Math.exp(-d1 * 9)); const pe2 = this.chao.terra(this.pos.x, this.pos.z) + 0.4; if (this.pos.y < pe2) this.pos.y = pe2; }
-    cam.position.copy(this.pos); let alvo = this.olhar; if (this.passagem > 0 && this.daqui) { this.passagem = Math.max(0, this.passagem - dt); const q = 1 - this.passagem / (this.passagem + dt + 1e-6), w = this.mist = (this.mist ?? 1) * (1 - q); if (this.passagem > 0 && this.daqui.distanceTo(this.pos) < 60) { const t = suave(0, 1, 1 - this.passagem / (this.durP || (this.durP = this.passagem + dt))); cam.position.lerpVectors(this.daqui, this.pos, t); TA.lerpVectors(this.daquiA, this.olhar, t); alvo = TA; } void w; } else this.durP = 0;
+    cam.position.copy(this.pos); let alvo = this.olhar; if (this.tPassa > 0) { this.tPassa -= Math.min(dt, 0.05); if (this.tPassa > 0 && this.daqui.distanceTo(this.pos) < 60) { const t = suave(0, 1, 1 - this.tPassa / this.durP); cam.position.lerpVectors(this.daqui, this.pos, t); TA.lerpVectors(this.daquiA, this.olhar, t); alvo = TA; } }
     if (this.tremor > 0.02 && !this.pausado) { const q = this.tremor * this.tremor * 0.16, t = this.t * 41; cam.position.x += Math.sin(t * 1.1) * q; cam.position.y += Math.sin(t * 1.4 + 1) * q; cam.position.z += Math.sin(t * 0.9 + 2) * q; }
-    cam.lookAt(alvo); this.fov += (alvoFov - this.fov) * (this.novo ? 1 : 1 - Math.exp(-d1 * 4)); if (Math.abs(cam.fov - this.fov) > 0.03 || cam.far !== 5000) { cam.fov = this.fov; cam.near = 0.18; cam.far = 5000; cam.updateProjectionMatrix(); } if (this.vao) { cam.setViewOffset(innerWidth, innerHeight, this.vao[0] * innerWidth, this.vao[1] * innerHeight, innerWidth, innerHeight); } else if (cam.view && cam.view.enabled) cam.clearViewOffset(); void k;
+    cam.lookAt(alvo); this.fov += (alvoFov - this.fov) * (this.novo ? 1 : 1 - Math.exp(-d1 * 4)); if (Math.abs(cam.fov - this.fov) > 0.03 || cam.far !== 5000) { cam.fov = this.fov; cam.near = 0.18; cam.far = 5000; cam.updateProjectionMatrix(); } if (this.vao) { cam.setViewOffset(innerWidth, innerHeight, this.vao[0] * innerWidth, this.vao[1] * innerHeight, innerWidth, innerHeight); } else if (cam.view && cam.view.enabled) cam.clearViewOffset();
   }
 
   descarta() { this.fim = true; this.estado = 'nada'; this.transito.descarta(); this.frota.descarta(); this.E.cena.remove(this.grupo); for (const o of [this.fx, this.marcas, this.marcos]) { o.obj.geometry.dispose(); o.obj.material.dispose(); } const c = this.cam; c.near = 0.3; c.far = 900; c.up.set(0, 1, 0); if (c.view) c.clearViewOffset(); c.updateProjectionMatrix(); this.painel.mostra(false); }
 }
 const TP = V(), TQ = new THREE.Quaternion(), TV = V(), TQ2 = new THREE.Quaternion(), TP2 = V(), TV2 = V(), TA = V(), CIMA = V(0, 1, 0);
-export { COMECO, PISOS, AR };

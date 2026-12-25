@@ -99,7 +99,6 @@ def imagens():
     for a, n, q in (('chao.png', 'chao', 80), ('luz_terra.png', 'luz_terra', 82), ('luz_chao.png', 'luz_chao', 84), ('luz_parede.png', 'luz_parede', 86)):
         im = Image.open(os.path.join(TRAB, a)).convert('RGB'); im.save(os.path.join(DEST, n + '.webp'), quality=q, method=5); print(n, im.size, os.path.getsize(os.path.join(DEST, n + '.webp')) // 1024, 'KB')
     w = np.load(os.path.join(TRAB, 'mistura.npy')); im = Image.fromarray(w[..., 1:]).resize((1024, 1024), Image.BOX); im.save(os.path.join(DEST, 'mistura.webp'), quality=84, method=5); print('mistura', os.path.getsize(os.path.join(DEST, 'mistura.webp')) // 1024, 'KB')
-    s = Image.open(os.path.join(TRAB, 'solo.png')); s.resize((1024, 1024), Image.LANCZOS).save(os.path.join(DEST, 'mapa.webp'), quality=84, method=5)
 
 
 if __name__ == '__main__':

@@ -319,8 +319,24 @@ def oficina():
     x = le('0193', .13, .95); y = le('0194', 5.95, .6); grava('moedas', nivela(env(soma((um(filtro(x, 300)), 0, 1), (um(filtro(y, 300)), .16, .7)), .001, .3)), 80)
 
 
+def mundo():
+    """Mundo aberto: buzinas de época, mar, bichos, sino e coisas quebrando."""
+    um = lambda x: x / np.abs(x).max()
+    grava('ahuga', nivela(env(filtro(le('2542', .02, 1.4), 90, 7500), .004, .16), pico=.85), 72)
+    b = um(le('0258', .30, 1.02)); n = seg(.95 / 1.0); x = b[:n] + anda(np.concatenate([b, b]), .794)[:n] * .9; grava('dupla', nivela(volta(filtro(x, 160, 5200, 2), .80, .06, casa=True), rms=-15), 72, laco=True)
+    b = um(le('0850', 4.7, 1.9)); grava('fina', nivela(volta(filtro(anda(b, 1.22), 260, 6500, 2), .90, .06, casa=True), rms=-16), 64, laco=True)
+    grava('mar', nivela(volta(filtro(le('0265', 8, 26.5), 60, 6500, 2), 22, 3), rms=-20), 56, laco=True)
+    x = filtro(le('2749', 96, 24.5), 900, 9500, 3); grava('passaros', nivela(volta(x, 21, 2.5), rms=-22), 64, laco=True)
+    grava('cigarras', nivela(volta(filtro(le('3002', 9, 10.5), 1800, 9500, 2), 8.5, 1.5), rms=-22), 56, laco=True)
+    x = filtro(le('1020', 15.0, 13.4), 1500, 9500); y = filtro(le('1470', 20, 13.4), 1500, 8000); grava('grilos', nivela(volta(um(x)[:len(y)] + um(y)[:len(x)] * .16, 11.2, .9), rms=-23), 56, laco=True)
+    x = le('0830', .0, 9.0); e = np.convolve(np.abs(x), np.ones(900) / 900, 'same'); k = int(np.argmax(e[:seg(2.4)])); k = max(0, k - seg(.07)); grava('sino', nivela(env(filtro(x[k:k + seg(6.2)], 60, 7000), .004, 3.2), pico=.8), 64)
+    c = le('0516', 3.95, 1.0); g = le('1299', .98, .5); grava('madeira', nivela(env(soma((um(filtro(c, 80, 8000)), 0, 1), (um(g), .0, .55), (um(anda(g, .8)), .11, .35)), .001, .3)), 72)
+    v = le('2681', 11.55, .9); p = le('1022', 16.35, .8); grava('caco', nivela(env(soma((um(filtro(anda(v, .72), 200, 6500)), 0, .75), (um(p), 0, .9), (baque(130, 60, .12), 0, .4)), .001, .35)), 72)
+    x = le('0487', 5.9, .8); grava('garrafa', nivela(env(filtro(x, 300, 10000), .001, .3), pico=.8), 64)
+
+
 FAZ = dict(motores=lambda: [f() for f in (m_flecha, m_canhao, m_besouro, m_gatuno, m_brutus, m_foguete)], multidao=multidao, gritos=gritos, batucada=batucada, tambores=tambores, neon=neon, vento=vento, pinguins=pinguins,
-           bola=bola, batidas=batidas, lances=lances, chao=chao, juiz=juiz, buzinas=buzinas, telas=telas, oficina=oficina)
+           bola=bola, batidas=batidas, lances=lances, chao=chao, juiz=juiz, buzinas=buzinas, telas=telas, oficina=oficina, mundo=mundo)
 
 if __name__ == '__main__':
     if os.path.exists(VOLTAS_JS):

@@ -46,10 +46,17 @@ export class Motor {
     g.set(id, p); if (g.size > 3) { const [velho, m] = g.entries().next().value; g.delete(velho); m.then(solta).catch(() => {}); } return p;
   }
 
+  /** Joga fora o cenário de agora. */
+  despeja() { const velho = this.E; this.E = null; if (velho) { if (velho.texTorcida) velho.texTorcida.dispose(); velho.descarta(); } }
+  /** Carrega o mundo aberto no lugar do estádio. */
+  async mundo(hora, avanca = () => {}) {
+    if (this.E && this.E.mundo) return this.E; const { carregaMundo } = await import('./mundo/mundo.js'); this.despeja(); const E = await carregaMundo(this.r, { hora, avanca, aniso: this.nivel < 3 ? 4 : 2 }); this.E = E; this.aplica(); this.zera(); return E;
+  }
+
   /** Carrega um estádio (joga fora o anterior). avanca(0 a 1) informa o progresso. */
   async estadio(id, cores, avanca = () => {}) {
     if (this.E && this.E.id === id) return this.E;
-    const velho = this.E; this.E = null; if (velho) { velho.texTorcida.dispose(); velho.descarta(); }
+    this.despeja();
     const [E, tex] = await Promise.all([carregaEstadio(estadioDe(id), this.r, { cores, avanca }), new THREE.TextureLoader().loadAsync(`tex/torcida_${id === 'coliseu' ? 'romanos' : { maracana: 'brasil', toquio: 'toquio', antartida: 'pinguins', lua: 'lua' }[id]}.png`)]);
     tex.colorSpace = THREE.NoColorSpace; tex.anisotropy = 2; E.texTorcida = tex;
     if (E.modelo.pecas.torcida) { E.torcida = criaTorcida(E.modelo.pecas.torcida, tex, E.vis.torcida, E.u); E.cena.add(E.torcida); }
@@ -58,7 +65,7 @@ export class Motor {
 
   aplica() {
     const [, parte, sombra, lado] = NIVEIS[this.nivel]; this.muda = false; this.tela();
-    const E = this.E; if (!E) return; if (E.torcida) { const n = E.torcida.geometry.instanceCount = Math.round(E.torcida.userData.total * parte); if (E.torcida.userData.luzes) E.torcida.userData.luzes.geometry.instanceCount = n; }
+    const E = this.E; if (!E) return; if (E.mundo) { E.qualidade(this.nivel, sombra); if (this.aoMudar) this.aoMudar(); return; } if (E.torcida) { const n = E.torcida.geometry.instanceCount = Math.round(E.torcida.userData.total * parte); if (E.torcida.userData.luzes) E.torcida.userData.luzes.geometry.instanceCount = n; }
     E.sombra.tamanho(sombra); this.filtra(E.u.uPiso.value, lado); this.filtra(E.u.uPlacas.value, lado);
   }
 
@@ -91,6 +98,6 @@ export class Motor {
 
   desenha(cena, cam) {
     if (this.perdido) return; if (this.muda) this.aplica(); const { r, E } = this; r.toneMappingExposure = E ? E.vis.exposicao : 1; r.info.reset();
-    cena.updateMatrixWorld(); if (E) E.sombra.desenha(r, cena); r.render(cena, cam);
+    cena.updateMatrixWorld(); if (E && E.mundo) E.prepara(cam); if (E) E.sombra.desenha(r, cena); r.render(cena, cam);
   }
 }
