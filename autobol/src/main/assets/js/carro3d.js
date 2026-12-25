@@ -60,16 +60,17 @@ export function materialCarro(cor, opcoes = {}) {
 /** Vidros e lentes: película escura por cima do interior, reflexo do estádio que cresce nas bordas e o brilho do sol. */
 export function materialVidro(opcoes = {}) {
   const mundo = !!opcoes.u.mundo, m = new THREE.ShaderMaterial({
-    uniforms: { ...doEstadio(opcoes.u), ...(mundo ? doMundo(opcoes.u) : {}), uSol: { value: 1 }, uLuz: { value: 1 } }, defines: mundo ? { MUNDO: 1 } : {}, transparent: true, depthWrite: false, premultipliedAlpha: true,
+    uniforms: { ...doEstadio(opcoes.u), ...(mundo ? doMundo(opcoes.u) : {}), uSol: { value: 1 }, uLuz: { value: 1 }, uVe: { value: 1 } }, defines: mundo ? { MUNDO: 1 } : {}, transparent: true, depthWrite: false, premultipliedAlpha: true,
     vertexShader: `attribute vec4 cor, pbr; varying vec3 vP, vN; varying vec4 vC;
       void main() { vC = vec4(pow(cor.rgb, vec3(2.2)), pbr.r); vec4 p = modelMatrix * vec4(position, 1.0); vP = p.xyz; vN = mat3(modelMatrix) * normal; gl_Position = projectionMatrix * viewMatrix * p; }`,
-    fragmentShader: `varying vec3 vP, vN; varying vec4 vC; uniform float uLuz; ${ESPELHO} ${mundo ? AR_CARRO : ''}
+    fragmentShader: `varying vec3 vP, vN; varying vec4 vC; uniform float uLuz, uVe; ${ESPELHO} ${mundo ? AR_CARRO : ''}
       void main() { vec3 v = normalize(vP - cameraPosition), n = normalize(vN), r = reflect(v, n); float f = 0.05 + 0.95 * pow(1.0 - max(0.0, -dot(v, n)), 5.0);
         vec3 c = vC.rgb * vC.a * uLuz * (1.0 - f) + ${mundo ? 'uLampC * uLampada * f * smoothstep(0.4, 0.95, r.y) * 0.5 + ' : ''}textureCube(uAmb, noEstadio(vP, r)).rgb * uAmbF * f + uSolC * uSol * discoSol(r) * f;
         ${mundo ? 'c = comAr(c, vP);' : ''}
         gl_FragColor = vec4(c, mix(vC.a, 1.0, f));
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
+        gl_FragColor *= uVe;
       }`,
   });
   m.userData.u = m.uniforms; return m;
@@ -134,6 +135,11 @@ export function criaCarro(modelos, id, cor, opcoes = {}) {
     luz(sol, claro = 1, lampada = 0) { const u = mat.userData.u; u.uSol.value = sol; if (u.uClaro) { u.uClaro.value = claro; u.uLampada.value = lampada; if (vidro) { vidro.uniforms.uClaro.value = claro; vidro.uniforms.uLampada.value = lampada; } } if (vidro) { vidro.uniforms.uSol.value = sol; vidro.uniforms.uLuz.value = 0.4 + 0.6 * claro; } },
     /** Só no mundo aberto: brilho dos faróis e das lanternas. */
     acende(farol, atras) { const a = mat.userData.u.uAcende; if (a) a.value.set(farol, atras); },
+    /** Deixa ver através do carro: 1 inteiro, 0 invisível. A transparência é outro programa: mundo/frota.js deixa um exemplar pronto. */
+    ve(k) {
+      const some = k < 1; if (some !== mat.transparent) { mat.transparent = some; mat.needsUpdate = true; grupo.traverse(o => { if (o.material === mat) o.renderOrder = some ? 2.9 : -1; }); }
+      mat.opacity = k; if (vidro) vidro.uniforms.uVe.value = k;
+    },
     /** Abre o capô: 0 fechado, 1 aberto. */
     abre(k) { for (const c of capos) c.g.quaternion.setFromAxisAngle(c.eixo, c.ang * k); },
     descarta() { mat.dispose(); if (vidro) vidro.dispose(); },

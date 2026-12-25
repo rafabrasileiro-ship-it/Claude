@@ -44,15 +44,24 @@ const PERTO = 46, SOLTA = 52;                              // metros: troca entr
 /** Um carro desenhado: modelo com rodas que giram de perto, malha única de longe. */
 export class Viatura {
   constructor(frota, id, cor) {
-    this.frota = frota; this.id = id; this.f = carroDaMafia(id); this.cor = cor; this.grupo = new THREE.Group(); this.grupo.matrixAutoUpdate = false; this.p = new THREE.Vector3(); this.q = new THREE.Quaternion(); this.carro = null; this.longe = null; this.perto = null; this.farol = 0; this.freia = 0; this.lum = { sol: 1, luz: 1 }; this.dir = 0; this.voltas = [0, 0, 0, 0]; this.susp = [0, 0, 0, 0]; this.treme = 0; this.sol = 1; this.claro = 1; this.lamp = 0; frota.grupo.add(this.grupo); frota.lista.push(this);
+    this.frota = frota; this.id = id; this.f = carroDaMafia(id); this.cor = cor; this.grupo = new THREE.Group(); this.grupo.matrixAutoUpdate = false; this.p = new THREE.Vector3(); this.q = new THREE.Quaternion(); this.carro = null; this.longe = null; this.perto = null; this.farol = 0; this.freia = 0; this.lum = { sol: 1, luz: 1 }; this.dir = 0; this.voltas = [0, 0, 0, 0]; this.susp = [0, 0, 0, 0]; this.treme = 0; this.sol = 1; this.claro = 1; this.lamp = 0; this.ve = 1; frota.grupo.add(this.grupo); frota.lista.push(this);
   }
   /** Troca de modelo: rico = o completo, já carregado. */
-  veste(modelos, faz) { if (this.modelos === modelos && this.carro) return; if (this.carro) { this.grupo.remove(this.carro.grupo); this.carro.descarta(); if (this.amassado) this.amassado.descarta(); this.amassado = null; } this.modelos = modelos; const c = this.carro = criaCarro(modelos, this.id, this.cor, { u: this.frota.E.u, reflexo: 1 }); this.grupo.add(c.grupo); c.grupo.traverse(o => { o.frustumCulled = false; }); c.grupo.visible = this.perto !== false; if (faz) this.amassado = new Amassado(c); }
+  veste(modelos, faz) { if (this.modelos === modelos && this.carro) return; if (this.carro) { this.grupo.remove(this.carro.grupo); this.carro.descarta(); if (this.amassado) this.amassado.descarta(); this.amassado = null; } this.modelos = modelos; const c = this.carro = criaCarro(modelos, this.id, this.cor, { u: this.frota.E.u, reflexo: 1 }); if (this.ve < 1) c.ve(this.ve); this.grupo.add(c.grupo); c.grupo.traverse(o => { o.frustumCulled = false; }); c.grupo.visible = this.perto !== false; if (faz) this.amassado = new Amassado(c); }
   pinta(cor) { this.cor = cor; if (this.carro) this.carro.mat.userData.u.uTime.value.set(cor); if (this.longe) this.longe.material.userData.u.uTime.value.set(cor); }
   /** Escolhe o modelo pela distância até a câmera. */
   nivel(d) {
     const perto = this.perto === true ? d < SOLTA : d < PERTO; if (perto === this.perto) return; this.perto = perto; if (perto && !this.carro) this.veste(this.frota.leves); if (this.carro) this.carro.grupo.visible = perto;
     if (!perto && !this.longe) { const m = materialCarro(this.cor, { u: this.frota.E.u, reflexo: 1 }); this.longe = solida(malhaDe(this.frota.leves.pecas[this.id + '_longe'], m)); this.longe.castShadow = false; this.longe.frustumCulled = false; this.grupo.add(this.longe); } if (this.longe) this.longe.visible = !perto;
+  }
+  /** Vai ficando transparente (ou inteiro de novo) até chegar em alvo. */
+  apaga(alvo, dt) { if (this.ve === alvo) return; const n = this.ve + (alvo - this.ve) * (1 - Math.exp(-dt * 9)); this.ve = Math.abs(n - alvo) < 0.02 ? alvo : n; if (this.carro) this.carro.ve(this.ve); }
+  /** Quantas das retas da câmera (c) até os pontos (ps) passam por dentro deste carro, com folga m. -1 = a câmera está dentro dele. */
+  tapa(c, ps, m) {
+    const e = this.grupo.matrix.elements, f = this.f.ficha, lx = f.larg / 2 + m, lz = f.comp / 2 + m, y0 = -0.4, y1 = f.alt + m, no = (q, i) => (q.x - this.p.x) * e[i] + (q.y - this.p.y) * e[i + 1] + (q.z - this.p.z) * e[i + 2], ax = no(c, 0), ay = no(c, 4), az = no(c, 8); let n = 0;
+    if (ax > -lx && ax < lx && ay > y0 && ay < y1 && az > -lz && az < lz) return -1;
+    for (const q of ps) { const dx = no(q, 0) - ax || 1e-6, dy = no(q, 4) - ay || 1e-6, dz = no(q, 8) - az || 1e-6, x0 = (-lx - ax) / dx, x1 = (lx - ax) / dx, a0 = (y0 - ay) / dy, a1 = (y1 - ay) / dy, z0 = (-lz - az) / dz, z1 = (lz - az) / dz; if (Math.max(0, Math.min(x0, x1), Math.min(a0, a1), Math.min(z0, z1)) < Math.min(1, Math.max(x0, x1), Math.max(a0, a1), Math.max(z0, z1))) n++; }
+    return n;
   }
   /** Põe no lugar (p, q), com a luz de lá. */
   poe(p, q, dt) {
@@ -108,7 +117,12 @@ export class Frota {
     this.brilho = new Manchas(96, true, `varying vec2 vP; varying vec4 vC; void main() { float r = length(vP); if (r > 1.0) discard; float a = pow(1.0 - r, 3.2) * 0.9 + smoothstep(0.22, 0.0, r) * 1.4; gl_FragColor = vec4(vC.rgb * a * vC.a, 1.0);${FIM}}`, 'attribute vec4 ia, ib, ic; varying vec2 vP; varying vec4 vC; void main() { vP = position.xy; vC = ic; vec4 p = viewMatrix * vec4(ia.xyz, 1.0); p.xy += position.xy * ia.w; p.z += 0.12; gl_Position = projectionMatrix * p; }');
     this.brilho.obj.material.polygonOffset = false; this.grupo.add(this.contato.obj, this.poca.obj, this.brilho.obj);
   }
-  async carrega() { if (this.leves) return this; const m = await carregaModelo('modelos/mafia.json'); for (const k in m.pecas) if (!k.endsWith('_vidro') && !k.endsWith('_longe')) alivia(m.pecas[k].geo, m.pecas[k].esc); this.leves = m; return this; }
+  /** Carro entre a câmera e o do jogador (eu) fica quase transparente: colado atrás, o teto dele taparia a rua. Sem jogador, volta tudo ao normal. */
+  desvia(dt, eu, cam) {
+    const ps = this.cantos ||= [0, 1, 2, 3, 4].map(() => new THREE.Vector3()), vale = eu && cam.distanceTo(eu.p) > 3.4; if (vale) { const f = eu.f.ficha, x = f.larg * 0.42, z = f.comp * 0.44, m = eu.grupo.matrix; ps[0].set(x, 0.3, -z); ps[1].set(-x, 0.3, -z); ps[2].set(x, 0.3, z); ps[3].set(-x, 0.3, z); ps[4].set(0, f.alt * 0.9, 0); for (const p of ps) p.applyMatrix4(m); }
+    for (const v of this.lista) { if (v === eu || v.oculta) continue; let alvo = 1; if (vale && v.p.distanceToSquared(cam) < 200) { const n = v.tapa(cam, ps, v.ve < 1 ? 0.4 : 0.1); alvo = n < 0 ? 0 : n > 1 ? 0.22 : 1; } v.apaga(alvo, dt); }
+  }
+  async carrega() { if (this.leves) return this; const m = await carregaModelo('modelos/mafia.json'); for (const k in m.pecas) if (!k.endsWith('_vidro') && !k.endsWith('_longe')) alivia(m.pecas[k].geo, m.pecas[k].esc); this.leves = m; const c = this.vulto = criaCarro(m, 'palermo', '#000', { u: this.E.u, reflexo: 1 }); c.ve(0.5); c.grupo.visible = false; this.grupo.add(c.grupo); return this; }   // o vulto nunca aparece: só deixa o programa transparente pronto
   /** Carro completo, com cabine, motorista e cromados finos. Guarda os três últimos usados. */
   rico(id) { const g = this.ricos; let p = g.get(id); if (p) g.delete(id); else { p = carregaModelo(`modelos/mafia_${id}.json`).then(m => { for (const k in m.pecas) if (!k.endsWith('_vidro')) alivia(m.pecas[k].geo, m.pecas[k].esc); return m; }); p.catch(() => g.delete(id)); } g.set(id, p); if (g.size > 3) { const [velho, m] = [...g].find(([k]) => !this.lista.some(v => v.id === k && v.rica)) || []; if (velho) { g.delete(velho); m.then(q => { for (const k in q.pecas) q.pecas[k].geo.dispose(); }).catch(() => {}); } } return p; }
   nova(id, cor) { return new Viatura(this, id, cor || DE_RUA[Math.random() * DE_RUA.length | 0]); }
@@ -117,7 +131,7 @@ export class Frota {
   quadro(noite) {
     const cam = this.E.camera; for (const v of this.lista) {
       if (v.oculta) continue; const f = v.f.ficha, e = v.grupo.matrix.elements, lx = e[0], ly = e[1], lz = e[2], ux = e[4], uy = e[5], uz = e[6], fx = e[8], fy = e[9], fz = e[10], p = v.p, d = cam ? Math.hypot(p.x - cam.x, p.y - cam.y, p.z - cam.z) : 0; if (uy > 0.5 && d < 260) { const a = v.noAr ? 0.25 : 1, s = 0.045 + d * 0.0006, y = v.solo ?? 0; this.contato.poe(p.x + ux * s, p.y + uy * s + y, p.z + uz * s, f.comp / 2 + 0.28, fx, fy, fz, f.larg / 2 + 0.26, lx, ly, lz, (0.50 + 0.26 * v.sol) * a * lim(1.6 - d / 170, 0, 1)); }
-      if (v.farol > 0.02 || v.freia > 0.3) {
+      if ((v.farol > 0.02 || v.freia > 0.3) && v.ve > 0.6) {
         const x = f.larg * 0.36, y = f.alt * (f.alt > 1.6 ? 0.47 : 0.46), zf = f.comp / 2 - 0.12, zt = -f.comp / 2 + 0.06, perto = lim(1 - d / 420, 0, 1), olha = cam ? ((cam.x - p.x) * fx + (cam.y - p.y) * fy + (cam.z - p.z) * fz) / Math.max(d, 0.1) : 0, kf = v.farol * noite * lim(olha * 1.6 + 0.1, 0, 1), kt = Math.max(v.farol * noite * 0.35, v.freia > 0.6 ? 0.55 : 0) * lim(-olha * 1.6 + 0.1, 0, 1), tam = 0.55 + d * 0.010;
         for (const s of [-1, 1]) { if (kf > 0.03) this.brilho.poe(p.x + lx * x * s + ux * y + fx * zf, p.y + ly * x * s + uy * y + fy * zf, p.z + lz * x * s + uz * y + fz * zf, tam, 0, 0, 0, 0, 2.6, 2.0, 1.15, kf * (0.35 + 0.65 * perto)); if (kt > 0.03) this.brilho.poe(p.x + lx * x * s + ux * (y + 0.04) + fx * zt, p.y + ly * x * s + uy * (y + 0.04) + fy * zt, p.z + lz * x * s + uz * (y + 0.04) + fz * zt, tam * 0.55, 0, 0, 0, 0, 1.9, 0.16, 0.06, kt * (0.35 + 0.65 * perto)); }
         if (!v.meu && v.farol * noite > 0.2 && d < 150 && uy > 0.6) this.poca.poe(p.x + fx * (zf + 7.6) + ux * 0.12, p.y + fy * (zf + 7.6) + uy * 0.12, p.z + fz * (zf + 7.6) + uz * 0.12, 7.6, fx, fy, fz, 3.1, lx, ly, lz, 0.40 * v.farol * noite * lim(1.4 - d / 110, 0, 1));
@@ -125,6 +139,6 @@ export class Frota {
     }
     this.contato.fecha(); this.poca.fecha(); this.brilho.fecha();
   }
-  descarta() { for (const v of [...this.lista]) v.some(); this.E.cena.remove(this.grupo); for (const m of [this.contato, this.poca, this.brilho]) { m.obj.geometry.dispose(); m.obj.material.dispose(); } if (this.leves) for (const k in this.leves.pecas) this.leves.pecas[k].geo.dispose(); for (const p of this.ricos.values()) p.then(q => { for (const k in q.pecas) q.pecas[k].geo.dispose(); }).catch(() => {}); }
+  descarta() { for (const v of [...this.lista]) v.some(); this.E.cena.remove(this.grupo); for (const m of [this.contato, this.poca, this.brilho]) { m.obj.geometry.dispose(); m.obj.material.dispose(); } if (this.vulto) this.vulto.descarta(); if (this.leves) for (const k in this.leves.pecas) this.leves.pecas[k].geo.dispose(); for (const p of this.ricos.values()) p.then(q => { for (const k in q.pecas) q.pecas[k].geo.dispose(); }).catch(() => {}); }
 }
 export { DE_RUA };

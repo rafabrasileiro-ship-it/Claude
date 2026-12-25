@@ -48,7 +48,7 @@ export class Transito {
   }
 
   /* ---------------------------------------------------------------- entrar e sair de cena */
-  viatura(v) { const l = this.livres[v.id]; if (l && l.length) { const w = l.pop(); w.pinta(v.cor); w.oculta = false; w.grupo.visible = true; v.viatura = w; } else v.viatura = this.frota.nova(v.id, v.cor); v.viatura.novo = true; return v.viatura; }
+  viatura(v) { const l = this.livres[v.id]; if (l && l.length) { const w = l.pop(); w.pinta(v.cor); w.apaga(1, 9); w.oculta = false; w.grupo.visible = true; v.viatura = w; } else v.viatura = this.frota.nova(v.id, v.cor); v.viatura.novo = true; return v.viatura; }
   tira(v) { const i = this.lista.indexOf(v); if (i >= 0) this.lista.splice(i, 1); if (v.vaga) v.vaga.usada = null; const w = v.viatura; if (w) { w.grupo.visible = false; w.oculta = true; (this.livres[v.id] ||= []).push(w); v.viatura = null; } }
   /** Coloca um carro novo na estrada, longe dos olhos. longe: distância mínima do jogador. */
   semeia(px, pz, longe) {

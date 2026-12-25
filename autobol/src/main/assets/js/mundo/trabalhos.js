@@ -28,7 +28,7 @@ export const TRABALHOS = [
 ];
 export const trabalhoDe = id => TRABALHOS.find(t => t.id === id);
 export const NOME_TIPO = { carga: 'Entrega', pessoa: 'Passageiro', corrida: 'Corrida', tempo: 'Contra o relógio', fuga: 'Fuga', deriva: 'Derrapagem' };
-export const COR_TIPO = { carga: '#ffc81a', pessoa: '#f7f4ec', corrida: '#e5281c', tempo: '#ff8a1f', fuga: '#4d7dff', deriva: '#39c08a' };
+export const COR_TIPO = { carga: '#ffc81a', pessoa: '#b865ff', corrida: '#e5281c', tempo: '#ff8a1f', fuga: '#4d7dff', deriva: '#39c08a', oficina: '#2cc4d4' };
 export const MEDALHAS = [null, 'bronze', 'prata', 'ouro'], VEZES = [1, 1.5, 2];
 const FOLGA = [[2.3, 18], [1.75, 11], [1.36, 6]];          // entregas: quantas vezes o tempo de um bom motorista, mais alguns segundos, por dificuldade
 /** Fuga por dificuldade: vel (m/s a mais que o jogador) e puxa (por metro de distância), pega (s parado para ser pego), some (m) por quanto (s) para despistar, nunca antes de cedo (s). */

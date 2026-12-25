@@ -21,7 +21,11 @@ class Marcos {
     g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(p), 3)); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(uv), 2)); g.setIndex(ix); this.at = ['a', 'c'].map(k => { const t = new THREE.InstancedBufferAttribute(this[k], 4).setUsage(THREE.DynamicDrawUsage); g.setAttribute('i' + k, t); return t; });
     this.u = { uT: u.uT, uNoite: u.uNoite }; this.obj = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: this.u, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
       vertexShader: 'attribute vec4 ia, ic; varying vec2 vU; varying vec4 vC; varying float vD; void main() { vU = uv; vC = ic; vec3 p = ia.xyz + vec3(position.x * ia.w, position.y * 3.4 - 0.9, position.z * ia.w); vD = distance(p, cameraPosition); gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0); }',
-      fragmentShader: `varying vec2 vU; varying vec4 vC; varying float vD; uniform float uT, uNoite; void main() { float y = vU.y * 3.4 - 0.9, f = pow(max(0.0, 1.0 - max(y, 0.0) / 2.4), 2.2), listra = smoothstep(0.45, 0.55, abs(fract(vU.x * 9.0 - uT * 0.25 + y * 0.35) - 0.5) * 2.0), a = (f * (0.32 + 0.30 * listra) + smoothstep(0.34, 0.24, abs(y - 0.12)) * 0.5) * vC.a * smoothstep(3.0, 9.0, vD); if (a < 0.004) discard; gl_FragColor = vec4(vC.rgb * mix(1.5, 0.75, uNoite), 1.0);${FIM} gl_FragColor = vec4(gl_FragColor.rgb * a, a * 0.55); }` }));
+      fragmentShader: `varying vec2 vU; varying vec4 vC; varying float vD; uniform float uT, uNoite; void main() { float y = vU.y * 3.4 - 0.9, f = pow(max(0.0, 1.0 - max(y, 0.0) / 2.4), 2.2), listra = smoothstep(0.45, 0.55, abs(fract(vU.x * 9.0 - uT * 0.25 + y * 0.35) - 0.5) * 2.0), a = (f * (0.32 + 0.30 * listra) + smoothstep(0.34, 0.24, abs(y - 0.12)) * 0.5) * vC.a * smoothstep(3.0, 9.0, vD); if (a < 0.004) discard; vec3 cor = vC.rgb * 1.05;
+      #ifdef TONE_MAPPING
+        cor /= max(toneMappingExposure, 0.1);        // a cor do anel é a mesma de dia, de tarde e de noite
+      #endif
+      gl_FragColor = vec4(cor, 1.0);${FIM} gl_FragColor = vec4(gl_FragColor.rgb * a, a * mix(0.88, 0.60, uNoite)); }` }));
     this.obj.frustumCulled = false; this.obj.renderOrder = 9.5; g.instanceCount = 0;
   }
   poe(x, y, z, r, cor, a = 1) { if (this.n >= this.max) return; const i = this.n++ * 4; this.a.set([x, y, z, r], i); this.c.set([cor.r, cor.g, cor.b, a], i); }
@@ -154,12 +158,12 @@ export class Passeio {
     this.olha(dt); E.objetos.quadro(TP.x, TP.z); E.foca(TP.x, TP.y, TP.z, this.estado === 'garagem' ? 9 : 26);
     // farol de verdade do carro do jogador
     const u = E.u; if (aceso > 0.05) { const m = c.f, [x, y, z] = [TP.x, TP.y, TP.z], q = TV.set(0, 0, 1).applyQuaternion(TQ), h = m.alt * 0.5; u.uFarP.value.set(x + q.x * m.comp * 0.42, y + q.y * m.comp * 0.42 + h, z + q.z * m.comp * 0.42, aceso * (0.25 + 0.75 * noite)); q.y -= 0.10; u.uFarD.value.copy(q.normalize()); } else u.uFarP.value.w = 0;
-    this.frota.quadro(Math.max(noite, 0.25)); if (!parado) { this.fx.atualiza(d1); this.marcas.u.uT.value = this.t; } this.luzMarcos(); if (this.estado === 'dirige') { if (!parado) { this.lugares(dt); this.mostraDica(dt); } this.painel.quadro(this, dt, TP, this.cam); } if (this.som.mundo) this.som.mundo(dt, this, parado); this.tremor *= Math.exp(-dt * 6);
+    this.frota.desvia(d1, this.estado === 'dirige' && this.modo !== 'capo' ? v : null, this.cam.position); this.frota.quadro(Math.max(noite, 0.25)); if (!parado) { this.fx.atualiza(d1); this.marcas.u.uT.value = this.t; } this.luzMarcos(); if (this.estado === 'dirige') { if (!parado) { this.lugares(dt); this.mostraDica(dt); } this.painel.quadro(this, dt, TP, this.cam); } if (this.som.mundo) this.som.mundo(dt, this, parado); this.tremor *= Math.exp(-dt * 6);
   }
 
   luzMarcos() {
     const m = this.marcos, c = this.carro; if (this.estado === 'dirige') { const a = this.alvo; if (a && !a.rota) m.poe(a.x, a.y, a.z, 5.5, a.c || (a.c = new THREE.Color(a.cor || '#ffc81a'))); else if (a && a.nome) m.poe(a.x, a.y, a.z, 7, a.c || (a.c = new THREE.Color(a.cor)));
-      if (!this.trabalho) { for (const q of this.pontosT) { const d = Math.hypot(q.x - c.x, q.z - c.z); if (d < 320) m.poe(q.x, q.y, q.z, 3.6, this.cores[q.d.tipo], lim(2 - d / 180, 0, 1)); } const o = this.oficina, d = Math.hypot(o.x - c.x, o.z - c.z); if (d < 300) m.poe(o.x, o.y, o.z, 4, this.cores.pessoa, lim(2 - d / 170, 0, 1)); } } m.fecha();
+      if (!this.trabalho) { for (const q of this.pontosT) { const d = Math.hypot(q.x - c.x, q.z - c.z); if (d < 320) m.poe(q.x, q.y, q.z, 3.6, this.cores[q.d.tipo], lim(2 - d / 180, 0, 1)); } const o = this.oficina, d = Math.hypot(o.x - c.x, o.z - c.z); if (d < 300) m.poe(o.x, o.y, o.z, 4, this.cores.oficina, lim(2 - d / 170, 0, 1)); } } m.fecha();
   }
   /** Onde estamos: placa da cidade, trabalho por perto, oficina, GPS. */
   lugares(dt) {
