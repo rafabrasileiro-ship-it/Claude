@@ -1,7 +1,7 @@
 // O passeio pela ilha: carro do jogador, câmera, poeira e marcas, trânsito, lugares, trabalhos e GPS. O motor desenha; a tela é de painel.js.
 import * as THREE from '../lib/three.module.min.js';
 import { Particulas, Marcas } from '../efeitos.js';
-import { Carro } from './dirige.js';
+import { AMASSA, Carro } from './dirige.js';
 import { Rotas } from './rotas.js';
 import { FROTA, Frota, carroDaMafia } from './frota.js';
 import { Transito } from './transito.js';
@@ -36,7 +36,7 @@ export class Passeio {
   /** painel: a tela (mapa, velocímetro, avisos). avisos para fora: aoAcabar(resultado do trabalho), aoGanhar(moedas, motivo). */
   constructor({ motor, E, camera, ctl, som, prefs, painel }) {
     Object.assign(this, { motor, E, cam: camera.cam, camera, ctl, som, prefs, painel }); this.chao = E.chao; this.rotas = new Rotas(E.chao); this.frota = new Frota(E); this.quantos = 9; this.transito = new Transito(E, this.frota, this.rotas, this.quantos); this.transito.olho = E.camera; this.grupo = new THREE.Group(); E.cena.add(this.grupo);
-    this.fx = new Particulas(420); this.marcas = new Marcas('#0b0b0c', 800); this.marcos = new Marcos(E.u); this.grupo.add(this.fx.obj, this.marcas.obj, this.marcos.obj); this.carro = null; this.viatura = null; this.a = [0, 0, 0, 0, 0, 0, 1]; this.b = [0, 0, 0, 0, 0, 0, 1]; this.acum = 0; this.t = 0; this.estado = 'nada'; this.pausado = false; this.farol = false; this.dano = 0;
+    this.fx = new Particulas(420); this.marcas = new Marcas('#0b0b0c', 800); this.marcos = new Marcos(E.u); this.grupo.add(this.fx.obj, this.marcas.obj, this.marcos.obj); this.carro = null; this.viatura = null; this.a = [0, 0, 0, 0, 0, 0, 1]; this.b = [0, 0, 0, 0, 0, 0, 1]; this.acum = 0; this.t = 0; this.estado = 'nada'; this.pausado = false; this.farol = false;
     this.trabalho = null; this.alvo = null; this.rota = []; this.tRota = 0; this.aqui = null; this.perto = null; this.preso = 0; this.virado = 0; this.agua = 0; this.dirAgora = 0; this.tremor = 0; this.visto = {}; this.escapa = 0; this.aoAcabar = () => {}; this.aoGanhar = () => {}; this.aoTrocar = () => {}; this.cores = {}; for (const k in COR_TIPO) this.cores[k] = new THREE.Color(COR_TIPO[k]); this.pontosT = TRABALHOS.map(d => { const q = this.rotas.perto(...d.de), k = q.t.pts[q.k], e = q.t.e, i = Math.min(q.t.pts.length - 2, Math.max(1, q.k)), a = q.t.pts[i - 1] * 2, b = q.t.pts[i + 1] * 2, P = this.chao.P, h = Math.hypot(P[b] - P[a], P[b + 1] - P[a + 1]) || 1, f = e.hw * 0.5; return { d, x: P[k * 2] - (P[b + 1] - P[a + 1]) / h * f, z: P[k * 2 + 1] + (P[b] - P[a]) / h * f, y: this.chao.Y[k * 4 + 1] }; });
     { const q = this.chao.E.find(e => e.nome === 'fastello_rua'), k = q.o + 22; this.oficina = { x: this.chao.P[k * 2], z: this.chao.P[k * 2 + 1], y: this.chao.Y[k * 4 + 1] }; }
     // câmera
@@ -44,6 +44,8 @@ export class Passeio {
   }
 
   get ids() { return FROTA.map(c => c.id); }
+  /** Estrago do carro do jogador, de 0 a 1. */
+  get dano() { return this.carro ? this.carro.dano : 0; }
   ficha(id) { return carroDaMafia(id); }
   get rumoMapa() { return this.modo === 'capo' ? this.carro.h : this.rumo; }
   async muda(hora) { await this.E.muda(hora); if (!this.andou || this.estado === 'garagem') this.farol = false; this.farolSozinho(); }
@@ -54,18 +56,18 @@ export class Passeio {
   async carrega() { await this.frota.carrega(); }
   /** Troca o carro do jogador, no lugar em que ele está. */
   async veste(id, cor) {
-    const f = carroDaMafia(id), vez = this.vez = {}; let onde = null; if (this.carro) { const c = this.carro; onde = [c.x, c.z, c.h, c.y + 0.5]; } if (this.viatura && this.idCarro === id) { this.viatura.pinta(cor); this.cor = cor; return; }
+    const f = carroDaMafia(id), vez = this.vez = {}; let onde = null; if (this.carro) { const c = this.carro; onde = [c.x, c.z, c.h, c.y + 0.5]; } if (this.viatura && this.idCarro === id) { this.viatura.pinta(cor); this.cor = cor; return; } if (this.carro) this.carro.larga();
     const c = new Carro(f.pronta, this.chao); if (onde) c.poe(...onde); else { const [nome, i] = COMECO, e = this.chao.E.find(q => q.nome === nome), k = e.o + i, P = this.chao.P, h = Math.atan2(P[k * 2 + 2] - P[k * 2 - 2], P[k * 2 + 3] - P[k * 2 - 1]); c.poe(P[k * 2] - Math.cos(h) * 1.6, P[k * 2 + 1] + Math.sin(h) * 1.6, h, this.chao.Y[k * 4 + 1] + 1); }
-    if (this.viatura) this.viatura.some(); this.carro = c; this.idCarro = id; this.cor = cor; this.f = f; const v = this.viatura = this.frota.nova(id, cor); v.meu = true; v.nivel(0); this.dano = 0; this.copia(); this.a = [...this.b]; this.pousa = 0; this.marcas.ult.clear(); this.som.motorDoMundo && this.som.motorDoMundo(f); this.aoTrocar(f);
+    if (this.viatura) this.viatura.some(); this.carro = c; this.idCarro = id; this.cor = cor; this.f = f; const v = this.viatura = this.frota.nova(id, cor); v.meu = true; v.nivel(0); this.copia(); this.a = [...this.b]; this.pousa = 0; this.marcas.ult.clear(); this.som.motorDoMundo && this.som.motorDoMundo(f); this.aoTrocar(f);
     const rico = () => this.frota.rico(id).then(m => { if (this.vez === vez && this.viatura === v && this.fim !== true) { v.rica = true; v.ricos = m; v.veste(this.motor.nivel > 3 && this.estado !== 'garagem' ? this.frota.leves : m, true); } }).catch(() => {}); v.veste(this.frota.leves, true); await rico();
   }
   copia() { const o = this.carro.origem(), q = this.carro.q, b = this.b; b[0] = o.x; b[1] = o.y; b[2] = o.z; b[3] = q[0]; b[4] = q[1]; b[5] = q[2]; b[6] = q[3]; }
   /** Põe o carro num ponto, parado. */
   poe(x, z, h, y = 1e9) { this.carro.poe(x, z, h, y); this.copia(); this.a = [...this.b]; this.novo = true; this.virado = this.agua = this.preso = 0; this.marcas.ult.clear(); this.dirAgora = 0; this.transito.esvazia(x, z, 9); }
-  /** Volta para a estrada mais perto, na mão certa, virado para onde ia. */
-  volta() { const c = this.carro, q = this.rotas.perto(c.x, c.z), t = q.t.pts, { P, Y } = this.chao, k = lim(q.k, 1, t.length - 2), a = t[k - 1], b = t[k + 1]; let h = Math.atan2(P[b * 2] - P[a * 2], P[b * 2 + 1] - P[a * 2 + 1]); if (Math.cos(h - c.h) < 0) h += Math.PI; const f = q.t.e.hw > 2.6 ? q.t.e.hw * 0.45 : 0, m = t[k]; this.poe(P[m * 2] - Math.cos(h) * f, P[m * 2 + 1] + Math.sin(h) * f, h, Y[m * 4 + 1] + 1); }
-  desvira() { const c = this.carro; this.poe(c.x, c.z, c.h, c.y + 1.2); }
-  conserta() { const v = this.viatura; if (v.amassado) v.amassado.conserta(); this.dano = 0; }
+  /** Guincho: volta para a estrada mais perto, na mão certa, virado para onde ia, com rodas e motor remendados. A lataria fica como está. */
+  volta() { const c = this.carro; c.guincho(); const q = this.rotas.perto(c.x, c.z), t = q.t.pts, { P, Y } = this.chao, k = lim(q.k, 1, t.length - 2), a = t[k - 1], b = t[k + 1]; let h = Math.atan2(P[b * 2] - P[a * 2], P[b * 2 + 1] - P[a * 2 + 1]); if (Math.cos(h - c.h) < 0) h += Math.PI; const f = q.t.e.hw > 2.6 ? q.t.e.hw * 0.45 : 0, m = t[k]; this.poe(P[m * 2] - Math.cos(h) * f, P[m * 2 + 1] + Math.sin(h) * f, h, Y[m * 4 + 1] + 1); }
+  desvira() { const c = this.carro; if (c.semRoda) c.guincho(); this.poe(c.x, c.z, c.h, c.y + 1.2); }
+  conserta() { this.carro.conserta(); }
   trava(s) { this.travado = s; }
 
   /* ---------------------------------------------------------------- estados */
@@ -107,9 +109,9 @@ export class Passeio {
     // volante com curso: o dedo pede, a mão acompanha; no teclado mais devagar
     const vel = (i.digital ? (Math.abs(i.dir) > Math.abs(this.dirAgora) || i.dir * this.dirAgora < 0 ? 3.0 : 5.5) : 9) * dt; this.dirAgora += lim(i.dir - this.dirAgora, -vel, vel); com.dir = this.dirAgora; com.gas += lim(i.gas - com.gas, -dt * 9, dt * 5); com.freio += lim(i.freio - com.freio, -dt * 10, dt * 6); com.mao = i.mao ? 1 : 0;
     if (this.travado > 0) { this.travado -= dt; com.gas = 0; com.freio = 0; com.mao = 1; c.gasFalso = i.gas; } if (this.pilotoTeste && !(this.travado > 0)) this.pilotoTeste(dt, c);
-    c.passo(dt); for (const e of c.eventos) this.evento(e); this.E.objetos.bate(c, (q, f, x, y, z) => this.derrubou(q, f, x, y, z)); this.E.objetos.passo(dt); this.transito.passo(dt, c, c.x, c.z); for (const e of this.transito.eventos) this.doTransito(e); this.copia();
+    this.transito.passo(dt, c, c.x, c.z); if (c.lata) for (const q of c.lata.fatos) this.quebrou(q, c); for (const e of c.eventos) this.evento(e); this.E.objetos.bate(c, (q, f, x, y, z, j, nx, nz) => this.derrubou(q, f, x, y, z, j, nx, nz)); this.E.objetos.passo(dt); for (const e of this.transito.eventos) this.doTransito(e); this.copia();
     if (this.trabalho && !this.acabou) this.trabalho.passo(dt); if (this.acabou) { this.acabou.em -= dt; if (this.acabou.em <= 0) { const { r } = this.acabou; this.acabou = null; this.largaTrabalho(); this.aoAcabar(r); return; } }
-    this.cuida(dt); this.pneus(dt);
+    this.cuida(dt); this.pneus(dt); this.vapor(dt);
   }
   /** Capotou, caiu na água, sumiu do mapa: põe de volta. */
   cuida(dt) {
@@ -119,18 +121,20 @@ export class Passeio {
   }
   evento(e) {
     if (e.t === 'perdido') { this.carro.q = [0, 0, 0, 1]; this.carro.x = this.a[0]; this.carro.z = this.a[2]; this.carro.vx = this.carro.vy = this.carro.vz = 0; this.volta(); return; }
-    const f = e.f || 0; if (e.t === 'raspa') { if (R() < 0.4 && e.v > 3) this.faisca(e.x, e.y, e.z, 3, 3); if (this.t - (this.ultRaspa || 0) > 0.2 && (e.v > 3 || f > 1.5)) { this.ultRaspa = this.t; this.som.baque && this.som.baque('raspa', lim((f + e.v * 0.3) / 8, 0.1, 1), e); } if (f > 2.5) this.amassa(e, f, 0, 1, 0); return; }
+    const f = e.f || 0; if (e.t === 'raspa') { if (R() < 0.4 && e.v > 3) this.faisca(e.x, e.y, e.z, 3, 3); if (this.t - (this.ultRaspa || 0) > 0.2 && (e.v > 3 || f > 1.5)) { this.ultRaspa = this.t; this.som.baque && this.som.baque('raspa', lim((f + e.v * 0.3) / 8, 0.1, 1), e); } return; } if (e.t === 'fura') { this.som.baque && this.som.baque('fura', 0.8, e); return; }
     if (f > 0.9 && this.t - (this.ultBate || 0) > 0.09) { this.ultBate = this.t; this.som.baque && this.som.baque(e.t === 'carro' ? 'carro' : 'muro', lim(f / 11, 0.08, 1), e); this.tremor = Math.max(this.tremor, lim(f / 9, 0, 1)); if (this.ctl.vibra && navigator.vibrate && f > 1.5) navigator.vibrate(Math.min(120, 20 + f * 9)); if (f > 2) { this.faisca(e.x, e.y, e.z, Math.min(24, 4 + f * 2), 4 + f * 0.3); this.poeira(e.x, e.y, e.z, Math.min(8, f), [0.7, 0.66, 0.6]); } }
-    else if (e.v > 4 && R() < 0.35) this.faisca(e.x, e.y, e.z, 2, 3); if (f > 1.9) this.amassa(e, f, e.nx, 0, e.nz); if (this.trabalho) this.trabalho.bateu(f);
+    else if (e.v > 4 && R() < 0.35) this.faisca(e.x, e.y, e.z, 2, 3); if (this.trabalho) this.trabalho.bateu(f);
   }
-  /** Amassado no ponto da batida, empurrando a lata para dentro. */
-  amassa(e, f, nx, ny, nz) {
-    if (this.t - (this.ultAmassa || -1) < 0.18) return; this.ultAmassa = this.t; const v = this.viatura, c = this.carro, m = c.R, k = lim((f - 1.4) / 13, 0.05, 1) * (this.f.notas[3] > 7 ? 0.72 : 1); this.dano = Math.min(1, this.dano + k * 0.16); if (!v.amassado) return; const x = nx * m[0] + ny * m[1] + nz * m[2], y = nx * m[3] + ny * m[4] + nz * m[5], z = nx * m[6] + ny * m[7] + nz * m[8], q = c.f; v.amassado.bate(e.a, e.b + q.cy, e.c + q.cz, x, y - 0.12, z, k);
+  /** Uma peça da lataria se abriu ou se soltou, um vidro quebrou, uma roda saiu. */
+  quebrou(q, c) {
+    const s = this.som, em = { x: q.x, y: q.y, z: q.z }, meu = c === this.carro; if (q.t === 'vidro') { const luz = q.nome[0] === 'f' && q.nome[1] === 'a' || q.nome[0] === 'l' && q.nome[2] === 'n'; if (q.nivel > 1 || !luz) { s.baque && s.baque('vidro', luz ? 0.35 : q.nivel > 1 ? 0.9 : 0.5, em); this.cacos(q.x, q.y, q.z, luz ? 5 : q.nivel > 1 ? 16 : 4, 2.2, c); } return; }
+    if (q.t === 'pendura') { s.baque && s.baque('lata', 0.5, em); if (meu) this.tremor = Math.max(this.tremor, 0.25); return; } s.baque && s.baque(q.t === 'roda' ? 'roda' : 'lata', 0.9, em); this.faisca(q.x, q.y, q.z, 8, 4); this.lascas(q.x, q.y, q.z, 5, 3, [0.12, 0.12, 0.13], c); if (meu) this.tremor = Math.max(this.tremor, 0.4);
   }
-  derrubou(q, f, x, y, z) { const s = q.T.som, k = lim(f / 13, 0.08, 1); this.som.baque && this.som.baque(s, k, { x, y, z }); if (this.trabalho) this.trabalho.bateu(f * Math.min(1, q.T.m / 160)); const cor = s === 'feno' ? [0.85, 0.68, 0.30] : s === 'pedra' ? [0.8, 0.77, 0.7] : [0.62, 0.45, 0.28]; this.lascas(x, y, z, Math.min(16, 4 + f), 2 + f * 0.35, cor, this.carro); if (s === 'pedra' && f > 3) { this.tremor = Math.max(this.tremor, 0.5); this.amassa({ ...this.local(x, y, z) }, f * 0.6, ...this.contra(x, z)); } }
-  local(x, y, z) { const c = this.carro, m = c.R, a = x - c.x, b = y - c.y, d = z - c.z; return { a: a * m[0] + b * m[1] + d * m[2], b: a * m[3] + b * m[4] + d * m[5], c: a * m[6] + b * m[7] + d * m[8] }; }
-  contra(x, z) { const c = this.carro, a = c.x - x, b = c.z - z, d = Math.hypot(a, b) || 1; return [a / d, 0, b / d]; }
-  doTransito(e) { if (e.t === 'buzina') this.som.buzinaDe && this.som.buzinaDe(e.v.f.buzina, { x: e.v.x, y: e.v.y + 1, z: e.v.z }, 0.5, 0.22 + R() * 0.5); else if (this.som.baque) this.som.baque('carro', lim(e.f / 12, 0.06, 1) * 0.8, e); }
+  derrubou(q, f, x, y, z, j, nx, nz) { const s = q.T.som, k = lim(f / 13, 0.08, 1), c = this.carro; this.som.baque && this.som.baque(s, k, { x, y, z }); if (this.trabalho) this.trabalho.bateu(f * Math.min(1, q.T.m / 160)); const cor = s === 'feno' ? [0.85, 0.68, 0.30] : s === 'pedra' ? [0.8, 0.77, 0.7] : [0.62, 0.45, 0.28]; this.lascas(x, y, z, Math.min(16, 4 + f), 2 + f * 0.35, cor, c); if (s === 'pedra' && f > 3) this.tremor = Math.max(this.tremor, 0.5); if (q.T.m > 45 && f > 5) c.golpe(x, y, z, nx, nz, j, f); }
+  doTransito(e) {
+    if (e.t === 'buzina') this.som.buzinaDe && this.som.buzinaDe(e.v.f.buzina, { x: e.v.x, y: e.v.y + 1, z: e.v.z }, 0.5, 0.22 + R() * 0.5); else if (e.t === 'quebrou') this.quebrou(e.q, e.v.carro); else if (e.t === 'raspa') { if (R() < 0.4) this.faisca(e.x, e.y, e.z, 2, 3, e.v.carro); if (this.t - (this.ultRaspaT || 0) > 0.25) { this.ultRaspaT = this.t; this.som.baque && this.som.baque('raspa', lim((e.f + e.k * 0.3) / 8, 0.1, 0.8), e); } }
+    else { this.som.baque && this.som.baque('carro', lim(e.f / 12, 0.06, 1) * 0.8, e); if (e.f > 3) { this.faisca(e.x, e.y, e.z, Math.min(16, 3 + e.f), 4, e.v.carro); this.poeira(e.x, e.y, e.z, Math.min(6, e.f), [0.7, 0.66, 0.6]); } }
+  }
 
   /** Marcas, fumaça e poeira dos pneus. */
   pneus(dt) {
@@ -139,14 +143,23 @@ export class Passeio {
       if (!w.chao) return; const po = PO[w.piso]; if (po && v2 > 3 && R() < lim(v2 / 20, 0, 1) * 0.62 * po[1] + d * 0.5) { const l = this.luzPo(po[0]), k = R(); this.fx.nova({ x: x + (R() - 0.5) * 0.3, y: y + 0.12, z: z + (R() - 0.5) * 0.3, vx: c.vx * 0.22 + (R() - 0.5) * 1.6, vy: 0.5 + R() * 0.9, vz: c.vz * 0.22 + (R() - 0.5) * 1.6, cor: l, tipo: 0, de: 0.25, ate: 1.3 + k * 1.3 * lim(v2 / 16, 0.3, 1), dura: 0.8 + k * 0.7, alfa: 0.26 * po[1], arrasto: 1.6, giro: R() - 0.5 }); }
       else if (liso && d > 0.8 && R() < 0.7) { const l = this.luzPo([0.86, 0.86, 0.88]); this.fx.nova({ x, y: y + 0.1, z, vx: c.vx * 0.15 + (R() - 0.5), vy: 0.6 + R() * 0.6, vz: c.vz * 0.15 + (R() - 0.5), cor: l, tipo: 0, de: 0.22, ate: 1.1 + R() * 0.9, dura: 0.7 + R() * 0.5, alfa: Math.min(0.34, d * 0.16), arrasto: 1.4, giro: R() - 0.5 }); }
     }); this.grita = grita; this.cascalha = cascalha;
-    // escapamento e, muito batido, fumaça no capô
+    // escapamento
     this.escapa += dt * (2.2 + c.gas * 9) * (this.f.ano < 1950 ? 1.3 : 0.8); if (this.escapa > 1 && v2 < 16) { this.escapa = 0; const f = this.f.ficha, [x, y, z] = this.noMundo(-f.larg * 0.30, 0.26, -f.comp / 2 + 0.05), l = this.luzPo([0.55, 0.55, 0.58]), m = c.R; this.fx.nova({ x, y, z, vx: c.vx * 0.6 - m[6] * (0.8 + c.gas), vy: 0.35, vz: c.vz * 0.6 - m[8] * (0.8 + c.gas), cor: l, tipo: 0, de: 0.07, ate: 0.42 + c.gas * 0.3, dura: 0.7, alfa: 0.13 + 0.12 * c.gas, arrasto: 1.5, giro: R() - 0.5 }); }
-    if (this.dano > 0.55 && R() < dt * 26 * (this.dano - 0.4)) { const f = this.f.ficha, [x, y, z] = this.noMundo((R() - 0.5) * 0.4, f.alt * 0.62, f.comp * 0.30), l = this.luzPo([0.75, 0.75, 0.77]); this.fx.nova({ x, y, z, vx: c.vx * 0.5, vy: 1.4, vz: c.vz * 0.5, cor: l, tipo: 0, de: 0.15, ate: 1.0, dura: 1.2, alfa: 0.26, arrasto: 0.9, giro: R() - 0.5 }); }
+  }
+  /** Radiador furado solta vapor pelo capô; motor muito machucado, fumaça escura. Vale para o jogador e para quem está quebrado por perto. */
+  vapor(dt) {
+    this.sopra(dt, this.carro, this.f, 1); for (const v of this.transito.lista) if (v.carro && v.carro.radiador > 0.2 && Math.abs(v.x - this.carro.x) < 70 && Math.abs(v.z - this.carro.z) < 70) this.sopra(dt, v.carro, v.f, 0.55);
+  }
+  sopra(dt, c, F, quanto) {
+    const q = c.radiador, l = c.lata; if (q < 0.2 || !l) return; if (R() < dt * (6 + 22 * q) * quanto) { const i = l.m.por.get('mofc') * 3, tras = l.m.e.motor[1] < 0, z = tras ? l.m.X[l.m.por.get('motc') * 3 + 2] - 0.1 : (l.Z[i + 2] + c.f.cz) + 0.25, [x, y, zz] = this.noMundo((R() - 0.5) * 0.7, F.ficha.alt * 0.60, z, c), k = this.luzPo([0.92, 0.93, 0.95]); this.fx.nova({ x, y, z: zz, vx: c.vx * 0.35 + (R() - 0.5) * 0.5, vy: 1.1 + R() * 0.9, vz: c.vz * 0.35 + (R() - 0.5) * 0.5, cor: k, tipo: 0, de: 0.14, ate: 1.1 + R() * 0.9, dura: 1.1 + R() * 0.9, alfa: 0.10 + 0.20 * q, arrasto: 0.8, giro: R() - 0.5 }); }
+    if (c.saude < 0.75 && R() < dt * 18 * (1 - c.saude) * quanto) { const [x, y, z] = this.noMundo((R() - 0.5) * 0.4, F.ficha.alt * 0.60, l.m.e.motor[0] + 0.3, c), k = this.luzPo([0.16, 0.15, 0.15]); this.fx.nova({ x, y, z, vx: c.vx * 0.4, vy: 1.5 + R(), vz: c.vz * 0.4, cor: k, tipo: 0, de: 0.16, ate: 1.4 + R(), dura: 1.6, alfa: 0.26, arrasto: 0.8, giro: R() - 0.5 }); }
   }
   luzPo(c) { const u = this.E.u, s = u.uSolC.value, k = u.uCeuC.value, L = this.viatura, a = 0.42 * L.sol, b = 0.75 * L.claro, l = u.uLampC.value, q = 0.35 * L.lamp; return [c[0] * (s.x * a + k.x * b + l.x * q), c[1] * (s.y * a + k.y * b + l.y * q), c[2] * (s.z * a + k.z * b + l.z * q)]; }
-  noMundo(x, y, z) { const c = this.carro, m = c.R, f = c.f, b = y - f.cy, d = z - f.cz; return [c.x + x * m[0] + b * m[3] + d * m[6], c.y + x * m[1] + b * m[4] + d * m[7], c.z + x * m[2] + b * m[5] + d * m[8]]; }
-  faisca(x, y, z, n, f) { const e = this.cam.matrixWorld.elements, c = this.carro; for (let i = 0; i < n; i++) { const a = R() * 6.28, v = f * (0.3 + R()), vx = Math.cos(a) * v + c.vx * 0.3, vy = (0.2 + R()) * f * 0.7, vz = Math.sin(a) * v + c.vz * 0.3, t = 0.03 + R() * 0.05; this.fx.nova({ x, y, z, vx, vy, vz, cor: [3.0, 1.5, 0.45], tipo: 1, rot: Math.atan2(vx * e[4] + vy * e[5] + vz * e[6], vx * e[0] + vy * e[1] + vz * e[2]), de: t * 1.6, ate: t * 0.4, dura: 0.18 + R() * 0.3, alfa: 1, soma: 1, peso: 8 }); } }
+  noMundo(x, y, z, c = this.carro) { const m = c.R, f = c.f, b = y - f.cy, d = z - f.cz; return [c.x + x * m[0] + b * m[3] + d * m[6], c.y + x * m[1] + b * m[4] + d * m[7], c.z + x * m[2] + b * m[5] + d * m[8]]; }
+  faisca(x, y, z, n, f, c = this.carro) { const e = this.cam.matrixWorld.elements; for (let i = 0; i < n; i++) { const a = R() * 6.28, v = f * (0.3 + R()), vx = Math.cos(a) * v + c.vx * 0.3, vy = (0.2 + R()) * f * 0.7, vz = Math.sin(a) * v + c.vz * 0.3, t = 0.03 + R() * 0.05; this.fx.nova({ x, y, z, vx, vy, vz, cor: [3.0, 1.5, 0.45], tipo: 1, rot: Math.atan2(vx * e[4] + vy * e[5] + vz * e[6], vx * e[0] + vy * e[1] + vz * e[2]), de: t * 1.6, ate: t * 0.4, dura: 0.18 + R() * 0.3, alfa: 1, soma: 1, peso: 8 }); } }
   lascas(x, y, z, n, f, cor, c) { const l = this.luzPo(cor); for (let i = 0; i < n; i++) { const a = R() * 6.28, v = f * R(); this.fx.nova({ x, y, z, vx: Math.cos(a) * v + c.vx * 0.5, vy: 1 + R() * f * 0.6, vz: Math.sin(a) * v + c.vz * 0.5, cor: l, tipo: 2, de: 0.05 + R() * 0.07, ate: 0.04, dura: 0.5 + R() * 0.6, alfa: 1, peso: 9, giro: (R() - 0.5) * 18 }); } }
+  /** Vidro estilhaçado: pedacinhos claros que pulam e caem. */
+  cacos(x, y, z, n, f, c) { const l = this.luzPo([0.80, 0.95, 1.0]); for (let i = 0; i < n; i++) { const a = R() * 6.28, v = f * R(); this.fx.nova({ x: x + (R() - 0.5) * 0.5, y: y + (R() - 0.5) * 0.3, z: z + (R() - 0.5) * 0.4, vx: Math.cos(a) * v + c.vx * 0.6, vy: 0.6 + R() * f * 0.7, vz: Math.sin(a) * v + c.vz * 0.6, cor: [l[0] * 1.3, l[1] * 1.3, l[2] * 1.3], tipo: 2, de: 0.02 + R() * 0.03, ate: 0.015, dura: 0.6 + R() * 0.5, alfa: 0.9, peso: 9, giro: (R() - 0.5) * 26 }); } }
   poeira(x, y, z, n, cor) { const l = this.luzPo(cor); for (let i = 0; i < n; i++) this.fx.nova({ x, y, z, vx: (R() - 0.5) * 3, vy: R() * 1.6, vz: (R() - 0.5) * 3, cor: l, tipo: 0, de: 0.2, ate: 0.9 + R() * 0.6, dura: 0.7 + R() * 0.4, alfa: 0.3, arrasto: 2.4, giro: R() - 0.5 }); }
   respinga(x, y, z, n) { const l = this.luzPo([0.85, 0.93, 1]), c = this.carro; for (let i = 0; i < n; i++) this.fx.nova({ x: x + (R() - 0.5) * 2, y, z: z + (R() - 0.5) * 2, vx: c.vx * 0.4 + (R() - 0.5) * 3, vy: 1.5 + R() * 3, vz: c.vz * 0.4 + (R() - 0.5) * 3, cor: l, tipo: 6, de: 0.12, ate: 0.4, dura: 0.6, alfa: 0.4, peso: 8 }); }
 
@@ -154,7 +167,7 @@ export class Passeio {
   quadro(dt) {
     const parado = this.pausado || this.estado !== 'dirige'; if (!this.carro) return; if (!parado) { this.acum += Math.min(dt, 0.1); while (this.acum >= PASSO) { this.acum -= PASSO; this.passo(); if (this.pausado) { this.acum = 0; break; } } }
     const k = parado ? 1 : this.acum / PASSO, { a, b } = this, v = this.viatura, c = this.carro, E = this.E, d1 = Math.min(dt, 0.05); E.atualiza(this.pausado ? 0 : dt); const s = a[3] * b[3] + a[4] * b[4] + a[5] * b[5] + a[6] * b[6] < 0 ? -1 : 1; TP.set(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k); TQ.set(a[3] * s + (b[3] - a[3] * s) * k, a[4] * s + (b[4] - a[4] * s) * k, a[5] * s + (b[5] - a[5] * s) * k, a[6] * s + (b[6] - a[6] * s) * k).normalize();
-    const noite = E.noite, aceso = this.farol ? Math.max(0.45, noite) : 0; v.farol = aceso; v.freia = (c.freio > 0.1 && c.marcha > 0 && !parado) || c.com.mao ? 2.4 : aceso * 0.8; v.dir = c.dir; for (let i = 0; i < 4; i++) { const w = c.rodas[i]; v.voltas[i] = w.ang; v.susp[i] = lim(w.comp - c.f.carga[w.t] / c.f.k[w.t], -0.12, 0.13); } v.noAr = !c.noChao; if (v.carro) { const n = c.rpm / c.f.rpmMax, g = v.carro.chassi; g.position.y = parado ? 0 : Math.sin(this.t * c.rpm * 0.105 * 2) * 0.0022 * (1.2 - n); g.rotation.z = parado ? 0 : Math.sin(this.t * c.rpm * 0.052) * 0.0016 * (this.f.ano < 1950 ? 1.4 : 0.7) * (1.2 - n); } v.poe(TP, TQ, dt); if (this.transito.lista.length || this.estado === 'dirige') this.transito.quadro(k, dt, TV, TQ2);
+    const noite = E.noite, aceso = this.farol ? Math.max(0.45, noite) : 0; v.farol = aceso; v.freia = (c.freio > 0.1 && c.marcha > 0 && !parado) || c.com.mao ? 2.4 : aceso * 0.8; v.dir = c.dir; for (let i = 0; i < 4; i++) { const w = c.rodas[i]; v.voltas[i] = w.ang; v.susp[i] = lim(w.comp - c.f.carga[w.t] / c.f.k[w.t], -0.12, 0.13); } v.noAr = !c.noChao; v.lata = c.lata; AMASSA.junto = this.motor.nivel > 4 ? 2 : this.motor.nivel > 2 ? 3 : 5; if (v.carro) { const n = c.rpm / c.f.rpmMax, g = v.carro.chassi; g.position.y = parado ? 0 : Math.sin(this.t * c.rpm * 0.105 * 2) * 0.0022 * (1.2 - n); g.rotation.z = parado ? 0 : Math.sin(this.t * c.rpm * 0.052) * 0.0016 * (this.f.ano < 1950 ? 1.4 : 0.7) * (1.2 - n); } v.poe(TP, TQ, dt, k); if (this.transito.lista.length || this.estado === 'dirige') this.transito.quadro(k, dt, TV, TQ2);
     this.olha(dt); E.objetos.quadro(TP.x, TP.z); E.foca(TP.x, TP.y, TP.z, this.estado === 'garagem' ? 9 : 26);
     // farol de verdade do carro do jogador
     const u = E.u; if (aceso > 0.05) { const m = c.f, [x, y, z] = [TP.x, TP.y, TP.z], q = TV.set(0, 0, 1).applyQuaternion(TQ), h = m.alt * 0.5; u.uFarP.value.set(x + q.x * m.comp * 0.42, y + q.y * m.comp * 0.42 + h, z + q.z * m.comp * 0.42, aceso * (0.25 + 0.75 * noite)); q.y -= 0.10; u.uFarD.value.copy(q.normalize()); } else u.uFarP.value.w = 0;

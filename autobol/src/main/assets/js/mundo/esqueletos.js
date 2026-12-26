@@ -5,6 +5,7 @@
 //   borda 0 = fatia da cabine (em vez do capô, assoalho); meio 0 = vão aberto embaixo de uma tampa.
 // frente: quanto as laterais da primeira fatia ficam à frente dela (para-lamas soltos dos anos 30). painel: fatia do painel. fundo: última fatia da cabine.
 // teto: [z, x da borda, y da borda, y do meio]. motor: [z de trás, z da frente, y de baixo, y de cima, meia largura].
+// reforco: pares de fatias ligadas de ponta a ponta [fatia, fatia, força em N/kg] (chassi de caminhonete, da cabine até a caçamba).
 // choque: para-choques [z, meia largura, y, recuo da ponta]. capo e mala: fatias que cada tampa cobre. portas: [fatia da frente, fatia de trás].
 export const ESQUELETOS = {
   padrino: {
@@ -23,7 +24,7 @@ export const ESQUELETOS = {
     fatias: [[1.98, .40, .50, .92, .62, .74, .94, .24, 1.08, 1.20], [1.70, .42, .50, .96, .66, .76, 1.05, .34, 1.14, 0], [1.36, .44, .50, .97, .62, .76, 1.00, .42, 1.16, 0], [1.03, .47, .50, .98, .50, .72, .78, .50, 1.18, 0], [.68, .50, .50, .98, .46, .68, 1.15, .38, 1.22, 1.24],
       [.12, .52, .50, .98, .43, .73, 1.16, 0, 0, .52], [-.44, .52, .50, .98, .46, .72, 1.16, 0, 0, .52], [-.68, .48, .56, .93, .94, .92, 1.50, 0, 0, .94], [-1.16, .46, .56, .95, .94, .92, 1.50, 0, 0, .94], [-1.72, .46, .56, .95, .94, .92, 1.50, 0, 0, .94], [-2.32, .46, .56, .94, .94, .92, 1.50, 0, 0, .94]],
     frente: .30, painel: 4, fundo: 6, teto: [[.50, .60, 1.79, 1.86], [-.02, .64, 1.82, 1.88], [-.44, .62, 1.79, 1.86]],
-    motor: [.86, 1.68, .54, .98, .20], choque: [[2.60, .80, .53, .20], [-2.56, .84, .72, .06]], capo: [0, 4], portas: [[4, 6]],
+    motor: [.86, 1.68, .54, .98, .20], choque: [[2.60, .80, .53, .20], [-2.56, .84, .72, .06]], capo: [0, 4], portas: [[4, 6]], reforco: [[4, 8, 22], [5, 8, 22], [5, 9, 18]],
   },
   capo: {
     fatias: [[2.40, .48, .42, .93, .55, .90, .90, .50, .90, .91], [2.02, .50, .40, .95, .55, .92, .94, .52, .96, 0], [1.64, .52, .38, .95, .62, .94, .96, .54, .99, 0], [1.24, .54, .38, .97, .55, .94, .97, .56, 1.00, 0], [.82, .56, .38, .97, .48, .95, .97, .52, 1.00, 1.01],

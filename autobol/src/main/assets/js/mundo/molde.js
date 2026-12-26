@@ -44,6 +44,8 @@ export class Molde {
       }
     }
     for (const l of L) { viga(`a${P0}${l}`, `a${P1}${l}`, 40, { k: 0.12 }); viga(`c${P0}${l}`, `c${P1}${l}`, 26, { k: 0.12 }); viga(`a${P0}${l}`, `c${P1}${l}`, 14); viga(`c${P0}${l}`, `a${P1}${l}`, 14); }
+    // chassi comprido: a caçamba não dobra na emenda com a cabine
+    for (const [s, t, y] of e.reforco || []) for (const l of L) { viga(`a${s}${l}`, `a${t}${l}`, y, { k: 0.12 }); viga(`c${s}${l}`, `c${t}${l}`, y); viga(`a${s}${l}`, `c${t}${l}`, y); viga(`c${s}${l}`, `a${t}${l}`, y); }
     // teto e colunas
     for (let k = 0; k < nT; k++) {
       viga(`t${k}e`, `t${k}d`, 16); for (const l of L) { const o = l === 'e' ? 'd' : 'e'; viga(`t${k}${l}`, `g${k}`, 12); if (k < nT - 1) { viga(`t${k}${l}`, `t${k + 1}${l}`, 18); viga(`t${k}${l}`, `g${k + 1}`, 9); viga(`g${k}`, `t${k + 1}${l}`, 9); viga(`t${k}${l}`, `t${k + 1}${o}`, 7); }
@@ -98,7 +100,15 @@ export class Molde {
       tri(`c${P0}${l}`, `d${P0}${l}`, `t0${l}`); tri(`d${P0}${l}`, `m${P0}`, 'g0'); tri(`d${P0}${l}`, 'g0', `t0${l}`); const u = P1 + 1 < nF && F[P1 + 1][7] ? P1 + 1 : P1, z = nT - 1; if (F[u][7]) { tri(`t${z}${l}`, `g${z}`, `m${u}`); tri(`t${z}${l}`, `m${u}`, `d${u}${l}`); tri(`t${z}${l}`, `d${u}${l}`, `c${u}${l}`); if (u !== P1) tri(`t${z}${l}`, `c${u}${l}`, `c${P1}${l}`); } else tri(`c${P1}${l}`, `t${z}${l}`, `g${z}`);
     } if (!F[Math.min(nF - 1, P1 + 1)][7] && !F[P1][7]) tri(`c${P1}e`, `g${nT - 1}`, `c${P1}d`);
 
-    this.fecha(X, peso, dono, vigas, tris, por);
+    this.fecha(X, peso, dono, vigas, tris, por); this.vidros = this.envidraca(e, nT);
+  }
+  /** Vidros e lâmpadas: os nós em volta de cada um (índice x 3), o meio dele e quanto a moldura pode torcer até trincar, abrir buraco e cair. */
+  envidraca({ painel: P0, fundo: P1, fatias: F }, nT) {
+    const { por, X } = this, r = [], u = P1 + 1 < F.length && F[P1 + 1][7] ? P1 + 1 : P1, z = nT - 1, meio = l => [0, 1, 2].map(k => l.reduce((s, i) => s + X[i * 3 + k], 0) / l.length), acha = l => l.map(n => por.get(n)).filter(i => i !== undefined);
+    const vidro = (nome, nomes, trinca, buraco, cai) => { const l = acha(nomes), n = [], L = []; for (let i = 0; i < l.length; i++) for (let j = i + 1; j < l.length; j++) { n.push(l[i] * 3, l[j] * 3); L.push(Math.hypot(...[0, 1, 2].map(k => X[l[i] * 3 + k] - X[l[j] * 3 + k]))); } const [x, y, w] = meio(l); r.push({ nome, luz: false, n: Uint16Array.from(n), L, trinca, meio: buraco, cai, x, y, z: w }); };
+    const luz = (nome, a, b, l) => { vidro(nome, [`a${a}${l}`, `b${a}${l}`, `c${a}${l}`, `b${b}${l}`, `c${b}${l}`], 0.07, 0.11, 0.16); const q = r.at(-1), [x, y, w] = meio(acha([`b${a}${l}`, `c${a}${l}`])); q.luz = true; q.x = x; q.y = y; q.z = w; };
+    vidro('frente', [`c${P0}e`, `c${P0}d`, `m${P0}`, 't0e', 't0d', 'g0'], 0.022, 0.07, 0.16); vidro('tras', [`c${u}e`, `c${u}d`, `m${u}`, `t${z}e`, `t${z}d`, `g${z}`], 0.03, 0.04, 0.05); const k = Math.max(1, z >> 1), s = P0 + 1; for (const l of ['e', 'd']) { vidro('lado_d' + l, [`c${P0}${l}`, `c${s}${l}`, `t0${l}`, `t${k}${l}`], 0.03, 0.036, 0.045); vidro('lado_t' + l, [`c${s}${l}`, `c${P1}${l}`, `t${k}${l}`, `t${z}${l}`], 0.03, 0.036, 0.045); }
+    const n = F.length - 1; for (const l of ['e', 'd']) luz('farol_' + l, 0, 1, l); for (const l of ['e', 'd']) luz('lanterna_' + l, n, n - 1, l); return r;
   }
 
   /** Massas (com o centro de massa da ficha), durezas e listas prontas para rodar depressa. */

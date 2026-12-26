@@ -8,7 +8,7 @@ export const FINOS = 8;
 /** Estado de cada peça: presa ao corpo, pendurada por um lado, solta no ar, parada no chão. */
 export const PRESA = 0, PENDURADA = 1, SOLTA = 2, PARADA = 3;
 export const RODA0 = PECAS.indexOf('roda_0'), CAPO = PECAS.indexOf('capo'), BAU = PECAS.indexOf('bau');
-const G = 9.81, H = PASSO_FINO, MU_PAREDE = 0.34, MU_CARRO = 0.30, MU_CHAO = 0.46, QUINA = 0.12, FUNDO = 0.38, VENTO = 0.95, EMPURRA = 0.007, FOGE = 1.9;      // EMPURRA: quanto um nó que entrou em algo sai por passo fino. FOGE: até onde um nó pode ir do lugar dele, em metros
+const G = 9.81, H = PASSO_FINO, MU_PAREDE = 0.34, MU_CARRO = 0.30, MU_CHAO = 0.46, QUINA = 0.12, FUNDO = 0.38, VENTO = 0.95, EMPURRA = 0.007, FOGE = 1.9, RISCA = 0.00014;      // RISCA: quanto da pintura sai por contato que escorrega. EMPURRA: quanto um nó que entrou em algo sai por passo fino. FOGE: até onde um nó pode ir do lugar dele, em metros
 const lim = (v, a, b) => v < a ? a : v > b ? b : v, A9 = new Float64Array(9);
 
 export class Lataria {
@@ -17,11 +17,11 @@ export class Lataria {
     this.P = new Float64Array(n * 3); this.V = new Float64Array(n * 3);                                                            // nós no mundo: valem com a rede acordada, ou para peça pendurada, solta e parada
     for (const k of ['K', 'L', 'Yb', 'Yc', 'Yt']) this[k] = new Float64Array(b); this.estado = new Uint8Array(PECAS.length); this.descanso = new Float64Array(PECAS.length); this.rompido = new Uint8Array(m.grupos.length); this.ref = new Float64Array(m.nucleo.length * 3); this.rc = [0, 0, 0];
     this.presos = new Int32Array(n); this.nP = 0; this.gI = new Int32Array(n); this.gP = new Float64Array(n * 4); this.gN = 0; this.sI = new Int32Array(1024); this.sS = new Int32Array(1024); this.sN = 0; this.sD = new Float64Array(8 * 24); this.pD = new Float64Array(5 * 32); this.pI = new Int32Array(1024); this.pS = new Int32Array(1024); this.pN = 0; this.hI = new Int32Array(64); this.hS = new Int32Array(64); this.hN = 0; this.cx = new Float64Array(6);
-    this.fatos = []; this.voam = []; this.semente = m.semente + Math.round(Math.abs(carro.x * 7 + carro.z * 13)) % 9973 + 1; this.versao = 0; this.zera();
+    this.arranha = new Float32Array(n); this.vidros = new Uint8Array(m.vidros.length); this.P0 = new Float64Array(n * 3); this.fatos = []; this.voam = []; this.semente = m.semente + Math.round(Math.abs(carro.x * 7 + carro.z * 13)) % 9973 + 1; this.versao = 0; this.zera();
   }
   /** Novinho em folha. */
   zera() {
-    const m = this.m; this.Z.set(m.Z); this.K.set(m.K); this.L.set(m.L0); let s = this.semente; for (let i = 0; i < m.b; i++) { s = s * 16807 % 2147483647; this.Yb[i] = m.Y0[i] * (0.90 + 0.20 * s / 2147483647); this.curva(i); } this.semente = s; this.estado.fill(PRESA); this.descanso.fill(0); this.rompido.fill(0); this.acordada = false; this.intacta = true; this.obra = this.obraQ = 0; this.calma = this.tempo = 0; this.sossego = 9; this.fatos.length = 0; this.voam.length = 0; this.obraA = 0; this.agita = 0; this.rx = this.ry = this.rz = 0; this.limpa(); this.listas(); this.marcaRef(); this.versao++;
+    const m = this.m; this.Z.set(m.Z); this.K.set(m.K); this.L.set(m.L0); let s = this.semente; for (let i = 0; i < m.b; i++) { s = s * 16807 % 2147483647; this.Yb[i] = m.Y0[i] * (0.90 + 0.20 * s / 2147483647); this.curva(i); } this.semente = s; this.estado.fill(PRESA); this.descanso.fill(0); this.rompido.fill(0); this.arranha.fill(0); this.vidros.fill(0); this.acordada = false; this.intacta = true; this.obra = this.obraQ = 0; this.calma = this.tempo = 0; this.sossego = 9; this.fatos.length = 0; this.voam.length = 0; this.obraA = 0; this.agita = 0; this.rx = this.ry = this.rz = 0; this.limpa(); this.listas(); this.marcaRef(); this.versao++;
   }
   /** Quanto cada viga aguenta agora: dobrada cede um pouco mais fácil; toda socada vira um calço. */
   curva(i) {
@@ -36,6 +36,10 @@ export class Lataria {
   /* ---------------------------------------------------------------- acordar e dormir */
   /** Põe o nó (índice x 3) no mundo, andando com o corpo do carro. */
   poeNo(k) { const c = this.c, R = c.R, { Z, P, V } = this, a = Z[k], b = Z[k + 1], d = Z[k + 2], rx = a * R[0] + b * R[3] + d * R[6], ry = a * R[1] + b * R[4] + d * R[7], rz = a * R[2] + b * R[5] + d * R[8]; P[k] = c.x + rx; P[k + 1] = c.y + ry; P[k + 2] = c.z + rz; V[k] = c.vx + c.wy * rz - c.wz * ry; V[k + 1] = c.vy + c.wz * rx - c.wx * rz; V[k + 2] = c.vz + c.wx * ry - c.wy * rx; }
+  /** O carro foi posto em outro lugar: o que está pendurado nele vai junto. */
+  leva() { for (const p of this.pend) for (let i = p.n0 * 3; i < p.n1 * 3; i += 3) this.poeNo(i); }
+  /** Começo do quadro: guarda onde estão as peças soltas e as rodas que voaram, para o desenho poder ficar entre um passo e outro. */
+  lembra() { const { P, P0 } = this; for (const p of this.livres) for (let i = p.n0 * 3; i < p.n1 * 3; i++) P0[i] = P[i]; for (const w of this.voam) { w.x0 = w.x; w.y0 = w.y; w.z0 = w.z; w.h0 = w.h; w.incl0 = w.incl; w.ang0 = w.ang; } }
   acorda() { if (this.acordada) return; this.acordada = true; this.intacta = false; this.calma = this.tempo = this.sossego = 0; for (let k = 0; k < this.nP; k++) this.poeNo(this.presos[k]); }
   /** Guarda a forma nos eixos do carro (peças presas e penduradas). */
   guarda() {
@@ -55,14 +59,23 @@ export class Lataria {
   }
   /** Um grupo de vigas (dobradiça, trinco, suporte) arrebenta junto: a peça fica pendurada ou se solta. */
   rompe(g) {
-    if (this.rompido[g]) return; const q = this.m.grupos[g], p = PECAS.indexOf(q.peca), P = this.m.pecas[p]; this.rompido[g] = 1; for (const i of q.vigas) this.K[i] = 0; const preso = P.grupos.some(k => !this.rompido[k]); this.estado[p] = preso ? PENDURADA : SOLTA; this.descanso[p] = 0; this.fatos.push({ t: preso ? 'pendura' : 'solta', p, peca: q.peca, tipo: q.tipo, x: this.P[P.n0 * 3], y: this.P[P.n0 * 3 + 1], z: this.P[P.n0 * 3 + 2] }); this.listas(); this.versao++;
+    if (this.rompido[g]) return; const q = this.m.grupos[g], p = PECAS.indexOf(q.peca), P = this.m.pecas[p]; this.rompido[g] = 1; for (const i of q.vigas) this.K[i] = 0; const preso = P.grupos.some(k => !this.rompido[k]); this.estado[p] = preso ? PENDURADA : SOLTA; this.descanso[p] = 0; for (let i = P.n0 * 3; i < P.n1 * 3; i++) this.P0[i] = this.P[i]; this.fatos.push({ t: preso ? 'pendura' : 'solta', p, peca: q.peca, tipo: q.tipo, x: this.P[P.n0 * 3], y: this.P[P.n0 * 3 + 1], z: this.P[P.n0 * 3 + 2] }); this.listas(); this.versao++;
   }
   perdeRoda(i) {
-    const p = RODA0 + i; if (this.estado[p]) return; const r = this.m.rodas[i], k = r.n * 3, { P, V } = this; this.estado[p] = SOLTA; for (const v of this.m.grupos[r.g.n].vigas) this.K[v] = 0; const w = this.c.rodas[i], R = this.c.R; this.voam.push({ i, x: P[k], y: P[k + 1], z: P[k + 2], vx: V[k], vy: V[k + 1] + 1.2, vz: V[k + 2], h: Math.atan2(R[6], R[8]), incl: 0, vi: (i & 1 ? 1 : -1) * 0.8, om: w.om, ang: w.ang, r: w.r, quieta: 0 }); w.falta = true; this.fatos.push({ t: 'roda', i, x: P[k], y: P[k + 1], z: P[k + 2] }); this.listas(); this.versao++;
+    const p = RODA0 + i; if (this.estado[p]) return; const r = this.m.rodas[i], k = r.n * 3, { P, V } = this; this.estado[p] = SOLTA; for (const v of this.m.grupos[r.g.n].vigas) this.K[v] = 0; const w = this.c.rodas[i], R = this.c.R; this.voam.push({ i, x: P[k], y: P[k + 1], z: P[k + 2], vx: V[k], vy: V[k + 1] + 1.2, vz: V[k + 2], h: Math.atan2(R[6], R[8]), incl: 0, vi: (i & 1 ? 1 : -1) * 0.8, om: w.om, ang: w.ang, r: w.r, quieta: 0, x0: P[k], y0: P[k + 1], z0: P[k + 2], h0: Math.atan2(R[6], R[8]), incl0: 0, ang0: w.ang }); w.falta = true; this.fatos.push({ t: 'roda', i, x: P[k], y: P[k + 1], z: P[k + 2] }); this.listas(); this.versao++;
   }
 
   /** Rodas de volta no lugar, acompanhando o chassi amassado. */
   rodasNovas() { const m = this.m, { Z, K, L } = this; m.rodas.forEach((r, i) => { const k = r.n * 3; this.estado[RODA0 + i] = PRESA; for (let j = 0; j < 3; j++) Z[k + j] = m.Z[k + j]; for (const v of m.grupos[r.g.n].vigas) { const a = m.A[v], b = m.B[v]; K[v] = m.K[v]; L[v] = Math.hypot(Z[b] - Z[a], Z[b + 1] - Z[a + 1], Z[b + 2] - Z[a + 2]); this.curva(v); } }); this.voam.length = 0; this.listas(); this.versao++; }
+
+  /** Impulso j na direção -(nx, nz) só nos nós perto do ponto; o resto do carro devolve o que já tinha perdido. */
+  golpe(x, y, z, nx, nz, j, v) { const { P, V, m, estado: E } = this, L = [], M = this.c.f.massa; let s = 0; for (const n of m.casca) { if (E[m.dono[n]] > PENDURADA || m.dono[n] >= RODA0) continue; const i = n * 3, r = Math.hypot(P[i] - x, (P[i + 1] - y) * 0.7, P[i + 2] - z); if (r < 0.85) { const w = 1 - r / 0.85; L.push([i, w]); s += w * m.massa[n]; } } if (!s) return; const q = Math.min(j / s, v * 1.1), real = q * s; for (let k = 0; k < this.nP; k++) { const i = this.presos[k]; V[i] += nx * real / M; V[i + 2] += nz * real / M; } for (const [i, w] of L) { V[i] -= nx * q * w; V[i + 2] -= nz * q * w; this.arranha[i / 3] += 0.15 * w; } }
+  /** Raspou como um bloco só, sem amassar: a pintura perto do ponto (no mundo) fica marcada. */
+  risca(x, y, z, q) { const c = this.c, R = c.R, a = x - c.x, b = y - c.y, d = z - c.z, u = a * R[0] + b * R[1] + d * R[2], v = a * R[3] + b * R[4] + d * R[5], w = a * R[6] + b * R[7] + d * R[8], { Z, m, arranha: A } = this; for (const n of m.casca) { const i = n * 3, r = Math.hypot(Z[i] - u, (Z[i + 1] - v) * 0.8, Z[i + 2] - w); if (r < 0.75 && A[n] < 1) A[n] = Math.min(1, A[n] + q * (1 - r / 0.75)); } if (this.intacta) this.intacta = false; this.versao++; }
+  /** Vidro não estica: trinca com pouco, cai com mais; farol e lanterna também. Uma vez por quadro. */
+  olhaVidros() {
+    const { Z, vidros: V } = this, m = this.m; m.vidros.forEach((q, k) => { if (V[k] >= 3) return; let s = 0; for (let i = 0; i < q.n.length; i += 2) { const a = q.n[i], b = q.n[i + 1]; s = Math.max(s, Math.abs(Math.hypot(Z[a] - Z[b], Z[a + 1] - Z[b + 1], Z[a + 2] - Z[b + 2]) / q.L[i / 2] - 1)); } if (!q.luz) s += this.obra / this.c.f.massa / 9000; const n = s > q.cai ? 3 : s > q.meio ? 2 : s > q.trinca ? 1 : 0; if (n <= V[k]) return; V[k] = n; const c = this.c, R = c.R, a = q.x, b = q.y - c.f.cy, d = q.z - c.f.cz; this.fatos.push({ t: 'vidro', k, nome: q.nome, nivel: n, x: c.x + a * R[0] + b * R[3] + d * R[6], y: c.y + a * R[1] + b * R[4] + d * R[7], z: c.z + a * R[2] + b * R[5] + d * R[8] }); this.versao++; });
+  }
 
   /* ---------------------------------------------------------------- forças */
   /** Um passo fino das vigas i0 a i1. fixo: a ponta B é do corpo rígido e não se mexe. */
@@ -121,7 +134,7 @@ export class Lataria {
   }
   /** Empurrão de um plano parado em um nó: tira a velocidade de entrada, freia de lado e põe para fora. */
   encosta(i, nx, ny, nz, fundo, mu) {
-    const { P, V } = this, vn = V[i] * nx + V[i + 1] * ny + V[i + 2] * nz; P[i] += nx * fundo; P[i + 1] += ny * fundo; P[i + 2] += nz * fundo; if (vn >= 0) return 0; V[i] -= vn * nx; V[i + 1] -= vn * ny; V[i + 2] -= vn * nz; const vt = Math.sqrt(V[i] * V[i] + V[i + 1] * V[i + 1] + V[i + 2] * V[i + 2]); if (vt > 1e-6) { const k = Math.max(0, 1 + mu * vn / vt); V[i] *= k; V[i + 1] *= k; V[i + 2] *= k; } return -vn;
+    const { P, V } = this, vn = V[i] * nx + V[i + 1] * ny + V[i + 2] * nz; P[i] += nx * fundo; P[i + 1] += ny * fundo; P[i + 2] += nz * fundo; if (vn >= 0) return 0; V[i] -= vn * nx; V[i + 1] -= vn * ny; V[i + 2] -= vn * nz; const vt = Math.sqrt(V[i] * V[i] + V[i + 1] * V[i + 1] + V[i + 2] * V[i + 2]); if (vt > 1e-6) { this.arranha[i / 3] -= vn * (vt < 12 ? vt : 12) * RISCA; const k = Math.max(0, 1 + mu * vn / vt); V[i] *= k; V[i + 1] *= k; V[i + 2] *= k; } return -vn;
   }
   contatos() {
     const { P, V, gI, gP, sI, sS, sD, pI, pS, pD, hI, hS } = this, m = this.m, W = m.w3, M3 = m.m3, D = m.dono, E = this.estado, R = this.c.R, H2 = Math.hypot(R[6], R[8]) || 1, fx = R[6] / H2, fz = R[8] / H2;
@@ -152,7 +165,7 @@ export class Lataria {
     if (this.acordada) {
       if (this.todas) this.escorre(0, this.m.b, h); else for (const p of this.m.pecas) if (p.c > p.a && this.estado[p.p] < PARADA) this.escorre(p.a, this.estado[p.p] === SOLTA ? p.b : p.c, h); this.tempo += h; this.extrai(); const q = this.obra - this.obraA; this.obraA = this.obra; this.calma = this.agita < 0.03 && q < this.c.f.massa * 0.03 ? this.calma + h : 0;
     }
-    for (const w of this.voam) this.rolaRoda(w, h); for (const l of [this.livres]) for (const p of l) { let s = 0; const { V } = this; for (let i = p.n0 * 3; i < p.n1 * 3; i++) s += V[i] * V[i]; s /= p.n1 - p.n0; this.descanso[p.p] = s < 0.04 ? this.descanso[p.p] + h : 0; if (this.descanso[p.p] > 0.5) { this.estado[p.p] = PARADA; V.fill(0, p.n0 * 3, p.n1 * 3); this.listas(); this.versao++; break; } }
+    for (const w of this.voam) this.rolaRoda(w, h); for (const l of [this.livres]) for (const p of l) { let s = 0; const { V } = this; for (let i = p.n0 * 3; i < p.n1 * 3; i++) s += V[i] * V[i]; s /= p.n1 - p.n0; this.descanso[p.p] = s < 0.04 ? this.descanso[p.p] + h : 0; if (this.descanso[p.p] > 0.5) { this.estado[p.p] = PARADA; V.fill(0, p.n0 * 3, p.n1 * 3); for (let i = p.n0 * 3; i < p.n1 * 3; i++) this.P0[i] = this.P[i]; this.listas(); this.versao++; break; } }
   }
   extrai() {
     const { P, V, presos: S, ref: F, rc } = this, m3 = this.m.m3, c = this.c, n = this.nP; let M = 0, x = 0, y = 0, z = 0, vx = 0, vy = 0, vz = 0; for (let k = 0; k < n; k++) { const i = S[k], w = m3[i]; M += w; x += w * P[i]; y += w * P[i + 1]; z += w * P[i + 2]; vx += w * V[i]; vy += w * V[i + 1]; vz += w * V[i + 2]; } x /= M; y /= M; z /= M; vx /= M; vy /= M; vz /= M;
@@ -192,7 +205,7 @@ export class Par {
       for (; k < n && I[k + 1] === i && I[k] === qual; k += 3) { const t = I[k + 2], u = T[t], v = T[t + 1], w = T[t + 2], ax = Q[u], ay = Q[u + 1], az = Q[u + 2], ex = Q[v] - ax, ey = Q[v + 1] - ay, ez = Q[v + 2] - az, fx = Q[w] - ax, fy = Q[w + 1] - ay, fz = Q[w + 2] - az, nx = ey * fz - ez * fy, ny = ez * fx - ex * fz, nz = ex * fy - ey * fx, nn = nx * nx + ny * ny + nz * nz; if (nn < 1e-9) continue; const L = Math.sqrt(nn), wx = px - ax, wy = py - ay, wz = pz - az, d = (wx * nx + wy * ny + wz * nz) / L; if (d > g || d <= md) continue; const s = ((wy * fz - wz * fy) * nx + (wz * fx - wx * fz) * ny + (wx * fy - wy * fx) * nz) / nn; if (s < -0.04 || s > 1.04) continue; const r = ((ey * wz - ez * wy) * nx + (ez * wx - ex * wz) * ny + (ex * wy - ey * wx) * nz) / nn; if (r < -0.04 || s + r > 1.04) continue; md = d; mt = t; mu = s; mv = r; X = nx / L; Y = ny / L; Z = nz / L; }
       if (mt < 0) continue; const V = a.V, U = b.V, u = T[mt], v = T[mt + 1], w = T[mt + 2], A = 1 - mu - mv, wp = a.m.w3[i], wa = b.m.w3[u] * A, wb = b.m.w3[v] * mu, wc = b.m.w3[w] * mv, W = wp + wa * A + wb * mu + wc * mv, pc = Math.min(g - md, EMPURRA) * 0.8 / W; P[i] += X * pc * wp; P[i + 1] += Y * pc * wp; P[i + 2] += Z * pc * wp; Q[u] -= X * pc * wa; Q[u + 1] -= Y * pc * wa; Q[u + 2] -= Z * pc * wa; Q[v] -= X * pc * wb; Q[v + 1] -= Y * pc * wb; Q[v + 2] -= Z * pc * wb; Q[w] -= X * pc * wc; Q[w + 1] -= Y * pc * wc; Q[w + 2] -= Z * pc * wc;
       const rx = V[i] - U[u] * A - U[v] * mu - U[w] * mv, ry = V[i + 1] - U[u + 1] * A - U[v + 1] * mu - U[w + 1] * mv, rz = V[i + 2] - U[u + 2] * A - U[v + 2] * mu - U[w + 2] * mv, vn = rx * X + ry * Y + rz * Z; if (vn >= 0) continue; const j = -vn / W; let tx = rx - vn * X, ty = ry - vn * Y, tz = rz - vn * Z; const vt = Math.hypot(tx, ty, tz) || 1, jt = -Math.min(MU_CARRO * j, vt / W) / vt, jx = X * j + tx * jt, jy = Y * j + ty * jt, jz = Z * j + tz * jt;
-      V[i] += jx * wp; V[i + 1] += jy * wp; V[i + 2] += jz * wp; U[u] -= jx * wa; U[u + 1] -= jy * wa; U[u + 2] -= jz * wa; U[v] -= jx * wb; U[v + 1] -= jy * wb; U[v + 2] -= jz * wb; U[w] -= jx * wc; U[w + 1] -= jy * wc; U[w + 2] -= jz * wc; const h = Math.hypot(X, Z) || 1; a.sente(j, -vn, px, py, pz, X / h, Z / h); b.sente(j, -vn, px, py, pz, -X / h, -Z / h); if (-vn > this.v) this.v = -vn;
+      V[i] += jx * wp; V[i + 1] += jy * wp; V[i + 2] += jz * wp; U[u] -= jx * wa; U[u + 1] -= jy * wa; U[u + 2] -= jz * wa; U[v] -= jx * wb; U[v + 1] -= jy * wb; U[v + 2] -= jz * wb; U[w] -= jx * wc; U[w + 1] -= jy * wc; U[w + 2] -= jz * wc; const h = Math.hypot(X, Z) || 1, ri = -vn * (vt < 12 ? vt : 12) * RISCA; a.arranha[i / 3] += ri; b.arranha[u / 3] += ri * A; b.arranha[v / 3] += ri * mu; b.arranha[w / 3] += ri * mv; a.sente(j, -vn, px, py, pz, X / h, Z / h); b.sente(j, -vn, px, py, pz, -X / h, -Z / h); if (-vn > this.v) this.v = -vn;
     }
   }
 }

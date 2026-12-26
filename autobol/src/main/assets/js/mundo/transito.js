@@ -1,6 +1,6 @@
-// O trânsito da ilha: carros que seguem a mão direita, freiam atrás dos outros e buzinam; quando levam batida viram física de verdade.
-// Também cuida dos carros estacionados e dos rivais das corridas e das fugas.
-import { Carro, carroCarro, cruza } from './dirige.js';
+// O trânsito da ilha: carros que seguem a mão direita, freiam atrás dos outros e buzinam; quem vai levar batida sai do trilho e vira física de verdade.
+// Também cuida dos carros estacionados e dos rivais das corridas e das fugas. O carro do jogador anda no mesmo passo que eles: a batida é uma só, com as duas latarias amassando.
+import { Carro, cruza, passos } from './dirige.js';
 import { Piloto, RITMO } from './rotas.js';
 import { FROTA, DE_RUA, carroDaMafia } from './frota.js';
 
@@ -15,7 +15,9 @@ export function deitado(fx, fy, fz, nx, ny, nz, q) {
 }
 
 class Veiculo {
-  constructor(id, cor) { this.id = id; this.f = carroDaMafia(id); this.cor = cor; this.modo = 'trilho'; this.a = [0, 0, 0, 0, 0, 0, 1]; this.b = [0, 0, 0, 0, 0, 0, 1]; this.v = 0; this.s = 0; this.i = 0; this.carro = null; this.piloto = null; this.viatura = null; this.roda = 0; this.parado = 0; this.buzina = 0; this.susto = 0; this.dir = 0; this.freia = 0; this.idade = 0; this.fura = 0; this.papel = null; this.desvio = 0; this.quer = 0; this.mist = 0; this.m0 = [0, 0, 0, 0, 0, 0, 1]; }
+  constructor(id, cor) { this.id = id; this.f = carroDaMafia(id); this.cor = cor; this.modo = 'trilho'; this.a = [0, 0, 0, 0, 0, 0, 1]; this.b = [0, 0, 0, 0, 0, 0, 1]; this.v = 0; this.s = 0; this.i = 0; this.carro = null; this.piloto = null; this.viatura = null; this.roda = 0; this.parado = 0; this.buzina = 0; this.susto = 0; this.dir = 0; this.freia = 0; this.idade = 0; this.fura = 0; this.papel = null; this.desvio = 0; this.quer = 0; this.evita = null; this.mist = 0; this.m0 = [0, 0, 0, 0, 0, 0, 1]; this.velho = null; this.quebrado = false; }
+  /** A lataria deste carro, se ele já levou batida (mesmo que tenha voltado para o trilho). */
+  get lata() { const c = this.carro || this.velho; return c ? c.lata : null; }
   get x() { return this.b[0]; } get y() { return this.b[1]; } get z() { return this.b[2]; }
 }
 
@@ -49,7 +51,7 @@ export class Transito {
 
   /* ---------------------------------------------------------------- entrar e sair de cena */
   viatura(v) { const l = this.livres[v.id]; if (l && l.length) { const w = l.pop(); w.pinta(v.cor); w.apaga(1, 9); w.oculta = false; w.grupo.visible = true; v.viatura = w; } else v.viatura = this.frota.nova(v.id, v.cor); v.viatura.novo = true; return v.viatura; }
-  tira(v) { const i = this.lista.indexOf(v); if (i >= 0) this.lista.splice(i, 1); if (v.vaga) v.vaga.usada = null; const w = v.viatura; if (w) { w.grupo.visible = false; w.oculta = true; (this.livres[v.id] ||= []).push(w); v.viatura = null; } }
+  tira(v) { const i = this.lista.indexOf(v); if (i >= 0) this.lista.splice(i, 1); if (v.vaga) v.vaga.usada = null; const w = v.viatura; if (w) { w.inteira(); w.grupo.visible = false; w.oculta = true; (this.livres[v.id] ||= []).push(w); v.viatura = null; } if (v.carro) v.carro.larga(); }
   /** Coloca um carro novo na estrada, longe dos olhos. longe: distância mínima do jogador. */
   semeia(px, pz, longe) {
     const { P, Y, E, donoSeg } = this.chao, n = P.length / 2; for (let k = 0; k < 260; k++) {
@@ -73,57 +75,73 @@ export class Transito {
   /** Carro com motorista próprio (corrida ou perseguição). */
   rival(id, cor, x, z, h, y) { const v = new Veiculo(id, cor); v.modo = 'solto'; v.papel = 'rival'; v.carro = new Carro(v.f.pronta, this.chao).poe(x, z, h, y); v.piloto = new Piloto(v.carro, []); this.copia(v); v.a = [...v.b]; this.viatura(v); this.lista.push(v); return v; }
 
-  /** Passa um carro do trilho (ou parado) para a física. */
-  acorda(v) { if (v.modo === 'solto') return v.carro; const h = v.h, c = v.carro = new Carro(v.f.pronta, this.chao).poe(v.x, v.z, h, v.y + 1.2, v.modo === 'parado' ? 0 : v.v); v.era = v.modo; v.modo = 'solto'; v.piloto = v.era === 'parado' ? null : new Piloto(c, v.linha); if (v.piloto) v.piloto.i = v.i; else { c.com.mao = 1; } v.susto = 2.2 + R() * 2; if (v.vaga) v.vaga.batida = 1; return c; }
+  /** Passa um carro do trilho (ou parado) para a física, de onde ele estava no começo do passo. */
+  acorda(v) {
+    if (v.modo === 'solto') return v.carro; const p = v.a, c = v.carro = v.velho || new Carro(v.f.pronta, this.chao); v.velho = null; c.poe(p[0], p[2], v.h, p[1] + 1.2, v.modo === 'parado' ? 0 : v.v); c.com.dir = c.com.gas = c.com.freio = c.com.mao = 0;
+    v.era = v.modo; v.modo = 'solto'; v.piloto = v.era === 'parado' ? null : new Piloto(c, v.linha); if (v.piloto) v.piloto.i = v.i; else c.com.mao = 1; v.susto = 2.2 + R() * 2; if (v.vaga) v.vaga.batida = 1; return c;
+  }
   copia(v) { const o = v.carro.origem(), q = v.carro.q, b = v.b; b[0] = o.x; b[1] = o.y; b[2] = o.z; b[3] = q[0]; b[4] = q[1]; b[5] = q[2]; b[6] = q[3]; v.v = v.carro.vf; v.h = v.carro.h; }
 
   /* ---------------------------------------------------------------- a cada passo da física */
-  /** meu: o Carro do jogador (ou null). */
+  /** meu: o Carro do jogador (ou null). Ele anda aqui, junto com todos os que estão na física. */
   passo(dt, meu, px, pz) {
     const L = this.lista, noite = this.E.noite; this.eventos.length = 0; this.relogio = (this.relogio || 0) + dt;
     if (this.relogio > 0.5) { this.relogio = 0; for (let i = L.length - 1; i >= 0; i--) { const v = L[i]; if (v.papel) continue; const d = Math.hypot(v.x - px, v.z - pz); if (d > (v.modo === 'parado' ? 150 : this.limite + 25) || (v.modo === 'solto' && v.idade > 25 && d > 90)) this.tira(v); } let n = 0; for (const v of L) if (v.modo !== 'parado' && !v.papel && !v.vaga) n++; const q = noite > 0.8 ? Math.ceil(this.quantos * 0.7) : this.quantos; for (let k = 0; n < q && k < (this.cheio ? 1 : q); k++, n++) this.semeia(px, pz, this.cheio ? 120 : 34); this.estaciona(px, pz); this.cheio = true; }
-    for (const v of L) {
-      v.a.splice(0, 7, ...v.b); v.idade += dt; v.buzina = Math.max(0, v.buzina - dt); if (v.modo === 'parado') continue;
-      if (v.modo === 'trilho') {
-        const p = this.em(v, v.s + 2), base = Math.min(p[3], 24) * v.gosto; v.fura = Math.max(0, v.fura - dt); v.mist = Math.max(0, v.mist - dt * 1.6); let [alvo, culpa] = this.frente(v, meu, base, v.fura > 0); const reto = Math.sin(v.h), rz = Math.cos(v.h);
-        if (v.quer || Math.abs(v.desvio) > 0.05) { alvo = Math.min(alvo, 6.5); v.desvio += lim(v.quer - v.desvio, -1.5 * dt * Math.min(1, v.v), 1.5 * dt * Math.min(1, v.v)); if (v.quer && meu && ((meu.x - v.x) * reto + (meu.z - v.z) * rz < -7 || Math.hypot(meu.x - v.x, meu.z - v.z) > 40)) v.quer = 0; }
-        const ac = alvo > v.v ? Math.min(2.4, (alvo - v.v) * 1.2) : Math.max(-7, (alvo - v.v) * 2.6); v.v = Math.max(0, v.v + ac * dt); v.freia = ac < -0.9 || v.v < 0.3 ? 1 : 0; v.s += v.v * dt; v.roda = (v.roda + v.v * dt / v.f.ficha.rodas[1][3]) % 6.283185;
-        if (v.v < 0.4) { v.parado += dt; if (culpa === 'eu' && v.parado > 1.4 && v.buzina <= 0) { v.buzina = 3 + R() * 4; this.eventos.push({ t: 'buzina', v }); } if (culpa === 'cruza' && v.parado > 4) { v.fura = 2.5; v.parado = 0; } if (culpa === 'eu' && v.parado > 5 && !v.quer) { v.parado = 2; this.contorna(v, meu); } } else v.parado = 0;
-        if (v.s > v.fim - 70) { this.traca(v); if (v.s > v.fim - 4) { v.modo = 'fora'; } } this.assenta(v, Math.hypot(v.x - px, v.z - pz) > 130);
-        if (meu && Math.abs(meu.x - v.x) < 7 && Math.abs(meu.z - v.z) < 7 && Math.abs(meu.y - v.y) < 2.4) { const f = v.f.ficha; PL[0] = v.x; PL[1] = v.z; PL[2] = reto; PL[3] = rz; PL[4] = f.comp / 2; PL[5] = f.larg / 2; if (cruza(meu.planta(PM), PL)) this.acorda(v); }
-      } else if (v.modo === 'solto') {
-        const c = v.carro; if (v.piloto && !v.papel) { if (v.susto > 0) { v.susto -= dt; c.com.gas = 0; c.com.freio = c.vf > 0.8 ? 0.9 : 0; c.com.mao = c.vf > 0.8 ? 0 : 1; c.com.dir *= 0.9; } else { c.com.mao = 0; const [q] = this.frente(v, meu, 7, false); v.piloto.passo(dt, q); if (q < 0.3) { c.com.gas = 0; c.com.freio = c.vf > 0.4 ? 1 : 0; v.piloto.travado = 0; } if (v.piloto.fora < 1.3 && c.R[4] > 0.95 && c.noChao > 3 && c.vf > 1 && c.vf < 9 && v.susto <= 0 && this.alinha(v)) continue; if (v.piloto.i > v.linha.length - 10) v.piloto.l = v.linha = this.outra(v); } }
-        else if (v.papel && v.manda) v.manda(dt, v); c.passo(dt); for (const e of c.eventos) { if (e.t === 'perdido') { v.modo = 'fora'; break; } if (e.t === 'batida' && e.f > 1.2) this.eventos.push({ t: 'batida', v, f: e.f, x: e.x, y: e.y, z: e.z }); } v.freia = c.com.freio > 0.2 && c.vf > 0.5 ? 1 : 0; this.copia(v); if (c.y < -3) v.modo = 'fora'; if (v.piloto && !v.papel && c.R[4] < 0.4) v.susto = 1;
-      }
-    }
-    // batidas entre eles e com o jogador
-    for (let i = 0; i < L.length; i++) { const v = L[i]; if (v.modo !== 'solto') { if (meu && v.modo === 'parado' && Math.abs(meu.x - v.x) < 7 && Math.abs(meu.z - v.z) < 7 && Math.abs(meu.y - v.y) < 2.4) { const f = v.f.ficha; PL[0] = v.x; PL[1] = v.z; PL[2] = Math.sin(v.h); PL[3] = Math.cos(v.h); PL[4] = f.comp / 2; PL[5] = f.larg / 2; if (cruza(meu.planta(PM), PL)) { this.acorda(v); carroCarro(meu, v.carro); this.copia(v); } } continue; }
-      if (meu && Math.abs(meu.x - v.x) < 8 && Math.abs(meu.z - v.z) < 8) { const f = carroCarro(meu, v.carro); if (f > 0.5) { if (!v.papel && v.piloto) { v.susto = Math.max(v.susto, 1.6 + Math.min(3, f * 0.4)); if (v.buzina <= 0) { v.buzina = 4; this.eventos.push({ t: 'buzina', v }); } } } if (f) this.copia(v); }
-      for (let j = 0; j < L.length; j++) { const w = L[j]; if (w === v || (w.modo === 'solto' && j < i) || Math.abs(w.x - v.x) > 6.5 || Math.abs(w.z - v.z) > 6.5) continue; if (w.modo !== 'solto') { const f = w.f.ficha; PL[0] = w.x; PL[1] = w.z; PL[2] = Math.sin(w.h); PL[3] = Math.cos(w.h); PL[4] = f.comp / 2; PL[5] = f.larg / 2; if (!cruza(v.carro.planta(PM), PL)) continue; this.acorda(w); } const f = carroCarro(v.carro, w.carro); if (f > 1) this.eventos.push({ t: 'batida', v, f, x: (v.x + w.x) / 2, y: v.y + 0.6, z: (v.z + w.z) / 2 }); } }
-    for (let i = L.length - 1; i >= 0; i--) if (L[i].modo === 'fora') this.tira(L[i]);
+    for (const v of L) { const { a, b } = v; for (let i = 0; i < 7; i++) a[i] = b[i]; v.idade += dt; v.buzina = Math.max(0, v.buzina - dt); if (v.modo === 'trilho') this.segue(v, dt, meu, px, pz); else if (v.modo === 'solto') this.conduz(v, dt, meu); }
+    if (meu) this.desperta(dt, meu); for (const v of L) if (v.modo === 'solto') this.desperta(dt, v.carro);
+    CORPOS.length = 0; if (meu) CORPOS.push(meu); for (const v of L) if (v.modo === 'solto') CORPOS.push(v.carro); if (CORPOS.length) passos(CORPOS, dt);
+    for (const v of L) if (v.modo === 'solto') this.apanhou(v, meu); for (let i = L.length - 1; i >= 0; i--) if (L[i].modo === 'fora') this.tira(L[i]);
   }
-  /** Velocidade que dá para levar por causa de quem está na frente: [m/s, culpado]. */
+  /** Um passo de quem anda no trilho: distância da frente, desvio, buzina. */
+  segue(v, dt, meu, px, pz) {
+    const p = this.em(v, v.s + 2), base = Math.min(p[3], 24) * v.gosto; v.fura = Math.max(0, v.fura - dt); v.mist = Math.max(0, v.mist - dt * 1.6); let [alvo, culpa, quem, ficha] = this.frente(v, meu, base, v.fura > 0); const reto = Math.sin(v.h), rz = Math.cos(v.h), e = v.evita;
+    if (v.quer || Math.abs(v.desvio) > 0.05) { alvo = Math.min(alvo, 6.5); v.desvio += lim(v.quer - v.desvio, -1.5 * dt * Math.min(1, v.v), 1.5 * dt * Math.min(1, v.v)); if (v.quer && (!e || (e.x - v.x) * reto + (e.z - v.z) * rz < -7 || Math.hypot(e.x - v.x, e.z - v.z) > 40)) { v.quer = 0; v.evita = null; } }
+    const ac = alvo > v.v ? Math.min(2.4, (alvo - v.v) * 1.2) : Math.max(-7, (alvo - v.v) * 2.6); v.v = Math.max(0, v.v + ac * dt); v.freia = ac < -0.9 || v.v < 0.3 ? 1 : 0; v.s += v.v * dt; v.roda = (v.roda + v.v * dt / v.f.ficha.rodas[1][3]) % 6.283185;
+    if (v.v < 0.4) { v.parado += dt; const travou = culpa === 'eu' || (quem && quem.modo === 'solto' && !quem.papel && Math.abs(quem.v) < 0.6); if (culpa === 'eu' && v.parado > 1.4 && v.buzina <= 0) { v.buzina = 3 + R() * 4; this.eventos.push({ t: 'buzina', v }); } if (culpa === 'cruza' && !travou && v.parado > 4) { v.fura = 2.5; v.parado = 0; } if (travou && v.parado > 5 && !v.quer) { v.parado = 2; this.contorna(v, quem, ficha); } } else v.parado = 0;
+    if (v.s > v.fim - 70) { this.traca(v); if (v.s > v.fim - 4) { v.modo = 'fora'; } } this.assenta(v, Math.hypot(v.x - px, v.z - pz) > 130);
+  }
+  /** Comandos de quem anda pela física: rival, motorista que levou susto, que segue viagem ou que ficou a pé. */
+  conduz(v, dt, meu) {
+    const c = v.carro, com = c.com; if (v.papel) { if (v.manda) v.manda(dt, v); return; } if (!v.piloto) return; const l = c.lata;
+    if (!v.quebrado && (c.semRoda || c.radiador > 0.5 || c.saude < 0.7 || (l && l.pend.length))) v.quebrado = true; if (v.quebrado) { com.gas = 0; com.dir *= 0.96; com.freio = c.vf > 0.8 ? 0.8 : 0; com.mao = c.vf > 0.8 ? 0 : 1; return; }
+    if (v.susto > 0) { v.susto -= dt; com.gas = 0; com.freio = c.vf > 0.8 ? 0.9 : 0; com.mao = c.vf > 0.8 ? 0 : 1; com.dir *= 0.9; return; } com.mao = 0; const q = this.frente(v, meu, 7, false)[0]; v.piloto.passo(dt, q); if (q < 0.3) { com.gas = 0; com.freio = c.vf > 0.4 ? 1 : 0; v.piloto.travado = 0; }
+    if (v.piloto.fora < 1.3 && c.R[4] > 0.95 && c.noChao > 3 && c.vf > 1 && c.vf < 9 && !(l && l.ativa) && this.alinha(v)) return; if (v.piloto.i > v.linha.length - 10) v.piloto.l = v.linha = this.outra(v);
+  }
+  /** Quem está no trilho ou na vaga e vai encostar no carro c neste passo entra na física antes do toque. */
+  desperta(dt, c) {
+    let r = null; for (const v of this.lista) { if (v.modo === 'solto' || v.modo === 'fora' || Math.abs(c.x - v.x) > 7 || Math.abs(c.z - v.z) > 7 || Math.abs(c.y - v.y) > 2.4) continue; if (!r) { r = c.planta(PM); r[0] += c.vx * dt; r[1] += c.vz * dt; r[4] += 0.05; r[5] += 0.05; } const f = v.f.ficha; PL[0] = v.x; PL[1] = v.z; PL[2] = Math.sin(v.h); PL[3] = Math.cos(v.h); PL[4] = f.comp / 2; PL[5] = f.larg / 2; if (cruza(r, PL)) this.acorda(v); }
+  }
+  /** Depois do passo: o que cada um sentiu vira som, buzina e susto. */
+  apanhou(v, meu) {
+    const c = v.carro; for (const e of c.eventos) {
+      if (e.t === 'perdido') { v.modo = 'fora'; return; } if (e.t === 'raspa') { if (e.v > 3) this.eventos.push({ t: 'raspa', v, f: e.f, k: e.v, x: e.x, y: e.y, z: e.z }); continue; }
+      if (!v.papel && v.piloto && e.f > 0.5) { v.susto = Math.max(v.susto, 1.6 + Math.min(3, e.f * 0.4)); if (e.com === meu && meu && v.buzina <= 0 && e.f < 7) { v.buzina = 4; this.eventos.push({ t: 'buzina', v }); } } if (e.com === meu && meu) continue;        // o barulho da batida com o jogador já sai pelo carro dele
+      if (e.f > (e.com ? 1 : 1.2) && (e.t !== 'carro' || e.nx > 0 || (e.nx === 0 && e.nz > 0))) this.eventos.push({ t: 'batida', v, f: e.f, x: e.x, y: e.y, z: e.z });
+    }
+    if (c.lata) for (const q of c.lata.fatos) this.eventos.push({ t: 'quebrou', v, q }); v.freia = c.com.freio > 0.2 && c.vf > 0.5 ? 1 : 0; this.copia(v); if (c.y < -3) v.modo = 'fora'; if (v.piloto && !v.papel && c.R[4] < 0.4) v.susto = 1;
+  }
+  /** Velocidade que dá para levar por causa de quem está na frente: [m/s, por que, quem, ficha de quem]. */
   frente(v, meu, base, fura) {
-    const sx = Math.sin(v.h), cz = Math.cos(v.h), meia = v.f.ficha.comp / 2, larg = v.f.ficha.larg; let alvo = base, culpa = null; if (v.modo === 'solto') { v.i = v.piloto.i; v.s = v.S[v.i] || 0; }
-    const olha = (x, z, h, vel, f, eu) => { const dx = x - v.x, dz = z - v.z; if (Math.abs(dx) + Math.abs(dz) > 90) return; const u = dx * sx + dz * cz; if (u < 0.5 || u > 12 + v.v * 2.6) return; const q = this.em(v, v.s + u), e = Math.abs(Math.sin(h - v.h)), g = Math.abs(Math.cos(h - v.h)), lado = f.larg / 2 * g + f.comp / 2 * e, fundo = f.comp / 2 * g + f.larg / 2 * e; if (Math.hypot(q[0] + cz * v.desvio - x, q[1] - sx * v.desvio - z) > lado + larg / 2 + (eu ? 0.45 : 0.25)) return; const mesmo = Math.cos(h - v.h), vl = Math.max(0, vel * mesmo), vao = u - meia - fundo - 1.6, vq = vao > 0 ? Math.sqrt(vl * vl + 6.6 * vao) : vl * 0.6; if (vq < alvo) { alvo = vq; culpa = eu ? 'eu' : mesmo > 0.6 ? 'fila' : 'cruza'; } };
-    if (meu) olha(meu.x, meu.z, meu.h, meu.vf, meu.f, true); if (!fura) for (const w of this.lista) if (w !== v) olha(w.x, w.z, w.h, w.v, w.f.ficha, false); OLHA[0] = alvo; OLHA[1] = culpa; return OLHA;
+    const sx = Math.sin(v.h), cz = Math.cos(v.h), meia = v.f.ficha.comp / 2, larg = v.f.ficha.larg; let alvo = base, culpa = null, quem = null, ficha = null; if (v.modo === 'solto') { v.i = v.piloto.i; v.s = v.S[v.i] || 0; }
+    const olha = (o, h, vel, f, eu) => { const x = o.x, z = o.z, dx = x - v.x, dz = z - v.z; if (Math.abs(dx) + Math.abs(dz) > 90) return; const u = dx * sx + dz * cz; if (u < 0.5 || u > 12 + v.v * 2.6) return; const q = this.em(v, v.s + u), e = Math.abs(Math.sin(h - v.h)), g = Math.abs(Math.cos(h - v.h)), lado = f.larg / 2 * g + f.comp / 2 * e, fundo = f.comp / 2 * g + f.larg / 2 * e; if (Math.hypot(q[0] + cz * v.desvio - x, q[1] - sx * v.desvio - z) > lado + larg / 2 + (eu ? 0.45 : 0.25)) return; const mesmo = Math.cos(h - v.h), vl = Math.max(0, vel * mesmo), vao = u - meia - fundo - 1.6, vq = vao > 0 ? Math.sqrt(vl * vl + 6.6 * vao) : vl * 0.6; if (vq < alvo) { alvo = vq; culpa = eu ? 'eu' : mesmo > 0.6 ? 'fila' : 'cruza'; quem = o; ficha = f; } };
+    if (meu) olha(meu, meu.h, meu.vf, meu.f, true); if (!fura) for (const w of this.lista) if (w !== v) olha(w, w.h, w.v, w.f.ficha, false); OLHA[0] = alvo; OLHA[1] = culpa; OLHA[2] = quem; OLHA[3] = ficha; return OLHA;
   }
   /** Dá a volta em quem está parado no meio do caminho, se a outra mão estiver livre. */
-  contorna(v, meu) {
-    const sx = Math.sin(v.h), cz = Math.cos(v.h); for (const w of this.lista) { if (w === v) continue; const dx = w.x - v.x, dz = w.z - v.z, u = dx * sx + dz * cz; if (u > -4 && u < 45 && Math.abs(dx * cz - dz * sx) < 6 && Math.cos(w.h - v.h) < 0.3 && w.v > 0.5) return; }
-    const dx = meu.x - v.x, dz = meu.z - v.z, u = dx * sx + dz * cz, q = this.em(v, v.s + u), lado = meu.f.larg / 2 * Math.abs(Math.cos(meu.h - v.h)) + meu.f.comp / 2 * Math.abs(Math.sin(meu.h - v.h)), w = (meu.x - q[0]) * cz - (meu.z - q[1]) * sx, qx = q[0], qz = q[1], y = v.y;
-    for (const d of [w + lado + v.f.ficha.larg / 2 + 0.7, w - lado - v.f.ficha.larg / 2 - 0.7]) { if (Math.abs(d) > 5.6) continue; const x = qx + cz * d, z = qz - sx * d, g = this.chao.acha(x, z, y + 1.5); if (Math.abs(g.y - y) > 1 || g.piso > 2) continue; let ok = true; this.chao.solidos(x, z, 3, S => { if (S[7] < y + 0.3 || S[6] > y + 2) return; if (S.length > 8 ? Math.hypot(S[0] - x, S[1] - z) < 1.4 : cruza([x, z, sx, cz, 3.6, 1.0], S)) ok = false; }); if (!ok) continue; v.quer = d; v.fura = 1; return; }
+  contorna(v, meu, f) {
+    const sx = Math.sin(v.h), cz = Math.cos(v.h); for (const w of this.lista) { if (w === v || w === meu) continue; const dx = w.x - v.x, dz = w.z - v.z, u = dx * sx + dz * cz; if (u > -4 && u < 45 && Math.abs(dx * cz - dz * sx) < 6 && Math.cos(w.h - v.h) < 0.3 && w.v > 0.5) return; }
+    const dx = meu.x - v.x, dz = meu.z - v.z, u = dx * sx + dz * cz, q = this.em(v, v.s + u), lado = f.larg / 2 * Math.abs(Math.cos(meu.h - v.h)) + f.comp / 2 * Math.abs(Math.sin(meu.h - v.h)), w = (meu.x - q[0]) * cz - (meu.z - q[1]) * sx, qx = q[0], qz = q[1], y = v.y;
+    for (const d of [w + lado + v.f.ficha.larg / 2 + 0.7, w - lado - v.f.ficha.larg / 2 - 0.7]) { if (Math.abs(d) > 5.6) continue; const x = qx + cz * d, z = qz - sx * d, g = this.chao.acha(x, z, y + 1.5); if (Math.abs(g.y - y) > 1 || g.piso > 2) continue; let ok = true; this.chao.solidos(x, z, 3, S => { if (S[7] < y + 0.3 || S[6] > y + 2) return; if (S.length > 8 ? Math.hypot(S[0] - x, S[1] - z) < 1.4 : cruza([x, z, sx, cz, 3.6, 1.0], S)) ok = false; }); if (!ok) continue; v.quer = d; v.evita = meu; v.fura = 1; return; }
   }
   /** Depois do susto, já de volta à faixa: sai da física e segue no trilho. */
-  alinha(v) { const c = v.carro, l = v.linha, i = lim(v.piloto.i, 0, l.length - 2), h = Math.atan2(l[i + 1][0] - l[i][0], l[i + 1][1] - l[i][1]); if (Math.cos(c.h - h) < 0.975 || i > l.length - 12) return false; const f = v.f.ficha, ex = l[i + 1][0] - l[i][0], ez = l[i + 1][1] - l[i][1], t = lim(((v.x - l[i][0]) * ex + (v.z - l[i][1]) * ez) / (ex * ex + ez * ez || 1), 0, 1); v.i = i; v.s = v.S[i] + (v.S[i + 1] - v.S[i]) * t + (f.rodas[0][2] + f.rodas[1][2]) / 2; v.m0 = [...v.b]; v.mist = 1; v.v = Math.max(0, c.vf); v.modo = 'trilho'; v.carro = v.piloto = null; v.desvio = v.quer = 0; v.roda = c.rodas[2].ang; v.parado = 0; return true; }
+  alinha(v) { const c = v.carro, l = v.linha, i = lim(v.piloto.i, 0, l.length - 2), h = Math.atan2(l[i + 1][0] - l[i][0], l[i + 1][1] - l[i][1]); if (Math.cos(c.h - h) < 0.975 || i > l.length - 12) return false; const f = v.f.ficha, ex = l[i + 1][0] - l[i][0], ez = l[i + 1][1] - l[i][1], t = lim(((v.x - l[i][0]) * ex + (v.z - l[i][1]) * ez) / (ex * ex + ez * ez || 1), 0, 1); v.i = i; v.s = v.S[i] + (v.S[i + 1] - v.S[i]) * t + (f.rodas[0][2] + f.rodas[1][2]) / 2; v.m0 = [...v.b]; v.mist = 1; v.v = Math.max(0, c.vf); v.modo = 'trilho'; v.velho = c; v.carro = v.piloto = v.evita = null; v.desvio = v.quer = 0; v.roda = c.rodas[2].ang; v.parado = 0; return true; }
   /** Continua a linha de quem anda pela física. */
   outra(v) { v.i = v.piloto.i; v.s = v.S[v.i] || 0; this.traca(v); v.piloto.i = v.i; return v.linha; }
 
   /** Desenha todos, entre o passo anterior e o atual (k de 0 a 1). */
   quadro(k, dt, V, Q) {
     const cam = this.E.camera, noite = this.E.noite; for (const v of this.lista) { const w = v.viatura, a = v.a, b = v.b; if (!w) continue; V.set(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k); const s = a[3] * b[3] + a[4] * b[4] + a[5] * b[5] + a[6] * b[6] < 0 ? -1 : 1; Q.set(a[3] + (b[3] * s - a[3]) * k, a[4] + (b[4] * s - a[4]) * k, a[5] + (b[5] * s - a[5]) * k, a[6] + (b[6] * s - a[6]) * k).normalize();
-      w.nivel(Math.hypot(V.x - cam.x, V.y - cam.y, V.z - cam.z)); w.farol = v.modo === 'parado' ? 0 : noite; w.freia = v.modo === 'parado' ? 0 : v.freia ? 2.4 : noite * 0.7; if (w.perto) { const c = v.carro; if (c) { w.dir = c.dir; for (let i = 0; i < 4; i++) { const r = c.rodas[i]; w.voltas[i] = r.ang; w.susp[i] = r.comp - c.f.carga[r.t] / c.f.k[r.t]; } } else { w.dir = v.dir; for (let i = 0; i < 4; i++) { w.voltas[i] = v.roda; w.susp[i] = 0; } } } w.poe(V, Q, w.novo ? 9 : dt); w.novo = false; }
+      w.nivel(Math.hypot(V.x - cam.x, V.y - cam.y, V.z - cam.z)); w.farol = v.modo === 'parado' ? 0 : noite; w.freia = v.modo === 'parado' ? 0 : v.freia ? 2.4 : noite * 0.7; if (w.perto) { const c = v.carro; if (c) { w.dir = c.dir; for (let i = 0; i < 4; i++) { const r = c.rodas[i]; w.voltas[i] = r.ang; w.susp[i] = r.comp - c.f.carga[r.t] / c.f.k[r.t]; } } else { w.dir = v.dir; for (let i = 0; i < 4; i++) { w.voltas[i] = v.roda; w.susp[i] = 0; } } } w.lata = v.lata; w.poe(V, Q, w.novo ? 9 : dt, k); w.novo = false; }
   }
   descarta() { this.lista.length = 0; this.livres = {}; }
 }
-const OLHA = [0, null], PT = [0, 0, 0, 0], QT = [0, 0, 0, 1], PL = [0, 0, 0, 0, 0, 0], PM = [0, 0, 0, 0, 0, 0];
+const CORPOS = [], OLHA = [0, null, null, null], PT = [0, 0, 0, 0], QT = [0, 0, 0, 1], PL = [0, 0, 0, 0, 0, 0], PM = [0, 0, 0, 0, 0, 0];

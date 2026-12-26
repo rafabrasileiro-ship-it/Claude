@@ -78,7 +78,7 @@ export class Trabalho {
   /** Rival de corrida: segue a linha dele; o passo acompanha um pouco o do jogador para a disputa não morrer. */
   corre(dt, v) { const dif = this.P.dif, k = v.piloto; if (this.espera > 0) { v.carro.com.freio = 1; v.carro.com.gas = 0; return; } const longe = (v.s2 || 0) - (this.eu || 0); k.garra = [0.80, 0.90, 1.0][dif] + v.jeito - lim(longe / 260, -[0.06, 0.09, 0.12][dif], [0.20, 0.13, 0.07][dif]); if (v.chegou || k.fim) { v.carro.com.gas = 0; v.carro.com.freio = v.carro.vf > 0.6 ? 0.7 : 0; v.carro.com.mao = v.carro.vf > 0.6 ? 0 : 1; return; } k.passo(dt); this.socorro(dt, v); }
   /** Rival capotado, preso ou perdido volta para a pista. */
-  socorro(dt, v) { const c = v.carro, k = v.piloto; v.mal = c.R[4] < 0.4 || k.fora > 16 || Math.abs(c.vf) < 0.8 ? (v.mal || 0) + dt : 0; if (v.mal < 3.5) return; v.mal = 0; k.acha(true); const l = k.l, i = Math.min(l.length - 2, k.i), a = l[i], b = l[i + 1]; if (Math.hypot(this.P.carro.x - a[0], this.P.carro.z - a[1]) < 12) return; c.poe(a[0], a[1], Math.atan2(b[0] - a[0], b[1] - a[1]), a[2] + 1, 4); }
+  socorro(dt, v) { const c = v.carro, k = v.piloto; v.mal = c.R[4] < 0.4 || k.fora > 16 || Math.abs(c.vf) < 0.8 ? (v.mal || 0) + dt : 0; if (v.mal < 3.5) return; v.mal = 0; k.acha(true); const l = k.l, i = Math.min(l.length - 2, k.i), a = l[i], b = l[i + 1]; if (Math.hypot(this.P.carro.x - a[0], this.P.carro.z - a[1]) < 12) return; c.guincho(); c.poe(a[0], a[1], Math.atan2(b[0] - a[0], b[1] - a[1]), a[2] + 1, 4); }
   /** O GPS mostra a rota da prova à frente do jogador. */
   guia() { const i = this.q.i, l = this.linha, k = Math.min(l.length - 1, i + 60), fim = l[k]; this.P.alvo = { x: fim[0], z: fim[1], y: fim[2], nome: k > l.length - 16 ? 'Chegada' : '', cor: COR_TIPO[this.d.tipo], rota: l, de: i, ate: Math.min(l.length, i + 90) }; }
   tempo(comeca, dt) {
@@ -105,7 +105,7 @@ export class Trabalho {
     if (v.reto) { const a = Math.min(1.1, d / 26), tx = c.x + c.vx * a - w.x, tz = c.z + c.vz * a - w.z, e = giro(Math.atan2(tx, tz) - w.h); if (k.re > 0) { k.re -= dt; w.com.dir = lim(e * 2, -1, 1); w.com.gas = 0; w.com.freio = 0.9; if (k.re <= 0) k.travado = 0; return; } const vq = Math.abs(e) > 0.9 ? Math.min(7, Math.max(teto, 3.5)) : teto; w.com.dir = lim(-e * 2.1, -1, 1); w.com.gas = w.vf < vq ? 1 : 0; w.com.freio = w.vf > vq + 3 ? 0.6 : 0; w.com.mao = 0; if (Math.abs(w.vf) < 1 && d > 6) { k.travado += dt; if (k.travado > 1.5) k.re = 1.4; } else k.travado = 0; }
     else k.passo(dt, teto);
     // ficou para trás ou capotou: reaparece na estrada, longe da vista
-    v.mal = w.R[4] < 0.4 || d > [330, 280, 230][dif] ? (v.mal || 0) + dt : 0; if (v.mal > [7, 4.5, 3][dif] && this.longe < 1) { v.mal = 0; const p = this.atras(75 + R() * 30); if (p && !(P.vendo && P.vendo(p[0], p[3], p[1]))) { w.poe(p[0], p[1], p[2], p[3], Math.min(vp, 14)); v.tr = 0; } }
+    v.mal = w.R[4] < 0.4 || d > [330, 280, 230][dif] ? (v.mal || 0) + dt : 0; if (v.mal > [7, 4.5, 3][dif] && this.longe < 1) { v.mal = 0; const p = this.atras(75 + R() * 30); if (p && !(P.vendo && P.vendo(p[0], p[3], p[1]))) { w.conserta(); w.poe(p[0], p[1], p[2], p[3], Math.min(vp, 14)); v.tr = 0; } }
   }
 
   /* ---------------------------------------------------------------- derrapagem */

@@ -66,6 +66,10 @@ export class SomMundo {
       case 'raspa': s.toca('batida' + (1 + (R() * 3 | 0)), 0.10 + 0.22 * f, { ...op, taxa: 1.25, junto: 'raspa', min: 0.18 }); break;
       case 'madeira': s.toca('madeira', 0.30 + 0.7 * f, { ...op, taxa: 1.15 - 0.25 * f, min: 0.07 }); break;
       case 'pedra': s.toca('caco', 0.30 + 0.7 * f, { ...op, taxa: 1.1 - 0.2 * f, min: 0.07 }); break;
+      case 'vidro': s.toca('garrafa', 0.22 + 0.65 * f, { ...op, taxa: 1.25 - 0.3 * f, junto: 'vidro', min: 0.05 }); break;
+      case 'lata': s.toca('batida' + (1 + (R() * 3 | 0)), 0.35 + 0.5 * f, { ...op, taxa: 1.35 - 0.2 * f, junto: 'lata', min: 0.08 }); s.toca('encaixe', 0.3 * f, { ...op, taxa: 0.6, min: 0.08 }); break;
+      case 'roda': s.toca('batidao', 0.5, { ...op, taxa: 1.2 }); s.toca('quique2', 0.8, { ...op, taxa: 0.6, atraso: 0.12 }); break;
+      case 'fura': s.toca('quique2', 0.9, { ...op, taxa: 0.45 }); s.toca('madeira', 0.45, { ...op, taxa: 0.55 }); break;
       case 'borracha': s.toca('quique2', 0.25 + 0.6 * f, { ...op, taxa: 0.7, min: 0.07 }); break;
       case 'feno': s.toca('quique2', 0.18 + 0.4 * f, { ...op, taxa: 0.55, min: 0.12 }); break;
     }

@@ -40,6 +40,13 @@ export class Rotas {
     return partes.reverse().flat();
   }
 
+  /** Tira a linha de perto de muro, poste e quina: um carro inteiro tem de caber. */
+  afasta(q, fecha) {
+    const { chao } = this, m = q.length, FOLGA = 1.75; for (let i = fecha ? 0 : 1; i < (fecha ? m : m - 1); i++) { const p = q[i]; let ex = 0, ez = 0; chao.solidos(p[0], p[1], FOLGA, s => { if (s[7] < p[2] + 0.35 || s[6] > p[2] + 1.4) return; const dx = p[0] - s[0], dz = p[1] - s[1]; let nx, nz, d; if (s.length > 8) { d = Math.hypot(dx, dz) || 1; nx = dx / d; nz = dz / d; d -= s[2]; } else { const u = dx * s[2] + dz * s[3], v = dz * s[2] - dx * s[3], a = u - lim(u, -s[4], s[4]), b = v - lim(v, -s[5], s[5]); d = Math.hypot(a, b); if (d < 0.01) return; nx = (a * s[2] - b * s[3]) / d; nz = (a * s[3] + b * s[2]) / d; } const f = FOLGA - d; if (f <= 0) return; const ja = ex * nx + ez * nz; if (f > ja) { ex += nx * (f - ja); ez += nz * (f - ja); } }); const e = Math.hypot(ex, ez), k = e > 1.3 ? 1.3 / e : 1; p[5] = ex * k; p[6] = ez * k; }
+    // o empurrão se espalha pelos vizinhos para a linha não fazer bico
+    for (let v = 0; v < 2; v++) { const c = q.map(p => [p[5] || 0, p[6] || 0]); for (let i = fecha ? 0 : 1; i < (fecha ? m : m - 1); i++) { const a = c[(i - 1 + m) % m], d = c[(i + 1) % m], b = c[i]; q[i][5] = b[0] * 0.6 + (a[0] + d[0]) * 0.28; q[i][6] = b[1] * 0.6 + (a[1] + d[1]) * 0.28; } } for (const p of q) { p[0] += p[5] || 0; p[1] += p[6] || 0; p.length = 5; }
+  }
+
   /** Comprimento (m) de uma lista de pontos. */
   mede(l) { const P = this.chao.P; let L = 0; for (let i = 1; i < l.length; i++) L += Math.hypot(P[l[i] * 2] - P[l[i - 1] * 2], P[l[i] * 2 + 1] - P[l[i - 1] * 2 + 1]); return L; }
 
@@ -49,7 +56,8 @@ export class Rotas {
     const m = r.length; if (m < 3) return r.map(q => [q[0], q[1], q[2], 5]);
     const at = i => fecha ? r[(i + m) % m] : r[lim(i, 0, m - 1)], q = r.map((p, i) => { const a = at(i - 1), b = at(i + 1), L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, f = Math.min(faixa < 1 ? p[4] * faixa : faixa, Math.max(0, p[4] - 1.0)); return [p[0] - (b[1] - a[1]) / L * f, p[1] + (b[0] - a[0]) / L * f, p[2], 0, p[5]]; });
     for (let v = 0; v < 2 + corta; v++) { const c = q.map(p => [p[0], p[1]]); for (let i = fecha ? 0 : 1; i < (fecha ? m : m - 1); i++) { const a = c[(i - 1 + m) % m], b = c[i], d = c[(i + 1) % m]; q[i][0] = b[0] * 0.5 + (a[0] + d[0]) * 0.25; q[i][1] = b[1] * 0.5 + (a[1] + d[1]) * 0.25; } }
-    const ap = [1, 1, 0.66, 0.86]; for (let i = 0; i < m; i++) { const a = fecha ? q[(i - 2 + m) % m] : q[Math.max(0, i - 2)], b = q[i], d = fecha ? q[(i + 2) % m] : q[Math.min(m - 1, i + 2)], l1 = Math.hypot(b[0] - a[0], b[1] - a[1]), l2 = Math.hypot(d[0] - b[0], d[1] - b[1]), g = l1 > 0.5 && l2 > 0.5 ? Math.abs(giro(Math.atan2(d[0] - b[0], d[1] - b[1]) - Math.atan2(b[0] - a[0], b[1] - a[1]))) / ((l1 + l2) / 2) : 0; b[3] = Math.min(teto, Math.sqrt(aperto * ap[b[4]] / Math.max(g, 0.0008))); }
+    this.afasta(q, fecha); const ap = [1, 1, 0.66, 0.86]; for (let i = 0; i < m; i++) { const a = fecha ? q[(i - 2 + m) % m] : q[Math.max(0, i - 2)], b = q[i], d = fecha ? q[(i + 2) % m] : q[Math.min(m - 1, i + 2)], l1 = Math.hypot(b[0] - a[0], b[1] - a[1]), l2 = Math.hypot(d[0] - b[0], d[1] - b[1]), g = l1 > 0.5 && l2 > 0.5 ? Math.abs(giro(Math.atan2(d[0] - b[0], d[1] - b[1]) - Math.atan2(b[0] - a[0], b[1] - a[1]))) / ((l1 + l2) / 2) : 0; // na lombada o carro fica leve e agarra menos
+      const lomba = l1 > 0.5 && l2 > 0.5 ? Math.max(0, ((b[2] - a[2]) / l1 - (d[2] - b[2]) / l2) / ((l1 + l2) / 2)) : 0, ag = aperto * ap[b[4]]; b[3] = Math.min(teto, Math.sqrt(ag / Math.max(g + lomba * ag / 9.81, 0.0008))); }
     for (let v = 0; v < (fecha ? 2 : 1); v++) for (let i = fecha ? m - 1 : m - 2; i >= 0; i--) { const d = q[(i + 1) % m]; q[i][3] = Math.min(q[i][3], Math.sqrt(d[3] * d[3] + 2 * freia * Math.hypot(d[0] - q[i][0], d[1] - q[i][1]))); }
     return q;
   }
@@ -57,17 +65,20 @@ export class Rotas {
 
 /** Dirige um Carro (dirige.js) por uma linha de rotas.js. */
 export class Piloto {
-  constructor(carro, linha, { fecha = false, garra = 1 } = {}) { this.c = carro; this.garra = garra; this.poe(linha, fecha); this.travado = 0; this.re = 0; this.fim = false; this.voltas = 0; }
+  constructor(carro, linha, { fecha = false, garra = 1 } = {}) { this.c = carro; this.garra = garra; this.poe(linha, fecha); this.travado = 0; this.re = 0; this.fim = false; this.voltas = 0; this.puxa = 0; }
   poe(linha, fecha = false) { this.l = linha; this.fecha = fecha; this.i = 0; this.fim = false; this.voltas = 0; }
   /** Acha o ponto da linha mais perto do carro, olhando só em volta de onde estava (ou na linha toda). */
   acha(tudo = false) { const l = this.l, n = l.length, c = this.c; let m = 1e9, r = this.i; for (let k = tudo ? 0 : -3; k < (tudo ? n : 12); k++) { let j = tudo ? k : this.i + k; if (this.fecha) j = (j + n) % n; else if (j < 0 || j >= n) continue; const d = Math.hypot(l[j][0] - c.x, l[j][1] - c.z); if (d < m) { m = d; r = j; } } if (this.fecha && r < this.i - n / 2) this.voltas++; this.i = r; this.fora = m; return r; }
   /** Comanda os pedais e o volante. limite: velocidade máxima agora (m/s). */
   passo(dt, limite = 99) {
-    const c = this.c, l = this.l, n = l.length; if (n < 2) { c.com.gas = 0; c.com.freio = 1; return; } this.acha(); const v = Math.max(0, c.vf), alvo = Math.max(5.5, v * 0.50 + 2); let j = this.i, d = 0; while (d < alvo) { let k = j + 1; if (k >= n) { if (!this.fecha) break; k = 0; } d += Math.hypot(l[k][0] - l[j][0], l[k][1] - l[j][1]); j = k; if (j === this.i) break; }
-    if (!this.fecha && this.i >= n - 2) this.fim = true; const p = l[j], q = l[Math.min(n - 1, this.i + 1)], h = c.h, erro = giro(Math.atan2(p[0] - c.x, p[1] - c.z) - h); let vq = Math.min(limite, Math.min(l[this.i][3], q[3]) * this.garra);
+    const c = this.c, l = this.l, n = l.length; if (n < 2) { c.com.gas = 0; c.com.freio = 1; return; } this.acha(); const v = Math.max(0, c.vf), alvo = Math.max(4.2, v * 0.50 + 1.4); let j = this.i, d = 0; while (d < alvo) { let k = j + 1; if (k >= n) { if (!this.fecha) break; k = 0; } d += Math.hypot(l[k][0] - l[j][0], l[k][1] - l[j][1]); j = k; if (j === this.i) break; }
+    if (!this.fecha && this.i >= n - 2) this.fim = true; const p = l[j], q = l[Math.min(n - 1, this.i + 1)], h = c.h, erro = giro(Math.atan2(p[0] - c.x, p[1] - c.z) - h); let vq = Math.min(l[this.i][3], q[3]); for (let k = this.i + 1, s = v * 0.30; s > 0; k++) { const a = l[this.fecha ? k % n : Math.min(n - 1, k)]; vq = Math.min(vq, a[3]); s -= 3.8; } vq = Math.min(limite, vq * this.garra);
     if (this.fora > 9) vq = Math.min(vq, 11); if (Math.abs(erro) > 1.2) vq = Math.min(vq, 5);
     if (this.re > 0) { this.re -= dt; c.com.dir = lim(erro * 2, -1, 1); c.com.gas = 0; c.com.freio = 0.9; c.com.mao = 0; if (this.re <= 0) this.travado = 0; return; }
-    c.com.dir = lim(-erro * 2.3 / (1 + v * 0.012), -1, 1); const dv = vq - v; c.com.gas = dv > 0.3 ? lim(0.35 + dv * 0.35, 0, 1) : 0; c.com.freio = dv < -1.0 ? lim(-dv * 0.22, 0.15, 1) : 0; c.com.mao = 0;
+    // a curva que leva ao ponto lá na frente, no volante que esta velocidade pede
+    const curva = 2 * Math.sin(lim(erro, -1.5, 1.5)) / Math.max(4, Math.hypot(p[0] - c.x, p[1] - c.z)); const faz = v > 3 ? (c.wx * c.R[3] + c.wy * c.R[4] + c.wz * c.R[5]) / v : curva;
+    // roda torta puxa para um lado: o motorista percebe e segura
+    if (v > 4 && c.noChao > 2) this.puxa = lim(this.puxa + (curva - faz) * dt * 0.9, -0.05, 0.05); c.com.dir = lim(-Math.atan(c.f.L * (curva + this.puxa) * (1.06 + v * v * 0.00035)) / c.vira(v), -1, 1); const dv = vq - v; c.com.gas = dv > 0.3 ? lim(0.35 + dv * 0.35, 0, 1) : 0; c.com.freio = dv < -0.7 ? lim(-dv * 0.30, 0.15, 1) : 0; c.com.mao = 0;
     if (Math.abs(c.vf) < 1.0 && vq > 2 && c.noChao > 1) { this.travado += dt; if (this.travado > 1.6) { this.re = 1.5; } } else this.travado = Math.max(0, this.travado - dt * 2);
   }
 }
