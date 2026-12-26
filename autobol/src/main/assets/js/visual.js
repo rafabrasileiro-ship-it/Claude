@@ -15,14 +15,19 @@ function painel({ fundo, texto, azul, vermelho, fonte = "'Barlow Condensed'", br
 
 export const VISUAL = {
   coliseu: {
-    id: 'coliseu', exposicao: 0.92, ambiente: 0.95, detEscala: 0.25, emissao: 5, rede: '#efe6d2', torcida: 'romanos', goleiro: 'gladiador',
+    id: 'coliseu', exposicao: 0.72, ambiente: 0.95, detEscala: 0.25, emissao: 5, rede: '#efe6d2', torcida: 'romanos', goleiro: 'gladiador',
     ceu: { tipo: 'foto', gira: 0.30, ganho: 1.0, horizonte: '#c9a487' },
     nevoa: { cor: '#e0b48c', dens: 0.0030, max: 0.55 },
     poeira: '#d8b482', marca: '#5e4022',
     chao: {
-      a: '#a9753f', b: '#e8c48c', linha: '#fbf3df', forca: 0.9, escala: 7, relevo: 2.1,
-      glsl: `float m = smoothstep(0.35, 0.65, b.b); cor = mix(uCorA, uCorB, clamp(lum * 1.7 - 0.32, 0.0, 1.0)) * (0.9 + 0.2 * m);
-        li *= smoothstep(0.30, 0.52, a.b * 0.6 + b.b * 0.4 + 0.06); cor = mix(cor, uLinha, li * uLinhaF); r *= 1.0 - li * 0.5;`,
+      a: '#8f6236', b: '#e3bf8a', linha: '#fbf3df', forca: 0.86, escala: 5.2, relevo: 2.3,
+      // areia pisada: manchas úmidas e secas, sulcos do ancinho que pegam a luz de lado e pedrinhas
+      glsl: `vec3 m1 = texture2D(uPiso, p * 0.027 + 0.31).rgb, m2 = texture2D(uPiso, p.yx * 0.0093 + 0.77).rgb; float mancha = (m1.b - 0.5) * 1.1 + (m2.b - 0.5) * 1.3, umida = smoothstep(0.02, 0.46, mancha);
+        cor = mix(uCorA, uCorB, clamp(lum * 1.75 - 0.36, 0.0, 1.0)); cor *= mix(vec3(1.05, 1.03, 1.0), vec3(0.66, 0.60, 0.55), umida * 0.75) * (1.0 - mancha * 0.10);
+        float curva = length(p * vec2(1.0, 0.72)) + (m1.r - 0.5) * 2.4 + (m2.g - 0.5) * 5.0, sulco = curva * 5.2, some = 1.0 - smoothstep(0.35, 1.4, fwidth(sulco)); some *= smoothstep(-0.30, 0.12, m1.g - 0.5 + mancha * 0.4);
+        r += normalize(p + 0.001) * cos(sulco) * 0.085 * some; cor *= 1.0 + 0.055 * sin(sulco) * some;
+        cor = mix(cor, vec3(0.33, 0.28, 0.22) * (0.7 + 0.9 * a.b), smoothstep(0.80, 0.90, a.b) * 0.55);
+        li *= smoothstep(0.26, 0.50, a.b * 0.6 + b.b * 0.4 + 0.06) * (1.0 - 0.35 * smoothstep(0.1, 0.4, mancha)); cor = mix(cor, uLinha, li * uLinhaF); r *= 1.0 - li * 0.5;`,
     },
     placar: { luz: 1.0, relogio: { y: 160, corpo: 58, cor: '#3b1d10', fonte: "'Cinzel'", contorno: 0.055 }, desenha(g, w, h, d) {
       const f = g.createLinearGradient(0, 0, 0, h); f.addColorStop(0, '#f1e6cf'); f.addColorStop(1, '#d8c6a0'); g.fillStyle = f; g.fillRect(0, 0, w, h);
@@ -34,15 +39,21 @@ export const VISUAL = {
     } },
   },
   maracana: {
-    id: 'maracana', exposicao: 0.95, ambiente: 1.0, detEscala: 0.3, emissao: 3, rede: '#ffffff', torcida: 'brasil', goleiro: 'goleiro',
+    id: 'maracana', exposicao: 0.76, ambiente: 1.0, detEscala: 0.3, emissao: 3, rede: '#ffffff', torcida: 'brasil', goleiro: 'goleiro',
     ceu: { tipo: 'foto', gira: 0.10, ganho: 1.0, horizonte: '#a9c4d8' },
     nevoa: { cor: '#a3c0dc', dens: 0.0016, max: 0.6 },
     poeira: '#7fae55', marca: '#2f4a1c',
     chao: {
-      a: '#1a4a12', b: '#568f2b', linha: '#ffffff', forca: 0.92, escala: 5.5, relevo: 1.3,
-      glsl: `float fx = smoothstep(0.47, 0.53, abs(fract(p.y / 11.1 + 0.25) - 0.5) * 2.0 ), fy = smoothstep(0.47, 0.53, abs(fract(p.x / 11.33 + 0.25) - 0.5) * 2.0);
-        cor = mix(uCorA, uCorB, clamp(lum * 1.5 - 0.25, 0.0, 1.0)) * mix(0.80, 1.14, fx) * mix(0.95, 1.04, fy);
-        cor = mix(cor, uLinha, li * uLinhaF * smoothstep(0.12, 0.3, a.b + 0.1));`,
+      a: '#1c2f13', b: '#7b9c47', linha: '#f4f4ee', forca: 0.86, escala: 3.4, relevo: 1.5,
+      // grama de verdade: as faixas do corte só mudam de tom porque a folha tomba para um lado, então dependem de onde se olha
+      glsl: `float fx = smoothstep(0.46, 0.54, abs(fract(p.y / 11.1 + 0.25) - 0.5) * 2.0) * 2.0 - 1.0, fy = smoothstep(0.46, 0.54, abs(fract(p.x / 11.33 + 0.25) - 0.5) * 2.0) * 2.0 - 1.0; vec2 vh = normalize(v.xz + 0.0001);
+        vec3 m1 = texture2D(uPiso, p * 0.031 + 0.17).rgb, m2 = texture2D(uPiso, p.yx * 0.0117 + 0.61).rgb; float mancha = (m1.b - 0.5) * 0.9 + (m2.b - 0.5) * 1.1, rente = 1.0 - max(0.0, -v.y);
+        cor = mix(uCorA, uCorB, clamp(lum * 1.45 - 0.22, 0.0, 1.0)); cor *= mix(vec3(1.0), vec3(1.16, 1.0, 0.74), clamp(mancha * 1.6 + 0.25, 0.0, 1.0)) * (1.0 + mancha * 0.30);
+        cor *= 1.0 + (0.22 * fx * vh.y * (abs(vh.y) * 0.5 + 0.5) + 0.05 * fy * vh.x) * (0.45 + 0.55 * rente) + 0.06 * fx;
+        // pisado: na boca dos gols, na marca do pênalti e no meio
+        float gol = length(vec2(p.x * 0.55, max(0.0, uCampo.y - 1.6 - abs(p.y)))), pisado = max(1.0 - smoothstep(0.5, 4.6, gol), max(0.55 * (1.0 - smoothstep(0.2, 1.5, length(vec2(p.x, abs(p.y) - (uCampo.y - 10.95))))), 0.45 * (1.0 - smoothstep(0.3, 2.6, length(p)))));
+        pisado = clamp(pisado * 1.3 - 0.55 + (m1.b - 0.5) * 1.6 + (lum - 0.5) * 1.2, 0.0, 1.0) * step(0.001, pisado); cor = mix(cor, mix(vec3(0.085, 0.060, 0.034), vec3(0.21, 0.155, 0.092), lum), pisado * 0.72);
+        cor = mix(cor, uLinha * (0.62 + 0.55 * lum), li * uLinhaF * smoothstep(0.10, 0.34, a.b + 0.08) * (1.0 - pisado * 0.45));`,
     },
     placar: { luz: 1.5, ...painel({ fundo: '#07140c', texto: '#ffe14a', azul: '#6fb1ff', vermelho: '#ff7466', brilho: 8 }) },
   },
@@ -73,7 +84,7 @@ export const VISUAL = {
     placar: { luz: 1.6, ...painel({ fundo: '#0b2236', texto: '#ffffff', azul: '#7cc4ff', vermelho: '#ff8a7a', brilho: 8 }) },
   },
   lua: {
-    id: 'lua', exposicao: 0.80, ambiente: 0.9, detEscala: 0.22, emissao: 3, placasLuz: 0.5, rede: '#dfe8f2', torcida: 'lua', goleiro: 'astronauta',
+    id: 'lua', exposicao: 0.64, ambiente: 0.9, detEscala: 0.22, emissao: 3, placasLuz: 0.5, rede: '#dfe8f2', torcida: 'lua', goleiro: 'astronauta',
     ceu: { tipo: 'lua' },
     nevoa: { cor: '#0a0b10', dens: 0.0010, max: 0.35 },
     poeira: '#b9b6ae', marca: '#3b3a38',

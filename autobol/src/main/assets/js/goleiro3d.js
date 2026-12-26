@@ -12,11 +12,11 @@ export function criaGoleiro(modelos, nome, cor, opcoes) {
   grupo.add(corpo);
   const peca = (n, pai) => { const m = solida(malhaDe(pecas[nome + '_' + n], mat)); pai.add(m); return m; };
   peca('tronco', corpo);
-  const junta = (n, x, y, espelha) => { const g = new THREE.Group(); g.position.set(x, y, 0); if (espelha) { const v = new THREE.Group(); v.scale.x = -1; g.add(v); peca(n, v); } else peca(n, g); corpo.add(g); return g; };
-  const [ox, oy] = info.ombro, [qx, qy] = info.quadril;
+  const junta = (n, x, [, y, z], espelha) => { const g = new THREE.Group(); g.position.set(x, y, z); if (espelha) { const v = new THREE.Group(); v.scale.x = -1; g.add(v); peca(n, v); } else peca(n, g); corpo.add(g); return g; };
+  const o = info.ombro, q = info.quadril;
   return {
-    nome, grupo, corpo, mat, bD: junta('braco_d', -ox, oy), bE: junta('braco_e', ox, oy), pD: junta('perna', -qx, qy), pE: junta('perna', qx, qy),
-    m: 0, queda: 0, passo: 0, festa: 0, triste: 0, qy,
+    nome, grupo, corpo, mat, bD: junta('braco_d', -o[0], o), bE: junta('braco_e', o[0], o), pD: junta('perna', -q[0], q, true), pE: junta('perna', q[0], q),
+    m: 0, queda: 0, passo: 0, festa: 0, triste: 0,
   };
 }
 
