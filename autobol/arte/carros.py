@@ -869,9 +869,10 @@ def monta(nome, det):
     vao = d['ext'][:, 3] > 0; d['ext'][:, 3] = 0
     if vao.any():
         d['ao'][vao] = oclusao({k: d[k][vao] for k in ('pos', 'nor')}, aberto, 48)
+    d['ext'][:, 3] = np.where(num == 0, escondido(d, obst + ([vid] if len(vid['pos']) else [])), 0)
     pecas.append((nome, d, None))
     if c.motor:
-        w = malha_de(c.motor); w['ext'][:, 3] = 0; w['ao'] = oclusao(w, aberto + [w], 40); pecas.append((nome + '_motor', w, None))
+        w = malha_de(c.motor); w['ext'][:, 3] = 1; w['ao'] = oclusao(w, aberto + [w], 40); pecas.append((nome + '_motor', w, None))
     for k, w in lids.items():
         w['ao'] = oclusao(w, obst, 48); w['ext'][:, 3] = 0; m = c.capos[k]; pecas.append((f'{nome}_{k}', w, dict(pivo=m['pivo'], eixo=m['eixo'], ang=m['ang'])))
     for k, w in partes.items():

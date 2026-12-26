@@ -35,7 +35,9 @@ export function materialCarro(cor, opcoes = {}) {
       .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nvec3 aqui = position; segueNos(aqui, objectNormal);')
       .replace('#include <begin_vertex>', `#include <begin_vertex>
         transformed = aqui; vec4 grupo = ext.y * 255.0 > 1.5 ? uFriso : ext.y * 255.0 > 0.5 ? uAro : vec4(0.0);
-        vCor = vec4(mix(pow(cor.rgb, vec3(2.2)), grupo.rgb * (0.35 + 0.65 * max(cor.r, cor.b)), grupo.a), cor.a); vPbr = pbr; vVerniz = ext.x;${mundo ? ' if (ext.y > 0.002) vPbr.b = pbr.b * (ext.y * 255.0 > 1.5 ? uAcende.y * (vRep.x > 0.0 ? uLuzes.z : uLuzes.w) : uAcende.x * (vRep.x > 0.0 ? uLuzes.x : uLuzes.y));' : ''}`);
+        vCor = vec4(mix(pow(cor.rgb, vec3(2.2)), grupo.rgb * (0.35 + 0.65 * max(cor.r, cor.b)), grupo.a), cor.a); vPbr = pbr; vVerniz = ext.x;${mundo ? ' if (ext.y > 0.002) vPbr.b = pbr.b * (ext.y * 255.0 > 1.5 ? uAcende.y * (vRep.x > 0.0 ? uLuzes.z : uLuzes.w) : uAcende.x * (vRep.x > 0.0 ? uLuzes.x : uLuzes.y));' : ''}`)
+      // batida: o que fica por dentro (ext.w) é desenhado mais fundo do que está, para o forro não furar a chapa amassada
+      .replace('#include <project_vertex>', '#include <project_vertex>\nif (ext.w > 0.0 && vDano.z > 0.0) { vec4 l = projectionMatrix * vec4(mvPosition.xyz * (1.0 + ext.w * vDano.z / length(mvPosition.xyz)), 1.0); gl_Position.z = l.z * gl_Position.w / l.w; }');
     s.fragmentShader = s.fragmentShader
       .replace('#include <common>', `#include <common>\nvarying vec4 vCor, vPbr; varying float vVerniz; uniform vec3 uTime; uniform float uBrilho; ${DOBRA} ${verniz ? ESPELHO : 'uniform float uSol;'} ${mundo ? AR_CARRO : ''}`)
       .replace('#include <color_fragment>', `vec3 tinta = vCor.rgb * mix(vec3(1.0), uTime, vPbr.a);

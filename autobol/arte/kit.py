@@ -479,6 +479,18 @@ def oclusao(d, obstaculos, raios=72, alcance=1.6, chao=True, forca=1.0, semente=
     return ao
 
 
+def escondido(d, obstaculos, raios=40, alcance=3.0, semente=5):
+    """De 0 a 1 por vértice: 1 = lugar que não se vê de fora (forro, bancos, cofre). Com a lataria amassada, o jogo desenha isso sempre atrás da chapa."""
+    rng = np.random.default_rng(semente); tri = [o['pos'].reshape(-1, 3) if 'idx' not in o else o['pos'][o['idx']] for o in obstaculos]; pts = np.concatenate(tri)
+    bvh = BVHTree.FromPolygons([tuple(p) for p in pts], [tuple(f) for f in np.arange(len(pts)).reshape(-1, 3)]); u, w = rng.random(raios), rng.random(raios); r, th = np.sqrt(u), 2 * PI * w; base = np.stack([r * np.cos(th), r * np.sin(th), np.sqrt(1 - u)], 1); s = np.zeros(len(d['pos']), 'f')
+    for i, (p, n) in enumerate(zip(d['pos'], d['nor'])):
+        n = Vector(n)
+        if n.length < .1:
+            continue
+        n.normalize(); t = n.orthogonal().normalized(); b = n.cross(t); o = Vector(p) + n * .012; s[i] = sum(bvh.ray_cast(o, t * q[0] + b * q[1] + n * q[2], alcance)[0] is None for q in base) / raios
+    q = np.clip((s - .10) / .22, 0, 1); return 1 - q * q * (3 - 2 * q)
+
+
 class Glb:
     """Junta as peças de um modelo com vetores compactos (KHR_mesh_quantization). Grava .json para o jogo ou .glb para abrir em outros programas."""
 

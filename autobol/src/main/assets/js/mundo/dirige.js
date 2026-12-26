@@ -175,7 +175,7 @@ export class Carro {
   /* ---------------------------------------------------------------- estrago */
   /** Uma vez por quadro, com a rede ativa: forma nova, avisos de batida, roda torta, radiador; e a hora de dormir. */
   estrago(dt) {
-    const l = this.lata; if (!l.ativa) return; if (l.jn > 0 && l.acordada) { const n = l.jn, h = Math.hypot(l.nx, l.nz) || 1, novo = l.sossego > 0.12 && l.vq > 1; l.sossego = 0; if (novo && !this.eventos.some(e => e.t === 'batida' || e.t === 'carro')) this.conta(l.comCarro ? 'carro' : 'batida', Math.min(l.vq, 30), 0, l.jx / n, l.jy / n, l.jz / n, l.nx / h, l.nz / h, null); } else l.sossego += dt; l.comCarro = false;
+    const l = this.lata; if (!l.ativa) return; if (l.jn > 0 && l.acordada) { const n = l.jn, h = Math.hypot(l.nx, l.nz) || 1, novo = l.sossego > 0.12 && l.vq > 1; l.sossego = 0; if (novo && !this.eventos.some(e => e.t === 'batida' || e.t === 'carro')) this.conta(l.comCarro ? 'carro' : 'batida', Math.min(l.vq, 30), 0, l.jx / n, l.jy / n, l.jz / n, l.nx / h, l.nz / h, l.comCarro); } else l.sossego += dt; l.comCarro = null;
     if (l.risco > 3) this.eventos.push({ t: 'raspa', f: 0, v: l.risco, x: l.rx, y: l.ry, z: l.rz, a: 0, b: 0, c: 0 }); if (!l.acordada) { l.guarda(); return; } if (!Number.isFinite(l.agita + this.x + this.vx)) { l.zera(); this.mecanica(); this.mede(); this.eventos.push({ t: 'perdido' }); return; }
     this.sono = l.calma > 0.12 || l.tempo > 3 || (l.tempo > 1.4 && l.sossego > 0.1); l.guarda(); l.olhaVidros(); this.mecanica();
   }
@@ -241,7 +241,7 @@ export function passos(L, dt) {
         // um já está amassando e encosta no outro: acorda o outro também
         const d = p.acordado ? q : p, c = d.temLata ? cruza(p.planta(QA), q.planta(QC)) : null; if (c) { const y = (p.y + q.y) / 2, { vn, vt } = choque(p, q, c, y); if (vn < -0.6) { p.conta('carro', -vn, Math.abs(vt), c.x, y, c.z, c.nx, c.nz, q); q.conta('carro', -vn, Math.abs(vt), c.x, y, c.z, -c.nx, -c.nz, p); } d.recua(); d.acorda(true); }
       }
-      if (p.acordado && q.acordado) { const k = USA.length; USA.push((PARES[k] ||= new Par()).poe(p.lata, q.lata)); p.lata.comCarro = q.lata.comCarro = true; }
+      if (p.acordado && q.acordado) { const k = USA.length; USA.push((PARES[k] ||= new Par()).poe(p.lata, q.lata)); p.lata.comCarro = q; q.lata.comCarro = p; }
     }
     ATIVAS.length = 0; for (const c of L) if (c.lata && c.lata.ativa) ATIVAS.push(c.lata); if (ATIVAS.length) amassa(ATIVAS, USA, h);
   }

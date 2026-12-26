@@ -4,7 +4,7 @@ import * as THREE from '../lib/three.module.min.js';
 import { COMUM, PECAS } from './molde.js';
 import { PARADA, SOLTA } from './lataria.js';
 
-/** Pontos da textura por nó: três linhas da matriz e uma do estrago. */
+/** Pontos da textura por nó: três linhas da matriz e uma do estrago (amassado, riscado, quanto a chapa em volta andou). */
 const LADO = 4, PORTA0 = PECAS.indexOf('porta_de'), MOLDURA = 10, RODA0 = PECAS.indexOf('roda_0'), EPS = 0.16, nulo = new THREE.DataTexture(new Float32Array(16), 4, 1, THREE.RGBAFormat, THREE.FloatType); nulo.needsUpdate = true;
 /** As mesmas para todos os carros: dobras (rg) e por onde a tinta sai (b); linhas, inclinação e distância dos cacos do vidro. */
 export const CHAPA = { value: null }, TRINCADO = { value: null };
@@ -32,7 +32,7 @@ void dobraChapa(inout vec3 n, vec3 plano) {
   vec3 a = abs(normalize(vRepN)); a *= a; a *= a; a /= a.x + a.y + a.z; const float F = 1.35; vec3 t = vec3(0.0), g = vec3(0.0); float r = 0.0;
   if (a.x > 0.06) { t = textureGrad(uChapa, vRep.zy * F, dx.zy * F, dy.zy * F).rgb; g.zy += (t.rg * 2.0 - 1.0) * a.x; r += t.b * a.x; } if (a.y > 0.06) { t = textureGrad(uChapa, vRep.zx * F + 0.37, dx.zx * F, dy.zx * F).rgb; g.zx += (t.rg * 2.0 - 1.0) * a.y; r += t.b * a.y; } if (a.z > 0.06) { t = textureGrad(uChapa, vRep.xy * F + 0.71, dx.xy * F, dy.xy * F).rgb; g.xy += (t.rg * 2.0 - 1.0) * a.z; r += t.b * a.z; }
   float k = clamp(vDano.x, 0.0, 1.0); n = normalize(mix(n, plano, smoothstep(0.10, 0.55, k) * 0.62)); n = normalize(n - normalMatrix * g * (0.85 * k + 0.10 * min(vDano.y, 1.0)));
-  float s = clamp(vDano.y * 0.85 + k * k * 0.20, 0.0, 0.92); vRisco = smoothstep(1.0 - s, 1.0 - s + 0.09, r) * step(0.004, s); vMetal = smoothstep(1.0 - s * 0.55, 1.0 - s * 0.55 + 0.10, r) * step(0.05, s);
+  float s = min(vDano.y, 0.8) * 0.62 + k * k * 0.14; vRisco = smoothstep(1.0 - s, 1.0 - s + 0.09, r) * step(0.004, s); vMetal = smoothstep(1.0 - s * 0.55, 1.0 - s * 0.55 + 0.10, r) * step(0.05, s);
 }`;
 
 /** Vidro: devolve a força da trinca no ponto, inclina a normal de cada caco e joga fora o que já caiu (arte/trinca.py faz o desenho). */
@@ -57,7 +57,7 @@ function receita(m) {
     const l = []; for (let j = 0; j < n; j++) if (j !== i && dono[j] === dono[i]) l.push([D(i, j), j]); l.sort((a, b) => a[0] - b[0]); l.length = Math.min(l.length, 9); const k = 3 / Math.max(1, l.length), v = l.map(([d, j]) => ({ j, w: k / (d * d), x: X[j * 3] - X[i * 3], y: X[j * 3 + 1] - X[i * 3 + 1], z: X[j * 3 + 2] - X[i * 3 + 2] })); viz.push(v);
     let xx = EPS, yy = EPS, zz = EPS, xy = 0, xz = 0, yz = 0; for (const { w, x, y, z } of v) { xx += w * x * x; yy += w * y * y; zz += w * z * z; xy += w * x * y; xz += w * x * z; yz += w * y * z; } const a = yy * zz - yz * yz, b = xz * yz - xy * zz, c = xy * yz - xz * yy, d = 1 / (xx * a + xy * b + xz * c); Qi.set([a * d, b * d, c * d, b * d, (xx * zz - xz * xz) * d, (xy * xz - xx * yz) * d, c * d, (xy * xz - xx * yz) * d, (xx * yy - xy * xy) * d], i * 9);
   }
-  const porPeca = []; dono.forEach((p, i) => { (porPeca[p] ||= []).push(i); }); r = { m, n, N, linhas, X, viz, Qi, porPeca, mold, caixas: m.vidros.map(q => ({ c: [q.x, q.y, q.z], h: [0.3, 0.2, 0.3] })) };
+  const roda = Array.from({ length: n }, (_, i) => { const l = []; for (let j = 0; j < n; j++) if (D(i, j) < 0.85) l.push(j); return l; }), porPeca = []; dono.forEach((p, i) => { (porPeca[p] ||= []).push(i); }); r = { m, n, N, linhas, X, viz, roda, Qi, porPeca, mold, caixas: m.vidros.map(q => ({ c: [q.x, q.y, q.z], h: [0.3, 0.2, 0.3] })) };
   for (const q of mold) q.nos = [0, 1, 2, 3].map(k => pesos(r, X[(q.i + k) * 3], X[(q.i + k) * 3 + 1], X[(q.i + k) * 3 + 2], 0)); receitas.set(m, r); return r;
 }
 const PI = new Int32Array(5), PD = new Float64Array(5);
@@ -119,6 +119,8 @@ export class Chapa {
   estrago(l) {
     const { m, d } = this, { A, B, L0, tipo } = m, n = m.n, s = this.som ||= new Float64Array(n), c = this.con ||= new Uint16Array(n); s.fill(0); c.fill(0); for (let i = 0; i < m.b; i++) { if (tipo[i] !== COMUM || m.max[i] > 0) continue; const v = Math.abs(l.L[i] / L0[i] - 1), a = A[i] / 3, b = B[i] / 3; s[a] += v; c[a]++; s[b] += v; c[b]++; }
     for (let i = 0; i < n; i++) { const o = i * 16 + 12; d[o] = c[i] ? 1 - Math.exp(-Math.max(0, s[i] / c[i] - 0.006) * 7) : 0; d[o + 1] = Math.min(1.2, l.arranha[i]); d[o + 2] = d[o + 3] = 0; }
+    const { Y, r } = this, X = r.X, u = this.foi ||= new Float64Array(n); for (let i = 0; i < n; i++) { const k = i * 3, p = m.dono[i]; u[i] = p < RODA0 && l.estado[p] === 0 ? Math.hypot(Y[k] - X[k], Y[k + 1] - X[k + 1], Y[k + 2] - X[k + 2]) : 0; }
+    for (let i = 0; i < n; i++) { let v = 0; for (const j of r.roda[i]) if (u[j] > v) v = u[j]; d[i * 16 + 14] = v < 0.015 ? 0 : Math.min(0.42, v * 1.15); }      // quanto a chapa em volta andou: o que está por dentro é desenhado mais fundo que isso
   }
   /** Moldura da janela: com a porta fechada segue o teto; aberta ou solta, vai com a porta. */
   molduras(l) {
