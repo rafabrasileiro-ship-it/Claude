@@ -2,6 +2,7 @@
 import * as THREE from './lib/three.module.min.js';
 import { malhaDe, solida } from './modelo.js';
 import { AR } from './mundo/comum.js';
+import { DOBRA, SEGUE, TRINCA, uniformes } from './mundo/chapa.js';
 
 /* O estádio foi fotografado do centro do campo (uAmb). Para o reflexo andar junto com o carro, o raio vai até a parede
    (ou o chão) e a foto é consultada na direção do ponto em que ele bateu. No mundo aberto (MUNDO) o horizonte está longe: vale a direção. */
@@ -26,31 +27,35 @@ const AR_CARRO = AR.replace('uniform vec3 uSolC, uCeuC, uLampC, uNevA, uNevB, uS
  */
 export function materialCarro(cor, opcoes = {}) {
   const m = new THREE.MeshStandardMaterial({ metalness: 1, roughness: 1, envMapIntensity: opcoes.reflexo ?? 1 }), verniz = !!opcoes.u, mundo = !!(opcoes.u && opcoes.u.mundo);
-  const u = m.userData.u = { uTime: { value: new THREE.Color(cor) }, uBrilho: { value: 1 }, uSol: { value: 1 }, uAro: { value: new THREE.Vector4(1, 1, 1, 0) }, uFriso: { value: new THREE.Vector4(1, 1, 1, 0) } };
+  const u = m.userData.u = { uTime: { value: new THREE.Color(cor) }, uBrilho: { value: 1 }, uSol: { value: 1 }, uAro: { value: new THREE.Vector4(1, 1, 1, 0) }, uFriso: { value: new THREE.Vector4(1, 1, 1, 0) }, ...uniformes() };
   if (verniz) Object.assign(u, doEstadio(opcoes.u)); if (mundo) { Object.assign(u, doMundo(opcoes.u)); m.defines.MUNDO = 1; }
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, u);
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 cor, pbr, ext; varying vec4 vCor, vPbr; varying float vVerniz; uniform vec4 uAro, uFriso; uniform vec2 uAcende;')
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 cor, pbr, ext; varying vec4 vCor, vPbr; varying float vVerniz; uniform vec4 uAro, uFriso, uLuzes; uniform vec2 uAcende;\n' + SEGUE)
+      .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nvec3 aqui = position; segueNos(aqui, objectNormal);')
       .replace('#include <begin_vertex>', `#include <begin_vertex>
-        vec4 grupo = ext.y * 255.0 > 1.5 ? uFriso : ext.y * 255.0 > 0.5 ? uAro : vec4(0.0);
-        vCor = vec4(mix(pow(cor.rgb, vec3(2.2)), grupo.rgb * (0.35 + 0.65 * max(cor.r, cor.b)), grupo.a), cor.a); vPbr = pbr; vVerniz = ext.x;${mundo ? ' if (ext.y > 0.002) vPbr.b = pbr.b * (ext.y * 255.0 > 1.5 ? uAcende.y : uAcende.x);' : ''}`);
+        transformed = aqui; vec4 grupo = ext.y * 255.0 > 1.5 ? uFriso : ext.y * 255.0 > 0.5 ? uAro : vec4(0.0);
+        vCor = vec4(mix(pow(cor.rgb, vec3(2.2)), grupo.rgb * (0.35 + 0.65 * max(cor.r, cor.b)), grupo.a), cor.a); vPbr = pbr; vVerniz = ext.x;${mundo ? ' if (ext.y > 0.002) vPbr.b = pbr.b * (ext.y * 255.0 > 1.5 ? uAcende.y * (vRep.x > 0.0 ? uLuzes.z : uLuzes.w) : uAcende.x * (vRep.x > 0.0 ? uLuzes.x : uLuzes.y));' : ''}`);
     s.fragmentShader = s.fragmentShader
-      .replace('#include <common>', `#include <common>\nvarying vec4 vCor, vPbr; varying float vVerniz; uniform vec3 uTime; uniform float uBrilho; ${verniz ? ESPELHO : 'uniform float uSol;'} ${mundo ? AR_CARRO : ''}`)
+      .replace('#include <common>', `#include <common>\nvarying vec4 vCor, vPbr; varying float vVerniz; uniform vec3 uTime; uniform float uBrilho; ${DOBRA} ${verniz ? ESPELHO : 'uniform float uSol;'} ${mundo ? AR_CARRO : ''}`)
       .replace('#include <color_fragment>', `vec3 tinta = vCor.rgb * mix(vec3(1.0), uTime, vPbr.a);
         float raso = 1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))); diffuseColor.rgb = tinta * mix(1.0, 1.16 - 0.62 * raso, vVerniz * vPbr.a);`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = max(0.05, vPbr.g);')
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vPbr.r;')
+      // batida: a chapa dobra; onde raspou sai a tinta, primeiro até o fundo cinza, depois até o metal
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+        dobraChapa(normal, normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition)))); float pintado = max(vPbr.a, step(0.6, vVerniz)), saiu = vRisco * pintado; if (vRisco > 0.0) { float m = vMetal * pintado; diffuseColor.rgb = mix(mix(diffuseColor.rgb, vec3(0.30, 0.285, 0.27), saiu * 0.9), vec3(0.52, 0.53, 0.55), m); roughnessFactor = mix(mix(roughnessFactor, 0.72, saiu), 0.42, m); metalnessFactor = mix(metalnessFactor * (1.0 - saiu), 1.0, m); roughnessFactor = mix(roughnessFactor, max(roughnessFactor, 0.42), vRisco * (1.0 - pintado)); }`)
       .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += tinta * vPbr.b * 3.2 * uBrilho;')
       .replace('#include <lights_fragment_begin>', '#include <lights_fragment_begin>\nreflectedLight.directDiffuse *= uSol; reflectedLight.directSpecular *= uSol;' + (mundo ? ' reflectedLight.indirectDiffuse *= uClaro; reflectedLight.indirectSpecular *= uClaro;' : ''))
       .replace('#include <aomap_fragment>', `float ao = vCor.a;
         reflectedLight.indirectDiffuse *= ao;
         reflectedLight.indirectSpecular *= mix(ao, 1.0, 0.25) * ao;
         reflectedLight.directDiffuse *= mix(1.0, ao, 0.45);`)
-      .replace('#include <opaque_fragment>', `${verniz ? `if (vVerniz > 0.01) {
+      .replace('#include <opaque_fragment>', `${verniz ? `float vz = vVerniz * (1.0 - saiu); if (vz > 0.01) {
           vec3 daqui = (vec4(vViewPosition, 0.0) * viewMatrix).xyz, vW = normalize(daqui), nW = inverseTransformDirection(normal, viewMatrix), rW = reflect(-vW, nW);
-          float fr = (0.045 + 0.955 * pow(1.0 - saturate(dot(nW, vW)), 5.0)) * vVerniz, tapa = smoothstep(0.05, 0.75, ao);
+          float fr = (0.045 + 0.955 * pow(1.0 - saturate(dot(nW, vW)), 5.0)) * vz, tapa = smoothstep(0.05, 0.75, ao);
           outgoingLight = outgoingLight * (1.0 - fr) + (textureCube(uAmb, noEstadio(cameraPosition - daqui, rW)).rgb * uAmbF * tapa${mundo ? ' * uClaro' : ''} + uSolC * uSol * discoSol(rW)) * fr;
-        }` : ''}${mundo ? ' { vec3 pW = cameraPosition - (vec4(vViewPosition, 0.0) * viewMatrix).xyz; vec3 nM = inverseTransformDirection(normal, viewMatrix), vM = normalize(cameraPosition - pW), rM = reflect(-vM, nM); vec3 poste = uLampC * uLampada; outgoingLight += tinta * (1.0 - metalnessFactor) * poste * (0.30 + 0.34 * nM.y) * ao + poste * (vVerniz * 0.19 + metalnessFactor * 0.55 * tinta) * (smoothstep(0.55, 0.95, rM.y) + 0.25 * max(rM.y, 0.0)) * ao; outgoingLight = comAr(outgoingLight + diffuseColor.rgb * farol(pW, nM), pW); }' : ''}
+        }` : ''}${mundo ? ' { vec3 pW = cameraPosition - (vec4(vViewPosition, 0.0) * viewMatrix).xyz; vec3 nM = inverseTransformDirection(normal, viewMatrix), vM = normalize(cameraPosition - pW), rM = reflect(-vM, nM); vec3 poste = uLampC * uLampada; outgoingLight += tinta * (1.0 - metalnessFactor) * poste * (0.30 + 0.34 * nM.y) * ao + poste * (vz * 0.19 + metalnessFactor * 0.55 * tinta) * (smoothstep(0.55, 0.95, rM.y) + 0.25 * max(rM.y, 0.0)) * ao; outgoingLight = comAr(outgoingLight + diffuseColor.rgb * farol(pW, nM), pW); }' : ''}
         #include <opaque_fragment>`);
   };
   m.customProgramCacheKey = () => mundo ? 'carro-m' : verniz ? 'carro-v' : 'carro';
@@ -60,14 +65,16 @@ export function materialCarro(cor, opcoes = {}) {
 /** Vidros e lentes: película escura por cima do interior, reflexo do estádio que cresce nas bordas e o brilho do sol. */
 export function materialVidro(opcoes = {}) {
   const mundo = !!opcoes.u.mundo, m = new THREE.ShaderMaterial({
-    uniforms: { ...doEstadio(opcoes.u), ...(mundo ? doMundo(opcoes.u) : {}), uSol: { value: 1 }, uLuz: { value: 1 }, uVe: { value: 1 } }, defines: mundo ? { MUNDO: 1 } : {}, transparent: true, depthWrite: false, premultipliedAlpha: true,
-    vertexShader: `attribute vec4 cor, pbr; varying vec3 vP, vN; varying vec4 vC;
-      void main() { vC = vec4(pow(cor.rgb, vec3(2.2)), pbr.r); vec4 p = modelMatrix * vec4(position, 1.0); vP = p.xyz; vN = mat3(modelMatrix) * normal; gl_Position = projectionMatrix * viewMatrix * p; }`,
-    fragmentShader: `varying vec3 vP, vN; varying vec4 vC; uniform float uLuz, uVe; ${ESPELHO} ${mundo ? AR_CARRO : ''}
-      void main() { vec3 v = normalize(vP - cameraPosition), n = normalize(vN), r = reflect(v, n); float f = 0.05 + 0.95 * pow(1.0 - max(0.0, -dot(v, n)), 5.0);
+    uniforms: { ...doEstadio(opcoes.u), ...(mundo ? doMundo(opcoes.u) : {}), uSol: { value: 1 }, uLuz: { value: 1 }, uVe: { value: 1 }, uLinhaV: { value: 0 }, ...uniformes() }, defines: mundo ? { MUNDO: 1 } : {}, transparent: true, depthWrite: false, premultipliedAlpha: true,
+    vertexShader: `attribute vec4 cor, pbr, vid; varying vec3 vP, vN; varying vec4 vC; uniform float uLinhaV; flat varying vec4 vPano, vBate, vMeio, vTam;
+      ${SEGUE}
+      void main() { vC = vec4(pow(cor.rgb, vec3(2.2)), pbr.r); vec3 aqui = position, nn = normal; segueNos(aqui, nn); vPano = vBate = vMeio = vTam = vec4(0.0); if (uAmassa > 0.5) { int l = int(uLinhaV + vid.x + 0.5); vPano = texelFetch(uNos, ivec2(0, l), 0); vBate = texelFetch(uNos, ivec2(1, l), 0); vMeio = texelFetch(uNos, ivec2(2, l), 0); vTam = texelFetch(uNos, ivec2(3, l), 0); }
+        vec4 p = modelMatrix * vec4(aqui, 1.0); vP = p.xyz; vN = mat3(modelMatrix) * nn; gl_Position = projectionMatrix * viewMatrix * p; }`,
+    fragmentShader: `varying vec3 vP, vN; varying vec4 vC; uniform float uLuz, uVe; ${TRINCA} ${ESPELHO} ${mundo ? AR_CARRO : ''}
+      void main() { vec3 v = normalize(vP - cameraPosition), n = normalize(vN); float tr = trinca(n); vec3 r = reflect(v, n); float f = 0.05 + 0.95 * pow(1.0 - max(0.0, -dot(v, n)), 5.0);
         vec3 c = vC.rgb * vC.a * uLuz * (1.0 - f) + ${mundo ? 'uLampC * uLampada * f * smoothstep(0.4, 0.95, r.y) * 0.5 + ' : ''}textureCube(uAmb, noEstadio(vP, r)).rgb * uAmbF * f + uSolC * uSol * discoSol(r) * f;
         ${mundo ? 'c = comAr(c, vP);' : ''}
-        gl_FragColor = vec4(c, mix(vC.a, 1.0, f));
+        gl_FragColor = vec4(c, mix(vC.a, 1.0, f)); if (tr > 0.0) gl_FragColor = mix(gl_FragColor, vec4((textureCubeLodEXT(uAmb, vec3(n.x, abs(n.y) + 0.35, n.z), 4.0).rgb * uAmbF * 0.55 + uSolC * uSol * 0.10) * uLuz + 0.02, 1.0), tr * 0.72);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
         gl_FragColor *= uVe;
@@ -126,7 +133,7 @@ export function criaCarro(modelos, id, cor, opcoes = {}) {
       eixo.position.set(s * x, y, z);
       if (s < 0) { const vira = new THREE.Group(); vira.rotation.y = Math.PI; vira.add(m); gira.add(vira); } else gira.add(m);
       eixo.add(gira); grupo.add(eixo);
-      rodas.push({ eixo, gira, r, frente: i === 0, y });
+      rodas.push({ eixo, gira, r, frente: i === 0, x: s * x, y, z });
     }
   });
   return {

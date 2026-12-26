@@ -6,19 +6,14 @@ const leves = new WeakMap(), vazia = new THREE.BufferGeometry();
 
 /** Guarda uma versão da peça com poucos triângulos, só para a sombra: junta os vértices do mesmo cubinho (grao, em metros). */
 export function alivia(geo, esc = 1, grao = 0.06) {
-  if (leves.has(geo)) return; const p = geo.attributes.position, a = p.array, n = p.count, s = p.itemSize, k = esc / (p.normalized ? 32767 : 1) / grao, dono = new Map(), novo = new Uint32Array(n), I = geo.index ? geo.index.array : null, m = I ? I.length : n, ja = new Set(), idx = [];
-  for (let i = 0; i < n; i++) { const c = ((Math.round(a[i * s] * k) + 512) * 1024 + Math.round(a[i * s + 1] * k) + 512) * 1024 + Math.round(a[i * s + 2] * k) + 512, q = dono.get(c); if (q === undefined) { dono.set(c, i); novo[i] = i; } else novo[i] = q; }
+  if (leves.has(geo)) return; const p = geo.attributes.position, E = geo.attributes.ext, a = p.array, n = p.count, s = p.itemSize, k = esc / (p.normalized ? 32767 : 1) / grao, dono = new Map(), novo = new Uint32Array(n), I = geo.index ? geo.index.array : null, m = I ? I.length : n, ja = new Set(), idx = [];
+  for (let i = 0; i < n; i++) { const c = ((Math.round(a[i * s] * k) + 512) * 1024 + Math.round(a[i * s + 1] * k) + 512) * 1024 + Math.round(a[i * s + 2] * k) + 512 + (E ? E.array[i * E.itemSize + 2] * 1073741824 : 0), q = dono.get(c); if (q === undefined) { dono.set(c, i); novo[i] = i; } else novo[i] = q; }
   for (let i = 0; i < m; i += 3) {
     const x = novo[I ? I[i] : i], y = novo[I ? I[i + 1] : i + 1], z = novo[I ? I[i + 2] : i + 2]; if (x === y || y === z || x === z) continue;
     const e = Math.min(x, y, z), g = Math.max(x, y, z), c = (e * 131072 + (x + y + z - e - g)) * 131072 + g; if (ja.has(c)) continue; ja.add(c); idx.push(x, y, z);
   }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', p); g.setIndex(idx); if (!geo.boundingSphere) geo.computeBoundingSphere(); g.boundingSphere = geo.boundingSphere; leves.set(geo, g); geo.addEventListener('dispose', () => g.dispose());
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', p); for (const q of ['osso', 'peso']) if (geo.attributes[q]) g.setAttribute(q, geo.attributes[q]); g.setIndex(idx); if (!geo.boundingSphere) geo.computeBoundingSphere(); g.boundingSphere = geo.boundingSphere; leves.set(geo, g); geo.addEventListener('dispose', () => g.dispose());
 }
-
-/** A malha `para` usa os mesmos triângulos de `de`, mas com vértices próprios (a lataria amassada): a versão leve dela também acompanha o amassado. */
-export function herda(de, para) { const l = leves.get(de); if (!l) return; const g = new THREE.BufferGeometry(); g.setAttribute('position', para.attributes.position); g.setIndex(l.index); g.boundingSphere = l.boundingSphere; leves.set(para, g); }
-/** Desfaz o herda. */
-export function deserda(para) { const g = leves.get(para); if (!g) return; leves.delete(para); g.setIndex(null); g.deleteAttribute('position'); g.dispose(); }
 
 /** Trecho do material do chão: quanto de sol passa no ponto p (1 = sem sombra). Some aos poucos na borda da imagem. */
 export const LE_SOMBRA = `uniform sampler2D uSombra; uniform vec4 uSombraM;
