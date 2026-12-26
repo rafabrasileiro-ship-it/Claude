@@ -8,7 +8,7 @@ Dois jogos em um, em 3D, para Android e para o navegador.
 
 ![Corrida pela costa no mundo aberto](fotos/mundo.jpg)
 
-**[Mundo aberto](#mundo-aberto).** Dirija carros da máfia dos anos 1930 e 1950 por uma ilha italiana, com volante, acelerador e freio na tela.
+**[Mundo aberto](#mundo-aberto).** Dirija carros da máfia dos anos 1930 e 1950 por uma ilha italiana, com volante, acelerador e freio na tela e uma [lataria que amassa de verdade](#batidas).
 
 O nome vem do autobol, futebol com carros de verdade que [clubes cariocas jogaram nos anos 1970](https://www.gazetasp.com.br/gazeta-mais/clubes-cariocas-ja-disputaram-futebol-de-carros-nos-anos-1970/).
 
@@ -113,7 +113,26 @@ Na tela inicial, toque em **Mundo aberto**, escolha o carro, a cor e a hora do d
 - **Quanto mais longe o dedo vai, mais o volante vira.** ACELERAR e FREAR também aceitam escorregar o dedo de um para o outro.
 - **Olhar em volta:** arraste o dedo no meio da tela.
 - **Canhoto:** em **Opções**, "Analógico: Na direita" troca os lados.
-- **Batidas** amassam a lataria no lugar em que o carro encostou. A oficina de Fastello conserta de graça.
+
+### Batidas
+
+![O Contrabando depois de bater de frente: capô dobrado, para-lamas rasgados, vidro trincado e radiador soltando vapor](fotos/batida.jpg)
+
+Não há desenho pronto de carro batido. Cada carro é uma estrutura de nós e vigas, a mesma ideia do [BeamNG.drive](https://documentation.beamng.com/modding/vehicle/intro_jbeam/): de 133 a 158 pontos com peso, ligados por mais de mil vigas, calculados 1.920 vezes por segundo durante a pancada. A viga que passa do limite entorta e fica torta. A que passa muito arrebenta. Por isso o estrago depende de onde, de que lado e com que velocidade você bate.
+
+- **Lataria:** dobra onde bateu e do jeito que bateu. Poste faz um vinco, muro achata, pancada de lado afunda a porta.
+- **Capô, porta-malas, portas e para-choques:** abrem, ficam pendurados ou caem, e continuam na rua.
+- **Rodas:** entortam e o carro puxa para o lado, furam ou são arrancadas.
+- **Radiador:** quando fura, solta vapor e o motor vai perdendo força.
+- **Vidros e faróis:** o vidro trinca e depois estilhaça. O farol quebrado apaga.
+
+| | |
+|---|---|
+| ![Bandito e Padrino depois de baterem de frente](fotos/batida_carros.jpg) **Carro contra carro.** Os dois amassam, e o mais pesado empurra o outro. | ![Padrino depois de bater num muro](fotos/batida_muro.jpg) **Carro contra muro.** O para-choque entorta e o para-brisa vai embora. |
+
+Se o carro ficar preso, aparece **Chamar o guincho**: ele volta para a estrada com rodas novas, mas amassado. A oficina de Fastello conserta tudo de graça.
+
+No futebol os carros também amassam e se sujam durante a partida, sem perder desempenho, e entram novos na seguinte.
 
 ### Os carros da máfia
 
@@ -174,8 +193,9 @@ Versões novas instalam por cima da antiga, sem perder a copa, as moedas, as pe�
 - O jogo é uma página web (`src/main/assets`), em JavaScript puro com [Three.js](https://threejs.org). O aplicativo Android só abre essa página em tela cheia.
 - `js/sim.js` e `js/ia.js` são a física, as regras e os adversários. Não dependem de tela, então rodam também no Node.
 - `js/ritmo.js` mede cada quadro e decide a qualidade da imagem. `js/oficina.js` e `js/vitrine.js` são a oficina e a troca do motor.
-- `js/mundo/` é o mundo aberto: `dirige.js` é a física do carro (molas, pneus, câmbio, batidas), `rotas.js` acha os caminhos e dirige os outros carros, `trabalhos.js` são as regras dos doze trabalhos. Também rodam no Node.
-- `arte/mundo/` gera a ilha inteira: relevo, estradas, cidades, vegetação, luz e mapa.
+- `js/mundo/` é o mundo aberto: `dirige.js` é a física do carro (molas, pneus, câmbio), `rotas.js` acha os caminhos e dirige os outros carros, `trabalhos.js` são as regras dos doze trabalhos. Também rodam no Node.
+- A deformação fica em `js/mundo/`: `esqueletos.js` diz onde vão os nós de cada carro, `molde.js` monta as vigas, `lataria.js` calcula a pancada e `chapa.js` desenha a chapa torta na placa de vídeo. A dos carros do futebol, mais simples, fica em `js/amassa.js` e `js/lata3d.js`.
+- `arte/mundo/` gera a ilha inteira: relevo, estradas, cidades, vegetação, pedras, luz e mapa.
 - Carros, motores, peças, goleiros e estádios são modelados por programa no Blender, e os sons são gravações reais. Tudo isso é gerado pelos arquivos de `arte/`.
 
 Para abrir no computador, sirva a pasta e entre em `http://localhost:8000`:

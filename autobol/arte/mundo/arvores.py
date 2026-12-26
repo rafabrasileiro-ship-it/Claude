@@ -623,7 +623,7 @@ def junta():
 if __name__ == '__main__':
     f = sys.argv[1]
     if f == 'baixa':
-        baixa(['island_tree_02', 'tree_small_02', 'searsia_lucida', 'pine_sapling_small', 'grass_medium_01', 'grass_medium_02', 'shrub_04'])
+        baixa(['island_tree_02', 'tree_small_02', 'searsia_lucida', 'pine_sapling_small', 'grass_medium_01', 'grass_medium_02', 'shrub_01', 'shrub_03', 'shrub_04', 'dandelion_01', 'weed_plant_02'])
     elif f == 'junta':
         junta()
     else:
