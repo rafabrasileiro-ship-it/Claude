@@ -40,7 +40,8 @@ void dobraChapa(inout vec3 n, vec3 plano) {
   vec3 a = abs(normalize(vRepN)); a *= a; a *= a; a /= a.x + a.y + a.z; const float F = 1.35; vec3 t = vec3(0.0), g = vec3(0.0); float r = 0.0;
   if (a.x > 0.06) { t = textureGrad(uChapa, vRep.zy * F, dx.zy * F, dy.zy * F).rgb; g.zy += (t.rg * 2.0 - 1.0) * a.x; r += t.b * a.x; } if (a.y > 0.06) { t = textureGrad(uChapa, vRep.zx * F + 0.37, dx.zx * F, dy.zx * F).rgb; g.zx += (t.rg * 2.0 - 1.0) * a.y; r += t.b * a.y; } if (a.z > 0.06) { t = textureGrad(uChapa, vRep.xy * F + 0.71, dx.xy * F, dy.xy * F).rgb; g.xy += (t.rg * 2.0 - 1.0) * a.z; r += t.b * a.z; }
   float k = clamp(vDano.x, 0.0, 1.0); n = normalize(mix(n, plano, smoothstep(0.10, 0.55, k) * 0.62)); n = normalize(n - normalMatrix * g * (0.85 * k + 0.10 * min(vDano.y, 1.0)));
-  float s = min(vDano.y, 0.8) * 0.62 + k * k * 0.14; vRisco = smoothstep(1.0 - s, 1.0 - s + 0.09, r) * step(0.004, s); vMetal = smoothstep(1.0 - s * 0.55, 1.0 - s * 0.55 + 0.10, r) * step(0.05, s);
+  float s = min(vDano.y, 0.8) * 0.62 + k * k * 0.14, longe = smoothstep(4.0, 26.0, max(length(dx), length(dy)) * F * 512.0), m = s * 0.55;      // de longe os riscos somem num pixel: fica a parte da tinta que saiu
+  vRisco = mix(smoothstep(1.0 - s, 1.0 - s + 0.12, r) * step(0.004, s), s * 0.8, longe); vMetal = mix(smoothstep(1.0 - m, 1.0 - m + 0.14, r) * step(0.05, s), m * 0.7, longe);
 }`;
 
 /** Vidro: devolve a força da trinca no ponto, inclina a normal de cada caco e joga fora o que já caiu (arte/trinca.py faz o desenho). */

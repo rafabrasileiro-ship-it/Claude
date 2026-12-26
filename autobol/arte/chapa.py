@@ -32,6 +32,8 @@ for k in range(150):
     y0, x0, c = sorte.integers(0, N), sorte.integers(0, N), int(sorte.uniform(40, 380)); larg, forca, cai = sorte.uniform(.4, 2.0), sorte.uniform(.35, 1), sorte.uniform(-.05, .05); xs = np.arange(c); perfil = forca * np.minimum(1, np.minimum(xs, c - xs) / 24.)
     for d in range(-4, 5):
         y = (y0 + d + np.round(xs * cai).astype(int)) % N; x = (x0 + xs) % N; risco[y, x] = np.maximum(risco[y, x], perfil * np.exp(-(d / larg) ** 2))
-lasca = sum(f * ruido(u, v, p, q, 60 + k) for k, (p, q, f) in enumerate(((6, 12, 1.0), (13, 26, .7), (29, 58, .5), (61, 122, .35))))
-campo = lasca * .8 + risco * 1.15; ordem = np.argsort(np.argsort(campo.ravel())).reshape(N, N) / (N * N - 1.)      # valores espalhados por igual de 0 a 1: o jogo escolhe a fração que sai
+v1 = v + ruido(u, v, 2, 3, 57) * .035                     # arranhões compridos e finos, do palmo ao milímetro, quase deitados; as lascas só mordem as beiras
+raspa = sum(f * ruido(u + .4 * k, v1, p, q, 60 + k) for k, (p, q, f) in enumerate(((2, 9, .75), (3, 21, 1.0), (6, 44, .85), (13, 90, .60), (29, 150, .40))))
+lasca = ruido(u, v, 23, 31, 71) * .45 + ruido(u, v, 57, 71, 72) * .35
+campo = raspa + lasca * .8 + risco * .8; ordem = np.argsort(np.argsort(campo.ravel())).reshape(N, N) / (N * N - 1.)      # valores espalhados por igual de 0 a 1: o jogo escolhe a fração que sai
 img = np.stack([gx * .5 + .5, gy * .5 + .5, ordem], 2); Image.fromarray((np.clip(img, 0, 1) * 255 + .5).astype('u1')).save(SAIDA, quality=88, subsampling=0); print(SAIDA, os.path.getsize(SAIDA) // 1024, 'KB')
