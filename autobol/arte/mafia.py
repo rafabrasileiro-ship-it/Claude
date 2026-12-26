@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 # Os carros da máfia do mundo aberto: três dos anos 1930 (Padrino, Bandito, Contrabando) e três dos anos 1950 (Capo, Diva, Palermo).
 # São desenhos próprios, com as formas da época, sem copiar marca nenhuma. Mesmas coordenadas e ferramentas de carros.py.
+#   GENTE=<corpos .blend, ver corpos.py>
 #   python arte/mafia.py [carro ...]     grava modelos/mafia_<carro>.json (perto) e modelos/mafia.json (todos, para o trânsito)
 from carros import *  # noqa
 import carros
 from kit import _mat, _p
 from kit_carro import _dentro
+from gente_carro import pessoa
 from mafia_motor import acumulador, caixote, carga, chassi, cofre, estojo, frente
 
 material('esmalte', '#08090b', 0.10, 0.30, 0, 0, 1)            # preto brilhante dos para-lamas
@@ -16,7 +18,13 @@ material('couro', '#5b2e1a', 0.0, 0.58)
 material('couro_claro', '#d9c7a4', 0.0, 0.6)
 material('couro_verm', '#8e1b1b', 0.0, 0.5, 0, 0, .3)
 material('marfim', '#e8dcbc', 0.0, 0.35, 0, 0, .5)
-material('pele', '#c68a63', 0.0, 0.7)
+material('pele', '#bd8763', 0.0, 0.62)
+material('labio', '#9a5546', 0.0, 0.55)
+material('olho', '#d6d1c7', 0.0, 0.3)
+material('iris', '#2c1d12', 0.0, 0.2)
+material('pelo', '#1c1411', 0.0, 0.6)
+material('casaco', '#22304a', 0.0, 0.85)
+material('luva_c', '#5b2e1a', 0.0, 0.6)
 material('terno', '#1b1d25', 0.0, 0.88)
 material('terno_claro', '#6b6455', 0.0, 0.88)
 material('camisa', '#e8e6df', 0.0, 0.8)
@@ -170,25 +178,9 @@ def painel_ep(y, z, larg, D, x=.36, mat='verniz_madeira'):
     return o
 
 
-def mafioso(x, y, z, D, mao=(.13, .47, .40), claro=False, chapeu=True, dirige=True, e=1.0):
-    """Homem de terno e chapéu; y é a altura do assento, z o fundo do quadril."""
-    te, ch = ('terno_claro', 'chapeu_claro') if claro else ('terno', 'chapeu'); P = lambda a, b, c: (x + a * e, y + b * e, z + c * e); n = 12 if D else 7; o = []; t = [(.13, .0, .04), (.165, .16, .02), (.195, .34, -.01), (.19, .43, -.03), (.10, .505, -.045), (.055, .53, -.045)]; v, f = [], []
-    for r, h, dz in t:
-        for i in range(n):
-            a = 2 * PI * i / n; v.append(P(math.cos(a) * r, h, dz + math.sin(a) * r * .60))
-    for j in range(len(t) - 1):
-        f += [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for i in range(n)]
-    f += [tuple(range(n)), tuple(range((len(t) - 1) * n, len(t) * n))]; o.append(suaviza(malha(v, f, te), 70)); G = lambda per, mat, k, dy=0, sz=1.16: move(amplia(giro(per, 'y', (0, 0, 0), mat, k, tampa=False), (e, e, sz * e)), *P(0, dy, -.035))
-    o += [G([(.052, .50), (.050, .58), (.072, .60), (.088, .645), (.092, .70), (.090, .76), (.070, .80), (.004, .82)], 'pele', 14 if D else 8)]
-    if D:                                                               # gola, gravata, nariz, orelhas, óculos escuros
-        o += [G([(.068, .495), (.062, .55), (.054, .555)], 'camisa', 12), caixa(*P(0, .40, .092), .035 * e, .20 * e, .012, 'fita', .004, 1, inclina=-.045), caixa(*P(0, .675, .075), .026 * e, .05 * e, .035 * e, 'pele', .010, 2, afina=(.6, .5)), caixa(*P(0, .702, .066), .135 * e, .032 * e, .02 * e, 'preto', .008, 1)] + [caixa(*P(s * .094, .685, -.035), .018 * e, .05 * e, .03 * e, 'pele', .008, 1) for s in (1, -1)]
-    if chapeu:
-        c = [G([(.160, .752), (.166, .748), (.150, .738), (.095, .745), (.093, .75)], ch, 24 if D else 12), G([(.096, .742), (.097, .775)], 'fita', 18 if D else 10), G([(.096, .775), (.090, .835), (.074, .858), (.045, .850), (.004, .838)], ch, 18 if D else 10)]; o += gira(c, 'x', .10, P(0, .75, -.03))
-    for s in (1, -1):
-        m = (mao[0] * s, mao[1], mao[2]) if dirige else (s * .12, .08, .30); ps = [P(s * .185, .42, -.02), P(s * .255, .24, .12), P(*m)]; o += [tubo(ps, .046 * e, te, 7 if D else 5), cilindro(ps[2], .036 * e, .07 * e, 'z', 'pele', 7 if D else 5, b=.010 * e if D else 0)]
-        if D:
-            o += [tubo([P(s * .09, .04, .06), P(s * .11, .09, .42), P(s * .10, -.22, .62)], .066 * e, te, 7)]
-    return o
+def mafioso(x, y, z, D, volante=None, claro=False, e=1.0, tipo=None, deita=12):
+    """Quem está no carro (gente_carro.py). y, z = assento e fundo do quadril; volante = (y, z, raio, inclinação) no carro; sem ele é passageiro."""
+    v = volante and (0, volante[0] - y, volante[1] - z, volante[2], volante[3]); return [move(o, x, y, z) for o in pessoa(tipo or ('claro' if claro else 'escuro'), D, 1.57 * e, v, 0 if v else 14, deita).obs]
 
 
 def placa_it(bvh, y, larg, alt, t, D, frente=False, z=3.0):
@@ -262,7 +254,7 @@ def padrino(c):
     T = [(.70, [(.655, 1.10), (.65, 1.155), (.63, 1.17), (.59, 1.178), (.30, 1.188), (0, 1.19)]), (.60, t(.692, .665, 1.755)), (.545, t(.70, .675, 1.775)), (-.10, t(.725, .695, 1.80)), (-.17, t(.727, .697, 1.80)), (-.80, t(.72, .69, 1.80)), (-.87, t(.718, .688, 1.80)), (-1.38, t(.70, .67, 1.79)), (-1.62, t(.685, .652, 1.775)), (-1.86, t(.645, .605, 1.735)), (-1.985, t(.59, .54, 1.655))]
     v, b = cabine_ep(T, {(0, 3), (0, 4), (2, 1), (4, 1), (6, 1)}, D, ('esmalte', 'vidro', 'lona', 'pintura'), lambda i, j: 2 if j >= 3 and i >= 2 else 3 if j == 0 else 0, {1: .7, 2: .55, 3: .30}, {0: .4, 1: .6, 10: .35}); c.vidro.append(v); c += b; cab = arvore(b[0])
     q = arredonda([(-.26, 1.30), (.26, 1.30), (.24, 1.50), (-.24, 1.50)], .06, 4); c += [adesivo(cab, q, [tuple(range(len(q)))], (0, 0, -3.0), *TRAS, 'vidro_esc', .006, .06), *vinco(cab, q, (0, 0, -3.2), *TRAS, .016, 'cromo', .008, fecha=True)]
-    c.fixo += sofa(.52, .28, 1.12, D) + sofa(.52, -.95, 1.14, D) + painel_ep(1.03, .50, 1.18, D, .30) + volante_ep(.32, 1.08, .16, D, .205, .62) + mafioso(.32, .76, -.10, D, (.13, .30, .27)) + (mafioso(-.30, .76, -.10, D, dirige=False, claro=True) if D else [])
+    c.fixo += sofa(.52, .28, 1.12, D) + sofa(.52, -.95, 1.14, D) + painel_ep(1.03, .50, 1.18, D, .30) + volante_ep(.32, 1.08, .16, D, .205, .62) + mafioso(.32, .745, -.17, D, (1.08, .16, .205, .62)) + (mafioso(-.30, .745, -.17, D, claro=True) if D else [])
     # tejadilho: quebra-sol, calha e friso dourado da cintura
     c += [folha(arredonda([(-.655, .60), (.655, .60), (.62, .76), (-.62, .76)], .05, 3), 'y', 1.650, 1.668, 'esmalte', .006, D)]
     if D:
@@ -331,7 +323,7 @@ def bandito(c):
     T = [(.74, [(.615, 1.085), (.61, 1.13), (.59, 1.145), (.55, 1.152), (.28, 1.165), (0, 1.17)]), (.50, t(.665, .615, 1.590)), (.43, t(.675, .625, 1.615)), (-.40, t(.715, .660, 1.645)), (-.47, t(.717, .661, 1.644)), (-.80, t(.708, .648, 1.625)), (-.93, [(.698, 1.085), (.688, 1.14), (.632, 1.425), (.575, 1.525), (.32, 1.58), (0, 1.592)]), (-1.12, [(.675, 1.07), (.662, 1.115), (.59, 1.325), (.53, 1.42), (.30, 1.475), (0, 1.487)]), (-1.30, [(.645, 1.04), (.63, 1.075), (.54, 1.195), (.475, 1.265), (.27, 1.312), (0, 1.322)]), (-1.46, [(.61, .995), (.59, 1.02), (.50, 1.085), (.425, 1.12), (.24, 1.148), (0, 1.155)])]
     v, b = cabine_ep(T, {(0, 3), (0, 4), (2, 1), (4, 1)}, D, ('pintura', 'vidro', 'lona'), lambda i, j: 2 if j == 4 and 2 <= i <= 4 else 0, {1: .6, 2: .45, 3: .25}, {0: .4, 1: .5, 9: .3}); c.vidro.append(v); c += b; cab = arvore(b[0])
     q = arredonda([(-.27, 1.31), (.27, 1.31), (.235, 1.46), (-.235, 1.46)], .055, 4); c += [adesivo(cab, q, [tuple(range(len(q)))], (0, 0, -3.0), *TRAS, 'vidro_esc', .006, .06), *vinco(cab, q, (0, 0, -3.2), *TRAS, .014, 'cromo', .008, fecha=True)]
-    c.fixo += sofa(.50, .22, 1.08, D, 'couro') + painel_ep(1.02, .46, 1.14, D, .30) + volante_ep(.31, 1.06, .12, D, .195, .62) + mafioso(.31, .74, -.16, D, (.13, .30, .27), claro=True)
+    c.fixo += sofa(.50, .22, 1.08, D, 'couro') + painel_ep(1.02, .46, 1.14, D, .30) + volante_ep(.31, 1.06, .12, D, .195, .62) + mafioso(.31, .665, -.21, D, (1.06, .12, .195, .62), claro=True, e=.97, deita=15)
     if D:
         c += dois(vinco(bvh, [(-.62, 1.03), (.4, 1.03), (1.1, 1.00), (1.75, .93)], (0, 0, 0), *LADO, .010, 'creme', .004)) + dois(vinco(bvh, [(-1.92, .93), (-.92, .955), (-.62, 1.03)], (0, 0, 0), *LADO, .010, 'creme', .004))
         c += dois(macaneta(lateral(bvh, .96, -.36) - .004, .96, -.36, D, .11)) + dois([cilindro((lateral(bvh, y, .51) + .008, y, .51), .011, .07, 'y', 'cromo', 8) for y in (.62, .97)])
@@ -390,7 +382,7 @@ def contrabando(c):
     T = [(.78, [(.68, 1.15), (.675, 1.20), (.655, 1.217), (.61, 1.226), (.30, 1.24), (0, 1.245)]), (.63, t(.725, .675, 1.86)), (.565, t(.735, .685, 1.885)), (-.22, t(.742, .695, 1.90)), (-.30, t(.741, .693, 1.895)), (-.42, t(.73, .675, 1.865)), (-.475, [(.71, 1.16), (.70, 1.22), (.65, 1.60), (.60, 1.70), (.33, 1.745), (0, 1.755)])]
     v, b = cabine_ep(T, {(0, 3), (0, 4), (2, 1)}, D, ('pintura', 'vidro', 'esmalte'), lambda i, j: 2 if j >= 3 and i >= 1 else 0, {1: .6, 2: .45, 3: .25}, {0: .4, 1: .5, 6: .5}); c.vidro.append(v); c += b; cab = arvore(b[0])
     q = arredonda([(-.36, 1.33), (.36, 1.33), (.36, 1.58), (-.36, 1.58)], .05, 3); c += [adesivo(cab, q, [tuple(range(len(q)))], (0, 0, -2.0), *TRAS, 'vidro_esc', .006, .08)]
-    c.fixo += sofa(.60, .26, 1.18, D, 'couro', .50, .46) + painel_ep(1.10, .52, 1.24, D, .33) + volante_ep(.34, 1.17, .16, D, .215, .75) + mafioso(.34, .84, -.10, D, (.14, .30, .27), claro=True)
+    c.fixo += sofa(.60, .26, 1.18, D, 'couro', .50, .46) + painel_ep(1.10, .52, 1.24, D, .33) + volante_ep(.34, 1.17, .16, D, .215, .75) + mafioso(.34, .84, -.17, D, (1.17, .16, .215, .75), claro=True)
     if D:
         c += dois(macaneta(lateral(bvh, 1.04, -.17) - .004, 1.04, -.17, D, .11)) + dois([cilindro((lateral(bvh, y, .615) + .008, y, .615), .012, .08, 'y', 'cromo', 8) for y in (.70, 1.05)])
         for s, u in ((1, (0, 0, -1)), (-1, (0, 0, 1))):
@@ -444,7 +436,7 @@ def capo(c):
     t = lambda b, w, y: [(b, .945), (b - .008, .99), (w, y - .155), (w - .06, y - .055), (w * .50, y - .010), (0, y)]
     T = [(1.18, [(.70, .955), (.69, .985), (.665, 1.0), (.60, 1.012), (.30, 1.030), (0, 1.035)]), (.66, t(.835, .700, 1.475)), (.56, t(.845, .712, 1.505)), (-.18, t(.855, .725, 1.535)), (-.25, t(.855, .725, 1.535)), (-.92, t(.845, .708, 1.510)), (-1.02, t(.838, .696, 1.485)), (-1.52, [(.74, .965), (.725, .995), (.69, 1.010), (.61, 1.022), (.30, 1.036), (0, 1.04)])]
     v, b = cabine_ep(T, {(0, 1), (0, 2), (0, 3), (0, 4), (2, 1), (4, 1), (6, 1), (6, 2), (6, 3), (6, 4)}, D, ('pintura', 'vidro', 'creme'), lambda i, j: 2 if j >= 2 else 0, {1: .6, 2: .35, 3: .3}, {0: .4, 1: .5, 6: .5, 7: .4}, .010, 'cromo'); c.vidro.append(v); c += b
-    c.fixo += sofa(.46, .46, 1.40, D, 'couro_claro', .46, .50) + sofa(.46, -.60, 1.38, D, 'couro_claro', .46, .50) + painel_ep(.93, .78, 1.44, D, .38, 'pintura') + volante_ep(.38, .95, .40, D, .20, .50, 'marfim') + mafioso(.38, .62, .08, D, (.13, .34, .31), e=.94) + (mafioso(-.38, .62, .08, D, dirige=False, claro=True, e=.94) if D else [])
+    c.fixo += sofa(.46, .46, 1.40, D, 'couro_claro', .46, .50) + sofa(.46, -.60, 1.38, D, 'couro_claro', .46, .50) + painel_ep(.93, .78, 1.44, D, .38, 'pintura') + volante_ep(.38, .95, .40, D, .20, .50, 'marfim') + mafioso(.38, .565, .03, D, (.95, .40, .20, .50), e=.94, deita=16) + (mafioso(-.38, .565, .03, D, claro=True, e=.94, deita=17) if D else [])
     caixas_de_roda(corpo, rod, .055, .05, n=44 if D else 24); c += cordao(corpo, .010, 'cromo', {'vao'}, 6 if D else 3, .05 if D else .16, 1, .5)
     # frisos: lança cromada na lateral, saia creme entre os frisos, soleira
     faixa = [(-2.44, .80), (-1.2, .775), (.55, .745), (.95, .655), (1.55, .640), (2.60, .665)]; c += dois(vinco(bvh, faixa, (0, 0, 0), *LADO, .030 if D else .034, 'cromo', .009, .05 if D else .22)) + dois(vinco(bvh, [(-1.18, .425), (.98, .425)], (0, 0, 0), *LADO, .040, 'cromo', .006, .08 if D else .3))
@@ -492,7 +484,7 @@ def diva(c):
     boca = arredonda([(-.565, .42), (.565, .42), (.60, -.20), (.545, -.66), (-.545, -.66), (-.60, -.20)], [.10, .10, .20, .16, .16, .20], 5 if D else 3); cava(corpo, boca, 'y', .32, 1.6, 'couro_claro'); c += cordao(corpo, .014, 'couro_verm', {'couro_claro'}, 6 if D else 4, .04 if D else .12, 1, .8)
     for s in (1, -1):
         c.fixo += banco(s * .28, .34, -.30, D, .84, 'couro_claro')
-    c.fixo += [caixa(0, .72, .40, 1.12, .17, .14, 'pintura', .04 if D else .02, 2 if D else 1, afina=(.98, .7), inclina=.02)] + volante_ep(.28, .82, .10, D, .185, .42, 'verniz_madeira') + mafioso(.28, .50, -.36, D, (.12, .33, .30), chapeu=False, e=.94) + lenco(.28, .50, -.36, D, .94)
+    c.fixo += [caixa(0, .72, .40, 1.12, .17, .14, 'pintura', .04 if D else .02, 2 if D else 1, afina=(.98, .7), inclina=.02)] + volante_ep(.28, .82, .10, D, .185, .42, 'verniz_madeira') + mafioso(.28, .47, -.42, D, (.82, .10, .185, .42), e=.92, tipo='diva', deita=17)
     if D:
         for dx, r in ((0, .05), (-.115, .034), (.115, .034)):
             c += [cilindro((.28 + dx, .735, .325), r, .014, 'z', 'cromo', 18), cilindro((.28 + dx, .735, .316), r * .84, .004, 'z', 'marfim', 18)]
@@ -527,12 +519,6 @@ def diva(c):
             c += dois(move(freio(.195, wd, D, 'ferro'), x, y, z))
 
 
-def lenco(x, y, z, D, e=1.0):
-    """Lenço de seda na cabeça, esvoaçando para trás."""
-    G = lambda per, k, dy=0, sz=1.16, mat='seda': move(amplia(giro(per, 'y', (0, 0, 0), mat, k, tampa=False), (e, e, sz * e)), x, y + dy * e, z - .035 * e); P = lambda a, b, d: (x + a * e, y + b * e, z + d * e)
-    return [G([(.098, .725), (.104, .755), (.098, .805), (.066, .845), (.004, .855)], 16 if D else 9, mat='seda'), G([(.075, .52), (.088, .55), (.070, .585), (.062, .60)], 14 if D else 8, mat='seda_verm'), suaviza(malha([P(-.05, .62, -.12), P(.05, .62, -.12), P(.08, .60, -.26), P(-.06, .58, -.26), P(.05, .565, -.42), P(-.09, .60, -.42), P(-.05, .625, -.13), P(.05, .625, -.13), P(.08, .605, -.26), P(-.06, .585, -.26), P(.05, .57, -.42), P(-.09, .605, -.42)], [(3, 2, 1, 0), (5, 4, 2, 3), (6, 7, 8, 9), (9, 8, 10, 11)], 'seda_verm'), 70)]
-
-
 # ============================================================== 6. PALERMO, 1957: o carrinho da família
 def palermo(c):
     D = c.det; zs = [-1.60, -1.54, -1.30, -.95, -.5, 0, .45, .75, 1.02, 1.28, 1.46, 1.53]; yb = [(-1.60, .36), (-1.3, .25), (1.3, .24), (1.53, .34)]
@@ -545,7 +531,7 @@ def palermo(c):
     t = lambda b, w, y: [(b, .865), (b - .008, .905), (w, y - .155), (w - .055, y - .058), (w * .52, y - .012), (0, y)]
     T = [(.80, [(.56, .865), (.555, .895), (.535, .908), (.495, .917), (.25, .930), (0, .934)]), (.40, t(.625, .545, 1.325)), (.33, t(.632, .553, 1.350)), (-.40, t(.640, .565, 1.390)), (-.47, t(.640, .565, 1.388)), (-.78, t(.630, .548, 1.355)), (-.90, [(.620, .87), (.608, .91), (.540, 1.155), (.485, 1.25), (.28, 1.298), (0, 1.308)]), (-1.24, [(.565, .885), (.548, .915), (.488, .985), (.43, 1.02), (.24, 1.045), (0, 1.052)]), (-1.42, [(.50, .86), (.48, .88), (.40, .905), (.34, .918), (.19, .93), (0, .934)])]
     v, b = cabine_ep(T, {(0, 1), (0, 3), (0, 4), (2, 1), (4, 1), (6, 3), (6, 4)}, D, ('pintura', 'vidro', 'lona'), lambda i, j: 2 if j == 4 and 2 <= i <= 4 else 0, {1: .5, 2: .3, 3: .25}, {0: .4, 1: .45, 8: .3}, .009, 'vedacao'); c.vidro.append(v); c += b
-    c.fixo += [x for s in (1, -1) for x in banco(s * .27, .38, -.02, D, .80, 'couro_verm')] + sofa(.36, -.42, .98, D, 'couro_verm', .40, .34) + painel_ep(.84, .52, 1.02, D, .27, 'pintura') + volante_ep(.27, .88, .24, D, .17, .60, 'marfim') + mafioso(.27, .54, -.12, D, (.11, .32, .31), claro=True, e=.88)
+    c.fixo += [x for s in (1, -1) for x in banco(s * .27, .38, -.02, D, .80, 'couro_verm')] + sofa(.36, -.42, .98, D, 'couro_verm', .40, .34) + painel_ep(.84, .52, 1.02, D, .27, 'pintura') + volante_ep(.27, .88, .24, D, .17, .60, 'marfim') + mafioso(.27, .535, -.17, D, (.88, .24, .17, .60), claro=True, e=.89, deita=13)
     # bagageiro com malas
     y0 = 1.415
     for s in (1, -1):

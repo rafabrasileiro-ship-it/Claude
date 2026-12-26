@@ -2,6 +2,7 @@
 #   carros.json          os seis carros da partida (leves)
 #   garagem_<id>.json    cada carro com todos os detalhes, para a garagem e a oficina: capô solto, cofre do motor, interior
 #
+#   GENTE=<corpos .blend, ver corpos.py>
 #   python arte/carros.py [id do carro ...]      sem nomes, faz todos
 #
 # Cada vértice traz cor, metal, rugosidade, brilho, pintura do time e verniz: o carro sai em duas chamadas de desenho (lataria e vidros).
@@ -141,7 +142,7 @@ def flecha(c):
 
     # cabine
     cava(corpo, arredonda([(-.40, .92), (.40, .92), (.43, -.42), (-.43, -.42)], [.25, .25, .06, .06], 5), 'y', .17, 1.6, 'forro')
-    c += banco(0, .17, -.16, D, .84) + piloto(0, .155, -.10, D, .84, (.13, .50, .40)) + volante(0, .575, .28, D, .125) + painel(0, .60, .56, .72, D, (-.11, .0, .11))
+    c += banco(0, .17, -.16, D, .84) + piloto(0, .155, -.10, D, (.575, .28, .125, .42), .84, deita=27) + volante(0, .575, .28, D, .125) + painel(0, .60, .56, .72, D, (-.11, .0, .11))
     if D:
         c += [tubo([(s * .36, .20, -.36), (s * .37, .74, -.36), (s * .25, .95, -.34), (0, .985, -.33)], .02, 'costura', 7) for s in (1, -1)]
         c += [caixa(s * .34, .33, .20, .05, .10, .9, 'carbono', .02) for s in (1, -1)]
@@ -298,7 +299,7 @@ def canhao(c):
         c += dois(tubo([(.838, 1.00, .50), (.755, 1.36, .43)], .011, 'cromo', 6))
     for s in (1, -1):
         c += banco(s * .36, .52, -.30, D, .92)
-    c += piloto(.36, .60, -.24, D, .92, (.13, .50, .40)) + volante(.36, 1.03, .22, D, .155) + painel(.36, .98, .60, 1.42, D, (-.13, 0, .13))
+    c += piloto(.36, .60, -.24, D, (1.03, .22, .155, .42), .92) + volante(.36, 1.03, .22, D, .155) + painel(.36, .98, .60, 1.42, D, (-.13, 0, .13))
     # capô com tomada de ar
     cont = arredonda([(-.76, 1.02), (.76, 1.02), (.76, 2.25), (-.76, 2.25)], [.05, .05, .08, .08], 4)
     S = [(1.86, .24, 1.20), (1.78, .26, 1.235), (1.45, .26, 1.235), (1.15, .24, 1.17), (1.04, .22, 1.09)]
@@ -430,7 +431,7 @@ def besouro(c):
     c.vidro.append(v); c += b
     for s in (1, -1):
         c += banco(s * .30, .52, -.26, D, .86)
-    c += piloto(.30, .60, -.20, D, .92, (.12, .50, .38)) + volante(.30, 1.02, .20, D, .15) + painel(.30, .97, .52, 1.14, D, (0,))
+    c += piloto(.30, .60, -.20, D, (1.02, .20, .15, .42), .92) + volante(.30, 1.02, .20, D, .15) + painel(.30, .97, .52, 1.14, D, (0,))
     # para-lamas estufados
     for (x, y, z, r, larg) in rod:
         t = 1 if z > 0 else -1
@@ -493,7 +494,7 @@ def besouro(c):
         c += [tubo([(s * .43, 1.50 + .055, z), (s * .43, 1.655, z)], .012, 'cromo', 6) for s in (1, -1) for z in (-.05, -.48)] + [tubo([(s * .43, 1.655, .02), (s * .43, 1.655, -.54)], .014, 'cromo', 8) for s in (1, -1)]
         c += [tubo([(-.43, 1.657, z), (.43, 1.657, z)], .011, 'madeira', 6) for z in (-.02, -.14, -.26, -.38, -.50)]
     else:
-        c += [f([(-.52, 1.50, .26), (-.47, 1.66, .25), (.47, 1.66, .25), (.52, 1.50, .26)], .026, 'preto')]
+        c += [tubo([(-.52, 1.49, .27), (-.45, 1.675, .27), (.45, 1.675, .27), (.52, 1.49, .27)], .022, 'preto', 6)]
     for x in (-.33, -.11, .11, .33):
         o, le = farol(x, 1.755, .30, .074, D, prof=.06, mat='preto'); c += o; c.vidro += le
         c += [giro([(.086, .0), (.080, -.07), (.03, -.10)], 'z', (x, 1.755, .295), 'preto', 20 if D else 10, tampa=False)]
@@ -549,7 +550,7 @@ def gatuno(c):
     cap = faceta(B, [(0, 1, 6, 5), (1, 2, 6), (2, 3, 7, 6), (3, 4, 8, 7), (5, 6, 7, 8)], ['vidro', 'pintura', 'carbono'], [0, 0, 0, 2, 1])
     moldura(cap, 'vidro', .026, 'carbono'); bisel(cap, .006, 1, 8) if D else None; suaviza(cap, 12)
     v, b = separa_vidro(cap, .02, .006, det=D); c.vidro.append(v); c += [cap] + b
-    c += banco(0, .30, -.36, D, .80, 'banco') + piloto(0, .305, -.30, D, .84, (.13, .50, .40), 'mostrador') + volante(0, .74, .08, D, .12) + painel(0, .76, .42, .84, D, (-.14, 0, .14))
+    c += banco(0, .30, -.36, D, .80, 'banco') + piloto(0, .305, -.30, D, (.74, .08, .12, .42), .84, 'mostrador', 27) + volante(0, .74, .08, D, .12) + painel(0, .76, .42, .84, D, (-.14, 0, .14))
     # capô da frente em duas metades, que abrem como asas
     cont = [(-.374, 1.05), (.374, 1.05), (.374, 1.70), (.24, 1.98), (-.24, 1.98), (-.374, 1.70)]
     if D:
@@ -658,7 +659,7 @@ def brutus(c):
         c += dois(tubo([(.772, 1.73, .53), (.705, 2.14, .47)], .012, 'preto', 6))
     for s in (1, -1):
         c += banco(s * .34, 1.28, -.26, D, .92)
-    c += piloto(.34, 1.36, -.20, D, .95, (.14, .50, .40), 'amarelo') + volante(.34, 1.80, .28, D, .17) + painel(.34, 1.75, .60, 1.30, D, (-.13, 0, .13))
+    c += piloto(.34, 1.36, -.20, D, (1.80, .28, .17, .42), .95, 'amarelo') + volante(.34, 1.80, .28, D, .17) + painel(.34, 1.75, .60, 1.30, D, (-.13, 0, .13))
     # capô
     cont = arredonda([(-.60, .97), (.60, .97), (.60, 1.88), (-.60, 1.88)], .05, 4)
     S = [(1.72, .22, 1.895), (1.64, .24, 1.925), (1.35, .24, 1.915), (1.10, .22, 1.855), (1.00, .20, 1.79)]
@@ -772,7 +773,7 @@ def foguete(c):
     c += [tubo(resample(aro_, .05 if D else .15, True, 2), .020, 'cromo', 8 if D else 5, True)]
     if D:
         c += [tubo([(math.cos(a) * .318, 1.05 + math.sin(a) * .375, -.30) for a in np.linspace(.15, PI - .15, 15)], .011, 'cromo', 6)]
-    c += banco(0, .56, -.30, D, .84, 'costura') + piloto(0, .585, -.24, D, .90, (.12, .50, .38), 'amarelo') + volante(0, 1.02, .12, D, .115) + painel(0, 1.0, .36, .44, D, (0,))
+    c += banco(0, .56, -.30, D, .84, 'costura') + piloto(0, .585, -.24, D, (1.02, .12, .115, .42), .90, 'amarelo', 20) + volante(0, 1.02, .12, D, .115) + painel(0, 1.0, .36, .44, D, (0,))
     # portas do motor, uma de cada lado da deriva
     if D:
         for s, nome in ((1, 'capo_e'), (-1, 'capo_d')):

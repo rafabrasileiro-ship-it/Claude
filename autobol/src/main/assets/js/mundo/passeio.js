@@ -1,7 +1,7 @@
 // O passeio pela ilha: carro do jogador, câmera, poeira e marcas, trânsito, lugares, trabalhos e GPS. O motor desenha; a tela é de painel.js.
 import * as THREE from '../lib/three.module.min.js';
 import { Particulas, Marcas } from '../efeitos.js';
-import { AMASSA, Carro } from './dirige.js';
+import { AMASSA, Carro, ensaia } from './dirige.js';
 import { Rotas } from './rotas.js';
 import { FROTA, Frota, carroDaMafia } from './frota.js';
 import { Transito } from './transito.js';
@@ -53,7 +53,7 @@ export class Passeio {
   farolSozinho() { const f = this.E.noite > 0.3; if (f !== this.farolAuto) { this.farolAuto = f; this.farol = f; this.ctl.bF.classList.toggle('aceso', f); } }
 
   /* ---------------------------------------------------------------- carro do jogador */
-  async carrega() { await this.frota.carrega(); }
+  async carrega() { await this.frota.carrega(); await ensaia(FROTA.map(c => c.pronta), () => new Promise(ok => setTimeout(ok, 0))); }
   /** Troca o carro do jogador, no lugar em que ele está. */
   async veste(id, cor) {
     const f = carroDaMafia(id), vez = this.vez = {}; let onde = null; if (this.carro) { const c = this.carro; onde = [c.x, c.z, c.h, c.y + 0.5]; } if (this.viatura && this.idCarro === id) { this.viatura.pinta(cor); this.cor = cor; return; } if (this.carro) this.carro.larga();

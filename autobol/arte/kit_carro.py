@@ -781,41 +781,23 @@ def painel(x, y, z, larg, D, mostr=(0,)):
     return o
 
 
-def piloto(x, y, z, D, e=1.0, mao=(.13, .47, .40), faixa='branco'):
-    """Piloto sentado; y é o assoalho, z o meio do assento. mao: onde segura o volante, a partir do quadril."""
-    n = 18 if D else 10
-    P = lambda a, b, c: (x + a * e, y + b * e, z + c * e)
-    o = []
-    # tronco
-    t = [(.10, .22, .02), (.165, .34, -.02), (.19, .50, -.05), (.17, .60, -.08), (.075, .665, -.10)]
-    v, f = [], []
-    k = 12 if D else 8
-    for r, h, dz in t:
-        for i in range(k):
-            a = 2 * PI * i / k
-            v.append(P(math.cos(a) * r, h, dz + math.sin(a) * r * .62))
-    for j in range(len(t) - 1):
-        f += [(j * k + i, j * k + (i + 1) % k, (j + 1) * k + (i + 1) % k, (j + 1) * k + i) for i in range(k)]
-    f += [tuple(range(k)), tuple(range((len(t) - 1) * k, len(t) * k))]
-    o.append(suaviza(malha(v, f, 'macacao'), 60))
+def piloto(x, y, z, D, vol, e=1.0, faixa='branco', deita=16):
+    """Piloto sentado: corpo de verdade (gente_carro.py) de macacão, com o capacete por cima. y é o assoalho, z o meio do assento; vol = (y, z, raio, inclinação) do volante no carro."""
+    from gente_carro import onde_cabeca, pessoa
+    n = 18 if D else 10; o = []; hx, hy, hz = x, y + .80 * e, z - .075 * e
+    alt = 1.47 * e; cx, cy, cz = onde_cabeca(alt, deita); oy, oz = hy - cy + .010, hz - cz                 # quem manda é o capacete: ele cabe embaixo do teto
+    o += [move(q, x, oy, oz) for q in pessoa('piloto', D, alt, (0, vol[0] - oy, vol[1] - oz, vol[2], vol[3]), 0, deita).obs]
     # capacete, viseira e faixa
-    hc = (0, .80, -.075); R = .132
     per = [(.004, -.118), (.085, -.112), (.112, -.06), (.130, .0), (.118, .062), (.080, .105), (.004, .124)]
     cap = giro(per, 'y', (0, 0, 0), 'capacete', n * (2 if D else 1), tampa=False)
-    amplia(cap, (1, 1.05, 1.14)); amplia(cap, e); move(cap, x + hc[0] * e, y + hc[1] * e, z + hc[2] * e); o.append(cap)
+    amplia(cap, (1, 1.05, 1.14)); amplia(cap, e); move(cap, hx, hy, hz); o.append(cap)
     vis = giro([(.1235, -.034), (.137, -.012), (.1375, .022), (.127, .05)], 'y', (0, 0, 0), 'viseira', 14 if D else 8, tampa=False, ini=PI * .5 - 1.12, fim=PI * .5 + 1.12)
-    amplia(vis, (1, 1.05, 1.16)); amplia(vis, e); move(vis, x + hc[0] * e, y + hc[1] * e, z + hc[2] * e); o.append(vis)
+    amplia(vis, (1, 1.05, 1.16)); amplia(vis, e); move(vis, hx, hy, hz); o.append(vis)
     if D:
         fx = [(math.cos(a) * .1405 * 1.14 * .985, math.sin(a) * .1255 * 1.05) for a in np.linspace(.62, PI - .15, 14)]
         vv = [(s * .024, b, c) for c, b in fx for s in (1, -1)]
         q = malha(vv, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(len(fx) - 1)], faixa); virada(q, (0, 1, 0))
-        amplia(q, e); move(q, x + hc[0] * e, y + hc[1] * e, z + hc[2] * e); o.append(q)
-    # braços e pernas
-    for s in (1, -1):
-        ps = [P(s * .175, .575, -.07), P(s * .245, .40, .08), P(s * mao[0], mao[1], mao[2])]
-        o += [tubo(ps, .048 * e, 'macacao_time' if D else 'macacao', 8 if D else 5), cilindro(ps[2], .045 * e, .07 * e, 'z', 'luva', 8 if D else 5, b=.012 * e if D else 0)]
-        if D:
-            o += [tubo([P(s * .09, .22, .05), P(s * .11, .33, .38), P(s * .10, .10, .72)], .062 * e, 'macacao', 8)]
+        amplia(q, e); move(q, hx, hy, hz); o.append(q)
     return o
 
 

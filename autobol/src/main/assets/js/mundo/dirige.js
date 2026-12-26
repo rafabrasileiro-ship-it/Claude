@@ -249,3 +249,11 @@ export function passos(L, dt) {
   // quem se acalmou dorme; dois carros encostados dormem juntos, e o que já entrou de um no outro fica como está
   for (const c of L) if (c.sono && c.acordado && !USA.some(p => { const o = p.a.c === c ? p.b.c : p.b.c === c ? p.a.c : null; return o && o.acordado && !o.sono; })) VAO.push(c); for (const c of VAO) c.adormece(); for (const c of VAO) for (const o of L) if (o !== c && Math.hypot(o.x - c.x, o.z - c.z) < 7) { const q = cruza(c.planta(QA), o.planta(QC)); if (q) { c.folgas.set(o, q.f + 0.004); o.folgas.delete(c); } } VAO.length = 0;
 }
+
+/** Ensaio antes do passeio: batidas de mentira, longe de tudo, para a primeira de verdade já achar o código aquecido. respira() devolve a vez à tela de carga entre uma fatia e outra. */
+export async function ensaia(fichas, respira) {
+  const piso = { y: 0, nx: 0, ny: 1, nz: 0, piso: 0, estrada: 0, lado: 0, seg: 0 }, muro = [0, 12, 1, 0, 60, 0.5, -1, 5], fundo = { acha: () => piso, solidos: (x, z, r, faz) => faz(muro) }, vazio = { acha: () => piso, solidos() {} }, dt = 1 / 60;
+  const novo = (i, ch, x, z, h, v) => new Carro(fichas[i % fichas.length], ch).poe(x, z, h, 1e9, v);
+  for (const L of [[novo(3, fundo, 0, 0, 0.2, 20)], [novo(1, vazio, 0, 0, 0, 16), novo(4, vazio, 0.6, 12, Math.PI, 16)], [novo(0, fundo, 0, 0, 0, 14)]])
+    for (let i = 0, t = performance.now(); i < 66; i++) { passos(L, dt); if (performance.now() - t > 24) { await respira(); t = performance.now(); } }
+}
