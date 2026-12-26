@@ -57,12 +57,12 @@ def chamine(M, x, z, y0, y1, ang, cor):
 
 
 def toldo(M, P, s, w, y, cor1, cor2):
-    """Toldo listrado sobre a vitrine."""
-    n = max(4, int(w / .5) // 2 * 2 + 1); f = 1.15
+    """Toldo listrado sobre a vitrine, preso logo abaixo do letreiro. y = altura do alto da loja (de onde sai a luz)."""
+    n = max(4, int(w / .5) // 2 * 2 + 1); f = 1.10; h = y - .37; g = h - .34
     for i in range(n):
-        a, b = s - w / 2 + w * i / n, s - w / 2 + w * (i + 1) / n; c = cor1 if i % 2 else cor2; q = [P.p(a, y - .55, f), P.p(b, y - .55, f), P.p(b, y, .05), P.p(a, y, .05)]
-        M.poli(q, [[0, 0], [.1, 0], [.1, .3], [0, .3]], np.minimum(np.asarray(c) * 1.12, 1.2), P.ca, [P.st(a, y - 1), P.st(b, y - 1), P.st(b, y - .4), P.st(a, y - .4)], IND['liso'], 1); M.poli([P.p(a, y - .75, f), P.p(b, y - .75, f), P.p(b, y - .55, f), P.p(a, y - .55, f)], [[0, 0], [.1, 0], [.1, .05], [0, .05]], c, P.ca, [P.st(a, y - 1), P.st(b, y - 1), P.st(b, y - .8), P.st(a, y - .8)], IND['liso'], 1)
-        M.poli([q[1], q[0], P.p(a, y - .02, .05), P.p(b, y - .02, .05)], [[0, 0], [.1, 0], [.1, .3], [0, .3]], np.asarray(c) * .5, P.ca, [P.st(b, y - 1), P.st(a, y - 1), P.st(a, y - .4), P.st(b, y - .4)], IND['liso'], 1)
+        a, b = s - w / 2 + w * i / n, s - w / 2 + w * (i + 1) / n; c = cor1 if i % 2 else cor2; q = [P.p(a, g, f), P.p(b, g, f), P.p(b, h, .12), P.p(a, h, .12)]
+        M.poli(q, [[0, 0], [.1, 0], [.1, .3], [0, .3]], np.minimum(np.asarray(c) * 1.12, 1.2), P.ca, [P.st(a, y - 1), P.st(b, y - 1), P.st(b, y - .4), P.st(a, y - .4)], IND['liso'], 1); M.poli([P.p(a, g - .17, f), P.p(b, g - .17, f), P.p(b, g, f), P.p(a, g, f)], [[0, 0], [.1, 0], [.1, .05], [0, .05]], c, P.ca, [P.st(a, y - 1), P.st(b, y - 1), P.st(b, y - .8), P.st(a, y - .8)], IND['liso'], 1)
+        M.poli([q[1], q[0], P.p(a, h - .02, .12), P.p(b, h - .02, .12)], [[0, 0], [.1, 0], [.1, .3], [0, .3]], np.asarray(c) * .5, P.ca, [P.st(b, y - 1), P.st(a, y - 1), P.st(a, y - .4), P.st(b, y - .4)], IND['liso'], 1)
 
 
 def sacada(M, P, s, y, w=2.2, d=.85, pedra=PEDRA):

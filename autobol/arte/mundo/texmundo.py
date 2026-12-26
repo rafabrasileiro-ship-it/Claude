@@ -76,7 +76,8 @@ def aereo():
     from scipy import ndimage as nd
     def f(i, k, sat):
         a = lin(np.asarray(ph(i, 'Diffuse').convert('RGB').resize((1024, 1024), Image.LANCZOS), 'f4') / 255); a = a / np.maximum(np.stack([nd.gaussian_filter(a[..., c], 170, mode='wrap') for c in range(3)], -1), .004); l = a.mean(-1, keepdims=True); return np.clip(l + (a - l) * sat, .05, 4) ** k
-    a, b = f('aerial_grass_rock', .85, .55), f('rocky_terrain_02', .95, .45); r = np.random.RandomState(21).rand(1024, 1024).astype('f4'); m = nd.gaussian_filter(r, 90, mode='wrap'); m = suave(-.6, .6, (m - m.mean()) / m.std())[..., None]; c = a * m + b * (1 - m); c = c / c.mean((0, 1)); grava(srgb(np.clip(c * .25, 0, 1)), 'aereo.webp', 80)
+    a, b = f('aerial_grass_rock', .85, .55), f('rocky_terrain_02', .95, .45); r = np.random.RandomState(21).rand(1024, 1024).astype('f4'); m = nd.gaussian_filter(r, 90, mode='wrap'); m = suave(-.6, .6, (m - m.mean()) / m.std())[..., None]; c = a * m + b * (1 - m); c = c / c.mean((0, 1)); p = lin(np.asarray(ph('aerial_rocks_02', 'Diffuse').convert('RGB').resize((1024, 1024), Image.LANCZOS), 'f4') / 255) @ [.35, .55, .1]; p = np.sqrt(p); p = p - nd.gaussian_filter(p, 200, mode='wrap'); p = np.clip(.5 + p / p.std() * .2, 0, 1)      # no alfa: lajes de pedra com tufos de mato no meio, para as montanhas
+    grava(np.dstack([srgb(np.clip(c * .25, 0, 1)), p]), 'aereo.webp', 80, alpha_quality=70, exact=True)
 
 
 def pistas():

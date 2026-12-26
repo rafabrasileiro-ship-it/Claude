@@ -28,17 +28,17 @@ export class Verde {
     const NM = nomes.length, v3 = a => new THREE.Vector3(...a);
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(base, 3)); g.setAttribute('dado', new THREE.BufferAttribute(dado, 4)); g.setIndex(new THREE.BufferAttribute(idx, 1));
     const mr = new THREE.ShaderMaterial({
-      uniforms: uni({ uArv: { value: tex.arvores }, uDim: { value: M.map(m => new THREE.Vector2(...m.d)) }, uQuadro: { value: M.map(m => new THREE.Vector4(m.q[0] / 2048, m.q[1] / 2048, m.q[2] / 2048, m.q[3] / 2048)) }, uFolha: { value: M.map(m => v3(m.f)) }, uPau: { value: M.map(m => v3(m.c)) }, uPerto }), ...RECORTE,
-      vertexShader: `attribute vec4 dado; uniform vec2 uDim[${NM}]; uniform vec4 uQuadro[${NM}]; uniform float uPerto; uniform vec3 uLimpa, uFolha[${NM}], uPau[${NM}]; varying vec3 vP, vF, vM; varying vec4 vQ; varying float vI; flat varying vec4 vC;
-        void main() { int t = int(dado.y + 0.5); bool esp = t > 31; t = t & 31; float e = dado.z / 100.0; vec2 d = uDim[t] * e; vec3 c = position - cameraPosition; float L = length(c.xz), k = smoothstep(uPerto - 9.0, uPerto - 5.0, length(c)); vec2 dir = -c.xz / max(L, 0.01), lado = vec2(dir.y, -dir.x);
+      uniforms: uni({ uArv: { value: tex.arvores }, uLuzT: { value: tex.luzTerra }, uDim: { value: M.map(m => new THREE.Vector2(...m.d)) }, uQuadro: { value: M.map(m => new THREE.Vector4(m.q[0] / 2048, m.q[1] / 2048, m.q[2] / 2048, m.q[3] / 2048)) }, uFolha: { value: M.map(m => v3(m.f)) }, uPau: { value: M.map(m => v3(m.c)) }, uPerto }), ...RECORTE,
+      vertexShader: `attribute vec4 dado; uniform vec2 uDim[${NM}]; uniform vec4 uQuadro[${NM}]; uniform float uPerto; uniform vec3 uLimpa, uFolha[${NM}], uPau[${NM}]; varying vec3 vP, vF, vM; varying vec4 vQ; varying float vI, vLamp; uniform sampler2D uLuzT; flat varying vec4 vC;
+        void main() { vLamp = textureLod(uLuzT, (position.xz + 1600.0) / 3200.0, 2.0).b; vLamp *= vLamp * 0.7; int t = int(dado.y + 0.5); bool esp = t > 31; t = t & 31; float e = dado.z / 100.0; vec2 d = uDim[t] * e; vec3 c = position - cameraPosition; float L = length(c.xz), k = smoothstep(uPerto - 9.0, uPerto - 5.0, length(c)); vec2 dir = -c.xz / max(L, 0.01), lado = vec2(dir.y, -dir.x);
           float j = dado.x, sx = j == 0.0 || j == 3.0 ? -0.5 : 0.5, sy = j < 1.5 ? 0.0 : 1.0; vec3 p = position + vec3(lado.x * sx * d.x, sy * d.y - 0.12 * e, lado.y * sx * d.x) * step(0.001, k) * step(uLimpa.z, distance(position.xz, uLimpa.xy));
           float a = atan(dir.x, dir.y) / 0.78539816; if (esp) a = -2.0 - a;                 // espelhada pelo plano do sol: outra árvore, com a mesma luz
           a = mod(a + 16.0, 8.0); vQ = vec4(esp ? 0.5 - sx : sx + 0.5, 1.0 - sy, floor(a), fract(a)); vI = k; vC = uQuadro[t]; vP = p; vec2 h = fract(sin(vec2(dot(position.xz, vec2(12.9898, 78.233)), dot(position.xz, vec2(39.346, 11.135)))) * 43758.5);
           vF = uFolha[t] * mix(vec3(0.84, 0.92, 0.90), vec3(1.18, 1.08, 0.86), h.x) * (0.86 + 0.28 * h.y); vM = uPau[t]; gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0); }`,
-      fragmentShader: `varying vec3 vP, vF, vM; varying vec4 vQ; varying float vI; flat varying vec4 vC; uniform sampler2D uArv; ${AR}
+      fragmentShader: `varying vec3 vP, vF, vM; varying vec4 vQ; varying float vI, vLamp; flat varying vec4 vC; uniform sampler2D uArv; ${AR}
         void main() { vec2 q = clamp(vQ.xy, 0.01, 0.99), dx = dFdx(vQ.xy) * vC.zw, dy = dFdy(vQ.xy) * vC.zw; float w = smoothstep(0.35, 0.65, vQ.w);
           vec4 t0 = textureGrad(uArv, vC.xy + vec2(mod(vQ.z, 8.0) + q.x, q.y) * vC.zw, dx, dy), t1 = textureGrad(uArv, vC.xy + vec2(mod(vQ.z + 1.0, 8.0) + q.x, q.y) * vC.zw, dx, dy), t = mix(t0, t1, w); float a = t.a, miudo = smoothstep(0.9, 2.6, max(length(dx), length(dy)) * 2048.0), m = min(1.0, a * 1.35); a = max(a, m); ${BORDA} a = mix(a, m, miudo) * vI; if (a < 0.02) discard;      // longe, a copa fica meio transparente em vez de virar chuvisco
-          vec2 l = t.rg * t.rg * 1.5; vec3 c = mix(vF, vM, smoothstep(0.4, 0.8, t.b)) * (l.x * uSolC + l.y * uCeuC + uLampC * 0.02); gl_FragColor = vec4(comAr(c, vP), a);${FIM}}`,
+          vec2 l = t.rg * t.rg * 1.5; vec3 c = mix(vF, vM, smoothstep(0.4, 0.8, t.b)) * (l.x * uSolC + l.y * (uCeuC + uLampC * vLamp)); gl_FragColor = vec4(comAr(c, vP), a);${FIM}}`,
     });
     this.retratos = new Pedacos(g, mr, this.partes.length); this.retratos.renderOrder = 0.6; this.grupo.add(this.retratos); this.descartar.push(g, mr);
     // --- árvores de perto

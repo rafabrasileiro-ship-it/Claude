@@ -5,17 +5,20 @@ import { AR } from './mundo/comum.js';
 import { DOBRA, SEGUE, TRINCA, uniformes } from './mundo/chapa.js';
 
 /* O estádio foi fotografado do centro do campo (uAmb). Para o reflexo andar junto com o carro, o raio vai até a parede
-   (ou o chão) e a foto é consultada na direção do ponto em que ele bateu. No mundo aberto (MUNDO) o horizonte está longe: vale a direção. */
+   (ou o chão) e a foto é consultada na direção do ponto em que ele bateu. No mundo aberto (MUNDO) a foto é tirada ao lado do carro, sem parar (mundo/espelho.js).
+   sobCarro: o chão colado no carro fica na sombra dele, e a parte de baixo da lataria espelha esse escuro. */
 export const ESPELHO = `uniform samplerCube uAmb; uniform float uAmbF, uSol; uniform vec4 uCampo; uniform vec3 uSolD, uSolC;
+float sobCarro(float alto, vec3 r) { return r.y < 0.0 ? mix(0.26, 1.0, smoothstep(0.0, 1.05, (max(alto, 0.0) + 0.03) / max(-r.y, 0.002) * length(r.xz))) : 1.0; }
 #ifdef MUNDO
-vec3 noEstadio(vec3 p, vec3 r) { return vec3(r.x, r.y, r.z); }
+uniform vec3 uAmbP;
+vec3 noEstadio(vec3 p, vec3 r) { float t = r.y < -0.002 ? min((max(vRep.y, 0.0) + 0.03) / -r.y, 15.0) : 15.0; vec3 d = p - uAmbP; return d * min(1.0, 5.0 / max(length(d), 0.01)) + r * t; }
 #else
 vec3 noEstadio(vec3 p, vec3 r) { vec3 t = vec3((sign(r.x) * (uCampo.x + 9.0) - p.x) / r.x, r.y > 0.0 ? (24.0 - p.y) / r.y : -(p.y + 0.02) / r.y, (sign(r.z) * (uCampo.y + 9.0) - p.z) / r.z);
   return p + r * max(0.05, min(min(t.x, t.y), t.z)) - vec3(0.0, 2.2, 0.0); }
 #endif
 float discoSol(vec3 r) { float d = max(dot(r, uSolD), 0.0); return pow(d, 2400.0) * 42.0 + pow(d, 180.0) * 0.8; }`;
 
-const doEstadio = u => ({ uAmb: u.uAmb, uAmbF: u.uAmbF, uCampo: u.uCampo, uSolD: u.uSolD, uSolC: u.uSolC });
+const doEstadio = u => ({ uAmb: u.uAmbV || u.uAmb, ...(u.uAmbP ? { uAmbP: u.uAmbP } : {}), uAmbF: u.uAmbF, uCampo: u.uCampo, uSolD: u.uSolD, uSolC: u.uSolC });
 /* No mundo aberto os carros ficam longe da câmera e passam por sombra e lampiões: entram o ar, a claridade do lugar e o farol de quem vem atrás. */
 const doMundo = u => ({ uCeuC: u.uCeuC, uLampC: u.uLampC, uNevA: u.uNevA, uNevB: u.uNevB, uNev: u.uNev, uFarP: u.uFarP, uFarD: u.uFarD, uFarC: u.uFarC, uClaro: { value: 1 }, uLampada: { value: 0 }, uAcende: { value: new THREE.Vector2(0, 0) } });
 const AR_CARRO = AR.replace('uniform vec3 uSolC, uCeuC, uLampC, uNevA, uNevB, uSolD, uFarD, uFarC;', 'uniform vec3 uCeuC, uLampC, uNevA, uNevB, uFarD, uFarC;') + ' uniform float uClaro, uLampada;';
@@ -41,23 +44,28 @@ export function materialCarro(cor, opcoes = {}) {
     s.fragmentShader = s.fragmentShader
       .replace('#include <common>', `#include <common>\nvarying vec4 vCor, vPbr; varying float vVerniz; uniform vec3 uTime; uniform float uBrilho; ${DOBRA} ${verniz ? ESPELHO : 'uniform float uSol;'} ${mundo ? AR_CARRO : ''}`)
       .replace('#include <color_fragment>', `vec3 tinta = vCor.rgb * mix(vec3(1.0), uTime, vPbr.a);
-        float raso = 1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))); diffuseColor.rgb = tinta * mix(1.0, 1.16 - 0.62 * raso, vVerniz * vPbr.a);`)
-      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = max(0.05, vPbr.g);')
-      .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vPbr.r;')
+        float raso = 1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))); diffuseColor.rgb = tinta * mix(1.0, 1.16 - 0.62 * raso, vVerniz * vPbr.a);
+        float po = ${mundo ? 'smoothstep(0.78, 0.10, vRep.y) * (0.25 + 0.75 * texture2D(uChapa, vRep.zy * 0.83 + vRep.x * 0.4).b) * 0.30 * (1.0 - 0.85 * vPbr.r)' : '0.0'}; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.30, 0.255, 0.19), po);      // poeira da estrada`)
+      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix(max(0.05, vPbr.g), 0.85, po * 0.8);')
+      .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vPbr.r * (1.0 - po * 0.6);')
       // batida: a chapa dobra; onde raspou sai a tinta, primeiro até o fundo cinza, depois até o metal
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         dobraChapa(normal, normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition)))); float pintado = max(vPbr.a, step(0.6, vVerniz)), saiu = vRisco * pintado; if (vRisco > 0.0) { float m = vMetal * pintado; diffuseColor.rgb = mix(mix(diffuseColor.rgb, vec3(0.30, 0.285, 0.27), saiu * 0.9), vec3(0.52, 0.53, 0.55), m); roughnessFactor = mix(mix(roughnessFactor, 0.72, saiu), 0.42, m); metalnessFactor = mix(metalnessFactor * (1.0 - saiu), 1.0, m); roughnessFactor = mix(roughnessFactor, max(roughnessFactor, 0.42), vRisco * (1.0 - pintado)); }`)
       .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += tinta * vPbr.b * 3.2 * uBrilho;')
       .replace('#include <lights_fragment_begin>', '#include <lights_fragment_begin>\nreflectedLight.directDiffuse *= uSol; reflectedLight.directSpecular *= uSol;' + (mundo ? ' reflectedLight.indirectDiffuse *= uClaro; reflectedLight.indirectSpecular *= uClaro;' : ''))
-      .replace('#include <aomap_fragment>', `float ao = vCor.a;
+      .replace('#include <aomap_fragment>', `float ao = vCor.a;${verniz ? `
+        float cromo = metalnessFactor * smoothstep(0.42, 0.20, roughnessFactor); if (cromo > 0.01) {      // cromado: espelha o lugar, não a luz geral
+          vec3 dq = (vec4(vViewPosition, 0.0) * viewMatrix).xyz, rq = reflect(-normalize(dq), inverseTransformDirection(normal, viewMatrix));
+          reflectedLight.indirectSpecular = mix(reflectedLight.indirectSpecular, material.specularColor * textureCube(uAmb, noEstadio(cameraPosition - dq, rq), roughnessFactor * 5.0).rgb * uAmbF * sobCarro(vRep.y, rq), cromo);
+        }` : ''}
         reflectedLight.indirectDiffuse *= ao;
         reflectedLight.indirectSpecular *= mix(ao, 1.0, 0.25) * ao;
         reflectedLight.directDiffuse *= mix(1.0, ao, 0.45);`)
-      .replace('#include <opaque_fragment>', `${verniz ? `float vz = vVerniz * (1.0 - saiu); if (vz > 0.01) {
+      .replace('#include <opaque_fragment>', `${verniz ? `float vz = vVerniz * (1.0 - saiu) * (1.0 - po * 1.6); if (vz > 0.01) {
           vec3 daqui = (vec4(vViewPosition, 0.0) * viewMatrix).xyz, vW = normalize(daqui), nW = inverseTransformDirection(normal, viewMatrix), rW = reflect(-vW, nW);
-          float fr = (0.045 + 0.955 * pow(1.0 - saturate(dot(nW, vW)), 5.0)) * vz, tapa = smoothstep(0.05, 0.75, ao);
-          outgoingLight = outgoingLight * (1.0 - fr) + (textureCube(uAmb, noEstadio(cameraPosition - daqui, rW)).rgb * uAmbF * tapa${mundo ? ' * uClaro' : ''} + uSolC * uSol * discoSol(rW)) * fr;
-        }` : ''}${mundo ? ' { vec3 pW = cameraPosition - (vec4(vViewPosition, 0.0) * viewMatrix).xyz; vec3 nM = inverseTransformDirection(normal, viewMatrix), vM = normalize(cameraPosition - pW), rM = reflect(-vM, nM); vec3 poste = uLampC * uLampada; outgoingLight += tinta * (1.0 - metalnessFactor) * poste * (0.30 + 0.34 * nM.y) * ao + poste * (vz * 0.19 + metalnessFactor * 0.55 * tinta) * (smoothstep(0.55, 0.95, rM.y) + 0.25 * max(rM.y, 0.0)) * ao; outgoingLight = comAr(outgoingLight + diffuseColor.rgb * farol(pW, nM), pW); }' : ''}
+          float fr = (0.045 + 0.955 * pow(1.0 - saturate(dot(nW, vW)), 5.0)) * vz, tapa = smoothstep(0.05, 0.75, ao) * sobCarro(vRep.y, rW);
+          outgoingLight = outgoingLight * (1.0 - fr) + (textureCube(uAmb, noEstadio(cameraPosition - daqui, rW)).rgb * uAmbF * tapa + uSolC * uSol * discoSol(rW)) * fr;
+        }` : ''}${mundo ? ' { vec3 pW = cameraPosition - (vec4(vViewPosition, 0.0) * viewMatrix).xyz; vec3 nM = inverseTransformDirection(normal, viewMatrix), vM = normalize(cameraPosition - pW), rM = reflect(-vM, nM); vec3 poste = uLampC * uLampada; outgoingLight += tinta * (1.0 - metalnessFactor) * poste * (0.30 + 0.34 * nM.y) * ao + poste * (vz * 0.05 + metalnessFactor * 0.55 * tinta) * (smoothstep(0.55, 0.95, rM.y) + 0.25 * max(rM.y, 0.0)) * ao; outgoingLight = comAr(outgoingLight + diffuseColor.rgb * farol(pW, nM), pW); }' : ''}
         #include <opaque_fragment>`);
   };
   m.customProgramCacheKey = () => mundo ? 'carro-m' : verniz ? 'carro-v' : 'carro';

@@ -9,14 +9,18 @@ const N = 1025, Q = 8, NIVEIS = 8, PASSO = 3.125, MEIO = 1600;    // cada quadra
 export const ALBEDO = `uniform sampler2D uChao, uLuzT, uMist, uDet, uAereo;
 vec3 corDoChao(vec3 p, vec3 n, out float sol, out float vao) {
   vec2 uv = (p.xz + 1600.0) / 3200.0; vec3 a = texture2D(uChao, uv).rgb, m = texture2D(uMist, uv).rgb; float g = max(0.0, 1.0 - m.r - m.g - m.b), L = distance(p, cameraPosition); vec3 k = vec3(g, m.r + m.b * 0.6, m.g + m.b * 0.4);
-  vec3 d = mix(vec3(0.5), texture2D(uDet, p.xz * 0.19).rgb, 0.72), foto = texture2D(uAereo, vec2(p.x * 0.8 - p.z * 0.6, p.x * 0.6 + p.z * 0.8) * 0.0213).rgb * 4.0; sol = 1.0; vao = 1.0;      // foto: campo visto do alto, com moitas, falhas e pedras
+  vec3 d = mix(vec3(0.5), texture2D(uDet, p.xz * 0.19).rgb, 0.72), foto; vec2 fw = vec2(p.x * 0.8 - p.z * 0.6, p.x * 0.6 + p.z * 0.8) * 0.0213; vec4 ft = texture2D(uAereo, fw); foto = ft.rgb * 4.0; sol = 1.0; vao = 1.0;      // foto: campo visto do alto, com moitas, falhas e pedras
   if (m.g > 0.04) { vec2 q = abs(n.x) > abs(n.z) ? p.zy : p.xy; float s = smoothstep(0.20, 0.42, 1.0 - n.y); if (s > 0.0) d.b = mix(d.b, texture2D(uDet, q * vec2(0.13, 0.17)).b * 0.6 + texture2D(uDet, q * 0.034).b * 0.4, s); }
-  float q = dot(d, k);
+  float q = dot(d, k), laje = 0.0; vec3 pedra = vec3(1.0);
+  if (m.g > 0.04) {                                           // montanha: lajes claras, frestas e tufos de mato, em dois tamanhos
+    vec2 g = vec2(p.z * 0.94 - p.x * 0.34, p.x * 0.94 + p.z * 0.34) * 0.0061; float b = texture2D(uAereo, g).a, a = ft.a * 0.45 + b * 0.55; laje = m.g; pedra = mix(vec3(0.40, 0.46, 0.26), vec3(1.42, 1.34, 1.22), smoothstep(0.26, 0.70, a));
+    if (uRelevo > 0.5) { vec2 l = uSolD.xz / length(uSolD.xz); float al = texture2D(uAereo, fw + vec2(l.x * 0.8 - l.y * 0.6, l.x * 0.6 + l.y * 0.8) * 0.022).a * 0.45 + texture2D(uAereo, g + vec2(l.y * 0.94 - l.x * 0.34, l.x * 0.94 + l.y * 0.34) * 0.016).a * 0.55; sol = mix(1.0, pegaSol(al, a, 2.2, max(dot(n, uSolD), 0.0)), laje); }
+  }
   if (L < 46.0) {                                             // de perto: fio de capim, torrão e pedrinha, com o sol pegando de lado
     vec2 w = vec2(p.x * 0.6 + p.z * 0.8, p.z * 0.6 - p.x * 0.8) * 0.47; float f = smoothstep(46.0, 12.0, L), h = dot(texture2D(uDet, w).rgb, k); q += (h - 0.5) * 0.85 * f;
-    if (uRelevo > 0.5) { vec2 l = vec2(uSolD.x * 0.6 + uSolD.z * 0.8, uSolD.z * 0.6 - uSolD.x * 0.8) * 0.47 * 0.022; sol = pegaSol(dot(texture2D(uDet, w + l).rgb, k), h, 1.25 * f, max(dot(n, uSolD), 0.0)); vao = 1.0 + (h - 0.5) * 0.7 * f; }
+    if (uRelevo > 0.5) { vec2 l = vec2(uSolD.x * 0.6 + uSolD.z * 0.8, uSolD.z * 0.6 - uSolD.x * 0.8) * 0.47 * 0.022; sol *= pegaSol(dot(texture2D(uDet, w + l).rgb, k), h, 1.25 * f, max(dot(n, uSolD), 0.0)); vao = 1.0 + (h - 0.5) * 0.7 * f; }
   }
-  a = mix(vec3(dot(a, vec3(0.3, 0.6, 0.1))), a, 0.94) * mix(vec3(0.76), vec3(0.46, 0.43, 0.38), m.g); a *= mix(vec3(1.0), foto, (0.72 * g + 0.34) * (1.0 - 0.62 * smoothstep(120.0, 700.0, L))); a *= mix(vec3(1.0), mix(vec3(0.86, 1.03, 0.94), vec3(1.13, 0.99, 0.84), clamp(q * 1.6 - 0.3, 0.0, 1.0)), 0.35 + 0.5 * g); return a * (0.12 + 1.76 * max(q, 0.0)); }`;
+  a = mix(vec3(dot(a, vec3(0.3, 0.6, 0.1))), a, 0.94) * mix(vec3(0.76), vec3(0.46, 0.43, 0.38) * pedra, m.g); a *= mix(vec3(1.0), foto, (0.72 * g + 0.34) * (1.0 - 0.62 * smoothstep(120.0, 700.0, L))); a *= mix(vec3(1.0), mix(vec3(0.86, 1.03, 0.94), vec3(1.13, 0.99, 0.84), clamp(q * 1.6 - 0.3, 0.0, 1.0)), 0.35 + 0.5 * g); return a * (0.12 + 1.76 * max(q, 0.0)); }`;
 
 export class Terreno {
   constructor(chao, u) {

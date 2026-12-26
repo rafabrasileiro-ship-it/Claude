@@ -22,7 +22,7 @@ export class Cidades {
       muro: new THREE.ShaderMaterial({ uniforms: uni(1 / 512, { uMuros: { value: tex.muros }, uLuzM: { value: tex.luzParede } }), vertexShader: VERT, fragmentShader: `precision highp sampler2DArray; varying vec3 vP; varying vec2 vU, vL; varying vec4 vC; varying float vAlto; uniform sampler2DArray uMuros; uniform sampler2D uLuzM; ${AR} ${RELEVO}
         void main() { float cam = floor(vC.a + 0.5); vec4 t = texture(uMuros, vec3(vU, cam)); vec3 n = normalize(cross(dFdx(vP), dFdy(vP))), a = t.rgb * vC.rgb * 0.86, l = texture2D(uLuzM, vL).rgb; float sol = 1.0, vao = 1.0;
           if (uRelevo > 0.5) {
-            float d = distance(vP, cameraPosition), nl = dot(n, uSolD); vec2 s = rumoDoSol(vP, n, vU); if (d < 70.0 && nl > 0.0) sol = pegaSol(texture(uMuros, vec3(vU + s * 0.014, cam)).a, t.a, 3.2 * smoothstep(70.0, 30.0, d), nl); vao = 0.62 + 0.76 * t.a;
+            float d = distance(vP, cameraPosition), nl = dot(n, uSolD); vec2 s = rumoDoSol(vP, n, vU); if (d < 70.0 && nl > 0.0) sol = pegaSol(texture(uMuros, vec3(vU + s * 0.014, cam)).a, t.a, (cam < 2.5 ? 1.5 : 3.2) * smoothstep(70.0, 30.0, d), nl); vao = 0.62 + 0.76 * t.a;
             // manchas de chuva, reboco velho e a sujeira que sobe do chão
             vec3 m = texture(uMuros, vec3(vU * 0.137 + 0.31, 2.0)).rgb; float man = dot(m, vec3(0.35, 0.45, 0.2)) - 0.60, pe = smoothstep(1.7, 0.0, vAlto + man * 2.6) * step(abs(n.y), 0.5); a *= 1.0 + clamp(man, -0.35, 0.25) * (cam < 1.5 ? 0.62 : 0.42); a = mix(a, a * vec3(0.60, 0.55, 0.46), pe * 0.75);
           }
