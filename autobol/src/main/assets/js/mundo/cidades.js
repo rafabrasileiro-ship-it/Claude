@@ -1,27 +1,40 @@
 // Cidades, sítios, pontes e muros: paredes com textura em camadas, janelas e portas de um atlas de fachadas, grades recortadas. A luz já vem pronta.
 import * as THREE from '../lib/three.module.min.js';
-import { AR, FIM, Pedacos, RECORTE, pontos } from './comum.js';
+import { AR, FIM, Pedacos, RECORTE, RELEVO, pontos } from './comum.js';
 import { LE_SOMBRA } from '../sombra.js';
 import { medida } from './pacote.js';
 
 const LADO_MURO = 512;
-/** Texturas de parede empilhadas numa imagem só viram uma textura em camadas. */
-export function camadas(img, lado = LADO_MURO, aniso = 4) {
-  const n = Math.round(img.height / img.width), d = new Uint8Array(lado * lado * 4 * n); for (let i = 0; i < n; i++) d.set(pontos(img, lado, lado, 0, i * img.width, img.width, img.width), i * lado * lado * 4);
+/** Texturas de parede empilhadas numa imagem só viram uma textura em camadas; a outra imagem traz o relevo de cada uma, que vai no alfa. */
+export function camadas(img, alt, lado = LADO_MURO, aniso = 4) {
+  const n = Math.round(img.height / img.width), d = new Uint8Array(lado * lado * 4 * n); for (let i = 0; i < n; i++) { const c = pontos(img, lado, lado, 0, i * img.width, img.width, img.width), h = pontos(alt, lado, lado, 0, i * alt.width, alt.width, alt.width); for (let k = 0; k < c.length; k += 4) c[k + 3] = h[k]; d.set(c, i * lado * lado * 4); }
   const t = new THREE.DataArrayTexture(d, lado, lado, n); t.format = THREE.RGBAFormat; t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = aniso; t.needsUpdate = true; t.onUpdate = () => { t.image.data = null; t.onUpdate = null; }; return t;
 }
 
-const VERT = `attribute vec2 luz; attribute vec4 cor; varying vec3 vP; varying vec2 vU, vL; varying vec4 vC; uniform float uEscUv;
-  void main() { vec4 p = modelMatrix * vec4(position, 1.0); vP = p.xyz; vU = uv * uEscUv; vL = luz; vC = vec4(pow(cor.rgb * 1.3, vec3(2.2)), cor.a * 255.0); gl_Position = projectionMatrix * viewMatrix * p; }`;
+const VERT = `precision highp sampler2D; attribute vec2 luz; attribute vec4 cor; varying vec3 vP; varying vec2 vU, vL; varying vec4 vC; varying float vAlto; uniform float uEscUv; uniform sampler2D uAlt;
+  float altura(vec2 p) { vec2 q = clamp((p + 1600.0) / 3.125, 0.0, 1023.99); ivec2 i = ivec2(q); vec2 f = q - vec2(i); return mix(mix(texelFetch(uAlt, i, 0).r, texelFetch(uAlt, i + ivec2(1, 0), 0).r, f.x), mix(texelFetch(uAlt, i + ivec2(0, 1), 0).r, texelFetch(uAlt, i + 1, 0).r, f.x), f.y); }
+  void main() { vec4 p = modelMatrix * vec4(position, 1.0); vP = p.xyz; vU = uv * uEscUv; vL = luz; vC = vec4(pow(cor.rgb * 1.3, vec3(2.2)), cor.a * 255.0); vAlto = p.y - altura(p.xz); gl_Position = projectionMatrix * viewMatrix * p; }`;
 
 export class Cidades {
   constructor(pacotes, tex, u) {
-    this.grupo = new THREE.Group(); this.grupo.matrixAutoUpdate = false; this.itens = []; this.perto = [2800, 650, 150]; const uni = (esc, ex) => ({ ...u, uEscUv: { value: esc }, ...ex });
+    this.grupo = new THREE.Group(); this.grupo.matrixAutoUpdate = false; this.itens = []; this.perto = [2800, 650, 150]; const uni = (esc, ex) => ({ ...u, uEscUv: { value: esc }, uAlt: { value: tex.altura }, ...ex });
     this.mats = {
-      muro: new THREE.ShaderMaterial({ uniforms: uni(1 / 512, { uMuros: { value: tex.muros }, uLuzM: { value: tex.luzParede } }), vertexShader: VERT, fragmentShader: `precision highp sampler2DArray; varying vec3 vP; varying vec2 vU, vL; varying vec4 vC; uniform sampler2DArray uMuros; uniform sampler2D uLuzM; ${AR}
-        void main() { vec3 a = texture(uMuros, vec3(vU, floor(vC.a + 0.5))).rgb * vC.rgb; vec3 c = a * (luzDe(texture2D(uLuzM, vL).rgb, 1.0) + farol(vP, normalize(cross(dFdx(vP), dFdy(vP))))); gl_FragColor = vec4(comAr(c, vP), 1.0);${FIM}}` }),
-      muro_chao: new THREE.ShaderMaterial({ uniforms: uni(1 / 512, { uMuros: { value: tex.muros }, uLuzM: { value: tex.luzChao } }), vertexShader: VERT, fragmentShader: `precision highp sampler2DArray; varying vec3 vP; varying vec2 vU, vL; varying vec4 vC; uniform sampler2DArray uMuros; uniform sampler2D uLuzM; ${AR} ${LE_SOMBRA}
-        void main() { vec3 a = texture(uMuros, vec3(vU, floor(vC.a + 0.5))).rgb * vC.rgb; float s = passaSol(vP.xz - uSolD.xz / uSolD.y * vP.y); a *= 0.80; vec3 c = a * (luzDe(texture2D(uLuzM, vL).rgb, s) + farol(vP, vec3(0.0, 1.0, 0.0))); gl_FragColor = vec4(comAr(c, vP), 1.0);${FIM}}` }),
+      muro: new THREE.ShaderMaterial({ uniforms: uni(1 / 512, { uMuros: { value: tex.muros }, uLuzM: { value: tex.luzParede } }), vertexShader: VERT, fragmentShader: `precision highp sampler2DArray; varying vec3 vP; varying vec2 vU, vL; varying vec4 vC; varying float vAlto; uniform sampler2DArray uMuros; uniform sampler2D uLuzM; ${AR} ${RELEVO}
+        void main() { float cam = floor(vC.a + 0.5); vec4 t = texture(uMuros, vec3(vU, cam)); vec3 n = normalize(cross(dFdx(vP), dFdy(vP))), a = t.rgb * vC.rgb * 0.86, l = texture2D(uLuzM, vL).rgb; float sol = 1.0, vao = 1.0;
+          if (uRelevo > 0.5) {
+            float d = distance(vP, cameraPosition), nl = dot(n, uSolD); vec2 s = rumoDoSol(vP, n, vU); if (d < 70.0 && nl > 0.0) sol = pegaSol(texture(uMuros, vec3(vU + s * 0.014, cam)).a, t.a, 3.2 * smoothstep(70.0, 30.0, d), nl); vao = 0.62 + 0.76 * t.a;
+            // manchas de chuva, reboco velho e a sujeira que sobe do chão
+            vec3 m = texture(uMuros, vec3(vU * 0.137 + 0.31, 2.0)).rgb; float man = dot(m, vec3(0.35, 0.45, 0.2)) - 0.60, pe = smoothstep(1.7, 0.0, vAlto + man * 2.6) * step(abs(n.y), 0.5); a *= 1.0 + clamp(man, -0.35, 0.25) * (cam < 1.5 ? 0.62 : 0.42); a = mix(a, a * vec3(0.60, 0.55, 0.46), pe * 0.75);
+          }
+          vec3 c = a * (luzRel(l, sol, vao) + farol(vP, n)); gl_FragColor = vec4(comAr(c, vP), 1.0);${FIM}}` }),
+      muro_chao: new THREE.ShaderMaterial({ uniforms: uni(1 / 512, { uMuros: { value: tex.muros }, uLuzM: { value: tex.luzChao } }), vertexShader: VERT, fragmentShader: `precision highp sampler2DArray; varying vec3 vP; varying vec2 vU, vL; varying vec4 vC; uniform sampler2DArray uMuros; uniform sampler2D uLuzM; ${AR} ${LE_SOMBRA} ${RELEVO}
+        void main() { float cam = floor(vC.a + 0.5); vec4 t = texture(uMuros, vec3(vU, cam)); vec3 a = t.rgb * vC.rgb * 0.80, l = texture2D(uLuzM, vL).rgb, n = vec3(0.0, 1.0, 0.0), br = vec3(0.0); float s = passaSol(vP.xz - uSolD.xz / uSolD.y * vP.y), sol = 1.0, vao = 1.0;
+          if (uRelevo > 0.5) {
+            float d = distance(vP, cameraPosition); vec3 v = (vP - cameraPosition) / d; vec2 r = rumoDoSol(vP, n, vU); if (d < 60.0) sol = pegaSol(texture(uMuros, vec3(vU + r * 0.014, cam)).a, t.a, 2.6 * smoothstep(60.0, 22.0, d), uSolD.y); vao = 0.60 + 0.80 * t.a;
+            vec3 m = texture(uMuros, vec3(vU * 0.093 + 0.17, 2.0)).rgb; a *= 1.0 + clamp(dot(m, vec3(0.35, 0.45, 0.2)) - 0.60, -0.35, 0.25) * 0.55;
+            float f = pow(1.0 - clamp(-v.y, 0.0, 1.0), 5.0), liso = (cam == 14.0 ? 0.15 : 0.75) * smoothstep(0.30, 0.62, t.a), h = pow(max(dot(normalize(uSolD - v), n), 0.0), 46.0); br = (uCeuC * l.g * l.g * (0.03 + 0.55 * f) + uSolC * l.r * l.r * s * h * (0.05 + 0.6 * f)) * liso;      // pedra e asfalto gastos brilham contra a luz
+          }
+          vec3 c = a * (luzRel(l, s * sol, vao) + farol(vP, n)) + br; gl_FragColor = vec4(comAr(c, vP), 1.0);${FIM}}` }),
       vao: new THREE.ShaderMaterial({ uniforms: uni(1 / 8192, { uFach: { value: tex.fachadas }, uLuzM: { value: tex.luzParede } }), vertexShader: VERT, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -8, ...RECORTE, side: THREE.FrontSide, fragmentShader: `varying vec3 vP; varying vec2 vU, vL; varying vec4 vC; uniform sampler2D uFach, uLuzM; uniform samplerCube uAmb; uniform float uAmbF, uNoite; ${AR}
         void main() { vec4 t = texture2D(uFach, vU); float vid = (1.0 - smoothstep(0.08, 0.20, abs(t.a - 0.502))) * (1.0 - smoothstep(0.32, 0.44, t.r)), par = 1.0 - smoothstep(0.12, 0.34, t.a), cob = 1.0 - par * smoothstep(0.47, 0.55, t.r); if (cob < 0.02) discard; vec3 a = t.rgb * mix(vec3(1.0), vC.rgb * 1.706, par), n = normalize(cross(dFdx(vP), dFdy(vP))), l = luzDe(texture2D(uLuzM, vL).rgb, 1.0) + farol(vP, n), c = a * l;
           // na borda do recorte a transparência também passa por 0,5: só é vidro se não houver recorte colado, senão a janela acesa ganhava contorno branco

@@ -37,7 +37,7 @@ def muros():
     d = lambda i, r='1k': ph(i, 'Diffuse', r); L = {}
     L['reboco'] = camada(d('painted_plaster_wall'), '#f0ede6', .9, 60); L['reboco_gasto'] = camada(d('plaster_stone_wall_01'), '#e2d9ca', .85, 120); L['reboco_tijolo'] = camada(d('damaged_plaster'), '#d8c3ae', 1.0, 150)
     L['pedra_amarela'] = camada(d('yellow_stone_wall'), '#cdb68c', 1.0, 80); L['pedra_solta'] = camada(d('stone_wall'), '#b3a68f', 1.05, 80); L['pedra_cinza'] = camada(d('castle_wall_slates'), '#a39d90', 1.0, 80); L['pedra_clara'] = camada(d('white_sandstone_bricks_03'), '#d4c9b2', 1.0, 80); L['tijolo'] = camada(d('castle_brick_02_white'), '#bb8c6b', .9, 80)
-    L['telha'] = camada(d('clay_roof_tiles_02'), '#bd7450', 1.1, 80, satura=1.1); L['telha_velha'] = camada(d('clay_roof_tiles'), '#a9785a', 1.05, 80)
+    L['telha'] = camada(d('clay_roof_tiles_02'), '#b4785a', 1.05, 80, satura=.62); L['telha_velha'] = camada(d('clay_roof_tiles'), '#a27a62', 1.05, 80, satura=.75)
     L['calcamento'] = camada(d('cobblestone_floor_08'), '#98928a', 1.0, 80); L['piazza'] = camada(d('herringbone_pavement'), '#b39f86', 1.0, 80); L['laje'] = camada(d('granite_tile_03'), '#b8b0a2', 1.0, 80); L['asfalto'] = camada(d('asphalt_04'), '#6b6967', 1.0, 80); L['cascalho'] = camada(d('gravel_floor'), '#dccfb2', .9, 60); L['madeira'] = camada(d('wood_shutter'), '#b1885c', 1.0, 60)
     L['marmore'] = camada(acg('Marble012', 'Color'), '#ece8df', .8, 60, satura=.5); r = np.random.RandomState(5); L['liso'] = np.clip(.965 + .02 * np.stack([borra_ciclico(r.rand(512, 512).astype('f4'), 2.0)] * 3, -1) - .01, 0, 1)
     f = [L[n] for n in CAMADAS]; grava(np.concatenate(f, 0), 'muros.webp', 80); im = Image.new('RGB', (6 * 256, 3 * 256))
@@ -46,8 +46,37 @@ def muros():
     im.save(os.path.join(TRAB, 'muros_p.png'))
 
 
+def alturas():
+    """Relevo de cada camada de muros.webp (vai no alfa da textura): .5 é a face, os vãos ficam mais escuros. A força já vem na amplitude."""
+    F = dict(reboco=('painted_plaster_wall', .30), reboco_gasto=('plaster_stone_wall_01', .75), reboco_tijolo=('damaged_plaster', .85), pedra_amarela=('yellow_stone_wall', 1.0), pedra_solta=('stone_wall', 1.05), pedra_cinza=('castle_wall_slates', 1.0), pedra_clara=('white_sandstone_bricks_03', .85), tijolo=('castle_brick_02_white', .8), telha=('clay_roof_tiles_02', 1.3), telha_velha=('clay_roof_tiles', 1.3),
+             calcamento=('cobblestone_floor_08', 1.1), piazza=('herringbone_pavement', .8), laje=('granite_tile_03', .55), asfalto=('asphalt_04', .5), cascalho=('gravel_floor', .8), madeira=('wood_shutter', .9)); sai = []
+    for n in CAMADAS:
+        if n not in F:
+            sai.append(np.full((512, 512), .5, 'f4')); continue
+        id, k = F[n]; a = np.asarray(ph(id, 'Displacement').convert('F').resize((512, 512), Image.LANCZOS), 'f4'); a = a / max(a.max(), 1); a = a - borra_ciclico2(a, 70); a = a / max(np.percentile(np.abs(a), 96), 1e-4); sai.append(np.clip(.5 + a * .42 * k / 1.3, 0, 1))
+    im = Image.fromarray((np.concatenate(sai, 0) * 255 + .5).astype('u1')); arq = os.path.join(TEX, 'muros_alt.webp'); im.convert('RGB').save(arq, quality=78, method=6); print('muros_alt', im.size, os.path.getsize(arq) // 1024, 'KB'); f = Image.new('L', (6 * 256, 3 * 256))
+    for i, a in enumerate(sai):
+        f.paste(Image.fromarray((a * 255).astype('u1')).resize((256, 256)), (i % 6 * 256, i // 6 * 256))
+    f.save(os.path.join(TRAB, 'muros_alt_p.png'))
+
+
 def det():
-    d = lambda i: ph(i, 'Diffuse'); f = lambda im, p, k: neutro(cinza(im, 1024), p, k); g = f(d('withered_grass'), 40, 1.0) * .6 + f(d('leafy_grass'), 40, 1.0) * .4; s = f(d('farm_soil'), 40, .9); r = f(d('rock_face_03'), 60, 1.05); grava(np.stack([np.clip((g - .5) * 1.25 + .5, 0, 1), s, r], -1), 'chao_det.webp', 78)
+    """Claro e escuro do chão de perto: capim seco (R), terra com pedrinhas (G) e rocha (B)."""
+    from scipy import ndimage as nd
+    def f(ids, passa, forca, nit=.5):
+        a = 0
+        for i, k in ids:
+            b = np.asarray(ph(i, 'Diffuse').convert('L').resize((1024, 1024), Image.LANCZOS), 'f4') / 255; b = b + nit * (b - nd.gaussian_filter(b, 1.6, mode='wrap')); b = b - borra_ciclico2(b, passa); a = a + b / b.std() * k
+        return np.clip(.5 + a / a.std() * .155 * forca, 0, 1)
+    grava(np.stack([f([('withered_grass', 1.0), ('leafy_grass', .35)], 36, 1.0), f([('stony_dirt_path', 1.0), ('farm_soil', .8)], 40, .95), f([('rock_face_03', 1.0)], 60, 1.05)], -1), 'chao_det.webp', 84)
+
+
+def aereo():
+    """O campo visto do alto (46 m por repetição): só a variação de cor em volta da média, para multiplicar a cor de cada lugar da ilha."""
+    from scipy import ndimage as nd
+    def f(i, k, sat):
+        a = lin(np.asarray(ph(i, 'Diffuse').convert('RGB').resize((1024, 1024), Image.LANCZOS), 'f4') / 255); a = a / np.maximum(np.stack([nd.gaussian_filter(a[..., c], 170, mode='wrap') for c in range(3)], -1), .004); l = a.mean(-1, keepdims=True); return np.clip(l + (a - l) * sat, .05, 4) ** k
+    a, b = f('aerial_grass_rock', .85, .55), f('rocky_terrain_02', .95, .45); r = np.random.RandomState(21).rand(1024, 1024).astype('f4'); m = nd.gaussian_filter(r, 90, mode='wrap'); m = suave(-.6, .6, (m - m.mean()) / m.std())[..., None]; c = a * m + b * (1 - m); c = c / c.mean((0, 1)); grava(srgb(np.clip(c * .25, 0, 1)), 'aereo.webp', 80)
 
 
 def pistas():
@@ -105,5 +134,5 @@ def ceus():
 
 
 if __name__ == '__main__':
-    for f in sys.argv[1:] or ('muros', 'det', 'pistas', 'agua', 'ceus'):
+    for f in sys.argv[1:] or ('muros', 'alturas', 'det', 'aereo', 'pistas', 'agua', 'ceus'):
         globals()[f]()

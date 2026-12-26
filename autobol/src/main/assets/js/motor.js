@@ -16,11 +16,16 @@ const PONTOS = 3.7e6;                                       // teto de pontos na
 const solta = m => { for (const k in m.pecas) m.pecas[k].geo && m.pecas[k].geo.dispose(); };
 const movel = matchMedia('(pointer: coarse)').matches;
 
+/** Revelação de foto: a curva de filme, com as cores muito vivas desbotando um pouco no claro (e mais barata que a do three.js). */
+THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }', `vec3 CustomToneMapping( vec3 color ) {
+  vec3 c = color * toneMappingExposure * 0.92; c = vec3( dot( c, vec3( 0.880, 0.080, 0.040 ) ), dot( c, vec3( 0.055, 0.895, 0.050 ) ), dot( c, vec3( 0.045, 0.095, 0.860 ) ) );
+  return clamp( c * ( 2.51 * c + 0.03 ) / ( c * ( 2.43 * c + 0.59 ) + 0.14 ), 0.0, 1.0 ); }`);
+
 export class Motor {
   constructor(canvas, prefs) {
     this.prefs = prefs; this.canvas = canvas;
     const r = this.r = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', stencil: false });
-    r.toneMapping = THREE.ACESFilmicToneMapping; r.info.autoReset = false; r.setClearColor(0xffffff, 1); this.presos = new Set();
+    r.toneMapping = THREE.CustomToneMapping; r.info.autoReset = false; r.setClearColor(0xffffff, 1); this.presos = new Set();
     this.E = null; this.ritmo = new Ritmo({ pesos: NIVEIS.map(n => n[0] * n[0]) }); this.escolhe();
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.perdido = true; }); canvas.addEventListener('webglcontextrestored', () => location.reload());
   }

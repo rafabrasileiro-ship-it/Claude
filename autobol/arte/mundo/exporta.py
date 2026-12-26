@@ -79,12 +79,14 @@ def cidade_(nome):
 
 
 def verde_():
-    p = Pacote(); q = {}
+    p = Pacote(); q = {}; mo = {}
     for t in TIPOS:
-        L = [a for a in so['plantas'] if a[0] == t]; L.sort(key=lambda a: (int((a[2] + 1600) // 100), int((a[1] + 1600) // 100))); p.add('a_' + t, np.array([[a[1], a[2]] for a in L]), .05, 32).add('s_' + t, np.array([[a[3] * 100, (a[4] % 6.28318) * 40.5] for a in L]), 1, 16); m = P3[t]; p.add('m_' + t + '_p', m['pos'], .002, 32).add('m_' + t + '_uv', m['uv'], 1 / 4096, 16).add('m_' + t + '_n', m['nor'], 1 / 127, 16).add('m_' + t + '_l', np.stack([m['sol'], m['ceu'], m['tronco']], 1), 1 / 255, 16).add('m_' + t + '_i', m['idx'], 1, 16); q[t] = [RAIO[t], ALTURA[t]] + list(DIM[t])
+        L = [a for a in so['plantas'] if a[0] == t]; L.sort(key=lambda a: (int((a[2] + 1600) // 100), int((a[1] + 1600) // 100))); p.add('a_' + t, np.array([[a[1], a[2]] for a in L]), .05, 32).add('s_' + t, np.array([[a[3] * 100, (a[4] % 6.28318) * 40.5] for a in L]), 1, 16); q[t] = [RAIO[t], ALTURA[t]]
+    for t, m in P3['P'].items():                                     # modelos de arvores.py: malha de perto e o lugar do retrato
+        p.add('m_' + t + '_p', m['pos'], .002, 32).add('m_' + t + '_uv', m['uv'], 1 / 4096, 16).add('m_' + t + '_n', m['nor'], 1 / 127, 16).add('m_' + t + '_l', np.stack([m['sol'], m['ceu'], m['tronco']], 1), 1 / 255, 16).add('m_' + t + '_i', m['idx'], 1, 16); mo[t] = dict(d=list(m['dim']), q=m['quadro'], t=m['tinta'], f=m['folha'], c=m['casca'])
     for k, n in ((VINHA, 'vinha'), (GIRASSOL, 'girassol')):
         L = so['fila'][k]; L.sort(key=lambda a: (int((a[1] + 1600) // 50), int((a[0] + 1600) // 50))); p.add('f_' + n, np.array([[a[0], a[1]] for a in L]), .05, 32).add('g_' + n, np.array([a[2] % math.pi for a in L]), math.pi / 255, 16)
-    L = sorted(so['rochas'], key=lambda a: (int((a[1] + 1600) // 100), int((a[0] + 1600) // 100))); p.add('rocha', np.array(L), .02, 32); p.salva('verde.json', tipos=q)
+    L = sorted(so['rochas'], key=lambda a: (int((a[1] + 1600) // 100), int((a[0] + 1600) // 100))); p.add('rocha', np.array(L), .02, 32); p.salva('verde.json', tipos=q, modelos=mo)
 
 
 def lugares_():
@@ -111,7 +113,6 @@ if __name__ == '__main__':
         for n in C:
             cidade_(n)
     if 'verde' in quais:
-        from plantas3d import DIM
         P3 = pickle.load(open(os.path.join(TRAB, 'plantas3d.pkl'), 'rb')); verde_()
     for n, f in (('relevo', relevo_), ('estradas', estradas_), ('lugares', lugares_), ('imagens', imagens)):
         if n in quais:

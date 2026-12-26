@@ -72,11 +72,11 @@ function criaVeto(chao) {
 const mapaR = (d, n, linear = true) => { const t = new THREE.DataTexture(d, n, n, THREE.RedFormat, THREE.UnsignedByteType); t.unpackAlignment = 1; t.magFilter = t.minFilter = linear ? THREE.LinearFilter : THREE.NearestFilter; t.needsUpdate = true; return t; };
 
 export async function carregaMundo(renderer, { hora = 'dia', avanca = () => {}, aniso = 4 } = {}) {
-  const pouco = modesto(), T = 'tex/', M = 'mundo/'; let feitos = 0; const total = 25, conta = p => p.then(r => { avanca(Math.min(1, ++feitos / total)); return r; }), tx = (n, o) => conta(textura(n, o));
-  const [relevo, estradas, verdeP, lugares, chaoT, luzTerra, luzChao, luzParede, mistura, murosI, detalhe, pistasT, agua, fachadas, folhas, arvores, imgLuz, ...cids] = await Promise.all([
+  const pouco = modesto(), T = 'tex/', M = 'mundo/'; let feitos = 0; const total = 27, conta = p => p.then(r => { avanca(Math.min(1, ++feitos / total)); return r; }), tx = (n, o) => conta(textura(n, o));
+  const [relevo, estradas, verdeP, lugares, chaoT, luzTerra, luzChao, luzParede, mistura, murosI, detalhe, pistasT, agua, fachadas, folhas, arvores, casca, aereo, imgLuz, ...cids] = await Promise.all([
     conta(pacote(M + 'relevo.json')), conta(pacote(M + 'estradas.json')), conta(pacote(M + 'verde.json')), conta(fetch(M + 'lugares.json').then(r => r.json())),
-    tx(M + 'chao.webp', { aniso, reduz: pouco }), tx(M + 'luz_terra.webp', { dados: true, reduz: pouco }), tx(M + 'luz_chao.webp', { dados: true, mips: false }), tx(M + 'luz_parede.webp', { dados: true, mips: false }), tx(M + 'mistura.webp', { dados: true }), conta(imagem(T + 'muros.webp')),
-    tx(T + 'chao_det.webp', { dados: true, repete: true, aniso }), tx(T + 'pistas.webp', { repete: true, aniso: 8, reduz: pouco }), tx(T + 'agua.webp', { dados: true, repete: true }), tx(T + 'fachadas.webp', { aniso }), tx(T + 'folhas.webp', {}), tx(T + 'arvores.webp', { dados: true }), conta(imagem(M + 'luz_terra.webp')), ...CIDADES.map(n => conta(pacote(`${M}cidade_${n}.json`)))]);
+    tx(M + 'chao.webp', { aniso, reduz: pouco }), tx(M + 'luz_terra.webp', { dados: true, reduz: pouco }), tx(M + 'luz_chao.webp', { dados: true, mips: false }), tx(M + 'luz_parede.webp', { dados: true, mips: false }), tx(M + 'mistura.webp', { dados: true }), conta(Promise.all([imagem(T + 'muros.webp'), imagem(T + 'muros_alt.webp')])),
+    tx(T + 'chao_det.webp', { dados: true, repete: true, aniso }), tx(T + 'pistas.webp', { repete: true, aniso: 8, reduz: pouco }), tx(T + 'agua.webp', { dados: true, repete: true }), tx(T + 'fachadas.webp', { aniso }), tx(T + 'folhas.webp', {}), tx(T + 'arvores.webp', { dados: true, reduz: pouco }), tx(T + 'casca.webp', { dados: true, repete: true }), tx(T + 'aereo.webp', { repete: true, aniso }), conta(imagem(M + 'luz_terra.webp')), ...CIDADES.map(n => conta(pacote(`${M}cidade_${n}.json`)))]);
   const pac = {}; CIDADES.forEach((n, i) => { pac[n] = cids[i]; }); const chao = new Chao({ relevo, estradas, cidades: pac, lugares });
   { const d = pontos(mistura.image, 512, 512), a = new Uint8Array(512 * 512 * 3); for (let i = 0; i < 512 * 512; i++) { a[i * 3] = d[i * 4]; a[i * 3 + 1] = d[i * 4 + 1]; a[i * 3 + 2] = d[i * 4 + 2]; } chao.mistura = { a, lado: 512, c: 3 }; }
   const NL = 1024, luzCpu = new Uint8Array(NL * NL * 3); { const d = pontos(imgLuz, NL, NL); for (let i = 0; i < NL * NL; i++) { luzCpu[i * 3] = d[i * 4]; luzCpu[i * 3 + 1] = d[i * 4 + 1]; luzCpu[i * 3 + 2] = d[i * 4 + 2]; } }
@@ -85,16 +85,16 @@ export async function carregaMundo(renderer, { hora = 'dia', avanca = () => {}, 
   const sombra = new Sombra(SOL), cena = new THREE.Scene(), vis = { exposicao: 1, ambiente: 1 }, cubos = {}, uCeu = { value: null };
   const u = {
     uT: { value: 0 }, uSolD: { value: SOL.clone() }, uSolC: { value: V3() }, uCeuC: { value: V3() }, uLampC: { value: V3() }, uNevA: { value: V3() }, uNevB: { value: V3() }, uNev: { value: 0 }, uNoite: { value: 0 }, uAguaC: { value: V3() },
-    uFarP: { value: new THREE.Vector4(0, 0, 0, 0) }, uFarD: { value: V3(0, 0, 1) }, uFarC: { value: V3(4.2, 3.4, 2.2) }, uAmb: { value: null }, uAmbF: { value: 1 }, uGira: { value: 0.5 - Math.atan2(SOL.z, SOL.x) / (2 * Math.PI) }, uGanho: { value: 1 }, uDisco: { value: 1 }, ...sombra.u,
+    uFarP: { value: new THREE.Vector4(0, 0, 0, 0) }, uFarD: { value: V3(0, 0, 1) }, uFarC: { value: V3(4.2, 3.4, 2.2) }, uAmb: { value: null }, uAmbF: { value: 1 }, uGira: { value: 0.5 - Math.atan2(SOL.z, SOL.x) / (2 * Math.PI) }, uGanho: { value: 1 }, uDisco: { value: 1 }, uRelevo: { value: 1 }, ...sombra.u,
     uCampo: { value: new THREE.Vector4(1, 1, 1, 1) }, mundo: true,
   };
   const uShader = { ...u }; delete uShader.mundo; delete uShader.uCampo;
-  const terreno = new Terreno(chao, { ...uShader, uChao: { value: chaoT }, uLuzT: { value: luzTerra }, uMist: { value: mistura }, uDet: { value: detalhe } });
+  const terreno = new Terreno(chao, { ...uShader, uChao: { value: chaoT }, uLuzT: { value: luzTerra }, uMist: { value: mistura }, uDet: { value: detalhe }, uAereo: { value: aereo } });
   const fundo = new Uint8Array(1025 * 1025); for (let i = 0; i < fundo.length; i++) fundo[i] = Math.max(0, Math.min(255, (1 - chao.H[i]) / 13 * 255)); const fundoT = mapaR(fundo, 1025), veto = mapaR(criaVeto(chao), 2048);
-  const muros = camadas(murosI, pouco ? 256 : 512, aniso), px = pontos(folhas.image, 256, 256), mediaFolha = (x, y, w, h) => { let r = 0, g = 0, b = 0, n = 0; for (let i = y >> 2; i < (y + h) >> 2; i++) for (let j = x >> 2; j < (x + w) >> 2; j++) { const k = (i * 256 + j) * 4; if (px[k + 3] > 150) { r += (px[k] / 255) ** 2.2; g += (px[k + 1] / 255) ** 2.2; b += (px[k + 2] / 255) ** 2.2; n++; } } return [r / n, g / n, b / n]; };
+  const muros = camadas(murosI[0], murosI[1], pouco ? 256 : 512, aniso);
   await new Promise(ok => setTimeout(ok, 0)); avanca(0.97);
-  const tex = { altura: terreno.tex, luzTerra, luzChao, luzParede, muros, fachadas, folhas, arvores, mistura, chao: chaoT, detalhe, veto, agua, fundo: fundoT, mediaFolha };
-  const pistas = new Pistas(chao, pistasT, { ...uShader, uChao: { value: chaoT }, uLuzT: { value: luzTerra }, uDet: { value: detalhe } }), cidades = new Cidades(pac, tex, uShader), verde = new Verde(verdeP, chao, tex, uShader);
+  const tex = { altura: terreno.tex, luzTerra, luzChao, luzParede, muros, fachadas, folhas, arvores, mistura, chao: chaoT, detalhe, veto, agua, fundo: fundoT, casca };
+  const pistas = new Pistas(chao, pistasT, { ...uShader, uChao: { value: chaoT }, uLuzT: { value: luzTerra }, uDet: { value: detalhe }, uMuros: { value: muros } }), cidades = new Cidades(pac, tex, uShader), verde = new Verde(verdeP, chao, tex, uShader);
   for (const [x, z, t] of verde.rochas) chao.S.push([x, z, 1, 0, t * 0.62, t * 0.62, chao.terra(x, z) - 1, chao.terra(x, z) + t * 0.75]);
   for (const [x, z, e, tipo, , , y] of verde.arvores) if (TRONCO[tipo]) chao.redondo(x, z, TRONCO[tipo] * e, y - 1, y + 5);
   const mar = criaAgua(uShader, tex, lugares.rio, chao), abobada = criaCeu(uShader, uCeu); cena.add(terreno.malha, pistas.malha, cidades.grupo, verde.grupo, mar, abobada);
@@ -122,10 +122,10 @@ export async function carregaMundo(renderer, { hora = 'dia', avanca = () => {}, 
     prepara(cam) { cam.updateMatrixWorld(); visao.olha(cam); terreno.escolhe(visao, Math.max(0, visao.y - Math.max(0, chao.terra(visao.x, visao.z)) - 12)); pistas.escolhe(visao); cidades.escolhe(visao); verde.escolhe(visao); },
     /** nivel 0 (caprichado) a 6 (leve). */
     qualidade(nivel, sombraLado) {
-      const l = nivel; terreno.alcance = [190, 175, 160, 145, 130, 115, 100][l]; cidades.perto = [[2800, 700, 170], [2600, 620, 150], [2300, 540, 125], [2000, 460, 100], [1700, 380, 80], [1500, 320, 62], [1200, 260, 50]][l]; verde.raioArvore = [38, 34, 31, 28, 25, 22, 19][l]; verde.raioFila = [170, 160, 145, 125, 105, 85, 68][l]; verde.densidade([48, 42, 36, 28, 20, 0, 0][l]); verde.refaz(); pistas.longe = [470, 450, 420, 390, 360, 320, 290][l]; pistas.mat.uniforms.uLonge.value = pistas.longe; E.objetos.alcance = [105, 95, 85, 75, 65, 55, 45][l]; E.objetos.ux = 1e9; sombra.tamanho(sombraLado);
+      const l = nivel; u.uRelevo.value = l < 4 ? 1 : 0; terreno.alcance = [190, 175, 160, 145, 130, 115, 100][l]; cidades.perto = [[2800, 700, 170], [2600, 620, 150], [2300, 540, 125], [2000, 460, 100], [1700, 380, 80], [1500, 320, 62], [1200, 260, 50]][l]; verde.raioArvore = [38, 34, 31, 28, 25, 22, 19][l]; verde.raioFila = [170, 160, 145, 125, 105, 85, 68][l]; verde.densidade([68, 58, 48, 36, 24, 0, 0][l]); verde.refaz(); pistas.longe = [470, 450, 420, 390, 360, 320, 290][l]; pistas.mat.uniforms.uLonge.value = pistas.longe; E.objetos.alcance = [105, 95, 85, 75, 65, 55, 45][l]; E.objetos.ux = 1e9; sombra.tamanho(sombraLado);
     },
     atualiza(dt) { u.uT.value += dt; },
-    descarta() { E.objetos.descarta(); terreno.descarta(); pistas.descarta(); cidades.descarta(); verde.descarta(); for (const t of [chaoT, luzTerra, luzChao, luzParede, mistura, detalhe, pistasT, agua, fachadas, folhas, arvores, muros, fundoT, veto, ...Object.values(ceus)]) t.dispose(); for (const h in cubos) { cubos[h].cubo.dispose(); cubos[h].env.dispose(); } for (const o of [mar, abobada, ceuR, chaoR]) o.traverse(q => { if (q.geometry) { q.geometry.dispose(); q.material.dispose(); } }); sombra.descarta(); },
+    descarta() { E.objetos.descarta(); terreno.descarta(); pistas.descarta(); cidades.descarta(); verde.descarta(); for (const t of [chaoT, luzTerra, luzChao, luzParede, mistura, detalhe, pistasT, agua, fachadas, folhas, arvores, casca, aereo, muros, fundoT, veto, ...Object.values(ceus)]) t.dispose(); for (const h in cubos) { cubos[h].cubo.dispose(); cubos[h].env.dispose(); } for (const o of [mar, abobada, ceuR, chaoR]) o.traverse(q => { if (q.geometry) { q.geometry.dispose(); q.material.dispose(); } }); sombra.descarta(); },
   };
   E.objetos = new Objetos(E); chao.arruma(); await E.muda(hora); return E;
 }

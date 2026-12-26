@@ -10,6 +10,13 @@ vec3 comAr(vec3 c, vec3 p) { vec3 d = p - cameraPosition; float L = length(d); d
 vec3 luzDe(vec3 m, float sombra) { m *= m; return m.r * sombra * uSolC + m.g * uCeuC + m.b * uLampC; }
 vec3 farol(vec3 p, vec3 n) { vec3 d = p - uFarP.xyz; float L = length(d) + 0.01; d /= L; float c = dot(d, uFarD), f = smoothstep(0.80, 0.975, c) * smoothstep(0.35, 0.02, d.y); return uFarC * uFarP.w * f * (0.25 + 0.75 * clamp(-dot(d, n) * 4.0, 0.0, 1.0)) / (1.0 + L * L * 0.0035); }`;
 
+/** Relevo das fotos: quanto o sol pega em cada pedrinha, comparando a altura do ponto com a de um ponto um pouco mais perto do sol. Só nos níveis caprichados. */
+export const RELEVO = `
+uniform float uRelevo;
+vec2 rumoDoSol(vec3 p, vec3 n, vec2 uv) { vec3 px = dFdx(p), py = dFdy(p), l = uSolD - n * dot(uSolD, n), a = cross(py, n), b = cross(n, px); float d = dot(px, a); return (dFdx(uv) * dot(l, a) + dFdy(uv) * dot(l, b)) / (abs(d) < 1e-10 ? 1e-10 : d); }
+float pegaSol(float alem, float aqui, float forca, float nl) { return clamp(1.0 - (alem - aqui) * forca / max(nl, 0.28), 0.12, 2.1); }
+vec3 luzRel(vec3 m, float sol, float vao) { m *= m; return m.r * sol * uSolC + (m.g * uCeuC + m.b * uLampC) * vao; }`;
+
 /** Folhas e grades: o alfa vira cobertura do ponto, sem mexer no alfa da tela (senão o fundo da página vaza nas bordas). */
 export const RECORTE = { alphaToCoverage: true, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.ZeroFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor };
 

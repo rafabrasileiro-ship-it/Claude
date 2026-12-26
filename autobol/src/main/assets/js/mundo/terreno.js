@@ -1,18 +1,22 @@
 // O terreno da ilha: uma árvore de quadrados, finos perto da câmera e grossos longe, todos desenhados numa chamada só.
 // A altura vem de uma textura; perto da troca de nível os pontos deslizam até a malha mais grossa, então não há degrau nem pulo.
 import * as THREE from '../lib/three.module.min.js';
-import { AR, FIM } from './comum.js';
+import { AR, FIM, RELEVO } from './comum.js';
 import { LE_SOMBRA } from '../sombra.js';
 
 const N = 1025, Q = 8, NIVEIS = 8, PASSO = 3.125, MEIO = 1600;    // cada quadrado tem 8 x 8 casas; o maior cobre a ilha toda
 
-export const ALBEDO = `uniform sampler2D uChao, uLuzT, uMist, uDet;
-vec3 corDoChao(vec3 p, vec3 n) {
-  vec2 uv = (p.xz + 1600.0) / 3200.0; vec3 a = texture2D(uChao, uv).rgb, m = texture2D(uMist, uv).rgb; float g = max(0.0, 1.0 - m.r - m.g - m.b);
-  vec3 d1 = texture2D(uDet, p.xz * 0.19).rgb, d2 = texture2D(uDet, vec2(p.x * 0.8 - p.z * 0.6, p.x * 0.6 + p.z * 0.8) * 0.031).rgb, d = d1 * 0.62 + d2 * 0.38;
+export const ALBEDO = `uniform sampler2D uChao, uLuzT, uMist, uDet, uAereo;
+vec3 corDoChao(vec3 p, vec3 n, out float sol, out float vao) {
+  vec2 uv = (p.xz + 1600.0) / 3200.0; vec3 a = texture2D(uChao, uv).rgb, m = texture2D(uMist, uv).rgb; float g = max(0.0, 1.0 - m.r - m.g - m.b), L = distance(p, cameraPosition); vec3 k = vec3(g, m.r + m.b * 0.6, m.g + m.b * 0.4);
+  vec3 d = mix(vec3(0.5), texture2D(uDet, p.xz * 0.19).rgb, 0.72), foto = texture2D(uAereo, vec2(p.x * 0.8 - p.z * 0.6, p.x * 0.6 + p.z * 0.8) * 0.0213).rgb * 4.0; sol = 1.0; vao = 1.0;      // foto: campo visto do alto, com moitas, falhas e pedras
   if (m.g > 0.04) { vec2 q = abs(n.x) > abs(n.z) ? p.zy : p.xy; float s = smoothstep(0.20, 0.42, 1.0 - n.y); if (s > 0.0) d.b = mix(d.b, texture2D(uDet, q * vec2(0.13, 0.17)).b * 0.6 + texture2D(uDet, q * 0.034).b * 0.4, s); }
-  float L = distance(p, cameraPosition), q = d.r * g + d.g * m.r + d.b * m.g + 0.5 * m.b; if (L < 34.0) { vec3 f = texture2D(uDet, vec2(p.x * 0.6 + p.z * 0.8, p.z * 0.6 - p.x * 0.8) * 0.83).rgb; q += ((f.r * g + f.g * m.r + f.b * m.g + (f.g * 0.4 + 0.3) * m.b) - 0.5) * 0.55 * smoothstep(34.0, 8.0, L); }
-  a = max(mix(vec3(dot(a, vec3(0.3, 0.6, 0.1))), a, 1.16), 0.0) * 0.88; return a * (0.12 + 1.76 * q); }`;
+  float q = dot(d, k);
+  if (L < 46.0) {                                             // de perto: fio de capim, torrão e pedrinha, com o sol pegando de lado
+    vec2 w = vec2(p.x * 0.6 + p.z * 0.8, p.z * 0.6 - p.x * 0.8) * 0.47; float f = smoothstep(46.0, 12.0, L), h = dot(texture2D(uDet, w).rgb, k); q += (h - 0.5) * 0.85 * f;
+    if (uRelevo > 0.5) { vec2 l = vec2(uSolD.x * 0.6 + uSolD.z * 0.8, uSolD.z * 0.6 - uSolD.x * 0.8) * 0.47 * 0.022; sol = pegaSol(dot(texture2D(uDet, w + l).rgb, k), h, 1.25 * f, max(dot(n, uSolD), 0.0)); vao = 1.0 + (h - 0.5) * 0.7 * f; }
+  }
+  a = mix(vec3(dot(a, vec3(0.3, 0.6, 0.1))), a, 0.94) * mix(vec3(0.76), vec3(0.46, 0.43, 0.38), m.g); a *= mix(vec3(1.0), foto, (0.72 * g + 0.34) * (1.0 - 0.62 * smoothstep(120.0, 700.0, L))); a *= mix(vec3(1.0), mix(vec3(0.86, 1.03, 0.94), vec3(1.13, 0.99, 0.84), clamp(q * 1.6 - 0.3, 0.0, 1.0)), 0.35 + 0.5 * g); return a * (0.12 + 1.76 * max(q, 0.0)); }`;
 
 export class Terreno {
   constructor(chao, u) {
@@ -34,9 +38,9 @@ export class Terreno {
           if (k > 0.0) a = mix(a, ponto(g - (ivec2(position.xz + 0.5) & 1) * s), k);
           int e = max(s, 1); float w = float(e) * ${2 * PASSO}; vN = normalize(vec3(alt(g - ivec2(e, 0)) - alt(g + ivec2(e, 0)), w, alt(g - ivec2(0, e)) - alt(g + ivec2(0, e))));
           vP = a; gl_Position = projectionMatrix * viewMatrix * vec4(a, 1.0); }`,
-      fragmentShader: `varying vec3 vP, vN; ${AR} ${LE_SOMBRA} ${ALBEDO}
-        void main() { vec3 n = normalize(vN), a = corDoChao(vP, n), l = texture2D(uLuzT, (vP.xz + 1600.0) / 3200.0).rgb;
-          float s = passaSol(vP.xz - uSolD.xz / uSolD.y * vP.y); vec3 c = a * (luzDe(l, s) + farol(vP, n)); gl_FragColor = vec4(comAr(c, vP), 1.0);${FIM}}`,
+      fragmentShader: `varying vec3 vP, vN; ${AR} ${LE_SOMBRA} ${RELEVO} ${ALBEDO}
+        void main() { float rs, rv; vec3 n = normalize(vN), a = corDoChao(vP, n, rs, rv), l = texture2D(uLuzT, (vP.xz + 1600.0) / 3200.0).rgb;
+          float s = passaSol(vP.xz - uSolD.xz / uSolD.y * vP.y); vec3 c = a * (luzRel(l, s * rs, rv) + farol(vP, n)); gl_FragColor = vec4(comAr(c, vP), 1.0);${FIM}}`,
     });
     this.malha = new THREE.Mesh(geo, this.mat); this.malha.frustumCulled = false; this.malha.matrixAutoUpdate = false; this.malha.renderOrder = 0.5;
   }
