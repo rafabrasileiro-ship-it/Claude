@@ -13,6 +13,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ordena
 from kit_carro import *  # noqa
 from kit import _p
 
@@ -892,7 +893,7 @@ def grava(arq, itens):
         for k, d, ex in pecas:
             a, b = g.peca(k, d, extras=ex, fina=True, caixa=dono if k.endswith('_motor') else None); n[0] += a; n[1] += b; dono = g.caixa if k == nome else dono
         print(f'{nome}: {n[0]} vértices, {n[1]} triângulos', flush=True)
-    g.grava(arq, meta); print(arq, os.path.getsize(arq) // 1024, 'KB', flush=True)
+    g.grava(arq, meta); ordena.arquivo(arq); print(arq, os.path.getsize(arq) // 1024, 'KB', flush=True)
 
 
 def main():

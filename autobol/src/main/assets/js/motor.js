@@ -2,7 +2,7 @@
 import * as THREE from './lib/three.module.min.js';
 import { carregaModelo } from './modelo.js';
 import { alivia } from './sombra.js';
-import { carregaChapa } from './mundo/chapa.js';
+import { CHAPA, carregaChapa } from './mundo/chapa.js';
 import { prendeCarro } from './lata3d.js';
 import { Ritmo } from './ritmo.js';
 import { carregaEstadio } from './estadio3d.js';
@@ -71,7 +71,7 @@ export class Motor {
   }
 
   aplica() {
-    const [, parte, sombra, lado] = NIVEIS[this.nivel]; this.muda = false; this.tela();
+    const [, parte, sombra, lado] = NIVEIS[this.nivel]; this.muda = false; this.tela(); if (CHAPA.value) this.filtra(CHAPA.value, Math.max(1, lado / 2));
     const E = this.E; if (!E) return; if (E.mundo) { E.qualidade(this.nivel, sombra); if (this.aoMudar) this.aoMudar(); return; } if (E.torcida) { const n = E.torcida.geometry.instanceCount = Math.round(E.torcida.userData.total * parte); if (E.torcida.userData.luzes) E.torcida.userData.luzes.geometry.instanceCount = n; }
     E.sombra.tamanho(sombra); this.filtra(E.u.uPiso.value, lado); this.filtra(E.u.uPlacas.value, lado);
   }
