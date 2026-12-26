@@ -38,7 +38,7 @@ export class Vista {
       return Object.assign(v, { c, s: { x: 0, y: 0, z: 0, h: 0, vf: 0, w: 0, derrapa: 0, turbo: 0, freando: 0, tonto: 0, carga: -1, bote: 0 }, rol: 0, vrol: 0, arf: 0, varf: 0, alt: 0, valt: 0, vfa: 0, dir: 0, coice: 0, sol: 1, claro: 1, pinga: 0 });
     });
     this.goleiros = partida.goleiros.map(g => { const v = criaGoleiro(mod.goleiros, E.vis.goleiro, op.cores[g.time], ref); this.grupo.add(v.grupo); return Object.assign(v, { g, e: { x: 0, z: 0, vx: 0, mergulho: 0, lado: 1, tonto: 0 }, humor: 0 }); });
-    this.bola = criaBola(ref); this.grupo.add(this.bola); this.b = { x: 0, y: BOLA_R, z: 0, viva: 1, v: 0 }; this.bAnt = new THREE.Vector3(); this.corBola = new THREE.Color('#15171c'); this.alvoCor = new THREE.Color();
+    this.bola = criaBola(ref); this.bola.material.userData.u.uPo.value.set(...rgb(E.vis.sujeira[0]), E.vis.sujeira[1]); this.grupo.add(this.bola); this.b = { x: 0, y: BOLA_R, z: 0, viva: 1, v: 0 }; this.bAnt = new THREE.Vector3(); this.corBola = new THREE.Color('#15171c'); this.alvoCor = new THREE.Color();
     this.fx = new Particulas(op.leve ? 380 : 700); this.marcas = new Marcas(E.vis.marca, op.leve ? 500 : 900); this.dec = new Decalques(44); this.rastro = new Fita(26); this.mira = new Fita(20, { mira: true }); this.campo = new Campo(); this.jatos = new Jatos();
     this.grupo.add(this.jatos.obj, this.fx.obj, this.marcas.obj, this.dec.obj, this.rastro.obj, this.mira.obj, this.campo.grupo);
     this.trilha = new Float32Array(26 * 3); this.miraPts = new Float32Array(20 * 3); this.ondas = []; this.corPo = rgb(E.vis.poeira); this.qa = new THREE.Quaternion(); this.qb = new THREE.Quaternion(); this.chama = 0;
