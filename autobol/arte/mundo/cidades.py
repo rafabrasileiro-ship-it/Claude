@@ -211,7 +211,7 @@ def lucera(T, E):
     for x, z, a in ((78, 45, 0), (104, 45, 0), (78, 78, 0), (104, 78, 0), (68, 61, 1.57), (114, 61, 1.57)):
         M.bloco = L.celula((x, z)); banco(M, x, z, t(x, z) + .12, a)
     for x, z in ((71, 47), (111, 47), (71, 75), (111, 75)):
-        L.plantas.append(('carvalho', x, z, .72))
+        L.plantas.append(('pinheiro', x, z, .7))                    # pinheiro-manso: tronco alto e limpo, a praça continua aberta embaixo
     L.pracas.append(praca); L.cafe(74, 39.6, 3, 1, 0, '#b23a2c'); L.cafe(104, 41, 3, 1, .05, '#2f6a4a'); L.cafe(72, 83, 3, 1, 0, '#d08a2c'); L.cafe(63.6, 62, 2, 2, 1.57, '#efe6d2'); L.feira(91, 73.5, 5, 0); L.feira(106, 66, 2, 1.2)
     for x, z in ((85, 55), (97, 55), (85, 67.4), (97, 67.4), (59.5, 74), (59.5, 81)):
         L.solto('vaso', x, z)
