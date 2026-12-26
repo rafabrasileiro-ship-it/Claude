@@ -10,11 +10,17 @@ const OUTRO = { carvalho: 'carvalho2', arbusto: 'arbusto2' }, VEIO = { pinheiro:
 const FAIXA = Object.fromEntries(Object.entries({ palma: [0, 2], vinha: [2, 2], girassol: [4, 2], trigo: [6, 2], capim: [0, 3], seco: [2, 3], ervas: [4, 3] }).map(([n, [c, l]]) => [n, [c / 8, l / 4, 0.25, 0.25]]));
 const ALT = `precision highp sampler2D; uniform sampler2D uAlt;
   float altura(vec2 p) { vec2 q = clamp((p + 1600.0) / 3.125, 0.0, 1023.99); ivec2 i = ivec2(q); vec2 f = q - vec2(i); float b = texelFetch(uAlt, i + ivec2(1, 0), 0).r, c = texelFetch(uAlt, i + ivec2(0, 1), 0).r; if (f.x + f.y < 1.0) { float a = texelFetch(uAlt, i, 0).r; return a + (b - a) * f.x + (c - a) * f.y; } float d = texelFetch(uAlt, i + 1, 0).r; return d + (c - d) * (1.0 - f.x) + (b - d) * (1.0 - f.y); }`;
+/** Altura do terreno como ele está desenhado naquela distância (vem depois de ALT). De longe a malha é grossa e corta as cristas: a árvore desce junto, em vez de flutuar. */
+const DESENHADO = `
+  uniform vec4 uCamT; float quina(ivec2 i) { return texelFetch(uAlt, min(i, ivec2(1024)), 0).r; }
+  float malha(vec2 p, int s) { vec2 q = clamp((p + 1600.0) / (3.125 * float(s)), 0.0, 1023.99 / float(s)); ivec2 i = ivec2(q); vec2 f = q - vec2(i); i *= s; float b = quina(i + ivec2(s, 0)), c = quina(i + ivec2(0, s)); if (f.x + f.y < 1.0) { float a = quina(i); return a + (b - a) * f.x + (c - a) * f.y; } float d = quina(i + s); return d + (c - d) * (1.0 - f.x) + (b - d) * (1.0 - f.y); }
+  float desenhado(vec3 p) { float d = length(vec3(p.x - uCamT.x, uCamT.y, p.z - uCamT.z)) / uCamT.w; if (d < 0.72) return p.y; int s = 1 << int(floor(log2(d / 0.72))); return mix(malha(p.xz, s), malha(p.xz, s * 2), clamp((d / float(s) - 0.72) / 0.24, 0.0, 1.0)); }`;
+const RODA = 'vec3 roda(vec3 v, vec4 q) { return v + 2.0 * cross(q.xyz, cross(q.xyz, v) + q.w * v); }';
 const BORDA = 'a = clamp((a - 0.42) / max(fwidth(a), 0.0001) + 0.5, 0.0, 1.0);';     // recorte nítido, sem serrilhado (alfa vira cobertura)
 
 export class Verde {
   constructor({ extra, v }, chao, tex, u) {
-    this.grupo = new THREE.Group(); this.grupo.matrixAutoUpdate = false; this.raioArvore = 58; this.raioFila = 165; this.u = u; this.chao = chao; this.lista = []; this.ux = this.uz = 1e9; this.descartar = []; const uLimpa = this.uLimpa = { value: new THREE.Vector3(0, 0, 0) }, uni = ex => ({ ...u, uAlt: { value: tex.altura }, uLimpa, ...ex }), uPerto = this.uPerto = { value: this.raioArvore };
+    this.grupo = new THREE.Group(); this.grupo.matrixAutoUpdate = false; this.raioArvore = 58; this.raioFila = 165; this.raioPedra = 400; this.u = u; this.chao = chao; this.lista = []; this.ux = this.uz = 1e9; this.descartar = []; const uLimpa = this.uLimpa = { value: new THREE.Vector3(0, 0, 0) }, uni = ex => ({ ...u, uAlt: { value: tex.altura }, uLimpa, ...ex }), uPerto = this.uPerto = { value: this.raioArvore };
     // --- quem está plantado onde
     const nomes = Object.keys(extra.modelos), M = nomes.map(n => extra.modelos[n]), acaso = n => { const q = Math.sin(n * 12.9898 + 4.1) * 43758.5453; return q - Math.floor(q); }, casas = this.casas = new Map(), total = TIPOS.reduce((s, t) => s + v['a_' + t].q, 0), base = new Float32Array(total * 12), dado = new Uint8Array(total * 16), idx = new Uint32Array(total * 6), A = []; let n = 0;
     TIPOS.forEach((t, k) => { const a = v['a_' + t], s = v['s_' + t].a, m1 = nomes.indexOf(t), m2 = OUTRO[t] ? nomes.indexOf(OUTRO[t]) : m1; for (let i = 0; i < a.q; i++) { const h = acaso(i * 7 + k), x = a.a[i * 2] * a.e, z = a.a[i * 2 + 1] * a.e; A.push([x, z, s[i * 2] / 100, k, h < 0.55 ? m1 : m2, acaso(i * 13 + k + 5) < 0.5 ? 1 : 0]); } });
@@ -28,16 +34,16 @@ export class Verde {
     const NM = nomes.length, v3 = a => new THREE.Vector3(...a);
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(base, 3)); g.setAttribute('dado', new THREE.BufferAttribute(dado, 4)); g.setIndex(new THREE.BufferAttribute(idx, 1));
     const mr = new THREE.ShaderMaterial({
-      uniforms: uni({ uArv: { value: tex.arvores }, uLuzT: { value: tex.luzTerra }, uDim: { value: M.map(m => new THREE.Vector2(...m.d)) }, uQuadro: { value: M.map(m => new THREE.Vector4(m.q[0] / 2048, m.q[1] / 2048, m.q[2] / 2048, m.q[3] / 2048)) }, uFolha: { value: M.map(m => v3(m.f)) }, uPau: { value: M.map(m => v3(m.c)) }, uPerto }), ...RECORTE,
-      vertexShader: `attribute vec4 dado; uniform vec2 uDim[${NM}]; uniform vec4 uQuadro[${NM}]; uniform float uPerto; uniform vec3 uLimpa, uFolha[${NM}], uPau[${NM}]; varying vec3 vP, vF, vM; varying vec4 vQ; varying float vI, vLamp; uniform sampler2D uLuzT; flat varying vec4 vC;
+      uniforms: uni({ uArv: { value: tex.arvores }, uLuzT: { value: tex.luzTerra }, uDim: { value: M.map(m => new THREE.Vector2(...m.d)) }, uQuadro: { value: M.map(m => new THREE.Vector4(m.q[0] / 2048, m.q[1] / 2048, m.q[2] / 2048, m.q[3] / 2048)) }, uFolha: { value: M.map(m => v3(m.f)) }, uPau: { value: M.map(m => v3(m.c)) }, uPerto, uCamT: tex.camera }), ...RECORTE,
+      vertexShader: `attribute vec4 dado; uniform vec2 uDim[${NM}]; uniform vec4 uQuadro[${NM}]; uniform float uPerto; uniform vec3 uLimpa, uFolha[${NM}], uPau[${NM}]; varying vec3 vP, vF, vM; varying vec4 vQ; varying float vI, vLamp; uniform sampler2D uLuzT; flat varying vec4 vC; ${ALT}${DESENHADO}
         void main() { vLamp = textureLod(uLuzT, (position.xz + 1600.0) / 3200.0, 2.0).b; vLamp *= vLamp * 0.7; int t = int(dado.y + 0.5); bool esp = t > 31; t = t & 31; float e = dado.z / 100.0; vec2 d = uDim[t] * e; vec3 c = position - cameraPosition; float L = length(c.xz), k = smoothstep(uPerto - 9.0, uPerto - 5.0, length(c)); vec2 dir = -c.xz / max(L, 0.01), lado = vec2(dir.y, -dir.x);
-          float j = dado.x, sx = j == 0.0 || j == 3.0 ? -0.5 : 0.5, sy = j < 1.5 ? 0.0 : 1.0; vec3 p = position + vec3(lado.x * sx * d.x, sy * d.y - 0.12 * e, lado.y * sx * d.x) * step(0.001, k) * step(uLimpa.z, distance(position.xz, uLimpa.xy));
+          float j = dado.x, sx = j == 0.0 || j == 3.0 ? -0.5 : 0.5, sy = j < 1.5 ? 0.0 : 1.0; vec3 p = vec3(position.x, desenhado(position), position.z) + vec3(lado.x * sx * d.x, sy * d.y - 0.12 * e, lado.y * sx * d.x) * step(0.001, k) * step(uLimpa.z, distance(position.xz, uLimpa.xy));
           float a = atan(dir.x, dir.y) / 0.78539816; if (esp) a = -2.0 - a;                 // espelhada pelo plano do sol: outra árvore, com a mesma luz
           a = mod(a + 16.0, 8.0); vQ = vec4(esp ? 0.5 - sx : sx + 0.5, 1.0 - sy, floor(a), fract(a)); vI = k; vC = uQuadro[t]; vP = p; vec2 h = fract(sin(vec2(dot(position.xz, vec2(12.9898, 78.233)), dot(position.xz, vec2(39.346, 11.135)))) * 43758.5);
           vF = uFolha[t] * mix(vec3(0.84, 0.92, 0.90), vec3(1.18, 1.08, 0.86), h.x) * (0.86 + 0.28 * h.y); vM = uPau[t]; gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0); }`,
       fragmentShader: `varying vec3 vP, vF, vM; varying vec4 vQ; varying float vI, vLamp; flat varying vec4 vC; uniform sampler2D uArv; ${AR}
-        void main() { vec2 q = clamp(vQ.xy, 0.01, 0.99), dx = dFdx(vQ.xy) * vC.zw, dy = dFdy(vQ.xy) * vC.zw; float w = smoothstep(0.35, 0.65, vQ.w);
-          vec4 t0 = textureGrad(uArv, vC.xy + vec2(mod(vQ.z, 8.0) + q.x, q.y) * vC.zw, dx, dy), t1 = textureGrad(uArv, vC.xy + vec2(mod(vQ.z + 1.0, 8.0) + q.x, q.y) * vC.zw, dx, dy), t = mix(t0, t1, w); float a = t.a, miudo = smoothstep(0.9, 2.6, max(length(dx), length(dy)) * 2048.0), m = min(1.0, a * 1.35); a = max(a, m); ${BORDA} a = mix(a, m, miudo) * vI; if (a < 0.02) discard;      // longe, a copa fica meio transparente em vez de virar chuvisco
+        void main() { vec2 q = clamp(vQ.xy, 0.01, 0.99), dx = dFdx(vQ.xy) * vC.zw, dy = dFdy(vQ.xy) * vC.zw; float w = smoothstep(0.35, 0.65, vQ.w), v0 = floor(vQ.z + 0.5);      // inteiro de novo: a interpolação devolve 6,9999 e a conta cairia fora da folha
+          vec4 t0 = textureGrad(uArv, vC.xy + vec2(mod(v0, 8.0) + q.x, q.y) * vC.zw, dx, dy), t1 = textureGrad(uArv, vC.xy + vec2(mod(v0 + 1.0, 8.0) + q.x, q.y) * vC.zw, dx, dy), t = mix(t0, t1, w); float a = t.a, miudo = smoothstep(0.9, 2.6, max(length(dx), length(dy)) * 2048.0), m = min(1.0, a * 1.35); a = max(a, m); ${BORDA} a = mix(a, m, miudo) * vI; if (a < 0.02) discard;      // longe, a copa fica meio transparente em vez de virar chuvisco
           vec2 l = t.rg * t.rg * 1.5; vec3 c = mix(vF, vM, smoothstep(0.4, 0.8, t.b)) * (l.x * uSolC + l.y * (uCeuC + uLampC * vLamp)); gl_FragColor = vec4(comAr(c, vP), a);${FIM}}`,
     });
     this.retratos = new Pedacos(g, mr, this.partes.length); this.retratos.renderOrder = 0.6; this.grupo.add(this.retratos); this.descartar.push(g, mr);
@@ -75,7 +81,7 @@ export class Verde {
       });
       const o = new THREE.Mesh(q, mat); o.frustumCulled = false; o.matrixAutoUpdate = false; o.renderOrder = 0.65; this.grupo.add(o); this.descartar.push(q, mat); return { nome, dados, partes, o, q, onde, max, uRaio: mat.uniforms.uRaio };
     });
-    this.capim(tex, uni); this.pedras(v.rocha, tex, uni);
+    this.capim(tex, uni); this.pedras(v, tex, uni);
   }
 
   /** Capim e trigo em volta da câmera: a placa de vídeo planta tudo sozinha, lendo os mapas da ilha. */
@@ -101,15 +107,22 @@ export class Verde {
   /** Quantidade de capim: lado do quadrado em tufos (0 = nenhum). */
   densidade(lado) { this.cap.visible = lado > 0; this.cap.geometry.instanceCount = lado * lado; this.cap.material.uniforms.uLadoC.value = lado; }
 
-  pedras(r, tex, uni) {
-    const b = new THREE.IcosahedronGeometry(1, 1), p = b.attributes.position, h = (x, y, z) => { const s = Math.sin(x * 12.9 + y * 78.2 + z * 37.7) * 43758.5; return s - Math.floor(s); };
-    for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = 0.72 + 0.5 * h(Math.round(x * 50), Math.round(y * 50), Math.round(z * 50)); p.setXYZ(i, x * k, y * k * 0.72 + 0.2, z * k); } b.computeVertexNormals(); b.deleteAttribute('uv');
-    const q = new THREE.InstancedBufferGeometry(); q.setAttribute('position', b.attributes.position); q.setAttribute('normal', b.attributes.normal); const d = medida(r), o = new Float32Array(r.q * 4), l = this.rochas = []; for (let i = 0; i < r.q; i++) { const x = d[i * 4], z = d[i * 4 + 1], t = d[i * 4 + 2]; o.set([x, z, t, d[i * 4 + 3]], i * 4); l.push([x, z, t]); }
-    q.setAttribute('onde', new THREE.InstancedBufferAttribute(o, 4)); q.instanceCount = r.q;
-    const mat = new THREE.ShaderMaterial({ uniforms: uni({ uDet: { value: tex.detalhe }, uLuzT: { value: tex.luzTerra } }),
-      vertexShader: `attribute vec4 onde; varying vec3 vP, vN, vL; uniform sampler2D uLuzT; ${ALT} void main() { float c = cos(onde.w), s = sin(onde.w); vec3 q = position * onde.z; q.xz = vec2(c * q.x - s * q.z, s * q.x + c * q.z); vN = normal; vN.xz = vec2(c * normal.x - s * normal.z, s * normal.x + c * normal.z); vP = vec3(q.x + onde.x, altura(onde.xy) + q.y - 0.1 * onde.z, q.z + onde.y); vL = textureLod(uLuzT, (onde.xy + 1600.0) / 3200.0, 1.0).rgb; gl_Position = projectionMatrix * viewMatrix * vec4(vP, 1.0); }`,
-      fragmentShader: `varying vec3 vP, vN, vL; uniform sampler2D uDet; ${AR} void main() { vec3 n = normalize(vN), a = vec3(0.36, 0.33, 0.27) * (0.3 + 1.4 * texture2D(uDet, (abs(n.y) > 0.6 ? vP.xz : abs(n.x) > abs(n.z) ? vP.zy : vP.xy) * 0.4).b), l = vec3(max(dot(n, uSolD), 0.0) * 1.1, 0.0, 0.0); vec3 c = a * (l.r * uSolC + vL.g * vL.g * (0.65 + 0.35 * n.y) * uCeuC + farol(vP, n)); gl_FragColor = vec4(comAr(c, vP), 1.0);${FIM}}` });
-    const m = new THREE.Mesh(q, mat); m.frustumCulled = false; m.matrixAutoUpdate = false; m.renderOrder = 0.35; this.grupo.add(m); this.descartar.push(q, mat, b);
+  /** Pedras escaneadas, em duas formas. Cada uma deita na inclinação do chão, e só as que estão por perto são desenhadas. */
+  pedras(v, tex, uni) {
+    const r = v.rocha, d = medida(r), l = this.rochas = [], T = (x, z) => this.chao.terra(x, z), q1 = new THREE.Quaternion(), q2 = new THREE.Quaternion(), n = new THREE.Vector3(), cima = new THREE.Vector3(0, 1, 0), uRaio = this.uRaioP = { value: 400 };
+    const mat = new THREE.ShaderMaterial({ uniforms: uni({ uPedra: { value: tex.pedra }, uLuzT: { value: tex.luzTerra }, uCamT: tex.camera, uRaio }),
+      vertexShader: `attribute vec4 onde, giro; varying vec3 vP, vL; varying vec2 vU; varying float vA; flat varying vec4 vG; uniform float uRaio; uniform vec3 uSolD; uniform sampler2D uLuzT; ${ALT}${DESENHADO} ${RODA}
+        void main() { float e = onde.w * (1.0 - smoothstep(uRaio * 0.86, uRaio, distance(onde.xz, cameraPosition.xz))); vec3 p = roda(position * e, giro); vP = vec3(onde.x, desenhado(onde.xyz) - 0.07 * onde.w, onde.z) + p; vA = clamp(p.y / 0.5 + 0.25, 0.0, 1.0); vU = uv; vG = giro; vL = textureLod(uLuzT, (onde.xz + uSolD.xz * onde.w * 2.4 + 1600.0) / 3200.0, 0.5).rgb; gl_Position = projectionMatrix * viewMatrix * vec4(vP, 1.0); }`,
+      fragmentShader: `varying vec3 vP, vL; varying vec2 vU; varying float vA; flat varying vec4 vG; uniform sampler2D uPedra; ${AR} ${RODA}
+        void main() { vec3 c = texture2D(uPedra, vU).rgb, n = normalize(roda(texture2D(uPedra, vU + vec2(0.0, 0.5)).rgb * 2.0 - 1.0, vG)); c = c * (c * (c * 0.305306 + 0.682171) + 0.012523) * (0.45 + 0.55 * vA);
+          c *= max(dot(n, uSolD), 0.0) * 1.12 * smoothstep(0.12, 0.45, vL.r) * uSolC + vL.g * vL.g * (0.62 + 0.38 * n.y) * uCeuC + vL.b * vL.b * uLampC * 0.6 + farol(vP, n); gl_FragColor = vec4(comAr(c, vP), 1.0);${FIM}}` });
+    this.descartar.push(mat); this.soltas = [0, 1].map(k => {
+      const p = 'r_' + k + '_', q = new THREE.InstancedBufferGeometry(), at = n => { const a = new THREE.InstancedBufferAttribute(new Float32Array(r.q * 4), 4); a.setUsage(THREE.DynamicDrawUsage); q.setAttribute(n, a); return a; }; q.setAttribute('position', new THREE.BufferAttribute(medida(v[p + 'p']), 3)); q.setAttribute('uv', new THREE.BufferAttribute(medida(v[p + 'uv']), 2)); q.setIndex(new THREE.BufferAttribute(Uint16Array.from(v[p + 'i'].a), 1)); q.instanceCount = 0;
+      const o = new THREE.Mesh(q, mat); o.frustumCulled = false; o.matrixAutoUpdate = false; o.renderOrder = 0.35; this.grupo.add(o); this.descartar.push(q); return { o, q, onde: at('onde'), giro: at('giro'), L: [] };
+    });
+    for (let i = 0; i < r.q; i++) {
+      const x = d[i * 4], z = d[i * 4 + 1], t = d[i * 4 + 2], e = t * 0.7, k = i % 5 < 3 ? 0 : 1; l.push([x, z, t, d[i * 4 + 3], k]); n.set(T(x - e, z) - T(x + e, z), 2 * e, T(x, z - e) - T(x, z + e)).normalize(); q1.setFromUnitVectors(cima, n).multiply(q2.setFromAxisAngle(cima, d[i * 4 + 3])); this.soltas[k].L.push([x, T(x, z), z, t, q1.x, q1.y, q1.z, q1.w]);
+    }
   }
 
   escolhe(v) {
@@ -119,6 +132,7 @@ export class Verde {
       const c = this.casas.get(i * 40 + j); if (!c) continue; for (let n = c[0]; n < c[1]; n++) { const a = A[n], dx = a[0] - v.x, dz = a[1] - v.z; if (dx * dx + dz * dz > R * R) continue; const p = this.perto[a[4]]; if (p.n >= p.max) continue; const o = p.n++ * 4, b = p.onde.array; b[o] = a[0]; b[o + 1] = a[6]; b[o + 2] = a[1]; b[o + 3] = a[5] ? -a[2] : a[2]; }
     }
     for (const p of this.perto) { p.o.visible = p.n > 0; p.q.instanceCount = p.n; if (p.n) { p.onde.clearUpdateRanges(); p.onde.addUpdateRange(0, p.n * 4); p.onde.needsUpdate = true; } }
+    const G = this.raioPedra; this.uRaioP.value = G; for (const s of this.soltas) { let n = 0; const a = s.onde.array, b = s.giro.array; for (const p of s.L) { const dx = p[0] - v.x, dz = p[2] - v.z; if (dx * dx + dz * dz > G * G) continue; for (let k = 0; k < 4; k++) { a[n * 4 + k] = p[k]; b[n * 4 + k] = p[k + 4]; } n++; } s.o.visible = n > 0; s.q.instanceCount = n; if (n) for (const k of [s.onde, s.giro]) { k.clearUpdateRanges(); k.addUpdateRange(0, n * 4); k.needsUpdate = true; } }
     const F = this.raioFila + 4; for (const f of this.filas) { let n = 0; const b = f.onde.array; f.uRaio.value = this.raioFila; for (const p of f.partes) { const dx = p.x - v.x, dz = p.z - v.z; if (dx * dx + dz * dz > (F + 60) * (F + 60)) continue; for (let i = p.ini; i < p.ini + p.n && n < f.max; i++) { const x = f.dados[i * 3], z = f.dados[i * 3 + 1], ax = x - v.x, az = z - v.z; if (ax * ax + az * az > F * F) continue; b[n * 3] = x; b[n * 3 + 1] = z; b[n * 3 + 2] = f.dados[i * 3 + 2]; n++; } } f.o.visible = n > 0; f.q.instanceCount = n; if (n) { f.onde.clearUpdateRanges(); f.onde.addUpdateRange(0, n * 3); f.onde.needsUpdate = true; } }
   }
   /** Refaz as listas na próxima vez (mudou a qualidade). */

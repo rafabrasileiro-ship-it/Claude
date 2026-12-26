@@ -32,10 +32,10 @@ export class Terreno {
     const geo = new THREE.InstancedBufferGeometry(), p = [], idx = []; for (let z = 0; z <= Q; z++) for (let x = 0; x <= Q; x++) p.push(x, 0, z);
     for (let z = 0; z < Q; z++) for (let x = 0; x < Q; x++) { const k = z * (Q + 1) + x; idx.push(k, k + Q + 1, k + 1, k + 1, k + Q + 1, k + Q + 2); }
     geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(p), 3)); geo.setIndex(idx); this.nos = new Float32Array(this.max * 4); this.at = new THREE.InstancedBufferAttribute(this.nos, 4); this.at.setUsage(THREE.DynamicDrawUsage); geo.setAttribute('no', this.at); geo.instanceCount = 0; this.geo = geo;
-    this.uCam = { value: new THREE.Vector3() };
+    this.uCam = { value: new THREE.Vector4(0, 0, 0, 170) };      // câmera no chão, altura dela e alcance do nível mais fino: as árvores de longe também usam
     this.mat = new THREE.ShaderMaterial({
       uniforms: { ...u, uAlt: { value: tex }, uCamT: this.uCam },
-      vertexShader: `precision highp sampler2D; attribute vec4 no; varying vec3 vP, vN; uniform sampler2D uAlt; uniform vec3 uCamT;
+      vertexShader: `precision highp sampler2D; attribute vec4 no; varying vec3 vP, vN; uniform sampler2D uAlt; uniform vec4 uCamT;
         float alt(ivec2 g) { return texelFetch(uAlt, clamp(g, ivec2(0), ivec2(${N - 1})), 0).r; }
         vec3 ponto(ivec2 g) { return vec3(float(g.x) * ${PASSO} - ${MEIO}.0, alt(g), float(g.y) * ${PASSO} - ${MEIO}.0); }
         void main() { int s = int(no.z + 0.5); ivec2 g = ivec2(no.xy + 0.5) + ivec2(position.xz + 0.5) * s; vec3 a = ponto(g); float d = length(vec3(a.x - uCamT.x, uCamT.y, a.z - uCamT.z)), k = clamp((d / no.w - 0.72) / 0.24, 0.0, 1.0);
@@ -50,7 +50,7 @@ export class Terreno {
   }
 
   /** Escolhe os quadrados para a câmera de agora. v: Visao já apontada; chao: altura do terreno embaixo dela. */
-  escolhe(v, alturaCam) { this.v = v; this.n = 0; this.hc = Math.max(0, alturaCam); this.uCam.value.set(v.x, this.hc, v.z); this.desce(NIVEIS - 1, 0, 0); this.geo.instanceCount = this.n; this.at.clearUpdateRanges(); this.at.addUpdateRange(0, this.n * 4); this.at.needsUpdate = true; }
+  escolhe(v, alturaCam) { this.v = v; this.n = 0; this.hc = Math.max(0, alturaCam); this.uCam.value.set(v.x, this.hc, v.z, this.alcance); this.desce(NIVEIS - 1, 0, 0); this.geo.instanceCount = this.n; this.at.clearUpdateRanges(); this.at.addUpdateRange(0, this.n * 4); this.at.needsUpdate = true; }
   desce(l, i, j) {
     const n = (N - 1) / Q >> l, t = Q * PASSO * (1 << l), x = j * t - MEIO, z = i * t - MEIO, m = this.mm[l], k = (i * n + j) * 2, v = this.v; if (m[k + 1] < -9 || !v.caixa(x, m[k], z, x + t, m[k + 1], z + t)) return;
     const dx = Math.max(x - v.x, v.x - x - t, 0), dz = Math.max(z - v.z, v.z - z - t, 0), d = Math.sqrt(dx * dx + dz * dz + this.hc * this.hc);

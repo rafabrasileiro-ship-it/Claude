@@ -86,7 +86,10 @@ def verde_():
         p.add('m_' + t + '_p', m['pos'], .002, 32).add('m_' + t + '_uv', m['uv'], 1 / 4096, 16).add('m_' + t + '_n', m['nor'], 1 / 127, 16).add('m_' + t + '_l', np.stack([m['sol'], m['ceu'], m['tronco']], 1), 1 / 255, 16).add('m_' + t + '_i', m['idx'], 1, 16); mo[t] = dict(d=list(m['dim']), q=m['quadro'], t=m['tinta'], f=m['folha'], c=m['casca'])
     for k, n in ((VINHA, 'vinha'), (GIRASSOL, 'girassol')):
         L = so['fila'][k]; L.sort(key=lambda a: (int((a[1] + 1600) // 50), int((a[0] + 1600) // 50))); p.add('f_' + n, np.array([[a[0], a[1]] for a in L]), .05, 32).add('g_' + n, np.array([a[2] % math.pi for a in L]), math.pi / 255, 16)
-    L = sorted(so['rochas'], key=lambda a: (int((a[1] + 1600) // 100), int((a[0] + 1600) // 100))); p.add('rocha', np.array(L), .02, 32); p.salva('verde.json', tipos=q, modelos=mo)
+    L = sorted(so['rochas'], key=lambda a: (int((a[1] + 1600) // 100), int((a[0] + 1600) // 100))); p.add('rocha', np.array(L), .02, 32)
+    for k, m in enumerate(pickle.load(open(os.path.join(TRAB, 'pedras.pkl'), 'rb'))):      # malhas de pedras.py
+        p.add(f'r_{k}_p', m['p'], .001, 32).add(f'r_{k}_uv', m['uv'], 1 / 4096, 16).add(f'r_{k}_i', m['i'], 1, 16)
+    p.salva('verde.json', tipos=q, modelos=mo)
 
 
 def lugares_():

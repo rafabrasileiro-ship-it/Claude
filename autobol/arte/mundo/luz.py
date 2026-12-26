@@ -195,6 +195,7 @@ if __name__ == '__main__':
         if c['rua'] is not None:
             m = mascara([c['rua'], c['pav']] + list(c['pracas']), F); A = np.where(m, TG + .06, A)
     CH = A.copy(); q = [(s[1], s[2], s[3], s[4], s[5], s[6], s[7], s[8], 0) if s[0] == 'caixa' else (s[1], s[2], 1, 0, s[3], s[3], s[4], s[4], 1) for c in C.values() for s in c['solidos']]; _solidos(A, np.array(q, 'f8'), F, TF)
+    y = lambda x, z: float(le(H, x, z)); _solidos(A, np.array([(x, z, 1, 0, t * .72, t * .72, y(x, z) + t * .8, y(x, z) + t * .8, 1) for x, z, t, _ in so['rochas']], 'f8'), F, TF)      # pedras soltas também fazem sombra
     cp = [tuple(map(float, k)) for c in C.values() for k in c['copas']]; cp = [(x, z, r, a, b, 0.) for x, z, r, a, b, _ in cp]
     for t, x, z, s, _ in so['plantas']:
         y = float(le(H, x, z)); b = {'cipreste': .06, 'pinheiro': .62, 'oliveira': .30, 'carvalho': .24, 'choupo': .12, 'palmeira': .72, 'arbusto': 0}[t]; cp.append((x, z, RAIO[t] * s * .92, y + ALTURA[t] * s * b, y + ALTURA[t] * s, 1. if t == 'cipreste' else 0.))
