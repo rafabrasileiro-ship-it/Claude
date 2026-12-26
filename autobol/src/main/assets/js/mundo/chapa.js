@@ -15,11 +15,19 @@ export function carregaChapa() { return pedida ||= Promise.all([poeEm(CHAPA, 'te
 /** Uniformes que todo material de carro tem (ver carro3d.js). uCaixa: centro e escala da malha, para achar o lugar de fábrica do vértice. */
 export const uniformes = () => ({ uNos: { value: nulo }, uAmassa: { value: 0 }, uCaixa: { value: new THREE.Vector4(0, 0, 0, 1) }, uLuzes: { value: new THREE.Vector4(1, 1, 1, 1) }, uChapa: CHAPA, uTrinca: TRINCADO });
 
-/** Vértice: segueNos(posição, normal) entorta os dois. vDano: amassado, riscado; vRep e vRepN: lugar e normal de fábrica. */
+/** Vértice: segueNos(posição, normal) entorta os dois. vDano: amassado, riscado, quanto a chapa em volta andou, 1 se não segue nó nenhum; vRep e vRepN: lugar e normal de fábrica. */
 export const SEGUE = `attribute vec4 osso, peso; uniform highp sampler2D uNos; uniform float uAmassa; uniform vec4 uCaixa; varying vec4 vDano; varying highp vec3 vRep; varying vec3 vRepN;
 float vinca(vec3 x) { float a = dot(x, vec3(1.7, 2.7, 4.5)) + 0.30 * sin(dot(x, vec3(2.3, -1.9, 3.7))), b = dot(x, vec3(-3.1, 2.1, 6.3)) + 0.26 * sin(dot(x, vec3(4.1, 2.2, -1.4))); return (abs(fract(a) - 0.5) * 4.0 - 1.0) * 0.6 + (abs(fract(b) - 0.5) * 4.0 - 1.0) * 0.4; }
 void segueNos(inout vec3 p, inout vec3 n) {
-  vRep = p * uCaixa.w + uCaixa.xyz; vRepN = n; vDano = vec4(0.0); if (uAmassa < 0.5 || peso.x == 0.0) return;
+  vRep = p * uCaixa.w + uCaixa.xyz; vRepN = n; vDano = vec4(0.0);
+  if (peso.x == 0.0) {                                       // roda, canhão, carro da garagem: não segue nó nenhum, mas a altura do chão conta para o reflexo e a poeira
+#ifdef MUNDO
+    vRep.y = 0.34 + dot(vec3(modelMatrix[0].y, modelMatrix[1].y, modelMatrix[2].y), p);
+#else
+    vRep.y = (modelMatrix * vec4(p, 1.0)).y;
+#endif
+    vDano.w = 1.0; return; }
+  if (uAmassa < 0.5) return;
   vec4 a = vec4(0.0), b = a, c = a; for (int i = 0; i < 4; i++) { int k = int(osso[i] + 0.5); float w = peso[i]; if (w > 0.0) { a += texelFetch(uNos, ivec2(0, k), 0) * w; b += texelFetch(uNos, ivec2(1, k), 0) * w; c += texelFetch(uNos, ivec2(2, k), 0) * w; vDano += texelFetch(uNos, ivec2(3, k), 0) * w; } }
   vec4 q = vec4(vRep, 1.0); vec3 d = vec3(dot(a, q), dot(b, q), dot(c, q)); if (vDano.x > 0.02) { vec3 u = vec3(vRep.x, vRep.y - 0.55, 0.0); d += u / (length(u) + 0.25) * vinca(vRep) * 0.036 * vDano.x; }
   a.x += 1.0; b.y += 1.0; c.z += 1.0; n = vec3(dot(cross(b.xyz, c.xyz), n), dot(cross(c.xyz, a.xyz), n), dot(cross(a.xyz, b.xyz), n)); p += d / uCaixa.w;

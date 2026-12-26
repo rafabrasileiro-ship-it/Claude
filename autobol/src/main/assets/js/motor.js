@@ -2,6 +2,8 @@
 import * as THREE from './lib/three.module.min.js';
 import { carregaModelo } from './modelo.js';
 import { alivia } from './sombra.js';
+import { carregaChapa } from './mundo/chapa.js';
+import { prendeCarro } from './lata3d.js';
 import { Ritmo } from './ritmo.js';
 import { carregaEstadio } from './estadio3d.js';
 import { criaTorcida } from './torcida.js';
@@ -35,7 +37,7 @@ export class Motor {
   get nivel() { return this.ritmo.nivel; }
   get leve() { return this.nivel >= 4; }
   async modelos() {
-    const [carros, goleiros] = await Promise.all([carregaModelo('modelos/carros.json'), carregaModelo('modelos/goleiros.json')]);
+    const [carros, goleiros] = await Promise.all([carregaModelo('modelos/carros.json'), carregaModelo('modelos/goleiros.json'), carregaChapa()]); for (const id in carros.extras) prendeCarro(carros, id);
     for (const { pecas } of [carros, goleiros]) for (const k in pecas) if (!k.endsWith('_vidro')) alivia(pecas[k].geo, pecas[k].esc); return { carros, goleiros };
   }
 

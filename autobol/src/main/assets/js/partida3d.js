@@ -3,6 +3,7 @@ import * as THREE from './lib/three.module.min.js';
 import { BOLA_R, GOL } from './dados.js';
 import { volta, limita } from './sim.js';
 import { criaCarro, veste } from './carro3d.js';
+import { Lata, prendeCarro } from './lata3d.js';
 import { criaGoleiro, animaGoleiro } from './goleiro3d.js';
 import { criaBola } from './bola3d.js';
 import { Particulas, Marcas, Decalques, Fita, Campo, Jatos, JATOS, medidaJato, rgb, sopro } from './efeitos.js';
@@ -33,7 +34,7 @@ export class Vista {
     this.cores = op.cores; this.rgbTime = op.cores.map(rgb); this.grupo = new THREE.Group(); E.cena.add(this.grupo);
     const ref = { reflexo: op.reflexo ?? 1 }, refCarro = { ...ref, u: E.u };
     this.carros = partida.carros.map(c => {
-      const v = criaCarro(mod.carros, c.modelo.id, op.cores[c.time], refCarro), pecas = c.modelo.niveis; this.grupo.add(v.grupo); veste(v, pecas); v.nitro = pecas ? pecas[1] : 1; v.boca = medidaJato(v.info); v.jato = 0;
+      const v = criaCarro(mod.carros, c.modelo.id, op.cores[c.time], refCarro), pecas = c.modelo.niveis; this.grupo.add(v.grupo); veste(v, pecas); v.nitro = pecas ? pecas[1] : 1; v.boca = medidaJato(v.info); v.jato = 0; v.lata = new Lata(c.modelo.id, 1 - 0.11 * ((pecas ? pecas[5] : 1) - 1)); v.sujo = 0; v.mat.userData.u.uPo.value.set(...rgb(E.vis.sujeira[0]), 0); if (v.info.rodas[0][3] > 0.7) v.mat.userData.u.uPoY.value.set(1.7, 0.9);
       return Object.assign(v, { c, s: { x: 0, y: 0, z: 0, h: 0, vf: 0, w: 0, derrapa: 0, turbo: 0, freando: 0, tonto: 0, carga: -1, bote: 0 }, rol: 0, vrol: 0, arf: 0, varf: 0, alt: 0, valt: 0, vfa: 0, dir: 0, coice: 0, sol: 1, claro: 1, pinga: 0 });
     });
     this.goleiros = partida.goleiros.map(g => { const v = criaGoleiro(mod.goleiros, E.vis.goleiro, op.cores[g.time], ref); this.grupo.add(v.grupo); return Object.assign(v, { g, e: { x: 0, z: 0, vx: 0, mergulho: 0, lado: 1, tonto: 0 }, humor: 0 }); });
@@ -70,12 +71,25 @@ export class Vista {
   }
   onda(x, z, c, r = 10, dura = 0.6, y = 0.05) { this.ondas.push({ x, z, c, r, dura, t: 0, y }); }
 
-  /** Efeito visual de cada acontecimento da simulação. */
-  evento(e) {
+  /** Leva a pancada para a lataria: ela amassa onde bateu, e a roda mais perto entorta um pouco. */
+  amassa(v, e, nx, nz, g, largo) {
+    const { D, x, z } = v.lata.bate(v.s, e.x, e.z, nx, nz, g, largo); if (!v.lata.usada) v.lata.liga(v); if (D < 0.07) return;
+    for (const w of v.rodas) if (Math.sign(w.x) === Math.sign(x) && Math.hypot(w.x - x, w.z - z) < w.r + 0.42) { w.cai = limita((w.cai || 0) + Math.sign(w.x) * D * 0.42, -0.13, 0.13); w.torta = limita((w.torta || 0) + (R() - 0.5) * D, -0.10, 0.10); }
+  }
+
+  /** Troca o carro do jogador pelo modelo completo da garagem. Os dois ficam no mesmo lugar e só um aparece: o leve continua fazendo a sombra. */
+  enriquece(modelos) {
+    const v = this.carros[this.meu]; if (!v || v.ricos) return; prendeCarro(modelos, v.id); const r = criaCarro(modelos, v.id, this.cores[v.c.time], { reflexo: this.op.reflexo ?? 1, u: this.E.u, irmao: v }), malhas = g => { const l = []; g.traverse(o => { if (o.isMesh) l.push(o); }); return l; };
+    v.leves = malhas(v.grupo); v.ricos = malhas(r.grupo); for (const m of v.ricos) { m.castShadow = false; m.visible = false; } if (r.cano && v.cano) v.cano.add(...r.cano.children); for (const o of [...r.chassi.children]) if (o !== r.cano) v.chassi.add(o); r.rodas.forEach((w, i) => v.rodas[i].gira.add(...w.gira.children)); this.mostraRico();
+  }
+  mostraRico() { const v = this.carros[this.meu]; if (!v || !v.ricos) return; const sim = this.op.nivel ? this.op.nivel() <= 2 : true; if (sim === v.rico) return; v.rico = sim; for (const m of v.leves) m.layers.set(sim ? 1 : 0); for (const m of v.ricos) m.visible = sim; }
+
+  /** Efeito visual de cada acontecimento da simulação. replay: a lataria já levou essa pancada. */
+  evento(e, replay = false) {
     const s = e.carro ? this.carros[e.carro.i].s : null;
     switch (e.tipo) {
-      case 'trombada': { const f = Math.min(1, e.forca / 30); this.faisca(e.x, e.y, e.z, 5 + f * 16, 5 + f * 8); if (f > 0.35) this.po(e.x, 0.3, e.z, 4, 3); for (const c of [e.a, e.b]) { const v = this.carros[c.i]; v.vrol += (R() - 0.5) * 7 * f; v.valt += 2.2 * f; v.varf += (R() - 0.5) * 5 * f; } this.treme(f * 0.5, e.x, e.z); break; }
-      case 'parede': this.faisca(e.x, e.y, e.z, 4 + Math.min(12, e.forca * 0.4), 4 + e.forca * 0.15); if (!e.bola) this.treme(Math.min(0.35, e.forca * 0.012), e.x, e.z); else if (e.y > 3.2) this.campo.bate(e); break;
+      case 'trombada': { const f = Math.min(1, e.forca / 30); if (!replay) { const pa = e.a.f.peso, pb = e.b.f.peso, k = 2 * e.forca / (pa + pb); this.amassa(this.carros[e.a.i], e, -e.nx, -e.nz, k * pb, 0.55); this.amassa(this.carros[e.b.i], e, e.nx, e.nz, k * pa, 0.55); } this.faisca(e.x, e.y, e.z, 5 + f * 16, 5 + f * 8); if (f > 0.35) this.po(e.x, 0.3, e.z, 4, 3); for (const c of [e.a, e.b]) { const v = this.carros[c.i]; v.vrol += (R() - 0.5) * 7 * f; v.valt += 2.2 * f; v.varf += (R() - 0.5) * 5 * f; } this.treme(f * 0.5, e.x, e.z); break; }
+      case 'parede': if (e.carro && !replay) this.amassa(this.carros[e.carro.i], e, e.nx, e.nz, e.forca, 1.1); this.faisca(e.x, e.y, e.z, 4 + Math.min(12, e.forca * 0.4), 4 + e.forca * 0.15); if (!e.bola) this.treme(Math.min(0.35, e.forca * 0.012), e.x, e.z); else if (e.y > 3.2) this.campo.bate(e); break;
       case 'quique': if (e.forca > 6) { this.po(e.x, 0.1, e.z, Math.min(9, e.forca * 0.5), 2 + e.forca * 0.12); this.onda(e.x, e.z, this.corPo, 2 + e.forca * 0.08, 0.35); } break;
       case 'trave': this.faisca(e.x, e.y, e.z, 18, 9, [1, 1, 0.8]); this.treme(0.3, e.x, e.z); break;
       case 'toque': this.po(e.x, 0.4, e.z, 2, 2); break;
@@ -104,7 +118,7 @@ export class Vista {
   /** Atualiza tudo para o quadro. ops: { mira: {rumo, v, noGol, carga} | null, dono (time com a bola ou -1), aoVivo } */
   quadro(dt, camera, ops = {}) {
     this.t += dt; const { E, b, t, dec } = this; E.atualiza(dt); dec.comeca(); this.jatos.comeca();
-    for (const v of this.carros) this.carro(v, dt, ops);
+    this.mostraRico(); for (const v of this.carros) this.carro(v, dt, ops);
     // bola
     const viva = b.viva > 0.5; this.bola.visible = viva; this.bola.position.set(b.x, b.y, b.z);
     E.luzEm(b.x, b.z, this.lum); const ub = this.bola.material.userData.u; ub.uSol.value = aprox(ub.uSol.value, b.y > 6 ? 1 : this.lum.sol, 10, dt);
@@ -141,8 +155,9 @@ export class Vista {
     if (s.y <= 0.01 && Math.abs(s.vf) > 5) v.valt += (R() - 0.5) * Math.min(1, Math.abs(s.vf) / 30) * 0.9;
     v.chassi.rotation.set(limita(v.arf, -0.25, 0.25), 0, limita(v.rol, -0.3, 0.3) + (s.tonto ? Math.sin(t * 26) * 0.05 : 0)); v.chassi.position.y = limita(v.alt, -0.12, 0.35);
     v.dir = aprox(v.dir, limita(s.w * 2.7 / Math.max(5, Math.abs(s.vf)) * 1.7, -0.6, 0.6), 14, dt); v.giro += s.vf * dt;
-    for (const w of v.rodas) { if (w.frente) w.eixo.rotation.y = v.dir; w.gira.rotation.x = (v.giro / w.r) % 6.2832; }
-    if (v.cano) { v.coice = Math.max(0, v.coice - dt * 2.6); const k = v.coice * v.coice; v.cano.rotation.x = -0.03 - (s.carga >= 0 ? 0.16 * s.carga : 0) - k * 0.10; v.cano.children[0].position.z = v.cano.children[0].userData.z0 ?? (v.cano.children[0].userData.z0 = v.cano.children[0].position.z); v.cano.children[0].position.z -= k * 0.55; }
+    for (const w of v.rodas) { w.eixo.rotation.y = (w.frente ? v.dir : 0) + (w.torta || 0); w.eixo.rotation.z = w.cai || 0; w.gira.rotation.x = (v.giro / w.r) % 6.2832; } v.lata.quadro(dt);
+    v.sujo = Math.min(1, v.sujo + (s.y < 0.15 ? Math.abs(s.vf) * (1 + s.derrapa * 0.25) : 0) * dt / 900); v.mat.userData.u.uPo.value.w = E.vis.sujeira[1] * (0.18 + 0.82 * v.sujo);
+    if (v.cano) { v.coice = Math.max(0, v.coice - dt * 2.6); const k = v.coice * v.coice; v.cano.rotation.x = -0.03 - (s.carga >= 0 ? 0.16 * s.carga : 0) - k * 0.10; for (const m of v.cano.children) m.position.z = (m.userData.z0 ??= m.position.z) - k * 0.55; }
     E.luzEm(s.x, s.z, this.lum); v.sol = aprox(v.sol, this.lum.sol, 9, dt); v.claro = aprox(v.claro, this.lum.luz, 9, dt); v.luz(v.sol, v.claro); v.mat.userData.u.uBrilho.value = (0.55 + 0.45 * (1 - v.sol)) * (s.turbo ? 1.6 + Math.sin(t * 60) * 0.3 : 1);
     // chão: sombra de contato e anel do jogador
     const k = limita(1 - s.y / 4, 0, 1); dec.poe(0, s.x, s.z, s.h, c.hw * 1.42, c.hl * 1.22, [0, 0, 0], 0.72 * k);
@@ -164,5 +179,5 @@ export class Vista {
     if (info.ima && this.b.viva && ops.dono >= 0 && ops.dono !== c.time) { const dx = this.b.x - s.x, dz = this.b.z - s.z, dist = Math.hypot(dx, dz); if (dist < 7.5 && dx * sx + dz * cz > 0 && R() < dt * 40) { const q = info.ima[R() < 0.5 ? 0 : 1], x = s.x + cz * q[0] + sx * q[2], z = s.z - sx * q[0] + cz * q[2], n = 5; for (let i = 1; i <= n; i++) { const f = i / n; this.fx.nova({ x: mix(x, this.b.x, f) + (R() - 0.5) * 0.5, y: mix(q[1], this.b.y, f) + (R() - 0.5) * 0.5, z: mix(z, this.b.z, f) + (R() - 0.5) * 0.5, cor: this.rgbTime[c.time].map(k2 => k2 * 2 + 0.8), tipo: 6, soma: 1, de: 0.13, ate: 0.03, dura: 0.10, alfa: 1 }); } } }
   }
 
-  descarta() { this.E.cena.remove(this.grupo); this.grupo.traverse(o => { if (o.material) o.material.dispose(); }); for (const o of [this.fx, this.marcas, this.dec, this.jatos, this.rastro, this.mira]) o.obj.geometry.dispose(); this.bola.geometry.dispose(); this.campo.q[0].m.geometry.dispose(); }
+  descarta() { for (const v of this.carros) v.lata.descarta(); this.E.cena.remove(this.grupo); this.grupo.traverse(o => { if (o.material) o.material.dispose(); }); for (const o of [this.fx, this.marcas, this.dec, this.jatos, this.rastro, this.mira]) o.obj.geometry.dispose(); this.bola.geometry.dispose(); this.campo.q[0].m.geometry.dispose(); }
 }

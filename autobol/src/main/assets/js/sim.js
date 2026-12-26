@@ -262,7 +262,7 @@ export class Partida {
     if (vn < 0) {
       c.vx -= 1.2 * vn * p.nx; c.vz -= 1.2 * vn * p.nz;
       c.vx *= 0.995; c.vz *= 0.995;
-      if (vn < -7) this.avisa('parede', { x: x - p.nx * r, y: 0.8, z: z - p.nz * r, forca: -vn, carro: c });
+      if (vn < -7) this.avisa('parede', { x: x - p.nx * r, y: 0.8, z: z - p.nz * r, forca: -vn, carro: c, nx: p.nx, nz: p.nz });
     }
   }
 
@@ -335,7 +335,7 @@ export class Partida {
     // gira um pouco quem leva a pancada fora do centro
     a.w += limita((acz * nx - asx * nz) * ta * ga * 0.05, -3, 3);
     b.w -= limita((bcz * nx - bsx * nz) * tb * gb * 0.05, -3, 3);
-    this.avisa('trombada', { x: a.x + asx * ta + nx * a.hw, y: 0.9, z: a.z + acz * ta + nz * a.hw, forca, a, b });
+    this.avisa('trombada', { x: a.x + asx * ta + nx * a.hw, y: 0.9, z: a.z + acz * ta + nz * a.hw, forca, a, b, nx, nz });
     if (a.time !== b.time) { this.golpe(a, b, ga); this.golpe(b, a, gb); }
   }
 

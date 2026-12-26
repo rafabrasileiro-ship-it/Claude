@@ -18,7 +18,7 @@ export const VISUAL = {
     id: 'coliseu', exposicao: 0.72, ambiente: 0.95, detEscala: 0.25, emissao: 5, rede: '#efe6d2', torcida: 'romanos', goleiro: 'gladiador',
     ceu: { tipo: 'foto', gira: 0.30, ganho: 1.0, horizonte: '#c9a487' },
     nevoa: { cor: '#e0b48c', dens: 0.0030, max: 0.55 },
-    poeira: '#d8b482', marca: '#5e4022',
+    poeira: '#d8b482', marca: '#5e4022', sujeira: ['#a38c6a', 0.52],
     chao: {
       a: '#8f6236', b: '#e3bf8a', linha: '#fbf3df', forca: 0.86, escala: 5.2, relevo: 2.3,
       // areia pisada: manchas úmidas e secas, sulcos do ancinho que pegam a luz de lado e pedrinhas
@@ -42,7 +42,7 @@ export const VISUAL = {
     id: 'maracana', exposicao: 0.76, ambiente: 1.0, detEscala: 0.3, emissao: 3, rede: '#ffffff', torcida: 'brasil', goleiro: 'goleiro',
     ceu: { tipo: 'foto', gira: 0.10, ganho: 1.0, horizonte: '#a9c4d8' },
     nevoa: { cor: '#a3c0dc', dens: 0.0016, max: 0.6 },
-    poeira: '#7fae55', marca: '#2f4a1c',
+    poeira: '#7fae55', marca: '#2f4a1c', sujeira: ['#4d4a26', 0.60],
     chao: {
       a: '#1c2f13', b: '#7b9c47', linha: '#f4f4ee', forca: 0.86, escala: 3.4, relevo: 1.5,
       // grama de verdade: as faixas do corte só mudam de tom porque a folha tomba para um lado, então dependem de onde se olha
@@ -61,7 +61,7 @@ export const VISUAL = {
     id: 'toquio', exposicao: 1.0, ambiente: 1.25, detEscala: 0.35, emissao: 3.2, placasLuz: 1.7, rede: '#bfe9ff', torcida: 'toquio', goleiro: 'robo',
     ceu: { tipo: 'noite' },
     nevoa: { cor: '#2a1236', dens: 0.0042, max: 0.75 },
-    poeira: '#8fa6c8', marca: '#05060a',
+    poeira: '#8fa6c8', marca: '#05060a', sujeira: ['#2a2c31', 0.42],
     chao: {
       a: '#0b0d16', b: '#1c2030', linha: '#8ff2ff', forca: 1, escala: 6, relevo: 0.25, reflexo: 1.0,
       glsl: `cor = mix(uCorA, uCorB, lum); vec2 gr = abs(fract(p / 4.0) - 0.5) * 4.0; float q = min(gr.x, gr.y), wq = fwidth(p.x) + fwidth(p.y);
@@ -75,7 +75,7 @@ export const VISUAL = {
     id: 'antartida', exposicao: 1.12, ambiente: 1.15, detEscala: 0.3, emissao: 1.7, placasLuz: 0.18, rede: '#ffffff', torcida: 'pinguins', goleiro: 'pinguim',
     ceu: { tipo: 'aurora' },
     nevoa: { cor: '#4d6a92', dens: 0.0026, max: 0.62 },
-    poeira: '#e8f4ff', marca: '#cfe6f5',
+    poeira: '#e8f4ff', marca: '#cfe6f5', sujeira: ['#cfdde8', 0.55],
     chao: {
       a: '#1c5877', b: '#d6eef8', linha: '#c8202f', forca: 0.8, escala: 9, relevo: 0.35, reflexo: 0.8,
       glsl: `li = 1.0 - smoothstep(0.30 - fwidth(ld), 0.30 + fwidth(ld), ld); float q = clamp(lum * 1.9 - 0.55, 0.0, 1.0); cor = mix(uCorA, uCorB, q * q * 0.75 + 0.10); float neve = smoothstep(0.52, 0.74, b.b * 0.7 + a.b * 0.35 + 0.02); cor = mix(cor, vec3(0.80, 0.90, 1.0), neve * 0.60);
@@ -87,7 +87,7 @@ export const VISUAL = {
     id: 'lua', exposicao: 0.64, ambiente: 0.9, detEscala: 0.22, emissao: 3, placasLuz: 0.5, rede: '#dfe8f2', torcida: 'lua', goleiro: 'astronauta',
     ceu: { tipo: 'lua' },
     nevoa: { cor: '#0a0b10', dens: 0.0010, max: 0.35 },
-    poeira: '#b9b6ae', marca: '#3b3a38',
+    poeira: '#b9b6ae', marca: '#3b3a38', sujeira: ['#77746d', 0.66],
     chao: {
       a: '#4f4e4d', b: '#b4b1aa', linha: '#ffd23a', forca: 0.85, escala: 9, relevo: 2.4,
       glsl: `li = 1.0 - smoothstep(0.24 - fwidth(ld), 0.24 + fwidth(ld), ld); cor = mix(uCorA, uCorB, clamp(lum * 1.15 - 0.08, 0.0, 1.0)); li *= smoothstep(0.16, 0.40, a.b * 0.55 + b.b * 0.45 + 0.05); cor = mix(cor, uLinha, li * 0.95);`,

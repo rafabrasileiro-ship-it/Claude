@@ -636,7 +636,7 @@ def raio_de_aro(r0, r1, w0, w1, e0, e1, x0, x1, mat, b=.004, entorta=0.0):
 
 
 def pneu(r, larg, aro, tipo, D, letra=None, cor_letra='letra'):
-    h = larg / 2; n = 48 if D else 26; obs = []
+    h = larg / 2; n = 48 if D else 32; obs = []
     if tipo in ('liso', 'rua'):
         per = [(aro * .985, -h * .80), (aro * 1.05, -h * .93), (aro + (r - aro) * .45, -h * 1.0), (r * .93, -h * .97), (r * .975, -h * .86), (r * .995, -h * .66)]
         sulcos = [(-.36, .05), (0, .055), (.36, .05)] if tipo == 'rua' and D else []
@@ -674,12 +674,10 @@ def pneu(r, larg, aro, tipo, D, letra=None, cor_letra='letra'):
                 if D:
                     bisel(bar, .008, 1, 30)
                 obs += roda_copias(suaviza(bar, 25), m, 'x', ini=0 if s > 0 else PI / m)
-    if letra and D:
+    if letra:
         rl = aro + (r - aro) * .50; tam = (r - aro) * .52
         for k in range(2):
-            obs += letras_em_volta(letra, rl, tam, h * 1.002 + .003, cor_letra, PI / 2 + PI * k, 'barlow-800')
-    elif letra:
-        obs.append(giro([(aro + (r - aro) * .40, h * 1.004), (aro + (r - aro) * .62, h * 1.004)], 'x', (0, 0, 0), cor_letra, n, tampa=False))
+            obs += letras_em_volta(letra, rl, tam, h * 1.002 + (.003 if D else .005), cor_letra, PI / 2 + PI * k, 'barlow-800', 2 if D else 1)
     return obs
 
 
@@ -689,7 +687,7 @@ def parafusos(m, raio, x, r, mat, D):
 
 def aro(rr, larg, estilo, D):
     """rr: raio do aro; a face de fora fica perto de +larg/2."""
-    h = larg / 2; n = 40 if D else 22; o = []
+    h = larg / 2; n = 40 if D else 26; o = []
     base = {'besouro': 'aro_branco', 'gatuno': 'aro_esc', 'flecha': 'aro_esc'}.get(estilo, 'aro')
     fundo = -h * .55
     borda = [(rr * .985, h * .80), (rr * 1.035, h * .92), (rr * 1.03, h * .985), (rr * .985, h * .97), (rr * .955, h * .88), (rr * .93, h * .55), (rr * .90, h * .20), (rr * .88, fundo)]
@@ -823,14 +821,14 @@ def piloto(x, y, z, D, e=1.0, mao=(.13, .47, .40), faixa='branco'):
 
 def farol(x, y, z, r, D, aro_=.0, prof=.09, mat='cromo'):
     """Farol redondo virado para a frente: refletor fundo, lâmpada acesa e lente de vidro à parte. Devolve (partes, lente)."""
-    n = 28 if D else 14
-    o = [giro([(r * 1.16, -prof * .4), (r * 1.18, .0), (r * 1.10, r * .16), (r * .99, r * .10), (r * .97, 0)], 'z', (x, y, z), mat, n, tampa=False)]
+    n = 28 if D else 16
+    o = [giro([(r * 1.16, -prof * .4), (r * 1.18, .0), (r * 1.10, r * .16), (r * .99, r * .10), (r * .97, 0)] if D else [(r * 1.17, -prof * .3), (r * 1.12, r * .14), (r * .97, 0)], 'z', (x, y, z), mat, n, tampa=False)]
     if D:
         o += [virada(giro([(r * .97, 0), (r * .80, -prof * .55), (r * .42, -prof * .95), (.004, -prof)], 'z', (x, y, z), 'refletor', n, tampa=False), (0, 0, 1))]
         o += [giro([(r * .26, -prof * .95), (r * .27, -prof * .30), (r * .16, -prof * .05), (.003, 0)], 'z', (x, y, z), ['cromo', 'farol', 'farol'], 14, tampa=False)]
     else:
-        o += [giro([(r * .97, .004), (r * .6, r * .10), (.004, r * .16)], 'z', (x, y, z), 'farol', n, tampa=False)]
-        return o, []
+        o += [virada(giro([(r * .97, 0), (r * .62, -prof * .75), (.004, -prof)], 'z', (x, y, z), 'refletor', n, tampa=False), (0, 0, 1)), giro([(r * .34, -prof * .9), (r * .34, -prof * .25), (.004, 0)], 'z', (x, y, z), 'farol', 8, tampa=False)]
+        return o, [giro([(r * .985, r * .06), (r * .60, r * .20), (.004, r * .26)], 'z', (x, y, z), 'vidro', n, tampa=False)]
     lente = giro([(r * .985, r * .06), (r * .80, r * .17), (r * .45, r * .245), (.004, r * .27)], 'z', (x, y, z), 'vidro', n, tampa=False)
     return o, [lente]
 

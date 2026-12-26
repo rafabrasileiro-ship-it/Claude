@@ -26,12 +26,12 @@ const AR_CARRO = AR.replace('uniform vec3 uSolC, uCeuC, uLampC, uNevA, uNevB, uS
 /**
  * Material dos carros. Cada vértice traz a própria cor (sRGB), sombra de contato, metal, rugosidade, brilho, se é pintura do time
  * e quanto verniz tem por cima: assim o carro inteiro sai numa única chamada de desenho.
- * opcoes: u = uniformes do estádio (para o verniz espelhar), reflexo = força do ambiente.
+ * opcoes: u = uniformes do estádio (para o verniz espelhar), reflexo = força do ambiente, de = uniformes de outro material, para os dois andarem juntos.
  */
 export function materialCarro(cor, opcoes = {}) {
   const m = new THREE.MeshStandardMaterial({ metalness: 1, roughness: 1, envMapIntensity: opcoes.reflexo ?? 1 }), verniz = !!opcoes.u, mundo = !!(opcoes.u && opcoes.u.mundo);
-  const u = m.userData.u = { uTime: { value: new THREE.Color(cor) }, uBrilho: { value: 1 }, uSol: { value: 1 }, uAro: { value: new THREE.Vector4(1, 1, 1, 0) }, uFriso: { value: new THREE.Vector4(1, 1, 1, 0) }, ...uniformes() };
-  if (verniz) Object.assign(u, doEstadio(opcoes.u)); if (mundo) { Object.assign(u, doMundo(opcoes.u)); m.defines.MUNDO = 1; }
+  const u = m.userData.u = opcoes.de ? { ...opcoes.de, uCaixa: { value: new THREE.Vector4(0, 0, 0, 1) } } : { uPo: { value: mundo ? new THREE.Vector4(0.30, 0.255, 0.19, 0.30) : new THREE.Vector4(0, 0, 0, 0) }, uPoY: { value: new THREE.Vector2(0.78, 0.10) }, uTime: { value: new THREE.Color(cor) }, uBrilho: { value: 1 }, uSol: { value: 1 }, uAro: { value: new THREE.Vector4(1, 1, 1, 0) }, uFriso: { value: new THREE.Vector4(1, 1, 1, 0) }, ...uniformes() };
+  if (verniz && !opcoes.de) Object.assign(u, doEstadio(opcoes.u), mundo ? doMundo(opcoes.u) : null); if (mundo) m.defines.MUNDO = 1;
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, u);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 cor, pbr, ext; varying vec4 vCor, vPbr; varying float vVerniz; uniform vec4 uAro, uFriso, uLuzes; uniform vec2 uAcende;\n' + SEGUE)
@@ -42,10 +42,10 @@ export function materialCarro(cor, opcoes = {}) {
       // batida: o que fica por dentro (ext.w) é desenhado mais fundo do que está, para o forro não furar a chapa amassada
       .replace('#include <project_vertex>', '#include <project_vertex>\nif (ext.w > 0.0 && vDano.z > 0.0) { vec4 l = projectionMatrix * vec4(mvPosition.xyz * (1.0 + ext.w * vDano.z / length(mvPosition.xyz)), 1.0); gl_Position.z = l.z * gl_Position.w / l.w; }');
     s.fragmentShader = s.fragmentShader
-      .replace('#include <common>', `#include <common>\nvarying vec4 vCor, vPbr; varying float vVerniz; uniform vec3 uTime; uniform float uBrilho; ${DOBRA} ${verniz ? ESPELHO : 'uniform float uSol;'} ${mundo ? AR_CARRO : ''}`)
+      .replace('#include <common>', `#include <common>\nvarying vec4 vCor, vPbr; varying float vVerniz; uniform vec3 uTime; uniform float uBrilho; uniform vec4 uPo; uniform vec2 uPoY; ${DOBRA} ${verniz ? ESPELHO : 'uniform float uSol;'} ${mundo ? AR_CARRO : ''}`)
       .replace('#include <color_fragment>', `vec3 tinta = vCor.rgb * mix(vec3(1.0), uTime, vPbr.a);
         float raso = 1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))); diffuseColor.rgb = tinta * mix(1.0, 1.16 - 0.62 * raso, vVerniz * vPbr.a);
-        float po = ${mundo ? 'smoothstep(0.78, 0.10, vRep.y) * (0.25 + 0.75 * texture2D(uChapa, vRep.zy * 0.83 + vRep.x * 0.4).b) * 0.30 * (1.0 - 0.85 * vPbr.r)' : '0.0'}; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.30, 0.255, 0.19), po);      // poeira da estrada`)
+        vec2 mancha = texture2D(uChapa, vRep.zy * mix(0.31, 0.11, vDano.w) + vRep.x * 0.17).rg; float po = mix(smoothstep(uPoY.x, uPoY.y, vRep.y + (mancha.x - 0.5) * 0.9), 0.30, vDano.w) * smoothstep(0.24, 0.62, mancha.y) * uPo.a * (1.0 - 0.85 * vPbr.r); diffuseColor.rgb = mix(diffuseColor.rgb, uPo.rgb, po);      // poeira da estrada ou do campo`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix(max(0.05, vPbr.g), 0.85, po * 0.8);')
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vPbr.r * (1.0 - po * 0.6);')
       // batida: a chapa dobra; onde raspou sai a tinta, primeiro até o fundo cinza, depois até o metal
@@ -75,7 +75,7 @@ export function materialCarro(cor, opcoes = {}) {
 /** Vidros e lentes: película escura por cima do interior, reflexo do estádio que cresce nas bordas e o brilho do sol. */
 export function materialVidro(opcoes = {}) {
   const mundo = !!opcoes.u.mundo, m = new THREE.ShaderMaterial({
-    uniforms: { ...doEstadio(opcoes.u), ...(mundo ? doMundo(opcoes.u) : {}), uSol: { value: 1 }, uLuz: { value: 1 }, uVe: { value: 1 }, uLinhaV: { value: 0 }, ...uniformes() }, defines: mundo ? { MUNDO: 1 } : {}, transparent: true, depthWrite: false, premultipliedAlpha: true,
+    uniforms: opcoes.de ? { ...opcoes.de, uCaixa: { value: new THREE.Vector4(0, 0, 0, 1) } } : { ...doEstadio(opcoes.u), ...(mundo ? doMundo(opcoes.u) : {}), uSol: { value: 1 }, uLuz: { value: 1 }, uVe: { value: 1 }, uLinhaV: { value: 0 }, ...uniformes() }, defines: mundo ? { MUNDO: 1 } : {}, transparent: true, depthWrite: false, premultipliedAlpha: true,
     vertexShader: `attribute vec4 cor, pbr, vid; varying vec3 vP, vN; varying vec4 vC; uniform float uLinhaV; flat varying vec4 vPano, vBate, vMeio, vTam;
       ${SEGUE}
       void main() { vC = vec4(pow(cor.rgb, vec3(2.2)), pbr.r); vec3 aqui = position, nn = normal; segueNos(aqui, nn); vPano = vBate = vMeio = vTam = vec4(0.0); if (uAmassa > 0.5) { int l = int(uLinhaV + vid.x + 0.5); vPano = texelFetch(uNos, ivec2(0, l), 0); vBate = texelFetch(uNos, ivec2(1, l), 0); vMeio = texelFetch(uNos, ivec2(2, l), 0); vTam = texelFetch(uNos, ivec2(3, l), 0); }
@@ -114,17 +114,19 @@ export function criaMotor({ pecas }, nivel, mat) {
   return { nivel, grupo, gira(dt, k) { for (const q of giram) q.g.rotation[q.eixo] = (q.g.rotation[q.eixo] + q.vel * k * dt) % 6.28318; } };
 }
 
-/** Monta um carro. Devolve o grupo e o que a animação precisa mexer. */
+/** Monta um carro. Devolve o grupo e o que a animação precisa mexer. opcoes.irmao: outro desenho do mesmo carro, para os dois terem a mesma luz, cor e amassados. */
 export function criaCarro(modelos, id, cor, opcoes = {}) {
-  const { pecas, extras } = modelos, info = extras[id], mat = materialCarro(cor, opcoes);
+  const { pecas, extras } = modelos, info = extras[id], irmao = opcoes.irmao, mat = materialCarro(cor, irmao ? { ...opcoes, de: irmao.mat.userData.u } : opcoes);
+  const na = (m, p) => { (m.userData.u || m.uniforms).uCaixa.value.set(p.pos.x, p.pos.y, p.pos.z, p.esc); return m; }, outro = p => { const m = na(materialCarro(cor, { ...opcoes, de: mat.userData.u }), p); mats.push(m); return m; }, mats = [];      // cada peça sabe onde fica no carro
+  na(mat, pecas[id]);
   const grupo = new THREE.Group(), chassi = new THREE.Group();   // chassi inclina; as rodas ficam no chão
   grupo.add(chassi);
   const corpo = solida(malhaDe(pecas[id], mat));
   chassi.add(corpo);
   let vidro = null;
-  if (pecas[id + '_vidro'] && opcoes.u) { vidro = materialVidro(opcoes); const v = malhaDe(pecas[id + '_vidro'], vidro); v.renderOrder = 3; chassi.add(v); }
+  if (pecas[id + '_vidro'] && opcoes.u) { vidro = na(materialVidro(irmao && irmao.vidro ? { ...opcoes, de: irmao.vidro.uniforms } : opcoes), pecas[id + '_vidro']); const v = malhaDe(pecas[id + '_vidro'], vidro); v.renderOrder = 3; chassi.add(v); }
   let bocal = null;                                              // o Foguete da garagem usa este bocal enquanto não há motor montado
-  if (pecas[id + '_bocal']) { bocal = solida(malhaDe(pecas[id + '_bocal'], mat)); chassi.add(bocal); }
+  if (pecas[id + '_bocal']) { bocal = solida(malhaDe(pecas[id + '_bocal'], outro(pecas[id + '_bocal']))); chassi.add(bocal); }
   let cano = null;
   if (pecas[id + '_cano']) {
     cano = new THREE.Group(); cano.position.set(0, 1.7, -1.42);          // gira em cima da torre
@@ -133,7 +135,7 @@ export function criaCarro(modelos, id, cor, opcoes = {}) {
   }
   const capos = [];                                              // só no modelo da garagem
   for (const nome in pecas) if (nome.startsWith(id + '_capo')) {
-    const p = pecas[nome], g = new THREE.Group(), m = solida(malhaDe(p, mat));
+    const p = pecas[nome], g = new THREE.Group(), m = solida(malhaDe(p, outro(p)));
     g.position.set(...p.extras.pivo); m.position.sub(g.position); g.add(m); chassi.add(g); capos.push({ g, eixo: Array.isArray(p.extras.eixo) ? new THREE.Vector3(...p.extras.eixo) : EIXOS[p.extras.eixo], ang: p.extras.ang });
   }
   const rodas = [];
@@ -159,6 +161,6 @@ export function criaCarro(modelos, id, cor, opcoes = {}) {
     },
     /** Abre o capô: 0 fechado, 1 aberto. */
     abre(k) { for (const c of capos) c.g.quaternion.setFromAxisAngle(c.eixo, c.ang * k); },
-    descarta() { mat.dispose(); if (vidro) vidro.dispose(); },
+    descarta() { mat.dispose(); for (const m of mats) m.dispose(); if (vidro) vidro.dispose(); },
   };
 }

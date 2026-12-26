@@ -48,10 +48,13 @@ def lados(alvo, n, y, z, r=.28, x=1.2, **k):
 
 
 def palavra(alvo, t, tam, centro, u, v, mat='branco', fonte='barlow-800i', aperta=1.0, folga=.005, D=1):
-    if not D:
-        return []
-    p, f = letras(t, tam, fonte, aperta)
+    p, f = letras(t, tam, fonte, aperta, 3 if D else 1)
     return [adesivo(alvo, p, f, centro, u, v, mat, folga, .09)]
+
+
+def risco(alvo, pts, eixo, D, larg=.008, centro=(0, 0, 0), fecha=False, mat='vao', **k):
+    """Vão de porta ou de tampa. No carro da partida ele é um pouco mais largo, para não sumir de longe."""
+    return vinco(alvo, pts, centro, *eixo, larg if D else max(larg * 1.45, .011), mat, .0022 if D else .0035, .04 if D else .13, fecha, **k)
 
 
 def palavra_lados(alvo, t, tam, y, z, x=1.4, **k):
@@ -161,9 +164,11 @@ def flecha(c):
                 pr = giro([(.003, -.030), (.018, -.028), (.030, .0), (.034, .012), (.036, .0), (.034, -.03)], 'z', (0, 0, 0), ['farol', 'refletor', 'refletor', 'cromo', 'preto'], 18, tampa=False)
                 c += move(gira(pr, 'x', -.35), x, y, z)
         else:
-            for k in range(2):
-                q = [(s * .63, 2.07 - k * .10), (s * .80, 2.03 - k * .10), (s * .80, 1.985 - k * .10), (s * .63, 2.03 - k * .10)]
-                c += [adesivo(bvh, de_cima(q), [(0, 1, 2, 3)], (0, 1.4, 0), *CIMA, 'led', .004, .06)]
+            c += [adesivo(bvh, de_cima(cont), [tuple(range(len(cont)))], (0, 1.4, 0), *CIMA, 'viseira', .004, .06)]      # lente fumê com três projetores por baixo
+            for k in range(3):
+                x, z = s * (.665 + k * .062), 2.015 - k * .072
+                for r_, m_, f_ in ((.040, 'cromo', .007), (.030, 'refletor', .009), (.017, 'farol', .011)):
+                    pts, fs = disco(r_, 10); c += [adesivo(bvh, [(a, b * 1.3) for a, b in pts], fs, (x, 1.4, z), (1, 0, 0), (0, 0, -1), m_, f_, .05)]
 
     # tampa do motor
     cont = arredonda([(-.47, -.735), (.47, -.735), (.47, -1.70), (-.47, -1.70)], [.05, .05, .09, .09], 5)
@@ -194,10 +199,10 @@ def flecha(c):
     c += cordao(sc, .008, 'carbono', {'vao'}, 6 if D else 4, .03 if D else .1, 1)
 
     # rodas, arcos e traseira
-    caixas_de_roda(corpo, rod, .055, .06, n=48 if D else 30)
+    caixas_de_roda(corpo, rod, .055, .06, n=48 if D else 36)
     cava(corpo, arredonda([(-.74, .44), (.74, .44), (.78, .76), (-.78, .76)], .05, 4), 'z', -2.24, -2.6, 'vao')
     termina(c, corpo, lisa); c += [corpo]
-    c += cordao(corpo, .011 if D else .013, 'carbono', {'vao'}, 6 if D else 4, .05 if D else .16, 1, .5)
+    c += cordao(corpo, .011 if D else .012, 'carbono', {'vao'}, 6 if D else 4, .05 if D else .09, 1, .5)
     # luzes de trás: duas lâminas em "C" e a luz de chuva
     for s in (1, -1):
         c += [tubo([(s * .10, .725, -2.285), (s * .66, .725, -2.285), (s * .725, .69, -2.285), (s * .725, .52, -2.285), (s * .66, .485, -2.285), (s * .44, .485, -2.285)], .017, 'lanterna', 6 if D else 4)]
@@ -219,18 +224,16 @@ def flecha(c):
     for s in (1, -1):
         c += [folha(arredonda([(-1.80, 1.02), (-1.86, 1.33), (-2.40, 1.46), (-2.44, 1.02)], [.05, .10, .05, .05], 4), 'x', s * .975, s * .992, 'carbono', .004, D)]
         c += [folha(arredonda([(-1.56, .84), (-1.70, 1.25), (-1.92, 1.37), (-2.06, 1.29), (-2.06, 1.26), (-1.93, 1.31), (-1.78, 1.20), (-1.72, .80)], .03, 3), 'x', s * .335, s * .357, 'carbono', .004, D)]
+    c += palavra(asa_, 'AUTOBOL', .20, (0, 1.6, -2.085), (-1, 0, 0), (0, 0, 1), 'branco', aperta=1.1, folga=.004 if D else .006, D=D)
     # portas, vigias, trincos
     port = arredonda([(-.52, .245), (-.50, .52), (-.40, .625), (.10, .60), (.22, .50), (.245, .245)], [.05, .06, .08, .12, .08, .05], 4)
+    c += dois(risco(bvh, port, LADO, D, .007, fecha=True)) + dois(risco(bvh, [(-1.95, .30), (-1.76, .42), (-1.60, .66), (-1.58, .92)], LADO, D, .006)) + dois(risco(bvh, [(1.92, .30), (1.90, .92)], LADO, D, .006))
+    c += risco(bvh, de_cima(arredonda([(-.44, 1.20), (.44, 1.20), (.52, 1.72), (.44, 2.20), (-.44, 2.20), (-.52, 1.72)], .08, 4)), CIMA, D, .006, (0, 1.0, 0), True) + palavra_lados(bvh, 'FLECHA', .19, .335, .52, mat='branco', D=D)
     if D:
-        c += dois(vinco(bvh, port, (0, 0, 0), *LADO, .007, fecha=True))
-        c += dois(vinco(bvh, [(-1.95, .30), (-1.76, .42), (-1.60, .66), (-1.58, .92)], (0, 0, 0), *LADO, .006)) + dois(vinco(bvh, [(1.92, .30), (1.90, .92)], (0, 0, 0), *LADO, .006))
-        c += vinco(bvh, de_cima(arredonda([(-.44, 1.20), (.44, 1.20), (.52, 1.72), (.44, 2.20), (-.44, 2.20), (-.52, 1.72)], .08, 4)), (0, 1.0, 0), *CIMA, .006, fecha=True)
         for x, z in ((.38, 1.30), (.38, 2.10), (-.38, 1.30), (-.38, 2.10)):
             y = altura(bvh, x, z); c += [cilindro((x, y + .001, z), .016, .010, 'y', 'aco', 12), cilindro((x, y + .007, z), .006, .008, 'y', 'costura', 8)]
         c += [caixa(s * (lateral(bvh, .47, -.02) + .002), .47, -.13, .008, .03, .10, 'preto', .004, 1) for s in (1, -1)]
-        c += palavra_lados(bvh, 'FLECHA', .19, .335, .52, mat='branco') + palavra_lados(bvh, 'LM 7', .12, .66, -2.08, mat='branco')
-        p, f = letras('AUTOBOL', .20, 'barlow-800i', 1.1)
-        c += [adesivo(asa_, p, f, (0, 1.6, -2.085), (-1, 0, 0), (0, 0, 1), 'branco', .004, .08)]
+        c += palavra_lados(bvh, 'LM 7', .12, .66, -2.08, mat='branco')
         c += [cilindro((.0, altura(bvh, 0, .98) + .05, 1.16), .006, .10, 'y', 'preto', 6)]
         for s in (1, -1):                                                 # fecho rápido da tampa
             c += [caixa(s * .49, altura(bvh, s * .49, -.80) + .004, -.80, .05, .010, .025, 'aco', .003, 1), caixa(s * .49, altura(bvh, s * .49, -1.62) + .004, -1.62, .05, .010, .025, 'aco', .003, 1)]
@@ -313,9 +316,9 @@ def canhao(c):
         c.capos['capo'] = dict(obs=[capo, sc] + bo + pinos + palavra(bvh, 'V8', .17, (.60, 1.5, 1.42), *CIMA) + palavra(bvh, 'V8', .17, (-.60, 1.5, 1.42), *CIMA), pivo=(0, 1.0, 1.03), eixo='x', ang=-1.0)
     else:
         c += [sc] + bo + vinco(bvh, de_cima(cont), (0, 1.5, 0), *CIMA, .016, 'vao', .003, .16, True, longe=.4)
-    caixas_de_roda(corpo, rod, .055, .05, n=48 if D else 30)
+    caixas_de_roda(corpo, rod, .055, .05, n=48 if D else 36)
     termina(c, corpo, lisa); c += [corpo]
-    c += cordao(corpo, .013, 'cromo', {'vao'}, 6 if D else 4, .05 if D else .16, 1, .5) + cordao(corpo, .013, 'cromo', {'interno'}, 6 if D else 4, .06 if D else .2, 0, .5)
+    c += cordao(corpo, .013, 'cromo', {'vao'}, 6 if D else 4, .05 if D else .09, 1, .5) + cordao(corpo, .013, 'cromo', {'interno'}, 6 if D else 4, .06 if D else .2, 0, .5)
     # frente: grade, quatro faróis, para-choque
     if D:
         c += grelha(-.86, .86, .585, .895, 2.225, 44, 9, .005, 'fosco')
@@ -333,20 +336,18 @@ def canhao(c):
     # traseira: lanternas em três barras, letreiro na tampa
     for s in (1, -1):
         c += [caixa(s * .73, .74, -2.352, .34, .15, .02, 'cromo', .008 if D else 0, 1)] + [caixa(s * (.73 + k * .10), .74, -2.366, .078, .115, .02, 'lanterna', .012 if D else 0, 2) for k in (-1, 0, 1)]
+    c += risco(bvh, arredonda([(-.80, .64), (.80, .64), (.80, .965), (-.80, .965)], .04, 3), TRAS, D, fecha=True, longe=3.0) + palavra(bvh, 'CANHÃO', .215, (0, .80, -3), *TRAS, fonte='shrikhand', mat='branco', D=D)
     if D:
-        c += vinco(bvh, arredonda([(-.80, .64), (.80, .64), (.80, .965), (-.80, .965)], .04, 3), (0, 0, 0), *TRAS, .008, fecha=True, longe=3.0)
-        c += palavra(bvh, 'CANHÃO', .215, (0, .80, -3), *TRAS, fonte='shrikhand', mat='branco') + [caixa(0, .955, -2.36, .16, .03, .03, 'cromo', .01, 1)]
+        c += [caixa(0, .955, -2.36, .16, .03, .03, 'cromo', .01, 1)]
         c += placa(-2.50, .50, .34, .12, 'GOL 0009', D)
     c += par(caixa(.855, 1.115, -1.55, .10, .03, 1.30, 'preto', .012 if D else 0, 1, inclina=0)) if D else []
     # laterais: porta, faixa, maçaneta, escapamento
-    c += dois(vinco(bvh, [(-2.24, .905), (-1.42, .965), (-.5, .90), (.4, .885), (.72, .90)], (0, 0, 0), *LADO, .045 if D else .05, 'branco', .003, .08 if D else .25))
+    c += dois(vinco(bvh, [(-2.24, .905), (-1.42, .965), (-.5, .90), (.4, .885), (.72, .90)], (0, 0, 0), *LADO, .045, 'branco', .003, .08 if D else .16))
+    c += dois(risco(bvh, arredonda([(-.80, .97), (-.80, .47), (.50, .47), (.53, .97)], [0, .07, .07, 0], 4), LADO, D)) + dois(risco(bvh, [(-1.02, .97), (-1.0, .62), (-.94, .47)], LADO, D, .006)) + palavra_lados(bvh, '454', .13, .70, .92, mat='cromo', D=D)
     if D:
         c += dois(vinco(bvh, [(-2.24, .855), (-1.42, .905), (-.5, .845), (.4, .83), (.72, .845)], (0, 0, 0), *LADO, .014, 'branco', .003, .08))
-        c += dois(vinco(bvh, arredonda([(-.80, .97), (-.80, .47), (.50, .47), (.53, .97)], [0, .07, .07, 0], 4), (0, 0, 0), *LADO, .008, fecha=False))
         c += dois(macaneta(lateral(bvh, .84, -.36) - .004, .855, -.36, D)) + dois(cilindro((lateral(bvh, .80, -1.98) + .002, .80, -1.98), .062, .012, 'x', 'cromo', 20, b=.004))
-        c += dois(vinco(bvh, [(-1.02, .97), (-1.0, .62), (-.94, .47)], (0, 0, 0), *LADO, .006))
         c += [caixa(s * .70, 1.0, 2.0, .012, .012, .012, 'aco') for s in (1, -1)]
-        c += palavra_lados(bvh, '454', .13, .70, .92, mat='cromo')
     c += dois(retrovisor(1.02, 1.09, .66, D, .15, .085, ((-.09, -.10, .02),), 'cromo'))
     for k in range(4):
         z = .70 - k * .16
@@ -444,8 +445,8 @@ def besouro(c):
             fr = arvore(pl)
         else:
             tr = arvore(pl)
-        booleana(pl, cilindro((1.12, y, z), r + .02, 1.0, 'x', 'vao', 44 if D else 26, r2=r + .10)); suaviza(pl, 40); li.aplica(pl)
-        aro_ = cordao(pl, .013, 'preto', {'vao'}, 6 if D else 4, .05 if D else .15, 1, .5)
+        booleana(pl, cilindro((1.12, y, z), r + .02, 1.0, 'x', 'vao', 44 if D else 32, r2=r + .10)); suaviza(pl, 40); li.aplica(pl)
+        aro_ = cordao(pl, .013, 'preto', {'vao'}, 6 if D else 4, .05 if D else .09, 1, .5)
         c += par(pl) + [q for o in aro_ for q in par(o)]
     # caixas de roda também no corpo, tampa do motor atrás
     if D:
@@ -456,13 +457,16 @@ def besouro(c):
             for k in range(5):
                 q = arredonda([(-.11, -.012), (.11, -.012), (.11, .012), (-.11, .012)], .011, 3)
                 gre.append(adesivo(bvh, q, [tuple(range(len(q)))], (s * .17, .985 - k * .042, -3.0), *TRAS, 'interno', .003, .05))
-        gre += palavra(bvh, 'BESOURO', .10, (0, .72, -3.0), *TRAS, mat='cromo', fonte='shrikhand')
+        gre += palavra(bvh, 'BESOURO', .10, (0, .72, -3.0), *TRAS, mat='cromo', fonte='shrikhand')      # vai com a tampa
         gre += [caixa(0, .655, -1.755, .12, .03, .03, 'cromo', .010, 2)]
         c.capos['capo'] = dict(obs=[capo] + gre, pivo=(0, 1.075, -1.40), eixo='x', ang=1.45)
-        c += vinco(bvh, de_cima(arredonda([(-.50, .74), (.50, .74), (.40, 1.30), (.24, 1.63), (-.24, 1.63), (-.40, 1.30)], [.08, .08, .3, .12, .12, .3], 5)), (0, 1.5, 0), *CIMA, .008, fecha=True)
         c += [tubo([(0, altura(bvh, 0, z) + .006, z) for z in np.linspace(1.36, 1.58, 6)], .011, 'cromo', 6), caixa(0, altura(bvh, 0, 1.62) + .012, 1.64, .07, .022, .05, 'cromo', .008, 2)]
     else:
-        c += vinco(bvh, arredonda([(-.41, .60), (.41, .60), (.345, 1.075), (-.345, 1.075)], .09, 3), (0, 0, 0), *TRAS, .016, 'vao', .003, .14, True, longe=3)
+        c += vinco(bvh, arredonda([(-.41, .60), (.41, .60), (.345, 1.075), (-.345, 1.075)], .09, 3), (0, 0, 0), *TRAS, .016, 'vao', .003, .14, True, longe=3) + palavra(bvh, 'BESOURO', .10, (0, .72, -3.0), *TRAS, mat='cromo', fonte='shrikhand', D=0)
+        for s in (1, -1):
+            for k in range(4):
+                c += [adesivo(bvh, [(-.11, -.013), (.11, -.013), (.11, .013), (-.11, .013)], [(0, 1, 2, 3)], (s * .17, .98 - k * .050, -3.0), *TRAS, 'interno', .004, .11)]
+    c += risco(bvh, de_cima(arredonda([(-.50, .74), (.50, .74), (.40, 1.30), (.24, 1.63), (-.24, 1.63), (-.40, 1.30)], [.08, .08, .3, .12, .12, .3], 5)), CIMA, D, .008, (0, 1.5, 0), True)
     for (x, y, z, r, larg) in rod:
         for s in (1, -1):
             booleana(corpo, cilindro((s * 1.10, y, z), r + .06, 1.0, 'x', 'vao', 30))
@@ -497,8 +501,8 @@ def besouro(c):
     c += [f([(-.60, .44, -1.60), (-.58, .44, -1.92), (-.44, .44, -2.02), (.44, .44, -2.02), (.58, .44, -1.92), (.60, .44, -1.60)], .034)] + par(f([(.30, .44, -2.02), (.30, .58, -1.99), (.36, .62, -1.86)], .026))
     c += par(tubo([(.15, .50, -1.60), (.15, .47, -1.86), (.15, .47, -2.03)], .040, 'cromo', 14 if D else 7)) + par(giro([(.032, 0), (.032, .08), (.002, .08)], 'z', (.15, .47, -2.032), 'interno', 12, tampa=False))
     # portas, frisos, maçanetas, retrovisores
+    c += dois(risco(bvh, arredonda([(-.72, .97), (-.70, .46), (.06, .46), (.13, .97)], [0, .10, .12, 0], 4), LADO, D))
     if D:
-        c += dois(vinco(bvh, arredonda([(-.72, .97), (-.70, .46), (.06, .46), (.13, .97)], [0, .10, .12, 0], 4), (0, 0, 0), *LADO, .008))
         c += dois(macaneta(lateral(bvh, .90, .02) - .004, .90, .02, D, .13)) + dois(vinco(bvh, [(-1.30, .80), (-.8, .865), (0, .885), (.9, .87)], (0, 0, 0), *LADO, .016, 'cromo', .007))
         c += dois(tubo([(.665, 1.40, .30), (.668, 1.425, .0), (.655, 1.395, -.45), (.62, 1.30, -.68)], .010, 'cromo', 6))
         c += [tubo([(-.72, 1.02, .70), (-.76, 1.85, .52)], .005, 'preto', 5)]
@@ -581,7 +585,7 @@ def gatuno(c):
                 x, y = i * .098 + (.049 if j % 2 else 0), .665 + j * .066
                 if abs(x) < .73:
                     c += [giro([(.050, -.012), (.050, .012), (.042, .012), (.042, -.012)], 'z', (x, y, -2.045), 'fosco', 6, tampa=False)]
-        c += palavra(bvh, 'GATUNO', .10, (0, .535, -3), *TRAS, mat='luz', fonte='barlow-800i', aperta=1.1)
+    c += palavra(bvh, 'GATUNO', .10, (0, .535, -3), *TRAS, mat='luz', fonte='barlow-800i', aperta=1.1, D=D)
     c += [folha([(-1.80, .22), (-2.30, .36), (-2.32, .40), (-2.05, .40), (-1.80, .30)], 'x', -.86, .86, 'carbono', .006, D)] + [folha([(-1.9, .20), (-2.36, .28), (-2.34, .44), (-2.0, .36)], 'x', x - .008, x + .008, 'carbono', 0) for x in (-.54, -.18, .18, .54)]
     for s in (1, -1):
         c += [caixa(s * .40, .47, -2.17, .32, .10, .10, 'aco', .02 if D else 0, 1), caixa(s * .40, .47, -2.215, .26, .055, .03, 'mostrador', .008 if D else 0, 1)]
@@ -591,9 +595,9 @@ def gatuno(c):
         q = [(-.50 + k * .02, z), (0, z - .16), (.50 - k * .02, z), (.50 - k * .02, z - .05), (0, z - .21), (-.50 + k * .02, z - .05)]
         c += [folha(q, 'y', altura(bvh, 0, z) + .004, altura(bvh, 0, z) + .034, 'fosco', .006, D)]
     # portas e tomadas laterais
+    c += dois(risco(bvh, [(-.70, .44), (-.66, .74), (-.30, .775), (.52, .84), (.56, .62), (.40, .44)], LADO, D, fecha=True)) + dois(risco(bvh, [(-.60, .56), (.30, .66)], LADO, D, .014, mat='luz'))
     if D:
-        c += dois(vinco(bvh, [(-.70, .44), (-.66, .74), (-.30, .775), (.52, .84), (.56, .62), (.40, .44)], (0, 0, 0), *LADO, .008, fecha=True))
-        c += dois(vinco(bvh, [(-.60, .56), (.30, .66)], (0, 0, 0), *LADO, .014, 'luz', .003)) + dois(vinco(bvh, [(-.02, 1.22), (.38, 1.28)], (0, 0, 0), *LADO, .006))
+        c += dois(vinco(bvh, [(-.02, 1.22), (.38, 1.28)], (0, 0, 0), *LADO, .006))
         for s in (1, -1):
             c += [folha([(-.72 - k * .07, .50), (-.76 - k * .07, .74), (-.79 - k * .07, .745), (-.75 - k * .07, .50)], 'x', s * .93, s * 1.02, 'carbono', .003, 1) for k in range(4)]
     c += dois([folha([(.40, .90), (.60, .94), (.62, 1.0), (.44, 1.0)], 'x', .86, .98, 'pintura', .010, D), folha([(.44, .86), (.54, .86), (.52, .92), (.46, .92)], 'x', .62, .88, 'carbono', .004, D)])
@@ -667,7 +671,7 @@ def brutus(c):
         c.capos['capo'] = dict(obs=[capo, sc] + bo + palavra(bvh, 'DIESEL', .15, (0, 2.4, 1.80), (1, 0, 0), (0, 0, -1), mat='preto', aperta=1.1) + [caixa(0, altura(bvh, 0, 1.86) + .004, 1.875, .16, .03, .04, 'cromo', .01, 1)], pivo=(0, 1.735, .98), eixo='x', ang=-1.05)
     else:
         c += [sc] + bo + vinco(bvh, de_cima(cont), (0, 2.3, 0), *CIMA, .018, 'vao', .003, .18, True, longe=.4)
-    caixas_de_roda(corpo, [(.97, R1, z, R1, .56) for z in (1.36, -1.36)], .055, .07, n=52 if D else 30)
+    caixas_de_roda(corpo, [(.97, R1, z, R1, .56) for z in (1.36, -1.36)], .055, .07, n=52 if D else 36)
     termina(c, corpo, lisa); c += [corpo]
     # alargadores de para-lama com parafusos
     for z in (1.36, -1.36):
@@ -680,10 +684,9 @@ def brutus(c):
     c += [caixa(x, 1.457, 1.955, .035, .30, .05, 'cromo', .006 if D else 0, 1) for x in ((-.36, -.27, -.18, -.09, 0, .09, .18, .27, .36) if D else (-.32, -.16, 0, .16, .32))]
     for s in (1, -1):
         c += [caixa(s * .575, 1.457, 1.95, .30, .30, .07, 'cromo', .02 if D else 0, 2)]
-        for k in ((-.068, .068) if D else (0,)):
-            c += [caixa(s * .575, 1.457 + k, 1.985, .24, .115 if D else .22, .02, 'refletor' if D else 'farol', .012 if D else 0, 2)]
-            if D:
-                c += [cilindro((s * .575 + dx, 1.457 + k, 1.999), .036, .012, 'z', 'farol', 18, b=.004) for dx in (-.058, .058)]; l_ = caixa(s * .575, 1.457 + k, 2.008, .25, .122, .012, 'lente', .005, 1); c.vidro.append(l_)
+        for k in (-.068, .068):
+            c += [caixa(s * .575, 1.457 + k, 1.985, .24, .115, .02, 'refletor', .012 if D else 0, 2)]
+            c += [cilindro((s * .575 + dx, 1.457 + k, 1.999), .036, .012, 'z', 'farol', 18 if D else 8, b=.004 if D else 0) for dx in (-.058, .058)]; l_ = caixa(s * .575, 1.457 + k, 2.008, .25, .122, .012, 'lente', .005 if D else 0, 1); c.vidro.append(l_)
     c += [caixa(0, 1.12, 2.06, 1.62, .24, .20, 'friso', .035 if D else .02, 2 if D else 1), caixa(0, 1.12, 2.165, .60, .13, .03, 'interno', .01 if D else 0, 1)]
     for s in (1, -1):
         for k in range(3):
@@ -703,9 +706,10 @@ def brutus(c):
             q = [(s * (.36 + k * .14), 1.03), (s * (.42 + k * .14), 1.03), (s * (.48 + k * .14), 1.21), (s * (.42 + k * .14), 1.21)]
             c += [virada(malha([(a, b, -2.1525) for a, b in q], [(0, 1, 2, 3)], 'amarelo'), (0, 0, -1))]
     if D:
-        c += palavra(bvh, 'BRUTUS', .27, (0, 1.475, -3), *TRAS, mat='branco', fonte='shrikhand') + vinco(bvh, arredonda([(-.68, 1.27), (.68, 1.27), (.68, 1.70), (-.68, 1.70)], .03, 2), (0, 0, 0), *TRAS, .009, fecha=True, longe=3) + placa(-2.156, 1.12, .34, .12, 'BRU 0003', D)
+        c += placa(-2.156, 1.12, .34, .12, 'BRU 0003', D)
         c += [caixa(-.60 + k * .12, 1.428, -1.36, .05, .012, 1.04, 'aco', .003, 1) for k in range(11)]
         est = move(gira(aro(.40, .30, 'brutus', 0) + pneu(.52, .30, .40, 'trator', 0), 'z', PI / 2), 0, 1.60, -1.36); c += est
+    c += palavra(bvh, 'BRUTUS', .27, (0, 1.475, -3), *TRAS, mat='branco', fonte='shrikhand', D=D) + risco(bvh, arredonda([(-.68, 1.27), (.68, 1.27), (.68, 1.70), (-.68, 1.70)], .03, 2), TRAS, D, .009, fecha=True, longe=3)
     # santantônio, luzes do teto, escapes em pé
     for z in (-.80, -1.02):
         c += [f([(-.74, 1.70, z), (-.70, 2.22, z), (-.60, 2.38, z), (-.46, 2.42, z), (.46, 2.42, z), (.60, 2.38, z), (.70, 2.22, z), (.74, 1.70, z)], .044)]
@@ -717,9 +721,9 @@ def brutus(c):
     if D:
         c += dois([cilindro((.84 + .093 * math.cos(a), 1.74 + k * .06, -.70 + .093 * math.sin(a)), .014, .014, 'x', 'interno', 8) for k in range(6) for a in (-.5, 0, .5)])
     # portas, degraus, retrovisores
+    c += dois(risco(bvh, arredonda([(-.50, 1.69), (-.50, 1.21), (.46, 1.21), (.46, 1.69)], [0, .05, .05, 0], 3), LADO, D, .010)) + dois(vinco(bvh, [(-.55, 1.50), (.56, 1.50)], (0, 0, 0), *LADO, .030, 'fosco', .006, .04 if D else .2))
     if D:
-        c += dois(vinco(bvh, arredonda([(-.50, 1.69), (-.50, 1.21), (.46, 1.21), (.46, 1.69)], [0, .05, .05, 0], 3), (0, 0, 0), *LADO, .010))
-        c += dois(macaneta(lateral(bvh, 1.58, -.32) - .004, 1.58, -.32, D, .15, 'preto')) + dois(vinco(bvh, [(-.55, 1.50), (.56, 1.50)], (0, 0, 0), *LADO, .030, 'fosco', .006))
+        c += dois(macaneta(lateral(bvh, 1.58, -.32) - .004, 1.58, -.32, D, .15, 'preto'))
         c += dois([caixa(.90, 1.02, 0, .16, .03, .84, 'friso', .01, 1)] + [tubo([(.80, 1.16, z), (.90, 1.02, z)], .016, 'friso', 8) for z in (-.34, .34)])
         c += [tubo([(-.70, 1.76, .86), (-.74, 2.62, .60)], .006, 'preto', 5)]
         for s in (1, -1):
@@ -784,10 +788,10 @@ def foguete(c):
     # anel do bico, sonda, rebites e painéis
     yb = curva(eixo_y, 1.72); rb = curva(perfil, 1.72)
     c += [giro([(rb * .99, 1.69), (rb * 1.045, 1.705), (rb * 1.03, 1.745), (rb * .955, 1.76)], 'z', (0, yb, 0), 'cromo', k, tampa=False), tubo([(0, .575, 2.38), (0, .572, 2.66)], .014, 'cromo', 8 if D else 5), giro([(.002, .03), (.022, .02), (.028, 0), (.012, -.03)], 'z', (0, .572, 2.64), 'costura', 12, tampa=False)]
-    if D:
-        for z in (-.46, .74, 1.24):
-            r, y = curva(perfil, z), curva(eixo_y, z)
-            c += [tubo([(math.cos(a) * (r * 1.02 + .0012), y + math.sin(a) * (r * .94 + .0012), z) for a in np.linspace(0, 2 * PI, 65)[:-1]], .0035, 'vao', 4, True)]
+    for z in (-.46, .74, 1.24):
+        r, y = curva(perfil, z), curva(eixo_y, z)
+        c += [tubo([(math.cos(a) * (r * 1.02 + .0012), y + math.sin(a) * (r * .94 + .0012), z) for a in np.linspace(0, 2 * PI, 65 if D else 33)[:-1]], .0035 if D else .006, 'vao', 4 if D else 3, True)]
+        if D:
             for i in range(28):
                 a = 2 * PI * i / 28; c += [cilindro((math.cos(a) * r * 1.022, y + math.sin(a) * r * .942, z - .03), .007, .004, 'z', 'aco', 6)]
     # anel da cauda e bocal padrão (na oficina o bocal é o do motor instalado)
@@ -838,10 +842,9 @@ def foguete(c):
             u = (0, 0, -s); c += [adesivo(bvh, [(-a * .95 * s, b) for a, b in pts], [tuple(range(9))], (d[0] * .9, .67 + d[1] * .9, c2), u, up, 'amarelo', .004, .07 if D else .2)]
             if D:
                 c += [adesivo(bvh, [(-(a * .62 + .12) * .95 * s, b * .5) for a, b in pts], [tuple(range(9))], (d[0] * .9, .67 + d[1] * .9, c2), u, up, 'costura', .007, .07)]
-    if D:
-        c += palavra_lados(bvh, 'FOGUETE', .19, .50, .02, mat='branco', fonte='shrikhand')
+    c += palavra_lados(bvh, 'FOGUETE', .19, .50, .02, mat='branco', fonte='shrikhand', D=D)
     c.info.update(bocal=[(0, Y, -2.44)], bocal_r=.40, cofre=dict(pos=(0, Y, -1.50), larg=.96, comp=1.30, alt=.96, atras=True))
-    r = lambda R, w, a: aro(a, w, 'foguete', D) + pneu(R, w, a, 'rua', D, None if not D else 'JATO', 'branco')
+    r = lambda R, w, a: aro(a, w, 'foguete', D) + pneu(R, w, a, 'rua', D, 'JATO', 'branco')
     c.extras['roda_d'] = r(.38, .28, .265); c.extras['roda_t'] = r(.54, .42, .345)
 
 

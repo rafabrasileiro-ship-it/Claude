@@ -27,7 +27,7 @@ export class Jogo {
     this.p = new Partida({ estadio: E.est, times: cfg.times || escala(fundo ? null : cfg.meu, n, cfg.rival, cfg.niveis, cfg.dif ?? 1), tempo: cfg.tempo || 120, semente: R() * 1e9 | 0, difs: fundo ? [difDe(2), difDe(2)] : [difDe(Math.max(1, cfg.dif ?? 1)), dif], livre: fundo });
     this.meu = this.p.carros.findIndex(c => c.humano); this.eu = this.meu >= 0 ? this.p.carros[this.meu] : null;
     this.g = new Gravador(this.p); this.g.grava(); this.g.grava();
-    this.vista = new Vista(E, this.p, this.modelos, { cores: CORES, meu: this.meu, reflexo: 1, leve: this.motor.leve });
+    this.vista = new Vista(E, this.p, this.modelos, { cores: CORES, meu: this.meu, reflexo: 1, leve: this.motor.leve, nivel: () => this.motor.nivel }); const vista = this.vista; if (this.eu) this.motor.detalhe(this.eu.modelo.id).then(m => { if (this.vista === vista) vista.enriquece(m); }).catch(() => {});
     this.nomes = cfg.nomes || ['AZUL', E.est.time]; this.acum = 0; this.t = 0; this.animo = [0.3, 0.3]; this.ola = -9; this.semGol = 0; this.pulaT = 0; this.lento = 1;
     this.camera.modo = fundo ? 'tv' : this.prefs.camera; this.camera.corta(); this.ctl.larga(); this.ganhou = null; this.dicas = fundo ? null : { passo: this.prefs.jogos ? 9 : 0, t: 0 };
     this.vista.le(this.g.foto(0), this.g.foto(1), 1); E.placar(this.nomes, [0, 0], null);
@@ -132,7 +132,7 @@ export class Jogo {
   replay(dt) {
     const { g, vista, camera } = this, k = (this.rk - this.rIni) / (this.kGol - this.rIni), v = k > 0.82 && k < 1.02 ? 0.32 : 0.8, antes = Math.floor(this.rk); this.rk += Math.min(dt, 0.1) * 60 * v; const agora = Math.floor(this.rk);
     if (agora >= this.rFim) { this.volta(); return; }
-    vista.le(g.foto(agora - 1), g.foto(agora), this.rk - agora); for (const q of g.evs) if (q.k > antes && q.k <= agora) { vista.evento(q.e); this.som.evento(q.e, this, true); }
+    vista.le(g.foto(agora - 1), g.foto(agora), this.rk - agora); for (const q of g.evs) if (q.k > antes && q.k <= agora) { vista.evento(q.e, true); this.som.evento(q.e, this, true); }
     camera.replay(vista.b.viva ? vista.b : this.ub || vista.b, this.E.est, this.golTime === 0 ? -1 : 1, k, dt); if (vista.b.viva) this.ub = { ...vista.b };
     vista.quadro(dt * v, camera.cam, { dono: -1, ultimo: this.golTime, animo: this.animo, semAnel: true }); camera.aplica(dt, 0, 0); this.sombra(); this.hud.quadro(this.p, vista, camera.cam, -1, true); this.som.quadro(dt, this);
   }
