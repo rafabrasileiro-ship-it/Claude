@@ -3,7 +3,7 @@ from solo import *  # noqa
 from malha import *  # noqa
 
 SOL = np.array([-.55, .62, .56]); SOL = SOL / np.linalg.norm(SOL)
-F = 4096; TF = LADO / F                      # mapa fino: 0,78 m por ponto
+F = 8192; TF = LADO / F                      # mapa fino: 0,39 m por ponto
 ATLAS = 2048
 
 
@@ -117,6 +117,8 @@ def cartas_luz(K, off, L, celL, iniL, A, LO, HI, s, n, t, dirs, dists, sai, CH):
                 if chao > 0:                                        # calçamento: segue a altura do chão da cidade
                     y = _le(CH, x, z, n, t); gx, gz = _le(CH, x + 2, z, n, t) - _le(CH, x - 2, z, n, t), _le(CH, x, z + 2, n, t) - _le(CH, x, z - 2, n, t); il = 1 / math.sqrt(gx * gx / 16 + gz * gz / 16 + 1); nx, ny, nz = -gx / 4 * il, il, -gz / 4 * il; fs = max(0.0, nx * s[0] + ny * s[1] + nz * s[2])
                 px, py, pz = x + nx * af, y + ny * af + .06, z + nz * af; f = fs
+                if chao == 0 and ny < .5:                           # pé da parede: mede um pouco acima do chão, senão o próprio chão tapa o sol
+                    py = max(py, _le(CH, px, pz, n, t) + .22)
                 if f > 0:
                     f *= _sol(A, LO, HI, px, py, pz, s, n, t, .25, 420.0)
                     if bo > 0 and hn > .5:                           # sombra do beiral da própria casa
@@ -203,7 +205,7 @@ if __name__ == '__main__':
     # cartas
     todas = [(n, i, c) for n in C for i, c in enumerate(C[n]['cartas'])]; K = np.zeros((len(todas), 18))
     for k, (n, i, c) in enumerate(todas):
-        ch = n != 'campo' and i == 0; K[k] = [*c.O, *c.U, *c.V, *c.N, c.w, c.h, *(c.beiral if isinstance(c.beiral, tuple) else (0, 0)), .12 if ch else .38, 1 if ch else 0]
+        ch = n != 'campo' and i == 0; K[k] = [*c.O, *c.U, *c.V, *c.N, c.w, c.h, *(c.beiral if isinstance(c.beiral, tuple) else (0, 0)), .12 if ch else .56, 1 if ch else 0]
     tam = (K[:, 12] * K[:, 13]).astype(int); off = np.concatenate([[0], np.cumsum(tam)]); sai = np.zeros((off[-1], 3), 'f4'); cartas_luz(K, off, luz, o, ini, A, LO, HI, SOL, F, TF, dirs, per, sai, CH); tic(f'cartas ({off[-1]} pontos)')
     # dois atlas: calçamento e paredes. Cada carta ganha 1 ponto de borda repetida
     cod = lambda v: np.clip(np.sqrt(np.clip(v, 0, 1)) * 255 + .5, 0, 255).astype('u1'); grupos = dict(chao=[k for k, (n, i, c) in enumerate(todas) if K[k, 17] > 0], parede=[k for k, (n, i, c) in enumerate(todas) if K[k, 17] == 0]); meta = {}

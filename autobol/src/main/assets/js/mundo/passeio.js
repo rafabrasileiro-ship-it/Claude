@@ -171,7 +171,7 @@ export class Passeio {
     this.olha(dt); E.objetos.quadro(TP.x, TP.z); E.foca(TP.x, TP.y, TP.z, this.estado === 'garagem' ? 9 : 26);
     // farol de verdade do carro do jogador
     const u = E.u; const vivos = (v.luzes.x + v.luzes.y) / 2; if (aceso > 0.05 && vivos > 0) { const m = c.f, [x, y, z] = [TP.x, TP.y, TP.z], q = TV.set(0, 0, 1).applyQuaternion(TQ), h = m.alt * 0.5; u.uFarP.value.set(x + q.x * m.comp * 0.42, y + q.y * m.comp * 0.42 + h, z + q.z * m.comp * 0.42, aceso * vivos * (0.25 + 0.75 * noite)); q.y -= 0.10; u.uFarD.value.copy(q.normalize()); } else u.uFarP.value.w = 0;
-    this.frota.desvia(d1, this.estado === 'dirige' && this.modo !== 'capo' ? v : null, this.cam.position); this.frota.quadro(Math.max(noite, 0.25)); if (!parado) { this.fx.atualiza(d1); this.marcas.u.uT.value = this.t; } this.luzMarcos(); if (this.estado === 'dirige') { if (!parado) { this.lugares(dt); this.mostraDica(dt); } this.painel.quadro(this, dt, TP, this.cam); } if (this.som.mundo) this.som.mundo(dt, this, parado); this.tremor *= Math.exp(-dt * 6);
+    this.frota.desvia(d1, this.estado === 'dirige' && this.modo !== 'capo' ? v : null, this.cam.position, Math.abs(this.ox) > 0.35); this.frota.quadro(Math.max(noite, 0.25)); if (!parado) { this.fx.atualiza(d1); this.marcas.u.uT.value = this.t; } this.luzMarcos(); if (this.estado === 'dirige') { if (!parado) { this.lugares(dt); this.mostraDica(dt); } this.painel.quadro(this, dt, TP, this.cam); } if (this.som.mundo) this.som.mundo(dt, this, parado); this.tremor *= Math.exp(-dt * 6);
   }
 
   luzMarcos() {

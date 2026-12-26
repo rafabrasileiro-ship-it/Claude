@@ -93,6 +93,16 @@ export function prendeVidro(peca, m) {
   tam.forEach((t, k) => { r.caixas[k] = { c: t.a.map((q, j) => (q + t.b[j]) / 2), h: t.a.map((q, j) => Math.max(0.02, (t.b[j] - q) / 2)) }; }); geo.setAttribute('vid', new THREE.BufferAttribute(V, 4));
 }
 
+/** Lâmpadas de um modelo já preso aos nós: [farol esquerdo, farol direito, lanternas da esquerda, lanternas da direita]. Cada uma guarda o lugar de fábrica, os nós que mandam nela e os pesos. */
+export function lampadas({ geo, pos, esc }) {
+  const { position: P, ext: E, pbr: B, osso: O, peso: W } = geo.attributes, a = P.array, s = P.itemSize, e = P.normalized ? esc / 32767 : esc;
+  return [[1, 1], [1, -1], [2, 1], [2, -1]].map(([grupo, lado]) => {
+    let g = []; for (let i = 0; i < P.count; i++) { if (E.array[i * 4 + 1] !== grupo || !B.array[i * 4 + 2]) continue; const x = a[i * s] * e + pos.x, y = a[i * s + 1] * e + pos.y, z = a[i * s + 2] * e + pos.z; if (x * lado <= 0) continue; let c = g.find(c => Math.hypot(c.x / c.k - x, c.y / c.k - y, c.z / c.k - z) < 0.16); if (!c) g.push(c = { x: 0, y: 0, z: 0, k: 0, i }); c.x += x; c.y += y; c.z += z; c.k++; }
+    if (grupo === 1 && g.length) g = [g.reduce((p, q) => q.z / q.k > p.z / p.k ? q : p)];      // farol: só o da frente ofusca
+    return g.map(({ x, y, z, k, i }) => ({ x: x / k, y: y / k, z: z / k, n: Array.from(O.array.subarray(i * 4, i * 4 + 4)), w: Array.from(W.array.subarray(i * 4, i * 4 + 4), v => v / 255) }));
+  });
+}
+
 /* ---------------------------------------------------------------- um carro batido */
 /** Melhor giro que leva os pontos de fábrica (xs) para onde eles estão agora, começando do giro q. */
 function giroDe(q, S) {
@@ -143,6 +153,8 @@ export class Chapa {
     const { r, d, m } = this; m.vidros.forEach((q, k) => { const o = (r.N + k) * 16, v = l.vidros[k], c = r.caixas[k], s = n => { const a = Math.sin((l.semente % 977 + k * 37 + n * 11.3) * 12.9898) * 43758.5453; return a - Math.floor(a) - 0.5; }; d[o] = v; d[o + 1] = s(4) * 10; d[o + 2] = q.luz ? 1 : 0; d[o + 3] = 0; for (let j = 0; j < 3; j++) { d[o + 4 + j] = c.c[j] + s(j) * c.h[j] * 1.1; d[o + 8 + j] = c.c[j]; d[o + 12 + j] = c.h[j]; } });
     const f = n => { const i = m.vidros.findIndex(q => q.nome === n); return i < 0 || l.vidros[i] < 2 ? 1 : 0; }; this.luzes.set(f('farol_e'), f('farol_d'), f('lanterna_e'), f('lanterna_d'));
   }
+  /** Onde foi parar um ponto de fábrica preso aos nós (ver lampadas): a mesma conta do vértice. */
+  leva({ x, y, z, n, w }, o) { const d = this.d; let a = 0, b = 0, c = 0; for (let k = 0; k < 4; k++) { const j = n[k] * 16, p = w[k]; if (!p) continue; a += p * (d[j] * x + d[j + 1] * y + d[j + 2] * z + d[j + 3]); b += p * (d[j + 4] * x + d[j + 5] * y + d[j + 6] * z + d[j + 7]); c += p * (d[j + 8] * x + d[j + 9] * y + d[j + 10] * z + d[j + 11]); } return o.set(x + a, y + b, z + c); }
   /** Primeira linha dos vidros na textura. */
   get linhaV() { return this.r.N; }
   descarta() { this.tex.dispose(); }
