@@ -214,7 +214,7 @@ def muros_estrada(L, H, E, info, t, r):
                     for a in range(0, len(W) - 1, 14):               # blocos de até 84 m, para o corte por distância
                         V = W[a:a + 15]
                         if len(V) > 1:
-                            M.bloco = L.celula(V[len(V) // 2]); muro(M, V, .72, .42, lambda x, z: float(np.interp(np.argmin(np.hypot(P[:, 0] - x, P[:, 1] - z)), np.arange(m), e['y'])) - .12, 'pedra_solta', BRANCO * .97, 0, .9, topo='laje', dens=1.1)
+                            M.bloco = L.celula(V[len(V) // 2]); muro(M, V, .72, .42, lambda x, z: float(np.interp(np.argmin(np.hypot(P[:, 0] - x, P[:, 1] - z)), np.arange(m), e['y'])) - .12, 'pedra_solta', BRANCO * .97, 0, .9, topo='laje', dens=1.1, antes=W[a - 1] if a else None, depois=W[a + 15] if a + 15 < len(W) else None)
             # marcos pintados nas curvas sem mureta
             K = np.abs(np.convolve(np.unwrap(np.arctan2(*np.gradient(P, axis=0).T[::-1])), [1, 0, -1], 'same')) / 8
             sinal = np.convolve(np.unwrap(np.arctan2(*np.gradient(P, axis=0).T[::-1])), [1, 0, -1], 'same')

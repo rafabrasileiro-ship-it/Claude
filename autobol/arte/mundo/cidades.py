@@ -65,13 +65,13 @@ class Lugar:
                 q = np.array(anel.segmentize(seg).coords)
                 for a, b in zip(q, q[1:]):
                     m = (a + b) / 2; t = unit2(b - a); n = np.array([-t[1], t[0]])
-                    if self.rua.contains(Point(m + n * .05)) or self.ext.contains(Point(m + n * .05)):
-                        n = -n; a, b = b, a
-                    elif not (self.rua.distance(Point(m)) < .06 or self.ext.distance(Point(m)) < .06):
+                    if not (self.rua.distance(Point(m)) < .06 or self.ext.distance(Point(m)) < .06):
                         continue
-                    # n aponta para dentro da calçada; a face olha para a rua
+                    if pol.contains(Point(m + n * .05)):            # a face olha para o lado de n: tem de ser o da rua
+                        a, b = b, a
                     s = [[(p[0] - x0) / (x1 - x0), (p[1] - z0) / (z1 - z0)] for p in (a, b)]; ya, yb = self.t(*a), self.t(*b); L = np.linalg.norm(b - a) / 4
-                    self.M.poli([(a[0], ya - .05, a[1]), (b[0], yb - .05, b[1]), (b[0], yb + h, b[1]), (a[0], ya + h, a[1])], [[0, 0], [L, 0], [L, .05], [0, .05]], cor, ca, [s[0], s[1], s[1], s[0]], IND['marmore'], 1)
+                    self.M.poli([(a[0], ya - .4, a[1]), (b[0], yb - .4, b[1]), (b[0], yb + h, b[1]), (a[0], ya + h, a[1])], [[0, 0], [L, 0], [L, .15], [0, .15]],      # desce bem abaixo da rua: nas ladeiras as duas malhas não batem no mesmo ponto
+                                cor, ca, [s[0], s[1], s[1], s[0]], IND['marmore'], 1)
 
     def calca(self, rua='calcamento', cor=BRANCO, calcada='laje', cor2=BRANCO, extra=None, tira=None):
         """Ruas e calçadas; os cruzamentos saem certos porque tudo é união de faixas."""
@@ -347,13 +347,16 @@ def villa(M, c, n, w, d, y, r):
 
 
 def portino(T, E):
-    L = Lugar('portino', T, E, AREAS['portino'], 53); M, r, t = L.M, L.r, L.t; e = L.ruas['portino_cais']; P = e['P']; N = e['n']; mar = np.array([-960.0, 440]); s = np.sign(((mar - P) * N).sum(1)); N = N * s[:, None]; i1 = len(P) - 14; i0 = max(14, int(np.nonzero(e['y'][:i1] > 4.3)[0].max()) + 1 if (e['y'][:i1] > 4.3).any() else 14); A = P[i0:i1] + N[i0:i1] * e['hw']; W = np.interp(np.arange(i1 - i0), [0, 8, i1 - i0 - 9, i1 - i0 - 1], [3.5, 10.5, 10.5, 3.5])[:, None]; B = P[i0:i1] + N[i0:i1] * (e['hw'] + W); cais = Polygon(np.concatenate([A, B[::-1]])).buffer(0); L.cais = B
+    L = Lugar('portino', T, E, AREAS['portino'], 53); M, r, t = L.M, L.r, L.t; e = L.ruas['portino_cais']; P = e['P']; N = e['n']; mar = np.array([-960.0, 440]); s = np.sign(((mar - P) * N).sum(1)); N = N * s[:, None]; baixo = np.nonzero(e['y'] < 4.3)[0]; i0, i1 = max(14, int(baixo[0])), min(len(P) - 14, int(baixo[-1]) + 1); A = P[i0:i1] + N[i0:i1] * e['hw']; W = np.interp(np.arange(i1 - i0), [0, 8, i1 - i0 - 9, i1 - i0 - 1], [3.5, 10.5, 10.5, 3.5])[:, None]; B = P[i0:i1] + N[i0:i1] * (e['hw'] + W); cais = Polygon(np.concatenate([A, B[::-1]])).buffer(0); L.cais = B
     ig = ((-846, 352), (-.75, .66), 9.5, 17); L.guarda(cais, retangulo(ig[0], ig[1], 17, 18)); fora = -s[len(s) // 2]; L.lotes('portino_cais', (int(-s[len(s) // 2]),), muda=dict(andares=(4, 5), loja=.62), prof=(7, 9)); L.lotes('portino_alta'); L.lotes('portino_leste', muda=dict(andares=(2, 3)), folga=.2); L.calca(cor=BRANCO * .95, extra=cais); L.constroi()
     M.bloco = L.celula(ig[0])
     if True:
         igreja(M, *ig, t(-852, 357) + .14, r, rgb('#f1dcb6'), torre=22, lado=1)
-    # na descida, antes do cais, um parapeito do lado do mar
-    L.M.bloco = L.celula(P[4]); beira = P[2:i0 + 1] + N[2:i0 + 1] * (e['hw'] + 2.15); muro(M, beira, .85, .38, t, 'pedra_cinza', BRANCO * .95, fundo=2.2)
+    # nas ladeiras, antes e depois do cais, um parapeito do lado do mar
+    for q, canto in ((np.arange(2, i0 + 1), B[0]), (np.arange(len(P) - 3, i1 - 2, -1), B[-1])):
+        l = P[q] + N[q] * (e['hw'] + 2.15); M.bloco = L.celula(l[len(l) // 2]); muro(M, l[:-6], .85, .38, t, 'pedra_cinza', BRANCO * .95, fundo=2.2, depois=l[-6]); muro(M, l[-7:], .85, .38, t, 'pedra_cinza', BRANCO * .95, fundo=5, antes=l[-8]); muro(M, [l[-1], canto], .85, .38, t, 'pedra_cinza', BRANCO * .95, fundo=5)
+        for p, f_ in ((l[0], 2.2), (l[-1], 5), (canto, 5)):          # pilares nas pontas e na quina com o cais
+            y = t(*p); d = l[-1] - l[-3] if f_ == 5 else l[1] - l[0]; g = math.atan2(d[1], d[0]); M.caixa(p[0], p[1], y - f_, y + 1.12, .58, .58, g, 'pedra_cinza', BRANCO * .95); M.caixa(p[0], p[1], y + 1.12, y + 1.24, .74, .74, g, 'marmore', PEDRA * .92, 1, 1); M.batidas.append([p[0], p[1], math.cos(g), math.sin(g), .29, .29, y - 1, y + 1.24])
     # muro do cais, até o fundo da água
     for a, b in zip(B[::3], np.concatenate([B[3::3], B[-1:]])):
         if np.linalg.norm(b - a) < .3:
@@ -361,29 +364,36 @@ def portino(T, E):
         M.bloco = L.celula(a); W_ = (b, a) if np.cross(np.append(b - a, 0), np.append(mar - a, 0))[2] < 0 else (a, b); ya, yb = t(*W_[0]) + .12, t(*W_[1]) + .12; p, q = W_; M.quad((p[0], -3.5, p[1]), (q[0], -3.5, q[1]), (q[0], yb, q[1]), (p[0], ya, p[1]), 'pedra_cinza', BRANCO * .9, .7); m = (a + b) / 2; tt = unit2(b - a); M.batidas.append([m[0], m[1], tt[0], tt[1], np.linalg.norm(b - a) / 2 + .1, .12, -4, max(ya, yb) + .34])
         nn = unit2(mar - m); mm = m - nn * .25; M.caixa(mm[0], mm[1], min(ya, yb) - .1, max(ya, yb) + .22, np.linalg.norm(b - a) + .1, .5, math.atan2(tt[1], tt[0]), 'marmore', PEDRA * .9, 1, 1)
     for k in range(4, len(B) - 4, 7):                               # cabeços de amarração e barcos
-        p = B[k] - N[i0 + k] * .9; y = t(*p) + .12; M.bloco = L.celula(p); M.tubo((p[0], y, p[1]), (p[0], y + .55, p[1]), .2, .24, 7, 'liso', FERRO, 1, True)
+        p = B[k] - N[i0 + k] * .9; y = t(*p) + .12; M.bloco = L.celula(p); cabeco(M, p[0], p[1], y); M.batidas.append([p[0], p[1], 1, 0, .16, .16, y - 1, y + .54])
     cores = '#2f6f8f #c9432e #e3b23c #3d7a55 #e8e2d2 #2b4a78 #d9713a #7c2f3a'.split(); n = 0
-    for k in range(6, len(B) - 5, 5):
-        nn = N[i0 + k]; tt = np.array([-nn[1], nn[0]]); p = B[k] + nn * (2.2 + (n % 2) * 3.9); M.bloco = L.celula(p); barco(M, p, math.atan2(tt[1], tt[0]) + (math.pi if n % 3 == 0 else 0), .0, r.uniform(5.2, 7.6), rgb(cores[n % 8]), rgb('#f0e8d6'), n % 4 == 1); n += 1
+    for k in range(4, len(B) - 3, 4):
+        nn = N[i0 + k]; tt = np.array([-nn[1], nn[0]]); p = B[k] + nn * (2.2 + (n % 2) * 3.9); M.bloco = L.celula(p); g = 1 if n % 3 == 0 else -1; q = [B[min(len(B) - 1, max(0, k + d))] - N[i0 + k] * .35 for d in (3 * g, -3 * g)]      # as pontas do cabo, na beira do cais
+        q = sorted(q, key=lambda v: -(v - p) @ tt * -g); barco(M, p, math.atan2(tt[1], tt[0]) + (math.pi if n % 3 == 0 else 0), .0, r.uniform(5.2, 7.6), rgb(cores[n % 8]), rgb('#f0e8d6'), 1 if n % 4 == 1 else 0, n, [np.array([v[0], t(*v) + .36, v[1]]) for v in q]); n += 1
     for k, (x, z) in enumerate(((-985, 428), (-1010, 470), (-965, 470), (-1035, 425))):
-        M.bloco = L.celula((x, z)); barco(M, np.array([x, z]), r.uniform(0, 6), 0, 7.5, rgb(cores[(k * 3 + 1) % 8]), rgb('#f0e8d6'), k != 2)
+        M.bloco = L.celula((x, z)); barco(M, np.array([x, z]), r.uniform(0, 6), 0, 7.5, rgb(cores[(k * 3 + 1) % 8]), rgb('#f0e8d6'), 2 if k != 2 else 0, 40 + k)
     # molhe com farolete
     a = B[-1] + np.array([-2.0, -2.0]); mo = [a, a + np.array([-26, -20]), a + np.array([-62, -34]), a + np.array([-92, -38])]; y = 2.1
-    for p, q in zip(mo, mo[1:]):
-        u = unit2(q - p); nn = np.array([-u[1], u[0]]); M.bloco = L.celula(p); h = 2.6
+    mo[0] = a - unit2(mo[1] - a) * 4.2; h = 2.6; U_ = [unit2(q - p) for p, q in zip(mo, mo[1:])]; esq = []      # começa dentro do cais
+    esq = []      # quinas em meia-esquadria: sem frestas nas dobras
+    for k in range(len(mo)):
+        a, b = U_[max(0, k - 1)], U_[min(len(U_) - 1, k)]; m = unit2(a + b); m = np.array([-m[1], m[0]]); esq.append(m * h / max(.5, m @ np.array([-a[1], a[0]])))
+    for k_, (p, q) in enumerate(zip(mo, mo[1:])):
+        u = U_[k_]; nn = np.array([-u[1], u[0]]); M.bloco = L.celula(p); e0, e1 = esq[k_], esq[k_ + 1]
         for s_ in (1, -1):
-            x, z = (p + nn * h, q + nn * h) if s_ == 1 else (q - nn * h, p - nn * h); M.quad((x[0], -4, x[1]), (z[0], -4, z[1]), (z[0], y, z[1]), (x[0], y, x[1]), 'pedra_cinza', BRANCO * .92, .8)
-        M.quad(*[(v[0], y, v[1]) for v in (p + nn * h, q + nn * h, q - nn * h, p - nn * h)], 'laje', BRANCO * .9, .8); c = (p + q) / 2; M.batidas.append([c[0], c[1], u[0], u[1], np.linalg.norm(q - p) / 2, h, -5, y])
-        for k in np.arange(2, np.linalg.norm(q - p), 3.2):          # pedras do lado de fora
-            v = p + u * k + nn * (h + r.uniform(.3, 1.6)) * (1 if nn @ np.array([.3, 1]) > 0 else -1); M.caixa(v[0], v[1], -2, r.uniform(.2, 1.1), r.uniform(1.4, 2.6), r.uniform(1.2, 2.2), r.uniform(0, 3), 'pedra_cinza', BRANCO * r.uniform(.6, .85), 1.5, 1)
+            x, z = (p + e0, q + e1) if s_ == 1 else (q - e1, p - e0); M.quad((x[0], -4, x[1]), (z[0], -4, z[1]), (z[0], y, z[1]), (x[0], y, x[1]), 'pedra_cinza', BRANCO * .92, .8)
+        M.quad(*[(v[0], y, v[1]) for v in (p + e0, q + e1, q - e1, p - e0)], 'laje', BRANCO * .9, .8); c = (p + q) / 2; M.batidas.append([c[0], c[1], u[0], u[1], np.linalg.norm(q - p) / 2, h, -5, y])
+        for k in np.arange(1.2, np.linalg.norm(q - p), 2.3):        # pedras do lado de fora
+            fora_ = 1 if nn @ np.array([.3, 1]) > 0 else -1
+            for d, y_, r_ in ((r.uniform(.5, 1.1), r.uniform(.35, .9), r.uniform(.95, 1.35)), (r.uniform(2.0, 2.9), r.uniform(-.5, .05), r.uniform(1.0, 1.5))):
+                v = p + u * (k + r.uniform(-.5, .5)) + nn * (h + d) * fora_; pedregulho(M, v[0], y_, v[1], r_, r, cor=r.uniform(.72, .98))
     f = mo[-1]; M.tubo((f[0], -4, f[1]), (f[0], y + .8, f[1]), 3.6, 3.4, 12, 'pedra_cinza', BRANCO * .95, 0, True); farol_torre(M, f, y + .8, 8.5, 1.25, rgb('#c5342c')); M.batidas.append([f[0], f[1], 1, 0, 1.2, 1.2, 0, 10])
-    for k in range(5, len(B) - 6, 9):                               # mesas do cais, entre a rua e os barcos
-        p = (A[k] * .55 + B[k] * .45); tt = np.array([-N[i0 + k][1], N[i0 + k][0]]); L.pracas = [cais]; L.cafe(p[0], p[1], 3, 1, math.atan2(tt[1], tt[0]), ['#2f6fa8', '#b23a2c', '#e8b23a', '#3f8f6a'][k // 9 % 4]) if k // 9 % 3 != 2 else L.tralha(p[0], p[1], 8, 2.4)
-    for k in range(7):                                              # caixotes e redes
-        p = B[10 + k * 6] - N[i0 + 10 + k * 6] * 2.6; y = t(*p) + .12; M.bloco = L.celula(p)
-        for j in range(3):
-            M.caixa(p[0] + r.uniform(-.8, .8), p[1] + r.uniform(-.8, .8), y + (.55 if j == 2 else 0), y + (1.05 if j == 2 else .55), .8, .6, r.uniform(0, 3), 'madeira', rgb('#c69c68') * r.uniform(.8, 1.1), 1.5, 1)
-        M.batidas.append([p[0], p[1], 1, 0, .9, .9, y - 1, y + 1])
+    for k in range(6, len(B) - 6, 8):                               # mesas do cais, entre a rua e os barcos
+        p = (A[k] * .55 + B[k] * .45); tt = np.array([-N[i0 + k][1], N[i0 + k][0]]); L.pracas = [cais]; L.cafe(p[0], p[1], 3, 1, math.atan2(tt[1], tt[0]), ['#2f6fa8', '#b23a2c', '#e8b23a', '#3f8f6a'][k // 8 % 4]) if k // 8 % 3 != 2 else L.tralha(p[0], p[1], 8, 2.4)
+    for k in range(6):                                              # caixotes, barris, redes e cabos
+        j_ = int(round(5 + k * (len(B) - 11) / 5)); nn = N[i0 + j_]; p = B[j_] - nn * 2.3; tt = np.array([-nn[1], nn[0]]); y = t(*p) + .12; M.bloco = L.celula(p); L.pracas = [cais]
+        rede(M, p[0], p[1], y, r.uniform(.75, 1.05), ['#8c4a3a', '#4f6b52', '#a98a4e'][k % 3], r); q = p + tt * 1.7 + nn * .7; rolo_de_cabo(M, q[0], q[1], t(*q) + .12)
+        for j, (a, b, o) in enumerate(((-1.7, .5, 'caixote'), (-2.4, .25, 'caixote'), (-1.95, -.35, 'cesto'), (-3.1, .55, 'barril'))[:4 - k % 2]):
+            v = p + tt * a + nn * b; L.solto(o, v[0], v[1], r.uniform(0, 3), ['#c69c68', '#a87a4c', '#7f9b3a', '#b98d5e'][j])
     L.postes(24); L.placa('p_portino', (-757, 453), (1, .4)); L.placa('p_portino', (-930, 312.4), (-.6, -1)); L.placa('p_portino', (-934, 562.4), (-.6, .8)); return L
 
 

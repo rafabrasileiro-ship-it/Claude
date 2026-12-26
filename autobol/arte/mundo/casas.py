@@ -293,14 +293,16 @@ def poste(M, x, z, y, ang=0, h=4.3, braco=False):
     yy = y + h - (.95 if braco else .5); M.tubo((X, yy, Z), (X, yy + .42, Z), .13, .2, 6, 'liso', np.array([1.25, 1.12, .8]), 1); M.tubo((X, yy + .42, Z), (X, yy + .62, Z), .25, .02, 6, 'liso', FERRO, 1); M.luzes.append((X, yy + .2, Z, 1.0)); M.batidas.append([x, z, 1, 0, .14, .14, y - 1, y + h])
 
 
-def muro(M, P, h, e, chao, cam, cor, prio=0, fundo=.6, topo=None, colide=True, dens=.7, solido=False):
-    """Muro baixo seguindo uma linha de pontos; acompanha o terreno. chao(x, z) = altura."""
-    P = np.asarray(P, 'f8')
-    for a, b in zip(P, P[1:]):
+def muro(M, P, h, e, chao, cam, cor, prio=0, fundo=.6, topo=None, colide=True, dens=.7, solido=False, antes=None, depois=None):
+    """Muro baixo seguindo uma linha de pontos; acompanha o terreno. chao(x, z) = altura. antes, depois: pontos vizinhos, quando o muro continua em outro bloco."""
+    P = np.asarray(P, 'f8'); U = [unit2(b - a) for a, b in zip(P, P[1:])]; Q = []; U_ = [U[0] if antes is None else unit2(P[0] - antes)] + U + [U[-1] if depois is None else unit2(depois - P[-1])]      # cantos em meia-esquadria: nas curvas não abre fresta entre um pedaço e outro
+    for k in range(len(P)):
+        u, v = U_[k], U_[k + 1]; m = u + v; m = unit2(m) if m @ m > .2 else v; m = np.array([-m[1], m[0]]); Q.append(m * e / 2 / max(.6, m @ np.array([-u[1], u[0]])))
+    for a, b, qa, qb in zip(P, P[1:], Q, Q[1:]):
         L = np.linalg.norm(b - a); t = (b - a) / max(L, 1e-9); n = np.array([-t[1], t[0]]); ya, yb = chao(*a), chao(*b); m = CAMADAS[cam]
         for s in (1, -1):
-            A, B = (a + n * s * e / 2, b + n * s * e / 2) if s == 1 else (b + n * s * e / 2, a + n * s * e / 2); yA, yB = (ya, yb) if s == 1 else (yb, ya); M.quad((A[0], yA - fundo, A[1]), (B[0], yB - fundo, B[1]), (B[0], yB + h, B[1]), (A[0], yA + h, A[1]), cam, cor, dens, prio)
-        p, q, r_, s_ = a + n * e / 2, b + n * e / 2, b - n * e / 2, a - n * e / 2; M.quad((p[0], ya + h, p[1]), (q[0], yb + h, q[1]), (r_[0], yb + h, r_[1]), (s_[0], ya + h, s_[1]), topo or cam, np.minimum(np.asarray(cor) * 1.05, 1.2), dens * 1.4, prio)
+            A, B = (a + qa * s, b + qb * s) if s == 1 else (b + qb * s, a + qa * s); yA, yB = (ya, yb) if s == 1 else (yb, ya); M.quad((A[0], yA - fundo, A[1]), (B[0], yB - fundo, B[1]), (B[0], yB + h, B[1]), (A[0], yA + h, A[1]), cam, cor, dens, prio)
+        p, q, r_, s_ = a + qa, b + qb, b - qb, a - qa; M.quad((p[0], ya + h, p[1]), (q[0], yb + h, q[1]), (r_[0], yb + h, r_[1]), (s_[0], ya + h, s_[1]), topo or cam, np.minimum(np.asarray(cor) * 1.05, 1.2), dens * 1.4, prio)
         if colide:
             c = (a + b) / 2; M.batidas.append([c[0], c[1], t[0], t[1], L / 2 + .05, e / 2, min(ya, yb) - 1, max(ya, yb) + h])
         if solido:
@@ -384,19 +386,103 @@ def unit2(v):
     v = np.asarray(v, 'f8'); return v / max(np.linalg.norm(v), 1e-9)
 
 
-def barco(M, c, ang, y, L, cor, cor2, vela=False):
-    """Barco de pesca (gozzo) com casco curvo, bancos e cabine opcional."""
-    u = np.array([math.cos(ang), math.sin(ang)]); n = np.array([-u[1], u[0]]); B = L * .17; F = lambda a, b, h: (c[0] + u[0] * a + n[0] * b, y + h, c[1] + u[1] * a + n[1] * b); st = [(-.5, .55, .55), (-.38, .85, .45), (-.12, 1.0, .40), (.15, .96, .43), (.36, .62, .55), (.5, .02, .80)]
+def corda(M, a, b, cai=.3, r=.018, cor='#cdbb95', n=5):
+    """Cabo solto entre dois pontos, com barriga."""
+    a, b = np.asarray(a, 'f8'), np.asarray(b, 'f8'); P = [a + (b - a) * t - np.array([0, cai * 4 * t * (1 - t), 0]) for t in np.linspace(0, 1, n + 1)]
+    for p, q in zip(P, P[1:]):
+        M.tubo(p, q, r, r, 3, 'liso', rgb(cor), 2)
+
+
+def cabeco(M, x, z, y):
+    """Cabeço de amarração de ferro fundido, com umas voltas de cabo."""
+    F_ = [(.23, -.05), (.23, .03), (.145, .08), (.125, .33), (.205, .41), (.22, .47), (.17, .54)]
+    for (r0, h0), (r1, h1) in zip(F_, F_[1:]):
+        M.tubo((x, y + h0, z), (x, y + h1, z), r0, r1, 9, 'liso', FERRO * 1.25, 1, h1 == .54)
+    for k in range(3):
+        M.tubo((x, y + .13 + k * .045, z), (x, y + .17 + k * .045, z), .165, .160, 8, 'liso', rgb('#c9b78f') * (1 - k % 2 * .12), 2, k == 2)
+
+
+def rolo_de_cabo(M, x, z, y, r=.34):
+    for k in range(4):
+        M.tubo((x, y + k * .05, z), (x, y + k * .05 + .05, z), r - k % 2 * .03, r - .015 - k % 2 * .03, 11, 'liso', rgb('#c4b188') * (1 - k % 2 * .14), 1, k == 3)
+
+
+def rede(M, x, z, y, r, cor, rng, base=None):
+    """Monte de rede de pesca com boias de cortiça."""
+    n = 10; A = [[(x + math.cos(a) * r * q * f, y + h * g, z + math.sin(a) * r * q * f) for a, f, g in zip(np.arange(n) * 2 * math.pi / n, rng.uniform(.84, 1.14, n), rng.uniform(.75, 1.2, n))] for q, h in ((1, -.03), (.84, r * .26), (.52, r * .46), (.16, r * .50))]
+    for a, b in zip(A, A[1:]):
+        for k in range(n):
+            j = (k + 1) % n; M.quad(a[j], a[k], b[k], b[j], 'cascalho', rgb(cor) * rng.uniform(.85, 1.15), 1.2, 1)
+    M.poli(A[-1][::-1], [[p[0], p[2]] for p in A[-1][::-1]], rgb(cor), M.carta((x - .2, A[-1][0][1], z + .2), (.4, 0, 0), (0, 0, -.4), .8), [[.5, .5]] * n, IND['cascalho'], 1)
+    for k in range(6):
+        a, q = rng.uniform(0, 6.28), r * rng.uniform(.55, .9); p = np.array([x + math.cos(a) * q, y + r * (.52 - .36 * q / r), z + math.sin(a) * q]); M.tubo(p, p + np.array([math.cos(a + 1.5) * .09, .03, math.sin(a + 1.5) * .09]), .055, .055, 6, 'liso', rgb(['#d9782f', '#e9dcc0', '#c9a36a'][k % 3]), 2, True)
+
+
+def pedregulho(M, x, y, z, r, rng, cam='pedra_cinza', cor=1.0):
+    """Bloco de pedra irregular, de quebra-mar."""
+    g = (1 + 5 ** .5) / 2; V = np.array([(-1, g, 0), (1, g, 0), (-1, -g, 0), (1, -g, 0), (0, -1, g), (0, 1, g), (0, -1, -g), (0, 1, -g), (g, 0, -1), (g, 0, 1), (-g, 0, -1), (-g, 0, 1)]) / 1.9
+    T = [(0, 11, 5), (0, 5, 1), (0, 1, 7), (0, 7, 10), (0, 10, 11), (1, 5, 9), (5, 11, 4), (11, 10, 2), (10, 7, 6), (7, 1, 8), (3, 9, 4), (3, 4, 2), (3, 2, 6), (3, 6, 8), (3, 8, 9), (4, 9, 5), (2, 4, 11), (6, 2, 10), (8, 6, 7), (9, 8, 1)]
+    q = np.linalg.qr(rng.normal(size=(3, 3)))[0]; q = q * np.sign(np.linalg.det(q)); V = (V * rng.uniform(.74, 1.12, (12, 1))) @ q * r * np.array([1.15, .8, 1.0]) + np.array([x, y, z])
+    for a, b, c in T:
+        if max(V[a][1], V[b][1], V[c][1]) > -.6:
+            M.tri(V[a], V[b], V[c], cam, BRANCO * cor * rng.uniform(.9, 1.08), 1.1, 1, rng.uniform(0, 1, 2))
+
+
+def barco(M, c, ang, y, L, cor, cor2, vela=0, semente=0, amarra=None):
+    """Gozzo de pesca: casco curvo de duas pontas, banda clara, verdugo, bancos, remos e defensas. vela: 0 sem mastro, 1 vela latina enrolada na antena, 2 vela aberta."""
+    r = np.random.RandomState(semente); u = np.array([math.cos(ang), math.sin(ang)]); n = np.array([-u[1], u[0]]); B = L * .172; F = lambda a, b, h: np.array([c[0] + u[0] * a * L + n[0] * b * B, y + h, c[1] + u[1] * a * L + n[1] * b * B]); pinho, verniz = rgb('#c39b6a'), rgb('#b07a45') * 1.15
+    E = [(-.5, .05, .76), (-.465, .30, .69), (-.38, .64, .60), (-.22, .92, .52), (0, 1.0, .49), (.2, .93, .53), (.36, .63, .62), (.46, .29, .73), (.5, .04, .82)]; larg = lambda a: float(np.interp(a, [e[0] for e in E], [e[1] for e in E]))
     for s in (1, -1):
-        for (a, b, h), (a2, b2, h2) in zip(st, st[1:]):
-            q = [F(a * L, s * b * B * .45, -.35), F(a2 * L, s * b2 * B * .45, -.35), F(a2 * L, s * b2 * B, h2), F(a * L, s * b * B, h)]; M.quad(*(q if s == 1 else [q[1], q[0], q[3], q[2]]), 'madeira', cor, 1.2, 1)
-            q = [F(a * L, s * b * B, h), F(a2 * L, s * b2 * B, h2), F(a2 * L, s * b2 * B * .80, h2 - .02), F(a * L, s * b * B * .80, h - .02)]; M.quad(*(q if s == 1 else [q[1], q[0], q[3], q[2]]), 'liso', cor2, 1.2, 1)
-            q = [F(a * L, s * b * B * .80, h - .02), F(a2 * L, s * b2 * B * .80, h2 - .02), F(a2 * L, s * b2 * B * .5, .02), F(a * L, s * b * B * .5, .02)]; M.quad(*(q if s == 1 else [q[1], q[0], q[3], q[2]]), 'madeira', rgb('#b98d5e') * .8, 1.2, 1)
-    M.quad(F(-.48 * L, B * .5, .03), F(.42 * L, B * .4, .03), F(.42 * L, -B * .4, .03), F(-.48 * L, -B * .5, .03), 'madeira', rgb('#a77f55'), 1.2, 1); q = [F(-.5 * L, -.55 * B, .55), F(-.5 * L, .55 * B, .55), F(-.5 * L, .3 * B, -.35), F(-.5 * L, -.3 * B, -.35)]; M.quad(q[3], q[2], q[1], q[0], 'madeira', cor, 1.2, 1)
-    for a in (-.25, 0, .22):
-        p = c + u * a * L; M.caixa(p[0], p[1], y + .26, y + .33, .28, B * 1.5, ang, 'madeira', rgb('#c39b6a'), 1.5, 1)
+        for (a, b, h), (a2, b2, h2) in zip(E, E[1:]):
+            def q(b0, h0, b1, h1, cam, k, pr=1):      # faixa do casco entre duas alturas, olhando para fora
+                Q = [F(a, s * b0(b), h0(h)), F(a2, s * b0(b2), h0(h2)), F(a2, s * b1(b2), h1(h2)), F(a, s * b1(b), h1(h))]; M.quad(*(Q if s == 1 else [Q[1], Q[0], Q[3], Q[2]]), cam, k, 1.0, pr)
+            q(lambda b: b * .60, lambda h: -.32, lambda b: b * .90, lambda h: .10, 'liso', rgb('#7d3226')); q(lambda b: b * .90, lambda h: .10, lambda b: b * .965, lambda h: h * .5 + .04, 'liso', cor); q(lambda b: b * .965, lambda h: h * .5 + .04, lambda b: b * .99, lambda h: h - .15, 'liso', cor * 1.06)
+            q(lambda b: b * .99, lambda h: h - .15, lambda b: b, lambda h: h, 'liso', cor2)
+            q(lambda b: b * .99 + .035, lambda h: h - .185, lambda b: b * .99 + .04, lambda h: h - .135, 'madeira', verniz, 2); q(lambda b: b * .99 + .04, lambda h: h - .135, lambda b: b * .99, lambda h: h - .13, 'madeira', verniz * 1.1, 2)      # verdugo
+            q(lambda b: b + .02, lambda h: h, lambda b: b * .87, lambda h: h + .015, 'madeira', verniz * 1.15); q(lambda b: b * .87, lambda h: h + .01, lambda b: b * .56, lambda h: .08, 'madeira', pinho * .86)
+        for a in (-.34, -.2, -.08, .1, .22, .34):      # cavernas
+            b, h = larg(a), float(np.interp(a, [e[0] for e in E], [e[2] for e in E])); d = .018; Q = [F(a - d / 2, s * b * .54, .09), F(a + d / 2, s * b * .54, .09), F(a + d / 2, s * b * .84, h), F(a - d / 2, s * b * .84, h)]; M.quad(*(Q if s == -1 else [Q[1], Q[0], Q[3], Q[2]]), 'madeira', pinho * 1.12, 1.2, 2)
+    for (a, b, h), (a2, b2, h2) in zip(E, E[1:]):
+        M.quad(F(a, b * .57, .085), F(a2, b2 * .57, .085), F(a2, -b2 * .57, .085), F(a, -b * .57, .085), 'madeira', rgb('#a77f55'), 1.0, 1)
+    for a, h in ((-.5, .92), (.5, 1.04)):
+        M.tubo(F(a, 0, -.3), F(a * 1.012, 0, h), .05, .04, 5, 'madeira', verniz, 1, True)
+    for a in (-.25, .0, .25):
+        p = F(a, 0, 0); M.caixa(p[0], p[2], y + .33, y + .375, .25, B * 1.72 * larg(a), ang, 'madeira', pinho * 1.1, 1.2, 1)
+    for s in (1, -1):                                 # remos sobre os bancos e defensas do lado de fora
+        z0 = s * r.uniform(.28, .42); A, C_ = F(-.36, z0, .42), F(.36, z0 * .75, .46); M.tubo(A, C_, .024, .020, 5, 'madeira', pinho * 1.2, 2, True); k = (C_ - A) / np.linalg.norm(C_ - A); w = np.array([n[0], 0, n[1]]) * .065; P = A - k * .55; M.quad(P - w, A - w, A + w, P + w, 'madeira', pinho * 1.2, 1.2, 2); M.quad(P + w, A + w, A - w, P - w, 'madeira', pinho, 1.2, 2)
+        for a in (-.2, .2):
+            p = F(a, s * (larg(a) + .07), 0); M.tubo((p[0], y + .06, p[2]), (p[0], y + .36, p[2]), .065, .065, 6, 'liso', rgb('#e8e2d4') if semente % 3 else rgb('#d9652c'), 2, True)
+    p = F(-.13, 0, 0); M.caixa(p[0], p[2], y + .08, y + .40, .5, .42, ang + .1, 'madeira', cor * .5 + .5, 1.2, 1)
+    if semente % 2 == 0:
+        p = F(-.37, 0, .10); rede(M, p[0], p[2], p[1], B * .50, ['#8c4a3a', '#4f6b52', '#a98a4e'][semente // 2 % 3], r)
     if vela:
-        p = c + u * .05 * L; M.tubo((p[0], y, p[1]), (p[0], y + L * 1.05, p[1]), .07, .04, 5, 'madeira', rgb('#b98d5e'), 1); a, b, k = (p[0] - u[0] * .1, y + L * .95, p[1] - u[1] * .1), F(-.42 * L, .15, 1.0), F(.02 * L, .02, 1.0); M.tri(b, k, a, 'liso', rgb('#efe3c8'), 1, 1); M.tri(k, b, a, 'liso', rgb('#d8cba9'), 1, 1)
+        pe, topo = F(.09, 0, .05), F(.115, 0, L * .60); M.tubo(pe, topo, .075, .045, 7, 'madeira', verniz, 1, True); y0, y1 = F(.47, .06, 1.02), F(-.33, .06, L * .93); an = lambda t: y0 + (y1 - y0) * t + np.array([0, math.sin(t * math.pi) * L * .025, 0])
+        for k in range(4):
+            M.tubo(an(k / 4), an(k / 4 + .25), .030 + .012 * math.sin(k / 4 * math.pi), .030 + .012 * math.sin((k + 1) / 4 * math.pi), 5, 'madeira', verniz, 1)
+        for a, h in ((.5, .95), (-.5, .82)):
+            corda(M, topo, F(a, 0, h), .12, .011, '#8d8068', 3)
+        pano = rgb('#efe4cb')
+        if vela == 1:                                 # pano enrolado e amarrado
+            m = 10; R = [.055 + .085 * math.sin(math.pi * (k + .5) / (m + 1)) * r.uniform(.8, 1.15) for k in range(m + 1)]; q_ = lambda k: an(.05 + .9 * k / m) - np.array([0, R[k] * .75, 0])
+            for k in range(m):
+                M.tubo(q_(k), q_(k + 1), R[k], R[k + 1], 7, 'liso', pano * r.uniform(.92, 1.04), 1)
+                if k:
+                    e = q_(k + 1) - q_(k); e /= np.linalg.norm(e); M.tubo(q_(k) - e * .02, q_(k) + e * .02, R[k] + .012, R[k] + .012, 7, 'liso', rgb('#7d6a48'), 2)
+        else:                                         # vela cheia, em panos costurados
+            cl, nu, nv = F(-.47, 1.0, 1.0), 7, 5
+            def V(i, j):
+                t, s = i / nu, j / nv; a, b = an(t), y0 + (cl - y0) * t; g = math.sin(math.pi * min(1, s * .92 + .04)) * math.sin(math.pi * min(1, t * .80 + .06)) * L * .085; return a + (b - a) * s + np.array([n[0] * g, 0, n[1] * g])
+            for i in range(nu):
+                for j in range(nv):
+                    a, b, c_, d = V(i, j), V(i + 1, j), V(i + 1, j + 1), V(i, j + 1); k = pano * (1.0 if i % 2 else .955)
+                    if i == 0:
+                        M.tri(a, b, c_, 'liso', k, 1, 1); M.tri(c_, b, a, 'liso', k * .93, 1, 1)
+                    else:
+                        M.quad(a, b, c_, d, 'liso', k, 1, 1); M.quad(d, c_, b, a, 'liso', k * .93, 1, 1)
+            corda(M, cl, F(-.46, .2, .7), .1, .012, '#8d8068', 3)
+    if amarra is not None:
+        for (a, k) in zip((.5, -.5), amarra):
+            corda(M, F(a, 0, .86 if a > 0 else .78), k, .28)
 
 
 def guarda_sol(M, x, z, y, r, c1, c2):

@@ -55,11 +55,14 @@ function criaAgua(u, tex, rio, chao) {
           float onda = sin(uT * 0.9 + prof * 5.0 + b.b * 6.0) * 0.5 + 0.5, esp = smoothstep(1.0, 0.05, prof) * smoothstep(0.35, 0.75, a.b * 0.6 + b.b * 0.5 + onda * 0.35); c = mix(c, vec3(0.86, 0.92, 0.94) * (uSolC * 0.42 + uCeuC * 0.9), esp * 0.85); al = max(al, esp * 0.9);
         #endif
         al *= smoothstep(-0.12, 0.10, prof); gl_FragColor = vec4(comAr(c, vP), al);${FIM}}` });
-  const g = new THREE.Group(); g.matrixAutoUpdate = false; const R = 9000, mar = new THREE.BufferGeometry(); mar.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-R, 0, -R, -R, 0, R, R, 0, -R, R, 0, R]), 3)); mar.setAttribute('fluxo', new THREE.BufferAttribute(new Float32Array(8), 2)); mar.setIndex([0, 1, 2, 2, 1, 3]);
-  const a = new THREE.Mesh(mar, mat(false)); a.frustumCulled = false; a.matrixAutoUpdate = false; a.renderOrder = 1; g.add(a);
+  const g = new THREE.Group(); g.matrixAutoUpdate = false; const R = 9000, c = [-R, -3200], mar = new THREE.BufferGeometry(), mp = [], mi = [];
+  for (let q = -1600; q <= 1600; q += 160) c.push(q); c.push(3200, R); const nc = c.length;      // em ladrilhos: num triângulo de quilômetros a profundidade perde precisão e a água cobre os barcos
+  for (let i = 0; i < nc; i++) for (let j = 0; j < nc; j++) { mp.push(c[j], 0, c[i]); if (i && j) { const k = i * nc + j; mi.push(k - nc - 1, k - 1, k - nc, k - nc, k - 1, k); } }
+  mar.setAttribute('position', new THREE.BufferAttribute(new Float32Array(mp), 3)); mar.setAttribute('fluxo', new THREE.BufferAttribute(new Float32Array(nc * nc * 2), 2)); mar.setIndex(mi);
+  const a = new THREE.Mesh(mar, mat(false)); a.frustumCulled = false; a.matrixAutoUpdate = false; a.renderOrder = -1; g.add(a);      // antes das pistas: nas pontes o asfalto cobre a água
   if (rio && rio.length > 1) {
     const p = [], f = [], ix = []; rio.forEach(([x, z, y, l], i) => { const q = rio[Math.max(0, i - 1)], w = rio[Math.min(rio.length - 1, i + 1)], tx = w[0] - q[0], tz = w[1] - q[1], d = Math.hypot(tx, tz) || 1, m = l * 0.8 + 3.5; for (const s of [-1, 1]) { p.push(x - tz / d * m * s, Math.max(y, 0.02), z + tx / d * m * s); f.push(tx / d, tz / d); } if (i) { const k = i * 2; ix.push(k - 2, k, k - 1, k - 1, k, k + 1); } });
-    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(p), 3)); geo.setAttribute('fluxo', new THREE.BufferAttribute(new Float32Array(f), 2)); geo.setIndex(ix); const m = mat(true); m.side = THREE.DoubleSide; const o = new THREE.Mesh(geo, m); o.matrixAutoUpdate = false; o.renderOrder = 1.1; g.add(o);
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(p), 3)); geo.setAttribute('fluxo', new THREE.BufferAttribute(new Float32Array(f), 2)); geo.setIndex(ix); const m = mat(true); m.side = THREE.DoubleSide; const o = new THREE.Mesh(geo, m); o.matrixAutoUpdate = false; o.renderOrder = -0.9; g.add(o);
   }
   return g;
 }
@@ -92,7 +95,7 @@ export async function carregaMundo(renderer, { hora = 'dia', avanca = () => {}, 
     uCampo: { value: new THREE.Vector4(1, 1, 1, 1) }, mundo: true,
   };
   const uShader = { ...u }; for (const k of ['mundo', 'uCampo', 'uAmbV', 'uAmbP']) delete uShader[k];
-  const terreno = new Terreno(chao, { ...uShader, uChao: { value: chaoT }, uLuzT: { value: luzTerra }, uMist: { value: mistura }, uDet: { value: detalhe }, uAereo: { value: aereo } });
+  const terreno = new Terreno(chao, { ...uShader, uChao: { value: chaoT }, uLuzT: { value: luzTerra }, uMist: { value: mistura }, uDet: { value: detalhe }, uAereo: { value: aereo } }, relevo.v);
   const fundo = new Uint8Array(1025 * 1025); for (let i = 0; i < fundo.length; i++) fundo[i] = Math.max(0, Math.min(255, (1 - chao.H[i]) / 13 * 255)); const fundoT = mapaR(fundo, 1025), veto = mapaR(criaVeto(chao), 2048);
   const muros = camadas(murosI[0], murosI[1], pouco ? 256 : 512, aniso);
   await new Promise(ok => setTimeout(ok, 0)); avanca(0.97);

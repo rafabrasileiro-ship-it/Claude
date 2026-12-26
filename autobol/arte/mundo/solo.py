@@ -80,6 +80,21 @@ def acerta(H, E, info, C):
     return H, T
 
 
+def desdobra(H, teto=5.0):
+    """Coordenada da foto do chão sem esticar nos barrancos: para cada ponto, quanto ela se afasta de (x, z).
+    Quer que a foto acompanhe a superfície inclinada; a solução de menor erro sai de uma equação de Poisson, resolvida com cosseno."""
+    from scipy.fft import dctn, idctn
+    n, m = H.shape; hx, hz = np.diff(H, axis=1) / PASSO, np.diff(H, axis=0) / PASSO; gz, gx = np.gradient(H, PASSO); meio = lambda a, e: (np.take(a, range(1, a.shape[e]), e) + np.take(a, range(a.shape[e] - 1), e)) / 2
+
+    def alvo(a, b):
+        s = np.hypot(a, b); k = np.minimum(1, teto / np.maximum(s, 1e-9)); a, b, s = a * k, b * k, s * k; c = np.where(s > 1e-4, (np.sqrt(1 + s * s) - 1) / np.maximum(s * s, 1e-9), .5); return c * a * a, c * a * b, c * b * b
+    (uu, uv, _), (_, vu, vv) = alvo(hx, meio(gz, 1)), alvo(meio(gx, 0), hz); l = (2 - 2 * np.cos(np.pi * np.arange(n) / n))[:, None] + (2 - 2 * np.cos(np.pi * np.arange(m) / m))[None]; l[0, 0] = 1
+
+    def resolve(ax, az):
+        d = np.zeros((n, m)); d[:, :-1] -= ax; d[:, 1:] += ax; d[:-1] -= az; d[1:] += az; q = dctn(d * PASSO, type=2, norm='ortho') / l; q[0, 0] = 0; return idctn(q, type=2, norm='ortho')
+    return resolve(uu, vu), resolve(uv, vv)
+
+
 def planta(H, E, info, C, r):
     """Devolve as máscaras das lavouras e a lista de plantas."""
     X, Z = np.meshgrid((np.arange(G) + .5) * TX - LADO / 2, (np.arange(G) + .5) * TX - LADO / 2); A = lambda a: nd.map_coordinates(np.asarray(a, 'f4'), [(Z + 1600) / PASSO, (X + 1600) / PASSO], order=1); h = A(H); hs = nd.gaussian_filter(H, 4); gz, gx = np.gradient(hs, PASSO); inc = A(np.hypot(gx, gz)); gz1, gx1 = np.gradient(nd.gaussian_filter(H, 1.0), PASSO); inc1 = A(np.hypot(gx1, gz1)); d = A(info['d']); dr = A(info['dr']) - A(info['larg']); serra = A(info['serra']); cava = np.hypot(X - 905, Z + 205)
@@ -176,6 +191,10 @@ def planta(H, E, info, C, r):
                 p = (x + r.uniform(-55, 55), z + r.uniform(-55, 55))
                 if dentro(p, 6) and de[int((p[1] + 1600) / TX), int((p[0] + 1600) / TX)] > 7:
                     soltos.append(('feno', p[0], p[1], r.uniform(0, 3.14)))
+    for t, L in ((VINHA, 6.0), (GIRASSOL, 5.0)):                     # fileira de verdade: pé sozinho no barranco sai
+        for _ in range(2):
+            pos = np.array([f[:2] for f in fila[t]]); v = np.array([(math.cos(f[2]) * L, math.sin(f[2]) * L) for f in fila[t]]); from scipy.spatial import cKDTree; k = cKDTree(pos); a, b = k.query(pos + v)[0] < .8, k.query(pos - v)[0] < .8; fila[t] = [f for f, x, y in zip(fila[t], a, b) if x or y]
+            pos = np.array([f[:2] for f in fila[t]]); v = np.array([(math.cos(f[2]) * L, math.sin(f[2]) * L) for f in fila[t]]); k = cKDTree(pos); n_ = sum((k.query(pos + v * q)[0] < .8).astype(int) for q in (-2, -1, 1, 2)); fila[t] = [f for f, x in zip(fila[t], n_) if x >= 2]
     # bosques, pinhais, arbustos e árvores soltas: grade com sorteio
     dens, _, _ = perlin(X / 70, Z / 70, 31); dens2, _, _ = perlin(X / 23, Z / 23, 32)
     for passo_, regra in ((8.6, 'mata'), (15.5, 'solta')):

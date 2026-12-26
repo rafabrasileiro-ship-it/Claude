@@ -27,9 +27,10 @@ def espalha(H, E, sig, eps, so=None):
 def _corta(H, P, y, ye, yd, hw, dona, ini, fim, folga, baixo, ang, aterro):
     """Aplica as estradas no terreno. ini/fim: começo e fim de cada trecho em P; dona: a que estrada ele pertence. ang: inclinação permitida do talude em cada ponto do terreno."""
     n = H.shape[0]; R = 70.0; p = 3200.0 / (n - 1); alc = int(R / p) + 2
-    lo = np.full((n, n), -1e9); hi = np.full((n, n), 1e9); ylo = np.zeros((n, n)); yhi = np.zeros((n, n)); dlo = np.zeros((n, n)); dhi = np.zeros((n, n)); chao = np.full((n, n), 1e9)
+    lo = np.full((n, n), -1e9); hi = np.full((n, n), 1e9); ylo = np.zeros((n, n)); yhi = np.zeros((n, n)); dlo = np.full((n, n), 1e9); dhi = np.full((n, n), 1e9); chao = np.full((n, n), 1e9)
     agora = np.full((n, n), 1e9); perto = np.full((n, n), 1e9); qual = np.full((n, n), -1)
-    for r in range(len(ini)):
+    for rr in range(2 * len(ini)):                                  # segunda volta: onde dois lances brigam, acha o vizinho de cima e o de baixo
+        r = rr % len(ini); volta = rr // len(ini)
         for k in range(ini[r], fim[r] - 1):
             x0, z0, x1, z1 = P[k, 0], P[k, 1], P[k + 1, 0], P[k + 1, 1]; ex, ez = x1 - x0, z1 - z0; L2 = max(ex * ex + ez * ez, 1e-9); L = math.sqrt(L2)
             j0, j1 = int((min(x0, x1) + 1600) / p) - alc, int((max(x0, x1) + 1600) / p) + alc; i0, i1 = int((min(z0, z1) + 1600) / p) - alc, int((max(z0, z1) + 1600) / p) + alc
@@ -39,6 +40,14 @@ def _corta(H, P, y, ye, yd, hw, dona, ini, fim, folga, baixo, ang, aterro):
                     if d > R:
                         continue
                     s = min(1.0, max(-1.0, (-(x - x0) * ez + (z - z0) * ex) / L / hw[k])); q = yd if s > 0 else ye; meio = y[k] + (y[k + 1] - y[k]) * t; yy = meio + (q[k] + (q[k + 1] - q[k]) * t - meio) * abs(s) - baixo; w = hw[k] + folga
+                    if volta:
+                        if lo[i, j] > hi[i, j] and d > w:
+                            if yy > (lo[i, j] + hi[i, j]) / 2:
+                                if d - w < dlo[i, j]:
+                                    dlo[i, j] = d - w; ylo[i, j] = yy
+                            elif d - w < dhi[i, j]:
+                                dhi[i, j] = d - w; yhi[i, j] = yy
+                        continue
                     if d <= w:                                      # dentro da faixa vale a altura do ponto mais perto da pista
                         if qual[i, j] != dona[r]:
                             chao[i, j] = min(chao[i, j], agora[i, j]); qual[i, j] = dona[r]; perto[i, j] = d; agora[i, j] = yy
@@ -46,10 +55,7 @@ def _corta(H, P, y, ye, yd, hw, dona, ini, fim, folga, baixo, ang, aterro):
                             perto[i, j] = d; agora[i, j] = yy
                         continue
                     g = d - w; a = yy - g * aterro[i, j] - max(0.0, d - 24) * 3; b = yy + g * ang[i, j] + max(0.0, d - 40) * 2.5
-                    if a > lo[i, j]:
-                        lo[i, j] = a; ylo[i, j] = yy; dlo[i, j] = g
-                    if b < hi[i, j]:
-                        hi[i, j] = b; yhi[i, j] = yy; dhi[i, j] = g
+                    lo[i, j] = max(lo[i, j], a); hi[i, j] = min(hi[i, j], b)
     for i in range(n):
         for j in range(n):
             c = min(chao[i, j], agora[i, j])
