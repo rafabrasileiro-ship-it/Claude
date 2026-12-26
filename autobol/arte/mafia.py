@@ -293,7 +293,7 @@ def padrino(c):
     # faróis, trombetas, lanternas da coluna
     c += avental([(1.30, .74, .78, .52), (1.70, .72, .84, .50), (2.05, .62, .82, .53), (2.22, .50, .70, .55), (2.30, .40, .52, .58)], D); fr = arvore(A)
     for s in (1, -1):
-        o, le = torpedo(s * .455, .955, 2.06, .125, D, .34); c += o; c.vidro += le
+        o, le = torpedo(s * .455, .955, 2.06, .125, D, .34); c.fixo += o; c.vidro += le
         c += [giro([(.055, .0), (.030, -.05), (.014, -.12), (.012, -.34)], 'z', (s * .335, .70, 2.20), 'cromo', 18 if D else 8, tampa=False), giro([(.050, -.006), (.004, -.06)], 'z', (s * .335, .70, 2.20), 'interno', 12, tampa=False)]
         c += [giro([(.004, .06), (.030, .045), (.036, .0), (.030, -.045), (.004, -.075)], 'z', (s * .72, 1.25, .66), ['lamp_f', 'cromo', 'cromo', 'cromo'], 12 if D else 7, tampa=False)] + ([tubo([(s * .66, 1.20, .66), (s * .72, 1.225, .66)], .008, 'cromo', 5)] if D else [])
         c += [giro([(.004, -.055), (.040, -.045), (.048, -.012), (.040, .03), (.012, .055)], 'z', (s * .80, .735, -2.20), ['lamp_t', 'lamp_t', 'cromo', 'cromo'], 16 if D else 8, tampa=False), tubo([(s * .80, .60, -2.14), (s * .80, .735, -2.16)], .010, 'cromo', 5)]
@@ -349,7 +349,7 @@ def bandito(c):
         c += dois([caixa(.75, .384, z, .27, .008, .016, 'borracha', .003, 1) for z in np.linspace(-.54, .46, 22)])
     c += avental([(1.20, .70, .72, .50), (1.60, .68, .80, .46), (2.00, .58, .80, .46), (2.18, .47, .68, .48), (2.28, .37, .48, .52)], D)
     for s in (1, -1):
-        o, le = torpedo(s * .43, .92, 2.12, .115, D, .33); c += o; c.vidro += le
+        o, le = torpedo(s * .43, .92, 2.12, .115, D, .33); c.fixo += o; c.vidro += le
         c += [giro([(.045, .0), (.024, -.045), (.012, -.10), (.010, -.28)], 'z', (s * .30, .62, 2.26), 'cromo', 16 if D else 7, tampa=False), giro([(.041, -.005), (.004, -.05)], 'z', (s * .30, .62, 2.26), 'interno', 10, tampa=False)]
         c += [giro([(.004, -.070), (.030, -.055), (.040, -.015), (.032, .03), (.010, .07)], 'z', (s * .74, .72, -2.10), ['lamp_t', 'lamp_t', 'cromo', 'cromo'], 16 if D else 8, tampa=False), tubo([(s * .74, .72, -2.06), (s * .70, .66, -1.99)], .010, 'cromo', 5)]
     c += [tubo(resample([(-.76, .86, 2.02), (-.43, .775, 2.10), (0, .75, 2.10), (.43, .775, 2.10), (.76, .86, 2.02)], .08 if D else .3, alisa=1), .015, 'cromo', 8 if D else 5)]
@@ -414,7 +414,7 @@ def contrabando(c):
     if D:
         c += [tubo(resample([(W + .02, F + .50, z), (.56, F + .775, z - .02), (0, F + .78, z), (-.56, F + .775, z + .02), (-W - .02, F + .50, z)], .06, alisa=1), .011, 'couro_claro', 6) for z in (-.93, -1.52, -2.10)]
     for s in (1, -1):
-        o, le = torpedo(s * .50, 1.00, 2.10, .115, D, .28, 'esmalte'); c += o; c.vidro += le + []
+        o, le = torpedo(s * .50, 1.00, 2.10, .115, D, .28, 'esmalte'); c.fixo += o; c.vidro += le
         c += [caixa(s * .82, .72, -2.55, .12, .12, .05, 'esmalte', .015 if D else 0, 2), virada(giro([(.045, 0), (.03, -.016), (.004, -.022)], 'z', (s * .82, .72, -2.577), 'lamp_t', 14 if D else 7, tampa=False), (0, 0, -1))]
     c.fixo += [rotula(parachoque([(0, .50, 2.62), (.5, .50, 2.61), (.80, .50, 2.55), (.96, .50, 2.44)], .10, D, 'esmalte'), 'choque_d'), rotula(caixa(0, .62, -2.60, 1.70, .10, .06, 'esmalte', .012 if D else 0, 1), 'choque_t')] + [tubo([(s * .40, .55, 1.9), (s * .40, .50, 2.58)], .022, 'fosco', 5) for s in (1, -1)]
     es = roda_epoca(.39, .18, .25, 'disco', D, 'creme', None, 'esmalte'); gira(es, 'z', PI / 2); move(es, 0, .52, -2.25); c.fixo += es if D else []

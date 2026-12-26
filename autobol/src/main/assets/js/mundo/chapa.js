@@ -6,13 +6,14 @@ import { PARADA, SOLTA } from './lataria.js';
 
 /** Pontos da textura por nó: três linhas da matriz e uma do estrago. */
 const LADO = 4, PORTA0 = PECAS.indexOf('porta_de'), MOLDURA = 10, RODA0 = PECAS.indexOf('roda_0'), EPS = 0.16, nulo = new THREE.DataTexture(new Float32Array(16), 4, 1, THREE.RGBAFormat, THREE.FloatType); nulo.needsUpdate = true;
-/** A mesma para todos os carros: dobras (rg) e por onde a tinta sai (b). */
-export const CHAPA = { value: null };
+/** As mesmas para todos os carros: dobras (rg) e por onde a tinta sai (b); linhas, inclinação e distância dos cacos do vidro. */
+export const CHAPA = { value: null }, TRINCADO = { value: null };
 let pedida = null;
-export function carregaChapa(url = 'tex/chapa.jpg') { return pedida ||= new Promise((ok, erro) => new THREE.TextureLoader().load(url, t => { t.colorSpace = THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; CHAPA.value = t; ok(t); }, undefined, () => { pedida = null; erro(new Error(url)); })); }
+const poeEm = (onde, url, repete) => new Promise((ok, erro) => new THREE.TextureLoader().load(url, t => { t.colorSpace = THREE.NoColorSpace; if (repete) t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; onde.value = t; ok(t); }, undefined, () => erro(new Error(url))));
+export function carregaChapa() { return pedida ||= Promise.all([poeEm(CHAPA, 'tex/chapa.jpg', true), poeEm(TRINCADO, 'tex/trinca.webp', false)]).catch(e => { pedida = null; throw e; }); }
 
 /** Uniformes que todo material de carro tem (ver carro3d.js). uCaixa: centro e escala da malha, para achar o lugar de fábrica do vértice. */
-export const uniformes = () => ({ uNos: { value: nulo }, uAmassa: { value: 0 }, uCaixa: { value: new THREE.Vector4(0, 0, 0, 1) }, uLuzes: { value: new THREE.Vector4(1, 1, 1, 1) }, uChapa: CHAPA });
+export const uniformes = () => ({ uNos: { value: nulo }, uAmassa: { value: 0 }, uCaixa: { value: new THREE.Vector4(0, 0, 0, 1) }, uLuzes: { value: new THREE.Vector4(1, 1, 1, 1) }, uChapa: CHAPA, uTrinca: TRINCADO });
 
 /** Vértice: segueNos(posição, normal) entorta os dois. vDano: amassado, riscado; vRep e vRepN: lugar e normal de fábrica. */
 export const SEGUE = `attribute vec4 osso, peso; uniform highp sampler2D uNos; uniform float uAmassa; uniform vec4 uCaixa; varying vec4 vDano; varying highp vec3 vRep; varying vec3 vRepN;
@@ -34,17 +35,15 @@ void dobraChapa(inout vec3 n, vec3 plano) {
   float s = clamp(vDano.y * 0.85 + k * k * 0.20, 0.0, 0.92); vRisco = smoothstep(1.0 - s, 1.0 - s + 0.09, r) * step(0.004, s); vMetal = smoothstep(1.0 - s * 0.55, 1.0 - s * 0.55 + 0.10, r) * step(0.05, s);
 }`;
 
-/** Vidro: devolve a força da trinca no ponto, inclina a normal de cada caco e joga fora o que já caiu. */
-export const TRINCA = `flat varying vec4 vPano, vBate, vMeio, vTam; varying highp vec3 vRep; varying vec3 vRepN; varying vec4 vDano;
+/** Vidro: devolve a força da trinca no ponto, inclina a normal de cada caco e joga fora o que já caiu (arte/trinca.py faz o desenho). */
+export const TRINCA = `uniform sampler2D uTrinca; flat varying vec4 vPano, vBate, vMeio, vTam; varying highp vec3 vRep; varying vec3 vRepN; varying vec4 vDano;
 float acaso(float x) { return fract(sin(x * 91.17) * 43758.55); }
 vec2 noPano(vec3 v) { return vTam.x <= vTam.y && vTam.x <= vTam.z ? v.zy : vTam.z <= vTam.y || vTam.y > 0.10 ? v.xy : v.xz; }
 float trinca(inout vec3 n) {
-  if (vPano.x < 0.5) return 0.0; highp vec2 q = noPano(vRep - vBate.xyz); float r = length(q) + 1e-4, w = fwidth(r) * 0.8 + 0.0010, s = vPano.y, a = atan(q.y, q.x) * 0.1591549 + 0.5, d = vPano.x > 1.5 ? 1.0 : 0.12; vec2 e = abs(noPano(vRep - vMeio.xyz)) / max(noPano(vTam.xyz), vec2(0.01));
+  if (vPano.x < 0.5) return 0.0; highp vec2 q = noPano(vRep - vBate.xyz); float s = vPano.y; vec2 e = abs(noPano(vRep - vMeio.xyz)) / max(noPano(vTam.xyz), vec2(0.01)), u = mat2(cos(s), sin(s), -sin(s), cos(s)) * q / 1.7 + 0.5; vec3 t = texture2D(uTrinca, u).rgb;
   if (vPano.x > 2.5 || (vPano.z > 0.5 && vPano.x > 1.5)) { vec2 l = noPano(vRep) * 9.0 + s; float dente = max(abs(fract(l.x) - 0.5), abs(fract(l.y * 1.3) - 0.5)) * 2.0; if (max(e.x, e.y) < 0.985 - 0.20 * dente * dente) discard; return 0.35; }
-  float N = floor(mix(7.0, 16.0, d)), k = a * N, c = floor(k), m = 9.0, v = 0.0; for (int i = -1; i < 2; i++) { float id = mod(c + float(i), N), o = c + float(i) + 0.5 + (acaso(id + s) - 0.5) * 0.85 + sin(r * 15.0 + id * 2.3) * 0.06; if (r < 0.14 + acaso(id * 1.7 + s) * (0.32 + d * 0.9)) m = min(m, abs(k - o)); }
-  v = 1.0 - smoothstep(w * 0.3, w * 1.5, m / N * 6.2832 * r); float u = r * (1.0 + 0.10 * cos(fract(k) * 6.2832)), j = floor(log2(u / 0.026) * 1.3 + 0.5), f = abs(u - 0.026 * exp2((j + (acaso(j * 3.1 + s) - 0.5) * 0.5) / 1.3)); if (u < 0.12 + d * 0.60 && acaso(j * 5.3 + c * 1.3 + s) < 0.25 + 0.55 * d) v = max(v, 0.8 - 0.8 * smoothstep(w * 0.3, w * 1.5, f));
-  if (vPano.x > 1.5) { float b = 0.115 + 0.05 * acaso(s + 3.0), g = b * (0.75 + 0.5 * acaso(c + s) * abs(fract(k) - 0.5) * 2.0 + 0.2 * acaso(c * 2.0 + s)); if (r < g) discard; v = max(v, 0.75 * smoothstep(g * 1.7, g, r)); }
-  float id = c * 7.0 + j * 13.0 + s; n = normalize(n + (vec3(acaso(id), acaso(id + 1.7), acaso(id + 3.1)) - 0.5) * 0.10 * d); return v;
+  if (vPano.x > 1.5 && t.b * 0.85 < 0.12 + 0.07 * acaso(s + 3.0)) discard; float ate = vPano.x > 1.5 ? 0.84 : 0.34 + 0.30 * acaso(s), a = 1.0 - smoothstep(ate * 0.6, ate, length(q)), g = t.g * 6.2832; vec3 b = normalize(cross(n, vec3(0.05, 1.0, 0.12)));
+  n = normalize(n + (b * cos(g) + cross(b, n) * sin(g)) * 0.075 * a); return t.r * a;
 }`;
 
 /* ---------------------------------------------------------------- vértices presos aos nós */

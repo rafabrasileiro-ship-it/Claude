@@ -73,11 +73,16 @@ export class Viatura {
     if (this.longe) poe(this.longe.material.userData.u, this.frota.leves.pecas[this.id + '_longe']);
   }
   /** Novinho de novo: nada amassado, rodas no lugar. */
-  inteira() { this.lata = null; if (!this.torto) return; this.torto = false; this.chapa.zera(); this.liga(); const c = this.carro; if (c) c.rodas.forEach(r => this.encaixa(r)); }
+  inteira() { this.lata = this.base = null; if (!this.torto) return; this.torto = false; this.chapa.zera(); this.liga(); const c = this.carro; if (c) c.rodas.forEach(r => this.encaixa(r)); }
   encaixa(r) { const e = r.eixo; e.matrixAutoUpdate = true; e.visible = true; e.position.set(r.x, r.y, r.z); e.rotation.set(0, 0, 0); }
+  /** Carro batido: a sombra embaixo dele fica no plano do chão e acompanha o comprimento que sobrou. */
+  assenta(l) {
+    const c = l.c, b = this.base ||= { y: 0, nx: 0, ny: 1, nz: 0, x: 0, z: 0, a: 0, b: 0, v: -1 }, s = c.chao.acha(c.x, c.z, c.y); b.x = c.x; b.z = c.z; b.y = s.y; b.nx = s.nx; b.ny = s.ny; b.nz = s.nz; if (b.v === l.versao && !l.acordada) return; b.v = l.versao;
+    const { Z } = l, { por, e, f } = l.m, n = e.fatias.length - 1, [p, q] = e.pele || [0, 0]; let u = -9, w = 9; for (const k of ['a', 'b']) for (const d of ['e', 'd']) { u = Math.max(u, Z[por.get(`${k}0${d}`) * 3 + 2] + p); w = Math.min(w, Z[por.get(`${k}${n}${d}`) * 3 + 2] - q); } b.a = u + f.cz; b.b = w + f.cz;
+  }
   /** Leva para o desenho o que a física fez com a lataria e com as rodas. */
   amassa(k) {
-    const l = this.lata; if (!l || l.intacta) { if (this.torto) { const g = this.lata; this.inteira(); this.lata = g; } return; } if (!this.torto) { this.chapa ||= new Chapa(l.m); this.torto = true; this.liga(); } this.chapa.segue(l, this.grupo.matrix, k);
+    const l = this.lata; if (!l || l.intacta) { if (this.torto) { const g = this.lata; this.inteira(); this.lata = g; } return; } if (!this.torto) { this.chapa ||= new Chapa(l.m); this.torto = true; this.liga(); } this.chapa.segue(l, this.grupo.matrix, k); this.assenta(l);
     const c = this.carro; if (!c || this.perto === false) return; for (let i = 0; i < 4; i++) {
       const r = c.rodas[i], w = l.c.rodas[i], e = r.eixo; if (!w.falta) { if (!e.matrixAutoUpdate || !e.visible) this.encaixa(r); e.position.set(r.x + w.x - w.x0, r.y + w.y - w.y0 + this.susp[i], r.z + w.z - w.z0); e.rotation.y = (r.frente ? this.dir : 0) + w.torta; e.rotation.z = w.cai * w.lado; continue; }
       const v = l.voam.find(q => q.i === i); e.visible = !!v; if (!v) continue; e.matrixAutoUpdate = false; const m = (a, b) => a + (b - a) * k; Q.setFromEuler(EU.set(0, m(v.h0, v.h), m(v.incl0, v.incl), 'YZX')); e.matrix.compose(V.set(m(v.x0, v.x), m(v.y0, v.y), m(v.z0, v.z)), Q, V1).premultiply(MI.copy(this.grupo.matrix).invert()); e.matrixWorldNeedsUpdate = true; let d = v.ang - v.ang0; if (d < -3) d += 6.283185307; else if (d > 3) d -= 6.283185307; r.gira.rotation.x = v.ang0 + d * k;
@@ -128,7 +133,10 @@ export class Frota {
   /** Sombra de contato, brilho dos faróis e luz no chão de todos os carros. noite: 0 a 1. */
   quadro(noite) {
     const cam = this.E.camera; for (const v of this.lista) {
-      if (v.oculta) continue; const f = v.f.ficha, e = v.grupo.matrix.elements, lx = e[0], ly = e[1], lz = e[2], ux = e[4], uy = e[5], uz = e[6], fx = e[8], fy = e[9], fz = e[10], p = v.p, d = cam ? Math.hypot(p.x - cam.x, p.y - cam.y, p.z - cam.z) : 0; if (uy > 0.5 && d < 260) { const a = v.noAr ? 0.25 : 1, s = 0.045 + d * 0.0006, y = v.solo ?? 0; this.contato.poe(p.x + ux * s, p.y + uy * s + y, p.z + uz * s, f.comp / 2 + 0.28, fx, fy, fz, f.larg / 2 + 0.26, lx, ly, lz, (0.50 + 0.26 * v.sol) * a * lim(1.6 - d / 170, 0, 1)); }
+      if (v.oculta) continue; const f = v.f.ficha, e = v.grupo.matrix.elements, lx = e[0], ly = e[1], lz = e[2], ux = e[4], uy = e[5], uz = e[6], fx = e[8], fy = e[9], fz = e[10], p = v.p, d = cam ? Math.hypot(p.x - cam.x, p.y - cam.y, p.z - cam.z) : 0; if (uy > 0.5 && d < 260) {
+        const a = (v.noAr ? 0.25 : 1) * (0.50 + 0.26 * v.sol) * lim(1.6 - d / 170, 0, 1), s = 0.045 + d * 0.0006, g = v.base; if (!g) this.contato.poe(p.x + ux * s, p.y + uy * s, p.z + uz * s, f.comp / 2 + 0.28, fx, fy, fz, f.larg / 2 + 0.26, lx, ly, lz, a);
+        else { const { nx, ny, nz } = g, t = fx * nx + fy * ny + fz * nz; let X = fx - nx * t, Y = fy - ny * t, Z = fz - nz * t; const L = Math.hypot(X, Y, Z) || 1, m = (g.a + g.b) / 2; X /= L; Y /= L; Z /= L; const cx = p.x + fx * m, cz = p.z + fz * m, cy = g.y - ((cx - g.x) * nx + (cz - g.z) * nz) / ny; this.contato.poe(cx + nx * s, cy + ny * s, cz + nz * s, (g.a - g.b) / 2 + 0.24, X, Y, Z, f.larg / 2 + 0.26, ny * Z - nz * Y, nz * X - nx * Z, nx * Y - ny * X, a * lim(1.5 - (p.y - cy) * 1.2, 0, 1)); }
+      }
       if ((v.farol > 0.02 || v.freia > 0.3) && v.ve > 0.6) {
         const x = f.larg * 0.36, y = f.alt * (f.alt > 1.6 ? 0.47 : 0.46), zf = f.comp / 2 - 0.12, zt = -f.comp / 2 + 0.06, perto = lim(1 - d / 420, 0, 1), olha = cam ? ((cam.x - p.x) * fx + (cam.y - p.y) * fy + (cam.z - p.z) * fz) / Math.max(d, 0.1) : 0, kf = v.farol * noite * lim(olha * 1.6 + 0.1, 0, 1), kt = Math.max(v.farol * noite * 0.35, v.freia > 0.6 ? 0.55 : 0) * lim(-olha * 1.6 + 0.1, 0, 1), tam = 0.55 + d * 0.010;
         const L = v.luzes; for (const s of [-1, 1]) { const a = kf * (s > 0 ? L.x : L.y), b = kt * (s > 0 ? L.z : L.w); if (a > 0.03) this.brilho.poe(p.x + lx * x * s + ux * y + fx * zf, p.y + ly * x * s + uy * y + fy * zf, p.z + lz * x * s + uz * y + fz * zf, tam, 0, 0, 0, 0, 2.6, 2.0, 1.15, a * (0.35 + 0.65 * perto)); if (b > 0.03) this.brilho.poe(p.x + lx * x * s + ux * (y + 0.04) + fx * zt, p.y + ly * x * s + uy * (y + 0.04) + fy * zt, p.z + lz * x * s + uz * (y + 0.04) + fz * zt, tam * 0.55, 0, 0, 0, 0, 1.9, 0.16, 0.06, b * (0.35 + 0.65 * perto)); }
