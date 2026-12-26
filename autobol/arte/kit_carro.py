@@ -17,6 +17,7 @@ material('carbono', '#17181b', 0.25, 0.40, 0, 0, .8)
 material('fosco', '#1b1d21', 0.1, 0.78)
 material('interno', '#050506', 0.0, 0.95)
 material('vao', '#020203', 0.0, 0.9)
+material('batente', '#0b0c0e', 0.0, 0.7)
 material('forro', '#26282d', 0.0, 0.82)
 material('cofre', '#33363c', 0.35, 0.62)
 material('banco', '#1c1d22', 0.0, 0.7)
@@ -64,6 +65,7 @@ class Carro:
     def __init__(self, det):
         self.det = det                        # 1 na garagem, 0 na partida
         self.corpo, self.vidro, self.capos, self.extras, self.info = [], [], {}, {}, {}
+        self.fixo, self.motor, self.soltas, self.peles, self.cabine, self.regioes, self.lados, self.corta, self.lisa, self.dona = [], [], [], [], [], [], {}, True, None, None      # ver "peças que a batida solta"
 
     def __iadd__(self, obs):
         self.corpo += obs if isinstance(obs, list) else [obs]
@@ -333,6 +335,106 @@ def abre(ob, cont, eixo, fundo, topo, mat_fundo, folga=.007, esp=.022, dentro='f
         casca(t, esp, dentro)
     booleana(ob, prisma(desloca(cont, folga / 2), eixo, fundo, topo, mat_fundo))
     return t
+
+
+# ---------------------------------------------------------------- peças que a batida solta (os números são os de PECAS, em js/mundo/molde.js)
+PECAS = ['corpo', 'motor', 'capo', 'mala', 'choque_d', 'choque_t', 'porta_de', 'porta_dd', 'porta_te', 'porta_td', 'bau', 'roda_0', 'roda_1', 'roda_2', 'roda_3']
+LISAS = {}                                                               # a curvatura das cabines na versão leve
+MOLDURA = 10                                                             # somado ao número da porta: moldura, borracha e vidro da janela dela
+EIXOS = {'x': (2, 1), 'y': (0, 2), 'z': (0, 1)}                         # coordenadas do contorno em cada eixo de corte, como em prisma
+
+
+def rotula(obs, nome, moldura=0):
+    """Diz de que peça da física são os objetos. Nome terminado em _ escolhe o lado pelo x: e = +x, d = -x."""
+    for ob in lista(obs):
+        n = nome + ('e' if _co(ob)[:, 0].mean() > 0 else 'd') if nome[-1] == '_' else nome
+        ob['peca'] = PECAS.index(n) + moldura
+    return obs
+
+
+def _dentro(cont, q):
+    """Quais pontos 2D estão dentro do polígono."""
+    r = np.zeros(len(q), bool); x, y = q[:, 0], q[:, 1]
+    for i in range(len(cont)):
+        (x0, y0), (x1, y1) = cont[i - 1], cont[i]
+        if y0 != y1:
+            r ^= ((y0 > y) != (y1 > y)) & (x < (x1 - x0) * (y - y0) / (y1 - y0) + x0)
+    return r
+
+
+def reparte(obs, cont, eixo, onde, quer=lambda p: True, folga=0):
+    """Corta peças finas (frisos, borrachas, letras, chapa sem espessura) nas retas de um contorno. onde(pontos): quais contam;
+    quer(pontos): se a peça toda pode ser cortada. Devolve (as de dentro, as de fora)."""
+    k = EIXOS[eixo]; a, b = np.array(cont).min(0), np.array(cont).max(0); den, fora = [], []; bordas = [cont] if not folga else [desloca(cont, -folga / 2), desloca(cont, folga / 2)]
+    for ob in lista(obs):
+        p = _co(ob); q = p[:, k] if len(p) else p
+        if not len(p) or ob.get('inteiro') or (q.max(0) <= a).any() or (q.min(0) >= b).any() or not onde(p).any() or not quer(p):
+            fora.append(ob); continue
+        if _dentro(bordas[0], q).all() and onde(p).all():
+            den.append(ob); continue
+        bm = bmesh.new(); bm.from_mesh(ob.data)
+        for ct in bordas:
+            for i in range(len(ct)):
+                u, t = np.array(ct[i - 1], 'd'), np.array(ct[i], 'd') - np.array(ct[i - 1], 'd'); co, no = [0, 0, 0], [0, 0, 0]; co[k[0]], co[k[1]] = u; no[k[0]], no[k[1]] = t[1], -t[0]
+                bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=_p(co), plane_no=_p(no), dist=1e-5)
+        bm.to_mesh(ob.data); bm.free(); em = lambda ct: lambda n, c, m: bool(_dentro(ct, np.array([[c[k[0]], c[k[1]]]]))[0] and onde(np.array([c]))[0])
+        novo = copia(ob); d, f = em(bordas[0]), em(bordas[-1]); tira(novo, lambda n, c, m: not d(n, c, m)); tira(ob, f)
+        for w in ob.keys():
+            novo[w] = ob[w]
+        den += [novo] if len(novo.data.polygons) else []; fora += [ob] if len(ob.data.polygons) else []
+    return den, fora
+
+
+def porta(c, corpo, nome, baixo, x0, cabine=None, cima=None, raio=.035):
+    """Corta uma porta dos dois lados do carro. baixo: contorno (z, y) na lataria; cima: contorno da moldura da janela na cabine;
+    x0: onde começa a parede, por dentro. Frisos, maçanetas, borrachas e vidros que estão nela vão junto."""
+    D = c.det; g = .008 if D else .013; n = 4 if D else 1; ct, tetos = arredonda(baixo, raio, n), cima and arredonda(cima, raio, n)
+    for s, l in ((1, 'e'), (-1, 'd')):
+        num = PECAS.index(nome + l); parede = lambda p, s=s: s * p[:, 0] > x0; alto = lambda p, s=s: s * p[:, 0] > .30
+        if cima:
+            c.regioes.append((num + MOLDURA, 'x', cima, alto))
+            if c.corta:
+                z0, z1 = min(q[0] for q in cima), max(q[0] for q in cima); cabine['inteiro'] = 1; c.dona = cabine; c.lisa = LISAS.get(cabine.name)
+                if D:
+                    m = copia(cabine); booleana(m, prisma(desloca(tetos, -g / 2), 'x', s * .30, s * 1.4, 'batente'), 'INTERSECT'); booleana(cabine, prisma(desloca(tetos, g / 2), 'x', s * .30, s * 1.4, 'batente')); m = [suaviza(m, 40)]
+                else:                                                     # chapa sem espessura: separa a lateral uma vez e vai repartindo
+                    if s not in c.lados:
+                        c.lados[s] = [separa(cabine, lambda n, q, _: s * q[0] > .30)]
+                    m, c.lados[s] = reparte(c.lados[s], cima, 'x', alto, folga=g); c.cabine += m
+                anel, c.corpo = reparte(c.corpo, cima, 'x', alto, lambda p: np.ptp(p[:, 2]) < (z1 - z0) * 1.2)
+                v = separa(c.vidro[0], lambda n, q, _: s * q[0] > .30 and z0 < q[2] < z1 and abs(n[0]) > .5); rotula(m + anel + [v], nome + l, MOLDURA); c.soltas += m + anel; c.vidro += [v]
+        c.regioes.append((num, 'x', baixo, parede))
+        if c.corta:
+            t = copia(corpo); booleana(t, prisma(desloca(ct, -g / 2), 'x', s * x0, s * 1.6, 'batente'), 'INTERSECT'); booleana(corpo, prisma(desloca(ct, g / 2), 'x', s * x0, s * 1.6, 'batente'))
+            den, c.corpo = reparte(c.corpo, baixo, 'x', parede); c.soltas += rotula([t] + den, nome + l); c.peles.append(t)
+
+
+def tampa(c, corpo, nome, cont, eixo, a, b, fundo=None, y0=0.0, esp=.018, raio=.04):
+    """Capô ou porta-malas: a pele da lataria dentro do contorno vira uma tampa com espessura. Embaixo fica um degrau plano em `a`
+    e, dentro dele, o vão `fundo` (contorno (x, z) até a altura y0)."""
+    D = c.det; g = .008 if D else .013; ct = arredonda(cont, raio, 4 if D else 1) if raio else cont; k = {'x': 0, 'y': 1, 'z': 2}[eixo]; perto = (lambda p: p[:, 0] < 9) if eixo == 'x' else lambda p: (p[:, k] - a) * (1 if b > a else -1) > -.02
+    c.regioes.append((PECAS.index(nome), eixo, cont, perto))
+    if not c.corta:
+        return
+    t = copia(corpo); booleana(t, prisma(desloca(ct, -g / 2), eixo, a, b, 'corte_'), 'INTERSECT'); tira(t, lambda n, q, m: m == 'corte_'); casca(t, esp if D else .012, 'forro', 'batente')
+    booleana(corpo, prisma(desloca(ct, g / 2), eixo, a, b, 'cofre')); den, c.corpo = reparte(c.corpo, cont, eixo, perto); c.soltas += rotula([t] + den, nome); c.peles.append(t)
+    if fundo:
+        cava(corpo, arredonda(fundo, .03, 2 if D else 1), 'y', y0, 2.4, 'cofre')
+
+
+def arremata(c, corpo, lisa, ang=32):
+    """Depois dos cortes: devolve o brilho liso da lataria a cada pedaço e junta tudo de novo no carro."""
+    for ob in [corpo] + c.peles:
+        suaviza(ob, ang); lisa.aplica(ob)
+    lat = [q for l in c.lados.values() for q in l]
+    for ob in lat + c.cabine + ([c.dona] if c.dona else []):
+        suaviza(ob, 40)
+        if c.lisa:
+            c.lisa.aplica(ob)
+    c += [corpo] + lat + c.soltas
+    for ob in c.corpo + c.soltas:
+        if 'inteiro' in ob:
+            del ob['inteiro']
 
 
 def cadeias(ob, dentro=None, minimo=.12):

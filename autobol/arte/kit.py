@@ -20,6 +20,7 @@ PI = math.pi
 # ---------------------------------------------------------------- materiais
 # nome: (cor sRGB, metal, rugosidade, brilho próprio, pintura do time, verniz, grupo que o jogo pode recolorir)
 MATERIAIS = {}
+VAOS = {'cofre', 'forro'}                                       # forro do cofre do motor e das tampas: só aparece quando elas abrem
 
 
 def material(nome, cor, metal=0.0, rug=0.5, brilho=0.0, time=0.0, verniz=0.0, grupo=0):
@@ -418,10 +419,10 @@ def coleta(obs, uv=False):
         tm = np.empty(nt, 'i'); me.loop_triangles.foreach_get('material_index', tm); tm = np.repeat(tm, 3)
         p = co[lv[tl]]; n = no[tl]
         P.append(np.stack([p[:, 0], p[:, 2], -p[:, 1]], 1)); N.append(np.stack([n[:, 0], n[:, 2], -n[:, 1]], 1))
-        cs, ms, xs = [], [], []
+        cs, ms, xs = [], [], []; peca, vao = ob.get('peca', 0) / 255, ob.get('vao', 0)   # peça da física e lugar escondido por uma tampa (ver kit_carro.py)
         for m in me.materials:
             cor, metal, rug, bri, tim, ver, gru = MATERIAIS[m.name]
-            cs.append(srgb(cor)); ms.append((metal, rug, bri, tim)); xs.append((ver, gru / 255, 0, 0))
+            cs.append(srgb(cor)); ms.append((metal, rug, bri, tim)); xs.append((ver, gru / 255, peca, vao or m.name in VAOS))
         C.append(np.array(cs, 'f')[tm]); M.append(np.array(ms, 'f')[tm]); X.append(np.array(xs, 'f')[tm])
         if uv:
             U.append(np.zeros((len(tl), 2), 'f'))
@@ -501,12 +502,12 @@ class Glb:
         self.acc.append(a)
         return len(self.acc) - 1
 
-    def peca(self, nome, d, pos=(0, 0, 0), extras=None, fina=False):
+    def peca(self, nome, d, pos=(0, 0, 0), extras=None, fina=False, caixa=None):
         """d: pos, nor, cor (rgb 0-1), ao (0-1), pbr (metal, rug, brilho, time), ext (verniz, grupo), idx, uv opcional.
-        fina: normais com 16 bits, para superfície que espelha."""
+        fina: normais com 16 bits, para superfície que espelha. caixa: (centro, escala) de outra peça, para as duas usarem o mesmo material."""
         p = d['pos']
-        meio = (p.max(0) + p.min(0)) / 2
-        esc = float(np.abs(p - meio).max()) or 1.0
+        meio, esc = caixa or ((p.max(0) + p.min(0)) / 2, 0)
+        esc = esc or float(np.abs(p - meio).max()) or 1.0; self.caixa = (meio, esc)
         q = np.zeros((len(p), 4), '<i2'); q[:, :3] = np.round((p - meio) / esc * 32767)
         at = {'POSITION': self._acc(q, 5122, 'VEC3', True, limites=True, passo=8)}
         if 'nor' in d:

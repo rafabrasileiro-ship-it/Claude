@@ -853,7 +853,7 @@ CARROS = dict(flecha=flecha, canhao=canhao, besouro=besouro, gatuno=gatuno, brut
 def monta(nome, det):
     """Modela um carro e devolve [(nome da peça, vetores, extras)] e a ficha dele."""
     limpa(); c = Carro(det); CARROS[nome](c)
-    corpo = [o for o in c.corpo if len(o.data.polygons)]; pecas = []
+    corpo = [o for o in c.corpo + c.fixo if len(o.data.polygons)]; pecas = []
     d = malha_de(corpo); vid = malha_de(c.vidro)
     partes = {k: malha_de(v) for k, v in c.extras.items()}
     lids = {k: malha_de(v['obs']) for k, v in c.capos.items()}
@@ -864,11 +864,18 @@ def monta(nome, det):
             q = w['pos'].copy(); q[:, 0] *= s; obst.append({'pos': q + np.array([s * x, y, z], 'f'), 'idx': w['idx']})
     if 'cano' in partes:
         obst.append(partes['cano'])
-    d['ao'] = oclusao(d, obst, 48); pecas.append((nome, d, None))
+    d['ao'] = oclusao(d, obst, 48); num = np.round(d['ext'][:, 2] * 255); tri = d['idx'].reshape(-1, 3)
+    aberto = [dict(pos=d['pos'], idx=tri[~np.isin(num[tri[:, 0]], (2, 3, 6, 7, 8, 9))].reshape(-1))] + obst[1 + len(lids):]     # o que está embaixo de uma tampa é sombreado com ela aberta
+    vao = d['ext'][:, 3] > 0; d['ext'][:, 3] = 0
+    if vao.any():
+        d['ao'][vao] = oclusao({k: d[k][vao] for k in ('pos', 'nor')}, aberto, 48)
+    pecas.append((nome, d, None))
+    if c.motor:
+        w = malha_de(c.motor); w['ext'][:, 3] = 0; w['ao'] = oclusao(w, aberto + [w], 40); pecas.append((nome + '_motor', w, None))
     for k, w in lids.items():
-        w['ao'] = oclusao(w, obst, 48); m = c.capos[k]; pecas.append((f'{nome}_{k}', w, dict(pivo=m['pivo'], eixo=m['eixo'], ang=m['ang'])))
+        w['ao'] = oclusao(w, obst, 48); w['ext'][:, 3] = 0; m = c.capos[k]; pecas.append((f'{nome}_{k}', w, dict(pivo=m['pivo'], eixo=m['eixo'], ang=m['ang'])))
     for k, w in partes.items():
-        w['ao'] = oclusao(w, obst if k == 'cano' else [w], 40, 1.4 if k == 'cano' else .6, chao=False); pecas.append((f'{nome}_{k}', w, None))
+        w['ao'] = oclusao(w, obst if k == 'cano' else [w], 40, 1.4 if k == 'cano' else .6, chao=False); w['ext'][:, 3] = 0; pecas.append((f'{nome}_{k}', w, None))
     vid['ao'] = np.ones(len(vid['pos']), 'f'); pecas.append((nome + '_vidro', vid, None))
     return pecas, c.info
 
@@ -876,9 +883,9 @@ def monta(nome, det):
 def grava(arq, itens):
     g, meta, tot = Glb(), {}, [0, 0]
     for nome, (pecas, info) in itens:
-        meta[nome] = info; n = [0, 0]
+        meta[nome] = info; n = [0, 0]; dono = None
         for k, d, ex in pecas:
-            a, b = g.peca(k, d, extras=ex, fina=True); n[0] += a; n[1] += b
+            a, b = g.peca(k, d, extras=ex, fina=True, caixa=dono if k.endswith('_motor') else None); n[0] += a; n[1] += b; dono = g.caixa if k == nome else dono
         print(f'{nome}: {n[0]} vértices, {n[1]} triângulos', flush=True)
     g.grava(arq, meta); print(arq, os.path.getsize(arq) // 1024, 'KB', flush=True)
 

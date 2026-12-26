@@ -49,7 +49,8 @@ export class Viatura {
     this.frota = frota; this.id = id; this.f = carroDaMafia(id); this.cor = cor; this.grupo = new THREE.Group(); this.grupo.matrixAutoUpdate = false; this.p = new THREE.Vector3(); this.q = new THREE.Quaternion(); this.carro = null; this.longe = null; this.perto = null; this.farol = 0; this.freia = 0; this.lum = { sol: 1, luz: 1 }; this.dir = 0; this.voltas = [0, 0, 0, 0]; this.susp = [0, 0, 0, 0]; this.treme = 0; this.sol = 1; this.claro = 1; this.lamp = 0; this.ve = 1; this.lata = null; this.luzes = UNS; frota.grupo.add(this.grupo); frota.lista.push(this);
   }
   /** Troca de modelo: rico = o completo, já carregado. */
-  veste(modelos) { if (this.modelos === modelos && this.carro) return; if (this.carro) { this.grupo.remove(this.carro.grupo); this.carro.descarta(); } this.modelos = modelos; const c = this.carro = criaCarro(modelos, this.id, this.cor, { u: this.frota.E.u, reflexo: 1 }); if (this.ve < 1) c.ve(this.ve); this.grupo.add(c.grupo); c.grupo.traverse(o => { o.frustumCulled = false; }); c.grupo.visible = this.perto !== false; this.liga(); }
+  veste(modelos) { if (this.modelos === modelos && this.carro) return; if (this.carro) { this.grupo.remove(this.carro.grupo); this.carro.descarta(); } this.modelos = modelos; const c = this.carro = criaCarro(modelos, this.id, this.cor, { u: this.frota.E.u, reflexo: 1 }); if (this.ve < 1) c.ve(this.ve); this.grupo.add(c.grupo); c.grupo.traverse(o => { o.frustumCulled = false; }); c.grupo.visible = this.perto !== false;
+    const b = modelos.pecas[this.id + '_motor']; this.motor = null; if (b) { this.motor = malhaDe(b, c.mat); this.motor.frustumCulled = false; this.motor.visible = false; c.grupo.add(this.motor); } this.liga(); }   // o motor só é desenhado depois de uma batida: antes o capô tapa
   pinta(cor) { this.cor = cor; if (this.carro) this.carro.mat.userData.u.uTime.value.set(cor); if (this.longe) this.longe.material.userData.u.uTime.value.set(cor); }
   /** Escolhe o modelo pela distância até a câmera. */
   nivel(d) {
@@ -67,7 +68,7 @@ export class Viatura {
   }
   /** Aponta os materiais de agora para a textura dos nós (ou para nenhuma, se o carro está inteiro). */
   liga() {
-    const h = this.torto ? this.chapa : null, tex = h ? h.tex : nulo, poe = (u, peca) => { u.uNos.value = tex; u.uAmassa.value = h ? 1 : 0; u.uCaixa.value.set(peca.pos.x, peca.pos.y, peca.pos.z, peca.esc); u.uLuzes.value = h ? h.luzes : UNS; }, c = this.carro, m = this.modelos; this.luzes = h ? h.luzes : UNS;
+    if (this.motor) this.motor.visible = this.torto === true; const h = this.torto ? this.chapa : null, tex = h ? h.tex : nulo, poe = (u, peca) => { u.uNos.value = tex; u.uAmassa.value = h ? 1 : 0; u.uCaixa.value.set(peca.pos.x, peca.pos.y, peca.pos.z, peca.esc); u.uLuzes.value = h ? h.luzes : UNS; }, c = this.carro, m = this.modelos; this.luzes = h ? h.luzes : UNS;
     if (c) { poe(c.mat.userData.u, m.pecas[this.id]); if (c.vidro) { poe(c.vidro.uniforms, m.pecas[this.id + '_vidro']); if (h) c.vidro.uniforms.uLinhaV.value = h.linhaV; } if (h) { this.sombra ||= sombraBatida(); this.sombra.uniforms.uNos.value = tex; this.sombra.uniforms.uCaixa.value = c.mat.userData.u.uCaixa.value; } c.corpo.userData.sombra = h ? this.sombra : null; }
     if (this.longe) poe(this.longe.material.userData.u, this.frota.leves.pecas[this.id + '_longe']);
   }
@@ -119,7 +120,7 @@ export class Frota {
   }
   async carrega() { if (this.leves) return this; const [m] = await Promise.all([carregaModelo('modelos/mafia.json'), carregaChapa()]); for (const c of FROTA) this.amarra(m, c); this.leves = m; const c = this.vulto = criaCarro(m, 'palermo', '#000', { u: this.E.u, reflexo: 1 }); c.ve(0.5); c.grupo.visible = false; this.grupo.add(c.grupo); return this; }   // o vulto nunca aparece: só deixa o programa transparente pronto
   /** Prende as malhas do carro c aos nós da estrutura dele e guarda a versão leve de cada uma, para a sombra. */
-  amarra(m, c) { const o = moldeDe(c.id, c.pronta), P = m.pecas; for (const k of [c.id, c.id + '_longe']) if (P[k]) prende(P[k], o); prendeVidro(P[c.id + '_vidro'], o); for (const k in P) if (k.startsWith(c.id) && !k.endsWith('_vidro') && !k.endsWith('_longe')) alivia(P[k].geo, P[k].esc); return m; }
+  amarra(m, c) { const o = moldeDe(c.id, c.pronta), P = m.pecas; for (const k of [c.id, c.id + '_longe', c.id + '_motor']) if (P[k]) prende(P[k], o); prendeVidro(P[c.id + '_vidro'], o); for (const k in P) if (k.startsWith(c.id) && !k.endsWith('_vidro') && !k.endsWith('_longe') && !k.endsWith('_motor')) alivia(P[k].geo, P[k].esc); return m; }
   /** Carro completo, com cabine, motorista e cromados finos. Guarda os três últimos usados. */
   rico(id) { const g = this.ricos; let p = g.get(id); if (p) g.delete(id); else { p = carregaModelo(`modelos/mafia_${id}.json`).then(m => this.amarra(m, carroDaMafia(id))); p.catch(() => g.delete(id)); } g.set(id, p); if (g.size > 3) { const [velho, m] = [...g].find(([k]) => !this.lista.some(v => v.id === k && v.rica)) || []; if (velho) { g.delete(velho); m.then(q => { for (const k in q.pecas) q.pecas[k].geo.dispose(); }).catch(() => {}); } } return p; }
   nova(id, cor) { return new Viatura(this, id, cor || DE_RUA[Math.random() * DE_RUA.length | 0]); }
